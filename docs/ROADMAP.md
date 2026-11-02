@@ -53,6 +53,8 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   Deployed to Melly's Roku.
 - [ ] v0.4.1 — bitmap pooling + reduced churn for the Streaming Stick
   reboot (see Known issues; awaiting on-device verification)
+- [ ] v0.4.2 — speed pass: 720p render, baked seaweed sprites, opaque
+  background blit, clock sprite, fps in stats (awaiting on-device check)
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
