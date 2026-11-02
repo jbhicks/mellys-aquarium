@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.7.0): realistic pre-rendered reef fish sprites
+' Hawaiian reef edition (v0.8.0): pre-rendered reef fish and reef scenery
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -94,11 +94,13 @@ end function
 
 ' Depth buckets: scale of the native sprite, multiplicative tint toward the
 ' water color (modulate), speed factor (parallax), base z, spawn weight %.
+' z (v0.8.0): far fish (8-13) swim behind the midground reef (15); mid and
+' near fish (21-34) in front of it but behind the foreground rocks (36+).
 function depthBuckets() as object
     return [
         { name: "near", scale: 1.0, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
         { name: "mid", scale: 0.76, tint: &HDCEAF2FF, speed: 0.85, z: 22, weight: 35 },
-        { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 14, weight: 25 }
+        { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 9, weight: 25 }
     ]
 end function
 
@@ -109,6 +111,7 @@ end function
 ' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p, i.e.
 ' ~6-12% of the screen). speed is px/s at 720p (near bucket);
 ' group = fish per spawn [min, max] (butterflies travel in pairs).
+' bottom = may swim low among the reef (others stay mostly in open water).
 function fishCatalog() as object
     return [
         { name: "yellow tang", file: "yellow_tang", school: "loose", group: [2, 3], big: false, speed: [38, 58], weight: 11 },
@@ -119,9 +122,9 @@ function fishCatalog() as object
         { name: "humuhumu", file: "humuhumu", school: "", group: [1, 1], big: false, speed: [28, 42], weight: 9 },
         { name: "raccoon butterfly", file: "raccoon_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
         { name: "ornate butterfly", file: "ornate_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
-        { name: "saddle wrasse", file: "saddle_wrasse", school: "", group: [1, 1], big: false, speed: [70, 100], weight: 9 },
+        { name: "saddle wrasse", file: "saddle_wrasse", school: "", group: [1, 1], big: false, bottom: true, speed: [70, 100], weight: 9 },
         { name: "parrotfish", file: "parrotfish", school: "", group: [1, 1], big: true, speed: [36, 52], weight: 7 },
-        { name: "puffer", file: "stripebelly_puffer", school: "", group: [1, 1], big: false, speed: [20, 32], weight: 5 }
+        { name: "puffer", file: "stripebelly_puffer", school: "", group: [1, 1], big: false, bottom: true, speed: [20, 32], weight: 5 }
     ]
 end function
 
@@ -658,8 +661,14 @@ sub spawnFish(ctx as object, atEdge as boolean)
     ' a group shares heading, depth and roughly a cruise speed
     sc = ctx.scale
     cruise0 = (cat.speed[0] + Rnd(0) * (cat.speed[1] - cat.speed[0])) * sc * bk.speed
+    ' open water above and among the reef top (reef starts ~y 420 at 720p);
+    ' bottom dwellers may go lower among the rocks; far fish (behind the
+    ' midground reef) a little lower too
     yMin = ctx.H * 0.06
-    yMax = ctx.H * 0.84 - h
+    bot = 0.70
+    if cat.DoesExist("bottom") then bot = 0.84
+    if b = 2 then bot = bot + 0.06
+    yMax = ctx.H * bot - h
     if yMax < yMin then yMax = yMin
     y0 = yMin + Rnd(0) * (yMax - yMin)
     if atEdge then
@@ -700,6 +709,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             x: fx,
             y: fy,
             baseY: fy,
+            yBot: yMax + h,
             wobAmp: (3 + Rnd(7)) * sc * bk.scale,
             wobFreq: 0.3 + Rnd(0) * 0.5,
             phase: Rnd(0) * 6.2832,
@@ -824,7 +834,7 @@ sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
         f.vx = f.vx + f.dir * 260 * scale * dt
     end if
     if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 200 * scale * dt
-    if f.y + f.h > ctx.H * 0.88 and f.vy > 0 then f.vy = f.vy - 200 * scale * dt
+    if f.y + f.h > f.yBot and f.vy > 0 then f.vy = f.vy - 200 * scale * dt
     ' clamp top speed
     maxV = f.cruise * 2.2
     v = Sqr(f.vx * f.vx + f.vy * f.vy)
@@ -856,84 +866,261 @@ sub scatterCheck(ctx as object)
     end for
 end sub
 
-' ---------- seaweed (baked sway frames) ----------
+' ---------- reef scenery (v0.8.0): pre-rendered layers ----------
 '
-' Each seaweed variant is pre-rendered once into a horizontal strip of
-' seaweedFrames() sway poses; strands are sprites that step through the
-' strip with SetRegion. Same sway math as the old per-frame DrawLine
-' version: offset(k) = Sin(theta + k*0.45) * k * 2.2 * scale, with the
-' strand's phase/speed folded into theta at runtime. Nothing is drawn into
-' these bitmaps after startup (Roku OS 16: don't modify a bitmap that was
-' drawn earlier in the same frame).
+' Art comes from tools/fish-render/scenery (offline 2.5D renderer) and lives
+' in images/scenery/ with a manifest.json (positions, sizes, sheets, sprite
+' placements, per-layer night tints). Draw order, back to front:
+'   water + rays (game) -> bg_reef -> sand_floor     baked into the background
+'   sprites "behind_mid" (limu behind the reef)      z 7
+'   far fish                                          z 8-13 (behind mid reef)
+'   mid_reef                                          z 15
+'   sprites "front_mid" (sea grass)                   z 16
+'   mid / near fish                                   z 21-34
+'   fg_left, fg_right, sprites "fg" (anemone, limu)   z 36-38
+'   bubbles 40, front particles 45, clock 60
+' bg_reef and sand_floor are composited into each background band while it
+' is (re)rendered, tinted with DrawObject's modulate color, so they cost no
+' per-frame draws and need no dimmed copies. The other layers and sway
+' sheets are compositor sprites; on a light-bucket change each one is
+' rebuilt as a NEW tinted bitmap (load PNG, modulatedCopy), one step per
+' frame, then the sprites are pointed at it and the old bitmap is released.
 
-function seaweedFrames() as integer
-    return 20
+function sceneZ() as object
+    return { behind_mid: 7, mid_reef: 15, front_mid: 16, fg_left: 36, fg_right: 37, fg: 38 }
 end function
 
-' New (empty) seaweed variant: strip bitmap sized for its shape. Frames are
-' filled by bakeSeaweedFrames so a rebake can be spread over several frames.
-function newSeaweedVariant(segs as integer, segLen as float, baseColor as integer, scale as float, light as float) as object
-    nf = seaweedFrames()
-    rad = int(3 * scale)
-    if rad < 1 then rad = 1
-    amp = segs * 2.2 * scale
-    fw = int(amp * 2) + rad * 2 + 6
-    fh = int(segs * segLen) + rad + 4
-    strip = CreateObject("roBitmap", { width: fw * nf, height: fh, AlphaEnable: true })
-    strip.Clear(&H00000000)
-    return {
-        strip: strip, regions: [], fw: fw, fh: fh, rad: rad, scale: scale,
-        segs: segs, segLen: segLen, baseColor: baseColor,
-        color: scaleColor(baseColor, light), nextFrame: 0
-    }
+' Sway sheets: 6 frames played ping-pong at swayFps() steps per second.
+function swayFps() as float
+    return 3.5
 end function
 
-' Bake up to count sway frames into v's strip. Returns true when complete.
-function bakeSeaweedFrames(v as object, count as integer) as boolean
-    nf = seaweedFrames()
-    baseY = v.fh - 1.0
-    fi = v.nextFrame
-    last = fi + count - 1
-    if last > nf - 1 then last = nf - 1
-    while fi <= last
-        theta = fi * 6.2832 / nf
-        ox = fi * v.fw + v.fw / 2.0
-        px = ox
-        py = baseY
-        for k = 1 to v.segs
-            sway = Sin(theta + k * 0.45) * k * 2.2 * v.scale
-            nx = ox + sway
-            ny = baseY - k * v.segLen
-            v.strip.DrawLine(int(px), int(py), int(nx), int(ny), v.color)
-            v.strip.DrawLine(int(px) + 1, int(py), int(nx) + 1, int(ny), v.color)
-            fillEllipse(v.strip, int(nx), int(ny), v.rad, v.rad, v.color)
-            px = nx
-            py = ny
+' 0 = day (no tint), 0.5 = twilight, 1 = full manifest night tint.
+function sceneNightAmount(bucket as integer) as float
+    return [0.0, 0.5, 1.0][bucket]
+end function
+
+function sceneTint(ctx as object, key as string, bucket as integer) as integer
+    n = sceneNightAmount(bucket)
+    t = ctx.sceneMan.night_tint[key]
+    if t = invalid or n <= 0.0 then return &HFFFFFFFF
+    c = []
+    for i = 0 to 2
+        v = int((1.0 + (t[i] - 1.0) * n) * 255.0 + 0.5)
+        if v < 0 then v = 0
+        if v > 255 then v = 255
+        c.push(v)
+    end for
+    return rgb(c[0], c[1], c[2])
+end function
+
+function sceneBitmap(file as string) as dynamic
+    return CreateObject("roBitmap", "pkg:/images/scenery/" + file)
+end function
+
+' Regions for an item's bitmap (one for a layer, one per frame for a sheet).
+function sceneRegions(item as object, bm as object) as object
+    regs = []
+    if item.frames <= 1 then
+        regs.push(CreateObject("roRegion", bm, 0, 0, bm.GetWidth(), bm.GetHeight()))
+    else
+        for i = 0 to item.frames - 1
+            regs.push(CreateObject("roRegion", bm, i * item.fw, 0, item.fw, item.fh))
         end for
-        v.regions.push(CreateObject("roRegion", v.strip, fi * v.fw, 0, v.fw, v.fh))
-        fi = fi + 1
-    end while
-    v.nextFrame = fi
-    return fi >= nf
+    end if
+    return regs
 end function
 
-function bakeSeaweedVariant(segs as integer, segLen as float, baseColor as integer, scale as float, light as float) as object
-    v = newSeaweedVariant(segs, segLen, baseColor, scale, light)
-    bakeSeaweedFrames(v, seaweedFrames())
-    return v
+' Install bitmap bm on item (and every sprite that shows it).
+sub sceneInstall(ctx as object, item as object, bm as object, bucket as integer)
+    item.bm = bm
+    item.light = bucket
+    item.bytes = bitmapBytes(bm)
+    item.regs = sceneRegions(item, bm)
+    for each inst in item.insts
+        if inst.sprite = invalid then
+            inst.sprite = ctx.compositor.NewSprite(inst.x, inst.y, item.regs[inst.frame], item.z)
+        else
+            inst.sprite.SetRegion(item.regs[inst.frame])
+        end if
+    end for
+end sub
+
+' Load the manifest, the two baked layers (kept for background re-renders)
+' and every compositor item at the current light bucket.
+sub initScenery(ctx as object)
+    ctx.sceneBaked = []
+    ctx.sceneItems = []
+    ctx.sceneJob = -1
+    ctx.sceneRaw = invalid
+    ctx.sceneBuilds = 0
+    ctx.sceneMan = invalid
+    js = ReadAsciiFile("pkg:/images/scenery/manifest.json")
+    man = invalid
+    if js <> invalid and js <> "" then man = ParseJson(js)
+    if man = invalid then
+        print "[aquarium] scenery: manifest missing/invalid, running without reef"
+        return
+    end if
+    ctx.sceneMan = man
+    for each nm in ["bg_reef", "sand_floor"]
+        L = man.layers[nm]
+        if L <> invalid then
+            bm = sceneBitmap(L.file)
+            if bm <> invalid then
+                ctx.sceneBaked.push({ name: nm, bm: bm, x: L.x, y: L.y, w: bm.GetWidth(), h: bm.GetHeight() })
+            else
+                print "[aquarium] scenery: FAILED to load "; L.file
+            end if
+        end if
+    end for
+    zs = sceneZ()
+    for each nm in ["mid_reef", "fg_left", "fg_right"]
+        L = man.layers[nm]
+        if L <> invalid then
+            ctx.sceneItems.push({
+                name: nm, file: L.file, frames: 1, fw: L.w, fh: L.h, tintKey: nm, z: zs[nm],
+                insts: [{ x: L.x, y: L.y, offset: 0, frame: 0, sprite: invalid }],
+                bm: invalid, regs: [], light: -1, bytes: 0
+            })
+        end if
+    end for
+    ' one item per (sheet, slot) so each slot gets its own night tint
+    byKey = {}
+    for each ins in man.instances
+        sp = man.sprites[ins.sprite]
+        if sp <> invalid then
+            key = ins.sprite + "@" + ins.slot
+            item = byKey[key]
+            if item = invalid then
+                item = {
+                    name: key, file: sp.file, frames: sp.frames, fw: sp.frame_w, fh: sp.frame_h,
+                    tintKey: "sprite_" + ins.slot, z: zs[ins.slot],
+                    insts: [], bm: invalid, regs: [], light: -1, bytes: 0
+                }
+                byKey[key] = item
+                ctx.sceneItems.push(item)
+            end if
+            item.insts.push({ x: ins.x, y: ins.y, offset: ins.frame_offset, frame: ins.frame_offset mod sp.frames, sprite: invalid })
+        end if
+    end for
+    for each item in ctx.sceneItems
+        raw = sceneBitmap(item.file)
+        if raw = invalid then
+            print "[aquarium] scenery: FAILED to load "; item.file
+        else
+            col = sceneTint(ctx, item.tintKey, ctx.lightBucket)
+            bm = raw
+            if col <> &HFFFFFFFF then bm = modulatedCopy(raw, col)
+            sceneInstall(ctx, item, bm, ctx.lightBucket)
+            ctx.sceneBuilds = ctx.sceneBuilds + 1
+        end if
+    end for
+    ctx.swayPP = []
+    nf = 6
+    if ctx.sceneItems.count() > 0 then
+        for each item in ctx.sceneItems
+            if item.frames > 1 then nf = item.frames
+        end for
+    end if
+    for i = 0 to nf - 1
+        ctx.swayPP.push(i)
+    end for
+    for i = nf - 2 to 1 step -1
+        ctx.swayPP.push(i)
+    end for
+    print "[aquarium] scenery: baked="; ctx.sceneBaked.count(); " items="; ctx.sceneItems.count(); " sprites="; sceneSpriteCount(ctx); " sceneKiB="; int(sceneBytes(ctx) / 1024)
+end sub
+
+function sceneSpriteCount(ctx as object) as integer
+    n = 0
+    for each item in ctx.sceneItems
+        n = n + item.insts.count()
+    end for
+    return n
 end function
 
-' Pick the sway frame for a strand at time nowS; only touches the sprite
-' when the frame actually changes.
-sub updateSeaweed(strands as object, variants as object, nowS as float)
-    nf = seaweedFrames()
-    for each st in strands
-        v = (nowS * st.speed + st.phase) * nf / 6.2832
-        idx = int(v) mod nf
-        if idx < 0 then idx = idx + nf
-        if idx <> st.frame then
-            st.frame = idx
-            st.sprite.SetRegion(variants[st.variant].regions[idx])
+function sceneBytes(ctx as object) as integer
+    t = 0
+    for each L in ctx.sceneBaked
+        t = t + bitmapBytes(L.bm)
+    end for
+    for each item in ctx.sceneItems
+        t = t + item.bytes
+    end for
+    if ctx.sceneRaw <> invalid then t = t + bitmapBytes(ctx.sceneRaw)
+    return t
+end function
+
+' Composite the baked layers into rows [y0, y1) of a background bitmap.
+sub drawBakedScenery(ctx as object, bm as object, pp as object, y0 as integer, y1 as integer)
+    if ctx.sceneBaked.count() = 0 then return
+    tb = lightBucketFor(pp.light)
+    bm.SetAlphaEnable(true)
+    for each L in ctx.sceneBaked
+        ly0 = y0 - L.y
+        ly1 = y1 - L.y
+        if ly0 < 0 then ly0 = 0
+        if ly1 > L.h then ly1 = L.h
+        if ly1 > ly0 then
+            reg = CreateObject("roRegion", L.bm, 0, ly0, L.w, ly1 - ly0)
+            bm.DrawObject(L.x, L.y + ly0, reg, sceneTint(ctx, L.name, tb))
+        end if
+    end for
+    bm.SetAlphaEnable(false)
+end sub
+
+' One step of the night/day re-tint of the compositor items (called from
+' dayMaintenance). Even steps load the PNG, odd steps make the tinted copy
+' and swap it in. Returns true if it did work.
+function sceneMaintenance(ctx as object) as boolean
+    if ctx.sceneJob < 0 then return false
+    k = int(ctx.sceneJob / 2)
+    if k >= ctx.sceneItems.count() then
+        ctx.sceneJob = -1
+        ctx.sceneRaw = invalid
+        return false
+    end if
+    item = ctx.sceneItems[k]
+    if item.light = ctx.lightBucket and ctx.sceneRaw = invalid then
+        ctx.sceneJob = (k + 1) * 2
+        return sceneMaintenance(ctx)
+    end if
+    if (ctx.sceneJob mod 2) = 0 then
+        ctx.sceneRaw = sceneBitmap(item.file)
+        if ctx.sceneRaw = invalid then
+            ctx.sceneJob = (k + 1) * 2
+            return true
+        end if
+        ctx.sceneJob = ctx.sceneJob + 1
+        return true
+    end if
+    col = sceneTint(ctx, item.tintKey, ctx.lightBucket)
+    bm = ctx.sceneRaw
+    if col <> &HFFFFFFFF then bm = modulatedCopy(ctx.sceneRaw, col)
+    ctx.sceneRaw = invalid
+    sceneInstall(ctx, item, bm, ctx.lightBucket)
+    ctx.sceneBuilds = ctx.sceneBuilds + 1
+    ctx.sceneJob = ctx.sceneJob + 1
+    return true
+end function
+
+' Ping-pong sway; SetRegion only when an instance's frame changes.
+sub updateScenery(ctx as object, nowS as float)
+    pp = ctx.swayPP
+    n = pp.count()
+    if n = 0 then return
+    tt = nowS * swayFps()
+    for each item in ctx.sceneItems
+        if item.frames > 1 and item.regs.count() > 0 then
+            for each inst in item.insts
+                idx = (int(tt) + inst.offset) mod n
+                fi = pp[idx]
+                if fi <> inst.frame then
+                    inst.frame = fi
+                    inst.sprite.SetRegion(item.regs[fi])
+                end if
+            end for
         end if
     end for
 end sub
@@ -946,7 +1133,7 @@ end sub
 ' phases. Every dayInterval seconds the target look is recomputed; if it
 ' changed, the back background bitmap is re-rendered one horizontal band
 ' per frame and then swapped with the front (two full-size bitmaps max).
-' Light/glow buckets re-skin fish, seaweed and particles one unit of
+' Light/glow buckets re-skin fish, scenery and particles one unit of
 ' work per frame, always into NEW bitmaps (Roku OS 16 rule).
 
 ' DEBUG override (default off). forceHour >= 0 pins the local hour
@@ -1033,7 +1220,9 @@ end function
 
 function bgParamsDiffer(pa as object, pb as object) as boolean
     if pa.top <> pb.top or pa.mid <> pb.mid or pa.bot <> pb.bot or pa.sunCol <> pb.sunCol then return true
-    if Abs(pa.sand - pb.sand) > 0.004 or Abs(pa.sun - pb.sun) > 0.002 or Abs(pa.moon - pb.moon) > 0.002 then return true
+    if Abs(pa.sun - pb.sun) > 0.002 or Abs(pa.moon - pb.moon) > 0.002 then return true
+    ' the baked reef/sand tint follows the light bucket
+    if lightBucketFor(pa.light) <> lightBucketFor(pb.light) then return true
     return false
 end function
 
@@ -1043,32 +1232,19 @@ function waterAt(pp as object, y as integer, bgH as integer) as integer
     return lerpColor(pp.mid, pp.bot, (t - 0.5) * 2.0)
 end function
 
-' Fixed scene layout shared by every re-render (rays and sand speckles don't
-' jump between renders), sand speckles pre-sorted into render bands.
+' Fixed scene layout shared by every re-render (rays don't jump between
+' renders). The sand floor and reef come from the scenery layers (v0.8.0).
 sub initBackgroundLayout(ctx as object)
     bgW = ctx.W
     bgH = ctx.H
     sc = ctx.scale
     ctx.bgBandH = 48
     ctx.bgBands = int((bgH + ctx.bgBandH - 1) / ctx.bgBandH)
-    ctx.sandTop = int(bgH * 0.9)
     ctx.rays = []
     for i = 1 to 4
         ctx.rays.push({ bx: Rnd(bgW) * 1.0, bw: (30 + Rnd(70)) * sc, lean: (Rnd(0) - 0.5) * bgW * 0.15, k: 0.6 + Rnd(0) * 0.6 })
     end for
     ctx.moonRay = { bx: bgW * 0.62, bw: 150 * sc, lean: -bgW * 0.12, k: 1.0 }
-    bands = []
-    for i = 1 to ctx.bgBands
-        bands.push([])
-    end for
-    for i = 1 to 500
-        sx = Rnd(bgW) - 1
-        sy = ctx.sandTop + Rnd(bgH - ctx.sandTop) - 3
-        c = &HD9C49AFF
-        if Rnd(2) = 1 then c = &H8A6F46FF
-        bands[int(sy / ctx.bgBandH)].push({ x: sx, y: sy, c: c })
-    end for
-    ctx.sandSpecks = bands
 end sub
 
 sub drawRayBand(bm as object, ray as object, pp as object, strength as float, col as integer, y0 as integer, y1 as integer, depth as float, bgW as integer, bgH as integer)
@@ -1096,9 +1272,8 @@ sub renderBgBand(ctx as object, bm as object, pp as object, band as integer)
     y0 = band * ctx.bgBandH
     y1 = y0 + ctx.bgBandH
     if y1 > bgH then y1 = bgH
-    sandTop = ctx.sandTop
     y = y0
-    while y < y1 and y < sandTop
+    while y < y1
         sh = 4
         if y + sh > y1 then sh = y1 - y
         bm.DrawRect(0, y, bgW, sh, waterAt(pp, y, bgH))
@@ -1110,15 +1285,8 @@ sub renderBgBand(ctx as object, bm as object, pp as object, band as integer)
         end for
     end if
     if pp.moon > 0.004 then drawRayBand(bm, ctx.moonRay, pp, pp.moon, &HD8E4FFFF, y0, y1, 0.86, bgW, bgH)
-    ys = y0
-    if ys < sandTop then ys = sandTop
-    for yy = ys to y1 - 1
-        t = (yy - sandTop) / ((bgH - sandTop) * 1.0)
-        bm.DrawRect(0, yy, bgW, 1, scaleColor(rgb(int(168 - 40 * t), int(145 - 35 * t), int(100 - 25 * t)), pp.sand))
-    end for
-    for each sp in ctx.sandSpecks[band]
-        bm.DrawRect(sp.x, sp.y, 2, 2, scaleColor(sp.c, pp.sand))
-    end for
+    ' reef + sand floor (pre-rendered), tinted for the light bucket
+    drawBakedScenery(ctx, bm, pp, y0, y1)
 end sub
 
 ' Recompute the target look (every dayInterval seconds) and queue work.
@@ -1129,8 +1297,7 @@ sub dayTick(ctx as object, nowS as float)
     lb = lightBucketFor(pp.light)
     if lb <> ctx.lightBucket then
         ctx.lightBucket = lb
-        ctx.weedJob = 0
-        ctx.weedNew = invalid
+        ctx.sceneJob = 0
         ' fish art sets are rebuilt (dimmed) one step per frame by artMaintenance
         print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
     end if
@@ -1164,23 +1331,7 @@ sub dayMaintenance(ctx as object)
         end if
         return
     end if
-    if ctx.weedJob >= 0 then
-        vi = ctx.weedJob
-        if ctx.weedNew = invalid then
-            ov = ctx.weedVariants[vi]
-            ctx.weedNew = newSeaweedVariant(ov.segs, ov.segLen, ov.baseColor, ov.scale, lightFactor(ctx.lightBucket))
-        end if
-        if bakeSeaweedFrames(ctx.weedNew, 5) then
-            ctx.weedVariants[vi] = ctx.weedNew
-            ctx.weedNew = invalid
-            for each st in ctx.strands
-                if st.variant = vi then st.frame = -1
-            end for
-            ctx.weedJob = vi + 1
-            if ctx.weedJob >= ctx.weedVariants.count() then ctx.weedJob = -1
-        end if
-        return
-    end if
+    if sceneMaintenance(ctx) then return
     if ctx.glowJob >= 0 then
         buildParticleKit(ctx)
         reskinParticles(ctx)
@@ -1203,10 +1354,14 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     end if
     line = line + " fish=" + stri(ctx.fish.count()).trim()
     line = line + " bubbles=" + stri(bubbleCount).trim()
-    ' sprites: fish + bubbles + particles + 7 seaweed + clock (+ bg)
-    spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + 8
+    ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
+    ' + clock) plus the opaque background blit
+    spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
+    draws = spriteN
+    if ctx.bgDirect then draws = draws + 1
+    line = line + " draws=" + stri(draws).trim()
     line = line + " glowBitmaps=" + stri(ctx.glowBitmaps).trim()
     tot = fishArtBytes(ctx)
     jb = artJobBytes(ctx)
@@ -1219,6 +1374,10 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     line = line + " artDrops=" + stri(ctx.artDrops).trim()
     line = line + " fishBitmapsCreated=" + stri(ctx.artBitmaps).trim()
     line = line + " mirror=" + mirrorMode()
+    sk = sceneBytes(ctx)
+    line = line + " sceneKiB=" + stri(int(sk / 1024)).trim()
+    line = line + " sceneBuilds=" + stri(ctx.sceneBuilds).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb) / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -1260,7 +1419,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.7.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.8.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1312,7 +1471,7 @@ sub runAquarium()
         dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
-        weedVariants: [], strands: []
+        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: []
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     if ctx.dayDbg.forceHour >= 0 then
@@ -1328,6 +1487,8 @@ sub runAquarium()
     ctx.lightBucket = lightBucketFor(pp0.light)
     ctx.glowLevel = glowLevelFor(pp0.glow)
     initBackgroundLayout(ctx)
+    ' scenery first: the baked reef/sand layers go into the background
+    initScenery(ctx)
     ctx.bgFront = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     ctx.bgBack = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     for band = 0 to ctx.bgBands - 1
@@ -1379,28 +1540,6 @@ sub runAquarium()
     diagTimer = 0.0
     dayTimer = dayInterval
 
-    ' ---- seaweed strands along the bottom ----
-    ' 4 baked shape variants shared by 7 strands (each strand has its own
-    ' position, phase and speed, so no two sway in sync).
-    greens = [&H1F7A3DFF, &H27994BFF, &H1B6633FF]
-    weedVariants = ctx.weedVariants
-    for i = 1 to 4
-        weedVariants.push(bakeSeaweedVariant(5 + Rnd(5), (14 + Rnd(12)) * scale, greens[Rnd(3) - 1], scale, lightFactor(ctx.lightBucket)))
-    end for
-    strands = ctx.strands
-    for i = 0 to 6
-        vi = i mod 4
-        wv = weedVariants[vi]
-        sx = (Rnd(int(W * 0.86)) + int(W * 0.07)) * 1.0
-        strands.push({
-            phase: Rnd(0) * 6.2832,
-            speed: 0.5 + Rnd(0) * 0.5,
-            variant: vi,
-            frame: 0,
-            sprite: compositor.NewSprite(int(sx - wv.fw / 2.0), H - wv.fh, wv.regions[0], 50)
-        })
-    end for
-
     ' ---- clock (anti-burn-in: wanders every minute) ----
     font = CreateObject("roFontRegistry").GetDefaultFont(int(26 * scale), false, false)
     now0 = CreateObject("roDateTime")
@@ -1421,6 +1560,8 @@ sub runAquarium()
     lastClockHour = -1
 
     nFrames = fishFrames()
+    ' bubble vents among the reef rocks (720p coordinates)
+    bubbleVents = [{ x: 215, y: 560 }, { x: 470, y: 600 }, { x: 760, y: 615 }, { x: 1010, y: 545 }, { x: 1170, y: 590 }]
     timer = CreateObject("roTimespan")
     timer.Mark()
     lastMs = 0
@@ -1558,13 +1699,20 @@ sub runAquarium()
             b.y = b.y - b.rise * dt
             b.wob = b.wob + dt * 3
             if b.y < -10 then
-                b.y = H + 10
-                b.x = Rnd(W) * 1.0
+                ' most bubbles rise from vents in the reef
+                if Rnd(3) > 1 then
+                    v = bubbleVents[Rnd(bubbleVents.count()) - 1]
+                    b.x = (v.x + Rnd(30) - 15) * scale
+                    b.y = v.y * scale
+                else
+                    b.y = H + 10
+                    b.x = Rnd(W) * 1.0
+                end if
             end if
             b.sprite.MoveTo(int(b.x + Sin(b.wob) * 6 * scale), int(b.y))
         end for
 
-        updateSeaweed(ctx.strands, ctx.weedVariants, nowS)
+        updateScenery(ctx, nowS)
         updatePlankton(ctx, nowS, dt)
 
         ' clock: move every minute (anti-burn-in); re-render text only when

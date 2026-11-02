@@ -1,0 +1,190 @@
+{
+ "screen": [
+  1280,
+  720
+ ],
+ "note": "static layers: draw at x,y (straight-alpha PNG). sprites: horizontal sheets of NFR frames.",
+ "draw_order": [
+  "water/rays (game)",
+  "bg_reef",
+  "sand_floor",
+  "sprites:behind_mid",
+  "mid_reef",
+  "sprites:front_mid",
+  "fish",
+  "fg_left",
+  "fg_right",
+  "sprites:fg"
+ ],
+ "layers": {
+  "bg_reef": {
+   "file": "bg_reef.png",
+   "x": 0,
+   "y": 420,
+   "w": 1280,
+   "h": 200,
+   "bytes": 1024000,
+   "first_fully_opaque_row": 115
+  },
+  "mid_reef": {
+   "file": "mid_reef.png",
+   "x": 30,
+   "y": 540,
+   "w": 1010,
+   "h": 180,
+   "bytes": 727200,
+   "first_fully_opaque_row": null
+  },
+  "fg_left": {
+   "file": "fg_left.png",
+   "x": 0,
+   "y": 463,
+   "w": 389,
+   "h": 257,
+   "bytes": 399892,
+   "first_fully_opaque_row": null
+  },
+  "fg_right": {
+   "file": "fg_right.png",
+   "x": 869,
+   "y": 438,
+   "w": 411,
+   "h": 269,
+   "bytes": 442236,
+   "first_fully_opaque_row": null
+  },
+  "sand_floor": {
+   "file": "sand_floor.png",
+   "x": 0,
+   "y": 532,
+   "w": 1280,
+   "h": 188,
+   "bytes": 962560,
+   "first_fully_opaque_row": 39
+  }
+ },
+ "sprites": {
+  "seagrass": {
+   "file": "seagrass_sheet.png",
+   "frame_w": 120,
+   "frame_h": 100,
+   "frames": 6,
+   "bytes": 288000,
+   "fps_hint": 3
+  },
+  "limu_a": {
+   "file": "limu_a_sheet.png",
+   "frame_w": 80,
+   "frame_h": 170,
+   "frames": 6,
+   "bytes": 326400,
+   "fps_hint": 3
+  },
+  "limu_b": {
+   "file": "limu_b_sheet.png",
+   "frame_w": 70,
+   "frame_h": 140,
+   "frames": 6,
+   "bytes": 235200,
+   "fps_hint": 3
+  },
+  "anemone": {
+   "file": "anemone_sheet.png",
+   "frame_w": 140,
+   "frame_h": 90,
+   "frames": 6,
+   "bytes": 302400,
+   "fps_hint": 3
+  }
+ },
+ "instances": [
+  {
+   "sprite": "limu_b",
+   "x": 520,
+   "y": 548,
+   "frame_offset": 2,
+   "slot": "behind_mid"
+  },
+  {
+   "sprite": "limu_b",
+   "x": 1040,
+   "y": 540,
+   "frame_offset": 4,
+   "slot": "behind_mid"
+  },
+  {
+   "sprite": "seagrass",
+   "x": 465,
+   "y": 612,
+   "frame_offset": 0,
+   "slot": "front_mid"
+  },
+  {
+   "sprite": "seagrass",
+   "x": 555,
+   "y": 626,
+   "frame_offset": 3,
+   "slot": "front_mid"
+  },
+  {
+   "sprite": "anemone",
+   "x": 40,
+   "y": 418,
+   "frame_offset": 0,
+   "slot": "fg"
+  },
+  {
+   "sprite": "limu_a",
+   "x": 885,
+   "y": 362,
+   "frame_offset": 1,
+   "slot": "fg"
+  }
+ ],
+ "night_tint": {
+  "bg_reef": [
+   0.128,
+   0.149,
+   0.223
+  ],
+  "sand_floor": [
+   0.199,
+   0.232,
+   0.348
+  ],
+  "mid_reef": [
+   0.207,
+   0.241,
+   0.362
+  ],
+  "fg_left": [
+   0.234,
+   0.274,
+   0.41
+  ],
+  "fg_right": [
+   0.234,
+   0.274,
+   0.41
+  ],
+  "sprite_behind_mid": [
+   0.207,
+   0.241,
+   0.362
+  ],
+  "sprite_front_mid": [
+   0.211,
+   0.246,
+   0.369
+  ],
+  "sprite_fg": [
+   0.233,
+   0.272,
+   0.408
+  ]
+ },
+ "total_decoded_bytes": 4707888,
+ "total_decoded_MiB": 4.49,
+ "zip_bytes": 1464933,
+ "zip_MB": 1.46
+}

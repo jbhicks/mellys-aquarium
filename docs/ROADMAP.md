@@ -51,6 +51,12 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 ## Phase 6 — Reef scenery
 
+*First pass landed in v0.8.0.* `tools/fish-render/scenery` renders a
+background reef, sand floor, midground reef, two foreground outcrops and
+sway sheets (sea grass, 2 limu, anemone). Fish swim between the layers, and
+each layer has its own night tint. The polish pass still has to fix the
+known weaknesses listed below.
+
 Same offline 2.5D rendering style as the fish (pre-rendered PNG layers, no
 glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
 
@@ -65,6 +71,19 @@ glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
   midground and behind foreground rocks/coral (compositor z bands).
 - Hawaiian snorkeling palette: turquoise water, sandy bottom, warm sun on
   the reef by day; no neon or glow effects.
+
+Known scenery weaknesses for the polish pass (v0.8.0 first pass):
+- Lobe coral looks plasticky: too smooth and too much uniform specular.
+- Montipora plates look like pancakes. They need thinner, whorled plates
+  with an encrusting edge.
+- Rocks are too dark and heavy. The basalt reads as a black mass, so it
+  needs more coralline and turf color and lighter tops.
+- Coral bases are transparent over the rock edges where corals overhang
+  them. Coral should sit on the rock, with contact shadow and no see-through.
+- The background reef is simple: flat, repetitive silhouettes with little
+  depth layering.
+- The sea fan looks like a tree. It needs a flatter fan with a fine
+  mesh/reticulated network.
 
 ## Phase 7 — Living reef behaviors
 
@@ -125,11 +144,15 @@ glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
   4-frame swim cycles, pre-flipped left sheets, near/mid/far depth buckets,
   night dimming baked per light bucket); procedural fish code removed.
   Awaiting on-device check.
-- [ ] Next: Phase 6 reef scenery (coral, lava/reef rock layers, rendered
-  plants/anemones, fg/mid/bg layers), then Phase 7 behaviors + caustics
+- [ ] v0.8.0 — Phase 6 first pass: pre-rendered reef scenery (bg reef +
+  sand baked into the background, mid reef, fg outcrops, swaying sea grass/
+  limu/anemone), fish between layers (far fish behind the mid reef), per-
+  layer night tints, bubbles from reef vents; flat sand strip and procedural
+  seaweed removed. Awaiting on-device check.
+- [ ] Next: scenery polish pass (see Phase 6 known weaknesses), then Phase 7
+  behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
-- [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0; coral and rock
-  now planned as Phase 6 reef scenery)
+- [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
 
 ## Known issues
