@@ -34,22 +34,22 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   through frames with `SetRegion` only when the frame changes. Roku OS 16
   rule respected: nothing draws into a bitmap after it has been drawn in the
   same frame (the clock bitmap is updated before `DrawAll()`).
-- **Neon glow (v0.5.0):** pre-tinted shared glow bitmaps, no runtime
-  tinting: a 64x64 radial orb per palette color (white + cyan, magenta,
-  electric blue, lime, hot pink, violet, orange), 12 px plankton specks per
-  color in dim/bright variants, and elliptical fish halos per color x 3
-  sizes (lazy, ≤24, never modified after creation). Glows are drawn as
-  non-overlapping scanline rings with `DrawRect(x, y, w, 1)` so each pixel is
-  written once onto a transparent bitmap. Do NOT use `SetAlphaEnable(false)`
-  on the target to "write exact alpha": brs-engine then writes opaque pixels
-  (firmware behavior unverified). `DrawLine` scanlines band in the simulator
-  (antialiased half-pixel strokes); `DrawRect` is pixel-exact.
-- Each species gets a halo color (`spec.glow`): the nearest neon hue to its
-  most saturated color, preferring colors no live species uses; washed-out
-  species get a random unused color. Halos are z=5 sprites (below all fish)
-  moved with their fish. 54 specks + 6 orbs drift on sine paths (z=3/4,
-  a third of the specks at z=45 in front of the fish) and twinkle by
-  swapping dim/bright regions.
+- **Particles (v0.6.1):** fish halos and the neon orbs/rainbow plankton
+  from v0.5.0 were **removed** (art direction "snorkeling in Hawaii": color
+  from fish, coral and plants, not glow effects). What's left is 26 tiny
+  particle sprites (`initPlankton` / `particleLook`). By day and twilight
+  they're faint neutral white-ish marine snow (5 px, alpha ~50-80) that
+  sinks slowly with no twinkle. At night they're a sparse blue-green
+  bioluminescent sparkle: mostly near-invisible (alpha ~34), each flashing
+  brighter now and then for ~0.4 s. A third sit in front of the fish (z=45).
+  The bitmaps are 2 tints x dim/bright, rebuilt as new bitmaps when the
+  glow level changes.
+- Glow drawing technique (`drawGlow`): non-overlapping scanline rings with
+  `DrawRect(x, y, w, 1)`, so each pixel is written once onto a transparent
+  bitmap. Do NOT use `SetAlphaEnable(false)` on the target to "write exact
+  alpha": brs-engine then writes opaque pixels (firmware behavior
+  unverified). `DrawLine` scanlines band in the simulator (antialiased
+  half-pixel strokes); `DrawRect` is pixel-exact.
 - **Population (v0.6.0):** fish come and go freely: they enter from an edge,
   swim across and exit (non-schoolers also flip direction now and then).
   The v0.5.0 turn-around-at-edges behavior was reverted at Joshua's request.
@@ -69,9 +69,9 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
 - Light bucket (1.0 / 0.8 / 0.6) dims fish at bitmap creation (part of the
   pool key; old-light entries are dropped on release) and seaweed (rebaked
   into new strips, 5 frames of sway per tick). Glow level (day / twilight /
-  night) sets halo, plankton-speck and orb intensity (subtle by day,
-  strongest at night). On a bucket change, `dayMaintenance` re-skins one
-  thing per frame (seaweed strip chunk, glow color, one fish or one halo),
+  night) picks the particle look (marine snow by day, bioluminescent
+  sparkle at night). On a bucket change, `dayMaintenance` re-skins one
+  thing per frame (seaweed strip chunk, the particle kit, or one fish),
   always into NEW bitmaps.
 - **Debug override:** `dayCycleDebug()` returns `{ forceHour, hoursPerSecond }`
   (default `-1, 0` = real clock). Pin a phase with e.g. `forceHour: 23.0`,

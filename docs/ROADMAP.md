@@ -59,9 +59,10 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 ## Art direction notes
 
 - **"Snorkeling in Hawaii":** color comes from the fish, coral and plants,
-  not glow effects. Fish halos are removed per this direction. Note: the
-  halo code from v0.5.0 (toned down by day in v0.6.0) is still in the
-  v0.6.0 build; taking it out is a separate change.
+  not glow effects. Per this direction, v0.6.1 **removed the fish halos**
+  and the neon orbs/rainbow plankton. Daytime particles are now faint
+  neutral marine snow, and night has a sparse, subtle blue-green
+  bioluminescent sparkle.
 - **Fish come and go freely:** they enter from an edge, swim across and
   exit. The v0.5.0 turn-around-at-edges behavior was reverted in v0.6.0,
   and faster low-population respawn keeps the tank lively.
@@ -89,6 +90,8 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   smooth blends, moonbeam, fish dimmed + bioluminescent glow at night,
   glow subtler by day); fish come and go freely again with faster
   low-population respawn. Awaiting on-device check.
+- [ ] v0.6.1 — halos and neon orbs removed (art direction); marine snow by
+  day, sparse blue-green bioluminescence at night. Awaiting on-device check.
 - [ ] Next visual features: caustics, neon coral
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
