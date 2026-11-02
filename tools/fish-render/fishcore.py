@@ -150,6 +150,9 @@ def raster_poly(poly, xs0, ys1, ppu, shape):
 
 class FishRenderer:
     def __init__(self, spec, ss=4):
+        spec = dict(spec)
+        if 'eye' in spec:   # v3: slightly larger eyes read as more lifelike at 75-150 px
+            e = dict(spec['eye']); e['r'] = e['r'] * spec.get('eye_scale', 1.12); spec['eye'] = e
         self.sp = spec
         self.ss = ss
         self._setup_grid()
@@ -210,6 +213,9 @@ class FishRenderer:
     scale_rnd, eye_de, mask(poly), ppu."""
 
     def __init__(self, spec, ss=4):
+        spec = dict(spec)
+        if 'eye' in spec:   # v3: slightly larger eyes read as more lifelike at 75-150 px
+            e = dict(spec['eye']); e['r'] = e['r'] * spec.get('eye_scale', 1.12); spec['eye'] = e
         self.sp = spec
         self.ss = ss
         self._setup_grid()
@@ -384,6 +390,7 @@ class FishRenderer:
             a_ray = min(1.0, a_mem + f.get('ray_alpha', 0.18))
             a = a_mem + (a_ray - a_mem) * ray
             a = a * (0.6 + 0.4 * edge_fade)
+            a = a * (1 - f.get('edge_clear', sp.get('fin_edge_clear', 0.25)) * tr_ ** 1.5 * (1 - ray * 0.5))
             fray = f.get('fray', 0.55) * (1 - smoothstep(0.0, 0.018, dist_in)) * (1 - r1 ** 2)
             a = a * (1 - fray)
             # fin root is fleshy and opaque
@@ -403,9 +410,13 @@ class FishRenderer:
         seam = 1 - sc.get('seam', 0.08) * (1 - smoothstep(0.0, 0.14, self.scale_edge)) * smask
         var = 1 + sc.get('var', 0.06) * (srnd - 0.5) * smask
         drift = np.stack([fbm(X, Y, 4, 2, 50 + k) for k in range(3)], -1) - 0.5
-        mot = 1 + sp.get('mottle', 0.07) * (fbm(X, Y, 22, 3, 3) - 0.5)
-        alb_body = alb * (seam * var * mot)[..., None] * (1 + sp.get('drift', 0.10) * drift)
+        mot = 1 + sp.get('mottle', 0.11) * (fbm(X, Y, 22, 3, 3) - 0.5)
+        alb_body = alb * (seam * var * mot)[..., None] * (1 + sp.get('drift', 0.14) * drift)
         alb_body = alb_body * (1 - 0.12 * self.lateral)[..., None]
+        # v3: countershading - darker dorsum, paler belly (multiplicative, keeps pattern hues)
+        cs = sp.get('countershade', 0.26)
+        csf = 1 - cs * smoothstep(-0.2, 0.9, v) + 0.6 * cs * smoothstep(-0.1, -0.9, v)
+        alb_body = alb_body * np.where(body_a > 0, csf, 1.0)[..., None]
 
         # ---------- composite rest layers (premultiplied over)
         A = np.zeros(self.shape, np.float32)
@@ -442,10 +453,10 @@ class FishRenderer:
         for fl in fin_layers:
             fl['a'] = fl['a'] + (fl['m'] - fl['a']) * 0.85 * smoothstep(0.5, 0.1, lum)
         for fl in [f for f in fin_layers if not f['front']]:
-            ray_dark = 1 - 0.07 * fl['rays']
+            ray_dark = 1 - 0.16 * fl['rays']
             over(fl['a'], alb * (ray_dark * memb)[..., None], fl['z'] + near_body, fl['transl'], 0.22, 30.0,
                  np.maximum(fl['t'], 0.05))
-        gloss = sp.get('gloss', 0.28)
+        gloss = sp.get('gloss', 0.2)
         # some scales glint (guanine platelets), most don't
         glint = 1 + sc.get('glint', 0.8) * smask * (srnd ** 6)
         ks_body = gloss * glint * (1 - eye_m) + 1.4 * eye_m
@@ -464,8 +475,9 @@ class FishRenderer:
         # AO: fins slightly darker near the body, body darker toward silhouette
         bodyblur = ndimage.gaussian_filter(body_a, 0.06 * self.ppu)
         ao = 1 - 0.2 * bodyblur * (1 - body_a)
-        ao = ao * (1 - 0.16 * body_a * (1 - smoothstep(0, 0.6, zb / (wfull.max() + 1e-6))))
-        self.rest = dict(WET=fbm(X, Y, 30, 3, 17), A=A, ALB=ALB, Z=Z, TR=TR, KS=KS, SH=SH, AO=ao, FT=FT)
+        ao = ao * (1 - sp.get('edge_ao', 0.24) * body_a * (1 - smoothstep(0, 0.6, zb / (wfull.max() + 1e-6))))
+        irid = sp.get('irid', 0.0) * body_a * (0.6 + 0.4 * fbm(X, Y, 18, 2, 23)) * (0.7 + 0.6 * smask * srnd)
+        self.rest = dict(WET=fbm(X, Y, 30, 3, 17), A=A, ALB=ALB, Z=Z, TR=TR, KS=KS, SH=SH, AO=ao, FT=FT, IR=irid)
 
         Zs = ndimage.gaussian_filter(Z, 0.45 * self.ss)
         gy, gx = np.gradient(Zs)
@@ -477,7 +489,7 @@ class FishRenderer:
         inside = A > 0.02
         if inside.any():
             _, (iy, ix) = ndimage.distance_transform_edt(~inside, return_indices=True)
-            for k in ('WET', 'ALB', 'N', 'TR', 'KS', 'SH', 'AO', 'Z', 'FT'):
+            for k in ('WET', 'ALB', 'N', 'TR', 'KS', 'SH', 'AO', 'Z', 'FT', 'IR'):
                 self.rest[k] = self.rest[k][iy, ix]
 
         # ---- pectoral fin: separate animated, mostly clear layer
@@ -523,7 +535,7 @@ class FishRenderer:
         body = sw.get('body', 0.02)
         s = np.linspace(self.xs0, self.xs1, 4000)
         q = np.clip((s - pivot) / (1.2 - pivot), 0, None)
-        env = head + body * q + amp * q ** 2
+        env = head + body * q + amp * q ** sw.get('pow', 2.0)
         zl = env * np.sin(2 * np.pi * (s / lam - t))
         ip = np.argmin(np.abs(s - pivot))
         zl = zl - zl[ip]
@@ -556,6 +568,7 @@ class FishRenderer:
         ALB = np.stack([samp(R['ALB'][..., i]) for i in range(3)], -1)
         N = np.stack([samp(R['N'][..., i]) for i in range(3)], -1)
         TR, KS, SH, AO, FT = (samp(R[k_]) for k_ in ('TR', 'KS', 'SH', 'AO', 'FT'))
+        self._ir = samp(R['IR'])
         self._wet = samp(R['WET'])
         # bend: rotate normals about the vertical axis by local angle; fins add a
         # travelling ripple (membrane flexing) that grows toward their edges
@@ -594,7 +607,9 @@ class FishRenderer:
             Np /= np.linalg.norm(Np, axis=-1, keepdims=True) + 1e-9
             ones = np.ones_like(Ap)
             self._wet = ones * 0.5
+            ir_save = self._ir; self._ir = ones * 0
             rgbp = self._shade(ALBp, Np, ones * pc['transl'], ones * 0.25, ones * 40, ones)
+            self._ir = ir_save
             sh = ndimage.gaussian_filter(Ap, 0.012 * self.ppu)
             sh = np.roll(sh, int(0.01 * self.ppu), axis=0)
             prgb = prgb * (1 - 0.18 * sh * A)[..., None]
@@ -605,7 +620,13 @@ class FishRenderer:
         down = lambda a: a.reshape(H, ss, W, ss, *a.shape[2:]).mean(axis=(1, 3))
         A_d = down(A); P_d = down(prgb)
         rgb_d = P_d / np.maximum(A_d[..., None], 1e-6)
-        rgb_d = lin_to_srgb(self._tone(rgb_d))
+        rgb_d = self._tone(rgb_d)
+        # underwater grade: slight desaturation and blue-green cast so fish sit in the water
+        lum = (rgb_d @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
+        g = self.sp.get('grade', 0.6)
+        rgb_d = rgb_d + g * 0.10 * (lum - rgb_d)
+        rgb_d = rgb_d * (1 + g * (np.array([0.93, 1.0, 1.04]) - 1))
+        rgb_d = lin_to_srgb(np.clip(rgb_d, 0, 1))
         out = np.dstack([rgb_d, A_d])
         out = np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8)
         out[A_d < 1 / 255.0] = 0
@@ -620,7 +641,7 @@ class FishRenderer:
         sky = np.array([0.55, 0.74, 0.86]) * 0.55
         gnd = np.array([0.50, 0.50, 0.44]) * 0.28
         ndl = N @ L
-        wrap = 0.35
+        wrap = 0.2
         diff = np.clip((ndl + wrap) / (1 + wrap), 0, 1)
         hemi = 0.5 + 0.5 * N[..., 1]
         amb = sky * hemi[..., None] + gnd * (1 - hemi)[..., None]
@@ -634,7 +655,17 @@ class FishRenderer:
         col += alb * (sun * trans[..., None]) * (1 - 0.5 * diff[..., None])
         col += (alb * alb) * sun * (0.22 * (1 - diff) * (1 - TR))[..., None] * AO[..., None]
         col += sun * spec[..., None] * (0.5 + 0.5 * AO[..., None])
-        col += sky * 0.2 * fres[..., None]
+        col += sky * 0.08 * fres[..., None] * (1 - 0.7 * TR)[..., None]
+        # water ambient: shadowed side picks up the blue-green of the surrounding water
+        col += alb * np.array([0.05, 0.12, 0.16]) * ((1 - diff) * AO)[..., None]
+        # broad satin sheen of wet skin
+        col += sun * (0.05 * np.clip(N @ Hh, 0, 1) ** 6 * (1 - TR))[..., None]
+        # iridescence (wrasse, parrotfish...): angle-dependent blue-violet/green sheen
+        ir = getattr(self, '_ir', None)
+        if ir is not None:
+            tt = np.clip(0.5 + 0.9 * N[..., 1] + 0.6 * N[..., 0], 0, 1)
+            ic = np.array([0.10, 0.45, 0.55])[None, None, :] * (1 - tt[..., None]) + np.array([0.45, 0.25, 0.75])[None, None, :] * tt[..., None]
+            col += ic * (ir * (0.35 + 0.65 * ndh ** 3) * 0.35)[..., None]
         return col
 
     @staticmethod

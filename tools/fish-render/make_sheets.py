@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the channel's fish sprite sheets from the renderer output.
 
-usage: python make_sheets.py [--frames 4] [--render-out build] [--dest ../../images/fish] [--skip-render]
+usage: python make_sheets.py [--frames 6] [--render-out build] [--dest ../../images/fish] [--skip-render]
 
 1. Runs render.py --frames N into --render-out (unless --skip-render).
 2. Downscales every frame to TARGET_W (premultiplied Lanczos), then writes,
@@ -47,7 +47,7 @@ def downscale(fr, tw):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--frames', type=int, default=4)
+    ap.add_argument('--frames', type=int, default=6)
     ap.add_argument('--render-out', default=os.path.join(HERE, 'build'))
     ap.add_argument('--dest', default=os.path.normpath(os.path.join(HERE, '..', '..', 'images', 'fish')))
     ap.add_argument('--skip-render', action='store_true')
