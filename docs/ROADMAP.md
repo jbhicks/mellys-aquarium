@@ -120,6 +120,15 @@ Fish realism pass (v0.9.0), done:
 - [x] Swim: tail-driven beat for tangs/butterflies, stronger pectoral
   rowing for wrasse/parrotfish; 6-frame swim cycle (was 4).
 
+Photo-real fish (v0.10.0), done:
+- [x] All 11 species replaced by photoreal generated side-profile images
+  (generated with real reference photos for pattern accuracy), keyed off a
+  solid background, warped offline into 6-frame swim loops
+  (`tools/fish-photo/`): tail-driven beat with tail foreshortening for
+  tangs/butterflyfish/idol/triggerfish/anthias, lighter body wave plus a
+  small pectoral rowing rotation for wrasse/parrotfish/puffer, dorsal/anal
+  margin flutter, mild reef colour grade. Same sheet sizes/format as v0.9.0.
+
 Remaining scenery weaknesses:
 - Lobe coral mounds still have fairly steep sides and a smooth overall form.
 - Rock shelves can read slightly too regular/stacked; coralline colour is
@@ -202,6 +211,8 @@ Remaining scenery weaknesses:
 - [ ] v0.9.0 — fish realism pass: countershading, water bounce, iridescence,
   ray-striated translucent fins, larger eyes with catchlights, species
   weak-spot fixes, 6-frame swim cycle. Awaiting on-device check.
+- [ ] v0.10.0 — photo-real fish: generated photoreal sprites, chroma-key
+  cutout, offline 2D swim warp. Awaiting on-device check.
 - [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
