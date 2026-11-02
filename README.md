@@ -43,3 +43,10 @@ python tools/package.py
 3. Select it: Settings → Theme → Screensavers → Aquarium.
 
 Any key press exits the screensaver.
+
+## Docs
+
+- [docs/ROADMAP.md](docs/ROADMAP.md) — the plan: 3D-look fish, swim
+  animation, coral/rocks/sand, creature behavior
+- [docs/DEVNOTES.md](docs/DEVNOTES.md) — architecture, BrightScript gotchas,
+  device inventory, deploy/debug commands

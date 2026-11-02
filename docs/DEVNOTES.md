@@ -1,0 +1,92 @@
+# Development Notes
+
+## Architecture
+
+Single-file BrightScript channel (`source/main.brs`) using the classic 2D API:
+`roScreen` (double-buffered) + `roCompositor` + `roSprite`. Chosen over
+SceneGraph deliberately: it maps 1:1 to a game loop, is fast enough for ~25
+sprites at 30 fps, and runs in the brs-engine simulator for local testing.
+
+- Entry points: `RunScreenSaver()` (screensaver) and `RunUserInterface()`
+  (channel launch) both call `runAquarium()`.
+- Fish are pre-rendered `roBitmap`s (one per direction) moved as sprites;
+  bitmap generation happens at spawn time (~50–150 draw ops, amortized fine).
+- Per frame the code only calls `sprite.MoveTo()`, `compositor.DrawAll()`,
+  plus cheap direct draws (seaweed, clock). No per-frame allocation.
+- `species` array holds randomized trait bags (HSV color, proportions,
+  stripes/spots, dorsal, tail shape); individuals render from a species with
+  size jitter. Fish spawn at screen edges, sometimes flip direction, and are
+  destroyed off-screen when their `maxAge` expires. Species pool capped at 8.
+
+## BrightScript gotchas learned (cost us real debugging time)
+
+1. **Identifiers are case-insensitive.** A local `w` silently overwrites an
+   existing `W` in the same scope. `bsc` lint does NOT flag this. Prefix
+   locals (`fw`, `fh`) anywhere near single-letter uppercase vars.
+2. **`roBitmap.DrawEllipse` is not portable** — missing in brs-engine and not
+   worth relying on for firmware differences. We use a scanline-fill
+   `fillEllipse()` implemented with `DrawLine`.
+3. **`roDateTime.ToLocalTime()` takes no arguments** (runtime Type Mismatch
+   if you pass one, e.g. `ToLocalTime(true)`).
+4. **Integer overflow in color math**: `(r*256+g)*65536+...` overflows signed
+   32-bit when r > 127. Build colors with bit shifts (`<<`, `or`) instead —
+   see `rgb()`.
+5. `Rnd(0)` returns float [0,1); `Rnd(n)` returns int 1..n.
+6. Message loop: `port.GetMessage()` is non-blocking and returns `invalid`
+   when empty; screensavers must exit on any `roUniversalControlEvent`.
+
+## Local toolchain
+
+- Lint: `npx -p brighterscript bsc --project bsconfig.json`
+- Headless run: `npx brs-node dist/aquarium.zip -a 100` (ASCII screen; `-d`
+  drops into the micro debugger on crash — this caught gotchas #2 and #3).
+- Visual run: https://lvcabral.com/brs → Start TV → Open ZIP. Debug prints go
+  to the browser DevTools console.
+- Package: `python tools/package.py` → `dist/aquarium.zip` (manifest at zip
+  root is mandatory).
+- Icons/splash: `python tools/make_images.py` (pure-stdlib PNG writer).
+
+## Device inventory (home LAN, as of 2026-11-02)
+
+| IP | Name | Hardware | Roku OS | Dev mode |
+|----|------|----------|---------|----------|
+| 192.168.1.142 | Living Room TV | TCL 65S535 Roku TV (65") | 16.0.4 | pending |
+| 192.168.1.190 | Kitchen TV | TCL 55S403 Roku TV (55") | 16.0.4 | pending |
+| 192.168.1.158 | Melly's Roku | Streaming Stick Plus 3830R | 15.3.4 | **enabled** |
+| 192.168.1.244 | Bedroom Roku | Streaming Stick 4K 3820R2 | 15.3.4 | pending |
+| 192.168.1.211 | SHIELD | NVIDIA SHIELD Android TV | — | n/a (not Roku) |
+
+Dev credentials: username `rokudev`, password set per device at enable time
+(kept out of git; store in your password manager).
+
+## Deploy / debug on hardware
+
+```bash
+# sideload (digest auth)
+curl --digest -u rokudev:<password> \
+  -F "mysubmit=Install" -F "archive=@dist/aquarium.zip" \
+  http://<ip>/plugin_install
+
+# launch the sideloaded channel
+curl -X POST http://<ip>:8060/launch/dev
+
+# verify what is running
+curl http://<ip>:8060/query/active-app
+
+# BrightScript debug console (prints, crashes, `stop` breakpoints)
+telnet <ip> 8085
+```
+
+Enabling dev mode (physical remote): Home ×3, Up ×2, Right, Left, Right,
+Left, Right → Enable installer and restart → accept agreement → set password.
+
+**ECP keypress is 403-blocked on this LAN** ("Control by mobile apps" =
+Disabled). `/query/*` and `/launch/*` work; `/keypress/*` does not. To
+unblock: Settings → System → Advanced system settings → Control by mobile
+apps → Default. Until then, selecting the sideloaded Aquarium as the active
+screensaver (Settings → Theme → Screensavers) must be done with the remote.
+
+## Network discovery scripts
+
+The SSDP/mDNS/ECP scanners used to build the device inventory live in
+`../net-inventory/` (not part of this repo).
