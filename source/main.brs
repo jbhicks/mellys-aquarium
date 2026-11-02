@@ -69,17 +69,29 @@ function alphaColor(color as integer, a as integer) as integer
 end function
 
 ' Filled ellipse via horizontal scanlines (portable across firmware/simulators).
+' All coordinates clamped to target bounds: out-of-bounds draws are merely
+' clipped in the simulator but can fault the graphics driver on hardware.
 sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, ry as integer, color as integer)
     if rx < 1 then rx = 1
     if ry < 1 then ry = 1
+    maxW = target.GetWidth() - 1
+    maxH = target.GetHeight() - 1
     for dy = -ry to ry
-        t = dy / (ry * 1.0)
-        halfW = int(rx * Sqr(1.0 - t * t))
-        target.DrawLine(cx - halfW, cy + dy, cx + halfW, cy + dy, color)
+        yy = cy + dy
+        if yy >= 0 and yy <= maxH then
+            t = dy / (ry * 1.0)
+            halfW = int(rx * Sqr(1.0 - t * t))
+            x0 = cx - halfW
+            x1 = cx + halfW
+            if x0 < 0 then x0 = 0
+            if x1 > maxW then x1 = maxW
+            if x1 >= x0 then target.DrawLine(x0, yy, x1, yy, color)
+        end if
     end for
 end sub
 
 ' Scanline triangle fill; vertices need not be sorted.
+' Coordinates clamped to target bounds (see fillEllipse note).
 sub fillTriangle(target as object, x0 as float, y0 as float, x1 as float, y1 as float, x2 as float, y2 as float, color as integer)
     if y1 < y0 then
         tx = x0 : ty = y0 : x0 = x1 : y0 = y1 : x1 = tx : y1 = ty
@@ -92,28 +104,36 @@ sub fillTriangle(target as object, x0 as float, y0 as float, x1 as float, y1 as 
     end if
     totalH = y2 - y0
     if totalH < 0.5 then return
+    maxW = target.GetWidth() - 1
+    maxH = target.GetHeight() - 1
     for yy = int(y0) to int(y2)
-        t = (yy - y0) / totalH
-        xa = x0 + (x2 - x0) * t
-        if yy < y1 then
-            segH = y1 - y0
-            if segH < 0.5 then
-                xb = x1
+        if yy >= 0 and yy <= maxH then
+            t = (yy - y0) / totalH
+            xa = x0 + (x2 - x0) * t
+            if yy < y1 then
+                segH = y1 - y0
+                if segH < 0.5 then
+                    xb = x1
+                else
+                    xb = x0 + (x1 - x0) * ((yy - y0) / segH)
+                end if
             else
-                xb = x0 + (x1 - x0) * ((yy - y0) / segH)
+                segH = y2 - y1
+                if segH < 0.5 then
+                    xb = x1
+                else
+                    xb = x1 + (x2 - x1) * ((yy - y1) / segH)
+                end if
             end if
-        else
-            segH = y2 - y1
-            if segH < 0.5 then
-                xb = x1
-            else
-                xb = x1 + (x2 - x1) * ((yy - y1) / segH)
+            if xb < xa then
+                tmp = xa : xa = xb : xb = tmp
             end if
+            ix0 = int(xa)
+            ix1 = int(xb)
+            if ix0 < 0 then ix0 = 0
+            if ix1 > maxW then ix1 = maxW
+            if ix1 >= ix0 then target.DrawLine(ix0, yy, ix1, yy, color)
         end if
-        if xb < xa then
-            tmp = xa : xa = xb : xb = tmp
-        end if
-        target.DrawLine(int(xa), yy, int(xb), yy, color)
     end for
 end sub
 
