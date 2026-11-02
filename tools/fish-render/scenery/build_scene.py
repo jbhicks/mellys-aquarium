@@ -9,6 +9,7 @@ from scenecore import Layer, Elem, water_rgb_lin, smoothstep, fbm, value_noise, 
 import elements as E
 import plants as P
 import rocks as K
+import plants_photo as PP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out'); PREV = os.path.join(HERE, '..', 'preview')
@@ -75,8 +76,7 @@ def build_mid():
     a(K.reef_rock(260, 100, 3, 31, crust=0.4, turf=0.5), 330, 600, fog=0.5)
     a(K.reef_rock(230, 90, 3, 32, crust=0.5, turf=0.4), 740, 610, fog=0.5)
     a(E.lobe_coral(150, 90, 3, 33), 30, 590, fog=0.4, base=12, settle=16)
-    a(E.sea_fan(70, 80, 3, 35, '#b0563a'), 430, 560, fog=0.45, base=6, settle=10)
-    a(E.sea_fan(110, 125, 3, 34, '#8a3e7a'), 900, 470, fog=0.42, base=8, settle=14)
+    # v0.11.0: procedural sea fans removed (replaced by photo limu, see PHOTO_BAKES / sprites)
     # cluster A
     a(K.reef_rock(300, 130, 3, 21, crust=0.6, turf=0.4), 160, 588)
     a(E.lobe_coral(170, 95, 3, 22), 185, 520, base=12, settle=20)
@@ -84,12 +84,10 @@ def build_mid():
     a(E.sponge(30, 14, 3, 201, '#d8a428'), 230, 660)
     a(E.sponge(22, 11, 3, 202, '#d0682c'), 380, 642)
     a(E.collector_urchin(34, 3, 24), 300, 650, base=3)
-    a(E.halimeda(50, 45, 3, 25), 420, 662, base=6)
     # cluster B
     a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
     a(K.reef_rock(160, 80, 3, 27, crust=0.6, turf=0.35), 690, 635)
     a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
-    a(E.codium(55, 50, 3, 29), 650, 670, base=6)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
     # cluster C
     a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
@@ -104,13 +102,11 @@ def build_fg_l():
     lay.add(G(K.reef_rock, 345, 200, zf, 3, 61, crust=0.55, turf=0.55, crevices=[((118 + 45) * 0.75, (587 - 522) * 0.75, 32, 8)]), -45, 522)
     lay.add(G(E.lobe_coral, 115, 66, zf, 3, 67), 15, 575, base=12, settle=20)
     lay.add(G(E.cauliflower, 128, 104, zf, 3, 63, palette=('#c8b08c', '#e0ccb0', '#8c5a90')), 150, 470, base=14, settle=26)
-    lay.add(G(E.codium, 56, 52, zf, 3, 62), 268, 560, base=6, settle=10)
     lay.add(G(E.brain_mound, 70, 48, zf, 3, 68), 120, 600, base=10)
     lay.add(G(E.sponge, 44, 20, zf, 3, 69, '#d8a428'), 40, 650)
     lay.add(G(E.sponge, 34, 16, zf, 3, 70, '#d26a2a'), 230, 640)
     lay.add(Gu(E.collector_urchin, 48, zf, 3, 64), 80, 668, base=3)
     lay.add(Gu(E.pencil_urchin, 64, zf, 3, 65), 200, 655, base=3)
-    lay.add(G(E.halimeda, 62, 54, zf, 3, 66), 270, 668, base=6)
     return lay
 
 def build_fg_r():
@@ -119,14 +115,12 @@ def build_fg_r():
     e = G(K.reef_rock, 440, 185, zf, 3, 71, crust=0.5, turf=0.55, n=3, overhang=0.9)
     lay.add(e, 880, 532)
     lay.add(G(E.cauliflower, 92, 78, zf, 3, 77, palette=('#b89878', '#d4b498')), 1195, 480, base=12, settle=20)
-    lay.add(G(E.halimeda, 60, 50, zf, 3, 74), 1235, 500, base=6, settle=10)
     lay.add(G(E.finger_coral, 115, 88, zf, 3, 72), 935, 480, base=12, settle=20)
     lay.add(G(E.lobe_coral, 180, 100, zf, 3, 73), 1050, 470, base=12, settle=20)
     lay.add(G(E.montipora, 110, 64, zf, 3, 78, palette=('#86684a', '#d0b890')), 1110, 590, base=10)
     lay.add(G(E.sponge, 40, 18, zf, 3, 79, '#d26a2a'), 985, 640)
     lay.add(G(E.sponge, 36, 17, zf, 3, 80, '#dcae30'), 1220, 625)
     lay.add(Gu(E.collector_urchin, 44, zf, 3, 75), 1040, 645, base=3)
-    lay.add(G(E.codium, 56, 52, zf, 3, 76), 1170, 650, base=6)
     return lay
 
 def alpha_screen(lays):
@@ -227,30 +221,68 @@ def build_floor(occ):
     return lay, dark
 
 # ------------------------------------------------------------------ sprites
+# v0.11.0: photo-real plants (plants_photo.py).  name -> plant cutout + sway parameters.
+#   h: plant height (px), amp: tip sway as fraction of height, fog/row: layer fog at screen row,
+#   ground: 'sand' | 'crevice' | None -> texture strip over the base, shadow: contact shadow.
 SPRITES = {
-    # name: (generator, w, h, ss, fog, screen row for fog, seed, kwargs)
-    'seagrass': (P.seagrass, 110, 96, 4, 0.25, 612, 101, {}),
-    'limu_a': (P.limu, 74, 156, 4, 0.08, 372, 102, {}),
-    'limu_b': (P.limu, 64, 128, 4, 0.32, 552, 103, {'stems': 2}),
-    'anemone': (P.glass_anemones, 100, 46, 4, 0.06, 540, 104, {}),
+    'seagrass': dict(plant='seagrass', h=90, amp=0.15, lag=1.3, colvar=0.45, fog=0.22, row=660, ground='sand', shadow=0.45, seed=101),
+    'limu_a': dict(plant='sargassum', h=150, amp=0.10, lag=1.0, colvar=0.35, fog=0.08, row=480, ground=None, shadow=0.0, seed=102),
+    'limu_b': dict(plant='sargassum', h=100, amp=0.11, lag=1.0, colvar=0.35, fog=0.38, row=560, ground=None, shadow=0.0, seed=103, flip=True),
+    'anemone': dict(plant='aiptasia', h=40, amp=0.06, lag=0.6, colvar=0.6, fog=0.06, row=585, ground='crevice', shadow=0.35, seed=104, pulse=0.035),
 }
+# Instances are given by their BASE point; y may be ('surf', layer, sink, search_y) so the base
+# is attached to the actual rock surface of that layer (it grows from behind the rock lip).
 INSTANCES = [
-    # sprite, x, y (frame top-left before trimming), frame offset, slot
-    ('limu_b', 523, 560, 4, 'behind_mid'),
-    ('limu_b', 1043, 552, 9, 'behind_mid'),
-    ('seagrass', 470, 616, 0, 'front_mid'),
-    ('seagrass', 560, 630, 5, 'front_mid'),
-    ('anemone', 68, 546, 0, 'fg'),
-    ('limu_a', 888, 376, 2, 'fg'),
+    # sprite, base x, base y, frame offset, slot
+    ('limu_b', 452, ('surf', 'mid_reef', 7, 540), 4, 'behind_mid'),
+    ('limu_b', 905, ('surf', 'mid_reef', 7, 540), 9, 'behind_mid'),
+    ('limu_b', 560, ('surf', 'mid_reef', 7, 600), 1, 'behind_mid'),
+    ('seagrass', 478, 703, 0, 'front_mid'),
+    ('seagrass', 540, 709, 5, 'front_mid'),
+    ('limu_a', 1000, ('surf', 'fg_right', 9, 565), 2, 'front_mid'),
+    ('anemone', 120, 592, 0, 'fg'),
+]
+# static photo plants baked into the layers: layer, plant, base x, height, fog, search_y, flip
+PHOTO_BAKES = [
+    ('mid_reef', 'halimeda', 432, 34, 0.32, 630, False),
+    ('mid_reef', 'codium', 662, 40, 0.30, 640, False),
+    ('mid_reef', 'padina', 372, 26, 0.32, 600, False),
+    ('mid_reef', 'halimeda', 948, 30, 0.36, 545, True),
+    ('fg_left', 'codium', 226, 50, 0.06, 580, False),
+    ('fg_left', 'halimeda', 262, 44, 0.06, 620, True),
+    ('fg_left', 'padina', 40, 34, 0.06, 510, False),
+    ('fg_right', 'halimeda', 1252, 42, 0.06, 528, False),
+    ('fg_right', 'codium', 1186, 46, 0.06, 514, True),
+    ('fg_right', 'padina', 1062, 34, 0.06, 560, False),
 ]
 
 TRIM = {}
+BASEOFF = {}
 
-def render_sprite(name, t):
-    fn, w, h, ss, fog, row, seed, kw = SPRITES[name]
-    lay = Layer(name, 0, row, w, h, ss=ss, fog=fog, sky_occ=0.25)
-    lay.add(fn(w, h, ss, t, seed=seed, **kw), 0, row, ao_k=0.03)
-    return lay.render()
+def ground_sampler(kind, static, bx, by):
+    """fn(h, w) -> linear RGB patch (sprite-sized) of the ground the base sits in."""
+    if kind == 'sand':
+        x, y, arr = static['sand_floor']
+        def fn(h, w, ss=3):
+            sub = arr[max(0, by - y - h // ss):by - y + 2, max(0, bx - x - w // (2 * ss)):bx - x + w // (2 * ss) + 1, :3]
+            m = srgb_to_lin(sub.reshape(-1, 3).astype(np.float32) / 255).mean(0)
+            n = fbm(*np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)), 1 / 5, 3, 33)
+            return (m[None, None] * (0.8 + 0.4 * n)[..., None]).astype(np.float32)
+        return fn
+    if kind == 'crevice':
+        return lambda h, w, ss=3: np.zeros((h, w, 3), np.float32) + srgb_to_lin(np.array([0.10, 0.09, 0.09], np.float32))
+    return None
+
+def render_sprite_frames(name, static, inst_base):
+    d = SPRITES[name]; ss = 3
+    pm, base = PP.load(d['plant'], d['h'], flip=d.get('flip', False), ss=ss)
+    frames, b2 = PP.sway_frames(pm, base, NFR, amp=d['amp'], lag=d['lag'], colvar=d['colvar'], seed=d['seed'], pulse=d.get('pulse', 0.0))
+    if d['ground'] or d['shadow']:
+        frames = PP.root(frames, b2, ground_sampler(d['ground'], static, *inst_base) if d['ground'] else None,
+                         shadow=d['shadow'], cover=2.5 if d['ground'] == 'sand' else 5, ss=ss, seed=d['seed'])
+    frames = PP.fog_frames(frames, d['row'], d['fog'])
+    u8 = [PP.to_u8(f, ss) for f in frames]
+    return u8, (b2[0] / ss, b2[1] / ss)
 
 # ------------------------------------------------------------------ helpers
 def crop_alpha(lay, arr):
@@ -289,7 +321,7 @@ def over(dst, src, x, y, mul=None):
 
 def fish_frame(name, side, frame=0):
     im = np.array(Image.open(f'{FISH}/{name}_{side}.png').convert('RGBA'))
-    fw = im.shape[1] // 4
+    fw = im.shape[1] // 6
     return im[:, frame * fw:(frame + 1) * fw]
 
 FISH_PLACES = [
@@ -320,7 +352,7 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None):
     L('bg_reef'); L('sand_floor'); S('behind_mid'); L('mid_reef'); S('front_mid')
     if fish:
         for nm, side, x, y, sl in FISH_PLACES:
-            over(img, fish_frame(nm, side, frame % 4), x, y, fmul)
+            over(img, fish_frame(nm, side, frame % 6), x, y, fmul)
     L('fg_left'); L('fg_right'); S('fg')
     out = lin_to_srgb(np.clip(img, 0, 1))
     return (out * 255 + 0.5).astype(np.uint8)
@@ -332,6 +364,12 @@ def main():
     for fn in (build_bg, build_mid, build_fg_l, build_fg_r):
         lay = fn(); arr = lay.render(); lays[lay.name] = (lay, arr)
         print(lay.name, 'done', round(time.time() - t0, 1)); sys.stdout.flush()
+    if os.environ.get('DUMP_PRE'):
+        for nm,(lay,arr) in lays.items(): np.save(f'/tmp/pre_{nm}.npy', arr); print('pre', nm, lay.ox, lay.oy)
+    for lname, plant, bx, ph, fog, sy, flip in PHOTO_BAKES:
+        lay, arr = lays[lname]
+        arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip)
+        lays[lname] = (lay, arr); print('baked', plant, 'into', lname, 'base', bxy)
     occ = alpha_screen([lays['mid_reef'], lays['fg_left'], lays['fg_right']])
     fl, dark = build_floor(occ)
     lays[fl.name] = (fl, fl.render(extra_dark=dark)); print('floor done', round(time.time() - t0, 1))
@@ -339,13 +377,26 @@ def main():
     for nm, (lay, arr) in lays.items():
         x, y, c = crop_alpha(lay, arr); static[nm] = (x, y, c)
         Image.fromarray(c, 'RGBA').save(f'{OUT}/{nm}.png', optimize=True)
+    # resolve instance base points against the rendered layers
+    global INSTANCES
+    res = []
+    for nm, bx, by, off, sl in INSTANCES:
+        if isinstance(by, tuple):
+            _, lname, sink, sy = by
+            lay, arr = lays[lname]
+            yy = PP.surface_y(arr, lay.ox, lay.oy, bx, sy)
+            by = (yy if yy is not None else 700) + sink
+        res.append((nm, int(bx), int(by), off, sl)); print('instance', nm, bx, by, sl)
+    INSTANCES = res
     sprites = {}
     for nm in SPRITES:
-        fr = [render_sprite(nm, f / NFR) for f in range(NFR)]
+        first = next(i for i in INSTANCES if i[0] == nm)
+        fr, boff = render_sprite_frames(nm, static, (first[1], first[2]))
+        BASEOFF[nm] = boff
         ua = np.max([f[..., 3] for f in fr], axis=0)
         ys_, xs_ = np.nonzero(ua > 0)
         y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs_.min(), xs_.max() + 1
-        TRIM[nm] = (int(x0), int(y0))
+        TRIM[nm] = (int(round(-BASEOFF[nm][0])) + int(x0), int(round(-BASEOFF[nm][1])) + int(y0))   # base-relative
         sprites[nm] = [f[y0:y1, x0:x1] for f in fr]
         sheet = np.concatenate(sprites[nm], axis=1)
         Image.fromarray(sheet, 'RGBA').save(f'{OUT}/{nm}_sheet.png', optimize=True)

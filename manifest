@@ -1,7 +1,7 @@
 title=Aquarium
 subtitle=An open aquarium screensaver inspired by the SereneScreen classic
 major_version=0
-minor_version=10
+minor_version=11
 build_version=0
 ui_resolutions=hd,fhd
 supports_input_launch=1
