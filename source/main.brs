@@ -427,14 +427,25 @@ end function
 
 ' Create one fish. If atEdge is false the fish starts somewhere inside the
 ' tank (initial population); otherwise it swims in from off-screen.
+' Bitmaps are rendered once per species x size-bucket x direction and shared
+' via ctx.bmpCache: allocating new roBitmaps for every spawn caused the
+' device to hard-reboot after ~10-15 minutes (see DEVNOTES).
 sub spawnFish(ctx as object, atEdge as boolean)
     spec = ctx.species[Rnd(ctx.species.count()) - 1]
-    w = int((spec.sizeMin + Rnd(spec.sizeMax - spec.sizeMin)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
+    bucket = Rnd(3) - 1
+    w = int((spec.sizeMin + spec.sizeMax) * 0.5 * (0.85 + bucket * 0.15) * ctx.scale)
     h = int(w * spec.bodyRatio)
     dir = 1
     if Rnd(2) = 1 then dir = -1
-    bmR = makeFishBitmap(spec, w, h, true)
-    bmL = makeFishBitmap(spec, w, h, false)
+    key = spec.name + "|" + stri(bucket).trim()
+    regR = ctx.bmpCache.Lookup(key + "|R")
+    if regR = invalid then
+        bmR = makeFishBitmap(spec, w, h, true)
+        bmL = makeFishBitmap(spec, w, h, false)
+        regR = CreateObject("roRegion", bmR, 0, 0, w, h)
+        ctx.bmpCache[key + "|R"] = regR
+        ctx.bmpCache[key + "|L"] = CreateObject("roRegion", bmL, 0, 0, w, h)
+    end if
     cruise = (120 - w * 0.5) * ctx.scale * (0.7 + Rnd(0) * 0.6)
     if cruise < 25 * ctx.scale then cruise = 25 * ctx.scale
     startY = (Rnd(int(ctx.H * 0.55)) + int(ctx.H * 0.12)) * 1.0
@@ -458,10 +469,10 @@ sub spawnFish(ctx as object, atEdge as boolean)
         w: w,
         h: h,
         age: Rnd(0) * 10.0,
-        maxAge: 25.0 + Rnd(0) * 30.0,
+        maxAge: 45.0 + Rnd(0) * 45.0,
         leaving: false,
-        regRight: CreateObject("roRegion", bmR, 0, 0, w, h),
-        regLeft: CreateObject("roRegion", bmL, 0, 0, w, h),
+        regRight: regR,
+        regLeft: ctx.bmpCache.Lookup(key + "|L"),
         sprite: invalid
     }
     if atEdge then
@@ -678,7 +689,7 @@ sub runAquarium()
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
-        species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0
+        species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0, bmpCache: {}
     }
 
     ' bubble sprite templates (3 sizes)
@@ -723,6 +734,7 @@ sub runAquarium()
     clockX = int(W * 0.05)
     clockY = int(H * 0.05)
     lastClockMove = -60.0
+    lastHeartbeat = -60.0
 
     timer = CreateObject("roTimespan")
     timer.Mark()
@@ -742,13 +754,30 @@ sub runAquarium()
         spawnTimer = spawnTimer - dt
         if spawnTimer <= 0 and ctx.fish.count() < 14 then
             spawnFish(ctx, true)
-            spawnTimer = 1.5 + Rnd(0) * 3.5
+            spawnTimer = 4.0 + Rnd(0) * 5.0
         end if
         speciesTimer = speciesTimer - dt
         if speciesTimer <= 0 then
             ctx.species.push(newSpecies())
-            if ctx.species.count() > 8 then ctx.species.delete(0)
+            if ctx.species.count() > 8 then
+                old = ctx.species[0]
+                ctx.species.delete(0)
+                ' evict the retired species' cached bitmaps
+                toDel = []
+                for each k in ctx.bmpCache
+                    if Left(k, Len(old.name)) = old.name then toDel.push(k)
+                end for
+                for each k in toDel
+                    ctx.bmpCache.delete(k)
+                end for
+            end if
             speciesTimer = 30.0 + Rnd(0) * 30.0
+        end if
+
+        ' heartbeat to the debug console (state snapshot before any crash)
+        if nowS - lastHeartbeat > 60 then
+            lastHeartbeat = nowS
+            print "hb t="; int(nowS); " fish="; ctx.fish.count(); " species="; ctx.species.count(); " bmpcache="; ctx.bmpCache.count()
         end if
 
         schools = computeSchools(ctx)

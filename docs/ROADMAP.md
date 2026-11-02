@@ -58,8 +58,12 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 ## Known issues
 
 - **Device reboots on Melly's Roku** (Streaming Stick Plus, OS 15.3.4):
-  box hard-rebooted ~15 min into both v0.3.0 and v0.3.1 runs. Drawing
-  hardening (v0.3.1) did not prevent it. Prime suspect is memory pressure
-  from continuous bitmap churn (new fish bitmaps per spawn). Debug console
-  logger (logs/, telnet :8085) is attached to capture recurrence evidence.
-  Candidate mitigations: longer fish lifetimes, bitmap pooling, fewer spawns.
+  box hard-rebooted ~10–15 min into v0.3.0, v0.3.1, AND v0.4.0 runs.
+  Debug console shows NO BrightScript error, backtrace, or memory warning
+  before death — kernel/driver-level failure. Drawing hardening (v0.3.1)
+  did not prevent it. v0.4.1 countermeasure: bitmap pooling — fish bitmaps
+  rendered once per species x size-bucket x direction and shared
+  (ctx.bmpCache), retired species evicted; fish lifetimes raised to
+  45–90 s; spawn interval 4–9 s; heartbeat print every 60 s so the log
+  captures state up to any future death. Console logger (logs/, telnet
+  :8085) attached; uptime health-check cron watches for recurrence.
