@@ -1,0 +1,31 @@
+"""Package the channel into dist/aquarium.zip with manifest at the zip root."""
+import os
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "dist")
+OUT = os.path.join(DIST, "aquarium.zip")
+
+INCLUDE = ["manifest", "source", "components", "images"]
+
+
+def main():
+    os.makedirs(DIST, exist_ok=True)
+    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+        for entry in INCLUDE:
+            path = os.path.join(ROOT, entry)
+            if os.path.isfile(path):
+                z.write(path, entry)
+            elif os.path.isdir(path):
+                for dirpath, _, files in os.walk(path):
+                    for name in files:
+                        full = os.path.join(dirpath, name)
+                        z.write(full, os.path.relpath(full, ROOT))
+    print("wrote", OUT, os.path.getsize(OUT), "bytes")
+    with zipfile.ZipFile(OUT) as z:
+        for n in z.namelist():
+            print("  ", n)
+
+
+if __name__ == "__main__":
+    main()
