@@ -39,6 +39,33 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 - Scatter response when a large fish passes through a school.
 - Periodic chase event (big fish runs at a school).
 
+## Phase 5 — Realistic fish & living reef
+
+- **Realistic pre-rendered fish sprites** *(in progress)*: offline-rendered
+  PNG swim frames per Hawaiian species, replacing the on-device procedural
+  fish.
+- **Trait system per species**: aggression, diet, boldness, schooling, home
+  zone, with emergent predator/prey avoidance.
+- **Camouflage octopus**: shifts color/pattern to match the reef, flashes and
+  inks away from big fish.
+- **Cleaning stations and feeding**: cleaner wrasse stations, tangs and
+  parrotfish grazing, plankton feeding swarms.
+- **Territory and hiding**: damselfish chasing intruders, triggerfish
+  flaring, small fish ducking into coral from predators.
+- **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
+- **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
+  sleep in the reef at night while nocturnal hunters emerge.
+
+## Art direction notes
+
+- **"Snorkeling in Hawaii":** color comes from the fish, coral and plants,
+  not glow effects. Fish halos are removed per this direction. Note: the
+  halo code from v0.5.0 (toned down by day in v0.6.0) is still in the
+  v0.6.0 build; taking it out is a separate change.
+- **Fish come and go freely:** they enter from an edge, swim across and
+  exit. The v0.5.0 turn-around-at-edges behavior was reverted in v0.6.0,
+  and faster low-population respawn keeps the tank lively.
+
 ## Status
 
 - [x] v0.1.1 — basic tank: procedural fish, bubbles, seaweed, clock
@@ -58,7 +85,11 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 - [ ] v0.5.0 — neon glow: species-matched fish halos, drifting glowing
   plankton; non-schooling fish stay in the tank until maxAge (fixes the
   thin tank from slower spawning). Awaiting on-device check.
-- [ ] Next visual features: day/night cycle, caustics, neon coral
+- [ ] v0.6.0 — day/night cycle from local time (dawn/day/sunset/night,
+  smooth blends, moonbeam, fish dimmed + bioluminescent glow at night,
+  glow subtler by day); fish come and go freely again with faster
+  low-population respawn. Awaiting on-device check.
+- [ ] Next visual features: caustics, neon coral
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
