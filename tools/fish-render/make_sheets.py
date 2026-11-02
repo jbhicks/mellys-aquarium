@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Build the channel's fish sprite sheets from the renderer output.
+
+usage: python make_sheets.py [--frames 4] [--render-out build] [--dest ../../images/fish] [--skip-render]
+
+1. Runs render.py --frames N into --render-out (unless --skip-render).
+2. Downscales every frame to TARGET_W (premultiplied Lanczos), then writes,
+   for every species, into --dest:
+     <species>_r.png  right-facing sheet (renderer output, unchanged)
+     <species>_l.png  left-facing sheet: each frame mirrored IN PLACE, so frame i
+                      of _l is the mirror of frame i of _r (same order/phase).
+Roku can't mirror at draw time (DrawScaledObject needs scale > 0), so the
+left sheets are pre-flipped here. main.brs mirrorMode() = "load" uses only the
+_r sheets and mirrors at load time instead (the _l files are then unused).
+"""
+import argparse, os, subprocess, sys
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from species import SPECIES  # noqa: E402
+
+# On-screen frame width (px at 720p, fins included) for the near/native depth
+# bucket. Typical body length ~6-12% of screen width: idol/parrotfish at the
+# top, anthias/puffer small. The renderer output is downscaled to these.
+TARGET_W = {
+    'parrotfish': 150, 'moorish_idol': 140, 'saddle_wrasse': 130, 'humuhumu': 115,
+    'yellow_tang': 110, 'achilles_tang': 110, 'convict_tang': 100,
+    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'stripebelly_puffer': 90, 'anthias': 75,
+}
+
+
+def downscale(fr, tw):
+    """Resize one RGBA frame to width tw in premultiplied space (no dark fringes)."""
+    if tw >= fr.width:
+        return fr
+    th = max(1, round(fr.height * tw / fr.width))
+    import numpy as np
+    a = np.asarray(fr).astype(np.float32) / 255.0
+    pm = np.dstack([a[..., :3] * a[..., 3:4], a[..., 3:4]])
+    chans = [Image.fromarray(pm[..., c]).resize((tw, th), Image.LANCZOS) for c in range(4)]
+    out = np.dstack([np.asarray(c) for c in chans]).clip(0, 1)
+    al = out[..., 3:4]
+    rgb = np.where(al > 1e-4, out[..., :3] / np.maximum(al, 1e-4), 0).clip(0, 1)
+    return Image.fromarray((np.dstack([rgb, al]) * 255 + 0.5).astype('uint8'), 'RGBA')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--frames', type=int, default=4)
+    ap.add_argument('--render-out', default=os.path.join(HERE, 'build'))
+    ap.add_argument('--dest', default=os.path.normpath(os.path.join(HERE, '..', '..', 'images', 'fish')))
+    ap.add_argument('--skip-render', action='store_true')
+    ap.add_argument('--jobs', type=int, default=os.cpu_count() or 4)
+    a = ap.parse_args()
+    if not a.skip_render:
+        subprocess.check_call([sys.executable, os.path.join(HERE, 'render.py'), '--frames', str(a.frames),
+                               '--out', a.render_out, '--jobs', str(a.jobs)])
+    os.makedirs(a.dest, exist_ok=True)
+    total_png = 0
+    total_dec = 0
+    for name in SPECIES:
+        src = os.path.join(a.render_out, f'{name}_sheet.png')
+        sheet = Image.open(src).convert('RGBA')
+        n = a.frames
+        fw0 = sheet.width // n
+        frames = [downscale(sheet.crop((i * fw0, 0, (i + 1) * fw0, sheet.height)), TARGET_W.get(name, fw0))
+                  for i in range(n)]
+        fw, fh = frames[0].size
+        sheet = Image.new('RGBA', (fw * n, fh), (0, 0, 0, 0))
+        left = Image.new('RGBA', (fw * n, fh), (0, 0, 0, 0))
+        for i, fr in enumerate(frames):
+            sheet.paste(fr, (i * fw, 0))
+            left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * fw, 0))
+        for suffix, im in (('r', sheet), ('l', left)):
+            p = os.path.join(a.dest, f'{name}_{suffix}.png')
+            im.save(p, optimize=True)
+            total_png += os.path.getsize(p)
+        total_dec += sheet.width * sheet.height * 4 * 2
+        print(f'{name:20s} {fw}x{sheet.height} x{n}')
+    print(f'PNG total {total_png/1e6:.2f} MB, decoded (both directions) {total_dec/2**20:.2f} MiB')
+
+
+if __name__ == '__main__':
+    main()

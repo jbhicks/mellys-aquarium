@@ -2,3 +2,5 @@ dist/
 .out/
 *.log
 logs/
+tools/fish-render/build/
+__pycache__/

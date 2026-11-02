@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.6.1): species templates modeled on real reef fish,
-' schooling behavior, scatter response, and bubble blowing. Runs as both
+' Hawaiian reef edition (v0.7.0): realistic pre-rendered reef fish sprites
+' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
 sub RunScreenSaver()
@@ -18,35 +18,6 @@ function rgb(r as integer, g as integer, b as integer) as integer
     ret = ((r << 8) or g) << 8
     ret = (ret or b) << 8
     return ret or &hFF
-end function
-
-function hsvColor(h as float, s as float, v as float) as integer
-    while h >= 360.0
-        h = h - 360.0
-    end while
-    c = v * s
-    hh = h / 60.0
-    hh2 = hh
-    while hh2 >= 2.0
-        hh2 = hh2 - 2.0
-    end while
-    x = c * (1.0 - Abs(hh2 - 1.0))
-    r = 0.0 : g = 0.0 : b = 0.0
-    if hh < 1.0 then
-        r = c : g = x
-    else if hh < 2.0 then
-        r = x : g = c
-    else if hh < 3.0 then
-        g = c : b = x
-    else if hh < 4.0 then
-        g = x : b = c
-    else if hh < 5.0 then
-        r = x : b = c
-    else
-        r = c : b = x
-    end if
-    m = v - c
-    return rgb(int((r + m) * 255.0), int((g + m) * 255.0), int((b + m) * 255.0))
 end function
 
 function scaleColor(color as integer, f as float) as integer
@@ -72,20 +43,6 @@ end function
 
 ' ---------- drawing helpers (all clamp to target bounds; see DEVNOTES) ----------
 
-sub drawLineClamped(target as object, x0 as float, y0 as float, x1 as float, y1 as float, color as integer)
-    maxW = target.GetWidth() - 1
-    maxH = target.GetHeight() - 1
-    if x0 < 0 then x0 = 0
-    if x1 < 0 then x1 = 0
-    if y0 < 0 then y0 = 0
-    if y1 < 0 then y1 = 0
-    if x0 > maxW then x0 = maxW
-    if x1 > maxW then x1 = maxW
-    if y0 > maxH then y0 = maxH
-    if y1 > maxH then y1 = maxH
-    target.DrawLine(int(x0), int(y0), int(x1), int(y1), color)
-end sub
-
 sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, ry as integer, color as integer)
     if rx < 1 then rx = 1
     if ry < 1 then ry = 1
@@ -105,493 +62,375 @@ sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, r
     end for
 end sub
 
-sub fillTriangle(target as object, x0 as float, y0 as float, x1 as float, y1 as float, x2 as float, y2 as float, color as integer)
-    if y1 < y0 then
-        tx = x0 : ty = y0 : x0 = x1 : y0 = y1 : x1 = tx : y1 = ty
-    end if
-    if y2 < y0 then
-        tx = x0 : ty = y0 : x0 = x2 : y0 = y2 : x2 = tx : y2 = ty
-    end if
-    if y2 < y1 then
-        tx = x1 : ty = y1 : x1 = x2 : y1 = y2 : x2 = tx : y2 = ty
-    end if
-    totalH = y2 - y0
-    if totalH < 0.5 then return
-    maxW = target.GetWidth() - 1
-    maxH = target.GetHeight() - 1
-    for yy = int(y0) to int(y2)
-        if yy >= 0 and yy <= maxH then
-            t = (yy - y0) / totalH
-            xa = x0 + (x2 - x0) * t
-            if yy < y1 then
-                segH = y1 - y0
-                if segH < 0.5 then
-                    xb = x1
-                else
-                    xb = x0 + (x1 - x0) * ((yy - y0) / segH)
-                end if
-            else
-                segH = y2 - y1
-                if segH < 0.5 then
-                    xb = x1
-                else
-                    xb = x1 + (x2 - x1) * ((yy - y1) / segH)
-                end if
-            end if
-            if xb < xa then
-                tmp = xa : xa = xb : xb = tmp
-            end if
-            ix0 = int(xa)
-            ix1 = int(xb)
-            if ix0 < 0 then ix0 = 0
-            if ix1 > maxW then ix1 = maxW
-            if ix1 >= ix0 then target.DrawLine(ix0, yy, ix1, yy, color)
-        end if
-    end for
-end sub
+' ---------- realistic fish (v0.7.0): pre-rendered sprite sheets ----------
+'
+' Art comes from tools/fish-render (offline renderer, see its README). Each
+' species ships two 4-frame horizontal swim-cycle sheets in images/fish/:
+'   <file>_r.png  faces right (renderer output)
+'   <file>_l.png  faces left, every frame mirrored in place (same phase order)
+' Roku can't mirror at draw time (DrawScaledObject requires scale > 0 and
+' DrawTransformedObject only rotates), so mirrorMode() picks:
+'   "sheets" (default) load the pre-flipped _l sheet
+'   "load"             fallback: mirror the _r sheet at load time, one
+'                      1-px column at a time into a new bitmap
+'
+' An "art set" per species holds every bitmap a fish of that species can
+' show: depthBuckets() (near = native size, mid, far = smaller and tinted
+' toward the water) x 2 directions, with one roRegion per swim frame.
+' Sets are built once, staged over several frames by dayMaintenance (one
+' step per frame), and shared by every fish of the species. When the light
+' bucket changes the set is rebuilt into NEW bitmaps with the night dimming
+' baked in (zero per-frame cost) and the fish are pointed at it. A set is
+' dropped when its species retires and its last fish has left. Nothing is
+' drawn into a bitmap after it is in use (Roku OS 16 rule).
 
-' ---------- species templates (modeled on Hawaiian reef fish) ----------
-
-function baseSpec(o as object) as object
-    s = {
-        name: "fish",
-        archetype: "torpedo",
-        bodyRatio: 0.42,
-        sizeMin: 50,
-        sizeMax: 120,
-        tailType: "fan",
-        tailLen: 0.18,
-        tailHalf: 0.32,
-        body: &H3E8EDEFF,
-        belly: &H9CC7F0FF,
-        detail: &H1F4A6EFF,
-        accent: 0,
-        stripes: 0,
-        spots: false,
-        bands: [],
-        eyeBar: false,
-        eyeBarColor: &H101018FF,
-        twoToneTop: 0,
-        twoToneBottom: 0,
-        whip: false,
-        whipColor: &HFFFFFFFF,
-        eyeScale: 1.0,
-        dorsal: true,
-        school: false
-    }
-    for each k in o
-        s[k] = o[k]
-    end for
-    return s
+function mirrorMode() as string
+    return "sheets"
 end function
 
-function newSpecies() as object
-    roll = Rnd(100)
-    spec = {}
-    if roll <= 18 then
-        ' Yellow Tang (lau'ipala) - bright yellow disc, loosely schooling
-        body = hsvColor(46 + Rnd(0) * 8, 0.9 + Rnd(0) * 0.08, 0.93 + Rnd(0) * 0.05)
-        spec.name = "yellow tang" : spec.archetype = "disc" : spec.bodyRatio = 0.52 + Rnd(0) * 0.1
-        spec.sizeMin = 38 : spec.sizeMax = 78 : spec.tailType = "fan" : spec.tailLen = 0.15 : spec.tailHalf = 0.28
-        spec.body = body : spec.belly = lerpColor(body, &HFFFFFFFF, 0.35) : spec.detail = scaleColor(body, 0.55)
-        spec.school = true
-    else if roll <= 38 then
-        ' Anthias - tiny orange-pink schoolers with forked tails
-        body = hsvColor(14 + Rnd(0) * 16, 0.8 + Rnd(0) * 0.15, 0.95)
-        spec.name = "anthias" : spec.archetype = "torpedo" : spec.bodyRatio = 0.34 + Rnd(0) * 0.06
-        spec.sizeMin = 26 : spec.sizeMax = 52 : spec.tailType = "fork" : spec.tailLen = 0.2 : spec.tailHalf = 0.3
-        spec.body = body : spec.belly = lerpColor(body, &HFFFFFFFF, 0.4) : spec.detail = scaleColor(body, 0.6)
-        spec.school = true
-    else if roll <= 52 then
-        ' Parrotfish (uhu) - big two-tone teal -> pink, cruising grazer
-        top = hsvColor(168 + Rnd(0) * 14, 0.6 + Rnd(0) * 0.15, 0.78)
-        bot = hsvColor(310 + Rnd(0) * 20, 0.45 + Rnd(0) * 0.15, 0.85)
-        spec.name = "parrotfish" : spec.archetype = "torpedo" : spec.bodyRatio = 0.4 + Rnd(0) * 0.06
-        spec.sizeMin = 78 : spec.sizeMax = 150 : spec.tailType = "fan" : spec.tailLen = 0.2 : spec.tailHalf = 0.4
-        spec.body = lerpColor(top, bot, 0.4) : spec.twoToneTop = top : spec.twoToneBottom = bot
-        spec.belly = bot : spec.detail = scaleColor(top, 0.5) : spec.accent = hsvColor(325, 0.7, 0.9)
-    else if roll <= 64 then
-        ' Raccoon Butterflyfish - yellow/white with black eye mask
-        top = hsvColor(46 + Rnd(0) * 8, 0.55, 0.85)
-        spec.name = "raccoon butterfly" : spec.archetype = "disc" : spec.bodyRatio = 0.5 + Rnd(0) * 0.08
-        spec.sizeMin = 42 : spec.sizeMax = 80 : spec.tailType = "fan" : spec.tailLen = 0.16 : spec.tailHalf = 0.3
-        spec.body = lerpColor(top, &HFFFFFFFF, 0.4) : spec.twoToneTop = top : spec.twoToneBottom = hsvColor(60, 0.05, 0.95)
-        spec.belly = &HF5F2E0FF : spec.detail = &H6B5A2AFF : spec.stripes = 4 : spec.eyeBar = true
-    else if roll <= 74 then
-        ' Humuhumunukunukuapua'a (reef triggerfish) - tan wedge + dark band
-        top = hsvColor(45 + Rnd(0) * 10, 0.35, 0.68)
-        spec.name = "humuhumu" : spec.archetype = "round" : spec.bodyRatio = 0.58 + Rnd(0) * 0.08
-        spec.sizeMin = 55 : spec.sizeMax = 100 : spec.tailType = "fan" : spec.tailLen = 0.14 : spec.tailHalf = 0.3
-        spec.body = top : spec.twoToneTop = top : spec.twoToneBottom = hsvColor(55, 0.08, 0.95)
-        spec.belly = &HF0EBD8FF : spec.detail = scaleColor(top, 0.5) : spec.accent = hsvColor(45, 0.85, 0.95)
-        spec.bands = [{ pos: -0.1, w: 0.45, color: hsvColor(230, 0.3, 0.22) }]
-    else if roll <= 86 then
-        ' Wrasse - elongated green->purple gradient with red eye stripe
-        top = hsvColor(145 + Rnd(0) * 20, 0.6, 0.8)
-        bot = hsvColor(275 + Rnd(0) * 20, 0.5, 0.8)
-        spec.name = "wrasse" : spec.archetype = "torpedo" : spec.bodyRatio = 0.32 + Rnd(0) * 0.05
-        spec.sizeMin = 55 : spec.sizeMax = 110 : spec.tailType = "lyre" : spec.tailLen = 0.2 : spec.tailHalf = 0.32
-        spec.body = lerpColor(top, bot, 0.4) : spec.twoToneTop = top : spec.twoToneBottom = bot
-        spec.belly = bot : spec.detail = scaleColor(top, 0.5) : spec.eyeBar = true : spec.eyeBarColor = &HC02828FF
-    else if roll <= 94 then
-        ' Moorish Idol (kihikihi) - white with black bands and a dorsal whip
-        yellow = hsvColor(50, 0.9, 0.95)
-        spec.name = "moorish idol" : spec.archetype = "disc" : spec.bodyRatio = 0.6 + Rnd(0) * 0.08
-        spec.sizeMin = 55 : spec.sizeMax = 92 : spec.tailType = "fan" : spec.tailLen = 0.14 : spec.tailHalf = 0.26
-        spec.body = hsvColor(60, 0.04, 0.96) : spec.belly = &HFCFCF5FF : spec.detail = &H141418FF
-        spec.accent = yellow : spec.whip = true : spec.whipColor = &HFAFAFAFF
-        spec.bands = []
-        spec.bands.push({ pos: 0.8, w: 0.22, color: yellow })
-        spec.bands.push({ pos: 0.35, w: 0.3, color: &H141418FF })
-        spec.bands.push({ pos: -0.2, w: 0.28, color: &H141418FF })
-        spec.bands.push({ pos: -0.68, w: 0.24, color: &H141418FF })
-    else
-        ' Puffer (o'opu hue) - round, spotted, huge eyes
-        body = hsvColor(42 + Rnd(0) * 14, 0.25 + Rnd(0) * 0.15, 0.72 + Rnd(0) * 0.1)
-        spec.name = "puffer" : spec.archetype = "round" : spec.bodyRatio = 0.7 + Rnd(0) * 0.08
-        spec.sizeMin = 45 : spec.sizeMax = 80 : spec.tailType = "fan" : spec.tailLen = 0.11 : spec.tailHalf = 0.24
-        spec.body = body : spec.belly = &HFAF6EAFF : spec.detail = scaleColor(body, 0.45)
-        spec.spots = true : spec.eyeScale = 1.7 : spec.dorsal = false
-    end if
-    return baseSpec(spec)
+function fishFrames() as integer
+    return 4
 end function
 
-' ---------- fish rendering ----------
-
-' Copy of spec with every body color scaled by light (night dimming is baked
-' into the fish art; see the light bucket in acquireFishArt).
-function dimSpec(spec as object, light as float) as object
-    d = {}
-    for each k in spec
-        d[k] = spec[k]
-    end for
-    for each k in ["body", "belly", "detail", "accent", "twoToneTop", "twoToneBottom", "eyeBarColor", "whipColor"]
-        if d[k] <> 0 then d[k] = scaleColor(d[k], light)
-    end for
-    bands = []
-    for each b in spec.bands
-        bands.push({ pos: b.pos, w: b.w, color: scaleColor(b.color, light) })
-    end for
-    d.bands = bands
-    return d
+' Depth buckets: scale of the native sprite, multiplicative tint toward the
+' water color (modulate), speed factor (parallax), base z, spawn weight %.
+function depthBuckets() as object
+    return [
+        { name: "near", scale: 1.0, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
+        { name: "mid", scale: 0.76, tint: &HDCEAF2FF, speed: 0.85, z: 22, weight: 35 },
+        { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 14, weight: 25 }
+    ]
 end function
 
-function makeFishBitmap(spec as object, w as integer, h as integer, facingRight as boolean, light as float) as object
-    if light < 0.99 then spec = dimSpec(spec, light)
-    ' eyes/highlights dim less so fish keep a glint at night
-    eyeW = scaleColor(&HFFFFFFFF, (1.0 + light) / 2.0)
-    bm = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
-    cx = w / 2.0
-    cy = h / 2.0
-    if spec.archetype = "torpedo" then
-        rx = w * 0.38 : ry = h * 0.26
-    else if spec.archetype = "disc" then
-        rx = w * 0.28 : ry = h * 0.40
-    else
-        rx = w * 0.32 : ry = h * 0.36
-    end if
-    tailDir = 1
-    headDir = -1
-    if facingRight then
-        tailDir = -1
-        headDir = 1
-    end if
-
-    tailBase = cx + tailDir * rx * 0.7
-    tailLen = w * spec.tailLen
-    tailHalf = h * spec.tailHalf
-    maxLen = tailBase - 1.0
-    if not facingRight then maxLen = (w - 2.0) - tailBase
-    if tailLen > maxLen then tailLen = maxLen
-    if spec.accent <> 0 then
-        tailColor = scaleColor(spec.accent, 0.85)
-    else
-        tailColor = scaleColor(spec.body, 0.8)
-    end if
-    tipX = tailBase + tailDir * tailLen
-
-    if spec.tailType = "fork" then
-        notch = tailHalf * 0.25
-        fillTriangle(bm, tailBase, cy - notch, tipX, cy - tailHalf, tipX - tailDir * tailLen * 0.4, cy - tailHalf * 0.35, tailColor)
-        fillTriangle(bm, tailBase, cy + notch, tipX - tailDir * tailLen * 0.4, cy + tailHalf * 0.35, tipX, cy + tailHalf, tailColor)
-    else if spec.tailType = "lyre" then
-        lyLen = tailLen * 1.5
-        if lyLen > maxLen then lyLen = maxLen
-        tipX = tailBase + tailDir * lyLen
-        fillTriangle(bm, tailBase, cy, tipX, cy - tailHalf * 0.9, tailBase + tailDir * lyLen * 0.45, cy - tailHalf * 0.2, tailColor)
-        fillTriangle(bm, tailBase, cy, tailBase + tailDir * lyLen * 0.45, cy + tailHalf * 0.2, tipX, cy + tailHalf * 0.9, tailColor)
-    else
-        fillTriangle(bm, tailBase, cy - tailHalf, tailBase, cy + tailHalf, tipX, cy, tailColor)
-    end if
-
-    ' fins behind the body
-    if spec.accent <> 0 then
-        finCol = alphaColor(spec.accent, &hC0)
-    else
-        finCol = alphaColor(scaleColor(spec.body, 0.75), &hC0)
-    end if
-    if spec.dorsal then
-        fillTriangle(bm, cx - headDir * rx * 0.45, cy - ry * 0.7, cx + headDir * rx * 0.15, cy - ry * 0.7, cx - headDir * rx * 0.1, cy - ry * 1.2, finCol)
-    end if
-    fillTriangle(bm, cx + tailDir * rx * 0.3, cy + ry * 0.7, cx + tailDir * rx * 0.75, cy + ry * 0.7, cx + tailDir * rx * 0.5, cy + ry * 1.18, finCol)
-
-    ' body: vertical gradient with a rim
-    if spec.twoToneTop <> 0 then
-        topCol = spec.twoToneTop
-        botCol = spec.twoToneBottom
-        midCol = lerpColor(topCol, botCol, 0.45)
-    else
-        topCol = scaleColor(spec.body, 1.35)
-        botCol = spec.belly
-        midCol = spec.body
-    end if
-    ryInt = int(ry)
-    for dy = -ryInt to ryInt
-        t = dy / (ry * 1.0)
-        halfWf = rx * Sqr(1.0 - t * t)
-        if halfWf > 0.5 then
-            ly = int(cy + dy)
-            bm.DrawLine(int(cx - halfWf), ly, int(cx + halfWf), ly, spec.detail)
-            if t < 0 then
-                col = lerpColor(topCol, midCol, t + 1.0)
-            else
-                col = lerpColor(midCol, botCol, t)
-            end if
-            if halfWf > 2.0 then
-                bm.DrawLine(int(cx - halfWf) + 1, ly, int(cx + halfWf) - 1, ly, col)
-            end if
-        end if
-    end for
-
-    ' pattern bands (pos is head-relative fraction of rx)
-    bands = []
-    for each b in spec.bands
-        bands.push(b)
-    end for
-    if spec.eyeBar then
-        bands.push({ pos: 0.55, w: 0.26, color: spec.eyeBarColor })
-    end if
-    for each band in bands
-        bxCenter = cx + headDir * band.pos * rx
-        bwHalf = band.w * rx * 0.5
-        for bx = int(bxCenter - bwHalf) to int(bxCenter + bwHalf)
-            frac = (bx - cx) / rx
-            if Abs(frac) < 0.98 then
-                hh = ry * Sqr(1.0 - frac * frac)
-                if bx >= 0 and bx <= w - 1 then
-                    bm.DrawLine(bx, int(cy - hh), bx, int(cy + hh), band.color)
-                end if
-            end if
-        end for
-    end for
-
-    ' specular highlight on the upper front flank
-    spec2 = lerpColor(topCol, eyeW, 0.4)
-    fillEllipse(bm, int(cx + headDir * rx * 0.15), int(cy - ry * 0.45), int(rx * 0.3), int(ry * 0.26), spec2)
-
-    ' pectoral fin
-    pecCol = scaleColor(spec.body, 0.7)
-    fillTriangle(bm, cx - headDir * rx * 0.02, cy + ry * 0.08, cx - headDir * rx * 0.32, cy + ry * 0.18, cx - headDir * rx * 0.26, cy + ry * 0.62, pecCol)
-
-    ' vertical stripes, clipped to the body ellipse
-    for i = 1 to spec.stripes
-        dx = (i / (spec.stripes + 1.0) - 0.5) * rx * 1.4
-        frac = dx / rx
-        hh = ry * Sqr(1.0 - frac * frac)
-        sx = int(cx + dx)
-        bm.DrawLine(sx, int(cy - hh), sx, int(cy + hh), spec.detail)
-        bm.DrawLine(sx + 1, int(cy - hh), sx + 1, int(cy + hh), spec.detail)
-    end for
-
-    ' spots
-    if spec.spots then
-        for i = 1 to 4
-            dx = (Rnd(0) * 2.0 - 1.0) * rx * 0.6
-            dy = (Rnd(0) * 2.0 - 1.0) * ry * 0.6
-            frac = (dx / rx) ^ 2 + (dy / ry) ^ 2
-            if frac < 0.7 then
-                fillEllipse(bm, int(cx + dx), int(cy + dy), int(w * 0.035) + 1, int(w * 0.035) + 1, spec.detail)
-            end if
-        end for
-    end if
-
-    ' dorsal whip filament (moorish idol style)
-    if spec.whip then
-        wx = cx - headDir * rx * 0.1
-        wy = cy - ry * 0.95
-        for k = 1 to 9
-            t2 = k / 9.0
-            nx = cx - headDir * (rx * 0.1 + t2 * w * 0.5)
-            ny = cy - ry * 0.95 - Sin(t2 * 2.0) * ry * 0.8 + t2 * ry * 0.55
-            drawLineClamped(bm, wx, wy, nx, ny, spec.whipColor)
-            drawLineClamped(bm, wx, wy + 1, nx, ny + 1, spec.whipColor)
-            wx = nx
-            wy = ny
-            if nx <= 0 or nx >= w - 1 then exit for
-        end for
-    end if
-
-    ' eye with shine
-    ex = int(cx + headDir * rx * 0.55)
-    ey = int(cy - ry * 0.25)
-    er = int(w * 0.055 * spec.eyeScale)
-    if er < 2 then er = 2
-    fillEllipse(bm, ex, ey, er, er, eyeW)
-    fillEllipse(bm, ex + headDir, ey, int(er * 0.55), int(er * 0.55), &H101018FF)
-    shine = int(er * 0.3)
-    if shine < 1 then shine = 1
-    fillEllipse(bm, ex + headDir - 1, ey - 1, shine, shine, eyeW)
-    return bm
+' Species catalog. Old archetypes map as: schoolers = anthias (tight) and
+' yellow/convict tangs (loose); the "big fish" that scatters schools is the
+' parrotfish; slow pickers = butterflies, humuhumu, puffer, moorish idol;
+' active cruiser = saddle wrasse. Sprite sizes are baked into the sheets
+' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p, i.e.
+' ~6-12% of the screen). speed is px/s at 720p (near bucket);
+' group = fish per spawn [min, max] (butterflies travel in pairs).
+function fishCatalog() as object
+    return [
+        { name: "yellow tang", file: "yellow_tang", school: "loose", group: [2, 3], big: false, speed: [38, 58], weight: 11 },
+        { name: "anthias", file: "anthias", school: "tight", group: [4, 6], big: false, speed: [55, 85], weight: 14 },
+        { name: "convict tang", file: "convict_tang", school: "loose", group: [2, 3], big: false, speed: [40, 60], weight: 10 },
+        { name: "achilles tang", file: "achilles_tang", school: "", group: [1, 1], big: false, speed: [45, 65], weight: 8 },
+        { name: "moorish idol", file: "moorish_idol", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 9 },
+        { name: "humuhumu", file: "humuhumu", school: "", group: [1, 1], big: false, speed: [28, 42], weight: 9 },
+        { name: "raccoon butterfly", file: "raccoon_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
+        { name: "ornate butterfly", file: "ornate_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
+        { name: "saddle wrasse", file: "saddle_wrasse", school: "", group: [1, 1], big: false, speed: [70, 100], weight: 9 },
+        { name: "parrotfish", file: "parrotfish", school: "", group: [1, 1], big: true, speed: [36, 52], weight: 7 },
+        { name: "puffer", file: "stripebelly_puffer", school: "", group: [1, 1], big: false, speed: [20, 32], weight: 5 }
+    ]
 end function
 
-' ---------- tuning (v0.4.1: reduced churn; see ROADMAP known issues) ----------
+' Live species at once (each has one art set; retiring sets linger only
+' until their last fish swims off).
+function maxLiveSpecies() as integer
+    return 5
+end function
 
-' Seconds between edge spawns (v0.4.0: 1.5-5.0, v0.4.1: 4-10). Fish come and
-' go freely; spawnFish art is pooled so this rate doesn't churn bitmaps.
+function maxFish() as integer
+    return 16
+end function
+
+' ---------- tuning ----------
+
+' Seconds between edge spawns (a spawn may be a small group).
 function spawnDelay() as float
-    return 3.0 + Rnd(0) * 3.0
+    return 4.0 + Rnd(0) * 4.0
 end function
 
-' Fish lifetime before it heads for an edge (was 25-55 s in v0.4.0).
+' Fish lifetime before it heads for an edge.
 function fishLifetime() as float
     return 50.0 + Rnd(0) * 50.0
 end function
 
-' Seconds between new species (was 30-60 s in v0.4.0).
+' Seconds between new species.
 function speciesDelay() as float
     return 90.0 + Rnd(0) * 60.0
 end function
 
-' ---------- fish bitmap pool ----------
-'
-' Fish art (a right- and left-facing roBitmap + roRegion pair) is shared per
-' species x size bucket instead of being rendered per individual. Entries are
-' ref-counted by live fish; unused entries are evicted LRU once the pool holds
-' more than poolMax entries, and immediately when their species retires.
-' Eviction just drops our references: an evicted entry's bitmaps are freed by
-' the runtime once no sprite/region refers to them.
+' ---------- art sets ----------
 
-function poolBuckets() as integer
-    return 4
+function bitmapBytes(bm as object) as integer
+    return bm.GetWidth() * bm.GetHeight() * 4
 end function
 
-' Map a requested fish width onto one of poolBuckets() fixed widths for the
-' species. Returns { bucket, fw }.
-function fishBucket(spec as object, scale as float, rawW as integer) as object
-    wMin = spec.sizeMin * scale * 0.9
-    wMax = spec.sizeMax * scale * 1.2
-    nb = poolBuckets()
-    span = wMax - wMin
-    if span < 1.0 then span = 1.0
-    b = int((rawW - wMin) / span * nb)
-    if b < 0 then b = 0
-    if b > nb - 1 then b = nb - 1
-    fw = int(wMin + (b + 0.5) * span / nb)
-    if fw < 8 then fw = 8
-    return { bucket: b, fw: fw }
+' Copy src into a new bitmap with a modulate color (dimming / tint).
+function modulatedCopy(src as object, color as integer) as object
+    bm = CreateObject("roBitmap", { width: src.GetWidth(), height: src.GetHeight(), AlphaEnable: true })
+    bm.Clear(0)
+    bm.DrawObject(0, 0, src, color)
+    return bm
 end function
 
-function acquireFishArt(ctx as object, spec as object, rawW as integer) as object
-    bk = fishBucket(spec, ctx.scale, rawW)
-    key = "s" + stri(spec.id).trim() + "b" + stri(bk.bucket).trim() + "l" + stri(ctx.lightBucket).trim()
-    ctx.poolTick = ctx.poolTick + 1
-    entry = ctx.pool[key]
-    if entry <> invalid then
-        entry.refs = entry.refs + 1
-        entry.lastUsed = ctx.poolTick
-        ctx.poolHits = ctx.poolHits + 1
-        return entry
-    end if
-    ' make room before allocating new textures
-    while ctx.pool.count() >= ctx.poolMax
-        if not evictOneUnused(ctx) then exit while
-    end while
-    fw = bk.fw
-    fh = int(fw * spec.bodyRatio)
-    if fh < 4 then fh = 4
-    lf = lightFactor(ctx.lightBucket)
-    bmR = makeFishBitmap(spec, fw, fh, true, lf)
-    bmL = makeFishBitmap(spec, fw, fh, false, lf)
-    entry = {
-        key: key,
-        specId: spec.id,
-        light: ctx.lightBucket,
-        w: fw,
-        h: fh,
-        refs: 1,
-        lastUsed: ctx.poolTick,
-        regRight: CreateObject("roRegion", bmR, 0, 0, fw, fh),
-        regLeft: CreateObject("roRegion", bmL, 0, 0, fw, fh)
-    }
-    ctx.pool[key] = entry
-    ctx.poolMisses = ctx.poolMisses + 1
-    ctx.bitmapsCreated = ctx.bitmapsCreated + 2
-    return entry
-end function
-
-sub releaseFishArt(ctx as object, entry as object)
-    entry.refs = entry.refs - 1
-    ctx.poolTick = ctx.poolTick + 1
-    entry.lastUsed = ctx.poolTick
-    if entry.refs <= 0 then
-        entry.refs = 0
-        if not ctx.liveSpecies.DoesExist(stri(entry.specId).trim()) or entry.light <> ctx.lightBucket then
-            dropPoolEntry(ctx, entry.key)
-        else if ctx.pool.count() > ctx.poolMax then
-            evictOneUnused(ctx)
-        end if
-    end if
-end sub
-
-sub dropPoolEntry(ctx as object, key as string)
-    if ctx.pool.DoesExist(key) then
-        ctx.pool.Delete(key)
-        ctx.poolEvictions = ctx.poolEvictions + 1
-    end if
-end sub
-
-' Evict the least-recently-used entry with no live fish. Returns false if
-' every entry is in use.
-function evictOneUnused(ctx as object) as boolean
-    victim = invalid
-    for each k in ctx.pool
-        e = ctx.pool[k]
-        if e.refs = 0 then
-            if victim = invalid or e.lastUsed < victim.lastUsed then victim = e
-        end if
+' mirrorMode "load": mirror every frame of a right-facing sheet in place.
+function mirrorSheet(src as object, frames as integer) as object
+    sw = src.GetWidth()
+    sh = src.GetHeight()
+    fw = int(sw / frames)
+    bm = CreateObject("roBitmap", { width: sw, height: sh, AlphaEnable: true })
+    bm.Clear(0)
+    for x = 0 to fw * frames - 1
+        col = CreateObject("roRegion", src, x, 0, 1, sh)
+        fi = int(x / fw)
+        bm.DrawObject(fi * fw + fw - 1 - (x - fi * fw), 0, col)
     end for
-    if victim = invalid then return false
-    dropPoolEntry(ctx, victim.key)
+    return bm
+end function
+
+' Scaled, tinted copy of a sheet; each frame is scaled into its own slot.
+function scaledSheet(src as object, frames as integer, fw as integer, fh as integer, bw as integer, bh as integer, color as integer) as object
+    bm = CreateObject("roBitmap", { width: bw * frames, height: bh, AlphaEnable: true })
+    bm.Clear(0)
+    sx = bw / (fw * 1.0)
+    sy = bh / (fh * 1.0)
+    for i = 0 to frames - 1
+        reg = CreateObject("roRegion", src, i * fw, 0, fw, fh)
+        bm.DrawScaledObject(i * bw, 0, sx, sy, reg, color)
+    end for
+    return bm
+end function
+
+function frameRegions(bm as object, frames as integer, bw as integer, bh as integer) as object
+    regs = []
+    for i = 0 to frames - 1
+        regs.push(CreateObject("roRegion", bm, i * bw, 0, bw, bh))
+    end for
+    return regs
+end function
+
+' Start building an art set for catalog entry cat at the current light.
+function newArtJob(ctx as object, cat as object, replaces as dynamic) as object
+    return {
+        cat: cat, light: ctx.lightBucket, step: 0, failed: false, replaces: replaces,
+        rawR: invalid, rawL: invalid, fw: 0, fh: 0, sheets: [], bytes: 0
+    }
+end function
+
+' Run one step of an art job. Returns true when the job is finished.
+function artJobStep(ctx as object, job as object) as boolean
+    nf = fishFrames()
+    buckets = ctx.buckets
+    lf = lightFactor(job.light)
+    dimCol = scaleColor(&HFFFFFFFF, lf)
+    st = job.step
+    job.step = st + 1
+    if st = 0 then
+        job.rawR = CreateObject("roBitmap", "pkg:/images/fish/" + job.cat.file + "_r.png")
+        if job.rawR = invalid then
+            print "[aquarium] fish art: FAILED to load "; job.cat.file; "_r.png"
+            job.failed = true
+            return true
+        end if
+        job.fw = int(job.rawR.GetWidth() / nf)
+        job.fh = job.rawR.GetHeight()
+        ctx.artBitmaps = ctx.artBitmaps + 1
+        return false
+    else if st = 1 then
+        if mirrorMode() = "load" then
+            job.rawL = mirrorSheet(job.rawR, nf)
+        else
+            job.rawL = CreateObject("roBitmap", "pkg:/images/fish/" + job.cat.file + "_l.png")
+            if job.rawL = invalid then
+                print "[aquarium] fish art: no "; job.cat.file; "_l.png, mirroring at load"
+                job.rawL = mirrorSheet(job.rawR, nf)
+            end if
+        end if
+        ctx.artBitmaps = ctx.artBitmaps + 1
+        return false
+    end if
+    ' steps 2.. : one bitmap per (bucket, direction)
+    k = st - 2
+    total = buckets.count() * 2
+    if k < total then
+        b = int(k / 2)
+        src = job.rawR
+        if (k mod 2) = 1 then src = job.rawL
+        bk = buckets[b]
+        if b = 0 then
+            if lf > 0.99 then
+                bm = src
+            else
+                bm = modulatedCopy(src, dimCol)
+                ctx.artBitmaps = ctx.artBitmaps + 1
+            end if
+            bw = job.fw
+            bh = job.fh
+        else
+            bw = int(job.fw * bk.scale + 0.5)
+            bh = int(job.fh * bk.scale + 0.5)
+            col = lerpColor(bk.tint, &H000000FF, 1.0 - lf)
+            bm = scaledSheet(src, nf, job.fw, job.fh, bw, bh, col)
+            ctx.artBitmaps = ctx.artBitmaps + 1
+        end if
+        job.sheets.push({ bm: bm, w: bw, h: bh })
+        job.bytes = job.bytes + bitmapBytes(bm)
+        return false
+    end if
+    ' final step: regions, install
+    set = {
+        key: job.cat.file, cat: job.cat, light: job.light, refs: 0, live: true,
+        fw: job.fw, fh: job.fh, buckets: [], bytes: job.bytes
+    }
+    for b = 0 to buckets.count() - 1
+        sr = job.sheets[b * 2]
+        sl = job.sheets[b * 2 + 1]
+        set.buckets.push({ w: sr.w, h: sr.h, right: frameRegions(sr.bm, nf, sr.w, sr.h), left: frameRegions(sl.bm, nf, sl.w, sl.h) })
+    end for
+    old = ctx.artSets[set.key]
+    if old = invalid and job.replaces <> invalid then
+        ' the species retired and was dropped while we were rebuilding it
+        job.sheets = []
+        job.rawR = invalid
+        job.rawL = invalid
+        return true
+    end if
+    if old <> invalid then
+        set.refs = old.refs
+        set.live = old.live
+        for each f in ctx.fish
+            if f.artKey = set.key then
+                f.art = set
+                f.frame = 0
+            end if
+        end for
+    end if
+    ctx.artSets[set.key] = set
+    job.rawR = invalid
+    job.rawL = invalid
+    job.sheets = []
+    ctx.artBuilds = ctx.artBuilds + 1
+    tot = fishArtBytes(ctx)
+    if tot > ctx.artPeakBytes then ctx.artPeakBytes = tot
+    print "[aquarium] fish art: built "; set.cat.name; " light="; job.light; " set="; int(set.bytes / 1024); "KiB total="; int(tot / 1024); "KiB sets="; ctx.artSets.count()
     return true
 end function
 
-' Drop every unused entry (species retirement sweep / low-memory warning).
-sub flushUnusedArt(ctx as object, specIdOnly as dynamic)
-    keys = []
-    for each k in ctx.pool
-        e = ctx.pool[k]
-        if e.refs = 0 then
-            if specIdOnly = invalid or e.specId = specIdOnly then keys.push(k)
-        end if
+function fishArtBytes(ctx as object) as integer
+    t = 0
+    for each k in ctx.artSets
+        t = t + ctx.artSets[k].bytes
     end for
-    for each k in keys
-        dropPoolEntry(ctx, k)
-    end for
-end sub
+    return t
+end function
 
-sub addSpecies(ctx as object)
-    spec = newSpecies()
-    ctx.nextSpeciesId = ctx.nextSpeciesId + 1
-    spec.id = ctx.nextSpeciesId
-    ctx.species.push(spec)
-    ctx.liveSpecies[stri(spec.id).trim()] = true
-    if ctx.species.count() > 8 then
-        old = ctx.species[0]
-        ctx.species.delete(0)
-        ctx.liveSpecies.Delete(stri(old.id).trim())
-        flushUnusedArt(ctx, old.id)
+sub dropArtSet(ctx as object, key as string)
+    if ctx.artSets.DoesExist(key) then
+        ctx.artSets.Delete(key)
+        ctx.artDrops = ctx.artDrops + 1
     end if
 end sub
+
+sub releaseArt(ctx as object, set as object)
+    set.refs = set.refs - 1
+    if set.refs <= 0 then
+        set.refs = 0
+        if not set.live then dropArtSet(ctx, set.key)
+    end if
+end sub
+
+' Retire the oldest live species (its set is freed once its fish are gone).
+sub retireOldestSpecies(ctx as object)
+    if ctx.liveOrder.count() = 0 then return
+    key = ctx.liveOrder[0]
+    ctx.liveOrder.delete(0)
+    set = ctx.artSets[key]
+    if set <> invalid then
+        set.live = false
+        if set.refs = 0 then dropArtSet(ctx, key)
+    end if
+end sub
+
+' Pick a catalog species that isn't live yet (weighted) and queue its art.
+' The first species is always a schooler so the tank opens with a school.
+sub addSpecies(ctx as object)
+    cands = []
+    totalW = 0
+    for each c in ctx.catalog
+        isLive = false
+        for each k in ctx.liveOrder
+            if k = c.file then isLive = true
+        end for
+        for each q in ctx.artQueue
+            if q.cat.file = c.file then isLive = true
+        end for
+        if not isLive and (ctx.liveOrder.count() > 0 or c.school <> "") then
+            cands.push(c)
+            totalW = totalW + c.weight
+        end if
+    end for
+    if cands.count() = 0 then return
+    r = Rnd(totalW)
+    pick = cands[0]
+    for each c in cands
+        r = r - c.weight
+        if r <= 0 then
+            pick = c
+            exit for
+        end if
+    end for
+    ctx.artQueue.push(newArtJob(ctx, pick, invalid))
+end sub
+
+' Called when a queued (new species) job finishes.
+sub activateSpecies(ctx as object, key as string)
+    ctx.liveOrder.push(key)
+    set = ctx.artSets[key]
+    if set <> invalid then set.live = true
+    while ctx.liveOrder.count() > maxLiveSpecies()
+        retireOldestSpecies(ctx)
+    end while
+end sub
+
+' Synchronously run every queued job (startup only).
+sub runArtQueue(ctx as object)
+    while ctx.artQueue.count() > 0
+        job = ctx.artQueue.shift()
+        while not artJobStep(ctx, job)
+        end while
+        if not job.failed and job.replaces = invalid then activateSpecies(ctx, job.cat.file)
+    end while
+end sub
+
+' One art step per frame (called from dayMaintenance). Returns true if it
+' did any work.
+function artMaintenance(ctx as object) as boolean
+    if ctx.artJob = invalid then
+        if ctx.artQueue.count() > 0 then
+            ctx.artJob = ctx.artQueue.shift()
+        else
+            for each k in ctx.artSets
+                s = ctx.artSets[k]
+                if s.light <> ctx.lightBucket then
+                    ctx.artJob = newArtJob(ctx, s.cat, k)
+                    exit for
+                end if
+            end for
+        end if
+        if ctx.artJob = invalid then return false
+        ' current light may have moved on since the job was queued
+        ctx.artJob.light = ctx.lightBucket
+    end if
+    job = ctx.artJob
+    if artJobStep(ctx, job) then
+        ctx.artJob = invalid
+        if not job.failed and job.replaces = invalid then activateSpecies(ctx, job.cat.file)
+    end if
+    return true
+end function
+
+' Memory of the job in flight (transient) - included in the logged peak.
+function artJobBytes(ctx as object) as integer
+    job = ctx.artJob
+    if job = invalid then return 0
+    t = job.bytes
+    if job.rawR <> invalid then t = t + bitmapBytes(job.rawR)
+    if job.rawL <> invalid then t = t + bitmapBytes(job.rawL)
+    return t
+end function
 
 ' ---------- marine snow / bioluminescence (v0.6.1) ----------
 '
@@ -763,63 +602,128 @@ end sub
 
 ' ---------- spawning & behavior ----------
 
-' Create one fish. If atEdge is false the fish starts somewhere inside the
-' tank (initial population); otherwise it swims in from off-screen.
+' Pick a weighted random live art set (only sets whose species is live).
+function pickLiveSet(ctx as object) as dynamic
+    totalW = 0
+    for each k in ctx.liveOrder
+        s = ctx.artSets[k]
+        if s <> invalid then totalW = totalW + s.cat.weight
+    end for
+    if totalW = 0 then return invalid
+    r = Rnd(totalW)
+    for each k in ctx.liveOrder
+        s = ctx.artSets[k]
+        if s <> invalid then
+            r = r - s.cat.weight
+            if r <= 0 then return s
+        end if
+    end for
+    return invalid
+end function
+
+function pickBucket(ctx as object) as integer
+    r = Rnd(100)
+    for b = 0 to ctx.buckets.count() - 1
+        r = r - ctx.buckets[b].weight
+        if r <= 0 then return b
+    end for
+    return ctx.buckets.count() - 1
+end function
+
+' Spawn one fish, or a small group for schoolers / butterfly pairs. If atEdge
+' is false the group starts inside the tank (initial population); otherwise
+' it swims in from off-screen. Art is never created here: the fish points at
+' its species' shared art set.
 sub spawnFish(ctx as object, atEdge as boolean)
-    spec = ctx.species[Rnd(ctx.species.count()) - 1]
-    rawW = int((spec.sizeMin + Rnd(spec.sizeMax - spec.sizeMin)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
-    art = acquireFishArt(ctx, spec, rawW)
+    set = pickLiveSet(ctx)
+    if set = invalid then return
+    ' variety: reroll once if this is the same species as the last spawn
+    if set.key = ctx.lastSpawnKey then
+        alt = pickLiveSet(ctx)
+        if alt <> invalid then set = alt
+    end if
+    ctx.lastSpawnKey = set.key
+    cat = set.cat
+    b = pickBucket(ctx)
+    bk = ctx.buckets[b]
+    art = set.buckets[b]
     w = art.w
     h = art.h
+    n = cat.group[0] + Rnd(cat.group[1] - cat.group[0] + 1) - 1
+    room = maxFish() - ctx.fish.count()
+    if n > room then n = room
+    if n < 1 then return
     dir = 1
     if Rnd(2) = 1 then dir = -1
-    cruise = (120 - w * 0.5) * ctx.scale * (0.7 + Rnd(0) * 0.6)
-    if cruise < 25 * ctx.scale then cruise = 25 * ctx.scale
-    startY = (Rnd(int(ctx.H * 0.55)) + int(ctx.H * 0.12)) * 1.0
-    f = {
-        specName: spec.name,
-        school: spec.school,
-        dir: dir,
-        speed: cruise,
-        cruise: cruise,
-        vx: dir * cruise,
-        vy: 0.0,
-        fleeX: 0.0,
-        fleeY: 0.0,
-        id: 0,
-        x: 0.0,
-        y: startY,
-        baseY: startY,
-        wobAmp: (6 + Rnd(14)) * ctx.scale,
-        wobFreq: 0.6 + Rnd(0) * 1.2,
-        phase: Rnd(0) * 6.2832,
-        w: w,
-        h: h,
-        age: Rnd(0) * 10.0,
-        maxAge: fishLifetime(),
-        leaving: false,
-        art: art,
-        spec: spec,
-        rawW: rawW,
-        regRight: art.regRight,
-        regLeft: art.regLeft,
-        sprite: invalid
-    }
+    ' a group shares heading, depth and roughly a cruise speed
+    sc = ctx.scale
+    cruise0 = (cat.speed[0] + Rnd(0) * (cat.speed[1] - cat.speed[0])) * sc * bk.speed
+    yMin = ctx.H * 0.06
+    yMax = ctx.H * 0.84 - h
+    if yMax < yMin then yMax = yMin
+    y0 = yMin + Rnd(0) * (yMax - yMin)
     if atEdge then
         if dir = 1 then
-            f.x = (-w - 5) * 1.0
+            x0 = (-w - 10) * 1.0
         else
-            f.x = (ctx.W + 5) * 1.0
+            x0 = (ctx.W + 10) * 1.0
         end if
     else
-        f.x = Rnd(ctx.W) * 1.0
+        x0 = Rnd(ctx.W - w) * 1.0
     end if
-    reg = f.regRight
-    if dir = -1 then reg = f.regLeft
-    f.sprite = ctx.compositor.NewSprite(int(f.x), int(f.baseY), reg, 10 + int(w / (10 * ctx.scale)))
-    ctx.nextId = ctx.nextId + 1
-    f.id = ctx.nextId
-    ctx.fish.push(f)
+    cohesion = 0.0
+    if cat.school = "tight" then cohesion = 1.0
+    if cat.school = "loose" then cohesion = 0.35
+    for i = 0 to n - 1
+        cruise = cruise0 * (0.92 + Rnd(0) * 0.16)
+        fx = x0 - dir * i * w * (0.55 + Rnd(0) * 0.5)
+        if not atEdge then fx = x0 + (Rnd(0) - 0.5) * w * 1.6
+        fy = y0 + (Rnd(0) - 0.5) * h * 1.4
+        if fy < yMin then fy = yMin
+        if fy > yMax then fy = yMax
+        f = {
+            artKey: set.key,
+            art: set,
+            bucket: b,
+            schoolKey: set.key + "|" + stri(b).trim(),
+            school: cohesion > 0,
+            cohesion: cohesion,
+            big: cat.big,
+            dir: dir,
+            speed: cruise,
+            cruise: cruise,
+            vx: dir * cruise,
+            vy: 0.0,
+            fleeX: 0.0,
+            fleeY: 0.0,
+            id: 0,
+            x: fx,
+            y: fy,
+            baseY: fy,
+            wobAmp: (3 + Rnd(7)) * sc * bk.scale,
+            wobFreq: 0.3 + Rnd(0) * 0.5,
+            phase: Rnd(0) * 6.2832,
+            w: w,
+            h: h,
+            age: Rnd(0) * 10.0,
+            maxAge: fishLifetime(),
+            leaving: false,
+            frame: 0,
+            animPh: Rnd(0) * fishFrames(),
+            animK: 1.0 / (55.0 * sc * bk.speed),
+            sprite: invalid
+        }
+        if dir = 1 then
+            reg = art.right[0]
+        else
+            reg = art.left[0]
+        end if
+        f.sprite = ctx.compositor.NewSprite(int(f.x), int(f.y), reg, bk.z + Rnd(6) - 1)
+        set.refs = set.refs + 1
+        ctx.nextId = ctx.nextId + 1
+        f.id = ctx.nextId
+        ctx.fish.push(f)
+    end for
 end sub
 
 sub spawnBubble(ctx as object, x as float, y as float, sizeIdx as integer)
@@ -835,10 +739,10 @@ sub spawnBubble(ctx as object, x as float, y as float, sizeIdx as integer)
     ctx.bubbles.push(b)
 end sub
 
-' Schooling aggregates (centroid + average velocity per species name).
-' Reuses ctx.schools (an AA keyed by species name) across frames so the hot
-' loop does not allocate; entries are only created for new names and pruned
-' by pruneSchools() from the periodic housekeeping pass.
+' Schooling aggregates (centroid + average velocity per species x depth
+' bucket). Reuses ctx.schools across frames so the hot loop does not
+' allocate; entries are only created for new keys and pruned by
+' pruneSchools() from the periodic housekeeping pass.
 function computeSchools(ctx as object) as object
     schools = ctx.schools
     for each k in schools
@@ -847,10 +751,10 @@ function computeSchools(ctx as object) as object
     end for
     for each f in ctx.fish
         if f.school then
-            s = schools[f.specName]
+            s = schools[f.schoolKey]
             if s = invalid then
                 s = { cx: 0.0, cy: 0.0, vx: 0.0, vy: 0.0, n: 0 }
-                schools[f.specName] = s
+                schools[f.schoolKey] = s
             end if
             s.cx = s.cx + f.x
             s.cy = s.cy + f.y
@@ -881,47 +785,48 @@ sub pruneSchools(ctx as object)
     end for
 end sub
 
+' Tight schools (anthias) hold together; loose ones (tangs) only drift
+' together (cohesion 0.35).
 sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
-    s = schools[f.specName]
+    s = schools[f.schoolKey]
     scale = ctx.scale
     if s <> invalid and s.n > 1 then
         ' cohesion + alignment
-        f.vx = f.vx + ((s.cx - f.x) * 0.4 + (s.vx - f.vx) * 0.8) * dt
-        f.vy = f.vy + ((s.cy - f.y) * 0.4 + (s.vy - f.vy) * 0.8) * dt
+        c = f.cohesion
+        f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
+        f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
     end if
     ' separation
-    minD = f.w * 0.75
+    minD = f.w * 0.7
     for each o in ctx.fish
-        if o.id <> f.id and o.school and o.specName = f.specName then
+        if o.id <> f.id and o.school and o.schoolKey = f.schoolKey then
             dx = f.x - o.x
             dy = f.y - o.y
             d2 = dx * dx + dy * dy
             if d2 > 1.0 and d2 < minD * minD then
                 d = Sqr(d2)
-                f.vx = f.vx + (dx / d) * 130 * scale * dt
-                f.vy = f.vy + (dy / d) * 130 * scale * dt
+                f.vx = f.vx + (dx / d) * 110 * scale * dt
+                f.vy = f.vy + (dy / d) * 110 * scale * dt
             end if
         end if
     end for
     ' wander
-    f.vx = f.vx + (Rnd(0) - 0.5) * 150 * scale * dt
-    f.vy = f.vy + (Rnd(0) - 0.5) * 90 * scale * dt
-    ' soft wall steering, or hard exit when leaving
-    margin = ctx.W * 0.08
+    f.vx = f.vx + (Rnd(0) - 0.5) * 110 * scale * dt
+    f.vy = f.vy + (Rnd(0) - 0.5) * 60 * scale * dt
+    ' keep the cruise heading so the school keeps moving
+    f.vx = f.vx + (f.dir * f.cruise - f.vx) * 0.3 * dt
+    ' soft wall steering (vertical always; horizontal until leaving)
+    margin = ctx.W * 0.06
     if not f.leaving then
-        if f.x < margin and f.vx < 0 then f.vx = f.vx + 280 * scale * dt
-        if f.x > ctx.W - margin and f.vx > 0 then f.vx = f.vx - 280 * scale * dt
-        if f.y < ctx.H * 0.1 and f.vy < 0 then f.vy = f.vy + 220 * scale * dt
-        if f.y > ctx.H * 0.78 and f.vy > 0 then f.vy = f.vy - 220 * scale * dt
+        if f.x < margin and f.vx < 0 then f.vx = f.vx + 220 * scale * dt
+        if f.x + f.w > ctx.W - margin and f.vx > 0 then f.vx = f.vx - 220 * scale * dt
     else
-        if f.x < ctx.W / 2 then
-            f.vx = f.vx - 320 * scale * dt
-        else
-            f.vx = f.vx + 320 * scale * dt
-        end if
+        f.vx = f.vx + f.dir * 260 * scale * dt
     end if
+    if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 200 * scale * dt
+    if f.y + f.h > ctx.H * 0.88 and f.vy > 0 then f.vy = f.vy - 200 * scale * dt
     ' clamp top speed
-    maxV = f.cruise * 2.4
+    maxV = f.cruise * 2.2
     v = Sqr(f.vx * f.vx + f.vy * f.vy)
     if v > maxV then
         f.vx = f.vx / v * maxV
@@ -929,18 +834,21 @@ sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
     end if
 end sub
 
-' Big fish scatter nearby schooling fish.
+' Big fish (parrotfish) scatter nearby schooling fish at a similar depth.
 sub scatterCheck(ctx as object)
+    sc = ctx.scale
     for each big in ctx.fish
-        if big.w > 90 * ctx.scale then
+        if big.big and big.bucket <= 1 then
+            bx = big.x + big.w * 0.5
+            by = big.y + big.h * 0.5
             for each prey in ctx.fish
-                if prey.school then
-                    dx = prey.x - big.x
-                    dy = prey.y - big.y
-                    if Abs(dx) < 130 * ctx.scale and Abs(dy) < 90 * ctx.scale then
+                if prey.school and Abs(prey.bucket - big.bucket) <= 1 then
+                    dx = prey.x + prey.w * 0.5 - bx
+                    dy = prey.y + prey.h * 0.5 - by
+                    if Abs(dx) < 140 * sc and Abs(dy) < 95 * sc then
                         d = Sqr(dx * dx + dy * dy) + 1.0
-                        prey.fleeX = prey.fleeX + (dx / d) * 200 * ctx.scale
-                        prey.fleeY = prey.fleeY + (dy / d) * 150 * ctx.scale
+                        prey.fleeX = prey.fleeX + (dx / d) * 200 * sc
+                        prey.fleeY = prey.fleeY + (dy / d) * 150 * sc
                     end if
                 end if
             end for
@@ -1223,7 +1131,7 @@ sub dayTick(ctx as object, nowS as float)
         ctx.lightBucket = lb
         ctx.weedJob = 0
         ctx.weedNew = invalid
-        flushUnusedArt(ctx, invalid)
+        ' fish art sets are rebuilt (dimmed) one step per frame by artMaintenance
         print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
     end if
     gl = glowLevelFor(pp.glow)
@@ -1279,33 +1187,13 @@ sub dayMaintenance(ctx as object)
         ctx.glowJob = -1
         return
     end if
-    for each f in ctx.fish
-        if not f.leaving and f.art.light <> ctx.lightBucket then
-            old = f.art
-            art = acquireFishArt(ctx, f.spec, f.rawW)
-            f.art = art
-            f.regRight = art.regRight
-            f.regLeft = art.regLeft
-            if f.dir = 1 then
-                f.sprite.SetRegion(f.regRight)
-            else
-                f.sprite.SetRegion(f.regLeft)
-            end if
-            releaseFishArt(ctx, old)
-            return
-        end if
-    end for
+    artMaintenance(ctx)
 end sub
 
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
 
 sub logDiagnostics(ctx as object, nowS as float, reason as string)
     bubbleCount = ctx.bubbles.count()
-    poolN = ctx.pool.count()
-    inUse = 0
-    for each k in ctx.pool
-        if ctx.pool[k].refs > 0 then inUse = inUse + 1
-    end for
     line = "[aquarium] " + reason + " t=" + stri(int(nowS)).trim() + "s"
     line = line + " fps=" + fmt1(ctx.fps)
     if ctx.dayNow <> invalid then
@@ -1319,15 +1207,18 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + 8
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
-    line = line + " species=" + stri(ctx.species.count()).trim()
     line = line + " glowBitmaps=" + stri(ctx.glowBitmaps).trim()
-    line = line + " pool=" + stri(poolN).trim() + "/" + stri(ctx.poolMax).trim()
-    line = line + " (inUse=" + stri(inUse).trim() + ")"
-    line = line + " fishBitmapsLive=" + stri(poolN * 2).trim()
-    line = line + " fishBitmapsCreated=" + stri(ctx.bitmapsCreated).trim()
-    line = line + " hits=" + stri(ctx.poolHits).trim()
-    line = line + " misses=" + stri(ctx.poolMisses).trim()
-    line = line + " evictions=" + stri(ctx.poolEvictions).trim()
+    tot = fishArtBytes(ctx)
+    jb = artJobBytes(ctx)
+    if tot + jb > ctx.artPeakBytes then ctx.artPeakBytes = tot + jb
+    line = line + " live=" + stri(ctx.liveOrder.count()).trim()
+    line = line + " artSets=" + stri(ctx.artSets.count()).trim()
+    line = line + " fishArtKiB=" + stri(int(tot / 1024)).trim()
+    line = line + " peakKiB=" + stri(int(ctx.artPeakBytes / 1024)).trim()
+    line = line + " artBuilds=" + stri(ctx.artBuilds).trim()
+    line = line + " artDrops=" + stri(ctx.artDrops).trim()
+    line = line + " fishBitmapsCreated=" + stri(ctx.artBitmaps).trim()
+    line = line + " mirror=" + mirrorMode()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -1369,7 +1260,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.6.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.7.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1412,11 +1303,11 @@ sub runAquarium()
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
-        species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0,
-        nextSpeciesId: 0, liveSpecies: {}, schools: {},
-        pool: {}, poolMax: 20, poolTick: 0, bgDirect: bgDirect, fps: 0.0,
+        fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {},
+        catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
+        bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
-        poolHits: 0, poolMisses: 0, poolEvictions: 0, bitmapsCreated: 0,
         devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"),
         dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
@@ -1470,11 +1361,14 @@ sub runAquarium()
     end for
 
     buildParticleKit(ctx)
+    ' fish art: 4 species built up front (later ones are staged per frame)
     for i = 1 to 4
         addSpecies(ctx)
+        runArtQueue(ctx)
     end for
-    for i = 1 to 10
-        spawnFish(ctx, false)
+    print "[aquarium] fish art: startup live="; ctx.liveOrder.count(); " sets="; ctx.artSets.count(); " fishArtKiB="; int(fishArtBytes(ctx) / 1024); " mirror="; mirrorMode()
+    for i = 1 to 8
+        if ctx.fish.count() < 11 then spawnFish(ctx, false)
     end for
     for i = 1 to 8
         spawnBubble(ctx, Rnd(W) * 1.0, Rnd(H) * 1.0, Rnd(3) - 1)
@@ -1526,6 +1420,7 @@ sub runAquarium()
     lastClockMin = -1
     lastClockHour = -1
 
+    nFrames = fishFrames()
     timer = CreateObject("roTimespan")
     timer.Mark()
     lastMs = 0
@@ -1536,8 +1431,11 @@ sub runAquarium()
             mt = type(msg)
             if mt = "roUniversalControlEvent" then exit while
             if mt = "roAppMemoryNotificationEvent" then
-                flushUnusedArt(ctx, invalid)
-                logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-MEMORY WARNING (flushed unused art)")
+                ' shed species until 3 are live; their sets free as fish leave
+                while ctx.liveOrder.count() > 3
+                    retireOldestSpecies(ctx)
+                end while
+                logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-MEMORY WARNING (retired species)")
             end if
         end if
 
@@ -1549,17 +1447,17 @@ sub runAquarium()
 
         ' population management
         spawnTimer = spawnTimer - dt
-        if spawnTimer <= 0 and ctx.fish.count() < 14 then
+        if spawnTimer <= 0 and ctx.fish.count() < maxFish() then
             spawnFish(ctx, true)
             spawnTimer = spawnDelay()
             ' fish swim across and exit freely, so keep the tank lively by
-            ' respawning fast when it thins out (art comes from the shared
-            ' pool, so extra spawns mostly reuse existing bitmaps)
+            ' respawning fast when it thins out (spawns only point sprites at
+            ' the shared art sets; no bitmaps are created)
             n = ctx.fish.count()
-            if n < 10 then
-                spawnTimer = 0.6 + Rnd(0) * 1.0
+            if n < 9 then
+                spawnTimer = 0.8 + Rnd(0) * 1.0
             else if n < 12 then
-                spawnTimer = 1.5 + Rnd(0) * 1.5
+                spawnTimer = 2.0 + Rnd(0) * 2.0
             end if
         end if
         speciesTimer = speciesTimer - dt
@@ -1598,47 +1496,57 @@ sub runAquarium()
                 if decay > 1 then decay = 1
                 f.fleeX = f.fleeX * (1 - decay)
                 f.fleeY = f.fleeY * (1 - decay)
-                f.x = f.x + (f.vx + f.fleeX) * dt
+                mvx = f.vx + f.fleeX
+                f.x = f.x + mvx * dt
                 f.y = f.y + (f.vy + f.fleeY) * dt
-                newDir = 1
-                if f.vx + f.fleeX < -5 then newDir = -1
-                if f.vx + f.fleeX > 5 then newDir = 1
-                if newDir <> f.dir and Abs(f.vx + f.fleeX) > 5 then
-                    f.dir = newDir
-                    if f.dir = 1 then
-                        f.sprite.SetRegion(f.regRight)
-                    else
-                        f.sprite.SetRegion(f.regLeft)
-                    end if
-                end if
+                if mvx < -5 then f.dir = -1
+                if mvx > 5 then f.dir = 1
+                spd = Abs(mvx)
                 fy = f.y + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp * 0.4
             else
-                if not f.leaving and Rnd(0) < dt * 0.04 then
-                    f.dir = -f.dir
-                    if f.dir = 1 then
-                        f.sprite.SetRegion(f.regRight)
-                    else
-                        f.sprite.SetRegion(f.regLeft)
-                    end if
-                end if
+                if not f.leaving and Rnd(0) < dt * 0.03 then f.dir = -f.dir
                 f.x = f.x + f.dir * f.speed * dt
+                spd = f.speed
                 fy = f.baseY + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp
             end if
 
+            ' swim cycle: frame rate follows swim speed; SetRegion only when
+            ' the frame or heading changes (regions are prebuilt, no allocs)
+            f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+            while f.animPh >= nFrames
+                f.animPh = f.animPh - nFrames
+            end while
+            fi = int(f.animPh)
+            fk = (fi + 1) * f.dir
+            if fk <> f.frame then
+                f.frame = fk
+                bkArt = f.art.buckets[f.bucket]
+                if f.dir = 1 then
+                    f.sprite.SetRegion(bkArt.right[fi])
+                else
+                    f.sprite.SetRegion(bkArt.left[fi])
+                end if
+            end if
+
             ' occasionally blow a bubble from the mouth
-            if Rnd(0) < dt * 0.05 then
-                spawnBubble(ctx, f.x + f.dir * f.w * 0.45, fy + f.h * 0.15, Rnd(3) - 1)
+            if Rnd(0) < dt * 0.04 then
+                if f.dir = 1 then
+                    mx = f.x + f.w * 0.95
+                else
+                    mx = f.x + f.w * 0.05
+                end if
+                spawnBubble(ctx, mx, fy + f.h * 0.45, Rnd(3) - 1)
             end if
 
             gone = false
-            if f.dir = 1 and f.x > W + f.w then gone = true
-            if f.dir = -1 and f.x < -f.w then gone = true
+            if f.dir = 1 and f.x > W + 10 then gone = true
+            if f.dir = -1 and f.x < -f.w - 10 then gone = true
+            ' a schooler that drifted back the wrong way after leaving
+            if f.leaving and (f.x > W + f.w * 2 or f.x < -f.w * 3) then gone = true
             if gone then
                 f.sprite.Remove()
                 f.sprite = invalid
-                f.regRight = invalid
-                f.regLeft = invalid
-                releaseFishArt(ctx, f.art)
+                releaseArt(ctx, f.art)
                 f.art = invalid
                 ctx.fish.delete(i)
             else
