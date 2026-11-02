@@ -4,6 +4,12 @@ An open aquarium screensaver for Roku, inspired by the SereneScreen Marine
 Aquarium classic (Roku's "Aquatic Life" screensaver, retiring Dec 1, 2026).
 Everything is drawn procedurally at runtime — no copyrighted assets.
 
+Fish are procedurally generated: each "species" gets randomized colors (HSV),
+body proportions, tail shape, optional stripes, spots, and a dorsal fin, and
+individuals are rendered with their own size jitter. Fish swim in from the
+screen edges, occasionally change direction, and leave the tank when their
+time is up; new species drift into the gene pool every half minute or so.
+
 Built on the classic 2D API (`roScreen` + `roCompositor`) so it runs both on
 real Roku hardware and in the [brs-engine](https://github.com/lvcabral/brs-engine)
 simulator.

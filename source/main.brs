@@ -1,6 +1,7 @@
 ' Aquarium screensaver - procedural 2D fish tank using roScreen/roCompositor.
-' Runs as both the screensaver entry point and the channel UI so it can be
-' previewed by launching the channel.
+' Fish are procedurally generated (color, proportions, stripes/spots, fins)
+' and enter/leave the scene over time. Runs as both the screensaver entry
+' point and the channel UI so it can be previewed by launching the channel.
 
 sub RunScreenSaver()
     runAquarium()
@@ -10,8 +11,50 @@ sub RunUserInterface()
     runAquarium()
 end sub
 
+' 32-bit-safe color packing (multiplication overflows signed int for r>127).
 function rgb(r as integer, g as integer, b as integer) as integer
-    return (r * 256 + g) * 65536 + b * 256 + 255
+    ret = ((r << 8) or g) << 8
+    ret = (ret or b) << 8
+    return ret or &hFF
+end function
+
+function hsvColor(h as float, s as float, v as float) as integer
+    while h >= 360.0
+        h = h - 360.0
+    end while
+    c = v * s
+    hh = h / 60.0
+    hh2 = hh
+    while hh2 >= 2.0
+        hh2 = hh2 - 2.0
+    end while
+    x = c * (1.0 - Abs(hh2 - 1.0))
+    r = 0.0 : g = 0.0 : b = 0.0
+    if hh < 1.0 then
+        r = c : g = x
+    else if hh < 2.0 then
+        r = x : g = c
+    else if hh < 3.0 then
+        g = c : b = x
+    else if hh < 4.0 then
+        g = x : b = c
+    else if hh < 5.0 then
+        r = x : b = c
+    else
+        r = c : b = x
+    end if
+    m = v - c
+    return rgb(int((r + m) * 255.0), int((g + m) * 255.0), int((b + m) * 255.0))
+end function
+
+function scaleColor(color as integer, f as float) as integer
+    r = int(((color >> 24) and &hFF) * f)
+    g = int(((color >> 16) and &hFF) * f)
+    b = int(((color >> 8) and &hFF) * f)
+    if r > 255 then r = 255
+    if g > 255 then g = 255
+    if b > 255 then b = 255
+    return rgb(r, g, b)
 end function
 
 ' Filled ellipse via horizontal scanlines (portable across firmware/simulators).
@@ -25,7 +68,25 @@ sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, r
     end for
 end sub
 
-function makeFishBitmap(w as integer, h as integer, bodyColor as integer, bellyColor as integer, facingRight as boolean) as object
+' A "species" is a bag of randomized visual traits; individuals are rendered
+' from it with their own size jitter.
+function newSpecies() as object
+    hue = Rnd(0) * 360.0
+    body = hsvColor(hue, 0.55 + Rnd(0) * 0.35, 0.78 + Rnd(0) * 0.22)
+    return {
+        body: body,
+        belly: hsvColor(hue, 0.2 + Rnd(0) * 0.3, 0.92),
+        detail: scaleColor(body, 0.55),
+        bodyRatio: 0.42 + Rnd(0) * 0.18,  ' bitmap height per unit width
+        tailLen: 0.15 + Rnd(0) * 0.13,    ' fraction of width
+        tailHalf: 0.25 + Rnd(0) * 0.2,    ' fraction of height
+        stripes: Rnd(4) - 1,              ' 0..3 vertical bands
+        spots: Rnd(2) = 1,
+        dorsal: Rnd(10) > 2               ' 80% grow a dorsal fin
+    }
+end function
+
+function makeFishBitmap(spec as object, w as integer, h as integer, facingRight as boolean) as object
     bm = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
     cx = w / 2.0
     cy = h / 2.0
@@ -40,22 +101,46 @@ function makeFishBitmap(w as integer, h as integer, bodyColor as integer, bellyC
 
     ' tail: filled triangle fan from body to a point
     tailBase = cx + tailDir * rx * 0.85
-    tailLen = w * 0.19
-    tailHalf = h * 0.30
+    tailLen = w * spec.tailLen
+    tailHalf = h * spec.tailHalf
     k = 0
     while k <= tailLen
         half = tailHalf * (1.0 - k / tailLen)
         x = int(tailBase + tailDir * k)
-        bm.DrawLine(x, int(cy - half), x, int(cy + half), bodyColor)
+        bm.DrawLine(x, int(cy - half), x, int(cy + half), spec.body)
         k = k + 1
     end while
 
     ' body and belly
-    fillEllipse(bm, int(cx), int(cy), int(rx), int(ry), bodyColor)
-    fillEllipse(bm, int(cx), int(cy + ry * 0.35), int(rx * 0.72), int(ry * 0.5), bellyColor)
+    fillEllipse(bm, int(cx), int(cy), int(rx), int(ry), spec.body)
+    fillEllipse(bm, int(cx), int(cy + ry * 0.35), int(rx * 0.72), int(ry * 0.5), spec.belly)
+
+    ' vertical stripes, clipped to the body ellipse
+    for i = 1 to spec.stripes
+        dx = (i / (spec.stripes + 1.0) - 0.5) * rx * 1.4
+        frac = dx / rx
+        hh = ry * Sqr(1.0 - frac * frac)
+        sx = int(cx + dx)
+        bm.DrawLine(sx, int(cy - hh), sx, int(cy + hh), spec.detail)
+        bm.DrawLine(sx + 1, int(cy - hh), sx + 1, int(cy + hh), spec.detail)
+    end for
+
+    ' spots
+    if spec.spots then
+        for i = 1 to 3
+            dx = (Rnd(0) * 2.0 - 1.0) * rx * 0.6
+            dy = (Rnd(0) * 2.0 - 1.0) * ry * 0.6
+            frac = (dx / rx) ^ 2 + (dy / ry) ^ 2
+            if frac < 0.7 then
+                fillEllipse(bm, int(cx + dx), int(cy + dy), int(w * 0.03) + 1, int(w * 0.03) + 1, spec.detail)
+            end if
+        end for
+    end if
 
     ' dorsal fin
-    fillEllipse(bm, int(cx - headDir * rx * 0.15), int(cy - ry * 0.85), int(rx * 0.35), int(ry * 0.4), bodyColor)
+    if spec.dorsal then
+        fillEllipse(bm, int(cx - headDir * rx * 0.15), int(cy - ry * 0.85), int(rx * 0.35), int(ry * 0.4), spec.detail)
+    end if
 
     ' eye
     ex = int(cx + headDir * rx * 0.55)
@@ -66,6 +151,47 @@ function makeFishBitmap(w as integer, h as integer, bodyColor as integer, bellyC
     fillEllipse(bm, ex + headDir, ey, int(er * 0.55), int(er * 0.55), &H101018FF)
     return bm
 end function
+
+' Create one fish. If atEdge is false the fish starts somewhere inside the
+' tank (initial population); otherwise it swims in from off-screen.
+sub spawnFish(ctx as object, atEdge as boolean)
+    spec = ctx.species[Rnd(ctx.species.count()) - 1]
+    w = int((55 + Rnd(80)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
+    h = int(w * spec.bodyRatio)
+    dir = 1
+    if Rnd(2) = 1 then dir = -1
+    bmR = makeFishBitmap(spec, w, h, true)
+    bmL = makeFishBitmap(spec, w, h, false)
+    f = {
+        dir: dir,
+        speed: (120 - w * 0.5) * ctx.scale * (0.7 + Rnd(0) * 0.6),
+        baseY: (Rnd(int(ctx.H * 0.55)) + int(ctx.H * 0.12)) * 1.0,
+        wobAmp: (6 + Rnd(14)) * ctx.scale,
+        wobFreq: 0.6 + Rnd(0) * 1.2,
+        phase: Rnd(0) * 6.2832,
+        w: w,
+        age: Rnd(0) * 10.0,
+        maxAge: 25.0 + Rnd(0) * 30.0,
+        leaving: false,
+        regRight: CreateObject("roRegion", bmR, 0, 0, w, h),
+        regLeft: CreateObject("roRegion", bmL, 0, 0, w, h),
+        sprite: invalid
+    }
+    if f.speed < 25 * ctx.scale then f.speed = 25 * ctx.scale
+    if atEdge then
+        if dir = 1 then
+            f.x = (-w - 5) * 1.0
+        else
+            f.x = (ctx.W + 5) * 1.0
+        end if
+    else
+        f.x = Rnd(ctx.W) * 1.0
+    end if
+    reg = f.regRight
+    if dir = -1 then reg = f.regLeft
+    f.sprite = ctx.compositor.NewSprite(int(f.x), int(f.baseY), reg, 10 + int(w / (10 * ctx.scale)))
+    ctx.fish.push(f)
+end sub
 
 sub drawSeaweed(screen as object, strands as object, H as integer, scale as float, nowS as float)
     for each s in strands
@@ -111,50 +237,16 @@ sub runAquarium()
     bgRegion = CreateObject("roRegion", bg, 0, 0, W, H)
     compositor.NewSprite(0, 0, bgRegion, 0)
 
-    ' ---- fish sprite templates (6 colors x 3 sizes, both directions) ----
-    palette = [
-        { body: &HE8730CFF, belly: &HF7B733FF },
-        { body: &HF2C230FF, belly: &HF7E08AFF },
-        { body: &H3E8EDEFF, belly: &H9CC7F0FF },
-        { body: &HD64541FF, belly: &HF0938CFF },
-        { body: &H8E5EA2FF, belly: &HC79FD8FF },
-        { body: &H2EB8A0FF, belly: &H8FDFCFFF }
-    ]
-    fishTypes = []
-    for each c in palette
-        for each s in [0.8, 1.0, 1.3]
-            fw = int(90 * s * scale)
-            fh = int(48 * s * scale)
-            fishTypes.push({
-                w: fw, h: fh,
-                regRight: CreateObject("roRegion", makeFishBitmap(fw, fh, c.body, c.belly, true), 0, 0, fw, fh),
-                regLeft: CreateObject("roRegion", makeFishBitmap(fw, fh, c.body, c.belly, false), 0, 0, fw, fh)
-            })
-        end for
+    ' ---- shared tank state ----
+    ctx = { screen: screen, compositor: compositor, W: W, H: H, scale: scale, species: [], fish: [] }
+    for i = 1 to 4
+        ctx.species.push(newSpecies())
     end for
-
-    ' ---- fish instances ----
-    fish = []
-    for i = 1 to 11
-        t = fishTypes[Rnd(fishTypes.count()) - 1]
-        dir = 1
-        if Rnd(2) = 1 then dir = -1
-        f = {
-            x: Rnd(W) * 1.0,
-            baseY: (Rnd(int(H * 0.55)) + int(H * 0.12)) * 1.0,
-            dir: dir,
-            speed: (30 + Rnd(70)) * scale,
-            wobAmp: (6 + Rnd(14)) * scale,
-            wobFreq: 0.6 + Rnd(0) * 1.2,
-            phase: Rnd(0) * 6.2832,
-            w: t.w,
-            sprite: invalid
-        }
-        reg = t.regRight
-        if dir = -1 then reg = t.regLeft
-        f.sprite = compositor.NewSprite(int(f.x), int(f.baseY), reg, 10 + Rnd(10))
-        fish.push(f)
+    for i = 1 to 9
+        spawnFish(ctx, false)
     end for
+    spawnTimer = 4.0
+    speciesTimer = 35.0 + Rnd(0) * 20.0
 
     ' ---- bubbles ----
     bubbles = []
@@ -210,12 +302,48 @@ sub runAquarium()
         lastMs = nowMs
         nowS = nowMs / 1000.0
 
-        for each f in fish
+        ' population management: new fish swim in, old fish leave
+        spawnTimer = spawnTimer - dt
+        if spawnTimer <= 0 and ctx.fish.count() < 13 then
+            spawnFish(ctx, true)
+            spawnTimer = 1.5 + Rnd(0) * 3.5
+        end if
+
+        ' a new species drifts into the gene pool now and then
+        speciesTimer = speciesTimer - dt
+        if speciesTimer <= 0 then
+            ctx.species.push(newSpecies())
+            if ctx.species.count() > 8 then ctx.species.delete(0)
+            speciesTimer = 30.0 + Rnd(0) * 30.0
+        end if
+
+        for i = ctx.fish.count() - 1 to 0 step -1
+            f = ctx.fish[i]
+            f.age = f.age + dt
+            if f.age > f.maxAge then f.leaving = true
+
+            ' occasional change of heart, unless heading out
+            if not f.leaving and Rnd(0) < dt * 0.04 then
+                f.dir = -f.dir
+                if f.dir = 1 then
+                    f.sprite.SetRegion(f.regRight)
+                else
+                    f.sprite.SetRegion(f.regLeft)
+                end if
+            end if
+
             f.x = f.x + f.dir * f.speed * dt
             fy = f.baseY + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp
-            if f.dir = 1 and f.x > W + f.w then f.x = -f.w
-            if f.dir = -1 and f.x < -f.w then f.x = W + f.w
-            f.sprite.MoveTo(int(f.x), int(fy))
+
+            gone = false
+            if f.dir = 1 and f.x > W + f.w then gone = true
+            if f.dir = -1 and f.x < -f.w then gone = true
+            if gone then
+                f.sprite.Remove()
+                ctx.fish.delete(i)
+            else
+                f.sprite.MoveTo(int(f.x), int(fy))
+            end if
         end for
 
         for each b in bubbles
