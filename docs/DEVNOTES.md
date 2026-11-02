@@ -34,6 +34,25 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   through frames with `SetRegion` only when the frame changes. Roku OS 16
   rule respected: nothing draws into a bitmap after it has been drawn in the
   same frame (the clock bitmap is updated before `DrawAll()`).
+- **Neon glow (v0.5.0):** pre-tinted shared glow bitmaps, no runtime
+  tinting: a 64x64 radial orb per palette color (white + cyan, magenta,
+  electric blue, lime, hot pink, violet, orange), 12 px plankton specks per
+  color in dim/bright variants, and elliptical fish halos per color x 3
+  sizes (lazy, ≤24, never modified after creation). Glows are drawn as
+  non-overlapping scanline rings with `DrawRect(x, y, w, 1)` so each pixel is
+  written once onto a transparent bitmap. Do NOT use `SetAlphaEnable(false)`
+  on the target to "write exact alpha": brs-engine then writes opaque pixels
+  (firmware behavior unverified). `DrawLine` scanlines band in the simulator
+  (antialiased half-pixel strokes); `DrawRect` is pixel-exact.
+- Each species gets a halo color (`spec.glow`): the nearest neon hue to its
+  most saturated color, preferring colors no live species uses; washed-out
+  species get a random unused color. Halos are z=5 sprites (below all fish)
+  moved with their fish. 54 specks + 6 orbs drift on sine paths (z=3/4,
+  a third of the specks at z=45 in front of the fish) and twinkle by
+  swapping dim/bright regions.
+- **Population:** non-schooling fish turn around at the screen edges until
+  `maxAge`, then swim off an edge. Spawn delay is 4-10 s, dropping to
+  1.5-4 s whenever fewer than 11 fish are present, which holds ~10-14 fish.
 - The stats line includes `fps=` (frames / elapsed since the last line). The
   loop sleeps to ~30 ms/frame, so ~33 fps is the ceiling.
 - Diagnostics: a `[aquarium] stats` line prints every 60 s on the debug

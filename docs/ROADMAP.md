@@ -55,6 +55,10 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   reboot (see Known issues; awaiting on-device verification)
 - [ ] v0.4.2 — speed pass: 720p render, baked seaweed sprites, opaque
   background blit, clock sprite, fps in stats (awaiting on-device check)
+- [ ] v0.5.0 — neon glow: species-matched fish halos, drifting glowing
+  plankton; non-schooling fish stay in the tank until maxAge (fixes the
+  thin tank from slower spawning). Awaiting on-device check.
+- [ ] Next visual features: day/night cycle, caustics, neon coral
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
