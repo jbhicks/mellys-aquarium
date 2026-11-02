@@ -4,11 +4,16 @@ import numpy as np
 from scenecore import Elem, Layer, hexcol, mix, smoothstep, fbm, rng
 from elements import tube, ellipsoid, L, lerp3
 
+def surge(x):
+    """Ocean surge: quick push one way, slower drift back (asymmetric), unit amplitude."""
+    return (math.sin(x) + 0.32 * math.sin(2 * x + 0.9)) / 1.18
+
 def _sway_path(x0, y0, length, ang0, t, amp, phase, n=12, stiff=1.5, curl=0.0):
     pts = [(x0, y0)]; x, y = x0, y0
     for i in range(1, n + 1):
         s = i / n
-        ang = ang0 + curl * s + amp * s ** stiff * math.sin(2 * math.pi * (t - 0.3 * s) + phase)
+        ang = ang0 + curl * s + amp * s ** stiff * surge(2 * math.pi * (t - 0.22 * s) + phase) \
+            + amp * 0.12 * s * s * math.sin(4 * math.pi * t + 5 * s + phase * 3)
         x += math.sin(ang) * length / n; y -= math.cos(ang) * length / n
         pts.append((x, y))
     return np.array(pts)
@@ -19,7 +24,7 @@ def seagrass(w, h, ss, t, seed=0, n=22):
     blades = []
     for i in range(n):
         blades.append(dict(x=w / 2 + R.normal(0, w * 0.17), len=R.uniform(0.4, 0.97) * h * 0.95,
-                           ang=R.normal(0, 0.3), ph=R.uniform(0, 6.28), z=R.uniform(0, 6),
+                           ang=R.normal(0, 0.3), ph=R.normal(0, 0.45), z=R.uniform(0, 6),
                            wd=R.uniform(1.4, 2.0), col=R.integers(3)))
     blades.sort(key=lambda b: b['z'])
     cols = [(L('#4f6e2e'), L('#8a9046')), (L('#5a7834'), L('#9a9a52')), (L('#465f2a'), L('#7f7e40'))]
@@ -41,7 +46,7 @@ def limu(w, h, ss, t, seed=0, stems=3):
     stem_c = L('#6a5226'); leaf_c = [L('#8f6e2c'), L('#a07c36'), L('#7d6228')]
     for k in range(stems):
         x0 = w / 2 + R.normal(0, w * 0.08); length = R.uniform(0.7, 0.95) * h
-        ang = R.normal(0, 0.12); ph = R.uniform(0, 6.28); z0 = k * 3
+        ang = R.normal(0, 0.12); ph = R.normal(0, 0.4); z0 = k * 3
         pts = _sway_path(x0, h, length, ang, t, 0.22, ph, n=16, stiff=1.3, curl=R.normal(0, 0.3))
         paths = [pts]
         for j in range(2):
@@ -116,4 +121,33 @@ def anemone(w, h, ss, t, seed=0, n=120, tent=('#a89a6c', '#d8cbb0'), tip='#a88aa
         if not d['back']:
             draw(d)
     e.ks[:] = 0.1; e.sh[:] = 30; e.nsmooth = 0.3
+    return e
+
+
+def glass_anemones(w, h, ss, t, seed=0, crowns=((0.25, 0.9, 1.0), (0.55, 1.0, 0.8), (0.8, 0.85, 0.6))):
+    """Small Hawaiian glass anemones (Aiptasia-like) emerging from a rock
+    crevice: no visible column, translucent amber-brown tentacles with pale
+    tips, a few crowns of different sizes.  crowns: (x frac, y frac, scale)."""
+    R = rng(seed)
+    e = Elem(w, h, ss); X = e.X
+    pals = [(L('#7a5a34'), L('#d0b888')), (L('#8a6a40'), L('#e0cca0')), (L('#806048'), L('#d8b4a8'))]
+    tents = []
+    for ci, (fx, fy, sc) in enumerate(crowns):
+        cx, cy = fx * w, fy * h
+        c0, c1 = pals[ci % len(pals)]
+        n = int(34 * sc + 10)
+        for i in range(n):
+            a = R.uniform(-1, 1)
+            tents.append(dict(x=cx + a * 3.5 * sc, y=cy + R.uniform(-1.2, 1.2), a=a, z=R.uniform(0, 8),
+                              len=R.uniform(0.45, 1.0) * h * 0.62 * sc, r=R.uniform(0.8, 1.2) * (0.7 + 0.3 * sc),
+                              ph=R.normal(0, 0.5) + ci * 0.4, c=R.normal(0, 0.3), c0=c0, c1=c1))
+    tents.sort(key=lambda d: d['z'])
+    for d in tents:
+        pts = _sway_path(d['x'], d['y'], d['len'], d['a'] * 1.25 + d['c'] * 0.3, t, 0.3, d['ph'], n=10,
+                         stiff=1.2, curl=d['a'] * 0.9 + d['c'])
+        A, Z, S, SD = tube(e, pts, d['r'], d['r'] * 0.55, z0=d['z'])
+        col = lerp3(d['c0'], d['c1'], np.clip(S ** 1.4, 0, 1))
+        col = col * (0.85 + 0.25 * (0.5 + 0.5 * np.cos(S * 26)))[..., None]   # faint banding
+        e.put(A * 0.92, Z, col, tr=0.65 * A)
+    e.ks[:] = 0.12; e.sh[:] = 30; e.nsmooth = 0.3
     return e

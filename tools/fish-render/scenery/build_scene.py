@@ -8,12 +8,14 @@ from PIL import Image
 from scenecore import Layer, Elem, water_rgb_lin, smoothstep, fbm, value_noise, worley, warp, rng, mix, lin_to_srgb, srgb_to_lin
 import elements as E
 import plants as P
+import rocks as K
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out'); PREV = os.path.join(HERE, '..', 'preview')
 FISH = '/workspace/roku-aquarium/images/fish'
 W, H = 1280, 720
-NFR = 6
+NFR = 12
+SWAY_FPS = 3.6      # 12 frames looped -> ~3.3 s surge period
 
 def G(fn, w, h, zf, lss, *a, **k):
     """Generate element at screen size w x h with texture zoom zf (>1 closer)."""
@@ -41,20 +43,20 @@ def build_bg():
                 x += R.uniform(30, 70); continue
             if kind == 'mound':
                 w = R.uniform(150, 280); h = R.uniform(45, 80)
-                lay.add(G(E.rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4, lump=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
+                lay.add(G(K.reef_rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
                 for _ in range(R.integers(1, 3)):
                     cw = R.uniform(60, 120)
                     lay.add(G(E.lobe_coral, cw, cw * 0.55, zf, 3, sd()), x + R.uniform(0, 0.7) * w, ytop, fog=fog, base=8, settle=12)
             elif kind == 'pinnacle':
                 w = R.uniform(70, 130); hh = yb - ytop + R.uniform(20, 50)
-                lay.add(G(E.rock, w, hh, zf, 3, sd(), crust=0.3, turf=0.4, lump=0.25), x, yb - hh, fog=fog)
+                lay.add(G(K.reef_rock, w, hh, zf, 3, sd(), crust=0.3, turf=0.4), x, yb - hh, fog=fog)
                 cw = R.uniform(40, 70)
                 fn = E.cauliflower if R.uniform() < 0.5 else E.finger_coral
                 lay.add(G(fn, cw, cw * 0.75, zf, 3, sd()), x + w * 0.5 - cw / 2, yb - hh, fog=fog, base=8, settle=12)
                 w *= 0.8
             elif kind == 'plates':
                 w = R.uniform(110, 170)
-                lay.add(G(E.rock, w * 0.7, 60, zf, 3, sd(), crust=0.3, turf=0.4), x + w * 0.15, yb - 60, fog=fog)
+                lay.add(G(K.reef_rock, w * 0.7, 60, zf, 3, sd(), crust=0.3, turf=0.4), x + w * 0.15, yb - 60, fog=fog)
                 lay.add(G(E.montipora, w, w * 0.55, zf, 3, sd(), n=6), x, ytop + R.uniform(-15, 15), fog=fog, base=8, settle=14)
             elif kind == 'thicket':
                 w = R.uniform(110, 200)
@@ -70,13 +72,13 @@ def build_mid():
     lay = Layer('mid_reef', 0, 470, W, 250, ss=3, fog=0.32, sky_occ=0.45)
     a = lambda e, x, y, **k: lay.add(e, x, y, **k)
     # back row, a touch further away
-    a(E.rock(260, 100, 3, 31, crust=0.4, turf=0.5), 330, 600, fog=0.5)
-    a(E.rock(230, 90, 3, 32, crust=0.5, turf=0.4), 740, 610, fog=0.5)
+    a(K.reef_rock(260, 100, 3, 31, crust=0.4, turf=0.5), 330, 600, fog=0.5)
+    a(K.reef_rock(230, 90, 3, 32, crust=0.5, turf=0.4), 740, 610, fog=0.5)
     a(E.lobe_coral(150, 90, 3, 33), 30, 590, fog=0.4, base=12, settle=16)
     a(E.sea_fan(70, 80, 3, 35, '#b0563a'), 430, 560, fog=0.45, base=6, settle=10)
     a(E.sea_fan(110, 125, 3, 34, '#8a3e7a'), 900, 470, fog=0.42, base=8, settle=14)
     # cluster A
-    a(E.rock(300, 130, 3, 21, crust=0.6, turf=0.4), 160, 588)
+    a(K.reef_rock(300, 130, 3, 21, crust=0.6, turf=0.4), 160, 588)
     a(E.lobe_coral(170, 95, 3, 22), 185, 520, base=12, settle=20)
     a(E.cauliflower(95, 80, 3, 23, palette=('#b8a080', '#d8c4a4', '#8e5a8e')), 335, 540, base=12, settle=20)
     a(E.sponge(30, 14, 3, 201, '#d8a428'), 230, 660)
@@ -85,12 +87,12 @@ def build_mid():
     a(E.halimeda(50, 45, 3, 25), 420, 662, base=6)
     # cluster B
     a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
-    a(E.rock(160, 80, 3, 27, crust=0.6, turf=0.35, flat_top=0.6), 690, 635)
+    a(K.reef_rock(160, 80, 3, 27, crust=0.6, turf=0.35), 690, 635)
     a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
     a(E.codium(55, 50, 3, 29), 650, 670, base=6)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
     # cluster C
-    a(E.rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
+    a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
     a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=18)
     a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4')), 960, 565, base=12, settle=18)
     a(E.sponge(28, 13, 3, 203, '#e0b030'), 905, 672)
@@ -99,10 +101,10 @@ def build_mid():
 def build_fg_l():
     lay = Layer('fg_left', 0, 400, 420, 320, ss=3, fog=0.06, sky_occ=0.5)
     zf = 4 / 3
-    lay.add(G(E.rock, 345, 200, zf, 3, 61, crust=0.65, turf=0.45, lump=0.3), -45, 522)
+    lay.add(G(K.reef_rock, 345, 200, zf, 3, 61, crust=0.55, turf=0.55, crevices=[((118 + 45) * 0.75, (587 - 522) * 0.75, 32, 8)]), -45, 522)
     lay.add(G(E.lobe_coral, 115, 66, zf, 3, 67), 15, 575, base=12, settle=20)
     lay.add(G(E.cauliflower, 128, 104, zf, 3, 63, palette=('#c8b08c', '#e0ccb0', '#8c5a90')), 150, 470, base=14, settle=26)
-    lay.add(G(E.codium, 60, 56, zf, 3, 62), 100, 500, base=6, settle=10)
+    lay.add(G(E.codium, 56, 52, zf, 3, 62), 268, 560, base=6, settle=10)
     lay.add(G(E.brain_mound, 70, 48, zf, 3, 68), 120, 600, base=10)
     lay.add(G(E.sponge, 44, 20, zf, 3, 69, '#d8a428'), 40, 650)
     lay.add(G(E.sponge, 34, 16, zf, 3, 70, '#d26a2a'), 230, 640)
@@ -114,11 +116,7 @@ def build_fg_l():
 def build_fg_r():
     lay = Layer('fg_right', 850, 380, 430, 340, ss=3, fog=0.06, sky_occ=0.5)
     zf = 4 / 3
-    k = 3 / 4; ky = 0.82
-    top = [(0, 120), (25, 70), (80, 38), (190, 16), (300, 30), (440, 14)]
-    bot = [(0, 128), (25, 150), (70, 178), (150, 200), (300, 190), (440, 215)]
-    sc = lambda pts: [(x * k, y * k * ky) for x, y in pts]
-    e = E.ledge(440 * k, 225 * k * ky, 4, 71, sc(top), sc(bot), crust=0.65)
+    e = G(K.reef_rock, 440, 185, zf, 3, 71, crust=0.5, turf=0.55, n=3, overhang=0.9)
     lay.add(e, 880, 532)
     lay.add(G(E.cauliflower, 92, 78, zf, 3, 77, palette=('#b89878', '#d4b498')), 1195, 480, base=12, settle=20)
     lay.add(G(E.halimeda, 60, 50, zf, 3, 74), 1235, 500, base=6, settle=10)
@@ -231,20 +229,22 @@ def build_floor(occ):
 # ------------------------------------------------------------------ sprites
 SPRITES = {
     # name: (generator, w, h, ss, fog, screen row for fog, seed, kwargs)
-    'seagrass': (P.seagrass, 120, 100, 4, 0.25, 612, 101, {}),
-    'limu_a': (P.limu, 80, 170, 4, 0.08, 360, 102, {}),
-    'limu_b': (P.limu, 70, 140, 4, 0.32, 540, 103, {'stems': 2}),
-    'anemone': (P.anemone, 140, 90, 4, 0.06, 420, 104, {}),
+    'seagrass': (P.seagrass, 110, 96, 4, 0.25, 612, 101, {}),
+    'limu_a': (P.limu, 74, 156, 4, 0.08, 372, 102, {}),
+    'limu_b': (P.limu, 64, 128, 4, 0.32, 552, 103, {'stems': 2}),
+    'anemone': (P.glass_anemones, 100, 46, 4, 0.06, 540, 104, {}),
 }
 INSTANCES = [
-    # sprite, x, y, frame offset, slot (draw position)
-    ('limu_b', 520, 548, 2, 'behind_mid'),
-    ('limu_b', 1040, 540, 4, 'behind_mid'),
-    ('seagrass', 465, 612, 0, 'front_mid'),
-    ('seagrass', 555, 626, 3, 'front_mid'),
-    ('anemone', 40, 418, 0, 'fg'),
-    ('limu_a', 885, 362, 1, 'fg'),
+    # sprite, x, y (frame top-left before trimming), frame offset, slot
+    ('limu_b', 523, 560, 4, 'behind_mid'),
+    ('limu_b', 1043, 552, 9, 'behind_mid'),
+    ('seagrass', 470, 616, 0, 'front_mid'),
+    ('seagrass', 560, 630, 5, 'front_mid'),
+    ('anemone', 68, 546, 0, 'fg'),
+    ('limu_a', 888, 376, 2, 'fg'),
 ]
+
+TRIM = {}
 
 def render_sprite(name, t):
     fn, w, h, ss, fog, row, seed, kw = SPRITES[name]
@@ -316,7 +316,7 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None):
     def S(slot):
         for nm, x, y, off, sl in INSTANCES:
             if sl == slot:
-                over(img, sprites[nm][(frame + off) % NFR], x, y, tints['sprite_' + sl] if night else None)
+                over(img, sprites[nm][(frame + off) % NFR], x + TRIM[nm][0], y + TRIM[nm][1], tints['sprite_' + sl] if night else None)
     L('bg_reef'); L('sand_floor'); S('behind_mid'); L('mid_reef'); S('front_mid')
     if fish:
         for nm, side, x, y, sl in FISH_PLACES:
@@ -341,7 +341,12 @@ def main():
         Image.fromarray(c, 'RGBA').save(f'{OUT}/{nm}.png', optimize=True)
     sprites = {}
     for nm in SPRITES:
-        sprites[nm] = [render_sprite(nm, f / NFR) for f in range(NFR)]
+        fr = [render_sprite(nm, f / NFR) for f in range(NFR)]
+        ua = np.max([f[..., 3] for f in fr], axis=0)
+        ys_, xs_ = np.nonzero(ua > 0)
+        y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs_.min(), xs_.max() + 1
+        TRIM[nm] = (int(x0), int(y0))
+        sprites[nm] = [f[y0:y1, x0:x1] for f in fr]
         sheet = np.concatenate(sprites[nm], axis=1)
         Image.fromarray(sheet, 'RGBA').save(f'{OUT}/{nm}_sheet.png', optimize=True)
         print('sprite', nm, round(time.time() - t0, 1))
@@ -372,9 +377,10 @@ def main():
                                  first_fully_opaque_row=opaque_rows)
     for nm in SPRITES:
         h_, w_ = sprites[nm][0].shape[:2]; b = h_ * w_ * NFR * 4; tot += b
-        man['sprites'][nm] = dict(file=f'{nm}_sheet.png', frame_w=w_, frame_h=h_, frames=NFR, bytes=b, fps_hint=3)
+        man['sprites'][nm] = dict(file=f'{nm}_sheet.png', frame_w=w_, frame_h=h_, frames=NFR, bytes=b, fps_hint=SWAY_FPS)
     for nm, x, y, off, sl in INSTANCES:
-        man['instances'].append(dict(sprite=nm, x=x, y=y, frame_offset=off, slot=sl))
+        man['instances'].append(dict(sprite=nm, x=x + TRIM[nm][0], y=y + TRIM[nm][1], frame_offset=off, slot=sl))
+    man['sway'] = dict(mode='loop', fps=SWAY_FPS, frames=NFR, note='frames form a seamless loop (asymmetric surge); play forward, no ping-pong')
     zbuf = io.BytesIO()
     with zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(OUT)):
@@ -390,10 +396,11 @@ def main():
     Image.fromarray(compose(static, sprites, 0, night=True, tints=tints)).save(f'{PREV}/scenery_night.png')
     Image.fromarray(day[440:720, 150:790]).resize((1280, 560), Image.LANCZOS).save(f'{PREV}/scenery_zoom2x_coral.png')
     Image.fromarray(day[400:720, 800:1280]).resize((960, 640), Image.LANCZOS).save(f'{PREV}/scenery_zoom2x_right.png')
+    Image.fromarray(day[450:720, 0:560]).resize((1120, 540), Image.LANCZOS).save(f'{PREV}/scenery_zoom2x_rocks_anemone.png')
     frames = [Image.fromarray(compose(static, sprites, f, fish=False)).resize((960, 540), Image.LANCZOS) for f in range(NFR)]
     pal = frames[0].quantize(colors=255, method=Image.MEDIANCUT)
     fq = [f.quantize(palette=pal, dither=Image.FLOYDSTEINBERG) for f in frames]
-    fq[0].save(f'{PREV}/scenery_sway.gif', save_all=True, append_images=fq[1:], duration=300, loop=0, optimize=True)
+    fq[0].save(f'{PREV}/scenery_sway.gif', save_all=True, append_images=fq[1:], duration=int(1000 / SWAY_FPS), loop=0, optimize=True)
     print('previews done', round(time.time() - t0, 1))
 
 if __name__ == '__main__':

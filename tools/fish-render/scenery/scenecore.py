@@ -178,17 +178,26 @@ class Layer:
         a = e.a[el]
         exA = self.A[sl]
         m = getattr(e, '_basefade', None)
+        e_alb_override = None
         if m is not None:
             # dissolve the base only into material already behind it (it grows
             # out of the rock); over open water the base stays solid
-            a = a * (1 - (1 - m[el]) * np.clip(exA * 1.5, 0, 1))
+            # grown-in base: over rock behind it, the coral keeps its alpha but its
+            # colour/shading blend into the rock's overgrowth (turf, crust), with
+            # only a thin dissolve at the very bottom; over water it stays solid
+            g = (1 - m[el]) * np.clip(exA * 1.5, 0, 1)
+            ealb = e.alb[el] * (1 - 0.75 * g)[..., None] + self.ALB[sl] * (0.75 * g)[..., None]
+            n = n * (1 - 0.6 * g)[..., None] + self.N[sl] * (0.6 * g)[..., None]
+            a = a * (1 - smoothstep(0.75, 1.0, g) * 0.7)
+            e_alb_override = ealb
             # contact shadow / AO on the rock just around and below the base
             sh = ndimage.gaussian_filter(e.a[el] * (1 - m[el] * 0.0) * (e.Y[el] > e.h * 0.55), 2.5 * ss)
             sh = ndimage.shift(sh, (2.0 * ss, 0), order=1, mode='constant')
             self.AO[sl] = self.AO[sl] * (1 - 0.45 * np.clip(sh * 1.6, 0, 1) * exA)
             e._basefade = None
         inv = 1 - a
-        self.ALB[sl] = self.ALB[sl] * inv[..., None] + e.alb[el] * a[..., None]
+        ealb = e.alb[el] if e_alb_override is None else e_alb_override
+        self.ALB[sl] = self.ALB[sl] * inv[..., None] + ealb * a[..., None]
         self.N[sl] = self.N[sl] * inv[..., None] + n * a[..., None]
         self.KS[sl] = self.KS[sl] * inv + e.ks[el] * a
         self.SH[sl] = self.SH[sl] * inv + e.sh[el] * a

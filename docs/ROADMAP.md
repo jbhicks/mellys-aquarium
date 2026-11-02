@@ -90,12 +90,27 @@ Scenery polish pass (v0.8.1), done:
 - [x] Pops of natural colour: yellow/orange encrusting sponges,
   purple-tipped cauliflower coral.
 
+Scenery realism pass (v0.8.2), done:
+- [x] Rocks rebuilt (`scenery/rocks.py`) from reference observations of
+  Hanauma Bay / Kona reef rock: stacked fractured lava shelves with
+  overhangs and undercuts, faceted fracture planes instead of uniform noise
+  and pocks, overgrowth driven by orientation (turf fuzz on lit tops,
+  continuous coralline sheets on faces, dark red coralline in shade, sand
+  pooled on shelves and hollows), fuzzy turf fringe on top edges.
+- [x] Corals grow out of the rock: bases blend colour/shading into the
+  rock overgrowth instead of sitting on top.
+- [x] Anemone pedestal removed: small glass anemones (Aiptasia-like, the
+  common Hawaiian kind) emerge from a dark rock crevice, no column.
+- [x] Sway: 12-frame seamless loop with asymmetric surge motion and phase
+  lag along blades, played forward at 3.6 fps (~3.3 s surge period),
+  per-instance frame offsets; sprites trimmed to their swept bounds.
+
 Remaining scenery weaknesses:
 - Lobe coral mounds still have fairly steep sides and a smooth overall form.
-- Rocks are still the largest masses in the frame; coralline is
-  patchy rather than truly encrusting.
+- Rock shelves can read slightly too regular/stacked; coralline colour is
+  a little lilac.
 - Background plate tiers read as flat discs through the haze.
-- Sway animation is 6 frames ping-pong; caustics are not animated.
+- Sway is still 12 discrete frames (~3.6 fps); caustics are not animated.
 
 ## Phase 7 — Living reef behaviors
 
@@ -165,6 +180,10 @@ Remaining scenery weaknesses:
   dusting, matte lumpy lobe coral, whorled montipora, rooted coral bases,
   varied background reef, true sea fans, irregular urchin spines, fuller
   anemone, encrusting sponges. Awaiting on-device check.
+- [ ] v0.8.2 — scenery realism pass: rebuilt reef rock (layered fractured
+  shelves, orientation-driven overgrowth), corals grown into the rock,
+  glass anemones in a crevice, 12-frame surge sway loop. Awaiting
+  on-device check.
 - [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)

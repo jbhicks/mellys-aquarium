@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.8.1): pre-rendered reef fish and reef scenery
+' Hawaiian reef edition (v0.8.2): pre-rendered reef fish and reef scenery
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -890,7 +890,9 @@ function sceneZ() as object
     return { behind_mid: 7, mid_reef: 15, front_mid: 16, fg_left: 36, fg_right: 37, fg: 38 }
 end function
 
-' Sway sheets: 6 frames played ping-pong at swayFps() steps per second.
+' Sway sheets: frames per second and play mode come from manifest "sway"
+' (v0.8.2: 12-frame seamless surge loop played forward); older 6-frame
+' sheets without it play ping-pong at the default rate.
 function swayFps() as float
     return 3.5
 end function
@@ -1023,12 +1025,21 @@ sub initScenery(ctx as object)
             if item.frames > 1 then nf = item.frames
         end for
     end if
+    ctx.swayFps = swayFps()
+    loopMode = false
+    sw = man.sway
+    if sw <> invalid then
+        if sw.fps <> invalid then ctx.swayFps = sw.fps
+        if sw.mode = "loop" then loopMode = true
+    end if
     for i = 0 to nf - 1
         ctx.swayPP.push(i)
     end for
-    for i = nf - 2 to 1 step -1
-        ctx.swayPP.push(i)
-    end for
+    if not loopMode then
+        for i = nf - 2 to 1 step -1
+            ctx.swayPP.push(i)
+        end for
+    end if
     print "[aquarium] scenery: baked="; ctx.sceneBaked.count(); " items="; ctx.sceneItems.count(); " sprites="; sceneSpriteCount(ctx); " sceneKiB="; int(sceneBytes(ctx) / 1024)
 end sub
 
@@ -1105,12 +1116,12 @@ function sceneMaintenance(ctx as object) as boolean
     return true
 end function
 
-' Ping-pong sway; SetRegion only when an instance's frame changes.
+' Sway (loop or ping-pong); SetRegion only when an instance's frame changes.
 sub updateScenery(ctx as object, nowS as float)
     pp = ctx.swayPP
     n = pp.count()
     if n = 0 then return
-    tt = nowS * swayFps()
+    tt = nowS * ctx.swayFps
     for each item in ctx.sceneItems
         if item.frames > 1 and item.regs.count() > 0 then
             for each inst in item.insts
@@ -1419,7 +1430,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.8.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.8.2 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1471,7 +1482,7 @@ sub runAquarium()
         dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
-        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: []
+        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     if ctx.dayDbg.forceHour >= 0 then
