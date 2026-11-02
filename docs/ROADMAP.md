@@ -51,11 +51,11 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 ## Phase 6 — Reef scenery
 
-*First pass landed in v0.8.0.* `tools/fish-render/scenery` renders a
+*First pass landed in v0.8.0, polish pass in v0.8.1.* `tools/fish-render/scenery` renders a
 background reef, sand floor, midground reef, two foreground outcrops and
 sway sheets (sea grass, 2 limu, anemone). Fish swim between the layers, and
-each layer has its own night tint. The polish pass still has to fix the
-known weaknesses listed below.
+each layer has its own night tint. v0.8.1 fixed the first-pass weaknesses
+(list below).
 
 Same offline 2.5D rendering style as the fish (pre-rendered PNG layers, no
 glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
@@ -72,18 +72,30 @@ glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
 - Hawaiian snorkeling palette: turquoise water, sandy bottom, warm sun on
   the reef by day; no neon or glow effects.
 
-Known scenery weaknesses for the polish pass (v0.8.0 first pass):
-- Lobe coral looks plasticky: too smooth and too much uniform specular.
-- Montipora plates look like pancakes. They need thinner, whorled plates
-  with an encrusting edge.
-- Rocks are too dark and heavy. The basalt reads as a black mass, so it
-  needs more coralline and turf color and lighter tops.
-- Coral bases are transparent over the rock edges where corals overhang
-  them. Coral should sit on the rock, with contact shadow and no see-through.
-- The background reef is simple: flat, repetitive silhouettes with little
-  depth layering.
-- The sea fan looks like a tree. It needs a flatter fan with a fine
-  mesh/reticulated network.
+Scenery polish pass (v0.8.1), done:
+- [x] Rocks lighter and less dominant: lifted basalt values, more coralline
+  pink/mauve crust, greener turf algae, sand-dusted tops; smaller
+  foreground outcrops so the midground cluster (x 160-460) shows.
+- [x] Lobe coral: one massive lumpy mound of irregular warped lobes, blended
+  seams, knobs, corallite micro-texture, matte surface, colour mottling.
+- [x] Montipora: overlapping whorled tiers, thick dark plate edges, ruffled
+  pale upturned margins.
+- [x] Coral bases rooted: bases dissolve only into rock behind them (solid
+  over open water), contact shadow/AO cast on the rock, deeper settling.
+- [x] Background reef: varied forms (mounds, pinnacles, plate tiers, finger
+  thickets, sea fans, sand gaps) in two haze rows.
+- [x] Sea fans: flat fan lattice from a short stalk (purple and red-orange);
+  urchin spines with irregular length/angle/bend.
+- [x] Anemone: smaller hidden column, fuller crown (120 tentacles).
+- [x] Pops of natural colour: yellow/orange encrusting sponges,
+  purple-tipped cauliflower coral.
+
+Remaining scenery weaknesses:
+- Lobe coral mounds still have fairly steep sides and a smooth overall form.
+- Rocks are still the largest masses in the frame; coralline is
+  patchy rather than truly encrusting.
+- Background plate tiers read as flat discs through the haze.
+- Sway animation is 6 frames ping-pong; caustics are not animated.
 
 ## Phase 7 — Living reef behaviors
 
@@ -149,8 +161,11 @@ Known scenery weaknesses for the polish pass (v0.8.0 first pass):
   limu/anemone), fish between layers (far fish behind the mid reef), per-
   layer night tints, bubbles from reef vents; flat sand strip and procedural
   seaweed removed. Awaiting on-device check.
-- [ ] Next: scenery polish pass (see Phase 6 known weaknesses), then Phase 7
-  behaviors + caustics
+- [ ] v0.8.1 — scenery polish pass: lighter rocks with coralline/turf/sand
+  dusting, matte lumpy lobe coral, whorled montipora, rooted coral bases,
+  varied background reef, true sea fans, irregular urchin spines, fuller
+  anemone, encrusting sponges. Awaiting on-device check.
+- [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)

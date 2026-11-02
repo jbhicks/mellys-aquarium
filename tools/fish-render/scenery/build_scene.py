@@ -30,78 +30,105 @@ def build_bg():
     lay = Layer('bg_reef', 0, 420, W, 200, ss=3, fog=1.25, sky_occ=0.3)
     R = rng(500)
     zf = 2 / 3
-    # far row (very hazy), then nearer row
-    for row, (fog, ytop, hmin, hmax) in enumerate([(1.9, 455, 60, 110), (1.25, 500, 50, 100)]):
-        x = -60
+    sd = lambda: int(R.integers(1e6))
+    # far row (very hazy), then nearer row; each segment is a different reef form
+    for row, (fog, ytop) in enumerate([(1.9, 470), (1.25, 512)]):
+        x = -40
         while x < W + 40:
-            w = R.uniform(140, 300); h = R.uniform(hmin, hmax)
-            y = ytop + R.uniform(0, 40)
-            e = G(E.rock, w, h + (620 - y - h), zf, 3, int(R.integers(1e6)), crust=0.3, turf=0.4, lump=0.35)
-            lay.add(e, x, y, fog=fog)
-            # coral heads on top
-            for _ in range(R.integers(1, 4)):
-                kind = R.integers(3); cw = R.uniform(40, 90)
-                fn = [E.lobe_coral, E.cauliflower, E.finger_coral][kind]
-                cx = x + R.uniform(0.1, 0.8) * w
-                lay.add(G(fn, cw, cw * 0.6, zf, 3, int(R.integers(1e6))), cx, y - cw * 0.3, fog=fog, base=8, settle=10)
-            x += w * R.uniform(0.55, 0.85)
+            kind = R.choice(['mound', 'pinnacle', 'plates', 'thicket', 'fan', 'gap'], p=[.28, .2, .16, .2, .1, .06])
+            yb = 620
+            if kind == 'gap':
+                x += R.uniform(30, 70); continue
+            if kind == 'mound':
+                w = R.uniform(150, 280); h = R.uniform(45, 80)
+                lay.add(G(E.rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4, lump=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
+                for _ in range(R.integers(1, 3)):
+                    cw = R.uniform(60, 120)
+                    lay.add(G(E.lobe_coral, cw, cw * 0.55, zf, 3, sd()), x + R.uniform(0, 0.7) * w, ytop, fog=fog, base=8, settle=12)
+            elif kind == 'pinnacle':
+                w = R.uniform(70, 130); hh = yb - ytop + R.uniform(20, 50)
+                lay.add(G(E.rock, w, hh, zf, 3, sd(), crust=0.3, turf=0.4, lump=0.25), x, yb - hh, fog=fog)
+                cw = R.uniform(40, 70)
+                fn = E.cauliflower if R.uniform() < 0.5 else E.finger_coral
+                lay.add(G(fn, cw, cw * 0.75, zf, 3, sd()), x + w * 0.5 - cw / 2, yb - hh, fog=fog, base=8, settle=12)
+                w *= 0.8
+            elif kind == 'plates':
+                w = R.uniform(110, 170)
+                lay.add(G(E.rock, w * 0.7, 60, zf, 3, sd(), crust=0.3, turf=0.4), x + w * 0.15, yb - 60, fog=fog)
+                lay.add(G(E.montipora, w, w * 0.55, zf, 3, sd(), n=6), x, ytop + R.uniform(-15, 15), fog=fog, base=8, settle=14)
+            elif kind == 'thicket':
+                w = R.uniform(110, 200)
+                lay.add(G(E.finger_coral, w, R.uniform(55, 90), zf, 3, sd()), x, ytop + R.uniform(0, 30), fog=fog)
+            elif kind == 'fan':
+                w = R.uniform(50, 80)
+                lay.add(G(E.sea_fan, w, w * 1.15, zf, 3, sd(), R.choice(['#8a3e7a', '#b0563a'])), x, ytop - w * 0.5 + R.uniform(0, 20), fog=fog)
+                w *= 0.6
+            x += w * R.uniform(0.6, 0.9)
     return lay
 
 def build_mid():
     lay = Layer('mid_reef', 0, 470, W, 250, ss=3, fog=0.32, sky_occ=0.45)
     a = lambda e, x, y, **k: lay.add(e, x, y, **k)
     # back row, a touch further away
-    a(E.rock(260, 100, 3, 31, crust=0.3, turf=0.5), 330, 600, fog=0.5)
-    a(E.rock(230, 90, 3, 32, crust=0.4, turf=0.4), 740, 610, fog=0.5)
-    a(E.lobe_coral(150, 90, 3, 33), 30, 590, fog=0.4, base=12, settle=14)
-    a(E.sea_fan(100, 130, 3, 34, '#8a4a3e'), 905, 475, fog=0.42, base=12, settle=14)
+    a(E.rock(260, 100, 3, 31, crust=0.4, turf=0.5), 330, 600, fog=0.5)
+    a(E.rock(230, 90, 3, 32, crust=0.5, turf=0.4), 740, 610, fog=0.5)
+    a(E.lobe_coral(150, 90, 3, 33), 30, 590, fog=0.4, base=12, settle=16)
+    a(E.sea_fan(70, 80, 3, 35, '#b0563a'), 430, 560, fog=0.45, base=6, settle=10)
+    a(E.sea_fan(110, 125, 3, 34, '#8a3e7a'), 900, 470, fog=0.42, base=8, settle=14)
     # cluster A
-    a(E.rock(300, 130, 3, 21, crust=0.45, turf=0.3), 160, 588)
-    a(E.lobe_coral(170, 95, 3, 22), 185, 520, base=12, settle=14)
-    a(E.cauliflower(95, 80, 3, 23), 335, 540, base=12, settle=14)
+    a(E.rock(300, 130, 3, 21, crust=0.6, turf=0.4), 160, 588)
+    a(E.lobe_coral(170, 95, 3, 22), 185, 520, base=12, settle=20)
+    a(E.cauliflower(95, 80, 3, 23, palette=('#b8a080', '#d8c4a4', '#8e5a8e')), 335, 540, base=12, settle=20)
+    a(E.sponge(30, 14, 3, 201, '#d8a428'), 230, 660)
+    a(E.sponge(22, 11, 3, 202, '#d0682c'), 380, 642)
     a(E.collector_urchin(34, 3, 24), 300, 650, base=3)
     a(E.halimeda(50, 45, 3, 25), 420, 662, base=6)
     # cluster B
     a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
-    a(E.rock(160, 80, 3, 27, crust=0.5, turf=0.3, flat_top=0.6), 690, 635)
-    a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=22)
+    a(E.rock(160, 80, 3, 27, crust=0.6, turf=0.35, flat_top=0.6), 690, 635)
+    a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
     a(E.codium(55, 50, 3, 29), 650, 670, base=6)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
     # cluster C
-    a(E.rock(230, 110, 3, 41, crust=0.4, turf=0.35), 800, 605)
-    a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=14)
-    a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4')), 960, 565, base=12, settle=14)
+    a(E.rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
+    a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=18)
+    a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4')), 960, 565, base=12, settle=18)
+    a(E.sponge(28, 13, 3, 203, '#e0b030'), 905, 672)
     return lay
 
 def build_fg_l():
     lay = Layer('fg_left', 0, 400, 420, 320, ss=3, fog=0.06, sky_occ=0.5)
     zf = 4 / 3
-    lay.add(G(E.rock, 400, 235, zf, 3, 61, crust=0.5, turf=0.35, lump=0.3), -40, 488)
-    lay.add(G(E.lobe_coral, 130, 75, zf, 3, 67), 25, 575, base=12, settle=16)
-    lay.add(G(E.cauliflower, 150, 120, zf, 3, 63, palette=('#cdb894', '#e2cfb0')), 175, 452, base=14, settle=22)
-    lay.add(G(E.codium, 70, 65, zf, 3, 62), 95, 470, base=6, settle=8)
-    lay.add(G(E.brain_mound, 80, 55, zf, 3, 68), 150, 545, base=10)
-    lay.add(Gu(E.collector_urchin, 52, zf, 3, 64), 110, 640, base=3)
-    lay.add(Gu(E.pencil_urchin, 72, zf, 3, 65), 245, 610, base=3)
-    lay.add(G(E.halimeda, 70, 60, zf, 3, 66), 330, 650, base=6)
+    lay.add(G(E.rock, 345, 200, zf, 3, 61, crust=0.65, turf=0.45, lump=0.3), -45, 522)
+    lay.add(G(E.lobe_coral, 115, 66, zf, 3, 67), 15, 575, base=12, settle=20)
+    lay.add(G(E.cauliflower, 128, 104, zf, 3, 63, palette=('#c8b08c', '#e0ccb0', '#8c5a90')), 150, 470, base=14, settle=26)
+    lay.add(G(E.codium, 60, 56, zf, 3, 62), 100, 500, base=6, settle=10)
+    lay.add(G(E.brain_mound, 70, 48, zf, 3, 68), 120, 600, base=10)
+    lay.add(G(E.sponge, 44, 20, zf, 3, 69, '#d8a428'), 40, 650)
+    lay.add(G(E.sponge, 34, 16, zf, 3, 70, '#d26a2a'), 230, 640)
+    lay.add(Gu(E.collector_urchin, 48, zf, 3, 64), 80, 668, base=3)
+    lay.add(Gu(E.pencil_urchin, 64, zf, 3, 65), 200, 655, base=3)
+    lay.add(G(E.halimeda, 62, 54, zf, 3, 66), 270, 668, base=6)
     return lay
 
 def build_fg_r():
     lay = Layer('fg_right', 850, 380, 430, 340, ss=3, fog=0.06, sky_occ=0.5)
     zf = 4 / 3
-    k = 3 / 4
+    k = 3 / 4; ky = 0.82
     top = [(0, 120), (25, 70), (80, 38), (190, 16), (300, 30), (440, 14)]
     bot = [(0, 128), (25, 150), (70, 178), (150, 200), (300, 190), (440, 215)]
-    sc = lambda pts: [(x * k, y * k) for x, y in pts]
-    e = E.ledge(440 * k, 225 * k, 4, 71, sc(top), sc(bot), crust=0.5)
-    lay.add(e, 868, 498)
-    lay.add(G(E.cauliflower, 95, 80, zf, 3, 77, palette=('#b89878', '#d4b498')), 1190, 470, base=12, settle=16)
-    lay.add(G(E.halimeda, 64, 52, zf, 3, 74), 1225, 480, base=6, settle=8)
-    lay.add(G(E.finger_coral, 120, 92, zf, 3, 72), 925, 458, base=12, settle=14)
-    lay.add(G(E.lobe_coral, 200, 112, zf, 3, 73), 1040, 440, base=12, settle=14)
-    lay.add(Gu(E.collector_urchin, 46, zf, 3, 75), 1010, 610, base=3)
-    lay.add(G(E.codium, 60, 55, zf, 3, 76), 1150, 640, base=6)
-    lay.add(G(E.montipora, 120, 70, zf, 3, 78, palette=('#86684a', '#d0b890')), 1100, 560, base=10)
+    sc = lambda pts: [(x * k, y * k * ky) for x, y in pts]
+    e = E.ledge(440 * k, 225 * k * ky, 4, 71, sc(top), sc(bot), crust=0.65)
+    lay.add(e, 880, 532)
+    lay.add(G(E.cauliflower, 92, 78, zf, 3, 77, palette=('#b89878', '#d4b498')), 1195, 480, base=12, settle=20)
+    lay.add(G(E.halimeda, 60, 50, zf, 3, 74), 1235, 500, base=6, settle=10)
+    lay.add(G(E.finger_coral, 115, 88, zf, 3, 72), 935, 480, base=12, settle=20)
+    lay.add(G(E.lobe_coral, 180, 100, zf, 3, 73), 1050, 470, base=12, settle=20)
+    lay.add(G(E.montipora, 110, 64, zf, 3, 78, palette=('#86684a', '#d0b890')), 1110, 590, base=10)
+    lay.add(G(E.sponge, 40, 18, zf, 3, 79, '#d26a2a'), 985, 640)
+    lay.add(G(E.sponge, 36, 17, zf, 3, 80, '#dcae30'), 1220, 625)
+    lay.add(Gu(E.collector_urchin, 44, zf, 3, 75), 1040, 645, base=3)
+    lay.add(G(E.codium, 56, 52, zf, 3, 76), 1170, 650, base=6)
     return lay
 
 def alpha_screen(lays):

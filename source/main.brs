@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.8.0): pre-rendered reef fish and reef scenery
+' Hawaiian reef edition (v0.8.1): pre-rendered reef fish and reef scenery
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -1419,7 +1419,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.8.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.8.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name

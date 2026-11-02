@@ -160,7 +160,7 @@ class Layer:
             bl = base * k
             n = value_noise(e.X, e.Y * 0, 1 / (bl * 1.5), 77) * 0.8 + 0.6 * value_noise(e.X, e.Y, 1 / (bl * 0.4), 78)
             m = smoothstep(e.h, e.h - bl * (0.4 + n), e.Y)
-            e.a = e.a * m
+            e._basefade = m
             e.ao = e.ao * (0.55 + 0.45 * smoothstep(e.h, e.h - bl * 2.2, e.Y))
         # e.ss may differ from the layer's: an element generated as
         # Elem(w*ss/k, h*ss/k, k) covers the same pixels but its textures are
@@ -175,7 +175,19 @@ class Layer:
         el = (slice(ey0, ey0 + ay1 - ay0), slice(ex0, ex0 + ax1 - ax0))
         n = e.normals()[el]
         ao = (e.cavity(ao_r, ao_k) * e.ao)[el]
-        a = e.a[el]; inv = 1 - a
+        a = e.a[el]
+        exA = self.A[sl]
+        m = getattr(e, '_basefade', None)
+        if m is not None:
+            # dissolve the base only into material already behind it (it grows
+            # out of the rock); over open water the base stays solid
+            a = a * (1 - (1 - m[el]) * np.clip(exA * 1.5, 0, 1))
+            # contact shadow / AO on the rock just around and below the base
+            sh = ndimage.gaussian_filter(e.a[el] * (1 - m[el] * 0.0) * (e.Y[el] > e.h * 0.55), 2.5 * ss)
+            sh = ndimage.shift(sh, (2.0 * ss, 0), order=1, mode='constant')
+            self.AO[sl] = self.AO[sl] * (1 - 0.45 * np.clip(sh * 1.6, 0, 1) * exA)
+            e._basefade = None
+        inv = 1 - a
         self.ALB[sl] = self.ALB[sl] * inv[..., None] + e.alb[el] * a[..., None]
         self.N[sl] = self.N[sl] * inv[..., None] + n * a[..., None]
         self.KS[sl] = self.KS[sl] * inv + e.ks[el] * a

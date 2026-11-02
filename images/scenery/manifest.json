@@ -20,37 +20,37 @@
   "bg_reef": {
    "file": "bg_reef.png",
    "x": 0,
-   "y": 420,
+   "y": 436,
    "w": 1280,
-   "h": 200,
-   "bytes": 1024000,
-   "first_fully_opaque_row": 115
+   "h": 184,
+   "bytes": 942080,
+   "first_fully_opaque_row": null
   },
   "mid_reef": {
    "file": "mid_reef.png",
-   "x": 30,
-   "y": 540,
-   "w": 1010,
-   "h": 180,
-   "bytes": 727200,
+   "x": 37,
+   "y": 544,
+   "w": 1003,
+   "h": 176,
+   "bytes": 706112,
    "first_fully_opaque_row": null
   },
   "fg_left": {
    "file": "fg_left.png",
    "x": 0,
-   "y": 463,
-   "w": 389,
-   "h": 257,
-   "bytes": 399892,
+   "y": 499,
+   "w": 333,
+   "h": 221,
+   "bytes": 294372,
    "first_fully_opaque_row": null
   },
   "fg_right": {
    "file": "fg_right.png",
-   "x": 869,
-   "y": 438,
-   "w": 411,
-   "h": 269,
-   "bytes": 442236,
+   "x": 880,
+   "y": 482,
+   "w": 400,
+   "h": 223,
+   "bytes": 356800,
    "first_fully_opaque_row": null
   },
   "sand_floor": {
@@ -183,8 +183,8 @@
    0.408
   ]
  },
- "total_decoded_bytes": 4707888,
- "total_decoded_MiB": 4.49,
- "zip_bytes": 1464933,
+ "total_decoded_bytes": 4413924,
+ "total_decoded_MiB": 4.21,
+ "zip_bytes": 1458957,
  "zip_MB": 1.46
 }

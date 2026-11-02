@@ -78,22 +78,22 @@ def self_leaf(e, R, pts, z0, stem_c, leaf_c, t):
                 e.put(A, Z, L('#9c7a34') + 0 * X[..., None], tr=0.4 * A)
             side = -side
 
-def anemone(w, h, ss, t, seed=0, n=72, tent=('#a89a6c', '#d8cbb0'), tip='#a88aa8', column='#8a7458'):
+def anemone(w, h, ss, t, seed=0, n=120, tent=('#a89a6c', '#d8cbb0'), tip='#a88aa8', column='#6e5e48'):
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
-    cx = w / 2; base = h; colh = h * 0.24; cw = w * 0.15
+    cx = w / 2; base = h; colh = h * 0.15; cw = w * 0.17
     tc0, tc1, tipc = L(tent[0]), L(tent[1]), L(tip)
     tents = []
     for i in range(n):
         a = R.uniform(-1, 1)
         front = R.uniform(0, 1)
-        tents.append(dict(a=a, z=front * 10, len=R.uniform(0.3, 0.5) * h, ph=R.uniform(0, 6.28),
-                          r=R.uniform(1.3, 1.9), back=front < 0.45, c=R.normal(0, 0.25)))
+        tents.append(dict(a=a, z=front * 10, len=R.uniform(0.28, 0.55) * h, ph=R.uniform(0, 6.28),
+                          r=R.uniform(1.6, 2.4), back=front < 0.45, c=R.normal(0, 0.25)))
     tents.sort(key=lambda d: d['z'])
     top = base - colh
     def draw(d):
-        x0 = cx + d['a'] * cw * 1.1
-        y0 = top + (1 - abs(d['a'])) * (-2 if d['back'] else 2)
+        x0 = cx + d['a'] * cw * 1.25
+        y0 = top + (1 - abs(d['a'])) * (-3 if d['back'] else 3) + d['c'] * 4
         ang = d['a'] * 1.2
         pts = _sway_path(x0, y0, d['len'], ang, t, 0.25, d['ph'], n=12, stiff=1.2, curl=d['a'] * 1.3 + d['c'])
         A, Z, S, SD = tube(e, pts, d['r'], d['r'] * 0.8, z0=d['z'] + 8)
@@ -105,7 +105,7 @@ def anemone(w, h, ss, t, seed=0, n=72, tent=('#a89a6c', '#d8cbb0'), tip='#a88aa8
         if d['back']:
             draw(d)
     # column with vertical striations and verrucae
-    A, Z = ellipsoid(e, cx, base - colh * 0.45, cw * 1.05, colh * 0.62, cw * 0.8, z0=6)
+    A, Z = ellipsoid(e, cx, base - colh * 0.4, cw * 0.95, colh * 0.75, cw * 0.7, z0=6)
     A = A * (Y < base)
     strie = 0.5 + 0.5 * np.cos((X - cx) / cw * 9)
     col = L(column) * (0.8 + 0.25 * strie)[..., None]

@@ -77,8 +77,8 @@ def up_facing(z, ss, smooth=1.5):
     return n[..., 1]
 
 # ----------------------------------------------------------------- rock texture
-BASALT = ['#46423e', '#524b44', '#45464a', '#5a524a', '#3a3838']
-CORALLINE = ['#9a7082', '#8e6a80', '#a8808a', '#8a6876', '#a6787a']
+BASALT = ['#5c554e', '#6a6056', '#5a5a5c', '#72665a', '#4e4a48']
+CORALLINE = ['#b88a98', '#a87c94', '#c49aa6', '#a27690', '#bc8c94']
 
 def rock_surface(e, f, scale, seed, crust=0.35, turf=0.3, facet_cell=None, base_col=None):
     """Give a rock body (inside field f>0, dome scale 'scale' px) basalt
@@ -112,15 +112,15 @@ def rock_surface(e, f, scale, seed, crust=0.35, turf=0.3, facet_cell=None, base_
     # turf algae film (olive-brown fuzz) covers much of the lit rock
     tn = fbm(X, Y, 1 / 18, 3, seed + 30)
     tm = smoothstep(0.0, 0.6, up + 0.3) * smoothstep(0.3, 0.6, tn) * min(1.0, turf * 1.6)
-    tcol = lerp3(L('#6a6440'), L('#7c764a'), fbm(X, Y, 1 / 6, 2, seed + 31))
+    tcol = lerp3(L('#6c7442'), L('#86904e'), fbm(X, Y, 1 / 6, 2, seed + 31))
     alb = mix(alb, tcol * (0.8 + 0.4 * fbm(X, Y, 1 / 1.2, 1, seed + 32))[..., None], tm * 0.85)
     # coralline algae crusts: lumpy, chalky pink/mauve patches, mostly on upper faces
-    cn = fbm(X, Y, 1 / 14, 4, seed + 20) + 0.12 * up
-    thr = 0.76 - 0.16 * crust
+    cn = fbm(X, Y, 1 / 14, 4, seed + 20) + 0.12 * up + 0.06 * (fbm(X, Y, 1 / 3, 2, seed + 24) - 0.5)
+    thr = 0.73 - 0.2 * crust
     cm = smoothstep(thr, thr + 0.04, cn) * a * (1 - 0.5 * hole)
     cc = L(CORALLINE[R.integers(len(CORALLINE))]); cc2 = L(CORALLINE[R.integers(len(CORALLINE))])
     ccol = lerp3(cc, cc2, fbm(X, Y, 1 / 10, 2, seed + 21)) * 0.85
-    ccol = ccol * 0.75 + alb * 0.25
+    ccol = ccol * 0.65 + alb * 0.35
     ccol = ccol * (0.85 + 0.3 * fbm(X, Y, 1 / 1.8, 2, seed + 22))[..., None]
     rim = smoothstep(thr + 0.0, thr + 0.03, cn) * smoothstep(thr + 0.09, thr + 0.04, cn)
     ccol = ccol * (1 + 0.2 * rim)[..., None]
@@ -129,7 +129,13 @@ def rock_surface(e, f, scale, seed, crust=0.35, turf=0.3, facet_cell=None, base_
     # pale specks (sand grains, limestone bits) caught on ledges
     sp = (value_noise(X, Y, 1 / 1.1, seed + 40) > 0.94) * smoothstep(0.3, 0.8, up)
     alb = mix(alb, L('#cfc6a8'), sp * 0.6)
-    e.put(a, z, alb, ks=np.full(e.shape, 0.10, np.float32), sh=np.full(e.shape, 16, np.float32))
+    # sand dusting on flat, upward faces
+    dn = fbm(X, Y, 1 / 9, 3, seed + 41)
+    dust = smoothstep(0.55, 0.85, up) * smoothstep(0.35, 0.6, dn) * 0.75
+    dcol = L('#cdbf9a') * (0.85 + 0.3 * value_noise(X, Y, 1 / 0.9, seed + 42))[..., None]
+    alb = mix(alb, dcol, dust)
+    alb = alb * 1.18
+    e.put(a, z, alb, ks=np.full(e.shape, 0.07, np.float32), sh=np.full(e.shape, 14, np.float32))
     return e
 
 def rock(w, h, ss, seed, crust=0.35, turf=0.3, flat_top=0.0, lump=0.28):
@@ -203,63 +209,74 @@ def cauliflower(w, h, ss, seed, palette=None):
     e.alb = e.alb * (1 - 0.12 * coral * (pores > 0.6))[..., None] * (1 + 0.1 * coral * bump)[..., None]
     # tips paler/pinker
     up = up_facing(e.z, ss)
-    e.alb = mix(e.alb, c1 * 1.05, smoothstep(0.4, 0.9, up) * coral * 0.4)
+    if len(pal) > 2:
+        tipn = smoothstep(0.35, 0.75, up) * smoothstep(0.3, 0.6, fbm(X, Y, 1 / 6, 2, seed + 7))
+        e.alb = mix(e.alb, L(pal[2]), tipn * coral * 0.75)
+    else:
+        e.alb = mix(e.alb, c1 * 1.05, smoothstep(0.4, 0.9, up) * coral * 0.4)
     e.ks[:] = 0.08; e.sh[:] = 14
     return e
 
 def lobe_coral(w, h, ss, seed, palette=None):
-    """Porites lobata: massive smooth lumpy mound, fine pores, parrotfish bite
-    scars, a few Christmas-tree worms."""
+    """Porites lobata: massive lumpy mound of irregular lobes and knobs, matte,
+    corallite micro-texture, colour mottling, a few bite scars and
+    Christmas-tree worms."""
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     pal = palette or R.choice([('#b4ac6a', '#9c9458'), ('#a89c66', '#8e8656'), ('#a6a07a', '#8f8a74'),
                                ('#b0a070', '#988a60')])
     c0, c1 = L(pal[0]), L(pal[1])
-    # main dome, then lobes sitting on its surface (big hummocks + smaller bumps)
-    A, Z = ellipsoid(e, w / 2, h, w * 0.47, h * 0.82, w * 0.3, z0=0)
-    e.put(A * (Y < h), Z, lerp3(c0, c1, fbm(X, Y, 1 / 30, 2, seed + 1)), zmode='max')
-    nl = int(R.integers(6, 11))
+    X0, Y0 = e.X, e.Y
+    e.X, e.Y = warp(X0, Y0, w * 0.05, 2.5 / w, seed + 90)       # irregular, non-elliptic lobes
+    A, Z = ellipsoid(e, w / 2, h * 1.18, w * 0.47, h * 0.98, w * 0.28, z0=0)
+    e.put(A * (Y0 < h), Z, lerp3(c0, c1, fbm(X0, Y0, 1 / 30, 2, seed + 1)), zmode='max')
+    nl = int(R.integers(9, 15))
     for i in range(nl):
-        u = R.uniform(-0.8, 0.8); lx = w / 2 + u * w * 0.47
-        lr = R.uniform(0.13, 0.26) * w
-        surf = h - h * 0.82 * math.sqrt(max(0.0, 1 - u * u))
-        ly = surf + lr * R.uniform(0.35, 0.7)
-        ry = lr * R.uniform(0.6, 0.8)
-        A, Z = ellipsoid(e, lx, ly, lr, ry, lr * 0.6, z0=w * 0.3 * math.sqrt(max(0.0, 1 - u * u)) * 0.8)
-        A = A * (Y < h)
-        col = lerp3(c0, c1, fbm(X, Y, 1 / 30, 2, seed + 10 + i)) * R.uniform(0.92, 1.06)
-        e.put(A, Z, col, zmode='max')
-    e.z = e.z + 2.0 * (fbm(X, Y, 1 / 14, 3, seed + 2) - 0.5) * e.a
-    # knobby lumps / short columns typical of P. lobata
-    K1, K2, kr = worley(X, Y, w * 0.07, seed + 7)
-    knob = np.clip(1 - K1 / (w * 0.07 * 0.6), 0, 1) ** 1.5 * (0.6 + 0.4 * kr)
-    e.z = e.z + w * 0.03 * knob * e.a
-    e.alb = e.alb * (1 + 0.06 * (knob - 0.4))[..., None]
-    F1, F2, _ = worley(X, Y, 1.0, seed + 3)
-    e.z = e.z - 0.25 * smoothstep(0.35, 0.0, F1) * e.a
-    e.alb = e.alb * (1 - 0.1 * smoothstep(0.3, 0.0, F1))[..., None]
-    e.z = e.z + 0.6 * fbm(X, Y, 1 / 2.5, 2, seed + 12) * e.a
-    patch = fbm(X, Y, 1 / 22, 3, seed + 13)
-    e.alb = mix(e.alb, L('#8e9a5c'), smoothstep(0.55, 0.75, patch) * 0.5 * e.a)     # greener patches
-    e.alb = mix(e.alb, L('#a08a62'), smoothstep(0.45, 0.25, patch) * 0.4 * e.a)     # browner patches
-    # colour tint toward edges (purple/blue tinge common on P. lobata)
+        u = R.uniform(-0.85, 0.85); lx = w / 2 + u * w * 0.46
+        lr = R.uniform(0.08, 0.24) * w
+        surf = h * 1.18 - h * 0.98 * math.sqrt(max(0.0, 1 - u * u))
+        ly = surf + lr * R.uniform(0.3, 0.75)
+        ry = lr * R.uniform(0.55, 0.9)
+        A, Z = ellipsoid(e, lx, ly, lr * R.uniform(0.8, 1.2), ry, lr * 0.55,
+                         z0=w * 0.28 * math.sqrt(max(0.0, 1 - u * u)) * 0.8, ang=R.normal(0, 0.4))
+        col = lerp3(c0, c1, fbm(X0, Y0, 1 / 30, 2, seed + 10 + i)) * R.uniform(0.9, 1.08)
+        e.put(A * (Y0 < h), Z, col, zmode='max')
+    e.X, e.Y = X0, Y0
+    m = e.a
+    sg = max(1.5, w * 0.025) * ss
+    zb = ndimage.gaussian_filter(e.z * m, sg) / np.maximum(ndimage.gaussian_filter(m, sg), 1e-3)
+    e.z = (0.25 * e.z + 0.75 * zb) * m
+    e.z = e.z + 2.4 * (fbm(X, Y, 1 / 12, 3, seed + 2) - 0.5) * m
+    # knobs / short columns, irregular sizes
+    K1, K2, kr = worley(X, Y, w * 0.06, seed + 7)
+    knob = np.clip(1 - K1 / (w * 0.06 * (0.45 + 0.35 * kr)), 0, 1) ** 1.6
+    e.z = e.z + w * 0.035 * knob * m
+    # corallite micro-texture: tiny cups with pale rims
+    F1, F2, _ = worley(X, Y, 1.05, seed + 3)
+    cup = smoothstep(0.32, 0.0, F1); rimc = smoothstep(0.15, 0.0, F2 - F1)
+    e.z = e.z - 0.3 * cup * m + 0.12 * rimc * m
+    e.alb = e.alb * (1 - 0.14 * cup * m + 0.06 * rimc * m)[..., None]
+    e.z = e.z + 0.35 * fbm(X, Y, 1 / 2.2, 2, seed + 12) * m
+    # colour mottling: greener, browner and paler patches
+    p1 = fbm(X, Y, 1 / 18, 3, seed + 13); p2 = fbm(X, Y, 1 / 7, 2, seed + 14)
+    e.alb = mix(e.alb, L('#8e9a5c'), smoothstep(0.55, 0.75, p1) * 0.45 * m)
+    e.alb = mix(e.alb, L('#a08660'), smoothstep(0.42, 0.22, p1) * 0.4 * m)
+    e.alb = e.alb * (0.9 + 0.2 * p2)[..., None]
+    e.alb = mix(e.alb, L('#c8c098'), smoothstep(0.7, 1.0, knob) * 0.25 * m)        # paler knob tops
     edge = 1 - smoothstep(0, w * 0.06, ndimage.distance_transform_edt(e.a > 0.5) / ss)
-    e.alb = mix(e.alb, L('#8c8aa0'), edge * 0.25)
-    # parrotfish bite scars: small pale paired scrapes
-    for i in range(R.integers(2, 6)):
-        bx, by = R.uniform(0.2, 0.8) * w, R.uniform(0.2, 0.8) * h
+    e.alb = mix(e.alb, L('#8c8aa0'), edge * 0.22)
+    for i in range(R.integers(1, 4)):                 # parrotfish bite scars
+        bx, by = R.uniform(0.2, 0.8) * w, R.uniform(0.3, 0.8) * h
         for k in (-1, 1):
-            A, _ = ellipsoid(e, bx + k * 1.4, by, 1.2, 2.0, 0.3)
-            e.alb = mix(e.alb, L('#ddd6c4'), A * e.a * 0.85)
-    # Christmas tree worms (Spirobranchus) - tiny coloured spirals
-    for i in range(R.integers(1, 4)):
-        bx, by = R.uniform(0.15, 0.85) * w, R.uniform(0.2, 0.85) * h
-        col = L(R.choice(['#d8503a', '#3a6ad0', '#e8c040', '#f0ece0', '#c050a0']))
-        for k in (-1, 1):
-            A, Z = ellipsoid(e, bx + k * 0.6, by, 0.5, 0.9, 0.8, z0=0)
-            sel = A * (e.a > 0.9)
-            e.alb = mix(e.alb, col, sel); e.z = e.z + Z * sel * 0.8
-    e.ks[:] = 0.03; e.sh[:] = 10
+            A, _ = ellipsoid(e, bx + k * 1.3, by, 1.0, 1.8, 0.3)
+            e.alb = mix(e.alb, L('#d2cab4'), A * e.a * 0.7)
+    for i in range(R.integers(0, 3)):                 # Christmas tree worms
+        bx, by = R.uniform(0.15, 0.85) * w, R.uniform(0.3, 0.85) * h
+        col = L(R.choice(['#c8503a', '#3a6ad0', '#e0b840', '#c050a0']))
+        A, Z = ellipsoid(e, bx, by, 0.7, 1.0, 0.6, z0=0)
+        sel = A * (e.a > 0.9)
+        e.alb = mix(e.alb, col, sel * 0.9)
+    e.ks[:] = 0.015; e.sh[:] = 6; e.nsmooth = 0.4
     return e
 
 def finger_coral(w, h, ss, seed, palette=None):
@@ -269,7 +286,7 @@ def finger_coral(w, h, ss, seed, palette=None):
     pal = palette or R.choice([('#c9b583', '#b39c6c'), ('#bfae86', '#a8946c'), ('#b8a888', '#9c8c74')])
     c0, c1 = L(pal[0]), L(pal[1])
     q = 1 - ((X - w / 2) / (w * 0.5)) ** 2 - ((Y - h) / (h * 0.85)) ** 2
-    e.put(aa(q, w * 0.1, ss) * 0.97, np.zeros_like(X), L('#3c3428') + 0 * X[..., None])
+    e.put(aa(q, w * 0.1, ss) * 0.97, np.zeros_like(X), L('#4e4434') + 0 * X[..., None])
     fingers = []
     nf = int(w / 3.3)
     for i in range(nf):
@@ -301,47 +318,52 @@ def finger_coral(w, h, ss, seed, palette=None):
     e.ks[:] = 0.07; e.sh[:] = 12
     return e
 
-def montipora(w, h, ss, seed, palette=None, n=6):
-    """Montipora capitata (rice coral) plating tiers seen from slightly above:
-    each plate shows its upper surface, a pale growing rim and a thin dark
-    underside edge."""
+def montipora(w, h, ss, seed, palette=None, n=7):
+    """Montipora capitata plating colony: overlapping whorled tiers with thick,
+    ruffled, upturned pale margins and a visible dark underside edge."""
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     pal = palette or R.choice([('#7e5a40', '#cfae8a'), ('#76586a', '#bca2b8'), ('#86684a', '#d0b890')])
     c0, rimc = L(pal[0]), L(pal[1])
     plates = []
+    ang0 = R.uniform(0, 6.28)
     for i in range(n):
-        rx = R.uniform(0.22, 0.4) * w
-        px = R.uniform(rx * 0.9, w - rx * 0.9)
-        py = h * (0.18 + 0.7 * i / max(n - 1, 1)) + R.normal(0, 2)
+        f = i / max(n - 1, 1)
+        rx = w * (0.2 + 0.2 * math.sin(math.pi * (0.3 + 0.7 * f))) * R.uniform(0.85, 1.1)
+        px = w / 2 + math.cos(ang0 + i * 2.3) * w * 0.2
+        px = min(max(px, rx * 0.9), w - rx * 0.9)
+        py = h * (0.16 + 0.66 * f) + R.normal(0, 2)
         plates.append((px, py, rx))
-    plates.sort(key=lambda p: p[1])        # upper (further) plates first
+    plates.sort(key=lambda p: p[1])
     for k, (px, py, rx) in enumerate(plates):
-        ry = rx * R.uniform(0.28, 0.4)
-        Xw, Yw = warp(X, Y, rx * 0.18, 1 / (rx * 0.5), seed + k * 7)
+        ry = rx * R.uniform(0.3, 0.42)
+        th = max(2.6, rx * 0.09)                 # plate edge thickness (px)
+        Xw, Yw = warp(X, Y, rx * 0.14, 1 / (rx * 0.45), seed + k * 7)
         u = (Xw - px) / rx; v = (Yw - py) / ry
         q = 1 - u * u - v * v
-        q = q - 0.3 * smoothstep(0.55, 0.85, fbm(X, Y, 1 / (rx * 0.25), 2, seed + k))     # ragged lobed margin
-        A = aa(q, ry * 0.3, ss)
+        q = q - 0.25 * smoothstep(0.5, 0.85, fbm(X, Y, 1 / (rx * 0.22), 2, seed + k))   # lobed margin
+        # underside / edge band below the front margin (drawn first)
+        v2 = (Yw - py - th) / ry
+        q2 = 1 - u * u - v2 * v2
+        Au = aa(q2, ry * 0.25, ss) * (Yw > py - ry * 0.2)
+        tband = np.clip((Yw - py) / (ry + th), 0, 1)
+        ucol = lerp3(L('#5a4430') * 1.0, L('#2a2018'), np.clip((Yw - (py + ry * np.sqrt(np.clip(1 - u * u, 0, 1)))) / th, 0, 1))
         zz = k * 4.0
-        Z = zz + (v + 1) * ry * 0.45 + 0.6 * np.sqrt(np.clip(q, 0, 1)) * ry * 0.3   # tilted toward viewer = up-facing
-        rim = smoothstep(0.22, 0.0, q)
+        e.put(Au, zz + 0 * X, ucol)
+        A = aa(q, ry * 0.25, ss)
+        rim = smoothstep(0.25, 0.0, q)
+        Z = zz + (v + 1) * ry * 0.45 + 1.2 * rim + 0.5 * np.sqrt(np.clip(q, 0, 1)) * ry * 0.3
         col = c0 * (0.8 + 0.35 * fbm(X, Y, 1 / 5, 2, seed + k + 50))[..., None]
-        col = mix(col, rimc, rim * 0.8)
-        # concentric growth bands
         rr = np.sqrt(np.clip(u * u + v * v, 0, 4))
-        col = col * (0.93 + 0.07 * np.sin(rr * 22))[..., None]
+        col = col * (0.92 + 0.08 * np.sin(rr * 20 + k))[..., None]
+        col = mix(col, rimc, rim * 0.85)
         e.put(A, Z, col)
-        # underside edge (plate thickness) just below the front rim
-        q2 = 1 - u * u - ((Yw - py - 2.0) / ry) ** 2
-        Au = aa(q2, ry * 0.3, ss) * (1 - A) * (Yw > py)
-        e.put(Au, Z * 0 + zz, L('#2e2620') + 0 * X[..., None])
-    # papillae / verrucae texture
-    F1, _, _ = worley(X, Y, 1.3, seed + 9)
-    e.z = e.z + 0.45 * smoothstep(0.6, 0.0, F1) * e.a
-    e.alb = e.alb * (1 + 0.12 * smoothstep(0.6, 0.0, F1) * e.a)[..., None]
-    e.ks[:] = 0.06; e.sh[:] = 10
-    e.nsmooth = 0.6
+    F1, _, _ = worley(X, Y, 1.25, seed + 9)
+    pap = smoothstep(0.6, 0.0, F1)
+    e.z = e.z + 0.45 * pap * e.a
+    e.alb = e.alb * (1 + 0.12 * pap * e.a)[..., None]
+    e.ks[:] = 0.04; e.sh[:] = 10
+    e.nsmooth = 0.5
     return e
 
 def brain_mound(w, h, ss, seed, palette=None):
@@ -372,41 +394,69 @@ def brain_mound(w, h, ss, seed, palette=None):
     e.nsmooth = 0.4
     return e
 
-def sea_fan(w, h, ss, seed, color='#7a4470'):
-    """Gorgonian fan: branching tree + anastomosing mesh, face-on."""
+def sea_fan(w, h, ss, seed, color='#8a3e7a'):
+    """Gorgonian sea fan seen face-on: short stalk, flat fan-shaped lattice of
+    fine anastomosing branchlets over radiating, dividing main branches."""
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     col = L(color)
-    # fan outline
-    cx, cy = w / 2, h
-    Xw, Yw = warp(X, Y, w * 0.1, 2 / w, seed)
-    q = 1 - ((Xw - cx) / (w * 0.48)) ** 2 - ((Yw - (h * 0.92)) / (h * 0.9)) ** 2
-    fan = smoothstep(0.0, 0.08, q)
-    # mesh: Voronoi edges
-    Xs, Ys = warp(X, Y * 0.6, 2, 1 / 8, seed + 2)
-    F1, F2, _ = worley(Xs, Ys, 2.6, seed + 1)
-    mesh = smoothstep(0.5, 0.2, F2 - F1) * fan
-    mesh = mesh * (Y < h * 0.92)
-    e.put(mesh * 0.92, 0.6 * mesh, col * 0.95 + 0 * X[..., None], tr=0.4 * mesh)
-    # branches
+    px, py = w / 2, h * 0.88                     # top of the stalk = fan origin
+    dx, dy = X - px, py - Y
+    rr = np.sqrt(dx * dx + dy * dy); th = np.arctan2(dx, dy)          # 0 = straight up
+    Rf = h * 0.84 * (0.88 + 0.12 * value_noise(th * 3 + 10, th * 0, 1.0, seed)) * np.cos(th * 0.55)
+    spread = 1.25
+    inside = smoothstep(spread, spread - 0.12, np.abs(th)) * smoothstep(1.0, 0.94, rr / np.maximum(Rf, 1)) * (dy > -2)
+    # lattice: voronoi edges in a polar-ish space (cells elongated radially)
+    Xs, Ys = warp(th * h * 0.42, rr, 1.5, 1 / 6, seed + 2)
+    F1, F2, _ = worley(Xs, Ys * 0.75, 2.4, seed + 1)
+    mesh = smoothstep(0.42, 0.12, F2 - F1) * inside
+    holes = smoothstep(0.65, 0.8, fbm(X, Y, 1 / 9, 2, seed + 5))       # a few torn gaps
+    mesh = mesh * (1 - 0.8 * holes)
+    e.put(mesh * 0.9, 0.5 * mesh, col * 0.95 + 0 * X[..., None], tr=0.45 * mesh)
     def branch(x, y, ang, length, r, depth):
-        if depth > 6 or length < 4:
+        if depth > 4 or length < 3:
             return
         n = 5
         pts = [(x, y)]
         for i in range(n):
-            ang += R.normal(0, 0.08)
+            ang += R.normal(0, 0.05)
             x += math.sin(ang) * length / n; y -= math.cos(ang) * length / n
             pts.append((x, y))
-        A, Z, S, SD = tube(e, pts, r, r * 0.8, z0=1.0)
-        A = A * (np.clip(q + 0.15, 0, 1) > 0)
-        e.put(A, Z, col + 0 * X[..., None], tr=0.25 * A)
-        for k in range(2):
-            branch(x, y, ang * 0.7 + R.uniform(0.2, 0.45) * (1 if k else -1), length * R.uniform(0.65, 0.85), r * 0.78, depth + 1)
-    for k in (-1, 0, 1):
-        branch(cx + k * 3, h, 0.35 * k, h * 0.26, max(1.4, w * 0.016), 0)
+        A, Z, S, SD = tube(e, pts, r, r * 0.85, z0=1.0)
+        A = A * inside
+        e.put(A, Z, col * 0.85 + 0 * X[..., None], tr=0.3 * A)
+        for k in (-1, 1):
+            branch(x, y, ang + k * R.uniform(0.12, 0.28), length * R.uniform(0.7, 0.9), r * 0.75, depth + 1)
+    nb = int(R.integers(5, 8))
+    for i in range(nb):
+        a = (i / (nb - 1) - 0.5) * 2 * spread * 0.8 + R.normal(0, 0.06)
+        branch(px, py, a, h * 0.22, max(1.0, w * 0.014), 0)
+    # stalk + holdfast
+    A, Z, S, SD = tube(e, [(px, h), (px + R.normal(0, 1), py + 2), (px, py - 2)], max(1.6, w * 0.03), max(1.2, w * 0.022), z0=1.5)
+    e.put(A, Z, col * 0.7 + 0 * X[..., None])
     e.alb = e.alb * (0.85 + 0.3 * fbm(X, Y, 1 / 10, 2, seed + 3))[..., None]
-    e.ks[:] = 0.05; e.sh[:] = 10; e.nsmooth = 0.3
+    e.ks[:] = 0.04; e.sh[:] = 10; e.nsmooth = 0.3
+    return e
+
+def sponge(w, h, ss, seed, color='#d8a428'):
+    """Encrusting sponge: thin irregular lumpy sheet with oscula and pores."""
+    R = rng(seed)
+    e = Elem(w, h, ss); X, Y = e.X, e.Y
+    cx, cy = w / 2, h / 2
+    q = 1 - ((X - cx) / (w * 0.48)) ** 2 - ((Y - cy) / (h * 0.46)) ** 2
+    q = q + 1.1 * (fbm(X, Y, 1 / (min(w, h) * 0.3), 3, seed) - 0.5) - 0.15
+    q = q - 0.5 * smoothstep(0.55, 0.75, fbm(X, Y, 1 / (min(w, h) * 0.15), 2, seed + 9))
+    a = aa(q, min(w, h) * 0.08, ss)
+    z = 1.6 * np.sqrt(np.clip(q, 0, 1)) + 0.7 * fbm(X, Y, 1 / 3, 2, seed + 1)
+    F1, _, cid = worley(X, Y, max(4.0, min(w, h) * 0.35), seed + 2)
+    osc = smoothstep(1.1, 0.5, F1) * (cid < 0.6)
+    z = z - 1.0 * osc
+    c = L(color) * (0.75 + 0.45 * fbm(X, Y, 1 / 4, 2, seed + 3))[..., None]
+    c = mix(c, L(color) * 0.6 + L('#8a7a50') * 0.4, smoothstep(0.25, 0.0, q) * 0.6)   # thin, dull margins
+    pores = value_noise(X, Y, 1 / 0.7, seed + 4) > 0.7
+    c = c * (1 - 0.15 * pores)[..., None] * (1 - 0.7 * osc)[..., None]
+    e.put(a, z, c, ks=np.full(e.shape, 0.06, np.float32), sh=np.full(e.shape, 12, np.float32))
+    e.nsmooth = 0.4
     return e
 
 # ----------------------------------------------------------------- algae / invertebrates
@@ -478,9 +528,10 @@ def collector_urchin(w, ss, seed):
         if sy > 0.6:
             continue
         x0, y0 = cx + sx * r * 0.95, cy + sy * r * 0.82
-        ln = r * R.uniform(0.35, 0.55)
-        pts = [(x0, y0), (x0 + sx * ln, y0 + sy * ln)]
-        A, Z, S, SD = tube(e, pts, 0.75, 0.45, z0=ph * r * 0.8)
+        ln = r * R.uniform(0.22, 0.68)
+        jx, jy = R.normal(0, 0.25), R.normal(0, 0.25)
+        pts = [(x0, y0), (x0 + (sx + jx) * ln, y0 + (sy + jy) * ln)]
+        A, Z, S, SD = tube(e, pts, R.uniform(0.6, 0.85), 0.4, z0=ph * r * 0.8)
         col = lerp3(L('#4a2232'), L(R.choice(['#e2b090', '#f0e0d0', '#d89a70'])), smoothstep(0.55, 1.0, S))
         e.put(A, Z, col, zmode='max')
     for i in range(R.integers(2, 5)):          # debris: shell / coral bits / algae
@@ -497,25 +548,30 @@ def pencil_urchin(w, ss, seed):
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     r = w * 0.2; cx, cy = w / 2, h - r * 1.1
     spines = []
-    for i in range(16):
-        th = -math.pi / 2 + (i / 15 - 0.5) * math.pi * 1.25 + R.normal(0, 0.08)
+    ns = int(R.integers(13, 19))
+    for i in range(ns):
+        th = -math.pi / 2 + (i / (ns - 1) - 0.5) * math.pi * 1.3 + R.normal(0, 0.2)
         spines.append((th, R.uniform(0, 1)))
     spines.sort(key=lambda s: s[1])
-    for th, zz in spines[:8]:
+    half = len(spines) // 2
+    for th, zz in spines[:half]:
         _spine(e, cx, cy, r, th, zz * r * 0.5, R, X)
     A, Z = ellipsoid(e, cx, cy, r, r * 0.85, r * 0.8, z0=r * 0.3)
     tub = smoothstep(0.5, 0.1, worley(X, Y, 2.2, seed)[0])
     e.put(A, Z + 0.6 * tub, (L('#6a2a2a') * (1 + 0.3 * tub)[..., None]))
-    for th, zz in spines[8:]:
+    for th, zz in spines[half:]:
         _spine(e, cx, cy, r, th, r * 0.6 + zz * r * 0.5, R, X)
     e.ks[:] = 0.1; e.sh[:] = 20
     return e
 
 def _spine(e, cx, cy, r, th, z0, R, X):
-    ln = r * R.uniform(1.4, 1.9)
+    ln = r * R.uniform(0.9, 2.1)
     x0, y0 = cx + math.cos(th) * r * 0.8, cy + math.sin(th) * r * 0.7
-    pts = [(x0, y0), (x0 + math.cos(th) * ln, y0 + math.sin(th) * ln)]
-    A, Z, S, SD = tube(e, pts, r * 0.2, r * 0.17, z0=z0)
+    bend = R.normal(0, 0.12)
+    mid = (x0 + math.cos(th) * ln * 0.5, y0 + math.sin(th) * ln * 0.5)
+    pts = [(x0, y0), mid, (mid[0] + math.cos(th + bend) * ln * 0.5, mid[1] + math.sin(th + bend) * ln * 0.5)]
+    rw = r * R.uniform(0.15, 0.23)
+    A, Z, S, SD = tube(e, pts, rw, rw * R.uniform(0.75, 0.95), z0=z0)
     band = 0.5 + 0.5 * np.cos(S * 18)
     col = lerp3(L('#9a2e22'), L('#c8604a'), band * 0.4)
     col = mix(col, L('#d8b8a0'), smoothstep(0.85, 1.0, S))
