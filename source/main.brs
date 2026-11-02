@@ -1,7 +1,7 @@
 ' Aquarium screensaver - procedural 2D fish tank using roScreen/roCompositor.
-' Fish are procedurally generated (color, proportions, stripes/spots, fins)
-' and enter/leave the scene over time. Runs as both the screensaver entry
-' point and the channel UI so it can be previewed by launching the channel.
+' Fish are procedurally generated (archetype, gradient-shaded body, fins,
+' stripes/spots) and enter/leave the scene over time. Runs as both the
+' screensaver entry point and the channel UI for preview.
 
 sub RunScreenSaver()
     runAquarium()
@@ -57,6 +57,17 @@ function scaleColor(color as integer, f as float) as integer
     return rgb(r, g, b)
 end function
 
+function lerpColor(c1 as integer, c2 as integer, f as float) as integer
+    r = int(((c1 >> 24) and &hFF) * (1.0 - f) + ((c2 >> 24) and &hFF) * f)
+    g = int(((c1 >> 16) and &hFF) * (1.0 - f) + ((c2 >> 16) and &hFF) * f)
+    b = int(((c1 >> 8) and &hFF) * (1.0 - f) + ((c2 >> 8) and &hFF) * f)
+    return rgb(r, g, b)
+end function
+
+function alphaColor(color as integer, a as integer) as integer
+    return (color and &hFFFFFF00) or a
+end function
+
 ' Filled ellipse via horizontal scanlines (portable across firmware/simulators).
 sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, ry as integer, color as integer)
     if rx < 1 then rx = 1
@@ -68,21 +79,95 @@ sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, r
     end for
 end sub
 
+' Scanline triangle fill; vertices need not be sorted.
+sub fillTriangle(target as object, x0 as float, y0 as float, x1 as float, y1 as float, x2 as float, y2 as float, color as integer)
+    if y1 < y0 then
+        tx = x0 : ty = y0 : x0 = x1 : y0 = y1 : x1 = tx : y1 = ty
+    end if
+    if y2 < y0 then
+        tx = x0 : ty = y0 : x0 = x2 : y0 = y2 : x2 = tx : y2 = ty
+    end if
+    if y2 < y1 then
+        tx = x1 : ty = y1 : x1 = x2 : y1 = y2 : x2 = tx : y2 = ty
+    end if
+    totalH = y2 - y0
+    if totalH < 0.5 then return
+    for yy = int(y0) to int(y2)
+        t = (yy - y0) / totalH
+        xa = x0 + (x2 - x0) * t
+        if yy < y1 then
+            segH = y1 - y0
+            if segH < 0.5 then
+                xb = x1
+            else
+                xb = x0 + (x1 - x0) * ((yy - y0) / segH)
+            end if
+        else
+            segH = y2 - y1
+            if segH < 0.5 then
+                xb = x1
+            else
+                xb = x1 + (x2 - x1) * ((yy - y1) / segH)
+            end if
+        end if
+        if xb < xa then
+            tmp = xa : xa = xb : xb = tmp
+        end if
+        target.DrawLine(int(xa), yy, int(xb), yy, color)
+    end for
+end sub
+
 ' A "species" is a bag of randomized visual traits; individuals are rendered
 ' from it with their own size jitter.
 function newSpecies() as object
     hue = Rnd(0) * 360.0
     body = hsvColor(hue, 0.55 + Rnd(0) * 0.35, 0.78 + Rnd(0) * 0.22)
+    roll = Rnd(100)
+    if roll <= 50 then
+        archetype = "torpedo"
+        bodyRatio = 0.36 + Rnd(0) * 0.10
+        sizeMin = 60 : sizeMax = 145
+    else if roll <= 75 then
+        archetype = "disc"
+        bodyRatio = 0.62 + Rnd(0) * 0.20
+        sizeMin = 45 : sizeMax = 95
+    else
+        archetype = "round"
+        bodyRatio = 0.68 + Rnd(0) * 0.15
+        sizeMin = 40 : sizeMax = 85
+    end if
+    troll = Rnd(100)
+    if archetype = "torpedo" then
+        if troll <= 45 then
+            tailType = "fork"
+        else if troll <= 75 then
+            tailType = "fan"
+        else
+            tailType = "lyre"
+        end if
+    else if archetype = "disc" then
+        if troll <= 70 then
+            tailType = "fan"
+        else
+            tailType = "lyre"
+        end if
+    else
+        tailType = "fan"
+    end if
     return {
         body: body,
         belly: hsvColor(hue, 0.2 + Rnd(0) * 0.3, 0.92),
         detail: scaleColor(body, 0.55),
-        bodyRatio: 0.42 + Rnd(0) * 0.18,  ' bitmap height per unit width
-        tailLen: 0.15 + Rnd(0) * 0.13,    ' fraction of width
-        tailHalf: 0.25 + Rnd(0) * 0.2,    ' fraction of height
-        stripes: Rnd(4) - 1,              ' 0..3 vertical bands
+        archetype: archetype,
+        bodyRatio: bodyRatio,
+        sizeMin: sizeMin,
+        sizeMax: sizeMax,
+        tailType: tailType,
+        tailLen: 0.15 + Rnd(0) * 0.13,
+        tailHalf: 0.25 + Rnd(0) * 0.2,
+        stripes: Rnd(4) - 1,
         spots: Rnd(2) = 1,
-        dorsal: Rnd(10) > 2               ' 80% grow a dorsal fin
+        dorsal: Rnd(10) > 2
     }
 end function
 
@@ -90,8 +175,13 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
     bm = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
     cx = w / 2.0
     cy = h / 2.0
-    rx = w * 0.34
-    ry = h * 0.30
+    if spec.archetype = "torpedo" then
+        rx = w * 0.38 : ry = h * 0.26
+    else if spec.archetype = "disc" then
+        rx = w * 0.28 : ry = h * 0.40
+    else
+        rx = w * 0.32 : ry = h * 0.36
+    end if
     tailDir = 1
     headDir = -1
     if facingRight then
@@ -99,21 +189,64 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
         headDir = 1
     end if
 
-    ' tail: filled triangle fan from body to a point
-    tailBase = cx + tailDir * rx * 0.85
+    tailBase = cx + tailDir * rx * 0.7
     tailLen = w * spec.tailLen
     tailHalf = h * spec.tailHalf
-    k = 0
-    while k <= tailLen
-        half = tailHalf * (1.0 - k / tailLen)
-        x = int(tailBase + tailDir * k)
-        bm.DrawLine(x, int(cy - half), x, int(cy + half), spec.body)
-        k = k + 1
-    end while
+    ' keep tail tips on-bitmap
+    maxLen = tailBase - 1.0
+    if not facingRight then maxLen = (w - 2.0) - tailBase
+    if tailLen > maxLen then tailLen = maxLen
+    tailColor = scaleColor(spec.body, 0.8)
+    tipX = tailBase + tailDir * tailLen
 
-    ' body and belly
-    fillEllipse(bm, int(cx), int(cy), int(rx), int(ry), spec.body)
-    fillEllipse(bm, int(cx), int(cy + ry * 0.35), int(rx * 0.72), int(ry * 0.5), spec.belly)
+    if spec.tailType = "fork" then
+        notch = tailHalf * 0.25
+        fillTriangle(bm, tailBase, cy - notch, tipX, cy - tailHalf, tipX - tailDir * tailLen * 0.4, cy - tailHalf * 0.35, tailColor)
+        fillTriangle(bm, tailBase, cy + notch, tipX - tailDir * tailLen * 0.4, cy + tailHalf * 0.35, tipX, cy + tailHalf, tailColor)
+    else if spec.tailType = "lyre" then
+        lyLen = tailLen * 1.5
+        if lyLen > maxLen then lyLen = maxLen
+        tipX = tailBase + tailDir * lyLen
+        fillTriangle(bm, tailBase, cy, tipX, cy - tailHalf * 0.9, tailBase + tailDir * lyLen * 0.45, cy - tailHalf * 0.2, tailColor)
+        fillTriangle(bm, tailBase, cy, tailBase + tailDir * lyLen * 0.45, cy + tailHalf * 0.2, tipX, cy + tailHalf * 0.9, tailColor)
+    else
+        fillTriangle(bm, tailBase, cy - tailHalf, tailBase, cy + tailHalf, tipX, cy, tailColor)
+    end if
+
+    ' fins behind the body (alpha-tinted body color)
+    finCol = alphaColor(scaleColor(spec.body, 0.75), &hC0)
+    if spec.dorsal then
+        fillTriangle(bm, cx - headDir * rx * 0.45, cy - ry * 0.7, cx + headDir * rx * 0.15, cy - ry * 0.7, cx - headDir * rx * 0.1, cy - ry * 1.2, finCol)
+    end if
+    fillTriangle(bm, cx + tailDir * rx * 0.3, cy + ry * 0.7, cx + tailDir * rx * 0.75, cy + ry * 0.7, cx + tailDir * rx * 0.5, cy + ry * 1.18, finCol)
+
+    ' body: vertical gradient (lit top -> body color -> pale belly) with a rim
+    topCol = scaleColor(spec.body, 1.35)
+    ryInt = int(ry)
+    for dy = -ryInt to ryInt
+        t = dy / (ry * 1.0)
+        halfWf = rx * Sqr(1.0 - t * t)
+        if halfWf > 0.5 then
+            ly = int(cy + dy)
+            bm.DrawLine(int(cx - halfWf), ly, int(cx + halfWf), ly, spec.detail)
+            if t < 0 then
+                col = lerpColor(topCol, spec.body, t + 1.0)
+            else
+                col = lerpColor(spec.body, spec.belly, t)
+            end if
+            if halfWf > 2.0 then
+                bm.DrawLine(int(cx - halfWf) + 1, ly, int(cx + halfWf) - 1, ly, col)
+            end if
+        end if
+    end for
+
+    ' specular highlight on the upper front flank
+    spec2 = lerpColor(topCol, &HFFFFFFFF, 0.45)
+    fillEllipse(bm, int(cx + headDir * rx * 0.15), int(cy - ry * 0.45), int(rx * 0.32), int(ry * 0.28), spec2)
+
+    ' pectoral fin
+    pecCol = scaleColor(spec.body, 0.7)
+    fillTriangle(bm, cx - headDir * rx * 0.02, cy + ry * 0.08, cx - headDir * rx * 0.32, cy + ry * 0.18, cx - headDir * rx * 0.26, cy + ry * 0.62, pecCol)
 
     ' vertical stripes, clipped to the body ellipse
     for i = 1 to spec.stripes
@@ -137,18 +270,16 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
         end for
     end if
 
-    ' dorsal fin
-    if spec.dorsal then
-        fillEllipse(bm, int(cx - headDir * rx * 0.15), int(cy - ry * 0.85), int(rx * 0.35), int(ry * 0.4), spec.detail)
-    end if
-
-    ' eye
+    ' eye with shine
     ex = int(cx + headDir * rx * 0.55)
     ey = int(cy - ry * 0.25)
     er = int(w * 0.055)
     if er < 2 then er = 2
     fillEllipse(bm, ex, ey, er, er, &HFFFFFFFF)
     fillEllipse(bm, ex + headDir, ey, int(er * 0.55), int(er * 0.55), &H101018FF)
+    shine = int(er * 0.3)
+    if shine < 1 then shine = 1
+    fillEllipse(bm, ex + headDir - 1, ey - 1, shine, shine, &HFFFFFFFF)
     return bm
 end function
 
@@ -156,7 +287,7 @@ end function
 ' tank (initial population); otherwise it swims in from off-screen.
 sub spawnFish(ctx as object, atEdge as boolean)
     spec = ctx.species[Rnd(ctx.species.count()) - 1]
-    w = int((55 + Rnd(80)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
+    w = int((spec.sizeMin + Rnd(spec.sizeMax - spec.sizeMin)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
     h = int(w * spec.bodyRatio)
     dir = 1
     if Rnd(2) = 1 then dir = -1

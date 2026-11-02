@@ -43,7 +43,9 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 - [x] v0.1.1 — basic tank: procedural fish, bubbles, seaweed, clock
 - [x] v0.2.0 — procedural species traits, population churn (enter/leave)
-- [ ] Phase 1 — 3D-look fish rendering
+- [x] v0.3.0 — Phase 1: 3D-look rendering (gradient bodies + rim, specular
+  highlight, alpha fins, torpedo/disc/round archetypes, fan/fork/lyre tails,
+  eye shine). Deployed to Melly's Roku.
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks/sand/light
 - [ ] Phase 4 — schooling & interactions
