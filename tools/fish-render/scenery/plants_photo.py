@@ -122,14 +122,37 @@ def to_u8(pm, ss=3):
     o = np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8); o[o[..., 3] < 3] = 0
     return o
 
-def bake(arr, ox, oy, name, bx, height, fog=0.3, search_y=None, sink=3, flip=False, ss=3, shadow=0.45):
+def rock_spot(arr, rock, ox, oy, x_pref, search_y, xr=14, win=20, step=2, thr=0.6):
+    """Nearest column to x_pref whose surface (near search_y) is bare, fairly level rock:
+    the material just under the surface is rock (not coral/sponge/earlier plant), and the
+    surface is level within +-5 px over +-6 px.  Returns (x, surface_y) or (None, None)."""
+    for d in sorted(range(-xr, xr + 1, step), key=abs):
+        x = x_pref + d
+        sy = surface_y(arr, ox, oy, x, search_y, win)
+        if sy is None: continue
+        cx, cy = int(round(x - ox)), sy - oy
+        if cx - 5 < 0 or cx + 6 > rock.shape[1] or cy + 8 > rock.shape[0]: continue
+        if rock[cy + 1:cy + 8, cx - 5:cx + 6].mean() < thr: continue
+        sl, sr = surface_y(arr, ox, oy, x - 6, sy, 8), surface_y(arr, ox, oy, x + 6, sy, 8)
+        if sl is None or sr is None or abs(sl - sy) > 5 or abs(sr - sy) > 5: continue
+        return x, sy
+    return None, None
+
+def bake(arr, ox, oy, name, bx, height, fog=0.3, search_y=None, sink=3, flip=False, ss=3, shadow=0.45, rock=None):
     """Composite a static photo plant into a rendered layer (uint8 RGBA at origin ox,oy) so
     its base sits ON the layer surface at screen column bx: the plant's bottom `sink` px go
     behind the rock lip (layer pixels in front of the base stay on top), with a contact shadow
     on the rock around the base.  Returns (new_arr, base_screen_xy)."""
     pm, (pbx, pby) = load(name, height, flip=flip, ss=ss)
     A = arr[..., 3].astype(np.float32) / 255
-    sy = surface_y(arr, ox, oy, bx, search_y)
+    if rock is not None:
+        nx, sy = rock_spot(arr, rock, ox, oy, bx, search_y)
+        if nx is None:
+            print('  WARNING: no bare-rock spot for', name, 'near', bx, search_y); sy = surface_y(arr, ox, oy, bx, search_y)
+        else:
+            bx = nx
+    else:
+        sy = surface_y(arr, ox, oy, bx, search_y)
     if sy is None:
         print('  WARNING: no surface for', name, 'at', bx, search_y); sy = search_y
     top = sy - oy

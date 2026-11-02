@@ -145,7 +145,20 @@ Remaining scenery weaknesses:
 - Rock shelves can read slightly too regular/stacked; coralline colour is
   a little lilac.
 - Background plate tiers read as flat discs through the haze.
-- Sway is still 12 discrete frames (~3.6 fps); caustics are not animated.
+- Sway is 16 discrete frames at 4.8 fps (v0.12.0; was 12 @ 3.6) - still
+  slightly stepped up close; a crossfade would cost a second sprite per plant.
+
+Plant fixes + caustics (v0.12.0), done:
+- [x] Static photo plants that sat on coral heads moved onto bare rock: the
+  renderer now tracks which element is the top material (rock vs coral) and
+  `rock_spot` only accepts a level, bare-rock surface.
+- [x] Sway 16 frames @ 4.8 fps (same ~3.3 s surge), stronger frond lag.
+- [x] Caustics: two horizontally tileable caustic nets (warped Worley ridges,
+  warm white, low alpha, fading in toward the horizon) drawn as compositor
+  sprites, drifting in opposite directions: one on the sand under the mid
+  reef, a fainter one over the mid-reef rock faces. Day bitmap, half-alpha
+  twilight bitmap, removed at night (new bitmap per light bucket, never
+  modified after drawing). +10 sprites, +460 KiB.
 
 ## Phase 7 — Living reef behaviors
 
@@ -160,8 +173,42 @@ Remaining scenery weaknesses:
 - **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
 - **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
   sleep in the reef at night while nocturnal hunters emerge.
-- **Caustics**: animated sunlight caustics rippling over the sand and reef
-  (pre-rendered tiles, daytime only).
+- [x] **Caustics**: animated sunlight caustics over the sand and lower reef
+  (pre-rendered tiles, daytime only) - landed in v0.12.0.
+
+## Phase 8 — Creature variety
+
+- **Eels** peeking out of rock holes, sliding back in when fish pass close.
+- **Cuttlefish** hovering with rippling fin skirts and pattern waves.
+- **Seahorses** anchored by the tail to sea grass, swaying with it.
+- **Baitfish ball**: a school of tiny silver baitfish moving as one, flashing
+  as it turns.
+- **Shrimp** (cleaner/banded) picking at rocks; **hermit crabs** trundling
+  across the sand.
+- **Slow bottom life**: sea cucumbers and starfish creeping over minutes.
+
+## Phase 9 — Easter eggs
+
+- **Fishing hook** with bait occasionally lowering from the surface; a fish
+  may grab it or ignore it.
+- **Mermaid**: faint rainbow-haired mermaid peeking out from the background
+  rocks, then gone.
+- **Scuba diver** far in the back now and then, taking a photo with a small
+  flash.
+- **Sunken treasure chest** that occasionally opens with a burst of bubbles
+  and a gold glint.
+- **Message in a bottle** drifting down to the sand.
+- **Humpback whale** passing faintly in the deep background (rare; whale song
+  if sound is ever added).
+- **Humuhumunukunukuapua'a** (Hawaii state fish) that pauses to look at the
+  viewer.
+- **Spinner dolphins** streaking overhead, rarely.
+- **Rubber duck** bobbing at the surface, or a **sinking flip-flop**.
+- **Pufferfish** inflating when a predator is near.
+- **Seasonal touches**: Santa hat in December, jack-o'-lantern coral in
+  October.
+- **Date triggers**: e.g. a special visitor on a configurable birthday.
+- **Golden fish**: ultra-rare, about once a day.
 
 ## Art direction notes
 
@@ -226,7 +273,10 @@ Remaining scenery weaknesses:
   cutout, offline 2D swim warp. Awaiting on-device check.
 - [ ] v0.11.0 — photo-real plants: generated limu/sea grass/anemones,
   base-anchored sway warp, rooted on rocks/sand. Awaiting on-device check.
-- [ ] Next: Phase 7 behaviors + caustics
+- [ ] v0.12.0 — plant fixes (bare-rock rooting, 16-frame sway) + animated
+  caustics. Awaiting on-device check.
+- [ ] Next: Phase 7 behaviors, then Phase 8 creature variety and Phase 9
+  easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)

@@ -188,7 +188,9 @@ def reef_rock(w, h, ss, seed, crust=0.55, turf=0.5, n=3, overhang=0.5, crevices=
     A, Z, D, K = shelves_shape(e, R, shelves)
     X = e.X
     Z = Z + h * 0.25 * np.sqrt(np.clip(1 - ((X - w / 2) / (w * 0.55)) ** 2, 0, 1)) * (A > 0)
-    return overgrow(e, A, Z, D, seed + 100, crust, turf, scale=min(w, h) * 0.7, crevices=crevices)
+    e = overgrow(e, A, Z, D, seed + 100, crust, turf, scale=min(w, h) * 0.7, crevices=crevices)
+    e.is_rock = 1.0
+    return e
 
 def reef_ledge(w, h, ss, seed, crust=0.6, turf=0.5, crevices=()):
     """Wide eroded ledge with a deep undercut at its left end."""

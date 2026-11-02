@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.11.0): pre-rendered reef fish and reef scenery
+' Hawaiian reef edition (v0.12.0): pre-rendered reef fish and reef scenery
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -873,10 +873,12 @@ end sub
 ' in images/scenery/ with a manifest.json (positions, sizes, sheets, sprite
 ' placements, per-layer night tints). Draw order, back to front:
 '   water + rays (game) -> bg_reef -> sand_floor     baked into the background
+'   caustics "under_mid" (sand)                       z 6   (v0.12.0)
 '   sprites "behind_mid" (limu behind the reef)      z 7
 '   far fish                                          z 8-13 (behind mid reef)
 '   mid_reef                                          z 15
-'   sprites "front_mid" (sea grass)                   z 16
+'   caustics "over_mid" (faint, rock faces)           z 16  (v0.12.0)
+'   sprites "front_mid" (sea grass)                   z 17
 '   mid / near fish                                   z 21-34
 '   fg_left, fg_right, sprites "fg" (anemone, limu)   z 36-38
 '   bubbles 40, front particles 45, clock 60
@@ -888,7 +890,7 @@ end sub
 ' frame, then the sprites are pointed at it and the old bitmap is released.
 
 function sceneZ() as object
-    return { behind_mid: 7, mid_reef: 15, front_mid: 16, fg_left: 36, fg_right: 37, fg: 38 }
+    return { behind_mid: 7, mid_reef: 15, front_mid: 17, fg_left: 36, fg_right: 37, fg: 38 }
 end function
 
 ' Sway sheets: frames per second and play mode come from manifest "sway"
@@ -1041,11 +1043,17 @@ sub initScenery(ctx as object)
             ctx.swayPP.push(i)
         end for
     end if
+    initCaustics(ctx)
     print "[aquarium] scenery: baked="; ctx.sceneBaked.count(); " items="; ctx.sceneItems.count(); " sprites="; sceneSpriteCount(ctx); " sceneKiB="; int(sceneBytes(ctx) / 1024)
 end sub
 
 function sceneSpriteCount(ctx as object) as integer
     n = 0
+    if ctx.caus <> invalid then
+        for each L in ctx.caus
+            n = n + L.sprites.count()
+        end for
+    end if
     for each item in ctx.sceneItems
         n = n + item.insts.count()
     end for
@@ -1061,6 +1069,11 @@ function sceneBytes(ctx as object) as integer
         t = t + item.bytes
     end for
     if ctx.sceneRaw <> invalid then t = t + bitmapBytes(ctx.sceneRaw)
+    if ctx.caus <> invalid then
+        for each L in ctx.caus
+            t = t + L.bytes
+        end for
+    end if
     return t
 end function
 
@@ -1132,6 +1145,100 @@ sub updateScenery(ctx as object, nowS as float)
                     inst.frame = fi
                     inst.sprite.SetRegion(item.regs[fi])
                 end if
+            end for
+        end if
+    end for
+end sub
+
+' ---------- caustics (v0.12.0) ----------
+'
+' Two horizontally tileable caustic nets (soft warm-white on transparent, low
+' alpha, faded in toward the horizon) from manifest "caustics". Each is drawn
+' as ceil(W / tile_w) + 1 compositor sprites side by side, slid by vx px/s
+' (the two drift in opposite directions so their overlap keeps changing).
+' "under_mid" sits on the sand under the mid reef; "over_mid" is fainter and
+' also lights the mid-reef rock faces. Light bucket 0 uses the day bitmap,
+' 1 the half-alpha twilight bitmap, 2 (night) removes the sprites and frees
+' the bitmaps. A bucket change loads a NEW bitmap and repoints the sprites
+' (one layer per maintenance step); drawn bitmaps are never modified.
+sub initCaustics(ctx as object)
+    ctx.caus = []
+    man = ctx.sceneMan
+    if man = invalid then return
+    c = man.caustics
+    if c = invalid then return
+    zs = { under_mid: 6, over_mid: 16 }
+    for each L in c.layers
+        z = L.z
+        if z = invalid then z = zs[L.slot]
+        if z = invalid then z = 16
+        ph = L.phase
+        if ph = invalid then ph = 0.0
+        ctx.caus.push({ day: L.file, tw: L.file_tw, vx: L.vx * 1.0, ph: ph * 1.0, tile: c.tile_w, y: c.y, z: z, light: -1, bm: invalid, reg: invalid, sprites: [], bytes: 0 })
+    end for
+    for each L in ctx.caus
+        causticApply(ctx, L, ctx.lightBucket)
+    end for
+end sub
+
+sub causticApply(ctx as object, L as object, bucket as integer)
+    L.light = bucket
+    if bucket >= 2 then
+        for each sp in L.sprites
+            sp.Remove()
+        end for
+        L.sprites = []
+        L.reg = invalid
+        L.bm = invalid
+        L.bytes = 0
+        return
+    end if
+    file = L.day
+    if bucket = 1 and L.tw <> invalid then file = L.tw
+    bm = sceneBitmap(file)
+    if bm = invalid then
+        print "[aquarium] caustics: FAILED to load "; file
+        return
+    end if
+    reg = CreateObject("roRegion", bm, 0, 0, bm.GetWidth(), bm.GetHeight())
+    if L.sprites.count() = 0 then
+        n = int((ctx.W + L.tile - 1) / L.tile) + 1
+        for k = 0 to n - 1
+            L.sprites.push(ctx.compositor.NewSprite(k * L.tile, L.y, reg, L.z))
+        end for
+    else
+        for each sp in L.sprites
+            sp.SetRegion(reg)
+        end for
+    end if
+    L.reg = reg
+    L.bm = bm
+    L.bytes = bitmapBytes(bm)
+end sub
+
+' One caustic layer per call when the light bucket changed; true if it worked.
+function causticMaintenance(ctx as object) as boolean
+    if ctx.caus = invalid then return false
+    for each L in ctx.caus
+        if L.light <> ctx.lightBucket then
+            causticApply(ctx, L, ctx.lightBucket)
+            return true
+        end if
+    end for
+    return false
+end function
+
+sub updateCaustics(ctx as object, nowS as float)
+    if ctx.caus = invalid then return
+    for each L in ctx.caus
+        if L.sprites.count() > 0 then
+            o = nowS * L.vx + L.ph
+            o = o - Int(o / L.tile) * L.tile
+            x0 = int(o) - L.tile
+            k = 0
+            for each sp in L.sprites
+                sp.MoveTo(x0 + k * L.tile, L.y)
+                k = k + 1
             end for
         end if
     end for
@@ -1344,6 +1451,7 @@ sub dayMaintenance(ctx as object)
         return
     end if
     if sceneMaintenance(ctx) then return
+    if causticMaintenance(ctx) then return
     if ctx.glowJob >= 0 then
         buildParticleKit(ctx)
         reskinParticles(ctx)
@@ -1431,7 +1539,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.11.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.12.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1725,6 +1833,7 @@ sub runAquarium()
         end for
 
         updateScenery(ctx, nowS)
+        updateCaustics(ctx, nowS)
         updatePlankton(ctx, nowS, dt)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
