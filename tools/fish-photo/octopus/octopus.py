@@ -93,12 +93,41 @@ def save(arr, name):
     im.save(os.path.join(OUT, name), optimize=True)
     return im
 
+def save_palette(arr, name):
+    im = Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA')
+    im.quantize(colors=255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(os.path.join(OUT, name), optimize=True)
+
 def ss_resize(rgb, a, w, h):
     pm = np.dstack([rgb * a[..., None], a])
     im = Image.fromarray((pm * 255).astype(np.uint8), 'RGBA')  # premult carried in channels
     r = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255
     al = r[..., 3]
     return np.clip(r[..., :3] / np.maximum(al, 1e-4)[..., None], 0, 1), al
+
+def transition_cells(a, b, n=5):
+    def field(cell):
+        mask = cell[..., 3] > 0.05
+        distance = ndimage.distance_transform_edt(mask) - ndimage.distance_transform_edt(~mask)
+        _, nearest = ndimage.distance_transform_edt(~mask, return_indices=True)
+        return distance, nearest
+
+    sa, na = field(a)
+    sb, nb = field(b)
+    ca = a[..., :3][na[0], na[1]]
+    cb = b[..., :3][nb[0], nb[1]]
+    out = []
+    for i in range(n):
+        t = i / (n - 1)
+        t = t * t * (3 - 2 * t)
+        if i == 0 or i == n - 1:
+            out.append((a if i == 0 else b).copy())
+            continue
+        sd = (1 - t) * sa + t * sb
+        al = np.clip(sd + 0.5, 0, 1)
+        col = (1 - t) * ca + t * cb
+        out.append(np.dstack([col, al]))
+    return out
+
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -159,6 +188,11 @@ def main():
     save(rest_R, 'rest_R.png'); save(flip(rest_R), 'rest_L.png')
     save(move_R, 'move_R.png')
     save(np.concatenate([flip(c) for c in crawl + jet], 1), 'move_L.png')
+    crawl_in = transition_cells(rest, crawl[0])
+    jet_in = transition_cells(rest, jet[0])
+    for name, frames in (('crawlIn', crawl_in), ('jetIn', jet_in)):
+        save_palette(np.concatenate(frames, 1), name + '_R.png')
+        save_palette(np.concatenate([flip(c) for c in frames], 1), name + '_L.png')
 
     # camouflage: rock beneath each home, relit by the octopus's own relief
     fg = np.asarray(Image.open(os.path.join(REPO, 'images', 'scenery', FG['file'])).convert('RGBA')).astype(np.float32) / 255
@@ -186,11 +220,13 @@ def main():
         out = np.dstack([srgb(camo), al])
         save(out, 'camo_%s.png' % key)
         homes[key] = {'x': int(x0), 'y': int(y0), 'face': hm['face']}
-    man = {'cell_w': CELL_W, 'cell_h': CELL_H, 'crawl': N_CRAWL, 'jet': N_JET,
+    man = {'cell_w': CELL_W, 'cell_h': CELL_H, 'crawl': N_CRAWL, 'jet': N_JET, 'enter': 5,
            'files': {'rest_R': 'rest_R.png', 'rest_L': 'rest_L.png', 'move_R': 'move_R.png', 'move_L': 'move_L.png',
+                     'crawlIn_R': 'crawlIn_R.png', 'crawlIn_L': 'crawlIn_L.png',
+                     'jetIn_R': 'jetIn_R.png', 'jetIn_L': 'jetIn_L.png',
                      'camo_A': 'camo_A.png', 'camo_B': 'camo_B.png'},
            'homes': homes, 'tint_key': 'fg_right',
-           'note': 'cells are top-left positioned at 720p; feet line = cell_h - %d; move sheet = crawl frames then jet frames' % FOOT_PAD}
+           'note': 'cells are top-left positioned at 720p; feet line = cell_h - %d; enter sheets have five aligned transition poses' % FOOT_PAD}
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
     tot = 0
     for f in sorted(os.listdir(OUT)):

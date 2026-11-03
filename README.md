@@ -12,7 +12,7 @@ which retires on Dec 1, 2026.
 - **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
   preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
 
-## Features (v0.17.0)
+## Features (v0.18.0)
 
 - **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
   - The fish are photo-real: generated from Wikimedia Commons reference photos,
@@ -34,7 +34,8 @@ which retires on Dec 1, 2026.
 - **Behaviors:**
   - Fish have traits; they school and flee from predators.
   - Wrasse and humuhumu make predator dashes.
-  - A camouflage **octopus** sits hidden on the rock and reveals itself.
+  - A camouflage **octopus** sits hidden on the rock and reveals itself, with
+    silhouette-morphed crawl/jet transitions and a lifted turn.
   - A **cleaning station** where a Hawaiian cleaner wrasse services clients.
   - Grazing, parrotfish sand puffs, plankton picks and drifting food clouds.
   - **Territory** guards chase intruders off, and anthias **hide** behind the reef.

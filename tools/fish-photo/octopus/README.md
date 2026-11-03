@@ -11,6 +11,8 @@ he'e / day octopus (*Octopus cyanea*).
    - Crawl: 6 frames of a travelling arm-curl wave, plus the mantle breathing.
    - Jet: 4 frames of the trailing arms undulating, plus a mantle squeeze.
    - Pre-flipped L/R art.
+   - `crawlIn`/`jetIn`: five aligned transition poses, interpolated offline
+     with signed-distance silhouettes to avoid double-body ghosting.
    - `camo_A`/`camo_B`: the fg_right rock pixels under each home, relit by the
      octopus's own relief, with the same alpha as the display art.
 4. If the fg_right layer or the homes change, re-run `octopus.py`, because the
@@ -19,7 +21,7 @@ he'e / day octopus (*Octopus cyanea*).
 Runtime (source/main.brs, "camouflage octopus"):
 - The camo images stay resident (47 KiB).
 - The display sheets load one PNG per frame when a reveal starts and are
-  dropped after it (peak 329 KiB).
+  dropped after it (peak 447 KiB with a transition sheet).
 - The octopus is drawn straight to the screen after `compositor.DrawAll()`,
   using DrawObject with alpha for the crossfades and the fg_right night tint.
 

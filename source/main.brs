@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors, and smoothed pose transitions
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -2899,7 +2899,8 @@ end sub
 ' over the camo image with DrawObject alpha (no bitmap is ever modified),
 ' holds, then either peeks and hides again or moves to the other home by
 ' crawling (6-frame arm-curl) or jetting (4 frames), and fades back to camo.
-' The display bitmaps are loaded lazily (one PNG per frame) and dropped after.
+' Five-pose crawl/jet entry sheets use offline silhouette interpolation; turns
+' lift and crossfade instead of squashing to a sliver. Art loads lazily and drops after.
 ' Drawn straight to the screen after compositor.DrawAll(): it sits on the
 ' front-most rock, below the depth fish never reach, so nothing overlaps it.
 
@@ -2979,6 +2980,21 @@ function octoMoveName(face as integer) as string
     return "move_L"
 end function
 
+function octoEnterName(face as integer, jet as boolean) as string
+    if jet then
+        if face = 1 then return "jetIn_R"
+        return "jetIn_L"
+    end if
+    if face = 1 then return "crawlIn_R"
+    return "crawlIn_L"
+end function
+
+function octoEnterFrame(k as float, reverse as boolean) as integer
+    e = octoSmooth(k)
+    if reverse then e = 1.0 - e
+    return int(e * 4.0 + 0.5)
+end function
+
 ' region for display art: rest_X, or frame i of move_X
 function octoReg(o as object, name as string, i as integer) as dynamic
     rs = o.regs[name]
@@ -2993,10 +3009,10 @@ sub octoDraw(o as object, reg as dynamic, x as float, y as float, a as float)
     o.draws.push({ reg: reg, x: int(x), y: int(y), a: int(a * 255.0 + 0.5), sx: 1.0 })
 end sub
 
-sub octoDrawScaled(o as object, reg as dynamic, x as float, y as float, sx as float)
+sub octoDrawScaled(o as object, reg as dynamic, x as float, y as float, sx as float, a as float)
     if reg = invalid then return
     if sx < 0.05 then sx = 0.05
-    o.draws.push({ reg: reg, x: int(x), y: int(y), a: 255, sx: sx })
+    o.draws.push({ reg: reg, x: int(x), y: int(y), a: int(a * 255.0 + 0.5), sx: sx })
 end sub
 
 function octoSmooth(t as float) as float
@@ -3037,6 +3053,7 @@ sub updateOctopus(ctx as object, dt as float)
             o.queue = [octoRestName(o.face)]
             if move then
                 if tface <> o.face then o.queue.push(octoRestName(tface))
+                o.queue.push(octoEnterName(tface, jet))
                 o.queue.push(octoMoveName(tface))
             end if
             octoStart(o, "load", 0.0)
@@ -3097,16 +3114,13 @@ sub updateOctopus(ctx as object, dt as float)
             end if
         end if
     else if st = "turn" then
-        ' turn around: squash the old facing to a sliver about its centre,
-        ' then grow the pre-flipped other facing back out (no mirroring)
+        ' Lift through the turn instead of squashing the animal to a sliver.
         e = octoSmooth(k)
-        if e < 0.5 then
-            sx = 1.0 - 1.7 * e
-            octoDrawScaled(o, octoReg(o, octoRestName(o.face), 0), o.x + o.cw * (1.0 - sx) * 0.5, o.y, sx)
-        else
-            sx = 1.0 - 1.7 * (1.0 - e)
-            octoDrawScaled(o, octoReg(o, octoRestName(o.plan.tface), 0), o.x + o.cw * (1.0 - sx) * 0.5, o.y, sx)
-        end if
+        sx = 1.0 - 0.45 * Sin(3.14159 * e)
+        lift = -4.0 * ctx.scale * Sin(3.14159 * e)
+        dx = o.cw * (1.0 - sx) * 0.5
+        octoDrawScaled(o, octoReg(o, octoRestName(o.face), 0), o.x + dx, o.y + lift, sx, 1.0 - e)
+        octoDrawScaled(o, octoReg(o, octoRestName(o.plan.tface), 0), o.x + dx, o.y + lift, sx, e)
         threat = 1.0
         if k >= 1.0 then
             o.face = o.plan.tface
@@ -3117,19 +3131,24 @@ sub updateOctopus(ctx as object, dt as float)
         threat = 1.0
         o.x0 = o.x
         o.y0 = o.y
+        dx = o.homes[o.plan.dest].x - o.x
+        dy = o.homes[o.plan.dest].y - o.y
+        o.dist = Sqr(dx * dx + dy * dy)
         if o.plan.jet then
             o.jets = o.jets + 1
-            octoStart(o, "jetIn", 0.22)
+            octoStart(o, "jetIn", 0.55)
         else
             o.crawls = o.crawls + 1
-            dx = o.homes[o.plan.dest].x - o.x
-            dy = o.homes[o.plan.dest].y - o.y
-            o.dist = Sqr(dx * dx + dy * dy)
-            octoStart(o, "crawl", o.dist / (15.0 * ctx.scale) + 0.8)
+            octoStart(o, "crawlIn", 0.55)
         end if
+    else if st = "crawlIn" then
+        fi = octoEnterFrame(k, false)
+        octoDraw(o, octoReg(o, octoEnterName(o.face, false), fi), o.x, o.y, 1.0)
+        threat = 1.0
+        if k >= 1.0 then octoStart(o, "crawl", o.dist / (15.0 * ctx.scale) + 0.8)
     else if st = "jetIn" then
-        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * (1.0 - k))
-        octoDraw(o, octoReg(o, octoMoveName(o.face), o.nCrawl), o.x, o.y, 2.0 * k)
+        fi = octoEnterFrame(k, false)
+        octoDraw(o, octoReg(o, octoEnterName(o.face, true), fi), o.x, o.y, 1.0)
         threat = 1.0
         if k >= 1.0 then octoStart(o, "jet", 1.1)
     else if st = "jet" then
@@ -3144,11 +3163,11 @@ sub updateOctopus(ctx as object, dt as float)
         threat = 1.0
         if k >= 1.0 then
             o.jetFrame = fi
-            octoStart(o, "jetOut", 0.35)
+            octoStart(o, "jetOut", 0.55)
         end if
     else if st = "jetOut" then
-        octoDraw(o, octoReg(o, octoMoveName(o.face), o.nCrawl + o.jetFrame), o.x, o.y, 2.0 * (1.0 - k))
-        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * k)
+        fi = octoEnterFrame(k, true)
+        octoDraw(o, octoReg(o, octoEnterName(o.face, true), fi), o.x, o.y, 1.0)
         threat = 1.0
         if k >= 1.0 then octoStart(o, "settle", 1.5 + Rnd(0) * 1.5)
     else if st = "crawl" then
@@ -3162,11 +3181,11 @@ sub updateOctopus(ctx as object, dt as float)
         threat = 1.0
         if k >= 1.0 then
             o.jetFrame = fi
-            octoStart(o, "crawlOut", 0.3)
+            octoStart(o, "crawlOut", 0.55)
         end if
     else if st = "crawlOut" then
-        octoDraw(o, octoReg(o, octoMoveName(o.face), o.jetFrame), o.x, o.y, 2.0 * (1.0 - k))
-        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * k)
+        fi = octoEnterFrame(k, true)
+        octoDraw(o, octoReg(o, octoEnterName(o.face, false), fi), o.x, o.y, 1.0)
         threat = 1.0
         if k >= 1.0 then octoStart(o, "settle", 1.5 + Rnd(0) * 1.5)
     else if st = "settle" then
@@ -3176,6 +3195,11 @@ sub updateOctopus(ctx as object, dt as float)
         o.y = d.y
         ' the display art can go now (the move sheet is not needed to hide)
         nm = octoMoveName(o.face)
+        if o.bms[nm] <> invalid then
+            o.bms.Delete(nm)
+            o.regs.Delete(nm)
+        end if
+        nm = octoEnterName(o.face, o.plan.jet)
         if o.bms[nm] <> invalid then
             o.bms.Delete(nm)
             o.regs.Delete(nm)
@@ -3349,7 +3373,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name

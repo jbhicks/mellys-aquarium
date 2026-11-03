@@ -193,8 +193,10 @@ Plant fixes + caustics (v0.12.0), done:
   often at night, dimmed by the night tint) it reveals its reddish-brown
   display colours, then peeks and hides, crawls (arm-curl wave) or jets to
   its other home and fades back to camo. Prey fish veer away while it is
-  revealed. Display art is loaded lazily and dropped after (peak 329 KiB).
-  Still to do: flashing, inking away from big fish.
+  revealed. Display art is loaded lazily and dropped after (peak 447 KiB).
+  v0.18.0 adds five-pose silhouette-morphed crawl/jet transitions and a lifted
+  turn instead of the old short blends and sliver squash. Still to do:
+  flashing, inking away from big fish, and applying pose smoothing to the ray.
 - [x] **Cleaning stations and feeding** (v0.15.0): a photo-real Hawaiian
   cleaner wrasse (*Labroides phthirophagus*) bobs on the plate coral; every
   25-50 s a client (size >= 2, mid/near depth) swims over and hovers while the
@@ -347,6 +349,10 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — animation polish: offline signed-distance silhouette morphs
+  for octopus crawl/jet entry and exit, slower transitions, and a lifted turn.
+  Peak 447 KiB during movement, 47 KiB idle. Lint and movement sims pass;
+  device verification pending. Ray and other stepped animations are next.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).
