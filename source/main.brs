@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.13.0): pre-rendered reef fish and reef scenery
+' Hawaiian reef edition (v0.14.0): pre-rendered reef fish, reef scenery, a camouflage octopus
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -924,6 +924,7 @@ sub behaviorPass(ctx as object, dt as float)
             end for
         end if
     end for
+    octoScare(ctx)
 end sub
 
 sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
@@ -1133,7 +1134,12 @@ sub initScenery(ctx as object)
         if L <> invalid then
             bm = sceneBitmap(L.file)
             if bm <> invalid then
-                ctx.sceneBaked.push({ name: nm, bm: bm, x: L.x, y: L.y, w: bm.GetWidth(), h: bm.GetHeight() })
+                ' v0.14.0: a layer may be stored at 1/scale resolution (manifest
+                ' "scale"); it is drawn back up with bilinear filtering
+                s = 1
+                if L.scale <> invalid then s = int(L.scale)
+                if s < 1 then s = 1
+                ctx.sceneBaked.push({ name: nm, bm: bm, x: L.x, y: L.y, w: bm.GetWidth() * s, h: bm.GetHeight() * s, s: s, bw: bm.GetWidth() })
             else
                 print "[aquarium] scenery: FAILED to load "; L.file
             end if
@@ -1248,8 +1254,18 @@ sub drawBakedScenery(ctx as object, bm as object, pp as object, y0 as integer, y
         if ly0 < 0 then ly0 = 0
         if ly1 > L.h then ly1 = L.h
         if ly1 > ly0 then
-            reg = CreateObject("roRegion", L.bm, 0, ly0, L.w, ly1 - ly0)
-            bm.DrawObject(L.x, L.y + ly0, reg, sceneTint(ctx, L.name, tb))
+            if L.s = 1 then
+                reg = CreateObject("roRegion", L.bm, 0, ly0, L.w, ly1 - ly0)
+                bm.DrawObject(L.x, L.y + ly0, reg, sceneTint(ctx, L.name, tb))
+            else
+                ' half-res layer: band edges are even rows, so each band maps to
+                ' whole source rows (no overlap, no double blending)
+                sy0 = int(ly0 / L.s)
+                sy1 = int((ly1 + L.s - 1) / L.s)
+                reg = CreateObject("roRegion", L.bm, 0, sy0, L.bw, sy1 - sy0)
+                reg.SetScaleMode(1)
+                bm.DrawScaledObject(L.x, L.y + sy0 * L.s, L.s, L.s, reg, sceneTint(ctx, L.name, tb))
+            end if
         end if
     end for
     bm.SetAlphaEnable(false)
@@ -1621,6 +1637,363 @@ sub dayMaintenance(ctx as object)
     artMaintenance(ctx)
 end sub
 
+' ---------- camouflage octopus (v0.14.0) ----------
+' A he'e (day octopus) lives on the front rock face (fg_right). Most of the
+' time it is camouflaged: a rock-coloured copy of its silhouette baked from
+' the pixels under its home (camo_A / camo_B, always resident, ~47 KiB).
+' Every few minutes it reveals: the reddish-brown display art is cross-faded
+' over the camo image with DrawObject alpha (no bitmap is ever modified),
+' holds, then either peeks and hides again or moves to the other home by
+' crawling (6-frame arm-curl) or jetting (4 frames), and fades back to camo.
+' The display bitmaps are loaded lazily (one PNG per frame) and dropped after.
+' Drawn straight to the screen after compositor.DrawAll(): it sits on the
+' front-most rock, below the depth fish never reach, so nothing overlaps it.
+
+' Scale for the reveal interval (the demo variant patches this).
+function octoWaitScale() as float
+    return 1.0
+end function
+
+function octoBitmap(file as string) as dynamic
+    return CreateObject("roBitmap", "pkg:/images/octopus/" + file)
+end function
+
+' Mean seconds between reveals: rarer by day, more active at night.
+function octoWait(ctx as object) as float
+    m = [150.0, 115.0, 85.0][ctx.lightBucket]
+    return m * (0.5 + Rnd(0)) * octoWaitScale()
+end function
+
+sub initOctopus(ctx as object)
+    ctx.octo = invalid
+    js = ReadAsciiFile("pkg:/images/octopus/manifest.json")
+    man = invalid
+    if js <> invalid and js <> "" then man = ParseJson(js)
+    if man = invalid then
+        print "[aquarium] octopus: manifest missing, no octopus"
+        return
+    end if
+    sc = ctx.scale
+    o = {
+        man: man, cw: man.cell_w, ch: man.cell_h, nCrawl: man.crawl, nJet: man.jet,
+        homes: [], home: 0, face: 1, x: 0.0, y: 0.0,
+        state: "camo", t: 0.0, dur: 0.0, wait: octoWait(ctx) * 0.4,
+        bms: {}, regs: {}, queue: [], plan: invalid, draws: [],
+        threat: 0.0, reveals: 0, peeks: 0, crawls: 0, jets: 0, loads: 0, peak: 0, fgItem: invalid
+    }
+    for each key in ["A", "B"]
+        hm = man.homes[key]
+        bm = octoBitmap(man.files["camo_" + key])
+        if bm = invalid then
+            print "[aquarium] octopus: FAILED to load camo_"; key
+            return
+        end if
+        o.homes.push({ name: key, x: hm.x * sc, y: hm.y * sc, face: hm.face, bm: bm, reg: CreateObject("roRegion", bm, 0, 0, o.cw, o.ch) })
+    end for
+    o.home = 0
+    o.face = o.homes[0].face
+    o.x = o.homes[0].x
+    o.y = o.homes[0].y
+    for each item in ctx.sceneItems
+        if item.name = man.tint_key then o.fgItem = item
+    end for
+    ctx.octo = o
+    o.peak = octoBytes(ctx)
+    print "[aquarium] octopus: ready homes=2 octoKiB="; int(o.peak / 1024)
+end sub
+
+function octoBytes(ctx as object) as integer
+    o = ctx.octo
+    if o = invalid then return 0
+    t = 0
+    for each hm in o.homes
+        t = t + bitmapBytes(hm.bm)
+    end for
+    for each k in o.bms
+        t = t + bitmapBytes(o.bms[k])
+    end for
+    return t
+end function
+
+function octoRestName(face as integer) as string
+    if face = 1 then return "rest_R"
+    return "rest_L"
+end function
+
+function octoMoveName(face as integer) as string
+    if face = 1 then return "move_R"
+    return "move_L"
+end function
+
+' region for display art: rest_X, or frame i of move_X
+function octoReg(o as object, name as string, i as integer) as dynamic
+    rs = o.regs[name]
+    if rs = invalid then return invalid
+    if i >= rs.count() then i = rs.count() - 1
+    return rs[i]
+end function
+
+sub octoDraw(o as object, reg as dynamic, x as float, y as float, a as float)
+    if reg = invalid or a <= 0.004 then return
+    if a > 1.0 then a = 1.0
+    o.draws.push({ reg: reg, x: int(x), y: int(y), a: int(a * 255.0 + 0.5), sx: 1.0 })
+end sub
+
+sub octoDrawScaled(o as object, reg as dynamic, x as float, y as float, sx as float)
+    if reg = invalid then return
+    if sx < 0.05 then sx = 0.05
+    o.draws.push({ reg: reg, x: int(x), y: int(y), a: 255, sx: sx })
+end sub
+
+function octoSmooth(t as float) as float
+    if t <= 0 then return 0.0
+    if t >= 1 then return 1.0
+    return t * t * (3.0 - 2.0 * t)
+end function
+
+sub octoStart(o as object, nm as string, dur as float)
+    o.state = nm
+    o.t = 0.0
+    o.dur = dur
+end sub
+
+' Advance the state machine and build this frame's draw list.
+sub updateOctopus(ctx as object, dt as float)
+    o = ctx.octo
+    if o = invalid then return
+    o.draws = []
+    o.t = o.t + dt
+    hm = o.homes[o.home]
+    st = o.state
+    k = 0.0
+    if o.dur > 0 then k = o.t / o.dur
+    if k > 1.0 then k = 1.0
+    threat = 0.0
+    if st = "camo" then
+        octoDraw(o, hm.reg, o.x, o.y, 1.0)
+        o.wait = o.wait - dt
+        ' don't stack PNG decodes on top of a background re-render or re-tint
+        if o.wait <= 0 and ctx.bgJob = invalid and ctx.sceneJob < 0 then
+            move = Rnd(0) < 0.72
+            jet = move and Rnd(0) < 0.32
+            dest = 1 - o.home
+            tface = 1
+            if o.homes[dest].x < o.x then tface = -1
+            o.plan = { move: move, jet: jet, dest: dest, tface: tface }
+            o.queue = [octoRestName(o.face)]
+            if move then
+                if tface <> o.face then o.queue.push(octoRestName(tface))
+                o.queue.push(octoMoveName(tface))
+            end if
+            octoStart(o, "load", 0.0)
+        end if
+    else if st = "load" then
+        octoDraw(o, hm.reg, o.x, o.y, 1.0)
+        if o.queue.count() = 0 then
+            kind = "peek"
+            if o.plan.move then
+                kind = "crawl"
+                if o.plan.jet then kind = "jet"
+            end if
+            o.reveals = o.reveals + 1
+            print "[aquarium] octopus: reveal #"; o.reveals; " "; kind; " from "; hm.name; " octoKiB="; int(octoBytes(ctx) / 1024)
+            octoStart(o, "reveal", 2.2)
+        else
+            nm = o.queue.shift()
+            bm = octoBitmap(o.man.files[nm])
+            o.loads = o.loads + 1
+            if bm = invalid then
+                print "[aquarium] octopus: FAILED to load "; nm
+                o.bms = {}
+                o.regs = {}
+                o.wait = octoWait(ctx)
+                octoStart(o, "camo", 0.0)
+            else
+                o.bms[nm] = bm
+                n = int(bm.GetWidth() / o.cw)
+                rs = []
+                for i = 0 to n - 1
+                    rg = CreateObject("roRegion", bm, i * o.cw, 0, o.cw, o.ch)
+                    rg.SetScaleMode(1)
+                    rs.push(rg)
+                end for
+                o.regs[nm] = rs
+                b = octoBytes(ctx)
+                if b > o.peak then o.peak = b
+            end if
+        end if
+    else if st = "reveal" then
+        a = octoSmooth(k)
+        if a < 1.0 then octoDraw(o, hm.reg, o.x, o.y, 1.0)
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, a)
+        threat = a
+        if k >= 1.0 then octoStart(o, "hold", 1.4 + Rnd(0) * 2.0)
+    else if st = "hold" then
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 1.0)
+        threat = 1.0
+        if k >= 1.0 then
+            if not o.plan.move then
+                o.peeks = o.peeks + 1
+                octoStart(o, "hide", 3.0)
+            else if o.plan.tface <> o.face then
+                octoStart(o, "turn", 0.8)
+            else
+                octoStart(o, "go", 0.0)
+            end if
+        end if
+    else if st = "turn" then
+        ' turn around: squash the old facing to a sliver about its centre,
+        ' then grow the pre-flipped other facing back out (no mirroring)
+        e = octoSmooth(k)
+        if e < 0.5 then
+            sx = 1.0 - 1.7 * e
+            octoDrawScaled(o, octoReg(o, octoRestName(o.face), 0), o.x + o.cw * (1.0 - sx) * 0.5, o.y, sx)
+        else
+            sx = 1.0 - 1.7 * (1.0 - e)
+            octoDrawScaled(o, octoReg(o, octoRestName(o.plan.tface), 0), o.x + o.cw * (1.0 - sx) * 0.5, o.y, sx)
+        end if
+        threat = 1.0
+        if k >= 1.0 then
+            o.face = o.plan.tface
+            octoStart(o, "go", 0.0)
+        end if
+    else if st = "go" then
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 1.0)
+        threat = 1.0
+        o.x0 = o.x
+        o.y0 = o.y
+        if o.plan.jet then
+            o.jets = o.jets + 1
+            octoStart(o, "jetIn", 0.22)
+        else
+            o.crawls = o.crawls + 1
+            dx = o.homes[o.plan.dest].x - o.x
+            dy = o.homes[o.plan.dest].y - o.y
+            o.dist = Sqr(dx * dx + dy * dy)
+            octoStart(o, "crawl", o.dist / (15.0 * ctx.scale) + 0.8)
+        end if
+    else if st = "jetIn" then
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * (1.0 - k))
+        octoDraw(o, octoReg(o, octoMoveName(o.face), o.nCrawl), o.x, o.y, 2.0 * k)
+        threat = 1.0
+        if k >= 1.0 then octoStart(o, "jet", 1.1)
+    else if st = "jet" then
+        ' mantle first, arms trailing; quick push then glide (ease-out), small arc
+        u = 1.0 - k
+        s = 1.0 - u * u * u
+        d = o.homes[o.plan.dest]
+        o.x = o.x0 + (d.x - o.x0) * s
+        o.y = o.y0 + (d.y - o.y0) * s - 16.0 * ctx.scale * Sin(3.14159 * s)
+        fi = int(o.t * 9.0) mod o.nJet
+        octoDraw(o, octoReg(o, octoMoveName(o.face), o.nCrawl + fi), o.x, o.y, 1.0)
+        threat = 1.0
+        if k >= 1.0 then
+            o.jetFrame = fi
+            octoStart(o, "jetOut", 0.35)
+        end if
+    else if st = "jetOut" then
+        octoDraw(o, octoReg(o, octoMoveName(o.face), o.nCrawl + o.jetFrame), o.x, o.y, 2.0 * (1.0 - k))
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * k)
+        threat = 1.0
+        if k >= 1.0 then octoStart(o, "settle", 1.5 + Rnd(0) * 1.5)
+    else if st = "crawl" then
+        ' eased along the rock; the arm wave advances with distance covered
+        s = octoSmooth(k)
+        d = o.homes[o.plan.dest]
+        o.x = o.x0 + (d.x - o.x0) * s
+        o.y = o.y0 + (d.y - o.y0) * s - 3.0 * ctx.scale * Sin(3.14159 * s)
+        fi = int(o.dist * s / (11.0 * ctx.scale) * o.nCrawl) mod o.nCrawl
+        octoDraw(o, octoReg(o, octoMoveName(o.face), fi), o.x, o.y, 1.0)
+        threat = 1.0
+        if k >= 1.0 then
+            o.jetFrame = fi
+            octoStart(o, "crawlOut", 0.3)
+        end if
+    else if st = "crawlOut" then
+        octoDraw(o, octoReg(o, octoMoveName(o.face), o.jetFrame), o.x, o.y, 2.0 * (1.0 - k))
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 2.0 * k)
+        threat = 1.0
+        if k >= 1.0 then octoStart(o, "settle", 1.5 + Rnd(0) * 1.5)
+    else if st = "settle" then
+        d = o.homes[o.plan.dest]
+        o.home = o.plan.dest
+        o.x = d.x
+        o.y = d.y
+        ' the display art can go now (the move sheet is not needed to hide)
+        nm = octoMoveName(o.face)
+        if o.bms[nm] <> invalid then
+            o.bms.Delete(nm)
+            o.regs.Delete(nm)
+        end if
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, 1.0)
+        threat = 1.0
+        if k >= 1.0 then octoStart(o, "hide", 3.2)
+    else if st = "hide" then
+        a = 1.0 - octoSmooth(k)
+        octoDraw(o, hm.reg, o.x, o.y, 1.0)
+        octoDraw(o, octoReg(o, octoRestName(o.face), 0), o.x, o.y, a)
+        threat = a
+        if k >= 1.0 then
+            o.bms = {}
+            o.regs = {}
+            o.draws = []
+            octoDraw(o, hm.reg, o.x, o.y, 1.0)
+            o.wait = octoWait(ctx)
+            print "[aquarium] octopus: hidden at "; hm.name; " next in ~"; int(o.wait); "s"
+            octoStart(o, "camo", 0.0)
+        end if
+    end if
+    o.threat = threat
+end sub
+
+' Prey fish near a revealed octopus veer away (like a mid-size predator).
+sub octoScare(ctx as object)
+    o = ctx.octo
+    if o = invalid then return
+    if o.threat < 0.05 then return
+    sc = ctx.scale
+    ox = o.x + o.cw * 0.5 * sc
+    oy = o.y + o.ch * 0.55 * sc
+    for each q in ctx.fish
+        if q.prey then
+            dx = q.cx - ox
+            dy = q.cy - oy
+            R = 210 * sc * (1.35 - 0.7 * q.bold)
+            if Abs(dx) < R and Abs(dy) < R then
+                d2 = dx * dx + dy * dy
+                if d2 < R * R then
+                    d = Sqr(d2) + 1.0
+                    kk = (1.0 - d / R) * 0.8 * o.threat
+                    if kk > q.fear then q.fear = kk
+                    acc = 520 * sc * kk
+                    q.fearX = q.fearX + (dx / d) * acc + q.face * acc * 0.35
+                    q.fearY = q.fearY + (dy / d) * acc * 0.8
+                end if
+            end if
+        end if
+    end for
+end sub
+
+' Blit this frame's octopus draws (screen alpha is on), dimmed with the
+' same night tint as the rock it sits on.
+sub drawOctopus(ctx as object)
+    o = ctx.octo
+    if o = invalid then return
+    if o.draws.count() = 0 then return
+    lb = ctx.lightBucket
+    if o.fgItem <> invalid then
+        if o.fgItem.light >= 0 then lb = o.fgItem.light
+    end if
+    tint = sceneTint(ctx, o.man.tint_key, lb) and &HFFFFFF00
+    for each dr in o.draws
+        if dr.sx < 1.0 then
+            ctx.screen.DrawScaledObject(dr.x, dr.y, dr.sx, 1.0, dr.reg, tint or dr.a)
+        else
+            ctx.screen.DrawObject(dr.x, dr.y, dr.reg, tint or dr.a)
+        end if
+    end for
+end sub
+
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
 
 sub logDiagnostics(ctx as object, nowS as float, reason as string)
@@ -1664,7 +2037,13 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     sk = sceneBytes(ctx)
     line = line + " sceneKiB=" + stri(int(sk / 1024)).trim()
     line = line + " sceneBuilds=" + stri(ctx.sceneBuilds).trim()
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb) / 1024)).trim()
+    ob = octoBytes(ctx)
+    if ctx.octo <> invalid then
+        o = ctx.octo
+        line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
+        line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
+    end if
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob) / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -1706,7 +2085,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.13.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.14.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1758,7 +2137,7 @@ sub runAquarium()
         dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
-        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5
+        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     if ctx.dayDbg.forceHour >= 0 then
@@ -1776,6 +2155,7 @@ sub runAquarium()
     initBackgroundLayout(ctx)
     ' scenery first: the baked reef/sand layers go into the background
     initScenery(ctx)
+    initOctopus(ctx)
     ctx.bgFront = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     ctx.bgBack = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     for band = 0 to ctx.bgBands - 1
@@ -1990,6 +2370,7 @@ sub runAquarium()
         updateScenery(ctx, nowS)
         updateCaustics(ctx, nowS)
         updatePlankton(ctx, nowS, dt)
+        updateOctopus(ctx, dt)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
         ' the minute changes, and always before this frame's draws
@@ -2019,6 +2400,7 @@ sub runAquarium()
             screen.SetAlphaEnable(true)
         end if
         compositor.DrawAll()
+        drawOctopus(ctx)
         screen.SwapBuffers()
         fpsFrames = fpsFrames + 1
         frameMs = timer.TotalMilliseconds() - nowMs

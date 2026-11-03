@@ -187,8 +187,14 @@ Plant fixes + caustics (v0.12.0), done:
   | saddle wrasse | 2 | 0.8 | yes | - | 0.8 | 0.8 | 0 | 0.28-0.82 | 0.4 | carnivore |
   | parrotfish | 3 | 1.0 | - | - | 0.3 | 0.8 | 0 | 0.30-0.78 | 0.2 | herbivore |
   | puffer | 2 | 0 | - | - (toxic) | 0.1 | 1.0 | 0 | 0.55-0.84 | 0.7 | carnivore |
-- **Camouflage octopus**: shifts color/pattern to match the reef, flashes and
-  inks away from big fish.
+- [x] **Camouflage octopus** (v0.14.0): a photo-real he'e (day octopus) lives
+  on the front rock face, camouflaged as the rock under it (rock-matched
+  camo image, cross-faded with DrawObject alpha); every few minutes (more
+  often at night, dimmed by the night tint) it reveals its reddish-brown
+  display colours, then peeks and hides, crawls (arm-curl wave) or jets to
+  its other home and fades back to camo. Prey fish veer away while it is
+  revealed. Display art is loaded lazily and dropped after (peak 329 KiB).
+  Still to do: flashing, inking away from big fish.
 - **Cleaning stations and feeding**: cleaner wrasse stations, tangs and
   parrotfish grazing, plankton feeding swarms.
 - **Territory and hiding**: damselfish chasing intruders, triggerfish
@@ -300,8 +306,11 @@ Plant fixes + caustics (v0.12.0), done:
   caustics; public screensaver. On device, 33 fps.
 - [ ] v0.13.0 — Phase 7 part 1: fish trait system, predator/prey avoidance,
   dashes, schooling by trait, free edges, facing hysteresis; crisper caustics
-  with a short fade. Awaiting on-device check.
-- [ ] Next: rest of Phase 7 (octopus, cleaning stations, territory, rare
+  with a short fade. On device, 33 fps.
+- [ ] v0.14.0 — Phase 7 part 2: camouflage octopus (peek / crawl / jet between
+  two rock homes, lazy display art); far reef stored at half resolution
+  (-713 KiB decoded) to pay for it. Awaiting on-device check.
+- [ ] Next: rest of Phase 7 (cleaning stations, territory, rare
   visitors, night behavior), then Phase 8 creature variety and Phase 9
   easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
