@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.5.0): species templates modeled on real reef fish,
+' Hawaiian reef edition (v0.6.1): species templates modeled on real reef fish,
 ' schooling behavior, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -258,7 +258,28 @@ end function
 
 ' ---------- fish rendering ----------
 
-function makeFishBitmap(spec as object, w as integer, h as integer, facingRight as boolean) as object
+' Copy of spec with every body color scaled by light (night dimming is baked
+' into the fish art; see the light bucket in acquireFishArt).
+function dimSpec(spec as object, light as float) as object
+    d = {}
+    for each k in spec
+        d[k] = spec[k]
+    end for
+    for each k in ["body", "belly", "detail", "accent", "twoToneTop", "twoToneBottom", "eyeBarColor", "whipColor"]
+        if d[k] <> 0 then d[k] = scaleColor(d[k], light)
+    end for
+    bands = []
+    for each b in spec.bands
+        bands.push({ pos: b.pos, w: b.w, color: scaleColor(b.color, light) })
+    end for
+    d.bands = bands
+    return d
+end function
+
+function makeFishBitmap(spec as object, w as integer, h as integer, facingRight as boolean, light as float) as object
+    if light < 0.99 then spec = dimSpec(spec, light)
+    ' eyes/highlights dim less so fish keep a glint at night
+    eyeW = scaleColor(&HFFFFFFFF, (1.0 + light) / 2.0)
     bm = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
     cx = w / 2.0
     cy = h / 2.0
@@ -365,7 +386,7 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
     end for
 
     ' specular highlight on the upper front flank
-    spec2 = lerpColor(topCol, &HFFFFFFFF, 0.4)
+    spec2 = lerpColor(topCol, eyeW, 0.4)
     fillEllipse(bm, int(cx + headDir * rx * 0.15), int(cy - ry * 0.45), int(rx * 0.3), int(ry * 0.26), spec2)
 
     ' pectoral fin
@@ -415,19 +436,20 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
     ey = int(cy - ry * 0.25)
     er = int(w * 0.055 * spec.eyeScale)
     if er < 2 then er = 2
-    fillEllipse(bm, ex, ey, er, er, &HFFFFFFFF)
+    fillEllipse(bm, ex, ey, er, er, eyeW)
     fillEllipse(bm, ex + headDir, ey, int(er * 0.55), int(er * 0.55), &H101018FF)
     shine = int(er * 0.3)
     if shine < 1 then shine = 1
-    fillEllipse(bm, ex + headDir - 1, ey - 1, shine, shine, &HFFFFFFFF)
+    fillEllipse(bm, ex + headDir - 1, ey - 1, shine, shine, eyeW)
     return bm
 end function
 
 ' ---------- tuning (v0.4.1: reduced churn; see ROADMAP known issues) ----------
 
-' Seconds between edge spawns (was 1.5-5.0 in v0.4.0).
+' Seconds between edge spawns (v0.4.0: 1.5-5.0, v0.4.1: 4-10). Fish come and
+' go freely; spawnFish art is pooled so this rate doesn't churn bitmaps.
 function spawnDelay() as float
-    return 4.0 + Rnd(0) * 6.0
+    return 3.0 + Rnd(0) * 3.0
 end function
 
 ' Fish lifetime before it heads for an edge (was 25-55 s in v0.4.0).
@@ -471,7 +493,7 @@ end function
 
 function acquireFishArt(ctx as object, spec as object, rawW as integer) as object
     bk = fishBucket(spec, ctx.scale, rawW)
-    key = "s" + stri(spec.id).trim() + "b" + stri(bk.bucket).trim()
+    key = "s" + stri(spec.id).trim() + "b" + stri(bk.bucket).trim() + "l" + stri(ctx.lightBucket).trim()
     ctx.poolTick = ctx.poolTick + 1
     entry = ctx.pool[key]
     if entry <> invalid then
@@ -487,11 +509,13 @@ function acquireFishArt(ctx as object, spec as object, rawW as integer) as objec
     fw = bk.fw
     fh = int(fw * spec.bodyRatio)
     if fh < 4 then fh = 4
-    bmR = makeFishBitmap(spec, fw, fh, true)
-    bmL = makeFishBitmap(spec, fw, fh, false)
+    lf = lightFactor(ctx.lightBucket)
+    bmR = makeFishBitmap(spec, fw, fh, true, lf)
+    bmL = makeFishBitmap(spec, fw, fh, false, lf)
     entry = {
         key: key,
         specId: spec.id,
+        light: ctx.lightBucket,
         w: fw,
         h: fh,
         refs: 1,
@@ -511,7 +535,7 @@ sub releaseFishArt(ctx as object, entry as object)
     entry.lastUsed = ctx.poolTick
     if entry.refs <= 0 then
         entry.refs = 0
-        if not ctx.liveSpecies.DoesExist(stri(entry.specId).trim()) then
+        if not ctx.liveSpecies.DoesExist(stri(entry.specId).trim()) or entry.light <> ctx.lightBucket then
             dropPoolEntry(ctx, entry.key)
         else if ctx.pool.count() > ctx.poolMax then
             evictOneUnused(ctx)
@@ -559,11 +583,6 @@ sub addSpecies(ctx as object)
     spec = newSpecies()
     ctx.nextSpeciesId = ctx.nextSpeciesId + 1
     spec.id = ctx.nextSpeciesId
-    used = {}
-    for each sp in ctx.species
-        used[stri(sp.glow).trim()] = true
-    end for
-    spec.glow = pickGlowIndex(spec, used)
     ctx.species.push(spec)
     ctx.liveSpecies[stri(spec.id).trim()] = true
     if ctx.species.count() > 8 then
@@ -574,27 +593,21 @@ sub addSpecies(ctx as object)
     end if
 end sub
 
-' ---------- neon glow kit (v0.5.0) ----------
+' ---------- marine snow / bioluminescence (v0.6.1) ----------
 '
-' All glows are baked once into small shared bitmaps (pre-tinted; no runtime
-' tinting): a 64x64 radial glow per palette color (white + 7 neon), tiny
-' plankton specks per color in a dim and a bright variant, and elliptical
-' fish halos per color x 3 sizes (created lazily, never modified after).
-' Glows are scanline rings drawn as non-overlapping segments, so every pixel
-' is written exactly once with its ring's alpha onto a transparent bitmap
-' (same technique as the fins/bubbles; no overlapping alpha accumulation).
+' Art direction "snorkeling in Hawaii": color comes from the fish, coral and
+' plants, not glow effects. Fish halos and the big neon orbs are gone. What's
+' left is a small fixed set of particle sprites:
+'   day/twilight - faint neutral white-ish marine snow (tiny, low alpha,
+'                  sinking slowly, no twinkle)
+'   night        - a sparse, gentle blue-green bioluminescent sparkle (mostly
+'                  invisible-dim, an occasional brief brighter flash)
+' The particle bitmaps are tiny and baked per level as NEW bitmaps (glowJob),
+' then every sprite is pointed at them (Roku OS 16 rule respected).
+' Glow bitmaps are scanline rings drawn as non-overlapping DrawRect segments,
+' so every pixel is written exactly once with its ring's alpha onto a
+' transparent bitmap (same technique as the fins/bubbles).
 
-function glowPalette() as object
-    ' cyan, magenta, electric blue, lime, hot pink, violet, orange, white
-    return [&H22E8FFFF, &HFF2BD9FF, &H2F6BFFFF, &H9CFF2EFF, &HFF3D9EFF, &HA650FFFF, &HFF8C1AFF, &HFFFFFFFF]
-end function
-
-function glowHues() as object
-    return [187, 312, 223, 88, 333, 266, 28]
-end function
-
-' Radial glow into bm centred at (gx, gy). coreWhite (0..1) lifts the centre
-' toward white for a hot neon core. peak is the centre alpha (0..255).
 sub drawGlow(bm as object, gx as integer, gy as integer, rx as integer, ry as integer, color as integer, peak as integer, rings as integer, coreWhite as float, soft as boolean)
     ' Per-ring colors (outer ring = index rings).
     cols = [0]
@@ -657,153 +670,91 @@ function makeGlowBitmap(fw as integer, fh as integer, color as integer, peak as 
     return bm
 end function
 
-' Bake the shared glow set: 64x64 orbs and two speck variants per color.
-sub initGlowKit(ctx as object)
-    pal = glowPalette()
-    ctx.glowOrbs = []
-    ctx.glowSpecksDim = []
-    ctx.glowSpecksBright = []
-    ctx.haloArt = {}
-    sp = int(12 * ctx.scale)
-    if sp < 8 then sp = 8
-    for each c in pal
-        orb = makeGlowBitmap(64, 64, c, 70, 16, 0.25, false)
-        ctx.glowOrbs.push(CreateObject("roRegion", orb, 0, 0, 64, 64))
-        dimBm = makeGlowBitmap(sp, sp, c, 150, 6, 0.5, false)
-        ctx.glowSpecksDim.push(CreateObject("roRegion", dimBm, 0, 0, sp, sp))
-        brt = makeGlowBitmap(sp, sp, c, 255, 6, 0.8, false)
-        ctx.glowSpecksBright.push(CreateObject("roRegion", brt, 0, 0, sp, sp))
+' Per-level particle look: two tints, sizes, dim/bright alpha, twinkle rates
+' (per second: chance to flash on, chance to fade back off).
+function particleLook(level as integer) as object
+    if level = 2 then
+        return { tints: [&H46F0C8FF, &H3CC8F0FF], size: 8, dimA: 34, brightA: 175, core: 0.35, onRate: 0.10, offRate: 2.5 }
+    else if level = 1 then
+        return { tints: [&HEEF3F5FF, &HD8E2E8FF], size: 5, dimA: 48, brightA: 70, core: 0.0, onRate: 0.0, offRate: 0.0 }
+    end if
+    return { tints: [&HF4F8FAFF, &HDCE6EBFF], size: 5, dimA: 58, brightA: 80, core: 0.0, onRate: 0.0, offRate: 0.0 }
+end function
+
+' Bake the particle bitmaps (2 tints x dim/bright) for the current level.
+sub buildParticleKit(ctx as object)
+    look = particleLook(ctx.glowLevel)
+    sp = int(look.size * ctx.scale)
+    if sp < 4 then sp = 4
+    ctx.speckDim = []
+    ctx.speckBright = []
+    for each c in look.tints
+        dimBm = makeGlowBitmap(sp, sp, c, look.dimA, 4, look.core * 0.5, false)
+        ctx.speckDim.push(CreateObject("roRegion", dimBm, 0, 0, sp, sp))
+        brt = makeGlowBitmap(sp, sp, c, look.brightA, 4, look.core, false)
+        ctx.speckBright.push(CreateObject("roRegion", brt, 0, 0, sp, sp))
     end for
-    ctx.glowBitmaps = pal.count() * 3
+    ctx.particleOn = look.onRate
+    ctx.particleOff = look.offRate
+    ctx.glowBitmaps = look.tints.count() * 2
 end sub
 
-' Hue (0..360) and saturation of a packed RGBA color.
-function colorHueSat(color as integer) as object
-    r = ((color >> 24) and &hFF) / 255.0
-    g = ((color >> 16) and &hFF) / 255.0
-    b = ((color >> 8) and &hFF) / 255.0
-    mx = r
-    if g > mx then mx = g
-    if b > mx then mx = b
-    mn = r
-    if g < mn then mn = g
-    if b < mn then mn = b
-    d = mx - mn
-    sat = 0.0
-    if mx > 0 then sat = d / mx
-    hue = 0.0
-    if d > 0.0001 then
-        if mx = r then
-            hue = 60.0 * ((g - b) / d)
-        else if mx = g then
-            hue = 60.0 * ((b - r) / d + 2.0)
+sub reskinParticles(ctx as object)
+    for each pk in ctx.plankton
+        pk.bright = false
+        if ctx.particleOn <= 0 and pk.tint = 1 then pk.bright = true
+        if pk.bright then
+            pk.sprite.SetRegion(ctx.speckBright[pk.tint])
         else
-            hue = 60.0 * ((r - g) / d + 4.0)
-        end if
-    end if
-    if hue < 0 then hue = hue + 360.0
-    return { hue: hue, sat: sat }
-end function
-
-' Species-matched neon color index: nearest neon hue to the species' most
-' saturated color; washed-out species get a random vivid color.
-function pickGlowIndex(spec as object, used as object) as integer
-    best = invalid
-    for each c in [spec.accent, spec.twoToneTop, spec.body]
-        if c <> 0 then
-            hs = colorHueSat(c)
-            if best = invalid or hs.sat > best.sat then best = hs
+            pk.sprite.SetRegion(ctx.speckDim[pk.tint])
         end if
     end for
-    hues = glowHues()
-    if best = invalid or best.sat < 0.35 then
-        free = []
-        for i = 0 to hues.count() - 1
-            if not used.DoesExist(stri(i).trim()) then free.push(i)
-        end for
-        if free.count() > 0 then return free[Rnd(free.count()) - 1]
-        return Rnd(hues.count()) - 1
-    end if
-    bi = 0
-    bd = 999.0
-    for i = 0 to hues.count() - 1
-        dd = Abs(best.hue - hues[i])
-        if dd > 180 then dd = 360 - dd
-        ' prefer colors no live species already wears (keeps the tank varied)
-        if used.DoesExist(stri(i).trim()) then dd = dd + 75
-        if dd < bd then
-            bd = dd
-            bi = i
-        end if
-    end for
-    return bi
-end function
+end sub
 
-' Elliptical halo behind a fish: color index x size bucket, shared & lazy.
-function getHaloArt(ctx as object, ci as integer, fishW as integer) as object
-    sc = ctx.scale
-    if fishW < 55 * sc then
-        bucket = 0 : hw = int(78 * sc) : hh = int(44 * sc)
-    else if fishW < 100 * sc then
-        bucket = 1 : hw = int(130 * sc) : hh = int(72 * sc)
-    else
-        bucket = 2 : hw = int(200 * sc) : hh = int(110 * sc)
-    end if
-    key = "c" + stri(ci).trim() + "b" + stri(bucket).trim()
-    art = ctx.haloArt[key]
-    if art = invalid then
-        bm = makeGlowBitmap(hw, hh, glowPalette()[ci], 84, 20, 0.0, true)
-        art = { reg: CreateObject("roRegion", bm, 0, 0, hw, hh), w: hw, h: hh }
-        ctx.haloArt[key] = art
-        ctx.glowBitmaps = ctx.glowBitmaps + 1
-    end if
-    return art
-end function
-
-' Drifting plankton: tiny neon specks (twinkle by swapping dim/bright
-' regions) plus a few large soft orbs. Fixed count, sprites made once.
-sub initPlankton(ctx as object, specks as integer, orbs as integer)
+' Fixed set of particles; sprites made once and re-skinned per level.
+sub initPlankton(ctx as object, count as integer)
     ctx.plankton = []
-    pal = glowPalette()
-    for i = 1 to specks + orbs
-        isOrb = (i > specks)
-        ci = Rnd(pal.count()) - 1
-        if isOrb then
-            reg = ctx.glowOrbs[ci]
-            z = 3
-            vx = (3 + Rnd(0) * 6) * ctx.scale
-            amp = (14 + Rnd(20)) * ctx.scale
-        else
-            reg = ctx.glowSpecksDim[ci]
-            z = 4
-            if Rnd(3) = 1 then z = 45
-            vx = (5 + Rnd(0) * 13) * ctx.scale
-            amp = (6 + Rnd(22)) * ctx.scale
-        end if
+    for i = 1 to count
+        z = 4
+        if Rnd(3) = 1 then z = 45
+        vx = (2 + Rnd(0) * 6) * ctx.scale
         if Rnd(2) = 1 then vx = -vx
         px = Rnd(ctx.W) * 1.0
         py = (Rnd(int(ctx.H * 0.8)) + int(ctx.H * 0.06)) * 1.0
+        tint = Rnd(2) - 1
         ctx.plankton.push({
-            x: px, baseY: py, vx: vx, amp: amp,
+            x: px, baseY: py, vx: vx, vy: (2 + Rnd(0) * 5) * ctx.scale,
+            amp: (4 + Rnd(12)) * ctx.scale,
             freq: 0.15 + Rnd(0) * 0.35, phase: Rnd(0) * 6.2832,
-            ci: ci, orb: isOrb, bright: false,
-            sprite: ctx.compositor.NewSprite(int(px), int(py), reg, z)
+            tint: tint, bright: false,
+            sprite: ctx.compositor.NewSprite(int(px), int(py), ctx.speckDim[tint], z)
         })
     end for
+    reskinParticles(ctx)
 end sub
 
 sub updatePlankton(ctx as object, nowS as float, dt as float)
-    wMax = ctx.W + 70.0
+    wMax = ctx.W + 10.0
+    yMax = ctx.H * 0.9
+    yMin = ctx.H * 0.03
+    onP = ctx.particleOn * dt
+    offP = ctx.particleOff * dt
     for each p in ctx.plankton
         p.x = p.x + p.vx * dt
-        if p.x > wMax then p.x = -70.0
-        if p.x < -70.0 then p.x = wMax
-        if not p.orb and Rnd(0) < dt * 0.35 then
-            p.bright = not p.bright
+        if p.x > wMax then p.x = -10.0
+        if p.x < -10.0 then p.x = wMax
+        ' marine snow sinks slowly; recycle at the top
+        p.baseY = p.baseY + p.vy * dt
+        if p.baseY > yMax then p.baseY = yMin
+        if onP > 0 then
             if p.bright then
-                p.sprite.SetRegion(ctx.glowSpecksBright[p.ci])
-            else
-                p.sprite.SetRegion(ctx.glowSpecksDim[p.ci])
+                if Rnd(0) < offP then
+                    p.bright = false
+                    p.sprite.SetRegion(ctx.speckDim[p.tint])
+                end if
+            else if Rnd(0) < onP then
+                p.bright = true
+                p.sprite.SetRegion(ctx.speckBright[p.tint])
             end if
         end if
         p.sprite.MoveTo(int(p.x), int(p.baseY + Sin(nowS * p.freq + p.phase) * p.amp))
@@ -848,6 +799,8 @@ sub spawnFish(ctx as object, atEdge as boolean)
         maxAge: fishLifetime(),
         leaving: false,
         art: art,
+        spec: spec,
+        rawW: rawW,
         regRight: art.regRight,
         regLeft: art.regLeft,
         sprite: invalid
@@ -864,11 +817,6 @@ sub spawnFish(ctx as object, atEdge as boolean)
     reg = f.regRight
     if dir = -1 then reg = f.regLeft
     f.sprite = ctx.compositor.NewSprite(int(f.x), int(f.baseY), reg, 10 + int(w / (10 * ctx.scale)))
-    ' neon halo: shared bitmap, own sprite below every fish (z=5)
-    halo = getHaloArt(ctx, spec.glow, w)
-    f.haloOX = int((w - halo.w) / 2)
-    f.haloOY = int((h - halo.h) / 2)
-    f.halo = ctx.compositor.NewSprite(int(f.x) + f.haloOX, int(f.baseY) + f.haloOY, halo.reg, 5)
     ctx.nextId = ctx.nextId + 1
     f.id = ctx.nextId
     ctx.fish.push(f)
@@ -1014,7 +962,9 @@ function seaweedFrames() as integer
     return 20
 end function
 
-function bakeSeaweedVariant(segs as integer, segLen as float, color as integer, scale as float) as object
+' New (empty) seaweed variant: strip bitmap sized for its shape. Frames are
+' filled by bakeSeaweedFrames so a rebake can be spread over several frames.
+function newSeaweedVariant(segs as integer, segLen as float, baseColor as integer, scale as float, light as float) as object
     nf = seaweedFrames()
     rad = int(3 * scale)
     if rad < 1 then rad = 1
@@ -1023,26 +973,46 @@ function bakeSeaweedVariant(segs as integer, segLen as float, color as integer, 
     fh = int(segs * segLen) + rad + 4
     strip = CreateObject("roBitmap", { width: fw * nf, height: fh, AlphaEnable: true })
     strip.Clear(&H00000000)
-    regions = []
-    baseY = fh - 1.0
-    for fi = 0 to nf - 1
+    return {
+        strip: strip, regions: [], fw: fw, fh: fh, rad: rad, scale: scale,
+        segs: segs, segLen: segLen, baseColor: baseColor,
+        color: scaleColor(baseColor, light), nextFrame: 0
+    }
+end function
+
+' Bake up to count sway frames into v's strip. Returns true when complete.
+function bakeSeaweedFrames(v as object, count as integer) as boolean
+    nf = seaweedFrames()
+    baseY = v.fh - 1.0
+    fi = v.nextFrame
+    last = fi + count - 1
+    if last > nf - 1 then last = nf - 1
+    while fi <= last
         theta = fi * 6.2832 / nf
-        ox = fi * fw + fw / 2.0
+        ox = fi * v.fw + v.fw / 2.0
         px = ox
         py = baseY
-        for k = 1 to segs
-            sway = Sin(theta + k * 0.45) * k * 2.2 * scale
+        for k = 1 to v.segs
+            sway = Sin(theta + k * 0.45) * k * 2.2 * v.scale
             nx = ox + sway
-            ny = baseY - k * segLen
-            strip.DrawLine(int(px), int(py), int(nx), int(ny), color)
-            strip.DrawLine(int(px) + 1, int(py), int(nx) + 1, int(ny), color)
-            fillEllipse(strip, int(nx), int(ny), rad, rad, color)
+            ny = baseY - k * v.segLen
+            v.strip.DrawLine(int(px), int(py), int(nx), int(ny), v.color)
+            v.strip.DrawLine(int(px) + 1, int(py), int(nx) + 1, int(ny), v.color)
+            fillEllipse(v.strip, int(nx), int(ny), v.rad, v.rad, v.color)
             px = nx
             py = ny
         end for
-        regions.push(CreateObject("roRegion", strip, fi * fw, 0, fw, fh))
-    end for
-    return { strip: strip, regions: regions, fw: fw, fh: fh }
+        v.regions.push(CreateObject("roRegion", v.strip, fi * v.fw, 0, v.fw, v.fh))
+        fi = fi + 1
+    end while
+    v.nextFrame = fi
+    return fi >= nf
+end function
+
+function bakeSeaweedVariant(segs as integer, segLen as float, baseColor as integer, scale as float, light as float) as object
+    v = newSeaweedVariant(segs, segLen, baseColor, scale, light)
+    bakeSeaweedFrames(v, seaweedFrames())
+    return v
 end function
 
 ' Pick the sway frame for a strand at time nowS; only touches the sprite
@@ -1062,21 +1032,268 @@ end sub
 
 ' ---------- background ----------
 
-function waterColor(y as integer, H as integer) as integer
-    t = y / (H * 1.0)
-    return rgb(int(13 + (2 - 13) * t), int(71 + (18 - 71) * t), int(161 + (41 - 161) * t))
+' ---------- day / night cycle (v0.6.0) ----------
+'
+' Local time (roDateTime.ToLocalTime) picks a blend between keyframed
+' phases. Every dayInterval seconds the target look is recomputed; if it
+' changed, the back background bitmap is re-rendered one horizontal band
+' per frame and then swapped with the front (two full-size bitmaps max).
+' Light/glow buckets re-skin fish, seaweed and particles one unit of
+' work per frame, always into NEW bitmaps (Roku OS 16 rule).
+
+' DEBUG override (default off). forceHour >= 0 pins the local hour
+' (7 = dawn, 12 = day, 18.5 = sunset, 23 = night). hoursPerSecond > 0 runs an
+' accelerated day starting at forceHour (or the real hour if forceHour < 0).
+function dayCycleDebug() as object
+    return { forceHour: -1.0, hoursPerSecond: 0.0 }
 end function
 
-sub drawLightRay(bg as object, bx as float, bw as float, lean as float, H as integer, strength as float)
-    maxY = int(H * 0.8)
-    for yy = 0 to maxY step 2
-        t = yy / (H * 1.0)
-        x0 = bx + lean * t
-        x1 = bx + bw + (lean - bw * 0.4) * t
-        fade = 1.0 - yy / (maxY * 1.0)
-        col = lerpColor(waterColor(yy, H), &HFFFFFFFF, strength * fade)
-        bg.DrawLine(int(x0), yy, int(x1), yy, col)
-        bg.DrawLine(int(x0), yy + 1, int(x1), yy + 1, col)
+function dayKeyframes() as object
+    night = { name: "night", top: &H0C1236FF, mid: &H070B26FF, bot: &H020410FF, sand: 0.32, light: 0.6, glow: 1.0, sun: 0.0, sunCol: &HFFFFFFFF, moon: 0.12 }
+    dawn = { name: "dawn", top: &HF4A28CFF, mid: &H5DB7C6FF, bot: &H0C3A63FF, sand: 0.8, light: 0.85, glow: 0.45, sun: 0.08, sunCol: &HFFD6B8FF, moon: 0.0 }
+    noon = { name: "day", top: &H22B8DCFF, mid: &H0E72BCFF, bot: &H032A56FF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
+    sunset = { name: "sunset", top: &HFF8A3DFF, mid: &HC4348CFF, bot: &H1C1250FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
+    return [
+        { h: 0.0, p: night }, { h: 5.25, p: night }, { h: 6.75, p: dawn }, { h: 7.25, p: dawn },
+        { h: 8.5, p: noon }, { h: 16.75, p: noon }, { h: 18.25, p: sunset }, { h: 19.25, p: sunset },
+        { h: 20.5, p: night }, { h: 24.0, p: night }
+    ]
+end function
+
+function dayParams(keys as object, hour as float) as object
+    i = 0
+    while i < keys.count() - 2 and hour > keys[i + 1].h
+        i = i + 1
+    end while
+    k0 = keys[i]
+    k1 = keys[i + 1]
+    span = k1.h - k0.h
+    f = 0.0
+    if span > 0 then f = (hour - k0.h) / span
+    if f < 0 then f = 0.0
+    if f > 1 then f = 1.0
+    f = f * f * (3.0 - 2.0 * f)
+    pa = k0.p
+    pb = k1.p
+    name = pa.name
+    if pa.name <> pb.name then name = pa.name + ">" + pb.name
+    return {
+        name: name, hour: hour,
+        top: lerpColor(pa.top, pb.top, f), mid: lerpColor(pa.mid, pb.mid, f), bot: lerpColor(pa.bot, pb.bot, f),
+        sunCol: lerpColor(pa.sunCol, pb.sunCol, f),
+        sand: pa.sand + (pb.sand - pa.sand) * f, light: pa.light + (pb.light - pa.light) * f,
+        glow: pa.glow + (pb.glow - pa.glow) * f, sun: pa.sun + (pb.sun - pa.sun) * f,
+        moon: pa.moon + (pb.moon - pa.moon) * f
+    }
+end function
+
+function realLocalHour(ctx as object) as float
+    dtm = ctx.dayDT
+    dtm.Mark()
+    dtm.ToLocalTime()
+    return dtm.GetHours() + dtm.GetMinutes() / 60.0 + dtm.GetSeconds() / 3600.0
+end function
+
+function localHour(ctx as object, nowS as float) as float
+    dbg = ctx.dayDbg
+    if dbg.hoursPerSecond > 0 then
+        hr = ctx.dayStartHour + nowS * dbg.hoursPerSecond
+        while hr >= 24.0
+            hr = hr - 24.0
+        end while
+        return hr
+    end if
+    if dbg.forceHour >= 0 then return dbg.forceHour
+    return realLocalHour(ctx)
+end function
+
+function lightBucketFor(light as float) as integer
+    if light >= 0.93 then return 0
+    if light >= 0.72 then return 1
+    return 2
+end function
+
+function lightFactor(bucket as integer) as float
+    return [1.0, 0.8, 0.6][bucket]
+end function
+
+function glowLevelFor(g as float) as integer
+    if g < 0.25 then return 0
+    if g < 0.75 then return 1
+    return 2
+end function
+
+function bgParamsDiffer(pa as object, pb as object) as boolean
+    if pa.top <> pb.top or pa.mid <> pb.mid or pa.bot <> pb.bot or pa.sunCol <> pb.sunCol then return true
+    if Abs(pa.sand - pb.sand) > 0.004 or Abs(pa.sun - pb.sun) > 0.002 or Abs(pa.moon - pb.moon) > 0.002 then return true
+    return false
+end function
+
+function waterAt(pp as object, y as integer, bgH as integer) as integer
+    t = y / (bgH * 1.0)
+    if t < 0.5 then return lerpColor(pp.top, pp.mid, t * 2.0)
+    return lerpColor(pp.mid, pp.bot, (t - 0.5) * 2.0)
+end function
+
+' Fixed scene layout shared by every re-render (rays and sand speckles don't
+' jump between renders), sand speckles pre-sorted into render bands.
+sub initBackgroundLayout(ctx as object)
+    bgW = ctx.W
+    bgH = ctx.H
+    sc = ctx.scale
+    ctx.bgBandH = 48
+    ctx.bgBands = int((bgH + ctx.bgBandH - 1) / ctx.bgBandH)
+    ctx.sandTop = int(bgH * 0.9)
+    ctx.rays = []
+    for i = 1 to 4
+        ctx.rays.push({ bx: Rnd(bgW) * 1.0, bw: (30 + Rnd(70)) * sc, lean: (Rnd(0) - 0.5) * bgW * 0.15, k: 0.6 + Rnd(0) * 0.6 })
+    end for
+    ctx.moonRay = { bx: bgW * 0.62, bw: 150 * sc, lean: -bgW * 0.12, k: 1.0 }
+    bands = []
+    for i = 1 to ctx.bgBands
+        bands.push([])
+    end for
+    for i = 1 to 500
+        sx = Rnd(bgW) - 1
+        sy = ctx.sandTop + Rnd(bgH - ctx.sandTop) - 3
+        c = &HD9C49AFF
+        if Rnd(2) = 1 then c = &H8A6F46FF
+        bands[int(sy / ctx.bgBandH)].push({ x: sx, y: sy, c: c })
+    end for
+    ctx.sandSpecks = bands
+end sub
+
+sub drawRayBand(bm as object, ray as object, pp as object, strength as float, col as integer, y0 as integer, y1 as integer, depth as float, bgW as integer, bgH as integer)
+    maxY = int(bgH * depth)
+    yy = y0
+    if yy mod 2 = 1 then yy = yy + 1
+    while yy < y1 and yy <= maxY
+        t = yy / (bgH * 1.0)
+        rx0 = int(ray.bx + ray.lean * t)
+        rx1 = int(ray.bx + ray.bw + (ray.lean - ray.bw * 0.4) * t)
+        if rx0 < 0 then rx0 = 0
+        if rx1 > bgW then rx1 = bgW
+        if rx1 > rx0 then
+            fade = 1.0 - yy / (maxY * 1.0)
+            bm.DrawRect(rx0, yy, rx1 - rx0, 2, lerpColor(waterAt(pp, yy, bgH), col, strength * ray.k * fade))
+        end if
+        yy = yy + 2
+    end while
+end sub
+
+' Render one horizontal band of the background for look pp.
+sub renderBgBand(ctx as object, bm as object, pp as object, band as integer)
+    bgW = ctx.W
+    bgH = ctx.H
+    y0 = band * ctx.bgBandH
+    y1 = y0 + ctx.bgBandH
+    if y1 > bgH then y1 = bgH
+    sandTop = ctx.sandTop
+    y = y0
+    while y < y1 and y < sandTop
+        sh = 4
+        if y + sh > y1 then sh = y1 - y
+        bm.DrawRect(0, y, bgW, sh, waterAt(pp, y, bgH))
+        y = y + sh
+    end while
+    if pp.sun > 0.004 then
+        for each ray in ctx.rays
+            drawRayBand(bm, ray, pp, pp.sun, pp.sunCol, y0, y1, 0.8, bgW, bgH)
+        end for
+    end if
+    if pp.moon > 0.004 then drawRayBand(bm, ctx.moonRay, pp, pp.moon, &HD8E4FFFF, y0, y1, 0.86, bgW, bgH)
+    ys = y0
+    if ys < sandTop then ys = sandTop
+    for yy = ys to y1 - 1
+        t = (yy - sandTop) / ((bgH - sandTop) * 1.0)
+        bm.DrawRect(0, yy, bgW, 1, scaleColor(rgb(int(168 - 40 * t), int(145 - 35 * t), int(100 - 25 * t)), pp.sand))
+    end for
+    for each sp in ctx.sandSpecks[band]
+        bm.DrawRect(sp.x, sp.y, 2, 2, scaleColor(sp.c, pp.sand))
+    end for
+end sub
+
+' Recompute the target look (every dayInterval seconds) and queue work.
+sub dayTick(ctx as object, nowS as float)
+    pp = dayParams(ctx.dayKeys, localHour(ctx, nowS))
+    ctx.dayNow = pp
+    if ctx.bgJob = invalid and bgParamsDiffer(pp, ctx.bgParams) then ctx.bgJob = { pp: pp, band: 0 }
+    lb = lightBucketFor(pp.light)
+    if lb <> ctx.lightBucket then
+        ctx.lightBucket = lb
+        ctx.weedJob = 0
+        ctx.weedNew = invalid
+        flushUnusedArt(ctx, invalid)
+        print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
+    end if
+    gl = glowLevelFor(pp.glow)
+    if gl <> ctx.glowLevel then
+        ctx.glowLevel = gl
+        ctx.glowJob = 0
+        print "[aquarium] day: glow level ->"; gl; " ("; pp.name; ")"
+    end if
+end sub
+
+' At most one unit of day/night work per frame, so no frame hitches.
+sub dayMaintenance(ctx as object)
+    if ctx.bgJob <> invalid then
+        job = ctx.bgJob
+        renderBgBand(ctx, ctx.bgBack, job.pp, job.band)
+        job.band = job.band + 1
+        if job.band >= ctx.bgBands then
+            tmp = ctx.bgFront
+            ctx.bgFront = ctx.bgBack
+            ctx.bgBack = tmp
+            if ctx.bgSprite <> invalid then
+                tmpR = ctx.bgRegFront
+                ctx.bgRegFront = ctx.bgRegBack
+                ctx.bgRegBack = tmpR
+                ctx.bgSprite.SetRegion(ctx.bgRegFront)
+            end if
+            ctx.bgParams = job.pp
+            ctx.bgJob = invalid
+            ctx.bgRenders = ctx.bgRenders + 1
+        end if
+        return
+    end if
+    if ctx.weedJob >= 0 then
+        vi = ctx.weedJob
+        if ctx.weedNew = invalid then
+            ov = ctx.weedVariants[vi]
+            ctx.weedNew = newSeaweedVariant(ov.segs, ov.segLen, ov.baseColor, ov.scale, lightFactor(ctx.lightBucket))
+        end if
+        if bakeSeaweedFrames(ctx.weedNew, 5) then
+            ctx.weedVariants[vi] = ctx.weedNew
+            ctx.weedNew = invalid
+            for each st in ctx.strands
+                if st.variant = vi then st.frame = -1
+            end for
+            ctx.weedJob = vi + 1
+            if ctx.weedJob >= ctx.weedVariants.count() then ctx.weedJob = -1
+        end if
+        return
+    end if
+    if ctx.glowJob >= 0 then
+        buildParticleKit(ctx)
+        reskinParticles(ctx)
+        ctx.glowJob = -1
+        return
+    end if
+    for each f in ctx.fish
+        if not f.leaving and f.art.light <> ctx.lightBucket then
+            old = f.art
+            art = acquireFishArt(ctx, f.spec, f.rawW)
+            f.art = art
+            f.regRight = art.regRight
+            f.regLeft = art.regLeft
+            if f.dir = 1 then
+                f.sprite.SetRegion(f.regRight)
+            else
+                f.sprite.SetRegion(f.regLeft)
+            end if
+            releaseFishArt(ctx, old)
+            return
+        end if
     end for
 end sub
 
@@ -1091,10 +1308,15 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     end for
     line = "[aquarium] " + reason + " t=" + stri(int(nowS)).trim() + "s"
     line = line + " fps=" + fmt1(ctx.fps)
+    if ctx.dayNow <> invalid then
+        line = line + " phase=" + ctx.dayNow.name + " hour=" + fmt1(ctx.dayNow.hour)
+        line = line + " light=" + stri(ctx.lightBucket).trim() + " glow=" + stri(ctx.glowLevel).trim()
+        line = line + " bgRenders=" + stri(ctx.bgRenders).trim()
+    end if
     line = line + " fish=" + stri(ctx.fish.count()).trim()
     line = line + " bubbles=" + stri(bubbleCount).trim()
-    ' sprites: fish + halos + bubbles + plankton + 7 seaweed + clock (+ bg)
-    spriteN = ctx.fish.count() * 2 + bubbleCount + ctx.plankton.count() + 8
+    ' sprites: fish + bubbles + particles + 7 seaweed + clock (+ bg)
+    spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + 8
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
     line = line + " species=" + stri(ctx.species.count()).trim()
@@ -1147,7 +1369,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.5.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.6.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1175,32 +1397,6 @@ sub runAquarium()
     scale = H / 720.0
     logStartup(W, H)
 
-    ' ---- background: gradient + light rays + sand, pre-rendered once ----
-    bg = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
-    stripH = 4
-    y = 0
-    while y < H
-        bg.DrawRect(0, y, W, stripH, waterColor(y, H))
-        y = y + stripH
-    end while
-    for i = 1 to 4
-        drawLightRay(bg, Rnd(W) * 1.0, (30 + Rnd(70)) * scale, (Rnd(0) - 0.5) * W * 0.15, H, 0.05 + Rnd(0) * 0.04)
-    end for
-    sandTop = int(H * 0.9)
-    for yy = sandTop to H - 1
-        t = (yy - sandTop) / ((H - sandTop) * 1.0)
-        bg.DrawRect(0, yy, W, 1, rgb(int(168 - 40 * t), int(145 - 35 * t), int(100 - 25 * t)))
-    end for
-    for i = 1 to 500
-        sx = Rnd(W) - 1
-        sy = sandTop + Rnd(H - sandTop) - 1
-        if Rnd(2) = 1 then
-            bg.DrawRect(sx, sy, 2, 2, &H8A6F46FF)
-        else
-            bg.DrawRect(sx, sy, 2, 2, &HD9C49AFF)
-        end if
-    end for
-
     ' The opaque background is blitted directly with screen alpha disabled
     ' each frame (cheap copy), then alpha is re-enabled for the sprites. The
     ' compositor background is transparent (0) so it doesn't paint over it.
@@ -1211,8 +1407,6 @@ sub runAquarium()
         compositor.SetDrawTo(screen, 0)
     else
         compositor.SetDrawTo(screen, &H000000FF)
-        bgRegion = CreateObject("roRegion", bg, 0, 0, W, H)
-        compositor.NewSprite(0, 0, bgRegion, 0)
     end if
 
     ' ---- shared tank state ----
@@ -1221,10 +1415,39 @@ sub runAquarium()
         species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0,
         nextSpeciesId: 0, liveSpecies: {}, schools: {},
         pool: {}, poolMax: 20, poolTick: 0, bgDirect: bgDirect, fps: 0.0,
-        glowOrbs: [], glowSpecksDim: [], glowSpecksBright: [], haloArt: {}, plankton: [], glowBitmaps: 0,
+        speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
         poolHits: 0, poolMisses: 0, poolEvictions: 0, bitmapsCreated: 0,
-        devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor")
+        devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"),
+        dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
+        dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
+        lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
+        weedVariants: [], strands: []
     }
+    ' ---- day/night: initial look, then two full-size background buffers ----
+    if ctx.dayDbg.forceHour >= 0 then
+        ctx.dayStartHour = ctx.dayDbg.forceHour
+    else
+        ctx.dayStartHour = realLocalHour(ctx)
+    end if
+    dayInterval = 45.0
+    if ctx.dayDbg.hoursPerSecond > 0 then dayInterval = 1.0
+    pp0 = dayParams(ctx.dayKeys, localHour(ctx, 0.0))
+    ctx.dayNow = pp0
+    ctx.bgParams = pp0
+    ctx.lightBucket = lightBucketFor(pp0.light)
+    ctx.glowLevel = glowLevelFor(pp0.glow)
+    initBackgroundLayout(ctx)
+    ctx.bgFront = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
+    ctx.bgBack = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
+    for band = 0 to ctx.bgBands - 1
+        renderBgBand(ctx, ctx.bgFront, pp0, band)
+    end for
+    if not bgDirect then
+        ctx.bgRegFront = CreateObject("roRegion", ctx.bgFront, 0, 0, W, H)
+        ctx.bgRegBack = CreateObject("roRegion", ctx.bgBack, 0, 0, W, H)
+        ctx.bgSprite = compositor.NewSprite(0, 0, ctx.bgRegFront, 0)
+    end if
+    print "[aquarium] day: start phase="; pp0.name; " hour="; fmt1(pp0.hour); " light="; ctx.lightBucket; " glow="; ctx.glowLevel
     ' Low-memory warnings (roAppMemoryNotificationEvent) arrive on the same
     ' port; on a warning we flush unused fish art. Guarded for old firmware.
     if ctx.memMon <> invalid then
@@ -1246,7 +1469,7 @@ sub runAquarium()
         ctx.bubRegions.push({ reg: CreateObject("roRegion", bm, 0, 0, r * 2 + 2, r * 2 + 2) })
     end for
 
-    initGlowKit(ctx)
+    buildParticleKit(ctx)
     for i = 1 to 4
         addSpecies(ctx)
     end for
@@ -1256,21 +1479,21 @@ sub runAquarium()
     for i = 1 to 8
         spawnBubble(ctx, Rnd(W) * 1.0, Rnd(H) * 1.0, Rnd(3) - 1)
     end for
-    initPlankton(ctx, 54, 6)
-    edgeMargin = W * 0.02
+    initPlankton(ctx, 26)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0
+    dayTimer = dayInterval
 
     ' ---- seaweed strands along the bottom ----
     ' 4 baked shape variants shared by 7 strands (each strand has its own
     ' position, phase and speed, so no two sway in sync).
     greens = [&H1F7A3DFF, &H27994BFF, &H1B6633FF]
-    weedVariants = []
+    weedVariants = ctx.weedVariants
     for i = 1 to 4
-        weedVariants.push(bakeSeaweedVariant(5 + Rnd(5), (14 + Rnd(12)) * scale, greens[Rnd(3) - 1], scale))
+        weedVariants.push(bakeSeaweedVariant(5 + Rnd(5), (14 + Rnd(12)) * scale, greens[Rnd(3) - 1], scale, lightFactor(ctx.lightBucket)))
     end for
-    strands = []
+    strands = ctx.strands
     for i = 0 to 6
         vi = i mod 4
         wv = weedVariants[vi]
@@ -1329,14 +1552,28 @@ sub runAquarium()
         if spawnTimer <= 0 and ctx.fish.count() < 14 then
             spawnFish(ctx, true)
             spawnTimer = spawnDelay()
-            ' catch up quickly when the tank is thin (target ~10-14 fish)
-            if ctx.fish.count() < 11 then spawnTimer = 1.5 + Rnd(0) * 2.5
+            ' fish swim across and exit freely, so keep the tank lively by
+            ' respawning fast when it thins out (art comes from the shared
+            ' pool, so extra spawns mostly reuse existing bitmaps)
+            n = ctx.fish.count()
+            if n < 10 then
+                spawnTimer = 0.6 + Rnd(0) * 1.0
+            else if n < 12 then
+                spawnTimer = 1.5 + Rnd(0) * 1.5
+            end if
         end if
         speciesTimer = speciesTimer - dt
         if speciesTimer <= 0 then
             addSpecies(ctx)
             speciesTimer = speciesDelay()
         end if
+        dayTimer = dayTimer - dt
+        if dayTimer <= 0 then
+            dayTick(ctx, nowS)
+            dayTimer = dayInterval
+        end if
+        dayMaintenance(ctx)
+
         diagTimer = diagTimer - dt
         if diagTimer <= 0 then
             if nowS - fpsMarkS > 0.5 then ctx.fps = fpsFrames / (nowS - fpsMarkS)
@@ -1384,20 +1621,6 @@ sub runAquarium()
                         f.sprite.SetRegion(f.regLeft)
                     end if
                 end if
-                ' stay in the tank until maxAge: turn around at the edges
-                if not f.leaving then
-                    turn = false
-                    if f.dir = 1 and f.x > W - f.w - edgeMargin then turn = true
-                    if f.dir = -1 and f.x < edgeMargin then turn = true
-                    if turn then
-                        f.dir = -f.dir
-                        if f.dir = 1 then
-                            f.sprite.SetRegion(f.regRight)
-                        else
-                            f.sprite.SetRegion(f.regLeft)
-                        end if
-                    end if
-                end if
                 f.x = f.x + f.dir * f.speed * dt
                 fy = f.baseY + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp
             end if
@@ -1413,8 +1636,6 @@ sub runAquarium()
             if gone then
                 f.sprite.Remove()
                 f.sprite = invalid
-                f.halo.Remove()
-                f.halo = invalid
                 f.regRight = invalid
                 f.regLeft = invalid
                 releaseFishArt(ctx, f.art)
@@ -1422,7 +1643,6 @@ sub runAquarium()
                 ctx.fish.delete(i)
             else
                 f.sprite.MoveTo(int(f.x), int(fy))
-                f.halo.MoveTo(int(f.x) + f.haloOX, int(fy) + f.haloOY)
             end if
         end for
 
@@ -1436,7 +1656,7 @@ sub runAquarium()
             b.sprite.MoveTo(int(b.x + Sin(b.wob) * 6 * scale), int(b.y))
         end for
 
-        updateSeaweed(strands, weedVariants, nowS)
+        updateSeaweed(ctx.strands, ctx.weedVariants, nowS)
         updatePlankton(ctx, nowS, dt)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
@@ -1463,7 +1683,7 @@ sub runAquarium()
 
         if bgDirect then
             screen.SetAlphaEnable(false)
-            screen.DrawObject(0, 0, bg)
+            screen.DrawObject(0, 0, ctx.bgFront)
             screen.SetAlphaEnable(true)
         end if
         compositor.DrawAll()
