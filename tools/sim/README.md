@@ -19,3 +19,7 @@ box layout (`/workspace/aq-tools` with `mkvariant.sh`).
   only).
 - `mkold.sh name hour`: a variant of branch `feat/cleaning` (v0.15.0) at a fixed
   hour, used for the v0.15 vs v0.16 lighting comparison.
+- `mkvisit.sh name hour diagSec`: demo timing for v0.17.0 rare visitors (first
+  visit after 4 s, then every 4 s, cycling turtle, ray, shark; the ray at mid
+  depth, the turtle always stops to nibble; species rotation every 6 s; the
+  wait for the retired species' art is cut to 3 s, so demo memory is not flat).
