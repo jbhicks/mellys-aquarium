@@ -29,28 +29,28 @@
   "mid_reef": {
    "file": "mid_reef.png",
    "x": 37,
-   "y": 535,
+   "y": 534,
    "w": 1003,
-   "h": 185,
-   "bytes": 742220,
+   "h": 184,
+   "bytes": 738208,
    "first_fully_opaque_row": null
   },
   "fg_left": {
    "file": "fg_left.png",
    "x": 0,
-   "y": 505,
-   "w": 333,
-   "h": 215,
-   "bytes": 286380,
+   "y": 479,
+   "w": 293,
+   "h": 241,
+   "bytes": 282452,
    "first_fully_opaque_row": null
   },
   "fg_right": {
    "file": "fg_right.png",
    "x": 908,
-   "y": 496,
+   "y": 471,
    "w": 372,
-   "h": 222,
-   "bytes": 330336,
+   "h": 247,
+   "bytes": 367536,
    "first_fully_opaque_row": null
   },
   "sand_floor": {
@@ -66,78 +66,85 @@
  "sprites": {
   "seagrass": {
    "file": "seagrass_sheet.png",
-   "frame_w": 110,
-   "frame_h": 87,
+   "frame_w": 105,
+   "frame_h": 91,
    "frames": 12,
-   "bytes": 459360,
+   "bytes": 458640,
    "fps_hint": 3.6
   },
   "limu_a": {
    "file": "limu_a_sheet.png",
-   "frame_w": 74,
-   "frame_h": 143,
+   "frame_w": 111,
+   "frame_h": 151,
    "frames": 12,
-   "bytes": 507936,
+   "bytes": 804528,
    "fps_hint": 3.6
   },
   "limu_b": {
    "file": "limu_b_sheet.png",
-   "frame_w": 64,
-   "frame_h": 97,
+   "frame_w": 75,
+   "frame_h": 101,
    "frames": 12,
-   "bytes": 297984,
+   "bytes": 363600,
    "fps_hint": 3.6
   },
   "anemone": {
    "file": "anemone_sheet.png",
-   "frame_w": 94,
-   "frame_h": 34,
+   "frame_w": 90,
+   "frame_h": 41,
    "frames": 12,
-   "bytes": 153408,
+   "bytes": 177120,
    "fps_hint": 3.6
   }
  },
  "instances": [
   {
    "sprite": "limu_b",
-   "x": 523,
-   "y": 591,
+   "x": 413,
+   "y": 515,
    "frame_offset": 4,
    "slot": "behind_mid"
   },
   {
    "sprite": "limu_b",
-   "x": 1043,
-   "y": 583,
+   "x": 866,
+   "y": 457,
    "frame_offset": 9,
    "slot": "behind_mid"
   },
   {
+   "sprite": "limu_b",
+   "x": 521,
+   "y": 546,
+   "frame_offset": 1,
+   "slot": "behind_mid"
+  },
+  {
    "sprite": "seagrass",
-   "x": 470,
-   "y": 625,
+   "x": 428,
+   "y": 613,
    "frame_offset": 0,
    "slot": "front_mid"
   },
   {
    "sprite": "seagrass",
-   "x": 560,
-   "y": 639,
+   "x": 490,
+   "y": 619,
    "frame_offset": 5,
    "slot": "front_mid"
   },
   {
-   "sprite": "anemone",
-   "x": 68,
-   "y": 558,
-   "frame_offset": 0,
-   "slot": "fg"
+   "sprite": "limu_a",
+   "x": 944,
+   "y": 413,
+   "frame_offset": 2,
+   "slot": "front_mid"
   },
   {
-   "sprite": "limu_a",
-   "x": 888,
-   "y": 389,
-   "frame_offset": 2,
+   "sprite": "anemone",
+   "x": 75,
+   "y": 552,
+   "frame_offset": 0,
    "slot": "fg"
   }
  ],
@@ -189,8 +196,8 @@
   "frames": 12,
   "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
  },
- "total_decoded_bytes": 4712984,
- "total_decoded_MiB": 4.49,
- "zip_bytes": 1588799,
- "zip_MB": 1.59
+ "total_decoded_bytes": 5127444,
+ "total_decoded_MiB": 4.89,
+ "zip_bytes": 1723504,
+ "zip_MB": 1.72
 }

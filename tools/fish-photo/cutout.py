@@ -42,7 +42,7 @@ def key_dominance(c, bgc):
     k = bgc > 0.45 * bgc.max(); o = ~k
     return np.min(c[..., k], -1) - np.max(c[..., o], -1)
 
-def key(img, feather=0.9, transl=0.0):
+def key(img, feather=0.9, transl=0.0, fill=True):
     img = img.astype(np.float32) / 255.0
     B, med = bg_model(img)
     d = np.linalg.norm(img - B, axis=-1)
@@ -52,7 +52,8 @@ def key(img, feather=0.9, transl=0.0):
         sizes = ndimage.sum(coarse, lab, range(1, n + 1)); keep = 1 + int(np.argmax(sizes))
         near = ndimage.binary_dilation(lab == keep, iterations=12)
         keepl = np.unique(lab[near & coarse]); coarse = np.isin(lab, keepl[keepl > 0])
-    coarse = ndimage.binary_fill_holes(coarse)
+    if fill:   # fish: fill enclosed holes; plants (--no-fill): gaps between fronds stay open
+        coarse = ndimage.binary_fill_holes(coarse)
     solid = ndimage.binary_erosion(coarse, iterations=3).astype(np.float32)
     # nearby solid fish colour (multi-scale so thin fins / streamers still get an estimate)
     F1, w1 = nblur(img, solid, 3); F2, w2 = nblur(img, solid, 10); F3, w3 = nblur(img, solid, 30)
@@ -95,11 +96,12 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--pad', type=int, default=6); ap.add_argument('--flip', action='store_true')
     ap.add_argument('--transl', type=float, default=0.0, help='alpha from key showing through translucent fins (0..1)')
+    ap.add_argument('--no-fill', action='store_true', help='keep enclosed background gaps (plants)')
     ap.add_argument('--fix-green', type=float, default=0.0, help='clamp G <= k*R (removes a green cast on yellow fish)')
     o = ap.parse_args()
     img = np.asarray(Image.open(o.src).convert('RGB'))
     if o.flip: img = img[:, ::-1]
-    F, a, med = key(img, transl=o.transl)
+    F, a, med = key(img, transl=o.transl, fill=not o.no_fill)
     if o.fix_green > 0:
         F[..., 1] = np.minimum(F[..., 1], F[..., 0] * o.fix_green)
     ys, xs = np.nonzero(a > 0.01)

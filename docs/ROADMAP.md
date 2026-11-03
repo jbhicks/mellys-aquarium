@@ -129,6 +129,17 @@ Photo-real fish (v0.10.0), done:
   small pectoral rowing rotation for wrasse/parrotfish/puffer, dorsal/anal
   margin flutter, mild reef colour grade. Same sheet sizes/format as v0.9.0.
 
+Photo-real plants (v0.11.0), done:
+- [x] Low-poly procedural foliage replaced by photoreal generated Hawaiian limu
+  (Sargassum, Halimeda, Codium, Padina), Halophila-style sea grass and glass
+  anemones (Aiptasia), keyed with `cutout.py --no-fill`, mild reef grade.
+- [x] Animated plants sway with a base-anchored bend warp (base fixed,
+  displacement grows with height, lag along fronds), 12-frame surge loop.
+- [x] Every plant rooted: base found on the rock surface / sand pocket, contact
+  shadow, base tucked behind a rock lip or into a sand/crevice strip; sprite
+  instances are now positioned by base point. Mid-reef sea fans and the baked
+  halimeda/codium replaced by photo cutouts baked into the rock layers.
+
 Remaining scenery weaknesses:
 - Lobe coral mounds still have fairly steep sides and a smooth overall form.
 - Rock shelves can read slightly too regular/stacked; coralline colour is
@@ -213,6 +224,8 @@ Remaining scenery weaknesses:
   weak-spot fixes, 6-frame swim cycle. Awaiting on-device check.
 - [ ] v0.10.0 — photo-real fish: generated photoreal sprites, chroma-key
   cutout, offline 2D swim warp. Awaiting on-device check.
+- [ ] v0.11.0 — photo-real plants: generated limu/sea grass/anemones,
+  base-anchored sway warp, rooted on rocks/sand. Awaiting on-device check.
 - [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)

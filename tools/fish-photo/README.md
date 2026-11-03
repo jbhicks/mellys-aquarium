@@ -72,3 +72,15 @@ Key colours used:
 | green | achilles tang, anthias |
 
 The generator returns a crimson-magenta (~#C8147A) rather than pure #FF00FF. The keyer copes.
+
+## Photo plants (v0.11.0)
+
+`plants/src/*.jpg` are generated photoreal Hawaiian limu on solid key colours
+(Sargassum, Halimeda, Codium, Padina, Halophila-style sea grass, glass anemone
+*Aiptasia*), made from Wikimedia Commons reference photos. `./cut_plants.sh` keys
+them to `plants/cut/` (`--no-fill` so gaps between fronds stay open). The scenery
+builder (`tools/fish-render/scenery/plants_photo.py`) grades them, sways the
+animated ones with a base-anchored bend warp (12-frame surge loop; base pixels
+fixed, displacement ~ height^1.7 with lag along the fronds), roots them with a
+contact shadow + ground strip, and bakes the static ones into the rock layers
+(clipped by the rock lip, base found on the rock surface).
