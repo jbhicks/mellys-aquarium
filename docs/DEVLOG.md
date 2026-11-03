@@ -368,6 +368,48 @@ Joshua called a stop to the storytelling: **"we need to remove the octopus and t
 
 The visitor list is now honu and hihimanu. Turtle nibble behavior and ocean light passes are untouched. Version bumped to **v0.18.0** in the manifest, the start line and the docs (README features, ROADMAP statuses — which were also finally checked off through v0.17.0 — and the HANDOFF code map / budgets).
 
+### 18b. The tang gets a real 3D body (v0.18.1)
+
+Joshua's verdict on the flat sprites: *"the original aquarium's were more
+lifelike"*. The difference, it turns out, is **not** the skin — it's that Jim
+Sachs rendered SereneScreen from actual 3D geometry with one consistent
+underwater light, so the fish deform, breathe and catch light instead of
+sliding. The SereneScreen history backs this up: Sachs built fish in
+LightWave, textured them with photos he shot himself, and rendered them in
+C++ — and the licensed "Aquatic Life" on Roku still runs the same approach.
+
+New pipeline `tools/fish-3d/` (all local, no AI generation):
+
+1. **Sculpt**: download a CC-BY Sketchfab model (Sketchfab API token in
+   Windows Credential Manager; `sketchfab_download.py 9c25121d…` pulls the
+   565k-tri arwenrivendell yellow tang). It arrives as exporter chunk meshes;
+   we merge them.
+2. **Skin** (`prep_skin.py`): a CC-BY-SA Commons photo (Luc Viatour's yellow
+   tang, black background) is silhouetted, *leveled* (column-wise spine fit),
+   hole-filled (the photo's pupil would otherwise vanish into the fill) and
+   then painted: a black pupil + catchlight over the measured socket ring,
+   with a Sachs-style saturation/unsharp grade. The measured aspect and the
+   eye-alignment padding are written to a sidecar JSON.
+3. **Render** (`render_tang.py` in headless Blender 5.2): merge → auto
+   nose/level orientation → planar side-projection UVs (with the eye-alignment
+   v-scale 1/1.0755 and the *active* UV layer set — Blender kept sampling the
+   GLB's empty UV layer until we fixed that) → underwater light rig (front
+   sun key, top sun, blue-green bounce) → camera-anchored ortho → six swim
+   frames where the spine wave (amplitude ^2.2 toward the tail) is combined
+   with a **pitch lean** and a **yaw breathing** rotation about the vertical
+   axis — the silhouette-width change is the single biggest "3D fish" cue we
+   found. Rendered transparent at 2x (220x216), view transform "Standard"
+   (Blender's default AgX desaturates everything olive).
+4. **Sheet** (`make_sheet.py`): content is scaled to the old sheet's 106 px
+   occupancy, left-padded 2 px, vertically centered, six cells into 660×108,
+   mirrored in place for `_l`.
+
+One debugging odyssey worth recording: for several iterations the renders
+showed an eyeless, textureless gold fish while the flat unlit debug was
+perfect. Cause: after merging, the mesh still had the exporter's empty UV
+layer marked active, so every shader sampled one spot. `uvs.active = True`
+fixed the whole thing at once.
+
 ---
 
 ## 19. Version timeline
@@ -401,8 +443,9 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.16.0 | #14 | 7:02 PM | Territory and hiding; real sun times; deeper palette | **33** |
 | v0.17.0 | #15 | 7:43 PM | Rare visitors: honu, hihimanu, mano | **unverified** (installed 7:47 PM) |
 | v0.18.0 | — | Nov 3 | Octopus and shark removed; turtle and ray remain | — (pending) |
+| v0.18.1 | — | Nov 3 | Yellow tang via the 3D pipeline (sculpt + photo skin) | — (pending) |
 
-Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0). Our budget is 3.5 MB.
+Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 
 ## 20. Engineering lessons
 

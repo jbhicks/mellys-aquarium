@@ -6,3 +6,8 @@ tools/fish-render/build/
 __pycache__/
 tools/fish-render/scenery/out/
 tools/fish-render/scenery/cache/
+tools/fish-3d/models/
+tools/fish-3d/build/
+tools/sim/web/lib/
+tools/sim/web/assets/
+tools/sim/web/aquarium.zip

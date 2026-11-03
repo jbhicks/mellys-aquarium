@@ -345,6 +345,13 @@ Plant fixes + caustics (v0.12.0), done:
   reef shark removed (their art dropped from the package and the update /
   draw paths bypassed); turtle and eagle ray remain the visitors. Zip dropped
   to 3,155,673 B (from 3,401,823); simulator-check clean, device fps pending.
+- [x] v0.18.1 — first 3D-rendered fish: the yellow tang rebuilt from a CC-BY
+  Sketchfab sculpt + a CC-BY-SA Commons photo skin (`tools/fish-3d/`:
+  skin prep, planar side projection, underwater light rig, spine-deform swim
+  with pitch/yaw breathing, 6-frame 660x108 sheet). Zip ~3.17 MB. See
+  `docs/DEVLOG.md` §18 and `tools/fish-3d/CREDITS.md`. Remaining realism
+  notes: pinched face anatomy vs the old sprite, strong green belly, no
+  pectoral rowing yet.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

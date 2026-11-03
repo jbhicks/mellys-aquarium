@@ -61,6 +61,9 @@ simulator.
   - `tools/fish-photo/`: the photo-real pipeline (`cutout.py`, `swim.py`).
     Subfolders hold plants and the visitors. `PROMPTS.md` has the
     prompts and `REFERENCES.md` has the Commons references and licenses.
+  - `tools/fish-3d/`: the 3D render pipeline (v0.18.1+): CC-BY sculpt + photo
+    skin into sprite sheets (`sketchfab_download.py`, `prep_skin.py`,
+    `render_tang.py`, `make_sheet.py`; see `CREDITS.md` for licenses).
   - `tools/fish-render/`: the earlier procedural fish renderer. Its
     `scenery/` subfolder is the reef renderer.
 - Build and test tools:
