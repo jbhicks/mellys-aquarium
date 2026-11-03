@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Warp right-facing fish cutouts into N-frame seamless swim loops and write game sheets.
+
+usage: swim.py [species ...] [--frames 6] [--cut cut] [--out out] [--dest DIR]
+
+For each species (see SPECIES below) the cutout cut/<name>.png is fitted into the game's
+frame size for that species (same WxH as the existing images/fish sheets: FRAME[name]),
+warped per frame with a smooth backward-mapped displacement field on PREMULTIPLIED RGBA
+(cubic sampling), downscaled with premultiplied Lanczos, colour graded, and written as
+<name>_r.png (frames left->right) and <name>_l.png (each frame mirrored in place)."""
+import sys, os, argparse
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# on-screen frame size (px, 720p) of the near/native depth bucket: identical to the v0.9.0 sheets
+FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115, 72),
+         'raccoon_butterfly': (105, 85), 'ornate_butterfly': (100, 81), 'saddle_wrasse': (130, 51),
+         'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
+         'convict_tang': (100, 68), 'achilles_tang': (110, 73)}
+
+TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
+BODY = dict(amp=0.014, head=0.002, pow=2.2, k=2.6, s_mid=0.94, s_amp=0.06, flutter=0.006, tail_shade=0.08, pect=None)
+def style(base, **kw):
+    d = dict(base); d.update(kw); return d
+# pect = (base_x, base_y, radius, degrees) in cutout pixels: small pectoral "rowing" rotation
+SPECIES = {
+    'yellow_tang': style(TAIL),
+    'moorish_idol': style(TAIL, amp=0.022, ped=0.74),
+    'humuhumu': style(TAIL, amp=0.022, flutter=0.010),
+    'raccoon_butterfly': style(TAIL),
+    'ornate_butterfly': style(TAIL),
+    'convict_tang': style(TAIL),
+    'achilles_tang': style(TAIL),
+    'anthias': style(TAIL, amp=0.024, s_amp=0.08),
+    'saddle_wrasse': style(BODY, pect=(836, 238, 130, 9)),
+    'parrotfish': style(BODY, pect=(703, 245, 170, 7)),
+    'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
+}
+
+def sstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+def analyse(a, ped=None):
+    cols = np.nonzero(a.max(0) > 0.1)[0]; xt, xn = cols.min(), cols.max(); L = xn - xt
+    h = (a > 0.5).sum(0).astype(float)
+    if ped is None:   # caudal peduncle = narrowest opaque column in the rear 12-40 % of the length
+        lo, hi = int(xt + 0.16 * L), int(xt + 0.4 * L)
+        xc = lo + int(np.argmin(ndimage.uniform_filter1d(h[lo:hi], 9)))
+    else:
+        xc = int(xn - ped * L)
+    rows = np.nonzero(a[:, xc] > 0.5)[0]; yc = rows.mean() if len(rows) else a.shape[0] / 2
+    H = ((a > 0.5).sum(1) > 0).sum()
+    return xt, xn, xc, yc, L, H
+
+def warp_frame(img, info, t, P, pect):
+    xt, xn, xc, yc, L, H = info
+    h, w = img.shape[:2]; ph = 2 * np.pi * t
+    x = np.arange(w, dtype=np.float64)
+    s = P['s_mid'] + P['s_amp'] * np.cos(ph)              # tail foreshortening as it turns
+    band = 0.05 * L
+    sc = 1 - (1 - s) * sstep(xc + band, xc - band, x)
+    anchor = int(min(w - 1, xc + 2 * band))
+    src_x = x.copy(); inv = 1 / sc
+    src_x[:anchor] = anchor - np.cumsum(inv[:anchor][::-1])[::-1]
+    u = np.clip((xn - src_x) / L, 0, 1.3)
+    env = P['head'] + P['amp'] * u ** P['pow']
+    dy_col = L * env * np.sin(ph - P['k'] * u)
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float64)
+    SX = np.broadcast_to(src_x, (h, w)).copy()
+    dy = np.broadcast_to(dy_col, (h, w)).copy()
+    dist = np.abs(Y - yc)
+    wf = sstep(0.22 * H, 0.48 * H, dist) * sstep(xn - 0.08 * L, xn - 0.3 * L, SX) * sstep(xc - 0.02 * L, xc + 0.1 * L, SX)
+    dy += wf * L * P['flutter'] * np.sin(2 * ph + 2 * np.pi * SX / (0.35 * L)) * np.sign(Y - yc)
+    SY = Y - dy
+    if pect is not None:   # rotate the pectoral region about its base by a small oscillating angle
+        bx, by, R, deg = pect
+        r = np.hypot(SX - bx, SY - by); wgt = sstep(R, 0.35 * R, r)
+        ang = np.deg2rad(deg) * np.sin(2 * ph + 0.6) * wgt
+        ca, sa = np.cos(-ang), np.sin(-ang)
+        dx0, dy0 = SX - bx, SY - by
+        SX, SY = bx + ca * dx0 - sa * dy0, by + sa * dx0 + ca * dy0
+    out = np.stack([ndimage.map_coordinates(img[..., c], [SY, SX], order=3, mode='constant', cval=0.0) for c in range(4)], -1)
+    out[..., 3] = np.clip(out[..., 3], 0, 1)
+    out[..., :3] = np.clip(out[..., :3], 0, out[..., 3:4])
+    lo = P['s_mid'] - P['s_amp']
+    shade = 1 - P['tail_shade'] * (1 - (s - lo) / (2 * P['s_amp'])) * sstep(xc + band, xc - band, X)
+    out[..., :3] *= shade[..., None]
+    return out.astype(np.float32)
+
+def to_lin(c): return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+def to_srgb(c): return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 0, None) ** (1 / 2.4) - 0.055)
+
+def grade(rgb, a, g=1.0):
+    """Mild reef grade: -8 % saturation, shadows/lower body pick up a blue-green cast, tiny top light."""
+    lin = to_lin(rgb)
+    lum = (lin @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
+    lin = lin + g * 0.08 * (lum - lin)
+    shadow = np.clip(1 - lum / 0.25, 0, 1)                 # darker tones
+    lin = lin * (1 + g * (np.array([0.95, 1.0, 1.03]) - 1)) + g * shadow * np.array([0.0, 0.006, 0.012])
+    return np.clip(to_srgb(np.clip(lin, 0, 1)), 0, 1)
+
+def premul_down(arr, size):
+    chans = [Image.fromarray(arr[..., c].astype(np.float32)).resize(size, Image.LANCZOS) for c in range(4)]
+    out = np.dstack([np.asarray(c) for c in chans])
+    out[..., 3] = np.clip(out[..., 3], 0, 1); out[..., :3] = np.clip(out[..., :3], 0, out[..., 3:4])
+    return out
+
+def build(name, a_):
+    P = SPECIES[name]; tw, fh = FRAME[name]
+    im = np.asarray(Image.open(os.path.join(a_.cut, name + '.png')).convert('RGBA')).astype(np.float64) / 255
+    al = im[..., 3]; rgb = im[..., :3]
+    xt, xn, xc, yc, L, H = analyse(al, P.get('ped'))
+    ys = np.nonzero(al.max(1) > 0.02)[0]; y0, y1 = ys.min(), ys.max()
+    # fit: length into width (3 px margin), height incl. wave travel into fh (2 px margin)
+    vtravel = 2 * (P['amp'] + P['head']) * L
+    scale = min((tw - 4) / (xn - xt), (fh - 3) / (y1 - y0 + vtravel))
+    W, Hc = int(round(tw / scale)), int(round(fh / scale))
+    can = np.zeros((Hc, W, 4))
+    ox = int(round((tw - 2) / scale - xn)); oy = int(round(Hc / 2 - (y0 + y1) / 2))
+    sy0, sx0 = max(0, -oy), max(0, -ox); sy1, sx1 = min(im.shape[0], Hc - oy), min(im.shape[1], W - ox)
+    can[oy + sy0:oy + sy1, ox + sx0:ox + sx1, :3] = rgb[sy0:sy1, sx0:sx1] * al[sy0:sy1, sx0:sx1, None]
+    can[oy + sy0:oy + sy1, ox + sx0:ox + sx1, 3] = al[sy0:sy1, sx0:sx1]
+    info = (xt + ox, xn + ox, xc + ox, yc + oy, L, H)
+    pect = None if P['pect'] is None else (P['pect'][0] + ox, P['pect'][1] + oy, P['pect'][2], P['pect'][3])
+    frames = []
+    for i in range(a_.frames):
+        pm = warp_frame(can, info, i / a_.frames, P, pect)
+        d = premul_down(pm, (tw, fh))
+        al_ = d[..., 3:4]; st = np.where(al_ > 1e-4, d[..., :3] / np.maximum(al_, 1e-4), 0)
+        st = grade(np.clip(st, 0, 1), al_[..., 0], a_.grade)
+        fr8 = (np.dstack([st, al_]) * 255 + 0.5).clip(0, 255).astype(np.uint8)
+        fr8[fr8[..., 3] < 6] = 0                                  # drop near-invisible matte noise
+        fr8[0, :] = 0; fr8[-1, :] = 0; fr8[:, 0] = 0; fr8[:, -1] = 0  # clean 1 px frame border
+        frames.append(Image.fromarray(fr8, 'RGBA'))
+    n = a_.frames
+    sheet = Image.new('RGBA', (tw * n, fh), (0, 0, 0, 0)); left = sheet.copy()
+    for i, fr in enumerate(frames):
+        sheet.paste(fr, (i * tw, 0)); left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * tw, 0))
+    os.makedirs(a_.out, exist_ok=True)
+    for suf, imx in (('r', sheet), ('l', left)):
+        imx.save(os.path.join(a_.out, f'{name}_{suf}.png'), optimize=True)
+    kb = os.path.getsize(os.path.join(a_.out, f'{name}_r.png')) / 1024
+    print(f'{name:20s} frame {tw}x{fh} x{n}  fish {int((xn - xt) * scale)}x{int((y1 - y0) * scale)} px  '
+          f'ped {(xn - xc) / L:.2f}  png {kb:.0f} KB/dir  decoded both dirs {tw * n * fh * 8 / 1024:.0f} KiB')
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('species', nargs='*')
+    ap.add_argument('--frames', type=int, default=6); ap.add_argument('--cut', default=os.path.join(HERE, 'cut'))
+    ap.add_argument('--out', default=os.path.join(HERE, 'out')); ap.add_argument('--grade', type=float, default=1.0)
+    a_ = ap.parse_args()
+    for nm in (a_.species or list(SPECIES)):
+        build(nm, a_)
