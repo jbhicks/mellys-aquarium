@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.15.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding
+' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -403,10 +403,11 @@ end sub
 
 ' Called when a queued (new species) job finishes.
 sub activateSpecies(ctx as object, key as string)
+    if ctx.visitCat.count() > 0 then notePeak(ctx)
     ctx.liveOrder.push(key)
     set = ctx.artSets[key]
     if set <> invalid then set.live = true
-    while ctx.liveOrder.count() > maxLiveSpecies()
+    while ctx.liveOrder.count() > liveCap(ctx)
         retireOldestSpecies(ctx)
     end while
 end sub
@@ -676,7 +677,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
     w = art.w
     h = art.h
     n = cat.group[0] + Rnd(cat.group[1] - cat.group[0] + 1) - 1
-    room = maxFish() - ctx.fish.count()
+    room = fishCap(ctx) - ctx.fish.count()
     if n > room then n = room
     if n < 1 then return
     dir = 1
@@ -930,6 +931,7 @@ sub behaviorPass(ctx as object, dt as float)
     end for
     octoScare(ctx)
     territoryPass(ctx)
+    visitorPass(ctx)
 end sub
 
 sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
@@ -2587,6 +2589,308 @@ sub hideSteer(ctx as object, f as object, t as object, dt as float)
     end if
 end sub
 
+' ---------- rare visitors (v0.17.0) ----------
+' Every 8-12 minutes one big visitor makes a slow pass across the tank: a
+' Hawaiian green sea turtle (honu), a spotted eagle ray (hihimanu) or a
+' whitetip reef shark (mano; more likely at night). Art is a pre-flipped
+' 6-frame sheet pair per visitor (palette PNGs); only the sheet for the pass
+' direction is decoded, and only for the visit: it is scaled and tinted for
+' its depth and the light into one new bitmap (raw dropped) and released
+' when the visitor has left. While a visit is pending or running the live
+' species cap drops from 5 to 4 (the oldest species' fish swim off), so the
+' visitor's ~0.6-0.9 MiB replaces a fish art set and the total stays flat.
+' Fish give the shark a wide berth and small prey hide; turtle and ray only
+' get a little room. The turtle may stop to nibble at the reef.
+
+' Seconds until the next visit (the demo variant patches this).
+function visitDelay(first as boolean) as float
+    if first then return 240.0 + Rnd(0) * 240.0
+    return 480.0 + Rnd(0) * 240.0
+end function
+
+function visitorCatalog() as object
+    return [
+        { name: "green sea turtle", file: "turtle", fw: 260, fh: 195, speed: 40.0, fps: 2.5, dayW: 1.0, nightW: 0.4, threat: 0.25, nibble: true },
+        { name: "spotted eagle ray", file: "eagle_ray", fw: 320, fh: 161, speed: 48.0, fps: 2.0, dayW: 0.9, nightW: 0.3, threat: 0.2, nibble: false },
+        { name: "whitetip reef shark", file: "whitetip", fw: 350, fh: 120, speed: 58.0, fps: 4.0, dayW: 0.5, nightW: 1.6, threat: 1.0, nibble: false }
+    ]
+end function
+
+' Reef tops the turtle can nibble at (720p, mouth position), clear of the
+' foreground rocks (z 36-38) so the turtle stays in front of everything.
+function nibbleSpots() as object
+    return [{ x: 628.0, y: 606.0 }, { x: 365.0, y: 562.0 }, { x: 470.0, y: 590.0 }]
+end function
+
+sub initVisitors(ctx as object)
+    ctx.visitCat = visitorCatalog()
+    ctx.visit = invalid
+    ctx.visitT = visitDelay(true)
+    ctx.visits = 0
+    ctx.visitPeak = 0
+    ctx.totalPeak = 0
+end sub
+
+' Fewer fish while a visitor is on screen: room to pass, and the frame
+' budget stays where it was (one big sprite in, three small ones out).
+function fishCap(ctx as object) as integer
+    if ctx.visit <> invalid then return maxFish() - 3
+    return maxFish()
+end function
+
+function liveCap(ctx as object) as integer
+    if ctx.visit <> invalid then return maxLiveSpecies() - 1
+    return maxLiveSpecies()
+end function
+
+function visitorBytes(ctx as object) as integer
+    v = ctx.visit
+    if v = invalid then return 0
+    n = 0
+    if v.raw <> invalid then n = n + bitmapBytes(v.raw)
+    if v.bm <> invalid and not v.bmIsRaw then n = n + bitmapBytes(v.bm)
+    if v.bm <> invalid and v.bmIsRaw and v.raw = invalid then n = n + bitmapBytes(v.bm)
+    return n
+end function
+
+' Everything the tank holds in art right now (for the peak).
+function artTotalBytes(ctx as object) as integer
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx)
+end function
+
+sub notePeak(ctx as object)
+    t = artTotalBytes(ctx)
+    if t > ctx.totalPeak then ctx.totalPeak = t
+    vb = visitorBytes(ctx)
+    if vb > ctx.visitPeak then ctx.visitPeak = vb
+end sub
+
+' Start a visit: choose who, and make room (cap 5 -> 4).
+sub startVisit(ctx as object, kind as integer)
+    night = ctx.lightBucket = 2
+    if kind < 0 then
+        tw = 0.0
+        for each c in ctx.visitCat
+            if night then tw = tw + c.nightW else tw = tw + c.dayW
+        end for
+        r = Rnd(0) * tw
+        kind = 0
+        for i = 0 to ctx.visitCat.count() - 1
+            c = ctx.visitCat[i]
+            if night then r = r - c.nightW else r = r - c.dayW
+            if r <= 0 then
+                kind = i
+                exit for
+            end if
+        end for
+    end if
+    cat = ctx.visitCat[kind]
+    dir = 1
+    if Rnd(2) = 1 then dir = -1
+    ctx.visit = { cat: cat, state: "prep", t: 0.0, dir: dir, raw: invalid, bm: invalid, bmIsRaw: false, regs: [], sprite: invalid, x: 0.0, y: 0.0, w: 0, h: 0, frame: 0, animPh: 0.0, hideT: 0.0, nib: invalid, nibT: 0.0 }
+    ' make room: retire the live species with the biggest art set (its fish
+    ' swim off, the set is freed when the last one has gone)
+    while ctx.liveOrder.count() > liveCap(ctx)
+        bi = 0
+        bb = -1
+        for i = 0 to ctx.liveOrder.count() - 1
+            st = ctx.artSets[ctx.liveOrder[i]]
+            if st <> invalid and st.bytes > bb then
+                bb = st.bytes
+                bi = i
+            end if
+        end for
+        key = ctx.liveOrder[bi]
+        ctx.liveOrder.delete(bi)
+        st = ctx.artSets[key]
+        if st <> invalid then
+            st.live = false
+            if st.refs = 0 then dropArtSet(ctx, key)
+        end if
+        for each f in ctx.fish
+            if f.art <> invalid and f.art.key = key then f.leaving = true
+        end for
+        print "[aquarium] visitor: making room, retiring "; key; " ("; int(bb / 1024); " KiB)"
+    end while
+    print "[aquarium] visitor: "; cat.name; " coming (live cap"; liveCap(ctx); ")"
+end sub
+
+' One unit of work per frame; returns when there is nothing to do.
+sub updateVisitor(ctx as object, dt as float, nowS as float)
+    v = ctx.visit
+    if v = invalid then
+        ctx.visitT = ctx.visitT - dt
+        if ctx.visitT <= 0 then startVisit(ctx, -1)
+        return
+    end if
+    v.t = v.t + dt
+    cat = v.cat
+    sc = ctx.scale
+    if v.state = "prep" then
+        ' wait for the retired species' art to be freed (or 75 s at most)
+        if (ctx.artSets.count() <= liveCap(ctx) and ctx.artJob = invalid and ctx.artQueue.count() = 0) or v.t > 75 then
+            suf = "_r.png"
+            if v.dir = -1 then suf = "_l.png"
+            v.raw = CreateObject("roBitmap", "pkg:/images/visitors/" + cat.file + suf)
+            if v.raw = invalid then
+                print "[aquarium] visitor: FAILED to load "; cat.file
+                endVisit(ctx)
+                return
+            end if
+            v.state = "skin"
+            notePeak(ctx)
+        end if
+        return
+    end if
+    if v.state = "skin" then
+        ' depth: near or mid; mid is scaled and hazed like mid fish
+        b = 0
+        if Rnd(0) < 0.3 then b = 1
+        v.bucket = b
+        bk = ctx.buckets[b]
+        lf = lightFactor(ctx.lightBucket)
+        col = coolDim(bk.tint, lf)
+        if b = 0 and col = &HFFFFFFFF then
+            v.bm = v.raw
+            v.bmIsRaw = true
+            v.w = cat.fw
+            v.h = cat.fh
+        else
+            v.w = int(cat.fw * bk.scale + 0.5)
+            v.h = int(cat.fh * bk.scale + 0.5)
+            v.bm = scaledSheet(v.raw, 6, cat.fw, cat.fh, v.w, v.h, col)
+            notePeak(ctx)
+        end if
+        v.raw = invalid
+        v.regs = frameRegions(v.bm, 6, v.w, v.h)
+        ' enter off-screen; y band by depth
+        ' open water above the reef (top-left y; the reef top is ~0.58 H)
+        if b = 0 then
+            v.y = ctx.H * (0.10 + Rnd(0) * 0.22)
+            z = 35
+        else
+            v.y = ctx.H * (0.10 + Rnd(0) * 0.24)
+            z = 21
+        end if
+        v.y0 = v.y
+        if v.dir = 1 then v.x = -v.w - 20.0 else v.x = ctx.W + 20.0
+        v.speed = cat.speed * sc * bk.speed * (0.9 + Rnd(0) * 0.2)
+        v.sprite = ctx.compositor.NewSprite(int(v.x), int(v.y), v.regs[0], z)
+        ' the turtle may stop at the reef for a nibble (daytime, near only)
+        if cat.nibble and b = 0 and ctx.lightBucket < 2 and Rnd(0) < 0.7 then
+            spots = nibbleSpots()
+            v.nib = spots[Rnd(spots.count()) - 1]
+            v.nib = { x: v.nib.x * sc, y: v.nib.y * sc, phase: 0 }
+        end if
+        v.state = "pass"
+        ctx.visits = ctx.visits + 1
+        notePeak(ctx)
+        dName = "near"
+        if b = 1 then dName = "mid"
+        print "[aquarium] visitor: "; cat.name; " passes ("; dName; ", dir"; v.dir; ") visitorKiB="; int(visitorBytes(ctx) / 1024); " totalKiB="; int(artTotalBytes(ctx) / 1024)
+        return
+    end if
+    ' ---- the pass ----
+    vx = v.dir * v.speed
+    animRate = cat.fps
+    ty = v.y0 + Sin(v.t * 0.35) * 18 * sc
+    n = v.nib
+    if n <> invalid then
+        ' mouth sits at the front of the frame, 45 % down
+        mouthX = v.x + v.w * 0.5 + v.dir * v.w * 0.46
+        if n.phase = 0 and Abs(mouthX - n.x) < 320 * sc and (n.x - mouthX) * v.dir > 0 then n.phase = 1
+        if n.phase = 1 then
+            ' glide down to the reef top, slowing
+            ty = n.y - v.h * 0.45
+            d = (n.x - mouthX) * v.dir
+            vx = v.dir * v.speed * (0.2 + 0.8 * d / (320 * sc))
+            if d < 6 * sc then
+                n.phase = 2
+                v.nibT = 0.0
+                print "[aquarium] visitor: honu nibbles at the reef"
+            end if
+            v.y = v.y + (ty - v.y) * dt * 1.2
+        else if n.phase = 2 then
+            vx = 0.0
+            animRate = 0.8
+            v.nibT = v.nibT + dt
+            v.y = v.y + (n.y - v.h * 0.45 + Sin(v.nibT * 3.0) * 2 * sc - v.y) * dt * 2.0
+            if v.nibT > 5.0 then
+                n.phase = 3
+                v.y0 = ctx.H * (0.12 + Rnd(0) * 0.15)
+            end if
+        else
+            v.y = v.y + (ty - v.y) * dt * 0.5
+        end if
+    else
+        v.y = v.y + (ty - v.y) * dt * 0.8
+    end if
+    v.x = v.x + vx * dt
+    v.animPh = v.animPh + dt * animRate
+    while v.animPh >= 6
+        v.animPh = v.animPh - 6
+    end while
+    fi = int(v.animPh)
+    if fi <> v.frame then
+        v.frame = fi
+        v.sprite.SetRegion(v.regs[fi])
+    end if
+    v.sprite.MoveTo(int(v.x), int(v.y))
+    ' small prey hide when the shark is about
+    if cat.threat >= 1.0 then
+        v.hideT = v.hideT - dt
+        if v.hideT <= 0 and v.x > -v.w and v.x < ctx.W then
+            v.hideT = 1.5
+            hideNear(ctx, v.x + v.w * 0.5, v.y + v.h * 0.5, 340 * sc)
+        end if
+    end if
+    if (v.dir = 1 and v.x > ctx.W + 20) or (v.dir = -1 and v.x < -v.w - 20) or v.t > 150 then endVisit(ctx)
+end sub
+
+sub endVisit(ctx as object)
+    v = ctx.visit
+    if v = invalid then return
+    if v.sprite <> invalid then v.sprite.Remove()
+    print "[aquarium] visitor: "; v.cat.name; " gone, art dropped (visitPeakKiB="; int(ctx.visitPeak / 1024); ")"
+    v.sprite = invalid
+    v.regs = []
+    v.bm = invalid
+    v.raw = invalid
+    ctx.visit = invalid
+    ctx.visitT = visitDelay(false)
+end sub
+
+' Fish make room for the visitor (from behaviorPass, after the fear reset).
+sub visitorPass(ctx as object)
+    v = ctx.visit
+    if v = invalid then return
+    if v.sprite = invalid then return
+    sc = ctx.scale
+    cx = v.x + v.w * 0.5
+    cy = v.y + v.h * 0.5
+    th = v.cat.threat
+    R = (v.w * 0.55 + 60 * sc)
+    if th >= 1.0 then R = R + 150 * sc
+    for each f in ctx.fish
+        if not f.calm and f.bucket <= 1 then
+            dx = f.cx - cx
+            dy = f.cy - cy
+            if Abs(dx) < R and Abs(dy) < R then
+                d = Sqr(dx * dx + dy * dy) + 1.0
+                if d < R then
+                    k = (1.0 - d / R) * th
+                    if f.prey and th >= 1.0 then k = k * 1.4
+                    if k > 1.0 then k = 1.0
+                    if k > f.fear then f.fear = k
+                    acc = 420 * sc * k
+                    f.fearX = f.fearX + (dx / d) * acc
+                    f.fearY = f.fearY + (dy / d) * acc * 0.8
+                end if
+            end if
+        end if
+    end for
+end sub
+
 ' ---------- camouflage octopus (v0.14.0) ----------
 ' A he'e (day octopus) lives on the front rock face (fg_right). Most of the
 ' time it is camouflaged: a rock-coloured copy of its silhouette baked from
@@ -2998,7 +3302,12 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
         line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
     end if
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb) / 1024)).trim()
+    vb = visitorBytes(ctx)
+    notePeak(ctx)
+    vs = "none"
+    if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
+    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -3040,7 +3349,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.16.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3093,6 +3402,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
+        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
@@ -3161,6 +3471,7 @@ sub runAquarium()
     initPlankton(ctx, 26)
     initFeeding(ctx)
     initTerritory(ctx)
+    initVisitors(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0
@@ -3214,7 +3525,7 @@ sub runAquarium()
 
         ' population management
         spawnTimer = spawnTimer - dt
-        if spawnTimer <= 0 and ctx.fish.count() < maxFish() then
+        if spawnTimer <= 0 and ctx.fish.count() < fishCap(ctx) then
             spawnFish(ctx, true)
             spawnTimer = spawnDelay()
             ' fish swim across and exit freely, so keep the tank lively by
@@ -3229,7 +3540,7 @@ sub runAquarium()
         end if
         speciesTimer = speciesTimer - dt
         if speciesTimer <= 0 then
-            addSpecies(ctx)
+            if ctx.visit = invalid then addSpecies(ctx)
             speciesTimer = speciesDelay()
         end if
         dayTimer = dayTimer - dt
@@ -3334,6 +3645,7 @@ sub runAquarium()
         updateOctopus(ctx, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
+        updateVisitor(ctx, dt, nowS)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
         ' the minute changes, and always before this frame's draws

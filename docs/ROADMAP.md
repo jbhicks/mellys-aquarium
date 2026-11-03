@@ -212,7 +212,17 @@ Plant fixes + caustics (v0.12.0), done:
   once clear of its edge, wait 2.5-5 s, rise and pop back in front. Grazing
   now uses side spots on rock faces (nose-down dip, body beside the rock).
   No new art. Still to do: triggerfish fin flaring.
-- **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
+- [x] **Rare visitors** (v0.17.0): every 8-12 min (first after 4-8 min) one
+  photo-real visitor makes a slow pass at near or mid depth, entering and
+  leaving off-screen: honu (green sea turtle, 6-frame flipper stroke, may
+  stop to nibble at the reef by day), hihimanu (spotted eagle ray, gentle
+  6-frame wing flap) or mano (whitetip reef shark, smooth tail sweep; the
+  likeliest visitor at night). Fish give the shark a wide berth and small
+  prey hide; turtle and ray get a little room. Art is pre-flipped palette
+  PNGs; only the needed direction is decoded, for the visit only. During a
+  visit the live species cap drops 5 -> 4 (the biggest set is retired first)
+  and the fish cap 16 -> 13. Still to do: turtle resting on the sand at
+  night, rays in pairs.
 - **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
   sleep in the reef at night while nocturnal hunters emerge.
 - [x] **Caustics**: animated sunlight caustics over the sand and lower reef
@@ -331,11 +341,14 @@ Plant fixes + caustics (v0.12.0), done:
   approximation, site lat/lon in the manifest, default Phoenix) and a deeper
   blue / indigo / violet palette (v0.15 values: day top 22B8DC mid 0E72BC bot
   032A56; dawn F4A28C 5DB7C6 0C3A63; night 0C1236 070B26 020410; sunset bot
-  1C1250; fixed hours dawn 6.75, sunset 18.25-19.25, night 20.5). Awaiting
-  on-device check.
-- [ ] Next: rest of Phase 7 (rare
-  visitors, night behavior), then Phase 8 creature variety and Phase 9
-  easter eggs
+  1C1250; fixed hours dawn 6.75, sunset 18.25-19.25, night 20.5). On device,
+  33 fps.
+- [ ] v0.17.0 — Phase 7 part 5: rare visitors (honu, hihimanu, mano), lazy
+  art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
+  for zip room. Awaiting on-device check.
+- [ ] Next: rest of Phase 7 (bottom dwellers and night behavior; reef
+  whitetip already landed with the visitors), then Phase 8 creature variety
+  and Phase 9 easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
