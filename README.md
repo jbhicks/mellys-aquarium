@@ -1,81 +1,105 @@
 # Aquarium
 
-An open aquarium screensaver for Roku, inspired by the SereneScreen Marine
-Aquarium classic (Roku's "Aquatic Life" screensaver, retiring Dec 1, 2026).
-No copyrighted assets: all art is procedural (math only).
+An open aquarium screensaver for Roku: a sunlit **Hawaiian reef** with photo-real
+fish, a living reef, and a day/night cycle that follows the real sun. It replaces
+Roku's "Aquatic Life" screensaver (the SereneScreen Marine Aquarium classic),
+which retires on Dec 1, 2026.
 
-Fish (v0.7.0) are 11 Hawaiian reef species (yellow tang, moorish idol,
-humuhumu, raccoon and ornate butterflyfish, saddle wrasse, parrotfish,
-anthias, stripebelly puffer, convict and achilles tangs) pre-rendered
-offline by `tools/fish-render` into 4-frame swim-cycle sprite sheets
-(`images/fish/`, right-facing plus pre-flipped left-facing). On the Roku they
-are only moved and frame-stepped: anthias school tightly, tangs loosely,
-parrotfish scatter schools, butterflies travel in pairs, and fish swim in
-from the edges and leave freely. Three depth layers (near / mid / far, far
-smaller and tinted toward the water), a day/night cycle from local time
-with fish dimmed at night, bubbles, marine snow and night bioluminescence.
+![Aquarium v0.17.0](docs/devlog/15-tank-v0.17.jpg)
 
-The reef (v0.8.0) is pre-rendered scenery from `tools/fish-render/scenery`
-(`images/scenery/` + `manifest.json`):
-- A background reef and a sand floor with ripples.
-- A midground reef and left/right foreground rock outcrops with coral
-  (cauliflower, lobe, finger, montipora, brain, sea fans, urchins).
-- Swaying limu, sea grass and an anemone.
+- **[docs/DEVLOG.md](docs/DEVLOG.md):** the development blog, which tells how this went
+  from math-drawn ovals to a photo-real reef in 17 versions.
+- **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
+  preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
 
-Fish swim between the layers: far fish pass behind the midground reef, and
-near fish pass in front of it but behind the foreground rocks. Every layer
-gets its own night tint, and bubbles rise from vents in the reef.
+## Features (v0.17.0)
 
-Built on the classic 2D API (`roScreen` + `roCompositor`) so it runs both on
-real Roku hardware and in the [brs-engine](https://github.com/lvcabral/brs-engine)
+- **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
+  - The fish are photo-real: generated from Wikimedia Commons reference photos,
+    chroma-keyed, and warped offline into 6-frame swim loops.
+  - Species: yellow tang, moorish idol, humuhumu, raccoon and ornate butterflyfish,
+    saddle wrasse, parrotfish, anthias, stripebelly puffer, convict and achilles tangs.
+  - They swim at near, mid and far depths, and the far fish pass behind the
+    midground reef.
+  - Fish enter from one edge and leave from the other.
+- **Reef:** a pre-rendered reef of lava rock, coral and rippled sand.
+  - Photo limu, sea grass and glass anemones grow out of the rock and sway in
+    the surge.
+  - Animated caustics light the sand.
+- **Light:** dawn, day, sunset, dusk and night follow the **real sunrise and
+  sunset** for the site set in the manifest (`aquarium_lat` / `aquarium_lon`,
+  Phoenix by default).
+  - The palette runs deep blue and indigo, with a moonbeam at night.
+  - Marine snow by day; faint bioluminescence at night.
+- **Behaviors:**
+  - Fish have traits; they school and flee from predators.
+  - Wrasse and humuhumu make predator dashes.
+  - A camouflage **octopus** sits hidden on the rock and reveals itself.
+  - A **cleaning station** where a Hawaiian cleaner wrasse services clients.
+  - Grazing, parrotfish sand puffs, plankton picks and drifting food clouds.
+  - **Territory** guards chase intruders off, and anthias **hide** behind the reef.
+- **Rare visitors** come every 8–12 minutes: a **honu** (green sea turtle), a
+  **hihimanu** (spotted eagle ray) and a **mano** (whitetip reef shark). The shark
+  is more likely at night.
+- **Performance:** runs at the 33 fps cap on a Roku Streaming Stick Plus
+  (3830R, Roku OS 15.3.4), measured on device through v0.16.0. The zip is about
+  3.4 MB, under the 3.5 MB budget.
+
+It is built on the classic 2D API (`roScreen` + `roCompositor`), so it runs both
+on real Roku hardware and in the [brs-engine](https://github.com/lvcabral/brs-engine)
 simulator.
 
 ## Layout
 
-- `manifest` — channel manifest (screensaver entry, HD/FHD)
-- `source/main.brs` — the whole screensaver (`RunScreenSaver` / `RunUserInterface`)
-- `images/` — generated icons and splash screens (`tools/make_images.py`)
-- `images/fish/` — fish sprite sheets `<species>_r.png` / `<species>_l.png`
-- `images/scenery/` — reef layers, sway sheets and `manifest.json`
-  (positions, draw order, sprite placements, night tints)
-- `tools/fish-render/scenery/` — offline reef scenery renderer
-  (`build_scene.py`, output in `scenery/out/`, copy to `images/scenery/`)
-- `tools/fish-render/` — offline fish renderer (see its README) and
-  `make_sheets.py`, which renders, downscales to on-screen size and writes
-  `images/fish/`
-- `tools/package.py` — builds `dist/aquarium.zip` for sideloading
-- `tools/make_images.py` — regenerates the PNG art
+- `manifest`: the channel manifest (public screensaver, HD/FHD, site lat/lon).
+- `source/main.brs`: the whole app (`RunScreenSaver` / `RunUserInterface`). The
+  section map is in [HANDOFF §4](docs/HANDOFF.md#4-repo-layout).
+- Art:
+  - `images/fish/`: fish sheets `<species>_r.png` plus a pre-flipped `_l.png`.
+  - `images/scenery/`: reef layers, sway sheets, caustics and `manifest.json`.
+  - `images/octopus/`: octopus art.
+  - `images/visitors/`: rare visitor sheets.
+- Art pipelines:
+  - `tools/fish-photo/`: the photo-real pipeline (`cutout.py`, `swim.py`).
+    Subfolders hold plants, the octopus and the visitors. `PROMPTS.md` has the
+    prompts and `REFERENCES.md` has the Commons references and licenses.
+  - `tools/fish-render/`: the earlier procedural fish renderer. Its
+    `scenery/` subfolder is the reef renderer.
+- Build and test tools:
+  - `tools/sim/`: brs-node demo variants and screenshot helpers.
+  - `tools/package.py`: builds `dist/aquarium.zip`.
+  - `tools/make_images.py`: icons and splash.
 
 ## Develop
 
 ```bash
-# lint / syntax check
-npx -p brighterscript bsc --project bsconfig.json
-
-# run locally in the simulator (ASCII screen mode)
-npx brs-node dist/aquarium.zip -a 100
-
-# package for sideload
-python tools/package.py
-
-# regenerate fish sprite sheets (Python 3 + numpy, Pillow, scipy)
-cd tools/fish-render && python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python make_sheets.py        # render 4 frames -> downscale -> ../../images/fish
-.venv/bin/python scenery/build_scene.py && cp scenery/out/* ../../images/scenery/   # reef (~80 s)
+# Node >= 22 (brs-node 2.6.2)
+npx -p brighterscript bsc --project bsconfig.json   # lint
+python3 tools/package.py                            # -> dist/aquarium.zip (keep <= 3.5 MB)
+npx brs-node dist/aquarium.zip -a 100               # headless simulator run (stats on stdout)
 ```
+
+Pipelines for regenerating the art are covered in
+[HANDOFF §9](docs/HANDOFF.md#9-asset-pipelines) and the READMEs under `tools/`.
+Note that brs-node over-brightens low-alpha layers such as the caustics, so judge
+those on a TV.
 
 ## Install on a Roku
 
-1. Enable developer mode on the Roku (Home ×3, Up ×2, Right, Left, Right,
-   Left, Right), set a web password.
-2. Open `http://<roku-ip>/`, sign in as `rokudev`, upload `dist/aquarium.zip`.
-3. Select it: Settings → Theme → Screensavers → Aquarium.
+1. Enable developer mode on the Roku: press Home ×3, Up ×2, Right, Left, Right,
+   Left, Right, then set a web password.
+2. Open `http://<roku-ip>/`, sign in as `rokudev`, and upload `dist/aquarium.zip`.
+   You can also script it:
+   `curl --digest -u "rokudev:$ROKU_DEV_PASSWORD" -F mysubmit=Install -F archive=@dist/aquarium.zip http://<roku-ip>/plugin_install`
+3. Make it the screensaver: Settings → Theme → Screensavers → Aquarium.
 
-Any key press exits the screensaver.
+Any key press exits the screensaver. The debug console is at
+`telnet <roku-ip> 8085`; a `[aquarium] stats` line prints every 60 s.
 
 ## Docs
 
-- [docs/ROADMAP.md](docs/ROADMAP.md) — the plan: 3D-look fish, swim
-  animation, coral/rocks/sand, creature behavior
-- [docs/DEVNOTES.md](docs/DEVNOTES.md) — architecture, BrightScript gotchas,
-  device inventory, deploy/debug commands
+- [docs/DEVLOG.md](docs/DEVLOG.md): the development blog.
+- [docs/HANDOFF.md](docs/HANDOFF.md): the agent and developer handoff.
+- [docs/ROADMAP.md](docs/ROADMAP.md): the plan and status, Phases 1–9, and art direction.
+- [docs/DEVNOTES.md](docs/DEVNOTES.md): architecture, BrightScript gotchas, device
+  inventory, and deploy and debug commands.

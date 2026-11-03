@@ -1,0 +1,442 @@
+# Building a Hawaiian reef for a Roku stick: the Aquarium dev log
+
+*One long day, Monday, Nov 2, 2026, from 10:42 AM to about 8 PM Arizona time (MST). Seventeen versions and fifteen stacked pull requests. A tank that went from math-drawn ovals to a photo-real reef with turtles, an octopus and a shark.*
+
+Joshua Hicks owns this project and is its art director. He tested every build on a real TV and sent back short, sharp feedback ("Atari-looking", "too hot pink", "that's OK for sunset"). The dev team wrote the code, generated the art and pushed builds to the Roku. This is the story of how the software grew, what went wrong, and what we learned about drawing a living reef on a $30 streaming stick.
+
+All times are Arizona time (MST, UTC-7). Commit times come from `git log`; PR times come from GitHub. Numbers marked *(sim)* are from the brs-node simulator on the dev box. Numbers marked *(device)* were read from the debug console on Melly's Roku. When a number was never measured, this log says so.
+
+---
+
+## Contents
+
+1. [The brief](#1-the-brief)
+2. [Day zero: a procedural tank (v0.1–v0.4.0)](#2-day-zero-a-procedural-tank-v01v040)
+3. [The reboot (v0.4.1, PR #1)](#3-the-reboot-v041-pr-1)
+4. [The speed pass (v0.4.2, PR #2)](#4-the-speed-pass-v042-pr-2)
+5. [Neon glow, and why it went away (v0.5.0–v0.6.1, PRs #3–#4)](#5-neon-glow-and-why-it-went-away-v050v061-prs-34)
+6. ["Atari-looking": pre-rendered fish (v0.7.0, PR #5)](#6-atari-looking-pre-rendered-fish-v070-pr-5)
+7. [A reef to swim through (v0.8.0–v0.8.2, PR #6)](#7-a-reef-to-swim-through-v080v082-pr-6)
+8. [Diminishing returns on procedural fish (v0.9.0, PR #7)](#8-diminishing-returns-on-procedural-fish-v090-pr-7)
+9. [Photo-real fish (v0.10.0, PR #8)](#9-photo-real-fish-v0100-pr-8)
+10. [Photo plants that grow out of rock (v0.11.0, PR #9)](#10-photo-plants-that-grow-out-of-rock-v0110-pr-9)
+11. [Caustics, and a wish list from Joshua (v0.12.0, PR #10)](#11-caustics-and-a-wish-list-from-joshua-v0120-pr-10)
+12. [The TV that kept turning off (v0.12.1)](#12-the-tv-that-kept-turning-off-v0121)
+13. ["Ombre" caustics and a brain for every fish (v0.13.0, PR #11)](#13-ombre-caustics-and-a-brain-for-every-fish-v0130-pr-11)
+14. [The octopus, paid for with half a reef (v0.14.0, PR #12)](#14-the-octopus-paid-for-with-half-a-reef-v0140-pr-12)
+15. [Cleaning station and feeding (v0.15.0, PR #13)](#15-cleaning-station-and-feeding-v0150-pr-13)
+16. [Territory, hiding, and the real sun (v0.16.0, PR #14)](#16-territory-hiding-and-the-real-sun-v0160-pr-14)
+17. [Rare visitors (v0.17.0, PR #15)](#17-rare-visitors-v0170-pr-15)
+18. [Version timeline](#18-version-timeline)
+19. [Engineering lessons](#19-engineering-lessons)
+20. [What's next](#20-whats-next)
+
+---
+
+## 1. The brief
+
+Roku is retiring its built-in "Aquatic Life" screensaver (the SereneScreen Marine Aquarium classic) on Dec 1, 2026. Joshua wanted a replacement he owns outright, with no copyrighted art, that runs as a real system screensaver on the Rokus in his house. The main target was **Melly's Roku**: a Roku Streaming Stick Plus 3830R on Roku OS 15.3.4, plugged into an LG TV and powered from the TV's USB port. It is the slowest box in the house, so whatever runs well there runs well everywhere.
+
+We had to work inside the classic 2D BrightScript API (`roScreen` + `roCompositor`). That was a choice: it runs on every Roku and in the open-source [brs-engine](https://github.com/lvcabral/brs-engine) simulator, so we could test on the dev box before every sideload. SceneGraph would have been the "modern" route, but it is heavier and much harder to simulate.
+
+The art direction showed up early, in Joshua's words: **snorkeling in Hawaii**. The color should come from the fish, the coral and the plants, not from glow effects. Fish should come and go freely, swimming in from one edge and out the other the way they do on a real reef, rather than pacing in a glass box. Over the day that grew into a short list of preferences, which the [handoff doc](HANDOFF.md) collects.
+
+## 2. Day zero: a procedural tank (v0.1–v0.4.0)
+
+![The procedural tank, v0.4.x](devlog/01-procedural-v0.4.jpg)
+*The procedural tank (simulator snapshot taken just before the v0.4.2 speed pass). Every fish is drawn on the device from ellipses, triangles and gradients.*
+
+The first commit (10:42 AM) was a complete procedural tank:
+- fish built at runtime from ellipses and triangles with `DrawLine` scanlines;
+- bubbles, swaying seaweed made of line segments, a sand bed, light rays;
+- a wandering clock.
+
+In about an hour and a quarter it gained:
+- **v0.2:** procedural species traits and population churn, so species come and go.
+- **v0.3.0:** "3D-look" rendering: gradient bodies with a rim, a specular highlight, alpha fins, torpedo/disc/round body archetypes, fan/fork/lyre tails, eye shine.
+- **v0.3.1:** hardening for out-of-bounds drawing coordinates.
+- **v0.4.0 (11:58 AM):** Hawaiian species (yellow tang, anthias, parrotfish, raccoon butterflyfish, humuhumu, wrasse, moorish idol with a dorsal whip, puffer), pattern bands and eye masks, boids-lite schooling, a scatter response to big fish, and fish blowing bubbles.
+
+v0.3.0 and v0.4.0 were sideloaded to Melly's Roku. That is where the first real problem appeared.
+
+Some BrightScript lessons from this stage are now in [DEVNOTES](DEVNOTES.md):
+- identifiers are case-insensitive, so a local `w` silently overwrites `W`;
+- `DrawEllipse` isn't portable;
+- `roDateTime.ToLocalTime()` takes no arguments;
+- `(r*256+g)*65536` overflows a signed 32-bit integer, so colors have to be built with shifts.
+
+## 3. The reboot (v0.4.1, PR #1)
+
+About **15 minutes** into both v0.3.0 and v0.3.1, the Streaming Stick **hard-rebooted**. There was no BrightScript crash on the debug console (port 8085). The box just went down. Hardening the drawing in v0.3.1 didn't help.
+
+We traced every `roBitmap`, `roRegion` and `roSprite` and found no strict leak: despawned fish called `Remove()`, and every reference was dropped. The problem was **texture churn**. Each new fish allocated two new alpha bitmaps, up to about 270×130 px at FHD, and a fish spawned every 1.5–5 s. Over 15 minutes that is hundreds of bitmaps allocated and freed in graphics memory, and we don't control when the firmware reclaims them.
+
+The fix was a **bitmap pool**:
+- fish art is shared per species × size bucket (4 buckets), ref-counted, with LRU eviction above 20 entries;
+- churn went down: spawns every 4–10 s, lifetimes 50–100 s, a new species every 90–150 s;
+- per-frame allocations were removed (school aggregates, the clock string);
+- a `[aquarium] stats` line now prints on the debug console every 60 s with memory level and available KiB;
+- the app listens for `roAppMemoryNotificationEvent` and flushes unused art when memory runs low.
+
+That stats line became the most important tool of the whole project. Every later version added fields to it.
+
+*Verification:* the PR text calls this "pending device verification." Later builds (v0.7.0 onward) ran on the stick well past the 15-minute mark: v0.7.0 ran 19 minutes before it was closed from the remote, and the watcher log shows long runs after that. So the reboot pattern did not come back. The Roku did restart once at about 1:56 PM, cause unknown. Another restart at 5:22 PM was the one Joshua was asked to do (see §12). We never ran a formal before/after A/B test on the reboot itself.
+
+## 4. The speed pass (v0.4.2, PR #2)
+
+The procedural tank cost about **580 draw operations per frame** at 1080p, because each seaweed strand alone was dozens of `DrawLine` calls. The speed pass rebuilt the frame:
+1. **Render at 1280×720** and let the Roku scale to the panel. All layout already scaled off `H / 720`.
+2. **Bake the seaweed** into 20-frame sway strips once at startup, then step sprites through them.
+3. **Draw the background as an opaque blit** with alpha off, then `compositor.DrawAll()`. That is the pattern Roku's performance notes recommend.
+4. **Make the clock a sprite** that is re-rendered once a minute, before `DrawAll()`.
+5. **Add `fps` to the stats line.** The loop sleeps to about 30 ms per frame, so **33 fps is the ceiling**. That number became our performance target for every version after.
+
+That brought the frame to about **50 blits**. This version also introduced the rule we followed for the rest of the day: **on Roku OS 16, never modify a bitmap after it has been drawn**. Any change goes into a *new* bitmap.
+
+## 5. Neon glow, and why it went away (v0.5.0–v0.6.1, PRs #3–#4)
+
+![v0.5.0 neon glow](devlog/02-neon-glow-v0.5.jpg)
+*v0.5.0: species-matched neon halos and drifting glowing plankton.*
+
+v0.5.0 tried a "neon" look:
+- elliptical halos behind every fish in a hue matched to the species;
+- 54 drifting plankton specks and 6 soft orbs that twinkle;
+- everything baked once with non-overlapping `DrawRect` scanline rings, so each pixel is written exactly once.
+
+The same PR fixed a "thin tank": the new slower spawning had dropped the population to about 5 fish. The fix made non-schooling fish **turn around at the edges** until they aged out, and spawned faster when the tank was low.
+
+v0.6.0 added the **day/night cycle** from local time:
+- dawn, day, sunset and night palettes blended with smoothstep;
+- a moonbeam at night, dimmed fish, and glow strongest at night;
+- the background is **double-buffered**: the back buffer re-renders one 48-row band per frame, then swaps with the front;
+- a light bucket bakes dimming into new fish bitmaps.
+
+![v0.6 day/night phases](devlog/03-day-night-v0.6.jpg)
+*v0.6.0 phases from simulator builds pinned to an hour: dawn, day (top); sunset, night (bottom).*
+
+Then came Joshua's first major art call. The neon halos were not what he wanted. The reef should look like **snorkeling in Hawaii**: color from the fish and coral, not glow. He also didn't like fish turning around at the edges. They should **come and go freely**. So v0.6.0 reverted the edge turning (fixing the population with livelier respawn instead), and **v0.6.1 removed the halos and neon orbs**. Daytime particles became faint neutral marine snow, and night got a sparse blue-green bioluminescent sparkle.
+
+> Note: PR #4's description still talks about halo intensity per phase. That was v0.6.0. The v0.6.1 commit on the same branch removed them, so the PR body is stale.
+
+## 6. "Atari-looking": pre-rendered fish (v0.7.0, PR #5)
+
+Joshua's verdict on the procedural fish was blunt: they looked **"Atari-looking."** Drawing a fish from ellipses on the device is cheap, but no amount of gradient tuning makes it look alive.
+
+So we moved the art offline. `tools/fish-render/` is a Python renderer (numpy, scipy, Pillow) that builds each of the 11 species as a shaded 3D-ish body with patterns, fins and eyes, and renders a **4-frame swim cycle**. The Roku only moves sprites and steps frames.
+
+The first batch was too big on the TV. Joshua asked for smaller fish, so the sheets were downscaled to **75–150 px wide at 720p (about 6–12 % of the screen)**.
+
+Two Roku facts shaped the format:
+- **`roScreen` cannot mirror.** `DrawScaledObject` needs a positive scale, and `DrawTransformedObject` only rotates. So every species ships a right-facing sheet `_r.png` and a **pre-flipped** `_l.png`. (A fallback mirrors at load time with 1-px column copies, but it costs memory and startup time.)
+- **Depth buckets instead of free scaling.** Each live species gets an *art set*: near (native), mid (0.76×, light water tint) and far (0.54×, blue-green tint, slower, lower z), in both directions. Sets are built in staged steps, one per frame. No bitmap is created per spawn, and at most **5 species are live** at once.
+
+![v0.7.0 pre-rendered fish](devlog/04-prerendered-fish-v0.7.jpg)
+*v0.7.0: pre-rendered sprites over the old procedural backdrop.*
+
+This was the first build we watched continuously on the device: v0.7.0 ran **19 minutes** on Melly's Roku with no reboot before it was closed from the remote (2:25 PM). Around 2:30 PM we started a **watcher** on Joshua's Windows desktop (`roku-watch.ps1`). It polls the Roku's ECP every 30 s and logs which app is active, which later became important evidence (§12).
+
+## 7. A reef to swim through (v0.8.0–v0.8.2, PR #6)
+
+![v0.8.0 reef scenery](devlog/05-reef-scenery-v0.8.0.jpg)
+*v0.8.0, the first pre-rendered reef: fish now swim between layers.*
+
+A flat sand strip doesn't feel like a reef. v0.8.0 added a pre-rendered reef from `tools/fish-render/scenery/`:
+- a background reef and rippled sand, **baked into the double-buffered background** so they cost no per-frame draws;
+- a midground reef and left/right foreground outcrops as compositor sprites;
+- swaying limu, sea grass and an anemone.
+
+The draw order puts **far fish behind the midground reef** and near fish in front of it but behind the foreground rocks. That one change did more for depth than any shading. Each layer has its own night tint, re-tinted into new bitmaps one step per frame on a light change.
+
+**Device: 33 fps at about 79 draws per frame** (2:46 PM).
+
+Two polish passes followed the same afternoon:
+- **v0.8.1:** lighter rocks with coralline, turf and sand dusting; lumpy lobe coral; whorled montipora; real sea fans; fuller anemone.
+- **v0.8.2:** Joshua said the rocks looked **"AI generated."** We rebuilt the rock as **fractured lava shelves** with overhangs and undercuts, overgrowth that follows surface orientation, and corals grown *into* the rock rather than stuck on it. The anemone, which had been sitting on a strange platform, moved into a crevice as glass anemones. A **12-frame surge sway** loop replaced the old ping-pong.
+
+![Rock rebuild](devlog/06-rock-rebuild-v0.8.2.jpg)
+*Rock before/after the v0.8.2 realism rebuild (offline preview).*
+
+**Device: v0.8.2 ran at 33 fps** (3:26 PM). Our own honest assessment at the time: at full screen the rock improvement was only moderate. Procedural rock has a ceiling too.
+
+## 8. Diminishing returns on procedural fish (v0.9.0, PR #7)
+
+![Fish realism pass](devlog/07-fish-realism-v0.9.jpg)
+*Before/after of the v0.9 realism pass (offline renderer output).*
+
+v0.9.0 pushed the procedural renderer as far as it would go:
+- countershading, edge occlusion, blue-green water bounce, wet sheen;
+- iridescence on the wrasse and parrotfish;
+- fin rays that clear toward the edge, bigger eyes with catchlights;
+- per-species fixes;
+- a **6-frame** swim cycle (was 4).
+
+**Device: 33 fps** (3:38 PM). The realism gain was real but **only moderate**. It was the clearest sign that the renderer itself was the limit.
+
+## 9. Photo-real fish (v0.10.0, PR #8)
+
+This is the version where the tank stopped looking like a game.
+
+**The pipeline** (`tools/fish-photo/`):
+1. For each species we pulled **real reference photos from Wikimedia Commons** (searched by scientific name; full list in [`tools/fish-photo/REFERENCES.md`](../tools/fish-photo/REFERENCES.md)).
+2. With those as references, we **generated** one photoreal, exact side-profile image per species on a **solid key color** (magenta for most, green for the achilles tang and anthias). Prompts are in [`tools/fish-photo/PROMPTS.md`](../tools/fish-photo/PROMPTS.md).
+3. **`cutout.py`** keys it out:
+   - a quadratic fit of the background color;
+   - a projection matte that gives soft edges fractional alpha, plus translucent fins;
+   - color decontamination and despill;
+   - a ~1 px feather.
+
+   The generator returns a crimson-magenta of about `#C8147A`, not a pure `#FF00FF`, and the keyer was built to cope with that.
+4. **`swim.py`** warps the still into a seamless **6-frame swim loop**:
+   - a traveling wave that grows toward the tail;
+   - caudal-fin foreshortening;
+   - dorsal and anal fin flutter;
+   - pectoral rowing for wrasse, parrotfish and puffer.
+
+   It downscales with premultiplied Lanczos and applies a mild reef grade.
+
+The sheets drop into the same format as v0.9, so the change to `main.brs` was just the version number. The zip got *smaller* (3.26 → 2.92 MB).
+
+![Photo-real fish lineup](devlog/08-photo-fish-lineup-v0.10.jpg)
+*v0.9.0 rendered fish vs v0.10.0 photo-real fish, at in-game size on the reef (top two rows) and at 2× (alternating rows below).*
+
+**Device: 33 fps** (4:01 PM).
+
+## 10. Photo plants that grow out of rock (v0.11.0, PR #9)
+
+Next to photo fish, the low-poly procedural plants now looked fake. v0.11.0 replaced them with generated photoreal Hawaiian limu:
+- Sargassum, Halimeda, Codium, Padina;
+- Halophila-style sea grass;
+- glass anemones (*Aiptasia*).
+
+They are keyed with `cutout.py --no-fill`, so the gaps between fronds stay open.
+
+What made them believable was **rooting**:
+- every plant base is resolved against the rendered rock surface or a sand pocket;
+- each base gets a contact shadow and is tucked behind a rock lip;
+- static plants are baked straight into the rock layers.
+
+The sway is a **base-anchored bend warp**: base pixels stay fixed, displacement grows with height^1.7, and there is lag along the fronds.
+
+![Photo plants](devlog/09-photo-plants-v0.11.jpg)
+*Before/after: procedural plants vs rooted photo limu.*
+
+**Device: 33 fps** (4:24 PM).
+
+## 11. Caustics, and a wish list from Joshua (v0.12.0, PR #10)
+
+v0.12.0 added **animated caustics**: two tileable 320×184 Worley-ridge textures sliding at +7 and −11 px/s, so their overlap keeps changing.
+- One layer lies on the sand under the mid reef; a fainter one lights the mid-reef rock faces.
+- At night the sprites are removed and their bitmaps freed.
+
+Plants that had ended up perched on coral heads moved to bare rock. The sway went to 16 frames for a smoother surge.
+
+Joshua also handed over a wish list, which became **ROADMAP Phases 8 and 9**:
+- **Creature variety:** eels, cuttlefish, seahorses, a baitfish ball, shrimp, hermit crabs, sea cucumbers.
+- **Easter eggs:** a hook with bait, a **rainbow-haired mermaid**, a scuba diver with a photo flash, a treasure chest, a message in a bottle, a distant humpback, spinner dolphins, a rubber duck, a golden fish once a day.
+
+![Caustics](devlog/10-caustics-v0.13.jpg)
+*Caustics previews (offline blend; this is the crisper v0.13 version after the "ombre" feedback in §13).*
+
+**Device: 33 fps** (4:45 PM). Memory was now near its ceiling: **scenery at 6002 KiB decoded**.
+
+## 12. The TV that kept turning off (v0.12.1)
+
+In the afternoon Joshua reported that **the TV kept turning off** (or going black) while the aquarium was supposed to be running. Since this is a screensaver for a TV that sits on all day, it mattered as much as any feature.
+
+We worked through the suspects:
+- **LG TV power settings.** Auto power-off and eco or no-signal timers can shut an LG TV down, so these were the first things to check on the TV.
+- **USB power.** The stick draws power from the TV's USB port. If the TV cuts USB power when it idles, the stick goes down with it, which is the classic "Roku restarts by itself" symptom.
+- **The Roku itself.** This turned out to be the main cause. The Roku's **own system screensaver** was set to **"Black."** Our app was a *private* screensaver, so it wasn't selectable as the system one. When the Roku idled, it ran its black screensaver instead of ours, and that looked exactly like the TV turning off.
+
+**v0.12.1** set `screensaver_private=0`, so *Aquarium* now appears under **Settings → Theme → Screensavers** and can be the system screensaver. Joshua was asked to restart the Roku. The watcher's console log ends at 5:22 PM, which is when that restart happened. ECP on this LAN is in **Limited** mode (no `/query/apps`, no keypresses), so the remaining step, picking Aquarium as the screensaver, has to be done with the remote.
+
+## 13. "Ombre" caustics and a brain for every fish (v0.13.0, PR #11)
+
+Joshua's comment on the caustics was that the light on the sand read as an **"ombre"**: a long, soft gradient band rather than sunlight dancing on sand. v0.13.0 gave them a **short, soft fade-in** at the top of the band (smoothstep over the first 12 %) and **crisper, higher-contrast lines**, with the same textures and the same memory.
+
+Then Joshua gave the go-ahead for the behavior work (*"ok get it done"*). Phase 7 part 1 was a **trait system**. Each species' row in `fishCatalog()` now has:
+- size class, threat, dash, prey, aggression, boldness;
+- school cohesion, preferred depth band, curiosity, diet.
+
+One cheap steering model drives every fish:
+- cruise toward a wandering depth target;
+- schoolers cohere and align;
+- prey flee a threat;
+- saddle wrasse and humuhumu occasionally **dash** at prey ahead (and miss, so the prey bolts);
+- the parrotfish scares smaller fish by size alone.
+
+There is **no horizontal wall steering**, so fish still leave off-screen freely. Facing changes use the pre-flipped sheets with **0.45 s of hysteresis**, so nobody flickers left-right. That came to about 2 flips a minute in the simulator.
+
+**Device: 33 fps** (5:46 PM).
+
+## 14. The octopus, paid for with half a reef (v0.14.0, PR #12)
+
+![Octopus states](devlog/11-octopus-v0.14.jpg)
+*The he'e camouflaged at home A and B (left) and revealed (right), 2× crops.*
+
+A **he'e** (day octopus, *Octopus cyanea*) lives on the front-right rock.
+
+**Art.** Like the fish, it is generated from Commons references and keyed. It has a 6-frame crawl with a traveling arm-curl wave and a 4-frame jet.
+
+**Camouflage** is the trick. `camo_A` and `camo_B` are baked offline from the *actual rock pixels* under each home, relit by the octopus's own relief. Most of the time you see a slightly lumpy rock. Every few minutes it **reveals**, crossfading to its display colors. Then it peeks and hides, crawls to the other home, or jets there mantle-first, and fades back to rock.
+
+**Memory had run out**, so the octopus had to be paid for. The far background reef `bg_reef` went to **half resolution** (640×95) and is drawn back at 2× with bilinear filtering into the background bands. That saved **713 KiB decoded**, and you can't see the difference at the back of the scene. The octopus's display sheets load one PNG per frame only when a reveal starts and are dropped after (47 KiB idle, 329 KiB peak).
+
+**Device: 33 fps** (6:15 PM). Joshua later **parked octopus polish** (the crawl is subtle and the homes are only ~90 px apart) in favor of new features.
+
+## 15. Cleaning station and feeding (v0.15.0, PR #13)
+
+![Cleaner wrasse](devlog/12-cleaner-wrasse-v0.15.jpg)
+*The Hawaiian cleaner wrasse: on its plate-coral station, cleaning a convict tang (2× crops), and the cutout at 3×.*
+
+**The cleaning station.** A Hawaiian cleaner wrasse (*Labroides phthirophagus*, endemic) dances on the plate coral. Every 25–50 s it picks a passing client. The client slows into a hover, and the cleaner darts over its gills, flank and fins, switching between in front of and behind the client by z order. At night the cleaner tucks under the plate and the station closes.
+
+**Diet-driven feeding:**
+- tangs and parrotfish peck at rock and limu spots;
+- parrotfish leave a little sand puff;
+- anthias pick marine-snow particles;
+- every minute or two a drifting **food cloud** comes through and the anthias chase it.
+
+**Device: 33 fps** (6:47 PM).
+
+## 16. Territory, hiding, and the real sun (v0.16.0, PR #14)
+
+**Territory and hiding.** Humuhumu and Achilles tangs now claim small zones above the reef heads and make short **chase-offs** at other species.
+- Small anthias **hide** when a predator dashes, a chase-off happens, or the octopus reveals: they dive behind the mid reef (z 13, behind the reef's z 15), wait, and pop back out.
+- Getting the demo to show any of this took two fixes. The zones were too low for intruders to pass through. And guards were chasing *each other*, so guards now ignore other guards and hiding fish.
+- Graze spots moved to the sides of rocks, approached from open water, so a grazing fish no longer covers the rock it is pecking.
+
+**Lighting** came from Joshua watching on the TV:
+- **"Too hot pink, need more darker blues and purples."** The palette went deeper:
+  - day water 1FA6D8 / 0B5FB0 / 05205A (was 22B8DC / 0E72BC / 032A56);
+  - lavender dawn;
+  - a new indigo **dusk** keyframe;
+  - deeper night 15185A / 0B0B38 / 04031C;
+  - an indigo night cast on scenery and fish.
+- Then, on the sunset itself: **"that's OK for sunset."** So sunset kept its look.
+- **Sunset ran late.** The old fixed hours (sunset 18:25–19:25) didn't match a November evening in Phoenix. The phases now follow the **real sunrise and sunset**, using a NOAA solar approximation from the day of year and a site latitude/longitude in the manifest (`aquarium_lat=33.45`, `aquarium_lon=-112.07`). Keyframes are placed around those times and recomputed when the date changes.
+
+![Lighting v0.15 vs v0.16](devlog/13-lighting-v0.15-vs-v0.16.jpg)
+*The same hours under the v0.15 (left) and v0.16 (right) palettes.*
+
+**Device: 33 fps, and the console printed sunrise 6:47 / sunset 17:37** for Nov 2 in Phoenix (7:05 PM). Those matched the real times.
+
+## 17. Rare visitors (v0.17.0, PR #15)
+
+![Visitors](devlog/14-visitors-v0.17.jpg)
+*The three rare visitors: honu, hihimanu, mano.*
+
+Every 8–12 minutes (the first one after 4–8), something big passes through:
+- **honu**, a green sea turtle (260×195, a synchronous front-flipper stroke). By day it may glide down to a reef top and **nibble** for a few seconds.
+- **hihimanu**, a spotted eagle ray (320×161, a gentle wing flap with tip lag).
+- **mano**, a whitetip reef shark (350×120, a smooth tail sweep). It is **more likely at night**, and prey fish give it a wide berth and hide.
+
+Making the animations meant cutting and rotating parts of a single photo. The turtle's front flippers are cut with hand polygons and rotated around the shoulders, with the hole under the shell filled in. An early version had a **detached far flipper and specks** from a missing padding offset in the pivots.
+
+**Memory is the hard part.** A visitor is about **1.2 MiB decoded**. The tank was already near its ceiling, so a visit works like this:
+1. The **live species cap drops from 5 to 4**, and the species with the biggest art set is retired. Its fish swim off naturally.
+2. The visitor loads only after that set is freed, or after 75 s.
+3. Only the direction it is swimming is decoded.
+4. The fish cap drops from 16 to 13.
+
+In the simulator, the art total went from 8859 KiB before a visit to 9008 / 8455 / 8744 KiB during the turtle / ray / shark passes, with a 9709 KiB peak.
+
+The first approach mirrored the art at load time, which doubled the peak, so we went back to pre-flipped sheets. Those only fit in the 3.5 MB zip because we **palette-quantized** them with libimagequant (and the heaviest plant sheet, `limu_a`, from 432 to 104 KB).
+
+Other fixes along the way:
+- the visitors first looked too small, so we regenerated them larger;
+- they swam too low, so the y band moved to 10–32 % of the screen height;
+- the turtle's first nibble spot was hidden behind foreground rock, so we moved it.
+
+![Tank at v0.17](devlog/15-tank-v0.17.jpg)
+*The tank at v0.17.0 (simulator, daytime).*
+
+**Device:** v0.17.0 was installed on Melly's Roku at about **7:47 PM**. Its device fps is **not yet verified**, because another program on Joshua's desktop was holding the Roku's single-client debug console (port 8085) at the time. Simulator: 29–33 fps by day with visitors, 33 at night.
+
+---
+
+## 18. Version timeline
+
+Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.
+
+| Version | PR | Committed | Headline | Device fps |
+|---|---|---|---|---|
+| v0.1 | — | 10:42 AM | Procedural 2D tank (roScreen + roCompositor) | — |
+| v0.2 | — | 10:51 AM | Procedural species, population churn | — |
+| v0.3.0 | — | 11:11 AM | 3D-look procedural fish | — (sideloaded; rebooted ~15 min in) |
+| v0.3.1 | — | 11:43 AM | Out-of-bounds draw hardening | — (rebooted ~15 min in) |
+| v0.4.0 | — (on main) | 11:58 AM | Hawaiian species, schooling, scatter | — (sideloaded) |
+| v0.4.1 | #1 | 12:22 PM | Bitmap pool, less churn, stats line | — |
+| v0.4.2 | #2 | 12:29 PM | 720p, baked seaweed, opaque bg blit; 33 fps cap | — (sim 33.3) |
+| v0.5.0 | #3 | 12:46 PM | Neon halos and plankton; thin-tank fix | — |
+| v0.6.0 | #4 | 1:30 PM | Day/night cycle; fish come and go freely | — |
+| v0.6.1 | #4 | 1:35 PM | Halos removed ("snorkeling in Hawaii") | — |
+| v0.7.0 | #5 | 1:56 PM | Pre-rendered fish, depth buckets, pre-flipped sheets | not recorded (ran 19 min, no reboot) |
+| v0.8.0 | #6 | 2:45 PM | Pre-rendered reef scenery, fish between layers | **33** (~79 draws) |
+| v0.8.1 | #6 | 3:04 PM | Scenery polish | — |
+| v0.8.2 | #6 | 3:24 PM | Lava-shelf rock rebuild, surge sway | **33** |
+| v0.9.0 | #7 | 3:35 PM | Procedural fish realism pass, 6-frame swim | **33** |
+| v0.10.0 | #8 | 3:58 PM | Photo-real fish | **33** |
+| v0.11.0 | #9 | 4:18 PM | Photo-real plants, rooted sway | **33** |
+| v0.12.0 | #10 | 4:42 PM | Animated caustics; roadmap Phases 8–9 | **33** |
+| v0.12.1 | #10 | 5:17 PM | Public screensaver (`screensaver_private=0`) | — |
+| v0.13.0 | #11 | 5:42 PM | Trait system, predator/prey; crisper caustics | **33** |
+| v0.14.0 | #12 | 6:12 PM | Camouflage octopus; half-res far reef | **33** |
+| v0.15.0 | #13 | 6:43 PM | Cleaning station, diet-driven feeding | **33** |
+| v0.16.0 | #14 | 7:02 PM | Territory and hiding; real sun times; deeper palette | **33** |
+| v0.17.0 | #15 | 7:43 PM | Rare visitors: honu, hihimanu, mano | **unverified** (installed 7:47 PM) |
+
+Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0). Our budget is 3.5 MB.
+
+## 19. Engineering lessons
+
+### roScreen is a very small toolbox. Design for it.
+- **Alpha is all you get.** There are no blend modes, no shaders and no runtime blur. Every glow, tint and haze was baked into a bitmap ahead of time, either offline or once at startup.
+- **No mirroring.** Ship pre-flipped `_l` sheets. Mirroring at load time doubles the peak memory just when you can least afford it.
+- **Never modify a bitmap after it's drawn (Roku OS 16).** Every re-tint, rescale or night copy goes into a *new* bitmap (`modulatedCopy`, `scaledSheet`), swapped in and the old one released. Heavy work is spread over frames: one band, one set or one layer per maintenance step.
+- **Texture memory is w × h × 4 bytes**, whatever the PNG size. A 300 KB PNG can be 1.2 MiB on the device. The zip budget (3.5 MB) and the decoded budget are separate constraints, and the decoded one is what kills you.
+
+### Memory is the real frame budget
+- Watch `artTotalKiB`, `totalPeakKiB` and `availKiB` on every build.
+- Buy room before you spend it:
+  - the octopus was paid for by a half-resolution far reef (−713 KiB);
+  - the visitors are paid for by retiring one species set during a visit;
+  - the zip room came from palette-quantizing the biggest PNGs.
+- Keep things lazy and short-lived: the octopus display art, the visitor art and the caustics at night all load on demand and are dropped after.
+
+### 33 fps or it doesn't ship
+- The loop's 30 ms sleep caps at 33 fps. Every device-verified build from v0.8.0 to v0.16.0 held 33 on the Streaming Stick 3830R.
+- The cost drivers are big alpha-blended compositor layers and the number of fish. The background is one opaque blit, and the reef behind the mid layer is baked into it.
+- In the simulator, fps follows fish count (and how busy the dev box is), not scenery.
+
+### The simulator lies about low-alpha layers
+brs-node composites its sprite canvas once per z level, so low-z translucent sprites (caustics, haze) look **several times too strong** in simulator screenshots. For those effects, the offline Python previews show the real blend. Never tune caustic alpha from a brs-node snapshot.
+
+### Art pipelines beat runtime drawing
+The project moved art offline three times: runtime procedural, then an offline procedural renderer, then generated photos with offline animation. Each time the device code got simpler and the result got better.
+- A good **chroma key** (fitted background, projection matte, decontamination) and a good **warp** (a traveling wave on premultiplied RGBA) turn one still image into a convincing swimmer.
+- Two honest limits: a still photo gives you one pose, and fins cut out from the body are fragile (the turtle flipper bugs).
+
+### Close the loop with pictures and a real TV
+- Every version shipped with progress pictures in chat (before/after comparisons, lineups, GIFs) and was installed on Melly's Roku.
+- Joshua's feedback was almost always about something only visible on the TV: fish too big, rocks "AI generated", fish "Atari-looking", "ombre" light, too pink, sunset late.
+- The simulator caught crashes. The TV caught taste.
+
+### The deploy loop
+The dev box can't reach the Roku, so deploys go through Joshua's Windows desktop:
+1. Copy the zip there.
+2. Digest-auth `curl.exe` POST to `/plugin_install`.
+3. ECP `POST /launch/dev`.
+4. Read the stats from the debug console on port 8085.
+
+A background watcher logs the active app every 30 s, and that log is what solved the "TV turns off" mystery. Port 8085 accepts **only one client**. If something else holds it (as at v0.17.0), you can't read fps. The full procedure, without secrets, is in [HANDOFF.md](HANDOFF.md).
+
+## 20. What's next
+
+From the [ROADMAP](ROADMAP.md):
+1. **Phase 7, remaining:** bottom dwellers and night behavior. Candidates are a moray in a crevice, a menpachi (squirrelfish) night pool, and a sea cucumber or hermit crab on the sand.
+2. **Phase 8:** creature variety (eels, cuttlefish, seahorses, a baitfish ball, shrimp).
+3. **Phase 9:** easter eggs (hook with bait, the rainbow-haired mermaid, a scuba diver photo flash, a treasure chest, a golden fish).
+4. **Octopus polish** (parked by Joshua).
+
+And merge the stack. All fifteen PRs are still open. See [HANDOFF.md](HANDOFF.md) for the merge plan.

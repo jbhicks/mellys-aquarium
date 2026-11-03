@@ -44,7 +44,9 @@ Needs numpy, scipy and Pillow.
 
 ## Sources
 Images were generated with a reference photo for each species, all from Wikimedia Commons
-(searched by scientific name). The reference photos are not committed:
+(searched by scientific name). The reference photos are not committed. Full titles, links,
+licenses and authors for every reference (fish, plants, octopus, cleaner, visitors) are in
+[REFERENCES.md](REFERENCES.md), and all prompts are in [PROMPTS.md](PROMPTS.md). Short list:
 
 - Zebrasoma flavescens (Luc Viatour)
 - Zanclus cornutus (Anilao 2023; Moorish-pennant-bannerfish.jpg)

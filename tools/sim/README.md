@@ -1,7 +1,14 @@
 # Simulator helpers (brs-node)
 
 Dev-only scripts used to make the behavior preview (v0.13.0). Paths assume the
-box layout (`/workspace/aq-tools` with `mkvariant.sh`).
+box layout (`/workspace/aq-tools` with `mkvariant.sh`, `/workspace/roku-aquarium`, Node 22 in
+`/workspace/node22`); edit them for another machine.
+
+- `mkvariant.sh name forceHour hoursPerSecond [diagSec]` - copy manifest/source/images into
+  `/workspace/aq-tools/var_<name>/`, patch `dayCycleDebug()` (fixed hour / fast clock) and the
+  stats interval, zip to `var_<name>.zip`. The other `mk*.sh` scripts call it and patch more.
+- `snap.py zip out.png seconds` - run brs-node with `-s out.png` and send Ctrl-S after
+  `seconds` to save one screenshot.
 
 - `mkdemo.py` - patch a `var_demo` variant: predator + prey species only, faster
   dash cooldown, an on-screen event label (demo only, not shipped).

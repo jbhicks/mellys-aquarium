@@ -345,7 +345,11 @@ Plant fixes + caustics (v0.12.0), done:
   33 fps.
 - [ ] v0.17.0 — Phase 7 part 5: rare visitors (honu, hihimanu, mano), lazy
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
-  for zip room. Awaiting on-device check.
+  for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
+  yet read (debug console port 8085 was held by another client).
+- [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
+  `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
+  `REFERENCES.md` (generation prompts, Commons references and licenses).
 - [ ] Next: rest of Phase 7 (bottom dwellers and night behavior; reef
   whitetip already landed with the visitors), then Phase 8 creature variety
   and Phase 9 easter eggs
@@ -361,7 +365,11 @@ Plant fixes + caustics (v0.12.0), done:
   from continuous bitmap churn (new fish bitmaps per spawn). Debug console
   logger (logs/, telnet :8085) is attached to capture recurrence evidence.
   Candidate mitigations: longer fish lifetimes, bitmap pooling, fewer spawns.
-  - **v0.4.1 mitigation (pending verification on device):** fish bitmaps are
+  - **Status (Nov 2 evening):** no recurrence observed. From v0.7.0 on, builds
+    ran past the 15 min mark on Melly's Roku (v0.7.0: 19 min until closed
+    from the remote) and the 15 min reboot pattern did not return. Never
+    formally A/B tested; one unexplained Roku restart at ~1:56 PM.
+  - **v0.4.1 mitigation:** fish bitmaps are
     now pooled per species x size bucket (4 buckets) and shared by every fish
     that uses them, ref-counted, with LRU eviction of unused entries above a
     cap of 20 entries (40 bitmaps) and immediate release when a species
