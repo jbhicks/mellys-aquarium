@@ -223,8 +223,11 @@ Plant fixes + caustics (v0.12.0), done:
   visit the live species cap drops 5 -> 4 (the biggest set is retired first)
   and the fish cap 16 -> 13. Still to do: turtle resting on the sand at
   night, rays in pairs.
-- **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
-  sleep in the reef at night while nocturnal hunters emerge.
+- **Bottom dwellers and night behavior** (part 6): a yellowmargin moray landed in
+  v0.18.0, peeking from the front-right crevice and retreating from near fish;
+  more active at night. Its four rock-occluded frames load only while visible
+  (208 KiB) and visitor art waits for them to unload. Still to do: menpachi
+  night pool, a sea cucumber or hermit crab, and other nocturnal hunters.
 - [x] **Caustics**: animated sunlight caustics over the sand and lower reef
   (pre-rendered tiles, daytime only) - landed in v0.12.0.
 
@@ -347,6 +350,10 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — Phase 7 part 6: yellowmargin moray peeking from the
+  front-right crevice, near-fish retreats, more frequent night activity, lazy
+  208 KiB sheet with visitor-art exclusion. Lint and day/night simulator runs
+  pass; device install and fps verification are pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

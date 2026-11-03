@@ -5,14 +5,14 @@ fish, a living reef, and a day/night cycle that follows the real sun. It replace
 Roku's "Aquatic Life" screensaver (the SereneScreen Marine Aquarium classic),
 which retires on Dec 1, 2026.
 
-![Aquarium v0.17.0](docs/devlog/15-tank-v0.17.jpg)
+![Aquarium v0.18.0 moray placement render](docs/devlog/16-moray-v0.18.jpg)
 
 - **[docs/DEVLOG.md](docs/DEVLOG.md):** the development blog, which tells how this went
   from math-drawn ovals to a photo-real reef in 17 versions.
 - **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
   preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
 
-## Features (v0.17.0)
+## Features (v0.18.0)
 
 - **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
   - The fish are photo-real: generated from Wikimedia Commons reference photos,
@@ -38,6 +38,8 @@ which retires on Dec 1, 2026.
   - A **cleaning station** where a Hawaiian cleaner wrasse services clients.
   - Grazing, parrotfish sand puffs, plankton picks and drifting food clouds.
   - **Territory** guards chase intruders off, and anthias **hide** behind the reef.
+  - A yellowmargin **moray** peeks from a crevice, more often at night, and
+    retreats when a near-depth fish approaches.
 - **Rare visitors** come every 8–12 minutes: a **honu** (green sea turtle), a
   **hihimanu** (spotted eagle ray) and a **mano** (whitetip reef shark). The shark
   is more likely at night.
@@ -59,6 +61,7 @@ simulator.
   - `images/scenery/`: reef layers, sway sheets, caustics and `manifest.json`.
   - `images/octopus/`: octopus art.
   - `images/visitors/`: rare visitor sheets.
+  - `images/moray/`: the lazy-loaded crevice-emergence sheet.
 - Art pipelines:
   - `tools/fish-photo/`: the photo-real pipeline (`cutout.py`, `swim.py`).
     Subfolders hold plants, the octopus and the visitors. `PROMPTS.md` has the

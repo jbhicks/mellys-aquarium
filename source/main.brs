@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors, and a crevice moray
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -2655,7 +2655,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx)
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + morayBytes(ctx)
 end function
 
 sub notePeak(ctx as object)
@@ -2727,8 +2727,8 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
     cat = v.cat
     sc = ctx.scale
     if v.state = "prep" then
-        ' wait for the retired species' art to be freed (or 75 s at most)
-        if (ctx.artSets.count() <= liveCap(ctx) and ctx.artJob = invalid and ctx.artQueue.count() = 0) or v.t > 75 then
+        ' wait for retired fish and any visible moray to release their art
+        if ((ctx.artSets.count() <= liveCap(ctx) and ctx.artJob = invalid and ctx.artQueue.count() = 0) or v.t > 75) and morayBytes(ctx) = 0 then
             suf = "_r.png"
             if v.dir = -1 then suf = "_l.png"
             v.raw = CreateObject("roBitmap", "pkg:/images/visitors/" + cat.file + suf)
@@ -3249,6 +3249,128 @@ sub drawOctopus(ctx as object)
     end for
 end sub
 
+' ---------- yellowmargin moray (v0.18.0) ----------
+' A puhi peeks from the left edge of the front-right rock. Each frame includes
+' the actual rock pixels, so the reef occludes the rear body and takes the same
+' light tint as the unmodified foreground. Art exists only during a peek; a
+' visitor waits for it to unload before decoding its own sheet.
+
+function morayWaitScale() as float
+    return 1.0
+end function
+
+function morayWait(ctx as object) as float
+    mean = [115.0, 80.0, 48.0][ctx.lightBucket]
+    return mean * (0.65 + Rnd(0) * 0.7) * morayWaitScale()
+end function
+
+sub initMoray(ctx as object)
+    o = {
+        state: "hidden", t: 0.0, dur: 0.0, wait: 0.0,
+        x: 838.0 * ctx.scale, y: 576.0 * ctx.scale, w: 128, h: 104,
+        bm: invalid, regs: [], frame: 0, peak: 0, peeks: 0, scares: 0, fgItem: invalid
+    }
+    for each item in ctx.sceneItems
+        if item.name = "fg_right" then o.fgItem = item
+    end for
+    o.wait = morayWait(ctx) * 0.35
+    ctx.moray = o
+end sub
+
+function morayBytes(ctx as object) as integer
+    if ctx.moray = invalid then return 0
+    if ctx.moray.bm = invalid then return 0
+    return bitmapBytes(ctx.moray.bm)
+end function
+
+sub morayStart(o as object, state as string, dur as float)
+    o.state = state
+    o.t = 0.0
+    o.dur = dur
+end sub
+
+sub morayReset(ctx as object)
+    o = ctx.moray
+    o.regs = []
+    o.bm = invalid
+    o.frame = 0
+    o.wait = morayWait(ctx)
+    morayStart(o, "hidden", 0.0)
+end sub
+
+function morayFishNear(ctx as object) as boolean
+    hx = ctx.moray.x + 55.0 * ctx.scale
+    hy = ctx.moray.y + 45.0 * ctx.scale
+    for each f in ctx.fish
+        if f.bucket = 0 and Abs(f.cx - hx) < 105.0 * ctx.scale and Abs(f.cy - hy) < 72.0 * ctx.scale then return true
+    end for
+    return false
+end function
+
+sub updateMoray(ctx as object, dt as float)
+    o = ctx.moray
+    if o = invalid then return
+    o.t = o.t + dt
+    if o.dur > 0 then k = o.t / o.dur else k = 1.0
+    if k > 1.0 then k = 1.0
+    if ctx.visit <> invalid and (o.state = "emerge" or o.state = "hold") then
+        o.scares = o.scares + 1
+        morayStart(o, "retreat", 0.9)
+        k = 0.0
+    end if
+    if o.state = "hidden" then
+        o.wait = o.wait - dt
+        if o.wait <= 0 and ctx.visit = invalid and ctx.bgJob = invalid and ctx.sceneJob < 0 then
+            morayStart(o, "load", 0.0)
+        end if
+    else if o.state = "load" then
+        o.bm = CreateObject("roBitmap", "pkg:/images/moray/peek.png")
+        if o.bm = invalid then
+            print "[aquarium] moray: FAILED to load peek sheet"
+            morayReset(ctx)
+            return
+        end if
+        o.regs = frameRegions(o.bm, 4, o.w, o.h)
+        o.peak = bitmapBytes(o.bm)
+        notePeak(ctx)
+        print "[aquarium] moray: puhi emerges morayKiB="; int(o.peak / 1024)
+        morayStart(o, "emerge", 2.8)
+    else if o.state = "emerge" then
+        o.frame = int(octoSmooth(k) * 3.0 + 0.5)
+        if o.t > 0.5 and morayFishNear(ctx) then
+            o.scares = o.scares + 1
+            morayStart(o, "retreat", 1.1)
+        else if k >= 1.0 then
+            o.frame = 3
+            o.peeks = o.peeks + 1
+            morayStart(o, "hold", 6.0 + Rnd(0) * 6.0)
+        end if
+    else if o.state = "hold" then
+        o.frame = 3
+        if morayFishNear(ctx) then
+            o.scares = o.scares + 1
+            print "[aquarium] moray: retreats from a passing fish"
+            morayStart(o, "retreat", 1.1)
+        else if k >= 1.0 then
+            morayStart(o, "retreat", 2.2)
+        end if
+    else if o.state = "retreat" then
+        o.frame = 3 - int(octoSmooth(k) * 3.0 + 0.5)
+        if k >= 1.0 then morayReset(ctx)
+    end if
+end sub
+
+sub drawMoray(ctx as object)
+    o = ctx.moray
+    if o = invalid or o.bm = invalid or o.regs.count() = 0 then return
+    lb = ctx.lightBucket
+    if o.fgItem <> invalid then
+        if o.fgItem.light >= 0 then lb = o.fgItem.light
+    end if
+    tint = sceneTint(ctx, "fg_right", lb) and &HFFFFFF00
+    ctx.screen.DrawObject(int(o.x), int(o.y), o.regs[o.frame], tint or &HFF)
+end sub
+
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
 
 sub logDiagnostics(ctx as object, nowS as float, reason as string)
@@ -3302,12 +3424,17 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
         line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
     end if
+    mb = morayBytes(ctx)
+    if ctx.moray <> invalid then
+        line = line + " moray=" + ctx.moray.state + " morayKiB=" + stri(int(mb / 1024)).trim() + " morayPeakKiB=" + stri(int(ctx.moray.peak / 1024)).trim()
+        line = line + " morayPeeks=" + stri(ctx.moray.peeks).trim() + " morayScares=" + stri(ctx.moray.scares).trim()
+    end if
     vb = visitorBytes(ctx)
     notePeak(ctx)
     vs = "none"
     if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
     line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim()
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb + mb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -3349,7 +3476,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3402,7 +3529,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
+        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0, moray: invalid,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
@@ -3423,6 +3550,7 @@ sub runAquarium()
     ' scenery first: the baked reef/sand layers go into the background
     initScenery(ctx)
     initOctopus(ctx)
+    initMoray(ctx)
     ctx.bgFront = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     ctx.bgBack = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     for band = 0 to ctx.bgBands - 1
@@ -3645,6 +3773,7 @@ sub runAquarium()
         updateOctopus(ctx, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
+        updateMoray(ctx, dt)
         updateVisitor(ctx, dt, nowS)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
@@ -3676,6 +3805,7 @@ sub runAquarium()
         end if
         compositor.DrawAll()
         drawOctopus(ctx)
+        drawMoray(ctx)
         screen.SwapBuffers()
         fpsFrames = fpsFrames + 1
         frameMs = timer.TotalMilliseconds() - nowMs
