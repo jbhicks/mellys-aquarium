@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors, and a baited-hook easter egg
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -2655,7 +2655,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx)
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + hookBytes(ctx)
 end function
 
 sub notePeak(ctx as object)
@@ -3249,6 +3249,148 @@ sub drawOctopus(ctx as object)
     end for
 end sub
 
+' ---------- baited hook easter egg (v0.18.0) ----------
+' A small fishing hook occasionally lowers into open water. A passing fish may
+' take the bait (and dart away) or ignore it. Only one 40x220 bitmap is held;
+' the empty-hook and light-tint variants replace it without modifying drawn art.
+
+function hookWaitScale() as float
+    return 1.0
+end function
+
+function hookWait(ctx as object) as float
+    mean = [240.0, 210.0, 180.0][ctx.lightBucket]
+    return mean * (0.7 + Rnd(0) * 0.6) * hookWaitScale()
+end function
+
+sub initHook(ctx as object)
+    ctx.hook = {
+        state: "hidden", wait: 0.0, bm: invalid, reg: invalid, sprite: invalid,
+        baited: true, bmLight: 0, x: 0.0, baseX: 0.0, y: 0.0, targetY: 0.0,
+        t: 0.0, holdDur: 12.0, shows: 0, grabs: 0
+    }
+    ctx.hook.wait = hookWait(ctx) * 0.3
+end sub
+
+function hookBytes(ctx as object) as integer
+    if ctx.hook = invalid then return 0
+    if ctx.hook.bm = invalid then return 0
+    return bitmapBytes(ctx.hook.bm)
+end function
+
+function hookSkin(ctx as object) as boolean
+    o = ctx.hook
+    file = "hook_baited.png"
+    if not o.baited then file = "hook_empty.png"
+    raw = CreateObject("roBitmap", "pkg:/images/easter-eggs/" + file)
+    if raw = invalid then
+        print "[aquarium] hook: FAILED to load "; file
+        endHook(ctx)
+        return false
+    end if
+    tint = coolDim(&HFFFFFFFF, lightFactor(ctx.lightBucket))
+    if tint = &HFFFFFFFF then
+        newBm = raw
+    else
+        newBm = modulatedCopy(raw, tint)
+    end if
+    raw = invalid
+    newReg = CreateObject("roRegion", newBm, 0, 0, 40, 220)
+    if o.sprite <> invalid then o.sprite.SetRegion(newReg)
+    o.bm = newBm
+    o.reg = newReg
+    o.bmLight = ctx.lightBucket
+    notePeak(ctx)
+    return true
+end function
+
+sub startHook(ctx as object)
+    o = ctx.hook
+    o.baited = true
+    if not hookSkin(ctx) then return
+    o.baseX = ctx.W * (0.25 + Rnd(0) * 0.5)
+    o.x = o.baseX
+    o.y = -220.0
+    o.targetY = ctx.H * (0.22 + Rnd(0) * 0.20)
+    o.t = 0.0
+    o.holdDur = 10.0 + Rnd(0) * 5.0
+    o.sprite = ctx.compositor.NewSprite(int(o.x), int(o.y), o.reg, 24)
+    o.state = "lower"
+    o.shows = o.shows + 1
+    print "[aquarium] hook: baited hook lowering hookKiB="; int(hookBytes(ctx) / 1024)
+end sub
+
+sub endHook(ctx as object)
+    o = ctx.hook
+    if o = invalid then return
+    if o.sprite <> invalid then o.sprite.Remove()
+    o.sprite = invalid
+    o.reg = invalid
+    o.bm = invalid
+    o.state = "hidden"
+    o.wait = hookWait(ctx)
+end sub
+
+function hookFishGrab(ctx as object, dt as float) as boolean
+    o = ctx.hook
+    hx = o.x + 20.0 * ctx.scale
+    hy = o.y + 195.0 * ctx.scale
+    for each f in ctx.fish
+        if not f.calm and Abs(f.cx - hx) < 105.0 * ctx.scale and Abs(f.cy - hy) < 90.0 * ctx.scale then
+            if Rnd(0) < dt * 0.35 then
+                d = Sqr((f.cx - hx) * (f.cx - hx) + (f.cy - hy) * (f.cy - hy)) + 1.0
+                f.fear = 0.8
+                f.fearX = f.fearX + (f.cx - hx) / d * 300.0
+                f.fearY = f.fearY - 120.0
+                print "[aquarium] hook: "; f.art.cat.name; " takes the bait"
+                return true
+            end if
+        end if
+    end for
+    return false
+end function
+
+sub updateHook(ctx as object, dt as float)
+    o = ctx.hook
+    if o = invalid then return
+    if o.state = "hidden" then
+        o.wait = o.wait - dt
+        if o.wait <= 0 and ctx.bgJob = invalid and ctx.sceneJob < 0 then startHook(ctx)
+        return
+    end if
+    if o.bmLight <> ctx.lightBucket then
+        if not hookSkin(ctx) then return
+    end if
+    o.x = o.baseX + Sin(o.t * 1.3) * 4.0 * ctx.scale
+    if o.state = "lower" then
+        o.y = o.y + 55.0 * ctx.scale * dt
+        o.t = o.t + dt
+        if o.y >= o.targetY then
+            o.y = o.targetY
+            o.state = "hold"
+            o.t = 0.0
+        end if
+    else if o.state = "hold" then
+        o.t = o.t + dt
+        if o.t > 0.3 and hookFishGrab(ctx, dt) then
+            o.baited = false
+            o.grabs = o.grabs + 1
+            if not hookSkin(ctx) then return
+            o.state = "reel"
+        else if o.t >= o.holdDur then
+            o.state = "reel"
+        end if
+    else if o.state = "reel" then
+        o.y = o.y - 95.0 * ctx.scale * dt
+        o.t = o.t + dt
+        if o.y < -225.0 then
+            endHook(ctx)
+            return
+        end if
+    end if
+    o.sprite.MoveTo(int(o.x), int(o.y))
+end sub
+
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
 
 sub logDiagnostics(ctx as object, nowS as float, reason as string)
@@ -3272,6 +3414,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
+    if ctx.hook.sprite <> invalid then spriteN = spriteN + 1
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
     draws = spriteN
@@ -3302,12 +3445,14 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
         line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
     end if
+    hb = hookBytes(ctx)
+    line = line + " hook=" + ctx.hook.state + " hookKiB=" + stri(int(hb / 1024)).trim() + " hookShows=" + stri(ctx.hook.shows).trim() + " hookGrabs=" + stri(ctx.hook.grabs).trim()
     vb = visitorBytes(ctx)
     notePeak(ctx)
     vs = "none"
     if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
     line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim()
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb + hb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -3349,7 +3494,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3402,7 +3547,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
+        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0, hook: invalid,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
@@ -3472,6 +3617,7 @@ sub runAquarium()
     initFeeding(ctx)
     initTerritory(ctx)
     initVisitors(ctx)
+    initHook(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0
@@ -3645,6 +3791,7 @@ sub runAquarium()
         updateOctopus(ctx, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
+        updateHook(ctx, dt)
         updateVisitor(ctx, dt, nowS)
 
         ' clock: move every minute (anti-burn-in); re-render text only when

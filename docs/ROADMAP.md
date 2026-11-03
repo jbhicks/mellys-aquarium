@@ -241,8 +241,10 @@ Plant fixes + caustics (v0.12.0), done:
 
 ## Phase 9 — Easter eggs
 
-- **Fishing hook** with bait occasionally lowering from the surface; a fish
-  may grab it or ignore it.
+- [x] **Fishing hook** (v0.18.0): bait occasionally lowers from the surface;
+  a passing fish may grab it and dart away, or ignore it before the hook reels
+  out. Baited/empty and light-tinted bitmaps are replaced safely; art is 34 KiB
+  during the appearance and zero afterward.
 - **Mermaid**: faint rainbow-haired mermaid peeking out from the background
   rocks, then gone.
 - **Scuba diver** far in the back now and then, taking a photo with a small
@@ -347,6 +349,9 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — Phase 9 easter egg: baited hook lowers, a nearby fish may
+  grab and flee or ignore it, then the hook reels out and releases its 34 KiB
+  bitmap. Lint and both interaction simulator paths pass; device check pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).
