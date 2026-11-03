@@ -410,6 +410,39 @@ perfect. Cause: after merging, the mesh still had the exporter's empty UV
 layer marked active, so every shader sampled one spot. `uvs.active = True`
 fixed the whole thing at once.
 
+### 18c. The fleet pass (v0.19.0)
+
+With the pipeline proven, the same approach was run across the species that
+have usable CC-BY geometry:
+
+- **humuhumu**: an orange-lined triggerfish sculpt (MTSU ichthyology lab, CC
+  BY) — the closest available body plan to the Hawaiian reef triggerfish.
+- **parrotfish**: a stylized CC BY sculpt; also **inflated 60%** laterally to
+  become the smooth **stripebelly puffer** (the only downloadable CC puffer
+  is a porcupinefish, quills and all, which doesn't fit).
+- **convict and Achilles tangs**: reuse the yellow tang geometry, reskinned
+  from their own src images (both are Acanthurus-bodied).
+- All skins come from the repo's own `tools/fish-photo/src/` chroma-baked
+  profiles (magenta key, soft alpha with background un-mix so the silhouette
+  edges show skin instead of pink halos, one-pixel mask erosion).
+
+Two changes did **not** ship: the **moorish idol** and both
+**butterflyfish** sheets were rendered, inspected in the tank, and
+*reverted* — the spotfin butterflyfish sculpt lacks the idol's long nose and
+trailing dorsal whip, and a skinned wrong-shape fish looks worse than the
+v0.10 flat sprite. Those need proper geometry (custom sculpt or a
+silhouette loft) rather than a skin. Same for the anthias, saddle wrasse and
+cleaner wrasse, where CC-BY geometry doesn't exist at all: they are queued
+for a procedural body loft from their own silhouettes.
+
+The old v0.12-v0.17 "waiting on device fps" checklist in the ROADMAP was
+also finally ticked through, and the pipeline tooling gained species config
+(`fish_cfg.py`), species skins prep (`prep_fish_skin.py`), the generalized
+renderer (`render_fish.py` with auto axis orientation — the longest axis is
+the body, the thinnest the camera axis — auto leveling and nose detection),
+and `make_fish_sheet.py` that rebuilds each sheet to the species' existing
+engine cell size and content box so `main.brs` never learns the art changed.
+
 ---
 
 ## 19. Version timeline

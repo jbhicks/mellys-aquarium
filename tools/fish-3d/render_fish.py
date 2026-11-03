@@ -1,0 +1,236 @@
+"""Generic per-species fish renderer (fish 3D render pipeline).
+
+Pipeline per species (from fish_cfg.SPECIES):
+  1. import the GLB sculpt, merge the exporter's chunk meshes
+  2. normalize axes: the longest world axis becomes the body axis; the
+     thinnest becomes the camera-facing thickness axis; the remainder is up
+  3. point the nose at -Y (auto), level the mouth-to-tail spine
+  4. stretch vertically to the src skin's aspect ratio (horizontal inflation
+     for rounder species too, e.g. the puffer from the parrot base)
+  5. planar side-project the skin, eye-alignment v-scale applied
+  6. render N swim frames: spine wave + pitch lean + yaw breathing, at 2x
+     the species' existing sheet cell size, transparent PNG.
+
+Usage:
+  blender --background --python tools/fish-3d/render_fish.py -- <species> [outdir]
+"""
+import bpy
+import json
+import math
+import mathutils
+import numpy as np
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fish_cfg import SPECIES  # noqa: E402
+
+args = sys.argv[sys.argv.index("--") + 1:]
+sp = args[0]
+outdir = os.path.abspath(args[1] if len(args) > 1 else "tools/fish-3d/build/frames")
+os.makedirs(outdir, exist_ok=True)
+
+cfg = SPECIES[sp]
+root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+glb = os.path.join(root, "tools", "fish-3d", "models", cfg["model"])
+skin = os.path.join(root, "tools", "fish-3d", "build", "skins", sp + "_skin.png")
+if not os.path.exists(skin):
+    skin = None
+meta = {}
+cell_px = None
+# prefer the current repo sheet for engine-consistent cell size
+sheet_path = os.path.join(root, "images", "fish", sp + "_r.png")
+sheet_img = bpy.data.images.load(sheet_path) if os.path.exists(sheet_path) else None
+if sheet_img:
+    w, h = sheet_img.size
+    cell_px = (w // 6, h)
+    print(sp, "repo sheet cell:", cell_px, "skin:", skin)
+skin = skin or os.path.join(root, "tools", "fish-photo", "src", cfg["src"])
+meta_path = skin + ".json"
+meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+meshes = [ob for ob in bpy.data.objects if ob.type == "MESH"]
+print(sp, "chunks:", len(meshes))
+for ob in meshes:
+    ob.data.transform(ob.matrix_world)
+    ob.matrix_world = mathutils.Matrix.Identity(4)
+    ob.select_set(True)
+bpy.context.view_layer.objects.active = meshes[0]
+if len(meshes) > 1:
+    bpy.ops.object.join()
+fish = bpy.context.view_layer.objects.active
+fish.name = sp
+
+# ---- normalize axes: longest -> body axis (Y), thinnest -> camera axis (X)
+coords = np.array([v.co for v in fish.data.vertices])
+ext = coords.max(axis=0) - coords.min(axis=0)
+order = list(np.argsort(-ext))  # [0]=longest, [1]=middle, [2]=thinnest
+# rebuild axes: Y_new = longest (body), Z_new = middle (up), X_new = thinnest
+perm = np.zeros((4, 4))
+perm[3, 3] = 1.0
+perm[1, order[0]] = 1
+perm[2, order[1]] = 1
+perm[0, order[2]] = 1
+fish.data.transform(mathutils.Matrix(perm))
+coords = np.array([v.co for v in fish.data.vertices])
+ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+L, H0 = ymax - ymin, zmax - zmin
+print("axes normalized: L=%.2f H=%.2f X(span)=%.2f" % (
+    L, H0, coords[:, 0].max() - coords[:, 0].min()))
+
+# ---- nose to -Y (small cross-section span end)
+h1 = coords[coords[:, 1] < ymin + L * 0.06, 2]
+h2 = coords[coords[:, 1] > ymax - L * 0.06, 2]
+if (h1.max() - h1.min()) > (h2.max() - h2.min()):
+    fish.data.transform(mathutils.Matrix.Rotation(math.pi, 4, "Z"))
+    print("nose was at +Y; rotated 180")
+coords = np.array([v.co for v in fish.data.vertices])
+
+# ---- level the spine
+ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+L = ymax - ymin
+def slice_z(fr):
+    y0 = ymin + L * fr
+    sel = np.abs(coords[:, 1] - y0) < L * 0.035
+    return coords[sel, 2].mean()
+z_a, z_b = slice_z(0.12), slice_z(0.88)
+zc = (zmin + zmax) / 2
+tilt = math.atan2(z_b - z_a, 0.76 * L)
+fish.data.transform(mathutils.Matrix.Translation((0, 0, zc)) @
+                    mathutils.Matrix.Rotation(-tilt, 4, "X") @
+                    mathutils.Matrix.Translation((0, 0, -zc)))
+coords = np.array([v.co for v in fish.data.vertices])
+z_a2, z_b2 = slice_z(0.12), slice_z(0.88)
+print("after level: z %.2f -> %.2f (residual %.1f deg)" % (
+    z_a2, z_b2, math.degrees(math.atan2(z_b2 - z_a2, 0.76 * L))))
+
+# ---- thickness inflation (rounder species) and vertical stretch to skin
+if cfg.get("inflate"):
+    f = cfg["inflate"]
+    fish.data.transform(mathutils.Matrix.Scale(f, 4, (1, 0, 0)))
+    print("lateral inflate x%.2f" % f)
+skin_aspect = meta.get("aspect") or (zmax - zmin) / L
+coords = np.array([v.co for v in fish.data.vertices])
+zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+H = zmax - zmin
+stretch = skin_aspect / (H / L)
+if abs(stretch - 1) > 0.01:
+    fish.data.transform(mathutils.Matrix.Scale(stretch, 4, (0, 0, 1)))
+    print("vertical stretch x%.3f (skin aspect %.3f)" % (stretch, skin_aspect))
+coords = np.array([v.co for v in fish.data.vertices])
+ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+L, H = ymax - ymin, zmax - zmin
+yc, zc = (ymin + ymax) / 2, (zmin + zmax) / 2
+print("final bounds: L=%.2f H=%.2f" % (L, H))
+
+# ---- skin material with planar projection
+img = bpy.data.images.load(skin)
+mat = bpy.data.materials.new("skin")
+mat.use_nodes = True
+nt = mat.node_tree
+nt.nodes.clear()
+tex = nt.nodes.new("ShaderNodeTexImage")
+tex.image = img
+bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+bsdf.inputs["Roughness"].default_value = 0.5
+bsdf.inputs["Specular IOR Level"].default_value = 0.3
+outn = nt.nodes.new("ShaderNodeOutputMaterial")
+nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
+fish.data.materials.clear()
+fish.data.materials.append(mat)
+
+uvs = fish.data.uv_layers.new(name="side")
+u_raw = (coords[:, 1] - ymin) / (ymax - ymin)
+# u must count nose->tail; the skin's nose side decides the flip
+u = u_raw if meta.get("nose", "left") == "left" else 1.0 - u_raw
+v_scale = 1.0 / (1.0 + meta.get("pad_bottom", 0.0))
+v = (coords[:, 2] - zmin) / (zmax - zmin) * v_scale
+for li, lp in enumerate(fish.data.loops):
+    uvs.data[li].uv = (u[lp.vertex_index], v[lp.vertex_index])
+uvs.active = True
+uvs.active_render = True
+
+# ---- lights: front key (sun, tracked), top sun, blue-green bounce
+scn = bpy.context.scene
+ketgt = bpy.data.objects.new("keytgt", None)
+scn.collection.objects.link(ketgt)
+ketgt.location = (0, yc, zc)
+key = bpy.data.objects.new("key", bpy.data.lights.new("key", type="SUN"))
+scn.collection.objects.link(key)
+key.data.energy = 2.9
+key.data.color = (1.0, 0.985, 0.95)
+key.location = (26, yc, zc + 5)
+kcon = key.constraints.new("TRACK_TO")
+kcon.target = ketgt
+topsun = bpy.data.objects.new("top", bpy.data.lights.new("top", type="SUN"))
+scn.collection.objects.link(topsun)
+topsun.data.energy = 1.7
+topsun.data.color = (1.0, 0.98, 0.92)
+topsun.rotation_euler = (math.radians(35), 0, math.radians(90))
+filll = bpy.data.objects.new("fill", bpy.data.lights.new("fill", type="SUN"))
+scn.collection.objects.link(filll)
+filll.data.energy = 0.75
+filll.data.color = (0.30, 0.62, 0.70)
+filll.rotation_euler = (math.radians(150), 0, math.radians(200))
+scn.world = bpy.data.worlds.new("w")
+scn.world.use_nodes = True
+bgn = scn.world.node_tree.nodes.get("Background")
+bgn.inputs[0].default_value = (0.18, 0.34, 0.44, 1)
+bgn.inputs[1].default_value = 0.55
+
+# ---- camera: ortho side view; frame the fish to fill the species cell
+cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+scn.collection.objects.link(cam)
+scn.camera = cam
+cam.data.type = "ORTHO"
+cell_px = cell_px or (220, 216)
+cam.data.ortho_scale = (ymax - ymin) * cell_px[0] / (cell_px[0] - 14.0)
+cam.location = (50, yc, zc)
+con = cam.constraints.new("TRACK_TO")
+con.target = ketgt
+con.track_axis = "TRACK_NEGATIVE_Z"
+con.up_axis = "UP_Y"
+
+scn.render.engine = "BLENDER_EEVEE"
+scn.render.film_transparent = True
+scn.render.resolution_x = cell_px[0]
+scn.render.resolution_y = cell_px[1]
+scn.render.image_settings.file_format = "PNG"
+scn.render.image_settings.color_mode = "RGBA"
+scn.view_settings.look = "None"
+scn.view_settings.view_transform = "Standard"
+
+# ---- swim: spine wave + pitch lean + yaw breathing
+base = coords.copy()
+NFRAMES = 6
+s = (base[:, 1] - ymin) / (ymax - ymin)
+wave_lead = getattr(bpy.types, "SPEC_WAVE_LEAD", None)
+amp = 0.26 * (np.clip(s - 0.16, 0, None) / 0.84) ** 2.2 * (ymax - ymin)
+tail_extra = (np.clip(s - 0.88, 0, None) / 0.12) * 0.02 * L
+pivot = mathutils.Vector(base.mean(axis=0))
+for fr in range(NFRAMES):
+    phi = fr / NFRAMES
+    c2 = base.copy()
+    c2[:, 0] = base[:, 0] + amp * np.sin(2 * math.pi * (phi - 0.80 * s))
+    c2[:, 2] = base[:, 2] + tail_extra * np.sin(2 * math.pi * (phi - 0.9 * s))
+    c2[:, 2] += 0.026 * L * np.sin(2 * math.pi * phi)
+    th_p = math.radians(2.1) * math.sin(2 * math.pi * (phi + 0.12))
+    Mx = mathutils.Matrix.Rotation(th_p, 4, "X")
+    th_y = math.radians(4.0) * math.sin(2 * math.pi * phi)
+    Mz = mathutils.Matrix.Rotation(th_y, 4, "Z")
+    M = mathutils.Matrix.Translation(pivot) @ Mz @ Mx @ \
+        mathutils.Matrix.Translation(-pivot)
+    arr = np.array(M)
+    c2 = c2 @ arr[:3, :3].T + arr[:3, 3]
+    fish.data.vertices.foreach_set("co", c2.reshape(-1))
+    fish.data.update()
+    scn.render.filepath = os.path.join(outdir, "%s_f%d.png" % (sp, fr))
+    bpy.ops.render.render(write_still=True)
+    print("frame %d done -> %s" % (fr, scn.render.filepath))
+print("ALL FRAMES DONE", sp)

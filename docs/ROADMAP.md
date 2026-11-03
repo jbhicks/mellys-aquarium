@@ -352,6 +352,16 @@ Plant fixes + caustics (v0.12.0), done:
   `docs/DEVLOG.md` §18 and `tools/fish-3d/CREDITS.md`. Remaining realism
   notes: pinched face anatomy vs the old sprite, strong green belly, no
   pectoral rowing yet.
+- [x] v0.19.0 — the fleet pass: the 3D pipeline generalized per species
+  (`render_fish.py` auto-axes/nose/level, `prep_fish_skin.py` chroma-agnostic
+  keying with unmix, `make_fish_sheet.py` engine-sheet-matched compositor,
+  `fish_cfg.py` config). With CC-BY sculpts: humuhumu (triggerfish base),
+  parrotfish (stylized parrot base), stripebelly puffer (inflated parrot
+  base), convict and Achilles tangs (yellow-tang base). Zip ~3.13 MB.
+  Reverted: moorish idol + raccoon/ornate butterflies (the spotfin base's
+  anatomy can't carry their iconic shapes; need proper geometry).
+  No CC geometry exists for anthias/saddle wrasse/cleaner wrasse: pending
+  procedural lofting.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

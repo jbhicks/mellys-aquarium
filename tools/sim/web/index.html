@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Aquarium (local brs-engine sim)</title>
+    <link rel="icon" href="data:;base64,iVBORwOKGO=" />
+    <style>
+        body { margin: 0; background: #04121f; display: grid; place-items: center; height: 100vh; }
+        canvas { max-width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; cursor: none; }
+    </style>
+</head>
+<body>
+    <canvas id="display" width="1280" height="720"></canvas>
+    <video id="player" style="display: none" crossorigin="anonymous"></video>
+    <script type="text/javascript" src="lib/brs.api.js"></script>
+    <script type="text/javascript">
+        globalThis.addEventListener("load", main, false);
+        async function main() {
+            brs.subscribe("aquarium", (event, data) => {
+                if (event !== "framePainted" && event !== "progress" && event !== "debug") {
+                    console.info("[brs]", event, JSON.stringify(data)?.slice?.(0, 600));
+                } else if (event === "debug") {
+                    const txt = JSON.stringify(data);
+                    if (/crash|error|exception|BREAK|stop/i.test(txt.slice(0, 400))) {
+                        console.info("[brs-debug]", txt.slice(0, 900));
+                    }
+                }
+            });
+            const commonData = await fetch("assets/common.zip").then(r => r.arrayBuffer());
+            await brs.initialize({ assets: commonData }, { debugToConsole: true });
+            const resp = await fetch("aquarium.zip?v=" + Date.now());
+            const data = await resp.arrayBuffer();
+            brs.execute("aquarium.zip", data, { clearDisplayOnExit: false });
+        }
+    </script>
+</body>
+</html>

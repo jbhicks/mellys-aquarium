@@ -45,7 +45,8 @@ if not choice:
 
 url = dl[choice]["url"]
 ext = "zip" if choice == "gltf" else ("glb" if choice == "glb" else choice)
-path = os.path.join(outdir, "%s.%s" % (info["name"].replace(" ", "_").lower(), ext))
+safe_name = "".join(c for c in info["name"] if c.isalnum() or c in " -_").strip()
+path = os.path.join(outdir, "%s.%s" % (safe_name.lower().replace(" ", "_"), ext))
 print("fetching", choice, "size:", dl[choice]["size"], "bytes")
 urllib.request.urlretrieve(url, path)
 

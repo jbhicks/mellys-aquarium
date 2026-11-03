@@ -4,8 +4,10 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 
 | Asset | Source | License |
 |---|---|---|
-| Yellow tang sculpt (`models/yellow_tang.glb`, 565k tris, high-res geometry) | [Sketchfab: "Yellow Tang" by arwenrivendell](https://sketchfab.com/3d-models/yellow-tang-9c25121d214a4746b9b51df85e329a51) | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
-| Side-profile photo reference (`tang_photo_2.jpg`) | [Wikimedia Commons: "Zebrasoma flavescens" by Luc Viatour](https://commons.wikimedia.org/wiki/File:Zebrasoma_flavescens_Luc_Viatour.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Yellow tang sculpt (`models/yellow_tang.glb`) | [Sketchfab: "Yellow Tang" by arwenrivendell](https://sketchfab.com/3d-models/yellow-tang-9c25121d214a4746b9b51df85e329a51) — also the geometry base for the convict and Achilles tang skins | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Orange-lined triggerfish sculpt (humuhumu body) | [Sketchfab: "Orange Lined Triggerfish" by MTSUichthyology](https://sketchfab.com/) | [CC Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Stylized parrotfish sculpt (parrotfish body, also the inflated base for the stripedbelly puffer) | [Sketchfab: "Stylized Parrot Fish" by SammyCAnimation](https://sketchfab.com/) | [CC Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| All skin source images | repo `tools/fish-photo/src/*.jpg` (AI-baked side profiles from Commons references; full license lineage in `references` doc of fish-photo) | CC BY-SA lineage (per file) |
 
 Notes:
 
