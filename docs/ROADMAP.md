@@ -369,6 +369,14 @@ Plant fixes + caustics (v0.12.0), done:
   butterflies, stripebelly puffer (loft replaces the inflated-parrot base),
   anthias, saddle wrasse, cleaner wrasse. Zip ~3.07 MB. All 11 species +
   cleaner now real 3D fish.
+- [x] v0.21.0 — turn-through animation: `turn_<species>_{r,l}.png` sheets
+  (three yaw poses per species, rendered by `render_fish.py --turn` at
+  28/58/85 deg, palette-quantized for zip room) and a lazy per-species
+  engine cache: on a facing flip the fish now passes through the silh-
+  ouette-narrowing yaw poses for ~0.21 s instead of card-flipping - the
+  single biggest remaining 3D-cue from the original screensaver. Zip
+  ~3.25 MB (within budget); lint clean, sim verified at 31 fps with flips,
+  device fps pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

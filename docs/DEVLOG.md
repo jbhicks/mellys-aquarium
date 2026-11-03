@@ -473,6 +473,26 @@ real 3D-geometry fish** rendered by one pipeline (7 from CC-BY sculpts,
  doubling for the convict and Achilles skins). The v0.10 photo-splice
 sheets remain in the repo for reference under git history.
 
+### 18e. Turn-through animation (v0.21.0)
+
+Watching the tank side by side with the SereneScreen original, the last
+honest tell was that our fish **card-flipped**: one frame they faced left,
+the next right, nothing between. Sachs' fish pass through their turn in 3D
+- the silhouette narrows as the nose swings toward or away from the viewer
+- and that single cue does a lot for the "real fish in a real tank" read.
+
+So: `render_fish.py --turn` renders three yaw poses per species (28, 58 and
+85 degrees about the vertical axis; the lighting re-falls over the body for
+free since the sun lives in world space), `make_turn_sheet.py` packs them
+into `turn_<species>_{r,l}.png` sheets at the species' existing cell size,
+palette-quantized (the first build blew the 3.5 MB budget at 3.67 MB; the
+quantize pass brought it back to ~3.25 MB). Engine side, a lazy
+`turnArtFor()` cache loads and mirrors each species' turn sheet the first
+time it is needed (species missing art just keep card-flipping), and on
+every facing flip the fish plays the three poses over ~0.21 s before
+handing back to the swim cycle on frame 0 of the new heading. All 12
+species have turn art.
+
 ---
 
 ## 19. Version timeline

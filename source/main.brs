@@ -733,7 +733,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
             feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
-            face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0,
+            face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
             dir: dir,
             speed: cruise,
             cruise: cruise,
@@ -1040,11 +1040,41 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
             ctx.flips = ctx.flips + 1
             ' a fish that turned around keeps going that way
             if f.dashT <= 0 then f.dir = want
+            ' turn-through animation: flash through the yaw poses (v0.21.0)
+            ta = turnArtFor(ctx, f.artKey)
+            if ta <> invalid then
+                f.turnT = 0.21
+                f.turnArt = ta
+            end if
         end if
     else
         f.flipT = 0.0
     end if
 end sub
+
+' Lazy per-species turn sheet (turn_<file>_r.png rotated at load). Missing
+' art is remembered as invalid so a fish with none just flips as before.
+' Species keys ("moorish idol") use spaces; sheet files use underscores.
+function turnArtFor(ctx as object, key as string) as dynamic
+    if key = "" then return invalid
+    if ctx.turnArt.DoesExist(key) then return ctx.turnArt[key]
+    rx = CreateObject("roRegex", " ", "")
+    fname = rx.ReplaceAll(key, "_")
+    rawR = CreateObject("roBitmap", "pkg:/images/fish/turn_" + fname + "_r.png")
+    ta = invalid
+    if rawR <> invalid then
+        bw = rawR.GetWidth()
+        bh = rawR.GetHeight()
+        fw = int(bw / 3)
+        fh = bh
+        right = frameRegions(rawR, 3, fw, fh)
+        rawL = mirrorSheet(rawR, 3)
+        left = frameRegions(rawL, 3, fw, fh)
+        ta = { fw: fw, fh: fh, right: right, left: left }
+    end if
+    ctx.turnArt[key] = ta
+    return ta
+end function
 
 ' ---------- reef scenery (v0.8.0): pre-rendered layers ----------
 '
@@ -3348,7 +3378,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.20.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.21.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3392,7 +3422,7 @@ sub runAquarium()
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
-        catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        turnArt: {}, catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
@@ -3576,6 +3606,35 @@ sub runAquarium()
 
             ' swim cycle: frame rate follows swim speed; SetRegion only when
             ' the frame or heading changes (regions are prebuilt, no allocs)
+            ' unless a turn-through is playing (the yaw poses take over)
+            if f.turnT > 0 then
+                f.turnT = f.turnT - dt
+                ta = f.turnArt
+                if ta <> invalid then
+                    k = 1.0 - f.turnT / 0.21
+                    tfi = int(k * 3)
+                    if tfi > 2 then tfi = 2
+                    if f.face = -1 then
+                        f.sprite.SetRegion(ta.right[tfi])
+                    else
+                        ' turning back: play the mirrored, reversed poses
+                        f.sprite.SetRegion(ta.left[2 - tfi])
+                    end if
+                else
+                    f.turnT = 0.0
+                end if
+                if f.turnT <= 0.0 then
+                    ' restart the swim cycle cleanly on the new heading
+                    f.animPh = 0.0
+                    bkArt = f.art.buckets[f.bucket]
+                    fi = 0
+                    if f.face = 1 then
+                        f.sprite.SetRegion(bkArt.right[0])
+                    else
+                        f.sprite.SetRegion(bkArt.left[0])
+                    end if
+                end if
+            else
             f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
             while f.animPh >= nFrames
                 f.animPh = f.animPh - nFrames
@@ -3591,6 +3650,7 @@ sub runAquarium()
                     f.sprite.SetRegion(bkArt.left[fi])
                 end if
             end if
+            end if ' turn-through else
 
             ' occasionally blow a bubble from the mouth
             if Rnd(0) < dt * 0.04 then

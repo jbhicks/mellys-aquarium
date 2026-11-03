@@ -227,10 +227,28 @@ scn.view_settings.look = "None"
 scn.view_settings.view_transform = "Standard"
 
 # ---- swim: spine wave + pitch lean + yaw breathing
+# -- turn mode: renders the turn-through poses instead
+turn_mode = "--turn" in sys.argv
 base = coords.copy()
 NFRAMES = 6
 s = (base[:, 1] - ymin) / (ymax - ymin)
 wave_lead = getattr(bpy.types, "SPEC_WAVE_LEAD", None)
+if turn_mode:
+    yaws = [math.radians(28.0), math.radians(58.0), math.radians(85.0)]
+    for fi in range(3):
+        c2 = base.copy()
+        M = mathutils.Matrix.Translation(pivot := mathutils.Vector(base.mean(axis=0))) @ \
+            mathutils.Matrix.Rotation(yaws[fi], 4, "Z") @ \
+            mathutils.Matrix.Translation(-pivot)
+        arr = np.array(M)
+        c2 = c2 @ arr[:3, :3].T + arr[:3, 3]
+        fish.data.vertices.foreach_set("co", c2.reshape(-1))
+        fish.data.update()
+        scn.render.filepath = os.path.join(outdir, "turn_f%d.png" % fi)
+        bpy.ops.render.render(write_still=True)
+        print("turn frame %d -> %s" % (fi, scn.render.filepath))
+    print("TURN FRAMES DONE", sp)
+    sys.exit(0)
 amp = 0.26 * (np.clip(s - 0.16, 0, None) / 0.84) ** 2.2 * (ymax - ymin)
 tail_extra = (np.clip(s - 0.88, 0, None) / 0.12) * 0.02 * L
 pivot = mathutils.Vector(base.mean(axis=0))
