@@ -1,11 +1,11 @@
-title=Aquarium
-subtitle=An open aquarium screensaver inspired by the SereneScreen classic
+title=Melly's Aquarium
+subtitle=Melly's Hawaiian reef screensaver inspired by the SereneScreen classic
 major_version=0
-minor_version=17
+minor_version=18
 build_version=0
 ui_resolutions=hd,fhd
 supports_input_launch=1
-screensaver_title=Aquarium
+screensaver_title=Melly's Aquarium
 screensaver_private=0
 mm_icon_focus_hd=pkg:/images/icon_hd.png
 mm_icon_focus_fhd=pkg:/images/icon_fhd.png

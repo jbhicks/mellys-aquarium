@@ -1,7 +1,7 @@
-# Aquarium: agent handoff
+# Melly's Aquarium: agent handoff
 
-This is everything a new agent (or developer) needs to pick up the Roku
-Aquarium screensaver. It was written at the end of the Nov 2, 2026 session,
+This is everything a new agent (or developer) needs to pick up Melly's
+Aquarium for Roku. It was written at the end of the Nov 2, 2026 session,
 v0.17.0 plus this docs PR. The story of how the project got here is in
 [DEVLOG.md](DEVLOG.md). Architecture details and BrightScript gotchas are in
 [DEVNOTES.md](DEVNOTES.md), and the plan is in [ROADMAP.md](ROADMAP.md).
@@ -15,8 +15,9 @@ v0.17.0 plus this docs PR. The story of how the project got here is in
 
 ## 1. What this is
 
-An open aquarium **screensaver for Roku**, replacing Roku's retiring "Aquatic Life"
-(SereneScreen Marine Aquarium) screensaver, which goes away on Dec 1, 2026.
+Melly's Aquarium is an open **screensaver for Roku**, replacing Roku's retiring
+"Aquatic Life" (SereneScreen Marine Aquarium) screensaver, which goes away on
+Dec 1, 2026.
 
 It shows a **Hawaiian reef**:
 - **Fish:** 11 photo-real reef species in near/mid/far depth layers.
@@ -31,7 +32,7 @@ It is all one BrightScript file on the classic 2D API (`roScreen` +
 `roCompositor`).
 
 - **Owner and art director:** Joshua Hicks (GitHub `jbhicks`).
-- **Repo:** https://github.com/jbhicks/roku-aquarium
+- **Repo:** https://github.com/jbhicks/mellys-aquarium
 - **Target device:** "Melly's Roku", a **Roku Streaming Stick Plus 3830R** on
   **Roku OS 15.3.4**, plugged into an **LG TV** and USB-powered by the TV. It is
   the slowest Roku in the house, so it sets the performance bar.
@@ -53,7 +54,7 @@ It is all one BrightScript file on the classic 2D API (`roScreen` +
   don't retune it without asking.
 - Phases track the **real sun** for the site in the manifest (Phoenix by default).
 - **Octopus polish is parked** (his call). Don't spend time on it unless asked.
-- He wants Aquarium to be **selectable as the system screensaver**
+- He wants Melly's Aquarium to be **selectable as the system screensaver**
   (`screensaver_private=0`, since v0.12.1).
 
 **How he likes to work:**
@@ -131,10 +132,10 @@ bsconfig.json                 brighterscript lint config
 
 | Key | Value | Notes |
 |---|---|---|
-| `major_version` / `minor_version` / `build_version` | 0 / 17 / 0 | Bump `minor_version` per feature; the in-app version string is in `main.brs` too (grep `v0.17.0`) |
+| `major_version` / `minor_version` / `build_version` | 0 / 18 / 0 | Bump `minor_version` per feature; the in-app version string is in `main.brs` too (grep `v0.18.0`) |
 | `ui_resolutions` | `hd,fhd` | The app renders 1280×720 regardless and the Roku scales |
-| `screensaver_title` | Aquarium | |
-| `screensaver_private` | `0` | **Must stay 0**, or Aquarium won't appear under Settings → Theme → Screensavers |
+| `screensaver_title` | Melly's Aquarium | |
+| `screensaver_private` | `0` | **Must stay 0**, or Melly's Aquarium won't appear under Settings → Theme → Screensavers |
 | `supports_input_launch` | 1 | |
 | `aquarium_lat` / `aquarium_lon` | `33.45` / `-112.07` | Site for sun times (Phoenix). Read via `roAppInfo.GetValue` in `siteLocation()` |
 
@@ -280,8 +281,8 @@ npx brs-node dist/aquarium.zip -a 100        # headless run, ASCII screen; print
   - `/launch/dev` and `/query/active-app` work;
   - `/query/apps` and **all `/keypress/*` are blocked**.
 
-  So selecting Aquarium as the system screensaver must be done with the remote
-  (Settings → Theme → Screensavers → Aquarium).
+  So selecting Melly's Aquarium as the system screensaver must be done with the
+  remote (Settings → Theme → Screensavers → Melly's Aquarium).
 - **Debug console: `telnet 192.168.1.158 8085`.** It accepts **only one
   client**. If something else holds it, you can't read the stats.
   - At the v0.17.0 install (~7:47 PM) a `python.exe` on josh-desktop, started
@@ -309,7 +310,7 @@ machine. Steps:
 4. Launch and verify:
    ```powershell
    curl.exe -s -X POST http://192.168.1.158:8060/launch/dev
-   curl.exe -s http://192.168.1.158:8060/query/active-app   # expect the dev app "Aquarium"
+   curl.exe -s http://192.168.1.158:8060/query/active-app   # expect "Melly's Aquarium"
    ```
 5. Read fps: connect to port 8085 (for example with a small PowerShell
    `TcpClient` reader that logs to a file) and wait for the 60 s
@@ -333,7 +334,7 @@ running since about 2:30 PM on Nov 2.
 - If the TV turns off:
   - check the **LG TV power settings** (auto power off, eco timers);
   - check that the **TV's USB port** keeps powering the stick when idle;
-  - check that the Roku's **system screensaver is Aquarium, not "Black"**.
+  - check that the Roku's **system screensaver is Melly's Aquarium, not "Black"**.
 
 ## 8. Budgets and current numbers (v0.17.0)
 

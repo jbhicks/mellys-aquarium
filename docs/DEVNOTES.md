@@ -235,7 +235,7 @@ Left, Right → Enable installer and restart → accept agreement → set passwo
 **ECP keypress is 403-blocked on this LAN** ("Control by mobile apps" =
 Disabled). `/query/*` and `/launch/*` work; `/keypress/*` does not. To
 unblock: Settings → System → Advanced system settings → Control by mobile
-apps → Default. Until then, selecting the sideloaded Aquarium as the active
+apps → Default. Until then, selecting the sideloaded Melly's Aquarium as the active
 screensaver (Settings → Theme → Screensavers) must be done with the remote.
 
 ## Network discovery scripts

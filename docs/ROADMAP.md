@@ -347,6 +347,9 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — project and channel renamed **Melly's Aquarium**, including
+  the Roku home and system screensaver titles; package filename and diagnostic
+  prefix retained for compatibility. Device verification pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

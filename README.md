@@ -1,18 +1,18 @@
-# Aquarium
+# Melly's Aquarium
 
-An open aquarium screensaver for Roku: a sunlit **Hawaiian reef** with photo-real
-fish, a living reef, and a day/night cycle that follows the real sun. It replaces
-Roku's "Aquatic Life" screensaver (the SereneScreen Marine Aquarium classic),
-which retires on Dec 1, 2026.
+Melly's Aquarium is an open Roku screensaver: a sunlit **Hawaiian reef** with
+photo-real fish, a living reef, and a day/night cycle that follows the real sun.
+It replaces Roku's "Aquatic Life" screensaver (the SereneScreen Marine Aquarium
+classic), which retires on Dec 1, 2026.
 
-![Aquarium v0.17.0](docs/devlog/15-tank-v0.17.jpg)
+![Melly's Aquarium v0.18.0](docs/devlog/15-tank-v0.17.jpg)
 
 - **[docs/DEVLOG.md](docs/DEVLOG.md):** the development blog, which tells how this went
   from math-drawn ovals to a photo-real reef in 17 versions.
 - **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
   preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
 
-## Features (v0.17.0)
+## Features (v0.18.0)
 
 - **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
   - The fish are photo-real: generated from Wikimedia Commons reference photos,
@@ -91,7 +91,7 @@ those on a TV.
 2. Open `http://<roku-ip>/`, sign in as `rokudev`, and upload `dist/aquarium.zip`.
    You can also script it:
    `curl --digest -u "rokudev:$ROKU_DEV_PASSWORD" -F mysubmit=Install -F archive=@dist/aquarium.zip http://<roku-ip>/plugin_install`
-3. Make it the screensaver: Settings → Theme → Screensavers → Aquarium.
+3. Make it the screensaver: Settings → Theme → Screensavers → Melly's Aquarium.
 
 Any key press exits the screensaver. The debug console is at
 `telnet <roku-ip> 8085`; a `[aquarium] stats` line prints every 60 s.
