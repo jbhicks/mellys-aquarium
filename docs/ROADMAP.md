@@ -105,6 +105,21 @@ Scenery realism pass (v0.8.2), done:
   lag along blades, played forward at 3.6 fps (~3.3 s surge period),
   per-instance frame offsets; sprites trimmed to their swept bounds.
 
+Fish realism pass (v0.9.0), done:
+- [x] Shading: countershading (darker back, paler belly), stronger edge
+  occlusion, less rim halo, blue-green water bounce on the shadow side,
+  broad wet-skin sheen, softer/smaller hot specular, slight underwater
+  colour grade (desaturation + cast) so fish sit in the water.
+- [x] Iridescent angle-dependent sheen on saddle wrasse and parrotfish.
+- [x] Fins: visible ray striations, membrane clearing toward the fin edge.
+- [x] Eyes ~12% larger with baked catchlight and bounce light.
+- [x] Species fixes: saddle wrasse pointed sloped head, softer bars, no
+  grid marks; parrotfish fine scale margins instead of honeycomb; yellow
+  tang fin seam removed; puffer two-scale broken spots on mottled ground;
+  achilles orange fin base removed, larger tail teardrop.
+- [x] Swim: tail-driven beat for tangs/butterflies, stronger pectoral
+  rowing for wrasse/parrotfish; 6-frame swim cycle (was 4).
+
 Remaining scenery weaknesses:
 - Lobe coral mounds still have fairly steep sides and a smooth overall form.
 - Rock shelves can read slightly too regular/stacked; coralline colour is
@@ -184,6 +199,9 @@ Remaining scenery weaknesses:
   shelves, orientation-driven overgrowth), corals grown into the rock,
   glass anemones in a crevice, 12-frame surge sway loop. Awaiting
   on-device check.
+- [ ] v0.9.0 — fish realism pass: countershading, water bounce, iridescence,
+  ray-striated translucent fins, larger eyes with catchlights, species
+  weak-spot fixes, 6-frame swim cycle. Awaiting on-device check.
 - [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)

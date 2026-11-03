@@ -33,6 +33,12 @@ def fish_eye(r, alb, iris='#3a2c10', ring='#c8a020', pupil='#060608', rim='#2a24
     # iris flecks
     alb = alb * (1 - 0.15 * (fbm(r.X, r.Y, 300, 1, 77) - 0.5) * smoothstep(0.95, 0.6, de))[..., None]
     alb = mix(alb, hexcol(pupil), smoothstep(0.6, 0.52, de))
+    # baked catchlight (soft sun reflection, upper part of the pupil) + dimmer bounce below
+    e = r.sp['eye']; ex, ey, er = e['center'][0], e['center'][1], e['r']
+    cl = np.hypot(r.X - (ex - 0.22 * er), r.Y - (ey + 0.3 * er)) / er
+    alb = mix(alb, hexcol('#f4f8ff'), smoothstep(0.26, 0.12, cl) * 0.95)
+    cl2 = np.hypot(r.X - (ex + 0.2 * er), r.Y - (ey - 0.35 * er)) / er
+    alb = mix(alb, hexcol('#7a9ab0'), smoothstep(0.18, 0.05, cl2) * 0.5)
     return alb
 
 def along_rays(r, fn, names=None):
@@ -82,8 +88,8 @@ def fins_mask(r, names):
 # Shared swim styles (body units).  Labriform swimmers (tangs, butterflies,
 # wrasses, parrots) cruise on pectoral strokes with a gentle full-body wave;
 # triggers/puffers scull with dorsal+anal fins and keep the body stiff.
-SWIM_LABRIFORM = dict(amp=0.13, body=0.05, head=0.015, wavelength=1.05, pivot=0.28, persp=1.0,
-                      fin_ripple=0.4, cup=0.07)
+SWIM_LABRIFORM = dict(amp=0.16, body=0.03, head=0.012, wavelength=1.0, pivot=0.3, persp=1.0,
+                      fin_ripple=0.4, cup=0.08, pow=2.6)   # v3: tail-driven beat
 SWIM_BALISTIFORM = dict(amp=0.07, body=0.015, head=0.008, wavelength=1.0, pivot=0.4, persp=0.9,
                         fin_ripple=0.8, ripple_len=0.3, cup=0.05)
 SWIM_CARANGIFORM = dict(amp=0.17, body=0.07, head=0.02, wavelength=1.0, pivot=0.25, persp=1.0,
@@ -99,13 +105,13 @@ def tang_color(r):
     # very faint longitudinal lines (real Z. flavescens has them up close)
     base = base * (1 - 0.035 * (0.5 + 0.5 * np.cos(v * 34)) * r.body_a)[..., None]
     fins = fins_mask(r, ('dorsal', 'anal', 'caudal'))
-    base = mix(base, hexcol('#F5C400'), fins * 0.6)
+    base = mix(base, hexcol('#F5C400'), fins * 0.3 * smoothstep(0.02, 0.12, r.dout))
     base = mix(base, hexcol('#FAF6EC'), ellipse_mask(X, Y, (0.905, 0.005), 0.032, 0.0085, 0.12, 0.003))
     base = mix(base, hexcol('#5a4300'), smoothstep(0.004, 0.0, polyline_dist(X, Y, [(0.0, 0.0), (0.012, -0.002), (0.022, -0.006)])) * 0.8)
     return fish_eye(r, base, iris='#2b2208', ring='#d9a900')
 
 YELLOW_TANG = dict(
-    name='yellow_tang', length_px=200, bounds=(0.0, 1.22, -0.56, 0.64),
+    name='yellow_tang', length_px=200, bounds=(0.0, 1.22, -0.56, 0.64), fin_edge_clear=0.1, grade=0.35,
     body=dict(
         top=[(0, 0.0), (0.01, 0.025), (0.04, 0.045), (0.08, 0.07), (0.12, 0.11), (0.16, 0.17), (0.22, 0.24),
              (0.3, 0.3), (0.42, 0.335), (0.56, 0.32), (0.7, 0.25), (0.83, 0.15), (0.93, 0.09), (1.0, 0.078)],
@@ -414,8 +420,8 @@ def wrasse_color(r):
     base = mix(base, hexcol('#4FC2A0'), smoothstep(-0.2, -1.0, v) * 0.45)
     # vertical red-purple bar on every scale -> broken vertical lines
     bar = smoothstep(0.16, 0.07, np.abs(r.scale_dx)) * r.scale_mask * smoothstep(0.32, 0.4, X)
-    bar = bar * smoothstep(0.98, 0.8, np.abs(v)) * (0.7 + 0.3 * r.scale_rnd)
-    base = mix(base, hexcol('#B23A6E'), bar * 0.85)
+    bar = bar * smoothstep(0.98, 0.8, np.abs(v)) * (0.6 + 0.4 * r.scale_rnd) * (0.6 + 0.4 * fbm(X, Y, 10, 2, 71))
+    base = mix(base, hexcol('#9C4A70'), bar * 0.45)
     # blue-violet head, orange saddle behind it
     gx = 0.235 + 0.02 * Y
     head = smoothstep(gx + 0.01, gx - 0.01, X) * r.body_a
@@ -439,8 +445,8 @@ def wrasse_color(r):
 SADDLE_WRASSE = dict(
     name='saddle_wrasse', length_px=230, bounds=(0.0, 1.23, -0.2, 0.22),
     body=dict(
-        top=[(0, 0.005), (0.01, 0.025), (0.04, 0.05), (0.1, 0.088), (0.2, 0.125), (0.35, 0.145),
-             (0.55, 0.14), (0.75, 0.115), (0.9, 0.082), (1.0, 0.068)],
+        top=[(0, 0.004), (0.01, 0.016), (0.04, 0.034), (0.1, 0.068), (0.2, 0.11), (0.35, 0.14),
+             (0.55, 0.138), (0.75, 0.113), (0.9, 0.08), (1.0, 0.067)],
         bottom=[(0, 0.005), (0.01, -0.012), (0.04, -0.03), (0.1, -0.068), (0.22, -0.105), (0.4, -0.115),
                 (0.6, -0.105), (0.78, -0.085), (0.9, -0.068), (1.0, -0.058)],
         width=[(0, 0.0), (0.03, 0.02), (0.12, 0.045), (0.3, 0.06), (0.6, 0.05), (0.85, 0.032), (1, 0.022)],
@@ -448,8 +454,8 @@ SADDLE_WRASSE = dict(
         gill=dict(curve=[(0.2, 0.11), (0.225, 0.04), (0.225, -0.04), (0.2, -0.09)], depth=0.002),
         lateral_line=[(0.24, 0.1), (0.5, 0.11), (0.72, 0.06), (0.75, 0.0), (0.98, 0.0)],
     ),
-    scales=dict(size=0.04, height=0.0014, seam=0.12, var=0.08, glint=1.0),
-    eye=dict(center=(0.105, 0.05), r=0.026),
+    scales=dict(size=0.04, height=0.0009, seam=0.05, var=0.06, glint=0.8),
+    eye=dict(center=(0.1, 0.045), r=0.027), irid=0.5, eye_scale=1.0,
     fins=[
         dict(name='dorsal', pivot=(0.6, 0.0), ray_spacing=0.035, alpha=0.8,
              poly=[(0.24, 0.12), (0.27, 0.175), (0.45, 0.2), (0.7, 0.185), (0.88, 0.15), (0.95, 0.09),
@@ -462,7 +468,7 @@ SADDLE_WRASSE = dict(
                    (1.2, -0.1), (1.22, -0.19), (1.13, -0.13), (1.03, -0.08), (0.93, -0.045)]),
     ],
     pectoral=dict(pivot=(0.25, -0.01), base=(0.255, -0.01), ray_spacing=0.1, alpha=0.25, ray_alpha=0.2,
-                  tint='#7aa6e0', tint_amt=0.25, flap=0.8, rot=18,
+                  tint='#7aa6e0', tint_amt=0.25, flap=0.9, rot=24,
                   poly=[(0.25, 0.02), (0.31, 0.03), (0.37, 0.0), (0.38, -0.03), (0.32, -0.05), (0.25, -0.035)]),
     color=wrasse_color, swim=dict(SWIM_LABRIFORM, amp=0.14, body=0.06, wavelength=0.95, pivot=0.25), seed=5,
 )
@@ -476,10 +482,10 @@ def parrot_color(r):
     # salmon-pink scale margins (the classic parrotfish "net")
     # pigment sits on the exposed (posterior) rim of each overlapping scale,
     # broken up and fading toward the belly
-    edge = (1 - smoothstep(0.02, 0.09, r.scale_edge)) * smoothstep(-0.1, 0.25, r.scale_dx)
+    edge = (1 - smoothstep(0.01, 0.05, r.scale_edge)) * smoothstep(0.0, 0.35, r.scale_dx)
     edge = edge * r.scale_mask * (0.55 + 0.45 * r.scale_rnd) * (0.7 + 0.3 * fbm(X, Y, 12, 2, 61))
     edge = edge * smoothstep(-1.0, -0.4, v)
-    base = mix(base, hexcol('#E39A82'), np.clip(edge * 1.1, 0, 1))
+    base = mix(base, hexcol('#D89A82'), np.clip(edge * 0.6, 0, 1))
     base = mix(base, hexcol('#5FB89A'), smoothstep(0.3, 0.6, r.scale_dx) * r.scale_mask * 0.0)
     # pale yellow-green wash on the posterior flank
     base = mix(base, hexcol('#B8D27A'), ellipse_mask(X, Y, (0.68, -0.01), 0.18, 0.12, 0.0, 0.08) * r.body_a * 0.55)
@@ -518,8 +524,8 @@ PARROTFISH = dict(
         section_pow=0.55,
         gill=dict(curve=[(0.24, 0.2), (0.28, 0.08), (0.28, -0.05), (0.23, -0.16)], depth=0.003),
     ),
-    scales=dict(size=0.045, height=0.0018, seam=0.05, var=0.09, glint=0.6, jitter=0.25),
-    eye=dict(center=(0.14, 0.1), r=0.028),
+    scales=dict(size=0.045, height=0.0012, seam=0.03, var=0.07, glint=0.6, jitter=0.25),
+    eye=dict(center=(0.14, 0.1), r=0.029), irid=0.4, eye_scale=1.0,
     fins=[
         dict(name='dorsal', pivot=(0.6, 0.0), ray_spacing=0.04, alpha=0.8,
              poly=[(0.27, 0.21), (0.3, 0.27), (0.5, 0.3), (0.75, 0.25), (0.9, 0.17), (0.95, 0.1),
@@ -534,7 +540,7 @@ PARROTFISH = dict(
              poly=[(0.29, -0.17), (0.33, -0.23), (0.38, -0.25), (0.39, -0.22), (0.34, -0.165)]),
     ],
     pectoral=dict(pivot=(0.29, -0.02), base=(0.3, -0.02), ray_spacing=0.1, alpha=0.25, ray_alpha=0.2,
-                  tint='#40c0c0', tint_amt=0.3, flap=0.75, rot=16,
+                  tint='#40c0c0', tint_amt=0.3, flap=0.88, rot=22,
                   poly=[(0.29, 0.01), (0.35, 0.025), (0.43, 0.0), (0.45, -0.04), (0.38, -0.06), (0.29, -0.045)]),
     color=parrot_color, swim=dict(SWIM_LABRIFORM, pivot=0.3), seed=6,
 )
@@ -606,7 +612,10 @@ def puffer_color(r):
     st = smoothstep(0.55, 0.8, st) * smoothstep(-0.15, -0.35, v) * smoothstep(-0.98, -0.8, v) * r.body_a
     base = mix(base, hexcol('#5d5640'), st * 0.85)
     # white spots on back, sides and tail
-    sp_ = spots(X, Y, 0.035, 0.009, seed=11) * (1 - belly)
+    sp_a = spots(X, Y, 0.032, 0.0085, seed=11, jit=0.95, rad_var=0.8) * smoothstep(0.15, 0.45, X)
+    sp_b = spots(X, Y, 0.021, 0.0055, seed=19, jit=0.95, rad_var=0.8) * smoothstep(0.5, 0.2, X)
+    sp_ = np.maximum(sp_a, sp_b) * (fbm(X, Y, 14, 2, 5) > 0.3) * (1 - belly)
+    base = base * (0.85 + 0.3 * fbm(X, Y, 9, 3, 6))[..., None]
     sp_ = sp_ * np.maximum(r.body_a, fin_only(r, 'caudal'))
     base = mix(base, hexcol('#F4F1E6'), sp_)
     # dark blotch with pale ring around the pectoral base
@@ -724,8 +733,8 @@ def achilles_color(r):
     base = canvas(r, '#1E1917')
     base = mix(base, hexcol('#2a221e'), smoothstep(0.5, -0.8, v) * 0.5 * r.body_a)
     # orange teardrop around the peduncle spine, pointing forward
-    drop = r.mask([(0.72, 0.0), (0.8, 0.045), (0.9, 0.07), (0.97, 0.06), (0.99, 0.0), (0.97, -0.06),
-                   (0.9, -0.07), (0.8, -0.045)], smooth=True)
+    drop = r.mask([(0.66, 0.0), (0.76, 0.05), (0.88, 0.075), (0.97, 0.062), (0.995, 0.0), (0.97, -0.062),
+                   (0.88, -0.075), (0.76, -0.05)], smooth=True)
     drop = np.clip(_nd.gaussian_filter(drop, 0.006 * r.ppu), 0, 1) * r.body_a
     base = mix(base, hexcol('#F2561C'), drop)
     base = mix(base, hexcol('#F57A32'), drop * smoothstep(0.75, 0.95, X) * 0.4)
@@ -737,7 +746,6 @@ def achilles_color(r):
     # fins: black with thin light-blue margins, orange line along dorsal/anal base
     for nm in ('dorsal', 'anal'):
         base = mix(base, hexcol('#1a1614'), fin_only(r, nm))
-        base = mix(base, hexcol('#E2652A'), fin_band(r, nm, 0.0, 0.07, 0.03) * 0.7)
         base = mix(base, hexcol('#A8D4F0'), fin_edge(r, nm, 0.05, 0.02))
     cm = fin_only(r, 'caudal')
     base = mix(base, hexcol('#1a1614'), cm)
