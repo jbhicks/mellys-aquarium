@@ -15,9 +15,27 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   bucket share one bitmap pair, entries are ref-counted, unused ones are
   evicted LRU above `poolMax` (20 entries) and dropped when their species
   retires. A miss renders the bitmaps (~50–150 draw ops).
-- Per frame the code only calls `sprite.MoveTo()`, `compositor.DrawAll()`,
-  plus cheap direct draws (seaweed, clock). No per-frame allocation: school
-  aggregates reuse `ctx.schools`, the clock string is rebuilt once a minute.
+- Per frame (v0.4.2 speed pass) the code calls `sprite.MoveTo()` /
+  `SetRegion()`, one opaque background blit, and `compositor.DrawAll()`.
+  No per-frame line drawing and no per-frame allocation: school aggregates
+  reuse `ctx.schools`, the clock is a sprite whose bitmap is re-rendered
+  once a minute, and seaweed is baked (see below).
+- **Render resolution:** `roScreen` is created at 1280x720 (`CreateObject(
+  "roScreen", true, 1280, 720)`) and the Roku scales to the output. All
+  layout uses `scale = H / 720`, so it's 1.0 now. The startup line
+  `[aquarium] v0.4.2 start screen=WxH ui=... display=...` confirms the size.
+- **Background:** blitted with `screen.SetAlphaEnable(false)` +
+  `DrawObject`, then alpha back on for `DrawAll()`; the compositor's
+  background is `0` (transparent) so it doesn't paint over it (per Roku's
+  roScreen perf notes). `useDirectBackground()` = false restores the old
+  sprite path if a device misrenders.
+- **Seaweed:** 4 shape variants baked at startup into strips of 20 sway
+  frames (`bakeSeaweedVariant`); 7 strands are z=50 sprites stepping
+  through frames with `SetRegion` only when the frame changes. Roku OS 16
+  rule respected: nothing draws into a bitmap after it has been drawn in the
+  same frame (the clock bitmap is updated before `DrawAll()`).
+- The stats line includes `fps=` (frames / elapsed since the last line). The
+  loop sleeps to ~30 ms/frame, so ~33 fps is the ceiling.
 - Diagnostics: a `[aquarium] stats` line prints every 60 s on the debug
   console (telnet :8085). Memory APIs (`GetGeneralMemoryLevel`,
   `roAppMemoryMonitor`) are wrapped in try/catch since a missing member

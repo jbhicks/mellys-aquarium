@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.4.1): species templates modeled on real reef fish,
+' Hawaiian reef edition (v0.4.2): species templates modeled on real reef fish,
 ' schooling behavior, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -754,20 +754,63 @@ sub scatterCheck(ctx as object)
     end for
 end sub
 
-sub drawSeaweed(screen as object, strands as object, H as integer, scale as float, nowS as float)
-    for each s in strands
-        px = s.x
-        py = H * 1.0
-        for k = 1 to s.segs
-            sway = Sin(nowS * s.speed + k * 0.45 + s.phase) * k * 2.2 * scale
-            nx = s.x + sway
-            ny = H - k * s.segLen
-            screen.DrawLine(int(px), int(py), int(nx), int(ny), s.color)
-            screen.DrawLine(int(px) + 1, int(py), int(nx) + 1, int(ny), s.color)
-            fillEllipse(screen, int(nx), int(ny), int(3 * scale), int(3 * scale), s.color)
+' ---------- seaweed (baked sway frames) ----------
+'
+' Each seaweed variant is pre-rendered once into a horizontal strip of
+' seaweedFrames() sway poses; strands are sprites that step through the
+' strip with SetRegion. Same sway math as the old per-frame DrawLine
+' version: offset(k) = Sin(theta + k*0.45) * k * 2.2 * scale, with the
+' strand's phase/speed folded into theta at runtime. Nothing is drawn into
+' these bitmaps after startup (Roku OS 16: don't modify a bitmap that was
+' drawn earlier in the same frame).
+
+function seaweedFrames() as integer
+    return 20
+end function
+
+function bakeSeaweedVariant(segs as integer, segLen as float, color as integer, scale as float) as object
+    nf = seaweedFrames()
+    rad = int(3 * scale)
+    if rad < 1 then rad = 1
+    amp = segs * 2.2 * scale
+    fw = int(amp * 2) + rad * 2 + 6
+    fh = int(segs * segLen) + rad + 4
+    strip = CreateObject("roBitmap", { width: fw * nf, height: fh, AlphaEnable: true })
+    strip.Clear(&H00000000)
+    regions = []
+    baseY = fh - 1.0
+    for fi = 0 to nf - 1
+        theta = fi * 6.2832 / nf
+        ox = fi * fw + fw / 2.0
+        px = ox
+        py = baseY
+        for k = 1 to segs
+            sway = Sin(theta + k * 0.45) * k * 2.2 * scale
+            nx = ox + sway
+            ny = baseY - k * segLen
+            strip.DrawLine(int(px), int(py), int(nx), int(ny), color)
+            strip.DrawLine(int(px) + 1, int(py), int(nx) + 1, int(ny), color)
+            fillEllipse(strip, int(nx), int(ny), rad, rad, color)
             px = nx
             py = ny
         end for
+        regions.push(CreateObject("roRegion", strip, fi * fw, 0, fw, fh))
+    end for
+    return { strip: strip, regions: regions, fw: fw, fh: fh }
+end function
+
+' Pick the sway frame for a strand at time nowS; only touches the sprite
+' when the frame actually changes.
+sub updateSeaweed(strands as object, variants as object, nowS as float)
+    nf = seaweedFrames()
+    for each st in strands
+        v = (nowS * st.speed + st.phase) * nf / 6.2832
+        idx = int(v) mod nf
+        if idx < 0 then idx = idx + nf
+        if idx <> st.frame then
+            st.frame = idx
+            st.sprite.SetRegion(variants[st.variant].regions[idx])
+        end if
     end for
 end sub
 
@@ -801,9 +844,13 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         if ctx.pool[k].refs > 0 then inUse = inUse + 1
     end for
     line = "[aquarium] " + reason + " t=" + stri(int(nowS)).trim() + "s"
+    line = line + " fps=" + fmt1(ctx.fps)
     line = line + " fish=" + stri(ctx.fish.count()).trim()
     line = line + " bubbles=" + stri(bubbleCount).trim()
-    line = line + " sprites=" + stri(1 + ctx.fish.count() + bubbleCount).trim()
+    ' sprites: fish + bubbles + 7 seaweed + clock (+ background if not direct)
+    spriteN = ctx.fish.count() + bubbleCount + 8
+    if not ctx.bgDirect then spriteN = spriteN + 1
+    line = line + " sprites=" + stri(spriteN).trim()
     line = line + " species=" + stri(ctx.species.count()).trim()
     line = line + " pool=" + stri(poolN).trim() + "/" + stri(ctx.poolMax).trim()
     line = line + " (inUse=" + stri(inUse).trim() + ")"
@@ -843,10 +890,35 @@ function memoryInfo(ctx as object) as string
     return out
 end function
 
+function useDirectBackground() as boolean
+    return true
+end function
+
+function fmt1(v as float) as string
+    t = int(v * 10 + 0.5)
+    return stri(int(t / 10)).trim() + "." + stri(t mod 10).trim()
+end function
+
+sub logStartup(sw as integer, sh as integer)
+    line = "[aquarium] v0.4.2 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    try
+        di = CreateObject("roDeviceInfo")
+        line = line + " ui=" + di.GetUIResolution().name
+        ds = di.GetDisplaySize()
+        line = line + " display=" + stri(ds.w).trim() + "x" + stri(ds.h).trim()
+        line = line + " model=" + di.GetModel()
+    catch e
+    end try
+    print line
+end sub
+
 ' ---------- main ----------
 
 sub runAquarium()
-    screen = CreateObject("roScreen", true)
+    ' Speed pass (v0.4.2): render at 1280x720 and let the Roku scale to the
+    ' output (2.25x fewer pixels than FHD per blit, smaller textures).
+    screen = CreateObject("roScreen", true, 1280, 720)
+    if screen = invalid then screen = CreateObject("roScreen", true)
     port = CreateObject("roMessagePort")
     screen.SetMessagePort(port)
     screen.SetAlphaEnable(true)
@@ -854,6 +926,7 @@ sub runAquarium()
     W = screen.GetWidth()
     H = screen.GetHeight()
     scale = H / 720.0
+    logStartup(W, H)
 
     ' ---- background: gradient + light rays + sand, pre-rendered once ----
     bg = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
@@ -881,17 +954,26 @@ sub runAquarium()
         end if
     end for
 
+    ' The opaque background is blitted directly with screen alpha disabled
+    ' each frame (cheap copy), then alpha is re-enabled for the sprites. The
+    ' compositor background is transparent (0) so it doesn't paint over it.
+    ' Set useDirectBackground() to false to fall back to the v0.4.1 path.
     compositor = CreateObject("roCompositor")
-    compositor.SetDrawTo(screen, &H000000FF)
-    bgRegion = CreateObject("roRegion", bg, 0, 0, W, H)
-    compositor.NewSprite(0, 0, bgRegion, 0)
+    bgDirect = useDirectBackground()
+    if bgDirect then
+        compositor.SetDrawTo(screen, 0)
+    else
+        compositor.SetDrawTo(screen, &H000000FF)
+        bgRegion = CreateObject("roRegion", bg, 0, 0, W, H)
+        compositor.NewSprite(0, 0, bgRegion, 0)
+    end if
 
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0,
         nextSpeciesId: 0, liveSpecies: {}, schools: {},
-        pool: {}, poolMax: 20, poolTick: 0,
+        pool: {}, poolMax: 20, poolTick: 0, bgDirect: bgDirect, fps: 0.0,
         poolHits: 0, poolMisses: 0, poolEvictions: 0, bitmapsCreated: 0,
         devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor")
     }
@@ -930,16 +1012,24 @@ sub runAquarium()
     diagTimer = 0.0
 
     ' ---- seaweed strands along the bottom ----
-    strands = []
+    ' 4 baked shape variants shared by 7 strands (each strand has its own
+    ' position, phase and speed, so no two sway in sync).
     greens = [&H1F7A3DFF, &H27994BFF, &H1B6633FF]
-    for i = 1 to 7
+    weedVariants = []
+    for i = 1 to 4
+        weedVariants.push(bakeSeaweedVariant(5 + Rnd(5), (14 + Rnd(12)) * scale, greens[Rnd(3) - 1], scale))
+    end for
+    strands = []
+    for i = 0 to 6
+        vi = i mod 4
+        wv = weedVariants[vi]
+        sx = (Rnd(int(W * 0.86)) + int(W * 0.07)) * 1.0
         strands.push({
-            x: (Rnd(int(W * 0.86)) + int(W * 0.07)) * 1.0,
-            segs: 5 + Rnd(5),
-            segLen: (14 + Rnd(12)) * scale,
             phase: Rnd(0) * 6.2832,
             speed: 0.5 + Rnd(0) * 0.5,
-            color: greens[Rnd(3) - 1]
+            variant: vi,
+            frame: 0,
+            sprite: compositor.NewSprite(int(sx - wv.fw / 2.0), H - wv.fh, wv.regions[0], 50)
         })
     end for
 
@@ -950,6 +1040,15 @@ sub runAquarium()
     clockY = int(H * 0.05)
     lastClockMove = -60.0
     clockStr = ""
+    ' Clock text is rendered into a small bitmap once a minute and shown as
+    ' a sprite instead of DrawText every frame.
+    clockBmW = font.GetOneLineWidth("88:88", 1000) + 8
+    clockBmH = font.GetOneLineHeight() + 4
+    clockBm = CreateObject("roBitmap", { width: clockBmW, height: clockBmH, AlphaEnable: true })
+    clockBm.Clear(&HFFFFFF00)
+    clockSprite = compositor.NewSprite(clockX, clockY, CreateObject("roRegion", clockBm, 0, 0, clockBmW, clockBmH), 60)
+    fpsFrames = 0
+    fpsMarkS = 0.0
     lastClockMin = -1
     lastClockHour = -1
 
@@ -987,6 +1086,9 @@ sub runAquarium()
         end if
         diagTimer = diagTimer - dt
         if diagTimer <= 0 then
+            if nowS - fpsMarkS > 0.5 then ctx.fps = fpsFrames / (nowS - fpsMarkS)
+            fpsFrames = 0
+            fpsMarkS = nowS
             pruneSchools(ctx)
             logDiagnostics(ctx, nowS, "stats")
             diagTimer = 60.0
@@ -1064,12 +1166,14 @@ sub runAquarium()
             b.sprite.MoveTo(int(b.x + Sin(b.wob) * 6 * scale), int(b.y))
         end for
 
-        compositor.DrawAll()
-        drawSeaweed(screen, strands, H, scale, nowS)
+        updateSeaweed(strands, weedVariants, nowS)
 
+        ' clock: move every minute (anti-burn-in); re-render text only when
+        ' the minute changes, and always before this frame's draws
         if nowS - lastClockMove > 60 then
             clockX = int((Rnd(70) + 5) / 100.0 * W)
             clockY = int((Rnd(60) + 5) / 100.0 * H)
+            clockSprite.MoveTo(clockX, clockY)
             lastClockMove = nowS
         end if
         now0.Mark()
@@ -1082,10 +1186,18 @@ sub runAquarium()
             clockStr = stri(hr).trim() + ":" + mmStr
             lastClockMin = mm
             lastClockHour = hr
+            clockBm.Clear(&HFFFFFF00)
+            clockBm.DrawText(clockStr, 4, 2, &HFFFFFFB0, font)
         end if
-        screen.DrawText(clockStr, clockX, clockY, &HFFFFFFB0, font)
 
+        if bgDirect then
+            screen.SetAlphaEnable(false)
+            screen.DrawObject(0, 0, bg)
+            screen.SetAlphaEnable(true)
+        end if
+        compositor.DrawAll()
         screen.SwapBuffers()
+        fpsFrames = fpsFrames + 1
         frameMs = timer.TotalMilliseconds() - nowMs
         if frameMs < 30 then sleep(30 - frameMs)
     end while
