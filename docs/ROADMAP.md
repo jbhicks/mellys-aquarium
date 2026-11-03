@@ -51,6 +51,12 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 ## Phase 6 — Reef scenery
 
+*First pass landed in v0.8.0, polish pass in v0.8.1.* `tools/fish-render/scenery` renders a
+background reef, sand floor, midground reef, two foreground outcrops and
+sway sheets (sea grass, 2 limu, anemone). Fish swim between the layers, and
+each layer has its own night tint. v0.8.1 fixed the first-pass weaknesses
+(list below).
+
 Same offline 2.5D rendering style as the fish (pre-rendered PNG layers, no
 glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
 
@@ -65,6 +71,46 @@ glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
   midground and behind foreground rocks/coral (compositor z bands).
 - Hawaiian snorkeling palette: turquoise water, sandy bottom, warm sun on
   the reef by day; no neon or glow effects.
+
+Scenery polish pass (v0.8.1), done:
+- [x] Rocks lighter and less dominant: lifted basalt values, more coralline
+  pink/mauve crust, greener turf algae, sand-dusted tops; smaller
+  foreground outcrops so the midground cluster (x 160-460) shows.
+- [x] Lobe coral: one massive lumpy mound of irregular warped lobes, blended
+  seams, knobs, corallite micro-texture, matte surface, colour mottling.
+- [x] Montipora: overlapping whorled tiers, thick dark plate edges, ruffled
+  pale upturned margins.
+- [x] Coral bases rooted: bases dissolve only into rock behind them (solid
+  over open water), contact shadow/AO cast on the rock, deeper settling.
+- [x] Background reef: varied forms (mounds, pinnacles, plate tiers, finger
+  thickets, sea fans, sand gaps) in two haze rows.
+- [x] Sea fans: flat fan lattice from a short stalk (purple and red-orange);
+  urchin spines with irregular length/angle/bend.
+- [x] Anemone: smaller hidden column, fuller crown (120 tentacles).
+- [x] Pops of natural colour: yellow/orange encrusting sponges,
+  purple-tipped cauliflower coral.
+
+Scenery realism pass (v0.8.2), done:
+- [x] Rocks rebuilt (`scenery/rocks.py`) from reference observations of
+  Hanauma Bay / Kona reef rock: stacked fractured lava shelves with
+  overhangs and undercuts, faceted fracture planes instead of uniform noise
+  and pocks, overgrowth driven by orientation (turf fuzz on lit tops,
+  continuous coralline sheets on faces, dark red coralline in shade, sand
+  pooled on shelves and hollows), fuzzy turf fringe on top edges.
+- [x] Corals grow out of the rock: bases blend colour/shading into the
+  rock overgrowth instead of sitting on top.
+- [x] Anemone pedestal removed: small glass anemones (Aiptasia-like, the
+  common Hawaiian kind) emerge from a dark rock crevice, no column.
+- [x] Sway: 12-frame seamless loop with asymmetric surge motion and phase
+  lag along blades, played forward at 3.6 fps (~3.3 s surge period),
+  per-instance frame offsets; sprites trimmed to their swept bounds.
+
+Remaining scenery weaknesses:
+- Lobe coral mounds still have fairly steep sides and a smooth overall form.
+- Rock shelves can read slightly too regular/stacked; coralline colour is
+  a little lilac.
+- Background plate tiers read as flat discs through the haze.
+- Sway is still 12 discrete frames (~3.6 fps); caustics are not animated.
 
 ## Phase 7 — Living reef behaviors
 
@@ -125,11 +171,22 @@ glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
   4-frame swim cycles, pre-flipped left sheets, near/mid/far depth buckets,
   night dimming baked per light bucket); procedural fish code removed.
   Awaiting on-device check.
-- [ ] Next: Phase 6 reef scenery (coral, lava/reef rock layers, rendered
-  plants/anemones, fg/mid/bg layers), then Phase 7 behaviors + caustics
+- [ ] v0.8.0 — Phase 6 first pass: pre-rendered reef scenery (bg reef +
+  sand baked into the background, mid reef, fg outcrops, swaying sea grass/
+  limu/anemone), fish between layers (far fish behind the mid reef), per-
+  layer night tints, bubbles from reef vents; flat sand strip and procedural
+  seaweed removed. Awaiting on-device check.
+- [ ] v0.8.1 — scenery polish pass: lighter rocks with coralline/turf/sand
+  dusting, matte lumpy lobe coral, whorled montipora, rooted coral bases,
+  varied background reef, true sea fans, irregular urchin spines, fuller
+  anemone, encrusting sponges. Awaiting on-device check.
+- [ ] v0.8.2 — scenery realism pass: rebuilt reef rock (layered fractured
+  shelves, orientation-driven overgrowth), corals grown into the rock,
+  glass anemones in a crevice, 12-frame surge sway loop. Awaiting
+  on-device check.
+- [ ] Next: Phase 7 behaviors + caustics
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
-- [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0; coral and rock
-  now planned as Phase 6 reef scenery)
+- [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
 
 ## Known issues

@@ -60,7 +60,9 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   `SetRegion()`, one opaque background blit, and `compositor.DrawAll()`.
   No per-frame line drawing and no per-frame allocation: school aggregates
   reuse `ctx.schools`, the clock is a sprite whose bitmap is re-rendered
-  once a minute, and seaweed is baked (see below).
+  once a minute, and scenery sways via prebuilt regions (see below).
+  Roku OS 16 rule: nothing draws into a bitmap after it has been drawn in
+  the same frame (the clock bitmap is updated before `DrawAll()`).
 - **Render resolution:** `roScreen` is created at 1280x720 (`CreateObject(
   "roScreen", true, 1280, 720)`) and the Roku scales to the output. All
   layout uses `scale = H / 720`, so it's 1.0 now. The startup line
@@ -70,11 +72,43 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   background is `0` (transparent) so it doesn't paint over it (per Roku's
   roScreen perf notes). `useDirectBackground()` = false restores the old
   sprite path if a device misrenders.
-- **Seaweed:** 4 shape variants baked at startup into strips of 20 sway
-  frames (`bakeSeaweedVariant`); 7 strands are z=50 sprites stepping
-  through frames with `SetRegion` only when the frame changes. Roku OS 16
-  rule respected: nothing draws into a bitmap after it has been drawn in the
-  same frame (the clock bitmap is updated before `DrawAll()`).
+- **Reef scenery (v0.8.0):** `images/scenery/manifest.json` (from
+  `tools/fish-render/scenery/build_scene.py`) is read at startup with
+  `ParseJson(ReadAsciiFile(...))`. It gives layer positions, sheets, the 6
+  sway sprite placements with frame offsets, and per-layer night tints.
+  - **Baked layers:** `bg_reef` and `sand_floor` are composited into each
+    48-row background band while it renders (`drawBakedScenery`, a
+    band-sized `roRegion` plus `DrawObject` with a modulate tint, alpha on
+    for the band, then off). They cost no per-frame draws and need no
+    dimmed copies. Their raw bitmaps (1.9 MiB) stay loaded for
+    re-renders. The background re-renders when the light bucket changes
+    (`bgParamsDiffer` checks it).
+  - **Compositor layers:** `mid_reef` z 15, `fg_left` 36, `fg_right` 37,
+    plus sway sprites at their slots: `behind_mid` z 7, `front_mid` 16,
+    `fg` 38. Fish fit in the gaps: far fish z 8-13 swim behind the mid
+    reef, mid and near fish z 21-34 in front of it and behind the
+    foreground. Bubbles are z 40.
+  - **Sway:** 6-frame sheets played ping-pong (0..5..1) at 3.5 steps/s with
+    each instance's manifest `frame_offset`. `SetRegion` runs only on
+    change.
+  - **Night:** each compositor item (one per layer or per sheet x slot) is
+    re-tinted on a light-bucket change by `sceneMaintenance`, two steps per
+    item and one step per frame: load the PNG, then `modulatedCopy` with
+    the tint, install and release the old bitmap. The tint is
+    `lerp(1, night_tint, 0 / 0.5 / 1)` for day / twilight / night. At day
+    the PNG itself is used. At most one extra raw plus copy is alive
+    during a transition.
+  - **Memory:** scenery is 4.49 MiB (4,597 KiB), constant across day and
+    night. Fish art is 1.8-3.2 MiB. The stats line logs `sceneKiB=
+    sceneBuilds= artTotalKiB=` (fish + scenery + the job in flight) and
+    `draws=` (compositor sprites + background blit), about 71-80 per frame.
+  - **Fish vertical range:** fish stay in the open water above and among
+    the reef top. Their bottom edge is at most 0.70 H (504 px). Bottom
+    dwellers (`bottom: true`: puffer, saddle wrasse) go to 0.84 H. The far
+    bucket gets +0.06 H, so far fish drift behind the mid reef.
+  - **Bubbles:** about 2/3 of recycled bubbles rise from 5 reef vents.
+  - The v0.4.2 procedural seaweed and the flat sand strip/speckles are
+    removed.
 - **Particles (v0.6.1):** fish halos and the neon orbs/rainbow plankton
   from v0.5.0 were **removed** (art direction "snorkeling in Hawaii": color
   from fish, coral and plants, not glow effects). What's left is 26 tiny
@@ -118,10 +152,11 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   modified. Ray positions and sand speckles are fixed at startup so
   re-renders don't jump.
 - Light bucket (1.0 / 0.8 / 0.6) dims fish (art sets rebuilt, see Fish)
-  and seaweed (rebaked into new strips, 5 frames of sway per tick). Glow level (day / twilight /
+  and scenery (re-tinted copies / background re-render, see Reef scenery). Glow level (day / twilight /
   night) picks the particle look (marine snow by day, bioluminescent
   sparkle at night). On a bucket change, `dayMaintenance` re-skins one
-  thing per frame (seaweed strip chunk, the particle kit, or one art-set step),
+  thing per frame (background band, scenery step, the particle kit, or one
+  art-set step),
   always into NEW bitmaps.
 - **Debug override:** `dayCycleDebug()` returns `{ forceHour, hoursPerSecond }`
   (default `-1, 0` = real clock). Pin a phase with e.g. `forceHour: 23.0`,

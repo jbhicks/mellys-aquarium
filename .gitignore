@@ -4,3 +4,5 @@ dist/
 logs/
 tools/fish-render/build/
 __pycache__/
+tools/fish-render/scenery/out/
+tools/fish-render/scenery/cache/
