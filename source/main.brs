@@ -1,5 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.14.0): pre-rendered reef fish, reef scenery, a camouflage octopus
+' Hawaiian reef edition (v0.15.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -728,6 +729,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
+            feed: feedKind(cat), task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0,
             dir: dir,
             speed: cruise,
@@ -873,11 +875,11 @@ sub behaviorPass(ctx as object, dt as float)
                     end if
                 else
                     p.dashCD = p.dashCD - dt
-                    if p.dashCD <= 0 and not p.leaving and p.seen then
+                    if p.dashCD <= 0 and not p.leaving and p.seen and p.task = invalid then
                         best = invalid
                         bestD = 1.0e9
                         for each q in ctx.fish
-                            if q.prey and q.size <= p.size and q.bucket = p.bucket and q.seen then
+                            if q.prey and q.size <= p.size and q.bucket = p.bucket and q.seen and not q.calm then
                                 dx = q.cx - p.cx
                                 dy = q.cy - p.cy
                                 if dx * p.face > 0 and Abs(dx) < 300 * sc and Abs(dy) < 130 * sc then
@@ -902,7 +904,7 @@ sub behaviorPass(ctx as object, dt as float)
             end if
             ' prey around this threat veer away
             for each q in ctx.fish
-                if q.prey and q.size <= p.size and Abs(q.bucket - p.bucket) <= 1 then
+                if q.prey and q.size <= p.size and Abs(q.bucket - p.bucket) <= 1 and not q.calm then
                     dx = q.cx - p.cx
                     dy = q.cy - p.cy
                     R = (110 + 45 * p.size) * sc * (1.35 - 0.7 * q.bold) * (0.6 + 0.4 * p.threat)
@@ -963,11 +965,19 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         tvy = dy / d * ds
         kr = 3.0 * dt
     end if
+    ' v0.15: cleaning / grazing / plankton picks override the cruise target
+    hasTask = false
+    if f.task <> invalid then hasTask = taskSteer(ctx, f, dt)
+    if hasTask then
+        tvx = f.ttx
+        tvy = f.tty
+        kr = f.tkr * dt
+    end if
     if kr > 1 then kr = 1
     f.vx = f.vx + (tvx - f.vx) * kr
     f.vy = f.vy + (tvy - f.vy) * kr
     ' schooling: cohesion + alignment with the school, separation
-    if f.school then
+    if f.school and not hasTask then
         s = schools[f.schoolKey]
         if s <> invalid and s.n > 1 then
             c = f.cohesion
@@ -995,15 +1005,18 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     f.fear = f.fear - dt * 0.6
     if f.fear < 0 then f.fear = 0.0
     if f.fear > 0.05 then f.pauseT = 0.0
-    ' small wander
-    f.vx = f.vx + (Rnd(0) - 0.5) * 40 * sc * dt
-    f.vy = f.vy + (Rnd(0) - 0.5) * 30 * sc * dt
-    ' vertical soft limits (none horizontally: fish leave freely)
-    if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 240 * sc * dt
-    if f.y + f.h > f.yBot and f.vy > 0 then f.vy = f.vy - 240 * sc * dt
+    ' small wander; vertical soft limits (none horizontally: fish leave
+    ' freely). A task may take a fish lower (station, grazing spots).
+    if not hasTask then
+        f.vx = f.vx + (Rnd(0) - 0.5) * 40 * sc * dt
+        f.vy = f.vy + (Rnd(0) - 0.5) * 30 * sc * dt
+        if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 240 * sc * dt
+        if f.y + f.h > f.yBot and f.vy > 0 then f.vy = f.vy - 240 * sc * dt
+    end if
     ' speed cap: faster when scared or dashing
     maxV = f.cruise * (1.5 + 1.3 * f.fear)
     if f.dashT > 0 then maxV = f.cruise * 2.4
+    if hasTask then maxV = f.cruise * 2.0
     v2 = f.vx * f.vx + f.vy * f.vy
     if v2 > maxV * maxV then
         v = Sqr(v2)
@@ -1637,6 +1650,535 @@ sub dayMaintenance(ctx as object)
     artMaintenance(ctx)
 end sub
 
+' ---------- cleaning station and feeding (v0.15.0) ----------
+' Cleaning station: a Hawaiian cleaner wrasse (Labroides phthirophagus, an
+' endemic) bobs on the plate coral (mid reef). Every 25-50 s a calm client
+' (size >= 2, mid/near depth) heading its way swims over and hovers; the
+' cleaner darts over and around its body (alternating in front / behind it)
+' for a few seconds, then the client swims on. Clients are calm (no flee)
+' while hovering and predators don't dash while being cleaned. At night the
+' cleaner tucks in under the plate (drawn behind the mid reef).
+' Feeding (driven by the catalog diet):
+'   herbivores: dip to a rock / limu spot and peck for a few seconds;
+'               the parrotfish leaves a small sand puff after a scrape
+'   planktivores: quick picks at nearby marine-snow particles, and they chase
+'               the occasional drifting food cloud (a few cheap specks)
+' Fish keep coming and going freely: a task ends when the fish leaves.
+
+function stationSpot() as object
+    ' cleaner home on top of the plate coral (720p); top surface y ~594
+    return { x: 785.0, y: 582.0, top: 594.0 }
+end function
+
+' Reef / limu surfaces herbivores can graze (720p, from the mid_reef alpha:
+' exposed tops, not covered by the foreground or the sea grass).
+function grazeSpots() as object
+    return [
+        { x: 282.0, y: 607.0, busy: false }, { x: 360.0, y: 561.0, busy: false },
+        { x: 464.0, y: 586.0, busy: false }, { x: 628.0, y: 632.0, busy: false },
+        { x: 902.0, y: 550.0, busy: false }
+    ]
+end function
+
+function cleanerTint(bucket as integer) as integer
+    ' same look as a mid-depth fish at this light
+    return lerpColor(&HDCEAF2FF, &H000000FF, 1.0 - lightFactor(bucket))
+end function
+
+sub cleanerSkin(ctx as object)
+    c = ctx.cleaner
+    col = cleanerTint(ctx.lightBucket)
+    bR = modulatedCopy(c.rawR, col)
+    bL = modulatedCopy(c.rawL, col)
+    c.right = frameRegions(bR, c.nf, c.fw, c.fh)
+    c.left = frameRegions(bL, c.nf, c.fw, c.fh)
+    c.bytes = bitmapBytes(c.rawR) + bitmapBytes(c.rawL) + bitmapBytes(bR) + bitmapBytes(bL)
+    c.light = ctx.lightBucket
+    c.frame = -99
+end sub
+
+sub initFeeding(ctx as object)
+    sc = ctx.scale
+    ctx.cleaner = invalid
+    ctx.spots = grazeSpots()
+    for each s in ctx.spots
+        s.x = s.x * sc
+        s.y = s.y * sc
+    end for
+    ctx.food = []
+    ctx.puffs = []
+    ctx.foodT = 30.0 + Rnd(0) * 30.0
+    ctx.cleans = 0
+    ctx.grazes = 0
+    ctx.picks = 0
+    ctx.foodClouds = 0
+    ' tiny particle looks: food specks (pale tan) and sand puff (sandy white)
+    fsz = int(5 * sc)
+    if fsz < 4 then fsz = 4
+    fb = makeGlowBitmap(fsz, fsz, &HE8D6B0FF, 210, 3, 0.2, false)
+    ctx.foodReg = CreateObject("roRegion", fb, 0, 0, fsz, fsz)
+    psz = int(12 * sc)
+    pb = makeGlowBitmap(psz, psz, &HEFE8D8FF, 150, 5, 0.0, true)
+    ctx.puffReg = CreateObject("roRegion", pb, 0, 0, psz, psz)
+    ctx.feedBytes = bitmapBytes(fb) + bitmapBytes(pb)
+    nf = fishFrames()
+    rawR = CreateObject("roBitmap", "pkg:/images/fish/cleaner_wrasse_r.png")
+    rawL = CreateObject("roBitmap", "pkg:/images/fish/cleaner_wrasse_l.png")
+    if rawR = invalid or rawL = invalid then
+        print "[aquarium] cleaner: art missing, no cleaning station"
+        return
+    end if
+    st = stationSpot()
+    c = {
+        rawR: rawR, rawL: rawL, nf: nf, fw: int(rawR.GetWidth() / nf), fh: rawR.GetHeight(),
+        right: [], left: [], light: -1, bytes: 0,
+        hx: st.x * sc, hy: st.y * sc, top: st.top * sc,
+        x: st.x * sc, y: st.y * sc, vx: 0.0, vy: 0.0, face: 1, flipT: 0.0, animPh: 0.0, frame: -99,
+        tx: st.x * sc, ty: st.y * sc, pickT: 0.0, front: true, t: Rnd(0) * 10.0,
+        client: invalid, cd: 12.0 + Rnd(0) * 10.0, cleanT: 0.0, sleeping: false, z: 19, sprite: invalid
+    }
+    ctx.cleaner = c
+    cleanerSkin(ctx)
+    c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), c.right[0], c.z)
+    print "[aquarium] cleaner: station at"; int(c.hx); ","; int(c.hy); " cleanerKiB="; int(c.bytes / 1024)
+end sub
+
+function feedingBytes(ctx as object) as integer
+    t = 0
+    if ctx.feedBytes <> invalid then t = ctx.feedBytes
+    if ctx.cleaner <> invalid then t = t + ctx.cleaner.bytes
+    return t
+end function
+
+' 0 none, 1 grazer (diet "herbivore..."), 2 plankton picker ("planktivore")
+function feedKind(cat as object) as integer
+    if Left(cat.diet, 9) = "herbivore" then return 1
+    if Left(cat.diet, 11) = "planktivore" then return 2
+    return 0
+end function
+
+' End a fish's task and release whatever it held.
+sub endTask(ctx as object, f as object)
+    t = f.task
+    if t = invalid then return
+    if t.kind = "clean" then
+        c = ctx.cleaner
+        if c <> invalid then
+            if c.client <> invalid then
+                if c.client.id = f.id then
+                    c.client = invalid
+                    c.cd = 25.0 + Rnd(0) * 25.0
+                end if
+            end if
+        end if
+        f.cleanCD = 60.0 + Rnd(0) * 60.0
+    else if t.kind = "graze" then
+        t.spot.busy = false
+        f.grazeCD = 25.0 + Rnd(0) * 35.0
+    else if t.kind = "pick" then
+        f.pickCD = 1.5 + Rnd(0) * 3.0
+    end if
+    f.calm = false
+    f.task = invalid
+    f.dir = f.face
+end sub
+
+' Per-fish feeding decisions (called once per fish per frame from the main
+' loop, before steering). Cheap: random gates first, searches only on a hit.
+sub feedingThink(ctx as object, f as object, dt as float)
+    if f.cleanCD > 0 then f.cleanCD = f.cleanCD - dt
+    if f.grazeCD > 0 then f.grazeCD = f.grazeCD - dt
+    if f.pickCD > 0 then f.pickCD = f.pickCD - dt
+    if f.task <> invalid then
+        f.task.t = f.task.t + dt
+        if f.leaving or (f.fear > 0.3 and not f.calm) then endTask(ctx, f)
+        return
+    end if
+    if f.feed = 0 or f.leaving or not f.seen or f.fear > 0.05 or f.bucket = 2 or ctx.lightBucket = 2 then return
+    sc = ctx.scale
+    if f.feed = 1 then
+        if f.grazeCD <= 0 and Rnd(0) < dt * 0.05 then
+            best = invalid
+            bd = 420.0 * sc
+            mx = f.cx + f.face * f.w * 0.45
+            for each s in ctx.spots
+                dx = s.x - mx
+                if not s.busy and dx * f.face > 30 * sc and Abs(dx) < bd then
+                    bd = Abs(dx)
+                    best = s
+                end if
+            end for
+            if best <> invalid then
+                best.busy = true
+                f.task = { kind: "graze", phase: 0, t: 0.0, spot: best, pecks: 0.0 }
+                print "[aquarium] feeding: "; f.art.cat.name; " dips to graze at"; int(best.x)
+            else
+                f.grazeCD = 4.0
+            end if
+        end if
+    else if f.feed = 2 then
+        if f.pickCD <= 0 and Rnd(0) < dt * 0.25 then
+            ' nearest food speck, else a marine-snow particle just ahead
+            mx = f.cx + f.face * f.w * 0.45
+            tgt = invalid
+            bd2 = (220 * sc) * (220 * sc)
+            for each fd in ctx.food
+                dx = fd.x - mx
+                dy = fd.y - f.cy
+                d2 = dx * dx + dy * dy
+                if d2 < bd2 then
+                    bd2 = d2
+                    tgt = fd
+                end if
+            end for
+            isFood = tgt <> invalid
+            if not isFood then
+                bd2 = (90 * sc) * (90 * sc)
+                for each p in ctx.plankton
+                    dx = p.x - mx
+                    if dx * f.face > 0 then
+                        dy = p.baseY - f.cy
+                        d2 = dx * dx + dy * dy
+                        if d2 < bd2 then
+                            bd2 = d2
+                            tgt = p
+                        end if
+                    end if
+                end for
+            end if
+            if tgt <> invalid then
+                f.task = { kind: "pick", t: 0.0, tgt: tgt, food: isFood }
+            else
+                f.pickCD = 1.0 + Rnd(0) * 2.0
+            end if
+        end if
+    end if
+end sub
+
+' Steering override for a fish with a task. Sets f.ttx/f.tty (target
+' velocity) and f.tkr (relaxation rate). Returns false if no task.
+function taskSteer(ctx as object, f as object, dt as float) as boolean
+    t = f.task
+    if t = invalid then return false
+    sc = ctx.scale
+    if t.kind = "clean" then
+        c = ctx.cleaner
+        px = c.hx - f.w * 0.5 + f.face * f.w * 0.06
+        py = c.top - f.h * 0.98
+        dx = px - f.x
+        dy = py - f.y
+        if t.phase = 0 then
+            d = Sqr(dx * dx + dy * dy) + 1.0
+            sp = f.cruise * 0.9
+            if d < 80 * sc then sp = sp * (0.25 + 0.75 * d / (80 * sc))
+            f.ttx = dx / d * sp
+            f.tty = dy / d * sp
+            f.tkr = 1.6
+            if d < 10 * sc then
+                t.phase = 1
+                t.t = 0.0
+                f.calm = true
+                f.fear = 0.0
+                print "[aquarium] cleaning: "; f.art.cat.name; " at the station"
+            else if t.t > 16.0 then
+                endTask(ctx, f)
+            end if
+        else
+            ' hover, nose a touch down, holding station (fins flick: the swim
+            ' cycle runs slowly at low speed)
+            f.ttx = dx * 1.2
+            f.tty = dy * 1.2 + Sin(t.t * 1.3) * 3 * sc
+            f.tkr = 2.0
+            if t.t > t.dur then
+                ctx.cleans = ctx.cleans + 1
+                endTask(ctx, f)
+            end if
+        end if
+        return true
+    else if t.kind = "graze" then
+        s = t.spot
+        ' mouth (front of the head, mid height) onto the spot
+        if f.face = 1 then
+            px = s.x - f.w * 0.93
+        else
+            px = s.x - f.w * 0.07
+        end if
+        py = s.y - f.h * 0.52
+        dx = px - f.x
+        dy = py - f.y
+        if t.phase = 0 then
+            d = Sqr(dx * dx + dy * dy) + 1.0
+            sp = f.cruise * 0.85
+            if d < 70 * sc then sp = sp * (0.2 + 0.8 * d / (70 * sc))
+            f.ttx = dx / d * sp
+            f.tty = dy / d * sp
+            f.tkr = 1.5
+            if d < 8 * sc then
+                t.phase = 1
+                t.t = 0.0
+                t.dur = 2.4 + Rnd(0) * 2.2
+            else if t.t > 14.0 then
+                endTask(ctx, f)
+            end if
+        else
+            ' peck: dip in, back off a few px, repeat
+            k = Sin(t.t * 6.0)
+            if k < 0 then k = 0.0
+            f.ttx = dx * 2.0 + f.face * k * 22 * sc
+            f.tty = dy * 2.0 + k * 18 * sc
+            f.tkr = 3.0
+            if t.t > t.dur then
+                ctx.grazes = ctx.grazes + 1
+                if f.art.cat.file = "parrotfish" then spawnPuff(ctx, s.x, s.y, f.sprite.GetZ() + 1)
+                endTask(ctx, f)
+            end if
+        end if
+        return true
+    else if t.kind = "pick" then
+        g = t.tgt
+        if t.food then
+            gx = g.x
+            gy = g.y
+            if g.sprite = invalid then
+                endTask(ctx, f)
+                return false
+            end if
+        else
+            gx = g.x
+            gy = g.baseY
+        end if
+        mx = f.x + f.w * 0.5 + f.face * f.w * 0.45
+        my = f.y + f.h * 0.5
+        dx = gx - mx
+        dy = gy - my
+        d = Sqr(dx * dx + dy * dy) + 1.0
+        sp = f.cruise * 1.9
+        f.ttx = dx / d * sp
+        f.tty = dy / d * sp
+        f.tkr = 4.0
+        if d < 9 * sc then
+            ctx.picks = ctx.picks + 1
+            if t.food then
+                g.sprite.Remove()
+                g.sprite = invalid
+            else
+                ' the particle is eaten: it reappears high up somewhere else
+                g.x = Rnd(ctx.W) * 1.0
+                g.baseY = ctx.H * 0.03
+            end if
+            endTask(ctx, f)
+        else if t.t > 1.4 then
+            endTask(ctx, f)
+        end if
+        return true
+    end if
+    return false
+end function
+
+' The station picks a client now and then; the cleaner bobs or cleans.
+sub updateCleaner(ctx as object, dt as float)
+    c = ctx.cleaner
+    if c = invalid then return
+    sc = ctx.scale
+    c.t = c.t + dt
+    if c.light <> ctx.lightBucket and ctx.bgJob = invalid then cleanerSkin(ctx)
+    night = ctx.lightBucket = 2
+    if night and c.client <> invalid then
+        if c.client.task <> invalid then endTask(ctx, c.client)
+        c.client = invalid
+    end if
+    cl = c.client
+    if cl <> invalid then
+        if cl.sprite = invalid or cl.task = invalid then
+            c.client = invalid
+            cl = invalid
+        end if
+    end if
+    if cl = invalid and not night then
+        c.cd = c.cd - dt
+        if c.cd <= 0 then
+            best = invalid
+            bd = 520.0 * sc
+            for each f in ctx.fish
+                if f.size >= 2 and f.bucket <= 1 and f.task = invalid and f.seen and not f.leaving and f.fear < 0.1 and f.cleanCD <= 0 and f.dashT <= 0 then
+                    dx = c.hx - f.cx
+                    if Abs(dx) < bd and (dx * f.dir > 0 or Abs(dx) < 120 * sc) and Abs(c.hy - f.cy) < 260 * sc then
+                        bd = Abs(dx)
+                        best = f
+                    end if
+                end if
+            end for
+            if best <> invalid then
+                best.task = { kind: "clean", phase: 0, t: 0.0, dur: 4.5 + Rnd(0) * 4.0 }
+                c.client = best
+                c.pickT = 0.0
+                print "[aquarium] cleaning: "; best.art.cat.name; " heads for the station"
+            else
+                c.cd = 3.0 + Rnd(0) * 3.0
+            end if
+        end if
+    end if
+    ' cleaner target
+    working = false
+    if cl <> invalid then
+        if cl.task.phase = 1 then working = true
+    end if
+    z = 19
+    if night then
+        ' tucked under the plate coral for the night (behind the mid reef)
+        c.tx = c.hx + 6 * sc
+        c.ty = c.top + 10 * sc
+        z = 14
+    else if working then
+        c.pickT = c.pickT - dt
+        if c.pickT <= 0 then
+            ' next spot on the client's body: gills, flank, fins, tail
+            c.tx = cl.x + cl.w * (0.12 + Rnd(0) * 0.76) - c.fw * 0.5
+            c.ty = cl.y + cl.h * (0.22 + Rnd(0) * 0.56) - c.fh * 0.5
+            c.front = not c.front
+            c.pickT = 0.35 + Rnd(0) * 0.5
+        else
+            ' follow the hovering client
+            c.tx = c.tx + cl.vx * dt
+            c.ty = c.ty + cl.vy * dt
+        end if
+        cz = cl.sprite.GetZ()
+        if c.front then
+            z = cz + 1
+        else
+            z = cz - 1
+        end if
+    else
+        ' bobbing "dance" over the station
+        c.tx = c.hx - c.fw * 0.5 + Sin(c.t * 0.7) * 16 * sc
+        c.ty = c.hy - c.fh * 0.5 - 4 * sc + Sin(c.t * 4.2) * 3.5 * sc
+    end if
+    if z <> c.z then
+        c.z = z
+        c.sprite.SetZ(z)
+    end if
+    k = 7.0
+    if working then k = 10.0
+    tvx = (c.tx - c.x) * k
+    tvy = (c.ty - c.y) * k
+    vmax = 170 * sc
+    v2 = tvx * tvx + tvy * tvy
+    if v2 > vmax * vmax then
+        v = Sqr(v2)
+        tvx = tvx / v * vmax
+        tvy = tvy / v * vmax
+    end if
+    kr = 6.0 * dt
+    if kr > 1 then kr = 1
+    c.vx = c.vx + (tvx - c.vx) * kr
+    c.vy = c.vy + (tvy - c.vy) * kr
+    c.x = c.x + c.vx * dt
+    c.y = c.y + c.vy * dt
+    want = c.face
+    if c.vx > 18 * sc then want = 1
+    if c.vx < -18 * sc then want = -1
+    if want <> c.face then
+        c.flipT = c.flipT + dt
+        if c.flipT > 0.18 then
+            c.face = want
+            c.flipT = 0.0
+        end if
+    else
+        c.flipT = 0.0
+    end if
+    spd = Sqr(c.vx * c.vx + c.vy * c.vy)
+    c.animPh = c.animPh + dt * c.nf * (1.2 + spd / (40.0 * sc))
+    while c.animPh >= c.nf
+        c.animPh = c.animPh - c.nf
+    end while
+    fi = int(c.animPh)
+    fk = (fi + 1) * c.face
+    if fk <> c.frame then
+        c.frame = fk
+        if c.face = 1 then
+            c.sprite.SetRegion(c.right[fi])
+        else
+            c.sprite.SetRegion(c.left[fi])
+        end if
+    end if
+    c.sprite.MoveTo(int(c.x), int(c.y))
+end sub
+
+sub spawnPuff(ctx as object, x as float, y as float, z as integer)
+    sc = ctx.scale
+    if ctx.puffs.count() > 12 then return
+    for i = 1 to 8
+        a = Rnd(0) * 3.14159
+        sp = (14 + Rnd(0) * 20) * sc
+        ctx.puffs.push({
+            x: x - 4 * sc, y: y - 4 * sc, vx: Cos(a) * sp, vy: -Sin(a) * sp * 0.8 - 4 * sc, life: 1.4 + Rnd(0) * 1.2,
+            sprite: ctx.compositor.NewSprite(int(x), int(y), ctx.puffReg, z)
+        })
+    end for
+end sub
+
+' Food clouds drift in now and then by day; puffs spread, slow and vanish.
+sub updateFood(ctx as object, dt as float)
+    sc = ctx.scale
+    if ctx.lightBucket < 2 then ctx.foodT = ctx.foodT - dt
+    if ctx.foodT <= 0 then
+        ctx.foodT = 55.0 + Rnd(0) * 50.0
+        if ctx.food.count() = 0 then
+            ' a drifting clump in the upper/mid water, entering from one side
+            dir = 1
+            if Rnd(2) = 1 then dir = -1
+            if dir = 1 then
+                x0 = -20.0 * sc
+            else
+                x0 = ctx.W + 20.0 * sc
+            end if
+            y0 = (140 + Rnd(200)) * sc
+            for i = 1 to 9
+                fx = x0 - dir * Rnd(80) * sc
+                fy = y0 + (Rnd(0) - 0.5) * 70 * sc
+                ctx.food.push({
+                    x: fx, y: fy, vx: dir * (16 + Rnd(0) * 8) * sc, vy: (1.5 + Rnd(0) * 3) * sc, ph: Rnd(0) * 6.28, life: 70.0,
+                    sprite: ctx.compositor.NewSprite(int(fx), int(fy), ctx.foodReg, 20)
+                })
+            end for
+            ctx.foodClouds = ctx.foodClouds + 1
+            print "[aquarium] feeding: food cloud drifting in"
+        end if
+    end if
+    for i = ctx.food.count() - 1 to 0 step -1
+        fd = ctx.food[i]
+        if fd.sprite = invalid then
+            ctx.food.delete(i)
+        else
+            fd.life = fd.life - dt
+            fd.ph = fd.ph + dt
+            fd.x = fd.x + fd.vx * dt
+            fd.y = fd.y + fd.vy * dt
+            if fd.life <= 0 or fd.x < -40 * sc or fd.x > ctx.W + 40 * sc then
+                fd.sprite.Remove()
+                fd.sprite = invalid
+                ctx.food.delete(i)
+            else
+                fd.sprite.MoveTo(int(fd.x), int(fd.y + Sin(fd.ph * 1.7) * 3 * sc))
+            end if
+        end if
+    end for
+    for i = ctx.puffs.count() - 1 to 0 step -1
+        p = ctx.puffs[i]
+        p.life = p.life - dt
+        if p.life <= 0 then
+            p.sprite.Remove()
+            ctx.puffs.delete(i)
+        else
+            p.x = p.x + p.vx * dt
+            p.y = p.y + p.vy * dt
+            p.vx = p.vx * (1.0 - 1.6 * dt)
+            p.vy = p.vy * (1.0 - 1.6 * dt) + 5 * sc * dt
+            p.sprite.MoveTo(int(p.x), int(p.y))
+        end if
+    end for
+end sub
+
 ' ---------- camouflage octopus (v0.14.0) ----------
 ' A he'e (day octopus) lives on the front rock face (fg_right). Most of the
 ' time it is camouflaged: a rock-coloured copy of its silhouette baked from
@@ -1955,7 +2497,7 @@ sub octoScare(ctx as object)
     ox = o.x + o.cw * 0.5 * sc
     oy = o.y + o.ch * 0.55 * sc
     for each q in ctx.fish
-        if q.prey then
+        if q.prey and not q.calm then
             dx = q.cx - ox
             dy = q.cy - oy
             R = 210 * sc * (1.35 - 0.7 * q.bold)
@@ -2037,13 +2579,16 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     sk = sceneBytes(ctx)
     line = line + " sceneKiB=" + stri(int(sk / 1024)).trim()
     line = line + " sceneBuilds=" + stri(ctx.sceneBuilds).trim()
+    fb = feedingBytes(ctx)
     ob = octoBytes(ctx)
+    line = line + " cleans=" + stri(ctx.cleans).trim() + " grazes=" + stri(ctx.grazes).trim() + " picks=" + stri(ctx.picks).trim() + " foodClouds=" + stri(ctx.foodClouds).trim() + " food=" + stri(ctx.food.count()).trim()
+    if ctx.cleaner <> invalid then line = line + " cleanerKiB=" + stri(int(ctx.cleaner.bytes / 1024)).trim()
     if ctx.octo <> invalid then
         o = ctx.octo
         line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
         line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
     end if
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob) / 1024)).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb) / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -2085,7 +2630,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.14.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.15.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -2137,7 +2682,8 @@ sub runAquarium()
         dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
-        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid
+        sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
+        cleaner: invalid, spots: [], food: [], puffs: [], foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     if ctx.dayDbg.forceHour >= 0 then
@@ -2202,6 +2748,7 @@ sub runAquarium()
         spawnBubble(ctx, Rnd(W) * 1.0, Rnd(H) * 1.0, Rnd(3) - 1)
     end for
     initPlankton(ctx, 26)
+    initFeeding(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0
@@ -2298,6 +2845,7 @@ sub runAquarium()
             f.age = f.age + dt
             if f.age > f.maxAge then f.leaving = true
 
+            feedingThink(ctx, f, dt)
             steerFish(ctx, f, schools, nowS, dt)
             f.x = f.x + f.vx * dt
             f.y = f.y + f.vy * dt
@@ -2340,6 +2888,7 @@ sub runAquarium()
             if f.x < -f.w - 10 and f.vx < 0 and (f.seen or f.x < -f.w * 4) then gone = true
             if f.age > f.maxAge + 90 and (f.x > W + 10 or f.x < -f.w - 10) then gone = true
             if gone then
+                endTask(ctx, f)
                 f.sprite.Remove()
                 f.sprite = invalid
                 releaseArt(ctx, f.art)
@@ -2371,6 +2920,8 @@ sub runAquarium()
         updateCaustics(ctx, nowS)
         updatePlankton(ctx, nowS, dt)
         updateOctopus(ctx, dt)
+        updateCleaner(ctx, dt)
+        updateFood(ctx, dt)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
         ' the minute changes, and always before this frame's draws

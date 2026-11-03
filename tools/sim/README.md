@@ -8,3 +8,9 @@ box layout (`/workspace/aq-tools` with `mkvariant.sh`).
 - `multisnap.py zip outdir start n step` - capture `n` screenshots every `step`
   seconds from brs-node (`-s` + Ctrl-S), ~10 fps max.
 - `finddash.py outdir` - list frames whose label shows a DASH event.
+
+- `mkclean.sh name hour diagSec`: demo timing for the v0.15.0 cleaning station
+  and feeding (short station/graze/food timers, more tangs, parrotfish and anthias).
+- `multisnap2.py`: same as `multisnap.py` but without `-a`, so `print` output
+  stays in `log.txt` next to the `[snap N]` markers. Use it to find the frames
+  where an event happened.

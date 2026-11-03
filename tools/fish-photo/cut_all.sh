@@ -12,6 +12,7 @@ run saddle_wrasse &            # no --transl: its violet stripes lean toward the
 run parrotfish &               # same (pink/lavender scale edges)
 run anthias --transl 1 &
 run stripebelly_puffer --transl 1 &
+run cleaner_wrasse --fix-green 0.97 --transl 1 &
 run convict_tang --transl 1 &
 run achilles_tang --transl 1 &
 wait
