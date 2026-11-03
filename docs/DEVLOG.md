@@ -439,4 +439,4 @@ From the [ROADMAP](ROADMAP.md):
 3. **Phase 9:** easter eggs (hook with bait, the rainbow-haired mermaid, a scuba diver photo flash, a treasure chest, a golden fish).
 4. **Octopus polish** (parked by Joshua).
 
-And merge the stack. All fifteen PRs are still open. See [HANDOFF.md](HANDOFF.md) for the merge plan.
+The stack (PRs #1–#16) was merged into `main` on 2026-11-02. See [HANDOFF.md](HANDOFF.md) §3.
