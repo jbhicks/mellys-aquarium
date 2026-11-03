@@ -1,10 +1,10 @@
 # Generation prompts
 
-The photoreal source images (`src/*.jpg`, `plants/src/*.jpg`, `octopus/src/*.jpg`,
-`visitors/src/*.jpg`) were made with an image-generation tool (Grok Bot's
-`GenerateImage`). Each prompt was paired with 1–3 **reference photos** from
-Wikimedia Commons; [REFERENCES.md](REFERENCES.md) lists them. This file records
-the prompts so the art can be regenerated.
+The photoreal fish, plant, octopus and visitor source images were made with an
+image-generation tool (Grok Bot's `GenerateImage`). Each prompt was paired with
+1–3 **reference photos** from Wikimedia Commons;
+[REFERENCES.md](REFERENCES.md) lists them. The menpachi is the exception: it
+uses a public-domain NOAA photograph directly. This file records the prompts.
 
 **Provenance:**
 - Recorded verbatim at the time: the fish template and the turtle prompt.
@@ -103,9 +103,17 @@ The front flippers have to be clearly separated from the shell, because
 - **Spotted eagle ray** (*Aetobatus ocellatus*): "swimming toward the right, seen from the side and slightly above so both wings show, near wing raised, dark back with white spots, long whip tail fully visible" on magenta.
 - **Whitetip reef shark** (*Triaenodon obesus*): "exact side profile facing right, slender grey body, white tips on the first dorsal and upper tail fin, entire shark including the full tail" on magenta.
 
+## Menpachi (v0.18.0)
+
+No generation prompt: the shipped sprite uses a public-domain NOAA photograph
+of a menpachi school at Pearl and Hermes Atoll. `menpachi/menpachi.py` records
+the crop, hand-drawn matte, color adjustment, swim-warp settings, quantization,
+and previews. The source and photographer are in `REFERENCES.md`.
+
 ## Re-running
 
-1. Generate the image with the prompt and the reference photos.
+1. Generate the image with the prompt and the reference photos (except the
+   menpachi, which uses the source photograph directly).
 2. Save it as `<dir>/src/<name>.jpg`.
 3. Then run:
    - **Fish:** `PY=... ./cut_all.sh && python swim.py --out ../../images/fish <name>`

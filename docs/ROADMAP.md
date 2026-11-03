@@ -223,8 +223,12 @@ Plant fixes + caustics (v0.12.0), done:
   visit the live species cap drops 5 -> 4 (the biggest set is retired first)
   and the fish cap 16 -> 13. Still to do: turtle resting on the sand at
   night, rays in pairs.
-- **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
-  sleep in the reef at night while nocturnal hunters emerge.
+- **Bottom dwellers and night behavior** (part 6): a menpachi (bigscale
+  soldierfish) night pool landed in v0.18.0. Up to four schooling fish use one
+  existing live-species slot at night, arrive as room opens naturally, and leave
+  at dawn. Their three-depth art set is 771 KiB and replaces another species'
+  set. Still to do: a moray, a sea cucumber or hermit crab, and other nocturnal
+  hunters.
 - [x] **Caustics**: animated sunlight caustics over the sand and lower reef
   (pre-rendered tiles, daytime only) - landed in v0.12.0.
 
@@ -347,6 +351,10 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — Phase 7 part 6: menpachi night pool (up to four schooling
+  bigscale soldierfish), night-only selection, natural dawn exits, 771 KiB
+  three-depth art set replacing another live species. Lint and simulator
+  transition checks pass; device verification pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors, and a menpachi night pool
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -130,6 +130,8 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
         { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
+        { name: "menpachi", file: "menpachi", group: [3, 5], speed: [35, 55], weight: 12, nightOnly: true,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.35, school: 0.9, band: [0.15, 0.62], curious: 0.2, diet: "planktivore" },
         { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
         { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8, terr: 0.6,
@@ -372,18 +374,23 @@ end sub
 
 ' Pick a catalog species that isn't live yet (weighted) and queue its art.
 ' The first species is always a schooler so the tank opens with a school.
-sub addSpecies(ctx as object)
+sub addSpecies(ctx as object, forcedKey = "" as string)
     cands = []
     totalW = 0
     for each c in ctx.catalog
         isLive = false
+        if forcedKey <> "" and c.file <> forcedKey then isLive = true
         for each k in ctx.liveOrder
             if k = c.file then isLive = true
         end for
         for each q in ctx.artQueue
             if q.cat.file = c.file then isLive = true
         end for
-        if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
+        nightBlocked = false
+        if c.DoesExist("nightOnly") then
+            if c.nightOnly and ctx.lightBucket < 2 then nightBlocked = true
+        end if
+        if not isLive and not nightBlocked and (ctx.liveOrder.count() > 0 or c.school > 0) then
             cands.push(c)
             totalW = totalW + c.weight
         end if
@@ -401,8 +408,39 @@ sub addSpecies(ctx as object)
     ctx.artQueue.push(newArtJob(ctx, pick, invalid))
 end sub
 
+sub retireMenpachi(ctx as object)
+    key = "menpachi"
+    found = false
+    for i = ctx.artQueue.count() - 1 to 0 step -1
+        if ctx.artQueue[i].cat.file = key then
+            ctx.artQueue.delete(i)
+            found = true
+        end if
+    end for
+    for i = ctx.liveOrder.count() - 1 to 0 step -1
+        if ctx.liveOrder[i] = key then
+            ctx.liveOrder.delete(i)
+            found = true
+        end if
+    end for
+    set = ctx.artSets[key]
+    if set <> invalid then
+        if set.live then found = true
+        set.live = false
+        if set.refs = 0 then dropArtSet(ctx, key)
+    end if
+    for each f in ctx.fish
+        if f.artKey = key then f.leaving = true
+    end for
+    if found then print "[aquarium] night pool: menpachi return to the reef"
+end sub
+
 ' Called when a queued (new species) job finishes.
 sub activateSpecies(ctx as object, key as string)
+    if key = "menpachi" and ctx.lightBucket < 2 then
+        dropArtSet(ctx, key)
+        return
+    end if
     if ctx.visitCat.count() > 0 then notePeak(ctx)
     ctx.liveOrder.push(key)
     set = ctx.artSets[key]
@@ -410,6 +448,10 @@ sub activateSpecies(ctx as object, key as string)
     while ctx.liveOrder.count() > liveCap(ctx)
         retireOldestSpecies(ctx)
     end while
+    if key = "menpachi" then
+        spawnFish(ctx, true, key)
+        print "[aquarium] night pool: menpachi school emerges"
+    end if
 end sub
 
 ' Synchronously run every queued job (startup only).
@@ -629,8 +671,36 @@ end sub
 
 ' ---------- spawning & behavior ----------
 
+function menpachiCount(ctx as object) as integer
+    n = 0
+    for each f in ctx.fish
+        if f.artKey = "menpachi" then n = n + 1
+    end for
+    return n
+end function
+
+function nightPoolDeficit(ctx as object) as integer
+    if ctx.lightBucket <> 2 then return 0
+    set = ctx.artSets.menpachi
+    if set = invalid or not set.live then return 0
+    return 4 - menpachiCount(ctx)
+end function
+
+sub prepareNightPool(ctx as object)
+    if ctx.fish.count() <= fishCap(ctx) - 4 then return
+    needed = 4 - menpachiCount(ctx)
+    for each f in ctx.fish
+        if needed <= 0 then exit for
+        if f.artKey <> "menpachi" and not f.leaving then
+            f.leaving = true
+            needed = needed - 1
+        end if
+    end for
+end sub
+
 ' Pick a weighted random live art set (only sets whose species is live).
 function pickLiveSet(ctx as object) as dynamic
+    if nightPoolDeficit(ctx) > 0 then return ctx.artSets.menpachi
     totalW = 0
     for each k in ctx.liveOrder
         s = ctx.artSets[k]
@@ -661,11 +731,19 @@ end function
 ' is false the group starts inside the tank (initial population); otherwise
 ' it swims in from off-screen. Art is never created here: the fish points at
 ' its species' shared art set.
-sub spawnFish(ctx as object, atEdge as boolean)
-    set = pickLiveSet(ctx)
+sub spawnFish(ctx as object, atEdge as boolean, forcedKey = "" as string)
+    set = invalid
+    if forcedKey <> "" then
+        set = ctx.artSets[forcedKey]
+        if set <> invalid then
+            if not set.live then set = invalid
+        end if
+    else
+        set = pickLiveSet(ctx)
+    end if
     if set = invalid then return
     ' variety: reroll once if this is the same species as the last spawn
-    if set.key = ctx.lastSpawnKey then
+    if forcedKey = "" and set.key = ctx.lastSpawnKey then
         alt = pickLiveSet(ctx)
         if alt <> invalid then set = alt
     end if
@@ -677,9 +755,14 @@ sub spawnFish(ctx as object, atEdge as boolean)
     w = art.w
     h = art.h
     n = cat.group[0] + Rnd(cat.group[1] - cat.group[0] + 1) - 1
+    if set.key = "menpachi" then
+        poolRoom = 4 - menpachiCount(ctx)
+        if n > poolRoom then n = poolRoom
+    end if
     room = fishCap(ctx) - ctx.fish.count()
     if n > room then n = room
     if n < 1 then return
+    if set.key = "menpachi" then ctx.menpachiGroups = ctx.menpachiGroups + 1
     dir = 1
     if Rnd(2) = 1 then dir = -1
     ' a group shares heading, depth and roughly a cruise speed
@@ -1737,6 +1820,12 @@ sub dayTick(ctx as object, nowS as float)
     if lb <> ctx.lightBucket then
         ctx.lightBucket = lb
         ctx.sceneJob = 0
+        if lb = 2 then
+            prepareNightPool(ctx)
+            addSpecies(ctx, "menpachi")
+        else
+            retireMenpachi(ctx)
+        end if
         ' fish art sets are rebuilt (dimmed) one step per frame by artMaintenance
         print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
     end if
@@ -3264,11 +3353,14 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     line = line + " bubbles=" + stri(bubbleCount).trim()
     nScared = 0
     nDash = 0
+    nMenpachi = 0
     for each f in ctx.fish
         if f.fear > 0.1 then nScared = nScared + 1
         if f.dashT > 0 then nDash = nDash + 1
+        if f.artKey = "menpachi" then nMenpachi = nMenpachi + 1
     end for
     line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " flips=" + stri(ctx.flips).trim()
+    line = line + " menpachi=" + stri(nMenpachi).trim() + " menpachiGroups=" + stri(ctx.menpachiGroups).trim()
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
@@ -3349,7 +3441,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3392,7 +3484,7 @@ sub runAquarium()
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
-        fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
+        fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0, menpachiGroups: 0,
         catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
@@ -3457,7 +3549,13 @@ sub runAquarium()
 
     buildParticleKit(ctx)
     ' fish art: 4 species built up front (later ones are staged per frame)
-    for i = 1 to 4
+    if ctx.lightBucket = 2 then
+        addSpecies(ctx, "menpachi")
+    else
+        addSpecies(ctx)
+    end if
+    runArtQueue(ctx)
+    for i = 2 to 4
         addSpecies(ctx)
         runArtQueue(ctx)
     end for
