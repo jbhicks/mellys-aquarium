@@ -223,8 +223,10 @@ Plant fixes + caustics (v0.12.0), done:
   visit the live species cap drops 5 -> 4 (the biggest set is retired first)
   and the fish cap 16 -> 13. Still to do: turtle resting on the sand at
   night, rays in pairs.
-- **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
-  sleep in the reef at night while nocturnal hunters emerge.
+- **Bottom dwellers and night behavior** (part 6): a Hawaiian hermit crab
+  (*Calcinus laevimanus*) trundles across the sand in v0.18.0, with a four-frame
+  leg crawl, natural edge exits, and lazy light-tinted art (52 KiB per walk).
+  Still to do: moray and menpachi integration, plus other nocturnal hunters.
 - [x] **Caustics**: animated sunlight caustics over the sand and lower reef
   (pre-rendered tiles, daytime only) - landed in v0.12.0.
 
@@ -235,8 +237,9 @@ Plant fixes + caustics (v0.12.0), done:
 - **Seahorses** anchored by the tail to sea grass, swaying with it.
 - **Baitfish ball**: a school of tiny silver baitfish moving as one, flashing
   as it turns.
-- **Shrimp** (cleaner/banded) picking at rocks; **hermit crabs** trundling
-  across the sand.
+- **Shrimp** (cleaner/banded) picking at rocks.
+- [x] **Hermit crabs** trundling across the sand (v0.18.0): photo-real
+  *Calcinus laevimanus*, four-frame leg crawl, lazy light-tinted sheets.
 - **Slow bottom life**: sea cucumbers and starfish creeping over minutes.
 
 ## Phase 9 — Easter eggs
@@ -347,6 +350,9 @@ Plant fixes + caustics (v0.12.0), done:
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
   yet read (debug console port 8085 was held by another client).
+- [ ] v0.18.0 — Phase 7 part 6 / Phase 8 variety: Hawaiian hermit crab with
+  four-frame leg animation, sand crawls and natural edge exits, lazy 52 KiB
+  light-tinted art. Lint and simulator checks pass; device verification pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

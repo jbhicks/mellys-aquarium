@@ -1,12 +1,11 @@
 # Reference photos (Wikimedia Commons)
 
-Every photoreal sprite in this repo (fish, plants, octopus, cleaner wrasse,
-visitors) was **generated** with an image model. The model was given real
-reference photos from Wikimedia Commons, found by searching on the scientific
-name. The reference photos themselves are **not** in the repo or the shipped zip.
-The generated source images are in `src/` folders (`tools/fish-photo/src/`,
-`plants/src/`, `octopus/src/`, `visitors/src/`). This file records which photos
-were used, so the art can be regenerated and attributed.
+The fish, plants, octopus, cleaner wrasse and visitors were **generated** with
+an image model using real Wikimedia Commons references. The hermit crab instead
+uses a public-domain photograph directly. Source images live in `src/` folders;
+the Commons reference photos used only by the generator are not in the repo or
+shipped zip. This file records sources and licenses so the art can be
+regenerated and attributed.
 
 How this list was made:
 - The references were downloaded during the Nov 2, 2026 session, but their
@@ -112,6 +111,15 @@ These titles were recorded when the visitors were made (`visitors/README.md`), s
 | mano (whitetip) | [Triaenodon obesus 459433790.jpg](https://commons.wikimedia.org/wiki/File:Triaenodon_obesus_459433790.jpg) | CC BY 4.0 | Alicia Christman |
 
 Also downloaded as an eagle ray reference: [Aetobatus ocellatus.jpg](https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus.jpg) (CC BY-SA 4.0, BEDO (Thailand)).
+
+## Hawaiian hermit crab (v0.18.0, `tools/fish-photo/hermit-crab/src/`)
+
+The shipped sprite uses the photograph directly, with a hand-drawn matte and
+separate leg animation, rather than a generated image.
+
+| Subject | Commons file | License | Author |
+|---|---|---|---|
+| left-handed hermit crab | [Calcinus laevimanus.JPG](https://commons.wikimedia.org/wiki/File:Calcinus_laevimanus.JPG) | Public domain | Alex Giltjes (`Haplochromis`) |
 
 ## Not from photos
 

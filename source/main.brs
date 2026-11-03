@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
+' a cleaning station and feeding, territory and hiding, rare visitors, and a hermit crab
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -2655,7 +2655,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx)
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + crabBytes(ctx)
 end function
 
 sub notePeak(ctx as object)
@@ -3249,6 +3249,118 @@ sub drawOctopus(ctx as object)
     end for
 end sub
 
+' ---------- Hawaiian hermit crab (v0.18.0) ----------
+' A left-handed hermit crab (Calcinus laevimanus) occasionally trundles across
+' the open sand. Only the current direction and light are decoded. Re-tints go
+' into a new bitmap before the sprite is re-pointed; all art is dropped at the
+' far edge. z18 puts the crab above the sand/seagrass but below swimming fish.
+
+function crabWaitScale() as float
+    return 1.0
+end function
+
+function crabWait(ctx as object) as float
+    mean = [110.0, 90.0, 70.0][ctx.lightBucket]
+    return mean * (0.7 + Rnd(0) * 0.6) * crabWaitScale()
+end function
+
+sub initCrab(ctx as object)
+    ctx.crab = {
+        state: "hidden", wait: 0.0, bm: invalid, regs: [], sprite: invalid,
+        dir: 1, x: 0.0, y: 0.0, w: 64, h: 52, speed: 12.0,
+        animPh: 0.0, frame: 0, bmLight: 0, walks: 0
+    }
+    ctx.crab.wait = crabWait(ctx) * 0.25
+end sub
+
+function crabBytes(ctx as object) as integer
+    if ctx.crab = invalid then return 0
+    if ctx.crab.bm = invalid then return 0
+    return bitmapBytes(ctx.crab.bm)
+end function
+
+function crabSkin(ctx as object) as boolean
+    o = ctx.crab
+    suf = "_r.png"
+    if o.dir < 0 then suf = "_l.png"
+    raw = CreateObject("roBitmap", "pkg:/images/critters/hermit_crab" + suf)
+    if raw = invalid then
+        print "[aquarium] crab: FAILED to load "; suf
+        endCrab(ctx)
+        return false
+    end if
+    tint = sceneTint(ctx, "sand_floor", ctx.lightBucket)
+    if tint = &HFFFFFFFF then
+        newBm = raw
+    else
+        newBm = modulatedCopy(raw, tint)
+    end if
+    raw = invalid
+    newRegs = frameRegions(newBm, 4, o.w, o.h)
+    if o.sprite <> invalid then o.sprite.SetRegion(newRegs[o.frame])
+    o.bm = newBm
+    o.regs = newRegs
+    o.bmLight = ctx.lightBucket
+    notePeak(ctx)
+    return true
+end function
+
+sub startCrab(ctx as object)
+    o = ctx.crab
+    o.dir = 1
+    if Rnd(2) = 1 then o.dir = -1
+    o.frame = 0
+    o.animPh = 0.0
+    if not crabSkin(ctx) then return
+    if o.dir = 1 then
+        o.x = -o.w - 10.0
+    else
+        o.x = ctx.W + 10.0
+    end if
+    o.y = ctx.H - (58.0 + Rnd(0) * 5.0) * ctx.scale
+    o.speed = (9.0 + Rnd(0) * 5.0) * ctx.scale
+    o.sprite = ctx.compositor.NewSprite(int(o.x), int(o.y), o.regs[0], 18)
+    o.state = "walk"
+    o.walks = o.walks + 1
+    print "[aquarium] crab: hermit crab crosses the sand crabKiB="; int(crabBytes(ctx) / 1024)
+end sub
+
+sub endCrab(ctx as object)
+    o = ctx.crab
+    if o = invalid then return
+    if o.sprite <> invalid then o.sprite.Remove()
+    o.sprite = invalid
+    o.regs = []
+    o.bm = invalid
+    o.state = "hidden"
+    o.wait = crabWait(ctx)
+end sub
+
+sub updateCrab(ctx as object, dt as float)
+    o = ctx.crab
+    if o = invalid then return
+    if o.state = "hidden" then
+        o.wait = o.wait - dt
+        if o.wait <= 0 and ctx.bgJob = invalid and ctx.sceneJob < 0 then startCrab(ctx)
+        return
+    end if
+    if o.bmLight <> ctx.lightBucket then
+        if not crabSkin(ctx) then return
+    end if
+    o.x = o.x + o.dir * o.speed * dt
+    o.animPh = o.animPh + dt * 5.0
+    while o.animPh >= 4.0
+        o.animPh = o.animPh - 4.0
+    end while
+    fi = int(o.animPh)
+    if fi <> o.frame then
+        o.frame = fi
+        o.sprite.SetRegion(o.regs[fi])
+    end if
+    o.sprite.MoveTo(int(o.x), int(o.y))
+    if (o.dir = 1 and o.x > ctx.W + 10) or (o.dir = -1 and o.x < -o.w - 10) then endCrab(ctx)
+end sub
+
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
 
 sub logDiagnostics(ctx as object, nowS as float, reason as string)
@@ -3272,6 +3384,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
+    if ctx.crab.sprite <> invalid then spriteN = spriteN + 1
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
     draws = spriteN
@@ -3302,12 +3415,14 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
         line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
     end if
+    cb = crabBytes(ctx)
+    line = line + " crab=" + ctx.crab.state + " crabKiB=" + stri(int(cb / 1024)).trim() + " crabWalks=" + stri(ctx.crab.walks).trim()
     vb = visitorBytes(ctx)
     notePeak(ctx)
     vs = "none"
     if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
     line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim()
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
+    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb + cb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
     print line
@@ -3349,7 +3464,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3402,7 +3517,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
+        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0, crab: invalid,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
@@ -3472,6 +3587,7 @@ sub runAquarium()
     initFeeding(ctx)
     initTerritory(ctx)
     initVisitors(ctx)
+    initCrab(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0
@@ -3645,6 +3761,7 @@ sub runAquarium()
         updateOctopus(ctx, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
+        updateCrab(ctx, dt)
         updateVisitor(ctx, dt, nowS)
 
         ' clock: move every minute (anti-burn-in); re-render text only when
