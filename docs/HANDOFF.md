@@ -68,51 +68,43 @@ It is all one BrightScript file on the classic 2D API (`roScreen` +
   did the installs; follow whatever split your session uses.
 - Report short and factual, with numbers: fps, KiB, zip size.
 
-## 3. PR stack state (as of this handoff)
+## 3. PR stack state (merged 2026-11-02)
 
-All PRs are **OPEN** and **none are merged**. Each PR's base is the branch
-before it.
+The whole stack is **MERGED into `main`** (regular merge commits, no squash,
+no rebase), in order #1 → #16, on 2026-11-02 with Joshua's go-ahead.
+`main` now carries v0.17.0 plus these docs.
 
-| PR | Branch | Base | Version | Headline |
-|---|---|---|---|---|
-| #1 | `fix/bitmap-pooling` | `main` | v0.4.1 | Bitmap pool, less churn, stats line |
-| #2 | `perf/speed-pass` | #1 | v0.4.2 | 720p, baked seaweed, opaque bg blit |
-| #3 | `feat/glow` | #2 | v0.5.0 | Neon glow (later removed), thin-tank fix |
-| #4 | `feat/day-night` | #3 | v0.6.0–v0.6.1 | Day/night; halos removed. **PR body is stale** (it describes halo intensity; v0.6.1 removed the halos) |
-| #5 | `feat/realistic-fish` | #4 | v0.7.0 | Pre-rendered fish sprites |
-| #6 | `feat/reef-scenery` | #5 | v0.8.0–v0.8.2 | Reef scenery (the body only covers v0.8.0) |
-| #7 | `feat/fish-realism` | #6 | v0.9.0 | Procedural fish realism pass |
-| #8 | `feat/photo-fish` | #7 | v0.10.0 | Photo-real fish |
-| #9 | `feat/plant-polish` | #8 | v0.11.0 | Photo-real plants |
-| #10 | `feat/caustics` | #9 | v0.12.0–v0.12.1 | Caustics; public screensaver |
-| #11 | `feat/behaviors` | #10 | v0.13.0 | Trait system, predator/prey |
-| #12 | `feat/octopus` | #11 | v0.14.0 | Camouflage octopus, half-res far reef |
-| #13 | `feat/cleaning` | #12 | v0.15.0 | Cleaning station, feeding |
-| #14 | `feat/territory` | #13 | v0.16.0 | Territory/hiding, real sun, deeper palette |
-| #15 | `feat/visitors` | #14 | v0.17.0 | Rare visitors |
-| (this) | `docs/devlog` | #15 | docs only | DEVLOG, HANDOFF, references and prompts |
+| PR | Branch | Version | Headline |
+|---|---|---|---|
+| #1 | `fix/bitmap-pooling` | v0.4.1 | Bitmap pool, less churn, stats line |
+| #2 | `perf/speed-pass` | v0.4.2 | 720p, baked seaweed, opaque bg blit |
+| #3 | `feat/glow` | v0.5.0 | Neon glow (later removed), thin-tank fix |
+| #4 | `feat/day-night` | v0.6.0–v0.6.1 | Day/night; halos removed (PR body is stale on halos) |
+| #5 | `feat/realistic-fish` | v0.7.0 | Pre-rendered fish sprites |
+| #6 | `feat/reef-scenery` | v0.8.0–v0.8.2 | Reef scenery |
+| #7 | `feat/fish-realism` | v0.9.0 | Procedural fish realism pass |
+| #8 | `feat/photo-fish` | v0.10.0 | Photo-real fish |
+| #9 | `feat/plant-polish` | v0.11.0 | Photo-real plants |
+| #10 | `feat/caustics` | v0.12.0–v0.12.1 | Caustics; public screensaver |
+| #11 | `feat/behaviors` | v0.13.0 | Trait system, predator/prey |
+| #12 | `feat/octopus` | v0.14.0 | Camouflage octopus, half-res far reef |
+| #13 | `feat/cleaning` | v0.15.0 | Cleaning station, feeding |
+| #14 | `feat/territory` | v0.16.0 | Territory/hiding, real sun, deeper palette |
+| #15 | `feat/visitors` | v0.17.0 | Rare visitors |
+| #16 | `docs/devlog` | docs only | DEVLOG, HANDOFF, references and prompts |
 
-**Watch out for `main`.** `origin/main` is at `d8c396c` "Bitmap pooling to
-stop device reboots (v0.4.1)". That is a *different* v0.4.1 commit, made at
-12:17 PM, from the one on the PR #1 branch (`4cac6c0`, 12:22 PM). Both branch
-off `6e1db8f` (v0.4.0). **Merging #1 into main will conflict** in
-`source/main.brs` (checked with `git merge-tree`). The PR stack is the line
-that was developed and tested, so resolve the conflict in favor of
-`fix/bitmap-pooling`.
+**The v0.4.1 conflict.** `main` had its own v0.4.1 commit `d8c396c`
+("Bitmap pooling to stop device reboots"), independent of PR #1's `4cac6c0`.
+It was resolved by merging `main` into `fix/bitmap-pooling` (merge commit
+`3dbaadc`) and keeping the PR side in full: the stack is the line that was
+developed and device-tested, `d8c396c`'s 60 s heartbeat is superseded by the
+`[aquarium]` stats line, and its ROADMAP notes by later docs. `d8c396c` stays
+in `main`'s history; nothing was force-pushed or rewritten. The merged tree
+of `main` is identical to the old `docs/devlog` tip (`a1e23d1`).
 
-**Recommended merge plan (needs Joshua's OK before you start):**
-1. Merge **#1 → main** with a merge commit, resolving the `main.brs` conflict
-   by taking the PR side.
-2. Merge **#2, #3, … #15, then the docs PR, in order**, with merge commits.
-   - **Do not squash or rebase-merge.** That rewrites the commits the next PR
-     is stacked on and causes spurious conflicts.
-   - After each merge, retarget the next PR to `main`. GitHub does this
-     automatically if the merged branch is deleted.
-3. Alternative: one merge of `docs/devlog` (which contains every commit) into
-   `main`, closing #1–#15 as included. This is faster, but it loses the
-   per-feature merge history.
-
-Tag `v0.17.0` on main afterwards if wanted.
+The old feature branches are still on origin; they can be deleted at will.
+New work now branches from `main` (one feature per PR, still stacked if
+several are in flight).
 
 ## 4. Repo layout
 
@@ -485,8 +477,7 @@ build):
    - lazy-load the art;
    - pay for memory;
    - progress pictures;
-   - stacked PR v0.18.0 on `docs/devlog` (or on `feat/visitors` if this docs
-     PR is merged first).
+   - PR v0.18.0 based on `main` (the stack is merged, §3).
 3. **Phase 8: creature variety** (ROADMAP): eels, cuttlefish, seahorses, a
    baitfish ball, shrimp, hermit crabs, sea cucumbers and starfish.
 4. **Phase 9: easter eggs** (Joshua's list):
@@ -503,11 +494,11 @@ build):
    - a birthday visitor;
    - a golden fish.
 5. **Octopus polish**, only if Joshua un-parks it.
-6. With Joshua's approval: merge the stack (§3).
+6. ~~Merge the stack~~ done 2026-11-02 (§3).
 
 ## 12. Checklist for every new feature
 
-1. Branch from the top of the stack: `git checkout -b feat/<name>`.
+1. Branch from `main` (or the top of any open stack): `git checkout -b feat/<name>`.
 2. Implement with the hard rules in §5. Add stats fields for the new
    subsystem.
 3. Bump `minor_version` in the manifest and the version string in `main.brs`.
