@@ -54,6 +54,10 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   deformation, and side/quarter/front/turn renders. It demonstrates real volume
   but is not yet better than the photo in a static side view. Next: refine
   anatomy, fin shapes and material/scale detail before lazy view integration.
+- **Official Blender iteration** (`tools/fish-mesh/blender_yellow_tang.py`, not
+  shipped): smooth UV-sphere geometry, procedural scales, shape-key swim,
+  transparent fins and Cycles lighting, with a separate Pillow preview composer.
+  Uses the verified official Blender 5.2.3 ZIP, not an AI clone.
 
 ## Phase 6 — Reef scenery
 

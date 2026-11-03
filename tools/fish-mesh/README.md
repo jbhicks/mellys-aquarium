@@ -24,6 +24,23 @@ Outputs are written to `dist/fish-mesh/`; the comparison is
 `docs/devlog/21-yellow-tang-mesh-poc.png` and the turn preview is
 `dist/fish-mesh/turn.gif`.
 
+## Official Blender iteration
+
+`blender_yellow_tang.py` builds the same species with smooth UV-sphere geometry,
+procedural scale texture, shape-key swim deformation, transparent fins, and
+Cycles lighting. `compose_blender_preview.py` assembles the comparison and GIF
+with system Pillow. The official Windows x64 ZIP is downloaded from
+[Blender's release directory](https://download.blender.org/release/Blender5.2/)
+into ignored `dist/` storage and verified against the published SHA-256.
+
+```bash
+./dist/blender/blender-5.2.3-windows-x64/blender.exe -b --python tools/fish-mesh/blender_yellow_tang.py
+python tools/fish-mesh/compose_blender_preview.py
+```
+
+The comparison is `docs/devlog/22-yellow-tang-blender.png` and the turn preview
+is `docs/devlog/22-yellow-tang-blender-turn.gif`.
+
 ## Assessment
 
 The POC demonstrates real volume and changing perspective. It is not yet an art
