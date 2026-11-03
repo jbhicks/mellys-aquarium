@@ -49,6 +49,11 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   of screen width (75-150 px; idol/parrotfish largest, anthias/puffer
   smallest). Depth buckets (near/mid/far, far smaller and tinted toward the
   water), swim frame rate tied to swim speed, night dimming baked in.
+- **Mesh-backed multi-view POC** (`tools/fish-mesh`, not shipped): a real
+  z-buffered yellow-tang mesh with smooth normals, transparent fins, swim
+  deformation, and side/quarter/front/turn renders. It demonstrates real volume
+  but is not yet better than the photo in a static side view. Next: refine
+  anatomy, fin shapes and material/scale detail before lazy view integration.
 
 ## Phase 6 — Reef scenery
 
