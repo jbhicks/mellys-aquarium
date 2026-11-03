@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115, 72),
          'raccoon_butterfly': (105, 85), 'ornate_butterfly': (100, 81), 'saddle_wrasse': (130, 51),
          'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
-         'convict_tang': (100, 68), 'achilles_tang': (110, 73)}
+         'convict_tang': (100, 68), 'achilles_tang': (110, 73),
+         'cleaner_wrasse': (52, 17)}   # v0.15.0 cleaning station (not a catalog species)
 
 TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
 BODY = dict(amp=0.014, head=0.002, pow=2.2, k=2.6, s_mid=0.94, s_amp=0.06, flutter=0.006, tail_shade=0.08, pect=None)
@@ -36,6 +37,7 @@ SPECIES = {
     'anthias': style(TAIL, amp=0.024, s_amp=0.08),
     'saddle_wrasse': style(BODY, pect=(836, 238, 130, 9)),
     'parrotfish': style(BODY, pect=(703, 245, 170, 7)),
+    'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
 }
 

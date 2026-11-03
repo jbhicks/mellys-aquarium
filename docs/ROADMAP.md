@@ -195,8 +195,14 @@ Plant fixes + caustics (v0.12.0), done:
   its other home and fades back to camo. Prey fish veer away while it is
   revealed. Display art is loaded lazily and dropped after (peak 329 KiB).
   Still to do: flashing, inking away from big fish.
-- **Cleaning stations and feeding**: cleaner wrasse stations, tangs and
-  parrotfish grazing, plankton feeding swarms.
+- [x] **Cleaning stations and feeding** (v0.15.0): a photo-real Hawaiian
+  cleaner wrasse (*Labroides phthirophagus*) bobs on the plate coral; every
+  25-50 s a client (size >= 2, mid/near depth) swims over and hovers while the
+  cleaner darts over and behind its body, then swims on. Clients are calm
+  (no flee) and predators don't dash while being cleaned; the cleaner tucks
+  under the plate at night. Diet drives feeding: herbivores dip to rock/limu
+  spots and peck (parrotfish leave a sand puff), planktivores pick at marine
+  snow and chase the occasional drifting food cloud. Cleaner art 82 KiB.
 - **Territory and hiding**: damselfish chasing intruders, triggerfish
   flaring, small fish ducking into coral from predators.
 - **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
@@ -309,8 +315,11 @@ Plant fixes + caustics (v0.12.0), done:
   with a short fade. On device, 33 fps.
 - [ ] v0.14.0 — Phase 7 part 2: camouflage octopus (peek / crawl / jet between
   two rock homes, lazy display art); far reef stored at half resolution
-  (-713 KiB decoded) to pay for it. Awaiting on-device check.
-- [ ] Next: rest of Phase 7 (cleaning stations, territory, rare
+  (-713 KiB decoded) to pay for it. On device, 33 fps.
+- [ ] v0.15.0 — Phase 7 part 3: cleaning station (cleaner wrasse + clients)
+  and diet-driven feeding (grazing pecks, parrotfish sand puffs, plankton
+  picks, drifting food clouds). Awaiting on-device check.
+- [ ] Next: rest of Phase 7 (territory, rare
   visitors, night behavior), then Phase 8 creature variety and Phase 9
   easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
