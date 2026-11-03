@@ -1,6 +1,6 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
 ' Hawaiian reef edition (v0.15.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding
+' a cleaning station and feeding, territory and hiding
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -122,7 +122,8 @@ end function
 '   school  0..1 cohesion with same species (0 = solitary)
 '   band    preferred depth [top, bottom] as a fraction of the screen height
 '   curious 0..1 chance of short pauses to hover / pick at things
-'   diet    descriptive only
+'   diet    drives feeding (v0.15): "herbivore..." grazes, "planktivore" picks
+'   terr    0..1 (optional, v0.16) territorial: claims and guards a reef zone
 function fishCatalog() as object
     return [
         { name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,
@@ -131,11 +132,11 @@ function fishCatalog() as object
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
         { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
-        { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8,
+        { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8, terr: 0.6,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.5, bold: 0.7, school: 0.0, band: [0.20, 0.68], curious: 0.3, diet: "herbivore (algae)" },
         { name: "moorish idol", file: "moorish_idol", group: [1, 2], speed: [30, 45], weight: 9,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.4, school: 0.15, band: [0.15, 0.62], curious: 0.5, diet: "omnivore (sponges, algae)" },
-        { name: "humuhumu", file: "humuhumu", group: [1, 1], speed: [28, 42], weight: 9,
+        { name: "humuhumu", file: "humuhumu", group: [1, 1], speed: [28, 42], weight: 9, terr: 0.9,
           size: 2, threat: 0.45, dash: true, prey: false, aggr: 0.6, bold: 0.9, school: 0.0, band: [0.35, 0.76], curious: 0.8, diet: "carnivore (urchins, crabs)" },
         { name: "raccoon butterfly", file: "raccoon_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore / omnivore" },
@@ -240,7 +241,7 @@ function artJobStep(ctx as object, job as object) as boolean
     nf = fishFrames()
     buckets = ctx.buckets
     lf = lightFactor(job.light)
-    dimCol = scaleColor(&HFFFFFFFF, lf)
+    dimCol = coolDim(&HFFFFFFFF, lf)
     st = job.step
     job.step = st + 1
     if st = 0 then
@@ -287,7 +288,7 @@ function artJobStep(ctx as object, job as object) as boolean
         else
             bw = int(job.fw * bk.scale + 0.5)
             bh = int(job.fh * bk.scale + 0.5)
-            col = lerpColor(bk.tint, &H000000FF, 1.0 - lf)
+            col = coolDim(bk.tint, lf)
             bm = scaledSheet(src, nf, job.fw, job.fh, bw, bh, col)
             ctx.artBitmaps = ctx.artBitmaps + 1
         end if
@@ -729,7 +730,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
-            feed: feedKind(cat), task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
+            feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0,
             dir: dir,
             speed: cruise,
@@ -896,6 +897,7 @@ sub behaviorPass(ctx as object, dt as float)
                             p.dashT = 1.0 + p.aggr * 1.0
                             ctx.dashes = ctx.dashes + 1
                             print "[aquarium] dash: "; p.art.cat.name; " -> "; best.art.cat.name
+                            hideNear(ctx, best.cx, best.cy, 260 * sc)
                         else
                             p.dashCD = 3.0 + Rnd(0) * 4.0
                         end if
@@ -927,6 +929,7 @@ sub behaviorPass(ctx as object, dt as float)
         end if
     end for
     octoScare(ctx)
+    territoryPass(ctx)
 end sub
 
 sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
@@ -1079,13 +1082,36 @@ function sceneNightAmount(bucket as integer) as float
     return [0.0, 0.5, 1.0][bucket]
 end function
 
+' v0.16.0: per-channel shift toward indigo/violet for night copies (scenery
+' night_tint, fish and cleaner dimming); 1 = neutral.
+function nightCast() as object
+    return [1.15, 0.94, 1.06]
+end function
+
+' Light-dimmed colour with a cool cast that grows as the light drops
+' (lf 1 = day = unchanged; lf 0.6 = night).
+function coolDim(color as integer, lf as float) as integer
+    k = (1.0 - lf) / 0.4
+    if k < 0 then k = 0.0
+    if k > 1 then k = 1.0
+    vio = nightCast()
+    r = int(((color >> 24) and &hFF) * lf * (1.0 + (vio[0] - 1.0) * k * 0.5))
+    g = int(((color >> 16) and &hFF) * lf * (1.0 + (vio[1] - 1.0) * k))
+    b = int(((color >> 8) and &hFF) * lf * (1.0 + 0.12 * k))
+    if r > 255 then r = 255
+    if g > 255 then g = 255
+    if b > 255 then b = 255
+    return rgb(r, g, b)
+end function
+
 function sceneTint(ctx as object, key as string, bucket as integer) as integer
     n = sceneNightAmount(bucket)
     t = ctx.sceneMan.night_tint[key]
     if t = invalid or n <= 0.0 then return &HFFFFFFFF
     c = []
+    vio = nightCast()
     for i = 0 to 2
-        v = int((1.0 + (t[i] - 1.0) * n) * 255.0 + 0.5)
+        v = int((1.0 + (t[i] * vio[i] - 1.0) * n) * 255.0 + 0.5)
         if v < 0 then v = 0
         if v > 255 then v = 255
         c.push(v)
@@ -1445,21 +1471,117 @@ end sub
 ' work per frame, always into NEW bitmaps (Roku OS 16 rule).
 
 ' DEBUG override (default off). forceHour >= 0 pins the local hour
-' (7 = dawn, 12 = day, 18.5 = sunset, 23 = night). hoursPerSecond > 0 runs an
+' (phases follow today's real sunrise/sunset, see sunKeyframes; 12 = day, 23 = night). hoursPerSecond > 0 runs an
 ' accelerated day starting at forceHour (or the real hour if forceHour < 0).
 function dayCycleDebug() as object
     return { forceHour: -1.0, hoursPerSecond: 0.0 }
 end function
 
-function dayKeyframes() as object
-    night = { name: "night", top: &H0C1236FF, mid: &H070B26FF, bot: &H020410FF, sand: 0.32, light: 0.6, glow: 1.0, sun: 0.0, sunCol: &HFFFFFFFF, moon: 0.12 }
-    dawn = { name: "dawn", top: &HF4A28CFF, mid: &H5DB7C6FF, bot: &H0C3A63FF, sand: 0.8, light: 0.85, glow: 0.45, sun: 0.08, sunCol: &HFFD6B8FF, moon: 0.0 }
-    noon = { name: "day", top: &H22B8DCFF, mid: &H0E72BCFF, bot: &H032A56FF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
-    sunset = { name: "sunset", top: &HFF8A3DFF, mid: &HC4348CFF, bot: &H1C1250FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
+' ---- real sunrise / sunset (v0.16.0) ----
+' Site for the sun times. Override in the manifest with aquarium_lat /
+' aquarium_lon (degrees, north / east positive); default Phoenix, AZ.
+function siteLocation() as object
+    loc = { lat: 33.45, lon: -112.07 }
+    ai = CreateObject("roAppInfo")
+    if ai <> invalid then
+        v = ai.GetValue("aquarium_lat")
+        if v <> invalid and v <> "" then loc.lat = Val(v)
+        v = ai.GetValue("aquarium_lon")
+        if v <> invalid and v <> "" then loc.lon = Val(v)
+    end if
+    return loc
+end function
+
+function dayOfYear(y as integer, m as integer, d as integer) as integer
+    cum = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    n = cum[m - 1] + d
+    leap = (y mod 4 = 0 and y mod 100 <> 0) or y mod 400 = 0
+    if leap and m > 2 then n = n + 1
+    return n
+end function
+
+function acosDeg(x as float) as float
+    if x >= 1.0 then return 0.0
+    if x <= -1.0 then return 180.0
+    return (1.5707963 - Atn(x / Sqr(1.0 - x * x))) * 57.29578
+end function
+
+' NOAA general solar position approximation. Returns local clock hours
+' { rise, set } for day-of-year doy at lat/lon with UTC offset tz (hours).
+function sunTimes(doy as integer, lat as float, lon as float, tz as float) as object
+    g = 6.2831853 / 365.0 * (doy - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * Cos(g) - 0.032077 * Sin(g) - 0.014615 * Cos(2 * g) - 0.040849 * Sin(2 * g))
+    decl = 0.006918 - 0.399912 * Cos(g) + 0.070257 * Sin(g) - 0.006758 * Cos(2 * g) + 0.000907 * Sin(2 * g) - 0.002697 * Cos(3 * g) + 0.00148 * Sin(3 * g)
+    la = lat * 0.01745329
+    x = Cos(90.833 * 0.01745329) / (Cos(la) * Cos(decl)) - Tan(la) * Tan(decl)
+    ha = acosDeg(x)
+    rise = (720.0 - 4.0 * (lon + ha) - eqt) / 60.0 + tz
+    sset = (720.0 - 4.0 * (lon - ha) - eqt) / 60.0 + tz
+    while rise < 0
+        rise = rise + 24.0
+    end while
+    while sset > 24
+        sset = sset - 24.0
+    end while
+    return { rise: rise, set: sset }
+end function
+
+' Today's sun times from the Roku clock (local offset = local - UTC).
+function todaySun(ctx as object) as object
+    dtm = CreateObject("roDateTime")
+    dtm.Mark()
+    u = dtm.AsSeconds()
+    dtm.ToLocalTime()
+    tz = (dtm.AsSeconds() - u) / 3600.0
+    doy = dayOfYear(dtm.GetYear(), dtm.GetMonth(), dtm.GetDayOfMonth())
+    loc = siteLocation()
+    st = sunTimes(doy, loc.lat, loc.lon, tz)
+    st.doy = doy
+    st.tz = tz
+    return st
+end function
+
+' Keyframes placed around the real sun times: dawn peak 30 min before to
+' 15 min after sunrise (night until 1 h 15 before), sunset peak 15 min before
+' to 30 min after sunset, dusk at +50 min, full night 1 h 15 after.
+function sunKeyframes(ctx as object) as object
+    st = todaySun(ctx)
+    ctx.sunDoy = st.doy
+    r = st.rise
+    sS = st.set
+    if r < 2.0 or r > 11.0 or sS < 13.0 or sS > 22.0 or sS - r < 6.0 then
+        ' polar / bad clock: fall back to the fixed v0.15 hours
+        r = 7.0
+        sS = 18.75
+    end if
+    print "[aquarium] sun: sunrise="; fmtHour(r); " sunset="; fmtHour(sS); " doy="; st.doy; " utcOffset="; st.tz
+    return dayKeyframes(r, sS)
+end function
+
+function fmtHour(h as float) as string
+    hh = int(h)
+    mm = int((h - hh) * 60.0 + 0.5)
+    if mm >= 60 then
+        hh = hh + 1
+        mm = mm - 60
+    end if
+    m = mm.ToStr()
+    if mm < 10 then m = "0" + m
+    return hh.ToStr() + ":" + m
+end function
+
+function dayKeyframes(rise as float, sset as float) as object
+    ' v0.16.0 palette: deeper, cooler blues and indigo/violet (v0.15.0 values in ROADMAP)
+    night = { name: "night", top: &H15185AFF, mid: &H0B0B38FF, bot: &H04031CFF, sand: 0.32, light: 0.6, glow: 1.0, sun: 0.0, sunCol: &HFFFFFFFF, moon: 0.12 }
+    dawn = { name: "dawn", top: &HB4A4E2FF, mid: &H4C8CCCFF, bot: &H13286AFF, sand: 0.8, light: 0.85, glow: 0.45, sun: 0.08, sunCol: &HEEDCF6FF, moon: 0.0 }
+    noon = { name: "day", top: &H1FA6D8FF, mid: &H0B5FB0FF, bot: &H05205AFF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
+    sunset = { name: "sunset", top: &HFF8A3DFF, mid: &HC4348CFF, bot: &H1A1258FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
+    ' dusk: the step from sunset into night, indigo/violet instead of magenta>black
+    dusk = { name: "dusk", top: &H40307EFF, mid: &H241F6EFF, bot: &H0B0A34FF, sand: 0.45, light: 0.68, glow: 0.8, sun: 0.03, sunCol: &HB8A8F0FF, moon: 0.05 }
     return [
-        { h: 0.0, p: night }, { h: 5.25, p: night }, { h: 6.75, p: dawn }, { h: 7.25, p: dawn },
-        { h: 8.5, p: noon }, { h: 16.75, p: noon }, { h: 18.25, p: sunset }, { h: 19.25, p: sunset },
-        { h: 20.5, p: night }, { h: 24.0, p: night }
+        { h: 0.0, p: night }, { h: rise - 1.25, p: night }, { h: rise - 0.5, p: dawn }, { h: rise + 0.25, p: dawn },
+        { h: rise + 1.5, p: noon }, { h: sset - 1.5, p: noon }, { h: sset - 0.25, p: sunset }, { h: sset + 0.5, p: sunset },
+        { h: sset + 0.85, p: dusk }, { h: sset + 1.25, p: night }, { h: 24.0, p: night }
     ]
 end function
 
@@ -1592,13 +1714,20 @@ sub renderBgBand(ctx as object, bm as object, pp as object, band as integer)
             drawRayBand(bm, ray, pp, pp.sun, pp.sunCol, y0, y1, 0.8, bgW, bgH)
         end for
     end if
-    if pp.moon > 0.004 then drawRayBand(bm, ctx.moonRay, pp, pp.moon, &HD8E4FFFF, y0, y1, 0.86, bgW, bgH)
+    if pp.moon > 0.004 then drawRayBand(bm, ctx.moonRay, pp, pp.moon, &HD0D4FFFF, y0, y1, 0.86, bgW, bgH)
     ' reef + sand floor (pre-rendered), tinted for the light bucket
     drawBakedScenery(ctx, bm, pp, y0, y1)
 end sub
 
 ' Recompute the target look (every dayInterval seconds) and queue work.
 sub dayTick(ctx as object, nowS as float)
+    ' new local day: move the keyframes to today's sun times
+    if ctx.dayDbg.hoursPerSecond <= 0 then
+        dtm = ctx.dayDT
+        dtm.Mark()
+        dtm.ToLocalTime()
+        if dayOfYear(dtm.GetYear(), dtm.GetMonth(), dtm.GetDayOfMonth()) <> ctx.sunDoy then ctx.dayKeys = sunKeyframes(ctx)
+    end if
     pp = dayParams(ctx.dayKeys, localHour(ctx, nowS))
     ctx.dayNow = pp
     if ctx.bgJob = invalid and bgParamsDiffer(pp, ctx.bgParams) then ctx.bgJob = { pp: pp, band: 0 }
@@ -1673,16 +1802,23 @@ end function
 ' Reef / limu surfaces herbivores can graze (720p, from the mid_reef alpha:
 ' exposed tops, not covered by the foreground or the sea grass).
 function grazeSpots() as object
+    ' v0.16: "side" spots are open vertical rock faces (mid_reef alpha, open
+    ' water on the approach side) so the grazer sits beside the rock and only
+    ' its mouth touches it; face = the heading needed to reach it. "top" spots
+    ' are grazed from above with a nose-down dip so the body stays off the rock.
     return [
-        { x: 282.0, y: 607.0, busy: false }, { x: 360.0, y: 561.0, busy: false },
-        { x: 464.0, y: 586.0, busy: false }, { x: 628.0, y: 632.0, busy: false },
-        { x: 902.0, y: 550.0, busy: false }
+        { x: 351.0, y: 575.0, mode: 1, face: 1, busy: false },
+        { x: 414.0, y: 581.0, mode: 1, face: -1, busy: false },
+        { x: 700.0, y: 620.0, mode: 1, face: 1, busy: false },
+        { x: 628.0, y: 632.0, mode: 0, face: 0, busy: false },
+        { x: 902.0, y: 550.0, mode: 0, face: 0, busy: false },
+        { x: 282.0, y: 607.0, mode: 0, face: 0, busy: false }
     ]
 end function
 
 function cleanerTint(bucket as integer) as integer
     ' same look as a mid-depth fish at this light
-    return lerpColor(&HDCEAF2FF, &H000000FF, 1.0 - lightFactor(bucket))
+    return coolDim(&HDCEAF2FF, lightFactor(bucket))
 end function
 
 sub cleanerSkin(ctx as object)
@@ -1750,6 +1886,11 @@ function feedingBytes(ctx as object) as integer
     return t
 end function
 
+function catTerr(cat as object) as float
+    if cat.DoesExist("terr") then return cat.terr
+    return 0.0
+end function
+
 ' 0 none, 1 grazer (diet "herbivore..."), 2 plankton picker ("planktivore")
 function feedKind(cat as object) as integer
     if Left(cat.diet, 9) = "herbivore" then return 1
@@ -1777,6 +1918,12 @@ sub endTask(ctx as object, f as object)
         f.grazeCD = 25.0 + Rnd(0) * 35.0
     else if t.kind = "pick" then
         f.pickCD = 1.5 + Rnd(0) * 3.0
+    else if t.kind = "guard" then
+        t.zone.guard = invalid
+        t.chase = invalid
+        f.terrCD = 40.0 + Rnd(0) * 40.0
+    else if t.kind = "hide" then
+        if f.sprite <> invalid then f.sprite.SetZ(t.z0)
     end if
     f.calm = false
     f.task = invalid
@@ -1791,8 +1938,13 @@ sub feedingThink(ctx as object, f as object, dt as float)
     if f.pickCD > 0 then f.pickCD = f.pickCD - dt
     if f.task <> invalid then
         f.task.t = f.task.t + dt
-        if f.leaving or (f.fear > 0.3 and not f.calm) then endTask(ctx, f)
+        k = f.task.kind
+        if f.leaving or (f.fear > 0.3 and not f.calm and k <> "hide" and k <> "guard") then endTask(ctx, f)
         return
+    end if
+    if f.terr > 0 and not f.leaving and f.seen and f.bucket <= 1 and f.fear < 0.1 and f.dashT <= 0 then
+        territoryThink(ctx, f, dt)
+        if f.task <> invalid then return
     end if
     if f.feed = 0 or f.leaving or not f.seen or f.fear > 0.05 or f.bucket = 2 or ctx.lightBucket = 2 then return
     sc = ctx.scale
@@ -1803,7 +1955,7 @@ sub feedingThink(ctx as object, f as object, dt as float)
             mx = f.cx + f.face * f.w * 0.45
             for each s in ctx.spots
                 dx = s.x - mx
-                if not s.busy and dx * f.face > 30 * sc and Abs(dx) < bd then
+                if not s.busy and dx * f.face > 30 * sc and Abs(dx) < bd and (s.face = 0 or s.face = f.face) then
                     bd = Abs(dx)
                     best = s
                 end if
@@ -1861,6 +2013,13 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
     t = f.task
     if t = invalid then return false
     sc = ctx.scale
+    if t.kind = "guard" then
+        guardSteer(ctx, f, t, dt)
+        return true
+    else if t.kind = "hide" then
+        hideSteer(ctx, f, t, dt)
+        return true
+    end if
     if t.kind = "clean" then
         c = ctx.cleaner
         px = c.hx - f.w * 0.5 + f.face * f.w * 0.06
@@ -1903,7 +2062,12 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
         else
             px = s.x - f.w * 0.07
         end if
-        py = s.y - f.h * 0.52
+        if s.mode = 1 then
+            py = s.y - f.h * 0.52
+        else
+            ' from above: hover with the mouth a little over the surface
+            py = s.y - f.h * 0.68
+        end if
         dx = px - f.x
         dy = py - f.y
         if t.phase = 0 then
@@ -1921,12 +2085,20 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
                 endTask(ctx, f)
             end if
         else
-            ' peck: dip in, back off a few px, repeat
-            k = Sin(t.t * 6.0)
-            if k < 0 then k = 0.0
-            f.ttx = dx * 2.0 + f.face * k * 22 * sc
-            f.tty = dy * 2.0 + k * 18 * sc
-            f.tkr = 3.0
+            ' peck: a quick nose-first dip (forward + down, a tail flick from the
+            ' burst of speed), then ease back; the dip is what reads as a tilt
+            ph = t.t * 1.15
+            ph = ph - int(ph)
+            k = 0.0
+            if ph < 0.28 then k = Sin(ph / 0.28 * 3.14159)
+            if s.mode = 1 then
+                f.ttx = dx * 2.5 + f.face * k * 34 * sc
+                f.tty = dy * 2.5 + k * 14 * sc
+            else
+                f.ttx = dx * 2.5 + f.face * k * 16 * sc
+                f.tty = dy * 2.5 + k * f.h * 0.9
+            end if
+            f.tkr = 4.0
             if t.t > t.dur then
                 ctx.grazes = ctx.grazes + 1
                 if f.art.cat.file = "parrotfish" then spawnPuff(ctx, s.x, s.y, f.sprite.GetZ() + 1)
@@ -2179,6 +2351,242 @@ sub updateFood(ctx as object, dt as float)
     end for
 end sub
 
+' ---------- territory and hiding (v0.16.0) ----------
+' Territorial fish (catalog "terr": humuhumu, achilles tang) sometimes claim
+' a small reef zone, patrol it for 25-45 s and make short chase-offs at fish
+' of other species that swim in at their depth; the intruder veers away
+' (fear push). Small prey (size 1) duck behind the coral when a predator
+' dashes, a guard chases near them or the octopus reveals: they dive to a
+' reef top, slip behind the mid reef (sprite z 13 < mid_reef 15) once
+' clear of its edge, wait, then rise and pop back in front (no new art).
+
+function territoryZones() as object
+    ' zone centres (720p) just above reef heads: patrol box +-70 x +-35 px
+    return [
+        { x: 365.0, y: 480.0, guard: invalid }, { x: 628.0, y: 520.0, guard: invalid },
+        { x: 175.0, y: 500.0, guard: invalid }, { x: 880.0, y: 470.0, guard: invalid }
+    ]
+end function
+
+' Hide spots: reef tops with >= 50 px of opaque mid reef below (720p).
+function hideSpots() as object
+    return [
+        { x: 124.0, y: 598.0 }, { x: 772.0, y: 594.0 }, { x: 880.0, y: 551.0 }, { x: 628.0, y: 632.0 }
+    ]
+end function
+
+sub initTerritory(ctx as object)
+    sc = ctx.scale
+    ctx.zones = territoryZones()
+    for each z in ctx.zones
+        z.x = z.x * sc
+        z.y = z.y * sc
+    end for
+    ctx.hides = hideSpots()
+    for each h in ctx.hides
+        h.x = h.x * sc
+        h.y = h.y * sc
+    end for
+    ctx.guards = 0
+    ctx.chaseOffs = 0
+    ctx.hidings = 0
+end sub
+
+' A territorial fish may claim the nearest free zone ahead of it.
+sub territoryThink(ctx as object, f as object, dt as float)
+    if f.terrCD > 0 then
+        f.terrCD = f.terrCD - dt
+        return
+    end if
+    if Rnd(0) > dt * 0.12 * f.terr then return
+    sc = ctx.scale
+    best = invalid
+    bd = 380.0 * sc
+    for each z in ctx.zones
+        if z.guard = invalid then
+            dx = z.x - f.cx
+            if Abs(dx) < bd and (dx * f.dir > 0 or Abs(dx) < 120 * sc) and Abs(z.y - f.cy) < 240 * sc then
+                bd = Abs(dx)
+                best = z
+            end if
+        end if
+    end for
+    if best = invalid then
+        f.terrCD = 4.0
+        return
+    end if
+    best.guard = f
+    f.task = { kind: "guard", t: 0.0, dur: 25.0 + Rnd(0) * 20.0, zone: best, px: best.x, py: best.y, ptT: 0.0, chase: invalid, chaseT: 0.0, scanT: 0.0, cd: 1.5 }
+    ctx.guards = ctx.guards + 1
+    print "[aquarium] territory: "; f.art.cat.name; " claims the reef at"; int(best.x)
+end sub
+
+' Steering for a guarding fish (called from taskSteer).
+sub guardSteer(ctx as object, f as object, t as object, dt as float)
+    sc = ctx.scale
+    z = t.zone
+    if t.chase <> invalid then
+        q = t.chase
+        t.chaseT = t.chaseT - dt
+        gone = q.sprite = invalid
+        if not gone then
+            dx = q.cx - f.cx
+            dy = q.cy - f.cy
+            if Abs(q.cx - z.x) > 260 * sc then gone = true
+        end if
+        if gone or t.chaseT <= 0 then
+            t.chase = invalid
+            t.cd = 2.5 + Rnd(0) * 2.0
+        else
+            d = Sqr(dx * dx + dy * dy) + 1.0
+            sp = f.cruise * 2.3
+            f.ttx = dx / d * sp
+            f.tty = dy / d * sp
+            f.tkr = 3.5
+            return
+        end if
+    end if
+    ' patrol: wander between points in the zone, slowly
+    t.ptT = t.ptT - dt
+    if t.ptT <= 0 then
+        t.px = z.x + (Rnd(0) - 0.5) * 140 * sc - f.w * 0.5
+        t.py = z.y + (Rnd(0) - 0.5) * 70 * sc - f.h * 0.5
+        t.ptT = 2.0 + Rnd(0) * 2.5
+    end if
+    dx = t.px - f.x
+    dy = t.py - f.y
+    d = Sqr(dx * dx + dy * dy) + 1.0
+    sp = f.cruise * 0.55
+    if d < 40 * sc then sp = sp * (0.3 + 0.7 * d / (40 * sc))
+    f.ttx = dx / d * sp
+    f.tty = dy / d * sp
+    f.tkr = 1.2
+    ' look for intruders a few times a second
+    if t.cd > 0 then t.cd = t.cd - dt
+    t.scanT = t.scanT - dt
+    if t.scanT <= 0 and t.cd <= 0 then
+        t.scanT = 0.25
+        R = 190 * sc
+        for each q in ctx.fish
+            if q.id <> f.id and q.artKey <> f.artKey and q.bucket = f.bucket and q.seen and not q.calm and q.size <= f.size + 1 then
+                ok = q.task = invalid
+                if not ok then ok = q.task.kind <> "guard" and q.task.kind <> "hide"
+                if ok and Abs(q.cx - z.x) < R and Abs(q.cy - z.y) < R * 0.75 then
+                    t.chase = q
+                    t.chaseT = 1.0 + Rnd(0) * 0.7
+                    ctx.chaseOffs = ctx.chaseOffs + 1
+                    print "[aquarium] territory: "; f.art.cat.name; " chases off a "; q.art.cat.name
+                    hideNear(ctx, q.cx, q.cy, 160 * sc)
+                    exit for
+                end if
+            end if
+        end for
+    end if
+    if t.t > t.dur then endTask(ctx, f)
+end sub
+
+' Push the fish being chased off (from behaviorPass, after the fear reset).
+sub territoryPass(ctx as object)
+    sc = ctx.scale
+    for each f in ctx.fish
+        t = f.task
+        if t <> invalid then
+            if t.kind = "guard" then
+                q = t.chase
+                if q <> invalid then
+                    if q.sprite <> invalid then
+                        dx = q.cx - f.cx
+                        dy = q.cy - f.cy
+                        d = Sqr(dx * dx + dy * dy) + 1.0
+                        R = 220 * sc
+                        if d < R then
+                            k = 1.0 - d / R * 0.6
+                            if k > q.fear then q.fear = k
+                            acc = 560 * sc * k
+                            q.fearX = q.fearX + (dx / d) * acc
+                            q.fearY = q.fearY + (dy / d) * acc * 0.7
+                        end if
+                    end if
+                end if
+            end if
+        end if
+    end for
+end sub
+
+' Small prey near (x, y) duck behind the nearest reef head.
+sub hideNear(ctx as object, x as float, y as float, R as float)
+    sc = ctx.scale
+    for each q in ctx.fish
+        if q.size = 1 and q.prey and q.bucket <= 1 and q.seen and not q.calm and not q.leaving then
+            ok = q.task = invalid
+            if not ok then ok = q.task.kind = "pick"
+            if ok and Abs(q.cx - x) < R and Abs(q.cy - y) < R then
+                best = invalid
+                bd = 400.0 * sc
+                for each h in ctx.hides
+                    dd = Abs(h.x - q.cx) + Abs(h.y - q.cy) * 0.5
+                    if dd < bd then
+                        bd = dd
+                        best = h
+                    end if
+                end for
+                if best <> invalid and Rnd(0) < 0.85 then
+                    if q.task <> invalid then endTask(ctx, q)
+                    ' each fish its own slot along the reef head
+                    q.task = { kind: "hide", phase: 0, t: 0.0, spot: best, ox: (Rnd(0) - 0.5) * 40 * sc, hold: 2.5 + Rnd(0) * 2.5, z0: q.sprite.GetZ() }
+                    ctx.hidings = ctx.hidings + 1
+                end if
+            end if
+        end if
+    end for
+end sub
+
+' Dive to the reef top, slip behind it, wait, come back up.
+sub hideSteer(ctx as object, f as object, t as object, dt as float)
+    sc = ctx.scale
+    h = t.spot
+    cx = h.x + t.ox
+    edge = h.y - f.h * 0.5 - 2 * sc
+    if t.phase = 0 then
+        tx = cx - f.w * 0.5
+        ty = edge - f.h * 0.5
+        dx = tx - f.x
+        dy = ty - f.y
+        d = Sqr(dx * dx + dy * dy) + 1.0
+        sp = f.cruise * 1.8
+        f.ttx = dx / d * sp
+        f.tty = dy / d * sp
+        f.tkr = 3.5
+        if d < 14 * sc then
+            ' clear of the reef edge: from here on it is behind the coral
+            f.sprite.SetZ(13)
+            t.phase = 1
+            t.t = 0.0
+        else if t.t > 6.0 then
+            endTask(ctx, f)
+        end if
+    else if t.phase = 1 then
+        ' down behind the reef head, hold there
+        ty = h.y + f.h * 0.15
+        f.ttx = ((cx - f.w * 0.5) - f.x) * 2.0 + Sin(t.t * 2.0) * 6 * sc
+        f.tty = (ty - f.y) * 2.5
+        f.tkr = 3.0
+        if t.t > t.hold then
+            t.phase = 2
+            t.t = 0.0
+        end if
+    else
+        ' rise out; pop back in front once fully above the edge
+        f.ttx = f.face * f.cruise * 0.4
+        f.tty = -f.cruise * 0.9
+        f.tkr = 2.5
+        if f.y + f.h < h.y - 2 * sc or t.t > 4.0 then
+            f.sprite.SetZ(t.z0)
+            endTask(ctx, f)
+        end if
+    end if
+end sub
+
 ' ---------- camouflage octopus (v0.14.0) ----------
 ' A he'e (day octopus) lives on the front rock face (fg_right). Most of the
 ' time it is camouflaged: a rock-coloured copy of its silhouette baked from
@@ -2339,6 +2747,7 @@ sub updateOctopus(ctx as object, dt as float)
             end if
             o.reveals = o.reveals + 1
             print "[aquarium] octopus: reveal #"; o.reveals; " "; kind; " from "; hm.name; " octoKiB="; int(octoBytes(ctx) / 1024)
+            hideNear(ctx, o.x + o.cw * 0.5, o.y, 480 * ctx.scale)
             octoStart(o, "reveal", 2.2)
         else
             nm = o.queue.shift()
@@ -2581,6 +2990,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     line = line + " sceneBuilds=" + stri(ctx.sceneBuilds).trim()
     fb = feedingBytes(ctx)
     ob = octoBytes(ctx)
+    line = line + " guards=" + stri(ctx.guards).trim() + " chaseOffs=" + stri(ctx.chaseOffs).trim() + " hidings=" + stri(ctx.hidings).trim()
     line = line + " cleans=" + stri(ctx.cleans).trim() + " grazes=" + stri(ctx.grazes).trim() + " picks=" + stri(ctx.picks).trim() + " foodClouds=" + stri(ctx.foodClouds).trim() + " food=" + stri(ctx.food.count()).trim()
     if ctx.cleaner <> invalid then line = line + " cleanerKiB=" + stri(int(ctx.cleaner.bytes / 1024)).trim()
     if ctx.octo <> invalid then
@@ -2630,7 +3040,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.15.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.16.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -2679,13 +3089,14 @@ sub runAquarium()
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
         devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"),
-        dayDbg: dayCycleDebug(), dayKeys: dayKeyframes(), dayDT: CreateObject("roDateTime"),
+        dayDbg: dayCycleDebug(), dayKeys: invalid, sunDoy: -1, dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        cleaner: invalid, spots: [], food: [], puffs: [], foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
+        cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
+    ctx.dayKeys = sunKeyframes(ctx)
     if ctx.dayDbg.forceHour >= 0 then
         ctx.dayStartHour = ctx.dayDbg.forceHour
     else
@@ -2749,6 +3160,7 @@ sub runAquarium()
     end for
     initPlankton(ctx, 26)
     initFeeding(ctx)
+    initTerritory(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
     diagTimer = 0.0

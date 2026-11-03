@@ -203,8 +203,15 @@ Plant fixes + caustics (v0.12.0), done:
   under the plate at night. Diet drives feeding: herbivores dip to rock/limu
   spots and peck (parrotfish leave a sand puff), planktivores pick at marine
   snow and chase the occasional drifting food cloud. Cleaner art 82 KiB.
-- **Territory and hiding**: damselfish chasing intruders, triggerfish
-  flaring, small fish ducking into coral from predators.
+- [x] **Territory and hiding** (v0.16.0): territorial fish (humuhumu, Achilles
+  tang) claim one of four small zones over the reef heads for 25-45 s,
+  patrol it slowly and make 1-1.7 s chase-offs at fish of other species at
+  their depth; the intruder veers away (fear push). Small prey (anthias) duck
+  behind the coral when a predator dashes, a guard chases near them or the
+  octopus reveals: they dive to a reef top, slip behind the mid reef (z 13)
+  once clear of its edge, wait 2.5-5 s, rise and pop back in front. Grazing
+  now uses side spots on rock faces (nose-down dip, body beside the rock).
+  No new art. Still to do: triggerfish fin flaring.
 - **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
 - **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
   sleep in the reef at night while nocturnal hunters emerge.
@@ -318,8 +325,15 @@ Plant fixes + caustics (v0.12.0), done:
   (-713 KiB decoded) to pay for it. On device, 33 fps.
 - [ ] v0.15.0 — Phase 7 part 3: cleaning station (cleaner wrasse + clients)
   and diet-driven feeding (grazing pecks, parrotfish sand puffs, plankton
-  picks, drifting food clouds). Awaiting on-device check.
-- [ ] Next: rest of Phase 7 (territory, rare
+  picks, drifting food clouds). On device.
+- [ ] v0.16.0 — Phase 7 part 4: territory guards + chase-offs, prey hiding
+  behind the reef; lighting follows the real sunrise/sunset (NOAA
+  approximation, site lat/lon in the manifest, default Phoenix) and a deeper
+  blue / indigo / violet palette (v0.15 values: day top 22B8DC mid 0E72BC bot
+  032A56; dawn F4A28C 5DB7C6 0C3A63; night 0C1236 070B26 020410; sunset bot
+  1C1250; fixed hours dawn 6.75, sunset 18.25-19.25, night 20.5). Awaiting
+  on-device check.
+- [ ] Next: rest of Phase 7 (rare
   visitors, night behavior), then Phase 8 creature variety and Phase 9
   easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)

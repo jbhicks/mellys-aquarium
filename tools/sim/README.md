@@ -14,3 +14,8 @@ box layout (`/workspace/aq-tools` with `mkvariant.sh`).
 - `multisnap2.py`: same as `multisnap.py` but without `-a`, so `print` output
   stays in `log.txt` next to the `[snap N]` markers. Use it to find the frames
   where an event happened.
+- `mkterr.sh name hour diagSec`: demo timing for v0.16.0 territory / hiding
+  (guards claim zones at once and often; humuhumu, Achilles tang and anthias
+  only).
+- `mkold.sh name hour`: a variant of branch `feat/cleaning` (v0.15.0) at a fixed
+  hour, used for the v0.15 vs v0.16 lighting comparison.
