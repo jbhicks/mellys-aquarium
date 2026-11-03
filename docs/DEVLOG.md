@@ -27,9 +27,10 @@ All times are Arizona time (MST, UTC-7). Commit times come from `git log`; PR ti
 15. [Cleaning station and feeding (v0.15.0, PR #13)](#15-cleaning-station-and-feeding-v0150-pr-13)
 16. [Territory, hiding, and the real sun (v0.16.0, PR #14)](#16-territory-hiding-and-the-real-sun-v0160-pr-14)
 17. [Rare visitors (v0.17.0, PR #15)](#17-rare-visitors-v0170-pr-15)
-18. [Version timeline](#18-version-timeline)
-19. [Engineering lessons](#19-engineering-lessons)
-20. [What's next](#20-whats-next)
+18. [Out with two: the octopus and the shark leave the tank (v0.18.0)](#18-out-with-two-the-octopus-and-the-shark-leave-the-tank-v0180)
+19. [Version timeline](#19-version-timeline)
+20. [Engineering lessons](#20-engineering-lessons)
+21. [What's next](#21-whats-next)
 
 ---
 
@@ -355,7 +356,21 @@ Other fixes along the way:
 
 ---
 
-## 18. Version timeline
+## 18. Out with two: the octopus and the shark leave the tank (v0.18.0)
+
+*Tuesday, Nov 3, 2026. A working session, no pull request yet at the time of writing.*
+
+Joshua called a stop to the storytelling: **"we need to remove the octopus and the shark asap and push that before continuing."** The he'e had never gotten its polish pass anyway (the crawl was subtle, parking had been noted on Nov 2), and the shark was the least-loved of the three visitors. Removing both:
+
+- freed **~238 KiB of zip** (octopus sheets + both whitetip sheets; 3,401,823 -> 3,155,673 B), the octopus's ~370 KiB of decoded camo art, and the shark's transient ~1.9 MiB decode during a night visit;
+- let the hiding behavior keep its "threat" hook (`cat.threat >= 1.0`) for a future big visitor, while all visitors currently trigger only the mild wide-berth path (turtle 0.25, ray 0.2);
+- kept the octo\* functions in `main.brs` for reference but bypassed every call site: `initOctopus`, `updateOctopus`, `drawOctopus`, `octoScare` are no longer called, so `ctx.octo` stays `invalid` and the `octo=` stats fields go silent.
+
+The visitor list is now honu and hihimanu. Turtle nibble behavior and ocean light passes are untouched. Version bumped to **v0.18.0** in the manifest, the start line and the docs (README features, ROADMAP statuses — which were also finally checked off through v0.17.0 — and the HANDOFF code map / budgets).
+
+---
+
+## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.
 
@@ -385,10 +400,11 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.15.0 | #13 | 6:43 PM | Cleaning station, diet-driven feeding | **33** |
 | v0.16.0 | #14 | 7:02 PM | Territory and hiding; real sun times; deeper palette | **33** |
 | v0.17.0 | #15 | 7:43 PM | Rare visitors: honu, hihimanu, mano | **unverified** (installed 7:47 PM) |
+| v0.18.0 | — | Nov 3 | Octopus and shark removed; turtle and ray remain | — (pending) |
 
-Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0). Our budget is 3.5 MB.
+Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0). Our budget is 3.5 MB.
 
-## 19. Engineering lessons
+## 20. Engineering lessons
 
 ### roScreen is a very small toolbox. Design for it.
 - **Alpha is all you get.** There are no blend modes, no shaders and no runtime blur. Every glow, tint and haze was baked into a bitmap ahead of time, either offline or once at startup.
@@ -431,7 +447,7 @@ The dev box can't reach the Roku, so deploys go through Joshua's Windows desktop
 
 A background watcher logs the active app every 30 s, and that log is what solved the "TV turns off" mystery. Port 8085 accepts **only one client**. If something else holds it (as at v0.17.0), you can't read fps. The full procedure, without secrets, is in [HANDOFF.md](HANDOFF.md).
 
-## 20. What's next
+## 21. What's next
 
 From the [ROADMAP](ROADMAP.md):
 1. **Phase 7, remaining:** bottom dwellers and night behavior. Candidates are a moray in a crevice, a menpachi (squirrelfish) night pool, and a sea cucumber or hermit crab on the sand.

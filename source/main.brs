@@ -1,8 +1,9 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.17.0): pre-rendered reef fish, reef scenery, a camouflage octopus,
-' a cleaning station and feeding, territory and hiding, rare visitors (turtle, eagle ray, reef shark)
-' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
-' the screensaver entry point and the channel UI for preview.
+' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery,
+' a cleaning station and feeding, territory and hiding, rare visitors
+' (turtle, eagle ray) (tools/fish-render), schooling, scatter response, and
+' bubble blowing. Runs as both the screensaver entry point and the channel
+' UI for preview.
 
 sub RunScreenSaver()
     runAquarium()
@@ -929,7 +930,6 @@ sub behaviorPass(ctx as object, dt as float)
             end for
         end if
     end for
-    octoScare(ctx)
     territoryPass(ctx)
     visitorPass(ctx)
 end sub
@@ -2358,7 +2358,7 @@ end sub
 ' a small reef zone, patrol it for 25-45 s and make short chase-offs at fish
 ' of other species that swim in at their depth; the intruder veers away
 ' (fear push). Small prey (size 1) duck behind the coral when a predator
-' dashes, a guard chases near them or the octopus reveals: they dive to a
+' dashes or a guard chases near them: they dive to a
 ' reef top, slip behind the mid reef (sprite z 13 < mid_reef 15) once
 ' clear of its edge, wait, then rise and pop back in front (no new art).
 
@@ -2589,18 +2589,18 @@ sub hideSteer(ctx as object, f as object, t as object, dt as float)
     end if
 end sub
 
-' ---------- rare visitors (v0.17.0) ----------
+' ---------- rare visitors (v0.17.0, shark removed in v0.18.0) ----------
 ' Every 8-12 minutes one big visitor makes a slow pass across the tank: a
-' Hawaiian green sea turtle (honu), a spotted eagle ray (hihimanu) or a
-' whitetip reef shark (mano; more likely at night). Art is a pre-flipped
+' Hawaiian green sea turtle (honu) or a spotted eagle ray (hihimanu). Art is
+' a pre-flipped
 ' 6-frame sheet pair per visitor (palette PNGs); only the sheet for the pass
 ' direction is decoded, and only for the visit: it is scaled and tinted for
 ' its depth and the light into one new bitmap (raw dropped) and released
 ' when the visitor has left. While a visit is pending or running the live
 ' species cap drops from 5 to 4 (the oldest species' fish swim off), so the
 ' visitor's ~0.6-0.9 MiB replaces a fish art set and the total stays flat.
-' Fish give the shark a wide berth and small prey hide; turtle and ray only
-' get a little room. The turtle may stop to nibble at the reef.
+' Fish give big visitors a little room. The turtle may stop to nibble at
+' the reef.
 
 ' Seconds until the next visit (the demo variant patches this).
 function visitDelay(first as boolean) as float
@@ -2611,8 +2611,7 @@ end function
 function visitorCatalog() as object
     return [
         { name: "green sea turtle", file: "turtle", fw: 260, fh: 195, speed: 40.0, fps: 2.5, dayW: 1.0, nightW: 0.4, threat: 0.25, nibble: true },
-        { name: "spotted eagle ray", file: "eagle_ray", fw: 320, fh: 161, speed: 48.0, fps: 2.0, dayW: 0.9, nightW: 0.3, threat: 0.2, nibble: false },
-        { name: "whitetip reef shark", file: "whitetip", fw: 350, fh: 120, speed: 58.0, fps: 4.0, dayW: 0.5, nightW: 1.6, threat: 1.0, nibble: false }
+        { name: "spotted eagle ray", file: "eagle_ray", fw: 320, fh: 161, speed: 48.0, fps: 2.0, dayW: 0.9, nightW: 0.3, threat: 0.2, nibble: false }
     ]
 end function
 
@@ -3349,7 +3348,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.17.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.18.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3422,7 +3421,6 @@ sub runAquarium()
     initBackgroundLayout(ctx)
     ' scenery first: the baked reef/sand layers go into the background
     initScenery(ctx)
-    initOctopus(ctx)
     ctx.bgFront = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     ctx.bgBack = CreateObject("roBitmap", { width: W, height: H, AlphaEnable: false })
     for band = 0 to ctx.bgBands - 1
@@ -3642,7 +3640,6 @@ sub runAquarium()
         updateScenery(ctx, nowS)
         updateCaustics(ctx, nowS)
         updatePlankton(ctx, nowS, dt)
-        updateOctopus(ctx, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
         updateVisitor(ctx, dt, nowS)
@@ -3675,7 +3672,6 @@ sub runAquarium()
             screen.SetAlphaEnable(true)
         end if
         compositor.DrawAll()
-        drawOctopus(ctx)
         screen.SwapBuffers()
         fpsFrames = fpsFrames + 1
         frameMs = timer.TotalMilliseconds() - nowMs

@@ -187,14 +187,8 @@ Plant fixes + caustics (v0.12.0), done:
   | saddle wrasse | 2 | 0.8 | yes | - | 0.8 | 0.8 | 0 | 0.28-0.82 | 0.4 | carnivore |
   | parrotfish | 3 | 1.0 | - | - | 0.3 | 0.8 | 0 | 0.30-0.78 | 0.2 | herbivore |
   | puffer | 2 | 0 | - | - (toxic) | 0.1 | 1.0 | 0 | 0.55-0.84 | 0.7 | carnivore |
-- [x] **Camouflage octopus** (v0.14.0): a photo-real he'e (day octopus) lives
-  on the front rock face, camouflaged as the rock under it (rock-matched
-  camo image, cross-faded with DrawObject alpha); every few minutes (more
-  often at night, dimmed by the night tint) it reveals its reddish-brown
-  display colours, then peeks and hides, crawls (arm-curl wave) or jets to
-  its other home and fades back to camo. Prey fish veer away while it is
-  revealed. Display art is loaded lazily and dropped after (peak 329 KiB).
-  Still to do: flashing, inking away from big fish.
+- ~~**Camouflage octopus** (v0.14.0)~~ **removed in v0.18.0**: the he'e was
+  taken out of the tank along with its art and code paths.
 - [x] **Cleaning stations and feeding** (v0.15.0): a photo-real Hawaiian
   cleaner wrasse (*Labroides phthirophagus*) bobs on the plate coral; every
   25-50 s a client (size >= 2, mid/near depth) swims over and hovers while the
@@ -207,22 +201,20 @@ Plant fixes + caustics (v0.12.0), done:
   tang) claim one of four small zones over the reef heads for 25-45 s,
   patrol it slowly and make 1-1.7 s chase-offs at fish of other species at
   their depth; the intruder veers away (fear push). Small prey (anthias) duck
-  behind the coral when a predator dashes, a guard chases near them or the
-  octopus reveals: they dive to a reef top, slip behind the mid reef (z 13)
+  behind the coral when a predator dashes or a guard chases near them: they
+  dive to a reef top, slip behind the mid reef (z 13)
   once clear of its edge, wait 2.5-5 s, rise and pop back in front. Grazing
   now uses side spots on rock faces (nose-down dip, body beside the rock).
   No new art. Still to do: triggerfish fin flaring.
-- [x] **Rare visitors** (v0.17.0): every 8-12 min (first after 4-8 min) one
-  photo-real visitor makes a slow pass at near or mid depth, entering and
-  leaving off-screen: honu (green sea turtle, 6-frame flipper stroke, may
-  stop to nibble at the reef by day), hihimanu (spotted eagle ray, gentle
-  6-frame wing flap) or mano (whitetip reef shark, smooth tail sweep; the
-  likeliest visitor at night). Fish give the shark a wide berth and small
-  prey hide; turtle and ray get a little room. Art is pre-flipped palette
-  PNGs; only the needed direction is decoded, for the visit only. During a
-  visit the live species cap drops 5 -> 4 (the biggest set is retired first)
-  and the fish cap 16 -> 13. Still to do: turtle resting on the sand at
-  night, rays in pairs.
+- [x] **Rare visitors** (v0.17.0; shark removed in v0.18.0): every 8-12 min
+  (first after 4-8 min) one photo-real visitor makes a slow pass at near or
+  mid depth, entering and leaving off-screen: honu (green sea turtle,
+  6-frame flipper stroke, may stop to nibble at the reef by day) or hihimanu
+  (spotted eagle ray, gentle 6-frame wing flap). Fish give big visitors a
+  little room. Art is pre-flipped palette PNGs; only the needed direction is
+  decoded, for the visit only. During a visit the live species cap drops
+  5 -> 4 (the biggest set is retired first) and the fish cap 16 -> 13. Still
+  to do: turtle resting on the sand at night, rays in pairs.
 - **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
   sleep in the reef at night while nocturnal hunters emerge.
 - [x] **Caustics**: animated sunlight caustics over the sand and lower reef
@@ -327,32 +319,37 @@ Plant fixes + caustics (v0.12.0), done:
   base-anchored sway warp, rooted on rocks/sand. On device, 33 fps.
 - [x] v0.12.0/v0.12.1 — plant fixes (bare-rock rooting, 16-frame sway) + animated
   caustics; public screensaver. On device, 33 fps.
-- [ ] v0.13.0 — Phase 7 part 1: fish trait system, predator/prey avoidance,
+- [x] v0.13.0 — Phase 7 part 1: fish trait system, predator/prey avoidance,
   dashes, schooling by trait, free edges, facing hysteresis; crisper caustics
   with a short fade. On device, 33 fps.
-- [ ] v0.14.0 — Phase 7 part 2: camouflage octopus (peek / crawl / jet between
+- [x] v0.14.0 — Phase 7 part 2: camouflage octopus (peek / crawl / jet between
   two rock homes, lazy display art); far reef stored at half resolution
-  (-713 KiB decoded) to pay for it. On device, 33 fps.
-- [ ] v0.15.0 — Phase 7 part 3: cleaning station (cleaner wrasse + clients)
+  (-713 KiB decoded) to pay for it. On device, 33 fps. *(Octopus removed in
+  v0.18.0.)*
+- [x] v0.15.0 — Phase 7 part 3: cleaning station (cleaner wrasse + clients)
   and diet-driven feeding (grazing pecks, parrotfish sand puffs, plankton
   picks, drifting food clouds). On device.
-- [ ] v0.16.0 — Phase 7 part 4: territory guards + chase-offs, prey hiding
+- [x] v0.16.0 — Phase 7 part 4: territory guards + chase-offs, prey hiding
   behind the reef; lighting follows the real sunrise/sunset (NOAA
   approximation, site lat/lon in the manifest, default Phoenix) and a deeper
   blue / indigo / violet palette (v0.15 values: day top 22B8DC mid 0E72BC bot
   032A56; dawn F4A28C 5DB7C6 0C3A63; night 0C1236 070B26 020410; sunset bot
   1C1250; fixed hours dawn 6.75, sunset 18.25-19.25, night 20.5). On device,
   33 fps.
-- [ ] v0.17.0 — Phase 7 part 5: rare visitors (honu, hihimanu, mano), lazy
+- [x] v0.17.0 — Phase 7 part 5: rare visitors (honu, hihimanu, mano), lazy
   art, live species cap 4 during a visit; plant sheet limu_a palette-quantized
   for zip room. Installed on Melly's Roku (~7:47 PM Nov 2); device fps not
-  yet read (debug console port 8085 was held by another client).
+  yet read (debug console port 8085 was held by another client). *(Shark
+  removed in v0.18.0.)*
+- [x] v0.18.0 — maintenance pass: the camouflage octopus and the whitetip
+  reef shark removed (their art dropped from the package and the update /
+  draw paths bypassed); turtle and eagle ray remain the visitors. Zip dropped
+  to 3,155,673 B (from 3,401,823); simulator-check clean, device fps pending.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).
-- [ ] Next: rest of Phase 7 (bottom dwellers and night behavior; reef
-  whitetip already landed with the visitors), then Phase 8 creature variety
-  and Phase 9 easter eggs
+- [ ] Next: rest of Phase 7 (bottom dwellers and night behavior), then
+  Phase 8 creature variety and Phase 9 easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)

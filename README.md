@@ -12,7 +12,7 @@ which retires on Dec 1, 2026.
 - **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
   preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
 
-## Features (v0.17.0)
+## Features (v0.18.0)
 
 - **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
   - The fish are photo-real: generated from Wikimedia Commons reference photos,
@@ -34,13 +34,12 @@ which retires on Dec 1, 2026.
 - **Behaviors:**
   - Fish have traits; they school and flee from predators.
   - Wrasse and humuhumu make predator dashes.
-  - A camouflage **octopus** sits hidden on the rock and reveals itself.
   - A **cleaning station** where a Hawaiian cleaner wrasse services clients.
   - Grazing, parrotfish sand puffs, plankton picks and drifting food clouds.
   - **Territory** guards chase intruders off, and anthias **hide** behind the reef.
-- **Rare visitors** come every 8–12 minutes: a **honu** (green sea turtle), a
-  **hihimanu** (spotted eagle ray) and a **mano** (whitetip reef shark). The shark
-  is more likely at night.
+- **Rare visitors** come every 8–12 minutes: a **honu** (green sea turtle) or a
+  **hihimanu** (spotted eagle ray). (The camouflage octopus and the reef shark
+  were removed in v0.18.0.)
 - **Performance:** runs at the 33 fps cap on a Roku Streaming Stick Plus
   (3830R, Roku OS 15.3.4), measured on device through v0.16.0. The zip is about
   3.4 MB, under the 3.5 MB budget.
@@ -57,11 +56,10 @@ simulator.
 - Art:
   - `images/fish/`: fish sheets `<species>_r.png` plus a pre-flipped `_l.png`.
   - `images/scenery/`: reef layers, sway sheets, caustics and `manifest.json`.
-  - `images/octopus/`: octopus art.
   - `images/visitors/`: rare visitor sheets.
 - Art pipelines:
   - `tools/fish-photo/`: the photo-real pipeline (`cutout.py`, `swim.py`).
-    Subfolders hold plants, the octopus and the visitors. `PROMPTS.md` has the
+    Subfolders hold plants and the visitors. `PROMPTS.md` has the
     prompts and `REFERENCES.md` has the Commons references and licenses.
   - `tools/fish-render/`: the earlier procedural fish renderer. Its
     `scenery/` subfolder is the reef renderer.
