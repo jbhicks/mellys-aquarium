@@ -10,13 +10,14 @@ import elements as E
 import plants as P
 import rocks as K
 import plants_photo as PP
+import caustics as CA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out'); PREV = os.path.join(HERE, '..', 'preview')
 FISH = '/workspace/roku-aquarium/images/fish'
 W, H = 1280, 720
-NFR = 12
-SWAY_FPS = 3.6      # 12 frames looped -> ~3.3 s surge period
+NFR = 16
+SWAY_FPS = 4.8      # 16 frames looped -> ~3.3 s surge period (v0.12: was 12 @ 3.6)
 
 def G(fn, w, h, zf, lss, *a, **k):
     """Generate element at screen size w x h with texture zoom zf (>1 closer)."""
@@ -225,18 +226,18 @@ def build_floor(occ):
 #   h: plant height (px), amp: tip sway as fraction of height, fog/row: layer fog at screen row,
 #   ground: 'sand' | 'crevice' | None -> texture strip over the base, shadow: contact shadow.
 SPRITES = {
-    'seagrass': dict(plant='seagrass', h=90, amp=0.15, lag=1.3, colvar=0.45, fog=0.22, row=660, ground='sand', shadow=0.45, seed=101),
-    'limu_a': dict(plant='sargassum', h=150, amp=0.10, lag=1.0, colvar=0.35, fog=0.08, row=480, ground=None, shadow=0.0, seed=102),
-    'limu_b': dict(plant='sargassum', h=100, amp=0.11, lag=1.0, colvar=0.35, fog=0.38, row=560, ground=None, shadow=0.0, seed=103, flip=True),
-    'anemone': dict(plant='aiptasia', h=40, amp=0.06, lag=0.6, colvar=0.6, fog=0.06, row=585, ground='crevice', shadow=0.35, seed=104, pulse=0.035),
+    'seagrass': dict(plant='seagrass', h=90, amp=0.15, lag=1.75, colvar=0.45, fog=0.22, row=660, ground='sand', shadow=0.45, seed=101),
+    'limu_a': dict(plant='sargassum', h=150, amp=0.10, lag=1.4, colvar=0.35, fog=0.08, row=480, ground=None, shadow=0.0, seed=102),
+    'limu_b': dict(plant='sargassum', h=100, amp=0.11, lag=1.4, colvar=0.35, fog=0.38, row=560, ground=None, shadow=0.0, seed=103, flip=True),
+    'anemone': dict(plant='aiptasia', h=40, amp=0.06, lag=0.85, colvar=0.6, fog=0.06, row=585, ground='crevice', shadow=0.35, seed=104, pulse=0.035),
 }
 # Instances are given by their BASE point; y may be ('surf', layer, sink, search_y) so the base
 # is attached to the actual rock surface of that layer (it grows from behind the rock lip).
 INSTANCES = [
     # sprite, base x, base y, frame offset, slot
-    ('limu_b', 452, ('surf', 'mid_reef', 7, 540), 4, 'behind_mid'),
+    ('limu_b', 385, ('surf', 'mid_reef', 7, 550), 4, 'behind_mid'),
     ('limu_b', 905, ('surf', 'mid_reef', 7, 540), 9, 'behind_mid'),
-    ('limu_b', 560, ('surf', 'mid_reef', 7, 600), 1, 'behind_mid'),
+    ('limu_b', 615, ('surf', 'mid_reef', 7, 640), 1, 'behind_mid'),
     ('seagrass', 478, 703, 0, 'front_mid'),
     ('seagrass', 540, 709, 5, 'front_mid'),
     ('limu_a', 1000, ('surf', 'fg_right', 9, 565), 2, 'front_mid'),
@@ -244,20 +245,25 @@ INSTANCES = [
 ]
 # static photo plants baked into the layers: layer, plant, base x, height, fog, search_y, flip
 PHOTO_BAKES = [
-    ('mid_reef', 'halimeda', 432, 34, 0.32, 630, False),
-    ('mid_reef', 'codium', 662, 40, 0.30, 640, False),
-    ('mid_reef', 'padina', 372, 26, 0.32, 600, False),
-    ('mid_reef', 'halimeda', 948, 30, 0.36, 545, True),
-    ('fg_left', 'codium', 226, 50, 0.06, 580, False),
-    ('fg_left', 'halimeda', 262, 44, 0.06, 620, True),
-    ('fg_left', 'padina', 40, 34, 0.06, 510, False),
-    ('fg_right', 'halimeda', 1252, 42, 0.06, 528, False),
-    ('fg_right', 'codium', 1186, 46, 0.06, 514, True),
-    ('fg_right', 'padina', 1062, 34, 0.06, 560, False),
+    # v0.12: every static plant sits on a bare-rock spot (rock_spot checks the top material)
+    ('mid_reef', 'halimeda', 470, 34, 0.32, 616, False),
+    ('mid_reef', 'padina', 512, 26, 0.32, 606, False),
+    ('mid_reef', 'codium', 550, 40, 0.30, 643, False),
+    ('mid_reef', 'halimeda', 952, 30, 0.36, 640, True),
+    ('fg_left', 'padina', 10, 34, 0.06, 535, False),
+    ('fg_left', 'halimeda', 277, 40, 0.06, 695, True),
+    ('fg_right', 'padina', 1042, 34, 0.06, 544, False),
+    ('fg_right', 'codium', 1134, 46, 0.06, 675, True),
+    ('fg_right', 'halimeda', 1274, 42, 0.06, 607, False),
 ]
 
 TRIM = {}
 BASEOFF = {}
+# v0.12 caustics: two tileable nets drifting in opposite directions (px/s), drawn above
+# mid_reef (z 16) and under the front sea grass / fish; day = file, twilight = file_tw, night off.
+CAUSTIC_LAYERS = [dict(name='caustic_a', vx=7.0, phase=0.0, z=6, slot='under_mid'),     # on the sand only
+                  dict(name='caustic_b', vx=-11.0, phase=137.0, z=16, slot='over_mid')]   # faint, also on the mid-reef rock faces
+CAUS = []     # filled in main / by preview scripts: (rgba uint8, vx, phase, y, tile_w, slot)
 
 def ground_sampler(kind, static, bx, by):
     """fn(h, w) -> linear RGB patch (sprite-sized) of the ground the base sits in."""
@@ -309,6 +315,16 @@ def water_backdrop(night=False):
         img = img + (rays * np.exp(-Y / 520))[..., None] * np.array([0.9, 0.95, 1.0])
     return img
 
+def over_gamma(dst, src, x, y):
+    """Alpha-over in sRGB space (how roScreen blends), for the low-alpha caustics."""
+    h, w = src.shape[:2]
+    x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    s = src[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32) / 255
+    d = lin_to_srgb(np.clip(dst[y0:y1, x0:x1], 0, 1))
+    a = s[..., 3:4]
+    dst[y0:y1, x0:x1] = srgb_to_lin(d * (1 - a) + s[..., :3] * a)
+
 def over(dst, src, x, y, mul=None):
     """dst linear float HxWx3; src uint8 RGBA (sRGB straight)."""
     h, w = src.shape[:2]
@@ -339,7 +355,7 @@ FISH_PLACES = [
     ('stripebelly_puffer', 'r', 420, 520, 'fish'),
 ]
 
-def compose(static, sprites, frame=0, night=False, fish=True, tints=None):
+def compose(static, sprites, frame=0, night=False, fish=True, tints=None, t=None):
     img = water_backdrop(night)
     fmul = (0.6, 0.6, 0.6) if night else None
     def L(name):
@@ -349,7 +365,16 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None):
         for nm, x, y, off, sl in INSTANCES:
             if sl == slot:
                 over(img, sprites[nm][(frame + off) % NFR], x + TRIM[nm][0], y + TRIM[nm][1], tints['sprite_' + sl] if night else None)
-    L('bg_reef'); L('sand_floor'); S('behind_mid'); L('mid_reef'); S('front_mid')
+    def C(slot):
+        if night or not CAUS: return
+        tt = frame / SWAY_FPS if t is None else t
+        for arr, vx, ph, cy, tw, sl in CAUS:
+            if sl != slot: continue
+            o = (tt * vx + ph) % tw
+            for k in range(-1, W // tw + 1):
+                over_gamma(img, arr, int(o) + k * tw, cy)
+    L('bg_reef'); L('sand_floor'); C('under_mid'); S('behind_mid'); L('mid_reef'); C('over_mid')
+    S('front_mid')
     if fish:
         for nm, side, x, y, sl in FISH_PLACES:
             over(img, fish_frame(nm, side, frame % 6), x, y, fmul)
@@ -360,15 +385,16 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None):
 def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
-    lays = {}
+    lays = {}; rocks_ = {}
     for fn in (build_bg, build_mid, build_fg_l, build_fg_r):
-        lay = fn(); arr = lay.render(); lays[lay.name] = (lay, arr)
+        lay = fn(); arr = lay.render(); lays[lay.name] = (lay, arr); rocks_[lay.name] = lay.rock_map()
         print(lay.name, 'done', round(time.time() - t0, 1)); sys.stdout.flush()
     if os.environ.get('DUMP_PRE'):
-        for nm,(lay,arr) in lays.items(): np.save(f'/tmp/pre_{nm}.npy', arr); print('pre', nm, lay.ox, lay.oy)
+        for nm,(lay,arr) in lays.items(): np.save(f'/tmp/pre_{nm}.npy', arr); np.save(f'/tmp/rock_{nm}.npy', rocks_[nm]); print('pre', nm, lay.ox, lay.oy)
+        sys.exit(0)
     for lname, plant, bx, ph, fog, sy, flip in PHOTO_BAKES:
         lay, arr = lays[lname]
-        arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip)
+        arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip, rock=rocks_[lname])
         lays[lname] = (lay, arr); print('baked', plant, 'into', lname, 'base', bxy)
     occ = alpha_screen([lays['mid_reef'], lays['fg_left'], lays['fg_right']])
     fl, dark = build_floor(occ)
@@ -384,7 +410,12 @@ def main():
         if isinstance(by, tuple):
             _, lname, sink, sy = by
             lay, arr = lays[lname]
-            yy = PP.surface_y(arr, lay.ox, lay.oy, bx, sy)
+            if sl == 'behind_mid':      # base hidden behind the mid reef: any surface will do
+                nx, yy = None, PP.surface_y(arr, lay.ox, lay.oy, bx, sy)
+            else:
+                nx, yy = PP.rock_spot(arr, rocks_[lname], lay.ox, lay.oy, bx, sy, xr=40, thr=0.6)
+                if nx is None: yy = PP.surface_y(arr, lay.ox, lay.oy, bx, sy); print('  WARNING: no bare-rock spot for', nm, bx)
+                else: bx = nx
             by = (yy if yy is not None else 700) + sink
         res.append((nm, int(bx), int(by), off, sl)); print('instance', nm, bx, by, sl)
     INSTANCES = res
@@ -417,7 +448,7 @@ def main():
         tints[k] = tuple(float(v) for v in moon / mm * kk)  # hue: always the cool moonlight cast
     # manifest
     man = {'screen': [W, H], 'note': 'static layers: draw at x,y (straight-alpha PNG). sprites: horizontal sheets of NFR frames.',
-           'draw_order': ['water/rays (game)', 'bg_reef', 'sand_floor', 'sprites:behind_mid', 'mid_reef',
+           'draw_order': ['water/rays (game)', 'bg_reef', 'sand_floor', 'caustics:under_mid', 'sprites:behind_mid', 'mid_reef', 'caustics:over_mid',
                           'sprites:front_mid', 'fish', 'fg_left', 'fg_right', 'sprites:fg'],
            'layers': {}, 'sprites': {}, 'instances': [], 'night_tint': {k: [round(c, 3) for c in v] for k, v in tints.items()}}
     tot = 0
@@ -431,6 +462,11 @@ def main():
         man['sprites'][nm] = dict(file=f'{nm}_sheet.png', frame_w=w_, frame_h=h_, frames=NFR, bytes=b, fps_hint=SWAY_FPS)
     for nm, x, y, off, sl in INSTANCES:
         man['instances'].append(dict(sprite=nm, x=x + TRIM[nm][0], y=y + TRIM[nm][1], frame_offset=off, slot=sl))
+    cinfo = CA.main()
+    man['caustics'] = dict(y=cinfo['y'], tile_w=cinfo['tile_w'], h=cinfo['h'], note='tileable in x; draw ceil(W/tile_w)+1 copies per layer, scrolled by vx px/s; day file, twilight file_tw, hidden at night',
+                           layers=[dict(file=c['name'] + '.png', file_tw=c['name'] + '_tw.png', vx=c['vx'], phase=c['phase'], z=c['z'], slot=c['slot']) for c in CAUSTIC_LAYERS])
+    tot += len(CAUSTIC_LAYERS) * cinfo['tile_w'] * cinfo['h'] * 4
+    CAUS[:] = [(np.array(Image.open(f"{OUT}/{c['name']}.png")), c['vx'], c['phase'], cinfo['y'], cinfo['tile_w'], c['slot']) for c in CAUSTIC_LAYERS]
     man['sway'] = dict(mode='loop', fps=SWAY_FPS, frames=NFR, note='frames form a seamless loop (asymmetric surge); play forward, no ping-pong')
     zbuf = io.BytesIO()
     with zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_DEFLATED) as z:

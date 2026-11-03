@@ -133,6 +133,7 @@ class Layer:
         self.KS = np.zeros((H, W), np.float32); self.SH = np.full((H, W), 20, np.float32)
         self.TR = np.zeros((H, W), np.float32); self.AO = np.ones((H, W), np.float32)
         self.FOG = np.full((H, W), fog, np.float32)
+        self.ROCK = np.zeros((H, W), np.float32)   # 1 where the top material is bare reef rock
         self.fog = fog; self.sky_occ = sky_occ
         self.items = []
 
@@ -205,8 +206,14 @@ class Layer:
         self.AO[sl] = self.AO[sl] * inv + ao * a
         f = self.fog if fog is None else fog
         self.FOG[sl] = self.FOG[sl] * inv + f * a
+        self.ROCK[sl] = self.ROCK[sl] * inv + float(getattr(e, 'is_rock', 0.0)) * a
         self.A[sl] = a + self.A[sl] * inv
         self.items.append(dict(x=sx, y=sy, w=w / ss, h=h / ss))
+
+    def rock_map(self):
+        """Output-resolution map of 'top material is bare rock' (0..1)."""
+        ss = self.ss; H, W = self.A.shape[0] // ss, self.A.shape[1] // ss
+        return self.ROCK[:H * ss, :W * ss].reshape(H, ss, W, ss).mean(axis=(1, 3))
 
     # ---- lighting ------------------------------------------------------
     def render(self, extra_dark=None, tint=None):
