@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition: species templates modeled on real reef fish,
+' Hawaiian reef edition (v0.4.1): species templates modeled on real reef fish,
 ' schooling behavior, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -423,29 +423,164 @@ function makeFishBitmap(spec as object, w as integer, h as integer, facingRight 
     return bm
 end function
 
+' ---------- tuning (v0.4.1: reduced churn; see ROADMAP known issues) ----------
+
+' Seconds between edge spawns (was 1.5-5.0 in v0.4.0).
+function spawnDelay() as float
+    return 4.0 + Rnd(0) * 6.0
+end function
+
+' Fish lifetime before it heads for an edge (was 25-55 s in v0.4.0).
+function fishLifetime() as float
+    return 50.0 + Rnd(0) * 50.0
+end function
+
+' Seconds between new species (was 30-60 s in v0.4.0).
+function speciesDelay() as float
+    return 90.0 + Rnd(0) * 60.0
+end function
+
+' ---------- fish bitmap pool ----------
+'
+' Fish art (a right- and left-facing roBitmap + roRegion pair) is shared per
+' species x size bucket instead of being rendered per individual. Entries are
+' ref-counted by live fish; unused entries are evicted LRU once the pool holds
+' more than poolMax entries, and immediately when their species retires.
+' Eviction just drops our references: an evicted entry's bitmaps are freed by
+' the runtime once no sprite/region refers to them.
+
+function poolBuckets() as integer
+    return 4
+end function
+
+' Map a requested fish width onto one of poolBuckets() fixed widths for the
+' species. Returns { bucket, fw }.
+function fishBucket(spec as object, scale as float, rawW as integer) as object
+    wMin = spec.sizeMin * scale * 0.9
+    wMax = spec.sizeMax * scale * 1.2
+    nb = poolBuckets()
+    span = wMax - wMin
+    if span < 1.0 then span = 1.0
+    b = int((rawW - wMin) / span * nb)
+    if b < 0 then b = 0
+    if b > nb - 1 then b = nb - 1
+    fw = int(wMin + (b + 0.5) * span / nb)
+    if fw < 8 then fw = 8
+    return { bucket: b, fw: fw }
+end function
+
+function acquireFishArt(ctx as object, spec as object, rawW as integer) as object
+    bk = fishBucket(spec, ctx.scale, rawW)
+    key = "s" + stri(spec.id).trim() + "b" + stri(bk.bucket).trim()
+    ctx.poolTick = ctx.poolTick + 1
+    entry = ctx.pool[key]
+    if entry <> invalid then
+        entry.refs = entry.refs + 1
+        entry.lastUsed = ctx.poolTick
+        ctx.poolHits = ctx.poolHits + 1
+        return entry
+    end if
+    ' make room before allocating new textures
+    while ctx.pool.count() >= ctx.poolMax
+        if not evictOneUnused(ctx) then exit while
+    end while
+    fw = bk.fw
+    fh = int(fw * spec.bodyRatio)
+    if fh < 4 then fh = 4
+    bmR = makeFishBitmap(spec, fw, fh, true)
+    bmL = makeFishBitmap(spec, fw, fh, false)
+    entry = {
+        key: key,
+        specId: spec.id,
+        w: fw,
+        h: fh,
+        refs: 1,
+        lastUsed: ctx.poolTick,
+        regRight: CreateObject("roRegion", bmR, 0, 0, fw, fh),
+        regLeft: CreateObject("roRegion", bmL, 0, 0, fw, fh)
+    }
+    ctx.pool[key] = entry
+    ctx.poolMisses = ctx.poolMisses + 1
+    ctx.bitmapsCreated = ctx.bitmapsCreated + 2
+    return entry
+end function
+
+sub releaseFishArt(ctx as object, entry as object)
+    entry.refs = entry.refs - 1
+    ctx.poolTick = ctx.poolTick + 1
+    entry.lastUsed = ctx.poolTick
+    if entry.refs <= 0 then
+        entry.refs = 0
+        if not ctx.liveSpecies.DoesExist(stri(entry.specId).trim()) then
+            dropPoolEntry(ctx, entry.key)
+        else if ctx.pool.count() > ctx.poolMax then
+            evictOneUnused(ctx)
+        end if
+    end if
+end sub
+
+sub dropPoolEntry(ctx as object, key as string)
+    if ctx.pool.DoesExist(key) then
+        ctx.pool.Delete(key)
+        ctx.poolEvictions = ctx.poolEvictions + 1
+    end if
+end sub
+
+' Evict the least-recently-used entry with no live fish. Returns false if
+' every entry is in use.
+function evictOneUnused(ctx as object) as boolean
+    victim = invalid
+    for each k in ctx.pool
+        e = ctx.pool[k]
+        if e.refs = 0 then
+            if victim = invalid or e.lastUsed < victim.lastUsed then victim = e
+        end if
+    end for
+    if victim = invalid then return false
+    dropPoolEntry(ctx, victim.key)
+    return true
+end function
+
+' Drop every unused entry (species retirement sweep / low-memory warning).
+sub flushUnusedArt(ctx as object, specIdOnly as dynamic)
+    keys = []
+    for each k in ctx.pool
+        e = ctx.pool[k]
+        if e.refs = 0 then
+            if specIdOnly = invalid or e.specId = specIdOnly then keys.push(k)
+        end if
+    end for
+    for each k in keys
+        dropPoolEntry(ctx, k)
+    end for
+end sub
+
+sub addSpecies(ctx as object)
+    spec = newSpecies()
+    ctx.nextSpeciesId = ctx.nextSpeciesId + 1
+    spec.id = ctx.nextSpeciesId
+    ctx.species.push(spec)
+    ctx.liveSpecies[stri(spec.id).trim()] = true
+    if ctx.species.count() > 8 then
+        old = ctx.species[0]
+        ctx.species.delete(0)
+        ctx.liveSpecies.Delete(stri(old.id).trim())
+        flushUnusedArt(ctx, old.id)
+    end if
+end sub
+
 ' ---------- spawning & behavior ----------
 
 ' Create one fish. If atEdge is false the fish starts somewhere inside the
 ' tank (initial population); otherwise it swims in from off-screen.
-' Bitmaps are rendered once per species x size-bucket x direction and shared
-' via ctx.bmpCache: allocating new roBitmaps for every spawn caused the
-' device to hard-reboot after ~10-15 minutes (see DEVNOTES).
 sub spawnFish(ctx as object, atEdge as boolean)
     spec = ctx.species[Rnd(ctx.species.count()) - 1]
-    bucket = Rnd(3) - 1
-    w = int((spec.sizeMin + spec.sizeMax) * 0.5 * (0.85 + bucket * 0.15) * ctx.scale)
-    h = int(w * spec.bodyRatio)
+    rawW = int((spec.sizeMin + Rnd(spec.sizeMax - spec.sizeMin)) * ctx.scale * (0.9 + Rnd(0) * 0.3))
+    art = acquireFishArt(ctx, spec, rawW)
+    w = art.w
+    h = art.h
     dir = 1
     if Rnd(2) = 1 then dir = -1
-    key = spec.name + "|" + stri(bucket).trim()
-    regR = ctx.bmpCache.Lookup(key + "|R")
-    if regR = invalid then
-        bmR = makeFishBitmap(spec, w, h, true)
-        bmL = makeFishBitmap(spec, w, h, false)
-        regR = CreateObject("roRegion", bmR, 0, 0, w, h)
-        ctx.bmpCache[key + "|R"] = regR
-        ctx.bmpCache[key + "|L"] = CreateObject("roRegion", bmL, 0, 0, w, h)
-    end if
     cruise = (120 - w * 0.5) * ctx.scale * (0.7 + Rnd(0) * 0.6)
     if cruise < 25 * ctx.scale then cruise = 25 * ctx.scale
     startY = (Rnd(int(ctx.H * 0.55)) + int(ctx.H * 0.12)) * 1.0
@@ -469,10 +604,11 @@ sub spawnFish(ctx as object, atEdge as boolean)
         w: w,
         h: h,
         age: Rnd(0) * 10.0,
-        maxAge: 45.0 + Rnd(0) * 45.0,
+        maxAge: fishLifetime(),
         leaving: false,
-        regRight: regR,
-        regLeft: ctx.bmpCache.Lookup(key + "|L"),
+        art: art,
+        regRight: art.regRight,
+        regLeft: art.regLeft,
         sprite: invalid
     }
     if atEdge then
@@ -506,17 +642,21 @@ sub spawnBubble(ctx as object, x as float, y as float, sizeIdx as integer)
 end sub
 
 ' Schooling aggregates (centroid + average velocity per species name).
+' Reuses ctx.schools (an AA keyed by species name) across frames so the hot
+' loop does not allocate; entries are only created for new names and pruned
+' by pruneSchools() from the periodic housekeeping pass.
 function computeSchools(ctx as object) as object
-    schools = []
+    schools = ctx.schools
+    for each k in schools
+        s = schools[k]
+        s.cx = 0.0 : s.cy = 0.0 : s.vx = 0.0 : s.vy = 0.0 : s.n = 0
+    end for
     for each f in ctx.fish
         if f.school then
-            s = invalid
-            for each cand in schools
-                if cand.name = f.specName then s = cand
-            end for
+            s = schools[f.specName]
             if s = invalid then
-                s = { name: f.specName, cx: 0.0, cy: 0.0, vx: 0.0, vy: 0.0, n: 0 }
-                schools.push(s)
+                s = { cx: 0.0, cy: 0.0, vx: 0.0, vy: 0.0, n: 0 }
+                schools[f.specName] = s
             end if
             s.cx = s.cx + f.x
             s.cy = s.cy + f.y
@@ -525,7 +665,8 @@ function computeSchools(ctx as object) as object
             s.n = s.n + 1
         end if
     end for
-    for each s in schools
+    for each k in schools
+        s = schools[k]
         if s.n > 0 then
             s.cx = s.cx / s.n
             s.cy = s.cy / s.n
@@ -536,11 +677,18 @@ function computeSchools(ctx as object) as object
     return schools
 end function
 
-sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
-    s = invalid
-    for each cand in schools
-        if cand.name = f.specName then s = cand
+sub pruneSchools(ctx as object)
+    dead = []
+    for each k in ctx.schools
+        if ctx.schools[k].n = 0 then dead.push(k)
     end for
+    for each k in dead
+        ctx.schools.Delete(k)
+    end for
+end sub
+
+sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
+    s = schools[f.specName]
     scale = ctx.scale
     if s <> invalid and s.n > 1 then
         ' cohesion + alignment
@@ -643,6 +791,58 @@ sub drawLightRay(bg as object, bx as float, bw as float, lean as float, H as int
     end for
 end sub
 
+' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
+
+sub logDiagnostics(ctx as object, nowS as float, reason as string)
+    bubbleCount = ctx.bubbles.count()
+    poolN = ctx.pool.count()
+    inUse = 0
+    for each k in ctx.pool
+        if ctx.pool[k].refs > 0 then inUse = inUse + 1
+    end for
+    line = "[aquarium] " + reason + " t=" + stri(int(nowS)).trim() + "s"
+    line = line + " fish=" + stri(ctx.fish.count()).trim()
+    line = line + " bubbles=" + stri(bubbleCount).trim()
+    line = line + " sprites=" + stri(1 + ctx.fish.count() + bubbleCount).trim()
+    line = line + " species=" + stri(ctx.species.count()).trim()
+    line = line + " pool=" + stri(poolN).trim() + "/" + stri(ctx.poolMax).trim()
+    line = line + " (inUse=" + stri(inUse).trim() + ")"
+    line = line + " fishBitmapsLive=" + stri(poolN * 2).trim()
+    line = line + " fishBitmapsCreated=" + stri(ctx.bitmapsCreated).trim()
+    line = line + " hits=" + stri(ctx.poolHits).trim()
+    line = line + " misses=" + stri(ctx.poolMisses).trim()
+    line = line + " evictions=" + stri(ctx.poolEvictions).trim()
+    line = line + " spawns=" + stri(ctx.nextId).trim()
+    line = line + memoryInfo(ctx)
+    print line
+end sub
+
+' Every call is guarded: these APIs vary by firmware and a missing member
+' function is a runtime error, not invalid.
+function memoryInfo(ctx as object) as string
+    out = ""
+    try
+        out = out + " memLevel=" + ctx.devInfo.GetGeneralMemoryLevel()
+    catch e1
+    end try
+    if ctx.memMon <> invalid then
+        try
+            out = out + " memLimitPct=" + stri(ctx.memMon.GetMemoryLimitPercent()).trim()
+        catch e2
+        end try
+        try
+            out = out + " availKiB=" + stri(ctx.memMon.GetChannelAvailableMemory()).trim()
+        catch e3
+        end try
+    end if
+    try
+        gc = RunGarbageCollector()
+        if gc <> invalid then out = out + " gcCount=" + stri(gc.COUNT).trim() + " gcOrphaned=" + stri(gc.ORPHANED).trim()
+    catch e4
+    end try
+    return out
+end function
+
 ' ---------- main ----------
 
 sub runAquarium()
@@ -689,8 +889,22 @@ sub runAquarium()
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
-        species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0, bmpCache: {}
+        species: [], fish: [], bubbles: [], bubRegions: [], nextId: 0,
+        nextSpeciesId: 0, liveSpecies: {}, schools: {},
+        pool: {}, poolMax: 20, poolTick: 0,
+        poolHits: 0, poolMisses: 0, poolEvictions: 0, bitmapsCreated: 0,
+        devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor")
     }
+    ' Low-memory warnings (roAppMemoryNotificationEvent) arrive on the same
+    ' port; on a warning we flush unused fish art. Guarded for old firmware.
+    if ctx.memMon <> invalid then
+        try
+            ctx.memMon.SetMessagePort(port)
+            ctx.memMon.EnableMemoryWarningEvent(true)
+        catch e
+            print "[aquarium] memory warning events unavailable"
+        end try
+    end if
 
     ' bubble sprite templates (3 sizes)
     for i = 0 to 2
@@ -703,7 +917,7 @@ sub runAquarium()
     end for
 
     for i = 1 to 4
-        ctx.species.push(newSpecies())
+        addSpecies(ctx)
     end for
     for i = 1 to 10
         spawnFish(ctx, false)
@@ -712,7 +926,8 @@ sub runAquarium()
         spawnBubble(ctx, Rnd(W) * 1.0, Rnd(H) * 1.0, Rnd(3) - 1)
     end for
     spawnTimer = 4.0
-    speciesTimer = 35.0 + Rnd(0) * 20.0
+    speciesTimer = speciesDelay()
+    diagTimer = 0.0
 
     ' ---- seaweed strands along the bottom ----
     strands = []
@@ -734,7 +949,9 @@ sub runAquarium()
     clockX = int(W * 0.05)
     clockY = int(H * 0.05)
     lastClockMove = -60.0
-    lastHeartbeat = -60.0
+    clockStr = ""
+    lastClockMin = -1
+    lastClockHour = -1
 
     timer = CreateObject("roTimespan")
     timer.Mark()
@@ -742,7 +959,14 @@ sub runAquarium()
 
     while true
         msg = port.GetMessage()
-        if msg <> invalid and type(msg) = "roUniversalControlEvent" then exit while
+        if msg <> invalid then
+            mt = type(msg)
+            if mt = "roUniversalControlEvent" then exit while
+            if mt = "roAppMemoryNotificationEvent" then
+                flushUnusedArt(ctx, invalid)
+                logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-MEMORY WARNING (flushed unused art)")
+            end if
+        end if
 
         nowMs = timer.TotalMilliseconds()
         dt = (nowMs - lastMs) / 1000.0
@@ -754,30 +978,18 @@ sub runAquarium()
         spawnTimer = spawnTimer - dt
         if spawnTimer <= 0 and ctx.fish.count() < 14 then
             spawnFish(ctx, true)
-            spawnTimer = 4.0 + Rnd(0) * 5.0
+            spawnTimer = spawnDelay()
         end if
         speciesTimer = speciesTimer - dt
         if speciesTimer <= 0 then
-            ctx.species.push(newSpecies())
-            if ctx.species.count() > 8 then
-                old = ctx.species[0]
-                ctx.species.delete(0)
-                ' evict the retired species' cached bitmaps
-                toDel = []
-                for each k in ctx.bmpCache
-                    if Left(k, Len(old.name)) = old.name then toDel.push(k)
-                end for
-                for each k in toDel
-                    ctx.bmpCache.delete(k)
-                end for
-            end if
-            speciesTimer = 30.0 + Rnd(0) * 30.0
+            addSpecies(ctx)
+            speciesTimer = speciesDelay()
         end if
-
-        ' heartbeat to the debug console (state snapshot before any crash)
-        if nowS - lastHeartbeat > 60 then
-            lastHeartbeat = nowS
-            print "hb t="; int(nowS); " fish="; ctx.fish.count(); " species="; ctx.species.count(); " bmpcache="; ctx.bmpCache.count()
+        diagTimer = diagTimer - dt
+        if diagTimer <= 0 then
+            pruneSchools(ctx)
+            logDiagnostics(ctx, nowS, "stats")
+            diagTimer = 60.0
         end if
 
         schools = computeSchools(ctx)
@@ -831,6 +1043,11 @@ sub runAquarium()
             if f.dir = -1 and f.x < -f.w then gone = true
             if gone then
                 f.sprite.Remove()
+                f.sprite = invalid
+                f.regRight = invalid
+                f.regLeft = invalid
+                releaseFishArt(ctx, f.art)
+                f.art = invalid
                 ctx.fish.delete(i)
             else
                 f.sprite.MoveTo(int(f.x), int(fy))
@@ -858,9 +1075,15 @@ sub runAquarium()
         now0.Mark()
         now0.ToLocalTime()
         mm = now0.GetMinutes()
-        mmStr = stri(mm).trim()
-        if mm < 10 then mmStr = "0" + mmStr
-        screen.DrawText(stri(now0.GetHours()).trim() + ":" + mmStr, clockX, clockY, &HFFFFFFB0, font)
+        hr = now0.GetHours()
+        if mm <> lastClockMin or hr <> lastClockHour then
+            mmStr = stri(mm).trim()
+            if mm < 10 then mmStr = "0" + mmStr
+            clockStr = stri(hr).trim() + ":" + mmStr
+            lastClockMin = mm
+            lastClockHour = hr
+        end if
+        screen.DrawText(clockStr, clockX, clockY, &HFFFFFFB0, font)
 
         screen.SwapBuffers()
         frameMs = timer.TotalMilliseconds() - nowMs

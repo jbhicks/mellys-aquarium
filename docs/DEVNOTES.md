@@ -9,10 +9,19 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
 
 - Entry points: `RunScreenSaver()` (screensaver) and `RunUserInterface()`
   (channel launch) both call `runAquarium()`.
-- Fish are pre-rendered `roBitmap`s (one per direction) moved as sprites;
-  bitmap generation happens at spawn time (~50–150 draw ops, amortized fine).
+- Fish are pre-rendered `roBitmap`s (one per direction) moved as sprites.
+  Since v0.4.1 the art is pooled in `ctx.pool`, keyed by species id x size
+  bucket (`acquireFishArt` / `releaseFishArt`): fish of the same species and
+  bucket share one bitmap pair, entries are ref-counted, unused ones are
+  evicted LRU above `poolMax` (20 entries) and dropped when their species
+  retires. A miss renders the bitmaps (~50–150 draw ops).
 - Per frame the code only calls `sprite.MoveTo()`, `compositor.DrawAll()`,
-  plus cheap direct draws (seaweed, clock). No per-frame allocation.
+  plus cheap direct draws (seaweed, clock). No per-frame allocation: school
+  aggregates reuse `ctx.schools`, the clock string is rebuilt once a minute.
+- Diagnostics: a `[aquarium] stats` line prints every 60 s on the debug
+  console (telnet :8085). Memory APIs (`GetGeneralMemoryLevel`,
+  `roAppMemoryMonitor`) are wrapped in try/catch since a missing member
+  function is a runtime error on older firmware.
 - `species` array holds randomized trait bags (HSV color, proportions,
   stripes/spots, dorsal, tail shape); individuals render from a species with
   size jitter. Fish spawn at screen edges, sometimes flip direction, and are

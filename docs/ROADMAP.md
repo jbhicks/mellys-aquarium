@@ -51,6 +51,8 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   puffer), pattern bands/eye masks/two-tone gradients, boids-lite schooling,
   scatter response to big fish, bubble blowing, sand bed + light rays.
   Deployed to Melly's Roku.
+- [ ] v0.4.1 — bitmap pooling + reduced churn for the Streaming Stick
+  reboot (see Known issues; awaiting on-device verification)
 - [ ] Phase 2 — swim animation frames
 - [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
@@ -58,12 +60,19 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 ## Known issues
 
 - **Device reboots on Melly's Roku** (Streaming Stick Plus, OS 15.3.4):
-  box hard-rebooted ~10–15 min into v0.3.0, v0.3.1, AND v0.4.0 runs.
-  Debug console shows NO BrightScript error, backtrace, or memory warning
-  before death — kernel/driver-level failure. Drawing hardening (v0.3.1)
-  did not prevent it. v0.4.1 countermeasure: bitmap pooling — fish bitmaps
-  rendered once per species x size-bucket x direction and shared
-  (ctx.bmpCache), retired species evicted; fish lifetimes raised to
-  45–90 s; spawn interval 4–9 s; heartbeat print every 60 s so the log
-  captures state up to any future death. Console logger (logs/, telnet
-  :8085) attached; uptime health-check cron watches for recurrence.
+  box hard-rebooted ~15 min into both v0.3.0 and v0.3.1 runs. Drawing
+  hardening (v0.3.1) did not prevent it. Prime suspect is memory pressure
+  from continuous bitmap churn (new fish bitmaps per spawn). Debug console
+  logger (logs/, telnet :8085) is attached to capture recurrence evidence.
+  Candidate mitigations: longer fish lifetimes, bitmap pooling, fewer spawns.
+  - **v0.4.1 mitigation (pending verification on device):** fish bitmaps are
+    now pooled per species x size bucket (4 buckets) and shared by every fish
+    that uses them, ref-counted, with LRU eviction of unused entries above a
+    cap of 20 entries (40 bitmaps) and immediate release when a species
+    retires. Churn is also down: spawn delay 4-10 s (was 1.5-5 s), fish
+    lifetime 50-100 s (was 25-55 s), new species every 90-150 s (was
+    30-60 s). Per-frame allocations removed (schooling aggregates, clock
+    string). The debug console now prints a `[aquarium] stats` line every
+    60 s (fish/bubble/sprite counts, pool size, bitmaps created, evictions,
+    memory level / limit % / available KiB) and flushes unused art on a
+    low-memory warning. Needs a 20+ min run on Melly's Roku to confirm.
