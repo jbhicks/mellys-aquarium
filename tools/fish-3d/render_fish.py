@@ -32,7 +32,7 @@ os.makedirs(outdir, exist_ok=True)
 
 cfg = SPECIES[sp]
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-glb = os.path.join(root, "tools", "fish-3d", "models", cfg["model"])
+glb = os.path.join(root, "tools", "fish-3d", "models", cfg.get("model", ""))
 skin = os.path.join(root, "tools", "fish-3d", "build", "skins", sp + "_skin.png")
 if not os.path.exists(skin):
     skin = None
@@ -50,77 +50,91 @@ meta_path = skin + ".json"
 meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=glb)
-meshes = [ob for ob in bpy.data.objects if ob.type == "MESH"]
-print(sp, "chunks:", len(meshes))
-for ob in meshes:
-    ob.data.transform(ob.matrix_world)
-    ob.matrix_world = mathutils.Matrix.Identity(4)
-    ob.select_set(True)
-bpy.context.view_layer.objects.active = meshes[0]
-if len(meshes) > 1:
-    bpy.ops.object.join()
-fish = bpy.context.view_layer.objects.active
-fish.name = sp
+if cfg.get("loft"):
+    import loft_body
+    sp_skin = skin
+    fish = loft_body.build(sp, sp_skin, cfg)
+    L = 12.0
+    coords = np.array([v.co for v in fish.data.vertices])
+    ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+    zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+    yc, zc = (ymin + ymax) / 2, (zmin + zmax) / 2
+else:
+    bpy.ops.import_scene.gltf(filepath=glb)
+    meshes = [ob for ob in bpy.data.objects if ob.type == "MESH"]
+    print(sp, "chunks:", len(meshes))
+    for ob in meshes:
+        ob.data.transform(ob.matrix_world)
+        ob.matrix_world = mathutils.Matrix.Identity(4)
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    fish = bpy.context.view_layer.objects.active
+    fish.name = sp
+    coords = None
 
 # ---- normalize axes: longest -> body axis (Y), thinnest -> camera axis (X)
-coords = np.array([v.co for v in fish.data.vertices])
-ext = coords.max(axis=0) - coords.min(axis=0)
-order = list(np.argsort(-ext))  # [0]=longest, [1]=middle, [2]=thinnest
-# rebuild axes: Y_new = longest (body), Z_new = middle (up), X_new = thinnest
-perm = np.zeros((4, 4))
-perm[3, 3] = 1.0
-perm[1, order[0]] = 1
-perm[2, order[1]] = 1
-perm[0, order[2]] = 1
-fish.data.transform(mathutils.Matrix(perm))
-coords = np.array([v.co for v in fish.data.vertices])
-ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
-zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
-L, H0 = ymax - ymin, zmax - zmin
-print("axes normalized: L=%.2f H=%.2f X(span)=%.2f" % (
-    L, H0, coords[:, 0].max() - coords[:, 0].min()))
+# (the loft mesh is already canonical: axis order, level and aspect)
+if not cfg.get("loft"):
+    coords = np.array([v.co for v in fish.data.vertices])
+    ext = coords.max(axis=0) - coords.min(axis=0)
+    order = list(np.argsort(-ext))  # [0]=longest, [1]=middle, [2]=thinnest
+    # rebuild axes: Y_new = longest (body), Z_new = middle (up), X_new = thinnest
+    perm = np.zeros((4, 4))
+    perm[3, 3] = 1.0
+    perm[1, order[0]] = 1
+    perm[2, order[1]] = 1
+    perm[0, order[2]] = 1
+    fish.data.transform(mathutils.Matrix(perm))
+    coords = np.array([v.co for v in fish.data.vertices])
+    ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+    zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+    L, H0 = ymax - ymin, zmax - zmin
+    print("axes normalized: L=%.2f H=%.2f X(span)=%.2f" % (
+        L, H0, coords[:, 0].max() - coords[:, 0].min()))
 
-# ---- nose to -Y (small cross-section span end)
-h1 = coords[coords[:, 1] < ymin + L * 0.06, 2]
-h2 = coords[coords[:, 1] > ymax - L * 0.06, 2]
-if (h1.max() - h1.min()) > (h2.max() - h2.min()):
-    fish.data.transform(mathutils.Matrix.Rotation(math.pi, 4, "Z"))
-    print("nose was at +Y; rotated 180")
-coords = np.array([v.co for v in fish.data.vertices])
+    # ---- nose to -Y (small cross-section span end)
+    h1 = coords[coords[:, 1] < ymin + L * 0.06, 2]
+    h2 = coords[coords[:, 1] > ymax - L * 0.06, 2]
+    if (h1.max() - h1.min()) > (h2.max() - h2.min()):
+        fish.data.transform(mathutils.Matrix.Rotation(math.pi, 4, "Z"))
+        print("nose was at +Y; rotated 180")
+    coords = np.array([v.co for v in fish.data.vertices])
 
-# ---- level the spine
-ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
-zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
-L = ymax - ymin
-def slice_z(fr):
-    y0 = ymin + L * fr
-    sel = np.abs(coords[:, 1] - y0) < L * 0.035
-    return coords[sel, 2].mean()
-z_a, z_b = slice_z(0.12), slice_z(0.88)
-zc = (zmin + zmax) / 2
-tilt = math.atan2(z_b - z_a, 0.76 * L)
-fish.data.transform(mathutils.Matrix.Translation((0, 0, zc)) @
-                    mathutils.Matrix.Rotation(-tilt, 4, "X") @
-                    mathutils.Matrix.Translation((0, 0, -zc)))
-coords = np.array([v.co for v in fish.data.vertices])
-z_a2, z_b2 = slice_z(0.12), slice_z(0.88)
-print("after level: z %.2f -> %.2f (residual %.1f deg)" % (
-    z_a2, z_b2, math.degrees(math.atan2(z_b2 - z_a2, 0.76 * L))))
+    # ---- level the spine
+    ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
+    zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+    L = ymax - ymin
+    def slice_z(fr):
+        y0 = ymin + L * fr
+        sel = np.abs(coords[:, 1] - y0) < L * 0.035
+        return coords[sel, 2].mean()
+    z_a, z_b = slice_z(0.12), slice_z(0.88)
+    zc = (zmin + zmax) / 2
+    tilt = math.atan2(z_b - z_a, 0.76 * L)
+    fish.data.transform(mathutils.Matrix.Translation((0, 0, zc)) @
+                        mathutils.Matrix.Rotation(-tilt, 4, "X") @
+                        mathutils.Matrix.Translation((0, 0, -zc)))
+    coords = np.array([v.co for v in fish.data.vertices])
+    z_a2, z_b2 = slice_z(0.12), slice_z(0.88)
+    print("after level: z %.2f -> %.2f (residual %.1f deg)" % (
+        z_a2, z_b2, math.degrees(math.atan2(z_b2 - z_a2, 0.76 * L))))
 
-# ---- thickness inflation (rounder species) and vertical stretch to skin
-if cfg.get("inflate"):
-    f = cfg["inflate"]
-    fish.data.transform(mathutils.Matrix.Scale(f, 4, (1, 0, 0)))
-    print("lateral inflate x%.2f" % f)
-skin_aspect = meta.get("aspect") or (zmax - zmin) / L
-coords = np.array([v.co for v in fish.data.vertices])
-zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
-H = zmax - zmin
-stretch = skin_aspect / (H / L)
-if abs(stretch - 1) > 0.01:
-    fish.data.transform(mathutils.Matrix.Scale(stretch, 4, (0, 0, 1)))
-    print("vertical stretch x%.3f (skin aspect %.3f)" % (stretch, skin_aspect))
+    # ---- thickness inflation (rounder species) and vertical stretch to skin
+    if cfg.get("inflate"):
+        f = cfg["inflate"]
+        fish.data.transform(mathutils.Matrix.Scale(f, 4, (1, 0, 0)))
+        print("lateral inflate x%.2f" % f)
+    skin_aspect = meta.get("aspect") or (zmax - zmin) / L
+    coords = np.array([v.co for v in fish.data.vertices])
+    zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
+    H = zmax - zmin
+    stretch = skin_aspect / (H / L)
+    if abs(stretch - 1) > 0.01:
+        fish.data.transform(mathutils.Matrix.Scale(stretch, 4, (0, 0, 1)))
+        print("vertical stretch x%.3f (skin aspect %.3f)" % (stretch, skin_aspect))
+
 coords = np.array([v.co for v in fish.data.vertices])
 ymin, ymax = coords[:, 1].min(), coords[:, 1].max()
 zmin, zmax = coords[:, 2].min(), coords[:, 2].max()
@@ -136,12 +150,18 @@ nt = mat.node_tree
 nt.nodes.clear()
 tex = nt.nodes.new("ShaderNodeTexImage")
 tex.image = img
-bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-bsdf.inputs["Roughness"].default_value = 0.5
-bsdf.inputs["Specular IOR Level"].default_value = 0.3
 outn = nt.nodes.new("ShaderNodeOutputMaterial")
-nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
+if os.environ.get("FISH_FLAT"):
+    emt = nt.nodes.new("ShaderNodeEmission")
+    emt.inputs["Strength"].default_value = 1.0
+    nt.links.new(tex.outputs["Color"], emt.inputs["Color"])
+    nt.links.new(emt.outputs["Emission"], outn.inputs["Surface"])
+else:
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.5
+    bsdf.inputs["Specular IOR Level"].default_value = 0.3
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
 fish.data.materials.clear()
 fish.data.materials.append(mat)
 
@@ -198,7 +218,7 @@ con.track_axis = "TRACK_NEGATIVE_Z"
 con.up_axis = "UP_Y"
 
 scn.render.engine = "BLENDER_EEVEE"
-scn.render.film_transparent = True
+scn.render.film_transparent = not bool(os.environ.get("FISH_FLAT"))
 scn.render.resolution_x = cell_px[0]
 scn.render.resolution_y = cell_px[1]
 scn.render.image_settings.file_format = "PNG"

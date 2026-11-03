@@ -362,6 +362,13 @@ Plant fixes + caustics (v0.12.0), done:
   anatomy can't carry their iconic shapes; need proper geometry).
   No CC geometry exists for anthias/saddle wrasse/cleaner wrasse: pending
   procedural lofting.
+- [x] v0.20.0 — the loft pass: all remaining fish now 3D. `loft_body.py`
+  builds real geometry from each species' own silhouette (chamfer distance
+  thickness transform: plump body, paper-thin fins), the skin projects 1:1.
+  In: moorish idol (long nose + dorsal whip intact), raccoon and ornate
+  butterflies, stripebelly puffer (loft replaces the inflated-parrot base),
+  anthias, saddle wrasse, cleaner wrasse. Zip ~3.07 MB. All 11 species +
+  cleaner now real 3D fish.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

@@ -443,6 +443,36 @@ the body, the thinnest the camera axis — auto leveling and nose detection),
 and `make_fish_sheet.py` that rebuilds each sheet to the species' existing
 engine cell size and content box so `main.brs` never learns the art changed.
 
+### 18d. The last six fish: procedural body lofts (v0.20.0)
+
+Six species had no CC-BY sculpt to merge (anthias, saddle wrasse, cleaner
+wrasse) or a sculpt that couldn't carry the species' anatomy (the moorish
+idol's long nose and trailing dorsal whip, the raccoon and ornate
+butterflies). The answer is **loft_body.py**: the 3D fish body is *built
+from the src silhouette itself* — thickness at any shell point is the
+tanh-dampened distance-to-edge profile of the mask (a vectorized chamfer
+distance transform, since Blender's bundled Python has no scipy), so bodies
+inflate plump while fins and the idol's dorsal whip stay paper-thin with no
+hand segmentation. The mesh's (up-left) silhouette *is* the src art, so the
+planar skin projection maps pixel-perfect by construction: the eye, mouth
+and pattern land exactly where the src art drew them. Every species gets a
+`thick` factor (the idol 0.9, the puffer 1.7) and the same spine-wave +
+pitch-lean + yaw-breathing swim.
+
+Debug lessons recorded along the way: a first loft pass had thickness left
+in mask-pixel units (fish 20x too fat relative to length, breaking the
+breathing frames) and the frame contact sheet looked like a school of
+warped slivers; fixing the px→world conversion with `px2world = L/cw`
+restored proportion. A flat unlit debug mode (FISH_FLAT=1 on
+`render_fish.py`) separates geometry/UV problems from lighting problems —
+worth keeping in the tool kit.
+
+That completes the fleet: **all 11 species plus the cleaner wrasse are now
+real 3D-geometry fish** rendered by one pipeline (7 from CC-BY sculpts,
+5 from procedural lofts of their own art — with the yellow tang's geometry
+ doubling for the convict and Achilles skins). The v0.10 photo-splice
+sheets remain in the repo for reference under git history.
+
 ---
 
 ## 19. Version timeline

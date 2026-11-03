@@ -158,4 +158,8 @@ img.save(out)
 meta = {"aspect": aspect, "cw": int(cw), "ch": int(ch), "pad_bottom": 0.0,
         "nose": nose, "src": os.path.basename(photo)}
 json.dump(meta, open(out + ".json", "w"))
+# silhouette for the procedural loft (render_fish 'loft' species)
+np.savez_compressed(out.replace(".png", ".loft.npz"), mask=np.ascontiguousarray(cmask),
+                    crop=np.ascontiguousarray(np.uint8(np.clip(crop, 0, 255))),
+                    aspect=aspect, nose=nose, cw=int(cw), ch=int(ch))
 print("saved", out, img.size, "aspect", round(aspect, 4))

@@ -10,20 +10,19 @@ SPECIES = {
     "yellow_tang": dict(model="yellow_tang.glb", src="yellow_tang.jpg"),
     "convict_tang": dict(model="yellow_tang.glb", src="convict_tang.jpg"),
     "achilles_tang": dict(model="yellow_tang.glb", src="achilles_tang.jpg"),
-    "moorish_idol": dict(model="spotfin_butterflyfish_-_chaetodon_ocellatus.glb",
-                         src="moorish_idol.jpg"),
-    "raccoon_butterfly": dict(model="spotfin_butterflyfish_-_chaetodon_ocellatus.glb",
-                              src="raccoon_butterfly.jpg"),
-    "ornate_butterfly": dict(model="spotfin_butterflyfish_-_chaetodon_ocellatus.glb",
-                             src="ornate_butterfly.jpg"),
+    "moorish_idol": dict(loft=True, src="moorish_idol.jpg", thick=0.9),
+    "raccoon_butterfly": dict(loft=True, src="raccoon_butterfly.jpg", thick=1.0),
+    "ornate_butterfly": dict(loft=True, src="ornate_butterfly.jpg", thick=0.95),
     "humuhumu": dict(model="orange_lined_triggerfish_-_balistapus_undulatus.glb",
                      src="humuhumu.jpg"),
     "parrotfish": dict(model="stylized_parrot_fish__game_ready_3d_model.glb",
                        src="parrotfish.jpg"),
-    # the RISD puffer is a porcupinefish (quills); the smooth stripebelly is
-    # morphed from the parrot base instead (see inflate)
-    "stripebelly_puffer": dict(model="stylized_parrot_fish__game_ready_3d_model.glb",
-                               src="stripebelly_puffer.jpg", inflate=1.6),
+    # the RISD puffer is a porcupinefish (quills); loft the smooth stripebelly
+    # from its own silhouette instead (fatter cross-section)
+    "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg", thick=1.7),
+    "anthias": dict(loft=True, src="anthias.jpg", thick=0.8),
+    "saddle_wrasse": dict(loft=True, src="saddle_wrasse.jpg", thick=0.95),
+    "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),
     # anthias / saddle_wrasse / cleaner_wrasse have no viable CC-BY sculpt:
     # they get procedural loft bodies (loft_body.py, below)
 }
