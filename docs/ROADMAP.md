@@ -36,8 +36,9 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 - Schooling: boids (cohesion / alignment / separation) for small species.
 - Fish blow bubbles occasionally.
-- Scatter response when a large fish passes through a school.
-- Periodic chase event (big fish runs at a school).
+- Scatter response when a large fish passes through a school (v0.13.0:
+  generalized into trait-based predator/prey avoidance, see Phase 7).
+- Periodic chase event (v0.13.0: predator dashes, see Phase 7).
 
 ## Phase 5 — Realistic fish
 
@@ -162,8 +163,30 @@ Plant fixes + caustics (v0.12.0), done:
 
 ## Phase 7 — Living reef behaviors
 
-- **Trait system per species**: aggression, diet, boldness, schooling, home
-  zone, with emergent predator/prey avoidance.
+- [x] **Trait system per species**: aggression, diet, boldness, schooling, home
+  zone, with emergent predator/prey avoidance - landed in v0.13.0 (part 1).
+
+  Traits live in `fishCatalog()` (source/main.brs). Threats: parrotfish (by
+  size), saddle wrasse and humuhumu (dashers). Prey veer away and speed up
+  inside a radius that grows for shy fish; dashers make a 1-2 s chase at a
+  prey fish ahead of them in the same depth bucket and always miss; schoolers
+  cohere/align with their species; bold fish slow down low over the reef;
+  curious fish hover briefly. No horizontal wall steering (fish come and go
+  off both edges); facing flips only after a 0.45 s sustained reversal.
+
+  | species | size | threat | dash | prey | aggr | bold | school | band (H) | curious | diet |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | yellow tang | 2 | 0 | - | yes | 0.2 | 0.6 | 0.35 | 0.15-0.66 | 0.3 | herbivore |
+  | anthias | 1 | 0 | - | yes | 0.05 | 0.25 | 1.0 | 0.12-0.60 | 0.1 | planktivore |
+  | convict tang | 2 | 0 | - | yes | 0.1 | 0.5 | 0.35 | 0.20-0.68 | 0.2 | herbivore |
+  | achilles tang | 2 | 0 | - | yes | 0.5 | 0.7 | 0 | 0.20-0.68 | 0.3 | herbivore |
+  | moorish idol | 2 | 0 | - | yes | 0.1 | 0.4 | 0.15 | 0.15-0.62 | 0.5 | omnivore |
+  | humuhumu | 2 | 0.45 | yes | - | 0.6 | 0.9 | 0 | 0.35-0.76 | 0.8 | carnivore |
+  | raccoon butterfly | 2 | 0 | - | yes | 0.1 | 0.5 | 0.2 | 0.30-0.72 | 0.6 | corallivore |
+  | ornate butterfly | 2 | 0 | - | yes | 0.1 | 0.5 | 0.2 | 0.30-0.72 | 0.6 | corallivore |
+  | saddle wrasse | 2 | 0.8 | yes | - | 0.8 | 0.8 | 0 | 0.28-0.82 | 0.4 | carnivore |
+  | parrotfish | 3 | 1.0 | - | - | 0.3 | 0.8 | 0 | 0.30-0.78 | 0.2 | herbivore |
+  | puffer | 2 | 0 | - | - (toxic) | 0.1 | 1.0 | 0 | 0.55-0.84 | 0.7 | carnivore |
 - **Camouflage octopus**: shifts color/pattern to match the reef, flashes and
   inks away from big fish.
 - **Cleaning stations and feeding**: cleaner wrasse stations, tangs and
@@ -269,13 +292,17 @@ Plant fixes + caustics (v0.12.0), done:
 - [ ] v0.9.0 — fish realism pass: countershading, water bounce, iridescence,
   ray-striated translucent fins, larger eyes with catchlights, species
   weak-spot fixes, 6-frame swim cycle. Awaiting on-device check.
-- [ ] v0.10.0 — photo-real fish: generated photoreal sprites, chroma-key
-  cutout, offline 2D swim warp. Awaiting on-device check.
-- [ ] v0.11.0 — photo-real plants: generated limu/sea grass/anemones,
-  base-anchored sway warp, rooted on rocks/sand. Awaiting on-device check.
-- [ ] v0.12.0 — plant fixes (bare-rock rooting, 16-frame sway) + animated
-  caustics. Awaiting on-device check.
-- [ ] Next: Phase 7 behaviors, then Phase 8 creature variety and Phase 9
+- [x] v0.10.0 — photo-real fish: generated photoreal sprites, chroma-key
+  cutout, offline 2D swim warp. On device.
+- [x] v0.11.0 — photo-real plants: generated limu/sea grass/anemones,
+  base-anchored sway warp, rooted on rocks/sand. On device, 33 fps.
+- [x] v0.12.0/v0.12.1 — plant fixes (bare-rock rooting, 16-frame sway) + animated
+  caustics; public screensaver. On device, 33 fps.
+- [ ] v0.13.0 — Phase 7 part 1: fish trait system, predator/prey avoidance,
+  dashes, schooling by trait, free edges, facing hysteresis; crisper caustics
+  with a short fade. Awaiting on-device check.
+- [ ] Next: rest of Phase 7 (octopus, cleaning stations, territory, rare
+  visitors, night behavior), then Phase 8 creature variety and Phase 9
   easter eggs
 - [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
 - [x] Phase 3 — coral/rocks/sand (first pass via Phase 6 scenery in v0.8.0)

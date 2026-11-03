@@ -46,13 +46,15 @@ def caustic(seed, cell, peak, warp=0.35, ss=2):
             p = pts[cy, np.mod(cx, nx)]
             d = np.hypot(cx + p[..., 0] - X, (iv + dy) + p[..., 1] - V)
             F2 = np.where(d < F1, F1, np.minimum(F2, d)); F1 = np.minimum(F1, d)
-    ridge = np.exp(-((F2 - F1) / 0.11) ** 2)
-    ridge = ridge + 0.12 * np.exp(-((F2 - F1) / 0.3) ** 2)
+    # v0.13: crisper, higher-contrast net lines (was width 0.11 + 0.12 broad glow)
+    ridge = np.exp(-((F2 - F1) / 0.075) ** 2)
+    ridge = ridge + 0.05 * np.exp(-((F2 - F1) / 0.25) ** 2)
     # patchy brightness (periodic)
     pat = 0.65 + 0.35 * np.sin(2 * np.pi * (2 * xs[None, :] / nx) + 3 * t[:, None] + R.uniform(0, 6))
     a = ridge * pat
-    a = ndimage.gaussian_filter(a, (0.8 * ss, 0.8 * ss), mode=('nearest', 'wrap'))
-    fade = np.clip(t / 0.28, 0, 1) ** 1.5 * (0.75 + 0.25 * t)
+    a = ndimage.gaussian_filter(a, (0.5 * ss, 0.5 * ss), mode=('nearest', 'wrap'))
+    # v0.13: short soft fade-in at the band top (was t/0.28 ** 1.5 with a ramp -> read as an ombre)
+    u = np.clip(t / 0.12, 0, 1); fade = u * u * (3 - 2 * u)
     a = np.clip(a / np.percentile(a, 99.5), 0, 1) * fade[:, None] * peak
     a = a.reshape(BAND_H, ss, TW, ss).mean(axis=(1, 3))
     return a

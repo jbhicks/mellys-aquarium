@@ -1,5 +1,5 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
-' Hawaiian reef edition (v0.12.0): pre-rendered reef fish and reef scenery
+' Hawaiian reef edition (v0.13.0): pre-rendered reef fish and reef scenery
 ' (tools/fish-render), schooling, scatter response, and bubble blowing. Runs as both
 ' the screensaver entry point and the channel UI for preview.
 
@@ -105,27 +105,47 @@ function depthBuckets() as object
     ]
 end function
 
-' Species catalog. Old archetypes map as: schoolers = anthias (tight) and
-' yellow/convict tangs (loose); the "big fish" that scatters schools is the
-' parrotfish; slow pickers = butterflies, humuhumu, puffer, moorish idol;
-' active cruiser = saddle wrasse. Sprite sizes are baked into the sheets
-' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p, i.e.
-' ~6-12% of the screen). speed is px/s at 720p (near bucket);
-' group = fish per spawn [min, max] (butterflies travel in pairs).
-' bottom = may swim low among the reef (others stay mostly in open water).
+' Species catalog. Sprite sizes are baked into the sheets
+' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p).
+' speed is px/s at 720p (near bucket); group = fish per spawn [min, max]
+' (butterflies travel in pairs).
+'
+' v0.13.0 behavior traits (docs/ROADMAP.md has the table):
+'   size    1 small, 2 medium, 3 large (who can scare whom)
+'   threat  0..1, how scary it is to smaller/equal prey (0 = harmless)
+'   dash    true: makes the occasional short chase at a prey fish
+'   prey    true: veers away and speeds up near a threat
+'   aggr    0..1 aggression (dash rate, how long it chases)
+'   bold    0..1 bold fish linger near the reef and flee late; shy fish keep
+'           higher in open water and flee early
+'   school  0..1 cohesion with same species (0 = solitary)
+'   band    preferred depth [top, bottom] as a fraction of the screen height
+'   curious 0..1 chance of short pauses to hover / pick at things
+'   diet    descriptive only
 function fishCatalog() as object
     return [
-        { name: "yellow tang", file: "yellow_tang", school: "loose", group: [2, 3], big: false, speed: [38, 58], weight: 11 },
-        { name: "anthias", file: "anthias", school: "tight", group: [4, 6], big: false, speed: [55, 85], weight: 14 },
-        { name: "convict tang", file: "convict_tang", school: "loose", group: [2, 3], big: false, speed: [40, 60], weight: 10 },
-        { name: "achilles tang", file: "achilles_tang", school: "", group: [1, 1], big: false, speed: [45, 65], weight: 8 },
-        { name: "moorish idol", file: "moorish_idol", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 9 },
-        { name: "humuhumu", file: "humuhumu", school: "", group: [1, 1], big: false, speed: [28, 42], weight: 9 },
-        { name: "raccoon butterfly", file: "raccoon_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
-        { name: "ornate butterfly", file: "ornate_butterfly", school: "", group: [1, 2], big: false, speed: [30, 45], weight: 8 },
-        { name: "saddle wrasse", file: "saddle_wrasse", school: "", group: [1, 1], big: false, bottom: true, speed: [70, 100], weight: 9 },
-        { name: "parrotfish", file: "parrotfish", school: "", group: [1, 1], big: true, speed: [36, 52], weight: 7 },
-        { name: "puffer", file: "stripebelly_puffer", school: "", group: [1, 1], big: false, bottom: true, speed: [20, 32], weight: 5 }
+        { name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
+        { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14,
+          size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
+        { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
+        { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.5, bold: 0.7, school: 0.0, band: [0.20, 0.68], curious: 0.3, diet: "herbivore (algae)" },
+        { name: "moorish idol", file: "moorish_idol", group: [1, 2], speed: [30, 45], weight: 9,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.4, school: 0.15, band: [0.15, 0.62], curious: 0.5, diet: "omnivore (sponges, algae)" },
+        { name: "humuhumu", file: "humuhumu", group: [1, 1], speed: [28, 42], weight: 9,
+          size: 2, threat: 0.45, dash: true, prey: false, aggr: 0.6, bold: 0.9, school: 0.0, band: [0.35, 0.76], curious: 0.8, diet: "carnivore (urchins, crabs)" },
+        { name: "raccoon butterfly", file: "raccoon_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore / omnivore" },
+        { name: "ornate butterfly", file: "ornate_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore (coral polyps)" },
+        { name: "saddle wrasse", file: "saddle_wrasse", group: [1, 1], speed: [70, 100], weight: 9, bottom: true,
+          size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
+        { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 7,
+          size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
+        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true,
+          size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
     ]
 end function
 
@@ -361,7 +381,7 @@ sub addSpecies(ctx as object)
         for each q in ctx.artQueue
             if q.cat.file = c.file then isLive = true
         end for
-        if not isLive and (ctx.liveOrder.count() > 0 or c.school <> "") then
+        if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
             cands.push(c)
             totalW = totalW + c.weight
         end if
@@ -671,7 +691,14 @@ sub spawnFish(ctx as object, atEdge as boolean)
     if b = 2 then bot = bot + 0.06
     yMax = ctx.H * bot - h
     if yMax < yMin then yMax = yMin
-    y0 = yMin + Rnd(0) * (yMax - yMin)
+    ' v0.13: preferred depth band (fish top-left y), inside the old limits
+    bandT = ctx.H * cat.band[0]
+    bandB = ctx.H * cat.band[1] - h
+    if b = 2 then bandB = bandB + ctx.H * 0.06
+    if bandT < yMin then bandT = yMin
+    if bandB > yMax then bandB = yMax
+    if bandB < bandT + 10 then bandB = bandT + 10
+    y0 = bandT + Rnd(0) * (bandB - bandT)
     if atEdge then
         if dir = 1 then
             x0 = (-w - 10) * 1.0
@@ -681,9 +708,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
     else
         x0 = Rnd(ctx.W - w) * 1.0
     end if
-    cohesion = 0.0
-    if cat.school = "tight" then cohesion = 1.0
-    if cat.school = "loose" then cohesion = 0.35
+    cohesion = cat.school
     for i = 0 to n - 1
         cruise = cruise0 * (0.92 + Rnd(0) * 0.16)
         fx = x0 - dir * i * w * (0.55 + Rnd(0) * 0.5)
@@ -698,7 +723,12 @@ sub spawnFish(ctx as object, atEdge as boolean)
             schoolKey: set.key + "|" + stri(b).trim(),
             school: cohesion > 0,
             cohesion: cohesion,
-            big: cat.big,
+            size: cat.size, threat: cat.threat, canDash: cat.dash, prey: cat.prey,
+            aggr: cat.aggr, bold: cat.bold, curious: cat.curious,
+            bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
+            fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
+            dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
+            face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0,
             dir: dir,
             speed: cruise,
             cruise: cruise,
@@ -724,6 +754,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             animK: 1.0 / (55.0 * sc * bk.speed),
             sprite: invalid
         }
+        if not atEdge then f.seen = true
         if dir = 1 then
             reg = art.right[0]
         else
@@ -796,75 +827,204 @@ sub pruneSchools(ctx as object)
     end for
 end sub
 
-' Tight schools (anthias) hold together; loose ones (tangs) only drift
-' together (cohesion 0.35).
-sub schoolSteer(ctx as object, f as object, schools as object, dt as float)
-    s = schools[f.schoolKey]
-    scale = ctx.scale
-    if s <> invalid and s.n > 1 then
-        ' cohesion + alignment
-        c = f.cohesion
-        f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
-        f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
-    end if
-    ' separation
-    minD = f.w * 0.7
-    for each o in ctx.fish
-        if o.id <> f.id and o.school and o.schoolKey = f.schoolKey then
-            dx = f.x - o.x
-            dy = f.y - o.y
-            d2 = dx * dx + dy * dy
-            if d2 > 1.0 and d2 < minD * minD then
-                d = Sqr(d2)
-                f.vx = f.vx + (dx / d) * 110 * scale * dt
-                f.vy = f.vy + (dy / d) * 110 * scale * dt
-            end if
-        end if
-    end for
-    ' wander
-    f.vx = f.vx + (Rnd(0) - 0.5) * 110 * scale * dt
-    f.vy = f.vy + (Rnd(0) - 0.5) * 60 * scale * dt
-    ' keep the cruise heading so the school keeps moving
-    f.vx = f.vx + (f.dir * f.cruise - f.vx) * 0.3 * dt
-    ' soft wall steering (vertical always; horizontal until leaving)
-    margin = ctx.W * 0.06
-    if not f.leaving then
-        if f.x < margin and f.vx < 0 then f.vx = f.vx + 220 * scale * dt
-        if f.x + f.w > ctx.W - margin and f.vx > 0 then f.vx = f.vx - 220 * scale * dt
-    else
-        f.vx = f.vx + f.dir * 260 * scale * dt
-    end if
-    if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 200 * scale * dt
-    if f.y + f.h > f.yBot and f.vy > 0 then f.vy = f.vy - 200 * scale * dt
-    ' clamp top speed
-    maxV = f.cruise * 2.2
-    v = Sqr(f.vx * f.vx + f.vy * f.vy)
-    if v > maxV then
-        f.vx = f.vx / v * maxV
-        f.vy = f.vy / v * maxV
-    end if
-end sub
+' ---------- behavior (v0.13.0): traits, schooling, predator / prey ----------
+'
+' Every fish steers with the same cheap model (<= 16 fish, O(n^2) with
+' squared-distance rejects): relax toward its cruise velocity along its
+' heading and toward a slowly wandering target depth inside its band;
+' schoolers cohere/align with the same species+depth bucket and keep a
+' little separation; prey get a flee acceleration away from any threat
+' (bigger or equal-size predator-class fish) within a radius that grows
+' for shy fish; dashers now and then make a 1-2 s chase at a prey fish
+' ahead of them (the prey always escapes - the dash speed is capped below
+' the prey's flee speed once it is close). No horizontal wall steering:
+' fish come and go freely off both edges. Facing only flips after the
+' velocity has pointed the other way for a while (hysteresis).
 
-' Big fish (parrotfish) scatter nearby schooling fish at a similar depth.
-sub scatterCheck(ctx as object)
+' Threat pass: fish centers, flee accelerations, dash starts.
+sub behaviorPass(ctx as object, dt as float)
     sc = ctx.scale
-    for each big in ctx.fish
-        if big.big and big.bucket <= 1 then
-            bx = big.x + big.w * 0.5
-            by = big.y + big.h * 0.5
-            for each prey in ctx.fish
-                if prey.school and Abs(prey.bucket - big.bucket) <= 1 then
-                    dx = prey.x + prey.w * 0.5 - bx
-                    dy = prey.y + prey.h * 0.5 - by
-                    if Abs(dx) < 140 * sc and Abs(dy) < 95 * sc then
-                        d = Sqr(dx * dx + dy * dy) + 1.0
-                        prey.fleeX = prey.fleeX + (dx / d) * 200 * sc
-                        prey.fleeY = prey.fleeY + (dy / d) * 150 * sc
+    for each f in ctx.fish
+        f.cx = f.x + f.w * 0.5
+        f.cy = f.y + f.h * 0.5
+        f.fearX = 0.0
+        f.fearY = 0.0
+    end for
+    for each p in ctx.fish
+        if p.threat > 0 then
+            ' maybe start a dash at a prey fish ahead
+            if p.canDash then
+                if p.dashT > 0 then
+                    p.dashT = p.dashT - dt
+                    t = p.target
+                    near = false
+                    if t <> invalid then
+                        if t.sprite = invalid then t = invalid
+                    end if
+                    if t <> invalid then
+                        ' got within a snap of it: the prey darts clear, the chase ends
+                        if Abs(t.cx - p.cx) < p.w * 0.45 and Abs(t.cy - p.cy) < p.h * 0.6 then near = true
+                    end if
+                    if p.dashT <= 0 or t = invalid or near then
+                        if near then t.fear = 1.0
+                        p.dashT = 0.0
+                        p.target = invalid
+                        p.dashCD = (14.0 + Rnd(0) * 20.0) * (1.4 - p.aggr)
+                    end if
+                else
+                    p.dashCD = p.dashCD - dt
+                    if p.dashCD <= 0 and not p.leaving and p.seen then
+                        best = invalid
+                        bestD = 1.0e9
+                        for each q in ctx.fish
+                            if q.prey and q.size <= p.size and q.bucket = p.bucket and q.seen then
+                                dx = q.cx - p.cx
+                                dy = q.cy - p.cy
+                                if dx * p.face > 0 and Abs(dx) < 300 * sc and Abs(dy) < 130 * sc then
+                                    d2 = dx * dx + dy * dy
+                                    if d2 < bestD then
+                                        bestD = d2
+                                        best = q
+                                    end if
+                                end if
+                            end if
+                        end for
+                        if best <> invalid then
+                            p.target = best
+                            p.dashT = 1.0 + p.aggr * 1.0
+                            ctx.dashes = ctx.dashes + 1
+                            print "[aquarium] dash: "; p.art.cat.name; " -> "; best.art.cat.name
+                        else
+                            p.dashCD = 3.0 + Rnd(0) * 4.0
+                        end if
+                    end if
+                end if
+            end if
+            ' prey around this threat veer away
+            for each q in ctx.fish
+                if q.prey and q.size <= p.size and Abs(q.bucket - p.bucket) <= 1 then
+                    dx = q.cx - p.cx
+                    dy = q.cy - p.cy
+                    R = (110 + 45 * p.size) * sc * (1.35 - 0.7 * q.bold) * (0.6 + 0.4 * p.threat)
+                    if p.dashT > 0 then R = R * 1.4
+                    if q.bucket <> p.bucket then R = R * 0.6
+                    if Abs(dx) < R and Abs(dy) < R then
+                        d2 = dx * dx + dy * dy
+                        if d2 < R * R then
+                            d = Sqr(d2) + 1.0
+                            k = (1.0 - d / R) * p.threat
+                            if k > q.fear then q.fear = k
+                            ' away, plus a bias to keep going the way it was heading
+                            acc = 520 * sc * k
+                            q.fearX = q.fearX + (dx / d) * acc + q.face * acc * 0.35
+                            q.fearY = q.fearY + (dy / d) * acc * 0.8
+                        end if
                     end if
                 end if
             end for
         end if
     end for
+end sub
+
+sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
+    sc = ctx.scale
+    cr = f.cruise
+    ' curiosity: short hover pauses (not while scared or leaving)
+    if f.pauseT > 0 then
+        f.pauseT = f.pauseT - dt
+        cr = cr * 0.3
+    else if f.fear < 0.05 and not f.leaving and f.seen and Rnd(0) < dt * 0.035 * f.curious then
+        f.pauseT = 1.0 + Rnd(0) * 2.5
+    end if
+    ' bold fish linger (slow down) while low over the reef
+    if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
+    if f.leaving then cr = f.cruise * 1.25
+    ' depth target wanders inside the band
+    f.tyT = f.tyT - dt
+    if f.tyT <= 0 then
+        f.ty = f.bandT + Rnd(0) * (f.bandB - f.bandT)
+        f.tyT = 4.0 + Rnd(0) * 7.0
+    end if
+    tvx = f.dir * cr
+    tvy = (f.ty - f.y) * 0.35
+    lim = 0.45 * f.cruise
+    if tvy > lim then tvy = lim
+    if tvy < -lim then tvy = -lim
+    kr = 0.9 * dt
+    if f.dashT > 0 then
+        ' chase: steer hard toward the target
+        t = f.target
+        dx = t.cx - f.cx
+        dy = t.cy - f.cy
+        d = Sqr(dx * dx + dy * dy) + 1.0
+        ds = f.cruise * 2.4
+        tvx = dx / d * ds
+        tvy = dy / d * ds
+        kr = 3.0 * dt
+    end if
+    if kr > 1 then kr = 1
+    f.vx = f.vx + (tvx - f.vx) * kr
+    f.vy = f.vy + (tvy - f.vy) * kr
+    ' schooling: cohesion + alignment with the school, separation
+    if f.school then
+        s = schools[f.schoolKey]
+        if s <> invalid and s.n > 1 then
+            c = f.cohesion
+            f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
+            f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
+        end if
+        minD = f.w * 0.7
+        m2 = minD * minD
+        for each o in ctx.fish
+            if o.schoolKey = f.schoolKey and o.id <> f.id then
+                dx = f.x - o.x
+                dy = f.y - o.y
+                d2 = dx * dx + dy * dy
+                if d2 > 1.0 and d2 < m2 then
+                    d = Sqr(d2)
+                    f.vx = f.vx + (dx / d) * 110 * sc * dt
+                    f.vy = f.vy + (dy / d) * 110 * sc * dt
+                end if
+            end if
+        end for
+    end if
+    ' fear: flee acceleration; fear decays slowly so the burst lasts a moment
+    f.vx = f.vx + f.fearX * dt
+    f.vy = f.vy + f.fearY * dt
+    f.fear = f.fear - dt * 0.6
+    if f.fear < 0 then f.fear = 0.0
+    if f.fear > 0.05 then f.pauseT = 0.0
+    ' small wander
+    f.vx = f.vx + (Rnd(0) - 0.5) * 40 * sc * dt
+    f.vy = f.vy + (Rnd(0) - 0.5) * 30 * sc * dt
+    ' vertical soft limits (none horizontally: fish leave freely)
+    if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 240 * sc * dt
+    if f.y + f.h > f.yBot and f.vy > 0 then f.vy = f.vy - 240 * sc * dt
+    ' speed cap: faster when scared or dashing
+    maxV = f.cruise * (1.5 + 1.3 * f.fear)
+    if f.dashT > 0 then maxV = f.cruise * 2.4
+    v2 = f.vx * f.vx + f.vy * f.vy
+    if v2 > maxV * maxV then
+        v = Sqr(v2)
+        f.vx = f.vx / v * maxV
+        f.vy = f.vy / v * maxV
+    end if
+    ' facing with hysteresis: flip only after a clear, sustained reversal
+    want = f.face
+    if f.vx > 14 * sc then want = 1
+    if f.vx < -14 * sc then want = -1
+    if want <> f.face then
+        f.flipT = f.flipT + dt
+        if f.flipT > 0.45 then
+            f.face = want
+            f.flipT = 0.0
+            ctx.flips = ctx.flips + 1
+            ' a fish that turned around keeps going that way
+            if f.dashT <= 0 then f.dir = want
+        end if
+    else
+        f.flipT = 0.0
+    end if
 end sub
 
 ' ---------- reef scenery (v0.8.0): pre-rendered layers ----------
@@ -1474,6 +1634,13 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     end if
     line = line + " fish=" + stri(ctx.fish.count()).trim()
     line = line + " bubbles=" + stri(bubbleCount).trim()
+    nScared = 0
+    nDash = 0
+    for each f in ctx.fish
+        if f.fear > 0.1 then nScared = nScared + 1
+        if f.dashT > 0 then nDash = nDash + 1
+    end for
+    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " flips=" + stri(ctx.flips).trim()
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
@@ -1539,7 +1706,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.12.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.13.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -1582,7 +1749,7 @@ sub runAquarium()
     ' ---- shared tank state ----
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
-        fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {},
+        fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
         catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
@@ -1744,32 +1911,19 @@ sub runAquarium()
         end if
 
         schools = computeSchools(ctx)
-        scatterCheck(ctx)
+        behaviorPass(ctx, dt)
 
         for i = ctx.fish.count() - 1 to 0 step -1
             f = ctx.fish[i]
             f.age = f.age + dt
             if f.age > f.maxAge then f.leaving = true
 
-            if f.school then
-                schoolSteer(ctx, f, schools, dt)
-                decay = 4 * dt
-                if decay > 1 then decay = 1
-                f.fleeX = f.fleeX * (1 - decay)
-                f.fleeY = f.fleeY * (1 - decay)
-                mvx = f.vx + f.fleeX
-                f.x = f.x + mvx * dt
-                f.y = f.y + (f.vy + f.fleeY) * dt
-                if mvx < -5 then f.dir = -1
-                if mvx > 5 then f.dir = 1
-                spd = Abs(mvx)
-                fy = f.y + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp * 0.4
-            else
-                if not f.leaving and Rnd(0) < dt * 0.03 then f.dir = -f.dir
-                f.x = f.x + f.dir * f.speed * dt
-                spd = f.speed
-                fy = f.baseY + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp
-            end if
+            steerFish(ctx, f, schools, nowS, dt)
+            f.x = f.x + f.vx * dt
+            f.y = f.y + f.vy * dt
+            if not f.seen and f.x > 0 and f.x + f.w < W then f.seen = true
+            spd = Sqr(f.vx * f.vx + f.vy * f.vy)
+            fy = f.y + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp * 0.4
 
             ' swim cycle: frame rate follows swim speed; SetRegion only when
             ' the frame or heading changes (regions are prebuilt, no allocs)
@@ -1778,11 +1932,11 @@ sub runAquarium()
                 f.animPh = f.animPh - nFrames
             end while
             fi = int(f.animPh)
-            fk = (fi + 1) * f.dir
+            fk = (fi + 1) * f.face
             if fk <> f.frame then
                 f.frame = fk
                 bkArt = f.art.buckets[f.bucket]
-                if f.dir = 1 then
+                if f.face = 1 then
                     f.sprite.SetRegion(bkArt.right[fi])
                 else
                     f.sprite.SetRegion(bkArt.left[fi])
@@ -1791,7 +1945,7 @@ sub runAquarium()
 
             ' occasionally blow a bubble from the mouth
             if Rnd(0) < dt * 0.04 then
-                if f.dir = 1 then
+                if f.face = 1 then
                     mx = f.x + f.w * 0.95
                 else
                     mx = f.x + f.w * 0.05
@@ -1799,11 +1953,12 @@ sub runAquarium()
                 spawnBubble(ctx, mx, fy + f.h * 0.45, Rnd(3) - 1)
             end if
 
+            ' off either edge, moving outward (fish come and go freely); a fish
+            ' that has not entered yet is only dropped once it is far out
             gone = false
-            if f.dir = 1 and f.x > W + 10 then gone = true
-            if f.dir = -1 and f.x < -f.w - 10 then gone = true
-            ' a schooler that drifted back the wrong way after leaving
-            if f.leaving and (f.x > W + f.w * 2 or f.x < -f.w * 3) then gone = true
+            if f.x > W + 10 and f.vx > 0 and (f.seen or f.x > W + f.w * 3) then gone = true
+            if f.x < -f.w - 10 and f.vx < 0 and (f.seen or f.x < -f.w * 4) then gone = true
+            if f.age > f.maxAge + 90 and (f.x > W + 10 or f.x < -f.w - 10) then gone = true
             if gone then
                 f.sprite.Remove()
                 f.sprite = invalid
