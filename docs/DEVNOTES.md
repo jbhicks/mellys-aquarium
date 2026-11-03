@@ -9,12 +9,53 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
 
 - Entry points: `RunScreenSaver()` (screensaver) and `RunUserInterface()`
   (channel launch) both call `runAquarium()`.
-- Fish are pre-rendered `roBitmap`s (one per direction) moved as sprites.
-  Since v0.4.1 the art is pooled in `ctx.pool`, keyed by species id x size
-  bucket (`acquireFishArt` / `releaseFishArt`): fish of the same species and
-  bucket share one bitmap pair, entries are ref-counted, unused ones are
-  evicted LRU above `poolMax` (20 entries) and dropped when their species
-  retires. A miss renders the bitmaps (~50–150 draw ops).
+- **Fish (v0.7.0): realistic pre-rendered sprites.** `tools/fish-render`
+  renders each species offline. `make_sheets.py` renders 4 swim frames,
+  downscales them (premultiplied Lanczos) to `TARGET_W`, which is 75-150 px
+  wide at 720p (~6-12% of the screen), and writes `images/fish/<sp>_r.png`
+  plus `<sp>_l.png` (each frame mirrored in place, same phase order). All 22
+  sheets are 1.1 MB PNG and 3.2 MiB decoded.
+  - **Mirroring decision:** Roku's `DrawScaledObject` requires scale > 0, and
+    `DrawTransformedObject` only rotates, so draw-time mirroring isn't
+    supported. Negative scale happens to work in brs-engine, but it's
+    undocumented on device, so it's not used. The default `mirrorMode()` =
+    `"sheets"` loads the pre-flipped `_l` sheets. The fallback `"load"`
+    mirrors `_r` at load time by copying 1-px column regions into a new
+    bitmap (~16 ms per sheet in the simulator). It's also used automatically
+    if an `_l` file fails to load.
+  - **Art sets** (`ctx.artSets`, keyed by sheet name): one per species, shared
+    by every fish of that species. Each holds `depthBuckets()` near (native,
+    z 29-34), mid (0.76x, light water tint, z 21-26) and far (0.54x, stronger
+    blue-green multiplicative tint, slower, z 13-18), times 2 directions, as
+    sheet bitmaps plus one `roRegion` per frame. Mid/far are made once with
+    `DrawScaledObject(..., modulate)` from the full-size sheet.
+  - **Build/rebuild:** startup builds 4 species synchronously. Afterwards
+    every build is a job of single steps (load R, load/mirror L, then one
+    bitmap per bucket x direction, then install), run one step per frame by
+    `artMaintenance` (via `dayMaintenance`). Only one job is in flight.
+  - **Night dimming:** on a light-bucket change each set is rebuilt into NEW
+    bitmaps with the dim factor baked into the modulate color (near = gray
+    modulate, mid/far = tint x light). The fish are re-pointed at install,
+    so there is zero per-frame cost and drawn bitmaps are never modified
+    (OS 16 rule). At full light the near bucket is the loaded PNG itself.
+  - **Bounded memory:** at most `maxLiveSpecies()` = 5 live sets. A new
+    species (every 90-150 s) retires the oldest, whose set is dropped as soon
+    as its last fish leaves (ref-counted). A set is 0.2-1.5 MiB (anthias
+    smallest, moorish idol largest). In the simulator, 4 species are ~3.1
+    MiB, 5-6 sets ~3.7-4.1 MiB, peak 4.6 MiB including the job in flight. The stats line logs
+    `live= artSets= fishArtKiB= peakKiB= artBuilds= artDrops=
+    fishBitmapsCreated= mirror=`, and every build logs its size and the
+    running total. A low-memory warning retires species down to 3.
+  - **Animation:** `f.animPh` advances at `frames x (0.6 + speed x animK)`
+    per second, so the tail beats faster when a fish swims faster. The code
+    only calls `SetRegion` when the frame or heading changes, and the
+    regions are prebuilt, so nothing is allocated per frame.
+  - **Caveat (unverified on device):** generated copies (dim / mid / far /
+    load-mirror) are alpha-blended onto a `Clear(0)` transparent bitmap. If
+    the firmware blends premultiplied, soft fin edges could show a faint
+    dark fringe at night or on far fish. The daytime near bucket is the raw
+    PNG and unaffected. If it shows up, pre-render the dim/far variants
+    offline (zip has room: 1.1 MB of 4 MB).
 - Per frame (v0.4.2 speed pass) the code calls `sprite.MoveTo()` /
   `SetRegion()`, one opaque background blit, and `compositor.DrawAll()`.
   No per-frame line drawing and no per-frame allocation: school aggregates
@@ -23,7 +64,7 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
 - **Render resolution:** `roScreen` is created at 1280x720 (`CreateObject(
   "roScreen", true, 1280, 720)`) and the Roku scales to the output. All
   layout uses `scale = H / 720`, so it's 1.0 now. The startup line
-  `[aquarium] v0.4.2 start screen=WxH ui=... display=...` confirms the size.
+  `[aquarium] v0.7.0 start screen=WxH ui=... display=...` confirms the size.
 - **Background:** blitted with `screen.SetAlphaEnable(false)` +
   `DrawObject`, then alpha back on for `DrawAll()`; the compositor's
   background is `0` (transparent) so it doesn't paint over it (per Roku's
@@ -50,12 +91,22 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   alpha": brs-engine then writes opaque pixels (firmware behavior
   unverified). `DrawLine` scanlines band in the simulator (antialiased
   half-pixel strokes); `DrawRect` is pixel-exact.
-- **Population (v0.6.0):** fish come and go freely: they enter from an edge,
+- **Population (v0.7.0):** fish come and go freely: they enter from an edge,
   swim across and exit (non-schoolers also flip direction now and then).
-  The v0.5.0 turn-around-at-edges behavior was reverted at Joshua's request.
-  Spawn delay is 3-6 s at 12+ fish, 1.5-3 s below 12 and 0.6-1.6 s below 10
-  (cap 14); a fish crosses the screen in ~15-25 s. Art comes from the shared pool, so the extra spawns
-  mostly reuse bitmaps (watch `misses` / `fishBitmapsCreated` in stats).
+  A spawn is one fish, or a group for schoolers (anthias 4-6, tangs 2-3)
+  and butterfly/idol pairs. The group shares heading, depth bucket and
+  roughly speed. Cap 16. Spawn delay is 4-8 s, 2-4 s below 12 fish and
+  0.8-1.8 s below 9. Spawning never creates bitmaps. It only points a new
+  sprite at the species' art set.
+- **Behavior mapping:** the old archetypes map to catalog flags
+  (`fishCatalog()`):
+  - `school: "tight"` is anthias (cohesion 1.0).
+  - `"loose"` is yellow and convict tangs (cohesion 0.35).
+  - `big: true` is parrotfish, which scatters schoolers within one depth
+    bucket.
+  - Slow pickers are butterflies, humuhumu, idol and puffer. The fast
+    cruiser is saddle wrasse.
+  - Schools are keyed per species x depth bucket.
 - **Day/night (v0.6.0):** `dayKeyframes()` defines night / dawn (~6-8am,
   peach→aqua) / day (turquoise, strong rays) / sunset (~5-7:30pm, orange→
   magenta→indigo, warm rays) / night (~8:30pm-5am, indigo + moonbeam),
@@ -66,12 +117,11 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   two full-size 720p bitmaps, and the bitmap drawn this frame is never
   modified. Ray positions and sand speckles are fixed at startup so
   re-renders don't jump.
-- Light bucket (1.0 / 0.8 / 0.6) dims fish at bitmap creation (part of the
-  pool key; old-light entries are dropped on release) and seaweed (rebaked
-  into new strips, 5 frames of sway per tick). Glow level (day / twilight /
+- Light bucket (1.0 / 0.8 / 0.6) dims fish (art sets rebuilt, see Fish)
+  and seaweed (rebaked into new strips, 5 frames of sway per tick). Glow level (day / twilight /
   night) picks the particle look (marine snow by day, bioluminescent
   sparkle at night). On a bucket change, `dayMaintenance` re-skins one
-  thing per frame (seaweed strip chunk, the particle kit, or one fish),
+  thing per frame (seaweed strip chunk, the particle kit, or one art-set step),
   always into NEW bitmaps.
 - **Debug override:** `dayCycleDebug()` returns `{ forceHour, hoursPerSecond }`
   (default `-1, 0` = real clock). Pin a phase with e.g. `forceHour: 23.0`,
@@ -84,10 +134,6 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
   console (telnet :8085). Memory APIs (`GetGeneralMemoryLevel`,
   `roAppMemoryMonitor`) are wrapped in try/catch since a missing member
   function is a runtime error on older firmware.
-- `species` array holds randomized trait bags (HSV color, proportions,
-  stripes/spots, dorsal, tail shape); individuals render from a species with
-  size jitter. Fish spawn at screen edges, sometimes flip direction, and are
-  destroyed off-screen when their `maxAge` expires. Species pool capped at 8.
 
 ## BrightScript gotchas learned (cost us real debugging time)
 

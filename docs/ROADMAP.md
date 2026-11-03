@@ -39,11 +39,35 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 - Scatter response when a large fish passes through a school.
 - Periodic chase event (big fish runs at a school).
 
-## Phase 5 — Realistic fish & living reef
+## Phase 5 — Realistic fish
 
-- **Realistic pre-rendered fish sprites** *(in progress)*: offline-rendered
-  PNG swim frames per Hawaiian species, replacing the on-device procedural
-  fish.
+- **Realistic pre-rendered fish sprites** *(landed in v0.7.0)*: 11 Hawaiian
+  species rendered offline by `tools/fish-render` (3D-shaded bodies, scales,
+  ray-finned translucent fins, full-body swim wave) into 4-frame swim-cycle
+  sheets, replacing the on-device procedural fish. Sized for 720p at ~6-12%
+  of screen width (75-150 px; idol/parrotfish largest, anthias/puffer
+  smallest). Depth buckets (near/mid/far, far smaller and tinted toward the
+  water), swim frame rate tied to swim speed, night dimming baked in.
+
+## Phase 6 — Reef scenery
+
+Same offline 2.5D rendering style as the fish (pre-rendered PNG layers, no
+glow), Hawaiian snorkeling palette: sunlit natural color, no neon.
+
+- **Colorful natural coral**, pre-rendered: branching (finger/cauliflower),
+  brain, plate/table and sea fans.
+- **Lava rock and reef rock layers with depth**: dark basalt boulders and
+  encrusted reef rock, stacked so the reef reads as several planes deep.
+- **Swaying plants, seaweed and anemones** in the same rendered style
+  (pre-rendered sway frames, replacing the flat procedural seaweed).
+- **Foreground / midground / background layers** with fish swimming between
+  them: far fish behind the back reef, near fish passing in front of the
+  midground and behind foreground rocks/coral (compositor z bands).
+- Hawaiian snorkeling palette: turquoise water, sandy bottom, warm sun on
+  the reef by day; no neon or glow effects.
+
+## Phase 7 — Living reef behaviors
+
 - **Trait system per species**: aggression, diet, boldness, schooling, home
   zone, with emergent predator/prey avoidance.
 - **Camouflage octopus**: shifts color/pattern to match the reef, flashes and
@@ -55,6 +79,8 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 - **Rare visitors**: green sea turtle, spotted eagle ray, reef shark.
 - **Bottom dwellers and night behavior**: moray, garden eels, crab; fish
   sleep in the reef at night while nocturnal hunters emerge.
+- **Caustics**: animated sunlight caustics rippling over the sand and reef
+  (pre-rendered tiles, daytime only).
 
 ## Art direction notes
 
@@ -63,6 +89,9 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   and the neon orbs/rainbow plankton. Daytime particles are now faint
   neutral marine snow, and night has a sparse, subtle blue-green
   bioluminescent sparkle.
+- **Fish size:** on-screen fish are ~6-12% of screen width at 720p
+  (v0.7.0 sheets are downscaled from the renderer output in
+  `tools/fish-render/make_sheets.py`).
 - **Fish come and go freely:** they enter from an edge, swim across and
   exit. The v0.5.0 turn-around-at-edges behavior was reverted in v0.6.0,
   and faster low-population respawn keeps the tank lively.
@@ -92,9 +121,15 @@ and the `roCompositor`, the same bag of tricks the original SereneScreen used.
   low-population respawn. Awaiting on-device check.
 - [ ] v0.6.1 — halos and neon orbs removed (art direction); marine snow by
   day, sparse blue-green bioluminescence at night. Awaiting on-device check.
-- [ ] Next visual features: caustics, neon coral
-- [ ] Phase 2 — swim animation frames
-- [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0)
+- [ ] v0.7.0 — Phase 5: realistic pre-rendered fish sprites (11 species,
+  4-frame swim cycles, pre-flipped left sheets, near/mid/far depth buckets,
+  night dimming baked per light bucket); procedural fish code removed.
+  Awaiting on-device check.
+- [ ] Next: Phase 6 reef scenery (coral, lava/reef rock layers, rendered
+  plants/anemones, fg/mid/bg layers), then Phase 7 behaviors + caustics
+- [x] Phase 2 — swim animation frames (landed with the v0.7.0 sprites)
+- [ ] Phase 3 — coral/rocks (sand + rays landed in v0.4.0; coral and rock
+  now planned as Phase 6 reef scenery)
 - [ ] Phase 4 — more interactions (schooling/scatter/bubbles landed in v0.4.0)
 
 ## Known issues

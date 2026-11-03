@@ -2,13 +2,18 @@
 
 An open aquarium screensaver for Roku, inspired by the SereneScreen Marine
 Aquarium classic (Roku's "Aquatic Life" screensaver, retiring Dec 1, 2026).
-Everything is drawn procedurally at runtime — no copyrighted assets.
+No copyrighted assets: all art is procedural (math only).
 
-Fish are procedurally generated: each "species" gets randomized colors (HSV),
-body proportions, tail shape, optional stripes, spots, and a dorsal fin, and
-individuals are rendered with their own size jitter. Fish swim in from the
-screen edges, occasionally change direction, and leave the tank when their
-time is up; new species drift into the gene pool every half minute or so.
+Fish (v0.7.0) are 11 Hawaiian reef species (yellow tang, moorish idol,
+humuhumu, raccoon and ornate butterflyfish, saddle wrasse, parrotfish,
+anthias, stripebelly puffer, convict and achilles tangs) pre-rendered
+offline by `tools/fish-render` into 4-frame swim-cycle sprite sheets
+(`images/fish/`, right-facing plus pre-flipped left-facing). On the Roku they
+are only moved and frame-stepped: anthias school tightly, tangs loosely,
+parrotfish scatter schools, butterflies travel in pairs, and fish swim in
+from the edges and leave freely. Three depth layers (near / mid / far, far
+smaller and tinted toward the water), a day/night cycle from local time
+with fish dimmed at night, bubbles, marine snow and night bioluminescence.
 
 Built on the classic 2D API (`roScreen` + `roCompositor`) so it runs both on
 real Roku hardware and in the [brs-engine](https://github.com/lvcabral/brs-engine)
@@ -19,6 +24,10 @@ simulator.
 - `manifest` — channel manifest (screensaver entry, HD/FHD)
 - `source/main.brs` — the whole screensaver (`RunScreenSaver` / `RunUserInterface`)
 - `images/` — generated icons and splash screens (`tools/make_images.py`)
+- `images/fish/` — fish sprite sheets `<species>_r.png` / `<species>_l.png`
+- `tools/fish-render/` — offline fish renderer (see its README) and
+  `make_sheets.py`, which renders, downscales to on-screen size and writes
+  `images/fish/`
 - `tools/package.py` — builds `dist/aquarium.zip` for sideloading
 - `tools/make_images.py` — regenerates the PNG art
 
@@ -33,6 +42,10 @@ npx brs-node dist/aquarium.zip -a 100
 
 # package for sideload
 python tools/package.py
+
+# regenerate fish sprite sheets (Python 3 + numpy, Pillow, scipy)
+cd tools/fish-render && python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python make_sheets.py        # render 4 frames -> downscale -> ../../images/fish
 ```
 
 ## Install on a Roku
