@@ -1539,7 +1539,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.12.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.12.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
