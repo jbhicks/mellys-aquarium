@@ -55,6 +55,7 @@ def _reachable(ip, port=80, timeout=1.0):
 def _discover():
     # scan the /24 for ECP and pick the Streaming Stick 4K (3830X)
     import concurrent.futures
+
     def probe(i):
         ip = "192.168.1.%d" % i
         if _reachable(ip, 8060, 0.35):
@@ -62,11 +63,15 @@ def _discover():
             if "3830" in info or "Streaming Stick 4K" in info:
                 return ip
         return None
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=128) as ex:
-        for hit in ex.map(probe, range(1, 255)):
-            if hit:
-                return hit
-    return None
+        hits = [hit for hit in ex.map(probe, range(1, 255)) if hit]
+    # Prefer one that actually accepts installs; a second Roku with
+    # developer mode off must not shadow the real target.
+    for ip in hits:
+        if _reachable(ip, 80, 0.5):
+            return ip
+    return hits[0] if hits else None
 
 
 IP = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "192.168.1.158"
@@ -83,6 +88,7 @@ if len(sys.argv) <= 1 or sys.argv[1].startswith("-"):
             print("discovered Roku at", IP)
 
 deadline = time.time() + WAIT
+next_scan = time.time() + 30
 while True:
     dev = _dev_enabled(IP)
     if dev is True and _reachable(IP):
@@ -98,7 +104,8 @@ while True:
         sys.exit(2)
     print("waiting for developer mode on %s (Ctrl+C to stop) ..." % IP)
     time.sleep(10)
-    if not _reachable(IP, 8060, 0.6):
+    if time.time() >= next_scan or not _reachable(IP, 8060, 0.6):
+        next_scan = time.time() + 30
         found = _discover()
         if found and found != IP:
             IP = found
