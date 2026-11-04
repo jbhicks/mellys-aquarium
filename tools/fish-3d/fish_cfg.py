@@ -25,4 +25,8 @@ SPECIES = {
     "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),
     # anthias / saddle_wrasse / cleaner_wrasse have no viable CC-BY sculpt:
     # they get procedural loft bodies (loft_body.py, below)
+    # bottom dwellers (v0.22.0): procedural src art (gen_bottom_dwellers.py)
+    "moray": dict(loft=True, src="moray.jpg", thick=1.0, cell=(232, 76)),
+    "garden_eel": dict(loft=True, src="garden_eel.jpg", thick=0.9, cell=(60, 70)),
+    "crab": dict(loft=True, src="crab.jpg", thick=1.4, cell=(92, 58)),
 }

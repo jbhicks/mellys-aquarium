@@ -379,6 +379,19 @@ Plant fixes + caustics (v0.12.0), done:
   device fps pending. **Device: 33.1 fps** (Nov 3 evening, Melly's Roku
   3830X at FHD, night phase; v0.18.0-v0.20.0 verified by proxy through
   this build on the same tank config).
+- [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item) in
+  progress. Art: procedural src bakes on the magenta key
+  (`gen_bottom_dwellers.py`; the image-gen tool is out of budget, so the
+  moray/garden eel/crab are synthesized side profiles), then through the
+  standard prep+loft pipeline; moray and crab sheets built. BlenderKit
+  surveyed for a third-party fish library: catalog is mostly
+  royalty-free/proprietary, not usable for our open pipeline - Sketchfab
+  finds + lofts remain the toolchain. Still to do: engine behaviors
+  (moray peeks from a mid-reef crevice, more at night; garden eels as a
+  retired colony on the sand with a retract-on-predator state; crab
+  patrolling the sand floor; at night fish bed down and the cap drops).
+  Garden eels will use a colony design rather than swim sheets (their
+  vertical ribbon silhouette reads wrong through the fish pipeline).
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).
