@@ -525,8 +525,11 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.15.0 | #13 | 6:43 PM | Cleaning station, diet-driven feeding | **33** |
 | v0.16.0 | #14 | 7:02 PM | Territory and hiding; real sun times; deeper palette | **33** |
 | v0.17.0 | #15 | 7:43 PM | Rare visitors: honu, hihimanu, mano | **unverified** (installed 7:47 PM) |
-| v0.18.0 | — | Nov 3 | Octopus and shark removed; turtle and ray remain | — (pending) |
-| v0.18.1 | — | Nov 3 | Yellow tang via the 3D pipeline (sculpt + photo skin) | — (pending) |
+| v0.18.0 | — | Nov 3 | Octopus and shark removed; turtle and ray remain | — |
+| v0.18.1 | — | Nov 3 | Yellow tang via the 3D pipeline (sculpt + photo skin) | — |
+| v0.19.0 | — | Nov 3 | The fleet pass: five more species 3D-rendered | — |
+| v0.20.0 | — | Nov 3 | Procedural body lofts: the whole fleet is 3D fish | — |
+| v0.21.0 | -- | Nov 3 | Turn-through animation | **33.1** (device verify: v0.18-v0.20 ride along) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 

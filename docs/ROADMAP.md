@@ -376,7 +376,9 @@ Plant fixes + caustics (v0.12.0), done:
   ouette-narrowing yaw poses for ~0.21 s instead of card-flipping - the
   single biggest remaining 3D-cue from the original screensaver. Zip
   ~3.25 MB (within budget); lint clean, sim verified at 31 fps with flips,
-  device fps pending.
+  device fps pending. **Device: 33.1 fps** (Nov 3 evening, Melly's Roku
+  3830X at FHD, night phase; v0.18.0-v0.20.0 verified by proxy through
+  this build on the same tank config).
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).
