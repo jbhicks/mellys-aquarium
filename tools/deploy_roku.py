@@ -2,9 +2,10 @@
 Windows Credential Manager (service "roku_dev", account "api"). Never prints
 the password.
 
-Usage: python tools/deploy_roku.py [ip]
-With no argument it tries 192.168.1.158, then discovers the Streaming Stick
-4K (3830X) on the LAN if DHCP moved it.
+Usage: python tools/deploy_roku.py [ip] [--wait[=MINUTES]]
+With no IP it tries 192.168.1.158, then scans the /24 for Melly's
+Streaming Stick Plus (model-number 3830R). --wait polls for the Roku /
+developer mode and deploys automatically (default 30 minutes).
 """
 import keyring
 import socket
@@ -24,7 +25,9 @@ def _device_info(ip, timeout=4):
         def g(tag):
             m = re.search(r"<%s>(.*?)</%s>" % (tag, tag), x, re.S)
             return m.group(1).strip() if m else ""
-        return g("model-name") + " " + g("friendly-device-name")
+        return "%s|%s|%s" % (
+            g("model-number"), g("model-name"), g("friendly-device-name")
+        )
     except Exception:
         return ""
 
@@ -53,42 +56,61 @@ def _reachable(ip, port=80, timeout=1.0):
 
 
 def _discover():
-    # scan the /24 for ECP and pick the Streaming Stick 4K (3830X)
+    # Scan the /24 for ECP and pick Melly's Streaming Stick Plus 3830R.
+    # Match the exact model-number: the Bedroom Roku is a 3820R2 and must
+    # never be a deploy target (v0.21.2 nearly installed onto it).
     import concurrent.futures
 
     def probe(i):
         ip = "192.168.1.%d" % i
         if _reachable(ip, 8060, 0.35):
             info = _device_info(ip, 3)
-            if "3830" in info or "Streaming Stick 4K" in info:
+            model = info.split("|")[0].upper()
+            if model == "3830R" or "melly" in info.lower():
                 return ip
         return None
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=128) as ex:
         hits = [hit for hit in ex.map(probe, range(1, 255)) if hit]
-    # Prefer one that actually accepts installs; a second Roku with
-    # developer mode off must not shadow the real target.
+    # Prefer one that actually accepts installs.
     for ip in hits:
         if _reachable(ip, 80, 0.5):
             return ip
     return hits[0] if hits else None
 
 
-IP = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "192.168.1.158"
-WAIT = 1800 if "--wait" in sys.argv[1:] else 0
-if len(sys.argv) <= 1 or sys.argv[1].startswith("-"):
-    if not _reachable(IP):
+EXPLICIT = len(sys.argv) > 1 and not sys.argv[1].startswith("-")
+IP = sys.argv[1] if EXPLICIT else "192.168.1.158"
+WAIT = 0
+for arg in sys.argv[1:]:
+    if arg == "--wait":
+        WAIT = 1800
+    elif arg.startswith("--wait="):
+        try:
+            WAIT = max(0, int(arg.split("=", 1)[1]) * 60)
+        except ValueError:
+            print("--wait=MINUTES expects an integer")
+            sys.exit(2)
+if not EXPLICIT:
+    info = _device_info(IP) if _reachable(IP, 8060, 0.6) else ""
+    is_target = (
+        info.split("|")[0].upper() == "3830R" or "melly" in info.lower()
+    )
+    if not is_target:
         found = _discover()
-        if not found:
-            print("Roku not reachable at %s and no Streaming Stick 4K found" % IP)
-            if not WAIT:
-                sys.exit(1)
-        else:
+        if found:
             IP = found
-            print("discovered Roku at", IP)
+            print("discovered Melly's Roku at", IP)
+        elif not WAIT:
+            print("Melly's Roku (Streaming Stick Plus 3830R) is not on the LAN.")
+            print("It is USB-powered by the LG TV, so if that TV is off the Roku")
+            print("has no power and no network. Turn the TV/Roku on and rerun this")
+            print("script, or pass its IP explicitly.")
+            sys.exit(1)
 
 deadline = time.time() + WAIT
 next_scan = time.time() + 30
+ticks = 0
 while True:
     dev = _dev_enabled(IP)
     if dev is True and _reachable(IP):
@@ -100,9 +122,15 @@ while True:
             print("choose 'Enable developer mode', accept, and let it reboot. Then rerun")
             print("this script (it rediscovers the IP if DHCP moves it).")
         else:
-            print("timed out waiting for Roku %s to accept installs" % IP)
+            print("timed out waiting for Melly's Roku (Streaming Stick Plus 3830R).")
+            print("It is USB-powered by the LG TV; turn that TV on and rerun.")
         sys.exit(2)
-    print("waiting for developer mode on %s (Ctrl+C to stop) ..." % IP)
+    if ticks % 6 == 0:
+        if dev is False:
+            print("waiting for developer mode on %s (Ctrl+C to stop) ..." % IP)
+        else:
+            print("waiting for Melly's Roku (3830R) on the LAN (Ctrl+C to stop) ...")
+    ticks += 1
     time.sleep(10)
     if time.time() >= next_scan or not _reachable(IP, 8060, 0.6):
         next_scan = time.time() + 30

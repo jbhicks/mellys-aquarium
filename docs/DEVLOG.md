@@ -552,6 +552,15 @@ flicker. Verified in the sim by tracking a school across frames: nose follows
 displacement. The Roku was offline when v0.21.2 was built, so the device deploy
 is pending.
 
+While trying to deploy, the discovery code at first matched the **Bedroom
+Roku** (`192.168.1.244`, model 3820R2) because its name contains "Streaming
+Stick 4K". That is a different box with developer mode off; Melly's Roku is
+the **3830R** and was absent from the LAN entirely (it is USB-powered by the
+LG TV, so it loses power when the TV is off). Discovery now keys on
+`model-number == 3830R` (or a friendly name containing "Melly") and refuses to
+target the 3820R2. `deploy_roku.py` also reports `developer-enabled=false`
+with the on-device re-enable sequence instead of a bare curl failure.
+
 ---
 
 ## 19. Version timeline

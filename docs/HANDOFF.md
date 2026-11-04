@@ -309,11 +309,18 @@ machine. Steps:
    A success page contains "Install Success" (or "Identical to previous
    version" if nothing changed).
 
-   **DHCP moves the Roku.** On Nov 3 the Streaming Stick moved from
-   `192.168.1.158` to `192.168.1.244`. Use `python tools/deploy_roku.py`
-   with no argument: it tries `.158`, then scans the /24 for a 3830X /
-   Streaming Stick 4K and deploys to it. `tools/read_device_stats.py [ip]`
-   takes the same address.
+   **DHCP moves the Roku.** Melly's Roku is a **Streaming Stick Plus
+   3830R**; its last known address was `192.168.1.158`. Use
+   `python tools/deploy_roku.py` with no argument: it tries `.158`, then
+   scans the /24 for **model-number 3830R** (or a friendly name
+   containing "Melly") and deploys to it. Do **not** target the Bedroom
+   Roku (`192.168.1.244`, model 3820R2) — it is a different device and
+   has developer mode off. `tools/read_device_stats.py [ip]` takes an
+   explicit address.
+
+   **If Melly's Roku is missing entirely**, the Roku is USB-powered by
+   the LG TV: when the TV is off, the Roku has no power and no network.
+   Turn the LG TV/Roku on; the script will find the new DHCP address.
 
    **Developer mode can be off.** If ECP answers but port 80 is closed,
    check `http://<ip>:8060/query/device-info`: `<developer-enabled>false`
@@ -322,8 +329,9 @@ machine. Steps:
    Right, choose "Enable developer mode", accept, and let it reboot. If
    it asks for a new password, update the `roku_dev` / `api` entry in
    Windows Credential Manager. `python tools/deploy_roku.py --wait`
-   polls for up to 30 minutes and deploys automatically once the device
-   accepts installs (it rediscovers the IP after the reboot).
+   polls for up to 30 minutes (`--wait=MINUTES` to change that) and
+   deploys automatically once the right device accepts installs (it
+   rediscovers the IP after the reboot).
    `python tools/deploy_roku.py` exits with code 2 and prints these
    steps when developer mode is off. If neither port 80 (installer) nor
    8085 (debug console) answers anywhere, the Roku is off or off the
