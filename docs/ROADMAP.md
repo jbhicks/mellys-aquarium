@@ -391,6 +391,14 @@ Plant fixes + caustics (v0.12.0), done:
   and in the sim (edge fish face inward). Zip 3,227,707 B; lint clean;
   **device 33.1 fps**. Known follow-up: the yellow tang turn sheet has an
   opaque magenta fringe from fin UVs sampling the keyed background.
+- [x] v0.21.2 — the local sim was still serving a stale v0.21.0 zip (the
+  nose-left build); `tools/package.py` now copies each build into
+  `tools/sim/web/aquarium.zip`. Also removed the last tail-first moment:
+  the facing flip used to wait 0.45 s of sustained reversal while the fish
+  already moved the new way; it now flips as soon as `|vx| > 14*sc`, with
+  the 0.21 s turn lock preventing flicker. Sim-verified (nose follows
+  displacement). Zip 3,227,810 B; Roku was offline at build time, so the
+  device deploy is pending.
 - [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item) in
   progress. The procedural bottom-dweller sheets (moray, garden eel,
   crab) came out malformed — lofts collapse to a wisp, the crab is a

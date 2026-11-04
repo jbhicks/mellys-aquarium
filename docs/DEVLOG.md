@@ -534,6 +534,24 @@ to a wisp and the crab is a blob — so they were pulled from `images/fish` and
 are not shipped. The generators and configs stay in `tools/fish-3d` for the
 Phase 7 art pass.
 
+### 18g. The stale local sim (v0.21.2)
+
+After the v0.21.1 deploy, Joshua still saw backward fish in the **local**
+aquarium. The art and engine were fine: the browser sim was serving its own
+copy, `tools/sim/web/aquarium.zip`, which was still the **v0.21.0** build
+(nose-left) because nothing copied `dist/aquarium.zip` into it. The TV had
+v0.21.1. `tools/package.py` now syncs the web copy on every build, so the
+local page can never silently regress to an older zip.
+
+One real tail-first moment remained in the engine: the facing flip waited for
+0.45 s of *sustained* reversal while the fish was already travelling the new
+way, so every turn showed the fish backing up for almost half a second before
+the turn animation started. The flip is now immediate when the fish is clearly
+moving the other way (`|vx| > 14 * sc`); the 0.21 s turn lock still prevents
+flicker. Verified in the sim by tracking a school across frames: nose follows
+displacement. The Roku was offline when v0.21.2 was built, so the device deploy
+is pending.
+
 ---
 
 ## 19. Version timeline
@@ -572,6 +590,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.20.0 | — | Nov 3 | Procedural body lofts: the whole fleet is 3D fish | — |
 | v0.21.0 | -- | Nov 3 | Turn-through animation | **33.1** (device verify: v0.18-v0.20 ride along) |
 | v0.21.1 | -- | Nov 3 | Fix backwards swimming: mirror every 3D sheet back to nose-right | **33.1** |
+| v0.21.2 | -- | Nov 3 | Immediate facing flip; auto-sync the local sim zip | pending (Roku offline) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 

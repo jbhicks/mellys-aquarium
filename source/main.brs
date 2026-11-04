@@ -1028,24 +1028,24 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         f.vx = f.vx / v * maxV
         f.vy = f.vy / v * maxV
     end if
-    ' facing with hysteresis: flip only after a clear, sustained reversal
+    ' Facing must follow the direction of travel immediately. The old 0.45 s
+    ' confirmation delay made every turn show the fish tail-first for almost
+    ' half a second while its velocity had already reversed (v0.21.2).
+    ' Threshold + the 0.21 s turn lock still keep it from flickering.
     want = f.face
     if f.vx > 14 * sc then want = 1
     if f.vx < -14 * sc then want = -1
-    if want <> f.face then
-        f.flipT = f.flipT + dt
-        if f.flipT > 0.45 then
-            f.face = want
-            f.flipT = 0.0
-            ctx.flips = ctx.flips + 1
-            ' a fish that turned around keeps going that way
-            if f.dashT <= 0 then f.dir = want
-            ' turn-through animation: flash through the yaw poses (v0.21.0)
-            ta = turnArtFor(ctx, f.artKey)
-            if ta <> invalid then
-                f.turnT = 0.21
-                f.turnArt = ta
-            end if
+    if want <> f.face and f.turnT <= 0 then
+        f.face = want
+        f.flipT = 0.0
+        ctx.flips = ctx.flips + 1
+        ' a fish that turned around keeps going that way
+        if f.dashT <= 0 then f.dir = want
+        ' turn-through animation: flash through the yaw poses (v0.21.0)
+        ta = turnArtFor(ctx, f.artKey)
+        if ta <> invalid then
+            f.turnT = 0.21
+            f.turnArt = ta
         end if
     else
         f.flipT = 0.0
@@ -3378,7 +3378,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.21.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.21.2 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name

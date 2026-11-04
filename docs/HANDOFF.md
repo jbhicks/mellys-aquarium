@@ -308,6 +308,13 @@ machine. Steps:
    ```
    A success page contains "Install Success" (or "Identical to previous
    version" if nothing changed).
+
+   **DHCP moves the Roku.** On Nov 3 the Streaming Stick moved from
+   `192.168.1.158` to `192.168.1.244`. Use `python tools/deploy_roku.py`
+   with no argument: it tries `.158`, then scans the /24 for a 3830X /
+   Streaming Stick 4K and deploys to it. `tools/read_device_stats.py [ip]`
+   takes the same address. If neither port 80 (installer) nor 8085
+   (debug console) answers anywhere, the Roku is off or off the network.
 4. Launch and verify:
    ```powershell
    curl.exe -s -X POST http://192.168.1.158:8060/launch/dev
@@ -343,7 +350,7 @@ running since about 2:30 PM on Nov 2.
 |---|---|---|
 | fps on Melly's Roku | 33 (the cap) | **33.1 at v0.21.1** (FHD, night) |
 | fps in brs-node | — | 29–33 by day (with visitors), 33 at night |
-| zip | ≤ 3.5 MB | **3,227,707 B** at v0.21.1 |
+| zip | ≤ 3.5 MB | **3,227,810 B** at v0.21.2 |
 | live species | 5 (4 during a visit) | |
 | fish cap | 16 (13 during a visit) | |
 | scenery decoded | — | 5290 KiB day / 4830 KiB night |

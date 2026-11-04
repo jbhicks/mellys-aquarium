@@ -1,9 +1,10 @@
 """Reads the aquarium debug console (192.168.1.158:8085) until two
 [aquarium] stats lines arrive; reconnects while the channel boots."""
 import socket
+import sys
 import time
 
-IP = "192.168.1.158"
+IP = sys.argv[1] if len(sys.argv) > 1 else "192.168.1.158"
 t0 = time.time()
 buf = b""
 while time.time() - t0 < 150:
