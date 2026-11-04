@@ -57,21 +57,27 @@ for i, (im, box) in enumerate(zip(frames, by_box)):
     sheet.alpha_composite(content, (x, y))
     print("frame %d: content %dx%d at cell (%d,%d)" % (i, w, h, x - i * CELL_W, y))
 
-left = sheet.transpose(Image.FLIP_LEFT_RIGHT)
-# repo convention: _r faces RIGHT (nose right). The renderer orients the
-# mesh nose to -Y which reads nose-LEFT on screen, so the mirrored copy is
-# the right-facing one: swap the save targets (v0.21.1 fix). Sheets are
-# palette-quantized for zip room (same as the turn sheets).
+def mirror_each(img, n):
+    """Mirror every frame in place, preserving frame order.
+
+    A whole-sheet FLIP_LEFT_RIGHT also reverses the cell order; for a swim
+    cycle that plays the tail wave backwards (v0.21.1).
+    """
+    w, h = img.size
+    cw = w // n
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for i in range(n):
+        cell = img.crop((i * cw, 0, (i + 1) * cw, h))
+        out.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (i * cw, 0))
+    return out
 
 
-def save_quantized(img, path):
-    q = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE,
-                     dither=Image.Dither.FLOYDSTEINBERG)
-    q.save(path, optimize=True)
-
-
-right_png = os.path.join(out_dir, outname + "_r.png")
-left_png = os.path.join(out_dir, outname + "_l.png")
-save_quantized(left.convert("RGBA"), right_png)
-save_quantized(sheet.convert("RGBA"), left_png)
+# The renderer orients the mesh nose-LEFT. Repo convention: _r faces RIGHT
+# (nose right), so _r is the per-frame mirror; _l is the render as-is.
+# Keep swim sheets RGBA (not palette) so both facings have the same color
+# quality; the turn sheets are the only ones quantized.
+right_png = os.path.join(outdir_species, outname + "_r.png")
+left_png = os.path.join(outdir_species, outname + "_l.png")
+mirror_each(sheet, NFRAME).save(right_png, optimize=True)
+sheet.save(left_png, optimize=True)
 print("wrote", right_png, "and", left_png)

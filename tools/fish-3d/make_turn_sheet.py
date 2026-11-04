@@ -47,19 +47,34 @@ for i, (im, b) in enumerate(zip(frames, boxes)):
     sheet.alpha_composite(content, (cx, cy))
     print("turn frame %d: %dx%d at (%d,%d)" % (i, w, h, cx - i * CELL_W, cy))
 
-left = sheet.transpose(Image.FLIP_LEFT_RIGHT)
+def mirror_each(img, n):
+    """Mirror every frame in place, preserving frame order.
+
+    A whole-sheet FLIP_LEFT_RIGHT also reverses the cell order, which would
+    play the yaw poses 85/58/28 instead of 28/58/85 (v0.21.1).
+    """
+    w, h = img.size
+    cw = w // n
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for i in range(n):
+        cell = img.crop((i * cw, 0, (i + 1) * cw, h))
+        out.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (i * cw, 0))
+    return out
+
 
 def save_quantized(img, path):
     # palette-quantize for zip room (the repo already does this for other
     # sheets): octree on RGBA keeps an alpha-aware 256-color map
-    q = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE,
-                     dither=Image.Dither.FLOYDSTEINBERG)
+    q = img.convert("RGBA").quantize(
+        colors=256, method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.FLOYDSTEINBERG)
     q.save(path, optimize=True)
 
-# repo convention: _r faces RIGHT; the renders are nose-left, so the
-# mirrored copy is the right-facing sheet (v0.21.1 fix)
+
+# Renders are nose-LEFT; _r must face RIGHT, and the poses must stay in
+# 28/58/85 order, so mirror each cell rather than the whole sheet.
 rp = os.path.join("images", "fish", "turn_" + sp + "_r.png")
 lp = os.path.join("images", "fish", "turn_" + sp + "_l.png")
-save_quantized(left.convert("RGBA"), rp)
-save_quantized(sheet.convert("RGBA"), lp)
+save_quantized(mirror_each(sheet, 3), rp)
+save_quantized(sheet, lp)
 print("wrote", rp, "and", lp)

@@ -384,8 +384,13 @@ Plant fixes + caustics (v0.12.0), done:
   in `_r`; every rebuilt sheet was mirrored. `fix_facing.py` swaps each
   `_r`/`_l` pair (turn sheets too) and the sheet makers now save the
   mirrored render as `_r`. Turn playback now uses the sheet of the old
-  heading from pose 0. Verified against pre-3D art and in the sim (edge
-  fish face inward). Zip 3,248,703 B; lint clean; **device 33.1 fps**.
+  heading from pose 0. The swap also exposed whole-sheet mirroring
+  reversing cell order (tail wave played backwards; yaw poses ran
+  85/58/28) - `fix_sheet_order.py` rebuilds `_r` as a per-frame mirror of
+  `_l`, and the makers use `mirror_each()`. Verified against pre-3D art
+  and in the sim (edge fish face inward). Zip 3,227,707 B; lint clean;
+  **device 33.1 fps**. Known follow-up: the yellow tang turn sheet has an
+  opaque magenta fringe from fin UVs sampling the keyed background.
 - [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item) in
   progress. The procedural bottom-dweller sheets (moray, garden eel,
   crab) came out malformed — lofts collapse to a wisp, the crab is a

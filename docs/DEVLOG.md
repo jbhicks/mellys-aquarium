@@ -514,6 +514,20 @@ A turn-playback index bug went with it: the old code played the mirrored poses
 heading from pose 0 onward. Verified against the pre-3D art (both now face
 right) and in the sim: edge fish face inward. Device: **v0.21.1, 33.1 fps**.
 
+The swap exposed a second, subtler bug. Both sheet makers mirrored with a
+whole-sheet `FLIP_LEFT_RIGHT`, which mirrors each cell **and reverses the cell
+order**. On a 6-frame swim loop that plays the tail wave backwards (another
+"swimming backwards" cue); on the 3-frame turn sheet it runs the yaw poses
+85/58/28, so the fish widens instead of narrowing through the turn.
+`fix_sheet_order.py` rebuilds every `_r` as a *per-frame* mirror of `_l` (which
+is the renderer's own order), and the makers now use a `mirror_each()` helper.
+Swim sheets stay RGBA on both facings so a turn does not change color quality;
+only the turn sheets are palette-quantized.
+
+Known small defect: the yellow tang's turn sheet has an opaque magenta fringe
+(the fins' UVs sample the keyed background when the body yaws). It is a
+skin/UV fix, not a facing fix, and is left for the next art pass.
+
 The procedural bottom-dweller sheets (moray, garden eel, crab) that landed in
 the v0.22.0 prep commit turned out malformed when rendered — the lofts collapse
 to a wisp and the crab is a blob — so they were pulled from `images/fish` and
