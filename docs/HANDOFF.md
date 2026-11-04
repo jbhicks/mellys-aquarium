@@ -313,8 +313,21 @@ machine. Steps:
    `192.168.1.158` to `192.168.1.244`. Use `python tools/deploy_roku.py`
    with no argument: it tries `.158`, then scans the /24 for a 3830X /
    Streaming Stick 4K and deploys to it. `tools/read_device_stats.py [ip]`
-   takes the same address. If neither port 80 (installer) nor 8085
-   (debug console) answers anywhere, the Roku is off or off the network.
+   takes the same address.
+
+   **Developer mode can be off.** If ECP answers but port 80 is closed,
+   check `http://<ip>:8060/query/device-info`: `<developer-enabled>false`
+   means the dev installer is disabled, and no remote tool can turn it
+   back on. On the Roku press Home x3, Up x2, Right, Left, Right, Left,
+   Right, choose "Enable developer mode", accept, and let it reboot. If
+   it asks for a new password, update the `roku_dev` / `api` entry in
+   Windows Credential Manager. `python tools/deploy_roku.py --wait`
+   polls for up to 30 minutes and deploys automatically once the device
+   accepts installs (it rediscovers the IP after the reboot).
+   `python tools/deploy_roku.py` exits with code 2 and prints these
+   steps when developer mode is off. If neither port 80 (installer) nor
+   8085 (debug console) answers anywhere, the Roku is off or off the
+   network.
 4. Launch and verify:
    ```powershell
    curl.exe -s -X POST http://192.168.1.158:8060/launch/dev
