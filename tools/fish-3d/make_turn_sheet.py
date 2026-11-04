@@ -56,8 +56,10 @@ def save_quantized(img, path):
                      dither=Image.Dither.FLOYDSTEINBERG)
     q.save(path, optimize=True)
 
+# repo convention: _r faces RIGHT; the renders are nose-left, so the
+# mirrored copy is the right-facing sheet (v0.21.1 fix)
 rp = os.path.join("images", "fish", "turn_" + sp + "_r.png")
 lp = os.path.join("images", "fish", "turn_" + sp + "_l.png")
-save_quantized(sheet.convert("RGBA"), rp)
-save_quantized(left.convert("RGBA"), lp)
+save_quantized(left.convert("RGBA"), rp)
+save_quantized(sheet.convert("RGBA"), lp)
 print("wrote", rp, "and", lp)

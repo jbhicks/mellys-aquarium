@@ -58,10 +58,20 @@ for i, (im, box) in enumerate(zip(frames, by_box)):
     print("frame %d: content %dx%d at cell (%d,%d)" % (i, w, h, x - i * CELL_W, y))
 
 left = sheet.transpose(Image.FLIP_LEFT_RIGHT)
-right_png = os.path.join(outdir_species, outname + "_r.png")
-left_png = os.path.join(outdir_species, outname + "_l.png")
-# NOTE: repo convention (see HANDOFF): the _r file is what the renderer
-# outputs (nose left, matching the old sheet); _l is mirrored in place.
-sheet.save(right_png)
-left.save(left_png)
+# repo convention: _r faces RIGHT (nose right). The renderer orients the
+# mesh nose to -Y which reads nose-LEFT on screen, so the mirrored copy is
+# the right-facing one: swap the save targets (v0.21.1 fix). Sheets are
+# palette-quantized for zip room (same as the turn sheets).
+
+
+def save_quantized(img, path):
+    q = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE,
+                     dither=Image.Dither.FLOYDSTEINBERG)
+    q.save(path, optimize=True)
+
+
+right_png = os.path.join(out_dir, outname + "_r.png")
+left_png = os.path.join(out_dir, outname + "_l.png")
+save_quantized(left.convert("RGBA"), right_png)
+save_quantized(sheet.convert("RGBA"), left_png)
 print("wrote", right_png, "and", left_png)

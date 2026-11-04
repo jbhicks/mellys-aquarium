@@ -379,19 +379,26 @@ Plant fixes + caustics (v0.12.0), done:
   device fps pending. **Device: 33.1 fps** (Nov 3 evening, Melly's Roku
   3830X at FHD, night phase; v0.18.0-v0.20.0 verified by proxy through
   this build on the same tank config).
+- [x] v0.21.1 — fix backwards swimming. The 3D renderer orients the mesh
+  nose-left, but the repo convention (swim.py, PROMPTS.md) is nose-right
+  in `_r`; every rebuilt sheet was mirrored. `fix_facing.py` swaps each
+  `_r`/`_l` pair (turn sheets too) and the sheet makers now save the
+  mirrored render as `_r`. Turn playback now uses the sheet of the old
+  heading from pose 0. Verified against pre-3D art and in the sim (edge
+  fish face inward). Zip 3,248,703 B; lint clean; **device 33.1 fps**.
 - [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item) in
-  progress. Art: procedural src bakes on the magenta key
-  (`gen_bottom_dwellers.py`; the image-gen tool is out of budget, so the
-  moray/garden eel/crab are synthesized side profiles), then through the
-  standard prep+loft pipeline; moray and crab sheets built. BlenderKit
-  surveyed for a third-party fish library: catalog is mostly
-  royalty-free/proprietary, not usable for our open pipeline - Sketchfab
-  finds + lofts remain the toolchain. Still to do: engine behaviors
-  (moray peeks from a mid-reef crevice, more at night; garden eels as a
-  retired colony on the sand with a retract-on-predator state; crab
-  patrolling the sand floor; at night fish bed down and the cap drops).
-  Garden eels will use a colony design rather than swim sheets (their
-  vertical ribbon silhouette reads wrong through the fish pipeline).
+  progress. The procedural bottom-dweller sheets (moray, garden eel,
+  crab) came out malformed — lofts collapse to a wisp, the crab is a
+  blob — so they were removed from `images/fish` and are not shipped;
+  `gen_bottom_dwellers.py` and the configs remain for a proper art pass
+  (AI image gen is out of budget; Commons photos are too cluttered to
+  key). BlenderKit surveyed: catalog is mostly royalty-free/proprietary,
+  not usable for our open pipeline - Sketchfab CC-BY + lofts remain the
+  toolchain. Still to do: source art that survives the pipeline, then
+  engine behaviors (moray peeks from a mid-reef crevice, more at night;
+  garden eels as a colony on the sand with a retract-on-predator state;
+  crab patrolling the sand floor; at night fish bed down and the cap
+  drops). Garden eels will use a colony design rather than swim sheets.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

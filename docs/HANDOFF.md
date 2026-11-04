@@ -213,7 +213,10 @@ The start line prints the version, the screen size and the sun times
    `scaledSheet`, `artJobStep`). Swap the new one in and release the old one.
    Spread the work over frames.
 2. **roScreen cannot mirror.** Ship pre-flipped `_l` sheets. Load-time
-   mirroring doubles peak memory.
+   mirroring doubles peak memory. Convention: **`_r` faces right (nose
+   right)**, `_l` is its mirror. The 3D renderer draws nose-left, so the
+   sheet makers must save the **mirrored** render as `_r`. Getting this
+   backwards shipped a whole fleet of backward-swimming fish (v0.21.1).
 3. **Alpha only.** No blend modes or shaders. Bake glow, haze and tints offline
    or once at startup.
 4. **Texture memory is w × h × 4 bytes**, regardless of PNG size. Budget the
@@ -334,13 +337,13 @@ running since about 2:30 PM on Nov 2.
   - check that the **TV's USB port** keeps powering the stick when idle;
   - check that the Roku's **system screensaver is Aquarium, not "Black"**.
 
-## 8. Budgets and current numbers (v0.18.0)
+## 8. Budgets and current numbers (v0.21.1)
 
 | Metric | Budget | Current |
 |---|---|---|
-| fps on Melly's Roku | 33 (the cap) | 33 through v0.16.0; **v0.17.0 unverified** |
+| fps on Melly's Roku | 33 (the cap) | **33.1 at v0.21.1** (FHD, night) |
 | fps in brs-node | — | 29–33 by day (with visitors), 33 at night |
-| zip | ≤ 3.5 MB | **3,155,673 B** after the v0.18.0 removals (was 3,401,823 at v0.17.0) |
+| zip | ≤ 3.5 MB | **3,248,703 B** at v0.21.1 |
 | live species | 5 (4 during a visit) | |
 | fish cap | 16 (13 during a visit) | |
 | scenery decoded | — | 5290 KiB day / 4830 KiB night |

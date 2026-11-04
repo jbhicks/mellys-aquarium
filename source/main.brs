@@ -3378,7 +3378,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.21.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.21.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3615,10 +3615,12 @@ sub runAquarium()
                     tfi = int(k * 3)
                     if tfi > 2 then tfi = 2
                     if f.face = -1 then
+                        ' was facing right: play the right-facing poses
+                        ' rotating away, then the swim cycle takes over
                         f.sprite.SetRegion(ta.right[tfi])
                     else
-                        ' turning back: play the mirrored, reversed poses
-                        f.sprite.SetRegion(ta.left[2 - tfi])
+                        ' was facing left: the mirrored poses, rotating away
+                        f.sprite.SetRegion(ta.left[tfi])
                     end if
                 else
                     f.turnT = 0.0

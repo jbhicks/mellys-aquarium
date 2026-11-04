@@ -493,6 +493,33 @@ every facing flip the fish plays the three poses over ~0.21 s before
 handing back to the swim cycle on frame 0 of the new heading. All 12
 species have turn art.
 
+### 18f. The fish swam backwards (v0.21.1)
+
+Joshua caught it in one line: **"all the fish are now swimming backwards."**
+He was right, and the bug was in the art, not the engine.
+
+The repo's convention, set back in `tools/fish-photo/swim.py` and recorded in
+`PROMPTS.md`, is that source art faces **right** and the `_r` sheet is saved
+**unmirrored (nose right)**. The new 3D renderer orients each mesh nose-to-−Y,
+which reads as nose-**left** on screen, and the sheet maker was writing that
+render straight into `_r` — so every species rebuilt through the 3D pipeline
+was mirrored. The engine maps `face = 1` (moving right) to the `_r` sheet, so
+the whole 3D fleet swam tail-first while the older visitor art looked fine.
+
+The fix is deliberately boring: `fix_facing.py` swaps every `_r`/`_l` pair in
+`images/fish` (turn sheets included), and `make_sheet.py` / `make_turn_sheet.py`
+now save the **mirrored** render as `_r` so regenerated sheets are correct.
+A turn-playback index bug went with it: the old code played the mirrored poses
+`2 - tfi` when turning from left; it now plays the sheet matching the *old*
+heading from pose 0 onward. Verified against the pre-3D art (both now face
+right) and in the sim: edge fish face inward. Device: **v0.21.1, 33.1 fps**.
+
+The procedural bottom-dweller sheets (moray, garden eel, crab) that landed in
+the v0.22.0 prep commit turned out malformed when rendered — the lofts collapse
+to a wisp and the crab is a blob — so they were pulled from `images/fish` and
+are not shipped. The generators and configs stay in `tools/fish-3d` for the
+Phase 7 art pass.
+
 ---
 
 ## 19. Version timeline
@@ -530,6 +557,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.19.0 | — | Nov 3 | The fleet pass: five more species 3D-rendered | — |
 | v0.20.0 | — | Nov 3 | Procedural body lofts: the whole fleet is 3D fish | — |
 | v0.21.0 | -- | Nov 3 | Turn-through animation | **33.1** (device verify: v0.18-v0.20 ride along) |
+| v0.21.1 | -- | Nov 3 | Fix backwards swimming: mirror every 3D sheet back to nose-right | **33.1** |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 
