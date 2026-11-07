@@ -11,3 +11,15 @@ tools/fish-3d/build/
 tools/sim/web/lib/
 tools/sim/web/assets/
 tools/sim/web/aquarium.zip
+
+# reverse-engineering toolchain and targets (large, downloaded)
+tools/re/ghidra/
+tools/re/jdk/
+tools/re/jdk.zip
+tools/re/proj/
+tools/re/targets/
+tools/re/*.zip
+tools/re/innoextract.exe
+tools/re/ghidra_out.txt
+build/gltf/
+/ghidra_out.txt

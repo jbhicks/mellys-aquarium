@@ -840,6 +840,64 @@ third-party dependency, and it would cost the "open, owned outright,
 sideloadable" goal. Not recommended, but not hand-waved either. §18r
 measures it rather than guessing.)
 
+### 18s. Reverse-engineering the original: what Marine Aquarium actually is
+
+Joshua's question was the right one: if the original drew 3D on this same
+hardware, what exactly is it doing? Rather than argue, we took it apart.
+
+**The target.** SereneScreen offers a free demo of Marine Aquarium from
+their own site, and it has two builds. The `Crystal` build (the "wireframe"
+edition that reveals the polygon skeletons) imports **DDRAW, DSOUND and
+WINMM** - DirectDraw and DirectSound, no 3D API at all: a *software*
+renderer. The real-time build, `MarineAquarium3.scr` (7 MB, Inno Setup
+packaged), imports **`d3d9.dll` and `Direct3DCreate9`** - the original is
+**Direct3D 9**, not OpenGL. (Roku's licensed port is the OpenGL ES one;
+that is Roku's porting work, not the original's design.)
+
+**The asset pipeline, straight out of the strings.** Their scene is
+LightWave models exported as DirectX `.x` meshes - `Starfish.x`,
+`SeaFan2.x`, `MorayEel.x`, `FeatherDuster.x`, `Gorgonia.x`, `Clam1.x`,
+`Cave.x`, `Cavefloor.x`, `Barnacles.x`, `WhiteCoral.x`, `Shadows.x` - and
+the string `// DirectX file: d:\fish\objects\bkgrnd.x` gives away the
+authoring path.
+
+**Animation is done with named mesh parts.** The binary carries mesh names
+that describe the rig: `Mesh_SeaFanL` / `Mesh_SeaFanR` (the two halves of
+a sea fan so it can sway), `Mesh_MorayOpen` / `Mesh_MorayEel` (a moray's
+head and body), `Mesh_FeatherdusterRetr` (the retracted state),
+`Mesh_Mantle1..3` (a clam's three mantle parts), `Mesh_Shadows`,
+`Mesh_cavefloor`. So a creature is several meshes animated against each
+other, not one deforming mesh.
+
+**The light is a baked texture that scrolls.** `Lightplay.dds` is a
+DirectDraw surface carrying the animated light, and the Crystal build also
+carries `lightplaydist.x`, `tankdistance.x` and `bkgrnd.x` - a *distance
+field of the tank*, used for depth-dependent effects (haze, caustics,
+refraction). The Crystal build's mesh format has per-vertex colours
+(`nVertexColors`, `MeshVertexColors`), so the body gradients live in the
+geometry.
+
+That is the technique list, and most of it we can and do re-create in our
+own pipeline:
+
+| Their technique | Ours |
+|---|---|
+| LightWave meshes, photo-projected skins | CC-BY sculpts + our own projected skins (v0.18-v0.25) |
+| One consistent underwater light rig | done (v0.24.2) |
+| Scrolling baked "light play" texture | our drifting caustics + light shafts (v0.12, v0.24.0) |
+| Distance field of the tank for depth effects | our depth buckets and haze (v0.9) |
+| Per-part meshes animated against each other | our analytic swim wave + caudal lag (v0.25.0) |
+| Per-vertex colours for body gradients | our baked countershading (v0.9) |
+| D3D9 / GLES real-time 3D | baked sprite sheets, because the Roku channel API exposes no GL (see §18q, §18r) |
+
+The Ghidra decompile of `MarineAquarium3.scr` is next: the render loop, the
+shader setup and the fish vertex animation, read from the decompiler
+rather than guessed at. Toolchain, all in `tools/re/`: a portable JDK,
+Ghidra 12.2 headless, `innoextract` (so we unpack the installer rather
+than run it), and `strings_of.py` for the asset scan.
+
+---
+
 ### 18r. The device finally ran v0.25.1 - and the platform got probed
 
 **Device.** Melly's Roku came back on the LAN at `192.168.1.158` and

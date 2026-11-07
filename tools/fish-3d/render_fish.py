@@ -248,7 +248,7 @@ uvs.active_render = True
 # take the body's colour, and give them their own material: a translucent
 # membrane with visible fin rays. Real fins are thin and glow when the sun
 # is behind them; painted body texture does not.
-if os.environ.get("FISH_FIN") and not os.environ.get("FISH_FLAT"):
+if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.environ.get("FISH_FLAT"):
     IW = img.size[0]
     IH = img.size[1]
     px = np.empty(IW * IH * 4, dtype=np.float32)
@@ -278,6 +278,64 @@ if os.environ.get("FISH_FIN") and not os.environ.get("FISH_FLAT"):
         vhi_i = vhi[ui]
         outside = (v < vlo_i - 0.004) | (v > vhi_i + 0.004)
         n_out = int(outside.sum())
+
+        # ---- v0.26.0: export the rest pose for the WebGL build ----
+        # FISH_GLTF=1 writes a .glb with the mesh in its rest pose, the
+        # planar skin UVs and the skin texture packed in. Two values ride
+        # along in a vertex colour attribute so the shader does not need
+        # to know Blender's axes: r = "this vertex is fin geometry",
+        # g = "how far along the body it is" (0 at the nose, 1 at the
+        # tail). The swim wave is analytic, so the same maths that baked
+        # six frames for the Roku can run continuously in a vertex shader.
+        if os.environ.get("FISH_GLTF"):
+            try:
+                # s = how far along the body this vertex is (0 nose, 1 tail);
+                # the same measure the swim wave uses
+                s_here = (coords[:, 1] - ymin) / (ymax - ymin)
+                attr = fish.data.color_attributes.new(
+                    name="fin_s", type="BYTE_COLOR", domain="POINT")
+                for i in range(len(fish.data.vertices)):
+                    flag = 1.0 if outside[i] else 0.0
+                    attr.data[i].color = (flag, float(s_here[i]), 0.0, 1.0)
+                print("FISH_GLTF: vertex attribute fin_s written")
+            except Exception as e:
+                print("FISH_GLTF: color attribute failed:", e)
+
+        if os.environ.get("FISH_GLTF"):
+            try:
+                glb_dir = os.path.join(root, "build", "gltf")
+                if not os.path.isdir(glb_dir):
+                    os.makedirs(glb_dir)
+                glb_path = os.path.join(glb_dir, "%s.glb" % sp)
+                bpy.ops.object.select_all(action="DESELECT")
+                fish.select_set(True)
+                bpy.context.view_layer.objects.active = fish
+                want = dict(
+                    filepath=glb_path,
+                    export_format="GLB",
+                    export_cameras=False,
+                    export_lights=False,
+                    export_yup=True,
+                    export_apply=False,
+                    export_texcoords=True,
+                    export_normals=True,
+                    export_materials="EXPORT",
+                    export_colors=True,
+                    export_animations=False,
+                    export_image_format="AUTO",
+                    use_selection=True,
+                )
+                # the exporter's argument names moved around between Blender
+                # versions, so pass only what this build actually has
+                have = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
+                if "export_selected" in have:
+                    want["export_selected"] = True
+                    want.pop("use_selection", None)
+                bpy.ops.export_scene.gltf(**{k: v for k, v in want.items() if k in have})
+                print("FISH_GLTF: wrote", glb_path)
+            except Exception as e:
+                print("FISH_GLTF: export failed:", e)
+
         if n_out > 0:
             v_new = np.clip(v, vlo_i, vhi_i)
             for li, lp in enumerate(fish.data.loops):
