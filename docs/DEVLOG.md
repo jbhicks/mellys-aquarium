@@ -711,6 +711,30 @@ of them differ. All 24 sheets in the repo pass. `compare_sheet.py` builds
 an old (git HEAD) vs new contact sheet per species, and `render_fleet.py`
 re-renders the whole fleet and rebuilds both the swim and turn sheets.
 
+### 18m. v0.24.2 — the fleet gets the reef's light, and a wet skin
+
+The whole fleet was re-rendered with `FISH_RIG=scene`: the sun overhead
+(where the reef's shafts come from), a soft cool fill on the flank
+instead of a studio key from the camera side, and a warm bounce off the
+sand. Before, every fish was lit like a portrait against a blue backdrop,
+which is exactly why they read as stickers. Now the light agrees with the
+water they swim in.
+
+`FISH_MAT=1` adds the material pass:
+
+- **Subsurface.** Our "fins" are the body's silhouette extended (the
+  planar projection maps the whole mesh to one side photo), so thin
+  geometry picks up the subsurface and the body barely does. The fins
+  glow warm the way a real fin does when the sun is behind it.
+- **Roughness breakup.** A wet body is not a uniform gloss. A noise
+  texture drives the roughness, so the scales catch the light unevenly and
+  the highlight breaks up instead of sitting as one plastic band.
+- Specular dropped to 0.22 so it reads as wet skin, not chrome.
+
+The light shafts were reworked at the same time: they now enter from
+above the top edge of the frame as wide beams that fade with depth,
+instead of starting inside the picture like plumes.
+
 ---
 
 ## 19. Version timeline

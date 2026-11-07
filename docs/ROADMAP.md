@@ -264,7 +264,7 @@ render. We cannot ship that on BrightScript, so the job is to reproduce its
 |---|---|---|
 | Real 3D geometry, bodies that deform and breathe | yes | **done** — all 12 species are 3D (7 CC-BY sculpts, 5 procedural lofts), with a spine wave + pitch lean + yaw breathing |
 | Photo textures projected onto the body | yes (LightWave) | **done** — planar side projection; multi-view would be better |
-| One consistent underwater light on the fish | yes | **done for the fish** (sun key + top sun + blue-green bounce); the *reef* is a separate 2.5D render, so the two do not share a rig yet |
+| One consistent underwater light on the fish | yes | **done** (v0.24.2: the whole fleet is rendered with the reef's rig — sun overhead, cool flank fill, warm sand bounce — plus subsurface and a wet-sheen roughness breakup) |
 | Silhouette narrowing through a turn | yes | **done** (v0.21.0 yaw poses) |
 | Caustics playing over the sand | yes | **done** (v0.12.0, drifting tiles) |
 | Light shafts that move with the water | yes | **done** (v0.24.0, drifting shaft sprites) |
@@ -273,9 +273,10 @@ render. We cannot ship that on BrightScript, so the job is to reproduce its
 | A camera that drifts | yes | **not done** — our view is locked |
 | Bubbles, swaying plants, day/night, schooling | yes | **done** (and our day/night cycle is richer than the original's) |
 
-The next techniques to take: a drifting camera (parallax between the baked
-background and the sprite layers), fish crossing the foreground, and a
-shared light rig between the reef render and the fish render.
+The next techniques to take: fish crossing the foreground (nothing swims
+in front of the foreground rocks yet), and a drifting camera — blocked for
+now, because the background is one baked bitmap and the foreground rocks
+are anchored to the screen edges, so a pan would show their seams.
 
 ## Art direction notes
 
