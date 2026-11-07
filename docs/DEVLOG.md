@@ -1,6 +1,6 @@
 # Building a Hawaiian reef for a Roku stick: the Aquarium dev log
 
-*One long day, Monday, Nov 2, 2026, from 10:42 AM to about 8 PM Arizona time (MST). Seventeen versions and fifteen stacked pull requests. A tank that went from math-drawn ovals to a photo-real reef with turtles, an octopus and a shark.*
+*One long day, Monday, Nov 2, 2026, from 10:42 AM to about 8 PM Arizona time (MST) - and then five more days of it, as the tank went from math-drawn ovals to a photo-real reef with turtles, an octopus and a shark, and the reef itself learned to sleep.*
 
 Joshua Hicks owns this project and is its art director. He tested every build on a real TV and sent back short, sharp feedback ("Atari-looking", "too hot pink", "that's OK for sunset"). The dev team wrote the code, generated the art and pushed builds to the Roku. This is the story of how the software grew, what went wrong, and what we learned about drawing a living reef on a $30 streaming stick.
 
@@ -837,7 +837,75 @@ frames.
 (For the record: there is a third path - WebAssembly C/C++ on Roku, which
 a community project demonstrated - but it is a certification gamble, a
 third-party dependency, and it would cost the "open, owned outright,
-sideloadable" goal. Not recommended, but not hand-waved either.)
+sideloadable" goal. Not recommended, but not hand-waved either. §18r
+measures it rather than guessing.)
+
+### 18r. The device finally ran v0.25.1 - and the platform got probed
+
+**Device.** Melly's Roku came back on the LAN at `192.168.1.158` and
+took the install first try. v0.25.1 runs there at **33.2 fps** (the cap),
+with 13 fish across 5 live species, 97 sprites, ~10 MB of art, `memLevel
+=normal`, `memLimitPct=2`, ~480 MB free, `gcOrphaned=0`. So the 1.5x
+bigger near-bucket sheets cost nothing we can see - the cap still holds.
+
+That is the first device-verified build since v0.21.1, and it clears nine
+versions of backlog (v0.21.2 through v0.25.1) at once.
+
+**Probing the platform.** Joshua asked whether we could reverse-engineer
+how Roku's 3D OpenGL layer works, so the answer had to be measured rather
+than argued. `tools/probe/` now does that, on the user's own hardware:
+
+- `probe.py` installs a tiny channel that tries to create a list of
+  components and prints the verdict. A component that does not exist
+  raises a runtime error and ends the channel, so the probe prints "TRY"
+  before each attempt and keeps a cursor in the device registry to resume.
+- `bench.py` measures the interpreter's throughput and tries a video
+  player.
+- `video_test.py` takes video playback one step at a time.
+- `check_install.py` / `console_dump.py` are the install and console tools.
+
+The results:
+
+| Probe | Result |
+|---|---|
+| `roScreen3D` | **does not exist** - the lead from the 2019 Roku forum post is a dead end |
+| `roGLContext`, `roShader`, `roGLTexture` | **do not exist** |
+| `roVideoPlayer` | exists, even in the screensaver context (but see below) |
+| `roSGScreen`, `roCompositor`, `roAudioPlayer`, `roDeviceInfo` | exist |
+
+So no 3D or GL surface is exposed to a channel on this firmware. The 3D
+path is closed at the scripting layer, exactly as Roku's docs say; the
+original's OpenGL app is a native binary we cannot ship or call.
+
+**How fast is the interpreter?** A tight float loop runs at **675,675
+iterations/second** on the 3830X (about 4M flops/sec). A software 3D
+renderer needs roughly a million flops *per frame* at 320x180, so a
+BrightScript renderer would manage about a frame per second, and
+`wasm2brs` - which runs a WebAssembly interpreter *written in
+BrightScript* - would be far slower again. That route is measured dead
+for real-time, which is a much better answer than "probably too slow".
+
+**Video.** Roku's screensaver rules say a screensaver "should not ...
+require ... video playback", and `roVideoPlayer` is on the prohibited
+components list. The component can still be created, but the modern API
+is a content list, not `SetUri` - the simulator's type stub found the real
+members in seconds. Even so, a streamed video loop would trade away the
+live behaviours (population churn, day/night, reactions) that make the
+tank feel alive, and the screensaver rules are against it.
+
+**On the tools Joshua suggested.** REA (`morluto/rea`) is a real and
+capable agent-driven reverse-engineering harness (Ghidra/Hopper/IDA plus
+binary and traffic analysis) and is a legitimate way to study the
+firmware on hardware we own. Its payoff for *this* project is small,
+though: the thing we would learn is how Roku's renderer works, and we
+still could not call it from a BrightScript channel. The one line worth
+drawing is that our own art must stay our own - lifting Sachs' models or
+Roku's assets out of their binaries would be copying, not re-creating,
+and it would forfeit the whole point of an aquarium we own. The Roku
+*simulator* turned out to be genuinely useful, in the opposite way from
+expected: it is the fastest oracle for the documented API surface
+(`roVideoPlayer`'s real members in one grep), which is exactly what you
+want before touching the device.
 
 ---
 
@@ -882,6 +950,12 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.22.1 | -- | Nov 6 | Night rework: fish slow and hug the reef but keep swimming (parking read as broken) | pending (Roku offline) |
 | v0.23.0 | -- | Nov 6 | Fish cast shadows on the sand, so they sit in the water | pending (Roku offline) |
 | v0.24.0 | -- | Nov 7 | Drifting light shafts; the tang's turn sheet re-rendered with a real skin | pending (Roku offline) |
+| v0.24.1 | -- | Nov 7 | Burst-and-glide swimming; the sheet maker's facing was inverted and is fixed | pending (Roku offline) |
+| v0.24.2 | -- | Nov 7 | The whole fleet re-rendered with the reef's light rig and a wet-sheen material | pending (Roku offline) |
+| v0.24.3 | -- | Nov 7 | Bigger near fish; shadows that scale with them | pending (Roku offline) |
+| v0.24.4 | -- | Nov 7 | A much subtler clock | pending (Roku offline) |
+| v0.25.0 | -- | Nov 7 | The caudal fin lags the peduncle | pending (Roku offline) |
+| v0.25.1 | -- | Nov 7 | Scale relief and mottling on the skin | **33.2** (device) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 
