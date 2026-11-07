@@ -735,6 +735,18 @@ The light shafts were reworked at the same time: they now enter from
 above the top edge of the frame as wide beams that fade with depth,
 instead of starting inside the picture like plumes.
 
+### 18n. v0.24.3 — bigger fish, and shadows that scale with them
+
+The near depth bucket went from 1.0x to 1.22x. The sheets are unchanged
+(the engine scales each bucket at art-set build time), so this is free in
+zip terms, and the fish now read as animals in the tank rather than as
+small cut-outs in a big empty water column. The cost is texture memory:
+the near bucket's sheets are 1.5x the pixels.
+
+`fish_shadow.png` now has two rows — a small one (130x48) and a big one
+(196x66) — so a big fish casts a big shadow. The engine picks the row by
+the fish's width and the alpha level by its height above the sand.
+
 ---
 
 ## 19. Version timeline

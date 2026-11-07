@@ -101,7 +101,7 @@ end function
 ' near fish (21-34) in front of it but behind the foreground rocks (36+).
 function depthBuckets() as object
     return [
-        { name: "near", scale: 1.0, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
+        { name: "near", scale: 1.22, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
         { name: "mid", scale: 0.76, tint: &HDCEAF2FF, speed: 0.85, z: 22, weight: 35 },
         { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 9, weight: 25 }
     ]
@@ -760,6 +760,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             animK: 1.0 / (55.0 * sc * bk.speed),
             shadow: invalid,
             shadowLvl: -1,
+            shadowBig: false,
             sprite: invalid
         }
         if not atEdge then f.seen = true
@@ -1393,15 +1394,18 @@ end sub
 ' the sand under it. That single cue is what stops the fish reading as
 ' stickers pasted on the background.
 '
-' fish_shadow.png holds four cells of the same soft ellipse at four alpha
-' levels. The engine picks the level by how high the fish is above the
-' sand (a fish near the sand casts a dark shadow, a high fish a faint one)
-' and uses the faintest level at night, when there is no sun to cast one.
+' fish_shadow.png holds two rows of cells: a small row (130x48) and a big
+' row (196x66), each with the same soft ellipse at five alpha levels. The
+' engine picks the level by how high the fish is above the sand (a fish
+' near the sand casts a dark shadow, a high fish a faint one) and the row
+' by the fish's width, so the shadow scales with the animal casting it.
+' The faintest level is used at night, when there is no sun to cast one.
 ' The shadow sprite sits at z 7: above the caustic layer (z 6) so it
 ' darkens the light on the sand, and below the mid reef (z 15) so the reef
 ' still hides the shadow where the reef is in front of it.
 sub initFishShadows(ctx as object)
     ctx.shadowRegs = []
+    ctx.shadowRegsBig = []
     ctx.shadowBytes = 0
     bm = sceneBitmap("fish_shadow.png")
     if bm = invalid then
@@ -1411,11 +1415,19 @@ sub initFishShadows(ctx as object)
     w = bm.GetWidth()
     h = bm.GetHeight()
     n = int(w / ctx.shadowCellW)
+    if n > ctx.shadowLevels then n = ctx.shadowLevels
     for i = 0 to n - 1
         ctx.shadowRegs.push(CreateObject("roRegion", bm, i * ctx.shadowCellW, 0, ctx.shadowCellW, ctx.shadowCellH))
     end for
+    bw = int(w / ctx.shadowBigW)
+    if bw > 0 and h >= ctx.shadowCellH + ctx.shadowBigH then
+        y0 = h - ctx.shadowBigH
+        for i = 0 to bw - 1
+            ctx.shadowRegsBig.push(CreateObject("roRegion", bm, i * ctx.shadowBigW, y0, ctx.shadowBigW, ctx.shadowBigH))
+        end for
+    end if
     ctx.shadowBytes = bitmapBytes(bm)
-    print "[aquarium] shadows: "; ctx.shadowRegs.count(); " levels"
+    print "[aquarium] shadows: "; ctx.shadowRegs.count(); " levels, big row="; ctx.shadowRegsBig.count()
 end sub
 
 function sceneSpriteCount(ctx as object) as integer
@@ -3578,7 +3590,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        shadowRegs: [], shadowCellW: 130, shadowCellH: 48, shadowBytes: 0,
+        shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0,
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
@@ -3840,7 +3852,19 @@ sub runAquarium()
                 ' keep the shadow under the fish and fade it with height
                 if f.shadow <> invalid then
                     sy = ctx.H * 0.82
-                    f.shadow.MoveTo(int(f.x + f.w * 0.5 - ctx.shadowCellW * 0.5), int(sy - ctx.shadowCellH * 0.5))
+                    ' the shadow scales with the fish: big fish get the
+                    ' big row of cells
+                    big = f.w > 118 * scale
+                    if big and ctx.shadowRegsBig.count() > 0 then
+                        sw = ctx.shadowBigW
+                        sh = ctx.shadowBigH
+                        regs = ctx.shadowRegsBig
+                    else
+                        sw = ctx.shadowCellW
+                        sh = ctx.shadowCellH
+                        regs = ctx.shadowRegs
+                    end if
+                    f.shadow.MoveTo(int(f.x + f.w * 0.5 - sw * 0.5), int(sy - sh * 0.5))
                     lvl = 4
                     if ctx.lightBucket < 2 then
                         hAbove = sy - f.cy
@@ -3854,9 +3878,10 @@ sub runAquarium()
                             lvl = 3
                         end if
                     end if
-                    if lvl <> f.shadowLvl then
+                    if lvl <> f.shadowLvl or big <> f.shadowBig then
                         f.shadowLvl = lvl
-                        f.shadow.SetRegion(ctx.shadowRegs[lvl])
+                        f.shadowBig = big
+                        f.shadow.SetRegion(regs[lvl])
                     end if
                 end if
             end if

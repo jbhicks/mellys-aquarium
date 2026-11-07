@@ -27,29 +27,43 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, "images", "scenery", "fish_shadow.png")
 
 CELL_W, CELL_H = 130, 48
+SMALL_W, SMALL_H = 130, 48
+BIG_W, BIG_H = 196, 66
 ALPHAS = [0.62, 0.44, 0.30, 0.16, 0.04]
 SS = 3  # supersample, then downscale for a soft edge
 
 
-def cell(alpha):
-    w, h = CELL_W * SS, CELL_H * SS
-    ys, xs = np.mgrid[0:h, 0:w]
-    cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+def cell(alpha, w, h):
+    W, H = w * SS, h * SS
+    ys, xs = np.mgrid[0:H, 0:W]
+    cx, cy = (W - 1) / 2.0, (H - 1) / 2.0
     # slightly squashed ellipse, 2.6:1, with a soft quadratic falloff
-    r = np.sqrt(((xs - cx) / (w * 0.46)) ** 2 + ((ys - cy) / (h * 0.44)) ** 2)
+    r = np.sqrt(((xs - cx) / (W * 0.46)) ** 2 + ((ys - cy) / (H * 0.44)) ** 2)
     a = np.clip(1.0 - r * r, 0.0, 1.0) ** 1.6
     a = a * alpha
-    rgb = np.zeros((h, w, 3), np.float32)
+    rgb = np.zeros((H, W, 3), np.float32)
     rgb[..., 2] = 26  # a touch of blue: shadows in water are not black
     out = np.dstack([rgb, a * 255.0]).astype(np.uint8)
-    im = Image.fromarray(out, "RGBA")
-    return im.resize((CELL_W, CELL_H), Image.LANCZOS)
+    im = Image.fromarray(out)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def strip(w, h):
+    im = Image.new("RGBA", (w * len(ALPHAS), h), (0, 0, 0, 0))
+    for i, a in enumerate(ALPHAS):
+        im.alpha_composite(cell(a, w, h), (i * w, 0))
+    return im
 
 
 def main():
-    sheet = Image.new("RGBA", (CELL_W * len(ALPHAS), CELL_H), (0, 0, 0, 0))
-    for i, a in enumerate(ALPHAS):
-        sheet.alpha_composite(cell(a), (i * CELL_W, 0))
+    # row 0: small fish, row 1: big fish. The engine picks the row by the
+    # fish's width, so the shadow scales with the animal casting it.
+    small = strip(SMALL_W, SMALL_H)
+    big = strip(BIG_W, BIG_H)
+    sheet = Image.new("RGBA", (max(small.size[0], big.size[0]),
+                               small.size[1] + big.size[1]), (0, 0, 0, 0))
+    sheet.alpha_composite(small, (0, 0))
+    sheet.alpha_composite(big, (0, small.size[1]))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     sheet.save(OUT, optimize=True)
     print("wrote", OUT, sheet.size, os.path.getsize(OUT), "bytes")
