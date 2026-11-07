@@ -758,6 +758,8 @@ sub spawnFish(ctx as object, atEdge as boolean)
             frame: 0,
             animPh: Rnd(0) * fishFrames(),
             animK: 1.0 / (55.0 * sc * bk.speed),
+            shadow: invalid,
+            shadowLvl: -1,
             sprite: invalid
         }
         if not atEdge then f.seen = true
@@ -767,6 +769,11 @@ sub spawnFish(ctx as object, atEdge as boolean)
             reg = art.left[0]
         end if
         f.sprite = ctx.compositor.NewSprite(int(f.x), int(f.y), reg, bk.z + Rnd(6) - 1)
+        ' a shadow on the sand under the fish (near and mid fish only: the
+        ' far ones are behind the reef and never reach the sand)
+        if ctx.shadowRegs.count() > 0 and b < 2 then
+            f.shadow = ctx.compositor.NewSprite(int(f.x), int(ctx.H * 0.82), ctx.shadowRegs[2], 7)
+        end if
         set.refs = set.refs + 1
         ctx.nextId = ctx.nextId + 1
         f.id = ctx.nextId
@@ -1303,7 +1310,38 @@ sub initScenery(ctx as object)
         end for
     end if
     initCaustics(ctx)
+    initFishShadows(ctx)
     print "[aquarium] scenery: baked="; ctx.sceneBaked.count(); " items="; ctx.sceneItems.count(); " sprites="; sceneSpriteCount(ctx); " sceneKiB="; int(sceneBytes(ctx) / 1024)
+end sub
+
+' ---------- fish shadows (v0.23.0) ----------
+' The reef is lit from almost overhead, so a fish throws a soft shadow onto
+' the sand under it. That single cue is what stops the fish reading as
+' stickers pasted on the background.
+'
+' fish_shadow.png holds four cells of the same soft ellipse at four alpha
+' levels. The engine picks the level by how high the fish is above the
+' sand (a fish near the sand casts a dark shadow, a high fish a faint one)
+' and uses the faintest level at night, when there is no sun to cast one.
+' The shadow sprite sits at z 7: above the caustic layer (z 6) so it
+' darkens the light on the sand, and below the mid reef (z 15) so the reef
+' still hides the shadow where the reef is in front of it.
+sub initFishShadows(ctx as object)
+    ctx.shadowRegs = []
+    ctx.shadowBytes = 0
+    bm = sceneBitmap("fish_shadow.png")
+    if bm = invalid then
+        print "[aquarium] shadows: FAILED to load fish_shadow.png"
+        return
+    end if
+    w = bm.GetWidth()
+    h = bm.GetHeight()
+    n = int(w / ctx.shadowCellW)
+    for i = 0 to n - 1
+        ctx.shadowRegs.push(CreateObject("roRegion", bm, i * ctx.shadowCellW, 0, ctx.shadowCellW, ctx.shadowCellH))
+    end for
+    ctx.shadowBytes = bitmapBytes(bm)
+    print "[aquarium] shadows: "; ctx.shadowRegs.count(); " levels"
 end sub
 
 function sceneSpriteCount(ctx as object) as integer
@@ -2711,7 +2749,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx)
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + ctx.shadowBytes
 end function
 
 sub notePeak(ctx as object)
@@ -3329,9 +3367,13 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         if f.nocturnal then nNoct = nNoct + 1
     end for
     line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim()
-    ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
-    ' + clock) plus the opaque background blit
-    spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
+    ' draws/frame: compositor sprites (fish + their shadows + bubbles +
+    ' particles + scenery + clock) plus the opaque background blit
+    nShadow = 0
+    for each f in ctx.fish
+        if f.shadow <> invalid then nShadow = nShadow + 1
+    end for
+    spriteN = ctx.fish.count() + nShadow + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
     if not ctx.bgDirect then spriteN = spriteN + 1
     line = line + " sprites=" + stri(spriteN).trim()
     draws = spriteN
@@ -3409,7 +3451,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.22.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.23.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
@@ -3462,6 +3504,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
+        shadowRegs: [], shadowCellW: 130, shadowCellH: 48, shadowBytes: 0,
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
@@ -3710,11 +3753,37 @@ sub runAquarium()
                 endTask(ctx, f)
                 f.sprite.Remove()
                 f.sprite = invalid
+                if f.shadow <> invalid then
+                    f.shadow.Remove()
+                    f.shadow = invalid
+                end if
                 releaseArt(ctx, f.art)
                 f.art = invalid
                 ctx.fish.delete(i)
             else
                 f.sprite.MoveTo(int(f.x), int(fy))
+                ' keep the shadow under the fish and fade it with height
+                if f.shadow <> invalid then
+                    sy = ctx.H * 0.82
+                    f.shadow.MoveTo(int(f.x + f.w * 0.5 - ctx.shadowCellW * 0.5), int(sy - ctx.shadowCellH * 0.5))
+                    lvl = 4
+                    if ctx.lightBucket < 2 then
+                        hAbove = sy - f.cy
+                        if hAbove < 90 * scale then
+                            lvl = 0
+                        else if hAbove < 190 * scale then
+                            lvl = 1
+                        else if hAbove < 300 * scale then
+                            lvl = 2
+                        else
+                            lvl = 3
+                        end if
+                    end if
+                    if lvl <> f.shadowLvl then
+                        f.shadowLvl = lvl
+                        f.shadow.SetRegion(ctx.shadowRegs[lvl])
+                    end if
+                end if
             end if
         end for
 

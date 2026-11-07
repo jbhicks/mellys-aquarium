@@ -399,6 +399,13 @@ Plant fixes + caustics (v0.12.0), done:
   the 0.21 s turn lock preventing flicker. Sim-verified (nose follows
   displacement). Zip 3,227,810 B; Roku was offline at build time, so the
   device deploy is pending.
+- [x] v0.23.0 — **fish shadows on the sand** (grounding pass): one baked
+  PNG with five alpha levels of a soft ellipse; the engine picks the level
+  by the fish's height above the sand and drops to the faintest at night.
+  The shadow sprite sits above the caustic layer and below the mid reef.
+  This is the cue that stops the fish reading as stickers pasted on the
+  background. 9.9 KB of art; zip 3,237,647 B.
+
 - [ ] v0.22.0 / v0.22.1 — bottom dwellers + night behavior (Phase 7 final
   item). The **night behavior half is done**: at full night the tank goes
   quiet — non-nocturnal fish cruise at 0.45x, aim for the bottom of their

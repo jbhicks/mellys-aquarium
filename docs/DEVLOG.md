@@ -615,6 +615,34 @@ pixels per facing; the swim sheets are untouched (their UVs are fine), and
 the fix does not apply to any other species — only the tang has the bleed.
 It also shrank the two sheets by about 1.6 KB.
 
+### 18j. v0.23.0 — the fish cast shadows on the sand
+
+Watching the tank next to the SereneScreen original, the next honest tell
+was that the fish read as **stickers pasted on the background**: nothing
+tied them to the sand they swam over. Real underwater footage always has
+the fish's shadow sliding across the sand below.
+
+- `tools/fish-render/scenery/fish_shadow.py` bakes one PNG
+  (`images/scenery/fish_shadow.png`, 650x48) holding five cells of the
+  same soft ellipse at five alpha levels (0.62 / 0.44 / 0.30 / 0.16 /
+  0.04).
+- The engine picks the level by how high the fish is above the sand: a
+  fish near the bottom casts a dark shadow, a high fish a faint one, and
+  at night the faintest level is used because there is no sun to cast one.
+- The shadow sprite sits at z 7: above the caustic layer (z 6), so it
+  darkens the light playing on the sand, and below the mid reef (z 15),
+  so the reef still hides the shadow where the reef is in front of it.
+- Near and mid fish cast shadows; far fish are behind the reef and never
+  reach the sand.
+
+9.9 KB of art for the cue that makes the fish sit in the water. Zip
+3,237,647 B.
+
+Debug notes: the depth buckets are 0 = near, 1 = mid, 2 = far, so the
+first attempt (`b > 0`) put the shadows on the far fish and none on the
+near ones. A red test build proved the sprites were landing correctly on
+the sand before the alphas were tuned.
+
 ---
 
 ## 19. Version timeline
@@ -656,6 +684,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.21.2 | -- | Nov 3 | Immediate facing flip; auto-sync the local sim zip | pending (Roku offline) |
 | v0.22.0 | -- | Nov 6 | Night behavior: fish bed down, cap drops, puffer stays awake; fix the tang's magenta turn fins | pending (Roku offline) |
 | v0.22.1 | -- | Nov 6 | Night rework: fish slow and hug the reef but keep swimming (parking read as broken) | pending (Roku offline) |
+| v0.23.0 | -- | Nov 6 | Fish cast shadows on the sand, so they sit in the water | pending (Roku offline) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 
