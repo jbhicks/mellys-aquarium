@@ -731,7 +731,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             aggr: cat.aggr, bold: cat.bold, curious: cat.curious,
             nocturnal: cat.DoesExist("night"), resting: false,
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
-            fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
+            fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0, spdPh: Rnd(0) * 6.2832,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
             feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
@@ -955,6 +955,13 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     ' bold fish linger (slow down) while low over the reef
     if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
     if f.leaving then cr = f.cruise * 1.25
+    ' burst and glide: a fish does not hold one speed for minutes. The
+    ' factor never changes sign, so the facing logic is untouched, and
+    ' because the swim cycle is driven by speed the tail beat breathes
+    ' with it (v0.24.1).
+    f.spdPh = f.spdPh + dt * 0.62
+    if f.spdPh > 6.2832 then f.spdPh = f.spdPh - 6.2832
+    cr = cr * (0.84 + 0.26 * Sin(f.spdPh))
     ' v0.22.1: the whole tank calms at night. Species marked "night" in the
     ' catalog (anthias, puffer) keep their full pace; the rest slow down.
     night = ctx.lightBucket = 2

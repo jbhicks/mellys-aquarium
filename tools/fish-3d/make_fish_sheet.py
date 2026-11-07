@@ -78,7 +78,26 @@ for i, (im, b) in enumerate(zip(frames, fb)):
     sheet.alpha_composite(content, (x, y))
     print("frame %d: %dx%d at (%d,%d) cellbase %d" % (i, w, h, x - i * CELL_W, y, i * CELL_W))
 
-left = sheet.transpose(Image.FLIP_LEFT_RIGHT)
-sheet.save(os.path.join(out_dir, sp + "_r.png"))
-left.save(os.path.join(out_dir, sp + "_l.png"))
+def mirror_each(img, n):
+    """Mirror every frame in place, preserving frame order.
+
+    A whole-sheet FLIP_LEFT_RIGHT also reverses the cell order, which would
+    play the swim cycle backwards (v0.21.1).
+    """
+    w, h = img.size
+    cw = w // n
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for i in range(n):
+        cell = img.crop((i * cw, 0, (i + 1) * cw, h))
+        out.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (i * cw, 0))
+    return out
+
+
+# The renderer's own output is nose-LEFT. The engine wants `_r` to face
+# RIGHT, so `_r` is the per-frame mirror of the render and `_l` is the
+# render itself. (This used to be the other way round, which is how a
+# fleet re-render once produced twelve nose-left sheets - see
+# tools/fish-3d/check_facing.py.)
+mirror_each(sheet, 6).save(os.path.join(out_dir, sp + "_r.png"))
+sheet.save(os.path.join(out_dir, sp + "_l.png"))
 print("wrote", sp + "_r.png", "and", sp + "_l.png")
