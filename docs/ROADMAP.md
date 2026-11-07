@@ -284,22 +284,21 @@ Ordered by how much they move us toward the original per unit of work.
 The first three are renderer-only: no new textures, no extra memory, and
 the fleet re-renders in about 18 minutes.
 
-**v0.25.0 — the tail lags.** Our swim cycle bends the body and sweeps the
-tail in step, so the fish read as a sliding wave rather than an animal
-with momentum. A real caudal fin trails the peduncle by a beat. Fix:
-a phase delay in the tail wave that grows sharply in the last 15% of the
-body, plus pectoral fins that row on their own phase (stronger for the
-wrasse, parrotfish and puffer, weaker for the tangs and butterflies,
-which mostly hold them still). Cost: renderer only.
+**v0.25.0 — the tail lags.** *Done (v0.25.0).* Our swim cycle bent the body
+and swept the tail in step, so the fish read as a sliding wave rather than
+an animal with momentum. A real caudal fin trails the peduncle by a beat.
+Fix: a phase delay in the tail wave that grows sharply in the last 14% of
+the body. Renderer-only, and the whole fleet was re-rendered with it.
 
-**v0.25.1 — real fins.** Today the dorsal, anal and caudal fins are the
-body's silhouette extended, so they carry stretched body texture and their
-UVs fall outside the skin islands (that is the magenta-fin bug). Build
-them as their own thin geometry - membrane plus rays - with their own
-material: translucent, a touch warmer than the body, with visible ray
-striations. They then glow when the sun is behind them, which is one of
-the strongest cues that a fish is a fish. Cost: a fin builder (the loft
-distance-field machinery already exists) plus a material pass.
+**v0.25.1 — real fins.** *Partly done (v0.25.1).* The skin is now a
+surface rather than a painted sheet: a fine bump breaks the highlight into
+scale-sized glints and a slow noise mottles the colour. The fin material
+itself is written but not in the fleet: the CC-BY sculpts arrive as nine
+unnamed chunks, so fin geometry cannot be tagged by name, and the only
+reliable test would be geometric (thin sheets versus a thick body). Real
+fins need their own geometry - a mesh-builder job, not a material job.
+Cost: a fin builder (the loft distance-field machinery already exists)
+plus a material pass.
 
 **v0.26.0 — skin that wraps the body.** One side photo planar-projected
 onto the sculpt means the head, back and tail carry smeared, stretched
