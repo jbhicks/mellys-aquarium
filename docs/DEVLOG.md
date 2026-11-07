@@ -907,6 +907,42 @@ expected: it is the fastest oracle for the documented API surface
 (`roVideoPlayer`'s real members in one grep), which is exactly what you
 want before touching the device.
 
+**What about jailbreaking the box?** Joshua's next question: surely the
+device itself can be reversed to run OpenGL. The technique exists - it is
+called a jailbreak, and the best-known public one is **RootMyRoku**
+(llamasoft), which gives a root telnet server on port 8023, the
+low-level hardware developer mode and extra debug screens. It does not
+apply here, for two reasons:
+
+- It targets **RokuOS 9.4.0 build 4200 on Realtek-WiFi chips**. Melly's
+  Roku reports `Streaming Stick Plus 3830R, software 15.3.4 build 2402` -
+  six major firmware generations on, with the exploit class patched (a
+  forensic teardown of a Streaming Stick 4K found no working current
+  method).
+- **It would work against us.** RootMyRoku deliberately blocks channel
+  installs, firmware updates and all Roku server communication - and
+  channel installs are exactly how the aquarium reaches a stick. It also
+  defeats Roku's own check, which looks for that telnet service in the
+  screensaver channel and un-roots the device.
+
+So the practical answer for "full control on my own hardware" is: we
+already have it for the *code* (a sideloaded channel runs under the dev
+password, and we ship it in seconds); what we do not have is a GPU API,
+and on 15.3.4 there is no non-destructive route to one. For real-time 3D
+with our own art, the honest option is different hardware - the Shield in
+the house runs Android, where a WebGL aquarium is straightforward and our
+species and reef would port directly.
+
+The full component sweep came back with **nothing 3D**: `roScreen3D`,
+`ro3DScreen`, `roSGScreen3D`, `roGL3DScreen`, `roScene3D`, `roRenderer3D`,
+`roGLRenderer`, `roGLRenderer3D`, `ro3DRenderer`, `roGLContext`,
+`roGLContext2`, `roGL`, `roOpenGL`, `roEGL`, `roGLES`, `roShader`,
+`roShaderProgram`, `roGLShader`, `roGLProgram`, `roGLTexture`,
+`roGLTexture2D`, `roGLBuffer`, `roGLMesh`, `roMesh`, `roGeometry`,
+`roVertexBuffer`, `roGPU` and `roHardwareGL` all fail to create. There is
+no GL surface exposed to a channel on this firmware, under any name we
+can find.
+
 ---
 
 ## 19. Version timeline

@@ -32,16 +32,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 IP = "192.168.1.158"
 
 CANDIDATES = [
-    "roScreen3D",
-    "roGLContext",
-    "roShader",
-    "roGLTexture",
-    "roVideoPlayer",
-    "roCanvas",
-    "roSGScreen",
-    "roCompositor",
-    "roDeviceInfo",
-    "roAudioPlayer",
+    # the forum's guess and close relatives
+    "roScreen3D", "ro3DScreen", "roSGScreen3D", "roGL3DScreen", "roScene3D",
+    "roRenderer3D", "roGLRenderer", "roGLRenderer3D", "ro3DRenderer",
+    "roGLContext", "roGLContext2", "roGL", "roOpenGL", "roEGL", "roGLES",
+    "roShader", "roShaderProgram", "roGLShader", "roGLProgram", "roEffect3D",
+    "roGLTexture", "roGLTexture2D", "roGLBuffer", "roGLMesh", "roMesh",
+    "roGeometry", "roVertexBuffer", "roGPU", "roHardwareGL",
+    # SceneGraph node types that might carry 3D
+    "roSGNode", "roSGCanvas", "roSGRectangle", "roSGPoster", "roSGText",
+    "roSGImage", "roSGVideo", "roSGAnimation", "roSGScene", "roSGGroup",
+    "roSGScreenStack", "roSGLabel", "roSGPanel", "roSGPath", "roSGShader",
+    "roSGRadialGradient", "roSGMarkupList", "roSGList",
+    # documented 2D ones, as controls
+    "roCanvas", "roImageCanvas", "roBitmap", "roTextureRequest",
+    "roCompositor", "roSGScreen", "roVideoPlayer", "roAudioPlayer",
+    "roDeviceInfo", "roAppInfo", "roRegistrySection", "roTimespan",
 ]
 
 MANIFEST = """title=Probe
@@ -55,12 +61,16 @@ screensaver_private=0
 MAIN = """
 sub main()
     print "PROBE: alive"
-    ' resume where the last run died
+    ' resume where the last run died (the cursor lives in the device registry)
     n = 0
     sec = CreateObject("roRegistrySection", "aquarium_probe")
     if sec <> invalid then
         v = sec.Read("idx")
         if v <> invalid and v <> "" then n = val(v)
+    end if
+    if {start} >= 0 then
+        n = {start}
+        if sec <> invalid then sec.Write("idx", stri(n))
     end if
     print "PROBE: starting at index "; n
     names = [{comp}]
@@ -73,6 +83,7 @@ sub main()
             if sec <> invalid then sec.Write("idx", stri(i + 1))
         else
             print "NULL "; names[i]
+            if sec <> invalid then sec.Write("idx", stri(i + 1))
         end if
     end for
     print "PROBE: done"
@@ -80,9 +91,9 @@ end sub
 """
 
 
-def build_probe(start):
+def build_probe(start=0):
     names = ", ".join('"%s"' % c for c in CANDIDATES)
-    src = MAIN.replace("{comp}", names)
+    src = MAIN.replace("{comp}", names).replace("{start}", str(int(start)))
     path = os.path.join(ROOT, "dist", "probe.zip")
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -145,39 +156,32 @@ def main():
         IP = args[0]
     keep = "--keep" in args
 
+    # The channel dies when it hits a component it cannot create, so the
+    # resume point is tracked here on the host, not in the device registry.
+    start = 0
     for attempt in range(len(CANDIDATES) + 2):
-        zp = build_probe(0)
+        zp = build_probe(start)
         if not install(zp, IP):
             print("probe install failed")
             return 1
         launch(IP)
         time.sleep(4)
         lines = read_console(IP, 20)
-        print("--- run %d ---" % attempt)
+        print("--- run %d (from index %d) ---" % (attempt, start), flush=True)
         for ln in lines:
-            print("   ", ln)
-        # if we saw PROBE: done, we finished every candidate
+            print("   ", ln, flush=True)
         if any("PROBE: done" in l for l in lines):
             break
-        # otherwise the channel died at the last TRY; resume after it
-        idx = 0
+        # find the last component we tried: the channel died there
+        idx = start
         for ln in lines:
             if ln.startswith("TRY "):
                 idx = CANDIDATES.index(ln[4:].strip()) + 1
-        if idx <= 0:
+        if idx == start:
             print("no probe output; aborting")
             break
-        # write the cursor into the registry via a tiny channel run
-        print("   -> resuming after", CANDIDATES[idx - 1])
-        zp = build_probe(0)
-        # patch the start index into the source and reinstall
-        src = MAIN.replace("{comp}", ", ".join('"%s"' % c for c in CANDIDATES))
-        src = src.replace('n = 0', 'n = %d' % idx)
-        path = os.path.join(ROOT, "dist", "probe.zip")
-        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr("manifest", MANIFEST)
-            z.writestr("source/main.brs", src)
-        install(path, IP)
+        print("   -> resuming after", CANDIDATES[idx - 1], flush=True)
+        start = idx
 
     if not keep:
         print("reinstalling the aquarium build")
