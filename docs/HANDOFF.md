@@ -365,20 +365,22 @@ running since about 2:30 PM on Nov 2.
   - check that the **TV's USB port** keeps powering the stick when idle;
   - check that the Roku's **system screensaver is Aquarium, not "Black"**.
 
-## 8. Budgets and current numbers (v0.21.1)
+## 8. Budgets and current numbers (v0.25.1)
 
 | Metric | Budget | Current |
 |---|---|---|
-| fps on Melly's Roku | 33 (the cap) | **33.1 at v0.21.1** (FHD, night) |
+| fps on Melly's Roku | 33 (the cap) | **33.2 at v0.25.1** (FHD, day, device-verified) |
 | fps in brs-node | — | 29–33 by day (with visitors), 33 at night |
-| zip | ≤ 3.5 MB | **3,148,946 B** at v0.24.3 |
-| live species | 5 (4 during a visit) | |
-| fish cap | 16 (13 during a visit) | |
-| scenery decoded | — | 5290 KiB day / 4830 KiB night |
+| zip | ≤ 3.5 MB | **3,081,994 B** at v0.25.1 |
+| live species | 5 (4 during a visit) | 5 |
+| fish cap | 16 (13 during a visit) | 13 on the device |
+| sprites | — | 97 at v0.25.1 |
+| art total | keep near or under ~9.5 MiB | ~10 MB at v0.25.1 |
+| free memory | — | ~480 MB, `memLevel=normal`, `gcOrphaned=0` |
+| model | — | 3830X (Streaming Stick Plus 3830R) |
 | octopus | — | removed in v0.18.0 (was 47 KiB idle / 329 KiB peak) |
 | cleaner | — | 82 KiB |
 | visitor decoded (one direction) | — | turtle 1188, ray 1208 near / 694 mid KiB; transient up to ~1.3 MiB |
-| art total (sim) | keep near or under ~9.5 MiB | 8859 KiB before a visit at v0.17.0; lower after the v0.18.0 removals |
 | draws per frame | — | ~60–90 |
 
 The memory ceiling on the stick was never measured exactly. `memLevel` stayed
@@ -492,39 +494,35 @@ build):
 
 ## 11. Next steps, in order
 
-1. **Verify v0.17.0 on the device:** fps 33, memLevel normal, and at least one
-   visit seen (`visits=` > 0) over a run of 20 minutes or more. Visits start
-   4–8 minutes in.
-2. **Phase 7, last part: bottom dwellers and night behavior** (ROADMAP Phase 7):
-   - a **moray eel** peeking from a crevice;
-   - a **menpachi** (squirrelfish) night pool: red-eyed fish that come out at
-     night;
-   - a **sea cucumber** or **hermit crab** crawling on the sand.
+Current state (2026-11-07): the Roku product is at **v0.25.1**, device-verified
+at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
+free. The platform question is answered: the channel API exposes no OpenGL
+(DEVLOG §18q), so real-time 3D stays on non-Roku hardware. The WebGL branch
+(`tools/webgl/`, v0.26.0) now runs five species live with the same GLB skins
+and the same analytic swim wave.
 
-   Same playbook:
-   - generate from Commons refs and key;
-   - animate offline;
-   - lazy-load the art;
-   - pay for memory;
-   - progress pictures;
-   - PR v0.18.0 based on `main` (the stack is merged, §3).
-3. **Phase 8: creature variety** (ROADMAP): eels, cuttlefish, seahorses, a
-   baitfish ball, shrimp, hermit crabs, sea cucumbers and starfish.
-4. **Phase 9: easter eggs** (Joshua's list):
-   - a hook with bait;
-   - a rainbow-haired mermaid;
-   - a scuba diver with a photo flash;
-   - a treasure chest;
-   - a message in a bottle;
-   - a humpback in the distance;
-   - spinner dolphins;
-   - a rubber duck or flip-flop;
-   - a puffer inflating;
-   - seasonal touches;
-   - a birthday visitor;
-   - a golden fish.
-5. **Octopus polish**, only if Joshua un-parks it.
-6. ~~Merge the stack~~ done 2026-11-02 (§3).
+1. **Try the WebGL build on the Shield.** `python tools/webgl/serve.py`, then
+   open `http://<pc-ip>:8081/tools/webgl/` on the Shield. Watch the fps line
+   in the corner; if the 33 MB tang GLB loads slowly, that is the skin, not
+   the browser.
+2. **Port the lofted species to the WebGL scene.** Moorish idol, the two
+   butterflies, the wrasses, puffer and moray are built from `*.loft.npz`
+   rather than a sculpt, so `render_fish.py` needs a `FISH_GLTF` path for the
+   procedural mesh (export the loft result instead of a source GLB).
+3. **Real 3D reef.** A Blender reef sharing the fish camera and light rig,
+   exported like the fish (the Roku keeps its 2D strips; this is for the
+   WebGL branch). This is the biggest remaining gap to the original.
+4. **Roku realism backlog (primary product, not started):**
+   - more swim frames for the near depth bucket, now that the device has
+     ~480 MB free (re-render via `render_fleet.py`, ~18 min);
+   - a proper 3D reef backdrop for the Roku build, sharing the fish light rig;
+   - real fin geometry from the mesh builder (needs geometric thin-sheet
+     classification).
+5. **Phase 7/8 Roku creatures** (moray, menpachi, cucumber/crab, then eels,
+   seahorses, baitfish) — the old plan still stands, but the WebGL branch is
+   the faster way to judge whether a creature reads before baking it.
+6. **Phase 9 easter eggs** (Joshua's list, unchanged).
+7. ~~Merge the stack~~ done 2026-11-02 (§3).
 
 ## 12. Checklist for every new feature
 

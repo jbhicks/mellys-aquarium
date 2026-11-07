@@ -278,6 +278,22 @@ in front of the foreground rocks yet), and a drifting camera — blocked for
 now, because the background is one baked bitmap and the foreground rocks
 are anchored to the screen edges, so a pan would show their seams.
 
+**What the original actually did (added 2026-11-07).** We read its shaders
+out of `MarineAquarium3.scr` (DEVLOG §18s, `tools/re/shaders/`). It is D3D9
+with `vs.1.1` programs: the mesh is CPU-deformed and uploaded, one matrix
+poses sub-parts (eyes, fins), lighting is Lambert + half-vector specular
+from an overhead light, and the "light play" is a texture projected from
+world XZ (`oT0` generated from `position.xz`). The reef uses the same
+projected caustic. So the original is not doing anything BrightScript can
+reach — but every technique in that list has a direct equivalent here, and
+the two we still lack on Roku are the projected-on-fish caustic and a real
+3D reef.
+
+The WebGL branch (`tools/webgl/`, v0.26.0) reproduces all of it: five
+species live, the swim wave in a vertex shader, the caustic projected by
+world XZ. It is the honest benchmark for "SereneScreen-level", and the
+place to prototype the 3D reef before baking anything for the Roku.
+
 ## Realism upgrade plan (v0.25 and up)
 
 Ordered by how much they move us toward the original per unit of work.

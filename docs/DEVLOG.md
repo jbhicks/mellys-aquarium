@@ -973,7 +973,10 @@ speck and a tang filled the tank. Fish also differ in lane, depth, speed
 and phase, and turn smoothly at the walls with a little bank.
 
 The mid-ground reef strip (`images/scenery/mid_reef.png`) sits at z=-26 so
-the fish read against coral rather than an empty wall.
+the fish read against coral rather than an empty wall. A 110-point bubble
+column rises from the sand, and the HUD reports live fps so the Shield run
+can be judged at a glance. A missing GLB is skipped rather than fatal, so a
+fresh clone with only the tang still runs.
 
 Next on this branch: the lofted species (moorish idol, butterflies,
 wrasses, puffer, moray) need their procedural bodies exported as meshes

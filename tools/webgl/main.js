@@ -185,6 +185,47 @@ const reef = new THREE.Mesh(
 reef.position.set(0, -4.5, -26);
 scene.add(reef);
 
+// ---- bubbles ---------------------------------------------------------------
+// cheap points with a soft round sprite, rising from the sand
+function bubbleSprite() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+  grad.addColorStop(0.0, 'rgba(255,255,255,0.95)');
+  grad.addColorStop(0.45, 'rgba(220,245,255,0.35)');
+  grad.addColorStop(0.75, 'rgba(200,235,255,0.12)');
+  grad.addColorStop(1.0, 'rgba(200,235,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const BUBBLES = 110;
+const bpos = new Float32Array(BUBBLES * 3);
+const bvel = new Float32Array(BUBBLES);
+for (let i = 0; i < BUBBLES; i++) {
+  bpos[i * 3] = (Math.random() - 0.5) * 70;
+  bpos[i * 3 + 1] = -8 + Math.random() * 18;
+  bpos[i * 3 + 2] = (Math.random() - 0.5) * 40;
+  bvel[i] = 0.45 + Math.random() * 0.9;
+}
+const bubbleGeo = new THREE.BufferGeometry();
+bubbleGeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3));
+const bubbles = new THREE.Points(
+  bubbleGeo,
+  new THREE.PointsMaterial({
+    size: 0.26,
+    map: bubbleSprite(),
+    transparent: true,
+    opacity: 0.55,
+    depthWrite: false,
+    sizeAttenuation: true,
+  })
+);
+scene.add(bubbles);
+
 // ---- the fleet -------------------------------------------------------------
 // five species, matching what the Roku build keeps live at once. The three
 // tangs share one sculpt (and therefore one GLB); only the skin differs.
@@ -342,15 +383,25 @@ function makeFish(entry, prep) {
 async function boot() {
   const need = [...new Set(FLEET.map(f => f.glb))];
   await Promise.all(need.map(async (id) => {
-    gltfCache.set(id, prepare(await loadGLB(GLB[id])));
+    try {
+      gltfCache.set(id, prepare(await loadGLB(GLB[id])));
+    } catch (err) {
+      console.warn('missing model', id, err);
+      hud.textContent = 'missing ' + id + '.glb - see tools/webgl/README.md';
+    }
   }));
   for (const entry of FLEET) {
-    fleet.push(makeFish(entry, gltfCache.get(entry.glb)));
+    const prep = gltfCache.get(entry.glb);
+    if (prep) fleet.push(makeFish(entry, prep));
   }
-  const dbg = gltfCache.get('yellow_tang');
+  if (!fleet.length) {
+    hud.textContent = 'no fish models found - see tools/webgl/README.md';
+    return;
+  }
+  const dbg = gltfCache.get('yellow_tang') || [...gltfCache.values()][0];
   window.__dbg = {
     fish: fleet.length,
-    species: FLEET.map(f => f.id),
+    species: FLEET.filter(f => gltfCache.has(f.glb)).map(f => f.id),
     verts: dbg.geo.attributes.position.count,
     len: +dbg.len.toFixed(2),
     hasMap: !!dbg.map,
@@ -366,6 +417,7 @@ boot().catch((err) => {
 // ---- motion ----------------------------------------------------------------
 const clock = new THREE.Clock();
 let paused = false;
+let fpsAcc = 0, fpsN = 0;
 
 function frame() {
   requestAnimationFrame(frame);
@@ -396,7 +448,27 @@ function frame() {
       c.tex.offset.x += dt * c.speed;
       c.tex.offset.y += dt * c.speed * 0.35;
     }
+    for (let i = 0; i < BUBBLES; i++) {
+      const k = i * 3;
+      bpos[k + 1] += bvel[i] * dt;
+      bpos[k] += Math.sin(clock.elapsedTime * 0.8 + i) * 0.08 * dt;
+      if (bpos[k + 1] > 12) {
+        bpos[k + 1] = -8;
+        bpos[k] = (Math.random() - 0.5) * 70;
+        bpos[k + 2] = (Math.random() - 0.5) * 40;
+      }
+    }
+    bubbleGeo.attributes.position.needsUpdate = true;
     shafts.material.opacity = 0.13 + 0.035 * Math.sin(clock.elapsedTime * 0.4);
+  }
+  if (!paused && fleet.length) {
+    fpsAcc += dt;
+    fpsN += 1;
+    if (fpsAcc > 0.5) {
+      hud.textContent = fleet.length + ' fish live · ' + Math.round(fpsN / fpsAcc) + ' fps';
+      fpsAcc = 0;
+      fpsN = 0;
+    }
   }
   renderer.render(scene, camera);
 }
