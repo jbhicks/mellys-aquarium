@@ -526,7 +526,10 @@ only the turn sheets are palette-quantized.
 
 Known small defect: the yellow tang's turn sheet has an opaque magenta fringe
 (the fins' UVs sample the keyed background when the body yaws). It is a
-skin/UV fix, not a facing fix, and is left for the next art pass.
+skin/UV fix, not a facing fix, and is left for the next art pass. — fixed
+in v0.22.0, see §18i: the whole fin set was magenta, and
+`tools/fish-3d/fix_tang_turn.py` now hue-shifts those pixels to the fin
+yellow.
 
 The procedural bottom-dweller sheets (moray, garden eel, crab) that landed in
 the v0.22.0 prep commit turned out malformed when rendered — the lofts collapse
@@ -560,6 +563,49 @@ LG TV, so it loses power when the TV is off). Discovery now keys on
 `model-number == 3830R` (or a friendly name containing "Melly") and refuses to
 target the 3820R2. `deploy_roku.py` also reports `developer-enabled=false`
 with the on-device re-enable sequence instead of a bare curl failure.
+
+### 18h. v0.22.0 — the reef sleeps at night
+
+The behavioral half of Phase 7's last item landed without new art. Before,
+night was only a lighting change: the same fish swam the same speeds over
+the same water, just dimmer. Now the night reads as a night.
+
+- **Fish bed down.** At full night (`lightBucket = 2`) each fish picks a
+  bunk once — low in its own depth band, and at the school's centroid when
+  it schools, so a school settles as a loose cluster — then glides there at
+  about half cruise and holds station. The tail beat slows to a crawl
+  because the swim cycle is driven by speed, so a settled fish is nearly
+  still, with the existing bob giving it life. A startled fish keeps its
+  bunk and swims back to it when it calms.
+- **Resting schools keep their spacing.** Cohesion and alignment are
+  skipped while resting, but separation still runs, so the school does not
+  collapse into one blob.
+- **The tank thins out.** The spawn cap drops from 16 to 12 at night, so
+  the reef empties instead of filling up while it sleeps.
+- **One night watch.** The stripebelly puffer carries a new catalog trait
+  (`night: true`) and stays awake and roaming; every other species beds
+  down. The octopus was already nocturnal (it reveals far more often at
+  night) and now has sleeping fish to creep up on.
+- **Diurnal hunters stand down.** Predator dashes and territory guards are
+  gated to daylight, so the night is quiet apart from the octopus.
+
+Sim numbers (brs-node, clock pinned to 23:00): `asleep=10` of 11 fish at
+t=60 s, fps 33.2, art and sprite counts unchanged. Day run: `asleep=0`,
+fps 28.2 with 14 fish (the sim is slower than the device's 33 fps cap).
+
+### 18i. The yellow tang's magenta turn fins
+
+The "fringe" noted since v0.21.0 was much worse than a fringe: the tang's
+turn poses had solid magenta fins, because rotating the sculpt exposes fin
+polygons whose UVs fall outside the skin islands and sample the magenta
+chroma background. Every turn flashed pink.
+
+The fix is colour-only, in `tools/fish-3d/fix_tang_turn.py`: magenta and
+salmon edge pixels are hue-shifted to the fin yellow while keeping
+saturation, value and alpha, so fin shading and silhouette survive. 4,523
+pixels per facing; the swim sheets are untouched (their UVs are fine), and
+the fix does not apply to any other species — only the tang has the bleed.
+It also shrank the two sheets by about 1.6 KB.
 
 ---
 
@@ -600,6 +646,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.21.0 | -- | Nov 3 | Turn-through animation | **33.1** (device verify: v0.18-v0.20 ride along) |
 | v0.21.1 | -- | Nov 3 | Fix backwards swimming: mirror every 3D sheet back to nose-right | **33.1** |
 | v0.21.2 | -- | Nov 3 | Immediate facing flip; auto-sync the local sim zip | pending (Roku offline) |
+| v0.22.0 | -- | Nov 6 | Night behavior: fish bed down, cap drops, puffer stays awake; fix the tang's magenta turn fins | pending (Roku offline) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 

@@ -399,19 +399,30 @@ Plant fixes + caustics (v0.12.0), done:
   the 0.21 s turn lock preventing flicker. Sim-verified (nose follows
   displacement). Zip 3,227,810 B; Roku was offline at build time, so the
   device deploy is pending.
-- [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item) in
-  progress. The procedural bottom-dweller sheets (moray, garden eel,
-  crab) came out malformed — lofts collapse to a wisp, the crab is a
-  blob — so they were removed from `images/fish` and are not shipped;
-  `gen_bottom_dwellers.py` and the configs remain for a proper art pass
-  (AI image gen is out of budget; Commons photos are too cluttered to
-  key). BlenderKit surveyed: catalog is mostly royalty-free/proprietary,
-  not usable for our open pipeline - Sketchfab CC-BY + lofts remain the
-  toolchain. Still to do: source art that survives the pipeline, then
-  engine behaviors (moray peeks from a mid-reef crevice, more at night;
-  garden eels as a colony on the sand with a retract-on-predator state;
-  crab patrolling the sand floor; at night fish bed down and the cap
-  drops). Garden eels will use a colony design rather than swim sheets.
+- [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item). The
+  **night behavior half is done** (v0.22.0): at full night each fish picks
+  a bunk low in its own depth band (at the school centroid when it
+  schools), glides there and holds station with a slow tail beat; resting
+  schools keep their spacing; the spawn cap drops 16 -> 12; the puffer
+  stays awake (new catalog trait `night: true`); predator dashes and
+  territory guards stand down for the night, so the octopus has sleeping
+  fish to creep up on. Sim: `asleep=10/11` at 23:00, fps 33.2; day run
+  `asleep=0`. Also fixed the yellow tang's turn sheet, whose fins sampled
+  the magenta chroma background and flashed pink on every turn
+  (`tools/fish-3d/fix_tang_turn.py`).
+
+  The **bottom dwellers** (moray, garden eels, crab) are still blocked on
+  art. The procedural sheets (moray, garden eel, crab) came out malformed —
+  lofts collapse to a wisp, the crab is a blob — so they were removed from
+  `images/fish` and are not shipped; `gen_bottom_dwellers.py` and the
+  configs remain for a proper art pass (AI image gen is out of budget;
+  Commons photos are too cluttered to key). BlenderKit surveyed: catalog is
+  mostly royalty-free/proprietary, not usable for our open pipeline -
+  Sketchfab CC-BY + lofts remain the toolchain. Still to do: source art that
+  survives the pipeline, then engine behaviors (moray peeks from a mid-reef
+  crevice, more at night; garden eels as a colony on the sand with a
+  retract-on-predator state; crab patrolling the sand floor). Garden eels
+  will use a colony design rather than swim sheets.
 - [x] Docs — `docs/DEVLOG.md` (development blog of the whole session),
   `docs/HANDOFF.md` (agent handoff), `tools/fish-photo/PROMPTS.md` and
   `REFERENCES.md` (generation prompts, Commons references and licenses).

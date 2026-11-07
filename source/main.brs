@@ -147,7 +147,7 @@ function fishCatalog() as object
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
         { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 7,
           size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
-        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true,
+        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true, night: true,
           size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
     ]
 end function
@@ -729,6 +729,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             cohesion: cohesion,
             size: cat.size, threat: cat.threat, canDash: cat.dash, prey: cat.prey,
             aggr: cat.aggr, bold: cat.bold, curious: cat.curious,
+            nocturnal: cat.DoesExist("night"), rest: invalid,
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
@@ -878,7 +879,7 @@ sub behaviorPass(ctx as object, dt as float)
                     end if
                 else
                     p.dashCD = p.dashCD - dt
-                    if p.dashCD <= 0 and not p.leaving and p.seen and p.task = invalid then
+                    if p.dashCD <= 0 and not p.leaving and p.seen and p.task = invalid and (ctx.lightBucket < 2 or p.nocturnal) then
                         best = invalid
                         bestD = 1.0e9
                         for each q in ctx.fish
@@ -934,6 +935,27 @@ sub behaviorPass(ctx as object, dt as float)
     visitorPass(ctx)
 end sub
 
+' Night rest spot: low in the fish's own depth band, near the school's
+' centroid when it schools, and never below the bottom limit. Created once
+' per night and reused, so a startled fish returns to the same place.
+function restSpotFor(ctx as object, f as object) as object
+    sc = ctx.scale
+    span = f.bandB - f.bandT
+    if span < 0 then span = 0
+    ry = f.bandT + span * (0.85 + Rnd(0) * 0.12)
+    if ry + f.h > f.yBot then ry = f.yBot - f.h
+    if ry < f.bandT then ry = f.bandT
+    rx = f.x
+    if f.school then
+        s = ctx.schools[f.schoolKey]
+        if s <> invalid and s.n > 1 then rx = s.cx - f.w * 0.5
+    end if
+    rx = rx + (Rnd(0) - 0.5) * 80 * sc
+    if rx < ctx.W * 0.04 then rx = ctx.W * 0.04
+    if rx > ctx.W * 0.96 - f.w then rx = ctx.W * 0.96 - f.w
+    return { x: rx, y: ry }
+end function
+
 sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
     sc = ctx.scale
     cr = f.cruise
@@ -978,16 +1000,44 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         tvy = f.tty
         kr = f.tkr * dt
     end if
+    ' v0.22.0: most fish bed down at night. They glide to a spot low in
+    ' their own depth band and hold there; the puffer (catalog "night") and
+    ' fish still finishing a task stay active. Fear and dashes override.
+    resting = false
+    if ctx.lightBucket = 2 and not f.nocturnal and not f.leaving and f.seen and not hasTask and f.fear < 0.25 and f.dashT <= 0 then
+        if f.rest = invalid then f.rest = restSpotFor(ctx, f)
+        dx = f.rest.x - f.x
+        dy = f.rest.y - f.y
+        d = Sqr(dx * dx + dy * dy)
+        if d < 30 * sc then
+            ' settled: barely creeping, so the tail beat slows to a rest
+            tvx = f.face * f.cruise * 0.05
+            tvy = dy * 0.15
+            kr = 0.5 * dt
+        else
+            ' glide down at about half cruise
+            sp = f.cruise * 0.55
+            tvx = dx / d * sp
+            tvy = dy / d * sp
+            kr = 1.1 * dt
+        end if
+        resting = true
+    else if ctx.lightBucket < 2 then
+        f.rest = invalid
+    end if
     if kr > 1 then kr = 1
     f.vx = f.vx + (tvx - f.vx) * kr
     f.vy = f.vy + (tvy - f.vy) * kr
-    ' schooling: cohesion + alignment with the school, separation
+    ' schooling: cohesion + alignment with the school, separation. A resting
+    ' school skips cohesion/alignment but still keeps its spacing.
     if f.school and not hasTask then
-        s = schools[f.schoolKey]
-        if s <> invalid and s.n > 1 then
-            c = f.cohesion
-            f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
-            f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
+        if not resting then
+            s = schools[f.schoolKey]
+            if s <> invalid and s.n > 1 then
+                c = f.cohesion
+                f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
+                f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
+            end if
         end if
         minD = f.w * 0.7
         m2 = minD * minD
@@ -1012,7 +1062,7 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     if f.fear > 0.05 then f.pauseT = 0.0
     ' small wander; vertical soft limits (none horizontally: fish leave
     ' freely). A task may take a fish lower (station, grazing spots).
-    if not hasTask then
+    if not hasTask and not resting then
         f.vx = f.vx + (Rnd(0) - 0.5) * 40 * sc * dt
         f.vy = f.vy + (Rnd(0) - 0.5) * 30 * sc * dt
         if f.y < ctx.H * 0.05 and f.vy < 0 then f.vy = f.vy + 240 * sc * dt
@@ -1974,7 +2024,7 @@ sub feedingThink(ctx as object, f as object, dt as float)
         if f.leaving or (f.fear > 0.3 and not f.calm and k <> "hide" and k <> "guard") then endTask(ctx, f)
         return
     end if
-    if f.terr > 0 and not f.leaving and f.seen and f.bucket <= 1 and f.fear < 0.1 and f.dashT <= 0 then
+    if f.terr > 0 and not f.leaving and f.seen and f.bucket <= 1 and f.fear < 0.1 and f.dashT <= 0 and ctx.lightBucket < 2 then
         territoryThink(ctx, f, dt)
         if f.task <> invalid then return
     end if
@@ -2663,8 +2713,13 @@ end sub
 ' Fewer fish while a visitor is on screen: room to pass, and the frame
 ' budget stays where it was (one big sprite in, three small ones out).
 function fishCap(ctx as object) as integer
-    if ctx.visit <> invalid then return maxFish() - 3
-    return maxFish()
+    n = maxFish()
+    ' v0.22.0: the tank thins out at night as fish bed down, so no new
+    ' crowd spawns even while the current residents stay on screen.
+    if ctx.lightBucket = 2 then n = n - 4
+    if ctx.visit <> invalid then n = n - 3
+    if n < 6 then n = 6
+    return n
 end function
 
 function liveCap(ctx as object) as integer
@@ -3293,11 +3348,13 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     line = line + " bubbles=" + stri(bubbleCount).trim()
     nScared = 0
     nDash = 0
+    nRest = 0
     for each f in ctx.fish
         if f.fear > 0.1 then nScared = nScared + 1
         if f.dashT > 0 then nDash = nDash + 1
+        if f.rest <> invalid then nRest = nRest + 1
     end for
-    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " flips=" + stri(ctx.flips).trim()
+    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " asleep=" + stri(nRest).trim() + " flips=" + stri(ctx.flips).trim()
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
@@ -3378,7 +3435,7 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.21.2 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    line = "[aquarium] v0.22.0 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
