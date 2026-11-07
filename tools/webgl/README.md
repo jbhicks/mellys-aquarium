@@ -21,7 +21,7 @@ Open `http://<this-machine-ip>:8081/tools/webgl/` on the Shield.
 | file | what it does |
 |---|---|
 | `index.html` | the page (import map for the local three.js build) |
-| `main.js` | scene, light rig, the five-fish fleet, shader, caustics, motion |
+| `main.js` | scene, light rig, the six-fish fleet, layered reef, shader, caustics, motion |
 | `vendor/` | three.js r1xx module build + GLTFLoader (no CDN, works offline) |
 | `assets/sand_tile.png` | seamless sand tile made by `tools/fish-render/scenery/sand_tile.py` |
 | `serve.py` | LAN server with the right MIME types, no caching |
@@ -42,7 +42,16 @@ Five species, matching the Roku build's live set:
 
 The three tangs share geometry and UVs, so only `map` differs. Each sculpt
 has its own unit scale; `makeFish()` divides by the measured body length so a
-humuhumu is not a speck next to a tang.
+humuhumu is not a speck next to a tang. The humuhumu export carries `s`
+tail-first (nose at `-Z`) and the parrotfish skin is labelled `nose: left`
+while the photo is nose-right, so those two entries carry `flip: true` /
+`flipU: true` respectively; without them both swim tail-first with the eye
+on the tail.
+
+Fish swim *through* the reef: far haze at z=-36, the mid strip at z=-26,
+rock clusters between lanes at z=+2 (deep-lane fish go behind them,
+shallow ones in front), and near foreground at z=+14. Fish ease to 55%
+speed within 7 units of a cluster.
 
 The GLBs and prepared skins live under `tools/fish-3d/build/` and are
 git-ignored (~57 MB total). A fresh clone has to build them first:

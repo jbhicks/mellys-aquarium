@@ -76,8 +76,8 @@ def build(sp, skin_path, cfg):
             span[c] = rows.max() - rows.min() + 1
             comv[c] = rows.mean()
 
-    ROWS = 56
-    COLS = 96
+    ROWS = 224
+    COLS = 320
     verts = []
     faces = []
     grid = {}

@@ -498,21 +498,29 @@ Current state (2026-11-07): the Roku product is at **v0.25.1**, device-verified
 at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
 free. The platform question is answered: the channel API exposes no OpenGL
 (DEVLOG §18q), so real-time 3D stays on non-Roku hardware. The WebGL branch
-(`tools/webgl/`, v0.26.0) now runs five species live with the same GLB skins
-and the same analytic swim wave.
+(`tools/webgl/`, v0.26.0) now runs six species live (the five Roku-live
+species + moorish idol) with the same GLB skins and the same analytic swim
+wave, a layered reef (far/mid/between-lanes/foreground), and per-fish
+`flip`/`flipU` fixes for the two shapes that export mirrored.
 
 1. **Try the WebGL build on the Shield.** `python tools/webgl/serve.py`, then
    open `http://<pc-ip>:8081/tools/webgl/` on the Shield. Watch the fps line
    in the corner; if the 33 MB tang GLB loads slowly, that is the skin, not
    the browser.
-2. **Port the lofted species to the WebGL scene.** Moorish idol, the two
-   butterflies, the wrasses, puffer and moray are built from `*.loft.npz`
-   rather than a sculpt, so `render_fish.py` needs a `FISH_GLTF` path for the
-   procedural mesh (export the loft result instead of a source GLB).
-3. **Real 3D reef.** A Blender reef sharing the fish camera and light rig,
-   exported like the fish (the Roku keeps its 2D strips; this is for the
-   WebGL branch). This is the biggest remaining gap to the original.
-4. **Roku realism backlog (primary product, not started):**
+2. **Port the remaining lofted species to the WebGL scene.** Moorish idol is
+   done (first loft, now 148k verts after the resolution bump from `56×96`
+   to `224×320` — its fins were staircase silhouettes before).
+   Butterflies, wrasses, puffer and moray export the same way.
+3. **Fix the exporter conventions upstream.** Humuhumu's `-Z` nose/`s`
+   and the parrotfish's `nose: left` skin label should be corrected in
+   `prep_fish_skin.py`/`render_fish.py` so the fleet table carries no
+   per-fish flips. (The Roku triggerfish sheet faces the right way; the
+   WebGL flags paper over an export-time difference.)
+4. **Real 3D reef.** The layered cutout reef is now a placeholder for
+   Blender geometry sharing the fish camera and light rig (the Roku keeps
+   its 2D strips; this is for the WebGL branch). Biggest remaining gap to
+   the original.
+5. **Roku realism backlog (primary product, not started):**
    - more swim frames for the near depth bucket, now that the device has
      ~480 MB free (re-render via `render_fleet.py`, ~18 min);
    - a proper 3D reef backdrop for the Roku build, sharing the fish light rig;

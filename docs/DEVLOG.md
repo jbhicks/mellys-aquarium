@@ -990,6 +990,72 @@ Next on this branch: the rest of the lofted species (butterflies,
 wrasses, puffer, moray), and the reef could become real geometry sharing
 the fish rig.
 
+**The fish swam backwards (again).** Verified from the GLB data:
+`COLOR_0` `g` (= `s`, 0 nose) sits at the *maximum* Z on every sculpt
+(tang nose mean Z = +4.6, tail = -8.1; same for humuhumu, parrotfish
+and the idol). The exporter maps Blender's `-Y` nose to glTF `+Z`, but
+`makeFish()` was rotating as if the nose were at `-Z`, so a fish moving
+toward `+X` faced `-X` and swam tail-first. Fixed by turning the heading
+target from ∓90° to ±90° in `makeFish()` and the turn logic; all six
+species share the convention, so one sign flip fixes the fleet. The
+error is easy to repeat - the comment now states the nose is `+Z` and
+why.
+
+**The horizon seam and the paving.** Three fixes landed together and
+are worth recording because each was found by measurement, not eyeball:
+
+- The cyan band across the middle was not the backdrop: it was the far
+  edge of the floating caustic planes at 400 m. The caustics now live
+  in the sand's own shader, projected by world XZ like the original's
+  `Lightplay.dds`, with a distance fade - so they are part of the
+  surface, take the fog, and cannot end on a plane edge.
+- The far sand now matches the backdrop byte-for-byte at the horizon
+  (`[12, 75, 110]` on both sides of the join). That took two things:
+  the fog colour set equal to the backdrop's low gradient, and the
+  backdrop's custom shader put through the same ACES tone map and
+  sRGB output as the fogged sand. Without the output chunks the
+  gradient could never meet the fog.
+- The caustics themselves were too coarse and too strong (a net of
+  plates over the whole floor) and the sand tile had been stretched
+  6× by enlarging the plane without raising the repeat. The sheets
+  are now thresholded to their bright filaments only, at a finer
+  scale and 0.16 peak; the repeat went 7 → 32 to hold the tile at
+  ~75 m. The reef strip's opaque bottom row is faded out with a
+  `smoothstep` on `vUv.y` so it sinks into the sand instead of
+  ending in a chamfered line.
+
+`THREE.Clock` is deprecated in this three build, so the loop times
+itself with `performance.now()` - no warnings. Verified in the
+browser: 6 fish, 539,049 verts on the tang, no console warnings or
+errors, and a staged grab shows every fish nose-first toward `+X`.
+
+**Two skins were mirrored.** The triggerfish (`humuhumu`) exports with
+`s` tail-first and its nose at `-Z`, opposite the other five, so it
+needs `flip: true` in the fleet table: the heading sign is reversed
+and the shader uses `1 - s`. The parrotfish is the opposite kind of
+wrong: its geometry is fine but its skin is labelled `nose: left`
+while the photo is nose-right, so the eye landed on the tail. It
+gets `flipU: true`, mirroring `U` at load (`repeat.x = -1`). The
+triggerfish's `_r` sheet faces the right way on the Roku, so this is
+a GLB-export orientation difference, not a Roku bug - the proper
+fix is to make the exporter emit one convention, for now the fleet
+table carries the difference explicitly.
+
+**The idol was blocky.** It is a procedural loft (`loft_body.build`
+samples the photo mask on a grid), so its fins were staircase
+silhouettes at `56×96`. The grid is now `224×320` (148k verts,
+8.7 MB GLB vs 10k/1.8 MB), which smooths the fan edges to
+sub-pixel. The same grid serves every loft species, so the next
+butterfly/wrasse/puffer exports come out smooth too.
+
+**Layered reef.** The single mid-ground strip was a wall. There are
+now six rock layers: far haze (`bg_reef` at z=-36), the mid strip
+(z=-26), two clusters *between* lanes (`fg_*` at z=+2, so the deep
+fish swim behind them and the shallow ones in front), and near
+foreground at the tank edges (z=+14). Fish ease to 55% speed
+within 7 units of a cluster, so you can see them work the reef.
+Bottom-faded planes sink into the sand on all four edges.
+
 ---
 
 
