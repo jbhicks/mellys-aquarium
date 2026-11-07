@@ -3667,7 +3667,7 @@ sub runAquarium()
     dayTimer = dayInterval
 
     ' ---- clock (anti-burn-in: wanders every minute) ----
-    font = CreateObject("roFontRegistry").GetDefaultFont(int(26 * scale), false, false)
+    font = CreateObject("roFontRegistry").GetDefaultFont(int(15 * scale), false, false)
     now0 = CreateObject("roDateTime")
     clockX = int(W * 0.05)
     clockY = int(H * 0.05)
@@ -3931,7 +3931,7 @@ sub runAquarium()
             lastClockMin = mm
             lastClockHour = hr
             clockBm.Clear(&HFFFFFF00)
-            clockBm.DrawText(clockStr, 4, 2, &HFFFFFFB0, font)
+            clockBm.DrawText(clockStr, 4, 2, &H50B8D0E0, font)
         end if
 
         if bgDirect then
