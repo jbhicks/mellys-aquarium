@@ -943,6 +943,15 @@ The full component sweep came back with **nothing 3D**: `roScreen3D`,
 no GL surface exposed to a channel on this firmware, under any name we
 can find.
 
+The finished sweep, for the record:
+
+| Surface | Result |
+|---|---|
+| `roImageCanvas`, `roCompositor`, `roSGScreen` | **exist** - the only rendering surfaces there are: 2D |
+| `roVideoPlayer`, `roAudioPlayer`, `roDeviceInfo`, `roAppInfo`, `roTimespan` | exist |
+| 30 candidate 3D/GL names (listed above) | **all fail to create** |
+| `roSGNode`, `roSGCanvas`, `roSGRectangle`, `roSGPoster`, `roSGText`, `roSGImage`, `roSGVideo`, `roSGAnimation`, `roSGScene`, `roSGGroup`, `roSGScreenStack`, `roSGLabel`, `roSGPanel`, `roSGPath`, `roSGShader`, `roSGRadialGradient`, `roSGMarkupList`, `roSGList` | all fail via `CreateObject` - expected, since SceneGraph node types are XML declarations rather than component factories |
+
 ---
 
 ## 19. Version timeline
