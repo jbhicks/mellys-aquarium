@@ -1,0 +1,72 @@
+vs.1.1
+;------------------------------------------------------------------------------
+; Constants specified by the app
+
+;1  m_vOne					c0 (0, .25, .5, 1) 
+;1	fFishSpecular			c1  temp
+;1	m_vEyeDirection			c2
+;4	matFishNormals[whichfish] c4 Becomes identity for starfish
+;4  pmatFish[whichfish]		c8
+;4	fish sub-parts matrix	c12
+;4	matFishTranspose matrix	c16
+;1  m_vLight				c20
+;1  m_vDiffuse				c21
+;1  m_vAmbient				c23
+;1  m_vCaustics		     c24 (.x is BG object caustics scale,.z and .w are texture coords)
+;1  m_vFishDiffuse	     c22 (.w is clams lightplay innsity)
+;1  m_vFishCaustics	     c25
+;1  unused				 c26 
+;1  m_vAltObjectCaustics c27 
+;4  matViewTranspose     c28
+;
+; Vertex components (as specified in the vertex DECL)
+;    v0    = Position
+;    v3    = Normal
+;    v6    = Texcoords
+;------------------------------------------------------------------------------
+
+dcl_position0 v0
+dcl_normal0   v3; Use this in calculating lightplay.  Multiply by matrix, because fish has moved.
+dcl_texcoord0 v6
+
+;------------------------------------------------------------------------------
+; Vertex transformation
+;------------------------------------------------------------------------------
+
+; Transform frame parts (eyes, fins) within the model, using their own matrix
+m4x4 r9, v0, c12; vertex
+m4x4 r7, v3, c12; normal
+min r7.y, r7.y, c0.y; Clamp Y value to .25; temp
+
+
+; Transform to view space (world matrix is identity)
+m4x4 r10, r9,  c16; vertex
+
+; Transform to projection space
+m4x4 r9, r10, c28 ;r9 is now view-transformed vertex, r10 is world-transformed
+
+mov  oPos, r9
+
+
+;------------------------------------------------------------------------------
+; Lighting calculation for lightplay
+;------------------------------------------------------------------------------
+dp3 r7.w, r7, r7
+rsq r7.w, r7.w
+mul r7, r7, r7.w
+
+dp3 r1.xw, r7,  c20		; r1 = normal dot light.  Light comes from the top
+max r1.x, r1.x, c0.x	; Cut-off anything below zero
+;sub r1.x, r1.x, c0.y		;temp
+;mul r1.x, r1.x, c21.x		; Multiply with lightplay intensity (not needed, apparently)
+add r1.x, r1.x, c23.z	; Add ambient
+min oD0, r1.xxxw, c0.w	; Clamp at 1.0
+
+;------------------------------------------------------------------------------
+; Texture coordinates
+;------------------------------------------------------------------------------
+; Gen tex coords for lightplay from vertex xz position
+mul r0.xy, c24.x, r10.xz
+add oT0.xy, r0.xy, c24.zw
+
+mov oT1.xy, v6; Copy tex coords for base texture

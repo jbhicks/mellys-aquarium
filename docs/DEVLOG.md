@@ -896,7 +896,74 @@ rather than guessed at. Toolchain, all in `tools/re/`: a portable JDK,
 Ghidra 12.2 headless, `innoextract` (so we unpack the installer rather
 than run it), and `strings_of.py` for the asset scan.
 
+**The shaders, verbatim.** The real-time build assembles its shaders at
+runtime, so the assembly source is sitting in the `.scr` as plain ASCII;
+`tools/re/extract_shaders.py` pulls out five complete `vs.1.1` programs
+(`tools/re/shaders/`). They answer the question directly:
+
+- **There is no skinning.** The vertex shader does one `m4x4` by a
+  "frame parts (eyes, fins)" matrix (`c12`) and a second by the view
+  transpose. The body bend is already in the vertex buffer - the CPU
+  animates the fish and uploads it. `Fishmove.vsh` is the name of the
+  program that does that, not a GPU bone rig.
+- **The light play is a projected texture.** Both fish shaders generate
+  the light texture coordinate from the vertex's *world XZ*:
+  `mul r0.xy, c24.x, r10.xz; add oT0.xy, r0.xy, c24.zw`. That samples
+  `Lightplay.dds`, which is why the dappled light slides across every
+  surface consistently, fish or reef. This is the technique that makes
+  the original read as "one body of water" rather than sprites on a
+  background.
+- **Lighting is Lambert plus a half-vector specular** (`lit r4, r0` then
+  `mul oD1, c1, r4.z`), with the light vector overhead (`dp3 r7, c20`),
+  ambient added, clamped at 1. In shader_01 the normal's Y is even
+  clamped to 0.25 (`min r7.y, r7.y, c0.y`) so upward-facing surfaces
+  never go fully dark.
+- **The background shader is the same light-play trick** on pre-transformed
+  vertices, `dp3 r1.x, v3, c20` for intensity and `v0.xz` for the
+  caustic UV. `FloorLight.vsh` does the floor, `Bubbles.dds` the same for
+  bubbles.
+
+So the original's "3D" is: CPU-deformed meshes, rigid sub-part matrices,
+one projected caustic texture, Lambert + specular, D3D9. It is not doing
+anything the Roku's BrightScript channel API can reach, which is why the
+sprite pipeline remains the right answer for the Roku (§18q, §18r) - and
+why the WebGL proof is the place to reproduce the technique properly.
+
 ---
+
+### 18t. v0.26.0 - the fish swims for real (WebGL proof)
+
+The GLB export works and the wave is live. `render_fish.py` now writes
+`tools/fish-3d/build/gltf/<species>.glb` with the rest pose, one
+`TEXCOORD_0` (the planar skin projection), and one `COLOR_0` attribute
+carrying `fin_s`: `r` = fin membrane, `g` = body position 0..1. The GLB
+is git-ignored (~33 MB).
+
+`tools/webgl/` is a self-contained three.js scene served straight from
+the repo (`python tools/webgl/serve.py`): the same light rig, a sand
+floor, two scrolling caustic sheets, drifting shafts, a soft shadow, and
+the fish swimming continuously. The swim wave is the identical formula
+from the bake, in the vertex shader, so the live fish and the Roku
+frames are the same animal:
+
+    amp = 0.26 * ((s-0.16)/0.84)^2.2 * L
+    x  += amp * sin(2pi(phi - 0.80s - lag))
+
+The fragment shader also projects the caustic sheet by world XZ - the
+same `oT0` trick the original uses (above). A `MeshPhysicalMaterial`
+clearcoat gives the wet sheen, and the dorsal/anal/caudal membranes pick
+up a warmer tint and ray striations from `fin_s`.
+
+Verified in the browser at 1252x1672: no shader errors, 539,049 vertices,
+UVs 0..1, four phase grabs show the tail and fin edges moving. The
+portrait crop is only the test window; the framing is fixed vertically so
+a 16:9 Shield fills the width.
+
+Next on this branch: export the rest of the fleet (convict and achilles
+share the tang sculpt and only need their own skins), then the reef.
+
+---
+
 
 ### 18r. The device finally ran v0.25.1 - and the platform got probed
 

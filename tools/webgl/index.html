@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aquarium - WebGL proof (yellow tang)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05243d; overflow: hidden; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 10px; top: 8px; color: #9fd6e8; font: 12px/1.5 monospace;
+         text-shadow: 0 1px 2px #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="hud">loading...</div>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./main.js?v=11"></script>
+</body>
+</html>

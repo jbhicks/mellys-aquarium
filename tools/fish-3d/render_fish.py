@@ -297,13 +297,30 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 for i in range(len(fish.data.vertices)):
                     flag = 1.0 if outside[i] else 0.0
                     attr.data[i].color = (flag, float(s_here[i]), 0.0, 1.0)
+                # the sculpt brought its own UV and colour layers; drop them so
+                # the exporter writes exactly one of each (otherwise TEXCOORD_0
+                # ends up being the wrong one and the skin samples nowhere)
+                for lay in list(fish.data.uv_layers):
+                    if lay.name != "side":
+                        fish.data.uv_layers.remove(lay)
+                for att in list(fish.data.color_attributes):
+                    if att.name != "fin_s":
+                        fish.data.color_attributes.remove(att)
+                fish.data.uv_layers.active = fish.data.uv_layers["side"]
+                # make fin_s the *active* colour layer, otherwise the glTF
+                # exporter writes its own default white layer as COLOR_0 and
+                # our data ends up in COLOR_1
+                try:
+                    fish.data.color_attributes.active_color = attr
+                except Exception:
+                    fish.data.color_attributes.active_color_index = 0
                 print("FISH_GLTF: vertex attribute fin_s written")
             except Exception as e:
                 print("FISH_GLTF: color attribute failed:", e)
 
         if os.environ.get("FISH_GLTF"):
             try:
-                glb_dir = os.path.join(root, "build", "gltf")
+                glb_dir = os.path.join(root, "tools", "fish-3d", "build", "gltf")
                 if not os.path.isdir(glb_dir):
                     os.makedirs(glb_dir)
                 glb_path = os.path.join(glb_dir, "%s.glb" % sp)
@@ -324,6 +341,9 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                     export_animations=False,
                     export_image_format="AUTO",
                     use_selection=True,
+                    export_all_vertex_colors=False,
+                    export_active_vertex_color_when_no_material=False,
+                    export_vertex_color="ACTIVE",
                 )
                 # the exporter's argument names moved around between Blender
                 # versions, so pass only what this build actually has
@@ -335,6 +355,9 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 print("FISH_GLTF: wrote", glb_path)
             except Exception as e:
                 print("FISH_GLTF: export failed:", e)
+            if os.environ.get("FISH_GLTF_ONLY"):
+                print("FISH_GLTF_ONLY: skipping frame renders")
+                sys.exit(0)
 
         if n_out > 0:
             v_new = np.clip(v, vlo_i, vhi_i)

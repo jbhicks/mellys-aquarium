@@ -1,0 +1,51 @@
+vs.1.1
+;------------------------------------------------------------------------------
+; Constants specified by the app
+;    c0      = ( 0, .25, .5, 1 )
+;    c1      = ( 1, 0.5, 2, 4 )
+;    c4-c7   = world-view-projection matrix
+;    c8-c11  = world-view matrix
+;    c12-c15 = view matrix
+;    c20     = light direction
+;    c21     = Background diffuse
+;    c22     = material ambient color
+;    c28     = projection matrix
+;
+; Vertex components (as specified in the vertex DECL)
+;    v0    = Position
+;    v3    = Normal
+;    v6    = Texcoords
+;------------------------------------------------------------------------------
+
+dcl_position0 v0
+dcl_normal0   v3
+dcl_texcoord0 v6
+
+;------------------------------------------------------------------------------
+; Vertex transformation
+;------------------------------------------------------------------------------
+
+m4x4 oPos, v0, c28; Storing the result directly into oPos
+
+
+;------------------------------------------------------------------------------
+; Lighting calculation for lightplay
+;------------------------------------------------------------------------------
+
+dp3 r1.x, v3, c20    ; r1 = normal dot light -  this way, lightplay only comes from the top
+mul oD0, r1.x, c21.x    ; Multiply with diffuse - this sets intensity and color of lightplay
+
+;------------------------------------------------------------------------------
+; Texture coordinates
+;------------------------------------------------------------------------------
+
+; Gen tex coords for lightplay from vertex xz position
+mul r0.xy, c24.x, v0.xz
+add oT0.xy, r0.xy, c24.zw
+
+; Copy tex coords for base texture
+mul oT1.xy, c0.w, v6.xy 
+
+
+
+PA

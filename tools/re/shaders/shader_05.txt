@@ -1,0 +1,45 @@
+vs.1.1
+;------------------------------------------------------------------------------
+; Constants specified by the app
+;    c0      = ( 0, .25, .5, 1 )
+;    c1      = ( 1, 0.5, 2, 4 )
+;    c4-c7   = world-view-projection matrix
+;    c8-c11  = world-view matrix
+;    c12-c15 = frame matrix
+;    c16     = mesh matrix
+;    c20     = background light direction
+;    c21     = lightplay intensity on background
+;    c22     = diffuse on fish
+;    c23     = ambient light
+;    c25     = fish caustics
+;	 c26	 = light direction for each fish
+;    c28     = projection matrix
+;
+; Vertex components (as specified in the vertex DECL)
+;    v0    = Position
+;    v3    = Normal
+;    v6    = Texcoords
+;------------------------------------------------------------------------------
+
+dcl_position0 v0
+dcl_normal0   v3		; Use this in calculating lightplay.  Multiply by matrix, because fish has moved.
+dcl_texcoord0 v6
+
+;------------------------------------------------------------------------------
+; Vertex transformation
+;------------------------------------------------------------------------------
+
+
+; Transform to view space (world matrix is identity)
+m4x4 r9, v0, c16
+
+; Transform to projection space
+m4x4 oPos, r9, c28;
+
+
+;------------------------------------------------------------------------------
+; Texture coordinates
+;------------------------------------------------------------------------------
+
+; Copy tex coords for base texture
+mov oT1.xy, v6

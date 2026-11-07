@@ -23,3 +23,5 @@ tools/re/innoextract.exe
 tools/re/ghidra_out.txt
 build/gltf/
 /ghidra_out.txt
+tools/webgl/node_modules/
+tools/webgl/shots/
