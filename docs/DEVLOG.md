@@ -643,6 +643,43 @@ first attempt (`b > 0`) put the shadows on the far fish and none on the
 near ones. A red test build proved the sprites were landing correctly on
 the sand before the alphas were tuned.
 
+### 18k. v0.24.0 — the light moves, and the magenta mystery solved
+
+Two things came out of asking how the SereneScreen original manages to look
+alive: the light in our tank never moved, and the tang's turn sheet still
+flashed pink despite the v0.22.0 hue patch.
+
+**Moving light.** The reef's shafts are baked into the background, so they
+were frozen. The original's moved. First attempt: drift the ray
+positions and re-render the background a band at a time. It worked (the
+shafts visibly shifted) but cost ~1.4 fps in the simulator, because every
+re-render is 15 bands of drawing.
+
+Final approach: the shafts are their own sprites.
+`tools/fish-render/scenery/shafts.py` bakes one PNG (570x560, 18.6 KB)
+with three cells of the same soft leaning wedge — bright, dim, empty. Four
+sprites drift across the water at 9 px/s, pick the bright cell in full
+sun, the dim cell at twilight and the empty cell at night, and sit at z 35
+(in front of the fish, behind the foreground rocks, so the light reads as
+a volume between the camera and the tank). No background re-render, no
+frame cost beyond four draws.
+
+**The magenta.** The yellow tang's turn sheet flashed pink because its
+*prepared skin* was missing: `render_fish.py` silently fell back to the
+raw chroma-baked source photo, whose magenta background the fin geometry
+samples. The guard is now in the renderer — a missing prepared skin is a
+fatal error with the command to regenerate it, instead of a silent
+fallback. The tang's skin was rebuilt with `prep_fish_skin.py` (aspect
+0.6687) and its turn sheet re-rendered: a proper yellow tang in all three
+yaw poses, zero magenta, and the hue patch is no longer needed for the
+root cause.
+
+**A scene-matched light rig** is now available as `FISH_RIG=scene` in
+`render_fish.py`: the sun overhead (like the reef's shafts), a soft cool
+fill on the flank instead of a studio key, and a warm bounce off the sand.
+The v0.18.x studio rig is still the default; the fleet has not been
+re-rendered with the new one yet.
+
 ---
 
 ## 19. Version timeline
@@ -685,6 +722,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.22.0 | -- | Nov 6 | Night behavior: fish bed down, cap drops, puffer stays awake; fix the tang's magenta turn fins | pending (Roku offline) |
 | v0.22.1 | -- | Nov 6 | Night rework: fish slow and hug the reef but keep swimming (parking read as broken) | pending (Roku offline) |
 | v0.23.0 | -- | Nov 6 | Fish cast shadows on the sand, so they sit in the water | pending (Roku offline) |
+| v0.24.0 | -- | Nov 7 | Drifting light shafts; the tang's turn sheet re-rendered with a real skin | pending (Roku offline) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 

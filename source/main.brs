@@ -1311,7 +1311,65 @@ sub initScenery(ctx as object)
     end if
     initCaustics(ctx)
     initFishShadows(ctx)
+    initShafts(ctx)
     print "[aquarium] scenery: baked="; ctx.sceneBaked.count(); " items="; ctx.sceneItems.count(); " sprites="; sceneSpriteCount(ctx); " sceneKiB="; int(sceneBytes(ctx) / 1024)
+end sub
+
+' ---------- drifting light shafts (v0.24.0) ----------
+' The reef's own shafts are baked into the background, so they never move.
+' The original's moved with the water, and moving light is most of what
+' makes a still frame feel alive. These are separate compositor sprites
+' that drift on their own, so no background re-render is needed.
+'
+' shafts.png holds three cells of the same soft leaning wedge: bright,
+' dim, and empty (used at night, when there is no sun to make a shaft).
+sub initShafts(ctx as object)
+    ctx.shaftRegs = []
+    ctx.shaftBytes = 0
+    ctx.shafts = []
+    bm = sceneBitmap("shafts.png")
+    if bm = invalid then
+        print "[aquarium] shafts: FAILED to load shafts.png"
+        return
+    end if
+    w = bm.GetWidth()
+    h = bm.GetHeight()
+    n = int(w / ctx.shaftCellW)
+    for i = 0 to n - 1
+        ctx.shaftRegs.push(CreateObject("roRegion", bm, i * ctx.shaftCellW, 0, ctx.shaftCellW, ctx.shaftCellH))
+    end for
+    ctx.shaftBytes = bitmapBytes(bm)
+    for i = 0 to 3
+        ctx.shafts.push({ x: Rnd(ctx.W) * 1.0, v: (Rnd(0) - 0.5) * 9.0, y: int(ctx.H * (0.01 + Rnd(0) * 0.09)), lvl: -1, sprite: invalid })
+    end for
+    print "[aquarium] shafts: "; ctx.shaftRegs.count(); " levels, "; ctx.shafts.count(); " drifting"
+end sub
+
+sub updateShafts(ctx as object, dt as float)
+    if ctx.shaftRegs.count() = 0 then return
+    ' bright in full sun, dim at twilight, gone at night
+    lvl = 2
+    if ctx.dayNow <> invalid then
+        if ctx.dayNow.sun > 0.06 then
+            lvl = 0
+        else if ctx.dayNow.sun > 0.015 then
+            lvl = 1
+        end if
+    end if
+    for each s in ctx.shafts
+        s.x = s.x + s.v * dt
+        if s.x < -ctx.shaftCellW then s.x = s.x + ctx.W + ctx.shaftCellW
+        if s.x > ctx.W then s.x = s.x - ctx.W - ctx.shaftCellW
+        if s.sprite = invalid then
+            s.sprite = ctx.compositor.NewSprite(int(s.x), int(s.y), ctx.shaftRegs[lvl], 35)
+        else
+            s.sprite.MoveTo(int(s.x), int(s.y))
+        end if
+        if lvl <> s.lvl then
+            s.lvl = lvl
+            s.sprite.SetRegion(ctx.shaftRegs[lvl])
+        end if
+    end for
 end sub
 
 ' ---------- fish shadows (v0.23.0) ----------
@@ -2749,7 +2807,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + ctx.shadowBytes
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + ctx.shadowBytes + ctx.shaftBytes
 end function
 
 sub notePeak(ctx as object)
@@ -3505,6 +3563,7 @@ sub runAquarium()
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
         shadowRegs: [], shadowCellW: 130, shadowCellH: 48, shadowBytes: 0,
+        shaftRegs: [], shaftCellW: 190, shaftCellH: 560, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }
@@ -3806,6 +3865,7 @@ sub runAquarium()
 
         updateScenery(ctx, nowS)
         updateCaustics(ctx, nowS)
+        updateShafts(ctx, dt)
         updatePlankton(ctx, nowS, dt)
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)

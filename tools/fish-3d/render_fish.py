@@ -35,6 +35,16 @@ root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 glb = os.path.join(root, "tools", "fish-3d", "models", cfg.get("model", ""))
 skin = os.path.join(root, "tools", "fish-3d", "build", "skins", sp + "_skin.png")
 if not os.path.exists(skin):
+    # A missing prepared skin used to fall through to the raw chroma-baked
+    # source, whose magenta background the fin geometry samples - the whole
+    # fish came out with magenta fins (that is what the yellow tang's turn
+    # sheet did). Refuse instead, unless the fallback is asked for.
+    if not os.environ.get("FISH_ALLOW_RAW"):
+        print("FATAL: prepared skin missing for %s: %s" % (sp, skin))
+        print("Run: python tools/fish-3d/prep_fish_skin.py "
+              "tools/fish-photo/src/%s %s" % (cfg["src"], skin))
+        print("Set FISH_ALLOW_RAW=1 to render the raw (magenta-backed) source.")
+        sys.exit(2)
     skin = None
 meta = {}
 cell_px = None
@@ -177,7 +187,16 @@ uvs.active = True
 uvs.active_render = True
 
 # ---- lights: front key (sun, tracked), top sun, blue-green bounce
+#
+# Two rigs. "studio" (default) is the v0.18.x rig: a strong key from the
+# camera side, like a portrait light. "scene" (FISH_RIG=scene) matches the
+# light the reef is actually lit by: the sun is overhead (the background's
+# shafts come from above), the flank gets a soft cool fill instead of a
+# key, and the belly picks up the warm bounce off the sand. That is the
+# difference between a fish that was lit in this tank and one that was lit
+# on a table in a studio and dropped into the tank.
 scn = bpy.context.scene
+rig = os.environ.get("FISH_RIG", "studio")
 ketgt = bpy.data.objects.new("keytgt", None)
 scn.collection.objects.link(ketgt)
 ketgt.location = (0, yc, zc)
@@ -203,6 +222,18 @@ scn.world.use_nodes = True
 bgn = scn.world.node_tree.nodes.get("Background")
 bgn.inputs[0].default_value = (0.18, 0.34, 0.44, 1)
 bgn.inputs[1].default_value = 0.55
+if rig == "scene":
+    # sun overhead, soft cool fill from the camera side, warm sand bounce
+    key.data.energy = 1.05
+    key.data.color = (0.80, 0.90, 1.0)
+    topsun.data.energy = 3.2
+    topsun.data.color = (1.0, 0.97, 0.87)
+    topsun.rotation_euler = (math.radians(14), 0, math.radians(90))
+    filll.data.energy = 0.95
+    filll.data.color = (1.0, 0.84, 0.60)
+    bgn.inputs[0].default_value = (0.20, 0.38, 0.48, 1)
+    bgn.inputs[1].default_value = 0.78
+    print("FISH_RIG=scene: overhead sun, cool flank fill, warm sand bounce")
 
 # ---- camera: ortho side view; frame the fish to fill the species cell
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))

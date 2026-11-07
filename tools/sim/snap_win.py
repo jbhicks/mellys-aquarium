@@ -8,6 +8,7 @@ sends Ctrl+S every `repeat` seconds until the run window is over.
 """
 import os
 import sys
+import shutil
 import threading
 import time
 
@@ -39,6 +40,12 @@ while proc.isalive() and time.time() - t0 < secs + 8:
         proc.write("\x13")
         sends += 1
         print("snapshot %d at t=%.1fs" % (sends, time.time() - t0), flush=True)
+        # keep a numbered copy of every snapshot, so a run can be compared
+        # frame by frame (e.g. to see the light shafts drift)
+        time.sleep(0.6)
+        if os.path.isfile(out):
+            base = os.path.splitext(out)[0]
+            shutil.copyfile(out, "%s_%02d.png" % (base, sends))
         next_snap += repeat if repeat else float("inf")
     time.sleep(0.2)
 

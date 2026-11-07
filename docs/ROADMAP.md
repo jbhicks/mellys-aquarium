@@ -254,6 +254,29 @@ Plant fixes + caustics (v0.12.0), done:
 - **Date triggers**: e.g. a special visitor on a configurable birthday.
 - **Golden fish**: ultra-rare, about once a day.
 
+## SereneScreen techniques — where we stand
+
+The original (Jim Sachs' SereneScreen Marine Aquarium) was a real-time 3D
+render. We cannot ship that on BrightScript, so the job is to reproduce its
+*techniques* in baked art and compositor work. Current scorecard:
+
+| Technique | Original | Ours |
+|---|---|---|
+| Real 3D geometry, bodies that deform and breathe | yes | **done** — all 12 species are 3D (7 CC-BY sculpts, 5 procedural lofts), with a spine wave + pitch lean + yaw breathing |
+| Photo textures projected onto the body | yes (LightWave) | **done** — planar side projection; multi-view would be better |
+| One consistent underwater light on the fish | yes | **done for the fish** (sun key + top sun + blue-green bounce); the *reef* is a separate 2.5D render, so the two do not share a rig yet |
+| Silhouette narrowing through a turn | yes | **done** (v0.21.0 yaw poses) |
+| Caustics playing over the sand | yes | **done** (v0.12.0, drifting tiles) |
+| Light shafts that move with the water | yes | **done** (v0.24.0, drifting shaft sprites) |
+| Depth haze with distance | yes | **done** (near/mid/far buckets) |
+| Fish passing close to the camera | yes | **partial** — visitors only, nothing crosses in front of the foreground |
+| A camera that drifts | yes | **not done** — our view is locked |
+| Bubbles, swaying plants, day/night, schooling | yes | **done** (and our day/night cycle is richer than the original's) |
+
+The next techniques to take: a drifting camera (parallax between the baked
+background and the sprite layers), fish crossing the foreground, and a
+shared light rig between the reef render and the fish render.
+
 ## Art direction notes
 
 - **"Snorkeling in Hawaii":** color comes from the fish, coral and plants,
