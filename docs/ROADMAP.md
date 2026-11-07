@@ -399,16 +399,19 @@ Plant fixes + caustics (v0.12.0), done:
   the 0.21 s turn lock preventing flicker. Sim-verified (nose follows
   displacement). Zip 3,227,810 B; Roku was offline at build time, so the
   device deploy is pending.
-- [ ] v0.22.0 — bottom dwellers + night behavior (Phase 7 final item). The
-  **night behavior half is done** (v0.22.0): at full night each fish picks
-  a bunk low in its own depth band (at the school centroid when it
-  schools), glides there and holds station with a slow tail beat; resting
-  schools keep their spacing; the spawn cap drops 16 -> 12; the puffer
-  stays awake (new catalog trait `night: true`); predator dashes and
-  territory guards stand down for the night, so the octopus has sleeping
-  fish to creep up on. Sim: `asleep=10/11` at 23:00, fps 33.2; day run
-  `asleep=0`. Also fixed the yellow tang's turn sheet, whose fins sampled
-  the magenta chroma background and flashed pink on every turn
+- [ ] v0.22.0 / v0.22.1 — bottom dwellers + night behavior (Phase 7 final
+  item). The **night behavior half is done**: at full night the tank goes
+  quiet — non-nocturnal fish cruise at 0.45x, aim for the bottom of their
+  depth band and spread out instead of schooling, their tail beat slows to
+  0.35x, the spawn cap drops 16 -> 12, predator dashes and territory
+  guards stand down, and the anthias and the puffer (new catalog trait
+  `night: true`) keep their full pace so the tank always has movers.
+  v0.22.0 first tried parking fish on a "bunk" and holding station there;
+  that read as broken rather than asleep (12 frozen sprites at 23:00), so
+  v0.22.1 dropped the parking — nobody ever stops swimming now. Sim:
+  `calm=9`, `nightfish=3`, fps 32.9, and 1.1% of the canvas changes over
+  2 s. Also fixed the yellow tang's turn sheet, whose fins sampled the
+  magenta chroma background and flashed pink on every turn
   (`tools/fish-3d/fix_tang_turn.py`).
 
   The **bottom dwellers** (moray, garden eels, crab) are still blocked on

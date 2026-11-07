@@ -371,7 +371,7 @@ running since about 2:30 PM on Nov 2.
 |---|---|---|
 | fps on Melly's Roku | 33 (the cap) | **33.1 at v0.21.1** (FHD, night) |
 | fps in brs-node | — | 29–33 by day (with visitors), 33 at night |
-| zip | ≤ 3.5 MB | **3,226,955 B** at v0.22.0 |
+| zip | ≤ 3.5 MB | **3,226,753 B** at v0.22.1 |
 | live species | 5 (4 during a visit) | |
 | fish cap | 16 (13 during a visit) | |
 | scenery decoded | — | 5290 KiB day / 4830 KiB night |

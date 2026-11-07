@@ -129,7 +129,7 @@ function fishCatalog() as object
     return [
         { name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
-        { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14,
+        { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14, night: true,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
         { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
@@ -729,7 +729,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             cohesion: cohesion,
             size: cat.size, threat: cat.threat, canDash: cat.dash, prey: cat.prey,
             aggr: cat.aggr, bold: cat.bold, curious: cat.curious,
-            nocturnal: cat.DoesExist("night"), rest: invalid,
+            nocturnal: cat.DoesExist("night"), resting: false,
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
@@ -935,27 +935,6 @@ sub behaviorPass(ctx as object, dt as float)
     visitorPass(ctx)
 end sub
 
-' Night rest spot: low in the fish's own depth band, near the school's
-' centroid when it schools, and never below the bottom limit. Created once
-' per night and reused, so a startled fish returns to the same place.
-function restSpotFor(ctx as object, f as object) as object
-    sc = ctx.scale
-    span = f.bandB - f.bandT
-    if span < 0 then span = 0
-    ry = f.bandT + span * (0.85 + Rnd(0) * 0.12)
-    if ry + f.h > f.yBot then ry = f.yBot - f.h
-    if ry < f.bandT then ry = f.bandT
-    rx = f.x
-    if f.school then
-        s = ctx.schools[f.schoolKey]
-        if s <> invalid and s.n > 1 then rx = s.cx - f.w * 0.5
-    end if
-    rx = rx + (Rnd(0) - 0.5) * 80 * sc
-    if rx < ctx.W * 0.04 then rx = ctx.W * 0.04
-    if rx > ctx.W * 0.96 - f.w then rx = ctx.W * 0.96 - f.w
-    return { x: rx, y: ry }
-end function
-
 sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt as float)
     sc = ctx.scale
     cr = f.cruise
@@ -969,10 +948,18 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     ' bold fish linger (slow down) while low over the reef
     if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
     if f.leaving then cr = f.cruise * 1.25
-    ' depth target wanders inside the band
+    ' v0.22.1: the whole tank calms at night. Species marked "night" in the
+    ' catalog (anthias, puffer) keep their full pace; the rest slow down.
+    night = ctx.lightBucket = 2
+    if night and not f.nocturnal and not f.leaving then cr = cr * 0.45
+    ' depth target wanders inside the band, and sits low at night
     f.tyT = f.tyT - dt
     if f.tyT <= 0 then
-        f.ty = f.bandT + Rnd(0) * (f.bandB - f.bandT)
+        if night then
+            f.ty = f.bandT + (f.bandB - f.bandT) * (0.6 + Rnd(0) * 0.4)
+        else
+            f.ty = f.bandT + Rnd(0) * (f.bandB - f.bandT)
+        end if
         f.tyT = 4.0 + Rnd(0) * 7.0
     end if
     tvx = f.dir * cr
@@ -1000,31 +987,16 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         tvy = f.tty
         kr = f.tkr * dt
     end if
-    ' v0.22.0: most fish bed down at night. They glide to a spot low in
-    ' their own depth band and hold there; the puffer (catalog "night") and
-    ' fish still finishing a task stay active. Fear and dashes override.
+    ' v0.22.1: at night the reef goes quiet. Most fish slow right down and
+    ' hug the bottom of their depth band, spread out instead of schooling,
+    ' and beat their tails slowly. They keep swimming - a parked sprite
+    ' reads as broken, not asleep - and only the species marked "night" in
+    ' the catalog (anthias, puffer) keep their full pace.
     resting = false
-    if ctx.lightBucket = 2 and not f.nocturnal and not f.leaving and f.seen and not hasTask and f.fear < 0.25 and f.dashT <= 0 then
-        if f.rest = invalid then f.rest = restSpotFor(ctx, f)
-        dx = f.rest.x - f.x
-        dy = f.rest.y - f.y
-        d = Sqr(dx * dx + dy * dy)
-        if d < 30 * sc then
-            ' settled: barely creeping, so the tail beat slows to a rest
-            tvx = f.face * f.cruise * 0.05
-            tvy = dy * 0.15
-            kr = 0.5 * dt
-        else
-            ' glide down at about half cruise
-            sp = f.cruise * 0.55
-            tvx = dx / d * sp
-            tvy = dy / d * sp
-            kr = 1.1 * dt
-        end if
+    if night and not f.leaving and f.seen and not f.nocturnal then
         resting = true
-    else if ctx.lightBucket < 2 then
-        f.rest = invalid
     end if
+    f.resting = resting
     if kr > 1 then kr = 1
     f.vx = f.vx + (tvx - f.vx) * kr
     f.vy = f.vy + (tvy - f.vy) * kr
@@ -3349,12 +3321,14 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     nScared = 0
     nDash = 0
     nRest = 0
+    nNoct = 0
     for each f in ctx.fish
         if f.fear > 0.1 then nScared = nScared + 1
         if f.dashT > 0 then nDash = nDash + 1
-        if f.rest <> invalid then nRest = nRest + 1
+        if f.resting then nRest = nRest + 1
+        if f.nocturnal then nNoct = nNoct + 1
     end for
-    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " asleep=" + stri(nRest).trim() + " flips=" + stri(ctx.flips).trim()
+    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim()
     ' draws/frame: compositor sprites (fish + bubbles + particles + scenery
     ' + clock) plus the opaque background blit
     spriteN = ctx.fish.count() + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
@@ -3694,7 +3668,12 @@ sub runAquarium()
                     end if
                 end if
             else
-            f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+            if f.resting then
+                ' a fish on its bunk beats its tail slowly, like breathing
+                f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK) * 0.35
+            else
+                f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+            end if
             while f.animPh >= nFrames
                 f.animPh = f.animPh - nFrames
             end while

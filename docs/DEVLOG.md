@@ -564,34 +564,42 @@ LG TV, so it loses power when the TV is off). Discovery now keys on
 target the 3820R2. `deploy_roku.py` also reports `developer-enabled=false`
 with the on-device re-enable sequence instead of a bare curl failure.
 
-### 18h. v0.22.0 — the reef sleeps at night
+### 18h. v0.22.0 / v0.22.1 — the reef goes quiet at night
 
 The behavioral half of Phase 7's last item landed without new art. Before,
 night was only a lighting change: the same fish swam the same speeds over
-the same water, just dimmer. Now the night reads as a night.
+the same water, just dimmer.
 
-- **Fish bed down.** At full night (`lightBucket = 2`) each fish picks a
-  bunk once — low in its own depth band, and at the school's centroid when
-  it schools, so a school settles as a loose cluster — then glides there at
-  about half cruise and holds station. The tail beat slows to a crawl
-  because the swim cycle is driven by speed, so a settled fish is nearly
-  still, with the existing bob giving it life. A startled fish keeps its
-  bunk and swims back to it when it calms.
-- **Resting schools keep their spacing.** Cohesion and alignment are
-  skipped while resting, but separation still runs, so the school does not
-  collapse into one blob.
-- **The tank thins out.** The spawn cap drops from 16 to 12 at night, so
-  the reef empties instead of filling up while it sleeps.
-- **One night watch.** The stripebelly puffer carries a new catalog trait
-  (`night: true`) and stays awake and roaming; every other species beds
-  down. The octopus was already nocturnal (it reveals far more often at
-  night) and now has sleeping fish to creep up on.
+The first attempt (v0.22.0) had each fish take a *bunk* at night and hold
+station there. It looked wrong — at 23:00 the tank showed 12 parked sprites
+and Joshua reported "all the fish are sitting still". Parking them was the
+mistake: a frozen sprite reads as broken, not asleep, and side-view swim art
+cannot sell a sleeping pose.
+
+v0.22.1 keeps the *idea* (a night reef is a quiet reef) but drops the
+parking:
+
+- **The whole tank slows down.** Non-nocturnal fish cruise at 0.45x and
+  aim for the bottom of their depth band, so they hug the reef line.
+- **They keep swimming.** No fish ever stops; there is no new reversal
+  logic, so the facing stays honest.
+- **Schools spread out.** Cohesion and alignment are skipped at night
+  (separation still runs), so a school fans out along the reef instead of
+  moving as a ball.
+- **The tail beat slows** to 0.35x for the calm fish, so they read as
+  drifting rather than buzzing.
+- **Two species keep their full pace** — anthias (planktivores feed on
+  night zooplankton) and the puffer carry the new catalog trait
+  `night: true`, so the tank always has movers.
+- **The tank thins out**: the spawn cap drops from 16 to 12 at night.
 - **Diurnal hunters stand down.** Predator dashes and territory guards are
-  gated to daylight, so the night is quiet apart from the octopus.
+  gated to daylight, so the night is quiet apart from the octopus, which
+  was already nocturnal (it reveals far more often at night) and now has
+  slow fish to creep up on.
 
-Sim numbers (brs-node, clock pinned to 23:00): `asleep=10` of 11 fish at
-t=60 s, fps 33.2, art and sprite counts unchanged. Day run: `asleep=0`,
-fps 28.2 with 14 fish (the sim is slower than the device's 33 fps cap).
+Sim numbers (brs-node, real clock at 23:0x): `calm=9`, `nightfish=3`,
+fps 32.9, art and sprite counts unchanged. Two screenshots 2 s apart differ
+in 1.1% of the canvas, so the night is quiet but never static.
 
 ### 18i. The yellow tang's magenta turn fins
 
@@ -647,6 +655,7 @@ Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aqu
 | v0.21.1 | -- | Nov 3 | Fix backwards swimming: mirror every 3D sheet back to nose-right | **33.1** |
 | v0.21.2 | -- | Nov 3 | Immediate facing flip; auto-sync the local sim zip | pending (Roku offline) |
 | v0.22.0 | -- | Nov 6 | Night behavior: fish bed down, cap drops, puffer stays awake; fix the tang's magenta turn fins | pending (Roku offline) |
+| v0.22.1 | -- | Nov 6 | Night rework: fish slow and hug the reef but keep swimming (parking read as broken) | pending (Roku offline) |
 
 Zip size over time: 35.8 KB (v0.4.1), 1.14 MB (v0.7.0), 2.61 MB (v0.8.0), 3.26 MB (v0.9.0), 2.92 MB (v0.10.0), 3.06 MB (v0.11.0), 3.34 MB (v0.12.0), 3.35 MB (v0.14.0), 3.37 MB (v0.15.0/v0.16.0), 3.40 MB (v0.17.0), 3.16 MB (v0.18.0), ~3.17 MB (v0.18.1). Our budget is 3.5 MB.
 
