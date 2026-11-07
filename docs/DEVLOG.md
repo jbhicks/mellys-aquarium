@@ -978,9 +978,17 @@ column rises from the sand, and the HUD reports live fps so the Shield run
 can be judged at a glance. A missing GLB is skipped rather than fatal, so a
 fresh clone with only the tang still runs.
 
-Next on this branch: the lofted species (moorish idol, butterflies,
-wrasses, puffer, moray) need their procedural bodies exported as meshes
-too, and the reef could become real geometry sharing the fish rig.
+**Lofted species export too.** The GLB writer runs after
+`loft_body.build`, so a procedural species needs no new code - just the
+export command. The moorish idol came out at **1.8 MB** (10,776
+vertices) against the tang's 33 MB, because the loft mesh is far coarser
+than the sculpted one, and it joins the fleet as a sixth fish. It keeps
+the species' tall dorsal fin and black/white/yellow bands; the fin
+membrane tint from `fin_s` picks it out from the water.
+
+Next on this branch: the rest of the lofted species (butterflies,
+wrasses, puffer, moray), and the reef could become real geometry sharing
+the fish rig.
 
 ---
 

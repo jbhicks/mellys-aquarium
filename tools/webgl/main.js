@@ -237,12 +237,14 @@ const FLEET = [
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',    len: 8.0,  scale: 1.00, y: -0.2, z: 0.0,  x: -13, speed: 1.5, phase: 0.21 },
   { id: 'parrot',   glb: 'parrotfish',  len: 11.0, scale: 1.00, y: -2.8, z: 9.0,  x: -1,  speed: 1.7, phase: 0.80 },
+  { id: 'idol',     glb: 'moorish_idol', len: 9.0, scale: 1.00, y: 3.4, z: -7.0, x: -12, speed: 1.9, phase: 0.47 },
 ];
 
 const GLB = {
   yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
+  moorish_idol: '/tools/fish-3d/build/gltf/moorish_idol.glb',
 };
 
 const loader = new GLTFLoader();

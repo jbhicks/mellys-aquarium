@@ -38,6 +38,7 @@ Five species, matching the Roku build's live set:
 | achilles tang | `yellow_tang.glb` + `achilles_tang_skin.png` | shared |
 | humuhumu | `humuhumu.glb` | own |
 | parrotfish | `parrotfish.glb` | own |
+| moorish idol | `moorish_idol.glb` | own (procedural loft) |
 
 The three tangs share geometry and UVs, so only `map` differs. Each sculpt
 has its own unit scale; `makeFish()` divides by the measured body length so a
@@ -89,9 +90,15 @@ The GLB lands in `tools/fish-3d/build/gltf/<species>.glb` (git-ignored - it
 is ~33 MB because the skin is 1666x1114 and the sculpt is dense). `FISH_GLTF_ONLY`
 skips the frame renders and only writes the GLB.
 
-To add a species, export its GLB and point `loader.load(...)` at it. Species
-that share the `yellow_tang.glb` sculpt (convict tang, achilles tang) only
-need a different `map` texture; the geometry is identical.
+To add a species, add an entry to `FLEET` and its GLB path to `GLB` in
+`main.js`. Species that share the `yellow_tang.glb` sculpt (convict tang,
+achilles tang) only need a different `map` texture; the geometry is
+identical.
+
+Procedural species (`loft` in `fish_cfg.SPECIES`) export the same way: the
+GLB writer runs after `loft_body.build`, so `moorish_idol` needed no new
+code, only the export command. It arrives at ~1.8 MB because the loft mesh
+is far coarser than the sculpts.
 
 ## Credits
 
