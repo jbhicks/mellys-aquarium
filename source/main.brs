@@ -1071,6 +1071,15 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     want = f.face
     if f.vx > 14 * sc then want = 1
     if f.vx < -14 * sc then want = -1
+    ' A fleeing fish has to turn even when it is slow. The velocity test
+    ' above needs |vx| over the threshold, so a slow fish could drift away
+    ' from a predator while still showing its old facing - backwards for
+    ' as long as the flight lasted. The flee vector is the intent, so use
+    ' it (v0.24.1).
+    if f.fear > 0.12 then
+        if f.fearX > 40 * sc then want = 1
+        if f.fearX < -40 * sc then want = -1
+    end if
     if want <> f.face and f.turnT <= 0 then
         f.face = want
         f.flipT = 0.0

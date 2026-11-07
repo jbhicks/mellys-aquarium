@@ -680,6 +680,37 @@ fill on the flank instead of a studio key, and a warm bounce off the sand.
 The v0.18.x studio rig is still the default; the fleet has not been
 re-rendered with the new one yet.
 
+### 18l. v0.24.1 — a fish that moves like a fish, and a facing bug caught
+
+**Burst and glide.** A fish does not hold one speed for minutes; ours
+cruised at a constant speed until it reached an edge. The cruise target now
+breathes between 0.58x and 1.10x over about ten seconds. The factor never
+changes sign, so the facing logic is untouched, and because the swim cycle
+is driven by speed the tail beat breathes with the body. That single
+change does more for "alive" than any new art.
+
+**A slow fish fleeing a predator could swim backwards.** The facing flip
+needed |vx| over 14 px/s, so a slow fish (the puffer cruises at 20) could
+drift away from a predator while still showing its old facing — backwards
+for as long as the flight lasted. The flee vector is the intent, so it now
+counts: a fish with real fear turns to face its escape direction even
+when it is slow.
+
+**The fleet re-render came out backwards.** Re-rendering all twelve
+species with the new rig produced twelve nose-LEFT sheets: the exact
+"everyone is swimming backwards" bug from v0.21.1. The cause was
+`make_fish_sheet.py` writing the two facings the other way round from
+`make_sheet.py` — it saved the raw render as `_r` and the whole-sheet flip
+as `_l`, while the engine loads `_r` and expects it to face right. The
+sheet maker now writes `_r` as the per-frame mirror of the render (nose
+right, frame order intact) and `_l` as the render itself.
+
+`tools/fish-3d/check_facing.py` is the permanent guard: it compares every
+`_r` sheet against the per-frame mirror of its `_l` sheet and fails if any
+of them differ. All 24 sheets in the repo pass. `compare_sheet.py` builds
+an old (git HEAD) vs new contact sheet per species, and `render_fleet.py`
+re-renders the whole fleet and rebuilds both the swim and turn sheets.
+
 ---
 
 ## 19. Version timeline
