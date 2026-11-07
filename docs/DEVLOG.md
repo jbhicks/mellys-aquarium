@@ -763,6 +763,33 @@ phase delay that grows through the last 14% of the body (0.13 of a cycle at
 the fin tip). It is a small change in pixels — a few hundred per frame,
 all of them in the tail — and the whole fleet was re-rendered with it.
 
+### 18p. v0.25.1 — skin that is a surface, not a painted sheet
+
+Two more things on the fish.
+
+**Scale relief and mottling.** The body was a smooth painted sheet with a
+broad soft highlight, which is what makes it read as a balloon. A fine
+noise now drives a bump (so the highlight breaks into scale-sized glints
+instead of one glossy band) and a slow noise drives a gentle mottle in the
+base colour (so the skin is not flat). Both are material-only: no new
+geometry, no new textures, no extra memory.
+
+**The fin material, and why it is not in yet.** The plan was to give the
+fins their own translucent, ray-striped material. The renderer now finds
+the vertices whose UVs fall outside the painted body and pulls them back
+onto the body edge so they take its colour instead of the chroma margin —
+but with the *prepared* skin there is nothing outside: `prep_fish_skin.py`
+fills the background with a body gradient, so the whole image is opaque
+and no vertex reads as "outside". The prepared skin would have to keep the
+keyed silhouette as a sidecar mask for this to work.
+
+The deeper problem is that the fin geometry cannot be tagged: the CC-BY
+sculpts arrive as nine unnamed chunks (`Object_0`..`Object_8`), so there
+is no "dorsal fin" to attach a material to, and the only reliable test
+would be geometric (thin sheets versus a thick body). That is real work,
+and it is the honest remaining piece of the fin plan: **real fins need
+their own geometry**, which is a mesh-builder job, not a material job.
+
 ---
 
 ## 19. Version timeline

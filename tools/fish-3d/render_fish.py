@@ -196,7 +196,34 @@ else:
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Roughness"])
         # a wet fish is glossy, but not a chrome ball
         bsdf.inputs["Specular IOR Level"].default_value = 0.22
-        print("FISH_MAT: subsurface + roughness breakup on")
+        # v0.25.1: the skin is a surface, not a painted sheet. A fine bump
+        # breaks the highlight into scale-sized glints, and a slow mottle
+        # keeps the colour from being flat.
+        fine = nt.nodes.new("ShaderNodeTexNoise")
+        fine.inputs["Scale"].default_value = 190.0
+        fine.inputs["Detail"].default_value = 2.0
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.16
+        bump.inputs["Distance"].default_value = 0.01
+        nt.links.new(fine.outputs["Fac"], bump.inputs["Height"])
+        if "Normal" in bsdf.inputs:
+            nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        mottle = nt.nodes.new("ShaderNodeTexNoise")
+        mottle.inputs["Scale"].default_value = 11.0
+        mottle.inputs["Detail"].default_value = 2.0
+        mramp = nt.nodes.new("ShaderNodeValToRGB")
+        mramp.color_ramp.elements[0].position = 0.35
+        mramp.color_ramp.elements[0].color = (0.88, 0.88, 0.88, 1)
+        mramp.color_ramp.elements[1].position = 0.68
+        mramp.color_ramp.elements[1].color = (1.08, 1.08, 1.08, 1)
+        nt.links.new(mottle.outputs["Fac"], mramp.inputs["Fac"])
+        skin_mix = nt.nodes.new("ShaderNodeMixRGB")
+        skin_mix.blend_type = "MULTIPLY"
+        skin_mix.inputs["Fac"].default_value = 0.65
+        nt.links.new(tex.outputs["Color"], skin_mix.inputs["Color1"])
+        nt.links.new(mramp.outputs["Color"], skin_mix.inputs["Color2"])
+        nt.links.new(skin_mix.outputs["Color"], bsdf.inputs["Base Color"])
+        print("FISH_MAT: subsurface + roughness breakup + scale bump on")
     nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
 fish.data.materials.clear()
 fish.data.materials.append(mat)
@@ -211,6 +238,107 @@ for li, lp in enumerate(fish.data.loops):
     uvs.data[li].uv = (u[lp.vertex_index], v[lp.vertex_index])
 uvs.active = True
 uvs.active_render = True
+
+# ---- v0.25.1: the fins get their own material
+#
+# The dorsal, anal and caudal fins of a sculpt are separate geometry that
+# reaches past the painted body, so their UVs fall outside the skin
+# islands and sample the chroma margin (that is the magenta fin). Here we
+# find those vertices, pull their UVs back onto the body edge so they
+# take the body's colour, and give them their own material: a translucent
+# membrane with visible fin rays. Real fins are thin and glow when the sun
+# is behind them; painted body texture does not.
+if os.environ.get("FISH_FIN") and not os.environ.get("FISH_FLAT"):
+    IW = img.size[0]
+    IH = img.size[1]
+    px = np.empty(IW * IH * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    alpha = px.reshape(IH, IW, 4)[:, :, 3]
+    # vertical extent of the opaque body in every u column (image rows are
+    # bottom-up in Blender, so row/IH is already v)
+    vlo = np.zeros(IW)
+    vhi = np.zeros(IW)
+    filled = np.zeros(IW, dtype=bool)
+    for x in range(IW):
+        rows = np.where(alpha[:, x] > 0.5)[0]
+        if len(rows):
+            vlo[x] = rows.min() / float(IH - 1)
+            vhi[x] = rows.max() / float(IH - 1)
+            filled[x] = True
+    if filled.sum() > 4:
+        # columns the fish does not reach take the nearest filled column
+        idx = np.where(filled)[0]
+        for x in range(IW):
+            if not filled[x]:
+                j = idx[np.argmin(np.abs(idx - x))]
+                vlo[x] = vlo[j]
+                vhi[x] = vhi[j]
+        ui = np.clip((u * (IW - 1)).astype(int), 0, IW - 1)
+        vlo_i = vlo[ui]
+        vhi_i = vhi[ui]
+        outside = (v < vlo_i - 0.004) | (v > vhi_i + 0.004)
+        n_out = int(outside.sum())
+        if n_out > 0:
+            v_new = np.clip(v, vlo_i, vhi_i)
+            for li, lp in enumerate(fish.data.loops):
+                vi = lp.vertex_index
+                uvs.data[li].uv = (u[vi], v_new[vi])
+            # the fin material: translucent membrane + fin rays
+            fin_mat = bpy.data.materials.new("fin")
+            fin_mat.use_nodes = True
+            fnt = fin_mat.node_tree
+            fnt.nodes.clear()
+            ftex = fnt.nodes.new("ShaderNodeTexImage")
+            ftex.image = img
+            ftex.interpolation = "Cubic"
+            fbsdf = fnt.nodes.new("ShaderNodeBsdfPrincipled")
+            fbsdf.inputs["Roughness"].default_value = 0.42
+            fbsdf.inputs["Specular IOR Level"].default_value = 0.25
+            # a fin is a thin membrane: lighter than the body and warm
+            mix = fnt.nodes.new("ShaderNodeMixRGB")
+            mix.blend_type = "MIX"
+            mix.inputs["Fac"].default_value = 0.45
+            mix.inputs["Color2"].default_value = (0.96, 0.93, 0.84, 1)
+            # fin rays: bands across the body, the way the rays run in a
+            # dorsal or caudal fin
+            wave = fnt.nodes.new("ShaderNodeTexWave")
+            wave.wave_type = "BANDS"
+            wave.bands_direction = "X"
+            wave.inputs["Scale"].default_value = 26.0
+            wave.inputs["Distortion"].default_value = 1.2
+            wramp = fnt.nodes.new("ShaderNodeValToRGB")
+            wramp.color_ramp.elements[0].position = 0.35
+            wramp.color_ramp.elements[0].color = (0.82, 0.82, 0.82, 1)
+            wramp.color_ramp.elements[1].position = 0.65
+            wramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1)
+            fnt.links.new(wave.outputs["Fac"], wramp.inputs["Fac"])
+            rays = fnt.nodes.new("ShaderNodeMixRGB")
+            rays.blend_type = "MULTIPLY"
+            rays.inputs["Fac"].default_value = 1.0
+            fnt.links.new(mix.outputs["Color"], rays.inputs["Color1"])
+            fnt.links.new(wramp.outputs["Color"], rays.inputs["Color2"])
+            fnt.links.new(rays.outputs["Color"], fbsdf.inputs["Base Color"])
+            fbsdf.inputs["Subsurface Weight"].default_value = 0.55
+            if "Subsurface Radius" in fbsdf.inputs:
+                fbsdf.inputs["Subsurface Radius"].default_value = (0.09, 0.05, 0.03)
+            if "Subsurface Scale" in fbsdf.inputs:
+                fbsdf.inputs["Subsurface Scale"].default_value = 0.08
+            if hasattr(fbsdf, "subsurface_method"):
+                try:
+                    fbsdf.subsurface_method = "RANDOM_WALK"
+                except Exception:
+                    pass
+            fout = fnt.nodes.new("ShaderNodeOutputMaterial")
+            fnt.links.new(fbsdf.outputs["BSDF"], fout.inputs["Surface"])
+            fish.data.materials.append(fin_mat)
+            marked = 0
+            for poly in fish.data.polygons:
+                vids = [lp.vertex_index for lp in
+                        fish.data.loops[poly.loop_start:poly.loop_start + poly.loop_total]]
+                if vids and all(outside[vi] for vi in vids):
+                    poly.material_index = 1
+                    marked += 1
+            print("FISH_FIN: %d fin vertices, %d fin polygons" % (n_out, marked))
 
 # ---- lights: front key (sun, tracked), top sun, blue-green bounce
 #
