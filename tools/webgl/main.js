@@ -3,7 +3,7 @@
 // The Roku channel bakes six frames per species because BrightScript has no
 // way to deform a mesh. Here the wave that produced those frames is the thing
 // itself: the maths from tools/fish-3d/render_fish.py runs in a vertex shader,
-// so the fish swims continuously, and the tail lags the peduncle by a beat
+// so every fish swims continuously, and the tail lags the peduncle by a beat
 // exactly as it does in the baked sheets.
 //
 //   amp = 0.26 * ((s - 0.16)/0.84)^2.2 * L
@@ -53,7 +53,7 @@ topSun.shadow.camera.far = 60;
 topSun.shadow.bias = -0.0008;
 topSun.shadow.radius = 8;
 topSun.shadow.blurSamples = 8;
-if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.45;
+if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.7;
 scene.add(topSun);
 const coolFill = new THREE.DirectionalLight(0xbfe4ff, 0.6);
 coolFill.position.set(10, 2, 18);
@@ -61,7 +61,7 @@ scene.add(coolFill);
 const sandBounce = new THREE.DirectionalLight(0xffd9a8, 0.45);
 sandBounce.position.set(-2, -8, 6);
 scene.add(sandBounce);
-scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.62));
+scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.64));
 
 // ---- water backdrop --------------------------------------------------------
 // a soft vertical gradient, not a photo: deep blue at the top, lighter
@@ -156,31 +156,68 @@ const shafts = new THREE.Mesh(
 shafts.position.set(-4, 9, -14);
 scene.add(shafts);
 
-// ---- the fish -------------------------------------------------------------
-const uniforms = {
-  uPhase: { value: 0 },
-  uPivot: { value: new THREE.Vector3() },
-  uLen: { value: 13.5 },
+// ---- shared shader state ---------------------------------------------------
+// every fish gets its own phase and pivot; the water and the clock are shared
+const shared = {
   uTime: { value: 0 },
   uCaustic: { value: null },
 };
-
-// the same light net that plays on the sand is projected onto the fish, so it
-// reads as one body of water rather than a model in front of a backdrop
 const fishCaustic = texLoader.load('/images/scenery/caustic_a.png');
 fishCaustic.colorSpace = THREE.SRGBColorSpace;
 fishCaustic.wrapS = fishCaustic.wrapT = THREE.RepeatWrapping;
-uniforms.uCaustic.value = fishCaustic;
+shared.uCaustic.value = fishCaustic;
 
-let fish = null;
+// ---- distant reef ----------------------------------------------------------
+// the Roku build's mid-ground reef strip, laid across the horizon. It is
+// pre-lit art, so it stays unlit and just takes the fog; the 3D fish read
+// against it instead of against an empty wall.
+const reefTex = texLoader.load('/images/scenery/mid_reef.png');
+reefTex.colorSpace = THREE.SRGBColorSpace;
+const reef = new THREE.Mesh(
+  new THREE.PlaneGeometry(80, 80 * (183 / 1003)),
+  new THREE.MeshBasicMaterial({
+    map: reefTex,
+    transparent: true,
+    alphaTest: 0.35,
+    depthWrite: false,
+  })
+);
+reef.position.set(0, -4.5, -26);
+scene.add(reef);
+
+// ---- the fleet -------------------------------------------------------------
+// five species, matching what the Roku build keeps live at once. The three
+// tangs share one sculpt (and therefore one GLB); only the skin differs.
+const FLEET = [
+  { id: 'yellow',   glb: 'yellow_tang', len: 9.0,  scale: 1.00, y: 1.8, z: 4.0,  x: -7,  speed: 1.8, phase: 0.05 },
+  { id: 'convict',  glb: 'yellow_tang', len: 8.2,  scale: 1.00, y: -1.4, z: -4.0, x: 4,  speed: 1.6, phase: 0.38,
+    skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
+  { id: 'achilles', glb: 'yellow_tang', len: 9.5,  scale: 1.00, y: 2.8, z: 7.0,  x: 11,  speed: 2.0, phase: 0.63,
+    skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
+  { id: 'humuhumu', glb: 'humuhumu',    len: 8.0,  scale: 1.00, y: -0.2, z: 0.0,  x: -13, speed: 1.5, phase: 0.21 },
+  { id: 'parrot',   glb: 'parrotfish',  len: 11.0, scale: 1.00, y: -2.8, z: 9.0,  x: -1,  speed: 1.7, phase: 0.80 },
+];
+
+const GLB = {
+  yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang.glb',
+  humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
+  parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
+};
 
 const loader = new GLTFLoader();
-loader.load('/tools/fish-3d/build/gltf/yellow_tang.glb', (gltf) => {
-  fish = gltf.scene.children[0];
-  const geo = fish.geometry;
+const gltfCache = new Map();
+const fleet = [];
+
+function loadGLB(url) {
+  return new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
+}
+
+// one preparation per sculpt: centre it, measure it, attach fin_s
+function prepare(gltf) {
+  const src = gltf.scene.children[0];
+  const geo = src.geometry;
   geo.computeBoundingBox();
   const bb0 = geo.boundingBox;
-
   // the exporter packs two values per vertex into COLOR_0:
   //   r = "this vertex is fin geometry", g = "how far along the body it is"
   const col = geo.attributes.color;
@@ -190,22 +227,25 @@ loader.load('/tools/fish-3d/build/gltf/yellow_tang.glb', (gltf) => {
     aFish[i * 2 + 1] = col.getY(i);
   }
   geo.setAttribute('aFish', new THREE.BufferAttribute(aFish, 2));
-
-  // centre the sculpt on its own origin so rotation and the shader pivot
-  // are about the body, not about whatever corner the sculptor left it at
+  // centre on the body so rotation and the shader pivot are about the fish,
+  // not about whatever corner the sculptor left it at
   const c = bb0.getCenter(new THREE.Vector3());
   geo.translate(-c.x, -c.y, -c.z);
   geo.computeBoundingBox();
-  const bb = geo.boundingBox;
-  uniforms.uLen.value = bb.max.z - bb.min.z; // Blender's body axis is Z here
-  uniforms.uPivot.value.set(0, 0, 0);
+  return {
+    geo,
+    map: src.material && src.material.map ? src.material.map : null,
+    len: geo.boundingBox.max.z - geo.boundingBox.min.z,
+  };
+}
 
+function fishMaterial(skin, uniforms) {
   const mat = new THREE.MeshPhysicalMaterial({
-    map: fish.material.map,
-    roughness: 0.48,
+    map: skin,
+    roughness: 0.55,
     metalness: 0.0,
-    clearcoat: 0.5,
-    clearcoatRoughness: 0.35,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.5,
     color: 0xfff6d8,
     transparent: false,
   });
@@ -213,8 +253,8 @@ loader.load('/tools/fish-3d/build/gltf/yellow_tang.glb', (gltf) => {
     shader.uniforms.uPhase = uniforms.uPhase;
     shader.uniforms.uPivot = uniforms.uPivot;
     shader.uniforms.uLen = uniforms.uLen;
-    shader.uniforms.uTime = uniforms.uTime;
-    shader.uniforms.uCaustic = uniforms.uCaustic;
+    shader.uniforms.uTime = shared.uTime;
+    shader.uniforms.uCaustic = shared.uCaustic;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
         attribute vec2 aFish;
@@ -264,76 +304,105 @@ loader.load('/tools/fish-3d/build/gltf/yellow_tang.glb', (gltf) => {
         diffuseColor.rgb *= 0.93 + 0.14 * caustic;`);
   };
   mat.customProgramCacheKey = () => 'aquarium-fish';
+  return mat;
+}
 
-  fish.material = mat;
-  fish.castShadow = true;
-  fish.receiveShadow = false;
-  // local nose is -Z; turn it to +X so a flank view looks down +Z
-  fish.rotation.y = -Math.PI / 2;
-  fish.position.set(-16, 1.0, 2);
-  scene.add(fish);
-
-  const dbg = {
-    verts: geo.attributes.position.count,
-    len: +uniforms.uLen.value.toFixed(2),
-    hasMap: !!mat.map,
-    mapSize: mat.map ? [mat.map.image.width, mat.map.image.height] : null,
-    uvRange: (() => {
-      const u = geo.attributes.uv.array;
-      let lo = 1e9, hi = -1e9;
-      for (let i = 0; i < u.length; i += 2) { if (u[i] < lo) lo = u[i]; if (u[i] > hi) hi = u[i]; }
-      return [+lo.toFixed(2), +hi.toFixed(2)];
-    })(),
+function makeFish(entry, prep) {
+  const uniforms = {
+    uPhase: { value: entry.phase },
+    uPivot: { value: new THREE.Vector3(0, 0, 0) },
+    uLen: { value: prep.len },
   };
-  window.__dbg = dbg;
-  hud.textContent = 'loaded - swimming live (the same wave the baked sheets use)';
-}, undefined, (err) => {
+  let skin = prep.map;
+  if (entry.skin) {
+    skin = texLoader.load(entry.skin);
+    skin.colorSpace = THREE.SRGBColorSpace;
+    skin.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  const mesh = new THREE.Mesh(prep.geo, fishMaterial(skin, uniforms));
+  mesh.castShadow = true;
+  // each sculpt arrives in its own unit scale, so normalise body length to the
+  // tank: a humuhumu and a parrotfish must not end up as a speck and a whale
+  mesh.scale.setScalar((entry.len / prep.len) * entry.scale);
+  // local nose is -Z; turn it to +X so a flank view looks down +Z
+  mesh.rotation.y = entry.speed > 0 ? -Math.PI / 2 : Math.PI / 2;
+  mesh.position.set(entry.x, entry.y, entry.z);
+  scene.add(mesh);
+  return {
+    mesh, uniforms,
+    phase: entry.phase,
+    x: entry.x,
+    baseY: entry.y,
+    baseZ: entry.z,
+    dir: 1,
+    speed: entry.speed,
+  };
+}
+
+async function boot() {
+  const need = [...new Set(FLEET.map(f => f.glb))];
+  await Promise.all(need.map(async (id) => {
+    gltfCache.set(id, prepare(await loadGLB(GLB[id])));
+  }));
+  for (const entry of FLEET) {
+    fleet.push(makeFish(entry, gltfCache.get(entry.glb)));
+  }
+  const dbg = gltfCache.get('yellow_tang');
+  window.__dbg = {
+    fish: fleet.length,
+    species: FLEET.map(f => f.id),
+    verts: dbg.geo.attributes.position.count,
+    len: +dbg.len.toFixed(2),
+    hasMap: !!dbg.map,
+    mapSize: dbg.map ? [dbg.map.image.width, dbg.map.image.height] : null,
+  };
+  hud.textContent = fleet.length + ' fish, swimming live (the same wave the baked sheets use)';
+}
+
+boot().catch((err) => {
   hud.textContent = 'load failed: ' + err;
 });
 
 // ---- motion ----------------------------------------------------------------
 const clock = new THREE.Clock();
-let phase = 0;
 let paused = false;
-let dir = 1;              // +1 swims right (nose +X)
-let x = -16;
 
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);
   if (!paused) {
-    phase = (phase + dt * (0.42 + 0.12 * Math.abs(Math.sin(phase * 6.2831853)))) % 1.0;
-    uniforms.uPhase.value = phase;
+    shared.uTime.value = clock.elapsedTime;
+    for (const f of fleet) {
+      f.phase = (f.phase + dt * (0.20 + 0.10 * f.speed * 0.5)) % 1.0;
+      f.uniforms.uPhase.value = f.phase;
 
-    x += dir * dt * 2.3;
-    if (x > 17) { dir = -1; }
-    if (x < -17) { dir = 1; }
+      f.x += f.dir * dt * f.speed;
+      if (f.x > 20) f.dir = -1;
+      if (f.x < -20) f.dir = 1;
 
-    if (fish) {
-      const target = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
-      let d = target - fish.rotation.y;
+      const target = f.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+      let d = target - f.mesh.rotation.y;
       while (d > Math.PI) d -= Math.PI * 2;
       while (d < -Math.PI) d += Math.PI * 2;
-      fish.rotation.y += d * Math.min(1, dt * 3.5);
-      // a slow wander in depth and height, and a little bank into the turn
-      fish.position.x = x;
-      fish.position.y = 1.0 + Math.sin(phase * 6.2831853) * 0.35;
-      fish.position.z = 2 + Math.sin(phase * 3.1415927) * 1.6;
-      fish.rotation.z = -d * 0.10;
+      f.mesh.rotation.y += d * Math.min(1, dt * 3.0);
+      f.mesh.rotation.z = -d * 0.10;
+
+      f.mesh.position.x = f.x;
+      f.mesh.position.y = f.baseY + Math.sin(f.phase * 6.2831853 + f.baseZ) * 0.30;
+      f.mesh.position.z = f.baseZ + Math.sin(f.phase * 3.1415927 + f.baseY) * 1.4;
     }
 
     for (const c of caustics) {
       c.tex.offset.x += dt * c.speed;
       c.tex.offset.y += dt * c.speed * 0.35;
     }
-    uniforms.uTime.value = clock.elapsedTime;
     shafts.material.opacity = 0.13 + 0.035 * Math.sin(clock.elapsedTime * 0.4);
   }
   renderer.render(scene, camera);
 }
 
-// frame the tank the same way whatever the window shape: vertical framing
-// stays fixed, so a portrait window crops the swim lane rather than zooming out
+// fixed vertical framing, so a portrait window crops the swim lane rather than
+// zooming out; a 16:9 screen fills the width
 function fit() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
@@ -341,25 +410,27 @@ function fit() {
 }
 addEventListener('resize', fit);
 
-// let a tool grab a frame without depending on a visible window, and pin the
-// cycle to a known phase to compare two beats
+// tools for grabbing a frame without a visible window, and pinning a fish to
+// a known phase/position to compare two beats
 window.grab = () => {
   renderer.render(scene, camera);
   return renderer.domElement.toDataURL('image/png');
 };
-window.setPhase = (p) => {
+window.setPhase = (p, i = 0) => {
   paused = true;
-  phase = p % 1.0;
-  uniforms.uPhase.value = phase;
+  if (fleet[i]) {
+    fleet[i].phase = p % 1.0;
+    fleet[i].uniforms.uPhase.value = fleet[i].phase;
+  }
   renderer.render(scene, camera);
-  return phase;
+  return p;
 };
-window.setFishX = (v) => {
-  x = v;
-  if (fish) fish.position.x = v;
+window.setFishX = (v, i = 0) => {
+  if (fleet[i]) { fleet[i].x = v; fleet[i].mesh.position.x = v; }
   renderer.render(scene, camera);
   return v;
 };
+window.pauseAll = (v = true) => { paused = v; };
 
 fit();
 frame();

@@ -959,8 +959,25 @@ UVs 0..1, four phase grabs show the tail and fin edges moving. The
 portrait crop is only the test window; the framing is fixed vertically so
 a 16:9 Shield fills the width.
 
-Next on this branch: export the rest of the fleet (convict and achilles
-share the tang sculpt and only need their own skins), then the reef.
+**The fleet, live.** The same page now keeps five species in the water at
+once, matching the Roku build's `maxLiveSpecies()`: yellow tang, convict
+tang, achilles tang, humuhumu and parrotfish. The three tangs share the
+one sculpt (and therefore one 33 MB GLB); only the skin changes, so the
+convict's stripes and the achilles' black body/orange patch come from the
+same geometry with a different `map`. Humuhumu (22 MB) and parrotfish
+(2 MB) get their own exports.
+
+Each sculpt arrives in its own unit scale, so `makeFish()` normalises by
+measured body length before placing it: without that the humuhumu was a
+speck and a tang filled the tank. Fish also differ in lane, depth, speed
+and phase, and turn smoothly at the walls with a little bank.
+
+The mid-ground reef strip (`images/scenery/mid_reef.png`) sits at z=-26 so
+the fish read against coral rather than an empty wall.
+
+Next on this branch: the lofted species (moorish idol, butterflies,
+wrasses, puffer, moray) need their procedural bodies exported as meshes
+too, and the reef could become real geometry sharing the fish rig.
 
 ---
 

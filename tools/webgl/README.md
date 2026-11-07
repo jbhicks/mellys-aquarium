@@ -21,11 +21,39 @@ Open `http://<this-machine-ip>:8081/tools/webgl/` on the Shield.
 | file | what it does |
 |---|---|
 | `index.html` | the page (import map for the local three.js build) |
-| `main.js` | scene, light rig, fish shader, caustics, motion |
+| `main.js` | scene, light rig, the five-fish fleet, shader, caustics, motion |
 | `vendor/` | three.js r1xx module build + GLTFLoader (no CDN, works offline) |
 | `assets/sand_tile.png` | seamless sand tile made by `tools/fish-render/scenery/sand_tile.py` |
 | `serve.py` | LAN server with the right MIME types, no caching |
 | `shot_server.py` | tiny POST receiver used to pull frames out of a headless browser |
+
+## The fleet
+
+Five species, matching the Roku build's live set:
+
+| species | sculpt | units |
+|---|---|---|
+| yellow tang | `yellow_tang.glb` | shared |
+| convict tang | `yellow_tang.glb` + `convict_tang_skin.png` | shared |
+| achilles tang | `yellow_tang.glb` + `achilles_tang_skin.png` | shared |
+| humuhumu | `humuhumu.glb` | own |
+| parrotfish | `parrotfish.glb` | own |
+
+The three tangs share geometry and UVs, so only `map` differs. Each sculpt
+has its own unit scale; `makeFish()` divides by the measured body length so a
+humuhumu is not a speck next to a tang.
+
+The GLBs and prepared skins live under `tools/fish-3d/build/` and are
+git-ignored (~57 MB total). A fresh clone has to build them first:
+
+```powershell
+python tools/fish-3d/prep_fish_skin.py tools/fish-photo/src/yellow_tang tools/fish-3d/build/skins/yellow_tang_skin.png
+$env:FISH_RIG="scene"; $env:FISH_MAT="1"; $env:FISH_GLTF="1"; $env:FISH_GLTF_ONLY="1"
+& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background `
+  --python tools/fish-3d/render_fish.py -- yellow_tang tools/fish-3d/build/frames_gl
+# repeat for humuhumu and parrotfish
+```
+
 
 ## The fish shader
 
