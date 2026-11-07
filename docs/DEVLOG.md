@@ -1049,12 +1049,14 @@ sub-pixel. The same grid serves every loft species, so the next
 butterfly/wrasse/puffer exports come out smooth too.
 
 **Layered reef.** The single mid-ground strip was a wall. There are
-now six rock layers: far haze (`bg_reef` at z=-36), the mid strip
-(z=-26), two clusters *between* lanes (`fg_*` at z=+2, so the deep
-fish swim behind them and the shallow ones in front), and near
-foreground at the tank edges (z=+14). Fish ease to 55% speed
-within 7 units of a cluster, so you can see them work the reef.
-Bottom-faded planes sink into the sand on all four edges.
+now ten rock layers: far haze (`bg_reef` at z=-36), the mid strip
+(z=-26), two clusters *between* lanes (`fg_*` at z=+2), four more
+woven through the lanes at z=-4/-2/+5/+8 (stretched taller so their
+tops cross the lanes), and near foreground at the tank edges
+(z=+14). Deep and shallow fish take opposite sides of each cluster
+as they cross. Planes fade on all four edges and sink into the sand;
+the near ones sway gently. Fish ease to 55% speed within 7 units of
+a cluster, so you can see them work the reef.
 
 ---
 

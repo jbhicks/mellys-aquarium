@@ -49,9 +49,10 @@ while the photo is nose-right, so those two entries carry `flip: true` /
 on the tail.
 
 Fish swim *through* the reef: far haze at z=-36, the mid strip at z=-26,
-rock clusters between lanes at z=+2 (deep-lane fish go behind them,
-shallow ones in front), and near foreground at z=+14. Fish ease to 55%
-speed within 7 units of a cluster.
+rock clusters between lanes at z=+2, four more woven through at
+z=-4/-2/+5/+8 (taller, so tops cross the lanes), and near foreground at
+z=+14. Deep and shallow fish take opposite sides of each cluster, and
+fish ease to 55% speed within 7 units of a cluster; near clusters sway.
 
 The GLBs and prepared skins live under `tools/fish-3d/build/` and are
 git-ignored (~57 MB total). A fresh clone has to build them first:

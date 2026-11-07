@@ -202,7 +202,7 @@ scene.add(shafts);
 // fish, behind the shallow ones) and near foreground rocks (z=+14) always
 // pass in front of the tank. Bottom-faded planes sink into the sand; the
 // fog softens the far layer.
-function rockLayer(url, w, h, x, y, z, opacity, fade) {
+function rockLayer(url, w, h, x, y, z, opacity, fade, flip, sway, sy) {
   const t = texLoader.load(url);
   t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.MeshBasicMaterial({
@@ -220,15 +220,25 @@ function rockLayer(url, w, h, x, y, z, opacity, fade) {
   };
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
   mesh.position.set(x, y, z);
+  if (flip) mesh.scale.x = -1;
+  if (sy) mesh.scale.y = sy;
   scene.add(mesh);
+  if (sway) swayers.push(mesh);
   return mesh;
 }
-rockLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.55, 0.22);
-rockLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 1.0, 0.22);
-rockLayer('/images/scenery/fg_left.png', 11, 11 * (216 / 306), -14, -6.2, 2, 0.92, 0.20);
-rockLayer('/images/scenery/fg_right.png', 13, 13 * (222 / 372), 14, -6.2, 2, 0.92, 0.20);
-rockLayer('/images/scenery/fg_left.png', 16, 16 * (216 / 306), -18, -6.8, 14, 0.95, 0.20);
-rockLayer('/images/scenery/fg_right.png', 18, 18 * (222 / 372), 18, -6.8, 14, 0.95, 0.20);
+const swayers = [];
+rockLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.55, 0.22, false, false);
+rockLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 1.0, 0.22, false, false);
+rockLayer('/images/scenery/fg_left.png', 11, 11 * (216 / 306), -14, -6.2, 2, 0.92, 0.20, false, true, 1.8);
+rockLayer('/images/scenery/fg_right.png', 13, 13 * (222 / 372), 14, -6.2, 2, 0.92, 0.20, false, true, 1.8);
+rockLayer('/images/scenery/fg_left.png', 16, 16 * (216 / 306), -18, -6.8, 14, 0.95, 0.20, false, true, 1.6);
+rockLayer('/images/scenery/fg_right.png', 18, 18 * (222 / 372), 18, -6.8, 14, 0.95, 0.20, false, true, 1.6);
+// more clusters woven through the lanes: mid-depth centres so deep and
+// shallow fish take opposite sides of each rock as they cross
+rockLayer('/images/scenery/fg_right.png', 12, 12 * (222 / 372), -4, -6.4, -2, 0.94, 0.20, true, true, 2.0);
+rockLayer('/images/scenery/fg_left.png', 13, 13 * (216 / 306), 3, -6.4, 5, 0.94, 0.20, true, true, 1.9);
+rockLayer('/images/scenery/fg_right.png', 10, 10 * (222 / 372), 7, -6.6, -4, 0.92, 0.20, true, true, 2.2);
+rockLayer('/images/scenery/fg_left.png', 12, 12 * (216 / 306), -6, -6.6, 8, 0.94, 0.20, true, true, 1.7);
 // ---- bubbles ---------------------------------------------------------------
 // cheap points with a soft round sprite, rising from the sand
 function bubbleSprite() {
@@ -500,7 +510,7 @@ function frame() {
       // navigation: ease off near the rock clusters so fish visibly
       // work the reef instead of clipping through it on a fixed line
       let slow = 1.0;
-      const rocks = [[-14, 2], [14, 2], [-18, 14], [18, 14]];
+      const rocks = [[-14, 2], [14, 2], [-18, 14], [18, 14], [-4, -2], [3, 5], [7, -4], [-6, 8]];
       for (const [rx, rz] of rocks) {
         const dx = f.x - rx;
         const dz = (f.baseZ + Math.sin(f.phase * 3.1415927 + f.baseY) * 1.4) - rz;
@@ -535,6 +545,9 @@ function frame() {
       }
     }
     bubbleGeo.attributes.position.needsUpdate = true;
+    for (let i = 0; i < swayers.length; i++) {
+      swayers[i].rotation.z = Math.sin(elapsedTime * 0.35 + i * 1.7) * 0.012;
+    }
     shafts.material.opacity = 0.13 + 0.035 * Math.sin(elapsedTime * 0.4);
   }
   if (!paused && fleet.length) {
