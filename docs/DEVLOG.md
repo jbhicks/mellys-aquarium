@@ -790,6 +790,55 @@ would be geometric (thin sheets versus a thick body). That is real work,
 and it is the honest remaining piece of the fin plan: **real fins need
 their own geometry**, which is a mesh-builder job, not a material job.
 
+### 18q. Why this cannot be real-time 3D (the platform, not the hardware)
+
+Worth writing down, because it explains every design decision in this repo.
+
+Roku's own Aquatic Life screensaver *is* real-time 3D. On Roku's developer
+forum (2019) someone asked whether it was "just a video loop or a slick
+combination of animated models and shaders", and a Roku engineer answered:
+**"it's not a video. it's NDK app and available on the models with OpenGL."**
+Sachs built the art from 3D geometry and photo textures, and Marine
+Aquarium 3 was "re-written from the ground up as a full 3D environment".
+
+So the hardware does it. What forecloses it for us is the developer
+platform:
+
+- **The NDK is partner-only.** Roku's C/C++ NDK is for the Netflix /
+  YouTube / Amazon tier; Roku is "extremely restrictive" and ordinary
+  developers "won't even get a response". A sideloaded dev channel is
+  BrightScript / SceneGraph only - no GL, no shaders. Same forum, same
+  thread: "we're a long ways off being able to access the GL rendering
+  layer."
+- **The screensaver API is tighter still.** `roVideoPlayer` and
+  `roAudioPlayer` are on Roku's prohibited-components list for screensavers,
+  and the docs say: "You should not create SceneGraph screensavers that
+  require... video playback." So the obvious escape hatch - render a
+  photoreal animation offline and play it as a loop - is closed too (and
+  our 3.5 MB zip would not hold a meaningful loop anyway).
+- Screensavers get no user input, run in their own BrightScript context,
+  and Roku's certification says apps are "prohibited from overriding or
+  interfering with Roku's system screensaver" - which Roku now ships
+  itself, replacing Aquatic Life on Dec 1.
+
+Therefore the only route to the original's look from here is to **bake its
+techniques offline** and animate them with the compositor, which is what
+this project does: real 3D geometry for every species, photo-projected
+skins, one underwater light rig, caustics, drifting shafts, depth haze,
+yaw-turn silhouettes, sand shadows, a lagging tail, scale relief.
+
+Two gaps remain, and both are things real-time 3D gave the original for
+free: the scene is a 2.5D painting rather than a 3D set with real
+occlusion and parallax, and the motion is six frames per species rather
+than continuous. Both are answerable offline: render the reef in Blender
+with the same camera and rig as the fish, and spend texture memory on more
+frames.
+
+(For the record: there is a third path - WebAssembly C/C++ on Roku, which
+a community project demonstrated - but it is a certification gamble, a
+third-party dependency, and it would cost the "open, owned outright,
+sideloadable" goal. Not recommended, but not hand-waved either.)
+
 ---
 
 ## 19. Version timeline
