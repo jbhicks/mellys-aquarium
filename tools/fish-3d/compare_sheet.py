@@ -1,11 +1,12 @@
 """Old vs new contact sheet for the fish sheets.
 
-Compares the working-tree sheet against the committed one (git HEAD), so a
-re-render can be judged frame by frame: the old art on top, the new art
-below, for each species.
+Compares the working-tree sheet against a committed one, so a re-render
+can be judged frame by frame: the old art on top, the new art below, for
+each species.
 
-Usage: python tools/fish-3d/compare_sheet.py [species ...]
-Writes tools/fish-3d/build/sheet_compare.png (and _<species>.png).
+Usage: python tools/fish-3d/compare_sheet.py [--base REF] [species ...]
+  --base REF   git ref to compare against (default HEAD)
+Writes tools/fish-3d/build/sheet_compare.png.
 """
 import glob
 import io
@@ -18,9 +19,11 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "tools", "fish-3d", "build")
 
+BASE = "HEAD"
 
-def git_show(rel):
-    r = subprocess.run(["git", "show", "HEAD:" + rel], cwd=ROOT,
+
+def git_show(rel, ref):
+    r = subprocess.run(["git", "show", ref + ":" + rel], cwd=ROOT,
                        capture_output=True)
     if r.returncode != 0:
         return None
@@ -58,7 +61,13 @@ def stack(old, new, sp):
 
 
 def main():
-    species = sys.argv[1:]
+    args = sys.argv[1:]
+    global BASE
+    if "--base" in args:
+        i = args.index("--base")
+        BASE = args[i + 1]
+        del args[i:i + 2]
+    species = args
     if not species:
         species = sorted(os.path.basename(p)[:-len("_r.png")]
                          for p in glob.glob(os.path.join(ROOT, "images", "fish", "*_r.png"))
@@ -69,7 +78,7 @@ def main():
         new_path = os.path.join(ROOT, rel)
         if not os.path.exists(new_path):
             continue
-        old = git_show(rel)
+        old = git_show(rel, BASE)
         new = Image.open(new_path).convert("RGBA")
         if old is None:
             continue

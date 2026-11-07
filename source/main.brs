@@ -1356,7 +1356,7 @@ sub initShafts(ctx as object)
     end for
     ctx.shaftBytes = bitmapBytes(bm)
     for i = 0 to 3
-        ctx.shafts.push({ x: Rnd(ctx.W) * 1.0, v: (Rnd(0) - 0.5) * 9.0, y: int(ctx.H * (0.01 + Rnd(0) * 0.09)), lvl: -1, sprite: invalid })
+        ctx.shafts.push({ x: Rnd(ctx.W) * 1.0, v: (Rnd(0) - 0.5) * 9.0, y: int(-ctx.H * 0.30), lvl: -1, sprite: invalid })
     end for
     print "[aquarium] shafts: "; ctx.shaftRegs.count(); " levels, "; ctx.shafts.count(); " drifting"
 end sub
@@ -3579,7 +3579,7 @@ sub runAquarium()
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
         shadowRegs: [], shadowCellW: 130, shadowCellH: 48, shadowBytes: 0,
-        shaftRegs: [], shaftCellW: 190, shaftCellH: 560, shaftBytes: 0, shafts: [],
+        shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
     }

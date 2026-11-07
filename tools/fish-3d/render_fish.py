@@ -171,6 +171,30 @@ else:
     bsdf.inputs["Roughness"].default_value = 0.5
     bsdf.inputs["Specular IOR Level"].default_value = 0.3
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if os.environ.get("FISH_MAT"):
+        # FISH_MAT=1: the material pass Sachs' rig had.
+        #  - subsurface: a real fish's fins are thin and glow warm when
+        #    the sun is behind them. Our "fins" are the body's silhouette
+        #    extended, so the thin geometry picks it up and the body is
+        #    barely affected.
+        #  - roughness breakup: a wet body is not a uniform gloss, the
+        #    scales catch light unevenly.
+        bsdf.inputs["Subsurface Weight"].default_value = 0.16
+        if "Subsurface Radius" in bsdf.inputs:
+            bsdf.inputs["Subsurface Radius"].default_value = (0.05, 0.018, 0.010)
+        if "Subsurface Scale" in bsdf.inputs:
+            bsdf.inputs["Subsurface Scale"].default_value = 0.12
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 55.0
+        noise.inputs["Detail"].default_value = 3.0
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.35
+        ramp.color_ramp.elements[0].color = (0.26, 0.26, 0.26, 1)
+        ramp.color_ramp.elements[1].position = 0.72
+        ramp.color_ramp.elements[1].color = (0.46, 0.46, 0.46, 1)
+        nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Roughness"])
+        print("FISH_MAT: subsurface + roughness breakup on")
     nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
 fish.data.materials.clear()
 fish.data.materials.append(mat)

@@ -22,8 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, "images", "scenery", "shafts.png")
 
-CELL_W, CELL_H = 190, 560
-ALPHAS = [0.17, 0.09, 0.0]
+CELL_W, CELL_H = 260, 760
+ALPHAS = [0.13, 0.07, 0.0]
 SS = 2
 
 
@@ -32,14 +32,15 @@ def cell(alpha):
     ys, xs = np.mgrid[0:h, 0:w]
     cx = (w - 1) / 2.0
     # the shaft leans: its centre drifts right as it goes down
-    lean = (ys / (h - 1.0)) * 0.16 * w
-    # width tapers slightly with depth
-    halfw = (w * 0.30) * (1.0 - 0.28 * (ys / (h - 1.0)))
+    lean = (ys / (h - 1.0)) * 0.14 * w
+    # wide at the top (it comes from the surface) and tapering with depth
+    halfw = (w * 0.42) * (1.0 - 0.42 * (ys / (h - 1.0)))
     u = (xs - cx - lean) / halfw
     # soft-edged wedge: 1 at the centre, 0 at the edges
-    prof = np.clip(1.0 - u * u, 0.0, 1.0) ** 1.7
-    # bright at the top, fading out before the sand
-    vfade = np.clip(1.0 - (ys / (h - 1.0)) ** 1.5, 0.0, 1.0)
+    prof = np.clip(1.0 - u * u, 0.0, 1.0) ** 1.4
+    # fades out with depth; the top of the sprite sits above the frame, so
+    # the beam never shows an edge where it enters the picture
+    vfade = np.clip(1.0 - (ys / (h - 1.0)) ** 1.25, 0.0, 1.0)
     a = prof * vfade * alpha
     rgb = np.zeros((h, w, 3), np.float32)
     rgb[..., 0] = 236
