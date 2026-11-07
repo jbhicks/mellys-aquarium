@@ -278,6 +278,55 @@ in front of the foreground rocks yet), and a drifting camera — blocked for
 now, because the background is one baked bitmap and the foreground rocks
 are anchored to the screen edges, so a pan would show their seams.
 
+## Realism upgrade plan (v0.25 and up)
+
+Ordered by how much they move us toward the original per unit of work.
+The first three are renderer-only: no new textures, no extra memory, and
+the fleet re-renders in about 18 minutes.
+
+**v0.25.0 — the tail lags.** Our swim cycle bends the body and sweeps the
+tail in step, so the fish read as a sliding wave rather than an animal
+with momentum. A real caudal fin trails the peduncle by a beat. Fix:
+a phase delay in the tail wave that grows sharply in the last 15% of the
+body, plus pectoral fins that row on their own phase (stronger for the
+wrasse, parrotfish and puffer, weaker for the tangs and butterflies,
+which mostly hold them still). Cost: renderer only.
+
+**v0.25.1 — real fins.** Today the dorsal, anal and caudal fins are the
+body's silhouette extended, so they carry stretched body texture and their
+UVs fall outside the skin islands (that is the magenta-fin bug). Build
+them as their own thin geometry - membrane plus rays - with their own
+material: translucent, a touch warmer than the body, with visible ray
+striations. They then glow when the sun is behind them, which is one of
+the strongest cues that a fish is a fish. Cost: a fin builder (the loft
+distance-field machinery already exists) plus a material pass.
+
+**v0.26.0 — skin that wraps the body.** One side photo planar-projected
+onto the sculpt means the head, back and tail carry smeared, stretched
+pixels. Project from three views (side, top-front, top-back) and blend,
+or generate the pattern procedurally from species parameters (the tang's
+bars, the anthias' gradient, the butterflies' stripes are all simple
+rules). This is the biggest remaining "not a 3D fish" tell after the
+lighting. Cost: a projection pipeline change, then a fleet re-render.
+
+**v0.26.1 — the reef as a real space.** The original was a real 3D scene:
+fish were occluded by real rocks and the layers had real parallax. Ours
+is a 2.5D painting - a baked background, a mid-reef sprite and two
+foreground sprites. Re-render the reef in Blender with the same camera
+and light rig as the fish, output as depth layers, and let fish pass
+behind real geometry. The biggest fidelity jump available, and the most
+work: it is a scenery pipeline rewrite.
+
+**v0.27.0 — the things memory is holding back.** Foreground fish (a
+fourth depth bucket that swims in front of the foreground rocks), more
+swim frames for the near bucket only (12 instead of 6), and depth of
+field (pre-blurred far sheets). Each is texture memory we do not have
+yet; the numbers have to come off the device first.
+
+**Also queued:** bottom dwellers (moray, garden-eel colony, crab). The
+engine side (bunk, colony, retract-on-predator) can land first with
+placeholder art; the source art is still the blocker.
+
 ## Art direction notes
 
 - **"Snorkeling in Hawaii":** color comes from the fish, coral and plants,

@@ -747,6 +747,22 @@ the near bucket's sheets are 1.5x the pixels.
 (196x66) — so a big fish casts a big shadow. The engine picks the row by
 the fish's width and the alpha level by its height above the sand.
 
+### 18o. v0.24.4 / v0.25.0 — a subtler clock, and a tail that lags
+
+**The clock.** It was the most obviously "screensaver" thing left in the
+frame; the original SereneScreen had no clock at all. Ours exists to stop
+burn-in on the TV, so it stays and still wanders every minute, but it is
+now 15 px instead of 26 px and drawn at 31% alpha in a pale blue that
+sits with the water instead of on top of it.
+
+**The caudal fin now trails the peduncle.** Our swim cycle bent the body
+and swept the tail in step, so the fish read as a wave sliding through
+itself. A real tail lags the body by a beat, and that lag is most of what
+makes a swimming fish read as an animal with momentum. The renderer adds a
+phase delay that grows through the last 14% of the body (0.13 of a cycle at
+the fin tip). It is a small change in pixels — a few hundred per frame,
+all of them in the tail — and the whole fleet was re-rendered with it.
+
 ---
 
 ## 19. Version timeline

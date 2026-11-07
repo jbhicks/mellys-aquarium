@@ -308,12 +308,18 @@ if turn_mode:
     sys.exit(0)
 amp = 0.26 * (np.clip(s - 0.16, 0, None) / 0.84) ** 2.2 * (ymax - ymin)
 tail_extra = (np.clip(s - 0.88, 0, None) / 0.12) * 0.02 * L
+# v0.25.0: the caudal fin trails the peduncle. A real tail lags the body
+# by a beat - that lag is most of what makes a swimming fish read as an
+# animal with momentum instead of a wave sliding through it. The lag is a
+# phase delay that grows through the last 14% of the body.
+fin_mask = np.clip((s - 0.86) / 0.14, 0.0, 1.0) ** 1.4
+lag = 0.13 * fin_mask
 pivot = mathutils.Vector(base.mean(axis=0))
 for fr in range(NFRAMES):
     phi = fr / NFRAMES
     c2 = base.copy()
-    c2[:, 0] = base[:, 0] + amp * np.sin(2 * math.pi * (phi - 0.80 * s))
-    c2[:, 2] = base[:, 2] + tail_extra * np.sin(2 * math.pi * (phi - 0.9 * s))
+    c2[:, 0] = base[:, 0] + amp * np.sin(2 * math.pi * (phi - 0.80 * s - lag))
+    c2[:, 2] = base[:, 2] + tail_extra * np.sin(2 * math.pi * (phi - 0.9 * s - lag * 0.6))
     c2[:, 2] += 0.026 * L * np.sin(2 * math.pi * phi)
     th_p = math.radians(2.1) * math.sin(2 * math.pi * (phi + 0.12))
     Mx = mathutils.Matrix.Rotation(th_p, 4, "X")
