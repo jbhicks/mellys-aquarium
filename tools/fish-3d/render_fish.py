@@ -189,11 +189,13 @@ else:
         noise.inputs["Detail"].default_value = 3.0
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position = 0.35
-        ramp.color_ramp.elements[0].color = (0.26, 0.26, 0.26, 1)
+        ramp.color_ramp.elements[0].color = (0.36, 0.36, 0.36, 1)
         ramp.color_ramp.elements[1].position = 0.72
-        ramp.color_ramp.elements[1].color = (0.46, 0.46, 0.46, 1)
+        ramp.color_ramp.elements[1].color = (0.54, 0.54, 0.54, 1)
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Roughness"])
+        # a wet fish is glossy, but not a chrome ball
+        bsdf.inputs["Specular IOR Level"].default_value = 0.22
         print("FISH_MAT: subsurface + roughness breakup on")
     nt.links.new(bsdf.outputs["BSDF"], outn.inputs["Surface"])
 fish.data.materials.clear()
