@@ -56,11 +56,11 @@ coast), and the tailbeat rate follows ground speed. Rocks and tankmates
 push the desired velocity aside, so fish work around the reef and each
 other instead of crossing on fixed lines.
 
-Fish swim *through* the reef: far haze at z=-36, the mid strip at z=-26,
-rock clusters between lanes at z=+2, four more woven through at
-z=-4/-2/+5/+8 (taller, so tops cross the lanes), and near foreground at
-z=+14. Deep and shallow fish take opposite sides of each cluster, and
-fish ease to 55% speed within 7 units of a cluster; near clusters sway.
+Fish swim *through* the reef: 20 authored placements (Polyfork free
+kit, hotlinked) on an even grid, including a swim-through arch.
+Deep and shallow fish take opposite sides of each cluster, and fish
+ease to 55% speed within 7 units of a cluster. The two baked
+background strips (far haze, mid) remain behind everything.
 
 The GLBs and prepared skins live under `tools/fish-3d/build/` and are
 git-ignored (~57 MB total). A fresh clone has to build them first:
@@ -121,4 +121,8 @@ is far coarser than the sculpts.
 ## Credits
 
 The models and skins are the repo's existing CC-BY/own-work assets, listed in
-`tools/fish-3d/CREDITS.md`. Nothing from SereneScreen's build is used here.
+`tools/fish-3d/CREDITS.md`. The WebGL reef kit (15 models, hotlinked) is
+Polyfork's free coral-reef kit — commercial use, attribution not required,
+hotlink-only license (no vendored copies).
+
+Nothing from SereneScreen's build is used here.

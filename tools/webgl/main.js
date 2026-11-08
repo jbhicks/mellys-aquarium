@@ -17,6 +17,7 @@
 // sand and caustic sheets (tools/fish-render/scenery/), lit by the reef rig.
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { mergeVertices } from './vendor/BufferGeometryUtils.js';
 
 const hud = document.getElementById('hud');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -192,22 +193,11 @@ const shafts = new THREE.Mesh(
 shafts.position.set(-4, 9, -14);
 scene.add(shafts);
 
-// ---- distant reef ----------------------------------------------------------
-// the Roku build's mid-ground reef strip, laid across the horizon. It is
-// pre-lit art, so it stays unlit and just takes the fog; the 3D fish read
-// against it instead of against an empty wall.
-// ---- layered reef: far haze, mid strip, and rock clusters ------------------
-// depth is what makes fish read as *in* the reef rather than in front of a
-// wall: some clusters sit between lanes (z=+2, in front of the deep-lane
-// fish, behind the shallow ones) and near foreground rocks (z=+14) always
-// pass in front of the tank. Bottom-faded planes sink into the sand; the
-// fog softens the far layer.
-function rockLayer(url, w, h, x, y, z, opacity, fade, flip, sway, sy) {
+// ---- distant backgrounds ---------------------------------------------------
+function bgLayer(url, w, h, x, y, z, opacity) {
   const t = texLoader.load(url);
   t.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.MeshBasicMaterial({
-    map: t, transparent: true, alphaTest: 0.05, depthWrite: true, opacity,
-  });
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, opacity });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vReefUv;')
@@ -215,30 +205,151 @@ function rockLayer(url, w, h, x, y, z, opacity, fade, flip, sway, sy) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vReefUv;')
       .replace('#include <map_fragment>', `#include <map_fragment>
-        diffuseColor.a *= smoothstep(0.0, 0.22, vReefUv.y)
-          * smoothstep(0.0, 0.07, vReefUv.x) * smoothstep(1.0, 0.93, vReefUv.x);`);
+        diffuseColor.a *= smoothstep(0.0, 0.22, vReefUv.y);`);
   };
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
   mesh.position.set(x, y, z);
-  if (flip) mesh.scale.x = -1;
-  if (sy) mesh.scale.y = sy;
   scene.add(mesh);
-  if (sway) swayers.push(mesh);
   return mesh;
 }
+bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.55);
+bgLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 1.0);
+
+// ---- real 3D reef ----------------------------------------------------------
+// displaced icosahedra with height-based coralline colour (brown turf on
+// top, pink-mauve on the faces, dark in shade) plus two procedural corals:
+// boulder domes and branching staghorn. All lit by the same sun, so
+// fish swimming behind them occlude for real instead of clipping pasted
+// billboards.
+function rockGeometry(seed) {
+  let g = new THREE.IcosahedronGeometry(1, 2);
+  g = mergeVertices(g);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  const colors = [];
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n = 1 + 0.30 * Math.sin(v.x * 5.1 + seed) * Math.sin(v.y * 4.3 + seed * 1.3) * Math.sin(v.z * 3.9 + seed * 0.7)
+              + 0.12 * Math.sin(v.x * 11.0 + seed * 2.1);
+    v.multiplyScalar(n);
+    pos.setXYZ(i, v.x * 1.7, v.y * 0.85, v.z * 1.25);
+    // coralline algae zones by height, with noise breakup (kept dark so
+    // the reef sun does not blow them out to white)
+    const h = v.y;
+    const patch = 0.5 + 0.5 * Math.sin(v.x * 7.0 + seed * 1.7 + v.z * 5.0);
+    let r, gg, b;
+    if (h > 0.25) { r = 0.34; gg = 0.30; b = 0.20; }        // turf brown top
+    else if (h > -0.15) { r = 0.46 + patch * 0.08; gg = 0.30 + patch * 0.05; b = 0.34 + patch * 0.06; } // pink-mauve face
+    else { r = 0.20; gg = 0.19; b = 0.18; }                  // shaded base
+    colors.push(r, gg, b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function boulderGeometry(seed) {
+  let g = new THREE.IcosahedronGeometry(1, 2);
+  g = mergeVertices(g);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  const colors = [];
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const dome = 1 + 0.20 * Math.sin(v.x * 4.0 + seed) * Math.sin(v.z * 4.5 + seed);
+    v.multiplyScalar(dome);
+    pos.setXYZ(i, v.x * 1.3, v.y * 0.75, v.z * 1.3);
+    const patch = 0.5 + 0.5 * Math.sin(v.x * 6.0 + seed + v.z * 3.0);
+    colors.push(0.60 - patch * 0.16, 0.44 - patch * 0.11, 0.46 - patch * 0.10);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function staghorn(seed) {
+  const grp = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xb0a284, roughness: 0.90 });
+  const tips = [];
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + seed;
+    const h = 1.1 + 0.7 * Math.sin(seed + i * 2.3);
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.22, h, 6), mat);
+    branch.position.set(Math.cos(a) * 0.45, h / 2, Math.sin(a) * 0.45);
+    branch.rotation.set(Math.sin(a) * 0.35, 0, Math.cos(a) * 0.35);
+    branch.castShadow = true;
+    grp.add(branch);
+    tips.push([Math.cos(a) * 0.9, h + 0.35, Math.sin(a) * 0.9]);
+  }
+  const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), mat);
+  crown.position.set(0, 0.35, 0);
+  crown.scale.y = 0.5;
+  grp.add(crown);
+  const rock = new THREE.Mesh(rockGeometry(seed + 99), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1.0 }));
+  rock.scale.setScalar(0.6);
+  rock.position.y = 0.15;
+  rock.castShadow = true;
+  rock.receiveShadow = true;
+  grp.add(rock);
+  return grp;
+}
+const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1.0 });
+// even grid across the tank, jittered so it reads natural not planted
 const swayers = [];
-rockLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.55, 0.22, false, false);
-rockLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 1.0, 0.22, false, false);
-rockLayer('/images/scenery/fg_left.png', 11, 11 * (216 / 306), -14, -6.2, 2, 0.92, 0.20, false, true, 1.8);
-rockLayer('/images/scenery/fg_right.png', 13, 13 * (222 / 372), 14, -6.2, 2, 0.92, 0.20, false, true, 1.8);
-rockLayer('/images/scenery/fg_left.png', 16, 16 * (216 / 306), -18, -6.8, 14, 0.95, 0.20, false, true, 1.6);
-rockLayer('/images/scenery/fg_right.png', 18, 18 * (222 / 372), 18, -6.8, 14, 0.95, 0.20, false, true, 1.6);
-// more clusters woven through the lanes: mid-depth centres so deep and
-// shallow fish take opposite sides of each rock as they cross
-rockLayer('/images/scenery/fg_right.png', 12, 12 * (222 / 372), -4, -6.4, -2, 0.94, 0.20, true, true, 2.0);
-rockLayer('/images/scenery/fg_left.png', 13, 13 * (216 / 306), 3, -6.4, 5, 0.94, 0.20, true, true, 1.9);
-rockLayer('/images/scenery/fg_right.png', 10, 10 * (222 / 372), 7, -6.6, -4, 0.92, 0.20, true, true, 2.2);
-rockLayer('/images/scenery/fg_left.png', 12, 12 * (216 / 306), -6, -6.6, 8, 0.94, 0.20, true, true, 1.7);
+// ---- real reef models (Polyfork coral-reef kit, hotlinked free CDN) --------
+// authored low-poly corals/rocks in one palette and scale, instead of
+// procedural pillows. Hotlinking is the licensed route (no vendored copies);
+// if the CDN is unreachable the procedural boulders below fill in.
+const REEF_CDN = [
+  'https://polyfork.dev/cdn/encrusted-reef-boulder-972d95.glb',
+  'https://polyfork.dev/cdn/small-reef-rock-99062d.glb',
+  'https://polyfork.dev/cdn/coral-pinnacle-0d9756.glb',
+  'https://polyfork.dev/cdn/brain-coral-head-7db21a.glb',
+  'https://polyfork.dev/cdn/staghorn-coral-422d23.glb',
+  'https://polyfork.dev/cdn/table-coral-193fa6.glb',
+  'https://polyfork.dev/cdn/pillar-coral-b6deba.glb',
+  'https://polyfork.dev/cdn/mushroom-coral-a2906e.glb',
+  'https://polyfork.dev/cdn/coral-bommie-772b22.glb',
+  'https://polyfork.dev/cdn/lettuce-coral-e16e43.glb',
+  'https://polyfork.dev/cdn/reef-swim-through-arch-648930.glb',
+  'https://polyfork.dev/cdn/sea-fan-bafd49.glb',
+  'https://polyfork.dev/cdn/seagrass-tuft-862cc5.glb',
+  'https://polyfork.dev/cdn/coral-rubble-seabed-tile-772a1f.glb',
+  'https://polyfork.dev/cdn/reef-rock-pavement-tile-879f47.glb',
+];
+const reefSpots = [];
+{
+  let sn = 3;
+  for (const gx of [-16, -8, 0, 8, 16]) {
+    for (const gz of [-8, -2, 4, 10]) {
+      const jx = ((Math.sin(sn * 12.9898) * 43758.5453) % 1) * 2.2 - 1.1;
+      const jz = ((Math.sin(sn * 78.233) * 12578.146) % 1) * 1.6 - 0.8;
+      reefSpots.push({ x: gx + jx, z: gz + jz, s: 2.0 + ((sn * 37) % 10) / 10 * 1.2, seed: sn * 3 + 1 });
+      sn++;
+    }
+  }
+}
+async function loadReef() {
+  const reefLoader = new GLTFLoader();
+  const loaded = await Promise.allSettled(
+    REEF_CDN.map((u) => new Promise((res, rej) => { try { reefLoader.load(u, res, undefined, rej); } catch (e) { rej(e); } }))
+  );
+  const scenes = loaded.filter((r) => r.status === 'fulfilled' && r.value && r.value.scene).map((r) => r.value.scene);
+  if (!scenes.length) {
+    return;
+  }
+  reefSpots.forEach((spot, i) => {
+    const src = scenes[i % scenes.length];
+    const obj = src.clone(true);
+    obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // models are real-world metres; the tank is stylised, so scale up
+    const fg = (spot.z >= 10) ? 0.8 : 1.0;
+    obj.scale.setScalar(spot.s * 0.9 * fg);
+    obj.position.set(spot.x, -8, spot.z);
+    obj.rotation.y = spot.seed * 0.37;
+    scene.add(obj);
+  });
+  window.__reefLoaded = scenes.length;
+}
+window.__startReef = () => { loadReef().catch(() => {}); };
 // ---- bubbles ---------------------------------------------------------------
 // cheap points with a soft round sprite, rising from the sand
 function bubbleSprite() {
@@ -284,14 +395,14 @@ scene.add(bubbles);
 // five species, matching what the Roku build keeps live at once. The three
 // tangs share one sculpt (and therefore one GLB); only the skin differs.
 const FLEET = [
-  { id: 'yellow',   glb: 'yellow_tang', len: 6.6,  scale: 1.00, y: 1.8, z: 4.0,  x: -7,  speed: 1.8, phase: 0.05 },
-  { id: 'convict',  glb: 'yellow_tang', len: 6.0,  scale: 1.00, y: -1.4, z: -4.0, x: 4,  speed: 1.6, phase: 0.38,
+  { id: 'yellow',   glb: 'yellow_tang', len: 5.0,  scale: 1.00, y: 1.8, z: 4.0,  x: -7,  speed: 1.8, phase: 0.05 },
+  { id: 'convict',  glb: 'yellow_tang', len: 4.6,  scale: 1.00, y: -1.4, z: -4.0, x: 4,  speed: 1.6, phase: 0.38,
     skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
-  { id: 'achilles', glb: 'yellow_tang', len: 7.0,  scale: 1.00, y: 2.8, z: 7.0,  x: 11,  speed: 2.0, phase: 0.63,
+  { id: 'achilles', glb: 'yellow_tang', len: 5.4,  scale: 1.00, y: 2.8, z: 7.0,  x: 11,  speed: 2.0, phase: 0.63,
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
-  { id: 'humuhumu', glb: 'humuhumu',    len: 5.8,  scale: 1.00, y: -0.2, z: 0.0,  x: -13, speed: 1.5, phase: 0.21, flip: true },
-  { id: 'parrot',   glb: 'parrotfish',  len: 8.2,  scale: 1.00, y: -2.8, z: 9.0,  x: -1,  speed: 1.7, phase: 0.80, flipU: true },
-  { id: 'idol',     glb: 'moorish_idol', len: 6.8, scale: 1.00, y: 3.4, z: -7.0, x: -12, speed: 1.9, phase: 0.47 },
+  { id: 'humuhumu', glb: 'humuhumu',    len: 4.5,  scale: 1.00, y: -0.2, z: 0.0,  x: -13, speed: 1.5, phase: 0.21, flip: true },
+  { id: 'parrot',   glb: 'parrotfish',  len: 6.2,  scale: 1.00, y: -2.8, z: 9.0,  x: -1,  speed: 1.7, phase: 0.80, flipU: true },
+  { id: 'idol',     glb: 'moorish_idol', len: 5.2, scale: 1.00, y: 3.4, z: -7.0, x: -12, speed: 1.9, phase: 0.47 },
 ];
 
 const GLB = {
@@ -481,14 +592,19 @@ async function boot() {
     len: +dbg.len.toFixed(2),
     hasMap: !!dbg.map,
     mapSize: dbg.map ? [dbg.map.image.width, dbg.map.image.height] : null,
-    headings: fleet.map(f => ({ rotY: +f.mesh.rotation.y.toFixed(3), dir: f.dir, x: +f.x.toFixed(2) })),
+    headings: fleet.map(f => ({ rotY: +f.mesh.rotation.y.toFixed(3), x: +f.pos.x.toFixed(2) })),
   };
   window.__fleet = fleet;
   hud.textContent = fleet.length + ' fish, swimming live (the same wave the baked sheets use)';
 }
 
-boot().catch((err) => {
+const fishReady = boot().catch((err) => {
   hud.textContent = 'load failed: ' + err;
+});
+fishReady.then(() => {
+  // reef downloads start only once the fish are in, so 19 GLBs don't
+  // contend on the first paint
+  if (typeof window.__startReef === 'function') window.__startReef();
 });
 
 // ---- motion ----------------------------------------------------------------
@@ -534,7 +650,7 @@ function frame() {
 
       // desired velocity toward the waypoint, pushed off rocks and idlers
       const desired = toTarget.clone().normalize().multiplyScalar(f.speed * cruise);
-      const rocks = [[-14, 2], [14, 2], [-18, 14], [18, 14], [-4, -2], [3, 5], [7, -4], [-6, 8]];
+      const rocks = [[-16, -8], [-8, -8], [0, -8], [8, -8], [16, -8], [-16, -2], [-8, -2], [0, -2], [8, -2], [16, -2], [-16, 4], [-8, 4], [0, 4], [8, 4], [16, 4], [-16, 10], [-8, 10], [0, 10], [8, 10], [16, 10]];
       for (const [rx, rz] of rocks) {
         const dx = f.pos.x - rx;
         const dz = f.pos.z - rz;

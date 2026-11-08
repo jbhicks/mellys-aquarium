@@ -1059,15 +1059,21 @@ the velocity vector (`yaw = atan2(vx, vz)`, flipped for the humuhumu),
 so fish cut across the lanes, dive, and climb instead of levelling
 down a line.
 
-**Layered reef.** The single mid-ground strip was a wall. There are
-now ten rock layers: far haze (`bg_reef` at z=-36), the mid strip
-(z=-26), two clusters *between* lanes (`fg_*` at z=+2), four more
-woven through the lanes at z=-4/-2/+5/+8 (stretched taller so their
-tops cross the lanes), and near foreground at the tank edges
-(z=+14). Deep and shallow fish take opposite sides of each cluster
-as they cross. Planes fade on all four edges and sink into the sand;
-the near ones sway gently. Fish ease to 55% speed within 7 units of
-a cluster, so you can see them work the reef.
+**Real reef (Polyfork kit).** The procedural pillows were placeholder
+geometry with no authored silhouettes. The WebGL scene now hotlinks
+15 models from Polyfork's free coral-reef kit (commercial use, no
+attribution required, hotlink-only license): encrusted boulders,
+coral pinnacle, brain/mushroom/lettuce/bommie corals, staghorn,
+table and pillar corals, the swim-through arch, sea fan, seagrass,
+rubble and pavement tiles — 20 placements on an even `x ∈ [-16,16]`
+× `z ∈ [-8,10]` grid at `1.8-2.9×` real-world scale. One palette and
+one scale, so they belong together; real occlusion, so fish
+genuinely go around and through (the arch). Reef loads after the
+fish so the 19 GLBs don't contend on first paint. Credit in
+`tools/fish-3d/CREDITS.md`. This replaces the earlier layered-cutout
+reef (ten `fg_*` planes, now removed): flat billboards could not
+sell fish going *through* reef, so they are gone; fish ease to 55%
+speed within 7 units of a 3D cluster instead.
 
 ---
 
