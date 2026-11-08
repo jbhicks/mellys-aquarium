@@ -16,10 +16,15 @@ tools/sim/web/aquarium.zip
 
 # reverse-engineering toolchain and targets (large, downloaded)
 tools/re/ghidra/
+tools/re/ghidra-12.1.4/
 tools/re/jdk/
 tools/re/jdk.zip
 tools/re/proj/
 tools/re/targets/
+tools/re/rea/ma3-snapshot/
+tools/re/rea/*.json
+tools/re/rea/*.txt
+tools/re/rea/*.md
 tools/re/*.zip
 tools/re/innoextract.exe
 tools/re/ghidra_out.txt

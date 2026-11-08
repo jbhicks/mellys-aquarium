@@ -1301,6 +1301,74 @@ The finished sweep, for the record:
 | 30 candidate 3D/GL names (listed above) | **all fail to create** |
 | `roSGNode`, `roSGCanvas`, `roSGRectangle`, `roSGPoster`, `roSGText`, `roSGImage`, `roSGVideo`, `roSGAnimation`, `roSGScene`, `roSGGroup`, `roSGScreenStack`, `roSGLabel`, `roSGPanel`, `roSGPath`, `roSGShader`, `roSGRadialGradient`, `roSGMarkupList`, `roSGList` | all fail via `CreateObject` - expected, since SceneGraph node types are XML declarations rather than component factories |
 
+### 18x. REA reads the whole engine - and the numbers settle the 3D question
+
+With the platform verdict on the table (§18q/§18r), Joshua asked for the
+original to be re-examined with **REA** (the reverse-engineer-anything
+agent harness) - a fair check that the "port it" instinct was aimed at the
+right wall. REA 6.8 pins Ghidra 12.1.x (hard version gate), so
+`tools/re/fetch_ghidra_1214.py` lands a second, verified Ghidra beside the
+12.2 one; `rea analyze` then indexed the 7 MB `MarineAquarium3.scr` headless
+(**2,253 procedures, 5,356 strings, 6 segments**) into
+`tools/re/rea/ma3-snapshot`, and every fact below is evidence REA returned,
+not inference:
+
+- **The asset store is the .scr itself.** `inspect-pe-resources` found 191
+  PE resources: every mesh is an RC_DATA `xof 0303bzip` (zlib-inflated
+  binary-token DirectX File), every texture a raw DDS resource. Total art
+  payload: **0.74 MB of meshes, ~4 MB of DXT1/DXT3 textures** - the whole
+  aquarium is lighter than one of our 34 MB fish GLBs.
+- **The fish are tiny.** `tools/re/mesh_stats.py` (new) inflates the bzip
+  streams (Microsoft's XFileCompress segments the deflate; the first 32 KB
+  window covers every mesh header and the whole small rig) and parses the
+  binary token stream: a fish is one `fishbody` (**185 vertices, 376
+  faces**), a four-frame fin rig of 7-36-vertex parts, `eyes`, and a
+  `fishbend` mirror - **~230-290 vertices and ~500 triangles per fish
+  file**. Across all 73 meshes: **15,843 vertices / 4,182 triangles** for
+  the entire aquarium - reef, all 23 species, clock, shadows, logo. Our
+  WebGL scene draws ~8.07M triangles of fish alone. SereneScreen was three
+  orders of magnitude under a budget we are blowing.
+- **The animation rig is confirmed exactly:** the fish setup function
+  (`0x41e450`, decompiled) looks up frames by name - `Wholefish`,
+  `fishbend`, `Frame_leftfin/rightfin/leftlowfin/rightlowfin/eyes` - locks
+  the vertex buffers and **copies the bind-pose vertex array into a CPU
+  float array** (`malloc(count << 5)` - 32-byte vertices). The per-frame bend
+  is `Fishmove.vsh` (vs.1.1, §18s). This is the "CPU skinning + one shader"
+  design the WebGL branch already reproduces.
+- **The scene loader** (`0x421290`) loads 30 named meshes through
+  `IDirectXFile` (`d3dxof.dll!DirectXFileCreate` - confirmed import),
+  compiles the five `.vsh` shaders with `D3DXCompileShader` and binds them
+  with `SetVertexShader` - all stock D3D9, no custom rasterizer anywhere.
+- **The fish set is catalogued in the binary:** 23 species strings from
+  CopperBand Butterflyfish through Ochre Starfish (plus tang/gramma/eel
+  resources - 33 fish-type mesh files in all), with a `FishSetList` /
+  `CurrentFishSet` / `CycleFishSets` registry - the "fish sets" are the
+  stock-aquarium community's name for exactly the variety feature we keep
+  adding to. The roster, from the resource names: CopperBand, Clown
+  Trigger, Picasso Trigger, French Angel, Threadfin Butterfly, Queen
+  Angel, Forceps, Addis Butterfly, Blue Damselfish, Percula Clown, Flame
+  Angel, Three-stripe Damselfish, Koran Angel, Regal Angel, Redfin
+  Butterfly, Blue Ring Angel, Rock Beauty, Longfin Banner, Emperor Angel,
+  Clearfin Lion, Volitans Lion, Squareback Anthias, Powder Blue Tang,
+  Regal Tang, Purple Tang, Royal Gramma, Achilles Tang, Ochre Starfish,
+  Moray Eel.
+- **No GL exists in the binary to port.** The only 3D API is D3D9 -
+  `Direct3DCreate9` plus vtable calls; no second rasterizer anywhere in
+  2,253 procedures. Combined with the on-device probe (zero GL surfaces in
+  the firmware), the two directions of the investigation now meet in the
+  same place. And the measured engine sizes sharpen the arithmetic: even
+  the original's ~15K-vertex / ~5K-triangle frame is ~1M flops of vertex
+  math alone at 30 fps - BrightScript's measured ceiling is ~4M flops/s
+  *total* (§18r), before any rasterization. The original's scale is
+  reachable for a software renderer; the Roku's interpreter is not. That
+  is the whole 3D question, answered from both sides with numbers.
+
+Toolchain note: REA's `doctor`/`analyze` chain works against our portable
+JDK 25 + pinned Ghidra (`GHIDRA_INSTALL_DIR=tools/re/ghidra-12.1.4`,
+`JAVA_HOME=tools/re/jdk`); `rea search`/`xrefs`/`decompile` over the
+snapshot is the fast loop. Evidence JSONs live in `tools/re/rea/`
+(gitignored, regenerable from the scripts).
+
 ---
 
 ## 19. Version timeline

@@ -497,7 +497,14 @@ build):
 Current state (2026-11-08): the Roku product is at **v0.25.1**, device-verified
 at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
 free. The platform question is answered: the channel API exposes no OpenGL
-(DEVLOG §18q), so real-time 3D stays on non-Roku hardware. The WebGL branch
+(DEVLOG §18q), so real-time 3D stays on non-Roku hardware. That was
+re-checked with the REA toolchain (DEVLOG §18x): a Ghidra-12.1.4 headless
+index of the original's 7 MB `.scr` (2,253 procedures) confirms the only 3D
+API in the original is `Direct3DCreate9` + vtable calls - no second
+rasterizer, nothing to port - and the same pass measured the original's real
+budget (~15.8K verts / 4.2K tris for the whole aquarium, ~230 verts per
+fish), which is three orders under ours and *still* beyond BrightScript's
+~4 MFLOP/s. Real-time 3D on the Roku is settled: no. The WebGL branch
 (`tools/webgl/`, v0.26.2) runs a living population of six species (the five
 Roku-live species + a copperband butterflyfish in place of the moorish idol,
 whose procedural loft is a flat photo card) with the same GLB skins and the

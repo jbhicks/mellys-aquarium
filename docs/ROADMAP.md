@@ -298,6 +298,23 @@ kit (seven coral types, merged per colony), CC0 scallop shells scattered
 across the sand, marine snow, and a speed-linked tailbeat so the fish stop
 looking like suspended robots.
 
+**Measured, not guessed (added 2026-11-08, DEVLOG §18x).** REA (Ghidra
+12.1.4 headless, `tools/re/rea/`) indexed all 2,253 procedures in the
+original and disassembled its engine: the asset store is the `.scr` itself
+(191 PE resources - bzip'd binary-`xof` meshes as RC_DATA, DXT textures
+inline), the fish-rig frames are looked up by name (`fishbend`,
+`Frame_leftfin`, `Frame_eyes`, …) with bind poses copied to the CPU each
+frame (the §18q conclusion from inside the code), and a whole fish is
+~230-290 vertices / ~500 triangles — the full aquarium is 15,843 vertices
+and 4,182 triangles against our 33.3M. The original also ships 23 named
+species cycled through `FishSetList`/`CurrentFishSet` sets, which is the
+variety roadmap validated by the source. Nothing in the original's renderer
+is a mystery now; the only remaining question was whether it can run on
+the Roku, and the answer stays no for the platform reason, with the size
+reason now measured too: at ~4 MFLOP/s the Roku cannot even transform
+SereneScreen's 15K-vertex frame at 30 fps, and no GL surface is exposed to
+a channel anyway.
+
 ## Realism upgrade plan (v0.25 and up)
 
 Ordered by how much they move us toward the original per unit of work.
