@@ -1048,6 +1048,17 @@ silhouettes at `56×96`. The grid is now `224×320` (148k verts,
 sub-pixel. The same grid serves every loft species, so the next
 butterfly/wrasse/puffer exports come out smooth too.
 
+**Lifelike motion (v0.26).** The straight-lane ping-pong was the
+weakest part of the scene, so the fleet now steers: a waypoint every
+6-13 seconds around each fish's home range, limited turn rate, roll
+banked into the turn (`-turnRate * 0.06`, clamped ±0.35 rad), pitch
+from vertical velocity (±0.45 rad), burst-and-glide thrust
+(1.3× power / 0.55× coast) with tailbeat rate tied to ground speed,
+and repulsion from rock clusters and tankmates. Headings come from
+the velocity vector (`yaw = atan2(vx, vz)`, flipped for the humuhumu),
+so fish cut across the lanes, dive, and climb instead of levelling
+down a line.
+
 **Layered reef.** The single mid-ground strip was a wall. There are
 now ten rock layers: far haze (`bg_reef` at z=-36), the mid strip
 (z=-26), two clusters *between* lanes (`fg_*` at z=+2), four more

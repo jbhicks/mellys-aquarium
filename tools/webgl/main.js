@@ -433,20 +433,24 @@ function makeFish(entry, prep) {
   // tank: a humuhumu and a parrotfish must not end up as a speck and a whale
   mesh.scale.setScalar((entry.len / prep.len) * entry.scale);
   // local nose is +Z (verified from COLOR_0 g=s: s~0 sits at max Z);
-  // a rotation of +PI/2 about Y turns +Z to +X, so a fish moving
-  // toward +X faces where it is going. The flipped species has its nose
-  // at -Z, so it needs the opposite heading.
+  // the mesh yaw turns +Z onto the velocity heading (see below).
+  // The flipped species has its nose at -Z, so it needs the opposite.
   const base = entry.flip ? -Math.PI / 2 : Math.PI / 2;
   mesh.rotation.y = entry.speed > 0 ? base : -base;
+  mesh.rotation.order = 'YXZ';
   mesh.position.set(entry.x, entry.y, entry.z);
   scene.add(mesh);
   return {
     mesh, uniforms, flip: !!entry.flip,
     phase: entry.phase,
-    x: entry.x,
+    pos: new THREE.Vector3(entry.x, entry.y, entry.z),
+    vel: new THREE.Vector3(entry.speed * 0.8, 0, 0),
+    target: new THREE.Vector3(entry.x + 10, entry.y, entry.z),
+    targetT: 8,
+    burstT: 2 + Math.random() * 2,
+    gliding: false,
     baseY: entry.y,
     baseZ: entry.z,
-    dir: 1,
     speed: entry.speed,
   };
 }
@@ -504,34 +508,75 @@ function frame() {
   if (!paused) {
     shared.uTime.value = elapsedTime;
     for (const f of fleet) {
-      f.phase = (f.phase + dt * (0.20 + 0.10 * f.speed * 0.5)) % 1.0;
+      // burst-and-glide: alternate power phases and coasts like real fish,
+      // and tie the tailbeat rate to the ground speed it produces
+      f.burstT -= dt;
+      if (f.burstT <= 0) {
+        f.gliding = !f.gliding;
+        f.burstT = f.gliding ? 1.0 + Math.random() * 1.4 : 1.6 + Math.random() * 2.0;
+      }
+      const cruise = f.gliding ? 0.55 : 1.30;
+      const spd = Math.hypot(f.vel.x, f.vel.z) + Math.abs(f.vel.y);
+      f.phase = (f.phase + dt * (0.16 + 0.05 * Math.min(spd, 3))) % 1.0;
       f.uniforms.uPhase.value = f.phase;
 
-      // navigation: ease off near the rock clusters so fish visibly
-      // work the reef instead of clipping through it on a fixed line
-      let slow = 1.0;
+      // pick a new waypoint when reached or stale: a slow, personal
+      // wander around its home range instead of lane ping-pong
+      f.targetT -= dt;
+      const toTarget = new THREE.Vector3().subVectors(f.target, f.pos);
+      if (toTarget.length() < 1.6 || f.targetT <= 0) {
+        f.target.set(
+          (Math.random() - 0.5) * 32,
+          Math.max(-4.2, Math.min(4.5, f.baseY + (Math.random() - 0.5) * 5)),
+          Math.max(-8, Math.min(11, f.baseZ + (Math.random() - 0.5) * 9)));
+        f.targetT = 6 + Math.random() * 7;
+      }
+
+      // desired velocity toward the waypoint, pushed off rocks and idlers
+      const desired = toTarget.clone().normalize().multiplyScalar(f.speed * cruise);
       const rocks = [[-14, 2], [14, 2], [-18, 14], [18, 14], [-4, -2], [3, 5], [7, -4], [-6, 8]];
       for (const [rx, rz] of rocks) {
-        const dx = f.x - rx;
-        const dz = (f.baseZ + Math.sin(f.phase * 3.1415927 + f.baseY) * 1.4) - rz;
+        const dx = f.pos.x - rx;
+        const dz = f.pos.z - rz;
         const dist = Math.hypot(dx, dz);
-        if (dist < 7) slow = Math.min(slow, 0.55 + 0.45 * (dist / 7));
+        if (dist < 6) {
+          desired.x += (dx / Math.max(dist, 0.5)) * f.speed * 0.9 * (1 - dist / 6);
+          desired.z += (dz / Math.max(dist, 0.5)) * f.speed * 0.9 * (1 - dist / 6);
+        }
       }
-      f.x += f.dir * dt * f.speed * slow;
-      if (f.x > 20) f.dir = -1;
-      if (f.x < -20) f.dir = 1;
+      for (const o of fleet) {
+        if (o === f) continue;
+        const dx = f.pos.x - o.pos.x;
+        const dz = f.pos.z - o.pos.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 4) {
+          desired.x += (dx / Math.max(dist, 0.5)) * f.speed * 0.6 * (1 - dist / 4);
+          desired.z += (dz / Math.max(dist, 0.5)) * f.speed * 0.6 * (1 - dist / 4);
+        }
+      }
+      // steer velocity toward desired (gentle turn, not an instant heading)
+      f.vel.lerp(desired, Math.min(1, dt * 1.4));
+      f.pos.addScaledVector(f.vel, dt);
+      // stay inside the tank: reflect off the walls and re-aim
+      if (f.pos.x > 20 || f.pos.x < -20) { f.vel.x *= -1; f.pos.x = Math.max(-20, Math.min(20, f.pos.x)); f.targetT = 0; }
+      if (f.pos.z > 12 || f.pos.z < -9) { f.vel.z *= -1; f.pos.z = Math.max(-9, Math.min(12, f.pos.z)); f.targetT = 0; }
+      f.pos.y = Math.max(-5, Math.min(5, f.pos.y));
 
-      const base = f.flip ? -Math.PI / 2 : Math.PI / 2;
-      const target = f.dir > 0 ? base : -base;
-      let d = target - f.mesh.rotation.y;
+      // face the velocity: nose is +Z locally, so yaw = atan2(dx, dz);
+      // the flipped species needs the opposite heading
+      const speed = Math.max(f.vel.length(), 0.001);
+      const yaw = Math.atan2(f.vel.x, f.vel.z) + (f.flip ? Math.PI : 0);
+      let d = yaw - f.mesh.rotation.y;
       while (d > Math.PI) d -= Math.PI * 2;
       while (d < -Math.PI) d += Math.PI * 2;
-      f.mesh.rotation.y += d * Math.min(1, dt * 3.0);
-      f.mesh.rotation.z = -d * 0.10;
+      const prevYaw = f.mesh.rotation.y;
+      f.mesh.rotation.y += d * Math.min(1, dt * 4.0);
+      // bank into the turn, pitch into the climb/dive
+      const turnRate = (f.mesh.rotation.y - prevYaw) / Math.max(dt, 0.001);
+      f.mesh.rotation.z = THREE.MathUtils.clamp(-turnRate * 0.06, -0.35, 0.35);
+      f.mesh.rotation.x = THREE.MathUtils.clamp(-Math.asin(THREE.MathUtils.clamp(f.vel.y / speed, -1, 1)) * 0.7, -0.45, 0.45);
 
-      f.mesh.position.x = f.x;
-      f.mesh.position.y = f.baseY + Math.sin(f.phase * 6.2831853 + f.baseZ) * 0.30;
-      f.mesh.position.z = f.baseZ + Math.sin(f.phase * 3.1415927 + f.baseY) * 1.4;
+      f.mesh.position.copy(f.pos);
     }
 
     for (let i = 0; i < BUBBLES; i++) {
@@ -587,7 +632,11 @@ window.setPhase = (p, i = 0) => {
   return p;
 };
 window.setFishX = (v, i = 0) => {
-  if (fleet[i]) { fleet[i].x = v; fleet[i].mesh.position.x = v; }
+  if (fleet[i]) {
+    fleet[i].pos.x = v;
+    fleet[i].mesh.position.x = v;
+    fleet[i].target.x = v + 10;
+  }
   renderer.render(scene, camera);
   return v;
 };

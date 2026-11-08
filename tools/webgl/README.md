@@ -48,6 +48,14 @@ while the photo is nose-right, so those two entries carry `flip: true` /
 `flipU: true` respectively; without them both swim tail-first with the eye
 on the tail.
 
+Fish now steer instead of ping-ponging down a lane: each fish picks a
+waypoint every 6-13 seconds around its home range, steers with limited
+turn rate, and banks into the turn (roll) while pitching with climb or
+dive. Thrust alternates in burst-and-glide (~1.6-3.6 s power, ~1-2.4 s
+coast), and the tailbeat rate follows ground speed. Rocks and tankmates
+push the desired velocity aside, so fish work around the reef and each
+other instead of crossing on fixed lines.
+
 Fish swim *through* the reef: far haze at z=-36, the mid strip at z=-26,
 rock clusters between lanes at z=+2, four more woven through at
 z=-4/-2/+5/+8 (taller, so tops cross the lanes), and near foreground at
