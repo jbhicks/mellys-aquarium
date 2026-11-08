@@ -233,8 +233,8 @@ function bgLayer(url, w, h, x, y, z, opacity) {
   scene.add(mesh);
   return mesh;
 }
-bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.22);
-bgLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 0.32);
+bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.12);
+bgLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 0.16);
 
 // ---- real 3D reef ----------------------------------------------------------
 // displaced icosahedra with height-based coralline colour (brown turf on
@@ -298,7 +298,20 @@ coralMat.onBeforeCompile = (sh) => {
       float cm = cnoise(vCW * 3.1) * 0.55 + cnoise(vCW * 11.0) * 0.45;
       diffuseColor.rgb *= 0.80 + 0.34 * cm;
       float speck = step(0.88, cnoise(vCW * 34.0));
-      diffuseColor.rgb *= 1.0 - 0.15 * speck;`);
+      diffuseColor.rgb *= 1.0 - 0.15 * speck;`)
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      // polyp-scale relief, done in the shader: the branches are low-poly on
+      // purpose, and this is far cheaper than the geometry it replaces
+      {
+        float e = 0.09;
+        vec3 q = vCW * 6.0;
+        float n0 = cnoise(q);
+        vec3 g = vec3(cnoise(q + vec3(e, 0.0, 0.0)) - n0,
+                      cnoise(q + vec3(0.0, e, 0.0)) - n0,
+                      cnoise(q + vec3(0.0, 0.0, e)) - n0) / e;
+        g -= normal * dot(g, normal);
+        normal = normalize(normal - g * 0.35);
+      }`);
 };
 coralMat.customProgramCacheKey = () => 'coral-kit';
 
@@ -565,13 +578,13 @@ function coralPillar(seed, scale) {
 const CORAL_KIT = [coralStaghorn, coralTable, coralBrain, coralFan, coralFinger, coralMushroom, coralPillar];
 // one palette per coral type: base colour low down, growing tip up top
 const CORAL_PAL = [
-  [0xcbb998, 0xe4d6e4],  // staghorn: cream thicket, mauve tips
-  [0xb59a63, 0xdcc89a],  // table
-  [0x8f8448, 0xbfae74],  // brain
-  [0x8f6f9a, 0xb79ec4],  // sea fan
-  [0xd4b96f, 0xefe0a8],  // finger
-  [0xc07a5a, 0xdca585],  // mushroom
-  [0xbfa06a, 0xdccb9d],  // pillar
+  [0x8d7a5e, 0xa8929e],  // staghorn: cream thicket, mauve tips
+  [0x7f6b42, 0xa08f66],  // table
+  [0x5f5830, 0x8a7e50],  // brain
+  [0x6d5178, 0x8f7599],  // sea fan
+  [0x9c8450, 0xbfa878],  // finger
+  [0x8a5238, 0xa87a5e],  // mushroom
+  [0x8e7549, 0xab9a74],  // pillar
 ];
 
 function coralBommie(x, z, seed, size, heads, y = -8.02) {
@@ -606,14 +619,14 @@ function coralBommie(x, z, seed, size, heads, y = -8.02) {
     const j = (rnd() * (i + 1)) | 0;
     const t = rest[i]; rest[i] = rest[j]; rest[j] = t;
   }
-  const picks = [hero].concat(rest.slice(0, 1 + ((rnd() * 3) | 0)));
+  const picks = [hero].concat(rest.slice(0, 2 + ((rnd() * 3) | 0)));
   // a second thicket makes the bommie a colony, not one specimen on a rock
   if (rnd() < 0.45) picks.push(0);
   let fanParts = null;
   const typed = [];
   for (let k = 0; k < picks.length; k++) {
     const type = picks[k];
-    const s = size * (k === 0 ? crand(1.45, 1.85) : crand(1.0, 1.35));
+    const s = size * (k === 0 ? crand(1.30, 1.65) : crand(0.9, 1.25));
     const geos = CORAL_KIT[type](seed * 17 + k * 5 + 1, s);
     const ang = (k / picks.length) * Math.PI * 2 + rnd() * 0.9;
     const rad = (k === 0 ? 0.04 : 0.24 + rnd() * 0.42) * size;
@@ -626,6 +639,23 @@ function coralBommie(x, z, seed, size, heads, y = -8.02) {
       if (type === 3) (fanParts || (fanParts = [])).push(g);
       else parts.push(g);
     }
+  }
+  // the colony's own body: a lumpy dome under the branches. A thicket on a
+  // bare rock reads as dead twigs; a thicket on a mound of coral reads as a
+  // colony.
+  {
+    const body = new THREE.SphereGeometry(0.52 * size, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+    const p = body.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const lump = 1 + 0.09 * Math.sin(x * 7 + seed) * Math.sin(z * 6.3 + seed * 1.3)
+                     + 0.05 * Math.sin(y * 11 + seed);
+      p.setXYZ(i, x * lump, y * 0.72 * lump, z * lump);
+    }
+    body.computeVertexNormals();
+    paintCoral(body, CORAL_PAL[2][0], CORAL_PAL[2][1]);
+    body.translate(0, 0.06 * size, 0);
+    parts.push(body);
   }
   // one continuous height gradient across the whole colony, so the colour
   // runs from the shaded base to the pale growing tips without seams
@@ -673,6 +703,10 @@ const coralHeads = [];
     [-5.0, 6.5, 1.30, 167], [-9.5, 7.5, 0.80, 173],
     [10.0, 9.0, 1.15, 181], [14.0, 8.0, 0.75, 187],
     [23.0, 4.0, 0.95, 197], [-24.0, 9.0, 1.00, 211],
+    // and a foreground row, so the near sand is not bare
+    [-14.0, 14.0, 1.50, 223], [6.0, 16.0, 1.35, 229], [19.0, 13.0, 1.20, 233],
+    [-21.0, 18.0, 1.40, 239], [0.0, 22.0, 1.25, 241], [-9.0, 26.0, 1.10, 251],
+    [14.0, 24.0, 1.15, 257], [26.0, 20.0, 1.00, 263], [-26.0, 24.0, 1.00, 269],
   ];
   for (const [x, z, s, seed] of spots) coralBommie(x, z, seed, s, coralHeads);
 }
@@ -706,7 +740,10 @@ function coralSpecks() {
 }
 coralSpecks();
 // the raw scan ships with a large captured seabed ring; drop the faces below
-// the sand so the coral head is a head, not an island on a bright shelf
+// the sand so the coral head is a head, not an island on a bright shelf. The
+// cut also tears the shelf into loose flakes, which read as black shards
+// sticking out of the silhouette, so the surviving triangles are grouped into
+// connected components and only the substantial ones are kept.
 function cropBelowSand(root, frac) {
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -718,18 +755,58 @@ function cropBelowSand(root, frac) {
     const pos = g.attributes.position;
     const idx = g.index;
     const mw = o.matrixWorld;
-    const tri = idx ? idx.count : pos.count;
-    const keep = [];
-    for (let i = 0; i < tri; i += 3) {
+    const tri = (idx ? idx.count : pos.count) / 3;
+    // world height per vertex, computed once
+    const wy = new Float32Array(pos.count);
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(mw);
+      wy[i] = v.y;
+    }
+    const vi = (t, j) => (idx ? idx.getX(t * 3 + j) : t * 3 + j);
+    const keepTri = new Uint8Array(tri);
+    for (let t = 0; t < tri; t++) {
       let above = 0;
+      for (let j = 0; j < 3; j++) if (wy[vi(t, j)] > cut) above++;
+      keepTri[t] = above >= 2 ? 1 : 0;
+    }
+    // group the survivors by shared vertices
+    const parent = new Int32Array(tri);
+    for (let i = 0; i < tri; i++) parent[i] = i;
+    const find = (a) => {
+      while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; }
+      return a;
+    };
+    const union = (a, b) => {
+      const ra = find(a), rb = find(b);
+      if (ra !== rb) parent[rb] = ra;
+    };
+    const vertTri = new Map();
+    for (let t = 0; t < tri; t++) {
+      if (!keepTri[t]) continue;
       for (let j = 0; j < 3; j++) {
-        const k = idx ? idx.getX(i + j) : i + j;
-        v.fromBufferAttribute(pos, k).applyMatrix4(mw);
-        if (v.y > cut) above++;
+        const k = vi(t, j);
+        if (!vertTri.has(k)) vertTri.set(k, []);
+        vertTri.get(k).push(t);
       }
-      if (above >= 2) {
-        for (let j = 0; j < 3; j++) keep.push(idx ? idx.getX(i + j) : i + j);
-      }
+    }
+    for (const list of vertTri.values()) {
+      for (let i = 1; i < list.length; i++) union(list[0], list[i]);
+    }
+    const compSize = new Map();
+    for (let t = 0; t < tri; t++) {
+      if (!keepTri[t]) continue;
+      const r = find(t);
+      compSize.set(r, (compSize.get(r) || 0) + 1);
+    }
+    let biggest = 0;
+    for (const s of compSize.values()) if (s > biggest) biggest = s;
+    const keep = [];
+    for (let t = 0; t < tri; t++) {
+      if (!keepTri[t]) continue;
+      const r = find(t);
+      // keep the head and any substantial part of it; drop the flakes
+      if ((compSize.get(r) || 0) < biggest * 0.25) continue;
+      for (let j = 0; j < 3; j++) keep.push(vi(t, j));
     }
     const IndexArray = pos.count > 65535 ? Uint32Array : Uint16Array;
     g.setIndex(new THREE.BufferAttribute(new IndexArray(keep), 1));
@@ -738,6 +815,150 @@ function cropBelowSand(root, frac) {
   });
   return cut;
 }
+// A photogrammetry capture carries its own baked shadow and the turquoise of
+// the water it was shot in. Every scanned surface gets the same treatment.
+function tuneScanMaterial(m) {
+  if (m.map) {
+    m.map.colorSpace = THREE.SRGBColorSpace;
+    m.bumpMap = m.map;
+    m.bumpScale = 0.55;
+  }
+  m.color.setRGB(1.22, 1.20, 1.10);
+  m.roughness = 0.95;
+  m.metalness = 0.0;
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      // de-light the baked capture a little so the sun does the work
+      diffuseColor.rgb = pow(diffuseColor.rgb, vec3(0.80)) * 0.94;
+      // the capture is full of turquoise sand and sky: pull the saturation
+      // out so the piece sits in the tank's water
+      float slum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+      diffuseColor.rgb = mix(vec3(slum), diffuseColor.rgb, 0.60) * vec3(1.08, 1.00, 0.88);`);
+  };
+  m.needsUpdate = true;
+}
+
+// ---- real coral scans ------------------------------------------------------
+// Photogrammetry colonies (all CC BY): the hero pieces of the reef. Each one
+// is normalised to a height, stood on the sand, and cloned a few times with
+// varied yaw. The procedural kit fills the gaps between them.
+//   file, height, stand (rotate up if it was captured lying down),
+//   places: [x, z, yaw, scale]
+const CORAL_SCANS = [
+  { file: 'pavona/pavona_coral_small.glb', h: 2.0, stand: false, places: [
+    [5.0, -6.0, 1.4, 1.0], [-11.0, -9.0, 0.2, 0.9], [22.0, 12.0, 2.8, 0.85],
+    [-23.0, 16.0, 1.9, 0.8], [-4.0, 3.0, 0.6, 0.7], [17.0, -4.0, 2.3, 0.75],
+    [-27.0, -3.0, 1.2, 0.8], [8.0, 18.0, 2.0, 0.7],
+    [-10.0, -24.0, 1.4, 0.95], [8.0, -26.0, 1.1, 0.9], [-22.0, -18.0, 0.9, 0.8],
+    [18.0, -16.0, 1.0, 0.85],
+  ] },
+  { file: 'soft_coral/soft_coral_set_small.glb', h: 1.7, stand: true, places: [
+    [7.0, -18.0, 0.9, 1.0], [-17.0, -14.0, 2.4, 0.85], [21.0, -18.0, 1.3, 0.8],
+    [-9.0, 1.0, 0.4, 0.9], [3.0, -12.0, 2.0, 0.75], [14.0, 6.0, 1.1, 0.7],
+    [-19.0, 8.0, 2.7, 0.8], [1.0, 22.0, 0.8, 0.65],
+    [-16.0, -26.0, 1.2, 0.9], [4.0, -22.0, 1.0, 0.85], [22.0, -24.0, 1.1, 0.8],
+  ] },
+  { file: 'coral_piece/coral_piece_small.glb', h: 1.9, stand: false, places: [
+    [-14.0, -9.0, 1.0, 1.0], [12.0, 3.0, 2.3, 0.9], [-6.0, 18.0, 0.6, 0.8],
+    [19.0, -8.0, 1.8, 0.85], [-24.0, 12.0, 2.7, 0.9], [8.0, -24.0, 1.2, 0.8],
+    [-2.0, 8.0, 2.1, 0.75], [25.0, 4.0, 0.5, 0.7],
+  ] },
+  { file: 'coral/coral_small.glb', h: 2.2, stand: false, places: [
+    [-16.0, -26.0, 0.8, 1.0], [15.0, -27.0, 2.5, 0.85], [22.0, 20.0, 1.4, 0.8],
+    [-27.0, 20.0, 2.9, 0.9], [-1.0, -20.0, 1.7, 0.85], [10.0, -30.0, 0.3, 0.75],
+  ] },
+  { file: 'brain/brain_coral_small.glb', h: 2.2, stand: false, places: [
+    [13.0, -19.0, 0.9, 1.0], [-13.0, -21.0, 2.6, 0.9], [25.0, -7.0, 0.3, 0.8],
+    [-25.0, 5.0, 1.5, 0.85], [4.0, 15.0, 2.2, 0.7],
+    [2.0, -32.0, 1.1, 0.9], [-24.0, -30.0, 1.0, 0.85],
+  ] },
+  { file: 'rose_brain/rose_brain_coral_small.glb', h: 2.4, stand: false, places: [
+    [-2.0, -25.0, 0.6, 1.0], [18.0, -23.0, 2.4, 0.85], [-19.0, -5.0, 1.2, 0.75],
+    [6.0, -16.0, 1.6, 0.7],
+  ] },
+  { file: 'fan_med/fan_coral_med_small.glb', h: 2.6, stand: true, places: [
+    [11.0, -11.0, 0.7, 1.0], [-6.0, -16.0, 2.9, 0.9], [24.0, -2.0, 1.5, 0.8],
+    [-20.0, 12.0, 0.3, 0.85], [3.0, 26.0, 1.9, 0.7],
+    [-8.0, -30.0, 1.3, 0.9], [14.0, -28.0, 1.2, 0.85],
+  ] },
+  { file: 'fan_low/fan_coral_cluster_low_small.glb', h: 1.5, stand: true, places: [
+    [-12.0, -13.0, 1.1, 1.0], [16.0, -16.0, 2.2, 0.9], [-4.0, 7.0, 0.5, 0.8],
+    [27.0, 16.0, 1.8, 0.85], [-27.0, -8.0, 2.6, 0.9], [20.0, -14.0, 0.9, 0.8],
+  ] },
+];
+
+// bake a downloaded GLB's node transforms into its geometry, then normalise
+// it: stand it up if it was captured lying down, scale it to the wanted
+// height, and centre it on its own footprint
+function normalizeCoral(root, h, stand) {
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    o.geometry.applyMatrix4(m);
+    o.position.set(0, 0, 0);
+    o.quaternion.identity();
+    o.scale.set(1, 1, 1);
+    o.updateMatrix();
+  });
+  root.position.set(0, 0, 0);
+  root.quaternion.identity();
+  root.scale.set(1, 1, 1);
+  root.updateMatrixWorld(true);
+  if (stand) {
+    const rot = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+    root.traverse((o) => { if (o.isMesh) o.geometry.applyMatrix4(rot); });
+  }
+  let box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const s = h / Math.max(size.y, 1e-6);
+  const sc = new THREE.Matrix4().makeScale(s, s, s);
+  root.traverse((o) => { if (o.isMesh) o.geometry.applyMatrix4(sc); });
+  root.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(root);
+  const ctr = box.getCenter(new THREE.Vector3());
+  const off = new THREE.Vector3(-ctr.x, -box.min.y, -ctr.z);
+  root.traverse((o) => { if (o.isMesh) o.geometry.translate(off.x, off.y, off.z); });
+  root.updateMatrixWorld(true);
+}
+
+async function loadCoralScans() {
+  const loader = new GLTFLoader();
+  for (const def of CORAL_SCANS) {
+    let gltf;
+    try {
+      gltf = await new Promise((res, rej) => {
+        try { loader.load('/tools/webgl/assets/reef/coral/' + def.file, res, undefined, rej); }
+        catch (e) { rej(e); }
+      });
+    } catch (e) { console.warn('coral scan missing:', def.file); continue; }
+    const root = gltf.scene;
+    normalizeCoral(root, def.h, def.stand);
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true;
+      o.receiveShadow = true;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) if (m) tuneScanMaterial(m);
+    });
+    for (const [x, z, yaw, sc] of def.places) {
+      const g = root.clone(true);
+      g.position.set(x, -8.02, z);
+      g.rotation.y = yaw;
+      g.scale.setScalar(sc);
+      scene.add(g);
+      (window.__corals || (window.__corals = [])).push(g);
+      window.__reefHeads.push({
+        x, z, r: def.h * 0.45 * sc, h: def.h * sc,
+        baseY: -8.0, top: -8.0 + def.h * sc,
+      });
+    }
+  }
+}
+
 async function loadReef() {
   window.__reefLoaded = 0;
   // the authored coral clusters are already in the scene; keep their heads in
@@ -745,83 +966,55 @@ async function loadReef() {
   window.__reefHeads = coralHeads.slice();
   const scanLoader = new GLTFLoader();
   try {
-    const scan = await new Promise((res, rej) => {
-      try { scanLoader.load('/tools/webgl/assets/reef/reef_scan_small.glb', res, undefined, rej); }
-      catch (e) { rej(e); }
-    });
-    const src = scan.scene;
-    cropBelowSand(src, 0.34);
-    src.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(src);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    src.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-        const mats = Array.isArray(o.material) ? o.material : [o.material];
-        for (const m of mats) {
-          if (!m) continue;
-          // the capture carries baked shadow; lift it to match the tank light,
-          // and reuse the diffuse photo as a bump map so the decimated surface
-          // keeps some polyp/branch relief instead of reading smooth
-          if (m.map) {
-            m.map.colorSpace = THREE.SRGBColorSpace;
-            m.bumpMap = m.map;
-            m.bumpScale = 0.55;
+    // The VIVID REALITY capture is a shattered cloud of disconnected flakes
+    // (46 chunks, ~6000 islands once joined and welded), so it is no longer
+    // in the scene: it read as floating debris, which was the eldritch look
+    // we are trying to get rid of. The reef is built from the real coral
+    // scans, the solid boulders and the authored coral kit instead.
+    let scan = null;
+    for (const file of ['reef_scan_clean.glb', 'reef_scan_small.glb']) {
+      try {
+        scan = await new Promise((res, rej) => {
+          try { scanLoader.load('/tools/webgl/assets/reef/' + file, res, undefined, rej); }
+          catch (e) { rej(e); }
+        });
+        break;
+      } catch (e) { /* try the next one */ }
+    }
+    if (scan) {
+      const src = scan.scene;
+      cropBelowSand(src, 0.34);
+      src.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(src);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      src.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const m of mats) {
+            if (!m) continue;
+            tuneScanMaterial(m);
           }
-          m.color.setRGB(1.22, 1.20, 1.10);
-          m.roughness = 0.95;
-          m.metalness = 0.0;
-          m.onBeforeCompile = (sh) => {
-            sh.fragmentShader = sh.fragmentShader.replace(
-              '#include <map_fragment>',
-              `#include <map_fragment>
-              // de-light the baked capture a little so the sun does the work
-              diffuseColor.rgb = pow(diffuseColor.rgb, vec3(0.80)) * 0.94;
-              // the capture is full of turquoise sand and sky: pull the
-              // saturation out so the head sits in the tank's water
-              float slum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-              diffuseColor.rgb = mix(vec3(slum), diffuseColor.rgb, 0.60) * vec3(1.08, 1.00, 0.88);`);
-          };
-          m.needsUpdate = true;
         }
+      });
+      // x, z, height, yaw, mirror - scattered patches, not a grid
+      const spots = [];
+      for (const [x, z, targetH, yaw, mirror] of spots) {
+        const obj = src.clone(true);
+        const s = targetH / Math.max(size.y, 0.001);
+        obj.scale.setScalar(s);
+        if (mirror) obj.scale.x *= -1;
+        obj.position.set(x - center.x * s, -8.9 - box.min.y * s, z - center.z * s);
+        obj.rotation.y = yaw;
+        scene.add(obj);
+        const w = Math.max(size.x, size.z) * s;
+        window.__reefHeads.push({ x, z, r: w * 0.5, h: targetH, baseY: -8.9, top: -8.9 + targetH });
       }
-    });
-    // x, z, height, yaw, mirror - scattered patches, not a grid
-    const spots = [
-      [-3, -30, 10.5, 0.15, false],
-      [-17, -17, 7.2, 1.05, true],
-      [13, -19, 7.8, -0.55, false],
-      [-28, -38, 5.2, 2.10, false],
-      [23, -37, 5.6, -1.75, true],
-      [-10, -6, 3.6, -0.35, false],
-      [10, -9, 3.2, 0.85, true],
-      [-2, -13, 5.0, 0.60, true],
-    ];
-    const headTops = [];
-    for (const [x, z, targetH, yaw, mirror] of spots) {
-      const obj = src.clone(true);
-      const s = targetH / Math.max(size.y, 0.001);
-      obj.scale.setScalar(s);
-      if (mirror) obj.scale.x *= -1;
-      // sit the cut base just under the sand
-      obj.position.set(x - center.x * s, -8.9 - box.min.y * s, z - center.z * s);
-      obj.rotation.y = yaw;
-      scene.add(obj);
-      const w = Math.max(size.x, size.z) * s;
-      window.__reefHeads.push({ x, z, r: w * 0.5, h: targetH, baseY: -8.9, top: -8.9 + targetH });
-      headTops.push({ x, z, top: -8.9 + targetH, seed: Math.round((x + 40) * 31 + (z + 45) * 17) });
+      window.__scan = src;
+      window.__scanLoaded = true;
     }
-    // plant authored corals on the crest of the taller scans: the dark
-    // photogrammetry surface becomes a reef with recognisable colonies on it
-    // rather than one continuous brown mass.
-    for (const h of headTops) {
-      if (h.top < -4.5) continue;
-      coralBommie(h.x, h.z, h.seed + 900, 1.55, window.__reefHeads, h.top - 1.05);
-    }
-    window.__scan = src;
-    window.__scanLoaded = true;
   } catch (e) { console.warn('reef head load failed', e); }
   // Poly Haven CC0 boulders scattered at the foot of the heads: rubble
   // aprons that hide the cut bases instead of a second even shelf
@@ -839,6 +1032,15 @@ async function loadReef() {
       [3, -24, 0.60, 1.9], [-16, -16, 0.55, 2.8], [-12, -15, 0.60, 0.7],
       [-18, -12, 0.52, 1.5], [6, -16, 0.58, 2.1], [9, -15, 0.55, 0.6],
       [13, -14, 0.56, 2.6], [17, -12, 0.52, 1.1], [-6, -9, 0.50, 2.2],
+      // the mid-ground ridge: the solid CC0 boulders carry the structure the
+      // shattered capture cannot
+      [-14, -30, 4.6, 0.5], [-6, -34, 2.4, 1.2], [4, -31, 4.2, 2.0],
+      [16, -33, 2.2, 0.8], [24, -28, 3.4, 1.7], [-24, -26, 1.9, 2.4],
+      [-18, -18, 3.6, 1.1], [12, -26, 2.0, 0.3], [20, -20, 2.8, 2.0],
+      [-11, -22, 4.4, 1.4], [8, -17, 1.8, 0.9], [-2, -24, 3.2, 1.8],
+      [28, -34, 2.6, 0.5], [-30, -20, 3.8, 1.2], [3, -28, 2.1, 2.3],
+      [-25, -34, 4.8, 0.9], [26, -24, 1.6, 1.6], [-20, -27, 3.0, 2.2],
+      [10, -23, 1.5, 1.2], [30, -28, 2.4, 0.6], [-33, -27, 3.2, 1.7],
       [-1, -10, 0.56, 1.4], [3, -9, 0.52, 0.2], [8, -8, 0.48, 2.9],
       [12, -8, 0.50, 1.0], [-14, -5, 0.48, 2.3], [-9, -5, 0.46, 0.5],
       [18, -20, 0.58, 1.7], [-24, -16, 0.52, 2.0],
@@ -904,6 +1106,9 @@ async function loadReef() {
       [-27.0, 15.0, 1.05, 1.4], [7.0, 4.5, 0.85, 2.2], [-12.0, -2.0, 0.90, 0.9],
       [14.0, -1.0, 0.85, 3.0], [-18.0, -8.0, 0.95, 1.8], [3.0, 2.0, 0.80, 2.4],
       [-6.0, 9.0, 0.85, 0.4], [24.0, -3.0, 0.90, 1.1], [-24.0, 20.0, 1.00, 2.0],
+      [-11.0, 25.0, 1.05, 1.6], [4.0, 17.0, 0.90, 0.7], [17.0, 22.0, 0.95, 2.7],
+      [-30.0, 14.0, 0.90, 1.9], [11.0, 28.0, 1.10, 0.5], [-17.0, 31.0, 1.00, 2.3],
+      [30.0, 6.0, 0.85, 1.4], [-2.0, 15.0, 0.75, 0.9], [22.0, 30.0, 0.95, 2.0],
     ];
     const fit = new THREE.Box3().setFromObject(shell);
     const horiz = Math.max(fit.max.x - fit.min.x, fit.max.z - fit.min.z);
@@ -916,6 +1121,8 @@ async function loadReef() {
       scene.add(grp);
     }
   } catch (e) { console.warn('scallop load failed', e); }
+  // the real coral scans: the hero colonies, on the sand and on the mounds
+  await loadCoralScans();
 }
 window.__startReef = () => { loadReef().catch(() => {}); };
 // ---- bubbles ---------------------------------------------------------------
@@ -1682,6 +1889,15 @@ window.setFishX = (v, i = 0) => {
   return v;
 };
 window.pauseAll = (v = true) => { paused = v; };
+// handles for tooling: frame the scene, resize for a shot, inspect the scene
+window.__renderer = renderer;
+window.__composer = composer;
+window.setShotSize = (w, h) => {
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  composer.setSize(w, h);
+};
 
 fit();
 frame();

@@ -14,8 +14,28 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Scallop shells for the WebGL reef (Argopecten gibbus, PRI 50125; decimated to 18k faces, 18 clones laid out on the sand; Git-ignored) | [Sketchfab: "Argopecten gibbus (PRI 50125)" by Digital Atlas of Ancient Life](https://sketchfab.com/3d-models/argopecten-gibbus-pri-50125-ae909c439e2c42d9a8cce8196513ec9d) | [CC0 Public Domain](http://creativecommons.org/publicdomain/zero/1.0/) |
 
-Notes:
+## Coral scans for the WebGL reef
 
+Photogrammetry colonies, all CC BY 4.0, downloaded from Sketchfab with
+`sketchfab_download.py` and decimated with `tools/webgl/decimate_coral.py`
+(the files are Git-ignored; the uids are below so they can be re-fetched).
+
+| model | author | link |
+|---|---|---|
+| Staghorn coral | RISD Nature Lab | https://sketchfab.com/3d-models/staghorn-coral-8c14ba2dddcb48cb9650e84fb60260e5 |
+| Brain Coral | RISD Nature Lab | https://sketchfab.com/3d-models/brain-coral-37189f75c7b64c11ad39f5eca70ad6a9 |
+| Rose Brain Coral | RISD Nature Lab | https://sketchfab.com/3d-models/rose-brain-coral-26f4071ad44a41eeb7b179045135522d |
+| Pavona Coral | CaptainObvious | https://sketchfab.com/3d-models/pavona-coral-56651863b1a34eaa9f9255716ca7a2df |
+| Fan Coral Med | Valery.Li | https://sketchfab.com/3d-models/fan-coral-med-f438cf7717284f9ea70b8fbff89dc836 |
+| Fan Coral Cluster Low | Valery.Li | https://sketchfab.com/3d-models/fan-coral-cluster-low-ee315b6063f8472ea4788a75098a2cb5 |
+| Soft Coral Set | Kanna-Nakajima | https://sketchfab.com/3d-models/soft-coral-set-256355f15fcb4095af17b75ae572bff0 |
+| Coral Piece | Sharon Kunne | https://sketchfab.com/3d-models/coral-piece-bd879158d2c9496fa40eb9a8fd8e75f8 |
+| Coral | CaptainObvious | https://sketchfab.com/3d-models/coral-716e5d77c18148b5b92afec420f62bd8 |
+| Coral Reef Outcrop | Ben M. Ritt | https://sketchfab.com/3d-models/coral-reef-outcrop-8bc72c9e4575470ea30d1313e48b730c |
+
+Licence for all ten: [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/).
+
+Notes:
 - The sculpt is untextured geometry; the skin comes from photo projection
   (planar side projection, leveled) plus a painted pupil/catchlight and the
   body gradient fill. No pixels of the sculpt's silhouette art are used.

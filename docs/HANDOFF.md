@@ -498,13 +498,15 @@ Current state (2026-11-08): the Roku product is at **v0.25.1**, device-verified
 at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
 free. The platform question is answered: the channel API exposes no OpenGL
 (DEVLOG §18q), so real-time 3D stays on non-Roku hardware. The WebGL branch
-(`tools/webgl/`, v0.26.1) runs a living population of six species (the five
+(`tools/webgl/`, v0.26.2) runs a living population of six species (the five
 Roku-live species + a copperband butterflyfish in place of the moorish idol,
 whose procedural loft is a flat photo card) with the same GLB skins and the
-same analytic swim wave, a photogrammetry reef (8 cloned mounds) under an
-authored coral kit (23 bommies + 110 scattered colonies, one draw call
-each), 18 CC0 scallop shells on the sand, marine snow, GTAO, and a
-speed-linked tailbeat.
+same analytic swim wave, a reef built from real coral (ten CC-BY
+photogrammetry colony scans, a Poly Haven boulder ridge, an authored coral
+kit, 30 CC0 scallop shells, marine snow), GTAO, and a speed-linked
+tailbeat. The old VIVID REALITY reef capture was retired: it is 46 chunks
+that break into 6,000 disconnected islands, and that shattered cloud is
+what made the reef read as eldritch.
 
 The reef assets are Git-ignored, like the fish GLBs. A fresh clone has to
 re-download the scan, the boulders and the scallop; the commands are in

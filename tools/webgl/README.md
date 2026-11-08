@@ -29,15 +29,19 @@ Open `http://<this-machine-ip>:8081/tools/webgl/` on the Shield.
 | `shot_server.py` | tiny POST receiver used to pull frames out of a headless browser |
 
 The reef assets under `assets/reef/` are Git-ignored (like the fish GLBs).
-A fresh clone has to fetch them again:
+A fresh clone has to fetch them again - the coral scans are the important
+ones now:
 
 ```powershell
-python tools/fish-3d/sketchfab_download.py ae909c439e2c42d9a8cce8196513ec9d tools/webgl/assets/reef/scallop glb
+python tools/fish-3d/sketchfab_download.py 56651863b1a34eaa9f9255716ca7a2df tools/webgl/assets/reef/coral/pavona glb
 & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background `
-  --python tools/webgl/decimate_reef.py -- tools/webgl/assets/reef/scallop/argopecten_gibbus_pri_50125.glb tools/webgl/assets/reef/scallop/scallop_small.glb 1.0 18000
+  --python tools/webgl/decimate_coral.py -- tools/webgl/assets/reef/coral/pavona/pavona_coral.glb tools/webgl/assets/reef/coral/pavona/pavona_coral_small.glb 14000
 ```
 
-(`keep=1.0` means "decimate only, do not crop".)
+`tools/webgl/find_coral_scans.py` searches Sketchfab for openly-licensed
+coral models and prints their uids; `decimate_coral.py` trims and decimates
+one; `sketchfab_size.py` reports a model's download size without fetching
+it.
 
 ## The fleet
 
@@ -79,21 +83,32 @@ pitches smoothly, and a grazing fish pecks at the coral it picked.
 
 Three layers, all lit by the same rig:
 
-1. **Photogrammetry heads** - the VIVID REALITY scan, cropped below the
-   captured seabed, de-saturated so the turquoise sand in the capture stops
-   fighting the tank's water, and cloned into eight mounds at different
-   heights and yaw.
-2. **An authored coral kit** - staghorn, table, brain, sea fan, finger,
+1. **A boulder ridge** - Poly Haven CC0 scans (`rock_09`) at varied heights
+   across the mid-ground. Solid rock, so it carries the structure.
+2. **Real coral colonies** - ten CC-BY photogrammetry scans (RISD Nature
+   Lab's staghorn, brain and rose brain corals; CaptainObvious's Pavona
+   and coral; Valery.Li's fan corals; a soft-coral set; a coral piece;
+   Ben M. Ritt's reef outcrop). Each is normalised to a height, stood on
+   the sand and cloned a few times with varied yaw, so the reef is
+   genuine coral rather than an impression of it.
+3. **An authored coral kit** - staghorn, table, brain, sea fan, finger,
    mushroom and pillar corals, built procedurally in `main.js`, merged into
    one vertex-coloured mesh per bommie (so a colony is one draw call), with
    a continuous colour gradient from the shaded base to the pale growing
-   tips and a per-pixel polyp mottle in the shader. 23 bommies sit on the
-   sand and on the crests of the scan mounds, and 110 small colonies are
-   scattered between them in a single merged mesh.
-3. **Shells and rubble** - a CC0 scallop scan (Argopecten gibbus), decimated
-   to 18k faces, laid flat and cloned 18 times across the sand at varied
-   scale, yaw and burial; Poly Haven CC0 boulders form the rubble aprons
-   that hide the cut base of the scan.
+   tips and a per-pixel polyp mottle and bump in the shader. Each bommie is
+   a rubble pile, a rounded colony body and two to five colonies. 26
+   bommies sit on the sand and 110 small colonies are scattered between
+   them in a single merged mesh.
+
+Plus 30 CC0 scallop shells (Argopecten gibbus) laid flat across the sand at
+varied scale, yaw and burial, and marine snow in the water.
+
+**The photogrammetry reef capture was retired.** The VIVID REALITY scan is
+46 separate chunks that, once joined and welded, break into ~6000
+disconnected islands - a cloud of flying flakes, which is exactly what made
+the reef read as an eldritch mess. `tools/webgl/clean_scan.py` can still
+join, weld, island-filter and hole-fill it, but the reef is now built from
+the coral scans and the boulders instead.
 
 Fish graze the coral (they pick a head, drop onto it, hover and peck), and
 the reef pushes them aside when they swim too close.
@@ -157,10 +172,10 @@ is far coarser than the sculpts.
 ## Credits
 
 The models and skins are the repo's existing CC-BY/own-work assets, listed in
-`tools/fish-3d/CREDITS.md`. The reef's corals are authored in this repo
-(`main.js`, procedural); the boulders are Poly Haven CC0 scans (`rock_09` 2K,
-Git-ignored like the fish GLBs); the hero is a Sketchfab CC-BY photogrammetry
-scan (VIVID REALITY), decimated to 120k faces, also Git-ignored; and the
-shells are a CC0 scallop scan from the Digital Atlas of Ancient Life.
+`tools/fish-3d/CREDITS.md`. The reef's corals are a mix of our own
+procedural kit (`main.js`) and ten CC-BY photogrammetry scans (attribution
+in `CREDITS.md`); the boulders are Poly Haven CC0 scans (`rock_09` 2K,
+Git-ignored like the fish GLBs); the shells are a CC0 scallop scan from the
+Digital Atlas of Ancient Life.
 
 Nothing from SereneScreen's build is used here.

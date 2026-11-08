@@ -1145,6 +1145,49 @@ box (GTAO included), so there is room for much more scenery.
 
 ---
 
+### 18v. The reef is rebuilt from real coral (WebGL, v0.26.2)
+
+**What was still wrong.** The coral kit was recognisable but the reef
+around it was not: the hero was the VIVID REALITY photogrammetry capture,
+and up close that capture is a *cloud of flying flakes*. Joining its 46
+chunks and welding them (`tools/webgl/clean_scan.py`) showed why: it
+breaks into **6,102 disconnected islands**, the largest holding 5,480
+faces out of 120,000. It is not a coral head; it is a shattered shell of
+one. That - not the colour, not the lighting - is what read as eldritch.
+
+**So the capture is retired.** It stays in the tooling (`clean_scan.py`
+can still join, weld, island-filter and hole-fill it) but it is no longer
+in the scene, and the reef is built from things that are actually solid:
+
+- a **boulder ridge** of Poly Haven CC0 rocks at varied heights across the
+  mid-ground, which carries the structure;
+- **ten real coral scans**, all CC BY, all photogrammetry of actual
+  colonies: RISD Nature Lab's staghorn, brain and rose brain corals,
+  CaptainObvious's Pavona coral and coral, Valery.Li's two fan corals, a
+  soft-coral set, a coral piece, and Ben M. Ritt's reef outcrop. Each is
+  normalised to a height (longest axis to Y, its own footprint centred,
+  its base sat on the sand) and cloned with varied yaw, so the reef is
+  genuine coral rather than an impression of one;
+- the **authored kit** for the gaps, now denser: a bommie is a rubble
+  pile, a rounded colony body and two to five colonies, painted with one
+  colony-wide gradient so the branches do not show seams;
+- **30 CC0 scallop shells** and marine snow.
+
+**Finding the scans.** `tools/webgl/find_coral_scans.py` searches the
+Sketchfab API for downloadable models and prints the CC0/CC-BY candidates
+with their face counts and uids; `sketchfab_size.py` reports a download
+size without fetching it. `decimate_coral.py` trims and decimates one -
+its first version tried to cut the captured seabed off the bottom by
+histogramming horizontal face area, and **deleted the colonies instead**,
+because a coral's branches are full of small horizontal facets and the
+"skirt" spike was never where the rule looked for it. The rule now only
+cuts when the bottom of the model holds a *dominant* share of the
+horizontal area, and otherwise keeps the whole colony.
+
+**Cost.** The scene runs at **126 fps** with all of it loaded.
+
+---
+
 
 ### 18r. The device finally ran v0.25.1 - and the platform got probed
 
