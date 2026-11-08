@@ -348,6 +348,23 @@ async function loadReef() {
     scene.add(obj);
   });
   window.__reefLoaded = scenes.length;
+  // realistic scanned boulders (Poly Haven CC0, textured) at the mid grid
+  const rockLoader = new GLTFLoader();
+  try {
+    const rock = await new Promise((res, rej) => { try { rockLoader.load('/tools/webgl/assets/reef/rock_09/rock_09_2k.gltf', res, undefined, rej); } catch (e) { rej(e); } });
+    const spots = [[-12, -2, 3.2], [12, -2, 2.6], [0, 4, 3.6], [6, 10, 2.8], [-6, -8, 3.0]];
+    for (const [x, z, h] of spots) {
+      const obj = rock.scene.clone(true);
+      obj.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(obj);
+      const bh = Math.max(box.max.y - box.min.y, 0.001);
+      obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      obj.scale.setScalar(h / bh);
+      obj.position.set(x, -8 + h * 0.05, z);
+      obj.rotation.y = (x + z) * 0.5;
+      scene.add(obj);
+    }
+  } catch (e) { console.warn('rock09 load failed', e); }
 }
 window.__startReef = () => { loadReef().catch(() => {}); };
 // ---- bubbles ---------------------------------------------------------------

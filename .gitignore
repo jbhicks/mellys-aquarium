@@ -8,6 +8,7 @@ tools/fish-render/scenery/out/
 tools/fish-render/scenery/cache/
 tools/fish-3d/models/
 tools/fish-3d/build/
+tools/webgl/assets/reef/
 tools/sim/web/lib/
 tools/sim/web/assets/
 tools/sim/web/aquarium.zip
