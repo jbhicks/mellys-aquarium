@@ -21,15 +21,29 @@ Open `http://<this-machine-ip>:8081/tools/webgl/` on the Shield.
 | file | what it does |
 |---|---|
 | `index.html` | the page (import map for the local three.js build) |
-| `main.js` | scene, light rig, the six-fish fleet, layered reef, shader, caustics, motion |
-| `vendor/` | three.js r1xx module build + GLTFLoader (no CDN, works offline) |
+| `main.js` | scene, light rig, the living fleet, the coral kit, the reef, shaders, caustics, motion |
+| `vendor/` | three.js r1xx module build + GLTFLoader + the GTAO post chain (no CDN, works offline) |
 | `assets/sand_tile.png` | seamless sand tile made by `tools/fish-render/scenery/sand_tile.py` |
+| `decimate_reef.py` | Blender script that crops and decimates a downloaded scan |
 | `serve.py` | LAN server with the right MIME types, no caching |
 | `shot_server.py` | tiny POST receiver used to pull frames out of a headless browser |
 
+The reef assets under `assets/reef/` are Git-ignored (like the fish GLBs).
+A fresh clone has to fetch them again:
+
+```powershell
+python tools/fish-3d/sketchfab_download.py ae909c439e2c42d9a8cce8196513ec9d tools/webgl/assets/reef/scallop glb
+& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background `
+  --python tools/webgl/decimate_reef.py -- tools/webgl/assets/reef/scallop/argopecten_gibbus_pri_50125.glb tools/webgl/assets/reef/scallop/scallop_small.glb 1.0 18000
+```
+
+(`keep=1.0` means "decimate only, do not crop".)
+
 ## The fleet
 
-Five species, matching the Roku build's live set:
+Six species. Five match the Roku build's live set; the sixth is a real
+butterflyfish sculpt (the moorish idol was dropped - its procedural loft is a
+flat photo card and reads as a cardboard cutout from every angle):
 
 | species | sculpt | units |
 |---|---|---|
@@ -38,29 +52,51 @@ Five species, matching the Roku build's live set:
 | achilles tang | `yellow_tang.glb` + `achilles_tang_skin.png` | shared |
 | humuhumu | `humuhumu.glb` | own |
 | parrotfish | `parrotfish.glb` | own |
-| moorish idol | `moorish_idol.glb` | own (procedural loft) |
+| copperband butterflyfish | `models/copperband_butterflyfish.glb` | own (raw sculpt, own textures) |
 
 The three tangs share geometry and UVs, so only `map` differs. Each sculpt
 has its own unit scale; `makeFish()` divides by the measured body length so a
 humuhumu is not a speck next to a tang. The humuhumu export carries `s`
-tail-first (nose at `-Z`) and the parrotfish skin is labelled `nose: left`
-while the photo is nose-right, so those two entries carry `flip: true` /
-`flipU: true` respectively; without them both swim tail-first with the eye
-on the tail.
+tail-first (nose at `-Z`), the parrotfish skin is labelled `nose: left`
+while the photo is nose-right, and the copperband sculpt's nose is also at
+`-Z`, so those entries carry `flip: true` / `flipU: true`; without them the
+fish swim tail-first with the eye on the tail.
 
-Fish now steer instead of ping-ponging down a lane: each fish picks a
-waypoint every 6-13 seconds around its home range, steers with limited
-turn rate, and banks into the turn (roll) while pitching with climb or
-dive. Thrust alternates in burst-and-glide (~1.6-3.6 s power, ~1-2.4 s
-coast), and the tailbeat rate follows ground speed. Rocks and tankmates
-push the desired velocity aside, so fish work around the reef and each
-other instead of crossing on fixed lines.
+A sculpt that comes straight from Sketchfab has no `fin_s` and no known
+orientation, so `prepare()` re-axes it (longest extent to Z, tallest to Y,
+thinnest to X) and synthesises `aFish` from the body axis. That is the
+"raw sculpt" path, and it is what the copperband uses.
 
-Fish swim *through* the reef: 20 authored placements (Polyfork free
-kit, hotlinked) on an even grid, including a swim-through arch.
-Deep and shallow fish take opposite sides of each cluster, and fish
-ease to 55% speed within 7 units of a cluster. The two baked
-background strips (far haze, mid) remain behind everything.
+The population is not a fixed list of six. Schools of 1-6 spawn just
+off-screen, cross the tank and despawn, and the tank refills when it drops
+below 10 fish. Cohesion is weak (a school travels as a loose group, not a
+clump), separation is hard, and the tailbeat rate *and* amplitude follow the
+fish's actual speed, so a hovering fish barely moves its tail and a fleeing
+one beats hard. Paths weave, the nose leads into a turn, the body banks and
+pitches smoothly, and a grazing fish pecks at the coral it picked.
+
+## The reef
+
+Three layers, all lit by the same rig:
+
+1. **Photogrammetry heads** - the VIVID REALITY scan, cropped below the
+   captured seabed, de-saturated so the turquoise sand in the capture stops
+   fighting the tank's water, and cloned into eight mounds at different
+   heights and yaw.
+2. **An authored coral kit** - staghorn, table, brain, sea fan, finger,
+   mushroom and pillar corals, built procedurally in `main.js`, merged into
+   one vertex-coloured mesh per bommie (so a colony is one draw call), with
+   a continuous colour gradient from the shaded base to the pale growing
+   tips and a per-pixel polyp mottle in the shader. 23 bommies sit on the
+   sand and on the crests of the scan mounds, and 110 small colonies are
+   scattered between them in a single merged mesh.
+3. **Shells and rubble** - a CC0 scallop scan (Argopecten gibbus), decimated
+   to 18k faces, laid flat and cloned 18 times across the sand at varied
+   scale, yaw and burial; Poly Haven CC0 boulders form the rubble aprons
+   that hide the cut base of the scan.
+
+Fish graze the coral (they pick a head, drop onto it, hover and peck), and
+the reef pushes them aside when they swim too close.
 
 The GLBs and prepared skins live under `tools/fish-3d/build/` and are
 git-ignored (~57 MB total). A fresh clone has to build them first:
@@ -121,9 +157,10 @@ is far coarser than the sculpts.
 ## Credits
 
 The models and skins are the repo's existing CC-BY/own-work assets, listed in
-`tools/fish-3d/CREDITS.md`. The WebGL reef kit (15 models, hotlinked) is
-Polyfork's free coral-reef kit — commercial use, attribution not required,
-hotlink-only license (no vendored copies). The textured boulders are
-Poly Haven CC0 scans (`rock_09` 2K, Git-ignored like the fish GLBs). The hero is a Sketchfab CC-BY photogrammetry scan (VIVID REALITY), decimated to 120k faces, also Git-ignored.
+`tools/fish-3d/CREDITS.md`. The reef's corals are authored in this repo
+(`main.js`, procedural); the boulders are Poly Haven CC0 scans (`rock_09` 2K,
+Git-ignored like the fish GLBs); the hero is a Sketchfab CC-BY photogrammetry
+scan (VIVID REALITY), decimated to 120k faces, also Git-ignored; and the
+shells are a CC0 scallop scan from the Digital Atlas of Ancient Life.
 
 Nothing from SereneScreen's build is used here.

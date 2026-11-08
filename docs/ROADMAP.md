@@ -289,10 +289,14 @@ reach — but every technique in that list has a direct equivalent here, and
 the two we still lack on Roku are the projected-on-fish caustic and a real
 3D reef.
 
-The WebGL branch (`tools/webgl/`, v0.26.0) reproduces all of it: five
+The WebGL branch (`tools/webgl/`, v0.26.1) reproduces all of it: six
 species live, the swim wave in a vertex shader, the caustic projected by
 world XZ. It is the honest benchmark for "SereneScreen-level", and the
-place to prototype the 3D reef before baking anything for the Roku.
+place to prototype the 3D reef before baking anything for the Roku. As of
+v0.26.1 the reef itself is real: photogrammetry mounds, an authored coral
+kit (seven coral types, merged per colony), CC0 scallop shells scattered
+across the sand, marine snow, and a speed-linked tailbeat so the fish stop
+looking like suspended robots.
 
 ## Realism upgrade plan (v0.25 and up)
 

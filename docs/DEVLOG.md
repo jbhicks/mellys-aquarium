@@ -1089,6 +1089,62 @@ speed within 7 units of a 3D cluster instead.
 
 ---
 
+### 18u. The reef stops being eldritch (WebGL, v0.26.1)
+
+**The complaint.** The tank had real coral in the sense that it had
+geometry, but it read as an eldritch mess: the photogrammetry heads were
+dark brown lumps with turquoise cut edges, the "corals" were smooth
+procedural pillows, and the sand was a bright plastic web. The fish, by
+contrast, looked good - which made the reef worse.
+
+**The coral kit.** Seven recognisable coral types are now authored in
+`main.js` - staghorn, table, brain, sea fan, finger, mushroom and pillar
+coral - with branches that knobble along their length, curl upward as
+they grow and taper to a point. Each bommie is a rubble pile plus two to
+four colonies, merged into **one vertex-coloured mesh**, so a whole
+colony is a single draw call. The colour is painted *after* placement,
+across the whole colony's height range, which removes the seam you get
+when every branch is painted separately; a per-pixel noise mottle in the
+shader adds polyp-scale detail. 23 bommies sit on the sand and on the
+crests of the scan mounds, and 110 small colonies are scattered between
+them in one merged mesh.
+
+**Shells.** A CC0 scallop scan (Argopecten gibbus, Digital Atlas of
+Ancient Life) was downloaded, decimated 288k -> 18k faces with
+`decimate_reef.py` (which now takes `keep=1.0` to mean "decimate only,
+don't crop"), laid flat by measuring its flattest axis, and cloned 18
+times across the sand at varied scale, yaw and burial.
+
+**The scan.** Cropping deeper (0.24 -> 0.34 of its height) and pulling the
+saturation out of the capture took the turquoise sand and sky out of the
+mounds, so they read as rock in green water instead of a beach. The
+rubble aprons at their feet hide the cut.
+
+**The striped fish that swam backwards.** The orange-and-white copperband
+butterflyfish was moving tail-first with its eye on the wrong end. The
+sculpt is loaded straight from Sketchfab, so `prepare()` re-axes it
+(longest extent -> Z, tallest -> Y, thinnest -> X) and synthesises `aFish`
+from the body axis - but its nose is at `-Z`, so the entry needs
+`flip: true`, exactly like the triggerfish. The eyes were never
+misplaced: the "eye" near the tail is the copperband's real false-eye
+spot, and the true eye is at the snout.
+
+**Fish that stopped being suspended robots.** The tailbeat was running at
+0.16 cycles per second - one lazy wave every six seconds - and the
+amplitude was fixed, so a hovering fish waved its tail as hard as a
+fleeing one and every fish looked frozen on a rail. Now the beat rate
+follows ground speed (`0.52 + 0.20*speed`, so ~1 Hz at cruise and ~1.6 Hz
+in a chase) and the amplitude follows it too, via a new `uAmp` uniform.
+Paths weave instead of running straight (an S-curve in y and z), the nose
+leads into a turn, bank and pitch are smoothed rather than snapped to the
+turn rate, and a grazing fish pecks at the coral it chose.
+
+**Numbers.** 8 photogrammetry mounds + 23 coral bommies + 110 scattered
+colonies + 18 shells + 22 boulders + 16-18 fish, at **184 fps** on the dev
+box (GTAO included), so there is room for much more scenery.
+
+---
+
 
 ### 18r. The device finally ran v0.25.1 - and the platform got probed
 

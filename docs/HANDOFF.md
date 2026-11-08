@@ -494,32 +494,39 @@ build):
 
 ## 11. Next steps, in order
 
-Current state (2026-11-07): the Roku product is at **v0.25.1**, device-verified
+Current state (2026-11-08): the Roku product is at **v0.25.1**, device-verified
 at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
 free. The platform question is answered: the channel API exposes no OpenGL
 (DEVLOG §18q), so real-time 3D stays on non-Roku hardware. The WebGL branch
-(`tools/webgl/`, v0.26.0) now runs six species live (the five Roku-live
-species + moorish idol) with the same GLB skins and the same analytic swim
-wave, a layered reef (far/mid/between-lanes/foreground), and per-fish
-`flip`/`flipU` fixes for the two shapes that export mirrored.
+(`tools/webgl/`, v0.26.1) runs a living population of six species (the five
+Roku-live species + a copperband butterflyfish in place of the moorish idol,
+whose procedural loft is a flat photo card) with the same GLB skins and the
+same analytic swim wave, a photogrammetry reef (8 cloned mounds) under an
+authored coral kit (23 bommies + 110 scattered colonies, one draw call
+each), 18 CC0 scallop shells on the sand, marine snow, GTAO, and a
+speed-linked tailbeat.
+
+The reef assets are Git-ignored, like the fish GLBs. A fresh clone has to
+re-download the scan, the boulders and the scallop; the commands are in
+`tools/webgl/README.md`.
 
 1. **Try the WebGL build on the Shield.** `python tools/webgl/serve.py`, then
    open `http://<pc-ip>:8081/tools/webgl/` on the Shield. Watch the fps line
    in the corner; if the 33 MB tang GLB loads slowly, that is the skin, not
    the browser.
-2. **Port the remaining lofted species to the WebGL scene.** Moorish idol is
-   done (first loft, now 148k verts after the resolution bump from `56×96`
-   to `224×320` — its fins were staircase silhouettes before).
-   Butterflies, wrasses, puffer and moray export the same way.
+2. **Port more species to the WebGL scene.** Butterflies, wrasses, puffer and
+   moray export the same way (the moorish idol does not - it was dropped
+   because the loft reads as a cardboard cutout).
 3. **Fix the exporter conventions upstream.** Humuhumu's `-Z` nose/`s`
    and the parrotfish's `nose: left` skin label should be corrected in
    `prep_fish_skin.py`/`render_fish.py` so the fleet table carries no
    per-fish flips. (The Roku triggerfish sheet faces the right way; the
-   WebGL flags paper over an export-time difference.)
-4. **Real 3D reef.** The layered cutout reef is now a placeholder for
-   Blender geometry sharing the fish camera and light rig (the Roku keeps
-   its 2D strips; this is for the WebGL branch). Biggest remaining gap to
-   the original.
+   WebGL flags paper over an export-time difference. The copperband is a
+   third case: a raw Sketchfab sculpt whose nose is at `-Z`.)
+4. **Real 3D reef.** The Roku's layered cutout reef is still a placeholder
+   for Blender geometry sharing the fish camera and light rig (the Roku
+   keeps its 2D strips; this is for the WebGL branch). Biggest remaining gap
+   to the original.
 5. **Roku realism backlog (primary product, not started):**
    - more swim frames for the near depth bucket, now that the device has
      ~480 MB free (re-render via `render_fleet.py`, ~18 min);
