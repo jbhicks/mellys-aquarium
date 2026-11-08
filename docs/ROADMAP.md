@@ -4,7 +4,10 @@ Goal: replace Roku's retiring "Aquatic Life" (SereneScreen Marine Aquarium,
 removed Dec 1, 2026) with an open screensaver that looks and feels alive.
 
 Constraint: Roku channels are BrightScript only — no JavaScript, no webview,
-no GPU shaders, no real 3D. Everything is faked with pre-rendered 2D sprites
+no GPU shaders, no real 3D. (The platform *does* have OpenGL ES 2.0 — every
+current Roku spec-sheets it, and Roku's own Aquatic Life screensaver is a
+partner-NDK native GL app using it; but no channel API reaches it, DEVLOG
+§18q/§18y.) Everything in a channel is faked with pre-rendered 2D sprites
 and the `roCompositor`, the same bag of tricks the original SereneScreen used.
 
 ## Phase 1 — Fish that look 3D (rendering v2)
@@ -309,11 +312,14 @@ frame (the §18q conclusion from inside the code), and a whole fish is
 and 4,182 triangles against our 33.3M. The original also ships 23 named
 species cycled through `FishSetList`/`CurrentFishSet` sets, which is the
 variety roadmap validated by the source. Nothing in the original's renderer
-is a mystery now; the only remaining question was whether it can run on
-the Roku, and the answer stays no for the platform reason, with the size
-reason now measured too: at ~4 MFLOP/s the Roku cannot even transform
-SereneScreen's 15K-vertex frame at 30 fps, and no GL surface is exposed to
-a channel anyway.
+is a mystery now. The remaining question — can *this* Roku run a real-time
+3D aquarium at all? — has a two-part answer (§18q/§18r/§18y): **the
+hardware and firmware can** — Aquatic Life on Melly's stick is the
+existence proof, a native GL app on the same Amlogic quad-A55 the
+interpreter crawls on — and **a channel cannot**: the channel API exposes
+no GL surface, the NDK that made Aquatic Life is partner-only, and the
+public IDK path was deprecated in 2023. The 3D aquarium lives on in the
+WebGL branch; the Roku channel stays the baked-art product.
 
 ## Realism upgrade plan (v0.25 and up)
 

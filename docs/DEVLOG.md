@@ -1360,14 +1360,83 @@ not inference:
   the original's ~15K-vertex / ~5K-triangle frame is ~1M flops of vertex
   math alone at 30 fps - BrightScript's measured ceiling is ~4M flops/s
   *total* (§18r), before any rasterization. The original's scale is
-  reachable for a software renderer; the Roku's interpreter is not. That
-  is the whole 3D question, answered from both sides with numbers.
+  reachable for a software renderer; the Roku's *interpreter* is not -
+  the SoC, as §18y shows, is a different story, and the partner-only
+  native SDK is the only door to it. ("Zero GL surfaces" above is stated
+  of what the probe could reach - the channel API; §18y documents the
+  GL stack the firmware keeps for native apps one layer below.)
 
 Toolchain note: REA's `doctor`/`analyze` chain works against our portable
 JDK 25 + pinned Ghidra (`GHIDRA_INSTALL_DIR=tools/re/ghidra-12.1.4`,
 `JAVA_HOME=tools/re/jdk`); `rea search`/`xrefs`/`decompile` over the
 snapshot is the fast loop. Evidence JSONs live in `tools/re/rea/`
 (gitignored, regenerable from the scripts).
+
+### 18y. "But Aquatic Life runs on this stick" - it does, and here is how
+
+Joshua's challenge to §18q/§18x was right and worth chasing: *the original
+runs on the same Roku stick - how can 3D be impossible?* The answer, now
+documented from five independent sources, is that **Aquatic Life is a
+native GL app, not a video loop and not a channel**, and its existence
+proves the exact half of the claim the probe could not see:
+
+- **Roku staff, on the record (2019).** In the developer-forum thread "How
+  is Aquatic Life implemented?" (forum.developer.roku.com/t/8456), user
+  `@NB` answers the question outright: *"the latter, it's not a video. it's
+  NDK app avail on the models with OpenGL (… which i think is all current
+  ones)."* The same thread is where the community (TJGMSD, 2024) documents
+  the fish never repeating across a dozen cycles - a runtime simulation, not
+  a baked loop.
+- **It is SereneScreen's port.** SereneScreen's own FAQ (serenescreen.com/faq.html)
+  lists "Roku" as a platform: *"The default ScreenSaver on all Roku 4K
+  streaming devices."* Same aquarium engine, recompiled as a native Roku
+  build and published under Roku's store ID 123095 (dev credit "Roku", the
+  $80k/yr exclusive licence Ars Technica documented being withdrawn - which
+  is why it dies Dec 1, 2026).
+- **Melly's stick is a 4K Roku.** The Streaming Stick Plus 3830R *is* one
+  of the "4K streaming devices" the support pages gate Aquatic Life to:
+  4K60/HDR10 output, 1 GB RAM, quad Cortex-A55 (the firmware's WiFi driver
+  string says `amlogic`). Checking **Settings → Theme → Screensavers** on
+  the stick will show it.
+- **The platform's own spec sheet says GL.** Roku's hardware documentation
+  gives every current and updatable player an "Accelerated Graphics API" of
+  **OpenGL ES 2.0** (developer.roku.com/dev/docs/hardware). The GL stack is
+  in the firmware - for whoever can reach it.
+- **Who can reach it: the NDK, and (formerly) the IDK.** The NDK is the
+  partner-only native SDK - Roku staff said so publicly in 2011: *"required
+  for games that need OpenGL … not publicly available"*, NDA via
+  partners@roku.com. The consumer-facing replacement, the **IDK** (2021),
+  shipped literal `samples/gles2` - C/C++ EGL/GLES2 apps sideloaded as
+  `squashfs.bin` - and was **deprecated in May 2023**, with launches blocked
+  by the September 2023 OS update, the downloads removed, and the supported
+  list (Express 4K/4K+, Stick 4K/4K+, Ultra LT, Ultra) never including the
+  3830R in the first place.
+
+This does not overturn §18q/§18r - it *is* what they measured, from the
+other side. The probe found **zero GL surfaces exposed to the channel API**;
+Aquatic Life lives one layer down, in native code no sideloaded channel can
+link against. The two statements are consistent, and the corrected
+formulation is: **the platform can render real-time 3D - the channel API
+cannot ask it to.**
+
+It also recalibrates §18x's arithmetic. The "~4 MFLOP/s" ceiling is
+BrightScript's interpreter, not the SoC: the same quad-A55 running native
+C executes two to three orders of magnitude more per second, and the
+original engine - 15.8K vertices, 4.2K triangles per frame, designed for
+2005-era Windows PCs - is a rounding error on that chip. Aquatic Life
+running on Melly's stick is the existence proof: **the technique is
+reachable in principle, and unreachable in practice for us**, because the
+only door to it is a partner NDA (or the dead IDK), neither of which can
+ever become the product. That is the honest full answer to "why can't we
+have it": the hardware was never the wall; the packaging was. The WebGL
+branch is therefore exactly the right place for the 3D aquarium, and the
+Roku channel stays the baked-art product.
+
+`tools/re/query_device.py` (new) is the authenticated device-query script
+this section needed: digest auth with the deploy password reaches
+`/query/device-info`; the app list itself is blocked because the stick
+runs ECP in *limited* mode (Settings → System → Advanced → ECP, set to
+"full", to enumerate installed channels remotely).
 
 ---
 
