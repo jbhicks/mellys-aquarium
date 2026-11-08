@@ -328,26 +328,10 @@ const reefSpots = [];
   }
 }
 async function loadReef() {
-  const reefLoader = new GLTFLoader();
-  const loaded = await Promise.allSettled(
-    REEF_CDN.map((u) => new Promise((res, rej) => { try { reefLoader.load(u, res, undefined, rej); } catch (e) { rej(e); } }))
-  );
-  const scenes = loaded.filter((r) => r.status === 'fulfilled' && r.value && r.value.scene).map((r) => r.value.scene);
-  if (!scenes.length) {
-    return;
-  }
-  reefSpots.forEach((spot, i) => {
-    const src = scenes[i % scenes.length];
-    const obj = src.clone(true);
-    obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    // models are real-world metres; the tank is stylised, so scale up
-    const fg = (spot.z >= 10) ? 0.8 : 1.0;
-    obj.scale.setScalar(spot.s * 0.9 * fg);
-    obj.position.set(spot.x, -8, spot.z);
-    obj.rotation.y = spot.seed * 0.37;
-    scene.add(obj);
-  });
-  window.__reefLoaded = scenes.length;
+  // keep only the scanned/attribution-clean layers: hero scan + boulders.
+  // The Polyfork flat-shaded items are removed — they read cartoonish next
+  // to the scan and the photo-skinned fish.
+  window.__reefLoaded = 0;
   // photogrammetry hero: the VIVID REALITY CC-BY scan (decimated to
   // 120k faces in decimate_reef.py), spanning the tank as one real
   // reef face instead of scattered billboards
@@ -363,9 +347,9 @@ async function loadReef() {
     const size = box.getSize(new THREE.Vector3());
     obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     // span most of the tank width so it reads as one continuous reef
-    obj.scale.setScalar((38 / Math.max(size.x, 0.001)));
+    obj.scale.setScalar((44 / Math.max(size.x, 0.001)));
     // ground it: scan origin is arbitrary, drop the lowest point to sand
-    obj.position.set(-box.getCenter(new THREE.Vector3()).x * obj.scale.x, -8 - box.min.y * obj.scale.y + 0.4, -14 - box.getCenter(new THREE.Vector3()).z * obj.scale.z * 0.0);
+    obj.position.set(-box.getCenter(new THREE.Vector3()).x * obj.scale.x, -13 - box.min.y * obj.scale.y, -14 - box.getCenter(new THREE.Vector3()).z * obj.scale.z * 0.0);
     scene.add(obj);
     window.__scanLoaded = true;
   } catch (e) { console.warn('scan load failed', e); }
@@ -373,7 +357,7 @@ async function loadReef() {
   const rockLoader = new GLTFLoader();
   try {
     const rock = await new Promise((res, rej) => { try { rockLoader.load('/tools/webgl/assets/reef/rock_09/rock_09_2k.gltf', res, undefined, rej); } catch (e) { rej(e); } });
-    const spots = [[-12, -2, 3.2], [12, -2, 2.6], [0, 4, 3.6], [6, 10, 2.8], [-6, -8, 3.0]];
+    const spots = [[-16, -6, 3.4], [-8, -2, 2.6], [0, -6, 3.8], [8, -3, 2.8], [16, -6, 3.0], [-12, 4, 2.5], [12, 4, 2.7], [-4, 9, 2.4], [4, -10, 3.1], [6, 10, 2.6], [-16, 9, 2.2], [16, 9, 2.3]];
     for (const [x, z, h] of spots) {
       const obj = rock.scene.clone(true);
       obj.updateMatrixWorld(true);
@@ -688,7 +672,7 @@ function frame() {
 
       // desired velocity toward the waypoint, pushed off rocks and idlers
       const desired = toTarget.clone().normalize().multiplyScalar(f.speed * cruise);
-      const rocks = [[-16, -8], [-8, -8], [0, -8], [8, -8], [16, -8], [-16, -2], [-8, -2], [0, -2], [8, -2], [16, -2], [-16, 4], [-8, 4], [0, 4], [8, 4], [16, 4], [-16, 10], [-8, 10], [0, 10], [8, 10], [16, 10]];
+      const rocks = [[-16, -6], [-8, -2], [0, -6], [8, -3], [16, -6], [-12, 4], [12, 4], [-4, 9], [4, -10], [6, 10], [-16, 9], [16, 9]];
       for (const [rx, rz] of rocks) {
         const dx = f.pos.x - rx;
         const dz = f.pos.z - rz;

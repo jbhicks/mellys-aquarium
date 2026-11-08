@@ -1080,7 +1080,9 @@ rubble and pavement tiles — 20 placements on an even `x ∈ [-16,16]`
 one scale, so they belong together; real occlusion, so fish
 genuinely go around and through (the arch). Reef loads after the
 fish so the 19 GLBs don't contend on first paint. Credit in
-`tools/fish-3d/CREDITS.md`. This replaces the earlier layered-cutout
+`tools/fish-3d/CREDITS.md`. The Polyfork flat-shaded foreground items
+are dropped (they read cartoonish next to the scan); the reef is the
+scan hero plus Poly Haven boulders. This replaces the earlier layered-cutout
 reef (ten `fg_*` planes, now removed): flat billboards could not
 sell fish going *through* reef, so they are gone; fish ease to 55%
 speed within 7 units of a 3D cluster instead.
