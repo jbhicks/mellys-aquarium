@@ -10,6 +10,7 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | All skin source images | repo `tools/fish-photo/src/*.jpg` (AI-baked side profiles from Commons references; full license lineage in `references` doc of fish-photo) | CC BY-SA lineage (per file) |
 | WebGL reef kit (15 low-poly corals, rocks, arch, fans; hotlinked at runtime, not vendored) | [Polyfork — Coral Reef kit](https://polyfork.dev/kit/coral-reef-a7128a) (e.g. reef-swim-through-arch-648930, encrusted-reef-boulder-972d95, staghorn-coral-422d23) | Polyfork Free — commercial use, attribution not required, no redistribution of raw files (hotlink only) |
 | Scanned boulders (Poly Haven `rock_09` 2K glTF + textures, Git-ignored like the fish GLBs) | [Poly Haven — Rock 09](https://polyhaven.com/a/rock_09) by Jenelle van Heerden | [CC0](https://polyhaven.com/license) |
+| Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 
 Notes:
 

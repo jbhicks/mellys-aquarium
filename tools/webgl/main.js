@@ -348,6 +348,27 @@ async function loadReef() {
     scene.add(obj);
   });
   window.__reefLoaded = scenes.length;
+  // photogrammetry hero: the VIVID REALITY CC-BY scan (decimated to
+  // 120k faces in decimate_reef.py), spanning the tank as one real
+  // reef face instead of scattered billboards
+  const scanLoader = new GLTFLoader();
+  try {
+    const scan = await new Promise((res, rej) => {
+      try { scanLoader.load('/tools/webgl/assets/reef/reef_scan_small.glb', res, undefined, rej); }
+      catch (e) { rej(e); }
+    });
+    const obj = scan.scene;
+    obj.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // span most of the tank width so it reads as one continuous reef
+    obj.scale.setScalar((38 / Math.max(size.x, 0.001)));
+    // ground it: scan origin is arbitrary, drop the lowest point to sand
+    obj.position.set(-box.getCenter(new THREE.Vector3()).x * obj.scale.x, -8 - box.min.y * obj.scale.y + 0.4, -14 - box.getCenter(new THREE.Vector3()).z * obj.scale.z * 0.0);
+    scene.add(obj);
+    window.__scanLoaded = true;
+  } catch (e) { console.warn('scan load failed', e); }
   // realistic scanned boulders (Poly Haven CC0, textured) at the mid grid
   const rockLoader = new GLTFLoader();
   try {

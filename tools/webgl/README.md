@@ -124,6 +124,6 @@ The models and skins are the repo's existing CC-BY/own-work assets, listed in
 `tools/fish-3d/CREDITS.md`. The WebGL reef kit (15 models, hotlinked) is
 Polyfork's free coral-reef kit — commercial use, attribution not required,
 hotlink-only license (no vendored copies). The textured boulders are
-Poly Haven CC0 scans (`rock_09` 2K, Git-ignored like the fish GLBs).
+Poly Haven CC0 scans (`rock_09` 2K, Git-ignored like the fish GLBs). The hero is a Sketchfab CC-BY photogrammetry scan (VIVID REALITY), decimated to 120k faces, also Git-ignored.
 
 Nothing from SereneScreen's build is used here.

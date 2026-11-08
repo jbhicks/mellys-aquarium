@@ -1059,8 +1059,18 @@ the velocity vector (`yaw = atan2(vx, vz)`, flipped for the humuhumu),
 so fish cut across the lanes, dive, and climb instead of levelling
 down a line.
 
-**Real reef (Polyfork kit).** The procedural pillows were placeholder
-geometry with no authored silhouettes. The WebGL scene now hotlinks
+**Photogrammetry hero.** The low-poly corals alone still read
+stylized against the photo-skinned fish, so the tank now spans one
+real reef face: the VIVID REALITY CC-BY photogrammetry scan
+(Sketchfab), decimated 3.5M → 120k faces by
+`tools/webgl/decimate_reef.py` and spanning the width at z=-14.
+It loads after the fish and reef kit; credit in CREDITS.md. It
+runs dark (baked AO from the capture) — the stylized corals in
+front and the Poly Haven boulders keep the palette honest.
+The next step if it should go further is stitching several
+scans into one wider face.
+
+**Real reef (Polyfork kit, earlier).** The procedural pillows were placeholder geometry with no authored silhouettes. The WebGL scene now hotlinks
 15 models from Polyfork's free coral-reef kit (commercial use, no
 attribution required, hotlink-only license): encrusted boulders,
 coral pinnacle, brain/mushroom/lettuce/bommie corals, staghorn,
