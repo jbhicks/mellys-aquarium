@@ -321,6 +321,16 @@ no GL surface, the NDK that made Aquatic Life is partner-only, and the
 public IDK path was deprecated in 2023. The 3D aquarium lives on in the
 WebGL branch; the Roku channel stays the baked-art product.
 
+**revndk (added 2026-11-08, DEVLOG §18z).** The gate itself is now an
+engineering-archaeology project with a charter and boundaries in
+`tools/revndk/README.md`: recover the native-app API surface from the
+surviving IDK-era binaries with REA, documented clean-room. Phase 0 is
+done: Roku's official OSS firmware drops were surveyed via their JSON API
+(`tools/revndk/roku_oss.py`) and hold GPL packages only - no kernel, no
+graphics stack - so the raw material is the IDK sample apps themselves.
+This track informs the WebGL branch and the record; it does not change
+what can ship as a channel.
+
 ## Realism upgrade plan (v0.25 and up)
 
 Ordered by how much they move us toward the original per unit of work.
