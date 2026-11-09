@@ -2795,6 +2795,24 @@ function visitorCatalog() as object
     ]
 end function
 
+' ---------- Phase 8: creature variety (bottom dwellers & slow life) ----------
+'
+' Creatures are resident tank life: they spawn at fixed spots (sand holes,
+' grass blades, rocks) and stay in the tank. Unlike visitors they do not
+' enter/exit edges; unlike fish they do not school or dash. They sway,
+' peek out of holes, and retract when predators pass close.
+' Art sheets live in images/creatures/<file>_r.png / _l.png.
+
+function creatureCatalog() as object
+    return [
+        { name: "garden eel", file: "garden_eel", frames: 4, fw: 110, fh: 66,
+          speed: 0.0, threat: 0.0, bottom: true, night: false,
+          peeking: true, retractWhenScared: true, colony: true,
+          weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,
+          emergeT: 3.0, hideT: 8.0, peekT: 2.0 },
+    ]
+end function
+
 ' Reef tops the turtle can nibble at (720p, mouth position), clear of the
 ' foreground rocks (z 36-38) so the turtle stays in front of everything.
 function nibbleSpots() as object
@@ -2839,7 +2857,7 @@ end function
 
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
-    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + ctx.shadowBytes + ctx.shaftBytes
+    return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + creatureBytes(ctx) + ctx.shadowBytes + ctx.shaftBytes
 end function
 
 sub notePeak(ctx as object)
@@ -3042,6 +3060,182 @@ sub endVisit(ctx as object)
     v.raw = invalid
     ctx.visit = invalid
     ctx.visitT = visitDelay(false)
+end sub
+
+' ---------- Phase 8: creature engine ----------
+
+function creatureCatalog() as object
+    return [
+        { name: "garden eel", file: "garden_eel", frames: 4, fw: 110, fh: 66,
+          speed: 0.0, threat: 0.0, bottom: true, night: false,
+          peeking: true, retractWhenScared: true, colony: true,
+          weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,
+          emergeT: 3.0, hideT: 8.0, peekT: 2.0 },
+    ]
+end function
+
+sub initCreatures(ctx as object)
+    ctx.creatureCat = creatureCatalog()
+    ctx.creatures = []
+    ctx.creatureT = 0.0
+    ctx.creaturePeak = 0
+    ' sand-hole x positions (720p), clear of foreground rocks
+    ctx.creatureHoles = [180, 420, 660, 900, 1140]
+    ' spawn a first colony after a short delay
+    ctx.creatureT = 6.0 + Rnd(0) * 6.0
+    print "[aquarium] creatures: catalog="; ctx.creatureCat.count()
+end sub
+
+function creatureBytes(ctx as object) as integer
+    t = 0
+    for each c in ctx.creatures
+        if c.sprite <> invalid then
+            ' sprite regions are shared from the art set; count sheet bytes once
+            t = t + c.w * c.h * 4
+        end if
+    end for
+    return t
+end function
+
+sub spawnCreature(ctx as object)
+    if ctx.creatures.count() >= 6 then return
+    cat = ctx.creatureCat[0]   ' garden eel for now
+    holes = ctx.creatureHoles
+    hx = holes[Rnd(holes.count()) - 1]
+    ' don't double up on the same hole
+    for each c in ctx.creatures
+        if Abs(c.hx - hx) < 60 * ctx.scale then hx = hx + 40 * ctx.scale
+    end for
+    sc = ctx.scale
+    fw = cat.fw * sc
+    fh = cat.fh * sc
+    ' y: near the sand floor, eel body curves up from the hole
+    hy = ctx.H * 0.80 - fh * 0.5
+    c = {
+        cat: cat, hx: hx * 1.0, x: hx * 1.0 - fw * 0.5, y: hy * 1.0,
+        w: fw, h: fh, dir: 1, state: "peeking", stateT: 0.0,
+        frame: 0, animPh: 0.0, sprite: invalid, scared: false,
+        scareT: 0.0, emergeT: cat.emergeT, hideT: cat.hideT, peekT: cat.peekT,
+        swayAmp: cat.swayAmp * sc, swayFreq: cat.swayFreq,
+        phase: Rnd(0) * 6.2832,
+    }
+    ' load the art sheet (shared across all eels)
+    suf = "_r.png"
+    raw = CreateObject("roBitmap", "pkg:/images/creatures/" + cat.file + suf)
+    if raw = invalid then
+        print "[aquarium] creature: FAILED to load "; cat.file; suf
+        return
+    end if
+    nf = cat.frames
+    fw0 = int(raw.GetWidth() / nf)
+    fh0 = raw.GetHeight()
+    col = &HFFFFFFFF
+    bm = raw
+    bk = ctx.buckets[0]   ' near bucket
+    if bk.scale <> 1 then
+        bw = int(fw0 * bk.scale + 0.5)
+        bh = int(fh0 * bk.scale + 0.5)
+        bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, col)
+        fw0 = bw; fh0 = bh
+    end if
+    regs = frameRegions(bm, nf, fw0, fh0)
+    c.regs = regs
+    c.fw = fw0; c.fh = fh0
+    c.w = fw0; c.h = fh0
+    c.x = hx * 1.0 - fw0 * 0.5
+    c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), regs[0], cat.z)
+    ctx.creatures.push(c)
+    ctx.creatureT = 8.0 + Rnd(0) * 10.0
+    print "[aquarium] creature: "; cat.name; " at hole"; int(hx); " frames="; nf
+end sub
+
+function artSetForCreature(ctx as object, cat as object) as object
+    ' creatures share one art set; build it lazily on first spawn
+    key = cat.file
+    if ctx.artSets.DoesExist(key) then
+        s = ctx.artSets[key]
+        if s <> invalid then return s
+    end if
+    return invalid
+end sub
+
+sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
+    cat = c.cat
+    sc = ctx.scale
+    c.stateT = c.stateT + dt
+    c.phase = c.phase + dt * c.swayFreq
+    if c.phase > 6.2832 then c.phase = c.phase - 6.2832
+
+    ' fear from nearby predators/threats
+    cx = c.x + c.w * 0.5
+    cy = c.y + c.h * 0.5
+    c.scared = false
+    if cat.retractWhenScared then
+        R = 220 * sc
+        for each f in ctx.fish
+            if f.threat > 0.3 and not f.calm then
+                dx = f.cx - cx; dy = f.cy - cy
+                d = Sqr(dx * dx + dy * dy) + 1.0
+                if d < R then
+                    k = (1.0 - d / R) * f.threat
+                    if k > 0.25 then c.scared = true
+                end if
+            end if
+        end for
+    end if
+
+    ' state machine
+    if c.scared and c.state <> "retracting" and c.state <> "hidden" then
+        c.state = "retracting"; c.stateT = 0.0
+    end if
+
+    if c.state = "peeking" then
+        ' small head visible, gentle sway
+        if c.stateT > c.peekT and not c.scared then
+            c.state = "extended"; c.stateT = 0.0
+        end if
+        c.animPh = c.animPh + dt * 2.0
+        if c.animPh >= 1 then c.animPh = c.animPh - 1
+        fi = 0
+    else if c.state = "extended" then
+        ' full body out, more sway
+        if c.stateT > c.emergeT and not c.scared then
+            c.state = "retracting"; c.stateT = 0.0
+        end if
+        c.animPh = c.animPh + dt * 3.0
+        if c.animPh >= 2 then c.animPh = c.animPh - 2
+        fi = 1 + int(c.animPh)   ' frames 1-2
+    else if c.state = "retracting" then
+        ' curling back into hole
+        c.animPh = c.animPh + dt * 4.0
+        if c.animPh >= 3 then
+            c.state = "hidden"; c.stateT = 0.0; c.animPh = 0
+        end if
+        fi = 3
+    else if c.state = "hidden" then
+        ' fully in hole, waiting to re-emerge
+        if c.stateT > c.hideT then
+            c.state = "peeking"; c.stateT = 0.0
+            c.animPh = 0
+        end if
+        fi = 3
+    end if
+
+    if fi <> c.frame then
+        c.frame = fi
+        if c.sprite <> invalid then c.sprite.SetRegion(c.regs[fi])
+    end if
+
+    ' sway position (body curves gently)
+    sway = Sin(c.phase) * c.swayAmp * 0.5
+    c.sprite.MoveTo(int(c.x + sway), int(c.y + Sin(c.phase * 0.7) * c.swayAmp * 0.25))
+
+    ' when fully hidden the sprite shows frame 3 (sand only, eel retracted)
+end sub
+
+sub drawCreatures(ctx as object)
+    ' creatures draw via their sprites (already positioned by updateCreature)
+    ' nothing to do here - sprites are drawn by compositor.DrawAll()
 end sub
 
 ' Fish make room for the visitor (from behaviorPass, after the fear reset).
@@ -3597,7 +3791,8 @@ sub runAquarium()
         shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0,
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
-        cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0
+        cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0,
+        creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     ctx.dayKeys = sunKeyframes(ctx)
@@ -3665,8 +3860,10 @@ sub runAquarium()
     initFeeding(ctx)
     initTerritory(ctx)
     initVisitors(ctx)
+    initCreatures(ctx)
     spawnTimer = 4.0
     speciesTimer = speciesDelay()
+    creatureTimer = 10.0 + Rnd(0) * 10.0
     diagTimer = 0.0
     dayTimer = dayInterval
 
@@ -3735,6 +3932,12 @@ sub runAquarium()
         if speciesTimer <= 0 then
             if ctx.visit = invalid then addSpecies(ctx)
             speciesTimer = speciesDelay()
+        end if
+        ' Phase 8: spawn creatures at sand holes (resident, not edge-passing)
+        creatureTimer = creatureTimer - dt
+        if creatureTimer <= 0 and ctx.creatures.count() < 6 then
+            spawnCreature(ctx)
+            creatureTimer = 10.0 + Rnd(0) * 10.0
         end if
         dayTimer = dayTimer - dt
         if dayTimer <= 0 then
@@ -3915,6 +4118,9 @@ sub runAquarium()
         updateCleaner(ctx, dt)
         updateFood(ctx, dt)
         updateVisitor(ctx, dt, nowS)
+        for each c in ctx.creatures
+            updateCreature(ctx, c, dt, nowS)
+        end for
 
         ' clock: move every minute (anti-burn-in); re-render text only when
         ' the minute changes, and always before this frame's draws
