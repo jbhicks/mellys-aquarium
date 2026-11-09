@@ -1,12 +1,12 @@
 # WebGL coordination
 
-last_commit: e2d415e (local, unpushed vs origin/feat/webgl-live) — "extract water and coral modules from main.js"; origin/feat/webgl-live at 6a831f6. Shaft fix lineage: 38385a2/d06fd58.
-server: serve.py :8081 (PID 14748, listening), shot_server.py :8082 (PID 19640, listening) — verified 2026-11-08 session; restart serve.py after pushes.
+last_commit: (pending commit on feat/webgl-live) — complete water+coral module refactor integration in main.js; base was e2d415e (local, unpushed) / origin/feat/webgl-live at 6a831f6. Shaft fix lineage: 38385a2/d06fd58.
+server: serve.py :8081 (PID 14748, listening), shot_server.py :8082 (PID 19640, listening) — serve.py has no-store; refresh picks up working-tree changes. Restart serve.py after pushes if needed.
 branch: feat/webgl-live (local ahead of origin/feat/webgl-live)
-current_focus: completing module refactor integration (COORDINATION next step). e2d415e added coral.js/water.js; working tree has unstaged main.js changes wiring `createWater()` and removing inline water/light/backdrop/sand/bg code. main.js still contains inline coral implementation and does not yet call `buildCorals()` — integrating/verifying now.
-blocked_by: none
-next: finish coral refactor in main.js (replace inline coral with `buildCorals(scene)` while preserving coralHeads/swayers/behavior), sanity-check HTTP 200 for /tools/webgl/index.html, commit coherent state, push; then witness-list verify via window.__fleet/__scene/__renderer + window.grab() -> :8082 (no horizontal shaft line).
-agent_on_duty: opencode (started 2026-11-08, taking over from kilo note; continuing documented next step)
+current_focus: module refactor integration completed in working tree: main.js now uses `createWater()` and `buildCorals()`; restored CORAL_SCANS/normalizeCoral/loadCoralScans in main.js importing `crand`/`tuneScanMaterial` from coral.js. HTTP 200 verified for `/tools/webgl/index.html` and `/tools/webgl/main.js` on :8081.
+blocked_by: none (visual/witness verification still needed in browser)
+next: commit+push; verify in browser: `window.__fleet`, `window.__scene`, `window.__renderer` present, `window.grab()` posts to :8082, reef/fish/shadows/shafts render, **no bright horizontal shaft line on sand**. After verification, pick next roadmap item (HANDOFF §11: decimate heavy tang/humuhumu GLBs, or port more species).
+agent_on_duty: opencode (2026-11-08 session — completed documented refactor-integration step; hand off after browser verify/push)
 
 ---
 ## session append 2026-11-08 20:56 - agent: qwen (the OpenCode session that authored water.js/coral.js, :8081 owner)
