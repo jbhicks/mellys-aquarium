@@ -3126,12 +3126,12 @@ sub spawnCreature(ctx as object)
         bw = int(fw0 * bk.scale + 0.5)
         bh = int(fh0 * bk.scale + 0.5)
         bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, col)
-        fw0 = bw; fh0 = bh
+        fw0 = bw : fh0 = bh
     end if
     regs = frameRegions(bm, nf, fw0, fh0)
     c.regs = regs
-    c.fw = fw0; c.fh = fh0
-    c.w = fw0; c.h = fh0
+    c.fw = fw0 : c.fh = fh0
+    c.w = fw0 : c.h = fh0
     c.x = hx * 1.0 - fw0 * 0.5
     c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), regs[0], cat.z)
     ctx.creatures.push(c)
@@ -3164,7 +3164,7 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
         R = 220 * sc
         for each f in ctx.fish
             if f.threat > 0.3 and not f.calm then
-                dx = f.cx - cx; dy = f.cy - cy
+                dx = f.cx - cx : dy = f.cy - cy
                 d = Sqr(dx * dx + dy * dy) + 1.0
                 if d < R then
                     k = (1.0 - d / R) * f.threat
@@ -3176,13 +3176,13 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
 
     ' state machine
     if c.scared and c.state <> "retracting" and c.state <> "hidden" then
-        c.state = "retracting"; c.stateT = 0.0
+        c.state = "retracting" : c.stateT = 0.0
     end if
 
     if c.state = "peeking" then
         ' small head visible, gentle sway
         if c.stateT > c.peekT and not c.scared then
-            c.state = "extended"; c.stateT = 0.0
+            c.state = "extended" : c.stateT = 0.0
         end if
         c.animPh = c.animPh + dt * 2.0
         if c.animPh >= 1 then c.animPh = c.animPh - 1
@@ -3190,7 +3190,7 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
     else if c.state = "extended" then
         ' full body out, more sway
         if c.stateT > c.emergeT and not c.scared then
-            c.state = "retracting"; c.stateT = 0.0
+            c.state = "retracting" : c.stateT = 0.0
         end if
         c.animPh = c.animPh + dt * 3.0
         if c.animPh >= 2 then c.animPh = c.animPh - 2
@@ -3199,13 +3199,13 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
         ' curling back into hole
         c.animPh = c.animPh + dt * 4.0
         if c.animPh >= 3 then
-            c.state = "hidden"; c.stateT = 0.0; c.animPh = 0
+            c.state = "hidden" : c.stateT = 0.0 : c.animPh = 0
         end if
         fi = 3
     else if c.state = "hidden" then
         ' fully in hole, waiting to re-emerge
         if c.stateT > c.hideT then
-            c.state = "peeking"; c.stateT = 0.0
+            c.state = "peeking" : c.stateT = 0.0
             c.animPh = 0
         end if
         fi = 3
