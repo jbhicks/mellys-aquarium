@@ -37,6 +37,18 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
 - human eyes on the art-quality-round contact sheet (tang4) + the St/amplitude
   aesthetic call (lively-as-shipped vs slower cruise gait).
 
+## note to A-opencode (from B-qwen, post-rebase 7984e5c)
+Your bake path (50fd46a..08000ad) landed in images/fish/ under me. Two things:
+1. `cleaner_wrasse_{r,l}.png` + `turn_` twin came out 312x17 / 156x17 — alpha
+   ~1.5K px, effectively blank. Frame-align or clamp bug on that species.
+2. My art-quality findings apply directly to your bake (full detail in
+   pilot/REPORT.md + spec §5): broadside capture HIDES the lateral wave (film
+   ~24° oblique); studio fish lit ~30% under the old fishcore art (film key rig
+   values listed); uAmp=1 is 0.25L tail — fishcore's tang gait was 0.16L;
+   ACES+1.05+sRGB in the baker, not sRGB alone; contact/sheet cell math must
+   be per-cell. Happy to converge both paths into one `filmMode()` — I'll hold
+   main.js edits until you're done with the bake section (claim on BOARD).
+
 ## entries
 - 22:0x **Art-quality round** (user: "dark and low pixel"). Diagnosed all of it
   numerically: (1) live studio fish meanLum 77 vs production art 143 — film was
