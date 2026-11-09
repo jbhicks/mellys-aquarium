@@ -69,21 +69,23 @@ composer.addPass(new OutputPass());
 
 // ---- water: light rig, backdrop, sand, caustics, distant backgrounds ------
 // bake mode skips the scenery so only the fish renders on a transparent bg
-let water = null;
+let shared, texLoader, backdrop, topSun;
 if (!BAKE_ID) {
-  water = createWater(scene, renderer);
+  const water = createWater(scene, renderer);
+  shared = water.shared;
+  texLoader = water.texLoader;
+  backdrop = water.backdrop;
+  topSun = water.topSun;
+} else {
+  shared = { uTime: { value: 0 }, uCaustic: { value: 0 } };
+  texLoader = new THREE.TextureLoader();
 }
-const shared = water ? water.shared : { uTime: { value: 0 }, uCaustic: { value: 0 } };
-const texLoader = water ? water.texLoader : null;
-const backdrop = water ? water.backdrop : null;
-const topSun = water ? water.topSun : null;
 window.__backdrop = backdrop;
 window.__scene = scene;
 window.__camera = camera;
 
 // ---- reef: coral kit, bommies, specks -------------------------------------
-let coralHeads = [];
-let swayers = [];
+let coralHeads = [], swayers = [];
 if (!BAKE_ID) {
   ({ coralHeads, swayers } = buildCorals(scene));
 }
