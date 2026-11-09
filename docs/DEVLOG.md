@@ -1756,6 +1756,14 @@ richness is RAM, not zip. The budget table in HANDOFF now carries the
 provenance; the bake pipeline is designed against richness and RAM
 layout, with the zip demoted to an installer.
 
+The loop restarted the same evening (`ce27e75`): the WebGL branch's
+fins now ripple with their own speed-linked membrane flutter instead of
+riding the body wave like stiff paddles - the first witness-list item -
+and boot no longer downloads a 24 MB reef capture that had been placing
+zero pixels since its retirement (the loader outlived the decision, the
+most expensive kind of dead code). Next from the list: banked turns,
+fish shadows, the heavy tang/humuhumu GLBs, more species.
+
 ---
 
 ## 19. Version timeline

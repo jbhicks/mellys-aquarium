@@ -426,6 +426,17 @@ does); what grows is the filmed repertoire it picks from.
 
 ## Status
 
+**Where we are (2026-11-08):** channel is at v0.25.1 on Melly's stick
+(33.2 fps device-verified). The revndk archaeology arc is **closed**
+(§18aa-§18ae: API inventory, toolchain recipe, gate observed, Aquatic
+Life seen alive - verdict: native 3D unreachable for a channel, the
+knowledge lands here and in the WebGL branch). The quality loop is
+restarted on the WebGL side (fin flutter landed `ce27e75`; next up per
+§18ad's witness list: banked turns, fish shadows on sand, GLB
+decimation, more species). The product's endgame is the two-layer
+architecture above: live behavior steering a downloaded baked-art
+library.
+
 - [x] v0.1.1 — basic tank: procedural fish, bubbles, seaweed, clock
 - [x] v0.2.0 — procedural species traits, population churn (enter/leave)
 - [x] v0.3.0 — Phase 1: 3D-look rendering (gradient bodies + rim, specular

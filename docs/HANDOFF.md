@@ -226,7 +226,11 @@ The start line prints the version, the screen size and the sun times
 6. BrightScript identifiers are **case-insensitive**: a local `w` overwrites `W`.
 7. `roDateTime.ToLocalTime()` takes **no arguments**. Build colors with **bit
    shifts**.
-8. Keep the zip **≤ 3.5 MB**. Quantize big PNGs with libimagequant when needed.
+8. Zip budget **≤ 3.5 MB** - house heuristic for headroom under Roku's
+   real rule (cert criterion 3.7: published app ≤ 4 MB; see HANDOFF §8).
+   Quantize big PNGs with libimagequant when needed. Long-term this stops
+   mattering: the plan is a skinny installer + runtime art download
+   (ROADMAP "Baked-art library architecture", DEVLOG §18ae).
 
 ## 6. Build, lint, simulate
 
@@ -531,6 +535,22 @@ kit, 30 CC0 scallop shells, marine snow), GTAO, and a speed-linked
 tailbeat. The old VIVID REALITY reef capture was retired: it is 46 chunks
 that break into 6,000 disconnected islands, and that shattered cloud is
 what made the reef read as eldritch.
+
+The archaeology arc (`tools/revndk/`) **closed 2026-11-08**: the IDK's
+whole native surface is documented (Khronos stock + a 7-function input
+lib, headers + build recipe in-repo), the 12.5 gate was watched firing on
+the stick (shell runs, native never starts, input deaf), and the real
+Aquatic Life was seen alive - live 3D on this very hardware, video
+decoder idle, deaf to the remote (§18aa-§18ad). Its engine binary is
+unextractable and extracting it would be out of charter; the WebGL
+branch is where the 3D knowledge lives. The product endgame is the
+two-layer architecture (§18ae): skinny-installer channel + runtime
+downloaded baked-art library, steered by the live behavior code that
+already ships (ROADMAP: "Baked-art library architecture"). On the WebGL
+side since then: fin flutter on the membrane shader, and boot no longer
+fetches a 24 MB dead reef capture. Witness-list next steps: banked
+turns, fish shadows on sand, decimating the heavy tang/humuhumu GLBs,
+more species.
 
 The reef assets are Git-ignored, like the fish GLBs. A fresh clone has to
 re-download the scan, the boulders and the scallop; the commands are in
