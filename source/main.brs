@@ -3064,16 +3064,6 @@ end sub
 
 ' ---------- Phase 8: creature engine ----------
 
-function creatureCatalog() as object
-    return [
-        { name: "garden eel", file: "garden_eel", frames: 4, fw: 110, fh: 66,
-          speed: 0.0, threat: 0.0, bottom: true, night: false,
-          peeking: true, retractWhenScared: true, colony: true,
-          weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,
-          emergeT: 3.0, hideT: 8.0, peekT: 2.0 },
-    ]
-end function
-
 sub initCreatures(ctx as object)
     ctx.creatureCat = creatureCatalog()
     ctx.creatures = []
