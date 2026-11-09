@@ -392,6 +392,7 @@ const SPECIES = [
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6, flip: true },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
   { id: 'butterfly', glb: 'copperband',  len: [3.6, 4.4], speed: [1.8, 2.6], group: [1, 2], school: 0.3,  band: [0.5, 4.2],  z: [-9, 5],   graze: 0.3,  herb: true, flip: true },
+  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true, flip: true },
 ];
 
 const GLB = {
@@ -400,6 +401,7 @@ const GLB = {
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
   // a real sculpt with its own texture, not a lofted photo card
   copperband: '/tools/fish-3d/models/copperband_butterflyfish.glb',
+  spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
 };
 
 const loader = new GLTFLoader();
