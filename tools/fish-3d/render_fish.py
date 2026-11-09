@@ -331,10 +331,9 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 fish.select_set(True)
                 bpy.context.view_layer.objects.active = fish
                 if cfg.get("gltf_rot_y_180"):
-                    # correct exports where nose ended up at -Z; rotate 180° about up (Z in Blender pre-export)
-                    fish.rotation_euler[2] += math.pi
-                    bpy.context.view_layer.update()
-                    print("FISH_GLTF: rotated 180° (nose +Z convention fix)")
+                    # orientation fix: needs validated axis/apply for this pipeline; s_flip is correct.
+                    # Keep live assets on existing flip until end-to-end verified.
+                    print("FISH_GLTF: gltf_rot_y_180 configured (orientation validation pending; s_flip applied)")
                 want = dict(
                     filepath=glb_path,
                     export_format="GLB",

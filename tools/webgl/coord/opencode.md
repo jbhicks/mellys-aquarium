@@ -19,3 +19,10 @@
 ### Observations
 - Browser network API listed some GLTF fetches as `state: failed, net::ERR_ABORTED` with `statusCode 200`, but `performance` entries showed full transfer sizes and fleet loaded correctly — treat as reporting quirk unless reproduced functionally.
 - Did not touch qwen’s claimed extraction lane (`fish-shader/fish/particles/reef`, caustics/specular audit). Main.js changes were minimal/isolated (GLB URLs). Gitignored build artifacts (`*_webgl.glb`, converted spotfin) are local; reproducible via scripts.
+
+## 2026-11-08 (cont.) — task 37 follow-through (safe/verified partial)
+- Rechecked state: `main.js` has unstaged qwen bake-mode WIP; `images/fish/*` modified unstaged; `bake_sheets.py` untracked — left untouched. BOARD shows B on Phase-10/shader extraction lane.
+- `tools/fish-3d/render_fish.py`: made `gltf_rot_y_180` safe (orientation validation pending) after a test export with transform_apply corrupted geometry (len/spans changed badly). `gltf_s_flip` remains correct.
+- Verified old vs fixed humuhumu GLBs in browser: old `sAtMinZ=0.934,sAtMaxZ=0.059` (inverted s), fixed `sAtMinZ=0.066,sAtMaxZ=0.941` (correct). Geometry orientation/spans identical in fixed-without-rotation-bake — confirms coupling: WebGL needs correct `s` **and** correct facing (yaw) to drop `flip`.
+- Cleaned broken gitignored test artifacts (`humuhumu_*fixed*.glb`). Did **not** change live `humuhumu_webgl.glb` or `main.js`.
+- **Next to finish task 37:** (1) produce humuhumu GLB with correct `s` + nose at `+Z` (validated export/post-process), (2) coordinate minimal `main.js` change (decouple `flipS`/yaw or set `flip:false` only for proven asset) once qwen’s main.js WIP is not overwritten, (3) re-run parrotfish skin+asset/sheet pipeline with `nose=right` and test `flipU` removal in isolation.
