@@ -422,6 +422,9 @@ const SPECIES = [
     skin: '/tools/fish-3d/build/skins/ornate_butterfly_skin.png' },
   { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true, flip: true,
     skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
+  // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
+  // skin texture embedded) - it films exactly like the tang family
+  { id: 'moorish',  glb: 'moorish',     len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
 ];
 
 const GLB = {
@@ -432,6 +435,8 @@ const GLB = {
   // a real sculpt with its own texture, not a lofted photo card
   copperband: '/tools/fish-3d/models/copperband_butterflyfish.glb',
   spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
+  // our own loft pipeline sculpt: COLOR_0 aFish + embedded skin (8.9MB full-res)
+  moorish: '/tools/fish-3d/build/gltf/moorish_idol.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can

@@ -101,6 +101,31 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   0.05-0.30 (bases fuse); bommies surface-fuse into A's scan rocks
   (real 0.05-0.26); 9 solos intentionally on open sand. New shot
   pilot/B-reef-fused_s.png + refreshed wide/cluster shots.
+- **MOORISH IDOL FILMED + PROMOTED (02:3x-03:1x)**: the GLB census paid off -
+  `build/gltf/moorish_idol.glb` is a full loft-pipeline sculpt (COLOR_0 aFish +
+  embedded skin 1714x1352, nose +Z, no flip/skin entries needed). Added
+  `moorish` rows to main.js SPECIES+GLB, booted `?bake=moorish` (148k verts,
+  hasMap, zero console errors), ran the spec-5 film driver (rig v2, yaw
+  pi/2-24deg nose-right, uAmp 0.615, uBob 0.012, per-frame isolation, 3200x1800
+  linear RT samples=0) -> 12 negatives `B-pilot-moorish-f0..11`. GATES:
+  head heave 0.026 L (<=0.03 ok), tail/head 4.37 (>2.5), core row-fill 0.74-
+  0.78 (solid; the spotfin ghost check). NOSE GATE LESSON: the tang depth-
+  envelope heuristic MISREAD this species (peaks "left") - the trailing dorsal
+  STREAMER (object -Z at y~3.8) inflates rear vertical extent; geometry
+  projection (+Z vertex -> world +X) + yellow-caudal warmth centroid (x~0.3
+  from left, R-B ratio scale-free so linear-dark negatives fine) prove nose-
+  right. pilot/moorish_gates.py / moorish_nose_wide.py / moorish_audit.py /
+  lum_parity.py carry the measurements. Bake: studio12 1680x120, 12 distinct
+  frames, L/R byte-mirror 1.0000, lum 110-111 vs fishcore-era 103 (parity
+  band: promoted studio tangs sit -10..+3 vs fishcore originals - inside).
+  Promoted images/fish/moorish_idol_{r,l}.png (was dup-pair fishcore),
+  rebuilt control zip, browser-decoded the FINAL art cell-by-cell (12 distinct,
+  fill 0.53-0.59, warmth centroid pins nose-right on encoded bytes). Channel
+  lazy art-set build for moorish: sim running clean on :8666 (6 sets, 33 fps,
+  zero FAILED) - moorish spawn is weight-random, witness line pending.
+  Turn sheets stay fishcore per the fleet-round pattern (filmed turns = open
+  task). Puffer GLB = 9-mesh 3.1M-idx rework territory; anthias GLB untextured
+  clay - both honestly stay fishcore until sculpt work.
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
