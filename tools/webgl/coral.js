@@ -570,26 +570,46 @@ export function buildCorals(scene) {
   }
 
   const coralHeads = [];
+  const bommieCenters = [];
   {
-    const spots = [
-      [-3.5, -25.5, 1.55, 11], [2.5, -27.5, 1.10, 23],
-      [-14.5, -21.0, 1.35, 37], [16.0, -22.0, 1.15, 51],
-      [-23.0, -13.0, 1.00, 67], [24.0, -12.5, 1.10, 83],
-      [-8.5, -11.0, 1.00, 97], [4.0, -9.0, 1.45, 113], [8.5, -8.6, 0.85, 121],
-      [13.5, -5.0, 0.95, 131], [-17.0, -3.0, 0.90, 149],
-      [-5.0, 6.5, 1.30, 167], [-9.5, 7.5, 0.80, 173],
-      [10.0, 9.0, 1.15, 181], [14.0, 8.0, 0.75, 187],
-      [23.0, 4.0, 0.95, 197], [-24.0, 9.0, 1.00, 211],
-      // and a foreground row, so the near sand is not bare
-      [-14.0, 14.0, 1.50, 223], [6.0, 16.0, 1.35, 229], [19.0, 13.0, 1.20, 233],
-      [-21.0, 18.0, 1.40, 239], [0.0, 22.0, 1.25, 241], [-9.0, 26.0, 1.10, 251],
-      [14.0, 24.0, 1.15, 257], [26.0, 20.0, 1.00, 263], [-26.0, 24.0, 1.00, 269],
+    // Reef zonation, not a scattering: bommies grow in clusters whose bases
+    // touch or slightly interpenetrate (real colonies fuse into shared rubble),
+    // satellites sit 0.5-1.1 x combined footprint from their anchor. Nothing
+    // is evenly spaced; a few solo bommies keep the flat sand reads.
+    // [anchorX, anchorZ, anchorS, seedBase, dx, dz, ds, ...triples]
+    const clusters = [
+      [-15.5, -21.5, 1.35, 37,   2.1, 1.3, -0.30,  -1.3, 2.0, -0.40],
+      [  2.2, -26.5, 1.20, 23,   2.3, 1.5, -0.30],
+      [ 16.0, -22.0, 1.15, 51,   2.4, 1.4, -0.25],
+      [-22.5, -12.0, 1.05, 67,   2.3, 1.4, -0.15],
+      [  8.5,  -9.5, 1.45, 113,  2.6, 1.5, -0.33, -2.4, 1.9, -0.55,  3.9, 2.95, -0.50],
+      [ -8.5, -11.0, 1.00, 97,   1.9, 1.4, -0.15],
+      [-17.5,  -2.0, 0.95, 149,  1.85, 1.0, -0.15],
+      [ 11.0,   9.5, 1.20, 181,  2.15, -0.9, -0.35, -1.9, 2.0, -0.40],
+      [-13.5,  14.5, 1.50, 223, -2.72, 1.2, -0.48,  1.9, 2.3, -0.45],
+      [ -1.0,  20.0, 1.35, 241,  2.5, 1.6, -0.35, -2.4, 2.5, -0.30],
+      [ 18.5,  13.5, 1.25, 233,  2.6, -1.4, -0.30],
     ];
-    for (const [x, z, s, seed] of spots) coralBommie(x, z, seed, s, coralHeads);
+    const solos = [
+      [-4.5, -25.0, 1.10, 11], [23.9, 4.2, 0.95, 197], [-24.0, 9.0, 1.00, 211],
+      [-8.5, 26.5, 1.10, 251], [14.5, 24.5, 1.15, 257], [26.5, 20.5, 1.00, 263],
+      [-25.5, 24.5, 1.00, 269], [19.5, -19.0, 0.90, 61], [0.0, -14.0, 0.85, 79],
+    ];
+    const spots = [];
+    for (const c of clusters) {
+      spots.push([c[0], c[1], c[2], c[3]]);
+      for (let k = 4; k + 3 <= c.length; k += 3)
+        spots.push([c[0] + c[k], c[1] + c[k + 1], c[2] * (1 + c[k + 2]), c[3] + k]);
+    }
+    for (const s of solos) spots.push(s);
+    for (const [x, z, s, seed] of spots) { coralBommie(x, z, seed, s, coralHeads); bommieCenters.push([x, z, s]); }
+    window.__bommies = bommieCenters;   // probe/debug: authored bommie spots
   }
 
   // a scatter of small colonies, so the sand between the bommies is not bare:
-  // one merged mesh, so 110 extra corals cost a single draw call
+  // one merged mesh, so 110 extra corals cost a single draw call. Most specks
+  // recruit around the bommie clusters (reef recruits fall near the parent),
+  // the rest keep open sand from looking printed.
   function coralSpecks() {
     const parts = [];
     const rnd = mulberry32(4242);
@@ -599,7 +619,17 @@ export function buildCorals(scene) {
       const s = crand(0.20, 0.48);
       const geos = CORAL_KIT[type](9000 + i * 7, s);
       const rot = new THREE.Matrix4().makeRotationY(rnd() * Math.PI * 2);
-      const at = new THREE.Vector3(crand(-30, 30), -8.06, crand(-34, 16));
+      let at;
+      if (bommieCenters.length && rnd() < 0.72) {
+        const [bx, bz, bs] = bommieCenters[(rnd() * bommieCenters.length) | 0];
+        const ang = rnd() * Math.PI * 2;
+        const r = bs * 1.3 + 0.6 + rnd() * rnd() * bs * 3.4;
+        const px = bx + Math.cos(ang) * r, pz = bz + Math.sin(ang) * r;
+        at = new THREE.Vector3(Math.max(-30, Math.min(30, px)), -8.06,
+                               Math.max(-34, Math.min(26, pz)));
+      } else {
+        at = new THREE.Vector3(crand(-30, 30), -8.06, crand(-34, 16));
+      }
       for (const g of geos) {
         g.applyMatrix4(rot);
         g.translate(at.x, at.y, at.z);

@@ -3,9 +3,12 @@
 // Natural-reef look target (suggested): >= 1/3 of objects touching a neighbor
 // (gap < 0.3), no pair 0 < gap < 0.15 (magnetic-sheet look), no intersections
 // of visual bodies except intentional joins. Prints stats + worst pairs.
-// 2026-11-09 baseline (slot B, main.js @ fleet-round tip): 26 objects, min
-// gap 1.82, 0 touching pairs, xspan [-27, +27] -> currently a scattering of
-// isolated bommies, NOT merged reef clusters. See pilot/REPORT + BOARD reef row.
+// 2026-11-09 baseline (slot B, clustered coral.js): 37 authored bommies in 11
+// anchor+satellite clusters + 9 solos; 76% of bommie footprints touch a
+// neighbor (bommie or A's scan rock), 13 touching bommie-bommie pairs; biggest
+// fused groups (bommies+rocks): 8, 5, 4, 4, 3, 3, 3. Pre-cluster was 26 pieces,
+// 0 touching, min gap 1.82. Remaining near-misses (<=0.18) read as joined at
+// render (bbox is conservative for rounded boulders) - verdict via shots.
 (() => {
   const roots = Array.isArray(window.__corals) ? window.__corals : Array.from(window.__corals.children);
   const items = [];

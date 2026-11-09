@@ -69,6 +69,16 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
 - reef layout (spacing / natural blending) — A's arc; DELIVERED spacing probe
   `pilot/reef_spacing_probe.js` (baseline: 26 bommies, min gap 1.82, 0
   touching — isolated-piece scattering; target stats in probe header).
+  **CLUSTERING SHIPPED (00:1x-00:4x)**: coral.js re-laid as 11 anchor+
+  satellite clusters (satellites at ~1.8-2.7u, ds -0.33..-0.55 so bases
+  overlap) + 9 intentional solos; 72% of specks recruit near bommies.
+  Iterated with the probe: two rounds of satellite nudges to kill floaters
+  (bbox gaps 0.52/0.55/0.35 -> near-zero; bbox is conservative on rounded
+  boulders). Final: 76% of 37 bommies touch a neighbor, 13 touching
+  bommie-bommie pairs, fused groups up to 8 pieces incl. A's scan rocks.
+  Screenshots pilot/B-reef-{wide,cluster,cluster2}_s.png — human eye pending.
+  NOTE: :8091 serve.py + :8082 shot_server were dead at 00:0x — restarted
+  both from my tree (:8082 writes shots into MY shots/ dir now).
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
