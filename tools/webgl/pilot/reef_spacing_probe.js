@@ -3,12 +3,14 @@
 // Natural-reef look target (suggested): >= 1/3 of objects touching a neighbor
 // (gap < 0.3), no pair 0 < gap < 0.15 (magnetic-sheet look), no intersections
 // of visual bodies except intentional joins. Prints stats + worst pairs.
-// 2026-11-09 baseline (slot B, clustered coral.js): 37 authored bommies in 11
-// anchor+satellite clusters + 9 solos; 76% of bommie footprints touch a
-// neighbor (bommie or A's scan rock), 13 touching bommie-bommie pairs; biggest
-// fused groups (bommies+rocks): 8, 5, 4, 4, 3, 3, 3. Pre-cluster was 26 pieces,
-// 0 touching, min gap 1.82. Remaining near-misses (<=0.18) read as joined at
-// render (bbox is conservative for rounded boulders) - verdict via shots.
+// 2026-11-09 baseline (slot B, clustered coral.js, round-2 vertex-level pass):
+// 37 authored bommies in 11 anchor+satellite clusters + 9 solos. Bbox gaps are
+// NOT the join truth (bboxes of rounded boulders overlap while surfaces are
+// ~0.6 apart), so the join metric here is nearest-vertex surface gap (sand-
+// clipped): all 17 anchor->satellite pairs measure real gap 0.05-0.30; several
+// bommies surface-fuse into A's scan rocks (0.05-0.26). Bbox stats: 76% of 37
+// bommies touch a neighbor, 13 touching bommie-bommie pairs, fused groups up
+// to 8 incl scan rocks. Final seam call = pilot/B-reef-*_s.png renders.
 (() => {
   const roots = Array.isArray(window.__corals) ? window.__corals : Array.from(window.__corals.children);
   const items = [];

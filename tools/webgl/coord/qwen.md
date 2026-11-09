@@ -90,6 +90,17 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   sheets (alpha 166-170 everywhere) AND fishcore-era filenames the catalog
   never loads (yellow vs yellow_tang) - black sheets superseded by my promo,
   flagged to A on BOARD. B-reef screenshots pending human eye.
+- **REEF ROUND 2 - VERTEX-LEVEL JOINS (01:4x-02:1x)**: bbox joins proved to
+  LIE for rounded boulders (overlapping bboxes while surfaces ~0.6 apart; my
+  earlier "76% touch" overstated fusion). Built a nearest-vertex surface-gap
+  probe (sand-clipped) + a raycast/overhead seam test (camera must use up=
+  (0,0,-1) for top-down; degenerate otherwise - cost me two dead ends).
+  Pulled every satellite by its measured base gap toward its anchor; one
+  satellite (idx12) was repositioned behind its anchor (fusing it would have
+  stacked 3 boulders). Final: ALL 17 anchor->satellite pairs real gap
+  0.05-0.30 (bases fuse); bommies surface-fuse into A's scan rocks
+  (real 0.05-0.26); 9 solos intentionally on open sand. New shot
+  pilot/B-reef-fused_s.png + refreshed wide/cluster shots.
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
