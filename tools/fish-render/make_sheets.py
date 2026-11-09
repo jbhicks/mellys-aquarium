@@ -26,7 +26,7 @@ from species import SPECIES  # noqa: E402
 TARGET_W = {
     'parrotfish': 150, 'moorish_idol': 140, 'saddle_wrasse': 130, 'humuhumu': 115,
     'yellow_tang': 110, 'achilles_tang': 110, 'convict_tang': 100,
-    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'stripebelly_puffer': 90, 'anthias': 75,
+    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'spotfin': 100, 'stripebelly_puffer': 90, 'anthias': 75,
 }
 
 
