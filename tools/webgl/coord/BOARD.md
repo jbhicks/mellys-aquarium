@@ -31,6 +31,6 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 - [~B] `fish-shader.js` extraction — *blocked by A's main.js push*
 - [~B] `particles.js`, `fish.js` (behavior/fleet) extractions
 - [ ] caustics / wet-specular "living light" audit (witness rig)
-- [ ] GLB decimation: tang 33 MB, humuhumu 22 MB
+- [~A-opencode] GLB decimation: tang 34.8 MB, humuhumu 22.9 MB (`build/gltf` local). Lane: `tools/webgl/decimate_fish.py` + `*_webgl.glb` outputs; preserve `COLOR_0`/aFish attrs. Repoint `main.js` GLB paths only after verified load (qwen claims main.js extraction — coordinate; keep change minimal/isolated).
 - [ ] shaft boldness verdict (constant `0.045` in backdrop shader) — needs human eyes
 - [ ] optional: `window.grab(name)` posts itself to `:8082` (touch when main.js free)
