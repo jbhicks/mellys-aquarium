@@ -1582,6 +1582,45 @@ the inventory to be honest.
 
 ---
 
+## 18ab. Watching the gate fire: the IDK demo on 15.3.4, end to end
+
+With the artifact side known (§18aa), we turned the question around and
+watched the *firmware* side: with Joshua's consent, the real
+`idk_ShaderDemo_1.squashfs.bin` was sideloaded to Melly's stick
+(15.3.4, build JFG.34E02402A) through the stock dev installer, and its
+behaviour observed - nothing bypassed, nothing altered, exactly the
+scenario Roku's 2023 announcement described. The community shorthand
+"IDK apps no longer launch after 12.5" turned out to be true in
+substance but sloppy in wording; the observation is richer:
+
+| Stage | What the 15.3.4 firmware actually does |
+| --- | --- |
+| Install | **Accepts it** - "Install Success", parsed as `fileType:"squashfs"`, title read from the inner manifest, stored in nvram (md5 `c2dfb26c…`) |
+| Channel shell | Auto-launches on install and **holds the foreground indefinitely** - 50+ s across repeated `/launch/dev`, never bounces |
+| Native app | **Never runs.** The screen shows the app's own `splash-720p.png` - identified by extracting the PNG from the package and matching it against the TV picture |
+| Input | The demo's FF/RW shader-cycling is dead; ECP-injected Back/Home/OK keys change nothing; only the *physical* remote Home exits (system-level path) |
+
+So the gate is not an install-time signature revocation and not a launch
+refusal that kicks the channel out: the package still parses, the shell
+still runs, and then the `roIDK` handoff simply... doesn't hand off. The
+channel sits on the splash forever - consistent with `main.brs` blocking
+in `idk.start()` against a component the firmware no longer connects to
+anything real, an amputated stump rather than a dramatic "DENY" branch.
+A firmware-console capture would name the mechanism exactly, but the
+log-and-debug socket (`/dev/input`, `/inspector-control`) is closed in
+ECP limited mode - a possible future probe behind a Settings flip.
+
+This closes the gate experiment (scripts `probe_idk_gate.py`,
+`probe_gate_launch.py`, `probe_gate_syslog.py` in `tools/revndk/`); the
+aquarium dev channel was re-deployed afterwards (0.25.1 live) because
+the dev slot is single-tenant. For the record's purposes the conclusion
+stands unchanged and now has first-party evidence behind it: native GLES2
+on a shipping stick is a firmware policy we cannot reach from a channel -
+the knowledge serves the WebGL branch and the documentation of the NDK,
+not a sideload escape hatch.
+
+---
+
 ## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.

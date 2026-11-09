@@ -63,6 +63,21 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 
 ## Findings log
 
+- 2026-11-08 **gate experiment - watched 15.3.4 refuse the native start.**
+  The real `idk_ShaderDemo_1.squashfs.bin` was sideloaded to the 15.3.4
+  stick via the stock installer (`probe_idk_gate.py`, observation only).
+  Result: the installer **accepts** the package ("Install Success",
+  `fileType:"squashfs"`, stored nvram); the channel shell auto-launches
+  and holds the foreground indefinitely (50+ s, survives `/launch/dev`
+  relaunch); the screen shows the app's own splash PNG (extracted from
+  the package, matched against the TV), i.e. **the native app never
+  starts**; all input into it is dead (FF/RW inert, ECP-injected
+  Back/Home/OK inert, only physical-remote Home exits). So the "12.5
+  launch check" is not an install- or launch-refusal: the shell runs and
+  the `roIDK` handoff silently never hands off. (Firmware-console capture
+  would name the mechanism; `/dev/input` + `/inspector-control` are 404
+  in ECP limited mode - future probe behind a Settings flip. Slot was
+  returned to the aquarium build afterwards. DEVLOG §18ab.)
 - 2026-11-08 **phase 1: the first API inventory exists.** The IDK shader
   demos (kept out of git under `apps/`) were unpacked with
   `unsquash_lite.py` (the images are squashfs-4-ish, zlib, 128 KiB blocks;
@@ -109,6 +124,8 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 - `elf_api.py` - dump DT_NEEDED + per-library import inventory of an ELF.
 - `extract_assets.py` - slice manifest/shaders/icons out of a data region.
 - `api_inventory.md` - THE phase-1 deliverable: the recovered API surface.
+- `probe_idk_gate.py`, `probe_gate_launch.py`, `probe_gate_syslog.py` -
+  observation probes for the IDK launch gate on the stick (DEVLOG §18ab).
 - `manifest_v1520.txt` - saved copy of the v15.2.0 MANIFEST (survey proof).
 - `include/` (planned) - the two Khronos headers + `roku_input.h` writeup.
 - `apps/` (gitignored) - analyzed IDK sample packages and unpacked ELFs.
