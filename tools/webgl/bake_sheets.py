@@ -29,7 +29,6 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, '..', 'fish-render')))
 
 from PIL import Image
-import numpy as np
 
 # import TARGET_W and downscale from the existing make_sheets
 from make_sheets import TARGET_W, downscale
@@ -55,44 +54,6 @@ def capture_url(species):
     return f'http://127.0.0.1:8081/tools/webgl/index.html?v=66&bake={species}'
 
 
-# Water background colour (0x0a4a6e) that the WebGL scene renders behind the fish
-BAKE_BG = (10, 74, 110)
-
-
-def bbox_chroma(im, bg=BAKE_BG, thr=40):
-    """Bounding box of non-background pixels. Returns (l, t, r, b) or None."""
-    a = np.asarray(im.convert('RGB')).astype(np.int16)
-    d = np.abs(a - np.array(bg, dtype=np.int16)).sum(axis=2)
-    mask = d > thr
-    ys, xs = np.where(mask)
-    if len(xs) == 0:
-        return None
-    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
-
-
-def crop_and_align(frames, pad=4):
-    """Crop each frame to the fish bbox (chroma-keyed against the water bg),
-    then align all frames by vertical centre and pad to a common size.
-    Returns (aligned, fw, fh)."""
-    bboxes = [bbox_chroma(fr) for fr in frames]
-    if any(b is None for b in bboxes):
-        raise ValueError('a frame has no non-background pixels - check the capture')
-    crops = [fr.crop(b) for fr, b in zip(frames, bboxes)]
-    maxw = max(c.width for c in crops)
-    maxh = max(c.height for c in crops)
-    fw = maxw + 2 * pad
-    fh = maxh + 2 * pad
-    aligned = []
-    for c in crops:
-        canvas = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
-        # centre the cropped fish horizontally and vertically in the slot
-        ox = (fw - c.width) // 2
-        oy = (fh - c.height) // 2
-        canvas.paste(c, (ox, oy))
-        aligned.append(canvas)
-    return aligned, fw, fh
-
-
 def bake_species(species, frames=FRAMES):
     """Read raw captured frames, downscale, write _r.png and _l.png sheets."""
     # gather raw frames: bake_<species>_<phase>.png where phase is 0..(frames-1)
@@ -104,13 +65,9 @@ def bake_species(species, frames=FRAMES):
             return False
         raw.append(Image.open(p).convert('RGBA'))
 
-    # crop each frame to the fish bbox and align vertically so the swim wave
-    # doesn't make the fish bounce between sheet frames
-    aligned, fw, fh = crop_and_align(raw)
-
     tw_key = BAKE_TO_TARGET.get(species, species)
-    tw = TARGET_W.get(tw_key, aligned[0].width)
-    frames_ds = [downscale(fr, tw) for fr in aligned]
+    tw = TARGET_W.get(tw_key, raw[0].width)
+    frames_ds = [downscale(fr, tw) for fr in raw]
     fw_ds, fh_ds = frames_ds[0].size
 
     sheet = Image.new('RGBA', (fw_ds * frames, fh_ds), (0, 0, 0, 0))

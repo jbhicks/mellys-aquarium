@@ -418,8 +418,10 @@ const SPECIES = [
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6, flip: true },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
-  { id: 'butterfly', glb: 'copperband',  len: [3.6, 4.4], speed: [1.8, 2.6], group: [1, 2], school: 0.3,  band: [0.5, 4.2],  z: [-9, 5],   graze: 0.3,  herb: true, flip: true },
-  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true, flip: true },
+  { id: 'butterfly', glb: 'copperband',  len: [3.6, 4.4], speed: [1.8, 2.6], group: [1, 2], school: 0.3,  band: [0.5, 4.2],  z: [-9, 5],   graze: 0.3,  herb: true, flip: true,
+    skin: '/tools/fish-3d/build/skins/ornate_butterfly_skin.png' },
+  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true, flip: true,
+    skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
 ];
 
 const GLB = {
@@ -669,7 +671,7 @@ function makeFish(spec, prep, o) {
     uSpd: { value: 1.0 },
   };
   let skin = prep.map;
-  if (spec.skin && texLoader) {
+  if (spec.skin && texLoader && !prep.map) {
     skin = texLoader.load(spec.skin);
     skin.colorSpace = THREE.SRGBColorSpace;
     skin.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -683,14 +685,22 @@ function makeFish(spec, prep, o) {
   }
   let mat;
   if (prep.raw && prep.base) {
-    // keep the sculpt's own texture/normal/roughness maps; only the swim
-    // deformation and caustics are injected
-    mat = prep.base.clone();
-    mat.side = THREE.DoubleSide;
-    mat.color = new THREE.Color(0xffffff);
-    injectFishShader(mat, uniforms, !!spec.flip);
-  } else {
+    // raw sculpt: use fishMaterial with the GLB's texture so injectFishShader
+    // works on a MeshPhysicalMaterial base. Lights are added in bake mode.
+    mat = fishMaterial(prep.map, uniforms, !!spec.flip);
+  } else if (skin) {
     mat = fishMaterial(skin, uniforms, !!spec.flip);
+  } else {
+    // no texture or material available: use a white default so the fish
+    // isn't black. Swim deformation still applies via injectFishShader.
+    const canvas = document.createElement('canvas');
+    canvas.width = 4; canvas.height = 4;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 4, 4);
+    const t = new THREE.Texture(canvas);
+    t.needsUpdate = true;
+    mat = fishMaterial(t, uniforms, !!spec.flip);
   }
   const mesh = new THREE.Mesh(prep.geo, mat);
   mesh.castShadow = true;
@@ -767,11 +777,41 @@ async function boot() {
     if (!glb) throw new Error('no GLB for ' + spec.glb);
     const prep = prepare(await loadGLB(glb));
     gltfCache.set(spec.glb, prep);
+    // bake mode: pre-load custom skins so the fish isn't black when we capture
+    if (spec.skin) {
+      prep.map = await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const t = new THREE.Texture(img);
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.needsUpdate = true;
+          resolve(t);
+        };
+        img.src = spec.skin;
+      });
+    }
+    // ensure GLB-embedded texture image is loaded for raw species
+    if (prep.raw && prep.map && prep.map.image) {
+      const img = prep.map.image;
+      if (typeof img.complete === 'boolean' && !img.complete) {
+        await Promise.race([
+          new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('tex load timeout')), 10000)),
+        ]).catch(() => {});
+      }
+    }
     bakeFish = makeFish(spec, prep, {
       len: (spec.len[0] + spec.len[1]) / 2, x: 0, y: 0, z: -5,
       dir: 1, cruise: spec.speed[0], school: spec.school,
     });
     fleet.push(bakeFish);
+    // bake mode: add lights so MeshStandardMaterial/MeshPhysicalMaterial
+    // render with proper illumination instead of black
+    const bakeLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(bakeLight);
+    const bakeSun = new THREE.DirectionalLight(0xffffff, 0.8);
+    bakeSun.position.set(5, 10, 7);
+    scene.add(bakeSun);
     paused = true;
     // frame the camera on the single fish; bake mode moves closer so the fish
     // fills the frame for maximum sprite-sheet resolution
