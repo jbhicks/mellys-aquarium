@@ -23,6 +23,11 @@ from PIL import Image, ImageFilter
 args = sys.argv[1:]
 photo, out = args[0], args[1]
 pupil = "--pupil" in args
+nose_override = None
+if "--nose" in args:
+    i = args.index("--nose")
+    if i + 1 < len(args):
+        nose_override = args[i + 1].strip().lower()
 
 im = Image.open(photo).convert("RGB")
 a = np.asarray(im).astype(np.float32)
@@ -101,7 +106,11 @@ def span_at(colrange):
 left_span = span_at(range(int(cw * 0.08)))
 right_span = span_at(range(cw - int(cw * 0.08) - 1, cw))
 nose = "right" if right_span < left_span else "left"
-print("nose:", nose, "(left span %.0f vs right %.0f)" % (left_span, right_span))
+if nose_override in ("left", "right"):
+    print("nose: override %s (detected %s, left span %.0f vs right %.0f)" % (nose_override, nose, left_span, right_span))
+    nose = nose_override
+else:
+    print("nose:", nose, "(left span %.0f vs right %.0f)" % (left_span, right_span))
 
 # ---- background fill from sampled body gradient, keep interior darks
 def sample_color(frac):

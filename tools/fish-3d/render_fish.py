@@ -292,6 +292,9 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 # s = how far along the body this vertex is (0 nose, 1 tail);
                 # the same measure the swim wave uses
                 s_here = (coords[:, 1] - ymin) / (ymax - ymin)
+                if cfg.get("gltf_s_flip"):
+                    s_here = 1.0 - s_here
+                    print("FISH_GLTF: s flipped (nose convention fix)")
                 attr = fish.data.color_attributes.new(
                     name="fin_s", type="BYTE_COLOR", domain="POINT")
                 for i in range(len(fish.data.vertices)):
@@ -327,6 +330,11 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 bpy.ops.object.select_all(action="DESELECT")
                 fish.select_set(True)
                 bpy.context.view_layer.objects.active = fish
+                if cfg.get("gltf_rot_y_180"):
+                    # correct exports where nose ended up at -Z; rotate 180° about up (Z in Blender pre-export)
+                    fish.rotation_euler[2] += math.pi
+                    bpy.context.view_layer.update()
+                    print("FISH_GLTF: rotated 180° (nose +Z convention fix)")
                 want = dict(
                     filepath=glb_path,
                     export_format="GLB",

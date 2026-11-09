@@ -13,10 +13,13 @@ SPECIES = {
     "moorish_idol": dict(loft=True, src="moorish_idol.jpg", thick=0.9),
     "raccoon_butterfly": dict(loft=True, src="raccoon_butterfly.jpg", thick=1.0),
     "ornate_butterfly": dict(loft=True, src="ornate_butterfly.jpg", thick=0.95),
+    # WebGL fleet needed flip (s tail-first, nose at -Z in export). Future GLTF
+    # exports correct this; re-export + rebuild *_webgl.glb to drop main.js flip.
     "humuhumu": dict(model="orange_lined_triggerfish_-_balistapus_undulatus.glb",
-                     src="humuhumu.jpg"),
+                     src="humuhumu.jpg", gltf_s_flip=True, gltf_rot_y_180=True),
+    # prep auto-detection mislabels this photo nose=left; texture/UVs need nose=right
     "parrotfish": dict(model="stylized_parrot_fish__game_ready_3d_model.glb",
-                       src="parrotfish.jpg"),
+                       src="parrotfish.jpg", nose="right"),
     # the RISD puffer is a porcupinefish (quills); loft the smooth stripebelly
     # from its own silhouette instead (fatter cross-section)
     "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg", thick=1.7),
