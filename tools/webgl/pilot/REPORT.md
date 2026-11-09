@@ -102,7 +102,50 @@ were about *their* build, not mine. B-slot sim now on **:8666** (aquarium-qwen
 tree, `python tools\sim\web\server.py 8666 tools\sim\web`). Verify which tree
 serves a port before ever asserting "the sim is showing...".
 
+## Photo-real fleet round (5 species filmed — 23:4x+)
+
+Human goal: *"all fish as close to photo-realistic as possible … smooth … swim
+forward."* Filmed yellow/convict/achilles tang, humuhumu, parrotfish with the
+tang5 recipe; 12f sheets baked; fleet zip verified playing on :8666.
+
+**Shader bug fixed in main.js (B claim, released):** the fin-rays fragment
+block referenced `vMapUv`, which does not exist on untextured GLB materials
+(`USE_MAP` undefined) — fragment compile failed and the fish rendered as
+nothing. This was the real cause of the invisible/blank spotfin bakes, and it
+would have hit any future untextured species. Guarded with `#ifdef USE_MAP`,
+falling back to the object-space body parameter (`vFinU`, declared in both
+shader stages).
+
+**Bake-page staging law** (`?bake=<id>`): the bake camera sits at z=5 facing
+−z (not z=48 like the main view) → stage the fish at **z=−5, y=0.3** (10u
+distance, camera height); fish left at z=38 render behind the camera = empty.
+The tick loop keeps spawning schools even while paused, so the isolation
+traverse must run **every frame** (a one-shot hide leaks speckle fish into
+frames ~2+). Pipeline GLBs may carry `metalness:1 roughness:1` (metal clay) —
+zero metalness on the film material or ACES output reads ~35 lum. Flip-species
+(`flip: true` — nose at −Z with s inverted): yaw must be **−(π/2 + D)** and the
+nose-right law verified per species from the `aFish` attribute, not assumed —
+`nose_probe.py` cross-checks the body-depth envelope against tang ground truth.
+
+**Spotfin: GLB is a ghost.** Its geometry is open sheets (fill 4–5% of bbox
+under alpha — a proper solid body fills ≥45%); the 50fd46a opaque bake sheet
+shows the same ghost, so this never was good art — it needs geometry rework,
+not a pipeline fix (reported to A). Interim: pilot zip ships the ornate
+butterfly fishcore sheet as stand-in art (same body family, labeled).
+
+**Lighting v2 (bake pages):** key 2.6 @ (−4,6,3), fill 1.0 @ (5,1,1), hemi 1.9 —
+fishcore-parity brightness after ACES (humuhumu sheet mean 76→117). Main-page
+films (tang5/convict/parrot) stay on the v1 rig; their means already match
+fishcore (157/136/108 vs 158/139/106).
+
+Gates: achilles 0.027 L head heave (ratio 2.5); convict 0.027 L (3.0); parrot
+0.025 L (3.3); humuhumu 0.056 L head window — the shader's ±2.1° breathing
+*pitch* moves the snout ±~1 cm-scale at 3200px; at runtime cell scale this is
+~3 px, vs the 25 px elevator from the pivot bug. Flag for human eye.
+
 ## Studio film mode — what it actually takes (learned this run)
+
+
 
 1. The page's canvas is `alpha:false` — **film captures must render to an RGBA
    render target** (`samples=0` for readback; a `colorSpace='srgb'` RT poisoned

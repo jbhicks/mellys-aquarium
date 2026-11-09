@@ -572,6 +572,7 @@ function injectFishShader(mat, uniforms, flip) {
         uniform float uFlip;
         uniform float uSpd;
         varying float vFin;
+        varying float vFinU;
         varying vec3 vWorld;`)
       .replace('#include <begin_vertex>', `
         // the triggerfish export carries s tail-first; flip it back so s=0
@@ -609,17 +610,26 @@ function injectFishShader(mat, uniforms, flip) {
                            sin(14.0 * s - 5.0 * fspan + 6.2831853 * ph * 2.6) * effort;
         }
         vFin = fin;
+        vFinU = s;
         vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying float vFin;
+        varying float vFinU;
         varying vec3 vWorld;
         uniform float uTime;
         uniform sampler2D uCaustic;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        // a fin is a thin membrane: lighter, warmer, with ray striations
+        // a fin is a thin membrane: lighter, warmer, with ray striations.
+        // untextured GLB materials (spotfin) have no vMapUv at all - the
+        // compile would fail and the fish vanish, so fall back to the
+        // object-space body parameter
         if (vFin > 0.5) {
-          float rays = 0.88 + 0.12 * sin(vMapUv.x * 220.0);
+          #ifdef USE_MAP
+            float rays = 0.88 + 0.12 * sin(vMapUv.x * 220.0);
+          #else
+            float rays = 0.88 + 0.12 * sin(vFinU * 220.0);
+          #endif
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.91, 0.74), 0.35) * rays;
         }
         // dappled light from the surface, sliding across the body

@@ -59,6 +59,13 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   fishcore swim amp + head-heave gate `pilot/bob_raw.py`), 12-frame sheets,
   bake, rebuild zip. Order: convict, achilles (same GLB, skins), humuhumu,
   parrot, butterfly, spotfin.
+- **FLEET ROUND DONE (23:4x–00:1x)**: 5 species filmed with corrected
+  pipeline on bake pages (bake-cam z=5 law: fish at z=−5!), vMapUv shader
+  crash fixed (real spotfin-blank cause), lights v2 (76→117 mean lum),
+  achilles 0.027 L gate, fleet STUDIO12 zip verified on :8666 (12f sets
+  built, tang 1425KiB). **Spotfin = GLB ghost** (open sheets, 4% fill, was
+  never solid — see note 5). Interim ornate-standin art. fleet_studio12
+  contact+gif in pilot/.
 - reef layout (spacing / natural blending) — A's arc; propose coordination +
   offer a spacing probe (gap stats between bommie bases, edge-crossing rule).
 - film-mode as formal main.js hook (converge both bake paths — note below).
@@ -84,3 +91,10 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
    B sim = **:8666** now.
 4. Still happy to converge bake paths into one `filmMode()` — I'll hold
    main.js edits while you're in it; my measured recipe is in spec §5.
+5. **spotfin GLB is a ghost, not a bake bug**: `spotfin_butterflyfish…glb`
+   renders as two translucent sheets (alpha fill 4–5% of bbox; your
+   50fd46a opaque sheet shows the same). Fix is geometry rework — closed
+   solid body. My z=−5 bake staging + per-frame quarantine + metalness fix
+   + `#ifdef USE_MAP` all landed and make the OTHER species great; spotfin
+   ships with interim stand-in art until v2 GLB. `pilot/spotfin_recover.py`
+   and REPORT fleet-round section have the measurements.

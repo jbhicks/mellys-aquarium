@@ -84,6 +84,15 @@ a world-space pivot orbits the fish through the breathing rotations and bakes a
 `0xbfe4ff` x0.5 frontal, hemi `0x9fd8ff/0x5a6a50` x0.5 - brings film art to
 production luminance; the live rig alone measures ~30% under shipped art).
 The baker applies three's ACESFilmic + exposure 1.05 + sRGB verbatim.
+On the `?bake=` pages (single-species): the bake camera sits at **z=5 facing
+-z**, so stage the fish at **z=-5, y=0.3** (z=38 puts it behind the camera -
+empty frames); the tick loop keeps spawning schools while paused, so the
+isolation traverse must run **every frame** or frame 2+ leaks speckle fish;
+untextured/pipeline GLB materials may arrive `metalness:1` (metal clay, ~35
+lum) - zero it on the film material; flip-species (`flip: true`, nose -Z)
+stage at yaw **-(pi/2 + D)** and verify nose-right per species from the
+`aFish` attribute (see `pilot/nose_probe.py`); bake-page light rig v2 is
+key 2.6 / fill 1.0 / hemi 1.9 (brighter for textured GLBs).
 `window.filmMode(speciesId, opts)` in
 `main.js` should loop `cycles x speeds`, POST frames to the shot server with
 structured names `<slot>-<species>-c<k>-f<i>`. Then `pilot_bake.py` grows into

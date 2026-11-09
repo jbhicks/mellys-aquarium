@@ -72,12 +72,21 @@ def build(out, studio, hour=None, twelve=False, fish_dir=None):
                     put(p, os.path.relpath(p, ROOT).replace('\\', '/'))
         swap = {}
         if studio:
-            tag = 'tang_studio12' if twelve else 'yellow_tang_studio'
-            for sfx in ('r', 'l'):
-                p = os.path.join(HERE, f'{tag}_{sfx}.png')
-                if not os.path.exists(p):
-                    sys.exit(f'missing {p}; run pilot_bake.py first')
-                swap[f'images/fish/yellow_tang_{sfx}.png'] = p
+            if twelve:
+                # every filmed species: pilot studio12 sheet -> its production name
+                pairs = [('yellow_tang', 'tang_studio12'),
+                         ('convict_tang', 'convict_tang_studio12'),
+                         ('achilles_tang', 'achilles_tang_studio12'),
+                         ('humuhumu', 'humuhumu_studio12'),
+                         ('parrotfish', 'parrotfish_studio12')]
+            else:
+                pairs = [('yellow_tang', 'yellow_tang_studio')]
+            for prod, tag in pairs:
+                for sfx in ('r', 'l'):
+                    p = os.path.join(HERE, f'{tag}_{sfx}.png')
+                    if not os.path.exists(p):
+                        sys.exit(f'missing {p}; run pilot_bake.py first')
+                    swap[f'images/fish/{prod}_{sfx}.png'] = p
         fdir = os.path.join(ROOT, 'images')
         for dirpath, _, files in os.walk(fdir):
             for f in files:
