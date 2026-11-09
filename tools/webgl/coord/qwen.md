@@ -158,6 +158,15 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   build on their lazy first spawn - churn witness pending, same as moorish was
   (which DID get witnessed this round). Studio-fleet noseDotVel for the new
   species still pending spawn (engine law verified 0.996 fleet-wide).
+  [WITNESSES LANDED 04:4x-05:1x: all five loft sets + moorish now seen built
+  on :8666 (raccoon 1770K, anthias 674K, ornate, puffer, saddle wrasse,
+  moorish 2942K), zero engine FAILED; persistent studio-fleet probe measured
+  per-species noseDotVel: raccoon 0.998, ornate 1.000, saddle 1.000,
+  anthias 1.000, puffer 1.000, moorish 1.000. Review artifact:
+  pilot/loft_batch_review.gif (looping 12f rows for the human eye).
+  spotfin_recovered_*.png provenance SOLVED: fill 0.12-0.16 - that IS the
+  open-sheet ghost sheet; production spotfin (0.75 fill) remains the ornate
+  stand-in until A's GLB rework lands.]
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
