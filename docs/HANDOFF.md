@@ -514,18 +514,22 @@ build):
 
 Current state (2026-11-08): the Roku product is at **v0.25.1**, device-verified
 at 33.2 fps with 13 fish, 5 live species, 97 sprites, ~10 MB art, ~480 MB
-free. The platform question is answered: the channel API exposes no OpenGL
-(DEVLOG §18q), so real-time 3D stays on non-Roku hardware. Note the
-precision, from §18y: the *platform* does have OpenGL ES 2.0 — Roku's own
-Aquatic Life screensaver is a partner-NDK native GL app and runs on
-Melly's 4K stick — but no channel-callable surface exists, the NDK is
-NDA-only, and the public IDK path died in 2023. That was
-re-checked with the REA toolchain (DEVLOG §18x): a Ghidra-12.1.4 headless
-index of the original's 7 MB `.scr` (2,253 procedures) confirms the only 3D
+free. The platform question is fully settled — and the answer changed
+substance at the end of the archaeology arc. The *stick itself* renders
+real-time 3D beautifully: Aquatic Life was seen alive on Melly's device,
+native, media decoder idle (§18ad). But no door from a **channel** to that
+renderer exists or ever will: the channel API exposes no GL (§18q), the
+partner NDK is NDA-only, the public IDK died in 2023, and its last
+firmware door (≥12.5) was watched shutting on this very stick (§18ab,
+§18ac). So the *platform* does 3D; the *channel* cannot — which is exactly
+why the product takes the baked-art route (§18ae) and the knowledge lives
+in the WebGL branch. For contrast, what the *original* ran on: the REA
+toolchain (DEVLOG §18x) produced a Ghidra-12.1.4 headless
+index of the original's 7 MB `.scr` (2,253 procedures) confirming the only 3D
 API in the original is `Direct3DCreate9` + vtable calls - no second
 rasterizer, nothing to port - and the same pass measured the original's real
 budget (~15.8K verts / 4.2K tris for the whole aquarium, ~230 verts per
-fish). Real-time 3D as a *channel* on the Roku is settled: no. The WebGL branch
+fish). The WebGL branch
 (`tools/webgl/`, v0.26.2) runs a living population of six species (the five
 Roku-live species + a copperband butterflyfish in place of the moorish idol,
 whose procedural loft is a flat photo card) with the same GLB skins and the
