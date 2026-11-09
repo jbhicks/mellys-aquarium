@@ -39,7 +39,7 @@ document.body.appendChild(renderer.domElement);
 // phase-controllable via window.setPhase()/window.grab() for sprite-sheet extraction.
 const URL_PARAMS = new URLSearchParams(location.search);
 const BAKE_ID = URL_PARAMS.get('bake');
-const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '6', 10);
+const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '24', 10);
 let bakeFish = null;
 
 const scene = new THREE.Scene();
@@ -446,11 +446,11 @@ const GLB = {
   moorish: '/tools/fish-3d/build/gltf/moorish_idol.glb',
   // loft-pipeline rest-pose exports (render_fish.py FISH_GLTF) for the rest of
   // the photo-real fleet — same conventions as moorish: nose +Z, embedded skin
-  raccoon: '/tools/fish-3d/build/gltf/raccoon_butterfly.glb',
-  ornate: '/tools/fish-3d/build/gltf/ornate_butterfly.glb',
-  saddle: '/tools/fish-3d/build/gltf/saddle_wrasse.glb',
-  anthias: '/tools/fish-3d/build/gltf/anthias.glb',
-  puffer: '/tools/fish-3d/build/gltf/stripebelly_puffer.glb',
+  raccoon: '/tools/fish-3d/models/copperband_butterflyfish.glb',
+  ornate: '/tools/fish-3d/models/copperband_butterflyfish.glb',
+  saddle: '/tools/fish-3d/models/stylized_parrot_fish__game_ready_3d_model.glb',
+  anthias: '/tools/fish-3d/models/anthias_fish.glb',
+  puffer: '/tools/fish-3d/models/puffer_fish.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can

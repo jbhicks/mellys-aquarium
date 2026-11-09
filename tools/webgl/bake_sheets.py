@@ -36,7 +36,7 @@ from make_sheets import TARGET_W, downscale
 SHOTS = os.path.join(HERE, 'shots')
 DEST = os.path.normpath(os.path.join(HERE, '..', '..', 'images', 'fish'))
 
-FRAMES = 6
+FRAMES = 24
 
 # Map bake species IDs (from SPECIES in main.js) to TARGET_W keys
 BAKE_TO_TARGET = {
@@ -46,12 +46,18 @@ BAKE_TO_TARGET = {
     'humuhumu': 'humuhumu',
     'parrot': 'parrotfish',
     'butterfly': 'raccoon_butterfly',   # copperband is same size class
-    'spotfin': 'convict_tang',           # closest size match
+    'spotfin': 'spotfin',
+    'moorish': 'moorish_idol',
+    'raccoon': 'raccoon_butterfly',
+    'ornate': 'ornate_butterfly',
+    'saddle': 'saddle_wrasse',
+    'anthias': 'anthias',
+    'puffer': 'stripebelly_puffer',
 }
 
 
 def capture_url(species):
-    return f'http://127.0.0.1:8081/tools/webgl/index.html?v=66&bake={species}'
+    return f'http://127.0.0.1:8081/tools/webgl/index.html?bake={species}&frames=24&v=104'
 
 
 def bake_species(species, frames=FRAMES):
@@ -76,14 +82,15 @@ def bake_species(species, frames=FRAMES):
         sheet.paste(fr, (i * fw_ds, 0))
         left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * fw_ds, 0))
 
+    catalog_name = BAKE_TO_TARGET.get(species, species)
     os.makedirs(DEST, exist_ok=True)
     for suffix, im in (('r', sheet), ('l', left)):
-        p = os.path.join(DEST, f'{species}_{suffix}.png')
+        p = os.path.join(DEST, f'{catalog_name}_{suffix}.png')
         im.save(p, optimize=True)
         print(f'  wrote {p} ({os.path.getsize(p)/1024:.0f} KB)')
 
     decoded = fw_ds * fh_ds * frames * 4 / 2**20
-    print(f'  {species}: {fw_ds}x{fh_ds} x{frames}, decoded ~{decoded:.2f} MiB')
+    print(f'  {species} -> {catalog_name}: {fw_ds}x{fh_ds} x{frames}, decoded ~{decoded:.2f} MiB')
     return True
 
 
@@ -94,7 +101,8 @@ def main():
     a = ap.parse_args()
 
     species = [a.species] if a.species else [
-        'yellow', 'convict', 'achilles', 'humuhumu', 'parrot', 'butterfly', 'spotfin',
+        'yellow', 'convict', 'achilles', 'humuhumu', 'parrot', 'spotfin',
+        'moorish', 'raccoon', 'ornate', 'saddle', 'anthias', 'puffer',
     ]
 
     print(f'Baking {len(species)} species, {a.frames} frames each')

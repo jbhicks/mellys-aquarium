@@ -91,11 +91,10 @@ function mirrorMode() as string
 end function
 
 function fishFrames() as integer
-    ' v0.9.0: 6-frame swim cycle (was 4)
-    ' studio fleet: 12-frame filming round (film art native 12f; fishcore art
-    ' frame-duplicated in-pair, so its motion is unchanged). 12f at the ~2.2Hz
-    ' animPh law ~= 26 swaps/s - above flicker fusion for the swim gait.
-    return 12
+    ' studio fleet: 24-frame filming round (film art native 24f; smoother swim
+    ' gait than 12f). 24f at ~2.2Hz animPh law ~= 52 swaps/s - well above flicker
+    ' fusion for the swim gait.
+    return 24
 end function
 
 ' Depth buckets: scale of the native sprite, multiplicative tint toward the
