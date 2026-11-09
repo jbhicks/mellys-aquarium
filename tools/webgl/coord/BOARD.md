@@ -31,6 +31,6 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 - [~B] `fish-shader.js` extraction — *blocked by A's main.js push*
 - [~B] `particles.js`, `fish.js` (behavior/fleet) extractions
 - [ ] caustics / wet-specular "living light" audit (witness rig)
-- [~A-opencode] GLB decimation: tang 34.8 MB, humuhumu 22.9 MB (`build/gltf` local). Generated+browser-verified `yellow_tang_webgl.glb` (2.13MB/16k, COLOR_0) and `humuhumu_webgl.glb` (1.36MB/15k, COLOR_0); minimal `main.js` GLB URL repoint (convict/achilles share tang). **Coordinate**: main.js edit minimal, non-extraction; respect qwen extraction lane.
+- [x] GLB decimation (tang/humuhumu, A-opencode 2026-11-08): `decimate_fish.py` preserves `COLOR_0`. `yellow_tang.glb` 34.8MB/993k→`yellow_tang_webgl.glb` 2.13MB/16k (tex 1536x1027), `humuhumu.glb` 22.9MB/600k→`humuhumu_webgl.glb` 1.36MB/15k (tex 1024x508). Browser-verified load (`color` itemSize 3) + live fleet reload OK (16 fish incl. yellow/convict/achilles/humuhumu, no console errors). `main.js` GLB URLs repointed (minimal). Commits 4f7566f,f1de4de pushed. Remaining: consider parrotfish if needed (2MB already small).
 - [ ] shaft boldness verdict (constant `0.045` in backdrop shader) — needs human eyes
 - [ ] optional: `window.grab(name)` posts itself to `:8082` (touch when main.js free)
