@@ -79,6 +79,17 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   Screenshots pilot/B-reef-{wide,cluster,cluster2}_s.png — human eye pending.
   NOTE: :8091 serve.py + :8082 shot_server were dead at 00:0x — restarted
   both from my tree (:8082 writes shots into MY shots/ dir now).
+- **12-FRAME PROMOTION (01:1x)**: the fleet build is now the repo build.
+  images/fish: studio12 sheets -> correct catalog names (yellow_tang/
+  convict_tang/achilles_tang/humuhumu/parrotfish; spotfin = ornate stand-in);
+  other species' fishcore sheets frame-duplicated to 12 cells (pixel-verified
+  dup pairs, motion unchanged). fishFrames() 6->12 in source/main.brs (one
+  scalar, claim released on BOARD). Control build (no swaps) verified on
+  :8666: 4 art sets built at 12f sizes, zero FAILED, behaviors running.
+  ALSO: audited A's be27c0f bake (pilot/audit_sheets.py): opaque water-bg
+  sheets (alpha 166-170 everywhere) AND fishcore-era filenames the catalog
+  never loads (yellow vs yellow_tang) - black sheets superseded by my promo,
+  flagged to A on BOARD. B-reef screenshots pending human eye.
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
