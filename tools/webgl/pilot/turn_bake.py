@@ -1,0 +1,106 @@
+"""Bake studio turn-sheet art (3 yaw poses 28/58/85deg, fishcore turn convention)
+from the pilot negatives, for every filmed species.
+
+Continuity law: the channel keeps the SAME draw size across a flip, so each
+turn frame's capture-res content is scaled by the species' swim-bake factor
+(cell_w / swim union_w from REPORT.json, the exact downscale pilot_bake used)
+and centred in a cell of the catalog width x the studio12 swim-sheet height.
+Colour: identical ACES + sRGB encode and premultiplied-Lanczos downscale as
+pilot_bake, imported so the bytes go through the same math.
+
+Outputs pilot/<stem>_turn_r.png (+ per-cell-mirrored _l, same layout the
+channel's mirrorSheet would derive). Usage: python turn_bake.py [bakeid ...]
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))            # tools/webgl for pilot_bake
+from pilot_bake import aces_then_srgb, downscale     # noqa: E402
+
+SHOTS = os.path.join(HERE, '..', 'shots')
+FISH = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'fish'))
+FILMED = {  # bake id -> catalog art stem
+    'yellow': 'yellow_tang', 'convict': 'convict_tang', 'achilles': 'achilles_tang',
+    'humuhumu': 'humuhumu', 'parrot': 'parrotfish', 'moorish': 'moorish_idol',
+    'raccoon': 'raccoon_butterfly', 'ornate': 'ornate_butterfly',
+    'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'puffer': 'stripebelly_puffer',
+}
+PAD = 10
+
+rep = {}
+for e in json.load(open(os.path.join(HERE, 'REPORT.json'))):
+    if e.get('species'):
+        rep[e['species']] = e
+
+jobs = sys.argv[1:] or list(FILMED)
+for bid in jobs:
+    stem = FILMED[bid]
+    swim = Image.open(os.path.join(FISH, f'{stem}_r.png'))
+    cell_w, cell_h = swim.width // 12, swim.height
+    box = rep[stem]['union_bbox']                   # capture-res padded union
+    scale = cell_w / (box[2] - box[0])              # capture px -> cell px
+    frs, union = [], [10 ** 9, 10 ** 9, -1, -1]
+    for k in range(3):
+        arr = np.asarray(Image.open(os.path.join(SHOTS, f'B-turn-{bid}-f{k}.png')).convert('RGBA')
+                         ).astype(np.float32)
+        srgb = (aces_then_srgb(arr[..., :3] / 255.0) * 255).round().clip(0, 255).astype('uint8')
+        im = Image.fromarray(np.dstack([srgb, arr[..., 3].astype('uint8')]), 'RGBA')
+        frs.append(im)
+        a = np.asarray(im)[..., 3]
+        ys, xs = np.where(a > 8)
+        union = [min(union[0], int(xs.min())), min(union[1], int(ys.min())),
+                 max(union[2], int(xs.max())), max(union[3], int(ys.max()))]
+    W, H = frs[0].size
+    crop = (max(0, union[0] - PAD), max(0, union[1] - PAD),
+            min(W, union[2] + PAD + 1), min(H, union[3] + PAD + 1))
+    # fit cap: a straight turning body projects LONGER than the wave-curled
+    # swim union (parrot: 1364 capture px vs union 1190), and dorsal/anal fin
+    # spans can TALLER (convict -2, parrot -15 px at swim scale). If the
+    # swim-continuity scale would clip any pose on either axis, shrink all
+    # three poses by one shared factor (small honest pop at flip start beats
+    # clipped fins).
+    widest, tallest = 0, 0
+    for im in frs:
+        a = np.asarray(im)[..., 3]
+        xs = np.where(a.any(0))[0]
+        ys = np.where(a.any(1))[0]
+        widest = max(widest, int(xs.max() - xs.min() + 1))
+        tallest = max(tallest, int(ys.max() - ys.min() + 1))
+    # 2px vertical breathing room: an exact fill lands the tallest fin ON the
+    # cell border line (and Lanczos can't be trusted to round down)
+    cap = min(1.0, (cell_w * 0.98) / (widest * scale), (cell_h - 2) / (tallest * scale))
+    if cap < 1.0:
+        scale *= cap
+        print(f'   (fit cap x{cap:.3f} applied to all poses)')
+    tw = max(1, round((crop[2] - crop[0]) * scale))
+    sheet = Image.new('RGBA', (cell_w * 3, cell_h), (0, 0, 0, 0))
+    widths = []
+    for k in range(3):
+        cell = downscale(frs[k].crop(crop), tw)
+        # per-frame content bbox -> centre it in the cell (the union crop means
+        # each pose sits off-centre inside it; the fish must sit in the cell)
+        a = np.asarray(cell)[..., 3]
+        ys, xs = np.where(a > 8)
+        cx0, cy0 = xs.min(), ys.min()
+        cw, ch = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+        widths.append(cw)
+        content = cell.crop((cx0, cy0, cx0 + cw, cy0 + ch))
+        ox, oy = (cell_w - cw) // 2, (cell_h - ch) // 2
+        sheet.alpha_composite(content, (k * cell_w + ox, oy))
+    r_path = os.path.join(HERE, f'{stem}_turn_r.png')
+    sheet.save(r_path, optimize=True)
+    left = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
+    for k in range(3):
+        left.alpha_composite(
+            sheet.crop((k * cell_w, 0, (k + 1) * cell_w, cell_h)).transpose(Image.FLIP_LEFT_RIGHT),
+            (k * cell_w, 0))
+    l_path = os.path.join(HERE, f'{stem}_turn_l.png')
+    left.save(l_path, optimize=True)
+    fit = max(widths) <= cell_w
+    print(f'{stem:20s} cell {cell_w}x{cell_h} scale={scale:.4f} content_w={widths} '
+          f'fits={fit} r={os.path.getsize(r_path)//1024}KB')

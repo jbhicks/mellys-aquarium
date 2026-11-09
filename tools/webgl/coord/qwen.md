@@ -167,6 +167,37 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   spotfin_recovered_*.png provenance SOLVED: fill 0.12-0.16 - that IS the
   open-sheet ghost sheet; production spotfin (0.75 fill) remains the ornate
   stand-in until A's GLB rework lands.]
+- **FILMED TURN SHEETS - 11 SPECIES PROMOTED (05:2x-06:3x)**: the last
+  style-break in fish animation - every flip (1200+/sim session) dropped a
+  studio fish to fishcore-era turn art for 0.21 s. Filmed the fishcore turn
+  poses (straight body, yaw 28/58/85deg, `render_fish.py` turn-mode convention;
+  channel plays them side->head-on over the flip) in the spec-5 studio rig:
+  same 3200x1800 RT/camera as the swim films, uAmp damped to 25% of each
+  species' swim amp (body stiff through the turn, membrane still breathing -
+  witness law), uBob 0. TWO RIG LESSONS, BOTH CAUGHT BY MEASUREMENT:
+  (1) the first driver isolated scene children ONCE - coral leaked back in
+  between renders (18.6k edge alpha px on frames 2-3, content taller than the
+  fish). Corrected driver (`pilot/turn_film_driver.js`) re-hides every scene
+  child before EVERY render -> zero edge px, verified per species by
+  `pilot/turn_check.py` (widths must shrink monotonically 28->58->85deg -
+  the foreshortening gate). (2) swim-continuity scale CLIPS the turn poses:
+  a straight turning body projects LONGER than the wave-curled swim union
+  (parrot f0 1364 capture px vs union 1190) and fin spans can be TALLER
+  (convict -2, parrot -15 px vs the studio12 cell height). `pilot/turn_bake.py`
+  applies one shared per-species fit cap (min of width and height headroom);
+  9 species keep swim scale exactly, convict x0.947, parrot x0.788 - an
+  honest small pop beats clipped fins, and fishcore's content-fit (no swim
+  continuity at all) was rejected. Color path byte-identical to swim art:
+  imports pilot_bake's aces_then_srgb + premultiplied Lanczos.
+  GATES all green x11 (`turn_audit.py`, `turn_edge_where.py`): foreshortening
+  progression, 3 distinct cells, L per-cell mirror exact (the channel derives
+  the left itself - `turnArtFor` reads only _r, `mirrorSheet` flips in place),
+  zero cell-border contact after the cap fix (the first bake landed the
+  tallest poses ON the border line - a 1px scaled pad does not survive a
+  Lanczos round). Promoted 22 PNGs `images/fish/turn_*_{r,l}.png`, control
+  zip rebuilt; :8666 witness flips=23 at t=120s on the new art, zero engine
+  FAILED, 33 fps. Review: pilot/turn_batch_review.gif (ping-pong flip loop).
+  Cleaner/spotfin keep fishcore turns (no own swim art / 26px station fish).
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
