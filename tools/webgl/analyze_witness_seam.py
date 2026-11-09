@@ -35,8 +35,11 @@ for k in j:
 band = []
 for i in range(1, h - 1):
     if row[i] > row[i - 1] + 0.006 and row[i] > row[i + 1] + 0.006:
-        band.append((i, row[i] - max(row[i - 1], row[i + 1]), row[i]))
+        # how much of the row width is a bright ridge (geometric line => high frac)
+        above = lum[i] > np.maximum(lum[i - 1], lum[i + 1]) + 0.006
+        frac = float(above.mean())
+        band.append((i, row[i] - max(row[i - 1], row[i + 1]), row[i], frac))
 band.sort(key=lambda x: -x[1])
-print("single-row bright bands (delta over neighbors) top 8:", [(b[0], round(b[1], 6), round(b[2], 6)) for b in band[:8]])
+print("single-row bright bands (mean-delta, rowLum, width-frac>thr) top 8:", [(b[0], round(b[1], 6), round(b[2], 6), round(b[3], 3)) for b in band[:8]])
 grad = np.abs(d[y0:y1])
 print(f"seam-zone |d| mean={float(grad.mean()):.6f} p95={float(np.percentile(grad,95)):.6f} max={float(grad.max()):.6f}")
