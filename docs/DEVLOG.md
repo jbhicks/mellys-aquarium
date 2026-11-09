@@ -1722,6 +1722,42 @@ merely survived.
 
 ---
 
+## 18ae. The 3.5 MB myth, and the two-layer product this uncovered
+
+The plan to "bake the WebGL scene into a SereneScreen" hit an obvious
+question from Joshua - isn't a baked fish a loop? - and the honest answer
+restructured the product. A screensaver has two layers, and only one of
+them is baked: **the look** (how a tang looks mid-tail-beat - frames off
+a film strip, our WebGL studio films these) and **the behavior** (where
+each fish swims, when it turns, which strip it's on - *live code on the
+stick*, the wander/steering logic we already ship, driving the repertoire
+per frame). Baked cels, live puppeteer; the paths never repeat because
+they are generated at runtime, exactly the trick the original's fan
+observations ("a dozen cycles, never the same") attest to. What stays
+genuinely baked is the physics of light and fin - which was always the
+point of filming them at art-studio quality instead of simulating them
+at 33 fps.
+
+Then Joshua asked what the "3.5 MB zip limit" actually was - and
+`git log -S` confessed: the number was minted by an agent session on
+Nov 2 (commit `c44ad60`, the day `limu_a` was quantized after a 3.67 MB
+build), as a felt-safety cushion under Roku's *actual* rule - cert
+criterion 3.7: a published app's file must be **4 MB or less** (verified
+against the current developer.roku.com certification criteria). No
+measurement ever justified the margin; the number survived only by
+repetition, which is how folklore works. Two further truths fell out of
+the same doc-check: the store `.pkg` is built *from the zip on-device*
+(final pkg size must be verified at publish time), and - the big one -
+**the 4 MB gates only what ships in the box, not what the channel
+downloads**. A skinny installer that fetches its art library into
+persistent storage on first run is entirely standard channel practice,
+and the stick's ~480 MB of free memory says the real ceiling for baked
+richness is RAM, not zip. The budget table in HANDOFF now carries the
+provenance; the bake pipeline is designed against richness and RAM
+layout, with the zip demoted to an installer.
+
+---
+
 ## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.

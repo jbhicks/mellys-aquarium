@@ -386,6 +386,30 @@ yet; the numbers have to come off the device first.
 engine side (bunk, colony, retract-on-predator) can land first with
 placeholder art; the source art is still the blocker.
 
+## Baked-art library architecture (the Phase-10 shape, decided 2026-11-08)
+
+The product is two layers (§18ae): **baked look, live behavior.** The
+channel's runtime keeps steering fish and picking frames (it already
+does); what grows is the filmed repertoire it picks from.
+
+- **Installer + library split.** The store zip stays a skinny installer
+  (well under the real 4 MB cert limit, our 3.5 "budget" deprecated as
+  law). The full baked-art library downloads on first run into persistent
+  storage, with progress UI, checksums, and a lean built-in set so the
+  channel is never *broken* without the download.
+- **Budget = RAM layout, not zip.** ~480 MB free on the 3830R; decoded
+  art is w*h*4 per frame. The design question becomes which species get
+  which resolutions/variants (depth, swim cycles, turns, mood speeds)
+  and what loads per scene - not "how much fish fits in a zip".
+- **Studio = the WebGL branch.** New render mode: silent camera path that
+  records scene clips to frame sequences (the existing
+  `tools/fish-render/make_sheets.py` pipeline grows from 6-frame sheets
+  toward multi-cycle swim libraries). Quality targets are §18ad's witness
+  list: never-repeating paths, living light (caustics, soft shadow, wet
+  speculars), fin flutter - all in motion, loopable, bake-cheap.
+- **Sequencing:** quality loop first (it defines what is worth filming),
+  downloader + library format second, per-scene art selection third.
+
 ## Art direction notes
 
 - **"Snorkeling in Hawaii":** color comes from the fish, coral and plants,
