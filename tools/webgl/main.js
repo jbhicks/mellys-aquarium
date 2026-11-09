@@ -396,8 +396,9 @@ const SPECIES = [
 ];
 
 const GLB = {
-  yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang.glb',
-  humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
+  // decimated WebGL copies (preserve COLOR_0/aFish): 34.8MB/993k->2.13MB/16k, 22.9MB/600k->1.36MB/15k
+  yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang_webgl.glb',
+  humuhumu: '/tools/fish-3d/build/gltf/humuhumu_webgl.glb',
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
   // a real sculpt with its own texture, not a lofted photo card
   copperband: '/tools/fish-3d/models/copperband_butterflyfish.glb',
