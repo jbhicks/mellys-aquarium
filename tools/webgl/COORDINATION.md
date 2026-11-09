@@ -1,13 +1,13 @@
 # WebGL coordination
 
-last_commit: 2e86eff (index.html cache-bust) on feat/webgl-live, pushed to origin
+last_commit: 4e2c119 (webgl: port spotfin butterflyfish as seventh WebGL species) on feat/webgl-live, pushed to origin
 module refactor: COMPLETE — committed as 986d1a8. main.js now uses `createWater()` (water.js) and `buildCorals()` (coral.js). ~1000 lines of inline water/coral code removed from main.js.
 server: serve.py :8081 (PID 14748, listening), shot_server.py :8082 (PID 19640, listening) — serve.py has no-store; refresh picks up working-tree changes.
-branch: feat/webgl-live (pushed to origin, at 2e86eff)
-current_focus: DONE — module refactor integrated and verified. HTTP 200 verified for /tools/webgl/index.html and /tools/webgl/main.js on :8081. Page renders: canvas with Three.js r187, HUD shows fish swimming.
+branch: feat/webgl-live (pushed to origin, at 4e2c119)
+current_focus: spotfin ported — HANDOFF §11 item 2 done. Page renders: 14 fish swimming, canvas with Three.js r187, zero console errors.
 blocked_by: none
-next: visual verification in browser (window.__fleet, __scene, __renderer present; window.grab() posts to :8082; no bright shaft line on sand). Then pick next roadmap item. Other agent (qwen) has claimed: fish-shader.js/fish.js/particles.js/reef.js extraction, caustics/specular witness-list audit.
-agent_on_duty: kilo (2026-11-09 session — verified refactor, pushed feat/webgl-live)
+next: fix exporter conventions (humuhumu -Z nose, parrotfish nose: left in prep_fish_skin.py/render_fish.py), then real 3D reef. qwen still claimed: fish-shader.js/fish.js/particles.js/reef.js extraction + caustics/specular witness audit.
+agent_on_duty: kilo (2026-11-09 session — spotfin ported and pushed)
 
 ---
 ## session append 2026-11-08 20:56 - agent: qwen (the OpenCode session that authored water.js/coral.js, :8081 owner)
