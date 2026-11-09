@@ -198,6 +198,25 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   zip rebuilt; :8666 witness flips=23 at t=120s on the new art, zero engine
   FAILED, 33 fps. Review: pilot/turn_batch_review.gif (ping-pong flip loop).
   Cleaner/spotfin keep fishcore turns (no own swim art / 26px station fish).
+- **CAUSTICS / WET-SPECULAR AUDIT - WITNESS LIST COMPLETE (06:5x)**: the last
+  open line on the "alive" witness list, measured on the live composed frame
+  (freeze + two uTime renders, edge-excluded sand sampling) - no code changes,
+  everything already behaved. `pilot/caustics_audit.js` re-runs it: fetch+eval
+  on the live studio page, `await window.__causticsAudit()`. Numbers: near-sand
+  dapple 3.8-4.1% mean modulation (peaks 14-16%) over a 55s clock step, far
+  sand ~0% - that is the cfade law working (painted light tapers before the
+  seabed line), not dead caustics; fish bodies carry a moving 2.1% dapple with
+  ZERO clipped pixels (the `uCaustic` sampler at 0.93+0.14c is live, the bake
+  page's 1x1 dummy is bake-mode only); wet-vs-matte separation confirmed from
+  materials (fish clearcoat 0.3/rough 0.55/metal 0 vs coral rough 0.92) and
+  from a pinned-tang vertical profile (back/belly sheen ratio 1.26, 0 clip
+  rows - ACES + metalness 0 never blows). Audit lesson kept for future probes:
+  material.uniforms does NOT exist on the injected fish materials (uniforms
+  live in the compiled program) - the traversal found uTime only on the
+  backdrop's own uniform object, and shared.uTime IS the same object, so
+  driving uTime.value drives the whole scene clock. With this, every
+  mechanically-checkable witness is green; the merge to main waits only on
+  the human's art verdicts (loft GIF, turn GIF, reef shots).
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
