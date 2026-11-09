@@ -2,9 +2,14 @@
 
 The silhouette comes from tools/fish-photo/src (already keyed, leveled and
 cropped by prep_fish_skin.py into <skin>.loft.npz). The mesh is an inflated
-shell: thickness at any point is the tanh(dampened) distance-to-edge profile
-of the silhouette, so bodies get plump and fins end up paper-thin without
-any hand-segmentation. The nose is always at -Y and the mesh is centered,
+shell: half-thickness at any point is the elliptic (lens) profile of the
+distance-to-edge over the silhouette column - thick_k*span at the centreline,
+zero at the rim with a round tangent - so bodies get a real fish-lens cross-
+section (~0.26*thick of body depth total) and fins end up paper-thin without
+any hand-segmentation. (The pre-v0.27 law saturated at 0.40*span PER FACE:
+an 88%-of-height pancake, two silhouette sheets with a hollow between them
+that shows up head-on as two mirror-image fish - human verdict 2026-11-08.)
+The nose is always at -Y and the mesh is centered,
 level (the mask was leveled in prep), aspect-true: skin projection maps 1:1.
 
 Usage (inside render_fish.py): loft_body.build(sp, skin_path, cfg) -> bpy Object
@@ -42,11 +47,16 @@ def chamfer_dist(mask):
             rn_diag_r[:-1] = d[r + 1][1:] + w2
             d[r] = np.minimum(np.minimum(d[r], d[r + 1] + w1),
                               np.minimum(rn_diag_l, rn_diag_r))
-    # horizontal passes per row (cumulative trick)
+    # horizontal passes per row: forward = min_{j<=i} d[j]+(i-j), backward =
+    # min_{j>=i} d[j]+(j-i) (both unit-weight L1 propagation; the chamfer
+    # 3/4 diagonal is handled by the vertical passes). The previous backward
+    # pass ran the cumulative min over the ALREADY-reversed-back array, i.e.
+    # min over the wrong side, which made the whole transform return a
+    # negative ramp (rectangle centre: should be +5, measured -19).
     for r in range(h):
         acc = np.minimum.accumulate(d[r] - w1 * idx) + w1 * idx
         d[r] = np.minimum(d[r], acc)
-        acc = np.minimum.accumulate((d[r][::-1] - w1 * idx)[::-1])[::-1] + w1 * idx
+        acc = (np.minimum.accumulate(d[r][::-1] - w1 * idx) + w1 * idx)[::-1]
         d[r] = np.minimum(d[r], acc)
     return d
 
@@ -63,7 +73,7 @@ def build(sp, skin_path, cfg):
 
     L = 12.0                       # canonical body length
     H = L * aspect
-    thick_k = float(cfg.get("thick", 1.1) * 0.40)
+    thick_k = float(cfg.get("thick", 1.1) * 0.11)
     px2world = L / float(cw)       # mask pixel -> canonical body length units
 
     # per-column span and center so thickness lays symmetric on the body line
@@ -92,8 +102,14 @@ def build(sp, skin_path, cfg):
             if not mask[r, c]:
                 continue
             s = max(span[c], 3.0)
-            t = thick_k * s * math.tanh(2.6 * d[r, c] / (0.30 * s + 2.0))
-            t = min(t, 0.55 * s) * px2world
+            # Lens cross-section (see docstring): half-thickness follows the
+            # elliptic profile T*sqrt(n*(2-n)) with n = d/(0.16*s), reaching
+            # T = thick_k*s along the centreline and tapering to a knife edge
+            # at the silhouette rim (so the mirrored shell closes there).
+            # Fins keep small d relative to s and stay membrane-thin.
+            n = min(d[r, c] / (0.16 * s + 1.0), 1.0)
+            t = thick_k * s * math.sqrt(max(0.0, n * (2.0 - n)))
+            t = min(t, 0.30 * s) * px2world
             # world coordinates: body axis along +Y (nose at 0), up = Z
             x = t
             y = uf * L

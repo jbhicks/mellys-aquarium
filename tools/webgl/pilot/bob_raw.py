@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-SHOTS = r'C:\Users\joshu\Projects\roku-aquarium\tools\webgl\shots'
+SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shots')
 PREFIX = sys.argv[1] if len(sys.argv) > 1 else 'B-pilot-tang5-f'
 K = 12
 heads, tails, tops = [], [], []
