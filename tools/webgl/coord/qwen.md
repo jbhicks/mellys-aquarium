@@ -278,3 +278,18 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
    + `#ifdef USE_MAP` all landed and make the OTHER species great; spotfin
    ships with interim stand-in art until v2 GLB. `pilot/spotfin_recover.py`
    and REPORT fleet-round section have the measurements.
+
+- **LOFT PANCAKE DIAGNOSIS (05:1x, slot B)**: human verdict on turn_batch_review.gif -
+  "in what should be the head-on view, I see two mirror images with empty space in the
+  middle" (the 6 loft rows) - is a REAL geometry defect, confirmed at three levels:
+  (1) f2 head-on negatives: interior alpha canyon raccoon 8.6%/width, puffer 7.7%,
+  saddle 3.8%; scanned sculpts ~0 (yellow canyon is at frame edge = tail, not split).
+  (2) pilot/glb_split_probe.py: mid-body x-slices of ALL 7 loft GLBs put vertices ONLY
+  at the two extreme faces - x-hist '990...099', void ~6.7 units on a 12-unit fish;
+  humuhumu/parrot/yellow scans gap 0.0 smooth. (3) cause: loft_body.py L66/L95, t =
+  0.40*thick*span PER FACE saturating ~0.44x column height -> total ~88% of height:
+  a pancake of two silhouette sheets touching only at the rim. Side views (swim art)
+  hide it; that's why the film gates never saw it. Consequence: swim sheets for the 6
+  filmed loft species are from the same broken geometry - this round fixes the law
+  (~0.11*thick*span/face), re-exports the 7 GLBs (Blender FISH_GLTF), re-probes,
+  re-films swim+turn, re-promotes, re-witnesses. Claim: BOARD 364d823+.
