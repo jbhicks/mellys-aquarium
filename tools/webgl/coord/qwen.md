@@ -217,6 +217,28 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   driving uTime.value drives the whole scene clock. With this, every
   mechanically-checkable witness is green; the merge to main waits only on
   the human's art verdicts (loft GIF, turn GIF, reef shots).
+- **HERO TANK CAPTURE - FINAL REVIEW ARTIFACT (04:5x)**: the one loop that
+  shows the whole goal at once - studio fleet swimming over the FUSED reef
+  under the LIVING light. 14 live frames via grab() on the running page POSTed
+  to the shot sink. Rig notes: first take came out portrait (1525x1862 - the
+  studio tab's window shape); re-shot with setShotSize(1600,900) -> proper
+  widescreen, canvas 2000x1125. The shot sink had DIED SILENTLY with a twist:
+  the port showed LISTENING but refused connections - a zombie python from
+  00:06 was holding :8082 with a hung handler (single-threaded server); kill
+  the old PID, relaunch, curl-verify the POST (GET has no handler - 501/404
+  means alive). Measured the loop before handing it to the eye: consecutive
+  frames mean |delta| 2.8-3.5 (drifting caustic light + swimming fish = the
+  scene is alive), 62k lit-saturated body pixels in frame, ZERO clipped px,
+  scene mean lum 66. Artifact pilot/hero_tank_review.gif (previewed).
+  Remaining verdicts the human owes the merge: loft GIF, turn GIF, reef shots,
+  humuhumu pitch flag, gait liveliness - and now this hero loop.
+  Forward-swim law re-swept the whole live fleet at hero time (6s, every fish,
+  engine convention nose=+Z, -Z for flip species, uAmp live): cruising fish all
+  meanDot 0.88-0.99 with EVERY sub-0.85 sample inside a turn (|omega|>0.5 -
+  the banked-turn law), and fresh ornates measure cruise 0.986 / graze 0.916,
+  100% forward. The one apparent outlier (a graze/hover fish) is the engine's
+  deliberate "face the coral while hovering" behavior (main.js L1142), not
+  swimming backward. Fleet forward-motion: GREEN fleet-wide, every species.
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
