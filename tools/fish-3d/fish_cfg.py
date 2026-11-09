@@ -21,8 +21,10 @@ SPECIES = {
     "parrotfish": dict(model="stylized_parrot_fish__game_ready_3d_model.glb",
                        src="parrotfish.jpg", nose="right"),
     # the RISD puffer is a porcupinefish (quills); loft the smooth stripebelly
-    # from its own silhouette instead (fatter cross-section)
-    "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg", thick=1.7),
+    # from its own silhouette instead (fatter cross-section; calibrated for
+    # the v0.27 lens law: total thickness = 0.22*thick*body-depth ~ 0.5, right
+    # for a real stripebelly; the old pancake law made the old value moot)
+    "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg", thick=2.2),
     "anthias": dict(loft=True, src="anthias.jpg", thick=0.8),
     "saddle_wrasse": dict(loft=True, src="saddle_wrasse.jpg", thick=0.95),
     "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),

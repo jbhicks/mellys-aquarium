@@ -278,3 +278,40 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
    + `#ifdef USE_MAP` all landed and make the OTHER species great; spotfin
    ships with interim stand-in art until v2 GLB. `pilot/spotfin_recover.py`
    and REPORT fleet-round section have the measurements.
+
+- **LOFT PANCAKE DIAGNOSIS (05:1x, slot B)**: human verdict on turn_batch_review.gif -
+  "in what should be the head-on view, I see two mirror images with empty space in the
+  middle" (the 6 loft rows) - is a REAL geometry defect, confirmed at three levels:
+  (1) f2 head-on negatives: interior alpha canyon raccoon 8.6%/width, puffer 7.7%,
+  saddle 3.8%; scanned sculpts ~0 (yellow canyon is at frame edge = tail, not split).
+  (2) pilot/glb_split_probe.py: mid-body x-slices of ALL 7 loft GLBs put vertices ONLY
+  at the two extreme faces - x-hist '990...099', void ~6.7 units on a 12-unit fish;
+  humuhumu/parrot/yellow scans gap 0.0 smooth. (3) cause: loft_body.py L66/L95, t =
+  0.40*thick*span PER FACE saturating ~0.44x column height -> total ~88% of height:
+  a pancake of two silhouette sheets touching only at the rim. Side views (swim art)
+  hide it; that's why the film gates never saw it. Consequence: swim sheets for the 6
+  filmed loft species are from the same broken geometry - this round fixes the law
+  (~0.11*thick*span/face), re-exports the 7 GLBs (Blender FISH_GLTF), re-probes,
+  re-films swim+turn, re-promotes, re-witnesses. Claim: BOARD 364d823+.
+
+- **LOFT PANCAKE FIX - ROUND DONE (05:1x-08:2x, slot B)**: executed the diagnosis
+  above. THE REAL BUG WAS ONE LEVEL DEEPER: chamfer_dist's horizontal backward
+  cumulative pass took its min over the wrong side -> the distance field was a
+  negative ramp everywhere (rectangle test: centre -19, want +5). The old tanh
+  law consumed the negative magnitude and pinned the 0.55*span cap -> the pancake.
+  Fixes in tools/fish-3d/loft_body.py (correct L1 passes + elliptic lens law,
+  half-thick 0.11*thick*span at centreline, knife edge at rim closes the shell;
+  docstring records the lesson) and fish_cfg.py (puffer thick 2.2). Re-exported
+  7 GLBs (Blender FISH_GLTF); glb_split_probe: raccoon +/-1.08 world units on a
+  12-length body = honest 22%-of-depth lens; nose gates + glb_probe green. NEW
+  committed drivers/gates: pilot/swim_film_driver.js (spec-5 rig as a file -
+  the improvised inline driver from the loft batch was lost otherwise),
+  pilot/zip_verify_art.py (60/60 fish PNGs byte-identical zip<->tree),
+  turn_check.py head-on canyon gate (<=3%; art measures 0.0-0.7%). Refilmed
+  swim (bob_raw heave 0.025-0.028L) + turn for 6 species, baked at catalog
+  cells, all sheet gates green, loop_seam 0.72-0.96x, promoted 24 PNGs, zip
+  rebuilt, :8666 witness on new zip live+animated, zero pageerrors. GIFs
+  regenerated for the human re-verdict. BROWSE HARNESS LESSON: execute runs in
+  the ISOLATED world (page window vars invisible); bridge = inject a <script>
+  element (main world) + results via document.title. Also fixed bob_raw.py's
+  hardcoded A-clone shots path.
