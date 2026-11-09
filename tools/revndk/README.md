@@ -63,6 +63,30 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 
 ## Findings log
 
+- 2026-11-08 **phase 1: the first API inventory exists.** The IDK shader
+  demos (kept out of git under `apps/`) were unpacked with
+  `unsquash_lite.py` (the images are squashfs-4-ish, zlib, 128 KiB blocks;
+  the table pointers sit off the documented v4 offsets, so the tool
+  discovers tables and zlib-stream chains empirically) and their ELF was
+  parsed with `elf_api.py` - no Ghidra needed for this layer. The whole
+  native-app surface: ELF32 ARM, `ET_EXEC`, interpreter
+  `/lib/ld-linux.so.3`, DT_NEEDED `libc / libpthread / librt / libdl /
+  libstdc++ / libEGL / libGLESv2 / libz / libRokuNDK / libgcc_s`. Roku's
+  own contribution to that list is exactly seven C functions, all input:
+  `RokuInputContext_{create,getEvent,hasEvents,release}` and
+  `RokuInputEvent_{getType,getButton,release}`. Everything else is stock
+  EGL (10 calls) and GLES2 (36 calls) - see `api_inventory.md`. The same
+  binary is inside all three demos; the "SDK" for a community NDK is
+  therefore two stock Khronos headers plus a 7-function input header.
+- 2026-11-08 the IDK launch protocol, read out of a real app package:
+  the squashfs contains an ordinary SceneGraph channel skeleton whose
+  `main.brs` is one statement - `CreateObject("roIDK")` then
+  `idk.start("pkg:/snakeMod", [])` - and the manifest carries the IDK-only
+  fields `idk_app_path=/sample-remote`, `splash_min_time`,
+  `screensaver_disabled`, `suppress_poor_connection_hud`. So: channel
+  shell + BrightScript bridge object + native ELF, firmware-gated since
+  12.5. No video/DRM libraries in these samples (the IDK `video` samples
+  would add more; they are the missing half of the phase-1 corpus).
 - 2026-11-08: OSS page is a JS app; JSON API is
   `https://www.roku.com/ossfiles/api/1.0/getFilesInfo?folderPath=...`
   (no auth; deep paths return the full tree - walk it). Downloads are
@@ -80,6 +104,11 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 ## Layout
 
 - `roku_oss.py` - browse/download the official OSS drops (see `--help`).
+- `fetch_idk.py` - download the surviving IDK sample apps into `apps/`.
+- `unsquash_lite.py` - unpack an IDK `squashfs.bin` (stream-chain reader).
+- `elf_api.py` - dump DT_NEEDED + per-library import inventory of an ELF.
+- `extract_assets.py` - slice manifest/shaders/icons out of a data region.
+- `api_inventory.md` - THE phase-1 deliverable: the recovered API surface.
 - `manifest_v1520.txt` - saved copy of the v15.2.0 MANIFEST (survey proof).
-- `include/` (planned) - recovered API headers.
-- `apps/` (planned) - analyzed IDK sample packages (kept out of git, large).
+- `include/` (planned) - the two Khronos headers + `roku_input.h` writeup.
+- `apps/` (gitignored) - analyzed IDK sample packages and unpacked ELFs.

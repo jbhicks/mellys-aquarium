@@ -328,6 +328,9 @@ surviving IDK-era binaries with REA, documented clean-room. Phase 0 is
 done: Roku's official OSS firmware drops were surveyed via their JSON API
 (`tools/revndk/roku_oss.py`) and hold GPL packages only - no kernel, no
 graphics stack - so the raw material is the IDK sample apps themselves.
+Phase 1 has also landed (§18aa): the demo packages unpacked, their ELF
+inventory recovered - a native app is stock EGL/GLES2 plus *seven*
+Roku-written input functions (`api_inventory.md`).
 This track informs the WebGL branch and the record; it does not change
 what can ship as a channel.
 

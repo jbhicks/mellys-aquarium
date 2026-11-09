@@ -1532,6 +1532,56 @@ project in one download. Hunting those two things is the next commit.
 
 ---
 
+## 18aa. The NDK, measured: seven Roku functions and a stack of stock GL
+
+The next commit is this one. Phase 1 landed the same evening: the IDK
+shader demos were fetched, unpacked and parsed without even needing
+Ghidra, and the answer to "what *is* the NDK, mechanically?" turned out
+to be smaller and more beautiful than expected.
+
+The unpacking itself was a small archaeology dig: Roku's `squashfs.bin`
+packages carry a SquashFS-4-style superblock whose table pointers sit off
+the documented offsets, and every attempt to lean on stock tooling failed
+(no WSL on the box, no Windows `unsquashfs`), so `tools/revndk/` grew
+`unsquash_lite.py`, which discovers the table pointers and the chained
+zlib block streams empirically. What came out is an ordinary ARM Linux
+executable - ELF32, `ET_EXEC`, interpreter `/lib/ld-linux.so.3`, 161,828
+bytes, identical in all three demo apps - and its dynamic-linker wishes
+tell the whole story. **A Roku native app's world is ten shared
+libraries**: `libc, libpthread, librt, libdl, libstdc++, libEGL,
+libGLESv2, libz, libRokuNDK, libgcc_s` - and of the 135 symbols it
+imports, Roku's own `libRokuNDK.so` provides exactly **seven**, all of
+them remote input: `RokuInputContext_{create,hasEvents,getEvent,release}`
+and `RokuInputEvent_{getType,getButton,release}`. The entire graphics
+half - ten EGL calls, thirty-six GLES2 calls - is stock Khronos. There is
+no proprietary scene API, no shader DSL, no windowing toolkit. The wall
+between us and SereneScreen was never the API's depth either; it is one
+`CreateObject("roIDK")` line that the firmware stopped handing to
+channels.
+
+The launch protocol, read out of the real packages: the squashfs is a
+channel shell (`main.brs` + manifest + icon splashes) whose entire script
+is `idk = CreateObject("roIDK"); idk.start("pkg:/...", [])`, and whose
+manifest carries the IDK-only `idk_app_path=...` field - the bridge
+component, documented from the artifact itself. Tools (`fetch_idk.py`, `unsquash_lite.py`, `elf_api.py`,
+`extract_assets.py`) and the recovered surface (`api_inventory.md`) are
+in `tools/revndk/`; the copyrighted payload files that ride along in the
+samples - third-party shadertoy shaders and Roku's sample source - stay
+in the gitignored `apps/` folder, analysed but never republished, per the
+charter.
+
+What this changes for the project: the "our own NDK" goal is now a
+bounded, known-size job on the documentation side (two public Khronos
+headers plus a 7-function input header, then a toolchain recipe - the
+IDK's GCC was `arm-roku-linux-gnueabi`). What it does not change is the
+wall: firmware 12.5+ refuses the launch, and this stick is at 15.3.4,
+so the knowledge lands where it was always headed - the WebGL branch and
+the record - while the store channel stays baked art. Phase 2 is the IDK
+video samples and a surviving toolchain tarball; neither is required for
+the inventory to be honest.
+
+---
+
 ## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.
