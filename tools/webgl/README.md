@@ -152,7 +152,16 @@ caustic sheet by world XZ - the same trick the original Marine Aquarium uses
 the tailbeat frequency, ~1% of body length, quickening with live speed via
 `uSpd` - layered on top of the swim wave. Live-branch only for now: the
 bake pipeline films whatever of this reads well as frames (§18ae's witness
-list says membrane motion is part of "alive").
+list says membrane motion is part of "alive"). Joshua's verdict: right.
+
+**Banked turns (2026-11-08).** The bank already existed but was tuned for
+a bicycle, not a fish: `-0.055 * omega`, capped at 18°, and it ignored
+speed, so a drifting fish and a fleeing one leaned the same. Real carving
+leans with `v * omega` - so the fish now rolls the whole body into the
+arc, up to ~31°. Live check over 60 frames / 29 turn samples: every turn
+leaned *into* the arc (correct sign, 11° typical cruise turn), and a
+three-fish scatter had -0.25/+0.36/-0.40 rad simultaneously - leaning away
+from each other as they split.
 
 ## Dead weight retired
 

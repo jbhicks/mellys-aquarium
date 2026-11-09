@@ -1750,8 +1750,12 @@ function frame() {
       const prevYaw = f.mesh.rotation.y;
       f.mesh.rotation.y += d * Math.min(1, dt * (f.dashT > 0 ? 6 : 2.6));
       f.turnRate = (f.mesh.rotation.y - prevYaw) / Math.max(dt, 0.001);
-      const bankT = clamp(-f.turnRate * 0.055, -0.32, 0.32);
-      f.bank += (bankT - f.bank) * Math.min(1, dt * 4.0);
+      // banked turn: a fish carves into a turn like a motorcycle, and leans
+      // more the faster it goes - the bank angle tracks v * omega (turn rate
+      // times speed), not the turn rate alone. Slow drifts barely tilt; a
+      // hard turn in a dash rolls the whole body into the arc.
+      const bankT = clamp(-f.turnRate * (0.18 + 0.10 * speed), -0.55, 0.55);
+      f.bank += (bankT - f.bank) * Math.min(1, dt * 6.0);
       f.mesh.rotation.z = f.bank;
       const pitchT = (f.mode === 'hover' || f.mode === 'graze')
         ? 0.05 + 0.05 * Math.sin(elapsedTime * 2.1 + f.phase * 6.28)
@@ -1865,6 +1869,7 @@ window.pauseAll = (v = true) => { paused = v; };
 // handles for tooling: frame the scene, resize for a shot, inspect the scene
 window.__renderer = renderer;
 window.__composer = composer;
+window.__fleet = fleet;
 window.setShotSize = (w, h) => {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;

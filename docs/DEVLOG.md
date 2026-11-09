@@ -1761,7 +1761,11 @@ fins now ripple with their own speed-linked membrane flutter instead of
 riding the body wave like stiff paddles - the first witness-list item -
 and boot no longer downloads a 24 MB reef capture that had been placing
 zero pixels since its retirement (the loader outlived the decision, the
-most expensive kind of dead code). Next from the list: banked turns,
+most expensive kind of dead code). Same evening: the fins passed Joshua's
+eyeball test, and turns are now banked - the lean tracks `v * omega` like
+a carving motorcycle, so a hard turn in a dash rolls the whole body into
+the arc where before a drifting and a fleeing fish leaned identically.
+Next from the list:
 fish shadows, the heavy tang/humuhumu GLBs, more species.
 
 ---
