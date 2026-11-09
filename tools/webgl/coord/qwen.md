@@ -30,5 +30,18 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   cohabitation: first of the evening, per protocol).
 
 ## next
-- rebase live/qwen onto origin/feat/webgl-live, start fish-shader.js extraction
-  (pure move, behavior identical, verify via :8091 pixel probe vs :8081 reference frame).
+- 12-frame playback A/B (pilot zip + `fishFrames()=12` variant) — quick, same rig.
+- film mode as a formal main.js hook (spec §5) — coordinates with A's reef/exporter arcs.
+- fish-shader.js / particles.js / fish.js extraction still queued behind the proof.
+
+## entries
+- 21:2x–21:4x **Phase-10 method proof: PROVEN.** Pipeline built and run:
+  studio RT-capture (learned: canvas is alpha:false → RGBA render target,
+  samples 0, no srgb-RT colorSpace; per-fish uPhase not setPhase(0)) →
+  pilot_bake.py (sRGB encode, shared crop, 6f swap sheet + 12f library sheet,
+  premult lanczos identical to make_sheets) → make_pilot_zip.py --studio
+  --hour 13.5 → brs-engine web sim (lib recovered from v2.6.2 release zip,
+  gitignored paths) → channel v0.25.1 played studio art, day phase, 888KiB
+  identical set, 0 failures. Budget: production fish art 504KB PNG / 17.2MB
+  decoded model / ~4MB live-set; full studio library ≈ 10–20MB download.
+  Spec draft `docs/BAKED-ART-LIBRARY.md`; REPORT + artifacts in pilot/.
