@@ -147,6 +147,8 @@ function fishCatalog() as object
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
         { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 7,
           size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
+        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 7,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
         { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true, night: true,
           size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
     ]

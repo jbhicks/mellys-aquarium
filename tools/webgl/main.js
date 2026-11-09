@@ -405,6 +405,31 @@ const GLB = {
   spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
 };
 
+// bake mode: ?bake=<species_id> isolates one species, centred, paused,
+// phase-controllable via window.setPhase()/window.grab() for sprite-sheet
+// extraction. The Roku channel bakes six frames per species; this mode films
+// the live swim at each phase so the sheets and the WebGL fish are the same
+// animal. ?frames=N overrides the frame count.
+const URL_PARAMS = new URLSearchParams(location.search);
+const BAKE_ID = URL_PARAMS.get('bake');
+const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '6', 10);
+let bakeFish = null;
+
+// POST a PNG data URL to the shot server (:8082) so a headless bake can
+// collect frames without needing to read them from the isolated JS world.
+async function postShot(dataUrl, name) {
+  try {
+    const base64 = dataUrl.split(',')[1];
+    await fetch('http://127.0.0.1:8082/shot?name=' + encodeURIComponent(name), {
+      method: 'POST',
+      body: base64,
+      headers: { 'Content-Type': 'text/plain' },
+    });
+  } catch (e) {
+    // shot server may not be running; frame is still available via grab()
+  }
+}
+
 const loader = new GLTFLoader();
 const gltfCache = new Map();
 const fleet = [];
@@ -705,6 +730,48 @@ function spawnSchool(spec, atEdge) {
 }
 
 async function boot() {
+  if (BAKE_ID) {
+    const spec = SPECIES.find(s => s.id === BAKE_ID) || SPECIES[0];
+    const glb = GLB[spec.glb];
+    if (!glb) throw new Error('no GLB for ' + spec.glb);
+    const prep = prepare(await loadGLB(glb));
+    gltfCache.set(spec.glb, prep);
+    bakeFish = makeFish(spec, prep, {
+      len: (spec.len[0] + spec.len[1]) / 2, x: 0, y: 0, z: -5,
+      dir: 1, cruise: spec.speed[0], school: spec.school,
+    });
+    fleet.push(bakeFish);
+    paused = true;
+    // frame the camera on the single fish
+    camera.position.set(0, 2.2, 11);
+    camera.lookAt(0, 0, -4);
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+    window.__dbg = {
+      fish: 1, species: [spec.id],
+      verts: prep.geo.attributes.position.count,
+      len: +bakeFish.len.toFixed(2),
+      hasMap: !!prep.map,
+      mapSize: prep.map ? [prep.map.image.width, prep.map.image.height] : null,
+    };
+    window.__fleet = fleet;
+    window.__bakeFrames = BAKE_FRAMES;
+    hud.textContent = 'bake: ' + spec.id + ' - auto-capturing ' + BAKE_FRAMES + ' frames';
+    // auto-cycle through swim phases, POSTing each frame to shot_server
+    (async () => {
+      for (let i = 0; i < BAKE_FRAMES; i++) {
+        const phase = i / BAKE_FRAMES;
+        bakeFish.phase = phase;
+        bakeFish.uniforms.uPhase.value = phase;
+        composer.render();
+        await postShot(renderer.domElement.toDataURL('image/png'), `bake_${spec.id}_${i}`);
+        hud.textContent = 'bake: ' + spec.id + ' - frame ' + (i + 1) + '/' + BAKE_FRAMES;
+      }
+      hud.textContent = 'bake: ' + spec.id + ' - complete (' + BAKE_FRAMES + ' frames)';
+    })();
+    return;
+  }
   const need = [...new Set(SPECIES.map(s => s.glb))];
   await Promise.all(need.map(async (id) => {
     try {
