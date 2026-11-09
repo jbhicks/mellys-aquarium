@@ -3147,7 +3147,7 @@ function artSetForCreature(ctx as object, cat as object) as object
         if s <> invalid then return s
     end if
     return invalid
-end sub
+end function
 
 sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
     cat = c.cat
