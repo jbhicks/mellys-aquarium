@@ -330,7 +330,11 @@ done: Roku's official OSS firmware drops were surveyed via their JSON API
 graphics stack - so the raw material is the IDK sample apps themselves.
 Phase 1 has also landed (§18aa): the demo packages unpacked, their ELF
 inventory recovered - a native app is stock EGL/GLES2 plus *seven*
-Roku-written input functions (`api_inventory.md`).
+Roku-written input functions (`api_inventory.md`). Phase 2 landed the
+deliverables (§18ac): community NDK headers under `tools/revndk/include/`
+(stock Khronos + clean-room `roku/RokuInput.h`), the build+packaging
+recipe (`toolchain-recipe.md`), and a negative corpus result worth having
+on file - the tarball and its audio/video samples survive nowhere public.
 This track informs the WebGL branch and the record; it does not change
 what can ship as a channel.
 

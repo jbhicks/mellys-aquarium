@@ -1,6 +1,7 @@
 # revndk — a community NDK for Roku, rebuilt by reverse engineering
 
-**Status: phase 0 (raw-material survey).** Spun up 2026-11-08 right after
+**Status: phase 2 (deliverables) - headers + recipe exist, corpus hunt
+continues.** Spun up 2026-11-08 right after
 DEVLOG 18y closed the question "why can't a channel do 3D": the platform
 renders real-time GL fine (Aquatic Life proves it); only the *channel API*
 is denied the GPU, and the two official doors (partner NDK, the IDK) are
@@ -63,6 +64,38 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 
 ## Findings log
 
+- 2026-11-08 **phase 2: the deliverables exist, and the corpus hunt hit
+  paydirt of the archival kind.** (a) `include/` now carries the community
+  NDK headers - stock Khronos `KHR/EGL/GLES2` (MIT, vendored by
+  `fetch_khronos.py`) plus `roku/RokuInput.h`, a clean-room reconstruction
+  whose *filename and include path are the real ones*, recovered from the
+  public SuperPlayExtended port (`#include <roku/RokuInput.h>`). (b) That
+  same repo preserved Roku's own build system (`Roku4.mk`, `rules.mk`,
+  `Makefile.roku`, kept in gitignored `idk-build/`), which yielded the
+  complete toolchain + packaging recipe (`toolchain-recipe.md`): GCC 10.3
+  `arm-roku-linux-gnueabi`, `-mcpu=cortex-a9 -mthumb`, fixed-load
+  `ET_EXEC`, `mksquashfs_roku -force-uid 499 -comp gzip` + `paxctl`,
+  argv-from-`idk.start()` runtime contract, SIGTERM on background. Note
+  the link line says `-lRokuIDK` while the 2023 demo ELF records
+  `libRokuNDK.so` - the library got renamed between SDK releases.
+  (c) Roku's current developer site config (probed live) still contains
+  the IDK's corpse: `roku.idk.enabled=false` and `toolkit.idk.bucket=
+  roku-idk` - the tarball's S3 bucket, which exists and returns
+  AccessDenied for everything (no public objects, no wayback captures of
+  it). (d) A contemporaneous third-party guide documents the tarball
+  anatomy: `samples/{gles2,remote,sfx,video,video-drm}` +
+  `platforms/Roku4/{include,lib,toolchain}` + `bin/{mksquashfs_roku,
+  paxctl}`, ~165 MB, `persist_quota` capped at 50 MB. So the full IDK
+  native API was input **+ PCM audio + video (+ Widevine hooks)** - the
+  seven-function inventory is corrected as the graphics-only subset; the
+  audio/video headers die with the un-preserved tarball (and video-drm
+  stays out of scope per the charter anyway). (e) Archived-forum threads
+  corroborate the toolchain (`.../toolchain/bin/../lib/gcc/arm-roku-linux-
+  gnueabi/10.3.0/...` error text) and confirm distribution semantics: IDK
+  `squashfs.bin` files were **not device-locked** - sharing the binary was
+  the intended distribution model, which squares with our §18ab finding
+  that today's firmware still installs third-party-signed IDK packages
+  sight unseen.
 - 2026-11-08 **gate experiment - watched 15.3.4 refuse the native start.**
   The real `idk_ShaderDemo_1.squashfs.bin` was sideloaded to the 15.3.4
   stick via the stock installer (`probe_idk_gate.py`, observation only).
@@ -120,12 +153,23 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 
 - `roku_oss.py` - browse/download the official OSS drops (see `--help`).
 - `fetch_idk.py` - download the surviving IDK sample apps into `apps/`.
+- `fetch_phase2.py` - phase-2 corpus pull: Roku's preserved build files
+  (from the public SuperPlayExtended repo) into `idk-build/`, Wayback CDX
+  sweep, archived-forum recon.
+- `fetch_khronos.py` - vendor the stock Khronos headers into `include/`.
 - `unsquash_lite.py` - unpack an IDK `squashfs.bin` (stream-chain reader).
 - `elf_api.py` - dump DT_NEEDED + per-library import inventory of an ELF.
 - `extract_assets.py` - slice manifest/shaders/icons out of a data region.
 - `api_inventory.md` - THE phase-1 deliverable: the recovered API surface.
 - `probe_idk_gate.py`, `probe_gate_launch.py`, `probe_gate_syslog.py` -
   observation probes for the IDK launch gate on the stick (DEVLOG §18ab).
+- `probe_dev_idk.py` - grep Roku's live developer site config for IDK
+  artifacts (found the kill-switch flag + bucket name).
 - `manifest_v1520.txt` - saved copy of the v15.2.0 MANIFEST (survey proof).
-- `include/` (planned) - the two Khronos headers + `roku_input.h` writeup.
-- `apps/` (gitignored) - analyzed IDK sample packages and unpacked ELFs.
+- `include/` - the community NDK headers: `KHR/ EGL/ GLES2/` (Khronos MIT,
+  via `fetch_khronos.py`) + `roku/RokuInput.h` (clean-room reconstruction
+  at the SDK's real include path).
+- `toolchain-recipe.md` - how an IDK app was built and packaged, written
+  up from public artifacts (phase-2 deliverable).
+- `apps/`, `idk-build/` (gitignored) - analyzed sample packages, unpacked
+  ELFs, and Roku-copyrighted build files kept for study only.

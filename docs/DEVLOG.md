@@ -1621,6 +1621,54 @@ not a sideload escape hatch.
 
 ---
 
+## 18ac. An NDK in a folder: headers, recipe, and the tarball's corpse
+
+Phase 2 of revndk set out to make "our own NDK" real as a documentation
+artifact, and it got there in one sitting - while the corpus hunt produced
+its own quiet archaeology.
+
+The pieces fell together from an unexpected direction. `cdoty/SuperPlayExtended`,
+a 2021 MIT-licensed game-engine port, had *preserved Roku's own makefiles*
+inside it: `Roku4.mk` and `rules.mk`, the IDK's build system, with the
+toolchain prefix (`arm-roku-linux-gnueabi`), the exact CPU flags
+(`-mcpu=cortex-a9 -mthumb`), the linker stanza, and the packaging
+invocation (`mksquashfs_roku -force-uid 499 -comp gzip`, plus a `paxctl`
+pass) - everything our unpacked demos had implied, now confirmed, written
+up clean-room in `tools/revndk/toolchain-recipe.md`. The same repo's
+`#include <roku/RokuInput.h>` line handed us the *true filename* of the
+one Roku header that mattered, so the reconstruction (`include/roku/RokuInput.h`)
+sits at its original path; alongside it, `fetch_khronos.py` vendors the
+stock Khronos `KHR/EGL/GLES2` headers that are, literally, the other 95%
+of the SDK. A community NDK, as a documentation object, now exists.
+
+Two discoveries refine the record. Roku's live developer-site config still
+carries the IDK's corpse: `roku.idk.enabled=false` and a bucket name
+(`toolkit.idk.bucket=roku-idk`) - the S3 bucket exists, and returns
+AccessDenied for every path including the old tarball; no wayback capture
+of the object either. And a contemporaneous third-party guide documents
+the tarball's full anatomy: samples `gles2 / remote / sfx / video /
+video-drm`, so the native surface was input + PCM audio + video (+ DRM
+hooks, which per our charter stay a no-go research area regardless). The
+seven-function `api_inventory.md` is accordingly amended: it is the
+graphics-sample subset, and the audio/video headers - like the tarball -
+are simply gone. The gate from §18ab now has its complete counterpart
+story: we can build the package, right down to uid 499 and the zlib
+chains, and know exactly where the platform stops listening.
+
+The corpus hunt's final honest result is negative and worth recording:
+the Wayback Machine holds no capture of the IDK download bucket, of any
+`squashfs.bin` sample beyond the shader demos, or of the tarball itself;
+Roku's S3 bucket still exists behind an AccessDenied wall; and the
+archived forum, while rich in build-system color (and confirmation that
+IDK binaries were never device-locked - sharing the file *was* the
+distribution model), yielded no preserved toolchain. `10.5.517-IDK.tar`
+apparently survives only in private downloads folders. What the record
+has instead is everything needed to rebuild the workflow from scratch -
+headers, ABI, flags, packaging - which is deliverable 1-3 done, and the
+tarball demoted from "collapses the project" to "a nice relic".
+
+---
+
 ## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.

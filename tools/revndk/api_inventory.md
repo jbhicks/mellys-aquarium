@@ -7,7 +7,12 @@ ET_EXEC, interpreter `/lib/ld-linux.so.3`).
 Full DT_NEEDED list of a Roku native app: `libc.so.6 libpthread.so.0
 librt.so.1 libdl.so.2 libstdc++.so.6 libEGL.so libGLESv2.so libz.so.1
 libRokuNDK.so libgcc_s.so.1`. The only Roku-written symbols are the seven
-`RokuInput*` calls below - graphics come from stock EGL/GLESv2.
+`RokuInput*` calls below - graphics come from stock EGL/GLESv2. Caveat,
+added after the fact: this inventory is the **graphics-sample** surface.
+The IDK tarball also shipped `sfx` (PCM sound effects), `video` and
+`video-drm` samples, so the complete native surface included Roku audio
+and video APIs beyond these seven functions (documented in the tarball's
+own docs, which are gone; the demo corpus here did not contain them).
 
 ---
 

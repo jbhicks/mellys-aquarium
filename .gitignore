@@ -24,6 +24,7 @@ tools/re/targets/
 tools/re/rea/ma3-snapshot
 tools/re/rea/*.json
 tools/revndk/apps/
+tools/revndk/idk-build/
 tools/re/rea/*.txt
 tools/re/rea/*.md
 tools/re/*.zip
