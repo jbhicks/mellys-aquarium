@@ -66,8 +66,9 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   built, tang 1425KiB). **Spotfin = GLB ghost** (open sheets, 4% fill, was
   never solid — see note 5). Interim ornate-standin art. fleet_studio12
   contact+gif in pilot/.
-- reef layout (spacing / natural blending) — A's arc; propose coordination +
-  offer a spacing probe (gap stats between bommie bases, edge-crossing rule).
+- reef layout (spacing / natural blending) — A's arc; DELIVERED spacing probe
+  `pilot/reef_spacing_probe.js` (baseline: 26 bommies, min gap 1.82, 0
+  touching — isolated-piece scattering; target stats in probe header).
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).
