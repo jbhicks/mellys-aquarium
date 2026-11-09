@@ -31,8 +31,33 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
 
 ## next
 - 12-frame playback A/B (pilot zip + `fishFrames()=12` variant) — quick, same rig.
-- film mode as a formal main.js hook (spec §5) — coordinates with A's reef/exporter arcs.
+- film mode as a formal main.js hook (spec §5 now carries the full measured recipe)
+  — coordinates with A's reef/exporter arcs; needs a claim + main.js rebase dance.
 - fish-shader.js / particles.js / fish.js extraction still queued behind the proof.
+- human eyes on the art-quality-round contact sheet (tang4) + the St/amplitude
+  aesthetic call (lively-as-shipped vs slower cruise gait).
+
+## entries
+- 22:0x **Art-quality round** (user: "dark and low pixel"). Diagnosed all of it
+  numerically: (1) live studio fish meanLum 77 vs production art 143 — film was
+  honest, the fish IS dark; film-only 3-light rig (fishcore-derived) lands art at
+  133/p95-196. (2) ACES missing from baker -> ported three's exact ACES+1.05+sRGB
+  from vendor source. (3) low pixel = 1600 samples=0 film + a BROKEN CONTACT
+  SHEET (cells sized from whole-strip => 5.4x stretch); re-filmed 3200x1800 +
+  fixed grid. (4) broadside filming hid the lateral wave (bends along view axis!)
+  -> re-filmed 24deg oblique, uAmp 0.615 (= fishcore SWIM_LABRIFORM 0.16L
+  continuity). tang4 = final pilot art; sim verified serving it byte-identical
+  (fishArtKiB 2679 distinct build).
+- 22:2x **Movement realism**: silhouette probe (motion_probe.py) deprecated for
+  wave metrics — measured the wrong axis (dorsal/ventral contours disagreed;
+  columns catch heave/pitch/fins, not the wave). motion3d_probe.js measures the
+  vertex deformation in the fish's own frame: tail A/L .154 (film) / .25
+  (default), wavelength 1.13L PASS, head rigid PASS, crest travel head->tail PASS
+  (slope -0.88 cyc/L = forward wave). St ~0.68 at channel rate == production
+  art's own gait (lively, not cruise-optimal) — human call, recorded in REPORT.
+- Lesson for INCIDENTS material: "the shader is the spec" — so measure the
+  shader's output geometry, not its projections. Probes must measure the native
+  frame of the thing being asserted about.
 
 ## entries
 - 21:2x–21:4x **Phase-10 method proof: PROVEN.** Pipeline built and run:

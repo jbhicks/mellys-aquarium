@@ -22,7 +22,25 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))  # repo root
-LINEAR2SRGB = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+# three's ACESFilmicToneMapping (main.js: ACES @ exposure 1.05, OutputPass) +
+# sRGB encode, formula taken verbatim from vendor/three.module.js
+# tonemapping_pars_fragment so the bake matches the live view byte-for-byte.
+# (GLSL mat3 is column-major -> rows below are the transposed columns.)
+EXPOSURE = 1.05
+ACES_IN = np.array([[0.59719, 0.35458, 0.04823],
+                    [0.07600, 0.90834, 0.01566],
+                    [0.02840, 0.13383, 0.83777]])
+ACES_OUT = np.array([[1.60475, -0.53108, -0.07367],
+                     [-0.10208, 1.10813, -0.00605],
+                     [-0.00327, -0.07276, 1.07602]])
+
+def aces_then_srgb(rgb01):
+    c = rgb01 * (EXPOSURE / 0.6) @ ACES_IN.T
+    a = c * (c + 0.0245786) - 0.000090537
+    b = c * (0.983729 * c + 0.4329510) + 0.238081
+    c = np.clip(a / b, 0.0, None) @ ACES_OUT.T
+    c = np.clip(c, 0.0, 1.0)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
 
 # copied from tools/fish-render/make_sheets.py (premultiplied Lanczos) so the
 # pilot and the production baker downscale byte-identically
@@ -63,10 +81,10 @@ def main():
     for k in range(a.frames):
         p = os.path.join(a.shots, f'{a.prefix}{k}.png')
         im = Image.open(p).convert('RGBA')
-        a.arr = arr = np.asarray(im).astype(np.float32)
-        # the RT read is linear light (no OutputPass applied); sRGB-encode rgb
-        lin = arr[..., :3] / 255.0
-        srgb = (LINEAR2SRGB(lin) * 255).round().clip(0, 255).astype('uint8')
+        arr = np.asarray(im).astype(np.float32)
+        # the RT read is linear light (no tone map applied on write); ACES +
+        # sRGB exactly as the live OutputPass does
+        srgb = (aces_then_srgb(arr[..., :3] / 255.0) * 255).round().clip(0, 255).astype('uint8')
         im = Image.fromarray(np.dstack([srgb, arr[..., 3].astype('uint8')]), 'RGBA')
         fr_list.append(im)
         hashes.append(hashlib.md5(im.tobytes()).hexdigest()[:8])
@@ -76,9 +94,10 @@ def main():
         boxes.append(bb + [len(xs)])
         union = [min(union[0], bb[0]), min(union[1], bb[1]), max(union[2], bb[2]), max(union[3], bb[3])]
     distinct = len(set(hashes))
+    FW, FH = fr_list[0].size
     pad = 10
     box = (max(0, union[0] - pad), max(0, union[1] - pad),
-           min(1600, union[2] + pad + 1), min(900, union[3] + pad + 1))
+           min(FW, union[2] + pad + 1), min(FH, union[3] + pad + 1))
     cropped = [im.crop(box) for im in fr_list]
 
     # 2. master film strip (capture res)
@@ -100,10 +119,11 @@ def main():
     s12 = write_r_l(sheet12, 'tang_studio12')
     s6 = write_r_l(strip(small[::2]), 'yellow_tang_studio')
 
-    # 4. contact sheet for human review
-    cw, ch = master.size
-    scale = 0.45
-    tw, th = int(cw * scale), int(ch * scale)
+    # 4. contact sheet for human review (per-CELL size — master.size is the
+    # whole 12-frame strip; using it for cells stretched every frame 5x)
+    cellw, cellh = master.size[0] // len(cropped), master.size[1]
+    tw = 380
+    th = int(cellh * tw / cellw)
     grid = Image.new('RGBA', ((tw + 8) * 4, (th + 8) * 3), (40, 46, 56, 255))
     chk = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
     ca = np.zeros((th, tw, 4), np.uint8); ca[((np.arange(th)[:, None] // 12) + (np.arange(tw)[None, :] // 12)) % 2] = (200, 200, 200, 255)

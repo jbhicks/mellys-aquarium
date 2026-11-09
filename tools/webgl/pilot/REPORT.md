@@ -36,6 +36,47 @@ to retire.
   **~10–20 MB download** — a comfortable first-run fetch, invisible against
   the 4 MB zip gate (skinny installer unaffected).
 
+## Art-quality round (22:0x, after human review of the first pilot)
+
+Verdict on the first contact sheet: *"kind of dark and low pixel"* — both real,
+both fixed and measured:
+
+| defect | root cause (measured) | fix | result |
+|---|---|---|---|
+| dark | studio fish lit for the tank: live-view fish meanLum **77** vs production art **143** — the film was honest, the studio fish genuinely dark | film-only 3-light rig (fishcore-derived): key `0xffede0` x1.2 dir(-9,26,12), fill `0xbfe4ff` x0.5 toward cam, hemi `0x9fd8ff/0x5a6a50` x0.5 | film art meanLum **133**, p95 196 (production 143/208) |
+| tone | RT captures skip ACES (three applies tone mapping only on canvas output) | baker ports three's ACESFilmic + exposure 1.05 + sRGB verbatim from `vendor/three.module.js` | film = live look (±rounding) |
+| low pixel #1 | capture at 1600px, `samples=0` (MSAA poisons readback on this driver) | supersample by resolution: **3200×1800** film RT, baker Lanczos 12× | 12 px captured per runtime px |
+| low pixel #2 | **the contact sheet itself was broken** — cell size taken from the whole-strip size → 5.4× horizontal stretch | per-cell grid math | clean 380px cells |
+| static feel | filmed **broadside**: the lateral wave runs along the view axis — invisible! | film **24° oblique** (production art does the same: fishcore "tail visibly turns and catches the light") | wave projects into the image |
+
+Continuity: filmed with `uAmp=0.615` → tail amplitude **0.154 L ≈ fishcore's
+own `SWIM_LABRIFORM amp=0.16 L`** for tangs (studio default uAmp=1 gives
+0.25 L — too energetic vs the shipped art). Studio cell is 93 px tall vs
+production 108 — the filmed tang reads ~14% shorter; normalize cell height in
+the library baker if that shows on device.
+
+## Movement realism — mathematically tested (motion3d_probe.js)
+
+The silhouette wave probe (motion_probe.py) is **deprecated for wave metrics**:
+a broadside/oblique fish bends in a plane nearly edge-on to the lens, so
+column centroids measure heave/pitch/fin-envelope, not the wave (dorsal and
+ventral contours returned contradictory "directions" — the tell). The 3D probe
+replicates the vertex deformation and measures the spine in the fish's own
+frame. Tang results:
+
+| metric | filmed | real-fish window | verdict |
+|---|---|---|---|
+| tail amplitude A/L | 0.154 (film) / 0.25 (studio default) | 0.05–0.12 sustained | lively by design — matches shipped art's 0.16 |
+| wavelength | **1.13 L** | 0.8–1.3 | PASS (and == fishcore's 1.1) |
+| head stiffness | 0.000 | <0.25 | PASS (rigid head) |
+| wave direction | phase slope −0.88 cyc/L → crests run nose→tail | head→tail | PASS — a true traveling wave |
+| Strouhal @ channel rate (2.2 Hz) | ~0.68 | 0.25–0.4 cruise | same as production art (same amp + same `animPh` law) — the channel's gait has always been "lively", not efficiency-cruising; changing it is a human aesthetic call |
+
+So: the filmed cycle *is* a physically correct traveling wave (direction,
+wavelength, head stiffness); its amplitude/playback rate inherit the product's
+established energetic gait rather than hydrodynamic optimum — both options
+(film at lower uAmp / slow `animPh`) are recorded here, neither taken silently.
+
 ## Studio film mode — what it actually takes (learned this run)
 
 1. The page's canvas is `alpha:false` — **film captures must render to an RGBA
@@ -48,14 +89,16 @@ to retire.
    `window.setPhase(p)` defaults to fish 0, which is not the tang (silent
    identical frames; caught by the coverage probe).
 
-## Caveats (honest ledger)
+## Caveats (honest ledger, updated in the art-quality round)
 
-- The pilot was filmed **without the composer chain** (no GTAO/OutputPass;
-  direct render, sRGB re-encode). Fidelity vs the live view is close but the
-  formal film mode should render the composer passes into the RT.
-- Fins' membrane flutter and caustic dapple are frozen at `uTime=0` in these
-  frames; a library cycle should film at a live `uTime` (flutter visible in
-  the strip = §18ad witness list applied to baked art).
+- ~~pilot filmed without composer chain~~ → film path is now **specified**: direct
+  scene→RT (linear) + ACES/sRGB baker; the GTAO pass is deliberately excluded
+  (baked art is the fish, not the tank's occlusion). Film rig lights listed in
+  the art-quality round above.
+- Fins' membrane flutter rides on `uPhase` (visible across the cycle); caustic
+  dapple is frozen at `uTime=0` — a library cycle may still want live uTime.
+- Cell height 93 vs production 108 px (see art-quality round) — decide at
+  library-baker stage.
 - One cycle, one depth, one direction; turns/speed variants untouched (they
   already exist as separate production art — `turn_*.png`).
 - brs-engine on desktop ≠ the stick (caustic-alpha caveat in DEVLOG stands);

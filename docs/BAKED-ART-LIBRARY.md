@@ -68,14 +68,26 @@ falls back to built-in", never as fatal — mirrors the existing
 
 ## 5. Studio film mode (the branch's side of the contract)
 
-Formalize what the pilot improvised (see REPORT §"film mode"):
-`window.filmMode(speciesId, {cycles, framesPerCycle, speed, resolution})` in
-`main.js` — render scene minus rig to an RGBA RT (linear readback; bake does
-sRGB), pin per-fish `uPhase`, live `uTime` so flutter/caustics are *in* the
-cycle, loop `cycles × speeds`, POST frames to the shot server with structured
-names `<slot>-<species>-c<k>-f<i>`. Then `pilot_bake.py` grows into
-`film2library.py`: master strips + runtime strips + manifest + sha256 + a
-simulator zip (the pilot's `make_pilot_zip.py --studio --hour` is the seed).
+Formalize what the pilot improvised and the art-quality round measured
+(see REPORT §"film mode" + §"Art-quality round"). The proven recipe: render
+scene-minus-rig to an RGBA RT (`samples=0`, linear readback) at **2x final
+master resolution**; hide fog/background; stage the fish **~24deg oblique**
+(the lateral wave must project into the image - broadside films look static);
+set **`uAmp` to the species' fishcore swim amplitude** (tang: 0.615 ->
+0.154 L ~= `SWIM_LABRIFORM amp 0.16`); pin per-fish `uPhase`; enable the
+**film key rig** (key `0xffede0` x1.2 from upper-left-toward-cam, fill
+`0xbfe4ff` x0.5 frontal, hemi `0x9fd8ff/0x5a6a50` x0.5 - brings film art to
+production luminance; the live rig alone measures ~30% under shipped art).
+The baker applies three's ACESFilmic + exposure 1.05 + sRGB verbatim.
+`window.filmMode(speciesId, opts)` in
+`main.js` should loop `cycles x speeds`, POST frames to the shot server with
+structured names `<slot>-<species>-c<k>-f<i>`. Then `pilot_bake.py` grows into
+`film2library.py`: master strips + runtime strips (normalized to production
+cell height) + manifest + sha256 + a simulator zip (the pilot's
+`make_pilot_zip.py --studio --hour` is the seed). Kinematics gate per species:
+`pilot/motion3d_probe.js` (amplitude / wavelength / direction vs the fishcore
+swim parameters - silhouette probes cannot see the lateral wave, don't use
+them for that).
 
 ## 6. Witness gates for baked art
 
