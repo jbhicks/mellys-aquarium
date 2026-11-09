@@ -1,11 +1,11 @@
 # WebGL coordination
 
-last_commit: 50fd46a (webgl: bake Roku sprite sheets from WebGL frames, add spotfin species) on feat/webgl-live, pushed to origin
+last_commit: 08000ad (webgl: transparent bake bg + closer camera + frame alignment - sharp sprite sheets) on feat/webgl-live, pushed to origin
 module refactor: COMPLETE — committed as 986d1a8. main.js now uses `createWater()` (water.js) and `buildCorals()` (coral.js).
-bake pipeline: COMPLETE — tools/webgl/main.js has `?bake=<species>` mode that auto-captures 6 swim-phase frames and POSTs them to shot_server (:8082). tools/webgl/bake_sheets.py downscales to TARGET_W and writes images/fish/<species>_r.png + _l.png. All 7 WebGL species baked: yellow, convict, achilles, humuhumu, parrot, butterfly, spotfin. Sheets copied to Roku naming (yellow_tang, convict_tang, achilles_tang, humuhumu, parrotfish, raccoon_butterfly) + spotfin added to source/main.brs fishCatalog.
+bake pipeline: COMPLETE — tools/webgl/main.js bake mode: transparent scene background (scene.background=null), camera moved closer (0,0.3,5), 1920x1080 canvas so the fish fills the frame. tools/webgl/bake_sheets.py crops each frame to the fish's non-transparent bbox and aligns all frames by vertical centre before downscaling — no more bounce, no more low-res padding. All 7 WebGL species re-baked with sharp, properly-aligned sheets. Sheets copied to Roku naming + spotfin in fishCatalog.
 server: serve.py :8081 (PID 14748, listening), shot_server.py :8082 (PID 19640, listening) — serve.py has no-store; refresh picks up working-tree changes.
-branch: feat/webgl-live (pushed to origin, at 50fd46a)
-channel zip: dist/aquarium.zip 3.34 MB — built, NOT deployed (Roku not on LAN; TV USB-powered, turn on TV and rerun deploy_roku.py).
+branch: feat/webgl-live (pushed to origin, at 08000ad)
+channel zip: dist/aquarium.zip 2.93 MB — built, synced to simulator at http://127.0.0.1:8665/, NOT deployed to physical Roku (TV off)
 blocked_by: Roku deploy — Melly's 3830R not on LAN (TV off)
 next: Turn on LG TV, run `python tools/deploy_roku.py`, then `POST /launch/dev`, check fps on port 8085. Remaining HANDOFF §11: fix exporter conventions (humuhumu -Z nose, parrotfish nose: left), then real 3D reef.
 agent_on_duty: kilo (2026-11-09 session — bake pipeline complete, zip built, deploy pending TV power)

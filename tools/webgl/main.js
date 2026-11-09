@@ -43,10 +43,10 @@ const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '6', 10);
 let bakeFish = null;
 
 const scene = new THREE.Scene();
-// bake mode renders on a transparent background so the fish can be isolated
-// from the water for sprite-sheet extraction; live mode uses the water colour
-scene.background = BAKE_ID ? null : new THREE.Color(0x0a4a6e);
-scene.fog = BAKE_ID ? null : new THREE.FogExp2(0x0a4a6e, 0.010);
+// the fog colour matches the backdrop's horizon exactly, so the far edge of
+// the sand dissolves into the water instead of drawing a line across the tank
+scene.background = new THREE.Color(0x0a4a6e);
+scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);
 // tilted down over the reef: the sand and the colonies carry the frame, and
@@ -59,12 +59,14 @@ camera.lookAt(0, -1.4, -8);
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(Math.min(devicePixelRatio, 2));
 composer.addPass(new RenderPass(scene, camera));
-const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight,
-  undefined,
-  { radius: 0.55, distanceExponent: 1.0, thickness: 1.8, scale: 1.0, samples: 16, distanceFallOff: 1.0 },
-  { radius: 4, radiusExponent: 1.0, lumaPhi: 10, depthPhi: 2, normalPhi: 3, samples: 16, rings: 2 });
-gtao.output = GTAOPass.OUTPUT.Default;
-composer.addPass(gtao);
+if (!BAKE_ID) {
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight,
+    undefined,
+    { radius: 0.55, distanceExponent: 1.0, thickness: 1.8, scale: 1.0, samples: 16, distanceFallOff: 1.0 },
+    { radius: 4, radiusExponent: 1.0, lumaPhi: 10, depthPhi: 2, normalPhi: 3, samples: 16, rings: 2 });
+  gtao.output = GTAOPass.OUTPUT.Default;
+  composer.addPass(gtao);
+}
 composer.addPass(new OutputPass());
 
 // ---- water: light rig, backdrop, sand, caustics, distant backgrounds ------
@@ -77,8 +79,12 @@ if (!BAKE_ID) {
   backdrop = water.backdrop;
   topSun = water.topSun;
 } else {
-  shared = { uTime: { value: 0 }, uCaustic: { value: 0 } };
+  shared = { uTime: { value: 0 }, uCaustic: null };
   texLoader = new THREE.TextureLoader();
+  // dummy 1x1 white texture for the caustic sampler (bake mode has no caustic pass)
+  const dummy = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, THREE.RGBA);
+  dummy.needsUpdate = true;
+  shared.uCaustic = { value: dummy };
 }
 window.__backdrop = backdrop;
 window.__scene = scene;
