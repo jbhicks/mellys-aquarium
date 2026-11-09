@@ -35,6 +35,13 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 document.body.appendChild(renderer.domElement);
 
+// bake mode: ?bake=<species_id> isolates one species, centred, paused,
+// phase-controllable via window.setPhase()/window.grab() for sprite-sheet extraction.
+const URL_PARAMS = new URLSearchParams(location.search);
+const BAKE_ID = URL_PARAMS.get('bake');
+const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '6', 10);
+let bakeFish = null;
+
 const scene = new THREE.Scene();
 // bake mode renders on a transparent background so the fish can be isolated
 // from the water for sprite-sheet extraction; live mode uses the water colour
@@ -61,14 +68,25 @@ composer.addPass(gtao);
 composer.addPass(new OutputPass());
 
 // ---- water: light rig, backdrop, sand, caustics, distant backgrounds ------
-const water = createWater(scene, renderer);
-const { shared, texLoader, backdrop, topSun } = water;
+// bake mode skips the scenery so only the fish renders on a transparent bg
+let water = null;
+if (!BAKE_ID) {
+  water = createWater(scene, renderer);
+}
+const shared = water ? water.shared : { uTime: { value: 0 }, uCaustic: { value: 0 } };
+const texLoader = water ? water.texLoader : null;
+const backdrop = water ? water.backdrop : null;
+const topSun = water ? water.topSun : null;
 window.__backdrop = backdrop;
 window.__scene = scene;
 window.__camera = camera;
 
 // ---- reef: coral kit, bommies, specks -------------------------------------
-const { coralHeads, swayers } = buildCorals(scene);
+let coralHeads = [];
+let swayers = [];
+if (!BAKE_ID) {
+  ({ coralHeads, swayers } = buildCorals(scene));
+}
 
 
 
@@ -384,10 +402,11 @@ scene.add(snow);
 // spawn just off-screen, cross the tank and leave; the Roku behaviour set
 // (schooling, burst-and-glide, curiosity, grazing, fear, dashes) runs on top.
 const SPECIES = [
-  { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true },
-  { id: 'convict',  glb: 'yellow_tang',  len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true,
+  // bob = whole-body vertical oscillation (shader); tangs read bouncy at 0.026, tuned down
+  { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
+  { id: 'convict',  glb: 'yellow_tang',  len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012,
     skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
-  { id: 'achilles', glb: 'yellow_tang',  len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true,
+  { id: 'achilles', glb: 'yellow_tang',  len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6, flip: true },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
@@ -404,16 +423,6 @@ const GLB = {
   copperband: '/tools/fish-3d/models/copperband_butterflyfish.glb',
   spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
 };
-
-// bake mode: ?bake=<species_id> isolates one species, centred, paused,
-// phase-controllable via window.setPhase()/window.grab() for sprite-sheet
-// extraction. The Roku channel bakes six frames per species; this mode films
-// the live swim at each phase so the sheets and the WebGL fish are the same
-// animal. ?frames=N overrides the frame count.
-const URL_PARAMS = new URLSearchParams(location.search);
-const BAKE_ID = URL_PARAMS.get('bake');
-const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '6', 10);
-let bakeFish = null;
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can
 // collect frames without needing to read them from the isolated JS world.
@@ -540,6 +549,7 @@ function injectFishShader(mat, uniforms, flip) {
     shader.uniforms.uPivot = uniforms.uPivot;
     shader.uniforms.uLen = uniforms.uLen;
     shader.uniforms.uAmp = uniforms.uAmp;
+    shader.uniforms.uBob = uniforms.uBob || { value: 0.026 };
     shader.uniforms.uFlip = { value: flip ? 1.0 : 0.0 };
     shader.uniforms.uTime = shared.uTime;
     shader.uniforms.uCaustic = shared.uCaustic;
@@ -550,6 +560,7 @@ function injectFishShader(mat, uniforms, flip) {
         uniform vec3 uPivot;
         uniform float uLen;
         uniform float uAmp;
+        uniform float uBob;
         uniform float uFlip;
         uniform float uSpd;
         varying float vFin;
@@ -566,7 +577,7 @@ function injectFishShader(mat, uniforms, flip) {
         vec3 transformed = vec3(position);
         transformed.x += amp * sin(6.2831853 * (ph - 0.80 * s - lag));
         transformed.y += tail * sin(6.2831853 * (ph - 0.90 * s - lag * 0.6))
-                       + 0.026 * uLen * sin(6.2831853 * ph);
+                       + uBob * uLen * sin(6.2831853 * ph);
         // pitch lean about the body axis, then the yaw breathing
         vec3 q = transformed - uPivot;
         float thp = radians(2.1) * sin(6.2831853 * (ph + 0.12));
@@ -634,11 +645,13 @@ function makeFish(spec, prep, o) {
     // tailbeat amplitude follows the fish's speed: a hovering fish barely
     // moves its tail, a cruising or fleeing one beats hard
     uAmp: { value: 1.0 },
+    // whole-body vertical bob (tangs felt bouncy at 0.026)
+    uBob: { value: spec.bob != null ? spec.bob : 0.026 },
     // live speed, so the shader can flutter the fins harder in a dash
     uSpd: { value: 1.0 },
   };
   let skin = prep.map;
-  if (spec.skin) {
+  if (spec.skin && texLoader) {
     skin = texLoader.load(spec.skin);
     skin.colorSpace = THREE.SRGBColorSpace;
     skin.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -742,12 +755,24 @@ async function boot() {
     });
     fleet.push(bakeFish);
     paused = true;
-    // frame the camera on the single fish
-    camera.position.set(0, 2.2, 11);
-    camera.lookAt(0, 0, -4);
+    // frame the camera on the single fish; bake mode moves closer so the fish
+    // fills the frame for maximum sprite-sheet resolution
+    if (BAKE_ID) {
+      camera.position.set(0, 0.3, 5);
+      camera.lookAt(0, 0, -4);
+    } else {
+      camera.position.set(0, 2.2, 11);
+      camera.lookAt(0, 0, -4);
+    }
     camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-    composer.setSize(innerWidth, innerHeight);
+    // bake mode renders at a fixed high resolution so the fish fills the canvas
+    if (BAKE_ID) {
+      renderer.setSize(1920, 1080, false);
+      composer.setSize(1920, 1080);
+    } else {
+      renderer.setSize(innerWidth, innerHeight);
+      composer.setSize(innerWidth, innerHeight);
+    }
     window.__dbg = {
       fish: 1, species: [spec.id],
       verts: prep.geo.attributes.position.count,
