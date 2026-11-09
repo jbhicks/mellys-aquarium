@@ -506,7 +506,15 @@ build):
 - PR #6's body only describes v0.8.0.
 
 **Housekeeping:**
-- `main` has a divergent v0.4.1 commit (§3).
+- Branches: cleaned 2026-11-08. 17 fully-merged v0.x-era branches were
+  deleted from the remote. What remains besides `main` is 7 **fossil**
+  branches whose work was deliberately never merged (v0.18.0-era creature
+  prototypes - hermit crab, menpachi, moray, baited hook, octopus
+  smoothing - and `poc/fish-mesh`, the tang-mesh POC that spawned
+  `tools/fish-3d/`). They are kept as drafts; the ideas live on as
+  ROADMAP candidates. `main` is the single source of truth - point new
+  agents there, starting with this file.
+- The divergent v0.4.1 commit on `main` (§3) is history, not a hazard.
 - `tools/fish-photo/visitors/out/` (about 1.3 MB of truecolor intermediates)
   is committed. It could be gitignored and regenerated.
 
