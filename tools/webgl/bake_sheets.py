@@ -55,6 +55,37 @@ def capture_url(species):
     return f'http://127.0.0.1:8081/tools/webgl/index.html?v=66&bake={species}'
 
 
+def bbox_alpha(im, thr=8):
+    """Bounding box of non-transparent pixels (alpha > thr). Returns (l, t, r, b) or None."""
+    a = np.asarray(im.convert('RGBA'))[..., 3]
+    ys, xs = np.where(a > thr)
+    if len(xs) == 0:
+        return None
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def crop_and_align(frames, pad=4):
+    """Crop each frame to its non-transparent bbox, then align all frames by
+    their vertical centre and pad to a common size. Returns (aligned, fw, fh)."""
+    bboxes = [bbox_alpha(fr) for fr in frames]
+    if any(b is None for b in bboxes):
+        raise ValueError('a frame has no non-transparent pixels - check the capture')
+    crops = [fr.crop(b) for fr, b in zip(frames, bboxes)]
+    maxw = max(c.width for c in crops)
+    maxh = max(c.height for c in crops)
+    fw = maxw + 2 * pad
+    fh = maxh + 2 * pad
+    aligned = []
+    for c in crops:
+        canvas = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+        # centre the cropped fish horizontally and vertically in the slot
+        ox = (fw - c.width) // 2
+        oy = (fh - c.height) // 2
+        canvas.paste(c, (ox, oy))
+        aligned.append(canvas)
+    return aligned, fw, fh
+
+
 def bake_species(species, frames=FRAMES):
     """Read raw captured frames, downscale, write _r.png and _l.png sheets."""
     # gather raw frames: bake_<species>_<phase>.png where phase is 0..(frames-1)
@@ -66,16 +97,20 @@ def bake_species(species, frames=FRAMES):
             return False
         raw.append(Image.open(p).convert('RGBA'))
 
-    tw_key = BAKE_TO_TARGET.get(species, species)
-    tw = TARGET_W.get(tw_key, raw[0].width)
-    frames_ds = [downscale(fr, tw) for fr in raw]
-    fw, fh = frames_ds[0].size
+    # crop each frame to the fish bbox and align vertically so the swim wave
+    # doesn't make the fish bounce between sheet frames
+    aligned, fw, fh = crop_and_align(raw)
 
-    sheet = Image.new('RGBA', (fw * frames, fh), (0, 0, 0, 0))
-    left = Image.new('RGBA', (fw * frames, fh), (0, 0, 0, 0))
+    tw_key = BAKE_TO_TARGET.get(species, species)
+    tw = TARGET_W.get(tw_key, aligned[0].width)
+    frames_ds = [downscale(fr, tw) for fr in aligned]
+    fw_ds, fh_ds = frames_ds[0].size
+
+    sheet = Image.new('RGBA', (fw_ds * frames, fh_ds), (0, 0, 0, 0))
+    left = Image.new('RGBA', (fw_ds * frames, fh_ds), (0, 0, 0, 0))
     for i, fr in enumerate(frames_ds):
-        sheet.paste(fr, (i * fw, 0))
-        left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * fw, 0))
+        sheet.paste(fr, (i * fw_ds, 0))
+        left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * fw_ds, 0))
 
     os.makedirs(DEST, exist_ok=True)
     for suffix, im in (('r', sheet), ('l', left)):
@@ -83,8 +118,8 @@ def bake_species(species, frames=FRAMES):
         im.save(p, optimize=True)
         print(f'  wrote {p} ({os.path.getsize(p)/1024:.0f} KB)')
 
-    decoded = fw * fh * frames * 4 / 2**20
-    print(f'  {species}: {fw}x{fh} x{frames}, decoded ~{decoded:.2f} MiB')
+    decoded = fw_ds * fh_ds * frames * 4 / 2**20
+    print(f'  {species}: {fw_ds}x{fh_ds} x{frames}, decoded ~{decoded:.2f} MiB')
     return True
 
 

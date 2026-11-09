@@ -36,10 +36,10 @@ renderer.shadowMap.type = THREE.VSMShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-// the fog colour matches the backdrop's horizon exactly, so the far edge of
-// the sand dissolves into the water instead of drawing a line across the tank
-scene.background = new THREE.Color(0x0a4a6e);
-scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
+// bake mode renders on a transparent background so the fish can be isolated
+// from the water for sprite-sheet extraction; live mode uses the water colour
+scene.background = BAKE_ID ? null : new THREE.Color(0x0a4a6e);
+scene.fog = BAKE_ID ? null : new THREE.FogExp2(0x0a4a6e, 0.010);
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);
 // tilted down over the reef: the sand and the colonies carry the frame, and
