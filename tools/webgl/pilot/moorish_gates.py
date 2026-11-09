@@ -4,11 +4,12 @@ Gate 2 = nose side via body-depth envelope (pilot/nose_probe.py method).
 Gate 3 = solidity: core-body row fill (spotfin ghost lesson: a sheet that is
 mostly rays/outline is not a fish)."""
 import os
+import sys
 import numpy as np
 from PIL import Image
 
 SHOTS = os.path.join(os.path.dirname(__file__), '..', 'shots')
-P = 'B-pilot-moorish-f'
+P = sys.argv[1] if len(sys.argv) > 1 else 'B-pilot-moorish-f'
 K = 12
 
 heads, tails, areas, Ls = [], [], [], []

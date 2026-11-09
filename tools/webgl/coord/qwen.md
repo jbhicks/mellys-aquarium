@@ -125,7 +125,39 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   zero FAILED) - moorish spawn is weight-random, witness line pending.
   Turn sheets stay fishcore per the fleet-round pattern (filmed turns = open
   task). Puffer GLB = 9-mesh 3.1M-idx rework territory; anthias GLB untextured
-  clay - both honestly stay fishcore until sculpt work.
+  clay - both honestly stay fishcore until sculpt work. [SUPERSEDED next round:
+  the FISH_GLTF loft exports replaced both - see below; moorish art-set build
+  later witnessed on :8666: "built moorish idol ... 2942KiB", zero FAILED.]
+- **LOFT BATCH - 5 SPECIES FILMED + PROMOTED (03:4x-04:3x)**: closed the
+  "all fish photo-real" goal with our OWN geometry for every filmable species.
+  Exported loft GLBs via `render_fish.py` FISH_GLTF=1 FISH_GLTF_ONLY=1 (Blender
+  5.2, same pipeline that made the moorish sculpt) for raccoon/ornate/saddle/
+  anthias/puffer/cleaner - `pilot/glb_probe.py`: all single-mesh, COLOR_0+
+  TEXCOORD_0+embedded skin, 89k-205k verts, no ghost geometry (spotfin lesson
+  applied BEFORE booking studio time). `pilot/loft_nose_gate.py` reads the
+  COLOR_0 s-channel (s=0 IS the nose by exporter construction) - all 7 loft
+  GLBs nose +Z, moorish convention, no flip: authoritative nose proof.
+  Added 5 SPECIES+GLB rows to main.js (claim c45513d). Filmed per spec 5 with
+  PER-SPECIES fishcore amps (uAmp = tools/fish-render/species.py amp / 0.26):
+  raccoon/ornate labriform 0.615, saddle 0.538, anthias carangiform 0.654,
+  puffer balistiform 0.269. 12 negatives each, all POST 200. GATES: head heave
+  0.0258-0.0293 L all <=0.03 (the real bounce gate); solid fills (raccoon
+  0.74-0.78, ornate 0.90-0.93, saddle 0.80-0.88, anthias 0.50-0.55 slim-but-
+  real, puffer 0.62-0.66); geometry nose proofs (+Z -> +X) recorded for
+  raccoon/ornate/puffer. Sail-fin tail/head flags (raccoon 2.26, ornate 1.43)
+  are the documented fin-flutter confounder - species truth like the moorish
+  streamer, not a defect. CLEANER STAYS FISHCORE: its catalog cell is 26 px,
+  filming is pointless at that size (honest exception, not a gap).
+  Baked at catalog cell widths (105/100/130/75/90) - `loft_batch_audit.py`:
+  every sheet 12 distinct cells, L/R byte-mirror 1.0000, straight alpha clean
+  (opaque-on-hidden 0), drift <=8 px. Lum +3..+27 vs fishcore refs (studio
+  light brighter than the flat fishcore era - human verdict via contact sheets
+  pending). Promoted all 10 PNGs to images/fish/, rebuilt control zip (6.0 MB),
+  :8666 reload: raccoon (1770KiB) + anthias (674KiB) art sets built from the
+  promoted bytes, startup 33 fps, zero engine FAILED. ornate/saddle/puffer sets
+  build on their lazy first spawn - churn witness pending, same as moorish was
+  (which DID get witnessed this round). Studio-fleet noseDotVel for the new
+  species still pending spawn (engine law verified 0.996 fleet-wide).
 - film-mode as formal main.js hook (converge both bake paths — note below).
 - fish-shader.js / particles.js / fish.js extractions still queued.
 - human calls pending: gait liveliness (lively-as-shipped vs cruise).

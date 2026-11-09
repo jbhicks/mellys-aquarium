@@ -425,6 +425,13 @@ const SPECIES = [
   // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
   // skin texture embedded) - it films exactly like the tang family
   { id: 'moorish',  glb: 'moorish',     len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
+  // loft-pipeline sculpts for the rest of the photo-real fleet (FISH_GLTF
+  // export of render_fish.py bodies: COLOR_0 aFish + embedded skin, nose +Z)
+  { id: 'raccoon',  glb: 'raccoon',     len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
+  { id: 'ornate',   glb: 'ornate',      len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
+  { id: 'saddle',   glb: 'saddle',      len: [3.4, 4.2], speed: [2.2, 3.1], group: [1, 1], school: 0.1,  band: [-3.0, 0.2], z: [-6, 5],   graze: 0.6,  herb: true, bob: 0.012 },
+  { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010 },
+  { id: 'puffer',   glb: 'puffer',      len: [2.6, 3.1], speed: [1.1, 1.7], group: [1, 1], school: 0.0,  band: [-3.2, -0.5], z: [-5, 6],  graze: 0.5,  bob: 0.006 },
 ];
 
 const GLB = {
@@ -437,6 +444,13 @@ const GLB = {
   spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
   // our own loft pipeline sculpt: COLOR_0 aFish + embedded skin (8.9MB full-res)
   moorish: '/tools/fish-3d/build/gltf/moorish_idol.glb',
+  // loft-pipeline rest-pose exports (render_fish.py FISH_GLTF) for the rest of
+  // the photo-real fleet — same conventions as moorish: nose +Z, embedded skin
+  raccoon: '/tools/fish-3d/build/gltf/raccoon_butterfly.glb',
+  ornate: '/tools/fish-3d/build/gltf/ornate_butterfly.glb',
+  saddle: '/tools/fish-3d/build/gltf/saddle_wrasse.glb',
+  anthias: '/tools/fish-3d/build/gltf/anthias.glb',
+  puffer: '/tools/fish-3d/build/gltf/stripebelly_puffer.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can

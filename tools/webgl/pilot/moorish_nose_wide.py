@@ -6,11 +6,12 @@ a broad warm fan at the rear of the BODY. Measure R-B warmth in 20%-wide
 windows at strong alpha and locate the centroid of warmth along x.
 Warmth is scale-free, so linear-dark negatives are fine."""
 import os
+import sys
 import numpy as np
 from PIL import Image
 
 SHOTS = os.path.join(os.path.dirname(__file__), '..', 'shots')
-P = 'B-pilot-moorish-f'
+P = sys.argv[1] if len(sys.argv) > 1 else 'B-pilot-moorish-f'
 
 for k in (0, 6):
     a = np.asarray(Image.open(os.path.join(SHOTS, f'{P}{k}.png')).convert('RGBA'))
