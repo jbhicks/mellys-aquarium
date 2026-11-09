@@ -28,7 +28,14 @@ hits friction without adding an entry here has let the strategy rot.
    absent or elsewhere (contributing to the `~/roku-aquarium` ghost clone).
    → AGENTS.md carries only facts that age slowly; volatile state lives on
    BOARD.md, kept honest by the duty rotation.
-6. **Near-miss: server etiquette.** v1 protocol said "restart serve.py after
+6. **Slot separation proven, then the blind spot.** First run of v2: A pushed
+   `986d1a8`…`af44426` (refactor finished, spotfin as 7th species, 18-fish
+   fleet) and *ratified B's task claims in prose* while B set up its worktree —
+   no file collision at all. Then slot B's page 404'd every fish: worktrees
+   contain only tracked files, and the GLBs (fish + `assets/reef/` scans) are
+   git-ignored build artifacts living only in slot A's tree. → §2 asset
+   bootstrap step; protocol v2.1.
+7. **Near-miss: server etiquette.** v1 protocol said "restart serve.py after
    every push" — with two servers and two readers that is one agent killing
    another's measurement mid-diff. Fact: no restart is needed for page files
    at all (`no-store`). → §4: your port, your server, refresh-only.

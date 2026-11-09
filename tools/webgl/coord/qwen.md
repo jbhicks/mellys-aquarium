@@ -11,9 +11,16 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   my two files committed as `e2d415e`, main.js wiring begun. Verified A's WIP
   live: 26 corals, fleet ok, 0 console errors. Lane-claim committed `fcfe61f`.
 - 21:05 protocol v2 written (coord/), AGENTS.md rewritten, COORDINATION.md
-  frozen as pointer. Moved own work to slot-B worktree; :8091 server started
-  from it. :8081 untouched — A keeps duty.
+  frozen as pointer, `baea712` pushed.
+- 21:0x A completed everything claimed against them while docs were being
+  written: refactor `986d1a8`, cache-bump `2e86eff`, spotfin `4e2c119`, and
+  ratified B's claims in COORDINATION — v2's claim discipline works. DUTY
+  stays A.
+- 21:1x slot B live: worktree aquarium-qwen @ baea712, serve.py :8091
+  (PID 48744), browser tab own. First probe: all fish 404 — ignored assets
+  are not in a worktree; copied fish-3d + webgl/assets (robocopy) → 18 fish
+  swimming on :8091, reef scans OK. Protocol bumped v2.1 (bootstrap step).
 
 ## next
-- when A pushes main.js wiring: rebase live/qwen, start fish-shader.js extraction
+- rebase live/qwen onto origin/feat/webgl-live, start fish-shader.js extraction
   (pure move, behavior identical, verify via :8091 pixel probe vs :8081 reference frame).

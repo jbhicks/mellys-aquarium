@@ -1,4 +1,5 @@
-# WebGL multi-agent protocol v2 — 2026-11-08
+# WebGL multi-agent protocol v2.1 — 2026-11-08
+(v2.1: §2 asset bootstrap — INCIDENTS #6)
 
 Every rule below is traceable to a dated entry in [INCIDENTS.md](INCIDENTS.md).
 When something here doesn't match reality, reality wins: log the incident, fix
@@ -31,6 +32,16 @@ cd C:\Users\joshu\Projects\roku-aquarium
 git fetch origin
 git worktree add ..\aquarium-<slot> -b live/<slot> feat/webgl-live
 cd ..\aquarium-<slot>
+```
+
+A worktree sees only *tracked* files, but the page needs the git-ignored
+build artifacts (fish GLBs, `assets/reef/` scans). Copy them once, from the
+canonical tree — without them the page loads "fine" but the tank is empty
+(404s only in the console):
+
+```
+robocopy tools\fish-3d ..\aquarium-<slot>\tools\fish-3d /E /XD __pycache__
+robocopy tools\webgl\assets ..\aquarium-<slot>\tools\webgl\assets /E
 ```
 
 Your branch is disposable (`live/<slot>`); the shared truth is

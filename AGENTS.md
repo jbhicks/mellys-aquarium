@@ -54,7 +54,9 @@ the human's) and the only checkout in `Projects` — the old stray clones
 (`~\roku-aquarium` on stale `feat/remove-octopus`, `mellys-aquarium`) are
 deleted; the empty `~\roku-aquarium` folder is a process-lock ghost, leave it.
 Agents get worktrees beside it per `coord/README.md` §2 — never a fresh clone,
-never the canonical tree itself.
+never the canonical tree itself. A worktree contains only tracked files: copy
+the git-ignored build artifacts (fish GLBs, reef scans) into a new slot or its
+tank swims empty (see `coord/INCIDENTS.md` #6).
 
 ## Relevant docs
 
