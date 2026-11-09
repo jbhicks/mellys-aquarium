@@ -1,0 +1,200 @@
+// The water: light rig, backdrop, sand, distant background layers.
+//
+// Everything here is what a fish swims *in*, not what swims. Two rules earned
+// the hard way live in this file:
+//   1. light is painted into surfaces (sand caustics, backdrop shafts), never
+//      onto a translucent plane crossing the tank - a plane can never not have
+//      an edge, and the eye always finds the line (README "Light shafts").
+//   2. the fog colour and the backdrop's uMid/uLow are the same value, so the
+//      far sand dissolves into the water instead of drawing a horizon line.
+//
+// createWater(scene, renderer) adds everything and returns the shared shader
+// state every other module runs on: uTime (the clock) and uCaustic (the dapple
+// projected onto fish), plus the texture loader.
+import * as THREE from 'three';
+
+export function createWater(scene, renderer) {
+  // ---- the reef's light rig, the same one the baked sheets use --------------
+  // sun overhead, soft cool fill from the camera side, warm bounce off the
+  // sand, blue-green ambient (the water itself).
+  const topSun = new THREE.DirectionalLight(0xfff2dc, 1.65);
+  topSun.position.set(2, 14, 5);
+  topSun.castShadow = true;
+  topSun.shadow.mapSize.set(2048, 2048);
+  topSun.shadow.camera.left = -26;
+  topSun.shadow.camera.right = 26;
+  topSun.shadow.camera.top = 20;
+  topSun.shadow.camera.bottom = -20;
+  topSun.shadow.camera.near = 1;
+  topSun.shadow.camera.far = 60;
+  topSun.shadow.bias = -0.0008;
+  topSun.shadow.radius = 4;
+  topSun.shadow.blurSamples = 6;
+  // A measured fact, not a taste call: at 0.5 the fish shadows averaged 4.5%
+  // luminance depth - technically present, practically invisible. Underwater
+  // noon shadows are dark pools; soft (radius 4) but clearly seen.
+  if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.85;
+  scene.add(topSun);
+  const coolFill = new THREE.DirectionalLight(0xbfe4ff, 0.6);
+  coolFill.position.set(10, 2, 18);
+  scene.add(coolFill);
+  const sandBounce = new THREE.DirectionalLight(0xffd9a8, 0.45);
+  sandBounce.position.set(-2, -8, 6);
+  scene.add(sandBounce);
+  scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.72));
+
+  // ---- water backdrop --------------------------------------------------------
+  // a soft vertical gradient, not a photo: deep blue at the top, lighter
+  // green-blue near the sand, with the light coming from above.
+  const backdropMat = new THREE.ShaderMaterial({
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      uTop: { value: new THREE.Color(0x063d5e) },
+      // uMid and uLow are the fog colour: the water has to meet the far sand
+      // without a seam, so only the upper half carries the gradient
+      uMid: { value: new THREE.Color(0x0a4a6e) },
+      uLow: { value: new THREE.Color(0x0a4a6e) },
+      uTime: { value: 0 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform vec3 uTop, uMid, uLow;
+      uniform float uTime;
+      void main() {
+        float y = vUv.y;
+        vec3 c = mix(uLow, uMid, smoothstep(0.0, 0.55, y));
+        c = mix(c, uTop, smoothstep(0.5, 1.0, y));
+        // a broad soft shaft of light down the middle
+        float glow = exp(-pow((vUv.x - 0.5) * 2.4, 2.0)) * 0.05 * smoothstep(0.15, 1.0, y);
+        // Drifting god rays drawn into the water itself. The old shaft was a
+        // translucent plane crossing the tank, and a plane can never not have
+        // an edge: its additive glow ended in a crisp horizontal line where it
+        // met the sand. Columns are soft gaussians that sway, tilt, breathe,
+        // and fade out before the seabed - like the caustics fade with distance.
+        float shafts = 0.0;
+        for (int i = 0; i < 3; i++) {
+          float fi = float(i);
+          float cx = 0.22 + 0.27 * fi + 0.05 * sin(uTime * 0.05 + fi * 2.4);
+          float xx = (vUv.x - cx + 0.09 * (0.5 - y)) / (0.030 + 0.016 * fi);
+          float breath = 0.55 + 0.45 * sin(uTime * 0.037 + fi * 1.7);
+          shafts += exp(-xx * xx) * (0.9 - 0.28 * fi) * breath;
+        }
+        float shaftMask = smoothstep(0.02, 0.42, y);
+        // taper the painted light to zero at the seabed line: past the horizon
+        // the sand carries the light (its own caustics), and if the water side
+        // stays brighter than the sand side the junction draws a clean line
+        float seam = smoothstep(0.43, 0.60, y);
+        c += (vec3(0.55, 0.85, 0.95) * shafts * shaftMask * 0.045 + glow) * seam;
+        gl_FragColor = vec4(c, 1.0);
+        // go through the same tone map and output transform as the lit
+        // geometry, otherwise the backdrop cannot match the fogged sand
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(240, 140), backdropMat);
+  backdrop.position.set(0, 10, -48);
+  scene.add(backdrop);
+
+  // ---- shared shader state ---------------------------------------------------
+  // every fish gets its own phase and pivot; the water and the clock are shared
+  const shared = {
+    uTime: { value: 0 },
+    uCaustic: { value: null },
+  };
+  backdropMat.uniforms.uTime = shared.uTime;
+
+  const texLoader = new THREE.TextureLoader();
+
+  // ---- sand ------------------------------------------------------------------
+  const sandTex = texLoader.load('/tools/webgl/assets/sand_tile.png');
+  sandTex.colorSpace = THREE.SRGBColorSpace;
+  sandTex.wrapS = sandTex.wrapT = THREE.RepeatWrapping;
+  sandTex.repeat.set(32, 32);
+  sandTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const fishCaustic = texLoader.load('/images/scenery/caustic_a.png');
+  fishCaustic.colorSpace = THREE.SRGBColorSpace;
+  fishCaustic.wrapS = fishCaustic.wrapT = THREE.RepeatWrapping;
+  shared.uCaustic.value = fishCaustic;
+
+  // the sand carries the caustics in its own shader, projected by world XZ the
+  // way the original projects its light-play texture. Doing it here (rather
+  // than on floating planes) means the light is part of the surface, takes the
+  // fog, and fades with distance instead of ending on a visible plane edge.
+  const causticA = texLoader.load('/images/scenery/caustic_a.png');
+  const causticB = texLoader.load('/images/scenery/caustic_b.png');
+  for (const t of [causticA, causticB]) {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  }
+  const sandMat = new THREE.MeshStandardMaterial({
+    map: sandTex,
+    color: 0xb6ae97,
+    roughness: 1.0,
+  });
+  sandMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = shared.uTime;
+    shader.uniforms.uCausticA = { value: causticA };
+    shader.uniforms.uCausticB = { value: causticB };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWpos;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vWpos = (modelMatrix * vec4(position, 1.0)).xyz;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vWpos;
+        uniform float uTime;
+        uniform sampler2D uCausticA;
+        uniform sampler2D uCausticB;`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        vec2 cuv = vWpos.xz;
+        // fine, fast-moving filaments: a coarse web reads as a plastic net
+        // tiled over the whole floor
+        float ca = texture2D(uCausticA, cuv * 0.42 + vec2(uTime * 0.020, uTime * 0.009)).r;
+        float cb = texture2D(uCausticB, cuv * 0.61 - vec2(uTime * 0.026, uTime * 0.011)).r;
+        float caustics = clamp((ca - 0.46) * 1.5, 0.0, 1.0) + clamp((cb - 0.46) * 1.1, 0.0, 1.0);
+        // fade the light out with distance so the horizon stays calm
+        float cfade = exp(-length(vWpos - cameraPosition) * 0.016);
+        diffuseColor.rgb += vec3(0.55, 0.85, 0.95) * caustics * 0.085 * cfade;`);
+  };
+  const sand = new THREE.Mesh(
+    // far larger than the visible water so its edge is beyond the fog
+    new THREE.PlaneGeometry(2400, 2400),
+    sandMat
+  );
+  sand.rotation.x = -Math.PI / 2;
+  sand.position.set(0, -8, 0);
+  sand.receiveShadow = true;
+  scene.add(sand);
+
+  // ---- distant backgrounds ---------------------------------------------------
+  function bgLayer(url, w, h, x, y, z, opacity) {
+    const t = texLoader.load(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, opacity });
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vReefUv;')
+        .replace('#include <uv_vertex>', '#include <uv_vertex>\nvReefUv = uv;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vReefUv;')
+        .replace('#include <map_fragment>', `#include <map_fragment>
+          diffuseColor.a *= smoothstep(0.0, 0.22, vReefUv.y);`);
+    };
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+    mesh.position.set(x, y, z);
+    scene.add(mesh);
+    return mesh;
+  }
+  bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.12);
+  bgLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 0.16);
+
+  return { shared, texLoader, backdrop, topSun, bgLayer };
+}
