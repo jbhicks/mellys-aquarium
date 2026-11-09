@@ -279,11 +279,15 @@ npx brs-node dist/aquarium.zip -a 100        # headless run, ASCII screen; print
   the environment, **never echo it, never commit it**. If you don't have it,
   ask Joshua.
 - ECP (port 8060) mode is a Settings toggle on the stick (System →
-  Network → ECP access). As of 2026-11-08 Joshua set it to **Permissive
-  (full)** for the Aquatic Life investigation (DEVLOG §18ad) - this
-  unlocks `/query/apps`, `/keypress/*` etc. In **Limited** mode only
-  `/launch/dev` and `/query/active-app` work. It can be reverted to
-  Limited at any time; nothing else depends on it.
+  Network → ECP access). As of 2026-11-08 Joshua set it to **Enabled**
+  (was Limited; briefly Permissive during the Aquatic Life investigation,
+  DEVLOG §18ad) - this unlocks `/query/apps`, `/keypress/*` etc. In
+  **Limited** mode only `/launch/dev` and `/query/active-app` work.
+  - **Firmware quirk found 2026-11-08:** on 15.3.4, `GET /launch/<id>`
+    answers **404** even when authed and in Enabled mode, while
+    **`POST /launch/<id>` returns 200 and launches fine** (verified for
+    `dev`; GET worked normally earlier the same day - treat POST as the
+    reliable form from now on; `probe_launch_diag.py` checks it).
 
   So selecting Aquarium as the system screensaver must be done with the remote
   (Settings → Theme → Screensavers → Aquarium).

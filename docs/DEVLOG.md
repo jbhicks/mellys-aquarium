@@ -1710,6 +1710,16 @@ aquarium behind the wall is now *seen alive* - three-dimensional,
 video-decoder-idle, input-deaf, and ours to learn from only by watching,
 which is exactly what the WebGL branch does next.
 
+Epilogue, because the evening demanded one more discovery: after the
+sessions above, `GET /launch/<id>` began answering **404** on 15.3.4 in
+every ECP mode (Limited, Permissive, Enabled), digest-authed or not,
+surviving reboot - while queries, `/keypress` and the port-80 installer
+all stayed healthy. The launches had not been withdrawn, only re-routed:
+**POST** `/launch/<id>` returns 200 and launches perfectly. Every
+tooling script in this repo now knows that; the stick runs Aquarium
+0.25.1 as before, and the whole ECP adventure is recorded rather than
+merely survived.
+
 ---
 
 ## 19. Version timeline
