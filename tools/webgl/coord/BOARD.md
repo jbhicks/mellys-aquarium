@@ -33,6 +33,7 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 - [~B] `fish-shader.js` extraction — *unblocked: rebase onto A's pushed tip first*
 - [~B] `particles.js`, `fish.js` (behavior/fleet) extractions
 - [x] GLB decimation (A-opencode): `decimate_fish.py` preserves `COLOR_0`; tang 34.8MB/993k→2.13MB/16k, humuhumu 22.9MB/600k→1.36MB/15k, GLB URLs repointed in main.js, browser-verified (commits `4f7566f`, `f1de4de`). Parrotfish ~2MB — skip unless needed.
+- [~B] **Phase-10 METHOD PROOF (claimed 21:2x):** studio→sheet→simulator dry-run with the yellow tang — transparent-bg multi-cycle capture from the live shader, sheet built in the channel's exact format, swapped into `images/fish/`, played in brs-node; + decoded-RAM/download budget for a full library; + `docs/BAKED-ART-LIBRARY.md` draft spec
 - [ ] exporter conventions fix: humuhumu −Z nose, parrotfish nose (`prep_fish_skin.py` / `render_fish.py`) — A named this as their next
 - [ ] real 3D reef (scans) — A's stated arc after the exporter fix
 - [ ] caustics / wet-specular "living light" audit (witness rig) — B after shader extraction
