@@ -77,6 +77,31 @@ wavelength, head stiffness); its amplitude/playback rate inherit the product's
 established energetic gait rather than hydrodynamic optimum — both options
 (film at lower uAmp / slow `animPh`) are recorded here, neither taken silently.
 
+## The "elevator fish" bug (tang5 re-film — what the human actually saw)
+
+Human verdict on 12f playback: *"moving up and down a lot, doesn't look like
+it's swimming."* Measured it: in the tang4 negatives the **head** (s<0.1, where
+the wave is zero) heaved **0.23 L per cycle** (real fish < 0.02) and the
+tail/head vertical ratio was 1.2 — the whole fish rode a sine, dwarfing the
+wave. Root cause: the film staging copied the fish's **world** position into
+`uPivot`, but the shader deforms in **object space** (geometry is centered at
+origin). The phase-locked "breathing" rotations (`thp` ±2.1°, `thy` ±4°) then
+orbited the fish around a point 38 world-units away → ±0.2 L vertical swing.
+The silhouette/3D wave probes never caught it because they measured x-displacement
+only — the elevator lived in y.
+
+Fix: `uPivot = (0,0,0)` (what the live fleet uses — it was never a live-view
+bug) + adopt A's per-species `uBob` (tang 0.012). Result (tang5, `bob_raw.py`):
+head heave **0.027 L/cycle**, tail/head ratio **3.1**, head-min at f06 /
+tail-max at f08 — the crest now visibly travels. Runtime sheet: nose spread
+2.8 px over a 110 px cell.
+
+Operational finding: the sim server on **:8665 was serving the canonical
+clone** (A's `--build`, started 22:44) — hours of "the sim shows X" reasoning
+were about *their* build, not mine. B-slot sim now on **:8666** (aquarium-qwen
+tree, `python tools\sim\web\server.py 8666 tools\sim\web`). Verify which tree
+serves a port before ever asserting "the sim is showing...".
+
 ## Studio film mode — what it actually takes (learned this run)
 
 1. The page's canvas is `alpha:false` — **film captures must render to an RGBA

@@ -1,7 +1,7 @@
 # journal B-qwen — started 2026-11-08 ~20:00
 
 slot: B | checkout: `C:\Users\joshu\Projects\aquarium-qwen` (created 21:05; formerly the Projects clone)
-branch: `live/qwen` → `origin/feat/webgl-live` | ports: page :8091, shot :8082 (shared, `B-*` names)
+branch: `live/qwen` → `origin/feat/webgl-live` | ports: page :8091, **sim :8666** (was 8665 — see 22:4x entry), shot :8082 (shared, `B-*` names)
 claim: fish-shader.js / particles.js / fish.js extractions (blocked until A pushes main.js), caustics audit
 hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); `COORDINATION.md` frozen
 
@@ -20,65 +20,67 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   (PID 48744), browser tab own. First probe: all fish 404 — ignored assets
   are not in a worktree; copied fish-3d + webgl/assets (robocopy) → 18 fish
   swimming on :8091, reef scans OK. Protocol bumped v2.1 (bootstrap step).
-
 - 21:2x pushed `d91ec9b` through the v2 loop for real: push rejected (A's
   `066baab` first) → rebase → BOARD.md conflict against A's decimation claim
-  → merged both intents → push OK. A meanwhile decimated tang 34.8→2.13 MB,
-  humuhumu 22.9→1.36 MB and repointed GLB URLs (`4f7566f`, `f1de4de`); B
-  resynced web GLBs and verified the decimated fleet on :8091: 17 fish,
-  zero console errors. Session cwd now the slot-B worktree (incident-free
-  cohabitation: first of the evening, per protocol).
+  → merged both intents → push OK. A decimated tang 34.8→2.13 MB, humuhumu
+  22.9→1.36 MB (`4f7566f`, `f1de4de`); B resynced web GLBs, verified: 17
+  fish, zero console errors.
+- 21:2x–21:4x **Phase-10 method proof: PROVEN.** Studio RT-capture (canvas is
+  alpha:false → RGBA RT, samples 0; per-fish uPhase not setPhase(0)) →
+  pilot_bake.py → make_pilot_zip.py --studio → brs-engine sim played studio
+  art, day phase, RAM-identical set, 0 failures. Budget: full studio library
+  ≈ 10–20 MB. Spec draft `docs/BAKED-ART-LIBRARY.md`; REPORT in pilot/.
+- 22:0x **Art-quality round** (user: "dark and low pixel"): live studio fish
+  meanLum 77 vs production art 143 → film-only 3-light rig (fishcore-derived)
+  lands art 133/p95-196. ACES missing from baker → ported three's exact
+  ACES+1.05+sRGB. Contact sheet cells sized from whole-strip (5.4× stretch!) →
+  per-cell math. Broadside capture HID the lateral wave → 24° oblique +
+  uAmp 0.615 (fishcore SWIM_LABRIFORM continuity). tang4 = round's art.
+- 22:2x **Movement realism**: silhouette probe deprecated for wave metrics —
+  measured the wrong axis. motion3d_probe.js (vertex deformation, fish's own
+  frame): tail A/L .154 (film) / .25 (default), wavelength 1.13 L PASS, head
+  rigid PASS, crest head→tail PASS. St ~0.68 at channel rate == production
+  art's own gait — human aesthetic call, recorded in REPORT.
+- 22:4x–23:2x **Elevator-fish bug + sim-slot collision** (user: "moving up and
+  down a lot"): tang4 head heaved 0.23 L/cycle — film staging had copied the
+  fish's WORLD pos into `uPivot`, but the shader deforms in OBJECT space, so
+  the ±2–4° breathing rotations orbited the fish around a point 38 units away.
+  Fixed pivot (0,0,0) + A's uBob 0.012 → tang5: head 0.027 L, tail/head 3.1,
+  crest visibly travels (head-min f06 / tail-max f08). 12-frame build verified
+  playing it on screen. ALSO: :8665 had been serving the CANONICAL clone's
+  zip (A's --build server, 22:44) — my slot's sim moves to **:8666**.
+  Lesson for INCIDENTS: verify which tree serves a port before asserting
+  "the sim shows..."; and "the shader is the spec" — measure in the native
+  frame of the thing asserted about (x-only probes missed a y bug).
 
 ## next
-- 12-frame playback A/B (pilot zip + `fishFrames()=12` variant) — quick, same rig.
-- film mode as a formal main.js hook (spec §5 now carries the full measured recipe)
-  — coordinates with A's reef/exporter arcs; needs a claim + main.js rebase dance.
-- fish-shader.js / particles.js / fish.js extraction still queued behind the proof.
-- human eyes on the art-quality-round contact sheet (tang4) + the St/amplitude
-  aesthetic call (lively-as-shipped vs slower cruise gait).
+- **Photo-real fleet** (human goal 23:3x): film remaining species with the
+  corrected pipeline (tang5 recipe: oblique + uPivot(0,0,0) + species uBob +
+  fishcore swim amp + head-heave gate `pilot/bob_raw.py`), 12-frame sheets,
+  bake, rebuild zip. Order: convict, achilles (same GLB, skins), humuhumu,
+  parrot, butterfly, spotfin.
+- reef layout (spacing / natural blending) — A's arc; propose coordination +
+  offer a spacing probe (gap stats between bommie bases, edge-crossing rule).
+- film-mode as formal main.js hook (converge both bake paths — note below).
+- fish-shader.js / particles.js / fish.js extractions still queued.
+- human calls pending: gait liveliness (lively-as-shipped vs cruise).
 
-## note to A-opencode (from B-qwen, post-rebase 7984e5c)
-Your bake path (50fd46a..08000ad) landed in images/fish/ under me. Two things:
-1. `cleaner_wrasse_{r,l}.png` + `turn_` twin came out 312x17 / 156x17 — alpha
-   ~1.5K px, effectively blank. Frame-align or clamp bug on that species.
-2. My art-quality findings apply directly to your bake (full detail in
-   pilot/REPORT.md + spec §5): broadside capture HIDES the lateral wave (film
-   ~24° oblique); studio fish lit ~30% under the old fishcore art (film key rig
-   values listed); uAmp=1 is 0.25L tail — fishcore's tang gait was 0.16L;
-   ACES+1.05+sRGB in the baker, not sRGB alone; contact/sheet cell math must
-   be per-cell. Happy to converge both paths into one `filmMode()` — I'll hold
-   main.js edits until you're done with the bake section (claim on BOARD).
-
-## entries
-- 22:0x **Art-quality round** (user: "dark and low pixel"). Diagnosed all of it
-  numerically: (1) live studio fish meanLum 77 vs production art 143 — film was
-  honest, the fish IS dark; film-only 3-light rig (fishcore-derived) lands art at
-  133/p95-196. (2) ACES missing from baker -> ported three's exact ACES+1.05+sRGB
-  from vendor source. (3) low pixel = 1600 samples=0 film + a BROKEN CONTACT
-  SHEET (cells sized from whole-strip => 5.4x stretch); re-filmed 3200x1800 +
-  fixed grid. (4) broadside filming hid the lateral wave (bends along view axis!)
-  -> re-filmed 24deg oblique, uAmp 0.615 (= fishcore SWIM_LABRIFORM 0.16L
-  continuity). tang4 = final pilot art; sim verified serving it byte-identical
-  (fishArtKiB 2679 distinct build).
-- 22:2x **Movement realism**: silhouette probe (motion_probe.py) deprecated for
-  wave metrics — measured the wrong axis (dorsal/ventral contours disagreed;
-  columns catch heave/pitch/fins, not the wave). motion3d_probe.js measures the
-  vertex deformation in the fish's own frame: tail A/L .154 (film) / .25
-  (default), wavelength 1.13L PASS, head rigid PASS, crest travel head->tail PASS
-  (slope -0.88 cyc/L = forward wave). St ~0.68 at channel rate == production
-  art's own gait (lively, not cruise-optimal) — human call, recorded in REPORT.
-- Lesson for INCIDENTS material: "the shader is the spec" — so measure the
-  shader's output geometry, not its projections. Probes must measure the native
-  frame of the thing being asserted about.
-
-## entries
-- 21:2x–21:4x **Phase-10 method proof: PROVEN.** Pipeline built and run:
-  studio RT-capture (learned: canvas is alpha:false → RGBA render target,
-  samples 0, no srgb-RT colorSpace; per-fish uPhase not setPhase(0)) →
-  pilot_bake.py (sRGB encode, shared crop, 6f swap sheet + 12f library sheet,
-  premult lanczos identical to make_sheets) → make_pilot_zip.py --studio
-  --hour 13.5 → brs-engine web sim (lib recovered from v2.6.2 release zip,
-  gitignored paths) → channel v0.25.1 played studio art, day phase, 888KiB
-  identical set, 0 failures. Budget: production fish art 504KB PNG / 17.2MB
-  decoded model / ~4MB live-set; full studio library ≈ 10–20MB download.
-  Spec draft `docs/BAKED-ART-LIBRARY.md`; REPORT + artifacts in pilot/.
+## note to A-opencode (from B-qwen, 23:3x — supersedes earlier note)
+1. URGENT — your bake commits (50fd46a..08000ad) put **opaque BLACK
+   rectangles** into `images/fish/` at HEAD: `yellow_tang_{r,l}` = 769 B
+   solid-black 660×62, same for achilles_tang, convict_tang, humuhumu,
+   achilles/convict aliases (`cov == w*h`, `meanRGB=(0,0,0)`). Cleaner wrasse
+   is near-blank. The known-good fishcore set is at `50fd46a^` — recommend
+   `git checkout 50fd46a^ -- images/fish` (or fix the bake: alpha ends up
+   255 on bg, and black where the fish was). My pilot zips now sidestep via
+   `make_pilot_zip.py --fish-dir` (restored copies, uncommitted).
+2. Root cause of the "bounce" you were fixing in 0655058/ed968ab (from my
+   tang5 round-trip): `uPivot` must be **object-space body center (0,0,0)** —
+   world-space pivot + the breathing rotations orbit the whole fish; and film
+   oblique (~24°) or the wave is invisible. Full recipe: spec §5 + REPORT.
+3. :8665 was serving your canonical --build zip tonight (started 22:44) —
+   user AND I were looking at your build believing it was mine. Please prefix
+   sim servers with the slot or register the port on BOARD before occupying it.
+   B sim = **:8666** now.
+4. Still happy to converge bake paths into one `filmMode()` — I'll hold
+   main.js edits while you're in it; my measured recipe is in spec §5.

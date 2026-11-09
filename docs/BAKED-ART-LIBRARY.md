@@ -74,7 +74,12 @@ scene-minus-rig to an RGBA RT (`samples=0`, linear readback) at **2x final
 master resolution**; hide fog/background; stage the fish **~24deg oblique**
 (the lateral wave must project into the image - broadside films look static);
 set **`uAmp` to the species' fishcore swim amplitude** (tang: 0.615 ->
-0.154 L ~= `SWIM_LABRIFORM amp 0.16`); pin per-fish `uPhase`; enable the
+0.154 L ~= `SWIM_LABRIFORM amp 0.16`); pin per-fish `uPhase`; keep **`uPivot`
+at the object-space body center (0,0,0)** - the shader deforms in object space,
+a world-space pivot orbits the fish through the breathing rotations and bakes a
+0.2 L elevator into every frame; use the species' `uBob` (tangs 0.012); run the
+**head-heave gate** (`pilot/bob_raw.py`: head < 0.03 L/cycle, tail/head ratio
+> 2.5) on the raw negatives *before* baking; enable the
 **film key rig** (key `0xffede0` x1.2 from upper-left-toward-cam, fill
 `0xbfe4ff` x0.5 frontal, hemi `0x9fd8ff/0x5a6a50` x0.5 - brings film art to
 production luminance; the live rig alone measures ~30% under shipped art).
