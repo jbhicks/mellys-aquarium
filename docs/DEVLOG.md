@@ -1669,6 +1669,49 @@ tarball demoted from "collapses the project" to "a nice relic".
 
 ---
 
+## 18ad. Aquatic Life, seen alive: three-dimensional, input-deaf
+
+With ECP switched to permissive (Joshua's call - Settings → System →
+Network → ECP access), the last open question in §18y became a direct
+observation instead of a forum-quote inference.
+
+The stick, it turns out, *has* the app: `/query/apps` now enumerates
+18 titles and among them sits **`<app id="123095" type="appl"
+version="3.1.25">Aquatic Life</app>`** - a store-distributed,
+firmware-held copy, installed and launchable like any channel. Launching
+it by ECP and watching the screen gives the verdict Joshua's eyes
+confirmed: **it is three-dimensional** - real-time rendered fish in a lit
+scene, not a video, not flipbook art. The telemetry agrees from two
+directions: `/query/media-player` reports `state="none"` while it runs
+(the video decoder is untouched - whatever paints that screen is being
+*drawn*), and the app is **completely deaf to input** - not just
+demo-style FF/RW, but Up, OK, and even ECP-injected Home, exactly like
+the sideloaded IDK shader demo in §18ab; only the physical remote's
+system-level Home path escapes it. A SceneGraph channel would quit on
+Back and would answer player polls; this behaves like the native app
+Roku's staff always said it is: `type="appl"` in the listing, NDK in the
+metal.
+
+What did *not* happen: extraction. Every HTTP surface the firmware offers
+(`/package/...`, `/download/...`, the installer's `/show/...`) is 404 for
+store-distributed apps, and pulling bytes off the flash partition would
+be a lockpick, not a probe - out of charter. The engine binary is the
+one artifact revndk will never inventory, and that is the correct
+outcome: the professional NDK's calling conventions remain behind a
+signing wall, exactly as designed.
+
+The honest summary of the whole archaeology arc, now complete: the
+platform renders real-time 3D (measured here, on this very stick, by
+this very app); the channel API cannot reach that renderer (§18q,
+probe-measured); the native door was the NDK/IDK (§18aa/§18ac, fully
+documented from surviving artifacts); the 12.5 gate amputated the door's
+hinge on sideloaded apps (§18ab, watched fire); and the production
+aquarium behind the wall is now *seen alive* - three-dimensional,
+video-decoder-idle, input-deaf, and ours to learn from only by watching,
+which is exactly what the WebGL branch does next.
+
+---
+
 ## 19. Version timeline
 
 Times are Arizona time (MST) on Nov 2, 2026. "Device fps" is read from the `[aquarium] stats` line on Melly's Roku (Streaming Stick Plus 3830R). A dash means it was never measured on the device.

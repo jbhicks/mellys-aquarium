@@ -64,6 +64,18 @@ wall from the outside** - headers, ABI, launch protocol - with REA
 
 ## Findings log
 
+- 2026-11-08 **saw the production app itself.** With ECP permissive,
+  Aquatic Life (123095 v3.1.25) was found installed on the 3830R and
+  launched by ECP: the screen renders real-time **three-dimensional**
+  fish (user-observed), `/query/media-player` stays `state="none"`
+  (video decoder untouched), and the app ignores all remote keys
+  including ECP-injected Home - the same input-deaf signature as the
+  sideloaded IDK demo in §18ab. `type="appl"` in the listing, native in
+  behavior: §18y's NDK conclusion, now directly observed. Package
+  extraction is impossible over every firmware HTTP surface (all 404)
+  and out of charter by any other means - the pro engine stays behind
+  its signature, correctly. DEVLOG §18ad.
+
 - 2026-11-08 **phase 2: the deliverables exist, and the corpus hunt hit
   paydirt of the archival kind.** (a) `include/` now carries the community
   NDK headers - stock Khronos `KHR/EGL/GLES2` (MIT, vendored by

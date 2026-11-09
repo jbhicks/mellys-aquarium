@@ -278,9 +278,12 @@ npx brs-node dist/aquarium.zip -a 100        # headless run, ASCII screen; print
   it lived in the box environment variable **`ROKU_DEV_PASSWORD`**. Pass it via
   the environment, **never echo it, never commit it**. If you don't have it,
   ask Joshua.
-- ECP (port 8060) is in **Limited** mode on this LAN:
-  - `/launch/dev` and `/query/active-app` work;
-  - `/query/apps` and **all `/keypress/*` are blocked**.
+- ECP (port 8060) mode is a Settings toggle on the stick (System →
+  Network → ECP access). As of 2026-11-08 Joshua set it to **Permissive
+  (full)** for the Aquatic Life investigation (DEVLOG §18ad) - this
+  unlocks `/query/apps`, `/keypress/*` etc. In **Limited** mode only
+  `/launch/dev` and `/query/active-app` work. It can be reverted to
+  Limited at any time; nothing else depends on it.
 
   So selecting Aquarium as the system screensaver must be done with the remote
   (Settings → Theme → Screensavers → Aquarium).
