@@ -21,6 +21,14 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   are not in a worktree; copied fish-3d + webgl/assets (robocopy) → 18 fish
   swimming on :8091, reef scans OK. Protocol bumped v2.1 (bootstrap step).
 
+- 21:2x pushed `d91ec9b` through the v2 loop for real: push rejected (A's
+  `066baab` first) → rebase → BOARD.md conflict against A's decimation claim
+  → merged both intents → push OK. A meanwhile decimated tang 34.8→2.13 MB,
+  humuhumu 22.9→1.36 MB and repointed GLB URLs (`4f7566f`, `f1de4de`); B
+  resynced web GLBs and verified the decimated fleet on :8091: 17 fish,
+  zero console errors. Session cwd now the slot-B worktree (incident-free
+  cohabitation: first of the evening, per protocol).
+
 ## next
 - rebase live/qwen onto origin/feat/webgl-live, start fish-shader.js extraction
   (pure move, behavior identical, verify via :8091 pixel probe vs :8081 reference frame).
