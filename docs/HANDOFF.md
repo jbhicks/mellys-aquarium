@@ -560,9 +560,12 @@ two-layer architecture (§18ae): skinny-installer channel + runtime
 downloaded baked-art library, steered by the live behavior code that
 already ships (ROADMAP: "Baked-art library architecture"). On the WebGL
 side since then: fin flutter on the membrane shader, and boot no longer
-fetches a 24 MB dead reef capture. Witness-list next steps: banked
-turns, fish shadows on sand, decimating the heavy tang/humuhumu GLBs,
-more species.
+fetches a 24 MB dead reef capture. Witness-list items landed: banked
+turns (lean tracks v·omega), fish shadows doubled to visible depth
+(measured), and light shafts rebuilt into the backdrop shader after the
+old additive plane drew a horizontal line across the frame (rule: no
+decorative plane ends inside the frame). Remaining: decimating the heavy
+tang/humuhumu GLBs, more species.
 
 The reef assets are Git-ignored, like the fish GLBs. A fresh clone has to
 re-download the scan, the boulders and the scallop; the commands are in

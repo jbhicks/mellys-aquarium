@@ -172,6 +172,21 @@ doubles to 9.5% (max 26%) while the VSM radius 4 keeps the edges wet and
 soft. `tools/webgl/shots/shadows_check.png` vs `shadows_off.png` are that
 exact A/B, pixel-diffable.
 
+**Light shafts move into the water (2026-11-08).** Joshua spotted what the
+probes kept missing: "a perfectly horizontal line from the background."
+It was the shafts sheet - a translucent additive plane crossing the tank.
+A plane can never not have an edge: its glow always ended on a geometric
+boundary, and hiding it proved the line was the plane's intersection with
+the world, at screen 67%. Three attempts to fade it away survived only
+because the line was not the glow - it was the geometry. Final fix, the
+same principle the caustics already follow (§"light is part of the
+surface"): the sheet is gone and the backdrop shader now paints three
+drifting gaussian shafts that taper to nothing at the seabed junction.
+Bonus find on the same scan: the water/sand horizon carried a 7.5-stop
+brightness seam (backdrop glow with no sand counterpart) - now tapered
+too. Rule added to the quality loop: **the eye always finds the straight
+line; no decorative plane may end inside the frame.**
+
 ## Dead weight retired
 
 The big reef capture (`reef_scan_clean.glb`, 24 MB) stayed wired into boot

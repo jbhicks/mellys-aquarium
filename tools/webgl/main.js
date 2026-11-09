@@ -91,9 +91,7 @@ scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.72));
 // ---- water backdrop --------------------------------------------------------
 // a soft vertical gradient, not a photo: deep blue at the top, lighter
 // green-blue near the sand, with the light coming from above.
-const backdrop = new THREE.Mesh(
-  new THREE.PlaneGeometry(240, 140),
-  new THREE.ShaderMaterial({
+const backdropMat = new THREE.ShaderMaterial({
     depthWrite: false,
     fog: false,
     uniforms: {
@@ -102,6 +100,7 @@ const backdrop = new THREE.Mesh(
       // without a seam, so only the upper half carries the gradient
       uMid: { value: new THREE.Color(0x0a4a6e) },
       uLow: { value: new THREE.Color(0x0a4a6e) },
+      uTime: { value: 0 },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -112,20 +111,40 @@ const backdrop = new THREE.Mesh(
     fragmentShader: `
       varying vec2 vUv;
       uniform vec3 uTop, uMid, uLow;
+      uniform float uTime;
       void main() {
         float y = vUv.y;
         vec3 c = mix(uLow, uMid, smoothstep(0.0, 0.55, y));
         c = mix(c, uTop, smoothstep(0.5, 1.0, y));
         // a broad soft shaft of light down the middle
         float glow = exp(-pow((vUv.x - 0.5) * 2.4, 2.0)) * 0.05 * smoothstep(0.15, 1.0, y);
-        gl_FragColor = vec4(c + glow, 1.0);
+        // Drifting god rays drawn into the water itself. The old shaft was a
+        // translucent plane crossing the tank, and a plane can never not have
+        // an edge: its additive glow ended in a crisp horizontal line where it
+        // met the sand. Columns are soft gaussians that sway, tilt, breathe,
+        // and fade out before the seabed - like the caustics fade with distance.
+        float shafts = 0.0;
+        for (int i = 0; i < 3; i++) {
+          float fi = float(i);
+          float cx = 0.22 + 0.27 * fi + 0.05 * sin(uTime * 0.05 + fi * 2.4);
+          float xx = (vUv.x - cx + 0.09 * (0.5 - y)) / (0.030 + 0.016 * fi);
+          float breath = 0.55 + 0.45 * sin(uTime * 0.037 + fi * 1.7);
+          shafts += exp(-xx * xx) * (0.9 - 0.28 * fi) * breath;
+        }
+        float shaftMask = smoothstep(0.02, 0.42, y);
+        // taper the painted light to zero at the seabed line: past the horizon
+        // the sand carries the light (its own caustics), and if the water side
+        // stays brighter than the sand side the junction draws a clean line
+        float seam = smoothstep(0.43, 0.60, y);
+        c += (vec3(0.55, 0.85, 0.95) * shafts * shaftMask * 0.045 + glow) * seam;
+        gl_FragColor = vec4(c, 1.0);
         // go through the same tone map and output transform as the lit
         // geometry, otherwise the backdrop cannot match the fogged sand
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
-  })
-);
+  });
+const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(240, 140), backdropMat);
 backdrop.position.set(0, 10, -48);
 scene.add(backdrop);
 window.__backdrop = backdrop;
@@ -145,6 +164,7 @@ const shared = {
   uTime: { value: 0 },
   uCaustic: { value: null },
 };
+backdropMat.uniforms.uTime = shared.uTime;
 const fishCaustic = texLoader.load('/images/scenery/caustic_a.png');
 fishCaustic.colorSpace = THREE.SRGBColorSpace;
 fishCaustic.wrapS = fishCaustic.wrapT = THREE.RepeatWrapping;
@@ -200,22 +220,15 @@ sand.position.set(0, -8, 0);
 sand.receiveShadow = true;
 scene.add(sand);
 
-// ---- light shafts drifting down from above --------------------------------
-const shaftTex = texLoader.load('/images/scenery/shafts.png');
-shaftTex.colorSpace = THREE.SRGBColorSpace;
-const shafts = new THREE.Mesh(
-  new THREE.PlaneGeometry(90, 60),
-  new THREE.MeshBasicMaterial({
-    map: shaftTex,
-    transparent: true,
-    opacity: 0.16,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    fog: false,
-  })
-);
-shafts.position.set(-4, 9, -14);
-scene.add(shafts);
+// ---- light shafts: part of the water, not a sheet ---------------------------
+// Shafts used to be a translucent additive plane standing in the water. That
+// geometry can never not have an edge: its glow always ended on a geometric
+// boundary, and when the plane met the sand behind the fish it drew a crisp
+// horizontal line at screen 67% (measured, not imagined - it survived every
+// attempt to fade or move the sheet, because the line WAS the sheet's
+// intersection with the world). The backdrop shader draws the shafts instead:
+// drifting gaussian columns that fade into the water the same way the caustics
+// fade into the sand - §18ad's lesson, applied to light itself.
 
 // ---- distant backgrounds ---------------------------------------------------
 function bgLayer(url, w, h, x, y, z, opacity) {
@@ -1820,7 +1833,6 @@ function frame() {
     for (let i = 0; i < swayers.length; i++) {
       swayers[i].rotation.z = Math.sin(elapsedTime * 0.35 + i * 1.7) * 0.012;
     }
-    shafts.material.opacity = 0.13 + 0.035 * Math.sin(elapsedTime * 0.4);
   }
   if (!paused && fleet.length) {
     fpsAcc += dt;
