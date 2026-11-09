@@ -163,6 +163,15 @@ leaned *into* the arc (correct sign, 11° typical cruise turn), and a
 three-fish scatter had -0.25/+0.36/-0.40 rad simultaneously - leaning away
 from each other as they split.
 
+**Fish shadows (2026-11-08).** Measured before fixing, with the rig frozen
+and the shadow map toggled between two identical frames: the shadows were
+geometrically right (all of it landing in the sand bands, 2.3% of the
+screen) but averaged only 4.5% luminance depth - invisible. The culprit was
+`shadow.intensity = 0.5`, a leftover timidness. At 0.85 the average depth
+doubles to 9.5% (max 26%) while the VSM radius 4 keeps the edges wet and
+soft. `tools/webgl/shots/shadows_check.png` vs `shadows_off.png` are that
+exact A/B, pixel-diffable.
+
 ## Dead weight retired
 
 The big reef capture (`reef_scan_clean.glb`, 24 MB) stayed wired into boot
