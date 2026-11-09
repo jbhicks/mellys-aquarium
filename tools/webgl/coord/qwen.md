@@ -232,6 +232,15 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   scene mean lum 66. Artifact pilot/hero_tank_review.gif (previewed).
   Remaining verdicts the human owes the merge: loft GIF, turn GIF, reef shots,
   humuhumu pitch flag, gait liveliness - and now this hero loop.
+  LOOP-SEAM GATE (smoothness law, `pilot/loop_seam.py`): the 12 consecutive
+  frame-diffs of a swim sheet are samples of ONE beat cycle's pose-speed curve
+  (slow glide vs tail flick - interior spread measured 1.5-2.7x), so the wrap
+  step must land inside that spread, not equal one particular interior step.
+  Result: ALL 13 promoted sheets close the loop within cycle-own variation -
+  worst studio cases humuhumu 1.06x / anthias 1.09x of interior max (legit
+  wrap on the fast edge of the beat), studio species 0.61-0.92x, fishcore
+  dup-pairs 0.95-1.15x. Zero sheet with a seam outside the spread = no sheet
+  hitches once per cycle at runtime.
   Forward-swim law re-swept the whole live fleet at hero time (6s, every fish,
   engine convention nose=+Z, -Z for flip species, uAmp live): cruising fish all
   meanDot 0.88-0.99 with EVERY sub-0.85 sample inside a turn (|omega|>0.5 -
