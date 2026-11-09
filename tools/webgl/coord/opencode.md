@@ -26,3 +26,11 @@
 - Verified old vs fixed humuhumu GLBs in browser: old `sAtMinZ=0.934,sAtMaxZ=0.059` (inverted s), fixed `sAtMinZ=0.066,sAtMaxZ=0.941` (correct). Geometry orientation/spans identical in fixed-without-rotation-bake — confirms coupling: WebGL needs correct `s` **and** correct facing (yaw) to drop `flip`.
 - Cleaned broken gitignored test artifacts (`humuhumu_*fixed*.glb`). Did **not** change live `humuhumu_webgl.glb` or `main.js`.
 - **Next to finish task 37:** (1) produce humuhumu GLB with correct `s` + nose at `+Z` (validated export/post-process), (2) coordinate minimal `main.js` change (decouple `flipS`/yaw or set `flip:false` only for proven asset) once qwen’s main.js WIP is not overwritten, (3) re-run parrotfish skin+asset/sheet pipeline with `nose=right` and test `flipU` removal in isolation.
+
+
+## 2026-11-08 (cont.2) — task 37: verified no-flip humuhumu asset path
+- Added `tools/webgl/fix_fish_glb.py` (GLB post-process: `--rot-y-180` rotates POSITION/NORMAL/TANGENT 180° around Y, updates POSITION min/max; `--flip-s` inverts `COLOR_0.g` with uint8/uint16/unorm handling).
+- Generated gitignored `tools/fish-3d/build/gltf/humuhumu_webgl_noflip_test.glb` from live `humuhumu_webgl.glb` with `--rot-y-180 --flip-s` (1,356,500 bytes; touched POSITION/NORMAL/COLOR_0.g).
+- **Browser-verified (GLTFLoader):** `{"bbox":{"minZ":-0.27,"maxZ":0.33,"len":0.599},"sAtMinZ":0.941,"sAtMaxZ":0.066,"spanAtMinZ":0.04,"spanAtMaxZ":0.0535}` => nose (s~0, wider span) at **+Z**, tail (s~1) at **-Z**. This is compatible with WebGL `flip:false` and no `+PI` yaw.
+- `curl http://127.0.0.1:8081/tools/fish-3d/build/gltf/humuhumu_webgl_noflip_test.glb` => `200`.
+- **Remaining (coord/main.js):** when qwen’s unstaged `main.js` WIP is clear/coordinated, do minimal swap: `GLB.humuhumu = .../humuhumu_webgl_noflip_test.glb` (or promote name) + `SPECIES humuhumu flip:false` (or remove) and verify swim/yaw/fins/fleet in browser. Consider same post-process on fresh source exports to avoid inheriting stale decimation. Parrotfish `flipU` still needs full re-export/sheet pipeline.
