@@ -10,6 +10,7 @@ enough). For a running server started before this feature, restart it.
 
 Usage: python tools/webgl/serve.py [port]
 """
+import base64
 import json
 import os
 import socket
@@ -21,6 +22,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+SHOTS_DIR = os.path.join(ROOT, "tools", "webgl", "shots")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8081
 WATCH_PATHS = [
     os.path.join(ROOT, "tools", "webgl"),
@@ -148,6 +150,32 @@ class Handler(SimpleHTTPRequestHandler):
                 super().do_GET()
             return
         super().do_GET()
+
+    def do_POST(self):
+        if self.path.split("?")[0] == "/save_shot":
+            import base64
+            name = "frame"
+            if "?" in self.path:
+                q = self.path.split("?", 1)[1]
+                for part in q.split("&"):
+                    if part.startswith("name="):
+                        name = part[5:].replace("/", "_").replace("?", "_")
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length).decode("utf-8", "replace")
+            if body.startswith("data:"):
+                body = body.split(",", 1)[1]
+            os.makedirs(SHOTS_DIR, exist_ok=True)
+            path = os.path.join(SHOTS_DIR, name + ".png")
+            with open(path, "wb") as f:
+                f.write(base64.b64decode(body))
+            self.send_response(200)
+            self._cors()
+            self.end_headers()
+            self.wfile.write(b"ok")
+            print("wrote", path, os.path.getsize(path), "bytes")
+        else:
+            self.send_response(404)
+            self.end_headers()
 
     def log_message(self, format, *args):
         if args and "/__webgl_reload__" in str(args[0]):

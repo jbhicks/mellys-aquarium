@@ -458,13 +458,13 @@ const GLB = {
 async function postShot(dataUrl, name) {
   try {
     const base64 = dataUrl.split(',')[1];
-    await fetch('http://127.0.0.1:8082/shot?name=' + encodeURIComponent(name), {
+    await fetch('/save_shot?name=' + encodeURIComponent(name), {
       method: 'POST',
       body: base64,
       headers: { 'Content-Type': 'text/plain' },
     });
   } catch (e) {
-    // shot server may not be running; frame is still available via grab()
+    console.error('postShot failed:', e);
   }
 }
 
