@@ -147,6 +147,22 @@ caustic sheet by world XZ - the same trick the original Marine Aquarium uses
 (its `vs.1.1` shaders generate `oT0` from `position.xz` to sample
 `Lightplay.dds`; see `tools/re/shaders/`).
 
+**Fin flutter (2026-11-08).** Fins are not stiff paddles: vertices flagged
+`fin` now carry their own fast ripple across the membrane span - about 3x
+the tailbeat frequency, ~1% of body length, quickening with live speed via
+`uSpd` - layered on top of the swim wave. Live-branch only for now: the
+bake pipeline films whatever of this reads well as frames (§18ae's witness
+list says membrane motion is part of "alive").
+
+## Dead weight retired
+
+The big reef capture (`reef_scan_clean.glb`, 24 MB) stayed wired into boot
+after 15b783c removed it from the scene: the loader downloaded the whole
+file, found an emptied `spots` list, and placed nothing. Now deleted -
+first paint no longer pays for a 24 MB fetch that renders zero pixels.
+(The file itself stays in the gitignored `assets/reef/` folder in case
+the capture someday earns a comeback.)
+
 ## Re-exporting a fish
 
 ```powershell

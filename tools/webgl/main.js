@@ -964,58 +964,14 @@ async function loadReef() {
   // the authored coral clusters are already in the scene; keep their heads in
   // the grazing list and add the photogrammetry heads as they load
   window.__reefHeads = coralHeads.slice();
-  const scanLoader = new GLTFLoader();
-  try {
-    // The VIVID REALITY capture is a shattered cloud of disconnected flakes
-    // (46 chunks, ~6000 islands once joined and welded), so it is no longer
-    // in the scene: it read as floating debris, which was the eldritch look
-    // we are trying to get rid of. The reef is built from the real coral
-    // scans, the solid boulders and the authored coral kit instead.
-    let scan = null;
-    for (const file of ['reef_scan_clean.glb', 'reef_scan_small.glb']) {
-      try {
-        scan = await new Promise((res, rej) => {
-          try { scanLoader.load('/tools/webgl/assets/reef/' + file, res, undefined, rej); }
-          catch (e) { rej(e); }
-        });
-        break;
-      } catch (e) { /* try the next one */ }
-    }
-    if (scan) {
-      const src = scan.scene;
-      cropBelowSand(src, 0.34);
-      src.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(src);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      src.traverse((o) => {
-        if (o.isMesh) {
-          o.castShadow = true;
-          o.receiveShadow = true;
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          for (const m of mats) {
-            if (!m) continue;
-            tuneScanMaterial(m);
-          }
-        }
-      });
-      // x, z, height, yaw, mirror - scattered patches, not a grid
-      const spots = [];
-      for (const [x, z, targetH, yaw, mirror] of spots) {
-        const obj = src.clone(true);
-        const s = targetH / Math.max(size.y, 0.001);
-        obj.scale.setScalar(s);
-        if (mirror) obj.scale.x *= -1;
-        obj.position.set(x - center.x * s, -8.9 - box.min.y * s, z - center.z * s);
-        obj.rotation.y = yaw;
-        scene.add(obj);
-        const w = Math.max(size.x, size.z) * s;
-        window.__reefHeads.push({ x, z, r: w * 0.5, h: targetH, baseY: -8.9, top: -8.9 + targetH });
-      }
-      window.__scan = src;
-      window.__scanLoaded = true;
-    }
-  } catch (e) { console.warn('reef head load failed', e); }
+  // The VIVID REALITY reef capture (reef_scan_clean/_small.glb, ~24 MB) is
+  // out of the scene since 15b783c: a shattered cloud of disconnected
+  // flakes that read as floating debris. Its old loader downloaded the
+  // whole capture and then placed nothing (the spots list was emptied
+  // with the retirement) - removed outright so boot stops fetching 24 MB
+  // for zero pixels. The reef is the real coral scans + CC0 boulders +
+  // the authored kit; if the capture ever earns a comeback it needs new
+  // spots, not just the fetch.
   // Poly Haven CC0 boulders scattered at the foot of the heads: rubble
   // aprons that hide the cut bases instead of a second even shelf
   const rockLoader = new GLTFLoader();
@@ -1337,6 +1293,7 @@ function injectFishShader(mat, uniforms, flip) {
         uniform float uLen;
         uniform float uAmp;
         uniform float uFlip;
+        uniform float uSpd;
         varying float vFin;
         varying vec3 vWorld;`)
       .replace('#include <begin_vertex>', `
@@ -1361,6 +1318,19 @@ function injectFishShader(mat, uniforms, flip) {
         float cy = cos(thy), sy = sin(thy);
         q = vec3(q.x * cy + q.z * sy, q.y, -q.x * sy + q.z * cy);
         transformed = q + uPivot;
+        // fins are not stiff paddles: the membrane ripples across its own
+        // span, faster and finer than the body wave, quickening with speed.
+        // Only the filmed look needs this - the live branch explores; the
+        // bake pipeline picks what reads well as frames.
+        if (fin > 0.5) {
+          float fsz = clamp(abs(position.y) / (0.5 * uLen), 0.0, 1.0);
+          float fspan = clamp(abs(position.x) / (0.5 * uLen), 0.0, 1.0);
+          float rip = sin(18.0 * s + 9.0 * fsz + 6.0 * fspan + 6.2831853 * ph * 3.4);
+          float effort = 0.55 + 0.45 * clamp(uSpd * 0.45, 0.0, 1.6);
+          transformed.y += fin * (0.010 + 0.008 * uAmp) * uLen * rip * fsz * effort;
+          transformed.z += fin * 0.006 * uLen *
+                           sin(14.0 * s - 5.0 * fspan + 6.2831853 * ph * 2.6) * effort;
+        }
         vFin = fin;
         vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
     shader.fragmentShader = shader.fragmentShader
@@ -1406,6 +1376,8 @@ function makeFish(spec, prep, o) {
     // tailbeat amplitude follows the fish's speed: a hovering fish barely
     // moves its tail, a cruising or fleeing one beats hard
     uAmp: { value: 1.0 },
+    // live speed, so the shader can flutter the fins harder in a dash
+    uSpd: { value: 1.0 },
   };
   let skin = prep.map;
   if (spec.skin) {
@@ -1588,6 +1560,7 @@ function frame() {
       f.phase = (f.phase + dt * (0.52 + 0.20 * Math.min(spd, 4))) % 1.0;
       f.uniforms.uPhase.value = f.phase;
       f.uniforms.uAmp.value = clamp(0.45 + spd * 0.30, 0.45, 1.45);
+      f.uniforms.uSpd.value = spd;
 
       if (f.fear > 0) f.fear = Math.max(0, f.fear - dt * 0.55);
       if (f.dashT > 0) {
