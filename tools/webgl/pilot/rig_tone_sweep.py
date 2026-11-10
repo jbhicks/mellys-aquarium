@@ -1,0 +1,176 @@
+"""Read a pilot/rig_tone_sweep.js result and say whether the rig's DIFFUSE BALANCE can move a species' contrast.
+
+WHY THIS IS THE NEXT STEP. fish_photo_fidelity.py says the fleet's tone is right in the median (art g 1.003) but
+that individual sheets disagree with their own photographs: raccoon_butterfly 1.493, stripebelly_puffer 1.139,
+saddle_wrasse 1.282 crushed; humuhumu 0.865 washed. `skin_tone_probe.py` then measured the owner and answered in
+numbers: skin g against shipped g gives r +0.506, r2 0.26. The authored texture explains A QUARTER of the spread,
+so three quarters is created after the texture - which rules out eleven skin re-bakes as the lever, and rules out
+a GLOBAL rig change too, because the median already matches. What is left is per-species balance: our rig is a
+hard directional key, while an underwater photograph is lit by scattered light, and how much shading range a key
+develops depends on that species' own curvature.
+
+TWO THINGS MUST BE TRUE BEFORE THIS FILE IS ALLOWED TO RECOMMEND ANYTHING.
+  1. THE CONTROL. The d = 1.0 variant is the shipped rig at capture resolution, and it must reproduce the film
+     driver's OWN negatives for that species (the same measurement `skin_vs_lit_probe.py` validated at 0.011 and
+     0.055). If it does not, the page state is not the bake state and every other row in the table is noise.
+  2. MONOTONICITY. A balance axis that does not move g one way cannot be tuned - the recommendation would land
+     on a point the rig cannot reach. `bake_light_probe.py` is the precedent: its hemi sweep went 1.150 -> 1.102
+     -> 1.137 and the honest verdict was that no knob was there. So a non-monotone sweep prints its table and
+     names NO balance.
+The level is also checked: the JS scales all three lights back to the shipped mean, and if the measured means are
+not flat the sweep is really an exposure sweep wearing a contrast costume, which is the exact confound that voided
+that earlier hemi sweep.
+
+THE TARGET IS NOT 1.000. It is the fleet's OWN approved median, measured here from the surviving film negatives of
+every species that has a photograph, because the fish the human watches every day (yellow_tang 1.139, achilles 1.018,
+parrotfish 1.040) sit near 1.05, not 1.00. Demanding 1.000 would "correct" healthy art and chase the fleet.
+
+usage: rig_tone_sweep.py <sweep.json> [...] [--target G]
+"""
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from bake_light_probe import ROOT, GQS, load_gate          # noqa: E402  one implementation of the math
+from skin_vs_lit_probe import rig_g                        # noqa: E402  the fleet gate's own rig gamma
+from resample_g_cost import FILM_TAG, negative_g          # noqa: E402  capture-resolution control
+
+G = load_gate(os.path.join(HERE, 'fish_photo_fidelity.py'))
+PHOTO = os.path.join(ROOT, 'tools', 'fish-photo', 'src')
+TOL = 0.08            # same control tolerance bake_light_probe.py uses to call a sweep valid
+
+
+def fleet_target(g_rig):
+    """Median corrected g across every species whose film negatives AND photo both exist."""
+    vals = []
+    for stem, tag in FILM_TAG.items():
+        pp = os.path.join(PHOTO, stem + '.jpg')
+        if not os.path.exists(pp):
+            continue
+        photo = G['fish_luminance'](pp)
+        if photo is None:
+            continue
+        got = negative_g(stem, 'B-pilot-%s-f' % tag, photo, g_rig)
+        if got:
+            vals.append(got[0])
+    if len(vals) < 6:
+        return None, len(vals)
+    return float(np.median(vals)), len(vals)
+
+
+def g_of(variant, photo_dense, g_rig):
+    if list(variant.get('ladder') or []) != GQS:
+        return None
+    fit = G['fit_gamma_q'](np.array(variant['gq'], dtype=float), photo_dense)
+    return fit[1] / g_rig if fit else None
+
+
+def main(paths):
+    st = G['tone_settings']()
+    if st is None:
+        raise SystemExit('cannot read the tone chain from main.js - nothing can be grade-corrected')
+    mode, exposure = st
+    g_rig = rig_g(mode, exposure)
+    argv = [p for p in paths if not p.startswith('--')]
+    tgt = None
+    if '--target' in paths:
+        tgt = float(paths[paths.index('--target') + 1])
+    med, n = fleet_target(g_rig)
+    if tgt is None:
+        if med is None:
+            raise SystemExit('cannot measure the fleet median from negatives (%d species) - pass --target' % n)
+        tgt = med
+        print('target g %.3f = the fleet median measured from %d species\' own film negatives' % (tgt, n))
+    else:
+        print('target g %.3f given on the command line (fleet median is %s)' % (tgt, '%.3f' % med if med else '?'))
+    print('grade: %s @ %.2f, rig g %.3f; corrected g is divided by that\n' % (mode, exposure, g_rig))
+    for p in argv:
+        doc = json.load(open(p, encoding='utf-8'))
+        stem = doc['stem']
+        pp = os.path.join(PHOTO, stem + '.jpg')
+        photo = G['fish_luminance'](pp) if os.path.exists(pp) else None
+        if photo is None:
+            print('\n%s: no usable source photo - nothing to match, so no recommendation.' % stem)
+            continue
+        pd = np.percentile(photo, np.array(GQS))
+        tag = FILM_TAG.get(stem)
+        neg = negative_g(stem, 'B-pilot-%s-f' % tag, photo, g_rig) if tag else None
+        print('=== %s   (rig key %s, fill %s, hemi %s; negatives g %s) ==='
+              % (stem, doc['key'], doc['fill'], doc['hemi'], '%.3f' % neg[0] if neg else '  -  '))
+        # THE CONTROL RUNS FIRST, BEFORE ANY ROW IS QUOTED. d = 1.0 is the shipped rig re-rendered at capture
+        # resolution, so it must reproduce that species' own film negatives. If it cannot, the page is not in the
+        # baked state and the whole table describes a rig that never filmed anything.
+        base = next((v for v in doc['variants'] if v['mix'] == 1.0), None)
+        g_base = g_of(base, pd, g_rig) if base else None
+        if g_base is None:
+            print('  no usable d = 1.0 control row (missing or wrong ladder) - the sweep has no baseline.')
+            continue
+        if neg:
+            d = abs(g_base - neg[0])
+            print('  control: shipped rig g %.3f vs film negatives %.3f -> %+.3f (%s, tol %.2f)'
+                  % (g_base, neg[0], g_base - neg[0], 'PASSES' if d < TOL else 'FAILED', TOL))
+            if d >= TOL:
+                print('  CONTROL FAILED: this page state is not the baked state, so the sweep describes a rig')
+                print('  that never filmed the art. It names NO balance - reproduce the bake state first.')
+                continue
+        else:
+            print('  control: no film negatives for this species - the sweep is uncontrolled, so its')
+            print('  recommendation is a hypothesis for the eye, not a number to film against.')
+        print('  %-6s %7s %8s %9s %7s  %s' % ('mix', 'scale', 'mean', 'g corr', 'd g', 'note'))
+        gs, means, base_mean = [], [], (base['mean'] if base else 0.0)
+        # SORT BY MIX BEFORE READING THE AXIS. The JS pushes the d = 1.0 control first and then the sweep list in
+        # call order, so with mixes below 1.0 the DOCUMENT order is not the physical order - the saddle's flawless
+        # 1.422 -> 1.303 descent across 0.55 -> 2.4 was reported NON-MONOTONE until this was fixed. A monotonicity
+        # gate that judges unsorted data convicts a working rig.
+        for v in sorted(doc['variants'], key=lambda w: w['mix']):
+            g = g_of(v, pd, g_rig)
+            if g is None:
+                print('  %-6s %7s %8s %9s %7s  %s'
+                      % ('%.2f' % v['mix'], '%.3f' % v['scale'], '%.1f' % v['mean'], '   -   ', '   -  ',
+                         'ladder is not the gate\'s GQS'))
+                continue
+            gs.append(g)
+            means.append(v['mean'])
+            note = 'CONTROL (shipped rig)' if v['mix'] == 1.0 else ''
+            print('  %-6s %7.3f %8.1f %9.3f %+7.3f  %s'
+                  % ('%.2f' % v['mix'], v['scale'], v['mean'], g, g - tgt, note))
+        if len(gs) < 3:
+            print('  only %d usable points - too few to read a slope; no recommendation.' % len(gs))
+            continue
+        diffs = np.diff(gs)
+        mono = bool(np.all(diffs < 1e-4) or np.all(diffs > -1e-4))
+        spread = max(gs) - min(gs)
+        flat = (max(means) - min(means)) / max(base_mean, 1e-6)
+        print('  -> g spans %.3f (%+.3f from the shipped %.3f), monotone %s, mean drift %.1f%%'
+              % (spread, gs[-1] - gs[0], gs[0], mono, 100 * flat))
+        if not mono:
+            print('  NON-MONOTONE: the balance axis does not move contrast one way, so it cannot be tuned.')
+            print('  Name no mix (precedent: bake_light_probe\'s hemi sweep, which returned and went back up).')
+            continue
+        if flat > 0.08:
+            print('  LEVEL NOT HELD: mean drifts %.1f%% across the sweep. Under ACES, brightness alone moves g,' % (100 * flat))
+            print('  so these rows mix contrast with exposure - the confound that voided the old hemi sweep.')
+            print('  The JS restores level by iteration (rig_tone_sweep.js); a sweep this drifted is stale or')
+            print('  broken. Re-run against the current probe before trusting ANY row of this table.')
+            continue
+        if spread < 0.05:
+            print('  The balance barely moves g (< 0.05) - the species\' contrast is not ours to tune here.')
+            continue
+        best = min(doc['variants'], key=lambda v: abs(g_of(v, pd, g_rig) - tgt)
+                   if g_of(v, pd, g_rig) is not None else 9e9)
+        if abs(g_base - tgt) <= abs(g_of(best, pd, g_rig) - tgt):
+            print('  shipped balance is already closest to target - LEAVE THIS FISH ALONE.')
+        else:
+            print('  RECOMMEND mix %.2f at scale %.3f (g %.3f vs target %.3f): re-film %s through'
+                  % (best['mix'], best['scale'], g_of(best, pd, g_rig), tgt, stem))
+            print('  swim_film_driver.js with that balance, then re-run fish_photo_fidelity.py - the sheet, not')
+            print('  this render, is what ships.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -6,8 +6,16 @@
 // uAmp/uBob, per-frame scene isolation, film key rig v2 (2.6/1.0/1.9).
 // This file exists because the loft-batch driver was improvised inline and
 // never committed (pancake round lesson, 2026-11-09).
-async function filmSwim(id, amp, bob, frames) {
+async function filmSwim(id, amp, bob, frames, balance) {
   frames = frames || 12;
+  // balance = { d: diffuse multiplier, s: level-restore scale } - DEFAULT {1,1} IS THE SHIPPED RIG, so every
+  // existing film call is byte-identical. Non-default values come ONLY from a level-held pilot/rig_tone_sweep.js
+  // run whose d=1.0 control reproduced that species' own film negatives (pilot/rig_tone_sweep.py refuses
+  // recommendations otherwise): the sweep measured which species' shipped contrast exceeds its own photograph
+  // because of how the key rig lights THAT body, and what diffuse ratio + level restore bring it back.
+  // Never hand-tune this: an unlevelled "softer rig" is an exposure change and fakes a contrast win under ACES.
+  balance = balance || {};
+  const d = balance.d || 1.0, s = balance.s || 1.0;
   const S = window.__scene, C = window.__camera, R = window.__renderer;
   const fish = window.__fleet[0];
   window.pauseAll(true);
@@ -16,9 +24,9 @@ async function filmSwim(id, amp, bob, frames) {
   R.setClearColor(0x000000, 0);
   S.children.filter(o => o.isLight).forEach(l => { S.remove(l); });
   const T = await import('three');
-  const key = new T.DirectionalLight(0xffede0, 2.6); key.position.set(-4, 6, 5); S.add(key);
-  const fill = new T.DirectionalLight(0xbfe4ff, 1.0); fill.position.set(2, -1, 6); S.add(fill);
-  const hemi = new T.HemisphereLight(0x9fd8ff, 0x5a6a50, 1.9); S.add(hemi);
+  const key = new T.DirectionalLight(0xffede0, 2.6 * s); key.position.set(-4, 6, 5); S.add(key);
+  const fill = new T.DirectionalLight(0xbfe4ff, 1.0 * d * s); fill.position.set(2, -1, 6); S.add(fill);
+  const hemi = new T.HemisphereLight(0x9fd8ff, 0x5a6a50, 1.9 * d * s); S.add(hemi);
   const rig = new Set([key, fill, hemi]);
   fish.mesh.position.set(0, 0.3, -5);
   // THE HALF-TURN IS NOT OPTIONAL HERE. This line overrides main.js L740, which is where spec.flip lives, so a

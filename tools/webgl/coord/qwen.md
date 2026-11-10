@@ -1182,3 +1182,82 @@ evaluate. A 20 s sampler inside one `browser.evaluate` is not a good idea at the
   **tracked**, so "cleaning up" a staged candidate deletes product history; restore with `git checkout --` and overwrite
   from the accepted film instead. And `browser.evaluate` with a >20 s sampler dies at the 60 s harness window: arm a
   background runner, read a slot from a separate short call.
+
+## 2026-11-10 (09:0x-10:0x) — CLAUSE 1 TONE CAMPAIGN: attribution, sweeps, three instrument laws, one shipped re-light
+
+**What was asked of me:** clause 1 — "all fish as close to photo-realistic as
+possible". After the humuhumu gait fix, the measurable tone gap was per-species
+contrast against each fish's own photograph (`fish_photo_fidelity.py` g/rig):
+raccoon 1.493 and saddle 1.282 crushed, puffer 1.139 at the band's top edge,
+humuhumu 0.865 and cleaner 0.733 washed. Healthy band = the fleet's own: target
+g 1.083, the median measured from 11 species' film negatives.
+
+**Attribution first, not fixes.** `pilot/skin_tone_probe.py` (unlit-skin vs
+lit passes, each controlled against the species' own film negatives — yellow
+0.011, raccoon 0.055 residuals) + a correlation across species: the authored
+skin explains only ~¼ of the per-species tone spread (r +0.506, r² 0.26). So
+the rig's per-body diffuse balance is the larger lever — *where it moves at
+all*. That qualifier turned out to be the whole story.
+
+**The sweep and its three laws.** `pilot/rig_tone_sweep.js` re-lights the
+loaded fish on the shipped film rig at mix values of diffuse/key, measuring
+quantiles on the gate's own GQS ladder; `pilot/rig_tone_sweep.py` refuses to
+speak unless the d=1.0 control reproduces that species' film negatives (tol
+0.08). Three false verdicts were caught before any shipped:
+- **Level must be held by ITERATION.** The first level restore was a one-shot
+  estimate `s = mean0/mean1`; because the ACES grade after shading is not
+  linear, it undershot and the raccoon sweep sat +12.7% brighter at mix 2.4.
+  ACES compresses highlights, so brightness alone moved g 1.573→1.447 and the
+  analyser recommended a mix — an exposure sweep wearing a contrast costume.
+  The probe now converges (measure, scale, re-measure, ≤4 iters, 2% band) and
+  pushes the scale actually APPLIED, not the next guess. Re-run: 3.2% drift,
+  raccoon axis 0.022 — FLAT. The "win" was confound; the raccoon's contrast is
+  not ours to tune on the rig.
+- **Monotonicity must be judged SORTED BY MIX.** The JS pushes the control
+  first and the sweep list in call order; with mixes below 1.0 the document
+  order is not the physical order. The saddle's textbook descent (1.422→1.303
+  across 0.55→2.4) printed NON-MONOTONE until the analyser sorted. A
+  monotonicity gate judging unsorted data convicts a working rig.
+- **A drifted sweep names no mix.** Analyser now hard-refuses >8% mean drift —
+  which voided the saddle's 3.5/5.0 rows (8.0%) the same day, honestly.
+
+**Verdicts (controls: raccoon −0.053, saddle −0.003, puffer +0.018, humuhumu
+−0.001 vs their own negatives — every table is a measurement of the shipped
+rig, not a model).** Raccoon flat (0.022 across 2.4×). Humuhumu flat (0.036)
+— the washed side is skin-owned too. Saddle and puffer respond MONOTONICALLY
+but saturate: saddle −0.074 by mix 2.4 and only to +0.15 above band even at an
+implausible 5.0×; puffer −0.111 by 2.4, −0.030 more out to 5.0. So: the rig
+is the lever exactly once, and only because the sheet is what ships.
+
+**The one actionable re-film, shipped.** Resampling costs g on its own (puffer
+capture 1.421 → sheet 1.139, ≈ −0.28). Filming at the verified mix-2.4 point
+(capture g 1.328) predicted a shipped sheet ≈ 1.05 — inside the band. Saddle's
+predicted sheet ≈ 1.20 still would not land, so I declined that churn. The
+driver grew an opt-in `balance {d, s}` (default {1,1} = the shipped rig
+byte-identically); puffer re-filmed at its ORIGINAL gait (uAmp 0.269
+balistiform, bob 0.006 from the loft-batch record — a tone re-film must not
+move the animal) into fresh `puffer-mix` negatives, originals kept as the
+analyser's control. 24/24 POST 200; `pilot_bake.py` → 24 distinct cells,
+coverage 190.3k–201.5k, fills 0.62–0.67. Gates on the promoted sheet:
+`loft_batch_audit` (24/24 distinct, L/R mirror 1.0000, opaque-on-hidden 0,
+drift (3,2), fringe 0.013, lum +3 vs the fishcore reference the human
+reviewed), `baked_tail_flutter_probe` 0.66 tail-ward — the gait survived the
+re-light — and `fish_photo_fidelity`: **g/rig 1.139 → 1.053, crushed flag
+gone, fleet exit 0, everyone else's numbers unmoved** (a local fix, not a
+fleet shift, exactly like the ink clamp). Package rebuilt: `zip_verify_art.py`
+checked=60 mismatch=0 gate-fail=0, spotfin's 2 DEBT lines the only residue.
+
+**What this closes and what it opens.** Clause 1's rig lever is now measured
+exhausted: puffer shipped, raccoon/humuhumu rig-immovable by flat axes, saddle
+saturating short of band. The remaining owners are (a) the authored skins —
+a per-species retone pass on `tools/fish-3d/prep_fish_skin.py` would aim
+raccoon (skin g 0.863, fleet's second-highest) and humuhumu at the fleet
+median — and (b) the human eye, which owns the queued A/B shots and the
+cleaner_wrasse tone/size decision. Both stay listed; neither is studio time.
+
+**Ops learned:** `requestAnimationFrame` does not advance in an unfocused tab,
+but a full-res bake in ANY tab saturates the GPU for all of them — close
+stale bake tabs before arming a sweep, and read the slot from short evaluates
+(the 60 s harness window is not evidence about the sweep). A `window.__sw`
+still `pending` after a reload means the arm was destroyed, not lost — write
+tools BEFORE arming, then verify `__sw !== null` before waiting on it.
