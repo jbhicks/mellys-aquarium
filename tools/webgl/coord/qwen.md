@@ -1010,3 +1010,69 @@ Net for the objective: clause 1's residual is not a rig constant and not a fleet
 `cleaner_wrasse` 0.626 and `humuhumu` 0.746, crushed `raccoon_butterfly` 1.276 (the open "films darker than the
 art it replaced" question), `saddle_wrasse` 1.095, `stripebelly_puffer` 0.973, with highlights muted on humuhumu
 0.87 and puffer 0.85. Those are my lane, and they need skin work plus a re-film, not a light tweak.
+
+### 2026-11-10 (06:2x-07:0x) B-qwen — the sheets' black pixels were a resampler lying, not a fish being dark
+
+Clause 1, and the second time tonight an instrument I wrote was the fault, not the subject.
+
+I gave `fish_photo_fidelity.py` a third tone axis — clipped-black occupancy, sheet against its own photograph, the
+one comparison that is valid because both sides are LIT and ENCODED — and it immediately caught something neither
+`g` nor the plateau test can structurally see: **convict_tang printed 2.96% of its body pixels at absolute zero, its
+photograph 0.04%; achilles_tang 1.83% vs 0.02%.** ACES outputs exactly 0 below its black point, so everything under
+it arrives as one flat ink value. `g` is a slope across the whole range and cannot see it; a plateau test looks for
+STEPS and a clip is missing information, not a step.
+
+Four hypotheses died before the answer:
+- **The light rig.** I swept the film driver at its shipped constants and it read **0.34%** ink. The rig could not
+  reproduce the fault it was being blamed for. (My first instinct, having just cleared the rig of the tone slip,
+  was to reach for the hemi ground colour anyway. The measurement said no before I did.)
+- **Pose sampling.** Lit mean 152.76 → 152.77 across 3/6/12/24 phases. Nothing.
+- **Unprojected UV islands** (black holes in the skin from `prep_fish_skin.py`). Exact-zero texels are 0.00–0.12%
+  on every species. `spotfin` is 76.5%, which is not a projection bug — it is the empty placeholder, consistent
+  with it staying held-out for lack of a source photo.
+- **A silhouette rim.** Half right, and the half that was wrong was my *metric*: I compared "px from the outline"
+  between a master whose fish is 92px deep and a shipped cell that is 11px deep. An absolute depth threshold on
+  files of different scale compares nothing — the same class of error as the unitless ratio earlier tonight.
+
+**What settled it needed no browser at all.** `pilot_bake.py` grades the negatives (L97), writes
+`<stem>_master.png` (L116), and only THEN downscales (L120). Master-vs-sheet is therefore a one-step A/B by
+construction — no rig replication, no framing, no pose mix, no tone chain, all shared. Master 0.34%, sheet 2.96%.
+And the master figure equals my page re-render to two decimals, which exonerates the rig a second time with an
+independent instrument. I had spent GPU sweeps on a question with an offline answer sitting on disk.
+
+`downscale_clip_ab.py` named the mechanism by resampling the SAME master cells three ways: **Lanczos negative
+lobes**. Where dark pigment meets a bright band *inside* the body the filter may undershoot below the darkest source
+texel, and in 8-bit there is one destination. Premultiplication — the reason that code exists — fixes the
+TRANSMISSION fringe at the silhouette and says nothing about ringing in the body; the docstring's "(no dark
+fringes)" was true of one and read as if it covered both.
+
+The trap in choosing a fix: **an area (non-negative) kernel removes 92–98% of the ink and is a worse fish.** It
+buys the number with softness, and mush is its own CGI tell. I added a sharpness column (mean |ΔL| between
+adjacent body pixels) precisely so the table would embarrass me if I did that. It did, usefully: box −10%, and
+that is why it was rejected.
+
+**Shipped: clamp the resampled output back inside the per-footprint min/max of the OPAQUE source texels**
+(`_source_range`). Every tone the negative held survives; only tones the filter invented are refused. Removes
+88–95% of the ink at **96% of the sharpness**, mean and geometry unmoved. Added to `pilot_bake.py` AND
+`tools/fish-render/make_sheets.py` — their `downscale` are documented byte-identical, and the production baker
+carries the same defect, so fixing one would have broken a stated invariant.
+
+Restraint where it counted: `sheet_provenance.py` proved `images/fish/*_r.png` is byte-identical to
+`<stem>_studio12_r.png`, so a re-bake is the same pipeline rather than a substitute one — and I verified the `_l`
+mapping the same way before copying, rather than assuming the `_r` result generalised. `rebake_verify.py` gated
+both candidates on size, ink-must-fall, sharpness ≥94%, |Δg| ≤0.05, |Δmean| ≤1.5: both ACCEPT. Re-baked **only the
+two flagged species**; the clamp is nearly inert on bright bodies (parrotfish −0.8% sharpness, no ink), and their
+art has already been eyeballed. Gate re-run: CLIPPED section gone, fleet median γ 0.857 / art 1.003 unchanged.
+
+**The consequence I did not expect, and it retires part of my own previous entry.** Removing fake ink moved
+convict's corrected **g 0.759 → 0.875** and achilles' to 1.037. A sheet containing ringing zeros has a *distorted
+slope*, so the per-species contrast list I wrote at 06:1x was measured partly on an artifact. raccoon 1.276 /
+saddle 1.095 / puffer 0.973 barely move (their ink was ≤0.13%) so the crushed lead stands — but convict's "washed"
+flag is now much weaker, and any future g must be read off post-clamp sheets.
+
+Also: `_studio12` / `_studio6` name the **playback rate, not the cell count** — both are 24-cell strips. `sheet_
+luminance`'s slice at 24 is right, which is worth writing down because the film driver posts 12 and the commit says 24.
+
+Awaiting the human eye on `shots/B-clipfix-ab-{convict_tang,achilles_tang}.png` (6× zoom; red = ink restored,
+blue = still black). New instruments: `clip_rim_probe.py`, `downscale_clip_ab.py`, `rebake_verify.py`,
+`sheet_provenance.py`, `art_change_ab.py`.

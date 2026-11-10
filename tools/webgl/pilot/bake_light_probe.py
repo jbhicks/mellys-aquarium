@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 GATE = os.path.join(HERE, 'fish_photo_fidelity.py')
 WANT = ('lum', 'fish_luminance', 'sheet_luminance', 'grade', 'tone_settings',
-        'srgb_encode', 'srgb_decode')
+        'srgb_encode', 'srgb_decode', 'fit_gamma', 'fit_gamma_q')
 QL, QH = (8, 15, 22), (78, 85, 92)
 
 
@@ -70,6 +70,10 @@ def load_gate(path):
 
 G = load_gate(GATE)
 QS = sorted(set(list(QL) + list(QH)))
+# THE GATE'S OWN dense ladder, not a restated range(8,93). Two definitions of "the quantiles g is fitted on"
+# is how a probe can disagree with the gate it claims to use: the fit is only comparable when both sides
+# sample the identical percentiles. Page-side code is told this list and returns an array in this order.
+GQS = [int(q) for q in G['GQS']]
 
 
 def ends(pct, photo_pct, mode, exposure):

@@ -30,8 +30,51 @@ TARGET_W = {
 }
 
 
+def _source_range(a, tw, th):
+    """Darkest and brightest OPAQUE source colour under each output pixel's footprint.
+
+    WHY THIS EXISTS. Lanczos has NEGATIVE LOBES: it may return a value outside the range of the samples it was
+    given, that is how it sharpens. At the bottom of an 8-bit range that freedom has only one direction to go -
+    where dark pigment meets a bright band the output undershoots below the darkest source texel and lands on
+    exactly zero, and ACES upstream has already spent the black point, so nothing can recover it. Premultiplying
+    (below) removes the TRANSMISSION fringe where colour meets transparency, which is what this path was written
+    for; it says nothing about ringing INSIDE the body. That rang-out black is measured, not theorised: the
+    shipped sheets of convict_tang and achilles_tang print 2.96% and 1.83% of their body pixels at absolute zero
+    where their own photographs still hold detail (pilot/clip_rim_probe.py), and re-sampling the same master
+    frames with a non-negative kernel removes 92-98% of it (pilot/downscale_clip_ab.py).
+
+    Clamping back inside the range the footprint really contained keeps every tone the negative held and rejects
+    only tones the filter invented: 88-95% of the ink goes, at 4% sharpness, where an area filter would cost 10%.
+    Transparent texels are excluded because they are black-premultiplied - counting them would authorise exactly
+    the zero this is here to forbid. Pure numpy on purpose: a box min/max done as (2r+1)^2 gathers the SIZE OF
+    THE OUTPUT costs nothing, and this file must not grow a scipy dependency for it.
+    """
+    import numpy as np
+    h, w = a.shape[:2]
+    straight = np.where(a[..., 3:4] > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0.0)
+    opaque = a[..., 3] > 0.5
+    lo_src = np.where(opaque[..., None], straight, np.inf)
+    hi_src = np.where(opaque[..., None], straight, -np.inf)
+    # PIL maps the centre of output pixel j to source (j + 0.5) * S / T - 0.5. The footprint is one output pixel
+    # of source, i.e. radius factor/2 - the same +/-5 the clamp was priced at, so the shipped code is the
+    # geometry that was measured and not a new one.
+    r = max(1, int(round(w / float(tw) / 2.0)))
+    ys = np.clip(np.rint((np.arange(th) + 0.5) * (h / float(th)) - 0.5).astype(int), 0, h - 1)
+    xs = np.clip(np.rint((np.arange(tw) + 0.5) * (w / float(tw)) - 0.5).astype(int), 0, w - 1)
+    lo = np.full((th, tw, 3), np.inf)
+    hi = np.full((th, tw, 3), -np.inf)
+    for dy in range(-r, r + 1):
+        yy = np.clip(ys + dy, 0, h - 1)
+        for dx in range(-r, r + 1):
+            xx = np.clip(xs + dx, 0, w - 1)
+            np.minimum(lo, lo_src[np.ix_(yy, xx)], out=lo)
+            np.maximum(hi, hi_src[np.ix_(yy, xx)], out=hi)
+    bare = ~np.isfinite(lo)                 # wholly transparent footprint: no colour ever existed to protect
+    return np.where(bare, 0.0, lo), np.where(bare, 1.0, hi)
+
+
 def downscale(fr, tw):
-    """Resize one RGBA frame to width tw in premultiplied space (no dark fringes)."""
+    """Resize one RGBA frame to width tw in premultiplied space (no dark fringes, no invented tones)."""
     if tw >= fr.width:
         return fr
     th = max(1, round(fr.height * tw / fr.width))
@@ -42,6 +85,8 @@ def downscale(fr, tw):
     out = np.dstack([np.asarray(c) for c in chans]).clip(0, 1)
     al = out[..., 3:4]
     rgb = np.where(al > 1e-4, out[..., :3] / np.maximum(al, 1e-4), 0).clip(0, 1)
+    lo, hi = _source_range(a, tw, th)
+    rgb = np.clip(rgb, lo, hi)
     return Image.fromarray((np.dstack([rgb, al]) * 255 + 0.5).astype('uint8'), 'RGBA')
 
 

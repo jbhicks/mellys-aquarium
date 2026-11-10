@@ -94,6 +94,31 @@ GQS = np.arange(8, 93, 1)          # dense quantiles: a 13-point curve cannot re
 GFLOOR = 6.0                      # ignore near-black quantiles (matte/edge noise, not signal)
 
 
+def fit_gamma_q(q_s, q_p):
+    """The log-log fit on MATCHED PERCENTILE ARRAYS (already at GQS). This is the whole math.
+
+    Split out of `fit_gamma` because a second caller (pilot/skin_vs_lit_probe.py) can only ship
+    percentiles: its measurements are taken in the page over >1M pixels, and a tool result is
+    truncated in transit, so pixels cannot cross the wire. Feeding percentiles to `fit_gamma` by
+    mistake takes PERCENTILES OF PERCENTILES - a 6-value list re-ranked at p8..p92 is a monotone
+    resample of the same curve, which returns a confident, meaningless slope. That is exactly how
+    the probe came back reporting 'THE SKIN' for every species including the healthy control.
+    Percentile-native entry points cannot be confused, so the confusion is now impossible.
+    """
+    q_s, q_p = np.asarray(q_s, dtype=float), np.asarray(q_p, dtype=float)
+    if q_s.shape != q_p.shape:
+        raise ValueError('quantile arrays must be the same length (%d vs %d) - both must be at GQS'
+                         % (q_s.size, q_p.size))
+    ok = (q_p > GFLOOR) & (q_s > GFLOOR)
+    if ok.sum() < 12:
+        return None
+    x, y = np.log(q_p[ok] / 255.0), np.log(q_s[ok] / 255.0)
+    g, c = np.polyfit(x, y, 1)
+    pred = c + g * x
+    r2 = 1.0 - float(((y - pred) ** 2).sum()) / max(float(((y - y.mean()) ** 2).sum()), 1e-12)
+    return float(np.exp(c) * 255.0 ** (1 - g)), float(g), r2
+
+
 def fit_gamma(pix_s, pix_p):
     """Log-log fit  sheet = A * photo ** g  on matched quantiles.
 
@@ -107,15 +132,7 @@ def fit_gamma(pix_s, pix_p):
     A fleet median near 1.0 with scattered species g is therefore an art problem; a fleet median far
     from 1.0 is a rig problem and one change fixes the whole fleet.
     """
-    q_s, q_p = np.percentile(pix_s, GQS), np.percentile(pix_p, GQS)
-    ok = (q_p > GFLOOR) & (q_s > GFLOOR)
-    if ok.sum() < 12:
-        return None
-    x, y = np.log(q_p[ok] / 255.0), np.log(q_s[ok] / 255.0)
-    g, c = np.polyfit(x, y, 1)
-    pred = c + g * x
-    r2 = 1.0 - float(((y - pred) ** 2).sum()) / max(float(((y - y.mean()) ** 2).sum()), 1e-12)
-    return float(np.exp(c) * 255.0 ** (1 - g)), float(g), r2
+    return fit_gamma_q(np.percentile(pix_s, GQS), np.percentile(pix_p, GQS))
 
 
 def gamma_control():
@@ -261,6 +278,24 @@ def ends_split(sheet, photo, mode, exposure, dark_floor=25.0):
     return r_lo, r_hi, lo_p < dark_floor, lo_s, g_lo
 
 
+def clip_split(sheet, photo, deep=1.0, low=4.0):
+    """Fraction of body pixels printed at (near-)absolute black, sheet against its own photograph.
+
+    WHY THIS IS A DIFFERENT FAULT FROM g OR FROM BANDING. ACES has a black point: its numerator
+    c(c+0.0245786)-0.000090537 goes negative below c ~ 0.00186, so every input darker than that leaves the
+    grade as exactly zero and stays one flat ink value however much detail was underneath. g cannot see that
+    (it is a slope over the whole range) and neither can a plateau test (fish_banding.py measures STEPS along
+    a gradient; a clipped region is not a step, it is missing information). The photograph is the only valid
+    reference and the comparison is like-for-like, because both sides here are LIT and ENCODED - unlike the
+    unlit-albedo comparison, which has no expected value and was retired in pilot/skin_vs_lit_probe.py.
+    """
+    out = []
+    for arr in (sheet, photo):
+        n = float(arr.size)
+        out.append((float((arr < deep).sum()) / n, float((arr < low).sum()) / n))
+    return out[0][0], out[0][1], out[1][0], out[1][1]
+
+
 # Needed BEFORE the loop: the ends test has to know the renderer's chain to remove it. (The rig's
 # fitted g is reported after the loop, but the settings are resolved here.)
 ST = tone_settings()
@@ -291,10 +326,12 @@ for f in sorted(os.listdir(FISH)):
     glare = float((ph > 200).mean())
     gm = fit_gamma(sh, ph)
     en = ends_split(sh, ph, mode, exposure) if mode else None
+    cl = clip_split(sh, ph)
     rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
                  robust, glare, gm[1] if gm else None, gm[2] if gm else None,
                  en[0] if en else None, en[1] if en else None, en[2] if en else None,
-                 en[3] if en else None, en[4] if en else None))
+                 en[3] if en else None, en[4] if en else None,
+                 cl[0], cl[1], cl[2], cl[3]))
 
 # The rig's own curve, measured before any fish is judged. Reported with two controls, because every
 # instrument I built this night produced a confident number that a control then refused.
@@ -349,7 +386,8 @@ medg = float(np.median(gvals)) if gvals else None
 g_rig = rig[2] if rig else None
 print('%-20s %7s %7s %8s %7s %7s %7s %7s'
       % ('species', 'photo', 'sheet', 'robust', 'g', 'g/rig', 'R_low', 'R_high'))
-for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g in sorted(rows, key=lambda x: x[4]):
+for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_p1, c_p4 in \
+        sorted(rows, key=lambda x: x[4]):
     off = rb / med
     gc = g_ / g_rig if (g_ is not None and g_rig) else None
     tag = ''
@@ -364,7 +402,12 @@ for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g in sorted(rows,
     # the ends are a separate axis: they say WHY, and therefore who fixes it
     if rlo is not None and not dark:
         if rlo > 1.15 and rhi > 0.92:
-            tag += '  [BLACKS LIFTED -> fill light, not this species\' art]'
+            # This tag used to read "[BLACKS LIFTED -> fill light, not this species' art]" and named two
+            # constants. That claim was MEASURED FALSE the same night (pilot/bake_light_probe.py): neither
+            # light touches the shipped art, and a level-held sweep of the rig that does is non-monotone in
+            # R_low. The ratio also sat inside this gate's own 25-unit detection floor. Keep the observation,
+            # drop the false owner, and point at the absolute-units section below, which is the honest form.
+            tag += '  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]'
         elif rhi < 0.88:
             tag += '  [HIGHLIGHTS MUTED -> contrast]'
     elif dark:
@@ -431,6 +474,21 @@ if medg is not None:
         print('     sweep of its hemi/key is non-monotone in R_low. See pilot/bake_light_probe.py.')
     if mute:
         print('highlights muted (low-glare): %s' % ', '.join(mute))
+    # CLIPPED BLACKS: the third tone axis, invisible to both g and the plateau test. g is a slope across the
+    # whole range, and a plateau test looks for STEPS; a clipped region is neither, it is information the
+    # grade destroyed, because ACES outputs exactly zero for everything below its black point (~0.0019 linear).
+    # The photograph is a valid reference here and not elsewhere: both sides are lit and encoded.
+    ink = [r for r in rows if r[13] is not None and r[13] > 0.005 and r[13] > 4.0 * max(r[15], 1e-4)]
+    if ink:
+        print('BLACKS CLIPPED TO INK - detail the photograph still has, printed as one flat value:')
+        for r in sorted(ink, key=lambda x: -x[13]):
+            print('   %-20s sheet %.2f%% of body px at absolute zero, its photograph %.2f%%   '
+                  '(below 4: sheet %.2f%% vs photo %.2f%%)'
+                  % (r[0], 100 * r[13], 100 * r[15], 100 * r[14], 100 * r[16]))
+        print('  -> these are DARK-BODED species whose shaded side falls under the tone curve\'s black point;')
+        print('     the fish does not need lightening overall (that axis is measured above) - it needs the')
+        print('     SHADE side lifted, which is what the hemi ground colour in pilot/swim_film_driver.js does.')
+        print('     Price it with pilot/bake_light_probe.py before editing, and re-check this column after.')
     excluded = [r[0] for r in rows if r[8] is not None and r[10]]
     if excluded:
         print('excluded from the ends test, photo bottom too dark to ratio: %s' % ', '.join(excluded))
