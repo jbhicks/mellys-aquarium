@@ -1437,3 +1437,72 @@ species couples its own slope and floor, this round is the recipe, not a guess.
 mistyped digit would have moved a verdict silently). And: a fresh `navigate` before filming, not a reused probe
 page — the film rig must see the asset exactly as the loader left it, with no swapped maps from earlier sweeps.
 
+
+## 2026-11-10 (13:1x-16:0x) - CLAUSE 1 CLEANER WRASSE: the last flagged fish refilmed, a retone campaign that ended with NOTHING shipped, and a gate law that convicted the gate
+
+**Why this was next.** The cleaner held the fleet's last LEVEL flag on an otherwise trustworthy mask - and the art
+it was flagged on was the last stale sheet in the catalog: 26x17 cells, 12 distinct frames duplicated into 24,
+descended from the old dark production rig (frame means ~85 vs photo 101.5) while its SKIN measured faithful
+(g/rig 0.997). The claim (BOARD 13:1x) also disqualified the production re-render path by measurement, not
+opinion: `make_fish_sheet.py` derives cell width from `old.width//6` = 104 px on a 24-cell sheet - a render_fleet
+run would write 6-cell art into a 24-cell contract, the exact quarter-slice incident class from 2026-11-09.
+
+**The film.** 24 negatives `B-pilot-cleaner-f0..23` through the §5 rig at the family gait (labriform uAmp 0.538 /
+bob 0.012 - saddle's documented values; a tone round must not move the animal, and this fish is a labrid), nose +Z
+confirmed by the loft gates. Baked 60x19, promoted both directions: 24/24 distinct, L/R mirror 1.0000, fringe 0.021,
+drift (4,2). Gates: `clip_rim_probe` no resample fringe and no interior clip; `loop_seam` OK, seam/inmax 0.45;
+`baked_tail_flutter_probe` 0.62 tail-ward; `package.py` + `zip_verify_art` checked=60 mismatch=0; :8666 sim
+witnessed the rebuilt zip - zero console errors, `cleanerKiB=427` in the stats line, canvas frame posted to
+`shots/B-sim-cleaner-witness.png`.
+
+**The campaign that shipped no art.** The pre-claim plan said: if the film lands out of band, apply the two-knob
+retone. It landed at robust 0.633 vs fleet median 1.08 - deep RED - so the retone machinery ran: gain and bump
+sweeps, the quartic-bump family at the cleaner's own pivot [107,55,71]. And the Python guard ABORTED the chosen
+row mid-flight: a bump 35 at green pivot 55 was a silently FOLDED (non-monotone) LUT. That guard earned its keep
+twice over. First, it forced the measured law now documented in both twins: the bump's steepest downslope is
+1.711-A/p, so an absolute bump is legal only at **A <= 0.585 x pivot PER CHANNEL** (~32 at this skin's green, not
+the flat "~48" my earlier doc had guessed); a gain k != 1 shifts where the fold lands, which is why both twins
+check the BUILT curve, never the formula. The JS twin got the matching runtime guard, and guarded-twin parity was
+re-proven: 10 rows at the cleaner pivot, 7 byte-identical, 3 shared refusals naming the same channel - GUARDED
+TWIN PROVEN. Second - and this is the turn the round actually took - an instrument that refuses your fix makes
+you ask whether the fault is real.
+
+**The fault was the reference, not the art.** The cleaner's photo mask - a colour-distance blob, not a fish - is
+**33.6% saturated green** (median R31 G199 B35, luma ~150): lit algae and soft coral inside the subject mask. The
+baked skin, projected from that SAME photo, agrees with that green at 2.5% - a fish cannot be a colour its own bake
+lacks. So "art 0.633x the photo" was art-vs-REEF. Two selector ideas died on controls before this landed: the
+palette-bucket "fish selector" self-confirms (yellow_tang scored 0.3% near its own UNLIT skin), and silhouette-
+profile correlation failed its control fish too. What survived is PHOTO-ONLY: chroma > 45 and hue 85-175deg -
+green family, which no fish in this fleet wears as a body colour, while the saddle/ornate photos' teal water sits
+cyan-side and stays.
+
+**The law, shipped in the gate.** `GREEN_MIN_FRAC = 0.15`: a mask holding >= 15% saturated green has its LEVEL
+verdict VOIDED - annotated like glare, excluded from the washed/crushed lists, and judged in the hard exit on its
+green-rejected ratio against the green-rejected fleet median (never a mixture of contaminated and corrected
+numbers). `pilot/photo_mask_green_control.py` runs the correction fleet-wide and PROVES the rule targeted: it
+execs the gate's own definitions verbatim (the first draft hand-copied the mask and had ALREADY drifted - border
+-12 vs -8; the same "second implementation agrees by luck" failure class this campaign keeps catching, now caught
+before shipping a third time). Results: cleaner 0.633 -> 1.100 (off-median 0.588 -> **1.008**, dead centre);
+anthias un-extremed 1.249 -> 1.094; saddle voided too (18.4% green, 1.155 -> 1.238); every 0%-green species moves
+< 0.001. Fleet exit 0, worst trusted deviation 14%. The retone did not ship: skin and GLB verified byte-untouched,
+hash-checked after the aborted sweep - the right outcome of a campaign whose entire point was measuring whether
+the fix was needed at all.
+
+**Where clause 1 stands.** Every species' LEVEL verdict is now either in band on a trusted reference or honestly
+voided with its green-rejected number printed (cleaner 1.100, anthias 1.094, saddle 1.238); the remaining named
+outliers (moorish 1.167, ornate 0.820, convict 0.875) sit behind 21-29% GLARE masks - hypotheses for the eye, not
+work orders. Slope (g/rig) is in band everywhere it is measurable. The cleaner's own round also left new eye
+evidence: `pilot/sheet_refilm_ab.py` (built for re-films, where `art_change_ab.py` correctly refuses - the
+shape itself changed) composes before/after with every caption number measured live, including a 1:1 on-screen row
+- because 60x19 vs the stale 26x17 draw is an art decision the rig cannot adjudicate. Queued for the human: the
+size verdict on `B-sheet-refilm-ab-cleaner_wrasse.png`, and one provenance question the palette work surfaced -
+what animal does `cleaner_wrasse.jpg` actually show? Our art sits 51deg+ from the photo's fish-population hue and
+the frame holds an orange FISH-SHAPED blob at +0.879; the spotfin precedent says a replacement photo may be the
+honest answer.
+
+**Ops learned.** (1) A browse session's origin allowlist is real protection, not a nuisance: :8666 was correctly
+blocked for the studio session, and the in-app browser covered the sim witness instead - keep the lanes explicit.
+(2) The shot sink accepts POSTed canvas frames with any name - the sim witness went out as `page.toDataURL` ->
+fetch -> `_B-sim-cleaner-witness.png`, no screenshot tool involved. (3) A guard that ABORTS is a research
+instrument: the sweep rows it refused are exactly the rows that led to the green finding - record refusals in the
+output (the JS twin now writes `illegal:` rows), do not just fail the run.
