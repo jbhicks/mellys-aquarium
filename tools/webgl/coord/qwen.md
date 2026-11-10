@@ -969,3 +969,44 @@ of each other naturally" failing at full scale, and it is why density work could
 studio already renders 19.56M tris at p50 5.8 ms, so there was never a triangle shortage. Priced three ways in
 `pilot/rock_scale_impact.py` and handed to A with the instruction to re-run both clause-2 probes afterwards,
 because the entire current measurement set was taken against the inflated geometry.
+
+### 2026-11-10 (05:3x-06:1x) B-qwen — I chased my own "fill light" lead into A's files and it was noise
+
+Last round my fidelity gate flagged three species `BLACKS LIFTED -> fill light` and named two constants:
+`bake AmbientLight 0.6` in `main.js` and the `0.72 HemisphereLight` in `water.js`. That framing put an art
+question into A's lane, so the honest next step was to measure it rather than hand it over. It did not
+survive, and the way it failed is worth writing down.
+
+**The first sweep was on the wrong rig and its control said so loudly.** I assumed the shipped sheets came
+from the `?bake=` page, because that is the path `bake_sheets.py` documents. So I swept `bakeLight` 0.6->0 in
+page memory and got a monotone, confident, worthless answer. The control - re-render at the SHIPPED constants
+and reproduce the shipped sheet - failed by a mile: R_low 0.577 against the real sheet's 1.193, mean 85.8
+against 155.4. The sheets are not filmed by that page at all: `pilot/swim_film_driver.js` removes every scene
+light and films under key 2.6 / cool fill 1.0 / hemi 1.9 into a linear 8-bit RT that `pilot_bake.py` grades
+afterwards. Neither light the gate blamed has ever touched the art. Rebuilt against the real rig, the control
+passes: R_low 1.150 vs 1.193, R_high 0.981 vs 0.983, mean 152.8 vs 155.4. A sweep that cannot reproduce the
+thing it claims to model is not a measurement - the control is the only reason I did not ship this conclusion.
+
+**Then the rig itself refused to be the owner.** Hemi 1.9 -> 0 with the key compensating to hold the mean
+gave R_low 1.150 -> 1.102 -> 1.137: non-monotone. It cannot be, on physics grounds - for a diffuse fish every
+light lifts dark albedo together with bright albedo, so light *ratios* move the ends together and level alone
+moves both. There is no knob there. My earlier one-dimensional sweep looked meaningful only because it let the
+mean fall, i.e. it was measuring exposure, not the floor.
+
+**And the flags were under the instrument's own noise floor.** The gate's sensitivity control measures the
+smallest additive lift it can see: 25 stored units. The three flagged species are +18, +6 and +22. A unitless
+ratio had cleared a threshold the absolute magnitude cannot support. `fish_photo_fidelity.py` now prints the
+units next to the ratio and names which species are genuinely above the floor - none - and states that the
+owner is not the light rig, citing `pilot/bake_light_probe.py`.
+
+**One more hypothesis retired the same way:** the 8-bit *linear* film RT looked like a shadow-quantisation
+fault (and the whole 3200x1800 buffer really does hold linear light, so I expected banding on smooth flanks).
+`pilot/fish_banding.py` measures plateau coverage against each species' own photograph as the control: sheets
+0-1.7%, photographs 0.1-16.3%. No sheet bands worse than its own photo, so the RT type must NOT be "fixed" on
+this evidence.
+
+Net for the objective: clause 1's residual is not a rig constant and not a fleet-wide slip - the art stands at
+1.003 against its own photographs. What is left is genuinely per-species CONTRAST in the skins: washed
+`cleaner_wrasse` 0.626 and `humuhumu` 0.746, crushed `raccoon_butterfly` 1.276 (the open "films darker than the
+art it replaced" question), `saddle_wrasse` 1.095, `stripebelly_puffer` 0.973, with highlights muted on humuhumu
+0.87 and puffer 0.85. Those are my lane, and they need skin work plus a re-film, not a light tweak.

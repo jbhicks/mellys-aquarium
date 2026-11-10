@@ -252,9 +252,13 @@ def ends_split(sheet, photo, mode, exposure, dark_floor=25.0):
         return None
     lo_s = float(np.median(np.percentile(sheet, ql)))
     hi_s = float(np.median(np.percentile(sheet, qh)))
-    r_lo = lo_s / max(float(grade(lo_p, mode, exposure)), 1e-6)
+    g_lo = float(grade(lo_p, mode, exposure))
+    r_lo = lo_s / max(g_lo, 1e-6)
     r_hi = hi_s / max(float(grade(hi_p, mode, exposure)), 1e-6)
-    return r_lo, r_hi, lo_p < dark_floor
+    # lo_s and g_lo travel with the ratios because a RATIO has no units and the gate's own sensitivity is
+    # stated in stored units (measured at 25 on this rig). parrotfish's R_low 1.19 is a ~15-unit lift: the
+    # flag is inside the noise floor this function's own control just measured.
+    return r_lo, r_hi, lo_p < dark_floor, lo_s, g_lo
 
 
 # Needed BEFORE the loop: the ends test has to know the renderer's chain to remove it. (The rig's
@@ -289,7 +293,8 @@ for f in sorted(os.listdir(FISH)):
     en = ends_split(sh, ph, mode, exposure) if mode else None
     rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
                  robust, glare, gm[1] if gm else None, gm[2] if gm else None,
-                 en[0] if en else None, en[1] if en else None, en[2] if en else None))
+                 en[0] if en else None, en[1] if en else None, en[2] if en else None,
+                 en[3] if en else None, en[4] if en else None))
 
 # The rig's own curve, measured before any fish is judged. Reported with two controls, because every
 # instrument I built this night produced a confident number that a control then refused.
@@ -344,7 +349,7 @@ medg = float(np.median(gvals)) if gvals else None
 g_rig = rig[2] if rig else None
 print('%-20s %7s %7s %8s %7s %7s %7s %7s'
       % ('species', 'photo', 'sheet', 'robust', 'g', 'g/rig', 'R_low', 'R_high'))
-for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark in sorted(rows, key=lambda x: x[4]):
+for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g in sorted(rows, key=lambda x: x[4]):
     off = rb / med
     gc = g_ / g_rig if (g_ is not None and g_rig) else None
     tag = ''
@@ -398,13 +403,32 @@ if medg is not None:
         print('genuinely crushed (low-glare masks, grade removed): %s' % ', '.join(crushed))
     # the ends are a DIFFERENT axis from g and point at a different owner, which is the whole value
     # of measuring them: a lifted floor is a light-rig change, not twelve art edits
-    lift = [r[0] for r in rows if r[8] is not None and not r[10]
+    lift = [r for r in rows if r[8] is not None and not r[10]
             and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10]
     mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10]
     if lift:
-        print('blacks lifted, highlights intact (low-glare): %s' % ', '.join(lift))
-        print('  -> owner is FILL LIGHT, not these species: bake AmbientLight 0.6 in main.js and the')
-        print('     0.72 HemisphereLight in water.js raise every fish floor at once.')
+        # A RATIO HAS NO UNITS, and this line used to order a rig change off one. Measured now: the
+        # sheet-vs-photo bottom gap is ~15 stored units on parrotfish while this gate's own sensitivity
+        # control says it cannot see an additive lift below ~25. So report the magnitude next to the ratio
+        # and say plainly when a flag sits inside the instrument's noise floor.
+        floor = globals().get('seen') or 25
+        print('blacks lifted, highlights intact (low-glare):')
+        for r in lift:
+            units = r[11] - r[12]
+            print('   %-20s R_low %.2f = %+.0f stored units at the bottom (%s the %d-unit detection floor)'
+                  % (r[0], r[8], units, 'ABOVE' if units > floor else 'inside', floor))
+        real = [r[0] for r in lift if (r[11] - r[12]) > floor]
+        if real:
+            print('  -> above the floor, so worth acting on: %s' % ', '.join(real))
+        # MEASURED 2026-11-10, which RETRACTS the old claim that main.js's bake ambient and water.js's
+        # hemisphere raise every fish floor. Neither light touches the shipped art: pilot/swim_film_driver.js
+        # REMOVES every scene light and films under its own key 2.6 / cool fill 1.0 / hemi 1.9 into a linear
+        # 8-bit RT, which pilot_bake.py then grades. Sweeping THAT hemi from 1.9 to 0 with the mean held moved
+        # R_low only 1.150 -> 1.102 -> 1.137 (non-monotone), because on a diffuse fish every light lifts the
+        # dark albedo together with the bright albedo. See pilot/bake_light_probe.py. Do not tune light
+        # constants for this flag; it is not a light-constant fault.
+        print('  -> owner is NOT the light rig (measured): the film driver lights the art, and a level-held')
+        print('     sweep of its hemi/key is non-monotone in R_low. See pilot/bake_light_probe.py.')
     if mute:
         print('highlights muted (low-glare): %s' % ', '.join(mute))
     excluded = [r[0] for r in rows if r[8] is not None and r[10]]
