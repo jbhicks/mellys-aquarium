@@ -377,7 +377,13 @@ for f in sorted(os.listdir(FISH)):
     robust_g = (float(np.median(sq / np.maximum(np.percentile(lum(keep), QS), 1e-6)))
                 if len(keep) > 200 else None)
     # glare: sunlit water inside the blob cannot exist in albedo, and only ever pushes
-    # the photo's mean up, which fakes an "art too dark" flag
+    # the photo's mean up, which fakes an "art too dark" flag.
+    # THE GLARE-REJECTION LAW WAS TESTED AND REJECTED (pilot/photo_mask_glare_control.py, same day
+    # as the green law): rejecting luma>200 moved all THREE glare-annotated flags further out of
+    # band and manufactured new CRUSHED flags on healthy fish - bright pixels ARE body colour here
+    # (moorish's streamers, convict's bars). Green was voidable because no fish in the fleet wears
+    # saturated green; nothing similar holds at the bright end. This metric stays a diagnostic
+    # annotation; the flagged numbers it accompanies are reference-robust eye-queue items, not laws.
     glare = float((ph > 200).mean())
     gm = fit_gamma(sh, ph)
     en = ends_split(sh, ph, mode, exposure) if mode else None

@@ -1506,3 +1506,33 @@ blocked for the studio session, and the in-app browser covered the sim witness i
 fetch -> `_B-sim-cleaner-witness.png`, no screenshot tool involved. (3) A guard that ABORTS is a research
 instrument: the sweep rows it refused are exactly the rows that led to the green finding - record refusals in the
 output (the JS twin now writes `illegal:` rows), do not just fail the run.
+
+## 2026-11-10 (16:1x-16:4x) - CLAUSE 1 GLARE CONTROL: the rescue hypothesis failed, and the three fish it was meant to excuse got worse
+
+**Why this ran at all.** The green law had just proved that a flag can belong to the photo mask
+rather than the art - and the fleet's three remaining out-of-band numbers were all annotated
+"glare - unreliable" by the gate itself. Leaving three possible real faults excused by an
+untested analogy would have been the same error in the flattering direction, so I tested it the
+way the house requires: photo-only rejection (the gate's own luma>200 metric), applied
+fleet-wide, judged on whether flagged fish come INTO band and unflagged fish do not move.
+
+**It failed on both halves.** The three flagged species got worse: ornate 0.820 -> 0.569,
+convict 0.875 -> 0.716, moorish 1.167 -> 1.275. And the same rejection manufactured fresh
+CRUSHED flags on three healthy, human-approved fish (anthias 1.140, saddle 1.103, achilles
+1.251) - the over-correction signature, made visible by the reference pixel budget the control
+now prints beside every row (achilles keeps 330k of 379k px and still jumps 0.21). The
+dis-analogy with green is mechanistic, not statistical: no fish in the fleet wears saturated
+green, so rejecting it is provably photo-only; but moorish's streamers ARE white and convict's
+bars ARE pale, so bright-pixel rejection cuts body colour out of the reference. A law cannot
+excise a colour the animal actually has.
+
+**The verdict flips the status of the flags.** All-mask and animal-side readings now AGREE on
+sign and disagree only on magnitude (the all-mask ratio understates) - so these are no longer
+mask artifacts. Moorish is genuinely compressed against its photo, ornate and convict genuinely
+washed. That makes them work orders on the lever this campaign has already shipped three times:
+attribution first (rig or skin - the sweep axes answer that), then the guarded two-knob recipe
+for whatever the rig cannot move.
+
+**Ops learned.** A negative result is a full-quality result only if it is instrumented: the
+control ships with the verdict in its docstring and a pointer at the gate's glare metric, so
+the next agent inherits the finding instead of the hypothesis.
