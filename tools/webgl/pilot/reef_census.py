@@ -15,6 +15,11 @@ total_v = total_t = 0
 for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.gltf'), recursive=True)) + \
           sorted(glob.glob(os.path.join(ROOT, '**', '*.glb'), recursive=True)):
     rel = os.path.relpath(p, ROOT)
+    if '_pre_refine' in p:
+        # refine_reef.py keeps the mesh it replaced so the pass is reversible and
+        # the old decimation can be loaded for an A/B - it is not in the scene, so
+        # counting it would inflate every total the next agent reads here.
+        continue
     try:
         if p.endswith('.glb'):
             with open(p, 'rb') as f:

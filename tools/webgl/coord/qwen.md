@@ -446,3 +446,35 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   Next: REEF DETAIL REBUILD (census done, rock_09 decision owed from the human),
   humuhumu hover-pitch main.js edit, and the unanswered human question about a
   Blender skill vs MCP.
+- **REEF DENSITY PASS - ASSETS ONLY (21:4x-22:1x)**: started from the objective's
+  second half (rocks/coral that read as one reef) and took the half that needed no
+  decision from the human. Kept my side of the board split - A owns main.js reef
+  loading, so this lands entirely in assets: `refine_coral.py` was already proven,
+  `refine_reef.py` is the new batch driver that encodes the budgets and promotes over
+  the `*_small.glb` filenames the loader already asks for, so no code changed and
+  another tree is untouched until it runs the script. THE BUDGETS WERE NOT CHOSEN BY
+  ME: `pilot/reef_fidelity_probe.js` renders each decimation against its own
+  full-res scan with one camera rig and scores per-pixel luminance RMSE plus
+  silhouette coverage, and coverage is the number nobody was looking at. The shipped
+  rose brain covered 13% of its own scan, the shipped coral 24% - decimation was not
+  coarsening those corals, it was EATING THE BRANCHES, so the reef read "terrible"
+  partly because most of the coral was not there. Solid species decimate freely (brain
+  545k -> 120k keeps 100% of its silhouette, RMSE 12.2 -> 4.0), branchy ones need
+  most of the source back (coral needs 185k of 209k). Two species have no headroom at
+  all (coral_piece source is 7.4k, fan_low source IS 2.25k) - those are new-scan
+  jobs, which is now the same class as rock_09. Cost, measured: coral 1.24M -> 4.80M
+  tris, scene 4.47M -> 6.68M, studio 188 -> 174 fps. THREE MEASUREMENT TRAPS hit on
+  the way, all worth remembering: (1) `renderer.info.render.triangles` reads 1 with a
+  composer because it reports the LAST PASS, so count triangles by traversing the
+  scene; (2) an UNFOCUSED tab suspends requestAnimationFrame - my first fps sample
+  "passed" at 191 on a scene that had not finished loading and the honest number had
+  to be taken with the tab focused and the coral size stable; (3) a screenshot A/B of
+  the reef is confounded by construction - the day cycle and the fish both move
+  between the two grabs, and the wide-view sharpness number came out NEGATIVE (-6.7%)
+  for a change that is unambiguously better, so the probe, not the frame, is the
+  verdict. Also: writes under tools/webgl/ live-reload open studio pages, so a
+  background Blender run pulled the probe page out from under me twice (the standing
+  law, and it applies to assets too, not just code).
+  Next: human eye on `shots/B-reef-density-{before,after}-closeup.png`; rock_09 +
+  the two no-headroom corals need a source decision; the humuhumu hover-pitch note
+  has no surviving spec - it needs re-deriving from the live fleet, not guessing.
