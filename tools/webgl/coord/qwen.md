@@ -53,6 +53,44 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   "the sim shows..."; and "the shader is the spec" — measure in the native
   frame of the thing asserted about (x-only probes missed a y bug).
 
+### 2026-11-09 (late) B-qwen — reef junction fusion + the unseeded-reef bug
+
+- Clause 2, continued. Grounding was fixed; connection was not. Added a
+  **junction band** to `reef_integration_probe.js` (distance sampled in
+  y -8.12..-7.15, where bodies emerge from the sand) because scan rocks are
+  planted a full unit UNDER the seabed on purpose — fusing two bases at y=-9
+  is invisible, so the old base-only metric was scoring pixels nobody sees.
+- `pilot/reef_fusion_planner.js` (`window.__reefFuse()`) solves the bommie
+  anchors: rigid colony translation into the 0.05–0.30 window, then a
+  **separation** branch for colonies that poke through a neighbour. Rigid is
+  the whole point — anchor and satellites move as one so the authored
+  `dx,dz,ds` offsets in `coral.js` stay valid and the colony keeps its shape.
+  Grouping is read from `userData.colony` (set in coral.js) and cross-checked
+  against the cluster-size table; the planner refuses to move if they disagree,
+  because a mis-grouped "rigid" move would shear a colony in half.
+- From committed source, one probe build on both sides: junction-unconnected
+  bodies 97 → 76, logical objects 83 → 62, **bommies 13 → 2**, fusing pairs
+  49 → 62, bommie<->scanCoral 4 → 13, interpenetrations 3 → 1, sub-floor
+  junction pairs 3 → 1. The single survivor of each is A's (filed on the board
+  with coordinates). Specks are placed from `bommieCenters` after the colonies,
+  so they followed the moves instead of being orphaned (checked, not assumed).
+- **THE BUG THAT MATTERED MORE THAN ANY OF THIS**: after the fix I measured the
+  same committed state twice and got different numbers (1 vs 3 interpenetrations).
+  Root cause: `crand()` was `Math.random()`, while every kit builder separately
+  made a seeded `mulberry32(seed)` that only chose *counts and angles* — all the
+  *shape* noise (lengths, bends, radii) went through the unseeded stream. So the
+  reef was re-rolled on every single page load: no gap verdict had ever been
+  repeatable, and the baked sprite sheet could not be said to come from the
+  shader/studio state that produced it. `kitSeed()`/`seedShape()` fix it; three
+  loads now give geometry hash 539214317 and identical metrics.
+  Habits that paid: (1) I did not "fix" the disagreement by loosening the probe
+  thresholds or by averaging runs — an irreproducible rig is the bug, not the
+  noise; (2) I re-ran the planner against the now-deterministic reef instead of
+  trusting the anchors I had already committed, which is what exposed the two
+  colonies poking through coral (they had been skipped as "already joined").
+- Cross-lane discipline held: `main.js` untouched; the 22 invisible rocks and 33
+  stranded scan corals are handed to A as coordinate lists.
+
 ## next
 - **Photo-real fleet** (human goal 23:3x): film remaining species with the
   corrected pipeline (tang5 recipe: oblique + uPivot(0,0,0) + species uBob +

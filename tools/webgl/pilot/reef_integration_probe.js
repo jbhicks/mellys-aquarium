@@ -75,13 +75,19 @@ window.__reefIntegration = async function (opts) {
     return null;
   };
 
-  const add = (root, kind, label) => {
+  const add = (root, kind, label, group) => {
     root.updateWorldMatrix(true, true);
     const bb = new T.Box3().setFromObject(root);
     if (!isFinite(bb.min.x)) return;
     if (bb.max.x - bb.min.x > 60) return;                 // backdrop / sand sheet
-    const pts = [], base = [], coarse = [];
+    const pts = [], base = [], coarse = [], band = [];
     const v = new T.Vector3();
+    // The visible junction band. Scan rocks are planted 1.0 BELOW the seabed on
+    // purpose (partly buried), so their lowest vertices - the "base" - are
+    // underground and fusing two of them down there buys zero pixels: what the
+    // eye reads as "these belong together" happens where the bodies emerge from
+    // the sand, so distances are also measured in a thin band around that line.
+    const bLo = sandY - 0.12, bHi = sandY + 0.85;
     const lo = bb.min.y, hi = bb.max.y, hgt = Math.max(hi - lo, 1e-3);
     let seen = 0;
     root.traverse(o => {
@@ -92,12 +98,13 @@ window.__reefIntegration = async function (opts) {
         v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
         pts.push(v.x, v.y, v.z);
         if (v.y - lo <= hgt * 0.34) base.push(v.x, v.y, v.z);
+        if (v.y >= bLo && v.y <= bHi) band.push(v.x, v.y, v.z);
         if ((seen++ % COARSE) === 0) coarse.push(v.x, v.y, v.z);
       }
     });
     if (pts.length < 12) return;
     bodies.push({
-      kind, label: label || root.name || '', pts, base, coarse,
+      kind, label: label || root.name || '', pts, base, coarse, band, group: group || null,
       x: (bb.min.x + bb.max.x) / 2, z: (bb.min.z + bb.max.z) / 2,
       bb, minY: bb.min.y, maxY: bb.max.y,
       w: bb.max.x - bb.min.x, d: bb.max.z - bb.min.z,
@@ -108,11 +115,21 @@ window.__reefIntegration = async function (opts) {
   // scan corals are GLTF scene clones, i.e. Groups (main.js CORAL_SCANS, A's). Same
   // window.__corals list, different owners - and a fix has to be routed to the right
   // tree, so they are separate kinds here rather than one "coral" bucket.
-  (window.__corals || []).forEach(o => add(o, o.isMesh ? 'bommie' : 'scanCoral'));
+  //
+  // An anchor and its satellites are ONE colony authored to touch (coral.js clusters,
+  // userData.colony), so they are tagged as one GROUP: scoring a colony against itself
+  // would both inflate the fusion rate with self-contact and report authored joins as
+  // interpenetration faults.
+  const groupId = (root, kind) => (kind === 'bommie' && root.userData && root.userData.colony !== undefined)
+    ? 'colony' + root.userData.colony : null;
+  (window.__corals || []).forEach(o => {
+    const kind = o.isMesh ? 'bommie' : 'scanCoral';
+    add(o, kind, null, groupId(o, kind));
+  });
   S.children.forEach(o => {
     if (corals.has(o)) return;
     const kind = classify(o);
-    if (kind) add(o, kind);
+    if (kind) add(o, kind, null, groupId(o, kind));
   });
 
   // ---- pairwise surface distance ---------------------------------------------
@@ -140,12 +157,26 @@ window.__reefIntegration = async function (opts) {
         if (d < allBest) allBest = d;
       }
     }
-    return { base: Math.sqrt(best), all: Math.sqrt(allBest) };
+    let jun = Infinity;
+    const ba = A.band, bb2 = B.band;
+    if (ba.length && bb2.length) {
+      for (let i = 0; i < ba.length; i += 3) {
+        const ax = ba[i], ay = ba[i + 1], az = ba[i + 2];
+        for (let j = 0; j < bb2.length; j += 3) {
+          const dxx = ax - bb2[j], dyy = ay - bb2[j + 1], dzz = az - bb2[j + 2];
+          const d = dxx * dxx + dyy * dyy + dzz * dzz;
+          if (d < jun) jun = d;
+        }
+      }
+    }
+    return { base: Math.sqrt(best), all: Math.sqrt(allBest), jun: jun === Infinity ? null : Math.sqrt(jun) };
   };
 
   const pairs = [];
   for (let a = 0; a < bodies.length; a++) {
     for (let b = a + 1; b < bodies.length; b++) {
+      // one colony is one object: never score its members against each other
+      if (bodies[a].group && bodies[a].group === bodies[b].group) continue;
       const m = near(bodies[a], bodies[b], GRP * 2.5);
       if (!m) continue;
       pairs.push({
@@ -153,11 +184,54 @@ window.__reefIntegration = async function (opts) {
         ak: bodies[a].kind, bk: bodies[b].kind,
         ax: +bodies[a].x.toFixed(1), az: +bodies[a].z.toFixed(1),
         bx: +bodies[b].x.toFixed(1), bz: +bodies[b].z.toFixed(1),
-        base: +m.base.toFixed(3), all: +m.all.toFixed(3),
+        base: +m.base.toFixed(3), all: +m.all.toFixed(3), jun: m.jun === null ? null : +m.jun.toFixed(3),
       });
     }
   }
   pairs.sort((p, q) => p.base - q.base);
+
+  // ---- junction-level connection stats (the metric that is actually visible) ----
+  const LIM = opts.limit === undefined ? 12 : opts.limit;
+  const jCounts = { touching: 0, fusing: 0, grouped: 0 };
+  const jCross = {}, jNbrs = new Array(bodies.length).fill(0);
+  pairs.forEach(p => {
+    if (p.jun === null) return;
+    const band = p.jun < 0.05 ? 'touching' : p.jun <= FUSE ? 'fusing' : p.jun <= GRP ? 'grouped' : null;
+    if (!band) return;
+    jCounts[band]++;
+    if (p.jun <= FUSE) {
+      jNbrs[p.a]++; jNbrs[p.b]++;
+      const k = [p.ak, p.bk].sort().join('<->');
+      jCross[k] = (jCross[k] || 0) + 1;
+    }
+  });
+  const jUnconnected = bodies.map((o, i) => ({ kind: o.kind, colony: o.group, x: +o.x.toFixed(1), z: +o.z.toFixed(1),
+      w: +o.w.toFixed(1), junNbrs: jNbrs[i], buried: o.maxY < sandY - 0.02 ? +(sandY - o.maxY).toFixed(2) : null }))
+    .filter(o => o.kind !== 'speck' && o.w > 0.35 && o.junNbrs === 0)
+    .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'bommie' ? -1 : 1));
+  // Same metric at LOGICAL-OBJECT level: a 3-mesh colony is one reef feature, so it is
+  // connected if any of its bodies is. Per-body counts otherwise punish a colony for
+  // having spread meshes, which is not what "belongs together" means to an eye.
+  const logi = {};
+  bodies.forEach((o, i) => {
+    if (o.kind === 'speck') return;
+    const k = o.group || (o.kind + ':' + i);
+    const e = logi[k] || (logi[k] = { kind: o.kind, jun: 0, n: 0 });
+    e.n++; e.jun += jNbrs[i];
+  });
+  const logiList = Object.values(logi);
+  const logiUnconnected = logiList.filter(e => e.jun === 0).length;
+  const logiUnconnectedByKind = {};
+  logiList.filter(e => e.jun === 0).forEach(e => {
+    logiUnconnectedByKind[e.kind] = (logiUnconnectedByKind[e.kind] || 0) + 1;
+  });
+  // Fusing has a lower bound too: below ~0.05 the surfaces interpenetrate, which reads as
+  // one object poking through another (and z-fights). Listed, not just counted, so the
+  // offender can be traced back to the placement table that owns it.
+  const jShallow = pairs.filter(p => p.jun !== null && p.jun < 0.05)
+    .map(p => ({ pair: p.ak + '[' + p.ax + ',' + p.az + '] / ' + p.bk + '[' + p.bx + ',' + p.bz + ']',
+                 jun: p.jun, base: p.base, all: p.all }))
+    .sort((a, b) => a.jun - b.jun);
 
   const bandOf = v => (v < 0.05 ? 'sliver' : v <= FUSE ? 'fusing' : v <= GRP ? 'grouped' : 'apart');
   const counts = { sliver: 0, fusing: 0, grouped: 0 };
@@ -212,17 +286,26 @@ window.__reefIntegration = async function (opts) {
   // complaint as "no body within sight of anything": the first is a reef that reads as
   // set-down objects, the second is a lone rock in the desert.
   const nearestBase = new Array(bodies.length).fill(99);
+  // Also remember WHICH body is nearest, judged at the junction (the visible line) and
+  // falling back to the base. Without this the probe says "this rock is stranded" but not
+  // "and the coral it should have joined is 2.4 units NE of here", which is the thing the
+  // owning lane actually needs in order to fix a coordinate.
+  const nearIdx = new Array(bodies.length).fill(-1);
+  const nearKey = new Array(bodies.length).fill(99);
   pairs.forEach(p => {
     if (p.base < nearestBase[p.a]) nearestBase[p.a] = p.base;
     if (p.base < nearestBase[p.b]) nearestBase[p.b] = p.base;
+    const ka = p.jun === null ? p.base : p.jun, kb = ka;
+    if (ka < nearKey[p.a]) { nearKey[p.a] = ka; nearIdx[p.a] = p.b; }
+    if (kb < nearKey[p.b]) { nearKey[p.b] = kb; nearIdx[p.b] = p.a; }
   });
   const big = bodies.map((o, i) => ({
     i, kind: o.kind, x: +o.x.toFixed(1), z: +o.z.toFixed(1),
-    w: +o.w.toFixed(1), fusedWith: nbrs[i], groupedWith: nbrsG[i],
+    w: +o.w.toFixed(1), fusedWith: nbrs[i], groupedWith: nbrsG[i], junNbrs: jNbrs[i],
     nearestBaseGap: nearestBase[i] === 99 ? null : +nearestBase[i].toFixed(2),
   })).filter(o => o.kind !== 'speck' && o.w > 0.35);
   const unfused = big.filter(o => o.fusedWith === 0);
-  const isolated = big.filter(o => o.groupedWith === 0);
+  const isolated = big.filter(o => o.groupedWith === 0 && o.junNbrs === 0);
   const unfusedByKind = {};
   unfused.forEach(o => { unfusedByKind[o.kind] = (unfusedByKind[o.kind] || 0) + 1; });
 
@@ -238,16 +321,36 @@ window.__reefIntegration = async function (opts) {
   });
   const kinds = {};
   bodies.forEach(o => { kinds[o.kind] = (kinds[o.kind] || 0) + 1; });
+  // ---- HANDOFF TABLE: what the owning lane should move, and toward what ----------
+  // One line per stranded body that is NOT a bommie (bommies are coral.js and are solved
+  // by the fusion planner), sorted hardest-case first. `toward` is the nearest bed body;
+  // `moveBy` is how far the placement table has to change for the two to fuse at the sand
+  // line. Bodies with a `buried` value cannot fuse at all until they are raised.
+  const fixTable = bodies.map((o, i) => ({
+    kind: o.kind, x: +o.x.toFixed(1), z: +o.z.toFixed(1), w: +o.w.toFixed(1),
+    buried: o.maxY < sandY - 0.02 ? +(sandY - o.maxY).toFixed(2) : null,
+    toward: nearIdx[i] < 0 ? null : bodies[nearIdx[i]].kind,
+    towardAt: nearIdx[i] < 0 ? null : [+bodies[nearIdx[i]].x.toFixed(1), +bodies[nearIdx[i]].z.toFixed(1)],
+    gap: nearKey[i] === 99 ? null : +nearKey[i].toFixed(2),
+  })).filter(o => o.kind !== 'speck' && o.kind !== 'bommie' && o.w > 0.35)
+    .filter((o, ix) => jUnconnected.some(u => u.kind === o.kind && u.x === o.x && u.z === o.z))
+    .sort((a, b) => (b.buried || 0) - (a.buried || 0) || (b.gap || 0) - (a.gap || 0));
   const bs = pairs.map(p => p.base).sort((x, y) => x - y);
 
   return {
     bodies: bodies.length, kinds,
     pairsWithinGroup: pairs.length,
     bands: counts,
+    junction: { counts: jCounts, crossKind: jCross, unconnected: jUnconnected.length,
+                logicalObjects: logiList.length, logicalUnconnected: logiUnconnected,
+                logicalUnconnectedByKind: logiUnconnectedByKind,
+                underFloorCount: jShallow.length, underFloor: jShallow.slice(0, LIM) },
+    junctionUnconnectedList: jUnconnected.slice(0, LIM),
+    strandedNonBommie: fixTable,
     crossKindFusions: cross,
     settle,
     offGroundCount: offGround.length,
-    offGround: offGround.slice(0, 12),
+    offGround: offGround.slice(0, LIM),
     baseGapMedian: bs.length ? +bs[bs.length >> 1].toFixed(3) : null,
     baseGapMin: bs.length ? bs[0] : null,
     baseGapHist: hist,
@@ -255,13 +358,13 @@ window.__reefIntegration = async function (opts) {
     bigBodies: big.length,
     unfusedCount: unfused.length,
     unfusedByKind: unfusedByKind,
-    unfusedWorst: unfused.filter(o => o.nearestBaseGap === null || o.nearestBaseGap > 0.6).slice(0, 16),
+    unfusedWorst: unfused.filter(o => o.nearestBaseGap === null || o.nearestBaseGap > 0.6).slice(0, LIM),
     isolatedCount: isolated.length,
-    isolated: isolated.slice(0, 12),
+    isolated: isolated.slice(0, LIM),
     floatingCount: floating.length,
     floating: floating.slice(0, 10),
     intersectingCount: deep.length,
-    nearest: pairs.slice(0, 12).map(p => ({
+    nearest: pairs.slice(0, LIM).map(p => ({
       pair: p.ak + '[' + p.ax + ',' + p.az + '] / ' + p.bk + '[' + p.bx + ',' + p.bz + ']',
       base: p.base, all: p.all,
     })),

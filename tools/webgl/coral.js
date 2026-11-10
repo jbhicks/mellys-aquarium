@@ -23,7 +23,22 @@ export function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export const crand = (a, b) => a + Math.random() * (b - a);
+// Every kit builder is handed an authored SEED, and that seed has to govern BOTH random
+// streams a piece draws on: `rnd()` picks branch counts, species and angles, while crand()
+// SHAPES them (branch lengths, bends, growth factors, radii). While crand() called
+// Math.random directly, the seeded stream alone did not make a bommie reproducible - the
+// reef was silently re-rolled on every page load. Measured consequence: two loads of a
+// byte-identical reef disagreed by 2 fusing pairs and by 1 interpenetration, so no gap
+// verdict could ever be repeated, and the baked sprite library could not match the studio
+// that claims to have produced it. crand now draws from a seeded stream re-seeded per
+// piece; the xor offset keeps it out of phase with that piece's rnd() sequence.
+let _shape = mulberry32(0x5eed1);
+export function seedShape(seed) { _shape = mulberry32((seed ^ 0x9e3779b9) >>> 0); }
+export const crand = (a, b) => a + _shape() * (b - a);
+
+// seeds BOTH streams of a piece from its authored seed - use instead of mulberry32()
+// inside a kit builder, or the piece is only half deterministic
+export function kitSeed(seed) { seedShape(seed); return mulberry32(seed); }
 
 // pale growing tips plus polyp-scale mottling. Painted in cluster space (the
 // whole bommie shares one height range) so the colour runs continuously
@@ -110,7 +125,7 @@ function coralBranch(parts, a, b, r0, r1, base, tip) {
 
 function coralStaghorn(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const grow = (a, dir, len, r, depth) => {
     const b = a.clone().addScaledVector(dir, len);
     coralBranch(parts, a, b, r, r * 0.42, 0xbfae8e, 0xd8cbd6);
@@ -139,7 +154,7 @@ function coralStaghorn(seed, scale) {
 
 function coralTable(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const stalk = new THREE.CylinderGeometry(0.14 * scale, 0.21 * scale, 0.85 * scale, 7);
   paintCoral(stalk, 0xa88a5c, 0xbfa170);
   stalk.translate(0, 0.425 * scale, 0);
@@ -166,7 +181,7 @@ function coralTable(seed, scale) {
 function coralBrain(seed, scale) {
   const g = new THREE.SphereGeometry(1, 40, 22, 0, Math.PI * 2, 0, Math.PI / 2);
   const p = g.attributes.position;
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const phase = rnd() * Math.PI * 2;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
@@ -184,7 +199,7 @@ function coralBrain(seed, scale) {
 
 function coralFan(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const grow = (a, dir, len, r, depth) => {
     // each frond is drawn as three slightly different segments so it curves
     // instead of standing up like a stick
@@ -222,7 +237,7 @@ function coralFan(seed, scale) {
 
 function coralFinger(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const n = 6 + ((rnd() * 5) | 0);
   for (let i = 0; i < n; i++) {
     const a = rnd() * Math.PI * 2;
@@ -254,7 +269,7 @@ function coralFinger(seed, scale) {
 
 function coralMushroom(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const n = 4 + ((rnd() * 4) | 0);
   for (let i = 0; i < n; i++) {
     const a = rnd() * Math.PI * 2;
@@ -278,7 +293,7 @@ function coralMushroom(seed, scale) {
 
 function coralPillar(seed, scale) {
   const parts = [];
-  const rnd = mulberry32(seed);
+  const rnd = kitSeed(seed);
   const n = 3 + ((rnd() * 3) | 0);
   for (let i = 0; i < n; i++) {
     const a = rnd() * Math.PI * 2;
@@ -465,7 +480,7 @@ export function buildCorals(scene) {
   coralMat.customProgramCacheKey = () => 'coral-kit';
 
   function coralBommie(x, z, seed, size, heads, y = -8.02) {
-    const rnd = mulberry32(seed);
+    const rnd = kitSeed(seed);
     const parts = [];
     // the rubble the colony grows on: a few overlapping boulders rather than
     // one smooth dome, so the base reads as broken reef rock
@@ -577,33 +592,54 @@ export function buildCorals(scene) {
     // satellites sit 0.5-1.1 x combined footprint from their anchor. Nothing
     // is evenly spaced; a few solo bommies keep the flat sand reads.
     // [anchorX, anchorZ, anchorS, seedBase, dx, dz, ds, ...triples]
+    //
+    // ANCHOR X/Z ARE SOLVED, NOT CHOSEN. pilot/reef_fusion_planner.js measures the gap
+    // between every bommie and the nearest scan rock / scan coral IN THE SAND-LINE BAND
+    // (y -8.12..-7.15, where bodies emerge from the seabed - fusing two bases down at
+    // y=-9 would be invisible) and slides whole colonies until that gap lands in the
+    // 0.05-0.30 fusion window without breaching 0.05 against anything else. Those are
+    // RIGID translations, so only the anchor moves and the authored satellite offsets
+    // stay valid - the colony keeps its shape, it just grows against a rock now. Before
+    // this, __reefIntegration counted 22 bommies with nothing within 0.30 at the
+    // junction; 14 colonies were moved 0.1-8.5 units to join one.
     const clusters = [
-      [-15.5, -21.5, 1.35, 37,   1.6, 1.0, -0.30,  -1.22, 1.87, -0.40],
-      [  2.2, -26.5, 1.20, 23,   1.75, 1.15, -0.30],
-      [ 16.0, -22.0, 1.15, 51,   1.59, 0.92, -0.25],
-      [-22.5, -12.0, 1.05, 67,   1.7, 1.05, -0.15],
-      [  8.5,  -9.5, 1.45, 113,  1.77, 1.03, -0.33, -1.3, 1.03, -0.55,  0.93, -1.60, -0.50],
-      [ -8.5, -11.0, 1.00, 97,   1.43, 1.05, -0.15],
-      [-17.5,  -2.0, 0.95, 149,  1.3, 0.7, -0.15],
-      [ 11.0,   9.5, 1.20, 181,  1.76, -0.73, -0.35, -1.23, 1.29, -0.40],
-      [-13.5,  14.5, 1.50, 223, -1.85, 0.82, -0.48,  1.34, 1.62, -0.45],
-      [ -1.0,  20.0, 1.35, 241,  2.0, 1.28, -0.35, -1.55, 1.62, -0.30],
-      [ 18.5,  13.5, 1.25, 233,  2.26, -1.22, -0.30],
+      [-16.62, -21.3, 1.35, 37,  1.6, 1.0, -0.30,  -1.22, 1.87, -0.40],
+      [ 2.42, -26.59, 1.20, 23,  1.75, 1.15, -0.30],
+      [16.07, -22.09, 1.15, 51,  1.59, 0.92, -0.25],
+      [-19.5, -11.55, 1.05, 67,  1.7, 1.05, -0.15],
+      [ 9.26, -10.02, 1.45, 113, 1.77, 1.03, -0.33, -1.3, 1.03, -0.55,  0.93, -1.60, -0.50],
+      [ -9.77, -11.53, 1.00, 97, 1.43, 1.05, -0.15],
+      [-19.03, -2.57, 0.95, 149, 1.3, 0.7, -0.15],
+      [ 11.4,  7.38, 1.20, 181,  1.76, -0.73, -0.35, -1.23, 1.29, -0.40],
+      [-17.53, 12.36, 1.50, 223, -1.85, 0.82, -0.48,  1.34, 1.62, -0.45],
+      [-1.15,  19.9, 1.35, 241,  2.0, 1.28, -0.35, -1.55, 1.62, -0.30],
+      [17.73, 13.84, 1.25, 233,  2.26, -1.22, -0.30],
     ];
     const solos = [
-      [-4.5, -25.0, 1.10, 11], [23.9, 4.2, 0.95, 197], [-24.0, 9.0, 1.00, 211],
-      [-8.5, 26.5, 1.10, 251], [14.5, 24.5, 1.15, 257], [26.5, 20.5, 1.00, 263],
-      [-25.5, 24.5, 1.00, 269], [19.5, -19.0, 0.90, 61], [0.0, -14.0, 0.85, 79],
+      [-3.62, -23.12, 1.10, 11], [23.9, 4.2, 0.95, 197], [-23.95, 10.53, 1.00, 211],
+      [-6.34, 19.33, 1.10, 251], [22.6, 22.05, 1.15, 257], [26.74, 17.4, 1.00, 263],
+      [-27.08, 22.06, 1.00, 269], [20.74, -16.52, 0.90, 61], [-0.41, -17.0, 0.85, 79],
     ];
     const spots = [];
+    let colony = 0;
     for (const c of clusters) {
-      spots.push([c[0], c[1], c[2], c[3]]);
+      const id = colony++;
+      spots.push([c[0], c[1], c[2], c[3], id]);
       for (let k = 4; k + 3 <= c.length; k += 3)
-        spots.push([c[0] + c[k], c[1] + c[k + 1], c[2] * (1 + c[k + 2]), c[3] + k]);
+        spots.push([c[0] + c[k], c[1] + c[k + 1], c[2] * (1 + c[k + 2]), c[3] + k, id]);
     }
-    for (const s of solos) spots.push(s);
-    for (const [x, z, s, seed] of spots) { coralBommie(x, z, seed, s, coralHeads); bommieCenters.push([x, z, s]); }
-    window.__bommies = bommieCenters;   // probe/debug: authored bommie spots
+    // every solo is a colony of one, so "colony" is a total grouping over the bommies
+    for (const s of solos) spots.push([s[0], s[1], s[2], s[3], colony++]);
+    // bommieCenters is pushed in SPOTS order, which is also the order coralBommie
+    // pushes into window.__corals, so index i here is bommie i there. Element 3 is the
+    // colony id: probes must not report an anchor<->satellite join as two bodies
+    // interpenetrating - they are one colony, authored to fuse.
+    for (const [x, z, s, seed, ci] of spots) {
+      const m = coralBommie(x, z, seed, s, coralHeads);
+      if (m) m.userData.colony = ci;
+      bommieCenters.push([x, z, s, ci]);
+    }
+    window.__bommies = bommieCenters;   // probe/debug: authored bommie spots + colony id
   }
 
   // a scatter of small colonies, so the sand between the bommies is not bare:
@@ -612,7 +648,7 @@ export function buildCorals(scene) {
   // the rest keep open sand from looking printed.
   function coralSpecks() {
     const parts = [];
-    const rnd = mulberry32(4242);
+    const rnd = kitSeed(4242);
     const kinds = [0, 4, 5, 2, 6];
     for (let i = 0; i < 110; i++) {
       const type = kinds[(rnd() * kinds.length) | 0];
@@ -640,6 +676,10 @@ export function buildCorals(scene) {
     const merged = mergeGeometries(parts, false);
     if (!merged) return null;
     const m = new THREE.Mesh(merged, coralMat);
+    // named so probes and shot scripts can exclude it: specks are placed FROM the bommie
+    // colonies, so they shift whenever a colony moves, which would confound any A/B of
+    // the colonies themselves
+    m.name = 'speckField';
     m.castShadow = true;
     m.receiveShadow = true;
     scene.add(m);
