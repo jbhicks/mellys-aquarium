@@ -440,6 +440,9 @@ const SPECIES = [
   { id: 'saddle',   glb: 'saddle',      len: [3.4, 4.2], speed: [2.2, 3.1], group: [1, 1], school: 0.1,  band: [-3.0, 0.2], z: [-6, 5],   graze: 0.6,  herb: true, bob: 0.012 },
   { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010 },
   { id: 'puffer',   glb: 'puffer',      len: [2.6, 3.1], speed: [1.1, 1.7], group: [1, 1], school: 0.0,  band: [-3.2, -0.5], z: [-5, 6],  graze: 0.5,  bob: 0.006 },
+  // the cleaning-station wrasse: not a grazer (it picks, never dips), solitary,
+  // mid-water. Gait values are the family's (Labridae = saddle's documented gait).
+  { id: 'cleaner',  glb: 'cleaner',     len: [2.2, 2.8], speed: [2.2, 3.0], group: [1, 1], school: 0.0,  band: [-2.5, 1.5], z: [-4, 6],   bob: 0.012 },
 ];
 
 const GLB = {
@@ -462,6 +465,9 @@ const GLB = {
   saddle: '/tools/fish-3d/build/gltf/saddle_wrasse.glb',
   anthias: '/tools/fish-3d/build/gltf/anthias.glb',
   puffer: '/tools/fish-3d/build/gltf/stripebelly_puffer.glb',
+  // the station cleaner: first time this species is in the studio rig at all
+  // (its shipped art predates the fleet; provenance in the BOARD claim row)
+  cleaner: '/tools/fish-3d/build/gltf/cleaner_wrasse.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can
