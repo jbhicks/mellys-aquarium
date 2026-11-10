@@ -1076,3 +1076,61 @@ luminance`'s slice at 24 is right, which is worth writing down because the film 
 Awaiting the human eye on `shots/B-clipfix-ab-{convict_tang,achilles_tang}.png` (6× zoom; red = ink restored,
 blue = still black). New instruments: `clip_rim_probe.py`, `downscale_clip_ab.py`, `rebake_verify.py`,
 `sheet_provenance.py`, `art_change_ab.py`.
+
+### 2026-11-10 (07:1x-07:5x) B-qwen — clause 3: the humuhumu really was swimming backward, and only geometry
+### could prove it, because every rig we had asked the fish's own flag which way it faced
+
+The human eye reported the humuhumu cruising tail-first, and it was right. `spec.flip` does two jobs: it adds PI
+to yaw (L732 / L1145-1147, asserting the art's nose is at local **-Z**) and it sets `uFlip`, which mirrors the
+body parameter (`s = mix(aFish.y, 1.0 - aFish.y, uFlip)`, L604). Amplitude is `pow(clamp((s-0.16)/0.84))`, so a
+fish must travel toward **s=0**. Working both flag states through that gives the whole rule: **`flip:false` is
+correct iff authored s runs 0-at-+Z, and `flip:true` correct iff the mesh nose is genuinely at -Z.** humuhumu's
+GLB carries `s = 0.05` at +Z and `0.95` at -Z — byte-for-byte the convention of `yellow_tang`, which swims fine
+with no flag. So the flag was simply false, and both halves of it were wrong at once: the half-turn made it
+travel toward its own tail AND `uFlip` put the stiff end of the wave on the tail too. Removed.
+
+**Why this needed a new instrument.** `forward_motion_probe.js` derives each fish's nose axis from the same
+`flip` flag the renderer uses, so a wrong flag moves the probe's answer with it — it is *structurally blind* to
+this fault (its own header records it mis-reporting spotfin "100% backwards" from the same class of axis error).
+Three new files, none of which consults the flag to decide the geometry:
+`pilot/fish_axis_probe.py` reads POSITION + COLOR_0 straight out of every GLB and audits the fleet table against
+it; `pilot/raw_nose_anatomy.py` settles the raw-sculpt path (below); `pilot/nose_lead_probe.js` does the same
+live, identifying the nose by the centroid of the `s<0.12` vertices versus `s>0.88`, rotating it with
+`getWorldQuaternion` and dotting it against velocity.
+
+**The raw-sculpt path splits the two remaining flags in OPPOSITE directions, and one of them was RIGHT.** On
+that path (L501-556) main.js orients the mesh by the smaller *vertical* cross-section and then **synthesises**
+`s=0` at whatever end that rule chose — so yaw and wave both derive from one rule, and a single flag cancels both
+halves of a rule miss. Which makes the rule itself the thing to test, with a quantity the renderer never
+computes: **THICKNESS**. A caudal fin is a near-2D sheet (tall in Y, ~nothing in X); a head is a body. Measured
+t:h over the outer 12%:
+  - `butterfly` — the height rule picked +Z by a **10% margin** (0.489 vs 0.537) and that end is the *fin*
+    (t:h 0.245 vs 0.482). The rule was wrong, `flip: true` is right, and **it stays**. First flag in this
+    session proven correct rather than merely unproven.
+  - `spotfin` — rule and anatomy **agree** (head at -Z, t:h 0.527 vs 0.221), so the geometry arrived correct and
+    `flip: true` was a bare double-correction. Removed.
+Both reasons are now comments in `main.js`, because a justified `flip` is indistinguishable from a bug to
+anyone who has not run this test.
+
+**Proof, live, on shipped code** (51,352 fish-samples / 3,706 frames, tab focused, nose graded from art not
+flag): humuhumu `0.01%` tail-first, mean **7.5°** — the same number the healthy tangs print. spotfin's axis went
+**164° → 16°** and `100% → 0.00%` backward. `__forwardMotion` (the calibrated rig, whose trap signature is error
+*pinned* at 176-178° for seconds): **GREEN**, `offenders: []`, `antipodePct: 0` on all 12 fish, longest tail-first
+excursion **0.15 s**. Gate unchanged — fleet median γ 0.857 / art 1.003, no CLIPPED-TO-INK section — as it must
+be, since this is geometry and not art.
+
+**Four instrument faults of my own, all caught before shipping, all of them the same shape: the probe reading
+itself.** (1) Using the cross-section rule as the nose authority indicted moorish and puffer, whose heads are
+simply taller than their tails — the rule is now a printed cross-check, never a verdict. (2) My first
+`uflip_needed = s_hi > s_lo` test demanded the exact reversal that *creates* the fault it claimed to detect.
+(3) On the raw path, flag-vs-art degenerates to a restatement of the flag, so the live probe printed butterfly
+RED forever — raw rows are now measured and explicitly **not judged**. (4) Counting instantaneous tail-first
+samples conflated a hard turn with the antipode trap, and it did just that: convict's single "sustained" hit was
+a turn, visible as `antipodePct 0` and `medianBackSpeedFrac 0.04` on the calibrated rig. Thresholds now reuse
+that rig's proven 108° / 1 s bands rather than my invented 90° / 0.5 s.
+
+**Ops lesson, cost two timeouts:** `requestAnimationFrame` does not advance in an **unfocused** tab — my
+`focus:false` studio tab was reporting 1 frame per 84 s, not a frozen page. And a write anywhere under
+`tools/webgl/` live-reloads the page, destroying both the fleet and any probe I had installed, so the recipe is
+focus → wait for `__fleet` → fetch the probe → arm a *background* runner → read a slot from a separate short
+evaluate. A 20 s sampler inside one `browser.evaluate` is not a good idea at the 60 s harness window.

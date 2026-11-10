@@ -416,11 +416,19 @@ const SPECIES = [
     skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
   { id: 'achilles', glb: 'yellow_tang',  len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
-  { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6, flip: true },
+  { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
+  // flip:true here is CORRECTED-BY-NECESSITY, not decoration: main.js's raw-path rule picks the nose by the
+  // smaller VERTICAL section, and on this disc-shaped sculpt that margin is only 10% (0.489 vs 0.537) - it
+  // chose the caudal fin. Thickness (t:h 0.245 vs 0.482, pilot/raw_nose_anatomy.py) says the head is the other
+  // end. Because the raw path derives yaw AND the synthesised s from that same rule, one miss lands twice, and
+  // this single flag cancels both. Do not "clean it up": removing it swims this fish tail-first.
   { id: 'butterfly', glb: 'copperband',  len: [3.6, 4.4], speed: [1.8, 2.6], group: [1, 2], school: 0.3,  band: [0.5, 4.2],  z: [-9, 5],   graze: 0.3,  herb: true, flip: true,
     skin: '/tools/fish-3d/build/skins/ornate_butterfly_skin.png' },
-  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true, flip: true,
+  // NO flip: unlike butterfly, here the height rule and the anatomy AGREE (head at -Z, t:h 0.527 vs 0.221), so
+  // the path already hands back correct geometry, and flip was a pure double-correction - it travelled tail-first
+  // (measured mean 168 deg off its own velocity) with the stiff end of the wave on the tail.
+  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true,
     skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
   // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
   // skin texture embedded) - it films exactly like the tang family
