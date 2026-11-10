@@ -876,3 +876,47 @@ bright" threshold of 170 can never fire there. Scale-free colour classification 
 labelling grid aimed at doing it in one pass timed out at 60 s (3,600 rays against merged scan-rock
 triangles); the tab was unharmed and the camera verified back at (0, 2.6, 48). So the seam verdict rests
 on geometry raycasts cross-checked against an exhaustive cast, not on rendered pixels.
+
+### 2026-11-10 (04:0x-04:5x) B-qwen — the pixel channel is CLOSED, and the honest verdict is about the instrument
+
+I owed a pixel-level check of the seam claim. Three attempts, and the conclusion is that rendered colour
+**cannot** adjudicate substrate identity at this depth — which is a finding about my method, not the reef.
+Attempt 1 was void by threshold (sand-is-bright at L>170 where the fogged bed peaks at L 38). Attempt 2 was
+void by reference: I compared the seam against sand 4 units NEARER, but the tank fades far sand toward the
+water colour on purpose ("so far sand dissolves without a horizon seam"), so bed colour is a function of depth
+and one global reference is meaningless. Attempt 3 fixed that — every coordinate raycast-verified, all three
+classes at the SAME fog depth (seam sand 65.97-66.41 u, bommie surface 65.4-65.9, rock 66.4) - and it STILL
+cannot classify, and its own control proves why: **the bommie's own surface class spans L 28.7-54.6
+internally**, overlapping both lit sand (54.4-57.6) and rock (24.2-38.8). A classifier that cannot separate
+lit sand from rock cannot settle what a crevice is made of. Fog plus crevice shadow collapse the classes at
+66 units. So the silhouette walk is the valid instrument here, not a fallback I settled for.
+
+What the pixels DID establish. (a) **The seam's geometry now has an independent confirmation**: a hand-laid
+1-px grid (not the probe's exponential walk) reads `A A A A | g g g g g g g g g g | B B B B` on three parallel
+strips, spans **14, 10, 10 px**, against the probe's 10.8, `restoreErr 0`. Three separate sampling schemes,
+same answer. (b) **The fix is corroborated in rendered pixels**: those exact coordinates go L 17.7 to 68.5,
+mean |dRGB| 44.9, and in AFTER sit 4.6 from the bommie-surface class against 19.0 from sand. (c) The seam
+read is *darker* than lit sand at the same depth, consistent with a shaded crevice - still a visible line, so
+the fix matters whichever substrate it is. The eye always finds the line.
+
+Two cost lessons worth repeating: ~57-80 rays against a **proximity-pruned** mesh list finishes in seconds,
+but casting against the **unpruned** scene (the 12,416-tri merged `rock_09_LOD0`) blew the 60 s
+`browser.evaluate` limit twice. Both were read-only; tab verified alive and camera back at (0, 2.6, 48) each
+time. And I caught myself GUESSING reference pixels - the first `BED_SAME_DEPTH` list was partly interpolated
+along a visible step pattern, which is the same error as a bad threshold, only hidden. Verified coords only,
+from now on.
+
+**The world-screen bridge, measured, and it refuted my own proposal.** The planner scores joins in world
+units; a seam is a pixel phenomenon; nothing mapped the two. At the shipped camera, px per world unit along
+the join axis across the 62 fuse-band joins: **p10 20.7, median 40.7, p90 56.2** (bed-line depth bands 53.6 /
+41.3 / 38.4 px/u at 55-70 / 70-85 / 85-120 u). Inverted, a 3 px-visible gap is >=0.053 u at the p90 depth -
+so **60 of 62 fusing pairs are above the world-space threshold I was about to tighten to, while the image
+measured exactly ONE seam**. `gap x px/unit` is simply wrong for most pairs: two bodies 0.25 u apart along
+the join normal usually still OVERLAP in silhouette. `colony19` was different because its nearest points were
+laterally offset, so nothing covered the run. Hence: **leave the 0.05-0.30 window alone**; the screen-space
+probe is the gate. Re-planning 61 pairs to satisfy a world-space proxy for a fault that does not exist would
+risk new interpenetrations - `colony4` already showed a "tightening" move can breach the 0.05 floor while
+*inventing* a seam.
+
+Clause 2 is now measured in the image, my lane's one real defect is fixed and validated on shipped code,
+and the remaining four open joins are `main.js` coordinates handed to A with world and screen positions.
