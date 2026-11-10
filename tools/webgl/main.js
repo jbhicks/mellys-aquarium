@@ -722,7 +722,7 @@ function makeFish(spec, prep, o) {
     mat = fishMaterial(t, uniforms, !!spec.flip);
   }
   const mesh = new THREE.Mesh(prep.geo, mat);
-  mesh.castShadow = true;
+  mesh.castShadow = !BAKE_ID;
   mesh.scale.setScalar(o.len / prep.len);
   // local nose is +Z; yaw turns +Z onto the heading (flipped species differ)
   mesh.rotation.order = 'YXZ';
@@ -866,6 +866,7 @@ async function boot() {
         const phase = i / BAKE_FRAMES;
         bakeFish.phase = phase;
         bakeFish.uniforms.uPhase.value = phase;
+        renderer.clear();
         composer.render();
         await postShot(renderer.domElement.toDataURL('image/png'), `bake_${spec.id}_${i}`);
         hud.textContent = 'bake: ' + spec.id + ' - frame ' + (i + 1) + '/' + BAKE_FRAMES;
