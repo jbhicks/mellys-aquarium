@@ -744,20 +744,54 @@ unproven, so I HELD a fish dead astern for 2.5 s: it emitted exactly one event, 
 `PIN`, nearAntipode 93%, netOverPath 0.98. Lesson to keep: before trusting an absence, manufacture
 the presence.
 
-### Photo-realism: the fleet is washed, and the old gate structurally could not see it
+### Photo-realism: I published a fleet-wide "wash" that was our own ACES grade — RETRACTED, and the real fault found
 
 `fish_photo_fidelity.py` printed one ratio per species, which is a LEVEL. Photo-realism is largely
-DYNAMIC RANGE, and a level cannot see a curve - a fish can be washed out at robust 1.00. Added a
-log-log fit `sheet = A * photo ** g` against each species' OWN source photograph, with calibration
-built into the gate itself: applied g 0.45/1.0/2.2 must be recovered and photo-vs-itself must be
-1.000, so the script now prints CALIBRATED on every run. Fleet median **g 0.856** - not near 0.45 or
-2.2, so there is NO sRGB encode fault; the fault is per-species art. Trustworthy offenders are the
-low-glare masks: washed `cleaner_wrasse 0.626, humuhumu 0.746, anthias 0.786, parrotfish 0.828,
-achilles_tang 0.884`; crushed `raccoon_butterfly 1.276`. Deliberately NOT a hard gate failure - a
-sheet is a fish lit by the studio rig inside a tank and a photograph is a fish lit by a flash, so
-some curve difference is physical, and "does more contrast look better in the tank" is the human's
-call (artifact `pilot/B-tone-ab-fleet.png`, whose control row is the species already at g 1.000). A
-fleet-wide encode error WOULD be a certain defect, and now fails.
+DYNAMIC RANGE, and a level cannot see a curve, so I added a log-log fit `sheet = A * photo ** g`
+against each species' OWN source photograph, with calibration inside the gate (applied 0.45/1.0/2.2
+must be recovered; photo-vs-itself must be 1.000). Fleet median came back **g 0.856** and I wrote the
+headline above: "the fleet is washed, the fault is per-species art", naming `cleaner_wrasse 0.626,
+humuhumu 0.746, anthias 0.786, parrotfish 0.828` as offenders. **That conclusion is wrong and is now
+retracted.** It failed on an assumption I never tested: that nothing between the albedo and the PNG
+file changes the tone curve.
+
+The renderer is global and it is not neutral — `renderer.toneMapping = ACESFilmicToneMapping`,
+exposure 1.05 (main.js L36-37), the composer ends in `OutputPass` (L70), and the bake reads
+`renderer.domElement.toDataURL()` (L874), i.e. the canvas AFTER tone mapping. So every sheet is
+filmic-graded before it is stored, and a filmic curve compresses highlights while lifting the low end:
+literally the "shadows lifted, top end muted" signature my own gate prints as WASHED. Applying the
+shipped chain to a linear ramp and fitting it against plain sRGB — the same comparison the gate makes —
+returns **g 0.854**. The fleet measured 0.856. The residual is **1.003**: there was no fleet-wide art
+fault at all, I was reading our own grade back as bad art.
+
+Two consequences, both of which would have caused damage if shipped:
+* the per-species offender list changes. Rig-corrected, `cleaner_wrasse 0.733` and `humuhumu 0.873`
+  are still genuinely washed, but so are three in the other direction — `raccoon_butterfly 1.494,
+  saddle_wrasse 1.282, stripebelly_puffer 1.139` are CRUSHED — and `moorish_idol`, which raw g rated
+  a perfect 1.000 and which I had used as the **control row** of `pilot/B-tone-ab-fleet.png`, is
+  1.171, i.e. itself a fault. That artifact's control was invalid, and its corrections over-stated
+  the contrast every fish needs by ~15%.
+* acting on the raw numbers would have been the double-correction trap: raising sheet contrast to
+  force raw g to 1.0, when the live tank then applies the same ACES curve again at render time,
+  leaving fish crunchy in exactly the way "photo-real" is supposed to avoid.
+
+The gate now reads the tone settings **out of main.js** rather than hard-coding them (a gate that
+assumes the rig's curve goes silently wrong the moment someone changes it, then mis-grades every
+fish), reports `g` and `g/rig` side by side, and fails only on a fleet-wide *corrected* encode fault.
+
+**What the corrected data does point at is a rig fault, not twelve art jobs.** Measuring the two ends
+of the range separately — no fitting, so no nuisance parameter can absorb it — grade removed: R_low
+median **1.19** against R_high median **0.97** over ten measurable species. Lifted floor, intact
+ceiling. That is additive fill light: the bake `AmbientLight 0.6` (main.js L832) plus the tank
+`HemisphereLight 0.72` (water.js L44) raise every fish's shadows toward the same value, which is what
+a fish in a brightly-lit tank does and what a photograph of a fish does not do. One light change is
+the candidate fix; contrast corrections would leave the floor exactly where it is and only sharpen
+the noise. Two species sit the other way with muted highlights — `humuhumu`, `stripebelly_puffer` —
+and those are genuine per-species contrast.
+
+**Also retracted, same evening, and still standing:** the earlier claim that the wash enters at the
+ALBEDO stage. See below; it is kept because the lesson about no-op pixel filters matters more than
+the finding.
 
 **Retracted the same evening as I wrote it:** I first claimed the wash enters at the ALBEDO stage,
 from skin-vs-photo fits. Two independent flaws killed that. (1) The GLB skins carry no alpha channel,

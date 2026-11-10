@@ -29,6 +29,7 @@ something is definitely wrong. Species whose photo mask looks like glare are lis
 unreliable rather than silently trusted.
 """
 import os
+import re
 import sys
 import numpy as np
 from PIL import Image
@@ -139,6 +140,128 @@ def gamma_control():
     return ok, out, self_r[1] if self_r else None
 
 
+# ---------------------------------------------------------------- the renderer's own tone chain --
+# THE MISTAKE THIS SECTION EXISTS TO PREVENT. Every sheet is graded before it is stored: the
+# composer ends in OutputPass (main.js) and the bake reads renderer.domElement, i.e. the canvas
+# AFTER tone mapping. So a fleet-wide g below 1 is EXPECTED and says nothing about the art. The
+# first version of this gate called seven of twelve species WASHED on exactly that number, and the
+# correction it implied would have added contrast on top of a curve the live tank then applies
+# again. Measured: ACES at exposure 1.05 contributes g 0.854 on its own, and the fleet's raw median
+# was 0.856 - i.e. the whole "fleet-wide wash" was our filmic look, residual 1.00.
+ACES_IN = np.array([[0.59719, 0.35458, 0.04823],
+                    [0.07600, 0.90834, 0.01566],
+                    [0.02840, 0.13383, 0.83777]])
+ACES_OUT = np.array([[1.60475, -0.53108, -0.07367],
+                     [-0.10208, 1.10813, -0.00605],
+                     [-0.00327, -0.07276, 1.07602]])
+MAIN_JS = os.path.join(ROOT, 'tools', 'webgl', 'main.js')
+
+
+def tone_settings():
+    """Read the tone mapping out of main.js instead of hard-coding it. A gate that assumes the rig's
+    curve goes quietly wrong the moment someone changes it, and then mis-grades every fish."""
+    try:
+        with open(MAIN_JS, encoding='utf-8', errors='replace') as fh:
+            src = fh.read()
+    except OSError:
+        return None
+    if 'THREE.ACESFilmicToneMapping' in src:
+        mode = 'ACES'
+    elif 'THREE.ReinhardToneMapping' in src:
+        mode = 'REINHARD'
+    elif 'THREE.NoToneMapping' in src:
+        mode = 'NONE'
+    else:
+        mode = None
+    m = re.search(r'toneMappingExposure\s*=\s*([0-9.]+)', src)
+    exposure = float(m.group(1)) if m else None
+    if mode is None or exposure is None:
+        return None
+    return mode, exposure
+
+
+def srgb_encode(c):
+    c = np.clip(c, 0.0, 1.0)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def srgb_decode(v):
+    v = np.clip(v, 0.0, 1.0)
+    return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+
+def grade(stored, mode=None, exposure=None):
+    """What the shipped renderer does to an already-encoded luminance, in stored 0-255 units."""
+    if mode is None or exposure is None:
+        mode, exposure = (tone_settings() or ('NONE', 1.0))[:2]
+    lin = srgb_decode(np.asarray(stored, dtype=np.float64) / 255.0)
+    if mode == 'ACES':
+        c = lin * (exposure / 0.6)
+        c = np.stack([c, c, c], axis=-1) @ ACES_IN.T
+        c = (c * (c + 0.0245786) - 0.000090537) / (c * (0.983729 * c + 0.4329510) + 0.238081)
+        c = np.clip(c @ ACES_OUT.T, 0.0, 1.0)
+        lin = c[..., 0]
+    elif mode == 'REINHARD':
+        c = lin * exposure
+        lin = c / (1.0 + c)
+    else:
+        lin = np.clip(lin * exposure, 0.0, 1.0)
+    return srgb_encode(lin) * 255.0
+
+
+def rig_gamma():
+    """The tone chain's OWN fitted g, measured with the same fitter the art is measured with.
+
+    A linear ramp is encoded plainly (what a camera JPEG roughly is) and through the shipped chain, and
+    the two are fit against each other exactly as a sheet is fit against its photo. The result is the
+    amount of "wash" the renderer manufactures out of nothing, and it is the number the art g must be
+    divided by before it means anything.
+    """
+    st = tone_settings()
+    if st is None:
+        return None
+    mode, exposure = st
+    lin = np.linspace(0.004, 1.0, 4000)
+    plain = srgb_encode(lin) * 255.0
+    # grade() takes an ENCODED luminance (it decodes to linear first, like the renderer does), so the
+    # chain must be fed the plain-sRGB ramp, not the linear one. Handing it `lin * 255` decoded the
+    # ramp twice and returned g 3.04, which made every species look badly washed.
+    toned = grade(plain, mode, exposure)
+    r = fit_gamma(toned, plain)
+    if r is None:
+        return None
+    return mode, exposure, r[1], r[2]
+
+
+def ends_split(sheet, photo, mode, exposure, dark_floor=25.0):
+    """Grade-removed ratio at the BOTTOM and the TOP of the range, with no fitting.
+
+    Why the ends and not a curve: a lifted black floor is a physical thing that shows at the bottom
+    only, and a 3-parameter fit for it is degenerate (an additive lift, a gain and an exponent trade
+    off along one direction; a first attempt returned NEGATIVE lifts of hundreds of units, which no
+    light rig can do). Ratios at the ends cannot hide behind a nuisance parameter.
+      R_low >> 1 with R_high ~ 1 -> fill light is raising the floor: ONE rig change, every species.
+      R_high < 1 with R_low ~ 1 -> contrast, per species.
+    Species whose photo bottom is under `dark_floor` are excluded, not averaged: dividing by a near-
+    black makes any absolute difference look enormous (an achilles tang's 8th percentile is ~11 units).
+    """
+    ql, qh = (8, 15, 22), (78, 85, 92)
+    lo_p = float(np.median(np.percentile(photo, ql)))
+    hi_p = float(np.median(np.percentile(photo, qh)))
+    if hi_p < 8.0:
+        return None
+    lo_s = float(np.median(np.percentile(sheet, ql)))
+    hi_s = float(np.median(np.percentile(sheet, qh)))
+    r_lo = lo_s / max(float(grade(lo_p, mode, exposure)), 1e-6)
+    r_hi = hi_s / max(float(grade(hi_p, mode, exposure)), 1e-6)
+    return r_lo, r_hi, lo_p < dark_floor
+
+
+# Needed BEFORE the loop: the ends test has to know the renderer's chain to remove it. (The rig's
+# fitted g is reported after the loop, but the settings are resolved here.)
+ST = tone_settings()
+mode, exposure = (ST[0], ST[1]) if ST else (None, None)
+
 rows, missing = [], []
 for f in sorted(os.listdir(FISH)):
     stem = f[:-len('_r.png')]
@@ -163,8 +286,38 @@ for f in sorted(os.listdir(FISH)):
     # the photo's mean up, which fakes an "art too dark" flag
     glare = float((ph > 200).mean())
     gm = fit_gamma(sh, ph)
+    en = ends_split(sh, ph, mode, exposure) if mode else None
     rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
-                 robust, glare, gm[1] if gm else None, gm[2] if gm else None))
+                 robust, glare, gm[1] if gm else None, gm[2] if gm else None,
+                 en[0] if en else None, en[1] if en else None, en[2] if en else None))
+
+# The rig's own curve, measured before any fish is judged. Reported with two controls, because every
+# instrument I built this night produced a confident number that a control then refused.
+rig = rig_gamma()
+if rig is None:
+    print('RIG CURVE UNAVAILABLE (cannot read tone mapping from main.js) - g below is RAW and'
+          ' includes our own filmic grade; do not read it as art quality')
+else:
+    mode, exposure, g_rig, r2_rig = rig
+    print('renderer tone chain: %s at exposure %.2f -> contributes g %.3f on its own (R2 %.3f)'
+          % (mode, exposure, g_rig, r2_rig))
+    stem0 = next((s for s in CATALOG if os.path.exists(os.path.join(PHOTO, s + '.jpg'))), None)
+    base0 = fish_luminance(os.path.join(PHOTO, stem0 + '.jpg')) if stem0 else None
+    if base0 is not None:
+        ctl = ends_split(grade(base0, mode, exposure), base0, mode, exposure)
+        print('  chain control: a graded photo scored against itself reads R_low %.3f / R_high %.3f'
+              % (ctl[0], ctl[1]))
+        if abs(ctl[0] - 1.0) > 0.02 or abs(ctl[1] - 1.0) > 0.02:
+            print('  *** CHAIN CONTROL BROKEN - the correction is not identity, ignore corrected g ***')
+        seen = None
+        for add in (4, 8, 15, 25, 40):
+            fake = np.clip(base0 * 0.9 + add, 0, 255)
+            e = ends_split(fake, base0, mode, exposure)
+            if e and (e[0] / max(e[1], 1e-6)) > 1.05:
+                seen = add
+                break
+        print('  sensitivity: the smallest additive black lift this test can see is %s stored units'
+              % ('%d' % seen if seen else 'GREATER THAN 40 - too blunt to be trusted'))
 
 # The fit is only meaningful if it can read a known exponent back. Checked here, on every run,
 # because three probes I built tonight reported confident numbers that were worthless until a
@@ -186,40 +339,81 @@ if not rows:
 med = float(np.median([r[4] for r in rows]))
 gvals = [r[6] for r in rows if r[6] is not None]
 medg = float(np.median(gvals)) if gvals else None
-print('%-20s %7s %7s %8s %8s %7s %6s %6s'
-      % ('species', 'photo', 'sheet', 'mean_rat', 'robust', 'glare', 'g', 'R2'))
-for stem, pm, sm, mr, rb, gl, g_, r2 in sorted(rows, key=lambda x: x[4]):
+# Corrected g is the number that means something: raw g contains our own filmic grade, which the
+# live tank applies a SECOND time, so "fixing" raw g would over-contrast every fish.
+g_rig = rig[2] if rig else None
+print('%-20s %7s %7s %8s %7s %7s %7s %7s'
+      % ('species', 'photo', 'sheet', 'robust', 'g', 'g/rig', 'R_low', 'R_high'))
+for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark in sorted(rows, key=lambda x: x[4]):
     off = rb / med
+    gc = g_ / g_rig if (g_ is not None and g_rig) else None
     tag = ''
     if off < 0.62:
         tag = '  <== ART MUCH DARKER THAN PHOTO'
     elif off > 1.5:
         tag = '  <== ART MUCH BRIGHTER THAN PHOTO'
-    if g_ is not None and not tag:
-        if g_ < 0.90:
-            tag = '  <== WASHED vs its own photo (shadows lifted, top end muted)'
-        elif g_ > 1.10:
-            tag = '  <== CRUSHED vs its own photo (shadows dark, top end hot)'
+    elif gc is not None and gc < 0.90:
+        tag = '  <== genuinely WASHED, after our own grade is removed'
+    elif gc is not None and gc > 1.10:
+        tag = '  <== genuinely CRUSHED, after our own grade is removed'
+    # the ends are a separate axis: they say WHY, and therefore who fixes it
+    if rlo is not None and not dark:
+        if rlo > 1.15 and rhi > 0.92:
+            tag += '  [BLACKS LIFTED -> fill light, not this species\' art]'
+        elif rhi < 0.88:
+            tag += '  [HIGHLIGHTS MUTED -> contrast]'
+    elif dark:
+        tag += '  [photo bottom too dark for an end ratio - excluded]'
     if gl > 0.10:
-        tag += '  (photo mask is %.0f%% glare - treat the mean as unreliable)' % (gl * 100)
-    print('%-20s %7.0f %7.0f %8.2f %8.2f %6.0f%% %6s %6s%s'
-          % (stem, pm, sm, mr, rb, gl * 100,
-             '%.3f' % g_ if g_ is not None else '-', '%.3f' % r2 if r2 is not None else '-', tag))
+        tag += '  (photo mask is %.0f%% glare - unreliable)' % (gl * 100)
+    print('%-20s %7.0f %7.0f %8.2f %7s %7s %7s %7s%s'
+          % (stem, pm, sm, rb,
+             '%.3f' % g_ if g_ is not None else '-',
+             '%.3f' % gc if gc is not None else '-',
+             '%.2f' % rlo if rlo is not None else '-',
+             '%.2f' % rhi if rhi is not None else '-', tag))
 print('\nfleet median robust ratio %.2f - a systematic tone slip moves this together;'
       ' one bad skin shows as an outlier' % med)
+medc = medg / g_rig if (medg is not None and g_rig) else medg
 if medg is not None:
-    print('fleet median gamma %.3f (1.000 = the art has the same dynamic range as the photograph)'
-          % medg)
-    print('  near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault, all fish')
-    print('  near 1.0 with scattered species g means the fault is per-species art, not the rig')
-    washed = [r[0] for r in rows if r[6] is not None and r[6] < 0.90 and r[5] <= 0.10]
-    crushed = [r[0] for r in rows if r[6] is not None and r[6] > 1.10 and r[5] <= 0.10]
+    print('fleet median gamma %.3f raw' % medg, end='')
+    if g_rig:
+        print(', our tone chain contributes %.3f of it, so the art itself is %.3f'
+              % (g_rig, medc))
+        print('  (this is the correction I did not have earlier tonight: the raw median was read as'
+              ' "seven of\n   twelve species washed", and it was really the filmic grade the live tank'
+              ' applies AGAIN at\n   render time. Judging art on the raw number invites a double'
+              ' correction.)')
+    else:
+        print(' (rig curve unavailable: this is RAW and includes our grade)')
+    print('  1.000 corrected = the art has the same dynamic range as the photograph it came from')
+    print('  corrected near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault')
+    washed = [r[0] for r in rows if r[6] is not None and g_rig
+              and r[6] / g_rig < 0.90 and r[5] <= 0.10]
+    crushed = [r[0] for r in rows if r[6] is not None and g_rig
+               and r[6] / g_rig > 1.10 and r[5] <= 0.10]
     if washed:
-        print('washed against their own photos (low-glare masks, so trustworthy): %s' % ', '.join(washed))
+        print('genuinely washed (low-glare masks, grade removed): %s' % ', '.join(washed))
     if crushed:
-        print('crushed against their own photos (low-glare masks): %s' % ', '.join(crushed))
+        print('genuinely crushed (low-glare masks, grade removed): %s' % ', '.join(crushed))
+    # the ends are a DIFFERENT axis from g and point at a different owner, which is the whole value
+    # of measuring them: a lifted floor is a light-rig change, not twelve art edits
+    lift = [r[0] for r in rows if r[8] is not None and not r[10]
+            and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10]
+    mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10]
+    if lift:
+        print('blacks lifted, highlights intact (low-glare): %s' % ', '.join(lift))
+        print('  -> owner is FILL LIGHT, not these species: bake AmbientLight 0.6 in main.js and the')
+        print('     0.72 HemisphereLight in water.js raise every fish floor at once.')
+    if mute:
+        print('highlights muted (low-glare): %s' % ', '.join(mute))
+    excluded = [r[0] for r in rows if r[8] is not None and r[10]]
+    if excluded:
+        print('excluded from the ends test, photo bottom too dark to ratio: %s' % ', '.join(excluded))
     if ctrl and not ctrl[0]:
         print('NOTE: gamma control FAILED - the lists above are unvalidated, do not act on them')
+elif g_rig:
+    print('gamma: not measurable on any species (rig curve still reported: %.3f)' % g_rig)
 else:
     print('gamma: not measurable on any species')
 hard = [r for r in rows if r[4] / med > 1.5 or r[4] / med < 0.5]
@@ -227,15 +421,16 @@ worst = max(abs(r[4] / med - 1.0) for r in rows)
 print('worst deviation from median (robust): %.0f%%' % (worst * 100))
 if missing:
     print('NO USABLE SOURCE PHOTO (cannot be checked against reality): %s' % ', '.join(missing))
-# Gamma fails the gate ONLY for a fleet-wide encoding fault, which is certain and fixable in one
-# place. A per-species washed/crushed curve is deliberately NOT a hard failure: a sheet is a fish
-# lit by the studio rig inside a tank and a photograph is a fish lit by a flash, so some curve
-# difference is physically real, and the remaining question - does more contrast look better IN THE
-# TANK - is the human's to answer from B-tone-ab-fleet.png, not this script's to assert.
-gamma_bad = (medg is not None and ctrl and ctrl[0]
-             and (medg < 0.55 or medg > 1.8 or abs(medg - 2.2) < 0.25))
+# A fleet-wide encoding fault is the only tone condition that fails the gate, and it is tested on the
+# CORRECTED median: the raw median sits at ~0.856 by construction because our own grade is inside it,
+# so a raw threshold would either never fire or fire on the whole fleet for the wrong reason.
+# Per-species washed/crushed, and a lifted black floor, are deliberately NOT hard failures: a sheet
+# is a fish lit by the studio rig inside a tank and a photograph is a fish lit by a flash, so how much
+# of the remaining difference is a fault is the human's call from pilot/B-tone-ab-fleet.png.
+gamma_bad = (medc is not None and (ctrl and ctrl[0])
+             and (medc < 0.55 or medc > 1.8))
 if hard:
     print('FAIL: %d species more than 1.5x off the fleet median' % len(hard))
 if gamma_bad:
-    print('FAIL: fleet median gamma %.3f is an sRGB encode fault, not per-species art' % medg)
+    print('FAIL: fleet median corrected gamma %.3f is an sRGB encode fault, not per-species art' % medc)
 sys.exit(1 if (hard or gamma_bad) else 0)
