@@ -97,6 +97,19 @@ function fishFrames() as integer
     return 24
 end function
 
+' Frame pacing floor, in ms. Measured 2026-11-09 on Melly's 3830X: fps sat at a
+' rock-steady 33.1 for 180 s with 12 fish at night - i.e. the loop was ASLEEP,
+' not busy, so this number (not the baked art) was the animation ceiling.
+' Why it matters more than the frame count: the sprite law advances
+' nFrames * cycleHz swaps/s, but only fps / cycleHz of those poses can reach the
+' screen - at 33 fps and a ~2.2 Hz stroke that is 15 of our 24 frames. At ~60
+' the whole baked cycle is shown, for zero extra art and zero extra RAM.
+' Everything in the update path is dt-scaled, so this changes smoothness only,
+' not speed. Do not "bake more frames" to chase smoothness while this is 30.
+function frameFloorMs() as integer
+    return 16
+end function
+
 ' Depth buckets: scale of the native sprite, multiplicative tint toward the
 ' water color (modulate), speed factor (parallax), base z, spawn weight %.
 ' z (v0.8.0): far fish (8-13) swim behind the midground reef (15); mid and
@@ -375,6 +388,23 @@ sub retireOldestSpecies(ctx as object)
     end if
 end sub
 
+' Species held out of the tank because their ART is not fit to ship. This is the
+' single place a species becomes live, so the gate lives here (same pattern as
+' creaturesEnabled for the placeholder eels).
+' spotfin: the fishcore GLB is a photogrammetry shell with no closed surface -
+' filmed through the studio rig it rasterises as a wireframe (5.2% of its own
+' silhouette; the open board task "spotfin GLB rework"). The painted fishcore
+' sheet that used to stand in is solid but carries an opaque water background,
+' i.e. exactly the box bug. One species short beats a transparent fish on screen.
+' Remove the entry when a closed solid mesh exists; the behaviour row stays.
+function speciesHeldOut(file as string) as boolean
+    held = ["spotfin"]
+    for each h in held
+        if h = file then return true
+    end for
+    return false
+end function
+
 ' Pick a catalog species that isn't live yet (weighted) and queue its art.
 ' The first species is always a schooler so the tank opens with a school.
 sub addSpecies(ctx as object)
@@ -388,6 +418,7 @@ sub addSpecies(ctx as object)
         for each q in ctx.artQueue
             if q.cat.file = c.file then isLive = true
         end for
+        if speciesHeldOut(c.file) then isLive = true
         if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
             cands.push(c)
             totalW = totalW + c.weight
@@ -4164,6 +4195,7 @@ sub runAquarium()
         screen.SwapBuffers()
         fpsFrames = fpsFrames + 1
         frameMs = timer.TotalMilliseconds() - nowMs
-        if frameMs < 30 then sleep(30 - frameMs)
+        floorMs = frameFloorMs()
+        if frameMs < floorMs then sleep(floorMs - frameMs)
     end while
 end sub

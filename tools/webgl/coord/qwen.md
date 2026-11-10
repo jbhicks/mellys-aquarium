@@ -406,3 +406,43 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   verdict and a build disagree.
   Next: commit + push + ff main (human asked); then REEF DETAIL REBUILD; and the
   humuhumu hover-pitch edit still waits on a main.js change.
+- **60 FPS PACING + GHOST SPECIES GATED + FILL-OF-BBOX GATE (21:1x-21:4x)**: human
+  reported "one of the fish, I think the tang, is mostly transparent now". It was
+  **spotfin** (a dark butterflyfish, easy to misread at night) and **I shipped it**:
+  73a74f0 re-filmed spotfin from the ghost GLB over solid art. Measured on the
+  filled silhouette: was 0.90 opaque / mean a 240, is 0.20 / 139, in all 24 frames;
+  the other 12 sheets are within +-0.02 of their predecessors. THREE OF MY PROBES
+  WERE WRONG BEFORE ONE WAS RIGHT, and the pattern is the lesson: any mask derived
+  from alpha cannot find a sheet whose alpha is the defect. `a>200` mask -> "interior
+  240, fine"; `fill_holes` of an `a>10` silhouette -> "0.997 solid" for what is
+  visually a WIREFRAME. The honest measure is fill of the silhouette's own bbox, and
+  the picture (ASCII dump of one cell) beat every statistic. Ghost is NOT filmable:
+  22 meshes / 474k tris / extent 0.53x0.41x0.12, texture alpha is 255 everywhere
+  (not a material bug), DoubleSide 5214 px vs FrontSide 5147 px (not backface
+  culling) - the surface is not closed. No spotfin photo in tools/fish-photo/src, so
+  the loft pipeline cannot rescue it either; needs a new source. Kept out of the
+  tank by `speciesHeldOut()` at the single spawn choke point (art ships unused), same
+  pattern the human already approved for the eels.
+  NEW PERMANENT GATE, the class not the instance: zip_verify_art.py now measures
+  MIN_FILL = 0.30 of bbox per cell. Threshold is measured not chosen - min across
+  all 26 catalog sheets is 0.374 (anthias, thinnest fish) and 0.083 for the ghost,
+  so it sits in the gap with 25% margin. Violations for a species listed in
+  speciesHeldOut() are DEBT lines, not ship blocks, and the list is PARSED from
+  main.brs - lift that gate and the art gate starts failing the build. Verified:
+  checked=60 gate-fail=0 debit=2, and art_gate() passes anthias, flags spotfin 8.3%.
+  PACING (the smoothness finding): the loop slept to a 30 ms floor and the device
+  read a rock-steady 33.1 fps for 180 s - sleep-bound, not work-bound. frameFloorMs()
+  is now 16 -> **59.5 fps on hardware**, 12 fish, 5 art sets, memLimitPct=2. All
+  update-path terms are dt-scaled, so this is smoothness, not speed. It also
+  reframes frame count: the screen can only present fps/cycleHz poses per cycle, so
+  at 33 fps only 15 of 24 baked poses ever reached the TV; at 60 it is ~27 - the
+  extra frames were the wrong lever and the pacing fix spends them for free.
+  MY OTHER REGRESSION, worse than the first: I set dayCycleDebug() forceHour=12 for
+  a day-load fps test and SHIPPED IT - the TV sat at midday until v0.25.5. Reverted
+  and verified (phase=night hour=21.6, fps=59.5, version 0.25.5 from roAppInfo).
+  check_build.py now asserts forceHour < 0 with the version/pacing/gate checks;
+  run it before every sideload. Also: /launch/home 404s on this device, so a
+  clean-boot console capture must come from the sim, not the stick.
+  Next: REEF DETAIL REBUILD (census done, rock_09 decision owed from the human),
+  humuhumu hover-pitch main.js edit, and the unanswered human question about a
+  Blender skill vs MCP.

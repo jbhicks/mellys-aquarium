@@ -6,16 +6,24 @@ must be byte-identical to images/fish/, AND must pass two art contracts:
           source/main.brs - a mismatched sheet draws half-cell slivers)
   opacity every cell's four corners must be transparent; a canvas-capture bake
           (water backdrop included) paints an opaque box around the fish
+  fill    every cell's silhouette must fill MIN_FILL of its own bounding box;
+          an open mesh rasterises as a hollow outline - a fish with no body
 
-Both regressions happened on 2026-11-09 ("boxes around every fish on the
-Roku"): 24f art captured from the on-screen canvas instead of the film RT, and
-12-cell sheets sliced by a 24-frame contract. Run after every promotion round.
+All three regressions happened on 2026-11-09. "Boxes around every fish on the
+Roku": 24f art captured from the on-screen canvas instead of the film RT, and
+12-cell sheets sliced by a 24-frame contract. "The tang is mostly transparent":
+the spotfin ghost, which passed frames AND opacity and was only 8% fill - it is
+a photogrammetry shell with no closed surface (DoubleSide renders the same 5k px
+as FrontSide). Measuring alpha inside an alpha-derived mask cannot find it;
+fill-of-bbox can. Healthy min across all 26 sheets is 0.374 (anthias, thinnest
+fish); the ghost is 0.083. Run after every promotion round.
 
 usage: python zip_verify_art.py [--frames 24]
 """
 import hashlib
 import io
 import os
+import re
 import sys
 import zipfile
 
@@ -34,6 +42,31 @@ CATALOG = {'yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
            'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse'}
 TURN_FRAMES = 3
 CORNER_ALPHA = 200
+# A sheet whose cells are hollow outlines (open mesh, alpha only on grazing faces)
+# still has transparent corners and the right cell count, so it passes both gates
+# above. Fill of the silhouette's own bbox catches it: min 0.374 across all healthy
+# sheets (anthias), 0.083 for the spotfin ghost.
+MIN_FILL = 0.30
+SRC = os.path.join(ROOT, 'source', 'main.brs')
+
+
+def held_out_species():
+    """Species the channel keeps off screen, read from source/main.brs.
+
+    One source of truth: zip_verify_art must agree with speciesHeldOut(), and if
+    that gate is ever lifted the art gate below starts failing on the same sheet
+    until the mesh is fixed - which is the point.
+    """
+    with open(SRC, encoding='utf-8', errors='replace') as fh:
+        src = fh.read()
+    i = src.find('function speciesHeldOut')
+    if i < 0:
+        return set()
+    m = re.search(r'held\s*=\s*\[(.*?)\]', src[i:i + 600], re.S)
+    return set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+
+
+HELD_OUT = held_out_species()
 
 
 def stem_of(name):
@@ -65,6 +98,25 @@ def art_gate(name, data):
     if boxed:
         fails.append('opacity: %d/%d cells have all four corners opaque %s'
                      % (len(boxed), n, boxed[:6]))
+    # fill of the silhouette's own bbox, per cell - the hollow-sheet catcher
+    alpha = im.split()[3]
+    worst, worst_k = None, None
+    for k in range(n):
+        cell = alpha.crop((k * cw, 0, (k + 1) * cw, h)).point(
+            lambda v: 255 if v > 10 else 0)
+        box = cell.getbbox()
+        if box is None:
+            fails.append('fill: cell %d is empty' % k)
+            return fails
+        ink = cell.histogram()[255]
+        area = (box[2] - box[0]) * (box[3] - box[1])
+        f = ink / float(area)
+        if worst is None or f < worst:
+            worst, worst_k = f, k
+    if worst < MIN_FILL:
+        fails.append('fill: cell %d is %.1f%% of its own silhouette bbox (< %.0f%%) - '
+                     'hollow sheet, would draw as a transparent fish'
+                     % (worst_k, worst * 100, MIN_FILL * 100))
     return fails
 
 
@@ -72,7 +124,7 @@ z = zipfile.ZipFile(ZIP)
 names = z.namelist()
 art_in_zip = [n for n in names if n.replace('\\', '/').endswith('.png') and '/fish/' in n]
 want = [f for f in os.listdir(FISH) if f.endswith('.png')]
-bad = miss = gate = checked = 0
+bad = miss = gate = checked = gate_debt = 0
 for f in sorted(want):
     tree = hashlib.sha256(open(os.path.join(FISH, f), 'rb').read()).hexdigest()
     cands = [n for n in art_in_zip if n.replace('\\', '/').endswith('/' + f)]
@@ -86,8 +138,20 @@ for f in sorted(want):
         bad += 1
         continue
     checked += 1
+    # Art for a species the channel holds off screen cannot reach the TV, so its
+    # violations are a debt to clear, not a ship block. The moment speciesHeldOut
+    # drops the name, these same lines become hard failures.
+    stem = stem_of(f)
+    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    held = base in HELD_OUT
     for why in art_gate(f, data):
-        print('GATE', f, '-', why)
-        gate += 1
-print(f'zip-vs-tree art: checked={checked} mismatch={bad} gate-fail={gate} not-in-zip={miss}')
+        print('%s %s - %s' % ('DEBT(kept off screen by speciesHeldOut)' if held else 'GATE', f, why))
+        if held:
+            gate_debt += 1
+        else:
+            gate += 1
+if HELD_OUT:
+    print('held out of the tank by speciesHeldOut(): %s' % ', '.join(sorted(HELD_OUT)))
+print(f'zip-vs-tree art: checked={checked} mismatch={bad} gate-fail={gate} not-in-zip={miss} '
+      f'debit-while-held-out={gate_debt}')
 sys.exit(1 if (bad or gate) else 0)
