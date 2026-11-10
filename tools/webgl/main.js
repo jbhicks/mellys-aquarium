@@ -25,7 +25,7 @@ import { createWater } from './water.js';
 import { buildCorals, crand, tuneScanMaterial } from './coral.js';
 
 const hud = document.getElementById('hud');
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,8 +45,11 @@ let bakeFish = null;
 const scene = new THREE.Scene();
 // the fog colour matches the backdrop's horizon exactly, so the far edge of
 // the sand dissolves into the water instead of drawing a line across the tank
-scene.background = new THREE.Color(0x0a4a6e);
 scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
+// bake mode: transparent background so captured frames have no box around the fish
+if (!BAKE_ID) {
+  scene.background = new THREE.Color(0x0a4a6e);
+}
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);
 // tilted down over the reef: the sand and the colonies carry the frame, and
