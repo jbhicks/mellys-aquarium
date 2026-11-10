@@ -25,6 +25,11 @@ import { createWater } from './water.js';
 import { buildCorals, crand, tuneScanMaterial } from './coral.js';
 
 const hud = document.getElementById('hud');
+const URL_PARAMS = new URLSearchParams(location.search);
+const BAKE_ID = URL_PARAMS.get('bake');
+const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '24', 10);
+let bakeFish = null;
+
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -35,13 +40,6 @@ renderer.shadowMap.enabled = !BAKE_ID;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 if (BAKE_ID) renderer.setClearColor(0x000000, 0);
 document.body.appendChild(renderer.domElement);
-
-// bake mode: ?bake=<species_id> isolates one species, centred, paused,
-// phase-controllable via window.setPhase()/window.grab() for sprite-sheet extraction.
-const URL_PARAMS = new URLSearchParams(location.search);
-const BAKE_ID = URL_PARAMS.get('bake');
-const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '24', 10);
-let bakeFish = null;
 
 const scene = new THREE.Scene();
 // bake mode: transparent background + no fog so captured frames have no box
