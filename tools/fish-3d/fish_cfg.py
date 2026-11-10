@@ -23,8 +23,12 @@ SPECIES = {
     # the RISD puffer is a porcupinefish (quills); loft the smooth stripebelly
     # from its own silhouette instead (fatter cross-section; calibrated for
     # the v0.27 lens law: total thickness = 0.22*thick*body-depth ~ 0.5, right
-    # for a real stripebelly; the old pancake law made the old value moot)
-    "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg", thick=2.2),
+    # for a real stripebelly; the old pancake law made the old value moot).
+    # nose=right: prep's thin-end law picked the small tail fin over the blunt
+    # head, so the puffer swam tail-first (human verdict 2026-11-09; beak
+    # confirmed at x=0.91 of the photo in nose_eye probe)
+    "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg",
+                               thick=2.2, nose="right"),
     "anthias": dict(loft=True, src="anthias.jpg", thick=0.8),
     "saddle_wrasse": dict(loft=True, src="saddle_wrasse.jpg", thick=0.95),
     "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),

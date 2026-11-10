@@ -315,3 +315,29 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   the ISOLATED world (page window vars invisible); bridge = inject a <script>
   element (main world) + results via document.title. Also fixed bob_raw.py's
   hardcoded A-clone shots path.
+- 2026-11-09 (16:2x-17:0x) **LOFT LOW-POLY + PUFFER NOSE round shipped** (verdicts:
+  "puffer is backwards, they look pretty low-poly"). BOTH were real. (1) NOSE:
+  prep_fish_skin's "smaller vertical span = snout" law loses for deep-bodied
+  small-tailed fish — puffer's tiny caudal beat the blunt head (span profile left
+  0.11..0.34 tail-fan vs right snout; dark beak blob n=226 at x=0.908). Fix:
+  loft_body honors cfg["nose"] (parrotfish precedent); fish_cfg puffer nose=right,
+  thick 2.2. (2) LOW-POLY: NOT flat normals — shade_probe: smooth survived export
+  (0% per-face-identical normal triples); the d/(0.16*span) clamp SATURATED across
+  tall bodies (flat slab + rounded shoulder = plastic) and the 320x224 grid
+  quantized body columns. Fix: TRUE elliptic section normalized by the column's
+  own max depth (peaks unchanged -> pancake extents hold), grid 448x314 (raccoon
+  278k->741k verts), span/dcol 2x smoothed. All 7 loft GLBs re-exported; split
+  probe gap<=3%, nose gate +Z all 7 (puffer nose_z=-0.01/tail -5.58 = override
+  live). Re-filmed swim(12)+turn(3) x 6 species: puffer dark-mouth blob now
+  fx=0.951 leading (was tail-first) — swimming forward on the new geometry.
+  turn_check: head-on canyon 0.0-0.7% (law-B worst 3.0%). loft_batch_audit clean,
+  L/R mirror 1.0000 all; moorish_gates heave 0.0258 (GATE2 "nose LEFT" is the
+  documented sail-fin envelope misread, nose proof stays loft_nose_gate). Loop
+  seam OK all 13. Promoted 24 PNGs, zip 86 files/6.35MB, zip_verify_art 60/60.
+  LESSON (film-killer): serve.py watches tools/webgl + assets — ANY write under
+  it (incl coord/*.md) bumps SSE and RELOADS open studio pages mid-film. Film
+  batch first, journal/BOARD commits after; shots/ is watcher-ignored.
+  Next: REEF DETAIL REBUILD per census — rock_09 12.4k-tri boulder at 4.6-4.8
+  unit hero sizes (source cap 23k + 2K maps -> get full res, subdivide/4K),
+  *_small budgets 5-10x up from the on-disk full-res scans, replace 2.2k-tri
+  fan_low hero.

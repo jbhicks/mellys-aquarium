@@ -2,14 +2,17 @@
 
 The silhouette comes from tools/fish-photo/src (already keyed, leveled and
 cropped by prep_fish_skin.py into <skin>.loft.npz). The mesh is an inflated
-shell: half-thickness at any point is the elliptic (lens) profile of the
-distance-to-edge over the silhouette column - thick_k*span at the centreline,
-zero at the rim with a round tangent - so bodies get a real fish-lens cross-
-section (~0.26*thick of body depth total) and fins end up paper-thin without
-any hand-segmentation. (The pre-v0.27 law saturated at 0.40*span PER FACE:
-an 88%-of-height pancake, two silhouette sheets with a hollow between them
-that shows up head-on as two mirror-image fish - human verdict 2026-11-08.)
-The nose is always at -Y and the mesh is centered,
+shell: half-thickness at any point is the true elliptic profile of the
+NORMALISED distance-to-edge over the silhouette column - peak
+thick_k*span on the column's deepest spine, zero at the rim - so bodies
+have a round fish-lens cross-section (~0.22*thick of body depth total)
+and fins end up paper-thin without any hand-segmentation. (Pre-v0.27 law A
+saturated at 0.40*span PER FACE: an 88%-of-height pancake, two silhouette
+sheets hollow between them - human verdict 2026-11-08. Law B fixed that but
+clamped d against 0.16*span, leaving a flat slab across tall bodies -
+"low-poly" verdict the same day; law C normalises by the column's own max
+depth: no plateau, no slab.) The nose is always at -Y (cfg["nose"] overrides
+prep's auto-detect for deep-bodied fish) and the mesh is centered,
 level (the mask was leveled in prep), aspect-true: skin projection maps 1:1.
 
 Usage (inside render_fish.py): loft_body.build(sp, skin_path, cfg) -> bpy Object
@@ -65,7 +68,10 @@ def build(sp, skin_path, cfg):
     nz = np.load(skin_path.replace(".png", ".loft.npz"))
     mask = nz["mask"].astype(bool)
     aspect = float(nz["aspect"])
-    nose = str(nz["nose"])
+    # prep's auto-detect law ("thinner end = snout") is wrong for deep-bodied
+    # small-tailed fish (stripebelly puffer shipped swimming tail-first -
+    # human verdict 2026-11-09); cfg["nose"] overrides the photo metadata.
+    nose = str(cfg.get("nose", nz["nose"]))
     ch, cw = mask.shape
 
     if nose == "right":
@@ -76,18 +82,28 @@ def build(sp, skin_path, cfg):
     thick_k = float(cfg.get("thick", 1.1) * 0.11)
     px2world = L / float(cw)       # mask pixel -> canonical body length units
 
-    # per-column span and center so thickness lays symmetric on the body line
+    # per-column span / centre / max-inside-distance, lightly smoothed: raw
+    # per-pixel steps in these made banding in the shaded profile (the
+    # "low-poly" verdict 2026-11-09 - smooth normals survived export, the
+    # silhouette did not).
     d = chamfer_dist(mask)
     span = np.zeros(cw)
-    comv = np.zeros(cw)
+    dcol = np.zeros(cw)
     for c in range(cw):
         rows = np.where(mask[:, c])[0]
         if len(rows):
             span[c] = rows.max() - rows.min() + 1
-            comv[c] = rows.mean()
+            dcol[c] = d[rows, c].max()
 
-    ROWS = 224
-    COLS = 320
+    def _smooth3(a, passes=2):
+        for _ in range(passes):
+            a[1:-1] = (a[:-2] + 2.0 * a[1:-1] + a[2:]) / 4.0
+        return a
+    _smooth3(span)
+    _smooth3(dcol)
+
+    ROWS = 314
+    COLS = 448
     verts = []
     faces = []
     grid = {}
@@ -102,13 +118,18 @@ def build(sp, skin_path, cfg):
             if not mask[r, c]:
                 continue
             s = max(span[c], 3.0)
-            # Lens cross-section (see docstring): half-thickness follows the
-            # elliptic profile T*sqrt(n*(2-n)) with n = d/(0.16*s), reaching
-            # T = thick_k*s along the centreline and tapering to a knife edge
-            # at the silhouette rim (so the mirrored shell closes there).
-            # Fins keep small d relative to s and stay membrane-thin.
-            n = min(d[r, c] / (0.16 * s + 1.0), 1.0)
-            t = thick_k * s * math.sqrt(max(0.0, n * (2.0 - n)))
+            # True elliptic cross-section (see docstring): half-thickness is
+            # T*sqrt(1-u^2) with u the NORMALISED lateral distance to the
+            # silhouette (0 on the deepest spine of the column, 1 at the rim),
+            # so there is no saturated plateau across wide bodies - the old
+            # d/(0.16*span) clamp made the middle of every tall fish a flat
+            # slab with a rounded shoulder, which read as low-poly/plastic.
+            # Column amplitude still fades for membrane-thin columns (fins).
+            D = dcol[c]
+            n0 = min(D / (0.16 * s + 1.0), 1.0)
+            u = (D - d[r, c]) / (D + 1e-6)
+            t = thick_k * s * math.sqrt(max(0.0, n0 * (2.0 - n0)))
+            t *= math.sqrt(max(0.0, 1.0 - u * u))
             t = min(t, 0.30 * s) * px2world
             # world coordinates: body axis along +Y (nose at 0), up = Z
             x = t
