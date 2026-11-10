@@ -707,3 +707,76 @@ is exactly what I did at the start of this clause.
   Next: the human eye on `pilot/B-reef-grounding-abcs.png` (identical camera, three
   states) and the raccoon sheet; A to harden normalizeCoral + re-check graze targets; the
   under-connection (52 stranded bodies) is the next reef round and is placement work.
+
+### 2026-11-10 (02:4x-04:2x) B-qwen — the antipode fix went into shipped code, was measured INSUFFICIENT, and the real mechanism was a feedback loop
+
+I landed the validated latch on `main.js` (claim `72b618c`, patch `37bff11`) and measured it against
+the SERVED code rather than a page latch. Result: **1.26 -> 0.37 events/min. Reduced, not
+eliminated.** The fix I had certified was load-bearing but insufficient, and I would have written it
+up as resolved.
+
+Why the page-side trial had lied: it *overwrote* `rotation.y` every frame to force `d` to a chosen
+value off the antipode, so it silently suppressed every other term in the loop - including the one
+actually at fault. Measuring a patch is not measuring the code that ships.
+
+The tracer caught the real mechanism, and it is NOT the bare wrap. The offender sat at **128-175 deg,
+not 180**, with `latch = -1` steady and `lead` pinned at its full +-0.30 rad clamp, **flipping sign on
+413 of 448 frames**, while driving 1.46x cruise. `lead = clamp(turnRate * 0.075, +-0.30)` is fed by
+the pose filter's OWN turn rate: near the antipode the filter saturates, turnRate swings +-7 rad/s on
+alternate frames, so lead hits its stop and reverses, dragging the target straight back across the
+wrap. Its 17.2 deg of authority is WIDER than my 11.5 deg latch band, so the latch could never win -
+I was trying to close a loop from outside the loop.
+
+Fix `9010b4d`: fade `lead` by the remaining error, `* (1 - |d|/pi)`, so it is full strength where it
+is meant to show (finishing a turn) and exactly zero where it is poison (dead astern); latch band
+raised to 0.3 rad, just past lead's full authority. Proven by arithmetic first (unit test: lead is
+exactly 0 at the antipode; the 1.64 deg divergence near zero error is the intended mild fade, not a
+regression), then on shipped code: **0 sustained tail-first pins over ~946,000 fish-seconds**, lead
+saturation collapsed from every frame of a trapped fish to 0.001% of all samples, and 3 of 4 fish
+injected dead-astern recovered inside 0.7 s. The 4th settled into `hover` at 0.15x cruise - the
+designed "face the coral" pose, which the move-fraction gate correctly excludes.
+
+**The positive control is what made that zero mean anything.** A catcher reporting nothing is
+indistinguishable from a catcher that cannot see, and mine had just watched me spin four fish 180 deg
+at 1.4x cruise and log nothing. The cause was benign (they healed in ~0.3 s, inside the 1.2 s
+"sustained" threshold; pre-fix the same state lasted 10.7 s), but the reporting path was still
+unproven, so I HELD a fish dead astern for 2.5 s: it emitted exactly one event, correctly classified
+`PIN`, nearAntipode 93%, netOverPath 0.98. Lesson to keep: before trusting an absence, manufacture
+the presence.
+
+### Photo-realism: the fleet is washed, and the old gate structurally could not see it
+
+`fish_photo_fidelity.py` printed one ratio per species, which is a LEVEL. Photo-realism is largely
+DYNAMIC RANGE, and a level cannot see a curve - a fish can be washed out at robust 1.00. Added a
+log-log fit `sheet = A * photo ** g` against each species' OWN source photograph, with calibration
+built into the gate itself: applied g 0.45/1.0/2.2 must be recovered and photo-vs-itself must be
+1.000, so the script now prints CALIBRATED on every run. Fleet median **g 0.856** - not near 0.45 or
+2.2, so there is NO sRGB encode fault; the fault is per-species art. Trustworthy offenders are the
+low-glare masks: washed `cleaner_wrasse 0.626, humuhumu 0.746, anthias 0.786, parrotfish 0.828,
+achilles_tang 0.884`; crushed `raccoon_butterfly 1.276`. Deliberately NOT a hard gate failure - a
+sheet is a fish lit by the studio rig inside a tank and a photograph is a fish lit by a flash, so
+some curve difference is physical, and "does more contrast look better in the tank" is the human's
+call (artifact `pilot/B-tone-ab-fleet.png`, whose control row is the species already at g 1.000). A
+fleet-wide encode error WOULD be a certain defect, and now fails.
+
+**Retracted the same evening as I wrote it:** I first claimed the wash enters at the ALBEDO stage,
+from skin-vs-photo fits. Two independent flaws killed that. (1) The GLB skins carry no alpha channel,
+so my "opaque pixels only" filter selected the entire file including unused UV space - the `g all` and
+`g opq` columns are identical, which proves the control filtered nothing. (2) The "background
+rejected" replacement was worse: dropping near-black and achromatic pixels deletes exactly the dark
+end that anchors a tone curve, which mechanically lowers fitted g. It reported `achilles_tang` as 80%
+unused space when an achilles tang is simply a near-black fish. So albedo-vs-bake attribution is
+UNRESOLVED - I know the shipped sheets have less range than the photographs, not where that enters.
+I did not "fix" any skin on the strength of that measurement, which is the only reason the
+distinction matters.
+
+### Reef: one move in my lane, described honestly
+
+`__reefFuse({apply:false})` proposed two bommie moves; one was zero-delta, so `coral.js` L616 colony
+`gi:10` moved (+0.10, -1.14) to tighten a join at 0.172. The junction counters did NOT move, because
+that pair was already inside the 0.30 window - it is a tighter join, not a new one, and it is
+described as that rather than as a score gain. The test that distinguishes the two is re-running the
+planner: planned moves 2 -> 1, with the live colony position read back off the meshes rather than
+assumed. `intersectingCount` 1, `underFloorCount` 1, `baseGapMin` 0.035 and 0 floating all unchanged,
+so nothing existing was broken. The 22 invisible rocks and 33 stranded scan corals stay `main.js`
+coordinates - A's lane, still untouched since `73a74f0`.

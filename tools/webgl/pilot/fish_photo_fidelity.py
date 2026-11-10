@@ -89,6 +89,56 @@ def sheet_luminance(path, frames):
     return np.concatenate(vals) if vals else None
 
 
+GQS = np.arange(8, 93, 1)          # dense quantiles: a 13-point curve cannot resolve a slope
+GFLOOR = 6.0                      # ignore near-black quantiles (matte/edge noise, not signal)
+
+
+def fit_gamma(pix_s, pix_p):
+    """Log-log fit  sheet = A * photo ** g  on matched quantiles.
+
+    WHY A SECOND NUMBER IS NEEDED. `robust` is a level: it says the art is brighter or darker. But
+    "photo-real" is mostly about DYNAMIC RANGE, and a level cannot see a curve. A fish whose tones
+    are fitted to the photo raised to a power < 1 is washed out (blacks lifted, highlights muted) at
+    exactly robust = 1.00 - invisible to this gate as it stood. g makes the two separable:
+      g ~ 1.0, A off   -> exposure slip: one scalar, barely visible
+      g ~ 0.7          -> washed: the classic "CGI fish" look
+      g ~ 0.45 or 2.2  -> a doubled or missing sRGB encode, i.e. one PIPELINE fault on every fish
+    A fleet median near 1.0 with scattered species g is therefore an art problem; a fleet median far
+    from 1.0 is a rig problem and one change fixes the whole fleet.
+    """
+    q_s, q_p = np.percentile(pix_s, GQS), np.percentile(pix_p, GQS)
+    ok = (q_p > GFLOOR) & (q_s > GFLOOR)
+    if ok.sum() < 12:
+        return None
+    x, y = np.log(q_p[ok] / 255.0), np.log(q_s[ok] / 255.0)
+    g, c = np.polyfit(x, y, 1)
+    pred = c + g * x
+    r2 = 1.0 - float(((y - pred) ** 2).sum()) / max(float(((y - y.mean()) ** 2).sum()), 1e-12)
+    return float(np.exp(c) * 255.0 ** (1 - g)), float(g), r2
+
+
+def gamma_control():
+    """Prove the fit can read an exponent back before any g is reported. Every wave/gait probe I
+    built tonight failed because nothing checked its sign convention against a known answer; this
+    gate's g must not repeat that. Applied g must come back, and photo-vs-itself must be 1.000."""
+    stem = next((s for s in CATALOG
+                 if os.path.exists(os.path.join(PHOTO, s + '.jpg'))), None)
+    if stem is None:
+        return None
+    base = fish_luminance(os.path.join(PHOTO, stem + '.jpg'))
+    if base is None:
+        return None
+    out = []
+    for gt in (0.45, 1.0, 2.2):
+        mod = np.clip(255.0 * (base / 255.0) ** gt, 0, 255)
+        r = fit_gamma(mod, base)
+        out.append((gt, r[1] if r else None))
+    self_r = fit_gamma(base, base)
+    ok = all(r is not None and abs(r - gt) < 0.12 for gt, r in out) \
+        and self_r is not None and abs(self_r[1] - 1.0) < 0.02
+    return ok, out, self_r[1] if self_r else None
+
+
 rows, missing = [], []
 for f in sorted(os.listdir(FISH)):
     stem = f[:-len('_r.png')]
@@ -112,31 +162,80 @@ for f in sorted(os.listdir(FISH)):
     # glare: sunlit water inside the blob cannot exist in albedo, and only ever pushes
     # the photo's mean up, which fakes an "art too dark" flag
     glare = float((ph > 200).mean())
+    gm = fit_gamma(sh, ph)
     rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
-                 robust, glare))
+                 robust, glare, gm[1] if gm else None, gm[2] if gm else None))
+
+# The fit is only meaningful if it can read a known exponent back. Checked here, on every run,
+# because three probes I built tonight reported confident numbers that were worthless until a
+# calibration refused them - and a number nobody checks is a number nobody should quote.
+ctrl = gamma_control()
+if ctrl is None:
+    print('GAMMA CONTROL UNAVAILABLE (no usable photo) - the g column below is unvalidated')
+else:
+    ok, pairs, gself = ctrl
+    print('gamma control: applied %s -> fitted %s ; photo-vs-itself g=%.3f  =>  %s'
+          % (tuple(p[0] for p in pairs), tuple(None if p[1] is None else round(p[1], 3) for p in pairs),
+             gself, 'CALIBRATED' if ok else '*** NOT CALIBRATED - ignore the g column ***'))
+    if not ok:
+        print('    (a wrong g is worse than no g: treat every g below as unmeasured)')
 
 if not rows:
     print('no species could be measured - check tools/fish-photo/src')
     sys.exit(1)
 med = float(np.median([r[4] for r in rows]))
-print('%-20s %7s %7s %8s %8s %7s' % ('species', 'photo', 'sheet', 'mean_rat', 'robust', 'glare'))
-for stem, pm, sm, mr, rb, gl in sorted(rows, key=lambda x: x[4]):
+gvals = [r[6] for r in rows if r[6] is not None]
+medg = float(np.median(gvals)) if gvals else None
+print('%-20s %7s %7s %8s %8s %7s %6s %6s'
+      % ('species', 'photo', 'sheet', 'mean_rat', 'robust', 'glare', 'g', 'R2'))
+for stem, pm, sm, mr, rb, gl, g_, r2 in sorted(rows, key=lambda x: x[4]):
     off = rb / med
     tag = ''
     if off < 0.62:
         tag = '  <== ART MUCH DARKER THAN PHOTO'
     elif off > 1.5:
         tag = '  <== ART MUCH BRIGHTER THAN PHOTO'
-    elif gl > 0.10:
-        tag = '  (photo mask is %.0f%% glare - treat the mean as unreliable)' % (gl * 100)
-    print('%-20s %7.0f %7.0f %8.2f %8.2f %6.0f%%%s' % (stem, pm, sm, mr, rb, gl * 100, tag))
+    if g_ is not None and not tag:
+        if g_ < 0.90:
+            tag = '  <== WASHED vs its own photo (shadows lifted, top end muted)'
+        elif g_ > 1.10:
+            tag = '  <== CRUSHED vs its own photo (shadows dark, top end hot)'
+    if gl > 0.10:
+        tag += '  (photo mask is %.0f%% glare - treat the mean as unreliable)' % (gl * 100)
+    print('%-20s %7.0f %7.0f %8.2f %8.2f %6.0f%% %6s %6s%s'
+          % (stem, pm, sm, mr, rb, gl * 100,
+             '%.3f' % g_ if g_ is not None else '-', '%.3f' % r2 if r2 is not None else '-', tag))
 print('\nfleet median robust ratio %.2f - a systematic tone slip moves this together;'
       ' one bad skin shows as an outlier' % med)
+if medg is not None:
+    print('fleet median gamma %.3f (1.000 = the art has the same dynamic range as the photograph)'
+          % medg)
+    print('  near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault, all fish')
+    print('  near 1.0 with scattered species g means the fault is per-species art, not the rig')
+    washed = [r[0] for r in rows if r[6] is not None and r[6] < 0.90 and r[5] <= 0.10]
+    crushed = [r[0] for r in rows if r[6] is not None and r[6] > 1.10 and r[5] <= 0.10]
+    if washed:
+        print('washed against their own photos (low-glare masks, so trustworthy): %s' % ', '.join(washed))
+    if crushed:
+        print('crushed against their own photos (low-glare masks): %s' % ', '.join(crushed))
+    if ctrl and not ctrl[0]:
+        print('NOTE: gamma control FAILED - the lists above are unvalidated, do not act on them')
+else:
+    print('gamma: not measurable on any species')
 hard = [r for r in rows if r[4] / med > 1.5 or r[4] / med < 0.5]
 worst = max(abs(r[4] / med - 1.0) for r in rows)
 print('worst deviation from median (robust): %.0f%%' % (worst * 100))
 if missing:
     print('NO USABLE SOURCE PHOTO (cannot be checked against reality): %s' % ', '.join(missing))
+# Gamma fails the gate ONLY for a fleet-wide encoding fault, which is certain and fixable in one
+# place. A per-species washed/crushed curve is deliberately NOT a hard failure: a sheet is a fish
+# lit by the studio rig inside a tank and a photograph is a fish lit by a flash, so some curve
+# difference is physically real, and the remaining question - does more contrast look better IN THE
+# TANK - is the human's to answer from B-tone-ab-fleet.png, not this script's to assert.
+gamma_bad = (medg is not None and ctrl and ctrl[0]
+             and (medg < 0.55 or medg > 1.8 or abs(medg - 2.2) < 0.25))
 if hard:
     print('FAIL: %d species more than 1.5x off the fleet median' % len(hard))
-sys.exit(1 if hard else 0)
+if gamma_bad:
+    print('FAIL: fleet median gamma %.3f is an sRGB encode fault, not per-species art' % medg)
+sys.exit(1 if (hard or gamma_bad) else 0)
