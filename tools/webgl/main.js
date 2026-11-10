@@ -1138,30 +1138,43 @@ function frame() {
       f.pos.y = clamp(f.pos.y, -4.8, 5.0);
       f.pos.z = clamp(f.pos.z, -38, 12.5);
 
-      // face the coral while hovering, otherwise face travel. The nose leads
-      // the arc a little, the way a fish's head swings into a turn first.
+      // face the coral while hovering, otherwise face travel
       const speed = Math.max(f.vel.length(), 0.001);
-      const lead = clamp(f.turnRate * 0.075, -0.30, 0.30);
       let yaw;
       if (f.mode === 'hover' && f.graze) {
         yaw = Math.atan2(f.graze.h.x - f.pos.x, f.graze.h.z - f.pos.z) + (f.flip ? Math.PI : 0);
       } else {
-        yaw = Math.atan2(f.vel.x, f.vel.z) + (f.flip ? Math.PI : 0) + lead;
+        yaw = Math.atan2(f.vel.x, f.vel.z) + (f.flip ? Math.PI : 0);
       }
       // a shallow S-sway on top of the path, stronger at speed
       yaw += Math.sin(f.phase * Math.PI * 2) * (0.025 + 0.012 * Math.min(speed, 3));
       let d = yaw - f.mesh.rotation.y;
       while (d > Math.PI) d -= Math.PI * 2;
       while (d < -Math.PI) d += Math.PI * 2;
+      // The nose leads the arc a little, the way a fish's head swings into a turn
+      // first - but it must be FADED by the remaining error, not just clamped. lead
+      // is driven by this filter's own turnRate, so near the antipode the filter
+      // saturates, turnRate swings +-7 rad/s on alternate frames, and lead hits its
+      // +-0.30 rad (17 deg) stop and flips sign every frame - a feedback loop that
+      // drags the target straight back across the wrap. Measured on a moorish pinned
+      // 2.7 s at ~170 deg while driving 1.46x cruise: 413 lead flips in 448 frames,
+      // wider authority than the antipode latch band below, so the latch alone could
+      // never win. Fading by (1 - |d|/pi) keeps the effect where it is meant to show
+      // (finishing a turn) and removes it entirely where it is poison (dead astern).
+      const lead = clamp(f.turnRate * 0.075, -0.30, 0.30) * (1 - Math.min(Math.abs(d) / Math.PI, 1));
+      d += lead;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
       // Dead astern, the two ways round are equidistant, so the SIGN of d is chosen
-      // by float noise - and the swim sway added just above re-crosses that
-      // boundary twice per beat. The lerp below then steps left/right/left/right
-      // forever: the fish keeps driving straight ahead at cruise speed with its
-      // body spun 180 degrees, which is exactly what "that fish swims backwards"
-      // looks like. Latch a direction while near the antipode and release it once
-      // the turn is genuinely won. Only the sign is pinned, so no frame's step size
-      // changes and the banked-turn term downstream never sees a jerk.
-      if (Math.abs(Math.abs(d) - Math.PI) < 0.2) {
+      // by float noise - and the swim sway added above re-crosses that boundary
+      // twice per beat. The lerp below then steps left/right/left/right forever: the
+      // fish keeps driving straight ahead at cruise speed with its body spun 180
+      // degrees, which is exactly what "that fish swims backwards" looks like. Latch
+      // a direction while near the antipode and release it once the turn is won.
+      // Only the sign is pinned, so no frame's step size changes and the banked-turn
+      // term downstream never sees a jerk. Band is 0.3 rad, just past lead's full
+      // 0.30 authority, so the two cannot overlap.
+      if (Math.abs(Math.abs(d) - Math.PI) < 0.3) {
         if (!f.turnDir) f.turnDir = d >= 0 ? 1 : -1;
         d = f.turnDir * Math.abs(d);
       } else if (Math.abs(d) < 1.0) {
