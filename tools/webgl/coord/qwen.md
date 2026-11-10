@@ -90,6 +90,17 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   colonies poking through coral (they had been skipped as "already joined").
 - Cross-lane discipline held: `main.js` untouched; the 22 invisible rocks and 33
   stranded scan corals are handed to A as coordinate lists.
+- Two measurement-integrity catches after the commit, both of which would have quietly
+  corrupted future verdicts: (a) `sandY` was the coral *planting* constant (-8.02), not
+  the visible seabed — the backdrop's opaque sand plane is at exactly -8.0, so burial was
+  being judged 2 cm low; (b) naming the speck mesh `speckField` (so shot scripts could
+  hide it) made the probe start collecting it, and a merged 110-speck mesh scored as ONE
+  body sits within fusing range of half the bed at once — it invented 7 "fusing" and 20
+  "grouped" pairs. Scatter fields are now excluded as bodies and the count is reported.
+  Final A/B restated on the board with those two corrections: 98 -> 78 bodies,
+  84 -> 64 logical objects, bommies 14 -> 3, and reproducible across runs.
+  Habit worth keeping: when a metric moves after a change that was only supposed to
+  affect *rendering*, suspect the rig before believing the improvement.
 
 ## next
 - **Photo-real fleet** (human goal 23:3x): film remaining species with the

@@ -28,7 +28,12 @@ window.__reefIntegration = async function (opts) {
   const T = await import('three');
   const S = window.__scene;
   if (!S) return { err: 'no window.__scene' };
-  const sandY = opts.sandY === undefined ? -8.02 : opts.sandY;
+  // The VISIBLE seabed, measured, not the planting constant: the backdrop's opaque sand
+  // sheet is a flat plane with minY = maxY = -8.0 (probed), while corals are planted at
+  // -8.02 (2 cm sunk, so no light gap under the base) and rocks at -9.0. Judging
+  // groundedness or burial against -8.02 would call a rock whose crown lands at -8.03
+  // "visible" when it is flush with the sand and reads as nothing.
+  const sandY = opts.sandY === undefined ? -8.0 : opts.sandY;
   const FUSE = opts.fuse === undefined ? 0.30 : opts.fuse;
   const GRP = opts.group === undefined ? 0.80 : opts.group;
   const sampleMax = opts.samples || 200;
@@ -58,6 +63,7 @@ window.__reefIntegration = async function (opts) {
   // about. Shells are classed as specks: rubble has no business in a fusion law.
   const corals = new Set(window.__corals || []);
   const bodies = [];
+  let specksSkipped = 0;
   const classify = (root) => {
     let rock = 0, fish = 0, shell = 0;
     root.traverse(o => {
@@ -76,6 +82,12 @@ window.__reefIntegration = async function (opts) {
   };
 
   const add = (root, kind, label, group) => {
+    // A scatter field (110 specks or a clutch of shells) is ONE merged mesh holding many
+    // small objects, not a body: scored as a single entity it sits within fusing distance
+    // of half the bed at once and inflates every connection count (measured: naming the
+    // speck field added 7 spurious "fusing" and 20 "grouped" pairs). Rubble has no
+    // business in a fusion law, so it is counted and skipped.
+    if (kind === 'speck') { specksSkipped++; return; }
     root.updateWorldMatrix(true, true);
     const bb = new T.Box3().setFromObject(root);
     if (!isFinite(bb.min.x)) return;
