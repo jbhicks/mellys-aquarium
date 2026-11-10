@@ -157,5 +157,14 @@ out = (r.stdout or "") + (r.stderr or "")
 ok = ("Install Success" in out) or ("Identical to previous" in out)
 print("install ok:", ok)
 if not ok:
-    print(out[-1200:])
+    # The dev page wraps the real reason in HTML/JS chrome, so pull it out
+    # explicitly: a BrightScript compile error used to look like a wall of
+    # boilerplate while the device silently ended up with no package at all.
+    import re as _re
+    for _m in _re.finditer(r"(?s)(Install Failure.{0,80}?)(?:</p>|<br ?/?>|\\n\\n)", out):
+        print("REASON:", " ".join(_re.sub(r"<[^>]+>", " ", _m.group(1)).split()))
+    for _m in _re.finditer(r"(Syntax Error[^<\\]*(?:\\n[^<\\]*){0,4})", out):
+        print("COMPILE:", _m.group(1).replace("\\n", " | "))
+    if "Install Failure" not in out:
+        print(out[-1200:])
     sys.exit(1)

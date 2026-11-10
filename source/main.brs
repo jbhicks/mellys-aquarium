@@ -3087,7 +3087,19 @@ function creatureBytes(ctx as object) as integer
     return t
 end function
 
+' Creatures are gated off until their art meets the fleet standard. The
+' Phase-8 garden eel sheets (e136245) are procedural placeholders: every frame's
+' silhouette is 110 px - the whole cell - of flat rgb(205,165,97) with a hard
+' top edge, so the colony paints its own sand plate that cannot match the real
+' floor (human verdict 2026-11-09: "absolutely awful"). The behaviour below is
+' untouched; flip this to true once the creature art is re-baked with the film
+' pipeline and carries no ground plate.
+function creaturesEnabled() as boolean
+    return false
+end function
+
 sub spawnCreature(ctx as object)
+    if not creaturesEnabled() then return
     if ctx.creatures.count() >= 6 then return
     cat = ctx.creatureCat[0]   ' garden eel for now
     holes = ctx.creatureHoles
@@ -3725,7 +3737,16 @@ function fmt1(v as float) as string
 end function
 
 sub logStartup(sw as integer, sh as integer)
-    line = "[aquarium] v0.25.1 start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
+    ' The version comes from the manifest, never a literal: a hardcoded string
+    ' printed "v0.25.1" while 0.25.2 was running, and this line is how builds are
+    ' told apart on the device (a lying version line looks exactly like a stale
+    ' install - see the note in tools/package.py).
+    ver = "v?"
+    try
+        ver = "v" + CreateObject("roAppInfo").GetVersion()
+    catch e
+    end try
+    line = "[aquarium] " + ver + " start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
         di = CreateObject("roDeviceInfo")
         line = line + " ui=" + di.GetUIResolution().name
