@@ -52,8 +52,10 @@ else:
     jobs = BATCH
 
 for name, cw in jobs:
-    r = stats(os.path.join(PILOT, f'{name}_studio12_r.png'), cw)
-    l = stats(os.path.join(PILOT, f'{name}_studio12_l.png'), cw)
+    # yellow_tang keeps the legacy pilot names (pilot_bake: tang_studio12)
+    tag = {'yellow_tang': 'tang_studio12'}.get(name, f'{name}_studio12')
+    r = stats(os.path.join(PILOT, f'{tag}_r.png'), cw)
+    l = stats(os.path.join(PILOT, f'{tag}_l.png'), cw)
     cx = [c[0] for c in r['cents']]; cy = [c[1] for c in r['cents']]
     lums = [lum(m) for m in r['means'] if sum(m)]
     lr = (r['a'][..., 0] == l['a'][..., 0][:, ::-1]).mean()

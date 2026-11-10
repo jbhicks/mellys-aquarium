@@ -446,11 +446,14 @@ const GLB = {
   moorish: '/tools/fish-3d/build/gltf/moorish_idol.glb',
   // loft-pipeline rest-pose exports (render_fish.py FISH_GLTF) for the rest of
   // the photo-real fleet — same conventions as moorish: nose +Z, embedded skin
-  raccoon: '/tools/fish-3d/models/copperband_butterflyfish.glb',
-  ornate: '/tools/fish-3d/models/copperband_butterflyfish.glb',
-  saddle: '/tools/fish-3d/models/stylized_parrot_fish__game_ready_3d_model.glb',
-  anthias: '/tools/fish-3d/models/anthias_fish.glb',
-  puffer: '/tools/fish-3d/models/puffer_fish.glb',
+  // e91f077 accidentally pointed these five at the fishcore models/ stand-ins
+  // (raccoon/ornate = the copperband mesh!); restored - measured 2026-11-09:
+  // the models/ puffer films a 6%-fill dark blob, the loft GLB 0.63-0.67.
+  raccoon: '/tools/fish-3d/build/gltf/raccoon_butterfly.glb',
+  ornate: '/tools/fish-3d/build/gltf/ornate_butterfly.glb',
+  saddle: '/tools/fish-3d/build/gltf/saddle_wrasse.glb',
+  anthias: '/tools/fish-3d/build/gltf/anthias.glb',
+  puffer: '/tools/fish-3d/build/gltf/stripebelly_puffer.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can

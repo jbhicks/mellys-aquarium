@@ -341,3 +341,68 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   unit hero sizes (source cap 23k + 2K maps -> get full res, subdivide/4K),
   *_small budgets 5-10x up from the on-disk full-res scans, replace 2.2k-tri
   fan_low hero.
+
+- **BOXES-ON-ROKU FIXED + 24f FLEET + GLB-MAP REGRESSION (20:0x-21:1x)**: human
+  reported "boxes around all fish on the roku". Two stacked causes, both
+  measured: (1) the 24f art that shipped did not come from the transparent film
+  RT — `?bake=x&frames=24` captures the on-screen canvas, so every cell carries
+  the water backdrop (corner alpha 255, transparent_frac 0.00 on all of them);
+  (2) the frames contract moved to 24 (`fishFrames()` in main.brs) while 12-cell
+  sheets were still in the package, and the channel slices `fw = int(w/nf)` — a
+  12-cell sheet under a 24-frame contract draws half-cell slivers. Fix: re-filmed
+  all 12 catalog species x 24 frames through the transparent-RT driver, re-baked
+  `--frames 24`, promoted 24 PNGs; cleaner wrasse (26-px cell, below film value)
+  frames doubled 12->24 with pilot/dup_frames.py so it still honours the contract.
+  Turn sheets unaffected (3-cell contract, and they were already transparent).
+  Gates: distinct 24/24 and L/R mirror 1.0000 on all 12; loop_seam + zip_verify
+  rewritten for the 24f contract. **zip_verify_art.py now carries two permanent
+  art gates** (the class of bug, not the instance): a sheet must divide into
+  FRAMES cells, and EVERY CELL's four corners must be transparent — boxes show
+  per cell, so checking only the sheet corners is not enough.
+  GLB-MAP REGRESSION (worth two lessons): rebasing onto A's 24f commits moved the
+  studio's `GLB` map for 5 species back to the fishcore `models/*.glb` stand-ins
+  (introduced by `e91f077`, "24-frame swim sheets for all 12 species"). Proof it
+  was the mesh and not the fish: raccoon and ornate — two different species —
+  filmed to *identical* silhouette statistics (fill 0.564 vs 0.565, lum 155/155)
+  because both loaded `copperband_butterflyfish.glb`; saddle came out 124px tall
+  (the stylized parrotfish) against its 45px loft body; the "puffer" was a 6%-fill
+  dark rgb(21,17,10) blob that reproduced byte-identically on a re-film, which is
+  how I knew it was deterministic (a model swap) and not the page-state race I
+  first suspected. Restored the 5 loft paths with a comment; re-filmed the 5.
+  Corrected sheets land within +-1 of their 12f reference lums (ornate 162 vs
+  163, anthias 141, saddle 118 vs 119, puffer 97) — same mesh, same light law.
+  A's bake-mode fixes (transparent clear colour, fog/shadows off, renderer.clear)
+  are the *canvas* path; the film driver is unaffected, and serve.py already
+  implements the /save_shot endpoint they POST to.
+  DEPLOY: v0.25.1 -> Melly's 3830R ok. Then v0.25.2/3 taught two things.
+  (a) `Install Failure: Compilation Failed` — MY bug: a bare `try`/`end try` in
+  BrightScript needs a `catch`, and deploy_roku.py answered the failure by
+  printing 1200 chars of page chrome instead of the reason, while the device was
+  left with `"packages":[]` — a failed install deletes the working channel. So:
+  compile locally FIRST now (the :8666 brs-engine sim is a real BrightScript
+  compiler — boot the zip there and read the console before a sideload), and
+  deploy_roku.py now extracts the Install Failure / Syntax Error lines.
+  (b) the startup log printed `v0.25.1` while 0.25.2 ran — the version was a
+  literal in main.brs; it now reads roAppInfo.GetVersion() so the console line
+  can be trusted to say which build is on hardware. v0.25.3 is on the stick now
+  (active-app confirms 0.25.3), gates 60/60, no art mismatch.
+  MEMORY: 24f doubled every sheet, so I measured instead of guessing — the earlier
+  "fleet 2x = 40MiB" fear was wrong, because a set is built for the CURRENT light
+  bucket only (1.22/0.76/0.54), not all three. Real numbers: startup 4 sets =
+  13,073 KiB in the sim, 7,495 KiB at night light, 10,589 KiB on the stick at
+  light=2. Live-set cap 5 holds it. No budget change needed; re-check on any
+  future frame-count change (fishArtKiB line is the tell).
+  GARDEN EELS gated off (human verdict "absolutely awful"): the Phase-8 sheets
+  (e136245) are procedural placeholders — every frame 110px = the whole cell of
+  flat rgb(205,165,97) with a hard top edge, i.e. the sprite paints its own sand
+  plate that can never match sand_floor. `creaturesEnabled()` now returns false at
+  the single spawn choke point (state machine + art untouched, flip it back on a
+  real re-bake). Runtime-proved: `creatures: catalog= 1` and no spawn line, sim +
+  device.
+  SIM SERVED THE WRONG TREE: :8666 was a `Temp\kilo/simple_server.py` serving the
+  CANONICAL clone's zip (6,021,991B) while my tree built 9.9MB — "verified on the
+  sim" meant nothing for an hour. All servers now run from this worktree (:8666
+  sim, :8091 studio, :8082 sink). Check served-Content-Length vs file size when a
+  verdict and a build disagree.
+  Next: commit + push + ff main (human asked); then REEF DETAIL REBUILD; and the
+  humuhumu hover-pitch edit still waits on a main.js change.

@@ -37,8 +37,13 @@ for stem in STEMS:
         print(f'{stem:20s} MISSING'); continue
     a = np.asarray(Image.open(p).convert('RGBA'))
     H = a.shape[0]
-    # every promoted sheet is 12f (fishcore dup-pairs were doubled at promotion)
-    cnt = 12 if a.shape[1] % 12 == 0 and a.shape[1] // 12 >= H // 2 else 6
+    # 24f contract (fishFrames()==24, the 2026-11-09 smoother-gait round); legacy
+    # 12f/6f sheets still measure against their own cell width
+    cnt = 6
+    for cand in (24, 12, 6):
+        if a.shape[1] % cand == 0 and a.shape[1] // cand >= H // 2:
+            cnt = cand
+            break
     fw = a.shape[1] // cnt
     sigs = [cell_sig(a[:, k * fw:(k + 1) * fw]) for k in range(cnt)]
     d = [float(np.abs(sigs[k] - sigs[(k + 1) % cnt]).mean()) for k in range(cnt)]
