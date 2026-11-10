@@ -120,7 +120,13 @@ def main(paths):
         else:
             print('  control: no film negatives for this species - the sweep is uncontrolled, so its')
             print('  recommendation is a hypothesis for the eye, not a number to film against.')
-        print('  %-6s %7s %8s %9s %7s  %s' % ('mix', 'scale', 'mean', 'g corr', 'd g', 'note'))
+        # TWO AXES speak this schema. pilot/rig_tone_sweep.js sweeps the RIG balance (rows carry mix/scale);
+        # pilot/skin_retone_probe.js sweeps a SKIN gamma applied to the texture (rows carry gamma). The gates
+        # are identical - control must reproduce the film negatives, the axis must be monotone, level must be
+        # held - but a recommendation is a work order, so it must name the lever that applies to THIS axis.
+        gamma_axis = bool(doc['variants']) and 'gamma' in doc['variants'][0]
+        hdr = 'gamma' if gamma_axis else 'mix'
+        print('  %-6s %7s %8s %9s %7s  %s' % (hdr, 'scale', 'mean', 'g corr', 'd g', 'note'))
         gs, means, base_mean = [], [], (base['mean'] if base else 0.0)
         # SORT BY MIX BEFORE READING THE AXIS. The JS pushes the d = 1.0 control first and then the sweep list in
         # call order, so with mixes below 1.0 the DOCUMENT order is not the physical order - the saddle's flawless
@@ -135,7 +141,10 @@ def main(paths):
                 continue
             gs.append(g)
             means.append(v['mean'])
-            note = 'CONTROL (shipped rig)' if v['mix'] == 1.0 else ''
+            if v['mix'] == 1.0:
+                note = 'CONTROL (shipped skin)' if gamma_axis else 'CONTROL (shipped rig)'
+            else:
+                note = ''
             print('  %-6s %7.3f %8.1f %9.3f %+7.3f  %s'
                   % ('%.2f' % v['mix'], v['scale'], v['mean'], g, g - tgt, note))
         if len(gs) < 3:
@@ -158,12 +167,20 @@ def main(paths):
             print('  broken. Re-run against the current probe before trusting ANY row of this table.')
             continue
         if spread < 0.05:
-            print('  The balance barely moves g (< 0.05) - the species\' contrast is not ours to tune here.')
+            print('  The %s barely moves g (< 0.05) - the species\' contrast is not ours to tune here.'
+                  % ('skin gamma' if gamma_axis else 'balance'))
             continue
         best = min(doc['variants'], key=lambda v: abs(g_of(v, pd, g_rig) - tgt)
                    if g_of(v, pd, g_rig) is not None else 9e9)
         if abs(g_base - tgt) <= abs(g_of(best, pd, g_rig) - tgt):
-            print('  shipped balance is already closest to target - LEAVE THIS FISH ALONE.')
+            print('  shipped %s is already closest to target - LEAVE THIS FISH ALONE.'
+                  % ('skin' if gamma_axis else 'balance'))
+        elif gamma_axis:
+            print('  RECOMMEND skin gamma %.2f (g %.3f vs target %.3f): retone %s\'s skin PNG with the'
+                  % (best['mix'], g_of(best, pd, g_rig), tgt, stem))
+            print('  same pivot-median curve this probe applied (pivot %s reported in the JSON), re-export'
+                  % ','.join(str(x) for x in (doc.get('pivot') or [])), )
+            print('  the GLB, re-film, and re-run fish_photo_fidelity.py - the sheet, not this render, ships.')
         else:
             print('  RECOMMEND mix %.2f at scale %.3f (g %.3f vs target %.3f): re-film %s through'
                   % (best['mix'], best['scale'], g_of(best, pd, g_rig), tgt, stem))

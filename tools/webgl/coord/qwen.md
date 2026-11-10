@@ -1261,3 +1261,86 @@ stale bake tabs before arming a sweep, and read the slot from short evaluates
 (the 60 s harness window is not evidence about the sweep). A `window.__sw`
 still `pending` after a reload means the arm was destroyed, not lost — write
 tools BEFORE arming, then verify `__sw !== null` before waiting on it.
+
+## 2026-11-10 (10:5x-11:4x) — CLAUSE 1 SKIN RETONE SHIPPED: the two rig-immovable fish fixed in the art, and the GLB patch verified in the container
+
+**What was asked of me.** Clause 1, continuing from the tone campaign above. That round closed the rig lever
+and left exactly two fish whose shipped contrast disagreed with their own photographs and could NOT be moved by
+studio light — raccoon (g/rig 1.493, CRUSHED) and humuhumu (0.865, WASHED), flat sweep axes 0.022 and 0.036.
+The owner was the authored skin, so this round edits the skin.
+
+**The curve, and why it is pivoted.** `s' = p_c * (s/p_c)^gamma` per channel, `p_c` = that channel's median of
+the stored texture. Median pivot is the whole design: a plain power curve changes level and slope together, and
+the fidelity gate reads both (`robust` = level, `g` = slope), so an unlevelled retone is an exposure edit wearing
+a contrast costume — the identical confound that faked the raccoon's first "contrast win" under ACES last round.
+With the median pinned, gamma moves spread only: < 1 compresses toward it (raccoon's crush), > 1 stretches away
+(humuhumu's wash). Measured proof it worked as designed: raccoon's median came out `155,114,15` in and out, floor
+35.6→54.1, ceiling 162.5→141.8.
+
+**Four instruments, one of them inherited.** `pilot/skin_retone_probe.js` sweeps the curve on the LIVE texture
+through the shipped film rig; `pilot/rig_tone_sweep.py` grew axis-aware (it auto-detects `gamma` rows — a
+recommendation is a work order, so it must name the lever that applies to THIS axis, and the same
+control/monotone/level gates carry over); `tools/fish-3d/skin_retone.py` is the same LUT offline, matched to the
+canvas's `| 0` truncation because a rounded-vs-truncated discrepancy on every pixel is the kind of small thing
+that makes a re-measurement disagree for the wrong reason; `tools/fish-3d/glb_replace_image.py` does the swap.
+
+**Why a hand-written GLB swapper and not Blender.** The retone has to reach the runtime: the studio page and the
+sheet are one system, and a PNG that only some future export would read leaves the live tank showing old art.
+pygltflib/trimesh are absent, and a Blender re-export re-bakes geometry/UVs/metadata that a dozen gates depend on
+in order to change one texture. The container makes the narrow edit provable instead of trusted: in both assets
+the image bufferView is the LAST thing in the BIN, so no other view's offset can move. The tool aborts unless the
+view ends the buffer, unless the old embedded PNG equals `--expect-file` byte-for-byte, and unless the only JSON
+diff is the two lengths it may change; after writing it re-reads the file off disk and proves every other
+bufferView byte-identical and the accessor table unchanged. That last check earned its keep twice over: it caught
+a provenance split (raccoon's embedded PNG *is* `build/skins/raccoon_butterfly_skin.png`, humuhumu's is a separate
+1024x508 texture — which is exactly why its pivot had to come from the embedded one), and my own diff-walk
+didn't recurse into JSON arrays, so it reported `/bufferViews` instead of the leaf and ABORTED. A verifier that
+cannot see inside an array is not a verifier.
+
+**Verify the asset before spending film time on it.** After patching, the probe's gamma=1.0 row on the NEW asset
+reproduced the measured sweep row quantile-for-quantile (raccoon mean 103.97, floor 26.4, ceiling 173.6 = the
+gamma 0.70 row it was built from; humuhumu mean 117.79, floor 21.1, ceiling 216.4 = its gamma 1.60 row). That is
+the end-to-end proof that the offline numpy LUT, the canvas LUT and the shipped bytes are one curve — and it is
+worth a minute of GPU before a four-minute film, because a silently different curve would have produced a
+beautifully-gated sheet of the wrong fish.
+
+**One iteration, bought by measurement.** The analyser optimises CAPTURE g; the SHEET ships. I first carried over
+a resample cost of −0.133 from raccoon's old negative→sheet pair, predicted 1.10 at gamma 0.70, and got **1.163 —
+still CRUSHED**. But that film had measured the cost properly: capture 1.231 → sheet 1.163 is −0.068, and the old
+pair's −0.080 agrees. So the cost is ~−0.075 and the sweep is interpolable: gamma 0.62 → capture ≈1.12 → sheet
+≈1.06. Re-patched **from the pristine backup, not the already-toned GLB** (compounding a power curve on a curve
+is how a fix becomes a bug), re-filmed, and raccoon landed **1.063** — predicted 1.06. The lesson generalises:
+a cost model is per-species and gets re-measured, not inherited; and "still flagged" is a reason to iterate, not
+to ship.
+
+**Gait was measured, not remembered.** Nothing records the film driver's `bob` (REPORT.json holds geometry, not
+gait) and the loft-batch journal logged amps but not every bob. Guessing would have filmed a fish that bounces
+differently from the art the human approved — a gait change dressed as a tone change. The shader's whole-body term
+is `uBob * uLen * sin(2π·ph)` (main.js L621), so a bob is visible in the shipped negatives: fit the round-trip
+component of the silhouette centroid's Y travel, divide by body length in pixels (the ratio cancels the camera).
+Against raccoon's known bob 0.012 reading 0.0156, humuhumu's `fix2` tag reads 0.0306 → **0.0235 ≈ its species
+default 0.026**, four times clear of the 0.006 alternative. Two traps on the way: `B-pilot-humuhumu-f*` also
+globs `humuhumu-fix-f*` and `-fix2-f*` (72 frames, residual 7.8 px — an instrument reading itself again), and the
+clean single-round fit sits at 0.24 px; and the shipped set is `fix2`, found by matching mtimes to the sheet.
+
+**Result.** Raccoon **1.493 → 1.063**, humuhumu **0.865 → 1.022**, both flags gone, humuhumu's `HIGHLIGHTS MUTED`
+note gone with it (R_high 0.87 → 1.00). Fleet art median 1.003 → 1.030, exit 0, and every other species unmoved —
+a local fix, as it must be. `genuinely crushed` is now saddle_wrasse alone (measured to saturate short of band;
+churn declined) and `genuinely washed` is cleaner_wrasse (26 px cell, a human tone/size call, not studio time).
+Gates: `loft_batch_audit.py` both sheets 24/24 distinct, L/R mirror 1.0000, opaque-on-hidden 0, fringe 0.011/0.008,
+drift (8,2)/(6,6); `baked_tail_flutter_probe.py` both 0.60 tail-ward, identical to shipped — the retone moved tone
+and not the animal; `package.py` + `zip_verify_art.py` checked=60 mismatch=0 gate-fail=0.
+
+**Provenance left better than found.** `tools/fish-3d/build/` is git-ignored, so the GLB patch is tree-local and
+other slots still swim unretoned skin — a BOARD fact, with the exact two-command reproduction. Both build skin
+PNGs now carry the retoned bytes plus `retone {gamma, pivot, recipe}` in their sidecars, and raccoon's embedded
+texture is byte-identical to its build PNG, so a future `render_fish.py` re-export reproduces this art instead of
+silently reverting it. The eye owns the last word either way: `B-clipfix-ab-raccoon_butterfly.png` and
+`B-clipfix-ab-humuhumu.png` are queued (97%/92% of pixels touched, which is what a whole-texture curve must do —
+visible in the diff row, not hidden by it).
+
+**Ops learned.** `setTimeout` does not exist in the Code Mode runtime (only in the page) — a page-side wait loop
+belongs inside the evaluated script. And a live tank tab is NOT a stable probe while anyone writes under
+`tools/webgl/`: every write live-reloads it, and the 35 MB loft GLBs stream in asynchronously, so fleet snapshots
+went 18 → 13 → 10 → 13 with different species each read. That is my restart churn, not a defect — and the bake
+page, which loads the same GLB through the same loader, was already the proof.
