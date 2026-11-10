@@ -426,17 +426,24 @@ does); what grows is the filmed repertoire it picks from.
 
 ## Status
 
-**Where we are (2026-11-08):** channel is at v0.25.1 on Melly's stick
-(33.2 fps device-verified). The revndk archaeology arc is **closed**
-(§18aa-§18ae: API inventory, toolchain recipe, gate observed, Aquatic
-Life seen alive - verdict: native 3D unreachable for a channel, the
-knowledge lands here and in the WebGL branch). The quality loop is
-restarted on the WebGL side (fin flutter + banked turns landed, `ce27e75`
-and after; next per
-§18ad's witness list: fish shadows on sand, GLB
-decimation, more species). The product's endgame is the two-layer
-architecture above: live behavior steering a downloaded baked-art
-library.
+**Where we are (2026-11-09):** channel is at **v0.25.3** on Melly's stick
+(active app confirmed on hardware, 33 fps, zero load failures). The revndk
+archaeology arc is **closed** (§18aa-§18ae: API inventory, toolchain recipe,
+gate observed, Aquatic Life seen alive - verdict: native 3D unreachable for a
+channel; knowledge lives in `tools/webgl/`). The 24-frame transparent film
+pipeline has proven itself in hardware: all 12 catalog species now swim at
+24 distinct frames filmed from our own 3D and loft models with transparent
+alpha, zero box artifacts, and verified loop seams (`zip_verify_art.py`
+60/60 green). Measured memory footprint on the Streaming Stick+ 3830R is
+10,589 KiB for 4 live sets (a set is compiled only for the active light bucket:
+1.22 day / 0.76 twilight / 0.54 night), proving that 24f fits well within
+our live-set cap of 5 without blowing the device budget.
+
+However, recent development cycles exposed major workflow and architectural
+friction: dual bake pipelines, git worktree drift, 130MB+ of master PNGs
+committed to git history, a monolithic 4,000-line BrightScript file, and fragile
+sideload failure modes. The sections below record both the feature status and
+the detailed architectural overhaul plan to resolve this debt.
 
 - [x] v0.1.1 — basic tank: procedural fish, bubbles, seaweed, clock
 - [x] v0.2.0 — procedural species traits, population churn (enter/leave)
@@ -573,6 +580,29 @@ library.
   The shadow sprite sits above the caustic layer and below the mid reef.
   This is the cue that stops the fish reading as stickers pasted on the
   background. 9.9 KB of art; zip 3,237,647 B.
+- [x] v0.24.0 — drifting light shafts (later integrated into backdrop shader to
+  fix the bright horizontal horizon seam).
+- [x] v0.24.1 — fin flutter on the membrane shader, banked turns ($v \cdot \omega$,
+  lean up to 31 deg into the arc), shadows doubled to 9.5% luminance depth.
+- [x] v0.24.2 — whole fleet rendered with the reef's rig (sun overhead, cool flank
+  fill, warm sand bounce) plus subsurface and wet-sheen roughness breakup.
+- [x] v0.25.0 — tail lag phase delay in the last 14% of the body so caudal fin
+  trails the peduncle; full fleet re-rendered.
+- [x] v0.25.1 — skin surface bump and color mottle; method proof for studio RT
+  film capture (12 distinct frames, 643x539, straight alpha); brs-engine sim
+  tested on device.
+- [x] v0.25.2 — 12-frame studio fleet promotion; vertex-level reef cluster joins
+  (11 anchor+satellite clusters + 9 solos; surface gaps 0.05-0.30); loft pancake
+  fix (two-sided L1 + elliptic lens law; puffer thick 2.2); filmed turn sheets
+  for 11 studio species (yaw poses 28/58/85 deg); caustics/wet-specular living
+  light audit closed green.
+- [x] v0.25.3 — 24-frame transparent RT fleet promotion (all 12 catalog species
+  re-filmed at 24 distinct frames through the transparent RenderTarget; cleaner
+  wrasse doubled 12->24); eliminated boxes-on-device bug; loop-seam wrap gate
+  (0.61-1.15x) and 4-corner cell transparency gate added to `zip_verify_art.py`;
+  `creaturesEnabled()` gated off pending photo-real garden eel bakes;
+  `deploy_roku.py` error extraction hardened. Measured memory on Roku 3830R:
+  4 live sets = 10,589 KiB, holding cap 5.
 
 - [ ] v0.22.0 / v0.22.1 — bottom dwellers + night behavior (Phase 7 final
   item). The **night behavior half is done**: at full night the tank goes
@@ -633,3 +663,220 @@ library.
     60 s (fish/bubble/sprite counts, pool size, bitmaps created, evictions,
     memory level / limit % / available KiB) and flushes unused art on a
     low-memory warning. Needs a 20+ min run on Melly's Roku to confirm.
+
+- **Roku OS 15.3.4 sideload failure deletes channel package:** Sideloading a
+  package with any BrightScript compilation or syntax error (e.g., bare `try`
+  without `catch`, `end sub` on a function, duplicate definitions) causes
+  Roku OS to uninstall the developer application entirely, leaving `"packages": []`
+  on the device. `tools/deploy_roku.py` was hardened to parse and surface
+  `Install Failure` / `Syntax Error` strings, but packages must be compiled
+  locally in `brs-engine` before attempting any hardware sideload.
+- **Canvas-grab vs. RenderTarget bake discrepancy ("Boxes around fish"):**
+  Capturing the on-screen WebGL canvas via `bake_sheets.py` + `?bake=` captures
+  the opaque water backdrop (corner alpha 255), drawing bright bounding boxes
+  around fish sprites on the Roku compositor, and leaves the pipeline vulnerable
+  to live scene state regressions. Headless transparent `WebGLRenderTarget`
+  via `pilot_bake.py` / `swim_film_driver.js` is the only valid path.
+- **Simulator port and worktree collision:** Running simulators from temporary
+  directories (e.g. `:8666` serving a stale zip from `Temp/kilo/`) caused an
+  agent to verify obsolete code for an hour. All local servers must verify
+  `Content-Length` against the active build zip before asserting test verdicts.
+- **Dangling worktree corruption:** Deleting worktree directories from disk
+  without running `git worktree remove` leaves git in a corrupted state
+  (`prunable gitdir points to non-existent location`).
+- **Stale root documentation:** Root `AGENTS.md` drifted out of sync with
+  `tools/webgl/coord/BOARD.md`, causing incoming agents to misread git status
+  and restart live servers mid-measurement.
+
+---
+
+## Architectural Review & Operational Roadmap (Post-v0.25.3)
+
+A deep review of recent commit history (`4d82739..e5dd1cc`), multi-agent coordination
+logs (`tools/webgl/coord/`), and runtime failures reveals that while the technical
+strategy (baking 3D WebGL simulations into 2D Roku sprite sheets) is completely sound,
+operational friction and technical debt are impeding progress. The following roadmap
+establishes the concrete engineering reforms required to scale the project.
+
+### § 1. Multi-Agent Coordination Protocol & Workspace Health
+
+Recent multi-agent collaboration (Slot A opencode, Slot B qwen, Slot C) produced rapid
+strides but suffered severe collision hazards:
+- **Git Worktree Drift:** Slot B pushed `HEAD:main` remotely (`git push origin HEAD:main`),
+  advancing `origin/main` by 73 commits while the primary checkout (`c:\Users\joshu\Projects\roku-aquarium`)
+  remained pinned at `4d82739`. Furthermore, worktrees deleted from disk left git with
+  prunable, corrupted worktree metadata.
+- **Stale Root Docs as Poisoned Context:** `AGENTS.md` in the root checkout retained
+  obsolete PIDs, a stale working-tree SHA (`77beb69`), and instructions to restart
+  `serve.py` after every push (violating protocol v2 and killing active measurements).
+- **Task Claim Races:** Agents announced tasks in prose rather than pushed commit claims,
+  leading to duplicate implementations and accidental clobbering of uncommitted files.
+
+**Reforms & Policies:**
+1. **Single Source of Truth:** `tools/webgl/coord/BOARD.md` is the sole live board.
+   `AGENTS.md` must contain only invariant repo rules and point directly to `BOARD.md`.
+2. **Worktree Lifecycle Discipline:** Worktrees must be created and removed strictly via
+   `git worktree add` and `git worktree remove`. Local `main` on the primary checkout must
+   be kept fast-forwarded with `git merge --ff-only origin/main`.
+3. **Commit Claim Enforcement:** A task is claimed only when an agent pushes a commit
+   marking `[~slot]` on `BOARD.md`. If a push is rejected, the agent rebases; if the
+   claim was taken, the agent picks another task without touching disputed code.
+
+### § 2. Pipeline Unification: Eliminating the Dual-Bake Hazard
+
+The project suffered a major regression where fish on Roku displayed bright rectangular
+bounding boxes. This was traced directly to having two divergent bake pipelines in the repo:
+- **Pipeline 1 (Canvas Screen-Grab):** `tools/webgl/bake_sheets.py` navigated to
+  `main.js?bake=<id>`, adjusted on-screen canvas parameters, and attempted to clear
+  backgrounds, disable fog, and turn off shadows. In attempting to patch this path,
+  an agent accidentally reverted five loft species to old placeholder GLBs (`models/*.glb`).
+- **Pipeline 2 (Headless Transparent RT):** `tools/webgl/pilot_bake.py` driving
+  `tools/webgl/pilot/swim_film_driver.js` rendered fish directly to an off-screen
+  `WebGLRenderTarget` with linear ACES tone-mapping, isolated lighting, and true alpha.
+
+**Reforms & Policies:**
+1. **Ruthless Deprecation:** Pipeline 1 is deprecated immediately. All `?bake=` URL query
+   handling, `bakeFish` hooks, and ad-hoc bake branches in `tools/webgl/main.js` must be deleted.
+2. **Single Canonical Bake CLI:** All sprite sheet generation must run through one unified
+   CLI command:
+   ```bash
+   python tools/bake.py --species <id> --frames 24 --out images/fish/
+   ```
+   This tool will exclusively invoke the headless `WebGLRenderTarget` path.
+3. **Permanent Alpha & Seam Gates:** Every generated sheet must pass `zip_verify_art.py`:
+   - Must divide evenly into the configured frame count (e.g. 24 cells).
+   - All 4 corners of every single cell must have alpha = 0 (no sheet boxes).
+   - Left/Right sheets must maintain exact 1.0000 mirror parity.
+   - Loop seams must wrap within $0.61 - 1.15\times$ of the interior pose-speed spread.
+
+### § 3. Git Asset Hygiene & Storage Decoupling (The 130MB+ Blob Crisis)
+
+While 3D `.glb` meshes were properly git-ignored and decimated via `decimate_fish.py`,
+the repository committed over **130 MB of uncompressed master PNGs and review GIFs**
+into `tools/webgl/pilot/`:
+- `raccoon_butterfly_master.png`: 19.68 MB
+- `ornate_butterfly_master.png`: 16.76 MB
+- `tang_master.png`: 15.78 MB
+- `convict_tang_master.png`: 13.92 MB
+- `achilles_tang_master.png`: 13.35 MB
+- `parrotfish_master.png`: 13.15 MB
+- `humuhumu_master.png`: 12.70 MB
+- `moorish_idol_master.png`: 11.66 MB
+- `saddle_wrasse_master.png`: 11.57 MB
+- `stripebelly_puffer_master.png`: 8.77 MB
+- `anthias_master.png`: 6.00 MB
+- Multiple 3-4 MB contact sheets and multi-megabyte review GIFs.
+
+Git is designed for text delta compression; committing multi-megabyte binary PNGs on every
+bake iteration permanently bloats `.git/objects` and degrades clone/fetch performance.
+
+**Reforms & Policies:**
+1. **Gitignore Intermediate Masters:** Immediately add `tools/webgl/pilot/*_master.png`,
+   `*_contact.png`, and `*.gif` to `.gitignore`.
+2. **Decouple Intermediate Renders:** Intermediate full-resolution master frames belong in
+   a local build cache (`dist/pilot/` or `.cache/bakes/`), never in git.
+3. **Commit Only Production Sprites:** Git should track only the final downscaled, cropped,
+   and palletized runtime sprite sheets in `images/fish/`.
+
+### § 4. Channel Architecture: Modularizing the 4,000-Line BrightScript Monolith
+
+`source/main.brs` has grown to **3,967 lines** in a single file. This monolith combines
+the engine game loop, fish behavioral state machines, boids clustering, solar/celestial math,
+water color gradients, caustic animation, scenery layer blitting, visitor lifecycle, and
+memory bitmap pooling.
+
+Because BrightScript is an interpreted, weakly-typed language, editing a 4,000-line monolith
+consistently introduced trivial syntax regressions that made it to device testing:
+- Replacing semicolons with colons (`4b631b9`)
+- `end sub` instead of `end function` (`aba8405`)
+- Duplicate function declarations (`124db74`)
+- Bare `try` without `catch` crashing sideloads and wiping the channel package.
+
+**Modularization Plan:**
+Roku's build packaging automatically compiles and links all `.brs` files located in `source/`.
+`source/main.brs` will be systematically refactored into focused, single-responsibility modules:
+
+| Target Module | Estimated Lines | Responsibilities |
+|---|---|---|
+| `source/main.brs` | ~300 | `RunUserInterface`, event message pump, screen initialization, tick loop |
+| `source/fish_catalog.brs` | ~450 | `fishCatalog()`, species traits, bounds, frame counts, speed bands |
+| `source/fish_behavior.brs` | ~850 | Boids schooling, predator dash states, territory defense, grazing pecks |
+| `source/environment.brs` | ~650 | NOAA sunrise/sunset math, light buckets, water color ramps, caustic tiles |
+| `source/compositor.brs` | ~750 | `roCompositor` setup, bitmap pool LRU cache, 24f frame slicing, turn sheets |
+| `source/creatures.brs` | ~500 | Rare visitors (honu, hihimanu), bottom dwellers, garden eel colony |
+| `source/diagnostics.brs` | ~450 | Telnet console stats, memory watermark checks, FPS calculation |
+
+### § 5. Automated Pre-Flight Test Suite & Hardware Sideload Safety
+
+Sideloading broken builds to Roku hardware currently carries an extreme penalty: on OS 15.3.4,
+a compilation error deletes the installed channel package, forcing manual intervention.
+Furthermore, testing against stale simulator builds wasted hours of development time.
+
+**Safety Tooling Architecture:**
+A single pre-flight gate script will be established:
+```bash
+python tools/test_channel.py
+```
+This script must pass before `tools/deploy_roku.py` is permitted to upload to hardware:
+1. **BrightScript Static Analysis:** Parse and compile all `source/*.brs` files using headless
+   `brs-engine` or an AST parser to catch syntax errors, mismatched block terminators, and
+   duplicate declarations offline.
+2. **Art Integrity Gate:** Run `tools/webgl/pilot/zip_verify_art.py` against all package sheets
+   to ensure 24-frame division, corner transparency, and loop-seam integrity.
+3. **Zip Budget & Content-Length Check:** Validate that the channel zip is within budget
+   and that simulator instances match the freshly built artifact SHA.
+
+---
+
+### § 6. Phase 10 — 24-Frame Photo-Real Baked Fleet & Two-Layer Library
+
+- **24-Frame Fleet Status:** Complete. All 12 catalog species re-filmed through the transparent
+  RenderTarget driver. 24 distinct frames per cycle, zero box artifacts. Cleaner wrasse
+  frame-doubled 12->24 to preserve the 24f contract.
+- **Hardware Memory Verification:** Confirmed on Melly's Roku 3830R: 4 live 24f sets consume
+  10,589 KiB at runtime (active bucket only). Live-set cap of 5 holds safely.
+- **Next: Two-Layer Architecture Spike:**
+  - Build skinny installer channel (< 3.5 MB cert budget).
+  - Implement background HTTP downloader to stream extended art sets from local PC / CDN
+    into Roku persistent storage (`pkg:/` vs `tmp:/` cache).
+  - Add fallback logic ensuring the channel runs cleanly with embedded low-res art if
+    offline.
+
+### § 7. Phase 11 — Real 3D Reef Rebuild & Photogrammetry Colony Assets
+
+The low-poly appearance of the reef backdrop has been formally audited via
+`tools/webgl/pilot/reef_census.py`:
+- `rock_09` (the ridge boulder, ~50 instances) is capped at 12.4k triangles.
+- `fan_coral_cluster_low` source is only 2.2k triangles.
+- Small coral colonies range from 7k to 31k triangles from 200k-650k scans, with 2K textures.
+
+**Reef Overhaul Roadmap:**
+1. **Asset Source Upgrade:** Re-decimate full-resolution photogrammetry coral colonies at
+   5-10x poly budget for foreground instances.
+2. **PBR Material Enhancement:** Upgrade foreground hero rock instances to 4K diffuse and
+   normal maps from Poly Haven sources.
+3. **Vertex-Level Contact Fusion:** Build on the v0.25.2 bommie clustering (11 anchor+satellite
+   clusters + 9 solos), maintaining base overlap gaps between 0.05 and 0.30 units so rock
+   and coral structures naturally fuse into contiguous geologic formations.
+
+### § 8. Phase 12 — Living Bottom Dwellers & Creature Polish
+
+- **Garden Eels:** Procedural placeholder sheets (`e136245`) produced flat, solid-colored
+  rectangular plates that failed visual review. `creaturesEnabled()` is currently hard-gated
+  to `false`. The task: model 3D garden eel lofts, film through the transparent RT pipeline
+  with soft burrow contact shadows, eliminate base plates, and enable the colony
+  retract-on-predator state machine.
+- **Crevice Moray:** Position a 3D-filmed moray eel emerging from mid-reef cavern crevices,
+  increasing activity during night lighting buckets.
+- **Sand Crabs:** Implement sand-floor traversing hermit crabs with natural gait cycles.
+
+### § 9. Tooling Consolidation & Directory Reorganization
+
+The `tools/` tree has accumulated over 100 loose scripts and one-off probes. A cleanup
+initiative will reorganize tooling into dedicated functional packages:
+- `tools/bake/`: Unified bake CLI and film drivers.
+- `tools/verify/`: Art verification, seam checking, and static analysis gates.
+- `tools/deploy/`: Sideload and packaging utilities.
+- `tools/archive/`: One-off forensic scripts (`spotfin_recover.py`, `turn_vfit.py`,
+  `turn_edge_where.py`, historical REA scripts) preserved for documentation but
+  isolated from active production pipelines.
