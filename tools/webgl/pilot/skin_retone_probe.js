@@ -127,20 +127,65 @@ window.__skinRetoneSweep = async function (stem, phases, gammas) {
   // clamps a shadow to flat black the way subtracting units would. Multiplicative is also the same currency as the
   // fault: under a lit rig the dark end is locally linear in albedo, so a gain here reads as the proportional
   // bottom-end move the gate measures in stored units.
-  const buildLut = (gamma, toe) => {
+  // THE THIRD KNOB: level. retone_floor_tradeoff.py proved gamma+toe cannot move slope and floor, and the cleaner
+  // round proved neither is the fault there at all: g/rig 0.939 (in band) with robust 0.63 vs fleet median 1.08 is a
+  // pure LEVEL slip, authored in the skin (its unlit midtones sit at x0.71 of the photo's, endpoints matched). A
+  // median-pivoted power curve pins its own median by construction, so NO row of that family can fix it. The law:
+  //
+  //     gain_k(v) = v * k / (1 + v * (k - 1) / 255)
+  //
+  // A white-pinned gain: 0 stays 0 (cannot make ink), 255 stays exactly 255 (cannot clip a highlight), strictly
+  // monotone for k > 0 (derivative 255k / (255 + v(k-1))^2 > 0), and strongest in the midtones it was aimed at.
+  // It is applied BEFORE the median-pivoted gamma, so at k = 1 every previously shipped (gamma, toe) row is
+  // byte-identical to the committed curve, and the toe keeps its exact shipped form (v/p factors, condition on v).
+  // gain and bump are the LEVEL family: gain multiplies (white-pinned), bump ADDS inside a window - and the cleaner's
+  // own measurements chose the bump. Its unlit skin matches its photo at BOTH ends (p8 11.7 vs 12.6; p92 185.9 vs
+  // 183.9) and sits at x0.71 of it only in the MIDTONES (p50 83.5 vs 117.9); a gain fixes black and white and must
+  // therefore route the whole lift through the very midtones it then compresses - k=1.6 bought only +27% of robust,
+  // and reaching the fleet's level would need k~3, a blown skin. The law that fits the measured shape exactly:
+  //
+  //     t = (s - p) / (0.9 * p);   s' = s + A * (1 - t*t)^2   for |t| < 1,   else s' = s
+  //
+  // A QUARTIC BUMP at the median: +A exactly at the median (the gate's robust is a midtone ratio in absolute stored
+  // units, which is why additive is the honest currency), 0 at black (no ink, and the floor - already matched - is not
+  // lifted), 0 at and above p + 0.9*p = ~1.9x the median, which covers every texel the photo says is bright. Monotone
+  // only while A <= 0.585*p PER CHANNEL - the bump's steepest downslope is 1.711*A/p (max of t(1-t^2) is 2/(3*sqrt3)),
+  // so the ceiling follows the SMALLEST channel median: at p=104 it is ~60, at the cleaner's green p=55 it is 32, and
+  // bump 35/45 measured against that skin were silently FOLDED LUTs until skin_retone.py's guard aborted the row
+  // (2026-11-10). A gain k != 1 shifts where the fold lands, which is why the guard checks the built curve rather
+  // than the formula. A non-monotone row is illegal, not just ugly: two inputs, one ink.
+  const buildLut = (gamma, toe, gain, bump) => {
     toe = toe || 0;
+    gain = gain || 1;
+    bump = bump || 0;
     for (let c = 0; c < 3; c++) {
-      const p = P[c];
+      const p = P[c], hw = 0.9 * p;
       for (let v = 0; v < 256; v++) {
-        let s = p * Math.pow(v / p, gamma);
+        let s = gain === 1 ? v : (v * gain) / (1 + v * (gain - 1) / 255);
+        if (bump) {
+          const t = (s - p) / hw;
+          if (t > -1 && t < 1) s += bump * (1 - t * t) * (1 - t * t);
+        }
+        s = p * Math.pow(s / p, gamma);
         if (toe && v < p) s *= (1 - toe + toe * (v / p));
         lut[c * 256 + v] = s < 0 ? 0 : s > 255 ? 255 : s | 0;
       }
     }
+    // THE GUARD (skin_retone round, 2026-11-10): skin_retone.py refuses a non-monotone curve, and it
+    // was right - the cleaner sweep's bump>=35 rows were measured HERE as silently FOLDED green LUTs
+    // (pivot G=55, so an absolute +A lift has slope 1 - 1.711*A/p and crosses zero at A = 0.585*p;
+    // a gain > 1 shifts where the fold lands, which is why the ceiling is checked, not computed).
+    // Two inputs, one ink: a folded row is illegal, not just ugly, and measuring one is a false number.
+    for (let c = 0; c < 3; c++) {
+      for (let v = 1; v < 256; v++) {
+        if (lut[c * 256 + v] < lut[c * 256 + v - 1])
+          throw new Error('channel ' + c + ' LUT is not monotone at [' + v + '] - row is illegal');
+      }
+    }
   };
   const made = [];
-  const retoneTex = (gamma, toe) => {
-    buildLut(gamma, toe);
+  const retoneTex = (gamma, toe, gain, bump) => {
+    buildLut(gamma, toe, gain, bump);
     const d = ox.createImageData(W, H);
     for (let i = 0; i < base.data.length; i += 4) {
       d.data[i] = lut[base.data[i]];
@@ -165,16 +210,29 @@ window.__skinRetoneSweep = async function (stem, phases, gammas) {
 
   const out = [];
   for (const spec of gammas) {
-    // A row is either a gamma, or [gamma, toe]. The identity shortcut may ONLY fire on the true shipped state:
-    // [1.0, 0.15] is not identity, and reusing origMap there would measure the unretone'd skin and label it a toe.
+    // A row is a gamma, or [gamma, toe], or [gamma, toe, gain], or [gamma, toe, gain, bump]. The identity shortcut
+    // may ONLY fire on the true shipped state: any other row measured against origMap would label a retone as the control.
     const gamma = Array.isArray(spec) ? spec[0] : spec;
     const toe = Array.isArray(spec) ? (spec[1] || 0) : 0;
-    const ident = gamma === 1.0 && !toe;
-    mat.map = ident ? origMap : retoneTex(gamma, toe);
+    const gain = Array.isArray(spec) ? (spec[2] || 1) : 1;
+    const bump = Array.isArray(spec) ? (spec[3] || 0) : 0;
+    const ident = gamma === 1.0 && !toe && gain === 1 && !bump;
+    // A refused row is recorded, not fatal: one illegal row must not delete the measurements of
+    // the six legal ones (buildLut's guard throws; the Python twin ABORTs - it owns a write).
+    let tex;
+    try {
+      tex = ident ? origMap : retoneTex(gamma, toe, gain, bump);
+    } catch (e) {
+      out.push({ mix: +gamma.toFixed(3), gamma: +gamma.toFixed(3), toe: +toe.toFixed(3),
+                 gain: +gain.toFixed(3), bump: +bump.toFixed(2),
+                 illegal: String(e && e.message || e).slice(0, 140) });
+      continue;
+    }
+    mat.map = tex;
     mat.needsUpdate = true;                              // texture identity changed (no define change, but be explicit)
     const m = measure();
-    out.push({ mix: +gamma.toFixed(3), gamma: +gamma.toFixed(3), toe: +toe.toFixed(3), scale: 1.0,
-               nPix: m.n, mean: +m.mean.toFixed(2), gq: m.gq, ladder: GQ });
+    out.push({ mix: +gamma.toFixed(3), gamma: +gamma.toFixed(3), toe: +toe.toFixed(3), gain: +gain.toFixed(3),
+               bump: +bump.toFixed(2), scale: 1.0, nPix: m.n, mean: +m.mean.toFixed(2), gq: m.gq, ladder: GQ });
   }
   mat.map = origMap; mat.needsUpdate = true;
   made.forEach(t => t.dispose());

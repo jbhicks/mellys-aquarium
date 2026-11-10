@@ -33,7 +33,7 @@ import numpy as np
 from PIL import Image
 
 
-def lut_for(pivot, gamma, toe=0.0):
+def lut_for(pivot, gamma, toe=0.0, gain=1.0, bump=0.0):
     """The probe's buildLut, byte for byte: truncate, then clamp (JS `| 0` on a non-negative float).
 
     `toe` is the shadow-gain second knob (see pilot/skin_retone_probe.js buildLut): a factor `(1 - t + t*s/p)` applied
@@ -41,18 +41,42 @@ def lut_for(pivot, gamma, toe=0.0):
     gamma just fixed. Multiplicative rather than additive on purpose: the gate states the fault in absolute units, but
     SUBTRACTING units would clamp the darkest texels to flat ink and delete shading detail - the same "flat ink" fault
     the quality loop already bans elsewhere - whereas a gain keeps the bottom end ordered and proportional to the light.
+
+    `gain` is the LEVEL knob (cleaner_wrasse round): a white-pinned gain w = v*k/(1 + v*(k-1)/255) applied BEFORE the
+    median-pivoted gamma. 0 stays 0 (cannot make ink), 255 stays exactly 255 (cannot clip a highlight), strictly
+    monotone for k > 0, and unlike the median-pivoted family it DOES move the median - which is the point when the
+    gate's fault is level, not slope (robust off the fleet median, g in band). At gain = 1 every shipped (gamma, toe)
+    row is byte-identical to the two-knob curve.
+
+    `bump` is the second LEVEL knob, chosen by the cleaner's own measurements: a quartic bump at the median
+        t = (w - p) / (0.9 * p);   w' = w + bump * (1 - t*t)^2   for |t| < 1
+    applied after the gain, before the gamma. It matches the measured fault shape exactly - that skin equals its
+    photo at BOTH ends (p8 11.7 vs 12.6; p92 185.9 vs 183.9) and sits at x0.71 of it only in the MIDTONES - because
+    it is 0 at black (no ink, the matched floor is untouched), 0 at and above ~1.9x the median (the matched ceiling
+    is untouched), and +bump at the median, where the gate's `robust` lives. Monotone only while bump <= 0.585 * p
+    PER CHANNEL - the bump's steepest downslope is 1.711*A/p (max of t(1-t^2) is 2/(3*sqrt3)), so the ceiling follows
+    the SMALLEST channel median: ~60 at p=104, but 32 at the cleaner's green p=55, where bump 35/45 rows were silently
+    FOLDED LUTs until this guard aborted the row (2026-11-10). A gain k != 1 shifts where the fold lands, which is why
+    the guard checks the built curve, not the formula.
     """
     lut = np.zeros((3, 256), dtype=np.uint8)
     for c, p in enumerate(pivot):
         v = np.arange(256, dtype=np.float64)
-        s = p * np.power(v / p, gamma)
+        w = v * gain / (1.0 + v * (gain - 1.0) / 255.0) if gain != 1.0 else v
+        if bump:
+            # the probe's exact form: same float ops ((1-t^2)*(1-t^2), strict |t|<1 window), not an equivalent one
+            hw = 0.9 * p
+            t = (w - p) / hw
+            q = 1.0 - t * t
+            w = np.where((t > -1.0) & (t < 1.0), w + bump * q * q, w)
+        s = p * np.power(w / p, gamma)
         if toe:
             s = np.where(v < p, s * (1.0 - toe + toe * (v / p)), s)
         lut[c] = np.clip(np.floor(s), 0, 255).astype(np.uint8)
     for c in range(3):
         bad = np.nonzero(np.diff(lut[c].astype(np.int16)) < 0)[0]
         if bad.size:                                  # a non-monotone LUT folds the tonal range: two inputs, one ink
-            raise SystemExit('ABORT: channel %d LUT is not monotone at %s - gamma/toe combination is illegal'
+            raise SystemExit('ABORT: channel %d LUT is not monotone at %s - gamma/toe/gain/bump combination is illegal'
                              % (c, bad[:6].tolist()))
     return lut
 
@@ -69,6 +93,12 @@ def main():
     ap.add_argument('--gamma', type=float, required=True)
     ap.add_argument('--toe', type=float, default=0.0,
                     help='shadow gain below the pivot, 0..1 (0.15 = darkest texels kept at 85%%); 0 = the one-knob curve')
+    ap.add_argument('--gain', type=float, default=1.0,
+                    help='white-pinned LEVEL gain k, applied before the gamma (1.3 = midtones +30%%, black and white pinned)')
+    ap.add_argument('--bump', type=float, default=0.0,
+                    help='quartic midtone lift in stored units at the median, zero at black and above ~1.9x median '
+                         '(legal only below ~0.585x the SMALLEST pivot channel - at cleaner pivot 55 that is ~32; '
+                         'the guard refuses the rest)')
     ap.add_argument('--pivot', default=None, help='e.g. 155,114,15 - the pivot the sweep measured')
     ap.add_argument('--out', default=None, help='default: print a report only (safe by default)')
     ap.add_argument('--record', action='store_true', help='write gamma/pivot into the .png.json sidecar')
@@ -86,9 +116,9 @@ def main():
         print('NOTE pivot %s vs this file\'s own medians %s - the sweep measured a different texture '
               '(size %dx%d); applying the MEASURED pivot' % (pivot, own, im.width, im.height))
     print('%s  %dx%d  mode %s' % (a.png, im.width, im.height, im.mode))
-    print('gamma %.2f  toe %.2f  pivot %s' % (a.gamma, a.toe, pivot))
+    print('gamma %.2f  toe %.2f  gain %.2f  bump %.1f  pivot %s' % (a.gamma, a.toe, a.gain, a.bump, pivot))
 
-    lut = lut_for(pivot, a.gamma, a.toe)
+    lut = lut_for(pivot, a.gamma, a.toe, a.gain, a.bump)
     out = np.stack([lut[c][rgb[..., c]] for c in range(3)], axis=-1)
     d = out.astype(np.int16) - rgb.astype(np.int16)
     print('level: median %s -> %s   mean %.2f -> %.2f (%+.2f%%)'
@@ -113,7 +143,7 @@ def main():
                     meta = json.load(open(side))
                 except ValueError:
                     meta = {}
-            meta['retone'] = {'gamma': a.gamma, 'toe': a.toe, 'pivot': pivot,
+            meta['retone'] = {'gamma': a.gamma, 'toe': a.toe, 'gain': a.gain, 'bump': a.bump, 'pivot': pivot,
                               'source': os.path.basename(a.png)}
             json.dump(meta, open(side, 'w'), indent=1, sort_keys=True)
             print('recorded in %s' % side)

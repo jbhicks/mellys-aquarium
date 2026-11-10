@@ -26,7 +26,9 @@ shows as a group shift and one bad skin shows as an outlier.
 usage: python fish_photo_fidelity.py [--frames 24]
 Exits 1 when a species' robust ratio is more than 1.5x off the fleet median, i.e. when
 something is definitely wrong. Species whose photo mask looks like glare are listed as
-unreliable rather than silently trusted.
+unreliable rather than silently trusted; species whose mask holds a major saturated-green
+population (the reef inside the blob - the cleaner_wrasse round) have their LEVEL verdict
+voided and are judged, if at all, on the green-rejected pixels.
 """
 import os
 import re
@@ -60,8 +62,13 @@ def lum(rgb):
     return 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
 
 
-def fish_luminance(path):
-    """Luminance of every subject pixel in a source photo, or None."""
+def photo_subject(path):
+    """Every subject pixel of a source photo, full RGB, or None.
+
+    Lifted out of fish_luminance by the cleaner_wrasse round (2026-11-10): the green-swallow
+    diagnostic (see mask_green_frac) needs the mask's colours, and two masks could drift apart
+    - one law, one implementation.
+    """
     img = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
     h, w = img.shape[:2]
     border = np.concatenate([img[:8].reshape(-1, 3), img[-8:].reshape(-1, 3),
@@ -75,7 +82,43 @@ def fish_luminance(path):
     if m.sum() < 0.004 * h * w:
         return None
     m = ndimage.binary_closing(m, np.ones((9, 9)))
-    return lum(img)[m]
+    return img[m]
+
+
+def fish_luminance(path):
+    """Luminance of every subject pixel in a source photo, or None. (The gate's shipped
+    reference - unchanged; photo_subject is the same mask before the luma projection.)"""
+    sub = photo_subject(path)
+    return None if sub is None else lum(sub)
+
+
+# GREEN SWALLOW - the cleaner_wrasse round (2026-11-10) caught the mask failing the way glare
+# fails it, but bigger: a colour-distance blob keeps whatever is colourful, and for cleaner_wrasse
+# 33.6% of the "fish" was a saturated-green reef population (photo med R31 G199 B35, luma ~150)
+# while the animal is the deep blue-purple one beside it. A baked skin is a projection of the
+# photo through the fish's geometry, so a colour that appears in NO art texture cannot be ON the
+# fish - the reef inside the mask then inflates the photo's midtone and fakes ART MUCH DARKER
+# (cleaner off-median 0.588; against green-rejected pixels, 1.004 - dead centre). The test is
+# photo-only, so it cannot self-confirm: hue angle 85-175 deg (the green family; the fleet's teal
+# water sits cyan-side and stays), chroma floor so greys are kept. Fleet control with the exact
+# numbers, and proof the rule is targeted (all six 0%-green species move < 0.001):
+# pilot/photo_mask_green_control.py. A level flag on a swallowed mask is voided, like a ratio
+# test on a photo whose bottom is too dark to ratio - the reference, not the art, failed.
+GREEN_MIN_FRAC = 0.15
+
+
+def green_pixels(rgb):
+    """The saturated-green pixel test itself (photo colourspace, no art input - see above)."""
+    mx = rgb.max(axis=-1)
+    mn = rgb.min(axis=-1)
+    hue = np.degrees(np.arctan2(1.732 * (rgb[..., 1] - rgb[..., 2]),
+                                2 * rgb[..., 0] - rgb[..., 1] - rgb[..., 2] + 1e-9)) % 360.0
+    return ((mx - mn) > 45.0) & (hue > 85.0) & (hue < 175.0)
+
+
+def mask_green_frac(rgb):
+    """Fraction of already-masked subject pixels that are saturated green (photo colourspace)."""
+    return float(green_pixels(rgb).mean())
 
 
 def sheet_luminance(path, frames):
@@ -318,13 +361,21 @@ for f in sorted(os.listdir(FISH)):
         if stem not in NO_PHOTO:
             missing.append(stem)
         continue
-    ph = fish_luminance(pp)
-    if ph is None:
+    sub = photo_subject(pp)
+    if sub is None:
         missing.append(stem + ' (subject could not be isolated)')
         continue
+    ph = lum(sub)
     pq = np.percentile(ph, QS)
     sq = np.percentile(sh, QS)
     robust = float(np.median(sq / np.maximum(pq, 1e-6)))
+    # GREEN SWALLOW (see mask_green_frac, the cleaner_wrasse round): a level ratio can be an
+    # art-vs-REEF number when the mask keeps saturated background. Re-measure the same reference
+    # against the pixels that could be the animal; harmless when the test passes (keep = mask).
+    gf = mask_green_frac(sub)
+    keep = sub[~green_pixels(sub)]
+    robust_g = (float(np.median(sq / np.maximum(np.percentile(lum(keep), QS), 1e-6)))
+                if len(keep) > 200 else None)
     # glare: sunlit water inside the blob cannot exist in albedo, and only ever pushes
     # the photo's mean up, which fakes an "art too dark" flag
     glare = float((ph > 200).mean())
@@ -335,7 +386,7 @@ for f in sorted(os.listdir(FISH)):
                  robust, glare, gm[1] if gm else None, gm[2] if gm else None,
                  en[0] if en else None, en[1] if en else None, en[2] if en else None,
                  en[3] if en else None, en[4] if en else None,
-                 cl[0], cl[1], cl[2], cl[3]))
+                 cl[0], cl[1], cl[2], cl[3], gf, robust_g))
 
 # The rig's own curve, measured before any fish is judged. Reported with two controls, because every
 # instrument I built this night produced a confident number that a control then refused.
@@ -383,6 +434,10 @@ if not rows:
     print('no species could be measured - check tools/fish-photo/src')
     sys.exit(1)
 med = float(np.median([r[4] for r in rows]))
+# the level axis on its TRUSTED numbers: a green-swallowed mask reports its green-rejected ratio,
+# and the fleet median is taken on the same convention (pilot/photo_mask_green_control.py proves the
+# rule is targeted - all six 0%-green species move by < 0.001 when it is applied)
+med_g = float(np.median([r[18] if r[18] is not None else r[4] for r in rows]))
 gvals = [r[6] for r in rows if r[6] is not None]
 medg = float(np.median(gvals)) if gvals else None
 # Corrected g is the number that means something: raw g contains our own filmic grade, which the
@@ -390,14 +445,15 @@ medg = float(np.median(gvals)) if gvals else None
 g_rig = rig[2] if rig else None
 print('%-20s %7s %7s %8s %7s %7s %7s %7s'
       % ('species', 'photo', 'sheet', 'robust', 'g', 'g/rig', 'R_low', 'R_high'))
-for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_p1, c_p4 in \
+for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_p1, c_p4, gf, rb_g in \
         sorted(rows, key=lambda x: x[4]):
     off = rb / med
+    swallowed = gf >= GREEN_MIN_FRAC  # the mask, not the fish, is green - see mask_green_frac
     gc = g_ / g_rig if (g_ is not None and g_rig) else None
     tag = ''
-    if off < 0.62:
+    if off < 0.62 and not swallowed:
         tag = '  <== ART MUCH DARKER THAN PHOTO'
-    elif off > 1.5:
+    elif off > 1.5 and not swallowed:
         tag = '  <== ART MUCH BRIGHTER THAN PHOTO'
     elif gc is not None and gc < 0.90:
         tag = '  <== genuinely WASHED, after our own grade is removed'
@@ -418,6 +474,11 @@ for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_
         tag += '  [photo bottom too dark for an end ratio - excluded]'
     if gl > 0.10:
         tag += '  (photo mask is %.0f%% glare - unreliable)' % (gl * 100)
+    if swallowed:
+        # the reference failed, not the art (see GREEN_MIN_FRAC): report what the animal-side
+        # pixels say instead of a level verdict measured against the reef inside the mask
+        tag += ('  (photo mask is %.0f%% saturated green reef - LEVEL VERDICT VOID, '
+                'green-rejected robust %s)' % (gf * 100, '%.3f' % rb_g if rb_g is not None else 'n/a'))
     print('%-20s %7.0f %7.0f %8.2f %7s %7s %7s %7s%s'
           % (stem, pm, sm, rb,
              '%.3f' % g_ if g_ is not None else '-',
@@ -441,9 +502,9 @@ if medg is not None:
     print('  1.000 corrected = the art has the same dynamic range as the photograph it came from')
     print('  corrected near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault')
     washed = [r[0] for r in rows if r[6] is not None and g_rig
-              and r[6] / g_rig < 0.90 and r[5] <= 0.10]
+              and r[6] / g_rig < 0.90 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
     crushed = [r[0] for r in rows if r[6] is not None and g_rig
-               and r[6] / g_rig > 1.10 and r[5] <= 0.10]
+               and r[6] / g_rig > 1.10 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
     if washed:
         print('genuinely washed (low-glare masks, grade removed): %s' % ', '.join(washed))
     if crushed:
@@ -451,8 +512,8 @@ if medg is not None:
     # the ends are a DIFFERENT axis from g and point at a different owner, which is the whole value
     # of measuring them: a lifted floor is a light-rig change, not twelve art edits
     lift = [r for r in rows if r[8] is not None and not r[10]
-            and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10]
-    mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10]
+            and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
+    mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
     if lift:
         # A RATIO HAS NO UNITS, and this line used to order a rig change off one. Measured now: the
         # sheet-vs-photo bottom gap is ~15 stored units on parrotfish while this gate's own sensitivity
@@ -502,9 +563,16 @@ elif g_rig:
     print('gamma: not measurable on any species (rig curve still reported: %.3f)' % g_rig)
 else:
     print('gamma: not measurable on any species')
-hard = [r for r in rows if r[4] / med > 1.5 or r[4] / med < 0.5]
-worst = max(abs(r[4] / med - 1.0) for r in rows)
-print('worst deviation from median (robust): %.0f%%' % (worst * 100))
+# A level verdict on a green-swallowed mask is void (see GREEN_MIN_FRAC), so the hard list judges
+# those species on their green-rejected ratio against the green-rejected fleet median - the same
+# convention as the annotation, never a mixture of contaminated and corrected numbers.
+def _off(r):
+    if r[17] >= GREEN_MIN_FRAC:
+        return None if r[18] is None else r[18] / med_g
+    return r[4] / med
+hard = [r for r in rows if _off(r) is not None and (_off(r) > 1.5 or _off(r) < 0.5)]
+worst = max(abs(o - 1.0) for o in (_off(r) for r in rows) if o is not None)
+print('worst deviation from median (robust, trusted references): %.0f%%' % (worst * 100))
 if missing:
     print('NO USABLE SOURCE PHOTO (cannot be checked against reality): %s' % ', '.join(missing))
 # A fleet-wide encoding fault is the only tone condition that fails the gate, and it is tested on the
