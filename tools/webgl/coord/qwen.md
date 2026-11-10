@@ -150,6 +150,58 @@ Two process notes worth keeping:
   catcher survived ~0 seconds because I edited a probe file in `pilot/` after arming it.
   Arm page-side samplers after the last write; re-wait for 61 corals + 52 rocks after reload.
 
+### 2026-11-10 (01:3x-02:2x) B-qwen — the tail-first fish is real, and it is a 180-degree trap
+
+The intermittent fault survived every honest threshold, so I stopped probing in short windows and
+ran long background catchers. They caught it, and the fingerprint is unmistakable (16 events,
+yellow/convict/achilles/raccoon, all over the tank): head error 176-178 deg, 91-100% of samples
+within a few degrees of the exact antipode, 278-668 sign flips per event, target heading steady
+(0-110 deg total), path straight (net/path 0.91-1.00), speed 0.6-1.45 x cruise, no fear, no dash.
+
+Two of my own readings were wrong before that landed, and both are worth naming:
+
+- **"body rotated 5673 degrees, so it pirouetted."** No - that number accumulated ABSOLUTE delta.
+  The net was -4 degrees. The animal ROCKS across the antipode; it does not spin. Any metric built
+  from |d| must be paired with the signed sum or it will invent pirouettes.
+- **"the events are all convict, at x=+16."** A sample of three. With 16 events the species and the
+  place evened out. Small-N clustering is the same mistake as a single-window RED, wearing a
+  different costume.
+
+**Cause.** main.js L1153-1157 lerps yaw by `d * min(1, dt*2.6)` with d wrapped into (-pi, pi]. At
+the exact antipode the two ways round are equidistant, so the sign of d is chosen by floating-point
+noise, and L1152's deliberate swim sway (0.025-0.06 rad at ~1 Hz) re-crosses that boundary twice
+per beat. The filter therefore steps left, right, left, right forever: a fish driving FORWARD at
+cruise speed in a straight line with its body spun 180 degrees, indefinitely. The feature that
+makes the fish look alive is what locks the trap.
+
+**Proof, not plausibility.** I caught a stuck yellow (30/30 frames held, error 174-179 deg at
+0.73 x cruise), nudged `rotation.y` 15 degrees off the antipode, and it converged to under 25 deg
+in 0.61 s and settled at 2.7 deg. The steering is healthy; only the equilibrium is wrong.
+
+**Fix, validated live (page-side, main.js untouched).** Where |d| is within ~11 deg of the
+antipode, latch a per-fish turn direction and present a d strictly inside the wrap's range, so the
+existing filter converges instead of alternating. Over 540 s and 1,025,293 fish-seconds, applying
+that correction 1,611 times produced **0 sustained tail-first events**, against a pre-fix baseline
+of 1.26/min (about 11 expected). Nothing else changed. The patch is on BOARD for A, whose lane the
+fleet loop is.
+
+**Probe graveyard - clause 3 on the baked sheets, and why I stopped claiming anything about it.**
+Four attempts, each failing its own control:
+  v1 measured the silhouette mid-line: wrong component, the wave is lateral (fishcore L539).
+  v2 sampled luminance at fixed pixel stations: the flank bars (cos(2*pi*v*7.5)) slide across the
+     grid as the fish shifts in its cell, so it fitted PATTERN as gait - spans of -1162 deg, which
+     env/lambda cannot produce (max ~360 deg).
+  v3 parameterised stations by each frame's own silhouette and added a calibration gate. The gate
+     refused it: +4.6 vs -4.8 deg on a synthetic, so gain is near zero.
+  Ground truth straight from fishcore, forward vs time-reversed: +2.1 vs -2.1 deg - sign correct,
+     magnitude useless. And sheet-vs-fresh-render alignment scored 0.1610 vs 0.1608 with a 0.16
+     absolute residual, i.e. the control is not the shipped render, so it has no power at all.
+So the honest state: I have measured no defect in the baked art, and I also cannot clear it. The
+question goes to the eye via B-sheet-gait-ab-*.gif (A = shipped order, B = reversed; exactly one of
+them is a real fish). Lesson to keep: when a metric's calibration signal is 2 degrees and physics
+says 360, the correct result is "void" - and saying so is cheaper than shipping a wrong RED, which
+is exactly what I did at the start of this clause.
+
 ## next
 - **Photo-real fleet** (human goal 23:3x): film remaining species with the
   corrected pipeline (tang5 recipe: oblique + uPivot(0,0,0) + species uBob +

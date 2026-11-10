@@ -79,13 +79,14 @@
         const r = rowFor(f);
         const vx = f.vel.x, vz = f.vel.z;
         const sp = Math.hypot(vx, vz);
-        // THE RIGHT SOURCE OF TRUTH. mesh.quaternion is derived from the Euler only when
-        // Three.js rebuilds the matrix at render time, so a sampler whose rAF lands before
-        // the app's reads a ONE-FRAME-STALE orientation against a current velocity - which on
-        // a hard-turning fish is a large bogus angle error, and is the kind of artifact that
-        // produced this probe's earlier false alarms. rotation.y is written synchronously by
-        // the update loop, and comparing against it measures the thing clause 3 is actually
-        // about: how far the turn filter is from converging.
+        // SOURCE OF TRUTH FOR ORIENTATION. Measured on this fleet, mesh.quaternion and
+        // mesh.rotation.y agree to 0-3 degrees (recorded as staleGap), so either is fine in
+        // practice. rotation.y is used because it is what main.js L1157 writes and therefore
+        // what clause 3 is about - how far the turn filter is from converging. An earlier
+        // revision of this file claimed quaternion reads were "one frame stale" and blamed it
+        // for past false alarms. THAT CLAIM IS RETRACTED: the gap measurement refutes it. The
+        // false alarms were caused by judging different fish in different runs (the studio
+        // respawns them), which is trap 3 below.
         // yaw turns local +Z onto the heading, and flipped species carry +PI (main.js L1149),
         // so the nose in the XZ plane is (sin, cos) of yaw, negated for flipped art.
         const want = Math.atan2(vx, vz);
@@ -192,6 +193,21 @@
       const backAll = s.filter(o => Math.abs(o.e) > BACK);
       const backMoving = moving.filter(o => Math.abs(o.e) > BACK && o.mode !== 'hover');
       const ang = moving.map(o => Math.abs(o.e)).sort((a, b) => a - b);
+      // TRAP FINGERPRINT, learned from 16 captured events. At |error| = 180 deg the turn filter
+      // has nothing to choose between: both ways round are equidistant, so the SIGN of the wrapped
+      // error is decided by float noise, and L1152's deliberate swim sway re-crosses that boundary
+      // twice per beat. The filter then steps left/right/left/right forever while the animal drives
+      // straight ahead at cruise speed with its body spun 180 deg - which is what "that fish is
+      // swimming backwards" actually is. A large error ALONE is not this (a hard turn has one);
+      // the signature is a large error HELD at the antipode, sign flipping constantly, path still
+      // straight (netOverPath ~1). Fixing it means breaking the symmetry near +-PI, not steering.
+      const antiN = moving.filter(o => Math.abs(Math.abs(o.e) - Math.PI) < 0.12).length;
+      let antiFlips = 0;
+      for (let k = 1; k < moving.length; k++) {
+        const a = Math.sign(moving[k].e), p = Math.sign(moving[k - 1].e);
+        if (a && p && a !== p) antiFlips++;
+      }
+      const antiPct = moving.length ? 100 * antiN / moving.length : 0;
       // ground gained vs ground covered: an oscillating fish has a low ratio and reads as
       // not swimming even when its heading is nominally correct
       let path = 0;
@@ -346,6 +362,7 @@
         headErrP50: ang.length ? +(ang[ang.length >> 1] * 180 / Math.PI).toFixed(0) : null,
         headErrP95: ang.length ? +(ang[Math.floor(ang.length * 0.95)] * 180 / Math.PI).toFixed(0) : null,
         netOverPath: path > 1 ? +(net / path).toFixed(2) : null,
+        antipodePct: +antiPct.toFixed(0), antipodeFlips: antiFlips,
         staleGapMax: r.staleGap.length ? +Math.max(...r.staleGap).toFixed(0) : null,
         staleGapMed: med(r.staleGap) === null ? null : +med(r.staleGap).toFixed(0),
         faults: (() => {
@@ -359,6 +376,14 @@
             f.push('WAVE_RATE_OFF_SPEC(' + waveMed.toFixed(2) + ' Hz, spec 0.52-1.32)');
           // (d) a rotation held above the turn filter's own ceiling = pirouetting
           if (spinLongest > 1.5) f.push('SUSTAINED_SPIN(' + spinLongest.toFixed(1) + 's)');
+          // (e) THE TRAP. An error HELD at the antipode while the wrapped sign flips every frame
+          // is a different defect from a fish that merely turns wide: the turn filter has no way
+          // to choose a direction at +-180 deg, so it alternates and never converges, and the
+          // animal drives straight ahead at cruise speed backwards. This is the fault that
+          // actually reached the screen. It needs a symmetry-break near +-PI, not more steering.
+          if (antiPct > 25 && antiFlips > 40)
+            f.push('ANTIPODE_TRAP(' + antiPct.toFixed(0) + '% near +-180, ' + antiFlips +
+              ' sign flips, netOverPath ' + (path > 1 ? (net / path).toFixed(2) : '-') + ')');
           return f;
         })(),
       };
