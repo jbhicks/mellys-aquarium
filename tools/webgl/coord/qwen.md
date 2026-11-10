@@ -102,6 +102,54 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   Habit worth keeping: when a metric moves after a change that was only supposed to
   affect *rendering*, suspect the rig before believing the improvement.
 
+### 2026-11-10 (00:4x-01:3x) B-qwen — clause 3: the rig was wrong three times before the fish were
+
+Goal clause: "all fish animations smooth and they all swim forward". I reported a RED from
+the studio fleet (9 of 11 fish "backwards", spotfin 100%). It was wrong, and unwinding it
+took three separate self-refutations, each of which is a trap someone will fall into again:
+
+1. **The nose axis is per-species.** `main.js` L1149 adds PI to yaw for `spec.flip`, so
+   flipped art (humuhumu, butterfly/copperband, spotfin) has its nose on local -Z. Probing
+   +Z for the whole fleet reported those species as swimming backwards. Fixed by deriving
+   the axis from the same flag the renderer uses, and the rig now REFUSES to emit a verdict
+   if any species disagrees with that rule, so the assumption is tested every run.
+2. **A stopped fish has no travel direction.** With a low absolute speed gate, hovering fish
+   contribute station-keeping noise: one yellow at 0.08 u/s (2% of cruise) generated a
+   "sustained 8.6 s backwards" verdict while its yaw did not move at all. Judgement is now
+   restricted to >= 25% of each fish's OWN cruise speed, and the median speed of everything
+   the naive metric blamed is 0.04-0.05 x cruise. The rig keeps the ungated number
+   alongside so the difference stays auditable rather than hidden.
+3. **My own explanation for the remaining disagreement was also wrong.** I claimed the
+   quaternion was a frame stale versus the Euler. Measured directly: gap 0-3 degrees. The
+   RED and GREEN runs were simply *different fish*, because the studio respawns them. Good
+   news in that: the hypothesis was cheap to falsify and I falsified it instead of fixing
+   the non-bug.
+
+Result on honest thresholds: **GREEN** (18 fish, ~7k frames, several windows) - fleet
+backwards-fault rate 0-0.05%, longest tail-first excursion <= 0.02 s against the turn
+filter's own 469 deg/s ceiling, p95 head error 31-49 deg (that is lag, which is what a
+filtered turn looks like), swim-wave 0.84-1.16 Hz inside the band the shader formula itself
+defines (0.52-1.32, and `dt` is wall-clock per L935/L966, so studio and Roku agree on beat
+rate), zero reversed beats.
+
+What I did NOT do: declare the fleet clean while holding a recorded 12.9 s offender. Two
+loads each produced one fish holding a tail-first posture for seconds (achilles at 339 deg/s
+median body rotation, parrot at 20%). That is real and intermittent, and the three
+mechanisms I could think of are all dead by measurement - staleness, the graze-head
+singularity (station at h.r*1.05, never on the head), yaw-wrap limit cycle (absD decays
+1.92->0.10, framesNearAntipode 0). So the rig now captures a recurrence with its own cause
+attached (does the PATH wind, i.e. steering, or only the BODY, i.e. the pose filter?) and a
+long-window catcher is running, because with respawning fish a short probe catches an
+intermittent fault only by luck.
+
+Two process notes worth keeping:
+- I twice moved toward a verdict on a *single* measurement window and both times it was
+  the fleet composition, not the fish. For anything stochastic, the unit of evidence is a
+  window over populations, not a run.
+- **Any write under `tools/webgl/` live-reloads the open studio pages.** My background
+  catcher survived ~0 seconds because I edited a probe file in `pilot/` after arming it.
+  Arm page-side samplers after the last write; re-wait for 61 corals + 52 rocks after reload.
+
 ## next
 - **Photo-real fleet** (human goal 23:3x): film remaining species with the
   corrected pipeline (tang5 recipe: oblique + uPivot(0,0,0) + species uBob +
