@@ -920,3 +920,52 @@ risk new interpenetrations - `colony4` already showed a "tightening" move can br
 
 Clause 2 is now measured in the image, my lane's one real defect is fixed and validated on shipped code,
 and the remaining four open joins are `main.js` coordinates handed to A with world and screen positions.
+
+### 2026-11-10 (04:5x-05:2x) B-qwen — I built the relief fix, proved it safe on one axis, and it failed on another
+
+The reef verdict ("incredibly low-poly and looks terrible") had a measured cause: `rock_09` is 12,416 faces on
+instances up to 4.8 units tall, 627 faces per 1000 screen px^2 against a reef median of 2,673, and it has NO
+face headroom (its "source" on disk IS the deployed mesh). What it does carry is a 2K tangent-space normal map:
+the relief exists as data but is only faked per-pixel, so the silhouette stays a smooth lump while the shading
+pretends to be rough. So I built the asset-side answer. `pilot/height_from_normal.py` integrates that normal map
+into a height field (Poisson/DCT with Neumann boundaries). It took four attempts to trust it, and every failure
+was mine: the first solver applied the Laplacian to the gradient instead of the ADJOINT of the gradient, which
+returns a surface uncorrelated with its input at every sign and both axis conventions; the synthetic self-test
+that "validated" it was itself degenerate (waves in normalised coordinates give slopes of ~0.003 at N=512, which
+uint8 quantises to a FLAT map - a zero-signal input cannot detect anything); and the axis selector compared
+`ang.mean()` against `best[1]`, which is RELIEF, not angle, so it discarded the correct solution. Fixed and
+then genuinely validated: corr **+0.9910** against a known surface for the right convention vs -0.5772 for the
+wrong one.
+
+`tools/webgl/displace_rock.py` subdivides SIMPLE x1 (12,416 -> 37,248 faces) and displaces along the HORIZONTAL
+component of the normal only. That design was forced by a discovery that matters to everyone touching this
+asset: the rock's height axis is its THIN axis, so `main.js`'s `scale = h/bh` means any relief that grows the Y
+span rescales all 52 rocks. Hence `pilot/glb_bbox_parity.py`, which compares world-space aspect from glTF
+accessors plus composed node transforms - it is what caught the problem, and it now reports Y ratio 1.0000,
+horizontal 1.0000, aspect delta 0.0%, with the sand-line band (18,802 verts) unmoved to 0.000000 mesh units.
+
+**And it still does not ship.** On the live scene with the geometry swapped in memory, `underFloorCount` went
+1 -> 3 and `baseGapMin` 0.035 -> 0.021 (new breaches 0.031 / 0.033 / 0.046) while fusion got WORSE
+(`closedByPair` 16 -> 12, bommie<->scanRock 7 -> 2). **The lesson is that "the scored band is frozen" is
+necessary but not sufficient** - neighbouring corals reach up past the fade line, so flank relief eats real
+junction gaps regardless of what the band does. Cost argues against it too: 1.57x the triangles (19.3M -> 30.4M)
+for relief the probes say we cannot afford. Parked as `rock_09_disp_2k.UNSAFE-do-not-wire.glb`, `main.js` never
+touched. I would rather retire my own work on a measurement than hand the human a reef with three new
+interpenetrations.
+
+Two instrument faults cost me two false conclusions and are worth everyone's attention. (1) **Body ids are
+re-sorted per probe call** - between two calls, 33 of 150 ids pointed at *different bodies*, so an id-keyed
+per-join diff across states aliases; it manufactured +-1.8 unit "deltas" on joins the swap cannot physically
+touch. Compare root-level aggregates only, which is what the real verdict above rests on. (2) `openAtJoin`,
+`closedByPair` and `seam` live on the **silhouette result root**, not per join, so my earlier `openAtJoin: 0 /
+closedByPair: 0 / seams: []` prints were undefined-field artifacts, not zeros. And the shot sink wants
+`POST /shot?name=NAME` with a bare `data:` body - my JSON POST silently produced a 0 KB file, so my first "A/B
+frames" did not exist.
+
+The round's real prize is not mine to commit. `bh` is the asset's thin axis, so `scale = h/bh` inflates every
+rock's plan by **4.4x**: the h=4.8 boulder is 4.8 tall on a **23.3 x 21.6** footprint (502 u^2 of ground), 118
+of 52 instances' footprints overlap, worst shared area 182 u^2. That is the objective's "well spaced out ... part
+of each other naturally" failing at full scale, and it is why density work could not have fixed the look - the
+studio already renders 19.56M tris at p50 5.8 ms, so there was never a triangle shortage. Priced three ways in
+`pilot/rock_scale_impact.py` and handed to A with the instruction to re-run both clause-2 probes afterwards,
+because the entire current measurement set was taken against the inflated geometry.
