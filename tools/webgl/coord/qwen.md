@@ -1134,3 +1134,51 @@ that rig's proven 108° / 1 s bands rather than my invented 90° / 0.5 s.
 `tools/webgl/` live-reloads the page, destroying both the fleet and any probe I had installed, so the recipe is
 focus → wait for `__fleet` → fetch the probe → arm a *background* runner → read a slot from a separate short
 evaluate. A 20 s sampler inside one `browser.evaluate` is not a good idea at the 60 s harness window.
+- **CLAUSE 3 IS A PIXEL FAULT, NOT A FLAG FAULT — and three of my own instruments had to be retired to prove it (07:5x-08:5x)**.
+  The human's instruction was "fix the humuhumu swimming backward then continue". `1668fa6` fixed the *runtime*, which is
+  not the product: the channel plays frames filmed **by** the shader, and `uFlip` is set from the material (main.js L585)
+  rather than from the mesh transform, so a false flag is pressed into PNG pixels that no flag change can reach. So the
+  question became: what exactly did the wrong flag write into the art?
+  **The obvious answer was wrong, and it took provenance to kill it.** I reasoned that L740
+  (`rotation.y = atan2(dir,0) + flip*PI`) is also used by the bake path (L833), so a false flag films the fish facing
+  backward — a ~100x bigger fault than a wave. But the fleet was filmed through `swim_film_driver.js`, whose L24
+  **hard-sets** `rotation.y = PI/2 - 24deg`, overriding L740 entirely. `flip` therefore never mirrored a silhouette: every
+  `_r` sheet faces right, as `main.brs` L71 promises. Confirmed independently by failure — `sheet_facing_probe.py`
+  accused five species, three of which were filmed with no flag at all and which the human watches swimming forward.
+  An instrument that indicts the controls indicts itself. Retired as an accuser, kept as a diagnostic, along with the
+  opaque-area nose heuristic (a band sliced off a lunate tail outranks a blunt head, every time).
+  **What the driver does NOT override is the material's `uFlip`, so the WAVE is what got baked.** And the wave is nearly
+  invisible at the film yaw *by design* — the X-axis term runs along the fish's thickness, and the rig shoots near-broadside
+  precisely so the body reads solid. One term escapes that cancellation: the Y-axis flutter confined to `s > 0.88`, which is
+  vertical and so visible at any yaw. Mirror `s` and the caudal flutter lands on the head. That is the only honest
+  baked-gait signal, and `baked_tail_flutter_probe.py` now reads it: 14 bands, rigid translation+pitch fitted out per frame,
+  fundamental of the 24-frame round, centre of mass along the body. **Every sheet filmed without a flag: 0.55-0.73.
+  humuhumu: 0.31.** The flutter was on its nose — the fish the human reported, alone in the fleet, at both alpha masks.
+  **The calibration lesson matters more than the fix.** I derived `uAmp 0.269` from the fishcore spec (amp 0.07 / 0.26) and
+  it measured 0.7x the fleet. The formula was not wrong arithmetic, it was answering a different question — so I stopped
+  using formulas and measured the shipped, human-approved art instead: peak whip travel normalised by body length across 10
+  sheets, median 0.013 L, tangs 0.012-0.013, puffer 0.011. `uAmp 0.369` lands humuhumu at 0.0120 L with whip com 0.60, i.e.
+  it now swims like the school it is authored into. My *first* read of this said the new film was 2x too fast; that was
+  end-travel contaminated by whole-body pitch and bob — the same confound as the facing probe, caught before it reached a
+  commit. When a threshold has to come from somewhere, take it from the art the human already accepts, not from a
+  derivation of one.
+  **A gate can be correct and still be the wrong gate.** `rebake_verify.py` rejected the candidate on SIZE (2760x63 vs
+  x67) — right for a clamp re-bake, wrong for a re-film, because a correct whipping tail sweeps a taller envelope than a
+  mirrored wave ever visited, and the channel derives `fw = width/nf`, `fh = height` and scales both axes by the same bucket
+  factor, so drawn length tracks body pixels (105.5 -> 106.8), not padding. The tool now returns that verdict in words
+  instead of raising an exception mid-batch, and a re-film is gated by `loft_batch_audit.py` + the fleet tone gate
+  (24/24 distinct, L/R mirror 1.0000, opaque-on-hidden 0, drift (6,6), lum -5 vs the fishcore reference, gate-fail 0,
+  gamma unchanged). Promoted, and the instrument that convicted the old sheet now clears the new one.
+  **I cancelled my own next step by measurement, which is the one thing that kept this round honest.** The plan was to
+  re-film `spotfin` the same way. Its shipped sheet measures **min fill 0.011** — the open-shell ghost (black embedded
+  diffuse, `KHR_materials_pbrSpecularGlossiness` dropped by our loader), held out of the tank by `speciesHeldOut()`. There
+  is no point filming a wireframe, and no honest gait reading either: it keeps 3 of 14 bands at the correct mask. It is
+  **unmeasurable, not cleared** — the distinction belongs in the record, and its repair is a source decision (row on
+  BOARD), not studio time. Meanwhile `cleaner_wrasse` IS loaded (`main.brs` L2074, the cleaning station) yet cannot be
+  measured at 26 px cells (12 of 14 bands empty) — so the honest map of clause 3 in the art is: 12 loaded species fixed
+  and tail-ward, spotfin blocked on source, cleaner wrasse un-measurable by construction.
+  **Ops:** writing anywhere under `tools/webgl/` live-reloads open studio pages and destroys the fleet plus any installed
+  probe — so write the tools *before* arming a film, never between frames. `tools/webgl/pilot/*_studio12_*.png` are
+  **tracked**, so "cleaning up" a staged candidate deletes product history; restore with `git checkout --` and overwrite
+  from the accepted film instead. And `browser.evaluate` with a >20 s sampler dies at the 60 s harness window: arm a
+  background runner, read a slot from a separate short call.

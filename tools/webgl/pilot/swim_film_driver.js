@@ -21,7 +21,13 @@ async function filmSwim(id, amp, bob, frames) {
   const hemi = new T.HemisphereLight(0x9fd8ff, 0x5a6a50, 1.9); S.add(hemi);
   const rig = new Set([key, fill, hemi]);
   fish.mesh.position.set(0, 0.3, -5);
-  fish.mesh.rotation.set(0, Math.PI / 2 - 24 * Math.PI / 180, 0);
+  // THE HALF-TURN IS NOT OPTIONAL HERE. This line overrides main.js L740, which is where spec.flip lives, so a
+  // driver that omits flip films the fish the OPPOSITE way from the live renderer - and pilot_bake.py labels
+  // whatever it gets `_r` with no facing check (L168-175), so the mirrored silhouette ships as art and a runtime
+  // flag fix can no longer reach it. Repeating the renderer's own expression keeps film mode and the tank in
+  // lockstep: for every COLOR_0 species the measured nose is local +Z and flip is absent, so this stays the
+  // historic PI/2 - 24deg; for a species that ever needs flip, the film turns with it.
+  fish.mesh.rotation.set(0, Math.PI / 2 + (fish.flip ? Math.PI : 0) - 24 * Math.PI / 180, 0);
   fish.uniforms.uAmp.value = amp; fish.uniforms.uPivot.value.set(0, 0, 0);
   fish.uniforms.uBob.value = bob;
   fish.mesh.traverse(ch => { if (ch.material) { ch.material.metalness = 0; ch.material.needsUpdate = true; } });

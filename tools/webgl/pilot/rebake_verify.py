@@ -67,7 +67,12 @@ def check(stem, cand):
     ok = True
     if a.size != b.size:
         print('  SIZE %s vs %s -> the bake is not the same geometry, REJECT' % (a.size, b.size))
-        ok = False
+        # STOP HERE. The pixel diff below masks the two sheets together, so with different heights it does not
+        # merely fail, it raises - and an exception on a REJECT makes the whole batch look like a broken tool
+        # rather than a rejected candidate. Geometry mismatch IS the verdict, so return it.
+        print('  (this gate compares a RE-BAKE of surviving negatives; a RE-FILM legitimately changes the swept'
+              '\n   bbox because the gait moved, so use audit_sheets/loft_batch_audit + the fleet tone gate instead)')
+        return False
     else:
         print('  size %dx%d, %d cells of %d px - matches the shipped sheet'
               % (b.width, b.height, frames, b.width // frames))
