@@ -48,7 +48,11 @@ CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
            'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse']
 # species whose art legitimately has no photo in this repo (borrowed skins, or a
 # subject photographed elsewhere) - listed, not silently skipped
-NO_PHOTO = {'cleaner_wrasse': 'borrows a relative skin; no source photo on disk'}
+# 2026-11-10 correction: cleaner_wrasse's entry here was STALE - tools/fish-photo/src/cleaner_wrasse.jpg
+# has been on disk since v0.15.0 (and the skin sidecar names it as src), so the gate DOES measure that
+# species against reality; it never entered this dict's path (os.path.exists wins first). Kept as an
+# example of what belongs here; a species may only be listed if the file is genuinely absent.
+NO_PHOTO = {}
 QS = list(range(20, 81, 5))
 
 
