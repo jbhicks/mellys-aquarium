@@ -43,12 +43,10 @@ const BAKE_FRAMES = parseInt(URL_PARAMS.get('frames') || '24', 10);
 let bakeFish = null;
 
 const scene = new THREE.Scene();
-// the fog colour matches the backdrop's horizon exactly, so the far edge of
-// the sand dissolves into the water instead of drawing a line across the tank
-scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
-// bake mode: transparent background so captured frames have no box around the fish
+// bake mode: transparent background + no fog so captured frames have no box
 if (!BAKE_ID) {
   scene.background = new THREE.Color(0x0a4a6e);
+  scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
 }
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);
