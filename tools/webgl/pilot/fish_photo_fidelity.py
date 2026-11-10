@@ -5,19 +5,28 @@ holds the very photographs the skins are projected from. So score every shipped 
 against its own source photo instead of against another fish. Absolute luminance is
 useless here (an achilles tang really is near-black, an ornate really is bright), and
 comparing species to each other is what produced a wrong verdict once: the raccoon
-butterfly film was flagged "darker than the art it replaced" (106 vs 168), and against
+butterflyfish film was flagged "darker than the art it replaced" (106 vs 168), and against
 its photo the new sheet is the accurate one - the old art sat 1.68x its own reference.
 
+WHY A RATIO OF MEANS IS NOT ENOUGH, and this is the second inversion this gate caused:
+achilles_tang measures 0.83 and looks under-exposed, but its per-quantile ratios are
+p25 0.87, p50 1.25, p75 0.49 - the sheet is BRIGHTER at the median and the gap lives only
+in the top quantiles. That is not exposure, it is how much bright area each photo happens
+to contain. moorish_idol makes it obvious: 20.9% of its "fish" mask is above 200
+luminance, which is sunlit water inside the blob, not fish. A mean cannot tell those
+apart; the median of per-quantile ratios can, so THAT is the number this gate fails on,
+and the mean is reported alongside for continuity.
+
 Method: mask the subject by colour distance from the border (water) colour, keep the
-largest blob, take the median-ish core of it, and compare with the mean luminance of
-fully opaque body pixels across every frame of the sheet. Then flag species whose
-sheet/photo ratio strays from the fleet median - a systematic tone slip (colour space
-on export, exposure on the film rig) moves most species together and shows as a drift
-in the median, while a single bad skin shows as an outlier.
+largest blob, and compare its luminance distribution with the distribution of fully
+opaque body pixels across every frame of the sheet. Species are then judged against the
+fleet median, so a systematic tone slip (colour space on export, exposure on the film rig)
+shows as a group shift and one bad skin shows as an outlier.
 
 usage: python fish_photo_fidelity.py [--frames 24]
-Exits 1 when a species has no photo-derived verdict at all, or when a sheet is more
-than 1.5x off the fleet median - i.e. when something is definitely wrong.
+Exits 1 when a species' robust ratio is more than 1.5x off the fleet median, i.e. when
+something is definitely wrong. Species whose photo mask looks like glare are listed as
+unreliable rather than silently trusted.
 """
 import os
 import sys
@@ -39,6 +48,7 @@ CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
 # species whose art legitimately has no photo in this repo (borrowed skins, or a
 # subject photographed elsewhere) - listed, not silently skipped
 NO_PHOTO = {'cleaner_wrasse': 'borrows a relative skin; no source photo on disk'}
+QS = list(range(20, 81, 5))
 
 
 def lum(rgb):
@@ -46,7 +56,7 @@ def lum(rgb):
 
 
 def fish_luminance(path):
-    """Luminance of the subject in a source photo, or None if it can't be isolated."""
+    """Luminance of every subject pixel in a source photo, or None."""
     img = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
     h, w = img.shape[:2]
     border = np.concatenate([img[:8].reshape(-1, 3), img[-8:].reshape(-1, 3),
@@ -60,11 +70,11 @@ def fish_luminance(path):
     if m.sum() < 0.004 * h * w:
         return None
     m = ndimage.binary_closing(m, np.ones((9, 9)))
-    return float(lum(img)[m].mean())
+    return lum(img)[m]
 
 
 def sheet_luminance(path, frames):
-    """Mean luminance of fully opaque body pixels, averaged over every frame."""
+    """Luminance of every fully opaque body pixel in the sheet, all cells."""
     a = np.asarray(Image.open(path).convert('RGBA')).astype(np.float32)
     h, w = a.shape[:2]
     n = frames if w % frames == 0 else (12 if w % 12 == 0 else 1)
@@ -75,49 +85,58 @@ def sheet_luminance(path, frames):
         m = c[..., 3] >= 250
         if m.sum() < 40:
             continue
-        vals.append(lum(c[..., :3])[m].mean())
-    return (float(np.mean(vals)), n) if vals else (None, n)
+        vals.append(lum(c[..., :3])[m])
+    return np.concatenate(vals) if vals else None
 
 
-stems = [s for s in sorted(os.listdir(FISH)) if s.endswith('_r.png')]
 rows, missing = [], []
-for f in stems:
+for f in sorted(os.listdir(FISH)):
     stem = f[:-len('_r.png')]
-    if stem not in CATALOG:
+    if not f.endswith('_r.png') or stem not in CATALOG:
         continue
-    sheet = os.path.join(FISH, f)
-    sh, n = sheet_luminance(sheet, FRAMES)
+    sh = sheet_luminance(os.path.join(FISH, f), FRAMES)
     pp = os.path.join(PHOTO, stem + '.jpg')
+    if sh is None:
+        continue
     if not os.path.exists(pp):
         if stem not in NO_PHOTO:
             missing.append(stem)
         continue
     ph = fish_luminance(pp)
-    if ph and sh:
-        rows.append((stem, ph, sh, sh / ph))
+    if ph is None:
+        missing.append(stem + ' (subject could not be isolated)')
+        continue
+    pq = np.percentile(ph, QS)
+    sq = np.percentile(sh, QS)
+    robust = float(np.median(sq / np.maximum(pq, 1e-6)))
+    # glare: sunlit water inside the blob cannot exist in albedo, and only ever pushes
+    # the photo's mean up, which fakes an "art too dark" flag
+    glare = float((ph > 200).mean())
+    rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
+                 robust, glare))
 
 if not rows:
     print('no species could be measured - check tools/fish-photo/src')
     sys.exit(1)
-ratios = sorted(r[3] for r in rows)
-med = float(np.median(ratios))
-print('%-22s %10s %10s %8s' % ('species', 'photo', 'sheet', 'ratio'))
-worst = 0.0
-for stem, ph, sh, r in sorted(rows, key=lambda x: x[3]):
-    off = r / med
+med = float(np.median([r[4] for r in rows]))
+print('%-20s %7s %7s %8s %8s %7s' % ('species', 'photo', 'sheet', 'mean_rat', 'robust', 'glare'))
+for stem, pm, sm, mr, rb, gl in sorted(rows, key=lambda x: x[4]):
+    off = rb / med
     tag = ''
     if off < 0.62:
         tag = '  <== ART MUCH DARKER THAN PHOTO'
     elif off > 1.5:
         tag = '  <== ART MUCH BRIGHTER THAN PHOTO'
-    worst = max(worst, abs(off - 1))
-    print('%-22s %10.0f %10.0f %8.2f%s' % (stem, ph, sh, r, tag))
-print('\nfleet median ratio %.2f (a systematic tone slip moves this together;'
-      ' one bad skin shows as an outlier)' % med)
-hard = [r for r in rows if r[3] / med > 1.5]
+    elif gl > 0.10:
+        tag = '  (photo mask is %.0f%% glare - treat the mean as unreliable)' % (gl * 100)
+    print('%-20s %7.0f %7.0f %8.2f %8.2f %6.0f%%%s' % (stem, pm, sm, mr, rb, gl * 100, tag))
+print('\nfleet median robust ratio %.2f - a systematic tone slip moves this together;'
+      ' one bad skin shows as an outlier' % med)
+hard = [r for r in rows if r[4] / med > 1.5 or r[4] / med < 0.5]
+worst = max(abs(r[4] / med - 1.0) for r in rows)
+print('worst deviation from median (robust): %.0f%%' % (worst * 100))
 if missing:
-    print('NO SOURCE PHOTO (cannot be checked against reality): %s' % ', '.join(missing))
-print('worst deviation from median: %.0f%%' % (worst * 100))
+    print('NO USABLE SOURCE PHOTO (cannot be checked against reality): %s' % ', '.join(missing))
 if hard:
     print('FAIL: %d species more than 1.5x off the fleet median' % len(hard))
 sys.exit(1 if hard else 0)

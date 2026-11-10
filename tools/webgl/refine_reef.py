@@ -45,10 +45,17 @@ PASS = [
     ('brain',      'brain_coral.glb',      'brain_coral_small',     120000, 2048),
     ('rose_brain', 'rose_brain_coral.glb', 'rose_brain_coral_small', 250000, 2048),
     ('fan_med',    'fan_coral_med.glb',    'fan_coral_med_small',    45000, 2048),
+    # faces=0 -> hierarchy clean-up only, same mesh. These two have no face
+    # headroom, but they sit on the same broken node tree as the rest, and for
+    # fan_low that bug buries the whole colony under the seabed.
+    ('coral_piece', 'coral_piece.glb',            'coral_piece_small',            0, 2048),
+    ('fan_low',     'fan_coral_cluster_low.glb',  'fan_coral_cluster_low_small',  0, 2048),
 ]
 NO_HEADROOM = {
-    'coral_piece': 'source is 7,399 tris vs 6,998 on screen - nothing to recover',
-    'fan_low': 'source IS 2,252 tris (not a decimation loss) - needs a new scan',
+    'coral_piece': 'source is 7,399 tris vs 6,998 on screen - density needs a NEW SCAN; '
+                   'still re-exported here to flatten the node hierarchy',
+    'fan_low': 'source IS 2,252 tris (not a decimation loss) - needs a new scan; '
+               'still re-exported here to flatten the node hierarchy',
 }
 
 

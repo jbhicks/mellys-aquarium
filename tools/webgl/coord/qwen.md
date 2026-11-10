@@ -516,3 +516,45 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   Next: the human eye on the reef before/after closeups and on v0.25.7; a source
   decision for spotfin (photo for the loft pipeline, or a better export of the same
   sketchfab model); rock_09 and the two no-headroom corals; achilles_tang exposure.
+- **REEF GROUNDING BUG (22:1x-23:3x)**: clause 2 ("rocks and coral look part of each
+  other") had NO measurement behind it at all, so I built one instead of asking for an
+  eye: `pilot/reef_integration_probe.js` walks the whole bed at vertex level and includes
+  the 52 scan rocks, which `reef_spacing_probe.js` never compared against coral. It found
+  a real bug. `normalizeCoral()` (main.js L151) bakes each MESH's world matrix into the
+  geometry and then zeroes `root` + the meshes, but NOT the intermediate empties, and
+  every Sketchfab scan carries its Z-up-to-Y-up -90 deg rotation (and sometimes a 0.01
+  scale) on the `Sketchfab_model` EMPTY - so that transform is applied twice. Consequences
+  measured, not guessed: bases 0.78-2.11 below their declared contact point, centres up to
+  2.58 units sideways of the CORAL_SCANS x/z, `fan_low`'s whole colony under the seabed,
+  and 2.11 of `coral_small`'s 2.6 height underground - which means most of what the
+  density pass added was HIDDEN, and it is the true explanation for my earlier frame A/B
+  going the wrong way (I blamed the day cycle; the day cycle was a red herring). Fixed IN
+  MY LANE: the node hierarchy is an asset property, so `refine_coral.py` now bakes all
+  node transforms into vertices, unparents, and deletes the empties (plus faces=0 clean-
+  only mode for the two species with no density headroom); `refine_reef.py` re-exports all
+  8. Post-fix: scanCoral base-Y -8.02 spread 0.00, max centre error 0.12, 0 floating, 1
+  intersection, coverage still 0.99, fps 159-166. TWO HABITS THAT PAID OFF: (1) I validated
+  the fix on ONE temp file with the *unmodified* shipped code path before regenerating 8
+  shipped assets, and that check also proved coral_piece was only ever correct by luck (an
+  extra +90 node cancels the -90); (2) after re-exporting I checked every mesh slot still
+  has a texture map, because a desynced material_index would have silently recreated the
+  spotfin failure mode on the whole reef - 0 untextured slots. I nearly shipped a
+  duplicate-materials bug on the way: `data.copy()` already carries the slots, so my
+  `me.materials.append(...)` would have duplicated them and desynced every index.
+  HONEST CORRECTION for whoever reads the density row: its 22 coral<->rock fusions were
+  artefacts of displaced geometry; after grounding **6** survive, and 52 of 150 bodies have
+  nothing within 0.8 - so the reef is now correctly GROUNDED but still under-CONNECTED,
+  and that is a placement question (A's row). Filed `normalizeCoral` hardening on A's row
+  with the validated replica, plus the `__reefHeads` graze-target follow-up.
+  EXPOSURE GATE, second inversion: `fish_photo_fidelity.py` now scores the MEDIAN OF
+  PER-QUANTILE RATIOS, not a ratio of means, because achilles_tang's 0.83 turned out to be
+  a mask artefact - per-quantile it is 0.87 / 1.25 / 0.49, i.e. brighter than its photo at
+  the median, and `moorish_idol`'s "fish" mask is 21% sunlit water above lum 200. A mean
+  cannot separate exposure from how much bright area a photo happens to contain; the
+  quantile median can. So achilles does NOT get re-filmed - brightening it would have blown
+  out a near-black fish, which is exactly the class of wrong fix this gate now prevents.
+  Fleet now 0.72-1.25 robust, median 1.06, exit 0, spotfin still the one species that
+  cannot be checked against reality at all.
+  Next: the human eye on `pilot/B-reef-grounding-abcs.png` (identical camera, three
+  states) and the raccoon sheet; A to harden normalizeCoral + re-check graze targets; the
+  under-connection (52 stranded bodies) is the next reef round and is placement work.
