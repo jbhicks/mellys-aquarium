@@ -31,8 +31,9 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !BAKE_ID;
 renderer.shadowMap.type = THREE.VSMShadowMap;
+if (BAKE_ID) renderer.setClearColor(0x000000, 0);
 document.body.appendChild(renderer.domElement);
 
 // bake mode: ?bake=<species_id> isolates one species, centred, paused,
