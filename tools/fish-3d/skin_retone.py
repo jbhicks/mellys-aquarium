@@ -22,7 +22,7 @@ median, and recomputing here would silently film a different curve than the one 
 Alpha is carried through untouched: the skin has no alpha channel in these files, and the silhouette comes from
 geometry, not the texture.
 
-usage: python skin_retone.py <skin.png|embedded.png> --gamma 0.70 [--pivot 155,114,15] [--out FILE] [--record]
+usage: python skin_retone.py <skin.png|embedded.png> --gamma 0.70 [--toe 0.15] [--pivot 155,114,15] [--out FILE] [--record]
 """
 import argparse
 import json
@@ -33,13 +33,27 @@ import numpy as np
 from PIL import Image
 
 
-def lut_for(pivot, gamma):
-    """The probe's buildLut, byte for byte: truncate, then clamp (JS `| 0` on a non-negative float)."""
+def lut_for(pivot, gamma, toe=0.0):
+    """The probe's buildLut, byte for byte: truncate, then clamp (JS `| 0` on a non-negative float).
+
+    `toe` is the shadow-gain second knob (see pilot/skin_retone_probe.js buildLut): a factor `(1 - t + t*s/p)` applied
+    BELOW the pivot only, so it is exactly 1 at and above the median and therefore cannot re-crush the highlights the
+    gamma just fixed. Multiplicative rather than additive on purpose: the gate states the fault in absolute units, but
+    SUBTRACTING units would clamp the darkest texels to flat ink and delete shading detail - the same "flat ink" fault
+    the quality loop already bans elsewhere - whereas a gain keeps the bottom end ordered and proportional to the light.
+    """
     lut = np.zeros((3, 256), dtype=np.uint8)
     for c, p in enumerate(pivot):
         v = np.arange(256, dtype=np.float64)
         s = p * np.power(v / p, gamma)
+        if toe:
+            s = np.where(v < p, s * (1.0 - toe + toe * (v / p)), s)
         lut[c] = np.clip(np.floor(s), 0, 255).astype(np.uint8)
+    for c in range(3):
+        bad = np.nonzero(np.diff(lut[c].astype(np.int16)) < 0)[0]
+        if bad.size:                                  # a non-monotone LUT folds the tonal range: two inputs, one ink
+            raise SystemExit('ABORT: channel %d LUT is not monotone at %s - gamma/toe combination is illegal'
+                             % (c, bad[:6].tolist()))
     return lut
 
 
@@ -53,6 +67,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('png')
     ap.add_argument('--gamma', type=float, required=True)
+    ap.add_argument('--toe', type=float, default=0.0,
+                    help='shadow gain below the pivot, 0..1 (0.15 = darkest texels kept at 85%%); 0 = the one-knob curve')
     ap.add_argument('--pivot', default=None, help='e.g. 155,114,15 - the pivot the sweep measured')
     ap.add_argument('--out', default=None, help='default: print a report only (safe by default)')
     ap.add_argument('--record', action='store_true', help='write gamma/pivot into the .png.json sidecar')
@@ -70,9 +86,9 @@ def main():
         print('NOTE pivot %s vs this file\'s own medians %s - the sweep measured a different texture '
               '(size %dx%d); applying the MEASURED pivot' % (pivot, own, im.width, im.height))
     print('%s  %dx%d  mode %s' % (a.png, im.width, im.height, im.mode))
-    print('gamma %.2f  pivot %s' % (a.gamma, pivot))
+    print('gamma %.2f  toe %.2f  pivot %s' % (a.gamma, a.toe, pivot))
 
-    lut = lut_for(pivot, a.gamma)
+    lut = lut_for(pivot, a.gamma, a.toe)
     out = np.stack([lut[c][rgb[..., c]] for c in range(3)], axis=-1)
     d = out.astype(np.int16) - rgb.astype(np.int16)
     print('level: median %s -> %s   mean %.2f -> %.2f (%+.2f%%)'
@@ -97,7 +113,8 @@ def main():
                     meta = json.load(open(side))
                 except ValueError:
                     meta = {}
-            meta['retone'] = {'gamma': a.gamma, 'pivot': pivot, 'source': os.path.basename(a.png)}
+            meta['retone'] = {'gamma': a.gamma, 'toe': a.toe, 'pivot': pivot,
+                              'source': os.path.basename(a.png)}
             json.dump(meta, open(side, 'w'), indent=1, sort_keys=True)
             print('recorded in %s' % side)
     else:

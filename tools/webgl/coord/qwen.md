@@ -1374,3 +1374,66 @@ need different instruments. The gate has already measured out the light rig as t
 sweep is non-monotone in R_low), so the honest entry is: named, quantified, no lever yet, not shipped around.
 Leaving it visible in the record is the point — a fault that only exists in a screenshot is a favour, a fault
 with a number is a job.
+
+## 2026-11-10 (12:1x-12:5x) — CLAUSE 1 SADDLE FLOOR: the job above got a second knob, and both gates close
+
+**What was asked of me.** The fault the last entry left named and quantified: saddle's sheet floor +29 stored units
+against its photograph, the fleet's only one above the gate's own 25-unit detection floor, and caused by this
+campaign's γ 0.70. Named faults get acted on — but only after the arithmetic says whether the existing lever can
+reach the target at all.
+
+**The trade-off, decided from bytes already on disk.** `pilot/retone_floor_tradeoff.py` execs the fleet gate's
+arithmetic VERBATIM (cut at its fleet loop, so there is no rival tone chain to drift), states the floor in the gate's
+own form (`lo_s − grade(median p8,p15,p22)`), and calibrates the capture→sheet transfer on the only two states the
+gate AND the probe have both measured: γ1.00 (capture 1.377/+18.7 → sheet 1.282/+22) and γ0.70 (1.095/+25.7 →
+1.017/+29). Two facts fell out. (1) g: sheet = 0.941·capture − 0.014 — the resample takes ~0.08 of contrast off,
+every state, consistent with saddle's own −0.095. (2) **the floor transfers at 1.000** — an absolute bottom-end lift
+passes through the resample untouched, so the fault is in the art and no bake-side fix exists. Verdict: NO single
+gamma serves both gates; every in-band gamma leaves the floor ≥ +29, best case 4 units over. The coupling is a
+property of ONE knob moving both ends — a median-pivoted power curve lifts shadows while compressing highlights, by
+construction, not by accident of this fish.
+
+**The second knob, chosen so it cannot lie.** A shadow-gain toe, exactly 1 at and above the pivot:
+`s' = p·(s/p)^γ · (1 − t + t·s/p)` for `s < p`. Multiplicative on purpose — subtracting units would clamp the darkest
+texels to flat ink, the same fault the quality loop bans elsewhere. It cannot re-crush what γ just fixed (it is
+identity above the pivot), and it keeps the LUT monotone by construction. The probe (JS) and `skin_retone.py`
+(Python) were proven to be ONE curve by running the probe's OWN `buildLut` source text in node and comparing
+byte-for-byte against the Python LUT — 6 (γ,toe) rows, 3×256 bytes each, identical, pivot pinned at v=77. A
+hand-copied second implementation would have been the same "agrees by luck" failure this campaign keeps catching.
+
+**The grid, on the pristine texture.** Sweeping on the live (already-γ0.70) texture would compound a curve on a
+curve — pristine restored first, hash-proven byte-identical, and two replication rows came back byte-exact (γ1.00
+mean 120.92, γ0.70 mean 117.93), so the new code path agrees with the old one. The axes alone don't close: at γ0.70
+every toe strong enough for the floor pushes g past 1.10. But the two knobs move g in OPPOSITE directions (γ down,
+toe up), so the feasible corner is a PAIR: **γ0.62/toe0.30 → predicted sheet g 1.085, floor +24.0, level −1.7%**
+(the least-extrapolated feasible state; γ0.55/toe0.40 measured as the already-tabulated fallback). The instrument
+grew a third law this round: LEVEL must hold too — a multiplicative toe is not level-preserving by construction, and
+a floor bought by dimming the fish is the old "exposure edit wearing a contrast costume" confound.
+
+**A mismatch is only a mismatch against a measured noise floor.** Before filming, the identity row on the patched
+asset differed from the swept row — one bin at p54, 0.25 units. My first instinct ("histogram resolution, call it
+jitter") was exactly the kind of claim this lane has retracted before (the fill-light lead). So I measured: a
+repeat run on the SAME asset differed in **0 of 85 quantiles** — the probe is exactly reproducible. The bin is
+real. It then moved NO gate input: fitted g, floor, ceiling and median are identical between the two paths (the
+canvas-LUT and the baked-LUT differ by one bin in a place no gate reads). Verdict recorded with its evidence.
+
+**Film, gates, ship.** `saddle-toe` fresh negatives (approved ones untouched), documented gait, default balance,
+24/24 POST 200; sheet silhouette IoU vs the shipped art **1.0000** — the animal is bit-for-bit the same fish. Gates:
+`fish_photo_fidelity`: **g/rig 1.080 (band) AND +24 units (inside detection)** — the transfer's hypothesis confirmed
+by the filmed sheet to 0.005 g and ~0 units of floor; the trade-off tool is now validated in the direction it was
+built for. `clip_rim_probe`: 0.00% ink, master and sheet — the strong toe's one unmeasurable risk (clipping the
+trade-off tool cannot see) did not materialise. `loft_batch_audit`: 24/24 distinct, mirror 1.0000, fringe 0.010,
+drift (8,2), lum +7 vs fishcore (was +8 — the toe darkened shadows, not the fish). Flutter 0.62 = shipped reading.
+Zip checked=60 mismatch=0 gate-fail=0. Fleet exit 0; every other species' numbers unmoved.
+
+**Where clause 1 stands.** No species now has a flag above the gate's detection floor on a reliable mask:
+crushed — empty; washed — cleaner_wrasse only (0.733, the human's queued tone/size decision); floors — everyone
+inside 25 units. The remaining named numbers (moorish 1.167, ornate 0.820, convict 0.875) sit behind 21–29% glare
+masks: hypotheses for the eye, not work orders. The two-knob curve family is now a shipped instrument: if a future
+species couples its own slope and floor, this round is the recipe, not a guess.
+
+**Ops learned.** The shot sink (":8082") base64-decodes ANY body, so a sweep can POST its own JSON table with a
+`data:application/json;base64,` prefix — measured bytes reach disk without a single hand-typed quantile (a
+mistyped digit would have moved a verdict silently). And: a fresh `navigate` before filming, not a reused probe
+page — the film rig must see the asset exactly as the loader left it, with no swapped maps from earlier sweeps.
+

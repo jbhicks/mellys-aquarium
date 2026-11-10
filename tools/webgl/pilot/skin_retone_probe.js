@@ -32,6 +32,9 @@
 // one in numpy. The shipped sheet is graded by ACES AFTER this, exactly as pilot_bake.py grades it.
 //
 // Run on a ?bake=<id> page: window.__skinRetoneSweep('<art stem>', 2, [1.0, 0.8, 0.7, 0.6, 1.25])
+// A row may also be a PAIR, [gamma, toe]: gamma is the median-pivoted contrast curve, toe is the shadow gain below
+// the pivot (see buildLut). Use the pair form when the single knob cannot satisfy both gates - pilot/
+// retone_floor_tradeoff.py decides that from sweep bytes before any GPU time is spent.
 window.__skinRetoneSweep = async function (stem, phases, gammas) {
   const S = window.__scene, R = window.__renderer, CAM = window.__camera;
   const T = await import('three');
@@ -110,18 +113,34 @@ window.__skinRetoneSweep = async function (stem, phases, gammas) {
   piv.forEach(a => a.sort((x, y) => x - y));
   const P = piv.map(a => a[Math.floor(a.length / 2)] || 1);   // a zero pivot would divide by zero
   const lut = new Uint8Array(256 * 3);
-  const buildLut = (gamma) => {
+  // THE SECOND KNOB, and why one was not enough. retone_floor_tradeoff.py proved on saddle's own sweep bytes that
+  // NO gamma satisfies both gates: every gamma inside the g band (0.90..1.10) leaves the black floor above the gate's
+  // 25-unit detection floor, because a median-pivoted power curve moves BOTH ends at once - compress to fix a crush
+  // and the shadows rise with the highlights' fall. That is a property of one knob serving two axes, not of the fish,
+  // so this family gains a control that is EXACTLY ZERO at and above the pivot:
+  //
+  //     toe(s) = 1 - t + t*(s/p)   for s < p,   = 1   for s >= p
+  //     s'     = p*(s/p)^gamma * toe(s)
+  //
+  // A shadow GAIN, not a subtractive lift: it goes to (1-t) at black and to 1 at the median, so it cannot touch the
+  // top end it would re-crush, it stays strictly monotone (both terms of the derivative are positive), and it never
+  // clamps a shadow to flat black the way subtracting units would. Multiplicative is also the same currency as the
+  // fault: under a lit rig the dark end is locally linear in albedo, so a gain here reads as the proportional
+  // bottom-end move the gate measures in stored units.
+  const buildLut = (gamma, toe) => {
+    toe = toe || 0;
     for (let c = 0; c < 3; c++) {
       const p = P[c];
       for (let v = 0; v < 256; v++) {
-        const s = p * Math.pow(v / p, gamma);
+        let s = p * Math.pow(v / p, gamma);
+        if (toe && v < p) s *= (1 - toe + toe * (v / p));
         lut[c * 256 + v] = s < 0 ? 0 : s > 255 ? 255 : s | 0;
       }
     }
   };
   const made = [];
-  const retoneTex = (gamma) => {
-    buildLut(gamma);
+  const retoneTex = (gamma, toe) => {
+    buildLut(gamma, toe);
     const d = ox.createImageData(W, H);
     for (let i = 0; i < base.data.length; i += 4) {
       d.data[i] = lut[base.data[i]];
@@ -145,11 +164,16 @@ window.__skinRetoneSweep = async function (stem, phases, gammas) {
   };
 
   const out = [];
-  for (const gamma of gammas) {
-    mat.map = gamma === 1.0 ? origMap : retoneTex(gamma);
+  for (const spec of gammas) {
+    // A row is either a gamma, or [gamma, toe]. The identity shortcut may ONLY fire on the true shipped state:
+    // [1.0, 0.15] is not identity, and reusing origMap there would measure the unretone'd skin and label it a toe.
+    const gamma = Array.isArray(spec) ? spec[0] : spec;
+    const toe = Array.isArray(spec) ? (spec[1] || 0) : 0;
+    const ident = gamma === 1.0 && !toe;
+    mat.map = ident ? origMap : retoneTex(gamma, toe);
     mat.needsUpdate = true;                              // texture identity changed (no define change, but be explicit)
     const m = measure();
-    out.push({ mix: +gamma.toFixed(3), gamma: +gamma.toFixed(3), scale: 1.0,
+    out.push({ mix: +gamma.toFixed(3), gamma: +gamma.toFixed(3), toe: +toe.toFixed(3), scale: 1.0,
                nPix: m.n, mean: +m.mean.toFixed(2), gq: m.gq, ladder: GQ });
   }
   mat.map = origMap; mat.needsUpdate = true;
