@@ -1344,3 +1344,33 @@ belongs inside the evaluated script. And a live tank tab is NOT a stable probe w
 `tools/webgl/`: every write live-reloads it, and the 35 MB loft GLBs stream in asynchronously, so fleet snapshots
 went 18 → 13 → 10 → 13 with different species each read. That is my restart churn, not a defect — and the bake
 page, which loads the same GLB through the same loader, was already the proof.
+
+## 2026-11-10 (11:3x-12:0x) — CLAUSE 1 SADDLE: the species I declined was declined for the wrong reason
+
+**Why this was next.** The retone round left one measured outlier standing: saddle_wrasse at g/rig 1.282,
+CRUSHED. The tone campaign had "answered" it — the rig responds but saturates short of band, churn declined — and
+that verdict was right about the rig and silent about everything else. A saturated lever is not an exhausted
+species, so I went and measured the lever I had not measured for this fish: the skin axis.
+
+**The axis, gated like every other table here.** Five gammas, control reproducing saddle's own film negatives to
+−0.003 (against 1.380), monotone the whole way (1.377 → 0.795), level held to 3.9%. The analyser named γ 0.70.
+Last round's cost law, using saddle's OWN control→sheet pair (1.377 → 1.282, i.e. −0.095), predicted a shipped
+sheet of ~1.00. It measured **1.017** — and `genuinely crushed` is now empty across every species whose photo
+mask is not glare. The one number I got wrong this round was expecting that to feel like a small result: three
+fish (raccoon 1.493→1.063, humuhumu 0.865→1.022, saddle 1.282→1.017) is the difference between a fleet that
+matches its photographs and a fleet with four named defects.
+
+**The discipline paid for itself a third time.** The patch was verified against pristine provenance (embedded
+PNG byte-identical to `build/skins/saddle_wrasse_skin.png`), the swap proved container-only, and the patched
+asset was re-measured BEFORE filming — γ=1.0 reproducing the measured γ=0.70 row quantile-for-quantile (mean
+117.92 vs 117.93, floor 68.625, ceiling 170.375). Filing first and hoping is how you bake a sheet of the wrong
+fish and then gate it to death.
+
+**A new fault, measured and deliberately not touched.** Saddle's bottom end is now the fleet's only one above
+the gate's detection floor: R_low 1.52 = **+29 stored units** lifted against its photograph. The temptation is to
+reach for the same curve, and that would be the error: a power curve pivoted at the median is a SLOPE control, so
+pulling the floor down with it re-crushes the slope this round just fixed — the two live on different axes and
+need different instruments. The gate has already measured out the light rig as the owner (a level-held hemi/key
+sweep is non-monotone in R_low), so the honest entry is: named, quantified, no lever yet, not shipped around.
+Leaving it visible in the record is the point — a fault that only exists in a screenshot is a favour, a fault
+with a number is a job.
