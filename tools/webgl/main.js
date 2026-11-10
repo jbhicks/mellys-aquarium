@@ -745,7 +745,7 @@ function makeFish(spec, prep, o) {
     targetT: rand(1, 6),
     spdPh: Math.random() * 6.2832,
     wobPh: Math.random() * 6.2832,
-    bank: 0, pitch: 0, turnRate: 0,
+    bank: 0, pitch: 0, turnRate: 0, turnDir: 0,
     gliding: false, burstT: rand(1, 4),
     // behaviour: cruise -> graze a coral head -> hover/peck -> cruise
     mode: 'cruise', decideT: rand(2, 9), modeT: 0,
@@ -1153,6 +1153,20 @@ function frame() {
       let d = yaw - f.mesh.rotation.y;
       while (d > Math.PI) d -= Math.PI * 2;
       while (d < -Math.PI) d += Math.PI * 2;
+      // Dead astern, the two ways round are equidistant, so the SIGN of d is chosen
+      // by float noise - and the swim sway added just above re-crosses that
+      // boundary twice per beat. The lerp below then steps left/right/left/right
+      // forever: the fish keeps driving straight ahead at cruise speed with its
+      // body spun 180 degrees, which is exactly what "that fish swims backwards"
+      // looks like. Latch a direction while near the antipode and release it once
+      // the turn is genuinely won. Only the sign is pinned, so no frame's step size
+      // changes and the banked-turn term downstream never sees a jerk.
+      if (Math.abs(Math.abs(d) - Math.PI) < 0.2) {
+        if (!f.turnDir) f.turnDir = d >= 0 ? 1 : -1;
+        d = f.turnDir * Math.abs(d);
+      } else if (Math.abs(d) < 1.0) {
+        f.turnDir = 0;
+      }
       const prevYaw = f.mesh.rotation.y;
       f.mesh.rotation.y += d * Math.min(1, dt * (f.dashT > 0 ? 6 : 2.6));
       f.turnRate = (f.mesh.rotation.y - prevYaw) / Math.max(dt, 0.001);
