@@ -478,3 +478,41 @@ hands-off: `tools/webgl/main.js`, `index.html` in the Projects clone (A's WIP); 
   Next: human eye on `shots/B-reef-density-{before,after}-closeup.png`; rock_09 +
   the two no-headroom corals need a source decision; the humuhumu hover-pitch note
   has no surviving spec - it needs re-deriving from the live fleet, not guessing.
+- **EXPOSURE-vs-PHOTO GATE + DAY-LOAD PACING + SPOTFIN POST-MORTEM (21:5x-23:0x)**:
+  the raccoon butterflyfish had been carried as an open human verdict ("films darker
+  than the sheet it replaces, 102 vs 162"). Settled it with a measurement instead of
+  an opinion, and it inverted: **the new art is the correct one.**
+  `pilot/fish_photo_fidelity.py` scores every catalog sheet against the luminance of
+  the FISH in its own source photo (mask = largest blob by colour distance from the
+  border water colour, so pale water cannot inflate the number). raccoon is 106 vs a
+  photo fish at 100 - ratio 1.06, dead on the fleet median 1.05 - while the art it
+  replaced sat at 168, i.e. **1.68x its own reference**. Comparing species to species
+  is what created the false flag in the first place (an achilles really is near-black,
+  an ornate really is bright), which is why the gate is per-species against its own
+  photo. Current spread is 0.80..1.19 with achilles_tang the furthest off (art 17%
+  under its photo) - not a fail, but the next thing to look at. 12 of 13 species are
+  now objectively checked against reality; exit code 1 only when a sheet is >1.5x off
+  the fleet median, so a systematic tone slip (colour space on export, exposure on the
+  rig) is caught as a group and one bad skin as an outlier.
+  DAY-LOAD PACING, the measurement the 60 fps claim was missing: temporarily pinned
+  `dayCycleDebug()` to 12.0, built 0.25.6, and `check_build.py` refused it
+  (`night/day follows the real clock: False`) exactly as intended - the guard that
+  exists because I shipped that override once. Compiled in the sim first (`phase=day
+  hour=12.0`, no syntax errors), then installed. On hardware at the brightest light
+  bucket with 15-16 fish: **t=60s 56.5 fps, t=120s 59.1 fps (dashes=3), t=180s 58.1
+  fps (dashes=4)**, memory `artTotalKiB=16,922 totalPeakKiB=19,674 memLimitPct=1
+  availKiB=493k` - the day bucket costs about what night did, so the frame floor is
+  still the binding constraint, not the work. Then reverted, bumped to **0.25.7** so
+  the version line itself proves which build is on the TV, and verified:
+  `active-app version="0.25.7"`, `phase=night hour=22.3` (real clock), `fps=59.7`.
+  SPOTFIN is not one bug but three, all measured - filed on A's rework row: open
+  shell (4.7% silhouette coverage, DoubleSide changes nothing), material defined ONLY
+  by `KHR_materials_pbrSpecularGlossiness` which our vendored loader drops ("Unknown
+  extension" - so it loads UNTEXTURED), and the embedded `material_0_diffuse.png` is
+  BLACK (median luminance 0, mean 21), so even a compliant loader would paint it black.
+  Extracting that needed a real GLB lesson: the binary chunk type is `'BIN\0'`, not
+  `'BNCH'`, and my first two searches returned -1 and silently produced garbage offsets
+  - an assert on the marker found it, `find` returning -1 is the classic quiet failure.
+  Next: the human eye on the reef before/after closeups and on v0.25.7; a source
+  decision for spotfin (photo for the loft pipeline, or a better export of the same
+  sketchfab model); rock_09 and the two no-headroom corals; achilles_tang exposure.
