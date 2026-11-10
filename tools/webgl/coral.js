@@ -615,10 +615,16 @@ export function buildCorals(scene) {
       [-1.15,  19.9, 1.35, 241,  2.0, 1.28, -0.35, -1.55, 1.62, -0.30],
       [17.83, 12.70, 1.25, 233,  2.26, -1.22, -0.30],
     ];
+    // ONE SOLO MOVED 0.28 UNITS (2026-11-10): this bommie sat 0.269 from a scan rock, INSIDE the
+    // planner's 0.05-0.30 window, yet pilot/reef_silhouette_probe.js measured 10.8 px of bare sand
+    // between them at the shipped camera — the window's ceiling was set in world units and never
+    // checked against the lens. ~40 px/unit at that depth, so 0.30 can show ~12 px of daylight.
+    // Slid along the join normal to land at gap 0.082, where the ray-walk reads the pair's own surface
+    // over the join (seam 0 px). Seed 79 kept, so the bommie's SHAPE is byte-identical; only x/z moved.
     const solos = [
       [-3.62, -23.12, 1.10, 11], [23.9, 4.2, 0.95, 197], [-23.95, 10.53, 1.00, 211],
       [-6.34, 19.33, 1.10, 251], [22.6, 22.05, 1.15, 257], [26.74, 17.4, 1.00, 263],
-      [-27.08, 22.06, 1.00, 269], [20.74, -16.52, 0.90, 61], [-0.41, -17.0, 0.85, 79],
+      [-27.08, 22.06, 1.00, 269], [20.74, -16.52, 0.90, 61], [-0.658, -17.13, 0.85, 79],
     ];
     const spots = [];
     let colony = 0;

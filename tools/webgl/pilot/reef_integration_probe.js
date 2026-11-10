@@ -121,6 +121,10 @@ window.__reefIntegration = async function (opts) {
       bb, minY: bb.min.y, maxY: bb.max.y,
       w: bb.max.x - bb.min.x, d: bb.max.z - bb.min.z,
     });
+    // Back-reference so a consumer that gets a RAYCAST HIT (screen-space probes) can name the body
+    // the fusion counters already counted. Without it, a second probe would have to re-classify
+    // bodies to label what it found, and any disagreement would look like a new finding.
+    root.userData.__probeBody = bodies.length - 1;
   };
 
   // Bommies are ONE merged Mesh pushed straight into the scene (coral.js, mine);
@@ -150,13 +154,13 @@ window.__reefIntegration = async function (opts) {
     const dz = Math.max(0, Math.max(A.bb.min.z - B.bb.max.z, B.bb.min.z - A.bb.max.z));
     if (Math.hypot(dx, dz) > m) return null;
     const pa = A.base.length ? A.base : A.pts, pb = B.base.length ? B.base : B.pts;
-    let best = Infinity;
+    let best = Infinity, bp = null;
     for (let i = 0; i < pa.length; i += 3) {
       const ax = pa[i], ay = pa[i + 1], az = pa[i + 2];
       for (let j = 0; j < pb.length; j += 3) {
         const dxx = ax - pb[j], dyy = ay - pb[j + 1], dzz = az - pb[j + 2];
         const d = dxx * dxx + dyy * dyy + dzz * dzz;
-        if (d < best) best = d;
+        if (d < best) { best = d; bp = [ax, ay, az, pb[j], pb[j + 1], pb[j + 2]]; }
       }
     }
     let allBest = Infinity;
@@ -169,7 +173,7 @@ window.__reefIntegration = async function (opts) {
         if (d < allBest) allBest = d;
       }
     }
-    let jun = Infinity;
+    let jun = Infinity, jp = null;
     const ba = A.band, bb2 = B.band;
     if (ba.length && bb2.length) {
       for (let i = 0; i < ba.length; i += 3) {
@@ -177,11 +181,12 @@ window.__reefIntegration = async function (opts) {
         for (let j = 0; j < bb2.length; j += 3) {
           const dxx = ax - bb2[j], dyy = ay - bb2[j + 1], dzz = az - bb2[j + 2];
           const d = dxx * dxx + dyy * dyy + dzz * dzz;
-          if (d < jun) jun = d;
+          if (d < jun) { jun = d; jp = [ax, ay, az, bb2[j], bb2[j + 1], bb2[j + 2]]; }
         }
       }
     }
-    return { base: Math.sqrt(best), all: Math.sqrt(allBest), jun: jun === Infinity ? null : Math.sqrt(jun) };
+    return { base: Math.sqrt(best), all: Math.sqrt(allBest), jun: jun === Infinity ? null : Math.sqrt(jun),
+             basePt: bp, junPt: jp };
   };
 
   const pairs = [];
@@ -197,6 +202,9 @@ window.__reefIntegration = async function (opts) {
         ax: +bodies[a].x.toFixed(1), az: +bodies[a].z.toFixed(1),
         bx: +bodies[b].x.toFixed(1), bz: +bodies[b].z.toFixed(1),
         base: +m.base.toFixed(3), all: +m.all.toFixed(3), jun: m.jun === null ? null : +m.jun.toFixed(3),
+        // WHERE the two surfaces come closest, in world space. The distance alone cannot be turned
+        // into a screen-space measurement, and the join point is the thing an eye inspects.
+        basePt: m.basePt, junPt: m.junPt,
       });
     }
   }
@@ -351,6 +359,23 @@ window.__reefIntegration = async function (opts) {
 
   return {
     bodies: bodies.length, kinds,
+    // Opt-in: the SAME world-space samples the fusion distances were computed from. A screen-space
+    // test that re-derived bodies by itself would disagree with these counters about what a body IS,
+    // and the disagreement would look like a finding. Only for in-page use - it is large.
+    bodyPts: opts.withPoints ? bodies.map(o => ({
+      kind: o.kind, label: o.label, group: o.group, x: o.x, z: o.z,
+      // World bounding sphere, so a screen-space consumer can cull which bodies a ray could possibly
+      // hit instead of testing all 765 meshes per sample. Without it the probe costs ~15 ms/ray and
+      // gets truncated - which would look like "no seams found".
+      bs: [(o.bb.min.x + o.bb.max.x) / 2, (o.bb.min.y + o.bb.max.y) / 2, (o.bb.min.z + o.bb.max.z) / 2,
+           Math.hypot(o.bb.max.x - o.bb.min.x, o.bb.max.y - o.bb.min.y, o.bb.max.z - o.bb.min.z) / 2],
+      pts: o.pts, band: o.band, base: o.base })) : undefined,
+    // Opt-in: every candidate pair with the WORLD point where its two surfaces come closest, at the
+    // sand-line junction and at the base. Distance without location cannot be projected, and the
+    // junction is the feature an eye inspects. Consumed by pilot/reef_silhouette_probe.js.
+    joins: opts.withPoints ? pairs.filter(p => p.jun !== null).map(p => ({
+      a: p.a, b: p.b, ak: p.ak, bk: p.bk, jun: p.jun, base: p.base, all: p.all,
+      junPt: p.junPt, basePt: p.basePt, ag: bodies[p.a].group, bg: bodies[p.b].group })) : undefined,
     pairsWithinGroup: pairs.length,
     bands: counts,
     junction: { counts: jCounts, crossKind: jCross, unconnected: jUnconnected.length,

@@ -814,3 +814,65 @@ planner: planned moves 2 -> 1, with the live colony position read back off the m
 assumed. `intersectingCount` 1, `underFloorCount` 1, `baseGapMin` 0.035 and 0 floating all unchanged,
 so nothing existing was broken. The 22 invisible rocks and 33 stranded scan corals stay `main.js`
 coordinates - A's lane, still untouched since `73a74f0`.
+
+### 2026-11-10 (02:3x-03:4x) B-qwen — clause 2 finally measured IN THE IMAGE, and it failed four times first
+
+"Look like they are a part of each other naturally" is a claim about the picture, and until tonight it
+had only ever been judged by a world-space distance. `pilot/reef_silhouette_probe.js`
+(`window.__reefSilhouette()`) now measures it: for every join `__reefIntegration` reports, project the
+two nearest sand-line surface points, raycast outward from the midpoint along four axes, and ask what the
+camera actually hits. Nothing covered by the pair = sand between two rocks that should be one object.
+Four drafts were wrong before one worked, and every one was caught by a CONTROL, not by inspection:
+
+1. **Sampling the segment between the two nearest sand-line points** skipped 22 of 22 joins. Those two
+   surfaces face EACH OTHER inside the crevice, so the camera is occluded from both anchors even when a
+   seam is obvious. Anchors may LOCATE a join; they must not define the measurement.
+2. **A fixed 52 px chord window** made the wide control pairs unreadable - a pair 1.5 units apart has
+   its silhouettes ~150 px either side of the midpoint, so the fan touched neither body and reported
+   "not visible" for geometric reasons. Windows are now sized from the pair's own projected separation.
+3. **Requiring an open run to be bracketed exactly by A and B** made the WIDE controls - bodies 8-11
+   units apart, which cannot possibly be touching - measure 0 px, because in a crowded reef a third body
+   always intervenes. Bracketing is a property of the answer, not of the gap.
+4. **The cost optimisation itself was lying.** Testing occluders in ascending distance and returning the
+   FIRST entry with any hit let the backdrop beat the rock in front of it (its bounding sphere starts
+   nearer). Control 3 caught it: `open:1 vs A:0` on 3 of 5 joins. The cast now stops only when an
+   entry's lower bound exceeds a hit already in hand, which is exact, and agrees with the exhaustive
+   cast 6/6.
+
+Two more things the controls taught me. **The studio camera is static** - measured 0 movement over 825
+frames / 5 s at (0, 2.6, 48) - so my orbit sweep was measuring views the product never shows, and
+off-frame joins are simply things the human does not see, not missing data. And my projection "control"
+flickered 77% to 2% between two passes purely because fish were drifting in front of a far coral; a
+control an animal can flip certifies nothing, so it is now self-referential (rays at a body's own surface
+samples, tested against that body's OWN meshes: 89%). Fish are excluded from fusion entirely - they
+occlude, never expose, so they are reported as `fishOver` and never counted as closure or as a seam.
+
+**Result on shipped code, shipped camera, 62 fuse-band joins, 46 measurable, not truncated:** the
+negative control finally fired (the 0.035 interpenetration reads 0 px, as it must), and exactly **one**
+true pair seam exists - `colony19` (the solo bommie at `-0.41,-17.0`) against a scan rock, `jun 0.269`,
+**10.8 px of bare sand**. It was invisible to the planner because 0.269 sits INSIDE the 0.05-0.30 target
+window: the window's ceiling was set in world units and never checked against the lens, and at that
+depth ~40 px/unit means 0.30 can show ~12 px of daylight. That is the systematic finding; the one-off
+fix is `coral.js` L621, that solo slid 0.28 along its horizontal join normal to gap 0.082, seed untouched
+so the shape is identical. Piloted in page memory first (translate, re-measure with the same ray-walk,
+restore, `restoreErr: 0`), because at 0.25 the 3-D normal version BREACHED the 0.05 z-fighting floor and
+the table cannot express the normal's Y component anyway - so the slide was re-solved for x/z only.
+Re-measured after a real live reload: `seam.n = 0`, `over3px = 0`, that join left the worst list,
+`closedByPair` 15 to 16, `openAtJoin` 5 to 4, and every world-space counter byte-identical (150 bodies,
+61 fusing, 78 junction-unconnected, 133 logical, `baseGapMin` 0.035, 1 intersection, 0 floating).
+
+**A second bommie was nearly moved by mistake.** `colony4` looked like the worst residual (a 31 px
+clamped run) but at rest its `seamPx` is 0 - that run is bounded by a THIRD body, so the pair does not
+open onto sand at all - and sliding it drove the gap to 0.022, under the floor, while inventing an 8.9 px
+seam. The pilot caught it before it reached the file. The remaining 4 open joins are `scanCoral`<->`scanRock`
+and `main.js` coordinates (6.4,-16.3), (7.9,-24.4), (16.2,-16.1) and colony4's covered neighbour at
+(10.6,-11.2) - A's lane, all with `seamPx: 0`, so they read as third-body-filled rather than as seams.
+
+**What I did NOT prove.** I froze the fleet and shot a real A/B (`shots/B-reef-seam-{BEFORE,AFTER}-
+colony19.png`, 100% of the 4,683 changed pixels inside the join crop, so only the bommie moved), then
+tried to measure the sand thread in pixels. The detector reported 0 px in BOTH frames, which is NOT a
+pass: that crop tops out at luminance 87/255 because the bed is fogged at z=-17.6, so a fixed "sand is
+bright" threshold of 170 can never fire there. Scale-free colour classification is still owed. A
+labelling grid aimed at doing it in one pass timed out at 60 s (3,600 rays against merged scan-rock
+triangles); the tab was unharmed and the camera verified back at (0, 2.6, 48). So the seam verdict rests
+on geometry raycasts cross-checked against an exhaustive cast, not on rendered pixels.
