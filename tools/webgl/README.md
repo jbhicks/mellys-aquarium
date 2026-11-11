@@ -43,6 +43,43 @@ coral models and prints their uids; `decimate_coral.py` trims and decimates
 one; `sketchfab_size.py` reports a model's download size without fetching
 it.
 
+## Working on the WebGL branch
+
+**Purpose.** This directory is the live half of a two-layer bet. The Roku
+product stays baked sprite sheets (DEVLOG §18q/§18r: no GL component exists
+on the 3830R, NDK is partner-only); here the same fish runs live on GPU
+hardware (Shield, phone, laptop) from the *analytic* swim maths of the bake
+(`render_fish.py`'s `swim()` lives in the vertex shader), so a live change
+should always be checkable against a baked frame of the same species/pose.
+That is the studio/quality loop. DEVLOG §18ad's witness list defines what
+"alive" looks like; §18ae adds membrane motion to it.
+
+**Run.** `python tools/webgl/serve.py` serves the repo on :8081 — open
+`http://<this-machine-ip>:8081/tools/webgl/` on the Shield. `shot_server.py`
+is the tiny POST receiver on :8082 used to pull frames out of a headless
+browser; call `window.grab()` from the console to snap the current frame to it.
+
+**Verify from the console.** `window.__fleet` — living fish plus school
+logic. `window.__scene` — the three.js scene (reef, boulders, shells,
+marine snow). `window.__renderer` — the WebGLRenderer. `window.grab()`
+posts the frame to shot_server for pixel comparison against the bake.
+
+**The witness list** (what counts as done, DEVLOG §18ad/§18ae): continuous
+swim from the analytic wave (tailbeat rate *and* amplitude track speed);
+banked turns that lean *into* the arc on `v*omega`, up to ~31°, with the
+correct sign on every turn; fins that flutter independently of the tail
+(membrane motion is part of "alive"); fish that graze coral and get pushed
+aside by the reef; schools of 1-6 that refill the tank below 10 fish;
+shadows landing in sand bands at ~9.5% average luminance depth
+(`shadow.intensity 0.85`).
+
+**Pitfalls.** Do not add plane edges to the frame — extra edges/geometry
+create bright seam lines (the additive-blend shaft-line bug this warned about
+was fixed: light is painted into surfaces now, human verdict "line gone").
+If you touch reef geometry or shaders, re-run the shadow A/B
+(`shots/shadows_check.png` vs `shadows_off.png`) and scan the sand for
+bright lines before committing.
+
 ## The fleet
 
 Six species. Five match the Roku build's live set; the sixth is a real
