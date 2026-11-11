@@ -145,10 +145,23 @@ dead.
   (atlas-mean) - but the mip-kill test argues against it; needs a read of
   the compiled GLSL (renderer extensions / devtools) to close. NOTE the
   atlas mean x rig light = the observed value, mean-matching is exact.
-  TODO next studio-material round: dump compiled fragment source for the
-  aquarium-fish program; try explicit textureGrad at mip 0 in the injection.
-  (Also measured: moorish COLOR_0 is normalised uint16 - s survives at 16-bit
-  precision, p5-p95 0.18-0.86 - so the gait is intact; not a fault.)
+  CLOSED FURTHER 2026-11-11 (GLSL-level battery, tab-side textureLod probes):
+  the compiled fish program samples `texture2D( map, vMapUv )` normally (r187
+  uniform name is `map`); mapTransform is identity; GPU mip-0 readback of the
+  atlas is rich (real stripes). A raw-output probe (opaque_fragment replaced,
+  lighting bypassed, +0.35 offset) through the fish program samples mip-0 with
+  PARTIAL structure (two-tone, std 33 - vs std 13 under the full rig, and the
+  constant-uv control renders perfectly flat, std 0) - so the sampler is NOT
+  dead; the lit flat value is the atlas mean lifted by the rig, and what the
+  renderer loses is the DARK band texels (file p10 23 -> render floor ~135).
+  textureLod(mip 0) under the same rig is pixel-identical to derivative
+  sampling (medlum/std equal) - mips fully exonerated at shader level too.
+  Remaining suspects: the band contrast is authored out by the emissive+rig
+  sum clipping the bright half and the shadowless light lifting the dark half
+  into a narrow band (contrast-collapse, not texture-loss); moorish stays a
+  FAIL until a material-path change actually restores ink. (Also measured:
+  moorish COLOR_0 is normalised uint16 - s survives at 16-bit precision,
+  p5-p95 0.18-0.86 - so the gait is intact; not a fault.)
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was

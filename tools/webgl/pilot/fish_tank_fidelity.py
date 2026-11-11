@@ -51,7 +51,10 @@ PHOTO_FOR = {
     'butterfly': 'ornate_butterfly',
     'moorish': 'moorish_idol', 'cleaner': 'cleaner_wrasse', 'saddle': 'saddle_wrasse',
     'puffer': 'stripebelly_puffer', 'anthias': 'anthias', 'ornate': 'ornate_butterfly',
-    'spotfin': None,
+    # the NOAA PD shot was rejected by measurement (mask = reef sprawl, fill
+    # 0.38); adopted 2026-11-11: Cuba / Animalandia GPL - clean subject blob
+    # (97k px, fill 0.57) whose bands match the real fish (see CREDITS.md).
+    'spotfin': 'spotfin_butterflyfish',
 }
 
 
@@ -65,6 +68,11 @@ def bands(px):
         medlum=float(np.median(lum)),
         dark=float((lum < 28).mean()),
         blue=float(((hue > 180) & (hue <= 260) & (chroma > 40)).mean()),
+        # ORANGE (15-45) is its own family because the fleet has black-and-orange
+        # species (achilles): graded with the yellow band they read 0% vs 0% and
+        # the gate stays blind (measured 2026-11-11: achilles is ~12% orange in
+        # every honest source - skin 9.5%, sheet 14%, photo ~12% of lit px).
+        orange=float(((hue > 15) & (hue <= 45) & (chroma > 40) & (lum >= 28)).mean()),
         yellow=float(((hue > 40) & (hue <= 70) & (chroma > 40) & (lum >= 28)).mean()),
         greenish=float(((hue > 70) & (hue <= 180) & (chroma > 40)).mean()),
         red=float(((hue < 40) | (hue > 310)).astype(float).__mul__(chroma > 40).mean()),
@@ -124,7 +132,7 @@ def main():
     ids = [alias.get(i, i) for i in ids]
     fid = load_fidelity()
     hard = 0
-    print('%-10s %-42s %-42s %s' % ('species', 'TANK RENDER lum/dk/bl/yl/gr', 'PHOTO lum/dk/bl/yl/gr', 'verdict'))
+    print('%-10s %-42s %-42s %s' % ('species', 'TANK RENDER lum/dk/bl/or/yl', 'PHOTO lum/dk/bl/or/yl', 'verdict'))
     for fid_name in ids:
         stem = PHOTO_FOR.get(fid_name, fid_name)
         px = fish_pixels('J-fish-' + fid_name)
@@ -140,7 +148,7 @@ def main():
         ppx = photo_pixels(stem, fid) if stem else None
         pb = bands(ppx) if ppx is not None else None
         fmt = lambda b: '%4.0f %5.1f%% %5.1f%% %5.1f%% %5.1f%%' % (
-            b['medlum'], 100 * b['dark'], 100 * b['blue'], 100 * b['yellow'], 100 * b['greenish'])
+            b['medlum'], 100 * b['dark'], 100 * b['blue'], 100 * b['orange'], 100 * b['yellow'])
         fmt_ph = 'no photo' if pb is None else fmt(pb)
         # reference validity (same law as fish_photo_fidelity's "photo bottom too
         # dark to ratio" + glare excludes): a mask dominated by black water or a
@@ -184,7 +192,7 @@ def main():
             # prove a family "should" be there); EXCESS is a render-side
             # domination over ANY low family share and must fire against dark
             # references too - the impostor painted over a black fish.
-            for fam in ('blue', 'yellow', 'greenish'):
+            for fam in ('blue', 'orange', 'yellow', 'greenish'):
                 if ref['medlum'] >= 55 and ref[fam] > 0.04 and rb[fam] < 0.20 * ref[fam]:
                     fails.append('colour collapse %s: ref %.1f%% -> render %.1f%%' % (fam, 100 * ref[fam], 100 * rb[fam]))
                 if ref[fam] < 0.05 and rb[fam] > 0.35:
