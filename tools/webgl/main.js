@@ -439,6 +439,10 @@ const SPECIES = [
     skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
   // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
   // skin texture embedded) - it films exactly like the tang family
+  // (it does NOT: stage-7 open finding 2026-11-11, see GATES.md - the injected
+  // fish material renders this GLB's atlas as its flat mean; the file, the
+  // texture and the UVs are all verified good; no spec.skin here is not the
+  // fix, an external copy of the same PNG renders identically flat).
   { id: 'moorish',  glb: 'moorish',     len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
   // loft-pipeline sculpts for the rest of the photo-real fleet (FISH_GLTF
   // export of render_fish.py bodies: COLOR_0 aFish + embedded skin, nose +Z)

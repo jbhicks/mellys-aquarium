@@ -116,13 +116,47 @@ dead.
   `prepare()` took the FIRST MESH ONLY - the ghost swam as ~500 stray px for
   weeks. Merge fixed; shards gate added (a 22-mesh file still FAILs topology
   on purpose until re-exported single-mesh). Its embedded skin is a failed
-  bake (median luminance 0!) and the borrowed raccoon skin is wrong art:
-  the fish renders correct geometry in flat grey. NEEDS A SKIN ROUND.
+  bake (median luminance 0!) and the borrowed raccoon skin is wrong art.
+  Measured 2026-11-11: the raccoon skin also renders FLAT on the spotfin
+  (medlum 99 std 15, 0% dark vs its butterfly-worn render) - same family as
+  the moorish finding below (both are raw-sculpt full-res meshes). NEEDS A
+  SKIN ROUND (and a Commons photo - none in-repo).
+- MOORISH RENDERS AS ITS ATLAS MEAN (open 2026-11-11, the deepest one yet).
+  Tank render medlum 159 / 0% dark vs photo 61 / 14.6% and sheet 70 / 13%:
+  the black bands are erased, the whole fish is a lit warm constant. The
+  gate reporting FAIL is CORRECT - the fault is in the STUDIO material path,
+  not the art. Elimination chain, every step measured the same session:
+  file clean (skin UV-sampled percentiles 23/35/56/170/193 ~= sheet
+  26/36/70/177/190; browser-decoded texture pixel-probed - structure ok);
+  UVs sane (full 0-1 atlas coverage, single mesh, uv float32); NOT colourspace
+  (all srgb), NOT mips (generateMipmaps=false + LinearFilter: identical), NOT
+  program defines (ONE shared fish program, used 8x; checkerboard + parrot +
+  humu textures sample SPATIALLY CORRECT through the same moorish material
+  and mesh - so the sampler and program are fine); fresh Texture() re-upload:
+  flat; a browser-re-encode of the pixels loaded via TextureLoader: flat;
+  material cross-swaps: flatness FOLLOWS THE MOORISH TEXTURE into humu's
+  material+mesh, pattern FOLLOWS the parrot texture into moorish's. BUT a
+  plain un-injected MeshPhysicalMaterial or MeshStandardMaterial with the
+  SAME map renders the black bands (31-38% dark) in the same frame. So:
+  injected-fish-material x moorish-texture is the only broken combination;
+  its output matches diffuse 0x66 + emissive-skin @ the rig. Suspected
+  mechanism (unproven): at 594k sub-pixel triangles the injected vertex wave
+  makes enough UV-discontinuous 2x2 quads for the GPU to pick near-top mips
+  (atlas-mean) - but the mip-kill test argues against it; needs a read of
+  the compiled GLSL (renderer extensions / devtools) to close. NOTE the
+  atlas mean x rig light = the observed value, mean-matching is exact.
+  TODO next studio-material round: dump compiled fragment source for the
+  aquarium-fish program; try explicit textureGrad at mip 0 in the injection.
+  (Also measured: moorish COLOR_0 is normalised uint16 - s survives at 16-bit
+  precision, p5-p95 0.18-0.86 - so the gait is intact; not a fault.)
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
-  render_fish.py pipeline, a DIFFERENT colour pipeline than three.js):
-  achilles render x5.4 brighter than its sheet, spotfin x1.88; tang/humu/butterfly
-  within 15%. The re-film (bake page now mirrors the tank pipeline) is the fix;
-  re-run stage 6 afterwards (the sheets will come out brighter than today's).
+  render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
+  RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was
+  swimming as a yellow tang - see the skin-override fix), not a sheet fault;
+  with the right skin render 41 vs sheet 27 OK. But achilles_tang_skin.png is
+  itself a failed bake (medlum 19, 0% yellow - the real species has yellow
+  fins): needs its own skin round. spotfin x2.04 / moorish x2.28 vs sheets
+  remain - moorish is the flat-render bug above, not the sheet's fault.
 - parrotfish: fixed by the clip fix (blue 1.3% -> 16.4%, sheet 13.5%).
 - decimated `*_webgl` shells (humu/tang) remain 7-8% odd thick-rays vs 0-1%
   sources: below the fault line, visible in nothing measured so far - a gentler
