@@ -60,8 +60,11 @@ G = load_gate(os.path.join(HERE, 'fish_photo_fidelity.py'))
 
 
 def graded_lum(png_path, cell_w=None):
-    """Rec.709 luminance of the body pixels of one linear negative, after the baker's grade, optionally
-    resampled to cell_w exactly as the production bake does. Alpha>=250 keeps the same body mask as the gate."""
+    """Rec.709 luminance of the body pixels of one linear negative, after the baker's grade. This is the
+    control reference (capture resolution - no crop and no resample, which is the point). Alpha>=250 keeps
+    the same body mask as the gate. The cell_w branch is NOT how production resamples - the baker crops to
+    the union silhouette first (see union_box); pricing downscale without that crop is a full-frame squeeze,
+    three times coarser than the real step. Kept only so old call sites stay honest about what they measure."""
     im = Image.open(png_path).convert('RGBA')
     a = np.asarray(im).astype(np.float64) / 255.0
     rgb = B.aces_then_srgb(a[..., :3])                      # linear -> display-referred, the baker's own curve
@@ -73,6 +76,37 @@ def graded_lum(png_path, cell_w=None):
     if m.sum() < 200:
         return None
     return G['lum'](b[..., :3])[m]
+
+
+def grade_frame(png_path):
+    """One negative in the state pilot_bake actually feeds its downscale: graded to display-referred, RGBA,
+    and STILL UN-CROPPED - the union crop comes next, exactly in the baker's order."""
+    im = Image.open(png_path).convert('RGBA')
+    a = np.asarray(im).astype(np.float64) / 255.0
+    rgb = B.aces_then_srgb(a[..., :3])
+    return Image.fromarray((np.dstack([rgb, a[..., 3]]) * 255 + 0.5).astype('uint8'), 'RGBA')
+
+
+def union_box(graded):
+    """The baker's own union-silhouette crop (pilot_bake L148-160 verbatim: alpha > 8 per frame, one box over
+    the batch, pad 10, clamped). The downscale MUST be priced after this box: cropped-fish-to-cell is the
+    production step (~10x), negative-to-cell is a full-frame squeeze (~32x) that overstates the cost - it read
+    -0.462 for ornate where its own film-to-sheet transfer measured -0.161 (2026-11-10)."""
+    u = [10 ** 9, 10 ** 9, -1, -1]
+    for im in graded:
+        al = np.asarray(im)[..., 3]
+        ys, xs = np.where(al > 8)
+        u = [min(u[0], int(xs.min())), min(u[1], int(ys.min())),
+             max(u[2], int(xs.max())), max(u[3], int(ys.max()))]
+    fw, fh = graded[0].size
+    return (max(0, u[0] - 10), max(0, u[1] - 10), min(fw, u[2] + 11), min(fh, u[3] + 11))
+
+
+def body_lum(img):
+    """Luminance pool of the body pixels of an already-graded (and cropped) frame, alpha >= 250 - the gate's mask."""
+    b = np.asarray(img).astype(np.float64)
+    m = b[..., 3] >= 250
+    return G['lum'](b[..., :3])[m] if m.sum() >= 200 else None
 
 
 def sheet_cell_w(stem):
@@ -144,10 +178,13 @@ def main(specs):
             print('%-20s photo subject could not be isolated - skipped' % stem)
             continue
         take = frames[:3]
+        graded = [grade_frame(f) for f in take]
+        box = union_box(graded)                   # ONE union box across the batch, exactly as the baker crops
         full, res = [], []
-        for f in take:
-            a = graded_lum(f, None)
-            b = graded_lum(f, cw)
+        for im in graded:
+            cell = im.crop(box)
+            a = body_lum(cell)
+            b = body_lum(B.downscale(cell, cw))
             if a is not None and b is not None:
                 full.append(a)
                 res.append(b)

@@ -40,8 +40,12 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 GATE = os.path.join(HERE, 'fish_photo_fidelity.py')
-WANT = ('lum', 'fish_luminance', 'sheet_luminance', 'grade', 'tone_settings',
+WANT = ('lum', 'photo_subject', 'fish_luminance', 'sheet_luminance', 'grade', 'tone_settings',
         'srgb_encode', 'srgb_decode', 'fit_gamma', 'fit_gamma_q')
+# photo_subject joined WANT with the cleaner round: the gate lifted the mask out of fish_luminance
+# (one law, one implementation), and the thin wrapper that remained calls it. A slice that keeps
+# the wrapper but drops the helper NameErrors at CALL time, which the missing-check below cannot
+# see - so anything the kept functions call by name must be listed HERE.
 QL, QH = (8, 15, 22), (78, 85, 92)
 
 

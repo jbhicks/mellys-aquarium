@@ -17,9 +17,14 @@ TWO THINGS MUST BE TRUE BEFORE THIS FILE IS ALLOWED TO RECOMMEND ANYTHING.
      on a point the rig cannot reach. `bake_light_probe.py` is the precedent: its hemi sweep went 1.150 -> 1.102
      -> 1.137 and the honest verdict was that no knob was there. So a non-monotone sweep prints its table and
      names NO balance.
-The level is also checked: the JS scales all three lights back to the shipped mean, and if the measured means are
-not flat the sweep is really an exposure sweep wearing a contrast costume, which is the exact confound that voided
-that earlier hemi sweep.
+The level is also checked - and the check is axis-specific, because the two axes hold level differently. The RIG
+sweep scales all three lights back to the shipped mean by iteration, so if the measured means are not flat the table
+is really an exposure sweep wearing a contrast costume - the exact confound that voided that earlier hemi sweep. The
+SKIN GAMMA curve is median-PIVOTED: the median byte is preserved by construction and the mean is expected to move
+(moorish_idol's ladder, 2026-11-10: mean drifts 26.5% across g 0.815->1.198 while the gate's own level statistic,
+the median of art/photo quantile ratios, drifts 6.8% and only 3.5% at the named row). So gamma tables are judged
+level-held on that gate statistic, not on the mean - and raccoon's shipped recommendation stands as precedent that a
+drifting mean does not poison a median-pivoted ladder.
 
 THE TARGET IS NOT 1.000. It is the fleet's OWN approved median, measured here from the surviving film negatives of
 every species that has a photograph, because the fish the human watches every day (yellow_tang 1.139, achilles 1.018,
@@ -75,10 +80,14 @@ def main(paths):
         raise SystemExit('cannot read the tone chain from main.js - nothing can be grade-corrected')
     mode, exposure = st
     g_rig = rig_g(mode, exposure)
-    argv = [p for p in paths if not p.startswith('--')]
-    tgt = None
-    if '--target' in paths:
-        tgt = float(paths[paths.index('--target') + 1])
+    argv, tgt, skip = [], None, False
+    for p in paths:                      # the value of --target is consumed, NOT left to be opened as a sweep file
+        if skip:
+            tgt, skip = float(p), False
+        elif p == '--target':
+            skip = True
+        elif not p.startswith('--'):
+            argv.append(p)
     med, n = fleet_target(g_rig)
     if tgt is None:
         if med is None:
@@ -128,6 +137,7 @@ def main(paths):
         hdr = 'gamma' if gamma_axis else 'mix'
         print('  %-6s %7s %8s %9s %7s  %s' % (hdr, 'scale', 'mean', 'g corr', 'd g', 'note'))
         gs, means, base_mean = [], [], (base['mean'] if base else 0.0)
+        lvls, lvl_base = [], None                 # per-row gate level statistic (median art/photo ratio); see docstring
         # SORT BY MIX BEFORE READING THE AXIS. The JS pushes the d = 1.0 control first and then the sweep list in
         # call order, so with mixes below 1.0 the DOCUMENT order is not the physical order - the saddle's flawless
         # 1.422 -> 1.303 descent across 0.55 -> 2.4 was reported NON-MONOTONE until this was fixed. A monotonicity
@@ -141,7 +151,9 @@ def main(paths):
                 continue
             gs.append(g)
             means.append(v['mean'])
+            lvls.append(float(np.median(np.asarray(v['gq'], dtype=np.float64) / pd)))
             if v['mix'] == 1.0:
+                lvl_base = lvls[-1]
                 note = 'CONTROL (shipped skin)' if gamma_axis else 'CONTROL (shipped rig)'
             else:
                 note = ''
@@ -160,7 +172,17 @@ def main(paths):
             print('  NON-MONOTONE: the balance axis does not move contrast one way, so it cannot be tuned.')
             print('  Name no mix (precedent: bake_light_probe\'s hemi sweep, which returned and went back up).')
             continue
-        if flat > 0.08:
+        if gamma_axis and lvl_base:
+            lvl_drift = max(abs(x / lvl_base - 1.0) for x in lvls)
+            print('  -> level judged on the gate statistic (median art/photo quantile ratio): %.1f%% across the'
+                  % (100 * lvl_drift))
+            print('     ladder; mean drifts %.1f%% BY DESIGN of the median-pivoted curve (see docstring law).'
+                  % (100 * flat))
+            if lvl_drift > 0.08:
+                print('  LEVEL NOT HELD even on the gate statistic: a gamma ladder that moves the level the gate')
+                print('  reads is an exposure edit, not the median-pivoted contrast edit. It names no gamma.')
+                continue
+        elif not gamma_axis and flat > 0.08:
             print('  LEVEL NOT HELD: mean drifts %.1f%% across the sweep. Under ACES, brightness alone moves g,' % (100 * flat))
             print('  so these rows mix contrast with exposure - the confound that voided the old hemi sweep.')
             print('  The JS restores level by iteration (rig_tone_sweep.js); a sweep this drifted is stale or')
