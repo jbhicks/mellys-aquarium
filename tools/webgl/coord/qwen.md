@@ -1536,3 +1536,81 @@ for whatever the rig cannot move.
 **Ops learned.** A negative result is a full-quality result only if it is instrumented: the
 control ships with the verdict in its docstring and a pointer at the gate's glare metric, so
 the next agent inherits the finding instead of the hypothesis.
+
+## 2026-11-10 (16:5x-19:4x) - CLAUSE 1 TONE ROUND: all three work orders attributed, fixed and dissolved - the fleet's measured tone flags are now ZERO
+
+**Why this was next.** The glare control (16:4x) had just converted moorish 1.167 (CRUSHED),
+ornate 0.820 (WASHED) and convict 0.875 (WASHED) from mask annotations into real work orders.
+The campaign's own order of operations applies: attribution FIRST - the rig sweep answers
+"can the light move this fish?", the skin probe answers what it cannot - then one lever per
+fish, and the sheet gate owns the verdict.
+
+**The attributions, each measured twice.** (1) **moorish is skin-owned**: its rig axis spans
+0.061 across 6x of diffuse balance, and its CAPTURE is the crushed thing (negatives 1.203) -
+no light story explains that. (2) **convict is skin-owned against the PIPELINE**: its capture
+is healthy (control 1.041 vs negatives 1.083, in tol) but its master (1.042) loses ~0.17 to
+the baker's downscale (sheet 0.875), so the fix must overshoot CAPTURE by the species' own
+measured resample cost - the raccoon law, now applied to the fleet's lowest fish. (3) **ornate
+is rig-owned until the rig is proven exhausted, and then skin**: the level-held sweep named
+mix 0.40 (capture 1.086) - but capture is not what ships. The re-film (tag `ornate2`) came back
+at sheet **0.845**, and the next rung down (`ornate3`, mix 0.25) at **0.860**: the sweep-vs-film
+transfer runs ~-0.08/rung on this fish, so the rig axis was over-promised by measurement, not
+opinion. Lever exhausted honestly, the skin probe ran: monotone 0.932 -> 1.187, level held 0.8%,
+control +0.057 vs its own negatives - it named gamma 1.40, shipped at the SHIPPED rig {1,1}.
+One lever per fish: the two rig-experiment films stay on disk as attribution evidence; they
+are not the fix.
+
+**The analyser grew an axis-specific level law.** The new gamma ladders tripped the mean-drift
+gate hard (moorish 26.5%!) - and the gate was WRONG for this axis: a median-pivoted power curve
+preserves the median byte BY CONSTRUCTION and moves the mean by design (verified: moorish's
+median bytes [58,60,64] -> [58,60,64]). Level is now judged on the gate's OWN level statistic -
+the median art/photo quantile ratio, <= 8% vs the control row - which holds at 6.8% (moorish),
+0.7% (convict), 0.8% (ornate). The mean keeps its law on the mix axis, where the JS restores it
+by iteration. Also fixed: `--target G` left its value in argv to be opened as a sweep file.
+
+**The cost instrument had been over-pricing every fix by 3x.** `resample_g_cost.py` simulated
+negative -> cell (a 32x full-frame squeeze) while `pilot_bake` crops to the union silhouette
+FIRST (~10x). Reproducing the baker's own crop made the numbers agree with the measured
+transfers: moorish -0.031, convict -0.182, ornate -0.215 (it had read -0.462). A cost model that
+over-prices resample over-boosts the retone - this one's rows fed the capture targets that
+landed all three sheets in band.
+
+**The recipe, run three times without deviation.** Probe ladder on the page -> analyser
+`--target` at the cost-priced capture g -> `skin_retone.py --out --record` (dry-run report
+first: moorish p92 212 -> 186, the crush; convict p92 229, no clip) -> `glb_replace_image.py`
+from a byte-identical build PNG: PROVENANCE OK, container-only JSON diff, VERIFIED re-read
+(moorish + ornate GLBs; convict is a standalone skin PNG on the yellow_tang mesh - the PNG IS
+the asset) -> **the patched asset was re-measured BEFORE filming**, identity row reproducing
+the named ladder row quantile-for-quantile: moorish 84/85 bins delta <= 0.25, convict 85/85
+delta 0.000, ornate 82/85 delta <= 0.25. Fresh tags at the documented gaits (moorish2,
+convict2, ornate4; approved negatives untouched): 24/24 distinct, all POST 200.
+
+**The verdicts.** Fleet gate: **moorish 1.167 -> 1.094, convict 0.875 -> 0.959, ornate 0.820 ->
+1.009** - all three CRUSHED/WASHED flags dissolved, fleet exit 0, worst trusted deviation 14%.
+Sheet witnesses clean on all three: `loop_seam` OK (0.72 / 0.60 / 0.89), `clip_rim_probe` no
+fringe and no interior clip, and `baked_tail_flutter_probe` still tail-ward on every sheet
+(moorish 0.73, ornate 0.70, convict 0.57): tone moved, the animal did not. `rebake_verify`
+REJECTED all three - correctly, and it is the wrong instrument here: it exists to prove a
+RESAMPLE fix left the art untouched ("this is an art change, not a resample fix" is it working
+as designed); the fleet gate owns tone verdicts, as the raccoon/saddle rounds established.
+
+**Ship chain.** 6 sheets + 3 masters promoted; `package.py` + `zip_verify_art` checked=60
+mismatch=0 gate-fail=0; :8666 sim on the rebuilt zip: every lazy art set built from the
+promoted bytes - convict 2390KiB, moorish 5484KiB, ornate - zero engine FAILED through ~17 min,
+59 fps, flips=41. Eye evidence composed BEFORE the commit (the git-HEAD baseline law):
+`B-clipfix-ab-{moorish_idol,convict_tang,ornate_butterfly}.png`, 6x on the changed region -
+and `B-tone-ab-fleet.png` is now stale for these three species.
+
+**Where clause 1 stands.** No species carries a measured tone fault: crushed and washed lists
+are EMPTY, every floor inside the detection band, and the three numbers this round dissolved
+were the fleet's last flags. The remaining clause-1 items are human-queue, not rig-queue: the
+cleaner size verdict, and the photo-provenance question the palette work surfaced.
+
+**Ops learned.** (1) Long page jobs die with the tool call that armed them - the first
+moorish2 film orphaned at 19/24 when the evaluate timed out. New `pilot/film_page_runner.js`
+(and the `tool=rig|skin` generalisation of `rig_sweep_page_runner.js`) run the WHOLE job from
+a `<script src>` in the main world, reporting through `documentElement.dataset` - lifecycle-
+independent, poll-cheap. (2) The sink `name=` override keeps verification runs from overwriting
+ladder evidence: `_verify-*` vs `_retone-*` vs `_rigsweep-*` are three separate records.
+(3) `art_change_ab.py` must run before the commit that moves HEAD, or the "before" it reads
+from git is gone.
