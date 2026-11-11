@@ -47,16 +47,21 @@ arc stays closed (clean-room only).
   (~31° cap), shadows ~9.5% depth, line-free frame — all ✅; caustics/specular
   audit pending on BOARD.
 
-## Canonical clones — 2026-11-08 census
+## Canonical clones — 2026-11-10 census (single-worktree mode)
 
-`C:\Users\joshu\Projects\roku-aquarium` is the **canonical clone** (slot A,
-the human's) and the only checkout in `Projects` — the old stray clones
-(`~\roku-aquarium` on stale `feat/remove-octopus`, `mellys-aquarium`) are
-deleted; the empty `~\roku-aquarium` folder is a process-lock ghost, leave it.
-Agents get worktrees beside it per `coord/README.md` §2 — never a fresh clone,
-never the canonical tree itself. A worktree contains only tracked files: copy
-the git-ignored build artifacts (fish GLBs, reef scans) into a new slot or its
-tank swims empty (see `coord/INCIDENTS.md` #6).
+Per human decision 2026-11-10: not running multiple agents, so we **squashed
+to one checkout** — `C:\Users\joshu\Projects\roku-aquarium`, on `main`.
+The `aquarium-qwen` worktree (slot B) was removed after merging: `live/qwen`
+was already an ancestor of `main` (content-identical), and its git-ignored
+artifacts (fish GLBs + `models/`, reef assets, 1.3 GB of shots, pilot temps)
+were copied into the canonical tree first. The empty
+`Projects\aquarium-qwen` folder is a process-lock ghost, leave it (it dies
+with the holding shell). `feat/webgl-live` is likewise merged; all work lands
+on `main` directly while single-agent mode holds. The slot protocol below
+(worktrees, per-slot page ports) is **dormant, not repealed** — if a second
+agent returns, re-establish slots per `coord/README.md` §2 and re-run the
+INCIDENTS #6 artifact copy into the new tree. A worktree contains only
+tracked files; git-ignored build artifacts live in this tree alone.
 
 ## Relevant docs
 

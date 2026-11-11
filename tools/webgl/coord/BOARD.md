@@ -7,10 +7,16 @@ DUTY (owns :8081 runtime + merges to main): A-duty (kilo→opencode lineage)
 
 ## Slots
 
+**2026-11-10: single-worktree mode (human decision).** No parallel agents;
+all work lands in the canonical checkout on `main`. The slot protocol below
+is dormant — task claims/journals still apply if a second agent returns.
+Slot B (`live/qwen`) merged and its worktree removed; artifacts copied to
+canonical (INCIDENTS #6 law applied).
+
 | slot | agent | checkout | branch → integration | page port | journal |
 |---|---|---|---|---|---|
-| A | opencode (was kilo) | `C:\Users\joshu\Projects\roku-aquarium` | `feat/webgl-live` | 8081 | kilo.md |
-| B | qwen | `C:\Users\joshu\Projects\aquarium-qwen` | `live/qwen` → `feat/webgl-live` | 8091 | qwen.md |
+| A | opencode (was kilo) | `C:\Users\joshu\Projects\roku-aquarium` | `main` | 8081 | kilo.md + opencode.md |
+| B | dormant (was qwen) | *(removed; see 2026-11-10 note)* | `live/qwen` merged | — | qwen.md |
 | C | free | `..\aquarium-C` (worktree) | `live/C` | 8101 | — |
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
@@ -19,10 +25,9 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
 | what | value |
 |---|---|
-| serve.py :8081 | PID 21316 (slot A duty, canonical tree, auto-reload; tree fast-forwarded to `8244c55` + ignored artifacts synced from B) |
-| serve.py :8091 | PID 32956 (slot B, from aquarium-qwen) |
-| brs sim :8665 | PID 3948 (slot A duty, canonical tree, `--build` auto package+reload — the ONE sim; :8666 retired 21:4x Nov 10, its zip was 3 h stale) |
-| shot_server :8082 | PID 50008 (shared) |
+| serve.py :8081 | PID 21316 (canonical tree, auto-reload; tree fast-forwarded to `8244c55` + ignored artifacts synced from B) |
+| brs sim :8665 | PID 3948 (canonical tree, `--build` auto package+reload — the ONE sim; :8666/:8091 retired 2026-11-10) |
+| shot_server :8082 | PID 37208 (restarted from canonical tree; shots dir migrated with union, 1255 files) |
 | fleet | 7+ species; web GLBs now the decimated builds (`f1de4de`) — sync assets after any A artifact rebuild |
 
 ## Tasks
