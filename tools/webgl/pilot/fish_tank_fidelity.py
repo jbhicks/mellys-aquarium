@@ -114,14 +114,14 @@ def fish_pixels(name):
 
 def main():
     ids = [a for a in sys.argv[1:] if not a.startswith('--')] or sorted(PHOTO_FOR)
+    # accept species stems (parrotfish) as well as fleet spec.ids (parrot)
+    alias = {v: k for k, v in PHOTO_FOR.items() if v}
+    ids = [alias.get(i, i) for i in ids]
     fid = load_fidelity()
     hard = 0
     print('%-10s %-42s %-42s %s' % ('species', 'TANK RENDER lum/dk/bl/yl/gr', 'PHOTO lum/dk/bl/yl/gr', 'verdict'))
     for fid_name in ids:
         stem = PHOTO_FOR.get(fid_name, fid_name)
-        if stem is None:
-            print('%-10s NO REFERENCE PHOTO - skipped (see GATES.md)' % fid_name)
-            continue
         px = fish_pixels('J-fish-' + fid_name)
         if px is None:
             print('%-10s NO SHOT (run capture_fish.js on the studio page)' % fid_name)
@@ -131,26 +131,23 @@ def main():
             print('%-10s shot fish too small (%s) - check capture framing' % (fid_name, px))
             hard += 1
             continue
-        ppx = photo_pixels(stem, fid)
-        if ppx is None:
-            print('%-10s photo %s.jpg unusable - skipped' % (fid_name, stem))
-            continue
-        rb, pb = bands(px), bands(ppx)
+        rb = bands(px)
+        ppx = photo_pixels(stem, fid) if stem else None
+        pb = bands(ppx) if ppx is not None else None
         fmt = lambda b: '%4.0f %5.1f%% %5.1f%% %5.1f%% %5.1f%%' % (
             b['medlum'], 100 * b['dark'], 100 * b['blue'], 100 * b['yellow'], 100 * b['greenish'])
+        fmt_ph = 'no photo' if pb is None else fmt(pb)
         # reference validity (same law as fish_photo_fidelity's "photo bottom too
         # dark to ratio" + glare excludes): a mask dominated by black water or a
-        # median that is black water, proves nothing about the art.
-        if pb['dark'] > 0.40 or pb['medlum'] < 45:
-            print('%-10s %-42s %-42s REFERENCE VOID (photo mask %.0f%% black, medlum %.0f)'
-                  % (fid_name, fmt(rb), fmt(pb), 100 * pb['dark'], pb['medlum']))
-            continue
+        # median that is black water, proves nothing about the art. A VOID photo
+        # removes the HUE-FAMILY tests only; tone still grades vs the sheet.
+        photo_void = pb is not None and (pb['dark'] > 0.40 or pb['medlum'] < 45)
         fails = []
         # TONE is graded against the SHIPPED SHEET (stage 6 already certifies
         # sheet-vs-photo by robust percentile ratio - a raw photo median from a
         # backlit photo, moorish 61 vs its sheet 100, would fault correct art).
         sheet_path = None
-        for cand in (stem, PHOTO_FOR.get(fid_name), fid_name):
+        for cand in (stem, fid_name):
             if cand:
                 q = os.path.join(ROOT, 'images', 'fish', cand + '_r.png')
                 if os.path.exists(q):
@@ -165,17 +162,22 @@ def main():
                     rb['medlum'], sb['medlum'], sratio))
             if rb['dark'] > max(0.25, 2.2 * sb['dark']):
                 fails.append('hollow-ink: render %.0f%% near-black vs sheet %.0f%%' % (100 * rb['dark'], 100 * sb['dark']))
-        else:
+        elif pb is not None and not photo_void:
             ratio = rb['medlum'] / max(1.0, pb['medlum'])
             if not 0.5 < ratio < 1.9:
                 fails.append('tone off (render %d vs photo %d, x%.2f) [no sheet]' % (rb['medlum'], pb['medlum'], ratio))
-        # HUE FAMILIES only collapse-check against a valid photo
-        if not (pb['dark'] > 0.30 or pb['medlum'] < 55):
+        # HUE FAMILIES collapse-check against the valid photo, or against the
+        # SHEET when there is no photo (spotfin swam achromatic grey through a
+        # photo-only gate: no photo -> nothing to collapse against -> wrong OK).
+        ref = pb if (pb is not None and not photo_void) else (sb if sheet_path and pb is None else None)
+        if ref is not None and ref['medlum'] >= 55:
             for fam in ('blue', 'yellow', 'greenish'):
-                if pb[fam] > 0.04 and rb[fam] < 0.20 * pb[fam]:
-                    fails.append('colour collapse %s: photo %.1f%% -> render %.1f%%' % (fam, 100 * pb[fam], 100 * rb[fam]))
+                if ref[fam] > 0.04 and rb[fam] < 0.20 * ref[fam]:
+                    fails.append('colour collapse %s: ref %.1f%% -> render %.1f%%' % (fam, 100 * ref[fam], 100 * rb[fam]))
         verdict = 'OK' if not fails else 'FAIL: ' + '; '.join(fails)
-        print('%-10s %-42s %-42s %s' % (fid_name, fmt(rb), fmt(pb), verdict))
+        if photo_void:
+            verdict = 'REFERENCE VOID (photo mask black-dominant; tone-only) -> ' + verdict
+        print('%-10s %-42s %-42s %s' % (fid_name, fmt(rb), fmt_ph, verdict))
         hard += len(fails)
     print('\ntank fidelity gate:', 'OK' if hard == 0 else 'FAILED (%d)' % hard)
     sys.exit(1 if hard else 0)

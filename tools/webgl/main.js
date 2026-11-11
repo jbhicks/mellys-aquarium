@@ -705,7 +705,15 @@ function fishMaterial(skin, uniforms, flip) {
     metalness: 0.0,
     clearcoat: 0.3,
     clearcoatRoughness: 0.5,
-    color: 0xfff6d8,
+    // Diffuse is attenuated (was 0xfff6d8) to stay under channel clip: the
+    // three rig lights sum to ~2.7 units, and a bright teal albedo at full
+    // multiply clipped its blue channel to white - desaturating the parrotfish
+    // from 40% blue texels to 1.3% on screen (measured 2026-11-10; the old
+    // tone-mapped fish hid the clip by also crushing blacks - one curve, two
+    // faults). Emissive share covers the level. Sweep over (color,emissive):
+    // (0.40,0.70) parrot blue 23.7% / humuhumu dark 11.9% / tang medlum 153
+    // vs photo+sheet refs; (1.0,0.3) read 1.3% blue - the clip signature.
+    color: 0x666666,
     transparent: false,
   });
   // Self-lit, film-curve-exempt skin: the baked 2D art is the tone the fleet
@@ -714,12 +722,12 @@ function fishMaterial(skin, uniforms, flip) {
   // near-black floor (measured 2026-11-10: 26-33% near-black and 0.0% blue
   // lit vs 12.9% / 5% in its own reference photo; yellow-only survival read
   // as a hollow black shell). toneMapped=false keeps physical shading but
-  // exempts the film curve; a modest emissive share of the real texture
-  // lifts the night side. Numbers: dark 0.35 -> 0.026, medlum matches sheet.
+  // exempts the film curve; the emissive share of the real texture carries
+  // most of the level so the attenuated diffuse cannot clip back into grey.
   mat.toneMapped = false;
   mat.emissiveMap = skin;
   mat.emissive = new THREE.Color(0xffffff);
-  mat.emissiveIntensity = 0.3;
+  mat.emissiveIntensity = 0.7;
   return injectFishShader(mat, uniforms, flip);
 }
 

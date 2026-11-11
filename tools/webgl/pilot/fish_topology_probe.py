@@ -290,11 +290,17 @@ def main():
     a = ap.parse_args()
 
     files = list(a.glb)
+    models_dir = os.path.normpath(os.path.join(HERE, '..', '..', 'fish-3d', 'models'))
     for stem in a.stems:
         cand = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir)) if f.endswith('.glb')]
         exact = {'%s_webgl.glb' % stem, '%s.glb' % stem}
         pick = [c for c in cand if os.path.basename(c) in exact] or \
                [c for c in cand if os.path.basename(c).startswith(stem)]
+        if not pick and os.path.isdir(models_dir):
+            # raw sculpts live outside build/gltf (spotfin's tile-explosion file
+            # hid there for weeks from every file-level gate)
+            pick = [os.path.join(models_dir, f) for f in sorted(os.listdir(models_dir))
+                    if f.endswith('.glb') and stem in f]
         files.extend(pick) if pick else print('WARN: no GLB found for stem', stem)
     if not files:
         files = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir))

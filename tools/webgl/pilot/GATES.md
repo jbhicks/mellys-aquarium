@@ -72,6 +72,21 @@ inverted verdicts — see file header). Catches: exposure/gamma/clip slips
 false alarm). Gate prints the 25-unit detection floor — do not chase flags
 under it (`bake_light_probe` lesson).
 
+## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
+
+Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
+Stage 7 isolates every fleet species close-up (`capture_fish.js` → `:8082`),
+erodes to interior pixels, and scores the **render's colour bands** against
+(a) its own photo — a hue family the photo has must not vanish (the
+hollow-humu signature: blue 5% photo → 0.0% render, yellow-only survival reads
+as a black shell) — and (b) its own shipped sheet for tone (stage 6 already
+certifies sheet↔photo, and a raw photo median from a backlit frame would fault
+correct art). A photo whose mask is black-dominant VOIDs the hue test, exactly
+as stage 6's glare/green excludes. Species with no photo (spotfin) are graded
+on tone-vs-sheet only, never passed on colour. Run it after ANY material,
+lighting, shader or decimation change — a fish can be file-perfect and render
+dead.
+
 ## When to run what
 
 | you changed | minimum run |
@@ -79,14 +94,36 @@ under it (`bake_light_probe` lesson).
 | a GLB (export, decimate, retopology) | stage 1+2 for that species (`fish_gate.py <stem> --skip-zip`) |
 | the swim shader / flip flags / species table | full gate incl. `--photo` |
 | a bake / re-film | stages 3-5 at minimum, 6 for tone |
+| fish MATERIAL / lights / tone chain (anything that changes the RENDER) | `capture_fish.js` then stage 7 (`fish_tank_fidelity.py`) — files can't see these faults |
 | anything before a sideload | full `fish_gate.py`, then the `:8665` sim boot (it is a real compiler), then `check_build.py` if present |
 
 ## Known open findings (as of 2026-11-10, this gate's first fleet pass)
-- `humuhumu_webgl.glb` / `yellow_tang_webgl.glb`: decimated shells read
-  48-52% trunk boundary edges and 16-33% odd-parity vs 0-6% on sources —
-  **the decimation step is the hollow-making suspect**, and the studio fleet
-  runs on those files. The sources themselves are clean; a gentler decimator
-  (or keeping ≥40k tris) is the candidate fix.
-- The user-reported "face like a fin" is NOT a topology fault (the loft
-  closes fine) — it is a shape/anatomy question for the loft cross-section,
-  to be judged from the hero close-ups, not this gate.
+- **STAGE 7 EXISTS** (`fish_tank_fidelity.py` + `capture_fish.js`): grades the
+  tank RENDER vs photo (hue families) and vs the shipped sheet (tone). It was
+  built the same night it proved necessary: stages 1-6 ALL passed while the
+  live humuhumu swam black.
+- Root cause of the hollow-humu, measured end to end: (1) ACES-on-fish pushed
+  the dark-mid-tone Picasso lattice (the photo really is 24% dark mid-body)
+  under the near-black floor - render 33% black, 0% blue vs photo 12.9%/2.1%;
+  (2) with the film curve off, the full rig (~2.7 units) CLIPPED bright skins
+  instead - parrotfish went 40% blue texels -> 1.3% on screen, grey. Fish are
+  now `toneMapped=false`, diffuse `color` attenuated to 0x666, emissive skin
+  0.7: parrot blue 23.7%, humu dark 13.3% ~= photo 12.9%. ONE curve, two
+  faults: the old tone-mapped fish hid the clip while causing the crush.
+- The studio bake rig was NOT the tank rig (water.js's comment claimed it was:
+  ambient .6 + sun .8 vs the fleet's 2.7 units) - now mirrored, values inline.
+- spotfin: the raw sculpt is a 22-mesh 65532-vert TILE EXPLOSION and
+  `prepare()` took the FIRST MESH ONLY - the ghost swam as ~500 stray px for
+  weeks. Merge fixed; shards gate added (a 22-mesh file still FAILs topology
+  on purpose until re-exported single-mesh). Its embedded skin is a failed
+  bake (median luminance 0!) and the borrowed raccoon skin is wrong art:
+  the fish renders correct geometry in flat grey. NEEDS A SKIN ROUND.
+- 3D-vs-2D tone offsets are per species (sheets come from the Blender
+  render_fish.py pipeline, a DIFFERENT colour pipeline than three.js):
+  achilles render x5.4 brighter than its sheet, spotfin x1.88; tang/humu/butterfly
+  within 15%. The re-film (bake page now mirrors the tank pipeline) is the fix;
+  re-run stage 6 afterwards (the sheets will come out brighter than today's).
+- parrotfish: fixed by the clip fix (blue 1.3% -> 16.4%, sheet 13.5%).
+- decimated `*_webgl` shells (humu/tang) remain 7-8% odd thick-rays vs 0-1%
+  sources: below the fault line, visible in nothing measured so far - a gentler
+  decimation is still worth doing at the next export.

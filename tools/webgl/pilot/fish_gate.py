@@ -28,6 +28,7 @@ STAGES = [
     ('gait',     ['sheet_gait_probe.py'], False),
     ('ship',     ['zip_verify_art.py'], False),
     ('photo',    ['fish_photo_fidelity.py'], False),
+    ('tank',     ['fish_tank_fidelity.py'], True),
 ]
 
 
@@ -41,6 +42,9 @@ def main():
     for name, script, per_species in STAGES:
         if name == 'photo' and not photo:
             print('== %s: skipped (add --photo)' % name); continue
+        if name == 'tank' and not photo:
+            print('== %s: skipped (add --photo; needs fresh J-fish-* shots via pilot/capture_fish.js)' % name)
+            continue
         if name == 'ship' and skip_zip:
             print('== %s: skipped (--skip-zip)' % name); continue
         cmd = [sys.executable, os.path.join(HERE, script[0])]
