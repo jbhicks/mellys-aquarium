@@ -1614,3 +1614,29 @@ independent, poll-cheap. (2) The sink `name=` override keeps verification runs f
 ladder evidence: `_verify-*` vs `_retone-*` vs `_rigsweep-*` are three separate records.
 (3) `art_change_ab.py` must run before the commit that moves HEAD, or the "before" it reads
 from git is gone.
+
+## 2026-11-10 (19:5x) - CLAUSE 2 RE-WITNESS: the reef re-measured after the tone campaign, and the post-fusion view finally shot for the eye
+
+**Why this ran.** Clauses 1 and 3 were closed by measurement and shipped; clause 2's last full
+probe run predates its own fusion/seam fixes, and "still green" is a measurement, not an
+assumption. The reef also had never been photographed AFTER the density + grounding + fusion
+passes — the human's last reef shots predate all three.
+
+**The re-witness, both shipped probes, committed tree.** `__reefSilhouette({orbits:1,
+maxJoins:500})` at the shipped camera: 62 fuse-band joins, 44 measurable, **seam.n 0, over3px 0,
+over8px 0**; controls behaved (closedByPair 15, cameraDriftAfterRestore 0). `__reefIntegration()`
+counters byte-consistent with the fusion round (150 bodies, baseGapMin 0.035, 0 floating,
+0 off-ground, 1 interpenetration). The `worst` list is exactly the four joins already handed
+to A with coordinates — jun 0.134 / 0.107 / 0.217 / 0.172, every one `seamPx 0` (third bodies
+cover them; the fix is main.js scan coordinates, A's lane). No drift, no new fault, nothing
+to slide: the reef's B-lane state stands as shipped.
+
+**The eye evidence.** `shots/B-reef-postfusion-wide.png` — the tank at 1920x1080 through the
+shipped `grab()` channel, the first view of the reef carrying the measured budgets, the
+grounding fix and the fusion pass. Queued with the three retone A/Bs (`B-clipfix-ab-*`).
+
+**Ops learned.** The dataset state channel caught a silent death again: the first shot-arming
+script referenced a name that exists only in the isolated world and died there — visible only
+because it reported `error:` through `dataset`. Arm in the main world, report through the DOM,
+poll after. Evidence (whole probe JSON, 7.9 s run) posted to the sink as
+`_reefwitness-current.png` — the no-hand-typed-numbers pattern again.
