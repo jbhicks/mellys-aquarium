@@ -1640,3 +1640,73 @@ script referenced a name that exists only in the isolated world and died there �
 because it reported `error:` through `dataset`. Arm in the main world, report through the DOM,
 poll after. Evidence (whole probe JSON, 7.9 s run) posted to the sink as
 `_reefwitness-current.png` — the no-hand-typed-numbers pattern again.
+
+## 2026-11-10 (20:1x-21:1x) - REEF DETAIL REBUILD: relief shipped into the boulder the whole ridge is made of - and two planned fidelity paths died by measurement
+
+**Why this was next.** Clause 1 shipped at zero measured flags and clause 3 was long closed; the open
+B-lane work order for clause 2 was the planned REEF DETAIL REBUILD row: the human verdict "incredibly
+low-poly", four planned items (a) coral budgets - already shipped as the density pass, (b) re-download
+a fuller rock_09 source, (c) 4K maps for the heroes, (d) re-shoot the reef. Two rounds' worth of
+honesty were due before any of it: measure the plan, then measure the folklore.
+
+**The plan's two byte-paths were dead on arrival, measured not tasted.** (b): Poly Haven's API publishes
+the bin md5 for every resolution variant of rock_09, and all of them are the same 286,592 B - and the
+local shipped file hashes to `6f2f71c9…`, equal. The shipped decimation IS the published asset; there is
+no fuller source anywhere to download. (c): the UV density is 24.1 texel-u2 per world-u2 (the mesh paints
+0.5288 of the atlas onto 0.02192 file-u2 of surface); the 4.8-unit hero instance already lands ~3x
+oversample per screen pixel at 2K. 4K maps would have added megabytes the eye cannot resolve. The
+"low-poly" read was always geometry, and the textures were never the starving side.
+
+**The folklore, measured.** The parked `rock_09_disp_2k.UNSAFE-do-not-wire.glb` carried a reputation
+(full relief, junction-eater). Byte-measured with `pilot/measure_parked_relief.py` it has HEIGHT-AXIS
+DISPLACEMENT BIT-EXACTLY ZERO - the whole relief was baked horizontal, an old wrong-axis artefact,
+implied fraction 0.0000. Getting an honest identity read was the instrument's own lesson: the candidate
+is a subdivision of the shipped mesh, and position-only nearest-neighbour matching snaps texture-SEAM
+copies (same position, different UV) and screams "remesh" with UV deltas of O(0.5); matching on
+(position, uv) JOINTLY shows every original preserved seam-for-seam, residuals at float round-trip.
+Measure what's on disk before you legislate on what the filename says.
+
+**The law that shapes the geometry: relief is horizontal.** The tool's own doctrine - the height axis IS
+the placement axis (`scale = h / bh`), so the bake moves zero height, ever: Y span 0.032869 -> 0.032869
+to the byte (all 52 instances keep their placement), the sand-line band moves zero horizontally
+(0.0000000000), and the height-field relief is expressed entirely as FLANK EXCURSION - p99 0.069 u,
+max 0.111 u at hero, 0.013 u at rubble. That is the number that matters for clause 2: against the
+0.05-0.30 fusion window, the bulge closes near-gaps without punching bodies, and the probe confirmed
+the census in the right direction (base-band slivers 4 -> 2).
+
+**Before/after the right way.** `pilot/reef_relief_swap_probe.js` runs both shipped probes before and
+after an in-memory geometry swap on one page, one camera, one daylight phase. Its first run produced a
+lie I caught in my own numbers: the "baseline" saw 37 bodies with seam null - `__corals` exists long
+before the scan bodies stream in. A pass over a half-loaded reef is an artefact, so the runner now
+requires the integration counter to SETTLE TO REPEAT and refuses under the measured full census (150).
+Settled: seam 0 / over3px 0 / over8px 0 unchanged, interpenetrations 1 -> 1 (the known A coordinate),
+floating 0, offGround 0. The one counter that moved, baseGapMin 0.035 -> 0.021, is not motion: the
+probe's base window maps to the SAME file-Y cut at every instance scale (the h/bh law makes world
+"lowest third" a constant in file units), and that window is frozen - the candidate simply samples the
+identical unmoved surface 5.7x denser (16,404 vs 2,866 cloud points). Vertex-gap metrics across runs of
+DIFFERENT DENSITY compare the resolutions, not the geometry. New law for the lane.
+
+**What relief costs, named and routed.** `underFloor` went 1 -> 3: two NEW coral-rock junctions sit
+inside the 0.05 sliver at the flank (jun 0.029 at scanCoral[7,-17.9]/scanRock[8.5,-16.6]; jun 0.030 at
+scanCoral[18,-23]/scanRock[20.9,-20.4]) - gaps, not intersections. That is the honest price of a rock
+that now has a shoulder: boulders that used to breathe slightly apart now nearly touch. Whether that
+reads as fused or crowded is the eye's call (`B-reef-relief-ab.png` is queued for it); the coordinate
+nudges are A's lane, handed over named, like the four joins before them.
+
+**Promotion without touching main.js.** `pilot/relief_rewrap.py` rewrites the SHIPPED slot's bytes
+(rock_09_2k.gltf + .bin from the probed candidate GLB - same filenames, same materials, same external
+2K textures, recomputed accessors/bufferViews), because the loader line is A's lane and the asset is
+mine. The promoted file was byte-witnessed before any render: all 38,081 verts match the probed
+candidate at exactly 0.000000 displacement. Then the reef probes ran against the page as main.js
+boots it - 150 bodies, seam 0, interpen 1, underFloor 3 - identical to the in-memory numbers.
+The pre-relief pair survives only as `*.prelief.bak` on disk: assets/reef is git-ignored, so that
+backup IS the history. Budget: 12,416 -> 74,496 tris (6x) on one shared BufferGeometry (the 52
+instance clones share it - one upload, draw calls unchanged), bin 287 KB -> 1.6 MB, web proof only;
+the channel zip never sees this file, so no repackage was owed.
+
+**Ops learned.** (1) Baselines must settle to repeat, or they are load artefacts. (2) When matching
+meshes across a subdivision, the seam structure decides: joint (position, uv) identity, never position
+alone - and the two failed name predicates (material regex, node regex) before the shared-geometry uuid
+is the same lesson in page clothing: match the fact the renderer carries, not the label. (3) Across a
+density change, a shrinking vertex gap is resolution until proven motion - prove it by freezing the
+window the metric reads and measuring the movement there to the byte.
