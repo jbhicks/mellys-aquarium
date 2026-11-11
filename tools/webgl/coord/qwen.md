@@ -1710,3 +1710,43 @@ alone - and the two failed name predicates (material regex, node regex) before t
 is the same lesson in page clothing: match the fact the renderer carries, not the label. (3) Across a
 density change, a shrinking vertex gap is resolution until proven motion - prove it by freezing the
 window the metric reads and measuring the movement there to the byte.
+
+## 2026-11-10 (21:2x-22:0x) - what relief costs: +10,677,760 tris/frame and zero draw calls, measured twice - and the hero shot that first photographed a pebble
+
+**Why this was next.** The relief round shipped the geometry; clause 3's "smooth" is a measured claim, and 6x
+triangles on every rock in the ridge had to answer for it. Absolute frame counts would have been weak
+evidence - the tank is alive, fish and particles differ per boot, so my two runs reported whole-frame
+submissions of 30.0M and 34.9M with the SAME art. The honest instrument is the A/B against the exact bytes
+that shipped before, run twice.
+
+**The instruments that survive a background tab.** Two, and the first run taught me why the obvious one does
+not: `renderer.info` auto-resets on EVERY `render()` call, and the composer draws several passes plus a blit
+per frame - read naively you get the blit (a previous run reported "tris 1, calls 1"; that number was
+instrumentation, not the tank). So: one full composed frame's submissions read with `info.autoReset=false`
+around a single `composer.render()`, and CPU-side composed-frame wall time from 30 back-to-back synchronous
+renders. rAF fps was NOT counted at all: this is the agent's tab, Chromium clamps hidden-tab rAF to ~1 Hz,
+and `page.bringToFront()` is relay-blocked - a headless witness is law here, not laziness.
+
+**The A/B, from the bytes.** `pilot/reef_perf_hero_witness.js` measures the promoted reef, loads the
+`*.prelief.bak` pair IN MEMORY through a uri-repointed temp gltf (loading the .bak JSON against the promoted
+bin would read NEW bytes through OLD accessor windows - the quiet corruption the ignored tree invites),
+swaps all 52 instances, re-measures, restores. The deltas from two independent boots: **+10,677,760 tris,
++0 draw calls, CPU-side no higher (9.82 vs 10.60 ms; 10.28 vs 11.66 ms)**. The calls equality is the shared
+BufferGeometry law made visible: 52 clones draw ONE geometry, and swapping what it holds cannot change the
+call count - relief spends on the vertex pipeline, never on submissions. That is what "6x tris, still smooth"
+means in numbers.
+
+**The pebble lesson.** The first hero pick parked the camera 0.07 units from a pebble. The bug was scoring
+instances by `geometry.boundingBox x o.scale` - but the placement scale (`h/bh`, ~134x on the 4.4 u hero)
+lives on the PARENT group, not the mesh; mesh-level arithmetic silently loses a parent's transform. World
+boxes now come from transforming the 8 file-space bbox corners through `matrixWorld`, and the instrument
+REFUSES a hero under 1 world unit. A dry-mode arm (dataset flag before the script tag) validates the pick
+without grabbing or posting - after A's rock-scale fix re-aims the world, the re-check is free, and the
+posted evidence is never overwritten by a test. The close-up itself posted at 1920x1080, camera drift
+after restore 0.00000: `shots/B-reef-relief-hero.png` - the distance at which "incredibly low-poly" was
+seen is exactly the distance the relief was shot at. Eye's call, in the queue.
+
+**Ops laws.** (1) A placed instance has no world size until its parent chain is counted - match the fact the
+renderer carries, in world space, not the label or the local array. (2) Across a promotion, the pre-image
+is only as safe as its loader view: repoint the uri, never reinterpret the buffer. (3) Two boots, one
+delta: when the scene is alive, only differences against promoted bytes are repeatable evidence.
