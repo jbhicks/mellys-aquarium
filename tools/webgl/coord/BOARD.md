@@ -19,9 +19,10 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
 | what | value |
 |---|---|
-| serve.py :8081 | PID 14748 (slot A) |
-| serve.py :8091 | PID 48744 (slot B, from aquarium-qwen) |
-| shot_server :8082 | PID 19640 (shared) |
+| serve.py :8081 | PID 21316 (slot A duty, canonical tree, auto-reload; tree fast-forwarded to `8244c55` + ignored artifacts synced from B) |
+| serve.py :8091 | PID 32956 (slot B, from aquarium-qwen) |
+| brs sim :8665 | PID 3948 (slot A duty, canonical tree, `--build` auto package+reload — the ONE sim; :8666 retired 21:4x Nov 10, its zip was 3 h stale) |
+| shot_server :8082 | PID 50008 (shared) |
 | fleet | 7+ species; web GLBs now the decimated builds (`f1de4de`) — sync assets after any A artifact rebuild |
 
 ## Tasks
