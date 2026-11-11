@@ -1,0 +1,308 @@
+"""fish_topology_probe.py - the GLB-side fish gate (no browser, no Blender).
+
+WHY THIS EXISTS. The sheet-side gates (zip_verify_art: cells/corners/fill;
+sheet_gait/sheet_facing: direction) grade the FILM, but every film-grade fault
+this month - the spotfin ghost (open shell, spec-gloss-only material, BLACK
+diffuse), and 2026-11-10 "the humuhumu looks hollow" - was a fault of the
+MODEL that no GLB-side test could see before filming. This file is the check
+you run BEFORE pointing a camera at the fish.
+
+Gates per species (name stems of GLBs in --dir, *_webgl preferred):
+  solid    rays through the trunk hit an EVEN number of triangles (an open
+           shell gives odd parity; see the spotfin post-mortem). Boundary-edge
+           share of the trunk is reported alongside (thin sheets - fins - are
+           legitimately open, so the trunk band is what must close).
+  textured material carries pbrMetallicRoughness (a spec-gloss-only file loads
+           UNTEXTURED in the vendored GLTFLoader - spotfin fault 2)
+  ink      the base-colour texture's OPAQUE-pixel median luminance > 24
+           (spotfin's embedded diffuse was black: median 0, spotfin fault 3)
+  skin     COLOR_0 present (the wave's s parameter; the export law since the
+           two-layer rewrite). Missing = the studio has to synthesize s, and
+           the raw-sculpt path mis-finds the nose often enough to be argued
+           per species (fish_axis_probe), never per accident.
+
+Exit 0 = all pass. Exit 1 = at least one species failed a gate.
+Usage: python fish_topology_probe.py [stem ...] [--dir PATH] [--glb name...]
+"""
+import argparse
+import collections
+import io
+import json
+import os
+import struct
+import sys
+
+import numpy as np
+from PIL import Image
+
+COMP_DT = {5126: ('<f4', 4), 5125: ('<u4', 4), 5123: ('<u2', 2),
+           5122: ('<i2', 2), 5121: ('<u1', 1), 5120: ('<i1', 1)}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_DIR = os.path.normpath(os.path.join(HERE, '..', '..', 'fish-3d', 'build', 'gltf'))
+
+
+def parse_glb(path):
+    data = open(path, 'rb').read()
+    if data[:4] != b'glTF':
+        raise ValueError('not a glb')
+    off = 12
+    j = None
+    binbuf = None
+    while off < len(data):
+        clen, ctype = struct.unpack('<II', data[off:off + 8])
+        chunk = data[off + 8:off + 8 + clen]
+        if ctype == 0x4E4F534A:
+            j = json.loads(chunk)
+        elif ctype == 0x004E4942:
+            binbuf = chunk
+        off += 8 + clen
+    return j, binbuf
+
+
+def accessor(j, binbuf, idx):
+    a = j['accessors'][idx]
+    bv = j['bufferViews'][a['bufferView']]
+    start = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+    dtcode, _ = COMP_DT[a['componentType']]
+    nc = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
+    n = a['count']
+    dt = np.dtype(dtcode)
+    if a.get('normalized') and dt.kind in 'iu':
+        span = np.iinfo(dt).max
+    else:
+        span = None
+    stride = bv.get('byteStride', 0)
+    if stride and stride != dt.itemsize * nc:
+        elem_off = a.get('byteOffset', 0)
+        sdt = np.dtype({'names': ['pad', 'v'],
+                        'formats': [('u1', elem_off), (dt, (nc,))],
+                        'offsets': [0, elem_off], 'itemsize': int(stride)})
+        raw = np.frombuffer(binbuf, dtype=sdt, count=n, offset=bv.get('byteOffset', 0))
+        out = np.array(raw['v'], dtype=np.float64).reshape(n, nc)
+    else:
+        raw = np.frombuffer(binbuf, dtype=np.dtype((dt, (nc,))), count=n, offset=start)
+        out = np.array(raw.tolist(), dtype=np.float64).reshape(n, nc)
+    if span:
+        out = out / span
+    return out
+
+
+def first_prims(j, binbuf):
+    """(pos, idx, color0, material_index) per primitive that has POSITION."""
+    out = []
+    for g in j.get('meshes', []):
+        for p in g['primitives']:
+            if 'POSITION' not in p['attributes']:
+                continue
+            pos = accessor(j, binbuf, p['attributes']['POSITION'])
+            if 'indices' in p:
+                idx = accessor(j, binbuf, p['indices']).astype(np.int64).reshape(-1, 3)
+            else:
+                idx = np.arange(len(pos), dtype=np.int64).reshape(-1, 3)
+            col = None
+            if 'COLOR_0' in p['attributes']:
+                col = accessor(j, binbuf, p['attributes']['COLOR_0'])
+            out.append((pos, idx, col, p.get('material', None)))
+    return out
+
+
+def image_bytes(j, binbuf, material_idx):
+    m = j['materials'][material_idx]
+    mr = m.get('pbrMetallicRoughness', {})
+    tex = mr.get('baseColorTexture')
+    if not tex:
+        return None
+    src = j['images'][j['textures'][tex['index']]['source']]
+    if 'bufferView' in src:
+        bv = j['bufferViews'][src['bufferView']]
+        b = binbuf[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']]
+    elif 'uri' in src:
+        b = open(os.path.join(os.path.dirname(j.get('__path', '')), src['uri']), 'rb').read()
+    else:
+        return None
+    return b
+
+
+def trunk_filter(pos, idx, drop_pct=88):
+    """Faces whose three verts are all within the trunk height band (fins are
+    the extremes perpendicular to the body axis; body axis = longest extent)."""
+    ext = pos.max(axis=0) - pos.min(axis=0)
+    horiz = int(np.argmax(np.delete(ext, 1))) if ext[1] < max(ext[0], ext[2]) else 1
+    # cross-section height for fins is the Y axis on our loft exports
+    axis = 1
+    mid = 0.5 * (pos[:, axis].max() + pos[:, axis].min())
+    h = np.abs(pos[:, axis] - mid)
+    keep = h <= np.percentile(h, drop_pct)
+    f = keep[idx].all(axis=1)
+    return idx[f]
+
+
+def boundary_share(tris_pos, idx):
+    e = np.vstack([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]])
+    e = np.sort(e, axis=1)
+    cnt = collections.Counter(map(tuple, e))
+    boundary = sum(1 for v in cnt.values() if v == 1)
+    return boundary, len(cnt)
+
+
+def odd_parity(tri, axis=0, grid=None):
+    """Cast rays along `axis`; return (inside_frac, odd_share) over the trunk.
+    axis=0 (thickness) / axis=1 (height) cross the body perpendicular; axis=2
+    (nose-to-tail) is weak and only reported as context."""
+    if grid is None:
+        grid = 40 if len(tri) < 100000 else 20
+    u, v, w = {0: (1, 2, 0), 2: (0, 1, 2), 1: (0, 2, 1)}[axis]
+    pts = tri.reshape(-1, 3)
+    mn, mx = pts.min(axis=0), pts.max(axis=0)
+    us = np.linspace(mn[u] + 1e-4, mx[u] - 1e-4, grid)
+    vs = np.linspace(mn[v] + 1e-4, mx[v] - 1e-4, grid)
+    U, V = (x.ravel() for x in np.meshgrid(us, vs, indexing='ij'))
+    o = np.zeros((len(U), 3))
+    o[:, u] = U
+    o[:, v] = V
+    o[:, w] = mn[w] - 1.0
+    d = np.zeros(3)
+    d[w] = 1.0
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    e1, e2 = b - a, c - a
+    pvec = np.cross(d, e2)
+    det = np.einsum('tc,tc->t', pvec, e1)
+    ok = np.abs(det) > 1e-12
+    hits = np.zeros(len(U), dtype=np.int32)
+    CH = 32
+    for s0 in range(0, len(U), CH):
+        with np.errstate(divide='ignore', invalid='ignore'):
+            tvec = o[s0:s0 + CH, None, :] - a[None, :, :]
+            ub = np.einsum('mtc,tc->mt', tvec, pvec) / det
+            q = np.cross(tvec, e1[None, :, :])
+            vb = np.einsum('c,mtc->mt', d, q) / det
+            t = np.einsum('tc,mtc->mt', e2, q) / det
+            hits[s0:s0 + CH] = (ok & (ub >= 0) & (vb >= 0) & (ub + vb <= 1) & (t > 0)).sum(axis=1)
+    inside = hits > 0
+    odd = (hits % 2 == 1) & inside
+    return float(inside.mean()), (float(odd.sum()) / max(1, int(inside.sum())))
+
+
+def probe(path):
+    j, binbuf = parse_glb(path)
+    prims = first_prims(j, binbuf)
+    if not prims:
+        return {'error': 'no POSITION primitives'}
+    pos = np.vstack([p[0] for p in prims])
+    off = 0
+    allidx = []
+    for p in prims:
+        allidx.append(p[1] + off)
+        off += len(p[0])
+    idx = np.vstack(allidx)
+
+    fails = {}
+    notes = []
+
+    # --- solid -------------------------------------------------------------
+    bodyf = trunk_filter(pos, idx)
+    if len(bodyf) > 500:
+        tri = pos[bodyf]
+        ins_x, odd_x = odd_parity(tri, axis=0)
+        ins_y, odd_y = odd_parity(tri, axis=1)
+        bnd, tot = boundary_share(pos, bodyf)
+        # VERDICT uses thick-rays only (axis 0): rays enter through intact skin.
+        # The trunk cut that removes fins OPEN-S the top/bottom cross-section,
+        # so vertical-parity and the boundary count over filtered faces are
+        # reported for context but cannot fault a fish (calibration: healthy
+        # files read vert-odd 20-30% purely from the cut).
+        notes.append('trunk tris %d | thick-rays: %.0f%% in, %.0f%% odd-parity | (context: vert %.0f%% odd, boundary %.0f%%)'
+                     % (len(bodyf), 100 * ins_x, 100 * odd_x, 100 * odd_y, 100 * bnd / tot))
+        if ins_x < 0.25:
+            fails['solid'] = 'only %.0f%% of thick trunk rays hit anything (open shell)' % (100 * ins_x)
+        elif odd_x > 0.25:
+            fails['solid'] = '%.0f%% odd-parity thick rays - body is a hollow open mesh' % (100 * odd_x)
+    else:
+        fails['solid'] = 'trunk too small to certify (%d tris)' % len(bodyf)
+
+    # --- textured / ink ----------------------------------------------------
+    has_pbr = has_tex = False
+    ink = None
+    for mi_set in {p[3] for p in prims}:
+        if mi_set is None or 'materials' not in j:
+            continue
+        m = j['materials'][mi_set]
+        if 'pbrMetallicRoughness' in m:
+            has_pbr = True
+        if 'KHR_materials_pbrSpecularGlossiness' in m and not has_pbr:
+            notes.append('material %s is spec-gloss ONLY (vendored loader drops it)' % m.get('name', mi_set))
+        b = image_bytes(j, binbuf, mi_set)
+        if b:
+            has_tex = True
+            im = Image.open(io.BytesIO(b)).convert('RGBA')
+            a = np.asarray(im)
+            op = a[:, :, 3] > 127
+            if op.any():
+                lum = (0.2126 * a[:, :, 0] + 0.7152 * a[:, :, 1] + 0.0722 * a[:, :, 2])[op]
+                ink = float(np.median(lum))
+    if has_pbr and has_tex:
+        pass
+    else:
+        fails['textured'] = 'no pbrMetallicRoughness base colour texture'
+    if ink is None:
+        fails.setdefault('ink', 'no readable base colour image')
+    elif ink <= 24:
+        fails['ink'] = 'diffuse median luminance %.0f - BLACK texture (spotfin fault)' % ink
+    else:
+        notes.append('diffuse median lum %.0f' % ink)
+
+    # --- skin --------------------------------------------------------------
+    if all(p[2] is None for p in prims):
+        fails['skin'] = 'COLOR_0 missing - studio must synthesize s (argue per species)'
+    else:
+        col = np.vstack([p[2] for p in prims if p[2] is not None])
+        s = col[:, 0] if col.shape[1] >= 1 and col.max() <= 1.5 else None
+        if s is not None:
+            notes.append('COLOR_0 red range %.3f..%.3f' % (s.min(), s.max()))
+
+    return {'fails': fails, 'notes': notes,
+            'verts': len(pos), 'tris': int(sum(len(p[1]) for p in prims))}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('stems', nargs='*', help='species stems (file-stem prefix before .glb)')
+    ap.add_argument('--dir', default=DEFAULT_DIR)
+    ap.add_argument('--glb', action='append', default=[], help='explicit file(s) instead of stems')
+    a = ap.parse_args()
+
+    files = list(a.glb)
+    for stem in a.stems:
+        cand = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir)) if f.endswith('.glb')]
+        exact = {'%s_webgl.glb' % stem, '%s.glb' % stem}
+        pick = [c for c in cand if os.path.basename(c) in exact] or \
+               [c for c in cand if os.path.basename(c).startswith(stem)]
+        files.extend(pick) if pick else print('WARN: no GLB found for stem', stem)
+    if not files:
+        files = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir))
+                 if f.endswith('.glb') and not f.endswith('.bak')]
+
+    hard = 0
+    for f in files:
+        try:
+            r = probe(f)
+        except Exception as e:
+            print('%-28s ERROR %s' % (os.path.basename(f), e))
+            hard += 1
+            continue
+        if 'error' in r:
+            print('%-28s ERROR %s' % (os.path.basename(f), r['error']))
+            hard += 1
+            continue
+        status = 'PASS' if not r['fails'] else 'FAIL'
+        print('%-28s %s  tris %7d  %s' % (os.path.basename(f), status, r['tris'], '; '.join(r['notes'])))
+        for g, why in sorted(r['fails'].items()):
+            print('    %s: %s' % (g.upper(), why))
+            hard += 1
+    print('\ntopology gate:', 'OK' if hard == 0 else 'FAILED (%d)' % hard)
+    sys.exit(1 if hard else 0)
+
+
+if __name__ == '__main__':
+    main()

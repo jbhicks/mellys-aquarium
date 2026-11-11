@@ -43,6 +43,11 @@ arc stays closed (clean-room only).
 - Verdicts come from the rig: freeze (`pauseAll`) + A/B renders + pixel-depth
   probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled).
   Screenshots for the human via `grab()` → shot server.
+- **Every fish change passes `tools/webgl/pilot/fish_gate.py`** (the six-stage
+  list, per-fault history, and calibration numbers live in `pilot/GATES.md`:
+  GLB topology → axis → sheet facing → baked gait → zip contract → tone vs
+  photo). A sheet can be perfectly formed and still be the wrong fish — twice
+  measured, once at wireframe fill 8%, once as a mirrored wave in the PNG.
 - Witness list ("alive"): membrane/fin flutter, banked turns on `v·omega`
   (~31° cap), shadows ~9.5% depth, line-free frame — all ✅; caustics/specular
   audit pending on BOARD.

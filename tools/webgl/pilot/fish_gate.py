@@ -1,0 +1,59 @@
+"""fish_gate.py - one command: is a fish change GOOD? Run after ANY change to
+a fish GLB, skin, sheet, exporter, decimator, or the swim shader (see
+pilot/GATES.md for what each test catches and which incident minted it).
+
+Order = pipeline order, so a failure names the stage to fix:
+  1. topology  fish_topology_probe.py  - solid/textured/ink/COLOR_0 on the GLBs
+  2. axis      fish_axis_probe.py      - s-gradient vs the flip flag (whole fleet)
+  3. facing    sheet_facing_probe.py   - sheets filmed nose-right (whole fleet)
+  4. gait      sheet_gait_probe.py     - travelling wave not mirrored in PNGs
+  5. ship      zip_verify_art.py       - cells/corners/fill in the packaged zip
+  6. photo     fish_photo_fidelity.py  - tone vs each species' OWN photograph
+                                          (optional: --photo; slow)
+
+Usage: python fish_gate.py [stems...] [--photo] [--skip-zip]
+Exit 0 = every stage green (or absent for the given stems). Non-zero = the
+number of failed stages. Stages 2-4,6 are fleet-level: they always run whole.
+"""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+STAGES = [
+    ('topology', ['fish_topology_probe.py'], True),
+    ('axis',     ['fish_axis_probe.py'], False),
+    ('facing',   ['sheet_facing_probe.py'], False),
+    ('gait',     ['sheet_gait_probe.py'], False),
+    ('ship',     ['zip_verify_art.py'], False),
+    ('photo',    ['fish_photo_fidelity.py'], False),
+]
+
+
+def main():
+    argv = [a for a in sys.argv[1:]]
+    photo = '--photo' in argv
+    skip_zip = '--skip-zip' in argv
+    stems = [a for a in argv if not a.startswith('--')]
+
+    fails = []
+    for name, script, per_species in STAGES:
+        if name == 'photo' and not photo:
+            print('== %s: skipped (add --photo)' % name); continue
+        if name == 'ship' and skip_zip:
+            print('== %s: skipped (--skip-zip)' % name); continue
+        cmd = [sys.executable, os.path.join(HERE, script[0])]
+        if per_species and stems:
+            cmd += stems
+        print('== %s ==' % name)
+        r = subprocess.run(cmd, cwd=HERE)
+        if r.returncode != 0:
+            fails.append(name)
+            print('--> %s FAILED (exit %d)' % (name, r.returncode))
+    print('\nfish_gate: %s' % ('ALL GREEN' if not fails else 'FAILED STAGES: ' + ', '.join(fails)))
+    sys.exit(len(fails))
+
+
+if __name__ == '__main__':
+    main()
