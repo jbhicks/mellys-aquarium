@@ -425,6 +425,12 @@ const SPECIES = [
   // end. Because the raw path derives yaw AND the synthesised s from that same rule, one miss lands twice, and
   // this single flag cancels both. Do not "clean it up": removing it swims this fish tail-first.
   { id: 'butterfly', glb: 'copperband',  len: [3.6, 4.4], speed: [1.8, 2.6], group: [1, 2], school: 0.3,  band: [0.5, 4.2],  z: [-9, 5],   graze: 0.3,  herb: true, flip: true,
+    // PLACEHOLDER skin, and load-bearing: the copperband sculpt's material is
+    // KHR_materials_pbrSpecularGlossiness, which the vendored GLTFLoader logs
+    // "Unknown extension" and drops - so prep.map is NULL and this row is the
+    // fish's only texture. Remove it and the butterfly renders 80% near-black
+    // (measured 2026-11-11). Real fix is a GLB-side spec-gloss conversion or
+    // a dedicated skin round; until then, borrowed-but-plausible butterfly art.
     skin: '/tools/fish-3d/build/skins/ornate_butterfly_skin.png' },
   // NO flip: unlike butterfly, here the height rule and the anatomy AGREE (head at -Z, t:h 0.527 vs 0.221), so
   // the path already hands back correct geometry, and flip was a pure double-correction - it travelled tail-first
@@ -745,7 +751,15 @@ function makeFish(spec, prep, o) {
     uSpd: { value: 1.0 },
   };
   let skin = prep.map;
-  if (spec.skin && texLoader && !prep.map) {
+  if (spec.skin && texLoader) {
+    // A declared species skin OVERRIDES the GLB's embedded map: the tang
+    // family shares one sculpt (glb: 'yellow_tang') and each species wears
+    // its own skin file. The old guard was `&& !prep.map`, but the shared
+    // tang GLB carries its embedded yellow skin - so convict and achilles
+    // silently swam as yellow tangs ever since their rows were added
+    // (stage-7 render bands caught it: both rendered 98% yellow against
+    // 21% / 0% in their own refs, 2026-11-10; species with no map at all -
+    // spec-gloss sculpts - were the only ones the old guard served).
     skin = texLoader.load(spec.skin);
     skin.colorSpace = THREE.SRGBColorSpace;
     skin.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -758,10 +772,13 @@ function makeFish(spec, prep, o) {
     skin.offset.x = 1;
   }
   let mat;
-  if (prep.raw && prep.base) {
+  if (skin && prep.raw && prep.base) {
     // raw sculpt: use fishMaterial with the GLB's texture so injectFishShader
     // works on a MeshPhysicalMaterial base. Lights are added in bake mode.
-    mat = fishMaterial(prep.map, uniforms, !!spec.flip);
+    // `skin`, not `prep.map`: a raw sculpt may still be given a declared
+    // species skin (same override law as above; the fish material needs the
+    // texture assigned through fishMaterial so the shader's vMapUv exists).
+    mat = fishMaterial(skin, uniforms, !!spec.flip);
   } else if (skin) {
     mat = fishMaterial(skin, uniforms, !!spec.flip);
   } else {

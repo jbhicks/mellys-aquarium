@@ -43,7 +43,12 @@ TANK_BG = np.array([10, 74, 110])
 # fleet spec.id -> photo file stem (parrotfish sheet uses its own name, etc.)
 PHOTO_FOR = {
     'yellow': 'yellow_tang', 'convict': 'convict_tang', 'achilles': 'achilles_tang',
-    'humuhumu': 'humuhumu', 'parrot': 'parrotfish', 'butterfly': 'raccoon_butterfly',
+    'humuhumu': 'humuhumu', 'parrot': 'parrotfish',
+    # the fleet's 'butterfly' is the copperband sculpt WEARING THE ORNATE skin
+    # (stage-7 EXCESS caught the old raccoon mapping: render 39% blue vs
+    # raccoon photo 0.2%) - so grade it against the ornate photo. Identity
+    # of the sculpt itself remains an open art question (GATES.md).
+    'butterfly': 'ornate_butterfly',
     'moorish': 'moorish_idol', 'cleaner': 'cleaner_wrasse', 'saddle': 'saddle_wrasse',
     'puffer': 'stripebelly_puffer', 'anthias': 'anthias', 'ornate': 'ornate_butterfly',
     'spotfin': None,
@@ -166,14 +171,24 @@ def main():
             ratio = rb['medlum'] / max(1.0, pb['medlum'])
             if not 0.5 < ratio < 1.9:
                 fails.append('tone off (render %d vs photo %d, x%.2f) [no sheet]' % (rb['medlum'], pb['medlum'], ratio))
-        # HUE FAMILIES collapse-check against the valid photo, or against the
-        # SHEET when there is no photo (spotfin swam achromatic grey through a
-        # photo-only gate: no photo -> nothing to collapse against -> wrong OK).
-        ref = pb if (pb is not None and not photo_void) else (sb if sheet_path and pb is None else None)
-        if ref is not None and ref['medlum'] >= 55:
+        # HUE FAMILIES, both directions, against the valid photo — or against
+        # the SHEET when there is none or it is void (spotfin swam achromatic
+        # grey through a photo-only gate: nothing to collapse against -> wrong
+        # OK). COLLAPSE = a family the reference has vanishes (hollow-humu);
+        # EXCESS = the render is dominated by a family the reference barely
+        # has: the IMPOSTOR signature (convict and achilles both swam as plain
+        # yellow tangs — 98% yellow vs 21%/0% refs — through every file gate).
+        ref = pb if (pb is not None and not photo_void) else (sb if sheet_path else None)
+        if ref is not None:
+            # the medlum floor guards COLLAPSE only (black references cannot
+            # prove a family "should" be there); EXCESS is a render-side
+            # domination over ANY low family share and must fire against dark
+            # references too - the impostor painted over a black fish.
             for fam in ('blue', 'yellow', 'greenish'):
-                if ref[fam] > 0.04 and rb[fam] < 0.20 * ref[fam]:
+                if ref['medlum'] >= 55 and ref[fam] > 0.04 and rb[fam] < 0.20 * ref[fam]:
                     fails.append('colour collapse %s: ref %.1f%% -> render %.1f%%' % (fam, 100 * ref[fam], 100 * rb[fam]))
+                if ref[fam] < 0.05 and rb[fam] > 0.35:
+                    fails.append('colour EXCESS %s (impostor?): ref %.1f%% -> render %.1f%%' % (fam, 100 * ref[fam], 100 * rb[fam]))
         verdict = 'OK' if not fails else 'FAIL: ' + '; '.join(fails)
         if photo_void:
             verdict = 'REFERENCE VOID (photo mask black-dominant; tone-only) -> ' + verdict
