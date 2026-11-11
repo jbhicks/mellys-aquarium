@@ -200,6 +200,23 @@ def probe(path):
     fails = {}
     notes = []
 
+    # --- shards (spotfin ghost, 2026-11-10) --------------------------------
+    # A raw sculpt exported with >65535 verts arrives as a 16-bit-index TILE
+    # EXPLOSION: N meshes each capped at exactly 65532 verts, tiling ONE fish
+    # (the spotfin butterflyfish = 22 such tiles, 44 MB). A loader that takes
+    # the first mesh renders a single shard - the "ghost spotfin" swam as
+    # ~500 stray pixels for weeks. main.js now merges tiles (prepare), but a
+    # PIPELINE fish must still be one mesh: shard files belong in models/,
+    # never in build/gltf.
+    n_mesh = len(j.get('meshes', []))
+    capped = sum(1 for a in j.get('accessors', []) if a.get('count') == 65532)
+    if n_mesh > 1:
+        notes.append('%d meshes%s' % (n_mesh, ' (65532-tiled!)' if capped else ''))
+        if capped:
+            fails['shards'] = ('%d-mesh tile explosion (%d accessors capped at 65532 verts): '
+                               'single-mesh loaders render one shard only (spotfin ghost)'
+                               % (n_mesh, capped))
+
     # --- solid -------------------------------------------------------------
     bodyf = trunk_filter(pos, idx)
     if len(bodyf) > 500:

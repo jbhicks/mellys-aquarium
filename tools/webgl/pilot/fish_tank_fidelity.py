@@ -1,0 +1,185 @@
+"""fish_tank_fidelity.py - stage 7: the fish AS THE TANK RENDERS IT, vs its photo.
+
+WHY THIS EXISTS. Stages 1-6 grade the GLB file, the sheet PNG, the zip, and
+the sheet's tone vs photo. All of them passed while the LIVE humuhumu swam as
+a black shell: the studio material path (rig + ACES + emissive) is downstream
+of every artifact those probes can read. Measured 2026-11-10: photo 12.9%
+near-black / 5% blue vs tank render 33% / 0.0% - the film curve pushed the
+mid-tone blue lattice under the black floor and only bright yellow texels
+survived. A fish can be file-perfect and still render dead.
+
+CAPTURE (from the fleet page, any species in view): run pilot/capture_fish.js
+in the studio tab - it isolates each fleet species, frames it close, and POSTs
+'J-fish-<id>.png' to the shot server (tools/webgl/shot_server.py :8082).
+
+GATE per species (needs tools/webgl/shots/J-fish-<id>.png and the source photo):
+  tone   median luminance of the fish interior within a factor of the photo's
+  ink    near-black share not grossly above the photo's (the hollow-humu fault:
+         ratio > 2.2 AND absolute > 25%)
+  colour saturated hue families present in the PHOTO must not vanish from the
+         render (blue-in vs blue-out; the collapse of a whole colour family is
+         the "hollow/black shell" signature, a slight shift is just grading)
+Species without a usable photo (spotfin) or with a broken mask (flagged by
+fish_photo_fidelity) SKIP with a note - the photo is the reference, and a
+failed reference must not fault the art.
+
+Usage: python fish_tank_fidelity.py [id ...]      (default: all fleet ids)
+Exit 0 = every checkable fish consistent with its photo. 1 = at least one fault.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+SHOTS = os.path.join(ROOT, 'tools', 'webgl', 'shots')
+PHOTO_DIR = os.path.join(ROOT, 'tools', 'fish-photo', 'src')
+TANK_BG = np.array([10, 74, 110])
+
+# fleet spec.id -> photo file stem (parrotfish sheet uses its own name, etc.)
+PHOTO_FOR = {
+    'yellow': 'yellow_tang', 'convict': 'convict_tang', 'achilles': 'achilles_tang',
+    'humuhumu': 'humuhumu', 'parrot': 'parrotfish', 'butterfly': 'raccoon_butterfly',
+    'moorish': 'moorish_idol', 'cleaner': 'cleaner_wrasse', 'saddle': 'saddle_wrasse',
+    'puffer': 'stripebelly_puffer', 'anthias': 'anthias', 'ornate': 'ornate_butterfly',
+    'spotfin': None,
+}
+
+
+def bands(px):
+    r, g, b = px[:, 0], px[:, 1], px[:, 2]
+    mx, mn = px.max(-1), px.min(-1)
+    chroma = mx - mn
+    hue = np.degrees(np.arctan2(1.732 * (g - b), 2 * r - g - b + 1e-9)) % 360
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    return dict(
+        medlum=float(np.median(lum)),
+        dark=float((lum < 28).mean()),
+        blue=float(((hue > 180) & (hue <= 260) & (chroma > 40)).mean()),
+        yellow=float(((hue > 40) & (hue <= 70) & (chroma > 40) & (lum >= 28)).mean()),
+        greenish=float(((hue > 70) & (hue <= 180) & (chroma > 40)).mean()),
+        red=float(((hue < 40) | (hue > 310)).astype(float).__mul__(chroma > 40).mean()),
+    )
+
+
+def photo_pixels(stem, fidelity_ns):
+    path = os.path.join(PHOTO_DIR, stem + '.jpg')
+    if not os.path.exists(path) or fidelity_ns is None:
+        return None
+    try:
+        px = fidelity_ns['photo_subject'](path)
+        if px is None or len(px) < 500:
+            return None
+        px = px[~fidelity_ns['green_pixels'](px)]
+        return px if len(px) > 500 else None
+    except Exception:
+        return None
+
+
+def load_fidelity():
+    """Import fish_photo_fidelity for its photo mask (one mask law, one file),
+    swallowing its module-level report + sys.exit."""
+    import contextlib
+    import io
+    ns = {'__name__': 'fpf', '__file__': os.path.join(HERE, 'fish_photo_fidelity.py')}
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            exec(compile(open(ns['__file__']).read(), 'fish_photo_fidelity.py', 'exec'), ns)
+        except SystemExit:
+            pass
+    return ns
+
+
+def fish_pixels(name):
+    path = os.path.join(SHOTS, name + '.png')
+    if not os.path.exists(path):
+        return None
+    a = np.asarray(Image.open(path).convert('RGB')).astype(float)
+    fg = np.sqrt(((a - TANK_BG) ** 2).sum(-1)) > 90
+    lab, k = ndimage.label(fg)
+    if not k:
+        return None
+    sizes = ndimage.sum(fg, lab, range(1, k + 1))
+    big = int(np.argmax(sizes)) + 1
+    blob = lab == big
+    if blob.sum() < 3000:
+        return 'too-small:%d' % int(blob.sum())
+    inner = ndimage.binary_erosion(blob, iterations=6)
+    return a[inner]
+
+
+def main():
+    ids = [a for a in sys.argv[1:] if not a.startswith('--')] or sorted(PHOTO_FOR)
+    fid = load_fidelity()
+    hard = 0
+    print('%-10s %-42s %-42s %s' % ('species', 'TANK RENDER lum/dk/bl/yl/gr', 'PHOTO lum/dk/bl/yl/gr', 'verdict'))
+    for fid_name in ids:
+        stem = PHOTO_FOR.get(fid_name, fid_name)
+        if stem is None:
+            print('%-10s NO REFERENCE PHOTO - skipped (see GATES.md)' % fid_name)
+            continue
+        px = fish_pixels('J-fish-' + fid_name)
+        if px is None:
+            print('%-10s NO SHOT (run capture_fish.js on the studio page)' % fid_name)
+            hard += 1
+            continue
+        if isinstance(px, str):
+            print('%-10s shot fish too small (%s) - check capture framing' % (fid_name, px))
+            hard += 1
+            continue
+        ppx = photo_pixels(stem, fid)
+        if ppx is None:
+            print('%-10s photo %s.jpg unusable - skipped' % (fid_name, stem))
+            continue
+        rb, pb = bands(px), bands(ppx)
+        fmt = lambda b: '%4.0f %5.1f%% %5.1f%% %5.1f%% %5.1f%%' % (
+            b['medlum'], 100 * b['dark'], 100 * b['blue'], 100 * b['yellow'], 100 * b['greenish'])
+        # reference validity (same law as fish_photo_fidelity's "photo bottom too
+        # dark to ratio" + glare excludes): a mask dominated by black water or a
+        # median that is black water, proves nothing about the art.
+        if pb['dark'] > 0.40 or pb['medlum'] < 45:
+            print('%-10s %-42s %-42s REFERENCE VOID (photo mask %.0f%% black, medlum %.0f)'
+                  % (fid_name, fmt(rb), fmt(pb), 100 * pb['dark'], pb['medlum']))
+            continue
+        fails = []
+        # TONE is graded against the SHIPPED SHEET (stage 6 already certifies
+        # sheet-vs-photo by robust percentile ratio - a raw photo median from a
+        # backlit photo, moorish 61 vs its sheet 100, would fault correct art).
+        sheet_path = None
+        for cand in (stem, PHOTO_FOR.get(fid_name), fid_name):
+            if cand:
+                q = os.path.join(ROOT, 'images', 'fish', cand + '_r.png')
+                if os.path.exists(q):
+                    sheet_path = q
+                    break
+        if sheet_path:
+            sa = np.asarray(Image.open(sheet_path).convert('RGBA')).astype(float)
+            sb = bands(sa[:, :, :3][sa[:, :, 3] > 200])
+            sratio = rb['medlum'] / max(1.0, sb['medlum'])
+            if not 0.55 < sratio < 1.8:
+                fails.append('tone vs sheet off: render %d vs sheet %d (x%.2f)' % (
+                    rb['medlum'], sb['medlum'], sratio))
+            if rb['dark'] > max(0.25, 2.2 * sb['dark']):
+                fails.append('hollow-ink: render %.0f%% near-black vs sheet %.0f%%' % (100 * rb['dark'], 100 * sb['dark']))
+        else:
+            ratio = rb['medlum'] / max(1.0, pb['medlum'])
+            if not 0.5 < ratio < 1.9:
+                fails.append('tone off (render %d vs photo %d, x%.2f) [no sheet]' % (rb['medlum'], pb['medlum'], ratio))
+        # HUE FAMILIES only collapse-check against a valid photo
+        if not (pb['dark'] > 0.30 or pb['medlum'] < 55):
+            for fam in ('blue', 'yellow', 'greenish'):
+                if pb[fam] > 0.04 and rb[fam] < 0.20 * pb[fam]:
+                    fails.append('colour collapse %s: photo %.1f%% -> render %.1f%%' % (fam, 100 * pb[fam], 100 * rb[fam]))
+        verdict = 'OK' if not fails else 'FAIL: ' + '; '.join(fails)
+        print('%-10s %-42s %-42s %s' % (fid_name, fmt(rb), fmt(pb), verdict))
+        hard += len(fails)
+    print('\ntank fidelity gate:', 'OK' if hard == 0 else 'FAILED (%d)' % hard)
+    sys.exit(1 if hard else 0)
+
+
+if __name__ == '__main__':
+    main()

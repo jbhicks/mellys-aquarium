@@ -17,6 +17,7 @@
 // sand and caustic sheets (tools/fish-render/scenery/), lit by the reef rig.
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { mergeGeometries } from './vendor/BufferGeometryUtils.js';
 import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
@@ -505,18 +506,35 @@ function loadGLB(url) {
 // are conventioned nose=+Z. A raw downloaded sculpt carries no such data, so
 // it is re-axed here: longest extent -> Z, tallest -> Y, thinnest -> X.
 function prepare(gltf) {
-  let src = null;
-  gltf.scene.traverse((o) => { if (!src && o.isMesh) src = o; });
-  if (!src) throw new Error('no mesh in GLB');
+  const meshes = [];
+  gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  if (!meshes.length) throw new Error('no mesh in GLB');
+  let src = meshes[0];
   const geo = src.geometry;
   geo.computeBoundingBox();
   const bb0 = geo.boundingBox;
   const col = geo.attributes.color;
   if (!col) {
-    // raw sculpt: bake its world transform, then find the body axes
-    src.updateWorldMatrix(true, false);
-    const raw = geo.clone();
-    raw.applyMatrix4(src.matrixWorld);
+    // raw sculpt: bake its world transform, then find the body axes.
+    // Some downloaded sculpts arrive as a 65532-vertex TILE EXPLOSION (16-bit
+    // index splitting): the spotfin butterflyfish is 22 meshes tiling one
+    // fish. Taking the first mesh only put a single shard in the tank (the
+    // "ghost spotfin": ~500 rendered pixels, 2026-11-10). Merge every mesh.
+    let raw;
+    if (meshes.length > 1) {
+      const parts = meshes.map((o) => {
+        o.updateWorldMatrix(true, false);
+        const g = o.geometry.clone();
+        g.applyMatrix4(o.matrixWorld);
+        return g;
+      });
+      raw = mergeGeometries(parts);
+      if (!raw) throw new Error('mergeGeometries failed for ' + meshes.length + ' tiles');
+    } else {
+      src.updateWorldMatrix(true, false);
+      raw = geo.clone();
+      raw.applyMatrix4(src.matrixWorld);
+    }
     raw.computeBoundingBox();
     const size = raw.boundingBox.getSize(new THREE.Vector3());
     const order = [0, 1, 2].sort((a, b) => size.getComponent(a) - size.getComponent(b));
@@ -690,6 +708,18 @@ function fishMaterial(skin, uniforms, flip) {
     color: 0xfff6d8,
     transparent: false,
   });
+  // Self-lit, film-curve-exempt skin: the baked 2D art is the tone the fleet
+  // is graded against, and it is DISPLAYED RAW - no rig, no tone curve. The
+  // tank's ACES pass pushed the humuhumu's mid-tone blue lattice under the
+  // near-black floor (measured 2026-11-10: 26-33% near-black and 0.0% blue
+  // lit vs 12.9% / 5% in its own reference photo; yellow-only survival read
+  // as a hollow black shell). toneMapped=false keeps physical shading but
+  // exempts the film curve; a modest emissive share of the real texture
+  // lifts the night side. Numbers: dark 0.35 -> 0.026, medlum matches sheet.
+  mat.toneMapped = false;
+  mat.emissiveMap = skin;
+  mat.emissive = new THREE.Color(0xffffff);
+  mat.emissiveIntensity = 0.3;
   return injectFishShader(mat, uniforms, flip);
 }
 
@@ -841,13 +871,20 @@ async function boot() {
       dir: 1, cruise: spec.speed[0], school: spec.school,
     });
     fleet.push(bakeFish);
-    // bake mode: add lights so MeshStandardMaterial/MeshPhysicalMaterial
-    // render with proper illumination instead of black
-    const bakeLight = new THREE.AmbientLight(0xffffff, 0.6);
-    scene.add(bakeLight);
-    const bakeSun = new THREE.DirectionalLight(0xffffff, 0.8);
-    bakeSun.position.set(5, 10, 7);
+    // bake mode: mirror the TANK rig (water.js) rather than a bare sun+ambient.
+    // A 0.6+0.8 rig measured 24% near-black interior pixels vs 19% under the
+    // fleet values (2026-11-10 hollow-humu hunt): sheets filmed under it ran
+    // visibly darker than the same fish swimming in the tank.
+    const bakeSun = new THREE.DirectionalLight(0xfff2dc, 1.65);
+    bakeSun.position.set(6, 14, 8);
     scene.add(bakeSun);
+    const bakeFill = new THREE.DirectionalLight(0xbfe4ff, 0.6);
+    bakeFill.position.set(-8, 4, 6);
+    scene.add(bakeFill);
+    const bakeBounce = new THREE.DirectionalLight(0xffd9a8, 0.45);
+    bakeBounce.position.set(0, -6, 4);
+    scene.add(bakeBounce);
+    scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.72));
     paused = true;
     // frame the camera on the single fish; bake mode moves closer so the fish
     // fills the frame for maximum sprite-sheet resolution
