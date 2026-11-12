@@ -227,6 +227,36 @@ dead.
   no-op in a full tank (evict a non-target first), and window.__fleet is
   main-world only - page.evaluate sees an isolated context; all fleet surgery
   must go through addScriptTag.
+- MOORISH FULLY EXONERATED BY THE TRUE SIL MASK (2026-11-12). The re-grade the
+  raccoon entry above called for was run: fresh J pair, silcheck 227, and
+  `fish_gate moorish --photo` is ALL GREEN - render 63 lum / 1.1% dk / 17.0% yl
+  vs photo 61 / 14.6% / 17.7%. The "contrast collapse" that outlasted the
+  V-flip, the GLSL battery and the material theories was THE MASK, the same
+  luminance-coupled trap, exactly as its own GATES comment had logged
+  (44% ink vs 0% ink on the SAME frozen fish). NO asset change was needed or
+  made. Fleet-wide re-grade on honest masks (per-mesh-swap J pairs, all 14
+  species): every stage-7 OK - achilles stays REFERENCE VOID (black-dominant
+  photo mask, tone-only). The only real fault left standing was saddle.
+- SADDLE: THE SAME AUTHORED FLAT-CONTRAST FAULT, THE OPPOSITE FIX (2026-11-12,
+  shipped v0.25.11 build 11). The honest fleet re-grade left exactly one
+  stage-7 FAIL: "colour collapse orange: ref 10.0% -> render 0.2%". The sidecar
+  convicted before the rig did: the SAME gamma-0.62 family (here 0.62 + toe
+  0.30) - deterministic prep regen carries blue 22.9% / orange 5.6% where the
+  shipped skin reads 12.5 / 0.3. But the fix law is NOT copy-raccoon: the fault
+  here is CONTRAST, not erased ink (photo dk is 0.2% - there is no ink to
+  restore), so the sweep was a gamma ladder ABOVE 1 (re-stretch about the
+  median). Rig adjudication with the control law honored (e0 shipped skin
+  reproduced the session's J reading exactly): orange moves monotonically
+  0.2 -> 8.7 (preretone) -> 11.0 (g1.15) -> 12.2 (g1.40) across the photo's
+  10.0; winner g1.15 (blue 27.6 vs 23.5, best or/blue ratio, lowest excess).
+  Embedded container-verified (provenance = .precompress byte-identical), fresh
+  J re-grade OK (render 103 / 25.6 bl / 11.1 or vs photo 96 / 23.5 / 10.0),
+  sheets re-filmed at the fishcore amp law (0.538 / bob 0.012: 24f coverage
+  256-286k, turn 1073->695->204), baked 24x130x45, 24/24 distinct, mirror
+  1.0000, fringe 0.010, flutter COM 0.62 tail-ward, promoted; the fleet tone
+  table's new "genuinely CRUSHED g 1.096" flag carries its own VOID tag (18%
+  green-reef photo mask) - an eye hypothesis, not a work order.
+  `fish_gate saddle --photo` ALL GREEN, zip 62/0, deployed install ok.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was
