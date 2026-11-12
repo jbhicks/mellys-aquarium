@@ -278,6 +278,18 @@ dead.
   table's new "genuinely CRUSHED g 1.096" flag carries its own VOID tag (18%
   green-reef photo mask) - an eye hypothesis, not a work order.
   `fish_gate saddle --photo` ALL GREEN, zip 62/0, deployed install ok.
+- ORNATE: CLEARED UNCHANGED - AND THE SHEET-BLUE LINE GOT A FAMILY CONTROL
+  (2026-11-12). The next species round found no fault to fix: sidecar healthy
+  (gamma 1.4 tone-campaign chain, skin 178/5.6% dk/29.5 bl vs photo 180/4.7/
+  26.8), stage 7 OK, `fish_gate ornate --photo` ALL GREEN. Two numbers stayed
+  under eye verdict: render level 152 vs photo 180 (fleet's largest, gate-
+  tolerated) and sheet blue 7.0% vs photo 26.8%. The latter is NOT an art fault
+  - measured the same metric on every blue species' sheet: parrotfish -19.9pp
+  (human-blessed art), ornate -19.8, cleaner -12.9, anthias -6.4, non-blue
+  species 0.0: the ACES bake pass strips highlight-region blue at a rate that
+  scales with the photo's blue. A sheet whose blue delta sits on that line is
+  structural; one far off it (say < -30pp on a blue fish) is an art suspect.
+  Evidence: shots/E-ornate-evidence{,2}.png.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was
