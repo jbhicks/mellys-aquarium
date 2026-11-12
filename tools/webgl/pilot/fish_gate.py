@@ -5,11 +5,17 @@ pilot/GATES.md for what each test catches and which incident minted it).
 Order = pipeline order, so a failure names the stage to fix:
   1. topology  fish_topology_probe.py  - solid/textured/ink/COLOR_0 on the GLBs
   2. axis      fish_axis_probe.py      - s-gradient vs the flip flag (whole fleet)
+  2b eyefacing fish_eye_facing_probe.py - the EYE in the skin must sit at s~0
+          (file-space anatomy; catches authored-s inversions the axis probe can
+          only note - the puffer fault, 2026-11-12)
   3. facing    sheet_facing_probe.py   - sheets filmed nose-right (whole fleet)
   4. gait      sheet_gait_probe.py     - travelling wave not mirrored in PNGs
   5. ship      zip_verify_art.py       - cells/corners/fill in the packaged zip
   6. photo     fish_photo_fidelity.py  - tone vs each species' OWN photograph
                                           (optional: --photo; slow)
+  7. tank      fish_tank_fidelity.py   - render vs photo, true-SIL masks
+  7b holes     render_holes_probe.py   - decimation-dust see-through in the J
+          render (the tang shell fault the human eye found, 2026-11-12)
 
 Usage: python fish_gate.py [stems...] [--photo] [--skip-zip]
 Exit 0 = every stage green (or absent for the given stems). Non-zero = the
@@ -24,11 +30,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STAGES = [
     ('topology', ['fish_topology_probe.py'], True),
     ('axis',     ['fish_axis_probe.py'], False),
+    ('eyefacing', ['fish_eye_facing_probe.py'], False),
     ('facing',   ['sheet_facing_probe.py'], False),
     ('gait',     ['sheet_gait_probe.py'], False),
     ('ship',     ['zip_verify_art.py'], False),
     ('photo',    ['fish_photo_fidelity.py'], False),
     ('tank',     ['fish_tank_fidelity.py'], True),
+    ('holes',    ['render_holes_probe.py'], True),
 ]
 
 

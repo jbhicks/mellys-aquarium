@@ -31,6 +31,21 @@ top/bottom cross-section (healthy files read 20-30% odd on top-view purely
 from the cut), and decimation inflates boundary-edge counts without changing
 the visual verdict. The old probe that graded on those axes faked RED verdicts;
 thick-rays are the honest axis.
+- SEE-THROUGH, RENDER SIDE - DUST LAW (2026-11-12, minted by the human eye:
+  "clipped or occluded/seethrough areas" on the yellow tang). The true-SIL mask
+  is geometry coverage itself, so enclosed BACKGROUND pixels are exactly what
+  the viewer sees the tank through. Calibration: nine fish read 0.00% / 0 holes;
+  the tang-family shell (yellow/convict/achilles share one decimated `*_webgl`
+  GLB) reads 1.27% across 1781 holes of <=64 px each - DECIMATION DUST, the
+  hollow-humu fault class, still live in the fleet's last decimated copy (the
+  GLB-side thick-ray law already had it at 7-8% odd; the projection onto the
+  filmed angle is what finally bites). Discriminator: torn shells make THOUSANDS
+  of tiny holes; tall fins enclosing ONE big gap (anthias 4 comps, the ladder
+  sail lesson again) is anatomy, not damage. Fail >50 holes <=64 px. Fix owner:
+  re-export the tang shell un-decimated (the humuhumu_webgl precedent - decimate
+  measured tearing 16-33%) and re-film the three tang-family sheets.
+  spotfin (221 dust + one 44k-px fin gap) is the gate's first WATCH item: verify
+  by eye before tuning the law toward or away from it.
 - FILENAME LAW - GRADE THE FILE THE STUDIO LOADS (2026-11-12). `fish_gate
   puffer` FAILED stage 1: "puffer_fish.glb, 9 meshes 65532-tiled, COLOR_0
   missing". That file is the RETIRED first-generation sculpt in `models/` -
@@ -60,6 +75,38 @@ thick-rays are the honest axis.
   nose argument lives in stage 2, which measures what the renderer does not.
   copperband PASSes: 3.7k tris, solid, diffuse lum 197; fish_gate butterfly
   --photo ALL GREEN end to end (its first full run ever).
+
+## Stage 1b — ANATOMICAL FACING (file space).  `fish_eye_facing_probe.py`  [NEW 2026-11-12, minted by the human eye]
+
+The human watched the puffer verdict row and said: tail in front, eldritch. No
+existing stage could see that, and here is why: `sheet_facing_probe` measures
+silhouette rise (anatomy-confounded - sail/fork body plans), the ladder A/B
+grades the metric against CONSTRUCTION, and the construction law reads
+"COLOR_0 s=0 end -> screen right" - it ASSUMES authored s equals the true nose.
+The puffer's authored `s` is exactly what was broken, so every existing
+instrument graded the lie. The axis probe even SAW the disagreement ("shape rule
+says nose -Z, authored s says +Z") and poked the wrong suspect.
+This stage reads the ANATOMY: locate the eye in the species skin PNG (dark,
+compact, round, eye-sized blob in the opaque region), map its pixel to the
+vertices that carry that UV, and demand `s@eye` small - the eye is on the head,
+and s=0 must be the head end for the wave law to travel face-first.
+Fleet verdict (2026-11-12): OK 7 (achilles/anthias/cleaner/convict/raccoon/
+yellow 0.09-0.17), AMBIGUOUS 1 (humuhumu 0.28 - threshold edge, and the human
+HAS watched humu swim forward), INVERTED 1 (PUFFER 0.82 - face painted at the
+s=1 end: fish travels tail-first and EVERY filmed sheet is mirror art), no
+verdict 6 (eye not found - detector TODO for bright-ringed eyes: moorish,
+ornate, parrot, saddle, spotfin). Instrument honesty notes: the wave lives in
+COLOR_0.**g** (red channel is 0.000..0.000 in every file - the topology probe's
+red-range note had been vacuous fleet-wide, same class of bug this round caught
+three times); the image-space eye-centroid metric FAILED calibration (controls
+read the same side) and is deprecated - file space is the honest axis.
+Consequences to fix: (1) `stripebelly_puffer.glb` s is authored inverted -
+RE-BAKE s (or the export step that authors it), then RE-FILM puffer sheets -
+the facing probe's 61% FILMED-BACKWARD flag was RIGHT all along, voided by an
+instrument that shared the broken premise; moorish carries the same -Z shape
+note and must settle via this probe once its eye is found. A stage-3 LEFT flag
+on a species whose s-vs-eye test is INVERTED is CONFIRMED by construction-law
+agreement, not voided - void only when the ladder was built on intact premises.
 
 ## Stage 2 — AXIS (GLB vs studio config).  `fish_axis_probe.py`
 
