@@ -30,6 +30,19 @@ rest of the unflagged fleet - is art the human has watched swimming forward. The
 do not, this file is wrong and says so rather than naming species. The prediction being tested: humuhumu and
 spotfin read nose-LEFT, the other eleven nose-RIGHT.
 
+WHAT THIS FILE CANNOT DO, MEASURED 2026-11-12. It named anthias, puffer and saddle "FILMED BACKWARD", and the
+prediction (humuhumu, spotfin) did not match - which is this file's own stated warning condition. Resolved by
+`sheet_facing_ladder.py` + `facing_ladder_driver.js`, which grade the SAME rise+contact metric on a rig ladder whose
+facing is fixed by CONSTRUCTION (the shipped film law, unflipped fish, COLOR_0 nose at local +Z -> screen right) with
+the gait averaged the way sheets are. On construction-RIGHT ladders the metric still read anthias LEFT (52%),
+puffer LEFT (63%) and saddle LEFT, and the contact metric FLIPPED SIGN between the ladder and the sheet for puffer
+and saddle - two renders of one fish disagreeing with each other. The three sheet flags are ANATOMY CONFOUNDS, not
+art faults, and no sheet is backward. The rise discriminator fails on fish whose head is blunt/rounded and whose
+tail carries tall soft fins (anthias's deep fork, puffer's sail dorsal-anal pair): a fin sheet reaching full height
+in a couple of pixels is the tang's lunate tail, not a law of fish.
+Treat a left-flag from this file as UNVERDICTED until the ladder confirms it on a construction-right render.
+The butterfly flag (margin 0.0%, cont saturated at 1.000 on its 26-px cell) is a resolution artifact, not a reading.
+
 usage: sheet_facing_probe.py [--frames]
 """
 import os

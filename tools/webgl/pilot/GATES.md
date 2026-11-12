@@ -47,6 +47,27 @@ its mirror). Control-calibrated on human-confirmed-forward species; refuses to
 name fish if its control fails. Catches: sheets filmed while the flag was
 wrong — a runtime flag fix cannot edit a PNG (humuhumu/spotfin 24f sheets were
 backward ART, `b459b94`/`73308e9` era).
+- THE FACING FLAG IS NOT SELF-SUFFICIENT - LADDER A/B LAW (2026-11-12). The
+  probe flagged anthias (49%), puffer (61%), saddle (3%) and butterfly (0.0%,
+  degenerate) as FILMED BACKWARD, contradicting its own prediction - its stated
+  warning condition. Settled without the eye by `pilot/sheet_facing_ladder.py` +
+  `pilot/facing_ladder_driver.js`: film 24 ALPHA-MASK frames of the same fish
+  through the SHIPPED driver law (whose yaw line + the COLOR_0 nose proof make
+  the render's facing right BY CONSTRUCTION for unflipped species), gait-averaged
+  exactly like a sheet, and grade that with the probe's metric verbatim. A
+  construction-RIGHT render reading "backward" convicts the metric. Controls
+  honored: yellow_tang and raccoon ladders both read right (4%/51%). Result:
+  anthias is an anatomy confound (ladder reads left at the SAME margin, 52% vs
+  sheet 49% - a deep forked tail reaches half-height slowly, like a head); puffer
+  and saddle are void for the stronger reason (rise reproduces on the ladder at
+  matched margins AND the contact metric FLIPS SIGN between the two readings of
+  the same fish); butterfly's 26-px cell saturates the contact metric (1.000) -
+  resolution artifact, not a reading. NO sheet is backward; none re-filmed.
+  The batch law stands as the structural proof behind it: every suspect sheet was
+  filmed through ONE driver with ONE nose proof, which cannot bake two sheets
+  forward and two backward - when the metric splits such a batch, the split is
+  body plans, not orientations. Rule: a stage-3 LEFT flag ships NOTHING until the
+  ladder confirms it on a construction-right render.
 
 ## Stage 4 — GAIT (sheet art).  `sheet_gait_probe.py`
 
