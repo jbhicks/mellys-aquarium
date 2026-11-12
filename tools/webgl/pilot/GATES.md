@@ -192,6 +192,41 @@ dead.
   (lum 188 vs 190, blue 7.5% vs 5.7%, yellow 27.0% vs 26.4%). The remaining
   fleet-table "genuinely WASHED g 0.219" flag on spotfin carries its own
   reliability tag (44% glare mask) - an eye hypothesis, not a work order.
+- RACCOON: THE INK ERASER WAS AUTHORED, NOT THE MATERIAL - AND THE OLD SIL
+  MASKS WERE FAKES (2026-11-12, shipped v0.25.10 build 10). Stage-7 grew its
+  raccoon PHOTO_FOR row ("no photo OK" had been a blind gate) and the round
+  opened with a 5-candidate (diffuse, emissive, clearcoat) rig sweep: NO
+  candidate restored a single dark pixel (0.0-0.1% dk). But the sweep itself
+  was first measured against a FAKE mask: the "-sil" companions were produced
+  by renderer.overrideMaterial, which silently no-ops on these custom-shader
+  fish - byte-checked (the "SIL" centre pixel was [124,90,31] fish-colour,
+  150k unique colours; one was 4 unique = the empty-scene restore bug). All
+  those frames' masks were the luminance-coupled colour-difference mask that
+  eats the fish's own near-black texels - THE MOORISH TRAP, MEASURED. TRUE SIL
+  LAW: per-mesh material swap to white MeshBasicMaterial + an in-pixel centre
+  readback check (227,227,227 = white through the ACES pass) before the POST.
+  The honest mask then exonerated the SHIPPED raccoon render entirely (96 lum,
+  orange/yellow near the photo; stage 7 OK) - and the real fault sat in the
+  skin bytes: the shipped gamma-0.62 retone had lifted the mask stripes above
+  the 28-unit floor (skin dark 0.1% vs the pre-retone 6.2% at the SAME median
+  116). Fix chain, adjudicated on the rig with the control law (shipped skin
+  must reproduce the session's own J reading - it did): prep_fish_skin regen
+  of the pre-retone bytes (deterministic, --nose right per sidecar), then a
+  live texture-patch sweep of toe/gain curves; winner = toe 0.5 (render dark
+  7.6% vs photo 8.1%) + white-pinned gain 1.30 (render lum 98 = photo 98,
+  orange 21.2 vs 34.7, yellow 47.6 vs 48.8). Blue residual (5.6% vs photo
+  0.2%) is invariant under every candidate - the rig's cool wash, same class
+  as spotfin's (a family the gate tolerates is authored only when it FAILS).
+  Embedded via glb_replace_image (provenance = .pretow bytes identical), J
+  re-grade OK, sheets re-filmed (family gait 0.615/0.012, cell 105x88, sheet
+  lum 110 == live render lum 110, flutter whip COM 0.60 tail-ward - voiding
+  the gait stage's old NOSE accusation), promoted, deployed. Fleet note:
+  dark-ink stage-7 rows recorded BEFORE the true-SIL law are suspect - moorish
+  and every other "0.0% dark" re-grades under per-mesh-swap masks next.
+  Harness laws learned the hard way: MAX_FISH=18 makes spawnSchool a silent
+  no-op in a full tank (evict a non-target first), and window.__fleet is
+  main-world only - page.evaluate sees an isolated context; all fleet surgery
+  must go through addScriptTag.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was

@@ -50,6 +50,9 @@ PHOTO_FOR = {
     # of the sculpt itself remains an open art question (GATES.md).
     'butterfly': 'ornate_butterfly',
     'moorish': 'moorish_idol', 'cleaner': 'cleaner_wrasse', 'saddle': 'saddle_wrasse',
+    # 2026-11-12: raccoon was NEVER in this table - stage 7 printed "no photo OK"
+    # for a render with 0.0% dark ink. A missing row is a blind gate, not a pass.
+    'raccoon': 'raccoon_butterfly',
     'puffer': 'stripebelly_puffer', 'anthias': 'anthias', 'ornate': 'ornate_butterfly',
     # the NOAA PD shot was rejected by measurement (mask = reef sprawl, fill
     # 0.38); adopted 2026-11-11: Cuba / Animalandia GPL - clean subject blob
