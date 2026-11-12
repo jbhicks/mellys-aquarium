@@ -31,6 +31,35 @@ top/bottom cross-section (healthy files read 20-30% odd on top-view purely
 from the cut), and decimation inflates boundary-edge counts without changing
 the visual verdict. The old probe that graded on those axes faked RED verdicts;
 thick-rays are the honest axis.
+- FILENAME LAW - GRADE THE FILE THE STUDIO LOADS (2026-11-12). `fish_gate
+  puffer` FAILED stage 1: "puffer_fish.glb, 9 meshes 65532-tiled, COLOR_0
+  missing". That file is the RETIRED first-generation sculpt in `models/` -
+  main.js (GLB map, L495) has pointed id `puffer` at `build/gltf/
+  stripebelly_puffer.glb` since the loft re-bake. The stem search missed the
+  loft file (prefix rule) and the raw-sculpt fallback - minted to unmask the
+  spotfin ghost - resurrected the superseded generation and convicted it. The
+  shipping GLB PASSES the identical probe (333k tris, solid, COLOR_0 present).
+  Fix: the probe's stem resolution consults the renderer's OWN `const GLB` map
+  in main.js first (single source of truth, same law as the axis probe reading
+  the flip flags); the models/ fallback survives only for stems the map does
+  not name. A gate verdict against an unloaded file is no verdict at all.
+- THE MAP HAS TWO KEYS AND RAW IS A CLASS, NOT A FAULT (same round). Butterfly
+  FAILED the first cut of that fix twice over: (1) the gate passes SPECIES IDs
+  and the GLB map is keyed by GLB NAME - id `butterfly` is loaded as
+  `copperband` - so id indirection must be resolved through the SPECIES table
+  too, or the stem falls through to the fallback; (2) the fallback's SUBSTRING
+  rule then dragged in `spotfin_butterflyfish_-_chaetodon_ocellatus.glb`, the
+  retired 22-mesh ghost, so a stem search that must name ONE file is a PREFIX
+  search. With resolution correct, copperband's remaining flag was COLOR_0
+  missing - and that is its DECLARED DESIGN: the raw path in main.js (L533
+  "a raw downloaded sculpt carries no such data") synthesises s and derives yaw
+  from the same cross-section rule, with flip:true as the measured thickness
+  correction (raw_nose_anatomy: t:h 0.245 vs 0.482). A stage-1 gate may not
+  convict a mapping it designed: mapped-under-models/ files are RAW class, where
+  COLOR_0-absent alone is a note and solid/textured/ink still bite hard. The
+  nose argument lives in stage 2, which measures what the renderer does not.
+  copperband PASSes: 3.7k tris, solid, diffuse lum 197; fish_gate butterfly
+  --photo ALL GREEN end to end (its first full run ever).
 
 ## Stage 2 — AXIS (GLB vs studio config).  `fish_axis_probe.py`
 
@@ -83,6 +112,15 @@ Runs against `tools/sim/web/aquarium.zip`:
 - `opacity` — **every cell's** 4 corners transparent (sheet-corner checks prove nothing — boxes round, v0.25.3);
 - `fill` — every cell ≥0.35 of its own bbox (the spotfin ghost passed cells+corners and was 8% fill; healthy min 0.374).
 - plus byte-identity of zip sheets vs `images/fish/` (the "stale copy looks exactly like a regression" law).
+- CLOSURE LAW - EVERY FISH PNG IS CATALOG-OWNED (2026-11-12). `zip_verify_art`
+  now FAILS the ship on any `images/fish/*.png` whose stem (minus `turn_`,
+  `_r/_l`) is not a catalog file in main.brs. Minted by the dead-art find: 10
+  6f-era sheets (`yellow`, `parrot`, `achilles`, `convict`, `butterfly` short
+  stems - the generation that predates the `_tang` renames) rode in the shipped
+  zip while the channel never loaded them; `butterfly_r.png` was 630px,
+  violating the 24f contract, and nobody's test noticed because every check
+  iterated the catalog. Retired via `git rm` (bytes archived); zip re-verified
+  52/0 with the check live. No manifest bump: no LOADED byte changed.
 
 ## Stage 6 — TONE vs REALITY (opt-in `--photo`).  `fish_photo_fidelity.py`
 
@@ -308,6 +346,30 @@ dead.
   LUMINANCE PERCENTILE SHIFTS, not dark% against a fixed floor; the floor only
   means anything for fish whose photo histogram straddles it.
   Evidence: shots/E-{convict,achilles}-evidence{,2}.png.
+- FINAL SIX (YELLOW, PARROT, PUFFER, ANTHIAS, CLEANER, BUTTERFLY): ALL GREEN,
+  AND THE TOPOLOGY GATE CAUGHT BY GRADING UNLOADED FILES TWICE IN ONE ROUND
+  (2026-11-12). Every `fish_gate <id> --photo` now ALL GREEN, no asset change
+  to any of the six; band maps hold the fleet lines (yellow sheet yl 98.4 vs
+  photo 88 authored-saturation family; parrot sheet -19.9pp = the blessed
+  sheet-blue anchor; anthias cleaner puffer all within gate tolerance). Two
+  stage-1 FAILs were instrument faults, now law (see Stage 1 FILENAME LAW):
+  puffer's tile-explosion verdict convicted the RETIRED `puffer_fish.glb`, not
+  the shipping loft; butterfly's substring fallback dragged in the spotfin
+  ghost AND demanded authored COLOR_0 from a declared raw path (the renderer
+  synthesises s by design - nose/flip is stage-2 raw_nose_anatomy's job). Both
+  shipping files PASS (copperband 3.7k tris solid/textured; stripebelly 334k).
+  PUFFER [HIGHLIGHTS MUTED] adjudicated STRUCTURAL by the dark-floor percentile
+  law: sheet p95 167 = photo p95 167 (ratio 1.00) - nothing was muted, the fish
+  is simply low-contrast beige; eye residual only. DEAD-ART RETIREMENT: the
+  zip carried 10 sheets the catalog cannot load (6f-era `achilles/convict/
+  parrot/yellow/butterfly` short stems, one 24f-illegal at 630px); `git rm`'ed
+  (bytes archived to %TEMP%\dead_art_generation_era), zip rebuilt, and
+  `zip_verify_art` gained a two-sided CLOSURE LAW: every fish PNG in tree AND
+  zip must be catalog-owned. No manifest bump / redeploy - no loaded byte
+  changed; v0.25.11 b11 art on the stick is byte-identical to the new zip.
+  Evidence: shots/E-{yellow,parrot,puffer,anthias,cleaner}-evidence{,2}.png,
+  E-butterfly-evidence.png (render vs the ornate photo it borrows), pile
+  shots/E-verdicts-finalsix-2026-11-12.png.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was

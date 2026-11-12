@@ -29,6 +29,7 @@ import collections
 import io
 import json
 import os
+import re
 import struct
 import sys
 
@@ -40,6 +41,48 @@ COMP_DT = {5126: ('<f4', 4), 5125: ('<u4', 4), 5123: ('<u2', 2),
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DIR = os.path.normpath(os.path.join(HERE, '..', '..', 'fish-3d', 'build', 'gltf'))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+
+
+def studio_glb_map():
+    """The renderer's OWN id -> GLB table (const GLB in tools/webgl/main.js).
+
+    THE FILENAME LAW (2026-11-12): the topology probe must grade the file the
+    studio actually loads, not the file a fuzzy stem search finds first. When
+    `fish_gate puffer` named the 9-mesh tile explosion it was reading the
+    superseded raw sculpt models/puffer_fish.glb - the studio override has
+    pointed id 'puffer' at build/gltf/stripebelly_puffer.glb since the loft
+    re-bake (main.js), and stripebelly_puffer.glb PASSES the same probe. The
+    raw-sculpt fallback below stays (it once unmask'd spotfin's tile explosion),
+    but a studio-mapped stem must never fall through to a retired generation.
+    """
+    try:
+        src = open(os.path.join(ROOT, 'tools', 'webgl', 'main.js'), encoding='utf-8').read()
+    except OSError:
+        return {}
+    blk = re.search(r'const GLB = \{(.*?)\n\};', src, re.S)
+    if not blk:
+        return {}
+    out = {}
+    for k, path in re.findall(r"(\w+):\s*'([^']+\.glb)'", blk.group(1)):
+        out[k] = os.path.normpath(os.path.join(ROOT, path.lstrip('/').replace('/', os.sep)))
+    # SPECIES ids reach the map THROUGH the glb key (id 'butterfly' is loaded as
+    # glb 'copperband'), and the gate hands us ids - resolve the indirection or
+    # butterfly falls back to a substring hunt that drags in retired sculpts.
+    for sid, glb in re.findall(r"\{\s*id:\s*'(\w+)',\s*glb:\s*'(\w+)'", src):
+        if glb in out and sid not in out:
+            out[sid] = out[glb]
+    return out
+
+
+def is_raw_sculpt(path):
+    """Studio-mapped files under fish-3d/models/ are DECLARED raw sculpts: the
+    renderer knows it synthesises their s and sets flip by argument (raw path in
+    main.js), so stage-1 may not demand authored COLOR_0 from them - that law is
+    argued per species in stage 2 (raw_nose_anatomy), which the renderer never
+    measures, so it cannot be circular there. All other stage-1 laws (solid,
+    textured, ink) still bite."""
+    return (os.sep + 'models' + os.sep) in path
 
 
 def parse_glb(path):
@@ -290,17 +333,29 @@ def main():
     a = ap.parse_args()
 
     files = list(a.glb)
+    raw_files = set()
     models_dir = os.path.normpath(os.path.join(HERE, '..', '..', 'fish-3d', 'models'))
+    studio = studio_glb_map()
     for stem in a.stems:
+        if stem in studio:
+            mapped = studio[stem]
+            if os.path.exists(mapped):
+                files.append(mapped)
+                if is_raw_sculpt(mapped):
+                    raw_files.add(mapped)
+                continue
+            print('WARN: studio maps %s to %s but it is MISSING on disk - falling back to filename search' % (stem, mapped))
         cand = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir)) if f.endswith('.glb')]
         exact = {'%s_webgl.glb' % stem, '%s.glb' % stem}
         pick = [c for c in cand if os.path.basename(c) in exact] or \
                [c for c in cand if os.path.basename(c).startswith(stem)]
         if not pick and os.path.isdir(models_dir):
             # raw sculpts live outside build/gltf (spotfin's tile-explosion file
-            # hid there for weeks from every file-level gate)
+            # hid there for weeks from every file-level gate). PREFIX, not
+            # substring: 'butterfly' in 'spotfin_butterflyfish_-_...' is how one
+            # gate came to judge a retired ghost (2026-11-12).
             pick = [os.path.join(models_dir, f) for f in sorted(os.listdir(models_dir))
-                    if f.endswith('.glb') and stem in f]
+                    if f.endswith('.glb') and f.startswith(stem)]
         files.extend(pick) if pick else print('WARN: no GLB found for stem', stem)
     if not files:
         files = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir))
@@ -318,6 +373,14 @@ def main():
             print('%-28s ERROR %s' % (os.path.basename(f), r['error']))
             hard += 1
             continue
+        if f in raw_files and set(r['fails']) == {'skin'}:
+            # declared raw path: s is synthesised by the renderer BY DESIGN, and
+            # the nose choice is argued per species in stage 2 (raw_nose_anatomy)
+            # - which measures what the renderer never does, so it is the honest
+            # home for that verdict. Solid/textured/ink still bite on raw files.
+            r['notes'].append('COLOR_0 absent on a DECLARED RAW path - s synthesised by main.js; '
+                              'nose/flip argued by stage-2 raw_nose_anatomy (butterfly lesson 2026-11-12)')
+            r['fails'] = {}
         status = 'PASS' if not r['fails'] else 'FAIL'
         print('%-28s %s  tris %7d  %s' % (os.path.basename(f), status, r['tris'], '; '.join(r['notes'])))
         for g, why in sorted(r['fails'].items()):

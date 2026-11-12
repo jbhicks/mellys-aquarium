@@ -152,6 +152,33 @@ for f in sorted(want):
             gate += 1
 if HELD_OUT:
     print('held out of the tank by speciesHeldOut(): %s' % ', '.join(sorted(HELD_OUT)))
+# CLOSURE LAW (2026-11-12): every PNG in images/fish must be catalog-owned -
+# its stem (minus turn_ and _r/_l) in CATALOG. The zip-vs-tree loop above is
+# deliberately tolerant of unknown files (visitor art), and that tolerance is
+# how 10 dead 6f-era sheets (yellow/parrot/achilles/convict/butterfly short
+# stems, one of them 630px = 24f-contract-breaking) rode in the shipped zip
+# while the channel never loaded them. They were retired 2026-11-12; this
+# check makes re-entry a ship block.
+orphans = []
+for f in sorted(os.listdir(FISH)):
+    if not f.endswith('.png'):
+        continue
+    stem = stem_of(f)
+    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    if base not in CATALOG:
+        orphans.append(f)
+# and the same law on the shipped side: a ghost riding in the zip after the
+# tree retired it is exactly the 2026-11-12 fault, caught at ship time.
+tree_files = set(os.listdir(FISH))
+for n in sorted(art_in_zip):
+    f = n.rsplit('/', 1)[-1]
+    stem = stem_of(f)
+    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    if stem and base not in CATALOG and f not in tree_files:
+        print('DEAD ART in the ZIP, not even in the tree:', f)
+        orphans.append(n)
+for f in orphans:
+    print('DEAD ART in images/fish - no catalog stem loads it:', f)
 print(f'zip-vs-tree art: checked={checked} mismatch={bad} gate-fail={gate} not-in-zip={miss} '
-      f'debit-while-held-out={gate_debt}')
-sys.exit(1 if (bad or gate) else 0)
+      f'debit-while-held-out={gate_debt} dead-art={len(orphans)}')
+sys.exit(1 if (bad or gate or orphans) else 0)
