@@ -432,11 +432,16 @@ const SPECIES = [
     // (measured 2026-11-11). Real fix is a GLB-side spec-gloss conversion or
     // a dedicated skin round; until then, borrowed-but-plausible butterfly art.
     skin: '/tools/fish-3d/build/skins/ornate_butterfly_skin.png' },
-  // NO flip: unlike butterfly, here the height rule and the anatomy AGREE (head at -Z, t:h 0.527 vs 0.221), so
-  // the path already hands back correct geometry, and flip was a pure double-correction - it travelled tail-first
-  // (measured mean 168 deg off its own velocity) with the stiff end of the wave on the tail.
-  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true,
-    skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
+  // 2026-11-12 LOFT REBUILD (the humu playbook): the photogrammetry sculpt is a
+  // 22-mesh tile explosion whose baked skin is a failed bake (median lum 0) -
+  // every sheet baked from it shattered into 10-17 alpha fragments (the 8.3%-fill
+  // "ghost", held out of the tank by speciesHeldOut). The loft body is built
+  // from our own reference photo's silhouette (nose=left verified by anatomy:
+  // pointed snout + dark eye blob at cx 0.26; prep's thin-end law agrees), and
+  // its embedded skin IS the photo - the raccoon-skin override is gone with it.
+  // Loft convention: nose +Z, s authored 0-at-nose (COLOR_0) - like moorish,
+  // NO flip flag; the old raw-path flip debate died with the raw path.
+  { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true },
   // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
   // skin texture embedded). Its flat stage-7 render (164/std 6/0% ink on an
   // atlas that films 59/7.4% dark) was hypothesised 2026-11-11 to be an ATLAS
@@ -473,7 +478,9 @@ const GLB = {
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
   // a real sculpt with its own texture, not a lofted photo card
   copperband: '/tools/fish-3d/models/copperband_butterflyfish.glb',
-  spotfin: '/tools/fish-3d/models/spotfin_butterflyfish_-_chaetodon_ocellatus.glb',
+  // 2026-11-12: lofted from our own photo (was the 22-mesh tile-explosion
+  // photogrammetry sculpt in models/, a 1.42M-vert merge with a failed skin bake)
+  spotfin: '/tools/fish-3d/build/gltf/spotfin.glb',
   // our own loft pipeline sculpt: COLOR_0 aFish + embedded skin (8.9MB full-res)
   moorish: '/tools/fish-3d/build/gltf/moorish_idol.glb',
   // loft-pipeline rest-pose exports (render_fish.py FISH_GLTF) for the rest of

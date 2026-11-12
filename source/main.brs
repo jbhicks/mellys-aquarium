@@ -397,8 +397,11 @@ end sub
 ' sheet that used to stand in is solid but carries an opaque water background,
 ' i.e. exactly the box bug. One species short beats a transparent fish on screen.
 ' Remove the entry when a closed solid mesh exists; the behaviour row stays.
+' 2026-11-12: EMPTY. The last entry, spotfin, shipped its closed loft rebuild
+' (photo-loft pipeline, topology probe 0% odd thick-rays, sheet fill 0.62-0.71
+' vs the photogrammetry ghost's 8.3%) - the holdout it was born from is gone.
 function speciesHeldOut(file as string) as boolean
-    held = ["spotfin"]
+    held = []
     for each h in held
         if h = file then return true
     end for

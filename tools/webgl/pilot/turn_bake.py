@@ -29,6 +29,7 @@ FILMED = {  # bake id -> catalog art stem
     'humuhumu': 'humuhumu', 'parrot': 'parrotfish', 'moorish': 'moorish_idol',
     'raccoon': 'raccoon_butterfly', 'ornate': 'ornate_butterfly',
     'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'puffer': 'stripebelly_puffer',
+    'spotfin': 'spotfin',  # 2026-11-12 loft rebuild round
 }
 PAD = 10
 

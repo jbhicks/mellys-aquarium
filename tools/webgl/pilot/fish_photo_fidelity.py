@@ -55,6 +55,10 @@ CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
 # species against reality; it never entered this dict's path (os.path.exists wins first). Kept as an
 # example of what belongs here; a species may only be listed if the file is genuinely absent.
 NO_PHOTO = {}
+# photo files whose name differs from the catalog art stem (same mapping law as
+# fish_tank_fidelity.PHOTO_FOR; added 2026-11-12 - the spotfin loft round found
+# this table blind to its photo because the adopted ref is spotfin_butterflyfish.jpg)
+PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish'}
 QS = list(range(20, 81, 5))
 
 
@@ -354,7 +358,7 @@ for f in sorted(os.listdir(FISH)):
     if not f.endswith('_r.png') or stem not in CATALOG:
         continue
     sh = sheet_luminance(os.path.join(FISH, f), FRAMES)
-    pp = os.path.join(PHOTO, stem + '.jpg')
+    pp = os.path.join(PHOTO, PHOTO_ALIAS.get(stem, stem) + '.jpg')
     if sh is None:
         continue
     if not os.path.exists(pp):

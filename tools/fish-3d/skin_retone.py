@@ -104,6 +104,11 @@ def main():
                     help='after the curve, cap channel X wherever it DOMINATES the other two by >15 (gamma>1 '
                          're-amplifies the chroma-key fringe prep already despilled: humuhumu 1165 green px '
                          'became 6507 through the shipped 1.6 gamma; the cap returns it to 0)')
+    ap.add_argument('--blue-k', type=float, default=1.0,
+                    help='after the curve, multiply the BLUE EXCESS (B-R where B>R) by K - the rig price for a '
+                         'measured hue wash: spotfin 2026-11-12 skin carries blue excess p95 45 (photo 24), the '
+                         'lit fishMaterial sum halves it (render p95 23, flank band 18.5%%->0.2%% gate-visible '
+                         'collapse); K=2.0 authors the inverse so the RENDER lands on the photo')
     ap.add_argument('--out', default=None, help='default: print a report only (safe by default)')
     ap.add_argument('--record', action='store_true', help='write gamma/pivot into the .png.json sidecar')
     a = ap.parse_args()
@@ -133,6 +138,20 @@ def main():
         over = out[..., ch] > cap
         out[..., ch] = np.where(over, cap, out[..., ch])
         print('despill: capped channel %s on %d dominating px' % (a.despill.upper(), int(over.sum())))
+    if a.blue_k != 1.0:
+        # cross-channel, so post-LUT like the despill: the per-channel curve cannot touch a hue relation.
+        # B' = R + K*(B-R) where B>R, floor-truncated like the LUT. Only the EXCESS scales: grey and
+        # warm px (B<=R) are untouched, and R itself never moves, so the pass cannot change level the
+        # way a gain would - it trades measured rig-wash for authored blue the lit path will halve back.
+        br = out[..., 2].astype(np.float64) - out[..., 0]
+        over = br > 0
+        nb = np.floor(out[..., 0] + br * a.blue_k)
+        out[..., 2] = np.where(over, np.clip(nb, 0, 255), out[..., 2]).astype(np.uint8)
+        b4, a4 = rgb.astype(np.float64), out.astype(np.float64)
+        print('blue-k %.2f: scaled blue excess on %d px (%.1f%%)   B-R p95 %.0f -> %.0f   (B-R>15 frac %.1f%% -> %.1f%%)'
+              % (a.blue_k, int(over.sum()), 100.0 * over.mean(),
+                 np.percentile(b4[..., 2] - b4[..., 0], 95), np.percentile(a4[..., 2] - a4[..., 0], 95),
+                 100.0 * (b4[..., 2] - b4[..., 0] > 15).mean(), 100.0 * (a4[..., 2] - a4[..., 0] > 15).mean()))
     d = out.astype(np.int16) - rgb.astype(np.int16)
     print('level: median %s -> %s   mean %.2f -> %.2f (%+.2f%%)'
           % (own, median_of(out), rgb.mean(), out.mean(), 100.0 * (out.mean() / rgb.mean() - 1.0)))
@@ -157,7 +176,7 @@ def main():
                 except ValueError:
                     meta = {}
             meta['retone'] = {'gamma': a.gamma, 'toe': a.toe, 'gain': a.gain, 'bump': a.bump, 'pivot': pivot,
-                              'source': os.path.basename(a.png)}
+                              'blue_k': a.blue_k, 'source': os.path.basename(a.png)}
             json.dump(meta, open(side, 'w'), indent=1, sort_keys=True)
             print('recorded in %s' % side)
     else:

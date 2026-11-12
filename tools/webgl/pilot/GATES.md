@@ -170,6 +170,28 @@ dead.
   contrast-collapse reading of the lit path (row above) stands as open suspect.
   Moorish remains an honest stage-7 FAIL. (The `*_patched`/`*_preflip_tmp` GLB
   copies were byte-identical duplicates of the live file and are deleted.)
+- SPOTFIN STAGE 7: BLUE COLLAPSE WAS REAL, AND IT WAS THE LIT PATH - THE RIG
+  PRICE LAW (`--blue-k`) FIXES IT IN THE SKIN (2026-11-12). After the loft
+  rebuild, level and yellow landed on the photo at once (render 187/27.0% vs
+  photo 190/26.4%) but blue read 0.0% vs 5.7%. Band map across photo/skin/render
+  localized the death: the skin CARRIED the blue (B-R>15 on 19.6% of px, p95
+  excess 45 - the photo's own cast amplified it above the photo's 24), the lit
+  fishMaterial sum roughly HALVED the excess (render p95 23), so the weak flank
+  bands fell under the gate's 15-unit law (mid-rear band 18.5% -> 0.2%) while
+  the strong ventral band (63%) survived. That is the moorish contrast-collapse
+  mechanism, measured at hue level on a fish that is otherwise healthy.
+  LAW: a rig-owned hue wash gets authored back into the per-species skin, not
+  chased in the shared rig (a rig change reprices the fleet). `--blue-k` in
+  skin_retone.py: post-curve, B' = R + K*(B-R) where B>R - only the excess
+  scales, R never moves, so the pass cannot change level. K was not guessed:
+  a LIVE sweep patched the running texture at K=1/2/3/4 and re-rendered the
+  frozen broadside (R-spotfin-k*, graded with the gate's own pixel law):
+  0.00/0.78/4.71/8.20% vs photo 5.75% -> K=3. Applied, container-verified
+  into the GLB (provenance = preblue skin byte-identical; only the two legal
+  JSON lengths changed), served==disk, fresh J-capture: stage-7 spotfin OK
+  (lum 188 vs 190, blue 7.5% vs 5.7%, yellow 27.0% vs 26.4%). The remaining
+  fleet-table "genuinely WASHED g 0.219" flag on spotfin carries its own
+  reliability tag (44% glare mask) - an eye hypothesis, not a work order.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was

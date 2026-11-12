@@ -36,6 +36,19 @@ SPECIES = {
     # confirmed at x=0.91 of the photo in nose_eye probe)
     "stripebelly_puffer": dict(loft=True, src="stripebelly_puffer.jpg",
                                thick=2.2, nose="right"),
+    # 2026-11-12 loft rebuild (the humu playbook applied to the fleet's last
+    # objectively-broken fish): the photogrammetry sculpt is a 22-mesh tile
+    # explosion whose baked skin is a failed bake (median lum 0!) and whose
+    # merged sheet cells shatter into 10-17 alpha fragments (8.3% fill - the
+    # "ghost"). Lofted from our own Cuba reference photo instead: the mask IS
+    # the silhouette (nose=left confirmed by anatomy, not heuristics - pointed
+    # snout + dark eye blob at cx 0.26 + dark mouth line at the left edge;
+    # prep's thin-end law independently agrees). thick 1.0: Chaetodon body ~
+    # 0.22 of depth (same-family raccoon_butterfly's calibrated value).
+    # grid sized so the export ships at runtime weight WITHOUT decimate_fish.py
+    # (the humu lesson - it tore odd-ray shells).
+    "spotfin": dict(loft=True, src="spotfin_butterflyfish.jpg", thick=1.0,
+                    grid=(200, 200)),
     "anthias": dict(loft=True, src="anthias.jpg", thick=0.8),
     "saddle_wrasse": dict(loft=True, src="saddle_wrasse.jpg", thick=0.95),
     "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),
