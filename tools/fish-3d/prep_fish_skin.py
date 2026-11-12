@@ -10,7 +10,7 @@ a pupil + catchlight (for photos whose pupil got keyed out; the repo's src
 skins already have eyes). Everything is written to a sidecar JSON:
   nose (left/right), aspect, pad_bottom (0 default).
 
-Usage: python prep_fish_skin.py <photo> <out.png> [--pupil]
+Usage: python prep_fish_skin.py <photo> <out.png> [--pupil] [--despill[=ch]]
 """
 import json
 import math
@@ -23,6 +23,12 @@ from PIL import Image, ImageFilter
 args = sys.argv[1:]
 photo, out = args[0], args[1]
 pupil = "--pupil" in args
+despill = None
+for a in args:
+    if a == "--despill":
+        despill = "auto"
+    elif a.startswith("--despill="):
+        despill = a.split("=", 1)[1]
 nose_override = None
 if "--nose" in args:
     i = args.index("--nose")
@@ -140,6 +146,18 @@ alpha = np.clip(cmask.astype(np.float32), 0, 1)[..., None]
 print("interior holes kept as skin:", int(inside.sum()), "px")
 alpha[inside] = 1.0
 out_img = fill * (1 - alpha) + crop * alpha
+# ---- optional despill (measured, humuhumu 2026-11-11): the keying un-mix and the
+# body-gradient fill together bake a green fringe into semi-transparent fin edges
+# (photo 75 green-dominant px -> prep output 3484; gamma>1 retone doubles it again).
+# This fish is never legitimately green-DOMINANT (photo core measure: 0.03%), so
+# cap the key-complement channel wherever it dominates.
+if despill:
+    bg_min = {"red": 0, "green": 1, "blue": 2}.get(despill, int(np.argmin(bg)))
+    others = [c for c in range(3) if c != bg_min]
+    cap = np.maximum(out_img[..., others[0]], out_img[..., others[1]]) + 15.0
+    over = out_img[..., bg_min] > cap
+    out_img[..., bg_min] = np.where(over, cap, out_img[..., bg_min])
+    print("despill: capped %d green-dominant px (bg-min channel %d)" % (int(over.sum()), bg_min))
 
 # ---- optional pupil + catchlight (photos whose pupil got keyed out)
 if pupil:

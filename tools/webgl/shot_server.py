@@ -8,17 +8,27 @@ Usage: python tools/webgl/shot_server.py [port]
 import base64
 import os
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8082
 
 
 class Handler(BaseHTTPRequestHandler):
+    # a half-abandoned browser POST must never block the (single) accept loop:
+    # the plain HTTPServer froze on one such connection and every grab after it
+    # hung in the backlog (observed 2026-11-12, cost three J-shoot rounds).
+    timeout = 10  # socket timeout for reads/writes of every handler
+
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "*")
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        # Chrome >=138 runs the Private Network Access preflight even for
+        # loopback->loopback; without this grant the page's fetch/XHR to the
+        # shot server hangs forever (nav and curl unaffected) - 2026-11-12.
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.send_header("Access-Control-Max-Age", "600")
 
     def do_OPTIONS(self):
         self.send_response(200)
@@ -52,4 +62,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("shot server on http://127.0.0.1:%d/shot?name=NAME" % PORT)
-    HTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

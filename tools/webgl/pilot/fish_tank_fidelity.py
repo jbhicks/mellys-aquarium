@@ -112,7 +112,18 @@ def fish_pixels(name):
     if not os.path.exists(path):
         return None
     a = np.asarray(Image.open(path).convert('RGB')).astype(float)
-    fg = np.sqrt(((a - TANK_BG) ** 2).sum(-1)) > 90
+    sil_path = os.path.join(SHOTS, name + '-sil.png')
+    if os.path.exists(sil_path):
+        # pose-exact silhouette companion (capture_fish.js, renderer.overrideMaterial
+        # white, same freeze+camera). The color-difference mask below is LUMINANCE-
+        # COUPLED: on a dark render the fish's own near-black texels sit ~94 from the
+        # water colour at threshold 90 - borderline, so the mask eats or spares the
+        # ink (moorish read 44% ink and x2.27/0% on the SAME frozen fish, 2026-11-11).
+        # The white painted frame masks the fish by SHAPE only.
+        s = np.asarray(Image.open(sil_path).convert('RGB')).astype(float)
+        fg = np.sqrt(((s - TANK_BG) ** 2).sum(-1)) > 160
+    else:
+        fg = np.sqrt(((a - TANK_BG) ** 2).sum(-1)) > 90
     lab, k = ndimage.label(fg)
     if not k:
         return None

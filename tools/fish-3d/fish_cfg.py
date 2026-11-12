@@ -13,10 +13,17 @@ SPECIES = {
     "moorish_idol": dict(loft=True, src="moorish_idol.jpg", thick=0.9),
     "raccoon_butterfly": dict(loft=True, src="raccoon_butterfly.jpg", thick=1.0),
     "ornate_butterfly": dict(loft=True, src="ornate_butterfly.jpg", thick=0.95),
-    # WebGL fleet needed flip (s tail-first, nose at -Z in export). Future GLTF
-    # exports correct this; re-export + rebuild *_webgl.glb to drop main.js flip.
-    "humuhumu": dict(model="orange_lined_triggerfish_-_balistapus_undulatus.glb",
-                     src="humuhumu.jpg", gltf_s_flip=True, gltf_rot_y_180=True),
+    # 2026-11-11 loft rebuild (human verdict on the recaptured sculpt: "fins on
+    # both sides, it's a mess" - a generic triggerfish sculpt + planar photo card
+    # cannot separate its own dorsal/anal fan from the tail fan in silhouette).
+    # The loft uses the photo mask directly, so the silhouette IS the reference.
+    # thick 1.6: the 0.22*thick*depth law calibrated on the puffer; an orange-lined
+    # triggerfish is ~0.35 of its body depth thick.
+    # grid=(rows, cols): coarser loft grid (defaults 314x448) - sized so the export
+    # ships at runtime weight WITHOUT decimate_fish.py (which tore shells before).
+    # (old sculpt row, kept for archaeology: model orange_lined_triggerfish_-_
+    #  balistapus_undulatus.glb, gltf_s_flip + gltf_rot_y_180, decimated 600k->15k)
+    "humuhumu": dict(loft=True, src="humuhumu.jpg", thick=1.6, grid=(150, 214)),
     # prep auto-detection mislabels this photo nose=left; texture/UVs need nose=right
     "parrotfish": dict(model="stylized_parrot_fish__game_ready_3d_model.glb",
                        src="parrotfish.jpg", nose="right"),

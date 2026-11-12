@@ -100,6 +100,10 @@ def main():
                          '(legal only below ~0.585x the SMALLEST pivot channel - at cleaner pivot 55 that is ~32; '
                          'the guard refuses the rest)')
     ap.add_argument('--pivot', default=None, help='e.g. 155,114,15 - the pivot the sweep measured')
+    ap.add_argument('--despill', choices=('r', 'g', 'b'), default=None,
+                    help='after the curve, cap channel X wherever it DOMINATES the other two by >15 (gamma>1 '
+                         're-amplifies the chroma-key fringe prep already despilled: humuhumu 1165 green px '
+                         'became 6507 through the shipped 1.6 gamma; the cap returns it to 0)')
     ap.add_argument('--out', default=None, help='default: print a report only (safe by default)')
     ap.add_argument('--record', action='store_true', help='write gamma/pivot into the .png.json sidecar')
     a = ap.parse_args()
@@ -120,6 +124,15 @@ def main():
 
     lut = lut_for(pivot, a.gamma, a.toe, a.gain, a.bump)
     out = np.stack([lut[c][rgb[..., c]] for c in range(3)], axis=-1)
+    if a.despill:
+        # same law as prep_fish_skin --despill, applied to the FINAL stored bytes:
+        # the key-complement channel may never dominate the pixel by more than 15.
+        ch = 'rgb'.index(a.despill)
+        others = [c for c in range(3) if c != ch]
+        cap = np.maximum(out[..., others[0]], out[..., others[1]]) + 15.0
+        over = out[..., ch] > cap
+        out[..., ch] = np.where(over, cap, out[..., ch])
+        print('despill: capped channel %s on %d dominating px' % (a.despill.upper(), int(over.sum())))
     d = out.astype(np.int16) - rgb.astype(np.int16)
     print('level: median %s -> %s   mean %.2f -> %.2f (%+.2f%%)'
           % (own, median_of(out), rgb.mean(), out.mean(), 100.0 * (out.mean() / rgb.mean() - 1.0)))

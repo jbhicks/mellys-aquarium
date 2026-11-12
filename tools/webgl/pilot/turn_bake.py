@@ -41,7 +41,14 @@ jobs = sys.argv[1:] or list(FILMED)
 for bid in jobs:
     stem = FILMED[bid]
     swim = Image.open(os.path.join(FISH, f'{stem}_r.png'))
-    cell_w, cell_h = swim.width // 12, swim.height
+    # cell dims must be THIS film round's baked cell, not width//12: the studio
+    # fleet is a 24-frame contract now (film art native 24f), so a hard 12
+    # divides the wrong way and the turn fish lands 2x the swim fish (and on a
+    # stale height). pilot_bake records the real cell in REPORT.json's sheet6.
+    if stem in rep and rep[stem].get('sheet6', {}).get('cell'):
+        cell_w, cell_h = rep[stem]['sheet6']['cell']
+    else:
+        cell_w, cell_h = swim.width // 12, swim.height
     box = rep[stem]['union_bbox']                   # capture-res padded union
     scale = cell_w / (box[2] - box[0])              # capture px -> cell px
     frs, union = [], [10 ** 9, 10 ** 9, -1, -1]

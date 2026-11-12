@@ -162,6 +162,14 @@ dead.
   FAIL until a material-path change actually restores ink. (Also measured:
   moorish COLOR_0 is normalised uint16 - s survives at 16-bit precision,
   p5-p95 0.18-0.86 - so the gait is intact; not a fault.)
+- MOORISH STILL FLAT AFTER THE ATLAS V-FLIP (2026-11-12: hypothesis TESTED and
+  FALSIFIED on the live asset). A fresh frozen-pose broadside J-capture (+SIL
+  companion mask) of the served `moorish_idol.glb` - embedded image md5-verified
+  equal to the V-flipped atlas - reads 164 lum / 0.0% dark / 54.6% yellow, the
+  same numbers as before the flip. Atlas orientation cannot be the eraser; the
+  contrast-collapse reading of the lit path (row above) stands as open suspect.
+  Moorish remains an honest stage-7 FAIL. (The `*_patched`/`*_preflip_tmp` GLB
+  copies were byte-identical duplicates of the live file and are deleted.)
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was

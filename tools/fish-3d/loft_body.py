@@ -102,8 +102,13 @@ def build(sp, skin_path, cfg):
     _smooth3(span)
     _smooth3(dcol)
 
-    ROWS = 314
-    COLS = 448
+    ROWS, COLS = cfg.get("grid", (314, 448))
+    # cfg["grid"]: loft grid size (default = the shipped 314x448 for every
+    # existing species - byte-identical meshes). The full grid samples BELOW
+    # mask pixel density (448 cols over a 972px mask), i.e. pure waste: the
+    # runtime humuhumu got rebuilt at (176, 124) precisely so NO decimation
+    # step sits between mesh and file (decimate_fish.py tore 16-33% odd thick
+    # rays into the old sculpt webgl build - the "hollow humu", GATES.md).
     verts = []
     faces = []
     grid = {}

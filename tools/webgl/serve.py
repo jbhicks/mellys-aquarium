@@ -151,6 +151,12 @@ class Handler(SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def _cors(self):
+        # do_POST used to call this undefined method: every /save_shot POST on
+        # 8081 died mid-connection (2026-11-12 - the reason the J-rigs moved
+        # to the :8082 receiver, which Chrome's PNA later ate alive).
+        self.send_header("Access-Control-Allow-Origin", "*")
+
     def do_POST(self):
         if self.path.split("?")[0] == "/save_shot":
             import base64

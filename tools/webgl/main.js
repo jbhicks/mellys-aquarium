@@ -438,11 +438,17 @@ const SPECIES = [
   { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true,
     skin: '/tools/fish-3d/build/skins/raccoon_butterfly_skin.png' },
   // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
-  // skin texture embedded) - it films exactly like the tang family
-  // (it does NOT: stage-7 open finding 2026-11-11, see GATES.md - the injected
-  // fish material renders this GLB's atlas as its flat mean; the file, the
-  // texture and the UVs are all verified good; no spec.skin here is not the
-  // fix, an external copy of the same PNG renders identically flat).
+  // skin texture embedded). Its flat stage-7 render (164/std 6/0% ink on an
+  // atlas that films 59/7.4% dark) was hypothesised 2026-11-11 to be an ATLAS
+  // stored V-FLIPPED against the UV layout; the spatial half held, but the fix
+  // is FALSIFIED 2026-11-12 by measurement: the V-flipped atlas IS embedded
+  // (md5 checked against the live file) and a fresh frozen-pose J-capture
+  // still reads 164 / 0.0% dark. Orientation cannot be the eraser - the GLSL
+  // battery (GATES.md stage-7 entry) shows the sampler reads real stripes
+  // unlit (std 33) while the LIT path compresses them to std 13:
+  // contrast-collapse in the material+rig sum, not texel mis-selection.
+  // No spec.skin override is the fix either (same PNG externally loaded,
+  // un-injected material: bands appear). STILL OPEN.
   { id: 'moorish',  glb: 'moorish',     len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
   // loft-pipeline sculpts for the rest of the photo-real fleet (FISH_GLTF
   // export of render_fish.py bodies: COLOR_0 aFish + embedded skin, nose +Z)
@@ -457,7 +463,11 @@ const SPECIES = [
 ];
 
 const GLB = {
-  // decimated WebGL copies (preserve COLOR_0/aFish): 34.8MB/993k->2.13MB/16k, 22.9MB/600k->1.36MB/15k
+  // decimated WebGL copies (preserve COLOR_0/aFish): 34.8MB/993k->2.13MB/16k.
+  // humuhumu_webgl is NOT decimated since 2026-11-12: it is the loft export
+  // straight from render_fish.py at grid (150,214) = 8.2MB/72k tris, because
+  // decimate_fish.py was measured tearing 16-33% odd-thick-ray shells (the
+  // "hollow humu"). Copy = humuhumu.glb, byte-identical.
   yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang_webgl.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu_webgl.glb',
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
@@ -797,6 +807,10 @@ function makeFish(spec, prep, o) {
     t.needsUpdate = true;
     mat = fishMaterial(t, uniforms, !!spec.flip);
   }
+  // (2026-11-11: the cc/si/emis material overrides added earlier this session
+  // were a misread of moorish's flipped-V atlas - removed once the real fault
+  // was measured. If a future fish genuinely needs a per-species material,
+  // re-derive it from stage-7 numbers, not from a flat-render symptom.)
   const mesh = new THREE.Mesh(prep.geo, mat);
   mesh.castShadow = !BAKE_ID;
   mesh.scale.setScalar(o.len / prep.len);
