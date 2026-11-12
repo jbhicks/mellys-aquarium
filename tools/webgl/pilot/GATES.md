@@ -290,6 +290,24 @@ dead.
   scales with the photo's blue. A sheet whose blue delta sits on that line is
   structural; one far off it (say < -30pp on a blue fish) is an art suspect.
   Evidence: shots/E-ornate-evidence{,2}.png.
+- IMPOSTOR LINE (CONVICT + ACHILLES): CLEARED UNCHANGED, AND THE DARK FLOOR
+  MEASURED AGAINST A NEAR-BLACK FISH (2026-11-12). Both swim the shared tang
+  mesh under declared skins - the round the fake-impostor incident demanded.
+  CONVICT `fish_gate --photo` ALL GREEN, no change: the ink-survival success
+  story of the true-SIL era, all four levels hold (photo dk 11.1 -> skin 9.2 ->
+  render 8.7 -> sheet 9.9%), sidecar is the healthy gamma-1.4 family. Eye
+  residual: skin yellow 32.7% vs photo 20.6 (+12pp authored excess, gate-
+  tolerated). ACHILLES ALL GREEN under its honest REFERENCE VOID tag (photo
+  mask 65% black - tone-only, orange family 14.3 vs 14.6). The VOID tag is
+  load-bearing and this is why: the fleet's darkest skin (median lum 19) gets
+  lifted by the rig wash to render median 37, pushing most of the histogram
+  PAST the gate's fixed 28-unit dark floor - render dk reads 15.9% where skin
+  is 77.7%. That is the floor vs the wash, not a collapse: the same lift left
+  the SHEET near-black (p10 6), and the render percentiles (p2 21, p10 26,
+  73% under 60) read dark charcoal. LAW: for black-dominant references compare
+  LUMINANCE PERCENTILE SHIFTS, not dark% against a fixed floor; the floor only
+  means anything for fish whose photo histogram straddles it.
+  Evidence: shots/E-{convict,achilles}-evidence{,2}.png.
 - 3D-vs-2D tone offsets are per species (sheets come from the Blender
   render_fish.py pipeline, a DIFFERENT colour pipeline than three.js).
   RESOLVED 2026-11-10 for achilles: the x5.4 was the IMPOSTOR (it was
