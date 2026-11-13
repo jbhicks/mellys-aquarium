@@ -15,6 +15,8 @@ INCLUDE = ["manifest", "source", "components", "images"]
 
 def main():
     bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
+    bad += preflight.check_catalog(ROOT, preflight.DEFAULT_CATALOG,
+                                   preflight.DEFAULT_FORBID, [])
     if bad:
         print("PREFLIGHT FAIL — refusing to package:")
         for e in bad:

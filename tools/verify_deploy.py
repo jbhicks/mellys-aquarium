@@ -186,6 +186,7 @@ def main():
         return ""
 
     active, stats_line, stats_port = "", "", None
+    stats_startup, stats_live = "", False
     t0 = time.time()
     while time.time() - t0 < (30 if launched else observe):
         try:
@@ -200,34 +201,68 @@ def main():
         time.sleep(2.0)
     # debug console: the authoritative "it is RUNNING and healthy" evidence.
     # Screensaver context logs to 8087 (Roku docs); app context to 8085.
+    # The console REPLAYS BACKLOG on connect (measured 2026-11-13: a
+    # screensaver that had been dead for ~5 min served frozen t=2700s stats
+    # on a fresh connection and looked perfectly live). So liveness must be
+    # proven by ADVANCING output inside the window: keep reading until the
+    # stats uptime counter increases (the stats cycle is 60 s, so the window
+    # is >60 s) or a boot line of this very connection arrives.
     for port in ((8087, 8085) if not has_ui_entry else (8085, 8087)):
         try:
             s = socket.create_connection((ip, port), timeout=4)
-            s.settimeout(6)
             buf = b""
-            te = time.time() + 8
+            te = time.time() + 75
+            uptimes = []
+            startup = ""
             while time.time() < te:
+                s.settimeout(max(0.2, te - time.time()))
                 try:
                     d = s.recv(4096)
                 except socket.timeout:
-                    break
+                    continue
                 if not d:
                     break
                 buf += d
+                txt = buf.decode("utf8", "replace")
+                uptimes = [int(x) for x in re.findall(r"stats t=(\d+)s", txt)]
+                if not startup:
+                    m = re.search(r"\[aquarium\] (v\S+ start[^\r\n]*)", txt)
+                    if m:
+                        startup = m.group(1)
+                if len(uptimes) >= 2 and uptimes[-1] > uptimes[0]:
+                    break  # advancing: the instance is alive RIGHT NOW
             s.close()
             lines = [l for l in buf.decode("utf8", "replace").splitlines() if "[aquarium]" in l]
             stats = [l for l in lines if "stats" in l]
             if lines:
                 stats_line = stats[-1] if stats else lines[-1]
                 stats_port = port
+                stats_startup = startup
+                stats_live = bool(startup) or (len(uptimes) >= 2
+                                               and uptimes[-1] > uptimes[0])
                 break
         except Exception:
             continue
     if active:
         print("runtime: %s" % active)
+    version_stale = False
     if stats_line:
         fps = re.search(r"fps=([\d.]+)", stats_line)
-        print("runtime: live debug console stats on port %s, fps=%s" % (stats_port, fps and fps.group(1)))
+        if stats_live:
+            print("runtime: LIVE debug console on port %s, fps=%s (stats uptime"
+                  " advancing or boot line seen this connection)" % (stats_port,
+                                                                     fps and fps.group(1)))
+            if stats_startup:
+                print("runtime: boot line this connection: %s" % stats_startup)
+                if not stats_startup.startswith("v%s " % version):
+                    print("runtime: RUNNING VERSION IS NOT THE INSTALLED ONE "
+                          "(boot v%s..., package v%s)" % (
+                              stats_startup[1:].split()[0], version))
+                    version_stale = True
+        else:
+            print("runtime: console on port %s showed ONLY BACKLOG (uptime frozen"
+                  " in-window): a stale/dead instance's replay, NOT live proof" % stats_port)
+            version_stale = True
         print("         " + stats_line[:180] + ("..." if len(stats_line) > 180 else ""))
     if not active and not stats_line:
         print("runtime: NOT observed in the window (screensaver only runs when the")
@@ -238,7 +273,7 @@ def main():
           "'%s' is listed and selected (Roku exposes no picker-list API; this "
           "line is only ignorable once runtime evidence above is present)." % title)
 
-    if active or stats_line:
+    if (active or (stats_line and stats_live)) and not version_stale:
         print("VERIFY OK: identity + runtime evidence [%s]" % label)
         if label.upper() == "TEST":
             print("         NOTE: this is TEST-package runtime evidence only;")

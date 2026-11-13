@@ -1,7 +1,7 @@
 ' Aquarium screensaver - procedural 2D reef tank using roScreen/roCompositor.
 ' Hawaiian reef edition (v0.18.0): pre-rendered reef fish, reef scenery,
-' a cleaning station and feeding, territory and hiding, rare visitors
-' (turtle, eagle ray) (tools/fish-render), schooling, scatter response, and
+' a cleaning station and feeding, territory and hiding, a rare-visitor
+' system (currently idling - see visitorCatalog), schooling, scatter, and
 ' bubble blowing. Runs as both the screensaver entry point and the channel
 ' UI for preview.
 
@@ -2806,17 +2806,14 @@ sub hideSteer(ctx as object, f as object, t as object, dt as float)
 end sub
 
 ' ---------- rare visitors (v0.17.0, shark removed in v0.18.0) ----------
-' Every 8-12 minutes one big visitor makes a slow pass across the tank: a
-' Hawaiian green sea turtle (honu) or a spotted eagle ray (hihimanu). Art is
-' a pre-flipped
-' 6-frame sheet pair per visitor (palette PNGs); only the sheet for the pass
-' direction is decoded, and only for the visit: it is scaled and tinted for
-' its depth and the light into one new bitmap (raw dropped) and released
-' when the visitor has left. While a visit is pending or running the live
-' species cap drops from 5 to 4 (the oldest species' fish swim off), so the
-' visitor's ~0.6-0.9 MiB replaces a fish art set and the total stays flat.
-' Fish give big visitors a little room. The turtle may stop to nibble at
-' the reef.
+' ROTATED OUT 2026-11-13: both large visitors (green sea turtle, spotted
+' eagle ray) are out of the catalog - the turtle's stroke read as "derpy"
+' on the device and neither pass was at the fish line yet, so the big-visitor
+' rotation is off until the art is redone. The machinery below stays: sheets
+' are pre-flipped 6-frame pairs loaded only for the pass (art kept in
+' images/visitors/), scaled/tinted per depth, released when the visitor has
+' left, and the live species cap still drops to make room. Re-adding a
+' creature is one catalog row (once its art passes review).
 
 ' Seconds until the next visit (the demo variant patches this).
 function visitDelay(first as boolean) as float
@@ -2825,10 +2822,9 @@ function visitDelay(first as boolean) as float
 end function
 
 function visitorCatalog() as object
-    return [
-        { name: "green sea turtle", file: "turtle", fw: 260, fh: 195, speed: 40.0, fps: 2.5, dayW: 1.0, nightW: 0.4, threat: 0.25, nibble: true },
-        { name: "spotted eagle ray", file: "eagle_ray", fw: 320, fh: 161, speed: 48.0, fps: 2.0, dayW: 0.9, nightW: 0.3, threat: 0.2, nibble: false }
-    ]
+    ' Empty on purpose (2026-11-13): no large visitor is at the fish line.
+    ' startVisit keeps the schedule harmless for an empty catalog.
+    return []
 end function
 
 ' ---------- Phase 8: creature variety (bottom dwellers & slow life) ----------
@@ -2847,12 +2843,6 @@ function creatureCatalog() as object
           weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,
           emergeT: 3.0, hideT: 8.0, peekT: 2.0 },
     ]
-end function
-
-' Reef tops the turtle can nibble at (720p, mouth position), clear of the
-' foreground rocks (z 36-38) so the turtle stays in front of everything.
-function nibbleSpots() as object
-    return [{ x: 628.0, y: 606.0 }, { x: 365.0, y: 562.0 }, { x: 470.0, y: 590.0 }]
 end function
 
 sub initVisitors(ctx as object)
@@ -2905,6 +2895,12 @@ end sub
 
 ' Start a visit: choose who, and make room (cap 5 -> 4).
 sub startVisit(ctx as object, kind as integer)
+    ' No catalog entries (current production law): keep ticking the schedule
+    ' and go back to sleep - never index visitCat when it is empty.
+    if ctx.visitCat.count() = 0 then
+        ctx.visitT = visitDelay(false)
+        return
+    end if
     night = ctx.lightBucket = 2
     if kind < 0 then
         tw = 0.0
@@ -2925,7 +2921,7 @@ sub startVisit(ctx as object, kind as integer)
     cat = ctx.visitCat[kind]
     dir = 1
     if Rnd(2) = 1 then dir = -1
-    ctx.visit = { cat: cat, state: "prep", t: 0.0, dir: dir, raw: invalid, bm: invalid, bmIsRaw: false, regs: [], sprite: invalid, x: 0.0, y: 0.0, w: 0, h: 0, frame: 0, animPh: 0.0, hideT: 0.0, nib: invalid, nibT: 0.0 }
+    ctx.visit = { cat: cat, state: "prep", t: 0.0, dir: dir, raw: invalid, bm: invalid, bmIsRaw: false, regs: [], sprite: invalid, x: 0.0, y: 0.0, w: 0, h: 0, frame: 0, animPh: 0.0, hideT: 0.0 }
     ' make room: retire the live species with the biggest art set (its fish
     ' swim off, the set is freed when the last one has gone)
     while ctx.liveOrder.count() > liveCap(ctx)
@@ -3014,12 +3010,6 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
         if v.dir = 1 then v.x = -v.w - 20.0 else v.x = ctx.W + 20.0
         v.speed = cat.speed * sc * bk.speed * (0.9 + Rnd(0) * 0.2)
         v.sprite = ctx.compositor.NewSprite(int(v.x), int(v.y), v.regs[0], z)
-        ' the turtle may stop at the reef for a nibble (daytime, near only)
-        if cat.nibble and b = 0 and ctx.lightBucket < 2 and Rnd(0) < 0.7 then
-            spots = nibbleSpots()
-            v.nib = spots[Rnd(spots.count()) - 1]
-            v.nib = { x: v.nib.x * sc, y: v.nib.y * sc, phase: 0 }
-        end if
         v.state = "pass"
         ctx.visits = ctx.visits + 1
         notePeak(ctx)
@@ -3032,37 +3022,7 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
     vx = v.dir * v.speed
     animRate = cat.fps
     ty = v.y0 + Sin(v.t * 0.35) * 18 * sc
-    n = v.nib
-    if n <> invalid then
-        ' mouth sits at the front of the frame, 45 % down
-        mouthX = v.x + v.w * 0.5 + v.dir * v.w * 0.46
-        if n.phase = 0 and Abs(mouthX - n.x) < 320 * sc and (n.x - mouthX) * v.dir > 0 then n.phase = 1
-        if n.phase = 1 then
-            ' glide down to the reef top, slowing
-            ty = n.y - v.h * 0.45
-            d = (n.x - mouthX) * v.dir
-            vx = v.dir * v.speed * (0.2 + 0.8 * d / (320 * sc))
-            if d < 6 * sc then
-                n.phase = 2
-                v.nibT = 0.0
-                print "[aquarium] visitor: honu nibbles at the reef"
-            end if
-            v.y = v.y + (ty - v.y) * dt * 1.2
-        else if n.phase = 2 then
-            vx = 0.0
-            animRate = 0.8
-            v.nibT = v.nibT + dt
-            v.y = v.y + (n.y - v.h * 0.45 + Sin(v.nibT * 3.0) * 2 * sc - v.y) * dt * 2.0
-            if v.nibT > 5.0 then
-                n.phase = 3
-                v.y0 = ctx.H * (0.12 + Rnd(0) * 0.15)
-            end if
-        else
-            v.y = v.y + (ty - v.y) * dt * 0.5
-        end if
-    else
-        v.y = v.y + (ty - v.y) * dt * 0.8
-    end if
+    v.y = v.y + (ty - v.y) * dt * 0.8
     v.x = v.x + vx * dt
     v.animPh = v.animPh + dt * animRate
     while v.animPh >= 6

@@ -19,9 +19,16 @@ ever shipping again and are build-agnostic so any Roku channel can use them:
     RunUserInterface/Main in source/*.brs - Roku OS 16 does not list such a
     screensaver in Settings > Theme > Screensavers at all (Melly's 3830R,
     2026-11-13: picker empty for years of hybrid builds, Aquarium appeared
-    the first time the channel declared only RunScreenSaver).
+    the first time the channel declared only RunScreenSaver);
+  * catalog law: the BrightScript catalog function (default visitorCatalog)
+    must contain no forbidden entry and may be required to keep named ones.
+    Aquarium 2026-11-13: both large visitors (turtle, eagle ray) were rotated
+    out; this check makes either silently creeping back onto the device a
+    build failure. Missing function = missing catalog = pass.
 
 Usage: python tools/preflight.py [pkgdir] [--require KEY[=VALUE]]...
+       [--catalog NAME] [--forbid-catalog-entry KW[,KW...]]
+       [--require-catalog-entry NAME[,NAME...]]
 Exit code 0 = pass, 1 = fail with reasons printed.
 """
 import os
@@ -35,6 +42,49 @@ CORE_REQUIRED = [
 PATH_KEY_RE = re.compile(r"^(?:.*(?:icon|splash|image|bg|poster|tile).*)$")
 KEY_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 INT_KEYS = ("major_version", "minor_version", "build_version")
+# Aquarium law (2026-11-13): both large visitors are rotated out of the
+# catalog; the words below match the entry's file or name, case-insensitive.
+DEFAULT_CATALOG = "visitorCatalog"
+DEFAULT_FORBID = ("turtle", "eagle_ray")
+CATALOG_STR_RE = re.compile(r'\b(?:file|name)\s*:\s*"([^"]*)"')
+
+
+def catalog_entries(pkgdir, fname):
+    """String-literal tokens of a BrightScript `function <fname>()` literal-array
+    catalog. Returns None when no source file defines it."""
+    toks = []
+    srcdir = os.path.join(pkgdir, "source")
+    if not os.path.isdir(srcdir):
+        return None
+    for name in sorted(os.listdir(srcdir)):
+        if not name.lower().endswith(".brs"):
+            continue
+        text = open(os.path.join(srcdir, name), "r",
+                    encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?im)^\s*function\s+%s\s*\(" % re.escape(fname), text)
+        if not m:
+            continue
+        end = re.search(r"(?im)^\s*end\s+function", text[m.end():])
+        body = text[m.end(): m.end() + end.start()] if end else text[m.end():]
+        toks.extend(CATALOG_STR_RE.findall(body))
+    return toks
+
+
+def check_catalog(pkgdir, fname, forbid, require):
+    errs = []
+    toks = catalog_entries(pkgdir, fname)
+    if toks is None:
+        return errs  # no catalog function: no catalogued entries either
+    low = [t.lower() for t in toks]
+    for kw in forbid:
+        hit = [t for t in toks if kw.lower() in t.lower()]
+        if hit:
+            errs.append("%s contains forbidden entry %r (matched %s)"
+                        % (fname, kw, ", ".join(hit)))
+    for want in require:
+        if want.lower() not in low:
+            errs.append("%s is missing required entry %r" % (fname, want))
+    return errs
 
 
 def check(pkgdir, requires):
@@ -120,6 +170,9 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     pkgdir = None
     requires = []
+    cat_name = DEFAULT_CATALOG
+    forbid = list(DEFAULT_FORBID)
+    require_cat = []
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -127,6 +180,15 @@ def main(argv=None):
             spec = argv[i + 1]
             k, sep, v = spec.partition("=")
             requires.append((k, v if sep else None))
+            i += 2
+        elif a == "--catalog" and i + 1 < len(argv):
+            cat_name = argv[i + 1]
+            i += 2
+        elif a == "--forbid-catalog-entry" and i + 1 < len(argv):
+            forbid.extend(x for x in argv[i + 1].split(",") if x)
+            i += 2
+        elif a == "--require-catalog-entry" and i + 1 < len(argv):
+            require_cat.extend(x for x in argv[i + 1].split(",") if x)
             i += 2
         elif a.startswith("--"):
             i += 1
@@ -138,12 +200,18 @@ def main(argv=None):
     if pkgdir is None:
         pkgdir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errs, fields = check(pkgdir, requires)
+    errs += check_catalog(pkgdir, cat_name, forbid, require_cat)
     if errs:
         print("PREFLIGHT FAIL (%s):" % pkgdir)
         for e in errs:
             print("  -", e)
         return 1
     print("PREFLIGHT OK (%d fields, manifest pure-LF, refs exist)" % len(fields))
+    toks = catalog_entries(pkgdir, cat_name)
+    print("  catalog %s: %d entry token(s)%s; forbidden: %s"
+          % (cat_name, 0 if toks is None else len(toks),
+             " (function absent)" if toks is None else "",
+             ", ".join(forbid) if forbid else "-"))
     for k, v in fields.items():
         print("  %s = %s" % (k, v))
     return 0
