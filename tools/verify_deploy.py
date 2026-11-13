@@ -11,9 +11,13 @@ it is actually running, via API only. No fake success:
     only) is EXPECTED to be absent there - that absence is correct, not a
     failure, because a screensaver is not a launchable app;
   * runtime: UI builds are launched via ECP /launch/dev and must show up in
-    /query/active-app; screensaver builds are OBSERVED (poll active-app and
-    read the port-8085 debug console for live [aquarium] stats) - nothing is
-    force-launched, since the picker has no API and keypress is 403 here;
+    /query/active-app as <app id="dev">; a registered standalone screensaver
+    build shows up as <screensaver id="dev" type="ssvr" version=...> while it
+    is running - or, in breakout/preview context, <breakout-app id="dev">;
+    all are accepted, nothing else counts (id=dev required, and
+    for the screensaver element also type=ssvr). Debug console: port 8087 is
+    the screensaver-context telnet per Roku docs; 8085 is the app-context one
+    - each build type tries its own port first, the other as fallback.
   * Roku exposes no screensaver-picker list, so a MANUAL CHECK REQUIRED line
     is always printed. First registration needs one human confirmation; after
     that, runtime evidence (active-app entry or live console stats) is enough.
@@ -23,8 +27,11 @@ not yet observed (manual check/selection pending); 1 = wrong device, package
 identity mismatch, or UI build failed to launch.
 
 Usage: python tools/verify_deploy.py [zip] [--ip=192.168.1.158] [--observe=45]
-The zip defaults to dist/aquarium.zip. Password: Windows credential store
-("roku_dev"/"api"), never printed.
+                                     [--label=PRODUCTION|TEST]
+The zip defaults to dist/aquarium.zip. --label stamps every verdict line with
+WHICH package build this check is about: runtime evidence observed while a
+test package is installed is TEST evidence, never production runtime proof.
+Password: Windows credential store ("roku_dev"/"api"), never printed.
 """
 import hashlib
 import json
@@ -80,7 +87,9 @@ def main():
     data = open(zip_path, "rb").read()
     md5, size = hashlib.md5(data).hexdigest(), len(data)
     kind = "UI+screensaver" if has_ui_entry else "standalone screensaver"
-    print("intended: %s v%s (%s build) %d bytes md5 %s" % (title, version, kind, size, md5))
+    label = _arg("label", "PRODUCTION")
+    print("intended [%s]: %s v%s (%s build) %d bytes md5 %s" % (
+        label, title, version, kind, size, md5))
 
     # ---- device identity (enforced: the Bedroom 3820R2 must never pass here)
     try:
@@ -149,44 +158,76 @@ def main():
             launched = True
         except Exception as e:
             print("launch: /launch/dev: %s" % e)
-    active, stats_line = "", ""
+    def runtime_evidence(xml):
+        """Return proof of OUR running instance only. Valid elements:
+          <app id="dev">                      - UI-entry build running
+          <screensaver id="dev" type="ssvr">  - registered screensaver running
+          <breakout-app id="dev">             - breakout/preview context running
+        Anything else (another channel's screensaver, a bare title) proves
+        nothing about this package and returns ""."""
+        m = re.search(r'<app id="dev"[^>]*>([^<]*)</app>', xml)
+        if m:
+            ver = re.search(r'version="([^"]+)"', m.group(0))
+            return 'app id=dev v%s: %s' % (ver and ver.group(1), m.group(1))
+        for tag, attrs_need in (('screensaver', 'type="ssvr"'), ('breakout-app', None)):
+            for m in re.finditer(r'<%s([^>]*)>([^<]*)</%s>' % (tag, tag), xml):
+                attrs, name = m.group(1), m.group(2).strip()
+                if 'id="dev"' not in attrs:
+                    continue
+                if attrs_need and attrs_need not in attrs:
+                    return ('ANOMALY: <%s id=dev> lacks %s - not a registered '
+                            'screensaver element' % (tag, attrs_need))
+                ver = re.search(r'version="([^"]+)"', attrs)
+                v = ver.group(1) if ver else version  # breakout may omit version
+                if v != version:
+                    return ('RUNNING via <%s> id=dev, VERSION MISMATCH (%s vs %s)'
+                            % (tag, v, version))
+                return 'RUNNING via <%s> id=dev v%s: %s' % (tag, v, name)
+        return ""
+
+    active, stats_line, stats_port = "", "", None
     t0 = time.time()
     while time.time() - t0 < (30 if launched else observe):
         try:
             aa = get("http://%s:8060/query/active-app" % ip)
         except Exception:
             aa = ""
-        if re.search(r'<app[^>]*id="dev"|<app[^>]*>\s*%s' % re.escape(title), aa):
-            active = re.search(r"<active-app>\s*(.*?)\s*</active-app>", aa, re.S).group(1)
+        active = runtime_evidence(aa)
+        if active:
             break
         if launched and time.time() - t0 > 20:
             break
         time.sleep(2.0)
-    # debug console: the authoritative "it is RUNNING and healthy" evidence
-    try:
-        s = socket.create_connection((ip, 8085), timeout=4)
-        s.settimeout(6)
-        buf = b""
-        te = time.time() + 8
-        while time.time() < te:
-            try:
-                d = s.recv(4096)
-            except socket.timeout:
+    # debug console: the authoritative "it is RUNNING and healthy" evidence.
+    # Screensaver context logs to 8087 (Roku docs); app context to 8085.
+    for port in ((8087, 8085) if not has_ui_entry else (8085, 8087)):
+        try:
+            s = socket.create_connection((ip, port), timeout=4)
+            s.settimeout(6)
+            buf = b""
+            te = time.time() + 8
+            while time.time() < te:
+                try:
+                    d = s.recv(4096)
+                except socket.timeout:
+                    break
+                if not d:
+                    break
+                buf += d
+            s.close()
+            lines = [l for l in buf.decode("utf8", "replace").splitlines() if "[aquarium]" in l]
+            stats = [l for l in lines if "stats" in l]
+            if lines:
+                stats_line = stats[-1] if stats else lines[-1]
+                stats_port = port
                 break
-            if not d:
-                break
-            buf += d
-        s.close()
-        lines = [l for l in buf.decode("utf8", "replace").splitlines() if "[aquarium]" in l]
-        stats = [l for l in lines if "stats" in l]
-        stats_line = stats[-1] if stats else (lines[-1] if lines else "")
-    except Exception as e:
-        print("console: not readable (%s)" % e)
+        except Exception:
+            continue
     if active:
-        print("runtime: ACTIVE  %s" % active)
+        print("runtime: %s" % active)
     if stats_line:
         fps = re.search(r"fps=([\d.]+)", stats_line)
-        print("runtime: live debug console stats, fps=%s" % (fps and fps.group(1)))
+        print("runtime: live debug console stats on port %s, fps=%s" % (stats_port, fps and fps.group(1)))
         print("         " + stats_line[:180] + ("..." if len(stats_line) > 180 else ""))
     if not active and not stats_line:
         print("runtime: NOT observed in the window (screensaver only runs when the")
@@ -198,7 +239,11 @@ def main():
           "line is only ignorable once runtime evidence above is present)." % title)
 
     if active or stats_line:
-        print("VERIFY OK: identity + runtime evidence")
+        print("VERIFY OK: identity + runtime evidence [%s]" % label)
+        if label.upper() == "TEST":
+            print("         NOTE: this is TEST-package runtime evidence only;")
+            print("         production proof requires this same check passing")
+            print("         with the production zip installed.")
         return 0
     print("VERIFY PENDING: package identity is proven, runtime evidence awaited")
     return 2
