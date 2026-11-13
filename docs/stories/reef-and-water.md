@@ -1,0 +1,159 @@
+# Reef and water stories
+
+Goal: replace a sparse collection of unrelated props and painted strips with a
+single layered reef that has plausible geology, rooted life, coherent light,
+and usable space for fish.
+
+## REEF-01 — Correct rock dimensions, placement, and contact
+
+**Priority/status:** M2 / Ready.
+
+### Current evidence
+
+`main.js` scales `rock_09` by a target height divided by its local Y extent. The
+scan's local Y is its thin axis, so this inflates the long horizontal axes and
+merges much of the ridge into one mass. Existing measurements show extensive
+footprint overlap. Grounding/fusion probes were calibrated on that geometry and
+must be rerun after any correction.
+
+### Implementation shape
+
+- Normalize each rock into a canonical orientation at import and author target
+  width/height/depth, not a scalar based on an arbitrary local axis.
+- Place using the transformed contact surface/lowest vertices with controlled
+  burial. Avoid a universal world-Y assignment that ignores asset shape.
+- Use several genuinely different rock assets or scans for hero structures;
+  rotation alone cannot hide dozens of identical boulders.
+- Preserve intentional overlaps while removing accidental footprint fusion.
+- Re-run vertex integration, screen-space silhouette/seam, grounding, and fish
+  collision/grazing probes. Compare root-level stable identifiers, not probe
+  array indices that can be re-sorted.
+
+### Acceptance
+
+Rock silhouettes remain distinct where intended, bases meet the substrate,
+coral junctions show no daylight seams or new interpenetrations, and fish do not
+graze at empty coordinates. Before/after captures show a measured improvement
+rather than merely a smaller reef.
+
+## REEF-02 — Coherent layered reef composition and Roku scenery bake
+
+**Priority/status:** M2 / Ready; depends on REEF-01 geometry.
+
+### Current evidence
+
+The WebGL scene is sparse sand with scattered colonies; the Roku scene uses a
+separate 2.5D procedural renderer and a few fixed strips. The official target
+has dense overlapping coral/rock forms, crevices, varied color masses, and little
+unused ground. Current fish and scenery do not share one camera or material
+pipeline.
+
+### Implementation shape
+
+1. Compose a real 3D set: irregular rear reef/ridge, several overlapping hero
+   colonies, crevices/overhangs, encrusting life on rock faces, and intentional
+   sand channels. Avoid evenly spaced upright specimens.
+2. Use the same camera, light, water extinction, and tone transform for fish and
+   scenery. Record camera and world units in the scene manifest.
+3. Render water/floor and reef color+alpha+depth/object IDs. Group objects into
+   far, rear-mid, front-mid, and foreground layers; crop with safe filter margins.
+4. Generate Roku manifest positions, z bands, contact/graze/hide anchors, and
+   collision proxies from the projected scene rather than hand-maintained pixel
+   lists.
+5. Map fish virtual depth to those layers so occlusion is spatially meaningful.
+   Add a foreground fish band only after art resolution and memory are measured.
+6. Preserve a fixed deterministic review camera and seed. Add optional subtle
+   drift later with overscan and layer-specific parallax.
+
+### Regression coverage
+
+- No decorative plane edge, shelf cut, or horizon seam enters the frame.
+- Ground contact and screen-space junctions pass after every placement change.
+- Roku layer output and the WebGL reference match at the shared camera within a
+  documented rasterization/tone tolerance.
+- Fish occlusion and grazing/hiding anchors agree with visible surfaces.
+
+### Acceptance
+
+The Roku composite reads as a deep, populated reef rather than a painting with
+stickers. Coral and rocks share space naturally, fish pass behind/in front of
+intended layers, and no manifest coordinates point at obsolete geometry.
+
+## REEF-03 — Coral/rock material fidelity and soft-life movement
+
+**Priority/status:** M2 / Ready after composition prototype.
+
+### Current evidence
+
+Procedural hero corals still use low-sided cylinders, spherical caps, simple
+plates, and recursive branches. Scans vary greatly in source fidelity. Current
+scan treatment uses the albedo image as bump, retains captured lighting, and
+washes/desaturates color to fit the tank. Fan motion rotates an entire mesh.
+
+### Implementation shape
+
+- Use high-quality scanned/authored assets for foreground heroes; reserve
+  procedural kit pieces for distant filler and recruitment fields.
+- Replace low-source-fidelity fans/coral pieces rather than decimating or
+  subdividing them and expecting new anatomy.
+- Use real normal maps or geometry-derived relief. Do not treat pigment and
+  baked shadow as height. De-light scanned albedo before relighting.
+- Preserve natural color variation and orientation-driven overgrowth: turf on
+  lit tops, coralline sheets on faces, darker shade communities, sand in ledges.
+- Add base-anchored soft-coral/fan bending with height-dependent amplitude and
+  traveling phase; film the same geometry for Roku sway sheets.
+- Use instancing/LODs in WebGL and measured silhouette coverage rather than a
+  flat triangle budget for every species.
+
+### Acceptance
+
+No plastic cylinders, bare branch-tree fans, flat disc plate tiers, or albedo-
+ driven fake relief at hero distance. Materials remain matte/wet as appropriate,
+scan shadows are not doubled, and soft life bends without sliding its base.
+
+## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
+
+**Priority/status:** M2 / Ready; integrate after the shared scene rig exists.
+
+### Sand
+
+- Use a shared 3D substrate with restrained ripple geometry/normals, multi-scale
+  grain, shell hash, and rubble fields.
+- Accumulate sand against rock/colony bases and in ledges; add contact AO.
+- Fade and soften with distance. Remove obvious texture repetition.
+
+### Caustics and shafts
+
+- Replace the high-contrast white net with finer, lower-contrast evolving light.
+  Two translating textures may remain the base, but add slow shape evolution.
+- Project one world-space light field onto sand, rocks, coral, and fish. Modulate
+  by surface orientation, AO, and depth; do not paint every screen rectangle
+  uniformly.
+- For Roku fish, prototype a small number of position-selected caustic variants
+  for near specimens only after the base light is coherent.
+- Use fewer and softer shafts. Avoid stacking static baked rays and conspicuous
+  moving wedges. Shafts taper into haze and never expose a plane edge.
+
+### Shadows
+
+- Use a larger effective source and colored ambient fill; avoid hard black
+  silhouettes on the sand.
+- Derive Roku shadow position, width, blur, and opacity from virtual depth,
+  height, body size, and light direction rather than one fixed horizontal line
+  and two ellipse sizes.
+- Suppress or correctly clip shadows over reef geometry.
+
+### Bubbles and particles
+
+- Give bubbles a transparent center, thin rim, asymmetric highlight, slight
+  growth, and gentle wobble. Concentrate continuous bubbles into one or two vent
+  plumes; mouth bubbles remain rare.
+- Use soft, variably sized, depth-faded marine snow at low contrast. Avoid bright
+  square points.
+
+### Acceptance
+
+The scene has living light without a wire-net floor, flat vertical light cards,
+hard shadow stickers, glowing bubble dots, or conspicuous particle pixels.
+All effects agree with the same depth and light direction in the final Roku
+composite.

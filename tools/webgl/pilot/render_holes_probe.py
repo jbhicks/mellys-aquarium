@@ -35,9 +35,11 @@ DUST_MAX_PX = 64
 DUST_MAX_COUNT = 50
 
 
-def run(jid):
+def run(jid, sil_sfx=''):
+    """sil_sfx (2026-11-14 see-through A/B): measure a variant SIL (e.g. '_ds' captured
+    with DoubleSide override) with the EXACT production hole law. Default '' = shipped."""
     jp = os.path.join(SHOTS, 'J-fish-%s.png' % jid)
-    sp = os.path.join(SHOTS, 'J-fish-%s-sil.png' % jid)
+    sp = os.path.join(SHOTS, 'J-fish-%s-sil%s.png' % (jid, sil_sfx))
     if not (os.path.exists(jp) and os.path.exists(sp)):
         print('%-10s SKIP (no J pair)' % jid)
         return None
@@ -60,8 +62,8 @@ def run(jid):
     dust = int(((szh[1:] > 0) & (szh[1:] <= DUST_MAX_PX)).sum()) if kh else 0
     biggest = int(szh.max()) if kh else 0
     ok = bool(dust <= DUST_MAX_COUNT)
-    print('%-10s holes %.2f%% area, %d comps (dust %d), largest %d px -> %s' %
-          (jid, 100 * hf, kh, dust, biggest, 'OK' if ok else 'SEE-THROUGH'))
+    print('%-14s holes %.2f%% area, %d comps (dust %d), largest %d px -> %s' %
+          (jid + sil_sfx, 100 * hf, kh, dust, biggest, 'OK' if ok else 'SEE-THROUGH'))
     return ok
 
 

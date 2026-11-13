@@ -80,12 +80,18 @@ def main(paths):
         raise SystemExit('cannot read the tone chain from main.js - nothing can be grade-corrected')
     mode, exposure = st
     g_rig = rig_g(mode, exposure)
-    argv, tgt, skip = [], None, False
+    argv, tgt, skip, negs = [], None, False, {}
     for p in paths:                      # the value of --target is consumed, NOT left to be opened as a sweep file
-        if skip:
+        if skip == 'neg':
+            stem_k, pref_v = p.split('=', 1)
+            negs[stem_k] = pref_v
+            skip = False
+        elif skip:
             tgt, skip = float(p), False
         elif p == '--target':
             skip = True
+        elif p == '--neg':
+            skip = 'neg'
         elif not p.startswith('--'):
             argv.append(p)
     med, n = fleet_target(g_rig)
@@ -107,7 +113,11 @@ def main(paths):
             continue
         pd = np.percentile(photo, np.array(GQS))
         tag = FILM_TAG.get(stem)
-        neg = negative_g(stem, 'B-pilot-%s-f' % tag, photo, g_rig) if tag else None
+        # --neg stem=B-pilot-<tag>-f overrides which negatives are the control's memory: when a species was
+        # RE-filmed on a later material/asset state, the old prefix is the wrong era and the control must
+        # compare the page against the film that actually produced the shipped art (anthias i5, 2026-11-14).
+        npref = negs.get(stem) or ('B-pilot-%s-f' % tag if tag else None)
+        neg = negative_g(stem, npref, photo, g_rig) if npref else None
         print('=== %s   (rig key %s, fill %s, hemi %s; negatives g %s) ==='
               % (stem, doc['key'], doc['fill'], doc['hemi'], '%.3f' % neg[0] if neg else '  -  '))
         # THE CONTROL RUNS FIRST, BEFORE ANY ROW IS QUOTED. d = 1.0 is the shipped rig re-rendered at capture

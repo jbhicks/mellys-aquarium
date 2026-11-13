@@ -48,9 +48,53 @@ arc stays closed (clean-room only).
   GLB topology → axis → sheet facing → baked gait → zip contract → tone vs
   photo). A sheet can be perfectly formed and still be the wrong fish — twice
   measured, once at wireframe fill 8%, once as a mirrored wave in the PNG.
+- **Fleet legend is a standard fidelity gate.** After any fish model, skin,
+  orientation, material, shader, or sheet change, generate a labeled contact
+  sheet with one representative cruise frame per catalog species plus the
+  cleaner, taken from the actual current production bytes (never AI-redrawn).
+  Use the same frame/phase, neutral background, consistent aspect-preserving
+  display boxes, and accurate labels. Compare against source photos and the
+  previous legend: `_r` must face right, cruise fish must not carry unintended
+  pitch/roll, head/eye/mouth must read as anatomy rather than fins, and pigment,
+  silhouette, clipping, holes, and transparency must survive. Follow with motion
+  strips/GIFs; a single still is necessary, not sufficient. Save review legends
+  outside git unless deliberately promoted as a small reference.
 - Witness list ("alive"): membrane/fin flutter, banked turns on `v·omega`
   (~31° cap), shadows ~9.5% depth, line-free frame — all ✅; caustics/specular
   audit pending on BOARD.
+
+## Orchestrator / sub-agent protocol
+
+The orchestrator owns research, planning, priorities, roadmap/story docs, and
+review. The implementation sub-agent executes one narrowly scoped task at a
+time; it does not choose the product's next big arc or silently chain tasks.
+
+- **Small default batches:** prefer one species, one defect class, or one
+  measurable milestone per assignment. A task should produce an inspectable
+  candidate quickly, not disappear into a night-long re-export/re-film loop.
+- **Plan gate for big changes:** before changing a renderer, asset pipeline,
+  model topology, runtime behavior, or the whole fleet, the sub-agent returns a
+  short plan (root cause, alternatives, exact files, expected evidence). The
+  orchestrator approves the approach before edits begin.
+- **Early evidence gate:** before a large export/bake, the sub-agent proves the
+  source asset on one representative model/frame and returns the capture. The
+  orchestrator approves anatomy, orientation, and source quality *before* a
+  fleet or full-cycle render.
+- **Correction-loop cap:** after at most two materially different failed repair
+  attempts for the same defect, stop and return evidence/alternatives. Do not
+  keep tuning the same heuristic. Consider a simpler path (direct/segmented 2D,
+  a better source asset, or an explicit anatomical mask) instead.
+- **Promotion gates are separate:** candidate → orchestrator visual/code review
+  → production promotion → package/sim verification → explicitly authorized
+  Roku deployment. A green test suite alone never authorizes deployment.
+- **Progress check-ins:** long tasks report at diagnosis, first candidate, and
+  final verification, not only at completion. The orchestrator may inspect any
+  checkpoint and redirect scope. Silence is not proof that work is stuck, but
+  no broad task may run for hours without an intermediate artifact.
+- **Decisions stay with the orchestrator:** new source art, a different render
+  architecture, lowering a gate, changing runtime behavior, or deploying to
+  hardware requires orchestrator approval. Unresolved/inconclusive evidence is
+  a blocker, never a silent green.
 
 ## Canonical clones — 2026-11-10 census (single-worktree mode)
 

@@ -84,6 +84,26 @@ ok = ~np.isnan(com)
 lo, hi = int(cw0 * 0.2), int(cw0 * 0.8)
 p = np.polyfit(cols[ok & (cols > lo) & (cols < hi)], com[ok & (cols > lo) & (cols < hi)], 1)
 angle = math.degrees(math.atan2(p[0], 1.0))
+# ---- PCA fallback for diagonally-swimming subjects (spotfin lesson, 2026-11-13).
+# Per-column COM slope only measures tilt on a fish that is ALREADY near-horizontal:
+# on a fish photographed swimming at ~40deg, its own fin height dominates the COM
+# profile, the fit reads nearly flat, and the diagonal pose gets baked into the rest
+# geometry (art then shows a sail the eye reads as a head, and every axis/s span law
+# passes while the silhouette is a lying fish). If the mask's principal axis is far
+# more tilted than the COM slope claims, trust the principal axis. Never fires on the
+# existing fleet, whose two measurements agree within a few degrees.
+ys_m, xs_m = np.where(mraw)
+_xc = xs_m.astype(float) - xs_m.mean()
+_yc = -(ys_m.astype(float) - ys_m.mean())          # math coords, y up
+_v = np.linalg.eigh(np.cov(np.vstack([_xc, _yc])))[1][:, -1]
+_pca = math.degrees(math.atan2(_v[1], _v[0])) % 180.0
+if _pca > 90.0:
+    _pca -= 180.0
+_pca_img = -_pca                                    # to image coords (y down), same sign as `angle`
+if abs(_pca_img) > 25.0 and abs(_pca_img - angle) > 20.0:
+    print("level: PCA override - com slope %+0.1f deg vs principal axis %+0.1f deg (diagonal fish)"
+          % (angle, _pca_img))
+    angle = _pca_img
 center = (cw0 / 2, ch0 / 2)
 rot_rgb = Image.fromarray(np.uint8(np.clip(crop_raw, 0, 255))).rotate(
     angle, resample=Image.BICUBIC, center=center, fillcolor=tuple(int(c) for c in bg))

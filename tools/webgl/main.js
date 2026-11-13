@@ -460,7 +460,21 @@ const SPECIES = [
   { id: 'raccoon',  glb: 'raccoon',     len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'ornate',   glb: 'ornate',      len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'saddle',   glb: 'saddle',      len: [3.4, 4.2], speed: [2.2, 3.1], group: [1, 1], school: 0.1,  band: [-3.0, 0.2], z: [-6, 5],   graze: 0.6,  herb: true, bob: 0.012 },
-  { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010 },
+  // emis 0.08 / dif 0xc8c8c8 (2026-11-14): anthias' dark head is shading, and the fleet
+  // 0.7 emissive lifts it over the pigment gate (head-dark keep 26-56% vs photo). Level
+  // re-taken from diffuse instead of self-light: the live-material grid (emis_lut_sweep)
+  // puts this cell at body median 139 = the photo's own, with max head-dark for cells at
+  // photo level. See fishMaterial; others keep 0.7/0x666.
+  { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
+  // flip:true is LOAD-BEARING, measured 2026-11-12: this GLB's skin UV ran
+  // backwards along the body (corr(u,z) = -1.00; every other loft fish +1.00)
+  // because the skin sidecar declared nose=left while fish_cfg authored the
+  // geometry nose=right (the photo's face is at x~0.91, eye+beak blobs 20x
+  // denser on the right - puffer_truth.py 2026-11-13). The sidecar is now
+  // nose=right and the GLB re-exported from the exporter: corr(u,z)=+1.00,
+  // mask registration DIRECT, eye probe s@eye 0.18 OK. Canonical asset -
+  // runtime flip REMOVED (it would double-flip the fixed file back). Sheets
+  // filmed before this were mirror art (stage-3 FILMED-BACKWARD was right).
   { id: 'puffer',   glb: 'puffer',      len: [2.6, 3.1], speed: [1.1, 1.7], group: [1, 1], school: 0.0,  band: [-3.2, -0.5], z: [-5, 6],  graze: 0.5,  bob: 0.006 },
   // the cleaning-station wrasse: not a grazer (it picks, never dips), solitary,
   // mid-water. Gait values are the family's (Labridae = saddle's documented gait).
@@ -496,6 +510,18 @@ const GLB = {
   // the station cleaner: first time this species is in the studio rig at all
   // (its shipped art predates the fleet; provenance in the BOARD claim row)
   cleaner: '/tools/fish-3d/build/gltf/cleaner_wrasse.glb',
+};
+
+// 2026-11-13 bake-source provenance law: SHEETS must be filmed from the closed
+// full-quality loft, not from the decimated live LOD. decimate_fish.py tears
+// the tang shell (7% odd thick-rays vs 1% in yellow_tang.glb; the see-through
+// the human eye named 2026-11-12), and the film/bake boot path otherwise loads
+// exactly what the live scene loads (GLB[spec.glb]). The live LOD policy stays
+// SEPARATE - yellow_tang_webgl remains the cheap runtime shell.
+const BAKE_GLB = {
+  yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
+  convict: '/tools/fish-3d/build/gltf/yellow_tang.glb',
+  achilles: '/tools/fish-3d/build/gltf/yellow_tang.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can
@@ -642,6 +668,10 @@ function injectFishShader(mat, uniforms, flip) {
     shader.uniforms.uAmp = uniforms.uAmp;
     shader.uniforms.uBob = uniforms.uBob || { value: 0.026 };
     shader.uniforms.uFlip = { value: flip ? 1.0 : 0.0 };
+    // the fin ripple reads uSpd (effort term); declaring it without connecting
+    // it pinned effort at the shader default - the update loop's per-frame
+    // f.uniforms.uSpd.value never reached the GPU (fin gate law, 2026-11-12)
+    shader.uniforms.uSpd = uniforms.uSpd;
     shader.uniforms.uTime = shared.uTime;
     shader.uniforms.uCaustic = shared.uCaustic;
     shader.vertexShader = shader.vertexShader
@@ -725,7 +755,7 @@ function injectFishShader(mat, uniforms, flip) {
   return mat;
 }
 
-function fishMaterial(skin, uniforms, flip) {
+function fishMaterial(skin, uniforms, flip, emis = 0.7, dif = null) {
   const mat = new THREE.MeshPhysicalMaterial({
     map: skin,
     roughness: 0.55,
@@ -754,7 +784,17 @@ function fishMaterial(skin, uniforms, flip) {
   mat.toneMapped = false;
   mat.emissiveMap = skin;
   mat.emissive = new THREE.Color(0xffffff);
-  mat.emissiveIntensity = 0.7;
+  // Per-species (emis, dif=diffuse color), defaults = the fleet law (measured 2026-11-10).
+  // Anthias regressed the pigment gate when re-filmed 2026-11-14: its dark head is SHADING,
+  // not pigment (same GLB, skin bytes hash-identical - anthias_feature.py), and the law's
+  // white self-lit skin at 0.7 lifts it from film-space lum 34 to 78. Emissive x diffuse
+  // grid on the live material (emis_lut_sweep.js): head-dark frac falls 0.126@0.0 ->
+  // 0.018@0.7 as emissive lifts it, and at equal BODY level a low-emissive/high-diffuse
+  // cell keeps more head than the shipped 0.7/0x666 - level from shading survives, level
+  // from self-light does not. This is the per-species material the note below makeFish
+  // permits: re-derived from stage-7 numbers. Other species pass nothing => fleet defaults.
+  mat.emissiveIntensity = emis;
+  if (dif != null) mat.color.setHex(dif);
   return injectFishShader(mat, uniforms, flip);
 }
 
@@ -799,9 +839,9 @@ function makeFish(spec, prep, o) {
     // `skin`, not `prep.map`: a raw sculpt may still be given a declared
     // species skin (same override law as above; the fish material needs the
     // texture assigned through fishMaterial so the shader's vMapUv exists).
-    mat = fishMaterial(skin, uniforms, !!spec.flip);
+    mat = fishMaterial(skin, uniforms, !!spec.flip, spec.emis, spec.dif);
   } else if (skin) {
-    mat = fishMaterial(skin, uniforms, !!spec.flip);
+    mat = fishMaterial(skin, uniforms, !!spec.flip, spec.emis, spec.dif);
   } else {
     // no texture or material available: use a white default so the fish
     // isn't black. Swim deformation still applies via injectFishShader.
@@ -812,7 +852,7 @@ function makeFish(spec, prep, o) {
     ctx.fillRect(0, 0, 4, 4);
     const t = new THREE.Texture(canvas);
     t.needsUpdate = true;
-    mat = fishMaterial(t, uniforms, !!spec.flip);
+    mat = fishMaterial(t, uniforms, !!spec.flip, spec.emis, spec.dif);
   }
   // (2026-11-11: the cc/si/emis material overrides added earlier this session
   // were a misread of moorish's flipped-V atlas - removed once the real fault
@@ -889,7 +929,8 @@ function spawnSchool(spec, atEdge) {
 async function boot() {
   if (BAKE_ID) {
     const spec = SPECIES.find(s => s.id === BAKE_ID) || SPECIES[0];
-    const glb = GLB[spec.glb];
+    // film source wins over the live LOD (provenance law, see BAKE_GLB)
+    const glb = BAKE_GLB[BAKE_ID] || GLB[spec.glb];
     if (!glb) throw new Error('no GLB for ' + spec.glb);
     const prep = prepare(await loadGLB(glb));
     gltfCache.set(spec.glb, prep);
@@ -920,6 +961,16 @@ async function boot() {
       len: (spec.len[0] + spec.len[1]) / 2, x: 0, y: 0, z: -5,
       dir: 1, cruise: spec.speed[0], school: spec.school,
     });
+    // 2026-11-13 FILM-ONLY DoubleSide (see-through law): the lofted fin
+    // membranes are double-walled; at the film yaw (pi/2-24deg) the near and
+    // far wall projections peel apart and FrontSide culls BOTH walls in the
+    // sliver - enclosed background pixels = see-through dust baked into the
+    // sheet. Measured at true sheet scale (film pose, 24 phases, 1/11 box):
+    // spotfin Front 266 enclosed holes vs DoubleSide 25 (the healthy raccoon
+    // control class). Closed shells (odd-parity 0 on every loft fish) mean the
+    // far wall is always behind the near one over the body, so only the
+    // membrane slivers change. The LIVE path keeps FrontSide (cull cost).
+    bakeFish.mesh.material.side = THREE.DoubleSide;
     fleet.push(bakeFish);
     // bake mode: mirror the TANK rig (water.js) rather than a bare sun+ambient.
     // A 0.6+0.8 rig measured 24% near-black interior pixels vs 19% under the

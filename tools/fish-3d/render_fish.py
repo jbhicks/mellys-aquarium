@@ -251,16 +251,115 @@ uvs.active_render = True
 if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.environ.get("FISH_FLAT"):
     IW = img.size[0]
     IH = img.size[1]
-    px = np.empty(IW * IH * 4, dtype=np.float32)
-    img.pixels.foreach_get(px)
-    alpha = px.reshape(IH, IW, 4)[:, :, 3]
+    # Fin-attribute law (measured 2026-11-12, pilot/fish_fin_coverage.py): the
+    # production skin is RGB - prep_fish_skin keys the background INTO a body-
+    # gradient fill and saves three channels - so this image's alpha is 1.0
+    # everywhere, the old silhouette read flagged nothing, and every shipping
+    # pipeline GLB exported COLOR_0 red identically zero. The silhouette is the
+    # PREPARED MASK sidecar (<skin>.loft.npz: leveled, cropped keying at crop
+    # resolution cw*ch, PIL photo order, row 0 = top). The production skin
+    # bytes are untouched - this is classification for the vertex attribute,
+    # not a change to what renders.
+    sil = None   # bool [bottom-up row, image column] at skin resolution
+    zone = None  # bool, same grid: thin-membrane zone INSIDE the silhouette
+    nz_path = skin.replace(".png", ".loft.npz")
+    if os.path.exists(nz_path):
+        nz = np.load(nz_path)
+        mk = np.asarray(nz["mask"]).astype(bool)
+        mh, mw = mk.shape
+        # nearest resample crop(mh,mw) -> skin(IH,IW). u is already image-column
+        # space (the nose flip is folded into u by the UV block above), v is
+        # bottom-up, so index top-based rows in reverse, then no flip needed.
+        r_top = np.minimum((np.arange(IH)[::-1] * mh) // IH, mh - 1)
+        c_ix = np.minimum((np.arange(IW) * mw) // IW, mw - 1)
+        sil = mk[r_top][:, c_ix]
+        # Registration law, measured per export (2026-11-13): some shipping GLBs
+        # carry skin UVs that run BACKWARD along the body - the documented,
+        # load-bearing puffer flip:true / parrot flipU:true pathology, visible
+        # as corr(u,z) = -1. A mask applied in that u space is then MIRRORED
+        # against the geometry, and the silhouette law flags whole body flanks
+        # as fins (measured on the puffer candidate: 13% outside-flagged, body-
+        # thick). Decide by measurement, not species knowledge: correlate the
+        # geometry's own per-column vertical extent against the mask's, direct
+        # and u-mirrored, and take whichever registration fits.
+        nose_u = meta.get("nose", "left")
+        NB = 64
+        b_ix = np.clip((u * NB).astype(int), 0, NB - 1)
+        gh = np.full(NB, np.nan)
+        gl_ = np.full(NB, np.nan)
+        for k in range(NB):
+            sel = b_ix == k
+            if sel.sum() > 50:
+                gh[k] = np.percentile(v[sel], 99.0)
+                gl_[k] = np.percentile(v[sel], 1.0)
+        edges = np.linspace(0, IW, NB + 1).astype(int)
+        mh_hi = np.full(NB, np.nan)
+        mh_lo = np.full(NB, np.nan)
+        for k in range(NB):
+            rows = np.where(sil[:, edges[k]:max(edges[k] + 1, edges[k + 1])].any(axis=1))[0]
+            if len(rows):
+                mh_hi[k] = rows.max() / float(IH - 1)
+                mh_lo[k] = rows.min() / float(IH - 1)
+        ok = ~np.isnan(gh) & ~np.isnan(mh_hi)
+
+        def _corr(a, b):
+            a = a - a.mean()
+            b = b - b.mean()
+            return float((a * b).mean() / (np.sqrt((a * a).mean() * (b * b).mean()) + 1e-12))
+
+        sc_d = _corr(gh[ok], mh_hi[ok]) + _corr(gl_[ok], mh_lo[ok])
+        sc_m = _corr(gh[ok], mh_hi[::-1][ok]) + _corr(gl_[ok], mh_lo[::-1][ok])
+        if sc_m > sc_d:
+            print("FISH_FIN: mask registration is MIRRORED against the geometry"
+                  " (score %.2f vs direct %.2f) - unmirroring for classification"
+                  " (this file's UV runs backwards; cf. studio flip flags)"
+                  % (sc_m, sc_d))
+            sil = sil[:, ::-1]
+            nose_u = "left" if nose_u == "left" else "right"  # mirror the band
+        else:
+            print("FISH_FIN: mask registration direct (score %.2f vs mirrored %.2f)"
+                  % (sc_d, sc_m))
+        # Two-axis thin-membrane law (calibrated on all 10 prepared masks,
+        # 2026-11-12): BODY = pixels admitting BOTH a horizontal segment of
+        # 6% of body length AND a vertical segment of 13% of body height
+        # inside the silhouette; MEMBRANE = the rest (thin in either axis:
+        # the fanned caudal sheet, ray fields, fin tips). Measured body-core
+        # false positive <=0.1% of mid-body mask. Known gap: a long low sail
+        # SITTING on the body (the tang dorsal/anal) is outside neither axis -
+        # that law is owed (env-ridge detector); do not call coverage complete.
+        def _h_open(m, r):
+            w_ = m.shape[1]
+            r = max(1, int(r))
+            rl = np.zeros_like(m, dtype=np.int32)
+            for c in range(w_):
+                rl[:, c] = np.where(m[:, c], (rl[:, c - 1] if c else 0) + 1, 0)
+            fits = rl >= r
+            core = np.zeros_like(m)
+            for k in range(r):
+                core[:, :w_ - k] |= fits[:, k:]
+            return core
+        zone = sil & ~(_h_open(sil, 0.06 * IW) & _h_open(sil.T, 0.13 * IH).T)
+        nb = int(0.10 * IW)   # anatomically nothing fin-shaped ahead of the head
+        if nose_u == "left":
+            zone[:, :nb] = False
+        else:
+            zone[:, IW - nb:] = False
+    else:
+        nose_u = meta.get("nose", "left")
+        px = np.empty(IW * IH * 4, dtype=np.float32)
+        img.pixels.foreach_get(px)
+        sil = px.reshape(IH, IW, 4)[:, :, 3] > 0.5
+        print("FISH_FIN: no %s sidecar - silhouette falls back to image alpha"
+              " (on an RGB prepared skin this flags NOTHING and the fin gate"
+              " fails the export: prep the mask or grade the file RAW)"
+              % os.path.basename(nz_path))
     # vertical extent of the opaque body in every u column (image rows are
     # bottom-up in Blender, so row/IH is already v)
     vlo = np.zeros(IW)
     vhi = np.zeros(IW)
     filled = np.zeros(IW, dtype=bool)
     for x in range(IW):
-        rows = np.where(alpha[:, x] > 0.5)[0]
+        rows = np.where(sil[:, x])[0]
         if len(rows):
             vlo[x] = rows.min() / float(IH - 1)
             vhi[x] = rows.max() / float(IH - 1)
@@ -277,7 +376,26 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
         vlo_i = vlo[ui]
         vhi_i = vhi[ui]
         outside = (v < vlo_i - 0.004) | (v > vhi_i + 0.004)
+        # The nose band is exempt from the OUTSIDE law too (RAW demo measured
+        # 2026-11-12): a sculpted snout rounds out ABOVE the photo's head
+        # profile, which tapers down toward the mouth line - the flags sat at
+        # mid-body height to g=0.12, a thin sheet, not a fin. Anatomically no
+        # fin lies ahead of the head; 0.15 is margin over the measured snout.
+        nb_out = int(0.15 * IW)
+        if nose_u == "left":
+            outside &= ui >= nb_out
+        else:
+            outside &= ui < IW - nb_out
         n_out = int(outside.sum())
+        if zone is not None:
+            # loft geometry lives INSIDE the mask, so the silhouette test above
+            # cannot see its fins; the thin-region zone is what flags them
+            vi = np.clip((v * (IH - 1)).astype(int), 0, IH - 1)
+            in_zone = zone[vi, ui] & ~outside
+            outside = outside | in_zone
+            print("FISH_FIN: %d verts past the silhouette, %d in thin-membrane"
+                  " zone, %d total fin-flagged of %d"
+                  % (n_out, int(in_zone.sum()), int(outside.sum()), len(outside)))
 
         # ---- v0.26.0: export the rest pose for the WebGL build ----
         # FISH_GLTF=1 writes a .glb with the mesh in its rest pose, the
@@ -326,7 +444,8 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 glb_dir = os.path.join(root, "tools", "fish-3d", "build", "gltf")
                 if not os.path.isdir(glb_dir):
                     os.makedirs(glb_dir)
-                glb_path = os.path.join(glb_dir, "%s.glb" % sp)
+                glb_path = os.environ.get("FISH_GLTF_OUT") or os.path.join(
+                    glb_dir, "%s.glb" % sp)
                 bpy.ops.object.select_all(action="DESELECT")
                 fish.select_set(True)
                 bpy.context.view_layer.objects.active = fish
@@ -366,7 +485,7 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
                 print("FISH_GLTF_ONLY: skipping frame renders")
                 sys.exit(0)
 
-        if n_out > 0:
+        if outside.any():
             v_new = np.clip(v, vlo_i, vhi_i)
             for li, lp in enumerate(fish.data.loops):
                 vi = lp.vertex_index

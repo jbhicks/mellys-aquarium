@@ -108,6 +108,128 @@ def downscale(fr, tw):
     return Image.fromarray((np.dstack([rgb, al]) * 255 + 0.5).astype('uint8'), 'RGBA')
 
 
+def close_pinholes(im, cap_px, body_r=100):
+    """Fill ENCLOSED BACKGROUND components of one film negative that are sub-threshold
+    pinholes (area <= cap_px), never anatomy, never flesh tears.
+
+    WHY THIS EXISTS (measured 2026-11-13/14). After the film-only DoubleSide fix the
+    raccoon re-film still bakes 156 sheet-scale dust holes (302 in the shipped sheet).
+    In the NEGATIVES the class is static, 1-5 px (p90 5, tail 361) enclosed background
+    inside opaque fin tissue - membrane-wall micro-pinholes of the loft geometry that no
+    culling fix removes and that the downscale scatters into sheet dust. The raccoon /
+    anthias / moorish / parrot / ornate / tang SOURCE PHOTOS show ZERO enclosed water
+    islands, so at these sizes the holes are damage, not fenestrae. The sheet probe
+    (pilot/sheet_holes_probe.py) keeps its full strictness on the FINAL sheet - this
+    repairs the negative, it does not reclassify the measurement.
+    Guards (calibrated on spotfin sail / anthias fork refs, which measure 592/783 px):
+      DEEP-BODY: local tissue thickness at the hole (distance transform in the
+        hole-filled mask) > body_r px is a tear in flesh - left open so the gate's
+        body-interior HARD FAIL still fires (2026-11-14 law, replaces a dead one;
+        see sheet_holes_probe.py docstring and tear_control.py).
+      BIG: area > cap_px (anatomical fenestra scale) - left open, logged.
+    Returns (new Image, list of {area, xy, cls}) where cls in FILLED / SKIPPED-BIG /
+    SKIPPED-BODY. scale note: erode/ring are in NEGATIVE px, the probe's 3x/2px sheet law
+    x ~11 linear.
+    """
+    from scipy import ndimage  # lazy: only the opt-in closure path needs it
+    a = np.asarray(im).copy()
+    al = a[..., 3]
+    A = al > 8
+    if A.sum() < 1000:
+        return im, []
+    lab, k = ndimage.label(~A)
+    border = set(np.unique(np.concatenate([lab[0, :], lab[-1, :], lab[:, 0], lab[:, -1]])))
+    log = []
+    for i in range(1, k + 1):
+        if i in border:
+            continue
+        comp = lab == i
+        n = int(comp.sum())
+        ys, xs = np.where(comp)
+        xy = [int(xs.mean()), int(ys.mean())]
+        # body-interior law (see close_sheet_holes), in NEGATIVE px (~8.7x sheet)
+        if ndimage.distance_transform_edt(A | comp)[ys, xs].max() > body_r:
+            log.append({'area': n, 'xy': xy, 'cls': 'SKIPPED-BODY'})
+            continue
+        if n > cap_px:
+            log.append({'area': n, 'xy': xy, 'cls': 'SKIPPED-BIG'})
+            continue
+        # repair colour: mean premultiplied tissue just outside the hole, alpha 255.
+        src = ndimage.binary_dilation(comp, iterations=6) & ~comp & (al > 250)
+        if not src.any():
+            src = ndimage.binary_dilation(comp, iterations=12) & ~comp & (al > 8)
+        if not src.any():
+            log.append({'area': n, 'xy': xy, 'cls': 'SKIPPED-NO-TISSUE'})
+            continue
+        w = a[src, 3:4].astype(np.float64)
+        # straight colour = premultiplied mean / mean alpha
+        straight = (a[src, :3] * w).sum(0) / max(w.sum(), 1.0)
+        a[comp, :3] = np.clip(straight + 0.5, 0, 255).astype('uint8')
+        a[comp, 3] = 255
+        log.append({'area': n, 'xy': xy, 'cls': 'FILLED'})
+    return Image.fromarray(a, 'RGBA'), log
+
+
+def close_sheet_holes(im, max_px=64):
+    """Sheet-stage repair of the dust class, after downscale (logged, bounded).
+
+    WHY (measured 2026-11-14, membrane_trace.py): the sheet islands are NOT the
+    enclosed negative holes - filling every one of those left 154/156 of the dust.
+    Two artefacts make them instead: (a) inter-ray background channels that the
+    ~9x downscale CLOSES as rays merge - closed at sheet scale, open in the negative;
+    (b) Lanczos ALPHA undershoot: a few islands sit where the negative is fully
+    opaque - the same rang-out-zero the _source_range docstring describes, on alpha.
+    Both are pipeline artefacts, not fish: the source photos of every dust-carrying
+    species (raccoon, anthias, moorish, parrot, ornate, tangs, saddle) show ZERO
+    enclosed water islands, and no shipped sheet carries an anatomy-class enclosed
+    gap (big-gaps census = 0 across the fleet). So the class the probe measures as
+    membrane dust (<= 64 px enclosed) has no known anatomical member.
+    Law (mirrors pilot/sheet_holes_probe.py exactly):
+      area <= max_px AND NOT body-interior -> fill with the ring's premultiplied mean;
+      body-interior (hole sits in tissue > 2*12 px thick, distance transform on the
+        hole-filled mask) -> LEFT OPEN so the HARD-FAIL flesh-tear law fires on the
+        final sheet (same law as the probe, 2026-11-14);
+      > max_px -> left open (anatomy scale, untouched by this tool).
+    Every fill is logged (cell, area, xy) into the REPORT.
+    """
+    from scipy import ndimage  # lazy: opt-in path only
+    a = np.asarray(im).copy()
+    al = a[..., 3]
+    A = al > 8
+    if A.sum() < 50:
+        return Image.fromarray(a, 'RGBA'), []
+    lab, k = ndimage.label(~A)
+    border = set(np.unique(np.concatenate([lab[0, :], lab[-1, :], lab[:, 0], lab[:, -1]])))
+    log = []
+    for i in range(1, k + 1):
+        if i in border:
+            continue
+        comp = lab == i
+        n = int(comp.sum())
+        ys, xs = np.where(comp)
+        xy = [int(xs.mean()), int(ys.mean())]
+        if n > max_px:
+            log.append({'area': n, 'xy': xy, 'cls': 'KEPT-BIG'})
+            continue
+        # body-interior law, same as pilot/sheet_holes_probe.py (dt>12 in the
+        # hole-filled mask): flesh tears are LEFT for the gate's HARD FAIL.
+        if ndimage.distance_transform_edt(A | comp)[ys, xs].max() > 12:
+            log.append({'area': n, 'xy': xy, 'cls': 'KEPT-BODY'})
+            continue
+        src = ndimage.binary_dilation(comp, iterations=3) & ~comp & (al > 250)
+        if not src.any():
+            src = ndimage.binary_dilation(comp, iterations=4) & ~comp & (al > 8)
+        if not src.any():
+            log.append({'area': n, 'xy': xy, 'cls': 'KEPT-NO-TISSUE'})
+            continue
+        w = a[src, 3:4].astype(np.float64)
+        straight = (a[src, :3] * w).sum(0) / max(w.sum(), 1.0)
+        a[comp, :3] = np.clip(straight + 0.5, 0, 255).astype('uint8')
+        a[comp, 3] = 255
+        log.append({'area': n, 'xy': xy, 'cls': 'FILLED'})
+    return Image.fromarray(a, 'RGBA'), log
+
+
 def strip(frames):
     fw, fh = frames[0].size
     s = Image.new('RGBA', (fw * len(frames), fh), (0, 0, 0, 0))
@@ -124,6 +246,12 @@ def main():
     ap.add_argument('--species', required=True, help='channel art stem: yellow_tang, humuhumu...')
     ap.add_argument('--frames', type=int, default=12)
     ap.add_argument('--target-w', type=int, required=True, help='make_sheets TARGET_W cell width')
+    ap.add_argument('--close-pinholes', type=int, default=0, metavar='CAP_PX',
+                    help='fill enclosed background components <= CAP_PX in the negatives '
+                         '(film-stage pinhole repair, see close_pinholes; 0=off, default)')
+    ap.add_argument('--close-sheet-holes', action='store_true',
+                    help='sheet-stage repair of the dust class after downscale '
+                         '(see close_sheet_holes); off by default')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     legacy = a.species == 'yellow_tang'
@@ -153,6 +281,23 @@ def main():
     distinct = len(set(hashes))
     if distinct < a.frames:
         print(f'WARNING: only {distinct}/{a.frames} distinct frames', file=sys.stderr)
+    closure = None
+    if a.close_pinholes > 0:
+        # Film-stage pinhole repair (see close_pinholes). Only fills background
+        # components NOT reachable from the border, so the union silhouette and
+        # the crop box are unaffected; every action is logged into the REPORT.
+        closure = {'cap_px': a.close_pinholes, 'filled': 0, 'skipped_big': 0,
+                   'skipped_body': 0, 'skipped_no_tissue': 0, 'per_frame': []}
+        for i, im in enumerate(fr_list):
+            im2, log = close_pinholes(im, a.close_pinholes)
+            fr_list[i] = im2
+            for e in log:
+                key = e['cls'].lower().replace('-', '_')
+                closure[key] = closure.get(key, 0) + 1
+            closure['per_frame'].append(log)
+        print('closure cap=%dpx: filled %d | kept-big %d | kept-body-tear %d' % (
+            a.close_pinholes, closure['filled'], closure['skipped_big'], closure['skipped_body']),
+            file=sys.stderr)
     FW, FH = fr_list[0].size
     pad = 10
     box = (max(0, union[0] - pad), max(0, union[1] - pad),
@@ -165,6 +310,20 @@ def main():
 
     # 3. channel-format sheets (downscale to the product's cell width)
     small = [downscale(fr, a.target_w) for fr in cropped]
+    sheet_closure = None
+    if a.close_sheet_holes:
+        sheet_closure = {'max_px': 64, 'filled': 0, 'kept_big': 0, 'kept_body': 0,
+                         'kept_no_tissue': 0, 'per_cell': []}
+        for i, fr in enumerate(small):
+            fr2, log = close_sheet_holes(fr)
+            small[i] = fr2
+            for e in log:
+                key = e['cls'].lower().replace('-', '_')
+                sheet_closure[key] = sheet_closure.get(key, 0) + 1
+            sheet_closure['per_cell'].append(log)
+        print('sheet closure: filled %d | kept-big %d | kept-body %d' % (
+            sheet_closure['filled'], sheet_closure['kept_big'], sheet_closure['kept_body']),
+            file=sys.stderr)
     def write_r_l(img12, tag):
         outs = {}
         flipped = img12.transpose(Image.FLIP_LEFT_RIGHT)
@@ -211,6 +370,7 @@ def main():
     prod_dec = sum(decoded(v[1], v[2]) for v in prod.values())
     rep = {
         'species': a.species, 'frames': a.frames, 'distinct_hashes': distinct,
+        'hole_closure': closure, 'sheet_closure': sheet_closure,
         'union_bbox': list(box), 'cell_capture_px': [cropped[0].width, cropped[0].height],
         'coverages_px': [b[4] for b in boxes],
         'master_png': {'bytes': os.path.getsize(os.path.join(a.out, master_name)),

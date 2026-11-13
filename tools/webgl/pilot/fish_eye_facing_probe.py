@@ -74,9 +74,20 @@ def glb_attrs(path, names):
     return {n: (np.vstack(v) if v else None) for n, v in out.items()}
 
 
-def find_eye(skin_png):
+def find_eye(skin_png, nose="right"):
     """Return (u, v, area_frac, confidence) or None. The eye is a compact, very
-    dark, near-circular blob inside the opaque body, sized 0.005-8% of it."""
+    dark, near-circular blob inside the opaque body, sized 0.005-8% of it.
+
+    OCELLUS TRAP LAW (calibration 2026-11-13, minted by the spotfin re-bake):
+    many species carry a dark, round, eye-SIZED false eye at the REAR (Chaetodon
+    ocellatus is NAMED for it - measured on the corrected skin: ocellus blob at
+    u=0.07 beat the real pupil at u=0.83 on the darkest-wins score 26.5 vs 16.9).
+    The eye is on the head, so only blobs within the rear 0.35 of the body next
+    to the DECLARED nose side are eligible. This is NOT circular with the s check
+    it protects: if the declared nose were wrong, the independent mapping check
+    (s at the declared nose edge) convicts regardless - measured on the puffer
+    class of fault, where it fires at 0.82. Rejects outside the window are
+    printed so a mislabelled sidecar cannot silently hide an eye."""
     im = Image.open(skin_png).convert('RGBA')
     a = np.asarray(im).astype(float)
     alpha = a[..., 3] > 128
@@ -93,6 +104,7 @@ def find_eye(skin_png):
         er = dark
     lab, k = ndimage.label(er)
     best, best_score = None, None
+    rejected = []
     body_frac = 0.005 * 0  # placeholder to keep linter honest
     for i in range(1, k + 1):
         b = lab == i
@@ -106,10 +118,17 @@ def find_eye(skin_png):
         fill_ratio = n / float(alpha.sum())
         if circ < 0.45 or max(bw, bh) > 0.12 * im.size[0]:
             continue  # banded stripes / long dark margins are not eyes
+        u_ = xs.mean() / im.size[0]
+        head = (u_ <= 0.35) if nose == "left" else (u_ >= 0.65)
+        if not head:
+            rejected.append((round(float(u_), 2), n, round(float(thr - L[b].mean() + 10 * circ), 1)))
+            continue
         score = thr - L[b].mean() + 10 * circ  # darkest, roundest wins
         if best is None or score > best_score:
-            best = (xs.mean() / im.size[1] * 0 + xs.mean() / im.size[0], ys.mean() / im.size[1], frac, circ, L[b].mean())
+            best = (u_, ys.mean() / im.size[1], frac, circ, L[b].mean())
             best_score = score
+    if rejected:
+        print("    (ocellus-law rejects outside head window: %s)" % rejected)
     if best is None:
         return None
     u, v, frac, circ, lum = best
@@ -127,7 +146,7 @@ def run(stem, glb_path, sidecar):
         return None
     meta = json.load(open(sidecar, encoding='utf-8'))
     nose = meta.get('nose', 'right')
-    eye = find_eye(skin)
+    eye = find_eye(skin, nose)
     if eye is None:
         print('%s NO VERDICT (eye not found in skin)' % line)
         return None

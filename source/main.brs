@@ -9,9 +9,11 @@ sub RunScreenSaver()
     runAquarium()
 end sub
 
-sub RunUserInterface()
-    runAquarium()
-end sub
+' NO RunUserInterface/Main on purpose (2026-11-13): Roku OS 16.0.4 (and the
+' current docs: "RunUserInterface() or Main() is prohibited") does not list a
+' screensaver that declares one - the picker stayed empty for every 15.3.4-era
+' build and Aquarium appeared the moment the declaration was removed (proved
+' on Melly's 3830R: variant C install -> listed after reboot).
 
 ' ---------- color helpers ----------
 

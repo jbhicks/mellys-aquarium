@@ -1,6 +1,10 @@
 """Package the channel into dist/aquarium.zip with manifest at the zip root."""
 import os
+import sys
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import preflight  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -10,6 +14,12 @@ INCLUDE = ["manifest", "source", "components", "images"]
 
 
 def main():
+    bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
+    if bad:
+        print("PREFLIGHT FAIL — refusing to package:")
+        for e in bad:
+            print("  -", e)
+        raise SystemExit(1)
     os.makedirs(DIST, exist_ok=True)
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         for entry in INCLUDE:

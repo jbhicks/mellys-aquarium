@@ -1,0 +1,66 @@
+# Planned work index
+
+These documents contain implementation-ready stories for the active roadmap.
+They are planning artifacts owned by the orchestrator. Implementation agents
+receive one scoped assignment at a time and report evidence back for review.
+
+## Status meanings
+
+- **In progress:** implementation or verification is actively assigned.
+- **Ready:** scope and acceptance are clear; dependencies are satisfied.
+- **Blocked:** a named dependency or missing source asset prevents work.
+- **Verification:** an existing fix needs a measured soak/A-B; do not rewrite it
+  merely because the original incident is old.
+- **Deferred:** deliberately outside the current fidelity push.
+
+A checked box means the corresponding evidence exists and has been reviewed,
+not merely that code was written.
+
+## Required story fields
+
+Each story identifies its goal, current evidence, implementation shape,
+dependencies, regression coverage, and acceptance criteria. Exact filenames and
+line numbers are starting points, not immutable references.
+
+Every visual story must include still and motion evidence from the current
+pipeline. Every defect found in one fish should prompt a fleet-wide check before
+a species-specific exception is considered.
+
+## Index
+
+| ID | Priority | Status | Story |
+|---|---|---|---|
+| FISH-ART-01 | M0 | Ready | Canonical asset manifest and per-species orientation |
+| FISH-ART-02 | M0 | In progress | Fin attributes, anatomical classification, and shader wiring |
+| FISH-ART-03 | M0 | In progress | Eliminate holes, dust, clipping, and unintended transparency |
+| FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
+| FISH-ART-05 | M1 | Blocked by M0 | Anatomical lofts, separate fins, and multi-view PBR skins |
+| FISH-ART-06 | M1 | Ready | Photo accuracy, coherent materials, and efficient sprite resolution |
+| FISH-MOVE-01 | M1 | Ready | Full-turn continuity and pivot-stable art |
+| FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
+| FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
+| FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
+| REEF-01 | M2 | Ready | Correct rock dimensions, placement, and contact |
+| REEF-02 | M2 | Ready | Coherent layered reef composition and Roku scenery bake |
+| REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
+| REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
+| BAKE-01 | M0 | Ready | One canonical transparent-RT bake path |
+| BAKE-02 | M0 | Ready | Provenance, reproducibility, and full-quality bake assets |
+| BAKE-03 | M0/M5 | Ready | Asset storage hygiene and tooling consolidation |
+| BAKE-04 | M0/M5 | In progress | Generalized visual regression gates and review rig |
+| ROKU-01 | M0/M5 | Ready | Mandatory compile/package/art preflight and safe deployment |
+| ROKU-02 | M5 | Ready | Incremental BrightScript modularization |
+| ROKU-03 | M0/M5 | Verification | Device memory, reboot, and long-soak confidence |
+| ROKU-04 | M0/M5 | Ready | Simulator/build identity and workspace/runtime safety |
+| LIB-01 | M4 | Blocked by representative pose set | Versioned art manifest and RAM-tiered selection |
+| LIB-02 | M4 | Blocked by LIB-01 | Resumable downloader with verified built-in fallback |
+| LIFE-01 | M3 | Blocked by source art | Garden-eel colony without ground-plate artifacts |
+| LIFE-02 | M3 | Blocked by source art/reef anchors | Moray, crab, and other bottom-life candidates |
+
+## Review artifacts
+
+Captures generated during active review belong outside the repository unless
+they are deliberately selected as small, long-lived references. Intermediate
+masters, candidate sheets, logs, and GIFs normally live in the approved local
+build/review cache. Production assets carry source and configuration hashes so a
+review image can always be tied to the bytes that produced it.

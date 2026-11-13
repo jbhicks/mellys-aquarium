@@ -108,6 +108,36 @@ note and must settle via this probe once its eye is found. A stage-3 LEFT flag
 on a species whose s-vs-eye test is INVERTED is CONFIRMED by construction-law
 agreement, not voided - void only when the ladder was built on intact premises.
 
+## Stage 1c — FIN ATTRIBUTE + UNIFORM WIRING.  `fish_fin_coverage.py`  [NEW 2026-11-12, confirmed from the orchestrator review]
+
+Stage 1b already noticed it — "red channel is 0.000..0.000 in every file" was
+printed as a note and moved on. This stage makes the observation fatal.
+
+| law | measures | catches |
+|---|---|---|
+| `coverage` | every studio-mapped PIPELINE GLB (COLOR_0 present): share of vertices with normalized red > 0.5 must be > 0 and < 50% | the whole fin branch of the swim shader (vertex membrane ripple + fragment tint) silently dead fleet-wide. ROOT CAUSE, measured: prepared skins are RGB (`prep_fish_skin.py` keys the background into a body-gradient fill), so `render_fish.py`'s silhouette read got alpha = 1.0 everywhere, `outside` never fired, and every export wrote COLOR_0 red 0 for every vertex. All 11 shipping pipeline GLBs read min=max=0 on 2026-11-12. A constant flag (>50%) is convicted by the same law — coverage must be anatomical, not defaulted. |
+| `raw` | mapped-under-`models/` files with no COLOR_0 are reported, not failed | the raw path in `prepare()` synthesizes fin=0 BY DESIGN (same exception class as stage 1's skin law). |
+| `wiring` | every `uniform` declared in `injectFishShader`'s injected GLSL has a `shader.uniforms.<name>` assignment | `uSpd` was declared and used by the fin effort term but never connected: the per-frame `f.uniforms.uSpd.value` updated a JS object the GPU never saw, pinning dash-flutter at its default (fixed same round). |
+
+Encoding note: red is read through the NORMALIZED accessor exactly as three.js
+uploads it — UVEC4 (loft exports) and float VEC3 (decimated webgl builds,
+alpha channel dropped by the decimator) grade on the same 0..1 scale.
+
+Fix law (render_fish.py, same round): silhouette comes from the PREPARED MASK
+sidecar `<skin>.loft.npz` (crop-resolution, photo order) nearest-resampled to
+the skin's own grid, u/v index the same image space the UV block uses; the RGB
+production skin is NOT made translucent (render/alpha contract untouched).
+Fins INSIDE the silhouette (all loft geometry) need a second law: two-axis
+thin-membrane opening — BODY = pixels admitting a horizontal segment of 6% of
+body length AND a vertical segment of 13% of body height; membrane = the rest;
+nose band (u<0.10) never flags. Calibration over all 10 prepared masks: zone
+0.5–13% of mask area, body-core false positive ≤0.10%, mass in tail/top/bottom
+bands per species. KNOWN GAP (owed law, do not claim completeness): a long low
+sail sitting ON the body (tang dorsal/anal) is thin in neither axis — an
+envelope-ridge detector is a separate round; the silhouette law still catches
+sculpt fins that reach past the photo outline.
+
+
 ## Stage 2 — AXIS (GLB vs studio config).  `fish_axis_probe.py`
 
 Audits every GLB's POSITION+COLOR_0 against the SPECIES table, **flag-blind**:
@@ -192,6 +222,30 @@ as stage 6's glare/green excludes. Species with no photo (spotfin) are graded
 on tone-vs-sheet only, never passed on colour. Run it after ANY material,
 lighting, shader or decimation change — a fish can be file-perfect and render
 dead.
+
+## Stage 7c — SEE-THROUGH & CLIPPING IN THE SHEETS.  `sheet_holes_probe.py`  [NEW 2026-11-13]
+
+Stage 7b grades the studio J RENDER; this one grades the **shipping sheet files
+themselves** — every catalog swim/turn sheet, all cells. Enclosed background
+pixels (alpha<=8, unreachable from the cell border) are pixels the channel
+composites the tank through. Three classes, all measured on 2026-11-13:
+**body-interior** (2px ring fully inside solid tissue) — see-through through
+flesh — HARD FAIL, measured 0 across the shipped fleet; **membrane dust**
+(<=64 px, thin fin tissue) — root-caused the same day to FRONT-SIDE CULLING of
+the peeled double-wall membrane at film yaw (film-pose A/B at true sheet scale:
+spotfin Front 266 enclosed holes vs DoubleSide 25, raccoon control 114 vs 66;
+MSAA/samples and downscale are NOT the variable) — the bake path now films with
+`side = DoubleSide` (main.js, bake-only; live keeps culling); **flickering big
+gaps** (present in <80% of cells — gait-dependent culling) — HARD FAIL; stable
+big gaps (anthias fork, spotfin sail) are anatomy, reported only. Plus
+per-cell EDGE CONTACT (union-crop clipping) with graze tolerance.
+Calibration: clean films at 0 dust exist today with the same pipeline (tang
+family, cleaner), so the dust law is >0; the pre-existing fleet carry-over
+(anthias 111, humuhumu 192, moorish 614, ornate 126, raccoon 349, puffer 25,
+parrot 1, saddle 3, spotfin 441+2 flicker) is printed per species and cleared
+by each species' re-film, not by relaxing the law. Also flags non-RGBA sheet
+modes (turn_cleaner_wrasse ships P-mode with palette transparency — contract
+deviation, reported).
 
 ## When to run what
 

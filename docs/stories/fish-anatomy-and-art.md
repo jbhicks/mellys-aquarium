@@ -1,0 +1,187 @@
+# Fish anatomy and art stories
+
+Goal: every fish is recognizably the intended species, has a solid and correctly
+oriented body, survives every filmed angle without holes or clipping, and uses
+the smallest runtime art allocation that preserves its appearance.
+
+## FISH-ART-01 — Canonical asset manifest and orientation
+
+**Priority/status:** M0 / Ready.
+
+### Current evidence
+
+Axis order, nose direction, texture mirroring, swim `s`, and turn orientation
+have historically been inferred independently in Blender, WebGL, bake drivers,
+and sheet tooling. Bounding-box heuristics fail on blunt/deep-bodied fish and
+sail/streamer fins. Runtime flags have repeatedly corrected a view without
+correcting the underlying asset.
+
+### Implementation shape
+
+- Establish a shared manifest for model path, bake/live variants, source skin,
+  canonical transforms, nose/up/body axes, anatomical length, pivot, spine/gait
+  metadata, and source/configuration hashes.
+- Export canonical GLBs with nose +Z, known up axis, s=0 at the anatomical head,
+  and explicit fin/part attributes. Remove runtime inference once validated.
+- Generate Python, JavaScript, and BrightScript lookup data from the manifest;
+  do not maintain three unrelated species tables.
+- Grade the exact file selected by the studio and the exact file used for the
+  bake. Retired `models/` stand-ins must not satisfy a gate.
+
+### Acceptance
+
+All catalog fish resolve to intended existing assets; eye/nose, `s`, heading,
+sheet facing, and travel agree in model, studio, and simulator. Renaming or
+retiring an asset cannot make a gate grade the wrong file.
+
+## FISH-ART-02 — Fin attributes, anatomical classification, and shader wiring
+
+**Priority/status:** M0 / In progress.
+
+### Current evidence
+
+Prepared skins are RGB, so the old alpha-based fin test marked zero vertices.
+The new `fish_fin_coverage.py` gate reproduces that failure and `uSpd` is now
+wired. Candidate exports have nonzero flags and representative studio A/B
+captures. This proves the dead path is repaired, not that fin anatomy or motion
+is complete.
+
+### Remaining implementation shape
+
+- Keep classification on a registered mask/part attribute, never on the filled
+  RGB production skin's implicit alpha.
+- Replace purely geometric thin-region guesses with explicit body/dorsal/anal/
+  caudal/pectoral regions where the current law produces ambiguity.
+- Close the known sail-on-body gap; do not mistake thick flank for membrane.
+- Separate fin translucency, rays, and flutter from the body material and wave.
+- Validate raw sculpts, lofts, and decimated live LODs independently.
+- Add tests for normalized VEC3/VEC4 attributes and all injected uniforms.
+
+### Acceptance
+
+Every intended fin has plausible coverage and movement, no bulk head/body false
+positives, and no tint/ripple bleed into the body. The sail/streamer cases are
+reviewed explicitly. Any remaining heuristic is documented with its failure
+modes rather than represented as anatomical truth.
+
+## FISH-ART-03 — Eliminate holes, dust, clipping, and unintended transparency
+
+**Priority/status:** M0 / In progress.
+
+### Current evidence
+
+Tang-family sheets and spotfin have known see-through findings. Decimation can
+tear thin shells. Bounding-box fill alone cannot distinguish a solid fish from a
+well-filled sheet with many small holes.
+
+### Implementation shape
+
+- Film from full-quality closed assets; live LODs are a separate product.
+- Run closed-surface/topology checks before filming and enclosed-background
+  checks after baking. Use morphology/component statistics calibrated against
+  known healthy fish and actual anatomical gaps.
+- Check every swim and turn cell for border contact and alpha clipping, including
+  after depth scaling and night modulation.
+- Inspect puffer/loft polygonal fins as geometry and texture problems; do not
+  accept opaque planar patches as photographic fin detail.
+- Preserve transparent corners and straight-alpha edges; do not repair holes by
+  painting an opaque rectangle or by weakening the test.
+
+### Acceptance
+
+No unintended enclosed background regions, decimation dust, cut fins/tails,
+cell-border clipping, ghost regions, or boxes in any catalog swim/turn cell.
+Anatomical holes are documented and visually confirmed. The simulator composite
+shows no background leaking through the animal.
+
+## FISH-ART-04 — Canonical puffer orientation and artifact cleanup
+
+**Priority/status:** M0 / In progress.
+
+### Current evidence
+
+The puffer's texture eye is at the wrong authored-`s` end. A working runtime
+`flip:true` correction changes both yaw and wave orientation, but leaves the
+asset noncanonical and creates additional turn/bake risk. Current captures also
+show conspicuous polygonal fin regions.
+
+### Implementation shape
+
+- Bake the intended orientation into the GLB: actual nose +Z, eye at s≈0,
+  correct UV registration, stiff head and active tail, and no runtime flip.
+- Preserve geometry, normals, skin, fin attributes, and intended left/right art.
+- Re-film swim and turn candidates from the canonical asset using shared
+  staging; inspect the opaque fin patches at full capture and runtime sizes.
+- Generalize the eye/anatomy and forward-motion checks so a future inverted loft
+  fails before filming.
+
+### Acceptance
+
+File-space anatomy, live heading, final sheet facing, gait, and turn continuity
+all pass with no special runtime flip. The puffer is recognizably its reference
+species, with no face/tail substitution or opaque polygonal fin artifacts.
+
+## FISH-ART-05 — Anatomical lofts, separate fins, and multi-view PBR skins
+
+**Priority/status:** M1 / Blocked by M0 integrity work.
+
+### Current evidence
+
+Lofts inflate a single side silhouette using an image-column thickness law.
+They provide volume but do not model an anatomical spine, separate fin joints,
+or independent eyes/mouth. One planar photograph also supplies back, belly,
+head, and both flanks, causing stretch and mirrored patterns.
+
+### Implementation shape
+
+- Build the body from an explicit centerline and body-only cross-sections;
+  exclude fins from the body inflation mask.
+- Weld front/back/rim topology and add separate dorsal, anal, caudal, and
+  pectoral parts with skinning weights.
+- Add simple eye geometry and, where visible, mouth/gill definition.
+- Produce seamless UVs from side/top/bottom references or an authored atlas.
+  De-light photographs before using them as albedo.
+- Export real normal/roughness/translucency textures; do not assume Blender
+  procedural nodes survive glTF or WebGL material reconstruction.
+- Retain simpler lofts as far/background LODs where visually adequate.
+
+### Acceptance
+
+Multi-angle turntables show a closed, plausible animal with no pancake/head-on
+canyon, mirrored hollow, stretched head, or doubled pattern. Pectoral and caudal
+parts articulate independently, and the final Roku art retains the reference's
+species-specific silhouette and pigment.
+
+## FISH-ART-06 — Photo accuracy, coherent materials, and efficient resolution
+
+**Priority/status:** M1 / Ready after M0; no fleet-wide retone before the rig is
+unified.
+
+### Current evidence
+
+Source photographs vary in exposure and contain their own illumination. The
+current WebGL fish material uses the same skin for diffuse and emissive, with a
+large emissive share and tone-mapping exceptions. Film and tank rigs differ.
+Photo histogram gates are useful but can reward per-species compensation for a
+scene-level problem.
+
+### Implementation shape
+
+- Compare each fish against its own reference for silhouette, eye placement,
+  hue families, dark detail, highlight retention, and fin structure.
+- De-light/normalize source albedo and use one scene rig and one tone chain.
+  Reduce emissive compensation only through controlled A/B, preserving already
+  fixed blue/dark-channel clipping.
+- Review fish in the final reef composite and at near/mid/far display sizes.
+- Choose cell dimensions per depth tier from measured visible detail. Trim
+  transparent waste while retaining the full animation envelope and a safe
+  filter margin.
+- Allocate more poses/resolution to near hero fish, fewer to far fish. Preserve
+  24-frame cruise art unless a measured motion test justifies a change.
+
+### Acceptance
+
+Each species looks like its reference without an exposure-driven retone arms
+race. No clipped pigment, erased ink, artificial polygonal patches, or visible
+pixelation at normal distance. Sprite dimensions and resident bytes are logged
+per tier and no smaller candidate loses meaningful detail in A/B review.

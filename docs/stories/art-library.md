@@ -1,0 +1,56 @@
+# Baked-art library stories
+
+Goal: richer pose/scene repertoires are bounded by decoded RAM and scene needs,
+not by folklore about the installer zip. The channel remains useful offline and
+never requires a large download to boot.
+
+## LIB-01 — Versioned art manifest and RAM-tiered selection
+
+**Priority/status:** M4 / Blocked until representative swim, turn, scenery, and
+depth variants exist to measure.
+
+### Implementation shape
+
+- Version a manifest containing schema, species/scene IDs, paths, frame/pose
+  counts, directions, cell sizes, anchors, depth/light/gait tags, decoded bytes,
+  and SHA-256 for every file.
+- Support per-species/per-depth frame counts instead of one global frame
+  assumption. Runtime selection follows existing behavior state and virtual
+  depth without allocating per individual.
+- Define built-in, standard, and high-quality tiers from measured device data.
+  Lazy-load turns/visitors and evict retired species as the current art cache
+  already does.
+- Include source/provenance identity so downloaded art cannot be confused with a
+  different model or bake.
+- Model transient download/decode and light-bucket rebuild peaks, not only the
+  steady-state set size.
+
+### Acceptance
+
+The channel selects a coherent scene within the measured device budget, never
+mixes incompatible frame contracts, and logs resident/peak bytes. A manifest or
+checksum mismatch selects a known-good fallback rather than failing the tank.
+
+## LIB-02 — Resumable downloader with verified built-in fallback
+
+**Priority/status:** M4 / Blocked by LIB-01.
+
+### Implementation shape
+
+- Keep a lean, fully functional embedded art set in the installer. Respect the
+  actual package/certification limit at build time; do not use a guessed margin.
+- Download manifest and files asynchronously with progress, checksums, temporary
+  files, atomic promotion, and resume by verified existing file.
+- Handle offline, interruption, corrupt content, insufficient storage, and a
+  partially upgraded library without leaving the channel broken.
+- Load from the library only after verification; fall back per species/scene to
+  embedded art where practical.
+- Test first run, upgrade, downgrade/schema rejection, resumed download, and
+  offline startup on hardware.
+
+### Acceptance
+
+Offline startup always shows the built-in tank. A completed download is
+checksummed and atomic; interrupted/corrupt downloads recover without manual
+cleanup. No duplicate or partially decoded library causes memory pressure or a
+boot failure.

@@ -1,0 +1,63 @@
+# Bottom-life and creature stories
+
+Goal: additional life increases the sense of place without introducing lower-
+quality art or unrelated behavior. No placeholder sheets are enabled merely to
+close a feature checkbox.
+
+## LIFE-01 — Garden-eel colony without ground-plate artifacts
+
+**Priority/status:** M3 / Blocked by source art and the shared reef substrate.
+
+### Current evidence
+
+The existing procedural eel art paints a flat rectangular sand-colored plate
+and failed review. `creaturesEnabled()` is correctly false. The behavior state
+machine exists, but art, burrow contact, and substrate integration are not
+ready.
+
+### Implementation shape
+
+- Use a legally sourced, isolated garden-eel reference with provenance. Build a
+  closed, appropriately thin 3D body rather than inflating a cluttered photo.
+- Film peek/sway/retract/hidden states through the canonical transparent pipeline.
+  Hidden frames contain no opaque sand plate; burrow shadow/contact is a separate
+  substrate-aware element.
+- Place colonies at measured sand anchors from the reef manifest. Keep bases
+  fixed and bend the body with current; retract on nearby threats.
+- Apply the same alpha, hole, clipping, facing, loop, tone, and composite review
+  standards as fish. Share art across the colony and verify memory.
+
+### Acceptance
+
+No ground plate, wisp, malformed loft, sliding base, or visible sprite boundary.
+Eels emerge/sway/retract naturally from real sand holes and remain convincing at
+Roku display size before the feature is enabled.
+
+## LIFE-02 — Moray, crab, and other bottom-life candidates
+
+**Priority/status:** M3 / Blocked by source art and reef anchor support.
+
+### Implementation shape
+
+- Source or author species-correct geometry and texture before enabling behavior.
+  A generic fish loft is not an acceptable moray or crab pipeline.
+- Moray: model a head/body that emerges from a measured crevice, with breathing
+  and mouth motion; increase nocturnal activity without teleporting between holes.
+- Crab/hermit crab: articulated legs/claws, a slow substrate-following gait,
+  plausible turning, and contact with the sand.
+- Evaluate slow bottom life such as cucumbers/starfish only after the core reef
+  and creature pipeline are stable.
+- Reuse the library manifest, lazy art loading, integrity gates, and device soak.
+
+### Acceptance
+
+Each animal is recognizably the intended species, attached to a real surface,
+and moves with anatomically appropriate parts. No blob, flat placeholder, ground
+plate, disconnected floating body, or behavior enabled before art approval.
+
+## Deferred variety
+
+Cuttlefish, seahorses, baitfish balls, additional visitors, and large easter-egg
+catalogs remain deferred until the core fish, motion, reef, and runtime milestones
+are consistently green. The retired octopus and shark stay parked unless the
+owner explicitly reprioritizes them.

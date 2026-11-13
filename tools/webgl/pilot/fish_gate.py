@@ -4,6 +4,9 @@ pilot/GATES.md for what each test catches and which incident minted it).
 
 Order = pipeline order, so a failure names the stage to fix:
   1. topology  fish_topology_probe.py  - solid/textured/ink/COLOR_0 on the GLBs
+  1c finattr   fish_fin_coverage.py    - COLOR_0 red channel real on every
+          pipeline GLB (zero-or-constant coverage = the RGB-skin alpha bug,
+          2026-11-12) + every injected shader uniform actually wired (uSpd law)
   2. axis      fish_axis_probe.py      - s-gradient vs the flip flag (whole fleet)
   2b eyefacing fish_eye_facing_probe.py - the EYE in the skin must sit at s~0
           (file-space anatomy; catches authored-s inversions the axis probe can
@@ -16,6 +19,10 @@ Order = pipeline order, so a failure names the stage to fix:
   7. tank      fish_tank_fidelity.py   - render vs photo, true-SIL masks
   7b holes     render_holes_probe.py   - decimation-dust see-through in the J
           render (the tang shell fault the human eye found, 2026-11-12)
+  7c sholes    sheet_holes_probe.py    - enclosed background holes + edge clips
+          in the SHIPPING SHEETS (file space, every catalog swim/turn sheet):
+          body-interior see-through / membrane dust (FrontSide film-cull fault;
+          DoubleSide bake fix 2026-11-13) / flickering big gaps / edge clip
 
 Usage: python fish_gate.py [stems...] [--photo] [--skip-zip]
 Exit 0 = every stage green (or absent for the given stems). Non-zero = the
@@ -29,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 STAGES = [
     ('topology', ['fish_topology_probe.py'], True),
+    ('finattr',  ['fish_fin_coverage.py'], False),
     ('axis',     ['fish_axis_probe.py'], False),
     ('eyefacing', ['fish_eye_facing_probe.py'], False),
     ('facing',   ['sheet_facing_probe.py'], False),
@@ -37,6 +45,7 @@ STAGES = [
     ('photo',    ['fish_photo_fidelity.py'], False),
     ('tank',     ['fish_tank_fidelity.py'], True),
     ('holes',    ['render_holes_probe.py'], True),
+    ('sholes',   ['sheet_holes_probe.py'], True),
 ]
 
 

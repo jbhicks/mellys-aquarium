@@ -1,0 +1,114 @@
+# Bake pipeline stories
+
+Goal: one reproducible path turns known source assets into reviewed production
+art. A green export must always be traceable to the exact model, skin, shader,
+configuration, and review evidence.
+
+## BAKE-01 — One canonical transparent-RT bake path
+
+**Priority/status:** M0 / Ready.
+
+### Current evidence
+
+Canvas capture includes the opaque backdrop and is sensitive to live scene
+state. It has produced boxes and wrong-model promotions. Transparent off-screen
+RenderTarget capture is the proven path. The current tooling still contains a
+production canvas script and multiple manually coordinated film/bake steps.
+
+### Implementation shape
+
+- Provide one canonical CLI accepting species/asset class, pose set, frame count,
+  output tier, and candidate output directory.
+- Keep isolated asset staging, but remove canvas auto-capture as a production
+  route. All film goes through isolated transparent RT with explicit camera,
+  lights, tone, alpha, and scene visibility.
+- Consolidate swim/turn/plant/creature driver conventions; no orientation or
+  lighting rule may exist in only one driver.
+- Make candidate output the default. Promotion is a separate command that runs
+  gates and records review evidence.
+- Preserve useful older renderers as archived/reference tools, not alternative
+  production paths.
+
+### Acceptance
+
+A fresh operator can generate one species or the fleet with one command, cannot
+accidentally capture the water backdrop, and receives a nonzero failure before
+promotion on stale assets, wrong cell counts, opaque boxes, holes, facing, or
+loop errors. No live-tank state leaks into isolated frames.
+
+## BAKE-02 — Provenance, reproducibility, and full-quality bake assets
+
+**Priority/status:** M0 / Ready.
+
+### Implementation shape
+
+- Maintain full-quality bake assets separately from live WebGL LODs. Never film
+  production art from a decimated asset merely because the studio loads it.
+- Record source asset, prepared mask/skin, GLB, shader, driver, bake configuration,
+  and output hashes in a manifest. Include canonical orientation and pivot data.
+- Keep a deterministic scene seed and review camera. Random fleet/particle state
+  must not change an isolated asset capture.
+- Retain prior candidates and hashes for A/B without overwriting curated skins or
+  unrelated WIP. Missing masks are generated in a temporary location and aligned
+  before use.
+- Store master negatives and review artifacts in an external build cache or
+  release store; production assets link to their checksums.
+
+### Acceptance
+
+The same clean input set regenerates byte-equivalent art or any difference is
+explained by the recorded toolchain. Gates always grade the file selected by the
+current manifest. A full-quality bake cannot silently become a live-LOD bake.
+
+## BAKE-03 — Asset storage hygiene and tooling consolidation
+
+**Priority/status:** M0/M5 / Ready; do not combine with visual changes.
+
+### Current evidence
+
+Large master PNGs and GIFs have been committed repeatedly, and `tools/` contains
+many one-off scripts. The problem is repository growth and discoverability, not
+a need for destructive history rewriting.
+
+### Implementation shape
+
+- Ignore new intermediate masters/contact sheets/review GIFs and place them in a
+  local artifact cache. Track only production assets and deliberately selected
+  small references.
+- Add a machine-readable artifact manifest and cleanup rules. Do not rewrite git
+  history as part of routine asset hygiene.
+- Consolidate active tooling by function only after canonical entry points exist.
+  Move forensic scripts to an archive with documentation; do not break existing
+  gate imports through an uncoordinated mass move.
+- Update documentation and ignore rules in the same change as the tooling move.
+
+### Acceptance
+
+Routine bakes add no intermediate masters/GIFs to git, active commands are
+discoverable, existing gates run from their documented entry points, and the
+repository history is untouched.
+
+## BAKE-04 — Generalized visual regression gates and review rig
+
+**Priority/status:** M0/M5 / In progress; expand as defects are found.
+
+### Implementation shape
+
+- Maintain pipeline-order gates: source identity → topology/anatomy → axis/fin
+  attributes → sheet facing/gait → alpha/holes/clipping/fill → tone → tank render
+  → zip identity → simulator/device.
+- Every newly discovered defect becomes a reusable class-level test. Avoid
+  species-specific thresholds unless grounded in anatomy and calibrated controls.
+- Add multi-angle turntables, per-species UV/part overlays, fixed-phase A/B,
+  loop/transition strips, and full-scene composites.
+- Validate the instrument before convicting art. A mask derived from the same
+  luminance/alpha feature being graded is not independent evidence.
+- Keep machine gates and visual review separate. A technically well-formed empty,
+  backward, or unnatural fish must not be called green.
+
+### Acceptance
+
+The suite catches historical classes including wrong model, open shell, zero
+fin attributes, reversed wave, wrong facing, boxes, holes, edge clipping,
+mirror-order reversal, loop/turn pops, and lighting/channel collapse. Controls
+fail when intentionally broken, and review artifacts identify current bytes.
