@@ -1,0 +1,11 @@
+{
+ "yellow_tang_r.png": {
+  "sha256": "3656810013a27ac3b36c57ae131e52630a70a8b521b279067be609ff52b75baf",
+  "ref_iou_same": 0.906,
+  "ref_iou_flip": 0.754,
+  "tail_iou_same": 0.938,
+  "tail_iou_flip": 0.7,
+  "proven": "ref-IoU vs 6fb1d12 legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
+ }
+}

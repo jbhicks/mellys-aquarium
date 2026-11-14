@@ -63,6 +63,7 @@ an INDEPENDENT orientation proof that runs whenever a sheet's bytes differ from 
   identical to the old instrument's (verified by the fleet before/after table).
 
 usage: sheet_facing_probe.py [--frames]
+       sheet_facing_probe.py --calibrate <stem> [--ref-rev <git rev of the legend-verified art>]
 """
 import hashlib
 import io
@@ -218,8 +219,85 @@ def cross_check(stem, path, ref):
     return cls, i, None
 
 
+def cal_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facing_calibration.json')
+
+
+def load_cal():
+    try:
+        import json
+        return json.load(open(cal_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def calibrate(stem, path, iou, note):
+    """Record an orientation proof keyed to the EXACT reviewed bytes, written only
+    by the review pass that ran (and passed) the mirrored negative control. The
+    gate later trusts a sheet only while its bytes hash equals the calibrated one."""
+    import json
+    cal = load_cal()
+    cal[stem + '_r.png'] = dict(
+        sha256=hashlib.sha256(open(path, 'rb').read()).hexdigest(),
+        ref_iou_same=round(iou['same'], 3), ref_iou_flip=round(iou['flip'], 3),
+        tail_iou_same=round(iou['tail_same'], 3), tail_iou_flip=round(iou['tail_flip'], 3),
+        proven=note, date='2026-11-14')
+    json.dump(cal, open(cal_path(), 'w', encoding='utf-8'), indent=1)
+
+
+def calibrated_self_control(stem, path):
+    """Calibrated sheets still get the mirrored control, self-referenced: mirror
+    the reviewed bytes and demand the pipeline classify them left-confirmed. An
+    instrument that cannot see the mirror of a known-right sheet is broken."""
+    i = orient_iou(path, open(path, 'rb').read())
+    if i is None:
+        return False
+    mirror = os.path.join(os.environ.get('TEMP', '/tmp'), 'facing_cal_ctrl.png')
+    im = Image.open(path).convert('RGBA')
+    cw = im.width // FRAMES
+    flip = Image.new('RGBA', im.size)
+    for k in range(FRAMES):
+        flip.paste(im.crop((k * cw, 0, (k + 1) * cw, im.height)).transpose(Image.FLIP_LEFT_RIGHT),
+                   (k * cw, 0))
+    flip.save(mirror)
+    try:
+        ic = orient_iou(mirror, open(path, 'rb').read())
+    finally:
+        os.remove(mirror)
+    if not ic:
+        return False
+    return ((ic['same'] - ic['flip']) <= -IOU_GAP
+            and (ic['tail_same'] - ic['tail_flip']) <= -TAIL_GAP)
+
+
 def main():
     per_frame = '--frames' in sys.argv
+    if '--calibrate' in sys.argv:
+        # called by the review pass (or the promotion commit hook) AFTER the
+        # reference cross-check + mirrored control passed on these exact bytes.
+        # --ref-rev pins the git revision holding the legend-verified reference
+        # art (post-promotion HEAD carries the reviewed bytes themselves, which
+        # would make the IoU trivially self-referential).
+        stem = sys.argv[sys.argv.index('--calibrate') + 1]
+        rev = None
+        if '--ref-rev' in sys.argv:
+            rev = sys.argv[sys.argv.index('--ref-rev') + 1]
+        p = os.path.join(FISH, stem + '_r.png')
+        arc = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if rev:
+            r = subprocess.run(['git', '-C', ROOT, 'show', rev + ':' + arc], capture_output=True)
+            ref = r.stdout if r.returncode == 0 else None
+        else:
+            ref = head_ref(p)
+        cls, iou, why = cross_check(stem, p, ref) if ref else ('unresolvable', None, 'no ref blob')
+        if cls != 'right-confirmed':
+            print('REFUSING to calibrate %s: cross-check says %s (%s)' % (stem, cls, why or iou))
+            return 1
+        calibrate(stem, p, iou, 'ref-IoU vs %s legend-verified art + mirrored control, review 2026-11-14'
+                  % (rev or 'HEAD'))
+        print('calibrated %s from reviewed bytes (IoU %.2f/%.2f, control passed)'
+              % (stem, iou['same'], iou['flip']))
+        return 0
     print('Which end of the shipped art is the head? Discriminator: a fin sheet reaches full height in a couple')
     print('of pixels; a head tapers over its whole length. Lower rise = that end is the TAIL.')
     print('A correct sheet (main.brs L71) has the nose on the RIGHT, i.e. rise_l < rise_r.')
@@ -278,8 +356,31 @@ def main():
                     blockers.append('%s orientation unresolvable against reference' % stem)
             nose = 'right' if final == 'right' else ('left' if final == 'left' else 'AMBIGUOUS')
         else:
-            verdict = 'OK (contract)' if nose == 'right' else ('** FILPED BACKWARD **' if nose == 'left' else 'inconclusive')
-            final = nose
+            cal = load_cal().get(stem + '_r.png')
+            sha_w = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+            if cal and cal['sha256'] == sha_w:
+                # bytes exactly equal the sheet whose orientation was PROVEN in a
+                # review round (reference IoU + mirrored control); re-run the
+                # control self-referenced, so the proof cannot go stale silently
+                if calibrated_self_control(stem, p):
+                    verdict = 'OK (calibrated right: %s)' % cal['proven']
+                    final = 'right'
+                else:
+                    verdict = 'calibration control CANNOT SEE MIRROR - BLOCKER'
+                    final = 'AMBIGUOUS'
+                    blockers.append('%s matches calibration entry but the self-referenced mirrored '
+                                    'control did not classify left-confirmed' % stem)
+            elif cal:
+                # sheet was re-cut after calibration - the proof no longer covers it.
+                # Fall through to the rise reading AND say so: a left-flag here is the
+                # expected, honest cost of skipping a review round, not a silent pass.
+                verdict = ('OK (contract; calibration STALE)' if nose == 'right'
+                           else '** FILPED BACKWARD (calibration stale) **')
+                final = nose
+            else:
+                verdict = ('OK (contract)' if nose == 'right'
+                           else ('** FILPED BACKWARD **' if nose == 'left' else 'inconclusive'))
+                final = nose
         res[stem] = (final, margin)
         iou_s = '%.2f/%.2f' % (iou['same'], iou['flip']) if iou else '-'
         print('%-19s %-9s %7.3f %7.3f %7.3f %7.3f  %-11s %-8s %s  margin %.0f%%%s'

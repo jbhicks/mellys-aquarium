@@ -108,3 +108,12 @@
   `feat/fish-integrity-milestone`: "simulator-verified; device deployment pending".
 - Cleanup: :8667 worktree sim stopped, worktree aquarium.zip restored unshimmed (md5 == dist); canonical
   :8665/:8081/:8082 untouched servers left as found (web zip re-packaged unshimmed after the sim test).
+
+- Post-commit instrument follow-up (same round): the facing cross-check fires only on bytes differing from
+  HEAD, so after promotion the committed yellow art re-entered the rise-only path and (correctly for the old
+  instrument, wrongly for this art) re-flagged. Fix = calibration registry facing_calibration.json: the
+  review round persists its proof keyed to the EXACT sheet sha (yellow entry: IoU 0.906/0.754 whole,
+  0.938/0.700 tail, ref 6fb1d12 legend-verified art, mirrored control passed). Committed calibrated sheets
+  are RE-VERIFIED EVERY RUN by a self-referenced mirrored control; stale bytes drop to rise-only and say so.
+  Tamper test: mirrored promoted bytes in the tree -> confirmed-BACKWARD + blocker, exit 1 (law intact);
+  bytes restored, probe exit 0, only the yellow row differs from the original fleet table.
