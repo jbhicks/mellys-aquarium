@@ -81,9 +81,10 @@ intended layers, and no manifest coordinates point at obsolete geometry.
 
 ## REEF-03 — Coral/rock material fidelity and soft-life movement
 
-**Priority/status:** M2 / Brain-coral scan hero shipped in v0.25.17; one plate-
-coral scan candidate is in progress. Broader material and soft-life work remains
-gated on each small prototype.
+**Priority/status:** M2 / Brain-coral scan hero shipped in v0.25.17; Pavona plate
+replacement is simulator-verified in the v0.25.18 source baseline with device
+deployment pending. Broader material and soft-life work remains gated on each
+small prototype.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
@@ -93,7 +94,9 @@ It replaced the old silhouette cleanly, preserved the reviewed floor-contact
 pool, re-derived the below-frame tail, and passed the absolute floor/caustic
 gates. The source sprite and render provenance are committed; production sand
 stays pinned unless a re-derived contact pool receives its own review. A single
-Pavona scan now prototypes the flat plate-stack correction under the same laws.
+Pavona scan corrected the central flat plate stack under the same laws. Its
+contact-edge and twilight-p95 caveats are recorded in the v18 evidence; two
+failed contact repairs were reverted and no open-ended tuning followed.
 
 ### Current evidence
 

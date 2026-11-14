@@ -29,8 +29,10 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The channel is at **v0.25.17** on `feat/fish-integrity-milestone`, deployed and
-runtime-verified on Melly's 3830R. The transparent 24-frame swim pipeline,
+The source/package baseline is **v0.25.18** on `feat/fish-integrity-milestone`,
+simulator-verified and pushed. The latest installed/device-verified build is
+**v0.25.17**; the Roku went offline after that build's successful post-install
+session, so v18 deployment is pending rather than claimed. The transparent 24-frame swim pipeline,
 shared art sets, lazy turn art, and approximately 60 fps presentation are
 proven. Yellow tang and stripebelly puffer have five-pose curved turn art; the
 v0.25.14 pre-reversal pivot correction and generalized exit/pacing gate closed
@@ -43,10 +45,11 @@ v0.25.16 corrected the static sand/reef shelf, near-floor overexposure, and
 contact anchoring; `floor_gate.py` now supplies absolute release laws. Current
 work is replacing conspicuous procedural hero objects one at a time with
 reviewed scan-based sprites: v0.25.17 shipped the central brain coral, and a
-single plate-coral candidate is next. Broader rock, coral, and vegetation
-coherence follows only where source evidence justifies it. Remaining fish
-anatomy and ordinary-motion polish continue in small per-species batches; this
-is not a renderer redesign.
+single Pavona plate-coral replacement is in the v18 source baseline. Vegetation
+rooting, repetition, and motion are the current audit. Broader rock, coral, and
+vegetation coherence follows only where source evidence justifies it. Remaining
+fish anatomy and ordinary-motion polish continue in small per-species batches;
+this is not a renderer redesign.
 
 The active defect list and implementation detail live in linked stories rather
 than in this document. Historical phase notes, reverse-engineering results, and
