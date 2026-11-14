@@ -1,0 +1,47 @@
+{
+ "asset": "brain_coral_hero.png",
+ "derived_from": "isolated offline render of brain_coral_small.glb (Temp rig, no repo runtime)",
+ "source_model": {
+  "path": "tools/webgl/assets/reef/coral/brain/brain_coral_small.glb",
+  "sha256": "702cf958a3c0c23bbc0735873933704eaec1b6dc20b77b300275c18aa726f9d2",
+  "tris": 119996,
+  "texture": "embedded 1024x1024 JPEG photo scan, baseColor only, roughness 0.4377, metalness 0",
+  "full_quality_original": "brain_coral.glb sha256 1bed5ba67c824638156038bd1b00f1c84439e0a36da79a03ad232608dffbbaa8, 544966 tris, same texture"
+ },
+ "license": "CC BY 4.0 - RISD Nature Lab brain coral, attribution in tools/fish-3d/CREDITS.md",
+ "render": {
+  "api": "three.js (repo vendor copy), GLTFLoader",
+  "tone_mapping": "ACESFilmicToneMapping exposure 1.05, outputColorSpace SRGB",
+  "camera": {
+   "fov": 40,
+   "position": [
+    0,
+    1.7,
+    7
+   ],
+   "look_at": [
+    0,
+    0.95,
+    0
+   ]
+  },
+  "model_normalize": "main.js normalizeCoral-equivalent: height 2.2 world units, base at 0",
+  "lights": "studio bake rig = main.js L979-988: sun 0xfff2dc 1.65 @ (6,12,8); fill 0xbfe4ff 0.6 @ (-8,4,6); bounce 0xffd9a8 0.45 @ (0,-6,6); hemi 0x3f7f9e/0x24444f 0.72",
+  "resolution": "420x420 CSS px at SS=4 (1680x1680), alpha:true, antialias:true",
+  "material_side": "DoubleSide"
+ },
+ "bbox_crop": [
+  403,
+  431,
+  1285,
+  1200
+ ],
+ "png": {
+  "w": 882,
+  "h": 769,
+  "mode": "RGBA straight-alpha sRGB"
+ },
+ "grade": {
+  "note": "grade applied at bake time in reef_photo.py, params live there"
+ }
+}

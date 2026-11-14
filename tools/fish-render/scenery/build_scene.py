@@ -10,6 +10,7 @@ import elements as E
 import plants as P
 import rocks as K
 import plants_photo as PP
+import reef_photo as RP
 import caustics as CA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -86,7 +87,10 @@ def build_mid():
     a(E.sponge(22, 11, 3, 202, '#d0682c'), 380, 642)
     a(E.collector_urchin(34, 3, 24), 300, 650, base=3)
     # cluster B
-    a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
+    if RP.HERO_ON:      # v0.25.17 production: photo brain coral (reef_photo; REEF_HERO=0 = v16 legacy)
+        a(E.Elem(120, 80, 3), 575, 632)   # transparent footprint placeholder; hero baked post-render
+    else:
+        a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
     a(K.reef_rock(160, 80, 3, 27, crust=0.6, turf=0.35), 690, 635)
     a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
@@ -396,6 +400,11 @@ def main():
         lay, arr = lays[lname]
         arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip, rock=rocks_[lname])
         lays[lname] = (lay, arr); print('baked', plant, 'into', lname, 'base', bxy)
+    for nm in (RP.HERO_ORDER if RP.HERO_ON else []):
+        lname = RP.HEROES[nm]['layer']
+        lay, arr = lays[lname]
+        arr, bxy = RP.bake_hero(arr, lay.ox, lay.oy, nm)
+        lays[lname] = (lay, arr); print('hero baked', nm, 'into', lname, 'base', bxy)
     occ = alpha_screen([lays['mid_reef'], lays['fg_left'], lays['fg_right']])
     fl, dark = build_floor(occ)
     lays[fl.name] = (fl, fl.render(extra_dark=dark)); print('floor done', round(time.time() - t0, 1))

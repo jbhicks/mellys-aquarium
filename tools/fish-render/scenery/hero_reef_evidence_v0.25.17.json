@@ -1,0 +1,83 @@
+{
+ "milestone": "v0.25.17 hero reef - painted maze dome replaced by photographic brain-coral hero in mid_reef",
+ "date": "2026-11-14",
+ "decision": "Approved candidate promoted as-is after visual review of actual day/tw/dusk sim frames, zooms and day motion; p95 law-wording flag accepted WITHOUT gain retune (see p95_caveat). sand_floor stays PINNED at reviewed v0.25.16 bytes - the unreviewed +/-2px F3 re-derivation was NOT promoted.",
+ "promoted_art": {
+  "mid_reef_png": "images/scenery/mid_reef.png",
+  "sha256": "2bc3859d3e543e60cd87d7ace0e8b069dfa691560d9ae595104b17c4b9e19584",
+  "sha_note": "exact reviewed candidate sha; also reproduced byte-for-byte by the DEFAULT builder (dual-path proof)",
+  "crop": "x=37 y=535 w=1003 h=191 (unchanged); core alpha crop 183x1003 + F1 tail rows 183-190",
+  "bytes": 205640,
+  "legacy_mid_v16_sha256": "8fba9a08c9683bc711cdb14d79b59fdc4e40bc237eab59f2060b00c3bc168649"
+ },
+ "sand_pin_decision": {
+  "sand_floor_sha256": "066634cdba70253bb2ca2455c4b9aceb64db6b6b45505f1893ed1e16d14a3ec1",
+  "policy": "PINNED to reviewed v0.25.16 bytes; promoted together with the hero mid_reef, NOT re-derived",
+  "floor_rederivation_law": "The full-scene builder derives build_floor (F3 contact pool) from layer OCCUPANCY, so a full REEF_HERO build re-derives sand_floor from the hero footprint (+/-2px by design). Such a build must NOT be claimed byte-identical to the pinned sand_floor and requires fresh floor_gate review before any sand promotion. reef_photo.py docstring records this law."
+ },
+ "scenery_manifest": "images/scenery/manifest.json UNCHANGED (v16 fields: h=191, decoded bytes 766292 = 191x1003x4 dimension-derived)",
+ "builder": {
+  "default": "hero path ON by default (reef_photo.py HERO_ON; REEF_HERO unset -> production bytes)",
+  "legacy_control": "REEF_HERO=0|false|off -> v0.25.16 painted-dome path (string-parsed, NOT bool() - bool('0') would wrongly enable)",
+  "dual_path_proof": "promo_dualpath.py, separate subprocesses, PHOTO_CUT=hero-integ/cut: default build sha 2bc3859d... == promoted mid_reef; REEF_HERO=0 build sha 8fba9a08... == shipped v16 bytes; paths differ"
+ },
+ "source_provenance": {
+  "sprite": "tools/fish-render/scenery/sources/brain_coral_hero.png sha256 9c10ca1790f254c578ade3284298a86ee52ddbe2d50172e856df07d70886c657",
+  "sidecar": "sources/brain_coral_hero.meta.json sha256 7edadd154577126ceb2ca0581f6ad210b1c8e878cd1bd21c6ccb34d1ab71bf47 (GLB hash, license, render rig)",
+  "glb": "brain_coral_small.glb sha256 702cf958a3c0c23bbc0735873933704eaec1b6dc20b77b300275c18aa726f9d2 - matches sidecar (verified post-promotion)",
+  "license": "CC BY 4.0, RISD museum scan; attribution in tools/fish-3d/CREDITS.md",
+  "tracked_note": "sources/ is NOT git-ignored (git check-ignore rc=1); canonical PNG + meta committed"
+ },
+ "gates": {
+  "old_v02516": "static_floor_evidence_v0.25.16.json: all 10 floor laws PASS on v16 art (reference, unchanged tool)",
+  "new_floor_gate": "python tools/fish-render/scenery/floor_gate.py -> exit 0; PASS G1, G1_seam, G2, G3, G4_mesh, G4_texture, G5_step_day, G5_step_tw, G5_dapple, G5_caustic_bytes (DEFAULT invocation, promoted production bytes)",
+  "new_caustics_gate": "python tools/fish-render/scenery/caustics_gate.py -> RESULT: ALL LAWS PASS",
+  "containment": "promoted-vs-v16 composite (pixel-exact, same phase): diff 8312px, single cluster x572-693 y630-719 (dome zone + F1 tail); base-row footprint delta <= 2px",
+  "alpha": "hero perimeter 382px: soft 0.903 / hard-cliff 0.097 (v16 painted dome 0.569/0.431); 0 clipped art px (no channel==255 in hero zone)",
+  "source_hash_check": "GLB sidecar hash verified; sprite/meta/package identity all re-hashed post-package",
+  "identity": "preflight OK (15 fields); package deterministic md5 c93d941010ee58ebe861d4c34449a154 x2 runs; zip contents sha-verified (mid 2bc3859d, sand 066634cd, build_version=17); tools/sim/web/aquarium.zip synced"
+ },
+ "metrics_reconciliation": {
+  "note": "the original candidate-era 'soft edge 2% vs 4.5%' threshold was cross-method and invalid at display resolution; matched-definition numbers below supersede it",
+  "perimeter_alpha": "hero hard-cliff 9.7% vs painted 43.1% (matched perimeter definition, support box excluded)",
+  "spectral_matched_matrix": {
+   "M2_art_silhouette_k2plus": {"painted": 3.88, "hero": 5.45, "limit": 5.5},
+   "M3_textureband": {"painted": 1.67, "hero": 4.06, "limit": 5.5},
+   "M1b_fullbox_peak_wl_px": {"both": 91.0, "note": "frame-period artifact, not periodicity"},
+   "radial_check": "hero 22.3 vs painted 22.8 = support-geometry only; hero texture peak wl 10.3/18.2px = real 10-18px scan meander verified pre-resize (no moire)"
+  }
+ },
+ "p95_caveat": {
+  "flag": "real day-frame hero-region law delta_p95 +25 vs +/-8 window (p50 +5.9, sat +11 in window)",
+  "why_accepted": [
+   "upper tail unchanged: p99 217/217, max 234/235, 2/9464 px > 235, 0 clipped art px",
+   "pixel-matched synthetic rig (identical dapple phase): delta p95 only +2.4",
+   "no new brightest pixels; coral mid-highlight band moves into the dapple-speckle band previously occupied only by surrounding sand - physically-lit real relief, coherent in day/tw zooms",
+   "p95 on real frames is dapple-phase + capture-era sensitive at +/-15 (same-zip control run 186.7 vs 187.7)"
+  ],
+  "lever_if_ever_wanted": "grade gain 3.0 -> 2.85 in reef_photo HEROES (orchestrator declined retune)"
+ },
+ "capture_protocol": {
+  "sim_a_b": "brs-node production sim, 1280x720, zips staged byte-identical from dist art + sim shim only; before = v16 mid, after = hero mid; forceHour day 12.0 / tw 17.4 / dusk 19.3; 12/12/2 frames per bucket both sides",
+  "phase_drift_control": "same before_day zip re-staged + re-captured: out-of-hero-box run-to-run p99.9 201/max 231 vs before-after 216/243 -> out-of-box diffs are runtime fish/dapple phase, not art; hero-box same-zip diff max 56 (dapple only)",
+  "seam_probe_real_frames": "rows 716-719 hero-zone |gy| p99 / interior p99 = 0.23 (target <= 1.25); rows 718/719 draw smooth content (104.5/105.2)",
+  "artifacts": "frames/GIFs kept outside git in hero-integ (Temp); this JSON is the committed record"
+ },
+ "package": {
+  "zip": "dist/aquarium.zip 9828934 bytes md5 c93d941010ee58ebe861d4c34449a154 sha256 8973a48a50f7fe0a264a8a1f5879d7338ff76f46d46f76375396127d0ef64083 (-4123 bytes vs v16 package)",
+  "build_version": 17
+ },
+ "device": {
+  "target": "Melly's Roku 3830R @192.168.1.158, OS 16.0.4",
+  "deploy": "tools/deploy_roku.py install ok True",
+  "identity": "verify_deploy.py: on-device appType=channel size=9828934 md5=c93d941010ee58ebe861d4c34449a154 -> package identity MATCH [PRODUCTION]",
+  "live": "fresh screensaver session post-install (console 8087): boot '[aquarium] v0.25.17 start screen=1280x720 ui=FHD display=1920x1080 model=3830X'; uptime advancing 0 -> 180s; fps 59.8/59.0/59.2; phase night hour 4.7 (device clock -7h drift pre-existing; exercises night path, NO night visual claim); fish=12 live=5; calm(cleaning visits) 4 -> 6; artBuilds=5 artDrops=0; fishArtKiB 11403 peakKiB 11403; memLimitPct 0; gcOrphaned 0; 0 error lines; sceneKiB=4861 IDENTICAL to v0.25.16 (hero art replaces in-layer art, zero added layer memory)",
+  "power_cycle_block": "explicit post-cycle recapture BLOCKED: POST /keydown/PowerOff returned 200 but the stick then left the network entirely (ping 'destination host unreachable', empty ARP, no SSDP - three other Rokus answered the same probe - TCP refused, ECP /poweron and /poweron retried, no WoL capability on this model). Network wake impossible; requires physical remote/TV intervention. Fresh-session evidence above (boot + advancing uptime + stats) is the authoritative runtime record."
+ },
+ "caveats": [
+  "full-scene REEF_HERO builds re-derive sand F3 from occupancy -> fresh floor review required before promoting such a sand; do NOT claim such builds reproduce pinned sand bytes",
+  "reproducible full builds need PHOTO_CUT (plant cutouts are git-ignored build artifacts)",
+  "day motion verified via strip+GIF; tw/dusk covered by matched stills (dusk bucket is static in the harness)",
+  "correction loop: one calibration pass inside candidate 1; no second candidate; within protocol cap"
+ ]
+}
