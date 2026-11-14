@@ -1,0 +1,94 @@
+"""film_registry_build.py - rebuild pilot/film_registry.json from the negatives
+currently in tools/webgl/shots plus curated species/round attributions.
+
+The registry is the source of truth for the PROVENANCE half of the v1 parity law
+(pilot/v1_parity_check.py): every filmed id owns its negative set; a bake under
+one id may not consume another id's files (the 2026-11-14 yellow v1 regression -
+see v0.25.22 evidence). Re-run after every film round; committed alongside the
+sheets it certifies.
+
+Curated tables below map parsed id -> (species art stem, round note, status).
+status: 'current' = latest round that produced the promoted sheet;
+        'diagnostic' = probe film, must NEVER be consumed by a promotion bake;
+        'superseded' = older round, kept for history.
+"""
+import glob
+import hashlib
+import json
+import os
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHOTS = os.path.join(HERE, '..', 'shots')
+OUT = os.path.join(HERE, 'film_registry.json')
+
+# filmed id -> (species stem or None for diagnostics, note, status)
+IDS = {
+    # legacy 2026-11-09 production-era rig films (the fleet's current v1 sheets
+    # predate the registry; their id is recorded here attested:false by the gate)
+    'yellow': ('yellow_tang', '2026-11-09 prod-era legacy rig film; superseded by snoutv1', 'superseded'),
+    'convict': ('convict_tang', '2026-11-09 prod-era legacy rig film', 'current'),
+    'achilles': ('achilles_tang', '2026-11-09 prod-era legacy rig film', 'current'),
+    'humuhumu': ('humuhumu', '2026-11-12 rebuild film', 'superseded'),
+    'parrot': ('parrotfish', '2026-11-09 prod-era film', 'current'),
+    'moorish': ('moorish_idol', '2026-11-09 prod-era film', 'current'),
+    'raccoon': ('raccoon_butterfly', '2026-11-12 film', 'superseded'),
+    'ornate': ('ornate_butterfly', '2026-11-09 prod-era film', 'current'),
+    'saddle': ('saddle_wrasse', '2026-11-12 film', 'superseded'),
+    'anthias': ('anthias', '2026-11-09 prod-era film', 'current'),
+    'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film', 'current'),
+    'spotfin': ('spotfin', '2026-11-13 loft-rebuild film', 'current'),
+    # yellow snout round (v0.25.21/22)
+    'ytsnoutv1': ('yellow_tang', 'snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film', 'current'),
+    'ytpremorph': (None, 'diagnosis-only legacy-rig film of the unmorphed sculpt', 'diagnostic'),
+    # canyon/iteration probes from earlier rounds (never consumable)
+    'yellow-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'convict-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'achilles-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'puffer-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'spotfin-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'spotfin-can2': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'spotfin-can3': (None, 'head-on canyon diagnostic', 'diagnostic'),
+    'anthias-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'anthias-i9': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'anthias-i10b': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'humuhumu-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'moorish-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'ornate-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'parrot-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'raccoon-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+    'saddle-i5': (None, 'tone-sweep iteration film', 'diagnostic'),
+}
+
+NEG_RE = 'B-turn-'
+
+
+def md5(path):
+    return hashlib.md5(open(path, 'rb').read()).hexdigest()
+
+
+films = {}
+for p in sorted(glob.glob(os.path.join(SHOTS, NEG_RE + '*.png'))):
+    name = os.path.basename(p)
+    base = name[len(NEG_RE):-4]
+    k = base.rsplit('-f', 1)
+    fid = k[0] if len(k) == 2 and k[1].isdigit() else base
+    rec = films.setdefault(fid, {'negatives': []})
+    st = os.stat(p)
+    rec['negatives'].append({'file': name, 'md5': md5(p), 'bytes': st.st_size,
+                             'mtime': time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(st.st_mtime))})
+
+for fid in films:
+    if fid not in IDS:
+        raise SystemExit('unattributed filmed id %r - add it to IDS first' % fid)
+    stem, note, status = IDS[fid]
+    films[fid].update(species=stem, note=note, status=status)
+    films[fid]['negatives'].sort(key=lambda n: n['file'])
+
+reg = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'), 'tool': 'film_registry_build.py',
+       'note': 'provenance registry for the v1 parity law (v1_parity_check.py); '
+               're-run after every film round',
+       'films': films}
+json.dump(reg, open(OUT, 'w', encoding='utf-8', newline='\n'), indent=1)
+print('registry written:', OUT, len(films), 'ids,',
+      sum(len(f['negatives']) for f in films.values()), 'negatives')

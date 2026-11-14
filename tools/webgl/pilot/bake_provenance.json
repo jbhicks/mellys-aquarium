@@ -1,0 +1,29 @@
+[
+ {
+  "filmed_id": "ytsnoutv1",
+  "species": "yellow_tang",
+  "baked_at": "2026-11-14 15:05:00",
+  "negatives": [
+   {
+    "file": "B-turn-ytsnoutv1-f0.png",
+    "md5": "3893731c0444e6c8bf971bc55266bf57",
+    "mtime": "2026-11-14 14:05:37"
+   },
+   {
+    "file": "B-turn-ytsnoutv1-f1.png",
+    "md5": "b9c7997378fc8b6d1287c0cd8ae1424a",
+    "mtime": "2026-11-14 14:05:44"
+   },
+   {
+    "file": "B-turn-ytsnoutv1-f2.png",
+    "md5": "ce25b0525b0172ff65fdfdd23e569333",
+    "mtime": "2026-11-14 14:05:50"
+   }
+  ],
+  "sheets": {
+   "r": "928a6f280470375b51f61b2daa0bac9b",
+   "l": "2c5fd54ffe8374aa0345b11a65925ac9"
+  },
+  "note": "seeded from v0.25.22 evidence (provenance emission added to turn_bake afterwards)"
+ }
+]

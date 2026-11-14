@@ -1,0 +1,788 @@
+{
+ "rows": [
+  {
+   "species": "achilles_tang",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 97,
+      "h": 71,
+      "fill": 0.594,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.969,
+      "sat_r": 1.047,
+      "r10": 0.861,
+      "r22": 0.885
+     },
+     {
+      "w": 65,
+      "h": 71,
+      "fill": 0.617,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.705,
+      "sat_r": 1.195,
+      "r10": 0.801,
+      "r22": 0.966
+     },
+     {
+      "w": 40,
+      "h": 71,
+      "fill": 0.488,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.406,
+      "sat_r": 1.013,
+      "r10": 0.502,
+      "r22": 0.211
+     }
+    ],
+    "widths": [
+     97,
+     65,
+     40
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.025,
+    "swim_longs_max": 0
+   }
+  },
+  {
+   "species": "anthias",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 66,
+      "h": 47,
+      "fill": 0.413,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.997,
+      "sat_r": 1.01,
+      "r10": 0.999,
+      "r22": 0.635
+     },
+     {
+      "w": 42,
+      "h": 47,
+      "fill": 0.462,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.925,
+      "sat_r": 1.157,
+      "r10": 1.184,
+      "r22": 1.105
+     },
+     {
+      "w": 13,
+      "h": 45,
+      "fill": 0.663,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.804,
+      "sat_r": 1.283,
+      "r10": 2.183,
+      "r22": 2.254
+     }
+    ],
+    "widths": [
+     66,
+     42,
+     13
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 0
+   }
+  },
+  {
+   "species": "cleaner_wrasse",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [
+    "cell2 too small for tone meters"
+   ],
+   "metrics": {
+    "cells": [
+     {
+      "w": 47,
+      "h": 13,
+      "fill": 0.805,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.978,
+      "sat_r": 1.026,
+      "r10": 1.019,
+      "r22": 0.834
+     },
+     {
+      "w": 30,
+      "h": 13,
+      "fill": 0.862,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 1.014,
+      "sat_r": 0.95,
+      "r10": 1.607,
+      "r22": 0.566
+     },
+     {
+      "w": 10,
+      "h": 13,
+      "fill": 0.854,
+      "margin": 2,
+      "longs": 0
+     }
+    ],
+    "widths": [
+     47,
+     30,
+     10
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 1
+   }
+  },
+  {
+   "species": "convict_tang",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 88,
+      "h": 64,
+      "fill": 0.596,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.996,
+      "sat_r": 1.026,
+      "r10": 1.04,
+      "r22": 1.038
+     },
+     {
+      "w": 59,
+      "h": 64,
+      "fill": 0.615,
+      "margin": 2,
+      "longs": 2,
+      "lum_r": 0.973,
+      "sat_r": 1.071,
+      "r10": 1.456,
+      "r22": 1.722
+     },
+     {
+      "w": 36,
+      "h": 64,
+      "fill": 0.484,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.961,
+      "sat_r": 0.976,
+      "r10": 1.405,
+      "r22": 1.454
+     }
+    ],
+    "widths": [
+     88,
+     59,
+     36
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0278,
+    "swim_longs_max": 1
+   }
+  },
+  {
+   "species": "humuhumu",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 108,
+      "h": 57,
+      "fill": 0.621,
+      "margin": 3,
+      "longs": 1,
+      "lum_r": 1.0,
+      "sat_r": 1.01,
+      "r10": 0.982,
+      "r22": 1.036
+     },
+     {
+      "w": 73,
+      "h": 56,
+      "fill": 0.668,
+      "margin": 4,
+      "longs": 0,
+      "lum_r": 1.025,
+      "sat_r": 1.066,
+      "r10": 1.09,
+      "r22": 1.206
+     },
+     {
+      "w": 25,
+      "h": 55,
+      "fill": 0.805,
+      "margin": 5,
+      "longs": 0,
+      "lum_r": 1.087,
+      "sat_r": 1.149,
+      "r10": 1.832,
+      "r22": 2.597
+     }
+    ],
+    "widths": [
+     108,
+     73,
+     25
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 2
+   }
+  },
+  {
+   "species": "moorish_idol",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 127,
+      "h": 109,
+      "fill": 0.562,
+      "margin": 4,
+      "longs": 1,
+      "lum_r": 0.997,
+      "sat_r": 1.013,
+      "r10": 1.004,
+      "r22": 1.027
+     },
+     {
+      "w": 83,
+      "h": 107,
+      "fill": 0.621,
+      "margin": 5,
+      "longs": 1,
+      "lum_r": 0.907,
+      "sat_r": 1.141,
+      "r10": 0.966,
+      "r22": 1.067
+     },
+     {
+      "w": 28,
+      "h": 105,
+      "fill": 0.84,
+      "margin": 6,
+      "longs": 0,
+      "lum_r": 0.888,
+      "sat_r": 1.248,
+      "r10": 1.694,
+      "r22": 2.163
+     }
+    ],
+    "widths": [
+     127,
+     83,
+     28
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 1
+   }
+  },
+  {
+   "species": "ornate_butterfly",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 88,
+      "h": 64,
+      "fill": 0.763,
+      "margin": 2,
+      "longs": 1,
+      "lum_r": 1.006,
+      "sat_r": 1.005,
+      "r10": 1.046,
+      "r22": 1.065
+     },
+     {
+      "w": 58,
+      "h": 64,
+      "fill": 0.782,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.958,
+      "sat_r": 1.11,
+      "r10": 1.177,
+      "r22": 1.288
+     },
+     {
+      "w": 22,
+      "h": 64,
+      "fill": 0.835,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.828,
+      "sat_r": 1.272,
+      "r10": 1.441,
+      "r22": 1.484
+     }
+    ],
+    "widths": [
+     88,
+     58,
+     22
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 1
+   }
+  },
+  {
+   "species": "parrotfish",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 133,
+      "h": 61,
+      "fill": 0.559,
+      "margin": 4,
+      "longs": 0,
+      "lum_r": 0.996,
+      "sat_r": 1.007,
+      "r10": 0.979,
+      "r22": 0.954
+     },
+     {
+      "w": 89,
+      "h": 62,
+      "fill": 0.588,
+      "margin": 4,
+      "longs": 0,
+      "lum_r": 0.952,
+      "sat_r": 1.111,
+      "r10": 1.143,
+      "r22": 1.228
+     },
+     {
+      "w": 40,
+      "h": 62,
+      "fill": 0.599,
+      "margin": 4,
+      "longs": 0,
+      "lum_r": 0.885,
+      "sat_r": 1.333,
+      "r10": 1.849,
+      "r22": 2.494
+     }
+    ],
+    "widths": [
+     133,
+     89,
+     40
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 0
+   }
+  },
+  {
+   "species": "raccoon_butterfly",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 92,
+      "h": 84,
+      "fill": 0.683,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 0.992,
+      "sat_r": 1.008,
+      "r10": 1.037,
+      "r22": 1.017
+     },
+     {
+      "w": 61,
+      "h": 83,
+      "fill": 0.708,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 0.92,
+      "sat_r": 1.121,
+      "r10": 0.959,
+      "r22": 0.947
+     },
+     {
+      "w": 24,
+      "h": 83,
+      "fill": 0.803,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 0.876,
+      "sat_r": 1.107,
+      "r10": 1.383,
+      "r22": 1.419
+     }
+    ],
+    "widths": [
+     92,
+     61,
+     24
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 0
+   }
+  },
+  {
+   "species": "saddle_wrasse",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 117,
+      "h": 41,
+      "fill": 0.685,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 1.029,
+      "sat_r": 0.991,
+      "r10": 1.136,
+      "r22": 1.105
+     },
+     {
+      "w": 75,
+      "h": 42,
+      "fill": 0.716,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.947,
+      "sat_r": 1.193,
+      "r10": 1.159,
+      "r22": 1.194
+     },
+     {
+      "w": 22,
+      "h": 42,
+      "fill": 0.787,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.856,
+      "sat_r": 1.293,
+      "r10": 2.024,
+      "r22": 2.14
+     }
+    ],
+    "widths": [
+     117,
+     75,
+     22
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 2
+   }
+  },
+  {
+   "species": "spotfin",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 82,
+      "h": 63,
+      "fill": 0.679,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.981,
+      "sat_r": 0.739,
+      "r10": 0.684,
+      "r22": 0.555
+     },
+     {
+      "w": 55,
+      "h": 63,
+      "fill": 0.683,
+      "margin": 12,
+      "longs": 0,
+      "lum_r": 0.951,
+      "sat_r": 0.795,
+      "r10": 1.019,
+      "r22": 0.843
+     },
+     {
+      "w": 20,
+      "h": 63,
+      "fill": 0.788,
+      "margin": 12,
+      "longs": 1,
+      "lum_r": 0.874,
+      "sat_r": 0.91,
+      "r10": 2.465,
+      "r22": 3.822
+     }
+    ],
+    "widths": [
+     82,
+     55,
+     20
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 1
+   }
+  },
+  {
+   "species": "stripebelly_puffer",
+   "verdict": "PASS",
+   "provenance": "legacy",
+   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 84,
+      "h": 40,
+      "fill": 0.65,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.962,
+      "sat_r": 0.974,
+      "r10": 1.004,
+      "r22": 0.964
+     },
+     {
+      "w": 56,
+      "h": 40,
+      "fill": 0.721,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.899,
+      "sat_r": 1.115,
+      "r10": 1.082,
+      "r22": 1.179
+     },
+     {
+      "w": 25,
+      "h": 40,
+      "fill": 0.783,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.875,
+      "sat_r": 1.212,
+      "r10": 1.124,
+      "r22": 1.422
+     }
+    ],
+    "widths": [
+     84,
+     56,
+     25
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 0
+   }
+  },
+  {
+   "species": "yellow_tang",
+   "verdict": "PASS",
+   "provenance": "attested",
+   "provenance_note": "certified by id ytsnoutv1",
+   "fails": [],
+   "info": [],
+   "metrics": {
+    "cells": [
+     {
+      "w": 97,
+      "h": 75,
+      "fill": 0.626,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.998,
+      "sat_r": 1.012,
+      "r10": 0.954,
+      "r22": 0.999
+     },
+     {
+      "w": 65,
+      "h": 76,
+      "fill": 0.647,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.985,
+      "sat_r": 1.052,
+      "r10": 1.201,
+      "r22": 1.11
+     },
+     {
+      "w": 42,
+      "h": 76,
+      "fill": 0.494,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.981,
+      "sat_r": 1.057,
+      "r10": 2.215,
+      "r22": 3.543
+     }
+    ],
+    "widths": [
+     97,
+     65,
+     42
+    ],
+    "mono": true,
+    "ring": 0,
+    "mirror": true,
+    "distinct": true,
+    "canyon": 0.0,
+    "swim_longs_max": 0
+   }
+  }
+ ],
+ "negative_control": {
+  "fails": [
+   "G3 crease cell0 r10=1.481 outside [0.55,1.30]",
+   "G3 crease cell0 r22=1.452 outside [0.45,1.30]",
+   "G3 crease cell1 r10=2.042 outside [0.55,1.70]",
+   "G3 crease cell1 r22=2.082 outside [0.50,1.85]"
+  ],
+  "metrics": {
+   "cells": [
+    {
+     "w": 97,
+     "h": 70,
+     "fill": 0.603,
+     "margin": 4,
+     "longs": 0,
+     "lum_r": 0.96,
+     "sat_r": 1.035,
+     "r10": 1.481,
+     "r22": 1.452
+    },
+    {
+     "w": 65,
+     "h": 71,
+     "fill": 0.618,
+     "margin": 4,
+     "longs": 0,
+     "lum_r": 0.889,
+     "sat_r": 1.11,
+     "r10": 2.042,
+     "r22": 2.082
+    },
+    {
+     "w": 39,
+     "h": 71,
+     "fill": 0.459,
+     "margin": 4,
+     "longs": 0,
+     "lum_r": 0.82,
+     "sat_r": 1.129,
+     "r10": 2.782,
+     "r22": 3.249
+    }
+   ],
+   "widths": [
+    97,
+    65,
+    39
+   ],
+   "mono": true,
+   "ring": 0,
+   "mirror": true,
+   "distinct": true,
+   "canyon": 0.0,
+   "swim_longs_max": 0
+  }
+ },
+ "incident_self_test": "caught",
+ "registry_integrity": "ok"
+}

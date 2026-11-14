@@ -1,0 +1,757 @@
+{
+ "generated": "2026-11-14 15:33:56",
+ "tool": "film_registry_build.py",
+ "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
+ "films": {
+  "achilles-can": {
+   "negatives": [
+    {
+     "file": "B-turn-achilles-can-f0.png",
+     "md5": "6c213b86ed16ac3fe937834adfed61e6",
+     "bytes": 888931,
+     "mtime": "2026-11-12 23:03:17"
+    },
+    {
+     "file": "B-turn-achilles-can-f1.png",
+     "md5": "e634a8b4a032ebd82004ecedd43d21a1",
+     "bytes": 607190,
+     "mtime": "2026-11-12 23:03:17"
+    },
+    {
+     "file": "B-turn-achilles-can-f2.png",
+     "md5": "438c491dfa99294e0ddd9c1820031233",
+     "bytes": 330666,
+     "mtime": "2026-11-12 23:03:17"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "achilles": {
+   "negatives": [
+    {
+     "file": "B-turn-achilles-f0.png",
+     "md5": "9c34d851a26e34f94fd4b21e5a1687d6",
+     "bytes": 811365,
+     "mtime": "2026-11-09 03:58:04"
+    },
+    {
+     "file": "B-turn-achilles-f1.png",
+     "md5": "2b93eca6814512bffe963f214e928e29",
+     "bytes": 520020,
+     "mtime": "2026-11-09 03:58:04"
+    },
+    {
+     "file": "B-turn-achilles-f2.png",
+     "md5": "8c2a931a73b0320a306cd408aa55f222",
+     "bytes": 265020,
+     "mtime": "2026-11-09 03:58:04"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "2026-11-09 prod-era legacy rig film",
+   "status": "current"
+  },
+  "anthias": {
+   "negatives": [
+    {
+     "file": "B-turn-anthias-f0.png",
+     "md5": "371242cb8d5ece753c375c94061ef6cf",
+     "bytes": 428378,
+     "mtime": "2026-11-09 16:54:34"
+    },
+    {
+     "file": "B-turn-anthias-f1.png",
+     "md5": "6d1b4516b9e3be042b544fa319214f45",
+     "bytes": 331494,
+     "mtime": "2026-11-09 16:54:34"
+    },
+    {
+     "file": "B-turn-anthias-f2.png",
+     "md5": "a26c65f39d3850b688abd951b67a166a",
+     "bytes": 213607,
+     "mtime": "2026-11-09 16:54:34"
+    }
+   ],
+   "species": "anthias",
+   "note": "2026-11-09 prod-era film",
+   "status": "current"
+  },
+  "anthias-i10b": {
+   "negatives": [
+    {
+     "file": "B-turn-anthias-i10b-f0.png",
+     "md5": "07c251098edde692394a4f11d452b474",
+     "bytes": 434486,
+     "mtime": "2026-11-13 02:38:52"
+    },
+    {
+     "file": "B-turn-anthias-i10b-f1.png",
+     "md5": "2c6086480d44ae725801ddecada2cf68",
+     "bytes": 340332,
+     "mtime": "2026-11-13 02:38:52"
+    },
+    {
+     "file": "B-turn-anthias-i10b-f2.png",
+     "md5": "d189ea8eefb270ee6aa9ccedce4ef6bd",
+     "bytes": 216147,
+     "mtime": "2026-11-13 02:38:52"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "anthias-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-anthias-i5-f0.png",
+     "md5": "a9f778da445a06fb11b9f0176a74f868",
+     "bytes": 447134,
+     "mtime": "2026-11-13 01:39:34"
+    },
+    {
+     "file": "B-turn-anthias-i5-f1.png",
+     "md5": "36584facf1ae9a84ecd6d0a74cedf6b2",
+     "bytes": 348193,
+     "mtime": "2026-11-13 01:39:34"
+    },
+    {
+     "file": "B-turn-anthias-i5-f2.png",
+     "md5": "7ae81686420acc779330df831f6e59c1",
+     "bytes": 220002,
+     "mtime": "2026-11-13 01:39:35"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "anthias-i9": {
+   "negatives": [
+    {
+     "file": "B-turn-anthias-i9-f0.png",
+     "md5": "0007858a922f06c249ab370959308f7b",
+     "bytes": 437066,
+     "mtime": "2026-11-13 02:36:56"
+    },
+    {
+     "file": "B-turn-anthias-i9-f1.png",
+     "md5": "156879cb569a5c13013c0ea4a5ac49dd",
+     "bytes": 342449,
+     "mtime": "2026-11-13 02:36:56"
+    },
+    {
+     "file": "B-turn-anthias-i9-f2.png",
+     "md5": "6e9d715d2a4e2e5e5a66e8301032b9a4",
+     "bytes": 216640,
+     "mtime": "2026-11-13 02:36:56"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "convict-can": {
+   "negatives": [
+    {
+     "file": "B-turn-convict-can-f0.png",
+     "md5": "54efaf98fd24fc5adfcfc82daa378cb9",
+     "bytes": 977420,
+     "mtime": "2026-11-12 23:02:27"
+    },
+    {
+     "file": "B-turn-convict-can-f1.png",
+     "md5": "f163c477229dbf101dd46ef077fd80b0",
+     "bytes": 732388,
+     "mtime": "2026-11-12 23:02:27"
+    },
+    {
+     "file": "B-turn-convict-can-f2.png",
+     "md5": "74728f57fdff9f4549416caf55f9ef18",
+     "bytes": 432752,
+     "mtime": "2026-11-12 23:02:28"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "convict": {
+   "negatives": [
+    {
+     "file": "B-turn-convict-f0.png",
+     "md5": "9fa98d6b27b11ce4a91bb33fccac8cb5",
+     "bytes": 904991,
+     "mtime": "2026-11-09 03:57:48"
+    },
+    {
+     "file": "B-turn-convict-f1.png",
+     "md5": "f499732f5f1048a9cf7d150ae6895758",
+     "bytes": 662781,
+     "mtime": "2026-11-09 03:57:48"
+    },
+    {
+     "file": "B-turn-convict-f2.png",
+     "md5": "0bdf09de5328758a9b0d325c9ed9c33c",
+     "bytes": 371605,
+     "mtime": "2026-11-09 03:57:48"
+    }
+   ],
+   "species": "convict_tang",
+   "note": "2026-11-09 prod-era legacy rig film",
+   "status": "current"
+  },
+  "humuhumu": {
+   "negatives": [
+    {
+     "file": "B-turn-humuhumu-f0.png",
+     "md5": "ad4bff8763d14a718891aef3aaa5393a",
+     "bytes": 756119,
+     "mtime": "2026-11-12 04:25:49"
+    },
+    {
+     "file": "B-turn-humuhumu-f1.png",
+     "md5": "c2a9b47e94a72d0836b8e30a74c1a319",
+     "bytes": 564174,
+     "mtime": "2026-11-12 04:25:56"
+    },
+    {
+     "file": "B-turn-humuhumu-f2.png",
+     "md5": "4721328f73c4074fcc714b86781e8565",
+     "bytes": 309097,
+     "mtime": "2026-11-12 04:26:03"
+    }
+   ],
+   "species": "humuhumu",
+   "note": "2026-11-12 rebuild film",
+   "status": "superseded"
+  },
+  "humuhumu-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-humuhumu-i5-f0.png",
+     "md5": "145bca1d3b55ba69f863e7933d255b5d",
+     "bytes": 779941,
+     "mtime": "2026-11-13 01:39:42"
+    },
+    {
+     "file": "B-turn-humuhumu-i5-f1.png",
+     "md5": "eade2ac6688dc9a371e950cdf2d301ed",
+     "bytes": 602347,
+     "mtime": "2026-11-13 01:39:43"
+    },
+    {
+     "file": "B-turn-humuhumu-i5-f2.png",
+     "md5": "73dc6eee6978ae455caae15c0a00916d",
+     "bytes": 330691,
+     "mtime": "2026-11-13 01:39:43"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "moorish": {
+   "negatives": [
+    {
+     "file": "B-turn-moorish-f0.png",
+     "md5": "3ef189b6ace16e102a4c0fd6eeeb335e",
+     "bytes": 740932,
+     "mtime": "2026-11-09 16:55:56"
+    },
+    {
+     "file": "B-turn-moorish-f1.png",
+     "md5": "b4c853d62146d75658be12e45ec1cfd1",
+     "bytes": 541985,
+     "mtime": "2026-11-09 16:55:56"
+    },
+    {
+     "file": "B-turn-moorish-f2.png",
+     "md5": "429a37dce95a646a0268c66016a17647",
+     "bytes": 319931,
+     "mtime": "2026-11-09 16:55:56"
+    }
+   ],
+   "species": "moorish_idol",
+   "note": "2026-11-09 prod-era film",
+   "status": "current"
+  },
+  "moorish-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-moorish-i5-f0.png",
+     "md5": "2b940c2afb6984dd98ec8fd8f8db4978",
+     "bytes": 726975,
+     "mtime": "2026-11-13 01:39:50"
+    },
+    {
+     "file": "B-turn-moorish-i5-f1.png",
+     "md5": "df3fc342f2ef07b9cc1e6d48470729f0",
+     "bytes": 539010,
+     "mtime": "2026-11-13 01:39:51"
+    },
+    {
+     "file": "B-turn-moorish-i5-f2.png",
+     "md5": "f7550305a5487ac696ac28b3a7bd8649",
+     "bytes": 313852,
+     "mtime": "2026-11-13 01:39:51"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "ornate": {
+   "negatives": [
+    {
+     "file": "B-turn-ornate-f0.png",
+     "md5": "2717045fef913dad504daf2159c7f90b",
+     "bytes": 1045075,
+     "mtime": "2026-11-09 16:53:20"
+    },
+    {
+     "file": "B-turn-ornate-f1.png",
+     "md5": "8586a222f123b5218ddfc143f5c22e0b",
+     "bytes": 722384,
+     "mtime": "2026-11-09 16:53:21"
+    },
+    {
+     "file": "B-turn-ornate-f2.png",
+     "md5": "0f2d3b98a1707f6c4d307059dc2310af",
+     "bytes": 363593,
+     "mtime": "2026-11-09 16:53:21"
+    }
+   ],
+   "species": "ornate_butterfly",
+   "note": "2026-11-09 prod-era film",
+   "status": "current"
+  },
+  "ornate-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-ornate-i5-f0.png",
+     "md5": "82a081469b4d4f78c4de2cf3cb962aa5",
+     "bytes": 1096283,
+     "mtime": "2026-11-13 01:39:59"
+    },
+    {
+     "file": "B-turn-ornate-i5-f1.png",
+     "md5": "c3e68f75046be28c1111c45df84fb7d8",
+     "bytes": 758156,
+     "mtime": "2026-11-13 01:39:59"
+    },
+    {
+     "file": "B-turn-ornate-i5-f2.png",
+     "md5": "d49aaf948e5085a37e988e8eb0aa8e65",
+     "bytes": 373621,
+     "mtime": "2026-11-13 01:40:00"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "parrot": {
+   "negatives": [
+    {
+     "file": "B-turn-parrot-f0.png",
+     "md5": "fcbb7045ef208faa328580c130ecc349",
+     "bytes": 871461,
+     "mtime": "2026-11-09 03:58:07"
+    },
+    {
+     "file": "B-turn-parrot-f1.png",
+     "md5": "6f527f7e7e317912250ccff9225cc79e",
+     "bytes": 646189,
+     "mtime": "2026-11-09 03:58:07"
+    },
+    {
+     "file": "B-turn-parrot-f2.png",
+     "md5": "6e087be0744d04581c223a24293015d8",
+     "bytes": 335694,
+     "mtime": "2026-11-09 03:58:08"
+    }
+   ],
+   "species": "parrotfish",
+   "note": "2026-11-09 prod-era film",
+   "status": "current"
+  },
+  "parrot-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-parrot-i5-f0.png",
+     "md5": "a1bfef59ab433175eab4885fc448a655",
+     "bytes": 895636,
+     "mtime": "2026-11-13 01:40:07"
+    },
+    {
+     "file": "B-turn-parrot-i5-f1.png",
+     "md5": "ea1f28a57ee540bb9a2330a4a4d34191",
+     "bytes": 677335,
+     "mtime": "2026-11-13 01:40:07"
+    },
+    {
+     "file": "B-turn-parrot-i5-f2.png",
+     "md5": "e794511654b7f2c36249a17fa29d163c",
+     "bytes": 379059,
+     "mtime": "2026-11-13 01:40:07"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "puffer-can": {
+   "negatives": [
+    {
+     "file": "B-turn-puffer-can-f0.png",
+     "md5": "e72f0a549879d864fd98c58d8b4f9a50",
+     "bytes": 582799,
+     "mtime": "2026-11-12 22:59:22"
+    },
+    {
+     "file": "B-turn-puffer-can-f1.png",
+     "md5": "00db7cfbc1c7aa555f2e5a04523f4579",
+     "bytes": 455544,
+     "mtime": "2026-11-12 22:59:22"
+    },
+    {
+     "file": "B-turn-puffer-can-f2.png",
+     "md5": "6fe1ba92f21aba908728cac587f44a56",
+     "bytes": 290508,
+     "mtime": "2026-11-12 22:59:22"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "puffer": {
+   "negatives": [
+    {
+     "file": "B-turn-puffer-f0.png",
+     "md5": "48b0a661b08a631cd31c56af6d708194",
+     "bytes": 545649,
+     "mtime": "2026-11-09 16:55:19"
+    },
+    {
+     "file": "B-turn-puffer-f1.png",
+     "md5": "2eb42e6f2a397d9fc0980b84525fcdd5",
+     "bytes": 423587,
+     "mtime": "2026-11-09 16:55:19"
+    },
+    {
+     "file": "B-turn-puffer-f2.png",
+     "md5": "f82fb0f09cddd6e17307047340c2d274",
+     "bytes": 272363,
+     "mtime": "2026-11-09 16:55:20"
+    }
+   ],
+   "species": "stripebelly_puffer",
+   "note": "2026-11-09 prod-era film",
+   "status": "current"
+  },
+  "raccoon": {
+   "negatives": [
+    {
+     "file": "B-turn-raccoon-f0.png",
+     "md5": "fd02eb83131373096a6dc662446296ab",
+     "bytes": 1063798,
+     "mtime": "2026-11-12 06:54:49"
+    },
+    {
+     "file": "B-turn-raccoon-f1.png",
+     "md5": "620b4e01f5360ec1fc5956d216e79df6",
+     "bytes": 748734,
+     "mtime": "2026-11-12 06:54:56"
+    },
+    {
+     "file": "B-turn-raccoon-f2.png",
+     "md5": "9a9920d958a8a29f5b0d198f05c5c43f",
+     "bytes": 417767,
+     "mtime": "2026-11-12 06:55:02"
+    }
+   ],
+   "species": "raccoon_butterfly",
+   "note": "2026-11-12 film",
+   "status": "superseded"
+  },
+  "raccoon-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-raccoon-i5-f0.png",
+     "md5": "50a5f0958036561d95e0c439f91369ba",
+     "bytes": 1095402,
+     "mtime": "2026-11-13 01:40:15"
+    },
+    {
+     "file": "B-turn-raccoon-i5-f1.png",
+     "md5": "8d159094b1ad64f7f9fd5c3859abb4a5",
+     "bytes": 785317,
+     "mtime": "2026-11-13 01:40:15"
+    },
+    {
+     "file": "B-turn-raccoon-i5-f2.png",
+     "md5": "7c5ad550682f0c821da7e92ba576ec67",
+     "bytes": 422758,
+     "mtime": "2026-11-13 01:40:15"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "saddle": {
+   "negatives": [
+    {
+     "file": "B-turn-saddle-f0.png",
+     "md5": "27cd2df538ef904e097a903b839f78e3",
+     "bytes": 679883,
+     "mtime": "2026-11-12 07:14:19"
+    },
+    {
+     "file": "B-turn-saddle-f1.png",
+     "md5": "4d9b99decc392575bf5876cb26b653b9",
+     "bytes": 483390,
+     "mtime": "2026-11-12 07:14:19"
+    },
+    {
+     "file": "B-turn-saddle-f2.png",
+     "md5": "e3c6c87ee4b26465c5a5e72e654dd5ae",
+     "bytes": 237105,
+     "mtime": "2026-11-12 07:14:20"
+    }
+   ],
+   "species": "saddle_wrasse",
+   "note": "2026-11-12 film",
+   "status": "superseded"
+  },
+  "saddle-i5": {
+   "negatives": [
+    {
+     "file": "B-turn-saddle-i5-f0.png",
+     "md5": "2a351ae4ae7ea83e617a17ba19e7da96",
+     "bytes": 699644,
+     "mtime": "2026-11-13 01:40:23"
+    },
+    {
+     "file": "B-turn-saddle-i5-f1.png",
+     "md5": "36fce0836db61fecb5beac01f8a7a007",
+     "bytes": 501390,
+     "mtime": "2026-11-13 01:40:23"
+    },
+    {
+     "file": "B-turn-saddle-i5-f2.png",
+     "md5": "8b8a27ba66a129e2187685228955d549",
+     "bytes": 240229,
+     "mtime": "2026-11-13 01:40:24"
+    }
+   ],
+   "species": null,
+   "note": "tone-sweep iteration film",
+   "status": "diagnostic"
+  },
+  "spotfin-can": {
+   "negatives": [
+    {
+     "file": "B-turn-spotfin-can-f0.png",
+     "md5": "20896ee0f296c1d1ac3970d6d897d741",
+     "bytes": 1447086,
+     "mtime": "2026-11-12 23:53:57"
+    },
+    {
+     "file": "B-turn-spotfin-can-f1.png",
+     "md5": "5dde3eda0cea5cc07ed40531ab0165b1",
+     "bytes": 1064320,
+     "mtime": "2026-11-12 23:53:58"
+    },
+    {
+     "file": "B-turn-spotfin-can-f2.png",
+     "md5": "a8b9e3159be72e677face359acdf5793",
+     "bytes": 578872,
+     "mtime": "2026-11-12 23:53:58"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "spotfin-can2": {
+   "negatives": [
+    {
+     "file": "B-turn-spotfin-can2-f0.png",
+     "md5": "cbcd10c7e0201016099f387f5838bb92",
+     "bytes": 1457507,
+     "mtime": "2026-11-13 00:01:05"
+    },
+    {
+     "file": "B-turn-spotfin-can2-f1.png",
+     "md5": "ff9d9a3483eba4a858831bae34a5ad4b",
+     "bytes": 1071688,
+     "mtime": "2026-11-13 00:01:06"
+    },
+    {
+     "file": "B-turn-spotfin-can2-f2.png",
+     "md5": "955e5b3e78d9755c3b0fd25aaae1e389",
+     "bytes": 582348,
+     "mtime": "2026-11-13 00:01:06"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "spotfin-can3": {
+   "negatives": [
+    {
+     "file": "B-turn-spotfin-can3-f0.png",
+     "md5": "cbcd10c7e0201016099f387f5838bb92",
+     "bytes": 1457507,
+     "mtime": "2026-11-13 00:01:05"
+    },
+    {
+     "file": "B-turn-spotfin-can3-f1.png",
+     "md5": "ff9d9a3483eba4a858831bae34a5ad4b",
+     "bytes": 1071688,
+     "mtime": "2026-11-13 00:01:06"
+    },
+    {
+     "file": "B-turn-spotfin-can3-f2.png",
+     "md5": "955e5b3e78d9755c3b0fd25aaae1e389",
+     "bytes": 582348,
+     "mtime": "2026-11-13 00:01:06"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "spotfin": {
+   "negatives": [
+    {
+     "file": "B-turn-spotfin-f0.png",
+     "md5": "aaaba066f0dcddd9f4d41bba57ffe053",
+     "bytes": 1079751,
+     "mtime": "2026-11-13 09:30:56"
+    },
+    {
+     "file": "B-turn-spotfin-f1.png",
+     "md5": "9e7eddfbcae56707ebae646dca00a465",
+     "bytes": 788390,
+     "mtime": "2026-11-13 09:30:57"
+    },
+    {
+     "file": "B-turn-spotfin-f2.png",
+     "md5": "25a0c44e3ad4ea703431d3912a6ccdd7",
+     "bytes": 418214,
+     "mtime": "2026-11-13 09:30:57"
+    }
+   ],
+   "species": "spotfin",
+   "note": "2026-11-13 loft-rebuild film",
+   "status": "current"
+  },
+  "yellow-can": {
+   "negatives": [
+    {
+     "file": "B-turn-yellow-can-f0.png",
+     "md5": "f383e84a0028e3812def7206078efbe2",
+     "bytes": 1020446,
+     "mtime": "2026-11-12 23:00:16"
+    },
+    {
+     "file": "B-turn-yellow-can-f1.png",
+     "md5": "11cc91e452b8bf980dec6a21c359dd73",
+     "bytes": 717321,
+     "mtime": "2026-11-12 23:00:17"
+    },
+    {
+     "file": "B-turn-yellow-can-f2.png",
+     "md5": "ea360f9275e32f363f2dc94fa19929ea",
+     "bytes": 406702,
+     "mtime": "2026-11-12 23:00:17"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "yellow": {
+   "negatives": [
+    {
+     "file": "B-turn-yellow-f0.png",
+     "md5": "f5d496671915bebe7e88545f8354ae90",
+     "bytes": 1014003,
+     "mtime": "2026-11-09 03:57:46"
+    },
+    {
+     "file": "B-turn-yellow-f1.png",
+     "md5": "2ac24e121d5e10ac729d8e544a98c563",
+     "bytes": 701579,
+     "mtime": "2026-11-09 03:57:46"
+    },
+    {
+     "file": "B-turn-yellow-f2.png",
+     "md5": "8e5fda5831118bd692aadb5742009e2a",
+     "bytes": 369675,
+     "mtime": "2026-11-09 03:57:46"
+    }
+   ],
+   "species": "yellow_tang",
+   "note": "2026-11-09 prod-era legacy rig film; superseded by snoutv1",
+   "status": "superseded"
+  },
+  "ytpremorph": {
+   "negatives": [
+    {
+     "file": "B-turn-ytpremorph-f0.png",
+     "md5": "59dc3fb03139ef8baac104b5c0654a9b",
+     "bytes": 1001626,
+     "mtime": "2026-11-14 14:38:53"
+    },
+    {
+     "file": "B-turn-ytpremorph-f1.png",
+     "md5": "b1da4188d65cce9ce7044b2e79bb8bcb",
+     "bytes": 706353,
+     "mtime": "2026-11-14 14:38:54"
+    },
+    {
+     "file": "B-turn-ytpremorph-f2.png",
+     "md5": "f615d7b0353edf91a40d327cf6bea095",
+     "bytes": 405390,
+     "mtime": "2026-11-14 14:38:55"
+    }
+   ],
+   "species": null,
+   "note": "diagnosis-only legacy-rig film of the unmorphed sculpt",
+   "status": "diagnostic"
+  },
+  "ytsnoutv1": {
+   "negatives": [
+    {
+     "file": "B-turn-ytsnoutv1-f0.png",
+     "md5": "3893731c0444e6c8bf971bc55266bf57",
+     "bytes": 1105769,
+     "mtime": "2026-11-14 14:05:37"
+    },
+    {
+     "file": "B-turn-ytsnoutv1-f1.png",
+     "md5": "b9c7997378fc8b6d1287c0cd8ae1424a",
+     "bytes": 785000,
+     "mtime": "2026-11-14 14:05:44"
+    },
+    {
+     "file": "B-turn-ytsnoutv1-f2.png",
+     "md5": "ce25b0525b0172ff65fdfdd23e569333",
+     "bytes": 442953,
+     "mtime": "2026-11-14 14:05:50"
+    }
+   ],
+   "species": "yellow_tang",
+   "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
+   "status": "current"
+  }
+ }
+}

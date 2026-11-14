@@ -11,9 +11,11 @@ pilot_bake, imported so the bytes go through the same math.
 Outputs pilot/<stem>_turn_r.png (+ per-cell-mirrored _l, same layout the
 channel's mirrorSheet would derive). Usage: python turn_bake.py [bakeid ...]
 """
+import hashlib
 import json
 import os
 import sys
+import time
 
 import numpy as np
 from PIL import Image
@@ -112,3 +114,25 @@ for bid in jobs:
     fit = max(widths) <= cell_w
     print(f'{stem:20s} cell {cell_w}x{cell_h} scale={scale:.4f} content_w={widths} '
           f'fits={fit} r={os.path.getsize(r_path)//1024}KB')
+    # --- v0.25.22 lesson: the v1 re-film wrapper inherited this script's FILMED
+    # id and silently baked the STALE B-turn-yellow-* negatives. Every bake now
+    # emits a provenance record (which negatives, by id+md5+mtime, produced which
+    # sheet) so v1_parity_check.py can enforce id->negatives exclusivity: a sheet
+    # attributed to a model may only consume negatives registered under its OWN id.
+    def _md5(p):
+        return hashlib.md5(open(p, 'rb').read()).hexdigest()
+    negs = []
+    for k in range(3):
+        np_ = os.path.join(SHOTS, f'B-turn-{bid}-f{k}.png')
+        st = os.stat(np_)
+        negs.append({'file': os.path.basename(np_), 'md5': _md5(np_),
+                     'mtime': time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(st.st_mtime))})
+    prov = {'filmed_id': bid, 'species': stem,
+            'baked_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'negatives': negs,
+            'sheets': {'r': _md5(r_path), 'l': _md5(l_path),
+                       'r_bytes': os.path.getsize(r_path), 'l_bytes': os.path.getsize(l_path)}}
+    ppath = os.path.join(HERE, 'bake_provenance.json')
+    allp = json.load(open(ppath)) if os.path.exists(ppath) else []
+    allp = [e for e in allp if e.get('filmed_id') != bid] + [prov]   # last bake per id wins
+    json.dump(allp, open(ppath, 'w', encoding='utf-8', newline='\n'), indent=1)
