@@ -775,6 +775,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
             feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
+            turn2: invalid,
             dir: dir,
             speed: cruise,
             cruise: cruise,
@@ -1121,21 +1122,135 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         if f.fearX > 40 * sc then want = 1
         if f.fearX < -40 * sc then want = -1
     end if
-    if want <> f.face and f.turnT <= 0 then
+    ' while a v2 arc is running the fish is mid-turn: the facing is already
+    ' the arc's exit facing, so re-trigger requests wait (same lock role the
+    ' v1 turnT flash played, for the longer arc time)
+    if want <> f.face and f.turnT <= 0 and f.turn2 = invalid then
+        oldFace = f.face
         f.face = want
         f.flipT = 0.0
         ctx.flips = ctx.flips + 1
         ' a fish that turned around keeps going that way
         if f.dashT <= 0 then f.dir = want
-        ' turn-through animation: flash through the yaw poses (v0.21.0)
-        ta = turnArtFor(ctx, f.artKey)
-        if ta <> invalid then
-            f.turnT = 0.21
-            f.turnArt = ta
+        ' v2 (two prototype species, near bucket): a real curved arc
+        startTurn2(ctx, f, oldFace)
+        if f.turn2 = invalid then
+            ' v1 fallback: flash through the yaw poses (v0.21.0)
+            ta = turnArtFor(ctx, f.artKey)
+            if ta <> invalid then
+                f.turnT = 0.21
+                f.turnArt = ta
+            end if
         end if
     else
         f.flipT = 0.0
     end if
+end sub
+
+' ---------- FULL-TURN V2 (prototype: yellow_tang + stripebelly_puffer) ----------
+' v1 flips face instantly and flashes 3 yaw cells over 0.21 s, then restarts
+' the swim cycle at frame 0. v2 instead steers the fish through a real curved
+' arc and paints it with a 5-cell near-bucket sheet (yaw 0/22.5/45/67.5/90):
+' first half from the OLD side's sheet cells 0..4, second half from the NEW
+' side's cells 4..0 UNMIRRORED - turn2_<file>_l.png is the exact per-cell
+' mirror of _r.png by bake law, so no runtime mirroring is needed and the
+' 90 deg swap is seamless (both sides draw the same head-on). One law drives
+' both sides of the turn: smoothstep-eased ANGULAR PROGRESS picks the cell and
+' rotates the velocity vector by the same angle, so art and physics cannot
+' disagree. animPh keeps running through the arc (no frame-zero restart).
+' Only the near bucket gets v2: its art is native sheet size and turn2 cells
+' match the near swim cells exactly; mid/far fish keep the v1 flash. Every
+' other species is untouched v1 code.
+
+' Which species have v2 art, and their arc shape. dur is the full 180-degree
+' time; dip is the mid-arc speed trough (the faster fish banks harder).
+function turn2MetaFor(key as string) as dynamic
+    if key = "yellow_tang" then return { dur: 0.8, dip: 0.35 }
+    if key = "stripebelly_puffer" then return { dur: 1.25, dip: 0.22 }
+    return invalid
+end function
+
+' Lazy 5-cell turn2 sheet pair (near bucket only, native size). The _l sheet
+' ships as the exact per-cell mirror; if it is missing we mirror at load,
+' which is the same byte law mirrorSheet implements.
+function turn2ArtFor(ctx as object, key as string) as dynamic
+    if key = "" then return invalid
+    if ctx.turn2Art.DoesExist(key) then return ctx.turn2Art[key]
+    rx = CreateObject("roRegex", " ", "_")
+    fname = rx.ReplaceAll(key, "_")
+    rawR = CreateObject("roBitmap", "pkg:/images/fish/turn2_" + fname + "_r.png")
+    ta = invalid
+    if rawR <> invalid then
+        rawL = CreateObject("roBitmap", "pkg:/images/fish/turn2_" + fname + "_l.png")
+        if rawL = invalid then rawL = mirrorSheet(rawR, 5)
+        fw = int(rawR.GetWidth() / 5)
+        fh = rawR.GetHeight()
+        ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh) }
+        ctx.turn2KiB = ctx.turn2KiB + 2 * int(bitmapBytes(rawR) / 1024)
+        print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " turn2KiB="; ctx.turn2KiB
+    end if
+    ctx.turn2Art[key] = ta
+    return ta
+end function
+
+' Begin an arc if this species/bucket/state qualifies. Runs INSIDE the facing
+' flip: oldFace is the side the fish showed until this frame. Returning with
+' f.turn2 = invalid means v1 takes the flip (its normal 3-cell flash).
+sub startTurn2(ctx as object, f as object, oldFace as integer)
+    m2 = turn2MetaFor(f.artKey)
+    if m2 = invalid then return
+    if f.bucket <> 0 then return                     ' near bucket only (art law)
+    if f.resting then return                         ' bunched fish keep v1 flip
+    if f.y + f.h * 0.5 > ctx.H * 0.82 then return   ' keep arcs off the sand
+    ta2 = turn2ArtFor(ctx, f.artKey)
+    if ta2 = invalid then return
+    ' pivot of the arc = current velocity direction; a nearly-stationary fish
+    ' starts from its facing instead
+    v = Sqr(f.vx * f.vx + f.vy * f.vy)
+    ux = oldFace
+    uy = 0.0
+    if v > 0.5 then
+        ux = f.vx / v
+        uy = f.vy / v
+    end if
+    spd0 = v
+    if spd0 < f.cruise * 0.45 then spd0 = f.cruise * 0.45
+    ' curve toward where the fish is already drifting vertically; a flat one
+    ' curls back toward open water (screen y grows downward)
+    sgn = 1
+    if f.vy < -1.0 then
+        sgn = -1
+    else if f.vy > 1.0 then
+        sgn = 1
+    else if f.y + f.h * 0.5 > ctx.H * 0.5 then
+        sgn = -1
+    end if
+    if oldFace = 1 then sideMark = "R" else sideMark = "L"
+    f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), cells: sideMark, done: false }
+    print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
+end sub
+
+' Advance the arc; writes the fish velocity from the SAME angle the art cell
+' will be chosen from (achieved angular progress), so physics and art share one
+' law. Called after steerFish, before position integration.
+sub stepTurn2(ctx as object, f as object, dt as float)
+    a2 = f.turn2
+    a2.t = a2.t + dt
+    e = a2.t / a2.dur
+    if e > 1.0 then e = 1.0
+    es = e * e * (3.0 - 2.0 * e)                    ' smoothstep: eases in and out
+    deg = 180.0 * es
+    a2.deg = deg
+    rad = a2.sgn * deg * 0.0174532925199432954
+    cs = Cos(rad)
+    sn = Sin(rad)
+    ' rotate the captured unit velocity by the achieved angle - at e=1 the
+    ' rotation is exactly 180 deg, so the exit heading is the true reversal
+    vv = a2.spd0 * (1.0 - a2.dip * Sin(3.1415926535897932384 * es))
+    f.vx = vv * (a2.ux * cs - a2.uy * sn)
+    f.vy = vv * (a2.ux * sn + a2.uy * cs)
+    ' done is honored by the draw block, after the final cell is painted
+    if e >= 1.0 then a2.done = true
 end sub
 
 ' Lazy per-species turn sheet (turn_<file>_r.png rotated at load). Missing
@@ -3690,7 +3805,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     notePeak(ctx)
     vs = "none"
     if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
-    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim()
+    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim() + " turn2KiB=" + stri(ctx.turn2KiB).trim()
     line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)
@@ -3786,7 +3901,7 @@ sub runAquarium()
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
-        turnArt: {}, catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        turnArt: {}, turn2Art: {}, turn2KiB: 0, catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
@@ -3973,6 +4088,8 @@ sub runAquarium()
 
             feedingThink(ctx, f, dt)
             steerFish(ctx, f, schools, nowS, dt)
+            ' a v2 arc owns the velocity this frame (curved, art-synced law)
+            if f.turn2 <> invalid then stepTurn2(ctx, f, dt)
             f.x = f.x + f.vx * dt
             f.y = f.y + f.vy * dt
             if not f.seen and f.x > 0 and f.x + f.w < W then f.seen = true
@@ -3982,7 +4099,44 @@ sub runAquarium()
             ' swim cycle: frame rate follows swim speed; SetRegion only when
             ' the frame or heading changes (regions are prebuilt, no allocs)
             ' unless a turn-through is playing (the yaw poses take over)
-            if f.turnT > 0 then
+            if f.turn2 <> invalid then
+                ' v2 arc: cell from the achieved angle (the very angle the
+                ' velocity was rotated by). Swim cycle keeps advancing -
+                ' v2 never resets to frame zero at the turn's end.
+                a2 = f.turn2
+                f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+                while f.animPh >= nFrames
+                    f.animPh = f.animPh - nFrames
+                end while
+                if a2.deg <= 90.0 then
+                    tc = Int(a2.deg / 22.5 + 0.5)
+                    tr = a2.oldRight
+                else
+                    tc = Int((180.0 - a2.deg) / 22.5 + 0.5)
+                    tr = not a2.oldRight
+                end if
+                tk = tc
+                if tr then tk = tk + 8
+                if tk <> a2.dkey then
+                    if tr <> a2.lastSide then
+                        a2.cells = a2.cells + "|"
+                        a2.lastSide = tr
+                    end if
+                    a2.cells = a2.cells + Stri(tc).trim()
+                    a2.dkey = tk
+                    if tr then
+                        f.sprite.SetRegion(a2.art.right[tc])
+                    else
+                        f.sprite.SetRegion(a2.art.left[tc])
+                    end if
+                end if
+                if a2.done then
+                    ' final broadside painted this frame: hand the sprite back
+                    print "[turn2] "; f.artKey; " arc end cells="; a2.cells; " dur="; a2.t
+                    f.turn2 = invalid
+                    f.frame = -99
+                end if
+            else if f.turnT > 0 then
                 f.turnT = f.turnT - dt
                 ta = f.turnArt
                 if ta <> invalid then

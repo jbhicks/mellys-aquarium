@@ -1,0 +1,109 @@
+{
+ "ev3": {
+  "tag": "ev3",
+  "arcs_total": 51,
+  "arcs_closed": 51,
+  "coverage_started_by_species_sgn": {
+   "stripebelly_puffer sgn+1 closed": 19,
+   "stripebelly_puffer sgn-1 closed": 16,
+   "yellow_tang sgn-1 closed": 8,
+   "yellow_tang sgn+1 closed": 8
+  },
+  "exact_sequences": 51,
+  "fails": [],
+  "warns": [],
+  "turn2KiB_by_artload": {
+   "stripebelly_puffer": [
+    90,
+    45,
+    158
+   ],
+   "yellow_tang": [
+    110,
+    75,
+    480
+   ]
+  },
+  "n_fear_interrupted_closed": 4,
+  "strips": [
+   {
+    "arc": {
+     "sp": "yellow_tang",
+     "id": 69,
+     "t0": 1794618280.415143,
+     "sgn": 1,
+     "cells": "R01234|43210"
+    },
+    "frames": 11,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_yellow_tang_id69_1794618280_sgn+1.png"
+   },
+   {
+    "arc": {
+     "sp": "yellow_tang",
+     "id": 69,
+     "t0": 1794618279.604499,
+     "sgn": -1,
+     "cells": "L01234|43210"
+    },
+    "frames": 11,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_yellow_tang_id69_1794618280_sgn-1.png"
+   },
+   {
+    "arc": {
+     "sp": "stripebelly_puffer",
+     "id": 15,
+     "t0": 1794618089.140506,
+     "sgn": 1,
+     "cells": "L01234|43210"
+    },
+    "frames": 17,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_stripebelly_puffer_id15_1794618089_sgn+1.png"
+   },
+   {
+    "arc": {
+     "sp": "stripebelly_puffer",
+     "id": 15,
+     "t0": 1794618077.131354,
+     "sgn": -1,
+     "cells": "L01234|43210"
+    },
+    "frames": 17,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_stripebelly_puffer_id15_1794618077_sgn-1.png"
+   },
+   {
+    "arc": {
+     "sp": "stripebelly_puffer",
+     "id": 15,
+     "t0": 1794618075.874491,
+     "sgn": 1,
+     "cells": "R01234|43210"
+    },
+    "frames": 17,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_stripebelly_puffer_id15_1794618076_sgn+1.png"
+   },
+   {
+    "arc": {
+     "sp": "stripebelly_puffer",
+     "id": 15,
+     "t0": 1794618093.188087,
+     "sgn": -1,
+     "cells": "L01234|43210"
+    },
+    "frames": 17,
+    "strip": "C:\\Users\\joshu\\AppData\\Local\\Temp\\aquarium-motion\\turn-v2\\shots\\cdp_ev3\\strips\\arc_stripebelly_puffer_id15_1794618093_sgn-1.png"
+   }
+  ]
+ },
+ "v1run": {
+  "tag": "v1run",
+  "arcs_total": 0,
+  "arcs_closed": 0,
+  "coverage_started_by_species_sgn": {},
+  "exact_sequences": 0,
+  "fails": [],
+  "warns": [],
+  "turn2KiB_by_artload": {},
+  "n_fear_interrupted_closed": 0,
+  "strips": []
+ }
+}

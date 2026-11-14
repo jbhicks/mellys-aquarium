@@ -1,0 +1,13 @@
+{
+ "tag": "v1run",
+ "arcs_total": 0,
+ "arcs_closed": 0,
+ "coverage_started_by_species_sgn": {},
+ "exact_sequences": 0,
+ "fails": [],
+ "warns": [],
+ "turn2KiB_by_artload": {},
+ "n_fear_interrupted_closed": 0,
+ "strips": [],
+ "arcs": []
+}

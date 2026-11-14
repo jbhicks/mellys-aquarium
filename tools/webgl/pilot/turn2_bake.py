@@ -1,0 +1,168 @@
+"""turn2_bake.py - bake the FULL-TURN V2 sheet: exactly 5 cells from the turn2
+source poses (B2-turn-<id>-f0..4, yaw 0/22.5/45/67.5/90), for the pilot species
+only (yellow_tang, stripebelly_puffer). No legacy art is touched: outputs are
+images/fish/turn2_<stem>_r.png (+ per-cell exact-mirror _l) and
+pilot/turn2_report.json.
+
+Laws (approved step-3 plan):
+  * 5-cell contract - the runtime's second half is cells 3..0 from the OTHER
+    side sheet (mirror of R IS L), so no runtime mirroring is needed;
+  * union-derived size - one shared crop (union of the 5 poses + PAD) and ONE
+    scale for all poses: scale = swim cell_w / swim union_w, the exact
+    pilot_bake continuity factor. No per-pose scaling ever; if the union would
+    not fit the swim cell, a single honest fit cap (like v1) is applied to ALL
+    poses and recorded;
+  * fixed anatomical pivot - the capture-space pivot (mesh origin projects to
+    (1600,900) by the film law) lands at the SAME cell coordinate in every
+    cell. Cells are NOT per-pose bbox-centred (that was v1's violation of the
+    pivot law). Anchor chosen so pose 0 (the broadside the turn starts from) is
+    content-centred in its cell, which is how the swim art sits - the flip
+    seam is then seamless by construction;
+  * family tone grade - the identical ACES->sRGB + premultiplied-Lanczos
+    chain pilot_bake/turn_bake used, so the turn2 cells match swim tone.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from pilot_bake import aces_then_srgb, downscale        # noqa: E402
+
+SHOTS = os.path.join(HERE, '..', 'shots')
+FISH = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'fish'))
+OUT_REPORT = os.path.join(HERE, 'turn2_report.json')
+CELLS = 5
+PAD = 10
+PIVOT = (1600.0, 900.0)                                 # film law: mesh origin -> px
+JOBS = {'yellow': 'yellow_tang', 'puffer': 'stripebelly_puffer'}
+
+rep = {}
+for e in json.load(open(os.path.join(HERE, 'REPORT.json'))):
+    if e.get('species'):
+        rep[e['species']] = e
+
+
+def load_graded(path):
+    arr = np.asarray(Image.open(path).convert('RGBA')).astype(np.float32)
+    srgb = (aces_then_srgb(arr[..., :3] / 255.0) * 255).round().clip(0, 255).astype('uint8')
+    return Image.fromarray(np.dstack([srgb, arr[..., 3].astype('uint8')]), 'RGBA')
+
+
+def bbox(im, thr=8):
+    a = np.asarray(im)[..., 3]
+    ys, xs = np.where(a > thr)
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+
+def main():
+    only = sys.argv[1:] or list(JOBS)
+    report = {'pivot_capture_px': list(PIVOT), 'cells': CELLS, 'species': {}}
+    for bid in only:
+        stem = JOBS[bid]
+        swim = Image.open(os.path.join(FISH, stem + '_r.png'))
+        # continuity law: the near bucket draws the swim sheet at its NATIVE
+        # cell (artJobStep b=0 => bm=src, no scaling), so the turn cell MUST
+        # equal the production swim cell exactly, or the region swap makes the
+        # fish jump. Read it from the shipped bytes, not the studio report.
+        cell_w = swim.width // 24
+        cell_h = swim.height
+        sw_box = rep[stem]['union_bbox']
+        scale0 = cell_w / (sw_box[2] - sw_box[0])
+        frs = [load_graded(os.path.join(SHOTS, 'B2-turn-%s-f%d.png' % (bid, k)))
+               for k in range(CELLS)]
+        u = [10 ** 9, 10 ** 9, -1, -1]
+        boxes = []
+        for im in frs:
+            bb = bbox(im)
+            boxes.append(bb)
+            u = [min(u[0], bb[0]), min(u[1], bb[1]), max(u[2], bb[2]), max(u[3], bb[3])]
+        W, H = frs[0].size
+        crop = (max(0, u[0] - PAD), max(0, u[1] - PAD),
+                min(W, u[2] + PAD + 1), min(H, u[3] + PAD + 1))
+        # ONE shared scale (pilot continuity factor), with an honest fit search:
+        # pivot-anchored placement is pose-0-centred, so EVERY pose must fit the
+        # cell around that anchor. Scale shrinks (all poses at once) until the
+        # tightest pose fits; recorded as fit_cap. A pivot-anchored cell that
+        # clipped is invisible to a sheet-edge gate, hence this law.
+        b0 = boxes[0]
+        scale = scale0
+        cap = 1.0
+        for _ in range(120):
+            # pivot cell position from pose-0 centring
+            w0 = (b0[2] - b0[0] + 1) * scale
+            h0 = (b0[3] - b0[1] + 1) * scale
+            px0 = (cell_w - w0) / 2.0 + (PIVOT[0] - b0[0]) * scale
+            py0 = (cell_h - h0) / 2.0 + (PIVOT[1] - b0[1]) * scale
+            ok = True
+            for (x0, y0, x1, y1) in boxes:
+                l = px0 + (x0 - PIVOT[0]) * scale
+                t = py0 + (y0 - PIVOT[1]) * scale
+                if l < 1.0 or t < 1.0 or l + (x1 - x0 + 1) * scale > cell_w - 1.0 \
+                        or t + (y1 - y0 + 1) * scale > cell_h - 1.0:
+                    ok = False
+            if ok:
+                break
+            scale *= 0.995
+        cap = scale / scale0
+        sheet = Image.new('RGBA', (cell_w * CELLS, cell_h), (0, 0, 0, 0))
+        left = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
+        poses = []
+        for k in range(CELLS):
+            # premultiplied-Lanczos to the shared scale (family resize law)
+            ck = downscale(frs[k].crop(crop),
+                           max(1, int(np.floor((crop[2] - crop[0]) * scale))))
+            # paste so the pivot lands at exactly (px0, py0) in this cell.
+            # The union crop is wider than a cell; masked paste clips at the
+            # cell border - the fit search above guarantees nothing is cut.
+            ox = int(round(px0 - (PIVOT[0] - crop[0]) * scale))
+            oy = int(round(py0 - (PIVOT[1] - crop[1]) * scale))
+            cell = Image.new('RGBA', (cell_w, cell_h), (0, 0, 0, 0))
+            cell.paste(ck, (ox, oy), ck)
+            sheet.paste(cell, (k * cell_w, 0))
+            left.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (k * cell_w, 0))
+            bb = bbox(cell)
+            poses.append({'yaw': [0, 22.5, 45, 67.5, 90][k],
+                          'content_wh': [bb[2] - bb[0] + 1, bb[3] - bb[1] + 1],
+                          'content_bbox_in_cell': list(bb),
+                          'paste_px': [ox, oy]})
+        r_path = os.path.join(FISH, 'turn2_%s_r.png' % stem)
+        l_path = os.path.join(FISH, 'turn2_%s_l.png' % stem)
+        sheet.save(r_path, optimize=True)
+        left.save(l_path, optimize=True)
+        a = np.asarray(sheet.convert('RGBA'))
+        tone_r = float(a[..., :3].mean(2)[a[..., 3] > 8].mean())
+        sc = np.asarray(swim.convert('RGBA'))
+        cw24 = swim.width // 24
+        sm = sc[:, 0:cw24]
+        tone_s = float(sm[..., :3].mean(2)[sm[..., 3] > 8].mean())
+        # second-half validity, byte-exact law: L cell k IS mirror(R cell k)
+        la = np.asarray(left)
+        mirror_exact = all(
+            np.array_equal(la[:, k * cell_w:(k + 1) * cell_w],
+                           np.fliplr(a[:, k * cell_w:(k + 1) * cell_w]))
+            for k in range(CELLS))
+        report['species'][stem] = {
+            'cell': [cell_w, cell_h], 'sheet_px': [sheet.width, sheet.height],
+            'scale': round(scale, 5), 'fit_cap': round(cap, 4),
+            'union_crop': list(crop), 'pivot_in_cell': [round(px0, 2), round(py0, 2)],
+            'mirror_exact': bool(mirror_exact), 'poses': poses,
+            'bytes_r': os.path.getsize(r_path), 'bytes_l': os.path.getsize(l_path),
+            'tone_sheet_mean_lum': round(tone_r, 1),
+            'tone_swim_cell0_mean_lum': round(tone_s, 1),
+            'tone_ratio': round(tone_r / max(1e-6, tone_s), 3),
+        }
+        print('%-20s cell %dx%d scale=%.4f cap=%.3f pivot_in_cell=(%.1f,%.1f) tone %.1f/%.1f=%.3f'
+              % (stem, cell_w, cell_h, scale, cap, px0, py0, tone_r, tone_s, tone_r / tone_s))
+        for p_ in poses:
+            print('    yaw %5.1f content %s' % (p_['yaw'], p_['content_wh']))
+    with open(OUT_REPORT, 'w') as f:
+        json.dump(report, f, indent=1)
+    print('report ->', OUT_REPORT)
+
+
+if __name__ == '__main__':
+    main()

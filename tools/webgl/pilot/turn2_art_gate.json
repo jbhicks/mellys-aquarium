@@ -1,0 +1,55 @@
+{
+ "fails": [],
+ "species": {
+  "yellow_tang": {
+   "cell": [
+    110,
+    75
+   ],
+   "tone_ratio": 0.965,
+   "pose0_vs_swim0": {
+    "wh": [
+     103,
+     69
+    ],
+    "area": 4184,
+    "swim_wh": [
+     95,
+     71
+    ],
+    "swim_area": 3879
+   },
+   "pivot_in_cell": [
+    55.68,
+    37.63
+   ],
+   "scale": 0.08541,
+   "fit_cap": 0.9752
+  },
+  "stripebelly_puffer": {
+   "cell": [
+    90,
+    45
+   ],
+   "tone_ratio": 0.889,
+   "pose0_vs_swim0": {
+    "wh": [
+     86,
+     38
+    ],
+    "area": 1933,
+    "swim_wh": [
+     84,
+     41
+    ],
+    "swim_area": 2158
+   },
+   "pivot_in_cell": [
+    45.58,
+    22.93
+   ],
+   "scale": 0.09646,
+   "fit_cap": 1.0
+  }
+ }
+}
