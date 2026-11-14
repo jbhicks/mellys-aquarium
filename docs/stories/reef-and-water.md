@@ -113,7 +113,20 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
-**Priority/status:** M2 / Ready; integrate after the shared scene rig exists.
+**Priority/status:** M2 / Caustics correction in progress; broader integration
+still follows the shared scene rig.
+
+### Current caustics evidence
+
+The v0.25.14 composite shows a continuous white polygonal net over the sand and
+a clipped bright line at the screen bottom. `tools/fish-render/scenery/caustics.py`
+uses narrow Worley F2−F1 ridges (0.075 width), two translating textures, and a
+top fade but no bottom fade. Baseline day alpha is mean 0.033 / p95 0.192 /
+maximum 0.302 for layer A and mean 0.012 / p95 0.071 / maximum 0.110 for B.
+The correction must address pattern geometry and final-composite contrast, not
+merely hide the defect with global opacity. Preserve the accepted sunset/water
+palette. Candidates require day/twilight A/B at actual display size, horizontal
+tile continuity, and zero decorative light at the screen-edge cutoff.
 
 ### Sand
 
