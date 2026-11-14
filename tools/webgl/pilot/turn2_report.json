@@ -8,74 +8,74 @@
   "yellow_tang": {
    "cell": [
     110,
-    75
+    79
    ],
    "sheet_px": [
     550,
-    75
+    79
    ],
-   "scale": 0.08541,
-   "fit_cap": 0.9752,
+   "scale": 0.08505,
+   "fit_cap": 0.9704,
    "union_crop": [
     977,
-    472,
+    443,
     2234,
-    1312
+    1335
    ],
    "pivot_in_cell": [
-    55.68,
-    37.63
+    55.72,
+    39.54
    ],
    "mirror_exact": true,
    "poses": [
     {
      "yaw": 0,
      "content_wh": [
-      103,
-      70
+      102,
+      73
      ],
      "content_bbox_in_cell": [
-      3,
+      4,
       3,
       105,
-      72
+      75
      ],
      "paste_px": [
-      2,
+      3,
       1
      ]
     },
     {
      "yaw": 22.5,
      "content_wh": [
-      99,
-      70
+      98,
+      72
      ],
      "content_bbox_in_cell": [
-      10,
-      2,
+      11,
+      3,
       108,
-      71
+      74
      ],
      "paste_px": [
-      2,
+      3,
       1
      ]
     },
     {
      "yaw": 45,
      "content_wh": [
-      79,
-      70
+      78,
+      73
      ],
      "content_bbox_in_cell": [
-      23,
+      24,
       2,
       101,
-      71
+      74
      ],
      "paste_px": [
-      2,
+      3,
       1
      ]
     },
@@ -83,42 +83,42 @@
      "yaw": 67.5,
      "content_wh": [
       49,
-      69
+      73
      ],
      "content_bbox_in_cell": [
-      38,
+      39,
       2,
-      86,
-      70
+      87,
+      74
      ],
      "paste_px": [
-      2,
+      3,
       1
      ]
     },
     {
      "yaw": 90,
      "content_wh": [
-      36,
-      69
+      38,
+      73
      ],
      "content_bbox_in_cell": [
       36,
       2,
-      71,
-      70
+      73,
+      74
      ],
      "paste_px": [
-      2,
+      3,
       1
      ]
     }
    ],
-   "bytes_r": 40726,
-   "bytes_l": 40969,
-   "tone_sheet_mean_lum": 132.2,
-   "tone_swim_cell0_mean_lum": 137.0,
-   "tone_ratio": 0.965
+   "bytes_r": 43166,
+   "bytes_l": 43553,
+   "tone_sheet_mean_lum": 132.7,
+   "tone_swim_cell0_mean_lum": 136.8,
+   "tone_ratio": 0.97
   },
   "stripebelly_puffer": {
    "cell": [

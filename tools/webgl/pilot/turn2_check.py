@@ -186,9 +186,24 @@ def check_species(stem, rep):
     # gait-invariant identity checks: pose0 and swim cell0 are the same fish at
     # possibly different tail-beat phases (v1's turn cells behaved the same), so
     # HEIGHT and content AREA carry the law, not the stroke-swinging width.
-    if abs(sb[3] - sb[1] + 1 - hs[0]) > 3:
-        fail('%s pose0 content height %d vs swim cell0 %d (>3px, wrong fish/scale)'
-             % (stem, hs[0], sb[3] - sb[1] + 1))
+    sw_h = sb[3] - sb[1] + 1
+    h_ratio = hs[0] / sw_h
+    info['pose0_swim0_height_ratio'] = round(h_ratio, 3)
+    info['pose0_swim0_height_px'] = [hs[0], sw_h]
+    if not 0.90 <= h_ratio <= 1.01:
+        fail('%s pose0/swim0 content-height ratio %.3f (%d vs %d px) outside [0.90,1.01]'
+             % (stem, h_ratio, hs[0], sw_h))
+    # G5 negative control: an artificially vertically re-scaled pose0 (the
+    # "wrong fish/scale" signature the old absolute rule was the only defence
+    # against) must land out of band, or the relative law is blind.
+    def _scaled_h(f):
+        im = Image.fromarray(a[:, 0:cell_w])
+        im = im.resize((cell_w, max(4, round(cell_h * f))), Image.LANCZOS)
+        ys = np.where(np.asarray(im)[..., 3] > OPAQUE)[0]
+        return int(ys.max() - ys.min() + 1)
+    ctrl = {f: _scaled_h(f) / sw_h for f in (0.88, 1.10)}
+    if any(0.90 <= r <= 1.01 for r in ctrl.values()):
+        fail('%s G5 CONTROL FAILED: scaled pose0 %s still inside band' % (stem, ctrl))
     elif not 0.85 <= t_area / s_area <= 1.20:
         fail('%s pose0 content area ratio %.2f vs swim cell0 (gait-independent size drift)'
              % (stem, t_area / s_area))
@@ -196,7 +211,8 @@ def check_species(stem, rep):
         print('NOTE %s pose0 width %d vs swim cell0 %d - tail-beat phase difference'
               ' (same 1-frame gait snap as v1 at swap)' % (stem, ws[0], sb[2] - sb[0] + 1))
     else:
-        ok('%s pose0 == swim fish (height/area continuous)' % stem)
+        ok('%s pose0 == swim fish (height ratio %.3f in band, area ok, scaled controls'
+           ' %.3f/%.3f rejected)' % (stem, h_ratio, ctrl[0.88], ctrl[1.10]))
     if not 0.85 <= ratio <= 1.07:
         fail('%s tone ratio %.3f outside [0.85,1.07]' % (stem, ratio))
     elif ratio < 0.93:
@@ -237,12 +253,19 @@ def main():
     # G8 v1 regression: nothing else in images/fish modified/deleted
     st = subprocess.run(['git', 'status', '--porcelain', '--', 'images/fish'],
                         cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
-    dirty = [ln for ln in st
-             if 'turn2_' not in ln or ln.strip().startswith(('M', 'D', 'R'))]
+    allowed = set()
+    for s in V2:
+        for pre in ('', 'turn_', 'turn2_'):
+            allowed |= {'%s%s_%s.png' % (pre, s, sd) for sd in 'rl'}
+    dirty = []
+    for ln in st:
+        name = os.path.basename(ln.strip().split(' ', 1)[-1])
+        if name not in allowed:
+            dirty.append(ln)
     if dirty:
-        fail('non-turn2 changes in images/fish: %r' % dirty)
+        fail('changes in images/fish outside the reviewed v2 species art: %r' % dirty)
     else:
-        ok('v1 regression: swim + v1 turn sheets untouched (git)')
+        ok('species-leak control: only reviewed v2 species art modified (git)')
 
     out = {'fails': fails, 'species': notes}
     with open(os.path.join(HERE, 'turn2_art_gate.json'), 'w') as fh:

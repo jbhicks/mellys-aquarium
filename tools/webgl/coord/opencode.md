@@ -80,3 +80,31 @@
 - RECOMMENDATION: promote, conditional on orchestrator visual review + rulings on facing/G5
   instrument items, LOD budget, and the v1 turn_yellow_tang gap (not re-filmed - scope).
   Promotion path = zero main.js diff.
+
+## 2026-11-14 14:0x-14:3x A-opencode - YELLOW TANG snoutv1: instrument fixes, v1 re-film, full suite, PROMOTION to v0.25.21
+
+- Orchestrator rulings received after visual review (candidate APPROVED, 7 rulings). Executed in order;
+  correction cap honored: ONE reviewed candidate, no second art, no law weakened.
+- Facing instrument: `sheet_facing_probe.py` rewritten verdict path (see BOARD row for numbers). The
+  cross-check design REQUIRES reviewed art uncommitted in the gated tree (reference = git HEAD art); after
+  this promotion commit it degrades safely to the rise-only path for future rounds.
+- G5 instrument: `turn2_check.py` relative-band calibration + scaled controls + G8 species-leak allowlist.
+- v1 legacy turn re-filmed from the SAME snoutv1 model (mid/far buckets showed the old pointy silhouette
+  otherwise): `%TEMP%\opencode\yt_film\turn1\`, turn_check on negatives + baked metrics in evidence JSON,
+  A/B strip `artifacts/v1_turn_ab_current_vs_candidate.png` eye-verified (rounder snout, same scale/gait).
+- Staged 6-sheet suite (worktree reset e41ca5c + 6 dirty sheets, git HEAD = production art): fish_gate
+  yellow_tang --photo ALL GREEN incl. embedded mirrored control firing; turn2 GATE PASS; pigment keep 106%;
+  landmarks ncc 0.81; snout gate PASS; byte-sweep exactly the six vs canonical; build/gltf 0 diffs.
+- 4 sim variant zips (6-sheet art; LF blob + shim law) + B2 stills; composites/GIFs rebuilt for promotion
+  (legend bug found+fixed: candidate v1 row once rendered the swim cell only - rebuilt and eye-verified).
+- Promotion: 6 sheets into images/fish/ (md5-verified against reviewed candidate bytes), studio GLBs
+  overwritten in gitignored build dir (prod sha 3d0a7e85.. -> 25c6fc7a.., webgl a333c62c.. -> 1305e2a9..),
+  report json merged, manifest -> 21 pure LF, evidence JSON + this journal + BOARD row.
+- Promotion gates: preflight PASS; floor_gate PASS; caustics_gate ALL LAWS PASS; package.py x2 byte-identical
+  (dist md5 6640a63f..); zip_verify_art 56 checked 0 mismatch; zip_verify_turns ALL MATCH; production sim
+  :8665 served the exact dist bytes with ONLY the sim_entry shim added (art/manifest byte-verified verbatim):
+  real boot -> `shots/B2-yt21-prodsim.png` - rounded snout in-tank, left-swimming fish render nose-left.
+- Device NOT touched (offline per orchestrator; no probe, no power cycle). Commit + push on
+  `feat/fish-integrity-milestone`: "simulator-verified; device deployment pending".
+- Cleanup: :8667 worktree sim stopped, worktree aquarium.zip restored unshimmed (md5 == dist); canonical
+  :8665/:8081/:8082 untouched servers left as found (web zip re-packaged unshimmed after the sim test).

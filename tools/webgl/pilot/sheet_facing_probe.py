@@ -43,9 +43,31 @@ in a couple of pixels is the tang's lunate tail, not a law of fish.
 Treat a left-flag from this file as UNVERDICTED until the ladder confirms it on a construction-right render.
 The butterfly flag (margin 0.0%, cont saturated at 1.000 on its 26-px cell) is a resolution artifact, not a reading.
 
+SECOND MISFIRE AND THE 2026-11-14 RECALIBRATION. The snout-morph candidate yellow_tang (body ~5% shorter,
+same film law, same construction) read rise L 0.234 > rise R 0.196 -> "backward" at 16% margin - and because
+yellow is itself a CONTROL species, the control fired and the gate named no fish. That is the rise-rate
+discriminator misreading a shortened head (a shorter snout ramps to half height FASTER, which is exactly the
+signature of a fin), not mirrored art. Ruling: fix the instrument, do NOT weaken the law. The gate now carries
+an INDEPENDENT orientation proof that runs whenever a sheet's bytes differ from git HEAD (art under review):
+  REFERENCE IoU - the previous shipped sheet (git HEAD) is the legend-review-verified, human-watched-Forward
+  art; the candidate silhouette is compared to it in both orientations on a bbox-normalized grid (cell-height
+  changes from a morph are legitimate, so alignment is bbox-normal, not pixel). Same-orientation must win by a
+  calibrated gap. TAIL-REGION IoU - the same test restricted to the rear 60% (the end the snout morph cannot
+  touch) must agree; measured 2026-11-14: candidate vs production whole 0.903 vs 0.724 flipped, tail 0.960 vs
+  0.790 -> gap 0.179, so the calibration floor is gap >= 0.06 whole and >= 0.03 tail.
+  NEGATIVE CONTROL, EMBEDDED - the reviewer's bytes are mirrored cell-by-cell and must be CONFIRMED backward
+  by the same pipeline; if it is not, the instrument cannot see mirroring and the gate fails.
+  A rise-LEFT flag is cleared ONLY by a confirmed same-orientation IoU (a CONFOUND annotation, like the ladder
+  doctrine, but on-disk and reproducible); a rise/IoU CONFLICT or an unresolvable IoU stays a blocker -
+  never a silent green. Species whose bytes equal HEAD are not under review and their verdicts are byte-
+  identical to the old instrument's (verified by the fleet before/after table).
+
 usage: sheet_facing_probe.py [--frames]
 """
+import hashlib
+import io
 import os
+import subprocess
 import sys
 
 import numpy as np
@@ -107,14 +129,106 @@ def profile(path, per_frame=False):
                 con_l=v[:, 2].mean(), con_r=v[:, 3].mean(), n=len(vals)), v
 
 
+# ---------- reference orientation cross-check (2026-11-14, see header) ----------
+GRID = (96, 48)                 # bbox-normalized silhouette grid
+IOU_GAP = 0.06                  # whole-silhouette same-orientation margin (measured 0.179)
+TAIL_GAP = 0.03                 # rear-60% margin (measured 0.170)
+TAIL_FRAC = 0.6                 # rear region = the end AWAY from the reference's nose (right)
+
+
+def head_ref(path):
+    """Previous shipped bytes of a sheet from git HEAD - the legend-verified orientation.
+    Returns bytes or None (repo missing / new file)."""
+    arc = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    r = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + arc],
+                       capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _norm_masks(img):
+    """[per-cell bbox-normalized alpha mask on GRID] for a 24-frame sheet."""
+    cw = img.width // FRAMES
+    out = []
+    for i in range(FRAMES):
+        cell = np.asarray(img.crop((i * cw, 0, (i + 1) * cw, img.height)))[..., 3] >= 128
+        ys, xs = np.where(cell)
+        if len(xs) < 40:
+            return None
+        m = cell[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        g = np.asarray(Image.fromarray((m * 255).astype('uint8')).resize(GRID, Image.NEAREST)) > 127
+        out.append(g)
+    return out
+
+
+def orient_iou(work_path, ref_bytes):
+    """Whole and tail-region mean IoU of the shipped sheet vs its git-HEAD reference,
+    in the sheet's own orientation and mirrored. gap > 0 means the sheet matches the
+    reference orientation (which legend review fixed as nose-RIGHT)."""
+    W = _norm_masks(Image.open(work_path).convert('RGBA'))
+    R = _norm_masks(Image.open(io.BytesIO(ref_bytes)).convert('RGBA'))
+    if not W or not R or len(W) != len(R):
+        return None
+    tw = int(GRID[0] * (1 - TAIL_FRAC))                  # left columns = tail side (nose right)
+    ws, wf, ts, tf = [], [], [], []
+    for w, r in zip(W, R):
+        ws.append((w & r).sum() / max(1, (w | r).sum()))
+        fw = w[:, ::-1]
+        wf.append((fw & r).sum() / max(1, (fw | r).sum()))
+        ts.append((w[:, :tw] & r[:, :tw]).sum() / max(1, (w[:, :tw] | r[:, :tw]).sum()))
+        tf.append((fw[:, :tw] & r[:, :tw]).sum() / max(1, (fw[:, :tw] | r[:, :tw]).sum()))
+    return dict(same=float(np.mean(ws)), flip=float(np.mean(wf)),
+                tail_same=float(np.mean(ts)), tail_flip=float(np.mean(tf)))
+
+
+def cross_check(stem, path, ref):
+    """Full orientation verdict for art under review. Returns (cls, iou, ctrl_fail_reason).
+    cls: 'right-confirmed' | 'left-confirmed' | 'conflict' | 'unresolvable'.
+    Also runs the EMBEDDED NEGATIVE CONTROL: the same bytes mirrored must classify
+    left-confirmed, or the instrument cannot see mirroring at all -> reason returned."""
+    i = orient_iou(path, ref)
+    if i is None:
+        return 'unresolvable', None, 'IoU unreadable (cell too sparse)'
+
+    def classify(x):
+        gap, tgap = x['same'] - x['flip'], x['tail_same'] - x['tail_flip']
+        if gap >= IOU_GAP and tgap >= TAIL_GAP:
+            return 'right-confirmed'
+        if gap <= -IOU_GAP and tgap <= -TAIL_GAP:
+            return 'left-confirmed'
+        return 'unresolvable'
+
+    cls = classify(i)
+    mirror = os.path.join(os.environ.get('TEMP', '/tmp'), 'facing_mirror_ctrl.png')
+    cw = Image.open(path).width // FRAMES
+    im = Image.open(path).convert('RGBA')
+    flip = Image.new('RGBA', im.size)
+    for k in range(FRAMES):
+        flip.paste(im.crop((k * cw, 0, (k + 1) * cw, im.height)).transpose(Image.FLIP_LEFT_RIGHT),
+                   (k * cw, 0))
+    flip.save(mirror)
+    try:
+        ic = orient_iou(mirror, ref)
+    finally:
+        os.remove(mirror)
+    cls_c = classify(ic) if ic else 'unresolvable'
+    if cls_c != 'left-confirmed':
+        return cls, i, ('NEGATIVE CONTROL FAILED: mirrored %s classified %s (gap %.3f) - '
+                        'instrument cannot see mirroring' % (stem, cls_c, ic['same'] - ic['flip'])
+                        if ic else 'negative control unreadable')
+    return cls, i, None
+
+
 def main():
     per_frame = '--frames' in sys.argv
     print('Which end of the shipped art is the head? Discriminator: a fin sheet reaches full height in a couple')
     print('of pixels; a head tapers over its whole length. Lower rise = that end is the TAIL.')
-    print('A correct sheet (main.brs L71) has the nose on the RIGHT, i.e. rise_l < rise_r.\n')
-    print('%-19s %-9s %8s %8s %8s %8s  %-11s %s'
-          % ('species', 'flip@film', 'rise L', 'rise R', 'cont L', 'cont R', 'nose', 'verdict'))
+    print('A correct sheet (main.brs L71) has the nose on the RIGHT, i.e. rise_l < rise_r.')
+    print('Sheets whose bytes differ from git HEAD are UNDER REVIEW and get the reference-IoU cross-check')
+    print('(vs the legend-verified previous sheet) + an embedded mirrored negative control.\n')
+    print('%-19s %-9s %7s %7s %7s %7s  %-11s %-8s %s'
+          % ('species', 'flip@film', 'rise L', 'rise R', 'cont L', 'cont R', 'nose', 'ref IoU', 'verdict'))
     res = {}
+    blockers = []
     for stem, flip_film in CATALOGUE:
         p = os.path.join(FISH, stem + '_r.png')
         if not os.path.exists(p):
@@ -132,11 +246,45 @@ def main():
         nose = n1 if n1 == n2 else 'AMBIGUOUS'
         # margin, so a hair's-breadth call is visible rather than hidden behind a binary label
         margin = abs(m['rise_l'] - m['rise_r']) / max(m['rise_l'], m['rise_r'])
-        verdict = 'OK (contract)' if nose == 'right' else ('** FILPED BACKWARD **' if nose == 'left' else 'inconclusive')
-        res[stem] = (nose, margin)
-        print('%-19s %-9s %8.3f %8.3f %8.3f %8.3f  %-11s %s  margin %.0f%%'
+        # --- is this sheet under review (bytes differ from the legend-verified HEAD)? ---
+        ref = head_ref(p)
+        under_review = (ref is None
+                        or hashlib.sha256(ref).hexdigest()
+                        != hashlib.sha256(open(p, 'rb').read()).hexdigest())
+        cls, iou, note = None, None, ''
+        if under_review:
+            if ref is None:
+                blockers.append('%s differs from / absent in git HEAD but has no reference blob - '
+                                'cannot cross-check' % stem)
+                cls, verdict, final = 'unresolvable', 'inconclusive (no reference) - BLOCKER', 'AMBIGUOUS'
+            else:
+                cls, iou, ctrl_reason = cross_check(stem, p, ref)
+                if ctrl_reason:
+                    blockers.append(ctrl_reason)
+                if cls == 'right-confirmed':
+                    if nose == 'right':
+                        verdict = 'OK (contract)'
+                    else:
+                        verdict = 'OK (rise confound CLEARED by ref-IoU; margin %.0f%%)' % (100 * margin)
+                        note = '  ** calibration event: rise reads %s, reference confirms RIGHT' % nose
+                    final = 'right'
+                elif cls == 'left-confirmed':
+                    verdict = '** FILPED BACKWARD (confirmed vs reference) **'
+                    final = 'left'
+                    blockers.append('%s mirrored relative to its git-HEAD reference' % stem)
+                else:
+                    verdict = 'inconclusive (IoU unresolvable) - BLOCKER'
+                    final = 'AMBIGUOUS'
+                    blockers.append('%s orientation unresolvable against reference' % stem)
+            nose = 'right' if final == 'right' else ('left' if final == 'left' else 'AMBIGUOUS')
+        else:
+            verdict = 'OK (contract)' if nose == 'right' else ('** FILPED BACKWARD **' if nose == 'left' else 'inconclusive')
+            final = nose
+        res[stem] = (final, margin)
+        iou_s = '%.2f/%.2f' % (iou['same'], iou['flip']) if iou else '-'
+        print('%-19s %-9s %7.3f %7.3f %7.3f %7.3f  %-11s %-8s %s  margin %.0f%%%s'
               % (stem, str(flip_film), m['rise_l'], m['rise_r'], m['con_l'], m['con_r'],
-                 '%s/%s' % (n1, n2), verdict, 100 * margin))
+                 '%s/%s' % (n1, n2), iou_s, verdict, 100 * margin, note))
         if per_frame:
             print('    per-frame rise L/R: ' + ' '.join('%.2f/%.2f' % (a[0], a[1]) for a in series))
     print('')
@@ -149,7 +297,12 @@ def main():
         return 1
     print('controls (%s) all read nose-right -> the metric is calibrated on art the human watches swimming'
           % ', '.join(CONTROLS))
-    print('forward, and the %s%% agreement margin shows it is not a coin toss.\n' % 'large')
+    if blockers:
+        print('\nBLOCKERS (never a silent green):')
+        for b in blockers:
+            print('  -', b)
+        return 1
+    print('forward, and the mirrored-control self-test passed on every sheet under review.\n')
     wrong = [s for s, (n, _) in res.items() if n == 'left']
     print('sheets filmed facing the WRONG WAY: %s' % (', '.join(wrong) or 'none'))
     pred = [s for s, f in CATALOGUE if f and s not in ('butterfly',)]
@@ -157,7 +310,7 @@ def main():
         print('and that is EXACTLY the set filmed under a `flip` later proved false (%s): history and pixels'
               % ', '.join(pred))
         print('agree, so the fault is the flag and the sheets must be RE-FILMED from the corrected studio.')
-    else:
+    elif wrong:
         print('prediction was %s - it does NOT match, so investigate before re-filming anything.'
               % ', '.join(pred))
     return 0

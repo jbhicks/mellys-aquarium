@@ -1,0 +1,66 @@
+{
+ "milestone": "v0.25.21 yellow tang snout morph: swim r/l + turn2 r/l + legacy v1 turn r/l promoted (6 sheets)",
+ "status": "simulator-verified; DEVICE DEPLOYMENT PENDING (device offline, not probed)",
+ "build_version": 21,
+ "approved_by": "orchestrator visual review 2026-11-14 (legend row, head zoom, studio A/B, sim composites); 7 rulings",
+ "promoted_sheets": {
+  "images/fish/yellow_tang_r.png": {"md5": "fed3793ade2933a5c11b80549f661ded", "sha256": "3656810013a27ac3b36c57ae131e52630a70a8b521b279067be609ff52b75baf", "bytes": 289406},
+  "images/fish/yellow_tang_l.png": {"md5": "3b60b42ea014390fa6278c027650ca24", "sha256": "47c8b3f87da320dbe6b2392add1e7a80ad8bb1cd03fc4e4667f18611ca964a18", "bytes": 289720},
+  "images/fish/turn2_yellow_tang_r.png": {"md5": "4933f03c60869d1a2f505d6fcd9459a9", "sha256": "4fddabab2fc0bd6dcbba9d4f2ec4ff7ddc1be8260a2b4aa9c67197824eb0b784", "bytes": 43166},
+  "images/fish/turn2_yellow_tang_l.png": {"md5": "a39b65f486e25fb83599c530259f5104", "sha256": "c448364d71232136a1a50813a2d75c31f2a04e104ec1c80f99e6067363abf24c", "bytes": 43553},
+  "images/fish/turn_yellow_tang_r.png": {"md5": "8b333f993d3f4bf2526d0f09ff8fec25", "sha256": "266ac2ff57e546d8f50339ef2864fabdf0b796044ddc3d24ac176bdffa8e748d", "bytes": 26489},
+  "images/fish/turn_yellow_tang_l.png": {"md5": "ca10712c2c2c365420f556421f2b4df8", "sha256": "ce0e8c5d2d187a6ac76cd43c0ba00c4e5f3842828351c33b073cf84ce57c4334", "bytes": 26610}
+ },
+ "source_model": {
+  "studio_glb": "tools/fish-3d/build/gltf/yellow_tang_snoutv1.glb sha256 25c6fc7a862d0400ad4b5f4b2acc6529d4a3eb26a7bf7ac9e1691747eb4f5e77 (gitignored build dir)",
+  "provenance": "snout morph of the production yellow_tang GLB, morph round approved before filming; every sheet filmed from the SAME morphed model with the shipped rig/turn_bake math",
+  "ruling3_studio_lod": "ACCEPTED at 41,949 verts / 47,999 faces / 2,800,176 B (yellow_tang_webgl.glb sha256 1305e2a969b8fb7d...). Previous live LOD 24,371 verts (sha a333c62c...). Comparison is a browser-only studio benchmark, not device memory; faces count unchanged, +72% verts / +38% payload. No main.js diff (derived files overwritten in the gitignored build dir)."
+ },
+ "legacy_v1_refilm": {
+  "why": "mid/far buckets still play turn_yellow_tang_r/l; old art carried the pre-morph pointy silhouette",
+  "rig": "3 yaw negatives 28/58/85deg from ?bake=yellow page with candidate GLB swapped (widths 1108/735/522 monotone), baked with pilot/turn_bake.py math, swim-continuity scale 0.0876",
+  "metrics": {"cell": "110x79 (was 110x75, follows the taller morph)", "content_widths": [97, 65, 39], "fills": [0.603, 0.618, 0.459], "edge_ring_px": 0, "cell_margins_px": ">=2", "lr_mirror": "byte-exact per cell", "headon_canyon_baked": "0.0%", "area_ratio_vs_old_v1": [1.002, 1.006, 0.926]},
+  "f2_negative_canyon_note": "turn_check on the raw f2 NEGATIVE reads headon_canyon 7.1% and FAILs at the 5% law. Adjudicated instrument edge-effect, not art fault: threshold-invariant (alpha 8-128 identical), the run sits at the bbox edge (x-offset 487 of 524), production yellow's own f2 shows 9.5% (interior-trimmed 8.98%), i.e. the SAME family norm (achilles 8.85%, convict 9.22% interior); the candidate is the BEST of the family. The BAKED cell (what ships) has 0.0% canyon. Small-trig-species calibration of the law does not transfer to tang body plans."
+ },
+ "instrument_fixes": {
+  "ruling1_facing_gate": {
+   "law": "unchanged - shipped _r art must face nose-right",
+   "fault": "second rise-rate misfire on yellow: snout morph ramps to half-height faster (fin-like), rise read LEFT at 16% margin on correct art; yellow is itself a control species so the control fired",
+   "fix": "sheet_facing_probe.py now cross-checks any sheet whose bytes differ from git HEAD: bbox-normalized silhouette IoU vs the legend-verified HEAD sheet (whole + rear-60% tail region), rise-LEFT cleared ONLY by confirmed same-orientation IoU (calibration-event annotation); conflict/unresolvable = blocker, never silent green; embedded mirrored negative control must classify left-confirmed on every reviewed sheet",
+   "calibration": {"whole_gap_floor": 0.06, "tail_gap_floor": 0.03, "measured_candidate_vs_prod": "whole 0.91 vs 0.75 flipped (gap 0.179); tail 0.96 vs 0.79 (gap 0.170)", "rise_rates_recalibrated_note": "margin display unchanged; verdict arbitration moved from bare rise-comparison to rise+reference-IoU"},
+   "negative_control": "genuinely mirrored yellow sheet classified left-confirmed (gate fails if it does not)",
+   "fleet_before_after": "12 species rows re-run; ONLY the yellow_tang row changed (pre-promotion 'OK (contract)' rise-right 8% -> promotion-tree rise 0.234/0.196 LEFT CLEARED by ref-IoU 0.91/0.75, calibration event). Every other verdict byte-identical: anthias/saddle left (known history), controls yellow/convict/achilles nose-right, exit 0"
+  },
+  "ruling2_turn2_g5": {
+   "law": "unchanged - pose0 must be the same fish at swim scale",
+   "fix": "absolute +-3px content-height rule replaced by RELATIVE pose0/swim0 height ratio band [0.90, 1.01]; absolute px kept in turn2_art_gate.json",
+   "calibration": {"production_yellow": 0.972, "puffer": 0.927, "candidate": 0.948, "band_rationale": "fleet spread; mid-stride swim cell carries gait lift so a straight turning fish reads slightly lower"},
+   "negative_control": "pose0 re-scaled x0.88 and x1.10 must fall out of band: production controls 0.873/1.070, puffer 0.854/1.049, candidate 0.842/1.039 - all rejected, gate PASS",
+   "g8_generalized": "reviewed v2 species' own swim + v1 turn + turn2 sheets may change; anything else in images/fish = cross-species leak (species-leak control PASS)"
+  }
+ },
+ "staged_full_suite": {
+  "staging": "worktree at e41ca5c with ONLY the 6 candidate sheets as uncommitted changes (git HEAD = production art, so the facing cross-check runs on the reviewed bytes); variant zips rebuilt with LF main.brs blob + sim_entry shim",
+  "byte_identity": "exactly the 6 sheets differ vs canonical tree; all match the reviewed candidate bytes; all other species (incl. convict/achilles/spotfin) byte-identical; build/gltf tree 0 diffs",
+  "fish_gate_yellow_tang_photo": "ALL GREEN (topology/finattr/axis/eyefacing/facing/gait/pigment/landmarks/ship/photo/tank/holes/sholes; facing = rise-confound cleared by ref-IoU, mirrored control fired; tank fidelity OK, worst deviation 29%)",
+  "turn2_check": "GATE PASS exit 0 (ratio 0.948 candidate worktree / 0.934 promotion tree in band, controls rejected, species-leak PASS)",
+  "pigment_gate": "PASS keep 106%",
+  "pigment_landmarks": "PASS ncc 0.81",
+  "snout_profile_gate": "candidate PASS",
+  "legacy_turn": "L/R byte-exact, foreshortening monotone [97,65,39], fills >= 0.459, ring 0px; canyon note above",
+  "sim_stills": "B2-ytfilm-sim-{cand,cur}-{day,twilight}.png real boots; composites show candidate school with rounded snout, no edge lines",
+  "studio_lod": "studio_AB_equal_length.png (round-1 capture, LOD unchanged since)"
+ },
+ "promotion_verification": {
+  "preflight": "PASS exit 0 (build_version=21, pure LF)",
+  "floor_gate": "PASS (G4 mesh/texture, G5 step_day/step_tw/dapple, caustic bytes)",
+  "caustics_gate": "ALL LAWS PASS",
+  "package_identity": "package.py run twice -> dist zip sha256 8833a1d95db5ecb1394d07c64ccaacb994acd4b0e89184207aaa6b6598ce6843 both times (md5 6640a63f727d23d1f61e3094c03b7237)",
+  "zip_verify_art": "PASS checked=56 mismatch=0 gate-fail=0",
+  "zip_verify_turns": "PASS turn sheets ALL MATCH promoted bytes",
+  "production_sim": "8665 served the exact dist bytes (sim_entry.brs shim added only, art/manifest byte-verified verbatim); real boot, frame B2-yt21-prodsim.png - tangs render with rounded snout, left-moving fish draw mirrored _l art nose-left, no seams/edge lines",
+  "device": "NOT deployed - Roku offline; not probed or power-cycled per ruling"
+ },
+ "correction_cap": "ONE reviewed candidate art (snoutv1). No second candidate created; legacy re-film reused the same approved model. No gate law loosened.",
+ "review_artifacts": "evidence root %TEMP%/opencode/yt_film/: REPORT.md, continuity.json, fish_gate_worktree.log (facing BEFORE) / fish_gate_worktree2.log + facing_after_canonical.log + facing_promotion_tree.log (AFTER), turn2_promotion_tree.log, turn1/ negatives+bake, artifacts/legend_final_current_vs_candidate.png, artifacts/swim_gif_current_vs_candidate.gif, artifacts/turn_gif_full_arc_current_vs_candidate.gif, artifacts/v1_turn_ab_current_vs_candidate.png, artifacts/sim_composite_{day,twilight}.png, artifacts/studio_AB_equal_length.png, final_hashes.json"
+}
