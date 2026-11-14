@@ -127,6 +127,13 @@ species, with no face/tail substitution or opaque polygonal fin artifacts.
 
 ### Current evidence
 
+The yellow-tang diagnostic turntable isolated a real upstream sculpt defect:
+the low snout is too long and too shallow relative to the matched source-photo
+profile, while the head-on body is closed and symmetric. A yellow-only localized
+morph is at early source-evidence stage; convict/Achilles and all production
+sheets remain unchanged. The mask-like frontal markings are partly a planar
+projection limitation and are not being used to justify a texture repaint.
+
 Lofts inflate a single side silhouette using an image-column thickness law.
 They provide volume but do not model an anatomical spine, separate fin joints,
 or independent eyes/mouth. One planar photograph also supplies back, belly,
