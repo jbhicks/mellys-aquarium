@@ -1212,6 +1212,16 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
     if v > 0.5 then
         ux = f.vx / v
         uy = f.vy / v
+        ' The arc must pivot the PRE-reversal heading: the facing law that got
+        ' us here fires only once velocity has already crossed to the new side,
+        ' so a pivot agreeing with the NEW facing must be negated - else the
+        ' 180-degree arc exits moving against the facing it turned to, which
+        ' re-arms the velocity-threshold flip and paces the fish in place
+        ' (v0.25.14; gate: pilot/turn2_pacing_check.py).
+        if ux * oldFace < 0 then
+            ux = -ux
+            uy = -uy
+        end if
     end if
     spd0 = v
     if spd0 < f.cruise * 0.45 then spd0 = f.cruise * 0.45

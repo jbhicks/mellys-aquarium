@@ -1,0 +1,44 @@
+{
+  "release": "v0.25.14 (build_version 14)",
+  "date": "2026-11-14",
+  "scope": "startTurn2 pacing correction only: when v>0.5 and captured ux*oldFace<0, negate ux and uy so the arc pivots the PRE-reversal heading (source/main.brs startTurn2). Art, pose sequencing, other steering, v1: untouched.",
+  "root_cause": "startTurn2 captured velocity AFTER the facing law had already reversed it, then rotated that post-reversal vector 180 deg: every v2 arc exited moving against the facing it had just turned to, re-arming the velocity-threshold flip and pacing fish in place.",
+  "gate": "tools/webgl/pilot/turn2_pacing_check.py (generalized: EXIT = arc exit vx must agree with facing; PACING = >=3 chained arcs within 160 px must net-move, chain progress < 8 px/s = trapped; laws judge every fish, capture applies a sim-only yellow_tang lottery bias 11->400, --no-bias disables)",
+  "negative_controls_pre_fix_logs": {
+    "day_tang2.log": {"arcs": 453, "exit_violations": "453/453", "pacing_chains": 6, "result": "FAIL exit=1 (expected)"},
+    "night_night1.log": {"arcs": 322, "exit_violations": "320/322", "pacing_chains": 3, "result": "FAIL exit=1 (expected)"}
+  },
+  "post_fix_sim": {
+    "from_source_build": {"arcs_completed": 5, "species": {"yellow_tang": 5}, "exit_violations": 0, "pacing_violations": 0, "result": "PASS exit=0", "note": "fish sampled: 70; no stripebelly_puffer arc occurred naturally in the window - no puffer coverage claimed"},
+    "production_dist_zip_instrumented": {"arcs_completed": 7, "species": {"yellow_tang": 7}, "exit_violations": 0, "pacing_violations": 0, "result": "PASS exit=0", "note": "gate --zip dist/aquarium.zip path (prints-only instrumentation + sim-only Main shim applied to the shipped bytes)"}
+  },
+  "gate_suite": {
+    "bsc": "exit 0",
+    "turn2_check": "GATE PASS (turn2_art_gate.json)",
+    "fish_gate_default": "ALL GREEN exit=0",
+    "fish_gate_photo": "ALL GREEN exit=0 (after re-shooting the stale 11-13 04:18 moorish J pair via pilot/j_capture_rt.js render-target path: tank 57 vs photo 61 OK; shots dir is git-ignored, measurement only)"
+  },
+  "package": {
+    "preflight": "PREFLIGHT OK, build_version=14, screensaver_private=0 pin, catalog forbids turtle/eagle_ray, screensaver no-Main law enforced, exit 0",
+    "dist_zip": {"bytes": 9889953, "md5": "bdf1fd34e88e13dee980183318e287ac", "entries": 84, "no_sim_shim": true, "shipped_main_brs_equals_worktree": true, "fix_comment_in_shipped_bytes": true}
+  },
+  "device": {
+    "target": "Melly's Roku (3830R) 192.168.1.158, OS 16.0.4",
+    "verify_deploy": "VERIFY OK [v0.25.14]: appType=channel, size/md5 MATCH intended zip, absent from app list (standalone screensaver), live screensaver runtime fps=59.5, stats advancing",
+    "boot_line": "[aquarium] v0.25.14 start screen=1280x720 ui=FHD display=1920x1080 model=3830X",
+    "soak": {
+      "windows": "10 min (23:53-00:04, spanning an OS-initiated screensaver session restart AppExitInitiate TimeBase - clean relaunch, no crash) + 17 min continuous v0.25.14 session tail (23:59 boot to 00:16)",
+      "fps": "55.1-59.7 (night), 59.5 typical",
+      "flips": "0 -> 59 over 1020 s in the v0.25.14 session (~3.5/min natural night flip activity); old-session tail: +38 flips/600 s",
+      "visits": "0 on every stats line (visitor system idle as required)",
+      "errors": "0 error/panic/exception/FAILED lines",
+      "memory": "availKiB 501760 stable, totalPeakKiB plateau 27016, memLevel=normal, gcOrphaned=0, turn2KiB=0 during night window",
+      "note_turn2_night": "turn2 art (322 KiB) was resident in the OLD daytime session pre-fix; during the night soak window no near-bucket turn2 flip occurred (tang is diurnal; puffer arcs are mostly blocked by the keep-arcs-off-sand guard), so device-side natural v2 arcs were not directly observable within ~20 min at 23:59-00:16. Arc correctness rests on the instrumented sim evidence above."
+    }
+  },
+  "limitations": [
+    "No natural stripebelly_puffer arc in any judged capture (sim or device window) - gate supports puffer but coverage is not claimed.",
+    "Device soak ran at night: natural turn2 (v2) activity was not observed live within the practical window; daytime observation pending opportunistic check.",
+    "turn2KiB on-device remains the only production-visible v2 signal (production ships no per-arc prints by design); arc-level verdicts live in the instrumented gate only."
+  ]
+}
