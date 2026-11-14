@@ -98,6 +98,13 @@ Pavona scan corrected the central flat plate stack under the same laws. Its
 contact-edge and twilight-p95 caveats are recorded in the v18 evidence; two
 failed contact repairs were reverted and no open-ended tuning followed.
 
+For vegetation, sheet measurements found stable rooted bases, transparent
+corners, and loop wraps within each cycle's motion range. The real defect was a
+single global 16-frame/4.8 fps clock for every instance. v0.25.19 adds optional
+per-instance rate/phase with exact legacy defaults and a real-BrightScript
+regression comparator; repeated plants now decorrelate slowly without new
+bitmaps or art changes.
+
 ### Current evidence
 
 Procedural hero corals still use low-sided cylinders, spherical caps, simple
