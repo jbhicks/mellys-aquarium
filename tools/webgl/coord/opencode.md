@@ -117,3 +117,25 @@
   are RE-VERIFIED EVERY RUN by a self-referenced mirrored control; stale bytes drop to rise-only and say so.
   Tamper test: mirrored promoted bytes in the tree -> confirmed-BACKWARD + blocker, exit 1 (law intact);
   bytes restored, probe exit 0, only the yellow row differs from the original fleet table.
+
+## 2026-11-14 15:0x-15:5x A-opencode - v0.25.22: legacy v1 turn regression -> containment, isolation matrix, Path A fix
+
+- Orchestrator review found dark crease/line artifacts + olive cast on the promoted candidate v1 turn sheet.
+  Contained FIRST (revert to 6fb1d12 bytes, a251158, pushed); swim/turn2 untouched per ruling.
+- Diagnosis (in order per ruling):
+  1. FILMED BOTH: fresh legacy-rig (28/58/85) films - B-turn-ytpremorph-f* (unmorphed prod GLB, preserved
+     at yellow_tang_premorph_webgl.glb in the gitignored build dir) + the existing B-turn-ytsnoutv1-f*.
+     Re-baked THREE negative sets through the exact turn_bake path (crease_bake_ab.py). Result:
+     unmorphed+legacy-rig CLEAN == shipped luma/olive; candidate negatives bake CLEAN; the REJECTED sheet
+     == re-bake of the stale 11-09 B-turn-yellow-f* negatives (the wrapper inherited FILMED id 'yellow').
+     So neither the morph geometry nor the legacy bake path is at fault - the input negatives were wrong.
+  2. SWEEP (explicit): all 24 swim cells + all 5 turn2 cells of the shipped v0.25.21 art: zero elongated
+     interior dark lines per cell, luma 160-166, olive 121-135 - the promoted swim/turn2 art is clean.
+- PATH A shipped (1 re-film iteration of the allowed 2): baked the CORRECT fresh morph negatives.
+  verify_fix.py battery all green (see evidence JSON); tone parity vs the promoted swim sheet luma 0.998.
+  Path B not needed - no runtime change, turn2 lazy-load behavior untouched.
+- Full suite + manifest 22 + production sim (:8665 exact dist bytes + shim only, 12 boot frames, zero
+  errors; tang roster appeared during the v21-session frames, current-hour roster in v22 frames) - all in
+  tools/sim/yellow_tang_snout_v1_fix_evidence_v0.25.22.json.
+- Housekeeping: puffer refs/probes left dirty-preserved (not committed); snout_profile_gate.py stays
+  untracked per instruction; worktree sim stays stopped; canonical :8665/:8081/:8082 left as found.

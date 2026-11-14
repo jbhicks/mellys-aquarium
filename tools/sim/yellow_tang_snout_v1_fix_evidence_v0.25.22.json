@@ -1,0 +1,57 @@
+{
+ "milestone": "v0.25.22 yellow tang legacy v1 turn fix: corrected re-bake of the approved snoutv1 model replaces the regressed sheet",
+ "status": "simulator-verified; DEVICE DEPLOYMENT PENDING (device offline, not probed)",
+ "build_version": 22,
+ "regression": {
+  "found_by": "orchestrator visual review of v1_turn_ab_current_vs_candidate.png (post-v0.25.21)",
+  "symptom": "candidate v1 3-cell turn sheet carried dark crease/line artifacts across flank/belly (gill + lower body) plus an olive cast",
+  "containment": "commit a251158 reverted images/fish/turn_yellow_tang_r/l to the pre-v0.25.21 (6fb1d12) bytes; swim/turn2 sheets untouched",
+  "root_cause": "SOURCE-ART PROVENANCE, not morph geometry and not the bake path. The v1 re-film wrapper (turn1_candidate_wrapper.py) inherited pilot/turn_bake.py's FILMED id 'yellow', which reads the LEGACY NEGATIVES B-turn-yellow-f{0,1,2}.png (dated 2026-11-09, shot from the pre-morph model with gait uPhase 0.25 under the legacy rig) - so the rejected sheet was never a re-film of the morph at all; it baked stale creases/cast from the wrong negatives while reporting candidate-scale cell geometry (79 px).",
+  "isolation_matrix": {
+   "method": "same crease meter (interior dark-skein fraction + elongated-line count), olive cast, mean luma, on negatives and deterministic re-bakes through the exact turn_bake path",
+   "unmorphed + legacy rig (fresh negatives)": "CLEAN - meters match the shipped clean sheet (luma 165.1/162.2/161.3 vs shipped 165.3/162.4/161.6, olive 130.3/135.9/136.9 vs 130.1/135.5/136.7)",
+   "candidate sheet re-bake of the 11-14 morph negatives": "CLEAN (luma 165.1/163.0/162.3)",
+   "the rejected sheet = re-bake of the 11-09 legacy negatives at candidate scale": "REPRODUCES THE REGRESSION (luma 158.8/147.1/135.6, olive 129.4/135.0/130.4; 6x eye: dark flank/belly lines + olive cast)",
+   "conclusion": "the morph is exonerated; the bake math is exonerated; the input negatives were wrong"
+  },
+  "promoted_art_sweep": "ALL 24 swim cells + ALL 5 turn2 cells of the shipped v0.25.21 art measured: max elongated dark line count 0 per cell, luma 160-166 (vs clean 165), olive 121-135 consistent with clean art - the swim/turn2 art does NOT carry the crease artifact. Worst-cell 6x montages: artifacts/sweep_worst_yellow_tang_r.png, artifacts/sweep_worst_turn2_yellow_tang_r.png."
+ },
+ "fix": {
+  "path": "PATH A - one re-film iteration, no runtime change. Fresh negatives B-turn-ytsnoutv1-f{0,1,2}.png (2026-11-14, legacy rig 28/58/85, same amp/balance law as the swim film) of the SAME approved snoutv1 model, baked through the EXACT pilot/turn_bake.py path (script crease_bake_ab.py, output turn1_ab/ytsnoutv1_turn_{r,l}.png).",
+  "diagnostic_film": "a second legacy-rig film (B-turn-ytpremorph-f*) of the unmorphed model was taken for the isolation matrix only; it is evidence, not a shipped candidate (Path A never used it). Path B (per-species turn2-for-all-buckets runtime change) NOT needed - not implemented.",
+  "corrected_sheets": {
+   "images/fish/turn_yellow_tang_r.png": {
+    "md5": "928a6f280470",
+    "bytes": 27277
+   },
+   "images/fish/turn_yellow_tang_l.png": {
+    "md5": "2c5fd54ffe83",
+    "bytes": 27264
+   }
+  }
+ },
+ "verification": {
+  "sheet_battery": "330x79, 3 distinct cells; widths [97,65,42] strictly shrinking; fills 0.626/0.647/0.494; sheet edge ring 0 opaque px; cell margins >=1 px inside every cell (dorsal tip sits 1 px below the cell top in cells 0/1 - the ORIGINAL clean art measures the identical 1-2 px dorsal margin, so no regression and no cell-border contact); L per-cell byte-exact mirror; head-on canyon 0.0% (baked)",
+  "tone_vs_promoted_swim": "luma ratio cell0/swim-cell0 0.998 (band [0.85,1.07]), sat ratio 1.012, pose0/swim0 height ratio 0.987 (band [0.90,1.01]) - the olive cast is gone",
+  "legacy_turn_gates": "turn_check on the 11-14 morph negatives: foreshortening widths shrinking, edge leak 0, fills solid, head-on canyon on the NEGATIVE 7.1% - unchanged family edge artifact, the baked sheet is 0.0% (same adjudication as the v0.25.21 evidence)",
+  "visual": "artifacts/v1_turn_regression_and_fix_3x.png (3 rows: clean-shipped / rejected / corrected), artifacts/crease_bake_triple_cell1_6x.png, artifacts/crease_diag_baked_v1_ab_6x.png - corrected row is clean, no crease lines, no olive cast"
+ },
+ "full_suite_on_resulting_bytes": {
+  "fish_gate_yellow_tang_photo": "ALL GREEN (fish_gate_v22.log)",
+  "turn2_check": "GATE PASS exit 0 (all yellow + puffer checks, negative control, species-leak control)",
+  "pigment_gate": "OK",
+  "pigment_landmarks": "OK",
+  "snout_profile_gate": "yellow_tang PASS",
+  "preflight": "PASS (build_version=22)",
+  "floor_gate": "PASS",
+  "caustics_gate": "ALL LAWS PASS",
+  "package_identity": "package.py x2 byte-identical, dist sha256 630fa0b84003d552...",
+  "zip_verify_art": "checked=56 mismatch=0 gate-fail=0 dead-art=0",
+  "zip_verify_turns": "ALL MATCH promoted bytes",
+  "production_sim": ":8665 served the exact dist bytes (sim_entry shim only; yellow sheets + manifest byte-verified verbatim) - 12 real-boot frames B2-yt22-prodsim{,-b..l}.png, zero page errors; current time-of-day roster visible at frame j (butterflyfish/surgeon on duty; the tangs appeared on-screen during the v0.25.21 session frames with the new snout); mid/far bucket art is the SAME bytes verified by zip_verify_turns",
+  "device": "NOT deployed - Roku offline; not probed or power-cycled"
+ },
+ "facing_registry": "facing_calibration.json unchanged - it is keyed to the swim sheet (untouched this round); probe exit 0 with the new art in HEAD.",
+ "correction_cap": "This fix IS the single allowed legacy iteration (film iteration 2 of 2) and it came out clean on the first corrected bake; no third attempt taken, no gate law loosened, Path B deliberately not exercised.",
+ "review_artifacts": "%TEMP%/opencode/yt_film/: crease_diag.py + crease_diag2.py + crease_bake_ab.py + verify_fix.py (scripts), turn1_ab/ (deterministic 3-way bake matrix), artifacts/crease_diag_f{0,2}_premorph_vs_morph.png, artifacts/crease_diag_baked_v1_ab_6x.png, artifacts/crease_bake_triple_cell1_6x.png, artifacts/sweep_worst_{yellow_tang_r,turn2_yellow_tang_r}.png, artifacts/v1_turn_regression_and_fix_3x.png, artifacts/turn_gif_v22_corrected_arc.gif, fish_gate_v22.log, turn2_promotion_tree.log, B2-yt22-prodsim{,-b..l}.png"
+}
