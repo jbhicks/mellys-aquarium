@@ -29,7 +29,7 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The channel is at **v0.25.14** on `feat/fish-integrity-milestone`, deployed and
+The channel is at **v0.25.15** on `feat/fish-integrity-milestone`, deployed and
 runtime-verified on Melly's 3830R. The transparent 24-frame swim pipeline,
 shared art sets, lazy turn art, and approximately 60 fps presentation are
 proven. Yellow tang and stripebelly puffer have five-pose curved turn art; the
@@ -38,9 +38,11 @@ the tang's repeated-turn loop. Both large visitors are disabled. Fish integrity,
 photo-pigment, turn-art, and pacing gates are green, with natural puffer and
 daytime device arc coverage still explicitly incomplete.
 
-Current work is correcting the sand's wire-net caustics, then rebuilding reef,
-ground, and vegetation coherence. Remaining fish anatomy and ordinary-motion
-polish continue in small per-species batches; this is not a renderer redesign.
+v0.25.15 replaced the sand's wire-net caustics with gated, soft moving dapple.
+Current work is correcting static sand/reef contact and bottom-edge integration,
+then rebuilding rock, coral, and vegetation coherence. Remaining fish anatomy
+and ordinary-motion polish continue in small per-species batches; this is not a
+renderer redesign.
 
 The active defect list and implementation detail live in linked stories rather
 than in this document. Historical phase notes, reverse-engineering results, and

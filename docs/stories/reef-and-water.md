@@ -113,8 +113,8 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
-**Priority/status:** M2 / Caustics correction in progress; broader integration
-still follows the shared scene rig.
+**Priority/status:** M2 / Moving-caustics correction shipped in v0.25.15;
+static sand/reef contact and bottom-edge integration are in progress.
 
 ### Current caustics evidence
 
@@ -123,10 +123,17 @@ a clipped bright line at the screen bottom. `tools/fish-render/scenery/caustics.
 uses narrow Worley F2−F1 ridges (0.075 width), two translating textures, and a
 top fade but no bottom fade. Baseline day alpha is mean 0.033 / p95 0.192 /
 maximum 0.302 for layer A and mean 0.012 / p95 0.071 / maximum 0.110 for B.
-The correction must address pattern geometry and final-composite contrast, not
-merely hide the defect with global opacity. Preserve the accepted sunset/water
-palette. Candidates require day/twilight A/B at actual display size, horizontal
-tile continuity, and zero decorative light at the screen-edge cutoff.
+The v0.25.15 correction addressed pattern geometry and final-composite contrast
+rather than hiding the defect with global opacity: the largest connected visible
+component shrank from 100% to 17% of band width and all `caustics_gate.py` laws
+pass. Day/twilight stills and motion were reviewed at actual display size.
+
+The remaining static-art milestone covers near-sand overexposure, bright pockets
+at rock contacts, the faint baked Worley contribution, and `mid_reef`'s final
+translucent rows. Preserve the accepted sunset/water palette and the new moving
+dapple. Judge row-luminance profiles, local contact contrast, and the final
+composite rather than treating a numerically smooth but conspicuous strip as a
+pass.
 
 ### Sand
 
