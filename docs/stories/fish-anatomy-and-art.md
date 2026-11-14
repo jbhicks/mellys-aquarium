@@ -138,6 +138,15 @@ their own known profile defects. The mask-like frontal markings are partly a
 planar projection limitation and are not being used to justify a texture
 repaint.
 
+The same method has now been applied to the two other species that share that
+sculpt: convict tang (worst profile ratio 2.85 to 1.26) and Achilles tang (2.14
+to 1.08), each fitted to its own reference photo with the skin, markings, gait
+attributes and UVs untouched. Twelve of thirteen catalog species now pass the
+profile gate; the remaining spotfin row is under review as a probable
+measurement artifact rather than geometry. A permanent law also compares each
+species' baked three-cell turn sheet with its own swim sheet for tone and crease
+parity, so the stale-negative re-film failure class cannot recur.
+
 Lofts inflate a single side silhouette using an image-column thickness law.
 They provide volume but do not model an anatomical spine, separate fin joints,
 or independent eyes/mouth. One planar photograph also supplies back, belly,

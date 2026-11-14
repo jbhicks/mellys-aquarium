@@ -29,7 +29,7 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The source/package baseline is **v0.25.20** on `feat/fish-integrity-milestone`,
+The source/package baseline is **v0.25.23** on `feat/fish-integrity-milestone`,
 simulator-verified and pushed. Its package IS installed on Melly's Roku (identity
 matched), but the stick went offline during the verification power cycle, so the
 v20 runtime witness is still outstanding and v0.25.17 remains the last
@@ -49,12 +49,13 @@ reviewed scan-based sprites: v0.25.17 shipped the central brain coral, and a
 single Pavona plate-coral replacement is in the v18 source baseline. Vegetation
 v19 added restrained per-instance plant timing; v0.25.20 gave the cleaner
 wrasse reef excursions plus an occasional second cleaner, with zero added art
-memory. The yellow-tang snout morph (localized geometry correction fitted to
-the reference photo) has passed its profile gate and the film prototype review
-and is being promoted as v0.25.21, including a re-film of the legacy three-cell
-turn sheet so no bucket keeps the old pointy silhouette. Broader rock, coral,
-and vegetation coherence follows only where source evidence justifies it; this
-is not a renderer redesign.
+memory. v0.25.21–v0.25.23 corrected the tang family head geometry against each
+species' own reference photo (yellow, convict and Achilles tangs now PASS the
+profile gate at 12/13 fleet species), re-filmed the affected legacy turn art,
+and added permanent laws for turn-sheet parity with the swim sheet and for bake
+provenance so a stale-negative re-film can never ship silently. Broader rock,
+coral, and vegetation coherence follows only where source evidence justifies
+it; this is not a renderer redesign.
 
 The active defect list and implementation detail live in linked stories rather
 than in this document. Historical phase notes, reverse-engineering results, and
