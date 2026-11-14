@@ -113,8 +113,8 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
-**Priority/status:** M2 / Moving-caustics correction shipped in v0.25.15;
-static sand/reef contact and bottom-edge integration are in progress.
+**Priority/status:** M2 / Moving caustics shipped in v0.25.15; static sand/reef
+contact and bottom-edge correction shipped in v0.25.16.
 
 ### Current caustics evidence
 
@@ -128,12 +128,13 @@ rather than hiding the defect with global opacity: the largest connected visible
 component shrank from 100% to 17% of band width and all `caustics_gate.py` laws
 pass. Day/twilight stills and motion were reviewed at actual display size.
 
-The remaining static-art milestone covers near-sand overexposure, bright pockets
-at rock contacts, the faint baked Worley contribution, and `mid_reef`'s final
-translucent rows. Preserve the accepted sunset/water palette and the new moving
-dapple. Judge row-luminance profiles, local contact contrast, and the final
-composite rather than treating a numerically smooth but conspicuous strip as a
-pass.
+v0.25.16's reviewed C5 candidate combined a below-frame `mid_reef` alpha tail,
+localized near-sand tone correction, and pre-fade contact occupancy. The real
+simulator's bottom step improved 71.7→20.2 day and 43.5→11.6 twilight, with no
+crop or vertical seam; the absolute `floor_gate.py` release laws pass. The
+static TR term was measured a no-op and deliberately left unchanged. Natural
+reef contact plus min-plate dapple residue remains documented in the evidence,
+not hidden by a weakened gate.
 
 ### Sand
 
