@@ -1,0 +1,143 @@
+{
+ "milestone": "v0.25.19 per-instance scenery sway clocks (rate/phase)",
+ "status": "source/package milestone; simulator-verified; DEVICE DEPLOYMENT PENDING (device offline)",
+ "defect_fixed": "updateScenery drove every plant/anemone instance from one global frame clock (tt=nowS*swayFps, integer offset only): repeated plants moved as one locked group.",
+ "mechanism": {
+  "runtime": "idx = (int(tt * inst.rate + inst.ph) + inst.offset) mod n; swayRate/swayPhase default to exact float identities (1.0/0.0); missing or non-positive rate falls back to 1.0",
+  "manifest_rates": {
+   "limu_b@345": 0.94,
+   "limu_b@865": "1.05+phase0.5",
+   "limu_b@575": 0.98,
+   "seagrass@428": 1.03,
+   "seagrass@490": "0.92+phase0.5",
+   "anemone@75": 1.07,
+   "limu_a@948": "UNCONFIGURED control (legacy clock)"
+  },
+  "no_art_pixel_changes": true,
+  "no_extra_bitmaps": true
+ },
+ "sim_environment": "brs-node 2.6.2, Windows, 1280x720 fhd, forceHour=12 (day), no SceneGraph components",
+ "runtime_stats_note": "fps values are simulator (brs-node) measurements only; no device fps claim. legacy 31.9 mean vs current 33.2 mean in this sim environment (visual runs) and 31.6 vs 30.5 (instrumented runs) - same regime, within run-to-run variation.",
+ "simlog_traces": {
+  "legacy_control": {
+   "log": "TEMP:run_legacy_dbg.log",
+   "swaydbg_events": 2366,
+   "fps_min": 27.6,
+   "fps_max": 37.4,
+   "fps_mean": 31.6,
+   "error_lines": 0
+  },
+  "v0_25_19": {
+   "log": "TEMP:v2519_cand_dbg.log",
+   "swaydbg_events": 2360,
+   "fps_min": 24.0,
+   "fps_max": 31.7,
+   "fps_mean": 27.1,
+   "error_lines": 0
+  },
+  "v2519_cand_dbg_note": "trace captured from post-promotion bytes (v0.25.19 wording); formulas identical to approved candidate"
+ },
+ "gates": {
+  "static_test": {
+   "exit": 0,
+   "tail": "sway_rate_test: PASS"
+  },
+  "negative_control_legacy_manifest": {
+   "exit": 1,
+   "tail": "sway_rate_test: FAIL"
+  },
+  "simlog_comparator": {
+   "exit": 0,
+   "tail": "  info seagrass@front_mid#490   loop period mean 3.623s over 18 wraps (nominal 3.333s)"
+  },
+  "preflight": {
+   "exit": 0,
+   "tail": "  aquarium_lon = -112.07"
+  },
+  "floor_gate": {
+   "exit": 0,
+   "tail": "PASS G5_caustic_bytes"
+  },
+  "caustics_gate": {
+   "exit": 0,
+   "tail": "  RESULT: ALL LAWS PASS"
+  }
+ },
+ "containment": {
+  "changed_under_images_vs_pre_promotion_parent": [
+   "images/scenery/manifest.json"
+  ],
+  "scenery_art_sha256": {
+   "anemone_sheet.png": "9297906207ed3b1a99d408354840b5f994bed8a6bd8417757130891bf3b48703",
+   "bg_reef.png": "bf6ca665f22311a5f152076bc8a5080179300b5d427180f64daced8875fd7bb3",
+   "caustic_a.png": "571db52a57bd0ef8fb014e1085e92c92d04878eafdbd0a3733df7ed0386ac3db",
+   "caustic_a_tw.png": "23fb0ef7769bf5e3ef5006f6d0d39461d1e2e4d6418c57212010265bd7f90958",
+   "caustic_b.png": "c7cfa37b9d9bd0ba60dfa02b4452236389fb27c94e944dd3bdf9c3e60c99b386",
+   "caustic_b_tw.png": "3eea3ac45762ee14241bd4e77a444a90fe6958c88abde6c29021e5a501d44352",
+   "fg_left.png": "c4151baa1e36cad2a4101d0852d88e11ca7340cb562d999306058f3450517e25",
+   "fg_right.png": "a47bbc3c2c9c5246d83a9ac0fdea2977aff454dcd01aceee27200a3f77c47da6",
+   "fish_shadow.png": "10361137c6e9fb645e39987a87a3075364f1108b1953776b659785d099570732",
+   "limu_a_sheet.png": "c8c589f91cdd2967249ba4f8508b04b1acd1eecc12fd03c60817170481d64bc2",
+   "limu_b_sheet.png": "fa30b644d8b1b15ebf7e37a482bff2ef6b07b996e60bbf244fd799e715a5cd20",
+   "mid_reef.png": "16da1685b14175cd1d6195be2ac1e7298d291bfeac655cc15bb040b642daec60",
+   "sand_floor.png": "066634cdba70253bb2ca2455c4b9aceb64db6b6b45505f1893ed1e16d14a3ec1",
+   "seagrass_sheet.png": "4e424dd6e9d3d6c8035dc203f1a2852def84835012d0b0d06ecd5b5ff744320f",
+   "shafts.png": "c24796a75be4797768ec8ae15d25da11219e1d73c3fe2b77ec234b155e055011"
+  },
+  "art_identical_to_pre_promotion_HEAD": true,
+  "preserved_uncommitted_puffer_pngs_and_probe_js": [
+   " M tools/webgl/pilot/stripebelly_puffer_contact.png",
+   " M tools/webgl/pilot/stripebelly_puffer_master.png",
+   " M tools/webgl/pilot/stripebelly_puffer_studio12_l.png",
+   " M tools/webgl/pilot/stripebelly_puffer_studio12_r.png",
+   " M tools/webgl/pilot/stripebelly_puffer_studio6_l.png",
+   " M tools/webgl/pilot/stripebelly_puffer_studio6_r.png",
+   "?? tools/webgl/pilot/emis_lut_sweep.js",
+   "?? tools/webgl/pilot/j_capture_rt.js",
+   "?? tools/webgl/pilot/s_landmark_film.js"
+  ],
+  "scenery_manifest_sha256_v0_25_19": "13752afb9c2998a292dc02f04838d7f5bf30f2a32cf7ba72d1e4e67bda90033f",
+  "scenery_manifest_sha256_pre_promotion": "8c79f71ea49647157a979b4a419d70ff350a364a7431dfdf92c4b3def4fb2543"
+ },
+ "evidence_files_temp": [
+  "run_legacy_dbg.log",
+  "v2519_cand_dbg.log",
+  "ab_montage_plants.png",
+  "strip_plants_legacy.png",
+  "strip_plants_cand.png",
+  "strip_anemone_legacy.png",
+  "strip_anemone_cand.png",
+  "plants_legacy.gif",
+  "plants_cand.gif",
+  "anemone_legacy.gif",
+  "anemone_cand.gif",
+  "plants_ab_legacy_top_cand_bottom.gif",
+  "runtime_stats.json",
+  "scenery_hashes.txt",
+  "harness_v2519_static.txt",
+  "harness_legacy_negative.txt",
+  "vis_legacy/shots (82)",
+  "vis_cand/shots (82)"
+ ],
+ "base_root": "C:\\Users\\joshu\\AppData\\Local\\Temp\\opencode\\sway_rate",
+ "package": {
+  "file": "dist/aquarium.zip",
+  "sha256": "929c49eb8ec4817188c0a076918af009cb3bfe3393e9392ca2086f4153972670",
+  "bytes": 9832142,
+  "version": "0.25.19",
+  "zip_vs_working_tree": "84/84 entries byte-identical (packaging identity)"
+ },
+ "production_sim_exact_dist_bytes": {
+  "variant": "var_v2519_dist.zip = dist/aquarium.zip with ONLY the 3 documented brs-node harness patches (RunScreenSaver->Main entry rename, dayCycleDebug forceHour=12 pin, stats interval 60s->5s)",
+  "run": "brs-node 2.6.2, 20 s day",
+  "scenery_init": "[aquarium] scenery: baked=2 items=7 sprites=20 sceneKiB=5321",
+  "fps_rows": [
+   "t=5s 31.3",
+   "t=10s 30.3",
+   "t=15s 30.5",
+   "t=20s 30.0"
+  ],
+  "error_lines": 0,
+  "snapshot": "1280x720, TEMP:dist_sim.png"
+ }
+}

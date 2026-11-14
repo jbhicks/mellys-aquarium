@@ -1320,6 +1320,29 @@ function swayFps() as float
     return 3.5
 end function
 
+' Per-instance sway clock (v0.25.19): an optional manifest
+' "rate" scales one instance's frame clock (1.0 = unchanged) and "phase"
+' gives it a continuous sub-frame lead. Both default to the exact legacy
+' values (rate 1.0, phase 0.0 multiply/add as identities in float math, so
+' instances without them tick frame-for-frame as before); a missing or
+' non-positive rate falls back to 1.0, so the frame index stays in range
+' for any manifest.
+function swayRate(ins as object) as float
+    if ins.rate <> invalid then
+        r = ins.rate * 1.0
+        if r > 0.0 then return r
+    end if
+    return 1.0
+end function
+
+function swayPhase(ins as object) as float
+    if ins.phase <> invalid then
+        p = ins.phase * 1.0
+        if p > 0.0 then return p
+    end if
+    return 0.0
+end function
+
 ' 0 = day (no tint), 0.5 = twilight, 1 = full manifest night tint.
 function sceneNightAmount(bucket as integer) as float
     return [0.0, 0.5, 1.0][bucket]
@@ -1433,7 +1456,7 @@ sub initScenery(ctx as object)
         if L <> invalid then
             ctx.sceneItems.push({
                 name: nm, file: L.file, frames: 1, fw: L.w, fh: L.h, tintKey: nm, z: zs[nm],
-                insts: [{ x: L.x, y: L.y, offset: 0, frame: 0, sprite: invalid }],
+                insts: [{ x: L.x, y: L.y, offset: 0, frame: 0, rate: 1.0, ph: 0.0, sprite: invalid }],
                 bm: invalid, regs: [], light: -1, bytes: 0
             })
         end if
@@ -1454,7 +1477,7 @@ sub initScenery(ctx as object)
                 byKey[key] = item
                 ctx.sceneItems.push(item)
             end if
-            item.insts.push({ x: ins.x, y: ins.y, offset: ins.frame_offset, frame: ins.frame_offset mod sp.frames, sprite: invalid })
+            item.insts.push({ x: ins.x, y: ins.y, offset: ins.frame_offset, frame: ins.frame_offset mod sp.frames, rate: swayRate(ins), ph: swayPhase(ins), sprite: invalid })
         end if
     end for
     for each item in ctx.sceneItems
@@ -1689,6 +1712,10 @@ function sceneMaintenance(ctx as object) as boolean
 end function
 
 ' Sway (loop or ping-pong); SetRegion only when an instance's frame changes.
+' Each instance advances its own clock: tt scaled by inst.rate and shifted by
+' inst.ph (swayRate/swayPhase above). Both default to identities, so an
+' instance without a manifest rate/phase produces the exact legacy frame
+' sequence; only configured instances drift apart, slowly (0.92-1.08 = <±8%).
 sub updateScenery(ctx as object, nowS as float)
     pp = ctx.swayPP
     n = pp.count()
@@ -1697,7 +1724,7 @@ sub updateScenery(ctx as object, nowS as float)
     for each item in ctx.sceneItems
         if item.frames > 1 and item.regs.count() > 0 then
             for each inst in item.insts
-                idx = (int(tt) + inst.offset) mod n
+                idx = (int(tt * inst.rate + inst.ph) + inst.offset) mod n
                 fi = pp[idx]
                 if fi <> inst.frame then
                     inst.frame = fi

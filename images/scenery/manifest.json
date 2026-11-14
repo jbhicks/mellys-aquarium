@@ -106,35 +106,42 @@
    "x": 345,
    "y": 461,
    "frame_offset": 4,
-   "slot": "behind_mid"
+   "slot": "behind_mid",
+   "rate": 0.94
   },
   {
    "sprite": "limu_b",
    "x": 865,
    "y": 457,
    "frame_offset": 9,
-   "slot": "behind_mid"
+   "slot": "behind_mid",
+   "rate": 1.05,
+   "phase": 0.5
   },
   {
    "sprite": "limu_b",
    "x": 575,
    "y": 544,
    "frame_offset": 1,
-   "slot": "behind_mid"
+   "slot": "behind_mid",
+   "rate": 0.98
   },
   {
    "sprite": "seagrass",
    "x": 428,
    "y": 613,
    "frame_offset": 0,
-   "slot": "front_mid"
+   "slot": "front_mid",
+   "rate": 1.03
   },
   {
    "sprite": "seagrass",
    "x": 490,
    "y": 619,
    "frame_offset": 5,
-   "slot": "front_mid"
+   "slot": "front_mid",
+   "rate": 0.92,
+   "phase": 0.5
   },
   {
    "sprite": "limu_a",
@@ -148,7 +155,8 @@
    "x": 75,
    "y": 552,
    "frame_offset": 0,
-   "slot": "fg"
+   "slot": "fg",
+   "rate": 1.07
   }
  ],
  "night_tint": {
@@ -221,7 +229,8 @@
   "mode": "loop",
   "fps": 4.8,
   "frames": 16,
-  "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
+  "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong",
+  "instance_fields": "optional rate (default 1.0) scales that instance's frame clock, optional phase (default 0.0) is a continuous sub-frame lead; applied per-instance in updateScenery. Repeated plants/anemone use restrained 0.92-1.08 to decorrelate slowly while sharing the surge"
  },
  "total_decoded_bytes": 5449460,
  "total_decoded_MiB": 5.2,
