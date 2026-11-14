@@ -45,3 +45,38 @@
   loft (same 34,803,952 B class, 539k verts), substituted at the bake boot by
   route-intercept of `/tools/fish-3d/build/gltf/yellow_tang.glb` (BAKE_GLB is a
   const map; no main.js edits). Provenance recorded from the intercepted bytes.
+
+## 2026-11-14 (late) - yellow-only film prototype COMPLETE (candidate pending orchestrator review)
+
+- Film: 24/24 swim + 5/5 turn2 negatives HTTP 200 via the 302-fulfill route intercept of
+  BAKE_GLB/GLB URLs (route.redirect() absent in this Playwright build; in-handler body fetch
+  dies on realm reset - the 302 pattern is the robust one, and route handlers must never throw).
+  Candidate identity proven in-page (539,049 verts, z/x 2.5825, nose z 6.4035, COLOR_0).
+- Continuity: cell 110x79 vs 110x75 (makeFish on-screen-length normalization - ~5% shorter body
+  renders wider sections; cell width, strip width, pivot x, tone 0.999, gait law, seam 1.111 in
+  fleet band, mirror laws byte-identical, 0 holes/edges). Full metrics `%TEMP%\opencode\yt_film\
+  continuity.json`; report `REPORT.md` same root.
+- Staged gates (worktree `C:\Users\joshu\Projects\aquarium-ytfilm`, detached e41ca5c + swap
+  commit 15d6250): all species sheets byte-identical except the 4 swapped (hash sweep).
+  fish_gate FAILED STAGES: facing - measured FALSE POSITIVE (rise-rate discriminator tripped by
+  the approved shorter snout; IoU 0.903 vs 0.724-flipped, tail region 0.960, snout gate PASS,
+  legend eye-verified nose-right). turn2_check 15/16 - G5 constant +/-3px vs legitimate +5%
+  aspect (relative pose0/swim0 0.948 vs prod 0.972). pigment/landmarks/photo/tank/holes/ship OK.
+- Instrument lessons (candidates for GATES, need approval): facing probe needs an IoU-vs-legend
+  cross-check (second misfire class on this fish); turn2 G5 should be a relative-height band.
+- Sim stills machinery: worktree-built zips boot only to the brs-engine splash unless (a) the
+  sim-runner shim `source/sim_entry.brs` is injected into the ZIP (cleaner_day_sim.py
+  add_sim_entry - never in tree) and (b) .brs files are LF (checkout can hand CRLF). Built
+  var_{cand,cur}_{day,twilight}.zip (forceHour 12.0 / 17.41 = Phoenix sunset bucket) + a second
+  sim on :8667; canonical :8665 untouched. Worktree aquarium.zip restored to pristine candidate
+  package (f97699ae, no shim); :8667 stopped.
+- Live LOD derived: `yellow_tang_snoutv1_webgl.glb` 47,999f (=prod), 41,949v, 2.80MB,
+  sha 1305e2a9.., COLOR_0 kept; caveat: prod LOD (24,371v) predates the loft rebuild - the honest
+  comparison is payload/budget, decided at promotion. In gitignored build/gltf only.
+- J: fresh RT prod set (8 species; canvas-path capture_fish.js re-confirmed broken: byte-identical
+  color/sil, stale composite) + Jc-fish-yellow candidate pair; canonical J restored.
+- Artifacts: legend current-vs-candidate, swim/turn GIFs, 6x zooms, studio equal-length A/B
+  (pigment px +9.6%), sim day/twilight composites - `%TEMP%\opencode\yt_film\artifacts\`.
+- RECOMMENDATION: promote, conditional on orchestrator visual review + rulings on facing/G5
+  instrument items, LOD budget, and the v1 turn_yellow_tang gap (not re-filmed - scope).
+  Promotion path = zero main.js diff.
