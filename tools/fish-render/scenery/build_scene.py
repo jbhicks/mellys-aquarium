@@ -92,7 +92,10 @@ def build_mid():
     else:
         a(E.brain_mound(120, 80, 3, 26), 575, 632, base=12, settle=14)
     a(K.reef_rock(160, 80, 3, 27, crust=0.6, turf=0.35), 690, 635)
-    a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
+    if RP.PLATE_ON:      # v0.25.18 production: photo pavona plate (reef_photo; REEF_PLATE=0 = v17)
+        a(E.Elem(150, 85, 3), 700, 590)   # transparent footprint placeholder; hero baked post-render
+    else:
+        a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
     # cluster C
     a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
@@ -400,7 +403,7 @@ def main():
         lay, arr = lays[lname]
         arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip, rock=rocks_[lname])
         lays[lname] = (lay, arr); print('baked', plant, 'into', lname, 'base', bxy)
-    for nm in (RP.HERO_ORDER if RP.HERO_ON else []):
+    for nm in ((RP.HERO_ORDER if RP.HERO_ON else []) + (RP.PLATE_ORDER if RP.PLATE_ON else [])):
         lname = RP.HEROES[nm]['layer']
         lay, arr = lays[lname]
         arr, bxy = RP.bake_hero(arr, lay.ox, lay.oy, nm)

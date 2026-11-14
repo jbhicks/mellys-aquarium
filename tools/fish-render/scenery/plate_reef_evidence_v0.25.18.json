@@ -1,0 +1,64 @@
+{
+  "release": "v0.25.18 - pavona plate-coral hero (second photographic reef hero)",
+  "date": "2026-11-14",
+  "decision": "Candidate 1 APPROVED by orchestrator after visual review (2026-11-14). Accepted with recorded caveats: real-frame contact-seam ratio 1.52 and twilight hero-region p95 +18. Correction cap (2) reached and honored: no third repair attempt.",
+  "promotion": {
+    "art": "images/scenery/mid_reef.png = reviewed candidate bytes only",
+    "mid_reef_v18_sha256": "16da1685b14175cd1d6195be2ac1e7298d291bfeac655cc15bb040b642daec60",
+    "mid_reef_v17_sha256": "2bc3859d3e543e60cd87d7ace0e8b069dfa691560d9ae595104b17c4b9e19584",
+    "sand_floor_pin_sha256": "066634cdba70253bb2ca2455c4b9aceb64db6b6b45505f1893ed1e16d14a3ec1",
+    "sand_floor": "PINNED v0.25.16 bytes - unchanged, not re-derived, not promoted-rederived",
+    "other_art_manifest_runtime": "unchanged (scenery manifest mid_reef h=191, decoded 766292; brain hero, floor tail rows 183-190 byte-identical)",
+    "default_paths": "REEF_HERO on (brain, v17) and REEF_PLATE on (pavona, v18); REEF_HERO=0|false|off -> v16 painted dome, REEF_PLATE=0|false|off -> v17 pancake path",
+    "plate_env_parse_proof": "unset/'' -> ON; '0','false','off' -> OFF (verified in subprocess import: false and off -> PLATE_ON False)"
+  },
+  "source": {
+    "asset": "tools/fish-render/scenery/sources/pavona_plate_hero.png (1337x748 RGBA) + .meta.json sidecar, both tracked",
+    "sprite_sha256": "d7e142c055aa55a93badd4b1287f24392cbccf2ec9f22a2d87a5c971b3476b52",
+    "sidecar_sha256": "16c081aa97e121ed9254a0d3ee2157c3d9753259057bbe76d829816e6b0570e7",
+    "source_model": "pavona_coral_small.glb sha256 b24774f348c3e950f621d86d01ca292b55af0915a7dbfc0c6ebf0a7b95747a5c, 59,998 tris, 4 meshes, 1 material (rough 0.6, metal 0, DoubleSide)",
+    "full_quality_original": "pavona_coral.glb sha256 baec2ef1274b33d82d6593887fa3f07d305359ca84bde4f1cadf52f2d4764af6, 314,819 tris",
+    "pre_refine_variant": "pavona_coral_small_pre_refine.glb sha256 fddc4521459a1c601aa9ce771f0331afe5e5c66591ef3521052f36edad033c7f, 13,997 tris (superseded)",
+    "texture": "embedded 1024x1024 JPEG sha256 0626d2c04c0693ef... byte-identical in small and full GLBs",
+    "license": "CC BY 4.0 - Pavona Coral by CaptainObvious, attribution already in tools/fish-3d/CREDITS.md",
+    "render_rig": "documented brain-hero rig verbatim (studio bake lights main.js L979-988, ACES exposure 1.05, fov 40, 420^2 CSS at SS=4, alpha) + exact normalizeCoral math (h=2.0, stand=false, main.js CORAL_SCANS L107); isolated Temp page, no repo runtime change",
+    "yaw_selection": "19-view survey 0-345 deg, tone-ranked after the layer fog model: yaw 270 minimizes the post-fog tone-law error vs the replaced pancake law (fogged p5/p50/p95 58.8/78.3/136.7 vs 42/81/117) at the UNCHANGED brain grade law gain 3.0 sat 1.5, 0.0% clipped",
+    "target": "replaced E.montipora(150,85,3,28) at mid_reef screen x700-849 y593-680, contact row 680 (with/without-element measured footprint, 9,225 px)"
+  },
+  "builder_identity": {
+    "plate_wiring": "build_scene draws transparent footprint placeholder when PLATE_ON; photo hero baked post-render via reef_photo.bake_hero; width 154 @ cx 774.5, base cut draw_rows 65 (widest plate row), bottom 680, fog 0.32, AO 10/0.70, smooth_cut 3, grade identical to brain hero",
+    "proof_default_eq_promoted": "default build (fresh subprocess) == 16da1685b14175cd... byte-exact",
+    "proof_plateoff_eq_v17": "REEF_PLATE=0 build == 2bc3859d3e543e60... byte-exact (v17)",
+    "determinism": "candidate rebuilt after full mechanism revert, byte-identical",
+    "sand_rederivation_law": "full-scene builder derives sand F3 from layer OCCUPANCY; a full rebuild with the new footprint re-derives sand_floor and must NOT be claimed byte-identical to pinned sand. Shipped art = reviewed mid_reef + PINNED v16 sand; any full rebuild requires fresh floor_gate review before promotion."
+  },
+  "gates_on_promoted_bytes": {
+    "floor_gate": "exit 0 - PASS G1, G1_seam, G2, G3, G4_mesh, G4_texture, G5_step_day, G5_step_tw, G5_dapple, G5_caustic_bytes (run on images/scenery after promotion)",
+    "caustics_gate": "RESULT: ALL LAWS PASS",
+    "preflight": "PREFLIGHT OK (15 fields, manifest pure-LF, refs exist); build_version=18",
+    "package": "dist/aquarium.zip md5 a34b41ad3321507a20be045eaa41ae38, 9,831,507 bytes (+2,573 vs v17 c93d9410...), deterministic across two runs; zip contents verified: mid_reef 16da1685, sand 066634cd, manifest build_version=18"
+  },
+  "measurements": {
+    "containment_synthetic_day": "single cluster [698-849, 593-685], 10,710 diff px = replaced pancake zone + removal of its own 5-px faded tail (681-685); no other object touched",
+    "clipping": "0 art px at 255; real day frames px>235: 12 -> 0",
+    "art_tone_zone": "candidate p5/p50/p95 27/68/121 sat 22 vs pancake 43/82/121 sat 13 (darker mid band = real crevice relief, p95 matched)",
+    "soft_edge_matched": "alpha perimeter soft 0.474 / hard-cliff 0.526 vs pancake 0.390 / 0.610 (softer)",
+    "spectral_matched": "M2 art-silhouette 9.23 vs 10.39; M3 texture-band 1.50 vs 2.45; M1 gray-mask 28.4 vs 39.9; M1b full-box 45.6 vs 37.7 (both share the 107-px box fundamental)",
+    "contact_seam_probe": "day before 0.89 -> after 1.52 (real matched frames); dusk 0.83 -> 1.24; synthetic 1.26 vs pancake-art 1.04; review guideline <=1.25 exceeded - accepted as visible contact-shadow edge at normal size (production floor_gate line laws PASS)",
+    "reverted_repairs": [
+      "ruffled plate-margin cut: synthetic seam 1.72 - WORSE, reverted",
+      "renderer-style ground contact pool: implemented and measured, then removed - v17 shows no measurable shadow dip under the pancake (+0.2/0.0 luma), a pool would invent light physics"
+    ]
+  },
+  "sim": {
+    "protocol": "matched A/B on brs-node: before_zips = shipped v17 tree; after_zips = identical tree, ONLY images/scenery/mid_reef.png swapped to the candidate (sha-asserted in-staging); same shim + forceHour day 12.0 / tw 17.4 / dusk 19.3; 52 frames (day/tw 12x2 each, dusk 2x2); one corrupt capture frame repaired by re-capture, all frames verified decodable; phase-drift control = same before zip re-staged and re-captured (region p50 run noise ~2)",
+    "region_law_frame0": {
+      "day": "p50 85.9->82.5, p95 219.3->212.8, sat 16->21, px>235 12->0",
+      "tw": "p50 51.8->55.6, p95 126.1->144.0 (+18 CAVEAT, 0 blown px, coherent crests - accepted by orchestrator), sat 8->14",
+      "dusk": "p50 20.9->20.5, p95 41.1->40.6 (within +/-1)"
+    },
+    "visuals": "sim_zoom day/tw/dusk (3x, old footprint outlined), motion strip + paired GIFs reviewed: relief stable while dapples and fish shadows travel, no shimmer, no decorative-plane edge",
+    "production_recheck_dist_bytes": "dist/aquarium.zip re-staged with sim shim ONLY (art bytes sha-asserted against images/scenery, md5 a34b41ad...): boot line '[aquarium] v0.25.18 start' on 8000X sim, 0 errors, 12 day frames; hero-region luminance distribution median p50 86.6 (range 73.3-98.6) vs candidate-zip sim 86.7 (74.6-98.6) - same dapple-phase envelope, consistent after frame-0 phase offset"
+  },
+  "device": "Melly's 3830R (192.168.1.158) offline since the v17-era PowerOff (single ordinary ECP device-info query this session: timeout; no polling, no retries). DEPLOYMENT / HARDWARE VERIFICATION PENDING; INSTALLED DEVICE REMAINS v0.25.17. No hardware-verification claim is made for v0.25.18."
+}

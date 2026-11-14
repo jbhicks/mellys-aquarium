@@ -1,5 +1,5 @@
 """reef_photo.py - photographic reef-hero sprites from licensed 3D scans
-(PROMOTED v0.25.17, 2026-11-14: brain-coral hero replaced the painted maze dome).
+(PROMOTED v0.25.17 brain coral / v0.25.18 pavona plate, 2026-11-14).
 
 Crops of isolated offline renders of photogrammetry scans (canonical PNGs in
 sources/, with GLB hash / license / render metadata in the sidecar .meta.json)
@@ -15,11 +15,15 @@ one would double-darken).
 ON BY DEFAULT since v0.25.17.  REEF_HERO=0|false|off selects the legacy
 v0.25.16 painted-dome path (proven byte-exact; orchestrator floor control).
 
+PLATE HERO (v0.25.18, 2026-11-14): the pavona plate replaced the procedural
+E.montipora@28 pancake in cluster B - also ON by default; REEF_PLATE=0|false|off
+selects the v0.25.17 path (proven byte-exact; orchestrator floor control).
+
 FLOOR LAW (promotion caveat, honest wording): the full-scene builder derives
-the sand floor (build_floor/F3) from layer OCCUPANCY, so a full REEF_HERO=1
-build re-derives sand_floor from the hero's footprint - such a build must NOT
-be claimed byte-identical to the pinned sand_floor.  The shipped v0.25.17 art
-is the reviewed hero mid_reef (sha in hero_reef_evidence_v0.25.17.json)
+the sand floor (build_floor/F3) from layer OCCUPANCY, so a full REEF_HERO build
+re-derives sand_floor from the hero footprints - such a build must NOT be
+claimed byte-identical to the pinned sand_floor.  The shipped v0.25.18 art is
+the reviewed pavona hero mid_reef (sha in plate_reef_evidence_v0.25.18.json)
 promoted together with the PINNED v0.25.16 sand_floor bytes; any full rebuild
 requires fresh floor review (floor_gate) before promotion.
 
@@ -43,6 +47,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(HERE, 'sources')
 # '0'/'false'/'off' -> legacy path; unset/anything else -> hero production path.
 HERO_ON = os.environ.get('REEF_HERO', '1').strip().lower() not in ('0', 'false', 'off')
+# v0.25.18 production: pavona plate hero ON by default; REEF_PLATE=0|false|off
+# -> v0.25.17 path (proven byte-exact).  Parse is explicit - bool('0') would be True.
+PLATE_ON = os.environ.get('REEF_PLATE', '1').strip().lower() not in ('0', 'false', 'off')
 
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
@@ -72,8 +79,27 @@ HEROES = {
         ao=dict(depth=10.0, k=0.70),
         grade=dict(gain=3.0, sat=1.5, tint=(1.0, 1.0, 1.0), clarity=0.5),
     ),
+    # v0.25.18 PRODUCTION: photo pavona plate replacing the procedural
+    # E.montipora@28 pancake (screen x700-849 y593-680, contact row 680).
+    # Base cut at the widest plate row (silhouette 2..96% width); the ruffled
+    # margin cut measured WORSE on the matched synthetic seam probe (1.72 vs
+    # 1.26). grade law identical to brain hero. A ground contact-pool variant was
+    # implemented and measured, then reverted: the replaced pancake's renderer shadow
+    # leaves no measurable composite dip here (see calibration note at file bottom).
+    'pavona_plate_hero': dict(
+        png='pavona_plate_hero.png', layer='mid_reef',
+        width=154,
+        draw_rows=65,
+        cx=774.5, bottom=680,
+        fog=0.32,
+        shadow=0.0,
+        smooth_cut=3, smooth_w=(0.92, 0.7, 0.45),
+        ao=dict(depth=10.0, k=0.70),
+        grade=dict(gain=3.0, sat=1.5, tint=(1.0, 1.0, 1.0), clarity=0.5),
+    ),
 }
 HERO_ORDER = ['brain_coral_hero']
+PLATE_ORDER = ['pavona_plate_hero']       # production since v0.25.18 (REEF_PLATE=0 = v17)
 
 
 def load_hero(name, ss=3):
@@ -164,3 +190,9 @@ def bake_hero(arr, ox, oy, name, cx=None, bottom=None, fog=None, shadow=None, ss
                 rgbL[r, xs] = np.where(m[:, None], seg * (1 - w) + mean_col[None, :] * w, seg)
     res = np.dstack([lin_to_srgb(np.clip(rgbL, 0, 1)), out[..., 3]])
     return np.clip(res * 255 + 0.5, 0, 255).astype(np.uint8), (bx, by)
+
+# NOTE (candidate calibration log): a ground contact-pool post-pass was implemented
+# and measured here, then REMOVED: the renderer shadow of the replaced pancake
+# leaves no measurable composite dip at this rock spot (v17 vs bare-candidate
+# contact rows: +0.2/0.0 luma), so a pool would invent light physics. The
+# plate-margin ruffle cut was also measured (seam 1.72) and reverted (v1 cut 1.26).

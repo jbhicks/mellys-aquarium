@@ -1,0 +1,116 @@
+{
+ "asset": "pavona_plate_hero.png",
+ "status": "PROMOTED v0.25.18 (2026-11-14): reviewed candidate 16da1685... shipped; sidecar tracked",
+ "derived_from": "isolated offline render of pavona_coral_small.glb (Temp rig 8112, no repo runtime)",
+ "source_model": {
+  "path": "tools/webgl/assets/reef/coral/pavona/pavona_coral_small.glb",
+  "sha256": "b24774f348c3e950f621d86d01ca292b55af0915a7dbfc0c6ebf0a7b95747a5c",
+  "tris": 59998,
+  "texture": "embedded 1024x1024 JPEG photo scan sha256 0626d2c04c0693ef747ce28a37fd0a55ba519e4368fb79e2672fc8288ceb14e2 (identical bytes in full-quality GLB), baseColor + emissive slot, roughness 0.6, metalness 0",
+  "full_quality_original": "pavona_coral.glb sha256 baec2ef1274b33d82d6593887fa3f07d305359ca84bde4f1cadf52f2d4764af6, 314819 tris, same texture",
+  "pre_refine_variant": "pavona_coral_small_pre_refine.glb sha256 fddc4521459a1c601aa9ce771f0331afe5e5c66591ef3521052f36edad033c7f, 13997 tris (superseded: refine pass in small)"
+ },
+ "license": "CC BY 4.0 - Pavona Coral by CaptainObvious, attribution in tools/fish-3d/CREDITS.md",
+ "render": {
+  "api": "three.js (repo vendor copy), GLTFLoader",
+  "tone_mapping": "ACESFilmicToneMapping exposure 1.05, outputColorSpace SRGB",
+  "yaw_deg": 270,
+  "camera": {
+   "fov": 40,
+   "position": [
+    0,
+    1.7,
+    7.5
+   ],
+   "look_at": [
+    0,
+    0.95,
+    0
+   ]
+  },
+  "yaw_selection": "360-degree survey at documented rig; yaw 270 minimizes the post-fog tone-law error (fogged p5/p50/p95 59/78/137 vs pancake 42/81/117, 0.0% clip at brain-era grade law gain 3.0 sat 1.5)",
+  "model_normalize": "exact main.js normalizeCoral math (L152-183): h=2.0 world units (studio CORAL_SCANS def line 107), base at 0, stand=false",
+  "lights": "studio bake rig = main.js L979-988 (identical to brain coral hero rig)",
+  "resolution": "420x420 CSS px at SS=4 (1680x1680), alpha:true, antialias:true",
+  "material_side": "DoubleSide",
+  "probe_stats": {
+   "bboxNorm": [
+    4.234,
+    2,
+    3.538
+   ],
+   "yaw": 270,
+   "dist": 7.5,
+   "tris": 59998,
+   "meshes": [
+    "Object_2",
+    "Object_3",
+    "Object_4",
+    "Object_5"
+   ],
+   "mats": [
+    {
+     "name": "SfM_001_02Material__26",
+     "rough": 0.6000000238418579,
+     "metal": 0,
+     "map": true
+    },
+    {
+     "name": "SfM_001_02Material__26",
+     "rough": 0.6000000238418579,
+     "metal": 0,
+     "map": true
+    },
+    {
+     "name": "SfM_001_02Material__26",
+     "rough": 0.6000000238418579,
+     "metal": 0,
+     "map": true
+    },
+    {
+     "name": "SfM_001_02Material__26",
+     "rough": 0.6000000238418579,
+     "metal": 0,
+     "map": true
+    }
+   ],
+   "silhouettePx": 675159,
+   "meanLuma": 41,
+   "lumaRange": [
+    0,
+    183.00480000000002
+   ],
+   "transparentPx": 2147241,
+   "softEdgePx": 10901,
+   "lumaHistDeciles": [
+    107145,
+    243925,
+    180298,
+    106300,
+    33584,
+    3478,
+    407,
+    22,
+    0,
+    0
+   ]
+  }
+ },
+ "target": "replaces E.montipora(150,85,3,28) at screen x700-849 y593-680 in mid_reef (plate_target.json)",
+ "bbox_crop": [
+  158,
+  524,
+  1495,
+  1272
+ ],
+ "png": {
+  "w": 1337,
+  "h": 748,
+  "mode": "RGBA straight-alpha sRGB"
+ },
+ "grade": {
+  "gain": 3.0,
+  "sat": 1.5,
+  "note": "brain-coral hero law unchanged; see yaw_selection"
+ }
+}
