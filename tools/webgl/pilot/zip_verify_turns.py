@@ -14,10 +14,9 @@ bad = 0
 for name in sorted(os.listdir(os.path.join(ROOT, 'images', 'fish'))):
     arc = 'images/fish/' + name
     tree = open(os.path.join(ROOT, 'images', 'fish', name), 'rb').read()
-    # swim sheets are frame-doubled (6->12f) in the zip by design; turn sheets
-    # and anything already 12-cell ship verbatim
-    if not name.startswith('turn_'):
-        continue
+    # law (measured v0.25.x): package.py zips the tree VERBATIM - swim, turn_
+    # and turn2_ sheets must all be byte-identical in the package, so the
+    # gated on-disk bytes ARE the shipped bytes (turn2 contract: turn2_check).
     try:
         data = z.read(arc)
     except KeyError:

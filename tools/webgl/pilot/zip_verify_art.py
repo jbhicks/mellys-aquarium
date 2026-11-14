@@ -76,15 +76,32 @@ def stem_of(name):
     return None
 
 
+def base_of(stem):
+    """Stem minus the side suffix and the turn prefix: turn_ (3-cell v1 yaw
+    flash) and turn2_ (5-cell FULL-TURN V2, loaded by turn2ArtFor) are both
+    catalog-owned art, not dead art, when the base is in the catalog."""
+    if not stem:
+        return None
+    for pre in ('turn2_', 'turn_'):
+        if stem.startswith(pre):
+            return stem[len(pre):]
+    return stem
+
+
 def art_gate(name, data):
     """Return a list of contract violations for one sheet."""
     stem = stem_of(name)
-    base = stem[5:] if stem.startswith('turn_') else stem
+    base = base_of(stem)
     if stem is None or base not in CATALOG:
         return []
     im = Image.open(io.BytesIO(data)).convert('RGBA')
     w, h = im.size
-    n = TURN_FRAMES if stem.startswith('turn_') else FRAMES
+    if stem.startswith('turn2_'):
+        n = 5                     # FULL-TURN V2 contract (see turn2_check.py)
+    elif stem.startswith('turn_'):
+        n = TURN_FRAMES
+    else:
+        n = FRAMES
     fails = []
     if w % n:
         fails.append(f'frames: width {w} is not {n} cells (channel slices w/{n})')
@@ -142,7 +159,7 @@ for f in sorted(want):
     # violations are a debt to clear, not a ship block. The moment speciesHeldOut
     # drops the name, these same lines become hard failures.
     stem = stem_of(f)
-    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    base = base_of(stem)
     held = base in HELD_OUT
     for why in art_gate(f, data):
         print('%s %s - %s' % ('DEBT(kept off screen by speciesHeldOut)' if held else 'GATE', f, why))
@@ -164,7 +181,7 @@ for f in sorted(os.listdir(FISH)):
     if not f.endswith('.png'):
         continue
     stem = stem_of(f)
-    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    base = base_of(stem)
     if base not in CATALOG:
         orphans.append(f)
 # and the same law on the shipped side: a ghost riding in the zip after the
@@ -173,7 +190,7 @@ tree_files = set(os.listdir(FISH))
 for n in sorted(art_in_zip):
     f = n.rsplit('/', 1)[-1]
     stem = stem_of(f)
-    base = stem[5:] if stem and stem.startswith('turn_') else stem
+    base = base_of(stem)
     if stem and base not in CATALOG and f not in tree_files:
         print('DEAD ART in the ZIP, not even in the tree:', f)
         orphans.append(n)
