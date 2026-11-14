@@ -6,7 +6,9 @@ and prebuilt compositor regions; the expensive deformation is filmed offline.
 
 ## FISH-MOVE-01 — Full-turn continuity and pivot-stable art
 
-**Priority/status:** M1 / Ready after affected assets pass M0.
+**Priority/status:** M1 / Five-pose prototype shipped for yellow tang and
+stripebelly puffer in v0.25.13–v0.25.14; other species remain on legacy turns
+until their anatomy and source poses pass review.
 
 ### Viewer story
 
@@ -16,36 +18,32 @@ remain continuous. There is no visible sprite swap.
 
 ### Current evidence
 
-- `source/main.brs` starts a fixed 0.21 s turn on a facing reversal.
-- `tools/webgl/pilot/turn_film_driver.js` supplies only 28°, 58°, and 85° poses.
-  The second half of the reversal is absent; near-head-on art cuts directly to
-  the opposite broadside swim cycle.
-- Turn exit resets `animPh` to zero and forces swim frame zero.
-- `turn_bake.py` recenters each pose from its content bbox. A shared fit cap can
-  shrink the whole set when straight-body poses exceed the swim cell.
-- Swim and turn drivers have not historically shared every orientation rule;
-  flipped species need explicit continuity proof.
+- `turn2_bake.py` produces five fixed-pivot cells at the production swim-cell
+  size, with an empirically reviewed mirrored second half. The near-bucket
+  runtime selects cells from achieved angle and preserves `animPh`.
+- v0.25.13 device evidence recorded 57/57 natural tang arcs with exact pose
+  sequences. All other species and mid/far buckets retain the legacy path.
+- v0.25.14 corrected `startTurn2` to pivot the pre-reversal heading. The old
+  captures fail `turn2_pacing_check.py` with 453/453 daytime exit-direction
+  faults and trapped pacing chains; corrected source and instrumented production
+  package passes have zero exit/pacing violations.
+- Known visual review flags remain the tang's mask-like head-on face, the
+  puffer's center seam, mirrored-light disagreement near 67.5°, and a one-frame
+  swim/turn gait snap. Natural puffer arcs and a daytime post-fix device arc
+  remain uncovered; do not claim those witnesses from pose-sequence tests.
 
-### Implementation shape
+### Remaining implementation shape
 
-1. Add one shared film-staging function for swim and turn art, including model
-   identity, orientation correction, anatomical pivot, camera, light, tone,
-   scale, and phase.
-2. Film a complete reversal with entry and exit broadside poses and both halves
-   of the arc. Start with a measured prototype range of 7–12 poses, not a fixed
-   fleet-wide mandate. Include intermediate poses near head-on where the
-   silhouette changes fastest.
-3. Store one anatomical anchor per cell. Do not independently recenter poses by
-   their content bounds. Preserve the same world-to-cell scale across the arc.
-4. Keep the body appropriately restrained while fins continue a compatible
-   phase. Entry and exit art must match a real swim pose rather than an
-   unrelated rest pose.
-5. Extend the art manifest with pose angle, anchor, source hash, cell size, and
-   frame count. Do not leave `3` and `0.21` as implicit contracts scattered
-   through the channel.
-6. Prototype yellow tang and one difficult loft species. Choose puffer only
-   after its canonical orientation is green; spotfin is suitable only after its
-   hole/geometry gate is green.
+1. Keep one shared film-staging contract for swim and turn art: model identity,
+   orientation, anatomical pivot, camera, light, tone, scale, and phase.
+2. Expand the five-pose prototype only one species at a time after its anatomy
+   and source-pose review passes; do not mandate a fleet-wide pose count.
+3. Record pose angle, anatomical anchor, source hash, cell size, and frame count
+   in the art manifest rather than leaving runtime and bake contracts implicit.
+4. Remove the remaining swim↔turn gait snap by making entry/exit poses match a
+   compatible phase of the actual swim cycle.
+5. Obtain natural puffer arc coverage and an opportunistic daytime hardware arc
+   witness before calling the v2 prototype fully observed on device.
 
 ### Regression coverage
 
@@ -67,7 +65,8 @@ fleet promotion.
 
 ## FISH-MOVE-02 — Motion-driven turns and ordinary course changes
 
-**Priority/status:** M1 / Ready; depends on FISH-MOVE-01 prototype art.
+**Priority/status:** M1 / In progress. Full reversals are curved for the two v2
+species; ordinary partial yaw/pitch/bank and fleet-wide coverage remain open.
 
 ### Viewer story
 
@@ -130,7 +129,8 @@ effort agree. Different families move differently.
   compound into an unclear flap.
 - The mesh is displaced without anatomical caudal articulation, and WebGL does
   not currently correct normals from the deformed positions.
-- Turn exit currently creates an artificial phase discontinuity.
+- v2 preserves `animPh`, but swim↔turn cell zero can still show a one-frame
+  gait snap because the baked poses do not share an exact tail phase.
 
 ### Implementation shape
 
