@@ -34,3 +34,14 @@
 - **Browser-verified (GLTFLoader):** `{"bbox":{"minZ":-0.27,"maxZ":0.33,"len":0.599},"sAtMinZ":0.941,"sAtMaxZ":0.066,"spanAtMinZ":0.04,"spanAtMaxZ":0.0535}` => nose (s~0, wider span) at **+Z**, tail (s~1) at **-Z**. This is compatible with WebGL `flip:false` and no `+PI` yaw.
 - `curl http://127.0.0.1:8081/tools/fish-3d/build/gltf/humuhumu_webgl_noflip_test.glb` => `200`.
 - **Remaining (coord/main.js):** when qwen’s unstaged `main.js` WIP is clear/coordinated, do minimal swap: `GLB.humuhumu = .../humuhumu_webgl_noflip_test.glb` (or promote name) + `SPECIES humuhumu flip:false` (or remove) and verify swim/yaw/fins/fleet in browser. Consider same post-process on fresh source exports to avoid inheriting stale decimation. Parrotfish `flipU` still needs full re-export/sheet pipeline.
+
+## 2026-11-14 - yellow-only film prototype (snout-morph candidate)
+
+- Claimed the film round (BOARD row above). Evidence root: `%TEMP%\opencode\yt_film\`.
+  Morph itself was approved earlier this session: candidate `yellow_tang_snoutv1.glb`
+  sha 25c6fc7a.., 452,899/539,049 out-of-region verts byte-identical, COLOR_0/UV/
+  skin/indices unchanged; production `build/gltf/yellow_tang.glb` untouched.
+- Film source law: sheets from the full-quality loft only - the candidate IS that
+  loft (same 34,803,952 B class, 539k verts), substituted at the bake boot by
+  route-intercept of `/tools/fish-3d/build/gltf/yellow_tang.glb` (BAKE_GLB is a
+  const map; no main.js edits). Provenance recorded from the intercepted bytes.
