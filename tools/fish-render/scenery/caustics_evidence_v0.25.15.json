@@ -1,0 +1,91 @@
+{
+ "milestone": "v0.25.15 caustics wire-net -> soft dapple correction (Option A, generator-only)",
+ "date": "2026-11-14",
+ "approval": "orchestrator visual review APPROVED day/tw before-after stills, bottom zooms, 12-frame motion strips; promoted the exact reviewed bytes",
+ "previous_sha256": {
+  "caustic_a.png": "176e10cc78349633de6054d67b705964dfce0b1460ef579d530223defcb7627b",
+  "caustic_b.png": "713ecd9b3ad71f28d0be1effaadd6097f651ad270f81d4afa3634f4073a014cf",
+  "caustic_a_tw.png": "338b0e83daa0821726ecf8086a6a05756d79373bd3f497db87ea49f5a4c1e17b",
+  "caustic_b_tw.png": "1dcf97f90e7f53b9acce6ed3c386a3a30d287e5655fe6d4f4c05647dba145215"
+ },
+ "promoted_sha256": {
+  "caustic_a.png": "571db52a57bd0ef8fb014e1085e92c92d04878eafdbd0a3733df7ed0386ac3db",
+  "caustic_b.png": "c7cfa37b9d9bd0ba60dfa02b4452236389fb27c94e944dd3bdf9c3e60c99b386",
+  "caustic_a_tw.png": "23fb0ef7769bf5e3ef5006f6d0d39461d1e2e4d6418c57212010265bd7f90958",
+  "caustic_b_tw.png": "3eea3ac45762ee14241bd4e77a444a90fe6958c88abde6c29021e5a501d44352"
+ },
+ "defect_history": "v0.12/v0.13 shipped a sharp Worley F2-F1 ridge net: one connected component spanned 100% of the 4-tile band at visible alpha (area 23.4%), bottom rows held full alpha (hard cut at screen bottom), A+B interlaced knots, 1.94x tiling seam, mechanical 2-cycle sine beat, 3.0px wire width.",
+ "gate": {
+  "command": "python tools/fish-render/scenery/caustics_gate.py   # default dir = images/scenery",
+  "negative_control": "python tools/fish-render/scenery/caustics_gate.py --baseline <old-art-dir> (old bytes from git; labeled [negative control - expected], never gates)",
+  "promoted_dir_verdict": "ALL LAWS PASS, exit 0",
+  "old_art_verdict": "FAIL (11 laws) - expected negative control",
+  "metrics_old_vs_promoted": {
+   "L1_seam_ratio_A_day": [
+    1.94,
+    1.08
+   ],
+   "L2_bottom_over_mid_A_day": [
+    0.86,
+    0.1
+   ],
+   "L2_bottom_over_mid_B_day": [
+    1.33,
+    0.0
+   ],
+   "L3_span_x_extent_frac": [
+    1.0,
+    0.17
+   ],
+   "L3_knot_p99_alpha": [
+    0.294,
+    0.2
+   ],
+   "L3_peak_alpha_A": [
+    0.302,
+    0.243
+   ],
+   "L3_wire_width_px": [
+    3.01,
+    8.4
+   ],
+   "L3_beat_spike2_per_tile": [
+    0.269,
+    0.028
+   ],
+   "L4_day_peak_lift_luma": [
+    51.0,
+    37.5
+   ],
+   "L4_day_integrated_lift_luma": [
+    7.48,
+    5.07
+   ],
+   "L4_tw_peak_lift_luma": [
+    31.1,
+    22.6
+   ],
+   "L4_tw_integrated_lift_luma": [
+    4.37,
+    2.94
+   ]
+  },
+  "metric_note": "L4 first draft (on/off mean alpha ratio) was threshold-saturated (1.29-1.32 for ANY lit profile) and is reported as info only (1.31/1.32 old -> 1.26/1.27 new); the lift integrals gate."
+ },
+ "sim_evidence": {
+  "protocol": "brs-node 2.6.2, true 1280x720 display-size Ctrl+S captures, matched forceHour buckets day 12.0 / twilight 17.4 / dusk 19.3 (bucket 2 = static control, caustics removed in-app), 12 frames @5 s per lit bucket, 95 s warm-up; before/after zips differed ONLY in the 4 caustic PNGs (hash-checked); Main shim Temp-zip-only per screensaver law.",
+  "bottom_step_luma": {
+   "day_before": 88.6,
+   "day_after": 68.8,
+   "day_taper_removed": 19.8,
+   "tw_before": 67.7,
+   "tw_after": 41.3,
+   "tw_taper_removed": 26.3,
+   "dusk_static_only": 15.4
+  },
+  "static_floor_limitation": "Tapering the MOVING PNGs removes their bottom contribution (21.1 luma at row 719) but NOT the residual smooth near-sand gradient: sand_floor.png bakes near-sand brightening + a faint static Worley via the build_floor TR term (build_scene.py L176-179, scenecore.py L241-242), and mid_reef.png ends translucent at y=718. That art is out of Option A scope; the composite bottom edge is a continuous gradient (final-row delta +1.2), not a clipped line. Re-lighting static art = separate milestone.",
+  "dusk_caustics_free_band_mean_abs_diff_luma": 0.581,
+  "full_captures": "kept OUT of git (size): Temp/opencode/caustics-candidate/evidence/ (stills, x2 bottom zooms, motion strips+GIFs, charts, bottom_step.json)"
+ },
+ "runtime": "manifest y=536 h=184 tile=320, drift vx +7/-11, B phase 137, tw = 0.5x alpha law: ALL UNCHANGED; water/sunset palette, rocks, vegetation, fish bytes unchanged"
+}

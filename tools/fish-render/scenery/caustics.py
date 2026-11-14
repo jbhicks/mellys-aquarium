@@ -1,75 +1,156 @@
-"""Tileable caustic light textures for the sand band (v0.12.0).
+"""Tileable caustic DAPPLE textures for the sand band (v0.25.15 production).
 
-Each texture is a horizontally tileable soft bright net (warped Worley F2-F1 ridges),
-warm-white on transparent, low alpha, cells flattened toward the horizon (top), faded
-in at the top of the band.  The game draws two of them over the sand / lower reef,
-drifting in opposite directions so their overlap keeps changing.
-Outputs out/caustic_{a,b}.png (day) and out/caustic_{a,b}_tw.png (twilight, ~half alpha).
+WHY THIS EXISTS. The v0.12/v0.13 textures were sharp Worley F2-F1 ridges: on
+screen they form ONE connected polygonal web (measured: at visible alpha the
+brightest component spans 100% of the 4-tile-wide band, coverage 26.7%) that
+reads as a wire net, and their bottoms held full alpha into the last row, so
+the band end-cut mid-cell as a hard clipped line at the screen bottom. The
+orchestrator-approved correction (2026-11-14, promoted v0.25.15): soft dapple
+ISLANDS (broken by a low-frequency patchiness mask), perspective widening of
+cells toward the near sand, a broad ridge-free second layer (no crossing
+knots), a complete bottom taper, and exact horizontal seamlessness. NOT just
+lower opacity on the same net: geometry, scale and coverage all change.
+
+Design (all periodic in x by construction):
+  * ground-space Worley lattice whose cell pitch grows with depth (per depth
+    band an integer number of cells per tile, TW/n px each, so every row
+    wraps seamlessly): 27 px far -> 80 px near, squarish cells;
+  * wide soft ridge core (0.17) + broad halo, depth-blurred (sharper far);
+  * patchiness mask: octaves of FFT-smoothed periodic noise, blob scale
+    growing with depth, powering dapple ON/OFF (islands, not a net);
+  * layer A = masked ridges; layer B = ridge-free diffuse glow field;
+  * smoothstep fade-in at the band top AND taper to zero over the last rows
+    (the seabed law: painted light must die before the band bottom, never
+    be cut there).
+Outputs out/caustic_{a,b}.png (day) and out/caustic_{a,b}_tw.png (twilight,
+half alpha) -- or --out DIR for staged builds; the promoted bytes live in
+images/scenery and are judged by caustics_gate.py. The game draws two of them
+over the sand / lower reef, drifting in opposite directions. NOTE (2026-11-14
+review): sand_floor.png itself carries a faint STATIC baked worley mesh
+(build_scene.py build_floor TR term); that contribution is separate art and
+stays untouched here.
 """
-import os, sys, numpy as np
+import argparse
+import os
+import numpy as np
 from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'out')
 TW, BAND_Y0, BAND_H = 320, 536, 184
 COL = np.array([255, 247, 222], np.float32) / 255
+SS = 2  # supersample
 
-def caustic(seed, cell, peak, warp=0.35, ss=2):
-    R = np.random.default_rng(seed)
-    W, H = TW * ss, BAND_H * ss
-    # cells: x period fixed (TW / cell must be integer); y spacing grows with depth
-    nx = max(2, int(round(TW / cell))); cw = TW / nx
-    ys = (np.arange(H) + 0.5) / ss
-    t = ys / BAND_H                                        # 0 top (far) .. 1 bottom (near)
-    ych = cell * (0.45 + 0.55 * t)                         # flatter cells far away
-    v = np.cumsum(1.0 / ych) / ss                          # row coordinate in cell units
-    xs = (np.arange(W) + 0.5) / ss / cw                    # in cell units, period nx
-    X, V = np.meshgrid(xs, v)
-    # gentle domain warp from smooth noise that wraps in x (keeps the tile seamless)
-    def snoise(sig):
-        n = R.normal(0, 1, X.shape)
-        n = ndimage.gaussian_filter(n, sig * ss, mode=('nearest', 'wrap'))
-        return n / (n.std() + 1e-9)
-    wx = snoise(cell * 0.55) + 0.5 * snoise(cell * 0.25)
-    wv = snoise(cell * 0.55) + 0.5 * snoise(cell * 0.25)
-    X = X + warp * 0.5 * wx
-    V = V + warp * 0.5 * wv
-    V = V + 3.0
-    ny = int(np.ceil(V.max())) + 3
-    pts = R.uniform(0.1, 0.9, (ny, nx, 2))
-    F1 = np.full(X.shape, 9.0); F2 = np.full(X.shape, 9.0)
-    ix = np.floor(X).astype(int); iv = np.floor(V).astype(int)
+# depth bands: (t_end, integer cells across the tile). Pitch = TW/cells px:
+# 26.7 -> 80 px from far to near (perspective widening toward the viewer).
+BANDS = [(0.16, 12), (0.34, 10), (0.52, 8), (0.70, 6), (0.86, 5), (1.01, 4)]
+
+
+def pnoise(R, shape, sig):
+    """Periodic (FFT-smoothed) Gaussian noise: exactly seamless in both axes."""
+    n = R.standard_normal(shape)
+    fy = np.fft.fftfreq(shape[0])[:, None]
+    fx = np.fft.rfftfreq(shape[1])[None, :]  # rfft2 spectrum width
+    k = np.exp(-2 * (np.pi * fy * sig[0]) ** 2 - 2 * (np.pi * fx * sig[1]) ** 2)
+    out = np.fft.irfft2(np.fft.rfft2(n) * k, shape)
+    return out / (out.std() + 1e-9)
+
+
+def _f2f1(X, V, nx, ny, pts):
+    F1 = np.full(X.shape, 9.0)
+    F2 = np.full(X.shape, 9.0)
+    ix = np.floor(X).astype(int)
+    iv = np.floor(V).astype(int)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
-            cx = ix + dx; cy = np.clip(iv + dy, 0, ny - 1)
+            cx = ix + dx
+            cy = np.clip(iv + dy, 0, ny - 1)
             p = pts[cy, np.mod(cx, nx)]
             d = np.hypot(cx + p[..., 0] - X, (iv + dy) + p[..., 1] - V)
-            F2 = np.where(d < F1, F1, np.minimum(F2, d)); F1 = np.minimum(F1, d)
-    # v0.13: crisper, higher-contrast net lines (was width 0.11 + 0.12 broad glow)
-    ridge = np.exp(-((F2 - F1) / 0.075) ** 2)
-    ridge = ridge + 0.05 * np.exp(-((F2 - F1) / 0.25) ** 2)
-    # patchy brightness (periodic)
-    pat = 0.65 + 0.35 * np.sin(2 * np.pi * (2 * xs[None, :] / nx) + 3 * t[:, None] + R.uniform(0, 6))
-    a = ridge * pat
-    a = ndimage.gaussian_filter(a, (0.5 * ss, 0.5 * ss), mode=('nearest', 'wrap'))
-    # v0.13: short soft fade-in at the band top (was t/0.28 ** 1.5 with a ramp -> read as an ombre)
-    u = np.clip(t / 0.12, 0, 1); fade = u * u * (3 - 2 * u)
-    a = np.clip(a / np.percentile(a, 99.5), 0, 1) * fade[:, None] * peak
-    a = a.reshape(BAND_H, ss, TW, ss).mean(axis=(1, 3))
-    return a
+            F2 = np.where(d < F1, F1, np.minimum(F2, d))
+            F1 = np.minimum(F1, d)
+    return F1, F2
 
-def save(a, name, k=1.0):
-    rgba = np.dstack([np.broadcast_to(COL * 255, a.shape + (3,)), np.clip(a * k * 255 + 0.5, 0, 255)]).astype(np.uint8)
+
+def dapple_field(seed, peak, mode, warp=0.35):
+    """mode 'net' = patch-masked ridges (layer A); 'glow' = diffuse field (B)."""
+    R = np.random.default_rng(seed)
+    W, H = TW * SS, BAND_H * SS
+    ys = (np.arange(H) + 0.5) / SS
+    t = ys / BAND_H  # 0 far (top) .. 1 near (bottom)
+    # top fade-in (kept law) + the NEW bottom taper to ZERO over last ~20 %
+    u = np.clip(t / 0.12, 0, 1)
+    fade_top = u * u * (3 - 2 * u)
+    w = np.clip((1.0 - t) / 0.20, 0, 1)
+    fade_bot = w * w * (3 - 2 * w)
+    fade = fade_top * fade_bot
+
+    # shared seamless warp field
+    wx = pnoise(R, (H, W), (12 * SS, 12 * SS)) + 0.5 * pnoise(R, (H, W), (26 * SS, 26 * SS))
+    wv = pnoise(R, (H, W), (10 * SS, 10 * SS)) + 0.5 * pnoise(R, (H, W), (26 * SS, 26 * SS))
+
+    # patchiness mask: blob scale grows with depth; islands switch light truly
+    # ON/OFF (no floor - a 15 % "always on" ghost strand IS the spanning net)
+    far_m = pnoise(R, (H, W), (16 * SS, 22 * SS))
+    near_m = pnoise(R, (H, W), (34 * SS, 44 * SS))
+    mid_m = pnoise(R, (H, W), (22 * SS, 30 * SS))
+    tt = np.clip(t, 0, 1)[:, None]
+    mm = (1 - tt) * far_m + tt * near_m + 0.5 * mid_m
+    mm = mm / (mm.std() + 1e-9)
+    mask = np.clip(mm - 0.9, 0, 0.7) / 0.7  # sparse islands (~top 18 %), eroded so no island is tile-wide
+
+    if mode == 'net':
+        ridge = np.zeros((H, W), np.float64)
+        for i, (t1, n) in enumerate(BANDS):
+            t0 = BANDS[i - 1][0] if i else 0.0
+            sl = (t >= t0) & (t < t1)
+            rows = np.where(sl)[0]
+            if not len(rows):
+                continue
+            g = TW / n  # ground cell px at this depth
+            v = np.cumsum(np.full(len(rows), 1.0 / (g * SS)))  # cell units
+            xs = (np.arange(W) + 0.5) / (g * SS)
+            Xb = xs[None, :] + warp * 0.5 * wx[sl]
+            Vb = v[:, None] + warp * 0.5 * wv[sl] + 3.0
+            ny = int(np.ceil(Vb.max())) + 3
+            pts = R.uniform(0.1, 0.9, (ny, n, 2))
+            F1, F2 = _f2f1(Xb, Vb, n, ny, pts)
+            # wide soft core + broad halo: bright thread in a pool, not a wire
+            ridge[sl] = np.exp(-((F2 - F1) / 0.17) ** 2) + 0.30 * np.exp(-((F2 - F1) / 0.34) ** 2)
+        a = ridge * mask  # no floor: outside the islands there is NO light
+    else:
+        a = (mask ** 1.5).astype(np.float64)  # ridge-free diffuse glow only
+
+    # depth blur: far rows crisper, near rows softer (light pools spread near)
+    far_blur = ndimage.gaussian_filter(a, (0.6 * SS, 0.6 * SS), mode=('nearest', 'wrap'))
+    near_blur = ndimage.gaussian_filter(a, (1.8 * SS, 1.2 * SS), mode=('nearest', 'wrap'))
+    s = np.clip(t, 0, 1)[:, None] ** 1.2
+    a = far_blur * (1 - s) + near_blur * s
+
+    a = np.clip(a / np.percentile(a, 99.3), 0, 1) * fade[:, None] * peak
+    return a.reshape(BAND_H, SS, TW, SS).mean(axis=(1, 3))
+
+
+def save(a, out_dir, name, k=1.0):
+    rgba = np.dstack([np.broadcast_to(COL * 255, a.shape + (3,)),
+                      np.clip(a * k * 255 + 0.5, 0, 255)]).astype(np.uint8)
     rgba[rgba[..., 3] < 2] = 0
-    Image.fromarray(rgba, 'RGBA').save(os.path.join(OUT, name), optimize=True)
+    Image.fromarray(rgba, 'RGBA').save(os.path.join(out_dir, name), optimize=True)
+
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    A = caustic(7, 40.0, 0.30); B = caustic(19, 27.0, 0.11, warp=0.45)
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(HERE, 'out'))
+    args = ap.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+    A = dapple_field(23, 0.245, 'net')
+    B = dapple_field(51, 0.065, 'glow')
     for nm, a in (('caustic_a', A), ('caustic_b', B)):
-        save(a, nm + '.png'); save(a, nm + '_tw.png', 0.5)
+        save(a, args.out, nm + '.png')
+        save(a, args.out, nm + '_tw.png', 0.5)
+    print('wrote caustic_a/b + _tw to', args.out)
     return dict(tile_w=TW, y=BAND_Y0, h=BAND_H)
 
+
 if __name__ == '__main__':
-    print(main())
+    main()
