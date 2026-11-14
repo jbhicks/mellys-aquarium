@@ -81,7 +81,16 @@ intended layers, and no manifest coordinates point at obsolete geometry.
 
 ## REEF-03 — Coral/rock material fidelity and soft-life movement
 
-**Priority/status:** M2 / Ready after composition prototype.
+**Priority/status:** M2 / Single hero-scan prototype in progress; broader material
+and soft-life work remains gated on that evidence.
+
+The first target is the central procedural brain mound: its single-frequency
+painted maze reads as a pattern rather than an organism. The candidate uses the
+existing RISD CC BY 4.0 brain-coral scan, a reproducible transparent source
+sprite, scene-matched tone/fog/contact, and the existing baked-layer pipeline.
+It must replace the old silhouette cleanly, preserve the floor-contact pool,
+re-derive the below-frame tail, and pass the absolute floor/caustic gates before
+any wider scan substitution is considered.
 
 ### Current evidence
 
