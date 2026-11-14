@@ -1,0 +1,144 @@
+{
+ "milestone": "v0.25.16 static sand/reef bottom-edge + contact integration",
+ "date": "2026-11-14",
+ "decision": "Promoted reviewed candidate C5 (terms F1 tail + F2 tone + F3 anchor). F4 (static TR removal) measured a no-op (sky_occ=0 -> (1-0.3*TR) on diffuse only, <=2 luma) and was dropped. Only images/scenery art + its manifest geometry changed; runtime, fish, water, bg/fg, moving caustics byte- identical to v0.25.15.",
+ "promoted_art": {
+  "sand_floor.png": {
+   "sha256": "066634cdba70253bb2ca2455c4b9aceb64db6b6b45505f1893ed1e16d14a3ec1",
+   "png_bytes": 313769
+  },
+  "mid_reef.png": {
+   "sha256": "8fba9a08c9683bc711cdb14d79b59fdc4e40bc237eab59f2060b00c3bc168649",
+   "png_bytes": 209771
+  },
+  "manifest_change": "mid_reef h 183->191 (x37 y535 w1003 unchanged); bytes 734196->766292; total_decoded 5417364->5449460 (5.2 MiB); zip_bytes re-baselined 2004224->1496600 (old value predated the half-res bg_reef; recomputed from current bytes with the builder formula)",
+  "caustics_pinned_unchanged": {
+   "caustic_a.png": "571db52a57bd...",
+   "caustic_b.png": "c7cfa37b9d9b...",
+   "caustic_a_tw.png": "23fb0ef7769b...",
+   "caustic_b_tw.png": "3eea3ac45762..."
+  }
+ },
+ "release_gate": {
+  "tool": "tools/fish-render/scenery/floor_gate.py (permanent, absolute calibrated laws; --cand defaults to images/scenery)",
+  "commands": {
+   "release check": "python tools/fish-render/scenery/floor_gate.py [--report r.json]  -> exit 0",
+   "negative control": "python tools/fish-render/scenery/floor_gate.py --cand <v0.25.15 scenery dir from git HEAD~1> -> exit 1",
+   "candidate dir": "python tools/fish-render/scenery/floor_gate.py --cand DIR [--control OLDDIR]"
+  },
+  "calibration_v02515": {
+   "open_sand_p50": 154.53,
+   "grain_std": 6.08,
+   "step_day": 71.4,
+   "step_tw": 71.3,
+   "dapple_p99_lift": 8.2
+  },
+  "absolute_bounds": {
+   "g2_band": 4.0,
+   "grain_min": 3.65,
+   "step_max": 57.0,
+   "dapple_min": 6.56
+  },
+  "shipped_v02516_metrics": {
+   "G1_row_delta": 17.8,
+   "G1_strip": 54.4,
+   "G1_edge_ratio": 1.25,
+   "G1_seam_ratio": 0.83,
+   "G2_open_sand_p50": 154.45,
+   "G3_pockets_n": 0,
+   "G4_mesh_std": 18.8,
+   "G4_grain_std": 5.35,
+   "G5_step_day": 26.3,
+   "G5_step_tw": 26.1,
+   "G5_dapple_p99_lift": 8.5
+  },
+  "shipped_v02516_check": {
+   "G1": true,
+   "G1_seam": true,
+   "G2": true,
+   "G3": true,
+   "G4_mesh": true,
+   "G4_texture": true,
+   "G5_step_day": true,
+   "G5_step_tw": true,
+   "G5_dapple": true,
+   "G5_caustic_bytes": true
+  },
+  "negative_control_v02515_metrics": {
+   "G1_row_delta": 86.5,
+   "G1_strip": 107.4,
+   "G1_edge_ratio": 1.63,
+   "G1_seam_ratio": 0.94,
+   "G2_open_sand_p50": 154.53,
+   "G3_pockets_n": 1,
+   "G4_mesh_std": 25.6,
+   "G4_grain_std": 6.08,
+   "G5_step_day": 71.4,
+   "G5_step_tw": 71.3,
+   "G5_dapple_p99_lift": 8.2
+  },
+  "negative_control_v02515_failures": [
+   "G1",
+   "G3",
+   "G5_step_day",
+   "G5_step_tw"
+  ]
+ },
+ "device_sim": {
+  "protocol": "brs-node production sim (screensaver Main shim + forceHour day 12.0 / twilight 17.4 / dusk 19.3 only in Temp copies), 95 s warm, 12 frames @5 s (dusk 2); BEFORE = reviewed v0.25.15 plates sim/after_*, AFTER = sim/staticfix_* built from the reviewed C5 bytes; identical metric code as floor_gate (min-plates).",
+  "step_day_tw_dusk_before": [
+   71.7,
+   43.5,
+   15.4
+  ],
+  "step_day_tw_dusk_after": [
+   20.2,
+   11.6,
+   3.6
+  ],
+  "G1_day_minplate_before": {
+   "max_row_delta": 86.5,
+   "strip": 107.8,
+   "edge_ratio": 2.17
+  },
+  "G1_day_minplate_after": {
+   "max_row_delta": 36.6,
+   "strip": 48.3,
+   "edge_ratio": 1.86
+  },
+  "mesh_resid_day_before_after": [
+   44.2,
+   32.2
+  ],
+  "dapple_day_p99_before_after": [
+   156.7,
+   125.3
+  ],
+  "h191_live_proof": "zip manifest h=191, PNG 191 rows; device rows 718-719 draw tail luma 61 (BEFORE exposed sand 155-168); Sobel_y p99 row 718: 425 -> 156; vertical seam ratio 0.88 (BEFORE 1.01)",
+  "production_recheck_v02516_bytes": "release16_day sim (brs-node, zip staged byte-identical from dist/aquarium.zip art/manifests + sim shim only): boot line '[aquarium] v0.25.16 start screen=1280x720'; rows 715-719 draw tail luma 61 (no crop/shelf); Sobel_y p99 row 718 = 156; vertical seam ratio 0.92; min-plate bottom step 26.9 (4-frame plate); near-identical to reviewed candidate plates (mean |diff| 2.0 luma over reviewed band)"
+ },
+ "caveats": [
+  "G3: pocket population n=1 (v0.25.15, core/rock ratio 5.35) -> n=0 on candidate: bright-unanchored-pocket defect class eliminated; no wall-dip measured on a surviving pocket (none exists) and none claimed.",
+  "Device-frame residual G1 (max row-delta 36.6 at rows 709-710, edge ratio 1.86) is the natural reef-base/sand contact + min-plate dapple residue; the art-only line law (<=1.25) is judged on the synthetic composite, where it passes.",
+  "Day animated-band dapple p99 lift reads exactly 0.80x on device min-plates; inside the changed tone window it is +32% (day) / +15% (tw) and motion strips show it alive. Gate law (>=6.56 synthetic) passes.",
+  "No night-device visual witness claimed for this change; night verification is runtime identity + errors only.",
+  "Full captures/stills/GIFs live outside git (Temp evidence dir); this JSON is the durable record."
+ ],
+ "device": {
+  "target": "Melly's Roku 192.168.1.158 (3830R, OS 16.0.4)",
+  "install": "tools/deploy_roku.py -> Install Success (9,833,057 bytes)",
+  "launch_note": "POST /launch/dev is a no-op on this pure screensaver channel (no Main; splash beacons only) - live confirmation uses the v0.25.15 protocol: console on 8087 + PowerOn/PowerOff cycle so the SYSTEM launches the screensaver.",
+  "live": "fresh system-screensaver session after install: boot line '[aquarium] v0.25.16 start screen=1280x720 ui=FHD display=1920x1080 model=3830X'; uptime advancing 0 -> 300 s; fps median 58.9 max 59.6; phase night hour 3.2 (device clock drifts -7 h, pre-existing; exercises the night path); fish=12 live=5; visits=0 (night schedule, same as v0.25.15 soaks); memLevel normal memLimitPct=0 availKiB=501760 artTotalKiB=21419 totalPeakKiB=24171 sceneKiB=4861 (+31 vs v0.25.15, matches the larger static layers) gcOrphaned=0; zero BRC/compile/abort console lines. No day-hour or visual-frame witness claimed from this session."
+ },
+ "package": {
+  "file": "dist/aquarium.zip",
+  "size_bytes": 9833057,
+  "md5": "5a406a1dbc3105b0805848c759fe4a96",
+  "build_version": 16
+ },
+ "evidence_full_capture_dir": "C:/Users/joshu/AppData/Local/Temp/opencode/staticfix-evidence/ (FINAL_REPORT.md, 38 frames, stills/zooms/motion GIF, hash_manifest)",
+ "candidate_art_sha256": {
+  "sand_floor.png": "066634cdba70253bb2ca2455c4b9aceb64db6b6b45505f1893ed1e16d14a3ec1",
+  "mid_reef.png": "8fba9a08c9683bc711cdb14d79b59fdc4e40bc237eab59f2060b00c3bc168649"
+ }
+}
