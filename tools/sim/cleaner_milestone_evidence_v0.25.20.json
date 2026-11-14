@@ -1,0 +1,47 @@
+{
+ "milestone": "v0.25.20 cleaner behavior: station-client loop + reef-walk excursions + roaming second cleaner",
+ "status": "simulator-verified; DEVICE DEPLOYMENT PENDING",
+ "review_fixes": {
+  "fix1_per_frame_allocation": {
+   "change": "cleanerTuning() AA is built once in initFeeding as ctx.cleanerTn; updateCleaner and updateRoam read the cached reference only. Audit sweep (tools/sim/cleaner_alloc_audit.py) proves every surviving alloc token on the per-frame paths is event-guarded: updateCleaner has exactly 1 (the client pick task AA, created when a client is chosen), updateRoam has 3, all inside the once-per-visit entry branch (2 NewSprite + 1 print concat). No CreateObject/AA/array/string allocation executes per frame.",
+   "test": "cleaner_behavior_test.py C8/C8b/C9/C9b/C9c/C9d all PASS"
+  },
+  "fix2_left_half_coverage": {
+   "change": "cleanerWaypoints() extended from 5 to 7 stops; two left-half stops added above the reef surface (mid_reef alpha checked): (230,542) over the left sand shelf (surface y 631) and (324,548) over the left boulder shoulder (surface y 626). x=230 clears the 128px (10%) wall band including the +-26px figure-eight swing; transit aim (wp.y-cy)*0.10 cannot push any target negative.",
+   "evidence": "mirror law L1c: resident spends 107-160 s of each 2400 s run at x<340*sc (station sits at 785 and cannot reach); day sim D2b: 22.0 s left-half at accelerated real runtime; frame proof: cleaner sprite template-matched (score 0.79-0.80 vs raw production sheet, global best) at frame (21,375)/(50,384) == design x 241/240, left excursion 0766/0854, ring verified on-fish by eye"
+  }
+ },
+ "gates": {
+  "cleaner_behavior_test": "PASS - contracts C1-C10+M, laws L1-L6, 2400 s x scales {1.0,1.5} x seeds {20261114,+1,+2}: 27-31 excursions/run all return; picks off-station 0; night aborts in-flight excursion, tuck 99.9% z=14; x range sc1.0 (197,929) sc1.5 (295,1394) inside 10% band; 84/84 roam crossings monotonic; two cleaners on screen 328-405 s/run",
+  "cleaner_alloc_audit": "PASS - per-frame path allocates nothing; surviving hits event-guarded",
+  "cleaner_day_sim_D_LAWS": "PASS (instrumented, scale auto-estimated 0.996) - D0-D6 incl. D1b (9 departures / 12 station-arrival prints) and D2b left-half; night z=14 100% of 1132 night frames; roam x range -100..1358; fps samples 35.9..55.8",
+  "preflight": "OK (15 fields, manifest pure-LF, refs exist)",
+  "fish_gate": "ALL GREEN - fleet unchanged (topology/finattr/axis/eyefacing/facing/gait/pigment/landmarks/ship/holes/sholes; sheets 26/26)",
+  "floor_gate": "G1 G1_seam G2 G3 G4_mesh G4_texture G5_step_day/tw/dapple/caustic_bytes all PASS",
+  "caustics_gate": "ALL LAWS PASS (shipped bytes)"
+ },
+ "production_sim_exact_dist_bytes": {
+  "zip": "dist/aquarium.zip (f8baf49c56134276f1e3b26027a000dfee24b21b2dab6befc3d576aba6deaa65, 9835143 bytes); sim copy adds ONLY the runner entry shim file, zip main.brs sha == tree main.brs sha (ed353e5bed49c34e572961c03481f970f2d5563d057b7b868c35dd71e561d848)",
+  "run": "brs-engine browser sim, PRODUCTION tuning (idle 26-68 s, roamGap 70-190 s), real day clock hour 12.3",
+  "boot": "[aquarium] v0.25.20 start screen=1280x720; cleaner: station at 785,582 cleanerKiB=427",
+  "events": "cleaning pick + at-station; off station, reef walk (2 stops) -> back at the station (full closed excursion, real timing); roaming wrasse enters from left -> left the tank",
+  "stats": "t=60s fps=45.7 phase=day sceneKiB=5321 exc=1 roam=1 cleanerKiB=427",
+  "diagnostics": "0 error/crash/diag lines; 0 [cleandbg] lines (telemetry false in shipped bytes)"
+ },
+ "package_identity": "python tools/package.py run twice -> 84/84 entries equal by size+CRC, zip sha256 equal (f8baf49c...); no source/sim_entry.brs in package",
+ "art_untouched": {
+  "cleaner_wrasse_r.png": "d5366dea02de48542448c561934eb4bc12551652d370b0da36180def8275ae48",
+  "cleaner_wrasse_l.png": "63ecf15967337d795dae3aa3a07176c5401d82f3c4c05b69aaa95a60434ada4",
+  "scenery_and_fleet": "zero pixel changes this milestone (cleaner runtime behavior only); cleaner bitmaps shared by resident+roamer: pixel delta of roamer = 0 (reads resident's tinted regions live), cleanerKiB 427 unchanged"
+ },
+ "evidence_files_temp": [
+  "TEMP:opencode/cleaner_milestone/r5/sync_events.txt (instrumented run telemetry)",
+  "TEMP:opencode/cleaner_milestone/r5/prod_events.txt (production-bytes event log)",
+  "TEMP:opencode/cleaner_milestone/r5/cleaner_trajectory.png (full day/night/return path map, both halves)",
+  "TEMP:opencode/cleaner_milestone/r5/left_half_excursion.gif (morning left excursion, telemetry captioned)",
+  "TEMP:opencode/cleaner_milestone/r5/left_w1_f0766.png left_w2_f0854.png (sprite-match witnesses at design x 241/240)",
+  "TEMP:opencode/cleaner_milestone/r5/f0187..f0892.jpg (278 canvas frames across day+night+return)"
+ ],
+ "visual_witnesses_note": "day/twilight/dusk visual witnesses are SIMULATOR captures; no TV screen image of the device is available and no visual device witness is claimed",
+ "device": "Melly's Roku (3830R) offline at commit time -> deployment + on-device witness PENDING; this package must not be assumed live on hardware"
+}

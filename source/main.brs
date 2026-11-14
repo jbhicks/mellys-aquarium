@@ -2169,6 +2169,48 @@ function stationSpot() as object
     return { x: 785.0, y: 582.0, top: 594.0 }
 end function
 
+' Resident cleaner behavior tuning (v0.25.20 candidate). The wrasse is not a
+' pet on a pedestal: after an idle interval on the plate it takes a stroll
+' over the reef (a few hovering stops with a figure-eight dance), then comes
+' home. Clients are only ever picked while it is at the station, so a client
+' always finds its cleaner on the plate (taskSteer's "clean" targets the fixed
+' station). All times in seconds. A sim variant may patch these numbers
+' exactly like mk*.sh patches dayCycleDebug(); production uses these.
+' Excursion tuning table. Built ONCE at init into ctx.cleanerTn (see
+' initFeeding): the update loops only ever read the cached reference, so a
+' 60 fps frame allocates no AA here. Do not call this from update code.
+function cleanerTuning() as object
+    return {
+        idleMin: 26.0, idleRand: 42.0,    ' station time before an excursion
+        legsMin: 2, legsMax: 4,           ' reef stops per excursion
+        figMin: 3.2, figRand: 3.6,        ' dance time at each stop
+        legMaxT: 9.0,                     ' transit timeout per leg (arrive-or-go)
+        roamChance: 0.55, roamTry: 16.0,  ' roaming second cleaner: enter odds
+        roamGapMin: 70.0, roamGapRand: 120.0 ' ... and the gap between visits
+    }
+end function
+
+' Hover points in front of the mid reef (720p design coords): above the
+' coral/limu surfaces listed in grazeSpots(), well inside the tank so no leg
+' of the trip reads as wall-pacing.
+function cleanerWaypoints() as object
+    return [
+        { x: 230.0, y: 542.0 },   ' above the left sand shelf and limu
+        { x: 324.0, y: 548.0 },   ' above the left boulder shoulder
+        { x: 392.0, y: 516.0 },   ' above the left limu rocks
+        { x: 620.0, y: 556.0 },   ' above the mid boulder
+        { x: 706.0, y: 540.0 },   ' above the mid-right rock
+        { x: 840.0, y: 500.0 },   ' open shoulder east of the plate
+        { x: 896.0, y: 476.0 }    ' above the right shelf
+    ]
+end function
+
+' DEBUG override (default off, same convention as dayCycleDebug): telemetry
+' prints one [cleandbg] state line every 0.5 s for the behavior test rig.
+function cleanerDebug() as object
+    return { telemetry: false }
+end function
+
 ' Reef / limu surfaces herbivores can graze (720p, from the mid_reef alpha:
 ' exposed tops, not covered by the foreground or the sea grass).
 function grazeSpots() as object
@@ -2218,6 +2260,12 @@ sub initFeeding(ctx as object)
     ctx.grazes = 0
     ctx.picks = 0
     ctx.foodClouds = 0
+    ctx.excursions = 0
+    ctx.roamVisits = 0
+    ctx.roamExits = 0
+    ' one shared, read-only excursion tuning table (never rebuilt per frame)
+    ctx.cleanerTn = cleanerTuning()
+    ctx.cdbg = cleanerDebug().telemetry
     ' tiny particle looks: food specks (pale tan) and sand puff (sandy white)
     fsz = int(5 * sc)
     if fsz < 4 then fsz = 4
@@ -2241,11 +2289,19 @@ sub initFeeding(ctx as object)
         hx: st.x * sc, hy: st.y * sc, top: st.top * sc,
         x: st.x * sc, y: st.y * sc, vx: 0.0, vy: 0.0, face: 1, flipT: 0.0, animPh: 0.0, frame: -99,
         tx: st.x * sc, ty: st.y * sc, pickT: 0.0, front: true, t: Rnd(0) * 10.0,
-        client: invalid, cd: 12.0 + Rnd(0) * 10.0, cleanT: 0.0, sleeping: false, z: 19, sprite: invalid
+        client: invalid, cd: 12.0 + Rnd(0) * 10.0, cleanT: 0.0, sleeping: false, z: 19, sprite: invalid,
+        ' excursion state (v0.25.20): station | out | back, see updateCleaner
+        mode: "station", st: "leg", wpI: -1, wp: invalid, legs: 0, wpT: 0.0, legT: 0.0,
+        excT: 0.0, eT: 0.0, wpList: [], dbgT: 0.0, dbg: 0.0
     }
+    for each w in cleanerWaypoints()
+        c.wpList.push({ x: w.x * sc, y: w.y * sc })
+    end for
+    c.eT = 14.0 + Rnd(0) * 30.0   ' first stroll sooner than a steady-state one
     ctx.cleaner = c
     cleanerSkin(ctx)
     c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), c.right[0], c.z)
+    initRoam(ctx)
     print "[aquarium] cleaner: station at"; int(c.hx); ","; int(c.hy); " cleanerKiB="; int(c.bytes / 1024)
 end sub
 
@@ -2538,7 +2594,10 @@ sub updateCleaner(ctx as object, dt as float)
     end if
     if cl = invalid and not night then
         c.cd = c.cd - dt
-        if c.cd <= 0 then
+        ' away on an excursion: hold the call near-ready but don't invite a
+        ' client to an empty plate (it picks the moment the cleaner is home)
+        if c.mode <> "station" and c.cd < -2.0 then c.cd = -2.0
+        if c.cd <= 0 and c.mode = "station" then
             best = invalid
             bd = 520.0 * sc
             for each f in ctx.fish
@@ -2565,6 +2624,80 @@ sub updateCleaner(ctx as object, dt as float)
     if cl <> invalid then
         if cl.task.phase = 1 then working = true
     end if
+    ' ---- resident excursion state machine (v0.25.20) ----
+    ' station (dance on the plate) -> out: N reef stops, each a curved transit
+    ' plus a figure-eight hover -> back to the plate. Runs only while no client
+    ' is engaged; night aborts it and the tuck target below steers home.
+    tn = ctx.cleanerTn
+    if night then
+        if c.mode <> "station" then
+            c.mode = "station"
+            c.legs = 0
+            c.wp = invalid
+            c.eT = tn.idleMin + Rnd(0) * tn.idleRand
+        end if
+    else if cl = invalid and not working then
+        if c.mode = "station" then
+            c.eT = c.eT - dt
+            ' picks only ever fire at the station, so leaving with the client
+            ' call pending is safe: it fires the moment the wrasse is home
+            if c.eT <= 0 then
+                c.mode = "out"
+                c.st = "leg"
+                c.legs = tn.legsMin + int(Rnd(0) * (tn.legsMax - tn.legsMin + 1))
+                c.wp = pickWp(c)
+                c.legT = 0.0
+                c.excT = 0.0
+                ctx.excursions = ctx.excursions + 1
+                print "[aquarium] cleaner: off station, reef walk ("; c.legs; " stops)"
+            end if
+        else if c.mode = "out" then
+            c.excT = c.excT + dt
+            if c.st = "fig" then
+                c.wpT = c.wpT - dt
+                ' figure-eight over the stop: a closed 2:1 Lissajous, reads as
+                ' a display swim rather than a line paced back and forth
+                q = c.t * 1.9
+                c.tx = c.wp.x + Sin(q) * 26 * sc
+                c.ty = c.wp.y + Sin(q * 2 + 1.5708) * 11 * sc
+                if c.wpT <= 0 then
+                    c.legs = c.legs - 1
+                    if c.legs <= 0 then
+                        c.mode = "back"
+                        c.excT = 0.0
+                    else
+                        c.wp = pickWp(c)
+                        c.st = "leg"
+                        c.legT = 0.0
+                    end if
+                end if
+            else
+                ' transit: aim a hand-breadth past the stop with a slow lateral
+                ' bob so the path arcs instead of ruling a straight line
+                c.legT = c.legT + dt
+                dx = c.wp.x - c.x
+                dy = c.wp.y - c.y
+                c.tx = c.wp.x - dy * 0.10 + Sin(c.t * 2.2) * 8 * sc
+                c.ty = c.wp.y + 8 * sc + Sin(c.t * 1.3) * 10 * sc
+                if dx * dx + dy * dy < (18 * sc) * (18 * sc) or c.legT > tn.legMaxT then
+                    c.st = "fig"
+                    c.wpT = tn.figMin + Rnd(0) * tn.figRand
+                end if
+            end if
+        else
+            ' back: head for the plate (gentle bob on the home target)
+            c.excT = c.excT + dt
+            dx = c.hx - c.fw * 0.5 - c.x
+            dy = c.hy - c.fh * 0.5 - c.y
+            c.tx = c.hx - c.fw * 0.5 + Sin(c.t * 1.8) * 6 * sc
+            c.ty = c.hy - c.fh * 0.5 + Sin(c.t * 1.1) * 5 * sc
+            if dx * dx + dy * dy < (12 * sc) * (12 * sc) or c.excT > 20.0 then
+                c.mode = "station"
+                c.eT = tn.idleMin + Rnd(0) * tn.idleRand
+                print "[aquarium] cleaner: back at the station"
+            end if
+        end if
+    end if
     z = 19
     if night then
         ' tucked under the plate coral for the night (behind the mid reef)
@@ -2590,7 +2723,7 @@ sub updateCleaner(ctx as object, dt as float)
         else
             z = cz - 1
         end if
-    else
+    else if c.mode = "station" then
         ' bobbing "dance" over the station
         c.tx = c.hx - c.fw * 0.5 + Sin(c.t * 0.7) * 16 * sc
         c.ty = c.hy - c.fh * 0.5 - 4 * sc + Sin(c.t * 4.2) * 3.5 * sc
@@ -2644,6 +2777,139 @@ sub updateCleaner(ctx as object, dt as float)
         end if
     end if
     c.sprite.MoveTo(int(c.x), int(c.y))
+    ' optional state trace for the behavior rig (cleanerDebug, default off)
+    c.dbgT = c.dbgT + dt
+    if ctx.cdbg then
+        c.dbg = c.dbg + dt
+        if c.dbg >= 0.5 then
+            c.dbg = 0.0
+            rs = 0
+            rxs = -9999.0
+            rys = -9999.0
+            r = ctx.roam
+            if r <> invalid and r.on then
+                rs = 1
+                rxs = r.x
+                rys = r.y
+            end if
+            print "[cleandbg] t"; c.dbgT; "mode"; c.mode; "x"; int(c.x); "y"; int(c.y); "z"; c.z; "roam"; rs; int(rxs); int(rys); "cleans"; ctx.cleans; "bkt"; ctx.lightBucket
+        end if
+    end if
+end sub
+
+' Next excursion stop: any waypoint but the last one visited.
+function pickWp(c as object) as object
+    n = c.wpList.count()
+    i = int(Rnd(0) * n)
+    if i >= n then i = n - 1
+    if n > 1 then
+        tries = 0
+        while i = c.wpI and tries < 8
+            i = int(Rnd(0) * n)
+            if i >= n then i = n - 1
+            tries = tries + 1
+        end while
+    end if
+    c.wpI = i
+    return c.wpList[i]
+end function
+
+' ---- roaming cleaner (v0.25.20) -------------------------------------
+' Occasionally a second cleaner wrasse crosses the open water. It is a
+' dedicated behavior instance, NOT a fishCatalog species: the catalog drives
+' spawning, the fleet legend and the diet/feed pipeline, and this actor needs
+' none of that - it only needs the art. It therefore shares the resident's
+' decoded + tinted bitmaps: the region tables are read LIVE from the resident
+' each frame (so per-light re-skins apply automatically), and the pixel
+' memory delta is exactly zero - one extra roSprite plus a few small region
+' views. If the resident art is missing there is no roam instance at all.
+sub initRoam(ctx as object)
+    if ctx.cleaner = invalid then return
+    ctx.roam = {
+        on: false, cd: 25.0 + Rnd(0) * 45.0, t: 0.0,
+        x: 0.0, y: 0.0, y0: 0.0, dir: 1, vx: 0.0, ph: 0.0,
+        animPh: 0.0, frame: -99, sk: -1, sprite: invalid
+    }
+end sub
+
+sub updateRoam(ctx as object, dt as float)
+    r = ctx.roam
+    if r = invalid then return
+    c = ctx.cleaner
+    if c = invalid then return
+    sc = ctx.scale
+    tn = ctx.cleanerTn
+    if not r.on then
+        if ctx.lightBucket = 2 then return   ' no entries at night
+        r.cd = r.cd - dt
+        if r.cd > 0 then return
+        if Rnd(0) > tn.roamChance then
+            r.cd = tn.roamTry
+            return
+        end if
+        ' enter just off-screen, upper-mid water well above the reef crest
+        r.on = true
+        ctx.roamVisits = ctx.roamVisits + 1
+        r.dir = 1
+        if Rnd(0) < 0.5 then r.dir = -1
+        if r.dir = 1 then
+            r.x = -c.fw - 20 * sc
+        else
+            r.x = ctx.W + c.fw + 20 * sc
+        end if
+        r.y0 = ctx.H * (0.26 + Rnd(0) * 0.20)
+        r.y = r.y0
+        r.vx = r.dir * (36.0 + Rnd(0) * 26.0) * sc
+        r.ph = Rnd(0) * 6.2832
+        r.t = 0.0
+        r.animPh = Rnd(0) * c.nf
+        r.frame = -99
+        r.sk = c.light
+        if r.dir = 1 then
+            r.sprite = ctx.compositor.NewSprite(int(r.x), int(r.y), c.right[0], 19)
+        else
+            r.sprite = ctx.compositor.NewSprite(int(r.x), int(r.y), c.left[0], 19)
+        end if
+        side = "right"
+        if r.dir = 1 then side = "left"
+        print "[aquarium] cleaner: roaming wrasse enters from " + side
+    else
+        ' steady crossing swim with a slow vertical sway
+        r.t = r.t + dt
+        r.x = r.x + r.vx * dt
+        r.y = r.y0 + Sin(r.t * 0.7 + r.ph) * 22 * sc
+        if r.sk <> c.light then
+            ' resident re-skinned for a new light bucket: pick up the new
+            ' region tables on the next frame set
+            r.sk = c.light
+            r.frame = -99
+        end if
+        spd = Abs(r.vx)
+        r.animPh = r.animPh + dt * c.nf * (1.2 + spd / (40.0 * sc))
+        while r.animPh >= c.nf
+            r.animPh = r.animPh - c.nf
+        end while
+        fi = int(r.animPh)
+        fk = (fi + 1) * r.dir
+        if fk <> r.frame then
+            r.frame = fk
+            if r.dir = 1 then
+                r.sprite.SetRegion(c.right[fi])
+            else
+                r.sprite.SetRegion(c.left[fi])
+            end if
+        end if
+        r.sprite.MoveTo(int(r.x), int(r.y))
+        m = c.fw + 40 * sc
+        if r.x < -m or r.x > ctx.W + m then
+            r.sprite.Remove()
+            r.sprite = invalid
+            r.on = false
+            ctx.roamExits = ctx.roamExits + 1
+            r.cd = tn.roamGapMin + Rnd(0) * tn.roamGapRand
+            print "[aquarium] cleaner: roaming wrasse left the tank"
+        end if
+    end if
 end sub
 
 sub spawnPuff(ctx as object, x as float, y as float, z as integer)
@@ -3831,7 +4097,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     fb = feedingBytes(ctx)
     ob = octoBytes(ctx)
     line = line + " guards=" + stri(ctx.guards).trim() + " chaseOffs=" + stri(ctx.chaseOffs).trim() + " hidings=" + stri(ctx.hidings).trim()
-    line = line + " cleans=" + stri(ctx.cleans).trim() + " grazes=" + stri(ctx.grazes).trim() + " picks=" + stri(ctx.picks).trim() + " foodClouds=" + stri(ctx.foodClouds).trim() + " food=" + stri(ctx.food.count()).trim()
+    line = line + " cleans=" + stri(ctx.cleans).trim() + " grazes=" + stri(ctx.grazes).trim() + " picks=" + stri(ctx.picks).trim() + " foodClouds=" + stri(ctx.foodClouds).trim() + " food=" + stri(ctx.food.count()).trim() + " exc=" + stri(ctx.excursions).trim() + " roam=" + stri(ctx.roamVisits).trim()
     if ctx.cleaner <> invalid then line = line + " cleanerKiB=" + stri(int(ctx.cleaner.bytes / 1024)).trim()
     if ctx.octo <> invalid then
         o = ctx.octo
@@ -3950,7 +4216,7 @@ sub runAquarium()
         shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0,
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
-        cleaner: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, feedBytes: 0,
+        cleaner: invalid, roam: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, excursions: 0, roamVisits: 0, roamExits: 0, cdbg: false, feedBytes: 0,
         creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
@@ -4314,6 +4580,7 @@ sub runAquarium()
         updateShafts(ctx, dt)
         updatePlankton(ctx, nowS, dt)
         updateCleaner(ctx, dt)
+        updateRoam(ctx, dt)
         updateFood(ctx, dt)
         updateVisitor(ctx, dt, nowS)
         for each c in ctx.creatures
