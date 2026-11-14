@@ -182,6 +182,51 @@ control (the wave is on the depth axis, so silhouette *area*/centroid metrics
 are pitch-contaminated — the file header explains the dead drafts). Catches:
 the mirrored wave baked INTO the sheets; frame-order errors.
 
+## Stage 4b/4c — PIGMENT vs REALITY.  `pigment_gate.py` + `pigment_landmarks.py`  [NEW 2026-11-13, minted by the spotfin eye-band erasure]
+
+The human-eye lesson: every geometry/tone gate stayed GREEN while the spotfin's
+defining band was tone-compressed to invisibility (sheet dark-frac 0.000 vs photo
+0.44). Zone coverage and pose law cannot see *which anatomy* carried the fraction,
+so two complementary laws run on every fleet pass:
+
+- **4b window law** (`pigment_gate.py`): head-window (u 0.05–0.45) dark coverage
+  (DARKx 0.75) + contrast, photo vs 24-frame sheet. THE PHOTO FRAME IS ANCHORED,
+  NOT ASSUMED: colour mask → PCA level → roll search (±45°, PCA lies on round
+  spread-fin fish) → fold+flip by silhouette NCC against the **fin-folded** sheet
+  envelope (per-column median of gait spans; a raw swinging cell shifted the
+  spotfin band out of its own window by +0.13u). Ambiguous fold → ink-blob
+  correspondence arbitration → span law → else NO-VERDICT (blocks; a silent green
+  is the sin this whole area exists to prevent). **The fold/anchor is a MEASUREMENT
+  ANCHOR only — the facing/eyefacing gates (stages 3/1b) own orientation law**;
+  if a mirrored sheet ever passed those, this law would follow it, so all three
+  stages must stay in fish_gate together. Fix A removed the OLD defect: the
+  un-levelled diagonal photo window measured spotfin head-dark 0.408 (vs 0.128
+  anchored) and false-failed the APPROVED art at keep 50% — reproduced verbatim
+  in `pigment_controls.py` as a regression record. Fleet: 13/13 PASS, spotfin
+  keep 161% (anchored photo measures the band core; sheet carries band + margin).
+- **4c landmark law** (`pigment_landmarks.py`): the DEFINING MARKINGS per fault
+  class as true-black ink (BLACKx 0.45 — lifted yellow fins ~0.6+ never count):
+  BAND (u .05–.45) / REAR-DORSAL / REAR-VENTRAL (u .55–1, v split only when the
+  vertical anchor is strong, else honest u-only REAR merge). A class is OWED only
+  if the photo shows a blob that survives 1 erosion (fin-edge slivers of 86–128 px
+  cannot fail a sheet — parrotfish/saddle_wrasse SKIP honestly). KEEP = ink mass
+  at EXPORT RESOLUTION: the photo ink map is BOX-downsampled to the cell's body
+  scale (same area-average as the bake), killing the subpixel-thinning false-fails
+  (raw density: humuhumu 64%, puffer 57%); sheet side median frame for BAND,
+  MAX frame for REAR (gait swings marks); contrast paired to that same frame (the
+  no-ink default 1.0 must not poison a median — parrotfish +0.71 false lift).
+  Per-class floors sit between MEASURED populations (never transplanted from 4b's
+  metric): BAND 0.50 (healthy ≥63 vs faults 11–38), REAR 0.65 (healthy ≥109 vs
+  faults 35–53). Species with no true-black ink (anthias) SKIP named.
+- **Controls** (`pigment_controls.py`, own scratch dir, production bytes
+  untouched): band-paled FAILs naming BAND (spotfin 38%, humuhumu 11%),
+  blotch-erased FAILs naming a REAR class (spotfin 35%, raccoon 53%), other
+  class stays green each time (fault classes are independent), full band erase
+  on spotfin records WHY 4c exists (4b still reads keep 102% on the same erased
+  sheet), half-thinned profiles documented, current art PASSes both laws, and
+  the old diagonal-window false-fail replays. Exit non-zero on any broken
+  assertion — the control suite is a CI-able artifact, not a demo.
+
 ## Stage 5 — PACKAGE (zip contract).  `zip_verify_art.py`
 
 Runs against `tools/sim/web/aquarium.zip`:

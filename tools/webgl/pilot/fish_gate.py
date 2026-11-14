@@ -13,6 +13,14 @@ Order = pipeline order, so a failure names the stage to fix:
           only note - the puffer fault, 2026-11-12)
   3. facing    sheet_facing_probe.py   - sheets filmed nose-right (whole fleet)
   4. gait      sheet_gait_probe.py     - travelling wave not mirrored in PNGs
+  4b pigment   pigment_gate.py         - dark head-feature coverage/contrast vs
+          the photo, frame LEVELLED + anchored to the gated sheet orientation
+          (Fix A 2026-11-13: the raw diagonal photo window was a 2x-inflated
+          fake reference). NO-VERDICT (unalignable photo) blocks, never greens.
+  4c landmarks pigment_landmarks.py    - per fault class (BAND / REAR) true-black
+          ink MASS vs photo at export resolution (Fix B 2026-11-13); band-paled
+          and blotch-erased fail independently - pigment_controls.py proves it.
+          Anchors to the facing gate's orientation law, it is not a facing test.
   5. ship      zip_verify_art.py       - cells/corners/fill in the packaged zip
   6. photo     fish_photo_fidelity.py  - tone vs each species' OWN photograph
                                           (optional: --photo; slow)
@@ -22,11 +30,12 @@ Order = pipeline order, so a failure names the stage to fix:
   7c sholes    sheet_holes_probe.py    - enclosed background holes + edge clips
           in the SHIPPING SHEETS (file space, every catalog swim/turn sheet):
           body-interior see-through / membrane dust (FrontSide film-cull fault;
-          DoubleSide bake fix 2026-11-13) / flickering big gaps / edge clip
+          DoubleSide bake fix 2026-11-13) / flickering big gaps / edge clip 
 
 Usage: python fish_gate.py [stems...] [--photo] [--skip-zip]
 Exit 0 = every stage green (or absent for the given stems). Non-zero = the
 number of failed stages. Stages 2-4,6 are fleet-level: they always run whole.
+Note: 4b/4c register photos to sheets (roll search) - ~1 min per fleet pass.
 """
 import os
 import subprocess
@@ -41,6 +50,8 @@ STAGES = [
     ('eyefacing', ['fish_eye_facing_probe.py'], False),
     ('facing',   ['sheet_facing_probe.py'], False),
     ('gait',     ['sheet_gait_probe.py'], False),
+    ('pigment',  ['pigment_gate.py'], True),
+    ('landmarks', ['pigment_landmarks.py'], True),
     ('ship',     ['zip_verify_art.py'], False),
     ('photo',    ['fish_photo_fidelity.py'], False),
     ('tank',     ['fish_tank_fidelity.py'], True),
