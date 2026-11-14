@@ -1,6 +1,6 @@
 {
  "milestone": "v0.25.20 cleaner behavior: station-client loop + reef-walk excursions + roaming second cleaner",
- "status": "simulator-verified; DEVICE DEPLOYMENT PENDING",
+ "status": "simulator-verified; package deployed to device with identity MATCH; on-device runtime witness awaiting physical power-on (see device)",
  "review_fixes": {
   "fix1_per_frame_allocation": {
    "change": "cleanerTuning() AA is built once in initFeeding as ctx.cleanerTn; updateCleaner and updateRoam read the cached reference only. Audit sweep (tools/sim/cleaner_alloc_audit.py) proves every surviving alloc token on the per-frame paths is event-guarded: updateCleaner has exactly 1 (the client pick task AA, created when a client is chosen), updateRoam has 3, all inside the once-per-visit entry branch (2 NewSprite + 1 print concat). No CreateObject/AA/array/string allocation executes per frame.",
@@ -43,5 +43,5 @@
   "TEMP:opencode/cleaner_milestone/r5/f0187..f0892.jpg (278 canvas frames across day+night+return)"
  ],
  "visual_witnesses_note": "day/twilight/dusk visual witnesses are SIMULATOR captures; no TV screen image of the device is available and no visual device witness is claimed",
- "device": "Melly's Roku (3830R) offline at commit time -> deployment + on-device witness PENDING; this package must not be assumed live on hardware"
+ "device": "Deployed 2026-11-14 after promotion: install ok, package identity MATCH (appType=channel size=9835143 md5=bc440a4b7e961c37f489e66020a9003e == dist zip); running instance at install time was the pre-existing OLD-version screensaver (uptime t=16384 s, no exc=/roam= fields). One authorized /keydown/PowerOff cycle (the same protocol as v0.25.17) to force a relaunch; the paired PowerOn timed out and the stick left the network (exact recurrence of the v17 incident signature: no network wake). PowerOff NOT repeated; no further probing. The installed package IS v0.25.20, but ON-DEVICE RUNTIME WITNESS (fresh v0.25.20 boot line, advancing stats, exc=/roam= live) AWAITS PHYSICAL POWER-ON of the TV/stick. No visual device witness is claimed."
 }
