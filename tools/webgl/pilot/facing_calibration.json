@@ -7,5 +7,23 @@
   "tail_iou_flip": 0.7,
   "proven": "ref-IoU vs 6fb1d12 legend-verified art + mirrored control, review 2026-11-14",
   "date": "2026-11-14"
+ },
+ "convict_tang_r.png": {
+  "sha256": "785ed9b59fe3826509419266d58a4704a1f148d6806ed8cabf86fe3a713adffc",
+  "ref_iou_same": 0.923,
+  "ref_iou_flip": 0.754,
+  "tail_iou_same": 0.954,
+  "tail_iou_flip": 0.699,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
+ },
+ "achilles_tang_r.png": {
+  "sha256": "3ff495da5e3b9c71a53dc8fb4611421d60f5bc9411e01d0935a9c26c48c2cbd4",
+  "ref_iou_same": 0.879,
+  "ref_iou_flip": 0.748,
+  "tail_iou_same": 0.94,
+  "tail_iou_flip": 0.694,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
  }
 }

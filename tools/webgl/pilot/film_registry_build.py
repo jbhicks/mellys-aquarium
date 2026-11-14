@@ -27,8 +27,8 @@ IDS = {
     # legacy 2026-11-09 production-era rig films (the fleet's current v1 sheets
     # predate the registry; their id is recorded here attested:false by the gate)
     'yellow': ('yellow_tang', '2026-11-09 prod-era legacy rig film; superseded by snoutv1', 'superseded'),
-    'convict': ('convict_tang', '2026-11-09 prod-era legacy rig film', 'current'),
-    'achilles': ('achilles_tang', '2026-11-09 prod-era legacy rig film', 'current'),
+    'convict': ('convict_tang', '2026-11-09 prod-era legacy rig film', 'superseded'),
+    'achilles': ('achilles_tang', '2026-11-09 prod-era legacy rig film', 'superseded'),
     'humuhumu': ('humuhumu', '2026-11-12 rebuild film', 'superseded'),
     'parrot': ('parrotfish', '2026-11-09 prod-era film', 'current'),
     'moorish': ('moorish_idol', '2026-11-09 prod-era film', 'current'),
@@ -41,6 +41,9 @@ IDS = {
     # yellow snout round (v0.25.21/22)
     'ytsnoutv1': ('yellow_tang', 'snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film', 'current'),
     'ytpremorph': (None, 'diagnosis-only legacy-rig film of the unmorphed sculpt', 'diagnostic'),
+    # v0.25.23 per-species tang morphs (each fitted to its own photo; new unique ids)
+    'convictm1': ('convict_tang', 'convict m1 morph film, 2026-11-14', 'current'),
+    'achillesm1': ('achilles_tang', 'achilles m1 morph film, 2026-11-14', 'current'),
     # canyon/iteration probes from earlier rounds (never consumable)
     'yellow-can': (None, 'head-on canyon diagnostic', 'diagnostic'),
     'convict-can': (None, 'head-on canyon diagnostic', 'diagnostic'),

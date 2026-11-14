@@ -25,5 +25,61 @@
    "l": "2c5fd54ffe8374aa0345b11a65925ac9"
   },
   "note": "seeded from v0.25.22 evidence (provenance emission added to turn_bake afterwards)"
+ },
+ {
+  "filmed_id": "convictm1",
+  "species": "convict_tang",
+  "baked_at": "2026-11-14 16:09:51",
+  "negatives": [
+   {
+    "file": "B-turn-convictm1-f0.png",
+    "md5": "c8046a2ccb6d96f106a7cc10468ca92e",
+    "mtime": "2026-11-14 16:08:30"
+   },
+   {
+    "file": "B-turn-convictm1-f1.png",
+    "md5": "824e959685c113eee8b5ac7d2134c4e5",
+    "mtime": "2026-11-14 16:08:37"
+   },
+   {
+    "file": "B-turn-convictm1-f2.png",
+    "md5": "186207aa8bd46201217a3cffa2113d24",
+    "mtime": "2026-11-14 16:08:44"
+   }
+  ],
+  "sheets": {
+   "r": "4c0a3a77aa392ccec1bd05a2668e40f0",
+   "l": "6edf3362f42193a214f23e3ba43ed564",
+   "r_bytes": 25826,
+   "l_bytes": 25709
+  }
+ },
+ {
+  "filmed_id": "achillesm1",
+  "species": "achilles_tang",
+  "baked_at": "2026-11-14 16:09:56",
+  "negatives": [
+   {
+    "file": "B-turn-achillesm1-f0.png",
+    "md5": "0cd1b9bb87720610a11240aa5f5badc6",
+    "mtime": "2026-11-14 16:08:48"
+   },
+   {
+    "file": "B-turn-achillesm1-f1.png",
+    "md5": "5fb0f80a34121686dc45f86f793ba6ed",
+    "mtime": "2026-11-14 16:08:55"
+   },
+   {
+    "file": "B-turn-achillesm1-f2.png",
+    "md5": "ced37ba4b4d6b0edbc0e4e4157ca8a5f",
+    "mtime": "2026-11-14 16:08:59"
+   }
+  ],
+  "sheets": {
+   "r": "f8acde9a26abb8cafc8faa0f58db7ee6",
+   "l": "1be12eb14ab59a67ebde331004bff10a",
+   "r_bytes": 27768,
+   "l_bytes": 27687
+  }
  }
 ]

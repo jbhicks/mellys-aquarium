@@ -139,3 +139,39 @@
   tools/sim/yellow_tang_snout_v1_fix_evidence_v0.25.22.json.
 - Housekeeping: puffer refs/probes left dirty-preserved (not committed); snout_profile_gate.py stays
   untracked per instruction; worktree sim stays stopped; canonical :8665/:8081/:8082 left as found.
+
+## 2026-11-14 16:0x-18:1x A-opencode - v0.25.23: per-species tang morphs (convict + achilles) + permanent v1 parity law
+
+- PART 1 (promoted as its own commit a2205c8, pushed): the stale-negative failure class from v0.25.22 is now a
+  permanent fleet law. pilot/v1_parity_check.py: G1 structure + G2 tone + G3 crease parity (self-referenced
+  interior dark high-pass ratio vs the species' OWN swim sheet - the ONLY instrument that rejects the control:
+  tone bands alone cannot, ornate/saddle/anthias sit below the rejected sheet's luma ratios) + G4 line parity +
+  P provenance (film_registry.json = every B-turn-* negative by id+md5+mtime; bake_provenance.json now emitted
+  by turn_bake.py per bake; cross-id consumption, staleness, diagnostic-id certification, and unattested changed
+  bytes all VIOLATION). Fleet 13/13 PASS (yellow attested, 10 legacy-frozen, control rejected 4x G3, v22 replay
+  CAUGHT, exit 0). Bands calibrated on the production fleet, dark-animal yaw decay (achilles cell1/2 luma
+  0.705/0.406) and spotfin pale-head desaturation measured, not hand-waved - the DISCRIMINATOR is crease parity.
+- PART 2: the yellow snout-morph technique generalized per species. Both fitted from the SAME untouched shared
+  sculpt (sha 3d0a7e85 staged read-only); geometry-only - COLOR_0/UV/gait bytes byte-identical, 452899
+  out-of-region verts position-identical. Fitter law: same fields/penalties as yt_morph, but the photo side is
+  THE GATE'S OWN segmentation (convict/achilles photos nose-R visually verified via overlays - thin-end auto law
+  flips on protruding mouth tubes / lunate tails - instrument correctness fix, bands untouched; achilles bounds
+  widened for search only, gd<=1.6). Both species GREEN at candidate m1 - correction cap intact.
+- Filmed convictm1/achillesm1 (route 302 intercept of the repo-served build GLB; unknown bake ids silently fall
+  back to SPECIES[0] - learned the hard way on the first capture pass, re-shot with real ids). 24 swim + 3 turn
+  negatives each, all 200; baked through pilot_bake + the exact turn_bake path; provenance attested.
+- Review: legend A/B + fleet legend + swim/turn GIFs + early-evidence studio montage (rendered-ratio cross-check
+  agrees with analytic) - identities distinct (convict blunter/deeper, achilles dome), _r faces right.
+- Suite on resulting bytes (ALL GREEN): fish_gate --photo both species 6 stages incl. ship, v1_parity 13/13 +
+  control rejected, snout_profile PASS/PASS, pigment_gate/landmarks OK, sheet_facing_probe cross-check cleared +
+  calibrated both (IoU 0.92/0.88), turn_check monotone (canyon = family edge-artifact precedent, baked cells 0),
+  turn2_check PASS (ROUND_REVIEWED allowlist - v2 sheets for these species would STILL be a leak), preflight,
+  floor, caustics, package.py x2 byte-identical (f6fdfc3d2b07, build 23), zip_verify_art 56/0/0, zip_verify_turns
+  ALL MATCH; :8665 exact dist bytes + shim only, 6 boot + 8 tank frames zero errors, both species verified
+  ACTUAL-size in-tank (composites in Temp artifacts). SIMULATOR-VERIFIED; DEVICE DEPLOYMENT PENDING.
+- Notes for duty/next: (1) convict turn cell1 r22 = 1.80 vs band top 1.85 - passing, thin margin, don't re-tint
+  this family's rig without re-measuring; (2) studio main.js still bakes convict/achilles from yellow_tang.glb -
+  per-species GLB wiring is an OPEN ORCHESTRATOR DECISION (this round ships art bytes only); (3) fleet profile
+  ranking: only spotfin remains RED (photo-side f6=13.2 - likely instrument/photo artifact, review pending);
+  (4) stripebelly pilot PNGs + untracked probe scripts left dirty-preserved as found; servers :8665/:8081/:8082
+  left as found (sim web zip restored UNSHIMMED, dist md5 byte-verified in place).

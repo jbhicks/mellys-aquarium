@@ -3,56 +3,56 @@
   {
    "species": "achilles_tang",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id achillesm1",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
       "w": 97,
-      "h": 71,
-      "fill": 0.594,
-      "margin": 1,
+      "h": 74,
+      "fill": 0.649,
+      "margin": 2,
       "longs": 0,
-      "lum_r": 0.969,
-      "sat_r": 1.047,
-      "r10": 0.861,
-      "r22": 0.885
+      "lum_r": 0.972,
+      "sat_r": 1.051,
+      "r10": 0.816,
+      "r22": 0.839
      },
      {
       "w": 65,
-      "h": 71,
-      "fill": 0.617,
-      "margin": 2,
+      "h": 75,
+      "fill": 0.67,
+      "margin": 1,
       "longs": 0,
-      "lum_r": 0.705,
-      "sat_r": 1.195,
-      "r10": 0.801,
-      "r22": 0.966
+      "lum_r": 0.751,
+      "sat_r": 1.178,
+      "r10": 0.723,
+      "r22": 0.834
      },
      {
-      "w": 40,
-      "h": 71,
-      "fill": 0.488,
+      "w": 43,
+      "h": 75,
+      "fill": 0.495,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.406,
-      "sat_r": 1.013,
-      "r10": 0.502,
-      "r22": 0.211
+      "lum_r": 0.479,
+      "sat_r": 0.995,
+      "r10": 0.729,
+      "r22": 0.634
      }
     ],
     "widths": [
      97,
      65,
-     40
+     43
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
-    "canyon": 0.025,
+    "canyon": 0.0233,
     "swim_longs_max": 0
    }
   },
@@ -169,56 +169,56 @@
   {
    "species": "convict_tang",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id convictm1",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
       "w": 88,
-      "h": 64,
-      "fill": 0.596,
-      "margin": 2,
+      "h": 67,
+      "fill": 0.62,
+      "margin": 1,
       "longs": 0,
-      "lum_r": 0.996,
-      "sat_r": 1.026,
-      "r10": 1.04,
-      "r22": 1.038
+      "lum_r": 0.995,
+      "sat_r": 1.023,
+      "r10": 1.023,
+      "r22": 1.033
      },
      {
       "w": 59,
-      "h": 64,
-      "fill": 0.615,
+      "h": 67,
+      "fill": 0.642,
       "margin": 2,
-      "longs": 2,
-      "lum_r": 0.973,
-      "sat_r": 1.071,
-      "r10": 1.456,
-      "r22": 1.722
+      "longs": 1,
+      "lum_r": 0.974,
+      "sat_r": 1.064,
+      "r10": 1.505,
+      "r22": 1.802
      },
      {
-      "w": 36,
-      "h": 64,
-      "fill": 0.484,
+      "w": 37,
+      "h": 67,
+      "fill": 0.491,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.961,
-      "sat_r": 0.976,
-      "r10": 1.405,
-      "r22": 1.454
+      "lum_r": 0.954,
+      "sat_r": 0.975,
+      "r10": 1.61,
+      "r22": 1.747
      }
     ],
     "widths": [
      88,
      59,
-     36
+     37
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
-    "canyon": 0.0278,
+    "canyon": 0.027,
     "swim_longs_max": 1
    }
   },

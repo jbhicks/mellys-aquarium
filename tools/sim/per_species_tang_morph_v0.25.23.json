@@ -1,0 +1,54 @@
+{
+  "milestone": "v0.25.23 per-species tang morph round: convict_tang + achilles_tang head/snout fitted to their OWN photos from the shared untouched sculpt; geometry-only; full fleet gate battery green",
+  "status": "simulator-verified; DEVICE DEPLOYMENT PENDING (device offline, not probed)",
+  "build_version": 23,
+  "part1_fleet_law": {
+    "summary": "shipped ahead of the morphs in this round (commit a2205c8): pilot/v1_parity_check.py - permanent generalized v1-turn parity + film provenance law. The v0.25.22 stale-negative failure class is now measured, not remembered.",
+    "law": "G1 structure (monotone widths, fill band, margins, ring 0, distinct cells, byte-exact L mirror, canyon<=3%) + G2 tone parity vs the species' OWN swim sheet + G3 crease parity (interior dark high-pass ratio, the discriminator; rejected yellow control reads 1.48/1.45/2.04/2.08, every clean sheet inside, worst 1.14/1.11/1.46/1.72) + G4 line parity + P provenance (film_registry.json x bake_provenance.json: no cross-id negative reuse, freshness/hash checks, changed bytes require attestation).",
+    "control": "rejected yellow v1 bake md5-pinned at pilot/fixtures/gate_control_v1rejected_yellow_tang_{r,l}.png (8b333f993d3f4bf2526d0f09ff8fec25 / ca10712c2c2c365420f556421f2b4df8) - MUST and DOES fail (4x G3)",
+    "self_test": "v22 cross-id bake replay: CAUGHT; registry integrity: ok",
+    "fleet_on_v23_bytes": "13/13 PASS (yellow/convict/achilles attested by bake provenance, 10 legacy-frozen); report pilot/v1_parity_gate.json; margin note: convict turn cell1 r22 = 1.80 vs band top 1.85 (thin margin, reported not hidden)"
+  },
+  "part2_morphs": {
+    "method": "the approved yellow_tang snout-morph technique (yt_morph.py, v0.25.21 lineage) generalized: localized geometry-only morph (axial compression + dorsal/ventral Gaussian fields + tip bump + ventral lift, eye-aspect/drift penalties, gate-band preference) fitted per species against EACH SPECIES' OWN photo curves, using the gate's own segmentation instrument (nose side visually verified R). Derived from the SAME untouched shared sculpt staged read-only (yellow_tang_premorph_full.glb, sha256 3d0a7e85...). COLOR_0/skin/UVs/gait/indices byte-untouched; 452899 out-of-region verts position-identical.",
+    "convict_tang": {"candidate": "m1 (first and only - correction cap preserved)", "sha256_head": "87aa4fca9c0f50f8", "params": "q=0.320 fp1=0.067 fp2=0.134 gd=0.620 fc=0.112 fw=0.061 kap=0.600 gt=0.000 vo=-0.019", "profile_ratios": {"f6%": 0.957, "f10%": 0.829, "f15%": 0.945, "f22%": 1.262}, "gate": "PASS A/B/C", "read": "blunter, deeper snout; identity preserved"},
+    "achilles_tang": {"candidate": "m1 (first and only - correction cap preserved)", "sha256_head": "d966aa87dee47863", "params": "q=0.400 fp1=0.093 fp2=0.120 gd=1.600 fc=0.116 fw=0.071 kap=0.205 gt=0.000 vo=-0.025", "profile_ratios": {"f6%": 0.883, "f10%": 0.892, "f15%": 0.987, "f22%": 1.082}, "gate": "PASS A/B/C", "read": "blunt dome forehead; identity preserved, distinct from convict"},
+    "instrument_fixes": "snout_profile_gate photo-nose side forced 'R' for convict/achilles (thin-end auto law flips on protruding mouth tubes / lunate tails; segmentation overlays in Temp evidence) - measurement correctness, not law weakening; bounds widening was search-space only, gate bands untouched"
+  },
+  "film_and_bake": "new unique ids convictm1/achillesm1 (route-intercept of the repo-served build GLB; uAmp 0.615/uBob 0.012, turn amp 0.15375, balance 1/1): 24 swim negatives each (all 200) + v1 3-cell turn negatives; cross-id consumption structurally impossible (each bake consumes only its own registered negatives); bake_provenance.json records emitted by turn_bake.py; NO turn2 sheets (legacy v1 only). Sheet sizes grew (deeper heads): convict swim 2400x71, achilles 2640x79; channel flip continuity unaffected (cell heights consistent across swim+turn).",
+  "promoted_bytes": {
+    "convict_tang_r.png": "7201121911a6", "convict_tang_l.png": "c3ff7de46017",
+    "turn_convict_tang_r.png": "4c0a3a77aa39", "turn_convict_tang_l.png": "6edf3362f421",
+    "achilles_tang_r.png": "29c204a49920", "achilles_tang_l.png": "7d2a1c6beab7",
+    "turn_achilles_tang_r.png": "f8acde9a26ab", "turn_achilles_tang_l.png": "1be12eb14ab5",
+    "yellow_tang_untouched": true
+  },
+  "full_suite_on_resulting_bytes": {
+    "fish_gate_convict_tang_photo": "ALL GREEN (6 stages incl. ship on v23 zip)",
+    "fish_gate_achilles_tang_photo": "ALL GREEN (6 stages incl. ship on v23 zip)",
+    "v1_parity_check": "FLEET 13/13 PASS, control rejected, self-test caught, registry intact, exit 0",
+    "snout_profile_gate": "convict PASS + achilles PASS on staged candidates (A/B/C all true)",
+    "pigment_gate_pigment_landmarks": "OK both species",
+    "sheet_facing_probe": "cross-check CLEARED both + calibrated (ref-IoU 0.92/0.88 vs 0.75 flip threshold, mirrored control passed)",
+    "turn_check_negatives": "widths monotone, edge0, fills ok; head-on canyon 7.4%/6.7% = the family edge-artifact precedent (certified yellow 7.1%; BAKED cells 0.0%)",
+    "turn2_check": "GATE PASS exit 0 (ROUND_REVIEWED allowlist added for this round's art; yellow/puffer checks + negative control unchanged)",
+    "preflight": "PASS", "floor_gate": "PASS", "caustics_gate": "ALL LAWS PASS",
+    "package": "dist/aquarium.zip md5 f6fdfc3d2b07 (9983399 B), build_version=23 pure LF, package.py x2 byte-identical, zip-vs-tree 56/56 match",
+    "production_sim": ":8665 served the exact v23 dist bytes with ONLY the sim_entry shim (art/manifest byte-verified verbatim, web zip restored unshimmed after): 6 boot + 8 tank frames, zero console errors; convict (4 tiles) and achilles (4 tiles) verified at ACTUAL size in-tank (Temp artifacts/t23_sim_*.png)"
+  },
+  "review_artifacts": {
+    "legend_ab": "Temp tang22/artifacts/t23_legend_ab.png (cruise cell + 3x head zoom + v1 turn arc vs source photo, old HEAD bytes vs new)",
+    "fleet_legend": "Temp tang22/artifacts/t23_fleet_legend.png (13 species cell0 from production bytes)",
+    "early_evidence": "Temp tang22/t23_early_evidence_ab.png (studio rig, prod vs candidate, analytic + rendered ratios)",
+    "gifs": "Temp tang22/artifacts/t23_{convict,achilles}_tang_{swim,turn}.gif",
+    "sim_composites": "Temp tang22/artifacts/t23_sim_convict_tang.png + t23_sim_achilles_tang.png (ACTUAL size)",
+    "logs": "Temp tang22/fish_gate_{convict,achilles}.log, profile_baseline*.json, parity_measure.json"
+  },
+  "fleet_profile_ranking": "post-round RED: spotfin only (photo-side f6=13.2 artifact - instrument/photo review pending, not geometry); all 12 other species PASS the profile gate",
+  "pending_orchestrator_decisions": [
+    "per-species studio GLB wiring: main.js still loads yellow_tang.glb for convict/achilles bake ids (promotion ships ART bytes only; the morph GLBs live in Temp/staging)",
+    "spotfin profile RED: instrument (photo segmentation) vs geometry review"
+  ],
+  "correction_cap": "one morph candidate per species, both green at first fit; no second attempt needed, no gate law loosened",
+  "device": "offline - not probed, not powered; every result above is simulator/tree evidence"
+}

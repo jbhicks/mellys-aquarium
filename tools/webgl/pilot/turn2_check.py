@@ -37,6 +37,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 FISH = os.path.join(ROOT, 'images', 'fish')
 V2 = ('yellow_tang', 'stripebelly_puffer')
+# Species whose swim/v1 art this round re-films under reviewed gates (v0.25.23
+# per-species tang morph round). Their v1 bytes may be dirty during the round;
+# a turn2_ sheet for them would still be a leak (only '', 'turn_' allowed).
+ROUND_REVIEWED = ('convict_tang', 'achilles_tang')
 CELLS = 5
 OPAQUE = 64          # alpha above this is content
 LOW = 64             # alpha at/below this is transparent for flood/hole laws
@@ -250,12 +254,18 @@ def main():
     else:
         ok('negative control: turn2 art exists only for %s' % (V2,))
 
-    # G8 v1 regression: nothing else in images/fish modified/deleted
+    # G8 v1 regression: nothing else in images/fish modified/deleted.
+    # ROUND_REVIEWED lists species whose swim/v1 art was re-filmed this round
+    # (each with its own gates + legend review); their v2 names are NOT allowed
+    # - a v2 sheet appearing for them is still a leak.
     st = subprocess.run(['git', 'status', '--porcelain', '--', 'images/fish'],
                         cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
     allowed = set()
     for s in V2:
         for pre in ('', 'turn_', 'turn2_'):
+            allowed |= {'%s%s_%s.png' % (pre, s, sd) for sd in 'rl'}
+    for s in ROUND_REVIEWED:
+        for pre in ('', 'turn_'):
             allowed |= {'%s%s_%s.png' % (pre, s, sd) for sd in 'rl'}
     dirty = []
     for ln in st:

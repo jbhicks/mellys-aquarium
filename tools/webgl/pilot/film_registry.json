@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14 15:33:56",
+ "generated": "2026-11-14 16:10:26",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
@@ -51,6 +51,31 @@
    ],
    "species": "achilles_tang",
    "note": "2026-11-09 prod-era legacy rig film",
+   "status": "superseded"
+  },
+  "achillesm1": {
+   "negatives": [
+    {
+     "file": "B-turn-achillesm1-f0.png",
+     "md5": "0cd1b9bb87720610a11240aa5f5badc6",
+     "bytes": 967019,
+     "mtime": "2026-11-14 16:08:48"
+    },
+    {
+     "file": "B-turn-achillesm1-f1.png",
+     "md5": "5fb0f80a34121686dc45f86f793ba6ed",
+     "bytes": 675269,
+     "mtime": "2026-11-14 16:08:55"
+    },
+    {
+     "file": "B-turn-achillesm1-f2.png",
+     "md5": "ced37ba4b4d6b0edbc0e4e4157ca8a5f",
+     "bytes": 367496,
+     "mtime": "2026-11-14 16:08:59"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "achilles m1 morph film, 2026-11-14",
    "status": "current"
   },
   "anthias": {
@@ -201,6 +226,31 @@
    ],
    "species": "convict_tang",
    "note": "2026-11-09 prod-era legacy rig film",
+   "status": "superseded"
+  },
+  "convictm1": {
+   "negatives": [
+    {
+     "file": "B-turn-convictm1-f0.png",
+     "md5": "c8046a2ccb6d96f106a7cc10468ca92e",
+     "bytes": 1035727,
+     "mtime": "2026-11-14 16:08:30"
+    },
+    {
+     "file": "B-turn-convictm1-f1.png",
+     "md5": "824e959685c113eee8b5ac7d2134c4e5",
+     "bytes": 778461,
+     "mtime": "2026-11-14 16:08:37"
+    },
+    {
+     "file": "B-turn-convictm1-f2.png",
+     "md5": "186207aa8bd46201217a3cffa2113d24",
+     "bytes": 458733,
+     "mtime": "2026-11-14 16:08:44"
+    }
+   ],
+   "species": "convict_tang",
+   "note": "convict m1 morph film, 2026-11-14",
    "status": "current"
   },
   "humuhumu": {
