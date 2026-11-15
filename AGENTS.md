@@ -69,6 +69,12 @@ The orchestrator owns research, planning, priorities, roadmap/story docs, and
 review. The implementation sub-agent executes one narrowly scoped task at a
 time; it does not choose the product's next big arc or silently chain tasks.
 
+**Mechanics live in [`docs/AGENT-RUNBOOK.md`](docs/AGENT-RUNBOOK.md)** — how
+the implementation sub-agent is started (Qwen served by strixite, with vision),
+how to keep or rebuild its context, how to recover from a model-server error,
+which gates must pass before a promotion, and how the Roku is deployed and
+witnessed. Read it before handing work to a sub-agent on a new machine.
+
 - **Small default batches:** prefer one species, one defect class, or one
   measurable milestone per assignment. A task should produce an inspectable
   candidate quickly, not disappear into a night-long re-export/re-film loop.
@@ -114,6 +120,7 @@ tracked files; git-ignored build artifacts live in this tree alone.
 
 ## Relevant docs
 
+- `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
 - `tools/webgl/README.md` — full WebGL reference (fleet, reef, shader, fish re-export, credits)
 - `docs/HANDOFF.md` §11 — WebGL/handoff; `docs/ROADMAP.md` — baked-art library architecture
 - `docs/DEVLOG.md` §18ad/§18ae — witness list history and the two-layer architecture

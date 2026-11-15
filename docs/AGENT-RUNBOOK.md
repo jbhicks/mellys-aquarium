@@ -1,0 +1,182 @@
+# Agent runbook — how this repo is worked on
+
+`AGENTS.md` holds the *protocol* (roles, plan gates, promotion rules). This file
+holds the *mechanics*: how the implementation sub-agent is started, what it may
+and may not do, how it is judged, how the Roku is deployed and witnessed, and
+what a machine needs before any of it can run. It is written so that a different
+machine, with a different operator, can pick the project up and continue.
+
+## 1. The two agents
+
+| role | who | owns |
+|---|---|---|
+| **Orchestrator** | the primary coding session (this repo's `AGENTS.md` protocol) | research, planning, priorities, roadmap/story docs, **review**, promotion and deployment decisions |
+| **Implementation sub-agent** | **Qwen served by strixite** (`local/qwen3.8-flash-next` in the current harness) | one narrowly scoped implementation task at a time: measuring, editing, running gates, producing candidate evidence |
+
+The implementation sub-agent must be able to **read images** (contact sheets,
+zooms, GIF frames, tank captures) — art review is a visual judgement. On the
+current setup this means Qwen image input plus strixite vision are enabled.
+
+### Starting it
+
+```
+subagent(agent="general", model="local/qwen3.8-flash-next", sessionID=<existing?>, prompt=<brief>)
+```
+
+- `sessionID` — reuse it for follow-ups on the same task to keep context.
+  A **new session starts with no context at all**, so the brief must be
+  self-contained: current state, exact files, acceptance criteria, the evidence
+  to produce, and what must not be touched.
+- The model id is machine-specific. Discover the available ids with the
+  harness's model listing tool; the requirement is *a strixite-served Qwen with
+  vision*. If the exact id is missing, do not silently substitute a weaker
+  model — say so and pick the closest capable one explicitly.
+- Do not set `model` unless the operator has asked for a specific one; the
+  project default is the strixite Qwen above.
+
+### Known failure and recovery
+
+`qwen4exp.cpp:934 set_positions ... triple_eq(pos3.data(), want) failed` is a
+**model-server-side** error, not a repo bug. It was hit twice in one night,
+always in a long session that had read many large images.
+
+Recovery, in order:
+
+1. Start a **fresh session** and re-send a self-contained brief.
+2. Split the work: one narrow task per session (one species, one defect class,
+   one milestone — the same rule `AGENTS.md` already sets).
+3. Keep image reads small and purposeful; prefer a contact sheet over dozens of
+   full-size frames.
+4. Never re-issue the identical enormous prompt hoping for a different result.
+
+If it still fails, the work is not blocked: the orchestrator can implement the
+task directly, or hand it to a different capable model, and must record which
+path was used.
+
+## 2. What the sub-agent may and may not do
+
+Allowed: read anything, edit files, run scripts, run the gates, build a
+candidate, write evidence, commit and push **scoped** changes to the feature
+branch.
+
+Not allowed without an explicit orchestrator decision in the current task:
+
+- promoting candidate art into `images/` or `source/`
+- bumping the build version, packaging for release, or deploying to the Roku
+- lowering, retuning or exempting a gate, or adding a per-species allowance to
+  one
+- changing the renderer/asset architecture, or a fleet-wide sweep
+- touching files another lane owns (see `tools/webgl/coord/BOARD.md`)
+
+The sub-agent must **preserve unrelated working-tree changes** (this repo
+carries some pre-existing modified reference PNGs and untracked probe scripts),
+stage only its own files, and report exact paths, hashes, gate output and
+caveats. Silence is not a green.
+
+## 3. Gates that must pass before any promotion
+
+Fish/art changes:
+
+```
+python tools/webgl/pilot/fish_gate.py --photo     # fleet gate, incl. idmarks stage
+python tools/webgl/pilot/turn2_check.py            # 5-cell turn art
+python tools/webgl/pilot/identity_mark_check.py    # per-species identity marks
+python tools/webgl/pilot/v1_parity_check.py        # turn sheet vs swim sheet parity
+```
+
+Scenery changes:
+
+```
+python tools/fish-render/scenery/caustics_gate.py  # moving light layers
+python tools/fish-render/scenery/floor_gate.py     # sand/reef edge + contact
+```
+
+Release:
+
+```
+python tools/preflight.py --require screensaver_private=0
+python tools/package.py        # twice; the two zips must be byte-identical
+npx brs-node dist/aquarium.zip -a 60   # production sim on the exact dist bytes
+```
+
+Every gate has a **negative control** that must fail (a known-bad artifact
+from git, a stale capture row, the washed spotfin sheet). A gate that cannot
+fail is not a gate. New gates must ship with their control.
+
+## 4. Deploying to the Roku, and witnessing it
+
+Device: Melly's Roku, Streaming Stick Plus **3830R**, `192.168.1.158`,
+OS 16.0.4, time zone America/Phoenix. `tools/deploy_roku.py` refuses any
+other target device.
+
+```
+python tools/deploy_roku.py                     # install
+python tools/verify_deploy.py --observe=8      # identity + runtime witness
+```
+
+**The screensaver cannot be launched over the network.** This channel is a
+pure screensaver with no `Main`, so `POST /launch/dev` and `/dev/launch/dev`
+return 404. The system starts it only:
+
+- on its **idle timeout** (a few minutes on the home screen, with no remote
+  input — pressing a key resets the idle timer), or
+- when it is selected in **Settings → Theme → Screensavers**.
+
+**Never use `/keydown/PowerOff` to force a relaunch.** This stick has no
+network wake: the paired `PowerOn` times out and the device leaves the network
+entirely, which has stranded it for hours each time it was tried. The correct
+sequence is install → wait for idle (or ask the operator to pick the
+screensaver) → witness.
+
+Runtime witness comes from the **telnet debug console on port 8087** (8085 is
+the UI-build console; a screensaver-only build logs on 8087):
+
+```
+[aquarium] v0.25.26 start screen=1280x720 ui=FHD display=1920x1080 model=3830X
+[aquarium] stats t=60s fps=59.8 phase=day hour=11.0 light=0 ...
+```
+
+A witness must show the **fresh version's** boot line, advancing uptime, fps,
+memory, the behaviour counters, and zero error lines. If the screensaver does
+not start, say so plainly — an installed package with no runtime is not
+witnessed.
+
+## 5. Prerequisites on a new machine
+
+| need | detail |
+|---|---|
+| Python | 3.11 with `numpy`, `scipy`, `Pillow` (verified: numpy 2.3.5, scipy 1.16.3, Pillow 11.3.0) |
+| Node | ≥ 22 for `npx brs-node` (verified: v24.5.0) |
+| Blender | 5.2, at `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` or on `PATH` (the `BLENDER` env var overrides) |
+| Git-ignored build artifacts | fish GLBs under `tools/fish-3d/build/`, reef scans under `tools/webgl/assets/reef/`, plant cutouts under `tools/fish-photo/plants/cut/` — **not in git**; re-create them with the documented scripts or copy them from an existing tree (the INCIDENTS #6 law) |
+| Credentials | Sketchfab API token in Windows Credential Manager (service `sketchfab`), for CC-BY source models |
+| Device | only the 3830R named "Melly's Roku" is authorised for deployment |
+
+## 6. Where the durable record lives
+
+Sub-agent **sessions are ephemeral and are not in the repo**. The durable
+record is:
+
+- the code and its commit history on `feat/fish-integrity-milestone`
+- `tools/webgl/coord/BOARD.md` + a journal (`coord/<slot>-<name>.md`) for live
+  multi-agent state and claims
+- `docs/ROADMAP.md` and `docs/stories/*.md` for priorities and acceptance
+- per-milestone evidence JSON under `tools/sim/` or
+  `tools/fish-render/scenery/`, with the large captures kept **outside** git
+
+If a session dies, the repo still tells you what was done, what was verified,
+and what was left. Rebuild that understanding from `docs/ROADMAP.md`,
+`coord/BOARD.md` and the evidence JSONs — not from a transcript.
+
+## 7. First ten minutes on a new machine
+
+1. `git clone` + `git checkout feat/fish-integrity-milestone`; read
+   `AGENTS.md`, then `docs/ROADMAP.md` and `coord/README.md` + `coord/BOARD.md`.
+2. Install the toolchain above; confirm `python -c "import numpy, scipy, PIL"`,
+   `node --version`, and `blender --version`.
+3. Restore the git-ignored artifacts (or plan to regenerate them).
+4. Run the gates on the shipped bytes: `fish_gate.py --photo`,
+   `caustics_gate.py`, `floor_gate.py`, `preflight.py`. A green tree on
+   arrival is the baseline; anything red predates you.
+5. Start the implementation sub-agent (see §1) with a self-contained brief for
+   one narrow task.
