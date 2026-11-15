@@ -86,6 +86,7 @@ library on top of known anatomy, orientation, hole, or provenance defects.
 | M0 | **Asset and runtime integrity** | Every catalog fish has canonical orientation, solid geometry, intended fin attributes, clean alpha, no unintended holes/clipping, and reproducible provenance. Builds and simulator artifacts are verifiably current. | [Fish art](stories/fish-anatomy-and-art.md), [Bake pipeline](stories/bake-pipeline.md), [Roku runtime](stories/roku-runtime.md) |
 | M1 | **Natural swimming and turning** | Head-to-tail gait, caudal lag, speed-appropriate effort, complete pivot-stable turns, curved trajectories, and ordinary yaw/pitch/bank cues. No card flips or transition pops. | [Fish motion](stories/fish-motion.md) |
 | M2 | **A coherent 3D reef** | Correctly scaled/grounded rocks and coral, a dense layered composition, and fish/scenery sharing camera, light, haze, caustics, and contact shadows. | [Reef and water](stories/reef-and-water.md) |
+| M1b | **Fleet palette and species expansion** | The reef carries the colour a Hawaiian reef has — greens, cyans, blues, violets, pinks — with small, licence-clean, Hawaii-plausible species added one at a time under the full gate set. | [Fleet palette and species](stories/fleet-palette-and-species.md) |
 | M3 | **Depth, efficiency, and variety** | Continuous pseudo-depth, occasional foreground passes, efficient per-depth art, natural plants, and carefully sourced bottom life. | [Fish motion](stories/fish-motion.md), [Reef and water](stories/reef-and-water.md), [Creatures](stories/creatures.md) |
 | M4 | **Scalable art delivery** | A small reliable built-in set plus a checksummed, resumable downloadable library with per-scene RAM-tiered selection. | [Art library](stories/art-library.md) |
 | M5 | **Sustained product quality** | Modular BrightScript, automated preflight, long hardware soaks, deterministic review rigs, and maintainable tooling. | [Roku runtime](stories/roku-runtime.md), [Bake pipeline](stories/bake-pipeline.md) |
@@ -101,6 +102,7 @@ milestone; it is not permission for a big-bang rewrite.
 | [Fish anatomy and art](stories/fish-anatomy-and-art.md) | Canonical assets, anatomy, fins, skins, holes, clipping, tone, sprite efficiency |
 | [Fish motion](stories/fish-motion.md) | Swim gait, full turns, ordinary course changes, pseudo-depth, transition continuity |
 | [Reef and water](stories/reef-and-water.md) | Rocks, coral, sand, plants, lighting, caustics, particles, layered scenery |
+| [Fleet palette and species](stories/fleet-palette-and-species.md) | Palette census and targets, new colourful Hawaii-plausible species, reference provenance |
 | [Bake pipeline](stories/bake-pipeline.md) | Canonical capture, provenance, asset hygiene, reusable quality gates |
 | [Roku runtime](stories/roku-runtime.md) | Performance, memory, modularization, simulator identity, preflight, deployment |
 | [Art library](stories/art-library.md) | Manifest, downloader, quality tiers, RAM budgeting, fallback behavior |

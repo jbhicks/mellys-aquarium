@@ -1,0 +1,124 @@
+# Fleet palette and species expansion
+
+Goal: the reef should carry the colour a Hawaiian reef actually has — greens,
+cyans, blues, violets and pinks — not a fleet that is 38% yellow and 3% green.
+New species must be Hawaii-plausible, license-clean, and individually as
+well-made as the current fleet.
+
+## Current evidence (measured, 2026-11-15)
+
+Body-pixel hue census over the shipped 24-frame swim sheets, one cruise frame
+per species (saturation < 0.15 counted as white/grey or dark):
+
+| species | mean sat | yellow/orange | green | cyan/blue | blue/violet | magenta/pink |
+|---|---|---|---|---|---|---|
+| yellow_tang | 0.74 | 99.7% | 0.0% | 0.0% | 0.0% | 0.0% |
+| raccoon_butterfly | 0.56 | 75.8% | 0.0% | 0.0% | 10.7% | 1.8% |
+| anthias | 0.43 | 43.2% | 0.0% | 2.5% | 18.7% | 18.9% |
+| humuhumu | 0.32 | 40.0% | 0.3% | 3.4% | 25.5% | 1.1% |
+| ornate_butterfly | 0.32 | 39.2% | 2.3% | 6.5% | 16.1% | 0.0% |
+| cleaner_wrasse | 0.52 | 37.2% | 0.3% | 0.3% | 28.7% | 28.2% |
+| achilles_tang | 0.28 | 40.9% | 0.0% | 0.5% | 9.5% | 5.0% |
+| convict_tang | 0.17 | 27.5% | 1.8% | 0.2% | 1.3% | 0.1% |
+| moorish_idol | 0.16 | 21.0% | 0.3% | 0.2% | 12.6% | 6.2% |
+| saddle_wrasse | 0.47 | 14.4% | 33.1% | 23.8% | 17.8% | 1.7% |
+| stripebelly_puffer | 0.13 | 14.7% | 2.2% | 0.1% | 8.5% | 0.1% |
+| spotfin | 0.21 | 24.7% | 0.0% | 0.0% | 15.1% | 0.3% |
+| parrotfish | 0.23 | 10.1% | 1.9% | 34.6% | 9.3% | 0.0% |
+
+**Fleet total: yellow/orange 37.9%, white/grey 28.4%, blue/violet 12.1%,
+dark 8.3%, cyan/blue 5.3%, magenta/pink 3.1%, green 2.7%, red 2.2%.**
+
+Three species (parrotfish, saddle wrasse, anthias) carry nearly all of the
+non-yellow colour. The fleet also skews to large-bodied species: cell heights
+run 31–117 px with a mean near 66 px, against a "small resident fish" rule of
+6–12% of screen width.
+
+## Target distribution
+
+Not a quota to hit by tinting art — a way to *notice* if the fleet drifts. The
+fleet should reach, within a few species of each other:
+
+- yellow/orange ≤ 30% (the current 37.9% is dominated by the tang family)
+- green ≥ 8% (currently 2.7%)
+- cyan/blue ≥ 12% (currently 5.3%)
+- magenta/pink ≥ 5% (currently 3.1%)
+- red ≥ 4% (currently 2.2%)
+
+And the fleet should gain at least **three small, colourful, Hawaii-plausible
+species** so the reef has small bright bodies among the large ones.
+
+## Candidate species (to be verified before adoption)
+
+All are common on Hawaiian reefs; each needs a **license-clean, side-on,
+level, unblemished, typical-individual** reference (the spotfin audit showed
+why: a washed-out or bleached reference silently becomes a washed-out fish, and
+the pigment gates pass it happily because art and reference agree).
+
+| role | candidate | colour it brings | route |
+|---|---|---|---|
+| small green/cyan body | **green chromis** (*Chromis viridis*) / blue-green chromis (*C. punctipinnis*) | cyan-green body, yellow-green tail | direct-2D cutout |
+| small green with bars | **Pacific sergeant** (*Abudefduf vaigiensis*) | olive-green with dark bars | direct-2D cutout |
+| small blue-green + yellow | **goldbelly damsel** (*Pomacentrus auriventris*) | blue-green back, yellow belly | direct-2D cutout |
+| white with orange/blue | **pyramid butterflyfish** (*Chaetodon auriga*) | white with orange and blue marks | direct-2D cutout |
+| yellow/black Hawaii endemic | **milletseed butterflyfish** (*Chaetodon miliaris*) | yellow with black bars | direct-2D cutout |
+| magenta | banded anthias / pink maomao | pink-magenta | 3D loft if a clean side-on photo exists |
+
+Not to be adopted without an explicit ruling: Indo-Pacific lookalikes that are
+absent from Hawaii (for example the palette blue tang), because a Hawaiian reef
+should not contain them.
+
+## Pipeline routes
+
+**Route A — direct-2D cutout (recommended for small damselfish and
+butterflyfish).** The spotfin proved the route end to end: cut a Commons side
+photo with the keying tool, keep the nose side and anchor, bake the cruise
+cycle, and ship a v1 turn sheet. Cheap, no 3D asset needed, and the species
+that most need adding are small enough that turn art is rarely seen.
+
+**Route B — 3D loft.** Only when a species needs turn2 art (near-bucket turns)
+or true 3D presence. Requires CC-BY geometry or our own sculpt, so it is the
+expensive route and should be reserved for a species the reef would be poorer
+without.
+
+Every new species must satisfy, before promotion:
+
+- **typical-individual reference audit** (Commons category search, license
+  table, exclusion evidence, saturation/pose measurements) recorded in
+  `tools/fish-photo/REFERENCES.md` and `tools/fish-3d/CREDITS.md`
+- `fish_gate --photo` including the identity-mark stage, with a **declared
+  identity mark** for the new species
+- facing (nose-right), gait, holes/see-through, sheet integrity, v1-parity,
+  ship stages
+- a fleet legend row and a tank A/B at actual display size
+- population weighting that does not let one new species dominate the lottery;
+  fish must keep coming and going freely
+
+## Cost and risk
+
+Each 24-frame species at a small cell (60–100 px wide) costs roughly 300–700
+KiB decoded, plus a turn sheet. The device currently peaks near 20 MB with
+~500 MB available, so memory is not the constraint; **zip size and visual
+density are** — a tank that suddenly has twenty small fish will look busy
+rather than alive.
+
+The bigger risk is the failure class we already paid for twice: a species that
+is technically correct and visually wrong (washed reference, wrong anatomy,
+mirrored wave). Each addition must clear the same gates as the existing fleet,
+not a reduced version of them.
+
+## Acceptance
+
+- The fleet palette census above moves toward the target distribution without
+  any species being retinted to fake it.
+- At least three new small, colourful, Hawaii-plausible species are in the tank,
+  each with a recorded license-clean typical-individual reference.
+- Every new species passes the full fleet gate set and appears in the legend
+  facing the correct way at actual size.
+- The reef keeps its population feel: fish enter and leave freely, and the
+  new species never dominate a frame.
+
+## Deferred
+
+Easter-egg catalogs, novelty visitors, and bottom-dweller species remain out
+of scope until the core fleet and reef read correctly.

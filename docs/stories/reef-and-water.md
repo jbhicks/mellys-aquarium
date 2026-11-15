@@ -133,6 +133,65 @@ No plastic cylinders, bare branch-tree fans, flat disc plate tiers, or albedo-
  driven fake relief at hero distance. Materials remain matte/wet as appropriate,
 scan shadows are not doubled, and soft life bends without sliding its base.
 
+## REEF-05 — Layered reef depth, density and detail
+
+**Priority/status:** M2 / Staged now, one hero replacement per milestone
+(the brain coral, Pavona plate and foreground lobe have already shipped by
+this route).
+
+### Current evidence
+
+The scene is four static layers plus plant sprites: `bg_reef` (1280x190 at
+y430, a hazed silhouette row), `mid_reef` (1003x191 at y535, the structural
+mass), `fg_left`/`fg_right` (the foreground frames), and four animated plant
+sheets. The mid band is roughly a dozen procedural objects — layered reef rock,
+montipora plate stacks, a lobe coral, a cauliflower cluster, a brain mound,
+sponges and urchins — and the far band is mounds, pinnacles, plates, thickets
+and fans rendered as flat teal shapes.
+
+The three scan-based heroes now in the scene (brain coral v0.25.17, Pavona
+plate v0.25.18, foreground lobe in v0.25.27) show what works: real relief,
+real pigment, real silhouette. Everything still procedural uses low-sided
+cylinders, spherical caps, flat plate tiers and recursive branches (REEF-03),
+and it still reads as props rather than reef.
+
+### Implementation shape
+
+1. **Depth bands with explicit jobs.** Far ridge = hazed silhouettes and low
+   contrast, no detail above the fog floor. Mid mass = structural rock and
+   colonies that overlap each other and the far band. Foreground = darker,
+   cropped frames that partly leave the frame. No band may contain two objects
+   with the same silhouette.
+2. **Density targets, measured.** Per band: silhouette coverage of the sand
+   line, minimum overlap between neighbours, and a repeated-silhouette count
+   of zero. Establish the baseline from the studio composition first, then
+   hold the numbers as gates.
+3. **Replacement ladder, one object per milestone, in order of screen
+   prominence:** finger-coral tube clusters → sponges → urchins → cauliflower
+   clusters → the far-band silhouettes. Each replacement goes through the
+   established hero path (source scan → sidecar provenance → linear fog and
+   contact → F1 tail → floor and caustic gates → simulator A/B at actual
+   size).
+4. **Vegetation per band**, base-anchored, with per-instance timing variation
+   (shipped in v0.25.19) and no repeated silhouette between instances; rooted
+   in crevices rather than standing on the sand line.
+5. **One light model.** Every replacement inherits its layer's fog at its
+   contact row, the same contact pool, the same night tint, and no doubled
+   shadow. Layer tails and tapers stay below the frame so no alpha cliff and
+   no decorative edge appears inside it.
+6. **Anchors follow geometry.** Graze spots, the cleaning station, hide spots
+   and fish-collision proxies must be re-derived from the built layers instead
+   of hand-listed pixel coordinates, so a replaced colony cannot leave a fish
+   grazing at empty water.
+
+### Acceptance
+
+Per-band coverage and overlap inside the measured targets, no repeated
+silhouettes, every contact anchored, no plane edge or alpha cliff inside the
+frame, floor and caustic gates green, and day/twilight/dusk composites plus a
+motion review at actual display size. Each milestone ships one replacement so
+the scene improves continuously rather than in one risky rebuild.
+
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
 **Priority/status:** M2 / Moving caustics shipped in v0.25.15; static sand/reef
