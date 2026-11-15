@@ -34,3 +34,4 @@ build/gltf/
 /ghidra_out.txt
 tools/webgl/node_modules/
 tools/webgl/shots/
+tools/webgl/pilot/sheet_holes_report.json

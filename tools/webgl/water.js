@@ -194,7 +194,9 @@ export function createWater(scene, renderer) {
     return mesh;
   }
   bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.12);
-  bgLayer('/images/scenery/mid_reef.png', 80, 80 * (183 / 1003), 0, -5.2, -26, 0.16);
+  // 140 wide: the plane's side edges must leave the frame (no plane edge inside it)
+  // A/B: the ghost-tube art reads worse than no layer; kept off pending new source art.
+  // bgLayer('/images/scenery/mid_reef.png', 140, 140 * (183 / 1003), 0, -5.2, -26, 0.16);
 
   return { shared, texLoader, backdrop, topSun, bgLayer };
 }

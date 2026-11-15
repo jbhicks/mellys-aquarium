@@ -12,7 +12,7 @@ import os
 import struct
 import sys
 
-ROOT = r"C:\Users\joshu\Projects\aquarium-qwen\tools\webgl\assets"
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
 
 def glb_read(path):

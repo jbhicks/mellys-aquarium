@@ -89,6 +89,7 @@ Scenery changes:
 ```
 python tools/fish-render/scenery/caustics_gate.py  # moving light layers
 python tools/fish-render/scenery/floor_gate.py     # sand/reef edge + contact
+python tools/webgl/pilot/studio_asset_audit.py     # every declared skin/GLB exists (404s render black)
 ```
 
 Release:

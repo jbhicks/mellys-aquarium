@@ -314,6 +314,11 @@ function coralPillar(seed, scale) {
     paintCoral(g, 0xbfa06a, 0xdccb9d);
     g.translate(Math.cos(a) * r, h / 2, Math.sin(a) * r);
     parts.push(g);
+    // rounded growing tip: a flat cylinder top reads as a cut bamboo stump
+    const cap = new THREE.SphereGeometry(rad * 0.85, 7, 5);
+    cap.translate(Math.cos(a) * r + bendX, h, Math.sin(a) * r + bendZ);
+    paintCoral(cap, 0xd2b47c, 0xe8d9ad);
+    parts.push(cap);
   }
   return parts;
 }
