@@ -311,3 +311,18 @@
 - Puffer yellow_vivid healed: KNOWN_DEFECTS is EMPTY again; the pre-v24 spotfin control keeps
   the law's teeth proven.
 
+## 2026-11-15 (day 2) stage 3b - cleaner 100x31 cell promoted as v0.25.26 (build 26)
+- Full stage-(b) cycle DONE (BOARD RESULT 3b + evidence tools/sim/cleaner_cell_size_v0.25.26.json).
+  Commit: cleaner swim/turn art + REPORT row + provenance (divergence declared) + registry (cleaner
+  registered for the first time; 'cleaner' superseded, cleanerv26 current) + turn_bake FILMED +
+  make_sheets TARGET_W + manifest 26.
+- Reusable laws from this round: (1) the actor's SCREEN size = the sheet cell when the runtime
+  derives fw/fh from the bytes (cleaner/station/roam) - geometry changes need zero code edits, and
+  the native-scale single-template matcher confirms it; (2) per-channel masked NCC worked unchanged
+  (station tint is a per-channel gain); (3) the cleaner was outside film_registry AND sheet_facing_
+  probe coverage - both gaps closed now (registry entry + explicit J-render/sim eye verification).
+- Decoded-memory law measured clean: cleanerKiB log == sheet_w x sheet_h x 4 x 4 bitmaps (raw L+R +
+  2 tinted copies). 60x19->100x31 = 427->1162 KiB, roam instance +0 (shares resident art).
+- STAGE 3 BATCH CLOSED: (c) 2161c68, (d) 0162768, (a) b7a585c, (b) this commit. Report to
+  orchestrator incl. the still-open tang-LOD pinhole decision (budget / recipe / full-loft).
+

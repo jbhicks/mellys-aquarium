@@ -40,6 +40,10 @@ IDS = {
                '(v0.25.25 stage (a) larger-cell round)', 'superseded'),
     'puffv25': ('stripebelly_puffer', 'v0.25.25 stage (a) 120 px cell film - THE v0.25.25 sheets',
                 'current'),
+    'cleanerv26': ('cleaner_wrasse', 'v0.25.26 stage (b) 100 px cell film (swim + v1 turn) '
+                   '- THE v0.25.26 cleaner sheets', 'current'),
+    'cleaner': ('cleaner_wrasse', '2026-11-10 studio film; superseded by cleanerv26 '
+                '(v0.25.26 stage (b) larger-cell round; the 60x19 era)', 'superseded'),
     'spotfin': ('spotfin', '2026-11-13 loft-rebuild film; superseded by spotfinv24b', 'superseded'),
     # v0.25.24 reference-swap re-cut (Jacobson-325 adopted ref; candidate #1's
     # band washed in the lit rig, candidate #2 carries the --dark-ink fix)

@@ -201,3 +201,24 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
    tools/sim/puffer_cell_size_v0.25.25.json; artifacts %TEMP%\opencode\stage3\puffer25\.
    Device offline: simulator-verified, deployment pending. Next: (b) cleaner ~100 px cell
    -> build 26.
+
+   RESULT (3b CLEANER LARGER-CELL RE-CUT -> v0.25.26 build 26, 2026-11-15): cleaner GLB changed
+   2026-11-12 after its 11-10 negatives -> re-film mandatory (provenance law). Filmed cleanerv26
+   (first cleaner film ever registered): swim 24f uAmp 0.538/bob 0.012 + v1 turn 3f amp 25% (widths
+   707/451/128 monotone). Cell 60x19 -> 100x31 (7.8% screen; body height in the 30-40 px spec band;
+   turn cell finally EQUALS swim cell - the v0.21.0-era 52x17 mismatch healed). Swim 2400x31 24/24
+   distinct, byte-exact mirror, closure filled 6 dust px; turn 300x31 fits. Facing: not covered by
+   sheet_facing_probe (predates it) -> nose-right eye-verified vs J render + sim zooms (probe fleet
+   run shows no new wrong-way rows; anthias/saddle rows pre-existing). Registry 38 ids/114 negs
+   ('cleaner' superseded). make_sheets TARGET_W gains cleaner_wrasse=100. Gates on final bytes:
+   v1_parity fleet ALL PASS (cleaner prov=attested), identity_mark ALL RETAINED, sheet_holes 2/2,
+   fish_gate --photo: only red = disclosed tang-LOD holes (cleaner photo PASS ncc 0.92 keep 142%);
+   zip_verify_art 56/0/0 + turns ALL MATCH; pkg x2 md5 5D3A19BA..; preflight 0. Production sim
+   exact dist bytes + forceHour shim (web zip restored unshimmed md5-equal): day 12.00 + twilight
+   17.41 zero errors; station dance + reef walk (3/2 stops) + roaming second cleaner logged BOTH
+   buckets; per-channel masked-NCC matched the actor at NCC 0.81-0.86 content 89-97 px (= native
+   100-px cell; station cluster + moving roam instance, facing coheres with enter-from side);
+   decoded memory runtime-measured cleanerKiB 427 -> 1162 (+735 KiB, byte-math exact; roam shares
+   the bitmaps, +0). PNG growth ~170 KB. Evidence tools/sim/cleaner_cell_size_v0.25.26.json;
+   artifacts %TEMP%\opencode\stage3\cleaner26\. Device offline: simulator-verified, deployment
+   pending. STAGE 3 BATCH (c)(d)(a)(b) COMPLETE - handed to orchestrator with tang-LOD options.

@@ -36,6 +36,10 @@ FILMED = {  # bake id -> catalog art stem
     # v0.25.25 stage (a): larger-cell puffer round (120 px); the 2026-11-09
     # 'puffer' negatives stay attributed to the art they actually produced.
     'puffv25': 'stripebelly_puffer',
+    # v0.25.26 stage (b): cleaner larger-cell round (100 px). The 2026-11-10
+    # 'cleaner' negatives produced the shipped 60x19 art (pre-registry era);
+    # cleanerv26 is the first cleaner film the registry has ever certified.
+    'cleanerv26': 'cleaner_wrasse',
 }
 PAD = 10
 

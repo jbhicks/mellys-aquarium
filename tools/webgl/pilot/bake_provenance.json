@@ -386,5 +386,50 @@
    "r_bytes": 30383,
    "l_bytes": 30197
   }
+ },
+ {
+  "filmed_id": "cleanerv26",
+  "species": "cleaner_wrasse",
+  "baked_at": "2026-11-15 00:52:14",
+  "negatives": [
+   {
+    "file": "B-turn-cleanerv26-f0.png",
+    "md5": "c131b02277fde0a276e8b2ee2e9a84c9",
+    "mtime": "2026-11-15 00:49:10"
+   },
+   {
+    "file": "B-turn-cleanerv26-f1.png",
+    "md5": "1e1c0f3083adea7b3733fc949c38ee93",
+    "mtime": "2026-11-15 00:49:16"
+   },
+   {
+    "file": "B-turn-cleanerv26-f2.png",
+    "md5": "8f789473f13603809a32c79b9f121297",
+    "mtime": "2026-11-15 00:49:22"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 0,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [],
+    []
+   ]
+  },
+  "cell": [
+   100,
+   31
+  ],
+  "cell_divergence": "CELL DIVERGENCE DECLARED for cleaner_wrasse: row cell 100x31 vs promoted 60x19 - stage (b) cleaner larger-cell round (orchestrator-approved); the v0.21.0-era turn sheet also never matched its swim cell (52x17 vs 60x19)",
+  "sheets": {
+   "r": "c7b1fc8dfdb59020ab1204c9061533cf",
+   "l": "a35aefb1c9fe1fdf514d3c8ce7c74c1a",
+   "r_bytes": 10730,
+   "l_bytes": 10584
+  }
  }
 ]

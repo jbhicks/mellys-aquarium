@@ -34,6 +34,11 @@ TARGET_W = {
     # (recon 0.80/0.82/0.84 at 90/120/132, lanczos). 120 px = 9.4% of 1280,
     # inside the 6-12% screen-size rule; the species was also visibly small.
     'stripebelly_puffer': 120, 'anthias': 75,
+    # v0.25.26 stage (b): cleaner 60 -> 100 (was not in this map until now - the
+    # 60x19 cell predates it). A ~19 px-high station dancer read as a blue smear
+    # at tank distance; 100 px = 7.8% of 1280, body height ~31 px, inside the
+    # fleet band with cruise content 26-27 px (spec: body height ~30-40 px).
+    'cleaner_wrasse': 100,
 }
 
 

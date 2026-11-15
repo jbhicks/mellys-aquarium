@@ -1,0 +1,64 @@
+{
+  "milestone": "v0.25.26 stage (b) - cleaner wrasse larger-cell re-cut (fleet's smallest sheet; station dancer read as a smear at 60x19)",
+  "date": "2026-11-15",
+  "status": "simulator-verified; device deployment pending (device offline, not probed)",
+  "claim_owner": "~A-opencode",
+  "problem": "The cleaner wrasse station actor drew at the fleet's smallest cell (60x19, 1.5% of the 1280 stage): the diagnostic lateral stripe, eye and yellow belly collapsed into a blue-tan smear at tank distance, and the station dance/reef-walk/roam behaviors had nothing to read. The shipped v1 turn sheet also carried a legacy geometry mismatch (52x17 cells vs the 60x19 swim cells) that had never matched since v0.21.0.",
+  "decision": {
+    "refilm_mandatory": "the cleaner GLB (build/gltf/cleaner_wrasse.glb, mtime 2026-11-12, law full-loft) CHANGED after the 2026-11-10 negatives that produced the 60x19 art - re-film from the current GLB is mandatory (bake-source provenance law)",
+    "cell": [
+      100,
+      31
+    ],
+    "spec_check": "body height ~30-40 px (sheet fh=31, cruise-cell content 26-27 px); 100 px = 7.8% of the 1280 stage (6-12% screen-size rule); turn cell now EQUALS swim cell 100x31 - the flip/turn continuity law is restored for this species",
+    "filmed_id": "cleanerv26 (swim 24f + v1 turn 3f; the cleaner carries no turn2 - fleet control keeps turn2 to yellow + puffer)",
+    "gait": "family wrasse law: uAmp 0.538 / bob 0.012, balance {d:1,s:1} shipped rig; turn amp = 25% of uAmp = 0.1345"
+  },
+  "art": {
+    "sheets": "images/fish/cleaner_wrasse_{r,l}.png 2400x31, 24/24 distinct cells, L = byte-exact full-sheet R mirror, 0 enclosed background px (sheet closure filled 6 1-px dust specks, all <=64 px, via the committed --close-sheet-holes law)",
+    "turn": "turn_cleaner_wrasse_{r,l}.png 300x31 (3 cells 100x31), content widths [90,58,18] monotone foreshortening, fits, closure 0",
+    "report_row": "union [1201,781,1995,1026] (was [1202,780,1995,1026]), cell 100x31; stale-REPORT law consumed the contracted row; divergence 60x19 -> 100x31 declared via --allow-cell-divergence and recorded in bake_provenance.json",
+    "facing": "sheet_facing_probe does not cover the cleaner (species predates the probe); nose-right eye-verified against the studio J render (J-fish-cleaner.png: eye+mouth right, violet tail left) and the 6x sim zoom crops of both the station and roaming instances; new swim cell 0 and turn cell 0 show identical facing",
+    "png_growth": "+~170 KB across the four sheets (swim r 64,222 -> 141,566 B; budget was ~2 MB fleet growth)"
+  },
+  "registry": "film_registry now 38 ids / 114 negatives - the cleaner is REGISTERED FOR THE FIRST TIME ('cleaner' 2026-11-10 -> superseded, produced the 60x19 era; 'cleanerv26' -> current). turn_bake FILMED extended with cleanerv26.",
+  "gates_on_final_bytes": {
+    "turn_bake": "exit 0, divergence declared, cell 100x31 fits=True",
+    "sheet_holes_probe": "cleaner 2/2 sheets OK, fleet re-check green",
+    "v1_parity": "FLEET ALL PASS (13 species) - cleaner prov=attested under cleanerv26; incident self-test CAUGHT; negative control rejected",
+    "identity_mark_check": "exit 0, ALL RETAINED; cleaner_wrasse/yellow sheet-retained (tank-render ratio is the standing rig-attribution REVIEW class, unchanged)",
+    "sheet_facing_probe": "fleet run: no NEW wrong-way rows; anthias + saddle_wrasse 'FILMED BACKWARD' rows are the pre-existing instrument rows disclosed in stage (a)",
+    "fish_gate --photo": "see gates_note below",
+    "zip_verify_art": "56 checked / 0 mismatch / 0 gate-fail / 0 dead-art",
+    "zip_verify_turns": "ALL MATCH promoted bytes",
+    "preflight": "exit 0"
+  },
+  "package": {
+    "manifest": "build_version=26",
+    "identity": "tools/package.py run twice -> dist/aquarium.zip md5 5D3A19BA9D64C64FDAAF20D00B64FD93 (identical)",
+    "zip_contents": "build-26 manifest + new 2400x31 cleaner bytes inside the zip verified md5-equal to the tree"
+  },
+  "production_sim": {
+    "harness": ":8665 served the EXACT dist bytes with only the documented sim-runner edits (forceHour anchor line, difflib-asserted single-line diff + source/sim_entry.brs shim); every other entry byte-verified md5-equal to dist/aquarium.zip; served cleaner art asserted md5-equal to the promoted tree bytes; web zip restored unshimmed md5-identical to dist after capture",
+    "buckets": "day hour=12.00 (phase=day light=0, ~42-44 fps, zero console/page errors) + twilight hour=17.41 (phase=sunset light=1 glow=1, zero errors)",
+    "behaviors_logged": "day: spotfin + humuhumu cleaned at the station; 'off station, reef walk (3 stops)'; 'back at the station'; 'roaming wrasse enters from left' / 'left the tank'. twilight: reef walk (2 stops), roaming enters from RIGHT, saddle wrasse cleaned",
+    "actual_size_day": "frames D_00..07: per-channel masked NCC (gain-invariant to the cleanerTint) matched the new sheets at NCC 0.81-0.85, content widths 89-97 CSS-normalised device px (= the 100-px cell's tight content bbox - the actor draws at native cell size, no bucket scale, so the design cell IS the screen size); station cluster (@529-560,414-424) + a moving roaming instance D_03 x=151 -> D_04 x=718 upper-mid water; 6x zoom: stripe, eye, mouth, yellow belly, violet/pink fins all legible",
+    "actual_size_twilight": "frames T_00..07: NCC 0.81-0.86 both facings; facing coheres with behavior (right-facing at the station, left-facing after 'enters from right'); zoom T_05 clean with the client wrasse beside it",
+    "decoded_memory_delta": "runtime-measured 'cleaner: station at 785,582 cleanerKiB= 1162' vs the old set's 427 KiB -> +735 KiB while resident; matches the byte math exactly (2400x31x4 x (rawR+rawL+2 tinted copies) = 1,190,400 B); the roaming second cleaner adds ZERO decoded bytes (shares the resident's tinted bitmaps per the v0.25.20 initRoam law)",
+    "caveat": "brs engine over-brightens low-alpha/tinted layers - size + identity judged from sim frames, never tone",
+    "measure_convention": "element screenshots of #display; scene paints into the top-left 1081x639 CSS sub-rect -> scene px x 1280/1081 = device px (stage (a) convention)"
+  },
+  "review_artifacts": {
+    "legend": "legend_v26.png - 13 species + cleaner, one cruise cell each, production bytes, aspect-preserving boxes, labels with cell size (cleaner 100x31, puffer 120x60)",
+    "motion": "cleaner_v26_motion_native.gif (24-frame cruise loop at native draw size)",
+    "ab": "cleaner_v26_tank_AB.png - old HEAD art at its 60x19 draw size vs new art at 100x31, same field: smear vs readable anatomy",
+    "zoom": "zoom_D01_box.png (station, day), zoom_D03_box.png (roaming, day), zoom_T05_box.png (station dance w/ client, twilight)",
+    "annotated": "ann_D_*.png / ann_T_*.png NCC boxes",
+    "location": "%TEMP%\\opencode\\stage3\\cleaner26\\{sim,artifacts}; artifacts live outside git"
+  },
+  "negatives": "B-pilot-cleanerv26-f0..23 (swim), B-turn-cleanerv26-f0..2 (v1 turn, widths [707,451,128] monotone) in tools/webgl/shots (ignored dir)",
+  "device": "offline - not probed, not powered; simulator/tree evidence only",
+  "gates_note": "fish_gate --photo on final bytes (log %TEMP%\\opencode\\stage3\\fish_gate_b26.log): FAILED STAGES: holes ONLY - the disclosed pre-existing 2026-11-14 tang *_webgl LOD decimation pinholes (353-397 each, 0.05% area; baked art unaffected, BAKE_GLB films the closed full loft). Every other stage green: topology, finattr, axis, eyefacing, facing, gait, pigment, landmarks, idmarks (ALL RETAINED), ship, photo, tank, sholes. LOD recipe = standing orchestrator decision, untouched here.",
+  "next": "stage (b) complete -> report stages (c)(d)(a)(b) + tang-LOD pinhole options to the orchestrator",
+  "fish_gate_summary": "green except disclosed tang-LOD holes (identical to stage (a) baseline - no regression from this round)"
+}

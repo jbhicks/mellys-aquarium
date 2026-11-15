@@ -115,55 +115,57 @@
   {
    "species": "cleaner_wrasse",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id cleanerv26",
    "fails": [],
-   "info": [
-    "cell2 too small for tone meters"
-   ],
+   "info": [],
    "metrics": {
     "cells": [
      {
-      "w": 47,
-      "h": 13,
-      "fill": 0.805,
-      "margin": 2,
+      "w": 90,
+      "h": 25,
+      "fill": 0.723,
+      "margin": 3,
       "longs": 0,
       "lum_r": 0.978,
-      "sat_r": 1.026,
-      "r10": 1.019,
-      "r22": 0.834
+      "sat_r": 1.043,
+      "r10": 1.037,
+      "r22": 1.064
      },
      {
-      "w": 30,
-      "h": 13,
-      "fill": 0.862,
-      "margin": 2,
+      "w": 58,
+      "h": 25,
+      "fill": 0.732,
+      "margin": 3,
       "longs": 0,
-      "lum_r": 1.014,
-      "sat_r": 0.95,
-      "r10": 1.607,
-      "r22": 0.566
+      "lum_r": 0.887,
+      "sat_r": 1.293,
+      "r10": 1.145,
+      "r22": 1.211
      },
      {
-      "w": 10,
-      "h": 13,
-      "fill": 0.854,
-      "margin": 2,
-      "longs": 0
+      "w": 16,
+      "h": 25,
+      "fill": 0.785,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 0.921,
+      "sat_r": 1.325,
+      "r10": 2.021,
+      "r22": 2.264
      }
     ],
     "widths": [
-     47,
-     30,
-     10
+     90,
+     58,
+     16
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
     "canyon": 0.0,
-    "swim_longs_max": 1
+    "swim_longs_max": 0
    }
   },
   {

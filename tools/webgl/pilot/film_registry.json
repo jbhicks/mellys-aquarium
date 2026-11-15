@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14 22:38:46",
+ "generated": "2026-11-15 00:53:02",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
@@ -202,6 +202,31 @@
    "species": null,
    "note": "tone-sweep iteration film",
    "status": "diagnostic"
+  },
+  "cleanerv26": {
+   "negatives": [
+    {
+     "file": "B-turn-cleanerv26-f0.png",
+     "md5": "c131b02277fde0a276e8b2ee2e9a84c9",
+     "bytes": 327484,
+     "mtime": "2026-11-15 00:49:10"
+    },
+    {
+     "file": "B-turn-cleanerv26-f1.png",
+     "md5": "1e1c0f3083adea7b3733fc949c38ee93",
+     "bytes": 243259,
+     "mtime": "2026-11-15 00:49:16"
+    },
+    {
+     "file": "B-turn-cleanerv26-f2.png",
+     "md5": "8f789473f13603809a32c79b9f121297",
+     "bytes": 157307,
+     "mtime": "2026-11-15 00:49:22"
+    }
+   ],
+   "species": "cleaner_wrasse",
+   "note": "v0.25.26 stage (b) 100 px cell film (swim + v1 turn) - THE v0.25.26 cleaner sheets",
+   "status": "current"
   },
   "convict-can": {
    "negatives": [
