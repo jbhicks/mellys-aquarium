@@ -21,6 +21,11 @@ Order = pipeline order, so a failure names the stage to fix:
           ink MASS vs photo at export resolution (Fix B 2026-11-13); band-paled
           and blotch-erased fail independently - pigment_controls.py proves it.
           Anchors to the facing gate's orientation law, it is not a facing test.
+  4d idmarks identity_mark_check.py    - IDENTITY-MARK RETENTION law (2026-11-15):
+           per-species declared marks (dark ink, chroma classes, wash ceilings)
+           measured REF photo -> RENDER (J+sil) -> SHIPPED sheet; per-class bands
+           fleet-calibrated; pre-v24 washed spotfin is the standing negative control;
+           open defects guarded in KNOWN_DEFECTS (they must keep failing).
   5. ship      zip_verify_art.py       - cells/corners/fill in the packaged zip
   6. photo     fish_photo_fidelity.py  - tone vs each species' OWN photograph
                                           (optional: --photo; slow)
@@ -52,6 +57,7 @@ STAGES = [
     ('gait',     ['sheet_gait_probe.py'], False),
     ('pigment',  ['pigment_gate.py'], True),
     ('landmarks', ['pigment_landmarks.py'], True),
+    ('idmarks',  ['identity_mark_check.py'], False),
     ('ship',     ['zip_verify_art.py'], False),
     ('photo',    ['fish_photo_fidelity.py'], False),
     ('tank',     ['fish_tank_fidelity.py'], True),

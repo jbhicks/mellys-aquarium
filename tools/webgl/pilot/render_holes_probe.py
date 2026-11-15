@@ -17,6 +17,15 @@ nine fish 0 dust; the tang-family shell (yellow/convict/achilles share it) 1781;
 anthias/spotfin-style large fin-enclosed gaps do NOT count (anatomy, not damage).
 spotfin (221 dust + a 44k px enclosed gap) is an instrument WATCH item - its J
 frame needs an eye before the law is tuned to (or away from) it.
+
+FLEET STATE 2026-11-15 (first true-SIL full-fleet capture after the v0.25.24 PART A tang
+wiring - capture method: per-mesh white MeshBasicMaterial swap + centre readback silcheck
+227, per the BOARD 2026-11-12 06:0x law; the legacy overrideMaterial masks in
+pilot/capture_fish.js are FAKE for custom-shader fish and convict nothing): 11 fish 0-2
+dust, clean. THE THREE TANG *_webgl LODs (yellow 397, convict 393, achilles 353 dust,
+0.05% area, max ~79 px) FAIL the dust law - live-path decimation pinholes in the studio
+shell (baked art unaffected: BAKE_GLB provenance law films the closed full loft). LOD
+policy change = orchestrator decision; the sheets they feed are sound.
 """
 import os
 import sys

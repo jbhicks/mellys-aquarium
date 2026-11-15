@@ -232,3 +232,44 @@
   108 negatives with the three repro rows 'diagnostic' (never a promotion source); v1_parity fleet
   ALL PASS, control still rejected 4x. Repro pilot turn PNGs restored to HEAD; repro bakes kept in
   %TEMP%\opencode\spotfin24\rebake\. Evidence: tools/sim/tang_glb_wiring_repro_v0.25.24.json.
+
+## 2026-11-15 00:0x-+ A-opencode - stage 3(c): IDENTITY-MARK RETENTION law (instrument, no art bytes)
+
+- pilot/identity_mark_check.py: per-species declared marks (dark ink, chroma_dark, saturated
+  chroma classes, near-white + body-saturation wash ceilings) measured REF photo -> RENDER
+  (J-fish + -sil true silhouette) -> SHIP sheet (alpha>8: identity ink lives in semi-transparent
+  membranes - an alpha>=250 mask erases the puffer's own fin membranes, measured). Binding
+  floors SHIP-vs-REF; render leg reported, REVIEW flag when the tank shows <0.35x a mark the
+  sheet kept (non-fatal: tank light is not a fault). Per-class bands calibrated ON the current
+  fleet bytes (derivation strings in MARKS; full table pilot/identity_mark_gate.json).
+- Calibration findings: yellow classes had to split broad/vivid (the broad mask swallows the
+  whole yellow body and cannot see the defect); spotfin REF must come from the committed
+  --bgfield key (border-colour key provably drops the dark band on deep water - the v24 law
+  again); cleaner REF keeps the green-swallow rejection.
+- VERDICT: 12 species ALL RETAINED. Negative control convicted: committed pre-v24 washed bytes
+  (testdata/spotfin_pre-v24_r.png, md5 35724483c1a1) FAIL 3 declared spotfin rules (blue_vivid
+  2.94% vs cap 1.0; near_white 7.51% vs 5.5; body_sat 0.39x vs floor 0.55). Guarded open defect:
+  stripebelly_puffer/yellow_vivid 0.71 vs floor 0.75 while the same render reads 1.5x - bake
+  resolution, owner stage (a); KNOWN_DEFECTS row must be removed by the (a) promotion commit
+  (healed-but-listed = hard FAIL). 4 REVIEW flags: anthias 0.26, ornate 0.20, saddle 0.19,
+  cleaner 0.16 (render legs).
+- Wired as permanent fish_gate stage 'idmarks' (after landmarks, fleet-level) + GATES.md Stage
+  4d section. Verification fish_gate run (true-SIL recaptures, see next entry): ALL stages green
+  incl. idmarks (IDENTITY-MARK RETENTION: ALL RETAINED, defects guarded, control convicted),
+  ship 56/0, sholes 13/0 - the ONLY red is 'holes' for the NEW defect below.
+- CAPTURE FORENSICS (why the J pairs had to be redone): the 2026-11-14 13:22 fleet J batch was
+  invalid - J-fish-yellow-sil.png and J-fish-achilles-sil.png were BYTE-IDENTICAL (md5 214a2a10
+  c258), i.e. mislabelled frames from the repro session, and the batch used capture_fish.js's
+  RETIRED overrideMaterial method, which the BOARD 2026-11-12 law already proved FAKE on
+  custom-shader fish. Re-captured all 14 species live-page side-by-side with per-mesh white
+  swap + centre readback silcheck 227 (13/14 first pass + moorish after freeing a MAX_FISH slot;
+  the boot roll of tang schools can starve later species - cull/respawn per pass). capture_fish.js
+  itself patched to the true-SIL law (it is the instrument that mislead this round).
+- NEW DEFECT FOUND BY THE HONEST MASKS (live path, NOT art): the three tang *_webgl LODs
+  regenerated 2026-11-14 (PART A wiring) show 353-397 decimation pinholes each (0.05% area,
+  dust max ~79 px) -> SEE-THROUGH under the dust law (<=50); the other 11 fish read 0-2 dust.
+  Baked sheets unaffected (BAKE_GLB films the closed full loft). LOD recipe/policy = orchestrator
+  decision; evidence in render_holes_probe.py header + fish_gate log fish_gate_truesil.log.
+- Instrument gaps found en route: relay page.evaluate runs in an ISOLATED world (window.__* probe
+  handles invisible) - capture automation must bridge through a main-world <script> tag; and
+  MAX_FISH room (spawnSchool L905) means the live boot roll does not guarantee all 14 species.

@@ -53,19 +53,25 @@
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });
     sent.push('J-fish-' + id);
-    // Companion SILHOUETTE frame, same frozen pose and camera: renderer.overrideMaterial
-    // paints every visible mesh one color, so the mask is pose-exact and LUMINANCE-
-    // INDEPENDENT. The color-difference mask alone oscillated on dark renders (moorish
-    // read 44% ink then 158/0% on the SAME frozen fish, 2026-11-11); the gate uses
-    // this frame as the pixel set when present.
-    const three0 = three; // keep scope explicit for the override block
-    const white = new three0.MeshBasicMaterial({ color: 0xffffff });
-    window.__renderer.overrideMaterial = white;
+    // Companion SILHOUETTE frame, same frozen pose and camera. THE TRUE SIL LAW
+    // (BOARD 2026-11-12 06:0x): swap each mesh's OWN material for a white
+    // MeshBasicMaterial - renderer.overrideMaterial SILENTLY NO-OPS on the custom-
+    // shader fish and produced fake, fish-coloured masks for a month (measured).
+    // Verify before POST: read back the centre pixel; it must be tone-mapped
+    // white (~227) or the frame is rejected (silcheck law).
+    const white = new three.MeshBasicMaterial({ color: 0xffffff });
+    const mats = new Map();
+    f.mesh.traverse(o => { if (o.isMesh) { mats.set(o, o.material); o.material = white; } });
     window.__renderer.render(window.__scene, cam);
+    const gl = window.__renderer.getContext();
+    const px = new Uint8Array(4);
+    gl.readPixels(window.__renderer.domElement.width >> 1,
+                  window.__renderer.domElement.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    if (Math.min(px[0], px[1], px[2]) < 200) throw new Error('silcheck FAIL ' + px.join('/'));
     await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id + '-sil', {
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });
-    window.__renderer.overrideMaterial = null;
+    for (const [o, mm] of mats) o.material = mm;
     white.dispose();
     window.__scene.traverse(o => { if (o.__vis !== undefined) o.visible = o.__vis; });
   }

@@ -140,4 +140,33 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
   bakes converge: the pipeline is reproducible, no art re-promoted. Registry 36 ids/108 neg (repro
   rows 'diagnostic'); v1_parity fleet ALL PASS. Evidence tools/sim/tang_glb_wiring_repro_v0.25.24.json.
   Claim closes; stage-3 defect batch (puffer fin-yellow, cleaner size, identity-mark law) next.
+  STAGE 3 APPROVED by orchestrator 2026-11-15 (same claim). ORDER: (c) identity-mark retention law
+  (per-species declared ink + salient chroma classes vs OWN photo, class FRACTION + MEAN SAT at
+  ref->render->shipped, PER-CLASS bands documented w/ derivation; negative controls that MUST fail:
+  pre-v24 washed spotfin bytes + current puffer sheet; permanent fish_gate stage, PASS every other
+  species) -> (d) NEW stale-REPORT law: a bake must not consume capture rows whose cell dims
+  disagree with promoted sheet geometry - loud FAIL, stale-row case as negative control -> (a) puffer
+  larger cell ~120px (9.4% screen width) with filter/size A/B on ONE representative frame BEFORE any
+  fleet cycle, verify turn2 5-cell contract + pivot + near/far buckets -> (b) cleaner ~30-40px body
+  height (~100px cell, 7.8% screen width), flip/turn-cell continuity, station dance + reef excursions
+  + roaming second cleaner, zip + decoded-memory delta, fleet art growth < ~2 MB. Each stage its own
+  independently revertible commit; build bumps: (a)=25, (b)=26 ((c)/(d) are instruments, no art
+  bytes). Full suite + sim at ACTUAL size day/twilight + legend/zoom/motion + tank A/B per art stage.
   PLAN (PART A, 2026-11-14, per protocol before edits): FILES - tools/webgl/main.js (GLB map + SPECIES glb key get per-species live LODs; BAKE_GLB convict/achilles -> build/gltf/convict_tang.glb / achilles_tang.glb, the exact v23 m1 bytes 87aa4fca.. / d966aa87.. copied to the committed-name convention, m1 files kept as fitted-source provenance; LODs derived with the precedent tool/decimate_fish.py budget 47,999f = the promoted yellow LOD recipe); CLAIM - already open here. RISK - (1) re-bake divergence (GPU nondeterminism, or m1 build files differing from what convictm1/achillesm1 consumed via route intercept 2026-11-14 - negatives hold the truth); (2) yellow reproducibility rides yellow_tang.glb bytes (25c6fc7a = snoutv1 promoted) vs the ytsnoutv1 sheets; (3) +~5.6 MB browser-studio memory, two extra tang LODs. EVIDENCE - new ids convictv24/achillesv24/yellowv24 filmed via the WIRED ?bake= path (NO route intercept - that IS the proof) through committed drivers swim_film_driver/turn_film_driver (uAmp 0.615/uBob 0.012, turn amp 0.15375, balance {1,1}), baked with committed pilot_bake/turn_bake WITHOUT --close-sheet-holes (the v23/v22 bakes predate the closure law - byte-exact target), compared to the promoted production sheets md5-first then pixel (alpha-mask identity, max |delta|); registry rebuild; glb_bbox_parity LOD check vs yellow LOD; if divergent: root-cause and fix the pipeline, do NOT ship divergent art.
+   RESULT (3c IDENTITY-MARK RETENTION LAW, 2026-11-15): pilot/identity_mark_check.py - declared
+   marks per species vs OWN photo (REF border-colour mask + green-swallow law; spotfin REF via the
+   committed --bgfield key; RENDER J∩true-SIL; SHIP alpha>8 visible px), per-class bands calibrated
+   on current bytes (derivations in MARKS + identity_mark_gate.json), binding floors SHIP-vs-REF,
+   render leg REVIEW-flagged <0.35 (tank wash ~a dozen fleet rows, non-fatal). VERDICT: 12 species
+   ALL RETAINED; standing negative control testdata/spotfin_pre-v24_r.png (md5 35724483c1a1)
+   convicted by 3 rules (blue_vivid 2.94 vs 1.0, near_white 7.51 vs 5.5, body_sat 0.39 vs 0.55);
+   KNOWN_DEFECTS guards puffer/yellow_vivid (0.71 vs 0.75 floor, render reads 1.5x -> bake owner,
+   stage (a) removes the row). Permanent fish_gate stage 'idmarks' + GATES 4d. CAPTURE FORENSICS:
+   the 11-14 13:22 J batch was invalid (yellow/achilles sil BYTE-IDENTICAL mislabels; retired
+   overrideMaterial fake masks) - all 14 species re-captured via per-mesh white swap + silcheck
+   227 (capture_fish.js now carries that law). NEW DEFECT (live path, honest-mask debut): the
+   three tang *_webgl LODs regenerated 2026-11-14 read 353-397 decimation pinholes each (0.05%
+   area; other 11 fish 0-2 dust) -> holes stage red; baked ART unaffected (BAKE_GLB films the
+   closed full loft). LOD recipe change = orchestrator decision - not taken here. Verification
+   fish_gate: idmarks/ship/sholes and every prior stage green; the only red is 'holes' on those
+   tang LODs (log %TEMP%\opencode\stage3\fish_gate_truesil.log).

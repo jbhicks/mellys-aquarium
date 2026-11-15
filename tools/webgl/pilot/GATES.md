@@ -227,6 +227,35 @@ so two complementary laws run on every fleet pass:
   the old diagonal-window false-fail replays. Exit non-zero on any broken
   assertion — the control suite is a CI-able artifact, not a demo.
 
+## Stage 4d — IDENTITY-MARK RETENTION.  `identity_mark_check.py`  [NEW 2026-11-15, minted by the washed spotfin + the puffer's lost fin yellow]
+
+A sheet can pass every tone/hole/facing gate and still be the WRONG ANIMAL: the
+pre-v24 spotfin faithfully shipped the desaturated individual its old reference
+happened to photograph, and the puffer's strongly-saturated fin yellow (its whole
+identity at tank size) is measurably eaten by the BAKE, not the rig. Law: each
+species DECLARES its identifying marks against its OWN photo - dark ink, saturated
+chroma classes, wash ceilings - and each is measured at three stations
+(REF photo -> RENDER J+sil -> SHIP sheet) with per-class bands calibrated on the
+fleet, so legitimately muted species are not convicted and one species' band is
+never another's. Details:
+- Stations/refs: border-colour subject mask + green-swallow rejection as in stage 6;
+  spotfin's ref uses the committed `--bgfield` key (a dark band on deep water defeats
+  ANY border key - the v24 round proved it). Sheet station counts VISIBLE px
+  (alpha>8): identity ink lives in semi-transparent membranes (puffer, measured).
+- Verdict numbers: 12 species ALL RETAINED; standing NEGATIVE CONTROL = committed
+  pre-v24 bytes (`testdata/spotfin_pre-v24_r.png`, md5 35724483c1a1) convicted by 3
+  rules (blue_vivid 2.94% vs cap 1.0; near-white 7.51% vs cap 5.5; body saturation
+  0.39x vs floor 0.55) - a law that cannot catch its founding fault is toothless.
+- KNOWN_DEFECTS guard: open art defects stay listed and MUST keep failing until the
+  promotion that heals them removes the row (healed-but-listed = hard FAIL). Current:
+  `stripebelly_puffer/yellow_vivid` 0.71 frac retention vs 0.75 floor, while the same
+  moment's tank render reads 1.5x - bake-resolution defect, owner stage (a).
+- Render leg is reported and flags REVIEW when the tank shows < 0.35x of a mark the
+  sheet retains. On the first full true-SIL fleet capture (2026-11-15) a dozen rows
+  flag - dark-ink classes especially (moorish 0.01, raccoon 0.01) - the standing
+  tank-light wash the gate already grades elsewhere, not new faults; the binding
+  floors are SHIP-vs-REF because the tank light is not a fault.
+
 ## Stage 5 — PACKAGE (zip contract).  `zip_verify_art.py`
 
 Runs against `tools/sim/web/aquarium.zip`:
