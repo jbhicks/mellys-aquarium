@@ -37,7 +37,11 @@ IDS = {
     'saddle': ('saddle_wrasse', '2026-11-12 film', 'superseded'),
     'anthias': ('anthias', '2026-11-09 prod-era film', 'current'),
     'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film', 'current'),
-    'spotfin': ('spotfin', '2026-11-13 loft-rebuild film', 'current'),
+    'spotfin': ('spotfin', '2026-11-13 loft-rebuild film; superseded by spotfinv24b', 'superseded'),
+    # v0.25.24 reference-swap re-cut (Jacobson-325 adopted ref; candidate #1's
+    # band washed in the lit rig, candidate #2 carries the --dark-ink fix)
+    'spotfinv24': ('spotfin', 'v0.25.24 candidate #1 film (washed band - not promoted)', 'superseded'),
+    'spotfinv24b': ('spotfin', 'v0.25.24 candidate #2 film - THE v0.25.24 sheets', 'current'),
     # yellow snout round (v0.25.21/22)
     'ytsnoutv1': ('yellow_tang', 'snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film', 'current'),
     'ytpremorph': (None, 'diagnosis-only legacy-rig film of the unmorphed sculpt', 'diagnostic'),

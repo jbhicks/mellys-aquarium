@@ -54,10 +54,12 @@ PHOTO_FOR = {
     # for a render with 0.0% dark ink. A missing row is a blind gate, not a pass.
     'raccoon': 'raccoon_butterfly',
     'puffer': 'stripebelly_puffer', 'anthias': 'anthias', 'ornate': 'ornate_butterfly',
-    # the NOAA PD shot was rejected by measurement (mask = reef sprawl, fill
-    # 0.38); adopted 2026-11-11: Cuba / Animalandia GPL - clean subject blob
-    # (97k px, fill 0.57) whose bands match the real fish (see CREDITS.md).
-    'spotfin': 'spotfin_butterflyfish',
+    # spotfin ref lineage: NOAA PD rejected by measurement (mask = reef sprawl,
+    # fill 0.38); Cuba/Animalandia GPL adopted 2026-11-11, then rejected by its
+    # own pigment 2026-11-14 (v0.25.24 round: torso sat 0.165, 0% orange - a
+    # washed-out individual is what the old art faithfully shipped); adopted the
+    # normally-pigmented CC BY 4.0 Jacobson-325 photo (CREDITS.md lineage).
+    'spotfin': 'spotfin_butterflyfish_jacobson',
 }
 
 

@@ -175,3 +175,35 @@
   ranking: only spotfin remains RED (photo-side f6=13.2 - likely instrument/photo artifact, review pending);
   (4) stripebelly pilot PNGs + untracked probe scripts left dirty-preserved as found; servers :8665/:8081/:8082
   left as found (sim web zip restored UNSHIMMED, dist md5 byte-verified in place).
+
+## 2026-11-14 19:0x-23:3x A-opencode - v0.25.24: spotfin reference-swap re-cut PROMOTED (stage 1 of claim)
+
+- Orchestrator gates approved candidate #2 in-tree: eye band = contiguous dark run, cell cols 81-86
+  (~0.90 body back), min luma 0.011-0.16 vs body 0.70; tail-base patch cols 22-30 min 0.102. The
+  "washed violet bar" verdict had been candidate #1 (pre-dark-ink).
+- Two root causes, both fixed in tooling not taste: (1) PHOTO_ALIAS still pointed at the old Cuba
+  photo - the pigment gates were grading the WRONG reference all round; (2) the lit rig's warm key
+  lifts red-rich violet ~+55 luma - new `skin_retone.py --dark-ink G` (blue-k inverse for red-lift,
+  live-rig sweep g0 washed -> g0.55 near-black, body median untouched); recipe in the skin sidecar
+  (gamma 1.0 / blue_k 1.3 / dark-ink 0.55 from the .preblue pristine).
+- prep_fish_skin.py four keying/leveling fixes (--bgfield spatial-field key, keep-largest-component,
+  core-px opaque, rotation envelope) + SHARED pilot/sheet_repair.py close_sheet_holes wired into BOTH
+  bakes (61+5 membrane dust islands filled, 0 big/0 body). Regression battery
+  tools/fish-3d/test_prep_fish_skin.py: 4 seed-11 synthetics, 7 assertions, committed pre-fix control
+  testdata/prefix_prep_fish_skin.py FAILS all four laws (cw 389 vs 257; window luma 199 vs 91;
+  coverage 0.913 vs 0.947; flat 0% vs field 22.6% ink on the gradient frame), determinism byte-exact.
+- Promoted (film id spotfinv24b, registry rebuilt 33 ids/99 neg, spotfin id row -> superseded):
+  spotfin_{r,l} 4bc395363eb7/a5f28dbdfea7, turn 6cb270105c45/9d6fdf0f8095; GLB 1e18e433433a 10,225,320 B
+  (smaller than the 10,403,768 B replaced). Restore: spotfin.pre-v24.glb.bak + git bytes.
+- Suite ALL GREEN on resulting bytes: fish_gate --photo (12 stages incl. ship, exit 0; tank 179/9.6/26.4
+  vs photo 187/11.4/26.1), v1_parity 13/13 attested, turn2_check PASS (ROUND_REVIEWED -> spotfin),
+  preflight, floor G1-G5, caustics ALL LAWS, package a5618eef07fb x2 identical (build 24, 10,237,748 B),
+  zip_verify_art 56/0/0, zip_verify_turns ALL MATCH. Sim :8665 exact dist bytes + sim_entry/forceHour
+  shim only (art/manifest entries byte-verified verbatim; web zip restored unshimmed): day(12.0) 8f +
+  twilight(17.41) 6f, zero console errors; dist-sheet template NCC matched spotfin 14/14 frames at scale
+  1.00 (100x71 design cell, 7.8% screen width), band+yellow fins read on left-facing school members
+  (Temp spotfin24/sim/t24_sim_spotfin_{day,twilight}.png + zooms).
+- Evidence: tools/sim/spotfin_reference_recut_v0.25.24.json; A/B, 6x zooms, fleet legend (13 species,
+  production bytes), GIFs in %TEMP%\opencode\spotfin24\. SIMULATOR-VERIFIED; DEVICE DEPLOYMENT PENDING
+  (device offline, not probed). PART A (tang GLB wiring + reproducibility proof) is next under the
+  same claim; then the stage-3 batch (puffer fin-yellow, cleaner size, identity-mark retention law).

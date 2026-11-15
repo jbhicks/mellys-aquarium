@@ -109,6 +109,13 @@ def main():
                          'measured hue wash: spotfin 2026-11-12 skin carries blue excess p95 45 (photo 24), the '
                          'lit fishMaterial sum halves it (render p95 23, flank band 18.5%%->0.2%% gate-visible '
                          'collapse); K=2.0 authors the inverse so the RENDER lands on the photo')
+    ap.add_argument('--dark-ink', type=float, default=0.0, metavar='G',
+                    help='after the curve and blue-k, multiply the DARK-INK class (luma < 0.55x the whole-texture '
+                         'median) toward black by (1-G). The spotfin v0.25.24 round: the photo eye band is a near-'
+                         'black violet stripe (photo band luma ~40 on a ~187 body), but the warm key (0xffede0) '
+                         'lifts the photo-faithful violet [54,21,73] by ~+55 luma in the render, so the baked cell '
+                         'band washes to grey-violet. Same law as --blue-k (a measured rig wash authored back into '
+                         'the per-species skin, never chased in the shared rig), inverted for the red lift. G=0 off.')
     ap.add_argument('--out', default=None, help='default: print a report only (safe by default)')
     ap.add_argument('--record', action='store_true', help='write gamma/pivot into the .png.json sidecar')
     a = ap.parse_args()
@@ -152,6 +159,16 @@ def main():
               % (a.blue_k, int(over.sum()), 100.0 * over.mean(),
                  np.percentile(b4[..., 2] - b4[..., 0], 95), np.percentile(a4[..., 2] - a4[..., 0], 95),
                  100.0 * (b4[..., 2] - b4[..., 0] > 15).mean(), 100.0 * (a4[..., 2] - a4[..., 0] > 15).mean()))
+    if a.dark_ink:
+        # The dark-ink class is defined on the FINAL stored luma (whole-texture median, matching the
+        # live-rig sweep): multiply near-black pigment toward black so the LIT band lands near-black.
+        lm = out @ [0.2126, 0.7152, 0.0722]
+        m = np.median(lm)
+        ink = lm < 0.55 * m
+        out = np.floor(out * np.where(ink[..., None], 1.0 - a.dark_ink, 1.0)).clip(0, 255).astype(np.uint8)
+        print('dark-ink %.2f: multiplied %d px (%.1f%%, luma<%.0f=0.55x med %.0f); class luma %.0f -> %.0f'
+              % (a.dark_ink, int(ink.sum()), 100.0 * ink.mean(), 0.55 * m, m,
+                 lm[ink].mean(), (out[ink] @ [0.2126, 0.7152, 0.0722]).mean()))
     d = out.astype(np.int16) - rgb.astype(np.int16)
     print('level: median %s -> %s   mean %.2f -> %.2f (%+.2f%%)'
           % (own, median_of(out), rgb.mean(), out.mean(), 100.0 * (out.mean() / rgb.mean() - 1.0)))
@@ -176,7 +193,7 @@ def main():
                 except ValueError:
                     meta = {}
             meta['retone'] = {'gamma': a.gamma, 'toe': a.toe, 'gain': a.gain, 'bump': a.bump, 'pivot': pivot,
-                              'blue_k': a.blue_k, 'source': os.path.basename(a.png)}
+                              'blue_k': a.blue_k, 'dark_ink': a.dark_ink, 'source': os.path.basename(a.png)}
             json.dump(meta, open(side, 'w'), indent=1, sort_keys=True)
             print('recorded in %s' % side)
     else:

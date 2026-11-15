@@ -40,7 +40,7 @@ V2 = ('yellow_tang', 'stripebelly_puffer')
 # Species whose swim/v1 art this round re-films under reviewed gates (v0.25.23
 # per-species tang morph round). Their v1 bytes may be dirty during the round;
 # a turn2_ sheet for them would still be a leak (only '', 'turn_' allowed).
-ROUND_REVIEWED = ('convict_tang', 'achilles_tang')
+ROUND_REVIEWED = ('spotfin',)  # v0.25.24 re-cut round (v23 round: convict/achilles, committed)
 CELLS = 5
 OPAQUE = 64          # alpha above this is content
 LOW = 64             # alpha at/below this is transparent for flood/hole laws

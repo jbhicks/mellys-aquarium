@@ -31,7 +31,8 @@ FILMED = {  # bake id -> catalog art stem
     'humuhumu': 'humuhumu', 'parrot': 'parrotfish', 'moorish': 'moorish_idol',
     'raccoon': 'raccoon_butterfly', 'ornate': 'ornate_butterfly',
     'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'puffer': 'stripebelly_puffer',
-    'spotfin': 'spotfin',  # 2026-11-12 loft rebuild round
+    'spotfin': 'spotfin',  # 2026-11-12 loft rebuild round (v24 sheets filmed under
+                           # unique ids spotfinv24/spotfinv24b - see film_registry)
 }
 PAD = 10
 
@@ -40,7 +41,9 @@ for e in json.load(open(os.path.join(HERE, 'REPORT.json'))):
     if e.get('species'):
         rep[e['species']] = e
 
-jobs = sys.argv[1:] or list(FILMED)
+argv = sys.argv[1:]
+CLOSE = '--close-sheet-holes' in argv      # same law as pilot_bake (sheet_repair)
+jobs = [a for a in argv if not a.startswith('--')] or list(FILMED)
 for bid in jobs:
     stem = FILMED[bid]
     swim = Image.open(os.path.join(FISH, f'{stem}_r.png'))
@@ -102,6 +105,24 @@ for bid in jobs:
         content = cell.crop((cx0, cy0, cx0 + cw, cy0 + ch))
         ox, oy = (cell_w - cw) // 2, (cell_h - ch) // 2
         sheet.alpha_composite(content, (k * cell_w + ox, oy))
+    turn_closure = None
+    if CLOSE:
+        # per-cell repair with the swim bake's law (pilot/sheet_repair.py): the
+        # probe counts dust per cell, so repair must see per-cell background too.
+        sys.path.insert(0, HERE)
+        from sheet_repair import close_sheet_holes
+        turn_closure = {'max_px': 64, 'filled': 0, 'kept_big': 0, 'kept_body': 0,
+                        'kept_no_tissue': 0, 'per_cell': []}
+        for k in range(3):
+            fr = sheet.crop((k * cell_w, 0, (k + 1) * cell_w, cell_h))
+            fr2, log = close_sheet_holes(fr)
+            sheet.paste(fr2, (k * cell_w, 0))
+            for e in log:
+                turn_closure[e['cls'].lower().replace('-', '_')] = \
+                    turn_closure.get(e['cls'].lower().replace('-', '_'), 0) + 1
+            turn_closure['per_cell'].append(log)
+        print(f'sheet closure: filled {turn_closure["filled"]} | '
+              f'kept-big {turn_closure["kept_big"]} | kept-body {turn_closure["kept_body"]}')
     r_path = os.path.join(HERE, f'{stem}_turn_r.png')
     sheet.save(r_path, optimize=True)
     left = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
@@ -130,6 +151,7 @@ for bid in jobs:
     prov = {'filmed_id': bid, 'species': stem,
             'baked_at': time.strftime('%Y-%m-%d %H:%M:%S'),
             'negatives': negs,
+            'sheet_closure': turn_closure,
             'sheets': {'r': _md5(r_path), 'l': _md5(l_path),
                        'r_bytes': os.path.getsize(r_path), 'l_bytes': os.path.getsize(l_path)}}
     ppath = os.path.join(HERE, 'bake_provenance.json')

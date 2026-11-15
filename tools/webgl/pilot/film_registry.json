@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14 16:10:26",
+ "generated": "2026-11-14 20:03:05",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
@@ -700,7 +700,32 @@
     }
    ],
    "species": "spotfin",
-   "note": "2026-11-13 loft-rebuild film",
+   "note": "2026-11-13 loft-rebuild film; superseded by spotfinv24b",
+   "status": "superseded"
+  },
+  "spotfinv24b": {
+   "negatives": [
+    {
+     "file": "B-turn-spotfinv24b-f0.png",
+     "md5": "4fc2a2ddea25a26c1cac85e5601f3566",
+     "bytes": 1113649,
+     "mtime": "2026-11-14 19:41:09"
+    },
+    {
+     "file": "B-turn-spotfinv24b-f1.png",
+     "md5": "061f3e7d45fedab76d4db5644d9a1196",
+     "bytes": 808537,
+     "mtime": "2026-11-14 19:41:11"
+    },
+    {
+     "file": "B-turn-spotfinv24b-f2.png",
+     "md5": "31fba53a4205fb051a414fae9b21c84b",
+     "bytes": 419268,
+     "mtime": "2026-11-14 19:41:11"
+    }
+   ],
+   "species": "spotfin",
+   "note": "v0.25.24 candidate #2 film - THE v0.25.24 sheets",
    "status": "current"
   },
   "yellow-can": {

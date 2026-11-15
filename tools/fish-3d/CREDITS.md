@@ -9,36 +9,45 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Stylized parrotfish sculpt (parrotfish body, also the inflated base for the stripedbelly puffer) | [Sketchfab: "Stylized Parrot Fish" by SammyCAnimation](https://sketchfab.com/) | [CC Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Copperband butterflyfish sculpt (loaded directly, own textures, WebGL fleet) | [Sketchfab: "Copperband Butterflyfish" by Dsanchez13](https://sketchfab.com/3d-models/copperband-butterflyfish-f96d04dc6ccb4fe4861622ea24fae361) | [CC Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | All skin source images | repo `tools/fish-photo/src/*.jpg` (AI-baked side profiles from Commons references; full license lineage in `references` doc of fish-photo) | CC BY-SA lineage (per file) |
-| Spotfin reference photo (`tools/fish-photo/src/spotfin_butterflyfish.jpg`, adopted 2026-11-11 as the stage-7 gate's photo; the earlier NOAA PD candidate was rejected by mask measurement — reef sprawl) | [Commons: "Chaetodon ocellatus, Cuba"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus,_Cuba.jpg) — photograph by Fernando Herranz Martín, Animalandia (Educa Madrid) image 5096 | [GPL](http://www.gnu.org/licenses/gpl.html) |
+| Spotfin reference photo, current (`tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg`, adopted 2026-11-14 v0.25.24) | [Commons: "Chaetodon ocellatus 325258505.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) — photograph by Pauline Walsh Jacobson (iNaturalist / GBIF reviewed) | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Spotfin reference photo, superseded (`tools/fish-photo/src/spotfin_butterflyfish.jpg`, gate photo 2026-11-11 - 2026-11-14; the earlier NOAA PD candidate was rejected by mask measurement - reef sprawl) | [Commons: "Chaetodon ocellatus, Cuba"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus,_Cuba.jpg) — photograph by Fernando Herranz Martín, Animalandia (Educa Madrid) image 5096 | [GPL](http://www.gnu.org/licenses/gpl.html) |
 | WebGL reef kit (15 low-poly corals, rocks, arch, fans) - **no longer used**: the cartoon foreground was dropped, and the reef is now the procedural coral kit in `main.js` plus the photogrammetry scan | [Polyfork — Coral Reef kit](https://polyfork.dev/kit/coral-reef-a7128a) (e.g. reef-swim-through-arch-648930, encrusted-reef-boulder-972d95, staghorn-coral-422d23) | Polyfork Free — commercial use, attribution not required, no redistribution of raw files (hotlink only) |
 | Scanned boulders (Poly Haven `rock_09` 2K glTF + textures, Git-ignored like the fish GLBs) | [Poly Haven — Rock 09](https://polyhaven.com/a/rock_09) by Jenelle van Heerden | [CC0](https://polyhaven.com/license) |
 | Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Scallop shells for the WebGL reef (Argopecten gibbus, PRI 50125; decimated to 18k faces, 18 clones laid out on the sand; Git-ignored) | [Sketchfab: "Argopecten gibbus (PRI 50125)" by Digital Atlas of Ancient Life](https://sketchfab.com/3d-models/argopecten-gibbus-pri-50125-ae909c439e2c42d9a8cce8196513ec9d) | [CC0 Public Domain](http://creativecommons.org/publicdomain/zero/1.0/) |
 
-## Spotfin reference replacement plan (2026-11-14, PENDING approval — no art adopted)
+## Spotfin reference lineage (adopted 2026-11-14, v0.25.24)
 
 Pigment audit (`%TEMP%/opencode/spotfin24/spotfin_ref_measure.py` + `spotfin_wb_audit.py`)
-confirmed the adopted Cuba GPL photo above shows a washed-out individual: torso core
+had shown the Cuba GPL photo above to be a washed-out individual: torso core
 mean saturation 0.165, near-white 48.9% of body, 0% orange, lemon-yellow (sat ~0.28) fins.
 A normally pigmented *C. ocellatus* has pearly white-to-silvery flanks with **vivid yellow
 dorsal/anal/caudal fins and yellow rear wash** (fin sat 0.50-0.75 measured) plus a crisp
 black eye band and black dorsal ocellus (refs: [en-wiki](https://en.wikipedia.org/wiki/Spotfin_butterflyfish)
 CC BY-SA, [de-wiki](https://de.wikipedia.org/wiki/N%C3%B6rdlicher_Falterfisch) CC BY-SA,
-PD NOAA plate `File:Chaetodon ocellatus NOAA.jpg`).
+PD NOAA plate `File:Chaetodon ocellatus NOAA.jpg`). The Cuba photo was therefore
+rejected by measurement — not for its license but because art graded against it
+faithfully shipped a pale fish.
 
-Candidate references, both side-on, nose right, unblemished, fins intact:
+**Adopted:** [Commons: "Chaetodon ocellatus 325258505.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg)
+(960x720, deep-water bg) — Pauline Walsh Jacobson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+(credit + link, no SA on derivatives). Side-on, nose right, unblemished, fins intact;
+cutout-verified with `cutout.py` + closing repair (band ~12x47 px, ocellus ~10x10 px at
+88 px cell). In-tree it is stored white-balanced with foreign blobs neutralised and
+tightly cropped (774x534) as `tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg`.
+The re-cut GLB/skin/sheets (v0.25.24) carry its pigment: the graded tank render reads
+179 mean luma / 9.6% blue / 26.4% yellow against the photo's 187 / 11.4% / 26.1%,
+and the black eye band / caudal ocellus survive the lit rig as near-black ink
+(new `--dark-ink` retone pass; see `tools/sim/spotfin_reference_recut_v0.25.24.json`).
 
-| Role | File | Author | License | Attribution requirement |
-|---|---|---|---|---|
-| **Primary** | [Commons: "Chaetodon ocellatus 325258505.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) (960x720, deep-water bg; cutouts verified with `cutout.py` + closing repair: band ~12x47 px, ocellus ~10x10 px at 88 px cell) | Pauline Walsh Jacobson (iNat/GBIF reviewed) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | credit + link in channel credits; no SA on derivatives |
-| **Fallback** | [Commons: "Pez mariposa de aletas moteadas ..., San Pedro, Belice, DD 72.jpg"](https://commons.wikimedia.org/wiki/File:Pez_mariposa_de_aletas_moteadas_(Chaetodon_ocellatus),_San_Pedro,_Belice,_2025-12-18,_DD_72.jpg) (2831x1887, most vivid fins; busy reef bg needs a tool upgrade or manual polygon before cutting) | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | credit + link **and** derivative art must be ShareAlike — flag for channel credit screen review |
+**Fallback (not needed):** [Commons: "Pez mariposa de aletas moteadas ..., San Pedro, Belice, DD 72.jpg"](https://commons.wikimedia.org/wiki/File:Pez_mariposa_de_aletas_moteadas_(Chaetodon_ocellatus),_San_Pedro,_Belice,_2025-12-18,_DD_72.jpg)
+— Diego Delso, CC BY-SA 4.0 (ShareAlike would burden the derivative art; kept only as
+a documented fallback).
 
-Excluded: `File:Chaetodon ocellatus in Madagascar Reef.jpg` (identity — Indian Ocean
-locality contradicts the western-Atlantic species), `ccby2_serc` plate (nearly transparent
-caudal fin: silhouette loss), NOAA/Gratwicke/aquarium shots (diagonal posture or
-translucent tail). Adoption will add the lineage row to `tools/fish-photo/REFERENCES.md`
-and re-cut per the gates listed in that round's report; until then the production art
-and the Cuba reference above remain the record.
+Excluded at survey time: `File:Chaetodon ocellatus in Madagascar Reef.jpg` (identity -
+Indian Ocean locality contradicts the western-Atlantic species), `ccby2_serc` plate
+(nearly transparent caudal fin: silhouette loss), NOAA/Gratwicke/aquarium shots
+(diagonal posture or translucent tail).
 
 ## Coral scans for the WebGL reef
 

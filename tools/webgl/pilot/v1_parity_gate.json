@@ -561,50 +561,50 @@
   {
    "species": "spotfin",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id spotfinv24b",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
-      "w": 82,
-      "h": 63,
-      "fill": 0.679,
+      "w": 88,
+      "h": 66,
+      "fill": 0.675,
       "margin": 2,
-      "longs": 0,
-      "lum_r": 0.981,
-      "sat_r": 0.739,
-      "r10": 0.684,
-      "r22": 0.555
-     },
-     {
-      "w": 55,
-      "h": 63,
-      "fill": 0.683,
-      "margin": 12,
-      "longs": 0,
-      "lum_r": 0.951,
-      "sat_r": 0.795,
-      "r10": 1.019,
-      "r22": 0.843
-     },
-     {
-      "w": 20,
-      "h": 63,
-      "fill": 0.788,
-      "margin": 12,
       "longs": 1,
-      "lum_r": 0.874,
-      "sat_r": 0.91,
-      "r10": 2.465,
-      "r22": 3.822
+      "lum_r": 1.001,
+      "sat_r": 0.995,
+      "r10": 0.887,
+      "r22": 0.965
+     },
+     {
+      "w": 58,
+      "h": 65,
+      "fill": 0.718,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 0.977,
+      "sat_r": 0.985,
+      "r10": 1.348,
+      "r22": 1.209
+     },
+     {
+      "w": 22,
+      "h": 65,
+      "fill": 0.829,
+      "margin": 3,
+      "longs": 1,
+      "lum_r": 0.916,
+      "sat_r": 0.937,
+      "r10": 2.655,
+      "r22": 2.702
      }
     ],
     "widths": [
-     82,
-     55,
-     20
+     88,
+     58,
+     22
     ],
     "mono": true,
     "ring": 0,

@@ -1010,99 +1010,6 @@
   }
  },
  {
-  "species": "spotfin",
-  "frames": 24,
-  "distinct_hashes": 24,
-  "union_bbox": [
-   1053,
-   346,
-   2144,
-   1470
-  ],
-  "cell_capture_px": [
-   1091,
-   1124
-  ],
-  "coverages_px": [
-   638834,
-   644459,
-   652871,
-   663082,
-   673803,
-   685233,
-   697414,
-   708106,
-   717123,
-   723880,
-   727948,
-   728973,
-   726888,
-   722372,
-   714783,
-   706115,
-   695677,
-   683862,
-   671443,
-   659665,
-   649381,
-   641780,
-   637366,
-   636474
-  ],
-  "master_png": {
-   "bytes": 16660044,
-   "px": [
-    26184,
-    1124
-   ]
-  },
-  "sheet6": {
-   "r": [
-    203241,
-    [
-     1200,
-     103
-    ]
-   ],
-   "l": [
-    203286,
-    [
-     1200,
-     103
-    ]
-   ],
-   "cell": [
-    100,
-    103
-   ]
-  },
-  "sheet12": {
-   "r": [
-    401151,
-    [
-     2400,
-     103
-    ]
-   ],
-   "l": [
-    400684,
-    [
-     2400,
-     103
-    ]
-   ]
-  },
-  "production": {
-   "files": 18,
-   "png_bytes": 3746870,
-   "decoded_bytes_model": 66818926
-  },
-  "studio_vs_prod": {
-   "studio12_r_bytes": 401151,
-   "current_r_bytes": 146785
-  }
- },
- {
   "species": "raccoon_butterfly",
   "frames": 24,
   "distinct_hashes": 24,
@@ -1379,6 +1286,645 @@
   "studio_vs_prod": {
    "studio12_r_bytes": 179965,
    "current_r_bytes": 203321
+  }
+ },
+ {
+  "species": "spotfin",
+  "frames": 24,
+  "distinct_hashes": 24,
+  "hole_closure": null,
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 61,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 10,
+      "xy": [
+       88,
+       42
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 2,
+      "xy": [
+       21,
+       29
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 3,
+      "xy": [
+       87,
+       43
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 2,
+      "xy": [
+       20,
+       28
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       87,
+       43
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       19,
+       29
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       87,
+       43
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 3,
+      "xy": [
+       17,
+       27
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       18,
+       29
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       91,
+       43
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 3,
+      "xy": [
+       16,
+       28
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       14,
+       26
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       15,
+       28
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 8,
+      "xy": [
+       89,
+       40
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       88,
+       42
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 5,
+      "xy": [
+       13,
+       28
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       15,
+       31
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       88,
+       42
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       15,
+       45
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 5,
+      "xy": [
+       12,
+       28
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       14,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 9,
+      "xy": [
+       11,
+       29
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       14,
+       32
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       14,
+       46
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       13,
+       32
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       14,
+       33
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       84,
+       35
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       14,
+       33
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       87,
+       41
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       13,
+       60
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       15,
+       34
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       83,
+       35
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       87,
+       41
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       15,
+       34
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 6,
+      "xy": [
+       89,
+       39
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       87,
+       41
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       17,
+       35
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       18,
+       35
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       2,
+       36
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       19,
+       35
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       87,
+       42
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       21,
+       35
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       4,
+       37
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       87,
+       42
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       22,
+       48
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       22,
+       35
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       5,
+       36
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       23,
+       48
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       21,
+       61
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       24,
+       48
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       22,
+       60
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       24,
+       34
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       86,
+       43
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       23,
+       59
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       24,
+       33
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       10,
+       34
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       87,
+       43
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       23,
+       58
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 2,
+      "xy": [
+       12,
+       33
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       13,
+       32
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 10,
+      "xy": [
+       88,
+       42
+      ],
+      "cls": "FILLED"
+     }
+    ]
+   ]
+  },
+  "union_bbox": [
+   1051,
+   506,
+   2141,
+   1277
+  ],
+  "cell_capture_px": [
+   1090,
+   771
+  ],
+  "coverages_px": [
+   416469,
+   423785,
+   433165,
+   443928,
+   454916,
+   465325,
+   474737,
+   483233,
+   489470,
+   492691,
+   492796,
+   490685,
+   485665,
+   478193,
+   469258,
+   458811,
+   447362,
+   435439,
+   423761,
+   413737,
+   406909,
+   404156,
+   404993,
+   409169
+  ],
+  "master_png": {
+   "bytes": 16153325,
+   "px": [
+    26160,
+    771
+   ]
+  },
+  "sheet6": {
+   "r": [
+    142193,
+    [
+     1200,
+     71
+    ]
+   ],
+   "l": [
+    142067,
+    [
+     1200,
+     71
+    ]
+   ],
+   "cell": [
+    100,
+    71
+   ]
+  },
+  "sheet12": {
+   "r": [
+    280705,
+    [
+     2400,
+     71
+    ]
+   ],
+   "l": [
+    280429,
+    [
+     2400,
+     71
+    ]
+   ]
+  },
+  "production": {
+   "files": 15,
+   "png_bytes": 3869927,
+   "decoded_bytes_model": 64510508
+  },
+  "studio_vs_prod": {
+   "studio12_r_bytes": 280705,
+   "current_r_bytes": 280109
   }
  }
 ]

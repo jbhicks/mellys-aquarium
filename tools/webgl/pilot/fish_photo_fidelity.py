@@ -58,7 +58,12 @@ NO_PHOTO = {}
 # photo files whose name differs from the catalog art stem (same mapping law as
 # fish_tank_fidelity.PHOTO_FOR; added 2026-11-12 - the spotfin loft round found
 # this table blind to its photo because the adopted ref is spotfin_butterflyfish.jpg)
-PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish'}
+PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish_jacobson'}
+# ^ retargeted 2026-11-14 (v0.25.24): the spotfin reference is now the adopted
+# CC BY 4.0 Jacobson-325 photo (lineage: tools/fish-3d/CREDITS.md). The old
+# value 'spotfin_butterflyfish' was the Cuba GPL frame the round measured as a
+# washed-out individual (torso sat 0.165, 0% orange) - grading against it had
+# whitewashed the black eye band into the body.
 QS = list(range(20, 81, 5))
 
 

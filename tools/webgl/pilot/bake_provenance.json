@@ -81,5 +81,169 @@
    "r_bytes": 27768,
    "l_bytes": 27687
   }
+ },
+ {
+  "filmed_id": "spotfinv24",
+  "species": "spotfin",
+  "baked_at": "2026-11-14 19:26:54",
+  "negatives": [
+   {
+    "file": "B-turn-spotfinv24-f0.png",
+    "md5": "252af3c31cce1c34b129fe352abde5ce",
+    "mtime": "2026-11-14 18:59:54"
+   },
+   {
+    "file": "B-turn-spotfinv24-f1.png",
+    "md5": "d696522d59f387b30708884d0c75812a",
+    "mtime": "2026-11-14 19:00:01"
+   },
+   {
+    "file": "B-turn-spotfinv24-f2.png",
+    "md5": "999f269565f4095fd6788bf86c54c710",
+    "mtime": "2026-11-14 19:00:07"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 5,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       14,
+       31
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 8,
+      "xy": [
+       84,
+       41
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       83,
+       43
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       12,
+       57
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       71,
+       44
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    []
+   ]
+  },
+  "sheets": {
+   "r": "8dc8606783e93008ceb07abf2600cd5a",
+   "l": "256464db5231433dcc1b1a3162470d3f",
+   "r_bytes": 23421,
+   "l_bytes": 23484
+  }
+ },
+ {
+  "filmed_id": "spotfinv24b",
+  "species": "spotfin",
+  "baked_at": "2026-11-14 19:42:05",
+  "negatives": [
+   {
+    "file": "B-turn-spotfinv24b-f0.png",
+    "md5": "4fc2a2ddea25a26c1cac85e5601f3566",
+    "mtime": "2026-11-14 19:41:09"
+   },
+   {
+    "file": "B-turn-spotfinv24b-f1.png",
+    "md5": "061f3e7d45fedab76d4db5644d9a1196",
+    "mtime": "2026-11-14 19:41:11"
+   },
+   {
+    "file": "B-turn-spotfinv24b-f2.png",
+    "md5": "31fba53a4205fb051a414fae9b21c84b",
+    "mtime": "2026-11-14 19:41:11"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 5,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       14,
+       31
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 8,
+      "xy": [
+       84,
+       41
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       83,
+       43
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       12,
+       57
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       71,
+       44
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    []
+   ]
+  },
+  "sheets": {
+   "r": "6cb270105c45f7d1da06d20fcfff022b",
+   "l": "9d6fdf0f809583eccf13245781d26d29",
+   "r_bytes": 23441,
+   "l_bytes": 23481
+  }
  }
 ]

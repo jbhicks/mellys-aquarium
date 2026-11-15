@@ -99,6 +99,12 @@ terms first.
 | `ref_7.jpg` | [Octopus cyanea Satoumi.jpg](https://commons.wikimedia.org/wiki/File:Octopus_cyanea_Satoumi.jpg) | CC BY-SA 4.0 | Totti | 0.002 |
 | `ref_8.jpg` | [Pulpo azul (Octopus cyanea), Nosy Tanikely, Madagascar, 2025-09-19, DD 141.jpg](https://commons.wikimedia.org/wiki/File:Pulpo_azul_%28Octopus_cyanea%29%2C_Nosy_Tanikely%2C_Madagascar%2C_2025-09-19%2C_DD_141.jpg) | CC BY-SA 4.0 | Diego Delso | 0.0 |
 
+## Spotfin butterflyfish (v0.25.24 re-cut, `tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg`)
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `spotfin_butterflyfish_jacobson.jpg` | [Chaetodon ocellatus 325258505.jpg](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) | CC BY 4.0 | Pauline Walsh Jacobson | adopted 2026-11-14: normally-pigmented reference; the previous gate photo (Cuba, GPL) measured as a washed-out individual (see `tools/fish-3d/CREDITS.md` lineage) |
+
 ## Rare visitors (v0.17.0, `tools/fish-photo/visitors/src/`)
 
 These titles were recorded when the visitors were made (`visitors/README.md`), so they are certain.

@@ -47,7 +47,12 @@ SPECIES = {
     # 0.22 of depth (same-family raccoon_butterfly's calibrated value).
     # grid sized so the export ships at runtime weight WITHOUT decimate_fish.py
     # (the humu lesson - it tore odd-ray shells).
-    "spotfin": dict(loft=True, src="spotfin_butterflyfish.jpg", thick=1.0,
+    # v0.25.24: reference swapped to the adopted CC BY 4.0 Jacobson-325 photo
+    # (the Cuba frame measured as a washed-out individual - torso sat 0.165, 0%
+    # orange - and its deep-water background needed the new --bgfield key; skin
+    # recipe: prep_fish_skin --bgfield --nose right, retone gamma 1.0 / blue_k
+    # 1.3 / dark-ink 0.55, see the skin sidecar + CREDITS.md lineage).
+    "spotfin": dict(loft=True, src="spotfin_butterflyfish_jacobson.jpg", thick=1.0,
                     grid=(200, 200)),
     "anthias": dict(loft=True, src="anthias.jpg", thick=0.8),
     "saddle_wrasse": dict(loft=True, src="saddle_wrasse.jpg", thick=0.95),

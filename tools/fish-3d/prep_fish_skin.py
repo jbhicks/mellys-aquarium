@@ -18,7 +18,8 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
 
 args = sys.argv[1:]
 photo, out = args[0], args[1]
@@ -34,6 +35,15 @@ if "--nose" in args:
     i = args.index("--nose")
     if i + 1 < len(args):
         nose_override = args[i + 1].strip().lower()
+# ---- --bgfield: two-zone key against a SPATIALLY VARYING background field.
+# A single border-median colour cannot serve a photo whose background is a
+# gradient/reef: bright wedges of it key as fish, and dark NEUTRAL pigment that
+# happens to sit near the border's colour (eye bands, ocelli, pupils) keys as
+# background - both halves of the jacobson_325 failure, 2026-11-14. The field
+# is a low-pass over non-subject pixels only, so inside the fish it extrapolates
+# water: dark pigment surrounded by bright flanks then reads as a deviation and
+# is KEPT, while outer water matches its own local field and is keyed out.
+bgfield = "--bgfield" in args
 
 im = Image.open(photo).convert("RGB")
 a = np.asarray(im).astype(np.float32)
@@ -45,25 +55,75 @@ border = np.concatenate([
     a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3),
     a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3),
 ])
-bg = np.median(border, axis=0)
+bg_glob = np.median(border, axis=0)        # the one colour the border says
+bg = bg_glob                              # (bgfield below may replace it with a field)
 dist = np.linalg.norm(a - bg[None, None], axis=2)
 strong = dist[dist > 90]
 cap = float(np.percentile(strong, 90)) if strong.size else 140.0
 alpha = np.clip((dist - 40.0) / max(20.0, cap * 0.55 - 40.0), 0.0, 1.0)
+if bgfield:
+    # coarse subject = largest region of the global key; the field is fit to the
+    # REST of the frame, so it never sees fish colour as background
+    lab0, n0 = ndimage.label(alpha > 0.45)
+    if n0:
+        seed = alpha > 0.45
+        keep0 = 1 + int(np.argmax(ndimage.sum(seed, lab0, range(1, n0 + 1))))
+        excl = ndimage.binary_dilation(ndimage.binary_fill_holes(lab0 == keep0), iterations=8)
+        wgt = (~excl).astype(np.float64)
+        SIG = 35.0
+        bg = np.dstack([ndimage.gaussian_filter(a[..., c] * wgt, SIG) /
+                        (ndimage.gaussian_filter(wgt, SIG) + 1e-6) for c in range(3)])
+        dist = np.linalg.norm(a - bg, axis=2)
+        alpha = np.clip((dist - 30.0) / 50.0, 0.0, 1.0)
+        print("bgfield: background refit from %d non-subject px (sigma %.0f)" % (int(wgt.sum()), SIG))
 mask = alpha > 0.45
-m = Image.fromarray((mask * 255).astype(np.uint8))
-m = m.filter(ImageFilter.MinFilter(5))
-m = m.filter(ImageFilter.MaxFilter(5))
-mask = np.asarray(m) > 127
+if not bgfield:
+    # The chroma-fringe morphology, flat-background path only: a 5-px OPEN cut
+    # severs the thin bright snout bridge that separates the eye band intrusion
+    # from the water (measured on jacobson_325 - the snout became its own
+    # component and the band was re-united with the background). The field key
+    # has no global-chroma fringe to sweep, and keeps that bridge solid.
+    m = Image.fromarray((mask * 255).astype(np.uint8))
+    m = m.filter(ImageFilter.MinFilter(5))
+    m = m.filter(ImageFilter.MaxFilter(5))
+    mask = np.asarray(m) > 127
+# ---- keep only the subject: the largest keyed component. On a gradient/seabed
+# background the border-median key also lights up bright water wedges, vignette
+# corners and watermark strokes (measured 2026-11-14 on the jacobson_325 frame:
+# a 4.7k-px seabed shard dragged the crop bbox 94 px past the nose). The fish
+# is one blob - cutout.py has carried this rule for the photo path all along,
+# prep did not. Runs BEFORE the 1px erosion so no fin can be split off after
+# the choice.
+lab_n, n_n = ndimage.label(mask)
+if n_n > 1:
+    keep_n = 1 + int(np.argmax(ndimage.sum(mask, lab_n, range(1, n_n + 1))))
+    print("keyed components: kept the largest of %d (%d px dropped)" % (
+        n_n, int(mask.sum() - (lab_n == keep_n).sum())))
+    mask = lab_n == keep_n
+if bgfield:
+    # enclosed regions are fish skin at the silhouette stage (pupil/ocellus/
+    # band law) - the field key holds them opaque, so they are real pixels
+    mask = ndimage.binary_fill_holes(mask)
 # erode 1px to kill chroma halo at the silhouette edge
 m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))
 mask = np.asarray(m) > 127
 alpha = np.clip(alpha, 0, 1) * mask
+# ---- deep interior is opaque fish, whatever it looks like: a dark eye band or
+# ocellus on a dark background keys at partial alpha against ANY global model,
+# and un-mixing it at a<1 bleaches the species mark (jacobson_325, 2026-11-14:
+# interior min lum 85 against real pigment lum ~35; production art keeps 2.7%
+# dark pixels, the auto key 0.0%). Erosion depth 6 px: deeper than any keying
+# fringe, shallower than the species marks at photo scale.
+core = ndimage.binary_erosion(mask, iterations=6)
+n_core = int((core & (alpha < 0.999)).sum())
+alpha = np.where(core, 1.0, alpha)
+if n_core:
+    print("core pigment: %d deep-interior px forced opaque" % n_core)
 rgb_a = a.copy()
 # un-mix where the key is soft: col = (col - (1 - a) * bg) / a
 w_ = alpha[..., None]
 with np.errstate(divide="ignore", invalid="ignore"):
-    unmixed = (a - (1.0 - w_) * bg[None, None]) / np.clip(w_, 0.15, 1.0)
+    unmixed = (a - (1.0 - w_) * bg) / np.clip(w_, 0.15, 1.0)
 rgb_a = np.where(w_ < 0.999, unmixed, a)
 ys, xs = np.where(mask)
 y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
@@ -104,11 +164,26 @@ if abs(_pca_img) > 25.0 and abs(_pca_img - angle) > 20.0:
     print("level: PCA override - com slope %+0.1f deg vs principal axis %+0.1f deg (diagonal fish)"
           % (angle, _pca_img))
     angle = _pca_img
-center = (cw0 / 2, ch0 / 2)
-rot_rgb = Image.fromarray(np.uint8(np.clip(crop_raw, 0, 255))).rotate(
-    angle, resample=Image.BICUBIC, center=center, fillcolor=tuple(int(c) for c in bg))
-rmask = Image.fromarray((mraw * 255).astype(np.uint8)).rotate(
-    angle, resample=Image.BICUBIC, center=center, fillcolor=0)
+# ---- rotation envelope: crop_raw is tight around the PRE-rotation subject, so
+# an in-place rotation of a tilted fish shears its fin tips at the canvas border
+# (measured 2026-11-14: a 113-px anal-fin slice lost on the jacobson-325 frame,
+# mask touching the crop edge - the loft then ships a flat-cut fin). Grow both
+# canvases by the rotated-bbox envelope before turning; the tight recrop below
+# returns to the true silhouette from the actual photo content.
+_ang = math.radians(angle)
+_new_w = int(math.ceil(cw0 * abs(math.cos(_ang)) + ch0 * abs(math.sin(_ang)))) + 8
+_new_h = int(math.ceil(cw0 * abs(math.sin(_ang)) + ch0 * abs(math.cos(_ang)))) + 8
+_off_x, _off_y = (_new_w - cw0) // 2, (_new_h - ch0) // 2
+_bg8 = tuple(int(c) for c in np.clip(bg_glob, 0, 255))
+rgb_cv = np.tile(np.array(_bg8, np.uint8).reshape(1, 1, 3), (_new_h, _new_w, 1))
+rgb_cv[_off_y:_off_y + ch0, _off_x:_off_x + cw0] = np.uint8(np.clip(crop_raw, 0, 255))
+m_cv = np.zeros((_new_h, _new_w), np.uint8)
+m_cv[_off_y:_off_y + ch0, _off_x:_off_x + cw0] = (mraw * 255).astype(np.uint8)
+_rot_c = (_new_w / 2, _new_h / 2)
+rot_rgb = Image.fromarray(np.uint8(rgb_cv)).rotate(
+    angle, resample=Image.BICUBIC, center=_rot_c, fillcolor=_bg8)
+rmask = Image.fromarray(m_cv).rotate(
+    angle, resample=Image.BICUBIC, center=_rot_c, fillcolor=0)
 rot = np.asarray(rot_rgb).astype(np.float32)
 renv = np.asarray(rmask) > 127
 ys, xs = np.where(renv)
@@ -154,7 +229,6 @@ for yy in range(ch):
     seg = min(int(t * (len(fills) - 1)), len(fills) - 2)
     f = t * (len(fills) - 1) - seg
     fill[yy] = fills[seg] * (1 - f) + fills[seg + 1] * f
-from scipy import ndimage
 bg_seed = np.zeros((ch, cw), bool)
 bg_seed[0, :] = True; bg_seed[-1, :] = True
 bg_seed[:, 0] = True; bg_seed[:, -1] = True
@@ -172,7 +246,7 @@ out_img = fill * (1 - alpha) + crop * alpha
 # This fish is never legitimately green-DOMINANT (photo core measure: 0.03%), so
 # cap the key-complement channel wherever it dominates.
 if despill:
-    bg_min = {"red": 0, "green": 1, "blue": 2}.get(despill, int(np.argmin(bg)))
+    bg_min = {"red": 0, "green": 1, "blue": 2}.get(despill, int(np.argmin(bg_glob)))
     others = [c for c in range(3) if c != bg_min]
     cap = np.maximum(out_img[..., others[0]], out_img[..., others[1]]) + 15.0
     over = out_img[..., bg_min] > cap
