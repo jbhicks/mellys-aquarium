@@ -43,6 +43,8 @@ for e in json.load(open(os.path.join(HERE, 'REPORT.json'))):
 
 argv = sys.argv[1:]
 CLOSE = '--close-sheet-holes' in argv      # same law as pilot_bake (sheet_repair)
+DIV = next((a.split('=', 1)[1] for a in argv if a.startswith('--allow-cell-divergence=')),
+           None)                           # declared pre-promotion cell change (3d law)
 jobs = [a for a in argv if not a.startswith('--')] or list(FILMED)
 for bid in jobs:
     stem = FILMED[bid]
@@ -51,10 +53,19 @@ for bid in jobs:
     # fleet is a 24-frame contract now (film art native 24f), so a hard 12
     # divides the wrong way and the turn fish lands 2x the swim fish (and on a
     # stale height). pilot_bake records the real cell in REPORT.json's sheet6.
+    import bake_contract
+    expected = bake_contract.expected_cell(swim.width, swim.height)
     if stem in rep and rep[stem].get('sheet6', {}).get('cell'):
         cell_w, cell_h = rep[stem]['sheet6']['cell']
+        # 3d STALE-REPORT law: the row must agree with the promoted sheet geometry
+        # (the PART A round found diagnostic rows overwriting promotion rows - a
+        # turn bake consuming them silently regenerated a stale cell).
+        div_note = bake_contract.check_row(stem, (cell_w, cell_h), expected, DIV)
     else:
-        cell_w, cell_h = swim.width // 12, swim.height
+        cell_w, cell_h = expected
+        div_note = None
+    if div_note:
+        print(div_note)
     box = rep[stem]['union_bbox']                   # capture-res padded union
     scale = cell_w / (box[2] - box[0])              # capture px -> cell px
     frs, union = [], [10 ** 9, 10 ** 9, -1, -1]
@@ -152,6 +163,8 @@ for bid in jobs:
             'baked_at': time.strftime('%Y-%m-%d %H:%M:%S'),
             'negatives': negs,
             'sheet_closure': turn_closure,
+            'cell': [cell_w, cell_h],
+            'cell_divergence': div_note,
             'sheets': {'r': _md5(r_path), 'l': _md5(l_path),
                        'r_bytes': os.path.getsize(r_path), 'l_bytes': os.path.getsize(l_path)}}
     ppath = os.path.join(HERE, 'bake_provenance.json')

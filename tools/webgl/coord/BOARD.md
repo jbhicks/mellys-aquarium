@@ -170,3 +170,12 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
    closed full loft). LOD recipe change = orchestrator decision - not taken here. Verification
    fish_gate: idmarks/ship/sholes and every prior stage green; the only red is 'holes' on those
    tang LODs (log %TEMP%\opencode\stage3\fish_gate_truesil.log).
+
+   RESULT (3d STALE-REPORT CELL LAW, 2026-11-15): pilot/bake_contract.py (expected_cell = promoted
+   swim geometry, 24f contract w/ /12 fallback; check_row = loud named FAIL unless
+   --allow-cell-divergence=<reason>); turn_bake wired, provenance gains cell + cell_divergence keys.
+   Negative control = the FOUNDING stale rows replayed: test_bake_contract.py 6/6 exit 0; live-fire
+   turn_bake convict on the real stale tree row exits non-zero, zero PNG writes (tree rows stay
+   stale on purpose - standing control until a film round legitimately rewrites them). GATES.md
+   bake-contract section. Instruments only: no art bytes, no build bump. Next: (a) puffer one-frame
+   size/filter A/B (90 -> ~120 px cell), then refilm/rebake; build 25.

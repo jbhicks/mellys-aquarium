@@ -273,3 +273,17 @@
 - Instrument gaps found en route: relay page.evaluate runs in an ISOLATED world (window.__* probe
   handles invisible) - capture automation must bridge through a main-world <script> tag; and
   MAX_FISH room (spawnSchool L905) means the live boot roll does not guarantee all 14 species.
+
+## 2026-11-15 00:1x-+ A-opencode - stage 3(d): STALE-REPORT cell law (instrument, no art bytes)
+
+- pilot/bake_contract.py: expected_cell() = promoted swim sheet geometry (24f contract, /12
+  fallback); check_row() kills the bake with a named STALE REPORT ROW error unless the caller
+  declares --allow-cell-divergence=<reason>; turn_bake.py wired (guard + new 'cell'/
+  'cell_divergence' provenance keys so a declared candidate cell is auditable).
+- Negative control = the FOUNDING fault replayed: test_bake_contract.py 6/6 exit 0, incl. the
+  real measured stale rows 100x68/110x74 vs promoted 100x71/110x79; live-fire python
+  turn_bake.py convict against the real stale tree row exits non-zero with zero PNG writes
+  (tree rows left stale on purpose - they are the standing control until the next film round
+  legitimately rewrites them). GATES.md bake-contract section added.
+- Order per orchestrator: (c) -> (d) -> (a) puffer (one-frame size/filter A/B before any fleet
+  cycle; KNOWN_DEFECTS row removed at promotion; build 25) -> (b) cleaner (~100px cell, ~30-40px
