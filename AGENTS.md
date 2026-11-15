@@ -121,6 +121,7 @@ tracked files; git-ignored build artifacts live in this tree alone.
 ## Relevant docs
 
 - `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
+- `docs/CURRENT-STATE.md` — where the project stands right now, what is deployed, what is in flight, and the first commands on a new machine
 - `tools/webgl/README.md` — full WebGL reference (fleet, reef, shader, fish re-export, credits)
 - `docs/HANDOFF.md` §11 — WebGL/handoff; `docs/ROADMAP.md` — baked-art library architecture
 - `docs/DEVLOG.md` §18ad/§18ae — witness list history and the two-layer architecture
