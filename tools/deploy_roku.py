@@ -2,12 +2,23 @@
 Windows Credential Manager (service "roku_dev", account "api"). Never prints
 the password.
 
-Usage: python tools/deploy_roku.py [ip] [--wait[=MINUTES]]
+Usage: python tools/deploy_roku.py [ip] [--wait[=MINUTES]] [--witness[=MINUTES]]
 With no IP it tries 192.168.1.158, then scans the /24 for Melly's
 Streaming Stick Plus (model-number 3830R). --wait polls for the Roku /
 developer mode and deploys automatically (default 30 minutes).
+
+This channel is a STANDALONE SCREENSAVER: it cannot be launched over the
+network (/launch/dev -> 404 is correct behaviour, not a fault), and the old
+/keydown/PowerOff "force relaunch" STRANDS this stick (no network wake). So
+after a green install this script verifies package identity WITHOUT the
+screensaver running, prints the one human action that starts it, and with
+--witness waits a bounded time for the screensaver element to appear before
+running the port-8087 runtime witness (verify_deploy.py). Exit codes:
+0 = installed (and witnessed, with --witness); 2 = installed+verified but
+timed out waiting for the screensaver to start (NOT a package failure).
 """
 import keyring
+import json
 import socket
 import subprocess
 import os
@@ -15,6 +26,7 @@ import urllib.request
 import re
 import sys
 import time
+import hashlib
 
 
 def _device_info(ip, timeout=4):
@@ -82,6 +94,7 @@ def _discover():
 EXPLICIT = len(sys.argv) > 1 and not sys.argv[1].startswith("-")
 IP = sys.argv[1] if EXPLICIT else "192.168.1.158"
 WAIT = 0
+WITNESS = 0
 for arg in sys.argv[1:]:
     if arg == "--wait":
         WAIT = 1800
@@ -90,6 +103,14 @@ for arg in sys.argv[1:]:
             WAIT = max(0, int(arg.split("=", 1)[1]) * 60)
         except ValueError:
             print("--wait=MINUTES expects an integer")
+            sys.exit(2)
+    elif arg == "--witness":
+        WITNESS = 300
+    elif arg.startswith("--witness="):
+        try:
+            WITNESS = max(0, int(arg.split("=", 1)[1]) * 60)
+        except ValueError:
+            print("--witness=MINUTES expects an integer")
             sys.exit(2)
 if not EXPLICIT:
     info = _device_info(IP) if _reachable(IP, 8060, 0.6) else ""
@@ -168,3 +189,58 @@ if not ok:
     if "Install Failure" not in out:
         print(out[-1200:])
     sys.exit(1)
+
+# ---------------------------------------------------------------------------
+# Post-install (v0.25.27 tooling): verify package identity WITHOUT the
+# screensaver running, then print the one human action that starts it.
+# NEVER /keydown/PowerOff here (strands the stick), never retry /launch/dev
+# (404 is correct for a screensaver-only build).
+data = open(zippath, "rb").read()
+md5, size = hashlib.md5(data).hexdigest(), len(data)
+r2 = subprocess.run(
+    ["curl.exe", "-sS", "--max-time", "20", "--digest", "-u", "rokudev:" + pwd,
+     "http://%s/plugin_install" % IP],
+    capture_output=True, text=True, timeout=40, encoding="utf8", errors="replace")
+m = re.search(r"JSON\.parse\('(.*?)'\)", r2.stdout or "")
+pkgs = []
+if m:
+    try:
+        pkgs = json.loads(m.group(1).replace("\\'", "'")).get("packages") or []
+    except Exception:
+        pkgs = []
+print("local zip: %d B md5 %s" % (size, md5))
+for p in pkgs:
+    print("on device: size=%s md5=%s" % (p.get("size"), p.get("md5")))
+if not any(str(p.get("md5", "")).lower() == md5 and int(p.get("size", -1)) == size
+           for p in pkgs):
+    print("IDENTITY MISMATCH: the device does not hold this exact zip")
+    sys.exit(1)
+print("installed; awaiting screensaver start")
+print("start it: Settings > Theme > Screensavers -> select Aquarium")
+print("          (or leave the TV idle ~2 min)")
+
+if WITNESS:
+    print("watching /query/active-app for up to %d min for <screensaver id=dev "
+          "type=ssvr> ..." % max(1, round(WITNESS / 60)))
+    end = time.time() + WITNESS
+    seen = False
+    while not seen and time.time() < end:
+        try:
+            x = urllib.request.urlopen(
+                "http://%s:8060/query/active-app" % IP, timeout=4
+            ).read().decode(errors="replace")
+            seen = any('id="dev"' in m.group(1) and 'type="ssvr"' in m.group(1)
+                       for m in re.finditer(r"<screensaver([^>]*)>", x))
+        except Exception:
+            pass
+        if not seen:
+            time.sleep(5)
+    if not seen:
+        print("timed out waiting for the screensaver to start")
+        print("NOT a failure: the package is installed and identity-verified; a")
+        print("screensaver only runs when the system (or you) starts it.")
+        sys.exit(2)
+    print("screensaver element is active -> runtime witness (verify_deploy.py:")
+    print("boot line, fps, memory, exc=/roam= via the port-8087 debug console)")
+    v = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verify_deploy.py")
+    sys.exit(subprocess.call([sys.executable, v, "--ip=" + IP]))

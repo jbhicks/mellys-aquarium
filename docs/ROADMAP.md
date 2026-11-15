@@ -133,3 +133,7 @@ Large easter-egg catalogs, decorative novelty events, and additional creature
 species are not substitutes for fixing the core scene. The retired octopus and
 shark remain parked. New bottom dwellers wait for source art that passes the
 same integrity and visual standards as the fish.
+
+The human's 2026-11-15 request for more colourful fish is **in scope** as M1b
+(fleet palette and species expansion) — it is a measured palette gap with named
+Hawaii-plausible candidates, not a novelty catalog.
