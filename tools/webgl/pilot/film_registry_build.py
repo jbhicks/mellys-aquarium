@@ -42,6 +42,13 @@ IDS = {
     # band washed in the lit rig, candidate #2 carries the --dark-ink fix)
     'spotfinv24': ('spotfin', 'v0.25.24 candidate #1 film (washed band - not promoted)', 'superseded'),
     'spotfinv24b': ('spotfin', 'v0.25.24 candidate #2 film - THE v0.25.24 sheets', 'current'),
+    # v0.25.24 PART A reproducibility proof: re-filmed via the WIRED BAKE_GLB
+    # path (no route intercept); bakes match the promoted v23 sheets within GPU
+    # render noise (masks byte-identical, <=0.035% px, max |delta| 5). Never a
+    # promotion source - the promoted bytes stay the v23-round sheets.
+    'convictv24': ('convict_tang', 'v0.25.24 PART A repro film (proves wired GLB = promoted art)', 'diagnostic'),
+    'achillesv24': ('achilles_tang', 'v0.25.24 PART A repro film (proves wired GLB = promoted art)', 'diagnostic'),
+    'yellowv24': ('yellow_tang', 'v0.25.24 PART A repro film (proves wired GLB = promoted art)', 'diagnostic'),
     # yellow snout round (v0.25.21/22)
     'ytsnoutv1': ('yellow_tang', 'snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film', 'current'),
     'ytpremorph': (None, 'diagnosis-only legacy-rig film of the unmorphed sculpt', 'diagnostic'),

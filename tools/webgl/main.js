@@ -413,9 +413,9 @@ scene.add(snow);
 const SPECIES = [
   // bob = whole-body vertical oscillation (shader); tangs read bouncy at 0.026, tuned down
   { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
-  { id: 'convict',  glb: 'yellow_tang',  len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012,
+  { id: 'convict',  glb: 'convict_tang', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012,
     skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
-  { id: 'achilles', glb: 'yellow_tang',  len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
+  { id: 'achilles', glb: 'achilles_tang', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
@@ -488,6 +488,12 @@ const GLB = {
   // decimate_fish.py was measured tearing 16-33% odd-thick-ray shells (the
   // "hollow humu"). Copy = humuhumu.glb, byte-identical.
   yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang_webgl.glb',
+  // v0.25.24 PART A: per-species tang shells (the m1 morphs fitted to EACH
+  // SPECIES' OWN photo, v0.25.23 lineage). LODs derived with the promoted
+  // yellow recipe (decimate_fish.py, budget 47,999f); bake source is always the
+  // full loft - see BAKE_GLB below and the 2026-11-13 provenance law.
+  convict_tang: '/tools/fish-3d/build/gltf/convict_tang_webgl.glb',
+  achilles_tang: '/tools/fish-3d/build/gltf/achilles_tang_webgl.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu_webgl.glb',
   parrotfish: '/tools/fish-3d/build/gltf/parrotfish.glb',
   // a real sculpt with its own texture, not a lofted photo card
@@ -520,8 +526,11 @@ const GLB = {
 // SEPARATE - yellow_tang_webgl remains the cheap runtime shell.
 const BAKE_GLB = {
   yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
-  convict: '/tools/fish-3d/build/gltf/yellow_tang.glb',
-  achilles: '/tools/fish-3d/build/gltf/yellow_tang.glb',
+  // v0.25.24 PART A: the m1 full-loft morphs, byte-identical to the GLBs the
+  // v0.25.23 sheets were filmed from (route intercept then, wired map now -
+  // the reproducibility proof in the BOARD row re-bakes through THIS path).
+  convict: '/tools/fish-3d/build/gltf/convict_tang.glb',
+  achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
 };
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can

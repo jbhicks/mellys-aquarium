@@ -245,5 +245,92 @@
    "r_bytes": 23441,
    "l_bytes": 23481
   }
+ },
+ {
+  "filmed_id": "convictv24",
+  "species": "convict_tang",
+  "baked_at": "2026-11-14 21:00:37",
+  "negatives": [
+   {
+    "file": "B-turn-convictv24-f0.png",
+    "md5": "562684244896f579b83eb717ab5d8aa9",
+    "mtime": "2026-11-14 20:48:50"
+   },
+   {
+    "file": "B-turn-convictv24-f1.png",
+    "md5": "c5721176539897bcb03789cecb86f19d",
+    "mtime": "2026-11-14 20:48:57"
+   },
+   {
+    "file": "B-turn-convictv24-f2.png",
+    "md5": "1c62fd2a5deda536d49573aafcd5cec0",
+    "mtime": "2026-11-14 20:49:03"
+   }
+  ],
+  "sheet_closure": null,
+  "sheets": {
+   "r": "9f15de3c51c6ad23cf5da8484e3e48eb",
+   "l": "e589e4997fb07eabb11aba23a66accef",
+   "r_bytes": 25828,
+   "l_bytes": 25712
+  }
+ },
+ {
+  "filmed_id": "achillesv24",
+  "species": "achilles_tang",
+  "baked_at": "2026-11-14 21:00:40",
+  "negatives": [
+   {
+    "file": "B-turn-achillesv24-f0.png",
+    "md5": "6e574c0b90cf198bd9c6e0960f25de88",
+    "mtime": "2026-11-14 20:50:18"
+   },
+   {
+    "file": "B-turn-achillesv24-f1.png",
+    "md5": "814f676f46d04af839fbea5d61e92fcd",
+    "mtime": "2026-11-14 20:50:25"
+   },
+   {
+    "file": "B-turn-achillesv24-f2.png",
+    "md5": "e0907f8b3495444dd09bfb34496c5850",
+    "mtime": "2026-11-14 20:50:31"
+   }
+  ],
+  "sheet_closure": null,
+  "sheets": {
+   "r": "b11e2bbeddd90238fba11fd246af6b54",
+   "l": "9e812e08e6fe70a6301bd2cc517abd9d",
+   "r_bytes": 27767,
+   "l_bytes": 27683
+  }
+ },
+ {
+  "filmed_id": "yellowv24",
+  "species": "yellow_tang",
+  "baked_at": "2026-11-14 21:00:44",
+  "negatives": [
+   {
+    "file": "B-turn-yellowv24-f0.png",
+    "md5": "94197d70cdf84eeebad3b6d65d245b81",
+    "mtime": "2026-11-14 20:51:46"
+   },
+   {
+    "file": "B-turn-yellowv24-f1.png",
+    "md5": "918ea70645cf601c4d470d271fa02d8a",
+    "mtime": "2026-11-14 20:51:52"
+   },
+   {
+    "file": "B-turn-yellowv24-f2.png",
+    "md5": "1503a4edfa5d14d9eaa17f221875373c",
+    "mtime": "2026-11-14 20:51:59"
+   }
+  ],
+  "sheet_closure": null,
+  "sheets": {
+   "r": "efddefbc6afb57a8a99a384a010cc630",
+   "l": "a70577df1a126546ef7ef21678da5d22",
+   "r_bytes": 27278,
+   "l_bytes": 27264
+  }
  }
 ]

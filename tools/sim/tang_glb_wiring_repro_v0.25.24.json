@@ -1,0 +1,28 @@
+{
+  "milestone": "v0.25.24 PART A: per-species tang GLBs wired into main.js (GLB live map + BAKE_GLB film map) + pipeline reproducibility proof for convict/achilles/yellow swim and v1-turn sheets",
+  "status": "simulator-verified; DEVICE DEPLOYMENT PENDING (device offline, not probed). No production art bytes changed in this stage - the proof validates the EXISTING promoted sheets.",
+  "build_version": 24,
+  "wiring": {
+    "files": "tools/webgl/main.js",
+    "glb_map": "new keys convict_tang/achilles_tang -> build/gltf/convict_tang_webgl.glb / achilles_tang_webgl.glb; SPECIES convict/achilles glb key per-species (was shared yellow_tang shell)",
+    "bake_glb_map": "convict -> build/gltf/convict_tang.glb, achilles -> achilles_tang.glb (were: yellow_tang.glb + route intercept at film time)",
+    "staged_glbs": "convict_tang.glb / achilles_tang.glb = byte-copies of the v0.25.23 m1 fitted GLBs (sha256 heads 87aa4fca9c0f50f8 / d966aa87dee47863; m1 files kept as provenance; git-ignored build tree)",
+    "lods": "decimate_fish.py budget 47,999f (the promoted yellow LOD recipe): convict 47,998f 2,798,804 B; achilles 47,999f 2,796,876 B; glb_bbox_parity vs full loft: worst aspect delta 0.0% (gate 5%) both",
+    "live_path_check": "studio :8081 un-baked page fetches all three tang LODs, 18 fish live, zero console/page errors"
+  },
+  "repro_method": "re-filmed ids convictv24/achillesv24/yellowv24 through the WIRED ?bake= path - NO route intercept (that IS the proof) - committed drivers film_page_runner/turn_page_runner, swim uAmp 0.615/uBob 0.012 24f, turn amp 0.15375, balance {1,1}; baked with committed pilot_bake/turn_bake WITHOUT --close-sheet-holes (the v23/v22 bakes predate the closure law; byte-exact target); compared vs the promoted production sheets md5-first then pixel",
+  "repro_result": {
+    "negatives_vs_v23": "repro negatives are NOT byte-identical to the v23 route-intercept films (the films came by different routes; GPU encode noise) - yet the BAKED sheets converge to within render noise, which is the claim under test",
+    "swim_vs_promoted": "convict 59 px differ /0.035%, max |delta| 5; achilles 78/0.037% max 5; yellow 48/0.023% max 1 (RGBA px of the full 24-cell sheet, both sides r+l)",
+    "turn_vs_promoted": "convict 6 px /0.028% max 2; achilles 9/0.035% max 2; yellow 4/0.015% max 1 (3-cell sheets, r+l identical stats - mirror law intact)",
+    "silhouettes": "alpha masks BYTE-IDENTICAL on all 12 compared sheets (mask px counts equal, per-pixel mask equality)",
+    "verdict": "the committed pipeline + staged GLBs reproduce the promoted v0.25.23 tang art to GPU-render-noise tolerance (worst 0.037% of pixels, max |delta| 5/255, zero silhouette change). No divergence, no art replaced, nothing re-promoted - the promoted sheets STAY the certified bytes."
+  },
+  "instrument_notes": [
+    "the tree's pilot/REPORT.json carried STALE tang capture rows (turn cell height 68/74 vs the production 71/79) - a turn bake consuming them reproduces the stale cell, not the art; the proof therefore baked with THIS round's pilot_bake REPORT rows (union + sheet6.cell from the repro swim bakes) via a temporary env overlay, since removed",
+    "turn_bake temp FILMED rows for the three repro ids were temporary and are removed; the repro provenance entries stay in pilot/bake_provenance.json (sheet_closure null - closure law off) and the three film ids are registry rows with status 'diagnostic' (never a promotion source)",
+    "film_registry rebuilt: 36 ids, 108 negatives; v1_parity_check fleet ALL PASS (13/13) with the negative control still rejected 4x"
+  ],
+  "evidence": "repro bakes %TEMP%/opencode/spotfin24/rebake/ (swim) + /rebake/prov/repro_*.png (turn); diff scripts sheet_diff.py + turn_diff.py in %TEMP%/opencode/spotfin24/; logs lod_convict.log / lod_achilles.log",
+  "device": "offline - not probed, not powered; simulator/tree evidence only"
+}

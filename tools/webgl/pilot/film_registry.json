@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14 20:03:05",
+ "generated": "2026-11-14 21:02:08",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
@@ -77,6 +77,31 @@
    "species": "achilles_tang",
    "note": "achilles m1 morph film, 2026-11-14",
    "status": "current"
+  },
+  "achillesv24": {
+   "negatives": [
+    {
+     "file": "B-turn-achillesv24-f0.png",
+     "md5": "6e574c0b90cf198bd9c6e0960f25de88",
+     "bytes": 967055,
+     "mtime": "2026-11-14 20:50:18"
+    },
+    {
+     "file": "B-turn-achillesv24-f1.png",
+     "md5": "814f676f46d04af839fbea5d61e92fcd",
+     "bytes": 675059,
+     "mtime": "2026-11-14 20:50:25"
+    },
+    {
+     "file": "B-turn-achillesv24-f2.png",
+     "md5": "e0907f8b3495444dd09bfb34496c5850",
+     "bytes": 367545,
+     "mtime": "2026-11-14 20:50:31"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "v0.25.24 PART A repro film (proves wired GLB = promoted art)",
+   "status": "diagnostic"
   },
   "anthias": {
    "negatives": [
@@ -252,6 +277,31 @@
    "species": "convict_tang",
    "note": "convict m1 morph film, 2026-11-14",
    "status": "current"
+  },
+  "convictv24": {
+   "negatives": [
+    {
+     "file": "B-turn-convictv24-f0.png",
+     "md5": "562684244896f579b83eb717ab5d8aa9",
+     "bytes": 1035898,
+     "mtime": "2026-11-14 20:48:50"
+    },
+    {
+     "file": "B-turn-convictv24-f1.png",
+     "md5": "c5721176539897bcb03789cecb86f19d",
+     "bytes": 778443,
+     "mtime": "2026-11-14 20:48:57"
+    },
+    {
+     "file": "B-turn-convictv24-f2.png",
+     "md5": "1c62fd2a5deda536d49573aafcd5cec0",
+     "bytes": 458488,
+     "mtime": "2026-11-14 20:49:03"
+    }
+   ],
+   "species": "convict_tang",
+   "note": "v0.25.24 PART A repro film (proves wired GLB = promoted art)",
+   "status": "diagnostic"
   },
   "humuhumu": {
    "negatives": [
@@ -777,6 +827,31 @@
    "species": "yellow_tang",
    "note": "2026-11-09 prod-era legacy rig film; superseded by snoutv1",
    "status": "superseded"
+  },
+  "yellowv24": {
+   "negatives": [
+    {
+     "file": "B-turn-yellowv24-f0.png",
+     "md5": "94197d70cdf84eeebad3b6d65d245b81",
+     "bytes": 1105768,
+     "mtime": "2026-11-14 20:51:46"
+    },
+    {
+     "file": "B-turn-yellowv24-f1.png",
+     "md5": "918ea70645cf601c4d470d271fa02d8a",
+     "bytes": 785094,
+     "mtime": "2026-11-14 20:51:52"
+    },
+    {
+     "file": "B-turn-yellowv24-f2.png",
+     "md5": "1503a4edfa5d14d9eaa17f221875373c",
+     "bytes": 443113,
+     "mtime": "2026-11-14 20:51:59"
+    }
+   ],
+   "species": "yellow_tang",
+   "note": "v0.25.24 PART A repro film (proves wired GLB = promoted art)",
+   "status": "diagnostic"
   },
   "ytpremorph": {
    "negatives": [

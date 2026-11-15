@@ -207,3 +207,28 @@
   production bytes), GIFs in %TEMP%\opencode\spotfin24\. SIMULATOR-VERIFIED; DEVICE DEPLOYMENT PENDING
   (device offline, not probed). PART A (tang GLB wiring + reproducibility proof) is next under the
   same claim; then the stage-3 batch (puffer fin-yellow, cleaner size, identity-mark retention law).
+
+## 2026-11-14 23:5x-+ A-opencode - v0.25.24 PART A: tang GLB wiring + reproducibility proof (stage 2 of claim)
+
+- Wiring (tools/webgl/main.js only): BAKE_GLB convict/achilles -> the staged m1 full-loft GLBs
+  (byte-copies of convict_tang_m1/achilles_tang_m1, sha heads 87aa4fca/d966aa87, m1 files kept);
+  GLB live map + SPECIES glb key get per-species LODs (decimate_fish.py 47,999f = the promoted
+  yellow recipe; glb_bbox_parity worst aspect delta 0.0%; live studio page fetches all three tang
+  LODs, 18 fish, zero console/page errors).
+- PROOF (the point of the stage): re-filmed convictv24/achillesv24/yellowv24 through the WIRED
+  ?bake= path - no route intercept anywhere - and baked with the committed pilot_bake/turn_bake,
+  closure law OFF (v23/v22 bakes predate it), balance {1,1}, standard rig numbers. Result vs the
+  promoted production bytes (md5-first, then pixel): alpha masks BYTE-IDENTICAL on all 12 sheets
+  (6 swim + 6 turn, r+l); differing pixels <=0.037% of sheet with max |delta| 5/255, turn <=2.
+  Repro negatives are NOT byte-equal to the v23 intercept films, yet the bakes converge - the
+  committed pipeline + staged GLBs reproduce the promoted tang art. No art re-promoted.
+- Instrument truth found en route: tree pilot/REPORT.json held STALE tang capture rows (turn cell
+  68/74 vs production 71/79) - consuming them bakes the stale cell, not the art. Used this round's
+  own pilot_bake REPORT rows via a temporary env overlay (since removed). FOLLOW-UP FLAG: the
+  fleet-capture pass that regenerates REPORT.json overwrites promotion-round rows with diagnostic
+  values - candidate defect for the stage-3 instrument batch.
+- Hygiene: temp FILMED rows removed; repro provenance entries kept in bake_provenance.json
+  (sheet_closure null = closure off, negatives = the v24 repro films); registry rebuilt 36 ids/
+  108 negatives with the three repro rows 'diagnostic' (never a promotion source); v1_parity fleet
+  ALL PASS, control still rejected 4x. Repro pilot turn PNGs restored to HEAD; repro bakes kept in
+  %TEMP%\opencode\spotfin24\rebake\. Evidence: tools/sim/tang_glb_wiring_repro_v0.25.24.json.
