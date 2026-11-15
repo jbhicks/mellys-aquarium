@@ -89,18 +89,58 @@ Temp evidence directories (stills, GIFs, AB pairs) live under
 durable record is the per-milestone evidence JSON under `tools/sim/` and
 `tools/fish-render/scenery/`.
 
+## Blockers and landmines found during the transfer
+
+1. **The photo-plant cutouts are missing from the repo *and* from this
+   machine.** `tools/fish-photo/plants/cut/*.png` is git-ignored and was never
+   present here, so any full scene build crashes. Regenerate them first:
+
+   ```bash
+   sh tools/fish-photo/cut_plants.sh   # cutout.py --transl 1 --pad 4 --no-fill
+   ```
+
+   Then prove them: the `REEF_LOBE=0` build must reproduce
+   `mid_reef` sha `16da1685b14175cd1d6195be2ac1e7298d291bfeac655cc15bb040b642daec60`.
+   If the regenerated cutouts are not byte-stable against the shipped layers,
+   **stop and report** — a non-reproducible build must not be trusted.
+2. **Render masters live in the git-ignored shots tree.** The canonical lobe
+   render was `tools/webgl/shots/coralco-can-y030.png` (1.7 MB, git-ignored).
+   A tracked copy now exists on the WIP branch as
+   `tools/fish-render/scenery/sources/coral_lobe_hero_master.png`; prefer
+   tracked masters from now on.
+3. **The shot server needs base64 text bodies.** A raw-blob POST lands as a
+   0-byte file, and zombie duplicate listeners on port 8082 silently swallow
+   POSTs.
+
+## In-flight work (parked on a WIP branch, not promoted)
+
+`wip/lobe-hero-v27` (pushed) holds the scanned foreground lobe coral: the
+`REEF_LOBE` lever, the `build_scene.py` wiring, the candidate sprite + sidecar,
+and the tracked master render. **No gate has been run and the art swap is NOT
+promoted** — the determinism proof crashed on the missing cutouts above. Resume
+by regenerating the cutouts, proving `REEF_LOBE=0` reproduces the shipped
+`mid_reef`, then running the candidate through the floor/caustic gates and a
+simulator A/B before any promotion.
+
+`tools/deploy_roku.py` is now complete and on the feature branch: it verifies
+package identity **without** needing the screensaver running, prints the exact
+one-line action that starts it, and with `--witness[=MIN]` waits a bounded time
+for the screensaver element and then runs the runtime witness. It never
+power-cycles the stick, and "timed out waiting for the screensaver to start"
+exits 2 — installed but not witnessed, not a failure.
+
 ## First commands on the new machine
 
 ```powershell
 git clone <remote> && git checkout feat/fish-integrity-milestone
 python -c "import numpy, scipy, PIL; print('py ok')"; node --version
+sh tools/fish-photo/cut_plants.sh                 # regenerate the plant cutouts (blocker 1)
 python tools/preflight.py --require screensaver_private=0
 python tools/webgl/pilot/fish_gate.py --photo
 python tools/fish-render/scenery/caustics_gate.py
 python tools/fish-render/scenery/floor_gate.py
 python tools/package.py
-python tools/deploy_roku.py
-python tools/verify_deploy.py --observe=8
+python tools/deploy_roku.py --witness=8
 ```
 
 A green tree on arrival is the baseline; anything red predates the new
