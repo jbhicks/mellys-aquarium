@@ -100,6 +100,15 @@ python tools/package.py        # twice; the two zips must be byte-identical
 npx brs-node dist/aquarium.zip -a 60   # production sim on the exact dist bytes
 ```
 
+A **screensaver-only build has no `Main`**, so brs-node cannot run it: measured
+2026-11-15 it prints `WARNING! No entry point found!` and exits
+`EXIT_USER_NAV` on the shipped v0.25.26 zip. For those builds the runtime
+witness is the device idle-start on the :8087 console, not the node sim —
+`tools/sim/web/server.py` will likewise paint nothing for a channel with no
+entry point.
+
+```
+
 Every gate has a **negative control** that must fail (a known-bad artifact
 from git, a stale capture row, the washed spotfin sheet). A gate that cannot
 fail is not a gate. New gates must ship with their control.
