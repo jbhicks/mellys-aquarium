@@ -38,8 +38,14 @@ def nblur(v, m, s):
     return np.dstack([ndimage.gaussian_filter(v[..., c] * m, s) for c in range(v.shape[-1])]) / (w[..., None] + 1e-6), w
 
 def key_dominance(c, bgc):
-    """How much a colour leans toward the key: min(key channels) - max(other channels)."""
+    """How much a colour leans toward the key: min(key channels) - max(other channels).
+    Returns 0 where the background is not separable into key vs non-key channels
+    (warm/neutral border colour: ALL channels qualify, or - black bg - none do;
+    there is no single-channel spill to measure, and the old code crashed here
+    on np.max over an empty channel set - belize/gratwicke class, 2026-11-14)."""
     k = bgc > 0.45 * bgc.max(); o = ~k
+    if not k.any() or not o.any():
+        return np.zeros(c.shape[:2])
     return np.min(c[..., k], -1) - np.max(c[..., o], -1)
 
 def key(img, feather=0.9, transl=0.0, fill=True):
@@ -85,11 +91,18 @@ def key(img, feather=0.9, transl=0.0, fill=True):
     F[..., k] -= sp[..., None] * (1.0 if transl > 0 else 0.5)
     # project out the key's chroma direction (handles off-primary keys like crimson-magenta)
     bgc = med / 255.0; kc = bgc - bgc.mean(); kn = kc / (np.linalg.norm(kc) + 1e-6)
-    Fc = F - F.mean(-1, keepdims=True)
-    proj = np.clip((Fc * kn).sum(-1), 0, None)
-    edge = np.clip((0.995 - a) / 0.3, 0, 1)
-    w = edge * np.clip(proj / 0.03, 0, 1)
-    F = F - (w * proj)[..., None] * kn
+    # NOTE med is already 0..1 here (legacy double-scale quirk: bgc ~1/255 of nominal -
+    # harmless for the scale-invariant k/normals below, but any threshold on it must be
+    # RELATIVE. Guard = same degenerate-channel test as key_dominance: a border median
+    # with no key-vs-non-key split has no chroma direction, and projecting along the
+    # fit's noise would shave fish colour (warm-bg crash class, 2026-11-14).
+    kk = bgc > 0.45 * bgc.max()
+    if kk.any() and (~kk).any():
+        Fc = F - F.mean(-1, keepdims=True)
+        proj = np.clip((Fc * kn).sum(-1), 0, None)
+        edge = np.clip((0.995 - a) / 0.3, 0, 1)
+        w = edge * np.clip(proj / 0.03, 0, 1)
+        F = F - (w * proj)[..., None] * kn
     return np.clip(F, 0, 1), a, med
 
 if __name__ == '__main__':
