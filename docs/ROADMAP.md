@@ -30,10 +30,12 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 ## Current baseline
 
 The source/package baseline is **v0.25.24** on `feat/fish-integrity-milestone`,
-simulator-verified and pushed. Its package IS installed on Melly's Roku (identity
-matched), but the stick went offline during the verification power cycle, so the
-v20 runtime witness is still outstanding and v0.25.17 remains the last
-device-verified build. The transparent 24-frame swim pipeline,
+simulator-verified and pushed, and **installed on Melly's Roku with an exact
+package identity match**. The live screensaver session captured the outstanding
+**v0.25.20** hardware witness (fresh boot line, 59.5-59.7 fps, zero errors,
+cleaner sharing its art at 427 KiB, no art drops). The v0.25.24 runtime witness
+is pending only the system's next screensaver start; its package is already on
+the device. The transparent 24-frame swim pipeline,
 shared art sets, lazy turn art, and approximately 60 fps presentation are
 proven. Yellow tang and stripebelly puffer have five-pose curved turn art; the
 v0.25.14 pre-reversal pivot correction and generalized exit/pacing gate closed
