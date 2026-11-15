@@ -489,9 +489,12 @@ const GLB = {
   // "hollow humu"). Copy = humuhumu.glb, byte-identical.
   yellow_tang: '/tools/fish-3d/build/gltf/yellow_tang_webgl.glb',
   // v0.25.24 PART A: per-species tang shells (the m1 morphs fitted to EACH
-  // SPECIES' OWN photo, v0.25.23 lineage). LODs derived with the promoted
-  // yellow recipe (decimate_fish.py, budget 47,999f); bake source is always the
-  // full loft - see BAKE_GLB below and the 2026-11-13 provenance law.
+  // SPECIES' OWN photo, v0.25.23 lineage). 2026-11-15 ruling: the COLLAPSE-
+  // decimated LODs tore the thin dorsal/anal fins (353-397 pinholes vs fleet
+  // 0-2, render_holes_probe law) - all three *_webgl files are now UNDECIMATED
+  // full-loft exports (lod_fish.py mode none, provenance in lod_provenance.json
+  // ids yellowlod26/convictlod26/achilleslod26), humuhumu-rebuild law: no
+  // decimation step between mesh and file. Bake source: BAKE_GLB below.
   convict_tang: '/tools/fish-3d/build/gltf/convict_tang_webgl.glb',
   achilles_tang: '/tools/fish-3d/build/gltf/achilles_tang_webgl.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu_webgl.glb',
@@ -523,7 +526,8 @@ const GLB = {
 // the tang shell (7% odd thick-rays vs 1% in yellow_tang.glb; the see-through
 // the human eye named 2026-11-12), and the film/bake boot path otherwise loads
 // exactly what the live scene loads (GLB[spec.glb]). The live LOD policy stays
-// SEPARATE - yellow_tang_webgl remains the cheap runtime shell.
+// SEPARATE - since 2026-11-15 the live tang shells ARE the undecimated lofts
+// (see GLB map above), so live and bake source differ only by container.
 const BAKE_GLB = {
   yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
   // v0.25.24 PART A: the m1 full-loft morphs, byte-identical to the GLBs the

@@ -1,0 +1,33 @@
+{
+ "title": "Tang studio-LOD pinhole round - fleet baseline, ruling outcome, gates (2026-11-15)",
+ "ruling": "no budget chosen to green the defect; fleet baseline first; outlier regeneration; holes law absolute; fresh provenance ids; production-art check",
+ "fleet_dust_baseline_pre": {
+  "law": "render_holes_probe (J-SIL render space, dust = enclosed holes <=64px, FAIL >50); J pairs 2026-11-14 fleet / tangs re-shot on live bytes",
+  "yellow": 397, "convict": 393, "achilles": 353,
+  "saddle": 2, "anthias": 0,
+  "moorish": 0, "humuhumu": 0, "raccoon": 0, "ornate": 0, "parrot": 0, "spotfin": 0, "puffer": 0, "cleaner": 0, "butterfly": 0,
+  "area": "tangs 0.05% of frame; others 0.00-0.17% (saddle/anthias gaps = anatomy, calibration rows)",
+  "p90": "~0-2 dust",
+  "conclusion": "tangs are the outlier (175x fleet p90) -> branch 2 of the ruling: regenerate hole-free; NO budget"
+ },
+ "regeneration": {
+  "tool": "tools/webgl/lod_fish.py mode=none (undecimated full-loft export, Blender 5.2; humuhumu law: no decimation step between mesh and file)",
+  "ids": ["yellowlod26", "convictlod26", "achilleslod26"],
+  "ledger": "tools/webgl/lod_provenance.json (separate from bake_provenance.json by design)",
+  "out_bytes": [36993616, 36992164, 36992164],
+  "superseded_shas": {"convict": "646c688444e639e384a7cc05852beed2e90bdb13e53eb55b9408751d61c80598", "achilles": "e0b8805e6fd8c6cf0abdbdb5151dad294808fb8ebb1ae852db90d61bdfc81707"},
+  "attrs": "COLOR_0/NORMAL/POSITION/TEXCOORD_0 present in all 3"
+ },
+ "post_fix": {
+  "render_space_holes": "ALL 14 ids dust 0 (saddle 2 = anatomy; anthias fork gap unchanged) - see-through gate OK",
+  "fish_gate_photo": "ALL GREEN (topology/axis/facing/gait/zip/ship + holes + sholes + tank + photo stages); sheet-space holes 26/26 clean - first fully-green end-to-end run",
+  "studio_memory_delta": "tang live files 8.4MB -> 105.8MB (+102.6MB wire, +2.83M fish tris); fleet already loads 32-36MB full lofts; browser-only benchmark law; warm composed frame ~9.7ms regime unchanged",
+  "measurement_law_note": "studio CPU wall-time from hidden tabs discounted (GL flush throttling: 199 cold vs 9.68 warm vs 235 later, identical bytes); deterministic metrics reported"
+ },
+ "production_art_untouched": {
+  "dist_aquarium_zip_md5": "5D3A19BA9D64C64FDAAF20D00B64FD93 (build 26, unchanged)",
+  "git_status_images_source_manifest": "clean",
+  "note": "*_webgl GLBs are gitignored studio artifacts; channel ships baked sheets from the FULL loft (BAKE_GLB law), never touched this round"
+ },
+ "device": "offline - v0.25.26 simulator-verified; device deployment pending (no probing, no power-cycle)"
+}

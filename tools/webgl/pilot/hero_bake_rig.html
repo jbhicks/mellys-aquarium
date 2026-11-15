@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- hero_bake_rig.html - isolated offline render rig for reef-hero candidate scans
+     (2026-11-15 Task C, staghorn round). Mirrors the documented brain/pavona bake
+     rig (sources/*.meta.json): three.js vendor copy + GLTFLoader, ACESFilmicToneMapping
+     exposure 1.05, sRGB output, alpha canvas, studio bake lights = main.js bake rig
+     (2026-11-15 values: sun 0xfff2dc 1.65 @ (6,14,8); fill 0xbfe4ff 0.6 @ (-8,4,6);
+     bounce 0xffd9a8 0.45 @ (0,-6,4); hemi 0x3f7f9e/0x24444f 0.72), normalizeCoral
+     math from main.js L152-183 (bake node transforms, optional stand, scale to h,
+     centre footprint, base at 0), DoubleSide. NOT a repo runtime - loads no repo
+     module except vendor three; POSTs PNG to the shot server like j_capture_rt.js.
+     usage (browse/driven): /tools/webgl/pilot/hero_bake_rig.html?model=<abs repo
+     path>&h=2.2&stand=0&dist=7&yaw=270&css=420&ss=4&name=staghorn-y270
+     result meta lands in document.title as JSON; frames land in tools/webgl/shots/. -->
+<html><head><meta charset="utf-8"><title>loading</title>
+<script type="importmap">
+{ "imports": { "three": "/tools/webgl/vendor/three.module.js" } }
+</script>
+</head><body style="margin:0;background:#000"></body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from '/tools/webgl/vendor/GLTFLoader.js';
+
+const Q = new URLSearchParams(location.search);
+const model = Q.get('model');
+const h = parseFloat(Q.get('h') || '2.2');
+const stand = Q.get('stand') === '1';
+const dist = parseFloat(Q.get('dist') || '7');
+const yaw = parseFloat(Q.get('yaw') || '0');
+const css = parseInt(Q.get('css') || '420', 10);
+const ss = parseInt(Q.get('ss') || '4', 10);
+const name = Q.get('name') || 'hero-cand';
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(css * ss, css * ss, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.add(new THREE.DirectionalLight(0xfff2dc, 1.65).translateX(6).translateY(14).translateZ(8));
+scene.add(new THREE.DirectionalLight(0xbfe4ff, 0.6).translateX(-8).translateY(4).translateZ(6));
+scene.add(new THREE.DirectionalLight(0xffd9a8, 0.45).translateY(-6).translateZ(4));
+scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 0.72));
+
+const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+cam.position.set(0, 1.7, dist);
+cam.lookAt(0, 0.95, 0);
+
+function normalizeCoral(root) {   // main.js L152-183 equivalent
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    o.geometry.applyMatrix4(m);
+    o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.updateMatrix();
+  });
+  root.position.set(0, 0, 0); root.quaternion.identity(); root.scale.set(1, 1, 1);
+  root.updateMatrixWorld(true);
+  if (stand) root.applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const k = h / size.y;
+  root.scale.setScalar(k);
+  const b2 = new THREE.Box3().setFromObject(root);
+  const c2 = b2.getCenter(new THREE.Vector3());
+  root.position.set(-c2.x, -b2.min.y, -c2.z);   // base at 0, centred footprint
+  root.updateMatrixWorld(true);
+  return { size: size.toArray().map(v => +v.toFixed(3)), k: +k.toFixed(4) };
+}
+
+const loader = new GLTFLoader();
+loader.load(model, async (gltf) => {
+  const root = gltf.scene;
+  const rawBox = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+  const norm = normalizeCoral(root);
+  root.traverse(o => { if (o.isMesh) o.material.side = THREE.DoubleSide; });
+  root.rotation.y = yaw * Math.PI / 180;
+  root.updateMatrixWorld(true);
+  scene.add(root);
+  renderer.render(scene, cam);
+  const px = new Uint8Array(css * ss * css * ss * 4);
+  const gl = renderer.getContext();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.readPixels(0, 0, css * ss, css * ss, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let sil = 0, lumaSum = 0, lmin = 255, lmax = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] > 40) { sil++; const l = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      lumaSum += l; if (l < lmin) lmin = l; if (l > lmax) lmax = l; }
+  }
+  const mats = [];
+  root.traverse(o => { if (o.isMesh) mats.push({ name: o.material.name, rough: o.material.roughness,
+    metal: o.material.metalness, map: !!o.material.map }); });
+  const meta = { model, yaw, dist, h, stand, rawBBox: rawBox.toArray().map(v => +v.toFixed(3)),
+    norm, tris: (() => { let t = 0; root.traverse(o => { if (o.isMesh) t += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; }); return t; })(),
+    mats, silhouettePx: sil, meanLuma: +(lumaSum / Math.max(sil, 1)).toFixed(1), lumaRange: [lmin | 0, lmax | 0] };
+  document.title = JSON.stringify(meta);
+  try { await fetch('http://127.0.0.1:8082/shot?name=' + name,
+    { method: 'POST', body: renderer.domElement.toDataURL('image/png') });  // shot server = base64 text
+    document.title = JSON.stringify(Object.assign(meta, { posted: true }));
+  } catch (e) { document.title = JSON.stringify(Object.assign(meta, { posted: 'ERR ' + e })); }
+}, undefined, (e) => { document.title = 'LOAD-ERR ' + e; });
+</script></html>

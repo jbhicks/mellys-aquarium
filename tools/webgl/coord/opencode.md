@@ -326,3 +326,13 @@
 - STAGE 3 BATCH CLOSED: (c) 2161c68, (d) 0162768, (a) b7a585c, (b) this commit. Report to
   orchestrator incl. the still-open tang-LOD pinhole decision (budget / recipe / full-loft).
 
+- LOD ROUND CLOSED (2026-11-15): ruled-out budget, regenerated the 3 tang live LODs as undecimated
+  full lofts (lod_fish.py mode none, ids *lod26, lod_provenance.json), fleet see-through gate OK
+  (14/14 dust 0), fish_gate --photo ALL GREEN for the first time. dist md5 unchanged (studio-only fix).
+  Probe lesson: studio CPU wall-time from a hidden tab is DISCOUNTED (GL flush throttling) - report
+  deterministic metrics only; the 8082 shot server expects BASE64 TEXT bodies (a raw blob POST writes
+  a 0-byte file) and a second zombie listener on the port silently swallows POSTs - re-check listeners.
+- TASK C PLAN (awaiting approval): hero_bake_rig.html rebuilt + committed; staghorn scan probed and
+  REJECTED (single diagonal whip + plug); CaptainObvious 'Coral' scan selected to replace the cluster-A
+  procedural lobes (yaw-030 candidate: mean 105.1 vs target 104.0, mock reviewed); limu repetition fix
+  is zero-memory (kind rebalance + per-instance stride/dir gait + placement). tools/sim/scenery_plan_C_v0.25.26.md.

@@ -1,0 +1,58 @@
+{
+  "law": "Studio live-LOD provenance ledger (2026-11-15, orchestrator ruling on the tang LOD pinholes). Mirrors the bake-source provenance law for the SEPARATE live-LOD lane: every file the studio scene loads carries a row naming the source sha256 it was derived from. The 2026-11-13 stale-row discipline holds: a row is written when the bytes are produced, never repointed afterwards; superseded rows keep their convicted identity. This ledger is deliberately SEPARATE from bake_provenance.json - LOD rows are not film negatives and must never enter the bake/v1-parity consumers that read that ledger. Channel packages are unaffected: *_webgl GLBs are gitignored studio build artifacts; the Roku ships only the baked sheets (film path = full loft, BAKE_GLB law).",
+  "rows": [
+    {
+      "id": "yellowlod26",
+      "species": "yellow_tang",
+      "made_at": "2026-11-15",
+      "tool": "tools/webgl/lod_fish.py mode=none (Blender 5.2 headless; NO decimation step between mesh and file - humuhumu rebuild law, loft_body.py)",
+      "reason": "orchestrator ruling 2026-11-15: fleet dust baseline 0-2 vs tang 353-397 -> tang LODs are outliers; regenerate hole-free; budget NOT taken",
+      "src": "tools/fish-3d/build/gltf/yellow_tang.glb",
+      "src_sha256": "25c6fc7a862d0400ad4b5f4b2acc6529d4a3eb26a7bf7ac9e1691747eb4f5e77",
+      "supersedes": "yellow_tang_webgl 2,800,176 B (decimate_fish.py COLLAPSE 993,280->47,999f; sha256 1305e2a969b8fb7d.. per v0.25.21 ruling-3 evidence; 397 pinholes convicted by render_holes_probe 2026-11-15, byte copy not kept - reproducible from source + recipe)",
+      "out": "tools/fish-3d/build/gltf/yellow_tang_webgl.glb",
+      "out_sha256": "85848bd93b7c77edf1e5b2b7de92140257e5f8e78d013645d44da2a574a575ff",
+      "out_bytes": 36993616,
+      "faces": 993280,
+      "verts": 539049,
+      "attrs": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0"],
+      "probe": "render_holes_probe (J-SIL re-shot live after swap): holes 0.00% area, dust 0 -> OK"
+    },
+    {
+      "id": "convictlod26",
+      "species": "convict_tang",
+      "made_at": "2026-11-15",
+      "tool": "tools/webgl/lod_fish.py mode=none (Blender 5.2 headless)",
+      "reason": "as above",
+      "src": "tools/fish-3d/build/gltf/convict_tang.glb",
+      "src_sha256": "87aa4fca9c0f50f8faa5ee81e4ca6ee68593e04657ada8d1051332b65ed444e9",
+      "supersedes": "convict_tang_webgl 2,798,804 B sha256 646c688444e639e384a7cc05852beed2e90bdb13e53eb55b9408751d61c80598 (decimated; 393 pinholes; archived tools/webgl/../temp convict_tang_webgl.pinholed-1114.bak)",
+      "out": "tools/fish-3d/build/gltf/convict_tang_webgl.glb",
+      "out_sha256": "aa9402e19d7d42ea028810e44a4c191d8ef47d4d78754640a2f38fcb1359ef4d",
+      "out_bytes": 36992164,
+      "faces": 993280,
+      "verts": 539049,
+      "attrs": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0"],
+      "probe": "render_holes_probe: holes 0.00% area, dust 0 -> OK"
+    },
+    {
+      "id": "achilleslod26",
+      "species": "achilles_tang",
+      "made_at": "2026-11-15",
+      "tool": "tools/webgl/lod_fish.py mode=none (Blender 5.2 headless)",
+      "reason": "as above",
+      "src": "tools/fish-3d/build/gltf/achilles_tang.glb",
+      "src_sha256": "d966aa87dee4786303e174e6f72a21a522247c907263d0d4356e9a4145e8f437",
+      "supersedes": "achilles_tang_webgl 2,796,876 B sha256 e0b8805e6fd8c6cf0abdbdb5151dad294808fb8ebb1ae852db90d61bdfc81707 (decimated; 353 pinholes; archived achilles_tang_webgl.pinholed-1114.bak)",
+      "out": "tools/fish-3d/build/gltf/achilles_tang_webgl.glb",
+      "out_sha256": "b0eef8ba00cedb0b2dfc911a789716b78559b6eedb09e8a8c391595a8356c031",
+      "out_bytes": 36992164,
+      "faces": 993280,
+      "verts": 539049,
+      "attrs": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0"],
+      "probe": "render_holes_probe: holes 0.00% area, dust 0 -> OK"
+    }
+  ],
+  "studio_memory_delta": "browser-only (studio proof): tang live-LOD files 8,395,856 B total -> 110,977,944 B (+102.6 MB on the wire; +2.83M fish triangles 0.14M->2.98M, per composed frame 34.4M tris incl. AO re-passes). Rest of the studio fleet ALREADY loads full lofts (8 fish at 32-36 MB, e.g. cleaner 394k tris / 36.0 MB), so the tangs now match the fleet's own live-geometry budget (993k is the largest loft in the fleet, the others 72k-394k tris). No device cost: these files never ship (gitignored, browser benchmark law per v0.25.21 ruling 3).",
+  "production_art_untouched": "dist/aquarium.zip md5 5D3A19BA9D64C64FDAAF20D00B64FD93 unchanged (build 26); git status clean for images/ source/ manifest - LODs are studio-only"
+}
