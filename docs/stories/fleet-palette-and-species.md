@@ -68,13 +68,37 @@ Not to be adopted without an explicit ruling: Indo-Pacific lookalikes that are
 absent from Hawaii (for example the palette blue tang), because a Hawaiian reef
 should not contain them.
 
+## Route decision: deep-bodied species must not use the photo-loft
+
+The spotfin is the cautionary case. Its art comes from the **photo-loft**
+route: a side photo is inflated into a body by an image-column thickness law and
+then filmed in 3D. For a tall, laterally compressed butterflyfish that law
+produces a rounded disc — the fish reads as a pale balloon with a yellow fringe
+no matter how good the reference is. Swapping in a correctly pigmented,
+level reference (v0.25.24) fixed the eye band but left the silhouette
+untouched, because the silhouette was never the photo's.
+
+**Decision:**
+
+- The spotfin is held out of the active roster for now (its art stays in the
+  repo and every gate still validates it) and is rebuilt by **direct-2D
+  cut-out** from the verified reference, so the outline is the animal's own.
+- Every new small, deep-bodied damselfish or butterflyfish uses the **direct-2D
+  route**, not the loft. The loft stays available for species whose reference
+  silhouette is genuinely oval, or for a species that needs true 3D turning.
+- A silhouette-appropriateness check joins the reference audit: if the chosen
+  reference photo shows a body that the route cannot reproduce (deep and
+  compressed, for example), pick a different method or a different individual
+  before any rendering begins.
+
 ## Pipeline routes
 
 **Route A — direct-2D cutout (recommended for small damselfish and
 butterflyfish).** The spotfin proved the route end to end: cut a Commons side
 photo with the keying tool, keep the nose side and anchor, bake the cruise
 cycle, and ship a v1 turn sheet. Cheap, no 3D asset needed, and the species
-that most need adding are small enough that turn art is rarely seen.
+that most need adding are small enough that turn art is rarely seen. The
+silhouette is the photographed animal's, so deep-bodied species are safe.
 
 **Route B — 3D loft.** Only when a species needs turn2 art (near-bucket turns)
 or true 3D presence. Requires CC-BY geometry or our own sculpt, so it is the
