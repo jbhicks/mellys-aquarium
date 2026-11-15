@@ -29,12 +29,14 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The source/package baseline is **v0.25.26** on `feat/fish-integrity-milestone`,
-simulator-verified and pushed. v0.25.24 is installed on Melly's Roku with an
-exact package identity match, and the live screensaver session captured the
-outstanding **v0.25.20** hardware witness (fresh boot line, 59.5-59.7 fps, zero
-errors, cleaner sharing its art at 427 KiB, no art drops). v0.25.26 waits for
-the Roku to return.
+The source/package baseline is **v0.25.26** on `feat/fish-integrity-milestone`, and
+it is **installed and running on Melly's Roku with an exact identity match and
+a live runtime witness**: boot line `v0.25.26 start ... model=3830X`,
+**59.8 fps in the daytime phase**, `exc=1 roam=1` (the cleaner's reef walk and
+the roaming second cleaner both fired on hardware), 14 fish, totalPeakKiB
+20,104, availKiB 501,760, zero errors. The fleet gate is now **ALL GREEN**
+(`fish_gate --photo`, including the new identity-mark stage) for the first time
+in its history.
 
 v0.25.25 and v0.25.26 healed two measured fish defects: the puffer's fin yellow
 was being destroyed in the bake (21.4% soft yellow in the studio render down to
