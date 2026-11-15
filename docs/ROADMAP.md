@@ -29,7 +29,7 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The source/package baseline is **v0.25.23** on `feat/fish-integrity-milestone`,
+The source/package baseline is **v0.25.24** on `feat/fish-integrity-milestone`,
 simulator-verified and pushed. Its package IS installed on Melly's Roku (identity
 matched), but the stick went offline during the verification power cycle, so the
 v20 runtime witness is still outstanding and v0.25.17 remains the last
@@ -53,9 +53,12 @@ memory. v0.25.21–v0.25.23 corrected the tang family head geometry against each
 species' own reference photo (yellow, convict and Achilles tangs now PASS the
 profile gate at 12/13 fleet species), re-filmed the affected legacy turn art,
 and added permanent laws for turn-sheet parity with the swim sheet and for bake
-provenance so a stale-negative re-film can never ship silently. Broader rock,
-coral, and vegetation coherence follows only where source evidence justifies
-it; this is not a renderer redesign.
+provenance so a stale-negative re-film can never ship silently. v0.25.24 replaced
+the spotfin's washed-out reference with a level, correctly pigmented CC BY
+individual and proved the tang family is reproducible from the committed
+pipeline via per-species studio models. Broader rock, coral, and vegetation
+coherence follows only where source evidence justifies it; this is not a
+renderer redesign.
 
 The active defect list and implementation detail live in linked stories rather
 than in this document. Historical phase notes, reverse-engineering results, and

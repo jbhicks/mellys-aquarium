@@ -162,7 +162,17 @@ parity, so the stale-negative re-film failure class cannot recur.
   cutout problem, and the fix is cheap in memory.
 - **Spotfin reference fault.** The adopted reference was a desaturated
   individual photographed diagonally; the art faithfully reproduced a washed-out
-  fish. A level, well-pigmented CC BY reference replaces it.
+  fish. v0.25.24 replaces it with a level, correctly pigmented CC BY individual
+  (the eye band is measurable again: a contiguous dark run about 0.90 body
+  lengths back from the nose, minimum luminance 0.011 against a body mean of
+  0.70), and fixes the silent cause - the pigment probes were still grading
+  the superseded photo through a stale alias.
+
+An **identity-mark retention law** is now in build to close the whole class of
+defects where art and a wrong reference agree on the same wrong thing: each
+species declares the marks that identify it, each threshold is derived from its
+own reference, and the washed spotfin and current puffer sheets serve as
+required failing controls.
 
 Lofts inflate a single side silhouette using an image-column thickness law.
 They provide volume but do not model an anatomical spine, separate fin joints,
