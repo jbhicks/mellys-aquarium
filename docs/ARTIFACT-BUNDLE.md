@@ -46,6 +46,15 @@ copies it back to its canonical repo path. Restore the plant cut-outs **before**
 any scene build: `tools/fish-render/scenery/build_scene.py` crashes without
 them.
 
+**Expect a rebuilt scene to differ from the shipped one.** The plant cut-outs
+are not byte-stable across environments (a 2026-11-15 regeneration left 1,742
+differing pixels — 0.95% of `mid_reef`), the below-frame tail is applied
+out-of-band by `floor_fix.py`, and the preview step used a dead path until it
+was fixed on 2026-11-15. The procedure, and the containment-diff discipline
+that replaces byte-equality, are in
+`tools/fish-render/scenery/RESCENE-PROCEDURE.md`: **a rebuild is a candidate;
+promotion is always a byte swap of reviewed art.**
+
 ## Why this exists (the incident)
 
 On 2026-11-15 a machine transfer nearly lost work: the parked scenery
