@@ -33,33 +33,33 @@
   },
   "stripebelly_puffer": {
    "cell": [
-    90,
-    45
+    120,
+    60
    ],
-   "tone_ratio": 0.889,
+   "tone_ratio": 0.934,
    "pose0_vs_swim0": {
     "wh": [
-     86,
-     38
+     117,
+     53
     ],
-    "area": 1933,
+    "area": 3629,
     "swim_wh": [
-     84,
-     41
+     112,
+     54
     ],
-    "swim_area": 2158
+    "swim_area": 3815
    },
-   "pose0_swim0_height_ratio": 0.927,
+   "pose0_swim0_height_ratio": 0.981,
    "pose0_swim0_height_px": [
-    38,
-    41
+    53,
+    54
    ],
    "pivot_in_cell": [
-    45.58,
-    22.93
+    60.78,
+    30.59
    ],
-   "scale": 0.09646,
-   "fit_cap": 1.0
+   "scale": 0.13079,
+   "fit_cap": 0.9559
   }
  }
 }

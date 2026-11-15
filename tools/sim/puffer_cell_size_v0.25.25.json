@@ -1,0 +1,55 @@
+{
+  "milestone": "v0.25.25 stage (a) - stripebelly puffer larger-cell re-cut (identity-mark retention law, stage 3c founding defect healed)",
+  "date": "2026-11-15",
+  "status": "simulator-verified; device deployment pending (device offline, not probed)",
+  "claim_owner": "~A-opencode",
+  "problem": "At the 90x44 cell the puffer's yellow saddle band washed toward the sheet's pale field - the identity-mark law (stage 3c, commit 2161c68) convicted it at frac-retention 0.71 vs floor 0.75, guarded as the founding KNOWN_DEFECTS row. Root cause: resample loss at the smallest cell in the fleet (90 px on a 1280-wide stage).",
+  "decision": {
+    "filter_cell_ab": "one-frame A/B on the filmed negatives (puffer_ab*.py): yellow_vivid sheet retention rises with cell - lanczos 0.80 @90, 0.82 @120, 0.84 @132; bilinear/box FAIL the floor, bicubic marginal. Orchestrator-approved fix: cell 90x44 -> 120x60 (9.4% screen width), lanczos kept - no resample-math change.",
+    "cell": [120, 60],
+    "filmed_id": "puffv25 (new id; the 2026-11-09 'puffer' negatives stay attributed to the art they produced - v0.25.22 attribution law)"
+  },
+  "art": {
+    "sheets": "images/fish/stripebelly_puffer_{r,l}.png 2880x60, 24/24 distinct cells, L/R byte-exact full-sheet mirror (matches production convention spotfin/yellow)",
+    "turn": "turn_stripebelly_puffer_{r,l}.png 360x60 (sheet closure filled 1 dust px via committed --close-sheet-holes law)",
+    "turn2": "turn2_stripebelly_puffer_{r,l}.png 600x60, fit cap x0.956, pivot (60.8,30.6), tone ratio 0.934, foreshortening [117,112,90,55,26] head-on 0.22x",
+    "report_row": "union [1175,679,2052,1115], cell 120x60; stale-REPORT law: bake consumed the contracted row, pre-promotion divergence declared via --allow-cell-divergence and recorded in bake_provenance.json",
+    "png_growth": "+336,575 B total across the six sheets (budget ~2 MB fleet growth)"
+  },
+  "gates_on_final_bytes": {
+    "turn2_check": "GATE PASS (puffer + yellow, 16/16 checks)",
+    "v1_parity": "FLEET ALL PASS (13 species) - puffer prov=attested under puffv25; incident self-test CAUGHT; negatives registry 37 ids / 111 negatives rebuilt",
+    "sheet_holes_probe": "fleet 26/26 sheets clean, 0 enclosed background px",
+    "identity_mark_check": "exit 0; KNOWN_DEFECTS row REMOVED in this commit (healed-defect law); puffer yellow_vivid frac-ret 0.82 (floor 0.75) sat-ret 0.89 (floor 0.85); pre-v24 control convicted by 3 rules",
+    "fish_gate --photo": "FAILED STAGES: holes (disclosed: the 2026-11-14 regenerated *_webgl tang LODs carry 353-397 decimation pinholes; baked art unaffected - LOD recipe is an orchestrator decision, not taken here). ALL OTHER STAGES GREEN: topology..gait, pigment, landmarks, idmarks, ship, photo (puffer ncc 0.94 BAND keep), tank (fidelity gate OK), sholes",
+    "zip_verify_art": "56 checked / 0 mismatch / 0 gate-fail / 0 dead-art",
+    "zip_verify_turns": "ALL MATCH promoted bytes",
+    "preflight": "exit 0"
+  },
+  "package": {
+    "manifest": "build_version=25",
+    "identity": "tools/package.py run twice -> dist/aquarium.zip md5 956978ED5A6594453F60C2196210B0E2 (identical)",
+    "zip_contents": "verified 0.25.25 manifest + new 2880x60 puffer bytes inside the zip"
+  },
+  "production_sim": {
+    "harness": ":8665 served the EXACT dist bytes with only the documented sim-runner edits: forceHour override in source/main.brs (single anchor line, difflib-asserted) + source/sim_entry.brs shim; every other entry byte-verified md5-equal to dist/aquarium.zip by tools/sim zip builder; web zip to be restored unshimmed md5-identical after capture",
+    "buckets": "day hour=12.00 (phase=day light=0, ~47 fps boot log, zero console/page errors) + twilight hour=17.41 (phase=sunset hour=17.4 light=1, zero errors)",
+    "puffer_events_log": "[aquarium] fish art: built puffer light= 1 set= 2524KiB; cleaning: puffer heads for the station; cleaning: puffer at the station; turn2 art loaded stripebelly_puffer cell 120x60; turn2 arc start/end cells=L01234|43210 (runtime exercised the NEW turn2 set, 618 KiB)",
+    "actual_size_day": "near-bucket instances in station-dance window frames W_00/01/05/07: per-channel masked-NCC (gain-invariant to bucket tint) matched the new sheets' near render NCC 0.764-0.831 at 137-143 device px wide = 10.7-11.2% of the 1280 stage (design 120x1.22=146 px, 11.4%; static rock/coral false positives score 0.49-0.51, cleanly separated); fish clearly a puffer at 5x zoom - yellow band, red tail streak, body texture intact",
+    "actual_size_twilight": "far-bucket instance eye-verified in VP_00 zoom (band + red tail readable at ~40 CSS px ~ 47-55 device px inside the 65-px far cell); small tinted fish defeats single-luminance NCC (rocks score higher) - documented, per-channel matcher + large near instances carry the proof",
+    "fleet_context": "near draw 146 px sits inside the fleet band (max instance observed 183 px); puffer is the rarest spawn (catalog weight 5) - the sim lottery was run to convergence, not rigged",
+    "caveat": "brs engine over-brightens low-alpha/tinted layers - size + identity judged from sim frames, never tone",
+    "measure_convention": "element screenshots of #display: canvas backing 1280x720 device, CSS box 1600x900 on this display, scene painted into the top-left 1081x639 sub-rect (measured) -> scene px x 1280/1081 = device px; same convention lineage as the v24 spotfin round's x1.25"
+  },
+  "review_artifacts": {
+    "legend": "legend_v25.png - 13 species + cleaner, one cruise cell each, production bytes, aspect-preserving boxes, labels with cell size (puffer now 120x60; cleaner 60x19 shows the stage-(b) target)",
+    "motion": "puffer_v25_motion_near.gif (24-frame cruise loop at near screen scale); sim station frames PUFFERDAY_*",
+    "zoom": "puffer_v25_sim6x_day_near.png (5x of the NCC 0.83 station fish); tank A/B puffer_v25_tank_AB.png (old HEAD art vs new art at their near draw sizes, same field)",
+    "annotated": "ann_W_*.png per-channel NCC boxes on sim frames",
+    "location": "%TEMP%\\opencode\\stage3\\puffer25\\{sim,artifacts}; promoted small refs stay in git only where stated"
+  },
+  "film_registry": "37 ids, 111 negatives: 'puffer' -> superseded (2026-11-09 art), 'puffv25' -> current (v0.25.25 120 px film)",
+  "negatives": "B-pilot-puffv25-f0..23 (swim), B-turn-puffv25-f0..2 (v1 turn), B2-turn-puffer-f0..4 (turn2, production-name re-film 2026-11-14)",
+  "device": "offline - not probed, not powered; simulator/tree evidence only",
+  "next": "stage (b) cleaner wrasse larger-cell re-cut (~100 px cell) on this promoted law set -> build 26"
+}

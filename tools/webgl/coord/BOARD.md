@@ -179,3 +179,25 @@ Shared shot server: `:8082` (append-only; prefix shot names with your slot).
    stale on purpose - standing control until a film round legitimately rewrites them). GATES.md
    bake-contract section. Instruments only: no art bytes, no build bump. Next: (a) puffer one-frame
    size/filter A/B (90 -> ~120 px cell), then refilm/rebake; build 25.
+
+   RESULT (3a PUFFER LARGER-CELL RE-CUT -> v0.25.25 build 25, 2026-11-15): one-frame
+   lanczos/box/bilinear/bicubic x cell A/B on the filmed negatives: sheet retention rises
+   with cell (lanczos 0.80 @90 / 0.82 @120 / 0.84 @132; box+bilinear FAIL the floor) ->
+   cell 90x44 -> 120x60, lanczos unchanged, new filmed id puffv25 (attribution law: the
+   2026-11-09 'puffer' negatives stay credited to the art they produced). Full cycle:
+   swim 24f (2880x60, byte-exact mirror, 0 enclosed bg px after committed closure law),
+   v1 turn 360x60, turn2 600x60 (cap 0.956 pivot 60.8,30.6 tone 0.934). Gates on final
+   bytes: turn2_check 16/16, v1_parity fleet ALL PASS (prov=attested), sheet_holes fleet
+   26/26, identity_mark_check exit 0 with the yellow_vivid KNOWN_DEFECTS row REMOVED
+   (healed 0.82/0.89 over floors); fish_gate --photo: only red = disclosed tang-LOD
+   'holes'. zip_verify_art 56/0/0 + turns ALL MATCH; pkg identity x2 md5 956978ED..;
+   preflight 0. Production sim :8665 exact dist bytes + forceHour shim (byte-verified,
+   web zip restored unshimmed md5-equal after): day 12.00 + twilight 17.41, zero console
+   errors, runtime loaded the new turn2 (log: cell 120x60, arc L01234|43210); per-channel
+   masked-NCC (bucket-tint-gain-invariant - single-luminance NCC loses small far tinted
+   fish to rocks, instrument note) matched NEAR-bucket puffer at 137-143 dev px =
+   10.7-11.2% screen (design 146/11.4%) NCC 0.76-0.83 vs rock floor 0.50; twilight far
+   instance eye-verified at 5x (band + red tail). Fleet art growth +0.32 MB. Evidence
+   tools/sim/puffer_cell_size_v0.25.25.json; artifacts %TEMP%\opencode\stage3\puffer25\.
+   Device offline: simulator-verified, deployment pending. Next: (b) cleaner ~100 px cell
+   -> build 26.

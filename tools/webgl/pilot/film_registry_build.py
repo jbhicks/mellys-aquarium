@@ -36,7 +36,10 @@ IDS = {
     'ornate': ('ornate_butterfly', '2026-11-09 prod-era film', 'current'),
     'saddle': ('saddle_wrasse', '2026-11-12 film', 'superseded'),
     'anthias': ('anthias', '2026-11-09 prod-era film', 'current'),
-    'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film', 'current'),
+    'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film; superseded by puffv25 '
+               '(v0.25.25 stage (a) larger-cell round)', 'superseded'),
+    'puffv25': ('stripebelly_puffer', 'v0.25.25 stage (a) 120 px cell film - THE v0.25.25 sheets',
+                'current'),
     'spotfin': ('spotfin', '2026-11-13 loft-rebuild film; superseded by spotfinv24b', 'superseded'),
     # v0.25.24 reference-swap re-cut (Jacobson-325 adopted ref; candidate #1's
     # band washed in the lit rig, candidate #2 carries the --dark-ink fix)

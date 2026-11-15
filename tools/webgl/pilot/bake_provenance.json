@@ -332,5 +332,59 @@
    "r_bytes": 27278,
    "l_bytes": 27264
   }
+ },
+ {
+  "filmed_id": "puffv25",
+  "species": "stripebelly_puffer",
+  "baked_at": "2026-11-14 22:54:06",
+  "negatives": [
+   {
+    "file": "B-turn-puffv25-f0.png",
+    "md5": "52f6f7cccd3652edfc397f646a56ea72",
+    "mtime": "2026-11-14 22:30:43"
+   },
+   {
+    "file": "B-turn-puffv25-f1.png",
+    "md5": "2043d404be144b90f62da9041c358711",
+    "mtime": "2026-11-14 22:30:49"
+   },
+   {
+    "file": "B-turn-puffv25-f2.png",
+    "md5": "d2658f5ad0f3da031d052eef9af3ba8b",
+    "mtime": "2026-11-14 22:30:51"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 1,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [],
+    [
+     {
+      "area": 1,
+      "xy": [
+       55,
+       9
+      ],
+      "cls": "FILLED"
+     }
+    ]
+   ]
+  },
+  "cell": [
+   120,
+   60
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "343c3b40cc1a3fcdb74598ac37ffe416",
+   "l": "b54c9ab5aa2083fd6ab5af59cc1c94e3",
+   "r_bytes": 30383,
+   "l_bytes": 30197
+  }
  }
 ]

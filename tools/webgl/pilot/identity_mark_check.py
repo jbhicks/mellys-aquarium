@@ -153,8 +153,11 @@ MARKS = {
 # Open defects the law MUST keep catching until the art stage heals them. Removing a
 # row is part of that stage's promotion commit; if the sheet starts PASSING while the
 # row is listed, this script FAILS - a healed defect must be promoted, not tolerated.
+# (stripebelly_puffer, yellow_vivid) was the founding guarded defect: 0.71 frac
+# retention at the old 90 px cell. Stage (a) promoted the 120 px re-cut (2026-11-15,
+# sheet reads 0.82/0.89 -> PASS); the row is removed in that promotion commit, and
+# the standing pre-v24 spotfin control below keeps the law's teeth proven.
 KNOWN_DEFECTS = {
-    ('stripebelly_puffer', 'yellow_vivid'): 'awaiting stage (a) larger-cell re-cut (BOARD 2026-11-15)',
 }
 CONTROL_SHEET = os.path.join(HERE, 'testdata', 'spotfin_pre-v24_r.png')
 CONTROL_MUST_FAIL = 3

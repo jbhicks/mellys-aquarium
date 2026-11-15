@@ -287,3 +287,27 @@
   legitimately rewrites them). GATES.md bake-contract section added.
 - Order per orchestrator: (c) -> (d) -> (a) puffer (one-frame size/filter A/B before any fleet
   cycle; KNOWN_DEFECTS row removed at promotion; build 25) -> (b) cleaner (~100px cell, ~30-40px
+
+## 2026-11-15 (day 2) stage 3a - puffer 120 px cell promoted as v0.25.25 (build 25)
+- Full stage-(a) cycle DONE on the approved plan (see BOARD RESULT 3a + evidence
+  tools/sim/puffer_cell_size_v0.25.25.json). Commit: art 6 sheets + instruments + registry +
+  manifest 25.
+- Sim-capture law learned the hard way (INCIDENTS-adjacent, harness not channel):
+  (1) hidden-tab capture: element-screenshot of #display via Playwright works and the canvas
+  backing store stays the size of the screen; scene paints into the top-left 1081x639 CSS sub-
+  rect of the 1600x900 box on this display - measure, do not assume; (2) toDataURL/getImageData
+  read BLACK on the engine's canvas (WebGL-backed) - element screenshot is the only honest
+  pixel route; (3) rAF-queue 'pump' init scripts desync the engine (canvas never paints) -
+  NEVER polyfill rAF on the sim page; a fresh foreground tab + real rAF captures ~40 fps clean;
+  (4) shot-server POSTs from the page now hit Chrome loopback-PNA - write frames from the
+  relay's files.write instead; (5) species art arrives via a weighted lottery over catalog
+  (puffer weight 5 = rarest; ~10-25 builds expected) - run TWO variant tabs in parallel and
+  poll the console (main-world hook bridged via dataset attributes; relay page.evaluate is an
+  ISOLATED world and cannot see page globals).
+- Instrument law learned: single-luminance template NCC cannot see small tinted far-bucket fish
+  (rocks outscore them); per-channel masked NCC is tint-gain invariant and matched the near-
+  bucket puffer at 0.76-0.83 (rock floor 0.51) -> 137-143 dev px = design 146 px near draw.
+  Worth folding into the sim-round tooling if a third round needs the same proof.
+- Puffer yellow_vivid healed: KNOWN_DEFECTS is EMPTY again; the pre-v24 spotfin control keeps
+  the law's teeth proven.
+

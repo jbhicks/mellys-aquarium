@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14 21:02:08",
+ "generated": "2026-11-14 22:38:46",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
@@ -550,7 +550,32 @@
     }
    ],
    "species": "stripebelly_puffer",
-   "note": "2026-11-09 prod-era film",
+   "note": "2026-11-09 prod-era film; superseded by puffv25 (v0.25.25 stage (a) larger-cell round)",
+   "status": "superseded"
+  },
+  "puffv25": {
+   "negatives": [
+    {
+     "file": "B-turn-puffv25-f0.png",
+     "md5": "52f6f7cccd3652edfc397f646a56ea72",
+     "bytes": 582816,
+     "mtime": "2026-11-14 22:30:43"
+    },
+    {
+     "file": "B-turn-puffv25-f1.png",
+     "md5": "2043d404be144b90f62da9041c358711",
+     "bytes": 455404,
+     "mtime": "2026-11-14 22:30:49"
+    },
+    {
+     "file": "B-turn-puffv25-f2.png",
+     "md5": "d2658f5ad0f3da031d052eef9af3ba8b",
+     "bytes": 290312,
+     "mtime": "2026-11-14 22:30:51"
+    }
+   ],
+   "species": "stripebelly_puffer",
+   "note": "v0.25.25 stage (a) 120 px cell film - THE v0.25.25 sheets",
    "status": "current"
   },
   "raccoon": {

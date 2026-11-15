@@ -617,50 +617,50 @@
   {
    "species": "stripebelly_puffer",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id puffv25",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
-      "w": 84,
-      "h": 40,
-      "fill": 0.65,
-      "margin": 2,
+      "w": 113,
+      "h": 54,
+      "fill": 0.634,
+      "margin": 3,
       "longs": 0,
-      "lum_r": 0.962,
-      "sat_r": 0.974,
-      "r10": 1.004,
-      "r22": 0.964
+      "lum_r": 0.996,
+      "sat_r": 1.003,
+      "r10": 1.0,
+      "r22": 1.02
      },
      {
-      "w": 56,
-      "h": 40,
-      "fill": 0.721,
-      "margin": 2,
+      "w": 74,
+      "h": 52,
+      "fill": 0.739,
+      "margin": 4,
       "longs": 0,
-      "lum_r": 0.899,
-      "sat_r": 1.115,
-      "r10": 1.082,
-      "r22": 1.179
+      "lum_r": 0.931,
+      "sat_r": 1.137,
+      "r10": 1.08,
+      "r22": 1.164
      },
      {
-      "w": 25,
-      "h": 40,
-      "fill": 0.783,
-      "margin": 2,
+      "w": 34,
+      "h": 52,
+      "fill": 0.792,
+      "margin": 4,
       "longs": 0,
-      "lum_r": 0.875,
-      "sat_r": 1.212,
-      "r10": 1.124,
-      "r22": 1.422
+      "lum_r": 0.91,
+      "sat_r": 1.249,
+      "r10": 1.113,
+      "r22": 1.385
      }
     ],
     "widths": [
-     84,
-     56,
-     25
+     113,
+     74,
+     34
     ],
     "mono": true,
     "ring": 0,

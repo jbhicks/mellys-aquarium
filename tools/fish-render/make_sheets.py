@@ -22,11 +22,18 @@ from species import SPECIES  # noqa: E402
 
 # On-screen frame width (px at 720p, fins included) for the near/native depth
 # bucket. Typical body length ~6-12% of screen width: idol/parrotfish at the
-# top, anthias/puffer small. The renderer output is downscaled to these.
+# top, anthias smallest (puffer raised to 120 in v0.25.25, see below).
 TARGET_W = {
     'parrotfish': 150, 'moorish_idol': 140, 'saddle_wrasse': 130, 'humuhumu': 115,
     'yellow_tang': 110, 'achilles_tang': 110, 'convict_tang': 100,
-    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'spotfin': 100, 'stripebelly_puffer': 90, 'anthias': 75,
+    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'spotfin': 100,
+    # v0.25.25 stage (a): puffer 90 -> 120. Its fin-yellow identity mark was
+    # measurably eaten at the old cell (identity_mark_check: sheet retention
+    # 0.71 vs the 0.75 floor while the tank render kept 1.5x of it), and the
+    # true-route one-frame A/B showed retention climbing with cell width
+    # (recon 0.80/0.82/0.84 at 90/120/132, lanczos). 120 px = 9.4% of 1280,
+    # inside the 6-12% screen-size rule; the species was also visibly small.
+    'stripebelly_puffer': 120, 'anthias': 75,
 }
 
 

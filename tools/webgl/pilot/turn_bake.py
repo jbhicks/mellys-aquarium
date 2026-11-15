@@ -33,6 +33,9 @@ FILMED = {  # bake id -> catalog art stem
     'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'puffer': 'stripebelly_puffer',
     'spotfin': 'spotfin',  # 2026-11-12 loft rebuild round (v24 sheets filmed under
                            # unique ids spotfinv24/spotfinv24b - see film_registry)
+    # v0.25.25 stage (a): larger-cell puffer round (120 px); the 2026-11-09
+    # 'puffer' negatives stay attributed to the art they actually produced.
+    'puffv25': 'stripebelly_puffer',
 }
 PAD = 10
 

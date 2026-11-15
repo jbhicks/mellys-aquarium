@@ -122,15 +122,15 @@
   },
   "stripebelly_puffer": {
    "cell": [
-    90,
-    45
+    120,
+    60
    ],
    "sheet_px": [
-    450,
-    45
+    600,
+    60
    ],
-   "scale": 0.09646,
-   "fit_cap": 1.0,
+   "scale": 0.13079,
+   "fit_cap": 0.9559,
    "union_crop": [
     1136,
     686,
@@ -138,102 +138,102 @@
     1105
    ],
    "pivot_in_cell": [
-    45.58,
-    22.93
+    60.78,
+    30.59
    ],
    "mirror_exact": true,
    "poses": [
     {
      "yaw": 0,
      "content_wh": [
-      86,
-      38
+      118,
+      53
      ],
      "content_bbox_in_cell": [
-      2,
-      3,
-      87,
-      40
+      1,
+      4,
+      118,
+      56
      ],
      "paste_px": [
-      1,
-      2
+      0,
+      3
      ]
     },
     {
      "yaw": 22.5,
      "content_wh": [
-      82,
-      38
+      112,
+      52
      ],
      "content_bbox_in_cell": [
-      6,
-      3,
-      87,
-      40
+      7,
+      4,
+      118,
+      55
      ],
      "paste_px": [
-      1,
-      2
+      0,
+      3
      ]
     },
     {
      "yaw": 45,
      "content_wh": [
-      67,
-      37
+      90,
+      51
      ],
      "content_bbox_in_cell": [
-      15,
-      3,
-      81,
-      39
+      20,
+      5,
+      109,
+      55
      ],
      "paste_px": [
-      1,
-      2
+      0,
+      3
      ]
     },
     {
      "yaw": 67.5,
      "content_wh": [
-      41,
-      36
+      55,
+      50
      ],
      "content_bbox_in_cell": [
-      28,
-      4,
-      68,
-      39
+      37,
+      5,
+      91,
+      54
      ],
      "paste_px": [
-      1,
-      2
+      0,
+      3
      ]
     },
     {
      "yaw": 90,
      "content_wh": [
-      20,
-      36
+      28,
+      49
      ],
      "content_bbox_in_cell": [
-      35,
-      4,
-      54,
-      39
+      46,
+      6,
+      73,
+      54
      ],
      "paste_px": [
-      1,
-      2
+      0,
+      3
      ]
     }
    ],
-   "bytes_r": 26902,
-   "bytes_l": 26757,
-   "tone_sheet_mean_lum": 100.4,
-   "tone_swim_cell0_mean_lum": 113.0,
-   "tone_ratio": 0.889
+   "bytes_r": 47240,
+   "bytes_l": 47091,
+   "tone_sheet_mean_lum": 101.5,
+   "tone_swim_cell0_mean_lum": 108.7,
+   "tone_ratio": 0.934
   }
  }
 }
