@@ -50,6 +50,9 @@ HERO_ON = os.environ.get('REEF_HERO', '1').strip().lower() not in ('0', 'false',
 # v0.25.18 production: pavona plate hero ON by default; REEF_PLATE=0|false|off
 # -> v0.25.17 path (proven byte-exact).  Parse is explicit - bool('0') would be True.
 PLATE_ON = os.environ.get('REEF_PLATE', '1').strip().lower() not in ('0', 'false', 'off')
+# v0.25.27 (Task C): photo lobed-coral hero replacing the procedural cluster-A
+# E.lobe_coral@185 - same lever law; REEF_LOBE=0|false|off restores v26 bytes.
+LOBE_ON = os.environ.get('REEF_LOBE', '1').strip().lower() not in ('0', 'false', 'off')
 
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
@@ -97,9 +100,30 @@ HEROES = {
         ao=dict(depth=10.0, k=0.70),
         grade=dict(gain=3.0, sat=1.5, tint=(1.0, 1.0, 1.0), clarity=0.5),
     ),
+    # v0.25.27 (Task C, orchestrator-approved 2026-11-15): CaptainObvious Coral scan
+    # replacing the procedural E.lobe_coral(170,95,3,22) at screen x185-355 (cluster A).
+    # Containment law from the ruling: the hero stays INSIDE the old lobe footprint -
+    # columns 209-321 (old span 185-357), base row 648 sits on the cluster-A rock the
+    # old lobes rested on (rock owns those columns to the art bottom, so the pinned
+    # sand F3 contact pools are untouched by construction), top lands at screen 538,
+    # 3 px below the content-bbox top -> PNG/manifest geometry unchanged.
+    # yaw 030 chosen by the tone law vs the shipped-object pixels (target mean 104.0
+    # -> candidate 105.1); grade/AO/fog law identical to brain/plate heroes.
+    'coral_lobe_hero': dict(
+        png='coral_lobe_hero.png', layer='mid_reef',
+        width=112,
+        draw_rows=110,        # full sprite height; the rubble base IS the widest row
+        cx=265.0, bottom=648,
+        fog=0.32,
+        shadow=0.0,
+        smooth_cut=3, smooth_w=(0.92, 0.7, 0.45),
+        ao=dict(depth=10.0, k=0.70),
+        grade=dict(gain=3.0, sat=1.5, tint=(1.0, 1.0, 1.0), clarity=0.5),
+    ),
 }
 HERO_ORDER = ['brain_coral_hero']
 PLATE_ORDER = ['pavona_plate_hero']       # production since v0.25.18 (REEF_PLATE=0 = v17)
+LOBE_ORDER = ['coral_lobe_hero']          # production since v0.25.27 (REEF_LOBE=0 = v26)
 
 
 def load_hero(name, ss=3):

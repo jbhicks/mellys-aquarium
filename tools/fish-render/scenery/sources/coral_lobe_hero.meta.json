@@ -1,0 +1,53 @@
+{
+ "asset": "coral_lobe_hero.png",
+ "status": "CANDIDATE v0.25.27 (2026-11-15, Task C): awaits orchestrator visual review before promotion claim",
+ "derived_from": "isolated offline render of coral_small.glb (tools/webgl/pilot/hero_bake_rig.html served by tools/webgl/serve.py :8644; alpha canvas; POSTed to shot server :8082)",
+ "source_model": {
+  "path": "tools/webgl/assets/reef/coral/coral/coral_small.glb",
+  "sha256": "e5f7d7ff48019c9b66f773231d040f39cb0c7da02ae86799fe39cdd4f056d648",
+  "tris": 184994,
+  "texture": "embedded photo scan, baseColor, roughness 0.4377, metalness 0",
+  "full_quality_original": "tools/webgl/assets/reef/coral/coral/coral.glb sha256 dab22f8a4493c1f00178b99e68b5c5b7630b6e23bb27747c9af5880d3f52c52d, 208,899 faces (sidecar: Coral by CaptainObvious)"
+ },
+ "license": "CC BY 4.0 - Coral by CaptainObvious (same author as the promoted pavona plate), attribution in tools/fish-3d/CREDITS.md; download sidecar coral.glb.json uid in assets dir",
+ "render": {
+  "api": "three.js (repo vendor copy), GLTFLoader, tools/webgl/pilot/hero_bake_rig.html",
+  "tone_mapping": "ACESFilmicToneMapping exposure 1.05, outputColorSpace SRGB",
+  "camera": {
+   "fov": 40,
+   "position": [
+    0,
+    1.7,
+    7
+   ],
+   "look_at": [
+    0,
+    0.95,
+    0
+   ]
+  },
+  "yaw_deg": 30,
+  "yaw_selection": "12-view survey at dist 5.5 + re-shoot at dist 7; tone-ranked post grade+fog against the replaced lobe cluster measured from shipped mid_reef bytes (target mean 104.0): yaw 030 mean 105.1 = best unclipped; yaw 0/330 alternatives logged in the evidence JSON",
+  "model_normalize": "exact main.js normalizeCoral math: h=2.2 world units (studio convention for this scan family), stand=false (scan already Y-up: raw bbox 0.547x0.419x0.610), base at 0, footprint centred",
+  "lights": "studio bake rig = main.js L992-1001 (2026-11-15 values): sun 0xfff2dc 1.65 @ (6,14,8); fill 0xbfe4ff 0.6 @ (-8,4,6); bounce 0xffd9a8 0.45 @ (0,-6,4); hemi 0x3f7f9e/0x24444f 0.72",
+  "resolution": "460x460 CSS px at SS=4 (1840x1840), alpha:true, antialias:true",
+  "material_side": "DoubleSide"
+ },
+ "bbox_crop": [
+  186,
+  421,
+  1292,
+  1504
+ ],
+ "png": {
+  "w": 1106,
+  "h": 1083,
+  "mode": "RGBA straight-alpha sRGB"
+ },
+ "png_sha256": "06fb11f12fe3967c5cdedd93af8739e94368c9950379af72d1a3e29e3c9d702f",
+ "grade": {
+  "gain": 3.0,
+  "sat": 1.5,
+  "note": "brain-hero law unchanged; solved in reef_photo HEROES.coral_lobe_hero"
+ }
+}
