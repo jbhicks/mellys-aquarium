@@ -29,13 +29,19 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The source/package baseline is **v0.25.24** on `feat/fish-integrity-milestone`,
-simulator-verified and pushed, and **installed on Melly's Roku with an exact
-package identity match**. The live screensaver session captured the outstanding
-**v0.25.20** hardware witness (fresh boot line, 59.5-59.7 fps, zero errors,
-cleaner sharing its art at 427 KiB, no art drops). The v0.25.24 runtime witness
-is pending only the system's next screensaver start; its package is already on
-the device. The transparent 24-frame swim pipeline,
+The source/package baseline is **v0.25.26** on `feat/fish-integrity-milestone`,
+simulator-verified and pushed. v0.25.24 is installed on Melly's Roku with an
+exact package identity match, and the live screensaver session captured the
+outstanding **v0.25.20** hardware witness (fresh boot line, 59.5-59.7 fps, zero
+errors, cleaner sharing its art at 427 KiB, no art drops). v0.25.26 waits for
+the Roku to return.
+
+v0.25.25 and v0.25.26 healed two measured fish defects: the puffer's fin yellow
+was being destroyed in the bake (21.4% soft yellow in the studio render down to
+10.1% in the shipped cell) and now ships at a 120 px cell with 0.82 retention
+against a 0.75 floor; the cleaner wrasse shipped at a 19 px body height against
+a 45 px fleet minimum and now reads at 100x31, with its turn sheet finally
+matching its swim cell after six releases of mismatch. The transparent 24-frame swim pipeline,
 shared art sets, lazy turn art, and approximately 60 fps presentation are
 proven. Yellow tang and stripebelly puffer have five-pose curved turn art; the
 v0.25.14 pre-reversal pivot correction and generalized exit/pacing gate closed

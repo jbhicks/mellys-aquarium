@@ -149,17 +149,18 @@ parity, so the stale-negative re-film failure class cannot recur.
 
 ### Measured open defects (actual-size inspection, 2026-11-14)
 
-- **Stripebelly puffer reads as a rock.** Its reference individual is correct
-  (dark, white-spotted, yellow fins), but the shipped sheet keeps only **2.1%**
+- **Stripebelly puffer read as a rock.** Its reference individual is correct
+  (dark, white-spotted, yellow fins), but the shipped sheet kept only **2.1%**
   strongly saturated yellow pixels against **5.8%** in the reference body
-  (softened: 10.1% against 16.0%), and is measurably whiter (49.3% against
-  36.7%). The missing fin yellow is what makes a puffer read as a lump of
-  rock at tank size.
-- **Cleaner wrasse reads as a needle.** Its pigment is fine (34.5% strong
-  yellow, 33.6% blue against 27.5%/48.5% in the reference), but the shipped
-  cell is only **60x19 px** with a 53x15 body (3.53:1). At 720p that is a
-  sliver, not a fish. This is a display-size and framing problem, not a
-  cutout problem, and the fix is cheap in memory.
+  (softened: 10.1% against 16.0%). The yellow was lost in the BAKE, not the
+  model: the studio render carried 21.4% soft yellow. v0.25.25 re-cut it at a
+  120 px cell and the identity-mark law now measures 0.82 retention against a
+  0.75 floor.
+- **Cleaner wrasse read as a needle.** Its pigment was fine (34.5% strong
+  yellow, 33.6% blue) but the shipped cell was only **60x19 px** with a 53x15
+  body, against a fleet where every other species is at least 45 px tall.
+  v0.25.26 re-filmed it at 100x31, and its turn sheet now matches its swim
+  cell after a mismatch that existed since v0.21.0.
 - **Spotfin reference fault.** The adopted reference was a desaturated
   individual photographed diagonally; the art faithfully reproduced a washed-out
   fish. v0.25.24 replaces it with a level, correctly pigmented CC BY individual
