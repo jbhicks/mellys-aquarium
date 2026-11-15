@@ -69,20 +69,30 @@ operator pick it in Settings → Theme → Screensavers.
 
 ## Git-ignored artifacts (≈1.2 GB — they do NOT travel with git)
 
+**These now also live on the shared drive** at
+`\\192.168.1.49\media\roku-aquarium` (mapped `Z:\roku-aquarium`), with a
+verifier and one-command restore:
+
+```powershell
+python tools/verify_artifact_bundle.py --bundle Z:\roku-aquarium --repo .
+python tools/verify_artifact_bundle.py --bundle Z:\roku-aquarium --repo . --restore
+```
+
+Bundle layout and the incident that forced it: `docs/ARTIFACT-BUNDLE.md`.
+
 | path | size here | why it matters |
 |---|---|---|
 | `tools/fish-3d/build/gltf` | 655 MB | full-quality fish GLBs (film + LOD sources) |
 | `tools/fish-3d/models` | 128 MB | upstream CC-BY sculpts |
 | `tools/webgl/assets/reef` | 393 MB | reef/coral scans used by the hero replacements |
-| `tools/fish-photo/plants/cut` | **missing here** | plant cutouts; the rebuild used a Temp copy (`PHOTO_CUT=…`) |
-| `tools/webgl/shots` | 3.2 GB | render captures — evidence only, disposable |
+| `tools/fish-photo/plants/cut` | 6 MB | plant cut-outs — **regenerated 2026-11-15 and now in the bundle** |
+| `tools/webgl/shots` | 3.2 GB | render captures — evidence only, disposable; only the needed masters are bundled |
+| *(bundle only)* `studio-lod-undecimated` | 74 MB | the undecimated tang LODs that fixed the studio pinholes |
 
-On the new machine either **copy these from this machine's disk** or
-**regenerate them** with the documented scripts (`tools/fish-3d/…`,
-`tools/webgl/decimate_coral.py`, `tools/fish-photo/cutout.py`); the INCIDENTS #6
-law requires the copy when a tree is cloned. Without them the device-side work
-is unaffected (the channel ships only `images/`), but **art re-bakes cannot
-run**.
+On the new machine either **restore from the bundle** (preferred) or
+regenerate with the documented scripts; the INCIDENTS #6 law requires the copy
+when a tree is cloned. Without them the device-side work is unaffected (the
+channel ships only `images/`), but **art re-bakes cannot run**.
 
 Temp evidence directories (stills, GIFs, AB pairs) live under
 `C:\Users\joshu\AppData\Local\Temp\opencode\…` and are **not** in git; the
