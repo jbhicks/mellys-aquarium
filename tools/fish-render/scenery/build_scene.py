@@ -15,9 +15,10 @@ import caustics as CA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out'); PREV = os.path.join(HERE, '..', 'preview')
-FISH = '/workspace/roku-aquarium/images/fish'   # linux rig path; previews only
-if not os.path.isdir(FISH):                       # same tree, other machines
-    FISH = os.path.join(HERE, '..', '..', 'images', 'fish')
+# Repo-relative (was a dead Linux container path with a fallback that was one
+# level short: tools/fish-render/scenery -> ../../images is tools/images, so the
+# preview step crashed on every real machine after the layers had been written).
+FISH = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'fish'))
 W, H = 1280, 720
 NFR = 16
 SWAY_FPS = 4.8      # 16 frames looped -> ~3.3 s surge period (v0.12: was 12 @ 3.6)
