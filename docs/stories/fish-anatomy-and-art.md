@@ -147,6 +147,23 @@ measurement artifact rather than geometry. A permanent law also compares each
 species' baked three-cell turn sheet with its own swim sheet for tone and crease
 parity, so the stale-negative re-film failure class cannot recur.
 
+### Measured open defects (actual-size inspection, 2026-11-14)
+
+- **Stripebelly puffer reads as a rock.** Its reference individual is correct
+  (dark, white-spotted, yellow fins), but the shipped sheet keeps only **2.1%**
+  strongly saturated yellow pixels against **5.8%** in the reference body
+  (softened: 10.1% against 16.0%), and is measurably whiter (49.3% against
+  36.7%). The missing fin yellow is what makes a puffer read as a lump of
+  rock at tank size.
+- **Cleaner wrasse reads as a needle.** Its pigment is fine (34.5% strong
+  yellow, 33.6% blue against 27.5%/48.5% in the reference), but the shipped
+  cell is only **60x19 px** with a 53x15 body (3.53:1). At 720p that is a
+  sliver, not a fish. This is a display-size and framing problem, not a
+  cutout problem, and the fix is cheap in memory.
+- **Spotfin reference fault.** The adopted reference was a desaturated
+  individual photographed diagonally; the art faithfully reproduced a washed-out
+  fish. A level, well-pigmented CC BY reference replaces it.
+
 Lofts inflate a single side silhouette using an image-column thickness law.
 They provide volume but do not model an anatomical spine, separate fin joints,
 or independent eyes/mouth. One planar photograph also supplies back, belly,
