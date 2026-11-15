@@ -15,6 +15,31 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Scallop shells for the WebGL reef (Argopecten gibbus, PRI 50125; decimated to 18k faces, 18 clones laid out on the sand; Git-ignored) | [Sketchfab: "Argopecten gibbus (PRI 50125)" by Digital Atlas of Ancient Life](https://sketchfab.com/3d-models/argopecten-gibbus-pri-50125-ae909c439e2c42d9a8cce8196513ec9d) | [CC0 Public Domain](http://creativecommons.org/publicdomain/zero/1.0/) |
 
+## Spotfin reference replacement plan (2026-11-14, PENDING approval — no art adopted)
+
+Pigment audit (`%TEMP%/opencode/spotfin24/spotfin_ref_measure.py` + `spotfin_wb_audit.py`)
+confirmed the adopted Cuba GPL photo above shows a washed-out individual: torso core
+mean saturation 0.165, near-white 48.9% of body, 0% orange, lemon-yellow (sat ~0.28) fins.
+A normally pigmented *C. ocellatus* has pearly white-to-silvery flanks with **vivid yellow
+dorsal/anal/caudal fins and yellow rear wash** (fin sat 0.50-0.75 measured) plus a crisp
+black eye band and black dorsal ocellus (refs: [en-wiki](https://en.wikipedia.org/wiki/Spotfin_butterflyfish)
+CC BY-SA, [de-wiki](https://de.wikipedia.org/wiki/N%C3%B6rdlicher_Falterfisch) CC BY-SA,
+PD NOAA plate `File:Chaetodon ocellatus NOAA.jpg`).
+
+Candidate references, both side-on, nose right, unblemished, fins intact:
+
+| Role | File | Author | License | Attribution requirement |
+|---|---|---|---|---|
+| **Primary** | [Commons: "Chaetodon ocellatus 325258505.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) (960x720, deep-water bg; cutouts verified with `cutout.py` + closing repair: band ~12x47 px, ocellus ~10x10 px at 88 px cell) | Pauline Walsh Jacobson (iNat/GBIF reviewed) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | credit + link in channel credits; no SA on derivatives |
+| **Fallback** | [Commons: "Pez mariposa de aletas moteadas ..., San Pedro, Belice, DD 72.jpg"](https://commons.wikimedia.org/wiki/File:Pez_mariposa_de_aletas_moteadas_(Chaetodon_ocellatus),_San_Pedro,_Belice,_2025-12-18,_DD_72.jpg) (2831x1887, most vivid fins; busy reef bg needs a tool upgrade or manual polygon before cutting) | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | credit + link **and** derivative art must be ShareAlike — flag for channel credit screen review |
+
+Excluded: `File:Chaetodon ocellatus in Madagascar Reef.jpg` (identity — Indian Ocean
+locality contradicts the western-Atlantic species), `ccby2_serc` plate (nearly transparent
+caudal fin: silhouette loss), NOAA/Gratwicke/aquarium shots (diagonal posture or
+translucent tail). Adoption will add the lineage row to `tools/fish-photo/REFERENCES.md`
+and re-cut per the gates listed in that round's report; until then the production art
+and the Cuba reference above remain the record.
+
 ## Coral scans for the WebGL reef
 
 Photogrammetry colonies, all CC BY 4.0, downloaded from Sketchfab with
