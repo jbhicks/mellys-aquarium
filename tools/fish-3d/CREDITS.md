@@ -81,6 +81,24 @@ Notes:
 - AI-generated assets are allowed. Each entry must record the prompt, the
   generative model/service, and the generation date so provenance is
   reconstructible. Generated outputs still pass the same fleet/scene gates.
+
+## AI-generated _v2 models (user-provided, 2026-11-16)
+
+The `_v2` GLBs under `Z:\roku-aquarium\artifacts\fish-3d-models` are
+project-generated AI models. The exact prompts/service/date are held by the
+user; this entry records the assessment and integration path.
+
+| asset | use | status |
+|---|---|---|
+| Yellow_Tang_v2.glb | yellow_tang geometry candidate | filmed 24f, passes fish_gate; tone skews orange, cheek thick (f10 1.481) |
+| Humuhumu_Reef_Triggerfish_v2.glb | humuhumu geometry candidate | filmed 24f, passes fish_gate and head filter |
+| Hawaiian_Sergeant.glb | new species source art | side-rendered, keyed, shipped as direct-2D sheets |
+| Green_Chromis_v2.glb | new species candidate | parked: uniform body lacks pigment-landmark ink |
+
+The Hawaiian sergeant's shipped art is a side-profile render of the user's
+AI-generated GLB, keyed on magenta and warped with `swim.py --frames 24 --turn
+--fill-holes`.
+
 - The `models/` directory is git-ignored (29 MB binary); the download is
   reproducible with `sketchfab_download.py <uid>` using the token from
   Windows Credential Manager (service `sketchfab`, account `api`).
