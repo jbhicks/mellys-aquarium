@@ -233,9 +233,24 @@ and it still reads as props rather than reef.
    **0 px**, `floor_gate` **10/10**, `caustics_gate` ALL LAWS PASS, `check_all`
    quick **9/9**. A/B: `evidence/reef/reef05_mid_gap_ab.png`.
 
-   Next by the numbers: `fg_left`'s 155 px bare stretch at the sand line (its
-   frame covers 45% of its own span above the seam) — an art call, since the
-   foreground frame's job is to anchor that corner.
+   **`fg_left` sand-line gap: metric won, art lost (2026-11-16, fourth pass).**
+   The frame backed the seam only for x 0–129 (`sand_cover` 0.454, a 155 px bare
+   run to x=283) because its tall elements *settle below* the seam. Three
+   shoulders were measured behind the lever:
+
+   | attempt | sand_cover | bare run | verdict |
+   |---|---|---|---|
+   | reef-rock shoulder, y 548 (h 74) | 0.454 | 155 px | no change — the dome's silhouette starts at row 552, one below the seam |
+   | reef-rock shoulder, y 540 (h 96) | 0.538 | 77 px | partial — a rock peaks, it does not back a seam |
+   | flat plate tier (montipora 180×96 at 120,516) | **1.000** | **0 px** | **rejected on the A/B** |
+
+   The plate closes the metric and `floor_gate` 10/10 + `caustics_gate` stayed
+   green, but the A/B shows a huge lavender disc stack dominating the foreground —
+   exactly the "flat disc plate tier" this story's acceptance forbids. Metric
+   improved, art did not: the lever was removed and `fg_left.png` rebuilt back to
+   the shipped bytes (**0 px**); `evidence/reef/reef05_fgleft_seam_ab.png`.
+   Closing the gap needs a frame element that reads as cropped foreground reef,
+   which is an art decision, not a parameter.
 
    **Neighbour contact, and three fixes that each failed a constraint
    (2026-11-16, third pass).** The probe now measures the story's "minimum overlap
@@ -359,7 +374,13 @@ and it still reads as props rather than reef.
    `face` when the rock is on the wrong side.
 
    `reef-anchors` is a blocking `check_all` stage, so a layer change that leaves
-   the anchors behind now fails the suite. Still open: the fish-collision proxies
+   the anchors behind now fails the suite — it caught exactly that when the
+   `fg_left` shoulder landed. That also exposed a derivation bug: reading the
+   union of mid+fg pinned three anchors to a *foreground frame the fish cannot
+   reach* (cleaner x=230 554 → 601, hide x=124 537 → 603, zone x=175 565 → 616
+   once corrected). Anchors now derive from the **mid band only**, and
+   `--check-legacy` is pinned to commit `c660e44` so the "before" record survives
+   the migration (11/18 hit on the mid-only surface). Still open: the fish-collision proxies
    (the Roku channel has none — collisions are the WebGL studio's) and the runtime
    witness on the device: the coordinates moved, so the graze/hide/cleaner paths
    have changed and need the eye on hardware.
