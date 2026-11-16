@@ -41,7 +41,15 @@ THE LAW (approved 2026-11-14, yellow_tang snout review):
        law H catches ahead of the queued tang head loft). Species with no
        measurable eye
        (moorish: pupil inside the black band) get an H-only FACE entry.
-     Species without a FACE entry skip D-H (reported face='n/a'), so the
+     I rim color (added 2026-11-15, moorish face re-projection round): for
+      each mid-sagittal model rim sample (f 0.005..0.12) the GLB texture a few
+      texels INSIDE the model rim (located through the GLB's fitted planar UV
+      affine) must match the prep skin a few px INSIDE the animal's leveled
+      mask rim at the same u, within an RGB distance limit, on
+      >= 1-FACE['land_max'] of samples. Catches the class A-H are blind to:
+      geometry right, FACE content printed off the sculpt's own mouth. Needs
+      the loft sidecar (skin png + .loft.npz); missing sidecar = blocker fail.
+     Species without a FACE entry skip D-I (reported face='n/a'), so the
      fleet default behaviour is byte-identical.
 
 METHOD. At rest pose (uAmp=0) the rendered broadside silhouette equals the
@@ -128,9 +136,14 @@ FACE = {
                         tip_max=0.040, eyef_tol=0.015, eyesize_max=1.80,
                         void_max=0.090, gm_min=0.90, judder_max=0.020),
     # moorish: eye sits inside the black band -> luma laws D-G cannot be
-    # measured there; H-only entry (control: shipped moorish FAILS H 0.043,
-    # tang passes at 0.012 with the identical measurement code).
-    'moorish': dict(judder_max=0.020),
+    # measured there; H+I entry (control: shipped moorish FAILS H 0.043,
+    # tang passes at 0.012 with the identical measurement code). Law I sidecar:
+    # regenerate with `python tools/fish-3d/prep_fish_skin.py
+    # tools/fish-photo/src/moorish_idol.jpg tools/fish-3d/build/skins/
+    # moorish_idol_skin.png` (2026-11-15 pose-sidecar prep). Separation
+    # measured same day: shipped 0.72 / rebake candidate 0.20 mismatch.
+    'moorish': dict(judder_max=0.020, land_max=0.45,
+                    land=dict(skin='tools/fish-3d/build/skins/moorish_idol_skin.png')),
 }
 
 
@@ -237,6 +250,79 @@ def at_f(cur, f, key='H'):
 
 
 # ------------------------------------------------------------------ face laws
+def glb_rgb(path):
+    """Embedded GLB texture as float RGB [H,W,3]."""
+    raw = open(path, 'rb').read()
+    clen = struct.unpack('<I', raw[12:16])[0]
+    j = json.loads(raw[20:20 + clen]); bin0 = 28 + clen
+    bv = j['bufferViews'][j['images'][0]['bufferView']]
+    off = bin0 + bv.get('byteOffset', 0)
+    return np.asarray(Image.open(io.BytesIO(raw[off:off + bv['byteLength']]))
+                      .convert('RGB')).astype(float)
+
+
+def face_land_law(p, cur, glb, skin_png, dthr=90.0, kdepth=6, fmax=0.12):
+    """Law I (added 2026-11-15, moorish face re-projection round): rim-band
+    COLOR agreement. For each mid-sagittal model rim point (D/V, f 0.005..fmax)
+    compare the GLB texture a few texels INSIDE the model rim (located through
+    the GLB's own fitted UV affine) against the prep skin a few px INSIDE the
+    animal's leveled-mask rim at the same u. A pose-registered bake matches; the
+    moorish's shipped planar bake carries face content 60-80 px off the sculpt
+    snout and mismatches. Needs the loft sidecar (<skin>.png + .loft.npz);
+    without it the law is unmeasurable -> blocker, never a silent green.
+    Returns (mismatch_frac, n) or None."""
+    npz = skin_png.replace('.png', '.loft.npz')
+    if not (os.path.isfile(skin_png) and os.path.isfile(npz)):
+        return None
+    mask = np.load(npz)['mask'].astype(bool)
+    chh, cww = mask.shape
+    skin = np.asarray(Image.open(skin_png).convert('RGB')).astype(float)
+    ksh, ksw = skin.shape[:2]
+    uv, _ = glb_face(glb)
+    if uv is None:
+        return None
+    za = cur['zz']                                   # nose-high axis column
+    ya = p[:, cur['up']].astype(float)
+    thk = p[:, cur['thk']].astype(float)
+    L = np.ptp(za)
+    tip = za.max()
+    f = (tip - za) / L
+    Az, A0 = np.polyfit(za, uv[:, 0], 1)
+    By, B0 = np.polyfit(ya, uv[:, 1], 1)
+    slab = np.abs(thk - np.median(thk)) < 0.02 * L
+    T = glb_rgb(glb)
+    SH2, SW2 = T.shape[:2]
+    n = miss = 0
+    for fq in np.arange(0.005, fmax + 1e-9, 0.005):
+        m = slab & (f > fq - 0.004) & (f < fq + 0.004)
+        if m.sum() < 6:
+            continue
+        yq = ya[m]
+        u = Az * (tip - fq * L) + A0
+        col = int(round(u * SW2))
+        if not 0 <= col < SW2:
+            continue
+        mc = int(round(min(max(u, 0.0), 1.0) * cww))
+        rows = np.where(mask[:, mc])[0]
+        if len(rows) < 8:
+            continue
+        vD, vV = By * yq.min() + B0, By * yq.max() + B0
+        vmid = 0.5 * (vD + vV)
+        for vm, mr in ((vD, rows.min()), (vV, rows.max())):
+            row = int(round(vm * SH2))
+            if not kdepth + 2 <= row < SH2 - kdepth - 2:
+                continue
+            st = -1 if vm > vmid else 1
+            band_t = T[row + st * np.arange(2, kdepth + 2), col].mean(0)
+            srow = int(round(mr / chh * ksh))
+            sc = int(round(min(max(u, 0.0), 1.0) * ksw))
+            ss = 1 if mr == rows.min() else -1
+            band_s = skin[srow + ss * np.arange(2, kdepth + 2), sc].mean(0)
+            n += 1
+            miss += np.linalg.norm(band_t - band_s) > dthr
+    return (miss / n, n) if n >= 12 else None
+
+
 def glb_face(path):
     """(uv [N,2], skin luma uint8 [H,W]) from the same GLB; raise if absent."""
     raw = open(path, 'rb').read()
@@ -509,6 +595,17 @@ def run(name, verbose=True):
                             judder_head=round(jd25, 4) if jd25 is not None else None,
                             judder_max=face['judder_max'], lawH=bool(lawH))
             all_ok = all_ok and lawH
+        if 'land_max' in face:                       # law I (rim color vs prep skin)
+            land = face['land']
+            r = face_land_law(p, cur, glb, os.path.join(ROOT, land['skin']))
+            if r is None:
+                lawI = False                          # blocker, never silent green
+                face_res.update(land_frac=None, land_max=face['land_max'], lawI=False)
+            else:
+                lawI = r[0] <= face['land_max']
+                face_res.update(land_frac=round(r[0], 3), land_n=r[1],
+                                land_max=face['land_max'], lawI=bool(lawI))
+            all_ok = all_ok and lawI
         res['pass_all'] = bool(all_ok)
     res['face'] = face_res
     if verbose:
@@ -540,6 +637,10 @@ def run(name, verbose=True):
                     face_res['lawF'], face_res['void'], face_res['void_max'],
                     face_res['lawG'], face_res['gm'] if face_res['gm'] is not None else -1,
                     face_res['gm_min']) if 'lawD' in face_res else ''))
+        if face_res and 'lawI' in face_res:
+            print('%-20s    I=%s rim-color mismatch %s <= %.2f (n=%s)' %
+                  ('', face_res['lawI'], face_res['land_frac'], face_res['land_max'],
+                   face_res.get('land_n')))
     return res
 
 

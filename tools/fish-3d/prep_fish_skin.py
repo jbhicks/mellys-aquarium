@@ -277,7 +277,15 @@ img = img.resize((min(2048, cw * 2), round(min(2048, cw * 2) * ch / cw)), Image.
 os.makedirs(os.path.dirname(out) if os.path.dirname(out) else ".", exist_ok=True)
 img.save(out)
 meta = {"aspect": aspect, "cw": int(cw), "ch": int(ch), "pad_bottom": 0.0,
-        "nose": nose, "src": os.path.basename(photo)}
+        "nose": nose, "src": os.path.basename(photo),
+        # leveling pose (moorish face re-projection round, 2026-11-15): the
+        # full crop->rotate->recrop->resize chain as data, so a re-bake can map
+        # skin px <-> original-photo px exactly instead of guessing by patch.
+        "pose": {"angle_deg": angle, "crop": [int(x0), int(y0), int(x1) + 1, int(y1) + 1],
+                 "rot_box": [int(xx0), int(yy0), int(xx1) + 1, int(yy1) + 1],
+                 "center": [float(_rot_c[0]), float(_rot_c[1])],
+                 "env_off": [int(_off_x), int(_off_y)], "env": [int(_new_w), int(_new_h)],
+                 "size": [int(img.size[0]), int(img.size[1])]}}
 json.dump(meta, open(out + ".json", "w"))
 # silhouette for the procedural loft (render_fish 'loft' species)
 np.savez_compressed(out.replace(".png", ".loft.npz"), mask=np.ascontiguousarray(cmask),
