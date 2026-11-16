@@ -72,6 +72,12 @@ Not to be adopted without an explicit ruling: Indo-Pacific lookalikes that are
 absent from Hawaii (for example the palette blue tang), because a Hawaiian reef
 should not contain them.
 
+**Reference audit and first built candidate: [Direct-2D audit](direct-2d-audit.md).**
+It records the license/reference checks for these candidates and the first
+spotfin direct-2D cutout (with measured fill/holes/IoU). Several candidates in
+the table above fail the Hawaii/taxonomy check and are corrected there before
+sourcing.
+
 ## Route decision: deep-bodied species must not use the photo-loft
 
 The spotfin is the cautionary case. Its art comes from the **photo-loft**
