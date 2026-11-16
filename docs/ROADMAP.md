@@ -94,6 +94,42 @@ library on top of known anatomy, orientation, hole, or provenance defects.
 M5 work can begin incrementally whenever it removes risk from an earlier
 milestone; it is not permission for a big-bang rewrite.
 
+## Active operational priorities (2026-11-15 review)
+
+Identified during the mid-November architecture review to resolve current
+blockers and operational debt:
+
+1. **Merge `feat/fish-integrity-milestone` to `main` (`--ff-only`) [P0]:**
+   With `fish_gate --photo` ALL GREEN across the fleet and `v0.25.26` witnessed
+   on hardware (59.8 fps), merge the 50 accumulated commits back to `main` to
+   eliminate integration divergence.
+2. **Deterministic scene generation (`build_scene.py`) [P0]:**
+   Pin RNG seeds and float compositing math so `build_scene.py` reproduces
+   `mid_reef.png` bit-for-bit with `REEF_LOBE=0`. This unblocks `v0.25.27`
+   (scanned foreground lobe coral), which is currently parked on `wip/lobe-hero-v27`.
+   *(Tracked in [Reef and water](stories/reef-and-water.md) — REEF-02)*
+3. **Direct-2D cutouts for deep-bodied species (Spotfin balloon defect) [P1]:**
+   Retire procedural photo-lofts (`loft_body.py`) for deep-bodied/disc species.
+   Inflating a side silhouette via column distance-fields creates hollow balloon
+   distortions on high-aspect fish. Implement spotfin and colorful additions
+   (chromis, pyramid butterfly) via segmented direct-2D cutouts or authentic 3D sculpts.
+   *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
+4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1]:**
+   Consolidate `preflight.py`, `fish_gate.py --photo`, `turn2_check.py`,
+   `caustics_gate.py`, `floor_gate.py`, `package.py`, and `brs-node` into one
+   blocking CLI command so gates cannot be missed.
+   *(Tracked in [Bake pipeline](stories/bake-pipeline.md) — BAKE-04 / [Runtime](stories/roku-runtime.md) — ROKU-01)*
+5. **BrightScript file modularization [P2]:**
+   Revive and complete the extractions from `wip/2d-catalog-refactor`: break out
+   `source/fish_catalog.brs`, `source/fish_behavior.brs`, `source/environment.brs`,
+   and `source/diagnostics.brs` to tame the 4,408-line `source/main.brs`.
+   *(Tracked in [Roku runtime](stories/roku-runtime.md) — ROKU-02)*
+6. **Hardware observation workflow on Roku OS 16 [P2]:**
+   Streamline testing for standalone screensaver builds (which declare no `Main`
+   and cannot be launched via ECP `POST /launch/dev`) using bounded `--witness`
+   polling and documented manual activation without power-cycling the stick.
+   *(Tracked in [Roku runtime](stories/roku-runtime.md) — ROKU-04)*
+
 ## Story index
 
 | Epic | Scope |

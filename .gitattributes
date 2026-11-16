@@ -1,0 +1,3 @@
+# Ensure manifest always stays pure LF (Roku runtime requirement)
+manifest text eol=lf
+*.sh text eol=lf

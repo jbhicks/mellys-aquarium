@@ -105,6 +105,10 @@ repository history is untouched.
   luminance/alpha feature being graded is not independent evidence.
 - Keep machine gates and visual review separate. A technically well-formed empty,
   backward, or unnatural fish must not be called green.
+- **Provide a single blocking pre-flight runner (`tools/check_all.py`):**
+  Chain `preflight.py`, `fish_gate.py --photo`, `turn2_check.py`, `caustics_gate.py`,
+  `floor_gate.py`, `package.py`, and `brs-node` into one blocking CLI command so
+  no gate can be bypassed or forgotten before review or hardware deployment.
 
 ### Acceptance
 
