@@ -30,9 +30,10 @@ statuses, found while building this audit:
 | yellow/black endemic | milletseed butterflyfish *Chaetodon miliaris* | Hawaiian endemic ✓ | source reference |
 | magenta | banded anthias / pink maomao | pink maomao *Caprodon schlegelii* is Hawaiian; "banded anthias" needs a species | pin the species, then source |
 
-Reference acceptance (from the palette story): **license-clean (CC BY / CC0
-with attribution), side-on, level, unblemished, typical individual**, resolution
-at least the target frame cell, nose side recorded.
+Reference acceptance (from the palette story): **source-clean (CC BY / CC0
+with attribution, or AI-generated with logged prompt/model/service/date),
+side-on, level, unblemished, typical individual**, resolution at least the
+target frame cell, nose side recorded.
 
 ## First candidate — spotfin direct-2D cutout (built)
 

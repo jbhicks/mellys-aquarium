@@ -24,8 +24,11 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
   verdict.
 - **Protect the device:** no hardware deployment without offline compilation,
   package/art verification, and confirmation that the intended Roku is online.
-- **Own the art:** preserve attribution and clean-room boundaries. No assets or
-  code from the retiring application enter the product.
+- **Own or clearly source the art:** AI-generated and hand-authored assets are
+  both allowed. Every asset needs provenance (prompt, model/service, date, or
+  upstream license/attribution) and must pass the same measured gates.
+  Clean-room boundaries still protect the revndk arc; no assets or code from the
+  retiring application enter the product.
 
 ## Current baseline
 

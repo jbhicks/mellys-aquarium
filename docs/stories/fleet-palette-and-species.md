@@ -2,8 +2,9 @@
 
 Goal: the reef should carry the colour a Hawaiian reef actually has — greens,
 cyans, blues, violets and pinks — not a fleet that is 38% yellow and 3% green.
-New species must be Hawaii-plausible, license-clean, and individually as
-well-made as the current fleet.
+New species must be Hawaii-plausible, source-clean, and individually as
+well-made as the current fleet. Source-clean includes CC BY/CC0 references or
+AI-generated images with logged prompts, model/service, and date.
 
 ## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
 
@@ -54,10 +55,12 @@ species** so the reef has small bright bodies among the large ones.
 
 ## Candidate species (to be verified before adoption)
 
-All are common on Hawaiian reefs; each needs a **license-clean, side-on,
+All are common on Hawaiian reefs; each needs a **source-clean, side-on,
 level, unblemished, typical-individual** reference (the spotfin audit showed
 why: a washed-out or bleached reference silently becomes a washed-out fish, and
 the pigment gates pass it happily because art and reference agree).
+Source-clean means CC BY/CC0 with attribution, or AI-generated with logged
+prompt, model/service, and date.
 
 | role | candidate | colour it brings | route |
 |---|---|---|---|

@@ -13,8 +13,9 @@ Sideloadable Roku channel (BrightScript) — `source/`, `components/`, `images/`
 The WebGL proof under `tools/webgl/` is the 3D studio that feeds it: fish are
 baked to sprite frames *by* the same wave maths the WebGL vertex shader runs,
 so the shader is the spec and the baked sheet is an export of it.
-Art must stay our own; attribution in `tools/fish-3d/CREDITS.md`; the revndk
-arc stays closed (clean-room only).
+Art may be AI-generated or our own; all assets require provenance logged in
+`tools/fish-3d/CREDITS.md` (source, license, prompt, model/service, and date).
+The revndk arc stays closed (clean-room only).
 
 ## WebGL proof (`tools/webgl/`)
 

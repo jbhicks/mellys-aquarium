@@ -78,6 +78,9 @@ Notes:
   body gradient fill. No pixels of the sculpt's silhouette art are used.
 - CC-BY and CC-BY-SA require attribution: this file is the attribution for
   anything produced by `tools/fish-3d/`. Keep new species entries here.
+- AI-generated assets are allowed. Each entry must record the prompt, the
+  generative model/service, and the generation date so provenance is
+  reconstructible. Generated outputs still pass the same fleet/scene gates.
 - The `models/` directory is git-ignored (29 MB binary); the download is
   reproducible with `sketchfab_download.py <uid>` using the token from
   Windows Credential Manager (service `sketchfab`, account `api`).
