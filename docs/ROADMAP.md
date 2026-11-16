@@ -103,10 +103,15 @@ blockers and operational debt:
    With `fish_gate --photo` ALL GREEN across the fleet and `v0.25.26` witnessed
    on hardware (59.8 fps), merge the 50 accumulated commits back to `main` to
    eliminate integration divergence.
-2. **Deterministic scene generation (`build_scene.py`) [P0]:**
-   Pin RNG seeds and float compositing math so `build_scene.py` reproduces
-   `mid_reef.png` bit-for-bit with `REEF_LOBE=0`. This unblocks `v0.25.27`
-   (scanned foreground lobe coral), which is currently parked on `wip/lobe-hero-v27`.
+2. **Deterministic scene generation (`build_scene.py`) [P0] — DONE at the pixel level (2026-11-15):**
+   Measured: two consecutive builds are identical (`out/mid_reef.png` sha
+   `7de5573f…`), and **build + `floor_fix.f1_tail` = 0 changed pixels, max delta 0**
+   vs the shipped `mid_reef` (`16da1685…`); PNG bytes differ only by the
+   zlib/PIL encoder. The earlier 0.949% “cut-out” diff was the raw 183-row
+   build compared against the tailed 191-row shipped file (bbox rows 169–182 =
+   the F1 tail band), not the cut-outs. Proof:
+   `tools/fish-render/scenery/determinism_check.py` (exit 0) and the corrected
+   `RESCENE-PROCEDURE.md`. **`v0.25.27` (lobe coral) is unblocked.**
    *(Tracked in [Reef and water](stories/reef-and-water.md) — REEF-02)*
 3. **Direct-2D cutouts for deep-bodied species (Spotfin balloon defect) [P1]:**
    Retire procedural photo-lofts (`loft_body.py`) for deep-bodied/disc species.

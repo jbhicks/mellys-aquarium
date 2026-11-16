@@ -395,6 +395,7 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None, t=None
 def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(PREV, exist_ok=True)
     lays = {}; rocks_ = {}
     for fn in (build_bg, build_mid, build_fg_l, build_fg_r):
         lay = fn(); arr = lay.render(); lays[lay.name] = (lay, arr); rocks_[lay.name] = lay.rock_map()
