@@ -3154,13 +3154,6 @@ function artTotalBytes(ctx as object) as integer
     return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + creatureBytes(ctx) + ctx.shadowBytes + ctx.shaftBytes
 end function
 
-sub notePeak(ctx as object)
-    t = artTotalBytes(ctx)
-    if t > ctx.totalPeak then ctx.totalPeak = t
-    vb = visitorBytes(ctx)
-    if vb > ctx.visitPeak then ctx.visitPeak = vb
-end sub
-
 ' Start a visit: choose who, and make room (cap 5 -> 4).
 sub startVisit(ctx as object, kind as integer)
     ' No catalog entries (current production law): keep ticking the schedule
@@ -3893,134 +3886,9 @@ sub drawOctopus(ctx as object)
     end for
 end sub
 
-' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------
-
-sub logDiagnostics(ctx as object, nowS as float, reason as string)
-    bubbleCount = ctx.bubbles.count()
-    line = "[aquarium] " + reason + " t=" + stri(int(nowS)).trim() + "s"
-    line = line + " fps=" + fmt1(ctx.fps)
-    if ctx.dayNow <> invalid then
-        line = line + " phase=" + ctx.dayNow.name + " hour=" + fmt1(ctx.dayNow.hour)
-        line = line + " light=" + stri(ctx.lightBucket).trim() + " glow=" + stri(ctx.glowLevel).trim()
-        line = line + " bgRenders=" + stri(ctx.bgRenders).trim()
-    end if
-    line = line + " fish=" + stri(ctx.fish.count()).trim()
-    line = line + " bubbles=" + stri(bubbleCount).trim()
-    nScared = 0
-    nDash = 0
-    nRest = 0
-    nNoct = 0
-    for each f in ctx.fish
-        if f.fear > 0.1 then nScared = nScared + 1
-        if f.dashT > 0 then nDash = nDash + 1
-        if f.resting then nRest = nRest + 1
-        if f.nocturnal then nNoct = nNoct + 1
-    end for
-    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim()
-    ' draws/frame: compositor sprites (fish + their shadows + bubbles +
-    ' particles + scenery + clock) plus the opaque background blit
-    nShadow = 0
-    for each f in ctx.fish
-        if f.shadow <> invalid then nShadow = nShadow + 1
-    end for
-    spriteN = ctx.fish.count() + nShadow + bubbleCount + ctx.plankton.count() + sceneSpriteCount(ctx) + 1
-    if not ctx.bgDirect then spriteN = spriteN + 1
-    line = line + " sprites=" + stri(spriteN).trim()
-    draws = spriteN
-    if ctx.bgDirect then draws = draws + 1
-    line = line + " draws=" + stri(draws).trim()
-    line = line + " glowBitmaps=" + stri(ctx.glowBitmaps).trim()
-    tot = fishArtBytes(ctx)
-    jb = artJobBytes(ctx)
-    if tot + jb > ctx.artPeakBytes then ctx.artPeakBytes = tot + jb
-    line = line + " live=" + stri(ctx.liveOrder.count()).trim()
-    line = line + " artSets=" + stri(ctx.artSets.count()).trim()
-    line = line + " fishArtKiB=" + stri(int(tot / 1024)).trim()
-    line = line + " peakKiB=" + stri(int(ctx.artPeakBytes / 1024)).trim()
-    line = line + " artBuilds=" + stri(ctx.artBuilds).trim()
-    line = line + " artDrops=" + stri(ctx.artDrops).trim()
-    line = line + " fishBitmapsCreated=" + stri(ctx.artBitmaps).trim()
-    line = line + " mirror=" + mirrorMode()
-    sk = sceneBytes(ctx)
-    line = line + " sceneKiB=" + stri(int(sk / 1024)).trim()
-    line = line + " sceneBuilds=" + stri(ctx.sceneBuilds).trim()
-    fb = feedingBytes(ctx)
-    ob = octoBytes(ctx)
-    line = line + " guards=" + stri(ctx.guards).trim() + " chaseOffs=" + stri(ctx.chaseOffs).trim() + " hidings=" + stri(ctx.hidings).trim()
-    line = line + " cleans=" + stri(ctx.cleans).trim() + " grazes=" + stri(ctx.grazes).trim() + " picks=" + stri(ctx.picks).trim() + " foodClouds=" + stri(ctx.foodClouds).trim() + " food=" + stri(ctx.food.count()).trim() + " exc=" + stri(ctx.excursions).trim() + " roam=" + stri(ctx.roamVisits).trim()
-    if ctx.cleaner <> invalid then line = line + " cleanerKiB=" + stri(int(ctx.cleaner.bytes / 1024)).trim()
-    if ctx.octo <> invalid then
-        o = ctx.octo
-        line = line + " octo=" + o.state + " octoKiB=" + stri(int(ob / 1024)).trim() + " octoPeakKiB=" + stri(int(o.peak / 1024)).trim()
-        line = line + " reveals=" + stri(o.reveals).trim() + " peeks=" + stri(o.peeks).trim() + " crawls=" + stri(o.crawls).trim() + " jets=" + stri(o.jets).trim()
-    end if
-    vb = visitorBytes(ctx)
-    notePeak(ctx)
-    vs = "none"
-    if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
-    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim() + " turn2KiB=" + stri(ctx.turn2KiB).trim()
-    line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
-    line = line + " spawns=" + stri(ctx.nextId).trim()
-    line = line + memoryInfo(ctx)
-    print line
-end sub
-
-' Every call is guarded: these APIs vary by firmware and a missing member
-' function is a runtime error, not invalid.
-function memoryInfo(ctx as object) as string
-    out = ""
-    try
-        out = out + " memLevel=" + ctx.devInfo.GetGeneralMemoryLevel()
-    catch e1
-    end try
-    if ctx.memMon <> invalid then
-        try
-            out = out + " memLimitPct=" + stri(ctx.memMon.GetMemoryLimitPercent()).trim()
-        catch e2
-        end try
-        try
-            out = out + " availKiB=" + stri(ctx.memMon.GetChannelAvailableMemory()).trim()
-        catch e3
-        end try
-    end if
-    try
-        gc = RunGarbageCollector()
-        if gc <> invalid then out = out + " gcCount=" + stri(gc.COUNT).trim() + " gcOrphaned=" + stri(gc.ORPHANED).trim()
-    catch e4
-    end try
-    return out
-end function
-
 function useDirectBackground() as boolean
     return true
 end function
-
-function fmt1(v as float) as string
-    t = int(v * 10 + 0.5)
-    return stri(int(t / 10)).trim() + "." + stri(t mod 10).trim()
-end function
-
-sub logStartup(sw as integer, sh as integer)
-    ' The version comes from the manifest, never a literal: a hardcoded string
-    ' printed "v0.25.1" while 0.25.2 was running, and this line is how builds are
-    ' told apart on the device (a lying version line looks exactly like a stale
-    ' install - see the note in tools/package.py).
-    ver = "v?"
-    try
-        ver = "v" + CreateObject("roAppInfo").GetVersion()
-    catch e
-    end try
-    line = "[aquarium] " + ver + " start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
-    try
-        di = CreateObject("roDeviceInfo")
-        line = line + " ui=" + di.GetUIResolution().name
-        ds = di.GetDisplaySize()
-        line = line + " display=" + stri(ds.w).trim() + "x" + stri(ds.h).trim()
-        line = line + " model=" + di.GetModel()
-    catch e
-    end try
-    print line
-end sub
 
 ' ---------- main ----------
 

@@ -60,6 +60,12 @@ byte-identical and the zip contains the new file; `brs-node` compiles the zip
 a screensaver-only build; the device witness is still required before the next
 extraction.
 
+**2026-11-15 second extraction:** `source/diagnostics.brs` created; `notePeak`,
+`logDiagnostics`, `memoryInfo`, `fmt1`, `logStartup` moved verbatim with their
+comments (`main.brs` 4474→4342; no duplicate definitions). Same verification:
+package twice byte-identical, zip carries the file, `brs-node` compiles,
+`check_all` quick 5/5.
+
 ### Implementation shape
 
 - Extract one responsibility at a time from `source/main.brs`:

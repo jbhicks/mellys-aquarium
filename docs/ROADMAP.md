@@ -130,11 +130,13 @@ blockers and operational debt:
    Revive and complete the extractions from `wip/2d-catalog-refactor`: break out
    `source/fish_catalog.brs`, `source/fish_behavior.brs`, `source/environment.brs`,
    and `source/diagnostics.brs` to tame the 4,408-line `source/main.brs`.
-   **Status 2026-11-15:** first extraction landed (`source/fish_catalog.brs`,
-   12 catalog/tuning functions verbatim; `main.brs` 4624→4474); `package.py`
-   twice byte-identical, zip includes the file, `brs-node` compiles,
-   `check_all` quick 5/5. Runtime comparison is blocked locally (screensaver-only,
-   no `Main`); device witness pending.
+   **Status 2026-11-15:** two of four landed — `source/fish_catalog.brs`
+   (12 catalog/tuning functions; `main.brs` 4624→4474) and
+   `source/diagnostics.brs` (5 functions: `notePeak`, `logDiagnostics`,
+   `memoryInfo`, `fmt1`, `logStartup`; `main.brs` →4342). `package.py` twice
+   byte-identical, the zip carries both files, `brs-node` compiles,
+   `check_all` quick 5/5. Runtime comparison is blocked locally
+   (screensaver-only, no `Main`); device witness pending.
    *(Tracked in [Roku runtime](stories/roku-runtime.md) — ROKU-02)*
 6. **Hardware observation workflow on Roku OS 16 [P2]:**
    Streamline testing for standalone screensaver builds (which declare no `Main`
