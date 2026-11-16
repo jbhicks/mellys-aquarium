@@ -54,35 +54,37 @@ print("PASS: pixel-identical" if changed == 0 else "FAIL: pixels differ")
 
 floor_ok = True
 if args.floor:
-    # FLOOR CASE (2026-11-16). The shipped sand_floor is NOT reproducible from the
-    # current builder: neither build_scene.build_floor nor floor_fix.rebuild_floor
-    # (+/- the F2/F3 promotion terms) reaches it. Measured drift 95,031 px, rows
-    # 183-187 differ across the full width, max delta 79. Reported every run, and
-    # only a hard failure with --strict, so a known gap does not train people to
-    # ignore this check. Do not promote a rebuilt floor until floor_gate is green.
-    import floor_fix as FF
+    # FLOOR CASE (2026-11-16). The shipped sand_floor is the v0.25.16 promotion:
+    # build_floor against THAT commit's occupancy, then F3 (cap 0.30) and F2
+    # (0.32/694). floor_rebuild.py encodes that recipe with the parameters written
+    # down; its residual against the shipped bytes is 10,924 px (max delta 31),
+    # ALL of it above the F2 band - the F2 tone reproduces exactly, the F3 anchor
+    # is not fully recovered. Rebuilding against today's occupancy is meaningless
+    # (the contact shadow follows the layers, and the mid band has changed since),
+    # so this reports the pinned-recipe number. A candidate built with the recipe
+    # passes floor_gate 10/10 and caustics ALL LAWS, but the floor stays
+    # unpromoted until that residual is explained or accepted by eye.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import floor_rebuild as FR
     ship_f = np.array(Image.open(os.path.join(args.scene, "sand_floor.png")).convert("RGBA"))
-    x_, y_, built = FF.rebuild_floor(FF.occ_union())
-    if built.shape != ship_f.shape:
+    built_f = FR.rebuild()
+    if built_f.shape != ship_f.shape:
         print("floor sand_floor: shape %s vs shipped %s - NOT REPRODUCIBLE"
-              % (built.shape, ship_f.shape))
+              % (built_f.shape, ship_f.shape))
         floor_ok = False
     else:
-        d = np.abs(built.astype(np.int16) - ship_f.astype(np.int16))
+        d = np.abs(built_f.astype(np.int16) - ship_f.astype(np.int16))
         n = int((d.max(2) > 0).sum())
-        ys_, xs_ = np.nonzero(d.max(2) > 0)
-        where = "" if not n else " bbox rows %d-%d cols %d-%d" % (ys_.min(), ys_.max(), xs_.min(), xs_.max())
-        print("floor sand_floor: rebuild %dx%d vs shipped %dx%d | changed pixels %d, max delta %d%s"
-              % (built.shape[1], built.shape[0], ship_f.shape[1], ship_f.shape[0], n, int(d.max()), where))
+        print("floor sand_floor: pinned recipe (%s, F3 cap %.2f, F2 %.2f/%.0f) changed pixels %d,"
+              " max delta %d" % (FR.PIN_COMMIT, FR.F3_ADDCAP, FR.F2_TMAX, FR.F2_TLO, n, int(d.max())))
         floor_ok = n == 0
         if floor_ok:
             print("PASS: pixel-identical")
         elif args.strict:
             print("FAIL: pixels differ")
         else:
-            print("REPORTED GAP: the shipped floor's provenance is not in the current code.")
-            print("  A rebuild fails floor_gate on G1 (strip +86.6 > 55, edge 1.59 > 1.25) and G3")
-            print("  (1 unanchored bright pocket, core/rock 5.35 > 2.6, wall dip 6.3% < 8%), so it")
-            print("  is NOT promoted. Pass --strict to make this a failure.")
+            print("REPORTED GAP: the F3 anchor term is not recovered; the F2 tone band is exact.")
+            print("  A recipe-built candidate passes floor_gate 10/10 and caustics ALL LAWS, so")
+            print("  promotion is viable - but it is an eye call, not a silent swap. --strict fails.")
 
 sys.exit(0 if (changed == 0 and (floor_ok or not args.strict)) else 1)
