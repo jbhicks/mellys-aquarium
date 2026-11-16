@@ -35,3 +35,4 @@ build/gltf/
 tools/webgl/node_modules/
 tools/webgl/shots/
 tools/webgl/pilot/sheet_holes_report.json
+tools/fish-render/preview/
