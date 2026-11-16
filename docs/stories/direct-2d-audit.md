@@ -149,6 +149,47 @@ Candidate pair: `tools/webgl/shots/direct2d/` and `evidence/direct2d/`
 - **Not promoted:** not in `images/fish/`, not in the runtime catalog, so
   `zip_verify_art` stays at 56 checked / 0 dead art.
 
+## Reference rejected — Hawaiian sergeant (*Abudefduf abdominalis*)
+
+The audit's replacement for the non-Hawaiian *A. vaigiensis* was surveyed on
+Commons (category + full-text, 6 candidate files). **No candidate passes the
+acceptance law**, measured:
+
+| Commons file | License | Size | Measured outcome |
+|---|---|---|---|
+| `Abudefduf abdominalis 122817737.jpg` (jeyre) | CC BY 4.0 | 2048×1535 | best specimen (side-on, level, bars clean, nose right) but the matte keeps the **coral/rock fringe opaque**: cut 1881×783, fill 0.596, 925 holes, and a mottled olive halo around head, belly and tail base that is plainly visible at the 90×70 cell |
+| `Abudefduf abdominalis 5990377.jpg` (psweet) | CC BY-SA 4.0 | 600×434 | two washed-out individuals on reef rock; 600 px is the floor for a 90 px cell and the key cannot separate the rock |
+| `Abudefduf abdominalis by NPS.jpg` / `… 1.jpg` (Bryan Harry) | Public domain | 504×379 / 504×348 | clean dark background but dark, cyan-cast, low-resolution frame; cut 355×151 — the art would inherit the cast (the audit's washed-out-reference failure mode) |
+| `Corl0096 (28009595452).jpg` | CC BY 2.0 (NOAA) | 4000×3000 | habitat frame; `cutout.py` returned the whole 4000×2658 image with 219,637 holes and edge contact — no separable subject |
+
+Three materially different repairs were tried on the best candidate before
+stopping (the repo's correction-loop cap): `--transl` 0 vs 1 (no change),
+"trust-core" alpha clean-up (the fringe is **opaque**, so nothing to clean —
+measured: 0% of the fringe is soft alpha), and morphological opening at radius
+2–9 px (fringe survives, 98.8–99.9% of the mask retained). The fringe is real
+coral geometry behind the fish, not keying noise, so no alpha heuristic removes
+it: it needs a manual/segmented mask.
+
+Evidence montage: `evidence/direct2d/REJECTED_reference.png` (reference |
+cutout with the opaque fringe | the resulting 90×70 cell).
+
+**Outcome:** the sergeant stays unsourced. Alternatives, in order of preference:
+1. a different Commons/iNaturalist individual with water rather than reef behind
+   the body (the almost-empty perfect candidate: flat open-water background);
+2. an explicit manual mask for `122817737` (a segmented outline, reviewed, like
+   the `--dark-ink` retone precedent);
+3. a different audited species (Hawaiian green chromis *Chromis vanderbilti* is
+   the next candidate and is usually shot against open water).
+
+## Reference acceptance — key feasibility added
+
+The milletseed round and this rejection add one criterion to the law above:
+**key the candidate before adopting it.** A photo can be license-clean, side-on,
+level and vivid, and still be unusable because a coral or rock wall behind the
+fish keys as opaque subject. Measure `cutout.py` fill-of-bbox, holes, edge
+contact, *and* the opaque fringe (subject-adjacent background at α > 0.85)
+before writing a CREDITS row. Cost: one key + one montage per candidate.
+
 ## Next (not done)
 
 1. Eye review of the candidate pair, then promote (byte swap) or reject.

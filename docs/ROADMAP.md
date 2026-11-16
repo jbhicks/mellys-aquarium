@@ -137,6 +137,20 @@ blockers and operational debt:
    holes 0; `topology` SKIP (no GLB) and `tank` N/A (no studio capture) — the
    two stages that structurally cannot run for a direct-2D species. Not
    promoted.
+
+   **Sergeant reference BLOCKED (2026-11-15):** Hawaiian sergeant *Abudefduf
+   abdominalis* (the audit's replacement for the non-Hawaiian *A. vaigiensis*)
+   was surveyed across 6 Commons candidates; none passes the acceptance law.
+   Best specimen (`122817737`, jeyre, CC BY 4.0) keys the coral wall behind the
+   fish **opaque** — fill 0.596, 925 holes, and a fringe plainly visible at the
+   90×70 cell. `--transl` 0/1, trust-core alpha clean-up and morphological
+   opening (r 2–9) were all measured and do not remove it (0% of the fringe is
+   soft alpha; opening retains 98.8–99.9%). The other candidates are washed-out
+   low-res (600 px), dark cyan low-res, or a habitat frame that does not
+   separate. Recorded, not silently skipped; see `docs/stories/direct-2d-audit.md`
+   and `evidence/direct2d/REJECTED_reference.png`. Alternatives: an open-water
+   individual, an explicit manual mask, or the next audited species (Hawaiian
+   green chromis).
    *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
 4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
    `python tools/check_all.py` runs preflight + caustics + floor + studio asset
