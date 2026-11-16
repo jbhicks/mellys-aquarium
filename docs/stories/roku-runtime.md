@@ -74,6 +74,16 @@ package twice byte-identical, zip carries the file, `brs-node` compiles,
 `check_all` quick 5/5. Day-cycle/caustic runtime behavior still needs the
 device witness; the behavior (`fish_behavior.brs`) extraction remains.
 
+**2026-11-15 fourth extraction — planned split complete:** `source/fish_behavior.brs`
+created; 43 behavior functions moved verbatim with their comments (boids
+schooling, turn state machine, cleaner/feeding, territory/hiding, visitors,
+octopus, puff; `main.brs` 3972→2085; no duplicate definitions, no consts).
+Same verification: package twice byte-identical, zip carries the file,
+`brs-node` compiles, `check_all` quick 5/5. `main.brs` is 4624→2085 across the
+four extractions. **Runtime behaviour comparison is still required on the
+device** (screensaver-only builds cannot run in the local simulator); the
+extraction is verbatim and no behaviour was intentionally changed.
+
 ### Implementation shape
 
 - Extract one responsibility at a time from `source/main.brs`:
