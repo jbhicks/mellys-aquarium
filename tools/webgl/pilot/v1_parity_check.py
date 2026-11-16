@@ -267,7 +267,7 @@ def judge(res):
 
 # ------------------------------------------------------------- provenance
 def provenance_state(stem, sheet_md5, reg, prov_by_sheet):
-    """Return ('attested'|'legacy'|'VIOLATION', note)."""
+    """Return ('attested'|'archival'|'legacy'|'VIOLATION', note)."""
     rec = prov_by_sheet.get(sheet_md5)
     frozen = json.load(open(BASE_PATH)) if os.path.exists(BASE_PATH) else {}
     if rec is None:
@@ -287,15 +287,24 @@ def provenance_state(stem, sheet_md5, reg, prov_by_sheet):
                 errs.append('consumed %s under another id' % neg['file'])   # cross-id reuse
             elif reg_by_file[neg['file']] != neg['md5']:
                 errs.append('registry/negatives hash disagree %s' % neg['file'])
+    arch = {a['file'] for a in reg.get('archival_unavailable', [])}
+    arch_used = []
     for neg in rec['negatives']:
         p = os.path.join(SHOTS, neg['file'])
         if not os.path.exists(p):
-            errs.append('negative missing on disk %s' % neg['file'])
+            if neg['file'] in arch:
+                arch_used.append(neg['file'])      # declared unavailable, not silently passed
+            else:
+                errs.append('negative missing on disk %s' % neg['file'])
         elif md5(p) != neg['md5']:
             errs.append('STALE/SWAPPED negative %s (hash != bake record)' % neg['file'])
         elif neg['mtime'] > rec['baked_at']:
             errs.append('negative newer than bake %s' % neg['file'])
-    return ('VIOLATION', '; '.join(errs)) if errs else ('attested', 'certified by id %s' % rec['filmed_id'])
+    if errs:
+        return 'VIOLATION', '; '.join(errs)
+    if arch_used:
+        return 'archival', '%d declared archival negative(s) unavailable' % len(arch_used)
+    return 'attested', 'certified by id %s' % rec['filmed_id']
 
 
 def incident_self_test(reg):
@@ -329,13 +338,20 @@ def main():
     reg = json.load(open(REG_PATH))
     if not os.path.exists(BASE_PATH):
         raise SystemExit('no baseline - run with --freeze once')
-    # registry integrity first: on-disk negatives must match registered hashes
+    # registry integrity first: on-disk negatives must match registered hashes;
+    # negatives declared archival-unavailable (transfer gap) are counted, not
+    # silently passed and not treated as a violation.
+    arch = {a['file'] for a in reg.get('archival_unavailable', [])}
     reg_bad = []
+    arch_ok = 0
     for fid, rec in reg['films'].items():
         for n in rec['negatives']:
             p = os.path.join(SHOTS, n['file'])
             if not os.path.exists(p):
-                reg_bad.append('%s: missing' % n['file'])
+                if n['file'] in arch:
+                    arch_ok += 1
+                else:
+                    reg_bad.append('%s: missing' % n['file'])
             elif md5(p) != n['md5']:
                 reg_bad.append('%s: hash drift' % n['file'])
     prov = json.load(open(PROV_PATH)) if os.path.exists(PROV_PATH) else []
@@ -386,10 +402,13 @@ def main():
         hard_fail.append('provenance detector missed the v22 incident replay')
     if reg_bad:
         hard_fail.append('registry integrity: ' + '; '.join(reg_bad))
+    if arch_ok:
+        print('ARCHIVAL: %d registered provenance negatives declared unavailable (transfer); synthetic control still enforced' % arch_ok)
     json.dump({'rows': rows,
                'negative_control': {'fails': ctrl_fails, 'metrics': ctrl_res},
                'incident_self_test': 'caught' if caught else 'MISSED',
-               'registry_integrity': 'ok' if not reg_bad else reg_bad},
+               'registry_integrity': 'ok' if not reg_bad else reg_bad,
+               'archival_unavailable': arch_ok},
               open(REPORT_PATH, 'w', encoding='utf-8', newline='\n'), indent=1)
     print('report ->', REPORT_PATH)
     print('FLEET V1 PARITY: %s (%d species, control %s)' % (

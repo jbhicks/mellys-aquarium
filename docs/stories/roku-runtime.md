@@ -50,6 +50,16 @@ diagnostics. Small syntax mistakes have reached hardware repeatedly. Prototyped
 modularization on `wip/2d-catalog-refactor` (`source/fish_catalog.brs`) proved
 offline packaging and multi-file compilation work cleanly in the channel.
 
+**2026-11-15 first extraction landed:** the prototype branch was lost in the
+cleanup, so the catalog extraction was redone from `main.brs`: 12 catalog/tuning
+functions moved verbatim with their comments into `source/fish_catalog.brs`
+(`main.brs` 4624→4474, no duplicate definitions). Verified: `package.py` twice
+byte-identical and the zip contains the new file; `brs-node` compiles the zip
+(EXIT_USER_NAV is the screensaver-only no-`Main` limit, not a compile error);
+`check_all` quick 5/5. Runtime behavior comparison is not possible locally for
+a screensaver-only build; the device witness is still required before the next
+extraction.
+
 ### Implementation shape
 
 - Extract one responsibility at a time from `source/main.brs`:

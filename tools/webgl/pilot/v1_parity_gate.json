@@ -3,8 +3,8 @@
   {
    "species": "achilles_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id achillesm1",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -115,8 +115,8 @@
   {
    "species": "cleaner_wrasse",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id cleanerv26",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -171,8 +171,8 @@
   {
    "species": "convict_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id convictm1",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -563,8 +563,8 @@
   {
    "species": "spotfin",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id spotfinv24b",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -619,8 +619,8 @@
   {
    "species": "stripebelly_puffer",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id puffv25",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -675,8 +675,8 @@
   {
    "species": "yellow_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id ytsnoutv1",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -786,5 +786,6 @@
   }
  },
  "incident_self_test": "caught",
- "registry_integrity": "ok"
+ "registry_integrity": "ok",
+ "archival_unavailable": 108
 }

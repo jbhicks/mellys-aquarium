@@ -1,0 +1,165 @@
+' Aquarium catalog + tuning tables (P2 extraction, 2026-11-15).
+' Moved verbatim (with their comments) from source/main.brs. BrightScript
+' resolves functions globally across source/*.brs, so call sites are unchanged.
+
+
+function fishFrames() as integer
+    ' studio fleet: 24-frame filming round (film art native 24f; smoother swim
+    ' gait than 12f). 24f at ~2.2Hz animPh law ~= 52 swaps/s - well above flicker
+    ' fusion for the swim gait.
+    return 24
+end function
+
+
+' Frame pacing floor, in ms. Measured 2026-11-09 on Melly's 3830X: fps sat at a
+' rock-steady 33.1 for 180 s with 12 fish at night - i.e. the loop was ASLEEP,
+' not busy, so this number (not the baked art) was the animation ceiling.
+' Why it matters more than the frame count: the sprite law advances
+' nFrames * cycleHz swaps/s, but only fps / cycleHz of those poses can reach the
+' screen - at 33 fps and a ~2.2 Hz stroke that is 15 of our 24 frames. At ~60
+' the whole baked cycle is shown, for zero extra art and zero extra RAM.
+' Everything in the update path is dt-scaled, so this changes smoothness only,
+' not speed. Do not "bake more frames" to chase smoothness while this is 30.
+function frameFloorMs() as integer
+    return 16
+end function
+
+
+' Depth buckets: scale of the native sprite, multiplicative tint toward the
+' water color (modulate), speed factor (parallax), base z, spawn weight %.
+' z (v0.8.0): far fish (8-13) swim behind the midground reef (15); mid and
+' near fish (21-34) in front of it but behind the foreground rocks (36+).
+function depthBuckets() as object
+    return [
+        { name: "near", scale: 1.22, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
+        { name: "mid", scale: 0.76, tint: &HDCEAF2FF, speed: 0.85, z: 22, weight: 35 },
+        { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 9, weight: 25 }
+    ]
+end function
+
+
+' Species catalog. Sprite sizes are baked into the sheets
+' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p).
+' speed is px/s at 720p (near bucket); group = fish per spawn [min, max]
+' (butterflies travel in pairs).
+'
+' v0.13.0 behavior traits (docs/ROADMAP.md has the table):
+'   size    1 small, 2 medium, 3 large (who can scare whom)
+'   threat  0..1, how scary it is to smaller/equal prey (0 = harmless)
+'   dash    true: makes the occasional short chase at a prey fish
+'   prey    true: veers away and speeds up near a threat
+'   aggr    0..1 aggression (dash rate, how long it chases)
+'   bold    0..1 bold fish linger near the reef and flee late; shy fish keep
+'           higher in open water and flee early
+'   school  0..1 cohesion with same species (0 = solitary)
+'   band    preferred depth [top, bottom] as a fraction of the screen height
+'   curious 0..1 chance of short pauses to hover / pick at things
+'   diet    drives feeding (v0.15): "herbivore..." grazes, "planktivore" picks
+'   terr    0..1 (optional, v0.16) territorial: claims and guards a reef zone
+function fishCatalog() as object
+    return [
+        { name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
+        { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14, night: true,
+          size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
+        { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
+        { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8, terr: 0.6,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.5, bold: 0.7, school: 0.0, band: [0.20, 0.68], curious: 0.3, diet: "herbivore (algae)" },
+        { name: "moorish idol", file: "moorish_idol", group: [1, 2], speed: [30, 45], weight: 9,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.4, school: 0.15, band: [0.15, 0.62], curious: 0.5, diet: "omnivore (sponges, algae)" },
+        { name: "humuhumu", file: "humuhumu", group: [1, 1], speed: [28, 42], weight: 9, terr: 0.9,
+          size: 2, threat: 0.45, dash: true, prey: false, aggr: 0.6, bold: 0.9, school: 0.0, band: [0.35, 0.76], curious: 0.8, diet: "carnivore (urchins, crabs)" },
+        { name: "raccoon butterfly", file: "raccoon_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore / omnivore" },
+        { name: "ornate butterfly", file: "ornate_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore (coral polyps)" },
+        { name: "saddle wrasse", file: "saddle_wrasse", group: [1, 1], speed: [70, 100], weight: 9, bottom: true,
+          size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
+        { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 7,
+          size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
+        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 7,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
+        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true, night: true,
+          size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
+    ]
+end function
+
+
+' Live species at once (each has one art set; retiring sets linger only
+' until their last fish swims off).
+function maxLiveSpecies() as integer
+    return 5
+end function
+
+
+function maxFish() as integer
+    return 16
+end function
+
+
+' ---------- tuning ----------
+
+' Seconds between edge spawns (a spawn may be a small group).
+function spawnDelay() as float
+    return 4.0 + Rnd(0) * 4.0
+end function
+
+
+' Fish lifetime before it heads for an edge.
+function fishLifetime() as float
+    return 50.0 + Rnd(0) * 50.0
+end function
+
+
+' Seconds between new species.
+function speciesDelay() as float
+    return 90.0 + Rnd(0) * 60.0
+end function
+
+
+' Species held out of the tank because their ART is not fit to ship. This is the
+' single place a species becomes live, so the gate lives here (same pattern as
+' creaturesEnabled for the placeholder eels).
+' spotfin: the fishcore GLB is a photogrammetry shell with no closed surface -
+' filmed through the studio rig it rasterises as a wireframe (5.2% of its own
+' silhouette; the open board task "spotfin GLB rework"). The painted fishcore
+' sheet that used to stand in is solid but carries an opaque water background,
+' i.e. exactly the box bug. One species short beats a transparent fish on screen.
+' Remove the entry when a closed solid mesh exists; the behaviour row stays.
+' 2026-11-12: EMPTY. The last entry, spotfin, shipped its closed loft rebuild
+' (photo-loft pipeline, topology probe 0% odd thick-rays, sheet fill 0.62-0.71
+' vs the photogrammetry ghost's 8.3%) - the holdout it was born from is gone.
+function speciesHeldOut(file as string) as boolean
+    held = []
+    for each h in held
+        if h = file then return true
+    end for
+    return false
+end function
+
+
+function visitorCatalog() as object
+    ' Empty on purpose (2026-11-13): no large visitor is at the fish line.
+    ' startVisit keeps the schedule harmless for an empty catalog.
+    return []
+end function
+
+
+' ---------- Phase 8: creature variety (bottom dwellers & slow life) ----------
+'
+' Creatures are resident tank life: they spawn at fixed spots (sand holes,
+' grass blades, rocks) and stay in the tank. Unlike visitors they do not
+' enter/exit edges; unlike fish they do not school or dash. They sway,
+' peek out of holes, and retract when predators pass close.
+' Art sheets live in images/creatures/<file>_r.png / _l.png.
+
+function creatureCatalog() as object
+    return [
+        { name: "garden eel", file: "garden_eel", frames: 4, fw: 110, fh: 66,
+          speed: 0.0, threat: 0.0, bottom: true, night: false,
+          peeking: true, retractWhenScared: true, colony: true,
+          weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,
+          emergeT: 3.0, hideT: 8.0, peekT: 2.0 },
+    ]
+end function

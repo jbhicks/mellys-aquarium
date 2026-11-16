@@ -953,5 +953,548 @@
    "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
    "status": "current"
   }
- }
+ },
+ "archival_unavailable": [
+  {
+   "file": "B-turn-achilles-can-f0.png",
+   "md5": "6c213b86ed16ac3fe937834adfed61e6",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achilles-can-f1.png",
+   "md5": "e634a8b4a032ebd82004ecedd43d21a1",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achilles-can-f2.png",
+   "md5": "438c491dfa99294e0ddd9c1820031233",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achilles-f0.png",
+   "md5": "9c34d851a26e34f94fd4b21e5a1687d6",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achilles-f1.png",
+   "md5": "2b93eca6814512bffe963f214e928e29",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achilles-f2.png",
+   "md5": "8c2a931a73b0320a306cd408aa55f222",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesm1-f0.png",
+   "md5": "0cd1b9bb87720610a11240aa5f5badc6",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesm1-f1.png",
+   "md5": "5fb0f80a34121686dc45f86f793ba6ed",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesm1-f2.png",
+   "md5": "ced37ba4b4d6b0edbc0e4e4157ca8a5f",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesv24-f0.png",
+   "md5": "6e574c0b90cf198bd9c6e0960f25de88",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesv24-f1.png",
+   "md5": "814f676f46d04af839fbea5d61e92fcd",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-achillesv24-f2.png",
+   "md5": "e0907f8b3495444dd09bfb34496c5850",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-f0.png",
+   "md5": "371242cb8d5ece753c375c94061ef6cf",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-f1.png",
+   "md5": "6d1b4516b9e3be042b544fa319214f45",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-f2.png",
+   "md5": "a26c65f39d3850b688abd951b67a166a",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i10b-f0.png",
+   "md5": "07c251098edde692394a4f11d452b474",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i10b-f1.png",
+   "md5": "2c6086480d44ae725801ddecada2cf68",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i10b-f2.png",
+   "md5": "d189ea8eefb270ee6aa9ccedce4ef6bd",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i5-f0.png",
+   "md5": "a9f778da445a06fb11b9f0176a74f868",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i5-f1.png",
+   "md5": "36584facf1ae9a84ecd6d0a74cedf6b2",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i5-f2.png",
+   "md5": "7ae81686420acc779330df831f6e59c1",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i9-f0.png",
+   "md5": "0007858a922f06c249ab370959308f7b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i9-f1.png",
+   "md5": "156879cb569a5c13013c0ea4a5ac49dd",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthias-i9-f2.png",
+   "md5": "6e9d715d2a4e2e5e5a66e8301032b9a4",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-cleanerv26-f0.png",
+   "md5": "c131b02277fde0a276e8b2ee2e9a84c9",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-cleanerv26-f1.png",
+   "md5": "1e1c0f3083adea7b3733fc949c38ee93",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-cleanerv26-f2.png",
+   "md5": "8f789473f13603809a32c79b9f121297",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-can-f0.png",
+   "md5": "54efaf98fd24fc5adfcfc82daa378cb9",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-can-f1.png",
+   "md5": "f163c477229dbf101dd46ef077fd80b0",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-can-f2.png",
+   "md5": "74728f57fdff9f4549416caf55f9ef18",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-f0.png",
+   "md5": "9fa98d6b27b11ce4a91bb33fccac8cb5",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-f1.png",
+   "md5": "f499732f5f1048a9cf7d150ae6895758",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convict-f2.png",
+   "md5": "0bdf09de5328758a9b0d325c9ed9c33c",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictm1-f0.png",
+   "md5": "c8046a2ccb6d96f106a7cc10468ca92e",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictm1-f1.png",
+   "md5": "824e959685c113eee8b5ac7d2134c4e5",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictm1-f2.png",
+   "md5": "186207aa8bd46201217a3cffa2113d24",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictv24-f0.png",
+   "md5": "562684244896f579b83eb717ab5d8aa9",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictv24-f1.png",
+   "md5": "c5721176539897bcb03789cecb86f19d",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-convictv24-f2.png",
+   "md5": "1c62fd2a5deda536d49573aafcd5cec0",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-f0.png",
+   "md5": "ad4bff8763d14a718891aef3aaa5393a",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-f1.png",
+   "md5": "c2a9b47e94a72d0836b8e30a74c1a319",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-f2.png",
+   "md5": "4721328f73c4074fcc714b86781e8565",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-i5-f0.png",
+   "md5": "145bca1d3b55ba69f863e7933d255b5d",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-i5-f1.png",
+   "md5": "eade2ac6688dc9a371e950cdf2d301ed",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-humuhumu-i5-f2.png",
+   "md5": "73dc6eee6978ae455caae15c0a00916d",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-f0.png",
+   "md5": "3ef189b6ace16e102a4c0fd6eeeb335e",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-f1.png",
+   "md5": "b4c853d62146d75658be12e45ec1cfd1",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-f2.png",
+   "md5": "429a37dce95a646a0268c66016a17647",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-i5-f0.png",
+   "md5": "2b940c2afb6984dd98ec8fd8f8db4978",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-i5-f1.png",
+   "md5": "df3fc342f2ef07b9cc1e6d48470729f0",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-moorish-i5-f2.png",
+   "md5": "f7550305a5487ac696ac28b3a7bd8649",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-f0.png",
+   "md5": "2717045fef913dad504daf2159c7f90b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-f1.png",
+   "md5": "8586a222f123b5218ddfc143f5c22e0b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-f2.png",
+   "md5": "0f2d3b98a1707f6c4d307059dc2310af",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-i5-f0.png",
+   "md5": "82a081469b4d4f78c4de2cf3cb962aa5",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-i5-f1.png",
+   "md5": "c3e68f75046be28c1111c45df84fb7d8",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ornate-i5-f2.png",
+   "md5": "d49aaf948e5085a37e988e8eb0aa8e65",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-f0.png",
+   "md5": "fcbb7045ef208faa328580c130ecc349",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-f1.png",
+   "md5": "6f527f7e7e317912250ccff9225cc79e",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-f2.png",
+   "md5": "6e087be0744d04581c223a24293015d8",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-i5-f0.png",
+   "md5": "a1bfef59ab433175eab4885fc448a655",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-i5-f1.png",
+   "md5": "ea1f28a57ee540bb9a2330a4a4d34191",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-parrot-i5-f2.png",
+   "md5": "e794511654b7f2c36249a17fa29d163c",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-puffv25-f0.png",
+   "md5": "52f6f7cccd3652edfc397f646a56ea72",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-puffv25-f1.png",
+   "md5": "2043d404be144b90f62da9041c358711",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-puffv25-f2.png",
+   "md5": "d2658f5ad0f3da031d052eef9af3ba8b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-f0.png",
+   "md5": "fd02eb83131373096a6dc662446296ab",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-f1.png",
+   "md5": "620b4e01f5360ec1fc5956d216e79df6",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-f2.png",
+   "md5": "9a9920d958a8a29f5b0d198f05c5c43f",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-i5-f0.png",
+   "md5": "50a5f0958036561d95e0c439f91369ba",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-i5-f1.png",
+   "md5": "8d159094b1ad64f7f9fd5c3859abb4a5",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-raccoon-i5-f2.png",
+   "md5": "7c5ad550682f0c821da7e92ba576ec67",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-f0.png",
+   "md5": "27cd2df538ef904e097a903b839f78e3",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-f1.png",
+   "md5": "4d9b99decc392575bf5876cb26b653b9",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-f2.png",
+   "md5": "e3c6c87ee4b26465c5a5e72e654dd5ae",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-i5-f0.png",
+   "md5": "2a351ae4ae7ea83e617a17ba19e7da96",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-i5-f1.png",
+   "md5": "36fce0836db61fecb5beac01f8a7a007",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-saddle-i5-f2.png",
+   "md5": "8b8a27ba66a129e2187685228955d549",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can-f0.png",
+   "md5": "20896ee0f296c1d1ac3970d6d897d741",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can-f1.png",
+   "md5": "5dde3eda0cea5cc07ed40531ab0165b1",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can-f2.png",
+   "md5": "a8b9e3159be72e677face359acdf5793",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can2-f0.png",
+   "md5": "cbcd10c7e0201016099f387f5838bb92",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can2-f1.png",
+   "md5": "ff9d9a3483eba4a858831bae34a5ad4b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can2-f2.png",
+   "md5": "955e5b3e78d9755c3b0fd25aaae1e389",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can3-f0.png",
+   "md5": "cbcd10c7e0201016099f387f5838bb92",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can3-f1.png",
+   "md5": "ff9d9a3483eba4a858831bae34a5ad4b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-can3-f2.png",
+   "md5": "955e5b3e78d9755c3b0fd25aaae1e389",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-f0.png",
+   "md5": "aaaba066f0dcddd9f4d41bba57ffe053",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-f1.png",
+   "md5": "9e7eddfbcae56707ebae646dca00a465",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfin-f2.png",
+   "md5": "25a0c44e3ad4ea703431d3912a6ccdd7",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfinv24b-f0.png",
+   "md5": "4fc2a2ddea25a26c1cac85e5601f3566",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfinv24b-f1.png",
+   "md5": "061f3e7d45fedab76d4db5644d9a1196",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-spotfinv24b-f2.png",
+   "md5": "31fba53a4205fb051a414fae9b21c84b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-can-f0.png",
+   "md5": "f383e84a0028e3812def7206078efbe2",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-can-f1.png",
+   "md5": "11cc91e452b8bf980dec6a21c359dd73",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-can-f2.png",
+   "md5": "ea360f9275e32f363f2dc94fa19929ea",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-f0.png",
+   "md5": "f5d496671915bebe7e88545f8354ae90",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-f1.png",
+   "md5": "2ac24e121d5e10ac729d8e544a98c563",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellow-f2.png",
+   "md5": "8e5fda5831118bd692aadb5742009e2a",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellowv24-f0.png",
+   "md5": "94197d70cdf84eeebad3b6d65d245b81",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellowv24-f1.png",
+   "md5": "918ea70645cf601c4d470d271fa02d8a",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-yellowv24-f2.png",
+   "md5": "1503a4edfa5d14d9eaa17f221875373c",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytpremorph-f0.png",
+   "md5": "59dc3fb03139ef8baac104b5c0654a9b",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytpremorph-f1.png",
+   "md5": "b1da4188d65cce9ce7044b2e79bb8bcb",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytpremorph-f2.png",
+   "md5": "f615d7b0353edf91a40d327cf6bea095",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytsnoutv1-f0.png",
+   "md5": "3893731c0444e6c8bf971bc55266bf57",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytsnoutv1-f1.png",
+   "md5": "b9c7997378fc8b6d1287c0cd8ae1424a",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-ytsnoutv1-f2.png",
+   "md5": "ce25b0525b0172ff65fdfdd23e569333",
+   "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  }
+ ],
+ "archival_note": "2026-11-15: 108 of 114 registered B-turn provenance negatives were git-ignored temp evidence on the source machine and did not transfer. Declared unavailable, not silently passed: the gate reports prov=archival and still runs parity + the synthetic control."
 }
