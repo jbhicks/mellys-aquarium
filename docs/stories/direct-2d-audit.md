@@ -181,6 +181,43 @@ cutout with the opaque fringe | the resulting 90×70 cell).
 3. a different audited species (Hawaiian green chromis *Chromis vanderbilti* is
    the next candidate and is usually shot against open water).
 
+## Third candidate — pyramid butterflyfish (*Hemitaurichthys polylepis*)
+
+- **Taxonomy first:** the palette story called this "*Chaetodon auriga*", which
+  is the threadfin butterflyfish; the pyramid is *Hemitaurichthys polylepis*.
+  The corrected taxon is what was sourced.
+- **Reference:** `tools/fish-photo/src/pyramid_butterflyfish_zerpe.jpg`
+  (2398×1799 stored at 1600×1200), Commons "Pyramid butterflyfish
+  (Hemitaurichthys polylepis) (49605552652).jpg", **Rickard Zerpe, CC BY 2.0**.
+  The Hawaiian PMNM frames (Public domain, French Frigate Shoals) are schools:
+  two crops were measured and both overlap a neighbour or run off-frame, so the
+  single-specimen Zerpe frame was adopted and the Hawaiian frames recorded as the
+  fallback if a Hawaiian-locality cut is ever needed.
+- **Cutout:** 1158×775, fill-of-bbox **0.724**, 1592 enclosed holes (0.18%,
+  filled by `--fill-holes`), no edge contact. Core: saturation 0.302, white
+  65.0%, orange 27.9%, dark 4.0% — the species' white body with orange
+  dorsal/anal and darker face.
+- **Sheets** (`FRAME['pyramid_butterfly'] = (105, 85)`, `style(TAIL)`,
+  `--frames 24 --fill-holes --turn`): swim 2520×85, **24 distinct cells**,
+  L/R mirror **24/24**, no border contact, gate-law holes **0**, fill
+  **0.721–0.749** (the upper end of the 0.4–0.75 band); turn 28/58/85° content
+  **83×66 / 50×66 / 22×66**, mirror 3/3, tone **0.965 / 0.936 / 0.914**.
+- **Gates** (`fish_gate.py pyramid_butterfly --photo --skip-zip`, candidate
+  installed and packaged): finattr/axis/eyefacing/facing/gait/idmarks/holes/
+  sholes **PASS** (clean sheets 2/2); `pigment` **PASS** (photo head-dark 0.252
+  vs sheet 0.280, keep 111%, ncc 0.89); `landmarks` **PASS** (ncc 0.89).
+- **A gate limit worth naming:** the `photo` tone row reads "genuinely WASHED"
+  (sheet 119 vs photo 159) with a fitted g of **16.68**, ends ratio excluded and
+  a 20% glare mask. That verdict is void, not evidence: the reference is a
+  near-black studio frame, so its luminance distribution is dominated by
+  background. The direct check that matters for a photo-derived sprite is
+  cutout → sheet tone: **153.5 → 153.0 luma (−0.3%)**, i.e. tone-faithful by
+  construction. The same caveat applies to any studio-background reference.
+- **`topology` SKIP (no GLB)**, **`tank` N/A** (no studio capture) — the two
+  stages this route cannot run.
+- **Not promoted:** not in `images/fish/` or the runtime catalog; `zip_verify_art`
+  stays 56 checked / 0 dead art.
+
 ## Reference acceptance — key feasibility added
 
 The milletseed round and this rejection add one criterion to the law above:

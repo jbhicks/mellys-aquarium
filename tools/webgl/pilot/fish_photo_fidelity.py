@@ -48,7 +48,8 @@ FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv
 CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_idol',
            'humuhumu', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
            'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse',
-           'milletseed_butterfly']
+           'milletseed_butterfly',
+           'pyramid_butterfly']
 # species whose art legitimately has no photo in this repo (borrowed skins, or a
 # subject photographed elsewhere) - listed, not silently skipped
 # 2026-11-10 correction: cleaner_wrasse's entry here was STALE - tools/fish-photo/src/cleaner_wrasse.jpg
@@ -60,7 +61,8 @@ NO_PHOTO = {}
 # fish_tank_fidelity.PHOTO_FOR; added 2026-11-12 - the spotfin loft round found
 # this table blind to its photo because the adopted ref is spotfin_butterflyfish.jpg)
 PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish_jacobson',
-               'milletseed_butterfly': 'milletseed_butterflyfish_irvine'}
+               'milletseed_butterfly': 'milletseed_butterflyfish_irvine',
+               'pyramid_butterfly': 'pyramid_butterflyfish_zerpe'}
 # ^ retargeted 2026-11-14 (v0.25.24): the spotfin reference is now the adopted
 # CC BY 4.0 Jacobson-325 photo (lineage: tools/fish-3d/CREDITS.md). The old
 # value 'spotfin_butterflyfish' was the Cuba GPL frame the round measured as a

@@ -152,6 +152,18 @@ blockers and operational debt:
    individual, an explicit manual mask, or the next audited species (Hawaiian
    green chromis).
    *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
+
+   **Pyramid butterflyfish candidate (2026-11-16):** taxon corrected
+   (*Chaetodon auriga* → *Hemitaurichthys polylepis*); reference adopted
+   (Commons, Rickard Zerpe, CC BY 2.0; the Hawaiian PMNM frames are schools that
+   cannot be isolated, recorded as fallback). Cutout 1158×775, fill 0.724, no
+   edge contact. Sheets in the raccoon's 105×85 cell: 24 distinct swim cells,
+   mirror 24/24, fill 0.721–0.749; turn 83/50/22 px, tone 0.965/0.936/0.914.
+   Gates: pigment PASS (head-dark 0.252 vs 0.280, keep 111%, ncc 0.89),
+   landmarks PASS, clean sheets 2/2; `topology` SKIP and `tank` N/A as for every
+   direct-2D species. The `photo` tone row reports "washed" with a fitted
+   g = 16.68 and excluded ends — **void** for a near-black studio reference;
+   cutout→sheet luma 153.5→153.0 (−0.3%) is the meaningful check. Not promoted.
 4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
    `python tools/check_all.py` runs preflight + caustics + floor + studio asset
    audit + zip-art (quick, measured 5/5 PASS, exit 0); `--full` adds

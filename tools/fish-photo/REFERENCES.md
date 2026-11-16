@@ -105,6 +105,24 @@ terms first.
 |---|---|---|---|---|
 | `spotfin_butterflyfish_jacobson.jpg` | [Chaetodon ocellatus 325258505.jpg](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) | CC BY 4.0 | Pauline Walsh Jacobson | adopted 2026-11-14: normally-pigmented reference; the previous gate photo (Cuba, GPL) measured as a washed-out individual (see `tools/fish-3d/CREDITS.md` lineage) |
 
+## Pyramid butterflyfish (2026-11-16, `tools/fish-photo/src/pyramid_butterflyfish_zerpe.jpg`)
+
+Taxon corrected first: the palette story listed "pyramid butterflyfish *Chaetodon
+auriga*", which is the threadfin butterflyfish. The pyramid is
+***Hemitaurichthys polylepis*** (Hawaiian and Indo-Pacific).
+
+Commons survey (25 files): the Hawaiian PMNM frames (Public domain, French
+Frigate Shoals) are schools where every individual overlaps another or runs off
+the frame — two crops were tried and both failed the isolation check; the Huang
+close-up is cropped mid-body; the Bunaken/600 px frames are too small or
+reef-backed. Adopted the Zerpe frame: a single complete specimen on near-black
+water, which keys cleanly. Provenance: Raja Ampat (same species; the Hawaiian
+frames are the documented fallback if a Hawaiian-locality cut is ever required).
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `pyramid_butterflyfish_zerpe.jpg` | [Pyramid butterflyfish (Hemitaurichthys polylepis) (49605552652).jpg](https://commons.wikimedia.org/wiki/File:Pyramid_butterflyfish_(Hemitaurichthys_polylepis)_(49605552652).jpg) | CC BY 2.0 | Rickard Zerpe | adopted 2026-11-16: 2398×1799, stored 1600×1200; cutout 1158×775 fill 0.724, 0.18% holes, no edge contact |
+
 ## Milletseed butterflyfish (2026-11-15, `tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`)
 
 First **Hawaiian-endemic** direct-2D candidate (*Chaetodon miliaris*; the audit in

@@ -64,7 +64,7 @@ the pigment gates pass it happily because art and reference agree).
 | small green/cyan body | **green chromis** (*Chromis viridis*) / blue-green chromis (*C. punctipinnis*) | cyan-green body, yellow-green tail | direct-2D cutout |
 | small green with bars | **Pacific sergeant** (*Abudefduf vaigiensis*) | olive-green with dark bars | use the Hawaiian *A. abdominalis* — **blocked at the source** (2026-11-15): no Commons candidate keys cleanly, see [Direct-2D audit](direct-2d-audit.md) |
 | small blue-green + yellow | **goldbelly damsel** (*Pomacentrus auriventris*) | blue-green back, yellow belly | direct-2D cutout |
-| white with orange/blue | **pyramid butterflyfish** (*Chaetodon auriga*) | white with orange and blue marks | direct-2D cutout |
+| white with orange/blue | **pyramid butterflyfish** (*Hemitaurichthys polylepis*) — the earlier "*C. auriga*" was a mis-ID (that is the threadfin butterflyfish) | white with orange and blue marks | direct-2D cutout — **reference adopted 2026-11-16** (CC BY 2.0), candidate built and gated, see [Direct-2D audit](direct-2d-audit.md) |
 | yellow/black Hawaii endemic | **milletseed butterflyfish** (*Chaetodon miliaris*) | yellow with black bars | direct-2D cutout — **reference adopted 2026-11-15** (CC BY 4.0), candidate built and gated, see [Direct-2D audit](direct-2d-audit.md) |
 | magenta | banded anthias / pink maomao | pink-magenta | 3D loft if a clean side-on photo exists |
 
