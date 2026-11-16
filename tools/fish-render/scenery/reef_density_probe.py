@@ -9,6 +9,13 @@ describe the geometry the game actually gets.
 Metrics per band (output px, 1280x720 staging):
   cover_frac   share of columns whose silhouette has any solid pixel
   max_gap_px   widest run of columns with no solid reef
+  sand_cover   share of columns where the band has material in the 24 rows above
+               the sand's own top edge in that column (the "silhouette coverage of
+               the sand line" the story asks for). The sand edge comes from the
+               shipped sand_floor.png, so this is measured against the real floor,
+               not a guessed row: the floor's top varies by column.
+  sand_gap_px  widest run of columns with no band material above the sand edge -
+               bare sand meeting open water, the defect this metric exists for
   elements     objects placed in the band
   repeats      pairs of elements whose normalised silhouettes match at IoU >= 0.90
                (the law is "no band may contain two objects with the same
@@ -17,8 +24,8 @@ Metrics per band (output px, 1280x720 staging):
                individual; listed for the eye, not counted as clones
 
 Usage: python reef_density_probe.py [--write-baseline]
-Exit 0 iff the baseline laws hold: no repeated silhouettes, and cover/gap within
-the recorded baseline (gap may improve; it may not regress).
+Exit 0 iff the baseline laws hold: no repeated silhouettes, and cover/gap/sand-line
+coverage within the recorded baseline (a gap may improve; it may not regress).
 """
 import argparse
 import json
@@ -47,6 +54,63 @@ SUSPECT_IOU = 0.80
 GRID = 64
 
 
+SCENE = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'scenery'))
+
+
+def sand_top():
+    """First opaque row of the shipped sand per column (screen rows), or None.
+
+    The floor asset starts at manifest y (532); its own top edge wanders by
+    column, which is why "the sand line" has to be read from the floor rather
+    than assumed to be one row.
+    """
+    from PIL import Image
+    path = os.path.join(SCENE, 'sand_floor.png')
+    man = os.path.join(SCENE, 'manifest.json')
+    if not (os.path.exists(path) and os.path.exists(man)):
+        return None
+    y0 = json.load(open(man))['layers']['sand_floor']['y']
+    a = np.asarray(Image.open(path).convert('RGBA'))[..., 3] > 128
+    top = np.full(a.shape[1], -1, np.int32)
+    for c in range(a.shape[1]):
+        rows = np.nonzero(a[:, c])[0]
+        if len(rows):
+            top[c] = y0 + rows[0]
+    return top
+
+
+def sand_line_cover(lay, top, window=24):
+    """Band material in the `window` rows above the sand edge, per column."""
+    if top is None:
+        return None, None
+    A = lay.A.reshape(lay.h, lay.ss, lay.w, lay.ss).mean(axis=(1, 3))   # output res
+    h, w = A.shape
+    covered = np.zeros(w, bool)
+    for c in range(w):
+        t = top[c] if c < len(top) else -1
+        if t < 0:
+            continue
+        r1 = min(h, t - lay.oy)                 # band row of the sand edge
+        r0 = max(0, r1 - window)
+        if r1 > r0:
+            covered[c] = bool((A[r0:r1, c] > 0.5).any())
+    span = np.nonzero(A.max(axis=0) > 0.5)[0]
+    if not len(span):
+        return None, None
+    seg = covered[span.min():span.max() + 1]
+    frac = float(seg.mean())
+    runs, run = [], 0
+    for v in seg:
+        if v:
+            if run:
+                runs.append(run); run = 0
+        else:
+            run += 1
+    if run:
+        runs.append(run)
+    return round(frac, 4), float(max(runs) if runs else 0)
+
+
 def silhouette(mask):
     """Normalised 64x64 silhouette of one element (aspect kept, centred)."""
     from PIL import Image
@@ -64,11 +128,16 @@ def silhouette(mask):
     return a
 
 
-def measure(lay):
+def measure(lay, top=None):
     A = lay.A
     solid = A > 0.5
     cols = solid.any(axis=0)
-    cover = float(cols.mean())
+    # Measure inside the band's OWN span. A band narrower than the frame (mid is
+    # 1003 px wide) otherwise counts all the columns it can never cover as a gap:
+    # that read "max gap 240 px" for what is really its right edge at x=1040.
+    span = np.nonzero(cols)[0]
+    cover = float(cols[span.min():span.max() + 1].mean()) if len(span) else 0.0
+    cols = cols[span.min():span.max() + 1] if len(span) else cols
     runs, run = [], 0
     for c in cols:
         if c:
@@ -93,7 +162,9 @@ def measure(lay):
                 repeats += 1
             elif iou >= SUSPECT_IOU:
                 suspect += 1
+    scover, sgap = sand_line_cover(lay, top)
     return dict(cover_frac=round(cover, 4), max_gap_px=round(max_gap, 1),
+                sand_cover=scover, sand_gap_px=sgap,
                 elements=len(lay.items), repeats=repeats, suspect=suspect,
                 worst_pair_iou=round(worst, 3))
 
@@ -103,12 +174,18 @@ def main():
     ap.add_argument('--write-baseline', action='store_true')
     a = ap.parse_args()
     got = {}
+    top = sand_top()
+    if top is None:
+        print('WARN: no shipped sand_floor/manifest - sand-line coverage skipped')
     for name, fn in BANDS:
-        got[name] = measure(fn())
+        got[name] = measure(fn(), top)
         m = got[name]
-        print('%-9s cover %.3f  max gap %5.1f px  elements %2d  clones %d  suspect %d  worst IoU %.2f'
-              % (name, m['cover_frac'], m['max_gap_px'], m['elements'], m['repeats'],
-                 m['suspect'], m['worst_pair_iou']))
+        print('%-9s cover %.3f  max gap %5.1f px  sand-line %s  worst bare run %s  elements %2d'
+              '  clones %d  suspect %d  worst IoU %.2f'
+              % (name, m['cover_frac'], m['max_gap_px'],
+                 '%.3f' % m['sand_cover'] if m['sand_cover'] is not None else 'n/a',
+                 '%5.1f px' % m['sand_gap_px'] if m['sand_gap_px'] is not None else 'n/a',
+                 m['elements'], m['repeats'], m['suspect'], m['worst_pair_iou']))
 
     fails = [n for n, m in got.items() if m['repeats'] > 0]
     for n in fails:
@@ -132,6 +209,13 @@ def main():
         if m['max_gap_px'] > b['max_gap_px'] + 4:
             fails.append(n); print('FAIL %s: max gap %.1f px > baseline %.1f px'
                                    % (n, m['max_gap_px'], b['max_gap_px']))
+        if b.get('sand_cover') is not None and m.get('sand_cover') is not None:
+            if m['sand_cover'] < b['sand_cover'] - 0.005:
+                fails.append(n); print('FAIL %s: sand-line cover %.3f < baseline %.3f'
+                                       % (n, m['sand_cover'], b['sand_cover']))
+            if m['sand_gap_px'] > b['sand_gap_px'] + 4:
+                fails.append(n); print('FAIL %s: bare sand run %.1f px > baseline %.1f px'
+                                       % (n, m['sand_gap_px'], b['sand_gap_px']))
     print('reef density: %s' % ('ALL PASS' if not fails else 'FAIL: ' + ', '.join(sorted(set(fails)))))
     return 1 if fails else 0
 

@@ -2,30 +2,38 @@
  "bg_reef": {
   "cover_frac": 1.0,
   "max_gap_px": 0.0,
+  "sand_cover": 0.9594,
+  "sand_gap_px": 32.0,
   "elements": 48,
-  "repeats": 3,
-  "suspect": 71,
-  "worst_pair_iou": 0.907
+  "repeats": 0,
+  "suspect": 42,
+  "worst_pair_iou": 0.893
  },
  "mid_reef": {
-  "cover_frac": 0.6982,
-  "max_gap_px": 240.0,
-  "elements": 17,
-  "repeats": 1,
-  "suspect": 4,
-  "worst_pair_iou": 0.91
+  "cover_frac": 0.998,
+  "max_gap_px": 1.7,
+  "sand_cover": 0.0608,
+  "sand_gap_px": 804.0,
+  "elements": 19,
+  "repeats": 0,
+  "suspect": 6,
+  "worst_pair_iou": 0.844
  },
  "fg_left": {
-  "cover_frac": 0.6762,
-  "max_gap_px": 136.0,
+  "cover_frac": 1.0,
+  "max_gap_px": 0.0,
+  "sand_cover": 0.4542,
+  "sand_gap_px": 155.0,
   "elements": 8,
   "repeats": 0,
   "suspect": 0,
   "worst_pair_iou": 0.8
  },
  "fg_right": {
-  "cover_frac": 0.8628,
-  "max_gap_px": 59.0,
+  "cover_frac": 1.0,
+  "max_gap_px": 0.0,
+  "sand_cover": 0.7143,
+  "sand_gap_px": 99.0,
   "elements": 8,
   "repeats": 0,
   "suspect": 0,

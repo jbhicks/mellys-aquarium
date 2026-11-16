@@ -205,6 +205,38 @@ and it still reads as props rather than reef.
    `caustics_gate` **ALL LAWS PASS**, `check_all` quick **9/9**. Review A/B:
    `evidence/reef/reef05_farband_ab.png`.
 
+   **Sand-line coverage + the next defect (2026-11-16, second pass).** The probe
+   now also reports, per band, `sand_cover` (share of columns with band material
+   in the 24 rows above the sand's own top edge, read from the shipped
+   `sand_floor.png`, not a guessed row) and `sand_gap_px` (the widest run of bare
+   columns above that edge). Two metrics bugs were found and fixed while adding
+   it: coverage counted columns outside the band's own span (mid is 1003 px wide,
+   so its right edge read as a "240 px gap" — the real hole was 107 px), and the
+   gap now runs inside the span.
+
+   | band | span cover | max gap | sand_cover | bare run |
+   |---|---|---|---|---|
+   | bg_reef | 1.000 | 0 px | 0.959 | 32 px |
+   | mid_reef | 0.998 | 1.7 px | 0.061 | 804 px |
+   | fg_left | 1.000 | 0 px | 0.454 | 155 px |
+   | fg_right | 1.000 | 0 px | 0.714 | 99 px |
+
+   `sand_cover` reads low for mid **by construction**: that band stands in front
+   of the sand, so its mass is *below* the seam and the 24 rows above it are
+   mostly open water (the cross-seam share is 0.086). It is a descriptor, not a
+   defect — the defect the numbers did point at was a genuine one: the mid band
+   had **no material at all for x 590–697**, a 108 px vertical slot from row 470
+   to 720 where the far band showed through the midground. Fixed with one low
+   gallery rock (126×86 at 590,606) and a small lobe (94×52 at 606,588): span
+   cover **0.891 → 0.998**, max gap **107.3 → 1.7 px**, clones still 0. Promoted
+   (`mid_reef.png` + `bg_reef.png` rebuilt, manifest refreshed); mid determinism
+   **0 px**, `floor_gate` **10/10**, `caustics_gate` ALL LAWS PASS, `check_all`
+   quick **9/9**. A/B: `evidence/reef/reef05_mid_gap_ab.png`.
+
+   Next by the numbers: `fg_left`'s 155 px bare stretch at the sand line (its
+   frame covers 45% of its own span above the seam) — an art call, since the
+   foreground frame's job is to anchor that corner.
+
    **Recorded gap — the sand floor cannot be rebuilt (measured 2026-11-16).**
    `determinism_check.py --floor` now reports it every run: the shipped
    `sand_floor.png` is **not reproducible** from the current code.

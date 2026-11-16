@@ -133,6 +133,13 @@ def build_mid():
     else:
         a(E.montipora(150, 85, 3, 28, palette=('#7e5a40', '#cfae8a')), 700, 590, base=12, settle=24)
     a(E.pencil_urchin(50, 3, 30), 780, 668, base=3)
+    if DENSITY_ON:
+        # REEF-05 (2026-11-16): the structural band had NO material at all for
+        # x 590-697 (a 108 px vertical slot from row 470 to 720 - the far band
+        # showed through the midground). One low gallery rock + a small lobe
+        # closes it without changing the skyline; REEF_DENSITY=0 = old bytes.
+        a(K.reef_rock(126, 86, 3, 61, crust=0.5, turf=0.45), 590, 606, fog=0.35)
+        a(E.lobe_coral(94, 52, 3, 62), 606, 588, fog=0.28, base=10, settle=14)
     # cluster C
     a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
     a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=18)
