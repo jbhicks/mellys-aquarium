@@ -65,7 +65,7 @@ the pigment gates pass it happily because art and reference agree).
 | small green with bars | **Pacific sergeant** (*Abudefduf vaigiensis*) | olive-green with dark bars | direct-2D cutout |
 | small blue-green + yellow | **goldbelly damsel** (*Pomacentrus auriventris*) | blue-green back, yellow belly | direct-2D cutout |
 | white with orange/blue | **pyramid butterflyfish** (*Chaetodon auriga*) | white with orange and blue marks | direct-2D cutout |
-| yellow/black Hawaii endemic | **milletseed butterflyfish** (*Chaetodon miliaris*) | yellow with black bars | direct-2D cutout |
+| yellow/black Hawaii endemic | **milletseed butterflyfish** (*Chaetodon miliaris*) | yellow with black bars | direct-2D cutout — **reference adopted 2026-11-15** (CC BY 4.0), candidate built and gated, see [Direct-2D audit](direct-2d-audit.md) |
 | magenta | banded anthias / pink maomao | pink-magenta | 3D loft if a clean side-on photo exists |
 
 Not to be adopted without an explicit ruling: Indo-Pacific lookalikes that are

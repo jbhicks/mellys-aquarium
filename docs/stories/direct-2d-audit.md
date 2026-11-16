@@ -105,6 +105,50 @@ installed and packaged): exit 0, `clean sheets 26/26`, `holes (sheet space)
 Candidate pair: `tools/webgl/shots/direct2d/` and `evidence/direct2d/`
 (`spotfin_r/_l`, `turn_spotfin_r/_l`). **Not promoted.**
 
+## Second candidate — milletseed butterflyfish (Hawaiian endemic)
+
+- **Reference:** `tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`
+  (1500×976 crop of a 2048×1463 frame), Commons
+  "Chaetodon miliaris 502143413.jpg" by **Thomas Irvine, CC BY 4.0**.
+  Rejected alternatives from the same category survey: `…343604213.jpg` (cello,
+  CC BY 4.0) keyed the reef into the matte (background reef projected onto the
+  fish↔background line; opaque grey blobs around the body), and the CC BY-SA
+  Seattle Aquarium frames would carry ShareAlike into the derivative art.
+- **Cutout:** 1459×887, fill-of-bbox **0.693**, **0 holes**, **no edge contact**.
+  Pigment audit of the cutout core: mean saturation **0.693**, yellow-share
+  **0.732**, dark-share 0.013 — a vividly pigmented individual, unlike the
+  washed-out spotfin reference.
+- **Sheets** (`FRAME['milletseed_butterfly'] = (105, 85)`, the raccoon
+  butterfly's disc-body cell, `style(TAIL)`, `--frames 24 --fill-holes --turn`):
+  - swim 2520×85, **24 distinct cells**, L/R mirror **24/24**, no border
+    contact, fill **0.679–0.714**, gate-law holes (α≤8) **0**;
+  - turn 3 cells 28/58/85°, content **84×60 / 50×60 / 22×60**, byte-exact
+    mirror 3/3, no edge, gate-law holes 0, tone **0.967 / 0.942 / 0.934** of
+    swim cell 0 (inside the 0.85–1.07 law).
+- **Gates** (`fish_gate.py milletseed_butterfly --photo --skip-zip`, candidate
+  installed and packaged):
+  - `finattr`, `axis`, `eyefacing`, `facing`, `gait`, `idmarks`, `holes`,
+    `sholes` **PASS** (clean sheets 2/2, sheet-space holes 0 fail);
+  - `pigment` **PASS** — photo head-dark 0.181 vs sheet 0.181, keep **100%**
+    (registration ncc 0.96);
+  - `landmarks` **PASS** — ncc 0.96; band keep 86%, rear-dorsal keep 267%,
+    rear-ventral keep 110%;
+  - `photo` tone — sheet 155 vs photo 150, **ratio 0.93**, flagged "genuinely
+    crushed after our own grade is removed" (the same review flag the shipped
+    humuhumu / raccoon / puffer rows carry);
+  - `topology` **SKIP (no GLB)** — a direct-2D species has no 3D model;
+  - `tank` **FAILED (no shot)** — the stage needs a studio J capture of the
+    species, which cannot exist without a GLB. Reported as N/A-by-construction,
+    **not** a pass; it is the one stage that cannot run for this route.
+- **Registration:** the species was added to `fish_photo_fidelity.CATALOG` and
+  `PHOTO_ALIAS` (`milletseed_butterfly → milletseed_butterflyfish_irvine`) so
+  the pigment/landmark/photo laws actually measure it instead of skipping "no
+  photo". Absent art produces no row, so the shipped fleet is unaffected.
+- **Montage:** `/tmp/opencode/milletseed_candidate.png` and the shared drive
+  (reference | swim frames 0–5 | turn cells).
+- **Not promoted:** not in `images/fish/`, not in the runtime catalog, so
+  `zip_verify_art` stays at 56 checked / 0 dead art.
+
 ## Next (not done)
 
 1. Eye review of the candidate pair, then promote (byte swap) or reject.

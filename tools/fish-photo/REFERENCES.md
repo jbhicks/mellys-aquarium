@@ -105,6 +105,19 @@ terms first.
 |---|---|---|---|---|
 | `spotfin_butterflyfish_jacobson.jpg` | [Chaetodon ocellatus 325258505.jpg](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) | CC BY 4.0 | Pauline Walsh Jacobson | adopted 2026-11-14: normally-pigmented reference; the previous gate photo (Cuba, GPL) measured as a washed-out individual (see `tools/fish-3d/CREDITS.md` lineage) |
 
+## Milletseed butterflyfish (2026-11-15, `tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`)
+
+First **Hawaiian-endemic** direct-2D candidate (*Chaetodon miliaris*; the audit in
+`docs/stories/direct-2d-audit.md` rejected the palette table's non-Hawaiian
+lookalikes before sourcing). Side-on, nose right, level, fins intact; keyed to
+cutout 1459×887, fill 0.693, 0 holes, no edge contact; core saturation 0.693 and
+73% yellow-share (a vivid individual, the opposite of the washed-out spotfin
+case).
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `milletseed_butterflyfish_irvine.jpg` | [Chaetodon miliaris 502143413.jpg](https://commons.wikimedia.org/wiki/File:Chaetodon_miliaris_502143413.jpg) | CC BY 4.0 | Thomas Irvine | adopted 2026-11-15: flat blue background, complete silhouette, 1500×976 crop (from 2048×1463) |
+
 ## Rare visitors (v0.17.0, `tools/fish-photo/visitors/src/`)
 
 These titles were recorded when the visitors were made (`visitors/README.md`), so they are certain.

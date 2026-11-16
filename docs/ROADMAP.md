@@ -126,6 +126,17 @@ blockers and operational debt:
    byte-exact mirror, no edge/holes, tone 0.965/0.938/0.923; `fish_gate
    --photo` exit 0 on the final pair. The audit corrects non-Hawaiian/
    misidentified palette candidates before sourcing. Not promoted.
+
+   **Second candidate (2026-11-15):** the first **Hawaiian-endemic** reference is
+   adopted — milletseed butterflyfish *Chaetodon miliaris* (Commons, Thomas
+   Irvine, CC BY 4.0; lineage in `tools/fish-photo/REFERENCES.md`). Cutout
+   1459×887 fill 0.693, 0 holes, no edge contact, core saturation 0.693 (vivid);
+   sheets in the raccoon's 105×85 cell: 24 distinct swim cells, mirror 24/24,
+   fill 0.679–0.714; turn 84/50/22 px, tone 0.967/0.942/0.934. Gates: pigment
+   PASS (head-dark keep 100%, ncc 0.96), landmarks PASS, clean sheets 2/2,
+   holes 0; `topology` SKIP (no GLB) and `tank` N/A (no studio capture) — the
+   two stages that structurally cannot run for a direct-2D species. Not
+   promoted.
    *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
 4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
    `python tools/check_all.py` runs preflight + caustics + floor + studio asset

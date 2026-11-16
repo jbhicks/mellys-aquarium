@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # on-screen frame size (px, 720p) of the near/native depth bucket: identical to the v0.9.0 sheets
 FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115, 72),
          'raccoon_butterfly': (105, 85), 'ornate_butterfly': (100, 81), 'saddle_wrasse': (130, 51),
+         'milletseed_butterfly': (105, 85),   # v0.25.28 direct-2D candidate (Hawaiian endemic, same disc body as the raccoon)
          'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
          'convict_tang': (100, 68), 'achilles_tang': (110, 73),
          'cleaner_wrasse': (52, 17),
@@ -33,6 +34,7 @@ SPECIES = {
     'moorish_idol': style(TAIL, amp=0.022, ped=0.74),
     'humuhumu': style(TAIL, amp=0.022, flutter=0.010),
     'raccoon_butterfly': style(TAIL),
+    'milletseed_butterfly': style(TAIL),
     'ornate_butterfly': style(TAIL),
     'convict_tang': style(TAIL),
     'achilles_tang': style(TAIL),
