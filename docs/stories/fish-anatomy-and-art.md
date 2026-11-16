@@ -178,10 +178,17 @@ required failing controls.
 Lofts inflate a single side silhouette using an image-column thickness law.
 They provide volume but do not model an anatomical spine, separate fin joints,
 or independent eyes/mouth. One planar photograph also supplies back, belly,
-head, and both flanks, causing stretch and mirrored patterns.
+head, and both flanks, causing stretch and mirrored patterns. Furthermore, for
+deep-bodied/disc species (spotfin butterflyfish, high-aspect ratio fish), column
+thickness transforms create swollen, hollow "balloons" that distort anatomy
+(the spotfin balloon case, held out of active roster for v0.25.28).
 
 ### Implementation shape
 
+- **Route deep-bodied disc species away from procedural photo-lofts:**
+  Implement spotfin butterflyfish and upcoming colourful disc additions
+  (chromis, pyramid butterflyfish) via segmented direct-2D photographic cutouts
+  or genuine 3D sculpts rather than inflating side silhouettes.
 - Build the body from an explicit centerline and body-only cross-sections;
   exclude fins from the body inflation mask.
 - Weld front/back/rim topology and add separate dorsal, anal, caudal, and

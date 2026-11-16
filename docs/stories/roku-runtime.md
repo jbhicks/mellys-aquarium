@@ -27,6 +27,9 @@ false verification.
 - Preserve useful installer error extraction and report the failed stage plainly.
 - Do not deploy accelerated clocks, forced-hour hooks, demo behavior, or review
   variants. Assert release defaults in preflight.
+- **Fast-forward merge to `main`:** Once the fleet gate is green and hardware
+  witness passes (current v0.25.26 status), merge `feat/fish-integrity-milestone`
+  to `main` (`--ff-only`) to retire the 50-commit integration debt.
 
 ### Acceptance
 
@@ -41,13 +44,19 @@ for the current build.
 
 ### Current evidence
 
-`source/main.brs` combines the loop, art cache, behaviors, environment, visitors,
-creatures, and diagnostics. Small syntax mistakes have reached hardware.
+`source/main.brs` has grown to 4,408 lines, combining the loop, art cache,
+curved turn state machines, behaviors, environment, visitors, creatures, and
+diagnostics. Small syntax mistakes have reached hardware repeatedly. Prototyped
+modularization on `wip/2d-catalog-refactor` (`source/fish_catalog.brs`) proved
+offline packaging and multi-file compilation work cleanly in the channel.
 
 ### Implementation shape
 
-- Extract one responsibility at a time: catalog/art metadata, behavior,
-  environment, compositor/art cache, creatures/visitors, diagnostics, then loop.
+- Extract one responsibility at a time from `source/main.brs`:
+  1. `source/fish_catalog.brs` (species traits, bounds, frame counts, speed bands, creature/visitor catalogs)
+  2. `source/diagnostics.brs` (stats line, memory watermarks, telemetry)
+  3. `source/environment.brs` (NOAA solar math, light buckets, water tinting, caustics)
+  4. `source/fish_behavior.brs` (boids schooling, predator dashes, territory defense, cleaner excursions)
 - Preserve public function names/call order until each extraction is proven.
 - Compile and run the simulator after every extraction; compare deterministic
   behavior and a fixed-time frame against the pre-extraction build.
@@ -82,7 +91,7 @@ the measured target under representative day load. Available memory and peak art
 bytes remain within a documented safety margin. Any recurrence yields a minimal
 scenario and generalized regression test.
 
-## ROKU-04 — Simulator/build identity and workspace/runtime safety
+## ROKU-04 — Simulator/build identity, workspace/runtime safety, and screensaver witness workflow
 
 **Priority/status:** M0/M5 / Ready.
 
@@ -92,7 +101,9 @@ A stale temporary-directory simulator previously consumed an hour of incorrect
 verification. Port collisions, dangling worktrees, stale runtime documentation,
 and shared-page measurements have also produced false results. The project is
 currently in single-worktree mode; dormant multi-agent rules are not a license
-to share a mutable checkout when another agent returns.
+to share a mutable checkout when another agent returns. Furthermore, standalone
+screensaver channels declare no `Main()` or `RunUserInterface()` entry point,
+meaning ECP `POST /launch/dev` is unavailable on Roku OS 16.
 
 ### Implementation shape
 
@@ -106,6 +117,11 @@ to share a mutable checkout when another agent returns.
   than stale PIDs in invariant instructions.
 - Freeze/seed the review scene before A/B; isolate agent browser sessions and
   avoid file-watch reloads during a measurement.
+- **Hardware observation workflow on Roku OS 16 screensaver builds:**
+  Standardize the observation protocol: deploy via `deploy_roku.py`, verify install
+  success via the ECP installer response, and monitor telnet logs (port 8085) with
+  bounded `--witness` polling while using documented manual screensaver preview or
+  countdown activation—never power-cycling the stick.
 
 ### Acceptance
 

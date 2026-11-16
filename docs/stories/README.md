@@ -26,6 +26,19 @@ Every visual story must include still and motion evidence from the current
 pipeline. Every defect found in one fish should prompt a fleet-wide check before
 a species-specific exception is considered.
 
+## Active operational priorities (2026-11-15 review)
+
+These operational items take precedence to unblock version promotions and eliminate technical debt:
+
+| Priority | ID | Tracked in | Description | Status |
+|---|---|---|---|---|
+| **P0** | ROKU-01 | [Roku runtime](roku-runtime.md#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment) | Merge `feat/fish-integrity-milestone` to `main` (`--ff-only`) to retire 50-commit divergence | Ready |
+| **P0** | REEF-02 | [Reef and water](reef-and-water.md#reef-02--coherent-layered-reef-composition-and-roku-scenery-bake) | Seed RNG and clamp floats in `build_scene.py` to unblock `v0.25.27` lobe coral | Blocked by determinism |
+| **P1** | FISH-ART-05 / FLEET-01 | [Fish art](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins), [Palette](fleet-palette-and-species.md) | Direct-2D cutouts for deep-bodied species (spotfin balloon defect, chromis, pyramid butterfly) | Ready |
+| **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Single unified blocking pre-flight runner (`tools/check_all.py`) | In progress |
+| **P2** | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` (catalog, diagnostics, environment, behaviors) from `wip/2d-catalog-refactor` | Ready |
+| **P2** | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | Streamline Roku OS 16 screensaver witness workflow via `--witness` polling | Ready |
+
 ## Index
 
 | ID | Priority | Status | Story |
@@ -40,8 +53,9 @@ a species-specific exception is considered.
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
+| FLEET-01 | M1b | Ready | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Ready | Correct rock dimensions, placement, and contact |
-| REEF-02 | M2 | Ready | Coherent layered reef composition and Roku scenery bake |
+| REEF-02 | M2 | Blocked by determinism | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | BAKE-01 | M0 | Ready | One canonical transparent-RT bake path |

@@ -64,6 +64,12 @@ pipeline.
    Add a foreground fish band only after art resolution and memory are measured.
 6. Preserve a fixed deterministic review camera and seed. Add optional subtle
    drift later with overscan and layer-specific parallax.
+7. **Ensure bit-reproducible scenery builds (`build_scene.py`):**
+   Pin random seeds and clamp float compositing in `build_scene.py` so a baseline
+   build (e.g. `REEF_LOBE=0`) reproduces the exact committed SHA-256 of `mid_reef.png`
+   (`16da1685...`). Restore missing plant cutouts from the bundle or generate via
+   `sh tools/fish-photo/cut_plants.sh`. This is the direct blocker for promoting
+   `v0.25.27` (scanned foreground lobe coral) from `wip/lobe-hero-v27`.
 
 ### Regression coverage
 

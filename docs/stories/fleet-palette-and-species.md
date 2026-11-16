@@ -5,6 +5,10 @@ cyans, blues, violets and pinks — not a fleet that is 38% yellow and 3% green.
 New species must be Hawaii-plausible, license-clean, and individually as
 well-made as the current fleet.
 
+## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
+
+**Priority/status:** M1b / Ready.
+
 ## Current evidence (measured, 2026-11-15)
 
 Body-pixel hue census over the shipped 24-frame swim sheets, one cruise frame
