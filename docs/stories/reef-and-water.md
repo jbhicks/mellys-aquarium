@@ -163,6 +163,45 @@ and it still reads as props rather than reef.
 
 ### Implementation shape
 
+0. **Measured baseline (2026-11-16).** `reef_density_probe.py` reads the layer
+   builder (not a preview) and reports, per band:
+
+   | band | cover | max gap | elements | clones (IoU ≥ 0.90) | suspect (0.80–0.90) | worst |
+   |---|---|---|---|---|---|---|
+   | bg_reef | 1.000 | 0 px | 48 | **3** | 71 | 0.91 |
+   | mid_reef | 0.698 | 240 px | 17 | **1** | 4 | 0.91 |
+   | fg_left | 0.676 | 136 px | 8 | 0 | 0 | 0.80 |
+   | fg_right | 0.863 | 59 px | 8 | 0 | 0 | 0.80 |
+
+   The clone line is **0.90**, calibrated rather than chosen: the shipped mid band
+   held two *Pocillopora* clumps at 0.91 that read as the same object, while a lobe
+   coral and a finger coral sit at 0.84 and read as different animals (this
+   normalised-outline metric is dominated by the body ellipse). 0.80–0.90 is the
+   eye queue, ≥ 0.90 is a clone. Baseline numbers live in
+   `reef_density_baseline.json`; the probe fails on any clone and on coverage/gap
+   regression, so it is a gate, not a chart. It is **not** wired into
+   `check_all` while the far band still fails it — that band is the recorded next
+   rung, and a blocking stage that is knowingly red teaches people to ignore the
+   runner.
+
+   **First fix (mid band, lever `REEF_DENSITY=1`, default off = shipped bytes):**
+   `cauliflower()` gained an optional `lobes` outline; the second clump is baked
+   with the same 80×65 footprint and a 5-lobed rim. Measured: mid clones **1 → 0**,
+   worst pair **0.91 → 0.84**, cover and gap unchanged (0.698 / 240 px, so the
+   composition did not move). Same-footprint matters: a first attempt also widened
+   the clump, the layer crop grew 191 → 193 px, and `floor_gate` G1 caught a 2 px
+   composition shift — the gate doing its job on a change that looked harmless.
+   Gates on the candidate (tail-applied, as packaging does): `floor_gate` **all
+   PASS**, `caustics_gate` **ALL LAWS PASS**; `REEF_DENSITY=0` reproduces the
+   shipped `mid_reef.png` at **0 px**.
+
+   **Recorded, not fixed:** the shipped `sand_floor.png` is **not reproducible**
+   from the current code — a fresh build differs by 95,140 px, and `floor_gate`
+   fails G1/G3/G5_step on that rebuilt floor *with no art change at all*. So P0
+   determinism currently holds for `mid_reef` only, and any mid-band geometry
+   change that alters the layer crop cannot be gated until the floor is rebuilt
+   and re-promoted. The far band's 3 clones are the next rung of the ladder.
+
 1. **Depth bands with explicit jobs.** Far ridge = hazed silhouettes and low
    contrast, no detail above the fog floor. Mid mass = structural rock and
    colonies that overlap each other and the far band. Foreground = darker,

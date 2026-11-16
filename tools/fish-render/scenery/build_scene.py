@@ -108,7 +108,12 @@ def build_mid():
     # cluster C
     a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
     a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=18)
-    a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4')), 960, 565, base=12, settle=18)
+    if os.environ.get('REEF_DENSITY', '0').strip().lower() not in ('0', 'false', 'off'):
+        # REEF-05 baseline: this clump was a 0.91-IoU clone of the 335,553 cauliflower.
+        # Same footprint, 5-lobed outline (no layer-size change); REEF_DENSITY=0 = shipped bytes.
+        a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4'), lobes=5), 960, 565, base=12, settle=18)
+    else:
+        a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4')), 960, 565, base=12, settle=18)
     a(E.sponge(28, 13, 3, 203, '#e0b030'), 905, 672)
     return lay
 

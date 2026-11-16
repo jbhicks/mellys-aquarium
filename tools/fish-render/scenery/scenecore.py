@@ -208,7 +208,9 @@ class Layer:
         self.FOG[sl] = self.FOG[sl] * inv + f * a
         self.ROCK[sl] = self.ROCK[sl] * inv + float(getattr(e, 'is_rock', 0.0)) * a
         self.A[sl] = a + self.A[sl] * inv
-        self.items.append(dict(x=sx, y=sy, w=w / ss, h=h / ss))
+        self.items.append(dict(x=sx, y=sy, w=w / ss, h=h / ss,
+                               mask=(a[::max(1, int(round(e.ss / ss))),
+                                       ::max(1, int(round(e.ss / ss)))] > 0.5)))
 
     def rock_map(self):
         """Output-resolution map of 'top material is bare rock' (0..1)."""

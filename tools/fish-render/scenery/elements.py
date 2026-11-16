@@ -169,9 +169,14 @@ def ledge(w, h, ss, seed, top_pts, bot_pts, crust=0.4):
     return e
 
 # ----------------------------------------------------------------- corals
-def cauliflower(w, h, ss, seed, palette=None):
+def cauliflower(w, h, ss, seed, palette=None, lobes=0):
     """Pocillopora meandrina: rounded bush of thick, lumpy, flattened branches
-    studded with verrucae."""
+    studded with verrucae.
+
+    lobes>0 gives the colony a lobed outline instead of the ellipse (REEF-05:
+    two clumps from the same generator shared a silhouette at IoU 0.91 - the
+    ellipse dominated the shape). Zero lobes reproduces the shipped ellipse.
+    """
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     cx, cy = w / 2, h * 1.0
@@ -180,7 +185,12 @@ def cauliflower(w, h, ss, seed, palette=None):
                                ('#aaa078', '#cfc49c')])
     c0, c1 = L(pal[0]), L(pal[1])
     # dark interior first (gaps between branches read as deep shadow)
-    q = 1 - ((X - cx) / rx) ** 2 - ((Y - cy) / ry) ** 2
+    if lobes:
+        th = np.arctan2((Y - cy) / ry, (X - cx) / rx)
+        rr = 1 + 0.16 * np.sin(lobes * th + (seed % 7) * 0.5)
+        q = 1 - (np.hypot((X - cx) / rx, (Y - cy) / ry) / rr) ** 2
+    else:
+        q = 1 - ((X - cx) / rx) ** 2 - ((Y - cy) / ry) ** 2
     e.put(aa(q, min(rx, ry) * 0.4, ss) * 0.98, np.sqrt(np.clip(q, 0, 1)) * rx * 0.25,
           L('#3a2f26') + 0 * X[..., None])
     rb = w / 12.0
@@ -188,7 +198,12 @@ def cauliflower(w, h, ss, seed, palette=None):
     pts = []
     while len(pts) < n:
         x = R.uniform(cx - rx, cx + rx); y = R.uniform(cy - ry, cy)
-        qq = 1 - ((x - cx) / rx) ** 2 - ((y - cy) / ry) ** 2
+        if lobes:
+            th = math.atan2((y - cy) / ry, (x - cx) / rx)
+            qq = 1 - (math.hypot((x - cx) / rx, (y - cy) / ry)
+                      / (1 + 0.16 * math.sin(lobes * th + (seed % 7) * 0.5))) ** 2
+        else:
+            qq = 1 - ((x - cx) / rx) ** 2 - ((y - cy) / ry) ** 2
         if qq > 0.02:
             pts.append((x, y, qq))
     pts.sort(key=lambda p: p[2])
