@@ -237,6 +237,46 @@ and it still reads as props rather than reef.
    frame covers 45% of its own span above the seam) — an art call, since the
    foreground frame's job is to anchor that corner.
 
+   **Neighbour contact, and three fixes that each failed a constraint
+   (2026-11-16, third pass).** The probe now measures the story's "minimum overlap
+   between neighbours" per ELEMENT, on the placed silhouettes (not bounding
+   boxes — `base`/`settle` move and fade a footprint). Every reef mass is
+   classified by its best contact with any vertically-overlapping neighbour:
+
+   | class | meaning | bg | mid | fg_left | fg_right |
+   |---|---|---|---|---|---|
+   | touch | silhouettes intersect | 40 | 11 | 5 | 5 |
+   | **seam** | within 8 px, not touching | 0 | **1** (x=30) | 0 | 0 |
+   | **near-miss** | 8–24 px, a broken chain | **1** (x=1118) | 0 | 0 | 0 |
+   | isolated | > 24 px; may be a deliberate channel | 0 | 0 | 0 | 0 |
+
+   Props shorter than 40 px are skipped (a sponge in a gap is detail) and empty
+   masks are skipped (they are the transparent placeholders the photo heroes bake
+   over). A first pass counted every pair and fired on 11 "islands" in the far
+   band; that was the metric being wrong, not the art.
+
+   **Three measured fixes, all rejected:**
+   1. move the back-row lobe right 6 px → the layer crop shrank **1003 → 997 px**,
+      moving the whole mid band's origin;
+   2. move the cluster-A rock left 6 px → silhouettes still needed **21 px** of
+      dilation (they meet in x but not in y);
+   3. raise the rock 10 px → seam unchanged; the two shoulders meet in x, not in y.
+   A fourth, on the far band: deepen the mound corals' `settle` 12 → 18 fixed the
+   12 px floating coral at x=1118 but produced a **seam** elsewhere — trading a
+   near-miss for a worse class. All reverted: `mid_reef` and `bg_reef` still
+   rebuild **0 px** against the shipped bytes, so no art changed this pass.
+
+   What did land is a builder correctness fix: the far band now chains segments on
+   the **actual silhouette right edge** rather than the nominal bbox (a ragged
+   rock's bbox overstates its extent, so the next segment could start past it).
+   It is a no-op on the current seed — the layers remain pixel-identical — but it
+   removes the mechanism that produced the x=1118 near-miss.
+
+   **Next:** the two remaining contacts are a geometry-placement decision, not a
+   parameter tweak: the mid seam needs the lobe and the cluster-A rock to
+   interpenetrate in y, and the far-band coral needs a rock whose dome reaches it.
+   Both move silhouettes that the eye should judge.
+
    **Recorded gap — the sand floor cannot be rebuilt (measured 2026-11-16).**
    `determinism_check.py --floor` now reports it every run: the shipped
    `sand_floor.png` is **not reproducible** from the current code.

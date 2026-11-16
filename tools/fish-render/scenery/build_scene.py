@@ -46,11 +46,18 @@ def build_bg():
     # far row (very hazy), then nearer row; each segment is a different reef form
     for row, (fog, ytop) in enumerate([(1.9, 470), (1.25, 512)]):
         x = -40
+        prev_right = None          # right edge of the last segment in this row
         while x < W + 40:
             kind = R.choice(['mound', 'pinnacle', 'plates', 'thicket', 'fan', 'gap'], p=[.28, .2, .16, .2, .1, .06])
             yb = 620
             if kind == 'gap':
-                x += R.uniform(30, 70); continue
+                x += R.uniform(30, 70); prev_right = None; continue
+            # REEF-05 (2026-11-16): a 239x112 far-band rock sat alone at x=1118 with
+            # an 18 px channel to its neighbour - a floating prop. Close accidental
+            # channels (< 24 px) into an 8 px overlap; deliberate gaps are wider.
+            if DENSITY_ON and prev_right is not None and 0 <= x - prev_right < 24:
+                x = prev_right - 8
+            n0 = len(lay.items)
             if kind == 'mound':
                 w = R.uniform(150, 280); h = R.uniform(45, 80)
                 lay.add(G(K.reef_rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
@@ -99,6 +106,17 @@ def build_bg():
                 w = R.uniform(50, 80)
                 lay.add(G(E.sea_fan, w, w * 1.15, zf, 3, sd(), R.choice(['#8a3e7a', '#b0563a'])), x, ytop - w * 0.5 + R.uniform(0, 20), fog=fog)
                 w *= 0.6
+            if len(lay.items) > n0:
+                # the nominal bbox overstates a ragged rock's extent, so the next
+                # segment could still start past the real silhouette; use the mask
+                edges = []
+                for it in lay.items[n0:]:
+                    mk = it['mask']
+                    if mk is None or not mk.any():
+                        continue
+                    xs = np.nonzero(mk.any(axis=0))[0]
+                    edges.append(it['x'] + it['w'] * (xs.max() + 1) / mk.shape[1])
+                prev_right = max(edges) if edges else x + w
             x += w * R.uniform(0.6, 0.9)
     return lay
 
