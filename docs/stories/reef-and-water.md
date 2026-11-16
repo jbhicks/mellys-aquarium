@@ -233,6 +233,31 @@ and it still reads as props rather than reef.
    **0 px**, `floor_gate` **10/10**, `caustics_gate` ALL LAWS PASS, `check_all`
    quick **9/9**. A/B: `evidence/reef/reef05_mid_gap_ab.png`.
 
+   **Far-band contact fixed by raising the rock, not sinking the coral
+   (2026-11-16, fifth pass).** The probe's near-miss at x=1118 was a mound coral
+   floating 12 px above its rock dome. Two mechanisms were measured:
+
+   | mechanism | bg sand-line cover | seams | near-miss |
+   |---|---|---|---|
+   | shipped | 0.959 | 0 | **1** (12 px) |
+   | coral `settle` scaled with its width | 0.945 | 0 | 0 |
+   | rock raised 3 px | 0.966 | 0 | 1 |
+   | **rock raised 18 px** | **0.979** | **0** | **0** |
+
+   Scaling the coral's settle closes the contact but *eats sand-line cover*
+   (0.959 → 0.945) — the `base` fade dissolves more of the coral as it sinks, and
+   the density gate caught the regression rather than the fix. Raising the rock's
+   dome instead improves both: cover **0.979**, bare run 32 → 27 px, seams 0,
+   near-miss 0, clones 0. The rock's own base stays under the sand line
+   (602 > 551), so nothing floats.
+
+   The shipped frame is unchanged: the build came out at y=424/h=196, so the
+   promotion **crops it into the 190-row frame at y=430** (rows above 430 are never
+   drawn), and build + frame + half-res reproduces the new bytes at **0 px**.
+   `floor_gate` 10/10, `caustics_gate` ALL LAWS, `reef-density` and `reef-anchors`
+   (18/18) green, `check_all` quick 10/10. A/B:
+   `evidence/reef/reef05_bg_nearmiss_ab.png`.
+
    **`fg_left` sand-line gap: metric won, art lost (2026-11-16, fourth pass).**
    The frame backed the seam only for x 0–129 (`sand_cover` 0.454, a 155 px bare
    run to x=283) because its tall elements *settle below* the seam. Three

@@ -60,7 +60,15 @@ def build_bg():
             n0 = len(lay.items)
             if kind == 'mound':
                 w = R.uniform(150, 280); h = R.uniform(45, 80)
-                lay.add(G(K.reef_rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
+                # REEF-05 (2026-11-16): the mound's top coral floated 12 px above this
+                # rock's dome (measured by the contact metric: near-miss at x=1118).
+                # The rock sits 18 px higher so the dome reaches the coral's base -
+                # its own base is still under the sand line (602 > 551), so nothing
+                # floats. Scaling the CORAL's settle instead was measured and
+                # rejected: it buys contact by eating sand-line cover (0.959 -> 0.945).
+                # REEF_DENSITY=0 keeps the shipped placement.
+                lay.add(G(K.reef_rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4),
+                        x, ytop + R.uniform(-5, 25) + 40 - h * 0.3 - (18 if DENSITY_ON else 0), fog=fog)
                 for _ in range(R.integers(1, 3)):
                     cw = R.uniform(60, 120)
                     if DENSITY_ON:

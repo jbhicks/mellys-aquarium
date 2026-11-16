@@ -2,10 +2,10 @@
  "bg_reef": {
   "cover_frac": 1.0,
   "max_gap_px": 0.0,
-  "sand_cover": 0.9594,
-  "sand_gap_px": 32.0,
+  "sand_cover": 0.9789,
+  "sand_gap_px": 27.0,
   "near_min": 0.0,
-  "near_nearmiss": 1,
+  "near_nearmiss": 0,
   "near_isolated": 0,
   "near_seams": 0,
   "near_pairs": 41,
@@ -14,7 +14,7 @@
   "near_islands": [],
   "elements": 48,
   "repeats": 0,
-  "suspect": 42,
+  "suspect": 44,
   "worst_pair_iou": 0.893
  },
  "mid_reef": {
