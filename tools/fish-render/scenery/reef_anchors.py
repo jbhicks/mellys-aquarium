@@ -72,10 +72,18 @@ def surfaces(A):
 
 
 # ------------------------------------------------------------------ parsing
+LEGACY_COMMIT = 'c660e44'   # the commit before the anchors were derived (the 'before' record)
+
+
 def legacy_tables():
-    """Read the hand-listed tables out of git HEAD (the 'before' state)."""
+    """Read the hand-listed tables out of LEGACY_COMMIT (the 'before' state).
+
+    Pinned rather than HEAD: once the runtime reads the generated file there are
+    no hand-listed tables left in HEAD, so --check-legacy would silently report
+    zero anchors.
+    """
     def show(path):
-        return subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + path],
+        return subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (LEGACY_COMMIT, path)],
                               capture_output=True, text=True).stdout
     beh = show('source/fish_behavior.brs')
     main = show('source/main.brs')
@@ -323,14 +331,23 @@ def main():
     ap.add_argument('--check-legacy', action='store_true')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
-    A = alpha_canvas(['mid_reef', 'fg_left', 'fg_right'])
+    # ANCHORS LIVE ON THE MID BAND. The fg_left/fg_right frames are cropped
+    # foreground drawn IN FRONT of the fish, so deriving an anchor from them would
+    # pin a graze spot to a frame the fish cannot reach (and would make every
+    # anchor move whenever the frame art changes - measured 2026-11-16 when a
+    # fg_left shoulder landed and seven anchors shifted).
+    A = alpha_canvas(['mid_reef'])
     top = surfaces(A)
     print('reef columns with a surface: %d / %d' % (int((top >= 0).sum()), W))
     fails = 0
     if a.check_legacy:
-        fails += check(legacy_tables(), 'legacy hand-listed anchors (git HEAD)', A, top)
+        fails += check(legacy_tables(), 'legacy hand-listed anchors (%s)' % LEGACY_COMMIT, A, top)
     if a.write:
-        t = derive(A, top, legacy_tables())
+        # Re-derive from the CURRENT tables (the generated file) so the x positions -
+        # the composition choices - are preserved and only y is re-derived. The
+        # hand-listed git-HEAD tables are only the migration input.
+        base = generated_tables() or legacy_tables()
+        t = derive(A, top, base)
         write_brs(t)
         print('wrote', os.path.relpath(OUT_BRS, ROOT))
         fails += check(t, 'derived anchors', A, top)

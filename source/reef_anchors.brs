@@ -16,7 +16,7 @@ end function
 
 function reefAnchorCleaner() as object
     return [
-        { x: 230.0, y: 554.0 },
+        { x: 230.0, y: 601.0 },
         { x: 324.0, y: 598.0 },
         { x: 392.0, y: 529.0 },
         { x: 620.0, y: 583.0 },
@@ -28,7 +28,7 @@ end function
 
 function reefAnchorHide() as object
     return [
-        { x: 124.0, y: 537.0 },
+        { x: 124.0, y: 603.0 },
         { x: 772.0, y: 623.0 },
         { x: 880.0, y: 556.0 },
         { x: 628.0, y: 619.0 }
@@ -39,7 +39,7 @@ function reefAnchorZones() as object
     return [
         { x: 365.0, y: 534.0 },
         { x: 628.0, y: 587.0 },
-        { x: 175.0, y: 565.0 },
+        { x: 175.0, y: 616.0 },
         { x: 880.0, y: 524.0 }
     ]
 end function

@@ -181,6 +181,12 @@ def build_fg_l():
     lay.add(G(E.sponge, 34, 16, zf, 3, 70, '#d26a2a'), 230, 640)
     lay.add(Gu(E.collector_urchin, 48, zf, 3, 64), 80, 668, base=3)
     lay.add(Gu(E.pencil_urchin, 64, zf, 3, 65), 200, 655, base=3)
+    # REEF-05 (2026-11-16): tried a shoulder here to back the sand seam across
+    # x 129-283 (sand_cover 0.454 -> 1.000, bare run 155 -> 0 px). REJECTED on the
+    # A/B: a rock dome reaches the seam only across ~30 px, and the flat plate tier
+    # that does reach it is exactly the "flat disc plate tier" the acceptance law
+    # forbids, dominating the foreground. The seam metric improves; the art does
+    # not. evidence/reef/reef05_fgleft_seam_ab.png
     return lay
 
 def build_fg_r():
