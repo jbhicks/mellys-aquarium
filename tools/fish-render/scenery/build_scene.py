@@ -20,6 +20,7 @@ OUT = os.path.join(HERE, 'out'); PREV = os.path.join(HERE, '..', 'preview')
 # composed previews never rendered).
 FISH = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'fish'))
 W, H = 1280, 720
+DENS_N = 0      # REEF-05 per-instance outline variant counter
 NFR = 16
 SWAY_FPS = 4.8      # 16 frames looped -> ~3.3 s surge period (v0.12: was 12 @ 3.6)
 
@@ -34,7 +35,10 @@ def Gu(fn, w, zf, lss, *a, **k):
     return fn(w * f, ess, *a, **k)
 
 # ------------------------------------------------------------------ layers
+DENSITY_ON = os.environ.get('REEF_DENSITY', '1').strip().lower() not in ('0', 'false', 'off')
+
 def build_bg():
+    global DENS_N
     lay = Layer('bg_reef', 0, 420, W, 200, ss=3, fog=1.25, sky_occ=0.3)
     R = rng(500)
     zf = 2 / 3
@@ -52,13 +56,37 @@ def build_bg():
                 lay.add(G(K.reef_rock, w, yb - ytop + R.uniform(-10, 20), zf, 3, sd(), crust=0.3, turf=0.4), x, ytop + R.uniform(-5, 25) + 40 - h * 0.3, fog=fog)
                 for _ in range(R.integers(1, 3)):
                     cw = R.uniform(60, 120)
-                    lay.add(G(E.lobe_coral, cw, cw * 0.55, zf, 3, sd()), x + R.uniform(0, 0.7) * w, ytop, fog=fog, base=8, settle=12)
+                    if DENSITY_ON:
+                        # REEF-05: three far-band colonies shared outlines at IoU >= 0.90;
+                        # a per-instance wobble makes each head a different lumpy mound.
+                        # aspect is the dominant term in an outline comparison, so it
+                        # cycles too (0.45..0.66 vs the shipped 0.55); lobes and wobble
+                        # handle the rim detail
+                        ch = cw * (0.45, 0.52, 0.60, 0.66)[DENS_N % 4]
+                        lay.add(G(E.lobe_coral, cw, ch, zf, 3, sd(),
+                                  wobble=0.05 + 0.04 * (DENS_N % 3), lobes=3 + DENS_N % 5),
+                                x + R.uniform(0, 0.7) * w, ytop, fog=fog, base=8, settle=12)
+                        DENS_N += 1
+                    else:
+                        lay.add(G(E.lobe_coral, cw, cw * 0.55, zf, 3, sd()), x + R.uniform(0, 0.7) * w, ytop, fog=fog, base=8, settle=12)
             elif kind == 'pinnacle':
                 w = R.uniform(70, 130); hh = yb - ytop + R.uniform(20, 50)
                 lay.add(G(K.reef_rock, w, hh, zf, 3, sd(), crust=0.3, turf=0.4), x, yb - hh, fog=fog)
                 cw = R.uniform(40, 70)
                 fn = E.cauliflower if R.uniform() < 0.5 else E.finger_coral
-                lay.add(G(fn, cw, cw * 0.75, zf, 3, sd()), x + w * 0.5 - cw / 2, yb - hh, fog=fog, base=8, settle=12)
+                if DENSITY_ON:
+                    # REEF-05: cauliflowers get a lobed rim; thickets get a per-instance
+                    # finger count via width (two finger_coral pinnacles sat at IoU 0.904).
+                    cw2 = cw * (0.85 if DENS_N % 2 else 1.0)
+                    if fn is E.cauliflower:
+                        lay.add(G(fn, cw2, cw2 * 0.75, zf, 3, sd(), lobes=3 + DENS_N % 3),
+                                x + w * 0.5 - cw2 / 2, yb - hh, fog=fog, base=8, settle=12)
+                    else:
+                        lay.add(G(fn, cw2, cw2 * 0.75, zf, 3, sd()),
+                                x + w * 0.5 - cw2 / 2, yb - hh, fog=fog, base=8, settle=12)
+                    DENS_N += 1
+                else:
+                    lay.add(G(fn, cw, cw * 0.75, zf, 3, sd()), x + w * 0.5 - cw / 2, yb - hh, fog=fog, base=8, settle=12)
                 w *= 0.8
             elif kind == 'plates':
                 w = R.uniform(110, 170)
@@ -108,7 +136,7 @@ def build_mid():
     # cluster C
     a(K.reef_rock(230, 110, 3, 41, crust=0.55, turf=0.4), 800, 605)
     a(E.finger_coral(160, 100, 3, 42), 815, 528, base=12, settle=18)
-    if os.environ.get('REEF_DENSITY', '0').strip().lower() not in ('0', 'false', 'off'):
+    if DENSITY_ON:
         # REEF-05 baseline: this clump was a 0.91-IoU clone of the 335,553 cauliflower.
         # Same footprint, 5-lobed outline (no layer-size change); REEF_DENSITY=0 = shipped bytes.
         a(E.cauliflower(80, 65, 3, 43, palette=('#c4a09a', '#dcbab4'), lobes=5), 960, 565, base=12, settle=18)

@@ -29,6 +29,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# Judge the SHIPPED scene by default: the photo lobe hero is an unpromoted candidate
+# (REEF_LOBE=1), so the shipped bytes are the REEF_LOBE=0 build. An experiment can
+# still override the lever explicitly.
+os.environ.setdefault('REEF_LOBE', '0')
 import build_scene as BS  # noqa: E402
 
 BANDS = [('bg_reef', BS.build_bg), ('mid_reef', BS.build_mid),

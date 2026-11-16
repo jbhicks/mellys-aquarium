@@ -232,18 +232,30 @@ def cauliflower(w, h, ss, seed, palette=None, lobes=0):
     e.ks[:] = 0.08; e.sh[:] = 14
     return e
 
-def lobe_coral(w, h, ss, seed, palette=None):
+def lobe_coral(w, h, ss, seed, palette=None, wobble=0.05, lobes=0):
     """Porites lobata: massive lumpy mound of irregular lobes and knobs, matte,
     corallite micro-texture, colour mottling, a few bite scars and
-    Christmas-tree worms."""
+    Christmas-tree worms.
+
+    wobble scales the outline displacement (as a fraction of w). The default 0.05
+    is the shipped look; the far band raises it per instance (REEF-05) because
+    three of its colonies shared silhouette outlines at IoU >= 0.90.
+    lobes>0 clips the dome with a lobed polar outline instead of a plain ellipse -
+    a wobble alone only perturbs the surface, the outline stayed ellipse-shaped.
+    """
     R = rng(seed)
     e = Elem(w, h, ss); X, Y = e.X, e.Y
     pal = palette or R.choice([('#b4ac6a', '#9c9458'), ('#a89c66', '#8e8656'), ('#a6a07a', '#8f8a74'),
                                ('#b0a070', '#988a60')])
     c0, c1 = L(pal[0]), L(pal[1])
     X0, Y0 = e.X, e.Y
-    e.X, e.Y = warp(X0, Y0, w * 0.05, 2.5 / w, seed + 90)       # irregular, non-elliptic lobes
+    e.X, e.Y = warp(X0, Y0, w * wobble, 2.5 / w, seed + 90)     # irregular, non-elliptic lobes
     A, Z = ellipsoid(e, w / 2, h * 1.18, w * 0.47, h * 0.98, w * 0.28, z0=0)
+    if lobes:
+        th = np.arctan2((Y0 - h * 1.18) / (h * 0.98), (X0 - w / 2) / (w * 0.47))
+        rr = 1 + 0.18 * np.sin(lobes * th + (seed % 7) * 0.6)
+        ratio = np.hypot((X0 - w / 2) / (w * 0.47), (Y0 - h * 1.18) / (h * 0.98)) / rr
+        A = A * np.clip((1 - ratio) * (min(w, h) * 0.35), 0, 1)
     e.put(A * (Y0 < h), Z, lerp3(c0, c1, fbm(X0, Y0, 1 / 30, 2, seed + 1)), zmode='max')
     nl = int(R.integers(9, 15))
     for i in range(nl):

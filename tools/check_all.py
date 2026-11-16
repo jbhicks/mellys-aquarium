@@ -32,6 +32,9 @@ QUICK = [
     ("turn-tools", [PY, "tools/fish-photo/test_turn.py"], 300),
     # control for the cutout-fidelity VOID law: runs when a direct-2D candidate is installed, SKIPs otherwise
     ("photo-cutout", [PY, "tools/webgl/pilot/photo_cutout_control.py"], 300),
+    # REEF-05 per-band density law: silhouette coverage/gap vs the recorded baseline,
+    # and zero repeated silhouettes per band. Judges the shipped scene (probe sets REEF_LOBE=0).
+    ("reef-density", [PY, "tools/fish-render/scenery/reef_density_probe.py"], 300),
     ("caustics", [PY, "tools/fish-render/scenery/caustics_gate.py"], 300),
     ("floor", [PY, "tools/fish-render/scenery/floor_gate.py"], 300),
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),
