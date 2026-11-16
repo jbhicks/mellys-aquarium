@@ -66,6 +66,14 @@ comments (`main.brs` 4474→4342; no duplicate definitions). Same verification:
 package twice byte-identical, zip carries the file, `brs-node` compiles,
 `check_all` quick 5/5.
 
+**2026-11-15 third extraction:** `source/environment.brs` created; 24
+environment functions moved verbatim with their comments (NOAA solar/day
+cycle, light buckets, water tint, caustics, day tick/maintenance;
+`main.brs` 4342→3972; no duplicate definitions, no consts). Same verification:
+package twice byte-identical, zip carries the file, `brs-node` compiles,
+`check_all` quick 5/5. Day-cycle/caustic runtime behavior still needs the
+device witness; the behavior (`fish_behavior.brs`) extraction remains.
+
 ### Implementation shape
 
 - Extract one responsibility at a time from `source/main.brs`:
