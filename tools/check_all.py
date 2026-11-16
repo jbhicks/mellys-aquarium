@@ -28,6 +28,8 @@ PY = sys.executable
 
 QUICK = [
     ("preflight", [PY, "tools/preflight.py", "--require", "screensaver_private=0"], 300),
+    ("photo-tools", [PY, "tools/fish-photo/test_cutout.py"], 300),
+    ("turn-tools", [PY, "tools/fish-photo/test_turn.py"], 300),
     ("caustics", [PY, "tools/fish-render/scenery/caustics_gate.py"], 300),
     ("floor", [PY, "tools/fish-render/scenery/floor_gate.py"], 300),
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),

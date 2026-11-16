@@ -20,6 +20,7 @@ FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115
          'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
          'convict_tang': (100, 68), 'achilles_tang': (110, 73),
          'cleaner_wrasse': (52, 17),
+         'spotfin': (100, 71),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
          'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
 
 TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
@@ -40,6 +41,7 @@ SPECIES = {
     'parrotfish': style(BODY, pect=(703, 245, 170, 7)),
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
+    'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
     # smooth, long-wavelength tail sweep for the reef shark
     'whitetip': style(TAIL, amp=0.034, head=0.004, pow=2.2, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
 }
@@ -112,10 +114,40 @@ def premul_down(arr, size):
     out[..., 3] = np.clip(out[..., 3], 0, 1); out[..., :3] = np.clip(out[..., :3], 0, out[..., 3:4])
     return out
 
+def fill_specks(fr8):
+    """Fill enclosed transparent specks in a baked cell (sheet-space dust).
+
+    The warp/downscale can close fin gaps into enclosed holes that the
+    sheet_holes_probe reports as membrane dust. Close 1 px gaps first, then fill
+    with the local premultiplied colour.
+    """
+    m = fr8[..., 3] > 8
+    m2 = ndimage.binary_closing(m, structure=np.ones((2, 2), bool))
+    hh = ndimage.binary_fill_holes(m2) & ~m
+    if hh.any():
+        pre = fr8[..., :3].astype(np.float32) / 255 * (fr8[..., 3:4].astype(np.float32) / 255)
+        bp = ndimage.gaussian_filter(pre, (1, 1, 0))
+        ba = ndimage.gaussian_filter(fr8[..., 3].astype(np.float32) / 255, 1)
+        fill = bp / (ba[..., None] + 1e-6)
+        fr8[hh, :3] = np.clip(fill[hh] * 255 + 0.5, 0, 255).astype(np.uint8)
+        fr8[hh, 3] = 255
+    return fr8
+
 def build(name, a_):
     P = SPECIES[name]; tw, fh = FRAME[name]
     im = np.asarray(Image.open(os.path.join(a_.cut, name + '.png')).convert('RGBA')).astype(np.float64) / 255
     al = im[..., 3]; rgb = im[..., :3]
+    if getattr(a_, 'fill_holes', False):
+        # direct-2D candidate: keying leaves enclosed alpha holes (dust after
+        # downscale). Fill them with the local premultiplied colour and make
+        # them opaque; the fin gaps that reach the outside are untouched.
+        m = al > 0.1
+        holes = ndimage.binary_fill_holes(m) & ~m
+        if holes.any():
+            pre = rgb * al[..., None]
+            bp = ndimage.gaussian_filter(pre, (2, 2, 0)); ba = ndimage.gaussian_filter(al, 2)
+            fill = bp / (ba[..., None] + 1e-6)
+            rgb[holes] = fill[holes]; al[holes] = 1.0
     xt, xn, xc, yc, L, H = analyse(al, P.get('ped'))
     ys = np.nonzero(al.max(1) > 0.02)[0]; y0, y1 = ys.min(), ys.max()
     # fit: length into width (3 px margin), height incl. wave travel into fh (2 px margin)
@@ -138,6 +170,15 @@ def build(name, a_):
         fr8 = (np.dstack([st, al_]) * 255 + 0.5).clip(0, 255).astype(np.uint8)
         fr8[fr8[..., 3] < 6] = 0                                  # drop near-invisible matte noise
         fr8[0, :] = 0; fr8[-1, :] = 0; fr8[:, 0] = 0; fr8[:, -1] = 0  # clean 1 px frame border
+        # drop tiny alpha islands (matte dust) so the sheet-space holes gate
+        # reads the animal, not keying noise
+        lab, nl = ndimage.label(fr8[..., 3] > 0)
+        for k in range(1, nl + 1):
+            mk = lab == k
+            if mk.sum() < 4:
+                fr8[mk, 3] = 0
+        if getattr(a_, 'fill_holes', False):
+            fr8 = fill_specks(fr8)
         frames.append(Image.fromarray(fr8, 'RGBA'))
     n = a_.frames
     sheet = Image.new('RGBA', (tw * n, fh), (0, 0, 0, 0)); left = sheet.copy()
@@ -149,11 +190,48 @@ def build(name, a_):
     kb = os.path.getsize(os.path.join(a_.out, f'{name}_r.png')) / 1024
     print(f'{name:20s} frame {tw}x{fh} x{n}  fish {int((xn - xt) * scale)}x{int((y1 - y0) * scale)} px  '
           f'ped {(xn - xc) / L:.2f}  png {kb:.0f} KB/dir  decoded both dirs {tw * n * fh * 8 / 1024:.0f} KiB')
+    return frames[0], (tw, fh)
+
+TURN_ANGLES = (28, 58, 85)
+
+def build_turn(name, a_, pose):
+    """v1 turn sheet (3 cells, 28/58/85 deg) from the built swim pose.
+
+    A flat card cannot rotate in 3D, so the yaw is cosine foreshortening of the
+    swim cell with a mild recede shade. Widths are clamped at 0.22 (the shipped
+    v1 sheets' head-on width) so the 85 deg cell stays a readable sliver.
+    """
+    pose, (tw, fh) = pose
+    cells = []
+    for ang in TURN_ANGLES:
+        k = max(0.22, float(np.cos(np.radians(ang))))
+        w = max(1, int(round(tw * k * 0.94)))     # 0.94 = the shipped sheets' content margin
+        cell = np.zeros((fh, tw, 4))
+        src = pose.resize((w, fh), Image.LANCZOS)
+        arr = np.asarray(src).astype(np.float64) / 255
+        arr[..., :3] *= 1.0 - 0.07 * np.sin(np.radians(ang))   # recede shade
+        x0 = (tw - w) // 2
+        cell[:, x0:x0 + w] = arr
+        fr8 = (cell * 255 + 0.5).clip(0, 255).astype(np.uint8)
+        if getattr(a_, 'fill_holes', False):
+            fr8 = fill_specks(fr8)
+        cells.append(Image.fromarray(fr8, 'RGBA'))
+    sheet = Image.new('RGBA', (tw * len(cells), fh), (0, 0, 0, 0)); left = sheet.copy()
+    for i, fr in enumerate(cells):
+        sheet.paste(fr, (i * tw, 0)); left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * tw, 0))
+    os.makedirs(a_.out, exist_ok=True)
+    for suf, imx in (('r', sheet), ('l', left)):
+        imx.save(os.path.join(a_.out, f'turn_{name}_{suf}.png'), optimize=True)
+    print(f'turn_{name:15s} cell {tw}x{fh} x{len(cells)}  widths {[c.getchannel("A").getbbox() and c.getchannel("A").getbbox()[2]-c.getchannel("A").getbbox()[0] for c in cells]}')
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('species', nargs='*')
     ap.add_argument('--frames', type=int, default=6); ap.add_argument('--cut', default=os.path.join(HERE, 'cut'))
     ap.add_argument('--out', default=os.path.join(HERE, 'out')); ap.add_argument('--grade', type=float, default=1.0)
+    ap.add_argument('--fill-holes', action='store_true', help='fill enclosed keying holes in the cutout (direct-2D candidates)')
+    ap.add_argument('--turn', action='store_true', help='also bake the 3-cell v1 turn sheet (28/58/85 deg)')
     a_ = ap.parse_args()
     for nm in (a_.species or list(SPECIES)):
-        build(nm, a_)
+        pose = build(nm, a_)
+        if a_.turn:
+            build_turn(nm, a_, pose)

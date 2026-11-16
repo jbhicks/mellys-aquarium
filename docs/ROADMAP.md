@@ -118,12 +118,14 @@ blockers and operational debt:
    Inflating a side silhouette via column distance-fields creates hollow balloon
    distortions on high-aspect fish. Implement spotfin and colorful additions
    (chromis, pyramid butterfly) via segmented direct-2D cutouts or authentic 3D sculpts.
-   **Status 2026-11-15:** reference audit + first candidate built —
-   `docs/stories/direct-2d-audit.md`; spotfin cutout 731×493, fill 0.687, holes
-   0.17%, no edge contact, photo-mask IoU 0.841 (montage
-   `tools/webgl/shots/direct2d/spotfin_direct2d_candidate.png`). The audit
-   corrects non-Hawaiian/misidentified palette candidates before sourcing. Next:
-   `swim.py` spotfin frame 100×71 + sheet gates; not promoted.
+   **Status 2026-11-15:** reference audit + first cutout + first swim sheet
+   candidate + matching turn sheet built — `docs/stories/direct-2d-audit.md`;
+   spotfin cutout 731×493, fill 0.687, IoU 0.841; sheet 2400×71, 24 distinct
+   cells, L/R mirror 24/24, fill 0.683–0.704, sheet-space holes dust 0 (clean
+   26/26), zip-art 56/0/0. Turn sheet 3 cells 28/58/85°, widths 79/47/20,
+   byte-exact mirror, no edge/holes, tone 0.965/0.938/0.923; `fish_gate
+   --photo` exit 0 on the final pair. The audit corrects non-Hawaiian/
+   misidentified palette candidates before sourcing. Not promoted.
    *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
 4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
    `python tools/check_all.py` runs preflight + caustics + floor + studio asset
