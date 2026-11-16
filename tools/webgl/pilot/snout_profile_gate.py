@@ -130,8 +130,31 @@ LB_FRAC = 0.810          # peduncle convention: Lb = 0.810 * total length
 # production resolution; scaled per file); photo_pupil_*: blob search params;
 # bands: law thresholds. Values are the diagnosis measurements; the shipped
 # yellow_tang GLB must FAIL D/E/F (negative control) and morph v2 must pass.
+#
+# uv_eye calibration round (2026-11-15, gate-only, no asset change):
+#   EMBEDDED SKIN: largest dark blob = pupil+iris fused painted disc, centroid
+#   (1389.9, 499.3), bbox 61x58 px, n~2800; centroid stable across luma 30-90
+#   (core_luma=60 sits inside the plateau) -> box centre was already the painted
+#   eye to 0.5 px; r 55->45 EXCLUDES the mouth-line blob at (1371,555) whose 13
+#   dark verts the old box harvested (all other counts unchanged, 1827 vs 1840).
+#   PHOTO (raw columns, fill-holes body mask): pupil disc largest blob at lum 80,
+#   centroid (849,382) = 31x30 px, stable plateau lum 45-80 (photo_luma=80 ok);
+#   raw column f 0.1751 -> pupil_f 0.2162 Lb, pupil_ext 0.0441. iris ring adds
+#   ~30 px dia below/around (lum 95-110 blobs) and cannot be threshold-fused
+#   symmetrically (lower arc shadows -> centroid drifts 20 px) - but it need not
+#   be: the lum<60 texel subset on the mesh is the BLACK PUPIL (~40 px dia), so
+#   BOTH sides measure pupil-only: ext reads 0.0456 shipped / 0.0436 on a
+#   skin-identity mesh vs photo 0.0441 (ratio ~1.0, like-for-like, honest).
+#   Honest bias: on a skin-anchored (identity) head the box core reads f=0.1998
+#   (painted-eye texture anchor 0.2046 + forward vertex-density bias 0.0045):
+#   |eye_f - pupil_f| = 0.0162 vs tol 0.015 -> E FAILS HONESTLY on this legacy
+#   skin; the 0.0116 part is paint offset (eye baked too near the snout, same
+#   defect the human sees), not fixable by geometry without stretching skin.
+#   A rebake (rebake_fish_skin.py pose path) is what lets E pass. Do not widen
+#   the band; a true iris-vs-iris extent law needs a two-region ring fit
+#   (proposed, not calibrated, not added).
 FACE = {
-    'yellow_tang': dict(uv_eye=(1389.5, 499.0, 55.0), core_luma=60,
+    'yellow_tang': dict(uv_eye=(1389.9, 499.3, 45.0), core_luma=60,
                         photo_luma=80, photo_band=(0.08, 0.32),
                         tip_max=0.040, eyef_tol=0.015, eyesize_max=1.80,
                         void_max=0.090, gm_min=0.90, judder_max=0.020),
