@@ -206,13 +206,23 @@ cutout with the opaque fringe | the resulting 90×70 cell).
   installed and packaged): finattr/axis/eyefacing/facing/gait/idmarks/holes/
   sholes **PASS** (clean sheets 2/2); `pigment` **PASS** (photo head-dark 0.252
   vs sheet 0.280, keep 111%, ncc 0.89); `landmarks` **PASS** (ncc 0.89).
-- **A gate limit worth naming:** the `photo` tone row reads "genuinely WASHED"
-  (sheet 119 vs photo 159) with a fitted g of **16.68**, ends ratio excluded and
-  a 20% glare mask. That verdict is void, not evidence: the reference is a
-  near-black studio frame, so its luminance distribution is dominated by
-  background. The direct check that matters for a photo-derived sprite is
-  cutout → sheet tone: **153.5 → 153.0 luma (−0.3%)**, i.e. tone-faithful by
-  construction. The same caveat applies to any studio-background reference.
+- **Gate limit — named 2026-11-16, FIXED the same day:** the `photo` tone row
+  read "genuinely WASHED" (sheet 119 vs photo 159) with a fitted g of **16.68**
+  and excluded ends. That verdict was void: the reference is near-black studio
+  water, so the photo mask must carry some background and its luminance
+  distribution is not the animal. The fix adds an **art-side validity test**
+  (`fish_photo_fidelity.cutout_fidelity`): when a keyed cutout exists and the
+  sheet reproduces it — gamma **0.85–1.10**, median **0.95–1.05** — the level
+  and ends verdicts print `LEVEL VERDICT VOID (sheet reproduces its keyed
+  cutout: g …)`. Measured on the three candidates: spotfin **g 0.942 / med
+  1.006**, milletseed **0.909 / 0.992**, pyramid **0.932 / 1.019**. The rule is
+  measured, not chosen: a LANCZOS downscale + `swim.py`'s grade costs 0.89–0.99
+  gamma, while a real wash lands ~0.57.
+  It cannot silence a real fault: `pilot/photo_cutout_control.py` drives the same
+  sprite in-band (g 1.002) and doctored (0.601 washed, 1.602 crushed) and fails
+  if the doctored cases ever land inside the band. The 13 shipped species rows
+  are byte-identical before and after the change (no cutout on disk for 3D art,
+  so the rule cannot apply to them).
 - **`topology` SKIP (no GLB)**, **`tank` N/A** (no studio capture) — the two
   stages this route cannot run.
 - **Not promoted:** not in `images/fish/` or the runtime catalog; `zip_verify_art`

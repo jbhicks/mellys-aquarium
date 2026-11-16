@@ -310,6 +310,40 @@ def rig_gamma():
     return mode, exposure, r[1], r[2]
 
 
+def cutout_fidelity(stem, sheet):
+    """How faithfully the sheet reproduces its own keyed cutout, or None.
+
+    WHY (2026-11-16, pyramid butterflyfish round). A near-black studio reference
+    defeats the photo-mask level test: `photo_subject` must include some of the
+    water, which drags the mask's low percentiles down and fits g 0.296, so the
+    gate called a sheet "genuinely WASHED" that is in fact a byte-faithful
+    downscale of its cutout. The instrument that decides whether the ART moved is
+    the one source both have: the keyed cutout in tools/fish-photo/cut/.
+
+    Returns (gamma, median_ratio) over the same quantile grid (`sheet ~ cut^g`).
+    This can fail: if the grade or the warp changed tone, g/ratio leave the
+    [0.85,1.10] / [0.95,1.05] band and the photo verdict stands on its own.
+    The floor is measured, not chosen: a straight LANCZOS downscale of the cutout
+    with swim.py's grade costs 0.89-0.99 gamma, while a washed grade lands ~0.6.
+    Absent cutout (the 3D fleet) -> None, so no shipped row changes.
+    """
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+    path = os.path.join(root, 'tools', 'fish-photo', 'cut', stem + '.png')
+    if not os.path.exists(path):
+        return None
+    a = np.asarray(Image.open(path).convert('RGBA')).astype(np.float32)
+    m = a[..., 3] >= 250        # same opacity rule as sheet_luminance: like for like
+    if m.sum() < 500:
+        return None
+    qc = np.percentile(lum(a[..., :3][m]), QS)
+    qs = np.percentile(sheet, QS)
+    r = fit_gamma_q(qs, qc)
+    if r is None:
+        return None
+    return float(r[1]), float(np.median(qs) / max(np.median(qc), 1e-6))
+
+
 def ends_split(sheet, photo, mode, exposure, dark_floor=25.0):
     """Grade-removed ratio at the BOTTOM and the TOP of the range, with no fitting.
 
@@ -401,11 +435,13 @@ for f in sorted(os.listdir(FISH)):
     gm = fit_gamma(sh, ph)
     en = ends_split(sh, ph, mode, exposure) if mode else None
     cl = clip_split(sh, ph)
+    cf = cutout_fidelity(stem, sh)
     rows.append((stem, float(ph.mean()), float(sh.mean()), float(sh.mean() / ph.mean()),
                  robust, glare, gm[1] if gm else None, gm[2] if gm else None,
                  en[0] if en else None, en[1] if en else None, en[2] if en else None,
                  en[3] if en else None, en[4] if en else None,
-                 cl[0], cl[1], cl[2], cl[3], gf, robust_g))
+                 cl[0], cl[1], cl[2], cl[3], gf, robust_g,
+                 cf[0] if cf else None, cf[1] if cf else None))
 
 # The rig's own curve, measured before any fish is judged. Reported with two controls, because every
 # instrument I built this night produced a confident number that a control then refused.
@@ -464,13 +500,22 @@ medg = float(np.median(gvals)) if gvals else None
 g_rig = rig[2] if rig else None
 print('%-20s %7s %7s %8s %7s %7s %7s %7s'
       % ('species', 'photo', 'sheet', 'robust', 'g', 'g/rig', 'R_low', 'R_high'))
-for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_p1, c_p4, gf, rb_g in \
-        sorted(rows, key=lambda x: x[4]):
+voided = set()   # stems whose level/ends verdict cannot be read against a mask that is not the animal
+for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_p1, c_p4, gf, rb_g, \
+        cg, cr in sorted(rows, key=lambda x: x[4]):
     off = rb / med
     swallowed = gf >= GREEN_MIN_FRAC  # the mask, not the fish, is green - see mask_green_frac
     gc = g_ / g_rig if (g_ is not None and g_rig) else None
+    # the ART-side validity test (cutout_fidelity): when the sheet reproduces its own keyed cutout,
+    # a photo-mask level verdict is measuring the mask's background, not the art
+    faithful = (cg is not None and cr is not None and 0.85 <= cg <= 1.10 and 0.95 <= cr <= 1.05)
+    if faithful:
+        voided.add(stem)
     tag = ''
-    if off < 0.62 and not swallowed:
+    if faithful:
+        tag = ('  <== LEVEL VERDICT VOID (sheet reproduces its keyed cutout: g %.3f, median %.3f;'
+               ' the photo mask carries background)' % (cg, cr))
+    elif off < 0.62 and not swallowed:
         tag = '  <== ART MUCH DARKER THAN PHOTO'
     elif off > 1.5 and not swallowed:
         tag = '  <== ART MUCH BRIGHTER THAN PHOTO'
@@ -479,7 +524,9 @@ for stem, pm, sm, mr, rb, gl, g_, r2, rlo, rhi, dark, lo_s, lo_g, c_s1, c_s4, c_
     elif gc is not None and gc > 1.10:
         tag = '  <== genuinely CRUSHED, after our own grade is removed'
     # the ends are a separate axis: they say WHY, and therefore who fixes it
-    if rlo is not None and not dark:
+    if faithful:
+        tag += '  [ends ratio not read against a mask that is not the animal]'
+    elif rlo is not None and not dark:
         if rlo > 1.15 and rhi > 0.92:
             # This tag used to read "[BLACKS LIFTED -> fill light, not this species' art]" and named two
             # constants. That claim was MEASURED FALSE the same night (pilot/bake_light_probe.py): neither
@@ -521,9 +568,9 @@ if medg is not None:
     print('  1.000 corrected = the art has the same dynamic range as the photograph it came from')
     print('  corrected near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault')
     washed = [r[0] for r in rows if r[6] is not None and g_rig
-              and r[6] / g_rig < 0.90 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
+              and r[6] / g_rig < 0.90 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC and r[0] not in voided]
     crushed = [r[0] for r in rows if r[6] is not None and g_rig
-               and r[6] / g_rig > 1.10 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
+               and r[6] / g_rig > 1.10 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC and r[0] not in voided]
     if washed:
         print('genuinely washed (low-glare masks, grade removed): %s' % ', '.join(washed))
     if crushed:
@@ -531,8 +578,8 @@ if medg is not None:
     # the ends are a DIFFERENT axis from g and point at a different owner, which is the whole value
     # of measuring them: a lifted floor is a light-rig change, not twelve art edits
     lift = [r for r in rows if r[8] is not None and not r[10]
-            and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
-    mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC]
+            and r[8] > 1.15 and r[9] > 0.92 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC and r[0] not in voided]
+    mute = [r[0] for r in rows if r[8] is not None and not r[10] and r[9] < 0.88 and r[5] <= 0.10 and r[17] < GREEN_MIN_FRAC and r[0] not in voided]
     if lift:
         # A RATIO HAS NO UNITS, and this line used to order a rig change off one. Measured now: the
         # sheet-vs-photo bottom gap is ~15 stored units on parrotfish while this gate's own sensitivity

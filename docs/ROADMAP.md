@@ -164,6 +164,16 @@ blockers and operational debt:
    direct-2D species. The `photo` tone row reports "washed" with a fitted
    g = 16.68 and excluded ends — **void** for a near-black studio reference;
    cutout→sheet luma 153.5→153.0 (−0.3%) is the meaningful check. Not promoted.
+
+   **Photo-tone VOID law (2026-11-16):** the studio-reference limitation above is
+   fixed. `fish_photo_fidelity.cutout_fidelity` compares a sheet against the keyed
+   cutout it was baked from; inside **g 0.85–1.10 / median 0.95–1.05** the level
+   and ends verdicts print `LEVEL VERDICT VOID` with the measured numbers instead
+   of calling a faithful sheet washed. Measured: spotfin 0.942/1.006,
+   milletseed 0.909/0.992, pyramid 0.932/1.019. The new
+   `pilot/photo_cutout_control.py` (wired into `check_all` quick) proves the rule
+   can still fail — a sprite doctored to gamma 0.60 / 1.60 lands outside the band.
+   The 13 shipped species rows are byte-identical before and after.
 4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
    `python tools/check_all.py` runs preflight + caustics + floor + studio asset
    audit + zip-art (quick, measured 5/5 PASS, exit 0); `--full` adds
