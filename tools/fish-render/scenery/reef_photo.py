@@ -130,6 +130,18 @@ HERO_ORDER = ['brain_coral_hero']
 PLATE_ORDER = ['pavona_plate_hero']       # production since v0.25.18 (REEF_PLATE=0 = v17)
 LOBE_ORDER = ['coral_lobe_hero']          # production since v0.25.27 (REEF_LOBE=0 = v26)
 
+# Strict-containment variant (2026-11-15). The taller hero extends 67 display
+# rows above the old element's measured top (asset row 70): rows 4-109,
+# 5,471 px outside the old lobe's own contribution. REEF_LOBE_STRICT=1 scales
+# the sprite to the old bbox (43 of 110 display rows; 44 px wide) purely for
+# the A/B. The production default stays the taller hero.
+if os.environ.get('REEF_LOBE_STRICT', '0').strip().lower() not in ('0', 'false', 'off'):
+    _h = HEROES['coral_lobe_hero']
+    _s = 43.0 / 110.0
+    _h['width'] = max(1, int(round(_h['width'] * _s)))
+    _h['draw_rows'] = max(1, int(round(_h['draw_rows'] * _s)))
+    _h['ao'] = dict(depth=10.0 * _s, k=0.70)
+
 
 def load_hero(name, ss=3):
     """Canonical source PNG -> premultiplied-linear RGBA float at ss x, graded,
