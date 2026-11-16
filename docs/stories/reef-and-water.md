@@ -327,10 +327,42 @@ and it still reads as props rather than reef.
    contact row, the same contact pool, the same night tint, and no doubled
    shadow. Layer tails and tapers stay below the frame so no alpha cliff and
    no decorative edge appears inside it.
-6. **Anchors follow geometry.** Graze spots, the cleaning station, hide spots
-   and fish-collision proxies must be re-derived from the built layers instead
-   of hand-listed pixel coordinates, so a replaced colony cannot leave a fish
-   grazing at empty water.
+6. **Anchors follow geometry.** *(Implemented 2026-11-16 — see below.)*
+   Graze spots, the cleaning station, hide spots and fish-collision proxies must
+   be re-derived from the built layers instead of hand-listed pixel coordinates,
+   so a replaced colony cannot leave a fish grazing at empty water.
+
+   **Done for the Roku anchors.** `tools/fish-render/scenery/reef_anchors.py`
+   reads the shipped `mid_reef`/`fg_left`/`fg_right` alpha and emits
+   `source/reef_anchors.brs` (a generated file the behaviour reads through the
+   existing `grazeSpots()` / `cleanerWaypoints()` / `hideSpots()` /
+   `territoryZones()` / `stationSpot()` functions, so no call site changed).
+   Role laws: a side graze needs reef at the point *and* open water 14 px in front
+   of its `face`; a top graze sits within 6 px of the measured surface; a hide
+   spot needs ≥ 50 px of opaque reef below; a cleaner waypoint hovers 8–80 px
+   above the surface in open water; the station is 0–12 px above the surface and
+   its stored `top` matches it; a zone centre is open water ≤ 80 px above a head.
+
+   Measured before/after, same laws, same layers, **no art change**:
+
+   | | anchors | hit | miss |
+   |---|---|---|---|
+   | hand-listed tables (git HEAD) | 18 | 12 | **6** |
+   | derived (`reef_anchors.brs`) | 18 | **18** | 0 |
+
+   The six hand-listed misses were real drift: two side grazes had rock on their
+   approach side (a fish would have grazed from inside the reef), one side graze
+   no longer touched rock at all, one top graze sat 19 px *below* the local
+   surface, one cleaner waypoint hung 113 px above the reef, and the station's
+   stored `top` was 26 px stale (582/594 vs the measured 620 surface). The
+   derivation searches a ±32 px window for a face with an open approach and flips
+   `face` when the rock is on the wrong side.
+
+   `reef-anchors` is a blocking `check_all` stage, so a layer change that leaves
+   the anchors behind now fails the suite. Still open: the fish-collision proxies
+   (the Roku channel has none — collisions are the WebGL studio's) and the runtime
+   witness on the device: the coordinates moved, so the graze/hide/cleaner paths
+   have changed and need the eye on hardware.
 
 ### Acceptance
 

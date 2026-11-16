@@ -1288,8 +1288,9 @@ end sub
 ' Fish keep coming and going freely: a task ends when the fish leaves.
 
 function stationSpot() as object
-    ' cleaner home on top of the plate coral (720p); top surface y ~594
-    return { x: 785.0, y: 582.0, top: 594.0 }
+    ' REEF-05 item 6: the cleaner's home is derived from the built plate surface
+    ' (source/reef_anchors.brs); the old hand value was 26 px stale.
+    return reefAnchorStation()
 end function
 
 function cleanerTint(bucket as integer) as integer
