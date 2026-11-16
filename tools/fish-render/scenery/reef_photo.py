@@ -52,7 +52,12 @@ HERO_ON = os.environ.get('REEF_HERO', '1').strip().lower() not in ('0', 'false',
 PLATE_ON = os.environ.get('REEF_PLATE', '1').strip().lower() not in ('0', 'false', 'off')
 # v0.25.27 (Task C): photo lobed-coral hero replacing the procedural cluster-A
 # E.lobe_coral@185 - same lever law; REEF_LOBE=0|false|off restores v26 bytes.
-LOBE_ON = os.environ.get('REEF_LOBE', '1').strip().lower() not in ('0', 'false', 'off')
+LOBE_MODE = os.environ.get('REEF_LOBE', '1').strip().lower()
+LOBE_ON = LOBE_MODE not in ('0', 'false', 'off')
+# REEF_LOBE=none is a DIAGNOSTIC state: no lobe at all, used to measure the old
+# element's full contribution (sprite + base + fog) for the containment law.
+LOBE_NONE = LOBE_MODE == 'none'
+LOBE_HERO = LOBE_ON and not LOBE_NONE
 
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 

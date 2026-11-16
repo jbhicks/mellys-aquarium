@@ -119,10 +119,12 @@ blockers and operational debt:
    distortions on high-aspect fish. Implement spotfin and colorful additions
    (chromis, pyramid butterfly) via segmented direct-2D cutouts or authentic 3D sculpts.
    *(Tracked in [Fish art](stories/fish-anatomy-and-art.md) — FISH-ART-05 / [Palette](stories/fleet-palette-and-species.md))*
-4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1]:**
-   Consolidate `preflight.py`, `fish_gate.py --photo`, `turn2_check.py`,
-   `caustics_gate.py`, `floor_gate.py`, `package.py`, and `brs-node` into one
-   blocking CLI command so gates cannot be missed.
+4. **Unified pre-flight blocking runner (`tools/check_all.py`) [P1] — DONE (2026-11-15):**
+   `python tools/check_all.py` runs preflight + caustics + floor + studio asset
+   audit + zip-art (quick, measured 5/5 PASS, exit 0); `--full` adds
+   `fish_gate --photo`, `turn2_check`, `identity_mark_check`, `v1_parity_check`,
+   `package.py` twice (byte-identical) and `brs-node` (reported N/A for a
+   screensaver-only build, no Main). One command now blocks on any failure.
    *(Tracked in [Bake pipeline](stories/bake-pipeline.md) — BAKE-04 / [Runtime](stories/roku-runtime.md) — ROKU-01)*
 5. **BrightScript file modularization [P2]:**
    Revive and complete the extractions from `wip/2d-catalog-refactor`: break out

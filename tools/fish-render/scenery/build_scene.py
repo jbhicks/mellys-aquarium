@@ -84,7 +84,9 @@ def build_mid():
     # v0.11.0: procedural sea fans removed (replaced by photo limu, see PHOTO_BAKES / sprites)
     # cluster A
     a(K.reef_rock(300, 130, 3, 21, crust=0.6, turf=0.4), 160, 588)
-    if RP.LOBE_ON:    # v0.25.27 production: photo lobed-coral hero (reef_photo; REEF_LOBE=0 = v26 legacy)
+    if RP.LOBE_NONE:  # diagnostic: no lobe at all (measure the old element's own footprint)
+        pass
+    elif RP.LOBE_ON:    # v0.25.27 production: photo lobed-coral hero (reef_photo; REEF_LOBE=0 = v26 legacy)
         a(E.Elem(170, 95, 3), 185, 520)   # transparent footprint placeholder; hero baked post-render
     else:
         a(E.lobe_coral(170, 95, 3, 22), 185, 520, base=12, settle=20)
@@ -411,7 +413,7 @@ def main():
         arr, bxy = PP.bake(arr, lay.ox, lay.oy, plant, bx, ph, fog=fog, search_y=sy, flip=flip, rock=rocks_[lname])
         lays[lname] = (lay, arr); print('baked', plant, 'into', lname, 'base', bxy)
     for nm in ((RP.HERO_ORDER if RP.HERO_ON else []) + (RP.PLATE_ORDER if RP.PLATE_ON else [])
-               + (RP.LOBE_ORDER if RP.LOBE_ON else [])):
+               + (RP.LOBE_ORDER if RP.LOBE_HERO else [])):
         lname = RP.HEROES[nm]['layer']
         lay, arr = lays[lname]
         arr, bxy = RP.bake_hero(arr, lay.ox, lay.oy, nm)

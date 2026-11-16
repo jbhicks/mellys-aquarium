@@ -113,6 +113,16 @@ Every gate has a **negative control** that must fail (a known-bad artifact
 from git, a stale capture row, the washed spotfin sheet). A gate that cannot
 fail is not a gate. New gates must ship with their control.
 
+The blocking umbrella for the fast gates (and the full suite with `--full`):
+
+```
+python tools/check_all.py          # preflight, caustics, floor, studio assets, zip art
+python tools/check_all.py --full   # + fish gate, turn/identity/parity, package x2, brs-node
+```
+
+`brs-node` is reported N/A for a screensaver-only build (no Main); the runtime
+witness is the device idle-start on :8087.
+
 ## 4. Deploying to the Roku, and witnessing it
 
 Device: Melly's Roku, Streaming Stick Plus **3830R**, `192.168.1.158`,
