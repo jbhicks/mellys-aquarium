@@ -84,20 +84,43 @@ Notes:
 
 ## AI-generated _v2 models (user-provided, 2026-11-16)
 
-The `_v2` GLBs under `Z:\roku-aquarium\artifacts\fish-3d-models` are
-project-generated AI models. The exact prompts/service/date are held by the
-user; this entry records the assessment and integration path.
+The `_v2` GLBs under `/mnt/media/roku-aquarium/artifacts/fish-3d-models` are
+user-generated AI assets. The exact prompts, generative service/model, and
+per-asset generation date are held by the user; this table records the
+integration path and current status so provenance is reconstructible.
 
-| asset | use | status |
-|---|---|---|
-| Yellow_Tang_v2.glb | yellow_tang geometry candidate | filmed 24f, passes fish_gate; tone skews orange, cheek thick (f10 1.481) |
-| Humuhumu_Reef_Triggerfish_v2.glb | humuhumu geometry candidate | filmed 24f, passes fish_gate and head filter |
-| Hawaiian_Sergeant.glb | new species source art | side-rendered, keyed, shipped as direct-2D sheets |
-| Green_Chromis_v2.glb | new species candidate | parked: uniform body lacks pigment-landmark ink |
+### Fish
 
-The Hawaiian sergeant's shipped art is a side-profile render of the user's
-AI-generated GLB, keyed on magenta and warped with `swim.py --frames 24 --turn
---fill-holes`.
+| asset | source / prompt | model / service | date | license | use / status |
+|---|---|---|---|---|---|
+| Achilles_Tang_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Common_Parrotfish_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Convict_Tang_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Garibaldi_Damselfish_Vibrant_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + flat-lit skin in 3D pipeline |
+| Green_Chromis_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + flat-lit skin in 3D pipeline |
+| Hawaiian_Sergeant.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | direct-2D sheets + v2 geometry in 3D pipeline |
+| Humuhumu_Reef_Triggerfish_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Lyretail_Anthias_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Mandarin_Fish_Vibrant_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + flat-lit skin in 3D pipeline |
+| Moorish_Idol_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Ornate_Butterflyfish_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Pacific_Blue_Tang_Vibrant_Refined_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + flat-lit skin in 3D pipeline |
+| Queen_Angelfish_Vibrant_Refined_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + flat-lit skin in 3D pipeline |
+| Raccoon_Butterflyfish_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+| Yellow_Tang_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | v2 geometry + skin in 3D pipeline |
+
+### Corals
+
+| asset | source / prompt | model / service | date | license | use / status |
+|---|---|---|---|---|---|
+| Montipora_capricornis_coral_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | WebGL reef scan |
+| Pocillopora_meandrina_coral_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | WebGL reef scan |
+| Porites_lobata_coral_v2.glb | user-provided AI prompt | user-provided generative service | 2026-11-16 | all rights reserved, project use | WebGL reef scan |
+
+The Hawaiian sergeant's shipped direct-2D art is a side-profile render of the
+user's AI-generated GLB, keyed on magenta and warped with `swim.py --frames 24
+--turn --fill-holes`. The five new fish without photo skins use a flat
+(emission) render of their v2 GLB as the planar skin source.
 
 - The `models/` directory is git-ignored (29 MB binary); the download is
   reproducible with `sketchfab_download.py <uid>` using the token from

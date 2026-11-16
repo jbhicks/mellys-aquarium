@@ -12,8 +12,12 @@ OUT = os.path.join(DIST, "aquarium.zip")
 
 INCLUDE = ["manifest", "source", "components", "images"]
 
+SIM_ENTRY_SRC = os.path.join(ROOT, "tools", "sim", "web", "sim_entry.brs")
+SIM_ENTRY_ZIP = "source/sim_entry.brs"
+
 
 def main():
+    sim_mode = "--sim" in sys.argv
     bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
     bad += preflight.check_catalog(ROOT, preflight.DEFAULT_CATALOG,
                                    preflight.DEFAULT_FORBID, [])
@@ -33,6 +37,9 @@ def main():
                     for name in files:
                         full = os.path.join(dirpath, name)
                         z.write(full, os.path.relpath(full, ROOT))
+        if sim_mode and os.path.isfile(SIM_ENTRY_SRC):
+            z.write(SIM_ENTRY_SRC, SIM_ENTRY_ZIP)
+            print("added sim entry point", SIM_ENTRY_ZIP)
     print("wrote", OUT, os.path.getsize(OUT), "bytes")
     # Keep the local browser sim on the same build. It serves its own copy,
     # and a stale copy looks exactly like a regression (v0.21.2).

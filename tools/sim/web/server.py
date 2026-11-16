@@ -14,6 +14,7 @@ Usage:
 import http.server
 import json
 import os
+import ssl
 import subprocess
 import sys
 import threading
@@ -104,7 +105,7 @@ def _watch_and_build(zip_path):
                 pending = 0.0
                 print("[live-reload] rebuilding dist/aquarium.zip ...")
                 r = subprocess.run(
-                    [sys.executable, PACKAGE_PY],
+                    [sys.executable, PACKAGE_PY, "--sim"],
                     cwd=ROOT,
                     capture_output=True,
                     text=True,
@@ -200,12 +201,22 @@ if __name__ == "__main__":
     zip_path = os.path.join(directory, "aquarium.zip")
     Handler.extensions_map.update({".wasm": "application/wasm"})
     handler = partial(Handler, directory=directory)
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), handler)
+
+    cert = os.path.join(directory, "certs", "cert.pem")
+    key = os.path.join(directory, "certs", "key.pem")
+    scheme = "http"
+    if os.path.isfile(cert) and os.path.isfile(key):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(cert, key)
+        server.socket = ctx.wrap_socket(server.socket, server_side=True)
+        scheme = "https"
+
     threading.Thread(target=_watch_zip, args=(zip_path,), daemon=True).start()
     if watch_build:
         threading.Thread(target=_watch_and_build, args=(zip_path,), daemon=True).start()
         print("[live-reload] watching source/components/images/manifest -> auto package.py")
-    print("serving %s on http://127.0.0.1:%d/ (Ctrl+C to stop)" % (directory, port))
+    print("serving %s on %s://127.0.0.1:%d/ (Ctrl+C to stop)" % (directory, scheme, port))
     print("[live-reload] watching %s" % zip_path)
     server.serve_forever()
 

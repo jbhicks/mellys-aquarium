@@ -13,6 +13,7 @@ tools/webgl/assets/reef_scan/
 tools/sim/web/lib/
 tools/sim/web/assets/
 tools/sim/web/aquarium.zip
+tools/sim/web/certs/
 
 # reverse-engineering toolchain and targets (large, downloaded)
 tools/re/ghidra/
