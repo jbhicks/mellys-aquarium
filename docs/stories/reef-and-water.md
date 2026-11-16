@@ -205,10 +205,33 @@ and it still reads as props rather than reef.
    `caustics_gate` **ALL LAWS PASS**, `check_all` quick **9/9**. Review A/B:
    `evidence/reef/reef05_farband_ab.png`.
 
-   **Recorded gap:** the shipped `sand_floor.png` is still **not reproducible** —
-   a fresh build differs by 95,140 px and `floor_gate` fails G1/G3/G5_step on it
-   with no art change. Determinism therefore holds for `mid_reef` and `bg_reef`,
-   not the floor; rebuilding it is a separate promotion.
+   **Recorded gap — the sand floor cannot be rebuilt (measured 2026-11-16).**
+   `determinism_check.py --floor` now reports it every run: the shipped
+   `sand_floor.png` is **not reproducible** from the current code.
+
+   | path tried | drift vs shipped |
+   |---|---|
+   | `build_scene.build_floor` (fresh build) | 95,140 px |
+   | `floor_fix.rebuild_floor(occ)` | 95,031 px, max delta 79, rows 183–187 differ across the full width |
+   | the same with `no_tr=True` | 114,347 px |
+   | rebuild + F2 tone (0.32/694) + F3 anchor (0.55) | 27,998 px |
+   | rebuild + F2 (0.16/700) + F3 (0.30) | 47,789 px |
+
+   None reaches zero, so the shipped floor's provenance is not in the tree
+   (v0.25.16-era terms, possibly hand-tuned). The floor is therefore **not
+   promoted** and the check reports rather than fails (`--strict` fails), so a
+   known gap cannot train people to ignore the tool.
+
+   **The rebuilt floor is also bad art, not just different bytes** — judged as a
+   coherent candidate set (candidate `mid_reef` + candidate `sand_floor` + the
+   candidate manifest): `floor_gate` **FAIL G1** (strip **+86.6** luma vs the
+   +55 limit, edge ratio **1.586** vs 1.25; row delta 27.5 is inside its 35
+   limit) and **FAIL G3** (one unanchored bright pocket: core 205.1 / rock 38.3
+   = **5.35** vs the 2.6 limit, wall dip **6.3%** vs the 8% floor, 121 px).
+   G2, G4 and G5 pass, and `caustics_gate` is ALL LAWS PASS on the same set.
+   So the drift is a real edge line plus an unanchored pocket, not encoder
+   noise: rebuilding it needs a deliberate re-promotion with the contact anchor
+   re-tuned, and the sand under every fish changes — an eye call.
 
 1. **Depth bands with explicit jobs.** Far ridge = hazed silhouettes and low
    contrast, no detail above the fog floor. Mid mass = structural rock and
