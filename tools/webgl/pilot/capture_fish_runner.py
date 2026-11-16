@@ -47,16 +47,32 @@ with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=args)
     except Exception:
         b = p.chromium.launch(headless=True, args=args)
+    def spawn(pg, sid):
+        # the fleet is capped, so rare species never seed; trim and ask the page
+        # to spawn the missing one (window.__spawnSchool is the boot debug handle)
+        pg.evaluate("(() => { while (window.__fleet.length > 2) window.__fleet.pop(); })()")
+        for _ in range(60):
+            n = pg.evaluate("(id) => window.__spawnSchool(id, false)", sid)
+            if n:
+                # capture_fish.js needs a fleet of >=4 fish (single-fish species:
+                # cleaner, puffer), so top up with a common school after the target
+                pg.evaluate("(() => { if (window.__fleet.length < 4) window.__spawnSchool('yellow', false); })()")
+                return n
+            time.sleep(1)
+        return 0
+
     for attempt in range(1, ATTEMPTS + 1):
-        missing = WANT - have()
+        missing = sorted(WANT - have())
         if not missing:
             break
+        sid = missing[0]
         pg = b.new_page(viewport={"width": 1280, "height": 720})
-        pg.goto(URL, wait_until="load", timeout=60000)
+        pg.goto(URL + "?v=%d" % attempt, wait_until="load", timeout=60000)
         pg.wait_for_function("window.__fleet && window.__fleet.length > 3", timeout=240000)
+        n = spawn(pg, sid)
         ids = pg.evaluate("window.__fleet.map(f => f.spec && f.spec.id).filter(Boolean)")
-        print("attempt %d: %d fish, species %s" % (attempt, len(ids), sorted(set(ids))))
-        if set(ids) & missing:
+        print("attempt %d: spawn %s -> %d; fleet %s" % (attempt, sid, n, sorted(set(ids))))
+        if n:
             print("  captured:", pg.evaluate(JS))
         pg.close()
         time.sleep(2)

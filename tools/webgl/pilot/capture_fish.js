@@ -48,7 +48,7 @@
     cam.position.set(c.x, c.y + 0.05 * D, c.z + D);
     cam.lookAt(c);
     cam.updateProjectionMatrix();
-    window.__renderer.render(window.__scene, cam);
+    (window.__composer ? window.__composer.render() : window.__renderer.render(window.__scene, cam));
     await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id, {
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });
@@ -62,7 +62,7 @@
     const white = new three.MeshBasicMaterial({ color: 0xffffff });
     const mats = new Map();
     f.mesh.traverse(o => { if (o.isMesh) { mats.set(o, o.material); o.material = white; } });
-    window.__renderer.render(window.__scene, cam);
+    (window.__composer ? window.__composer.render() : window.__renderer.render(window.__scene, cam));
     const gl = window.__renderer.getContext();
     const px = new Uint8Array(4);
     gl.readPixels(window.__renderer.domElement.width >> 1,
