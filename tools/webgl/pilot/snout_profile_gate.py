@@ -11,6 +11,38 @@ THE LAW (approved 2026-11-14, yellow_tang snout review):
      curve does, +0.015*L margin - the "horn with a dip behind it" signature.
   C. closed face: head-on projection of the front 30% must have <= 3% void
      inside its hull (the pancake-canyon law, same as turn_check).
+  D-G. FACE LAWS (added 2026-11-15 whole-head diagnosis, yellow_tang negative
+     control = the shipped v0.25.21 morph must FAIL D/E/F until morph v2):
+     D tip-flatness: tip column height H(f~0.005)/Lb <= FACE['tip_max']
+       (photo 0.026, humuhumu 0.020; shipped tang 0.057 = blunt wall).
+     E eye: painted-eye core (dark skin patch, both flanks) center f must sit
+       within FACE['eyef_tol'] of the photo pupil f, and core/photo extent
+       ratio <= FACE['eyesize_max'] (the v0.25.21 morph pushed the eye 0.04 L
+       forward and stretched it +18% - neither is visible to laws A-C).
+     F mouth cleft: mid-sagittal vertical void between snout tab and jaw, f in
+       [0.02,0.08], <= FACE['void_max']. In the SIDE silhouette the cheeks fill
+       this (union-over-x is solid), so it is NOT a visible open mouth; it is
+       the anatomical cleft the v0.25.21 morph deepened +37% (source 0.081 ->
+       shipped 0.111) when vo pinned at its floor and pushed the jaw down.
+       The photo is a flat mask (always solid) so this is a 3D-only guard law:
+       v2 must not deepen the source sculpt's own cleft. Threshold sits above
+       the source value (0.09) and below the shipped value (0.111).
+     G head GM: geometric mean of H_model/H_photo over f in [0.015,0.25]
+       >= FACE['gm_min'] (keeps a head fix from re-thinning mid-head).
+     H silhouette judder (added 2026-11-15, moorish head diagnosis): max
+       |second difference| of the broadside column height H(f) over the snout
+       window f in [0.005,0.15] (bin width 0.000375, >=4 verts/bin,
+       differenced between consecutive occupied columns) <= FACE['judder_max'].
+       Laws
+       A-G are ratio/mean measures and are blind to a stepped outline; the
+       moorish wall at f=0.145 and its snout-tip prongs read 0.043 here
+       against the shipped tang's 0.012 (the gate also prints the full-head
+       f<=0.25 read as info: shipped tang 0.0325 - a real forehead step that
+       law H catches ahead of the queued tang head loft). Species with no
+       measurable eye
+       (moorish: pupil inside the black band) get an H-only FACE entry.
+     Species without a FACE entry skip D-H (reported face='n/a'), so the
+     fleet default behaviour is byte-identical.
 
 METHOD. At rest pose (uAmp=0) the rendered broadside silhouette equals the
 orthographic (axis -> height) vertex-column envelope, so the model side is
@@ -38,6 +70,7 @@ Usage:
 Exit 0 iff every run species passes all laws.
 """
 import argparse
+import io
 import json
 import os
 import struct
@@ -82,6 +115,24 @@ DEFAULT_SET = ['yellow_tang', 'yellow_tang_snoutv1', 'humuhumu', 'parrotfish',
                'spotfin', 'moorish', 'anthias', 'cleaner_wrasse', 'saddle_wrasse',
                'ornate_butterfly', 'raccoon_butterfly', 'stripebelly_puffer']
 GATE_F = (0.06, 0.10, 0.15, 0.22)
+LB_FRAC = 0.810          # peduncle convention: Lb = 0.810 * total length
+
+# face-law data (measured 2026-11-15, tang whole-head diagnosis). Per species:
+# uv_eye: (cx, cy, r) dark-core UV box in px on the EMBEDDED skin (1666x1114
+# production resolution; scaled per file); photo_pupil_*: blob search params;
+# bands: law thresholds. Values are the diagnosis measurements; the shipped
+# yellow_tang GLB must FAIL D/E/F (negative control) and morph v2 must pass.
+FACE = {
+    'yellow_tang': dict(uv_eye=(1389.5, 499.0, 55.0), core_luma=60,
+                        photo_luma=80, photo_band=(0.08, 0.32),
+                        tip_max=0.040, eyef_tol=0.015, eyesize_max=1.80,
+                        void_max=0.090, gm_min=0.90, judder_max=0.020),
+    # moorish: eye sits inside the black band -> luma laws D-G cannot be
+    # measured there; H-only entry (control: shipped moorish FAILS H 0.043,
+    # tang passes at 0.012 with the identical measurement code).
+    'moorish': dict(judder_max=0.020),
+}
+
 
 
 # ------------------------------------------------------------------ glb
@@ -175,7 +226,7 @@ def model_curves(p, s, smode):
     hull = ndimage.binary_fill_holes(closed)
     void = (hull & ~closed).sum() / max(1, hull.sum())
     return dict(fb=fb, H=H / L, D=Dout, V=Vout, ok=ok, L=L, method=method,
-                canyon=float(void), axis=ax, up=up)
+                canyon=float(void), axis=ax, up=up, zz=zz, thk=thk, D_raw=D, V_raw=V)
 
 
 def at_f(cur, f, key='H'):
@@ -183,6 +234,121 @@ def at_f(cur, f, key='H'):
     fb = cur['fb'][cur['ok']]
     i = np.argmin(np.abs(fb - f))
     return float(a[i])
+
+
+# ------------------------------------------------------------------ face laws
+def glb_face(path):
+    """(uv [N,2], skin luma uint8 [H,W]) from the same GLB; raise if absent."""
+    raw = open(path, 'rb').read()
+    clen = struct.unpack('<I', raw[12:16])[0]
+    j = json.loads(raw[20:20 + clen]); bin0 = 28 + clen
+    uvs = []
+    for m in j.get('models', j.get('meshes', [])):
+        for pr in m['primitives']:
+            if 'TEXCOORD_0' not in pr['attributes']:
+                return None, None
+            a = j['accessors'][pr['attributes']['TEXCOORD_0']]
+            bv = j['bufferViews'][a['bufferView']]
+            off = bin0 + bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+            assert a['componentType'] == 5126 and a['type'] == 'VEC2'
+            uvs.append(np.frombuffer(raw[off:off + a['count'] * 8], dtype=np.float32).reshape(a['count'], 2))
+    uv = np.vstack(uvs) if len(uvs) > 1 else uvs[0]
+    img_bv = None
+    for im in j.get('images', []):
+        if 'bufferView' in im:
+            img_bv = j['bufferViews'][im['bufferView']]
+            break
+    if img_bv is None:
+        return uv, None
+    off = bin0 + img_bv.get('byteOffset', 0)
+    png = raw[off:off + img_bv['byteLength']]
+    luma = np.asarray(Image.open(io.BytesIO(png)).convert('L'))
+    return uv, luma
+
+
+def model_eye(p, uv, luma, eye_box, core_luma):
+    """Dark painted-eye core, both flanks: (f, vertical extent)/Lb."""
+    if uv is None or luma is None:
+        return None
+    SH, SW = luma.shape
+    cx, cy, r = eye_box
+    cx, cy, r = cx * SW / 1666.0, cy * SH / 1114.0, r * SW / 1666.0
+    ax = int(np.argmax(np.ptp(p, axis=0)))
+    tip = p[:, ax].max()
+    Lb = LB_FRAC * np.ptp(p[:, ax])
+    up = [i for i in range(3) if i != ax]
+    up = up[0] if np.ptp(p[:, up[0]]) >= np.ptp(p[:, up[1]]) else up[1]
+    upx = uv[:, 0] * SW; vpx = (1.0 - uv[:, 1]) * SH
+    box = (np.abs(upx - cx) < r) & (np.abs(vpx - cy) < r)
+    sel = np.where(box)[0]
+    if len(sel) < 30:
+        return None
+    core = sel[luma[np.clip(vpx[sel].astype(int), 0, SH - 1),
+                    np.clip(upx[sel].astype(int), 0, SW - 1)] < core_luma]
+    if len(core) < 30:
+        return None
+    pe = p[core]
+    return dict(f=float((tip - pe[:, ax].mean()) / Lb),
+                ext=float(np.ptp(pe[:, up])) / Lb, n=int(len(core)))
+
+
+def model_void(p, cur, frange=(0.02, 0.08), step=0.01):
+    """Largest mid-sagittal vertical void (open mouth cleft) over f in frange."""
+    zz, L, thk = cur['zz'], cur['L'], cur['thk']
+    x = p[:, thk]
+    tipz, zb = zz.max(), zz.min()
+    xmid = np.median(x)
+    slab = np.abs(x - xmid) < 0.014 * L
+    best = 0.0
+    fq = frange[0]
+    while fq <= frange[1] + 1e-9:
+        m = slab & (zz > tipz - (fq + step / 2) * L) & (zz < tipz - (fq - step / 2) * L)
+        ys = np.sort(p[m, cur['up']])
+        if len(ys) >= 12:
+            d = np.diff(ys)
+            if len(d) and d.max() > best:
+                best = float(d.max())
+        fq += step
+    return best / (LB_FRAC * L)
+
+
+def model_judder(p, cur, fmax=0.25, binw=0.000375):
+    """Law H: max |second difference| of the broadside column height H(f) over
+    the head, between CONSECUTIVE OCCUPIED columns (mesh sampling may not fill
+    every micro-bin on scan-derived meshes). Fixed bin width 0.000375 over
+    [0, fmax] (667 bins at the full 0.25 window). A stepped wall or prong edge
+    shows as a |d2H| spike that the ratio laws A-G cannot see."""
+    nf = int(round(fmax / binw))
+    zz, L, up = cur['zz'], cur['L'], cur['up']
+    f = (zz.max() - zz) / L
+    m = f <= fmax
+    bi = np.clip((f[m] / fmax * nf).astype(int), 0, nf - 1)
+    y = p[m, up].astype(np.float64)
+    top = np.full(nf, -np.inf)
+    bot = np.full(nf, np.inf)
+    cnt = np.bincount(bi, minlength=nf)
+    np.maximum.at(top, bi, y)
+    np.minimum.at(bot, bi, y)
+    idx = np.where(cnt >= 4)[0]
+    if len(idx) < 30:
+        return None
+    Hs = (top[idx] - bot[idx]) / L
+    d2 = Hs[:-2] - 2.0 * Hs[1:-1] + Hs[2:]
+    return float(np.abs(d2).max())
+
+
+def head_gm(cur, ph):
+    """Geometric mean of model/photo column-height ratio over f 0.015..0.25.
+    Both sides in total-length units (scale cancels)."""
+    rs = []
+    for fv in np.arange(0.015, 0.2501, 0.005):
+        ph_h = photo_at(ph, fv)
+        if ph_h >= 0.02:      # drop unsegmented notch columns (photo total-len units)
+            rs.append(at_f(cur, fv) / max(1e-6, ph_h))
+    if len(rs) < 20:
+        return None
+    return float(np.exp(np.mean(np.log(np.array(rs)))))
+
 
 
 def dorsal_dip(D, fb, ok):
@@ -205,8 +371,9 @@ def dorsal_dip(D, fb, ok):
 
 
 # ------------------------------------------------------------------ photo side
-def photo_curves(path, prefer='auto'):
+def photo_curves(path, prefer='auto', pupil=None):
     im = np.asarray(Image.open(path).convert('RGB')).astype(int)
+    lum = im.mean(-1)
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
     border = np.median(np.concatenate([im[0, ::7], im[-1, ::7], im[::7, 0], im[::7, -1]]), axis=0)
     d = np.sqrt(((im - border) ** 2).sum(-1))
@@ -241,8 +408,31 @@ def photo_curves(path, prefer='auto'):
     H = (bots - tops) / Lp
     D = (axg - tops) / Lp
     V = (bots - axg) / Lp
-    return dict(f=fsg, H=H, D=D, V=V, nose_right=bool(nose_right), Lp=int(Lp),
-                auto_nose_right=bool(auto_right))
+    out = dict(f=fsg, H=H, D=D, V=V, nose_right=bool(nose_right), Lp=int(Lp),
+               auto_nose_right=bool(auto_right))
+    # pupil blob for the FACE eye laws: darkest compact blob in the head band,
+    # inside the (hole-filled) body; f and extent in Lb units
+    if pupil:
+        pl, (blo, bhi) = pupil
+        from scipy.ndimage import binary_fill_holes
+        bd = binary_fill_holes(body)
+        xa = int(x1 - bhi * Lp) if nose_right else int(x0 + blo * Lp)
+        xb = int(x1 - blo * Lp) if nose_right else int(x0 + bhi * Lp)
+        xa, xb = max(0, xa), min(im.shape[1], xb)
+        band = np.full(im.shape[:2], np.inf)
+        band[:, xa:xb] = lum[:, xa:xb]
+        pm = (band < pl) & bd
+        lab2, n2 = ndimage.label(pm)
+        if n2:
+            szs = ndimage.sum(pm, lab2, range(1, n2 + 1))
+            pm = lab2 == (int(np.argmax(szs)) + 1)
+            pys, pxs = np.where(pm)
+            if len(pys) >= 20:
+                out['pupil'] = dict(f=float((x1 - pxs.mean()) / Lp / LB_FRAC) if nose_right
+                                    else float((pxs.mean() - x0) / Lp / LB_FRAC),
+                                    ext=float(np.ptp(pys) + 1) / (Lp * LB_FRAC),
+                                    n_px=int(len(pys)))
+    return out
 
 
 def photo_at(ph, f, key='H'):
@@ -253,12 +443,14 @@ def photo_at(ph, f, key='H'):
 # ------------------------------------------------------------------ run
 def run(name, verbose=True):
     glb_rel, photo, prefer = SPECIES[name]
-    glb = os.path.join(ROOT, glb_rel.replace('/', os.sep))
+    glb = glb_rel if os.path.isabs(glb_rel) else os.path.join(ROOT, glb_rel.replace('/', os.sep))
     if not os.path.exists(glb):
         return {'species': name, 'error': 'glb missing ' + glb_rel}
     p, s, smode = glb_positions(glb)
     cur = model_curves(p, s, smode)
-    ph = photo_curves(os.path.join(PHOTO_DIR, photo), prefer=prefer)
+    ph = photo_curves(os.path.join(PHOTO_DIR, photo), prefer=prefer,
+                      pupil=(FACE[name]['photo_luma'], FACE[name]['photo_band'])
+                      if 'photo_luma' in FACE.get(name, {}) else None)
     if ph is None:
         return {'species': name, 'error': 'photo segmentation failed'}
     ratios, valid = {}, {}
@@ -280,11 +472,74 @@ def run(name, verbose=True):
                ratios={('f%d%%' % round(f * 100)): round(ratios[f], 3) for f in GATE_F},
                lawA_profile=bool(lawA), lawB_convex=bool(lawB), lawC_closed=bool(lawC),
                pass_all=bool(lawA and lawB and lawC))
+    face = FACE.get(name)
+    face_res = None
+    if face is not None:
+        all_ok = lawA and lawB and lawC
+        face_res = {}
+        if 'tip_max' in face:                       # laws D-G (need FACE skin/pupil data)
+            FACE_CORE_LUMA = face['core_luma']
+            uv, luma = glb_face(glb)
+            eye = model_eye(p, uv, luma, face['uv_eye'], FACE_CORE_LUMA)
+            tip_h = at_f(cur, 0.005) / LB_FRAC
+            void = model_void(p, cur)
+            gm = head_gm(cur, ph)
+            lawD = tip_h <= face['tip_max']
+            lawF = void <= face['void_max']
+            lawG = gm is not None and gm >= face['gm_min']
+            if eye and 'pupil' in ph:
+                lawE = (abs(eye['f'] - ph['pupil']['f']) <= face['eyef_tol']
+                        and eye['ext'] / max(1e-6, ph['pupil']['ext']) <= face['eyesize_max'])
+            else:
+                lawE = False      # unmeasurable eye = blocker, never silent green
+            face_res.update(tip_h=round(tip_h, 3), tip_max=face['tip_max'],
+                            lawD=bool(lawD), eye_f=round(eye['f'], 3) if eye else None,
+                            eye_ext=round(eye['ext'], 4) if eye else None,
+                            pupil_f=round(ph['pupil']['f'], 3) if 'pupil' in ph else None,
+                            pupil_ext=round(ph['pupil']['ext'], 4) if 'pupil' in ph else None,
+                            lawE=bool(lawE), void=round(void, 3), void_max=face['void_max'],
+                            lawF=bool(lawF), gm=round(gm, 3) if gm is not None else None,
+                            gm_min=face['gm_min'], lawG=bool(lawG))
+            all_ok = all_ok and lawD and lawE and lawF and lawG
+        if 'judder_max' in face:                    # law H (geometric, no skin needed)
+            jd = model_judder(p, cur, fmax=0.15)    # decision window (see docstring)
+            jd25 = model_judder(p, cur, fmax=0.25)  # full-head read (info only)
+            lawH = jd is not None and jd <= face['judder_max']
+            face_res.update(judder=round(jd, 4) if jd is not None else None,
+                            judder_head=round(jd25, 4) if jd25 is not None else None,
+                            judder_max=face['judder_max'], lawH=bool(lawH))
+            all_ok = all_ok and lawH
+        res['pass_all'] = bool(all_ok)
+    res['face'] = face_res
     if verbose:
-        print('%-20s %s  A=%s B=%s C=%s  ratios=%s dip m/ph=%.3f/%.3f canyon=%.3f nose=%s%s' %
-              (name, 'PASS' if res['pass_all'] else 'FAIL', lawA, lawB, lawC,
-               res['ratios'], md, pd, cur['canyon'], cur['method'],
-               '  ORIENT-MISMATCH(auto)' if res['orient_mismatch'] else ''))
+        base = '%-20s %s  A=%s B=%s C=%s  ratios=%s dip m/ph=%.3f/%.3f canyon=%.3f nose=%s%s' % (
+            name, 'PASS' if res['pass_all'] else 'FAIL', lawA, lawB, lawC,
+            res['ratios'], md, pd, cur['canyon'], cur['method'],
+            '  ORIENT-MISMATCH(auto)' if res['orient_mismatch'] else '')
+        print(base)
+        if face_res and 'lawD' in face_res:
+            print('%-20s    D=%s tip=%.3f/%.3f  E=%s eye_f %s vs pup %s, ext %s vs %s  '
+                  'F=%s void=%.3f/%.3f  G=%s gm=%.3f/%.2f' %
+                  ('', face_res['lawD'], face_res['tip_h'], face_res['tip_max'],
+                   face_res['lawE'], face_res['eye_f'], face_res['pupil_f'],
+                   face_res['eye_ext'], face_res['pupil_ext'],
+                   face_res['lawF'], face_res['void'], face_res['void_max'],
+                   face_res['lawG'], face_res['gm'] if face_res['gm'] is not None else -1,
+                   face_res['gm_min']))
+        if face_res and 'lawH' in face_res:
+            print('%-20s    H=%s judder=%.4f/%.3f (full-head %.4f)%s' %
+                  ('', face_res['lawH'],
+                   face_res['judder'] if face_res['judder'] is not None else -1,
+                   face_res['judder_max'],
+                   face_res['judder_head'] if face_res['judder_head'] is not None else -1,
+                   '  D=%s tip=%.3f/%.3f  E=%s eye_f %s vs pup %s, ext %s vs %s  '
+                   'F=%s void=%.3f/%.3f  G=%s gm=%.3f/%.2f' %
+                   (face_res['lawD'], face_res['tip_h'], face_res['tip_max'],
+                    face_res['lawE'], face_res['eye_f'], face_res['pupil_f'],
+                    face_res['eye_ext'], face_res['pupil_ext'],
+                    face_res['lawF'], face_res['void'], face_res['void_max'],
+                    face_res['lawG'], face_res['gm'] if face_res['gm'] is not None else -1,
+                    face_res['gm_min']) if 'lawD' in face_res else ''))
     return res
 
 
@@ -315,7 +570,7 @@ def main():
             out.append({'species': nm, 'error': repr(e)})
             print('%-20s ERROR %r' % (nm, e))
     if args.json:
-        json.dump(out, open(args.json, 'w'), indent=1)
+        json.dump(out, open(args.json, 'w'), indent=1, default=float)
     bad = [r['species'] for r in out if not r.get('pass_all')]
     print('failing species:', bad or 'none')
     sys.exit(1 if bad else 0)
