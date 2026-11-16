@@ -22,6 +22,7 @@ FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115
          'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
          'convict_tang': (100, 68), 'achilles_tang': (110, 73),
          'cleaner_wrasse': (52, 17),
+    'hawaiian_sergeant': (100, 72),
          'spotfin': (100, 71),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
          'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
 
@@ -46,6 +47,7 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
+    'hawaiian_sergeant': style(TAIL, amp=0.020),
     # smooth, long-wavelength tail sweep for the reef shark
     'whitetip': style(TAIL, amp=0.034, head=0.004, pow=2.2, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
 }
