@@ -201,19 +201,31 @@ def measure_layer(alpha):
 
 # ------------------------------------------------------------------ main
 
-def tone_layer(arr, gamma=0.55, gain=1.8):
-    """Lift dark baked values to game brightness without clipping the majority."""
-    out = arr.copy().astype(np.float32)
-    a = out[..., 3]
+def tone_layer(arr, gamma=0.55, gain=1.8, sand_tint=(0.95, 0.88, 0.72)):
+    """Lift dark baked values to game brightness; operate in premultiplied
+    linear space. Low-alpha fringe pixels are tinted toward bright sand so they
+    do not darken the open sand behind them when composited."""
+    out = arr.astype(np.float32)
+    a = out[..., 3] / 255.0
     rgb = out[..., :3] / 255.0
-    rgb = np.clip(lin_to_srgb(srgb_to_lin(rgb) ** gamma) * gain, 0, 1)
-    out[..., :3] = rgb * 255.0
-    out[..., 3] = a
+    lin = srgb_to_lin(rgb)
+    a4 = a[..., None]
+    premul = lin * a4
+    toned = np.clip((premul ** gamma) * gain, 0, 1)
+    safe_a = np.where(a4 > 1e-4, a4, 1.0)
+    rgb_out = np.where(a4 > 1e-4, lin_to_srgb(np.clip(toned / safe_a, 0, 1)), 0)
+    # Fringe tint: as alpha drops, pull color toward bright sand.
+    tint = np.array(sand_tint, np.float32).reshape(1, 1, 3)
+    fringe = np.clip(1.0 - a4 * 3.0, 0, 1)  # strong tint below alpha ~0.33
+    rgb_out = rgb_out * (1 - fringe) + tint * fringe
+    out[..., :3] = np.clip(rgb_out, 0, 1) * 255.0
     return out.astype(np.uint8)
 
 
 def build_manifest(out_dir):
-    """Mirror the production manifest, updating only the reef layer entries."""
+    """Mirror the production manifest, updating only the reef layer entries.
+    Keep production draw positions so gates evaluate the new art in the
+    same screen layout; only width/height/bytes change with the new bake."""
     man_path = os.path.join(SCEN, 'manifest.json')
     if not os.path.exists(man_path):
         print('WARN: no production manifest at', man_path)
@@ -224,10 +236,9 @@ def build_manifest(out_dir):
         if not os.path.exists(p):
             continue
         im = Image.open(p)
-        # find x,y from cropped alpha (manifest stores top-left of crop)
-        arr = np.asarray(im)
-        ys, xs = np.where(arr[..., 3] > 0)
-        x, y = (int(xs.min()), int(ys.min())) if len(xs) else (0, 0)
+        prod = man['layers'].get(nm, {})
+        x = prod.get('x', 0)
+        y = prod.get('y', 0)
         man['layers'][nm] = dict(
             file=nm + '.png', x=x, y=y, w=im.width, h=im.height,
             bytes=im.width * im.height * 4,
@@ -354,17 +365,25 @@ def main():
         layers['mid_reef'] = (int(xs.min()), int(ys.min()), mid[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
 
     # metrics
-    report = {}
+    per_layer = {}
     for name in ('bg_reef', 'mid_reef', 'fg_left', 'fg_right'):
         arr = np.asarray(Image.open(os.path.join(out_dir, name + '.png')))
-        report[name] = measure_layer(arr[..., 3])
+        per_layer[name] = measure_layer(arr[..., 3])
         print('%-9s cover %.3f  max_gap %5.1f  components %3d  clones %d  suspect %d  worst_iou %.2f'
-              % (name, report[name]['cover_frac'], report[name]['max_gap_px'],
-                 report[name]['components'], report[name]['clones'],
-                 report[name]['suspect'], report[name]['worst_iou']))
+              % (name, per_layer[name]['cover_frac'], per_layer[name]['max_gap_px'],
+                 per_layer[name]['components'], per_layer[name]['clones'],
+                 per_layer[name]['suspect'], per_layer[name]['worst_iou']))
 
     build_manifest(out_dir)
 
+    report = {
+        'candidate': 'C',
+        'generator': 'tools/webgl/reef_bake.js + tools/fish-render/scenery/composed_reef.py',
+        'source_passes': ['reef_color.png', 'reef_depth.png', 'reef_id.png'],
+        'layers': {name: name + '.png' for name in per_layer},
+        'manifest': 'manifest.json',
+        'per_layer': per_layer,
+    }
     report_path = os.path.join(out_dir, 'report.json')
     json.dump(report, open(report_path, 'w'), indent=1)
     print('wrote', out_dir)

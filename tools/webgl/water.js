@@ -198,5 +198,5 @@ export function createWater(scene, renderer) {
   // A/B: the ghost-tube art reads worse than no layer; kept off pending new source art.
   // bgLayer('/images/scenery/mid_reef.png', 140, 140 * (183 / 1003), 0, -5.2, -26, 0.16);
 
-  return { shared, texLoader, backdrop, topSun, bgLayer };
+  return { shared, texLoader, backdrop, topSun, bgLayer, sand };
 }

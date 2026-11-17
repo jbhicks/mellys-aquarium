@@ -195,15 +195,15 @@ def derive(A, top, legacy):
     surf = top.copy()
     valid = surf >= 0
 
-    def surface_at(x):
+    def nearest_column(x, max_d=120):
         x = int(np.clip(round(x), 0, W - 1))
         if valid[x]:
-            return int(surf[x])
-        for d in range(1, 60):                       # nearest column with reef
+            return x, int(surf[x])
+        for d in range(1, max_d + 1):
             for xx in (x - d, x + d):
                 if 0 <= xx < W and valid[xx]:
-                    return int(surf[xx])
-        return None
+                    return xx, int(surf[xx])
+        return None, None
 
     def open_below(x, y, need=60):
         x = int(np.clip(round(x), 0, W - 1))
@@ -211,21 +211,17 @@ def derive(A, top, legacy):
 
     graze, cleaner, hide, zones = [], [], [], []
     for a in legacy['graze']:
-        x = a['x']; s = surface_at(x)
+        x = a['x']; sx, s = nearest_column(x)
         if s is None:
             continue
         if a.get('mode', 0) == 1:
-            # side face: the printed x is a composition choice, but the spot is only
-            # valid where the rock is solid AND the approach side is open water, so
-            # search a small window and flip `face` if the rock is on the wrong side
+            # side face: search a small window and flip `face` if needed
             best = None
             for dx in (0, -8, 8, -16, 16, -24, 24, -32, 32):
-                xx = int(np.clip(round(x), 0, W - 1)) + dx
-                if not (0 <= xx < W):
+                xx = sx + dx
+                if not (0 <= xx < W) or not valid[xx]:
                     continue
-                ss = surface_at(xx)
-                if ss is None:
-                    continue
+                ss = surf[xx]
                 for yy in range(ss + 14, min(H - 2, ss + 90), 4):
                     if A[yy, xx] < 0.5:
                         continue
@@ -241,41 +237,46 @@ def derive(A, top, legacy):
             if best:
                 graze.append(dict(x=float(best[0]), y=float(best[1]), mode=1, face=best[2]))
             else:
-                graze.append(dict(x=x, y=float(s + 22), mode=1, face=a.get('face', 1) or 1))
+                graze.append(dict(x=float(sx), y=float(s + 22), mode=1, face=a.get('face', 1) or 1))
         else:                                        # top: 4 px into the surface
-            graze.append(dict(x=x, y=float(s + 4), mode=0, face=0))
+            graze.append(dict(x=float(sx), y=float(s + 4), mode=0, face=0))
 
     for a in legacy['cleaner']:
-        s = surface_at(a['x'])
+        sx, s = nearest_column(a['x'])
         if s is None:
             continue
+        # hover in open water above the reef; start above surface and drop to clear alpha
+        x = float(sx)
         y = max(40.0, float(s - 30))
-        while y > 40 and A[int(y), int(a['x'])] > 0.25:
+        while y > 40 and A[int(y), int(x)] > 0.25:
             y -= 4
-        cleaner.append(dict(x=a['x'], y=float(y)))
+        cleaner.append(dict(x=x, y=float(y)))
 
     for a in legacy['hide']:
-        s = surface_at(a['x'])
+        sx, s = nearest_column(a['x'])
         if s is None:
             continue
         y = s + 6
-        while y < H - 1 and A[y, int(a['x'])] < 0.5:
+        while y < H - 1 and A[y, sx] < 0.5:
             y += 2
-        hide.append(dict(x=a['x'], y=float(y)))
+        # hide only counts if there is enough opaque reef below the point
+        if (A[y:, sx] > 0.5).sum() >= 50:
+            hide.append(dict(x=float(sx), y=float(y)))
 
     for a in legacy['zones']:
-        s = surface_at(a['x'])
+        sx, s = nearest_column(a['x'])
         if s is None:
             continue
+        x = float(sx)
         y = max(40.0, float(s - 26))
-        while y > 40 and A[int(y), int(a['x'])] > 0.25:
+        while y > 40 and A[int(y), int(x)] > 0.25:
             y -= 4
-        zones.append(dict(x=a['x'], y=float(y)))
+        zones.append(dict(x=x, y=float(y)))
 
     st = legacy['station']
-    sx = st['x'] if st else 785.0
-    s = surface_at(sx)
-    station = dict(x=sx, y=float(max(24, s - 10)), top=float(s)) if s is not None else st
+    sx0 = st['x'] if st else 785.0
+    sx, s = nearest_column(sx0)
+    station = dict(x=float(sx), y=float(max(24, s - 10)), top=float(s)) if s is not None else st
     return dict(graze=graze, cleaner=cleaner, hide=hide, zones=zones, station=station)
 
 
