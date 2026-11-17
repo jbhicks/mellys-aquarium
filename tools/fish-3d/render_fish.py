@@ -110,6 +110,14 @@ if not cfg.get("loft"):
     if (h1.max() - h1.min()) > (h2.max() - h2.min()):
         fish.data.transform(mathutils.Matrix.Rotation(math.pi, 4, "Z"))
         print("nose was at +Y; rotated 180")
+    # span law override: some sculpts have a smaller cross-section at the tail
+    # than at the head (hawaiian_sergeant_v2: compact forked tail vs deep
+    # nape), so the thin-end law lands the nose on the tail and everything
+    # downstream (u, fin_s, the wave) runs backwards. cfg says which end is
+    # the nose; rotate once and the laws re-derive consistently from it.
+    if cfg.get("orient_flip"):
+        fish.data.transform(mathutils.Matrix.Rotation(math.pi, 4, "Z"))
+        print("orient_flip: span rule disagreed with cfg; rotated 180 (cfg nose)")
     coords = np.array([v.co for v in fish.data.vertices])
 
     # ---- level the spine

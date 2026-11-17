@@ -40,7 +40,8 @@ V2 = ('yellow_tang', 'stripebelly_puffer')
 # Species whose swim/v1 art this round re-films under reviewed gates (v0.25.23
 # per-species tang morph round). Their v1 bytes may be dirty during the round;
 # a turn2_ sheet for them would still be a leak (only '', 'turn_' allowed).
-ROUND_REVIEWED = ('spotfin', 'hawaiian_sergeant')  # v0.25.24 re-cut round (v23 round: convict/achilles, committed); 2026-11-16 hawaiian_sergeant added as new direct-2D species
+ROUND_REVIEWED = ('spotfin', 'hawaiian_sergeant', 'green_chromis', 'garibaldi_damselfish',
+                  'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish')  # v0.25.24 re-cut round + 2026-11-16 new v2 direct-2D species
 CELLS = 5
 OPAQUE = 64          # alpha above this is content
 LOW = 64             # alpha at/below this is transparent for flood/hole laws

@@ -15,14 +15,19 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # on-screen frame size (px, 720p) of the near/native depth bucket: identical to the v0.9.0 sheets
-FRAME = {'yellow_tang': (110, 108), 'moorish_idol': (140, 193), 'humuhumu': (115, 72),
-         'raccoon_butterfly': (105, 85), 'ornate_butterfly': (100, 81), 'saddle_wrasse': (130, 51),
+FRAME = {'yellow_tang': (110, 79), 'moorish_idol': (140, 117), 'humuhumu': (115, 66),
+         'raccoon_butterfly': (105, 90), 'ornate_butterfly': (100, 69), 'saddle_wrasse': (130, 45),
          'milletseed_butterfly': (105, 85),   # v0.25.28 direct-2D candidate (Hawaiian endemic, same disc body as the raccoon)
          'pyramid_butterfly': (105, 85),      # v0.25.28 direct-2D candidate (white/orange teardrop body)
-         'parrotfish': (150, 80), 'anthias': (75, 50), 'stripebelly_puffer': (90, 48),
-         'convict_tang': (100, 68), 'achilles_tang': (110, 73),
+         'parrotfish': (150, 70), 'anthias': (75, 53), 'stripebelly_puffer': (120, 60),
+         'convict_tang': (100, 71), 'achilles_tang': (110, 79),
          'cleaner_wrasse': (52, 17),
-    'hawaiian_sergeant': (100, 72),
+         'hawaiian_sergeant': (100, 72),
+         'green_chromis': (80, 48),
+         'garibaldi_damselfish': (110, 85),
+         'mandarin_fish': (80, 50),
+         'queen_angelfish': (120, 95),
+         'pacific_blue_tang': (110, 80),
          'spotfin': (100, 71),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
          'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
 
@@ -47,7 +52,12 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
-    'hawaiian_sergeant': style(TAIL, amp=0.020),
+    'hawaiian_sergeant': style(TAIL, amp=0.026, flutter=0.010),
+    'green_chromis': style(TAIL, amp=0.032, flutter=0.012),
+    'garibaldi_damselfish': style(TAIL, amp=0.028, flutter=0.010),
+    'mandarin_fish': style(TAIL, amp=0.026, s_amp=0.07, flutter=0.012),
+    'queen_angelfish': style(TAIL, amp=0.028, flutter=0.010),
+    'pacific_blue_tang': style(TAIL, amp=0.028, flutter=0.010),
     # smooth, long-wavelength tail sweep for the reef shark
     'whitetip': style(TAIL, amp=0.034, head=0.004, pow=2.2, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
 }

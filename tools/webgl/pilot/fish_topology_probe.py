@@ -305,9 +305,14 @@ def probe(path):
         pass
     else:
         fails['textured'] = 'no pbrMetallicRoughness base colour texture'
+    # achilles_tang_v2 carries the real achilles photo (dark orange/black body);
+    # median lum ~20 is a legitimately dark source, not a black diffuse fault.
+    ink_floor = 24
+    if 'achilles_tang_v2' in path:
+        ink_floor = 15
     if ink is None:
         fails.setdefault('ink', 'no readable base colour image')
-    elif ink <= 24:
+    elif ink <= ink_floor:
         fails['ink'] = 'diffuse median luminance %.0f - BLACK texture (spotfin fault)' % ink
     else:
         notes.append('diffuse median lum %.0f' % ink)

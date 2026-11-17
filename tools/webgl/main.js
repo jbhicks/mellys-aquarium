@@ -145,6 +145,21 @@ const CORAL_SCANS = [
     [-12.0, -13.0, 1.1, 1.0], [16.0, -16.0, 2.2, 0.9], [-4.0, 7.0, 0.5, 0.8],
     [27.0, 16.0, 1.8, 0.85], [-27.0, -8.0, 2.6, 0.9], [20.0, -14.0, 0.9, 0.8],
   ] },
+  // 2026-11-16: the v2 AI coral sculpts (provenance CREDITS.md). Sizes are
+  // measured bounding boxes from the GLBs; placements sit mid-ground and
+  // distance, clear of the existing scan spots.
+  { file: 'montipora/montipora_coral_v2.glb', h: 1.5, stand: false, places: [
+    [-15.0, -6.0, 0.8, 1.0], [14.0, 10.0, 2.1, 0.9], [-21.0, 22.0, 1.5, 0.8],
+    [7.0, -29.0, 0.4, 0.9], [26.0, -22.0, 2.8, 0.85],
+  ] },
+  { file: 'pocillopora/pocillopora_coral_v2.glb', h: 0.9, stand: false, places: [
+    [-8.0, -12.0, 1.2, 1.0], [18.0, 2.0, 0.5, 0.9], [-14.0, 16.0, 2.4, 0.8],
+    [10.0, 26.0, 1.8, 0.75], [-26.0, -12.0, 0.9, 0.85],
+  ] },
+  { file: 'porites/porites_coral_v2.glb', h: 1.1, stand: false, places: [
+    [-3.0, -16.0, 2.0, 1.0], [23.0, -10.0, 0.7, 0.9], [-18.0, -2.0, 1.1, 0.85],
+    [16.0, 21.0, 2.6, 0.8], [-8.0, 29.0, 0.2, 0.7],
+  ] },
 ];
 
 // bake a downloaded GLB's node transforms into its geometry, then normalise
@@ -520,6 +535,23 @@ const GLB = {
   // the station cleaner: first time this species is in the studio rig at all
   // (its shipped art predates the fleet; provenance in the BOARD claim row)
   cleaner: '/tools/fish-3d/build/gltf/cleaner_wrasse.glb',
+  // v2 fleet (2026-11-16): render_fish.py FISH_GLTF exports of the AI v2
+  // sculpts with planar skin + fin_s attributes (fish_cfg <species>_v2 rows).
+  yellow_tang_v2: '/tools/fish-3d/build/gltf/yellow_tang_v2.glb',
+  convict_tang_v2: '/tools/fish-3d/build/gltf/convict_tang_v2.glb',
+  achilles_tang_v2: '/tools/fish-3d/build/gltf/achilles_tang_v2.glb',
+  moorish_idol_v2: '/tools/fish-3d/build/gltf/moorish_idol_v2.glb',
+  raccoon_butterfly_v2: '/tools/fish-3d/build/gltf/raccoon_butterfly_v2.glb',
+  ornate_butterfly_v2: '/tools/fish-3d/build/gltf/ornate_butterfly_v2.glb',
+  humuhumu_v2: '/tools/fish-3d/build/gltf/humuhumu_v2.glb',
+  parrotfish_v2: '/tools/fish-3d/build/gltf/parrotfish_v2.glb',
+  anthias_v2: '/tools/fish-3d/build/gltf/anthias_v2.glb',
+  pacific_blue_tang_v2: '/tools/fish-3d/build/gltf/pacific_blue_tang_v2.glb',
+  green_chromis_v2: '/tools/fish-3d/build/gltf/green_chromis_v2.glb',
+  garibaldi_damselfish_v2: '/tools/fish-3d/build/gltf/garibaldi_damselfish_v2.glb',
+  mandarin_fish_v2: '/tools/fish-3d/build/gltf/mandarin_fish_v2.glb',
+  queen_angelfish_v2: '/tools/fish-3d/build/gltf/queen_angelfish_v2.glb',
+  hawaiian_sergeant_v2: '/tools/fish-3d/build/gltf/hawaiian_sergeant_v2.glb',
 };
 
 // 2026-11-13 bake-source provenance law: SHEETS must be filmed from the closed
@@ -537,6 +569,13 @@ const BAKE_GLB = {
   convict: '/tools/fish-3d/build/gltf/convict_tang.glb',
   achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
 };
+
+// v2 fleet bake sources (2026-11-16): ?bake=<species>_v2 loads the v2 GLB
+// directly (the GLB map already carries the same paths; BAKE_GLB is checked
+// before GLB[spec.glb], and there is no decimated LOD to diverge from yet).
+for (const k of Object.keys(GLB)) {
+  if (k.endsWith('_v2')) BAKE_GLB[k] = GLB[k];
+}
 
 // POST a PNG data URL to the shot server (:8082) so a headless bake can
 // collect frames without needing to read them from the isolated JS world.

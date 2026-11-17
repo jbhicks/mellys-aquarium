@@ -43,11 +43,14 @@ def main():
     print("wrote", OUT, os.path.getsize(OUT), "bytes")
     # Keep the local browser sim on the same build. It serves its own copy,
     # and a stale copy looks exactly like a regression (v0.21.2).
-    web = os.path.join(ROOT, "tools", "sim", "web")
-    if os.path.isdir(web):
-        import shutil
-        shutil.copyfile(OUT, os.path.join(web, "aquarium.zip"))
-        print("synced tools/sim/web/aquarium.zip")
+    # Only sync when --sim: a production build must not clobber the sim entry
+    # point (source/sim_entry.brs is added only in sim mode).
+    if sim_mode:
+        web = os.path.join(ROOT, "tools", "sim", "web")
+        if os.path.isdir(web):
+            import shutil
+            shutil.copyfile(OUT, os.path.join(web, "aquarium.zip"))
+            print("synced tools/sim/web/aquarium.zip")
     with zipfile.ZipFile(OUT) as z:
         for n in z.namelist():
             print("  ", n)

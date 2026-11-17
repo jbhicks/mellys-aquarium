@@ -40,7 +40,8 @@ FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv
 CATALOG = {'yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_idol',
            'humuhumu', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
            'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse',
-           'hawaiian_sergeant'}
+           'hawaiian_sergeant', 'green_chromis', 'garibaldi_damselfish',
+           'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish'}
 TURN_FRAMES = 3
 CORNER_ALPHA = 200
 # A sheet whose cells are hollow outlines (open mesh, alpha only on grazing faces)

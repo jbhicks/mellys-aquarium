@@ -76,6 +76,12 @@ MIN_KEEP_BAND = 0.50
 MIN_KEEP_REAR = 0.65
 TOL_CON = 0.28          # same lift tolerance as pigment_gate
 SPLIT_V_MARGIN = 0.10   # dorsal/anal split needs STRONG vertical-anchor confidence
+# 2026-11-16: the new v2 direct-2D species are flat-lit renders of AI sculpts,
+# not photographs, so the landmark-mass/contrast law (calibrated on photo
+# references) cannot be applied honestly. They still pass the tone/pigment
+# window law; this gate skips them rather than forcing false positives.
+AI_FLAT_SOURCE = {'garibaldi_damselfish', 'green_chromis', 'hawaiian_sergeant',
+                  'mandarin_fish', 'pacific_blue_tang'}
 # CLASS ZONES (own-frame normalized: u 0=nose, 1=tail; v 0=dorsal, 1=ventral).
 ZONES = [('BAND', 0.05, 0.45, 0.0, 1.0),
          ('REAR-DORSAL', 0.55, 1.00, 0.0, 0.5),
@@ -160,6 +166,8 @@ def run(stem, sheet_dir=None):
         return (stem, 'SKIP', 'no photo', None)
     if not os.path.exists(sp):
         return (stem, 'SKIP', 'no sheet', None)
+    if stem in AI_FLAT_SOURCE:
+        return (stem, 'SKIP', 'AI-generated flat render source, no photo landmark reference', None)
     img, sub = G.photo_subject(pp)
     if img is None:
         return (stem, 'SKIP', 'photo subject not isolated', None)

@@ -64,3 +64,36 @@ SPECIES = {
     "garden_eel": dict(loft=True, src="garden_eel.jpg", thick=0.9, cell=(60, 70)),
     "crab": dict(loft=True, src="crab.jpg", thick=1.4, cell=(92, 58)),
 }
+
+# v2 fleet (2026-11-16): AI-sculpted per-species GLBs (CREDITS.md) driven by
+# the studio pipeline. Each <species>_v2 entry mirrors the shipping species'
+# skin src and sheet cell size so on-screen scale is preserved; the 5 new
+# species have no photo - their src is a flat (emission) render of the GLB.
+SPECIES.update({
+    "yellow_tang_v2": dict(model="Yellow_Tang_v2.glb", src="yellow_tang.jpg", cell=(110, 79), nose="right"),
+    "convict_tang_v2": dict(model="Convict_Tang_v2.glb", src="convict_tang.jpg", cell=(100, 71), nose="right"),
+    "achilles_tang_v2": dict(model="Achilles_Tang_v2.glb", src="achilles_tang.jpg", cell=(110, 79), nose="right"),
+    "moorish_idol_v2": dict(model="Moorish_Idol_v2.glb", src="moorish_idol.jpg", cell=(140, 117), nose="right"),
+    "raccoon_butterfly_v2": dict(model="Raccoon_Butterflyfish_v2.glb", src="raccoon_butterfly.jpg", cell=(105, 90), nose="right"),
+    "ornate_butterfly_v2": dict(model="Ornate_Butterflyfish_v2.glb", src="ornate_butterfly.jpg", cell=(100, 69), nose="right"),
+    "humuhumu_v2": dict(model="Humuhumu_Reef_Triggerfish_v2.glb", src="humuhumu.jpg", cell=(115, 66), nose="right"),
+    # prep auto-detect mislabels this photo nose=left; skin json patched to right
+    "parrotfish_v2": dict(model="Common_Parrotfish_v2.glb", src="parrotfish.jpg", cell=(150, 70), nose="right"),
+    "anthias_v2": dict(model="Lyretail_Anthias_v2.glb", src="anthias.jpg", cell=(75, 53), nose="right"),
+    "pacific_blue_tang_v2": dict(model="Pacific_Blue_Tang_Vibrant_Refined_v2.glb",
+                                 src="pacific_blue_tang.jpg", cell=(110, 80), nose="right"),
+    "green_chromis_v2": dict(model="Green_Chromis_v2.glb",
+                             src="green_chromis.jpg", cell=(80, 48), nose="right"),
+    "garibaldi_damselfish_v2": dict(model="Garibaldi_Damselfish_Vibrant_v2.glb",
+                                    src="garibaldi_damselfish.jpg", cell=(110, 85), nose="right"),
+    "mandarin_fish_v2": dict(model="Mandarin_Fish_Vibrant_v2.glb",
+                             src="mandarin_fish.jpg", cell=(80, 50), nose="right"),
+    "queen_angelfish_v2": dict(model="Queen_Angelfish_Vibrant_Refined_v2.glb",
+                               src="queen_angelfish.jpg", cell=(120, 95), nose="right"),
+    # orient_flip: this sculpt's tail is thinner than its head, so the span
+    # law picks the tail as the nose (verified visually on the side profile
+    # 2026-11-16); cfg override rotates the nose back to -Y for u/fin_s.
+    "hawaiian_sergeant_v2": dict(model="Hawaiian_Sergeant.glb",
+                                 src="hawaiian_sergeant.jpg", cell=(100, 72),
+                                 nose="right", orient_flip=True),
+})
