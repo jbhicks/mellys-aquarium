@@ -435,10 +435,11 @@ const SPECIES = [
   // GLB keeps the bulbous snout.
   { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
   { id: 'convict',  glb: 'convict_tang_v2', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012 },
-  // v2 sculpt shape fixes: achilles v2 is cylindrical (reads top-down), so
-  // we squash X and stretch Y in makeFish. parrot/humuhumu v2 read poorly;
-  // pre-v2 GLBs are used instead.
-  { id: 'achilles', glb: 'achilles_tang_v2', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012, shapeScale: [0.55, 1.45, 1.0] },
+  // Reverted/held species: the v2 sculpts for these read poorly (achilles
+  // top-down/cylindrical, parrot blobby, humu flattened). Using pre-v2 GLBs
+  // as placeholders until better assets arrive.
+  { id: 'achilles', glb: 'achilles_tang', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
+    skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
   { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
@@ -557,11 +558,11 @@ const GLB = {
 // (see GLB map above), so live and bake source differ only by container.
 const BAKE_GLB = {
   // 2026-11-16: bake source follows the live fleet choice for each species.
-  // yellow reverted to original (snout), parrot/humuhumu to pre-v2 (shape),
-  // achilles stays v2 with shapeScale. Non-v2 species fall back to GLB[spec.glb].
+  // yellow/achilles/parrot/humuhumu reverted to pre-v2 GLBs (snout/shape).
+  // Non-v2 species fall back to GLB[spec.glb].
   yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
   convict: GLB.convict_tang_v2,
-  achilles: GLB.achilles_tang_v2,
+  achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
   parrot: '/tools/fish-3d/build/gltf/parrotfish.glb',
   moorish: GLB.moorish_idol_v2,
