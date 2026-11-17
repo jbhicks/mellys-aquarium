@@ -6,6 +6,8 @@ tools/fish-render/build/
 __pycache__/
 tools/fish-render/scenery/out/
 tools/fish-render/scenery/cache/
+tools/fish-render/scenery/composed_out/
+tools/fish-render/scenery/composed_b/
 tools/fish-3d/models/
 tools/fish-3d/build/
 tools/webgl/assets/reef/

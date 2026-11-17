@@ -10,17 +10,17 @@ deployed and witnessed. This file only says **where things stand**.
 | | |
 |---|---|
 | remote | `github.com/jbhicks/mellys-aquarium` |
-| branch | `feat/fish-integrity-milestone` (not merged to `main`) |
+| branch | `main` |
 | HEAD | current worktree |
-| pushed | no — local commits need push |
-| baseline source build | **v0.25.27** (`manifest` `build_version=27`) |
+| pushed | yes — `main` and `feat/fish-integrity-milestone` are at `904b048` |
+| baseline source build | **v0.25.28** (`manifest` `build_version=28`) |
 
 ## The device (Melly's Roku, 3830R, 192.168.1.158, OS 16.0.4)
 
 | | |
 |---|---|
-| installed + running | **v0.25.26**, screensaver element `id=dev type=ssvr` |
-| pending | **v0.25.27** — not yet deployed (see blockers below) |
+| installed + running | **v0.25.27**, screensaver element `id=dev type=ssvr` |
+| pending | **v0.25.28** — source is promoted; deploy on next screensaver start |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the
@@ -50,15 +50,37 @@ operator pick it in Settings → Theme → Screensavers.
 - **Spotfin butterfly held out of the active roster** (`weight: 0` in
   `source/fish_catalog.brs`) until the direct-2D cutout is promoted
   (FISH-ART-05). Current source build is **v0.25.28**.
-- Shipped milestones include v0.25.26 (cleaner larger cell). The next pending
-  deployment is v0.25.27.
+- Shipped milestones include v0.25.26 (cleaner larger cell) and v0.25.27
+  (central reef arch, tank fidelity green). The next pending deployment is
+  **v0.25.28** (spotfin held out of active roster).
+- **REEF-06 composer is built and two candidates are measured.**
+  `tools/webgl/reef_bake.html` + `reef_bake.js` render one composed 3D reef set
+  to color/depth/object-ID passes using the fish light rig.
+  `tools/fish-render/scenery/composed_reef.py` splits the passes into
+  `bg_reef` / `mid_reef` / `fg_left` / `fg_right`, applies `floor_fix.f1_tail`,
+  writes the manifest, and reports per-band density metrics.
+  - Candidate A (depth split): `tools/fish-render/scenery/composed_out/`.
+    Cover is good, clones 0, but the mid band is dominated by two large side
+    boulders with a 42 px central channel and the tonal range is either too
+    dark or clipped; it still reads as a collage of props.
+  - Candidate B (object-group split): `tools/fish-render/scenery/composed_b/`.
+    Darker and more fragmented; the group thresholds split the mid-ground
+    ridge into separate pieces.
+  - Floor gate: candidate A passes G1, G3, G4, G5; **FAIL G2** (open-sand
+    p50 147 vs 154±4). Anchor check against the candidate mid layer shows
+    10/14 anchors miss because the new geometry does not cover the old grazing
+    stations.
+  - Verdict: both candidates still read as collages. Per the REEF-06 stop
+    rule, the next step is to author a single continuous reef form (a back
+    ridge + continuous mid-wall + side frames) rather than re-using the
+    scattered live-scene placement, and to include the water backdrop/sand in
+    the bake for ambient bounce while masking them out of the exported layers.
 - Known open items:
-  1. **Fix anthias tank fidelity** so `check_all.py --full` is green.
-  2. **Deploy v0.25.27** to Melly's Roku and witness.
-  3. Scanned foreground lobe coral + limu de-duplication (was v0.25.27 WIP,
-     now queued behind the arch milestone).
-  4. Hold the spotfin out of the active roster.
-  5. REEF-05 reef layering staged replacement ladder.
+  1. **REEF-06** — compose one reef from a single 3D scene (top visual
+     priority; two measured candidates need a continuous composition next).
+  2. Deploy **v0.25.28** to Melly's Roku and witness.
+  3. Scanned foreground lobe coral + limu de-duplication.
+  4. Direct-2D cutout for spotfin (FISH-ART-05).
 
 ## Git-ignored artifacts (≈1.2 GB — they do NOT travel with git)
 
