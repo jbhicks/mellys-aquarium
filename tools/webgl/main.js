@@ -428,13 +428,25 @@ scene.add(snow);
 // (schooling, burst-and-glide, curiosity, grazing, fear, dashes) runs on top.
 const SPECIES = [
   // bob = whole-body vertical oscillation (shader); tangs read bouncy at 0.026, tuned down
-  { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
-  { id: 'convict',  glb: 'convict_tang', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012,
-    skin: '/tools/fish-3d/build/skins/convict_tang_skin.png' },
-  { id: 'achilles', glb: 'achilles_tang', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
-    skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
-  { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
-  { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
+  // 2026-11-16: v2 AI-sculpted fleet. These are per-species GLBs with embedded
+  // planar skin + fin_s (COLOR_0 aFish), nose=+Z, so no shared-sculpt skin
+  // overrides and no flip/flipU flags are needed.
+  { id: 'yellow',   glb: 'yellow_tang_v2',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
+  { id: 'convict',  glb: 'convict_tang_v2', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012 },
+  { id: 'achilles', glb: 'achilles_tang_v2', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012 },
+  { id: 'humuhumu', glb: 'humuhumu_v2',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
+  { id: 'parrot',   glb: 'parrotfish_v2',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true },
+  { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
+  { id: 'raccoon',  glb: 'raccoon_butterfly_v2', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
+  { id: 'ornate',   glb: 'ornate_butterfly_v2',  len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
+  { id: 'anthias',  glb: 'anthias_v2',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
+  // 2026-11-16 new v2 species (no pre-v2 GLB existed).
+  { id: 'pacific_blue_tang', glb: 'pacific_blue_tang_v2', len: [3.4, 4.0], speed: [1.7, 2.5], group: [2, 5], school: 0.7,  band: [-1.0, 3.0], z: [-5, 9],   graze: 0.40, herb: true, bob: 0.012 },
+  { id: 'green_chromis',     glb: 'green_chromis_v2',     len: [2.0, 2.5], speed: [2.0, 2.8], group: [4, 8], school: 1.0,  band: [0.0, 3.5], z: [-2, 10],  graze: 0.15, herb: true, bob: 0.010 },
+  { id: 'garibaldi_damselfish', glb: 'garibaldi_damselfish_v2', len: [3.0, 3.6], speed: [1.4, 2.0], group: [1, 3], school: 0.2,  band: [-1.5, 2.5], z: [-4, 8],   graze: 0.30, herb: true, bob: 0.010 },
+  { id: 'mandarin_fish',     glb: 'mandarin_fish_v2',     len: [1.8, 2.2], speed: [0.8, 1.3], group: [1, 1], school: 0.0,  band: [-3.0, -0.5], z: [-6, 5],  graze: 0.0,  bob: 0.006 },
+  { id: 'queen_angelfish',   glb: 'queen_angelfish_v2',   len: [3.2, 3.8], speed: [1.3, 1.9], group: [1, 2], school: 0.15, band: [-1.0, 3.0], z: [-4, 9],   graze: 0.35, herb: true, bob: 0.010 },
+  { id: 'hawaiian_sergeant', glb: 'hawaiian_sergeant_v2', len: [2.4, 2.9], speed: [1.6, 2.4], group: [3, 6], school: 0.9,  band: [-0.5, 3.0], z: [-3, 9],   graze: 0.20, herb: true, bob: 0.010 },
   // flip:true here is CORRECTED-BY-NECESSITY, not decoration: main.js's raw-path rule picks the nose by the
   // smaller VERTICAL section, and on this disc-shaped sculpt that margin is only 10% (0.489 vs 0.537) - it
   // chose the caudal fin. Thickness (t:h 0.245 vs 0.482, pilot/raw_nose_anatomy.py) says the head is the other
@@ -458,30 +470,7 @@ const SPECIES = [
   // Loft convention: nose +Z, s authored 0-at-nose (COLOR_0) - like moorish,
   // NO flip flag; the old raw-path flip debate died with the raw path.
   { id: 'spotfin',  glb: 'spotfin',     len: [3.0, 3.8], speed: [1.6, 2.3], group: [1, 3], school: 0.25, band: [0.0, 3.0],  z: [-7, 4],   graze: 0.35, herb: true },
-  // the moorish idol sculpt came out of our own loft pipeline (COLOR_0 aFish +
-  // skin texture embedded). Its flat stage-7 render (164/std 6/0% ink on an
-  // atlas that films 59/7.4% dark) was hypothesised 2026-11-11 to be an ATLAS
-  // stored V-FLIPPED against the UV layout; the spatial half held, but the fix
-  // is FALSIFIED 2026-11-12 by measurement: the V-flipped atlas IS embedded
-  // (md5 checked against the live file) and a fresh frozen-pose J-capture
-  // still reads 164 / 0.0% dark. Orientation cannot be the eraser - the GLSL
-  // battery (GATES.md stage-7 entry) shows the sampler reads real stripes
-  // unlit (std 33) while the LIT path compresses them to std 13:
-  // contrast-collapse in the material+rig sum, not texel mis-selection.
-  // No spec.skin override is the fix either (same PNG externally loaded,
-  // un-injected material: bands appear). STILL OPEN.
-  { id: 'moorish',  glb: 'moorish',     len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
-  // loft-pipeline sculpts for the rest of the photo-real fleet (FISH_GLTF
-  // export of render_fish.py bodies: COLOR_0 aFish + embedded skin, nose +Z)
-  { id: 'raccoon',  glb: 'raccoon',     len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
-  { id: 'ornate',   glb: 'ornate',      len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'saddle',   glb: 'saddle',      len: [3.4, 4.2], speed: [2.2, 3.1], group: [1, 1], school: 0.1,  band: [-3.0, 0.2], z: [-6, 5],   graze: 0.6,  herb: true, bob: 0.012 },
-  // emis 0.08 / dif 0xc8c8c8 (2026-11-14): anthias' dark head is shading, and the fleet
-  // 0.7 emissive lifts it over the pigment gate (head-dark keep 26-56% vs photo). Level
-  // re-taken from diffuse instead of self-light: the live-material grid (emis_lut_sweep)
-  // puts this cell at body median 139 = the photo's own, with max head-dark for cells at
-  // photo level. See fishMaterial; others keep 0.7/0x666.
-  { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
   // flip:true is LOAD-BEARING, measured 2026-11-12: this GLB's skin UV ran
   // backwards along the body (corr(u,z) = -1.00; every other loft fish +1.00)
   // because the skin sidecar declared nose=left while fish_cfg authored the
@@ -562,12 +551,24 @@ const GLB = {
 // SEPARATE - since 2026-11-15 the live tang shells ARE the undecimated lofts
 // (see GLB map above), so live and bake source differ only by container.
 const BAKE_GLB = {
-  yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
-  // v0.25.24 PART A: the m1 full-loft morphs, byte-identical to the GLBs the
-  // v0.25.23 sheets were filmed from (route intercept then, wired map now -
-  // the reproducibility proof in the BOARD row re-bakes through THIS path).
-  convict: '/tools/fish-3d/build/gltf/convict_tang.glb',
-  achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
+  // 2026-11-16: bake source is the v2 per-species sculpt for every species that
+  // now uses a v2 GLB in the live fleet. Non-v2 species (copperband/spotfin/
+  // saddle/puffer/cleaner) fall back to GLB[spec.glb].
+  yellow: GLB.yellow_tang_v2,
+  convict: GLB.convict_tang_v2,
+  achilles: GLB.achilles_tang_v2,
+  humuhumu: GLB.humuhumu_v2,
+  parrot: GLB.parrotfish_v2,
+  moorish: GLB.moorish_idol_v2,
+  raccoon: GLB.raccoon_butterfly_v2,
+  ornate: GLB.ornate_butterfly_v2,
+  anthias: GLB.anthias_v2,
+  pacific_blue_tang: GLB.pacific_blue_tang_v2,
+  green_chromis: GLB.green_chromis_v2,
+  garibaldi_damselfish: GLB.garibaldi_damselfish_v2,
+  mandarin_fish: GLB.mandarin_fish_v2,
+  queen_angelfish: GLB.queen_angelfish_v2,
+  hawaiian_sergeant: GLB.hawaiian_sergeant_v2,
 };
 
 // v2 fleet bake sources (2026-11-16): ?bake=<species>_v2 loads the v2 GLB
