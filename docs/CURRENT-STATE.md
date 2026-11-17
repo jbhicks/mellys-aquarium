@@ -53,28 +53,28 @@ operator pick it in Settings → Theme → Screensavers.
 - Shipped milestones include v0.25.26 (cleaner larger cell) and v0.25.27
   (central reef arch, tank fidelity green). The next pending deployment is
   **v0.25.28** (spotfin held out of active roster).
-- **REEF-06 composer is built and two candidates are measured.**
+- **REEF-06 composer is built and candidate C is measured.**
   `tools/webgl/reef_bake.html` + `reef_bake.js` render one composed 3D reef set
   to color/depth/object-ID passes using the fish light rig.
   `tools/fish-render/scenery/composed_reef.py` splits the passes into
   `bg_reef` / `mid_reef` / `fg_left` / `fg_right`, applies `floor_fix.f1_tail`,
   writes the manifest, and reports per-band density metrics.
-  - Candidate A (depth split): `tools/fish-render/scenery/composed_out/`.
-    Cover is good, clones 0, but the mid band is dominated by two large side
-    boulders with a 42 px central channel and the tonal range is either too
-    dark or clipped; it still reads as a collage of props.
-  - Candidate B (object-group split): `tools/fish-render/scenery/composed_b/`.
-    Darker and more fragmented; the group thresholds split the mid-ground
-    ridge into separate pieces.
-  - Floor gate: candidate A passes G1, G3, G4, G5; **FAIL G2** (open-sand
-    p50 147 vs 154±4). Anchor check against the candidate mid layer shows
-    10/14 anchors miss because the new geometry does not cover the old grazing
-    stations.
-  - Verdict: both candidates still read as collages. Per the REEF-06 stop
-    rule, the next step is to author a single continuous reef form (a back
-    ridge + continuous mid-wall + side frames) rather than re-using the
-    scattered live-scene placement, and to include the water backdrop/sand in
-    the bake for ambient bounce while masking them out of the exported layers.
+  - Candidate C (continuous form): `tools/fish-render/scenery/composed_c/`.
+    Back ridge at `z ~ -18`, mid-wall as four spaced clusters with open sand
+    channels, and modest side foreground frames. Object-group encoding in the
+    object-ID high bits; premultiplied tone curve in `composed_reef.py`.
+  - `reef_density_probe.py`: candidate C **PASS**.
+  - `reef_anchors.py --write`: derived anchors **8/8 hit** after improving the
+    derive logic to snap to the nearest reef column.
+  - `floor_gate.py`: candidate C passes G1, G1_seam, G3, G4, G5; **FAIL G2**
+    (`open_sand_p50` 113 vs calibration 154±4). The mid-wall does not extend
+    low enough in the frame, so open-sand pixels in rows 650–660 fall on the
+    darker bottom of `sand_floor` instead of inside the mid-reef vertical band.
+  - Next: extend `mid_reef` vertical span to cover rows 470–718 like production
+    while preserving the open channels, or brighten low-alpha fringes enough
+    that the open sand reads at calibration brightness. Then run the extended
+    composition probe (depth-order/occlusion + contact-shadow laws) when it
+    lands, fix any new defects, and move to production sim A/B.
 - Known open items:
   1. **REEF-06** — compose one reef from a single 3D scene (top visual
      priority; two measured candidates need a continuous composition next).
