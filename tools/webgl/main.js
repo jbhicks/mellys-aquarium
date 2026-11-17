@@ -435,11 +435,10 @@ const SPECIES = [
   // GLB keeps the bulbous snout.
   { id: 'yellow',   glb: 'yellow_tang',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
   { id: 'convict',  glb: 'convict_tang_v2', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012 },
-  // Reverted 2026-11-16: the v2 sculpts for parrot/humuhumu lost the parrot
-  // head shape and flattened the humu profile; pre-v2 GLBs read better.
-  // achilles stays on v2: the pre-v2 morph has a chunky/messed-up head, while
-  // the v2 body is at least streamlined (even if the head is small).
-  { id: 'achilles', glb: 'achilles_tang_v2', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012 },
+  // v2 sculpt shape fixes: achilles v2 is cylindrical (reads top-down), so
+  // we squash X and stretch Y in makeFish. parrot/humuhumu v2 read poorly;
+  // pre-v2 GLBs are used instead.
+  { id: 'achilles', glb: 'achilles_tang_v2', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012, shapeScale: [0.55, 1.45, 1.0] },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
   { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
@@ -558,8 +557,8 @@ const GLB = {
 // (see GLB map above), so live and bake source differ only by container.
 const BAKE_GLB = {
   // 2026-11-16: bake source follows the live fleet choice for each species.
-  // yellow reverted to the original GLB (snout), parrot/humuhumu reverted to
-  // pre-v2 (shape), achilles stays v2. Non-v2 species fall back to GLB[spec.glb].
+  // yellow reverted to original (snout), parrot/humuhumu to pre-v2 (shape),
+  // achilles stays v2 with shapeScale. Non-v2 species fall back to GLB[spec.glb].
   yellow: '/tools/fish-3d/build/gltf/yellow_tang.glb',
   convict: GLB.convict_tang_v2,
   achilles: GLB.achilles_tang_v2,
@@ -920,7 +919,12 @@ function makeFish(spec, prep, o) {
   // re-derive it from stage-7 numbers, not from a flat-render symptom.)
   const mesh = new THREE.Mesh(prep.geo, mat);
   mesh.castShadow = !BAKE_ID;
-  mesh.scale.setScalar(o.len / prep.len);
+  const baseScale = o.len / prep.len;
+  if (spec.shapeScale) {
+    mesh.scale.set(baseScale * spec.shapeScale[0], baseScale * spec.shapeScale[1], baseScale * spec.shapeScale[2]);
+  } else {
+    mesh.scale.setScalar(baseScale);
+  }
   // local nose is +Z; yaw turns +Z onto the heading (flipped species differ)
   mesh.rotation.order = 'YXZ';
   mesh.rotation.y = Math.atan2(o.dir, 0) + (spec.flip ? Math.PI : 0);
