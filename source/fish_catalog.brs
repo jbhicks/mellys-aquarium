@@ -32,8 +32,8 @@ end function
 function depthBuckets() as object
     return [
         { name: "near", scale: 1.22, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
-        { name: "mid", scale: 0.76, tint: &HDCEAF2FF, speed: 0.85, z: 22, weight: 35 },
-        { name: "far", scale: 0.54, tint: &HA9C9DDFF, speed: 0.7, z: 9, weight: 25 }
+        { name: "mid", scale: 0.76, tint: &HFFFFFFFF, speed: 0.85, z: 22, weight: 35 },
+        { name: "far", scale: 0.54, tint: &HFFFFFFFF, speed: 0.7, z: 9, weight: 25 }
     ]
 end function
 
@@ -74,6 +74,8 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore / omnivore" },
         { name: "ornate butterfly", file: "ornate_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore (coral polyps)" },
+        { name: "milletseed butterfly", file: "milletseed_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+          size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.28, 0.70], curious: 0.6, diet: "corallivore / omnivore" },
         { name: "saddle wrasse", file: "saddle_wrasse", group: [1, 1], speed: [70, 100], weight: 9, bottom: true,
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
         { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 9,
@@ -101,12 +103,12 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 14
+    return 20
 end function
 
 
 function maxFish() as integer
-    return 16
+    return 45
 end function
 
 

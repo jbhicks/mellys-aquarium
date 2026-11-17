@@ -2,7 +2,7 @@
  {
   "filmed_id": "ytsnoutv1",
   "species": "yellow_tang",
-  "baked_at": "2026-11-14 15:05:00",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-ytsnoutv1-f0.png",
@@ -21,15 +21,18 @@
    }
   ],
   "sheets": {
-   "r": "928a6f280470375b51f61b2daa0bac9b",
-   "l": "2c5fd54ffe8374aa0345b11a65925ac9"
+   "r": "c7e8efd943931e211ccf7f43a4fe371a",
+   "l": "a6727d48ec7dd3348674c77bcf029ffa",
+   "r_bytes": 26348,
+   "l_bytes": 26327
   },
-  "note": "seeded from v0.25.22 evidence (provenance emission added to turn_bake afterwards)"
+  "note": "seeded from v0.25.22 evidence (provenance emission added to turn_bake afterwards)",
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "convictm1",
   "species": "convict_tang",
-  "baked_at": "2026-11-14 16:09:51",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-convictm1-f0.png",
@@ -48,16 +51,17 @@
    }
   ],
   "sheets": {
-   "r": "4c0a3a77aa392ccec1bd05a2668e40f0",
-   "l": "6edf3362f42193a214f23e3ba43ed564",
-   "r_bytes": 25826,
-   "l_bytes": 25709
-  }
+   "r": "63bf40438a436e4a5f18eb1da06f4f0a",
+   "l": "6b9b9becc9b8c2c808b4a6d74a51ebaf",
+   "r_bytes": 26247,
+   "l_bytes": 26207
+  },
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "achillesm1",
   "species": "achilles_tang",
-  "baked_at": "2026-11-14 16:09:56",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-achillesm1-f0.png",
@@ -76,16 +80,17 @@
    }
   ],
   "sheets": {
-   "r": "f8acde9a26abb8cafc8faa0f58db7ee6",
-   "l": "1be12eb14ab59a67ebde331004bff10a",
-   "r_bytes": 27768,
-   "l_bytes": 27687
-  }
+   "r": "0dd891e45c51391f2de47f1e8615c22b",
+   "l": "6839a4de264c10f4920313fe5640934b",
+   "r_bytes": 28097,
+   "l_bytes": 28220
+  },
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "spotfinv24",
   "species": "spotfin",
-  "baked_at": "2026-11-14 19:26:54",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-spotfinv24-f0.png",
@@ -158,16 +163,17 @@
    ]
   },
   "sheets": {
-   "r": "8dc8606783e93008ceb07abf2600cd5a",
-   "l": "256464db5231433dcc1b1a3162470d3f",
-   "r_bytes": 23421,
-   "l_bytes": 23484
-  }
+   "r": "b360c03b5abce61336836b324147223a",
+   "l": "194c85122d9106374a6e6fa07ed7a11a",
+   "r_bytes": 24083,
+   "l_bytes": 24176
+  },
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "spotfinv24b",
   "species": "spotfin",
-  "baked_at": "2026-11-14 19:42:05",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-spotfinv24b-f0.png",
@@ -240,103 +246,17 @@
    ]
   },
   "sheets": {
-   "r": "6cb270105c45f7d1da06d20fcfff022b",
-   "l": "9d6fdf0f809583eccf13245781d26d29",
-   "r_bytes": 23441,
-   "l_bytes": 23481
-  }
- },
- {
-  "filmed_id": "convictv24",
-  "species": "convict_tang",
-  "baked_at": "2026-11-14 21:00:37",
-  "negatives": [
-   {
-    "file": "B-turn-convictv24-f0.png",
-    "md5": "562684244896f579b83eb717ab5d8aa9",
-    "mtime": "2026-11-14 20:48:50"
-   },
-   {
-    "file": "B-turn-convictv24-f1.png",
-    "md5": "c5721176539897bcb03789cecb86f19d",
-    "mtime": "2026-11-14 20:48:57"
-   },
-   {
-    "file": "B-turn-convictv24-f2.png",
-    "md5": "1c62fd2a5deda536d49573aafcd5cec0",
-    "mtime": "2026-11-14 20:49:03"
-   }
-  ],
-  "sheet_closure": null,
-  "sheets": {
-   "r": "9f15de3c51c6ad23cf5da8484e3e48eb",
-   "l": "e589e4997fb07eabb11aba23a66accef",
-   "r_bytes": 25828,
-   "l_bytes": 25712
-  }
- },
- {
-  "filmed_id": "achillesv24",
-  "species": "achilles_tang",
-  "baked_at": "2026-11-14 21:00:40",
-  "negatives": [
-   {
-    "file": "B-turn-achillesv24-f0.png",
-    "md5": "6e574c0b90cf198bd9c6e0960f25de88",
-    "mtime": "2026-11-14 20:50:18"
-   },
-   {
-    "file": "B-turn-achillesv24-f1.png",
-    "md5": "814f676f46d04af839fbea5d61e92fcd",
-    "mtime": "2026-11-14 20:50:25"
-   },
-   {
-    "file": "B-turn-achillesv24-f2.png",
-    "md5": "e0907f8b3495444dd09bfb34496c5850",
-    "mtime": "2026-11-14 20:50:31"
-   }
-  ],
-  "sheet_closure": null,
-  "sheets": {
-   "r": "b11e2bbeddd90238fba11fd246af6b54",
-   "l": "9e812e08e6fe70a6301bd2cc517abd9d",
-   "r_bytes": 27767,
-   "l_bytes": 27683
-  }
- },
- {
-  "filmed_id": "yellowv24",
-  "species": "yellow_tang",
-  "baked_at": "2026-11-14 21:00:44",
-  "negatives": [
-   {
-    "file": "B-turn-yellowv24-f0.png",
-    "md5": "94197d70cdf84eeebad3b6d65d245b81",
-    "mtime": "2026-11-14 20:51:46"
-   },
-   {
-    "file": "B-turn-yellowv24-f1.png",
-    "md5": "918ea70645cf601c4d470d271fa02d8a",
-    "mtime": "2026-11-14 20:51:52"
-   },
-   {
-    "file": "B-turn-yellowv24-f2.png",
-    "md5": "1503a4edfa5d14d9eaa17f221875373c",
-    "mtime": "2026-11-14 20:51:59"
-   }
-  ],
-  "sheet_closure": null,
-  "sheets": {
-   "r": "efddefbc6afb57a8a99a384a010cc630",
-   "l": "a70577df1a126546ef7ef21678da5d22",
-   "r_bytes": 27278,
-   "l_bytes": 27264
-  }
+   "r": "b360c03b5abce61336836b324147223a",
+   "l": "194c85122d9106374a6e6fa07ed7a11a",
+   "r_bytes": 24083,
+   "l_bytes": 24176
+  },
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "puffv25",
   "species": "stripebelly_puffer",
-  "baked_at": "2026-11-14 22:54:06",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-puffv25-f0.png",
@@ -381,16 +301,17 @@
   ],
   "cell_divergence": null,
   "sheets": {
-   "r": "343c3b40cc1a3fcdb74598ac37ffe416",
-   "l": "b54c9ab5aa2083fd6ab5af59cc1c94e3",
-   "r_bytes": 30383,
-   "l_bytes": 30197
-  }
+   "r": "4bc9882aefbe89d06e508a9fe8d8b5ee",
+   "l": "c93ab2654a8a97702830903480515c5f",
+   "r_bytes": 30597,
+   "l_bytes": 30473
+  },
+  "saturation_boost": 1.2
  },
  {
   "filmed_id": "cleanerv26",
   "species": "cleaner_wrasse",
-  "baked_at": "2026-11-15 00:52:14",
+  "baked_at": "2026-11-17 08:07:50",
   "negatives": [
    {
     "file": "B-turn-cleanerv26-f0.png",
@@ -426,10 +347,11 @@
   ],
   "cell_divergence": "CELL DIVERGENCE DECLARED for cleaner_wrasse: row cell 100x31 vs promoted 60x19 - stage (b) cleaner larger-cell round (orchestrator-approved); the v0.21.0-era turn sheet also never matched its swim cell (52x17 vs 60x19)",
   "sheets": {
-   "r": "c7b1fc8dfdb59020ab1204c9061533cf",
-   "l": "a35aefb1c9fe1fdf514d3c8ce7c74c1a",
-   "r_bytes": 10730,
-   "l_bytes": 10584
-  }
+   "r": "226fc73a27e69825d35029860e8ad8ae",
+   "l": "01baea55a70c3cb7b6596f608822c2e9",
+   "r_bytes": 10862,
+   "l_bytes": 10807
+  },
+  "saturation_boost": 1.2
  }
 ]

@@ -27,6 +27,9 @@ def main():
             print("  -", e)
         raise SystemExit(1)
     os.makedirs(DIST, exist_ok=True)
+    # Sim builds pin daytime so art review sees full colour and structure.
+    env_patch = ("source/environment.brs", "return { forceHour: -1.0, hoursPerSecond: 0.0 }",
+                 "return { forceHour: 12.0, hoursPerSecond: 0.0 }")
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         for entry in INCLUDE:
             path = os.path.join(ROOT, entry)
@@ -36,7 +39,14 @@ def main():
                 for dirpath, _, files in os.walk(path):
                     for name in files:
                         full = os.path.join(dirpath, name)
-                        z.write(full, os.path.relpath(full, ROOT))
+                        arc = os.path.relpath(full, ROOT)
+                        if sim_mode and arc == env_patch[0]:
+                            data = open(full, "rb").read().decode("utf-8")
+                            data = data.replace(env_patch[1], env_patch[2])
+                            z.writestr(arc, data.encode("utf-8"))
+                            print("patched", arc, "for daytime sim")
+                        else:
+                            z.write(full, arc)
         if sim_mode and os.path.isfile(SIM_ENTRY_SRC):
             z.write(SIM_ENTRY_SRC, SIM_ENTRY_ZIP)
             print("added sim entry point", SIM_ENTRY_ZIP)

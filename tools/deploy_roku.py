@@ -17,7 +17,6 @@ running the port-8087 runtime witness (verify_deploy.py). Exit codes:
 0 = installed (and witnessed, with --witness); 2 = installed+verified but
 timed out waiting for the screensaver to start (NOT a package failure).
 """
-import keyring
 import json
 import socket
 import subprocess
@@ -27,6 +26,12 @@ import re
 import sys
 import time
 import hashlib
+import shutil
+
+try:
+    import keyring
+except Exception:
+    keyring = None
 
 
 def _device_info(ip, timeout=4):
@@ -160,15 +165,24 @@ while True:
             IP = found
             print("Roku moved to", IP)
 
-pwd = keyring.get_password("roku_dev", "api")
+pwd = None
+if keyring is not None:
+    pwd = keyring.get_password("roku_dev", "api")
 if not pwd:
-    print("no roku_dev password in credential store; set it first")
+    pwd = os.environ.get("ROKU_DEV_PASSWORD")
+if not pwd:
+    print("no roku_dev password in credential store and ROKU_DEV_PASSWORD is not set")
+    sys.exit(1)
+
+CURL = shutil.which("curl.exe") or shutil.which("curl")
+if not CURL:
+    print("curl or curl.exe not found on PATH")
     sys.exit(1)
 
 zippath = os.path.abspath("dist/aquarium.zip")
 print("deploying", zippath, os.path.getsize(zippath), "bytes ->", IP)
 r = subprocess.run(
-    ["curl.exe", "-sS", "--max-time", "240", "--digest",
+    [CURL, "-sS", "--max-time", "240", "--digest",
      "-u", "rokudev:" + pwd,
      "-F", "mysubmit=Install",
      "-F", "archive=@" + zippath,
@@ -198,7 +212,7 @@ if not ok:
 data = open(zippath, "rb").read()
 md5, size = hashlib.md5(data).hexdigest(), len(data)
 r2 = subprocess.run(
-    ["curl.exe", "-sS", "--max-time", "20", "--digest", "-u", "rokudev:" + pwd,
+    [CURL, "-sS", "--max-time", "20", "--digest", "-u", "rokudev:" + pwd,
      "http://%s/plugin_install" % IP],
     capture_output=True, text=True, timeout=40, encoding="utf8", errors="replace")
 m = re.search(r"JSON\.parse\('(.*?)'\)", r2.stdout or "")

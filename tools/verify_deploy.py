@@ -37,11 +37,17 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
 import time
 import urllib.request
+
+try:
+    import keyring
+except Exception:
+    keyring = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENTRY_RE = re.compile(r"(?im)^\s*(sub|function)\s+(RunUserInterface|Main)\b")
@@ -105,12 +111,19 @@ def main():
     print("device:   %s (%s) OS %s" % (friendly, model, g("software-version")))
 
     # ---- installed-package identity, from the dev installer itself
-    import keyring
-    pwd = keyring.get_password("roku_dev", "api")
+    pwd = None
+    if keyring is not None:
+        pwd = keyring.get_password("roku_dev", "api")
+    if not pwd:
+        pwd = os.environ.get("ROKU_DEV_PASSWORD")
     if not pwd:
         print("FAIL: no roku_dev credential")
         return 1
-    r = subprocess.run(["curl.exe", "-sS", "--max-time", "20", "--digest",
+    curl = shutil.which("curl.exe") or shutil.which("curl")
+    if not curl:
+        print("FAIL: curl or curl.exe not found on PATH")
+        return 1
+    r = subprocess.run([curl, "-sS", "--max-time", "20", "--digest",
                         "-u", "rokudev:" + pwd, "http://%s/plugin_install" % ip],
                        capture_output=True, text=True, timeout=40,
                        encoding="utf8", errors="replace")

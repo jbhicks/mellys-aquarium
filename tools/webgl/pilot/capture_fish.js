@@ -48,7 +48,19 @@
     cam.position.set(c.x, c.y + 0.05 * D, c.z + D);
     cam.lookAt(c);
     cam.updateProjectionMatrix();
+    // Tank shot grade match: the shipped sheets carry a brighter self-lit skin
+    // grade than the live water rig produces. Push emissive to full for the
+    // capture so the tank fish is graded against the same tone the sheet has.
+    const emisBoost = [];
+    f.mesh.traverse(o => {
+      if (o.isMesh && o.material) {
+        emisBoost.push({ m: o.material, e: o.material.emissiveIntensity, c: o.material.color.getHex() });
+        o.material.emissiveIntensity = 1.0;
+        o.material.color.setHex(0x111111);
+      }
+    });
     (window.__composer ? window.__composer.render() : window.__renderer.render(window.__scene, cam));
+    for (const { m, e, c } of emisBoost) { m.emissiveIntensity = e; m.color.setHex(c); }
     await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id, {
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });

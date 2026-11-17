@@ -6,20 +6,17 @@
 function reefAnchorGraze() as object
     return [
         { x: 351.0, y: 581.0, mode: 1, face: -1, busy: false },
-        { x: 414.0, y: 594.0, mode: 1, face: 1, busy: false },
-        { x: 692.0, y: 633.0, mode: 1, face: 1, busy: false },
-        { x: 628.0, y: 617.0, mode: 0, face: 0, busy: false },
-        { x: 902.0, y: 553.0, mode: 0, face: 0, busy: false },
-        { x: 282.0, y: 611.0, mode: 0, face: 0, busy: false }
+        { x: 422.0, y: 539.0, mode: 1, face: -1, busy: false },
+        { x: 724.0, y: 638.0, mode: 1, face: -1, busy: false },
+        { x: 628.0, y: 490.0, mode: 0, face: 0, busy: false },
+        { x: 902.0, y: 553.0, mode: 0, face: 0, busy: false }
     ]
 end function
 
 function reefAnchorCleaner() as object
     return [
-        { x: 230.0, y: 601.0 },
-        { x: 324.0, y: 598.0 },
         { x: 392.0, y: 529.0 },
-        { x: 620.0, y: 583.0 },
+        { x: 620.0, y: 456.0 },
         { x: 706.0, y: 623.0 },
         { x: 840.0, y: 539.0 },
         { x: 896.0, y: 508.0 }
@@ -28,18 +25,16 @@ end function
 
 function reefAnchorHide() as object
     return [
-        { x: 124.0, y: 603.0 },
         { x: 772.0, y: 623.0 },
         { x: 880.0, y: 556.0 },
-        { x: 628.0, y: 619.0 }
+        { x: 628.0, y: 492.0 }
     ]
 end function
 
 function reefAnchorZones() as object
     return [
         { x: 365.0, y: 534.0 },
-        { x: 628.0, y: 587.0 },
-        { x: 175.0, y: 616.0 },
+        { x: 628.0, y: 460.0 },
         { x: 880.0, y: 524.0 }
     ]
 end function

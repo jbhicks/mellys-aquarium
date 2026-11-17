@@ -148,14 +148,28 @@ def build_mid():
     a(E.sponge(30, 14, 3, 201, '#d8a428'), 230, 660)
     a(E.sponge(22, 11, 3, 202, '#d0682c'), 380, 642)
     a(E.collector_urchin(34, 3, 24), 300, 650, base=3)
-    # central arch / gateway: a broad ridge with two tall pinnacles and a lower
-    # saddle/valley between them so fish can swim through the middle of the tank.
-    a(K.reef_rock(180, 95, 3, 71, crust=0.55, turf=0.4), 390, 615)
-    a(K.reef_rock(130, 125, 3, 72, crust=0.5, turf=0.45), 470, 585)
-    a(E.finger_coral(120, 95, 3, 73), 485, 490, base=12, settle=18)
-    a(K.reef_rock(110, 70, 3, 74, crust=0.55, turf=0.4), 580, 640)
-    a(E.lobe_coral(90, 65, 3, 75), 590, 570, base=10, settle=14)
-    a(E.sponge(28, 13, 3, 76, '#d8a428'), 540, 675)
+    # central arch / gateway: two slim rock pillars with tall, colourful coral
+    # pinnacles and a high bridge, forming two swim-through valleys.  Bases are
+    # kept narrow so the open sand band stays bright (floor gate G2); visual
+    # mass lives high in the pinnacles and bridge.
+    # left pillar + pink finger-coral pinnacle
+    a(K.reef_rock(60, 85, 3, 71, crust=0.55, turf=0.4), 420, 600)
+    a(E.finger_coral(110, 140, 3, 73, palette=('#ff30a0', '#ffd0e8', '#ff2020', '#ff9020', '#ffe020')), 420, 470, base=12, settle=18)
+    a(E.sponge(18, 8, 3, 711, '#ff9020'), 440, 600)
+    # right pillar + cyan lobe-coral pinnacle
+    a(K.reef_rock(60, 85, 3, 74, crust=0.55, turf=0.4), 580, 600)
+    a(E.lobe_coral(110, 130, 3, 75, palette=('#ff8040', '#ffd0c0', '#ff2080', '#8040ff', '#40e0ff')), 585, 480, base=10, settle=14)
+    a(E.sponge(18, 8, 3, 712, '#40e0ff'), 610, 600)
+    # high bridge connecting the two pillars
+    a(K.reef_rock(90, 28, 3, 76, crust=0.5, turf=0.4), 498, 490)
+    a(E.sponge(26, 11, 3, 713, '#ff9020'), 515, 485)
+    a(E.sponge(22, 9, 3, 714, '#40ff80'), 555, 485)
+    # central back peak behind the arch - completes the triple-peak skyline
+    a(K.reef_rock(80, 55, 3, 715, crust=0.5, turf=0.45), 500, 580)
+    a(E.cauliflower(90, 70, 3, 716, palette=('#ff30a0', '#ffd0e0', '#20e0ff', '#ff9020', '#40ff80', '#ffe020')), 505, 515, base=12, settle=18)
+    # low bright accents at the arch base (on the sand, not darkening the band)
+    a(E.sponge(20, 9, 3, 717, '#ffe020'), 480, 680)
+    a(E.sponge(18, 8, 3, 718, '#ff40a0'), 540, 678)
     # cluster B
     if RP.HERO_ON:      # v0.25.17 production: photo brain coral (reef_photo; REEF_HERO=0 = v16 legacy)
         a(E.Elem(120, 80, 3), 575, 632)   # transparent footprint placeholder; hero baked post-render
@@ -268,11 +282,19 @@ def build_floor(occ):
     alb = alb * (1 - 0.12 * amp * smoothstep(0.2, -0.8, rip))[..., None]
     lay.ALB[:] = alb
     lay.KS[:] = 0.04; lay.SH[:] = 10
-    # baked static caustic net (faint)
+    # baked static caustic net (faint) - taper to zero at the band bottom so
+    # the seabed edge never brightens into a clipped strip.
     F1, F2, _ = worley(WX * 1.0, WZ * 1.6, 34, 15)
-    caus = smoothstep(5.0, 0.0, F2 - F1) * smoothstep(1.2, 2.6, d) * 0 + smoothstep(5.0, 0.0, F2 - F1) * 0.22 / np.sqrt(d)
+    band_t = np.clip((Ys - oy) / h, 0, 1)
+    bottom_taper = 1.0 - smoothstep(0.78, 1.0, band_t)
+    caus = smoothstep(5.0, 0.0, F2 - F1) * 0.18 / np.sqrt(d) * bottom_taper
     lay.TR[:] = caus                               # TR term adds sun-tinted light: use as caustic boost
     lay.FOG[:] = 0.04 + 0.55 * (d - 1) ** 1.15
+    # very bottom edge: feather sand albedo darker over last ~6 px to kill the
+    # bright positive strip at the frame edge (floor gate G1).
+    edge_taper = 1.0 - 0.35 * smoothstep(oy + h - 6, oy + h - 2, Ys)
+    alb = alb * edge_taper[..., None]
+    lay.ALB[:] = alb
     lay.A[:] = smoothstep(oy, oy + 42, Ys)
     lay.AO[:] = 1
     # rubble: coral fragments, basalt pebbles, shells - on the floor layer itself
@@ -478,6 +500,21 @@ def compose(static, sprites, frame=0, night=False, fish=True, tints=None, t=None
     out = lin_to_srgb(np.clip(img, 0, 1))
     return (out * 255 + 0.5).astype(np.uint8)
 
+def bottom_fade(arr, px, strength=0.85):
+    """Darken the bottom `px` rows of a rendered layer to kill bright contact
+    strips where reef meets sand (floor gate G1).  Uses smoothstep for a soft
+    transition and preserves transparency."""
+    if px <= 0:
+        return arr
+    h = arr.shape[0]
+    y = np.arange(h).reshape(-1, 1, 1)
+    t = np.clip((y - (h - px)) / px, 0, 1)
+    fade = 1.0 - strength * (t * t * (3 - 2 * t))
+    out = arr.copy().astype(np.float32)
+    out[:, :, :3] *= fade
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
@@ -501,7 +538,12 @@ def main():
         lays[lname] = (lay, arr); print('hero baked', nm, 'into', lname, 'base', bxy)
     occ = alpha_screen([lays['mid_reef'], lays['fg_left'], lays['fg_right']])
     fl, dark = build_floor(occ)
-    lays[fl.name] = (fl, fl.render(extra_dark=dark)); print('floor done', round(time.time() - t0, 1))
+    arr = fl.render(extra_dark=dark)
+    # Darken the sand band's bottom edge so the frame-edge strip never reads
+    # brighter than the open sand above it (floor gate G1).
+    arr = bottom_fade(arr, 20, strength=0.45)
+    lays[fl.name] = (fl, arr); print('floor done', round(time.time() - t0, 1))
+
     static = {}
     for nm, (lay, arr) in lays.items():
         x, y, c = crop_alpha(lay, arr); static[nm] = (x, y, c)

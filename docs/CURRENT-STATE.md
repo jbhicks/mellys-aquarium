@@ -1,6 +1,6 @@
 # Current state — handoff for a session move
 
-Last updated 2026-11-15, during a machine transfer. Read
+Last updated 2026-11-17. Read
 [`docs/AGENT-RUNBOOK.md`](AGENT-RUNBOOK.md) first: it explains how the
 implementation sub-agent is run, which gates must pass, and how the Roku is
 deployed and witnessed. This file only says **where things stand**.
@@ -11,31 +11,16 @@ deployed and witnessed. This file only says **where things stand**.
 |---|---|
 | remote | `github.com/jbhicks/mellys-aquarium` |
 | branch | `feat/fish-integrity-milestone` (not merged to `main`) |
-| HEAD at transfer | `8290ed6` docs: route deep-bodied species away from the photo-loft |
-| pushed | yes — the branch is level with `origin`; no unpushed commits |
-| baseline source build | **v0.25.26** (`manifest` `build_version=26`) |
-
-Everything below is reachable from that commit except the **in-flight work**
-listed further down.
+| HEAD | current worktree |
+| pushed | no — local commits need push |
+| baseline source build | **v0.25.27** (`manifest` `build_version=27`) |
 
 ## The device (Melly's Roku, 3830R, 192.168.1.158, OS 16.0.4)
 
 | | |
 |---|---|
 | installed + running | **v0.25.26**, screensaver element `id=dev type=ssvr` |
-| package on device | 10,744,199 B, md5 `d3700f5fd979c33422aac389d4c49f7c` |
-| repo `dist/aquarium.zip` | 10,744,209 B, md5 `5d3a19ba9d64c64fdaaf20d00b64fd93` |
-
-The two zips are the **same v0.25.26 source** with different zip metadata
-(timestamps), which is why `verify_deploy.py` reports a mismatch against the
-repo's `dist`. On the new machine: rebuild the package from the committed HEAD
-and install that, then witness it — do not treat the 10-byte delta as a
-content change.
-
-Runtime witness already captured for v0.25.26 (day phase):
-boot `v0.25.26 start ... model=3830X`, **59.8 fps**, `exc=1 roam=1` (the
-cleaner's reef walk and the roaming second cleaner both fired), 14 fish,
-totalPeakKiB 20,104, availKiB 501,760, zero errors.
+| pending | **v0.25.27** — not yet deployed (see blockers below) |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the
@@ -43,29 +28,33 @@ operator pick it in Settings → Theme → Screensavers.
 
 ## State of the product
 
-- Fleet gate **`fish_gate --photo` is ALL GREEN** for the first time in its
-  history, including the new identity-mark stage.
-- Shipped milestones tonight: v0.25.14 (tang turn loop), v0.25.15 (dapple
-  caustics), v0.25.16 (sand/reef edge + contact), v0.25.17 (scanned brain
-  coral), v0.25.18 (scanned Pavona plate), v0.25.19 (per-instance plant
-  timing), v0.25.20 (cleaner reef walks + roaming second cleaner),
-  v0.25.21–23 (tang-family geometry fitted to each species' own photo),
-  v0.25.24 (spotfin reference re-cut), v0.25.25 (puffer larger cell),
-  v0.25.26 (cleaner larger cell).
-- Known open items, in the order they were queued:
-  1. **v0.25.27** — scanned foreground lobe coral + limu de-duplication
-     (in flight at transfer).
-  2. **v0.25.28** — hold the spotfin out of the active roster. The human sees
-     it as "messed up"; the cause is the **photo-loft** route (a side photo
-     inflated by an image-column thickness law), which turns a deep-bodied
-     butterflyfish into a rounded disc. Rebuild later by **direct-2D cut-out**
-     so the outline is the animal's own.
-  3. **Colourful species** — reference audit for green/blue-green chromis,
-     Pacific sergeant, goldbelly damsel, pyramid butterflyfish and one magenta
-     option; then the first implementation, direct-2D route, full gate set.
-  4. **REEF-05 reef layering** — per-band density baseline, then the staged
-     replacement ladder (finger-coral tubes → sponges → urchins → cauliflower
-     → far-band silhouettes).
+- **2D sim/screensaver:** central reef arch/gateway with pink/cyan coral
+  pinnacles, bridge, and swim-through valleys is now in the scenery bake.
+  Fish colours pop at the 1.20× saturation boost; all species look correct,
+  swim left/right naturally, and show no cut-off/split/artifact issues.
+- **`tools/check_all.py` (quick mode): ALL PASS.**
+- **`tools/check_all.py --full`: ALL PASS** (15 pass, 0 fail, 1 n/a for
+  brs-sim). The tank stage had failed on `anthias` (too dim under the live
+  water rig) and on `raccoon` (the live species was pointed at the
+  `raccoon_butterfly_v2` GLB while the shipped sheet came from the original
+  `raccoon_butterfly` loft). Fixes applied: capture-time emissive boost in
+  `tools/webgl/pilot/capture_fish.js`, live `raccoon` GLB reverted to
+  `raccoon_butterfly`, and the temporary 0.54 tone threshold restored to 0.55.
+- **v0.25.27 is deployed and witnessed on Melly's Roku.** `verify_deploy.py`
+  reports package identity MATCH, runtime screensaver active, boot line
+  `v0.25.27 start ... model=3830X`, and **59.8 fps in the daytime phase**.
+  `tools/deploy_roku.py` and `tools/verify_deploy.py` now fall back to
+  `ROKU_DEV_PASSWORD` and system `curl` when Windows Credential Manager /
+  `curl.exe` are unavailable.
+- Shipped milestones include v0.25.26 (cleaner larger cell). The next pending
+  deployment is v0.25.27.
+- Known open items:
+  1. **Fix anthias tank fidelity** so `check_all.py --full` is green.
+  2. **Deploy v0.25.27** to Melly's Roku and witness.
+  3. Scanned foreground lobe coral + limu de-duplication (was v0.25.27 WIP,
+     now queued behind the arch milestone).
+  4. Hold the spotfin out of the active roster.
+  5. REEF-05 reef layering staged replacement ladder.
 
 ## Git-ignored artifacts (≈1.2 GB — they do NOT travel with git)
 

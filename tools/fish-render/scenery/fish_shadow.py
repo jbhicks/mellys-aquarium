@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, "images", "scenery", "fish_shadow.png")
 CELL_W, CELL_H = 130, 48
 SMALL_W, SMALL_H = 130, 48
 BIG_W, BIG_H = 196, 66
-ALPHAS = [0.62, 0.44, 0.30, 0.16, 0.04]
+ALPHAS = [0.20, 0.14, 0.09, 0.05, 0.015]
 SS = 3  # supersample, then downscale for a soft edge
 
 
@@ -42,7 +42,7 @@ def cell(alpha, w, h):
     a = np.clip(1.0 - r * r, 0.0, 1.0) ** 1.6
     a = a * alpha
     rgb = np.zeros((H, W, 3), np.float32)
-    rgb[..., 2] = 26  # a touch of blue: shadows in water are not black
+    rgb[..., 2] = 35  # a touch of blue: shadows in water are not black
     out = np.dstack([rgb, a * 255.0]).astype(np.uint8)
     im = Image.fromarray(out)
     return im.resize((w, h), Image.LANCZOS)

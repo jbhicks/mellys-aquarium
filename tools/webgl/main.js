@@ -443,7 +443,7 @@ const SPECIES = [
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
   { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
-  { id: 'raccoon',  glb: 'raccoon_butterfly_v2', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
+  { id: 'raccoon',  glb: 'raccoon', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'ornate',   glb: 'ornate_butterfly_v2',  len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'anthias',  glb: 'anthias_v2',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
   // 2026-11-16 new v2 species (no pre-v2 GLB existed).
@@ -566,7 +566,6 @@ const BAKE_GLB = {
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
   parrot: '/tools/fish-3d/build/gltf/parrotfish.glb',
   moorish: GLB.moorish_idol_v2,
-  raccoon: GLB.raccoon_butterfly_v2,
   ornate: GLB.ornate_butterfly_v2,
   anthias: GLB.anthias_v2,
   pacific_blue_tang: GLB.pacific_blue_tang_v2,

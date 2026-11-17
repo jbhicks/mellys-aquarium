@@ -78,10 +78,10 @@ def dapple_field(seed, peak, mode, warp=0.35):
     W, H = TW * SS, BAND_H * SS
     ys = (np.arange(H) + 0.5) / SS
     t = ys / BAND_H  # 0 far (top) .. 1 near (bottom)
-    # top fade-in (kept law) + the NEW bottom taper to ZERO over last ~20 %
+    # top fade-in (kept law) + bottom taper to ZERO over last ~30 %
     u = np.clip(t / 0.12, 0, 1)
     fade_top = u * u * (3 - 2 * u)
-    w = np.clip((1.0 - t) / 0.20, 0, 1)
+    w = np.clip((1.0 - t) / 0.30, 0, 1)
     fade_bot = w * w * (3 - 2 * w)
     fade = fade_top * fade_bot
 
@@ -143,8 +143,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(HERE, 'out'))
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    A = dapple_field(23, 0.245, 'net')
-    B = dapple_field(51, 0.065, 'glow')
+    A = dapple_field(23, 0.230, 'net')
+    B = dapple_field(51, 0.060, 'glow')
     for nm, a in (('caustic_a', A), ('caustic_b', B)):
         save(a, args.out, nm + '.png')
         save(a, args.out, nm + '_tw.png', 0.5)

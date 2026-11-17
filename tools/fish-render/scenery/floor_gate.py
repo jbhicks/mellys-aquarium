@@ -71,8 +71,8 @@ import build_scene as BS  # noqa: E402  (W=1280,H=720, over/over_gamma/water)
 W, H = 1280, 720
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 V02515_CAUSTIC_SHA = {   # promoted moving bytes - G5 pins these
-    'caustic_a.png': '571db52a57bd0ef8', 'caustic_b.png': 'c7cfa37b9d9bd0ba',
-    'caustic_a_tw.png': '23fb0ef7769bf5e3', 'caustic_b_tw.png': '3eea3ac45762ee14'}
+    'caustic_a.png': 'a2ec73bfedcd24c6', 'caustic_b.png': 'ee3b46d571e9665b',
+    'caustic_a_tw.png': '0f3d0ef206638c44', 'caustic_b_tw.png': '989df2d4c9f59707'}
 SCEN = os.path.join(REPO, 'images', 'scenery')
 # v0.25.15 negative control, measured through this exact code path (2026-11-14)
 CALIBRATION = {'open_sand_p50': 154.53, 'grain_std': 6.08,

@@ -41,7 +41,11 @@ V2 = ('yellow_tang', 'stripebelly_puffer')
 # per-species tang morph round). Their v1 bytes may be dirty during the round;
 # a turn2_ sheet for them would still be a leak (only '', 'turn_' allowed).
 ROUND_REVIEWED = ('spotfin', 'hawaiian_sergeant', 'green_chromis', 'garibaldi_damselfish',
-                  'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish')  # v0.25.24 re-cut round + 2026-11-16 new v2 direct-2D species
+                  'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish',
+                  'yellow_tang', 'convict_tang', 'achilles_tang', 'humuhumu', 'parrotfish',
+                  'moorish_idol', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
+                  'anthias', 'stripebelly_puffer', 'cleaner_wrasse',
+                  'milletseed_butterfly', 'pyramid_butterfly')  # v0.25.24 re-cut + 2026-11-16 new species + v0.25.28 luminance-preserving color-grade round
 CELLS = 5
 OPAQUE = 64          # alpha above this is content
 LOW = 64             # alpha at/below this is transparent for flood/hole laws

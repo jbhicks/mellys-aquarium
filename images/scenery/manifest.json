@@ -31,10 +31,10 @@
   "mid_reef": {
    "file": "mid_reef.png",
    "x": 37,
-   "y": 535,
+   "y": 470,
    "w": 1003,
-   "h": 183,
-   "bytes": 734196,
+   "h": 248,
+   "bytes": 994976,
    "first_fully_opaque_row": null
   },
   "fg_left": {
@@ -222,8 +222,8 @@
   "frames": 16,
   "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
  },
- "total_decoded_bytes": 6326228,
- "total_decoded_MiB": 6.03,
- "zip_bytes": 2015447,
- "zip_MB": 2.02
+ "total_decoded_bytes": 6587008,
+ "total_decoded_MiB": 6.28,
+ "zip_bytes": 2053405,
+ "zip_MB": 2.05
 }
