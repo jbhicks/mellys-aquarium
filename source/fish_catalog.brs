@@ -76,9 +76,9 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore (coral polyps)" },
         { name: "saddle wrasse", file: "saddle_wrasse", group: [1, 1], speed: [70, 100], weight: 9, bottom: true,
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
-        { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 7,
+        { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 9,
           size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
-        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 7,
+        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 9,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
         { name: "hawaiian sergeant", file: "hawaiian_sergeant", group: [3, 6], speed: [40, 65], weight: 9,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.35, school: 0.9, band: [0.12, 0.58], curious: 0.25, diet: "planktivore" },
@@ -86,13 +86,13 @@ function fishCatalog() as object
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.3, school: 1.0, band: [0.10, 0.55], curious: 0.2, diet: "planktivore" },
         { name: "garibaldi damselfish", file: "garibaldi_damselfish", group: [2, 4], speed: [35, 55], weight: 11,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.4, bold: 0.6, school: 0.2, band: [0.18, 0.62], curious: 0.4, diet: "omnivore (algae, inverts)" },
-        { name: "mandarin fish", file: "mandarin_fish", group: [1, 1], speed: [20, 32], weight: 6, bottom: true, night: true,
+        { name: "mandarin fish", file: "mandarin_fish", group: [1, 1], speed: [20, 32], weight: 8, bottom: true, night: true,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.0, bold: 0.15, school: 0.0, band: [0.45, 0.78], curious: 0.1, diet: "carnivore (small inverts)" },
         { name: "queen angelfish", file: "queen_angelfish", group: [1, 2], speed: [30, 45], weight: 9,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.15, band: [0.25, 0.70], curious: 0.5, diet: "omnivore (sponges, algae)" },
         { name: "pacific blue tang", file: "pacific_blue_tang", group: [2, 4], speed: [38, 58], weight: 11,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.55, school: 0.4, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
-        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 5, bottom: true, night: true,
+        { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 7, bottom: true, night: true,
           size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
     ]
 end function
@@ -101,7 +101,7 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 12
+    return 14
 end function
 
 

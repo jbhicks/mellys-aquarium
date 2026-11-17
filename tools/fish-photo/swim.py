@@ -52,12 +52,15 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
-    'hawaiian_sergeant': style(TAIL, amp=0.026, flutter=0.010),
-    'green_chromis': style(TAIL, amp=0.032, flutter=0.012),
-    'garibaldi_damselfish': style(TAIL, amp=0.028, flutter=0.010),
-    'mandarin_fish': style(TAIL, amp=0.026, s_amp=0.07, flutter=0.012),
-    'queen_angelfish': style(TAIL, amp=0.028, flutter=0.010),
-    'pacific_blue_tang': style(TAIL, amp=0.028, flutter=0.010),
+    # new-v2 species (AI flat-render source): a little more tail amp + flutter than
+    # the legacy photo species so the cleaner art doesn't look frozen, but kept
+    # conservative because the AI flat-render fins tear if the warp is too strong.
+    'hawaiian_sergeant': style(TAIL, amp=0.028, flutter=0.010),
+    'green_chromis': style(TAIL, amp=0.030, flutter=0.010),
+    'garibaldi_damselfish': style(TAIL, amp=0.030, flutter=0.010),
+    'mandarin_fish': style(TAIL, amp=0.027, s_amp=0.07, flutter=0.010),
+    'queen_angelfish': style(TAIL, amp=0.030, flutter=0.010),
+    'pacific_blue_tang': style(TAIL, amp=0.030, flutter=0.010),
     # smooth, long-wavelength tail sweep for the reef shark
     'whitetip': style(TAIL, amp=0.034, head=0.004, pow=2.2, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
 }

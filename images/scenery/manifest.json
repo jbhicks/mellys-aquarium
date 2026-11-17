@@ -22,20 +22,19 @@
   "bg_reef": {
    "file": "bg_reef.png",
    "x": 0,
-   "y": 430,
+   "y": 424,
    "w": 1280,
-   "h": 190,
-   "bytes": 243200,
-   "first_fully_opaque_row": null,
-   "scale": 2
+   "h": 196,
+   "bytes": 1003520,
+   "first_fully_opaque_row": null
   },
   "mid_reef": {
    "file": "mid_reef.png",
    "x": 37,
    "y": 535,
    "w": 1003,
-   "h": 191,
-   "bytes": 766292,
+   "h": 183,
+   "bytes": 734196,
    "first_fully_opaque_row": null
   },
   "fg_left": {
@@ -69,83 +68,76 @@
  "sprites": {
   "seagrass": {
    "file": "seagrass_sheet.png",
-   "frame_w": 105,
+   "frame_w": 114,
    "frame_h": 91,
    "frames": 16,
-   "bytes": 611520,
+   "bytes": 663936,
    "fps_hint": 4.8
   },
   "limu_a": {
    "file": "limu_a_sheet.png",
-   "frame_w": 111,
+   "frame_w": 118,
    "frame_h": 151,
    "frames": 16,
-   "bytes": 1072704,
+   "bytes": 1140352,
    "fps_hint": 4.8
   },
   "limu_b": {
    "file": "limu_b_sheet.png",
-   "frame_w": 76,
+   "frame_w": 80,
    "frame_h": 101,
    "frames": 16,
-   "bytes": 491264,
+   "bytes": 517120,
    "fps_hint": 4.8
   },
   "anemone": {
    "file": "anemone_sheet.png",
-   "frame_w": 90,
+   "frame_w": 91,
    "frame_h": 41,
    "frames": 16,
-   "bytes": 236160,
+   "bytes": 238784,
    "fps_hint": 4.8
   }
  },
  "instances": [
   {
    "sprite": "limu_b",
-   "x": 345,
+   "x": 342,
    "y": 461,
    "frame_offset": 4,
-   "slot": "behind_mid",
-   "rate": 0.94
+   "slot": "behind_mid"
   },
   {
    "sprite": "limu_b",
-   "x": 865,
+   "x": 862,
    "y": 457,
    "frame_offset": 9,
-   "slot": "behind_mid",
-   "rate": 1.05,
-   "phase": 0.5
+   "slot": "behind_mid"
   },
   {
    "sprite": "limu_b",
-   "x": 575,
-   "y": 544,
+   "x": 572,
+   "y": 520,
    "frame_offset": 1,
-   "slot": "behind_mid",
-   "rate": 0.98
+   "slot": "behind_mid"
   },
   {
    "sprite": "seagrass",
-   "x": 428,
+   "x": 421,
    "y": 613,
    "frame_offset": 0,
-   "slot": "front_mid",
-   "rate": 1.03
+   "slot": "front_mid"
   },
   {
    "sprite": "seagrass",
-   "x": 490,
+   "x": 483,
    "y": 619,
    "frame_offset": 5,
-   "slot": "front_mid",
-   "rate": 0.92,
-   "phase": 0.5
+   "slot": "front_mid"
   },
   {
    "sprite": "limu_a",
-   "x": 948,
+   "x": 945,
    "y": 412,
    "frame_offset": 2,
    "slot": "front_mid"
@@ -155,8 +147,7 @@
    "x": 75,
    "y": 552,
    "frame_offset": 0,
-   "slot": "fg",
-   "rate": 1.07
+   "slot": "fg"
   }
  ],
  "night_tint": {
@@ -229,11 +220,10 @@
   "mode": "loop",
   "fps": 4.8,
   "frames": 16,
-  "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong",
-  "instance_fields": "optional rate (default 1.0) scales that instance's frame clock, optional phase (default 0.0) is a continuous sub-frame lead; applied per-instance in updateScenery. Repeated plants/anemone use restrained 0.92-1.08 to decorrelate slowly while sharing the surge"
+  "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
  },
- "total_decoded_bytes": 5449460,
- "total_decoded_MiB": 5.2,
- "zip_bytes": 1496600,
- "zip_MB": 1.5
+ "total_decoded_bytes": 6326228,
+ "total_decoded_MiB": 6.03,
+ "zip_bytes": 2015447,
+ "zip_MB": 2.02
 }

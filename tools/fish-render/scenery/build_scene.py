@@ -148,6 +148,14 @@ def build_mid():
     a(E.sponge(30, 14, 3, 201, '#d8a428'), 230, 660)
     a(E.sponge(22, 11, 3, 202, '#d0682c'), 380, 642)
     a(E.collector_urchin(34, 3, 24), 300, 650, base=3)
+    # central arch / gateway: a broad ridge with two tall pinnacles and a lower
+    # saddle/valley between them so fish can swim through the middle of the tank.
+    a(K.reef_rock(180, 95, 3, 71, crust=0.55, turf=0.4), 390, 615)
+    a(K.reef_rock(130, 125, 3, 72, crust=0.5, turf=0.45), 470, 585)
+    a(E.finger_coral(120, 95, 3, 73), 485, 490, base=12, settle=18)
+    a(K.reef_rock(110, 70, 3, 74, crust=0.55, turf=0.4), 580, 640)
+    a(E.lobe_coral(90, 65, 3, 75), 590, 570, base=10, settle=14)
+    a(E.sponge(28, 13, 3, 76, '#d8a428'), 540, 675)
     # cluster B
     if RP.HERO_ON:      # v0.25.17 production: photo brain coral (reef_photo; REEF_HERO=0 = v16 legacy)
         a(E.Elem(120, 80, 3), 575, 632)   # transparent footprint placeholder; hero baked post-render
@@ -313,10 +321,11 @@ def build_floor(occ):
 #   h: plant height (px), amp: tip sway as fraction of height, fog/row: layer fog at screen row,
 #   ground: 'sand' | 'crevice' | None -> texture strip over the base, shadow: contact shadow.
 SPRITES = {
-    'seagrass': dict(plant='seagrass', h=90, amp=0.15, lag=1.75, colvar=0.45, fog=0.22, row=660, ground='sand', shadow=0.45, seed=101),
-    'limu_a': dict(plant='sargassum', h=150, amp=0.10, lag=1.4, colvar=0.35, fog=0.08, row=480, ground=None, shadow=0.0, seed=102),
-    'limu_b': dict(plant='sargassum', h=100, amp=0.11, lag=1.4, colvar=0.35, fog=0.38, row=560, ground=None, shadow=0.0, seed=103, flip=True),
-    'anemone': dict(plant='aiptasia', h=40, amp=0.06, lag=0.85, colvar=0.6, fog=0.06, row=585, ground='crevice', shadow=0.35, seed=104, pulse=0.035),
+    # stronger surge amplitudes so plants read as actively swaying, not just trembling
+    'seagrass': dict(plant='seagrass', h=90, amp=0.22, lag=1.75, colvar=0.45, fog=0.22, row=660, ground='sand', shadow=0.45, seed=101),
+    'limu_a': dict(plant='sargassum', h=150, amp=0.16, lag=1.4, colvar=0.35, fog=0.08, row=480, ground=None, shadow=0.0, seed=102),
+    'limu_b': dict(plant='sargassum', h=100, amp=0.17, lag=1.4, colvar=0.35, fog=0.38, row=560, ground=None, shadow=0.0, seed=103, flip=True),
+    'anemone': dict(plant='aiptasia', h=40, amp=0.10, lag=0.85, colvar=0.6, fog=0.06, row=585, ground='crevice', shadow=0.35, seed=104, pulse=0.035),
 }
 # Instances are given by their BASE point; y may be ('surf', layer, sink, search_y) so the base
 # is attached to the actual rock surface of that layer (it grows from behind the rock lip).
