@@ -1111,6 +1111,7 @@ async function boot() {
     mapSize: dbg.map ? [dbg.map.image.width, dbg.map.image.height] : null,
   };
   window.__fleet = fleet;
+  window.__schools = schools;
   window.__spawnSchool = (id, atEdge = true) => {
     const spec = SPECIES.find(s => s.id === id) || SPECIES[0];
     return spawnSchool(spec, atEdge);

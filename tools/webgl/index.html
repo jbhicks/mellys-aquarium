@@ -2,19 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aquarium - WebGL proof (yellow tang)</title>
+<title>Aquarium - WebGL proof</title>
 <style>
   html, body { margin: 0; height: 100%; background: #05243d; overflow: hidden; }
   canvas { display: block; }
   #hud { position: fixed; left: 10px; top: 8px; color: #9fd6e8; font: 12px/1.5 monospace;
          text-shadow: 0 1px 2px #000; pointer-events: none; }
+  #spawnPanel { position: fixed; right: 10px; top: 10px; max-width: 220px;
+                background: rgba(5, 36, 61, 0.85); border: 1px solid rgba(159, 214, 232, 0.3);
+                border-radius: 6px; padding: 8px; color: #9fd6e8; font: 11px/1.4 monospace;
+                max-height: 90vh; overflow-y: auto; }
+  #spawnPanel h3 { margin: 0 0 6px; font-size: 12px; color: #fff; }
+  #spawnPanel button { margin: 2px; padding: 3px 6px; border: 1px solid rgba(159,214,232,0.4);
+                       background: rgba(255,255,255,0.08); color: #cfe8f2; border-radius: 4px;
+                       cursor: pointer; font-size: 10px; }
+  #spawnPanel button:hover { background: rgba(255,255,255,0.2); }
+  #spawnPanel .clear { background: rgba(255,80,80,0.25); border-color: rgba(255,120,120,0.5); }
 </style>
 </head>
 <body>
 <div id="hud">loading...</div>
+<div id="spawnPanel" style="display:none;">
+  <h3>Spawn species</h3>
+  <button class="clear" onclick="clearFleet()">clear</button>
+  <button onclick="spawn('yellow')">yellow</button>
+  <button onclick="spawn('convict')">convict</button>
+  <button onclick="spawn('achilles')">achilles</button>
+  <button onclick="spawn('humuhumu')">humuhumu</button>
+  <button onclick="spawn('parrot')">parrot</button>
+  <button onclick="spawn('moorish')">moorish</button>
+  <button onclick="spawn('raccoon')">raccoon</button>
+  <button onclick="spawn('ornate')">ornate</button>
+  <button onclick="spawn('anthias')">anthias</button>
+  <button onclick="spawn('pacific_blue_tang')">pacific blue tang</button>
+  <button onclick="spawn('green_chromis')">green chromis</button>
+  <button onclick="spawn('garibaldi_damselfish')">garibaldi</button>
+  <button onclick="spawn('mandarin_fish')">mandarin</button>
+  <button onclick="spawn('queen_angelfish')">queen angelfish</button>
+  <button onclick="spawn('hawaiian_sergeant')">hawaiian sergeant</button>
+  <button onclick="spawn('butterfly')">butterfly</button>
+  <button onclick="spawn('spotfin')">spotfin</button>
+  <button onclick="spawn('saddle')">saddle</button>
+  <button onclick="spawn('puffer')">puffer</button>
+  <button onclick="spawn('cleaner')">cleaner</button>
+</div>
+<script>
+  function clearFleet() {
+    if (!window.__fleet) return;
+    while (window.__fleet.length) {
+      const f = window.__fleet.pop();
+      if (f.mesh && f.mesh.parent) f.mesh.parent.remove(f.mesh);
+    }
+    window.__schools && window.__schools.clear();
+  }
+  function spawn(id) {
+    if (!window.__spawnSchool) return;
+    clearFleet();
+    window.__spawnSchool(id, false);
+  }
+  // show panel once the scene is booted
+  window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('spawnPanel').style.display = 'block'; }, 1500);
+  });
+</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="./main.js?v=113"></script></script>
+<script type="module" src="./main.js?v=114"></script></script>
 </body>
 </html>
