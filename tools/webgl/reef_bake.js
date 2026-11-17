@@ -45,8 +45,8 @@ if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.85;
 scene.add(topSun);
 scene.add(new THREE.DirectionalLight(0xbfe4ff, 0.6).position.set(10, 2, 18));
 scene.add(new THREE.DirectionalLight(0xffd9a8, 0.45).position.set(-2, -8, 6));
-scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 1.3));
-scene.add(new THREE.AmbientLight(0x24444f, 0.55));
+scene.add(new THREE.HemisphereLight(0x3f7f9e, 0x24444f, 1.6));
+scene.add(new THREE.AmbientLight(0x24444f, 0.7));
 
 
 
@@ -130,7 +130,7 @@ function cloneScan(root, x, z, y, yaw, scale, name) {
   addObject(g, name);
 }
 
-function placeRock(rockRoot, x, z, h, yaw, name, y = -9.8) {
+function placeRock(rockRoot, x, z, h, yaw, name, y = -9.8, yScale = 1.0) {
   const obj = rockRoot.scene.clone(true);
   obj.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(obj);
@@ -142,7 +142,8 @@ function placeRock(rockRoot, x, z, h, yaw, name, y = -9.8) {
     o.material = o.material.clone();
     o.material.color.setRGB(1.6, 1.35, 1.05);
   });
-  obj.scale.setScalar(h / bh);
+  const s = h / bh;
+  obj.scale.set(s, s * yScale, s);
   obj.position.set(x, y, z);
   obj.rotation.y = yaw;
   addObject(obj, name);
@@ -160,28 +161,28 @@ async function composeCandidateC() {
   ];
   for (const [x, z, h, yaw] of farSpots) placeRock(rock, x, z, h, yaw, 'far_rock', -10.2);
 
-  // Mid reef: four compact clusters set back and raised so open sand shows
-  // beneath them. Heights, depths and rotations are jittered to break repetition.
+
+  // Mid wall: tall, relatively thin pillars so clusters span the full mid-reef
+  // vertical band without closing the open sand channels.
   const midSpots = [
     // cluster 1 (left)
-    [-11.5, -18, 4.6, 0.30], [-14.0, -19.5, 3.8, -0.20], [-8.5, -19, 3.5, 0.10],
+    [-11.5, -18, 3.4, 0.30], [-14.0, -19.5, 2.9, -0.20], [-8.5, -19, 2.6, 0.10],
     // cluster 2 (left-centre)
-    [-3.5, -18, 4.3, 0.15], [-6.0, -20, 3.5, -0.25], [-0.5, -19, 3.2, 0.05],
+    [-3.5, -18, 3.2, 0.15], [-6.0, -20, 2.6, -0.25], [-0.5, -19, 2.4, 0.05],
     // cluster 3 (right-centre)
-    [4.5, -18, 4.5, -0.20], [1.5, -20, 3.7, 0.25], [7.0, -19, 3.3, -0.10],
+    [4.5, -18, 3.3, -0.20], [1.5, -20, 2.8, 0.25], [7.0, -19, 2.5, -0.10],
     // cluster 4 (right)
-    [11.5, -18, 4.7, 0.05], [8.5, -19.5, 4.0, -0.30], [14.0, -19, 3.4, 0.20],
-    // cluster 5 (far right, small and raised - anchor coverage only)
-    [18.5, -18, 2.4, 0.25], [17.0, -19.5, 2.0, -0.15],
+    [11.5, -18, 3.5, 0.05], [8.5, -19.5, 3.0, -0.30], [14.0, -19, 2.5, 0.20],
+    // cluster 5 (far right, anchor coverage)
+    [18.5, -18, 1.8, 0.25], [17.0, -19.5, 1.5, -0.15],
+    // cluster 6 (right extension - widens mid_reef under fg_right)
+    [23.5, -18, 2.8, 0.15], [26.0, -19.5, 2.4, -0.20], [28.5, -18, 2.0, 0.10],
   ];
-  const midY = -9.0;
-  for (let i = 0; i < midSpots.length - 2; i++) {
+  const midY = -12.5;
+  for (let i = 0; i < midSpots.length; i++) {
     const [x, z, h, yaw] = midSpots[i];
-    placeRock(rock, x, z, h, yaw, 'mid_rock', midY);
+    placeRock(rock, x, z, h, yaw, 'mid_rock', midY, 1.6);
   }
-  // far-right cluster sits higher so it does not darken the open sand below
-  placeRock(rock, 18.5, -22, 2.4, 0.25, 'mid_rock_r', -6.0);
-  placeRock(rock, 17.0, -23.5, 2.0, -0.15, 'mid_rock_r2', -6.0);
 
   // Foreground frames: modest side boulders close to camera
   placeRock(rock, -13, 7, 4.2, 0.35, 'fg_rock_l', -9.8);

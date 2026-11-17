@@ -237,7 +237,9 @@ def derive(A, top, legacy):
             if best:
                 graze.append(dict(x=float(best[0]), y=float(best[1]), mode=1, face=best[2]))
             else:
-                graze.append(dict(x=float(sx), y=float(s + 22), mode=1, face=a.get('face', 1) or 1))
+                # side-face approach not available: fall back to a top-graze point
+                # so the spot stays usable (fish grazes nose-down instead of side-on).
+                graze.append(dict(x=float(sx), y=float(s + 4), mode=0, face=0))
         else:                                        # top: 4 px into the surface
             graze.append(dict(x=float(sx), y=float(s + 4), mode=0, face=0))
 

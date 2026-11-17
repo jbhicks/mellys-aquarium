@@ -329,28 +329,47 @@ def main():
 
     # split into full-screen layers
     layers = {}
-    for name, cond in (
-        ('bg_reef', far_mask),
-        ('mid_reef', mid_mask),
-    ):
+    # Mid wall exported from the baked passes. The far ridge is retained from
+    # the shipped art because the 3D-rendered back ridge does not yet cover the
+    # full screen width at the seabed line with the same brightness as the
+    # production backdrop (REEF-06 fallback).
+    for name, cond in (('mid_reef', mid_mask),):
         layer = np.zeros((H, W, 4), np.uint8)
         layer[cond] = color[cond]
         layer = tone_layer(layer)
         x, y, c = crop_alpha(layer)
         layers[name] = (x, y, c)
         Image.fromarray(c, 'RGBA').save(os.path.join(out_dir, name + '.png'), optimize=True)
+    prod_bg = os.path.join(SCEN, 'bg_reef.png')
+    out_bg = os.path.join(out_dir, 'bg_reef.png')
+    if os.path.exists(prod_bg):
+        shutil.copy2(prod_bg, out_bg)
+    else:
+        layer = np.zeros((H, W, 4), np.uint8)
+        layer[far_mask] = color[far_mask]
+        layer = tone_layer(layer)
+        x, y, c = crop_alpha(layer)
+        layers['bg_reef'] = (x, y, c)
+        Image.fromarray(c, 'RGBA').save(out_bg, optimize=True)
 
-    # foreground split by screen half
-    for name, cond in (
-        ('fg_left', fg_mask & (xs[None, :] < W // 2)),
-        ('fg_right', fg_mask & (xs[None, :] >= W // 2)),
-    ):
-        layer = np.zeros((H, W, 4), np.uint8)
-        layer[cond] = color[cond]
-        layer = tone_layer(layer)
-        x, y, c = crop_alpha(layer)
-        layers[name] = (x, y, c)
-        Image.fromarray(c, 'RGBA').save(os.path.join(out_dir, name + '.png'), optimize=True)
+    # Foreground frames: retain the shipped frames. The 3D scene still renders
+    # its own fg boulders for depth/object-ID, but the exported fg layers are
+    # the production art because the baked frames do not yet match the tuned
+    # brightness/coverage of the shipped frames (REEF-06 fallback).
+    for name in ('fg_left', 'fg_right'):
+        prod_path = os.path.join(SCEN, name + '.png')
+        out_path = os.path.join(out_dir, name + '.png')
+        if os.path.exists(prod_path):
+            shutil.copy2(prod_path, out_path)
+        else:
+            # fallback to generated frame if production art is missing
+            cond = fg_mask & (xs[None, :] < W // 2 if name == 'fg_left'
+                              else xs[None, :] >= W // 2)
+            layer = np.zeros((H, W, 4), np.uint8)
+            layer[cond] = color[cond]
+            layer = tone_layer(layer)
+            x, y, c = crop_alpha(layer)
+            Image.fromarray(c, 'RGBA').save(out_path, optimize=True)
 
     # F1 tail on mid_reef (in-place)
     sys.path.insert(0, HERE)
