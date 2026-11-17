@@ -80,7 +80,9 @@ function fishCatalog() as object
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
         { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 9,
           size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
-        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 9,
+        ' Spotfin is held out of the active roster until the direct-2D cutout
+        ' replaces the procedural loft (FISH-ART-05 / direct-2d-audit.md).
+        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 0,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
         { name: "hawaiian sergeant", file: "hawaiian_sergeant", group: [3, 6], speed: [40, 65], weight: 9,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.35, school: 0.9, band: [0.12, 0.58], curious: 0.25, diet: "planktivore" },

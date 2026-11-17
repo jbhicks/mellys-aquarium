@@ -46,6 +46,10 @@ operator pick it in Settings → Theme → Screensavers.
   `tools/deploy_roku.py` and `tools/verify_deploy.py` now fall back to
   `ROKU_DEV_PASSWORD` and system `curl` when Windows Credential Manager /
   `curl.exe` are unavailable.
+- **`feat/fish-integrity-milestone` is merged to `main` and pushed.**
+- **Spotfin butterfly held out of the active roster** (`weight: 0` in
+  `source/fish_catalog.brs`) until the direct-2D cutout is promoted
+  (FISH-ART-05). Current source build is **v0.25.28**.
 - Shipped milestones include v0.25.26 (cleaner larger cell). The next pending
   deployment is v0.25.27.
 - Known open items:
