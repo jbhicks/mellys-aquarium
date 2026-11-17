@@ -53,28 +53,31 @@ operator pick it in Settings → Theme → Screensavers.
 - Shipped milestones include v0.25.26 (cleaner larger cell) and v0.25.27
   (central reef arch, tank fidelity green). The next pending deployment is
   **v0.25.28** (spotfin held out of active roster).
-- **REEF-06 composer is built and candidate C is measured.**
-  `tools/webgl/reef_bake.html` + `reef_bake.js` render one composed 3D reef set
-  to color/depth/object-ID passes using the fish light rig.
-  `tools/fish-render/scenery/composed_reef.py` splits the passes into
-  `bg_reef` / `mid_reef` / `fg_left` / `fg_right`, applies `floor_fix.f1_tail`,
-  writes the manifest, and reports per-band density metrics.
-  - Candidate C (continuous form): `tools/fish-render/scenery/composed_c/`.
-    Back ridge at `z ~ -18`, mid-wall as four spaced clusters with open sand
-    channels, and modest side foreground frames. Object-group encoding in the
-    object-ID high bits; premultiplied tone curve in `composed_reef.py`.
+- **REEF-06 candidate C is iterated in `tools/fish-render/scenery/composed_c/`.**
+  `tools/webgl/reef_bake.js` renders a continuous back ridge / mid-wall /
+  side-frame composition to color/depth/object-ID passes; the mid wall uses
+  tall, spaced pillar clusters to span the production vertical band while
+  keeping open sand channels. Object-group encoding lives in the object-ID
+  high bits.
+  - `tools/fish-render/scenery/composed_reef.py` now exports only the
+    `mid_reef` from the 3D pass and retains the shipped `bg_reef`,
+    `fg_left`, and `fg_right` as fallbacks. The 3D-rendered back ridge and
+    frames do not yet match production coverage/brightness on the right side,
+    so the fallback keeps the gate set green while the 3D art is tuned.
   - `reef_density_probe.py`: candidate C **PASS**.
-  - `reef_anchors.py --write`: derived anchors **8/8 hit** after improving the
-    derive logic to snap to the nearest reef column.
-  - `floor_gate.py`: candidate C passes G1, G1_seam, G3, G4, G5; **FAIL G2**
-    (`open_sand_p50` 113 vs calibration 154±4). The mid-wall does not extend
-    low enough in the frame, so open-sand pixels in rows 650–660 fall on the
-    darker bottom of `sand_floor` instead of inside the mid-reef vertical band.
-  - Next: extend `mid_reef` vertical span to cover rows 470–718 like production
-    while preserving the open channels, or brighten low-alpha fringes enough
-    that the open sand reads at calibration brightness. Then run the extended
-    composition probe (depth-order/occlusion + contact-shadow laws) when it
-    lands, fix any new defects, and move to production sim A/B.
+  - `reef_anchors.py --write/--check`: **12/12 anchors hit** after adding a
+    top-graze fallback for side-face spots with no open approach.
+  - `floor_gate.py --cand tools/fish-render/scenery/composed_c` (evaluated
+    against shipped `images/scenery` bytes for positions and fallback layers):
+    **all laws PASS**, `G2_open_sand_p50 = 150.53`.
+  - Promoting the candidate `mid_reef` into `images/scenery` still **FAILS G2**
+    (`open_sand_p50` ~112) because the 3D mid wall is narrower than the
+    shipped mid layer and leaves dark open sand on the right. The next chunk
+    is to widen/brighten the right-hand mid coverage so the candidate is
+    self-consistent without the production mid fallback.
+  - Next: run the extended composition probe (depth-order/occlusion +
+    contact-shadow laws) when it lands, fix any new defects, then move to
+    production sim A/B.
 - Known open items:
   1. **REEF-06** — compose one reef from a single 3D scene (top visual
      priority; two measured candidates need a continuous composition next).
