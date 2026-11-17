@@ -433,9 +433,13 @@ const SPECIES = [
   // overrides and no flip/flipU flags are needed.
   { id: 'yellow',   glb: 'yellow_tang_v2',  len: [3.6, 4.2], speed: [1.8, 2.6], group: [3, 6], school: 1.0,  band: [-1.5, 3.5], z: [-4, 10],  graze: 0.45, herb: true, bob: 0.012 },
   { id: 'convict',  glb: 'convict_tang_v2', len: [3.2, 3.9], speed: [1.7, 2.5], group: [2, 5], school: 0.9,  band: [-2.5, 2.5], z: [-7, 8],   graze: 0.40, herb: true, bob: 0.012 },
-  { id: 'achilles', glb: 'achilles_tang_v2', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012 },
-  { id: 'humuhumu', glb: 'humuhumu_v2',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
-  { id: 'parrot',   glb: 'parrotfish_v2',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true },
+  // Reverted 2026-11-16: the v2 sculpts for these three compressed the body
+  // into a tube (achilles), lost parrot head shape, or flattened the humu
+  // profile. The pre-v2 GLBs read correctly as side-view fish.
+  { id: 'achilles', glb: 'achilles_tang', len: [3.8, 4.6], speed: [1.8, 2.7], group: [1, 3], school: 0.55, band: [0.5, 4.5],  z: [-9, 6],   graze: 0.35, herb: true, bob: 0.012,
+    skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
+  { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
+  { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
   { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
   { id: 'raccoon',  glb: 'raccoon_butterfly_v2', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'ornate',   glb: 'ornate_butterfly_v2',  len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
@@ -551,14 +555,16 @@ const GLB = {
 // SEPARATE - since 2026-11-15 the live tang shells ARE the undecimated lofts
 // (see GLB map above), so live and bake source differ only by container.
 const BAKE_GLB = {
-  // 2026-11-16: bake source is the v2 per-species sculpt for every species that
-  // now uses a v2 GLB in the live fleet. Non-v2 species (copperband/spotfin/
-  // saddle/puffer/cleaner) fall back to GLB[spec.glb].
+  // 2026-11-16: bake source is the v2 per-species sculpt for the species whose
+  // v2 GLBs read well. achilles/parrot/humuhumu v2 sculpts were reverted to
+  // their pre-v2 GLBs (anatomy issues), so their bake sources follow suit.
+  // Non-v2 species (copperband/spotfin/saddle/puffer/cleaner) fall back to
+  // GLB[spec.glb].
   yellow: GLB.yellow_tang_v2,
   convict: GLB.convict_tang_v2,
-  achilles: GLB.achilles_tang_v2,
-  humuhumu: GLB.humuhumu_v2,
-  parrot: GLB.parrotfish_v2,
+  achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
+  humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
+  parrot: '/tools/fish-3d/build/gltf/parrotfish.glb',
   moorish: GLB.moorish_idol_v2,
   raccoon: GLB.raccoon_butterfly_v2,
   ornate: GLB.ornate_butterfly_v2,
@@ -1112,6 +1118,7 @@ async function boot() {
   };
   window.__fleet = fleet;
   window.__schools = schools;
+  window.__pauseSpawn = false;
   window.__spawnSchool = (id, atEdge = true) => {
     const spec = SPECIES.find(s => s.id === id) || SPECIES[0];
     return spawnSchool(spec, atEdge);
@@ -1423,7 +1430,7 @@ function frame() {
 
     // keep the tank populated: new schools enter from off-screen
     spawnTimer -= dt;
-    if (fleet.length < MIN_FISH && spawnTimer <= 0) {
+    if (!window.__pauseSpawn && fleet.length < MIN_FISH && spawnTimer <= 0) {
       const live = SPECIES.filter(sp => gltfCache.has(sp.glb));
       if (live.length) spawnSchool(live[(Math.random() * live.length) | 0], true);
       spawnTimer = rand(0.8, 2.4);

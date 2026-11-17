@@ -54,6 +54,7 @@
       if (f.mesh && f.mesh.parent) f.mesh.parent.remove(f.mesh);
     }
     window.__schools && window.__schools.clear();
+    window.__pauseSpawn = true;
   }
   function spawn(id) {
     if (!window.__spawnSchool) return;
@@ -68,6 +69,6 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="./main.js?v=114"></script></script>
+<script type="module" src="./main.js?v=116"></script></script>
 </body>
 </html>
