@@ -209,3 +209,14 @@ fail is the KNOWN retired-instrument red
   out of `images/scenery/` into `shots/mid-psy/` (manifest ships
   caustic_a/b(_tw).png; zero code references to the _v25 files) so a future
   census can't mistake drafts for production bytes.
+
+## Night-mode review of the grade (thoroughness pass, conclusion: no change needed)
+- The vibrant grade is DAY-path only because the STUDIO has no night state
+  (`night` in main.js = comments only). Night is a CHANNEL runtime effect:
+  `source/environment.brs` tints the SHIPPED art (manifest `night_tint`,
+  indigo/violet cast, dimming) — scenery/fish art bytes, which this pass did
+  not touch (bake path hard-guarded `${BAKE_ID ? 1.0 : FISH_SAT}`; sheets
+  byte-identical, zip_verify_art 84/84). So the device night look is provably
+  unchanged by the grade; if the human later wants the NIGHT tint itself
+  pushed toward the psychedelic palette, that is a main.brs/environment.brs art
+  call — queued for the human, not self-approved.
