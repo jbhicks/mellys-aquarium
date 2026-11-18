@@ -45,8 +45,10 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 // bake mode: transparent background + no fog so captured frames have no box
 if (!BAKE_ID) {
-  scene.background = new THREE.Color(0x0a4a6e);
-  scene.fog = new THREE.FogExp2(0x0a4a6e, 0.010);
+  // PSYCHE pass: these two MUST equal the backdrop's uMid/uLow in water.js
+  // (seamless-horizon law) — recolouring moves all three together.
+  scene.background = new THREE.Color(0x0f8fa8);
+  scene.fog = new THREE.FogExp2(0x0f8fa8, 0.010);
 }
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);
@@ -283,9 +285,9 @@ async function loadReef() {
         if (!o.isMesh) return;
         o.castShadow = true;
         o.receiveShadow = true;
-        // warm the grey CC0 rock toward the sand so the apron reads as rubble
+        // PSYCHE pass: cool the grey CC0 rock toward teal/violet rubble
         o.material = o.material.clone();
-        o.material.color.setRGB(1.18, 1.05, 0.88);
+        o.material.color.setRGB(0.95, 1.05, 1.18);
       });
       obj.scale.setScalar(h / bh);
       obj.position.set(x, -9.0, z);
@@ -445,7 +447,9 @@ const SPECIES = [
   { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
   { id: 'raccoon',  glb: 'raccoon', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'ornate',   glb: 'ornate_butterfly_v2',  len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
-  { id: 'anthias',  glb: 'anthias_v2',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
+  // Reverted off the v2 GLB (fleet-wide skin audit, glb_skin_identity.py): the
+  // v2 skin is a red cichlid, not the violet-tailed anthias the sheet/photo carry.
+  { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
   // 2026-11-16 new v2 species (no pre-v2 GLB existed).
   { id: 'pacific_blue_tang', glb: 'pacific_blue_tang_v2', len: [3.4, 4.0], speed: [1.7, 2.5], group: [2, 5], school: 0.7,  band: [-1.0, 3.0], z: [-5, 9],   graze: 0.40, herb: true, bob: 0.012 },
   { id: 'green_chromis',     glb: 'green_chromis_v2',     len: [2.0, 2.5], speed: [2.0, 2.8], group: [4, 8], school: 1.0,  band: [0.0, 3.5], z: [-2, 10],  graze: 0.15, herb: true, bob: 0.010 },
@@ -567,7 +571,8 @@ const BAKE_GLB = {
   parrot: '/tools/fish-3d/build/gltf/parrotfish.glb',
   moorish: GLB.moorish_idol_v2,
   ornate: GLB.ornate_butterfly_v2,
-  anthias: GLB.anthias_v2,
+  // anthias reverted off v2 (wrong-fish skin, see SPECIES note + glb_skin_identity.py).
+  anthias: GLB.anthias,
   pacific_blue_tang: GLB.pacific_blue_tang_v2,
   green_chromis: GLB.green_chromis_v2,
   garibaldi_damselfish: GLB.garibaldi_damselfish_v2,
@@ -719,6 +724,10 @@ function prepare(gltf) {
   };
 }
 
+// PSYCHE pass: live-fish vibrance multiplier (1.0 = off). Interpolated into
+// the fragment shader below; see docs/AUTONOMOUS-2026-11-18.md Decision 4.
+const FISH_SAT = 1.65;
+
 function injectFishShader(mat, uniforms, flip) {
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uPhase = uniforms.uPhase;
@@ -808,7 +817,17 @@ function injectFishShader(mat, uniforms, flip) {
         vec2 cuv = vec2(vWorld.x * 0.075 + uTime * 0.010,
                         vWorld.z * 0.075 - uTime * 0.007);
         vec3 caustic = texture2D(uCaustic, cuv).rgb;
-        diffuseColor.rgb *= 0.93 + 0.14 * caustic;`);
+        diffuseColor.rgb *= 0.93 + 0.14 * caustic;
+        // PSYCHE pass (docs/AUTONOMOUS-2026-11-18.md): vibrance — push chroma
+        // away from luma by FISH_SAT, clamped so nothing clips. Hue (and so each
+        // species' identity + the photo-fidelity gate) is preserved; only the
+        // intensity of the existing colours is boosted. Live proof ONLY: the
+        // bake export passes 1.0 so device sheets never change without the
+        // fish_gate + human sign-off re-bake arc.
+        {
+          float _l = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+          diffuseColor.rgb = clamp(mix(vec3(_l), diffuseColor.rgb, ${BAKE_ID ? 1.0 : FISH_SAT}), 0.0, 1.0);
+        }`);
   };
   mat.customProgramCacheKey = () => 'aquarium-fish';
   return mat;

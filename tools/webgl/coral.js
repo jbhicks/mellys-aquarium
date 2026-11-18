@@ -90,7 +90,8 @@ export function boulderGeometry(seed) {
     v.multiplyScalar(dome);
     pos.setXYZ(i, v.x * 1.3, v.y * 0.75, v.z * 1.3);
     const patch = 0.5 + 0.5 * Math.sin(v.x * 6.0 + seed + v.z * 3.0);
-    colors.push(0.60 - patch * 0.16, 0.44 - patch * 0.11, 0.46 - patch * 0.10);
+    // PSYCHE pass: rock reads violet-teal instead of warm brown (was 0.60/0.44/0.46)
+    colors.push(0.42 - patch * 0.12, 0.40 - patch * 0.10, 0.62 - patch * 0.14);
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   g.computeVertexNormals();
@@ -128,7 +129,7 @@ function coralStaghorn(seed, scale) {
   const rnd = kitSeed(seed);
   const grow = (a, dir, len, r, depth) => {
     const b = a.clone().addScaledVector(dir, len);
-    coralBranch(parts, a, b, r, r * 0.42, 0xbfae8e, 0xd8cbd6);
+    coralBranch(parts, a, b, r, r * 0.42, 0x7a2bd9, 0xb79eff);
     if (depth <= 0) return;
     const n = 2 + ((rnd() * 2) | 0);
     for (let i = 0; i < n; i++) {
@@ -156,7 +157,7 @@ function coralTable(seed, scale) {
   const parts = [];
   const rnd = kitSeed(seed);
   const stalk = new THREE.CylinderGeometry(0.14 * scale, 0.21 * scale, 0.85 * scale, 7);
-  paintCoral(stalk, 0xa88a5c, 0xbfa170);
+  paintCoral(stalk, 0x0f8f7a, 0x2ff0c0);
   stalk.translate(0, 0.425 * scale, 0);
   parts.push(stalk);
   const g = new THREE.CylinderGeometry(1, 0.7, 0.15, 30, 2);
@@ -172,7 +173,7 @@ function coralTable(seed, scale) {
     p.setXYZ(i, x * wob * A, y * scale + ridge - 0.06 * scale * (r * r), z * wob * A);
   }
   g.computeVertexNormals();
-  paintCoral(g, 0xb59a63, 0xdcc89a);
+  paintCoral(g, 0x1f7ad9, 0x6fd0ff);
   g.translate(0, 0.85 * scale, 0);
   parts.push(g);
   return parts;
@@ -192,7 +193,7 @@ function coralBrain(seed, scale) {
     p.setXYZ(i, x * groove, y * 0.78, z * groove);
   }
   g.computeVertexNormals();
-  paintCoral(g, 0x8f8448, 0xbfae74);
+  paintCoral(g, 0x0f9d3a, 0x8affc0);
   g.scale(0.55 * scale, 0.55 * scale, 0.55 * scale);
   return [g];
 }
@@ -214,7 +215,7 @@ function coralFan(seed, scale) {
       nd.z += crand(-0.22, 0.22);
       nd.normalize();
       const q = p.clone().addScaledVector(nd, sl);
-      coralBranch(parts, p, q, r * (1 - 0.10 * s), r * (1 - 0.10 * (s + 1)), 0x8f6f9a, 0xb79ec4);
+      coralBranch(parts, p, q, r * (1 - 0.10 * s), r * (1 - 0.10 * (s + 1)), 0xb01f8a, 0xff5fd0);
       p = q;
       d = nd;
     }
@@ -256,12 +257,12 @@ function coralFinger(seed, scale) {
       p.setXYZ(k, x * lump + bendX * t * t, y, z * lump + bendZ * t * t);
     }
     g.computeVertexNormals();
-    paintCoral(g, 0xd4b96f, 0xefe0a8);
+    paintCoral(g, 0x8a2bd9, 0xd06fff);
     g.translate(Math.cos(a) * r, h / 2, Math.sin(a) * r);
     parts.push(g);
     const cap = new THREE.SphereGeometry(rad, 7, 5);
     cap.translate(Math.cos(a) * r + bendX, h, Math.sin(a) * r + bendZ);
-    paintCoral(cap, 0xe2c97e, 0xf4e8b4);
+    paintCoral(cap, 0xa63be8, 0xe89fff);
     parts.push(cap);
   }
   return parts;
@@ -284,7 +285,7 @@ function coralMushroom(seed, scale) {
       p.setXYZ(k, x * fold, y + 0.025 * scale * Math.sin(ang * 6 + seed), z * fold);
     }
     g.computeVertexNormals();
-    paintCoral(g, 0xc07a5a, 0xdca585);
+    paintCoral(g, 0xd92b8c, 0xff6fb0);
     g.translate(Math.cos(a) * r, 0.07 * scale, Math.sin(a) * r);
     parts.push(g);
   }
@@ -311,28 +312,29 @@ function coralPillar(seed, scale) {
       p.setXYZ(k, x * lump + bendX * t * t, y, z * lump + bendZ * t * t);
     }
     g.computeVertexNormals();
-    paintCoral(g, 0xbfa06a, 0xdccb9d);
+    paintCoral(g, 0x0f9d8f, 0x4fffe0);
     g.translate(Math.cos(a) * r, h / 2, Math.sin(a) * r);
     parts.push(g);
     // rounded growing tip: a flat cylinder top reads as a cut bamboo stump
     const cap = new THREE.SphereGeometry(rad * 0.85, 7, 5);
     cap.translate(Math.cos(a) * r + bendX, h, Math.sin(a) * r + bendZ);
-    paintCoral(cap, 0xd2b47c, 0xe8d9ad);
+    paintCoral(cap, 0x1fb8a8, 0x8ffff0);
     parts.push(cap);
   }
   return parts;
 }
 
 const CORAL_KIT = [coralStaghorn, coralTable, coralBrain, coralFan, coralFinger, coralMushroom, coralPillar];
-// one palette per coral type: base colour low down, growing tip up top
+// PSYCHE pass (docs/AUTONOMOUS-2026-11-18.md): one neon family per coral type —
+// violet, teal, indigo, magenta, cyan, purple, green. Base low, growing tip up top.
 const CORAL_PAL = [
-  [0x8d7a5e, 0xa8929e],  // staghorn: cream thicket, mauve tips
-  [0x7f6b42, 0xa08f66],  // table
-  [0x5f5830, 0x8a7e50],  // brain
-  [0x6d5178, 0x8f7599],  // sea fan
-  [0x9c8450, 0xbfa878],  // finger
-  [0x8a5238, 0xa87a5e],  // mushroom
-  [0x8e7549, 0xab9a74],  // pillar
+  [0x6a2bd9, 0x9a7bff],  // staghorn: violet thicket, bright violet tips
+  [0x0f9d8f, 0x2ff0c0],  // table: teal base, mint tip
+  [0x3a1d8c, 0x6f4fd0],  // brain: deep indigo -> violet
+  [0xb01f8a, 0xff5fd0],  // sea fan: magenta -> pink
+  [0x1f7ad9, 0x6fd0ff],  // finger: blue -> cyan
+  [0x7a2bd9, 0xd06fff],  // mushroom: purple
+  [0x0f9d3a, 0x6fffa0],  // pillar: green -> mint
 ];
 
 // the raw scan ships with a large captured seabed ring; drop the faces below
@@ -420,7 +422,7 @@ export function tuneScanMaterial(m) {
     m.bumpMap = m.map;
     m.bumpScale = 0.55;
   }
-  m.color.setRGB(1.22, 1.20, 1.10);
+  m.color.setRGB(1.18, 1.14, 1.28);
   m.roughness = 0.95;
   m.metalness = 0.0;
   m.onBeforeCompile = (sh) => {
@@ -429,10 +431,11 @@ export function tuneScanMaterial(m) {
       `#include <map_fragment>
       // de-light the baked capture a little so the sun does the work
       diffuseColor.rgb = pow(diffuseColor.rgb, vec3(0.80)) * 0.94;
-      // the capture is full of turquoise sand and sky: pull the saturation
-      // out so the piece sits in the tank's water
+      // PSYCHE pass: the capture's water turquoise is kept and PUSHED, not
+      // pulled out as before (mix was 0.60 = grey). Saturate the chroma and
+      // bias violet so every scanned coral matches the neon kit.
       float slum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-      diffuseColor.rgb = mix(vec3(slum), diffuseColor.rgb, 0.60) * vec3(1.08, 1.00, 0.88);`);
+      diffuseColor.rgb = clamp(mix(vec3(slum), diffuseColor.rgb, 1.45), 0.0, 1.0) * vec3(1.02, 0.98, 1.14);`);
   };
   m.needsUpdate = true;
 }
@@ -468,6 +471,10 @@ export function buildCorals(scene) {
         diffuseColor.rgb *= 0.80 + 0.34 * cm;
         float speck = step(0.88, cnoise(vCW * 34.0));
         diffuseColor.rgb *= 1.0 - 0.15 * speck;`)
+      // PSYCHE pass: each kit coral glows its own painted hue — the vertex
+      // colour folded back into emissive. Kept low so shadows stay shadows.
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance += diffuseColor.rgb * 0.16;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         // polyp-scale relief, done in the shader: the branches are low-poly on
         // purpose, and this is far cheaper than the geometry it replaces
@@ -501,7 +508,7 @@ export function buildCorals(scene) {
       }
       r.computeVertexNormals();
       r.translate(ox, -0.05 * size, oz);
-      paintCoral(r, 0x7f6e55, 0xa08c6c);
+      paintCoral(r, 0x5a4b8c, 0x8f7fd0);
       parts.push(r);
     }
 

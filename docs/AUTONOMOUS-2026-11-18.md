@@ -1,0 +1,130 @@
+# Autonomous run decisions — 2026-11-18 (Telegram + psychedelic colour pass)
+
+Log of choices made while the human is away, for later review. Ordered by time.
+
+## Telegram bridge (objective item 1) — DONE
+- The `openclaw` gateway (systemd user service, port 18789) already has a
+  configured+enabled Telegram channel `@Zoidberg0001bot`, allowlist chatId
+  8243563143 (the user). No new bot needed.
+- Outbound verified: sent via `openclaw message send` (messageId 6229).
+- Inbound: Telegram has no "read history" API, but the gateway spools every
+  inbound message into the OpenClaw agent transcript store
+  (`~/.openclaw/agents/main/agent/openclaw-agent.sqlite`, table
+  `transcript_events`). Confirmed round-trip: the user's "Can you see messages
+  from me?" (09:28) and later "Yes" both read back from that DB.
+- Bridge script `/tmp/opencode/tg-bridge.sh` prints any transcript user-message
+  newer than a cursor file and advances the cursor. Poll it between work steps;
+  reply with `openclaw message send`. Cursor seeded to the max seq at setup so it
+  does not replay old messages.
+
+## Colour pass (objective item 2)
+
+### Decision 1 — start on studio procedural surfaces, not baked fish art
+The fish are photo-baked sprite frames with a heavy validation rig
+(`pilot/fish_gate.py`, tone-vs-photo). Making THOSE psychedelic is a re-bake of
+all 13 species and will, by design, fail the photo-fidelity gate (the art would
+no longer match the reference photos). That is a big, risky change. The
+studio's *procedural* surfaces (water, sand, light rig, caustics, coral kit) are
+not photo-gated and carry most of the "everything" colour impression, so the
+first grade targets those. Fish will be addressed with the saturation lever in a
+later, gated step. See Decision 4.
+
+### Decision 2 — keep the two hard water laws
+water.js law #2: fog colour == backdrop uMid == uLow, so far sand dissolves into
+the water with no horizon line. Every environment grade below keeps all three on
+the SAME value (a vivid teal `#0f8fa8`), so the seamless-horizon law survives the
+recolour. uTop (ceiling) is a separate vivid violet — the gradient is
+teal(horizon) -> violet(ceiling), and the light shafts/caustics taper to zero at
+the seabed as before (painted light, never a sheet).
+
+### Decision 3 — palette (purple/blue/green/cyan emphasis)
+- Water: horizon/fog teal `#0f8fa8`, ceiling violet `#5b1fb0` (was deep blue).
+- Sand: tint shifted warm-tan -> teal so the floor reads cyan-green.
+- Light rig: hemisphere top violet / ground teal; sand-bounce warm -> aqua;
+  sun cooled toward white so coloured shadows don't go muddy.
+- Caustics + shafts: pushed more cyan/green.
+- Coral kit `CORAL_PAL`: earth tones -> saturated violet/teal/magenta/cyan/green
+  (one family per coral type).
+- `tuneScanMaterial`: was DESATURATING the photo-scanned corals (mix 0.60) to
+  "sit in the water"; flipped to a saturation BOOST (mix 1.6, clamped) with a
+  cool tint, so scanned coral pops too.
+
+### Decision 4 — fish (deferred to a gated step)
+Plan: add a saturation/vibrance lever to the fish fragment shader (it already
+carries a blue-channel emphasis concept) so LIVE proof fish pop, matching the
+purple/cyan/green bias without destroying hue identity. Any shipped sheet change
+must pass `fish_gate.py`; a psychedelic sheet is an art-direction override of
+the tone-vs-photo stage and needs the human's explicit sign-off before any
+device deploy — will NOT deploy recoloured fish to the Roku autonomously.
+
+## Evidence
+- Baseline: `tools/webgl/shots/PSY-pre-f0.png` (photo-real, warm sand).
+- Graded: `tools/webgl/shots/PSY-env5-f0.png` (final of this pass).
+- Heuristic battery (`psy_shots.py` palette dump + numpy hue-histogram/seam probe):
+  | stage | mean sat | seam-grad (law-2 probe, lower=cleaner) | top-band RGB | hue split |
+  |---|---|---|---|---|
+  | pre  | 0.647 | 0.0110 | blue | 66% blue, 14% cyan |
+  | env  | 0.818 | 0.0050 | — | 91% cyan (too flat) |
+  | env2 | 0.735 | **0.0422 TONE CLIFF** | — | violet ramped below the fogged-ridge line, drew a horizon line — caught by the seam probe, fixed |
+  | env3 | 0.805 | 0.0061 | — | violet ramp above ridge but below frame-top (uv 0.59) — invisible |
+  | env4 | 0.794 | 0.0061 | blue | coral glow + FISH_SAT 1.65; ceiling still washed to blue |
+  | env5 | 0.745 | 0.0057 (cleanest of all) | **violet [184,78,225]** | 62% cyan, 16% blue, 17% purple |
+- Lesson banked: the camera frame-top is at backdrop uv.y ~0.59, and the fogged
+  ridge line sits at uv ~0.43 — the violet ceiling must ramp strictly inside
+  that band (0.455→0.585) or law #2 is violated or the violet never reads.
+- Fish crops (surgeonfish school, Moorish idol, orange-lined triggerfish): species
+  banding/identity marks survive vibrance; no clipping. FISH_SAT=1.65.
+
+## Follow-ups left open for the orchestrator
+- Baked device sheets NOT recoloured (Decision 4): needs human sign-off +
+  fish_gate re-bake arc. Live shader vibrance is display-only.
+- Deploy to Roku: explicitly NOT done (protocol).
+
+## 2026-11-18 later-session log (autonomous continuation)
+- Telegram link established end-to-end: outbound via `openclaw message send`
+  (msgs 6229/6232/6234), inbound read from the gateway transcript store
+  (`/tmp/opencode/tg-bridge.sh` + cursor). OpenClaw's media sandbox only
+  allows sending files under `~/.openclaw/media` (copy first). The two
+  inbound messages that arrived were `[OpenClaw heartbeat poll]` system
+  entries — no user reply yet.
+- Bake-guard added: `${BAKE_ID ? 1.0 : FISH_SAT}` — the vibrance can never
+  reach device-sheet exports. Studio and bake page-loads both measured
+  console-error-free (only a favicon 404).
+- Deep verification set: hero env (env5/env6), coral close-up, fish close-up
+  crops (surgeonfish school, Moorish idol, orange-lined triggerfish — species
+  banding intact, no clipping), 8-frame live-motion set + GIF
+  (`tools/webgl/pilot/psy_tank_review.gif`).
+- Tank-fidelity J-gate re-capture (required after a fish-shader change): the
+  2026-11-17 J set archived to `shots/pre-psy/`; `capture_fish_runner.py
+  --attempts 20` re-shooting all 14 species from current bytes (7 rare
+  species are slow under the fleet-cap spawn); then `fish_tank_fidelity.py`.
+- NOTE: no palette edits while the J set captures — the gate grades one
+  consistent byte-set.
+
+## Anthias wrong-fish GLB — root-caused, reverted, fleet audited (Decision 5)
+- The J-gate FAILED anthias after the grade (render blue 0.4% vs photo 17.5%).
+  Bisect: archived pre-grade bytes PASSed, so the vibrance EXPOSED the fault —
+  extracting the embedded skins pinned the cause: **`anthias_v2.glb` carries a
+  wrong-fish skin** (a big red cichlid: 70.9% red / 27% orange chroma) while
+  the shipped sheet (blue 23.5 / purple 19) and photo (blue 15.4 / purple 16.3)
+  carry the violet-tailed anthias. Pre-existing (the archived render measured
+  blue 0.3% too); it slipped through because the `ce9bc05` switch of the live
+  fleet to v2 GLBs was followed by shape-reverts for achilles/parrot/humuhumu/
+  yellow (7d02534 etc.) but anthias was never audited at TEXTURE level.
+- New fleet-wide probe `pilot/glb_skin_identity.py` (GLB-embedded skin vs
+  shipped _r sheet, chroma-band distance): anthias_v2 was the ONLY species over
+  the wrong-fish threshold (dist 1.32; next worst 0.72 green_chromis — live-only
+  species, sheet is its own art, flagged for a future v2-sheet re-shoot, not a
+  fault). All fishcore species report no-texture (procedural) — correctly.
+- FIX (precedent-consistent): live SPECIES + BAKE_GLB both reverted to
+  `anthias.glb` (v1 skin measures dist 0.24 vs sheet). Probe re-run clean.
+- Full 14-species J re-shoot on FINAL bytes (vibrance 1.65, coolFill 0x7fbfff,
+  anthias v1): zero ghost frames (every non-bg fraction 0.09–0.28);
+  `fish_tank_fidelity.py`: **ALL 14 OK**.
+- New `pilot/fleet_legend.py` composes the legend contact sheet from the J
+  frames (production bytes, labeled, aspect-preserving) — reviewed: anthias
+  violet tail back, all species identity marks + right-facing read correct;
+  achilles disc orientation verified a normal cruise pose, not a tilt fault.
+- Final-bytes hero (`shots/PSY-final-f0.png`): sat 0.747, seam-grad 0.0044
+  (cleanest of ALL sets incl. baseline 0.0110), top band violet [184,78,225],
+  hue split 62% cyan / 16.5% blue / 16.5% purple. Fog==uMid==uLow law holds.
