@@ -165,3 +165,22 @@ device deploy — will NOT deploy recoloured fish to the Roku autonomously.
   `tools/sim/web/aquarium.zip` predating the Nov-17 art promotions — rebuilt
   via `tools/package.py --sim`, verified `checked=84 mismatch=0 gate-fail=0`).
 - Nothing promoted or deployed: all commits local; device art untouched.
+
+## Anthias revert passes the six-stage fish gate (law: every fish change)
+- `fish_gate.py anthias --photo` on final bytes: topology, fin coverage, axis,
+  eyefacing, gait, pigment, landmarks, idmarks, ship (zip), photo, tank, holes
+  and sheet-holes all green. The one FAIL stage is `facing`
+  (`sheet_facing_probe.py`) — diagnosed instrument-side, NOT a regression from
+  this pass:
+  - the probe's own CONTROL failed (`0 of 3` human-observed nose-right control
+    species read nose-right) and it prints "this file names NO fish";
+  - `git diff 870309f^..HEAD` changes ZERO bytes in `images/fish/` and zero
+    flip-flag lines in main.js — the probe is deterministic on exactly those
+    inputs, so its verdict predates the grade/revert (it was retired as an
+    accuser in the humuhumu round, BOARD row 87; gait is the surviving
+    facing instrument and anthias reads `matches control` there);
+  - the human-reviewed fleet legend (production bytes) shows anthias
+    right-facing with the violet tail.
+- idmarks `REVIEW` lines (render reads <0.35x the sheet's mark fraction) fire
+  fleet-wide on this byte-set (anthias, yellow_tang, convict_tang) — that is
+  the known studio-grade-vs-sheet attribution question, tracked, not new.
