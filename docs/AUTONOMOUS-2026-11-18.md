@@ -309,3 +309,30 @@ fail is the KNOWN retired-instrument red
   low-chroma rows proven clamp-capped and source-skin-limited by the ladder)
   and the tip cert (sat 0.754, violet top band), the vibrancy objective is
   measured complete across fish, coral, sand and water column.
+
+## Full-fleet gait sweep on final bytes — 94 production-rig frames, verdict
+- capture_fish.js run 8x (phase k/8) across all species, two boots, zero page
+  errors, rig silcheck passed every cell. Measured (axis law: nose at screen
+  right): whip-COM tail-ward 0.61-0.71 with tail/head diff-energy 1.4-2.3 on
+  10 of 11 late species; first 3 representatives 0.64-0.67 (logged above).
+- EXCEPTION under review: butterfly whip-COM 0.37 / energy 0.99 — suspected
+  ANATOMICAL confound (butterflyfish carry a tall trailing dorsal plume whose
+  non-rigid motion sits head-of-centre, the same confound that retired the old
+  sheet probe). Needs an eye review of GAIT*-butterfly before any indictment.
+## Achilles face: ROOT CAUSE (human's Telegram request 2026-11-18)
+- Not a skin fault, not UVs: head UVs spread u 0.78-1.00 (no clamp/degeneracy,
+  measured 37,197 head verts), and the sidecar atlas `achilles_tang_skin.png`
+  carries a PERFECT printed face (amber eye, white gill arc - eye-reviewed at 3x).
+- The v1 loft head is PINCHED: cross-section height at 6% body length behind
+  the nose = 0.33 of body height (a real Achilles head is ~0.5+); the snout
+  gate independently FAILs A on this family (f6% 0.462, f10% 0.475). The
+  printed face is squeezed onto that shallow cone -> the eyeless crumpled hood
+  the human saw, on the live render AND the shipped sheet (both export it).
+- GLB forensics note: achilles_tang.glb embeds the yellow-tang skin CONTENT
+  (extraction: 1,320,909-byte PNG, name `yellow_tang_skin` is literal truth,
+  not a leftover) - invisible at runtime because spec.skin overrides it, but
+  it explains why glb_skin_identity reads achilles no-texture->it DID read
+  (no-texture = its sheet comparison skipped achilles: no sheet registered).
+- Fix path: repair the head GEOMETRY the way the family was repaired before
+  (yellow_tang_snoutv1 PROMOTED v0.25.21; per_species_tang_morph v0.25.23).
+  Sheets would need re-filming -> promotion stays a human call (device art).
