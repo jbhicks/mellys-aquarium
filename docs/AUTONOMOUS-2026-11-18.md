@@ -244,3 +244,17 @@ fail is the KNOWN retired-instrument red
   correction-loop cap I STOP here: the un-graded reference stays the pre-psy
   archive census (different-boot confound noted there); the 1.65-vs-2.10 pair
   alone answers the FISH_SAT question above. Evidence: shots/sat-ladder/.
+
+## Caustics/wet-specular audit RE-RUN on the shipped PSYCHE grade bytes
+- BOARD row 45's witness audit closed pre-grade (B-qwen); re-ran the same
+  `pilot/caustics_audit.js` verbatim on the committed tip (:8091, zero page
+  errors). Result: ALL THREE LAWS HOLD with the vibrant grade in place -
+  (1) sand dapple moves 2.9-9.2% mean / 12-20% peak near-sand (pre-grade
+  3.8-4.1/14-16), far bands 0.1-1.0% so the cfade taper law is intact;
+  (2) fish body carries a moving dapple (anthias, 0.6% - a smaller/further
+  fish than the pre-grade sample, but non-zero) with **0 clipped pixels**:
+  the FISH_SAT 1.65 grade has highlight headroom;
+  (3) materials read exactly as recorded (fish cc 0.3 / rough 0.55 / metal 0,
+  coral 0.92) - the grade never touched the wet-vs-matte law. Full JSON kept:
+  /tmp/opencode/caustics_audit_psy.json. Witness list stays complete on the
+  shipped bytes, not just pre-grade ones.
