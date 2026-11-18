@@ -200,3 +200,12 @@ fail is the KNOWN retired-instrument red
   idmarks) is green. NOT a regression; NOT silenced — left failing in the
   suite until the probe is properly re-registered (a tool decision for the
   orchestrator, logged here).
+- Committed-TIP certification (TIP-CHECK-f0, grabbed via grab(name) off :8091):
+  sat 0.754 (ref 0.747), top-RGB [183,78,225] (ref [184,78,225]), cool hues
+  96.1% (ref 95.3%), seam-grad 0.0064 (frame-phase noise; baseline was 0.0110),
+  zero page errors (only the known favicon 404). Visual review: violet ceiling,
+  teal horizon, neon coral, fleet vivid — the committed tree IS the graded
+  look. The four unreferenced `caustic_*_v25.png` grade-era drafts were moved
+  out of `images/scenery/` into `shots/mid-psy/` (manifest ships
+  caustic_a/b(_tw).png; zero code references to the _v25 files) so a future
+  census can't mistake drafts for production bytes.
