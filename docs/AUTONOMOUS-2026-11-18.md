@@ -184,3 +184,19 @@ device deploy — will NOT deploy recoloured fish to the Roku autonomously.
 - idmarks `REVIEW` lines (render reads <0.35x the sheet's mark fraction) fire
   fleet-wide on this byte-set (anthias, yellow_tang, convict_tang) — that is
   the known studio-grade-vs-sheet attribution question, tracked, not new.
+
+## Full check_all --final-suite (2026-11-18): 14 pass / 1 fail / 1 n/a — the one
+fail is the KNOWN retired-instrument red
+- `check_all.py --full` on committed bytes: all ten quick stages PASS (incl.
+  the rebuilt zip-art 84/84 and floor), plus turn2, identity-marks, **v1-parity
+  PASS** (the Nov-15 evidence gap did not recur) and `package` byte-identical
+  across two runs; `brs-sim` N/A (screensaver-only build, device witness is a
+  human/hardware step).
+- The single FAIL is `fish-gate` -> stage `facing` — identical to the anthias
+  run above: `sheet_facing_probe.py`'s own control fails on human-observed
+  nose-right control species, so the probe names NO fish (retired as an
+  accuser, BOARD row 87). Zero bytes changed in `images/fish/` or flip-flags
+  this session; every surviving facing-capable stage (gait, eyefacing, tank,
+  idmarks) is green. NOT a regression; NOT silenced — left failing in the
+  suite until the probe is properly re-registered (a tool decision for the
+  orchestrator, logged here).
