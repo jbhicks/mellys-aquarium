@@ -220,3 +220,27 @@ fail is the KNOWN retired-instrument red
   unchanged by the grade; if the human later wants the NIGHT tint itself
   pushed toward the psychedelic palette, that is a main.brs/environment.brs art
   call — queued for the human, not self-approved.
+
+## FISH_SAT phase-locked ladder — measured attribution of the census low-lift rows
+- Instrument: boot once per constant (1.00/1.65/2.10), spawn the probe species,
+  then run `pilot/capture_fish.js` VERBATIM (name prefix swapped) so the frames
+  come from the exact production census rig. `main.js` restored to 1.65 after
+  every run (verified `git diff --quiet`).
+- Clean columns (silcheck + eye-reviewed frames, puffer fills frame with full
+  skin): sat puffer 0.156->0.157, convict 0.183->0.190, parrot 0.241->0.238,
+  yellow 0.710->0.709, butterfly 0.273->0.266, ornate 0.275->0.266
+  (1.65 -> 2.10). VERDICT: **the ladder saturates at 1.65** — |delta| <= 0.007
+  on every species; the clamp in the grade line is the binding constraint.
+  Raising FISH_SAT further buys nothing.
+- Therefore the census low-lift rows (raccoon +0.011, puffer +0.006, convict
+  -0.003, parrot -0.036 vs the pre-grade archive) are NOT under-grading:
+  those skins are at the grade ceiling — their in-mask chroma is limited by the
+  SOURCE SKIN, not the constant. The lever for them is brighter/more-chroma
+  source art — an art call, queued for the human with these numbers.
+- 1.00 column: FAILED as an instrument 3 ways (raw-render blank -> silhouette
+  collapse without the J-rig's self-lit boost -> fog-wash slivers even at full
+  pauseAll parity with a READY bounding-box settle check). Every failure mode
+  was caught by eye + the sat==1.000/100%-cool silhouette signature. Per the
+  correction-loop cap I STOP here: the un-graded reference stays the pre-psy
+  archive census (different-boot confound noted there); the 1.65-vs-2.10 pair
+  alone answers the FISH_SAT question above. Evidence: shots/sat-ladder/.
