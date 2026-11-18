@@ -336,3 +336,19 @@ fail is the KNOWN retired-instrument red
 - Fix path: repair the head GEOMETRY the way the family was repaired before
   (yellow_tang_snoutv1 PROMOTED v0.25.21; per_species_tang_morph v0.25.23).
   Sheets would need re-filming -> promotion stays a human call (device art).
+- CORRECTION + PROOF (supersedes the "pinched head" theory above): the shipped
+  m1 head is FINE (morph round PASS A/B/C, f6% 0.883, sha d966aa… = shipped
+  bytes - the morph IS in the product). The fault is UV registration: the morph
+  compressed the head axially but the loft's planar UVs were NOT re-fit, so the
+  atlas face prints ~10% tail-ward of the head surface. Offline paint-projection
+  (ach_paint_project.py - every vertex colored by its sampled sidecar texel,
+  broadside ortho): orange disc lands mid-flank, gill arc rides the back,
+  ZERO face content on the head - exactly the eyeless crumpled hood, live and
+  in the sheet (both derive from this GLB+atlas pair). Sidecar face itself is
+  perfect (amber eye, gill arc - eye-reviewed 3x). EMBEDDED GLB texture is a
+  separate leftover (yellow content) but invisible at runtime (spec.skin wins).
+- FIX (plan-gated, orchestrator = me): candidate GLB with head-band UVs re-fit
+  to the sidecar's fit law (read achilles_tang_skin.loft.npz; u = column
+  normalized on the CURRENT morphed extent + pad law); verify by head close-up
+  capture + snout gate + glb_skin_identity; sheets re-filmed only on human
+  promotion (device art). Implementation delegated per runbook.
