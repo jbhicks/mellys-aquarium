@@ -101,6 +101,9 @@ end function
 ' Copy src into a new bitmap with a modulate color (dimming / tint).
 function modulatedCopy(src as object, color as integer) as object
     bm = CreateObject("roBitmap", { width: src.GetWidth(), height: src.GetHeight(), AlphaEnable: true })
+    ' alloc fails when bitmap memory is exhausted (3830R dusk art rebuild,
+    ' v0.25.27 froze at the debugger for exactly this) - report, never crash
+    if bm = invalid then return invalid
     bm.Clear(0)
     bm.DrawObject(0, 0, src, color)
     return bm
@@ -112,6 +115,7 @@ function mirrorSheet(src as object, frames as integer) as object
     sh = src.GetHeight()
     fw = int(sw / frames)
     bm = CreateObject("roBitmap", { width: sw, height: sh, AlphaEnable: true })
+    if bm = invalid then return invalid
     bm.Clear(0)
     for x = 0 to fw * frames - 1
         col = CreateObject("roRegion", src, x, 0, 1, sh)
@@ -124,6 +128,7 @@ end function
 ' Scaled, tinted copy of a sheet; each frame is scaled into its own slot.
 function scaledSheet(src as object, frames as integer, fw as integer, fh as integer, bw as integer, bh as integer, color as integer) as object
     bm = CreateObject("roBitmap", { width: bw * frames, height: bh, AlphaEnable: true })
+    if bm = invalid then return invalid
     bm.Clear(0)
     sx = bw / (fw * 1.0)
     sy = bh / (fh * 1.0)
@@ -179,6 +184,11 @@ function artJobStep(ctx as object, job as object) as boolean
                 job.rawL = mirrorSheet(job.rawR, nf)
             end if
         end if
+        if job.rawL = invalid then
+            print "[aquarium] fish art: FAILED to mirror "; job.cat.file; " (no bitmap memory)"
+            job.failed = true
+            return true
+        end if
         ctx.artBitmaps = ctx.artBitmaps + 1
         return false
     end if
@@ -195,6 +205,11 @@ function artJobStep(ctx as object, job as object) as boolean
                 bm = src
             else
                 bm = modulatedCopy(src, dimCol)
+                if bm = invalid then
+                    print "[aquarium] fish art: FAILED to tint "; job.cat.file; " (no bitmap memory)"
+                    job.failed = true
+                    return true
+                end if
                 ctx.artBitmaps = ctx.artBitmaps + 1
             end if
             bw = job.fw
@@ -204,6 +219,11 @@ function artJobStep(ctx as object, job as object) as boolean
             bh = int(job.fh * bk.scale + 0.5)
             col = coolDim(bk.tint, lf)
             bm = scaledSheet(src, nf, job.fw, job.fh, bw, bh, col)
+            if bm = invalid then
+                print "[aquarium] fish art: FAILED to scale "; job.cat.file; " (no bitmap memory)"
+                job.failed = true
+                return true
+            end if
             ctx.artBitmaps = ctx.artBitmaps + 1
         end if
         job.sheets.push({ bm: bm, w: bw, h: bh })
@@ -746,6 +766,11 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
     if rawR <> invalid then
         rawL = CreateObject("roBitmap", "pkg:/images/fish/turn2_" + fname + "_l.png")
         if rawL = invalid then rawL = mirrorSheet(rawR, 5)
+        if rawL = invalid then
+            print "[turn2] art: no memory mirroring "; fname
+            ctx.turn2Art[key] = invalid
+            return invalid
+        end if
         fw = int(rawR.GetWidth() / 5)
         fh = rawR.GetHeight()
         ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh) }
@@ -773,8 +798,10 @@ function turnArtFor(ctx as object, key as string) as dynamic
         fh = bh
         right = frameRegions(rawR, 3, fw, fh)
         rawL = mirrorSheet(rawR, 3)
-        left = frameRegions(rawL, 3, fw, fh)
-        ta = { fw: fw, fh: fh, right: right, left: left }
+        if rawL <> invalid then
+            left = frameRegions(rawL, 3, fw, fh)
+            ta = { fw: fw, fh: fh, right: right, left: left }
+        end if
     end if
     ctx.turnArt[key] = ta
     return ta

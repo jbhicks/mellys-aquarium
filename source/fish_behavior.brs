@@ -1445,6 +1445,11 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
             notePeak(ctx)
         end if
         v.raw = invalid
+        if v.bm = invalid then
+            print "[aquarium] visitor: no bitmap memory for "; cat.name
+            endVisit(ctx)
+            return
+        end if
         v.regs = frameRegions(v.bm, 6, v.w, v.h)
         ' enter off-screen; y band by depth
         ' open water above the reef (top-left y; the reef top is ~0.58 H)
@@ -1581,6 +1586,10 @@ sub spawnCreature(ctx as object)
         bw = int(fw0 * bk.scale + 0.5)
         bh = int(fh0 * bk.scale + 0.5)
         bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, col)
+        if bm = invalid then
+            print "[aquarium] creature: no bitmap memory for "; cat.name
+            return
+        end if
         fw0 = bw : fh0 = bh
     end if
     regs = frameRegions(bm, nf, fw0, fh0)
