@@ -377,3 +377,19 @@ fail is the KNOWN retired-instrument red
   HEAD; nothing promoted. PROMOTION CALL (human): replace shipped names ->
   sheets re-film (device art) -> fleet legend + motion strips from production
   bytes per law. GLB-embedded yellow-skin leftover is a separate cosmetic fix.
+## Butterfly gait outlier CLOSED - exonerated (instrument artifact, art fine)
+- The fleet gait law assumed nose-at-screen-RIGHT for every capture; the copper-
+  band row carries flip:true (mesh yaw +PI, main.js L949) so its frames render
+  NOSE-LEFT - montage eye-verified (elongate snout left, striped caudal right).
+  The whip-COM 0.37 was a band-order inversion, the same trap the facing probe
+  died on, arriving from the opposite side.
+- Re-measured on the corrected axis: whip-COM 0.52 (band-centre; deep-bodied
+  disc fish travel less absolute tail px), tail/head diff-energy 1.18. Decisive
+  anatomy probe (spine in body-axis-local coords, per-frame midline cancels bob):
+  amp 3.6/1.8/0.4/1.1/7.3 px at stations 0.08->0.85 behind nose, phase lag
+  ~0.36 cycles tail-ward = a real propagating whip (fleet: yellow 3.2..7.5px,
+  ~0.31 lag). Head-region rigidity, tail-peak amplitude, propagation - all pass.
+- LAW AMENDMENT (instrument, not threshold): fleet gait metrics MUST look up
+  the flip roster per species and set the nose side from it. Butterfly needs no
+  art change; no other species was flagged (butterfly is the sole flip:true row
+  in the gait sweep roster).
