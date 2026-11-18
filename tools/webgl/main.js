@@ -1534,7 +1534,10 @@ window.setFishX = (v, i = 0) => {
   if (fleet[i]) {
     fleet[i].pos.x = v;
     fleet[i].mesh.position.x = v;
-    fleet[i].target.x = v + 10;
+    // fish behavior has no .target vector (dir/vel drive cruise); the old
+    // `target.x` line threw TypeError on every spawned fish - fixed 2026-11-18.
+    fleet[i].dir = 1;
+    fleet[i].vel.x = 0;
   }
   composer.render();
   return v;
