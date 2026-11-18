@@ -54,37 +54,32 @@ print("PASS: pixel-identical" if changed == 0 else "FAIL: pixels differ")
 
 floor_ok = True
 if args.floor:
-    # FLOOR CASE (2026-11-16). The shipped sand_floor is the v0.25.16 promotion:
-    # build_floor against THAT commit's occupancy, then F3 (cap 0.30) and F2
-    # (0.32/694). floor_rebuild.py encodes that recipe with the parameters written
-    # down; its residual against the shipped bytes is 10,924 px (max delta 31),
-    # ALL of it above the F2 band - the F2 tone reproduces exactly, the F3 anchor
-    # is not fully recovered. Rebuilding against today's occupancy is meaningless
-    # (the contact shadow follows the layers, and the mid band has changed since),
-    # so this reports the pinned-recipe number. A candidate built with the recipe
-    # passes floor_gate 10/10 and caustics ALL LAWS, but the floor stays
-    # unpromoted until that residual is explained or accepted by eye.
+    # FLOOR CASE (re-pinned 2026-11-18). The "known gap" (10,924 px residual,
+    # then 129,768) was a stale pin: the recipe graded the v0.25.16 floor bytes
+    # while the file had been RE-PROMOTED at 821e2c4 (v0.25.27). The shipped
+    # floor is the builder's own floor path - build_floor against the manifest
+    # occupancy, then bottom_fade(20, 0.45) - and reproduces it with 0 px
+    # (floor_rebuild.py documents the forensics). Any real drift from here is
+    # a genuine build-vs-shipped failure.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import floor_rebuild as FR
     ship_f = np.array(Image.open(os.path.join(args.scene, "sand_floor.png")).convert("RGBA"))
     built_f = FR.rebuild()
     if built_f.shape != ship_f.shape:
-        print("floor sand_floor: shape %s vs shipped %s - NOT REPRODUCIBLE"
+        print("floor sand_floor: recipe %s vs shipped %s - NOT REPRODUCIBLE"
               % (built_f.shape, ship_f.shape))
         floor_ok = False
     else:
         d = np.abs(built_f.astype(np.int16) - ship_f.astype(np.int16))
         n = int((d.max(2) > 0).sum())
-        print("floor sand_floor: pinned recipe (%s, F3 cap %.2f, F2 %.2f/%.0f) changed pixels %d,"
-              " max delta %d" % (FR.PIN_COMMIT, FR.F3_ADDCAP, FR.F2_TMAX, FR.F2_TLO, n, int(d.max())))
+        print("floor sand_floor: recorded recipe (build_floor + bottom_fade %d/%.2f, manifest"
+              " occupancy) changed pixels %d, max delta %d"
+              % (FR.FADE_PX, FR.FADE_STRENGTH, n, int(d.max())))
         floor_ok = n == 0
         if floor_ok:
             print("PASS: pixel-identical")
-        elif args.strict:
-            print("FAIL: pixels differ")
         else:
-            print("REPORTED GAP: the F3 anchor term is not recovered; the F2 tone band is exact.")
-            print("  A recipe-built candidate passes floor_gate 10/10 and caustics ALL LAWS, so")
-            print("  promotion is viable - but it is an eye call, not a silent swap. --strict fails.")
+            print("FAIL: pixels differ - the shipped floor is no longer what the"
+                  " builder produces (--strict or not, this must be explained)")
 
 sys.exit(0 if (changed == 0 and (floor_ok or not args.strict)) else 1)

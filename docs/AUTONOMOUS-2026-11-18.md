@@ -144,3 +144,24 @@ device deploy — will NOT deploy recoloured fish to the Roku autonomously.
   (+3.16% peak column), 2× 0.09 = +1.33% (+5.66%). Monotonic, mild.
   Evidence: `shots/SHAFTAB-ab.png` (labeled thirds, sent to Telegram). SHIPPED
   VALUE UNCHANGED — boldness is a human art call (board law).
+
+## REEF-05 floor reproducibility — root-caused and CLOSED (no gate weakened)
+- The board's "RECORDED GAP — sand_floor not reproducible" (95,140 px, later the
+  recipe's own "10,924 px residual") was forensically dead: the shipped floor
+  was RE-PROMOTED at `821e2c4` (v0.25.27, Nov 17), so `floor_rebuild.py`'s pin
+  (occupancy at `319e04e` + F3 cap 0.30 + F2 0.32/694) graded bytes that no
+  longer exist — runs that changed nothing measured 129,768 px "drift", and
+  `determinism_check --floor` bailed on a mid_reef shape mismatch from a stale
+  `out/` build (191 rows vs shipped 248).
+- Fresh full `build_scene.py` run: `out/sand_floor.png` == shipped **0 px**;
+  in-process rebuild from the shipped manifest occupancy differed by exactly
+  24,320 px = the `bottom_fade(20, 0.45)` step (gate G1) that
+  `floor_fix.rebuild_floor` predates. Adding it: **0 px, max delta 0**.
+- `floor_rebuild.py` re-pinned to the true current recipe (documented forensics
+  in its docstring); `determinism_check.py --floor` floor branch rewritten to
+  match, now a REAL gate ("FAIL: ... must be explained") instead of a reported
+  gap. `--strict` exit 0 with BOTH mid_reef and sand_floor at 0 px.
+- `check_all` quick **10/10 PASS** (the earlier `zip-art` FAIL was a stale
+  `tools/sim/web/aquarium.zip` predating the Nov-17 art promotions — rebuilt
+  via `tools/package.py --sim`, verified `checked=84 mismatch=0 gate-fail=0`).
+- Nothing promoted or deployed: all commits local; device art untouched.
