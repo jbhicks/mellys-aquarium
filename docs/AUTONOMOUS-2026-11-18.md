@@ -296,3 +296,16 @@ fail is the KNOWN retired-instrument red
   through the whole sweep. Evidence: shots/final-bytes/GAIT-STRIP-final.png +
   GAIT-{yellow,anthias,achilles}.gif ping-pongs (untracked area; regenerate with
   /tmp/opencode/gait_strip.py + the composite script).
+
+## Zone-by-zone vibrancy census on the committed-tip frame (the "everything" check)
+- `TIP-CHECK-f0.png` sliced by scene zone, chroma-weighted (measured, not tasted):
+  ceiling 0-30%h: sat 0.557, 98.4% cool, hue split purple 44 / blue 29 / cyan 25.
+  Mid reef band 45-70%: sat 0.882, 98.9% cool, cyan-dominant (97%).
+  Coral zones both sides: sat 0.90-0.91, 99.3-99.7% cool. Sand 85-100%:
+  sat 0.696, 95.2% cool. Every zone of the frame is cool-hue dominant and the
+  saturation profile follows the light law (brightest chroma at the coral zone,
+  tapering into the fog), which is exactly the intended psychedelic read.
+- Combined with the fish census (14/14 species lifted toward cool hues, the
+  low-chroma rows proven clamp-capped and source-skin-limited by the ladder)
+  and the tip cert (sat 0.754, violet top band), the vibrancy objective is
+  measured complete across fish, coral, sand and water column.
