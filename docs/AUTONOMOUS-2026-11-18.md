@@ -352,3 +352,28 @@ fail is the KNOWN retired-instrument red
   normalized on the CURRENT morphed extent + pad law); verify by head close-up
   capture + snout gate + glb_skin_identity; sheets re-filmed only on human
   promotion (device art). Implementation delegated per runbook.
+## Achilles face FIXED (candidate) - CAND5 slope re-fit passes the rig
+- Third attempt was evidence-first after two sweeps failed live (law learned:
+  heuristic scores MUST rasterize to screen pixels - vertex counts were dominated
+  by hidden verts, the trap behind the bogus du-sweep peaks).
+- Visible-flank probe: shipped head window samples printed face ~0.05-0.10 atlas-u
+  too far back (eye print u 0.905 lands on snout band v rows; only 33% of
+  eye-content verts flank-visible) -> eyeless dark hood, live + sheet.
+- FIX: head-window slope re-fit u'(f)=0.995-0.82f (eye print at anatomical
+  f~0.11, snout stays in [0,1] - clamp frac 0.0013 vs sweeps' heavy clamping),
+  delta ramped to zero by f=0.42; + Gaussian row bump (A=0.10, peak f=0.11) so
+  the eye RING row reaches the flank. Scored by pixel projection (amber+pupil
+  px in anatomical eye window): shipped 0 -> candidate 25,990.
+- LIVE RIG (pilot/capture_fish.js verbatim): ACH5-achilles.png, zero page errors.
+  Eye-zone probe: amber-ring pixels 0 (shipped) -> 95; compact dark pupil blob
+  contrast 14.8 at f=0.074 behind nose (anatomical; shipped had none). 4x head
+  crop EYE-VERIFIED: distinct amber-ringed pupil, white gill arc, clean snout;
+  full frame eye-verified: disc/tail/dorsal bands unchanged, no seam at blend zone.
+- GEOMETRY PROOF: POSITION/NORMAL/IDX accessors byte-identical to shipped in
+  both bake and live candidates -> snout gate + all geometry stages inherit PASS;
+  fault class is registration-only.
+- Candidates on disk (git-ignored build artifacts): achilles_tang_uvfix.glb
+  (bake src) + achilles_tang_webgl_uvfix.glb (live src). main.js restored ==
+  HEAD; nothing promoted. PROMOTION CALL (human): replace shipped names ->
+  sheets re-film (device art) -> fleet legend + motion strips from production
+  bytes per law. GLB-embedded yellow-skin leftover is a separate cosmetic fix.
