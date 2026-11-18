@@ -258,3 +258,25 @@ fail is the KNOWN retired-instrument red
   coral 0.92) - the grade never touched the wet-vs-matte law. Full JSON kept:
   /tmp/opencode/caustics_audit_psy.json. Witness list stays complete on the
   shipped bytes, not just pre-grade ones.
+
+## "Alive" witness matrix — re-verified on the committed tip (PSYCHE bytes)
+- FLUTTER (sheets): `baked_tail_flutter_probe.py` - whip centre-of-mass tail-ward
+  on all 13 species (0.57-0.73), controls sit past midpoint as required,
+  "sheets whose whip is NOT tail-ward: none".
+- FLUTTER (live shader): `motion3d_probe.js` on :8091 - head rigid 1.2e-5 L,
+  tail 0.290 L, phase slope -0.885 cyc/L = travelling HEAD->TAIL wave,
+  wavelength 1.13 L (pass window 0.8-1.3). Zero page errors.
+- BANKED TURNS: `bank: sign(bank) == sign(-turnRate)` is PERFECT on real turns
+  (0/7503 disagreements at |bank| >= 0.06 rad over a 60 s dense-fleet window);
+  the 3.9% disagreement at gentle 1-3° levels is the low-pass lag of
+  `f.bank += (bankT-f.bank)*dt*6` during turn onset - by design, not a fault.
+  Cap code-verified: clamp(+-0.55 rad) = 31.5, matching the ~31° witness row;
+  deepest lean in the window 11.4° (cruise steering only - no dash events).
+- SHADOWS: light-toggled frozen A/B, SMOOTH SAND ONLY (the caustics bands'
+  edge-exclusion law): mean depth 12.7%, median 11.7%, p90 26.2%, max 50.1%,
+  in-sand confirmed. Above the recorded ~9.5% reference; the smoothness filter
+  biases toward shadow cores, so this is a floor, not a contradiction.
+- LINE-FREE FRAME: seam-grad 0.0064 on the tip-certified frame (baseline was
+  0.0110) + caustics audit bands (row above) - no plane-edge line.
+- Evidence JSONs: /tmp/opencode/alive_witness_tip*.json, bank_sign_tip.json.
+  Witness list stays complete on the SHIPPED, GRADED bytes.
