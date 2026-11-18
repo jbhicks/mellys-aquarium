@@ -280,3 +280,19 @@ fail is the KNOWN retired-instrument red
   0.0110) + caustics audit bands (row above) - no plane-edge line.
 - Evidence JSONs: /tmp/opencode/alive_witness_tip*.json, bank_sign_tip.json.
   Witness list stays complete on the SHIPPED, GRADED bytes.
+
+## Gait motion strips on FINAL graded bytes (legend law: still necessary, not sufficient)
+- Instrument: `capture_fish.js` run 8x in ONE boot with only the pinned phase
+  constant swapped (k/8, uniform written as window.setPhase does) - every frame
+  is production-rig output, silcheck law passed on all 24 cells, zero page errors.
+- Heuristics (nose at screen-right = the codebase axis law): whip-COM 0.64
+  (yellow), 0.64 (anthias), 0.67 (achilles) - inside the sheet-probe fleet band
+  0.57-0.73; tail/head inter-phase diff-energy 1.62-1.82; 53-62% of residual
+  temporal power at the fundamental of the 8-frame sweep (phase pin demonstrably
+  drives the shader). First pass read whip-COM 0.36 - that was MY band order
+  (nose/tail flip), not the art; corrected against the axis law.
+- Visual review of the contact strip: heads rigid, motion in tail + dorsal
+  filaments, anthias violet tail correct post-revert, no pitch/roll, skin vivid
+  through the whole sweep. Evidence: shots/final-bytes/GAIT-STRIP-final.png +
+  GAIT-{yellow,anthias,achilles}.gif ping-pongs (untracked area; regenerate with
+  /tmp/opencode/gait_strip.py + the composite script).
