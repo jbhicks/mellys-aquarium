@@ -1512,9 +1512,14 @@ addEventListener('resize', fit);
 
 // tools for grabbing a frame without a visible window, and pinning a fish to
 // a known phase/position to compare two beats
-window.grab = () => {
+window.grab = (name) => {
   composer.render();
-  return renderer.domElement.toDataURL('image/png');
+  const url = renderer.domElement.toDataURL('image/png');
+  // BOARD-85: grab('NAME') also POSTs the frame to the studio server's
+  // same-origin /save_shot (PNA-safe; see serve.py do_POST), landing it in
+  // tools/webgl/shots/NAME.png, so console-driven review needs no bridge.
+  if (name) void postShot(url, name);
+  return url;
 };
 window.setPhase = (p, i = 0) => {
   paused = true;
