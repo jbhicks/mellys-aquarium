@@ -128,3 +128,19 @@ device deploy — will NOT deploy recoloured fish to the Roku autonomously.
 - Final-bytes hero (`shots/PSY-final-f0.png`): sat 0.747, seam-grad 0.0044
   (cleanest of ALL sets incl. baseline 0.0110), top band violet [184,78,225],
   hue split 62% cyan / 16.5% blue / 16.5% purple. Fog==uMid==uLow law holds.
+
+## BOARD-85 done + BOARD-84 shaft evidence (same session)
+- `window.grab(name)` now self-POSTs via the page's same-origin `/save_shot`
+  (PNA-safe); unnamed calls return the data URL as before (commit 562f522,
+  self-test frame + zero page errors). BOARD row 82 (black sheets) re-censused:
+  all tracked sheets healthy at HEAD — regression fixed upstream, row closed.
+- Shaft boldness (BOARD-84, "needs human eyes"): built a PHASE-LOCKED A/B —
+  the shaft term includes a `breath` oscillation on the global clock, so frames
+  are only comparable with `uTime` pinned (`__backdrop.material.uniforms.uTime`
+  IS the shared clock object; pin after `pauseAll`). First, un-locked, the probe
+  measured a 2× shaft DARKER than shipped — boot noise (fish/snow) inside the
+  sample bands; caught by the rig, not the eye. Phase-locked, sampled in the
+  ceiling band where shafts actually paint: shipped 0.045 = +0.70% mean lift
+  (+3.16% peak column), 2× 0.09 = +1.33% (+5.66%). Monotonic, mild.
+  Evidence: `shots/SHAFTAB-ab.png` (labeled thirds, sent to Telegram). SHIPPED
+  VALUE UNCHANGED — boldness is a human art call (board law).
