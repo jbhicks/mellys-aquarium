@@ -106,3 +106,11 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Runtime: no code change - v1 flip already loads these files; code path is
   shipped and witnessed fleet-wide. Turn2 art stays absent for milletseed
   (G7 leak law holds: photo-derived v1, not un-graded film).
+- **FLEET-01 next-batch plan queued (NOT executed)** — spotfin direct-2D would
+  replace a just-shipped grade-matched turn2 pair: correct sequence is new
+  photo swim + photo turn2 (build_turn only emits v1 3-cell; a 5-cell yaw
+  foreshorten from one card needs the cosine-stack trick extended to 5 poses)
+  + which-of-two photos (spotfin_butterflyfish.jpg vs _jacobson.jpg) is an art
+  decision worth its own witnessed batch. Pin: sim zip `291eb7a7…` after the
+  milletseed promotion (compile witness clean, sha-verified :8093/:8665,
+  check_all 10/10 incl. zip-art re-greened).

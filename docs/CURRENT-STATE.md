@@ -1,16 +1,19 @@
 # Current state — handoff for a session move
 
-## ⏳ Awaiting human decisions (as of 2026-11-19)
+## ⏳ Awaiting human decisions (as of 2026-11-19 late)
 
 1. **Review the decision log** — `docs/DECISION-LOG.md` is the running record
    of autonomous calls since the 2026-11-19 standing order ("keep working
-   through the roadmap, log decisions for review").
-2. **Roku device deploy** — still never automatic (v0.25.28 + graded fleet +
-   turn2 arc all committed + sim-verified, nothing installed on the device).
+   through the roadmap, log decisions for review"). Newest wins: the turn2
+   fleet arc (TURN-03) is DONE — graded 5-pose turns for all 19 species,
+   gate 140/0, runtime witness; compile-crash catch + lessons logged.
+2. **Roku device deploy** — still never automatic. Sim-pinned zip is now
+   `291eb7a7…` (turn2 fleet + toned greens + graded films + milletseed
+   direct-2D), sha-verified on :8093/:8665; nothing installed on the device.
 
 Closed 2026-11-19: held-7 decision — human shipped all graded films with an
 explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
-(`083f87a`).
+(`083f87a`); TURN-03 turn seam fixed fleet-wide (arc closed, see log).
 
 ## ⏳ Old list (2026-11-18)
 
