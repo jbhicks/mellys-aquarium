@@ -524,3 +524,26 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   baseline. Story clause "use several genuinely different rock assets" is NOT
   satisfied by this fix (still rock_09 + yaw variety) — that belongs to REEF-02's
   hero composition, noted there, not silently claimed.
+
+## 2026-11-19 — FISH-ART-06 batch 1: tier-detail diagnostic (no edits shipped)
+
+- Clause 4 ("choose cell dimensions per depth tier from measured visible detail")
+  measured from production bytes: every species' cruise cell rendered at the true
+  tier sizes the runtime composites (`depthBuckets()` near 1.22 / mid 0.76 / far
+  0.54; `scaledSheet` = DrawScaledObject, modelled by bilinear + lanczos/nearest
+  controls), scored on the census class fractions (dark/vivid/pale) vs 1x.
+- Verdict: **no tier-size defect, no re-cell proposed.** Far-tier dark-class
+  retention ranges 0.43-1.1 across 22 species; every flagged worst-case (convict
+  0.55, ornate 0.43, chromis/puffer/spotfin 0.71-0.74, mandarin, flame) was
+  reviewed at the exact far pixel size — identity ink reads in all seven
+  (contact sheet). garibaldi's alarming "pale 0.00x" is a 10-pixel class
+  denominator artifact, not a loss. Mid/near are at or above parity.
+- Clause 4 trim half: cell transparent waste measures 38-66% — this is the
+  animation envelope (swim wave + flutter margin), which the story itself says
+  to preserve and turn2_check gates (content bboxes == report ±1px, margined).
+  Trimming would break the envelope law; NOT proposed.
+- Tier-by-tier resident-byte log for the acceptance sheet lives in the run
+  output; per-species dimensions are already the committed TARGET_W map.
+- Real remainder of FISH-ART-06 is the renderer tone chain (single rig,
+  de-lit albedo, emissive-share reduction by A/B) — a pipeline-wide change under
+  the plan gate; deferred to its own planned batch, not silently started.

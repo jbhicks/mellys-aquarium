@@ -52,7 +52,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-ART-03 | M0 | Done 2026-11-19 (40/40 holes both laws; fleet legend + 24-frame motion strip soak PASS) | Eliminate holes, dust, clipping, and unintended transparency |
 | FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Blocked by M0 | Anatomical lofts, separate fins, and multi-view PBR skins |
-| FISH-ART-06 | M1 | Ready | Photo accuracy, coherent materials, and efficient sprite resolution |
+| FISH-ART-06 | M1 | In progress | Photo accuracy, coherent materials, and efficient sprite resolution — tier-detail clause **measured clean 2026-11-19** (all 22 species at true near/mid/far composite sizes: identity ink reads at every tier, trim candidate waste is the gated animation envelope; DECISION-LOG); remainder: renderer tone chain (emissive share, de-lit albedo) — plan-gated batch |
 | FISH-MOVE-01 | M1 | Done 2026-11-19 (turn2 fleet arc shipped, gate 140/0 + runtime witness) | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
