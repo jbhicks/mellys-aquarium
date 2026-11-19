@@ -7,10 +7,10 @@
    through the roadmap, log decisions for review"). Newest wins: the turn2
    fleet arc (TURN-03) is DONE — graded 5-pose turns for all 19 species,
    gate 140/0, runtime witness; compile-crash catch + lessons logged.
-2. **Roku device deploy** — still never automatic. Sim-pinned zip is now
-   `1ea6afa8…` (FLEET-01: clown wrasse admitted as 23rd species, roster
-   complete for today's batches), production twin `fa716fbd…`, sha-verified on
-   :8093/:8665; nothing installed on the device.
+2. **Roku device deploy** — still never automatic. **DEPLOYED 2026-11-19**:
+   v0.25.29 witnessed on-device (explicit human word, morning 11-19).
+   Sim-pinned zip remains `1ea6afa8…` (clown wrasse roster), production twin
+   `fa716fbd…`, sha-verified on :8093/:8665.
 
 Closed 2026-11-19: held-7 decision — human shipped all graded films with an
 explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
@@ -27,8 +27,8 @@ explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
 2. **Turn sheets** (`turn_*`) are still un-graded — film them through the same
    boosted chain so they match the graded cruise fish, or preview
    cruise-only in the sim first.
-3. **Roku device deploy** — never automatic; explicit word required (v0.25.28
-   pending + tonight's art are all committed + sim-verified, not deployed).
+3. **Roku device deploy** — never automatic; explicit word required. The word
+   came 11-19 and **v0.25.29 is deployed + witnessed** (see device section).
 
 Everything else from the re-bake arc is closed: 12 species promoted with the
 grade + CAND5 achilles eye, sim zips sha-verified on :8093/:8665, quick
@@ -78,14 +78,14 @@ deployed and witnessed. This file only says **where things stand**.
 | branch | `main` |
 | HEAD | current worktree |
 | pushed | yes — `main` and `feat/fish-integrity-milestone` are at `904b048` |
-| baseline source build | **v0.25.28** (`manifest` `build_version=28`) |
+| baseline source build | **v0.25.29** (`manifest` `build_version=29`) |
 
 ## The device (Melly's Roku, 3830R, 192.168.1.158, OS 16.0.4)
 
 | | |
 |---|---|
-| installed + running | **v0.25.27**, screensaver element `id=dev type=ssvr` |
-| pending | **v0.25.28** — source is promoted; deploy on next screensaver start |
+| installed + running | **v0.25.29** (witnessed 2026-11-19: identity MATCH md5 `8247f9b9…`, boot line `v0.25.29 start … model=3830X`, 58.2 fps dawn→day, fish=27, runtime console live) |
+| pending | none — all committed source is on the device |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the
@@ -105,19 +105,23 @@ operator pick it in Settings → Theme → Screensavers.
   `raccoon_butterfly` loft). Fixes applied: capture-time emissive boost in
   `tools/webgl/pilot/capture_fish.js`, live `raccoon` GLB reverted to
   `raccoon_butterfly`, and the temporary 0.54 tone threshold restored to 0.55.
-- **v0.25.27 is deployed and witnessed on Melly's Roku.** `verify_deploy.py`
-  reports package identity MATCH, runtime screensaver active, boot line
-  `v0.25.27 start ... model=3830X`, and **59.8 fps in the daytime phase**.
-  `tools/deploy_roku.py` and `tools/verify_deploy.py` now fall back to
-  `ROKU_DEV_PASSWORD` and system `curl` when Windows Credential Manager /
-  `curl.exe` are unavailable.
+- **v0.25.29 is deployed and witnessed on Melly's Roku (2026-11-19).**
+  `verify_deploy.py` reports package identity MATCH (md5 `8247f9b9…`), runtime
+  screensaver active, boot line `v0.25.29 start ... model=3830X`, and
+  **58.2 fps dawn→day** with fish=27. This build carries the bitmap-alloc
+  guards (the 3830R debugger-freeze fix), the spotfin hold, the graded
+  clown-wrasse fleet art, and the FISH-MOVE-02 partial-yaw poses. (v0.25.27
+  was the previous deployed witness, 11-17, 59.8 fps.) Deploy/verify fall
+  back to `ROKU_DEV_PASSWORD` + system `curl` when Windows Credential
+  Manager / `curl.exe` are unavailable.
 - **`feat/fish-integrity-milestone` is merged to `main` and pushed.**
 - **Spotfin butterfly held out of the active roster** (`weight: 0` in
   `source/fish_catalog.brs`) until the direct-2D cutout is promoted
-  (FISH-ART-05). Current source build is **v0.25.28**.
-- Shipped milestones include v0.25.26 (cleaner larger cell) and v0.25.27
-  (central reef arch, tank fidelity green). The next pending deployment is
-  **v0.25.28** (spotfin held out of active roster).
+  (FISH-ART-05). Current source build is **v0.25.29** — now also the
+  deployed build (no pending deployment).
+- Shipped milestones include v0.25.26 (cleaner larger cell), v0.25.27
+  (central reef arch, tank fidelity green), v0.25.28 (spotfin hold), and
+  v0.25.29 (bitmap-alloc guards, witnessed live 11-19).
 - **REEF-06 candidate C is iterated in `tools/fish-render/scenery/composed_c/`.**
   `tools/webgl/reef_bake.js` renders a continuous back ridge / mid-wall /
   side-frame composition to color/depth/object-ID passes; the mid wall uses
@@ -146,7 +150,7 @@ operator pick it in Settings → Theme → Screensavers.
 - Known open items:
   1. **REEF-06** — compose one reef from a single 3D scene (top visual
      priority; two measured candidates need a continuous composition next).
-  2. Deploy **v0.25.28** to Melly's Roku and witness.
+  2. ~~Deploy v0.25.29 and witness~~ — DONE 2026-11-19 (see device section).
   3. Scanned foreground lobe coral + limu de-duplication.
   4. Direct-2D cutout for spotfin (FISH-ART-05).
 

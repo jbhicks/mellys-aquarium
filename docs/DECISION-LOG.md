@@ -677,3 +677,29 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   manifest to a dir, forceHour=13 in environment.brs, add dev_main.brs calling
   RunScreenSaver, zip, run under pty sending Ctrl-S (`run_telem.py` pattern of
   tools/sim/multisnap2.py), then `python3 tools/sim/pyaw_laws.py <log>`.
+
+## 2026-11-19 — DEVICE DEPLOY: v0.25.29 installed + witnessed on Melly's Roku
+
+- **Trigger:** explicit human word ("deploy it"). This is the gated
+  authorization, not an autonomous call.
+- **What shipped:** fresh package from HEAD `7ce58ca` (17,991,133 B,
+  md5 `8247f9b9c76012e7ee3dceb2bb7be6f2`) — the on-disk 02:23 zip predated
+  the morning's FISH-MOVE-02 source commit, so it was re-packaged through
+  the ROKU-01 preflight first. Carries: bitmap-alloc guards (29), spotfin
+  hold (28), clown-wrasse/graded fleet art, turn2 fleet sheets, and the
+  partial-yaw (pyaw) runtime.
+- **Witness (`verify_deploy.py`, exit OK):** package identity MATCH on
+  device; screensaver element active `id=dev v0.25.29`; boot line
+  `v0.25.29 start screen=1280x720 ui=FHD display=1920x1080 model=3830X`;
+  **58.2 fps** stats at dawn→day, fish=27 bubbles=26; debug console live,
+  no exception lines. The picker manual-check line is ignorable per the
+  script's own rule (runtime evidence present).
+- **Doc correction:** CURRENT-STATE was stale (claimed v0.25.27 running /
+  v0.25.28 pending; the manifest has been 29 since `4c986c8`, 11-17).
+  Device section now states 29 deployed, pending: none.
+- **Dirty-tree note:** the served zip is clean-channel content; the two
+  dirty working files (`tools/webgl/pilot/caustics_audit.js`,
+  `tools/webgl/main.js` __rocks handle) are studio-side and NOT package
+  inputs (verified via zip source list).
+- Reversal: reinstall previous zip; but v0.25.29 is the gate-green tip —
+  no reason anticipated.
