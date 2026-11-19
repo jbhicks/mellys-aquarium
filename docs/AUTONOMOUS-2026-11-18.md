@@ -451,3 +451,21 @@ fail is the KNOWN retired-instrument red
   lands - restore from `git checkout HEAD --` and RE-SNAPSHOT, never trust an
   old cp backup (the stale pristine briefly reverted the committed shader fix;
   `git diff --quiet` caught it before any capture used it).
+## SIM CORRECTED - package pinned to committed bytes (human-requested rebuild)
+- Discovery during the fish-gate session: the sim zip (15:54 build) predated
+  tonight's work but POSTDATED an uncommitted 2D-side change - species.py
+  eye/gill edits 15:39 + regenerated achilles_tang_{r,l}.png at 15:50, never
+  committed. Byte cmp: the zip's Achilles sheets were the uncommitted bytes,
+  not the committed ones. So the sim was serving unreviewed art, and my #6264
+  "sim shows the latest shipped build" was not honest - corrected on-thread.
+- Rebuild per runbook, from a DETACHED WORKTREE of HEAD (8b86643) so the
+  uncommitted art physically could not reach the zip: package.py --sim -> 118
+  files; installed to tools/sim/web/ + dist/; both sim servers (:8093, :8665)
+  byte-identical to the new zip (sha match). Old sim zip saved to
+  /tmp/opencode/aquarium.zip.pre-HEADrebuild for the human's diff.
+- zip_verify_art now reports its designed signal: 82 checked, MISMATCH only
+  on the two Achilles sheets (the uncommitted art) - package = committed bytes
+  law working. Fish gate on that art had flagged holes (membrane dust x24) +
+  pigment/landmarks/idmarks fails; attribution vs the pre-change sheet was
+  starting when the rebuild was requested - pending, the uncommitted files are
+  untouched throughout.
