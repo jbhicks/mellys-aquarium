@@ -209,8 +209,11 @@ species-specific silhouette and pigment.
 
 ## FISH-ART-06 — Photo accuracy, coherent materials, and efficient resolution
 
-**Priority/status:** M1 / Ready after M0; no fleet-wide retone before the rig is
-unified.
+**Priority/status:** M1 / In progress. Batch 1 (tier detail): no defect
+(`a6df13f` log). Batch 2 (emissive-share A/B, 2026-11-19): **HOLD — no
+shared-rung passes**; live law measured 96-98% self-lit, e0.5 improves
+hue-family fidelity but fails level (cleaner stage-7 x0.50) and lower rungs
+diverge; remainder = per-species de-lit albedo (DECISION-LOG 2026-11-19).
 
 ### Current evidence
 

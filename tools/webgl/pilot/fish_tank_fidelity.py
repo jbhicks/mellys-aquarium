@@ -146,12 +146,16 @@ def main():
     # accept species stems (parrotfish) as well as fleet spec.ids (parrot)
     alias = {v: k for k, v in PHOTO_FOR.items() if v}
     ids = [alias.get(i, i) for i in ids]
+    # FISH-ART-06 A/B: --sfx=tag grades J-fish-<id>-tag.png captures (live-law
+    # rung frames made by capture_fish.js __stage7Live) instead of the
+    # promoted default shots.
+    sfx = next((a.split('=', 2)[1] for a in sys.argv[1:] if a.startswith('--sfx=')), '')
     fid = load_fidelity()
     hard = 0
     print('%-10s %-42s %-42s %s' % ('species', 'TANK RENDER lum/dk/bl/or/yl', 'PHOTO lum/dk/bl/or/yl', 'verdict'))
     for fid_name in ids:
         stem = PHOTO_FOR.get(fid_name, fid_name)
-        px = fish_pixels('J-fish-' + fid_name)
+        px = fish_pixels('J-fish-' + fid_name + (('-' + sfx) if sfx else ''))
         if px is None:
             print('%-10s NO SHOT (run capture_fish.js on the studio page)' % fid_name)
             hard += 1

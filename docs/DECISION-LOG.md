@@ -789,3 +789,37 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   passes: HOLD with the table (the remaining gap needs de-lit albedo = per-
   species source art = named decision for the human). Cap: two materially
   different attempts, then stop per loop law.
+
+## 2026-11-19 — FISH-ART-06 batch 2 verdict: HOLD [per plan rule] — no emissive rung passes; remainder quantified
+
+- **Probe (emis_share_ab.js, live studio, 8 fault-history species, frozen-pose
+  pixel-term decomposition on fish masks, 23k-45k px/species):** shipped law's
+  on-screen level is **96-98% EMISSIVE** — the scene rig does almost none of
+  the tone work. Solving one diffuse grey per rung: e0.5/d0.70 holds fleet at
+  -5% level, 0 clip, near-black improved on humuhumu; e0.35 and e0.2 diverge
+  (garibaldi -21%, blue tang +10%) — a shared law cannot hold them. Evidence
+  /tmp/opencode/emis_share.json.
+- **Stage-7 photo gate A/B (capture_fish.js live mode + `--sfx`, 14 species,
+  live-law frames, not the sheet-grade emulation):** ship = 1 FAIL (anthias
+  x0.47, pre-existing override, logged red — its dark head is shading, so the
+  body-level/head-shadow conflict is ALSO a de-lit-albedo need). e0.5 = +1
+  FAIL: cleaner tone vs sheet x0.50 (< 0.55 window) — dark species collapse
+  when emissive drops, and compensating with higher shared diffuse returns to
+  the measured clip fault (11-10: (1.0,0.3) → parrot blue 1.3%). Direction is
+  validated (blue-family shares move toward photos: ornate 14.9→25.4 vs photo
+  26.8, butterfly 12.9→24.0 vs 26.8) but a single shared law cannot ship it.
+  Evidence /tmp/opencode/stage7_{ship,e05}.txt + J-fish-*-ship/e05 shots.
+- **Verdict: HOLD** exactly as the plan-gate entry prescribed — the remainder
+  of FISH-ART-06's tone clause is **per-species de-lit albedo (source art)**,
+  the human's art-call; measured today, no longer a hunch. No law change
+  shipped; live materials untouched. When de-lit art arrives, e0.5 (or lower)
+  is the demonstrated target law direction.
+- **Tools shipped (probes only, defaults unchanged):** live-law capture mode
+  (`window.__stage7Live`) + `--sfx` in fish_tank_fidelity.py; emis_share_ab.js
+  (law-mat detection in sRGB hex semantics; matrixWorldInverse refresh after
+  camera moves; MAX_FISH eviction+spawn for roster coverage).
+- **Standing human directive 2026-11-19:** at milestones, verify quality
+  myself and deploy without asking. Applies when a slice changes DEVICE
+  bytes; studio-side/probe-only slices (this one) have no device delta —
+  verified `git diff face8ee..HEAD` touches only tools/webgl + docs, the zip
+  is unchanged, so a redeploy would be a no-op.

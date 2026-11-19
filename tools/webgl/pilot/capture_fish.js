@@ -14,6 +14,11 @@
   window.pauseAll && window.pauseAll();
   const three = await import('three');
   const cam = window.__camera;
+  // FISH-ART-06 A/B: when __stage7Live is set, capture the TRUE LIVE LAW
+  // (no sheet-grade emissive override) and name shots J-fish-<id>-<tag>
+  // so fish_tank_fidelity.py --sfx=<tag> can grade rung vs rung.
+  const LIVE = window.__stage7Live || '';
+  const SFX = LIVE ? '-' + LIVE : '';
   const sent = [];
   const ids = [...new Set(window.__fleet.map(f => f.spec && f.spec.id))];
   for (const id of ids) {
@@ -52,7 +57,7 @@
     // grade than the live water rig produces. Push emissive to full for the
     // capture so the tank fish is graded against the same tone the sheet has.
     const emisBoost = [];
-    f.mesh.traverse(o => {
+    if (!LIVE) f.mesh.traverse(o => {
       if (o.isMesh && o.material) {
         emisBoost.push({ m: o.material, e: o.material.emissiveIntensity, c: o.material.color.getHex() });
         o.material.emissiveIntensity = 1.0;
@@ -61,7 +66,7 @@
     });
     (window.__composer ? window.__composer.render() : window.__renderer.render(window.__scene, cam));
     for (const { m, e, c } of emisBoost) { m.emissiveIntensity = e; m.color.setHex(c); }
-    await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id, {
+    await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id + SFX, {
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });
     sent.push('J-fish-' + id);
@@ -80,7 +85,7 @@
     gl.readPixels(window.__renderer.domElement.width >> 1,
                   window.__renderer.domElement.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     if (Math.min(px[0], px[1], px[2]) < 200) throw new Error('silcheck FAIL ' + px.join('/'));
-    await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id + '-sil', {
+    await fetch('http://127.0.0.1:8082/shot?name=J-fish-' + id + SFX + '-sil', {
       method: 'POST', body: window.__renderer.domElement.toDataURL('image/png'),
     });
     for (const [o, mm] of mats) o.material = mm;
