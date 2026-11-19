@@ -393,3 +393,20 @@ fail is the KNOWN retired-instrument red
   the flip roster per species and set the nose side from it. Butterfly needs no
   art change; no other species was flagged (butterfly is the sole flip:true row
   in the gait sweep roster).
+## glb_skin_identity.py instrument REPAIRED - first honest fleet skin table
+- Two real defects made the probe blind (---- no-texture/no-sheet on 11 of 21
+  species, hiding identity drift behind "advisory"): (a) it graded the GLB-EMBED
+  texture, but runtime law binds the declared spec.skin SIDECAR instead (the
+  override that made the achilles embedded yellow-skin leftover invisible - and
+  uninspectable); (b) sheet lookup used the SPECIES id, sheets are named by ART
+  stem (achilles_tang_r.png != id 'achilles'). Plus my re.M omission in the first
+  patch (row lookahead never terminated) - caught because 8 species printed one
+  identical band signature, a physical impossibility the table made obvious.
+- Corrected table: 20/21 species graded, ZERO wrong-fish flags (max 0.72,
+  threshold 1.2; yellow 0.00, achilles sidecar 0.32 = sidecar IS achilles art,
+  the embedded yellow bytes are cosmetic leftover only, invisible at runtime).
+  Remaining blind row: copperband butterfly has NO registered _r sheet (spec-
+  gloss GLB embeds no image - documented placeholder law) - logged as a board
+  fact, fleet-legend coverage gap for that species, not an identity fault.
+- Advisory exit-0 law and band thresholds untouched - instrument fixed, law not
+  weakened.
