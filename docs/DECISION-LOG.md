@@ -720,3 +720,44 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - **Floor clause = blocked on new source art**: needs a genuine flat-ish
   floor capture from the human's pipeline. The shader plane stays the floor
   until then. Reversal: none needed — nothing shipped.
+
+## 2026-11-19 — REEF-04: one shared caustic light field on sand, rocks & coral (WebGL, measured)
+
+- **Slice:** the story's "project ONE world-space light field onto sand, rocks,
+  coral… modulate by surface orientation" clause. `patchCausticField(material,
+  shared)` exported from water.js: the sand's existing projected-dapple math
+  (same constants, so sand laws are untouched) + `pow(N.y, uCFExp)` orientation
+  modulation + a slow low-frequency uv-warp for the "shape evolution" clause.
+  Applied to sand (refactor), kit coralMat, sea-fan clones, scan-coral
+  materials, and all 52 rock materials. Fish already carried the field via
+  `uCaustic` (own shader) — untouched.
+- **Witness rig upgrades (caustics_audit law 4):** raw temporal deltas on
+  solids are motion-contaminated (baseline coralFlank read 41.7% from fans/
+  fish, not dapple), so law 4 gates on `fieldPct` = same-instant ON-vs-OFF
+  toggle of the field (`shared.uField`), windows placed by RAYCAST (bbox
+  projection sampled off-surface pixels), plus `retention` = field with
+  exp 2 / field with exp 0 (`shared.uCFExp`) — measures modulation using the
+  shader's own normals, not the probe's face normals. New probe handles:
+  `window.__rocks`, `window.__shared`.
+- **Results:** sand bands still in law (dPct 0.2/1.1/2.6/5.6/5.2/3.8 far->
+  near, taper intact); solids field live with ZERO clipped px; orientation law
+  clean on rocks: crown-top retention 0.95 vs flank 0.30. Coral retention is
+  noise-limited (windows ~100 px, far cfade small) — confirmed visually
+  instead: 8x ON/OFF diff shows dapple wrapping coral heads and rock crowns
+  (evidence /tmp/opencode/cf_{on,off,diff}.png, caustics_after6.json).
+  Production wide view: no blowout, no new edges (`cf_prod.png`).
+- **Traps fixed on the way:** clone() JSON-copies userData (idempotency flag
+  moved to instance prop), drops onBeforeCompile (fans patched explicitly);
+  program cache keys must include the chained compile source (collision with
+  unpatched identical-param materials otherwise); field injected at
+  `color_fragment` — injecting at `map_fragment` put it BEFORE the scan
+  de-light clamp, which quantized coral dapple to zero.
+- **Gates:** check_all 10/10 (venv python — system python lacks PIL, the red
+  2/8 run was the wrong interpreter, not a regression); __reefIntegration +
+  __reefSilhouette re-run: IDENTICAL to baseline (165 bodies, bands
+  {1,17,26}, junction {1/24/21}, seam n1/4px, floating 0, baseGapMin 0.041).
+- **Open observation:** fish-body temporal dapple reads ~0 today (0.1 at
+  baseline, pre-slice; fish shader caustic path untouched). BOARD's 11-18
+  audit measured 2.1%. Likely probe-window variance; flagged, not silenced.
+- **Reversal:** revert this commit; the sand's old inline shader block is the
+  pre-slice text in water.js history.

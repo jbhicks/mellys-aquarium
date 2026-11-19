@@ -424,7 +424,10 @@ the scene improves continuously rather than in one risky rebuild.
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
 **Priority/status:** M2 / Moving caustics shipped in v0.25.15; static sand/reef
-contact and bottom-edge correction shipped in v0.25.16.
+contact and bottom-edge correction shipped in v0.25.16. Shared-light-field
+clause (one world-space field on sand, rocks, coral; orientation-modulated,
+evolving) shipped in the WebGL studio 2026-11-19 — measured, see DECISION-LOG.
+Roku caustic-variant + specular audit clauses remain open.
 
 ### Current caustics evidence
 

@@ -22,7 +22,7 @@ import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js
 import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
-import { createWater } from './water.js';
+import { createWater, patchCausticField } from './water.js';
 import { buildCorals, crand, tuneScanMaterial } from './coral.js';
 
 const hud = document.getElementById('hud');
@@ -90,6 +90,7 @@ if (!BAKE_ID) {
   shared.uCaustic = { value: dummy };
 }
 window.__backdrop = backdrop;
+window.__shared = shared;
 window.__scene = scene;
 window.__camera = camera;
 
@@ -218,6 +219,8 @@ async function loadCoralScans() {
       o.receiveShadow = true;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       for (const m of mats) if (m) tuneScanMaterial(m);
+      // REEF-04: scanned corals share the sand's caustic light field
+      for (const m of mats) if (m) patchCausticField(m, shared);
     });
     for (const [x, z, yaw, sc] of def.places) {
       const g = root.clone(true);
@@ -296,11 +299,14 @@ async function loadReef() {
         // PSYCHE pass: cool the grey CC0 rock toward teal/violet rubble
         o.material = o.material.clone();
         o.material.color.setRGB(0.95, 1.05, 1.18);
+        // REEF-04: boulders catch the same light field as the sand
+        patchCausticField(o.material, shared);
       });
       obj.scale.set(s * k, s, s * k);
       obj.position.set(x, -9.0, z);
       obj.rotation.y = yaw;
       scene.add(obj);
+      (window.__rocks || (window.__rocks = [])).push(obj);
     }
   } catch (e) { console.warn('rock09 load failed', e); }
 

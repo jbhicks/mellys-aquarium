@@ -28,6 +28,13 @@
     return cx.getImageData(0, 0, W, H).data; };
   const t0 = uTime.value;
   const A = shot(t0), B = shot(t0 + 55);
+  // Law-4 support: the same instant with the shared field OFF, so the field's
+  // direct luminance contribution on solids can be isolated from sway/fish
+  // motion (temporal deltas on solids are motion-contaminated by definition).
+  let OFF = null, EXP0 = null;
+  const SH = window.__shared;
+  if (SH && SH.uField) { SH.uField.value = 0; OFF = shot(t0); SH.uField.value = 1; }
+  if (SH && SH.uCFExp) { SH.uCFExp.value = 0; EXP0 = shot(t0); SH.uCFExp.value = 2; }
   // -- 1. sand dapple per row band, smooth pixels only
   const bands = [];
   for (let b = 0; b < 6; b++) {
@@ -82,8 +89,102 @@
     g.traverse(o => { if (o.material && mats.coral.length < 3)
       mats.coral.push({ rough: o.material.roughness, metal: o.material.metalness }); });
   }
+  // -- 4. SOLIDS carry the light field too (REEF-04 "sand, rocks, coral, fish"
+  // clause): crown-top windows (up-facing) vs camera-side flanks (side-facing).
+  // Windows are placed by RAYCASTING actual surface hits with matching normals
+  // (a bbox-center projection lands off-surface on non-convex solids and lets
+  // sand dapple masquerade as rock dapple). The gate is fieldPct: the field's
+  // own luminance contribution (same instant, field ON vs OFF) — top must be
+  // live and exceed flank (the surface-orientation law); pre-patch fieldPct=0.
+  const pick = (list) => {
+    const seen = [];
+    for (const g of list) {
+      const bb = new T.Box3().setFromObject(g);
+      if (!Number.isFinite(bb.max.x) || bb.max.y < -6.0) continue;
+      const c = bb.getCenter(new T.Vector3());
+      const q = c.clone().project(C);
+      const r = bb.getSize(new T.Vector3()).length() * 0.5;
+      const area = (2 * r / q.distanceTo(C.position)) ** 2;
+      if (q.z < 1 && q.x > -0.75 && q.x < 0.75 && q.y > -0.6 && q.y < 0.75)
+        seen.push({ g, bb, area });
+    }
+    return seen.sort((a, b) => b.area - a.area).slice(0, 4);
+  };
+  const sample = (pt, ny) => {
+    const q = pt.clone().project(C);
+    if (q.z >= 1) return null;
+    const cxp = Math.round((q.x * 0.5 + 0.5) * W), cyp = Math.round((-q.y * 0.5 + 0.5) * H);
+    let n = 0, dd = 0, mean = 0, clip = 0;
+    for (let y = cyp - 4; y <= cyp + 4; y++) for (let x = cxp - 4; x <= cxp + 4; x++) {
+      if (x < 2 || y < 2 || x >= W - 2 || y >= H - 2) continue;
+      const i = (y * W + x) * 4, la = lum(A, i);
+      if (Math.abs(la - lum(A, i + 8)) > 20 || Math.abs(la - lum(A, i - 8)) > 20 ||
+          Math.abs(la - lum(A, i + 8 * W)) > 20 || Math.abs(la - lum(A, i - 8 * W)) > 20) continue;
+      n++; mean += la; dd += Math.abs(la - lum(B, i));
+      if (A[i] > 251 && A[i + 1] > 251 && A[i + 2] > 251) clip++;
+    }
+    if (!n) return null;
+    const row = { px: n, meanL: Math.round(mean / n), dPct: Math.round(1000 * dd / n / Math.max(mean / n, 1)) / 10, clip,
+      at: [Math.round(pt.x), Math.round(pt.y), Math.round(pt.z)], ny: ny !== undefined ? Math.round(ny * 100) / 100 : undefined };
+    // fieldPct: the shared field's own luminance contribution at this instant
+    // (field ON vs OFF, same time) — motion-immune, the actual law-4 gate
+    if (OFF) {
+      let fd = 0, fd0 = 0;
+      for (let y = cyp - 4; y <= cyp + 4; y++) for (let x = cxp - 4; x <= cxp + 4; x++) {
+        const i = (y * W + x) * 4, la = lum(A, i);
+        if (Math.abs(la - lum(A, i + 8)) > 20 || Math.abs(la - lum(A, i - 8)) > 20 ||
+            Math.abs(la - lum(A, i + 8 * W)) > 20 || Math.abs(la - lum(A, i - 8 * W)) > 20) continue;
+        fd += Math.abs(la - lum(OFF, i));
+        if (EXP0) fd0 += Math.abs(lum(EXP0, i) - lum(OFF, i));
+      }
+      row.fieldPct = Math.round(1000 * fd / n / Math.max(mean / n, 1)) / 10;
+      // retention = modulated field / unmodulated field (exp 0). Orientation law
+      // predicts ~pow(N.y,2): high on crown tops, low on flanks. Uses the
+      // shader's own interpolated normals, not our raycast face normal.
+      if (EXP0 && fd0 > 0.5) row.retention = Math.round(100 * fd / fd0) / 100;
+    }
+    return row;
+  };
+  const solidRows = { rockTop: [], rockFlank: [], coralTop: [], coralFlank: [] };
+  const rc = new T.Raycaster();
+  const DOWN = new T.Vector3(0, -1, 0);
+  const worldN = (h) => h.normal ? h.normal.clone().transformDirection(h.object.matrixWorld) : null;
+  for (const [kind, list] of [['rock', window.__rocks || []], ['coral', window.__corals || []]]) {
+    for (const { g, bb } of pick(list)) {
+      const c = bb.getCenter(new T.Vector3());
+      rc.set(new T.Vector3(c.x, bb.max.y + (bb.max.y - bb.min.y) + 1, c.z), DOWN);
+      const up = rc.intersectObject(g, true).find(h => (worldN(h)?.y ?? 0) > 0.85);
+      if (up) { const st = sample(up.point, worldN(up).y); if (st) solidRows[kind + 'Top'].push(st); }
+      const dir = c.clone().sub(C.position).normalize();
+      rc.set(C.position.clone(), dir);
+      const side = rc.intersectObject(g, true).find(h => {
+        const wn = worldN(h); return wn && wn.dot(dir) < -0.25 && wn.y < 0.35;
+      });
+      if (side) { const sf = sample(side.point, worldN(side).y); if (sf) solidRows[kind + 'Flank'].push(sf); }
+    }
+  }
+  const agg = (arr) => {
+    if (!arr.length) return null;
+    const px = arr.reduce((s, r) => s + r.px, 0);
+    const out = { windows: arr.length, px,
+      meanL: Math.round(arr.reduce((s, r) => s + r.meanL * r.px, 0) / px),
+      dPct: Math.round(10 * arr.reduce((s, r) => s + r.dPct * r.px, 0) / px) / 10,
+      clip: arr.reduce((s, r) => s + r.clip, 0) };
+    if (arr.every(r => r.fieldPct !== undefined))
+      out.fieldPct = Math.round(10 * arr.reduce((s, r) => s + r.fieldPct * r.px, 0) / px) / 10;
+    const rr = arr.filter(r => r.retention !== undefined);
+    if (rr.length) {
+      const p = rr.reduce((s, r) => s + r.px, 0);
+      out.retention = Math.round(100 * rr.reduce((s, r) => s + r.retention * r.px, 0) / p) / 100;
+    }
+    out.rows = arr.map(r => ({ at: r.at, ny: r.ny, px: r.px, meanL: r.meanL, dPct: r.dPct,
+      fieldPct: r.fieldPct, retention: r.retention }));
+    return out;
+  };
+  const solids = {};
+  for (const k of Object.keys(solidRows)) solids[k] = agg(solidRows[k]);
   uTime.value = t0; K.render(); window.pauseAll(false);
-  return { bands, fishD, mats };
+  return { bands, fishD, mats, solids };
 })().then(r => { window.__causticsAuditResult = r; });
 window.__causticsAudit = async () => {
   // poll until the IIFE above finishes (renders + probes take a few seconds)

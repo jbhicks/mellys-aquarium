@@ -14,6 +14,7 @@
 // and collision for the fish) and swayers (the sea fans the current rocks).
 import * as THREE from 'three';
 import { mergeVertices, mergeGeometries } from './vendor/BufferGeometryUtils.js';
+import { patchCausticField } from './water.js';
 
 export function mulberry32(a) {
   return function () {
@@ -490,6 +491,8 @@ export function buildCorals(scene, sharedUniforms) {
         }`);
   };
   coralMat.customProgramCacheKey = () => 'coral-kit';
+  // REEF-04: kit corals receive the same caustic light field as the sand
+  patchCausticField(coralMat, sharedUniforms);
 
   function coralBommie(x, z, seed, size, heads, y = -8.02) {
     const rnd = kitSeed(seed);
@@ -610,6 +613,7 @@ export function buildCorals(scene, sharedUniforms) {
                               + sin(uFanTime * 1.31 + uFanPhase * 2.0) * 0.4) * famp * fsw;
               transformed.z += sin(uFanTime * 0.41 + uFanPhase * 0.7) * famp * 0.5 * fsw;`);
         };
+        patchCausticField(fanMat, sharedUniforms); // clone() dropped the kit's patched compile
         const fan = new THREE.Mesh(fm, fanMat);
         fan.position.copy(mesh.position);
         fan.castShadow = true;

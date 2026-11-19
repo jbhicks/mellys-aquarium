@@ -147,36 +147,24 @@ export function createWater(scene, renderer) {
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
   }
+  // REEF-04: one shared light field for sand, rocks, coral (fish carry it via
+  // uCaustic). uField scales the field for the witness rig's A/B (law 4).
+  shared.uCausticA = { value: causticA };
+  shared.uCausticB = { value: causticB };
+  shared.uField = { value: 1.0 };
+  // witness-only knob: caustics_audit renders with exponent 0 to measure the
+  // orientation modulation's suppression per window (production stays at 2)
+  shared.uCFExp = { value: 2.0 };
   const sandMat = new THREE.MeshStandardMaterial({
     map: sandTex,
     color: 0x74b3b0,
     roughness: 1.0,
   });
-  sandMat.onBeforeCompile = (shader) => {
-    shader.uniforms.uTime = shared.uTime;
-    shader.uniforms.uCausticA = { value: causticA };
-    shader.uniforms.uCausticB = { value: causticB };
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vWpos;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vWpos = (modelMatrix * vec4(position, 1.0)).xyz;`);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
-        varying vec3 vWpos;
-        uniform float uTime;
-        uniform sampler2D uCausticA;
-        uniform sampler2D uCausticB;`)
-      .replace('#include <map_fragment>', `#include <map_fragment>
-        vec2 cuv = vWpos.xz;
-        // fine, fast-moving filaments: a coarse web reads as a plastic net
-        // tiled over the whole floor
-        float ca = texture2D(uCausticA, cuv * 0.42 + vec2(uTime * 0.020, uTime * 0.009)).r;
-        float cb = texture2D(uCausticB, cuv * 0.61 - vec2(uTime * 0.026, uTime * 0.011)).r;
-        float caustics = clamp((ca - 0.46) * 1.5, 0.0, 1.0) + clamp((cb - 0.46) * 1.1, 0.0, 1.0);
-        // fade the light out with distance so the horizon stays calm
-        float cfade = exp(-length(vWpos - cameraPosition) * 0.016);
-        diffuseColor.rgb += vec3(0.62, 1.0, 0.90) * caustics * 0.085 * cfade;`);
-  };
+  // fine, fast-moving filaments: a coarse web reads as a plastic net tiled
+  // over the whole floor. Doing it in the surface (rather than on floating
+  // planes) means the light takes the fog and fades with distance instead of
+  // ending on a visible plane edge.
+  patchCausticField(sandMat, shared);
   const sand = new THREE.Mesh(
     // far larger than the visible water so its edge is beyond the fog
     new THREE.PlaneGeometry(2400, 2400),
@@ -212,4 +200,64 @@ export function createWater(scene, renderer) {
   // bgLayer('/images/scenery/mid_reef.png', 140, 140 * (183 / 1003), 0, -5.2, -26, 0.16);
 
   return { shared, texLoader, backdrop, topSun, bgLayer, sand };
+}
+
+// REEF-04 shared caustic light field. Adds the same world-XZ-projected,
+// distance-faded dapple that the sand already carries onto any standard
+// material (rocks, coral, scan corals), so the whole solid substrate reads as
+// lit by ONE light field rather than a painted plane. Two additions the flat
+// sand did not need:
+//   * orientation modulation `pow(max(N.y,0), 2)` so crown tops catch the
+//     dapple and vertical flanks stay calm (the surface-orientation law);
+//   * `uField`, a multiplier so the witness probe can A/B the field against
+//     identical geometry/time and isolate the caustic term from sway/fish
+//     motion (raw temporal deltas on solids are motion-contaminated).
+// Non-destructive: it chains any pre-existing onBeforeCompile. Idempotent.
+export function patchCausticField(material, shared) {
+  // NB: a non-userData instance flag — clone() JSON-copies userData, which
+  // would make cloned materials (sea fans) look already-patched and skip it.
+  if (!material || material.__cfPatched) return material;
+  if (!shared || !shared.uCausticA || !shared.uField) return material; // bake rigs
+  material.__cfPatched = true;
+  const prev = material.onBeforeCompile;
+  material.onBeforeCompile = (shader) => {
+    if (prev) prev(shader);
+    shader.uniforms.uTime = shared.uTime;
+    shader.uniforms.uCausticA = shared.uCausticA;
+    shader.uniforms.uCausticB = shared.uCausticB;
+    shader.uniforms.uField = shared.uField;
+    shader.uniforms.uCFExp = shared.uCFExp;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWpos;\nvarying vec3 vWn;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vWpos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        vWn = normalize(mat3(modelMatrix) * objectNormal);`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vWpos;
+        varying vec3 vWn;
+        uniform float uTime;
+        uniform float uField;
+        uniform float uCFExp;
+        uniform sampler2D uCausticA;
+        uniform sampler2D uCausticB;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        // slow shape evolution: a tiny low-frequency warp of the sampling
+        // lattice so the two translating textures never resolve into a static
+        // net. Kept small (<=~0.6 of a cell) so it reads as shimmer, not swirl.
+        vec2 cuv = vWpos.xz
+          + vec2(sin(uTime * 0.05 + vWpos.z * 0.06),
+                 cos(uTime * 0.043 + vWpos.x * 0.055)) * 0.6;
+        float ca = texture2D(uCausticA, cuv * 0.42 + vec2(uTime * 0.020, uTime * 0.009)).r;
+        float cb = texture2D(uCausticB, cuv * 0.61 - vec2(uTime * 0.026, uTime * 0.011)).r;
+        float caustics = clamp((ca - 0.46) * 1.5, 0.0, 1.0) + clamp((cb - 0.46) * 1.1, 0.0, 1.0);
+        // crown tops catch the light; flanks stay calm (surface-orientation law)
+        caustics *= pow(max(vWn.y, 0.0), uCFExp);
+        float cfade = exp(-length(vWpos - cameraPosition) * 0.016);
+        diffuseColor.rgb += vec3(0.62, 1.0, 0.90) * caustics * 0.085 * cfade * uField;`);
+  };
+  const prevSrc = typeof prev === 'function' ? String(prev) : '';
+  material.customProgramCacheKey = () => 'cf:' + prevSrc;
+  material.needsUpdate = true;
+  return material;
 }
