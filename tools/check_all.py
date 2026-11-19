@@ -42,6 +42,8 @@ QUICK = [
     ("caustics", [PY, "tools/fish-render/scenery/caustics_gate.py"], 300),
     ("floor", [PY, "tools/fish-render/scenery/floor_gate.py"], 300),
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),
+    # FISH-ART-01: the asset manifest must be current and every recorded file must resolve
+    ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py"], 120),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 ]
 FULL = [

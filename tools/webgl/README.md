@@ -287,7 +287,10 @@ every film step: `python tools/webgl/serve.py [port]` from your own tree, and
    (`build_turn2` lives there).
 5. **Provenance after EVERY film round**: `film.py registry` rebuilds
    `pilot/film_registry.json` - the v1-parity law forbids one id's bake from
-   consuming another id's negatives. Promotion is its own command:
+   consuming another id's negatives. After any asset/art change also rebuild
+   `manifest_build.py` -> `tools/fish-3d/fish_manifest.json` (the canonical
+   species<->asset join, FISH-ART-01); `manifest_check.py` (a check_all stage)
+   reds on rename/swap/stale-join. Promotion is its own command:
    `pilot/promote.py <stem> <candidate-dir>` grades the CANDIDATE bytes (cell
    law, box corners, mirror, pigment/landmarks re-grade, registry provenance);
    then copy to `images/fish/`, run `tools/package.py`, and run

@@ -1359,3 +1359,35 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   behind device-witness protocol. Decision rule for slices 1-2: they change no
   runtime byte and ship only when the checker PASSES the true current state
   (or names every intentional exception in the manifest itself).
+
+## 2026-11-19 — FISH-ART-01 slices 1-2: canonical asset manifest + resolution checker SHIPPED
+
+- **Shipped:** `pilot/manifest_build.py` -> `tools/fish-3d/fish_manifest.json`
+  (tracked, 28KB, film_registry-style: rebuild after asset/art changes). Joins
+  the six+ hand-maintained tables named in the plan gate into ONE reviewed
+  record per channel stem: class (3d-film 12 / flat-render-2d 6 /
+  photo-cutout-2d 4 / 2d-photo-route 1), studio id + flip + live GLB path +
+  sha256, per-sheet sha256 for swim/v1-turn/turn2 r+l, cell contract derived
+  from the 24f sheet bytes, filmed ids + registry statuses, provenance state
+  (attested photo record > registry current > named pre-law states). Explicit
+  exception tables - the previously-implicit facts made reviewable:
+  STUDIO_ONLY (butterfly=copperband sculpt), RUNTIME_SPECIAL (cleaner_wrasse
+  loads direct in fish_behavior.brs - grep-verified), visitors (whitetip),
+  creatures (garden_eel, BAKE-01's plant/creature clause activation point).
+- **Checker `manifest_check.py`, wired into check_all QUICK** (now 11 stages):
+  C1 stale-join, C2 sheet hash drift, C3 live-GLB present/path, C4 registry
+  current-round stem must exist in manifest. Tamper-tested: silent manifest
+  edit -> exit 1 C1; moving the yellow live GLB (the e91f077 class) -> exit 1
+  C3 naming the exact path; restored -> OK. "Renaming or retiring an asset
+  cannot make a gate grade the wrong file" now has teeth in the DEFAULT loop,
+  not just --full.
+- **Measured during build (manifest's first finds, all now encoded facts):**
+  studio FLEET holds 20 ids, zero photo-route members - clown/flame/milletseed/
+  pyramid never enter the 3D studio rig (they exist only as sheet art + catalog
+  rows); spotfin carries BOTH a studio body (historical 3D era) and the shipped
+  2D-photo-route class - the exact "runtime flag corrected a view without the
+  asset" pattern the story names, now visible on one row instead of two tables.
+- **Not shipped (deliberate, plan gate):** slice 3 code-gen of JS/py/brs tables
+  + runtime-inference removal = runtime behavior change -> human word, behind
+  the generated==current equivalence gate. Zero device bytes today; check_all
+  11/11.

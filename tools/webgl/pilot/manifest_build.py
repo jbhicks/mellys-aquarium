@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""manifest_build.py - FISH-ART-01 slice 1: the canonical asset manifest.
+
+ONE join over the >=6 hand-maintained species tables (measured 2026-11-19,
+DECISION-LOG): main.js FLEET/GLB/BAKE_GLB, source/fish_catalog.brs, fish_cfg.py,
+swim.py FRAME/SPECIES, film_registry, bake_provenance, and the bytes in
+images/fish. It adds NO new law: every field is read from a table that already
+exists; the join itself is the new (curated, reviewable) fact. GLB live/bake
+variants, hashes, and provenance state are recorded so a rename or a retired
+stand-in (the e91f077 class) fails the checker instead of shipping.
+
+Output: tools/fish-3d/fish_manifest.json. Rebuild after any art/asset change,
+like film_registry. manifest_check.py enforces consistency; keep the two in
+sync. Studio-id vs sheet-stem vs filmed-id naming is joined explicitly below.
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+from PIL import Image
+import sys
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUT = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
+
+# Curated join, the manifest's own table (film_registry IDS style): channel
+# stem -> studio id. Stems absent here have no studio 3D body (photo route);
+# studio ids listed with None are studio-only members. Reviewed 2026-11-19.
+STEM2STUDIO = {
+    'achilles_tang': 'achilles', 'anthias': 'anthias', 'cleaner_wrasse': 'cleaner',
+    'convict_tang': 'convict', 'garibaldi_damselfish': 'garibaldi_damselfish',
+    'green_chromis': 'green_chromis', 'hawaiian_sergeant': 'hawaiian_sergeant',
+    'humuhumu': 'humuhumu', 'mandarin_fish': 'mandarin_fish',
+    'moorish_idol': 'moorish', 'ornate_butterfly': 'ornate',
+    'pacific_blue_tang': 'pacific_blue_tang', 'parrotfish': 'parrot',
+    'queen_angelfish': 'queen_angelfish', 'raccoon_butterfly': 'raccoon',
+    'saddle_wrasse': 'saddle', 'spotfin': 'spotfin',
+    'stripebelly_puffer': 'puffer', 'yellow_tang': 'yellow',
+}
+STUDIO_ONLY = {'butterfly': 'copperband sculpt: studio-only species, no channel art'}
+RUNTIME_SPECIAL = {'cleaner_wrasse': 'cleaning-station resident: sheet art loaded '
+                   'directly in fish_behavior.brs, not in the catalog array'}
+# channel stems with no 3D studio body (direct-2D photo art from day one)
+PHOTO_ROUTE = ['clown_wrasse', 'flame_angel', 'milletseed_butterfly', 'pyramid_butterfly']
+VISITORS = {'whitetip': 'rare visitor (not a catalog species), swim.py FRAME table'}
+
+
+def sha(p):
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def read(p):
+    return open(os.path.join(ROOT, p), encoding='utf-8', errors='replace').read()
+
+
+def studio_tables():
+    js = read('tools/webgl/main.js')
+    fleet = {m[0]: {'glb_key': m[1], 'flip': 'flip: true' in m[2]}
+             for m in re.findall(r"\{ id: '([a-z0-9_]+)',\s*glb: '([a-z0-9_]+)',(.*)", js)}
+    glb = dict(re.findall(r"^\s{2}([a-z0-9_]+): '(/tools/[^']+)',", js, re.M))
+    return fleet, glb
+
+
+def build():
+    fleet, glb = studio_tables()
+    brs = read('source/fish_catalog.brs')
+    stems = re.findall(r'file: "([a-z0-9_]+)"', brs)
+    sheet_stems = [os.path.basename(p)[:-len('_r.png')] for p in
+                   glob.glob(os.path.join(ROOT, 'images', 'fish', '*_r.png'))]
+    sheet_stems = [s for s in sheet_stems
+                   if not s.startswith(('turn_', 'turn2_'))]
+    fish_stems = sorted((set(stems) | set(sheet_stems)) - {'garden_eel'})
+    prov = json.load(open(os.path.join(HERE, 'bake_provenance.json')))
+    photo_recs = [r for r in prov if r.get('tool')]   # photo-route records only
+    reg = json.load(open(os.path.join(HERE, 'film_registry.json')))['films']
+    out = {'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+           'tool': 'tools/webgl/pilot/manifest_build.py',
+           'note': 'FISH-ART-01 canonical asset manifest. Rebuild after any '
+                   'asset/art change; manifest_check.py gates it.',
+           'fish': {}, 'studio_only': STUDIO_ONLY,
+           'runtime_special': RUNTIME_SPECIAL, 'visitors': VISITORS}
+    for stem in fish_stems:
+        sid = STEM2STUDIO.get(stem)
+        row = {'class': None}
+        # sheets (product truth)
+        sheets = {}
+        for pre in ('', 'turn_', 'turn2_'):
+            for suf in ('r', 'l'):
+                name = '%s%s_%s.png' % (pre, stem, suf)
+                p = os.path.join(ROOT, 'images', 'fish', name)
+                if os.path.exists(p):
+                    sheets[pre + suf] = {'file': 'images/fish/' + name, 'sha256': sha(p)}
+        row['sheets'] = sheets
+        # studio 3D body + GLB variants
+        if sid:
+            key = fleet[sid]['glb_key']
+            live = glb.get(key) or glb.get(key + '_v2')
+            row['studio'] = {'id': sid, 'flip': fleet[sid]['flip'],
+                             'glb_live': live}
+            if live:
+                p = os.path.join(ROOT, live.lstrip('/'))
+                row['studio']['glb_live_sha256'] = sha(p) if os.path.exists(p) \
+                    else 'FILE-MISSING'
+            # v2/flat species resolve through the loader's _v2 rule; record it
+            if key + '_v2' in glb:
+                row['studio']['glb_v2_rule'] = glb[key + '_v2']
+        # provenance: photo-route record wins, else registry current round, else legacy
+        photo = [r for r in photo_recs if r.get('species') == stem]
+        ids = sorted(k for k, v in reg.items() if v.get('species') == stem)
+        row['filmed_ids'] = {k: reg[k]['status'] for k in ids}
+        # class + provenance ladder: an emitted photo-route record (strongest) >
+        # flat-render class (AI_FLAT_SOURCE classification, DECISION-LOG 11-19) >
+        # 3D-film (has studio body + registry rounds) > photo-cutout (real-photo
+        # 2D species baked before today's emitter). Pre-emitter states are
+        # explicit, never silent.
+        if photo:
+            row['class'] = '2d-photo-route'
+            row['provenance'] = {'tool': photo[-1]['tool'], 'card': photo[-1].get('card'),
+                                 'params': photo[-1].get('params'), 'state': 'attested'}
+        elif stem in load_ai_flat():
+            row['class'] = 'flat-render-2d'
+            row['provenance'] = {'state': 'pre-emitter bake from AI flat render source; '
+                                  'art provenance in tools/fish-3d/CREDITS.md'}
+        elif sid:
+            row['class'] = '3d-film'
+            cur = [k for k, v in row['filmed_ids'].items() if v == 'current']
+            row['provenance'] = {'state': 'registry rounds' if cur else 'legacy/unattested',
+                                  'current_ids': cur}
+        else:
+            row['class'] = 'photo-cutout-2d'
+            row['provenance'] = {'state': 'pre-emitter direct-2D bake; v1-parity law P '
+                                  'owns byte certification'}
+        rp = os.path.join(ROOT, 'images', 'fish', stem + '_r.png')
+        if os.path.exists(rp):
+            w, h = Image.open(rp).size
+            row['cell'] = [w // (24 if w % 24 == 0 else 12), h]   # 24f contract
+        out['fish'][stem] = row
+    out['creatures'] = {'garden_eel': 'runtime creatureCatalog sprite class; no film '
+                        'driver yet (BAKE-01 clause activates here)'}
+    return out
+
+
+def main():
+    out = build()
+    json.dump(out, open(OUT, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
+    print('manifest: %d fish, %d studio-only, %d visitors -> %s'
+          % (len(out['fish']), len(out['studio_only']), len(out['visitors']),
+             os.path.relpath(OUT, ROOT)))
+
+
+def load_ai_flat():
+    sys.path.insert(0, HERE)
+    import pigment_landmarks
+    return sorted(pigment_landmarks.AI_FLAT_SOURCE)
+
+
+if __name__ == '__main__':
+    main()

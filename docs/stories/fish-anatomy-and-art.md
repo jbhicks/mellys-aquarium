@@ -6,7 +6,11 @@ the smallest runtime art allocation that preserves its appearance.
 
 ## FISH-ART-01 — Canonical asset manifest and orientation
 
-**Priority/status:** M0 / Ready.
+**Priority/status:** M0 / Slices 1-2 SHIPPED 2026-11-19 (`pilot/manifest_build.py`
+-> `tools/fish-3d/fish_manifest.json`, joined over all six tables + hash
+resolution checker wired into check_all; DECISION-LOG). Slice 3 (code-gen of the
+JS/py/brs lookup tables, runtime-inference removal) changes runtime behavior
+and waits on the explicit human word, behind the byte-equivalence gate.
 
 ### Current evidence
 
