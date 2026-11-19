@@ -823,3 +823,23 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   bytes; studio-side/probe-only slices (this one) have no device delta —
   verified `git diff face8ee..HEAD` touches only tools/webgl + docs, the zip
   is unchanged, so a redeploy would be a no-op.
+
+## 2026-11-19 — REEF-07 hero-boulder pivot: REJECTED on the eye, green on the numbers [B]
+
+- Ran the story's pivot clause: reef_head.glb scaled to a 1.7u crown, seated
+  mid-reef (0,-7.5) with rock-class treatment (tuneScanMaterial, PSYCHE tint,
+  patchCausticField), candidate __reefHeads entry, same-session gate A/B.
+- **Numbers: PASS.** +1 scanRock; base fusing band 17->18 (three bodies fused
+  at 0.09/0.16/0.27); isolated 97->96; floating 0; baseGapMin unchanged 0.041;
+  no new sliver/intersection; seam identical (n1/4px); zero page errors. The
+  candidate-harness methodology is proven and committed as
+  pilot/reef07_candidate.py for the next asset.
+- **Eye: FAIL.** All four yaw frames expose interior scan geometry: flat
+  rectangular bbox cut-plane shelf (yaw 2.4), rainbow texture bleed on
+  undersides + paper-thin shard legs (yaw 4.1), dense black speckle (all).
+  Root cause identical to the clause-1 rejection: 46 interpenetrating OPEN
+  sheets of a scan volume — there is no closed exterior to rotate toward.
+- **Verdict: reef_head.glb is blocked for ANY production use.** REEF-07 is
+  Blocked-on-source on both clauses; needs human re-captures (floor: flat
+  slab/tile; boulder: closed exterior, single object). Evidence:
+  /tmp/opencode/reef07-cand.json, reef07-{hero-cand,yaw*}.png.

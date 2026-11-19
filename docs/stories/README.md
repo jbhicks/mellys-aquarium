@@ -62,7 +62,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | REEF-02 | M2 | ✅ | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | In progress | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | In progress | Sand, caustics, shafts, shadows, bubbles, and marine snow |
-| REEF-07 | M2 | In progress | Whole-floor seabed capture as production substrate |
+| REEF-07 | M2 | Blocked | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | ✅ | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | ✅ | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | ✅ | Asset storage hygiene and tooling consolidation |

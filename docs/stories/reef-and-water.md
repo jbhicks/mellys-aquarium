@@ -494,9 +494,9 @@ composite.
 
 ## REEF-07 — Whole-floor seabed capture as production substrate
 
-**Priority/status:** M2 / In progress — clause 1 verdict 2026-11-19: asset
-fails as seabed (see Verdict); pivoted to hero-boulder candidate, floor clause
-blocked on new source art.
+**Priority/status:** M2 / Blocked-on-source (both clauses, 2026-11-19): asset
+rejected as seabed (clause-1 verdict) AND as hero boulder (pivot verdict);
+needs a re-capture (floor: flat slab; boulder: closed exterior).
 
 The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
 (28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one
@@ -540,6 +540,23 @@ gates). The seabed clause of this story needs **new source art**: a genuine
 floor capture (flat-ish, tileable or one wide slab) from the human's capture
 pipeline. Until then the shader plane remains the floor and the story is
 Blocked-on-source for that clause.
+
+### Verdict, hero-boulder pivot (2026-11-19, [B]): also REJECTED — asset blocked whole
+
+Candidate test (`pilot/reef07_candidate.py`, evidence `/tmp/opencode/reef07-cand.json`,
+`reef07-{hero-cand,yaw2.4,yaw4.1}.png`): scaled to 1.7u crown, seated at
+(0,-7.5) with rock-class material treatment (de-light tune, PSYCHE tint,
+shared caustic field). **Numbers pass**: +1 scanRock body, base fusing band
+17→18 (3 bodies fused 0.09-0.27), isolated 97→96, floating 0, baseGapMin
+unchanged 0.041, no new sliver/intersection, seam identical (n1/4px) — the
+rig pipeline for future candidates is proven green. **The eye fails**: all
+four yaw frames expose interior geometry — a flat rectangular bbox cut-plane
+shelf, rainbow texture bleed on undersides, dense black speckle, and paper
+thin shard "legs". Same defect family as clause 1 (46 interpenetrating open
+sheets of a scan volume), now measured at production scale; no rotation
+saves it. The asset is blocked for ANY production use until re-captured
+(closed exterior, single boulder, no bbox cuts). Story: Blocked-on-source for
+both clauses; the integration methodology it proved stays as `pilot/` tooling.
 
 ### Reversal
 
