@@ -1710,11 +1710,11 @@
      ]
     }
    ],
-   "bytes_r": 26863,
-   "bytes_l": 26686,
-   "tone_sheet_mean_lum": 128.5,
-   "tone_swim_cell0_mean_lum": 140.2,
-   "tone_ratio": 0.917
+   "bytes_r": 26337,
+   "bytes_l": 26167,
+   "tone_sheet_mean_lum": 112.9,
+   "tone_swim_cell0_mean_lum": 123.9,
+   "tone_ratio": 0.911
   },
   "hawaiian_sergeant": {
    "cell": [
@@ -2170,10 +2170,10 @@
      ]
     }
    ],
-   "bytes_r": 59815,
-   "bytes_l": 59746,
-   "tone_sheet_mean_lum": 110.4,
-   "tone_swim_cell0_mean_lum": 119.6,
+   "bytes_r": 58196,
+   "bytes_l": 58118,
+   "tone_sheet_mean_lum": 91.7,
+   "tone_swim_cell0_mean_lum": 99.3,
    "tone_ratio": 0.923
   },
   "pyramid_butterfly": {

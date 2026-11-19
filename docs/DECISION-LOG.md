@@ -301,3 +301,56 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   NB discovered this witness: zips built in different trees are not
   byte-identical at one commit (zip stores file mtimes) - the pin law
   "twice byte-identical" holds per-tree, per-run; cf269a73 is THE sim pin.
+
+## 2026-11-19 — SKIN-01 slice 1: authored shading depth shipped for green_chromis + queen_angelfish (first two waiver species to go GATE-GREEN without a waiver)
+
+- **Root cause (measured, this session)**: all seven waiver species fail
+  `pigment_gate` because the v2 flat-emission skins carry almost none of the
+  reference photos' head-window dark coverage (photo 0.32-0.46, sheet
+  0.005-0.19; keeps 1-50%). The uniform-brightness repair class was already
+  spent (`083f87a` sheet boosts 1.35/1.30 shipped, both species still red),
+  so this batch executed the story's prescription: authored shading at bake
+  grade (the shipped `--saturation-boost` pattern), re-baked from surviving
+  RAW negatives - no browser re-film for this slice.
+- **Gate law learned (measured, `skin01_probe`)**: a whole-row dorsal gradient
+  FAILS - it drops the body median as fast as the window pixels, and the gate
+  threshold is median-relative, so chromis keep went 33% -> 22% (worse). The
+  dark mass in the gate-registered photos sits in the FRONT-LOWER quadrant of
+  the head window (jaw/throat shadow, pectoral axil - diagnostic overlays).
+- **Shipped tool: `shade_ink(im, k, ink)` in `pilot_bake.py`** (`--dorsal-shade`,
+  `--dark-ink`; recorded per bake in REPORT.json like saturation_boost;
+  negatives + master stay RAW; alpha untouched so the byte-exact mirror law
+  holds). Wedge = luma x (1 - k*b*g), b depth from content top, g front ramp
+  (nose-right coords); ink pass deepens what is ALREADY dark (vs frame's own
+  body median) - that is what moves the gate's dark-median (con) without the
+  whole-zone belly mud a deeper wedge causes (queen k=1.05 whole-zone PASSed
+  the gate and was REJECTED visually at zoom - "pigment must survive" law).
+- **Calibration (sweep, gate-judged)**: chromis wedge 0.60 PASS (keep 72%,
+  con 0.64 <= 0.66); queen wedge 0.60 + ink 0.70 PASS (keep 104%, con 0.45
+  <= cap 0.46 - con is queen's binding law, its photo has genuinely dark
+  head pigment). Intermediate queen candidates (0.90 whole-zone: con 0.47 -
+  FAIL by a hair) proved neither pure class alone reaches the cap.
+- **Parity law honored**: the identical grade ships in `turn2_bake.py`
+  (SHADE/INK dicts, applied post-boost via the same `shade_ink` import) -
+  a species graded in pilot_bake MUST carry it in turn2 or the flip seam
+  jumps (the seam law that created the whole TURN-03 arc). v1 3-frame turn
+  sheets untouched - same choice as the precedent grade arc (`083f87a`).
+- **Seam honesty (measured)**: turn2 tone ratios now 0.911/0.923 (NOTE floor
+  0.93, content not seam): the yaw-rotated poses physically expose MORE of
+  the shaded throat, so the sheet-wide mean darkens while pose0-vs-swim (the
+  actual runtime swap pair) measures 0.923/0.947 - inside the TURN-03
+  grade-matched acceptance band (0.87-0.97). Accepted with witness check,
+  logged for the human's eye.
+- **Side bug found + fixed**: `turn2_bake.py` single-species runs CLOBBERED
+  `turn2_report.json` (fresh dict per run) - a re-bake of two species turned
+  turn2_check red on 19 "report missing". Now merges into the existing
+  report; fleet report restored and re-gated GATE PASS.
+- **Verdicts**: `pigment_gate` fleet run - the two shipped species PASS,
+  zero regressions, exactly the remaining 5 waiver species red (leased until
+  their calibration slice). `turn2_check` fleet GATE PASS; full suite runs
+  below; legend (22 rows) + motion strips reviewed - pigment, margins and
+  eye marks survive, gait unchanged.
+- **Scope decision**: remaining 5 waiver species (garibaldi worst at keep 1%,
+  saddle_wrasse closest at 50%) are the next small batch with this same tool -
+  per-species wedge/ink calibration, gate-judged, correction-loop cap applies
+  per species.

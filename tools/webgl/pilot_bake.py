@@ -173,6 +173,41 @@ def close_pinholes(im, cap_px, body_r=100):
 # close_sheet_holes lives in pilot/sheet_repair.py (one law, shared with
 # pilot/turn_bake.py); imported at its use site in main().
 
+def shade_ink(im, k, ink=0.0):
+    """SKIN-01 authored shading depth (2026-11-19): the photo law is overhead
+    light + forward-facing key, so the DARK mass of the head window sits in the
+    front-lower quadrant (throat/jaw shadow, pectoral axil - measured on the
+    gate-registered photos of the waiver species). A whole-row gradient failed:
+    it drops the body median as fast as the window pixels (relative threshold ->
+    coverage fell on chromis). So shade the wedge: luma x (1 - k * b * g),
+    b = depth below content top (1 at belly), g = front ramp (0 aft of 45% of
+    body length, 1 forward of 70%; nose-right coords - the channel art faces
+    right, the gate folds to nose-left). Final sRGB channel pixels like
+    --saturation-boost; alpha untouched (byte-exact mirror law holds);
+    negatives and master stay RAW. Recorded in REPORT.json (dorsal_shade)."""
+    if k <= 0.0:
+        return im
+    arr = np.asarray(im, np.float32)
+    a = arr[..., 3] > 8
+    ys, xs = np.where(a)
+    y0, y1 = int(ys.min()), int(ys.max())
+    x0, x1 = int(xs.min()), int(xs.max())
+    b = np.clip((np.arange(arr.shape[0]) - y0) / max(1, y1 - y0), 0.0, 1.0)
+    xn = np.clip((np.arange(arr.shape[1]) - x0) / max(1, x1 - x0), 0.0, 1.0)
+    g = np.clip((xn - 0.45) / 0.25, 0.0, 1.0)
+    mult = 1.0 - k * b[:, None] * g[None, :]
+    arr[..., :3] = np.clip(arr[..., :3] * mult[..., None], 0.0, 255.0)
+    if ink > 0.0:
+        # ink pass: deepen what is ALREADY dark (vs the frame's own body
+        # median) rather than lowering everything - pulls the gate's dark-median
+        # (con) down without the flat belly mud of a deeper whole-zone lift.
+        lsum = arr[..., :3].sum(2)
+        med = np.median(lsum[arr[..., 3] > 8])
+        deep = np.clip(1.0 - lsum / max(1e-6, med), 0.0, 1.0)
+        arr[..., :3] = np.clip(arr[..., :3] * (1.0 - ink * deep[..., None]), 0.0, 255.0)
+    return Image.fromarray(arr.astype('uint8'), 'RGBA')
+
+
 def strip(frames):
     fw, fh = frames[0].size
     s = Image.new('RGBA', (fw * len(frames), fh), (0, 0, 0, 0))
@@ -203,6 +238,12 @@ def main():
                          'layer, which the shader grade does not touch. '
                          'Recorded in REPORT.json (saturation_boost); master '
                          'strip and negatives stay RAW.')
+    ap.add_argument('--dorsal-shade', type=float, default=0.0,
+                    help='authored shading depth on the CHANNEL sheets '
+                         '(0=off): overhead-light dorsal gradient, see '
+                         'shade_ink. Recorded in REPORT.json (dorsal_shade).'),
+    ap.add_argument('--dark-ink', type=float, default=0.0,
+                    help='ink depth for shade_ink (0=off): deepen already-dark pixels; recorded in REPORT.json (dark_ink).')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     legacy = a.species == 'yellow_tang'
@@ -269,6 +310,9 @@ def main():
             arr[..., :3] = np.clip(l[..., None] + (arr[..., :3] - l[..., None])
                                    * a.saturation_boost, 0.0, 1.0)
             small[i] = Image.fromarray((arr * 255 + 0.5).astype('uint8'), 'RGBA')
+    if a.dorsal_shade > 0.0:
+        for i, fr in enumerate(small):
+            small[i] = shade_ink(fr, a.dorsal_shade, a.dark_ink)
     sheet_closure = None
     if a.close_sheet_holes:
         sys.path.insert(0, os.path.abspath(os.path.join(
@@ -333,6 +377,8 @@ def main():
     rep = {
         'species': a.species, 'frames': a.frames, 'distinct_hashes': distinct,
         'saturation_boost': a.saturation_boost,
+        'dorsal_shade': a.dorsal_shade,
+        'dark_ink': a.dark_ink,
         'hole_closure': closure, 'sheet_closure': sheet_closure,
         'union_bbox': list(box), 'cell_capture_px': [cropped[0].width, cropped[0].height],
         'coverages_px': [b[4] for b in boxes],

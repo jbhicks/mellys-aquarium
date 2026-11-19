@@ -7091,6 +7091,8 @@
   "frames": 24,
   "distinct_hashes": 24,
   "saturation_boost": 1.35,
+  "dorsal_shade": 0.6,
+  "dark_ink": 0.0,
   "hole_closure": null,
   "sheet_closure": {
    "max_px": 64,
@@ -7381,14 +7383,14 @@
   },
   "sheet6": {
    "r": [
-    92788,
+    91668,
     [
      960,
      47
     ]
    ],
    "l": [
-    92219,
+    91107,
     [
      960,
      47
@@ -7401,14 +7403,14 @@
   },
   "sheet12": {
    "r": [
-    184076,
+    181851,
     [
      1920,
      47
     ]
    ],
    "l": [
-    182889,
+    180626,
     [
      1920,
      47
@@ -7416,13 +7418,13 @@
    ]
   },
   "production": {
-   "files": 22,
-   "png_bytes": 5861387,
-   "decoded_bytes_model": 96989245
+   "files": 43,
+   "png_bytes": 6997526,
+   "decoded_bytes_model": 127322475
   },
   "studio_vs_prod": {
-   "studio12_r_bytes": 184076,
-   "current_r_bytes": 184943
+   "studio12_r_bytes": 181851,
+   "current_r_bytes": 184076
   }
  },
  {
@@ -7430,6 +7432,8 @@
   "frames": 24,
   "distinct_hashes": 24,
   "saturation_boost": 1.3,
+  "dorsal_shade": 0.6,
+  "dark_ink": 0.7,
   "hole_closure": null,
   "sheet_closure": {
    "max_px": 64,
@@ -7518,14 +7522,14 @@
   },
   "sheet6": {
    "r": [
-    208568,
+    205022,
     [
      1440,
      76
     ]
    ],
    "l": [
-    208117,
+    204745,
     [
      1440,
      76
@@ -7538,14 +7542,14 @@
   },
   "sheet12": {
    "r": [
-    415633,
+    408450,
     [
      2880,
      76
     ]
    ],
    "l": [
-    414113,
+    407540,
     [
      2880,
      76
@@ -7553,13 +7557,13 @@
    ]
   },
   "production": {
-   "files": 22,
-   "png_bytes": 5861387,
-   "decoded_bytes_model": 96989245
+   "files": 43,
+   "png_bytes": 6994775,
+   "decoded_bytes_model": 127322475
   },
   "studio_vs_prod": {
-   "studio12_r_bytes": 415633,
-   "current_r_bytes": 406839
+   "studio12_r_bytes": 408450,
+   "current_r_bytes": 415633
   }
  }
 ]

@@ -30,7 +30,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from pilot_bake import aces_then_srgb, downscale        # noqa: E402
+from pilot_bake import aces_then_srgb, downscale, shade_ink   # noqa: E402
 
 SHOTS = os.path.join(HERE, '..', 'shots')
 FISH = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'fish'))
@@ -55,6 +55,14 @@ JOBS = {'yellow': 'yellow_tang', 'puffer': 'stripebelly_puffer',
 # saturation jump (this whole arc exists because of exactly that seam).
 BOOST = {stem: 1.65 for stem in JOBS.values()}
 BOOST.update({'green_chromis': 1.35, 'queen_angelfish': 1.30})
+
+# SKIN-01 (2026-11-19): same authored-shading parity law - species graded with
+# shade_ink in pilot_bake MUST carry the identical wedge/ink grade here, or the
+# flip seam shows a shading jump. 0 = unshaded (fleet default).
+SHADE = dict.fromkeys(JOBS.values(), 0.0)
+SHADE.update({'green_chromis': 0.60, 'queen_angelfish': 0.60})
+INK = dict.fromkeys(JOBS.values(), 0.0)
+INK.update({'queen_angelfish': 0.70})   # con cap 0.46 is the binding law here
 
 
 def boost_ink(im, k):
@@ -89,6 +97,13 @@ def bbox(im, thr=8):
 def main():
     only = sys.argv[1:] or list(JOBS)
     report = {'pivot_capture_px': list(PIVOT), 'cells': CELLS, 'species': {}}
+    # partial runs must not clobber the fleet report (2026-11-19: a single-species
+    # re-bake wiped the other 19 rows and turned turn2_check red on "report missing")
+    if os.path.exists(OUT_REPORT):
+        try:
+            report['species'].update(json.load(open(OUT_REPORT)).get('species', {}))
+        except Exception:
+            pass
     for bid in only:
         stem = JOBS[bid]
         swim = Image.open(os.path.join(FISH, stem + '_r.png'))
@@ -144,9 +159,9 @@ def main():
             # premultiplied-Lanczos to the shared scale (family resize law),
             # then the species' sheet-grade parity boost (same pixels feed both
             # sheet halves, so the byte-exact mirror law is untouched)
-            ck = boost_ink(downscale(frs[k].crop(crop),
+            ck = shade_ink(boost_ink(downscale(frs[k].crop(crop),
                            max(1, int(np.floor((crop[2] - crop[0]) * scale)))),
-                           BOOST[stem])
+                           BOOST[stem]), SHADE[stem], INK[stem])
             # paste so the pivot lands at exactly (px0, py0) in this cell.
             # The union crop is wider than a cell; masked paste clips at the
             # cell border - the fit search above guarantees nothing is cut.
