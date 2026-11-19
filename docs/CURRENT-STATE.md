@@ -8,8 +8,8 @@
    fleet arc (TURN-03) is DONE — graded 5-pose turns for all 19 species,
    gate 140/0, runtime witness; compile-crash catch + lessons logged.
 2. **Roku device deploy** — still never automatic. Sim-pinned zip is now
-   `3879f9d7…` (turn2 fleet + toned greens + graded films + milletseed &
-   spotfin direct-2D), sha-verified on :8093/:8665; nothing installed on the device.
+   `a65abc5e…` (turn2 fleet + toned greens + graded films + direct-2D
+   milletseed/spotfin + pyramid butterflyfish), sha-verified on :8093/:8665; nothing installed on the device.
 
 Closed 2026-11-19: held-7 decision — human shipped all graded films with an
 explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
