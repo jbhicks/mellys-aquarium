@@ -178,3 +178,14 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   maxLiveSpecies 20->21 [A]: +2 art classes ~ 4 MB decoded worst case, the
   measured available headroom is orders above. Colour census gains orange/
   white small body (story target: small colourful Hawaii-plausible species).
+- **Fleet colour census after the three direct-2D admissions (evidence for the
+  next art decision, [A] queued not executed)** - 21 species, shipped bytes,
+  story methodology: yellow/orange 27.2% (target <=30 MET), green 21.0%
+  (>=8 MET - the tone-down moved fish INTO honest green rather than out),
+  cyan/blue 9.0% (wants 12), magenta/pink 1.1% (wants 5), red 2.8% (wants 4).
+  Gap species to scout (Hawaii-plausible, Commons/licensed photo first, AI ref
+  only with CREDITS provenance): flame angelfish Centropyge loricula (red),
+  clown wrasse Coris gaimard terminal phase (pink/red), flameback/other small
+  Centropyge (violet). That completes the story's ">=3 small colourful" ask
+  (pyramid admitted, +2 proposed). No downloads attempted this batch (Wikimedia
+  429 history) - scouting is the next batch's first step.
