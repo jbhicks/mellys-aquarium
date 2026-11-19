@@ -64,7 +64,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | BAKE-01 | M0 | Done 2026-11-19 (pilot_bake + committed fleet runners = one path) | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done 2026-11-19 (provenance + REPORT ledgers, boost recorded) | Provenance, reproducibility, and full-quality bake assets |
-| BAKE-03 | M0/M5 | Ready | Asset storage hygiene and tooling consolidation |
+| BAKE-03 | M0/M5 | Done 2026-11-19 (manifest `tools/artifacts.json`, .gitignore BAKE-03 block, README+AGENTS docs; tooling consolidation deferred by the story's own condition) | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done 2026-11-19 (check_all green; gates extended) | Generalized visual regression gates and review rig |
 | ROKU-01 | M0/M5 | Done 2026-11-19 (branch ff-merged, preflight blocks package) | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done 2026-11-19 (catalog/diagnostics/environment/behaviors extracted) | Incremental BrightScript modularization |

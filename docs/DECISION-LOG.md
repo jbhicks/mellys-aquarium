@@ -260,3 +260,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   cyan/blue already >=12 by this census.
 - Provenance recorded: CREDITS.md row + flame section (adopted + scouted-
   rejected refs), REFERENCES.md table, PROMPTS.md photo-route note.
+
+## 2026-11-19 — BAKE-03 batch: asset storage hygiene [DONE, no visual changes]
+
+- **Scope kept literal** — the story's acceptance is "routine bakes add no
+  intermediate masters/GIFs to git, active commands are discoverable, gates
+  run from documented entry points, history untouched". Delivered exactly
+  that; the heavier "consolidate tooling / archive forensic scripts" clauses
+  are conditioned on canonical entry points, which already exist
+  (`check_all.py` runs every gate) — a mass script move was NOT done, per the
+  story's own warning about breaking gate imports. Logged as deferred, not
+  ignored.
+- **What was leaking (measured, `git status` census):** 36 untracked paths -
+  `preview/`, `tools/{fish-photo,fish-render}/out/`, ~30 one-off
+  `scenery/composed_*` grading-experiment dirs, `tools/sim/shots/`, the
+  8.9 MB `assets/sand_scan/` download, `main.js.bak`, one review GIF. None
+  tracked, so ignore rules close the door without touching history.
+- **Rules chosen** [A]: ignore exactly those classes (block marked
+  `BAKE-03` in `.gitignore`); `tools/webgl/pilot/*.gif` newly-ignored but
+  already-promoted legend GIFs stay tracked (ignore never evicts tracked
+  files) - promotion keeps needing explicit `git add -f`, which is the
+  fleet-legend law working as intended. `sand_scan` has zero code
+  references (checked), sibling of the already-ignored `reef_scan`.
+- **Machine-readable manifest:** `tools/artifacts.json` — cache paths,
+  per-cache cleanup rule, canonical entry-point command table, the three
+  hygiene laws. Pointer added to AGENTS.md relevant-docs and a README section.
+- Verified: `check_all` 10/10 after the change; untracked-path count went
+  36 -> 0.

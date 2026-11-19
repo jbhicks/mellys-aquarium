@@ -40,3 +40,16 @@ tools/webgl/shots/
 tools/webgl/pilot/sheet_holes_report.json
 tools/fish-render/preview/
 tools/fish-photo/cut/
+
+# BAKE-03 asset hygiene (2026-11-19): review/intermediate artifacts live in the
+# local caches listed in tools/artifacts.json — routine bakes must not add them
+# to git. Production art stays tracked; deliberately promoted references use
+# git add -f (fleet legend law).
+preview/
+tools/fish-photo/out/
+tools/fish-render/out/
+tools/fish-render/scenery/composed_*/
+tools/sim/shots/
+tools/webgl/assets/sand_scan/
+tools/webgl/pilot/*.gif
+*.bak

@@ -1,0 +1,64 @@
+{
+  "purpose": "BAKE-03 artifact manifest: where generated-but-not-production bytes live, and the cleanup rules. Production art is tracked in git (images/, tools/fish-photo/src + cut inputs, tools/fish-3d/build); everything listed here is a local cache, ignored by .gitignore. Do NOT rewrite git history to shrink these - growth is checked at the door, not after the fact.",
+  "updated": "2026-11-19",
+  "canonical_entry_points": {
+    "full pre-flight suite": "python tools/check_all.py",
+    "fleet turn2 art gate": "python tools/webgl/pilot/turn2_check.py",
+    "zip-vs-tree art gate": "python tools/webgl/pilot/zip_verify_art.py",
+    "package (production / sim)": "python tools/package.py [--sim]",
+    "webgl proof server": "python tools/webgl/serve.py [port]",
+    "sim servers (auto-rebuild on committed tree)": "python3 tools/sim/web/server.py [8093|8665]"
+  },
+  "caches": [
+    {
+      "path": "/tmp/opencode/",
+      "rule": "primary artifact cache for bakes, legends, A/B renders, witness shots; safe to delete anytime, regenerable from committed tools + src assets",
+      "ignore": "outside repo"
+    },
+    {
+      "path": "tools/webgl/shots/",
+      "rule": "grab() frames from the shot server; delete anything older than the last device witness",
+      "ignore": "tools/webgl/shots/"
+    },
+    {
+      "path": "tools/sim/shots/",
+      "rule": "sim screenshot dumps; delete freely, re-shoot from the pinned zip",
+      "ignore": "tools/sim/shots/"
+    },
+    {
+      "path": "tools/fish-photo/out/, tools/fish-photo/cut/",
+      "rule": "candidate sheets before promotion; once promoted to images/fish they are redundant",
+      "ignore": "tools/fish-photo/out/, tools/fish-photo/cut/"
+    },
+    {
+      "path": "tools/fish-render/out/, tools/fish-render/preview/, tools/fish-render/build/",
+      "rule": "scenery bake variants; only the promoted composed_reef.png bytes live in images/scenery",
+      "ignore": "tools/fish-render/out/, tools/fish-render/preview/, tools/fish-render/build/"
+    },
+    {
+      "path": "tools/fish-render/scenery/composed_*/",
+      "rule": "per-experiment composite dumps from grading rounds; delete after the round's verdict is logged",
+      "ignore": "tools/fish-render/scenery/composed_*/"
+    },
+    {
+      "path": "preview/",
+      "rule": "ad-hoc review previews; delete freely",
+      "ignore": "preview/"
+    },
+    {
+      "path": "tools/webgl/assets/sand_scan/, tools/webgl/assets/reef_scan/, tools/webgl/assets/reef/",
+      "rule": "downloaded scan/kit assets (provenance in CREDITS.md); re-downloadable, never committed",
+      "ignore": "tools/webgl/assets/sand_scan/, tools/webgl/assets/reef/"
+    },
+    {
+      "path": "tools/webgl/pilot/*.gif, tools/fish-3d/models/, tools/fish-3d/build/",
+      "rule": "review GIFs + 3D model intermediates; promoted review references stay tracked via git add -f per the fleet-legend law",
+      "ignore": "tools/webgl/pilot/*.gif, tools/fish-3d/models/"
+    }
+  ],
+  "laws": [
+    "a review artifact enters git only by deliberate promotion (fleet-legend law): small, labeled, from production bytes",
+    "intermediate masters/GIFs never enter git by routine bake - the .gitignore block marked BAKE-03 enforces this",
+    "gates read the pinned zip, not a cache - see canonical_entry_points"
+  ]
+}
