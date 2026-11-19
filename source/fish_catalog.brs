@@ -80,10 +80,13 @@ function fishCatalog() as object
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
         { name: "parrotfish", file: "parrotfish", group: [1, 1], speed: [36, 52], weight: 9,
           size: 3, threat: 1.0, dash: false, prey: false, aggr: 0.3, bold: 0.8, school: 0.0, band: [0.30, 0.78], curious: 0.2, diet: "herbivore (scrapes coral rock)" },
-        ' Spotfin is held out of the active roster until the direct-2D cutout
-        ' replaces the procedural loft (FISH-ART-05 / direct-2d-audit.md).
-        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 0,
+        ' Spotfin re-armed 2026-11-19: the direct-2D cutout DID replace the
+        ' procedural loft (FLEET-01, DECISION-LOG) - photo art shipped, fleet
+        ' gate PASS. Held-out comment retired with the defect.
+        { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 8,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
+        { name: "pyramid butterfly", file: "pyramid_butterfly", group: [2, 4], speed: [40, 60], weight: 8,
+          size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.45, school: 0.5, band: [0.15, 0.60], curious: 0.35, diet: "planktivore / coral omnivore" },
         { name: "hawaiian sergeant", file: "hawaiian_sergeant", group: [3, 6], speed: [40, 65], weight: 9,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.35, school: 0.9, band: [0.12, 0.58], curious: 0.25, diet: "planktivore" },
         { name: "green chromis", file: "green_chromis", group: [4, 8], speed: [45, 70], weight: 10,
@@ -105,7 +108,7 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 20
+    return 21
 end function
 
 

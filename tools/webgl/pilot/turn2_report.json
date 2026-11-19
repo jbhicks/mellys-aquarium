@@ -2175,6 +2175,107 @@
    "tone_sheet_mean_lum": 110.4,
    "tone_swim_cell0_mean_lum": 119.6,
    "tone_ratio": 0.923
+  },
+  "pyramid_butterfly": {
+   "cell": [
+    105,
+    85
+   ],
+   "poses": [
+    {
+     "yaw": 0,
+     "content_wh": [
+      101,
+      66
+     ],
+     "content_bbox_in_cell": [
+      2,
+      9,
+      102,
+      74
+     ],
+     "paste_px": [
+      0,
+      0
+     ]
+    },
+    {
+     "yaw": 22.5,
+     "content_wh": [
+      87,
+      66
+     ],
+     "content_bbox_in_cell": [
+      9,
+      9,
+      95,
+      74
+     ],
+     "paste_px": [
+      7,
+      0
+     ]
+    },
+    {
+     "yaw": 45,
+     "content_wh": [
+      68,
+      66
+     ],
+     "content_bbox_in_cell": [
+      19,
+      9,
+      86,
+      74
+     ],
+     "paste_px": [
+      18,
+      0
+     ]
+    },
+    {
+     "yaw": 67.5,
+     "content_wh": [
+      36,
+      66
+     ],
+     "content_bbox_in_cell": [
+      35,
+      9,
+      70,
+      74
+     ],
+     "paste_px": [
+      34,
+      0
+     ]
+    },
+    {
+     "yaw": 90,
+     "content_wh": [
+      22,
+      66
+     ],
+     "content_bbox_in_cell": [
+      42,
+      9,
+      63,
+      74
+     ],
+     "paste_px": [
+      42,
+      0
+     ]
+    }
+   ],
+   "mirror_exact": true,
+   "pivot_in_cell": [
+    52.84513274336283,
+    42.23773129525342
+   ],
+   "scale": 1.0,
+   "fit_cap": 1.0,
+   "source": "direct-2D flat card (photo route)"
   }
  }
 }

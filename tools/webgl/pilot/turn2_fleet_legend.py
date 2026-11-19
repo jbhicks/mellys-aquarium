@@ -11,7 +11,7 @@ SP = ['yellow_tang', 'convict_tang', 'achilles_tang', 'humuhumu', 'parrotfish', 
       'moorish_idol', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse', 'anthias',
       'stripebelly_puffer', 'cleaner_wrasse', 'garibaldi_damselfish', 'green_chromis',
       'hawaiian_sergeant', 'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish',
-      'milletseed_butterfly']
+      'milletseed_butterfly', 'pyramid_butterfly']
 BOX = 150
 bg_col = (22, 52, 80)
 

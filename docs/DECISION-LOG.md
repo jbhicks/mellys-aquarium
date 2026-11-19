@@ -166,3 +166,15 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   `3879f9d7…` sha-verified :8093/:8665, compile witness 0 errors,
   check_all 10/10. FLEET-01 remainder: pyramid butterflyfish (new catalog
   species arc), chromis/skin depth via SKIN-01.
+- **FLEET-01 slice 3: pyramid butterflyfish ADMITTED + spotfin re-armed** —
+  the roster held spotfin at weight 0 pending exactly the direct-2D swap we
+  shipped last batch, so its art was invisible; re-armed (weight 8, comment
+  updated). New species: pyramid butterfly (Hemitaurichthys polylepis - the
+  CREDITS line corrects the story's auriga mis-ID; Zerpe CC BY 2.0 photo,
+  provenance already logged, alias table already knew it). All art from the
+  photo route: swim 24f + v1 turn + NEW 5-cell turn2 via build_turn2 - the
+  first species born turn2-native. Fleet gate unmodified 20/20 PASS (pyramid
+  tone 0.964, head-on 0.22x, controls rejected), pigment OK, holes 0.
+  maxLiveSpecies 20->21 [A]: +2 art classes ~ 4 MB decoded worst case, the
+  measured available headroom is orders above. Colour census gains orange/
+  white small body (story target: small colourful Hawaii-plausible species).
