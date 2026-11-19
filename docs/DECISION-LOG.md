@@ -1108,3 +1108,44 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - **Verdict: AUDIT PASSES on the current production bytes; no code shipped**
   (this commit is evidence + stamps only: /tmp/opencode/caustics_audit_nrm.json
   + fish_spec.json). Witness list remains complete on shipped bytes.
+
+## 2026-11-19 — BAKE-01: inventory + PLAN GATE (no code shipped)
+
+- **Story premise, measured today:** the production sheet route is real but
+  undocumented and duplicated. Inventory (35 .py in tools/fish-3d, 124 .py/.js
+  in pilot/): the CURRENT 3D-film chain is pilot/film_page_runner.js
+  + swim_film_driver.js (B2 runner, arms via main-world <script src>, posts to
+  shot_server :8082), graded/baked by prep_fish_skin.py + skin_retone.py,
+  assembled by fish-photo/swim.py (build_turn2 lives THERE - a bake tool in a
+  photo tool), turn cells by pilot/turn_bake.py (v1) and turn2_bake.py, capture
+  primitive pilot/j_capture_rt.js (transparent RT - its own header proves the
+  canvas path "DEMONSTRABLY BROKEN", 2026-11-13). PARALLEL stale routes still
+  present: tools/webgl/bake_sheets.py (documents canvas grab + manual
+  browse_execute as production use, top of file), capture_fish.js (canvas
+  capture - legitimately live for stage-7 LEGEND shots only), and 5 retired
+  generators in tools/fish-3d (render_fleet/render_tang/make_fish_sheet/
+  make_sheet/make_turn_sheet). webgl/README "Re-exporting a fish" documents
+  ONLY the GLB export - the actual sheet chain appears nowhere in any README:
+  a fresh operator cannot run today's production film. That is the story's
+  acceptance failure, measured.
+- **Root cause:** every art arc grew the minimum film step it needed (B2 film
+  runner for re-arms, turn2 for 5-cell, direct-2D for photo route) but the
+  steps were never merged behind one entry point, and the broken canvas path
+  was deprecated in a code comment, not deleted.
+- **Plan (slices kept small, per runbook):** (1) THIS ENTRY = the map.
+  (2) Docs+consolidation slice: one README "Filming & baking sheets" section
+  naming the canonical chain per art class (3D swim / turn2 / v1 turn / photo
+  route), thin wrapper `pilot/film.py` that ONLY shells the existing runner
+  chain (no logic duplication - the drivers stay the law), bake_sheets.py
+  header marked DEPRECATED-pointer, the 5 retired generators moved to
+  tools/fish-3d/reference/ (git mv, zero byte changes elsewhere). (3) Promote
+  slice: single `promote.py <species>` running fish_gate stages + evidence
+  record + nonzero exit on any stale/box/hole/facing fault; archive note where
+  the story's "promotion is a separate command" clause lands. No new capture
+  or grading logic is planned anywhere - consolidation only.
+- **Decision rule:** slices ship only with zero sheet-byte changes (git
+  diff images/fish empty) - a consolidation PR that moves art bytes is wrong
+  by construction. Gate evidence per slice: check_all + zip-art + byte sweep.
+- **Not now (named):** FISH-ART-01 (canonical manifest) is the same disease on
+  the asset side (orientation/`s`/provenance inferred per tool) - after BAKE-01
+  slice 2, the film manifest lands almost free; keep them sequenced, not merged.

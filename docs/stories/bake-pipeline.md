@@ -6,7 +6,8 @@ configuration, and review evidence.
 
 ## BAKE-01 — One canonical transparent-RT bake path
 
-**Priority/status:** M0 / Ready.
+**Priority/status:** M0 / Planned 2026-11-19 (DECISION-LOG: measured inventory +
+3-slice plan; consolidation only, no new capture logic). Ready for slice 2.
 
 ### Current evidence
 

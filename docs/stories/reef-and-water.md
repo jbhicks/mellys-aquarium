@@ -431,7 +431,9 @@ the scene improves continuously rather than in one risky rebuild.
 contact and bottom-edge correction shipped in v0.25.16. Shared-light-field
 clause (one world-space field on sand, rocks, coral; orientation-modulated,
 evolving) shipped in the WebGL studio 2026-11-19 — measured, see DECISION-LOG.
-Roku caustic-variant + specular audit clauses remain open.
+Specular audit clause (WebGL side) CLOSED 2026-11-19: witness-list stamps
+11-18/11-19 on shipped bytes incl. the normals-fixed law (BOARD line 45;
+DECISION-LOG). Roku caustic-variant clause remains open (device witness).
 
 ### Current caustics evidence
 
