@@ -530,3 +530,25 @@ fail is the KNOWN retired-instrument red
   /tmp/opencode/art-backup-1118 BEFORE any promotion touched images/fish; the
   assembly step backs every pre-grade sheet to .../pre-grade/ once.
 - Fleet film + assemble + full fish_gate + legend + package = in flight.
+## Fleet re-bake VERDICT: 12 species promoted on new film, 7 held on photo-gate evidence
+- Full fleet filmed (fleet_film_run.py 19/19, zero shader errors), assembled with
+  --saturation-boost 1.65, promoted, and run through the whole fish_gate battery.
+  FAILED STAGES were pigment (7), landmarks (queen), ship (stale zip - expected).
+- The 7 failures (garibaldi, green chromis, sergeant, mandarin, blue tang, queen,
+  saddle) are REAL art defects, not gate noise: the old art passed the identical
+  probes (keep 88-106%); new film is ~2x brighter (body lum 56->111) and its fine
+  shading flattens at cell size, so photo head-dark coverage collapses (0.005-0.26
+  vs photos' 0.33-0.46). Zoomed A/B: new garibaldi is a flat orange blob, the old
+  has shaded fins - the gate caught exactly the "washed out" fault class.
+- Three repair axes tried, all honest, all negative: (1) rig balance sweep -
+  axis is FLAT for these bodies (dg 0.006-0.016 << 0.05 threshold, analyzer names
+  no mix; blue tang also non-monotone); (2) exposure down s=0.75 - keep got WORSE;
+  (3) emissive probe on live material - head-dark unchanged 0.36 across emis
+  0.7->0.2. Correction-loop cap reached: held out pending an art decision
+  (v2 skins need authored shading depth, or these 7 keep their current art).
+- Promoted 12 (achilles[CAND5 eye!], anthias, cleaner, convict, humuhumu, moorish,
+  ornate, parrot, raccoon, saddle->held, spotfin, puffer, yellow): pigment/
+  landmarks/holes 40/40 GREEN fleet-wide after the 7-file revert.
+- Legend + motion strip from the promoted bytes; sim repackaged from committed
+  bytes (detached worktree) and reinstalled - this is the first 2D art carrying
+  the vivid grade + the fixed achilles face.
