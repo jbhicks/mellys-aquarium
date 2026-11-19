@@ -1307,3 +1307,55 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Tamper tests on the new branch: swapped card md5 -> VIOLATION; record under
   the wrong species -> VIOLATION. Zero device bytes (re-bake went to scratch
   only); check_all 10/10; zip-art PASS.
+
+## 2026-11-19 — BAKE-01 acceptance re-read: SHIPPED (measured); FISH-ART-01 plan gate
+
+- **BAKE-01 acceptance, clause by clause, measured today:** (shape-1) canonical
+  CLI = `pilot/film.py` DISPATCH surface over the 7 production entry points -
+  a unified cross-class arg surface was deliberately NOT built (new logic, not
+  asked by the acceptance prose). (shape-2) canvas route de-listed (DEPRECATED
+  header; grep: nothing imports it; capture_fish.js legend-only, documented).
+  (shape-3) orientation/lighting single-law check: the flip law is the SAME
+  expression off the same production flag in both drivers (swim L38 vs turn L42:
+  `Math.PI/2 + (fish.flip ? Math.PI : 0)`); isolation loop present in all three
+  film loops; uAmp table is a single source by import (`from fleet_film_run
+  import fishcore_amp  # single source of truth`); drivers take the scene's own
+  light rig (no private light literals found by grep). (shape-4) candidate
+  default + separate promote command = film.py/promote.py. (shape-5) retired
+  generators archived. ACCEPTANCE: generate-one-or-fleet (film.py swim [ids] =
+  fleet), backdrop-proof by RT-only capture, nonzero-before-promotion on stale/
+  cell/box/holes/facing/gait = promote.py stages A+B (fault suite in slice-3
+  entry). Plant/creature driver clause recorded as vacuous-until-that-class;
+  note: runtime DOES have a creatureCatalog (garden eel) - first driver to
+  inherit the law when film art for it arrives. Row marked SHIPPED.
+- **FISH-ART-01 PLAN GATE (measured inventory, no code yet):** species/asset
+  identity today lives in >=6 independent hand-maintained tables - main.js FLEET
+  (20 short ids: yellow, convict, saddle...), GLB map (32 keys mixing short ids,
+  stems, *_v2 variants; the v2 lookup rule lives IN THE LOADER CODE, L575-603),
+  BAKE_GLB (auto-derived from _v2 names), swim.py FRAME+SPECIES (24 keys),
+  fish_cfg.py SPECIES, fish-render species.py, film_registry curated IDS table,
+  and the channel's fish_catalog.brs (23 stems: yellow_tang...). Census proof
+  of drift risk, all real: FLEET ids not in GLB map (photo route: clown/flame/
+  milletseed resolve elsewhere entirely); stems vs ids are three naming systems
+  (studio 'puffer', sheet 'stripebelly_puffer', filmed id 'puffer-i5'-style);
+  runtime-only members exist by design (garden_eel creature class) but nothing
+  states that design; historical incidents this arc exists for: e91f077 pointed
+  five ids at models/ stand-ins (raccoon = the copperband mesh - main.js L540
+  comment), stripebelly sidecar nose-left vs fish_cfg nose-right double-flip
+  (main.js L500 block). None of it is checkable without a manifest.
+- **Plan (small slices, zero runtime behavior change until proven):** slice 1 =
+  `pilot/manifest_build.py` emits `tools/fish-3d/fish_manifest.json` - per
+  species: art class (3D-film / photo / v2-flat / creature), studio id, filmed
+  ids, GLB live/bake variants + sha256 (present-file; missing file is an explicit
+  manifest state, never a silent gap), source skin/card + hash, axes/flip from
+  the sidecar/fish_cfg, cell/frame contract, runtime stem, sheet bytes hash.
+  Slice 2 = `manifest_check.py` (into check_all): every catalog member resolves
+  to intended EXISTING assets; renaming/retiring a file without a manifest
+  update FAILS (the story's acceptance sentence, testable); cross-table drift
+  (FLEET vs catalog.brs vs registry) fails loudly. Slice 3+ (PROPOSAL ONLY, needs
+  human word before ANY runtime/loader change): code-gen the JS/py/brs lookup
+  tables from the manifest with a byte-equivalence gate (generated == current
+  content, reviewed, then owned) - runtime behavior change is the last step,
+  behind device-witness protocol. Decision rule for slices 1-2: they change no
+  runtime byte and ship only when the checker PASSES the true current state
+  (or names every intentional exception in the manifest itself).

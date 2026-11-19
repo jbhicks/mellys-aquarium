@@ -6,8 +6,13 @@ configuration, and review evidence.
 
 ## BAKE-01 — One canonical transparent-RT bake path
 
-**Priority/status:** M0 / Planned 2026-11-19 (DECISION-LOG: measured inventory +
-3-slice plan; consolidation only, no new capture logic). Ready for slice 2.
+**Priority/status:** M0 / SHIPPED 2026-11-19 (slices 1-3 + v1-parity law
+completion; acceptance re-read measured, DECISION-LOG). Two notes: (a) the
+canonical CLI is `pilot/film.py` as a DISPATCH surface (per-class args pass
+through) - a single unified arg surface was deliberately not built, acceptance
+prose doesn't require it; (b) the plant/creature driver-consolidation clause is
+vacuous today (no plant/creature film driver exists - plants are sprites,
+creatures await source art); it activates when that art class arrives.
 
 ### Current evidence
 
