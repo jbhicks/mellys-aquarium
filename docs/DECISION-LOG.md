@@ -93,3 +93,16 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   survival (incl. the toned chromis/queen). Motion strip: saddle_wrasse arc
   frames from the brs-node witness run. Story marked DONE; the milletseed
   direct-2D turn route is folded into FLEET-01 (its natural home).
+- **FLEET-01 slice 1: milletseed promoted to direct-2D (photo route)** —
+  the last un-graded turn fish was a v1 flash off old GLB art with no RAW
+  negatives left on disk; the tested photo pipeline (tools/fish-photo) had a
+  stale candidate. Re-cut + re-baked from the CURRENT src photo (newest of
+  all assets), promoted swim + v1-turn pair together (one art class - mixing
+  photo turn with film cruise would recreate the seam this arc exists to
+  kill). Evidence: tone 130 vs 129 prod, turn/swim ratios 0.94-0.97, pigment
+  gate PASS keep 100% ncc 0.96 (the first non-trivial pigment PASS in the
+  fleet - photo art scores as the photo), holes 0 fail, turn cells visually
+  reviewed (foreshortening monotone, spots survive, head-on readable).
+  Runtime: no code change - v1 flip already loads these files; code path is
+  shipped and witnessed fleet-wide. Turn2 art stays absent for milletseed
+  (G7 leak law holds: photo-derived v1, not un-graded film).
