@@ -431,3 +431,23 @@ fail is the KNOWN retired-instrument red
 - Instrument laws added: (1) bake-path captures MUST grep the page console for
   "Shader Error" - a program that fails to compile looks like an empty scene;
   (2) a fishless frame is a shader-console question, not a framing question.
+## Achilles CAND5 now PROVEN ON THE BAKE PATH (promotion package complete)
+- With the bake shader restored, captured the two bake sources (shipped GLB vs
+  uvfix candidate) through the production film page, reef hidden per the probe's
+  top-level-children law, 6 phases each. Geometry byte-identical as before;
+  the ship/cand pixel diff CONCENTRATES in the head zone (x 1022-1335, 9,295 px)
+  - the re-fit moves skin exactly where intended and nowhere else.
+- Eye-zone scoring on rasterized bake pixels (same amber-class probe):
+  shipped 0 amber px at BOTH sampled phases; CAND5 74 px (f0) / 87 px (f3).
+  The A/B crop shows a readable concentric amber ring around a dark pupil on the
+  candidate where the shipped fish has a blank black patch. The frames look dark
+  overall BY DESIGN - the bake path clamps the grade to 1.0 (device pixels
+  unchanged without the re-bake arc); the eye still reads through it.
+- Note for the human's eye: this is the film channel itself, so once the GLB
+  swap is approved, a plain sheet re-film (bake_sheets flow) carries the fix -
+  no other pipeline change needed. Promotion (GLB swap + re-film + fleet legend)
+  still awaits explicit sign-off; shipped bytes untouched all the while.
+- Instrument trap learned: /tmp pristine copies go stale the moment a commit
+  lands - restore from `git checkout HEAD --` and RE-SNAPSHOT, never trust an
+  old cp backup (the stale pristine briefly reverted the committed shader fix;
+  `git diff --quiet` caught it before any capture used it).
