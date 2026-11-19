@@ -1149,3 +1149,23 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - **Not now (named):** FISH-ART-01 (canonical manifest) is the same disease on
   the asset side (orientation/`s`/provenance inferred per tool) - after BAKE-01
   slice 2, the film manifest lands almost free; keep them sequenced, not merged.
+
+## 2026-11-19 — post-fix fleet gate confirmation: 2 reds remain, both human-adjudicated items
+
+- Full fish_gate re-run on the landmark-fixed tip (log /tmp/opencode/fishgate_post_nrm.log):
+  **FAILED STAGES: facing, pigment** — every other stage green, including
+  landmarks 23/23 verdicts OK (the queen AI_FLAT_SOURCE classification closed
+  it end-to-end; was fleet-FAILED since 11-18), gait, ship (zip_verify_art),
+  photo, tank, holes, sholes.
+- The two reds are the two items that are BY CONSTRUCTION probe-unclosable:
+  (1) facing — calibration EVENT needed on the three re-baked control sheets
+  (human eye, per the probe's own law + b05f2e7 registry law); (2) pigment
+  clown_wrasse — FAIL line byte-identical to the admission waiver (photo
+  0.113 -> sheet 0.015, keep 13%), and the gate's law is deliberately
+  "no per-species waivers" (its header), so the waiver lives here, not in the
+  probe. Until the calibration event lands, these two reds are the EXPECTED
+  fleet gate state for webgl slices; verdicts on the reds stand from the
+  normals-slice and clown-admission adjudications respectively.
+- Tooling note (mine, honest): the run's completion was first masked by a
+  self-matching `pgrep -f fish_gate.py` in the poll command itself — the log's
+  own summary line is the reliable done-marker.
