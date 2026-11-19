@@ -241,7 +241,7 @@ def main():
     ap.add_argument('--dorsal-shade', type=float, default=0.0,
                     help='authored shading depth on the CHANNEL sheets '
                          '(0=off): overhead-light dorsal gradient, see '
-                         'shade_ink. Recorded in REPORT.json (dorsal_shade).'),
+                         'shade_ink. Recorded in REPORT.json (dorsal_shade).')
     ap.add_argument('--dark-ink', type=float, default=0.0,
                     help='ink depth for shade_ink (0=off): deepen already-dark pixels; recorded in REPORT.json (dark_ink).')
     a = ap.parse_args()
