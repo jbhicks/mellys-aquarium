@@ -903,3 +903,41 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   honest, sparse sampling), so their verdicts stand — but peak detection was
   blind until now.
 - Evidence: /tmp/opencode/pitchbank.json (rows+ticks), /tmp/opencode/pb.log.
+
+## 2026-11-19 — FISH-MOVE-03: live stroke-effort law PASS (no scene edits); probe ships
+
+- **Clause tested:** "Fish speed and stroke effort agree" + regression law "effort
+  changes do not cause an abrupt amplitude or phase jump". Live law: beat rate
+  0.52+0.20*min(spd,4), uAmp clamp(0.45+0.30*spd,.45,1.45), burst-and-glide
+  target 0.84+-0.26 on a 0.62 rad/s clock, speed cap speed*(1.5+1.3 fear) /
+  2.4 speed dashing. Instrument: pilot/fish_stroke_probe.py (rAF-pump harness
+  from FISH-MOVE-02), 63k samples / 70 s / 62 Hz real time / all modes.
+- **Verdict: 8/8 PASS.** amp==law(spd) p99 resid 0.002 (per-fish uniforms
+  confirmed — makeFish builds one set per fish); corr(amp,speed)=0.97 and the
+  law is ALIVE (amp p5..p95 0.69..1.45, reaching the 1.45 rail on dashing
+  fish); beat-rate law p95 resid 0.018 cyc/s on 54.6k graded deltas; 0 samples
+  above the fear/dash velocity ceiling; 0 upward deltas over steering-lerp
+  authority (worst x0.56); max tick dPhase 0.051 cyc (no phase skip); relaxed
+  cruise lives between the glide thrust band and the lawful 1.5x cap.
+  Nothing shipped to main.js behaviour; no legend trigger (no rendering change).
+- **Probe-law corrections, each verified by measurement before accepting**
+  (three initial FAILs were the probe, not the fish — recorded so a future
+  reader does not re-litigate them): (1) the effort metric is L1
+  (|vx|+|vz|+|vy|) but velocity caps/targets are Euclidean — ratio p95 1.89 was
+  the sqrt3 inflation, re-tested on Euclidean speed; (2) the maxV cap STEPS
+  speed down instantly at dash end (multiplyScalar), so downward deltas are
+  lawful — continuity is graded as ceiling + upward-slew, and the single
+  flagged x3.4 delta was exactly a dash-end cap step (humuhumu, dash=1 rows);
+  (3) sample-vs-frame ordering inside the pump gives up to one tick of speed
+  lag (197/200 worst amp residuals), and the pre-patch native-rAF chain fires
+  frame() outside the queue, producing caught-up double-steps — phase is lawful
+  against SIM time there, so those deltas are excluded and counted (8804,
+  14%: the ghost runs at the native ~0.25 fps plus a startup shader-compile
+  stall where ALL fish froze ~60 ms — warmup rows dropped).
+- **Observation (flagged, not fixed):** "different families move differently"
+  is carried today by geometry + per-species cruise/bob only — the amp/rate
+  constants are shared fleet-wide. That is exactly the story's clause-5 gait-
+  families work (baked/shader art), untouched here.
+- Remaining FISH-MOVE-03: caudal articulation + deformation-corrected normals
+  (shader change — plan gate next time it is worked), swim<->turn phase snap
+  (measured, HELD). Evidence: /tmp/opencode/fishstroke.json, fs.log.

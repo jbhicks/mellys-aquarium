@@ -128,8 +128,10 @@ shows stable behavior for repeated turns and interrupted turns.
 
 **Priority/status:** M1 / In progress. Fleet gait diagnosis DONE 2026-11-19 (all 23
 species whip-COM measured tail-ward on production bytes; mandarin 0.49→0.52 at the
-strict mask adjudicated borderline, not reversed — DECISION-LOG). Stroke effort,
-caudal articulation/normals, and the swim↔turn phase snap remain.
+strict mask adjudicated borderline, not reversed — DECISION-LOG). Stroke-effort
+live law PASSed 2026-11-19 (all 8 checks on 63k real-time samples,
+`pilot/fish_stroke_probe.py`, DECISION-LOG). Caudal articulation/normals
+(shader change — plan gate) and the swim↔turn phase snap remain.
 
 ### Viewer story
 
