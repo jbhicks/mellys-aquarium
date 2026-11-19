@@ -620,3 +620,24 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   positions, swim<->turn one-frame gait snap.
 - Instrument note: default ALPHA=250 is the strict legacy mask; the direct-2D
   family needs `--alpha 128` (translucent fin edges carry real identity/motion).
+
+## 2026-11-19 — FISH-MOVE-03: swim↔turn seam measured on shipped bytes (held, not re-filmed)
+
+- The open "one-frame gait snap" clause measured directly: tail-end (last 10%
+  of body) y-centroid across all 24 cruise frames vs the yaw-0 turn cell 0,
+  per species, from production images/fish bytes.
+- Result: for 17/22 species cell 0's tail sits INSIDE the swim cycle's own
+  tail envelope — the entry offset is at most one gait swing (0.6-3.2 px at
+  cell scale). For five (queen_angelfish 3.8, moorish_idol 3.4, ornate 2.7,
+  cleaner 2.4, sergeant 2.0 px) cell 0 sits systematically off-envelope.
+- Adjudicated HELD, not re-filmed: the swap frame is immediately followed by
+  the yaw step (large body-shape change between cells — the whole point of the
+  curved turn), which masks a <=4-px tail offset at the same instant; the exit
+  seam (foreshortened cell 4 -> broadside) was reviewed in the v2 ship motion
+  strips. Re-filming all 22 turn sheets is a big batch; measured visibility
+  does not justify it now. If a future turn re-bake happens, phase cell 0's
+  tail to mid-swing and gate it (a G9 seam law in turn2_check is the upgrade
+  path, added by the batch that needs it, not before).
+- Instrument note: the shader displaces along local X (the draft-1 lesson), so
+  tail-y swing is small in absolute px — the pop numbers above are the honest
+  size of the candidate artifact.

@@ -45,6 +45,12 @@ remain continuous. There is no visible sprite swap.
 5. Obtain natural puffer arc coverage and an opportunistic daytime hardware arc
    witness before calling the v2 prototype fully observed on device.
 
+### Seam measurement (2026-11-19)
+
+Tail-y centroid of the turn cell 0 vs the 24-frame cruise envelope: 17/22
+species inside, 5 off-envelope by <=3.8 px — HELD (masked by the same-frame
+yaw step; exit reviewed at ship). Re-film would phase cell 0 to mid-swing.
+
 ### Regression coverage
 
 - Every catalog species has the declared number of turn cells and no silent
@@ -90,6 +96,12 @@ bank. Relaxed puffers and triggerfish do not snap around like frightened tangs.
    should not share one duration.
 6. Keep edge behavior unchanged: fish still enter and leave freely and do not
    pace against an invisible wall.
+
+### Seam measurement (2026-11-19)
+
+Tail-y centroid of the turn cell 0 vs the 24-frame cruise envelope: 17/22
+species inside, 5 off-envelope by <=3.8 px — HELD (masked by the same-frame
+yaw step; exit reviewed at ship). Re-film would phase cell 0 to mid-swing.
 
 ### Regression coverage
 
@@ -153,6 +165,12 @@ effort agree. Different families move differently.
    every speed.
 7. Retune only after A/B review. More frames are not the default fix; current
    24-frame art plus 60 fps presentation is already a reasonable cruise base.
+
+### Seam measurement (2026-11-19)
+
+Tail-y centroid of the turn cell 0 vs the 24-frame cruise envelope: 17/22
+species inside, 5 off-envelope by <=3.8 px — HELD (masked by the same-frame
+yaw step; exit reviewed at ship). Re-film would phase cell 0 to mid-swing.
 
 ### Regression coverage
 
