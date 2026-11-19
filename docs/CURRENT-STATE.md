@@ -1,5 +1,23 @@
 # Current state — handoff for a session move
 
+## ⏳ Awaiting human decisions (as of 2026-11-18 late night)
+
+1. **7 held fish** (garibaldi, green chromis, sergeant, mandarin, blue tang,
+   queen angelfish, saddle wrasse): new films read ~2x too bright and fail the
+   photo pigment gate at cell size — held on old art. Options: re-author the
+   v2 skins with deeper shading, or keep current art. Evidence:
+   `/tmp/opencode/FLEET-legend-2D-final.png`, `AB-v2-suspects.png`.
+2. **Turn sheets** (`turn_*`) are still un-graded — film them through the same
+   boosted chain so they match the graded cruise fish, or preview
+   cruise-only in the sim first.
+3. **Roku device deploy** — never automatic; explicit word required (v0.25.28
+   pending + tonight's art are all committed + sim-verified, not deployed).
+
+Everything else from the re-bake arc is closed: 12 species promoted with the
+grade + CAND5 achilles eye, sim zips sha-verified on :8093/:8665, quick
+battery 10/10. Nothing pushed to origin yet (local commits `7c43ebf`,
+`65bf12d`, `54905bc`).
+
 ## Update 2026-11-18 evening (supersedes stale bits below; full log: `docs/AUTONOMOUS-2026-11-18.md`)
 
 - **Studio grade shipped to `main` (WebGL side only):** FISH_SAT 1.65 vivid
@@ -13,6 +31,8 @@
 - **Achilles face (WebGL/GLB side):** CAND5 UV re-fit is evidence-complete on
   studio AND bake paths (amber eye-ring 0 → 74/87 px); promotion (GLB swap →
   sheet re-film → fleet legend) awaits the human's sign-off. Nothing deployed.
+  — CLOSED: human ordered the bake-down; CAND5 GLBs promoted, eye-ring ships in
+  the new sheet bytes (see decision list above; device still untouched).
 - **Sim (brs) zips are now pinned to committed bytes:** the 15:54 build had
   packaged UNCOMMITTED 2D-render achilles sheets; rebuilt from a HEAD
   worktree (human request). `zip_verify_art` exit-1 is currently the *correct*
@@ -20,8 +40,9 @@
   art (species.py eye edit + re-film) is a measured gate regression (holes
   dust x24, head-ink 127→59%, band 231→37%) — human's call to refine/revert;
   files left untouched.
-- Expected-red stages right now: `facing` (retired, deliberate), `zip-art`
-  (pin-to-committed-bytes signal above). Quick battery otherwise 10/10 with
+- Expected-red stages right now: `facing` (retired, deliberate). ~~`zip-art`~~
+  — CLOSED later that night: sheets re-baked, zip repackaged from HEAD
+  (sha-verified); battery 10/10 with
   `.venv/bin/python tools/check_all.py` (system python lacks PIL — gates run
   in the venv).
 
