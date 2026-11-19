@@ -562,3 +562,13 @@ fail is the KNOWN retired-instrument red
   labels; motion strip frames come from the same bytes (mandarin row = held art).
 - check_all quick: 10/10 PASS (zip-art green again post-repackage).
 - Tank screenshot: /tmp/opencode/SIM-tank-2D-final.png
+## HUMAN OVERRIDE: the 7 held films SHIP (2026-11-19, "the right sides all look great, ship em")
+- The human reviewed the decision page (served, held-1118) and elected to ship
+  all 7 rejected-on-pigment films. This is an explicit taste-over-metric waiver,
+  not a gate change: pigment gate stays RED for these 7 by design, and the reds
+  are the recorded waiver evidence (keep 1-50%; landmarks: queen only; holes
+  40/40; idmarks all retained).
+- Reprovenance: blue tang + queen fleet negatives had been overwritten by the
+  s=0.75 repair test - re-filmed via fleet_film_run.py (default balance, so the
+  bytes match the look the human approved), other 5 assembled from surviving
+  fleet negatives with the identical pilot_bake command (boost 1.65 recorded).
