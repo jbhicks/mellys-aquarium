@@ -843,3 +843,32 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Blocked-on-source on both clauses; needs human re-captures (floor: flat
   slab/tile; boulder: closed exterior, single object). Evidence:
   /tmp/opencode/reef07-cand.json, reef07-{hero-cand,yaw*}.png.
+
+## 2026-11-19 — REEF-03: scan de-lighting shipped (WebGL studio, measured)
+
+- **Clause:** "De-light scanned albedo before relighting… do not treat pigment
+  and baked shadow as height." `tuneScanMaterial` now (a) divides out the
+  map's LOW-FREQUENCY luma in-shader — `textureLod(map, vMapUv, 4.0)`, gain
+  clamped 0.45..2.2, renormalised toward each texture's own mean luma (so a
+  dark capture isn't bleached) — and (b) drops albedo-as-height: bumpScale 0
+  (bumpMap kept only for the probe). The old "de-light" was a pow LIFT that
+  brightened the baked shadow and set it as pigment.
+- **Witness law:** shared `scanDelit` uniform, 0 = old law exactly; same
+  same-instant toggle shape as REEF-04's uField. Exposed as `window.__scanDelit`.
+- **Measured (delit_ab.py, fish hidden after a butterfly school swam the
+  sample box — logged as a probe lesson):** 18 scan materials, low-freq spread
+  13-234% per texture (the captures carry a LOT of baked shading). De-lit vs
+  old-law on the 19.2k changed coral px: p5 26 vs 20, p50 92 vs 69, p95 147
+  vs 124 — baked shadows lift, mid-tones rise ~33%, chroma preserved
+  (40 vs 38). Eye: reef reads cleaner and more three-dimensional; brain-coral
+  scans and Pavona keep their form. Evidence /tmp/opencode/delit_{on,off,diff}.png.
+- **Gates:** reef probes IDENTICAL to baseline (165 bodies, bands {1,17,26},
+  junction {1/24/21}, seam n1/4px, floating 0, baseGapMin 0.041, 0 errors);
+  caustic bands unchanged, rock retention top 0.92 vs flank 0.44, 0 clipped;
+  check_all 10/10; production frame healthy. Coral field windows are small
+  (75-125 px) — field/retention on coral stays noise-limited as before, not
+  regressed by this change.
+- **Scope:** studio/live only — the film/bake path never calls tuneScanMaterial,
+  no zip pin, no device art. Remaining REEF-03 clause: hero-asset replacement
+  of low-fidelity fans (art-class, its own batch). Reversal: revert; scanDelit=0
+  reproduces the old look at runtime for any comparison.

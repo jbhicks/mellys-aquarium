@@ -23,7 +23,7 @@ import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
 import { createWater, patchCausticField } from './water.js';
-import { buildCorals, crand, tuneScanMaterial } from './coral.js';
+import { buildCorals, crand, tuneScanMaterial, scanDelit } from './coral.js';
 
 const hud = document.getElementById('hud');
 const URL_PARAMS = new URLSearchParams(location.search);
@@ -91,6 +91,7 @@ if (!BAKE_ID) {
 }
 window.__backdrop = backdrop;
 window.__shared = shared;
+window.__scanDelit = scanDelit; // REEF-03 de-light witness toggle (0 = old law)
 window.__scene = scene;
 window.__camera = camera;
 

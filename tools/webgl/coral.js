@@ -417,19 +417,50 @@ export function cropBelowSand(root, frac) {
 
 // A photogrammetry capture carries its own baked shadow and the turquoise of
 // the water it was shot in. Every scanned surface gets the same treatment.
+// REEF-03 scan de-light law (2026-11-19). Photogrammetric albedo carries the
+// capture's broad shading baked in; the old "de-light" was a pow LIFT, which
+// only brightened the baked shadow and set it as pigment. Real de-light:
+// divide out the LOW-FREQUENCY luma of the map — a mip-4 sample is the
+// capture's broad shading without the grain — renormalised toward the
+// texture's own mean so dark captures are not bleached, and raised to
+// `scanDelit` so 0 restores the previous law EXACTLY (witness toggle, same
+// law shape as REEF-04's uField). Albedo-as-height is banned by the clause:
+// bumpMap stays assigned for the A/B probe but the shipped scale is 0 — relief
+// comes from the scan geometry.
+export const scanDelit = { value: 1.0 };
+
+function mapMeanLuma(map) {
+  const img = map && map.image;
+  if (!img) return 0.42;
+  try {
+    const oc = new OffscreenCanvas(16, 16), cx = oc.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(img, 0, 0, 16, 16);
+    const d = cx.getImageData(0, 0, 16, 16).data;
+    let s = 0;
+    for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    return Math.max(0.05, s / (d.length / 4) / 255);
+  } catch (e) { return 0.42; }
+}
+
 export function tuneScanMaterial(m) {
   if (m.map) {
     m.map.colorSpace = THREE.SRGBColorSpace;
     m.bumpMap = m.map;
-    m.bumpScale = 0.55;
+    m.bumpScale = 0; // clause: pigment is not height; probe may raise it
   }
   m.color.setRGB(1.18, 1.14, 1.28);
   m.roughness = 0.95;
   m.metalness = 0.0;
+  const mean = m.userData.__delitMean || (m.userData.__delitMean = mapMeanLuma(m.map).toFixed(3));
   m.onBeforeCompile = (sh) => {
+    sh.uniforms.scanDelit = scanDelit;
+    if (m.map) sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <common>', '#include <common>\nuniform float scanDelit;');
     sh.fragmentShader = sh.fragmentShader.replace(
       '#include <map_fragment>',
       `#include <map_fragment>
+      ${m.map ? `float _lowL = dot(textureLod(map, vMapUv, 4.0).rgb, vec3(0.299, 0.587, 0.114));
+      diffuseColor.rgb *= pow(clamp(${mean} / max(_lowL, 0.05), 0.45, 2.2), scanDelit);` : ''}
       // de-light the baked capture a little so the sun does the work
       diffuseColor.rgb = pow(diffuseColor.rgb, vec3(0.80)) * 0.94;
       // PSYCHE pass: the capture's water turquoise is kept and PUSHED, not

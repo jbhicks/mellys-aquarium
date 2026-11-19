@@ -92,8 +92,10 @@ intended layers, and no manifest coordinates point at obsolete geometry.
 
 **Priority/status:** M2 / Brain-coral scan hero shipped in v0.25.17; Pavona plate
 replacement is simulator-verified in the v0.25.18 source baseline with device
-deployment pending. Broader material and soft-life work remains gated on each
-small prototype.
+deployment pending. **Scan de-light clause shipped in the WebGL studio
+2026-11-19** (mip-normalised luma de-light + albedo-as-height removed;
+measured, DECISION-LOG). Hero-asset replacement of low-fidelity pieces
+remains — art-class work needing its own small batches.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
@@ -117,9 +119,11 @@ bitmaps or art changes.
 ### Current evidence
 
 Procedural hero corals still use low-sided cylinders, spherical caps, simple
-plates, and recursive branches. Scans vary greatly in source fidelity. Current
-scan treatment uses the albedo image as bump, retains captured lighting, and
-washes/desaturates color to fit the tank. Fan motion rotates an entire mesh.
+plates, and recursive branches. Scans vary greatly in source fidelity. Scan
+treatment (post 2026-11-19): textures are de-lit in-shader (mip-4
+low-frequency luma divided out toward each texture's own mean; witness knob
+`window.__scanDelit`, 0 = the old law); bump is pigment-only for the probe,
+shipped scale 0 — relief is geometric. Fan motion rotates an entire mesh.
 
 ### Implementation shape
 
