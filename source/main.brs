@@ -754,16 +754,18 @@ function turn2MetaFor(key as string) as dynamic
     ' yellow-class 0.8/0.35 as the reviewed default. Small schoolers whip
     ' faster; deep-bodied large fish swing slower and flatter. Missing art
     ' (e.g. milletseed, direct-2d species) still falls back to the v1 flip.
-    ' NOTE the block form: `then _` is NOT legal BrightScript (brs-node compile
-    ' error, measured 2026-11-19) - only the CONDITION may carry a continuation.
-    if key = "anthias" or key = "green_chromis" or key = "hawaiian_sergeant" or _
-       key = "garibaldi_damselfish" or key = "cleaner_wrasse" then
-        return { dur: 0.7, dip: 0.35 }
-    end if
-    if key = "parrotfish" or key = "queen_angelfish" then return { dur: 1.0, dip: 0.28 }
-    if key = "humuhumu" or key = "moorish_idol" or key = "mandarin_fish" then
-        return { dur: 0.9, dip: 0.3 }
-    end if
+    ' One-line ifs (house law): brs-node rejects BOTH `then _` and `or _`
+    ' continuations in if conditions (measured compile crash 2026-11-19).
+    if key = "anthias" then return { dur: 0.7, dip: 0.35 }
+    if key = "green_chromis" then return { dur: 0.7, dip: 0.35 }
+    if key = "hawaiian_sergeant" then return { dur: 0.7, dip: 0.35 }
+    if key = "garibaldi_damselfish" then return { dur: 0.7, dip: 0.35 }
+    if key = "cleaner_wrasse" then return { dur: 0.7, dip: 0.35 }
+    if key = "parrotfish" then return { dur: 1.0, dip: 0.28 }
+    if key = "queen_angelfish" then return { dur: 1.0, dip: 0.28 }
+    if key = "humuhumu" then return { dur: 0.9, dip: 0.3 }
+    if key = "moorish_idol" then return { dur: 0.9, dip: 0.3 }
+    if key = "mandarin_fish" then return { dur: 0.9, dip: 0.3 }
     return { dur: 0.8, dip: 0.35 }
 end function
 
