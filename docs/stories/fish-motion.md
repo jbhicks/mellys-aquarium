@@ -109,7 +109,10 @@ shows stable behavior for repeated turns and interrupted turns.
 
 ## FISH-MOVE-03 — Swim-gait correctness and species-specific propulsion
 
-**Priority/status:** M1 / Ready; begin with diagnosis before changing the wave.
+**Priority/status:** M1 / In progress. Fleet gait diagnosis DONE 2026-11-19 (all 23
+species whip-COM measured tail-ward on production bytes; mandarin 0.49→0.52 at the
+strict mask adjudicated borderline, not reversed — DECISION-LOG). Stroke effort,
+caudal articulation/normals, and the swim↔turn phase snap remain.
 
 ### Viewer story
 

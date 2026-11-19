@@ -597,3 +597,26 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Remainder of REEF-03 (not this batch, named): scan de-lighting (albedo-as-bump
   / retained captured light clause), hero-asset replacement of low-fidelity
   pieces — art-class work needing its own small batches.
+
+## 2026-11-19 — FISH-MOVE-03 diagnosis: gait direction verified fleet-wide (no edits shipped)
+
+- Clause 1 ("inspect every species' gait before changing the wave") done with the
+  calibrated whip-COM instrument (`baked_tail_flutter_probe.py`) on PRODUCTION
+  bytes, all 23 species. The instrument's facing law is film provenance
+  (nose_right hard-set; the area heuristic is diagnostic only — self-suspended
+  since the FLEET-01 census), and the mandarin 5x cell crop eye-check agrees.
+- Legacy lofted fleet (13): whip COM 0.58-0.75 (0=nose, 1=tail) — all tail-ward.
+  Direct-2D fleet (10): nine at 0.54-0.74. **mandarin_fish 0.49 adjudicated
+  borderline, NOT reversed**, three independent readings: (1) a mirrored wave
+  would print at the mirror of the fleet band (<= ~0.35), not at the midpoint;
+  (2) at the stricter alpha-128 mask — which drops the translucent dorsal/
+  pectoral membranes the mandarin genuinely swims with — COM rises to 0.52 and
+  the tail band 0.82 strengthens; (3) tail bands 0.82/0.96 are among the top-4
+  strongest under both masks, and the one strong head-ward band (0.18) sits
+  exactly at the pectoral fan's anatomy.
+- Verdict: no global sign patch (the story's warning clause stands), no per-
+  species re-filming for direction. Remaining FISH-MOVE-03 clauses: stroke
+  effort/amplitude agreement, caudal articulation + normals from deformed
+  positions, swim<->turn one-frame gait snap.
+- Instrument note: default ALPHA=250 is the strict legacy mask; the direct-2D
+  family needs `--alpha 128` (translucent fin edges carry real identity/motion).

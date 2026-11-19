@@ -55,13 +55,13 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-ART-06 | M1 | In progress | Photo accuracy, coherent materials, and efficient sprite resolution — tier-detail clause **measured clean 2026-11-19** (all 22 species at true near/mid/far composite sizes: identity ink reads at every tier, trim candidate waste is the gated animation envelope; DECISION-LOG); remainder: renderer tone chain (emissive share, de-lit albedo) — plan-gated batch |
 | FISH-MOVE-01 | M1 | Done 2026-11-19 (turn2 fleet arc shipped, gate 140/0 + runtime witness) | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
-| FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
+| FISH-MOVE-03 | M1 | In progress | Swim-gait correctness and species-specific propulsion — fleet gait **diagnosis DONE 2026-11-19** (all 23 species whip-COM tail-ward incl. mandarin at strict mask; DECISION-LOG); remaining: stroke effort, caudal articulation/normals, swim↔turn phase snap |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
 | FLEET-01 | M1b | In progress 2026-11-19 (milletseed+spotfin+pyramid+flame done, >=3 small colourful MET; magenta/pink census gap next) | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | DONE | Correct rock dimensions, placement, and contact — option B shipped 2026-11-19: plan clamped 1.6x height (2210→293 u² ground, 62→3 overlap pairs, heights unchanged); integration/silhouette probes re-run before/after (fusing 56→17, underFloor 4→1, seam held n1/4px, floating 0); one new interpenetration found and fixed (rock −23.4 / coral −25.9), see DECISION-LOG |
 | REEF-02 | M2 | Done 2026-11-19 (determinism_check 0px on shipped bytes; lobe hero promoted; anchors gate live) | Coherent layered reef composition and Roku scenery bake |
-| REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
-| REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
+| REEF-03 | M2 | In progress | Coral/rock material fidelity and soft-life movement — soft-life clause **DONE 2026-11-19** (stalk-anchored vertex sway, measured; DECISION-LOG); remainder: scan de-lighting + hero-asset fidelity (art-class batches) |
+| REEF-04 | M2 | In progress | Sand, caustics, shafts, shadows, bubbles, and marine snow — sand repetition clause **measured satisfied 2026-11-19** (seamless 512px tile, no lattice peak, eye-confirmed); caustics/shafts/shadows green per BOARD 2026-11-18; remainder: caustics variant + specular audit rows on BOARD |
 | BAKE-01 | M0 | Done 2026-11-19 (pilot_bake + committed fleet runners = one path) | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done 2026-11-19 (provenance + REPORT ledgers, boost recorded) | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done 2026-11-19 (manifest `tools/artifacts.json`, .gitignore BAKE-03 block, README+AGENTS docs; tooling consolidation deferred by the story's own condition) | Asset storage hygiene and tooling consolidation |
