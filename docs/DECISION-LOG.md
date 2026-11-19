@@ -148,3 +148,21 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   another process - noted; ROKU-04's own lane law). RUNNING :8093/:8665
   servers were NOT restarted (ROKU-04 forbids touching another lane's
   servers); they pick the banners up on their next natural restart.
+- **FLEET-01 slice 2: spotfin promoted to direct-2D (photo route)** —
+  ART CHOICE [A]: the two src photos are the same species; the 11-15 session
+  had already studio-keyed `cut/spotfin.png` from the jacobson (Hawaiian
+  endemic) framing - kept it rather than re-key the messier duplicate.
+  The real defect turned out to be the broken face band + jagged alpha edge
+  of the 3D art (the fish IS round - the census w/h matches the photo).
+  New committed law: `swim.py --turn2` bakes the 5-cell turn2 contract from
+  the flat card (cosine foreshortening + recede shade + pivot-anchored
+  placement + thr-64 repair) and emits a report row; the FLEET GATE ran
+  UNMODIFIED over photo art: spotfin PASSes G1-G6 (widths 96-84-64-35-21,
+  head-on 0.22x, tone 0.964, cycle-band heights, area controls 0.776/1.264
+  rejected). v1 3-cell turn re-minted from the same card so far/mid flashes
+  share the class. Pigment PASS, holes 0, legend row reviewed. swim.py
+  FRAME fixed 100x71 -> 100x73 (stale vs production cell). Report rows land
+  in the OUT dir while art is a candidate (ledger hygiene). Zip re-pinned
+  `3879f9d7…` sha-verified :8093/:8665, compile witness 0 errors,
+  check_all 10/10. FLEET-01 remainder: pyramid butterflyfish (new catalog
+  species arc), chromis/skin depth via SKIN-01.
