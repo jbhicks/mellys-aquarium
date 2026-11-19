@@ -29,6 +29,7 @@ FRAME = {'yellow_tang': (110, 79), 'moorish_idol': (140, 117), 'humuhumu': (115,
          'queen_angelfish': (120, 95),
          'pacific_blue_tang': (110, 80),
          'spotfin': (100, 73),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
+         'flame_angel': (105, 85),      # FLEET-01 red census gap: small deep-bodied angelfish
          'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
 
 TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
@@ -52,6 +53,7 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
+    'flame_angel': style(TAIL),    # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
     # new-v2 species (AI flat-render source): a little more tail amp + flutter than
     # the legacy photo species so the cleaner art doesn't look frozen, but kept
     # conservative because the AI flat-render fins tear if the warp is too strong.

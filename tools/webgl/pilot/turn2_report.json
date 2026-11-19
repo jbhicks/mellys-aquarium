@@ -2276,6 +2276,107 @@
    "scale": 1.0,
    "fit_cap": 1.0,
    "source": "direct-2D flat card (photo route)"
+  },
+  "flame_angel": {
+   "cell": [
+    105,
+    85
+   ],
+   "poses": [
+    {
+     "yaw": 0,
+     "content_wh": [
+      101,
+      52
+     ],
+     "content_bbox_in_cell": [
+      2,
+      17,
+      102,
+      68
+     ],
+     "paste_px": [
+      0,
+      0
+     ]
+    },
+    {
+     "yaw": 22.5,
+     "content_wh": [
+      88,
+      52
+     ],
+     "content_bbox_in_cell": [
+      8,
+      17,
+      95,
+      68
+     ],
+     "paste_px": [
+      7,
+      0
+     ]
+    },
+    {
+     "yaw": 45,
+     "content_wh": [
+      68,
+      51
+     ],
+     "content_bbox_in_cell": [
+      19,
+      17,
+      86,
+      67
+     ],
+     "paste_px": [
+      18,
+      0
+     ]
+    },
+    {
+     "yaw": 67.5,
+     "content_wh": [
+      37,
+      51
+     ],
+     "content_bbox_in_cell": [
+      34,
+      17,
+      70,
+      67
+     ],
+     "paste_px": [
+      34,
+      0
+     ]
+    },
+    {
+     "yaw": 90,
+     "content_wh": [
+      22,
+      51
+     ],
+     "content_bbox_in_cell": [
+      42,
+      17,
+      63,
+      67
+     ],
+     "paste_px": [
+      42,
+      0
+     ]
+    }
+   ],
+   "mirror_exact": true,
+   "pivot_in_cell": [
+    53.43540669856459,
+    41.33971291866029
+   ],
+   "scale": 1.0,
+   "fit_cap": 1.0,
+   "source": "direct-2D flat card (photo route)"
   }
  }
 }

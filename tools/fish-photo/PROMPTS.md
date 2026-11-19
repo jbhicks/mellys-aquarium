@@ -112,3 +112,11 @@ The front flippers have to be clearly separated from the shell, because
    - **Plants:** `./cut_plants.sh`, then `tools/fish-render/scenery/build_scene.py`. Re-run `octopus/octopus.py` afterwards if the fg_right layer changed.
    - **Octopus:** see `octopus/README.md`.
    - **Visitors:** see `visitors/README.md`, then quantize with libimagequant.
+
+## Photo-route species (no prompt)
+
+Later direct-2D admissions skip generation entirely and cut straight from a
+licensed Commons photo: spotfin (Jacobson), milletseed (Irvine), pyramid
+(Zerpe), and 2026-11-19 flame angelfish (März — in-situ, cut with
+`cutout_subject.py --poly`). Provenance per file in [REFERENCES.md](REFERENCES.md)
+and `tools/fish-3d/CREDITS.md`.

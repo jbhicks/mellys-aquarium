@@ -43,7 +43,7 @@ V2 = ('yellow_tang', 'convict_tang', 'achilles_tang', 'humuhumu', 'parrotfish',
       'spotfin', 'moorish_idol', 'raccoon_butterfly', 'ornate_butterfly',
       'saddle_wrasse', 'anthias', 'stripebelly_puffer', 'cleaner_wrasse',
       'garibaldi_damselfish', 'green_chromis', 'hawaiian_sergeant', 'mandarin_fish',
-      'pacific_blue_tang', 'queen_angelfish', 'pyramid_butterfly')
+      'pacific_blue_tang', 'queen_angelfish', 'pyramid_butterfly', 'flame_angel')
 # Species whose swim/v1 art this round re-films under reviewed gates (v0.25.23
 # per-species tang morph round). Their v1 bytes may be dirty during the round;
 # a turn2_ sheet for them would still be a leak (only '', 'turn_' allowed).

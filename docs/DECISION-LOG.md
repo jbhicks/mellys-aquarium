@@ -200,3 +200,63 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   `a2.cells` records only PAINTED cells, so a skip is frame quantization of
   the smoothstep's narrow yaw-90 window, not wrong art (the arc still closes
   the full 180 deg; dur traces all match meta). Verdict: fleet art-live.
+
+## 2026-11-19 — FLEET-01 batch: flame angelfish (`flame_angel`) admitted [22nd species]
+
+- **Species choice (red-census gap closer)** — flame angelfish *Centropyge
+  loricula*, the palette story's first-named Hawaii-plausible gap species
+  (red 2.8% want 4 in the story methodology). [A] Chosen over clown wrasse
+  because the angelfish is unmistakable in silhouette even at 100 px.
+- **AI generation was dead this session** (OpenCode-provider image key
+  expired; zai/glm-image rejects input images) — logged so the human knows a
+  key renewal in the OpenCode Console is the fix, and that this batch is
+  fully photo-routed regardless.
+- **Photo scouting (Commons category + search, licenses via extmetadata)** —
+  every *C. loricula* frame is in-situ rubble: Gratwicke CC BY 2.0 (fish in
+  gorgonian, contact), März 3699x2466 (3/4 view - breaks flat-profile law),
+  Karner CC BY 2.0 (tilted + second fish), Hal x2 (contact/left-facing),
+  Toronto zoo (cluttered). Adopted [A] March 2010 side profile (CC BY 2.0,
+  3071x1728) despite the red-rubble continuum: it is the only complete,
+  level, right-facing full profile found.
+- **New tool: anatomical-mask matte** (`tools/fish-photo/cutout_subject.py`,
+  committed) — the story's suggested "explicit anatomical mask" simpler path.
+  `--poly` mode: polygons traced on a 100 px overlay grid (stored beside the
+  photo as `flame_angel_maerz.polys.json`, provenance law), intersected with
+  dilated chroma (iter 1; iter 3 bridged onto rock), fill holes, core-filter
+  (erosion-80 touch), drop components <5% of body. Two real bugs fixed with
+  evidence: `Image.new((w,h))` vs `shape[:2]` swap; `fish = ~isin(small)`
+  flipping background to foreground (must be `fish &= ~isin`). Interior colour
+  untouched - gates judge real photo pixels.
+- **Trace iteration** [A]: belly points tightened once, then RESTORED after
+  zooming proved the gray band under the belly is bokeh rock-shadow behind a
+  translucent anal fringe, not fin (removing it ate real fringe); nose points
+  tightened 28-36 px. Final cut: single component, 2588x1337, 60% opaque.
+- **Art gates (production bytes, promoted from the verified candidate)**:
+  swim 24f + v1 turn + turn2 baked via `swim.py --turn2` at cell (105,85),
+  TAIL gait. `turn2_check` GATE: PASS across the fleet - flame tone 0.969,
+  foreshortening widths [101,88,68,37,22] (head-on 0.22x), gait-cycle pose0
+  control, L/R mirror byte-exact, holes 0 both sides, leak control PASS
+  (V2 tuple now 21 species, sheets staged first). `pigment_gate` OK.
+  `check_all` 9/10 - zip-art FAIL is pure ordering (pinned zip predates the
+  art; goes green at the re-pin below, not waived).
+- **Legend + motion review**: fleet legend regenerated (22 rows, flame row
+  faces right, cruise frame shows red body + black barring + violet fringe;
+  the brownish tail over dark bg is honest to the ref's translucent fin);
+  gait GIF + filmstrip reviewed - tail-driven wave, body rigid, no shear.
+  Fish content 101x51 px: flattest fleet member, honest to the photograph.
+- **Runtime registration** [A]: catalog entry (small red angelfish: group
+  [1,2], speed [30,48], weight 7, size 1, band [0.20,0.65], prey, curious
+  0.5, coral-omnivore diet), `maxLiveSpecies` 21->22 (+2 art classes ~1.7 MB
+  decoded, headroom orders above), turn2_check V2 tuple + ROUND_REVIEWED +
+  fleet-legend SP list updated, PHOTO_ALIAS `flame_angel`->`flame_angel_maerz`.
+- **Colour census A/B (same method both sides, all frames, alpha>0.25 body
+  px, sat<0.15 split dark/grey)** - 21 sp vs 22 sp fleet totals:
+  red 1.9% -> 3.9% (+2.0 pts; story target 4% effectively met), yellow/orange
+  39.9->39.6 (flame's orange flank lands in-both-bucket, as expected), green
+  10.5->10.1, magenta/pink 1.8->2.0 (violet fringe counts blue/violet 2.7->2.8).
+  NB: absolute percentages differ from the story's earlier census (frame and
+  bucket boundaries not identical); the before/after delta above is the
+  comparable number. Remaining gaps for a future batch: magenta/pink (want 5),
+  cyan/blue already >=12 by this census.
+- Provenance recorded: CREDITS.md row + flame section (adopted + scouted-
+  rejected refs), REFERENCES.md table, PROMPTS.md photo-route note.

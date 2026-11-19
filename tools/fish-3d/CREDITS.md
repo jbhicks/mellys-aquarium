@@ -12,11 +12,31 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Spotfin reference photo, current (`tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg`, adopted 2026-11-14 v0.25.24) | [Commons: "Chaetodon ocellatus 325258505.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus_325258505.jpg) — photograph by Pauline Walsh Jacobson (iNaturalist / GBIF reviewed) | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Milletseed butterflyfish reference (`tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`, adopted 2026-11-15; first **Hawaiian-endemic** direct-2D candidate) | [Commons: "Chaetodon miliaris 502143413.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_miliaris_502143413.jpg) — photograph by Thomas Irvine | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Pyramid butterflyfish reference (`tools/fish-photo/src/pyramid_butterflyfish_zerpe.jpg`, adopted 2026-11-16; taxon corrected from the palette story's mis-ID "*Chaetodon auriga*") | [Commons: "Pyramid butterflyfish (Hemitaurichthys polylepis) (49605552652).jpg"](https://commons.wikimedia.org/wiki/File:Pyramid_butterflyfish_(Hemitaurichthys_polylepis)_(49605552652).jpg) — photograph by Rickard Zerpe, Raja Ampat (the species is Hawaiian as well; the Hawaiian PMNM frames could not be isolated cleanly) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Flame angelfish reference (`tools/fish-photo/src/flame_angel_maerz.jpg` + `flame_angel_maerz.polys.json`, adopted 2026-11-19; closes the fleet red-census gap) | [Commons: "Centropyge loricula, 2010.jpg"](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) — photograph by Andreas März | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Spotfin reference photo, superseded (`tools/fish-photo/src/spotfin_butterflyfish.jpg`, gate photo 2026-11-11 - 2026-11-14; the earlier NOAA PD candidate was rejected by mask measurement - reef sprawl) | [Commons: "Chaetodon ocellatus, Cuba"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus,_Cuba.jpg) — photograph by Fernando Herranz Martín, Animalandia (Educa Madrid) image 5096 | [GPL](http://www.gnu.org/licenses/gpl.html) |
 | WebGL reef kit (15 low-poly corals, rocks, arch, fans) - **no longer used**: the cartoon foreground was dropped, and the reef is now the procedural coral kit in `main.js` plus the photogrammetry scan | [Polyfork — Coral Reef kit](https://polyfork.dev/kit/coral-reef-a7128a) (e.g. reef-swim-through-arch-648930, encrusted-reef-boulder-972d95, staghorn-coral-422d23) | Polyfork Free — commercial use, attribution not required, no redistribution of raw files (hotlink only) |
 | Scanned boulders (Poly Haven `rock_09` 2K glTF + textures, Git-ignored like the fish GLBs) | [Poly Haven — Rock 09](https://polyhaven.com/a/rock_09) by Jenelle van Heerden | [CC0](https://polyhaven.com/license) |
 | Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Scallop shells for the WebGL reef (Argopecten gibbus, PRI 50125; decimated to 18k faces, 18 clones laid out on the sand; Git-ignored) | [Sketchfab: "Argopecten gibbus (PRI 50125)" by Digital Atlas of Ancient Life](https://sketchfab.com/3d-models/argopecten-gibbus-pri-50125-ae909c439e2c42d9a8cce8196513ec9d) | [CC0 Public Domain](http://creativecommons.org/publicdomain/zero/1.0/) |
+
+## Flame angelfish (adopted 2026-11-19, FLEET-01 red-census gap)
+
+**Adopted:** [Commons: "Centropyge loricula, 2010.jpg"](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg)
+— Andreas März, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 3071×1728.
+This is an **in-situ** photo (red rubble continuum), so neither the plane keyer
+(`cutout.py`) nor pure chroma keying survived it: the fish is chromatically
+continuous with its background. The shipped cut is the **anatomical-mask** path:
+three polygons (disc, tail, ventral fin) traced on a 100 px overlay grid, stored
+as `flame_angel_maerz.polys.json` next to the photo (provenance law), intersected
+with a dilated chroma matte by `cutout_subject.py --poly`, then core-filtered
+(erosion-80 touch + <5% speck drop). Interior colour is untouched photo pixels —
+the pigment and tone gates judge the real photograph (tone 0.969).
+Scouted-rejected refs (2026-11-19): Gratwicke CC BY 2.0 (fish in gorgonian,
+contact), März 3699×2466 (3/4 view breaks the flat-profile law), Karner CC BY 2.0
+(tilted + other fish in frame), Hal ×2 (contact / left-facing), Toronto zoo
+(cluttered tank). The single-component cut bakes 101×51 px content — the
+flattest fleet member, honest to the 2010 photograph; the translucent tail over
+dark background reads brownish, which is how the fin actually looks in the ref.
 
 ## Spotfin reference lineage (adopted 2026-11-14, v0.25.24)
 

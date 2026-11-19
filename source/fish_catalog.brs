@@ -87,6 +87,11 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
         { name: "pyramid butterfly", file: "pyramid_butterfly", group: [2, 4], speed: [40, 60], weight: 8,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.45, school: 0.5, band: [0.15, 0.60], curious: 0.35, diet: "planktivore / coral omnivore" },
+        ' Flame angelfish 2026-11-19 (FLEET-01): closes the red census gap
+        ' (2.8% -> target 4%). Small deep-bodied angelfish, mid-water near
+        ' structure, like the queen but faster and shyer.
+        { name: "flame angelfish", file: "flame_angel", group: [1, 2], speed: [30, 48], weight: 7,
+          size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.4, school: 0.1, band: [0.20, 0.65], curious: 0.5, diet: "omnivore (algae, coral tunicates)" },
         { name: "hawaiian sergeant", file: "hawaiian_sergeant", group: [3, 6], speed: [40, 65], weight: 9,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.35, school: 0.9, band: [0.12, 0.58], curious: 0.25, diet: "planktivore" },
         { name: "green chromis", file: "green_chromis", group: [4, 8], speed: [45, 70], weight: 10,
@@ -108,7 +113,7 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 21
+    return 22
 end function
 
 

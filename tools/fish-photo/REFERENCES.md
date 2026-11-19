@@ -136,6 +136,22 @@ case).
 |---|---|---|---|---|
 | `milletseed_butterflyfish_irvine.jpg` | [Chaetodon miliaris 502143413.jpg](https://commons.wikimedia.org/wiki/File:Chaetodon_miliaris_502143413.jpg) | CC BY 4.0 | Thomas Irvine | adopted 2026-11-15: flat blue background, complete silhouette, 1500×976 crop (from 2048×1463) |
 
+## Flame angelfish (2026-11-19, `tools/fish-photo/src/flame_angel_maerz.jpg`)
+
+FLEET-01 red-census gap closer (*Centropyge loricula* — Hawaii-plausible, the
+palette story's named first target). Commons category survey (14 files): every
+frame is in-situ rubble — Gratwicke (fish in gorgonian, contact), März 3699×2466
+(3/4 view), Karner (tilted, second fish in frame), Hal ×2 (contact/left-facing),
+Toronto zoo (cluttered tank). Adopted the März 2010 side profile anyway — the
+cleanest full-profile frame found — and cut it with the new **anatomical-mask**
+matte (`cutout_subject.py --poly`; polygons in `flame_angel_maerz.polys.json`,
+traced on a 100 px overlay grid). Cut 2588×1337, single component, 60% opaque;
+turn2 gate tone 0.969, widths [101,88,68,37,22].
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `flame_angel_maerz.jpg` | [Centropyge loricula, 2010.jpg](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) | CC BY 2.0 | Andreas März | adopted 2026-11-19: 3071×1728 in-situ side profile on red rubble; chroma-continuous subject, hence the `--poly` mask route (see `tools/fish-3d/CREDITS.md` flame section) |
+
 ## Rare visitors (v0.17.0, `tools/fish-photo/visitors/src/`)
 
 These titles were recorded when the visitors were made (`visitors/README.md`), so they are certain.
