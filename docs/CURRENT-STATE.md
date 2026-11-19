@@ -1,5 +1,32 @@
 # Current state — handoff for a session move
 
+## Update 2026-11-18 evening (supersedes stale bits below; full log: `docs/AUTONOMOUS-2026-11-18.md`)
+
+- **Studio grade shipped to `main` (WebGL side only):** FISH_SAT 1.65 vivid
+  grade, certified (sat 0.754, 96% cool, zone census + witness matrix green).
+  Bake/device art hard-guarded at 1.0 — channel pixels unchanged.
+- **Bake-path shader regression FOUND + FIXED (54ce862):** the grade injection
+  emitted the int literal `1` in the bake branch — invalid GLSL overload — so
+  the fish silently vanished from every bake/film page since the grade commit.
+  Fixed with a quoted float; fleet smoke 20/20 species rendering fish-present
+  on the film channel, zero shader errors.
+- **Achilles face (WebGL/GLB side):** CAND5 UV re-fit is evidence-complete on
+  studio AND bake paths (amber eye-ring 0 → 74/87 px); promotion (GLB swap →
+  sheet re-film → fleet legend) awaits the human's sign-off. Nothing deployed.
+- **Sim (brs) zips are now pinned to committed bytes:** the 15:54 build had
+  packaged UNCOMMITTED 2D-render achilles sheets; rebuilt from a HEAD
+  worktree (human request). `zip_verify_art` exit-1 is currently the *correct*
+  state — it flags exactly those two uncommitted sheets. The uncommitted 2D
+  art (species.py eye edit + re-film) is a measured gate regression (holes
+  dust x24, head-ink 127→59%, band 231→37%) — human's call to refine/revert;
+  files left untouched.
+- Expected-red stages right now: `facing` (retired, deliberate), `zip-art`
+  (pin-to-committed-bytes signal above). Quick battery otherwise 10/10 with
+  `.venv/bin/python tools/check_all.py` (system python lacks PIL — gates run
+  in the venv).
+
+---
+
 Last updated 2026-11-17. Read
 [`docs/AGENT-RUNBOOK.md`](AGENT-RUNBOOK.md) first: it explains how the
 implementation sub-agent is run, which gates must pass, and how the Roku is
