@@ -114,3 +114,18 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   decision worth its own witnessed batch. Pin: sim zip `291eb7a7…` after the
   milletseed promotion (compile witness clean, sha-verified :8093/:8665,
   check_all 10/10 incl. zip-art re-greened).
+- **FISH-ART-03 closed via motion soak** — 20-species 24-frame GIF built from
+  the SHIPPED bytes (/tmp/opencode/FLEET-motion-24f.gif); reviewed at opposite
+  stroke phases: no enclosed holes, no clipping, no alpha pop, tone stable
+  across the cycle, milletseed photo art and toned greens verified in motion.
+- **REEF-02 closed (blocker was stale)** — `determinism_check` builds shipped
+  `mid_reef.png` at 0 px / delta 0 (the story's 16da1685 pin predates the
+  v0.25.27 asset swap); lobe hero is production (`821e2c4` + `a92d880`);
+  plant cutouts shipped; reef-anchors gate runs in check_all quick. Remaining
+  acceptance is taste + device witness, both separate standing items.
+- **SKIN-01 parked (collision, not blocked)** — its edit surface is
+  `tools/fish-render/species.py`, which carries an UNCOMMITTED achilles
+  gill/mouth re-author (plausibly a lapsed session's WIP - it postdates the
+  census). Committing mine would bundle an unreviewed file; the polite move
+  is to review/ship that diff as its own batch first. Logged for the human:
+  it exists and looks deliberate (real-photo gill band + chin, CAND5 law).
