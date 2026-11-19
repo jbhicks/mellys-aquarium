@@ -41,3 +41,33 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   unchanged) - art-missing species (milletseed) fall back to v1 safely.
   Garibaldi pilot: turn-vs-cruise lum ratio 1.00 (was 0.62). Follow-up debt
   logged: v1 turn art stays un-graded for the fallback path (milletseed only).
+- **TURN-03 fleet turn2 SHIPPED (gate PASS 140/0)** — 19 species now carry
+  grade-matched 5-pose turn sheets; seam ratio (measured pose0 vs the same
+  fish's swim cell) 0.87-0.97 across the fleet vs 0.58-0.62 on the old v1
+  art. Gate law changes made **[A]** (measured, not tasted):
+  (1) `close_sheet_holes` gained a `thr` param and the turn2 bake calls it
+      `thr=64` — G3's LOW=64 law counts soft membrane px as dust; the repair
+      now sees exactly what the gate sees (all 1-5px dust cleared);
+  (2) report bboxes recorded POST-repair at alpha>64 (was pre-repair >8, the
+      "stale art vs report" FAILs were the gate and the bake disagreeing on
+      what "content" means, not stale art);
+  (3) G5 bands reworked species-adaptive vs the 19-species swim-cycle census
+      (widths must shrink 0->3 hard; yaw-90 pectoral fan allowed to pose3+15%
+      of body length, fleet max measured 6%; head-on <=0.75x broadside, fleet
+      max 0.53; heights inside [0.85x pose0, pose0+3] and pose0 inside the
+      species' OWN 24-frame cycle -3/+2px - turn rig films at 25% amplitude,
+      flatter body = up to 3px shorter than the swim cycle floor);
+  (4) G5 scale control moved from height-ratio to content-AREA/actual-ratio
+      (height bands on a 40px fish cannot reject a 10% scale error; area
+      scales f^2 and controls 0.88/1.12 now measure 0.77-0.79 and 1.25-1.28
+      fleet-wide - clean margins, the old absolute-band blindness is gone).
+  Tone NOTEs reviewed, not waived: anthias 0.870 / cleaner 0.880 /
+  green_chromis 0.917 / moorish+saddle 0.918 are all inside the [0.85,1.07]
+      G6 law; head-on cells show less lit flank than the broadside - content
+      geometry, not a seam (human's defect was a 38% tone jump; fleet worst
+      now 13% and only for the two smallest dark fish).
+  Full-fleet turn2 cache worst case: 5.27 MB decoded (vs ~6.5 MB ledger
+  estimate). Milletseed intentionally stays on the v1 flip until the
+  direct-2D turn route (FLEET-01) ships. Unrelated WIP left untouched in the
+  tree: `tools/fish-render/species.py` achilles gill/mouth re-author (that
+  is SKIN-01 territory - to be reviewed as its own arc).

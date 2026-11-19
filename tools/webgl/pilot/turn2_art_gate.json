@@ -6,22 +6,26 @@
     110,
     79
    ],
-   "tone_ratio": 0.97,
+   "tone_ratio": 0.971,
    "pose0_vs_swim0": {
     "wh": [
      102,
      71
     ],
-    "area": 4452,
+    "area": 4451,
     "swim_wh": [
      95,
      76
     ],
-    "swim_area": 4303
+    "swim_area": 4305
    },
    "pose0_swim0_height_ratio": 0.934,
    "pose0_swim0_height_px": [
     71,
+    76
+   ],
+   "swim_cycle_height_px": [
+    73,
     76
    ],
    "pivot_in_cell": [
@@ -31,12 +35,352 @@
    "scale": 0.08505,
    "fit_cap": 0.9704
   },
+  "convict_tang": {
+   "cell": [
+    100,
+    49
+   ],
+   "tone_ratio": 0.949,
+   "pose0_vs_swim0": {
+    "wh": [
+     95,
+     43
+    ],
+    "area": 2706,
+    "swim_wh": [
+     87,
+     44
+    ],
+    "swim_area": 2514
+   },
+   "pose0_swim0_height_ratio": 0.977,
+   "pose0_swim0_height_px": [
+    43,
+    44
+   ],
+   "swim_cycle_height_px": [
+    44,
+    46
+   ],
+   "pivot_in_cell": [
+    50.43,
+    24.54
+   ],
+   "scale": 0.08656,
+   "fit_cap": 0.9851
+  },
+  "achilles_tang": {
+   "cell": [
+    110,
+    79
+   ],
+   "tone_ratio": 0.932,
+   "pose0_vs_swim0": {
+    "wh": [
+     101,
+     71
+    ],
+    "area": 4578,
+    "swim_wh": [
+     95,
+     76
+    ],
+    "swim_area": 4475
+   },
+   "pose0_swim0_height_ratio": 0.934,
+   "pose0_swim0_height_px": [
+    71,
+    76
+   ],
+   "swim_cycle_height_px": [
+    73,
+    76
+   ],
+   "pivot_in_cell": [
+    55.79,
+    39.54
+   ],
+   "scale": 0.07856,
+   "fit_cap": 0.9655
+  },
+  "humuhumu": {
+   "cell": [
+    115,
+    66
+   ],
+   "tone_ratio": 0.965,
+   "pose0_vs_swim0": {
+    "wh": [
+     110,
+     53
+    ],
+    "area": 3452,
+    "swim_wh": [
+     107,
+     57
+    ],
+    "swim_area": 3760
+   },
+   "pose0_swim0_height_ratio": 0.93,
+   "pose0_swim0_height_px": [
+    53,
+    57
+   ],
+   "swim_cycle_height_px": [
+    56,
+    58
+   ],
+   "pivot_in_cell": [
+    58.39,
+    33.5
+   ],
+   "scale": 0.09944,
+   "fit_cap": 0.9416
+  },
+  "parrotfish": {
+   "cell": [
+    150,
+    70
+   ],
+   "tone_ratio": 0.951,
+   "pose0_vs_swim0": {
+    "wh": [
+     141,
+     57
+    ],
+    "area": 4252,
+    "swim_wh": [
+     129,
+     61
+    ],
+    "swim_area": 4268
+   },
+   "pose0_swim0_height_ratio": 0.934,
+   "pose0_swim0_height_px": [
+    57,
+    61
+   ],
+   "swim_cycle_height_px": [
+    59,
+    62
+   ],
+   "pivot_in_cell": [
+    76.04,
+    34.2
+   ],
+   "scale": 0.09427,
+   "fit_cap": 0.9704
+  },
+  "spotfin": {
+   "cell": [
+    100,
+    73
+   ],
+   "tone_ratio": 0.942,
+   "pose0_vs_swim0": {
+    "wh": [
+     95,
+     65
+    ],
+    "area": 3934,
+    "swim_wh": [
+     85,
+     66
+    ],
+    "swim_area": 3574
+   },
+   "pose0_swim0_height_ratio": 0.985,
+   "pose0_swim0_height_px": [
+    65,
+    66
+   ],
+   "swim_cycle_height_px": [
+    64,
+    67
+   ],
+   "pivot_in_cell": [
+    50.45,
+    36.77
+   ],
+   "scale": 0.09083,
+   "fit_cap": 0.99
+  },
+  "moorish_idol": {
+   "cell": [
+    140,
+    117
+   ],
+   "tone_ratio": 0.918,
+   "pose0_vs_swim0": {
+    "wh": [
+     135,
+     109
+    ],
+    "area": 7794,
+    "swim_wh": [
+     124,
+     108
+    ],
+    "swim_area": 7436
+   },
+   "pose0_swim0_height_ratio": 1.009,
+   "pose0_swim0_height_px": [
+    109,
+    108
+   ],
+   "swim_cycle_height_px": [
+    107,
+    111
+   ],
+   "pivot_in_cell": [
+    70.42,
+    59.27
+   ],
+   "scale": 0.14061,
+   "fit_cap": 0.9752
+  },
+  "raccoon_butterfly": {
+   "cell": [
+    105,
+    90
+   ],
+   "tone_ratio": 0.931,
+   "pose0_vs_swim0": {
+    "wh": [
+     101,
+     83
+    ],
+    "area": 5702,
+    "swim_wh": [
+     91,
+     85
+    ],
+    "swim_area": 4972
+   },
+   "pose0_swim0_height_ratio": 0.976,
+   "pose0_swim0_height_px": [
+    83,
+    85
+   ],
+   "swim_cycle_height_px": [
+    84,
+    85
+   ],
+   "pivot_in_cell": [
+    53.11,
+    45.1
+   ],
+   "scale": 0.10145,
+   "fit_cap": 1.0
+  },
+  "ornate_butterfly": {
+   "cell": [
+    100,
+    69
+   ],
+   "tone_ratio": 0.952,
+   "pose0_vs_swim0": {
+    "wh": [
+     97,
+     65
+    ],
+    "area": 4516,
+    "swim_wh": [
+     86,
+     63
+    ],
+    "swim_area": 3906
+   },
+   "pose0_swim0_height_ratio": 1.032,
+   "pose0_swim0_height_px": [
+    65,
+    63
+   ],
+   "swim_cycle_height_px": [
+    62,
+    65
+   ],
+   "pivot_in_cell": [
+    50.55,
+    34.6
+   ],
+   "scale": 0.1002,
+   "fit_cap": 0.995
+  },
+  "saddle_wrasse": {
+   "cell": [
+    130,
+    46
+   ],
+   "tone_ratio": 0.918,
+   "pose0_vs_swim0": {
+    "wh": [
+     122,
+     39
+    ],
+    "area": 3185,
+    "swim_wh": [
+     114,
+     41
+    ],
+    "swim_area": 3168
+   },
+   "pose0_swim0_height_ratio": 0.951,
+   "pose0_swim0_height_px": [
+    39,
+    41
+   ],
+   "swim_cycle_height_px": [
+    41,
+    43
+   ],
+   "pivot_in_cell": [
+    65.89,
+    22.79
+   ],
+   "scale": 0.10486,
+   "fit_cap": 0.9704
+  },
+  "anthias": {
+   "cell": [
+    75,
+    53
+   ],
+   "tone_ratio": 0.87,
+   "pose0_vs_swim0": {
+    "wh": [
+     71,
+     44
+    ],
+    "area": 1213,
+    "swim_wh": [
+     64,
+     47
+    ],
+    "swim_area": 1264
+   },
+   "pose0_swim0_height_ratio": 0.936,
+   "pose0_swim0_height_px": [
+    44,
+    47
+   ],
+   "swim_cycle_height_px": [
+    46,
+    48
+   ],
+   "pivot_in_cell": [
+    38.02,
+    26.22
+   ],
+   "scale": 0.09422,
+   "fit_cap": 0.995
+  },
   "stripebelly_puffer": {
    "cell": [
     120,
     60
    ],
-   "tone_ratio": 0.933,
+   "tone_ratio": 0.934,
    "pose0_vs_swim0": {
     "wh": [
      117,
@@ -44,22 +388,264 @@
     ],
     "area": 3629,
     "swim_wh": [
-     112,
+     113,
      54
     ],
-    "swim_area": 3815
+    "swim_area": 3843
    },
    "pose0_swim0_height_ratio": 0.981,
    "pose0_swim0_height_px": [
     53,
     54
    ],
+   "swim_cycle_height_px": [
+    53,
+    55
+   ],
    "pivot_in_cell": [
-    60.78,
+    60.79,
     30.59
    ],
-   "scale": 0.13079,
-   "fit_cap": 0.9559
+   "scale": 0.13089,
+   "fit_cap": 0.9511
+  },
+  "cleaner_wrasse": {
+   "cell": [
+    100,
+    31
+   ],
+   "tone_ratio": 0.88,
+   "pose0_vs_swim0": {
+    "wh": [
+     97,
+     25
+    ],
+    "area": 1670,
+    "swim_wh": [
+     86,
+     25
+    ],
+    "swim_area": 1548
+   },
+   "pose0_swim0_height_ratio": 1.0,
+   "pose0_swim0_height_px": [
+    25,
+    25
+   ],
+   "swim_cycle_height_px": [
+    25,
+    27
+   ],
+   "pivot_in_cell": [
+    50.44,
+    15.56
+   ],
+   "scale": 0.12453,
+   "fit_cap": 1.0
+  },
+  "garibaldi_damselfish": {
+   "cell": [
+    110,
+    80
+   ],
+   "tone_ratio": 0.952,
+   "pose0_vs_swim0": {
+    "wh": [
+     106,
+     72
+    ],
+    "area": 4602,
+    "swim_wh": [
+     96,
+     76
+    ],
+    "swim_area": 4346
+   },
+   "pose0_swim0_height_ratio": 0.947,
+   "pose0_swim0_height_px": [
+    72,
+    76
+   ],
+   "swim_cycle_height_px": [
+    74,
+    76
+   ],
+   "pivot_in_cell": [
+    55.67,
+    39.38
+   ],
+   "scale": 0.10271,
+   "fit_cap": 0.9851
+  },
+  "green_chromis": {
+   "cell": [
+    80,
+    47
+   ],
+   "tone_ratio": 0.917,
+   "pose0_vs_swim0": {
+    "wh": [
+     77,
+     42
+    ],
+    "area": 1871,
+    "swim_wh": [
+     68,
+     43
+    ],
+    "swim_area": 1720
+   },
+   "pose0_swim0_height_ratio": 0.977,
+   "pose0_swim0_height_px": [
+    42,
+    43
+   ],
+   "swim_cycle_height_px": [
+    43,
+    44
+   ],
+   "pivot_in_cell": [
+    40.22,
+    22.95
+   ],
+   "scale": 0.11019,
+   "fit_cap": 1.0
+  },
+  "hawaiian_sergeant": {
+   "cell": [
+    100,
+    45
+   ],
+   "tone_ratio": 0.951,
+   "pose0_vs_swim0": {
+    "wh": [
+     97,
+     39
+    ],
+    "area": 2586,
+    "swim_wh": [
+     86,
+     41
+    ],
+    "swim_area": 2422
+   },
+   "pose0_swim0_height_ratio": 0.951,
+   "pose0_swim0_height_px": [
+    39,
+    41
+   ],
+   "swim_cycle_height_px": [
+    41,
+    42
+   ],
+   "pivot_in_cell": [
+    50.41,
+    22.09
+   ],
+   "scale": 0.11751,
+   "fit_cap": 1.0
+  },
+  "mandarin_fish": {
+   "cell": [
+    80,
+    57
+   ],
+   "tone_ratio": 0.923,
+   "pose0_vs_swim0": {
+    "wh": [
+     78,
+     51
+    ],
+    "area": 2073,
+    "swim_wh": [
+     69,
+     53
+    ],
+    "swim_area": 1972
+   },
+   "pose0_swim0_height_ratio": 0.962,
+   "pose0_swim0_height_px": [
+    51,
+    53
+   ],
+   "swim_cycle_height_px": [
+    52,
+    54
+   ],
+   "pivot_in_cell": [
+    40.43,
+    27.57
+   ],
+   "scale": 0.12422,
+   "fit_cap": 1.0
+  },
+  "pacific_blue_tang": {
+   "cell": [
+    110,
+    62
+   ],
+   "tone_ratio": 0.935,
+   "pose0_vs_swim0": {
+    "wh": [
+     105,
+     54
+    ],
+    "area": 3951,
+    "swim_wh": [
+     95,
+     57
+    ],
+    "swim_area": 3836
+   },
+   "pose0_swim0_height_ratio": 0.947,
+   "pose0_swim0_height_px": [
+    54,
+    57
+   ],
+   "swim_cycle_height_px": [
+    57,
+    59
+   ],
+   "pivot_in_cell": [
+    55.64,
+    30.13
+   ],
+   "scale": 0.09152,
+   "fit_cap": 0.9851
+  },
+  "queen_angelfish": {
+   "cell": [
+    120,
+    76
+   ],
+   "tone_ratio": 0.923,
+   "pose0_vs_swim0": {
+    "wh": [
+     117,
+     70
+    ],
+    "area": 4957,
+    "swim_wh": [
+     104,
+     66
+    ],
+    "swim_area": 4638
+   },
+   "pose0_swim0_height_ratio": 1.061,
+   "pose0_swim0_height_px": [
+    70,
+    66
+   ],
+   "swim_cycle_height_px": [
+    65,
+    70
+   ],
+   "pivot_in_cell": [
+    60.47,
+    39.05
+   ],
+   "scale": 0.10549,
+   "fit_cap": 0.9801
   }
  }
 }

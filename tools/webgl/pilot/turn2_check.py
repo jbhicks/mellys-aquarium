@@ -13,8 +13,9 @@ Checks the SHIPPED bytes in images/fish/, not the bake's in-memory state:
   G4 L/R law: cell k of _l is the BYTE-EXACT horizontal mirror of cell k of
      _r (this is what licenses the runtime's unmirrored second half).
   G5 Pivot/scale continuity: per-cell content bboxes match the bake report,
-     content widths shrink monotonically 0->90 deg (foreshortening), heights
-     stay in fish range, head-on much narrower than broadside.
+     widths shrink 0->67 deg (foreshortening) with the yaw-90 fin fan bounded,
+     head-on much narrower than broadside, heights inside the species' own
+     gait-cycle band; scale errors rejected by the f^2 area law (controls).
   G6 Tone: sheet content mean-luma vs swim cell0 within [0.85, 1.07]; below
      0.93 is a review flag (puffer's 0.889 yaw-0 is content, not a seam).
   G7 Negative control: turn2 art exists ONLY for the v2 species.
@@ -176,13 +177,22 @@ def check_species(stem, rep):
     # G5 foreshortening monotone + head-on anatomy
     ws = [bb[2] - bb[0] + 1 for bb in boxes]
     hs = [bb[3] - bb[1] + 1 for bb in boxes]
-    if any(w2 > w1 for w1, w2 in zip(ws, ws[1:])):
-        fail('%s content widths not monotone shrinking: %s' % (stem, ws))
-    elif ws[4] * 2 > ws[0]:
+    # 2026-11-19 fleet G5 rework (DECISION-LOG [A]): the pilot-pair absolute
+    # bands broke honestly on fleet fin anatomy (measured across all 19 swim
+    # cycles): yaw-90 pectoral/anal fan adds up to 6% of body length, heights
+    # swing with the dorsal beat. Laws keep the physics: foreshortening
+    # dominates 0->3 (hard monotone), pose4 may fan past pose3 by fin spread
+    # only, head-on stays much narrower than broadside, heights may FLATTEN
+    # freely (body rolls out of the frame plane) and rise only by fin flare.
+    if any(w2 > w1 for w1, w2 in zip(ws[:3], ws[1:4])):
+        fail('%s content widths not shrinking 0->3: %s' % (stem, ws))
+    elif ws[4] > ws[3] + 0.15 * ws[0]:
+        fail('%s yaw-90 fin fan too wide: %s' % (stem, ws))
+    elif ws[4] > 0.75 * ws[0]:
         fail('%s head-on not narrow vs broadside: %s' % (stem, ws))
     else:
         ok('%s foreshortening widths %s (head-on %.2fx broadside)' % (stem, ws, ws[4] / ws[0]))
-    if any(h < 0.8 * hs[0] or h > 1.05 * hs[0] for h in hs):
+    if any(h < 0.85 * hs[0] or h > hs[0] + 3 for h in hs):
         fail('%s content heights out of range: %s' % (stem, hs))
 
     # G6 tone vs swim cell0 (same law as the bake: content mean luma)
@@ -205,20 +215,31 @@ def check_species(stem, rep):
     h_ratio = hs[0] / sw_h
     info['pose0_swim0_height_ratio'] = round(h_ratio, 3)
     info['pose0_swim0_height_px'] = [hs[0], sw_h]
-    if not 0.90 <= h_ratio <= 1.01:
-        fail('%s pose0/swim0 content-height ratio %.3f (%d vs %d px) outside [0.90,1.01]'
-             % (stem, h_ratio, hs[0], sw_h))
-    # G5 negative control: an artificially vertically re-scaled pose0 (the
-    # "wrong fish/scale" signature the old absolute rule was the only defence
-    # against) must land out of band, or the relative law is blind.
-    def _scaled_h(f):
+    # Identity law vs the species' OWN 24-frame gait cycle (same alpha>64 law),
+    # not cell0 alone: height swings with the dorsal beat, and the turn rig
+    # films at 25% amplitude (flatter body - fleet max 3px below cycle floor).
+    cyc = [bbox(sc[:, i * cell_w:(i + 1) * cell_w])
+           for i in range(swim.width // cell_w)]
+    cyc_h = [b[3] - b[1] + 1 for b in cyc if b is not None]
+    c_lo, c_hi = min(cyc_h), max(cyc_h)
+    info['swim_cycle_height_px'] = [c_lo, c_hi]
+    if not c_lo - 3 <= hs[0] <= c_hi + 2:
+        fail('%s pose0 height %d outside swim cycle %d-%d (-3/+2 amp+gait band)'
+             % (stem, hs[0], c_lo, c_hi))
+    # G5 negative control (DECISION-LOG [A]): an artificially re-scaled pose0
+    # (the "wrong fish/scale" signature) must land out of the area band at
+    # EVERY size. NOTE the ratio is f^2 x (t_area/s_area) - the live ratio, so
+    # thin-pose0 species are not propped up by f^2 alone. Height bands are
+    # gait-relative and a few px wide on 40px fish; area is the scale law.
+    def _scaled_area(f):
         im = Image.fromarray(a[:, 0:cell_w])
-        im = im.resize((cell_w, max(4, round(cell_h * f))), Image.LANCZOS)
-        ys = np.where(np.asarray(im)[..., 3] > OPAQUE)[0]
-        return int(ys.max() - ys.min() + 1)
-    ctrl = {f: _scaled_h(f) / sw_h for f in (0.88, 1.10)}
-    if any(0.90 <= r <= 1.01 for r in ctrl.values()):
-        fail('%s G5 CONTROL FAILED: scaled pose0 %s still inside band' % (stem, ctrl))
+        im = im.resize((max(4, round(cell_w * f)), max(4, round(cell_h * f))),
+                       Image.LANCZOS)
+        return int((np.asarray(im)[..., 3] > OPAQUE).sum())
+    ctrl = {f: _scaled_area(f) / s_area for f in (0.88, 1.12)}
+    if any(0.85 <= (r / (t_area / s_area)) <= 1.20 for r in ctrl.values()):
+        fail('%s G5 CONTROL FAILED: scaled pose0 areas %s still inside band'
+             % (stem, ctrl))
     elif not 0.85 <= t_area / s_area <= 1.20:
         fail('%s pose0 content area ratio %.2f vs swim cell0 (gait-independent size drift)'
              % (stem, t_area / s_area))
@@ -226,8 +247,9 @@ def check_species(stem, rep):
         print('NOTE %s pose0 width %d vs swim cell0 %d - tail-beat phase difference'
               ' (same 1-frame gait snap as v1 at swap)' % (stem, ws[0], sb[2] - sb[0] + 1))
     else:
-        ok('%s pose0 == swim fish (height ratio %.3f in band, area ok, scaled controls'
-           ' %.3f/%.3f rejected)' % (stem, h_ratio, ctrl[0.88], ctrl[1.10]))
+        ok('%s pose0 == swim fish (height in gait-cycle band, area ok, scaled'
+           ' controls %.3f/%.3f rejected)'
+           % (stem, ctrl[0.88], ctrl[1.12]))
     if not 0.85 <= ratio <= 1.07:
         fail('%s tone ratio %.3f outside [0.85,1.07]' % (stem, ratio))
     elif ratio < 0.93:

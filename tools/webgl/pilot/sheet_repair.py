@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 
-def close_sheet_holes(im, max_px=64):
+def close_sheet_holes(im, max_px=64, thr=8):
     """Sheet-stage repair of the dust class, after downscale (logged, bounded).
 
     WHY (measured 2026-11-14, membrane_trace.py): the sheet islands are NOT the
@@ -34,9 +34,13 @@ def close_sheet_holes(im, max_px=64):
     Every fill is logged (cell, area, xy) into the REPORT.
     """
     from scipy import ndimage  # lazy: opt-in path only
+    # thr: the alpha floor the CONSUMING gate treats as transparent. The swim
+    # probe uses 8; turn2_check's G3 law uses 64 (soft membrane px enclosed in
+    # the turn poses are dust at that threshold), so the turn2 bake passes
+    # thr=64 and repair sees exactly what the gate sees.
     a = np.asarray(im).copy()
     al = a[..., 3]
-    A = al > 8
+    A = al > thr
     if A.sum() < 50:
         return Image.fromarray(a, 'RGBA'), []
     lab, k = ndimage.label(~A)

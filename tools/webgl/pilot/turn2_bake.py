@@ -139,6 +139,7 @@ def main():
         sheet = Image.new('RGBA', (cell_w * CELLS, cell_h), (0, 0, 0, 0))
         left = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
         poses = []
+        cells_out = []
         for k in range(CELLS):
             # premultiplied-Lanczos to the shared scale (family resize law),
             # then the species' sheet-grade parity boost (same pixels feed both
@@ -153,13 +154,33 @@ def main():
             oy = int(round(py0 - (PIVOT[1] - crop[1]) * scale))
             cell = Image.new('RGBA', (cell_w, cell_h), (0, 0, 0, 0))
             cell.paste(ck, (ox, oy), ck)
-            sheet.paste(cell, (k * cell_w, 0))
-            left.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (k * cell_w, 0))
+            cells_out.append(cell)
             bb = bbox(cell)
             poses.append({'yaw': [0, 22.5, 45, 67.5, 90][k],
                           'content_wh': [bb[2] - bb[0] + 1, bb[3] - bb[1] + 1],
                           'content_bbox_in_cell': list(bb),
                           'paste_px': [ox, oy]})
+        # sheet-stage dust repair (sheet_repair law, as in the swim bake and v1
+        # turn_bake): inter-ray channels closed by the downscale + Lanczos alpha
+        # undershoot. Repair BEFORE mirroring so the byte-exact L=R law holds.
+        sys.path.insert(0, HERE)
+        from sheet_repair import close_sheet_holes
+        closure = {'filled': 0, 'kept_big': 0, 'kept_body': 0, 'kept_no_tissue': 0}
+        for k, cell in enumerate(cells_out):
+            repaired, log = close_sheet_holes(cell, thr=64)  # match turn2_check G3
+            for e in log:
+                key = e['cls'].lower().replace('-', '_')
+                closure[key] = closure.get(key, 0) + 1
+            sheet.paste(repaired, (k * cell_w, 0))
+            left.paste(repaired.transpose(Image.FLIP_LEFT_RIGHT), (k * cell_w, 0))
+            # the report records what the GATE measures: the repaired cell,
+            # content at alpha>64 (turn2_check LOW/OPAQUE law) - a pre-repair
+            # thr=8 bbox drifts 1-2px from the shipped bytes.
+            bb = bbox(repaired, thr=64)
+            poses[k]['content_wh'] = [bb[2] - bb[0] + 1, bb[3] - bb[1] + 1]
+            poses[k]['content_bbox_in_cell'] = list(bb)
+        if closure['filled']:
+            print('   %s: sheet closure filled %d dust px' % (stem, closure['filled']))
         r_path = os.path.join(FISH, 'turn2_%s_r.png' % stem)
         l_path = os.path.join(FISH, 'turn2_%s_l.png' % stem)
         sheet.save(r_path, optimize=True)

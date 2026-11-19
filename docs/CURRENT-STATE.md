@@ -1,6 +1,18 @@
 # Current state — handoff for a session move
 
-## ⏳ Awaiting human decisions (as of 2026-11-18 late night)
+## ⏳ Awaiting human decisions (as of 2026-11-19)
+
+1. **Review the decision log** — `docs/DECISION-LOG.md` is the running record
+   of autonomous calls since the 2026-11-19 standing order ("keep working
+   through the roadmap, log decisions for review").
+2. **Roku device deploy** — still never automatic (v0.25.28 + graded fleet +
+   turn2 arc all committed + sim-verified, nothing installed on the device).
+
+Closed 2026-11-19: held-7 decision — human shipped all graded films with an
+explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
+(`083f87a`).
+
+## ⏳ Old list (2026-11-18)
 
 1. **7 held fish** (garibaldi, green chromis, sergeant, mandarin, blue tang,
    queen angelfish, saddle wrasse): new films read ~2x too bright and fail the

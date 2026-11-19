@@ -55,6 +55,7 @@ function parseStories(dir: string): Story[] {
 function statusColor(status: string, theme: any): string {
   const s = status.toLowerCase()
   if (s.includes("ready")) return theme?.semantic?.success ?? "#7ee787"
+  if (s.includes("done") || s.includes("closed")) return "#56d364" // dimmer green than Ready
   if (s.includes("in progress")) return theme?.semantic?.warning ?? "#f2cc60"
   if (s.includes("blocked")) return theme?.semantic?.danger ?? "#ff7b72"
   if (s.includes("verification")) return theme?.semantic?.info ?? "#79c0ff"

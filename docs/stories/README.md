@@ -49,11 +49,11 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 |---|---|---|---|
 | FISH-ART-01 | M0 | Ready | Canonical asset manifest and per-species orientation |
 | FISH-ART-02 | M0 | In progress | Fin attributes, anatomical classification, and shader wiring |
-| FISH-ART-03 | M0 | In progress | Eliminate holes, dust, clipping, and unintended transparency |
+| FISH-ART-03 | M0 | Verification 2026-11-19 (40/40 holes; motion/legend soak owed) | Eliminate holes, dust, clipping, and unintended transparency |
 | FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Blocked by M0 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | Ready | Photo accuracy, coherent materials, and efficient sprite resolution |
-| FISH-MOVE-01 | M1 | Ready | Full-turn continuity and pivot-stable art |
+| FISH-MOVE-01 | M1 | In progress 2026-11-19 (turn2 fleet arc) | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
@@ -62,12 +62,12 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | REEF-02 | M2 | Blocked by determinism | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
-| BAKE-01 | M0 | Ready | One canonical transparent-RT bake path |
-| BAKE-02 | M0 | Ready | Provenance, reproducibility, and full-quality bake assets |
+| BAKE-01 | M0 | Done 2026-11-19 (pilot_bake + committed fleet runners = one path) | One canonical transparent-RT bake path |
+| BAKE-02 | M0 | Done 2026-11-19 (provenance + REPORT ledgers, boost recorded) | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Ready | Asset storage hygiene and tooling consolidation |
-| BAKE-04 | M0/M5 | In progress | Generalized visual regression gates and review rig |
-| ROKU-01 | M0/M5 | Ready | Mandatory compile/package/art preflight and safe deployment |
-| ROKU-02 | M5 | Ready | Incremental BrightScript modularization |
+| BAKE-04 | M0/M5 | Done 2026-11-19 (check_all green; gates extended) | Generalized visual regression gates and review rig |
+| ROKU-01 | M0/M5 | Done 2026-11-19 (branch ff-merged, preflight blocks package) | Mandatory compile/package/art preflight and safe deployment |
+| ROKU-02 | M5 | Done 2026-11-19 (catalog/diagnostics/environment/behaviors extracted) | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Ready | Simulator/build identity and workspace/runtime safety |
 | LIB-01 | M4 | Blocked by representative pose set | Versioned art manifest and RAM-tiered selection |
