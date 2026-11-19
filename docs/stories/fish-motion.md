@@ -130,8 +130,11 @@ shows stable behavior for repeated turns and interrupted turns.
 species whip-COM measured tail-ward on production bytes; mandarin 0.49→0.52 at the
 strict mask adjudicated borderline, not reversed — DECISION-LOG). Stroke-effort
 live law PASSed 2026-11-19 (all 8 checks on 63k real-time samples,
-`pilot/fish_stroke_probe.py`, DECISION-LOG). Caudal articulation/normals
-(shader change — plan gate) and the swim↔turn phase snap remain.
+`pilot/fish_stroke_probe.py`, DECISION-LOG). Deformation-corrected normals
+SHIPPED 2026-11-19 (plan gate → measured → implement; analytic slope of the
+wave law re-derives the vertex normal; witness toggle `window.__fishNrmFix`,
+0 = old law; DECISION-LOG). Remaining: swim↔turn phase snap (measured, HELD),
+fin/trunk articulation separation and gait families (art/rig work).
 
 ### Viewer story
 
@@ -149,8 +152,10 @@ effort agree. Different families move differently.
   amplitude; WebGL changes amplitude dynamically.
 - Body wave, caudal lag, bob, yaw breathing, pitch, and membrane ripple can
   compound into an unclear flap.
-- The mesh is displaced without anatomical caudal articulation, and WebGL does
-  not currently correct normals from the deformed positions.
+- The mesh is displaced without anatomical caudal articulation. Since 2026-11-19
+  WebGL corrects the vertex normal analytically from the deformation (witness
+  toggle `window.__fishNrmFix`); fins keep the body-wave slope only (the
+  membrane-ripple slope is a documented omission).
 - v2 preserves `animPh`, but swim↔turn cell zero can still show a one-frame
   gait snap because the baked poses do not share an exact tail phase.
 

@@ -752,6 +752,13 @@ const FISH_SAT = 1.65;
 const FISH_CONTRAST = 1.0;
 // GLSL needs a float literal; String(1.0) === "1" is an int there (54ce862).
 const fstr = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
+// FISH-MOVE-03 (2026-11-19): the wave displaces vertices but the chunk order
+// finalizes vNormal from REST normals (defaultnormal runs before begin_vertex),
+// so the body swam lit as a flat cylinder while its surface tilted up to ~79
+// deg (measured analytic). This re-derives the normal from the displacement's
+// analytic slope. Witness toggle: 0 = the rest-normal law EXACTLY (mix is
+// identity), 1 = corrected. Plan gate + A/B evidence: DECISION-LOG.
+const fishNrmFix = { value: 1.0 };
 
 function injectFishShader(mat, uniforms, flip) {
   mat.onBeforeCompile = (shader) => {
@@ -767,6 +774,7 @@ function injectFishShader(mat, uniforms, flip) {
     shader.uniforms.uSpd = uniforms.uSpd;
     shader.uniforms.uTime = shared.uTime;
     shader.uniforms.uCaustic = shared.uCaustic;
+    shader.uniforms.uNrmFix = fishNrmFix;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
         attribute vec2 aFish;
@@ -777,6 +785,7 @@ function injectFishShader(mat, uniforms, flip) {
         uniform float uBob;
         uniform float uFlip;
         uniform float uSpd;
+        uniform float uNrmFix;
         varying float vFin;
         varying float vFinU;
         varying vec3 vWorld;`)
@@ -817,6 +826,32 @@ function injectFishShader(mat, uniforms, flip) {
         }
         vFin = fin;
         vFinU = s;
+        // FISH-MOVE-03: the wave tilts this surface by up to ~79 deg (measured),
+        // but vNormal was finalized from REST normals before this chunk. Re-derive
+        // it from the analytic slope of the SAME terms above: shear x+=X(z),
+        // y+=Y(z) maps N -> normalize(N.x, N.y, N.z - Xz*N.x - Yz*N.y); then the
+        // rigid pitch/yaw rotation applied to positions must rotate it too.
+        // shortcut: the fin membrane-ripple slope is omitted (<=~6 deg secondary);
+        // upgrade if a future specular audit sees fin glare.
+        {
+          float dsdz = -1.0 / max(uLen, 0.001);   // s=0 nose (+z), tail at -z
+          float th = 6.2831853 * (ph - 0.80 * s - lag);
+          float dA = s > 0.16 ? 0.26 * uAmp * uLen * (2.2 / 0.84)
+                              * pow((s - 0.16) / 0.84, 1.2) : 0.0;
+          float dlag = s > 0.86 ? 0.13 * (1.4 / 0.14)
+                               * pow(clamp((s - 0.86) / 0.14, 0.0, 1.0), 0.4) : 0.0;
+          float dXds = dA * sin(th) - amp * cos(th) * 6.2831853 * (0.80 + dlag);
+          float thr = 6.2831853 * (ph - 0.90 * s - lag * 0.6);
+          float dtail = (s > 0.88 && s < 1.0) ? 0.02 * uLen / 0.12 : 0.0;
+          float dYds = dtail * sin(thr)
+                     - tail * cos(thr) * 6.2831853 * (0.90 + 0.6 * dlag);
+          float Xz = dXds * dsdz, Yz = dYds * dsdz;
+          vec3 n = normalize(normal);
+          vec3 cn = normalize(vec3(n.x, n.y, n.z - Xz * n.x - Yz * n.y));
+          cn = vec3(cn.x, cn.y * cp - cn.z * sp, cn.y * sp + cn.z * cp);
+          cn = vec3(cn.x * cy + cn.z * sy, cn.y, -cn.x * sy + cn.z * cy);
+          vNormal = normalize(mix(vNormal, normalMatrix * cn, uNrmFix));
+        }
         vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
@@ -1586,6 +1621,7 @@ window.pauseAll = (v = true) => { paused = v; };
 window.__renderer = renderer;
 window.__composer = composer;
 window.__fleet = fleet;
+window.__fishNrmFix = fishNrmFix; // FISH-MOVE-03 witness toggle (0 = rest-normal law)
 window.setShotSize = (w, h) => {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;

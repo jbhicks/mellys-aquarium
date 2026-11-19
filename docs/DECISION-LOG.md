@@ -983,3 +983,49 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Next bake inherits — that is the "shader is the spec" law, documented).
   Fleet legend + motion strip required (rendering changes). Evidence: probe
   frames + pixel tables. Files touched on ship: tools/webgl/main.js only.
+
+## 2026-11-19 — FISH-MOVE-03: deformation-corrected fish normals SHIPPED; gate adjudication
+
+- **Plan-gate rule met:** wide pure-fish A/B (reef hidden, fleet in frame, toggle
+  `window.__fishNrmFix` 0/1 on production bytes) measured fish-mask p99.9 luma
+  delta 25-32 /255 (~10-12%) and max 62 — far above the pre-set 3% threshold.
+  Close-up deltas 0.1-0.23 mean (shading follows the wave where it matters);
+  implementation = alternative A from the plan: analytic shear-normal in
+  `injectFishShader` begin_vertex block, sharing the block's own terms; fins
+  keep the body-wave slope (documented shortcut: membrane-ripple slope, upgrade
+  if a specular audit sees fin glare). Value 1.0 shipped; 0 reproduces the
+  old law EXACTLY (mix identity) — the witness toggle for future A/Bs.
+- **Witness:** stage-7 re-capture 14/14 OK on new production bytes (anthias
+  lifted into window vs its logged red — corrected normals + its dark head);
+  fleet legend contact sheet + 6-phase motion strip reviewed from production
+  bytes (facing census: all right/symmetric, none LEFT; no glare, no banding,
+  shading tracks the wave); reef probes identical to baseline (165 bodies,
+  bands {1,17,26}, seam n1/4px, floating 0, baseGapMin 0.041); check_all 10/10.
+- **fish_gate adjudication — FAILED STAGES: facing, pigment(clown_wrasse),
+  landmarks(queen_angelfish). ALL THREE PRE-EXISTING; the fix cannot touch
+  them and did not.** Proof: all three probes are file-side (grep: zero
+  reads of main.js/browser), and the facing probe was re-run with my main.js
+  change stashed — output byte-identical (/tmp/opencode/facing_{with,nofix}.log).
+  (1) **facing HOLD — instrument, not art:** its controls (yellow/convict/
+  achilles swim_r) changed bytes in the 11-18 fleet re-bake (65bf12d/3ca98c6)
+  and no longer match the `facing_calibration.json` reviewed-bytes registry
+  (e.g. yellow 14122577.. vs 36568100..), so the probe self-suspends and names
+  no fish — the same state logged at clown admission ("facing by eye, probe
+  control self-suspended"). Remedy is a calibration EVENT (re-review +
+  --calibrate), which per protocol is an orchestrator/human act: NAMED, not
+  taken. This slice's stand-in per the probe's own instruction: legend +
+  motion-strip review from the rig above.
+  (2) **pigment clown_wrasse HOLD — waivered already:** FAIL numbers are
+  byte-identical to the admission-waived values (photo 0.113 -> sheet 0.015,
+  keep 13%; gate photo-matte excludes the species' pale head anatomy, full
+  evidence chain in the clown admission entry). Not re-litigated.
+  (3) **landmarks queen_angelfish OPEN — named as its own slice:** the
+  "rear split u-only: v-anchor 0.04 < 0.10" registration failure is the SAME
+  signature gate-fleet-1118 reported (keep 2%/12% then; cb885a5's re-film made
+  the sheet pigment-GREEN but kept the landmark v-anchor failure, which no
+  entry has adjudicated since). Live-side of this slice proves the new sheet
+  renders clean (stage-7 OK, legend reviewed). Cause is landmark-zone anchoring
+  on the rear-split geometry of the re-filmed sheet — a gate-instrument/art
+  question independent of the swim shader; scheduled for its own diagnosis.
+- Device bytes: shader is live-side only; sheets/zip untouched — deploy stays
+  the measured no-op (0 non-webgl/doc files since face8ee).
