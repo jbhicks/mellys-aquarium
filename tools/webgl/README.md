@@ -255,6 +255,48 @@ GLB writer runs after `loft_body.build`, so `moorish_idol` needed no new
 code, only the export command. It arrives at ~1.8 MB because the loft mesh
 is far coarser than the sculpts.
 
+## Filming & baking sheets (BAKE-01 canonical chain)
+
+Sheet art bytes are produced by ONE chain per art class; nothing else may
+write `images/fish/`. Everything below is reachable from `pilot/film.py`
+(a pointer-only wrapper - the drivers/bakes stay the law). Prerequisites for
+every film step: `python tools/webgl/serve.py [port]` from your own tree, and
+`shot_server.py` on :8082 to receive the negatives.
+
+1. **3D swim route** (GLB species). `film.py swim [bakeid ...]` arms
+   `pilot/swim_film_driver.js` on the `?bake=<id>&frames=1` page through the
+   lifecycle-safe `pilot/film_page_runner.js` (transparent-RT capture via the
+   law in `pilot/j_capture_rt.js`; the old canvas path is proven broken there).
+   Negatives land RAW in `tools/webgl/shots/B-pilot-<id>-f*.png`. Then
+   `film.py bake --shots <dir> --prefix B-pilot-<tag>-f --species <stem>`
+   assembles the candidate sheet; the 1.65 saturation boost and crop are
+   recorded per bake in `REPORT.json`, never edited by hand. Grade/verify with
+   `fish-3d/prep_fish_skin.py` sidecars + `film.py verify <stem>=<sheet>`
+   BEFORE anything touches shipped art.
+2. **Turn2 route** (5-cell full turns). `film.py turn2 [bakeid ...]` films
+   `B2-turn-<id>-f0..4` (yaw 0..90, amp at the 25% turn convention);
+   `film.py turn2-bake [stems...]` builds the cells and merges
+   `pilot/turn2_report.json` (partial runs must not clobber the fleet report).
+   Gate: `pilot/turn2_check.py`.
+3. **Legacy v1 turn route**: `film.py turn1` over `B2-turn`-era 3-frame
+   negatives - note the v0.25.22 law: `turn_bake` keys on the FILMED id;
+   re-filming under a new id and baking under the old one silently ships the
+   OLD negatives.
+4. **Photo route** (direct-2D species): `tools/fish-photo/swim.py` warps
+   reviewed cutouts into swim loops and emits the 5-cell turn contract
+   (`build_turn2` lives there).
+5. **Provenance after EVERY film round**: `film.py registry` rebuilds
+   `pilot/film_registry.json` - the v1-parity law forbids one id's bake from
+   consuming another id's negatives. Promotion = gates green on the candidate
+   bytes, then copy to `images/fish/`, then re-run `pilot/fish_gate.py`
+   (expected fleet reds: facing awaiting its calibration event, clown pigment
+   waivered in the DECISION-LOG - see the 2026-11-19 entries).
+
+Retired paths, kept as reference only: `bake_sheets.py` (canvas grab, marked
+DEPRECATED), and the balloon-era generators now in `tools/fish-3d/reference/`.
+`pilot/capture_fish.js` stays live ONLY for stage-7 legend/J-shot captures
+(canvas path - never for art bytes).
+
 ## Credits
 
 The models and skins are the repo's existing CC-BY/own-work assets, listed in

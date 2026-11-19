@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Bake Roku fish sprite sheets from WebGL frame grabs.
+"""DEPRECATED (BAKE-01, 2026-11-19): do not use for production art.
+
+This is the old canvas-grab route; pilot/j_capture_rt.js documents why canvas
+capture is broken (composited frame left untouched under
+preserveDrawingBuffer:false). The canonical chain is tools/webgl/README.md
+"Filming & baking sheets" (or pilot/film.py). Nothing imports this file; kept
+only as provenance for how sheets were made before the RT chain.
+
+Bake Roku fish sprite sheets from WebGL frame grabs.
 
 Pipeline:
   1. Serve the WebGL page:  python tools/webgl/serve.py   (already running on :8081)

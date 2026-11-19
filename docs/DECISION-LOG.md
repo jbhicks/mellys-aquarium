@@ -1169,3 +1169,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Tooling note (mine, honest): the run's completion was first masked by a
   self-matching `pgrep -f fish_gate.py` in the poll command itself — the log's
   own summary line is the reliable done-marker.
+
+## 2026-11-19 — BAKE-01 slice 2: canonical chain documented, pointer-only wrapper, dead roots archived
+
+- **Inventory correction (good news, found while implementing):** the chain was
+  further consolidated than slice 1's entry claimed - `pilot/fleet_film_run.py`
+  (11-18) and `pilot/fleet_turn2_film_run.py` are real fleet-wide film
+  orchestrators, and `tools/webgl/pilot_bake.py` is the documented
+  negatives->sheet assembler (REPORT.json records the grade boost; "assembly/
+  boost is pilot_bake.py's job", per the runner's own header). What was missing
+  was discoverability: none of this was in any README, and the wrapper/entry
+  point did not exist. This slice ships exactly the planned consolidation, no
+  new capture or grading logic.
+- **Shipped:** (1) README section "Filming & baking sheets" - the chain per
+  art class (3D swim / turn2 / legacy v1 turn incl. the v0.25.22 filmed-id law /
+  photo route), servers, registry law, promotion sequence + expected fleet-gate
+  reds. (2) `pilot/film.py` - pointer-only: exec()s the 7 existing entry points
+  (usage smoke-tested; every target path verified present; contains zero logic
+  by construction - 5-line dispatch table). (3) `bake_sheets.py` marked
+  DEPRECATED with the pointer, verified nothing imports it (grep: zero).
+  (4) Five retired generators `git mv`-ed to `tools/fish-3d/reference/` (pure
+  renames in git's eyes - R, no content delta) + a 9-line README naming the
+  archive's status; only doc/comment references to the moved files remain
+  (DEVLOG/BOARD lore, one code comment).
+- **Decision-rule evidence (from the slice-1 plan):** `git diff images/ source/`
+  = 0 files - zero sheet/device bytes; check_all 10/10; fleet gates reference
+  none of the archived scripts (grep clean). Slice 3 (single promote.py) stays
+  open; FISH-ART-01 sequencing unchanged.
