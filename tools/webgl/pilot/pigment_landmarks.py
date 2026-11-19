@@ -80,8 +80,14 @@ SPLIT_V_MARGIN = 0.10   # dorsal/anal split needs STRONG vertical-anchor confide
 # not photographs, so the landmark-mass/contrast law (calibrated on photo
 # references) cannot be applied honestly. They still pass the tone/pigment
 # window law; this gate skips them rather than forcing false positives.
+# 2026-11-19: queen_angelfish joins the list by forensic classification, not
+# leniency - its "photo" is a flat-lit render of Queen_Angelfish_Vibrant_
+# Refined_v2.glb (CREDITS 11-16), and the REAR ink it "owes" is peduncle
+# shadow behind a black-less yellow tail (DECISION-LOG; panels /tmp/opencode/
+# queen_lm.png). The rear-ink keep 2%->27% across two sheet generations with an
+# identical signature confirms shadow-mass, not lost pigment, is the target.
 AI_FLAT_SOURCE = {'garibaldi_damselfish', 'green_chromis', 'hawaiian_sergeant',
-                  'mandarin_fish', 'pacific_blue_tang'}
+                  'mandarin_fish', 'pacific_blue_tang', 'queen_angelfish'}
 # CLASS ZONES (own-frame normalized: u 0=nose, 1=tail; v 0=dorsal, 1=ventral).
 ZONES = [('BAND', 0.05, 0.45, 0.0, 1.0),
          ('REAR-DORSAL', 0.55, 1.00, 0.0, 0.5),

@@ -29,8 +29,11 @@ remain continuous. There is no visible sprite swap.
   package passes have zero exit/pacing violations.
 - Known visual review flags remain the tang's mask-like head-on face, the
   puffer's center seam, mirrored-light disagreement near 67.5°, and a one-frame
-  swim/turn gait snap. Natural puffer arcs and a daytime post-fix device arc
-  remain uncovered; do not claim those witnesses from pose-sequence tests.
+  swim/turn gait snap (measured 2026-11-19 below: seam within <=3.8 px, HELD —
+  re-film economics fail for an unmeasurably-small pop; upgrade path = phase
+  cell 0 mid-swing on the next re-bake). Natural puffer arcs and a daytime
+  post-fix device arc remain uncovered; do not claim those witnesses from
+  pose-sequence tests.
 
 ### Remaining implementation shape
 

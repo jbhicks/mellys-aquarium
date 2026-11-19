@@ -1029,3 +1029,48 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   question independent of the swim shader; scheduled for its own diagnosis.
 - Device bytes: shader is live-side only; sheets/zip untouched — deploy stays
   the measured no-op (0 non-webgl/doc files since face8ee).
+
+## 2026-11-19 — queen_angelfish landmarks: render-reference misclassification, closed; controls record corrected
+
+- **Diagnosis (first attempt, conclusive):** the landmarks FAIL on queen is a
+  gate-INSTRUMENT premise error, not a sheet defect. Forensics (panel +
+  per-zone tables, /tmp/opencode/queen_lm.png): `queen_angelfish.jpg` is a
+  flat-lit magenta-bg RENDER of `Queen_Angelfish_Vibrant_Refined_v2.glb`
+  (CREDITS 2026-11-16) - the exact asset class the probe's own AI_FLAT_SOURCE
+  law (2026-11-16) skips, missed when the five-species list was finalized.
+  The REAR class the law thinks queen "owes" is peduncle SHADOW behind a
+  black-less yellow tail (ink centroid u .64/v .28 sits on the shading above
+  the caudal peduncle; no real queen rear ocellus exists), and the photo's
+  75k "ink" px are soft lighting mass, not anatomy. Two sheet generations
+  (keep 2% -> 27%, identical v-anchor signature) confirm the target is shadow,
+  not lost pigment. v-anchor 0.04 is the honest u-only merge - the same law
+  fires on healthy achilles (0.07), moorish (0.07), ornate (0.06), yellow
+  (0.04) - never a silent green.
+- **Fix (classification, not leniency):** queen added to AI_FLAT_SOURCE in
+  pigment_landmarks.py with the forensic provenance comment. Protection level
+  equals the five already listed: window tone law (queen gate-GREEN at
+  cb885a5 against its own reference), turn2/tone, holes, zip. Fleet landmark
+  run after: OK (12 photo-owned subjects PASS, rest SKIP-by-law).
+- **Controls found broken in the same sweep - PRE-EXISTING, proven by stash
+  A/B** (stashing my landmarks edit reproduces the identical 2 failures):
+  pigment_controls.py asserted spotfin BAND faults must FAIL the landmark law,
+  an expectation calibrated 11-13; the re-armed direct-2D spotfin (9a8cd3c)
+  changed the facts - its photo owes ZERO true-black band ink (raw ink px = 0
+  post Fix-B erosion; the control's own 2b note already records the sheet
+  running 6x over the photo's true-black reference). Landmark silence is the
+  law working correctly; the 46 px/frame erase is sheet over-ink off a photo
+  mid-tone, sub-perceptual, window law unchanged (keep 132%). Control updated
+  to the measured division of labor: BAND-class coverage is PROVEN on
+  humuhumu, where the photo owns the marking (band-paled FAILs naming BAND,
+  rear stays green); the record is honest that neither law names the spotfin
+  over-ink erase. Result: ALL ASSERTIONS HELD.
+- **Coverage note (flagged, not fixed):** "extra ink" (sheet blacker than
+  photo) is unpenalized by design (keep is a floor). Accepted: it has never
+  produced a witnessed art fault, and penalizing it would fight the SKIN-01
+  grading law that deepens marks on purpose. Revisit only if a witnessed
+  "too-black" fault appears.
+- Swim<->turn snap closure note added to fish-motion.md evidence section
+  (measured <=3.8px, HELD, upgrade path = phase cell 0 mid-swing at next
+  re-bake). check_all 10/10; controls ALL ASSERTIONS HELD; fleet landmarks
+  OK. Files: pilot/pigment_landmarks.py, pilot/pigment_controls.py, story.
+  Zero device bytes - deploy remains the measured no-op.
