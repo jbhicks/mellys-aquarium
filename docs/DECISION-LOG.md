@@ -641,3 +641,39 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Instrument note: the shader displaces along local X (the draft-1 lesson), so
   tail-y swing is small in absolute px — the pop numbers above are the honest
   size of the candidate artifact.
+
+## 2026-11-19 — FISH-MOVE-02 slice: partial-yaw pose on the Roku runtime (measured, sim-witnessed)
+
+- Open clause 4 ("a small partial-yaw repertoire for near fish, quantized with
+  hysteresis"): the shipped runtime had only two turn vocabularies — full 180°
+  v2 arcs and the v1 3-cell flash — so a fish swimming a diagonal course always
+  painted broadside, sliding sideways.
+- Implementation (pose layer only, no velocity override, no new art):
+  `pyawPose` in fish_behavior.brs computes the heading-off-facing angle every
+  frame for near-bucket fish, and when it exceeds 18° engages a held turn2
+  cell (the SAME 22.5° achieved-angle law the reversal arc draws). Quantization
+  is hysteresed TWICE: spatial (reselect only past half-step + 5°) and temporal
+  (a 0.2 s cell hold) — the story's anti-chatter law. Release <8° or speed
+  <0.18cruise; gait keeps advancing during the pose (no exit pop); the flip
+  path releases first (telemetry line) so arc/flash art takes over unchanged;
+  arc-owned frames return early. draw branch inserted beside the arc's.
+- Witness (brs-node dev-variant, day pinned 13:00; the variant adds a local
+  `dev_main.brs` Main that the REPO never ships — screensaver law verified by
+  preflight staying green): 90 s run — 19 fish engaged, 41 eng / 67 chg / 35
+  rel events; LAWS PASS (`tools/sim/pyaw_laws.py`, per FISH ID): every engage
+  >=18°, zero dwell violations, zero orphan/double events; poses and arcs
+  coexist (earlier 150 s run: 4 arcs, 186 pose events, no errors). `check_all`
+  10/10 on the shipped tree.
+- Instrument lesson (first analyzer draft was wrong, not the channel): artKey
+  is not a fish identity — anthias move in schools — so laws must key on f.id,
+  and the engage-latch chg shares eng's timestamp by design. Species-keyed
+  parsing invented a 200-line chatter report out of interleaved fish.
+- Held, named: (1) device visual review pending — deployment still human-gated,
+  the sim witness proves the LAWS, the eye reviews the FEEL; (2) pitch/bank
+  partial poses need filmed art (yaw cells do not read as pitch) — a FISH-ART
+  filming slice, not silently faked; (3) clause 5's per-state durations ship
+  per body class via turn2MetaFor — hover-vs-flee split remains open.
+- Repro: build variant per DECISION-LOG-adjacent note: copy source/images/
+  manifest to a dir, forceHour=13 in environment.brs, add dev_main.brs calling
+  RunScreenSaver, zip, run under pty sending Ctrl-S (`run_telem.py` pattern of
+  tools/sim/multisnap2.py), then `python3 tools/sim/pyaw_laws.py <log>`.

@@ -71,8 +71,11 @@ fleet promotion.
 
 ## FISH-MOVE-02 — Motion-driven turns and ordinary course changes
 
-**Priority/status:** M1 / In progress. Full reversals are curved for the two v2
-species; ordinary partial yaw/pitch/bank and fleet-wide coverage remain open.
+**Priority/status:** M1 / In progress. Full reversals are curved for v2 species
+(fleet-wide arc shipped). Clause 4's partial yaw landed 2026-11-19: near fish
+drifting >18° off facing now hold a hysteresed turn2 yaw cell (spatial band +
+0.2 s dwell; brs-node per-fish law witness PASS, see DECISION-LOG). Pitch/bank
+partial poses need filmed art — open, as are per-behavior arc durations.
 
 ### Viewer story
 

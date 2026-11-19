@@ -302,6 +302,11 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         f.face = want
         f.flipT = 0.0
         ctx.flips = ctx.flips + 1
+        if f.pyaw <> invalid then
+            ' the flip is itself a heading crossing - arc/flash art takes over
+            print "[pyaw] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.pyaw.deg)
+            f.pyaw = invalid
+        end if
         ' a fish that turned around keeps going that way
         if f.dashT <= 0 then f.dir = want
         ' v2 (two prototype species, near bucket): a real curved arc
@@ -389,6 +394,56 @@ sub stepTurn2(ctx as object, f as object, dt as float)
     f.vy = vv * (a2.ux * sn + a2.uy * cs)
     ' done is honored by the draw block, after the final cell is painted
     if e >= 1.0 then a2.done = true
+end sub
+
+
+' Partial-yaw pose selection (FISH-MOVE-02 clause 4). A NEAR fish whose
+' velocity heads sharply off its displayed facing shows the turn2 cell that
+' the heading angle maps to - the SAME achieved-angle law the reversal arc
+' draws from - instead of swimming diagonally broadside. Quantized with
+' hysteresis (enter 18 / exit 8 deg, reselect only past half-step + 5 deg,
+' and a speed gate both ways) so hovering fish do not chatter between cells.
+' Pure pose layer: no velocity override, no new art (lazy turn2 sheets), and
+' the flip/arc/flash paths release the pose and take over as usual.
+sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
+    if f.bucket <> 0 then
+        if f.pyaw <> invalid then f.pyaw = invalid
+        return
+    end if
+    if f.turn2 <> invalid then return     ' the arc owns the pose (and velocity)
+    a = Abs(f.vy)
+    b = f.vx * f.face
+    if b < 0.5 then b = 0.5
+    deg = Atn(a / b) * 57.29577951308232
+    p = f.pyaw
+    if p = invalid then
+        if deg < 18.0 then return
+        if spd < f.cruise * 0.35 then return
+        if f.resting then return
+        ta2 = turn2ArtFor(ctx, f.artKey)
+        if ta2 = invalid then return
+        f.pyaw = { cell: 0, dkey: -1, art: ta2, deg: deg, hold: 0.0 }
+        p = f.pyaw
+        print "[pyaw] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " spd="; Int(spd)
+    else if deg < 8.0 or spd < f.cruise * 0.18 then
+        rs = "d"
+        if spd < f.cruise * 0.18 then rs = "s"
+        f.pyaw = invalid
+        f.frame = -99
+        print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
+        return
+    end if
+    p.deg = deg
+    c = Int(deg / 22.5 + 0.5)
+    if c > 4 then c = 4
+    ' hysteresis is BOTH spatial (half-step + 5 deg band) and temporal: a cell
+    ' holds for 0.2 s so a tightly schooling fish cannot pop between yaw poses
+    ' frame to frame (the clause-4 chatter law, per-fish measured).
+    if Abs(deg - p.cell * 22.5) > 16.25 and tnow >= p.hold then
+        p.cell = c
+        p.hold = tnow + 0.2
+        print "[pyaw] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; c
+    end if
 end sub
 
 

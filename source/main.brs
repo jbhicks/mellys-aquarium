@@ -670,6 +670,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
             turn2: invalid,
+            pyaw: invalid,
             dir: dir,
             speed: cruise,
             cruise: cruise,
@@ -1902,6 +1903,7 @@ sub runAquarium()
             f.y = f.y + f.vy * dt
             if not f.seen and f.x > 0 and f.x + f.w < W then f.seen = true
             spd = Sqr(f.vx * f.vx + f.vy * f.vy)
+            pyawPose(ctx, f, spd, nowS)
             fy = f.y + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp * 0.4
 
             ' swim cycle: frame rate follows swim speed; SetRegion only when
@@ -1971,6 +1973,27 @@ sub runAquarium()
                         f.sprite.SetRegion(bkArt.right[0])
                     else
                         f.sprite.SetRegion(bkArt.left[0])
+                    end if
+                end if
+            else if f.pyaw <> invalid then
+                ' Partial-yaw pose (FISH-MOVE-02 clause 4): a near fish whose
+                ' velocity heads sharply off its facing shows the yawed cell
+                ' that angle maps to (the arc's own 22.5-degree law), instead
+                ' of swimming broadside diagonally. Gait keeps running so the
+                ' release frame cannot pop.
+                p2 = f.pyaw
+                f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+                while f.animPh >= nFrames
+                    f.animPh = f.animPh - nFrames
+                end while
+                tk = p2.cell
+                if f.face = 1 then tk = tk + 8
+                if tk <> p2.dkey then
+                    p2.dkey = tk
+                    if f.face = 1 then
+                        f.sprite.SetRegion(p2.art.right[p2.cell])
+                    else
+                        f.sprite.SetRegion(p2.art.left[p2.cell])
                     end if
                 end if
             else
