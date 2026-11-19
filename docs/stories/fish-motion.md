@@ -74,8 +74,10 @@ fleet promotion.
 **Priority/status:** M1 / In progress. Full reversals are curved for v2 species
 (fleet-wide arc shipped). Clause 4's partial yaw landed 2026-11-19: near fish
 drifting >18° off facing now hold a hysteresed turn2 yaw cell (spatial band +
-0.2 s dwell; brs-node per-fish law witness PASS, see DECISION-LOG). Pitch/bank
-partial poses need filmed art — open, as are per-behavior arc durations.
+0.2 s dwell; brs-node per-fish law witness PASS, see DECISION-LOG). Live-side
+pitch/bank behaviour PASSed the witness law 2026-11-19 (all five gates,
+`pilot/fish_pose_probe.py`, DECISION-LOG) — no live fix needed. Remaining:
+pitch/bank *partial poses* need filmed art, as do per-behavior arc durations.
 
 ### Viewer story
 

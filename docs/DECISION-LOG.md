@@ -872,3 +872,34 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   no zip pin, no device art. Remaining REEF-03 clause: hero-asset replacement
   of low-fidelity fans (art-class, its own batch). Reversal: revert; scanDelit=0
   reproduces the old look at runtime for any comparison.
+
+## 2026-11-19 — FISH-MOVE-02: live pitch/bank witness PASS (no edits shipped)
+
+- **Clause tested:** the live-side pose law (story's remaining partial-pose
+  clause is BAKED art, separate). Sampled every fleet fish per frame, 70 s of
+  real-time simulation, 68,938 samples, 9 species, all three behaviour modes
+  (cruise/graze/hover). Instrument: pilot/fish_pose_probe.py.
+- **Law checks (all PASS):** (1) bank cap — max 31.4 deg vs the +-0.55 rad
+  (31.5 deg) clamp, and bank is ALIVE (p99.9 31.3 deg, reached by 7/9 species;
+  anthias 15.4/humu 11.2 just didn't corner hard in-window — lawful relaxation);
+  (2) rolls INTO the arc: bank opposite omega on 99.6% of 8,069 turning
+  samples; (3) straight cruise level: roll p95 4.2 deg, pitch p95 1.5 deg —
+  the S-sway ripple, not a leak; (4) climb/dive pitches nose-into-vertical
+  99.7% and matches law magnitude (measured p50 10.3 deg vs 0.55*asin(vy/v)
+  p50 10.4 deg); (5) lean scales with speed: 0.235 rad per rad/s slow vs
+  0.343 fast (the (0.18+0.10v) coefficient, steady-state tracking 0.83 of
+  target = the dt*6 lerp lag).
+- **Verdict: no live defect.** The witness-list banked-turn entry now has a
+  fleet-wide time-series behind it, not just spot frames. Nothing shipped to
+  main.js behaviour; no legend/motion-strip trigger (no rendering change).
+- **Infra finding (worth knowing for ALL live-motion measurement here):**
+  headless software-raster renders one frame in ~4 s, and the page's
+  behaviour loop rides rAF — every "live" session so far actually ran the
+  sim at dt-clamped slow-motion (~4x). The probe fixes it: shim
+  requestAnimationFrame with a 16 ms timer pump (deduped by callback
+  identity so the page's own chain collapses into one) and stub
+  composer.render. Result: true 62 Hz, dx/3s at cruise speeds. Prior audits
+  that forced frames via screenshots measured the same LAWS (per-frame dt
+  honest, sparse sampling), so their verdicts stand — but peak detection was
+  blind until now.
+- Evidence: /tmp/opencode/pitchbank.json (rows+ticks), /tmp/opencode/pb.log.
