@@ -469,3 +469,18 @@ fail is the KNOWN retired-instrument red
   pigment/landmarks/idmarks fails; attribution vs the pre-change sheet was
   starting when the rebuild was requested - pending, the uncommitted files are
   untouched throughout.
+## 2D-side Achilles art: gate attribution CLOSED - it is a regression
+- Same probes, same code, two byte sources (PIGMENT_SHEETS override + alias
+  copies of the committed sheets; the uncommitted files never touched):
+  HOLES     committed OK (2/2 clean)      uncommitted membrane dust x24
+  PIGMENT   committed PASS (keep 127%)    uncommitted FAIL (keep 59%)
+  LANDMARKS committed PASS (band 231%)    uncommitted FAIL (band 37%,
+            the band-paled fault class)
+- Verdict: the 15:50 uncommitted 2D-render achilles sheets are a measured
+  fidelity regression on every attribution-tested class, vs the exact sheets
+  the sim now ships (HEAD-pinned zip). The species.py eye/gill INTENT may be
+  good art direction - it matches the life-accurate amber-ring/blue law - but
+  the delivered frames lost the dark head-band ink and punch holes in the
+  membrane. Decision (keep-and-refine vs revert) is the human's; evidence is
+  in this file, the reports, and #6269's thread. The uncommitted files stay
+  untouched in the working tree.
