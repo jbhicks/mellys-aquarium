@@ -1196,3 +1196,51 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   = 0 files - zero sheet/device bytes; check_all 10/10; fleet gates reference
   none of the archived scripts (grep clean). Slice 3 (single promote.py) stays
   open; FISH-ART-01 sequencing unchanged.
+
+## 2026-11-19 — BAKE-01 slice 3: promote.py (two-stage promotion command) SHIPPED; found an unwatched fleet law
+
+- **Shipped `pilot/promote.py`** - the story's "promotion is a separate command"
+  clause. Stage A grades CANDIDATE bytes (cell law vs shipped sheet per
+  bake_contract, opaque-box corner alpha, mirror law, pigment+landmarks re-graded
+  on the candidate via PIGMENT_SHEETS, registry provenance); Stage B shells
+  `fish_gate <stem> --photo` + `v1_parity_check` on staged bytes and EXCUSES -
+  with provenance recorded in the evidence JSON, never silenced - exactly the
+  two adjudicated reds: facing (only while it names no fish; post-calibration a
+  named sheet still blocks) and pigment (clown only). Nonzero exit on anything
+  else. No measurement law of its own: every verdict comes from the owning gate.
+- **Mirror law, measured not assumed:** census of all 23 shipped swim pairs
+  shows TWO byte-exact conventions in production, both gate-green: whole-flip
+  (pilot_bake.py `FLIP_LEFT_RIGHT` on the strip - 3D film chain, 18 species) and
+  in-place per-cell (fish-photo/swim.py - photo route, 5 species). My first
+  draft asserted one global law and was wrong; promote.py now requires byte-exact
+  under the convention the species' SHIPPED pair uses (silent convention flip =
+  art change), and in-place for new species (main.brs L74 channel law).
+- **Test evidence:** green on real bytes (yellow_tang candidate -> PROMOTABLE,
+  convention auto-detected whole-flip); fault suite each caught: dirty corner
+  alpha, 1-col mirror shift, in-place-vs-whole-flip convention flip, cell
+  divergence (and --allow-cell-divergence passing exactly that one); stubbed
+  fish_gate output: facing-suspended excused / facing-naming-stem blocks /
+  clown pigment excused / other-stem pigment blocks / unknown stage blocks.
+  Registry schema corrected to the real one (top key 'films', species+status
+  values; 'current' round required; photo-route absence is an honest note).
+- **Live Stage B (yellow_tang, post-package state) = BLOCKED, and this is the
+  tool working:** fish_gate red was ONLY facing (excused correctly), then
+  `v1_parity_check` failed for real: **saddle_wrasse** G2 luma cell0 1.072
+  outside [0.945,1.060] (sheet re-graded by c9a4a85 SKIN-01 batch 2, band edge
+  missed by 1.2%) and **spotfin** prov=VIOLATION (bytes replaced by the 9a8cd3c
+  direct-2D re-arm with no bake_provenance record and not in the frozen
+  baseline; plus G3 crease out-of-band on cells 0-1).
+- **Root cause of the blind spot (tooling, named):** v1-parity is a check_all
+  --FULL stage only - the quick suite (the "10/10" habit of every recent slice)
+  never ran it, and fish_gate has no parity stage. Both reds are 11-19 art
+  slices landing after the 11-17 baseline/provenance pins (821e2c4) with no
+  watcher. NOT adjudicated here (wrong commit class - this is the tooling
+  slice): next slice = v1-parity adjudication (register spotfin photo-route
+  provenance + decide whether G3's 3D-film crease bands apply to warped 2D v1
+  turns - art call; saddle luma drift vs frozen baseline). promote.py keeps
+  those honest until then; the committed v1_parity_gate.json is now the true
+  at-discovery report (it was stale-green from before the art slices).
+- Evidence: pilot/promote_evidence/ registered in artifacts.json + .gitignore
+  (temp class, verdicts summarized here); /tmp/opencode/promote_stageB.log.
+  check_all 10/10 (quick); zero device/sheet bytes -> deploy stays the measured
+  no-op. BAKE-01 slices 1-3 now done; story acceptance re-read next.

@@ -287,8 +287,12 @@ every film step: `python tools/webgl/serve.py [port]` from your own tree, and
    (`build_turn2` lives there).
 5. **Provenance after EVERY film round**: `film.py registry` rebuilds
    `pilot/film_registry.json` - the v1-parity law forbids one id's bake from
-   consuming another id's negatives. Promotion = gates green on the candidate
-   bytes, then copy to `images/fish/`, then re-run `pilot/fish_gate.py`
+   consuming another id's negatives. Promotion is its own command:
+   `pilot/promote.py <stem> <candidate-dir>` grades the CANDIDATE bytes (cell
+   law, box corners, mirror, pigment/landmarks re-grade, registry provenance);
+   then copy to `images/fish/`, run `tools/package.py`, and run
+   `pilot/promote.py <stem> --staged` (the ship stage compares zip vs tree, so
+   it runs post-package), writing evidence to `pilot/promote_evidence/`
    (expected fleet reds: facing awaiting its calibration event, clown pigment
    waivered in the DECISION-LOG - see the 2026-11-19 entries).
 

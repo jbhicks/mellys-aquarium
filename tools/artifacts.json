@@ -7,6 +7,8 @@
     "zip-vs-tree art gate": "python tools/webgl/pilot/zip_verify_art.py",
     "package (production / sim)": "python tools/package.py [--sim]",
     "webgl proof server": "python tools/webgl/serve.py [port]",
+    "sheet promotion (candidate/staged gates)": "python tools/webgl/pilot/promote.py <stem> <candidate-dir> | --staged",
+    "film chain entry points": "python tools/webgl/pilot/film.py <sub>",
     "sim servers (auto-rebuild on committed tree)": "python3 tools/sim/web/server.py [8093|8665]"
   },
   "caches": [
@@ -54,6 +56,11 @@
       "path": "tools/webgl/pilot/*.gif, tools/fish-3d/models/, tools/fish-3d/build/",
       "rule": "review GIFs + 3D model intermediates; promoted review references stay tracked via git add -f per the fleet-legend law",
       "ignore": "tools/webgl/pilot/*.gif, tools/fish-3d/models/"
+    },
+    {
+      "path": "tools/webgl/pilot/promote_evidence/",
+      "rule": "per-promotion gate evidence JSONs (sha256 + verdicts) from pilot/promote.py; summarize the verdict into the DECISION-LOG, then the file is disposable",
+      "ignore": "tools/webgl/pilot/promote_evidence/"
     }
   ],
   "laws": [

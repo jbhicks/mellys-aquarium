@@ -53,3 +53,5 @@ tools/sim/shots/
 tools/webgl/assets/sand_scan/
 tools/webgl/pilot/*.gif
 *.bak
+
+tools/webgl/pilot/promote_evidence/
