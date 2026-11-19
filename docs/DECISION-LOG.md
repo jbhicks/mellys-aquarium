@@ -30,3 +30,14 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Pigment keep improved too (22->33%, 26->39%). Deeper fix recorded as owed:
   the chromis + queen v2 SKINS are authored too bright/yellow vs the
   references (FISH-ART-06 arc). Reversal: any boost value re-bakes in 1 minute.
+- **Turn seam fix = turn2 fleet arc (human: "when they turn, the turning
+  images dont have the same colors")** — measured cause: v1 turn sheets sit at
+  lum ratio 0.58-0.62 vs the new cruise art (old rig, un-graded). Fix in flight:
+  B2 5-pose film per species (new committed runner `fleet_turn2_film_run.py`),
+  `turn2_bake.py` extended fleet-wide with the sheet-grade PARITY boost
+  (boost lives at assembly: turn cells now wear the species' own swim boost),
+  gate V2 set = all 19 species, runtime `turn2MetaFor` fleet table **[A]**
+  (schoolers 0.7s/0.35, yellow default 0.8, big fish 0.9-1.0/0.28-0.3, puffer
+  unchanged) - art-missing species (milletseed) fall back to v1 safely.
+  Garibaldi pilot: turn-vs-cruise lum ratio 1.00 (was 0.62). Follow-up debt
+  logged: v1 turn art stays un-graded for the fallback path (milletseed only).

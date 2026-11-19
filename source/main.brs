@@ -750,7 +750,17 @@ end sub
 function turn2MetaFor(key as string) as dynamic
     if key = "yellow_tang" then return { dur: 0.8, dip: 0.35 }
     if key = "stripebelly_puffer" then return { dur: 1.25, dip: 0.22 }
-    return invalid
+    ' 2026-11-19 turn2 fleet arc (DECISION-LOG [A]): arc feel by body class,
+    ' yellow-class 0.8/0.35 as the reviewed default. Small schoolers whip
+    ' faster; deep-bodied large fish swing slower and flatter. Missing art
+    ' (e.g. milletseed, direct-2d species) still falls back to the v1 flip.
+    if key = "anthias" or key = "green_chromis" or key = "hawaiian_sergeant" or _
+       key = "garibaldi_damselfish" or key = "cleaner_wrasse" then _
+        return { dur: 0.7, dip: 0.35 }
+    if key = "parrotfish" or key = "queen_angelfish" then return { dur: 1.0, dip: 0.28 }
+    if key = "humuhumu" or key = "moorish_idol" or key = "mandarin_fish" then _
+        return { dur: 0.9, dip: 0.3 }
+    return { dur: 0.8, dip: 0.35 }
 end function
 
 ' Lazy 5-cell turn2 sheet pair (near bucket only, native size). The _l sheet

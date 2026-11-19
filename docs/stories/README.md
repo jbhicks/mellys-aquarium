@@ -26,18 +26,22 @@ Every visual story must include still and motion evidence from the current
 pipeline. Every defect found in one fish should prompt a fleet-wide check before
 a species-specific exception is considered.
 
-## Active operational priorities (2026-11-15 review)
+## Active operational priorities (2026-11-19 re-pass; supersedes 2026-11-15 table where they differ)
 
-These operational items take precedence to unblock version promotions and eliminate technical debt:
+Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
+`turn2_art_gate.json`, `check_all` 10/10 (2026-11-19), `docs/DECISION-LOG.md`.
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
-| **P0** | ROKU-01 | [Roku runtime](roku-runtime.md#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment) | Merge `feat/fish-integrity-milestone` to `main` (`--ff-only`) to retire 50-commit divergence | Ready |
+| — | ROKU-01 | [Roku runtime](roku-runtime.md#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment) | Merge `feat/fish-integrity-milestone` (`--ff-only`) | **DONE** — branch 0 commits ahead of main (2026-11-19); preflight gate lives in `package.py` and blocks packaging |
 | **P0** | REEF-02 | [Reef and water](reef-and-water.md#reef-02--coherent-layered-reef-composition-and-roku-scenery-bake) | Seed RNG and clamp floats in `build_scene.py` to unblock `v0.25.27` lobe coral | Blocked by determinism |
 | **P1** | FISH-ART-05 / FLEET-01 | [Fish art](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins), [Palette](fleet-palette-and-species.md) | Direct-2D cutouts for deep-bodied species (spotfin balloon defect, chromis, pyramid butterfly) | Ready |
-| **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Single unified blocking pre-flight runner (`tools/check_all.py`) | In progress |
-| **P2** | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` (catalog, diagnostics, environment, behaviors) from `wip/2d-catalog-refactor` | Ready |
-| **P2** | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | Streamline Roku OS 16 screensaver witness workflow via `--witness` polling | Ready |
+| **P1** | SKIN-01 (new, 2026-11-19) | [Palette](fleet-palette-and-species.md) | Re-author the 7 waiver species' v2 skins with authored shading depth (chromis/queen too bright vs photos; pigment gate reds stay waived until then) | Ready |
+| **P1** | TURN-03 (new, 2026-11-19) | [Fish motion](fish-motion.md) | Turn2 fleet arc: grade-matched 5-pose turns for all species (this session) + direct-2D turn route for milletseed | In progress |
+| **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Unified blocking pre-flight runner (`tools/check_all.py`) | **DONE** — landed and green; generalized gates now extended to sheet-holes/pigment/fleet legend |
+| **P2** | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` | **DONE** — catalog/diagnostics/environment/behaviors extracted (ROADMAP §4 note 2026-11-15) |
+| **P2** | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | `--witness` polling for screensaver witness workflow | Ready |
+
 
 ## Index
 

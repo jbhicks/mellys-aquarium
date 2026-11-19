@@ -38,7 +38,35 @@ OUT_REPORT = os.path.join(HERE, 'turn2_report.json')
 CELLS = 5
 PAD = 10
 PIVOT = (1600.0, 900.0)                                 # film law: mesh origin -> px
-JOBS = {'yellow': 'yellow_tang', 'puffer': 'stripebelly_puffer'}
+# Full fleet (2026-11-19 turn2 fleet arc, DECISION-LOG): every shipped species.
+JOBS = {'yellow': 'yellow_tang', 'puffer': 'stripebelly_puffer',
+        'convict': 'convict_tang', 'achilles': 'achilles_tang', 'humuhumu': 'humuhumu',
+        'parrot': 'parrotfish', 'spotfin': 'spotfin', 'moorish': 'moorish_idol',
+        'raccoon': 'raccoon_butterfly', 'ornate': 'ornate_butterfly',
+        'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'cleaner': 'cleaner_wrasse',
+        'garibaldi_damselfish': 'garibaldi_damselfish', 'green_chromis': 'green_chromis',
+        'hawaiian_sergeant': 'hawaiian_sergeant', 'mandarin_fish': 'mandarin_fish',
+        'pacific_blue_tang': 'pacific_blue_tang', 'queen_angelfish': 'queen_angelfish'}
+
+# Sheet-grade parity law: the turn cell MUST carry the SAME pixel vibrance as
+# the species' swim sheet (per-species boosts from the grade re-bake arc; the
+# film path is RAW - the grade lives at assembly, see pilot_bake). Any species
+# re-graded in pilot_bake must be re-graded here too, or the flip seam shows a
+# saturation jump (this whole arc exists because of exactly that seam).
+BOOST = {stem: 1.65 for stem in JOBS.values()}
+BOOST.update({'green_chromis': 1.35, 'queen_angelfish': 1.30})
+
+
+def boost_ink(im, k):
+    """House vibrance (luma + (rgb-luma)*k, alpha untouched) - byte-identical
+    math to pilot_bake --saturation-boost."""
+    if k == 1.0:
+        return im
+    W601 = np.array([0.299, 0.587, 0.114])
+    arr = np.asarray(im, np.float32) / 255.0
+    l = arr[..., :3] @ W601
+    arr[..., :3] = np.clip(l[..., None] + (arr[..., :3] - l[..., None]) * k, 0.0, 1.0)
+    return Image.fromarray((arr * 255 + 0.5).astype('uint8'), 'RGBA')
 
 rep = {}
 for e in json.load(open(os.path.join(HERE, 'REPORT.json'))):
@@ -112,9 +140,12 @@ def main():
         left = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
         poses = []
         for k in range(CELLS):
-            # premultiplied-Lanczos to the shared scale (family resize law)
-            ck = downscale(frs[k].crop(crop),
-                           max(1, int(np.floor((crop[2] - crop[0]) * scale))))
+            # premultiplied-Lanczos to the shared scale (family resize law),
+            # then the species' sheet-grade parity boost (same pixels feed both
+            # sheet halves, so the byte-exact mirror law is untouched)
+            ck = boost_ink(downscale(frs[k].crop(crop),
+                           max(1, int(np.floor((crop[2] - crop[0]) * scale)))),
+                           BOOST[stem])
             # paste so the pivot lands at exactly (px0, py0) in this cell.
             # The union crop is wider than a cell; masked paste clips at the
             # cell border - the fit search above guarantees nothing is cut.
