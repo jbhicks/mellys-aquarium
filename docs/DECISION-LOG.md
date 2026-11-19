@@ -1074,3 +1074,37 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   re-bake). check_all 10/10; controls ALL ASSERTIONS HELD; fleet landmarks
   OK. Files: pilot/pigment_landmarks.py, pilot/pigment_controls.py, story.
   Zero device bytes - deploy remains the measured no-op.
+
+## 2026-11-19 — caustics/specular audit RE-VERIFIED on normals-fixed bytes (no code changes)
+
+- **Why now:** BOARD line 45-46 stamped the "living light" audit complete on
+  11-18 - under the REST-NORMAL law. `eaf26a5` changed how fish are lit
+  (analytic deformed normals), so the wet-specular law was no longer proven on
+  the shipped tip. Re-ran the shipped probe (`pilot/caustics_audit.js`, same
+  rig as the two prior stamps) plus a new fish-side toggle A/B (frozen poses,
+  frozen uPhase, sheen/dapple/clip readout with `__fishNrmFix` 1 vs 0).
+- **Law 1 (sand dapple alive, cfade taper intact):** band dPct 0.2 / 0.8 / 2.3
+  / 5.5 / 5.0 / 3.7 near->far vs baseline [0.1, 1, 2.9, 9.2, 6.1, 5.4]; peak
+  16-20% (baseline 12-20%). Shape matches; absolute values differ by boot
+  (fish/reef shadow occupancy of the sand windows) - the LAW is taper shape +
+  far-band ~0, both hold. No translucent sheet anywhere: caustics are painted
+  into the sand shader (`patchCausticField`) and into the fish shader
+  (`uCaustic`), per the "light is painted into surfaces" law; production wide
+  frames reviewed in the normals slice show no plane edge.
+- **Law 2 (fish carry the dapple):** present and lawful-small: anthias window
+  moves 3.4% (vs 0.6% baseline - the baseline's near-zero anthias reading
+  reproduced HIGHER, not lower), while yellow/parrot flanks read 0.1-0.3%
+  (emissive-dominated bodies). The earlier "2.1% fleet" headline was the first
+  boot's pinned fish; per-body values legitimately vary with body reflectivity.
+- **Law 3 (wet, not clipped):** materials fish cc 0.3 / rough 0.55 / metal 0,
+  coral rough 0.92 - unchanged from baseline. ZERO clipped pixels in every
+  window, close-up flank columns included. Flank sheen (brightest-15% / median)
+  changes by <= 0.6 with the normals fix (yellow 1.13->1.14, moorish 5.31->4.74,
+  anthias 3.07->2.92): the fix spreads highlights along the wave instead of
+  killing them - exactly the intended law, with ACES headroom intact.
+- **Field-on-solids (law 4, REEF-04):** orientation retention tracks pow(N.y,2)
+  as predicted - rock crowns 0.93-0.96, flanks 0.54-0.79; field contribution on
+  tops 0.5-2.7%, zero clip. Coral tops read matte (fieldPct 0.1-0.2).
+- **Verdict: AUDIT PASSES on the current production bytes; no code shipped**
+  (this commit is evidence + stamps only: /tmp/opencode/caustics_audit_nrm.json
+  + fish_spec.json). Witness list remains complete on shipped bytes.
