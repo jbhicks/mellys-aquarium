@@ -129,3 +129,11 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   census). Committing mine would bundle an unreviewed file; the polite move
   is to review/ship that diff as its own batch first. Logged for the human:
   it exists and looks deliberate (real-photo gill band + chin, CAND5 law).
+- **ACHILLES WIP reviewed - PARKED WITH RED FLAG** — the uncommitted
+  `species.py` diff (gill band + pale snout + amber/blue eye, branch-tip work
+  from the 11-18 lapsed session) renders at 15:41 (`out/achilles_tang_sheet`):
+  the FACE marks match the photo well, but the render LACKS the orange flank
+  patch the shipped art and photo both carry - either an intermediate state or
+  a second defect. Not shipping, not reverting (author may still be alive);
+  the diff is preserved. SKIN-01 work can still land in this file via
+  `git add -p` per-function hunks without touching it.
