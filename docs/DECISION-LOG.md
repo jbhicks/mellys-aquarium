@@ -71,3 +71,25 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   direct-2D turn route (FLEET-01) ships. Unrelated WIP left untouched in the
   tree: `tools/fish-render/species.py` achilles gill/mouth re-author (that
   is SKIN-01 territory - to be reviewed as its own arc).
+- **TURN-03 witness + the compile-crash catch** — the sim witness (brs-node on
+  the packaged zip) earned its keep: the first fleet zip DIED on a BrightScript
+  compile error (`then _` continuation in turn2MetaFor - human-readable code,
+  illegal in the parser; brs-node also rejects `or _` in if-conditions). Fixed
+  to one-line ifs (b57449f + follow-up; lesson logged in the code comment).
+  Rebuilt from detached worktree: zip `2c8ca91e…`, sha-verified byte-identical
+  over HTTPS on :8093 and :8665. Runtime witness from the channel's own traces:
+  `turn2 art loaded <species> cell 100x69` + `arc start/arc end cells=R01234|
+  43210 dur=0.808` — the full 5-cell forward+reverse arc plays on both sides in
+  the real Roku runtime; frame captures around the print show the saddle wrasse
+  mid-rotation, tone continuous (evidence /tmp/opencode/sim-turn-crops/).
+  Turn2 fleet arc CLOSED: the human's "turning images don't match" defect is
+  fixed at the pixels (0.87-0.97 seam ratio), at the gate (140 PASS), and in
+  the runtime. check_all quick stays green. `main` fast-forwarded to HEAD.
+- **TURN-03 fleet legend reviewed & arc closed** — legend from production
+  bytes (/tmp/opencode/FLEET-legend-turn2.png, tool now committed as
+  pilot/turn2_fleet_legend.py): 20 rows (19 v2 species + milletseed V1
+  control), cruise cell vs pose0/2/4. PASS on tone continuity, right-facing
+  _r law, monotonic foreshortening, head-on anatomy-as-anatomy, pigment
+  survival (incl. the toned chromis/queen). Motion strip: saddle_wrasse arc
+  frames from the brs-node witness run. Story marked DONE; the milletseed
+  direct-2D turn route is folded into FLEET-01 (its natural home).

@@ -37,7 +37,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | **P0** | REEF-02 | [Reef and water](reef-and-water.md#reef-02--coherent-layered-reef-composition-and-roku-scenery-bake) | Seed RNG and clamp floats in `build_scene.py` to unblock `v0.25.27` lobe coral | Blocked by determinism |
 | **P1** | FISH-ART-05 / FLEET-01 | [Fish art](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins), [Palette](fleet-palette-and-species.md) | Direct-2D cutouts for deep-bodied species (spotfin balloon defect, chromis, pyramid butterfly) | Ready |
 | **P1** | SKIN-01 (new, 2026-11-19) | [Palette](fleet-palette-and-species.md) | Re-author the 7 waiver species' v2 skins with authored shading depth (chromis/queen too bright vs photos; pigment gate reds stay waived until then) | Ready |
-| **P1** | TURN-03 (new, 2026-11-19) | [Fish motion](fish-motion.md) | Turn2 fleet arc: grade-matched 5-pose turns for all species (this session) + direct-2D turn route for milletseed | In progress |
+| ~~P1~~ | TURN-03 | [Fish motion](fish-motion.md) | Turn2 fleet arc: **DONE 2026-11-19** - 19-species grade-matched turns shipped (gate 140/0, runtime arc witness, legend reviewed); the milletseed direct-2D turn lives on inside FLEET-01 | **DONE** |
 | **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Unified blocking pre-flight runner (`tools/check_all.py`) | **DONE** — landed and green; generalized gates now extended to sheet-holes/pigment/fleet legend |
 | **P2** | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` | **DONE** — catalog/diagnostics/environment/behaviors extracted (ROADMAP §4 note 2026-11-15) |
 | **P2** | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | `--witness` polling for screensaver witness workflow | Ready |
@@ -53,7 +53,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Blocked by M0 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | Ready | Photo accuracy, coherent materials, and efficient sprite resolution |
-| FISH-MOVE-01 | M1 | In progress 2026-11-19 (turn2 fleet arc) | Full-turn continuity and pivot-stable art |
+| FISH-MOVE-01 | M1 | Done 2026-11-19 (turn2 fleet arc shipped, gate 140/0 + runtime witness) | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
