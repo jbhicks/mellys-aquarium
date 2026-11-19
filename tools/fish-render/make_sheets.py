@@ -39,6 +39,11 @@ TARGET_W = {
     # at tank distance; 100 px = 7.8% of 1280, body height ~31 px, inside the
     # fleet band with cruise content 26-27 px (spec: body height ~30-40 px).
     'cleaner_wrasse': 100,
+    # v0.25.27 v2 fleet: these sheets filmed via the v2 bake route; widths are
+    # the SHIPPED cells, recorded here so the WebGL film path reproduces the
+    # exact zip contract for the 2026-11-18 full-fleet grade re-bake.
+    'garibaldi_damselfish': 110, 'green_chromis': 80, 'hawaiian_sergeant': 100,
+    'mandarin_fish': 80, 'pacific_blue_tang': 110, 'queen_angelfish': 120,
 }
 
 

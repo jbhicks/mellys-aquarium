@@ -494,3 +494,39 @@ fail is the KNOWN retired-instrument red
   stale smoke frames can never masquerade as bake film input.
 - Instrument law noted: the smoke split-playwright-in-system-python /
   score-PIL-in-venv lesson (known env law, re-learned as a failed first pass).
+## HUMAN ORDER: "get the changes baked down to 2D" - promotion arc opened
+- Pipeline archaeology (this was NOT the assumed path - three findings):
+  1. The live fish material is EMISSIVE-DOMINANT (emissiveMap=skin, 0.7,
+     toneMapped=false; fishMaterial()). The FISH_SAT shader injection edits
+     diffuseColor, which the emissive layer bypasses - so a shader-grade does
+     NOT reach film output (measured: 1.65-grade film sat50 0.21 == ungraded
+     0.20; un-graded pre-boost shipped art 0.20; shipped-boosted 0.30).
+  2. The production sheet look is built by a PIXEL-LEVEL saturation op at
+     assembly: bake_provenance.json records "saturation_boost": 1.2 per sheet
+     (11-17 entries). No committed script computes it - yesterday's round was
+     inline, undocumented. The bake clamp was never the grade barrier I
+     assumed; the barrier was the missing boost step.
+  3. Canonical film chain = ?bake= page + swim_film_driver.js (fishcore law:
+     uAmp = swim amp/0.26; tang 0.615) + pilot_bake.py (union-silhouette crop
+     +10px pad, ACES+sRGB verbatim, TARGET_W cell widths). The naive
+     ?bake= auto-capture path frames the fish edge-to-edge and films at the
+     wrong pose -> gate-proven wrong (sholes dust, facing ambiguity).
+- Fixes shipped: pilot_bake gains --saturation-boost (house mix() vibrance on
+  channel sheets only; masters/negatives stay RAW; recorded in REPORT.json);
+  fleet_film_run.py committed (19 species, per-species fishcore uAmp mirror,
+  shader-error-watched, no negatives->art shortcut); main.js GLSL int-literal
+  trap bit AGAIN (FISH_CONTRAST=1.0 interpolated as `1`, fishless page) - now
+  fstr() guards every injected constant and the bake branch is restored RAW
+  (provenance law intact); BAKE clamp-removal reverted once (2) showed the
+  film path was never graded anyway.
+- achilles single-spec proof through the full chain: CAND5 GLB swap (amber
+  eye-ring now 444 head-px on the real sheet vs shipped 0; GLBs promoted into
+  build/gltf, originals backed up), amp 0.615 film, sholes clean, gait/
+  pigment/landmarks/idmarks GREEN; facing stage's rise-metric reads the
+  committed art identically (stale calibration, known-red); sat50 0.30 -> 0.31
+  - vibrance on a near-black-body fish is small by nature (black pigment has no
+  chroma to raise); bright species are where the fleet shift will read.
+- Human-art safety: uncommitted 2D achilles sheets + species.py backed up to
+  /tmp/opencode/art-backup-1118 BEFORE any promotion touched images/fish; the
+  assembly step backs every pre-grade sheet to .../pre-grade/ once.
+- Fleet film + assemble + full fish_gate + legend + package = in flight.

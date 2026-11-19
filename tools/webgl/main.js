@@ -724,9 +724,19 @@ function prepare(gltf) {
   };
 }
 
-// PSYCHE pass: live-fish vibrance multiplier (1.0 = off). Interpolated into
-// the fragment shader below; see docs/AUTONOMOUS-2026-11-18.md Decision 4.
+// PSYCHE pass: fish vibrance multiplier (1.0 = off), applied to the film path
+// too since the 11-18 re-bake arc. Interpolated into the fragment shader
+// below; see docs/AUTONOMOUS-2026-11-18.md Decision 4.
 const FISH_SAT = 1.65;
+// PSYCHE contrast: hue-preserving luma expansion around 0.5 (1.0 = off). The
+// 11-18 figure-ground probe measured fish sitting AT water luminance (Weber
+// -0.009..-0.17 for the dark/blue rows) - vibrance cannot fix same-value blend.
+// Kept OFF for baking: dark-bodied sheet art (luma50~27) clamps to black under
+// this expansion and sheet saturation DROPS (measured 11-18, achilles 0.30 ->
+// 0.21). Its value is the lit studio view, if ever re-enabled there.
+const FISH_CONTRAST = 1.0;
+// GLSL needs a float literal; String(1.0) === "1" is an int there (54ce862).
+const fstr = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 
 function injectFishShader(mat, uniforms, flip) {
   mat.onBeforeCompile = (shader) => {
@@ -826,11 +836,22 @@ function injectFishShader(mat, uniforms, flip) {
         // fish_gate + human sign-off re-bake arc.
         {
           float _l = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-          // "1.0" in quotes on purpose: JS String(1.0) === "1", and GLSL ES 1.0
-          // has no mix(vec3,vec3,int) overload - the bare 1 broke the bake page's
-          // whole fish fragment shader under strict validators (swiftshader/ANGLE
-          // refuse to compile; fish vanished from every bake frame 11-18).
-          diffuseColor.rgb = clamp(mix(vec3(_l), diffuseColor.rgb, ${BAKE_ID ? "1.0" : FISH_SAT}), 0.0, 1.0);
+          // fstr() and quoted "1.0" on purpose: JS String(1.0) === "1", and
+          // GLSL ES 1.0 strict validators (swiftshader/ANGLE) reject int where
+          // float is required - the bare 1 broke the bake page's whole fish
+          // fragment program once already (54ce862; fish vanished from every
+          // bake frame 11-18). The film/bake path stays RAW by law (provenance
+          // ledger): the sheet's saturation boost is a pixel op at assembly
+          // (bake_provenance.json saturation_boost), not this shader.
+          diffuseColor.rgb = clamp(mix(vec3(_l), diffuseColor.rgb, ${BAKE_ID ? "1.0" : fstr(FISH_SAT)}), 0.0, 1.0);
+          // PSYCHE contrast: pivot-0.5 luma expansion (FISH_CONTRAST, "1.0"=off).
+          // 11-18 figure-ground probe: fish sat AT water luminance (Weber
+          // -0.17..0.0 for blue/dark rows); chroma boost cannot separate same-
+          // value silhouettes - value can. Kept 1.0 (off) pending that call.
+          float _l2 = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+          float _k = ${BAKE_ID ? "1.0" : fstr(FISH_CONTRAST)};
+          diffuseColor.rgb = clamp(vec3(clamp((_l2 - 0.5) * _k + 0.5, 0.0, 1.0))
+                                   + (diffuseColor.rgb - vec3(_l2)) * _k, 0.0, 1.0);
         }`);
   };
   mat.customProgramCacheKey = () => 'aquarium-fish';

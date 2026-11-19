@@ -53,6 +53,7 @@ BAKE_TO_TARGET = {
     'saddle': 'saddle_wrasse',
     'anthias': 'anthias',
     'puffer': 'stripebelly_puffer',
+    'cleaner': 'cleaner_wrasse',
 }
 
 

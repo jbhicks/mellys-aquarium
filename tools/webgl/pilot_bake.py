@@ -195,6 +195,14 @@ def main():
     ap.add_argument('--close-sheet-holes', action='store_true',
                     help='sheet-stage repair of the dust class after downscale '
                          '(see close_sheet_holes); off by default')
+    ap.add_argument('--saturation-boost', type=float, default=1.0,
+                    help='vibrance on the CHANNEL sheets (1.0=off): rgb -> '
+                         'luma + (rgb-luma)*k, clamped - the same mix() the live '
+                         'FISH_SAT grade uses, applied to final pixels because '
+                         'the film material carries its level on the emissive '
+                         'layer, which the shader grade does not touch. '
+                         'Recorded in REPORT.json (saturation_boost); master '
+                         'strip and negatives stay RAW.')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     legacy = a.species == 'yellow_tang'
@@ -253,6 +261,14 @@ def main():
 
     # 3. channel-format sheets (downscale to the product's cell width)
     small = [downscale(fr, a.target_w) for fr in cropped]
+    if a.saturation_boost != 1.0:
+        W601 = np.array([0.299, 0.587, 0.114])
+        for i, fr in enumerate(small):
+            arr = np.asarray(fr, np.float32) / 255.0
+            l = arr[..., :3] @ W601
+            arr[..., :3] = np.clip(l[..., None] + (arr[..., :3] - l[..., None])
+                                   * a.saturation_boost, 0.0, 1.0)
+            small[i] = Image.fromarray((arr * 255 + 0.5).astype('uint8'), 'RGBA')
     sheet_closure = None
     if a.close_sheet_holes:
         sys.path.insert(0, os.path.abspath(os.path.join(
@@ -316,6 +332,7 @@ def main():
     prod_dec = sum(decoded(v[1], v[2]) for v in prod.values())
     rep = {
         'species': a.species, 'frames': a.frames, 'distinct_hashes': distinct,
+        'saturation_boost': a.saturation_boost,
         'hole_closure': closure, 'sheet_closure': sheet_closure,
         'union_bbox': list(box), 'cell_capture_px': [cropped[0].width, cropped[0].height],
         'coverages_px': [b[4] for b in boxes],
