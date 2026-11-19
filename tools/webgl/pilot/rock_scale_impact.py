@@ -15,10 +15,12 @@ re-authored h table that reproduces today's heights. Overlap counts and ground c
 the choice belongs to the human eye, not to arithmetic.
 """
 import math
+import os
 import re
 import sys
 
-MAIN = r"C:\Users\joshu\Projects\aquarium-qwen\tools\webgl\main.js"
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAIN = os.path.join(HERE, '..', 'main.js')
 # from rock_09_2k.gltf, measured from the raw BIN vertices (pilot/glb_bbox_parity.py + rock_shape.py)
 BX, BY, BZ = 0.0740, 0.0329, 0.1446
 BH = BY                      # what main.js divides by today

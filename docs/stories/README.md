@@ -58,7 +58,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
 | FLEET-01 | M1b | In progress 2026-11-19 (milletseed+spotfin+pyramid+flame done, >=3 small colourful MET; magenta/pink census gap next) | Hawaii-plausible palette expansion and direct-2D cutouts |
-| REEF-01 | M2 | Ready | Correct rock dimensions, placement, and contact |
+| REEF-01 | M2 | DONE | Correct rock dimensions, placement, and contact — option B shipped 2026-11-19: plan clamped 1.6x height (2210→293 u² ground, 62→3 overlap pairs, heights unchanged); integration/silhouette probes re-run before/after (fusing 56→17, underFloor 4→1, seam held n1/4px, floating 0); one new interpenetration found and fixed (rock −23.4 / coral −25.9), see DECISION-LOG |
 | REEF-02 | M2 | Done 2026-11-19 (determinism_check 0px on shipped bytes; lobe hero promoted; anchors gate live) | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |

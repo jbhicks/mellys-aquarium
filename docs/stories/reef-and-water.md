@@ -6,7 +6,10 @@ and usable space for fish.
 
 ## REEF-01 — Correct rock dimensions, placement, and contact
 
-**Priority/status:** M2 / Ready.
+**Priority/status:** M2 / **DONE 2026-11-19** (option B: authored heights kept,
+plan extent clamped to 1.6x height; probes re-run, evidence in DECISION-LOG;
+"several genuinely different rock assets" remains open for REEF-02's hero
+composition — rotation variety only so far).
 
 ### Current evidence
 

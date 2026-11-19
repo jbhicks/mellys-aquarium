@@ -482,3 +482,45 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   clown_wrasse` x1, `[turn2] clown_wrasse arc start` x1 (near-bucket flip arc
   fired), 0 errors across 283 log lines. FLEET-01 roster 23 fully witnessed
   on production bytes.
+
+## 2026-11-19 — REEF-01: rock dimensions fixed in main.js (option B, measured)
+
+- **Fault** (board L66): `scale = h/bh` used the scan's THIN Y axis as the height
+  reference, inflating every rock footprint 4.4x — 2210 u2 of ground, 62/1326
+  footprint pairs overlapping, the mid-ground ridge one merged blob.
+- **Option priced and chosen: (B)** keep the authored heights, clamp the plan
+  extent to 1.6x height (`rock_scale_impact.py`: 293 u2, 3 overlapping pairs,
+  heights and ridge silhouette unchanged by construction). (A) rejected: shrinks
+  heights 0.23x. Implementation measures the clone's real box (`plan = max(x,z)`
+  extent) and applies `obj.scale.set(s*k, s, s*k)`, k = min(1, 1.6h/(plan*s)) —
+  per-axis, not "an arbitrary local axis" as the story clause requires.
+- **Probe law respected** (board: aggregates re-key, inflated-geometry baseline):
+  `__reefIntegration` + `__reefSilhouette` run before and after on the live studio
+  (:8092), root aggregates only. Before → after: fusing pairs 56→17, touching
+  4→1, underFloor (z-fighting) 4→1, baseGapMin 0.021→0.041 (out of the <0.05
+  sliver band), hist <0.05 3→1; crossKind coral↔rock 22→7, rock↔rock 15→3.
+  **Held at baseline:** seam gate identical (n 1, max 4 px, the known pre-existing
+  pair), floating 0, offGround 6, settle medians bit-identical (rock -9.02,
+  coral -8.02), intersecting back to exactly the 1 pre-existing coral↔coral pair.
+  Two identical probe passes reproduced every number (determinism).
+- **One NEW red, found and fixed** (correction-loop budget 1 of 2): the clamped
+  boulder `[-2,-24,3.2]` now carried its surface across coral spot `[-2,-25]` —
+  tightest all=0.047, a genuine new interpenetration the inflated slab had hidden
+  (the coral had been buried in the blob). Repaired with two single-scalar nudges
+  in the authored tables — rock to z −23.4, coral to z −25.9 — re-probed green
+  (intersecting 1 = baseline; the moved boulder keeps a 0.228 fuse-band bommie
+  neighbour so the ridge stays locally connected; zone crop shows no floating
+  fragment or daylight gap).
+- **Adjudicated as intended, not a regression:** isolatedCount 60→96, unfused
+  rocks 11→41 — the pre-fix "fusion" WAS the 4.4x artifact; distinct boulders with
+  sand channels is the story law ("remove accidental footprint fusion"). Eye A/B
+  (ridge-left/center/foreground crops) confirms boulder reading, unchanged heights.
+- **Gates:** check_all 10/10 (its scenery gates read the BAKED layers; WebGL
+  main.js feeds no shipped artifact — no zip repin, no device impact).
+  `__reefHeads` grazing tops: rock heights unchanged, coral table moved by 0.9 u
+  at one w=0.6 spot; graze anchors derive from baked bytes, unaffected.
+- **Residual, honest:** the one pre-existing coral↔coral interpenetration
+  ([-16,-26], all 0.019) stands as-is — untouched by this change, held as
+  baseline. Story clause "use several genuinely different rock assets" is NOT
+  satisfied by this fix (still rock_09 + yaw variety) — that belongs to REEF-02's
+  hero composition, noted there, not silently claimed.

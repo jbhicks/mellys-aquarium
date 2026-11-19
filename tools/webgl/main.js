@@ -135,7 +135,7 @@ const CORAL_SCANS = [
     [2.0, -32.0, 1.1, 0.9], [-24.0, -30.0, 1.0, 0.85],
   ] },
   { file: 'rose_brain/rose_brain_coral_small.glb', h: 2.4, stand: false, places: [
-    [-2.0, -25.0, 0.6, 1.0], [18.0, -23.0, 2.4, 0.85], [-19.0, -5.0, 1.2, 0.75],
+    [-2.0, -25.9, 0.6, 1.0], [18.0, -23.0, 2.4, 0.85], [-19.0, -5.0, 1.2, 0.75],
     [6.0, -16.0, 1.6, 0.7],
   ] },
   { file: 'fan_med/fan_coral_med_small.glb', h: 2.6, stand: true, places: [
@@ -268,7 +268,7 @@ async function loadReef() {
       [-14, -30, 4.6, 0.5], [-6, -34, 2.4, 1.2], [4, -31, 4.2, 2.0],
       [16, -33, 2.2, 0.8], [24, -28, 3.4, 1.7], [-24, -26, 1.9, 2.4],
       [-18, -18, 3.6, 1.1], [12, -26, 2.0, 0.3], [20, -20, 2.8, 2.0],
-      [-11, -22, 4.4, 1.4], [8, -17, 1.8, 0.9], [-2, -24, 3.2, 1.8],
+      [-11, -22, 4.4, 1.4], [8, -17, 1.8, 0.9], [-2, -23.4, 3.2, 1.8],
       [28, -34, 2.6, 0.5], [-30, -20, 3.8, 1.2], [3, -28, 2.1, 2.3],
       [-25, -34, 4.8, 0.9], [26, -24, 1.6, 1.6], [-20, -27, 3.0, 2.2],
       [10, -23, 1.5, 1.2], [30, -28, 2.4, 0.6], [-33, -27, 3.2, 1.7],
@@ -281,6 +281,14 @@ async function loadReef() {
       obj.updateMatrixWorld(true);
       const b = new THREE.Box3().setFromObject(obj);
       const bh = Math.max(b.max.y - b.min.y, 0.001);
+      // REEF-01: this scan's local Y is its THIN axis, so scaling purely by
+      // h/bh inflated the footprint ~4.4x and fused the ridge into one mass.
+      // Keep the authored height; clamp the plan extent to a boulder-like
+      // 1.6x height (pricing: 2210->293 u^2 ground, 62->3 overlapping pairs,
+      // ridge silhouette unchanged).
+      const plan = Math.max(b.max.x - b.min.x, b.max.z - b.min.z);
+      const s = h / bh;
+      const k = Math.min(1, (1.6 * h) / (plan * s));
       obj.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = true;
@@ -289,7 +297,7 @@ async function loadReef() {
         o.material = o.material.clone();
         o.material.color.setRGB(0.95, 1.05, 1.18);
       });
-      obj.scale.setScalar(h / bh);
+      obj.scale.set(s * k, s, s * k);
       obj.position.set(x, -9.0, z);
       obj.rotation.y = yaw;
       scene.add(obj);
