@@ -60,9 +60,14 @@ BOOST.update({'green_chromis': 1.35, 'queen_angelfish': 1.30})
 # shade_ink in pilot_bake MUST carry the identical wedge/ink grade here, or the
 # flip seam shows a shading jump. 0 = unshaded (fleet default).
 SHADE = dict.fromkeys(JOBS.values(), 0.0)
-SHADE.update({'green_chromis': 0.60, 'queen_angelfish': 0.60})
+SHADE.update({'green_chromis': 0.60, 'queen_angelfish': 0.60,
+              'saddle_wrasse': 0.30, 'mandarin_fish': 0.60,
+              'pacific_blue_tang': 0.60, 'hawaiian_sergeant': 0.75,
+              'garibaldi_damselfish': 0.90})
 INK = dict.fromkeys(JOBS.values(), 0.0)
-INK.update({'queen_angelfish': 0.70})   # con cap 0.46 is the binding law here
+INK.update({'queen_angelfish': 0.70,   # con cap 0.46 is the binding law here
+            'mandarin_fish': 0.50, 'pacific_blue_tang': 0.50,
+            'hawaiian_sergeant': 0.50, 'garibaldi_damselfish': 0.50})
 
 
 def boost_ink(im, k):

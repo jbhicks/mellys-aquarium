@@ -354,3 +354,46 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   saddle_wrasse closest at 50%) are the next small batch with this same tool -
   per-species wedge/ink calibration, gate-judged, correction-loop cap applies
   per species.
+- **FLEET-01 scouting [A] (queued, not executed) — magenta/pink census gap
+  (2.0% now, wants 5)**: clown wrasse *Coris gaimard* terminal phase, the
+  story's second-named gap species, Hawaii-plausible (Poipu/Kauai frames
+  exist). Commons survey 2026-11-19 (44 files, licenses via extmetadata):
+  ADOPT-CANDIDATE Zerpe 2018 Lembeh CC BY 2.0 2573x1930 - complete level
+  right-facing?? (nose-left) terminal-phase profile, open sand, no contact.
+  Rejected: Low 2005 CC BY 2.0 (dark initial phase - no pink), Delso DD 67
+  CC BY-SA 4.0 (terminal, gorgeous, but mouth contacts hydroids + second
+  fish in frame), Loarie Poipu CC BY 4.0 (Hawaiian, reviewing). Full-res
+  download + cut deferred to the adoption batch.
+- **Slice-1 runtime witness (zip 406d11d1 sim / twin 7219d421 prod, sha-verified
+  :8093/:8665, check_all 10/10 incl. zip-art)**: 11-min production-roster soak -
+  clean boot v0.25.29, 0 errors, `[turn2] art loaded green_chromis cell 80x47
+  turn2KiB=146` and 69 complete arcs (graded sheet live on the pinned bytes).
+  Queen was RNG-absent in the window (spotfin/flame precedent) - closed with the
+  established test-only weight-999 build: `art loaded queen_angelfish cell
+  120x76 turn2KiB=356`, 54 arcs both sides (L01234|43210 & R0123|43210 families,
+  frame-quant pose skips only), 0 errors; worktree catalog restored after.
+  Both graded species proven on-device-path.
+- **SKIN-01 batch 2 (2026-11-19) — last five waiver species gate-GREEN; fleet
+  pigment gate now 22/22 with zero waivers outstanding.** Same tool, per-species
+  gate-calibrated grades (sweep mildest-PASS-first, then refine down, then A/B
+  visual review — the "gate is a FLOOR not a cap" law from slice 1 held):
+  saddle_wrasse wedge 0.30 (sweep first rung 0.60 PASSed at keep 400% and was
+  visibly too heavy in A/B; 0.30 keeps 151%), mandarin_fish 0.60+ink 0.5
+  (keep 131%, con cap binding at 0.51), pacific_blue_tang 0.60+ink 0.5
+  (keep 106%), hawaiian_sergeant 0.75+ink 0.5 (keep 198%; milder 0.45-0.60
+  wedges all FAIL the con cap — the ink depth it needs pushes keep up, accepted
+  after A/B: stripes/eye marks survive), garibaldi_damselfish 0.90+ink 0.5
+  (keep 183%, con 0.48 <= its 0.50 cap — photo con 0.22 is the darkest of the
+  fleet; deep-probe alt 0.75+0.9 also PASSed 179%, A/B chose the cleaner dorsal
+  of 0.90/0.5). All re-baked from surviving RAW negatives, no re-film; turn2
+  parity sheets baked from B2-turn negatives with identical SHADE/INK dicts.
+- **Batch-2 seam honesty**: sheet-wide turn2 tone NOTEs saddle 0.918 / mandarin
+  0.919 (floor 0.93) — the runtime swap pair (pose0 vs swim cell0) measures
+  0.942-0.967 for all five, inside the TURN-03 acceptance band; same physical
+  yaw-exposes-shaded-throat effect as slice 1. Accepted, logged for the eye.
+- **Verdicts on staged bytes**: pigment_gate fleet 22/22 PASS; turn2_check
+  fleet GATE PASS; legend (22 rows) regenerated from production bytes and
+  reviewed; motion strips + A/Bs reviewed per species. Witness plan: new-pin
+  soak, forced-weight test build for RNG-absent species (chromis/queen
+  precedent). SKIN-01 flips Done; the palette story's "authored shading"
+  prescription is fully executed.

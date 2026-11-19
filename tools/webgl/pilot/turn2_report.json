@@ -1250,11 +1250,11 @@
      ]
     }
    ],
-   "bytes_r": 35988,
-   "bytes_l": 35862,
-   "tone_sheet_mean_lum": 110.8,
+   "bytes_r": 35484,
+   "bytes_l": 35393,
+   "tone_sheet_mean_lum": 101.4,
    "tone_swim_cell0_mean_lum": 120.7,
-   "tone_ratio": 0.918
+   "tone_ratio": 0.84
   },
   "anthias": {
    "cell": [
@@ -1595,11 +1595,11 @@
      ]
     }
    ],
-   "bytes_r": 38699,
-   "bytes_l": 38769,
-   "tone_sheet_mean_lum": 113.3,
-   "tone_swim_cell0_mean_lum": 119.0,
-   "tone_ratio": 0.952
+   "bytes_r": 40399,
+   "bytes_l": 40651,
+   "tone_sheet_mean_lum": 90.0,
+   "tone_swim_cell0_mean_lum": 94.7,
+   "tone_ratio": 0.951
   },
   "green_chromis": {
    "cell": [
@@ -1825,11 +1825,11 @@
      ]
     }
    ],
-   "bytes_r": 31489,
-   "bytes_l": 31187,
-   "tone_sheet_mean_lum": 162.2,
-   "tone_swim_cell0_mean_lum": 170.4,
-   "tone_ratio": 0.951
+   "bytes_r": 30954,
+   "bytes_l": 30779,
+   "tone_sheet_mean_lum": 126.3,
+   "tone_swim_cell0_mean_lum": 132.3,
+   "tone_ratio": 0.955
   },
   "mandarin_fish": {
    "cell": [
@@ -1940,11 +1940,11 @@
      ]
     }
    ],
-   "bytes_r": 32460,
-   "bytes_l": 32495,
-   "tone_sheet_mean_lum": 107.5,
+   "bytes_r": 31814,
+   "bytes_l": 31903,
+   "tone_sheet_mean_lum": 89.3,
    "tone_swim_cell0_mean_lum": 116.5,
-   "tone_ratio": 0.923
+   "tone_ratio": 0.766
   },
   "pacific_blue_tang": {
    "cell": [
@@ -2055,10 +2055,10 @@
      ]
     }
    ],
-   "bytes_r": 37936,
-   "bytes_l": 37558,
-   "tone_sheet_mean_lum": 93.1,
-   "tone_swim_cell0_mean_lum": 99.5,
+   "bytes_r": 38616,
+   "bytes_l": 38484,
+   "tone_sheet_mean_lum": 75.9,
+   "tone_swim_cell0_mean_lum": 81.1,
    "tone_ratio": 0.935
   },
   "queen_angelfish": {
