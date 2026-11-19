@@ -484,3 +484,13 @@ fail is the KNOWN retired-instrument red
   membrane. Decision (keep-and-refine vs revert) is the human's; evidence is
   in this file, the reports, and #6269's thread. The uncommitted files stay
   untouched in the working tree.
+## FLEET bake-path smoke: 20/20 species fish, zero shader errors
+- The int-literal shader bug (54ce862) had made the whole bake/film channel
+  fishless fleet-wide, not just for the Achilles work that discovered it.
+  Post-fix smoke test: every SPECIES id loaded ?bake=<id>, reached
+  __dbg.fish===1, and a grab() shows real fish ink + skin chroma (ink
+  594k-835k px, sat-median 0.40-0.59 across all 20), with the page console
+  watched: ZERO shader-compile errors. Shots/ dir cleaned after every page so
+  stale smoke frames can never masquerade as bake film input.
+- Instrument law noted: the smoke split-playwright-in-system-python /
+  score-PIL-in-venv lesson (known env law, re-learned as a failed first pass).
