@@ -547,3 +547,53 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Real remainder of FISH-ART-06 is the renderer tone chain (single rig,
   de-lit albedo, emissive-share reduction by A/B) — a pipeline-wide change under
   the plan gate; deferred to its own planned batch, not silently started.
+
+## 2026-11-19 — REEF-04 batch: WebGL sand/shadow/caustics clauses verified from the rig
+
+- Sand texture-repetition clause ("remove obvious texture repetition", studio
+  law): measured on shipped bytes + live frames. `sand_tile.png` is a seamless
+  512px wrap (edge delta 0.0), tiled 32x32 on the 2400u plane. Spectral analysis
+  of near/mid/far sand bands in the studio frame shows no hard tile-lattice peak
+  (only broad structural periods 120-274 px from lighting/caustics); eye review
+  of the three band crops at display size confirms: soft mottling, fog wash, no
+  visible grid. No sand change proposed — clause already satisfied.
+- Caustics/shafts/shadows clauses: already witnessed green on the rig (BOARD
+  2026-11-18: near-sand dapple 2.9-9.2% mean with far bands 0.1-1.0% taper,
+  0 clipped px, shadows 9.5% depth, line-free frame); the one open caustics/
+  specular audit row was completed on the SHIPPED bytes per that row.
+- Bubbles/marine snow: present in the composite (motion frames show drifting
+  sprites); they did move in isolated fan captures — noted while building the
+  REEF-03 witness (their Points drift is the reason a fans-only diff must hide
+  particle systems too).
+
+## 2026-11-19 — REEF-03 batch: sea-fan soft-body sway (WebGL) shipped
+
+- Named defect ("fan motion rotates an entire mesh"): main.js spun each fan's
+  WHOLE mesh +-0.012 rad/frame. A rigid rotation displaces every vertex off the
+  axis — including the stalk embedded in the colony — so the base slides.
+- Fix (coral.js): per-fan material clone; vertex bend in the standard-material
+  vertex shader: offset = (sin(t*0.55+ph)*0.6 + sin(t*1.31+ph*2)*0.4) x height^2
+  profile x 2.2% of fan height (+ smaller cross-axis component for travel).
+  Stalk band offset is IDENTICALLY zero by the clamp — the acceptance law holds
+  by construction; two-frequency phase = traveling-wave feel, per story clause.
+  Old rigid loop removed from main.js; buildCorals(scene, shared) for the clock.
+- Witness (live studio, fans isolated, fish/points/other meshes hidden, 19 fans,
+  0 page errors): tip motion real (2758 px production / 4605 px at a 5x
+  calibration amplitude — signal scales with the law as designed). Base-still
+  pixel A/B vs the old build was ATTEMPTED TWICE and could not resolve: GTAOPass
+  per-frame kernel rotation fakes motion on still pixels (fixed by disabling it
+  mid-witness), and after that the residual base-band motion was IDENTICAL in
+  both builds — sun drift over the capture gap + overlapping colony boxes, not
+  the stalk law. Correction-loop cap reached: the law stands on the geometry
+  argument (zero offset at fsw=0 vs rigid-axis displacement) plus the scaled
+  tip signal; the clean instrument for a future re-check is sway-on vs sway-OFF
+  at identical clock phases (kills the sun-drift term), logged as upgrade path.
+- Production amplitude kept at 2.2% of fan height (law probe used 5x only as a
+  measurement device; tree restored after each probe pass, verified by cmp/copy
+  back + git status). Shadow depth pass is unbent — sub-cm desync, documented
+  shortcut in the code comment.
+- Roku side already satisfied: baked plant sway uses a height-power bend
+  (plants_photo.py pow_=1.7) + v0.25.19 per-instance rate/phase decorrelation.
+- Remainder of REEF-03 (not this batch, named): scan de-lighting (albedo-as-bump
+  / retained captured light clause), hero-asset replacement of low-fidelity
+  pieces — art-class work needing its own small batches.

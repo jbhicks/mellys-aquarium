@@ -96,7 +96,7 @@ window.__camera = camera;
 // ---- reef: coral kit, bommies, specks -------------------------------------
 let coralHeads = [], swayers = [];
 if (!BAKE_ID) {
-  ({ coralHeads, swayers } = buildCorals(scene));
+  ({ coralHeads, swayers } = buildCorals(scene, shared));
 }
 
 
@@ -1517,9 +1517,8 @@ function frame() {
       }
     }
     snowGeo.attributes.position.needsUpdate = true;
-    for (let i = 0; i < swayers.length; i++) {
-      swayers[i].rotation.z = Math.sin(elapsedTime * 0.35 + i * 1.7) * 0.012;
-    }
+    // sea fans sway in their own vertex shader (coral.js) — anchored at the
+    // stalk; no whole-mesh rotation (REEF-03)
   }
   if (!paused && fleet.length) {
     fpsAcc += dt;

@@ -440,7 +440,7 @@ export function tuneScanMaterial(m) {
   m.needsUpdate = true;
 }
 
-export function buildCorals(scene) {
+export function buildCorals(scene, sharedUniforms) {
   const swayers = [];
   const coralMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.0 });
   // fine polyp-scale mottling and speckle, so the low-poly surfaces do not read
@@ -584,7 +584,33 @@ export function buildCorals(scene) {
     if (fanParts) {
       const fm = mergeGeometries(fanParts, false);
       if (fm) {
-        const fan = new THREE.Mesh(fm, coralMat);
+        // soft-body sway, anchored at the stalk: a rigid rotation of the whole
+        // mesh slides the embedded base through the colony and reads as dead
+        // plastic (REEF-03). Quadratic-in-height vertex bend keeps the base
+        // still and moves the tips ~2% of fan height. shortcut: shadow depth
+        // pass is unbent; at a ~2 cm tip offset the desync is unmeasurable,
+        // upgrade to a custom depth material if the sway amplitude grows.
+        fm.computeBoundingBox();
+        const fanMat = coralMat.clone();
+        const baseCompile = fanMat.onBeforeCompile;
+        const phase = seed * 6.283;
+        fanMat.onBeforeCompile = (shader) => {
+          baseCompile(shader);
+          shader.uniforms.uFanTime = sharedUniforms ? sharedUniforms.uTime : { value: 0 };
+          shader.uniforms.uFanPhase = { value: phase };
+          shader.uniforms.uFanY0 = { value: fm.boundingBox.min.y };
+          shader.uniforms.uFanY1 = { value: fm.boundingBox.max.y };
+          shader.vertexShader =
+            'uniform float uFanTime; uniform float uFanPhase;\nuniform float uFanY0; uniform float uFanY1;\n'
+            + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+              float fsw = clamp((transformed.y - uFanY0) / max(uFanY1 - uFanY0, 0.01), 0.0, 1.0);
+              fsw = fsw * fsw;
+              float famp = (uFanY1 - uFanY0) * 0.022;
+              transformed.x += (sin(uFanTime * 0.55 + uFanPhase) * 0.6
+                              + sin(uFanTime * 1.31 + uFanPhase * 2.0) * 0.4) * famp * fsw;
+              transformed.z += sin(uFanTime * 0.41 + uFanPhase * 0.7) * famp * 0.5 * fsw;`);
+        };
+        const fan = new THREE.Mesh(fm, fanMat);
         fan.position.copy(mesh.position);
         fan.castShadow = true;
         scene.add(fan);
