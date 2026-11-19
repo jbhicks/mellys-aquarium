@@ -57,9 +57,9 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-MOVE-02 | M1 | Ready | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | Ready | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked by pose/runtime spikes | Continuous pseudo-depth and foreground passes |
-| FLEET-01 | M1b | Ready | Hawaii-plausible palette expansion and direct-2D cutouts |
+| FLEET-01 | M1b | In progress 2026-11-19 (milletseed+spotfin+pyramid done; pink/red census gap next) | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Ready | Correct rock dimensions, placement, and contact |
-| REEF-02 | M2 | Blocked by determinism | Coherent layered reef composition and Roku scenery bake |
+| REEF-02 | M2 | Done 2026-11-19 (determinism_check 0px on shipped bytes; lobe hero promoted; anchors gate live) | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | Ready | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | Ready | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | BAKE-01 | M0 | Done 2026-11-19 (pilot_bake + committed fleet runners = one path) | One canonical transparent-RT bake path |
