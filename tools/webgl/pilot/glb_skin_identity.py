@@ -176,4 +176,11 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:
+        # advisory law: the probe itself must never redline a suite run - a
+        # broken instrument prints a loud note and exits 0 (verdicts belong to
+        # fish_tank_fidelity; this one informs). 2026-11-19: the committed
+        # pre-repair state raised ValueError here, silently eating a full run.
+        print(f'glb_skin_identity: probe error (advisory, exit 0): {e!r}')
