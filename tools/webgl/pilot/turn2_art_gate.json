@@ -714,6 +714,40 @@
    ],
    "scale": 1.0,
    "fit_cap": 1.0
+  },
+  "clown_wrasse": {
+   "cell": [
+    135,
+    52
+   ],
+   "tone_ratio": 0.973,
+   "pose0_vs_swim0": {
+    "wh": [
+     131,
+     41
+    ],
+    "area": 3192,
+    "swim_wh": [
+     131,
+     41
+    ],
+    "swim_area": 3192
+   },
+   "pose0_swim0_height_ratio": 1.0,
+   "pose0_swim0_height_px": [
+    41,
+    41
+   ],
+   "swim_cycle_height_px": [
+    38,
+    41
+   ],
+   "pivot_in_cell": [
+    69.5579573934837,
+    22.967105263157894
+   ],
+   "scale": 1.0,
+   "fit_cap": 1.0
   }
  }
 }

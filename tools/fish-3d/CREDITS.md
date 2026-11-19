@@ -13,11 +13,31 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Milletseed butterflyfish reference (`tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`, adopted 2026-11-15; first **Hawaiian-endemic** direct-2D candidate) | [Commons: "Chaetodon miliaris 502143413.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_miliaris_502143413.jpg) — photograph by Thomas Irvine | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Pyramid butterflyfish reference (`tools/fish-photo/src/pyramid_butterflyfish_zerpe.jpg`, adopted 2026-11-16; taxon corrected from the palette story's mis-ID "*Chaetodon auriga*") | [Commons: "Pyramid butterflyfish (Hemitaurichthys polylepis) (49605552652).jpg"](https://commons.wikimedia.org/wiki/File:Pyramid_butterflyfish_(Hemitaurichthys_polylepis)_(49605552652).jpg) — photograph by Rickard Zerpe, Raja Ampat (the species is Hawaiian as well; the Hawaiian PMNM frames could not be isolated cleanly) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Flame angelfish reference (`tools/fish-photo/src/flame_angel_maerz.jpg` + `flame_angel_maerz.polys.json`, adopted 2026-11-19; closes the fleet red-census gap) | [Commons: "Centropyge loricula, 2010.jpg"](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) — photograph by Andreas März | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Clown wrasse reference (`tools/fish-photo/src/clown_wrasse_zerpe.jpg` + `clown_wrasse_zerpe.polys.json`, adopted 2026-11-19; closes the fleet magenta/pink-census gap) | [Commons: "Yellowtail coris (Coris gaimard) (25632690057).jpg"](https://commons.wikimedia.org/wiki/File:Yellowtail_coris_(Coris_gaimard)_(25632690057).jpg) — photograph by Rickard Zerpe | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Spotfin reference photo, superseded (`tools/fish-photo/src/spotfin_butterflyfish.jpg`, gate photo 2026-11-11 - 2026-11-14; the earlier NOAA PD candidate was rejected by mask measurement - reef sprawl) | [Commons: "Chaetodon ocellatus, Cuba"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus,_Cuba.jpg) — photograph by Fernando Herranz Martín, Animalandia (Educa Madrid) image 5096 | [GPL](http://www.gnu.org/licenses/gpl.html) |
 | WebGL reef kit (15 low-poly corals, rocks, arch, fans) - **no longer used**: the cartoon foreground was dropped, and the reef is now the procedural coral kit in `main.js` plus the photogrammetry scan | [Polyfork — Coral Reef kit](https://polyfork.dev/kit/coral-reef-a7128a) (e.g. reef-swim-through-arch-648930, encrusted-reef-boulder-972d95, staghorn-coral-422d23) | Polyfork Free — commercial use, attribution not required, no redistribution of raw files (hotlink only) |
 | Scanned boulders (Poly Haven `rock_09` 2K glTF + textures, Git-ignored like the fish GLBs) | [Poly Haven — Rock 09](https://polyhaven.com/a/rock_09) by Jenelle van Heerden | [CC0](https://polyhaven.com/license) |
 | Photogrammetry reef (decimated 120k-face GLB, Git-ignored) | [Underwater Coral Reef Photogrametry 3D Scan](https://sketchfab.com/3d-models/underwater-coral-reef-photogrametry-3d-scan-ef94bf857d2a4af5b3691d19d57baaaa) by VIVID REALITY | [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Scallop shells for the WebGL reef (Argopecten gibbus, PRI 50125; decimated to 18k faces, 18 clones laid out on the sand; Git-ignored) | [Sketchfab: "Argopecten gibbus (PRI 50125)" by Digital Atlas of Ancient Life](https://sketchfab.com/3d-models/argopecten-gibbus-pri-50125-ae909c439e2c42d9a8cce8196513ec9d) | [CC0 Public Domain](http://creativecommons.org/publicdomain/zero/1.0/) |
+
+## Clown wrasse (adopted 2026-11-19, FLEET-01 magenta/pink-census gap)
+
+**Adopted:** [Commons: "Yellowtail coris (Coris gaimard)
+(25632690057).jpg"](https://commons.wikimedia.org/wiki/File:Yellowtail_coris_(Coris_gaimard)_(25632690057).jpg)
+— Rickard Zerpe, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/),
+2573×1930, Lembeh Strait 2018. Terminal-phase *Coris gaimard*: the palette
+story's named second gap species (magenta/pink 2.0%, want 5). Same in-situ
+chroma-continuum situation as the flame (sand/gravel), so the same
+**anatomical-mask** route: one polygon traced on a 100 px overlay grid (two
+iterations: head/jaw drop corrected, tail fan restored to the true fin margin),
+stored as `clown_wrasse_zerpe.polys.json` next to the photo (provenance law),
+intersected with the dilated chroma matte by `cutout_subject.py --poly`.
+Interior colour is untouched photo pixels — the pigment and tone gates judge
+the real photograph (pigment keep 78%, tone 0.973). Scouted-rejected refs
+(2026-11-19): Low 2005 CC BY 2.0 (dark initial phase — no pink in census
+bucket), Delso DD 67 CC BY-SA 4.0 (terminal, but mouth contacts hydroids +
+second fish in frame), Loarie Poipu CC BY 4.0 (Hawaiian, rejected during
+review). The single-component cut bakes 131×39 px content at cell (135, 52).
 
 ## Flame angelfish (adopted 2026-11-19, FLEET-01 red-census gap)
 

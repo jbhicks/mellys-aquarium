@@ -42,7 +42,7 @@ CATALOG = {'yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
            'pyramid_butterfly', 'saddle_wrasse', 'parrotfish', 'spotfin',
            'stripebelly_puffer', 'cleaner_wrasse', 'hawaiian_sergeant',
            'green_chromis', 'garibaldi_damselfish', 'mandarin_fish',
-           'pacific_blue_tang', 'queen_angelfish', 'flame_angel'}
+           'pacific_blue_tang', 'queen_angelfish', 'flame_angel', 'clown_wrasse'}
 TURN_FRAMES = 3
 CORNER_ALPHA = 200
 # A sheet whose cells are hollow outlines (open mesh, alpha only on grazing faces)

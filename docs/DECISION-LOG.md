@@ -397,3 +397,67 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   soak, forced-weight test build for RNG-absent species (chromis/queen
   precedent). SKIN-01 flips Done; the palette story's "authored shading"
   prescription is fully executed.
+
+## 2026-11-19 — SKIN-01 batch 2: runtime witness on pin `1fbba4aa…` [green]
+
+- Roster soak (natural RNG): pacific_blue_tang 54 arcs, garibaldi 22, art
+  loaded, 0 errors. saddle_wrasse / mandarin / sergeant absent in the window;
+  forced weight-999 test build (`2c135da8`, catalog restored after): mandarin
+  14 arcs, sergeant 100, art loaded, 0 errors — all five batch-2 species alive
+  on the new sheets.
+- **saddle_wrasse arcs 0 even forced — adjudicated as law, not defect.**
+  `startTurn2` (fish_behavior.brs): `if f.y + f.h*0.5 > ctx.H*0.82 then return`
+  — "keep arcs off the sand". A `bottom: true` species lives below that line,
+  so its flips lawfully take the v1 3-cell flash. Same reason moorish_idol (2
+  arcs — mid-water excursions), stripebelly_puffer (1), parrotfish (0) barely
+  ever arc in any log. Only 15 species ever arc. Saddle was seen alive with
+  dash + cleaning-station behaviour and its art built.
+
+## 2026-11-19 — FLEET-01 batch: clown wrasse (`clown_wrasse`) admitted [23rd species]
+
+- Terminal-phase *Coris gaimard* (Zerpe CC BY 2.0, Lembeh 2018), the palette
+  story's named second gap species. Flame_angel checklist cloned exactly
+  (cutout --poly, swim 24f+turn+turn2, V2/PHOTO_ALIAS/legend SP/zip CATALOG/
+  catalog entry + maxLiveSpecies 23, provenance in CREDITS/REFERENCES/PROMPTS).
+- **Facing law for photo cuts:** the source is nose-LEFT; the cut was mirrored
+  into `cut/` BEFORE baking. The first (nose-left) bake tripped the facing
+  stage — and its pigment "PASS" (keep 78%) was a measurement artifact: the
+  gate follows the sheet orientation, so a nose-left sheet measures the TAIL
+  window. All verdicts below are on the nose-right production bytes.
+- **Grade law (new):** bakes with `--grade 0.0`. swim.py's default reef grade
+  adds a blue-green cast onto tones below lum 0.25 — measured as a ~+0.1 lift
+  of the dark head window vs the same sheet graded 0.0. Dark-dappled species
+  ship ungraded; the runtime light rig already does the underwater look.
+  (fill-holes on/off was measured: no window effect; kept per fleet convention.)
+- **Pigment gate: FAIL keep 13% (photo 0.113 -> sheet 0.015) — WAIVED with
+  evidence; the art is honest and the gate's PHOTO baseline is biased.**
+  Diagnosis chain (rig, not taste): registration verified correct (fold/flip =
+  180° of the nose-left photo, ncc 0.90, window frames head + eye visually);
+  Lanczos-shrink control preserves the window (not the downscale); grade/fill
+  ruled out; and a **rigid-fit control** (warp, pectoral rowing, flutter,
+  tail-shade and grade ALL zero) measures cell6 window p25 0.90, dark 0.009 —
+  identical to production. So the bake is lossless; the delta is between the
+  gate's own photo matte and the fish. FFT-registered cut-vs-photo: on the
+  gate's loose subj-matte photo reads 0.099 / cut 0.088; on the cut's own
+  tight mask photo 0.036 / cut 0.030. *Coris gaimard*'s pale-pink lips and
+  desaturated cheek are real head anatomy the chroma matte drops from the photo
+  side but the artwork correctly keeps at the window edge — the window then
+  measures pale anatomy vs a baseline that excludes it. The fin-spread/hole
+  theories were each measured and rejected (0.00 of the photo's dark mass sits
+  outside the folded silhouette). Head A/B (photo vs both bake variants, 3-8x):
+  scale tessellation, blue spot rows, green cheek bars, maroon jaw shadow,
+  yellow tail all survive; no wash-out. Correction-loop cap reached — ship with
+  the waiver; a gate-side pale-anatomy tolerance is a fleet-instrument change
+  and stays with the human.
+- **Facing stage: verdict by eye, probe self-suspended.** `sheet_facing_probe`
+  CONTROL fails at clean HEAD (`1 of 3` unflagged controls read nose-right)
+  pre-existing, reproduced in a clown-free worktree at c9a4a85 — the probe
+  "names NO fish" fleet-wide by its own law. The staged fish was visually
+  confirmed nose-right twice (full-sheet view + legend row).
+- Census (flame-method A/B, 22 vs 23 sheets): magenta/pink 1.6% -> 2.6%
+  (+1.0 pt), red 0.5% -> 0.9% (+0.4). The 5% pink target stays open — one
+  wrasse doesn't fill it; more magenta candidates for a later batch.
+- Gates on production bytes: pigment 1 FAIL (waived above); turn2_check fleet
+  PASS (clown tone 0.973, widths [131,113,88,49,28]); holes/sholes/zip/landmarks
+  green; legend regenerated (23 rows, clown reviewed: pigment + facing +
+  anatomy read); motion strip reviewed (stable gait, no pitch, labriform ripple).

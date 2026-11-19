@@ -117,6 +117,7 @@ The front flippers have to be clearly separated from the shell, because
 
 Later direct-2D admissions skip generation entirely and cut straight from a
 licensed Commons photo: spotfin (Jacobson), milletseed (Irvine), pyramid
-(Zerpe), and 2026-11-19 flame angelfish (März — in-situ, cut with
-`cutout_subject.py --poly`). Provenance per file in [REFERENCES.md](REFERENCES.md)
+(Zerpe), 2026-11-19 flame angelfish (März — in-situ, cut with
+`cutout_subject.py --poly`), and 2026-11-19 clown wrasse (Zerpe — same
+in-situ mask route). Provenance per file in [REFERENCES.md](REFERENCES.md)
 and `tools/fish-3d/CREDITS.md`.

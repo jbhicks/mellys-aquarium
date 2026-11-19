@@ -63,7 +63,8 @@ NO_PHOTO = {}
 PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish_jacobson',
                'milletseed_butterfly': 'milletseed_butterflyfish_irvine',
                'pyramid_butterfly': 'pyramid_butterflyfish_zerpe',
-               'flame_angel': 'flame_angel_maerz'}
+               'flame_angel': 'flame_angel_maerz',
+               'clown_wrasse': 'clown_wrasse_zerpe'}
 # ^ retargeted 2026-11-14 (v0.25.24): the spotfin reference is now the adopted
 # CC BY 4.0 Jacobson-325 photo (lineage: tools/fish-3d/CREDITS.md). The old
 # value 'spotfin_butterflyfish' was the Cuba GPL frame the round measured as a

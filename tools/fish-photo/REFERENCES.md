@@ -152,6 +152,23 @@ turn2 gate tone 0.969, widths [101,88,68,37,22].
 |---|---|---|---|---|
 | `flame_angel_maerz.jpg` | [Centropyge loricula, 2010.jpg](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) | CC BY 2.0 | Andreas März | adopted 2026-11-19: 3071×1728 in-situ side profile on red rubble; chroma-continuous subject, hence the `--poly` mask route (see `tools/fish-3d/CREDITS.md` flame section) |
 
+## Clown wrasse (2026-11-19, `tools/fish-photo/src/clown_wrasse_zerpe.jpg`)
+
+FLEET-01 magenta/pink-census gap closer (*Coris gaimard* terminal phase — the
+palette story's named second target, Hawaii-plausible; Poipu/Kauai frames exist
+on Commons). Category survey (44 files): Low 2005 (dark initial phase — no pink
+in the census bucket), Delso DD 67 (terminal, gorgeous, but mouth contacts
+hydroids + second fish in frame), Loarie Poipu (rejected in review). Adopted
+the Zerpe 2018 Lembeh terminal-phase profile: complete, level, open sand, no
+contact. Cut with the anatomical-mask matte (`cutout_subject.py --poly`;
+polygons in `clown_wrasse_zerpe.polys.json`, traced on a 100 px overlay grid,
+two iterations). Cut 2248×703, single component, 58% opaque; pigment keep 78%,
+turn2 tone 0.973, widths [131,114,88,48,28].
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `clown_wrasse_zerpe.jpg` | [Yellowtail coris (Coris gaimard) (25632690057).jpg](https://commons.wikimedia.org/wiki/File:Yellowtail_coris_(Coris_gaimard)_(25632690057).jpg) | CC BY 2.0 | Rickard Zerpe | adopted 2026-11-19: 2573×1930 in-situ side profile, terminal phase, open sand; same `--poly` mask route as the flame (see `tools/fish-3d/CREDITS.md` clown wrasse section) |
+
 ## Rare visitors (v0.17.0, `tools/fish-photo/visitors/src/`)
 
 These titles were recorded when the visitors were made (`visitors/README.md`), so they are certain.

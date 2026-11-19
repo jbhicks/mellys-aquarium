@@ -92,6 +92,11 @@ function fishCatalog() as object
         ' structure, like the queen but faster and shyer.
         { name: "flame angelfish", file: "flame_angel", group: [1, 2], speed: [30, 48], weight: 7,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.4, school: 0.1, band: [0.20, 0.65], curious: 0.5, diet: "omnivore (algae, coral tunicates)" },
+        ' Clown wrasse 2026-11-19 (FLEET-01): terminal-phase Coris gaimard,
+        ' closes the magenta/pink census gap (2.0% -> want 5). Solitary
+        ' sand-and-reef forager on invertebrates; bold, not a fish predator.
+        { name: "clown wrasse", file: "clown_wrasse", group: [1, 1], speed: [45, 70], weight: 7,
+          size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.3, bold: 0.7, school: 0.0, band: [0.30, 0.75], curious: 0.4, diet: "carnivore (crabs, snails, sea urchins)" },
         { name: "hawaiian sergeant", file: "hawaiian_sergeant", group: [3, 6], speed: [40, 65], weight: 9,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.35, school: 0.9, band: [0.12, 0.58], curious: 0.25, diet: "planktivore" },
         { name: "green chromis", file: "green_chromis", group: [4, 8], speed: [45, 70], weight: 10,
@@ -113,7 +118,7 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 22
+    return 23
 end function
 
 
