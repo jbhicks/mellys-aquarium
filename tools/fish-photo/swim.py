@@ -8,11 +8,48 @@ frame size for that species (same WxH as the existing images/fish sheets: FRAME[
 warped per frame with a smooth backward-mapped displacement field on PREMULTIPLIED RGBA
 (cubic sampling), downscaled with premultiplied Lanczos, colour graded, and written as
 <name>_r.png (frames left->right) and <name>_l.png (each frame mirrored in place)."""
-import sys, os, argparse, json
+import sys, os, argparse, json, hashlib, time
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def emit_provenance(name, a_):
+    """Law-P record for the PHOTO ROUTE (v1-parity, BAKE-01 era). The 3D film
+    route certifies via negatives (turn_bake.py); a flat card has none - the
+    card + params reproduce the bytes deterministically, so that is the record.
+    Content-addressed: candidate-round records stay inert until those exact bytes
+    ship. Last bake per species wins (same law as turn_bake's per-id rule).
+    """
+    card = os.path.join(a_.cut, name + '.png')
+    if not os.path.exists(card):
+        print('provenance: NO CARD for %s (custom --cut?) - record skipped' % name)
+        return
+    sheets = {}
+    for tag in ('', 'turn_', 'turn2_'):
+        for suf in ('r', 'l'):
+            p = os.path.join(a_.out, '%s%s_%s.png' % (tag, name, suf))
+            if os.path.exists(p):
+                sheets[(tag or 'swim_') + suf] = hashlib.md5(open(p, 'rb').read()).hexdigest()
+    if not sheets:
+        return
+    root = os.path.abspath(os.path.join(HERE, '..', '..'))
+    rec = {'tool': 'tools/fish-photo/swim.py', 'species': name,
+           'baked_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+           'card': {'file': os.path.relpath(card, root),
+                    'md5': hashlib.md5(open(card, 'rb').read()).hexdigest()},
+           'params': {'frames': a_.frames, 'grade': a_.grade,
+                      'fill_holes': bool(getattr(a_, 'fill_holes', False))},
+           'sheets': sheets}
+    ppath = os.path.join(root, 'tools', 'webgl', 'pilot', 'bake_provenance.json')
+    allp = json.load(open(ppath)) if os.path.exists(ppath) else []
+    allp = [e for e in allp if not (e.get('tool') and e.get('species') == name)] + [rec]
+    json.dump(allp, open(ppath, 'w', encoding='utf-8', newline='\n'), indent=1)
+    print('provenance: photo-route record for %s -> %s (%d sheets)'
+          % (name, os.path.relpath(ppath, root), len(sheets)))
+
+
 
 # on-screen frame size (px, 720p) of the near/native depth bucket: identical to the v0.9.0 sheets
 FRAME = {'yellow_tang': (110, 79), 'moorish_idol': (140, 117), 'humuhumu': (115, 66),
@@ -325,3 +362,4 @@ if __name__ == '__main__':
             build_turn(nm, a_, pose)
         if a_.turn2:
             build_turn2(nm, a_, pose)
+        emit_provenance(nm, a_)

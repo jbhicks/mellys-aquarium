@@ -353,5 +353,27 @@
    "l_bytes": 10807
   },
   "saturation_boost": 1.2
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "spotfin",
+  "baked_at": "2026-11-19 13:41:24",
+  "card": {
+   "file": "tools/fish-photo/cut/spotfin.png",
+   "md5": "53c0281d7ebb8b1992b8703ef58881b6"
+  },
+  "params": {
+   "frames": 24,
+   "grade": 1.0,
+   "fill_holes": true
+  },
+  "sheets": {
+   "swim_r": "7849888a2a276c2400c857d39d89a194",
+   "swim_l": "40c08e41cb99d4b493970f21f688b686",
+   "turn_r": "214373c897f99e1b42a0df7e45e9fe68",
+   "turn_l": "cbb8df6ef6432bc788e4613ed3ccba45",
+   "turn2_r": "9cbefcc7f38c64bfe3f16d89be485f48",
+   "turn2_l": "4434f0a87f3f435f4e7621ffa34f7c18"
+  }
  }
 ]

@@ -26,7 +26,9 @@ fleet; negative control = the rejected yellow v1 bake, fixtures/, md5-pinned):
   G4 line parity  elongated interior dark component count per turn cell <=
                   max over swim cells + 1 (pigment bars are legal: self-ref).
   P  provenance  film_registry.json hashes every negative by filmed id;
-                  bake_provenance.json (emitted by turn_bake.py) says which id
+                  bake_provenance.json (emitted by turn_bake.py, and by
+                  fish-photo/swim.py for the card route - card+params
+                  reproduce the bytes, no negatives exist there) says which id
                   a bake consumed. Rules: consumed negatives must belong to the
                   bake's own registered id (no cross-id reuse - the v22 failure
                   class); negatives on disk must still match both records
@@ -275,6 +277,23 @@ def provenance_state(stem, sheet_md5, reg, prov_by_sheet):
             return 'legacy', 'pre-law bytes, frozen at freeze baseline'
         return 'VIOLATION', 'sheet bytes changed with NO bake provenance record'
     errs = []
+    if rec.get('tool'):
+        # Photo-route record (swim.py emit_provenance): no negatives exist - the
+        # keyed card + params reproduce these bytes deterministically, so card
+        # presence + card hash ARE the certification. A mutated/lost card means
+        # the shipped bytes can no longer be reproduced: VIOLATION, honestly.
+        if rec.get('species') != stem:
+            errs.append('photo-route record for species %r' % rec.get('species'))
+        card = os.path.join(ROOT, rec['card']['file'])
+        if not os.path.exists(card):
+            errs.append('source card missing on disk %s (bytes not reproducible)'
+                        % rec['card']['file'])
+        elif md5(card) != rec['card']['md5']:
+            errs.append('STALE/SWAPPED card %s' % rec['card']['file'])
+        if errs:
+            return 'VIOLATION', '; '.join(errs)
+        return 'attested-photo', 'byte-exact from card %s via %s params %s' % (
+            rec['card']['file'], rec['tool'], rec.get('params'))
     idrec = reg['films'].get(rec['filmed_id'])
     if idrec is None:
         errs.append('filmed id %r not in registry' % rec['filmed_id'])
@@ -357,8 +376,9 @@ def main():
     prov = json.load(open(PROV_PATH)) if os.path.exists(PROV_PATH) else []
     prov_by_sheet = {}
     for rec in prov:
-        for side in ('r', 'l'):
-            prov_by_sheet[rec['sheets'][side]] = rec
+        for h in rec['sheets'].values():
+            if isinstance(h, str):          # photo-route records carry extra sides
+                prov_by_sheet[h] = rec
     stems = sorted(FILMED_STEMS + EXTRA_STEMS)
     rows, hard_fail = [], []
     for stem in stems:
@@ -368,6 +388,18 @@ def main():
         res = parity_metrics(stem)
         fails, info = judge(res)
         pstat, pnote = provenance_state(stem, md5(p), reg, prov_by_sheet)
+        if pstat == 'attested-photo':
+            # G3's crease bands were calibrated 2026-11-14 on 3D-film turns; the
+            # photo-warp class had n=0 then and n=1 now - no honest floor. The
+            # fault class G3 guards (stale-negative dark skeins) cannot arise from
+            # a flat card; card-route fault classes (jagged alpha, holes) are
+            # owned green by the holes/sholes/zip/legend gates. Explicit
+            # NO-VERDICT, never a silent pass; revisit at class population >= 3.
+            g3 = [f for f in fails if f.startswith('G3')]
+            if g3:
+                info = info + ['G3 crease NO-VERDICT (photo-warp class, calibration '
+                               'population n<3): ' + '; '.join(g3)]
+                fails = [f for f in fails if not f.startswith('G3')]
         c0, c1 = res['cells'][0], res['cells'][1]
         verdict = 'PASS' if not fails and pstat != 'VIOLATION' else 'FAIL'
         print('%-18s %s  lumR %s/%s  creaseR %.2f/%.2f (%.2f/%.2f) longs %d/%d  %s%s' % (

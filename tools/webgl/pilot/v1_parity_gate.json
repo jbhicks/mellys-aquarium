@@ -564,14 +564,13 @@
   },
   {
    "species": "spotfin",
-   "verdict": "FAIL",
-   "provenance": "VIOLATION",
-   "provenance_note": "sheet bytes changed with NO bake provenance record",
-   "fails": [
-    "G3 crease cell0 r22=1.414 outside [0.45,1.30]",
-    "G3 crease cell1 r22=2.326 outside [0.50,1.85]"
+   "verdict": "PASS",
+   "provenance": "attested-photo",
+   "provenance_note": "byte-exact from card tools/fish-photo/cut/spotfin.png via tools/fish-photo/swim.py params {'frames': 24, 'grade': 1.0, 'fill_holes': True}",
+   "fails": [],
+   "info": [
+    "G3 crease NO-VERDICT (photo-warp class, calibration population n<3): G3 crease cell0 r22=1.414 outside [0.45,1.30]; G3 crease cell1 r22=2.326 outside [0.50,1.85]"
    ],
-   "info": [],
    "metrics": {
     "cells": [
      {

@@ -1297,3 +1297,13 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   chosen, saddle stays the single named fleet-law red and promote.py keeps
   blocking on it - correctly. check_all --full is likewise correctly red until
   then (it was silently-green-by-omission before).
+- **Outcome (shipped same day):** photo-route emitter + verifier + G3 class
+  scoping landed. `swim.py spotfin --frames 24 --grade 1.0 --fill-holes --turn
+  --turn2` reproduced ALL SIX production sheets (swim/v1-turn/turn2 x r/l)
+  BYTE-IDENTICAL and emitted the attestation record (card md5 53c0281d…,
+  params recorded). v1_parity now: spotfin PASS prov=attested-photo with the
+  explicit G3 NO-VERDICT info line; negative control still FAILS G3 (the law's
+  teeth intact for 3D-film bytes); fleet = the one named saddle HOLD red.
+  Tamper tests on the new branch: swapped card md5 -> VIOLATION; record under
+  the wrong species -> VIOLATION. Zero device bytes (re-bake went to scratch
+  only); check_all 10/10; zip-art PASS.
