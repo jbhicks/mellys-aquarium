@@ -761,3 +761,31 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   audit measured 2.1%. Likely probe-window variance; flagged, not silenced.
 - **Reversal:** revert this commit; the sand's old inline shader block is the
   pre-slice text in water.js history.
+
+## 2026-11-19 — FISH-ART-06 batch 2 PLAN (plan gate): renderer tone chain, emissive-share A/B [A]
+
+- **Root cause:** the live-studio fish material derives most of its body level
+  from SELF-LIT skin (`emissiveIntensity 0.7` full white skin + attenuated
+  diffuse 0x666), with `toneMapped=false`. The scene rig therefore does little
+  of the tone work the story assigns it ("one scene rig and one tone chain").
+  Historical counter-pressure: 11-10 measured that pure-lit (low-emissive)
+  pushes humuhumu's blue lattice under black — which is why the law sits at
+  0.7. The story's lever is *controlled A/B*, not a jump.
+- **Scope guards:** LIVE studio only. The film/bake path passes 1.0 and stays
+  RAW by provenance law — no sheet changes, no zip pins, no device art.
+  Anthias (emis 0.05 override) stays untouched: it is already the per-species
+  escape hatch. Prior analysis (rig_tone_sweep) rules out global rig edits —
+  fleet median art-g already 1.003.
+- **Method:** new probe `pilot/emis_share_ab.js`: for emissive rungs
+  [0.7 shipped, 0.5, 0.35, 0.2], solve one diffuse scalar holding shipped
+  body level (±2%), and measure per representative species: emissive SHARE
+  (pixel-delta decomposition: window with emissive-zeroed vs lights-zeroed,
+  so the terms are isolated on the fish's own pixels), near-black share,
+  parrot blue share, clipped px. 8 species (fault-history reps: yellow,
+  parrot, humuhumu, raccoon, saddle, garibaldi, blue tang, cleaner).
+- **Decision rule:** promote the LOWEST rung that holds level, keeps
+  near-black/blue within shipped tolerance, and 0 clipped; then re-run stage-7
+  `fish_tank_fidelity` fleet gate + fleet legend + motion strip. If no rung
+  passes: HOLD with the table (the remaining gap needs de-lit albedo = per-
+  species source art = named decision for the human). Cap: two materially
+  different attempts, then stop per loop law.
