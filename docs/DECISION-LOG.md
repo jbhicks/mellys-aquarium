@@ -137,3 +137,14 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   a second defect. Not shipping, not reverting (author may still be alive);
   the diff is preserved. SKIN-01 work can still land in this file via
   `git add -p` per-function hunks without touching it.
+- **ROKU-04 closed** — the `--witness` bounded polling is already shipped in
+  `deploy_roku.py` (waits for screensaver activation, then runs the 8087
+  runtime witness). The story's OPEN clauses were the capture-provenance ones
+  ("every capture names its checkout/build; stale fails loud"): added
+  `tools/webgl/identity.py` and wired three servers - serve.py banner now
+  prints checkout@sha + dirty-count + tree; shot_server stamps EVERY capture
+  line AND a `.id` sidecar; the sim server names the exact served zip's
+  sha256 at boot. Live-boot witnessed on a spare port (8191 was occupied by
+  another process - noted; ROKU-04's own lane law). RUNNING :8093/:8665
+  servers were NOT restarted (ROKU-04 forbids touching another lane's
+  servers); they pick the banners up on their next natural restart.

@@ -218,5 +218,12 @@ if __name__ == "__main__":
         print("[live-reload] watching source/components/images/manifest -> auto package.py")
     print("serving %s on %s://127.0.0.1:%d/ (Ctrl+C to stop)" % (directory, scheme, port))
     print("[live-reload] watching %s" % zip_path)
+    # build identity (ROKU-04): name the checkout + the exact zip served, so a
+    # stale server fails loud against the log's zip sha claim.
+    sys.path.insert(0, os.path.join(os.path.abspath(os.path.dirname(__file__)),
+                                    '..', '..', '..', 'tools', 'webgl'))
+    from identity import git_identity, dirty_note, file_sha8
+    print("[identity] checkout %s%s  zip sha256:%s"
+          % (git_identity(directory), dirty_note(directory), file_sha8(zip_path)))
     server.serve_forever()
 

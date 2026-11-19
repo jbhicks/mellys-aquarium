@@ -209,6 +209,9 @@ def main():
     print("  this machine: http://127.0.0.1:%d/tools/webgl/" % PORT)
     print("  on the LAN:   http://%s:%d/tools/webgl/" % (ip, PORT))
     print("  watching: %s" % ", ".join([p for p in WATCH_PATHS if os.path.exists(p)]))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from identity import git_identity, dirty_note
+    print("  checkout: %s%s  tree: %s" % (git_identity(ROOT), dirty_note(ROOT), ROOT))
     print("  (open that URL on the Shield's browser; Ctrl+C to stop)")
     try:
         httpd.serve_forever()

@@ -50,11 +50,18 @@ class Handler(BaseHTTPRequestHandler):
         path = os.path.join(OUT, name + ".png")
         with open(path, "wb") as f:
             f.write(base64.b64decode(body))
+        # capture provenance (ROKU-04): every shot names the checkout it was
+        # painted from, in the console line AND a .id sidecar that outlives it
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from identity import git_identity, dirty_note
+        ident = "%s%s" % (git_identity(os.path.dirname(OUT)), dirty_note(os.path.dirname(OUT)))
+        with open(path[:-4] + ".id", "w") as f:
+            f.write(ident + "\n")
         self.send_response(200)
         self._cors()
         self.end_headers()
         self.wfile.write(b"ok")
-        print("wrote", path, os.path.getsize(path), "bytes")
+        print("wrote", path, os.path.getsize(path), "bytes @", ident)
 
     def log_message(self, *a):
         pass

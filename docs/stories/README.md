@@ -40,7 +40,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | ~~P1~~ | TURN-03 | [Fish motion](fish-motion.md) | Turn2 fleet arc: **DONE 2026-11-19** - 19-species grade-matched turns shipped (gate 140/0, runtime arc witness, legend reviewed); the milletseed direct-2D turn lives on inside FLEET-01 | **DONE** |
 | **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Unified blocking pre-flight runner (`tools/check_all.py`) | **DONE** — landed and green; generalized gates now extended to sheet-holes/pigment/fleet legend |
 | **P2** | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` | **DONE** — catalog/diagnostics/environment/behaviors extracted (ROADMAP §4 note 2026-11-15) |
-| **P2** | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | `--witness` polling for screensaver witness workflow | Ready |
+| ~~P2~~ | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | `--witness` polling already in `deploy_roku.py`; capture provenance now enforced: serve/shot/sim servers log checkout@sha + dirty + served-zip sha256 (live-boot witnessed) | **DONE** |
 
 
 ## Index
@@ -69,7 +69,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | ROKU-01 | M0/M5 | Done 2026-11-19 (branch ff-merged, preflight blocks package) | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done 2026-11-19 (catalog/diagnostics/environment/behaviors extracted) | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | Device memory, reboot, and long-soak confidence |
-| ROKU-04 | M0/M5 | Ready | Simulator/build identity and workspace/runtime safety |
+| ROKU-04 | M0/M5 | Done 2026-11-19 (--witness shipped; capture identity wired) | Simulator/build identity and workspace/runtime safety |
 | LIB-01 | M4 | Blocked by representative pose set | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Blocked by source art | Garden-eel colony without ground-plate artifacts |
