@@ -552,3 +552,13 @@ fail is the KNOWN retired-instrument red
 - Legend + motion strip from the promoted bytes; sim repackaged from committed
   bytes (detached worktree) and reinstalled - this is the first 2D art carrying
   the vivid grade + the fixed achilles face.
+## CLOSED: sim repackaged from HEAD bytes + final legend
+- Detached-worktree build at 65bf12d, preflight+catalog gates green; zip sha
+  ac0c9028... verified IDENTICAL on https://:8093 and :8665 and dist/ (pin law).
+- 84 fish PNGs in zip == HEAD bytes, zero mismatch; achilles eye-ring present in
+  zip bytes (subtle by scale: a few ring px per 110px cell, +687 amber-family px
+  vs old sheet, eye-zone R-B 33 vs 24, 8x crop eye-verified).
+- Final legend rebuilt from production bytes with green/amber promoted-vs-held
+  labels; motion strip frames come from the same bytes (mandarin row = held art).
+- check_all quick: 10/10 PASS (zip-art green again post-repackage).
+- Tank screenshot: /tmp/opencode/SIM-tank-2D-final.png
