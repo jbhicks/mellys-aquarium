@@ -410,3 +410,24 @@ fail is the KNOWN retired-instrument red
   fact, fleet-legend coverage gap for that species, not an identity fault.
 - Advisory exit-0 law and band thresholds untouched - instrument fixed, law not
   weakened.
+## BAKE PATH WAS BLIND - grade injection broke the fish shader (FOUND + FIXED)
+- Symptom chase: every bake capture (production auto-capture and isolation
+  rigs alike) showed fishless frames or unlit black - three instrument theories
+  died (reef in frame, hidden lights, stale buffer) before the console was read:
+  THREE.WebGLProgram VALIDATE_STATUS false on the fish MeshPhysicalMaterial,
+  "no matching overloaded function" at line 1618 of the generated fragment.
+- Root cause: my PSYCHE grade injects `mix(vec3(_l), diffuseColor.rgb, S)` into
+  onBeforeCompile. Live passes FISH_SAT=1.65 (float text) - fine. The bake
+  branch interpolated JS `1.0` - and JS String(1.0) === "1" - a GLSL ES 1.0 int
+  literal. mix(vec3,vec3,int) is not an overload; strict validators (ANGLE/
+  swiftshader) refuse the whole program: the fish rendered NOTHING, in every
+  bake frame, since the grade commit. Device sheets filmed blind; studio page
+  kept working (1.65 stringifies float) - the classic one-branch-only bug.
+- Fix (one literal): bake branch emits "1.0" as quoted string; comment records
+  the trap. Proof: autocapture frames went 183 ink px (scene dust, no fish) ->
+  262,182 px with membrane motion per phase (262->278->266k across 6 phases);
+  shader errors: NONE; sat median over ink 0.43 (fish has its skin, ungraded -
+  the bake clamp is untouched, device pixels unchanged).
+- Instrument laws added: (1) bake-path captures MUST grep the page console for
+  "Shader Error" - a program that fails to compile looks like an empty scene;
+  (2) a fishless frame is a shader-console question, not a framing question.

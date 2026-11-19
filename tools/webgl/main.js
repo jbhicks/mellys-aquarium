@@ -826,7 +826,11 @@ function injectFishShader(mat, uniforms, flip) {
         // fish_gate + human sign-off re-bake arc.
         {
           float _l = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-          diffuseColor.rgb = clamp(mix(vec3(_l), diffuseColor.rgb, ${BAKE_ID ? 1.0 : FISH_SAT}), 0.0, 1.0);
+          // "1.0" in quotes on purpose: JS String(1.0) === "1", and GLSL ES 1.0
+          // has no mix(vec3,vec3,int) overload - the bare 1 broke the bake page's
+          // whole fish fragment shader under strict validators (swiftshader/ANGLE
+          // refuse to compile; fish vanished from every bake frame 11-18).
+          diffuseColor.rgb = clamp(mix(vec3(_l), diffuseColor.rgb, ${BAKE_ID ? "1.0" : FISH_SAT}), 0.0, 1.0);
         }`);
   };
   mat.customProgramCacheKey = () => 'aquarium-fish';
