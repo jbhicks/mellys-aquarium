@@ -8,9 +8,9 @@
    fleet arc (TURN-03) is DONE — graded 5-pose turns for all 19 species,
    gate 140/0, runtime witness; compile-crash catch + lessons logged.
 2. **Roku device deploy** — still never automatic. Sim-pinned zip is now
-   `1fbba4aa…` (SKIN-01 batch 2: gate-green shaded sheets for all 7 waiver
-   species), production twin `0ab8af09…`, sha-verified on :8093/:8665; nothing
-   installed on the device.
+   `1ea6afa8…` (FLEET-01: clown wrasse admitted as 23rd species, roster
+   complete for today's batches), production twin `fa716fbd…`, sha-verified on
+   :8093/:8665; nothing installed on the device.
 
 Closed 2026-11-19: held-7 decision — human shipped all graded films with an
 explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos

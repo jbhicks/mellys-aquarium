@@ -461,3 +461,24 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   PASS (clown tone 0.973, widths [131,113,88,49,28]); holes/sholes/zip/landmarks
   green; legend regenerated (23 rows, clown reviewed: pigment + facing +
   anatomy read); motion strip reviewed (stable gait, no pitch, labriform ripple).
+- **FLEET-01 magenta census scouting (2026-11-19, post-clown) — all three
+  story-named candidates measured and held; gap stays open, no adoption.**
+  (a) pink maomao *Caprodon schlegelii*: Finisterrae CC BY-SA 4.0 frames are
+  angled/two-fish class, and decisively the fleet's existing `anthias` IS the
+  lyretail anthias = this species (CREDITS `Lyretail_Anthias_v2.glb`, refs
+  `HutairoHG*`) — adoption would duplicate a species on the legend.
+  (b) "banded anthias": no standard species behind the name — the audit's own
+  "needs a species" clause stands; species pinning is a product call.
+  (c) *Pseudanthias hiva* (magenta, gorgeous CC BY 4.0 frame on Commons): GPS
+  -8.8/-140.0 is Mangareva — fails the Hawaii-plausible law. Bonus find: the
+  Hawaii-endemic pastel wrasse *Pseudocheilinus tetrataenia* has exactly one
+  Commons file, a 640x326 preserved-specimen shot — the washed-reference class
+  the source audit was minted for; rejected as source. Census stays 2.6%/want 5;
+  candidates for a future batch need a fresh Commons pass (maomao sister
+  *C. unicolor* is the fleet anthias too; the honest path to 5% is more
+  individual pink species, not tinting).
+- **Clown wrasse runtime witness (pin `1ea6afa8…`): GREEN, no forced spawn
+  needed.** Natural-RNG 11-min brs-node soak: boot v0.25.29, `art loaded
+  clown_wrasse` x1, `[turn2] clown_wrasse arc start` x1 (near-bucket flip arc
+  fired), 0 errors across 283 log lines. FLEET-01 roster 23 fully witnessed
+  on production bytes.
