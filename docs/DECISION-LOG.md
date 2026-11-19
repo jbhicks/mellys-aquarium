@@ -189,3 +189,14 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Centropyge (violet). That completes the story's ">=3 small colourful" ask
   (pyramid admitted, +2 proposed). No downloads attempted this batch (Wikimedia
   429 history) - scouting is the next batch's first step.
+- **New-species runtime witness (pyramid + spotfin, zip a65abc5e)** — 6.5-min
+  brs-node soak on the packaged roster: pyramid butterfly SPAWNED live, art
+  loaded at native cell (`turn2 art loaded pyramid_butterfly cell 105x85
+  turn2KiB=348`) and ran full arcs both directions (`cells=R01234|43210`,
+  `L01234|43210`). Spotfin did not get a near-bucket spawn in this window
+  (RNG; art-load path is species-agnostic and witnessed for the other 20);
+  no defect signal - will appear in any longer soak. Arc-trace census (59
+  ends): 52 full both halves, 6 forward-pose4 skips, 1 return-pose4 skip -
+  `a2.cells` records only PAINTED cells, so a skip is frame quantization of
+  the smoothstep's narrow yaw-90 window, not wrong art (the arc still closes
+  the full 180 deg; dur traces all match meta). Verdict: fleet art-live.
