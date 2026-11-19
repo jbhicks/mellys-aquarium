@@ -941,3 +941,45 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Remaining FISH-MOVE-03: caudal articulation + deformation-corrected normals
   (shader change — plan gate next time it is worked), swim<->turn phase snap
   (measured, HELD). Evidence: /tmp/opencode/fishstroke.json, fs.log.
+
+## 2026-11-19 — FISH-MOVE-03 normals: PLAN GATE for deformation-corrected fish normals
+
+- **Defect (hypothesis, now code-confirmed):** `injectFishShader` displaces
+  `transformed` in `<begin_vertex>` but the chunk order (verified in the vendored
+  three build) is beginnormal→...→defaultnormal→normal→**begin_vertex**, so
+  `vNormal` is finalized from the REST normals. The wave swings the surface up
+  to ~65-79 degrees (analytic tilt of the shipped wave law, tang L=4u at
+  uAmp 1.45 cruise/dash; >=50 deg mid-body even hovering) while lighting keeps
+  shading a flat body. Caudal articulation is partially present (the `lag` term
+  IS caudal lag); the story's further fin/trunk separation is art/rig work,
+  out of scope here.
+- **Counter-weight (measured law):** FISH-ART-06 b2 measured fish on-screen
+  level is 96-98% emissive — the shading residual this defect corrupts is
+  <=2-4% of fish pixels. Whether that residual is visible is the question this
+  plan gate exists to answer with numbers, not taste.
+- **Quantification first (no edits):** runtime-patched material carrying the
+  analytic correction, A/B on frozen poses of large law-mat fish: fish-mask
+  pixel delta (mean/p99.9 luma, specular highlight shift) vs shipped shader.
+- **Proposed fix (alternative A, minimal):** extend the begin_vertex block to
+  overwrite `vNormal = normalize(normalMatrix * R * N')` with
+  `N' = normalize(vec3(n.x, n.y, n.z - Xz*n.x - Yz*n.y))`, Xz/Yz = analytic
+  d(displacement)/dz (ds/dz = -1/uLen along +z-nose), R = the same rigid
+  yaw/breathe rotation already applied to positions. Fins keep rest normals
+  (shortcut: membrane ripple slope omitted; upgrade if the A/B shows fin glare).
+- **Alternatives rejected pre-measurement:** (B) finite-difference neighbour
+  vertices — needs geometry adjacency in-shader, far costlier for the same
+  first-order result; (C) spine/skinning rig — story clause-4 long game, not a
+  normal fix; (D) ship-nothing — only valid if the measured delta is below the
+  visibility floor.
+- **Decision rule (set now, before measuring):** if the A/B shows fish-mask
+  p99.9 luma delta > 3% or a visible specular streak migration in frames,
+  implement A (live-only law change: existing baked sheets are frozen bytes,
+  so no device art moves; next filming batch inherits the corrected shader by
+  law). If below: HOLD with the measured numbers as the record, and the story
+  clause closes as not-shipworthy.
+- **Gates on ship:** check_all, fish stage gates unaffected (PNG/zip side —
+  bake path untouched this slice... correction is in the SHARED shader, so the
+  bake page re-compiles with it; sheets already baked on disk do not change.
+  Next bake inherits — that is the "shader is the spec" law, documented).
+  Fleet legend + motion strip required (rendering changes). Evidence: probe
+  frames + pixel tables. Files touched on ship: tools/webgl/main.js only.
