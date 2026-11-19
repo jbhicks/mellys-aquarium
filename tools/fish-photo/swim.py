@@ -8,7 +8,7 @@ frame size for that species (same WxH as the existing images/fish sheets: FRAME[
 warped per frame with a smooth backward-mapped displacement field on PREMULTIPLIED RGBA
 (cubic sampling), downscaled with premultiplied Lanczos, colour graded, and written as
 <name>_r.png (frames left->right) and <name>_l.png (each frame mirrored in place)."""
-import sys, os, argparse
+import sys, os, argparse, json
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -28,7 +28,7 @@ FRAME = {'yellow_tang': (110, 79), 'moorish_idol': (140, 117), 'humuhumu': (115,
          'mandarin_fish': (80, 50),
          'queen_angelfish': (120, 95),
          'pacific_blue_tang': (110, 80),
-         'spotfin': (100, 71),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
+         'spotfin': (100, 73),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
          'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
 
 TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
@@ -152,6 +152,70 @@ def fill_specks(fr8):
         fr8[hh, 3] = 255
     return fr8
 
+def build_turn2(name, a_, pose):
+    """turn2 fleet format (5 cells, yaw 0/22.5/45/67.5/90) from the flat card.
+
+    Same cosine foreshortening + recede-shade law as build_turn, but emitting
+    the 5-cell contract so a direct-2D species can replace its 3D film turn2
+    art without an art-class seam against the photo swim sheet. pose 0 is the
+    EXACT swim card (no margin squeeze): the runtime swaps swim->turn at yaw 0
+    and the gait snap is already covered by the gait NOTE law. Records a
+    turn2_report.json row (pivot = pose-0 content centroid; scale/fit_cap are
+    honest no-ops: the card is native) so the fleet gate (turn2_check.py)
+    runs UNMODIFIED over photo art too.
+    """
+    pose, (tw, fh) = pose
+    ys, xs = np.where(np.asarray(pose)[..., 3] > 64)
+    pivot = [float(xs.mean()), float(ys.mean())]
+    cells, poses = [], []
+    for k, ang in enumerate([0, 22.5, 45, 67.5, 90]):
+        kk = max(0.22, float(np.cos(np.radians(ang)))) if ang else 1.0
+        w = tw if ang == 0 else max(1, int(round(tw * kk * 0.94)))
+        cell = np.zeros((fh, tw, 4))
+        src = pose.resize((w, fh), Image.LANCZOS) if w != tw else pose
+        arr = np.asarray(src).astype(np.float64) / 255
+        arr[..., :3] *= 1.0 - 0.07 * np.sin(np.radians(ang))   # recede shade
+        # pivot-anchored placement (same law as the 3D bake): the pivot lands
+        # at the SAME cell coordinate in every cell; pose0 content-centred.
+        x0 = int(round(pivot[0] - (pivot[0] / tw) * w))         # scale pivot x
+        cell[:, x0:x0 + w] = arr
+        fr8 = (cell * 255 + 0.5).clip(0, 255).astype(np.uint8)
+        if getattr(a_, 'fill_holes', False):
+            fr8 = fill_specks(fr8)
+        im = Image.fromarray(fr8, 'RGBA')
+        sys.path.insert(0, os.path.join(HERE, '..', 'webgl', 'pilot'))
+        from sheet_repair import close_sheet_holes
+        im, log = close_sheet_holes(im, thr=64)  # G3's LOW=64 law
+        cells.append(im)
+        bb = np.where(np.asarray(im)[..., 3] > 64)
+        poses.append({'yaw': ang,
+                      'content_wh': [int(bb[1].max() - bb[1].min() + 1),
+                                     int(bb[0].max() - bb[0].min() + 1)],
+                      'content_bbox_in_cell': [int(bb[1].min()), int(bb[0].min()),
+                                               int(bb[1].max()), int(bb[0].max())],
+                      'paste_px': [x0, 0]})
+    sheet = Image.new('RGBA', (tw * 5, fh), (0, 0, 0, 0)); left = sheet.copy()
+    for i, fr in enumerate(cells):
+        sheet.paste(fr, (i * tw, 0)); left.paste(fr.transpose(Image.FLIP_LEFT_RIGHT), (i * tw, 0))
+    os.makedirs(a_.out, exist_ok=True)
+    for suf, imx in (('r', sheet), ('l', left)):
+        imx.save(os.path.join(a_.out, f'turn2_{name}_{suf}.png'), optimize=True)
+    # ledger hygiene: the row lands in the OUT dir while the art is a mere
+    # candidate; promoting the art merges it into pilot/turn2_report.json (a
+    # premature merge would make the fleet gate judge the SHIPPED 3D cells
+    # against photo-art bboxes).
+    rep_p = os.path.join(a_.out, 'turn2_report.json')
+    rep = json.load(open(rep_p)) if os.path.exists(rep_p) else {'cells': 5, 'species': {}}
+    rep.setdefault('species', {})
+    rep['species'][name] = {'cell': [tw, fh], 'poses': poses, 'mirror_exact': True,
+                            'pivot_in_cell': [float(pivot[0]), float(pivot[1])],
+                            'scale': 1.0, 'fit_cap': 1.0,
+                            'source': 'direct-2D flat card (photo route)'}
+    json.dump(rep, open(rep_p, 'w'), indent=1)
+    ws = [p['content_wh'][0] for p in poses]
+    print(f'turn2_{name:15s} cell {tw}x{fh} x5  widths {ws}')
+
+
 def build(name, a_):
     P = SPECIES[name]; tw, fh = FRAME[name]
     im = np.asarray(Image.open(os.path.join(a_.cut, name + '.png')).convert('RGBA')).astype(np.float64) / 255
@@ -249,8 +313,11 @@ if __name__ == '__main__':
     ap.add_argument('--out', default=os.path.join(HERE, 'out')); ap.add_argument('--grade', type=float, default=1.0)
     ap.add_argument('--fill-holes', action='store_true', help='fill enclosed keying holes in the cutout (direct-2D candidates)')
     ap.add_argument('--turn', action='store_true', help='also bake the 3-cell v1 turn sheet (28/58/85 deg)')
+    ap.add_argument('--turn2', action='store_true', help='also bake the 5-cell turn2 fleet sheet (yaw 0..90)')
     a_ = ap.parse_args()
     for nm in (a_.species or list(SPECIES)):
         pose = build(nm, a_)
         if a_.turn:
             build_turn(nm, a_, pose)
+        if a_.turn2:
+            build_turn2(nm, a_, pose)
