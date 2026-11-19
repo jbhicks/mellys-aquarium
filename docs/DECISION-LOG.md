@@ -287,3 +287,17 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   hygiene laws. Pointer added to AGENTS.md relevant-docs and a README section.
 - Verified: `check_all` 10/10 after the change; untracked-path count went
   36 -> 0.
+- **Flame runtime witness (zips cf269a73 sim / prod twin d587b017)** — two
+  soaks on the packaged e40dba8 bytes: 6.5-min + 15-min production-roster
+  runs, clean boot v0.25.29, 0 errors, liveCap=22, six species art-loaded -
+  but flame_angel never drew a near-bucket spawn (weight 7/210 across 211
+  spawns in the first window; pure RNG, same as the spotfin precedent). To
+  close it without waiting on dice: a test-only weight-999 catalog patch
+  (never shipped, worktree rebuilt clean after - verified sha changed to
+  c000ecc3 test bytes and back) proved the LIVE path: `[turn2] art loaded
+  flame_angel cell 105x85 turn2KiB=348` and 14 complete arcs
+  (R01234|43210 / L01234|43210, one pose4 frame-quant skip), 0 errors.
+  Verdict: flame_angel live on the pinned zip; production roster unchanged.
+  NB discovered this witness: zips built in different trees are not
+  byte-identical at one commit (zip stores file mtimes) - the pin law
+  "twice byte-identical" holds per-tree, per-run; cf269a73 is THE sim pin.
