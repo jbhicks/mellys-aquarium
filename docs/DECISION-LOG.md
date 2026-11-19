@@ -703,3 +703,20 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   inputs (verified via zip source list).
 - Reversal: reinstall previous zip; but v0.25.29 is the gate-green tip —
   no reason anticipated.
+
+## 2026-11-19 — REEF-07 created; source-proof gate REJECTS reef_head.glb as seabed [A]
+
+- **Story:** REEF-07 (whole-floor capture as substrate) written at human
+  request ("if we dont have a story... make one and get started").
+- **Clause-1 verdict: fails.** Structural forensics: 46 parts, ALL identity
+  transforms, each spanning ~the full 39x20x33 bbox; thinnest global extent
+  20 units (floor wants <=2); hero frame renders one lumpy turfed mass — a
+  photogrammetry reef HEAD, not a floor. Same defect class that killed
+  `reef_scan_clean` (15b783c). Evidence: /tmp/opencode/reefhead-hero.png +
+  reefhead_world.py output.
+- **Pivot [A]:** candidate as HERO BOULDER for the mid reef (REEF-02/03 art
+  class), gated through __reefIntegration/__reefSilhouette before any
+  production registration. No production code added yet.
+- **Floor clause = blocked on new source art**: needs a genuine flat-ish
+  floor capture from the human's pipeline. The shader plane stays the floor
+  until then. Reversal: none needed — nothing shipped.

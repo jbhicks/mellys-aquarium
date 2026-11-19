@@ -488,3 +488,58 @@ The scene has living light without a wire-net floor, flat vertical light cards,
 hard shadow stickers, glowing bubble dots, or conspicuous particle pixels.
 All effects agree with the same depth and light direction in the final Roku
 composite.
+
+## REEF-07 — Whole-floor seabed capture as production substrate
+
+**Priority/status:** M2 / In progress — clause 1 verdict 2026-11-19: asset
+fails as seabed (see Verdict); pivoted to hero-boulder candidate, floor clause
+blocked on new source art.
+
+The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
+(28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one
+textured plane with shader caustics; a real captured floor would give the
+foreground genuine relief, grain, and rock/coral contact.
+
+### Clauses
+
+1. **Source-proof gate first** (same law that killed `reef_scan_clean`,
+   `15b783c`): measure topology before placement — is it one coherent floor
+   or a shattered cloud of disconnected flakes? Report bbox, part counts,
+   materials; one representative placed hero frame. No fleet-wide work until
+   the asset proves itself on a single frame.
+2. **Integration**: seat in tank space against the sand plane; the plane edge
+   must never enter the frame (light-law 1); far fade must match the fog/
+   `cfade` horizon so there is no seam; rock/coral contact keeps the REEF-01
+   grounding law (no floating, no underFloor).
+3. **Light**: receives the shared caustic light field (REEF-04
+   `patchCausticField` orientation law) and shadow catching, like sand.
+4. **Gates**: `__reefIntegration` + `__reefSilhouette` re-run (root-level
+   aggregates per BOARD law), caustics audit bands still within historical
+   law values, eye-check crops, `check_all`.
+5. **Promotion** is separate: any Roku art derived from the floor (sand/reef
+   bake variants) needs its own bake + the human's art verdict.
+
+### Verdict, clause 1 (2026-11-19, [A]): fails as seabed — pivoting use
+
+Source proof gate ran first, and it says no (rig evidence:
+`/tmp/opencode/reefhead-hero.png` + structural forensics):
+- 46 mesh parts, **all identity transforms**, each spanning nearly the full
+  39×20×33-unit volume — interpenetrating sheets, not floor tiles.
+- Thinnest global extent is 20 units: a floor slab is ≤2. It is one rounded
+  lumpy mass — a photogrammetry **reef head (boulder)**, matching the name.
+- Placement would reproduce the `reef_scan_clean` defect class, and the
+  "whole floor" the story assumed does not exist as an asset in the repo.
+
+**Decision:** this asset does NOT become the seabed. It is promoted to a
+*hero-boulder candidate* for the mid reef (REEF-02/03 art class — a scanned
+rock at coral-cluster scale, through `__reefIntegration`/`__reefSilhouette`
+gates). The seabed clause of this story needs **new source art**: a genuine
+floor capture (flat-ish, tileable or one wide slab) from the human's capture
+pipeline. Until then the shader plane remains the floor and the story is
+Blocked-on-source for that clause.
+
+### Reversal
+
+Asset is git-ignored; the scene keeps the plane until a real floor asset
+arrives and passes clause 2. The boulder-candidate pivot is reversible by
+simply not registering it in `loadReef` — no production code exists yet.
