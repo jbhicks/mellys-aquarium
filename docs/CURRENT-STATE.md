@@ -5,8 +5,9 @@
 1. **7 held fish** (garibaldi, green chromis, sergeant, mandarin, blue tang,
    queen angelfish, saddle wrasse): new films read ~2x too bright and fail the
    photo pigment gate at cell size — held on old art. Options: re-author the
-   v2 skins with deeper shading, or keep current art. Evidence:
-   `/tmp/opencode/FLEET-legend-2D-final.png`, `AB-v2-suspects.png`.
+   v2 skins with deeper shading, or keep current art. Evidence page (served,
+   git-ignored temp): http://192.168.1.49:8091/tools/webgl/shots/held-1118/
+   (files: `/tmp/opencode/FLEET-legend-2D-final.png`, `AB-v2-suspects.png`).
 2. **Turn sheets** (`turn_*`) are still un-graded — film them through the same
    boosted chain so they match the graded cruise fish, or preview
    cruise-only in the sim first.
