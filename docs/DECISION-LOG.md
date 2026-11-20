@@ -2074,3 +2074,35 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - No code changes this slice (the audit WAS the work); evidence pointers:
   main.js L716-729/795-826, render_fish.py L252-265/L579, sail_env_probe
   census (2026-11-20 above).
+
+## 2026-11-20 — FLEET-01 census v2: standing instrument shipped; fleet 3/5 targets met, pink + y/o remain open
+
+- The row's 2026-11-15 table was a one-off over 13 species; the fleet now
+  sheets 23 (device catalog matches; garden eel is procedural, no sheet). New
+  standing instrument `pilot/fleet_palette_census.py` (method v2 recorded in
+  its docstring AND the story row: frame 6, alpha>90, sat<0.15 -> grey/dark,
+  stated hue bands). Verified the population: every census species is in
+  `fish_catalog.brs`, so no roster exclusion was needed.
+- Verdict (pixel-weighted fleet totals vs the row's targets): green 11.1 PASS,
+  cyan 22.9 PASS, red 8.0 PASS; y/o 34.8 FAIL (>30; drivers yellow_tang 99.8,
+  garibaldi 90.6, raccoon 78.4 — cutting this is roster weighting = runtime/
+  device call, NOT art retint, the story forbids tinting); pink 2.3 FAIL (<5).
+  The pink gap is species-shaped: clown_wrasse, adopted 11-19 as the gap-closer,
+  is red-dominant with a pink rear (own-cell magenta 12.6). The un-started
+  magenta candidate row (banded anthias / pink maomao, species to be pinned) is
+  the lawful path and the next source-intake slice.
+- Direction vs the v1 baseline is labelled indicative-only: v1/v2 band splits
+  differ (v2's cyan band absorbs v1's blue/violet share — achilles reads 13.2
+  cyan in v2 vs 0.5+9.5 in v1). Aggregate movement: y/o, green, cyan, red toward
+  target; pink away (3.1->2.3, partly method).
+- Ruling facts recorded, not re-litigated: pacific_blue_tang + garibaldi_damselfish
+  shipped in the human-provided AI-v2 batch (CREDITS 11-16, commits c5cec5e/
+  8ba58a0) despite the row's "explicit ruling" clause for non-Hawaiian lookalikes —
+  the human's own asset batch is a de facto adoption; garibaldi's NAME/taxon is
+  flagged for review (goldbelly was audited non-Hawaiian; "garibaldi" sensu stricto
+  is Californian), decision left to the orchestrator.
+- Named open roster-state item (device bytes, not touched): story says spotfin is
+  "held out of the active roster" but `fish_catalog.brs` still carries it.
+- Acceptance clause ">=3 new small colourful Hawaii-plausible species": MET on
+  the census (sergeant 45px, chromis 47, convict 49, clown 52, anthias 53,
+  mandarin 57 ship now; legend 11-19 covers recent additions).

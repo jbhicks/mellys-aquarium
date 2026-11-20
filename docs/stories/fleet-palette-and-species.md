@@ -8,7 +8,8 @@ AI-generated images with logged prompts, model/service, and date.
 
 ## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
 
-**Priority/status:** M1b / Ready.
+**Priority/status:** M1b / In progress — census instrument shipped + re-run 2026-11-20
+(2/5 palette targets remain open; see "Census v2" below).
 
 ## Current evidence (measured, 2026-11-15)
 
@@ -38,6 +39,43 @@ Three species (parrotfish, saddle wrasse, anthias) carry nearly all of the
 non-yellow colour. The fleet also skews to large-bodied species: cell heights
 run 31–117 px with a mean near 66 px, against a "small resident fish" rule of
 6–12% of screen width.
+
+## Census v2 (2026-11-20, `pilot/fleet_palette_census.py`)
+
+The 11-15 table above is the historical v1 census (13 species, one-off method).
+Fleet has grown to 23 sheeted species; the census is now a standing instrument.
+Method v2 (stated so future runs are comparable): one cruise frame (6) per
+species from the shipped `_r` sheet, body px = alpha > 90, saturation < 0.15 →
+white/grey (v ≥ 0.35) or dark; hue bands red 345–15°, yellow/orange 15–70°,
+green 70–170°, cyan/blue 170–250°, blue/violet 250–300°, magenta/pink 300–345°.
+
+Fleet totals (pixel-weighted, 23 species): **y/o 34.8 · green 11.1 · cyan 22.9 ·
+blue/violet 4.0 · pink 2.3 · red 8.0 · white/grey 14.7 · dark 2.2 (%)**.
+Versus targets: green ✅ (≥8), cyan ✅ (≥12), red ✅ (≥4); **y/o ❌ 34.8 (>30)** —
+drivers yellow_tang 99.8%, garibaldi_damselfish 90.6%, raccoon_butterfly 78.4%;
+**pink ❌ 2.3 (<5)** — clown_wrasse (adopted 11-19 specifically to close this
+gap) carries only 12.6% magenta in its own cell (the species is red-dominant
+with a pink rear), so the gap needs a true magenta body. Mean cell height 68 px
+(v1: 66) — the "small bright bodies" acceptance clause is met on counts:
+hawaiian_sergeant 45, green_chromis 47, convict 49, clown 52, anthias 53,
+mandarin 57 px cells all ship now.
+
+v1→v2 direction is only indicative (band definitions differ — v2's cyan band
+absorbs what v1 called blue/violet): y/o, green, cyan, red all moved toward
+target; pink moved away (3.1→2.3, partly a method shift).
+
+Candidate-table status (2026-11-20): green chromis SHIPPED (AI-v2 batch,
+human-provided, CREDITS 11-16 — taxon is *C. viridis*-family, see ruling note in
+DECISION-LOG); Hawaiian sergeant SHIPPED via *A. abdominalis* direct-2D after
+the Commons rejection; milletseed + pyramid butterflyfish SHIPPED (audit rows);
+goldbelly damsel superseded by garibaldi_damselfish SHIPPED (also AI-v2 batch;
+name/taxon review = open item, the audit itself flags goldbelly as non-Hawaiian);
+flame angelfish SHIPPED 11-19 (CC BY anatomical-mask route, red-gap closer);
+the MAGENTA row (banded anthias / pink maomao, species to be pinned) is the
+only un-started candidate — next source-intake slice.
+Also open, roster-state not art: `spotfin` is held out of the active roster per
+the route decision but still ships a catalog row — a device-bytes ruling, not
+unilateral.
 
 ## Target distribution
 
