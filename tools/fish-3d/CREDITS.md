@@ -247,3 +247,4 @@ page), license read from the source page same-day.
 > Promotion note (2026-11-20): the three CC0 scans above are now served by
 > production main.js CORAL_SCANS (studio lane) with measured per-family tints;
 > the superseded v2 AI meshes and the CC-BY showpiece keep their rows/bytes.
+| `garden_eel_luteolus_Almbauer_PD.jpg` (5472×3648, sha256 `6c30c6cd…`) — lateral profile of the flipped species (human verdict 2026-11-20 "flip the species to H. luteolus"): clean side-on single eel, natural-color yellow->white gradient, eye/snout readable; dark tank background (crop/segment on cutout); SOURCE for the re-cut | [Commons: File:Heteroconger luteolus.jpg](https://commons.wikimedia.org/wiki/File:Heteroconger_luteolus.jpg) | Public domain (author's worldwide PD dedication on file page; Valued image) | 2026-11-20 | "Marco Almbauer, Public domain, via Wikimedia Commons" |
