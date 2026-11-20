@@ -244,7 +244,13 @@ Batch 3 (2026-11-20): de-lit SOURCE INTAKE opened — PD specimen + CC BY
 humuhumu laterals adopted bake-safe, CC BY-SA lyretail-anthias lateral adopted
 reference-only for the named anthias need (`tools/fish-photo/delit/`,
 CREDITS lines with verified license pages). Materials/sheets untouched; the
-art round per species is the next slice.
+art round per species is the next slice. ART ROUND anthias (2026-11-20):
+violet-tail law settled from the adopted photos (males carry orange body +
+violet rear blush — DECISION-LOG); uniform retone rejected (killed lawful
+anatomy), UV-ZONED de-wash shipped CANDIDATE-ONLY: front-zone B/R .96->.31,
+tail violet .21->.38, all five pre-set rules pass, panel
+`shots/TONE_AB_anthias_zoned.png`. Promotion (re-film + legend) is the next
+gate.
 
 ### Current evidence
 
