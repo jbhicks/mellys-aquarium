@@ -99,7 +99,11 @@ remains — art-class work needing its own small batches. MATERIAL SOURCES
 ADOPTED 2026-11-20 (`tools/reef-photo/ref/`, licenses verified): NOAA PD
 *Nicella* hero fan (3840×2160) + PD *Pavona* plate + CC BY 4.0 *Gorgonia
 ventalina* — fan silhouette and pigment refs are now bake-safe, so the
-hero-replacement batch can start without the AI key.
+hero-replacement batch can start without the AI key. BATCH 1 PIECE 1 SHIPPED
+2026-11-20: kit `coralFan` rebuilt as a planar netted sheet (photo law, rig A/B
+`shots/REEF03_fan_AB.png`, -29% verts, magenta palette replaced with measured
+olive/plum family). Batch 2 named by `reef_detail_density`: the `fan_med` SCAN
+is the sparsest on-screen family WITH measured headroom to refine.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the

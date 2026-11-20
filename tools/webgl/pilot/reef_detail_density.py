@@ -19,7 +19,7 @@ import re
 import struct
 import sys
 
-ROOT = r"C:\Users\joshu\Projects\aquarium-qwen\tools\webgl"
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 MAIN = os.path.join(ROOT, "main.js")
 ASSETS = os.path.join(ROOT, "assets", "reef", "coral")
 CAM = (0.0, 2.6, 48.0)

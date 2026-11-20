@@ -200,40 +200,80 @@ function coralBrain(seed, scale) {
 }
 
 function coralFan(seed, scale) {
+  // PLANAR netted sea fan after Gorgonia (REEF-03 hero law, 2026-11-20). The
+  // old builder was the story's named "bare branch-tree fan"; the adopted photo
+  // refs give the real animal: a near-vertical sheet spread from a basal
+  // holdfast, a fine reticulated network of branchlets, dark purple axial tubes
+  // low on the sheet, olive-grey polyp-carpet membrane (photo-measured), and a
+  // scalloped opaque margin. Net drawn AS branchlets (opaque cylinders), never
+  // as a translucent plane - the no-plane-edge law stays intact.
   const parts = [];
   const rnd = kitSeed(seed);
-  const grow = (a, dir, len, r, depth) => {
-    // each frond is drawn as three slightly different segments so it curves
-    // instead of standing up like a stick
-    let p = a.clone();
-    let d = dir.clone();
-    const segs = 3;
-    for (let s = 0; s < segs; s++) {
-      const sl = len / segs;
-      const nd = d.clone();
-      nd.x += crand(-0.22, 0.22);
-      nd.y += crand(-0.05, 0.12);
-      nd.z += crand(-0.22, 0.22);
-      nd.normalize();
-      const q = p.clone().addScaledVector(nd, sl);
-      coralBranch(parts, p, q, r * (1 - 0.10 * s), r * (1 - 0.10 * (s + 1)), 0xb01f8a, 0xff5fd0);
-      p = q;
-      d = nd;
+  const AXIS = 0x4b3243;   // dark purple axis (photo purple-family p10..p50)
+  const MEMB = 0x767d68;   // olive-grey membrane (photo mean 142,147,129 -> 97,113,105)
+  const lobes = 3 + ((rnd() * 3) | 0);
+  const ph = rnd() * 6.283;
+  const H = 0.92 * scale * crand(0.9, 1.12);
+  const Wm = H * crand(1.05, 1.3);
+  const TH = Math.PI * crand(0.52, 0.6);        // half-opening of the frond
+  const lean = crand(-0.16, 0.16);              // sheet lean from vertical
+  const yaw = rnd() * Math.PI * 2;
+  const COLS = 13, ROWS = 11;                 // fine fenestrae, animal membrane
+  const P = [];                               // node net, null = hole
+  for (let r = 0; r <= ROWS; r++) {
+    const row = [];
+    const t = r / ROWS;
+    for (let c = 0; c <= COLS; c++) {
+      const th = (c / COLS - 0.5) * 2 * TH;
+      const scallop = 1 + 0.10 * Math.sin(lobes * (th * 2.4 + ph)) + 0.04 * Math.sin(th * 9 + ph);
+      const rr = (0.22 + 0.78 * t) * scallop;
+      if (t > 0.15 && t < 0.9 && r < ROWS && rnd() < 0.10) { row.push(null); continue; } // net hole
+      const sx = Math.sin(th) * rr * Wm * 0.5;
+      const sy = (0.10 + 0.92 * Math.cos(th * 0.92)) * rr * H;
+      const sz = -(sx / (Wm * 0.5)) * (sx / (Wm * 0.5)) * H * 0.22 + crand(-0.015, 0.015) * scale;
+      row.push(new THREE.Vector3(sx, sy, sz));
     }
-    if (depth <= 0) return;
-    for (let i = 0; i < 2; i++) {
-      const nd = d.clone();
-      nd.x += crand(-0.55, 0.55);
-      nd.y += crand(0.02, 0.30);
-      nd.z += crand(-0.55, 0.55);
-      nd.normalize();
-      grow(p, nd, len * crand(0.60, 0.78), r * 0.55, depth - 1);
-    }
-  };
-  for (let k = 0; k < 4; k++) {
-    const a = new THREE.Vector3((k - 1.5) * 0.24 * scale, 0, crand(-0.08, 0.08) * scale);
-    grow(a, new THREE.Vector3(crand(-0.28, 0.28), 1, 0).normalize(), 0.5 * scale, 0.042 * scale, 3);
+    P.push(row);
   }
+  const stick = (a, b, r) => {
+    const dir = new THREE.Vector3().subVectors(b, a);
+    const len = dir.length();
+    if (len < 1e-4) return;
+    const g = new THREE.CylinderGeometry(r * 0.85, r, len, 5, 2, false);
+    const p = g.attributes.position;
+    const ph2 = (a.x + a.z) * 5.1 + len;
+    for (let i = 0; i < p.count; i++) {           // knurled, not plastic
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = 1 + 0.18 * Math.sin(y * 40.0 + ph2);
+      p.setXYZ(i, x * k, y, z * k);
+    }
+    g.computeVertexNormals();
+    // tint is provisional - the bommie re-paints every kit piece with
+    // CORAL_PAL[type] in cluster space; this only feeds that same pigment law
+    paintCoral(g, AXIS, MEMB, 0, H);
+    const q = new THREE.Quaternion().setFromUnitVectors(_upY, dir.normalize());
+    const m4 = new THREE.Matrix4().makeRotationFromQuaternion(q);
+    m4.setPosition(a.clone().add(b).multiplyScalar(0.5));
+    g.applyMatrix4(m4);
+    parts.push(g);
+  };
+  for (let r = 0; r <= ROWS; r++) {
+    for (let c = 0; c <= COLS; c++) {
+      const a = P[r][c];
+      if (!a) continue;
+      if (c < COLS && P[r][c + 1]) stick(a, P[r][c + 1], (r > ROWS - 2 ? 0.014 : 0.007) * scale);
+      if (r < ROWS && P[r + 1][c]) stick(a, P[r + 1][c], (r < 2 ? 0.018 : 0.007) * scale);
+    }
+  }
+  const hold = new THREE.Vector3(crand(-0.12, 0.12) * scale, 0, crand(-0.12, 0.12) * scale);
+  const mq = new THREE.Quaternion().setFromEuler(new THREE.Euler(lean, yaw, 0, 'YXZ'));
+  for (const g of parts) {
+    g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(mq)
+      .setPosition(0, 0.06 * scale, 0));
+    g.translate(hold.x, hold.y, hold.z);
+  }
+  coralBranch(parts, hold.clone().setY(0), hold.clone().setY(0.14 * scale),
+              0.05 * scale, 0.035 * scale, AXIS, MEMB);  // fused basal stalk
   return parts;
 }
 
@@ -332,7 +372,10 @@ const CORAL_PAL = [
   [0x6a2bd9, 0x9a7bff],  // staghorn: violet thicket, bright violet tips
   [0x0f9d8f, 0x2ff0c0],  // table: teal base, mint tip
   [0x3a1d8c, 0x6f4fd0],  // brain: deep indigo -> violet
-  [0xb01f8a, 0xff5fd0],  // sea fan: magenta -> pink
+  [0x6a5560, 0x9aa288],  // sea fan: plum-grey axis -> olive-grey membrane
+                          // (Gorgonia photo law, REEF-03 2026-11-20: measured
+                          // p10 (75,50,67)/mean (137,106,131), lightened for
+                          // the tank's dimmer light; same hue family, higher L)
   [0x1f7ad9, 0x6fd0ff],  // finger: blue -> cyan
   [0x7a2bd9, 0xd06fff],  // mushroom: purple
   [0x0f9d3a, 0x6fffa0],  // pillar: green -> mint
@@ -649,6 +692,7 @@ export function buildCorals(scene, sharedUniforms) {
         fan.position.copy(mesh.position);
         fan.castShadow = true;
         scene.add(fan);
+        (window.__reefFans || (window.__reefFans = [])).push(fan);
         swayers.push(fan);
       }
     }

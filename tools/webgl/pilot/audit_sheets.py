@@ -6,7 +6,7 @@ import os
 import numpy as np
 from PIL import Image
 
-D = r'C:\Users\joshu\Projects\aquarium-qwen\images\fish'
+D = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'images', 'fish'))
 CELL = {'yellow': 110, 'achilles': 110, 'convict': 100, 'parrot': 150,
         'butterfly': 100, 'humuhumu': 115, 'spotfin': 100,
         'yellow_tang': 110, 'convict_tang': 100, 'achilles_tang': 110,

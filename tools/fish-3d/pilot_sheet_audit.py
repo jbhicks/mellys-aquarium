@@ -13,7 +13,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-FISH = r"C:\Users\joshu\Projects\aquarium-qwen\images\fish"
+FISH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'images', 'fish'))
 
 
 def stat_one(path):

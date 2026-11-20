@@ -5,7 +5,7 @@ import os
 import numpy as np
 from PIL import Image
 
-shots = r'C:\Users\joshu\Projects\roku-aquarium\tools\webgl\shots'
+shots = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shots'))
 
 
 def profile(pref, k=0):

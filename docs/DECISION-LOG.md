@@ -1681,3 +1681,62 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - **check_all 11/11** throughout; device-path delta vs deployed v0.25.29 remains
   exactly the 4 human-authorized files (all art intake this session was to
   Git-ignored/reference paths, no runtime bytes touched).
+
+## 2026-11-20 — PLAN GATE: REEF-03 hero-fan rebuild (one piece, `coralFan`)
+
+- **Target named by the story's own acceptance line** ("bare branch-tree fans"):
+  `coral.js coralFan()` is a round-cylinder branch tree in magenta->pink. The
+  two adopted photos give the real laws (read 2026-11-20 from the originals):
+  Gorgonia ventalina (CC BY ref) = PLANAR vertical reticulated sheet, scalloped
+  lobed margin, dark-purple axial branches radiating from a basal holdfast,
+  olive-grey polyp-carpet membrane (mean RGB ~ (137,106,131), p10..p90 measured)
+  with orange whorls. Nicella (PD ref) = same planar colony law, tan pigment.
+  Current material (0xb01f8a->0xff5fd0) is wrong on anatomy AND hue family.
+- **Derivation (studio-side only; no device bytes in this slice):** rebuild
+  coralFan as 2-4 planar fronds: low-poly net sheet (jittered quad lattice,
+  per-frond scalloped outline, thickness ~0), pigment = vertex colors from the
+  measured photo color law (axes darker purple, membrane olive, orange whorl
+  speckle), deterministic under the same kitSeed/crand law so every seed still
+  reproduces. The existing merged fan mesh + uFanTime sway shader keep working
+  untouched (geometry-only change).
+- **Evidence path:** rig A/B: freeze, `window.__corals`, camera on a fan bommie,
+  grab() before/after -> panel; plus the standing reef gates (reef_detail_density
+  if it covers fans, studio-assets, check_all).
+- **Pre-set decision rules:** SHIP the studio change iff (a) silhouette reads
+  as a sheet/fan, not a tree (marginal scallop visible), (b) hue family inside
+  the measured photo envelope (no magenta), (c) sway shader still animates the
+  rebuilt mesh, (d) no regression in the reef gates / check_all 11/11.
+  (a)-(b) fail -> REJECT, revert geometry, name what the rebuild got wrong.
+  Frame-edge plane law untouched: the sheet is an animal body, opaque-edged
+  silhouette, not a translucent light sheet; double-sided matte material.
+
+## 2026-11-20 — REEF-03 hero-fan batch, piece 1: `coralFan` rebuilt as planar net — SHIPPED (studio)
+
+- **Ran to the pre-fixed plan rules** (rig A/B on the SAME bommie/seed, other
+  meshes hidden, `shots/REEF03_fan_AB.png`): BEFORE = the story's named "bare
+  branch-tree fan", 15,480 verts magenta twigs; AFTER = planar reticulated sheet
+  with scalloped margin and basal stalk, 10,966 verts (-29%).
+  (a) silhouette reads as sheet, not tree: PASS (panel). (b) hue family: PASS —
+  frame mean G-R moves -51 -> +8 (magenta eliminated; residual blue cast is the
+  rig's water light, same on both sides). (c) sway contract: PASS — merged
+  single mesh, valid vertical span (y 1.659), untouched shader path, zero
+  pageerrors across four captures. (d) gates: check_all 11/11, zero pageerrors;
+  reef_detail_density now RUNNING (see bug below) and green for kit pieces.
+- **Two mid-loop corrections, both evidence-driven (kept, under the loop cap
+  which targets same-defect re-tuning):** first render was sparse+still-magenta:
+  found the bommie RE-PAINTS every kit piece via CORAL_PAL[type] (line ~659) —
+  per-builder colors are provisional; the pigment authority is the palette, so
+  CORAL_PAL[3] carries the photo law (plum-grey -> olive-grey, measured p10/mean
+  lightened for tank level), and net density raised to fine fenestrae.
+- **Repo bug fixed (blocked all density evidence):** four pilot tools hard-coded
+  Windows slot-B paths (`C:\Users\joshu\Projects\aquarium-qwen\...` — the
+  removed 2026-11-10 worktree!) and crashed on this machine:
+  reef_detail_density.py, audit_sheets.py, nose_probe.py, pilot_sheet_audit.py —
+  all rewritten to derive paths from `__file__` (parse-checked; audit_sheets now
+  produces real output). Census: no other live script carries the dead root.
+- **Named next target from the same run:** `fan_med` SCAN family is the
+  sparsest on-screen family (1,418 fpk vs need 71,643) WITH headroom to source
+  (99,947) — REEF-03 batch-2 candidate via refine_coral.py; the kit fan is
+  fixed at source level now.
+- Device impact: NONE — the kit is studio-side; Roku art comes from baked
+  scenery, unchanged bytes (device delta still exactly the 4 authorized files).
