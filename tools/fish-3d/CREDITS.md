@@ -219,3 +219,9 @@ page), license read from the source page same-day.
 | Asset | Source | License | Date | Credit line if shipped |
 |---|---|---|---|---|
 | `tools/creatures-photo/ref/moray_eurostus_Meadows_NOAA_PD.jpg` (1648×1088, 1165072 B == API size, sha256 `2207e3a9…`) — lateral head/anterior, mouth open; measured law: body (107,99,62), dark spots (60,48,29), gold pore-speckle (178,185,122); ANATOMY+PIGMENT law, not a tone reference (flash-lit in-situ) | [Commons: File:Gymnothorax eurostus.jpg](https://commons.wikimedia.org/wiki/File:Gymnothorax_eurostus.jpg) — photograph by Dr. Dwayne Meadows, NOAA/NMFS/OPR | Public domain (API LicenseShortName+UsageTerms, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 | "Dwayne Meadows, NOAA, public domain, via Wikimedia Commons" |
+
+## 2026-11-20 — REEF-03 hero-replacement batch: Smithsonian CC0 coral scan (adoption)
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `tools/webgl/assets/reef/coral/porites/Porites_compressa_divaricans_SI_CC0_150k.glb` (9,177,632 B == announced Content-Length, sha256 `860cac60…`; 150,000 tris, ONE welded connected component, bbox 0.072×0.087×0.096 m) — NMNH type specimen, holotype USNM 21269, Oʻahu (Kahana), Hawaiʻi; ADOPTED as the geometry source for the porites-family hero replacement (plan gate + decision rules R1-R5, DECISION-LOG 2026-11-20). Bone-white skeleton: pigment comes from our coral material law, not the scan. | [Smithsonian Open Access record](https://3d.si.edu/object/3d/montipora-danae:34b57d25-06d4-42b3-ac95-4c35cb361f6f) family; this object: `edanmdm:nmnhinvertebratezoology_13091`, GLB via `3d-api.si.edu` | CC0 (API `usage.access: CC0` on the source record, verified same-day 2026-11-20; byte size == announced) | 2026-11-20 | "Smithsonian National Museum of Natural History, CC0 via Smithsonian Open Access" |

@@ -2542,3 +2542,37 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   R5 verdict: PASS = R1..R4 -> queue fleet swap as the NEXT batch (orchestrator
      review first); FAIL = record + revert candidate placement, family stays
      open. Two failed repairs max per law.
+
+## 2026-11-20 — REEF-03 hero-replacement batch: CC0 Porites compressa scan INTAKED; early-evidence A/B decisive, fleet swap queued as next batch
+
+- Executed the plan gate (bdc7e78) first slice: single-source intake + ONE-hero
+  evidence, zero production asset bytes touched (candidate placed in-page).
+- INTAKE (R1 PASS): *Porites compressa divaricans* holotype (USNM 21269, Oʻahu,
+  Kahana — Hawaiian endemic species, taxon law satisfied), Smithsonian Open
+  Access CC0 confirmed on the source API record (`usage.access: CC0`), GLB
+  9,177,632 B == announced Content-Length, sha256 860cac60…, CREDITS written.
+- TOPOLOGY BEFORE PLACEMENT (R2/R3 PASS): 150,000 tris, ONE welded connected
+  component (the shattered-cloud law that rejected reef_head.glb), density
+  19.5x the deployed 7,680-tri instance — real headroom, not a sidegrade.
+- EARLY-EVIDENCE A/B (`shots/REEF03_porites_ABclose.png`, CTL|CAND, same slot,
+  same camera, zero pageerrors; wide pair REEF03_porites_CTL/CAND.png):
+  the deployed AI-v2 dome reads as a uniform stipple pattern on a smooth
+  plaster form — the row's own defect description, reproduced on current
+  bytes; the scan shows genuine anastomosing branchlets and corallite-scale
+  organic relief. The acquisition is real anatomy at 1.5k->150k faces.
+- Shape finding (honest, pre-set rule respected): the specimen is an
+  ~equidimensional chunk colony, the deployed slot is a 2.2:1 wide dome —
+  height-fit leaves the footprint small, footprint-match overshoots height.
+  The swap batch must decide per-instance orientation/scale (the loader's
+  stand/normalize law) and apply coral pigment via tuneScanMaterial (the scan
+  is bone-white; tone difference in the A/B is EXPECTED per the plan gate,
+  not a fault). Floor contact itself: candidate seated on the reviewed pool
+  (min-y == slot base), no contact-pool re-derivation needed for this family.
+- Verdict vs rules: R1-R3 PASS, R4 PASS-with-condition (contact preserved;
+  proportion condition named for the swap batch), so per R5 the fleet-wide
+  porites-family swap is QUEUED as the next batch behind orchestrator review
+  (this log line is the review record; the candidate is NOT promoted —
+  production family files untouched, check_all stays on shipped bytes).
+- Montipora (same census NEEDS list) can take the same lane: Smithsonian holds
+  CC0 Montipora type specimens (M. danae, M. rigida, M. poritiformis found in
+  the same survey); coral_piece remains the third family — source TBD.

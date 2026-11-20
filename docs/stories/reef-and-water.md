@@ -123,7 +123,11 @@ only the 7 fan_med groups flip (`shots/REEF03_fanmed_tone_AB.png`). Art
 question CLOSED 2026-11-20 by adopted evidence: the reef hosts TWO lawful fan
 species — kit coralFan follows the Gorgonia olive/plum law, the fan_med scan
 follows the adopted NOAA PD *Nicella* tan/olive law (DECISION-LOG; measured
-families match). Kept as-is; no bytes to change.
+families match). Kept as-is; no bytes to change. HERO-REPLACEMENT BATCH OPENED
+2026-11-20: porites family intake done — Smithsonian CC0 *Porites compressa*
+scan (topology-clean, 19.5x headroom, one-hero evidence decisive, DECISION-LOG);
+fleet swap queued behind review; montipora next via the same CC0 lane;
+coral_piece source TBD.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
