@@ -1537,3 +1537,23 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   CREDITS.md line. Feeds FISH-ART-06 (de-lit albedo), FLEET-01, REEF-03, and
   the REEF-07 sand option. No files downloaded; adoption decisions come next
   slice (one species at a time, provenance first).
+
+## 2026-11-20 — ART-SOURCING first adoption: 3 verified photos into tools/fish-photo/delit/
+
+- Adopted per the ART-SOURCING rule (one concrete step, no art production yet):
+  (1) PD NMNH *Rhinecanthus rectangulus* specimen lateral (Raredon/Smithsonian,
+  white background — the de-lit albedo program's first bake-safe source);
+  (2) CC BY 2.0 Gratwicke in-situ humuhumu lateral (live-colour ref, bake-safe);
+  (3) CC BY-SA 4.0 Delso lyretail anthias — **reference-only** (ShareAlike bars
+  it from baked derivatives), targeted at the stage-7-named anthias need.
+  License text re-verified on the Commons file pages same-day (not from the
+  report); byte sizes equal the pages' published data sizes; sha256 recorded in
+  the CREDITS lines.
+- Dropped unadopted: Spragg CC0 *R. aculeatus* (different species, not in the
+  fleet — adopt-on-need discipline). Process slip, logged: an int-vs-str bug in
+  a size-matching script deleted the first download batch; re-downloaded and
+  re-verified before commit — the byte-size-vs-page assertion is what proved the
+  replacements identical.
+- No production bytes, no gate wiring changes; delit/README.md states the usage
+  law. check_all 11/11. Next in lane: humuhumu de-lit albedo art round (one
+  species, gates + legend per law), anthias reference already in place.

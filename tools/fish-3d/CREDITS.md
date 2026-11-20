@@ -166,3 +166,17 @@ user's AI-generated GLB, keyed on magenta and warped with `swim.py --frames 24
   reproducible with `sketchfab_download.py <uid>` using the token from
   Windows Credential Manager (service `sketchfab`, account `api`).
 - Dump model UUIDs into this README when you add species.
+
+## 2026-11-20 — de-lit source adoptions (ART-SOURCING first pass; photos, no AI)
+
+Adopted under the rules in `docs/ART-SOURCING.md` (PD/CC0/CC-BY bake-safe;
+CC BY-SA reference-only). Files: `tools/fish-photo/delit/`. All downloaded
+2026-11-20 from the Commons `Special:FilePath` originals; byte sizes verified
+against the data sizes published on each file page; license text read from the
+file page itself the same day.
+
+| Asset | Source | License | Date | Credit line to reproduce if the work or a derivative ships |
+|---|---|---|---|---|
+| `humuhumu_rectangulus_SI_PD.jpg` (2660×1476, sha256 `41366d35…`) — de-lit white-background specimen lateral; BAKE-SAFE albedo source (FISH-ART-06) | [Commons: File:Rhinecanthus rectangulus SI.jpg](https://commons.wikimedia.org/wiki/File:Rhinecanthus_rectangulus_SI.jpg) | Public domain (PD-USGov-SI; Smithsonian employee, US Gov work) | 2026-11-20 | "Sandra Raredon/Smithsonian Institution, public domain, via Wikimedia Commons" |
+| `humuhumu_rectangulus_Gratwicke_CC-BY2.jpg` (3228×2198, sha256 `7d494690…`) — in-situ live-colour lateral; BAKE-SAFE reference | [Commons: File:Rhinecanthus rectangulus Gratwicke.jpg](https://commons.wikimedia.org/wiki/File:Rhinecanthus_rectangulus_Gratwicke.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 2026-11-20 | "Brian Gratwicke, CC BY 2.0, via Wikimedia Commons" |
+| `anthias_squamipinnis_Delso_REF-ONLY-CC-BY-SA4.jpg` (8688×5792, sha256 `dafc5ffa…`) — lyretail anthias group lateral; **REFERENCE-ONLY — NOT a bake source** (ShareAlike on derivatives). Feeds the named anthias de-lit-albedo need as anatomy/pigment reference | [Commons: File:Grupo de anthias cola de lira … DD 88.jpg](https://commons.wikimedia.org/wiki/File:Grupo_de_anthias_cola_de_lira_(Pseudanthias_squamipinnis),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-27,_DD_88.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 2026-11-20 | "Diego Delso, delso.photo, License CC BY-SA" (author's page additionally requests notification if used outside Commons — no derivative is shipped; reference use only) |

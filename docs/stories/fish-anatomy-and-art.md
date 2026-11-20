@@ -220,6 +220,11 @@ species-specific silhouette and pigment.
 shared-rung passes**; live law measured 96-98% self-lit, e0.5 improves
 hue-family fidelity but fails level (cleaner stage-7 x0.50) and lower rungs
 diverge; remainder = per-species de-lit albedo (DECISION-LOG 2026-11-19).
+Batch 3 (2026-11-20): de-lit SOURCE INTAKE opened — PD specimen + CC BY
+humuhumu laterals adopted bake-safe, CC BY-SA lyretail-anthias lateral adopted
+reference-only for the named anthias need (`tools/fish-photo/delit/`,
+CREDITS lines with verified license pages). Materials/sheets untouched; the
+art round per species is the next slice.
 
 ### Current evidence
 
