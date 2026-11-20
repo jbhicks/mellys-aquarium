@@ -2693,3 +2693,29 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   file swap + the two levers) is the NEXT slice and touches only the WebGL
   studio lane — no device bytes in the path; it awaits its own A/B after the
   pigment lever is built.
+
+## 2026-11-20 PLAN GATE — FISH-ART-05 puffer skin slice: re-derive the painted-fin region, texture-side only
+
+- Defect (FISH-ART-04 artifact clause, measured 2026-11-20): the flank
+  "pectoral" region bakes as a flat yellow-green blob with a hard dark rim,
+  static across the gait — a painted fin with no veil, striation, or edge
+  graduation. The full FISH-ART-05 separate-fins geometry route needs Blender
+  mesh surgery; the Blender MCP is NOT connected (9876 timeout), and a
+  night-long re-sculpt arc violates the small-batch law. This slice is the
+  defect class, one species: make the painted fin READ as a fin (translucent
+  veil, striations, graduated rim) via skin re-derivation on the shipped GLB's
+  texture, which is exactly what the acceptance clause's "no opaque polygonal
+  fin artifacts" measures. Separate fin GEOMETRY stays open in the row.
+- Pre-set decision rules:
+  P1 scope: image-only edit of the existing GLB texture (no new external art,
+     no geometry change; provenance = our own bytes + reference-derived art,
+     noted in CREDITS).
+  P2 candidate-only: sheets re-filmed from the edited GLB into shots/, shipped
+     art untouched; promotion needs fleet legend + human eye gate later.
+  P3 PASS bar (measured, fixed now): (a) blob-rim sharpness (mean |grad| on the
+     rim ring) drops >= 40% vs shipped; (b) puffer identity-mark retention must
+     NOT regress below its current 0.82 (yellow fin pixels are the marks);
+     (c) intra-fin luma variance >= 2x the flat blob (striation present);
+     (d) fish_gate six-stage green for the candidate; (e) A/B visual receipt.
+  P4 cap: two materially different attempts on (a)/(c), then record + stop;
+     geometry route stays the named fallback once Blender returns.
