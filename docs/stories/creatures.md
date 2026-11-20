@@ -7,6 +7,11 @@ close a feature checkbox.
 ## LIFE-01 — Garden-eel colony without ground-plate artifacts
 
 **Priority/status:** M3 / Blocked by source art and the shared reef substrate.
+SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
+`tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
+measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
+subject (legal pool holds only BY-SA laterals + a different-species PD) and
+the substrate clause. DECISION-LOG 2026-11-20.
 
 ### Current evidence
 
