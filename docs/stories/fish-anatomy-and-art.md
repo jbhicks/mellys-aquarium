@@ -328,3 +328,38 @@ Each species looks like its reference without an exposure-driven retone arms
 race. No clipped pigment, erased ink, artificial polygonal patches, or visible
 pixelation at normal distance. Sprite dimensions and resident bytes are logged
 per tier and no smaller candidate loses meaningful detail in A/B review.
+
+## Tang family: 3D source sweep — candidate shortlist (2026-11-20, agent lane)
+
+Ruling driving this: yellow tang "still unrealistically pointy", achilles "fin
+where the eye should be" -> NEW 3D source asset for the family (not direct-2D,
+not a 3rd surgery round). Search done over Sketchfab (incl. its open API),
+MorphoSource, ffish.asia, Zenodo, publisher supplements.
+
+Headline honest finding: **no open 3D scan of the two indicted species
+exists anywhere** (Zebrasoma flavescens, Acanthurus achilles — Sketchfab API
+queries for every tang trade name return only game assets). The sweep's real
+prize is family-level anatomy, which is what the defects actually are:
+
+| # | candidate | what it gives | access / license |
+|---|---|---|---|
+| 1 | **FLMNH photogrammetry scan of *Acanthurus triostegus* (UF:FISH:4456)** — a REAL Acanthurus head: eye position, snout taper, mouth, caudal peduncle; full-colour surface mesh ~1M tris. It is also our own convict tang. | primary anatomical ground truth for the family fix | Sketchfab = view-only; download via MorphoSource (free account + download request, may need curator approval). License: FLMNH non-commercial + cite specimen triplet + ARK; derivatives stay non-commercial, no re-archiving of originals. Fits us (personal non-commercial channel), provenance goes in CREDITS.md |
+| 2 | **Fishboneviz *Naso unicornis* (MorphoSource media 000067764, project 000568470)** — CT + segmented cranium elements, "Open Download", open access | bony basis of the Naso snout/keel (umbrella/velvet-tang family) + surgeonfish mouth region corroboration | free MorphoSource account, ~50-char purpose statement, no approval gate |
+| 3 | FLMNH ichthyology team page (MorphoSource teams/000381013) — their Discover-Fish pages advertise scans of *A. randalli* holotype, *A. chirurgus*, parrotfish, Moorish idol (Zanclidae) | more real heads; Moorish idol matters for the instrument-debt moorish too | same MorphoSource account route |
+
+Rejected for cause: mRiot *A. xanthopterus* (CC-BY but 575-face game mesh);
+Nesterov 2026 powder-blue/convict rigged assets (game topology, NoAI flag,
+FAB store); ffish.asia (0 hits for Acanthurus/Zebrasoma — but note their CC0
+photogrammetry parrotfish for the parrotfish lane); Polyy.AI CC0 pack
+(AI-assisted game-style); *Ctenochaetus striatus* micro-CT skull (figshare
+supplement — skull-only, wrong question); Acanthuridae inner-ear CT meshes
+(irrelevant organ).
+
+**Blocked on human (deliberately — accounts are yours):** create/confirm a
+free MorphoSource account and file the download requests for #1 and #2 (and
+#3's picks). Drafted purpose statement: "Reference anatomy for a
+non-commercial hobby 3D fish model; will cite specimen catalog number and
+media ARK per FLMNH data policy." After the files land, the agent lane
+continues: mount in Blender, extract the head anatomy measurements, compare
+against our loft's head parameterization, and return the candidate rig
+frames for the eye pick.
