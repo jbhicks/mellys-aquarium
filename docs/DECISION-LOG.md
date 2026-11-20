@@ -2719,3 +2719,63 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
      (d) fish_gate six-stage green for the candidate; (e) A/B visual receipt.
   P4 cap: two materially different attempts on (a)/(c), then record + stop;
      geometry route stays the named fallback once Blender returns.
+
+## 2026-11-20 — FISH-ART-05 puffer skin slice: TEXTURE ROUTE CLOSED by measurement (P4 cap reached)
+
+- Diagnosis (rig, before editing): extracted the live texture (2044x904 PNG,
+  the only image, one material) and located the artifact. The pectoral "blob"
+  is not a stray sprite — it is the puffer's real photographed pectoral fin and
+  its dark axillary recess, living INSIDE the flank skin island (13,440 verts
+  map into the atlas box; normals spread 0.99 along +-X = genuine both-flank
+  surface, mid-body low). The texture itself is good: yellow fan with crisp
+  ray striations (fin-core luma var 139), surrounded by a dark recess crossed
+  by a bright specular arc. At a 54-px runtime cell the ray detail averages
+  away and the recess+arc read as the "flat yellow-green blob with a hard dark
+  rim". That is a MESH/scale artifact (painted fin, no separate part), exactly
+  what the FISH-ART-05 implementation shape prescribes: separate pectoral
+  parts with skinning weights — not a tone error in the atlas.
+- Attempt 1 (inpaint the void to skin): the black void around the fin is NOT
+  atlas background — it is anatomy (recess shading, 45k px connected to the
+  fin); nearest-neighbour fill copied fin and body colour across the boundary
+  and moved the rim metric 0% (7.17 -> 7.17).
+- Attempt 2 (recess tone-map + boundary feather): raised the crushed blacks
+  (p05 luma 5 -> floor 58-80) — rim |grad| 9.08 -> 7.61 = 16% drop vs the
+  pre-set 40% bar, fin-core var unchanged (rays preserved), yellow pixels
+  preserved — but the feather blurred the white body spots beside the recess
+  (visible in zoom), i.e. collateral damage to the skin. Re-tightened mask
+  (162k px full recess, floor 80): 18% — still under bar. Two materially
+  different attempts, both fail P3(a); the residual edge energy is the
+  recess's real shading gradient and the white rim arc, which any further
+  flattening would erase into a fake flat grey patch.
+- VERDICT (per P4): the skin/texture route is CLOSED for this defect — the
+  fix requires separate fin geometry (FISH-ART-05 clause), which needs the
+  Blender MCP; connection still times out (re-checked this slice), so the
+  geometry route is HUMAN-GATED, not silently abandoned. No candidate GLB was
+  ever built or served; shipped bytes untouched (only /tmp candidate textures
+  exist); no production file changed. P3(b)/(c) never got their turn because
+  (a) failed on both attempts; P3(e) evidence: the texture zoom receipts.
+- FISH-ART-04 artifact clause stays OPEN with this measurement appended: the
+  named path is fin-part separation when Blender is available.
+
+### Addendum — the texture route was also measured AT PRODUCT RESOLUTION (decisive)
+
+- Not content with the texture-space metric, the candidate was pushed through
+  the real pipeline: 24 swim negatives re-filmed from the untouched GLB
+  (fleet_film_run.py puffer: 24/24, 0 shader errors), a texture-only candidate
+  GLB built (glb_replace_image.py --out, VERIFIED JSON diff = texture views
+  only), 24 candidate negatives filmed through a Playwright route intercept of
+  the GLB request (the FISH-ART-06 batch-3 pattern; single GLB in bake mode so
+  no _webgl-miss risk), and both sets baked by pilot_bake.py at the shipped
+  120 px cell.
+- Runtime-cell measurement (dark recess core + yellow halo, rim |grad| on the
+  baked master): CTL 16.96 -> CAND 17.03 = **0% drop** (bar 40%). The film
+  light/tone chain already lifts the recess floor, so the atlas's crushed
+  blacks are NOT what the runtime ring is made of; the rim at product size is
+  geometry shading. Identity marks held (strong-yellow 47.3% -> 47.9%, no
+  regression), which only confirms the texture edit is a no-op on the defect.
+  Receipt: shots/FISHART05_puffer_skinfix_AB.png (flank cell, x3 NEAREST).
+- So P3 fails at BOTH texture space (16-18%) and product space (0%). Texture
+  route CLOSED; separate-fin geometry (needs Blender MCP, re-confirmed down)
+  is the named remaining path. New reusable instruments kept: fleet_film_run
+  one-species use + puffer_cand_film.py route-intercept film pattern.
+  Candidate lives only in /tmp (never promoted); zero production bytes.

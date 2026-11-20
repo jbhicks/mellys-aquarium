@@ -156,7 +156,12 @@ the graded set (previously blind SKIPs). Artifact clause OPEN: the flank
 in pose across the gait (panel `shots/FISHART04_puffer_fins.png`, runtime-cell
 and 4x rows); an edge-orientation facet metric was inconclusive at 54-px patch
 size — reported, not guessed. The fix is skin/fin re-derivation (FISH-ART-05's
-separate-fins scope), not a probe gap.
+separate-fins scope), not a probe gap. SKIN-ROUTE MEASURED & CLOSED 2026-11-20
+(DECISION-LOG): the blob is the fin's REAL photographed recess inside the flank
+skin island — two pre-capped texture attempts (inpaint; recess tone-map+feather)
+moved the rim-sharpness metric only 0% and 16-18% against a 40% bar, with
+spot-pattern collateral. The defect is mesh-level (painted fin at 54 px), so
+the named remaining path is FISH-ART-05 separate-fin geometry, pending Blender.
 
 ### Current evidence (pre-2026-11-20, orientation part now historical)
 
