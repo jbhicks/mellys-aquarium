@@ -506,12 +506,10 @@
   },
   {
    "species": "saddle_wrasse",
-   "verdict": "FAIL",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
-   "fails": [
-    "G2 luma cell0 1.072 outside [0.945,1.060]"
-   ],
+   "verdict": "PASS",
+   "provenance": "attested-tone",
+   "provenance_note": "LAW T re-grade of frozen bytes, gain 0.933",
+   "fails": [],
    "info": [],
    "metrics": {
     "cells": [
@@ -521,10 +519,10 @@
       "fill": 0.685,
       "margin": 2,
       "longs": 0,
-      "lum_r": 1.072,
-      "sat_r": 0.91,
-      "r10": 1.064,
-      "r22": 1.149
+      "lum_r": 1.0,
+      "sat_r": 0.909,
+      "r10": 1.015,
+      "r22": 1.067
      },
      {
       "w": 75,
@@ -532,10 +530,10 @@
       "fill": 0.716,
       "margin": 1,
       "longs": 0,
-      "lum_r": 0.992,
+      "lum_r": 0.926,
       "sat_r": 1.059,
-      "r10": 1.215,
-      "r22": 1.389
+      "r10": 1.155,
+      "r22": 1.183
      },
      {
       "w": 22,
@@ -543,10 +541,10 @@
       "fill": 0.787,
       "margin": 1,
       "longs": 0,
-      "lum_r": 0.898,
+      "lum_r": 0.838,
       "sat_r": 1.139,
-      "r10": 1.965,
-      "r22": 2.059
+      "r10": 1.796,
+      "r22": 1.575
      }
     ],
     "widths": [

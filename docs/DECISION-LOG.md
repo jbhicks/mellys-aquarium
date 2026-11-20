@@ -1483,3 +1483,34 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   the repo.
 - **Not in scope (named):** turn/turn2 cell counts, creature catalog fw/fh
   (garden eel keeps its own explicit row), mirrorSheet fallback paths.
+
+## 2026-11-20 — SADDLE closed: LAW T (certified tone tool) shipped, fleet v1-parity ALL PASS
+
+- **Implemented human decision (1): Option A.** New permanent tool
+  `pilot/tone_regrade.py` = the certified post-hoc tone edit. The op is one law
+  (`out.rgb = uint8(min(255, floor(in.rgb*gain+0.5)))`, alpha untouched -
+  premultiplied-safe), determinism is self-proven at runtime (tool applies twice
+  on copies and refuses on any difference), and the LAW T record (source md5 +
+  gain + op + output md5s) appends to `bake_provenance.json` beside the photo
+  records. `v1_parity_check` accepts tone-edited bytes ONLY via the chain:
+  record.source.md5 == frozen baseline (the exact pre-law bytes), both outputs
+  equal bytes on disk, species matches; anything else = VIOLATION.
+- **Action:** saddle v1 turn r+l re-graded at gain 0.933 (= 1/1.072, the
+  measured SKIN-01 follow-through the archival negatives could not provide).
+- **Evidence:** op-law holds pixel-exactly on BOTH sheets (checked vs recomputed
+  from the git-HEAD pre-bytes); alpha untouched; mirror law intact (gate asserts
+  "L byte-exact per-cell mirror" and passes). `v1_parity_check --full`:
+  **FLEET V1 PARITY: ALL PASS (13 species, control correctly rejected)** -
+  saddle lumR now 1.000/0.926 (both banded), crease/longs green. Tamper tests:
+  1-px edit -> VIOLATION (no record); forged record source -> VIOLATION (chain).
+  fish_gate saddle --photo: only red = facing (the separate, EXPECTED pending
+  calibration). check_all 11/11 after manifest rebuild + sim control-zip resync
+  (`package.py --sim` - zip_verify_art grades tools/sim/web, noted).
+  A/B review artifact: `shots/TONE_AB_saddle_turn.png` (pre from git HEAD).
+- **Motion-strip scoping (honest):** the op is a per-pixel constant with no
+  temporal component, and every temporal gate (gait, turn laws, mirror) re-ran
+  on the final bytes green; the fleet swim-sheet population is byte-unchanged.
+- **Device state:** this adds 2 PNG device deltas to today's slice-3 code
+  delta; CURRENT-STATE "pending" updated. Deploy still separately gated.
+  check_all --full's saddle red is CLOSED (not excused) - promote.py's block
+  lifted itself by merit.

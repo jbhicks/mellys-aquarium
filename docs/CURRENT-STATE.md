@@ -85,7 +85,7 @@ deployed and witnessed. This file only says **where things stand**.
 | | |
 |---|---|
 | installed + running | **v0.25.29** (witnessed 2026-11-19: identity MATCH md5 `8247f9b9…`, boot line `v0.25.29 start … model=3830X`, 58.2 fps dawn→day, fish=27, runtime console live) |
-| pending | **FISH-ART-01 slice-3 runtime change committed 2026-11-20 (fish_art_table.brs + main.brs loader)** — first device-byte delta since v0.25.29; offline equivalence proven 22/22 vs shipped zip bytes, but SIM/WITNESS + explicit deploy word still required before it goes on the stick |
+| pending | **device deltas 2026-11-20: slice-3 (fish_art_table.brs + main.brs loader) + LAW T saddle v1-turn re-grade (2 turn PNGs)** — offline equivalence + parity proven (DECISION-LOG); SIM/WITNESS + explicit deploy word still required before these go on the stick |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the

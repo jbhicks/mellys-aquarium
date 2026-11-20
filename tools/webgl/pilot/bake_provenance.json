@@ -375,5 +375,28 @@
    "turn2_r": "9cbefcc7f38c64bfe3f16d89be485f48",
    "turn2_l": "4434f0a87f3f435f4e7621ffa34f7c18"
   }
+ },
+ {
+  "tool": "tools/webgl/pilot/tone_regrade.py",
+  "route": "tone",
+  "species": "saddle_wrasse",
+  "op": {
+   "gain": 0.933,
+   "law": "out.rgb=uint8(min(255,floor(in.rgb*g+0.5))) per channel; alpha unchanged (premultiplied-safe)"
+  },
+  "source": {
+   "file": "images/fish/turn_saddle_wrasse_r.png",
+   "md5": "1300fca1131378c3ab64a75884b0f1ba",
+   "md5s": {
+    "turn_saddle_wrasse_r.png": "1300fca1131378c3ab64a75884b0f1ba",
+    "turn_saddle_wrasse_l.png": "4b1f835a12f060579511a1e7991f9ca7"
+   }
+  },
+  "edited_at": "2026-11-20 00:42:07",
+  "note": "LAW T post-hoc tone re-grade, human decision 2026-11-20 (policy A)",
+  "sheets": {
+   "turn_r": "bcbe7ecea45664047bd73b25fc4c67fb",
+   "turn_l": "1f2bee1f1b386d0d4038e9b12846aa09"
+  }
  }
 ]

@@ -277,6 +277,26 @@ def provenance_state(stem, sheet_md5, reg, prov_by_sheet):
             return 'legacy', 'pre-law bytes, frozen at freeze baseline'
         return 'VIOLATION', 'sheet bytes changed with NO bake provenance record'
     errs = []
+    if rec.get('route') == 'tone':
+        # LAW T (human decision A, 2026-11-20): deterministic post-hoc tone edit
+        # of pre-law bytes. Legal ONLY as a chain: source md5 must equal the
+        # frozen baseline for this stem (the bytes it started as), and BOTH
+        # output sheets must still equal the recorded hashes. The op itself is
+        # certified reproducible by the tool (two runs byte-identical).
+        if rec.get('species') != stem:
+            errs.append('tone record for species %r' % rec.get('species'))
+        if rec.get('source', {}).get('md5') != frozen.get(stem):
+            errs.append('tone record source md5 does not chain to the frozen baseline')
+        for role, name in (('turn_r', 'r'), ('turn_l', 'l')):
+            if role in rec['sheets']:
+                p2 = os.path.join(FISH, 'turn_%s_%s.png' % (stem, name))
+                if not os.path.exists(p2):
+                    errs.append('tone output sheet missing %s' % p2)
+                elif md5(p2) != rec['sheets'][role]:
+                    errs.append('STALE tone output %s (bytes changed after the record)' % p2)
+        if errs:
+            return 'VIOLATION', '; '.join(errs)
+        return 'attested-tone', 'LAW T re-grade of frozen bytes, gain %s' % rec['op']['gain']
     if rec.get('tool'):
         # Photo-route record (swim.py emit_provenance): no negatives exist - the
         # keyed card + params reproduce these bytes deterministically, so card
