@@ -2779,3 +2779,40 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   is the named remaining path. New reusable instruments kept: fleet_film_run
   one-species use + puffer_cand_film.py route-intercept film pattern.
   Candidate lives only in /tmp (never promoted); zero production bytes.
+
+## 2026-11-20 — REEF-03 PROMOTION: CC0 scans enter production CORAL_SCANS under a measured pigment law (studio lane, zero device bytes)
+
+- TINT IS A MEASUREMENT (pilot/reef03_tint_ab.py): three-frame isolation per family
+  (BG / deployed-only / scan-only, world frozen before the first frame), tint =
+  per-channel median deployed / median bone, clipped [0.25, 4]. Robustness check:
+  intersection mask vs own-silhouette mask agree to <0.09 per channel on all
+  three families (e.g. montipora 0.357 vs 0.378 R) — the numbers are not a
+  silhouette artifact. Law chosen: own-silhouette medians ("what the eye sees at
+  the slot"). Derived: porites [1.478,1.459,1.633], montipora [0.378,0.5,0.512],
+  coral_piece [1.268,1.281,3.943] (B clamps at the 4 ceiling -> full match is
+  extreme by nature; visually the tinted mass sits in the purple family band,
+  receipts REEF03_tinttrip_*.png deployed|bone|tinted).
+- PRODUCTION EDIT (main.js, studio lane only): three CORAL_SCANS defs now point
+  at the CC0 scans — montipora (h 1.5 unchanged), coral_piece (7 low-piece
+  slots; the (12,3) tube-bouquet showpiece SPLIT into its own def keeping the
+  CC-BY mesh, honoring the batch-3 form ruling), porites (h 1.1 -> 1.5: the
+  equidimensional chunk at law height was leaving open ground at the dome's
+  worst slot; 1.5 is the pre-declared ceiling (montipora family h) and lands
+  the worst-slot instance at 0.96x1.05x1.09, grounded minY -8.02, between the
+  bone chunk (0.77) and a footprint monolith (~1.7) — cluster-per-slot coverage
+  stays the named upgrade if a future wide shows a bare patch). Loader applies
+  def.tint after tuneScanMaterial+patchCausticField (channel multiply).
+- VERIFICATION (rig): page boots with ZERO "coral scan missing" warnings and
+  ZERO pageerrors; exactly 17 scan instances live (5+5+7), showpiece still the
+  7,399-tri CC-BY mesh; reef-wide 7.70M tris (studio browser, not device);
+  census: porites 1201 and montipora 1767 fpk both OFF the NEEDS list, fleet
+  median 3,764 -> 5,683 fpk; coral_piece remains listed ONLY at the documented
+  showpiece published-mesh ceiling (996 fpk, source == deployed by ruling).
+  Wide A/B receipt shots/REEF03_PROD_ABwide.png (pre-edit over post-edit):
+  tone matches family bands, no frame-edge/plane-edge regressions, no floating
+  island; montipora reads deep-toned mauve per the slot measurement (a darkening
+  the numbers demanded — the close-up that looked "too dark" was the camera
+  inside the plates; at product distance the wide is the eye gate).
+- check_all 11/11 before/after; device delta still exactly the 4 authorized
+  files; the old v2 AI meshes stay in the tree with their CREDITS identity
+  (geometry-source role passed, files untouched).

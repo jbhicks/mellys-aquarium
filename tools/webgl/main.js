@@ -121,11 +121,17 @@ const CORAL_SCANS = [
     [-19.0, 8.0, 2.7, 0.8], [1.0, 22.0, 0.8, 0.65],
     [-16.0, -26.0, 1.2, 0.9], [4.0, -22.0, 1.0, 0.85], [22.0, -24.0, 1.1, 0.8],
   ] },
+  { file: 'coral_piece/Spongia_graminea_tampa_SI_CC0_150k.glb', h: 1.9, stand: false,
+    // REEF-03 swap batch: CC0 demosponge scan for the LOW-PIECE roles; tint
+    // measured 2026-11-20 (pilot/reef03_tint_ab.py, own-silhouette medians).
+    // The (12,3) tube-bouquet showpiece keeps the CC-BY source mesh (below).
+    tint: [1.268, 1.281, 3.943], places: [
+    [-14.0, -9.0, 1.0, 1.0], [-6.0, -24.0, 0.6, 0.8], [19.0, -8.0, 1.8, 0.85],
+    [-24.0, -28.0, 2.7, 0.9], [8.0, -24.0, 1.2, 0.8], [-2.0, 8.0, 2.1, 0.75],
+    [25.0, 4.0, 0.5, 0.7],
+  ] },
   { file: 'coral_piece/coral_piece_small.glb', h: 1.9, stand: false, places: [
-    // the two front pieces have no source headroom; park them in the fog band
-    [-14.0, -9.0, 1.0, 1.0], [12.0, 3.0, 2.3, 0.9], [-6.0, -24.0, 0.6, 0.8],
-    [19.0, -8.0, 1.8, 0.85], [-24.0, -28.0, 2.7, 0.9], [8.0, -24.0, 1.2, 0.8],
-    [-2.0, 8.0, 2.1, 0.75], [25.0, 4.0, 0.5, 0.7],
+    [12.0, 3.0, 2.3, 0.9],
   ] },
   { file: 'coral/coral_small.glb', h: 2.2, stand: false, places: [
     [-16.0, -26.0, 0.8, 1.0], [15.0, -27.0, 2.5, 0.85], [22.0, 20.0, 1.4, 0.8],
@@ -152,7 +158,10 @@ const CORAL_SCANS = [
   // 2026-11-16: the v2 AI coral sculpts (provenance CREDITS.md). Sizes are
   // measured bounding boxes from the GLBs; placements sit mid-ground and
   // distance, clear of the existing scan spots.
-  { file: 'montipora/montipora_coral_v2.glb', h: 1.5, stand: false, places: [
+  { file: 'montipora/Montipora_verrilli_auaensis_SI_CC0_150k.glb', h: 1.5, stand: false,
+    // REEF-03 swap batch: CC0 scan geometry (name kept; see CREDITS reconciliation);
+    // tint measured 2026-11-20 (pilot/reef03_tint_ab.py, own-silhouette medians).
+    tint: [0.378, 0.5, 0.512], places: [
     [-15.0, -6.0, 0.8, 1.0], [14.0, 10.0, 2.1, 0.9], [-21.0, 22.0, 1.5, 0.8],
     [7.0, -29.0, 0.4, 0.9], [26.0, -22.0, 2.8, 0.85],
   ] },
@@ -160,7 +169,12 @@ const CORAL_SCANS = [
     [-8.0, -12.0, 1.2, 1.0], [18.0, 2.0, 0.5, 0.9], [-14.0, 16.0, 2.4, 0.8],
     [10.0, 26.0, 1.8, 0.75], [-26.0, -12.0, 0.9, 0.85],
   ] },
-  { file: 'porites/porites_coral_v2.glb', h: 1.1, stand: false, places: [
+  { file: 'porites/Porites_compressa_divaricans_SI_CC0_150k.glb', h: 1.5, stand: false,
+    // REEF-03 swap batch: CC0 ʻekuʻeku chunk scan (form condition: equidimensional
+    // fragment vs the v2 dome — h raised 1.1->1.5, the family ceiling is montipora's
+    // 1.5; cluster-per-slot coverage stays the named upgrade). Tint measured
+    // 2026-11-20 (pilot/reef03_tint_ab.py, own-silhouette medians).
+    tint: [1.478, 1.459, 1.633], places: [
     [-3.0, -16.0, 2.0, 1.0], [23.0, -10.0, 0.7, 0.9], [-18.0, -2.0, 1.1, 0.85],
     [16.0, 21.0, 2.6, 0.8], [-8.0, 29.0, 0.2, 0.7],
   ] },
@@ -222,6 +236,10 @@ async function loadCoralScans() {
       for (const m of mats) if (m) tuneScanMaterial(m);
       // REEF-04: scanned corals share the sand's caustic light field
       for (const m of mats) if (m) patchCausticField(m, shared);
+      // REEF-03 swap law: measured per-family pigment multiplier (see def.tint)
+      if (def.tint) for (const m of mats) if (m) {
+        m.color.r *= def.tint[0]; m.color.g *= def.tint[1]; m.color.b *= def.tint[2];
+      }
     });
     for (const [x, z, yaw, sc] of def.places) {
       const g = root.clone(true);

@@ -244,3 +244,6 @@ page), license read from the source page same-day.
 > promotion. Family label stays "stylized reef coral"; *capricornis* in the file
 > title is historical — honest geometry source is *M. verrilli* (Hawaiian-resident
 > parent species), or a future capricornis-faithful scan.
+> Promotion note (2026-11-20): the three CC0 scans above are now served by
+> production main.js CORAL_SCANS (studio lane) with measured per-family tints;
+> the superseded v2 AI meshes and the CC-BY showpiece keep their rows/bytes.
