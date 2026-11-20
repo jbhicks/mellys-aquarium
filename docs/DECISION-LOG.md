@@ -2507,3 +2507,38 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
     "expand as defects are found").
   - CLOSED today: direct-2d-audit item 3; FISH-ART-03 sheet/rim/render laws;
     REEF-02 clause 7; REEF-04 particles; LIB-01/02 + REEF-07 status reads.
+
+## 2026-11-20 PLAN GATE — hero-replacement batch: CC0 coral-scan intake for the source-blocked families (porites/montipora/coral_piece)
+
+- Census (reef_detail_density, today): the three sparsest families
+  (coral_piece 996 / porites 1201 / montipora 1767 fpk) are ALL "NO HEADROOM -
+  source == deployed" -> the row's law says REPLACE, not subdivide. Poly Haven
+  (scriptable, CC0) has NO coral scans (rocks/shells only, probed today). The
+  lawful source lane found: Smithsonian 3D digitization of the NMNH coral TYPE
+  specimens, released CC0 via Open Access — incl. Hawaiian endemics
+  (*Porites compressa* ʻekuʻeku, *Montipora* spp.). 3d.si.edu hosts the originals.
+- Slice scope (small batch, early-evidence law): ONE representative source
+  (Porites compressa) -> license+bytes verified same-day at the SOURCE record
+  (aggregator mirrors rejected as unverified re-encodes) -> topology measured
+  BEFORE placement (faces, closed components — the law that killed reef_scan_clean)
+  -> placed in ONE hero slot only (nearest/worst porites instance, z=23) ->
+  rig A/B capture returned. NO fleet-wide swap, NO production asset bytes
+  touched until this evidence passes.
+- Known caveat written up-front: type specimens are BONE-WHITE skeletons — the
+  geometry is the acquisition, living pigment stays governed by our coral
+  material law (tuneScanMaterial/palette), so the A/B must be graded on
+  SILHOUETTE/relief/coverage, and any tone difference is expected, not a fault.
+- Pre-set decision rules (fixed NOW, not after seeing the render):
+  R1 license: only CC0/PD confirmed on the si.edu object record; byte size of
+     the downloaded file must equal the announced size or the intake is void.
+  R2 topology: disconnected-flake count (part census) <= 2 major components at
+     merge distance 2 cm-scale, else REJECT (shattered-cloud law).
+  R3 density: source faces > 4x the deployed 7,680 (real headroom, else the
+     replacement is a sidegrade and the batch stays open).
+  R4 framing: the one-hero A/B must preserve the reviewed floor-contact pool
+     (contact-shadow/grounding probe unchanged) and show no new silhouette
+     island above the deployed envelope at the same camera; scale fitted to the
+     deployed bbox the same way REEF-01 law normalizes rocks.
+  R5 verdict: PASS = R1..R4 -> queue fleet swap as the NEXT batch (orchestrator
+     review first); FAIL = record + revert candidate placement, family stays
+     open. Two failed repairs max per law.
