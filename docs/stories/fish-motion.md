@@ -80,7 +80,10 @@ drifting >18° off facing now hold a hysteresed turn2 yaw cell (spatial band +
 0.2 s dwell; brs-node per-fish law witness PASS, see DECISION-LOG). Live-side
 pitch/bank behaviour PASSed the witness law 2026-11-19 (all five gates,
 `pilot/fish_pose_probe.py`, DECISION-LOG) — no live fix needed. Remaining:
-pitch/bank *partial poses* need filmed art, as do per-behavior arc durations.
+pitch/bank *partial poses* need filmed art. Per-behavior arc durations
+WITNESSED LAWFUL 2026-11-20 (`pilot/fish_arc_dur_controlled.py`: same-fish 90°
+re-capture settles 5.25x/7.09x faster dashing than cruising, bounded <=1.35 s;
+passive event-mining verdict + instrument lessons in DECISION-LOG).
 PILOT FILMED 2026-11-20 (`pilot/pitchbank_film.py` + additive `filmPosture`):
 yellow_tang witness-rung cells (pitch ±12°/±22°, bank ±16°/±31° @ yaw 20/30 +
 refs) — all posture gates PASS measured, sheet `FISHMOVE02_posture_yellow.png`;

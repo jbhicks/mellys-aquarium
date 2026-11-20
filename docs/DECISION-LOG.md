@@ -2870,3 +2870,37 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Device-path integration (art-table entries + runtime cell selection) stays
   out of scope until the human word — S1 held: zero bytes under images/ or
   source/. Candidates live in /tmp/opencode/pbmove (+ the sheet in shots/).
+
+## 2026-11-20 — FISH-MOVE-02 clause-5 arc durations WITNESSED LAWFUL (measurement only, zero edits shipped)
+
+- WHAT THE STORY ASKS: turn duration/bank limits derive from species, size,
+  speed and BEHAVIOR — escape and cruise course changes must not share one
+  duration. No runtime arc-duration parameter exists (heading is a continuous
+  proportional controller), so the claim was tested two ways.
+- PASSIVE PROBE (pilot/fish_arc_duration_probe.py, 90 s, 62 Hz rAF pump, ~73k
+  samples): correction-loop cap REACHED (3 instrument fixes) and logged as
+  lesson: (1) grouping rows by SPECIES id merged schools into one impossible
+  track; (2) __fleet ARRAY INDEX is not identity — the roster churns within a
+  run (18 fish at t=0 -> 11 sampled at t=89, index reuse proven); (3) mesh.uuid
+  is correct (verified: 21 tracks, one species each, zero teleports). With
+  clean data, passive "turn events" are sway-dominated (class medians 1.7-2.0 s
+  all pinned at the detector cap) and pre-set bars B/C/D graded MY guessed
+  parameters, not laws in the code — inconclusive by construction. Not a fish
+  defect; a wrong instrument, per the two-strikes law cut to the simpler path.
+  B red disposition (WAIVED, never silent): max yaw rate 7.15 rad/s, p99.9 4.97
+  vs my guessed <=7/<=3 — the code bounds nothing but BANK (the +-0.55 rad law,
+  witnessed PASS 2026-11-19); the measured rates are exactly the 6/s dash
+  branch at full authority. Lawful by construction.
+- CONTROLLED TEST (pilot/fish_arc_dur_controlled.py): the clause's real branch,
+  measured directly — same fish, identical 90 deg heading error off the
+  velocity tangent, dash armed vs not: yellow_tang settle 1.344 s cruise vs
+  0.256 s dash (5.25x); parrotfish 1.247 s vs 0.176 s (7.09x). E1 (behavior
+  differentiation >=1.5x) and E2 (bounded <=2 s) PASS for every species/rep.
+  In-page memory only, zero bytes shipped, zero pageerrors.
+- VERDICT: clause 5 is IMPLEMENTED AND ALIVE — behavior drives arc
+  responsiveness through the steer 3.5-vs-1.1 and yaw-authority dt*(6-vs-2.6)
+  branches. Species-to-species yaw authority is CONSTANT in code (2.6); species
+  differentiation rides on speed and the v*omega bank law (witnessed 11-19) —
+  recorded as measured fact, not a defect. The FISH-MOVE-02 remaining clauses
+  are the posture-ART lanes (pilot filmed, gates PASS 2026-11-20; fleet batch
+  behind the human eye gate, device integration behind the human word).
