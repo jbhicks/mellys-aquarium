@@ -44,7 +44,11 @@ loop errors. No live-tank state leaks into isolated frames.
 
 ## BAKE-02 — Provenance, reproducibility, and full-quality bake assets
 
-**Priority/status:** M0 / Ready.
+**Priority/status:** M0 / acceptance re-read 2026-11-19 (DECISION-LOG): largely
+served by shipped tooling (fish_manifest + lod ledger C5 gate + registry/negatives
+hashes + photo-route 0-px repro). One residual OPEN clause named: the BAKE source
+choice is enforced by the loader law (BAKE_GLB wins) and the ledger, NOT by a
+byte-level gate proving which GLB bytes a film round consumed.
 
 ### Implementation shape
 

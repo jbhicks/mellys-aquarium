@@ -9,6 +9,9 @@ make a gate grade the wrong file". Measured checks, no new art law:
      rename/replace/retire = FAIL
   C3 3D-film/flat species resolve to a studio entry with a present GLB file
   C4 every film_registry 'current' round names a stem that is in the manifest
+  C5 (BAKE-02) every *_webgl live-LOD in the manifest is the newest
+     lod_provenance row and the on-disk bytes equal it (ledger law: rows are
+     written when the bytes are produced)
 Exit 0 = manifest is the truth; nonzero = every divergence is printed.
 """
 import json
@@ -54,6 +57,24 @@ def main():
                 and rec['species'] not in fresh['fish']:
             errs.append('C4 registry round %r is current for stem %r not in the '
                         'manifest' % (fid, rec['species']))
+    # C5 (BAKE-02): every *_webgl live-LOD the studio loads must be the newest
+    # ledger row for that file, and the on-disk bytes must equal it. A promoted
+    # LOD with no row is the achilles/uvfix class found 2026-11-19. Rows are
+    # "written when the bytes are produced" (ledger law) - drift here means a
+    # live-LOD byte promotion skipped the ledger.
+    led = json.load(open(os.path.join(MB.ROOT, 'tools', 'webgl', 'lod_provenance.json')))
+    for stem, row in fresh['fish'].items():
+        st = row.get('studio') or {}
+        live = st.get('glb_live') or ''
+        if '_webgl' not in live:
+            continue
+        rows = [r for r in led['rows'] if r['out'].endswith(os.path.basename(live))]
+        p = os.path.join(MB.ROOT, live.lstrip('/'))
+        if not rows:
+            errs.append('C5 %s live LOD %s has NO lod_provenance row' % (stem, live))
+        elif os.path.exists(p) and MB.sha(p) != rows[-1]['out_sha256']:
+            errs.append('C5 %s live LOD bytes != newest ledger row %s (stale row or '
+                        'un-recorded promotion)' % (stem, rows[-1]['id']))
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))

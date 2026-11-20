@@ -1391,3 +1391,33 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   + runtime-inference removal = runtime behavior change -> human word, behind
   the generated==current equivalence gate. Zero device bytes today; check_all
   11/11.
+
+## 2026-11-19 — BAKE-02 re-read + C5 live-LOD gate shipped; one OPEN clause named
+
+- **Re-read verdict (acceptance clause by clause):** the story's provenance/repro
+  clauses are largely served by shipped tooling — fish_manifest (C1-C4), registry
+  negative hashes, photo-route law-P records (spotfin 0-px repro), and now the
+  lod ledger gate below. Not closed: one residual clause stays OPEN and is named
+  on the story row — nothing byte-level proves WHICH GLB bytes a film round
+  consumed; the source choice is enforced by loader law (BAKE_GLB wins) + ledger
+  only. No new gate invented for it today (would need negative film re-runs;
+  scope for a future slice if the orchestrator wants it).
+- **C5 shipped (`manifest_check.py`, check_all QUICK):** every `*_webgl` live LOD
+  in the manifest must equal its NEWEST `lod_provenance.json` row, on disk, byte
+  hash. The ledger law ("rows are written when the bytes are produced, never
+  repointed") had no teeth for the live-LOD lane; C5 gives it teeth in the
+  default loop.
+- **First find (why C5 exists):** `achilles_tang_webgl.glb` on disk is the
+  2026-11-18 uvfix/CAND5-era bytes (sha 0f7c9d7b.., == `achilles_tang_webgl_uvfix.glb`),
+  but the newest achilles row was `achilleslod26` (11-15, b0eef8ba.., retained on
+  disk as `achilles_tang_webgl.undec.glb`). A live-LOD byte promotion skipped the
+  ledger during the eye-UV-fix round; the producing recipe was not recorded then.
+  Shipped films are unaffected (bake lane uses the full loft `achilles_tang.glb`,
+  C3-verified), so this is a studio-memory/auditability finding, not an art fault.
+- **Honest retro-cert:** appended row `achillesloduvfix19` naming the drift, the
+  uvfix provenance, and the missing-recipe caveat — written now, not repointing
+  `achilleslod26` (superseded rows keep their identity, 11-13 discipline).
+- **Tamper test:** restoring `.undec` bytes over the live file fired C5 + C1;
+  re-promoting the uvfix bytes -> green. check_all 11/11. Zero device-path bytes
+  (`face8ee..HEAD` sweep clean); achilles story row in bake-pipeline.md updated
+  with the OPEN clause.
