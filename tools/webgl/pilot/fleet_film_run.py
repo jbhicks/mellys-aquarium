@@ -21,6 +21,8 @@ import os
 import subprocess
 import sys
 import time
+import hashlib
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -95,6 +97,12 @@ def main():
                     time.sleep(2)
                 else:
                     raise RuntimeError('fish page never booted')
+                # BAKE-02 bytes gate: record the exact GLB bytes this round consumed
+                row['glb_prov'] = {
+                    u.rsplit('/', 1)[1]: hashlib.sha256(urllib.request.urlopen(u).read()).hexdigest()
+                    for u in pg.evaluate("() => performance.getEntriesByType('resource')"
+                        ".map(e => e.name)"
+                        ".filter(u => u.endsWith('.glb') && u.includes('/tools/fish-3d/'))")}
                 bob = pg.evaluate("() => window.__fleet[0].uniforms.uBob.value")
                 pg.evaluate(DRIVER + f"\n; window.__p = filmSwim('{bid}', {row['amp']}, {bob}, 24);")
                 n = 0

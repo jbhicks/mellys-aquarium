@@ -2930,3 +2930,25 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   G4 verification = one real fleet_film_run round (yellow) whose row now carries
      the consumed-glb proof matching the probe's independent capture.
   Cap: two failed attempts -> report evidence, do not stack heuristics.
+
+## 2026-11-20 — BAKE-02 residual clause CLOSED: film rounds now byte-prove their GLB source
+
+- Instrument (pilot/bake_glb_provenance.py): open the REAL ?bake= page, read the
+  page's OWN resource-timing list (the exact GLB URLs the round fetched), then
+  sha256 the served bytes (serve.py is no-store, so served == current tree file)
+  and cross-check the manifest. Instrument correction logged (attempt 1 of 2
+  discarded): playwright response-body reads inside sync event handlers are an
+  illegal blocking call — the resource-timing route is smaller AND truthful.
+- VERIFIED (rules as planned): G1 — one fish-dir GLB consumed per bake page,
+  identified via the loader law + manifest. G2 — served sha == disk sha for every
+  consumed file (this check is the real value: it catches a server serving a
+  STALE/different tree, the historical multi-slot failure class). G3 both
+  branches exercised: yellow_tang.glb (25c6fc7a…) = the documented lawful
+  bake-source split (manifest live is yellow_tang_webgl.glb, recorded explicitly,
+  never silent); parrotfish.glb (9d6a4274…) and moorish_idol_v2.glb (46eef216…)
+  hash-EQUAL to manifest glb_live_sha256. G4 — fleet_film_run.py now self-records
+  consumed-glb {file: sha256} into every round row; one real yellow round (24
+  negatives, 0 shader errors) logged 25c6fc7a862d…, matching the independent
+  probe byte-for-byte. Zero device bytes; gates unchanged 11/11.
+- BAKE-02's residual OPEN clause is thus closed: the BAKE source choice is now
+  enforced by loader law + ledger + a byte-level proof of consumed GLB bytes.

@@ -48,7 +48,11 @@ loop errors. No live-tank state leaks into isolated frames.
 served by shipped tooling (fish_manifest + lod ledger C5 gate + registry/negatives
 hashes + photo-route 0-px repro). One residual OPEN clause named: the BAKE source
 choice is enforced by the loader law (BAKE_GLB wins) and the ledger, NOT by a
-byte-level gate proving which GLB bytes a film round consumed.
+byte-level gate proving which GLB bytes a film round consumed. BYTE GATE ADDED
+2026-11-20: `pilot/bake_glb_provenance.py` (page resource-timing x
+served-bytes sha256 x manifest cross-check) + fleet_film_run rows self-record
+consumed-glb hashes; verified on yellow (lawful split recorded) + parrot +
+moorish (manifest-equal). Residual clause CLOSED, DECISION-LOG 2026-11-20.
 
 ### Implementation shape
 
