@@ -121,8 +121,8 @@ def scan_docs():
 
 
 CURATED = [
-    ("tang-sweep", "Tang family: NEW 3D SOURCE ASSET ordered — sweep in flight",
-     "Your ruling 2026-11-20: yellow tang 'still unrealistically pointy', achilles 'fin where the eye should be' + fold-into-family. Route chosen: commission/find a NEW 3D source asset for the tang family (NOT direct-2D, NOT a 3rd surgery round). Agent lane now: search CC/CC0 scan sources for real Acanthurus/Naso heads (eye, snout taper, sail) -> candidate shortlist with license + provenance -> your eye pick before any rig time is spent.",
+    ("tang-sweep", "Tang family: source sweep DONE — shortlist ready, needs a MorphoSource account",
+     "Sweep result (docs/stories/fish-anatomy-and-art.md): NO open 3D scan of yellow/achilles tang exists anywhere — the real prize is family anatomy. #1 FLMNH photogrammetry scan of a REAL Acanthurus triostegus head (our convict species; non-commercial+citation license); #2 Naso unicornis open CT (Fishboneviz); #3 more surgeonfish/zanclid scans on the FLMNH team page. All three need one thing: a free MorphoSource account + download requests (drafted purpose statement in the story doc). Rejected-with-cause: game assets (575 faces), NoAI rigged packs, AI-assisted CC0 pack, inner-ear CTs.",
      "round3_tang_headloft_montage.png tang4c_montage_side_34.png snout_photo.png snout_shipped.png",
      "DECISION-LOG 2026-11-20 (verdict round 2)"),
     ("achilles-sail", "Achilles LOD: paler sail membrane — STILL YOUR CALL",
