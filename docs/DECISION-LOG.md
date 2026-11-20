@@ -2604,3 +2604,42 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   fleet-swap batch (swap batch = both families + name reconciliation +
   pigmentation law + grounding probes; still zero production bytes today).
   Remaining NEEDS family: coral_piece — third intake, same lane, next slice.
+
+## 2026-11-20 — REEF-03 hero-replacement batch 3: coral_piece provenance CORRECTED (CC-BY, not unknown); CC0 Spongia graminea scan INTAKED with form condition
+
+- PROVENANCE CORRECTION (checked before any download): the family has a fully
+  recorded source — Sketchfab "Coral Piece", Sharon Kunne, **CC-BY 4.0** (GLB
+  sidecar license_url + CREDITS line 109). Per the human license ruling CC-BY
+  is bake-safe: the family was never source-blocked on license. Census "NO
+  HEADROOM 1.0x" means the AUTHOR's published mesh (7,399 faces) IS the
+  deployed mesh — the ceiling is Sketchfab's published quality, not provenance.
+  Also measured: the 51-component/39-major-fragment glued composite, and the
+  earlier refine event (pre_refine 6,998 tris -> deployed 7,399: a gate repair
+  that added faces, not a density decision).
+- SILHOUETTE EVIDENCE (close-up grab of the biggest instance, (12,3), h 1.71):
+  the "coral piece" is a TUBE SPONGE bouquet (open oscula; demosponge form),
+  with a visible flat mesh/texture artifact patch on one tube — a real defect
+  class, worth replacing where it counts.
+- TAXON SEARCH: a like-for-like replacement needs a sponge scan, not a coral.
+  SI 3D CC0 sponges: no Aplysina/Callyspongia 3D media exist (API probes,
+  rowCount checked); the ONLY CC0 demosponge scan is *Spongia graminea tampa*
+  holotype USNM 23542. Adopted it.
+- R1 PASS: CC0 on the source 3d_package resource; 13,171,992 B == announced;
+  sha 60c1ccc3…; CREDITS written. R2/R3 PASS via pilot/si_scan_topology.py
+  (fixed this slice: multi-primitive vstack crash + line-join syntax error —
+  montipora's recorded numbers were measured on the single-primitive path and
+  are unaffected): 150,000 tris, ONE welded component, 20.3x the deployed 7,399.
+- R4 PASS-WITH-CONDITION (`shots/REEF03_coralpiece_ABclose.png`, slot (12,3),
+  zero pageerrors): envelope-fit (1.64×1.32×1.29 inside deployed 1.64×1.71×1.65),
+  floor contact seated on slot base, no silhouette island. CONDITION: form
+  class differs — massive reticulate sponge vs tube bouquet; the scan's fibrous
+  relief is a large fidelity gain, but swapping it onto the front tube-bouquet
+  showpiece would be an art-direction regression. Ruling: family splits roles
+  in the swap batch — scan geometry for the low-piece instances; the CC-BY tube
+  bouquet stays (it is scan-derived, license-clean, and the visible flat patch
+  is a texture-side fix, not a density one). Dry-specimen tone expected per plan
+  gate; pigment = tuneScanMaterial at swap time.
+- Verdict per R5: PASS -> coral_piece joins porites+montipora QUEUED; the
+  fleet-swap batch now covers three families (with the role split above and
+  the montipora name reconciliation). All three plan-gate intakes complete;
+  no further CC0-lane source remains for these slots.

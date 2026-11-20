@@ -30,9 +30,10 @@ for m in g['meshes']:
     for pr in m['primitives']:
         a = read(pr['attributes']['POSITION'])
         pos.append(a)
-        idx.append(read(pr['indices']).ravel() + off if 'indices' in pr else np.arange(off, off + len(a)))
+        idx.append(read(pr['indices']).ravel() + off if 'indices' in pr
+                   else np.arange(off, off + len(a) - len(a) % 3))   # non-indexed: drop trailing partial tri
         off += len(a)
-P = np.vstack(pos); t = np.vstack(idx).reshape(-1, 3)
+P = np.vstack(pos); t = np.concatenate(idx).reshape(-1, 3)
 _, inv = np.unique(np.round(P * 1000).astype(np.int64), axis=0, return_inverse=True)
 n = int(inv.max()) + 1
 E = inv[t[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)]
