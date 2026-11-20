@@ -72,7 +72,9 @@ AI art stays until a human-browser iNaturalist sweep finds an open-water
 lateral); Hawaiian sergeant SHIPPED via *A. abdominalis* direct-2D after
 the Commons rejection; milletseed + pyramid butterflyfish SHIPPED (audit rows);
 goldbelly damsel superseded by garibaldi_damselfish SHIPPED (also AI-v2 batch;
-name/taxon review = open item, the audit itself flags goldbelly as non-Hawaiian);
+name/taxon ADJUDICATED 11-20: not the Californian garibaldi, matches no
+Hawaiian damsel — art kept as stylized orange damsel, honest display rename
+"orange damselfish" QUEUED for the next device-bytes-authorized pass);
 flame angelfish SHIPPED 11-19 (CC BY anatomical-mask route, red-gap closer);
 the MAGENTA row: species PINNED (*C. longimanus*), film source adopted, and the
 direct-2D candidate BUILT + GATED 2026-11-20 (keyability fringe 0.0000,

@@ -41,6 +41,11 @@ Roku display size before the feature is enabled.
 ## LIFE-02 — Moray, crab, and other bottom-life candidates
 
 **Priority/status:** M3 / Blocked by source art and reef anchor support.
+SOURCE INTAKE 2026-11-20: giant moray *Gymnothorax eurostus* PD reference
+adopted (NOAA Meadows, anatomy+pigment law measured, CREDITS written); the
+crab lane closed at source — zero bake-safe Hawaiian crab files on Commons
+(pool is BY-SA or wrong-ocean *O. quadrata*), unlock = human-browser
+iNaturalist sweep. DECISION-LOG 2026-11-20.
 
 ### Implementation shape
 

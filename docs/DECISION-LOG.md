@@ -2279,3 +2279,53 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   the flag law.
 - Device delta: unchanged — exactly the 4 authorized files. No sheet, catalog,
   manifest-device or runtime bytes moved; this is the studio proof lane only.
+
+## 2026-11-20 — GARIBALDI_DAMSELFISH taxon adjudication: name convicted, art kept, rename queued for the next device-bytes pass
+
+- Census v2 named the flag; adjudicated now. Evidence: "garibaldi" sensu stricto
+  (Hypsypops rubicundus) is the California/Baja state marine fish — eastern
+  Pacific temperate, NOT Hawaiian (shorefishes-of-the-eastern-pacific gallery,
+  Mundy 2005 checklist absent). The shipped art (cruise frame measured) is a
+  deep-bodied SOLID ORANGE damsel with pale scale-speckle — plausibly what the
+  AI rendered from the name, but it matches no Hawaiian pomacentrid: the eight
+  endemic Hawaiian damselfish (Mundy 2005; Kalaupapa Pomacentridae list) are
+  brown/black/white/silvery — none solid orange. Closest lawful relatives are
+  patterned (Stegastes marginatus: black-brown + pale scales + black dorsal spot)
+  or only partly orange (Chromis ovalis: orange mouth/pelvic fins).
+- RULING: (1) adoption stands — human-provided AI-v2 asset, de facto adoption
+  already ruled (census v2); art bytes untouched. (2) The roster NAME is a
+  factual error on a Hawaiian-showcase product (names are device-visible:
+  fish_catalog.brs `name: "garibaldi damselfish"`). (3) Rename target is NOT an
+  endemic species name — that would be a second taxon error in the honest
+  direction's clothing. Proposed display name for the next device-bytes-
+  authorized pass: generic "orange damselfish"; file id `garibaldi_damselfish`
+  kept (id churn would touch art filenames for zero user value). QUEUED, NOT
+  EXECUTED — device runtime bytes require the human word per standing decision.
+- Effect on census: garibaldi stays in the y/o driver list; the fleet keeps one
+  stylized orange damsel (same fidelity class as the accepted AI-v2 batch), and
+  the DECISION-LOG now says plainly it is not the California garibaldi.
+
+## 2026-11-20 — LIFE-02 source intake: giant moray reference ADOPTED (PD, measured); crab lane closed at source pending browser sweep
+
+- First LIFE-02 slice = source intake only (row was never touched; art/modeling
+  stays gated on reef anchors per the row). Species pins (Mundy 2005 / Hoover):
+  moray = giant moray Gymnothorax eurostus (most common Hawaiian crevice
+  moray); crabs = red-eyed crab Lopholithodes mandibularis (showcase, ~lava
+  fields), lava crab Planes/Grapsus longunifrons (intertidal), ghost crab
+  Ocypode sandomedini (Hawaiian–Johnston; the Commons "Ocypode" pool is
+  overwhelmingly O. quadrata = Caribbean, wrong taxon AND ocean).
+- ADOPTED (license+size API-verified same-day): NOAA Meadows PD lateral
+  head/anterior `Gymnothorax eurostus.jpg` (1648x1088, 1165072 B == API size,
+  sha256 2207e3a9…) -> tools/creatures-photo/ref/. Measured law: body brown-
+  olive (107,99,62), dark retic spots (60,48,29), pale gold pore-speckles
+  (178,185,122); mouth open with white jaws = the breathing/mouth-motion
+  anatomy the row names. Grade: ANATOMY+PIGMENT law, NOT a tone reference
+  (flash-lit in-situ; the Sonse actinic lesson applied pre-emptively).
+- Crab lane CLOSED at the source for this round, zero bytes spent: Commons
+  searches for Lopholithodes/Grapsus longunifrons/Cardisoma carnifex/Ocypode
+  returned NO bake-safe (PD/CC0/CC-BY) Hawaiian crab files — the only close
+  hits are BY-SA (reference-only law) or wrong-ocean species; "Puget Sound king
+  crab" CC BY 2.0 is the wrong species and ocean. Unlock = the standing
+  human-browser iNaturalist sweep (same shared unlock as sergeant/chromis);
+  iNaturalist holds CC BY moray photos too (Susan Prior G. eurostus, CC BY 4.0,
+  already visible in the pool) if a second moray angle is wanted.

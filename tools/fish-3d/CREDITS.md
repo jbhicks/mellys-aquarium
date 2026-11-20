@@ -213,3 +213,9 @@ page), license read from the source page same-day.
 | Asset | Source | License | Date | Credit line if shipped |
 |---|---|---|---|---|
 | `tools/fish-photo/src/maomao_longimanus_Gratwicke_CC-BY2.jpg` (3000×2000, 1104274 B == API size, sha256 `33db4988…`) — lateral, head left, black background; measured pigment law: mauve-pink body, magenta-family 15.7% of body px at mean RGB (178,109,124) | [Commons: File:Pink maomao Caprodon longimanus.jpg](https://commons.wikimedia.org/wiki/File:Pink_maomao_Caprodon_longimanus.jpg) — photograph by Brian Gratwicke | CC BY 2.0 (API LicenseShortName, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 | "Brian Gratwicke, CC BY 2.0, via Wikimedia Commons" |
+
+## 2026-11-20 — LIFE-02 source intake: giant moray reference (adoption)
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `tools/creatures-photo/ref/moray_eurostus_Meadows_NOAA_PD.jpg` (1648×1088, 1165072 B == API size, sha256 `2207e3a9…`) — lateral head/anterior, mouth open; measured law: body (107,99,62), dark spots (60,48,29), gold pore-speckle (178,185,122); ANATOMY+PIGMENT law, not a tone reference (flash-lit in-situ) | [Commons: File:Gymnothorax eurostus.jpg](https://commons.wikimedia.org/wiki/File:Gymnothorax_eurostus.jpg) — photograph by Dr. Dwayne Meadows, NOAA/NMFS/OPR | Public domain (API LicenseShortName+UsageTerms, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 | "Dwayne Meadows, NOAA, public domain, via Wikimedia Commons" |
