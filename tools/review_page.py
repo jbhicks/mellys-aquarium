@@ -121,10 +121,6 @@ def scan_docs():
 
 
 CURATED = [
-    ("deploy", "DEPLOY: approved — needs the dev password once on this box",
-     "Build verified (sha 204c6390, 4 files vs face8ee) and the Roku answers :8087. But every past deploy ran on the WINDOWS box, where deploy_roku.py pulled the password silently from Windows Credential Manager (service roku_dev). This Linux machine holds no copy (checked keyring, env, dotfiles, history). One-time fix, pick any: (a) run  ROKU_DEV_PASSWORD=... python3 tools/deploy_roku.py --witness=20  yourself; (b) tell the agent the password once; (c) store it in the Linux keyring so the tooling works unchanged again.",
-     "SIMBOOT_v02529.png",
-     "DECISION-LOG 2026-11-20 (verdict round 2), tools/deploy_roku.py"),
     ("tang-sweep", "Tang family: NEW 3D SOURCE ASSET ordered — sweep in flight",
      "Your ruling 2026-11-20: yellow tang 'still unrealistically pointy', achilles 'fin where the eye should be' + fold-into-family. Route chosen: commission/find a NEW 3D source asset for the tang family (NOT direct-2D, NOT a 3rd surgery round). Agent lane now: search CC/CC0 scan sources for real Acanthurus/Naso heads (eye, snout taper, sail) -> candidate shortlist with license + provenance -> your eye pick before any rig time is spent.",
      "round3_tang_headloft_montage.png tang4c_montage_side_34.png snout_photo.png snout_shipped.png",
