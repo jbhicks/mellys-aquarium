@@ -81,6 +81,11 @@ drifting >18° off facing now hold a hysteresed turn2 yaw cell (spatial band +
 pitch/bank behaviour PASSed the witness law 2026-11-19 (all five gates,
 `pilot/fish_pose_probe.py`, DECISION-LOG) — no live fix needed. Remaining:
 pitch/bank *partial poses* need filmed art, as do per-behavior arc durations.
+PILOT FILMED 2026-11-20 (`pilot/pitchbank_film.py` + additive `filmPosture`):
+yellow_tang witness-rung cells (pitch ±12°/±22°, bank ±16°/±31° @ yaw 20/30 +
+refs) — all posture gates PASS measured, sheet `FISHMOVE02_posture_yellow.png`;
+fleet batch awaits the human eye gate on the pilot; device-path art-table
+integration needs the human word (DECISION-LOG 2026-11-20).
 
 ### Viewer story
 
