@@ -28,7 +28,7 @@ statuses, found while building this audit:
 | small blue-green + yellow | goldbelly damsel *Pomacentrus auriventris* | **Indo-Pacific (Australia/Indonesia), not Hawaiian** | choose a Hawaiian damsel (*Plectroglyphidodon* etc.) |
 | white with orange/blue | pyramid butterflyfish *Chaetodon auriga* | **wrong ID** — *C. auriga* is the threadfin butterflyfish; the pyramid is ***Hemitaurichthys polylepis*** (Hawaiian) | correct the taxon before sourcing |
 | yellow/black endemic | milletseed butterflyfish *Chaetodon miliaris* | Hawaiian endemic ✓ | source reference |
-| magenta | banded anthias / pink maomao | pink maomao *Caprodon schlegelii* is Hawaiian; "banded anthias" needs a species | pin the species, then source |
+| magenta | banded anthias / pink maomao | pink maomao *Caprodon schlegelii* is Hawaiian; "banded anthias" needs a species | **SPECIES PINNED 2026-11-20 — audit claim corrected: *C. schlegelii* is the sunrise perch (SE Indian/western Pacific), NOT Hawaiian. The Hawaii-resident pink maomao is *C. longimanus* (IUCN resident list incl. Hawaiian Is., Mundy 2005; anti-tropical, 1–400 m). Film source adopted (CC BY 2.0 Gratwicke, CREDITS); temperate/deep ecology = orchestrator roster ruling before art round.** |
 
 Reference acceptance (from the palette story): **source-clean (CC BY / CC0
 with attribution, or AI-generated with logged prompt/model/service/date),

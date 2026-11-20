@@ -2106,3 +2106,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Acceptance clause ">=3 new small colourful Hawaii-plausible species": MET on
   the census (sergeant 45px, chromis 47, convict 49, clown 52, anthias 53,
   mandarin 57 ship now; legend 11-19 covers recent additions).
+
+## 2026-11-20 — FLEET-01 magenta species: pinned, audit claim corrected, film source adopted
+
+- Census verdict (above) left the pink gap; the row's magenta candidate said
+  "pin the species, then source". Pinned it, and the pin convicted the audit:
+  *Caprodon schlegelii* (the audit's assumed Hawaiian maomao) is the sunrise
+  perch of the SE Indian/western Pacific (FishBase, Taibif, fishes-of-australia)
+  — NOT Hawaiian. The Hawaii-resident pink maomao is *C. longimanus* (IUCN
+  resident list includes Hawaiian Is., citing Mundy 2005; anti-tropical, 1–400 m
+  depth). Roegold-anthias alternative (*Pseudanthias ventralis*, Hawaiian,
+  magenta male) checked: ZERO Commons files — not open-source-lane sourceable.
+- **Adopted film source** (license+size API-verified same-day, CREDITS written,
+  sha 33db4988…): Gratwicke CC BY 2.0 lateral on black, head left — the ideal
+  keyability setup (the class the anthias PD photo failed). Measured pigment
+  law: mauve-pink body, magenta-family 15.7% of body px, mean (178,109,124);
+  this individual is female phase; the caudal peduncle darks toward the tail
+  (flash falloff) — tone gate must anchor on the mid-body.
+- The PD Krüger plate downloaded during the hunt was DELETED before commit: it
+  carries the lapsed *schlegelii* label in a taxonomy-confused era; keeping an
+  unreliable-name reference in the photo pool is exactly the contamination the
+  stage-7 cichlid class produced. It stays on Commons; we just don't adopt it.
+- **Ruling named, not taken:** *C. longimanus* is lawful-by-record but
+  ecologically borderline (temperate, deep-water anthias schooling over
+  southern reefs; "Hawaiian showcase reef" fidelity question). Roster ruling
+  belongs to the orchestrator before any art round; the art round itself
+  (keyability pass -> cutout -> swim bake -> gates -> legend) is the separate
+  small batch once ruled. No art bytes this slice.

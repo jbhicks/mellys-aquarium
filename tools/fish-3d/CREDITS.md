@@ -207,3 +207,9 @@ page), license read from the source page same-day.
 |---|---|---|---|---|
 | `garden_eel_hassi_Zerpe_CC-BY2.jpg` (1832×1374, sha256 `734c2e3b…`) — head-on portrait: eye-ring + spot-pattern PIGMENT LAW reference (measured: neutral patterned skin (154,163,150), eye-ring (203,177,67)); BAKE-SAFE | [Commons: File:Spotted garden eel (Heteroconger hassi) (28487993518).jpg](https://commons.wikimedia.org/wiki/File:Spotted_garden_eel_(Heteroconger_hassi)_(28487993518).jpg) | CC BY 2.0 (API LicenseShortName, size == downloaded bytes) | 2026-11-20 | "Rickard Zerpe, CC BY 2.0, via Wikimedia Commons" |
 | `garden_eel_hassi_Sonse_CC-BY2.jpg` (4032×3024, sha256 `d3ee2bf0…`) — colony in situ, peek heights/spacing BEHAVIOR law; NOT a tone reference (actinic tank light; measured sand mean (151,168,223)); BAKE-SAFE | [Commons: File:Spotted Garden Eel, heteroconger hassi, Lisbon Oceanarium - 49707919707.jpg](https://commons.wikimedia.org/wiki/File:Spotted_Garden_Eel,_heteroconger_hassi,_Lisbon_Oceanarium_-_49707919707.jpg) | CC BY 2.0 (API LicenseShortName, size == downloaded bytes) | 2026-11-20 | "Sonse, CC BY 2.0, via Wikimedia Commons" |
+
+## 2026-11-20 — FLEET-01 magenta species: pink maomao film-source candidate (adoption)
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `tools/fish-photo/src/maomao_longimanus_Gratwicke_CC-BY2.jpg` (3000×2000, 1104274 B == API size, sha256 `33db4988…`) — lateral, head left, black background; measured pigment law: mauve-pink body, magenta-family 15.7% of body px at mean RGB (178,109,124) | [Commons: File:Pink maomao Caprodon longimanus.jpg](https://commons.wikimedia.org/wiki/File:Pink_maomao_Caprodon_longimanus.jpg) — photograph by Brian Gratwicke | CC BY 2.0 (API LicenseShortName, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 | "Brian Gratwicke, CC BY 2.0, via Wikimedia Commons" |

@@ -107,7 +107,7 @@ prompt, model/service, and date.
 | small blue-green + yellow | **goldbelly damsel** (*Pomacentrus auriventris*) | blue-green back, yellow belly | direct-2D cutout |
 | white with orange/blue | **pyramid butterflyfish** (*Hemitaurichthys polylepis*) — the earlier "*C. auriga*" was a mis-ID (that is the threadfin butterflyfish) | white with orange and blue marks | direct-2D cutout — **reference adopted 2026-11-16** (CC BY 2.0), candidate built and gated, see [Direct-2D audit](direct-2d-audit.md) |
 | yellow/black Hawaii endemic | **milletseed butterflyfish** (*Chaetodon miliaris*) | yellow with black bars | direct-2D cutout — **reference adopted 2026-11-15** (CC BY 4.0), candidate built and gated, see [Direct-2D audit](direct-2d-audit.md) |
-| magenta | banded anthias / pink maomao | pink-magenta | 3D loft if a clean side-on photo exists |
+| magenta | ~~banded anthias / pink maomao~~ → **pink maomao *Caprodon longimanus*** (species pinned 2026-11-20: *C. schlegelii* convicted non-Hawaiian — sunrise perch, SE Indian/western Pacific; rosegold anthias *P. ventralis* has ZERO Commons files) | pink-magenta | direct-2D cutout — **film-source adopted 2026-11-20** (CC BY 2.0 Gratwicke, black-bg lateral, magenta 15.7% of body px); borderline-ecology flag: Hawaii-resident per IUCN/Mundy 2005 but anti-tropical and deep — orchestrator roster ruling before the art round |
 
 Not to be adopted without an explicit ruling: Indo-Pacific lookalikes that are
 absent from Hawaii (for example the palette blue tang), because a Hawaiian reef
