@@ -45,7 +45,7 @@ function parseStories(dir: string): Story[] {
 
     const [id, priority, status, title] = cells
     if (!id || /^ID$/i.test(id) || /^[-:|\s]+$/.test(id)) continue
-    if (!/^[A-Z]+-\d+$/.test(id)) continue
+    if (!/^[A-Z]+(?:-[A-Z]+)*-\d+$/.test(id)) continue
 
     stories.push({ id, priority, status, title })
   }
@@ -55,7 +55,8 @@ function parseStories(dir: string): Story[] {
 function statusColor(status: string, theme: any): string {
   const s = status.toLowerCase()
   if (s.includes("ready")) return theme?.semantic?.success ?? "#7ee787"
-  if (s.includes("done") || s.includes("closed")) return "#56d364" // dimmer green than Ready
+  if (s.includes("done") || s.includes("closed") || s.includes("shipped") || s.includes("✅"))
+    return "#56d364" // dimmer green than Ready
   if (s.includes("in progress")) return theme?.semantic?.warning ?? "#f2cc60"
   if (s.includes("blocked")) return theme?.semantic?.danger ?? "#ff7b72"
   if (s.includes("verification")) return theme?.semantic?.info ?? "#79c0ff"
@@ -95,7 +96,7 @@ function StoryPopup(props: {
 }
 
 function RoadmapPanel(props: {
-  stories: Story[]
+  stories: () => Story[]
   dir: string
   theme: any
   renderer: any
@@ -113,7 +114,7 @@ function RoadmapPanel(props: {
       ))
       return
     }
-    const story = props.stories.find((s) => s.id === id)!
+    const story = props.stories().find((s) => s.id === id)!
     const text = fs.readFileSync(file, "utf8")
     props.dialog.set({ size: "large", centered: true })
     props.dialog.show(
@@ -134,7 +135,7 @@ function RoadmapPanel(props: {
     <box flexDirection="column" padding={1}>
       <text bold fg={props.theme?.text?.base ?? "#c9d1d9"}>Roadmap stories</text>
       <box flexDirection="column" paddingTop={1}>
-        <For each={props.stories}>
+        <For each={props.stories()}>
           {(story) => (
             <box
               flexDirection="row"
@@ -171,8 +172,13 @@ export default Plugin.define({
     const dir = context.location?.directory
     if (!dir) return
 
-    const stories = parseStories(dir)
-    if (stories.length === 0) return
+    const [stories, setStories] = createSignal(parseStories(dir))
+    if (stories().length === 0) return
+    // rows are the table; watch the dir (not the file) so git's rename-on-write
+    // doesn't kill the watcher
+    fs.watch(path.join(dir, "docs", "stories"), (_event, name) => {
+      if (name === "README.md") setStories(parseStories(dir))
+    })
 
     return context.ui.slot({
       append: "sidebar.content",
