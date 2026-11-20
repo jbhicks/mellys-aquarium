@@ -2816,3 +2816,32 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - check_all 11/11 before/after; device delta still exactly the 4 authorized
   files; the old v2 AI meshes stay in the tree with their CREDITS identity
   (geometry-source role passed, files untouched).
+
+## 2026-11-20 PLAN GATE — FISH-MOVE-02 pitch/bank PARTIAL-POSE ART (film lane, candidate-only)
+
+- Gap: live pitch/bank passed the witness law 2026-11-19, but the baked art has
+  no posture cells (images/fish ships cruise + turn + turn2-yaw only, and the
+  channel art table has no posture entries). "Pitch/bank partial poses need
+  filmed art" is the open clause. Device-path integration (art table + runtime
+  cell selection) is NOT in this slice — it needs the human word; this slice
+  produces and gates the CANDIDATE CELLS.
+- Pre-set decision rules:
+  S1 scope: studio lane only. Negatives + contact sheets to /tmp/opencode and
+     shots/; zero edits to images/fish/ or source/*.brs.
+  S2 capture law: EXACTLY the filmTurn2 rig (lights 2.6/1.0/1.9, 3200x1800 RT,
+     per-render isolation, uBob 0, uPhase 0.25, alpha>8, mesh-local-origin pivot
+     anchor, per-pose measurements) via a new additive filmPosture in
+     turn_film_driver.js; filmTurn/filmTurn2 untouched. Euler law = the runtime's
+     own: rotation.x = pitch, .y = yaw half-turn law, .z = bank. Rungs come from
+     the WITNESS NUMBERS, not taste: pitch p50 10.3° -> 12° rung, law clamp
+     21.8° -> 22° rung; bank light 16°, clamp 31.5° -> 31° rung (bank cells carry
+     partial yaw 20/30° since bank only exists in arcs; climb/dives are yaw 0,
+     pitch sign per the runtime: climb = negative).
+  S3 PASS bar (measured now): every POST 200; ZERO edge-touching px; posture
+     fill within ±20% of the level cell (no scale pumping); silhouette tilt
+     (alpha-mask PCA) >= 8° for pitch rungs and >= 20° for bank rungs vs level;
+     climb cell nose-above-tail.
+  S4 cap: two failed attempts on any rung family -> cut that rung family to the
+     level pair and record; no third heuristic kick.
+  S5 pilot first: ONE species (yellow_tang, the canonical turn diagnostic);
+     fleet batch only after the human eye gate on the contact sheet.
