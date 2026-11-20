@@ -2474,3 +2474,36 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   the render-space stamp covers the 12 spawned + achilles (the tang-LOD cure is
   proven on the achilles instance of that shell family); their sheet-space and
   clip-rim verdicts are fleet-green today.
+
+## 2026-11-20 — REEF-02 clause 7 (bit-reproducible scenery) CLOSED by measurement; end-of-sweep row enumeration
+
+- Clause 7 demanded `build_scene.py` baseline reproduce the committed
+  `mid_reef.png` SHA-256 and named itself "the direct blocker for promoting
+  v0.25.27". Measured today:
+  1. Committed `images/scenery/mid_reef.png` = `23ccab68…` (the clause's
+     `16da1685…` is the pre-v0.25.27 value — the promotion it gated already
+     shipped, `821e2c4`).
+  2. Default-env baseline build -> `out/mid_reef.png` BIT-IDENTICAL to the
+     committed shipped bytes (cmp clean).
+  3. Second consecutive build BIT-IDENTICAL to the first -> tool is
+     deterministic (per-plant seeds pinned in the PLANTS table; no restore of
+     plant cutouts needed — build completes clean).
+  Clause CLOSED; the rest of REEF-02 (clauses 1-6, composition/Roku bake
+  pipeline) continues through the REEF-03/05 hero-batch route, which is where
+  the remaining scenery work is actually scheduled.
+- END-OF-SWEEP ENUMERATION (every open row, this session's classification):
+  - HUMAN-GATED: facing --calibrate (eye check of FACING_REVIEW.png); sim/
+    witness + deploy word (4-file device delta, anthias zoned, maomao, any
+    promotion); AB-envcand eye review (gates the 12-species FISH-ART-05
+    re-export); iNaturalist browser sweep (sergeant/chromis/crabs laterals);
+    REEF-07 re-capture; simulator-composite witness (FISH-ART-03 clause);
+    garibaldi display rename + queued device-bytes items.
+  - ORCHESTRATOR-EXECUTABLE (candidate-only art rounds, each its own plan-
+    gated small batch): REEF-03 named next hero = the central procedural
+    brain mound (single-frequency maze read, row text); FISH-ART-05 puffer
+    skin/fin re-derivation (closes FISH-ART-04 artifact clause); fish-motion
+    filmed pitch/bank partial poses + gait families (art/rig work).
+  - STANDING/no pending item: bake-pipeline maintenance row (gates green,
+    "expand as defects are found").
+  - CLOSED today: direct-2d-audit item 3; FISH-ART-03 sheet/rim/render laws;
+    REEF-02 clause 7; REEF-04 particles; LIB-01/02 + REEF-07 status reads.

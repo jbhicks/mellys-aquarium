@@ -41,7 +41,16 @@ rather than merely a smaller reef.
 
 ## REEF-02 — Coherent layered reef composition and Roku scenery bake
 
-**Priority/status:** M2 / Ready; depends on REEF-01 geometry.
+**Priority/status:** M2 / Ready; depends on REEF-01 geometry. DETERMINISM
+CLAUSE (7) CLOSED 2026-11-20 by measurement: baseline `build_scene.py`
+reproduces the committed `images/scenery/mid_reef.png` (sha `23ccab68…`,
+post-v0.25.27) BIT-IDENTICALLY, and two consecutive builds are bit-identical
+(seeds pinned per plant, compositing clamped). The clause's baseline sha
+`16da1685…` is the pre-v0.25.27 value — the promotion it named as blocked
+already shipped (`821e2c4`), and reproducibility holds at the current bytes.
+Plant cutouts: build completes with zero restore needed. Remaining REEF-02
+clauses (1-6) are composition/bake work continuing via REEF-03/05 hero batches.
+DECISION-LOG 2026-11-20.
 
 ### Current evidence
 
