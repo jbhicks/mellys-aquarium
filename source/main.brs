@@ -170,8 +170,23 @@ function artJobStep(ctx as object, job as object) as boolean
             job.failed = true
             return true
         end if
-        job.fw = int(job.rawR.GetWidth() / nf)
-        job.fh = job.rawR.GetHeight()
+        ' FISH-ART-01 slice 3 (GO 2026-11-20): cell facts come from the generated
+        ' fish_art_table.brs, not from bitmap inference. The equality check keeps
+        ' the table honest against the bytes actually loaded; a missing row holds
+        ' the species out LOUD (one species short beats a mis-sized sprite).
+        e = fishArtTable().LookupOne(job.cat.file, invalid)
+        if e = invalid then
+            print "[aquarium] fish art: NO TABLE ROW for "; job.cat.file; " - regenerating table? species held out"
+            job.failed = true
+            return true
+        end if
+        if e.fw * nf <> job.rawR.GetWidth() or e.fh <> job.rawR.GetHeight() then
+            print "[aquarium] fish art: TABLE/BYTES CONFLICT "; job.cat.file; " table "; e.fw; "x"; e.fh; " bytes "; job.rawR.GetWidth(); "x"; job.rawR.GetHeight()
+            job.failed = true
+            return true
+        end if
+        job.fw = e.fw
+        job.fh = e.fh
         ctx.artBitmaps = ctx.artBitmaps + 1
         return false
     else if st = 1 then

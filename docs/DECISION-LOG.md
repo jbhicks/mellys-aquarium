@@ -1458,3 +1458,28 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   ships without explicit word.
 - **Work order from here:** (4) slice 3 → (1) certified tone tool + saddle
   re-grade → (5) ingest research → (2) calibrate on the human's YES.
+
+## 2026-11-20 — FISH-ART-01 slice 3 SHIPPED (offline): generated art-fact table + runtime-inference removal
+
+- **Shipped (human GO 2026-11-20, "with equivalence proof"):**
+  `pilot/manifest_emit.py` generates `source/fish_art_table.brs` (22 device
+  swim-sheet rows, fw/fh) from the canonical manifest + the PNG IHDR of the
+  exact sheet bytes the manifest pins; membership comes from the device catalog
+  itself. `main.brs` now loads cells from the table and FAILS LOUD on a missing
+  row or a table/bitmap conflict (species held out, no silent mis-sized sprite).
+  The old bitmap-division inference in the art loader is gone; turn/turn2 loaders
+  keep their own fixed 3/5-cell contract (separate law, unchanged).
+- **C6 wired into check_all QUICK** (11 stages): any hand-edit or stale table
+  vs manifest/bytes fails the default loop. Tamper-tested twice (humuhumu fw,
+  anthias fw edits) - both fired C6, restore green.
+- **Equivalence proof (offline):** ALL 22 rows byte-verified against
+  `dist/aquarium.zip` (the v0.25.29 build, md5 unchanged on device) - table
+  cell x24 == PNG width, table fh == PNG height for every device stem. The
+  runtime change is therefore a law-preserving refactor of the same numbers.
+- **Status = Verification, NOT Done:** this is the first device-byte delta
+  since v0.25.29 (CURRENT-STATE "pending" row updated). Sim boot + device
+  sideload still need their own rounds and the deploy word; until then the
+  deployed stick remains byte-current with v0.25.29 and this code is only in
+  the repo.
+- **Not in scope (named):** turn/turn2 cell counts, creature catalog fw/fh
+  (garden eel keeps its own explicit row), mirrorSheet fallback paths.

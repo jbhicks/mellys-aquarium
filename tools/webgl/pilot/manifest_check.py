@@ -75,6 +75,16 @@ def main():
         elif os.path.exists(p) and MB.sha(p) != rows[-1]['out_sha256']:
             errs.append('C5 %s live LOD bytes != newest ledger row %s (stale row or '
                         'un-recorded promotion)' % (stem, rows[-1]['id']))
+    # C6 (FISH-ART-01 slice 3): the generated runtime table must equal its own
+    # regeneration from manifest + sheet bytes (emit exits nonzero on drift or
+    # on a cell that contradicts the shipped PNG header).
+    try:
+        import manifest_emit as ME
+        if os.path.exists(ME.OUT) and open(ME.OUT).read() != ME.emit_text():
+            errs.append('C6 source/fish_art_table.brs stale vs manifest+sheet bytes '
+                        '(run pilot/manifest_emit.py --write)')
+    except SystemExit as e:
+        errs.append('C6 emit refused: %s' % e)
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))

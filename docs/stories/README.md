@@ -47,7 +47,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 
 | ID | Priority | Status | Story |
 |---|---|---|---|
-| FISH-ART-01 | M0 | In progress | Canonical asset manifest and per-species orientation |
+| FISH-ART-01 | M0 | Verification | Canonical asset manifest and per-species orientation |
 | FISH-ART-02 | M0 | In progress | Fin attributes, anatomical classification, and shader wiring |
 | FISH-ART-03 | M0 | Done | Eliminate holes, dust, clipping, and unintended transparency |
 | FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
