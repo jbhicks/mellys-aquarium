@@ -60,7 +60,11 @@ calibrated over all 21 masks by `pilot/sail_env_probe.py`; shipped code proven
 byte-equal to the calibrated census; end-to-end export A/B isolates its
 +207-vertex delta from a pre-existing 15.4% full-density-export coverage that
 predates this change). Named rate-limiter: sail flags land on only ~0.1% of
-loft vertices (mesh, not flags — FISH-ART-05). Region-classification clause
+loft vertices (mesh, not flags — FISH-ART-05). PILOT RUN 2026-11-20: achilles
+live LOD re-exported WITH the envelope law (flags 2.67%->15.49%, attribute-only
+proven, topology+gate green after a texture-generation catch, DECISION-LOG);
+fleet-wide re-export STOPPED pending eye review of the paler 15%-flag sail
+render (`shots/AB-envcand.png`). Region-classification clause
 RESOLVED-BY-TRANSFER 2026-11-20 (plan-gate audit, DECISION-LOG): the runtime
 contract is binary (`aFish = vec2(fin, s)`) and NO consumer exists today; fused
 loft meshes can only carry region names via a new guess-law — the class this

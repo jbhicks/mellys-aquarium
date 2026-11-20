@@ -2241,3 +2241,41 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Byte impact: studio GLB bytes (git-ignored artifacts + ledger) + manifest
   rebuild only; NO device bytes; promotion to the DEVICE path (re-filmed sheets)
   remains its own later gate.
+
+## 2026-11-20 — FISH-ART-05 pilot EXECUTED: achilles envelope-law LOD promoted studio-side; rules verdicts + the texture-generation catch
+
+- Rule 1 coverage PASS: fresh loft export 83,456/539,057 fins (15.48%, law
+  >0/<=50%); envelope delta vs base-law export +207 sail verts (files kept:
+  /tmp/opencode/achilles_{base,env}_law.glb).
+- Rule 2 PASS, stronger than asked: buffer-hash proof the env-law export is
+  attribute-only — POSITION/NORMAL/TEXCOORD/INDICES md5-equal across the two
+  exports, COLOR_0 differs.
+- Rule 3 PASS, twice: rig frozen pinned-broadside captures; membrane sails
+  (translucent dorsal/anal fields) render on candidate, body/markings
+  unchanged; zero pageerrors. (`shots/AB-ctl/AB-envcand.png`; first attempt
+  via capture_fish.js posed nose-on for this file — replaced by a box-probed
+  deterministic pin, worth folding back into the standard capture kit later.)
+- Rule 4 caught a REAL scope break: the first promoted bytes embedded the
+  CURRENT prepared skin generation (2048x1040, de-lit albedo, mean lum 38)
+  instead of the live-generation texture (1666x1114, lum 159) — topology
+  gate FAILED "BLACK texture (spotfin fault)". Root cause: re-export drags the
+  whole current asset generation, not just the flags; the live file predates
+  the de-lit skin rounds. Fix INSIDE pilot scope: glb_replace_image.py swapped
+  the live-generation embedded PNG back in; re-ran lod_fish mode=none, ledger
+  row `achilleslodenvlaw20` rewritten with final hashes (supersedes uvfix19;
+  old bytes archived on disk as *.preenvlaw.glb), manifest rebuilt, C-gates
+  green.
+- Final promoted-file evidence: webgl coverage 83,571 fins/15.49% (flags
+  survive the round-trip); topology PASS (median lum 164); fish_gate
+  achilles_tang full = ONLY the EXPECTED fleet control `facing` red (sheet
+  bytes untouched); check_all 11/11; fresh J capture taken post-promotion.
+- Honest review flag before the other 12 species: at 15% flags the sail
+  membrane reads distinctly PALE/GREY against this light rig (was 2.7% on
+  live). That is the law working (membrane shader, sun-behind-translucent),
+  but it is a fleet-visual change the previous 2.7% LODs never showed.
+  STOP-GATE for the rest of the fleet: human eye on `shots/AB-envcand.png`
+  (or orchestrator ruling) before any further re-export; if the veil reads
+  wrong, the lever is the membrane tint/translucency law in the shader, not
+  the flag law.
+- Device delta: unchanged — exactly the 4 authorized files. No sheet, catalog,
+  manifest-device or runtime bytes moved; this is the studio proof lane only.

@@ -49,7 +49,7 @@
    "studio": {
     "flip": false,
     "glb_live": "/tools/fish-3d/build/gltf/achilles_tang_webgl.glb",
-    "glb_live_sha256": "0f7c9d7b2b07e94821e1d1796bce95ba99c0e1170343a87576da491f9d965872",
+    "glb_live_sha256": "79d8dc96e6dad4f9fa7d1d738626f70ce4523b6fd21c6bb6edef5b53eb76524b",
     "glb_v2_rule": "/tools/fish-3d/build/gltf/achilles_tang_v2.glb",
     "id": "achilles"
    }
@@ -1042,7 +1042,7 @@
    }
   }
  },
- "generated": "2026-11-20T07:45:21+00:00",
+ "generated": "2026-11-20T11:54:41+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

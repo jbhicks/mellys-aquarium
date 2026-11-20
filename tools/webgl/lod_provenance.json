@@ -46,42 +46,20 @@
    "probe": "render_holes_probe: holes 0.00% area, dust 0 -> OK"
   },
   {
-   "id": "achilleslod26",
+   "id": "achilleslodenvlaw20",
    "species": "achilles_tang",
-   "made_at": "2026-11-15",
-   "tool": "tools/webgl/lod_fish.py mode=none (Blender 5.2 headless)",
-   "reason": "as above",
+   "made_at": "2026-11-20",
+   "tool": "render_fish.py FISH_GLTF envelope-law loft export (/tmp/opencode/achilles_env_law.glb, POSITION/NORMAL/UV/indices proven byte-identical to the base-law export; COLOR_0 fin flags only) -> lod_fish.py mode=none (humuhumu law, no decimation step); embedded texture = live-generation PNG via glb_replace_image.py (pilot scope = flags only; the 11-20 prepared-skin texture generation is NOT promoted with it)",
+   "reason": "FISH-ART-05 un-blocking pilot (plan-gate 3f3c449): sail-on-body envelope flags (a75e5de law) must land on the current loft generation; live LOD carried the 2026-11-18-era flags (14,438 fins / 2.67%)",
    "src": "tools/fish-3d/build/gltf/achilles_tang.glb",
-   "src_sha256": "d966aa87dee4786303e174e6f72a21a522247c907263d0d4356e9a4145e8f437",
-   "supersedes": "achilles_tang_webgl 2,796,876 B sha256 e0b8805e6fd8c6cf0abdbdb5151dad294808fb8ebb1ae852db90d61bdfc81707 (decimated; 353 pinholes; archived achilles_tang_webgl.pinholed-1114.bak)",
+   "src_sha256": "05f6a44b1da5fc585e56d122dc669b0e6231f3a3726ec4e77805ce256dfcc71c",
    "out": "tools/fish-3d/build/gltf/achilles_tang_webgl.glb",
-   "out_sha256": "b0eef8ba00cedb0b2dfc911a789716b78559b6eedb09e8a8c391595a8356c031",
-   "out_bytes": 36992164,
+   "out_bytes": 36980332,
+   "out_sha256": "79d8dc96e6dad4f9fa7d1d738626f70ce4523b6fd21c6bb6edef5b53eb76524b",
+   "verts": 539057,
    "faces": 993280,
-   "verts": 539049,
-   "attrs": [
-    "COLOR_0",
-    "NORMAL",
-    "POSITION",
-    "TEXCOORD_0"
-   ],
-   "probe": "render_holes_probe: holes 0.00% area, dust 0 -> OK"
-  },
-  {
-   "id": "achillesloduvfix19",
-   "species": "achilles_tang",
-   "made_at": "2026-11-19 (retro-cert; bytes produced 2026-11-18)",
-   "tool": "CAND5 achilles eye UV-fix round (65bf12d); *_webgl lane regen consistent with lod_fish.py mode=none from the UV-fixed loft, but the producing recipe was NOT recorded at the time - this row is the honest certificate, written by the BAKE-02 audit when manifest_check C1/C2-adjacent coverage found the drift",
-   "reason": "ledger audit 2026-11-19: live file achilles_tang_webgl.glb bytes (mtime 11-18) match achilles_tang_webgl_uvfix.glb, NOT achilleslod26 (b0eef8ba.., retained as .undec). Bake lane unaffected: BAKE_GLB.achilles = achilles_tang.glb (full loft).",
-   "supersedes": "achilleslod26 out b0eef8ba00ce.. (2026-11-15 bytes, kept on disk as achilles_tang_webgl.undec.glb)",
-   "src": "tools/fish-3d/build/gltf/achilles_tang.glb",
-   "src_sha256": "b642ee93acbfcbbc924fdbe08b8f6eaac8495f94fccba3697cd069f9ed3b5f90",
-   "out": "tools/fish-3d/build/gltf/achilles_tang_webgl.glb",
-   "out_sha256": "0f7c9d7b2b07e94821e1d1796bce95ba99c0e1170343a87576da491f9d965872",
-   "out_bytes": 36992164,
-   "faces": 993280,
-   "verts": 539777,
-   "probe": "render_holes_probe fleet pass on current production bytes (fishgate_post_nrm.log 2026-11-19): 0 fail"
+   "probe": "fin_coverage 15.48% (law <=50%); buffer-hash proof attributes-only; rig frozen A/B AB-ctl/AB-envcand show sail/soft-fin membrane flags, body/markings unchanged",
+   "supersedes": "achillesloduvfix19 out 0f7c9d7b.. (kept on disk as achilles_tang_webgl.preenvlaw.glb; loft side archived as achilles_tang.preenvlaw.glb)"
   }
  ],
  "studio_memory_delta": "browser-only (studio proof): tang live-LOD files 8,395,856 B total -> 110,977,944 B (+102.6 MB on the wire; +2.83M fish triangles 0.14M->2.98M, per composed frame 34.4M tris incl. AO re-passes). Rest of the studio fleet ALREADY loads full lofts (8 fish at 32-36 MB, e.g. cleaner 394k tris / 36.0 MB), so the tangs now match the fleet's own live-geometry budget (993k is the largest loft in the fleet, the others 72k-394k tris). No device cost: these files never ship (gitignored, browser benchmark law per v0.25.21 ruling 3).",
