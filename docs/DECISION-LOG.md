@@ -1421,3 +1421,40 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   re-promoting the uvfix bytes -> green. check_all 11/11. Zero device-path bytes
   (`face8ee..HEAD` sweep clean); achilles story row in bake-pipeline.md updated
   with the OPEN clause.
+
+## 2026-11-20 — human decision batch (choices recorded verbatim-by-topic)
+
+- **(1) SADDLE tone policy = A (certified tone tool).** Build a deterministic
+  post-hoc tone re-grade tool certified the same way as the photo route (record
+  = source-sheet md5 + gain + output md5), re-grade saddle's v1 turn toward the
+  measured 0.93 gain. This creates the first art-byte (device-path) delta since
+  v0.25.29 — promotion through the normal gates, device DEPLOY still needs its
+  own explicit word. Closes the single v1-parity red and un-reddens --full.
+- **(2) FACING = eye review scheduled.** Generated `shots/FACING_REVIEW.png`
+  (gitignored review artifact) from the CURRENT production bytes: cell 0 + mid-
+  cycle cell per control, live-vs-pinned sha shown — all three controls DRIFTED
+  from their 11-14 calibration pins. Orchestrator's read: all three face right
+  (eye+mouth right, tail left). Awaiting the human's confirmation; on YES,
+  `sheet_facing_probe.py --calibrate <stem>` runs per control (probe refuses if
+  its own IoU cross-check disagrees — the eye confirms, the probe still proves).
+- **(3) CLOWN pigment waiver: keep, log-only.** No gate-law change; the red
+  stays the EXPECTED fleet-gate state, waiver lives here as before.
+- **(4) FISH-ART-01 SLICE 3 = GO.** The explicit human word for the runtime
+  code-gen (JS/py/brs lookup tables from the manifest, inference removal) was
+  given 2026-11-20, "with equivalence proof": ship only when generated tables
+  are proven byte-identical to current tables; device deploy remains separately
+  gated by explicit word + witness protocol.
+- **(5) SOURCE ART lane pivots from AI-gen to OPEN-SOURCE ASSETS** (human
+  directive; the expired image key stays expired). Research sub-agent sent for
+  CC0/public-domain candidates — seabed sand photos, lateral fish photos per
+  fleet species (NOAA public-domain library first, Wikimedia Commons, museum
+  specimen libraries), sea-fan/brain/Pavona coral closeups — with exact license
+  strings and attribution lines for `tools/fish-3d/CREDITS.md`; report at
+  /tmp/opencode/opensource_assets.md. Nothing adopted without a provenance line.
+  Unblocks by source: FISH-ART-06 de-lit albedo, FLEET-01 magenta species,
+  REEF-03 hero fan, and possibly REEF-07 substrate (PD sand in place of a
+  fresh capture; the story keeps its capture option).
+- **(6) DEPLOY = no-op continues.** v0.25.29 on-device is current; nothing
+  ships without explicit word.
+- **Work order from here:** (4) slice 3 → (1) certified tone tool + saddle
+  re-grade → (5) ingest research → (2) calibrate on the human's YES.
