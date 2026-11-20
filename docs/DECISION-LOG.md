@@ -1740,3 +1740,37 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   fixed at source level now.
 - Device impact: NONE — the kit is studio-side; Roku art comes from baked
   scenery, unchanged bytes (device delta still exactly the 4 authorized files).
+
+## 2026-11-20 — FISH-ART-04: orientation clauses closed by measurement; eye probe generalized (embedded-skin fallback); flank-patch artifact confirmed, fix named to FISH-ART-05
+
+- **Orientation clause (measured, not asserted):** live GLB
+  `build/gltf/stripebelly_puffer.glb` (sha `43beadd4…` = manifest pin) has
+  corr(u,z)=+1.00 (canonical nose-right), manifest `studio.flip=false`,
+  runtime flip removed in `main.js` (L504-508 comment records the re-export).
+  The story's "eye at wrong s / flip:true working correction" text was stale
+  history; row rewritten with the measurements, old text marked historical.
+- **Generalization clause SHIPPED:** `fish_eye_facing_probe.py` previously
+  SKIPped any species whose skin is not a sidecar PNG in `build/skins/` —
+  a blind spot covering 8 studio-mapped ids incl. the story's own puffer.
+  New `embedded_skin()` fallback reads the GLB's embedded baseColor texture
+  (corner-colour keying), measures the nose side independently via corr(u,z)
+  (no sidecar declaration to trust), and prints `[emb]`. Fleet now grades:
+  puffer `s@eye 0.18 OK` (matches main.js's probe note — the gate now
+  proves what the comment asserted), cleaner 0.10 OK, raccoon 0.15 OK,
+  anthias 0.09 OK; saddle/spotfin/parrot NO-VERDICT (eye not found —
+  honestly ungraded, not guessed); zero INVERTED, gate exit unchanged.
+  Future inverted lofts fail before filming — the clause's stated purpose.
+- **Artifact clause: CONFIRMED open with evidence.** Current production
+  sheets (post-canonical re-film, sha-pinned `puffv25`) render the flank
+  pectoral region as a flat yellow-green blob with a hard dark rim, present
+  in all 24 gait frames (`shots/FISHART04_puffer_fins.png`, runtime-cell +
+  4x rows; cell 120x60). Attempted a quantitative facet metric
+  (boundary edge-orientation concentration): inconclusive at this patch size
+  (54 px, top-3 bins 40% vs ~50% uniform baseline — under-powered, reported
+  as such per the inconclusive-is-a-blocker law). The defect is skin art
+  (flat pigment patch with rim), and its proper fix — separate anatomical
+  fins — is FISH-ART-05's declared scope (M1, blocked by M0): no in-place
+  paint hack this session. Panel named for the human eye-check queue beside
+  FACING_REVIEW.png.
+- No production/device bytes touched (probe is pilot tooling; sheets
+  inspected, not edited). Device delta still exactly the 4 authorized files.

@@ -110,9 +110,21 @@ shows no background leaking through the animal.
 
 ## FISH-ART-04 — Canonical puffer orientation and artifact cleanup
 
-**Priority/status:** M0 / In progress.
+**Priority/status:** M0 / In progress. Orientation clauses CLOSED 2026-11-20
+(measured, DECISION-LOG): the live `stripebelly_puffer.glb` is canonical —
+corr(u,z)=+1.00, runtime flip removed (`main.js` L504-508, manifest
+`studio.flip=false`), and the eye/forward-motion gate was **generalized** per
+this story's own clause: `fish_eye_facing_probe.py` now falls back to the GLB's
+EMBEDDED skin with the nose side measured independently (corr), so puffer scores
+`[emb] s@eye 0.18 OK` from the gate itself, and cleaner/raccoon/anthias joined
+the graded set (previously blind SKIPs). Artifact clause OPEN: the flank
+"pectoral" region bakes as a flat yellow-green blob with a hard dark rim, static
+in pose across the gait (panel `shots/FISHART04_puffer_fins.png`, runtime-cell
+and 4x rows); an edge-orientation facet metric was inconclusive at 54-px patch
+size — reported, not guessed. The fix is skin/fin re-derivation (FISH-ART-05's
+separate-fins scope), not a probe gap.
 
-### Current evidence
+### Current evidence (pre-2026-11-20, orientation part now historical)
 
 The puffer's texture eye is at the wrong authored-`s` end. A working runtime
 `flip:true` correction changes both yaw and wave orientation, but leaves the

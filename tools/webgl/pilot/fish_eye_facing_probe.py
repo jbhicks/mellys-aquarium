@@ -77,6 +77,7 @@ def glb_attrs(path, names):
 def find_eye(skin_png, nose="right"):
     """Return (u, v, area_frac, confidence) or None. The eye is a compact, very
     dark, near-circular blob inside the opaque body, sized 0.005-8% of it.
+    skin_png may be a path or an open PIL Image (embedded-skin fallback).
 
     OCELLUS TRAP LAW (calibration 2026-11-13, minted by the spotfin re-bake):
     many species carry a dark, round, eye-SIZED false eye at the REAR (Chaetodon
@@ -88,7 +89,8 @@ def find_eye(skin_png, nose="right"):
     (s at the declared nose edge) convicts regardless - measured on the puffer
     class of fault, where it fires at 0.82. Rejects outside the window are
     printed so a mislabelled sidecar cannot silently hide an eye."""
-    im = Image.open(skin_png).convert('RGBA')
+    im = skin_png if hasattr(skin_png, 'load') else Image.open(skin_png)
+    im = im.convert('RGBA')
     a = np.asarray(im).astype(float)
     alpha = a[..., 3] > 128
     if alpha.sum() < 10000:
@@ -141,11 +143,18 @@ def run(stem, glb_path, sidecar):
         print('%s SKIP (raw path: s is synthesised, argued by raw_nose_anatomy)' % line)
         return None
     skin, _ = skin_for(glb_path)
+    nose = None
     if skin is None:
-        print('%s SKIP (no skin file)' % line)
-        return None
-    meta = json.load(open(sidecar, encoding='utf-8'))
-    nose = meta.get('nose', 'right')
+        skin, nose = embedded_skin(glb_path)   # nose measured, not declared
+        if skin is None:
+            print('%s SKIP (no skin file, no embedded texture)' % line)
+            return None
+        line += ' [emb]'
+    if nose is None and sidecar is not None:
+        meta = json.load(open(sidecar, encoding='utf-8'))
+        nose = meta.get('nose', 'right')
+    elif nose is None:
+        nose = 'right'
     eye = find_eye(skin, nose)
     if eye is None:
         print('%s NO VERDICT (eye not found in skin)' % line)
@@ -182,6 +191,40 @@ def skin_for(glb_path):
     return None, None
 
 
+def embedded_skin(glb_path):
+    """Skin for GLBs with no sidecar PNG (the FISH-ART-04 generalisation,
+    2026-11-20): read the EMBEDDED baseColor texture, background keyed off the
+    corner colours so the eye law sees the body only. Nose side is not declared
+    anywhere, so it is measured independently: corr(u, nose axis) - the same
+    axis law (canonical skins run nose at high u along the fish's +Z)."""
+    import io
+    import struct as st
+    raw = open(glb_path, 'rb').read()
+    clen, _ = st.unpack('<I4s', raw[12:20])
+    j = json.loads(raw[20:20 + clen])
+    bin0 = 20 + clen + 8
+    if not j.get('images'):
+        return None, None
+    im = next((x for x in j['images'] if x.get('bufferView') is not None), None)
+    if im is None:
+        return None, None
+    bv = j['bufferViews'][im['bufferView']]
+    data = raw[bin0 + bv.get('byteOffset', 0):
+               bin0 + bv.get('byteOffset', 0) + bv['byteLength']]
+    png = Image.open(io.BytesIO(data)).convert('RGB')
+    a = np.asarray(png).astype(float)
+    page = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
+    mask = np.sqrt(((a - page) ** 2).sum(-1)) > 0.10 * 255
+    if mask.sum() < 10000:
+        return None, None
+    out = np.dstack([a, mask * 255]).astype(np.uint8)
+    at = glb_attrs(glb_path, ('TEXCOORD_0', 'POSITION'))
+    if at['TEXCOORD_0'] is None:
+        return None, None
+    corr = np.corrcoef(at['TEXCOORD_0'][:, 0], at['POSITION'][:, 2])[0, 1]
+    return Image.fromarray(out, 'RGBA'), ('right' if corr > 0 else 'left')
+
+
 def main():
     ids = [a for a in sys.argv[1:] if not a.startswith('--')]
     studio = studio_glb_map()
@@ -194,8 +237,7 @@ def main():
             continue
         skin, sidecar = skin_for(studio[stem])
         if sidecar is None or not os.path.exists(sidecar):
-            print('%-18s SKIP (no skin/sidecar)' % stem)
-            continue
+            sidecar = None                      # run() tries the embedded skin
         verdicts[stem] = run(stem, studio[stem], sidecar)
     hard = sum(1 for x in verdicts.values() if x == 'INVERTED')
     print('\neye-facing gate:', 'OK' if hard == 0 else 'FAILED (%d inverted)' % hard)
