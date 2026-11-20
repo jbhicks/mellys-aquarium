@@ -254,6 +254,18 @@ before writing a CREDITS row. Cost: one key + one montage per candidate.
 3. The turn is 2D foreshortening, not a true 3D yaw: it matches the shipped v1
    widths but cannot show occlusion of the far flank. If the channel wants a
    true turn for direct-2D species, the 3D studio render stays the only path.
+   **VERIFIED & CLOSED 2026-11-20** — all three claims hold against current
+   code/bytes: `swim.py build_turn`/`build_turn2` is cosine foreshortening of
+   one flat card with a uniform recede shade (its own docstring: "A flat card
+   cannot rotate in 3D"); the candidate re-measures 79/47/21 wide against
+   shipped v1 88/58/22 (same law within px); the studio kit rotates the real
+   GLB (`A-t23-capture.js` `mesh.rotation.y` per pose), and the device plays
+   only pre-baked yaw buckets (`main.brs` turn2 arc) — no runtime ever
+   rotates geometry, so true occlusion exists only if baked from the studio
+   render. Ruling: no true-turn demand today (zero direct-2D candidates
+   promoted); if item-1 eye review wants occlusion realism for a species,
+   that species takes the 3D studio route, as every shipped species did.
+   DECISION-LOG 2026-11-20.
 
 The cutout is a **candidate**, not promoted; no shipped art changed. The
 blocking umbrella `python tools/check_all.py` remains green (quick 5/5) because

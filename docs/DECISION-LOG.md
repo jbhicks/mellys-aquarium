@@ -2417,3 +2417,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   SOURCE UPDATE — both clauses blocked on the human re-capture (floor: flat
   slab; boulder: closed exterior); the StJohn CC BY 2.0 sand-grain reference
   stands as the texture-side input. Nothing executable without the human.
+
+## 2026-11-20 — direct-2d-audit "Next" item 3 CLOSED: true-3D-turn note verified against code, ruling recorded
+
+- Last non-human-gated item named by the sweep. The clause makes three claims;
+  all three verified against CURRENT code/bytes (not folklore):
+  1. Direct-2D turn = flat-card foreshortening, occlusion impossible:
+     `swim.py build_turn` (3-cell, 28/58/85°) and `build_turn2` (5-cell fleet
+     format) both scale one fitted swim pose by max(0.22, cos yaw) and apply a
+     UNIFORM recede shade — no far-flank geometry exists to occlude. The
+     docstring itself states the limit ("A flat card cannot rotate in 3D").
+  2. Widths match shipped v1: candidate re-measured from current bytes
+     (sha 013becbb…, Nov-15 mtime unchanged): 79/47/21 vs shipped 88/58/22 —
+     the row's own table, within a pixel of threshold.
+  3. Studio render is the only true-yaw path: the studio capture script
+     (`pilot/A-t23-capture.js`) rotates the REAL mesh per pose (broad/oblique/
+     headon = yaw 90/45/0), so its frames carry true occlusion; the device has
+     NO 3D path at all — `main.brs` plays pre-baked turn2 buckets near-cell
+     only. True turn for any species = bake from the studio, which is how
+     every shipped species got its turn art.
+- RULING (orchestrator, no bytes): the clause's "if the channel wants" is not
+  triggered — zero direct-2D species are promoted, and the runtime turn feel
+  law (arc + buckets) is already satisfied by the foreshortened contract
+  (build_turn2 feeds the SAME 5-cell contract and passes turn2_check
+  unmodified). If the item-1 eye review ever calls for occlusion realism on a
+  species, the route is that species getting a GLB through the studio lane —
+  recorded in the row so it is a decision, not a rediscovery. Item CLOSED;
+  items 1-2 of the list stay human-gated (eye review; iNaturalist sweep).
