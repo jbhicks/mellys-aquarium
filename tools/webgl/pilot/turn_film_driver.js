@@ -175,3 +175,99 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
   return { statuses: out.join(','), poses };
 }
 window.__filmTurn2 = filmTurn2;
+
+// ---- posture: pitch/bank partial poses for the FISH-MOVE-02 art lane (2026-11-20) ----
+// Same rig as filmTurn2 (byte-equal lights/camera/isolation/thresholds), but the
+// rotation is the RUNTIME'S OWN Euler: rotation.x = pitch, .y = yaw (half-turn law),
+// .z = bank (main.js L1545-1550). poses = [{yaw, pitch, bank}] in DEGREES.
+// Adds a PCA principal-axis angle (degrees, alpha>8 mask, step 8) per pose so the
+// tilt of the silhouette is MEASURED, not assumed. Negatives <prefix>-f<k>.
+async function filmPosture(id, amp, posesIn, prefix, balance) {
+  balance = balance || {};
+  const d = balance.d || 1.0, s = balance.s || 1.0;
+  const T = await import('three');
+  const S = window.__scene, C = window.__camera, R = window.__renderer;
+  const fish = window.__fleet[0];
+  window.pauseAll(true);
+  const oldBg = S.background; S.background = null;
+  const oldFog = S.fog; S.fog = null;
+  R.setClearColor(0x000000, 0);
+  S.children.filter(o => o.isLight).forEach(l => { S.remove(l); });
+  const key = new T.DirectionalLight(0xffede0, 2.6 * s); key.position.set(-4, 6, 5); S.add(key);
+  const fill = new T.DirectionalLight(0xbfe4ff, 1.0 * d * s); fill.position.set(2, -1, 6); S.add(fill);
+  const hemi = new T.HemisphereLight(0x9fd8ff, 0x5a6a50, 1.9 * d * s); S.add(hemi);
+  const rig = new Set([key, fill, hemi]);
+  fish.mesh.position.set(0, 0.3, -5);
+  fish.uniforms.uAmp.value = amp; fish.uniforms.uPivot.value.set(0, 0, 0);
+  fish.uniforms.uBob.value = 0; fish.uniforms.uPhase.value = 0.25;
+  fish.mesh.traverse(ch => { if (ch.material) { ch.material.metalness = 0; ch.material.needsUpdate = true; } });
+  R.setPixelRatio(1);
+  const RT = new T.WebGLRenderTarget(3200, 1800, { samples: 0 });
+  RT.texture.format = T.RGBAFormat; RT.texture.type = T.UnsignedByteType;
+  C.fov = 32; C.aspect = 3200 / 1800; C.position.set(0, 0.3, 5); C.up.set(0, 1, 0);
+  C.lookAt(0, 0.3, -5); C.updateProjectionMatrix(); C.updateMatrixWorld(true);
+  const oc = new OffscreenCanvas(3200, 1800), cx = oc.getContext('2d', { willReadFrequently: true });
+  const out = [], poses = [];
+  for (let k = 0; k < posesIn.length; k++) {
+    const P = posesIn[k];
+    const th = P.yaw || 0;
+    fish.mesh.rotation.set((P.pitch || 0) * Math.PI / 180,
+      Math.PI / 2 + (fish.flip ? Math.PI : 0) - th * Math.PI / 180,
+      (P.bank || 0) * Math.PI / 180);
+    fish.mesh.updateMatrixWorld(true);
+    for (const ch of S.children) {            // isolate before EVERY render
+      if (ch === fish.mesh || rig.has(ch)) continue;
+      if (ch.__wv === undefined) ch.__wv = ch.visible;
+      ch.visible = false;
+    }
+    const pv = fish.mesh.localToWorld(new T.Vector3(0, 0, 0)).project(C);
+    const pivotX = (pv.x + 1) / 2 * 3200, pivotY = (1 - pv.y) / 2 * 1800;
+    R.setRenderTarget(RT); R.clear(0, 0, 0, 0); R.render(S, C);
+    const buf = new Uint8Array(3200 * 1800 * 4);
+    R.readRenderTargetPixels(RT, 0, 0, 3200, 1800, buf);
+    R.setRenderTarget(null);
+    const img = cx.createImageData(3200, 1800);
+    for (let y = 0; y < 1800; y++) { const src = (1799 - y) * 3200 * 4;
+      img.data.set(buf.subarray(src, src + 3200 * 4), y * 3200 * 4); }
+    let minX = 1e9, maxX = -1, minY = 1e9, maxY = -1, area = 0, sx = 0, sy = 0, edge = 0;
+    for (let y = 0; y < 1800; y++) {
+      const row = y * 3200 * 4;
+      for (let x = 0; x < 3200; x++) {
+        if (buf[row + x * 4 + 3] <= 8) continue;
+        area++; sx += x; sy += y;
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (x <= 1 || x >= 3198 || y <= 1 || y >= 1798) edge++;
+      }
+    }
+    let mxx = 0, myy = 0, mxy = 0;            // second moments for PCA (step 8)
+    const cxx = sx / Math.max(area, 1), cyy = sy / Math.max(area, 1);
+    for (let y = 0; y < 1800; y += 8) {
+      const row = y * 3200 * 4;
+      for (let x = 0; x < 3200; x += 8) {
+        if (buf[row + x * 4 + 3] <= 8) continue;
+        const dx = x - cxx, dy = y - cyy;
+        mxx += dx * dx; myy += dy * dy; mxy += dx * dy;
+      }
+    }
+    const tilt = Math.atan2(2 * mxy, mxx - myy) * 90 / Math.PI;
+    cx.putImageData(img, 0, 0);
+    const blob = await oc.convertToBlob({ type: 'image/png' });
+    const ab = await blob.arrayBuffer();
+    const u8 = new Uint8Array(ab); let bin = '';
+    for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+    const st = await (await fetch('http://127.0.0.1:8082/shot?name=' + (prefix || 'B-posture-' + id) + '-f' + k,
+      { method: 'POST', body: 'data:image/png;base64,' + btoa(bin) })).status;
+    out.push(st);
+    const w = maxX - minX + 1, h = maxY - minY + 1;
+    poses.push({ name: P.name, yaw: th, pitch: P.pitch || 0, bank: P.bank || 0,
+      pivot: [Math.round(pivotX * 10) / 10, Math.round(pivotY * 10) / 10],
+      bbox: [minX, 1799 - maxY, maxX, 1799 - minY], w, h, area,
+      fill: Math.round(area / (w * h) * 1000) / 1000, tiltDeg: Math.round(tilt * 10) / 10, edge, status: st });
+  }
+  S.children.filter(o => rig.has(o)).forEach(l => { S.remove(l); });
+  for (const ch of S.children) if (ch.__wv !== undefined) { ch.visible = ch.__wv; delete ch.__wv; }
+  S.background = oldBg; S.fog = oldFog; RT.dispose();
+  return { statuses: out.join(','), poses };
+}
+window.__filmPosture = filmPosture;

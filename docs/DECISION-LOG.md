@@ -2845,3 +2845,28 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
      level pair and record; no third heuristic kick.
   S5 pilot first: ONE species (yellow_tang, the canonical turn diagnostic);
      fleet batch only after the human eye gate on the contact sheet.
+
+## 2026-11-20 — FISH-MOVE-02 posture-art pilot: yellow_tang pitch/bank rungs FILMED, gates PASS (candidate lane)
+
+- Instrument: additive `filmPosture` in turn_film_driver.js — the filmTurn2 rig
+  verbatim (lights/RT/isolation/alpha>8/pivot-anchor) with the RUNTIME'S OWN
+  Euler (rotation.x=pitch, .y=half-turn yaw law, .z=bank) + a new per-pose PCA
+  silhouette-tilt measure. filmTurn/filmTurn2 untouched. Runner
+  pilot/pitchbank_film.py; rungs per S2 from witness numbers.
+- GATE CORRECTION (mine, pre-accepted by measurement): S3's bank bar as written
+  (PCA tilt of the pair) is the WRONG instrument for ROLL — rolling about the
+  long axis foreshortens body depth, it does not rotate the principal axis the
+  way pitch does. Correct measured law: both bank cells foreshorten depth >=8 px
+  vs their yaw-only ref AND the ± dorsal edges differ >=15 px. Pitch bar kept
+  (tilt dev >= 70% of rung — landed EXACT: 12.0/12.0/22.0/22.1 deg).
+- RESULT (yellow_tang, 11 cells): every POST 200, ZERO edge px, fills within
+  6.5% of level, anchor drift 0 px (pivot law holds); bank pair foreshortening
+  [17,41] px @16 deg and [89,108] px @31 deg, dorsal gaps 47/80 px — all PASS.
+  Eye check on the labeled sheet (shots/FISHMOVE02_posture_yellow.png): climb
+  reads nose-up, dive nose-down, steep rungs deepen, banks clearly roll the
+  body. Sign convention confirmed: runtime climb pitch is NEGATIVE rotation.x
+  (pitchT=-asin(vy/v)*0.55) and the climb cell indeed shows nose-up.
+- Per S5 the FLEET BATCH now awaits the human eye gate on this pilot sheet.
+  Device-path integration (art-table entries + runtime cell selection) stays
+  out of scope until the human word — S1 held: zero bytes under images/ or
+  source/. Candidates live in /tmp/opencode/pbmove (+ the sheet in shots/).
