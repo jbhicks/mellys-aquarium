@@ -248,3 +248,19 @@ page), license read from the source page same-day.
 > production main.js CORAL_SCANS (studio lane) with measured per-family tints;
 > the superseded v2 AI meshes and the CC-BY showpiece keep their rows/bytes.
 | `garden_eel_luteolus_Almbauer_PD.jpg` (5472×3648, sha256 `6c30c6cd…`) — lateral profile of the flipped species (human verdict 2026-11-20 "flip the species to H. luteolus"): clean side-on single eel, natural-color yellow->white gradient, eye/snout readable; dark tank background (crop/segment on cutout); SOURCE for the re-cut | [Commons: File:Heteroconger luteolus.jpg](https://commons.wikimedia.org/wiki/File:Heteroconger_luteolus.jpg) | Public domain (author's worldwide PD dedication on file page; Valued image) | 2026-11-20 | "Marco Almbauer, Public domain, via Wikimedia Commons" |
+
+## MorphoSource acquisitions (tang-family anatomy arc)
+
+- **CANDIDATE, not yet adopted (2026-11-21):**
+  `tools/fish-3d/models/morphosource/UF_Fish_4456_mesh_lowpoly_edited.glb`
+  (git-ignored; Draco-converted by MorphoSource's viewer route from
+  `UF_Fish_4456_mesh_lowpoly_edited.zip` inside).
+  Source: MorphoSource media 000775911 (ARK ark:/87602/m4/775911),
+  photogrammetry of *Acanthurus triostegus triostegus*, specimen
+  UF:FISH:4456, Florida Museum of Natural History Division of Ichthyology.
+  License/terms: FLMNH MorphoSource digital data policy — non-commercial use,
+  attribution + citation of UF:FISH:4456 and the media ARK in anything that
+  references derivatives; no re-archiving of the original. 3,122,978 verts,
+  unit meters, single mesh, normals + UVs, no textures.
+  Sibling media: 000775900 (source photo series), 000775904 (highpoly mesh) —
+  not downloaded (photo/textures come from live references per pipeline law).

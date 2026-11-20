@@ -355,11 +355,14 @@ photogrammetry parrotfish for the parrotfish lane); Polyy.AI CC0 pack
 supplement — skull-only, wrong question); Acanthuridae inner-ear CT meshes
 (irrelevant organ).
 
-**Blocked on human (deliberately — accounts are yours):** create/confirm a
-free MorphoSource account and file the download requests for #1 and #2 (and
-#3's picks). Drafted purpose statement: "Reference anatomy for a
-non-commercial hobby 3D fish model; will cite specimen catalog number and
-media ARK per FLMNH data policy." After the files land, the agent lane
-continues: mount in Blender, extract the head anatomy measurements, compare
-against our loft's head parameterization, and return the candidate rig
-frames for the eye pick.
+**Update 2026-11-21:** human created the account and issued the API token
+(`MORPHOSOURCE_API_TOKEN`, runbook §4). #1 is **ACQUIRED**: media 000775911
+turned out to be Open Download (no approval wait); the edited low-poly mesh
+is on disk at `tools/fish-3d/models/morphosource/` (3.1M verts, unit meters,
+no texture - textures stay from live references). Siblings: 000775900 photo
+series, 000775904 highpoly - both available the same way if ever needed.
+#2 (Naso CT) and #3 (more heads) are next whenever a lane needs them.
+Next agent step: mount the specimen in Blender, measure the real Acanthurus
+head (eye position vs dorsal-fin origin, snout taper, mouth), compare against
+our loft's head parameterization, and return comparison frames for the eye
+pick.

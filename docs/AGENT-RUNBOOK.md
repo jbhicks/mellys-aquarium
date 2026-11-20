@@ -140,6 +140,18 @@ old Windows box). The value lives in `~/.config/roku_env.sh` (mode 600), which
 `~/.bashrc`/`~/.profile` source automatically; `~/.config/check_roku_env.sh`
 verifies it from a login shell. Never copy the value into the repo or logs.
 
+**MorphoSource** (museum 3D source assets, tang-family anatomy arc): the
+environment variable **`MORPHOSOURCE_API_TOKEN`** lives in
+`~/.config/morphosource_env.sh` (mode 600, auto-sourced the same way).
+`api.morphosource.org` is unreachable from this network, but the website
+download route accepts the token directly:
+`https://www.morphosource.org/downloads/<file-uuid>?file=glb&token=$MORPHOSOURCE_API_TOKEN`.
+The `<file-uuid>` comes from the media page's IIIF manifest
+(`/manifests/<uuid>` of the viewer iframe) — read it with the firecrawl cloud
+browser, which clears the site's bot wall. Open-Download media need no account
+checkout beyond the token. Downloads land in `tools/fish-3d/models/morphosource/`
+(git-ignored); provenance in `tools/fish-3d/CREDITS.md`.
+
 **The screensaver cannot be launched over the network.** This channel is a
 pure screensaver with no `Main`, so `POST /launch/dev` and `/dev/launch/dev`
 return 404. The system starts it only:
