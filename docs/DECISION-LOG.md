@@ -2212,3 +2212,32 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   landing on denser anatomy) is a FISH_GLTF RE-EXPORT of the loft species —
   which changes studio GLB bytes -> PLAN-GATE + promotion review before
   running; named as the next slice rather than silently launched.
+
+## 2026-11-20 — PLAN-GATE ENTRY: FISH-ART-05 un-blocking step = one-species envelope-law re-export (achilles pilot), rules pre-set before running
+
+- Root cause of the stall: the sail-on-body flag law is CLOSED and calibrated,
+  but its flutter can't read because the decimated live GLBs carry sail flags
+  on ~0.1% of vertices (measured 11-20). The fix is not more classification —
+  it is exporting the loft species with the current (envelope-inclusive) law so
+  the flags land on the CURRENT full-density loft meshes, then the standard
+  promote chain.
+- Alternatives rejected: (a) keep tuning flag laws — closed, nothing to tune;
+  (b) full 13-species re-export night — violates small-batch law; (c) densify
+  the decimated live webgl copies — invents a new LOD path, wrong owner.
+- Exact scope (pilot only): `render_fish.py` FISH_GLTF export of achilles_tang
+  (already proven to run 11-20: /tmp/opencode/achilles_env_law.glb), then the
+  decimate/promote path AS ALREADY BUILT (lod_provenance ledger row written at
+  byte production — C5 law), fish_gate achilles full, sheet A/B (film + legend
+  only IF the GLB promotes, which it does not this slice — studio-side only,
+  device sheets untouched).
+- Pre-set decision rules: PROCEED to promote-review iff (1) fin coverage in law
+  (>0, <=0.5) with the envelope delta visible vs the pre-law baseline (83,249 ->
+  >=83,249 fins); (2) silhouette/volume of the export unchanged vs live LOD
+  (no geometry change expected — attributes only: if tris move, ABORT, law bug);
+  (3) studio render A/B shows sail-flag verts and no regressions (freeze rig,
+  paired pixels); (4) check_all 11/11 with the NEW lod_provenance row + manifest
+  rebuild (C1/C5 are the byte-drift tripwires). Any fail -> STOP, report, do not
+  re-run blind.
+- Byte impact: studio GLB bytes (git-ignored artifacts + ledger) + manifest
+  rebuild only; NO device bytes; promotion to the DEVICE path (re-filmed sheets)
+  remains its own later gate.
