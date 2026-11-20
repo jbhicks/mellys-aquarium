@@ -1887,3 +1887,40 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   needed) -> rig stage-7 A/B -> fish_gate + fleet legend if promoted. Device
   bytes stay untouched until the promotion gate (candidate path only, per the
   standing authorization).
+
+## 2026-11-20 — anthias tone retone: violet-tail LAW SETTLED from evidence; uniform op REJECTED; attempt 2 = UV-zoned correction with pre-set rules
+
+- **Facing red CONFIRMED EXPECTED:** `fish_gate anthias -> facing FAILED` is the
+  fleet-wide CONTROL failure (sheet_facing_probe exits 1 because yellow/convict/
+  achilles calibrations are pending the human `--calibrate` word), not an
+  anthias verdict — the probe itself reads anthias `inconclusive` (known fork
+  anatomy confound, GATES.md L166), and the eye stage passes it at s@eye 0.09 OK.
+- **Violet-tail law (three-source cross-check, measured today):**
+  (1) shipped sheets: tail zone purple .34–.46, legend-reviewed art;
+  (2) `main.js` L466: "the violet-tailed anthias the sheet/photo carry" — the
+      fleet's documented identity;
+  (3) adopted wild photos: Delso + IFREMER colony frames show males with orange
+      body + pink-VIOLET REAR-BODY/FIN blush (the PD female's purple .002 is the
+      female phase — same species, both lawful).
+  OUTLIER convicted: `tools/fish-photo/cut/anthias.png` measures purple .000,
+  warm .93 — the red-cichlid suspicion already logged for anthias_v2. NOT a
+  tone authority.
+  => species law = orange body, violet blush on REAR body/fins. The skin's
+  magenta bands peak at u .2–.3 (rear) — partially LEGAL blush — while the
+  measured wash fault (B 115 vs law 53 at equal lum) is whole-body.
+- **Uniform op (attempt 1): REJECTED.** Passed all four original numeric rules
+  but the honest re-read shows it annihilates lawful anatomy: rendered tail-zone
+  violet .206 -> .000 (measured both captures). A rule set written before the
+  law conflict was known cannot certify the fish into the wrong sex/phase.
+- **Attempt 2 = UV-ZONED correction (pre-set rules, recorded BEFORE running):**
+  op family unchanged (deterministic per-channel uint8 floor(g*x+0.5), same gB
+  0.398 law-side target), weight w(u) = 0 for u<=0.25 (blush/fin zone), 1 for
+  u>=0.45 (head/mid wash zone), linear between. SHIP (candidate-only) iff:
+  (a) head+mid-zone rendered B/R drops toward law (< ctl same-zone value);
+  (b) wash-zone purple share (population re-scoped to u>=0.45 — recorded as
+      re-scope, threshold unchanged) drops below ctl same-zone value;
+  (c) RENDERED TAIL ZONE VIOLET >= 0.5x ctl (the lawful blush survives);
+  (d) whole-fish lum kept within 15% and silhouette within 15%;
+  (e) probe re-grades candidate skin s@eye OK; zero pageerrors; check_all 11/11.
+  Any fail -> STOP (loop cap reached for this defect), name the simpler path:
+  leave the wash to FISH-ART-05's skin re-derivation, log the law for it.
