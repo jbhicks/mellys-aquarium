@@ -3182,3 +3182,17 @@ directly FROM the specimen scan (true 3D source, skin from live photos — the
 original "NEW 3D source asset" ruling, untried); (3) commission/adopt a better
 sculpt (none found in the sweep). Candidates stay git-ignored, nothing promoted;
 shipped tang bytes untouched throughout.
+
+## 2026-11-21 — Anthias v2 instrument check: candidate CLEARED — the scan lines were the zoomed A/B, not the bytes
+The rejection rule required measuring where the banding lives before any v2
+re-tone. Measured on the actual candidate GLB vs production: whole-skin
+vertical-step 0.996 vs 1.141 (candidate smoother); the candidate's strongest
+"band" rows are all HIGHER in production bytes than in the candidate; zero
+added clipping; and at real product scale (device cell, side-by-side with the
+shipped sheet) the scan lines are absent entirely — they were a minification/
+upscale artifact of the zoomed A/B composite, the exact suspect logged with the
+rejection. Frames + method archived at `tools/webgl/pilot/archive/
+anthias_instcheck_2026-11-21/`; hub card flipped to a fair re-present. The
+zoned de-wash candidate is NOT promoted — it goes back to the human eye at
+product scale first; only after acceptance would the sheets be re-filmed and
+the full gate + fleet legend run.
