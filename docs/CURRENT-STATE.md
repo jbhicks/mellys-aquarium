@@ -85,7 +85,7 @@ deployed and witnessed. This file only says **where things stand**.
 | | |
 |---|---|
 | installed + running | **v0.25.29** (witnessed 2026-11-19: identity MATCH md5 `8247f9b9…`, boot line `v0.25.29 start … model=3830X`, 58.2 fps dawn→day, fish=27, runtime console live) |
-| pending | **device deltas 2026-11-20: slice-3 (fish_art_table.brs + main.brs loader) + LAW T saddle v1-turn re-grade (2 turn PNGs)** — offline equivalence + parity proven (DECISION-LOG); SIM/WITNESS + explicit deploy word still required before these go on the stick |
+| done 2026-11-20 | **DEPLOYED + WITNESSED on Melly's Roku: slice-3 (fish_art_table.brs + main.brs loader + fishArtRow crash fix) + LAW T saddle v1-turn re-grade** — install md5-match, boot line on :8087, stats advancing (fps 55.9, fish=15, zero engine errors); VERIFY OK [PRODUCTION] (`tools/sim/deploy_witness_v0.25.29delta.log`). Same version string 0.25.29 (4-file set kept, no manifest bump — deliberate) |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the

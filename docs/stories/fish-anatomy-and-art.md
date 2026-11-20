@@ -13,6 +13,9 @@ generates `source/fish_art_table.brs` (22 rows) and `main.brs` loads cell facts
 from it with a loud bitmap-equality check - runtime path/cell inference removed.
 Offline equivalence proven 22/22 against shipped zip bytes. Status = Verification
 until the sim/deploy witness round closes it (first device delta since v0.25.29).
+CLOSED 2026-11-20 by the device witness: deployed same evening under the human
+deploy word; boot line + advancing stats on :8087, all art jobs built from the
+generated table on real hardware, zero engine errors.
 CRASH FOUND & FIXED 2026-11-20 by the human's sim run: `main.brs` called
 `fishArtTable().LookupOne(...)` — a method the generated table never had; splash
 hung the channel. Fixed with a portable `fishArtRow()` helper (DoesExist +

@@ -3067,3 +3067,24 @@ REJECTED / HELD (defects logged)
   unset, no dotfile/history trace). Needs one of: self-run with inline env,
   hand the password once, or store once in the Linux keyring. Deploy itself
   remains APPROVED and the build remains verified.
+
+## 2026-11-20 — DEPLOYED + WITNESSED: the FISH-ART-01 slice-3 delta is live on Melly's Roku
+
+- Credential unblocked per human word: ROKU_DEV_PASSWORD env (file
+  ~/.config/roku_env.sh, 600, auto-sourced; value already present from the
+  11-17 setup that nothing sourced). Documented in AGENT-RUNBOOK §4; value
+  never entered the repo/logs. Bonus: ~/.config had lost its execute bit;
+  restored (700).
+- Package: d86e972a zip == committed tree (byte-verified against a 204c6390-era
+  rebuild; only difference = mtimes rewritten by the branch cleanup); device
+  delta exactly the 4 authorized files; version string stays 0.25.29 (no
+  manifest bump, deliberate - the 4-file promise).
+- FIRST deploy ever executed from Linux: install ok, on-device md5
+  f2d4349c... == local, screensaver element went active, :8087 boot line seen
+  this connection, stats advancing (t=60s fps=55.9 fish=15 phase=day, zero
+  engine errors). VERIFY OK [PRODUCTION]. Evidence archived
+  tools/sim/deploy_witness_v0.25.29delta.log.
+- Meaning: the art-table runtime path AND the fishArtRow crash fix now run on
+  real hardware; FISH-ART-01 slice 3 is CLOSED (verification complete), the
+  2026-11-20 crash class cannot recur silently - the brs-sim stage now
+  witnesses the --sim boot every full-suite run.
