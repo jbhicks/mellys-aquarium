@@ -2643,3 +2643,53 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   fleet-swap batch now covers three families (with the role split above and
   the montipora name reconciliation). All three plan-gate intakes complete;
   no further CC0-lane source remains for these slots.
+
+## 2026-11-20 — REEF-03 FLEET-SWAP candidate batch EXECUTED under the real production law; verdict + two named promotion levers
+
+- `pilot/reef03_fleet_swap_ab.py`: all three intaken CC0 scans placed fleet-wide
+  IN-PAGE under the EXACT loader law — normalizeCoral (line-exact copy of the
+  main.js 172-202 law) + the REAL exported tuneScanMaterial (coral.js) and
+  patchCausticField (water.js) with live window.__shared, at the family defs'
+  h/stand/places (porites 5, montipora 5, coral_piece 7 low-piece slots with
+  the batch-3 role split; tube-bouquet showpiece (12,3) untouched). Placed
+  instances 17/17, zero misses, ZERO pageerrors -> the laws compile on SI GLB
+  materials. Still zero production bytes; asset GLBs stay in the ignored lane.
+- GROUNDING/FLOOR-CONTACT (R4 pool): every placed scan instance min-y == -8.02
+  exactly (law seats bbox base on the sand line) — the reviewed contact pool
+  is preserved by construction, 17/17. Base-band pixel probe (wide pair):
+  coral_piece p05 60.0 -> 45.0 (pool DARKENED, not washed); porites/montipora
+  worst slots project off-frame at the default camera so their band numbers are
+  frame-edge clamps — their evidence is the grounding identity + close-ups.
+- VISUAL VERDICT (close-ups + wide A/B `shots/REEF03_SWAP_ABwide.png`,
+  REEF03_SWAP_{porites,montipora,coral_piece}.png): porites scan reads as a
+  true ʻekuʻeku knobby-branch colony (vs the stipple dome); montipora as a real
+  lamellar colony with margin relief; Spongia as a fibrous demosponge mass.
+  Relief/fidelity gain is decisive in all three; the stipple law-failure is gone.
+- TWO NAMED LEVERS for promotion (art-direction calls, pre-declared in the
+  plan gate as "tone is the material law, not the scan"):
+  1. PIGMENT: tuneScanMaterial keeps the scan's baseColor texture as pigment
+     authority, and type specimens are bone/beige -> swapped families read
+     pale-bleached next to the purple/pink AI-v2 families. Production step
+     needed: per-family texture hue-tint (canvas recolor into the PSYCHE rungs)
+     or a palette map override. Candidate passes on silhouette/relief/grounding;
+     tone is NOT a fault of the geometry — per the plan gate this is expected.
+  2. PORITES PROPORTION (batch-1 condition, now measured): the equidimensional
+     chunk at the law h-fit covers ~0.7-0.9 m vs the 1.74 m deployed dome; a
+     footprint-fit needs up to 2x the deployed height (violates the no-new-
+     island rule; probe landed 0.66x0.89x0.80 under a 1.15x cap). Options at
+     promote: cluster 2-3 chunks per slot, or raise family h with a per-slot
+     cap. Open ground at the worst slot is the risk; not silently swept.
+- MONTIPORA NAME RECONCILIATION (batch-2 flag): deployed `montipora_coral_v2.glb`
+  keeps its file name + CREDITS identity (it is the user-provided AI asset,
+  all-rights project-use, bytes unchanged); its geometry SOURCE role passes to
+  the CC0 *M. verrilli* scan at promotion. The family label is "stylized
+  rice coral (Montipora sp.)" — *capricornis* in the file title is historical,
+  honest options being M. verrilli (CC0 geometry, Hawaiian-resident parent
+  species) or a future capricornis-faithful source. Recorded; no rename (byte
+  churn without evidence value).
+- Verdict per R5: candidate batch PASSES the measurable laws (grounding exact,
+  contact pool preserved/darker, no frame-edge or plane-edge regressions, zero
+  pageerrors, decisive relief gain). Production promotion (main.js CORAL_SCANS
+  file swap + the two levers) is the NEXT slice and touches only the WebGL
+  studio lane — no device bytes in the path; it awaits its own A/B after the
+  pigment lever is built.

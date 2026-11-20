@@ -237,3 +237,10 @@ page), license read from the source page same-day.
 | Asset | Source | License | Date | Credit line if shipped |
 |---|---|---|---|---|
 | `tools/webgl/assets/reef/coral/coral_piece/Spongia_graminea_tampa_SI_CC0_150k.glb` (13,171,992 B == announced FILE_SIZE, sha256 `60c1ccc3…`; 150,000 tris, ONE welded component, bbox 0.247×0.199×0.195 m) — NMNH holotype USNM 23542 of *Spongia graminea tampa* de Laubenfels & Storr, 1958 (Florida Keys, Pepperfish Key); Demospongiae, Spongiidae. ADOPTED as the high-density geometry source for the coral_piece family's LOW-PIECE role. Form condition logged: the deployed Sketchfab piece is a tube-sponge bouquet; this specimen is a massive reticulate sponge — the swap batch places it where a low mass piece belongs, not the front tube-bouquet showpiece. Provenance correction: the family was never source-unknown — Sketchfab "Coral Piece" (Sharon Kunne) CC-BY 4.0 per sidecar + CREDITS line 109 (bake-safe); source==deployed (7,399 tris) is a published-mesh ceiling, not a provenance gap. Dry-specimen tone; pigment per coral material law. | [Smithsonian record edanmdm:nmnhinvertebratezoology_582717](https://3d.si.edu/object/3d/spongia-graminea-tampa:89605c8a-2341-4e46-9868-95ad6f1c9bf4) | CC0 (API `usage.access: CC0` on the 3d_package resource, verified same-day 2026-11-20; bytes == announced) | 2026-11-20 | "Smithsonian National Museum of Natural History, CC0 via Smithsonian Open Access" |
+
+> Name reconciliation (2026-11-20 fleet-swap batch, DECISION-LOG): the deployed
+> `montipora_coral_v2.glb`/`Porites_lobata_coral_v2.glb` AI files keep their names
+> and identity (bytes unchanged); the CC0 scans take the geometry-source role at
+> promotion. Family label stays "stylized reef coral"; *capricornis* in the file
+> title is historical — honest geometry source is *M. verrilli* (Hawaiian-resident
+> parent species), or a future capricornis-faithful scan.
