@@ -2185,3 +2185,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   record only; no images/fish, no catalog, no manifest, no device bytes.
   Promotion (install + catalog + manifest + fleet legend + device witness) is
   a separate human-authorized gate, as always.
+
+## 2026-11-20 — chromis (vanderbilti/ovalis) reference hunt: whole legal pool rejected before adoption; lane outcome named
+
+- Continuing the sergeant-rejection lane (audit alternative 3: Hawaiian green
+  chromis *Chromis vanderbilti* / *C. ovalis*). Commons pool surveyed:
+  - 2x Williams "Copyrighted free use" (640px, license-reviewed, page terms
+    read: no rights reserved, unrestricted modification — bake-safe in spirit;
+    the deviation from the literal PD/CC0/CC-BY law is named): **alcohol
+    specimens** (Moorea Biocode tray photos) — brown/faded preserved pigment,
+    clamped fins. Exactly the washed-reference class the spotfin audit was
+    written for. REJECTED at the source, not downloaded into the pool.
+  - xpda *C. vanderbilti Hawaii* — CC BY-SA 4.0 = reference-only law; and
+    in-situ, not a level lateral hero.
+  - NOAA *C. ovalis* (Meadows PD, 624x464) — JUVENILE (fails typical-
+    individual); NPS *C. ovalis* (Eichenlaub PD, 504x369) — small, in-habitat
+    with reef behind (the sergeant failure geometry).
+  - "Blackfin chromis Fiji" files = wrong taxon and wrong ocean.
+- No candidate was adopted, so no keyability was spent (the rejection is a
+  pigment/pool fact, not a keying fact). Outcome: the *viridis*-style green
+  body already on screen (AI-v2 green_chromis) stays the fleet's chromis;
+  a taxon-correct Hawaiian chromis needs a human-browser sweep (iNaturalist
+  CC-licensed laterals over open water) — third item on that standing list.
+- FISH-ART-05 stays "Blocked by M0": the M0 topology arcs are CLOSED
+  (2026-11-20); its first cheap un-blocking step (the envelope-ridge sail flag
+  landing on denser anatomy) is a FISH_GLTF RE-EXPORT of the loft species —
+  which changes studio GLB bytes -> PLAN-GATE + promotion review before
+  running; named as the next slice rather than silently launched.
