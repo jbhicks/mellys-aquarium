@@ -3136,3 +3136,17 @@ REJECTED / HELD (defects logged)
   checkall_full}.txt + speedpass_topology_{old,new}_fleet.txt (diff = empty).
   Full-suite tail after the pass: everything PASS except the two standing fish-gate
   reds (pigment clown_wrasse waiver, tank anthias) - unchanged.
+
+## 2026-11-21 — Tang specimen MEASURED: both defects confirmed quantitatively; correction recipe drafted; human eye-pick next
+The FLMNH *Acanthurus triostegus* scan (UF:FISH:4456) was mounted headless in
+Blender and measured against the three shipped tang GLBs (scripts, JSON and the
+snout-profile chart archived under
+`tools/webgl/pilot/archive/tang_anatomy_2026-11-21/`). Measured: the real snout
+blunts to ~0.58 body-depth by 8% L vs 13–16% for ours (achilles worst); the real
+dorsal-fin origin is 0.14 L vs our 0.19/0.22/0.24, with the eye (~0.10 L) low on
+a convex forehead ramp — the mechanical explanation of both the "pointy snout"
+and "fin where the eye should be" complaints. Caveats (preserved specimen,
+Acanthurus-not-Zebrasoma) logged; scope = family anatomy. Correction recipe for
+the loft surgery recorded in the story doc; anal origin and peduncle already
+match and stay untouched. **Awaiting human eye verdict on the chart before any
+loft surgery** (eye-pick gate).

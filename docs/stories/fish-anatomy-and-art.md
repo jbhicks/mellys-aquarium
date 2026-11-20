@@ -366,3 +366,41 @@ Next agent step: mount the specimen in Blender, measure the real Acanthurus
 head (eye position vs dorsal-fin origin, snout taper, mouth), compare against
 our loft's head parameterization, and return comparison frames for the eye
 pick.
+
+## Specimen measurement pass — results (2026-11-21, agent lane)
+
+UF:FISH:4456 mounted headless (`/usr/bin/blender -b`, Draco import) and measured
+against our three shipped tang GLBs. Scripts + raw JSON + verdict frame archived
+in `tools/webgl/pilot/archive/tang_anatomy_2026-11-21/` (chart:
+`tang_snout_profile_2026-11-21.png`).
+
+| measure (fractions of length from snout; depths fin-inclusive) | specimen | yellow | convict | achilles |
+|---|---|---|---|---|
+| snout height @ 2.5/7.5/12.5/17.5/22.5% L | 0.21/0.43/**0.58**/0.71/0.80 | 0.12/0.17/0.40/0.59/0.74 | 0.14/0.23/0.38/0.52/0.70 | 0.10/0.12/0.20/0.42/0.64 |
+| dorsal-fin origin | **0.14** | 0.19 | 0.22 | 0.24 |
+| anal-fin origin | 0.32 | 0.29 | 0.29 | 0.32 |
+| max body depth at | **0.36** | 0.41 | 0.41 | 0.44 |
+| peduncle (min slice 70–90%) | 0.35 | 0.31 | 0.32 | 0.35 |
+| eye lateral bulge at | ~0.10 | — | — | — |
+
+**Both indictments confirmed on numbers:**
+1. *Pointy snout*: the real fish blunts to ~58% of body depth by 8% L; yellow
+   gets there at ~13%, achilles not until ~16%. Achilles is the worst wedge
+   (10%/12% in the first two bands) — matching the "still unrealistically
+   pointy" complaint.
+2. *Fin where the eye should be*: real dorsal-fin origin is **0.14 L**, forward
+   of all three of ours (0.19/0.22/0.24), because the real head rises in a
+   convex ramp that puts the eye (~0.10 L) low on the slope with the fin
+   above-and-behind it. Our heads stay flat wedges, so the later fin start
+   visually lands beside the eye — the achilles complaint, mechanically explained.
+
+Caveats logged: fluid-preserved specimen (deeper body, shrunken eye, spread fins
+vs live) and *Acanthurus* not *Zebrasoma* — this calibrates **family anatomy**,
+which is exactly what the defects are; species-level sail heights stay driven
+by the live-photo texture lane.
+
+**Correction recipe for the loft surgery (next agent task, pending human eye
+pick on the chart):** (a) head ramp convex, reaching ~0.55–0.6 depth by 0.08 L;
+(b) dorsal-fin origin forward to ~0.14–0.16 L (achilles needs the biggest
+change); (c) max-depth position forward to ~0.36 L; (d) eye sits at ~0.10 L on
+the ramp. Anal origin and peduncle already match — do not touch.

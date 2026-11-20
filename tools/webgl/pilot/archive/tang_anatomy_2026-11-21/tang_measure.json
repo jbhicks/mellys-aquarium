@@ -1,0 +1,90 @@
+[
+ {
+  "name": "specimen A.triostegus",
+  "axis": [
+   "z",
+   "y"
+  ],
+  "flip": true,
+  "snout25": [
+   0.206,
+   0.431,
+   0.575,
+   0.707,
+   0.8
+  ],
+  "maxheight": 0.984,
+  "x_at_maxh": 0.36,
+  "dorsal_origin": 0.14,
+  "anal_origin": 0.32,
+  "peduncle": 0.353,
+  "secs": 5.4,
+  "nverts": 3122978
+ },
+ {
+  "name": "yellow_tang (ours)",
+  "axis": [
+   "y",
+   "z"
+  ],
+  "flip": false,
+  "snout25": [
+   0.121,
+   0.173,
+   0.402,
+   0.59,
+   0.739
+  ],
+  "maxheight": 0.994,
+  "x_at_maxh": 0.41,
+  "dorsal_origin": 0.19,
+  "anal_origin": 0.29,
+  "peduncle": 0.314,
+  "secs": 1.2,
+  "nverts": 539810
+ },
+ {
+  "name": "convict_tang (ours)",
+  "axis": [
+   "y",
+   "z"
+  ],
+  "flip": false,
+  "snout25": [
+   0.135,
+   0.229,
+   0.375,
+   0.521,
+   0.703
+  ],
+  "maxheight": 0.995,
+  "x_at_maxh": 0.41,
+  "dorsal_origin": 0.22,
+  "anal_origin": 0.29,
+  "peduncle": 0.317,
+  "secs": 1.1,
+  "nverts": 539049
+ },
+ {
+  "name": "achilles_tang (ours)",
+  "axis": [
+   "y",
+   "z"
+  ],
+  "flip": false,
+  "snout25": [
+   0.097,
+   0.124,
+   0.202,
+   0.424,
+   0.635
+  ],
+  "maxheight": 0.996,
+  "x_at_maxh": 0.44,
+  "dorsal_origin": 0.24,
+  "anal_origin": 0.32,
+  "peduncle": 0.347,
+  "secs": 1.2,
+  "nverts": 539057
+ }
+]
