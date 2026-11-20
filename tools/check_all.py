@@ -9,8 +9,10 @@ Quick (default): preflight, scenery gates, studio asset audit, zip art verify.
 Full (--full): adds the fish gate (topology/photo/tank), turn/identity/parity
 checks, the package build twice (byte-identical) and the brs-node sim.
 
-The brs-node sim is reported N/A for this channel: a screensaver-only build has
-no Main, so brs-node exits EXIT_USER_NAV. The runtime witness is the device.
+The brs-node stage witnesses the --sim package (the production zip is
+screensaver-only, so brs-node has no entry point on it); after the witness the
+production zip is rebuilt so dist/ again holds exact production bytes. The
+deployed-channel witness remains the device (:8087).
 
 Usage: python tools/check_all.py [--full] [--timeout SECONDS]
 Run with the project venv python (numpy/scipy/Pillow).
@@ -92,18 +94,40 @@ def package_twice():
 
 
 def brs_sim():
+    """Runtime boot witness on the SIM build (the production zip is
+    screensaver-only, so brs-node can only ever run the --sim package).
+    Fails on a BrightScript crash and on a missing boot line - a silent
+    N/A here once hid a main.brs startup crash (DECISION-LOG 2026-11-20)."""
     t0 = time.time()
-    r = subprocess.run(["npx", "-y", "brs-node", "dist/aquarium.zip", "-a", "60"],
-                       cwd=ROOT, capture_output=True, text=True, timeout=240)
-    out = r.stdout + r.stderr
-    if "No entry point found" in out:
-        print("[N/A ] %-14s %5.1fs  screensaver-only build (no Main); witness on device :8087" % ("brs-sim", time.time() - t0))
+    entry = os.path.join(ROOT, "tools", "sim", "web", "sim_entry.brs")
+    if not os.path.isfile(entry):
+        print("[N/A ] %-14s %5.1fs  no sim_entry.brs; witness on device :8087" % ("brs-sim", time.time() - t0))
         return "brs-sim", "N/A", time.time() - t0, 0
-    status = "PASS" if r.returncode == 0 else "FAIL"
-    print("[%s] %-14s %5.1fs" % (status, "brs-sim", time.time() - t0))
+    p = subprocess.run([PY, "tools/package.py", "--sim"], cwd=ROOT,
+                       capture_output=True, text=True, timeout=240)
+    if p.returncode != 0:
+        print("[FAIL] %-14s %5.1fs  package --sim failed" % ("brs-sim", time.time() - t0))
+        return "brs-sim", "FAIL", time.time() - t0, p.returncode
+    # a healthy channel loop never exits: boot witness = run to the timeout,
+    # PASS iff the aquarium boot line printed and no BrightScript crash did.
+    try:
+        r = subprocess.run(["npx", "-y", "brs-node", "dist/aquarium.zip", "-a", "60"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=45)
+        out = r.stdout + r.stderr
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
+        out += (e.stderr or b"").decode() if isinstance(e.stderr, bytes) else (e.stderr or "")
+    except FileNotFoundError:
+        print("[N/A ] %-14s %5.1fs  npx/brs-node unavailable" % ("brs-sim", time.time() - t0))
+        return "brs-sim", "N/A", time.time() - t0, 0
+    booted = "[aquarium] v" in out
+    crashed = "EXIT_BRIGHTSCRIPT_CRASH" in out or "No entry point" in out
+    status = "PASS" if booted and not crashed else "FAIL"
+    print("[%s] %-14s %5.1fs  booted=%s crashed=%s" % (status, "brs-sim", time.time() - t0, booted, crashed))
     if status != "PASS":
         print(tail(out))
-    return "brs-sim", status, time.time() - t0, r.returncode
+    subprocess.run([PY, "tools/package.py"], cwd=ROOT, capture_output=True, timeout=240)
+    return "brs-sim", status, time.time() - t0, 0 if status == "PASS" else 1
 
 
 def main():

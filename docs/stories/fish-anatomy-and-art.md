@@ -13,6 +13,12 @@ generates `source/fish_art_table.brs` (22 rows) and `main.brs` loads cell facts
 from it with a loud bitmap-equality check - runtime path/cell inference removed.
 Offline equivalence proven 22/22 against shipped zip bytes. Status = Verification
 until the sim/deploy witness round closes it (first device delta since v0.25.29).
+CRASH FOUND & FIXED 2026-11-20 by the human's sim run: `main.brs` called
+`fishArtTable().LookupOne(...)` — a method the generated table never had; splash
+hung the channel. Fixed with a portable `fishArtRow()` helper (DoesExist +
+index; brs-node's 1-arg `lookup` is not the Roku 2-arg one — measured). Sim now
+boots all 22 species art jobs clean; check_all's brs-sim stage upgraded to
+witness the --sim package boot (was silently N/A forever). DECISION-LOG 2026-11-20.
 
 ### Current evidence
 

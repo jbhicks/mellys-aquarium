@@ -147,6 +147,15 @@ function frameRegions(bm as object, frames as integer, bw as integer, bh as inte
     return regs
 end function
 
+' Table lookup for the generated fish_art_table.brs: a data-only AA literal;
+' DoesExist + index works on real Roku and brs-node alike (2-arg lookup does
+' not). Returns the row {fw,fh} or invalid for a missing stem (held out LOUD).
+function fishArtRow(file as string) as dynamic
+    t = fishArtTable()
+    if t.DoesExist(file) then return t[file]
+    return invalid
+end function
+
 ' Start building an art set for catalog entry cat at the current light.
 function newArtJob(ctx as object, cat as object, replaces as dynamic) as object
     return {
@@ -174,7 +183,7 @@ function artJobStep(ctx as object, job as object) as boolean
         ' fish_art_table.brs, not from bitmap inference. The equality check keeps
         ' the table honest against the bytes actually loaded; a missing row holds
         ' the species out LOUD (one species short beats a mis-sized sprite).
-        e = fishArtTable().LookupOne(job.cat.file, invalid)
+        e = fishArtRow(job.cat.file)
         if e = invalid then
             print "[aquarium] fish art: NO TABLE ROW for "; job.cat.file; " - regenerating table? species held out"
             job.failed = true

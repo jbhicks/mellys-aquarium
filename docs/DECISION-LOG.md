@@ -2952,3 +2952,32 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   probe byte-for-byte. Zero device bytes; gates unchanged 11/11.
 - BAKE-02's residual OPEN clause is thus closed: the BAKE source choice is now
   enforced by loader law + ledger + a byte-level proof of consumed GLB bytes.
+
+## 2026-11-20 — USER-FOUND CRASH FIXED: the pending device delta crashed the sim boot (LookupOne never existed)
+
+- Symptom (human report): local brs-node sim stuck on splash. Diagnosis: the
+  zip (built 00:47, the 4-file FISH-ART-01 delta) crashes at main.brs(177):
+  "Function Call Operator ( ) attempted on non-function" — `fishArtTable().
+  LookupOne(...)` called a method the GENERATED table never had (the emitter
+  emits a data-only AA; LookupOne existed nowhere in the repo). Splash shows,
+  scene builds, first art job kills the channel.
+- Why silent: brs-node could never boot the PRODUCTION zip (screensaver-only,
+  "No entry point" -> check_all's brs-sim stage reported N/A and PASSed the
+  suite). The FISH-ART-01 witness was offline equivalence (22/22 cells) —
+  the runtime path itself had never executed until the human ran it. Textbook
+  silent-green; the human rig run was the real gate.
+- FIX (source/main.brs, inside the already-pending delta — file set unchanged,
+  deploy still awaits the human word): helper fishArtRow(file) using
+  DoesExist + index (brs-node's roAssociativeArray.lookup takes ONE arg, so
+  the 2-arg Lookup is NOT portable — measured this session; Roku hardware
+  Lookup(key, fallback) differs from the simulator's). Missing row still holds
+  the species out LOUD exactly as slice 3 intended.
+- VERDICT (rig): sim boots clean through all art jobs — zero NO TABLE ROW /
+  TABLE/BYTES CONFLICT / load failures; 40 s later the frame shows schools,
+  cruiser, angles over the full reef (screenshot). check_all --full re-run with
+  the upgraded gate (see below) before commit.
+- GATE UPGRADE (tools/check_all.py): brs-sim now witnesses the --sim PACKAGE
+  (package.py --sim, sim_entry.brs) and PASSES only on a visible
+  "[aquarium] v" boot line with no EXIT_BRIGHTSCRIPT_CRASH / no-entry-point;
+  production zip rebuilt afterwards so dist/ keeps exact production bytes.
+  A screensaver-only repo without sim_entry.brs still reports N/A honestly.
