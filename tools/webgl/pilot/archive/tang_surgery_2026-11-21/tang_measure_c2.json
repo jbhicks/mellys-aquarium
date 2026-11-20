@@ -1,0 +1,46 @@
+[
+ {
+  "name": "specimen A.triostegus",
+  "axis": [
+   "z",
+   "y"
+  ],
+  "flip": true,
+  "snout25": [
+   0.206,
+   0.431,
+   0.575,
+   0.707,
+   0.8
+  ],
+  "maxheight": 0.984,
+  "x_at_maxh": 0.36,
+  "dorsal_origin": 0.14,
+  "anal_origin": 0.32,
+  "peduncle": 0.353,
+  "secs": 5.2,
+  "nverts": 3122978
+ },
+ {
+  "name": "achilles_c2",
+  "axis": [
+   "y",
+   "z"
+  ],
+  "flip": false,
+  "snout25": [
+   0.143,
+   0.208,
+   0.329,
+   0.607,
+   0.759
+  ],
+  "maxheight": 0.995,
+  "x_at_maxh": 0.44,
+  "dorsal_origin": 0.17,
+  "anal_origin": 0.27,
+  "peduncle": 0.362,
+  "secs": 1.1,
+  "nverts": 539548
+ }
+]

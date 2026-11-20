@@ -3150,3 +3150,19 @@ Acanthurus-not-Zebrasoma) logged; scope = family anatomy. Correction recipe for
 the loft surgery recorded in the story doc; anal origin and peduncle already
 match and stay untouched. **Awaiting human eye verdict on the chart before any
 loft surgery** (eye-pick gate).
+
+## 2026-11-21 — Tang head surgery C1-C3 HELD at the correction-loop cap; method change proposed
+Recipe-approved loft surgery ran on the achilles bake-source (worst wedge).
+All three candidates moved every metric the right way (C3: snout-bin heights
+~2x, dorsal-fin origin 0.24 -> 0.17 L, anal held at 0.29), but the render is a
+visual REGRESSION: the symmetric column-widen swells the mouth tip, where the
+real tang has a SMALL mouth behind a steep convex ramp — the chart made the
+target geometry legible (black curve converges at the tip; ours balloons). The
+planar-projected eye smears because geometry moved out from under un-refilmed
+skin (expected pre-refilm). Two materially different attempts done (C1
+top-lift: undershot; C2/C3 column-widen: wrong shape at the tip) -> loop cap
+reached, tuning stops. Proposed third path is a METHOD change, not a re-tune:
+freeze x<0.04 (small mouth) and follow the specimen's ABSOLUTE per-column
+top/bot curves, then re-film skin per pipeline law. Evidence:
+`tools/webgl/pilot/archive/tang_surgery_2026-11-21/` (A/B render + chart).
+Awaiting human go/no-go on the method change vs parking tangs for direct-2D.

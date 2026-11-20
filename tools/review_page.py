@@ -121,9 +121,9 @@ def scan_docs():
 
 
 CURATED = [
-    ("tang-sweep", "Tang family: specimen MEASURED — snout-profile chart awaits your eye-pick (loft surgery is next)",
-     "FLMNH Acanthurus triostegus scan (UF:FISH:4456) measured vs our three tangs (chart = snout profile, all four overlaid; full table in the story doc). Both complaints confirmed on numbers: the real snout blunts to ~58% of body depth by 8% length — ours take 13-16% (achilles worst); and the real dorsal-fin origin is at 0.14 L, forward of ours (0.19-0.24), with the eye at ~0.10 L low on a convex forehead ramp — the fin lands ABOVE the eye on a real tang, beside it on ours. Correction recipe (head ramp convex by 0.08 L; dorsal origin to 0.14-0.16; max depth forward to 0.36; anal + peduncle already match, untouched) is drafted pending your eye verdict on the chart.",
-     "tang_snout_profile.png snout_photo.png round3_tang_headloft_montage.png",
+    ("tang-sweep", "Tang head surgery C1-C3: right numbers, wrong LOOK — method-change go/no-go is yours",
+     "FLMNH Acanthurus triostegus scan (UF:FISH:4456) measured vs our three tangs (chart = snout profile, all four overlaid; full table in the story doc). Both complaints confirmed on numbers: the real snout blunts to ~58% of body depth by 8% length — ours take 13-16% (achilles worst); and the real dorsal-fin origin is at 0.14 L, forward of ours (0.19-0.24), with the eye at ~0.10 L low on a convex forehead ramp — the fin lands ABOVE the eye on a real tang, beside it on ours. Correction recipe (head ramp convex by 0.08 L; dorsal origin to 0.14-0.16; max depth forward to 0.36; anal + peduncle already match, untouched) is drafted and you approved it. First candidates (achilles, bake source) moved every metric toward the target — bluntness ~2x, dorsal origin 0.24->0.17 L — but READ WRONG (see A/B): the column-widen swells the mouth tip, while the real fish has a SMALL mouth behind a steep ramp (chart). Correction-loop cap reached; proposed fix is a method change (freeze the tip, follow the specimen's absolute curves per column, re-film skin), not a re-tune. GO/NO-GO, or park tangs for direct-2D.",
+     "tang_shot_ab.png tang_snout_c3.png",
      "DECISION-LOG 2026-11-21"),
     ("achilles-sail", "Achilles LOD: paler sail membrane — STILL YOUR CALL",
      "Not covered by the face decision: fleet-wide re-export is stopped on this call — accept the paler sail render from the 15%-flag envelope-ridge LOD, or keep the current live LOD?",
@@ -163,6 +163,8 @@ EXTRA_PATHS = {
     "snout_photo.png": "tang-face/snout_photo.png",
     "snout_shipped.png": "tang-face/snout_shipped.png",
     "tang_snout_profile.png": "archive/tang_anatomy_2026-11-21/tang_snout_profile_2026-11-21.png",
+    "tang_shot_ab.png": "archive/tang_surgery_2026-11-21/shot_ab.png",
+    "tang_snout_c3.png": "archive/tang_surgery_2026-11-21/tang_snout_c3_2026-11-21.png",
     "lobe-candidate.png": "reef-audit/lobe-candidate.png",
     "garden_eel_hassi_Zerpe_CC-BY2.jpg": "refs/garden_eel_hassi_Zerpe_CC-BY2.jpg",
     "garden_eel_hassi_Sonse_CC-BY2.jpg": "refs/garden_eel_hassi_Sonse_CC-BY2.jpg",
