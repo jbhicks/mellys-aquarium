@@ -1988,3 +1988,19 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   fins give it vertices. Flag law closed; motion law owns the rest.
 - No production bytes touched (export-side classification + pilot tool; no
   re-export promoted). Device delta still exactly the 4 authorized files.
+
+## 2026-11-20 — REEF-03 species-pigment open question CLOSED by adopted evidence (no art change)
+
+- Batch 3 named an art question: fan_med capture's orange/yellow pigment "vs the
+  adopted Gorgonia olive/plum law". Resolved from ALREADY-ADOPTED references,
+  measured today: we hold TWO fan references in `tools/reef-photo/ref/` —
+  (1) Gorgonia ventalina (CC BY 4.0) olive/plum, and (2) NOAA EX2204 *Nicella*
+  colony (PD) — tan/brown/olive deep-sea fans, vivid px warm share 0.354,
+  exactly the fan_med scan's own family (olive 118,131,108 + yellow
+  180,175,88 + orange 213,90,47; the capture even carries its own violet
+  family 142,107,136 echoing Gorgonia).
+- DECISION: keep the scan's own pigment. The reef legitimately hosts two fan
+  species; each is now law-backed by a reference we already adopted (kit
+  coralFan -> Gorgonia law; fan_med scan -> Nicella-family law). Retoning the
+  scan toward Gorgonia would have made two on-screen fans identical and had no
+  reference authority. No bytes changed; story row updated to closed.

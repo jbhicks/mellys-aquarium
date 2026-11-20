@@ -110,9 +110,11 @@ named batch 3 = the scan's near-black tank pigment vs the adopted photo law.
 BATCH 3 SHIPPED 2026-11-20: the black was a capture-residue all-zero COLOR_0
 x auto-vertexColors vetoing the (alive, orange/plum/olive) textures — one-line
 tuneScanMaterial fix; rig A/B x2.50 on paired branch pixels, in-page census:
-only the 7 fan_med groups flip (`shots/REEF03_fanmed_tone_AB.png`). OPEN art
-question stays: this capture's own pigment law vs the Gorgonia olive/plum
-species choice — above a bug fix, deliberate decision needed.
+only the 7 fan_med groups flip (`shots/REEF03_fanmed_tone_AB.png`). Art
+question CLOSED 2026-11-20 by adopted evidence: the reef hosts TWO lawful fan
+species — kit coralFan follows the Gorgonia olive/plum law, the fan_med scan
+follows the adopted NOAA PD *Nicella* tan/olive law (DECISION-LOG; measured
+families match). Kept as-is; no bytes to change.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
