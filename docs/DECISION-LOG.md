@@ -2019,3 +2019,21 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   grade via studio_glb_map reading main.js directly (filename law). No drift
   defect; the apparent mismatches are species-stem vs fish-id keying, handled
   by construction. check_all C1-C6 stay the authority.
+
+## 2026-11-20 — LIFE-01 source intake: first bake-safe eel references adopted; blocker NARROWED (not cleared)
+
+- Commons search over garden-eel filenames yielded the whole legal pool: most
+  Heteroconger files are BY-SA (reference-only by the adoption law). Adopted
+  the two bake-safe (CC BY 2.0, license+byte-size verified via the Commons API
+  same-day) with measured usage grades (CREDITS lines written):
+  Zerpe head-on = PIGMENT law (neutral spotted skin, yellow eye-ring) — but
+  head-on, cannot drive a lateral loft; Sonse colony = BEHAVIOR/spacing law
+  (peek heights, colony geometry) — but actinic tank light, void for tone
+  (sand mean (151,168,223) measured).
+- The procedural-placeholder rejection's root need — a clean LATERAL full-body
+  subject for loft/film with burrow contact handled separately — is NOT yet in
+  the set. LIFE-01 stays Blocked, now narrowed to exactly "one bake-safe clean
+  lateral Hassi" (candidates left in the pool are BY-SA -> would be
+  reference-only; PD hits are a different species, H. luteolus). Decision to
+  revisit when either the human-browser pass finds NOAA/aquarium laterals or
+  the species choice flips to luteolus (PD lateral available then).
