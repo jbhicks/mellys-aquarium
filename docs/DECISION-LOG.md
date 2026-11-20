@@ -1859,3 +1859,31 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   Gorgonia law (olive/plum) — that species-choice question is art work above
   this fix's scope and stays open on the story.
 - Device bytes: none (studio scan; scenery bake promotion is a separate gate).
+
+## 2026-11-20 — FISH-ART-06 anthias art round: sources adopted, PIGMENT LAW measured, source FAILS the keyability gate (named, not forced)
+
+- **Adoption #3 (bake-safe, license-size verified vs the Commons API same-day):**
+  PD *Thurner Hof* female lateral (1821x1037) + two CC BY 4.0 IFREMER/Paillet
+  colony scenes (4000x3000) into `tools/fish-photo/delit/`, CREDITS lines
+  written. Delso colony shot stays reference-only (BY-SA) as adopted.
+- **The stage-7 "anthias WASHED" suspicion is REAL, and now quantified against
+  a clean pigment law:** PD body pixels meanRGB (187,137,53) meanLum 142,
+  orange/yellow families .75/.85, purple-family .002 (the cheek stripe + eye —
+  real anatomy, matches the photo). Current embedded skin: body meanRGB
+  (162,141,115) — SAME luminance (143) but B channel 115 vs the photo's 53:
+  the wash is a blue overload (scene light baked in), not exposure. The
+  direction is the certified-tone tool's law; the PD photo is the reference
+  the retone is allowed to chase (reference use of BY 4.0/PD is bake-safe law).
+- **Keyability gate (early-evidence law, attempt 1): the PD photo FAILS as a
+  re-film source** — prep_fish_skin on the full frame and on a hand-cropped
+  single-fish crop both keep large reef-background regions (background is
+  coral, not solid color; fish hue touches coral hue; 3/4 head-up pose means
+  the silhouette does not match the GLB's authored lateral either). Correct
+  use = tone/anatomy reference, not a film source. No second forced attempt
+  (correction-loop law; same conclusion the de-lit arc already printed for
+  complex-background sources).
+- **Next named step (not started):** certified-tone retone of the CURRENT
+  anthias GLB skin toward the measured PD law (no re-film, no new source
+  needed) -> rig stage-7 A/B -> fish_gate + fleet legend if promoted. Device
+  bytes stay untouched until the promotion gate (candidate path only, per the
+  standing authorization).
