@@ -2904,3 +2904,29 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   recorded as measured fact, not a defect. The FISH-MOVE-02 remaining clauses
   are the posture-ART lanes (pilot filmed, gates PASS 2026-11-20; fleet batch
   behind the human eye gate, device integration behind the human word).
+
+## 2026-11-20 PLAN GATE — BAKE-02 residual clause: byte-level GLB-provenance gate
+
+- Root cause: a film round consumes the GLB chosen by the loader law
+  (BAKE_GLB wins over the live LOD, main.js L1129-1134) and the ledger records
+  ids/sheet hashes, but NOTHING proves which GLB BYTES the round actually
+  consumed — the manifest hash is of the on-disk live file, the bake source can
+  lawfully differ (yellow: yellow_tang.glb vs live yellow_tang_webgl.glb).
+- Shape (smallest complete): (1) new pilot/bake_glb_provenance.py — open the
+  real ?bake= page, capture the network RESPONSE bytes of the fish GLB
+  fetches, sha256 them in python, report consumed URL + sha; (2) fleet_film_run
+  gets a few-line response hook so every future round self-records
+  consumed-glb {url, sha256} into its row. Studio lane; zero device bytes.
+- Pre-set rules:
+  G1 the bake fish's GLB is the FIRST .glb response of the page (code order:
+     the BAKE_ID branch awaits before the fleet builds); the probe verifies the
+     first response path is under /tools/fish-3d/ (a reef GLB first = refine
+     filter by directory, log if it happens; not a fish defect).
+  G2 consumed sha256 == sha256 of the on-disk file at that URL (serve is
+     no-store, so this proves the recorded hash is THE bytes, not a sibling).
+  G3 cross-check vs manifest: if the consumed URL equals the species
+     studio.glb_live, require equality with glb_live_sha256; a differing URL is
+     a lawful bake-source split -> url+sha recorded explicitly, never silent.
+  G4 verification = one real fleet_film_run round (yellow) whose row now carries
+     the consumed-glb proof matching the probe's independent capture.
+  Cap: two failed attempts -> report evidence, do not stack heuristics.
