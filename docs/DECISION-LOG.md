@@ -1654,3 +1654,30 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   named for REEF-07). Tool kept STATUS:REJECTED-in-header; the PD specimen
   stays structure-donor-only.
 - No promotion, no fleet/production bytes; check_all unaffected.
+
+## 2026-11-20 — story sweep: FISH-ART-02 fin census, LIB-01 foundation, REEF sources
+
+- **FISH-ART-02 (fin attributes):** ran `fish_fin_coverage.py` fleet-wide — all
+  23 pipeline GLBs pass (coverage in (0,0.5), 10/10 injected uniforms wired).
+  Named the low-coverage tail honestly: `raccoon_butterfly_v2` carries 366
+  fin-flagged vertices (0.05%) — but the manifest `studio.glb_live` pins the
+  runtime file to the non-v2 GLB (2.27%), so the orphan is not a live path; a
+  census of unused v2 siblings is logged as the cheap follow-up. The
+  0.9-1.7% class (ornate, stripebelly_puffer, humuhumu_webgl) reported. Region
+  classification + sail-on-body clauses stay open M0 (needs real fin masks, not
+  a measurement gap) — no code change made on the story's own say-so.
+- **LIB-01:** recorded that FISH-ART-01 slices 1-3 already ship its manifest
+  foundation (schema, IDs, paths, cell/pose counts, SHA-256 + C1-C6 drift gates);
+  still Blocked for the RAM-tier clauses (needs measured device data + scenery/
+  depth variants). Story status note added, not flipped.
+- **ART-SOURCING adoption #2 (commit `0e4064e`):** 4 reef/sand photos into
+  `tools/reef-photo/ref/` — NOAA PD *Nicella* hero fan + PD *Pavona* plate,
+  CC BY 4.0 *Gorgonia ventalina*, CC BY 2.0 aragonite sand. Licenses verified
+  same-day via the Commons API (`iiprop=extmetadata|size`: license name, author,
+  size each equal to the downloaded bytes) and the NOAA media page credit line.
+  Feeds REEF-03 (first bake-safe fan material source — AI key not required) and
+  REEF-07 (first bake-safe substrate grain; the capture clause stays open).
+  Zero production bytes; CREDITS lines + ref/README usage law shipped.
+- **check_all 11/11** throughout; device-path delta vs deployed v0.25.29 remains
+  exactly the 4 human-authorized files (all art intake this session was to
+  Git-ignored/reference paths, no runtime bytes touched).

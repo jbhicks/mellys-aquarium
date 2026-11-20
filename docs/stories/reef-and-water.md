@@ -95,7 +95,11 @@ replacement is simulator-verified in the v0.25.18 source baseline with device
 deployment pending. **Scan de-light clause shipped in the WebGL studio
 2026-11-19** (mip-normalised luma de-light + albedo-as-height removed;
 measured, DECISION-LOG). Hero-asset replacement of low-fidelity pieces
-remains — art-class work needing its own small batches.
+remains — art-class work needing its own small batches. MATERIAL SOURCES
+ADOPTED 2026-11-20 (`tools/reef-photo/ref/`, licenses verified): NOAA PD
+*Nicella* hero fan (3840×2160) + PD *Pavona* plate + CC BY 4.0 *Gorgonia
+ventalina* — fan silhouette and pigment refs are now bake-safe, so the
+hero-replacement batch can start without the AI key.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
@@ -503,6 +507,10 @@ composite.
 **Priority/status:** M2 / Blocked-on-source (both clauses, 2026-11-19): asset
 rejected as seabed (clause-1 verdict) AND as hero boulder (pivot verdict);
 needs a re-capture (floor: flat slab; boulder: closed exterior).
+SOURCE UPDATE 2026-11-20: the texture-side input is no longer AI/capture-only —
+`tools/reef-photo/ref/sand_aragonite_StJohn_CC-BY2.jpg` (3008×2000, CC BY 2.0,
+bake-safe, license verified) is adopted as biogenic-sand grain reference for
+whichever substrate route ships; the GLB capture clause stays open.
 
 The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
 (28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one
