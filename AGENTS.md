@@ -119,6 +119,13 @@ agent returns, re-establish slots per `coord/README.md` §2 and re-run the
 INCIDENTS #6 artifact copy into the new tree. A worktree contains only
 tracked files; git-ignored build artifacts live in this tree alone.
 
+## Git publishing (human instruction 2026-11-20)
+
+- **Push `main` at completed features.** When a feature/arc closes — evidence
+  committed, gates green — fast-forward-push `origin main`. This is publish
+  only: it never substitutes for the separate deploy word. Force-pushes,
+  non-ff pushes, and pushing `wip/`/`eval/` branches stay human decisions.
+
 ## Relevant docs
 
 - `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
