@@ -107,6 +107,12 @@ is the sparsest on-screen family WITH measured headroom to refine — BATCH 2
 SHIPPED 2026-11-20: refined 44,998 -> 71,998 faces (72k target, 0.95x-source
 cap), gate shows 2,269 fpk = off the NEEDS list (`shots/REEF03_fanmed_AB.png`);
 named batch 3 = the scan's near-black tank pigment vs the adopted photo law.
+BATCH 3 SHIPPED 2026-11-20: the black was a capture-residue all-zero COLOR_0
+x auto-vertexColors vetoing the (alive, orange/plum/olive) textures — one-line
+tuneScanMaterial fix; rig A/B x2.50 on paired branch pixels, in-page census:
+only the 7 fan_med groups flip (`shots/REEF03_fanmed_tone_AB.png`). OPEN art
+question stays: this capture's own pigment law vs the Gorgonia olive/plum
+species choice — above a bug fix, deliberate decision needed.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
