@@ -1,0 +1,485 @@
+== topology ==
+achilles_tang.glb            PASS  tris  993280  trunk tris 869582 | thick-rays: 60% in, 1% odd-parity | (context: vert 13% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang.preenvlaw.glb  PASS  tris  993280  trunk tris 869588 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_m1.glb         PASS  tris  993280  trunk tris 869588 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_uvfix.glb      PASS  tris  993280  trunk tris 869588 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_v2.glb         PASS  tris 1447788  trunk tris 1272747 | thick-rays: 56% in, 1% odd-parity | (context: vert 0% odd, boundary 2%); diffuse median lum 20; COLOR_0 red range 0.000..1.000
+achilles_tang_webgl.glb      PASS  tris  993280  trunk tris 869543 | thick-rays: 60% in, 1% odd-parity | (context: vert 13% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_webgl.preenvlaw.glb PASS  tris  993280  trunk tris 869517 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_webgl.undec.glb PASS  tris  993280  trunk tris 869517 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+achilles_tang_webgl_uvfix.glb PASS  tris  993280  trunk tris 869517 | thick-rays: 65% in, 1% odd-parity | (context: vert 15% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+anthias.glb                  PASS  tris  192118  trunk tris 168764 | thick-rays: 56% in, 0% odd-parity | (context: vert 21% odd, boundary 80%); diffuse median lum 139; COLOR_0 red range 0.000..1.000
+anthias_v2.glb               PASS  tris 1498010  trunk tris 1317498 | thick-rays: 51% in, 0% odd-parity | (context: vert 9% odd, boundary 2%); diffuse median lum 53; COLOR_0 red range 0.000..1.000
+cleaner_wrasse.glb           PASS  tris  394250  trunk tris 346812 | thick-rays: 79% in, 0% odd-parity | (context: vert 29% odd, boundary 79%); diffuse median lum 83; COLOR_0 red range 0.000..1.000
+convict_tang.glb             PASS  tris  993280  trunk tris 869588 | thick-rays: 63% in, 2% odd-parity | (context: vert 17% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+convict_tang_m1.glb          PASS  tris  993280  trunk tris 869588 | thick-rays: 63% in, 2% odd-parity | (context: vert 17% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+convict_tang_v2.glb          PASS  tris 1456770  trunk tris 1279048 | thick-rays: 66% in, 1% odd-parity | (context: vert 6% odd, boundary 2%); diffuse median lum 172; COLOR_0 red range 0.000..1.000
+convict_tang_webgl.glb       PASS  tris  993280  trunk tris 869517 | thick-rays: 63% in, 2% odd-parity | (context: vert 17% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+convict_tang_webgl.undec.glb PASS  tris  993280  trunk tris 869517 | thick-rays: 63% in, 2% odd-parity | (context: vert 17% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+garibaldi_damselfish_v2.glb  PASS  tris 1488610  trunk tris 1309764 | thick-rays: 66% in, 0% odd-parity | (context: vert 18% odd, boundary 2%); diffuse median lum 114; COLOR_0 red range 0.000..1.000
+green_chromis_v2.glb         PASS  tris 1397964  trunk tris 1231904 | thick-rays: 63% in, 0% odd-parity | (context: vert 4% odd, boundary 2%); diffuse median lum 157; COLOR_0 red range 0.000..1.000
+hawaiian_sergeant_v2.glb     PASS  tris 1410238  trunk tris 1239104 | thick-rays: 68% in, 1% odd-parity | (context: vert 19% odd, boundary 2%); diffuse median lum 167; COLOR_0 red range 0.000..1.000
+humuhumu.glb                 PASS  tris   72436  trunk tris 63612 | thick-rays: 75% in, 0% odd-parity | (context: vert 41% odd, boundary 80%); diffuse median lum 122; COLOR_0 red range 0.000..1.000
+humuhumu_v2.glb              PASS  tris 1477706  trunk tris 1298518 | thick-rays: 63% in, 1% odd-parity | (context: vert 6% odd, boundary 2%); diffuse median lum 121; COLOR_0 red range 0.000..1.000
+humuhumu_webgl.glb           PASS  tris   72436  trunk tris 63612 | thick-rays: 75% in, 0% odd-parity | (context: vert 41% odd, boundary 80%); diffuse median lum 122; COLOR_0 red range 0.000..1.000
+humuhumu_webgl_noflip_test.glb PASS  tris   15000  trunk tris 13011 | thick-rays: 70% in, 8% odd-parity | (context: vert 32% odd, boundary 52%); diffuse median lum 121; COLOR_0 red range 0.000..0.000
+mandarin_fish_v2.glb         PASS  tris 1498638  trunk tris 1316445 | thick-rays: 61% in, 0% odd-parity | (context: vert 5% odd, boundary 2%); diffuse median lum 93; COLOR_0 red range 0.000..1.000
+moorish_idol.glb             PASS  tris  298142  trunk tris 262344 | thick-rays: 60% in, 0% odd-parity | (context: vert 16% odd, boundary 80%); diffuse median lum 59; COLOR_0 red range 0.000..1.000
+moorish_idol_v2.glb          PASS  tris 1492826  trunk tris 1312378 | thick-rays: 56% in, 1% odd-parity | (context: vert 6% odd, boundary 2%); diffuse median lum 100; COLOR_0 red range 0.000..1.000
+ornate_butterfly.glb         PASS  tris  421702  trunk tris 370136 | thick-rays: 78% in, 0% odd-parity | (context: vert 21% odd, boundary 80%); diffuse median lum 178; COLOR_0 red range 0.000..1.000
+ornate_butterfly_v2.glb      PASS  tris 1493738  trunk tris 1312417 | thick-rays: 71% in, 0% odd-parity | (context: vert 19% odd, boundary 2%); diffuse median lum 179; COLOR_0 red range 0.000..1.000
+pacific_blue_tang_v2.glb     PASS  tris 1496336  trunk tris 1315025 | thick-rays: 66% in, 1% odd-parity | (context: vert 11% odd, boundary 2%); diffuse median lum 74; COLOR_0 red range 0.000..1.000
+parrotfish.glb               PASS  tris   40530  trunk tris 35620 | thick-rays: 65% in, 0% odd-parity | (context: vert 30% odd, boundary 4%); diffuse median lum 133; COLOR_0 red range 0.000..1.000
+parrotfish_v2.glb            PASS  tris 1494885  trunk tris 1313717 | thick-rays: 67% in, 0% odd-parity | (context: vert 17% odd, boundary 1%); diffuse median lum 111; COLOR_0 red range 0.000..1.000
+queen_angelfish_v2.glb       PASS  tris 1491397  trunk tris 1311844 | thick-rays: 68% in, 1% odd-parity | (context: vert 23% odd, boundary 2%); diffuse median lum 117; COLOR_0 red range 0.000..1.000
+raccoon_butterfly.glb        PASS  tris  371098  trunk tris 326016 | thick-rays: 76% in, 0% odd-parity | (context: vert 27% odd, boundary 80%); diffuse median lum 130; COLOR_0 red range 0.000..1.000
+raccoon_butterfly_v2.glb     PASS  tris 1422402  trunk tris 1251397 | thick-rays: 68% in, 1% odd-parity | (context: vert 14% odd, boundary 2%); diffuse median lum 63; COLOR_0 red range 0.000..1.000
+saddle_wrasse.glb            PASS  tris  365042  trunk tris 321160 | thick-rays: 72% in, 0% odd-parity | (context: vert 24% odd, boundary 80%); diffuse median lum 110; COLOR_0 red range 0.000..1.000
+spotfin.glb                  PASS  tris   97002  trunk tris 85296 | thick-rays: 69% in, 0% odd-parity | (context: vert 31% odd, boundary 80%); diffuse median lum 170; COLOR_0 red range 0.000..1.000
+spotfin_v24.glb              PASS  tris   97002  trunk tris 85296 | thick-rays: 69% in, 0% odd-parity | (context: vert 31% odd, boundary 80%); diffuse median lum 170; COLOR_0 red range 0.000..1.000
+stripebelly_puffer.glb       PASS  tris  333682  trunk tris 292936 | thick-rays: 73% in, 0% odd-parity | (context: vert 29% odd, boundary 80%); diffuse median lum 104; COLOR_0 red range 0.000..1.000
+yellow_tang.glb              PASS  tris  993280  trunk tris 869588 | thick-rays: 63% in, 1% odd-parity | (context: vert 15% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+yellow_tang_premorph_webgl.glb PASS  tris   48000  trunk tris 41789 | thick-rays: 65% in, 2% odd-parity | (context: vert 16% odd, boundary 2%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+yellow_tang_snoutv1.glb      PASS  tris  993280  trunk tris 869588 | thick-rays: 63% in, 1% odd-parity | (context: vert 15% odd, boundary 5%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+yellow_tang_snoutv1_webgl.glb PASS  tris   47999  trunk tris 41104 | thick-rays: 68% in, 2% odd-parity | (context: vert 16% odd, boundary 39%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+yellow_tang_v2.glb           PASS  tris 1411700  trunk tris 1239463 | thick-rays: 62% in, 1% odd-parity | (context: vert 8% odd, boundary 2%); diffuse median lum 165; COLOR_0 red range 0.000..1.000
+yellow_tang_webgl.glb        PASS  tris  993280  trunk tris 869508 | thick-rays: 63% in, 1% odd-parity | (context: vert 15% odd, boundary 6%); diffuse median lum 164; COLOR_0 red range 0.000..1.000
+
+topology gate: OK
+--> 75.9s
+== finattr ==
+fin coverage + uniform wiring | 29 studio-mapped files
+  tools/fish-3d/build/gltf/achilles_tang_v2.glb        PIPELINE ok   fins   7891/741254 (1.06%) R 0.000..1.000
+  tools/fish-3d/build/gltf/achilles_tang_webgl.glb     PIPELINE ok   fins  83571/539508 (15.49%) R 0.000..1.000
+  tools/fish-3d/build/gltf/anthias.glb                 PIPELINE ok   fins  43260/383868 (11.27%) R 0.000..1.000
+  tools/fish-3d/build/gltf/anthias_v2.glb              PIPELINE ok   fins  88591/767947 (11.54%) R 0.000..1.000
+  tools/fish-3d/build/gltf/cleaner_wrasse.glb          PIPELINE ok   fins   6274/764610 (0.82%) R 0.000..1.000
+  tools/fish-3d/build/gltf/convict_tang_v2.glb         PIPELINE ok   fins  78633/745871 (10.54%) R 0.000..1.000
+  tools/fish-3d/build/gltf/convict_tang_webgl.glb      PIPELINE ok   fins  14438/539777 (2.67%) R 0.000..1.000
+  tools/fish-3d/build/gltf/garibaldi_damselfish_v2.glb PIPELINE ok   fins  42818/763094 (5.61%) R 0.000..1.000
+  tools/fish-3d/build/gltf/green_chromis_v2.glb        PIPELINE ok   fins  56403/719821 (7.84%) R 0.000..1.000
+  tools/fish-3d/build/gltf/hawaiian_sergeant_v2.glb    PIPELINE ok   fins  39505/721668 (5.47%) R 0.000..1.000
+  tools/fish-3d/build/gltf/humuhumu_v2.glb             PIPELINE ok   fins  84001/755960 (11.11%) R 0.000..1.000
+  tools/fish-3d/build/gltf/humuhumu_webgl.glb          PIPELINE ok   fins   2434/144812 (1.68%) R 0.000..1.000
+  tools/fish-3d/build/gltf/mandarin_fish_v2.glb        PIPELINE ok   fins  72057/765907 (9.41%) R 0.000..1.000
+  tools/fish-3d/build/gltf/moorish_idol.glb            PIPELINE ok   fins  17174/593922 (2.89%) R 0.000..1.000
+  tools/fish-3d/build/gltf/moorish_idol_v2.glb         PIPELINE ok   fins  88772/764142 (11.62%) R 0.000..1.000
+  tools/fish-3d/build/gltf/ornate_butterfly.glb        PIPELINE ok   fins   7800/841810 (0.93%) R 0.000..1.000
+  tools/fish-3d/build/gltf/ornate_butterfly_v2.glb     PIPELINE ok   fins  60753/764593 (7.95%) R 0.000..1.000
+  tools/fish-3d/build/gltf/pacific_blue_tang_v2.glb    PIPELINE ok   fins  49269/765604 (6.44%) R 0.000..1.000
+  tools/fish-3d/build/gltf/parrotfish.glb              PIPELINE ok   fins   3890/ 21545 (18.06%) R 0.000..1.000
+  tools/fish-3d/build/gltf/parrotfish_v2.glb           PIPELINE ok   fins  85098/762398 (11.16%) R 0.000..1.000
+  tools/fish-3d/build/gltf/queen_angelfish_v2.glb      PIPELINE ok   fins 104323/766161 (13.62%) R 0.000..1.000
+  tools/fish-3d/build/gltf/raccoon_butterfly.glb       PIPELINE ok   fins  16811/741028 (2.27%) R 0.000..1.000
+  tools/fish-3d/build/gltf/raccoon_butterfly_v2.glb    PIPELINE ok   fins    366/727527 (0.05%) R 0.000..1.000
+  tools/fish-3d/build/gltf/saddle_wrasse.glb           PIPELINE ok   fins  16160/727358 (2.22%) R 0.000..1.000
+  tools/fish-3d/build/gltf/spotfin.glb                 PIPELINE ok   fins   6618/193780 (3.42%) R 0.000..1.000
+  tools/fish-3d/build/gltf/stripebelly_puffer.glb      PIPELINE ok   fins   7136/665432 (1.07%) R 0.000..1.000
+  tools/fish-3d/build/gltf/yellow_tang_v2.glb          PIPELINE ok   fins  35875/721427 (4.97%) R 0.000..1.000
+  tools/fish-3d/build/gltf/yellow_tang_webgl.glb       PIPELINE ok   fins  14438/539810 (2.67%) R 0.000..1.000
+  tools/fish-3d/models/copperband_butterflyfish.glb    RAW  (no COLOR_0; aFish synthesized by prepare())
+  WIRING ok: all 10 injected uniforms connected
+
+fin-attribute gate: OK
+--> 0.7s
+== axis ==
+geometry-derived nose direction and authored wave direction, per species, compared with spec.flip
+the renderer rule is main.js L519: the nose is the end with the SMALLER vertical cross-section
+yellow     yellow_tang_webgl.glb        COLOR_0   verts  539810  ext 12.81 x 8.93 x 4.96  nose  +Z  s@nose  0.09 s@tail  0.96  flip=False yawPI=False uFlip=False  consistent
+convict    convict_tang_v2.glb          COLOR_0   verts  745871  ext  0.99 x 0.45 x 0.43  nose  -Z  s@nose  0.05 s@tail  0.95  flip=False yawPI=False uFlip=False  consistent  [shape rule says nose -Z, authored s says +Z -> rule is the suspect here, not the flag]
+achilles   achilles_tang_webgl.glb      COLOR_0   verts  539508  ext 13.49 x 6.78 x 4.96  nose  +Z  s@nose  0.06 s@tail  0.96  flip=False yawPI=False uFlip=False  consistent
+humuhumu   humuhumu.glb                 COLOR_0   verts  144812  ext 11.89 x 5.80 x 1.99  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+parrot     parrotfish.glb               COLOR_0   verts   21545  ext  1.09 x 0.44 x 0.27  nose  +Z  s@nose  0.06 s@tail  0.95  flip=False yawPI=False uFlip=False  consistent
+moorish    moorish_idol_v2.glb          COLOR_0   verts  764142  ext  1.00 x 0.78 x 0.44  nose  +Z  s@nose  0.05 s@tail  0.93  flip=False yawPI=False uFlip=False  consistent
+raccoon    raccoon_butterfly.glb        COLOR_0   verts  741028  ext 11.97 x 9.81 x 2.16  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+ornate     ornate_butterfly_v2.glb      COLOR_0   verts  764593  ext  0.99 x 0.65 x 0.55  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+anthias    anthias.glb                  COLOR_0   verts  383868  ext 11.92 x 7.87 x 1.35  nose  +Z  s@nose  0.06 s@tail  0.93  flip=False yawPI=False uFlip=False  consistent
+pacific_blue_tang pacific_blue_tang_v2.glb     COLOR_0   verts  765604  ext  1.00 x 0.52 x 0.48  nose  -Z  s@nose  0.05 s@tail  0.95  flip=False yawPI=False uFlip=False  consistent  [shape rule says nose -Z, authored s says +Z -> rule is the suspect here, not the flag]
+green_chromis green_chromis_v2.glb         COLOR_0   verts  719821  ext  1.00 x 0.54 x 0.48  nose  +Z  s@nose  0.05 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+garibaldi_damselfish garibaldi_damselfish_v2.glb  COLOR_0   verts  763094  ext  1.00 x 0.68 x 0.45  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+mandarin_fish mandarin_fish_v2.glb         COLOR_0   verts  765907  ext  1.01 x 0.66 x 0.52  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+queen_angelfish queen_angelfish_v2.glb       COLOR_0   verts  766161  ext  0.99 x 0.58 x 0.49  nose  +Z  s@nose  0.06 s@tail  0.93  flip=False yawPI=False uFlip=False  consistent
+hawaiian_sergeant hawaiian_sergeant_v2.glb     COLOR_0   verts  721668  ext  0.99 x 0.43 x 0.40  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+butterfly  copperband_butterflyfish.glb raw       verts    2089  ext  2.00 x 1.53 x 1.27  nose  +Z  s@nose   n/a s@tail   n/a  flip=True  yawPI=False uFlip=False  UNSETTLED (see note)  [raw path: nose+s are set BY main.js, so this row cannot settle flip]
+spotfin    spotfin.glb                  COLOR_0   verts  193780  ext 11.82 x 7.96 x 1.70  nose  -Z  s@nose  0.06 s@tail  0.95  flip=False yawPI=False uFlip=False  consistent  [shape rule says nose -Z, authored s says +Z -> rule is the suspect here, not the flag]
+saddle     saddle_wrasse.glb            COLOR_0   verts  727358  ext 11.89 x 3.68 x 0.76  nose  +Z  s@nose  0.06 s@tail  0.92  flip=False yawPI=False uFlip=False  consistent
+puffer     stripebelly_puffer.glb       COLOR_0   verts  665432  ext 11.97 x 5.26 x 2.55  nose  -Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent  [shape rule says nose -Z, authored s says +Z -> rule is the suspect here, not the flag]
+cleaner    cleaner_wrasse.glb           COLOR_0   verts  764610  ext 11.97 x 3.02 x 0.53  nose  +Z  s@nose  0.06 s@tail  0.94  flip=False yawPI=False uFlip=False  consistent
+
+flag disagrees with the file: none
+flip drives two consumers: yaw (adds PI) and the shader wave (uFlip mirrors s). They must BOTH land
+the fish on its nose, and amplitude pow(s-0.16) means the fish travels toward s=0. What decides
+whether ONE boolean is enough is the CODE PATH, measured, not assumed:
+  COLOR_0 (authored s): s and geometry are independent facts of the file, so a species needing only
+    one is unfixable by this flag - but all nine measured here are nose-first, so flip must be off.
+  raw sculpt: main.js derives yaw AND synthesises s from the SAME cross-section rule, so when that
+    rule mis-finds the nose the error lands twice and one flag cancels both (butterfly). When the rule
+    is right, the flag is a bare double-correction (humuhumu, spotfin).
+So the flag is sufficient, but its correctness must be argued per path - never by reading flip alone.
+Raw rows are NOT judged here at all: pilot/raw_nose_anatomy.py settles them from thickness, which the
+renderer never measures, so that test cannot be circular.
+--> 1.3s
+== eyefacing ==
+achilles           eye u=0.92 (nose side right) s@eye 0.08  s@skin-nose-edge 0.07 s@tail-edge 0.95  -> OK
+achilles_tang      eye u=0.92 (nose side right) s@eye 0.08  s@skin-nose-edge 0.07 s@tail-edge 0.95  -> OK
+achilles_tang_v2   eye u=0.92 (nose side right) s@eye 0.09  s@skin-nose-edge 0.09 s@tail-edge 0.93  -> OK
+anthias            [emb] eye u=0.91 (nose side right) s@eye 0.09  s@skin-nose-edge 0.07 s@tail-edge 0.92  -> OK
+    (ocellus-law rejects outside head window: [(0.14, 170, 17.7), (0.1, 215, 18.1), (0.05, 307, 18.8), (0.23, 1121, 17.2)])
+anthias_v2         NO VERDICT (eye not found in skin)
+butterfly          SKIP (raw path: s is synthesised, argued by raw_nose_anatomy)
+    (ocellus-law rejects outside head window: [(0.33, 82, 9.5), (0.49, 39, 11.5)])
+cleaner            [emb] eye u=0.91 (nose side right) s@eye 0.10  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+    (ocellus-law rejects outside head window: [(0.22, 4470, 35.6)])
+convict            eye u=0.85 (nose side right) s@eye 0.15  s@skin-nose-edge 0.07 s@tail-edge 0.94  -> OK
+    (ocellus-law rejects outside head window: [(0.22, 4470, 35.6)])
+convict_tang       eye u=0.85 (nose side right) s@eye 0.16  s@skin-nose-edge 0.07 s@tail-edge 0.95  -> OK
+    (ocellus-law rejects outside head window: [(0.22, 4470, 35.6)])
+convict_tang_v2    eye u=0.85 (nose side right) s@eye 0.15  s@skin-nose-edge 0.07 s@tail-edge 0.94  -> OK
+copperband         SKIP (raw path: s is synthesised, argued by raw_nose_anatomy)
+garibaldi_damselfish eye u=0.90 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+garibaldi_damselfish_v2 eye u=0.90 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+green_chromis      eye u=0.89 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.92  -> OK
+green_chromis_v2   eye u=0.89 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.92  -> OK
+    (ocellus-law rejects outside head window: [(0.46, 11233, 13.1), (0.09, 1795, 21.2), (0.23, 174, 10.6)])
+hawaiian_sergeant  eye u=0.65 (nose side right) s@eye 0.35  s@skin-nose-edge 0.08 s@tail-edge 0.92  -> AMBIGUOUS
+    (ocellus-law rejects outside head window: [(0.46, 11233, 13.1), (0.09, 1795, 21.2), (0.23, 174, 10.6)])
+hawaiian_sergeant_v2 eye u=0.65 (nose side right) s@eye 0.35  s@skin-nose-edge 0.08 s@tail-edge 0.92  -> AMBIGUOUS
+humuhumu           eye u=0.73 (nose side right) s@eye 0.27  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> AMBIGUOUS
+humuhumu_v2        eye u=0.73 (nose side right) s@eye 0.27  s@skin-nose-edge 0.06 s@tail-edge 0.94  -> AMBIGUOUS
+mandarin_fish      eye u=0.89 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+mandarin_fish_v2   eye u=0.89 (nose side right) s@eye 0.11  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+    (ocellus-law rejects outside head window: [(0.13, 350, 9.7), (0.32, 163, 7.6)])
+moorish            eye u=0.72 (nose side right) s@eye 0.28  s@skin-nose-edge 0.07 s@tail-edge 0.92  -> AMBIGUOUS
+    (ocellus-law rejects outside head window: [(0.13, 350, 9.7), (0.32, 163, 7.6)])
+moorish_idol_v2    eye u=0.72 (nose side right) s@eye 0.28  s@skin-nose-edge 0.06 s@tail-edge 0.93  -> AMBIGUOUS
+ornate             NO VERDICT (eye not found in skin)
+ornate_butterfly_v2 NO VERDICT (eye not found in skin)
+    (ocellus-law rejects outside head window: [(0.22, 528, 16.3), (0.19, 208, 15.6), (0.29, 120, 17.3), (0.3, 120, 12.8), (0.32, 129, 14.9), (0.36, 116, 9.4)])
+pacific_blue_tang  eye u=0.87 (nose side right) s@eye 0.13  s@skin-nose-edge 0.07 s@tail-edge 0.94  -> OK
+    (ocellus-law rejects outside head window: [(0.22, 528, 16.3), (0.19, 208, 15.6), (0.29, 120, 17.3), (0.3, 120, 12.8), (0.32, 129, 14.9), (0.36, 116, 9.4)])
+pacific_blue_tang_v2 eye u=0.87 (nose side right) s@eye 0.13  s@skin-nose-edge 0.07 s@tail-edge 0.94  -> OK
+parrot             [emb] NO VERDICT (eye not found in skin)
+parrotfish         [emb] NO VERDICT (eye not found in skin)
+parrotfish_v2      NO VERDICT (eye not found in skin)
+    (ocellus-law rejects outside head window: [(0.61, 13330, 21.6), (0.56, 183, 11.7), (0.55, 151, 14.5), (0.53, 354, 11.7)])
+puffer             [emb] eye u=0.82 (nose side right) s@eye 0.18  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+    (ocellus-law rejects outside head window: [(0.31, 146, 12.8)])
+queen_angelfish    eye u=0.90 (nose side right) s@eye 0.10  s@skin-nose-edge 0.07 s@tail-edge 0.91  -> OK
+    (ocellus-law rejects outside head window: [(0.31, 146, 12.8)])
+queen_angelfish_v2 eye u=0.90 (nose side right) s@eye 0.10  s@skin-nose-edge 0.07 s@tail-edge 0.91  -> OK
+raccoon            [emb] eye u=0.85 (nose side right) s@eye 0.15  s@skin-nose-edge 0.07 s@tail-edge 0.93  -> OK
+    (ocellus-law rejects outside head window: [(0.54, 194, 19.0), (0.41, 489, 10.1), (0.4, 128, 11.1), (0.37, 155, 13.0), (0.58, 121, 12.7), (0.78, 112, 17.6), (0.76, 237, 18.5), (0.8, 109, 12.0), (0.78, 366, 16.6), (0.7, 125, 11.7), (0.74, 444, 16.6), (0.68, 604, 17.3), (0.65, 170, 21.2), (0.6, 129, 13.0)])
+raccoon_butterfly_v2 eye u=0.02 (nose side left) s@eye 0.03  s@skin-nose-edge 0.07 s@tail-edge 0.94  -> OK
+    (ocellus-law rejects outside head window: [(0.62, 69, 7.5)])
+saddle             [emb] NO VERDICT (eye not found in skin)
+spotfin            [emb] NO VERDICT (eye not found in skin)
+yellow             eye u=0.84 (nose side right) s@eye 0.17  s@skin-nose-edge 0.07 s@tail-edge 0.95  -> OK
+yellow_tang        eye u=0.84 (nose side right) s@eye 0.17  s@skin-nose-edge 0.07 s@tail-edge 0.95  -> OK
+yellow_tang_v2     eye u=0.84 (nose side right) s@eye 0.17  s@skin-nose-edge 0.08 s@tail-edge 0.93  -> OK
+
+eye-facing gate: OK
+--> 11.8s
+== facing ==
+Which end of the shipped art is the head? Discriminator: a fin sheet reaches full height in a couple
+of pixels; a head tapers over its whole length. Lower rise = that end is the TAIL.
+A correct sheet (main.brs L71) has the nose on the RIGHT, i.e. rise_l < rise_r.
+Sheets whose bytes differ from git HEAD are UNDER REVIEW and get the reference-IoU cross-check
+(vs the legend-verified previous sheet) + an embedded mirrored negative control.
+
+species             flip@film  rise L  rise R  cont L  cont R  nose        ref IoU  verdict
+yellow_tang         False       0.233   0.196   0.050   0.060  left/left   -        OK (calibrated right: ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20)  margin 16%
+convict_tang        False       0.055   0.161   0.189   0.056  right/right -        OK (calibrated right: ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20)  margin 66%
+achilles_tang       False       0.231   0.156   0.070   0.074  left/left   -        OK (calibrated right: ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20)  margin 33%
+anthias             False       0.361   0.209   0.045   0.110  left/left   -        ** FILPED BACKWARD **  margin 42%
+moorish_idol        False       0.242   0.219   0.015   0.020  left/left   -        ** FILPED BACKWARD **  margin 10%
+raccoon_butterfly   False       0.086   0.200   0.167   0.062  right/right -        OK (contract)  margin 57%
+ornate_butterfly    False       0.057   0.157   0.149   0.044  right/right -        OK (contract)  margin 64%
+saddle_wrasse       False       0.103   0.092   0.047   0.046  left/right  -        inconclusive  margin 11%
+parrotfish          False       0.286   0.153   0.050   0.030  left/right  -        inconclusive  margin 46%
+stripebelly_puffer  False       0.232   0.093   0.104   0.096  left/right  -        inconclusive  margin 60%
+humuhumu            True        0.029   0.163   0.213   0.045  right/right -        OK (contract)  margin 82%
+spotfin             True        0.119   0.202   0.102   0.022  right/right -        OK (contract)  margin 41%
+butterfly           True       no sheet
+
+controls (yellow_tang, convict_tang, achilles_tang) all read nose-right -> the metric is calibrated on art the human watches swimming
+forward, and the mirrored-control self-test passed on every sheet under review.
+
+sheets filmed facing the WRONG WAY: anthias, moorish_idol
+prediction was humuhumu, spotfin - it does NOT match, so investigate before re-filming anything.
+--> 1.6s
+== gait ==
+baked gait read from the shipped sheets. Signal = per-band silhouette HEIGHT (a depth-axis wave tilts
+the body and changes its projected height). Reference = yellow_tang, observed swimming forward.
+Correct gait: tail LAGS the nose (lag > 0) and the whip is bigger at the TAIL than at the nose.
+
+control yellow_tang: lag -0.420 cyc, height-amp tail 21.76 / mid 0.19 / nose 2.63 px, nose-left=False (convention "faces right" OK)
+
+CONTROL IS PITCH-DOMINATED, NOT WAVE-DOMINATED: mid-band amplitude 0.19 px vs tail 21.76 / nose 2.63.
+A travelling wave has no node, so this silhouette-height signal is mostly the shader pitch term. It
+cannot grade gait direction, and it says so instead of naming species. Use a rig A/B instead.
+
+anthias             lag +0.113  amp tail  4.12 nose  2.58 mid  1.21  matches control
+convict_tang        lag -0.416  amp tail 10.41 nose  1.80 mid  1.29  matches control
+achilles_tang       lag -0.417  amp tail 21.88 nose  3.38 mid  0.22  matches control
+moorish_idol        lag +0.428  amp tail  3.72 nose 32.17 mid  2.48  whip peaks at the NOSE
+humuhumu            lag -0.406  amp tail  6.85 nose  1.02 mid  2.19  matches control
+raccoon_butterfly   lag +0.400  amp tail  1.27 nose  4.57 mid  2.21  whip peaks at the NOSE
+ornate_butterfly    lag +0.355  amp tail  1.36 nose  5.26 mid  0.61  whip peaks at the NOSE
+saddle_wrasse       lag -0.360  amp tail  6.73 nose  0.72 mid  1.12  matches control
+parrotfish          lag -0.460  amp tail  6.51 nose  1.68 mid  0.71  matches control
+spotfin             lag +0.468  amp tail  0.07 nose  0.43 mid  0.30  whip peaks at the NOSE
+stripebelly_puffer  lag -0.465  amp tail 14.12 nose  0.51 mid  0.32  matches control
+cleaner_wrasse      lag -0.413  amp tail  3.61 nose  0.66 mid  0.38  matches control
+
+phase usable: False
+sheets disagreeing with the observed control: moorish_idol, raccoon_butterfly, ornate_butterfly, spotfin
+--> 0.3s
+== pigment ==
+achilles_tang        PASS       photo head-dark 0.415 (con 0.54, n76486, t+196, reg ncc 0.81 h-margin 0.12) | sheet 0.503 (con 0.47) keep 121% tol +0.28
+anthias              PASS       photo head-dark 0.018 (con 0.68, n1614, t+198, reg ncc 0.71 h-margin 0.18) | sheet 0.054 (con 0.64) keep 302% tol +0.28
+cleaner_wrasse       PASS       photo head-dark 0.142 (con 0.60, n7126, t+180, reg ncc 0.91 h-margin 0.17) | sheet 0.202 (con 0.58) keep 142% tol +0.28
+clown_wrasse         FAIL       photo head-dark 0.113 (con 0.71, n56442, t+174, reg ncc 0.90 h-margin 0.09) | sheet 0.015 (con 0.72) keep 13% tol +0.28
+convict_tang         PASS       photo head-dark 0.236 (con 0.09, n29441, t-181, reg ncc 0.82 h-margin 0.09) | sheet 0.234 (con 0.28) keep 99% tol +0.28
+flame_angel          PASS       photo head-dark 0.065 (con 0.68, n61632, t+192, reg ncc 0.66 h-margin 1.05) | sheet 0.204 (con 0.42) keep 312% tol +0.28
+garibaldi_damselfish PASS       photo head-dark 0.373 (con 0.22, n64167, t+180, reg ncc 0.90 h-margin 0.17) | sheet 0.680 (con 0.48) keep 183% tol +0.28
+green_chromis        PASS       photo head-dark 0.431 (con 0.38, n89999, t+180, reg ncc 0.85 h-margin 0.16) | sheet 0.312 (con 0.64) keep 72% tol +0.28
+hawaiian_sergeant    PASS       photo head-dark 0.322 (con 0.21, n75926, t-192, reg ncc 0.89 h-margin 0.33) | sheet 0.639 (con 0.48) keep 198% tol +0.28
+humuhumu             PASS       photo head-dark 0.239 (con 0.17, n27584, t-178, reg ncc 0.95 h-margin 0.20) | sheet 0.226 (con 0.30) keep 95% tol +0.28
+mandarin_fish        PASS       photo head-dark 0.333 (con 0.23, n55151, t+190, reg ncc 0.91 h-margin 0.27) | sheet 0.436 (con 0.51) keep 131% tol +0.28
+milletseed_butterfly PASS       photo head-dark 0.181 (con 0.56, n66511, t+180, reg ncc 0.96 h-margin 0.15) | sheet 0.181 (con 0.60) keep 100% tol +0.28
+moorish_idol         PASS       photo head-dark 0.607 (con 0.49, n75871, t+187, reg ncc 0.80 h-margin 0.07) | sheet 0.674 (con 0.37) keep 111% tol +0.28
+ornate_butterfly     PASS       photo head-dark 0.311 (con 0.60, n60621, t-181, reg ncc 0.80 h-margin 0.35) | sheet 0.335 (con 0.57) keep 108% tol +0.28
+pacific_blue_tang    PASS       photo head-dark 0.437 (con 0.33, n123969, t-183, reg ncc 0.91 h-margin 0.13) | sheet 0.461 (con 0.58) keep 106% tol +0.28
+parrotfish           PASS       photo head-dark 0.163 (con 0.67, n18681, t+183, reg ncc 0.81 h-margin 0.09) | sheet 0.136 (con 0.67) keep 83% tol +0.28
+pyramid_butterfly    PASS       photo head-dark 0.252 (con 0.69, n69617, t+178, reg ncc 0.89 h-margin 0.12) | sheet 0.280 (con 0.36) keep 111% tol +0.28
+queen_angelfish      PASS       photo head-dark 0.455 (con 0.18, n87786, t-185, reg ncc 0.70 h-margin 0.20) | sheet 0.474 (con 0.45) keep 104% tol +0.28
+raccoon_butterfly    PASS       photo head-dark 0.356 (con 0.32, n42690, t-189, reg ncc 0.91 h-margin 1.10) | sheet 0.352 (con 0.40) keep 99% tol +0.28
+saddle_wrasse        PASS       photo head-dark 0.101 (con 0.66, n12146, t+185, reg ncc 0.86 h-margin 0.18) | sheet 0.153 (con 0.69) keep 151% tol +0.28
+spotfin              PASS       photo head-dark 0.089 (con 0.68, n8394, t-182, reg ncc 0.85 h-margin 0.06) | sheet 0.139 (con 0.65) keep 156% tol +0.28
+stripebelly_puffer   PASS       photo head-dark 0.269 (con 0.46, n35595, t+184, reg ncc 0.93 h-margin 0.21) | sheet 0.243 (con 0.50) keep 90% tol +0.28
+yellow_tang          PASS       photo head-dark 0.193 (con 0.68, n23383, t+178, reg ncc 0.81 h-margin 0.04) | sheet 0.152 (con 0.65) keep 79% tol +0.28
+
+pigment gate: FAILED: clown_wrasse
+--> 34.7s
+--> pigment FAILED (exit 1)
+== landmarks ==
+achilles_tang        PASS       ncc 0.81 [rear split u-only: v-anchor 0.07 < 0.10]  BAND keep 188% dcon +0.05 | REAR keep 513% dcon -0.10
+anthias              SKIP       photo shows no true-black ink (floor 40 px)
+cleaner_wrasse       PASS       ncc 0.91  BAND keep 181% dcon +0.12 | REAR-DORSAL keep 468% dcon -0.04 | REAR-VENTRAL keep 151% dcon -0.04
+clown_wrasse         SKIP       no true-black ink landmark (erosion survivor blob >= 40 px) in any class zone - window law still covers tone
+convict_tang         PASS       ncc 0.82  BAND keep 280% dcon +0.18 | REAR-DORSAL keep 550% dcon +0.13 | REAR-VENTRAL keep 150% dcon +0.09
+flame_angel          SKIP       photo shows no true-black ink (floor 40 px)
+garibaldi_damselfish SKIP       AI-generated flat render source, no photo landmark reference
+green_chromis        SKIP       AI-generated flat render source, no photo landmark reference
+hawaiian_sergeant    SKIP       AI-generated flat render source, no photo landmark reference
+humuhumu             PASS       ncc 0.95  BAND keep  66% dcon +0.07 | REAR-DORSAL keep 466% dcon -0.11 | REAR-VENTRAL keep 170% dcon -0.03
+mandarin_fish        SKIP       AI-generated flat render source, no photo landmark reference
+milletseed_butterfly PASS       ncc 0.96  BAND keep  86% dcon -0.02 | REAR-DORSAL keep 267% dcon -0.16 | REAR-VENTRAL keep 110% dcon +0.10
+moorish_idol         PASS       ncc 0.80 [rear split u-only: v-anchor 0.07 < 0.10]  BAND keep 338% dcon -0.12 | REAR keep 460% dcon -0.16
+ornate_butterfly     PASS       ncc 0.80 [rear split u-only: v-anchor 0.06 < 0.10]  BAND keep 196% dcon +0.14 | REAR keep 116% dcon -0.01
+pacific_blue_tang    SKIP       AI-generated flat render source, no photo landmark reference
+parrotfish           SKIP       no true-black ink landmark (erosion survivor blob >= 40 px) in any class zone - window law still covers tone
+pyramid_butterfly    PASS       ncc 0.89  BAND keep 6747% dcon +0.00 | REAR-VENTRAL keep 865% dcon -0.08
+queen_angelfish      SKIP       AI-generated flat render source, no photo landmark reference
+raccoon_butterfly    PASS       ncc 0.91  BAND keep  92% dcon +0.06 | REAR-DORSAL keep 388% dcon +0.12 | REAR-VENTRAL keep 200% dcon -0.01
+saddle_wrasse        SKIP       no true-black ink landmark (erosion survivor blob >= 40 px) in any class zone - window law still covers tone
+spotfin              PASS       ncc 0.85  REAR-DORSAL keep 114% dcon +0.00 | REAR-VENTRAL keep 389% dcon -0.02
+stripebelly_puffer   PASS       ncc 0.93  BAND keep  90% dcon +0.08 | REAR-DORSAL keep 206% dcon +0.14 | REAR-VENTRAL keep 635% dcon +0.04
+yellow_tang          PASS       ncc 0.81 [rear split u-only: v-anchor 0.04 < 0.10]  BAND keep 106% dcon +0.11
+
+pigment landmarks: OK
+--> 29.7s
+== idmarks ==
+  yellow_tang    yellow        ok   | frac 1.04 (floor 0.9) sat 0.99 (floor 0.7)  85.72% -> 88.76%  sat 98 -> 96  render-frac-ret 0.28
+  anthias        orange        ok   | frac 1.08 (floor 0.8) sat 1.05 (floor 0.6)  31.64% -> 34.18%  sat 86 -> 91
+  anthias        purple        ok   | frac 8.71 (floor 0.8) sat 1.13 (floor 0.8)  0.50% -> 4.38%  sat 50 -> 56
+  convict_tang   ink           ok   | frac 0.88 (floor 0.8) sat 0.86 (floor 0.45)  13.79% -> 12.14%  sat 50 -> 43  render-frac-ret 0.14
+  convict_tang   yellow        ok   | frac 0.95 (floor 0.8) sat 1.13 (floor 0.85)  15.78% -> 14.92%  sat 60 -> 68  render-frac-ret 0.10
+  convict_tang   -- not judged: purple 11% photo side is warm-water cast inside the blob
+  achilles_tang  ink           ok   | frac 2.55 (floor 0.8) sat 0.99 (floor 0.6)  5.66% -> 14.42%  sat 40 -> 39  render-frac-ret 1.83
+  achilles_tang  orange        ok   | frac 0.99 (floor 0.55) sat 0.95 (floor 0.85)  27.68% -> 27.28%  sat 69 -> 66  render-frac-ret 0.09
+  achilles_tang  blue          ok   | frac 1.08 (floor 0.5) sat 1.08 (floor 0.7)  12.14% -> 13.13%  sat 41 -> 45  render-frac-ret 7.37
+  achilles_tang  -- not judged: green 10% photo side is reef inside the blob
+  moorish_idol   ink           ok   | frac 6.14 (floor 0.8) sat 0.95 (floor None)  3.52% -> 21.60%  sat 35 -> 34  render-frac-ret 2.57
+  moorish_idol   yellow        ok   | frac 1.01 (floor 0.55) sat 1.05 (floor 0.7)  15.48% -> 15.69%  sat 50 -> 53  render-frac-ret 0.15
+  moorish_idol   -- not judged: ink ceiling unset: photo border-mask under-counts the black bars
+  humuhumu       ink           ok   | frac 1.47 (floor 0.8) sat 0.71 (floor 0.4)  14.90% -> 21.89%  sat 49 -> 35  render-frac-ret 0.25
+  humuhumu       orange        ok   | frac 0.77 (floor 0.6) sat 1.13 (floor 0.85)  26.19% -> 20.16%  sat 69 -> 78  render-frac-ret 0.10
+  humuhumu       yellow        ok   | frac 5.29 (floor 0.8) sat 1.28 (floor 0.8)  2.90% -> 15.37%  sat 48 -> 62  render-frac-ret 0.68
+  humuhumu       -- not judged: purple 27% photo side is water cast; ink ceiling unset for the same
+  raccoon_butterfly ink           ok   | frac 1.55 (floor 0.8) sat 2.02 (floor 0.8)  10.25% -> 15.86%  sat 26 -> 53  render-frac-ret 0.73
+  raccoon_butterfly orange        ok   | frac 0.97 (floor 0.6) sat 1.04 (floor 0.7)  36.10% -> 35.10%  sat 80 -> 83  render-frac-ret 0.22
+  raccoon_butterfly yellow        ok   | frac 1.06 (floor 0.8) sat 1.04 (floor 0.7)  38.59% -> 40.99%  sat 92 -> 96  render-frac-ret 0.39
+  ornate_butterfly ink           ok   | frac 0.61 (floor 0.6) sat 1.21 (floor 0.7)  9.02% -> 5.50%  sat 42 -> 51  render-frac-ret 0.15
+  ornate_butterfly orange        ok   | frac 1.01 (floor 0.8) sat 0.98 (floor 0.7)  17.16% -> 17.32%  sat 87 -> 85  render-frac-ret 0.22
+  ornate_butterfly yellow        ok   | frac 1.45 (floor 0.8) sat 1.04 (floor 0.75)  11.82% -> 17.09%  sat 60 -> 63  render-frac-ret 0.17
+  ornate_butterfly -- not judged: blue 28% photo side is low-sat water inside the blob
+  saddle_wrasse  blue          ok   | frac 1.05 (floor 0.7) sat 1.10 (floor 0.8)  36.80% -> 38.54%  sat 72 -> 79  render-frac-ret 2.55
+  saddle_wrasse  orange        ok   | frac 1.06 (floor 0.8) sat 1.23 (floor 0.8)  11.10% -> 11.73%  sat 68 -> 84  render-frac-ret 0.08
+  saddle_wrasse  -- not judged: photo purple 9.9% vs art green 32%: approved art decision (2026-11)
+  parrotfish     blue          ok   | frac 1.18 (floor 0.6) sat 0.96 (floor 0.65)  39.84% -> 47.04%  sat 54 -> 52  render-frac-ret 2.33
+  parrotfish     -- not judged: photo red 12.6% vs art 0%: approved blue-art decision (2026-11)
+  spotfin        ink           ok   | frac 0.86 (floor 0.8) sat 0.78 (floor 0.5)  1.27% -> 1.09%  sat 76 -> 59  render-frac-ret 0.24
+  spotfin        chroma_dark   ok   | frac 0.86 (floor 0.5) sat 0.78 (floor None)  1.26% -> 1.09%  sat 76 -> 59  render-frac-ret 0.21
+  spotfin        blue_vivid    ok   | px 0.20% (ceiling 1.00 = max(abs 1.00, 2x ref 0.20))
+  spotfin        near_white    ok   | px 1.29% (ceiling 5.50 = max(abs 4.00, 2x ref 2.75))
+  spotfin        body_sat      ok   | level 0.95 (floor 0.55)  sat 18.7 -> 17.9
+  spotfin        yellow        ok   | frac 1.07 (floor 0.6) sat 0.76 (floor 0.75)  29.07% -> 31.19%  sat 80 -> 61  render-frac-ret 0.21
+  stripebelly_puffer ink           ok   | frac 1.31 (floor 0.8) sat 0.77 (floor 0.5)  4.78% -> 6.26%  sat 31 -> 24
+  stripebelly_puffer yellow_vivid  ok   | frac 3.33 (floor 0.75) sat 1.08 (floor 0.85)  2.39% -> 7.98%  sat 70 -> 76
+  stripebelly_puffer -- not judged: photo purple 10.6% is reef inside the blob
+  cleaner_wrasse blue_vivid    ok   | frac 1.09 (floor 0.6) sat 0.97 (floor 0.75)  20.09% -> 21.88%  sat 71 -> 69  render-frac-ret 4.71
+  cleaner_wrasse yellow        ok   | frac 0.98 (floor 0.8) sat 1.04 (floor 0.65)  26.56% -> 25.97%  sat 84 -> 88  render-frac-ret 0.08
+  cleaner_wrasse -- not judged: ink 20.8% photo (dark animal) vs 3.5% art: approved station-cleaner
+
+KNOWN_DEFECTS guard:
+  (none failing: promote + remove rows)
+
+NEGATIVE CONTROL pre-v24 spotfin (md5 35724483c1a1): convicted by 3 rule(s): blue_vivid (px 2.94% (ceiling 1.00 = max(abs 1.00, 2x ref 0.20))); near_white (px 7.51% (ceiling 5.50 = max(abs 4.00, 2x ref 2.75))); body_sat (level 0.39 (floor 0.55)  sat 18.7 -> 7.2)
+  REVIEW yellow_tang/yellow: sheet retains the mark but the tank render reads 0.28 x ref (<0.35) - rig attribution needed
+  REVIEW convict_tang/ink: sheet retains the mark but the tank render reads 0.14 x ref (<0.35) - rig attribution needed
+  REVIEW convict_tang/yellow: sheet retains the mark but the tank render reads 0.10 x ref (<0.35) - rig attribution needed
+  REVIEW achilles_tang/orange: sheet retains the mark but the tank render reads 0.09 x ref (<0.35) - rig attribution needed
+  REVIEW moorish_idol/yellow: sheet retains the mark but the tank render reads 0.15 x ref (<0.35) - rig attribution needed
+  REVIEW humuhumu/ink: sheet retains the mark but the tank render reads 0.25 x ref (<0.35) - rig attribution needed
+  REVIEW humuhumu/orange: sheet retains the mark but the tank render reads 0.10 x ref (<0.35) - rig attribution needed
+  REVIEW raccoon_butterfly/orange: sheet retains the mark but the tank render reads 0.22 x ref (<0.35) - rig attribution needed
+  REVIEW ornate_butterfly/ink: sheet retains the mark but the tank render reads 0.15 x ref (<0.35) - rig attribution needed
+  REVIEW ornate_butterfly/orange: sheet retains the mark but the tank render reads 0.22 x ref (<0.35) - rig attribution needed
+  REVIEW ornate_butterfly/yellow: sheet retains the mark but the tank render reads 0.17 x ref (<0.35) - rig attribution needed
+  REVIEW saddle_wrasse/orange: sheet retains the mark but the tank render reads 0.08 x ref (<0.35) - rig attribution needed
+  REVIEW spotfin/ink: sheet retains the mark but the tank render reads 0.24 x ref (<0.35) - rig attribution needed
+  REVIEW spotfin/chroma_dark: sheet retains the mark but the tank render reads 0.21 x ref (<0.35) - rig attribution needed
+  REVIEW spotfin/yellow: sheet retains the mark but the tank render reads 0.21 x ref (<0.35) - rig attribution needed
+  REVIEW cleaner_wrasse/yellow: sheet retains the mark but the tank render reads 0.08 x ref (<0.35) - rig attribution needed
+
+IDENTITY-MARK RETENTION: ALL RETAINED (defects guarded, control convicted)
+--> 3.8s
+== ship ==
+zip-vs-tree art: checked=136 mismatch=0 gate-fail=0 not-in-zip=0 debit-while-held-out=0 dead-art=0
+--> 0.3s
+== photo ==
+renderer tone chain: ACES at exposure 1.05 -> contributes g 0.854 on its own (R2 0.955)
+  chain control: a graded photo scored against itself reads R_low 1.000 / R_high 1.000
+  sensitivity: the smallest additive black lift this test can see is 25 stored units
+gamma control: applied (0.45, 1.0, 2.2) -> fitted (0.45, 1.0, 2.2) ; photo-vs-itself g=1.000  =>  CALIBRATED
+species                photo   sheet   robust       g   g/rig   R_low  R_high
+cleaner_wrasse           102      83     0.65   0.886   1.038    4.44    1.05  [photo bottom too dark for an end ratio - excluded]  (photo mask is 34% saturated green reef - LEVEL VERDICT VOID, green-rejected robust 1.133)
+spotfin                  187     170     0.92   1.369   1.603    0.74    0.99  <== LEVEL VERDICT VOID (sheet reproduces its keyed cutout: g 0.944, median 1.006; the photo mask carries background)  [ends ratio not read against a mask that is not the animal]  (photo mask is 38% glare - unreliable)
+milletseed_butterfly     155     150     0.93   1.091   1.278    0.83    0.92  <== LEVEL VERDICT VOID (sheet reproduces its keyed cutout: g 0.909, median 0.992; the photo mask carries background)  [ends ratio not read against a mask that is not the animal]
+moorish_idol             106     105     0.98   1.061   1.243    1.90    0.96  <== genuinely CRUSHED, after our own grade is removed  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]  (photo mask is 21% glare - unreliable)
+ornate_butterfly         167     169     1.01   0.659   0.772    0.91    0.97  <== genuinely WASHED, after our own grade is removed  (photo mask is 29% glare - unreliable)
+achilles_tang             55      48     1.03   0.850   0.996    8.52    0.76  [photo bottom too dark for an end ratio - excluded]
+convict_tang             144     160     1.10   0.619   0.725    1.60    0.98  <== genuinely WASHED, after our own grade is removed  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]  (photo mask is 23% glare - unreliable)
+yellow_tang              150     169     1.12   0.582   0.681    1.13    0.98  <== genuinely WASHED, after our own grade is removed
+stripebelly_puffer       101     109     1.13   1.070   1.253    1.12    0.93  <== genuinely CRUSHED, after our own grade is removed
+anthias                  128     139     1.17   0.559   0.654    1.10    0.89  <== genuinely WASHED, after our own grade is removed  (photo mask is 30% saturated green reef - LEVEL VERDICT VOID, green-rejected robust 1.006)
+pyramid_butterfly        119     159     1.20   0.296   0.347   16.68    1.01  <== LEVEL VERDICT VOID (sheet reproduces its keyed cutout: g 0.932, median 1.019; the photo mask carries background)  [ends ratio not read against a mask that is not the animal]  (photo mask is 20% glare - unreliable)
+saddle_wrasse            106     119     1.21   0.870   1.019    1.42    0.96  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]  (photo mask is 18% saturated green reef - LEVEL VERDICT VOID, green-rejected robust 1.286)
+parrotfish               137     165     1.23   0.522   0.611    1.46    0.98  <== genuinely WASHED, after our own grade is removed  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]
+raccoon_butterfly        100     120     1.26   1.083   1.268    1.51    1.05  <== genuinely CRUSHED, after our own grade is removed  [bottom end lifted vs the photo - see the units/floor check below, NOT a fill-light fix]
+humuhumu                 108     139     1.42   1.222   1.431    0.92    1.10  <== genuinely CRUSHED, after our own grade is removed
+
+fleet median robust ratio 1.12 - a systematic tone slip moves this together; one bad skin shows as an outlier
+fleet median gamma 0.870 raw, our tone chain contributes 0.854 of it, so the art itself is 1.019
+  (this is the correction I did not have earlier tonight: the raw median was read as "seven of
+   twelve species washed", and it was really the filmic grade the live tank applies AGAIN at
+   render time. Judging art on the raw number invites a double correction.)
+  1.000 corrected = the art has the same dynamic range as the photograph it came from
+  corrected near 0.45 or 2.2 would mean a doubled/missing sRGB encode - ONE pipeline fault
+genuinely washed (low-glare masks, grade removed): parrotfish, yellow_tang
+genuinely crushed (low-glare masks, grade removed): humuhumu, raccoon_butterfly, stripebelly_puffer
+blacks lifted, highlights intact (low-glare):
+   parrotfish           R_low 1.46 = +43 stored units at the bottom (ABOVE the 25-unit detection floor)
+   raccoon_butterfly    R_low 1.51 = +15 stored units at the bottom (inside the 25-unit detection floor)
+  -> above the floor, so worth acting on: parrotfish
+  -> owner is NOT the light rig (measured): the film driver lights the art, and a level-held
+     sweep of its hemi/key is non-monotone in R_low. See pilot/bake_light_probe.py.
+excluded from the ends test, photo bottom too dark to ratio: achilles_tang, cleaner_wrasse, pyramid_butterfly
+worst deviation from median (robust, trusted references): 27%
+--> 3.6s
+== tank ==
+species    TANK RENDER lum/dk/bl/or/yl                PHOTO lum/dk/bl/or/yl                      verdict
+achilles     27  50.7%   3.1%  15.1%   0.3%             21  64.9%   4.4%  14.6%   0.0%           REFERENCE VOID (photo mask black-dominant; tone-only) -> OK
+anthias     128   0.0%  90.5%   3.7%   2.0%            139   0.2%  17.5%  31.4%  12.8%           FAIL: colour collapse orange: ref 31.4% -> render 3.7%; colour collapse yellow: ref 12.8% -> render 2.0%
+butterfly   193   3.3%   8.7%  13.3%  16.1%            180   4.7%  26.8%  16.8%  15.3%           OK
+cleaner      38  42.8%  21.5%   2.9%  26.9%             51  31.9%  19.3%   3.1%  27.5%           OK
+convict     190  10.9%   3.4%   2.7%  13.7%            166  11.1%   0.0%   4.5%  20.6%           OK
+humuhumu    159  21.0%  20.3%  19.1%  21.3%            112  12.9%   2.1%  27.9%   7.6%           OK
+moorish      59  28.2%   1.2%   0.3%  15.8%             61  14.6%   0.6%   0.6%  17.7%           OK
+ornate      195   2.3%   6.6%  17.8%  11.8%            180   4.7%  26.8%  16.8%  15.3%           OK
+parrot      173   0.0%  28.1%   6.5%   8.2%            137   0.0%  33.4%  10.5%   2.1%           OK
+puffer     NO SHOT (run capture_fish.js on the studio page)
+raccoon     137  14.1%   1.3%  22.5%  53.2%             98   8.1%   0.2%  34.7%  48.8%           OK
+saddle      130   0.1%  26.2%  11.1%   4.2%             96   0.2%  23.5%  10.0%   0.4%           OK
+spotfin     196   0.7%   7.4%   0.9%  24.9%            187   0.0%  11.4%   2.9%  26.1%           OK
+yellow      182   0.2%   0.8%   2.5%  98.7%            157   0.2%   0.0%   3.1%  88.0%           OK
+
+tank fidelity gate: FAILED (3)
+--> 5.9s
+--> tank FAILED (exit 1)
+== holes ==
+yellow         holes 0.00% area, 0 comps (dust 0), largest 0 px -> OK
+convict        holes 0.00% area, 0 comps (dust 0), largest 0 px -> OK
+achilles       holes 0.00% area, 0 comps (dust 0), largest 0 px -> OK
+anthias    SKIP (no J pair)
+moorish        holes 0.00% area, 1 comps (dust 1), largest 1 px -> OK
+humuhumu       holes 0.00% area, 1 comps (dust 1), largest 1 px -> OK
+raccoon        holes 0.00% area, 11 comps (dust 11), largest 1 px -> OK
+ornate         holes 0.00% area, 2 comps (dust 2), largest 1 px -> OK
+saddle         holes 0.16% area, 9 comps (dust 9), largest 22 px -> OK
+parrot         holes 0.04% area, 7 comps (dust 7), largest 44 px -> OK
+spotfin        holes 0.00% area, 1 comps (dust 1), largest 1 px -> OK
+puffer     SKIP (no J pair)
+cleaner        holes 0.00% area, 0 comps (dust 0), largest 0 px -> OK
+butterfly      holes 0.00% area, 0 comps (dust 0), largest 0 px -> OK
+
+see-through gate: OK
+--> 0.8s
+== sholes ==
+achilles_tang        OK
+anthias              OK
+cleaner_wrasse       OK
+clown_wrasse         OK
+convict_tang         OK
+flame_angel          OK
+garibaldi_damselfish OK
+green_chromis        OK
+hawaiian_sergeant    OK
+humuhumu             OK
+mandarin_fish        OK
+milletseed_butterfly OK
+moorish_idol         OK
+ornate_butterfly     OK
+pacific_blue_tang    OK
+parrotfish           OK
+pyramid_butterfly    OK
+queen_angelfish      OK
+raccoon_butterfly    OK
+saddle_wrasse        OK
+spotfin              OK
+stripebelly_puffer   OK
+yellow_tang          OK
+
+holes (sheet space): 23 species checked, 0 fail   [/home/josh/mellys-aquarium/tools/webgl/pilot/sheet_holes_report.json]
+clean sheets (46/46): achilles_tang_r.png, turn_achilles_tang_r.png, anthias_r.png, turn_anthias_r.png, cleaner_wrasse_r.png, turn_cleaner_wrasse_r.png, clown_wrasse_r.png, turn_clown_wrasse_r.png, convict_tang_r.png, turn_convict_tang_r.png, flame_angel_r.png, turn_flame_angel_r.png, garibaldi_damselfish_r.png, turn_garibaldi_damselfish_r.png, green_chromis_r.png, turn_green_chromis_r.png, hawaiian_sergeant_r.png, turn_hawaiian_sergeant_r.png, humuhumu_r.png, turn_humuhumu_r.png, mandarin_fish_r.png, turn_mandarin_fish_r.png, milletseed_butterfly_r.png, turn_milletseed_butterfly_r.png, moorish_idol_r.png, turn_moorish_idol_r.png, ornate_butterfly_r.png, turn_ornate_butterfly_r.png, pacific_blue_tang_r.png, turn_pacific_blue_tang_r.png, parrotfish_r.png, turn_parrotfish_r.png, pyramid_butterfly_r.png, turn_pyramid_butterfly_r.png, queen_angelfish_r.png, turn_queen_angelfish_r.png, raccoon_butterfly_r.png, turn_raccoon_butterfly_r.png, saddle_wrasse_r.png, turn_saddle_wrasse_r.png, spotfin_r.png, turn_spotfin_r.png, stripebelly_puffer_r.png, turn_stripebelly_puffer_r.png, yellow_tang_r.png, turn_yellow_tang_r.png
+--> 0.5s
+
+stage         seconds
+topology         75.9 
+pigment          34.7 FAILED
+landmarks        29.7 
+eyefacing        11.8 
+tank              5.9 FAILED
+idmarks           3.8 
+photo             3.6 
+facing            1.6 
+axis              1.3 
+holes             0.8 
+finattr           0.7 
+sholes            0.5 
+ship              0.3 
+gait              0.3 
+wall 75.9s (sequential stage-sum 170.9s)
+
+fish_gate: FAILED STAGES: pigment, tank

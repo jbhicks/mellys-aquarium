@@ -2,7 +2,8 @@
 a fish GLB, skin, sheet, exporter, decimator, or the swim shader (see
 pilot/GATES.md for what each test catches and which incident minted it).
 
-Order = pipeline order, so a failure names the stage to fix:
+Order = pipeline order, so a failure names the stage to fix (stages themselves
+are independent analysers and run concurrently; output prints in this order):
   1. topology  fish_topology_probe.py  - solid/textured/ink/COLOR_0 on the GLBs
   1c finattr   fish_fin_coverage.py    - COLOR_0 red channel real on every
           pipeline GLB (zero-or-constant coverage = the RGB-skin alpha bug,
@@ -40,11 +41,15 @@ Order = pipeline order, so a failure names the stage to fix:
 Usage: python fish_gate.py [stems...] [--photo] [--skip-zip]
 Exit 0 = every stage green (or absent for the given stems). Non-zero = the
 number of failed stages. Stages 2-4,6 are fleet-level: they always run whole.
-Note: 4b/4c register photos to sheets (roll search) - ~1 min per fleet pass.
+Note: 4b/4c register photos to sheets (roll search) - ~35 s / ~30 s per fleet pass.
+Timings 2026-11-20 (GPU/speed pass): full --photo run is wall ~80 s, stage-sum ~170 s;
+the table at the end of every run is the source of truth for stage cost.
 """
 import os
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -66,29 +71,65 @@ STAGES = [
 ]
 
 
+def _skip_reason(name, photo, skip_zip):
+    if name == 'photo' and not photo:
+        return 'skipped (add --photo)'
+    if name == 'tank' and not photo:
+        return 'skipped (add --photo; needs fresh J-fish-* shots via pilot/capture_fish.js)'
+    if name == 'ship' and skip_zip:
+        return 'skipped (--skip-zip)'
+    return None
+
+
 def main():
     argv = [a for a in sys.argv[1:]]
     photo = '--photo' in argv
     skip_zip = '--skip-zip' in argv
     stems = [a for a in argv if not a.startswith('--')]
 
-    fails = []
+    # Stages are independent read-only analysers, so they run concurrently;
+    # output is still printed in pipeline order (a failure names its stage).
+    jobs, skips = [], {}
     for name, script, per_species in STAGES:
-        if name == 'photo' and not photo:
-            print('== %s: skipped (add --photo)' % name); continue
-        if name == 'tank' and not photo:
-            print('== %s: skipped (add --photo; needs fresh J-fish-* shots via pilot/capture_fish.js)' % name)
+        why = _skip_reason(name, photo, skip_zip)
+        if why:
+            skips[name] = why
             continue
-        if name == 'ship' and skip_zip:
-            print('== %s: skipped (--skip-zip)' % name); continue
         cmd = [sys.executable, os.path.join(HERE, script[0])]
         if per_species and stems:
             cmd += stems
+        jobs.append((name, cmd))
+    t0 = time.perf_counter()
+
+    def _run(cmd):
+        st = time.perf_counter()
+        r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+        return r, time.perf_counter() - st
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {name: pool.submit(_run, cmd) for name, cmd in jobs}
+        results = {name: fut.result() for name, fut in futures.items()}
+
+    fails, timings = [], []
+    for name in list(skips) + [n for n, _ in jobs]:
+        if name in skips:
+            print('== %s: %s' % (name, skips[name]))
+            continue
+        r, dt = results[name]
         print('== %s ==' % name)
-        r = subprocess.run(cmd, cwd=HERE)
+        sys.stdout.write(r.stdout)
+        if r.stderr.strip():
+            sys.stdout.write(r.stderr)
+        print('--> %.1fs' % dt)
+        timings.append((name, dt, r.returncode))
         if r.returncode != 0:
             fails.append(name)
             print('--> %s FAILED (exit %d)' % (name, r.returncode))
+    print('\n%-12s %8s' % ('stage', 'seconds'))
+    for name, dt, code in sorted(timings, key=lambda t: -t[1]):
+        print('%-12s %8.1f %s' % (name, dt, '' if code == 0 else 'FAILED'))
+    print('wall %.1fs (sequential stage-sum %.1fs)' % (time.perf_counter() - t0,
+                                                       sum(t[1] for t in timings)))
     print('\nfish_gate: %s' % ('ALL GREEN' if not fails else 'FAILED STAGES: ' + ', '.join(fails)))
     sys.exit(len(fails))
 

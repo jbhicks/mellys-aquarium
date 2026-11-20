@@ -25,7 +25,6 @@ Exit 0 = all pass. Exit 1 = at least one species failed a gate.
 Usage: python fish_topology_probe.py [stem ...] [--dir PATH] [--glb name...]
 """
 import argparse
-import collections
 import io
 import json
 import os
@@ -125,7 +124,7 @@ def accessor(j, binbuf, idx):
         out = np.array(raw['v'], dtype=np.float64).reshape(n, nc)
     else:
         raw = np.frombuffer(binbuf, dtype=np.dtype((dt, (nc,))), count=n, offset=start)
-        out = np.array(raw.tolist(), dtype=np.float64).reshape(n, nc)
+        out = raw.astype(np.float64)
     if span:
         out = out / span
     return out
@@ -184,9 +183,11 @@ def trunk_filter(pos, idx, drop_pct=88):
 def boundary_share(tris_pos, idx):
     e = np.vstack([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]])
     e = np.sort(e, axis=1)
-    cnt = collections.Counter(map(tuple, e))
-    boundary = sum(1 for v in cnt.values() if v == 1)
-    return boundary, len(cnt)
+    # unique on an int64 edge code == Counter over the tuple set, vectorized
+    enc = e[:, 0].astype(np.int64) * (int(idx.max()) + 1) + e[:, 1]
+    _, counts = np.unique(enc, return_counts=True)
+    boundary = int((counts == 1).sum())
+    return boundary, len(counts)
 
 
 def odd_parity(tri, axis=0, grid=None):
@@ -212,16 +213,34 @@ def odd_parity(tri, axis=0, grid=None):
     pvec = np.cross(d, e2)
     det = np.einsum('tc,tc->t', pvec, e1)
     ok = np.abs(det) > 1e-12
+    # Exact pre-cull (2026-11-20 speed pass): a ray can only hit a triangle whose
+    # projected (u,v) bbox contains the ray's (u,v), so the full MT math below runs
+    # only on surviving pairs - same hits, same numbers, ~1000x fewer evaluations.
+    # epsilon margin: keep pairs that only rounding could make accept (1 ulp class),
+    # so the cull can never drop a hit the original full math would have counted.
+    eps = 1e-9 * max(mx[u] - mn[u], mx[v] - mn[v], 1.0)
+    bu0 = np.minimum(np.minimum(a[:, u], b[:, u]), c[:, u]) - eps
+    bu1 = np.maximum(np.maximum(a[:, u], b[:, u]), c[:, u]) + eps
+    bv0 = np.minimum(np.minimum(a[:, v], b[:, v]), c[:, v]) - eps
+    bv1 = np.maximum(np.maximum(a[:, v], b[:, v]), c[:, v]) + eps
     hits = np.zeros(len(U), dtype=np.int32)
-    CH = 32
+    CH = 100
     for s0 in range(0, len(U), CH):
+        uu = o[s0:s0 + CH, u][:, None]
+        vv = o[s0:s0 + CH, v][:, None]
+        mask = (uu >= bu0) & (uu <= bu1) & (vv >= bv0) & (vv <= bv1) & ok
+        ri, ti = np.nonzero(mask)
+        if not len(ti):
+            continue
         with np.errstate(divide='ignore', invalid='ignore'):
-            tvec = o[s0:s0 + CH, None, :] - a[None, :, :]
-            ub = np.einsum('mtc,tc->mt', tvec, pvec) / det
-            q = np.cross(tvec, e1[None, :, :])
-            vb = np.einsum('c,mtc->mt', d, q) / det
-            t = np.einsum('tc,mtc->mt', e2, q) / det
-            hits[s0:s0 + CH] = (ok & (ub >= 0) & (vb >= 0) & (ub + vb <= 1) & (t > 0)).sum(axis=1)
+            tvec = o[s0 + ri] - a[ti]
+            ub = np.einsum('pc,pc->p', tvec, pvec[ti]) / det[ti]
+            q = np.cross(tvec, e1[ti])
+            vb = np.einsum('c,pc->p', d, q) / det[ti]
+            t = np.einsum('pc,pc->p', e2[ti], q) / det[ti]
+            hit = (ub >= 0) & (vb >= 0) & (ub + vb <= 1) & (t > 0)
+            n = len(hits[s0:s0 + CH])
+            hits[s0:s0 + CH] = np.bincount(ri[hit], minlength=n)[:n]
     inside = hits > 0
     odd = (hits % 2 == 1) & inside
     return float(inside.mean()), (float(odd.sum()) / max(1, int(inside.sum())))

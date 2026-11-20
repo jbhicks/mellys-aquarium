@@ -1,0 +1,61 @@
+check_all: full mode, 15 stages, python=/home/josh/mellys-aquarium/.venv/bin/python
+[PASS] preflight        0.0s  /home/josh/mellys-aquarium/.venv/bin/python tools/preflight.py
+[PASS] photo-tools      0.8s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-photo/test_cutout.py
+[PASS] turn-tools       0.3s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-photo/test_turn.py
+[PASS] photo-cutout     6.9s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/photo_cutout_control.py
+[PASS] reef-density    49.0s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-render/scenery/reef_density_probe.py
+[PASS] reef-anchors     0.1s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-render/scenery/reef_anchors.py
+[PASS] caustics         0.2s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-render/scenery/caustics_gate.py
+[PASS] floor            0.6s  /home/josh/mellys-aquarium/.venv/bin/python tools/fish-render/scenery/floor_gate.py
+[PASS] studio-assets    0.0s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/studio_asset_audit.py
+[PASS] asset-manifest   0.7s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/manifest_check.py
+[PASS] zip-art          0.3s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/zip_verify_art.py
+[FAIL] fish-gate       74.8s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/fish_gate.py
+ddle_wrasse_r.png, spotfin_r.png, turn_spotfin_r.png, stripebelly_puffer_r.png, turn_stripebelly_puffer_r.png, yellow_tang_r.png, turn_yellow_tang_r.png
+--> 0.5s
+
+stage         seconds
+topology         74.8 
+pigment          34.4 FAILED
+landmarks        29.9 
+eyefacing        11.6 
+tank              5.9 FAILED
+idmarks           3.7 
+photo             3.6 
+facing            1.4 
+axis              1.2 
+holes             0.9 
+finattr           0.5 
+sholes            0.5 
+ship              0.4 
+gait              0.2 
+wall 74.8s (sequential stage-sum 169.0s)
+
+fish_gate: FAILED STAGES: pigment, tank
+[PASS] turn2            0.7s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/turn2_check.py
+[PASS] identity-marks   2.9s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/identity_mark_check.py
+[PASS] v1-parity        1.2s  /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/v1_parity_check.py
+[PASS] package               two runs: byte-identical
+[PASS] brs-sim         45.3s  booted=True crashed=False
+
+stage            state time
+preflight        PASS    0.0s
+photo-tools      PASS    0.8s
+turn-tools       PASS    0.3s
+photo-cutout     PASS    6.9s
+reef-density     PASS   49.0s
+reef-anchors     PASS    0.1s
+caustics         PASS    0.2s
+floor            PASS    0.6s
+studio-assets    PASS    0.0s
+asset-manifest   PASS    0.7s
+zip-art          PASS    0.3s
+fish-gate        FAIL   74.8s
+turn2            PASS    0.7s
+identity-marks   PASS    2.9s
+v1-parity        PASS    1.2s
+package          PASS    0.0s
+brs-sim          PASS   45.6s
+
+check_all: FAIL (16 pass, 1 fail, 0 n/a)
+exit=1

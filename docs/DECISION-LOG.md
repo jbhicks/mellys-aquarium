@@ -3088,3 +3088,51 @@ REJECTED / HELD (defects logged)
   real hardware; FISH-ART-01 slice 3 is CLOSED (verification complete), the
   2026-11-20 crash class cannot recur silently - the brs-sim stage now
   witnesses the --sim boot every full-suite run.
+
+## 2026-11-20 — SPEED PASS: fish_gate 1569 s -> 76 s wall (20.7x), reef-density 71 s -> 24 s, verdicts byte-identical
+
+- Human directive: tighten the testing loop first, speed pays dividends. Measured
+  before touching anything: instrumented fish_gate.py with per-stage wall timing;
+  baseline `--photo` run = 1568.6 s stage-sum, of which **topology 1478.5 s (94%)**;
+  quick suite breakdown showed reef-density alone at 70.9 s of ~80 s.
+- fish_topology_probe.py (pure CPU, was 99% single-core / 2.4 GB RSS):
+  (1) `accessor()` returned arrays through `raw.tolist()` - a full
+      Python-object roundtrip over 24.8M verts per fleet pass; now astype().
+  (2) `boundary_share()` counted edges with Counter(map(tuple,...)) over ~millions
+      of rows; now int64 edge codes + np.unique.
+  (3) `odd_parity()` ran full Moller-Trumbore on every ray x triangle pair
+      (up to 1600 x 1.5M). Added an EXACT pre-cull: a hit requires the ray's
+      (u,v) inside the triangle's projected (u,v) bbox (+1e-9 bbox-extent
+      epsilon so rounding can never drop a hit the old math would have counted);
+      full MT math runs only on surviving pairs, same formulas, same dt/division.
+  PROOF: full-fleet stdout of old code (baseline gate log) vs new code = byte
+  identical, all 45 PASS lines and every percent in the notes; exit 0 unchanged.
+  topology 1478.5 s -> 93.2 s standalone (75.9 s inside the parallel gate).
+- fish_gate.py: 14 sequential stage processes -> ThreadPoolExecutor(6). Stages
+  are independent read-only analysers (verified: only sheet_facing --calibrate
+  and identity_mark's own report write files). Output still prints in pipeline
+  order; added per-stage timing table + wall-vs-stage-sum line. Verdict parity:
+  new run shows the SAME two known reds with identical measurements (pigment =
+  clown_wrasse waiver line byte-identical; tank = anthias colour collapse, same
+  31.4%->3.7 / 12.8%->2.0 numbers). ALL other stages green, exit 2 == baseline.
+- reef_density_probe.py `neighbour_overlap()`: up to 40 full-canvas
+  binary_dilation passes PER PAIR; replaced with one cityblock distance
+  transform per element (dilation-d intersection == cityblock distance <= d,
+  so the first hit is exactly dt[mb].min()). A/B old-vs-new on all four live
+  bands: returned dicts IDENTICAL; 26.5 s -> 0.16 s. Probe 70.9 s -> 24.1 s;
+  all metrics and ALL PASS unchanged.
+- GPU/vulkan: bench proved headless ANGLE-vulkan works on this box (Radeon
+  8060S), but measurement showed the gates are browser-FREE - the GPU flag
+  would only speed film/capture scripts, and those bake SHIPPED art, where the
+  renderer is part of the provenance. Switching it changes art bytes -> needs
+  its own fleet-legend round. Deferred deliberately (lever documented, not
+  applied). reef-density build (the remaining ~20 s) is deterministic
+  procedural noise; a memo cache over builder-source+photo-inputs has a
+  stale-verdict risk class not worth 20 s - rejected.
+- Net: full-suite cost now = fish_gate ~76 s + reef-density 24 s + package/
+  brs-sim witness; every fish/reef iteration loop is minutes-class, not
+  coffee-class.
+- Evidence archived: pilot/archive/speedpass_{baseline_fishgate_timed, fishgate_timed,
+  checkall_full}.txt + speedpass_topology_{old,new}_fleet.txt (diff = empty).
+  Full-suite tail after the pass: everything PASS except the two standing fish-gate
+  reds (pigment clown_wrasse waiver, tank anthias) - unchanged.

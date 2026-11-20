@@ -143,6 +143,16 @@ def placed_mask(it, lay):
     return out
 
 
+def _cityblock_dt(inv):
+    """Cityblock distance transform (scipy renamed the kwarg: distances='taxicab'
+    -> distance='cityblock'); both names are accepted."""
+    from scipy import ndimage
+    try:
+        return ndimage.distance_transform_cdt(inv, distance='cityblock')
+    except TypeError:
+        return ndimage.distance_transform_cdt(inv, distances='taxicab')
+
+
 def neighbour_overlap(lay):
     """How closely every reef mass meets its neighbours (the story's overlap law).
 
@@ -164,6 +174,11 @@ def neighbour_overlap(lay):
         ma = masks[i]
         if ma is None or not ma.any():
             continue
+        # cityblock distance of every pixel to the nearest ma pixel. binary_dilation
+        # (cross stencil) x d == "within cityblock distance d", so dt[mb].min() is the
+        # first dilation hit - one transform per element instead of up to 40 full-canvas
+        # dilations per PAIR (same numbers; 2026-11-20 speed pass, A/B verified).
+        dt = _cityblock_dt(~ma)
         best = None
         for j in range(len(masses)):
             if j == i:
@@ -173,12 +188,11 @@ def neighbour_overlap(lay):
                 continue
             if min(a['y'] + a['h'], b['y'] + b['h']) - max(a['y'], b['y']) <= 0:
                 continue                  # different row
-            if np.logical_and(ma, mb).any():
-                best = 0; break
-            for d in range(1, 41):
-                if np.logical_and(ndimage.binary_dilation(ma, iterations=d), mb).any():
-                    best = d if best is None else min(best, d)
-                    break
+            d = int(dt[mb].min())
+            if d == 0:
+                best = 0; break           # silhouettes intersect
+            if d <= 40:
+                best = d if best is None else min(best, d)
         reach[i] = best
     seams = [i for i, r in enumerate(reach) if r is not None and 0 < r <= SEAM_PX]
     nearmiss = [i for i, r in enumerate(reach) if r is not None and SEAM_PX < r <= NEAR_PX]
