@@ -134,6 +134,12 @@ python tools/deploy_roku.py                     # install
 python tools/verify_deploy.py --observe=8      # identity + runtime witness
 ```
 
+Credentials on this machine: `deploy_roku.py` reads the environment variable
+**`ROKU_DEV_PASSWORD`** (the Windows Credential-Manager path only exists on the
+old Windows box). The value lives in `~/.config/roku_env.sh` (mode 600), which
+`~/.bashrc`/`~/.profile` source automatically; `~/.config/check_roku_env.sh`
+verifies it from a login shell. Never copy the value into the repo or logs.
+
 **The screensaver cannot be launched over the network.** This channel is a
 pure screensaver with no `Main`, so `POST /launch/dev` and `/dev/launch/dev`
 return 404. The system starts it only:
