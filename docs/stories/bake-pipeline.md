@@ -72,7 +72,10 @@ current manifest. A full-quality bake cannot silently become a live-LOD bake.
 
 ## BAKE-03 — Asset storage hygiene and tooling consolidation
 
-**Priority/status:** M0/M5 / Ready; do not combine with visual changes.
+**Priority/status:** M0/M5 / SHIPPED 2026-11-20 (clause-by-clause, DECISION-LOG):
+review artifacts gitignored + zero committed since the 11-19 slices; canonical
+entry points shipped in BAKE-01 (film.py chain, check_all); forensic one-offs
+archived to `pilot/archive/` with reactivation law; history never rewritten.
 
 ### Current evidence
 

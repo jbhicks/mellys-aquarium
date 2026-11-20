@@ -1514,3 +1514,26 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   delta; CURRENT-STATE "pending" updated. Deploy still separately gated.
   check_all --full's saddle red is CLOSED (not excused) - promote.py's block
   lifted itself by merit.
+
+## 2026-11-20 — BAKE-03 SHIPPED (archive pass) + asset-sourcing research ingested
+
+- **BAKE-03 acceptance, measured:** (1) routine bakes add no review artifacts
+  to git — `git check-ignore` confirms shots/ review files ignored, and zero
+  GIF/review/shots paths appear in the last 20 commits' file lists; (2) active
+  commands discoverable — BAKE-01 chain (pilot/README section + film.py +
+  check_all) shipped; (3) gates run from documented entry points — check_all
+  11/11, fish_gate/v1_parity as its entry points; (4) history untouched — no
+  rewriting ever done. Fourth clause ("move forensic scripts to an archive with
+  documentation") closed today: reference census over `pilot/*.py` (exact-name
+  grep across tools/ + docs/, all file types) -> 92 referenced, 11 zero-hit ->
+  `git mv` into `pilot/archive/` with a reactivation law in its README
+  (re-wire-or-re-archive). check_all 11/11 after the move — no gate import
+  broke, exactly as the clause demanded, because the census gated the move.
+- **ART-SOURCING ingested:** `/tmp` research preserved as tracked
+  `docs/ART-SOURCING.md` (full per-file license quotes + attribution strings +
+  named traps: FishBase excluded outright, BY-SA kept reference-only, NOAA credit
+  form, Smithsonian/AMNH rights walls, Poly Haven needs a human browser check).
+  Adoption rule stated at top: PD/CC0/CC-BY bake-safe, every adoption needs a
+  CREDITS.md line. Feeds FISH-ART-06 (de-lit albedo), FLEET-01, REEF-03, and
+  the REEF-07 sand option. No files downloaded; adoption decisions come next
+  slice (one species at a time, provenance first).
