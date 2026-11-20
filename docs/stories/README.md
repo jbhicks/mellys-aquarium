@@ -65,7 +65,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | REEF-07 | M2 | Blocked | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | Done | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | In progress | Provenance, reproducibility, and full-quality bake assets |
-| BAKE-03 | M0/M5 | Ready | Asset storage hygiene and tooling consolidation |
+| BAKE-03 | M0/M5 | Done | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done | Generalized visual regression gates and review rig |
 | ROKU-01 | M0/M5 | Done | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done | Incremental BrightScript modularization |

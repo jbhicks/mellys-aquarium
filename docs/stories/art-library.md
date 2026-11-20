@@ -7,7 +7,11 @@ never requires a large download to boot.
 ## LIB-01 — Versioned art manifest and RAM-tiered selection
 
 **Priority/status:** M4 / Blocked until representative swim, turn, scenery, and
-depth variants exist to measure.
+depth variants exist to measure. FOUNDATION PARTIALLY SHIPPED 2026-11-20:
+`tools/fish-3d/fish_manifest.json` (FISH-ART-01 slices 1-3) already carries
+schema, species IDs, paths, cell/pose counts, and SHA-256 for every fish file,
+with drift gates C1-C6 in check_all; scenery/depth variants and measured device
+data remain the missing inputs for the tier clauses.
 
 ### Implementation shape
 

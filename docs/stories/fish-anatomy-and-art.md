@@ -42,7 +42,15 @@ retiring an asset cannot make a gate grade the wrong file.
 
 ## FISH-ART-02 — Fin attributes, anatomical classification, and shader wiring
 
-**Priority/status:** M0 / In progress.
+**Priority/status:** M0 / In progress. Fleet measurement 2026-11-20:
+fin-attribute gate OK on all 23 pipeline GLBs (coverage in law, 10/10 uniforms
+wired). Residual suspects named for the next probe: `raccoon_butterfly_v2`
+carries 0.05% fin-flagged vertices (366) — RESOLVED SAME DAY: the manifest's
+`studio.glb_live` pins raccoon's runtime file to the non-v2 GLB (2.27%), so the
+orphan v2 is not a runtime path (manifest join answered it; a census of unused
+v2 siblings is the cheap follow-up). The 0.9-1.7% class (`ornate_butterfly`
+non-live, `stripebelly_puffer`, `humuhumu_webgl`) sits at the low end.
+Topology clauses (region classification, sail-on-body) remain the open M0 work.
 
 ### Current evidence
 
