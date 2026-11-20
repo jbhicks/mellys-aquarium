@@ -3166,3 +3166,19 @@ freeze x<0.04 (small mouth) and follow the specimen's ABSOLUTE per-column
 top/bot curves, then re-film skin per pipeline law. Evidence:
 `tools/webgl/pilot/archive/tang_surgery_2026-11-21/` (A/B render + chart).
 Awaiting human go/no-go on the method change vs parking tangs for direct-2D.
+
+## 2026-11-21 — HUMAN VERDICT: deformation-field head surgery REJECTED ("melted, not better") — tang geometry arc parked
+Eye verdict on C1-C3 (before the proposed method-change attempt): the new head
+reads melted, not corrected. Accepted as final for this approach — the proposed
+profile-following field is the same defect family (a 2D-profile field drags the
+sculpt's eye socket, gull arc and striations with it), so it is NOT run.
+Deformation fields on this sculpt = CLOSED. The measurement pass keeps full
+value: the target anatomy is now measured and charted (archive/
+tang_anatomy_2026-11-21), which was the point of acquiring the specimen.
+Remaining real options for the family, for a future human decision round,
+none started: (1) direct-2D for the three tangs (the story's rejected-for-now
+alternative — the measurement chart now specifies what to draw); (2) geometry
+directly FROM the specimen scan (true 3D source, skin from live photos — the
+original "NEW 3D source asset" ruling, untried); (3) commission/adopt a better
+sculpt (none found in the sweep). Candidates stay git-ignored, nothing promoted;
+shipped tang bytes untouched throughout.
