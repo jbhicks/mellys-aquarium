@@ -2004,3 +2004,18 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   coralFan -> Gorgonia law; fan_med scan -> Nicella-family law). Retoning the
   scan toward Gorgonia would have made two on-screen fans identical and had no
   reference authority. No bytes changed; story row updated to closed.
+
+## 2026-11-20 — v2/orphan GLB census (FISH-ART-02's named cheap follow-up) + manifest-pin keying note
+
+- build/gltf holds 43 GLBs; 30 are studio-mapped live files. 13 unmapped orphans
+  listed: *_m1/_uvfix/_undec/_noflip_test/_snoutv1/_premorph/spotfin_v24 +
+  convict_tang (pre-v2) + yellow_tang_premorph. 5 are still READ by tracked code:
+  lod_provenance rows (achilles undec/uvfix), snout_profile_gate evidence
+  (yellow_tang_snoutv1), fish_cfg/catalog name-strings (not file paths). The
+  rest are dead weight but deletion is a registry decision, not a census one:
+  LEFT IN PLACE, inventoried here as the delete-candidate list.
+- A naive stem-join showed "drift" manifest-pin vs main.js; investigated: the
+  manifest is GENERATED from main.js (manifest_build L60-105) and the gates
+  grade via studio_glb_map reading main.js directly (filename law). No drift
+  defect; the apparent mismatches are species-stem vs fish-id keying, handled
+  by construction. check_all C1-C6 stay the authority.
