@@ -41,12 +41,26 @@
     // yaw 0 are the head-on frames that produced the moorish "flat veil" -
     // an edge-on slice of a stripe-free mid-body atlas band, NOT an asset
     // fault: the file flank verts sample 13.8% ink, the sheet 13.3%).
-    f.mesh.rotation.set(0, Math.PI / 2, 0);
-    f.mesh.quaternion.setFromEuler(f.mesh.rotation);
+    // 2026-11-20 (FISH-ART-05 pilot): the fixed yaw only holds for files whose
+    // body length really is local z. The achilles capture posed nose-on at
+    // pi/2, so the axis law is now PROBED not assumed: try all four cardinals,
+    // keep the yaw with the widest world-x box (pattern proven in
+    // /tmp/opencode/achilles_pin_ab.py). Loft-axis files pick pi/2 unchanged.
+    let best = null;
+    for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      f.mesh.rotation.set(0, yaw, 0);
+      f.mesh.quaternion.setFromEuler(f.mesh.rotation);
+      f.mesh.updateMatrix(true);
+      f.mesh.updateWorldMatrix(true, true);
+      const b = new three.Box3().setFromObject(f.mesh);
+      const sx = b.max.x - b.min.x;
+      if (!best || sx > best.sx) best = { yaw, sx, box: b };
+    }
+    f.mesh.userData.__capYaw = best.yaw;
     if (f.phase !== undefined) f.phase = 0;
     f.mesh.updateMatrix(true);
     f.mesh.updateWorldMatrix(true, false);
-    const box = new three.Box3().setFromObject(f.mesh);
+    const box = best.box;
     const c = box.getCenter(new three.Vector3());
     const size = box.getSize(new three.Vector3());
     const D = Math.max(size.x, size.y, size.z) * 1.9;

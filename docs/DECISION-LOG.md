@@ -2329,3 +2329,24 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   human-browser iNaturalist sweep (same shared unlock as sergeant/chromis);
   iNaturalist holds CC BY moray photos too (Susan Prior G. eurostus, CC BY 4.0,
   already visible in the pool) if a second moray angle is wanted.
+
+## 2026-11-20 — capture kit: fixed-yaw pin replaced by deterministic box-probed broadside pin
+
+- The pilot (b133690) proved the box-probed yaw-choice pattern; folded into
+  the standard kit `pilot/capture_fish.js`: all four cardinal yaws measured
+  per mesh, widest world-x box wins; winning yaw recorded in
+  `mesh.userData.__capYaw` as the receipt. The old law ASSUMED the loft axis
+  (body length on local z, yaw pi/2) — true for the lofted GLBs, false for
+  achilles, whose capture posed nose-on and produced the misread A/B.
+- Verified on the live rig, not argued: full fresh kit run, 7/7 spawned
+  species captured with zero throws, silcheck (built-in centre-pixel law)
+  passed for all; achilles J now measures 720x390 (aspect 1.85) — broadside,
+  vs the nose-on capture that aborted the earlier A/B. Moorish 1.27 is its
+  TRUE broadside (its own 2.95:2.33 box receipt), not a pose fault.
+- Named non-finding while grading: `fish_tank_fidelity` reports 2 reds;
+  achilles passes, and the anthias FAIL is against a STALE J (11-19 bytes —
+  anthias was not in this session's spawn lottery, so the kit never
+  re-captured it). That red is pre-existing studio-law state, not this slice;
+  it goes on the same promotion-review list as the sail-membrane eye check
+  (a fresh anthias J needs its species spawned — the page spawn buttons
+  exist for exactly this).
