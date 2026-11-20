@@ -1589,3 +1589,68 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   fleet's mask/hue tooling. Loop cap respected: attempt 1 (naive key of live
   photo) failed mechanically, attempt 2 (specimen single-source) rejected on
   art grounds; no third tuning of the same idea.
+
+## 2026-11-20 — PLAN GATE: two-source composited de-lit albedo (humuhumu attempt 1)
+
+- **Root cause being fixed:** single-source rounds failed in opposite ways —
+  the live photo cannot be keyed (scene light IS the pigment boundary: attempt B
+  ate the dark bars), and the specimen flat-lights perfectly but carries
+  preservative pigment (attempt A rejected on art grounds). The albedo the
+  program needs is a DERIVATIVE of both: specimen geometry/texture/flat L +
+  live-photo hue families + a real pupil.
+- **Method (deterministic, one law, no per-fish fudge knobs):**
+  1. masks: specimen skin = its alpha; live fish = chroma-distance key on the
+     live photo (flat reef background, `--bgfield`-style two-zone key already in
+     prep_fish_skin's toolbox, but used ONLY to bound the chroma map, never to
+     author the skin);
+  2. align: bbox-normalize the live fish mask onto the specimen skin box (both
+     broadside laterals, same species); chroma (LAB a,b) resampled through that
+     map; L kept from the specimen (that is the entire point: flat light, live
+     pigment);
+  3. pupil: dark pupil + live iris ring painted at the specimen eye centre
+     (found by template, recorded in the sidecar).
+- **Where it lives:** `tools/fish-3d/delit_composite.py` (program tool, not a
+  one-off; fixed params -> byte-stable output, asserted by double-run md5).
+- **Evidence path (no shortcuts):** texture swap into a CAND GLB (mirror law
+  verified FIRST — nose-right, lesson of 91a1da9), rig A/B frame vs current skin
+  under the same live law, panel for the eye. NOTHING bakes, promotes, or
+  touches fleet bytes in this slice; promotion is a separate human-eye call per
+  the standing law.
+- **Decision rules fixed NOW:** ship candidate only if (a) silhouette + fins
+  intact (no attempt-A fin collapse), (b) hue family of the stage-7 reference
+  within the direction the 11-19 probe named (blue/dark shares toward photo),
+  (c) flat L preserved (no baked highlight gradients: candidate must read DARKER
+  in top-light than the current skin, i.e. the rig light must move its shading).
+  If (a) or (b) fails: REJECT, stop, name alternatives - this is attempt 3 of
+  the lane; loop law bars a fourth tuning of the same idea, next path is a new
+  source photo (browser hunt for a flat-lit lateral; the PD NOAA route).
+
+## 2026-11-20 — two-source composited albedo: attempt executed, REJECTED at the rig gate (lane stops here)
+
+- **Built as planned:** `tools/fish-3d/delit_composite.py` (program tool; LAW:
+  specimen L + live a,b + live-L high-pass (low-pass = the scene light being
+  removed), 3-landmark affine nose/eye/caudal-base with round-trip assert,
+  painted pupil, LAB forward/inverse self-checked, double-run md5-identical).
+  First run exposed three real bugs, all fixed before judging: affine operand
+  shape, LAB scale (x100 white-point error), and the missing LUMINANCE pigment
+  channel (the black band is an L feature - chroma-only composites lose it).
+- **Rig evidence (same law as 91a1da9):** texture-only CAND GLB (VERIFIED JSON
+  diff = views only), route `**/humuhumu_webgl.glb*`, live stage-7 law, zero
+  pageerrors, production bytes untouched. Panel `shots/DELIT_AB_humuhumu.png`,
+  frames `J-fish-humuhumu-{curctl,delitA}.png`.
+- **Measured verdict vs the pre-fixed rules:** (a) silhouette/fins intact PASS;
+  (b) hue family FAIL - dark share toward the photo: ref cutout 0.475, current
+  skin 0.265, CANDIDATE 0.010 (the black saddle never reached render-dark;
+  meanLum 145 vs ctl 124 vs photo 71 - the candidate moved AWAY from its own
+  stage-7 reference); (c) flat-L/rig-light read FAIL - candidate renders
+  inverted top-bottom gradient (-18.3 vs ctl +47.7): pale belly pigment, not
+  light. A 3-point affine cannot un-rotate a curved live fish onto a straight
+  specimen - the Gratwicke pose smears the pattern into diagonal streaks.
+- **Loop law honored:** this was named attempt 3 of the de-lit-albedo idea in
+  the plan gate; no fourth tuning. The idea is not dead, the SOURCE is wrong:
+  next path (named, not started) is a flat-lit, straight-pose lateral -
+  browser hunt on the PD NOAA/SI route from docs/ART-SOURCING.md (scripted
+  NOAA search CloudFront-403s; needs the human browser 2-min pass already
+  named for REEF-07). Tool kept STATUS:REJECTED-in-header; the PD specimen
+  stays structure-donor-only.
+- No promotion, no fleet/production bytes; check_all unaffected.
