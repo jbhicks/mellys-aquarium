@@ -486,6 +486,10 @@ function mapMeanLuma(map) {
 }
 
 export function tuneScanMaterial(m) {
+  // capture-residue COLOR_0 (fan_med measured all-zero 2026-11-20) would veto
+  // the real texture via GLTFLoader's auto vertexColors — scans' pigment
+  // authority is their baseColor texture, never a capture attribute
+  m.vertexColors = false;
   if (m.map) {
     m.map.colorSpace = THREE.SRGBColorSpace;
     m.bumpMap = m.map;

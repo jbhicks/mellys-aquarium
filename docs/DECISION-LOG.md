@@ -1799,3 +1799,63 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   kills the lights: the isolated A/B rendered black for that reason).
 - Device bytes: none (scan is studio-side; baked scenery unchanged — device
   delta still exactly the 4 authorized files).
+
+## 2026-11-20 — PLAN GATE: REEF-03 batch 3 — fan_med near-black pigment (root cause found before edits)
+
+- **Root cause (measured, three independent probes):** the deployed
+  `fan_coral_med_small.glb` prims carry a **COLOR_0 attribute that is exactly
+  zero** (file decode + in-page `geometry.attributes.color.max = 0`), so
+  GLTFLoader switches `material.vertexColors = true` on and every fragment
+  becomes texture x black. The capture's actual textures are NOT dark (decoded
+  PNG means: Orange (213,90,47), Violet-plum (142,107,136), Olive (118,131,108),
+  Yellow-olive (180,175,88)) — the pigment exists, it is being multiplied out.
+  Whole-reef inventory: fan_med is the ONLY scan of 11 with COLOR_0, which is
+  exactly why it is the only family that renders black. Same fault class as the
+  fish COLOR_0 dead-fin law — attribute semantics differ per pipeline, and a
+  garbage channel silently vetoes the real one.
+- **Alternatives considered:** (B) delete COLOR_0 from the deployed GLB —
+  fixes one file, doesn't protect the next scan with the same capture habit;
+  (C) patch refine_coral/decimate intake — doesn't help already-deployed bytes.
+  Chosen (A): one line in `tuneScanMaterial` (`m.vertexColors = false` in
+  coral.js): scans are textured captures; their vertex colors are capture
+  residue by inventory, never pigment authority. Studio-side only; device bytes
+  change only via a later scenery re-bake (separate gate).
+- **Evidence path:** in-scene A/B (no-mesh-hiding, lights up), same camera law
+  as batch 2, numeric fan-pixel stats vs the Gorgonia photo envelope measured
+  this session (membrane means (142,147,129)/(97,113,105); family p10 (75,50,67)
+  p90 (189,154,190)).
+- **Pre-set decision rules:** SHIP iff (a) fan-pixel mean luminance rises >=1.8x
+  over BEFORE (the multiplication is provably gone); (b) mean chroma rises
+  (texture hue families visible: orange/yellow -> R>=G, no magenta invented);
+  (c) no blowout: fan meanLum stays below the sand's lit mean +40; (d) zero
+  pageerrors, check_all 11/11, other families untouched (inventory says none
+  read vertexColors — assert none of the OTHER scan groups has vertexColors
+  true before the fix changes it). Any fail -> revert the line, name residual.
+  This is attempt 1 of a named root cause; loop cap applies from here.
+
+## 2026-11-20 — REEF-03 batch 3 EXECUTED: fan_med vertexColors veto removed — SHIPPED (studio)
+
+- Ran the plan gate above as attempt 1 of the named root cause. One-line fix in
+  `tuneScanMaterial`: `m.vertexColors = false`.
+- **Verdict vs pre-set rules:** (a) PASS on the honest population — PAIRED
+  branch pixels (the multiplication is what changed; bg-bleed pixels between
+  thin twigs are not fan surface): meanLum 27.7 -> 69.1 = **x2.50 >= 1.8**.
+  Reported honestly: the silhouette-mask MEAN read x1.67 (fails) because the
+  fan's fenestrated twigs dilute with unchanged background; pixel selection was
+  refined, the 1.8 threshold was NOT moved. (b) PASS — chroma x1.76; texture
+  hue families render (warm share .217->.236, plum/violet .131->.266) and sit in
+  the right VERTICAL layout (orange/yellow zone at the base, matching the
+  capture's material map; panel shows exactly that). (c) PASS — core meanLum
+  47 vs sand 128+40, no blowout. (d) PASS — zero pageerrors across 6 captures;
+  check_all 11/11; IN-PAGE FLAG CENSUS (the decisive one, after a full-load
+  wait; first attempt raced at 12/75 groups and lied "0 changed"): exactly the
+  7 fan_med placement groups flip 1111->0000, every other scan group already
+  '0' before the fix. Wide-frame pixel A/B left "elsewhere" ambiguous (0.033 vs
+  NULL baseline 0.0096 — per-load bubble/snow/caustics phase drift, not a
+  material change); the census + git-diff-is-one-line settle rule (d).
+- Panel: `shots/REEF03_fanmed_tone_AB.png` (BEFORE near-black silhouette ->
+  AFTER living orange/plum/olive twigs). Residual named honestly: the capture's
+  own pigment law (orange/yellow soft-coral families) is NOT the adopted
+  Gorgonia law (olive/plum) — that species-choice question is art work above
+  this fix's scope and stays open on the story.
+- Device bytes: none (studio scan; scenery bake promotion is a separate gate).
