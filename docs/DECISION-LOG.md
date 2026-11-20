@@ -1924,3 +1924,27 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   (e) probe re-grades candidate skin s@eye OK; zero pageerrors; check_all 11/11.
   Any fail -> STOP (loop cap reached for this defect), name the simpler path:
   leave the wash to FISH-ART-05's skin re-derivation, log the law for it.
+
+## 2026-11-20 — FISH-ART-06 anthias attempt 2 (zoned de-wash): SHIPPED CANDIDATE-ONLY, verdict vs the rules above
+
+- Op exactly as pre-set (w(u)=0 at u<=.25, 1 at u>=.45, linear; gB .398 law-side,
+  gR=gG 1.037 lum-restore; determinism self-proven, md5 e4af68c1…). File-level
+  zone stats: blush zone byte-identical; wash zone mean B 110->44 (PD law 53),
+  purple .065->.000 at kept luminance.
+- **Rules (rig A/B, route-swap capture, production bytes untouched):**
+  (a) PASS — front-zone rendered B/R 0.959 -> 0.314 (law-side);
+  (b) PASS — front-zone purple .057 -> .000;
+  (c) PASS — tail-zone violet .206 -> **.375** (the lawful male blush not merely
+      survives, it reads stronger as the surrounding wash clears);
+  (d) PASS — whole-fish lum +8.9%, silhouette -1.2%;
+  (e) PASS — probe re-grades candidate `[emb] s@eye 0.09 OK`; zero pageerrors;
+      check_all 11/11; `fish_gate anthias` shows ONLY the EXPECTED facing red
+      (fleet control trio pending human --calibrate — confirmed this turn, the
+      probe reads anthias itself inconclusive-by-anatomy, eye stage OK).
+- **Visual review (the check that convicted attempt 1): PASS.** Panel
+  `shots/TONE_AB_anthias_zoned.png`: candidate = orange body, violet lyre tail +
+  rear blush — the Delso/IFREMER male law; CTL's pale-blue belly/fin wash gone.
+- **STATUS: CANDIDATE ONLY.** Bytes: `/tmp/opencode/anthias_zoned_cand.glb`
+  (embed verified: "5 bufferViews identical, PNG equal"). Promotion = re-film
+  the 4 sheets from it -> fish_gate full + fleet legend -> separate decision.
+  No device bytes this slice; delta still the 4 authorized files.
