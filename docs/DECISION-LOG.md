@@ -1557,3 +1557,35 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - No production bytes, no gate wiring changes; delit/README.md states the usage
   law. check_all 11/11. Next in lane: humuhumu de-lit albedo art round (one
   species, gates + legend per law), anthias reference already in place.
+
+## 2026-11-20 — FISH-ART-06 batch 3 evidence gate: humuhumu de-lit candidate REJECTED (no promotion)
+
+- **What ran (rig, not taste):** built a candidate texture-only GLB
+  (`glb_replace_image.py --out`, VERIFIED: JSON diff = texture views only),
+  served the studio with the live-LOD request (`humuhumu_webgl.glb` — first
+  capture silently swapped NOTHING because my route pattern missed the _webgl
+  copy; caught by identical stats, re-shot) and captured J-style close-ups of
+  control vs candidate under the SAME live stage-7 law:
+  `shots/J-fish-humuhumu-{curctl,delitA}.png`, panel `shots/DELIT_AB_humuhumu.png`.
+  Zero pageerrors; production bytes untouched throughout; candidate swap moved
+  16.1% of frame pixels (the fish).
+- **Bug found and fixed before judging:** the specimen photo is nose-LEFT while
+  the GLB u-mapping law is nose-right (the sidecar that carries "nose" is not
+  part of a texture swap), so the first candidate rendered mirrored; flipped
+  re-shoot is what the panel shows. The e91f077 mirror-law lesson applies to
+  texture swaps, not just sheets.
+- **Verdict (evidence gate, human-eye clause): REJECT as a skin source.**
+  Preserved-specimen pigment is the wrong animal: tan/cream with a brown saddle
+  vs live black band + white/blue lines + orange cheek bar; clouded preservative
+  eye; the specimen's collapsed fins leave the mesh's fin spreads bare. A flat-
+  lit specimen is a STRUCTURE donor, not an albedo.
+- **Program premise CONFIRMED on the frame:** with the de-lit base the rig's
+  light law finally READS (dorsal-to-ventral gradient appears on the candidate
+  and is absent on the baked-lit current skin, where the mesh self-lights).
+  Direction is validated; the missing piece is live pigment, not structure.
+- **Next (named, not started):** two-source composited albedo — specimen flat
+  base x live-hue pigment map from the CC BY Gratwicke photo (bake-safe) with
+  a proper pupil — a real derivation step needing its own plan gate + the
+  fleet's mask/hue tooling. Loop cap respected: attempt 1 (naive key of live
+  photo) failed mechanically, attempt 2 (specimen single-source) rejected on
+  art grounds; no third tuning of the same idea.
