@@ -103,7 +103,10 @@ hero-replacement batch can start without the AI key. BATCH 1 PIECE 1 SHIPPED
 2026-11-20: kit `coralFan` rebuilt as a planar netted sheet (photo law, rig A/B
 `shots/REEF03_fan_AB.png`, -29% verts, magenta palette replaced with measured
 olive/plum family). Batch 2 named by `reef_detail_density`: the `fan_med` SCAN
-is the sparsest on-screen family WITH measured headroom to refine.
+is the sparsest on-screen family WITH measured headroom to refine — BATCH 2
+SHIPPED 2026-11-20: refined 44,998 -> 71,998 faces (72k target, 0.95x-source
+cap), gate shows 2,269 fpk = off the NEEDS list (`shots/REEF03_fanmed_AB.png`);
+named batch 3 = the scan's near-black tank pigment vs the adopted photo law.
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the

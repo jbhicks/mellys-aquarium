@@ -1774,3 +1774,28 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   FACING_REVIEW.png.
 - No production/device bytes touched (probe is pilot tooling; sheets
   inspected, not edited). Device delta still exactly the 4 authorized files.
+
+## 2026-11-20 — REEF-03 batch 2: fan_med scan refined to gate target (studio bytes; gitignored asset)
+
+- `reef_detail_density` (fixed this session) named fan_med: worst instance
+  1,418 fpk vs the fleet law (median 3,764 x 0.6 = need 2,258) WITH source
+  headroom (105,208 src faces). Ran the standing tool:
+  `blender --background refine_coral.py fan_coral_med.glb -> fan_coral_med_small.glb 72000`
+  — deployed 44,998 -> 71,998 faces (cap-safe at 0.95x source; source untouched).
+- **Rig evidence:** same-driver isolate + in-scene frames, BEFORE/AFTER byte
+  swaps verified by loaded-group vert count matching the file exactly
+  (40,185 vs 58,083) and by md5 after restore — the page really rendered the
+  new bytes, zero pageerrors. `shots/REEF03_fanmed_AB.png`. Gate re-run:
+  fan_med 2,269 fpk, OFF the NEEDS list. check_all 11/11.
+- **Named observation (new defect, not fixed silently):** the refined fan
+  renders near-BLACK in-tank in both builds — pre-existing art issue (the scan's
+  own pigment under the tank rig), now visible at higher density. The adopted
+  Gorgonia reference says olive/plum, not black. Candidate REEF-03 batch 3:
+  scan-material tone review against the adopted photo law (material work, not
+  geometry).
+- Driver lesson (logged for reuse): scan instances are async-loaded GROUPS on
+  `window.__corals` — wait on the specific Group, not `__corals.length`; and
+  hide-nothing in-scene framing keeps the light rig (hiding `scene.children`
+  kills the lights: the isolated A/B rendered black for that reason).
+- Device bytes: none (scan is studio-side; baked scenery unchanged — device
+  delta still exactly the 4 authorized files).
