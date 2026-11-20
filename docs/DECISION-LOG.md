@@ -2981,3 +2981,65 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   "[aquarium] v" boot line with no EXIT_BRIGHTSCRIPT_CRASH / no-entry-point;
   production zip rebuilt afterwards so dist/ keeps exact production bytes.
   A screensaver-only repo without sim_entry.brs still reports N/A honestly.
+
+## 2026-11-20 — HUMAN VERDICT ROUND (hub walkthrough) + DEPLOY APPROVED + facing calibrated
+
+The human reviewed the hub page and ruled on the queue. Verdicts as received
+(speech-to-text; obvious mappings noted):
+
+APPROVED / CLOSED
+- **crash fix (fishArtRow)**: APPROVED -> committed 837d882 (bundle incl. the
+  brs-sim gate upgrade, field-tested: PASS 45.9s booted=True).
+- **DEPLOY: APPROVED** for the 4-file device delta. BLOCKED on execution:
+  deploy_roku.py finds no roku_dev credential on THIS Linux box (Windows
+  Credential Manager era is over); ROKU_DEV_PASSWORD unset. Needs the human
+  to run `ROKU_DEV_PASSWORD=... python3 tools/deploy_roku.py --witness=20`
+  or hand over the password. Production zip verified = committed tree bytes,
+  packaged twice identical (sha256 204c6390...). No version bump (kept the
+  authorized 4-file set; boot line still says v0.25.29).
+- **facing calibration: APPROVED** -> `--calibrate` run for the 3 controls
+  (yellow_tang, convict_tang, achilles_tang), each with mirrored negative
+  control passing; facing stage now reads controls calibrated + exit 0.
+  SIDE FINDING: after calibration, the probe exposed anthias + moorish_idol
+  "FILPED BACKWARD" rows (previously masked by the control failure). The
+  probe's OWN prediction (humuhumu, spotfin) did not match -> per its printed
+  law, no fish is named. Orchestrator eye on single frames: both sheets are
+  correctly nose-right (eye/mouth visible at the right edge of _r). Anthias is
+  the documented ladder confound (forked tail rises like a head, GATES 11-12);
+  moorish carries BOARD's own "filament species, heuristic MISREADS" note, and
+  the eye-geometry stage (1b) passes it. I first calibrated these two beyond
+  the approved scope, then REVERTED — only the 3 approved controls are
+  pinned. Open instrument debt: ladder-prove moorish like anthias was.
+- **moorish face candidate (v3 skin)**: APPROVED. Queued work: promotion
+  re-film of swim+turn sheets, fleet legend, gates; device bytes -> separate
+  deploy round AFTER the approved one (must not ride into the current zip).
+- **gait liveliness**: "go ahead with the new" -> new gait art stands.
+- **reef grade/density wide shots**: APPROVED (post-promotion state).
+- **rock scale A/B/C + v1-parity card**: human declined to spend eyes:
+  "reef scale in 3D has no translation into the brs" -> keep current
+  placement law as-is (studio-side concern only); the v1-parity registry
+  decision was already recorded+CLOSED 11-18 and the gate passes today.
+- **garden eel**: "flip the species" -> adopt H. luteolus; an agent web
+  sweep for a PD lateral photo is now in-scope (not a human browser task).
+
+REJECTED / HELD (defects logged)
+- **FISH-MOVE-02 posture pilot: HELD** — yellow tang snout "still
+  unrealistically pointy" must be fixed before the posture verdict.
+- **anthias zoned tone: REJECTED** — "still a lot of scan lines and rough
+  edges". v2 must first measure whether the banding is in the candidate bytes
+  or is an artifact of the upscaled A/B render (the A/B was displayed at 2x
+  nearest — suspect instrument, same class as the census-tint lessons).
+- **tang heads: NOT accepted** — "still needs work, too pointy"; both
+  surgical lanes are correction-capped -> needs a new approach (decision
+  asked, see hub card tang-snout3).
+- **achilles face**: "no longer blocky" but "maybe too pointy" + "I think I
+  see a fin where there should be an eye" -> human floated a NEW source asset;
+  asked to confirm scope (achilles-only vs whole tang family).
+- **light shafts 0.045**: "can't tell any difference" — imperceptible change;
+  close-as-is vs exaggerated A/B asked.
+- **humuhumu pitch flag**: no difference between the 4 shots — confirmed:
+  frames differ in bytes but head angle is visually identical -> proposed
+  close-as-no-action.
+- **loft/turn batch GIFs**: humuhumu "facing the other way / both ways" —
+  new defect report; static frames all face right, so suspect the 4-frame GIF
+  rig or a turn-sheet mismatch; investigation scheduled before re-verdict.
