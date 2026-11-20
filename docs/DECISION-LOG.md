@@ -2350,3 +2350,70 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   it goes on the same promotion-review list as the sail-membrane eye check
   (a fresh anthias J needs its species spawned — the page spawn buttons
   exist for exactly this).
+
+## 2026-11-20 — REEF-04 particle clauses EXECUTED (studio side); fogged-ridge seam adjudicated LAWFUL
+
+- Executed the particles paragraph (the remaining measurable REEF-04 clause —
+  shafts/caustics/specular shipped or closed earlier):
+  1. The bubble sprite was a bright-core glow dot (0.95-alpha white centre) —
+     literally the story's named "glowing bubble dots" failure. Rewritten to
+     the law: transparent centre (0.05), thin bright rim, upper-left
+     asymmetric highlight.
+  2. The bubble column was uniform random scatter across the tank. Law reads
+     "one or two vent plumes": 110 bubbles now live on two VENTS anchors
+     (±2.2 jitter) and recycle back onto their vent at column top.
+  3. Marine snow had one scalar size for all 420 points. Per-particle `aSize`
+     attribute scales gl_PointSize via onBeforeCompile (studio shader law
+     untouched — this is particle presentation, not the caustic field).
+- New standing rig instrument `pilot/reef04_particles_audit.js` (same pattern
+  as caustics_audit.js). ALL LAWS PASS on the live page: sprite centre 11.6 <
+  rim 195.5 luma; plumes = 2 connected components over 110 points; snow aSize
+  p05/p95 = 0.56/1.54 (ratio 2.77). Zero pageerrors, so the aSize patch
+  compiles. Visual receipt shots/REEF04_particles.png. Studio-side only —
+  particles are procedural, ZERO device bytes.
+- FOGGED-RIDGE SEAM adjudication (row 476 of the 1280x800 default frame,
+  band step ~ -17 luma): NOT introduced by this slice and LAWFUL.
+  - Attribution by toggle receipts, not opinion: TG_only_sand_bg (corals,
+    fish and backdrop hidden — ONLY the pre-existing sand + far-band layers)
+    still carries the line at edge 82/fullness 1.00; hiding the 2400-wide sand
+    removes it (edge 21); hiding the 120-wide far band shifts the step to row
+    454. The line is the far band's PAINTED ridge against fogged sand — both
+    layers are untouched water.js bytes (the earlier bgLayer-fade experiment
+    on this line was reverted before any commit).
+  - Law #1 (no decorative plane edge inside the frame): PASS — the band's
+    geometry bottom edge projects to row 579 (world->screen receipt) and its
+    alpha reaches 0 through the uv fade (~rows 514-579), so no plane edge is
+    visible at 476.
+  - Law #2 holds: water.js (lines 82-83) documents the fogged ridge line at
+    uv ~0.43 as INTENTIONAL (the far-reef silhouette; backdrop stays fog
+    colour there). The row-mean profile is graduated, spread over 20+ rows
+    (crest 113.8 -> trough 85.1), not a hard 1-2-row alpha cut.
+  - Correction loop capped: the fade-shape experiment (attempt 1) moved the
+    measured row without removing the step; per the two-attempt law no further
+    heuristic tuning. If human review wants the ridge softer, the lever is the
+    far-band art's contrast/opacity (art direction, measured numbers above),
+    not geometry.
+
+## 2026-11-20 — LIB-01/LIB-02 status read vs the ACTUAL manifest schema; gap inventory final
+
+- LIB-01 (manifest generated 2026-11-20 by manifest_build.py; 23 fish entries
+  plus runtime_special/creatures/visitors/studio_only scopes):
+  - CARRIED TODAY: schema/generated/tool stamp, species IDs, paths, cell sizes,
+    frame/pose counts (filmed_ids), DIRECTION (sheet keys l/r/turn_l/turn_r/
+    turn2_*), per-file SHA-256, class, provenance identity, studio block;
+    check_all C1-C6 enforce drift. fish_art_table.brs header cites the manifest
+    as source of truth — the versioned-manifest half of the row is real.
+  - GAP INVENTORY (final, the inputs the tier clauses still lack): scenery/
+    scene entries (reef + sand assets are not manifested), depth/light/gait
+    tags, anchors, decoded-bytes per file, tier definitions from measured
+    device data, transient download/decode peak modelling. Row stays Blocked
+    exactly as written — these are missing INPUTS (scenery/depth variants,
+    device data), not code gaps.
+- LIB-02: Blocked-by-LIB-01 unchanged. Noted: the "lean embedded art set"
+  clause already describes current state (all art ships in the installer; no
+  downloader code exists), so the row is purely additive work gated behind
+  LIB-01 inputs + device-byte authorization. Zero bytes spent.
+- REEF-07 status line verified against the row: unchanged since the 11-20
+  SOURCE UPDATE — both clauses blocked on the human re-capture (floor: flat
+  slab; boulder: closed exterior); the StJohn CC BY 2.0 sand-grain reference
+  stands as the texture-side input. Nothing executable without the human.

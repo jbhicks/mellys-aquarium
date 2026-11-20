@@ -453,6 +453,12 @@ evolving) shipped in the WebGL studio 2026-11-19 — measured, see DECISION-LOG.
 Specular audit clause (WebGL side) CLOSED 2026-11-19: witness-list stamps
 11-18/11-19 on shipped bytes incl. the normals-fixed law (BOARD line 45;
 DECISION-LOG). Roku caustic-variant clause remains open (device witness).
+PARTICLE CLAUSES EXECUTED 2026-11-20 (studio side): bubble sprite rebuilt to
+law (transparent centre/thin rim/asymmetric highlight), bubbles concentrated
+into two vent plumes, marine snow given per-particle sizes; standing rig
+instrument `pilot/reef04_particles_audit.js` — ALL LAWS PASS. The row-476
+tone line is the INTENTIONAL fogged-ridge silhouette (law #2; toggle +
+projection + profile receipts). DECISION-LOG 2026-11-20.
 
 ### Current caustics evidence
 
@@ -525,7 +531,9 @@ needs a re-capture (floor: flat slab; boulder: closed exterior).
 SOURCE UPDATE 2026-11-20: the texture-side input is no longer AI/capture-only —
 `tools/reef-photo/ref/sand_aragonite_StJohn_CC-BY2.jpg` (3008×2000, CC BY 2.0,
 bake-safe, license verified) is adopted as biogenic-sand grain reference for
-whichever substrate route ships; the GLB capture clause stays open.
+whichever substrate route ships; the GLB capture clause stays open. SWEEP
+CONFIRM 2026-11-20: rows unchanged — both clauses remain blocked on the human
+re-capture (DECISION-LOG 2026-11-20).
 
 The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
 (28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one

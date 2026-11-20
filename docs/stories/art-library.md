@@ -11,7 +11,11 @@ depth variants exist to measure. FOUNDATION PARTIALLY SHIPPED 2026-11-20:
 `tools/fish-3d/fish_manifest.json` (FISH-ART-01 slices 1-3) already carries
 schema, species IDs, paths, cell/pose counts, and SHA-256 for every fish file,
 with drift gates C1-C6 in check_all; scenery/depth variants and measured device
-data remain the missing inputs for the tier clauses.
+data remain the missing inputs for the tier clauses. STATUS READ 2026-11-20:
+manifest also carries direction (sheet keys) and provenance identity; final
+gap inventory = scenery entries, depth/light/gait tags, anchors, decoded-bytes,
+device-measured tiers + transient peaks (DECISION-LOG 2026-11-20). Blocker
+unchanged.
 
 ### Implementation shape
 
