@@ -43,7 +43,9 @@ The revndk arc stays closed (clean-room only).
   a horizon seam; painted light tapers to zero at the seabed line.
 - Verdicts come from the rig: freeze (`pauseAll`) + A/B renders + pixel-depth
   probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled).
-  Screenshots for the human via `grab()` → shot server.
+  Screenshots for the human via `grab()` → shot server. **Verdict frames always
+  reach the human as a clickable link on the review hub**
+  (`http://<host>:8094/`, runbook §6) — never a bare path.
 - **Every fish change passes `tools/webgl/pilot/fish_gate.py`** (the six-stage
   list, per-fault history, and calibration numbers live in `pilot/GATES.md`:
   GLB topology → axis → sheet facing → baked gait → zip contract → tone vs

@@ -196,6 +196,15 @@ Sub-agent **sessions are ephemeral and are not in the repo**. The durable
 record is:
 
 - the code and its commit history on `feat/fish-integrity-milestone`
+- **the review hub** — the human's window into verdict frames. Evidence images
+  are committed (or generated) under a hub-mounted root and listed on a card in
+  `tools/review_page.py`; regenerate with `python3 tools/review_page.py`. The
+  static server is `python3 tools/review_page/server.py` (LAN, port 8094; check
+  with `curl -s -o /dev/null -w "%{http_code}" http://<this-host>:8094/` and
+  start it if down). **Always hand the human a clickable
+  `http://<host>:8094/...` link, never a bare filesystem path**; files outside
+  `tools/webgl/shots/` get an `EXTRA_PATHS` entry in `review_page.py` so the
+  card renders them.
 - `tools/webgl/coord/BOARD.md` + a journal (`coord/<slot>-<name>.md`) for live
   multi-agent state and claims
 - `docs/ROADMAP.md` and `docs/stories/*.md` for priorities and acceptance
