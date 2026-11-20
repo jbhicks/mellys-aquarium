@@ -2444,3 +2444,33 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   species, the route is that species getting a GLB through the studio lane —
   recorded in the row so it is a decision, not a rediscovery. Item CLOSED;
   items 1-2 of the list stay human-gated (eye review; iNaturalist sweep).
+
+## 2026-11-20 — FISH-ART-03 fleet-wide re-stamp: all three hole/clipping laws green on current bytes
+
+- Ran the row's own acceptance instruments against SHIPPED bytes (not the
+  earlier candidate-installed runs):
+  1. `sheet_holes_probe.py` fleet default: **23 species, 0 fail, clean sheets
+     46/46** — no dust/big/body holes/border clipping on any swim or v1 turn
+     sheet.
+  2. `clip_rim_probe.py` (the absolute-zero story: convict 2.96% / achilles
+     1.83% body zeros vs photos 0.04%): verdict on current sheets — **resample
+     fringe: none; real interior shading clip: none**. The non-negative-kernel
+     downscale law in pilot_bake holds; the two flagged species no longer flag.
+  3. `render_holes_probe.py` (render space, "background leaking through the
+     animal" in the tank composite), run on TODAY's fresh SIL pairs (the
+     broadside-pinned captures): **see-through gate OK** — achilles 0 holes /
+     0 dust, where the 2026-11-15 full-fleet stamp failed the tang *_webgl
+     LODs (353-397 dust = decimation pinholes). Mechanism of the cure: the
+     FISH-ART-05 envelope-law LOD is a closed shell, so its live-path pinhole
+     class is gone; spotfin (the probe's 11-15 instrument-WATCH, 44k-px
+     enclosed gap) now reads 0.00%/1 comp on a true-broadside SIL — the old
+     number was an edge-on-veil artifact of the unfixed capture pose.
+- Row status updated: "known see-through findings" declared historical; the
+  two clauses that CANNOT be closed studio-side stay open and named —
+  simulator composite (device witness = human gate) and the puffer
+  polygonal-fin artifact (FISH-ART-04 artifact clause, fix lives in
+  FISH-ART-05 skin/fin re-derivation).
+- Note: yellow/convict SILs were not on disk for today's capture lottery, so
+  the render-space stamp covers the 12 spawned + achilles (the tang-LOD cure is
+  proven on the achilles instance of that shell family); their sheet-space and
+  clip-rim verdicts are fleet-green today.
