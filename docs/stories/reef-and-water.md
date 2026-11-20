@@ -126,7 +126,7 @@ follows the adopted NOAA PD *Nicella* tan/olive law (DECISION-LOG; measured
 families match). Kept as-is; no bytes to change. HERO-REPLACEMENT BATCH OPENED
 2026-11-20: porites family intake done — Smithsonian CC0 *Porites compressa*
 scan (topology-clean, 19.5x headroom, one-hero evidence decisive, DECISION-LOG);
-fleet swap queued behind review; montipora next via the same CC0 lane;
+fleet swap queued behind review; montipora INTAKED 2026-11-20 (same rules, A/B clean, 12.5x, +7% form match); coral_piece third.
 coral_piece source TBD.
 
 The first target is the central procedural brain mound: its single-frequency

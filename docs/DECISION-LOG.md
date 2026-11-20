@@ -2576,3 +2576,31 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
 - Montipora (same census NEEDS list) can take the same lane: Smithsonian holds
   CC0 Montipora type specimens (M. danae, M. rigida, M. poritiformis found in
   the same survey); coral_piece remains the third family — source TBD.
+
+## 2026-11-20 — REEF-03 hero-replacement batch 2: CC0 Montipora verrilli scan INTAKED; A/B decisive, form match clean
+
+- Second family of the same plan-gated batch (bdc7e78 rules apply unchanged).
+- TAXON FIRST: no CC0 *M. capricornis* record exists (targeted API search,
+  rowCount 0). Adopted *Montipora verrilli auaensis* holotype USNM 68213 —
+  parent species *M. verrilli* Vaughan 1907 is IUCN-resident in Hawaiian Is.
+  and Bishop holds Maui/Oʻahu/NWHI specimens; subspecies locality (Tutuila)
+  recorded in CREDITS. Same-species geometry, honest annotation — the
+  capricornis-vs-verrilli naming of the deployed family file is flagged for
+  the swap batch (both are lawful Hawaiian rice corals; the AI-v2 geometry
+  was never capricornis-faithful anyway — it is a lamellar plate stack).
+- R1 PASS: CC0 read from the source API record; 10,141,644 B == announced
+  FILE_SIZE; sha 1331dedf…; CREDITS written.
+- R2/R3 PASS (pilot/si_scan_topology.py, new reusable instrument — batch 3
+  runs it unchanged): 150,000 tris, ONE welded connected component, 12.5x
+  the deployed 12,000.
+- EARLY-EVIDENCE A/B (`shots/REEF03_montipora_ABclose.png`, slot (14,10),
+  zero pageerrors): deployed instance is a tiered lamellar plate stack with
+  the same uniform-stipple law failure; the scan carries genuine encrusting
+  undulation and coenosteum relief. FORM MATCH: footprint-fit candidate box
+  2.74x1.45x2.77 vs deployed 2.77x1.35x2.74 (+7% height) — unlike the
+  porites dome-vs-chunk condition, this specimen needs no per-instance
+  proportion gymnastics; floor contact seated on the slot base.
+- Verdict per R5: PASS -> montipora joins porites as QUEUED for the
+  fleet-swap batch (swap batch = both families + name reconciliation +
+  pigmentation law + grounding probes; still zero production bytes today).
+  Remaining NEEDS family: coral_piece — third intake, same lane, next slice.
