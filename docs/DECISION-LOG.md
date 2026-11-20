@@ -3196,3 +3196,14 @@ anthias_instcheck_2026-11-21/`; hub card flipped to a fair re-present. The
 zoned de-wash candidate is NOT promoted — it goes back to the human eye at
 product scale first; only after acceptance would the sheets be re-filmed and
 the full gate + fleet legend run.
+
+## 2026-11-21 — Anthias "vertical lines" traced: pre-existing loft-shell render artifact, production shares it, candidate exonerated
+Human eye caught vertical line artifacts on the product-scale re-present.
+Elimination on real bytes (archive/anthias_lines_2026-11-21/): texture RGB
+clean both files; skins are RGB-mode (no alpha seams); mesh carries 4x duplicate
+verts + split custom normals, but the WELDED+smoothed candidate still shows the
+exact same lines -> not shading seams; lines are at identical positions in the
+PRODUCTION big render -> inherited loft double-wall overlap; shipped sheet cells
+detectors find nothing -> sub-pixel at product scale, not carried by the bake.
+Candidate tone remains the fair object of the verdict. Filming caveat: after any
+candidate film, re-run the sheet line detector before promotion.
