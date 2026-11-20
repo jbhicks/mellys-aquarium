@@ -50,7 +50,15 @@ carries 0.05% fin-flagged vertices (366) — RESOLVED SAME DAY: the manifest's
 orphan v2 is not a runtime path (manifest join answered it; a census of unused
 v2 siblings is the cheap follow-up). The 0.9-1.7% class (`ornate_butterfly`
 non-live, `stripebelly_puffer`, `humuhumu_webgl`) sits at the low end.
-Topology clauses (region classification, sail-on-body) remain the open M0 work.
+Sail-on-body clause CLOSED at classification level 2026-11-20: envelope-ridge
+law shipped in `render_fish.py` (disk-opening r=0.08H + 0.025H depth law,
+calibrated over all 21 masks by `pilot/sail_env_probe.py`; shipped code proven
+byte-equal to the calibrated census; end-to-end export A/B isolates its
++207-vertex delta from a pre-existing 15.4% full-density-export coverage that
+predates this change). Named rate-limiter: sail flags land on only ~0.1% of
+loft vertices (mesh, not flags — FISH-ART-05). Region-classification clause
+(explicit named fin regions) remains open M0 work, owned jointly with that
+anatomy arc.
 
 ### Current evidence
 
@@ -66,7 +74,9 @@ is complete.
   RGB production skin's implicit alpha.
 - Replace purely geometric thin-region guesses with explicit body/dorsal/anal/
   caudal/pectoral regions where the current law produces ambiguity.
-- Close the known sail-on-body gap; do not mistake thick flank for membrane.
+- ~~Close the known sail-on-body gap; do not mistake thick flank for membrane.~~
+  DONE 2026-11-20 (envelope-ridge law, DECISION-LOG; flutter itself waits on
+  the separate-fins anatomy below — the flags have nowhere dense to land).
 - Separate fin translucency, rays, and flutter from the body material and wave.
 - Validate raw sculpts, lofts, and decimated live LODs independently.
 - Add tests for normalized VEC3/VEC4 attributes and all injected uniforms.

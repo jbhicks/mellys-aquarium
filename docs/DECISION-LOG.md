@@ -1948,3 +1948,43 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   (embed verified: "5 bufferViews identical, PNG equal"). Promotion = re-film
   the 4 sheets from it -> fish_gate full + fleet legend -> separate decision.
   No device bytes this slice; delta still the 4 authorized files.
+
+## 2026-11-20 — FISH-ART-02: sail-on-body clause CLOSED by the envelope-ridge law (classification level); mesh rate-limiter named to FISH-ART-05
+
+- GATES stage 1 owed an "envelope-ridge detector" for a long low sail SITTING
+  on the body (tang dorsal/anal): thin in NEITHER axis, invisible to the
+  two-axis membrane law, and the human-verified sail-on-body fault class.
+  Census first (6 base masks, ridge = mask above the >=13%H vertical-run core):
+  tang-family ridges span 0.6-22% of body columns — the gap is real and sized.
+- **Law (shipped in `render_fish.py`, right after the two-axis law, before the
+  nose-band exemption so that guard covers the union):** morphological OPENING
+  of the silhouette by a DISK (r = 0.08 body-height) keeps exactly the thick
+  torso (a disk fits) and drops the sail; new flags = (mask & ~envelope) &
+  ~two-axis-zone, kept only where the ridge vertical run >= 0.025H — the depth
+  law, which is what the census said distinguishes a sail from notch slivers.
+  Pure numpy (Blender python carries no scipy — verified in the runtime).
+- **Calibration (pilot/sail_env_probe.py, the standing instrument):** swept
+  r 0.04-0.18 x depth 0.010-0.025 over ALL 21 prepared masks. At the chosen
+  point: new ridge share 0.03-2.9% (tangs 0.24-0.67%, moorish 1.31%),
+  flank-core proxy FP <=0.10% on 20/21 masks; the single 0.219% (raccoon_v2)
+  is at u in {0,1} — a tight-crop bbox-edge artifact, not torso. Eye-verified
+  FP zooms (humuhumu, moorish, raccoon): fused fin-base wedges and crop edges,
+  ZERO thick-flank misclassification — which is what the clause actually
+  forbids. The proxy over-counts fused fin bases (fin+body admits both runs);
+  reported as such, law kept strict.
+- **Proof chain:** shipped code block extracted from the shipped file and exec'd
+  == the calibrated census output on real masks (byte-equal); full
+  `render_fish.py` FISH_GLTF export of achilles_tang succeeds with the law;
+  end-to-end coverage A/B (envelope disabled vs on, same machine, same file):
+  83,249 -> 83,456 fins (+207 sail-base verts). Also measured honestly:
+  a fresh full-density export reads 15.4% vertex coverage from the PRE-EXISTING
+  two-axis law (the live webgl pins are decimated generations at 1-2.7%) —
+  the gate law is `fins>0 and cov<=0.5`, both exports PASS, gate green; noted
+  so nobody later mistakes 15.4% for this change's doing.
+- **Rate-limiter named (blocker-class info, not a silent green):** on achilles
+  the ridge covers 0.84% of mask area but holds only ~0.1% of MESH vertices —
+  the flags fire on geometry that is too sparse to carry visible flutter. The
+  sail will not visibly ripple until FISH-ART-05's anatomical lofts/separate
+  fins give it vertices. Flag law closed; motion law owns the rest.
+- No production bytes touched (export-side classification + pilot tool; no
+  re-export promoted). Device delta still exactly the 4 authorized files.

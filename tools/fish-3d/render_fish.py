@@ -332,9 +332,10 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
         # 6% of body length AND a vertical segment of 13% of body height
         # inside the silhouette; MEMBRANE = the rest (thin in either axis:
         # the fanned caudal sheet, ray fields, fin tips). Measured body-core
-        # false positive <=0.1% of mid-body mask. Known gap: a long low sail
-        # SITTING on the body (the tang dorsal/anal) is outside neither axis -
-        # that law is owed (env-ridge detector); do not call coverage complete.
+        # false positive <=0.1% of mid-body mask. The known gap - a long low
+        # sail SITTING on the body (the tang dorsal/anal) is outside neither
+        # axis - is CLOSED 2026-11-20 by the envelope-ridge law below
+        # (pilot/sail_env_probe.py census).
         def _h_open(m, r):
             w_ = m.shape[1]
             r = max(1, int(r))
@@ -346,7 +347,67 @@ if (os.environ.get("FISH_FIN") or os.environ.get("FISH_GLTF")) and not os.enviro
             for k in range(r):
                 core[:, :w_ - k] |= fits[:, k:]
             return core
+
+        def _h_runs(m):
+            out = np.zeros_like(m, dtype=np.int32)
+            for c in range(m.shape[1]):
+                out[:, c] = np.where(m[:, c], (out[:, c - 1] if c else 0) + 1, 0)
+            return out
         zone = sil & ~(_h_open(sil, 0.06 * IW) & _h_open(sil.T, 0.13 * IH).T)
+        # Envelope-ridge law (FISH-ART-02 sail-on-body clause, 2026-11-20): the
+        # two-axis law above cannot see a long low sail sitting ON the body - it
+        # is thin in neither axis. Opening the silhouette by a DISK of radius
+        # 0.08*IH keeps exactly the thick torso (a disk fits) and drops the
+        # sail; ridge = mask minus envelope, kept where its vertical run is
+        # >= 0.025*IH (notch slivers are not membrane; the depth law came from
+        # the census of all 21 prepared masks - pilot/sail_env_probe.py).
+        # Documented failure modes: fused fin-base wedges get flagged (harmless
+        # - those vertices should flutter); very tight crops can flag bbox-edge
+        # columns (raccoon_butterfly_v2). Zero torso-flank misclassification
+        # under eye review at every tested radius.
+        def _disk_open(m, r):
+            r = max(2, int(r))
+            Hh, Ww = m.shape
+            rl = _h_runs(m)
+            er = np.ones_like(m)
+            rows = np.arange(Hh)
+            for dy in range(-r, r + 1):
+                w = int(np.floor(np.sqrt(r * r - dy * dy)))
+                ysrc = np.clip(rows + dy, 0, Hh - 1)
+                cond = rl[np.ix_(ysrc, np.clip(np.arange(Ww) + w, 0, Ww - 1))] >= 2 * w + 1
+                er &= cond & ((rows + dy) >= 0)[:, None] & ((rows + dy) < Hh)[:, None]
+            op = np.zeros_like(m)
+            for dy in range(-r, r + 1):
+                w = int(np.floor(np.sqrt(r * r - dy * dy)))
+                if w >= Ww:
+                    continue
+                src = er[np.clip(rows + dy, 0, Hh - 1), :]
+                bad = (rows + dy < 0) | (rows + dy >= Hh)
+                cs = np.cumsum(src, axis=1)
+                idx = np.arange(Ww)
+                lft = idx - w - 1
+                acc = cs[:, np.clip(idx + w, 0, Ww - 1)] \
+                    - np.where(lft >= 0, cs[:, np.clip(lft, 0, Ww - 1)], 0)
+                acc[bad, :] = 0
+                op |= acc >= 1
+            return op & m
+
+        def _v_depth(m, minlen):
+            keep = np.zeros_like(m)
+            minlen = max(2, int(minlen))
+            for x in range(m.shape[1]):
+                idx = np.flatnonzero(m[:, x])
+                if not len(idx):
+                    continue
+                split = np.r_[0, np.flatnonzero(np.diff(idx) > 1) + 1]
+                ends = np.r_[split[1:], len(idx)]
+                for s, e in zip(split, ends):
+                    if e - s >= minlen:
+                        keep[idx[s]:idx[e - 1] + 1, x] = True
+            return keep
+
+        ridge = sil & ~_disk_open(sil, 0.08 * IH) & ~zone
+        zone = zone | _v_depth(ridge, 0.025 * IH)
         nb = int(0.10 * IW)   # anatomically nothing fin-shaped ahead of the head
         if nose_u == "left":
             zone[:, :nb] = False

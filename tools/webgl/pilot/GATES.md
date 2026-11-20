@@ -135,7 +135,14 @@ nose band (u<0.10) never flags. Calibration over all 10 prepared masks: zone
 bands per species. KNOWN GAP (owed law, do not claim completeness): a long low
 sail sitting ON the body (tang dorsal/anal) is thin in neither axis — an
 envelope-ridge detector is a separate round; the silhouette law still catches
-sculpt fins that reach past the photo outline.
+sculpt fins that reach past the photo outline. CLOSED 2026-11-20: the envelope
+ridge law SHIPPED into render_fish.py (disk-opening of the silhouette, r=0.08IH,
+ridge kept where vertical depth >=0.025IH; census + calibration in
+pilot/sail_env_probe.py over all 21 prepared masks, flank-core FP <=0.22% worst
+and that one is a crop-edge artifact - eye review found zero torso mis-flag at
+any tested radius). Residual named honestly: on achilles_tang the sail ridge is
+0.84% of MASK but only ~0.1% of MESH vertices - the flag fires, the flutter is
+rate-limited by the loft mesh (FISH-ART-05 anatomy work, not a flag gap).
 
 
 ## Stage 2 — AXIS (GLB vs studio config).  `fish_axis_probe.py`
