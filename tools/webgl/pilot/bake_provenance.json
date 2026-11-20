@@ -398,5 +398,25 @@
    "turn_r": "bcbe7ecea45664047bd73b25fc4c67fb",
    "turn_l": "1f2bee1f1b386d0d4038e9b12846aa09"
   }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "pink_maomao",
+  "baked_at": "2026-11-20 03:39:45",
+  "card": {
+   "file": "tools/fish-photo/cut/pink_maomao.png",
+   "md5": "4a92d63836c9d155132f54fda3a3f066"
+  },
+  "params": {
+   "frames": 24,
+   "grade": 1.0,
+   "fill_holes": true
+  },
+  "sheets": {
+   "swim_r": "7f0415c756a5cd873d6e8e24a9b6d057",
+   "swim_l": "471d0b7cdd49612ca6233bdde1dc39de",
+   "turn_r": "cf6d74002dd8622e9a82e555c15ab8d1",
+   "turn_l": "68cfff2b730d292d2636e53df223a786"
+  }
  }
 ]

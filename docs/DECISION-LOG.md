@@ -2133,3 +2133,55 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   belongs to the orchestrator before any art round; the art round itself
   (keyability pass -> cutout -> swim bake -> gates -> legend) is the separate
   small batch once ruled. No art bytes this slice.
+
+## 2026-11-20 — ORCHESTRATOR RULING: pink maomao C. longimanus ADOPTED as FLEET-01 magenta candidate (candidate-only art round authorized)
+
+- The roster-ecology ruling named yesterday, taken now with the standing gates
+  as the test. RULING: adopt *Caprodon longimanus* as the magenta species and
+  run the full direct-2D candidate round.
+  For: Hawaii-resident on the IUCN native list (Mundy 2005 anthiine revision —
+  the same work that convicted our audit's *schlegelii* claim); anthiid body
+  plan (family Anthiadidae) sits lawfully beside the shipped lyretail anthias;
+  measured keyability PASS today — opaque fringe 0.0000 (the exact failure
+  class that rejected the sergeant), fill 0.605 in band, holes 0, edge contact
+  0; measured pigment law fills the census gap (magenta 15.7% vs fleet 2.3%).
+  Against, recorded: anti-tropical, 1–400 m, Hawaiian records are deep-channel
+  — a showcase-fidelity judgment call.
+  Scope limit that makes it cheap: CANDIDATE ONLY. No images/fish, no catalog,
+  no manifest, no device bytes; promotion remains a separate human+device gate.
+  Revert cost if the call is wrong: delete two ignored candidate dirs' worth
+  of files + two one-line tool rows.
+- Pre-set candidate-round rules (same law as spotfin/milletseed/pyramid):
+  keyability done above; sheet contract 24 distinct cells, L/R mirror 24/24,
+  zero border contact, zero dust (test_turn + gate holes/sholes stages);
+  fish_gate full on the installed candidate with --photo --skip-zip; pigment
+  vs the adopted photo; topology/tank stages N-A (no GLB, no studio capture)
+  exactly as the three precedent candidates; anything else red -> STOP at the
+  two-attempt cap and report, do not tune the heuristic past the law.
+
+## 2026-11-20 — pink maomao art round CANDIDATE BUILT: gates green (2 named non-verdicts), candidate-only per law
+
+- Ruling executed same day. Card `cut/pink_maomao.png` (--flip, nose right);
+  bake `swim.py pink_maomao --frames 24 --fill-holes --turn`: fish 105x39 in
+  cell (110,48), ped 0.75, 140 KiB/dir, Law-P provenance record written.
+- Contract (`test_turn.py`): ALL PASS — 3 turn cells monotone 91/55/23 px,
+  >=1 px margin, L/R byte-exact mirror, tone 1.000/0.975/0.968 in [0.85,1.07].
+- `fish_gate pink_maomao --photo --skip-zip` (sheets installed, then REMOVED —
+  images/fish byte-clean, verified via git status): pigment **PASS** (photo
+  head-dark 0.129 vs sheet 0.144, keep 112%, reg ncc 0.91), landmarks **PASS**
+  (ncc 0.91), see-through OK, sheet holes clean sheets 2/2. Named non-verdicts,
+  identical to the spotfin/milletseed/pyramid precedent: `facing` FAILED = the
+  fleet-wide control red (calibration trio, not a maomao verdict); `tank`
+  NO SHOT (needs a studio capture — a promotion-time stage); GLB-path stages
+  (topology/finattr/axis/eyefacing) emit no row for a sheet-only stem;
+  idmarks silent (no named ink); ship skipped by flag.
+- **Visual review PASS** (`shots/direct2d/pink_maomao_candidate.png` +
+  `pink_maomao_motion.gif`): zero fringe on light bg, eye/ mouth read, pink
+  identity survives the grade, swim loop unbroken across cells 0/6/12/18,
+  turn cells foreshorten correctly. The actinic-blue tail/fins of the photo
+  individual are its flash falloff, recorded in CREDITS as the tone-anchor
+  caveat; the mid-body pink is the law and the sheet carries it.
+- STATUS: **CANDIDATE ONLY** — bytes live in the ignored out/ + provenance
+  record only; no images/fish, no catalog, no manifest, no device bytes.
+  Promotion (install + catalog + manifest + fleet legend + device witness) is
+  a separate human-authorized gate, as always.
