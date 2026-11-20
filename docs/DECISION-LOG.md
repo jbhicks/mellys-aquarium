@@ -2037,3 +2037,40 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   reference-only; PD hits are a different species, H. luteolus). Decision to
   revisit when either the human-browser pass finds NOAA/aquarium laterals or
   the species choice flips to luteolus (PD lateral available then).
+
+## 2026-11-20 — PLAN-GATE VERDICT: FISH-ART-02 region-classification clause -> transfers to FISH-ART-05, not separately actionable
+
+- **Why asked:** the clause ("replace geometric thin-region guesses with explicit
+  body/dorsal/anal/caudal/pectoral regions where the current law produces
+  ambiguity") is the last open FISH-ART-02 topology item; the sail-flutter
+  rate-limiter measured today (~0.1% of loft vertices on sail ridges) sits at
+  its boundary.
+- **Consumer audit (measured, not assumed):** the entire runtime contract is
+  `aFish = vec2(fin, s)` — `fin` is BINARY; the membrane ripple derives its
+  span from POSITION + `uLen`, not from region identity (main.js L795-826);
+  the fragment side receives the same binary (vFin/vFinU). The bake path splits
+  one translucent membrane material off the binary zone. The generated
+  BrightScript table carries no region concept. => A per-region attribute today
+  has ZERO consumers; it would be dead bytes in every shipped GLB.
+- **Where the anticipated ambiguity actually showed up, and what closed it:**
+  sail-on-body (envelope-ridge law, binary flag — no region name needed);
+  puffer flank patch (skin PAINT, FISH-ART-05 scope); sparse sail flutter
+  (mesh density, not classification). None of the three needs region names;
+  all three are closed or properly owned.
+- **Alternatives considered:** (B) classify regions heuristically on the fused
+  loft mesh (position bands etc.) — invents a NEW guess-law, the exact class the
+  clause was written to replace, with no consumer to validate it against; (C)
+  add named regions now "for FISH-ART-05 to use later" — speculative API, and
+  the bytes go stale the moment FISH-ART-05 separates fin parts (the raw
+  sculpts already carry separate fin geometry — render_fish L252 — so separated
+  parts yield region names FOR FREE, at truth, from anatomy).
+- **Verdict (A):** clause transferred to FISH-ART-05 as its explicit-region
+  requirement: named regions arrive as separate fin PARTS, registered per the
+  story's own "registered mask/part attribute, never implicit alpha" law, the
+  day a consumer (or the anatomy loft itself) needs them. FISH-ART-02 closes its
+  topology work with the envelope law shipped. Trigger recorded so this is not
+  re-litigated: if a future behavior needs per-region motion (pectoral
+  counter-rotation, dorsal braking), it is FISH-ART-05 part work first.
+- No code changes this slice (the audit WAS the work); evidence pointers:
+  main.js L716-729/795-826, render_fish.py L252-265/L579, sail_env_probe
+  census (2026-11-20 above).

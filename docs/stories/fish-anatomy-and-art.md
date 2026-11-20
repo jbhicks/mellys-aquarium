@@ -57,8 +57,12 @@ byte-equal to the calibrated census; end-to-end export A/B isolates its
 +207-vertex delta from a pre-existing 15.4% full-density-export coverage that
 predates this change). Named rate-limiter: sail flags land on only ~0.1% of
 loft vertices (mesh, not flags — FISH-ART-05). Region-classification clause
-(explicit named fin regions) remains open M0 work, owned jointly with that
-anatomy arc.
+RESOLVED-BY-TRANSFER 2026-11-20 (plan-gate audit, DECISION-LOG): the runtime
+contract is binary (`aFish = vec2(fin, s)`) and NO consumer exists today; fused
+loft meshes can only carry region names via a new guess-law — the class this
+clause replaces. Named regions arrive as FISH-ART-05's separate fin PARTS
+(raw sculpts already have them; separated parts yield names for free). This
+story's topology work is otherwise complete.
 
 ### Current evidence
 
