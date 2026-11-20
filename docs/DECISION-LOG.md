@@ -3043,3 +3043,27 @@ REJECTED / HELD (defects logged)
 - **loft/turn batch GIFs**: humuhumu "facing the other way / both ways" —
   new defect report; static frames all face right, so suspect the 4-frame GIF
   rig or a turn-sheet mismatch; investigation scheduled before re-verdict.
+
+### Verdict round 2 (same evening, walked the queue interactively)
+
+- **Tang faces: NEW 3D SOURCE ASSET ordered** (over direct-2D / over a 3rd
+  surgery round). Achilles FOLDS INTO the family decision (shared sculpt).
+  Agent lane: sweep CC/CC0 scan sources for a real tang head (eye placement,
+  snout taper, sail), shortlist with provenance, human eye picks BEFORE rig
+  time. FISH-MOVE-02 pilot stays held until the family re-models.
+- **Light shafts: CLOSED as-is** (human saw no difference; 0.045 stands).
+- **Humuhumu pitch flag: CLOSED no-action** (imperceptible, human + orchestrator
+  agree).
+- **LOBE: KEEP CURRENT hero** (tall-coral presence beats footprint spill).
+- **HERO LOOP tank review: APPROVED — reads as product.**
+- **Humuhumu turn-loop defect: GO to investigate + re-capture** (agent lane;
+  batch gets its final verdict only after a clean re-present).
+- **Hub page: curated queue only** (BOARD one-liners read as empty cards;
+  scanned fragments now behind --with-scanned).
+- **Deploy mechanics**: human asked "why suddenly a dev password?" — it isn't
+  new: every past deploy ran on the WINDOWS box where deploy_roku.py read the
+  credential from Windows Credential Manager (service roku_dev). This Linux
+  box holds no copy (keyring lib absent, freedesktop store empty, ROKU_DEV_PASSWORD
+  unset, no dotfile/history trace). Needs one of: self-run with inline env,
+  hand the password once, or store once in the Linux keyring. Deploy itself
+  remains APPROVED and the build remains verified.

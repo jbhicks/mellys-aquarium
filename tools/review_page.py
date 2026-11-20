@@ -121,52 +121,32 @@ def scan_docs():
 
 
 CURATED = [
-    ("deploy", "DEPLOY: approved by the human — blocked on the dev password",
-     "Deploy word GIVEN 2026-11-20. dist/aquarium.zip is built from the committed tree (crash fix + art table + saddle turn pair; 4 files vs face8ee). But this Linux box has no roku_dev credential (Windows Credential Manager is gone): run  ROKU_DEV_PASSWORD=... python3 tools/deploy_roku.py --witness=20  or hand the password to the agent. Then the screensaver starts only on device idle — witness needs the fresh boot line on :8087.",
+    ("deploy", "DEPLOY: approved — needs the dev password once on this box",
+     "Build verified (sha 204c6390, 4 files vs face8ee) and the Roku answers :8087. But every past deploy ran on the WINDOWS box, where deploy_roku.py pulled the password silently from Windows Credential Manager (service roku_dev). This Linux machine holds no copy (checked keyring, env, dotfiles, history). One-time fix, pick any: (a) run  ROKU_DEV_PASSWORD=... python3 tools/deploy_roku.py --witness=20  yourself; (b) tell the agent the password once; (c) store it in the Linux keyring so the tooling works unchanged again.",
      "SIMBOOT_v02529.png",
-     "DECISION-LOG 2026-11-20 (verdict round), tools/deploy_roku.py"),
-    ("tang-snout3", "Tang snout round 3: the surgical path is capped — what instead?",
-     "Your verdict 2026-11-20: yellow tang snout 'still unrealistically pointy'; achilles 'maybe too pointy'. Two prior surgical approaches (head-loft x6 variants, snout-extension) already hit the correction-loop cap. Options: (a) commission a new 3D source asset for the tang family, (b) roadmap P1 direct-2D: bake tang art from photos instead of the 3D model, (c) accept shipped heads and stop.",
+     "DECISION-LOG 2026-11-20 (verdict round 2), tools/deploy_roku.py"),
+    ("tang-sweep", "Tang family: NEW 3D SOURCE ASSET ordered — sweep in flight",
+     "Your ruling 2026-11-20: yellow tang 'still unrealistically pointy', achilles 'fin where the eye should be' + fold-into-family. Route chosen: commission/find a NEW 3D source asset for the tang family (NOT direct-2D, NOT a 3rd surgery round). Agent lane now: search CC/CC0 scan sources for real Acanthurus/Naso heads (eye, snout taper, sail) -> candidate shortlist with license + provenance -> your eye pick before any rig time is spent.",
      "round3_tang_headloft_montage.png tang4c_montage_side_34.png snout_photo.png snout_shipped.png",
-     "coord/BOARD.md (TANG HEAD-LOFT / SNOUT-EXTENSION STOP rows)"),
-    ("achilles-face", "Achilles: 'a fin where there should be an eye' — restart?",
-     "Your report: face no longer blocky (good) but a fin-like structure reads where the eye should be, plus over-pointy snout. The achilles head shares the tang-family sculpt. Start over with a NEW achilles source asset, or fold into the tang-family decision above?",
-     "AB-envcand.png J-fish-achilles-envcand.png",
-     "eye verdict 2026-11-20; coord/BOARD.md (per-species tang morphs)"),
-    ("fishmove02", "FISH-MOVE-02 posture pilot — HELD pending the snout fix",
-     "Not approved yet per your word: fix the yellow tang's face (too-pointy snout) before the posture verdict. The posture pilot itself stays queued; nothing else about the banked-turn evidence was rejected.",
-     "FISHMOVE02_posture_yellow.png",
-     "docs/stories/fish-motion.md (FISH-MOVE-02), verdict round 2026-11-20"),
-    ("anthias-v2", "Anthias tone: zoned candidate REJECTED — v2 owed",
-     "Your word: 'still a lot of scan lines and rough edges'. v2 must fix the banding/edge artifacts (are they in the candidate bytes or only in the upscaled A/B render? — to be measured) and re-present. The colour-collapse defect stays open meanwhile.",
-     "TONE_AB_anthias_zoned.png",
-     "docs/stories/fish-anatomy-and-art.md (FISH-ART tone), verdict round 2026-11-20"),
-    ("loft-turn-gifs", "Loft/turn batch — humuhumu defect logged, re-verdict owed",
-     "Your word: the humuhumu faces the other way / texture reads both directions in the turn loop. NOT reproduced from static frames yet (all 4 sampled frames face right); the GIF rig or a sheet-pair mismatch is suspect. Investigation (per-frame yaw vs art side) then a corrected re-capture before this card can be voted.",
-     "loft_batch_review.gif turn_batch_review.gif",
-     "coord/BOARD.md (LOFT PANCAKE FIX row), verdict round 2026-11-20"),
-    ("hero-loop", "HERO LOOP tank review",
-     "Watch the looping hero-tank capture end to end: does the whole frame read as the finished product? (Nothing else on this page gates the shipped look like this does.)",
-     "hero_tank_review.gif psy_tank_review.gif",
-     "coord/BOARD.md (photo-real fleet row)"),
-    ("lobe", "LOBE: which tall-coral hero stands?",
-     "LOBE = the tall leaf-coral hero instance in the reef (the silhouette coral guests notice). The current one spills 5,471 px outside its old element footprint; a stricter variant stays inside (131 px) but shrinks to 39% scale and loses the tall read. Which wins: spill or presence?",
-     "lobe-candidate.png",
-     "coord/BOARD.md (LOBE STRICT-CONTAINMENT)"),
-    ("achilles-sail", "Achilles LOD: paler sail membrane",
-     "Fleet-wide re-export is stopped on this call: accept the paler sail render from the 15%-flag envelope-ridge LOD, or keep the current live LOD?",
+     "DECISION-LOG 2026-11-20 (verdict round 2)"),
+    ("achilles-sail", "Achilles LOD: paler sail membrane — STILL YOUR CALL",
+     "Not covered by the face decision: fleet-wide re-export is stopped on this call — accept the paler sail render from the 15%-flag envelope-ridge LOD, or keep the current live LOD?",
      "AB-envcand.png J-fish-achilles-envcand.png",
      "docs/stories/fish-anatomy-and-art.md (sail clause)"),
-    ("shaft", "Light shafts at 0.045: verdict = 'no difference seen'",
-     "You cannot tell the A/B shots apart — the change is not perceptible to the eye. Either close this as ship-as-is (the constant stays, no more review time) or order a deliberately exaggerated A/B (e.g. half vs double) so the difference becomes visible. 0.045 is ALREADY what production runs.",
-     "SHAFTAB-ab.png SHAFTAB-045.png SHAFTLOCK-045.png",
-     "coord/BOARD.md:88, verdict round 2026-11-20"),
-    ("humu-pitch", "Humuhumu pitch flag: verified imperceptible",
-     "The four cruise frames differ in bytes but the head angle is visually identical (orchestrator check, same conclusion as yours). The flagged 'head pitch during cruise' is below perceptual threshold at device cell size. Proposed: close as no-action unless you want a deliberate nose-down variant filmed.",
-     "B-pilot-humuhumu-f0.png B-pilot-humuhumu-f6.png B-pilot-humuhumu-f12.png B-pilot-humuhumu-f18.png",
-     "coord/BOARD.md (photo-real fleet row), verdict round 2026-11-20"),
+    ("fishmove02", "FISH-MOVE-02 posture pilot — HELD until the new tang head ships",
+     "Your word: snout first. With the new-source route chosen, the posture fleet batch waits for the re-modelled family, then re-present the pilot on the new art.",
+     "FISHMOVE02_posture_yellow.png",
+     "docs/stories/fish-motion.md (FISH-MOVE-02), verdict round 2026-11-20"),
+    ("anthias-v2", "Anthias tone v2 — agent is on it (no eyes needed yet)",
+     "Your rejection logged: 'scan lines and rough edges'. First step is an instrument check (is the banding in the candidate bytes or an artifact of the 2x-nearest A/B upscale?), then a real v2. Will RE-PRESENT when it survives the check — not before.",
+     "TONE_AB_anthias_zoned.png",
+     "DECISION-LOG 2026-11-20 (verdict round)"),
+    ("loft-turn", "Loft/turn batch — humuhumu rig investigation underway",
+     "Your GO: investigate + re-capture. Per-frame yaw-vs-art-side diff on the turn loop; if the shipped sheets are clean (static check says yes), the GIF rig is convicted and the batch re-presents correctly for your final verdict.",
+     "loft_batch_review.gif turn_batch_review.gif",
+     "coord/BOARD.md (LOFT PANCAKE FIX row), verdict round 2026-11-20"),
     ("human-hands", "Browser-only lanes waiting on you",
-     "Still human-browser work: (1) iNaturalist source-art sweep for bottom-life; (2) REEF-07 asset re-capture; (3) on-device simulator-composite witness (do it while the new build screensavers after deploy). NOTE: the garden-eel item was DECIDED 2026-11-20 — flip to H. luteolus; finding its PD lateral photo is now an agent web-sweep, not yours.",
+     "(1) iNaturalist source-art sweep for bottom-life; (2) REEF-07 asset re-capture; (3) on-device simulator-composite witness (do it once the approved build is deployed and idle-starts). The garden-eel item was DECIDED — H. luteolus adopted, PD lateral sourced (commit 242382f); the re-cut is agent work now.",
      "",
      "docs/stories/creatures.md (LIFE-02), docs/stories/reef-and-water.md (REEF-07)"),
 ]
@@ -246,14 +226,11 @@ def render(entries):
 
 def main():
     cur = curated_entries()
-    have = {u for e in cur for u, ok in e["evidence"] if ok}
-    auto = [a for a in scan_docs()
-            if not any(ok and u in have for u, ok in a["evidence"])][:20]
-    entries = cur + auto
+    # human verdict 2026-11-20: BOARD one-liners read as empty cards; queue only.
+    entries = cur if "--with-scanned" not in sys.argv else cur + scan_docs()[:20]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(entries), encoding="utf8")
-    print(f"wrote {OUT.relative_to(REPO)}: {len(entries)} entries "
-          f"({len(cur)} curated + {len(auto)} scanned)")
+    print(f"wrote {OUT.relative_to(REPO)}: {len(entries)} entries")
     for e in entries:
         print(" -", e["title"])
     return 0
