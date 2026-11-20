@@ -66,7 +66,10 @@ target; pink moved away (3.1→2.3, partly a method shift).
 
 Candidate-table status (2026-11-20): green chromis SHIPPED (AI-v2 batch,
 human-provided, CREDITS 11-16 — taxon is *C. viridis*-family, see ruling note in
-DECISION-LOG); Hawaiian sergeant SHIPPED via *A. abdominalis* direct-2D after
+DECISION-LOG; taxon-correct *C. vanderbilti/C. ovalis* replacement hunt CLOSED
+11-20 with the whole Commons pool rejected at source — direct-2d audit row —
+AI art stays until a human-browser iNaturalist sweep finds an open-water
+lateral); Hawaiian sergeant SHIPPED via *A. abdominalis* direct-2D after
 the Commons rejection; milletseed + pyramid butterflyfish SHIPPED (audit rows);
 goldbelly damsel superseded by garibaldi_damselfish SHIPPED (also AI-v2 batch;
 name/taxon review = open item, the audit itself flags goldbelly as non-Hawaiian);

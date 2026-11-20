@@ -174,6 +174,14 @@ it: it needs a manual/segmented mask.
 Evidence montage: `evidence/direct2d/REJECTED_reference.png` (reference |
 cutout with the opaque fringe | the resulting 90×70 cell).
 
+**Outcome (update 2026-11-20):** alternative 3 (Hawaiian chromis) surveyed to
+completion and the WHOLE legal pool rejected at the source — the Williams
+"Copyrighted free use" photos are alcohol specimens (washed class), NOAA's
+*C. ovalis* PD photo is a juvenile, NPS's is small in-habitat; license reading
++ full outcome in DECISION-LOG 2026-11-20. Sergeant and taxon-correct chromis
+now wait on the same human-browser iNaturalist sweep for CC laterals over open
+water (added to the standing browser list).
+
 **Outcome:** the sergeant stays unsourced. Alternatives, in order of preference:
 1. a different Commons/iNaturalist individual with water rather than reef behind
    the body (the almost-empty perfect candidate: flat open-water background);
