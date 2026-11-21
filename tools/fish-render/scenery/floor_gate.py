@@ -36,8 +36,17 @@ LAWS (thresholds from the approved plan; G-numbers per REPORT.md)
                       residual std <= 38 luma (absolute)
                     honest texture: 2-6px grain energy >= 3.65 (0.6x the
                       calibrated v0.25.15 6.08)
-  G5 moving-caustic regression (shipped caustic bytes MUST equal the
-                      promoted v0.25.15 hashes; always checked vs production)
+  G5 moving-caustic regression (shipped caustics MUST equal the promoted
+                      v0.25.15 IMAGE; always checked vs production). Identity
+                      is a hash of the DECODED RGBA pixels (shape + bytes), so
+                      a zlib/PIL re-encode of identical art cannot false-fail
+                      (mechanism from feat/fish-integrity-milestone, measured
+                      2026-11-17: a re-bake changed only the PNG container,
+                      0 pixels changed, yet the compressed-byte pin failed).
+                      Pins re-measured 2026-11-21 through this code path on
+                      main's promoted bytes. The compressed-byte pin is kept
+                      as a documented historical fallback, consulted only if
+                      the pixel hash does not match.)
                       bottom step (717-720 - 695-702) <= 57.0 luma day & tw
                       (= 0.8 x calibrated control step 71.4/71.3)
                       dapple survives: p99 lift (day - static) >= 6.56
@@ -55,6 +64,7 @@ Exit 0 = all absolute laws pass. --report JSON written when requested.
 """
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
@@ -70,9 +80,16 @@ import build_scene as BS  # noqa: E402  (W=1280,H=720, over/over_gamma/water)
 
 W, H = 1280, 720
 LUMA = np.array([0.2126, 0.7152, 0.0722])
-V02515_CAUSTIC_SHA = {   # promoted moving bytes - G5 pins these
+V02515_CAUSTIC_SHA = {   # promoted moving bytes - G5 pin FALLBACK (compressed bytes)
     'caustic_a.png': 'a2ec73bfedcd24c6', 'caustic_b.png': 'ee3b46d571e9665b',
     'caustic_a_tw.png': '0f3d0ef206638c44', 'caustic_b_tw.png': '989df2d4c9f59707'}
+# Primary G5 caustic pin: sha256 of ('(h, w, 4):' + decoded RGBA bytes),
+# re-measured 2026-11-21 on main's promoted bytes through this code path.
+V02515_CAUSTIC_PIXSHA = {
+    'caustic_a.png': '0afc454f2280456520a56198088f4dbbbe4056edb305e10952b72d5343578a88',
+    'caustic_b.png': '3c31d5e145235d1b22d761f6194a3e228beeb51f5893f11b29d5664aa39bfbff',
+    'caustic_a_tw.png': '9f0b01e18a542dd7d475bf75f200018a3c7496f09702ec10b414cfc9c7612795',
+    'caustic_b_tw.png': 'd1794cf1cdd8349aed631aed16e4ec97cf33209db153bb2e1676c62b4abbcea7'}
 SCEN = os.path.join(REPO, 'images', 'scenery')
 # v0.25.15 negative control, measured through this exact code path (2026-11-14)
 CALIBRATION = {'open_sand_p50': 154.53, 'grain_std': 6.08,
@@ -86,6 +103,12 @@ def arr(d, f):
     if not os.path.isfile(p) and os.path.abspath(d) != SCEN:
         p = os.path.join(SCEN, f)      # partial candidate dirs fall back to shipped
     return np.asarray(Image.open(p))
+
+
+def pixel_sha(raw):
+    """sha256 over ('(h,w,4):' + decoded RGBA bytes): encoder-version-proof."""
+    a = np.asarray(Image.open(io.BytesIO(raw)).convert('RGBA'))
+    return hashlib.sha256(('%s:' % (a.shape,)).encode() + a.tobytes()).hexdigest()
 
 
 def lay_xy(sc, nm):
@@ -273,15 +296,24 @@ def main():
         print('rendered ->', args.render)
     cm = run(args.cand, SCEN, args.phase)
     checks = laws(cm)
-    # G5 byte law: shipped moving caustics must be exactly the promoted bytes
-    sha_ok = True
-    for f, want in V02515_CAUSTIC_SHA.items():
-        got = hashlib.sha256(open(os.path.join(SCEN, f), 'rb').read()).hexdigest()
-        sha_ok &= got.startswith(want)
+    # G5 byte law: shipped moving caustics must be exactly the promoted image.
+    # Pixel hash is primary (re-encodes cannot false-fail); the legacy compressed-
+    # byte pin is a documented fallback, consulted only on pixel mismatch.
+    sha_ok, sha_mode = True, {}
+    for f, want in V02515_CAUSTIC_PIXSHA.items():
+        raw = open(os.path.join(SCEN, f), 'rb').read()
+        if pixel_sha(raw) == want:
+            sha_mode[f] = 'pixel'
+        else:
+            got = hashlib.sha256(raw).hexdigest()
+            fb = got.startswith(V02515_CAUSTIC_SHA[f])
+            sha_mode[f] = 'byte-fallback' if fb else 'MISMATCH'
+            sha_ok &= fb
     checks['G5_caustic_bytes'] = sha_ok
     npj = lambda o: bool(o) if isinstance(o, np.bool_) else float(o)
     res = {'candidate': args.cand, 'candidate_metrics': cm,
            'calibration_v02515': CALIBRATION, 'absolute_bounds': BOUNDS,
+           'caustic_pin_mode': sha_mode,
            'checks': checks, 'failures': [k for k, v in checks.items() if not v]}
     print('judged  ', args.cand)
     print('metrics ', json.dumps({k: v for k, v in cm.items() if k != 'G3'},

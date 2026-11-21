@@ -3680,3 +3680,20 @@ law definitions and these numbers, and the next candidate-C chunk is defined by
 three measured faults instead of a vibe. Residual unique fish-integrity bytes:
 encoder-proof caustic pin + F1/F2 bottom-edge repair (reef-era), + that era's
 mid_reef/sand_floor bytes.
+
+## 2026-11-21 — G5 encoder-proof caustic law transplanted (last fish-integrity gate code on main); row 18 residual is now ART BYTES only
+Third row-18 triage slice. The branch's measured finding — a PNG-container-only
+re-encode false-failed the compressed-byte caustic pin (2026-11-17, 0 pixels
+changed) — lands as main's G5 primary identity law: sha256 over decoded RGBA
+(shape+bytes), legacy byte pin kept as documented fallback consulted only on
+pixel mismatch. Pins RE-MEASURED on main's own promoted bytes (the branch's
+pins were branch-era art — transplanting numbers without re-measuring would
+have pinned the wrong art; all four DIFFERED, so the mechanism moved, the values
+did not). Verification per the fixture law: live gate green with all four files
+matched in `pixel` mode (reported per-file as `caustic_pin_mode`); re-encode
+fixture — identical pixels, forced new container (compress_level 2) — the old
+byte pin false-REDS on all four while the pixel pin passes; tampered-pixel
+fixture — law fires on all four. The `floor` suite stage passes unchanged.
+`feat/fish-integrity-milestone`'s gate CODE is now fully on main; what remains
+unique to it is its F1/F2 bottom-edge ART repair and its reef-era layer bytes
+(art-promotion decisions, not tooling).
