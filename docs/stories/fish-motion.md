@@ -43,6 +43,14 @@ remain continuous. There is no visible sprite swap.
    and source-pose review passes; do not mandate a fleet-wide pose count.
 3. Record pose angle, anatomical anchor, source hash, cell size, and frame count
    in the art manifest rather than leaving runtime and bake contracts implicit.
+   **DONE 2026-11-21:** every manifest fish row now carries a `turn` contract —
+   v1/v2 frame counts and cell measured from the shipped sheet bytes, yaw laws
+   regex-PARSED from `turn_bake.py`/`turn2_bake.py` (moved law aborts the build),
+   and the v2 anatomical pivot joined from the bake report; `manifest_check.py`
+   C7 keeps the record honest against the bytes. Red fixture caught a wrong law
+   in C7 itself pre-ship: v1 cells carry the studio12-era height by the
+   documented continuity law — only the v2 region-swap law binds height to the
+   current swim cell (all 8 re-cut species pass under the corrected law).
 4. Remove the remaining swim↔turn gait snap by making entry/exit poses match a
    compatible phase of the actual swim cycle.
 5. Obtain natural puffer arc coverage and an opportunistic daytime hardware arc

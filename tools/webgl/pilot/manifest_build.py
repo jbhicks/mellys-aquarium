@@ -64,6 +64,22 @@ def studio_tables():
     return fleet, glb
 
 
+def yaw_laws():
+    """Turn pose angles PARSED from the bake tools (never hand-copied - if the
+    law text moves, the build aborts instead of recording a dead contract)."""
+    m = re.search(r'3 yaw poses ([\d./]+)deg',
+                  read(os.path.join('tools', 'webgl', 'pilot', 'turn_bake.py')))
+    if not m:
+        sys.exit('turn_bake.py yaw law moved - re-derive before recording it')
+    v1 = [float(x) for x in m.group(1).split('/')]
+    m = re.search(r'\[([\d., ]+)\]\[k\]',
+                  read(os.path.join('tools', 'webgl', 'pilot', 'turn2_bake.py')))
+    if not m:
+        sys.exit('turn2_bake.py yaw law moved - re-derive before recording it')
+    v2 = [float(x) for x in m.group(1).split(',')]
+    return v1, v2
+
+
 def build():
     fleet, glb = studio_tables()
     brs = read('source/fish_catalog.brs')
@@ -76,6 +92,7 @@ def build():
     prov = json.load(open(os.path.join(HERE, 'bake_provenance.json')))
     photo_recs = [r for r in prov if r.get('tool')]   # photo-route records only
     reg = json.load(open(os.path.join(HERE, 'film_registry.json')))['films']
+    t2rep = json.load(open(os.path.join(HERE, 'turn2_report.json'))).get('species', {})
     out = {'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            'tool': 'tools/webgl/pilot/manifest_build.py',
            'note': 'FISH-ART-01 canonical asset manifest. Rebuild after any '
@@ -137,6 +154,26 @@ def build():
         if os.path.exists(rp):
             w, h = Image.open(rp).size
             row['cell'] = [w // (24 if w % 24 == 0 else 12), h]   # 24f contract
+        # FISH-MOVE-01 clause 3: the turn/bake contract, recorded not implicit.
+        # frames+cell measured from shipped bytes, yaw laws parsed from the bake
+        # tools, and the v2 anatomical pivot joined from the bake report.
+        if 'cell' in row:
+            y1, y2 = yaw_laws()
+            rep = t2rep.get(stem)
+            turn = {}
+            for kind, yaws, f in (('v1', y1, 'turn_%s_r.png'),
+                                  ('v2', y2, 'turn2_%s_r.png')):
+                p = os.path.join(ROOT, 'images', 'fish', f % stem)
+                if not os.path.exists(p):
+                    continue
+                tw = Image.open(p).size[0]
+                d = {'frames': tw // row['cell'][0], 'cell': row['cell'],
+                     'yaw_deg': yaws}
+                if kind == 'v2' and rep:
+                    d['pivot_in_cell'] = rep['pivot_in_cell']
+                turn[kind] = d
+            if turn:
+                row['turn'] = turn
         out['fish'][stem] = row
     out['creatures'] = {'garden_eel': 'runtime creatureCatalog sprite class; no film '
                         'driver yet (BAKE-01 clause activates here)',

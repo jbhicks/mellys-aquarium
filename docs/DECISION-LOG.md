@@ -3567,3 +3567,22 @@ stale-shot artifact; fish_gate --photo then ALL GREEN + 2 EXCUSED; check_all
 row is moot on this tree); GATES.md gains the "Expected reds" table so the
 signatures are reviewable, not folklore. No art bytes moved; deploy still needs
 the human word (row 1).
+
+## 2026-11-21 — FISH-MOVE-01 clause 3 DONE: the turn/bake contract is recorded data in the art manifest, gated by C7 (which red-fixture caught a wrong law in ITSELF)
+Clause 3 of the story's remaining shape asked to stop leaving pose angles,
+anchors and cell facts implicit. Every manifest fish row now carries a `turn`
+block: v1/v2 frame counts + cell MEASURED from the shipped sheet bytes, yaw laws
+regex-PARSED from turn_bake.py ("3 yaw poses 28/58/85deg") and turn2_bake.py
+("[0, 22.5, 45, 67.5, 90][k]") with the moved-law abort, and the v2 anatomical
+pivot (pivot_in_cell) joined from the tracked bake report. 23/23 species carry a
+v1 contract, 22 carry v2 (milletseed has no turn2 sheet - honest absence, per
+turn2_check G7). manifest_check.py gains C7: the recorded contract must equal the
+current sheet bytes, so the stale-contract class (re-film without rebuild) fails
+the blocking suite; validated BOTH ways (green on tree; planted frames=4 tamper ->
+C1+C7 red, exit 1). The FIRST C7 version demanded height==swim cell for ALL kinds
+and flagged 8 species — the red fixture doing its job in reverse, convicting the
+new check: those are exactly the v0.25.24-round re-cuts, whose v1 turn sheets
+lawfully carry the studio12-era height (turn_bake.py continuity law; the
+region-swap height law is v2-only, as turn2_check G1 already says). Corrected
+law, all green; quick suite 11/11. No art bytes moved; no runtime change (emit
+only reads swim cells, fish_art_table.brs untouched).

@@ -18,6 +18,8 @@ import json
 import os
 import sys
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import manifest_build as MB  # noqa: E402
@@ -85,6 +87,31 @@ def main():
                         '(run pilot/manifest_emit.py --write)')
     except SystemExit as e:
         errs.append('C6 emit refused: %s' % e)
+    # C7 (FISH-MOVE-01 clause 3): the recorded turn contract must equal the
+    # shipped turn-sheet bytes - frames x cell width vs the sheet's measured
+    # width. Height is bound ONLY for v2 (the near-bucket region swap draws
+    # turn2 cells at native swim-cell size - turn2_check G1); v1 cells were
+    # baked at the studio12-era height (turn_bake.py continuity law) and may
+    # lawfully differ for species re-cut since. A re-filmed sheet without a
+    # manifest rebuild (the stale-contract class) fails here.
+    for stem, row in fresh['fish'].items():
+        cell = row.get('cell')
+        for kind, pat in (('v1', 'turn_%s_r.png'), ('v2', 'turn2_%s_r.png')):
+            ent = (row.get('turn') or {}).get(kind)
+            p = os.path.join(MB.ROOT, 'images', 'fish', pat % stem)
+            if ent is None or not os.path.exists(p):
+                continue
+            w, h = Image.open(p).size
+            if cell is None or ent['cell'] != cell:
+                errs.append('C7 %s %s contract cell %r != swim cell %r'
+                            % (stem, kind, ent.get('cell'), cell))
+            elif ent['frames'] * cell[0] != w:
+                errs.append('C7 %s %s: %d frames x cell w %d != sheet width %d '
+                            '(sheet moved without a manifest rebuild)'
+                            % (stem, kind, ent['frames'], cell[0], w))
+            elif kind == 'v2' and h != cell[1]:
+                errs.append('C7 %s v2: sheet height %d != swim cell %d '
+                            '(region-swap law, turn2_check G1)' % (stem, h, cell[1]))
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))
