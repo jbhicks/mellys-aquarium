@@ -34,9 +34,11 @@
   re-sculpt, not a trim) — no unpriced candidates remain. The next deploy runs
   through the new ROKU-01 gate.
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11 quick; `--full` 17/17 and
-  `--deploy` 14/14 (first green runs on this tree, 2026-11-21) — the two
+  `--deploy` 14/14 (first green runs on this tree, 2026-11-21; fresh `--full`
+  17/17 re-run after the baseline re-pin + reef rounds, same day) — the two
   human-adjudicated reds print as signature-pinned EXCUSED lines (GATES.md
-  "Expected reds").
+  "Expected reds"), both signatures re-confirmed firing on a solo
+  `fish_gate.py --photo` roll 2026-11-21 (clown keep-13%, anthias 17.5→3.1).
 
 ## ⏳ Awaiting human decisions (as of 2026-11-19 late)
 
