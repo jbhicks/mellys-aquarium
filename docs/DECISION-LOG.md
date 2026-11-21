@@ -3274,3 +3274,20 @@ so page and art cannot drift. check_all back to the two documented reds only
 (clown pigment waiver, anthias violet-vs-blue hold). Sheet dims unchanged
 (3360x117 / 700x117 / 420x117) — device art table byte-equal. DEPLOY word
 still pending for both this and the anthias round.
+
+## 2026-11-21 — LIFE-01 eel source cutout: DONE (luma-floor poly matte; fish mats structurally unfit)
+Cut the adopted PD lateral (sha 6c30c6cd) with a new 60-line matte,
+tools/creatures-photo/eel_cut.py: anatomical polygon (tracked poly JSON next to
+the source, per provenance law) intersected with a luma floor, then closing +
+fill + largest-component + opening. Why not the fish mats: measured the pale
+flank at sat ~0.14 — cutout_subject's chroma filter (floor 0.25) carved the
+belly out of the specimen (film-proven above), and cutout.py's plane fit dies
+on the rubble/sand bokeh; this photo's split is sharp-vs-blur + bright-vs-dark
+water, so that is what the matte uses. One documented shortcut: a faint bokeh
+speck fringe survives ~40px of the nape chord (comment in the tool; upgrade
+path stated). Matte is a SOURCE reference (git-ignored like fish cut/), the
+poly + tool are the tracked artifacts. Eye + head anatomy confirmed present;
+full 1037x2400 silhouette from snout to frame edge. Next: garden_eel entry in
+fish_cfg + thin closed loft via loft_body.py, then the 4-film peek/sway/retract
+rig per the story (creaturesEnabled stays false until acceptance; burrow-contact
+clause stays tied to REEF-07 as logged).
