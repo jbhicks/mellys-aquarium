@@ -171,7 +171,17 @@ if keyring is not None:
 if not pwd:
     pwd = os.environ.get("ROKU_DEV_PASSWORD")
 if not pwd:
-    print("no roku_dev password in credential store and ROKU_DEV_PASSWORD is not set")
+    # agents spawn non-login shells that never source ~/.bashrc, so read the
+    # documented store directly (runbook: ~/.config/roku_env.sh, mode 600).
+    _envf = os.path.expanduser("~/.config/roku_env.sh")
+    if os.path.exists(_envf):
+        with open(_envf) as _fh:
+            for _ln in _fh:
+                if _ln.startswith("export ROKU_DEV_PASSWORD="):
+                    pwd = _ln.split("=", 1)[1].strip().strip("'\"")
+if not pwd:
+    print("no roku_dev password in credential store, ROKU_DEV_PASSWORD, or "
+          "~/.config/roku_env.sh")
     sys.exit(1)
 
 CURL = shutil.which("curl.exe") or shutil.which("curl")
