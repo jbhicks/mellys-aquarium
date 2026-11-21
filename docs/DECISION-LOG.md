@@ -3740,3 +3740,17 @@ evidence re-cut as a labeled three-route stack (hub "reef06-iterations"). Lane
 status: BLOCKED-ON-SOURCE — APPROVALS row 19 (fund new boulder scans / re-capture
 / accept current candidate limitations and ship candidate-C's central-arch gains
 under an explicit waiver).
+
+## 2026-11-21 — reef-density baseline re-pinned: 7-line drift was central-arch-era IMPROVEMENT left un-ratcheted (adjudicated, not silent)
+While measuring the open REEF-05 art calls, `--write-baseline` revealed the
+committed ratchet floor predates the central-arch mid-band promotion. Field by
+field: every law-governed value moved the RIGHT way (mid_reef sand_cover
+0.0608->0.2602, bare run 804->383 px, cover 0.998->0.9983; gaps and
+seam/near-miss counts unchanged); elements/near_pairs/suspect/worst_pair_iou are
+informational, and worst IoU 0.85 stays under the 0.90 clone law. The law only
+checks regressions, which is why the stage passed all along — but the stale
+floor let a future art change sink the mid sand-line coverage back to 6% without
+firing. Re-pinned to the promoted bytes (the re-pin IS the ratchet tightening,
+improvement-only); quick suite green. Side-confirmations from the same run: the
+mid seam x=30 (1 accidental seam, weakest x=30) and fg_left 0.454/155 px are
+UNCHANGED since 2026-11-16 — both REEF-05 art calls remain live and open.

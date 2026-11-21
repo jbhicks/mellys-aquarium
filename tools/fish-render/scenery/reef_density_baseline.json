@@ -18,24 +18,24 @@
   "worst_pair_iou": 0.893
  },
  "mid_reef": {
-  "cover_frac": 0.998,
+  "cover_frac": 0.9983,
   "max_gap_px": 1.7,
-  "sand_cover": 0.0608,
-  "sand_gap_px": 804.0,
+  "sand_cover": 0.2602,
+  "sand_gap_px": 383.0,
   "near_min": 0.0,
   "near_nearmiss": 0,
   "near_isolated": 0,
   "near_seams": 1,
-  "near_pairs": 12,
+  "near_pairs": 18,
   "near_weakest": 30,
   "near_seam_at": [
    30
   ],
   "near_islands": [],
-  "elements": 19,
+  "elements": 32,
   "repeats": 0,
-  "suspect": 6,
-  "worst_pair_iou": 0.844
+  "suspect": 10,
+  "worst_pair_iou": 0.85
  },
  "fg_left": {
   "cover_frac": 1.0,
