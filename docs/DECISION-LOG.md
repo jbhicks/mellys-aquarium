@@ -3773,3 +3773,26 @@ collision proxies needed at current composition; the clause closes with
 numbers, and the upgrade trigger is recorded (rock crowns join the avoidance
 list, graze-excluded, if heights ever move into the swim band). No runtime
 behavior was changed — measurement closed the lane.
+
+## 2026-11-21 — Freeze report diagnosed: instance healthy, no leak [A]
+
+- **Report:** human asked "why is the roku app frozen? memory leak?".
+- **Rig evidence:** live 8087 console capture (4 min, 5 stats lines, t=240..480s):
+  **fps 59.6–59.9**, fish 16–22, flips 110→137 (motion advancing), **guards=0,
+  artDrops=0, zero FAIL/WARN/OOM lines**. `sceneKiB` flat at 6432 through the
+  capture; `fishArtKiB` 12657→17843 rose only in step with `artBuilds`/`live`
+  (6→8) as dawn woke species — the by-design warm cache, bounded by
+  `liveCap`≈22 at ~2.2 MiB/set. **No leak signature.**
+- **Why it looked frozen:** the instance seen earlier is gone — the stick is
+  TV-USB powered and hard-power-cycles with the TV (device boot
+  2026-11-20 08:22; current screensaver instance idle-started ~08:13 today).
+  Two candidate causes for the sighting: a dead/killed earlier instance whose
+  log died with it (dev-server `/log` needs the rokudev password, not on this
+  box — 401), or the known quiet-tank read: dawn/night slows the whole tank to
+  0.45x hugging the reef line (DEVLOG §night; same complaint already answered
+  once in v0.22.1: "all the fish are sitting still").
+- **Watch:** `/tmp/opencode/watch_console.py` (pid 3004784) tails 8087 to
+  `/tmp/opencode/aquarium_console.log`; alarms = stats gap >200s while
+  connected (= real hang), guard/OOM lines, or multi-hour `fishArtKiB` growth
+  past live-cap steady state. Reversal: any alarm line above reopens this as a
+  defect with evidence.
