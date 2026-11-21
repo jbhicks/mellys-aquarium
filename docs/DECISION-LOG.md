@@ -3312,3 +3312,26 @@ transparent, no sand plate (story law). Next batch: the sway film rig (4f peek/
 sway pair/retract, per-cell transparent corners), then gates + legend as for
 fish; creaturesEnabled stays false; device art table row (fw/fh) moves with the
 art promotion, deployment behind its own human gate.
+
+## 2026-11-21 — LIFE-01 garden eel: creature sheet PROMOTED (nape chord traced; gates green)
+Second rig pass caught two defects the still previews argued past: (1) the film
+window was anchored on a projected origin that is the mesh's CENTRE (the node
+carries the nose offset), so the first negatives had the whole body above target -
+fixed by projecting the snout tip through geometry bbox x matrixWorld
+(`__nose()` in eel_film_run.py); (2) the device-scale render showed the
+documented speck fringe as black teeth on the nape - the upgrade path fired:
+the dorsal chord was re-traced from a 3x grid (true edge 70-90px BELOW the old
+chord through the concave neck; the chord had enclosed a band of specked water).
+Re-ran the full source chain on the corrected poly: skin 2048x250 (aspect
+0.122), loft GLB sha b93cce82 (durable copy replaced), re-filmed. Gates on the
+final bytes: facing RIGHT (eye right of body axis, all poses), sway pair mirrors
+(+31/-31 px), 0 enclosed holes, per-cell corner transparency OK, f3 fully
+transparent (ground-plate law), poses inside the fixed window (fixed base), tone
+film p50 [157,133,129] vs photo [113,89,59] - film sits brighter (tank light
+rig), hue relation intact, judged at display size by the human like every sheet.
+PROMOTED: images/creatures/garden_eel_{r,l}.png sha f0a2d422 (l = per-cell
+mirror), runtime contract row fw/fh 110x66 -> 71x206 in creatureCatalog.
+creaturesEnabled() STAYS FALSE: acceptance still owes the substrate/burrow-
+contact clause (REEF-07, human browser pass) + the human display-size verdict
+(hub card "eel-sheet"); suite = the two documented standing reds only, brs-sim
++ zip-art green on the new bytes. Deploy behind its own human word.
