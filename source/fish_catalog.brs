@@ -185,7 +185,7 @@ end function
 
 function creatureCatalog() as object
     return [
-        { name: "garden eel", file: "garden_eel", frames: 4, fw: 110, fh: 66,
+        { name: "garden eel", file: "garden_eel", frames: 4, fw: 71, fh: 206,
           speed: 0.0, threat: 0.0, bottom: true, night: false,
           peeking: true, retractWhenScared: true, colony: true,
           weight: 8, z: 20, swayAmp: 6, swayFreq: 0.9,

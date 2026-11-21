@@ -506,6 +506,10 @@ const SPECIES = [
   // Reverted off the v2 GLB (fleet-wide skin audit, glb_skin_identity.py): the
   // v2 skin is a red cichlid, not the violet-tailed anthias the sheet/photo carry.
   { id: 'anthias',  glb: 'anthias',     len: [2.2, 2.7], speed: [2.4, 3.4], group: [4, 6], school: 0.85, band: [-0.5, 4.0], z: [-3, 12],  graze: 0.15, bob: 0.010, emis: 0.05, dif: 0xc8c8c8 },
+  // LIFE-01 garden eel (creature, not fleet): filmOnly = ?bake= reaches it, live
+  // pages never spawn it (filter below + creature spawn is a device-side lane).
+  // len = the GLB's 12-unit canonical body; the sway rig stands it vertically.
+  { id: 'garden_eel', glb: 'garden_eel', len: [11.9, 11.9], speed: [0, 0], group: [1, 1], school: 0, band: [-12, -10.5], z: [-5, -5], graze: 0, bob: 0, filmOnly: true },
   // 2026-11-16 new v2 species (no pre-v2 GLB existed).
   { id: 'pacific_blue_tang', glb: 'pacific_blue_tang_v2', len: [3.4, 4.0], speed: [1.7, 2.5], group: [2, 5], school: 0.7,  band: [-1.0, 3.0], z: [-5, 9],   graze: 0.40, herb: true, bob: 0.012 },
   { id: 'green_chromis',     glb: 'green_chromis_v2',     len: [2.0, 2.5], speed: [2.0, 2.8], group: [4, 8], school: 1.0,  band: [0.0, 3.5], z: [-2, 10],  graze: 0.15, herb: true, bob: 0.010 },
@@ -597,6 +601,7 @@ const GLB = {
   achilles_tang_v2: '/tools/fish-3d/build/gltf/achilles_tang_v2.glb',
   moorish_idol_v2: '/tools/fish-3d/build/gltf/moorish_idol_v2.glb',
   moorish_idol_v3: '/tools/fish-3d/build/gltf/moorish_idol_v3.glb',  // v3 skin, film prov 2a47568c
+  garden_eel: '/tools/fish-3d/build/gltf/garden_eel.glb',  // LIFE-01 creature loft (filmOnly)
   raccoon_butterfly_v2: '/tools/fish-3d/build/gltf/raccoon_butterfly_v2.glb',
   ornate_butterfly_v2: '/tools/fish-3d/build/gltf/ornate_butterfly_v2.glb',
   humuhumu_v2: '/tools/fish-3d/build/gltf/humuhumu_v2.glb',
@@ -1234,7 +1239,7 @@ async function boot() {
     })();
     return;
   }
-  const need = [...new Set(SPECIES.map(s => s.glb))];
+  const need = [...new Set(SPECIES.filter(s => !s.filmOnly).map(s => s.glb))];
   await Promise.all(need.map(async (id) => {
     try {
       gltfCache.set(id, prepare(await loadGLB(GLB[id])));
