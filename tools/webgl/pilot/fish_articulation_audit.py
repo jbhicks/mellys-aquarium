@@ -15,6 +15,16 @@ the caudal flutter law no matter how well the sheet films.
 This is diagnosis, not a gate: no threshold here convicts art. Whatever it
 finds feeds the FISH-MOVE-03 plan gate.
 
+STEP 1b (MOTION): the story asks to instrument head/peduncle/caudal/tip MOTION
+in model space, not just attribute registration. The live x-wave is a pure
+function of runtime s (amp(s)*sin(2pi(ph - 0.80s - lag(s)))), so per-region
+motion is computable from each asset's own (fin, s) vertex distribution with
+no render: a region's coherent motion is the complex mean of its vertices'
+amp*exp(-i*2pi*theta(s)); its |mean| is the rigid-equivalent amplitude (a wide
+s-spread cancels = membrane FLEXES, the trail the viewer story wants) and its
+angle gives the peak phase. Law constants are PARSED from main.js (never
+hand-copied - the exec-the-gate lesson): if the shader moves, this aborts.
+
 LAWS
   axis      corr(s, z) must be strongly NEGATIVE on every studio-mapped file:
             s grows toward the tail, the tail is local -Z (raw synthesis law:
@@ -53,6 +63,63 @@ def spec_flips():
     return out
 
 
+def wave_law():
+    """The x-wave/flutter constants PARSED from the live shader in main.js.
+
+    Never hand-copied (the exec-the-gate lesson from the tone campaign): if
+    the law text moves, this aborts instead of measuring a dead expression."""
+    txt = open(MAIN_JS, encoding='utf-8').read()
+    pats = {
+        'amp': r'float amp = ([\d.]+) \* uAmp \* pow\(clamp\(\(s - ([\d.]+)\) / ([\d.]+), 0\.0, 1\.0\), ([\d.]+)\) \* uLen',
+        'lag': r'float lag = ([\d.]+) \* pow\(clamp\(\(s - ([\d.]+)\) / ([\d.]+), 0\.0, 1\.0\), ([\d.]+)\)',
+        'xslope': r'amp \* sin\(6\.2831853 \* \(ph - ([\d.]+) \* s - lag\)\)',
+        'tail': r'float tail = clamp\(\(s - ([\d.]+)\) / ([\d.]+), 0\.0, 1\.0\) \* ([\d.]+) \* uLen',
+        'yslope': r'tail \* sin\(6\.2831853 \* \(ph - ([\d.]+) \* s - lag \* ([\d.]+)\)\)',
+    }
+    out = {}
+    for key, pat in pats.items():
+        m = re.search(pat, txt)
+        if not m:
+            sys.exit('WAVE LAW MOVED in main.js (%s pattern not found) - '
+                     're-derive this instrument before trusting any number' % key)
+        out[key] = [float(v) for v in m.groups()]
+    return out
+
+
+def motion(fin, s, flip, law):
+    """Per-region coherent motion from the asset's own (fin, s) distribution.
+
+    Returns name -> (coherent amp in uLen units, peak phase in cycles,
+    y-flutter amp) for head / peduncle (non-fin) and caudal / tip (fin).
+    Complex-mean magnitude is the point: a region spread wide in s partially
+    cancels - that is the membrane flexing instead of translating."""
+    sr = 1.0 - s if flip == 1 else s
+    ac, ap, aq, ae = law['amp']
+    lc, lp, lq, le = law['lag']
+    amp = ac * np.clip((sr - ap) / aq, 0.0, 1.0) ** ae
+    lag = lc * np.clip((sr - lp) / lq, 0.0, 1.0) ** le
+    xs = law['xslope'][0]
+    Ax = amp * np.exp(-2j * np.pi * (xs * sr + lag))
+    tp, tq, tc = law['tail']
+    ys, yl = law['yslope']
+    Ay = (tc * np.clip((sr - tp) / tq, 0.0, 1.0)
+          * np.exp(-2j * np.pi * (ys * sr + yl * lag)))
+    f = fin > 0.5
+    regs = {'head': (~f) & (sr <= 0.25),
+            'ped': (~f) & (sr >= 0.72) & (sr <= 0.90),
+            'caud': f & (sr > 0.85),
+            'tip': f & (sr >= 0.95)}
+    out = {}
+    for name, m in regs.items():
+        if m.sum() < 30:
+            out[name] = None
+            continue
+        cx = Ax[m].mean()
+        out[name] = (abs(cx) / ac, (-np.angle(cx) / (2 * np.pi)) % 1.0,
+                     abs(Ay[m].mean()) / ac)
+    return out
+
+
 def attrs(path):
     """Concatenated (COLOR_0 r=fin, g=s normalized as the shader reads them, z)
     across primitives, or None when the file carries no COLOR_0 (raw sculpt)."""
@@ -81,12 +148,14 @@ def attrs(path):
 
 def main():
     flips = spec_flips()
-    rows = []
+    law = wave_law()
+    rows, mrows = [], []
     for sp, path in sorted(studio_glb_map().items()):
         name = os.path.basename(path)
         a = attrs(path)
         if a is None:
             rows.append((sp, name, 'RAW (synthesized fin=0 by design) - reported only', ''))
+            mrows.append((sp, None))
             continue
         fin, s, z = a
         corr = float(np.corrcoef(s, z)[0, 1])
@@ -113,14 +182,48 @@ def main():
         if tot > 0 and past < 0.05:
             notes.append('no caudal membrane flagged - tail flutter law cannot read')
         rows.append((sp, name, verdict, 'corr %.2f flip %s; %s' % (corr, flip, '; '.join(notes))))
+        mrows.append((sp, motion(fin, s, flip, law)))
     w = max(len(r[0]) for r in rows)
     bad = 0
     for sp, name, verdict, detail in rows:
         mark = '  ' if verdict in ('OK',) or verdict.startswith('RAW') else '!!'
         bad += mark == '!!'
         print('%s %-14s %-10s %s' % (mark, sp.ljust(w), verdict, detail))
-    print('\narticulation audit: %d species, %d flagged (diagnosis only - feeds the plan gate)'
-          % (len(rows), bad))
+    # ---- step 1b: MOTION (live law at uAmp=uLen=1; lag = peak-phase
+    # difference in cycles, + = the downstream region peaks LATER = trailing) ----
+    print('\n== MOTION: head->ped propagation, ped->caudal TRAIL (the viewer-story law) ==')
+    mbad = 0
+    for sp, mt in mrows:
+        if mt is None:
+            print('   %-14s RAW (fin=0 synthesized - membrane law has no subject)' % sp)
+            continue
+        ped, caud, head, tip = mt['ped'], mt['caud'], mt['head'], mt['tip']
+        if ped is None:
+            mbad += 1
+            print('!! %-14s NO-PEDUNCLE (non-fin verts absent from s 0.72-0.90 - the lag '
+                  'law has no trunk anchor)' % sp)
+            continue
+        if caud is None:
+            mbad += 1
+            print('!! %-14s NO-CAUDAL-MEMBRANE (fin verts absent past s=0.85 - trail and '
+                  'flutter laws cannot read on this asset)' % sp)
+            continue
+        d_hp = (ped[1] - head[1]) % 1.0 if head else float('nan')
+        d_pc = (caud[1] - ped[1]) % 1.0
+        tip_y = tip[2] if tip else 0.0
+        if d_pc < 0.02:
+            mbad += 1
+            mark, note = '!!', 'IN-PHASE (caudal rigid with peduncle)'
+        elif d_pc >= 0.5:
+            mbad += 1
+            mark, note = '!!', 'LEADING (tail peaks before peduncle - reversed class)'
+        else:
+            mark, note = '  ', 'trailing'
+        print('%s %-14s head->ped %.2f cyc  ped->caud %.2f cyc  coherent amp ped %.3f'
+              ' caud %.3f (x%.2f)  tip flutter-y %.4f  [%s]'
+              % (mark, sp, d_hp, d_pc, ped[0], caud[0], caud[0] / ped[0], tip_y, note))
+    print('\narticulation audit: %d species, %d flagged registration, %d flagged motion'
+          ' (diagnosis only - feeds the plan gate)' % (len(rows), bad, mbad))
 
 
 if __name__ == '__main__':

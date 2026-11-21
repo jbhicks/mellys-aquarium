@@ -3451,3 +3451,26 @@ FISH-MOVE-03 is genuine rig work (fin/trunk separation, gait families) with its
 own plan gate. Instrument is diagnosis-only (no art convictions), kept out of
 the blocking suite until a defect class justifies wiring it. check_all untouched,
 bytes untouched.
+
+## 2026-11-21 — FISH-MOVE-03 step 1b: MOTION audit — caudal-trail law measured ALIVE on all 41 finned studio GLBs, zero flagged
+Completes the story's step-1 model-space instrument ("instrument head, peduncle,
+caudal base, tail-tip motion"). The live x-wave is a closed function of runtime s,
+so per-asset motion is exact arithmetic on the shipped attributes - no render, no
+pixel proxy. `fish_articulation_audit.py` now PARSES the wave law's constants from
+main.js regex-exactly (exec-the-gate law: a moved constant aborts the instrument
+rather than measuring a dead expression) and evaluates, per region (head/peduncle
+= non-fin, caudal/tip = fin-flagged on the asset's own COLOR_0), the coherent
+complex amplitude |mean exp(-i2pi theta(s))| and peak phase of the live law.
+Regions spread wide in s partially cancel - that cancellation IS membrane flex.
+RESULT: every finned asset trails its peduncle by 0.12-0.26 cycles (law-built
+propagation + the s>0.86 lag term), coherent caudal amplitude runs 1.31-1.90x the
+peduncle's, tip flutter-y reads ~0.055-0.069 (the 0.02*uLen tail term after
+cancellation), head motion ~0 (pow-2.2 foot). Zero IN-PHASE, zero LEADING, zero
+NO-CAUDAL across the fleet (the two raw sculpts carry no membrane subject, reported
+per the topology exception law). Note the SPREAD is the finding: with ONE law and
+ONE uAmp, tail morphology alone prices the trail (achilles/humuhumu_v2 0.26 cyc,
+x1.9 vs queen angelfish/anthias_v2 0.12-0.13, x1.3) - the story's "different
+families move differently" is already partly geometry-fed, which shrinks the real
+step 3-6 rig work (bob/yaw masking, independent pectoral/dorsal motion, effort
+states). Diagnosis-only instrument, still out of the blocking suite; no bytes moved,
+no renderer change owed on this evidence. check_all unaffected.
