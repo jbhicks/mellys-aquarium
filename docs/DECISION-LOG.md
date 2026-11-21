@@ -3545,3 +3545,25 @@ costs ~2 min of packaging, and a machine without the device on the LAN should
 find that out first. Nothing deploys by itself: the human deploy word (row 1) is
 unchanged — the gate only closes the "green suite never ran" direction. Evidence:
 full --deploy run 14 PASS / 0 FAIL, identity 19900b1b… 18,052,348 B.
+
+## 2026-11-21 — full-suite verification + gate hygiene: the first green check_all --full on this tree, with both human-adjudicated reds now signature-pinned EXCUSED lines
+Ran the blocking suite in FULL and DEPLOY modes for the first time this session
+(quick 11/11 had been the close law; the heavier stages carried two reds nobody
+had re-verified here). Findings, all pre-existing and human-decided, none a new
+regression: (1) `pigment` clown_wrasse — the admission waiver the human closed
+"keep, log-only"; (2) `tank` anthias — the blue-collapse HELD for APPROVALS
+row 3. Neither excuse was enforced anywhere a fleet run reads: only promote.py
+stage B parsed them, so every fleet fish_gate --photo went red for the same two
+documented states, training everyone to ignore gate reds — the exact failure the
+quality-loop laws warn about. Fix mirrors the existing promote.py precedent INSIDE
+fish_gate.py: each excuse fires ONLY on its exact recorded number (clown keep-13%,
+anthias 17.5->3.1), prints the full FAIL row + provenance line, and re-blocks on
+any drift, any second failing species, or a NO-VERDICT. Drift-tested both ways
+(a planted keep-9% row does NOT excuse). Evidence chain this round: J-fish shots
+re-captured fresh (capture_fish_runner, missing []) — anthias red reproduced
+byte-identically on current production bytes, confirming HELD state, not a
+stale-shot artifact; fish_gate --photo then ALL GREEN + 2 EXCUSED; check_all
+--full 17/17 (fish-gate PASS 84.6s, v1-parity PASS — the 2026-11-15 evidence-gap
+row is moot on this tree); GATES.md gains the "Expected reds" table so the
+signatures are reviewable, not folklore. No art bytes moved; deploy still needs
+the human word (row 1).

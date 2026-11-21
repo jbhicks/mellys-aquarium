@@ -24,7 +24,10 @@
 - **Next agent-executable slice:** none unblocked — every open lane waits on an
   APPROVALS row (1–17), is source-blocked (crab/NOAA browser passes), or needs
   the device (ROKU-02/03 witness). The next deploy runs through the new gate.
-- Suite: `.venv/bin/python tools/check_all.py` → 11/11.
+- Suite: `.venv/bin/python tools/check_all.py` → 11/11 quick; `--full` 17/17 and
+  `--deploy` 14/14 (first green runs on this tree, 2026-11-21) — the two
+  human-adjudicated reds print as signature-pinned EXCUSED lines (GATES.md
+  "Expected reds").
 
 ## ⏳ Awaiting human decisions (as of 2026-11-19 late)
 

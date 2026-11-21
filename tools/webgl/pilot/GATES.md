@@ -16,6 +16,20 @@ that minted it. **Never copy a gate's grade logic** — call the tool (an
 instrument forked from its original drifted from reality twice on 2026-11-10,
 both times producing false verdicts).
 
+## Expected reds — EXCUSED, never silenced
+
+Human-adjudicated reds are excused in the gate summary (`fish_gate.py`,
+mirrored in `promote.py` stage B) so the blocking suite can read green while
+the measured numbers stay printed. An excuse is valid ONLY on its exact
+recorded signature — any drift, any extra failing species, or a NO-VERDICT
+(blind row) keeps the stage RED. An intentional move off a signature means
+updating this table in the same commit as the adjudicating human word:
+
+| stage | species | signature | human record |
+|---|---|---|---|
+| pigment | clown_wrasse | keep 13% (photo 0.113 → sheet 0.015) | admission waiver, "keep, log-only" — APPROVALS Decided line, DECISION-LOG 2026-11-19/20 |
+| tank | anthias | colour collapse blue: ref 17.5% → render 3.1% | HELD pending APPROVALS row 3 (keep violet vs go bluer) — DECISION-LOG 587e5d6 |
+
 ## Stage 1 — MODEL (GLB, pre-film).  `fish_topology_probe.py`  [NEW 2026-11-10]
 
 | gate | measures | catches → incident |
