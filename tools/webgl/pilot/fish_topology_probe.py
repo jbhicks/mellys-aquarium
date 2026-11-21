@@ -354,6 +354,10 @@ def main():
     ap.add_argument('stems', nargs='*', help='species stems (file-stem prefix before .glb)')
     ap.add_argument('--dir', default=DEFAULT_DIR)
     ap.add_argument('--glb', action='append', default=[], help='explicit file(s) instead of stems')
+    ap.add_argument('--xcheck', action='store_true',
+                    help='independent control: whole-mesh tris/verts/open-edges via trimesh; '
+                         'a face-count mismatch vs this gate parser is itself a finding (opt-in: '
+                         'not part of the shipped gate contract)')
     a = ap.parse_args()
 
     files = list(a.glb)
@@ -410,6 +414,21 @@ def main():
         for g, why in sorted(r['fails'].items()):
             print('    %s: %s' % (g.upper(), why))
             hard += 1
+        if a.xcheck:
+            try:
+                import trimesh
+                m = trimesh.load(f, force='mesh', process=False)
+                e = np.sort(m.edges_sorted, axis=1)
+                enc = e[:, 0].astype(np.int64) * (len(m.vertices) + 1) + e[:, 1]
+                _, cnts = np.unique(enc, return_counts=True)
+                same = len(m.faces) == r['tris']
+                print('    XCHECK trimesh %7d faces / %7d verts, open edges %8d  [%s]' %
+                      (len(m.faces), len(m.vertices), int((cnts == 1).sum()),
+                       'counts agree' if same else 'CONTROL FAIL: face count differs from gate parser'))
+                if not same:
+                    hard += 1
+            except Exception as e:
+                print('    XCHECK skipped:', e)
     print('\ntopology gate:', 'OK' if hard == 0 else 'FAILED (%d)' % hard)
     sys.exit(1 if hard else 0)
 
