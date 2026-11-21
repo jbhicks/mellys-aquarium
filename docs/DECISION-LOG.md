@@ -3526,3 +3526,22 @@ stay diagnosis-only, out of the blocking suite; no bytes moved, no renderer
 change owed. FISH-MOVE-03 is now MEASURED END TO END: every remaining clause
 is either HELD (phase snap), a named gait verdict (row 16), or this lane call
 (row 17).
+
+## 2026-11-21 — ROKU-01 CLOSED (tooling side): the deploy gate is code, not prose — check_all --deploy is mandatory before any upload
+The story's clauses were written but UNWIRED: preflight never asserted release
+defaults, and deploy_roku.py uploaded whatever zip it found. Three edits, one
+gate: (1) preflight `--assert-release-defaults` with a RELEASE_HOOKS table
+(dayCycleDebug off, visitDelay 240/480 law, octoWaitScale 1.0), whitespace-
+stripped substring match on source/*.brs function bodies — missing hook = pass
+(code removed is not a danger), drifted body = FAIL; validated BOTH ways (green
+on the tree; red fixture catches planted forceHour=12.0 and a demo visitDelay).
+(2) check_all `--deploy` mode: quick stages -> release-default assert -> package
+twice byte-identical -> brs-node boot witness turned MANDATORY (the N/A that hid
+the 2026-11-20 main.brs crash can no longer pass a deploy) -> zip-vs-tree recheck
+-> sha256+size identity line. (3) deploy_roku.py runs the gate before the curl
+upload and exits 1 on red, then prints the zip sha256 at upload; post-install
+md5 identity check untouched. Placed after device discovery on purpose: the gate
+costs ~2 min of packaging, and a machine without the device on the LAN should
+find that out first. Nothing deploys by itself: the human deploy word (row 1) is
+unchanged — the gate only closes the "green suite never ran" direction. Evidence:
+full --deploy run 14 PASS / 0 FAIL, identity 19900b1b… 18,052,348 B.

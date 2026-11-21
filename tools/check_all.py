@@ -29,7 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 
 QUICK = [
-    ("preflight", [PY, "tools/preflight.py", "--require", "screensaver_private=0"], 300),
+    ("preflight", [PY, "tools/preflight.py", "--require", "screensaver_private=0",
+                   "--assert-release-defaults"], 300),
     ("photo-tools", [PY, "tools/fish-photo/test_cutout.py"], 300),
     ("turn-tools", [PY, "tools/fish-photo/test_turn.py"], 300),
     # control for the cutout-fidelity VOID law: runs when a direct-2D candidate is installed, SKIPs otherwise
@@ -133,6 +134,9 @@ def brs_sim():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="include the fish gate, turn/identity/parity, package and brs-node")
+    ap.add_argument("--deploy", action="store_true",
+                    help="ROKU-01 blocking pre-upload gate: quick stages + deterministic "
+                         "package + brs-node boot witness (mandatory) + zip-vs-tree recheck")
     ap.add_argument("--timeout", type=int, default=0, help="override every stage timeout")
     args = ap.parse_args()
 
@@ -144,6 +148,23 @@ def main():
     if args.full:
         results.append(package_twice())
         results.append(brs_sim())
+    if args.deploy:
+        # ROKU-01 order: gates on the tree -> deterministic production build ->
+        # local-engine boot witness -> verify the REBUILT zip still equals the
+        # tree (the stale-bytes class this story was born from).
+        results.append(package_twice())
+        name, status, dt, code = brs_sim()
+        if status == "N/A":
+            print("[FAIL] %-14s the deploy gate REQUIRES a local BrightScript "
+                  "engine (brs-node via npx) - never deploy blind from a machine "
+                  "that cannot compile" % name)
+            status, code = "FAIL", 1
+        results.append((name, status, dt, code))
+        results.append(run_stage("zip-current",
+                                 [PY, "tools/webgl/pilot/zip_verify_art.py"], 300))
+        data = open(os.path.join(ROOT, "dist", "aquarium.zip"), "rb").read()
+        print("deploy identity: dist/aquarium.zip %d B sha256 %s"
+              % (len(data), hashlib.sha256(data).hexdigest()))
 
     fails = [r for r in results if r[1] == "FAIL"]
     print("\n%-16s %-5s %s" % ("stage", "state", "time"))

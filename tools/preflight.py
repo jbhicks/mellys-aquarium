@@ -20,6 +20,15 @@ ever shipping again and are build-agnostic so any Roku channel can use them:
     screensaver in Settings > Theme > Screensavers at all (Melly's 3830R,
     2026-11-13: picker empty for years of hybrid builds, Aquarium appeared
     the first time the channel declared only RunScreenSaver);
+  * release defaults (ROKU-01, with --assert-release-defaults): the debug/demo
+    hooks named in docs/stories/roku-runtime.md must ship at their release
+    values - dayCycleDebug pinned off (forceHour -1.0, hoursPerSecond 0.0),
+    visitDelay at its 240/480 s law, octoWaitScale at 1.0. An accelerated
+    clock, forced hour or demo-patched interval that slips into a build has
+    to fail HERE, not after sideloading onto Melly's stick. A hook that no
+    longer exists (code removed) is not a danger and passes; a hook that
+    exists with any other body fails, formatting drift included - changing a
+    gait/interval intentionally means updating this table in the same commit.
   * catalog law: the BrightScript catalog function (default visitorCatalog)
     must contain no forbidden entry and may be required to keep named ones.
     Aquarium 2026-11-13: both large visitors (turtle, eagle ray) were rotated
@@ -28,7 +37,7 @@ ever shipping again and are build-agnostic so any Roku channel can use them:
 
 Usage: python tools/preflight.py [pkgdir] [--require KEY[=VALUE]]...
        [--catalog NAME] [--forbid-catalog-entry KW[,KW...]]
-       [--require-catalog-entry NAME[,NAME...]]
+       [--require-catalog-entry NAME[,NAME...]] [--assert-release-defaults]
 Exit code 0 = pass, 1 = fail with reasons printed.
 """
 import os
@@ -47,6 +56,46 @@ INT_KEYS = ("major_version", "minor_version", "build_version")
 DEFAULT_CATALOG = "visitorCatalog"
 DEFAULT_FORBID = ("turtle", "eagle_ray")
 CATALOG_STR_RE = re.compile(r'\b(?:file|name)\s*:\s*"([^"]*)"')
+# ROKU-01 release-default hooks: function -> substrings (whitespace-folded,
+# lower-cased) its body MUST contain, else the build ships a debug/demo patch.
+RELEASE_HOOKS = {
+    "daycycledebug": ["forcehour:-1.0", "hourspersecond:0.0"],
+    "visitdelay": ["240.0+rnd(0)*240.0", "480.0+rnd(0)*240.0"],
+    "octowaitscale": ["return1.0"],
+}
+
+
+def _fn_bodies(pkgdir, fname):
+    """Bodies of `function <fname>(` across source/*.brs ([] when absent)."""
+    bodies = []
+    srcdir = os.path.join(pkgdir, "source")
+    if not os.path.isdir(srcdir):
+        return bodies
+    for name in sorted(os.listdir(srcdir)):
+        if not name.lower().endswith(".brs"):
+            continue
+        text = open(os.path.join(srcdir, name), "r",
+                    encoding="utf-8", errors="replace").read()
+        for m in re.finditer(r"(?im)^\s*function\s+%s\s*\(" % re.escape(fname),
+                             text):
+            end = re.search(r"(?im)^\s*end\s+function", text[m.end():])
+            bodies.append(text[m.end(): m.end() + end.start()] if end
+                          else text[m.end():])
+    return bodies
+
+
+def check_release(pkgdir):
+    errs = []
+    for fname, needles in RELEASE_HOOKS.items():
+        bodies = _fn_bodies(pkgdir, fname)
+        if not bodies:
+            continue  # hook removed from the codebase: no danger to assert
+        norm = ["".join(b.split()).lower() for b in bodies]
+        for want in needles:
+            if not any(want in b for b in norm):
+                errs.append("%s is not at its release default (missing %r) - "
+                            "a debug/demo patch would ship" % (fname, want))
+    return errs
 
 
 def catalog_entries(pkgdir, fname):
@@ -173,6 +222,7 @@ def main(argv=None):
     cat_name = DEFAULT_CATALOG
     forbid = list(DEFAULT_FORBID)
     require_cat = []
+    assert_release = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -181,6 +231,9 @@ def main(argv=None):
             k, sep, v = spec.partition("=")
             requires.append((k, v if sep else None))
             i += 2
+        elif a == "--assert-release-defaults":
+            assert_release = True
+            i += 1
         elif a == "--catalog" and i + 1 < len(argv):
             cat_name = argv[i + 1]
             i += 2
@@ -201,6 +254,8 @@ def main(argv=None):
         pkgdir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errs, fields = check(pkgdir, requires)
     errs += check_catalog(pkgdir, cat_name, forbid, require_cat)
+    if assert_release:
+        errs += check_release(pkgdir)
     if errs:
         print("PREFLIGHT FAIL (%s):" % pkgdir)
         for e in errs:

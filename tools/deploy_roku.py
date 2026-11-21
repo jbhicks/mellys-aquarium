@@ -179,8 +179,21 @@ if not CURL:
     print("curl or curl.exe not found on PATH")
     sys.exit(1)
 
+# ROKU-01 blocking pre-upload gate: the deploy suite (tree gates + release-default
+# asserts + deterministic double-package + local-engine boot witness + zip-vs-tree
+# recheck) runs HERE, before a byte leaves this machine; the production zip it
+# rebuilds is the one uploaded below. A red gate - or a machine that cannot
+# compile BrightScript locally - never reaches Melly's stick.
+print("running ROKU-01 deploy gate (tools/check_all.py --deploy) ...")
+_gate = subprocess.run([sys.executable, "tools/check_all.py", "--deploy"], timeout=3600)
+if _gate.returncode != 0:
+    print("deploy gate FAILED - nothing uploaded (see check_all output above)")
+    sys.exit(1)
+
 zippath = os.path.abspath("dist/aquarium.zip")
-print("deploying", zippath, os.path.getsize(zippath), "bytes ->", IP)
+_zipbytes = open(zippath, "rb").read()
+print("deploying", zippath, len(_zipbytes), "bytes sha256 %s -> %s"
+      % (hashlib.sha256(_zipbytes).hexdigest(), IP))
 r = subprocess.run(
     [CURL, "-sS", "--max-time", "240", "--digest",
      "-u", "rokudev:" + pwd,

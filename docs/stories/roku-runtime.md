@@ -38,6 +38,29 @@ Every real deployment reports package hash, version, target identity, install
 result, and subsequent launch/runtime status. No stale sim bytes can be mistaken
 for the current build.
 
+### Status — gate wired end to end (2026-11-21)
+
+- `tools/check_all.py --deploy` is the one blocking pre-upload gate: quick tree
+  stages → `preflight --assert-release-defaults` → package twice byte-identical
+  → **mandatory** brs-node boot witness (an engine-less machine is a FAIL, not
+  the old silent N/A) → zip-vs-tree art recheck → `sha256` + size identity line.
+- `tools/preflight.py --assert-release-defaults` asserts the debug/demo hooks
+  ship at release values (`dayCycleDebug` forceHour −1.0 / hoursPerSecond 0.0,
+  `visitDelay` 240/480 s law, `octoWaitScale` 1.0) by whitespace-folded
+  substring match on the function bodies; a deliberately removed hook passes,
+  any drifted body fails. An intentional gait change must update `RELEASE_HOOKS`
+  in the same commit.
+- `tools/deploy_roku.py` runs `check_all --deploy` and aborts on red *before*
+  any upload, then prints the zip's sha256 with size at upload; the post-install
+  md5 identity check is unchanged. Device deploy still requires the human word
+  (APPROVALS row 1) — the gate only blocks the other direction.
+- Evidence: green end-to-end run (14 pass / 0 fail; identity
+  `19900b1b…`, 18,052,348 B) and red fixture runs catching a planted
+  `forceHour: 12.0` and a demo-patched `visitDelay`. ROKU-01's remaining
+  acceptance clauses (install result, launch/runtime status) already live in the
+  install-error extraction + `verify_deploy.py` :8087 witness path; first
+  gate-guarded deploy happens at the next human deploy word.
+
 ## ROKU-02 — Incremental BrightScript modularization
 
 **Priority/status:** M5 / Ready when it reduces risk for an active feature.

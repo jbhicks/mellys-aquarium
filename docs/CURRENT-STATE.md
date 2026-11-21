@@ -16,10 +16,14 @@
   CANDIDATE (`97a800b` → verdict row 14); pink maomao candidate ledger rows
   (`1a4c8e5` → row 15); FISH-MOVE-03 steps 1+1b articulation audits — the
   orientation/flip class and the caudal-trail law both measured CLEAN across all
-  43 studio GLBs (`cd3a916`, `2c17f27`, `cf7df5c`).
-- **Next agent-executable slice:** FISH-MOVE-03 steps 3-6 (bob/yaw masking,
-  independent fin motion, gait families, effort states) — plan-gate class; every
-  other open lane waits on an APPROVALS row or is source-blocked.
+  43 studio GLBs (`cd3a916`, `2c17f27`, `cf7df5c`); FISH-MOVE-03 steps 3/5/6
+  priced on shipped bytes — story now MEASURED END TO END (row 16 humuhumu bob,
+  row 17 fin/effort lane call); ROKU-01 deploy gate wired (`check_all.py
+  --deploy` mandatory before `deploy_roku.py` uploads, release-default asserts
+  in preflight, sha256 identity line).
+- **Next agent-executable slice:** none unblocked — every open lane waits on an
+  APPROVALS row (1–17), is source-blocked (crab/NOAA browser passes), or needs
+  the device (ROKU-02/03 witness). The next deploy runs through the new gate.
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11.
 
 ## ⏳ Awaiting human decisions (as of 2026-11-19 late)
