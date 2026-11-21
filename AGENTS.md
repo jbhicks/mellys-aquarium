@@ -63,8 +63,8 @@ The revndk arc stays closed (clean-room only).
   strips/GIFs; a single still is necessary, not sufficient. Save review legends
   outside git unless deliberately promoted as a small reference.
 - Witness list ("alive"): membrane/fin flutter, banked turns on `v·omega`
-  (~31° cap), shadows ~9.5% depth, line-free frame — all ✅; caustics/specular
-  audit pending on BOARD.
+  (~31° cap), shadows ~9.5% depth, line-free frame, caustics/wet-specular audit
+  (re-runnable probe `pilot/caustics_audit.js`, BOARD row "living light") — all ✅.
 
 ## Orchestrator / sub-agent protocol
 
