@@ -3,6 +3,25 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-21
+
+- **The human list is [`APPROVALS.md`](APPROVALS.md) (15 rows) + the review hub
+  (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
+- **Device:** Melly's Roku still runs **v0.25.29** (witnessed 11-19, law-delta
+  11-20). The repo carries three promoted art rounds since — anthias zoned tone
+  (`9390e08`), moorish v3 face skin (`3e7f517`), garden-eel creature sheet
+  (`655faf4`, dormant: `creaturesEnabled()` false) — sim-pinned zip sha-verified;
+  nothing ships without the deploy word (row 1).
+- **Closed 2026-11-21 (pushed `origin main`):** LIFE-02 giant moray sheet
+  CANDIDATE (`97a800b` → verdict row 14); pink maomao candidate ledger rows
+  (`1a4c8e5` → row 15); FISH-MOVE-03 steps 1+1b articulation audits — the
+  orientation/flip class and the caudal-trail law both measured CLEAN across all
+  43 studio GLBs (`cd3a916`, `2c17f27`, `cf7df5c`).
+- **Next agent-executable slice:** FISH-MOVE-03 steps 3-6 (bob/yaw masking,
+  independent fin motion, gait families, effort states) — plan-gate class; every
+  other open lane waits on an APPROVALS row or is source-blocked.
+- Suite: `.venv/bin/python tools/check_all.py` → 11/11.
+
 ## ⏳ Awaiting human decisions (as of 2026-11-19 late)
 
 1. **Review the decision log** — `docs/DECISION-LOG.md` is the running record
@@ -80,7 +99,7 @@ deployed and witnessed. This file only says **where things stand**.
 | remote | `github.com/jbhicks/mellys-aquarium` |
 | branch | `main` |
 | HEAD | current worktree |
-| pushed | yes — `main` and `feat/fish-integrity-milestone` are at `904b048` |
+| pushed | yes — `main` fast-forward-pushed to origin at each feature close (tip in `git log`) |
 | baseline source build | **v0.25.29** (`manifest` `build_version=29`) |
 
 ## The device (Melly's Roku, 3830R, 192.168.1.158, OS 16.0.4)
