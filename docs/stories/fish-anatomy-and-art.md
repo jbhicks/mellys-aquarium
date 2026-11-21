@@ -61,7 +61,10 @@ wired). Residual suspects named for the next probe: `raccoon_butterfly_v2`
 carries 0.05% fin-flagged vertices (366) — RESOLVED SAME DAY: the manifest's
 `studio.glb_live` pins raccoon's runtime file to the non-v2 GLB (2.27%), so the
 orphan v2 is not a runtime path (manifest join answered it; a census of unused
-v2 siblings is the cheap follow-up). The 0.9-1.7% class (`ornate_butterfly`
+v2 siblings is the cheap follow-up — EXECUTED 2026-11-21: `pilot/GLB_CENSUS_2026-11-21.md`,
+all 50 build GLBs classified against the real consumer laws; 30 live/film/pin
+(incl. every surviving `_v2` via the fold law), 18 cited keeps, 2 zero-cited
+prune candidates queued as APPROVALS row 13; nothing deleted). The 0.9-1.7% class (`ornate_butterfly`
 non-live, `stripebelly_puffer`, `humuhumu_webgl`) sits at the low end.
 Sail-on-body clause CLOSED at classification level 2026-11-20: envelope-ridge
 law shipped in `render_fish.py` (disk-opening r=0.08H + 0.025H depth law,

@@ -3360,3 +3360,18 @@ for disc species), and spotfin lawfully stays out of the active roster
 (v0.25.28) until that route lands - now a human route call (APPROVALS row 12).
 Evidence: shots/FISHART_spotfin_profile_audit.png (GLB vs photo-key vs clean
 alpha curves + snout mask), story fish-anatomy-and-art.md updated.
+
+## 2026-11-21 — v2-sibling census DONE: 50 build GLBs classified by consumer law, 2 prune candidates queued
+The named cheap follow-up from the raccoon-orphan investigation, executed.
+Classification is against the REAL laws, not names: SPECIES rows via the GLB
+map + manifest glb_live pins (live), BAKE_GLB literals + the main.js fold law
+(every `_v2` map key is film-reachable), lod_provenance.json text (C5 keeps),
+doc grep by stem (re-verification keeps). Result: 30 of 50 consumed by a live
+loader path - including every surviving _v2 (the raccoon class does not extend:
+no hidden second runtime or film path). Of the 20 non-consumed: 4 are ledger
+citations (the .preenvlaw/.undec byte-identity pair - KEEP by C5 law), 14 are
+doc/pilot citations (historical negative sources - KEEP), and exactly 2 are
+cited nowhere: achilles_tang_headfix_c2.glb (c1/c3 kept; c2 lost the tang round)
+and convict_tang_webgl.undec.glb. 69 MB, git-ignored build dir, deletion queued
+as APPROVALS row 13 - census reports, humans prune. Report:
+tools/webgl/pilot/GLB_CENSUS_2026-11-21.md (method re-runnable from repo state).
