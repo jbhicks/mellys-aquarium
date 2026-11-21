@@ -6,7 +6,10 @@ close a feature checkbox.
 
 ## LIFE-01 — Garden-eel colony without ground-plate artifacts
 
-**Priority/status:** M3 / Blocked by source art and the shared reef substrate.
+**Priority/status:** M3 / Art lane EXECUTING 2026-11-21: PD lateral cut out and
+lofted to a closed thin body (`models/garden_eel_2026-11-21.glb`, DECISION-LOG
+2026-11-21); remaining: film rig (peek/sway/retract/hidden) + gates + the
+substrate/burrow-contact clause (REEF-07 browser re-capture, human).
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
