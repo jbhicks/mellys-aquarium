@@ -3236,3 +3236,20 @@ Promotion executed on production bytes only, never the on-screen candidate frame
   (package --sim) rebuilt; all sheet shas re-pinned; dims unchanged (1800x53
   swim, 375x53 turn2, 225x53 turn) so the device art table is byte-equal.
 DEPLOY still needs the explicit human word.
+
+## 2026-11-21 — Anthias tank-stage blue-collapse: HELD as approved art/photo delta (promotion did NOT clear it)
+The promotion plan expected the zoned art to clear the standing tank red. It
+did not, and measurement says why: the gap is NOT in the render path. Film
+negative tail = hue p50 273 (32% blue / 59% violet); J studio render tail = 271
+(30/68) — bake and live paths agree within 1 point, the chain is faithful. The
+GAP is art vs the reference photo: the green-studio-photo tail sits at p50 214,
+87% blue-family, while the promoted skin paints the lyre violet-magenta (the
+Delso male law we tone-locked and the human approved twice: "tone is good",
+"new one looks good"). The gate's blue family band is (180,260]; our tail sits
+just above it, so whole-fish blue 3.1% vs ref 17.5% fires the collapse test by
+classification, by ~0.4 points, on an approved artistic choice.
+Held per law (fixed/held/waived, never silent). NOT silently re-toned:
+shifting the tail zone ~30 deg bluer (273->240, photo 214) would clear the
+family test but re-opens a CLOSED human art verdict — that's the human's call,
+recorded as an option next to the legend frame. Same class: photo pelvic/anal
+fins blue-white vs our approved yellow-green jaw/fins.
