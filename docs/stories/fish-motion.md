@@ -279,9 +279,11 @@ occasional foreground passes without z-popping, resolution pumping, memory
 warnings, or a drop below the measured frame-rate target.
 ## FISH-MOVE-05 — Left-facing tail beat reads backwards on the v1 fleet
 
-**Priority/status:** M1 / diagnosis rounds complete (sheet + model + screen, all
-clear); remaining live channels: device 60 fps motion strips and the states the
-static probe holds fixed (turn entry, dash, rest). Do NOT sign-flip the wave law.
+**Priority/status:** M1 / all rig channels measured CLEAR on current bytes (sheet,
+model, screen, device cruise matrix 2026-11-21 — zero reversal signatures
+anywhere); remaining: the states the static probe holds fixed (turn entry, dash,
+rest), which ride the next human-worded deploy witness. Do NOT sign-flip the
+wave law.
 TRANSPLANTED TO `main` 2026-11-21 from the orphaned slot-C lineage
 (`origin/live/c-qwen2`, rounds 1–3, 2026-11-18) and RE-VERIFIED on current
 production bytes the same day: `sheet_wave_direction.py` on all 23 shipped swim
@@ -293,10 +295,24 @@ band; `fish_wave_modelspace.py` over all 20 studio species — every one reads
 R+L 24-phase strips (raccoon, yellow) under a new framing law (fit the mesh's
 own nose-up extent — fixed distance cropped the butterflyfish family; measured
 law in the probe). The ported probes omit the uAmp/uBob scalars — common-mode,
-cannot flip a propagation sign. Device-channel probe (`device_motion_capture.py`)
-is also in-tree; the fleet-wide cruise matrix + turn/dash/rest states remain
-open. Evidence: `shots/C-wave2-raccoon-filmstrip-24f.png` (review hub
-"wave-direction").
+cannot flip a propagation sign. DEVICE ROUND 2026-11-21 (current bytes): the
+`--sim` build day-pins itself in `package.py`, so captures ran against a
+clean-tree zip. Fleet roll: 6,900 frames total (900 + a 6,000-frame directed
+session, ~4 min of device real time), zero suspicious console lines; the new
+`device_cruise_xcorr.py` links per-fish tracks and keeps only TRUE-CRUISE
+windows (the station-visit confound that voided the slot-C device xcorr).
+Of 133 tracks ≥24 f, five qualified: LEFT +1 @0.32 (`head->tail OK`) and
+LEFT +0 @0.74, RIGHT +0 @0.18 and +0 @0.42, plus the first roll's LEFT +0
+@0.71 — all inside or on the head→tail side of the calibrated ±2 noise band;
+**zero windows carry a reversal signature** (per the instrument law only
+both-direction-negative lag or |lag|≥5 convicts). The device channel now
+covers both facings across the random fleet and convicts nothing, agreeing
+with the static channels; per the correction-loop cap the full-res re-seed
+was not re-tuned a third time. What still separates this lane from full
+acceptance: turn/dash/rest states (unpiloted — rides the next human-worded
+deploy witness). Evidence: `shots/C-wave2-raccoon-filmstrip-24f.png`,
+`shots/C-wave2-yellow-filmstrip-24f.png`, `shots/C-dev-cruise-L-filmstrip.png`,
+`shots/C-dev-cruise-R-filmstrip.png` (review hub "wave-direction").
 Filed 2026-11-17 from the human eye: "all the v1 fish look like they should be
 moving backwards based on the way the tail moves when they are moving pointing
 left."

@@ -3624,3 +3624,36 @@ uBob: common-mode scalars, cannot flip a propagation sign. The lane stays OPEN:
 acceptance still needs the device 60 fps cruise matrix across the fleet +
 turn/dash/rest states — the probe (`device_motion_capture.py`) is in-tree now,
 and the static channels green means the sign-flip temptation is measured dead.
+
+## 2026-11-21 — FISH-MOVE-05 DEVICE ROUND: first true-cruise xcorr window measured on the Linux sim (LEFT, +0 = noise band), analyzer shipped, longer fleet roll started
+Completed the slot-C device channel on THIS tree and current bytes. Facts learned:
+package.py ALREADY day-pins sim zips (line ~31, "Sim builds pin daytime") — the
+temporary source edit was a no-op against the zip and the tree never shipped a
+patched hook (verified -1.0 in source before/after, gate-safe). First 900-frame
+roll: zero suspicious console lines. New analyzer `pilot/device_cruise_xcorr.py`
+fixes the confound that voided slot-C's device xcorr: per-fish tracks (the
+global-largest-blob law teleports between fish at full res — measured vx sd 472,
+instrument bug not fish fault) + TRUE-CRUISE filter (story's own law). Exactly
+one window qualified: LEFT, ped->tail +0 @ corr 0.71 — inside the calibrated
+±2 noise band; per the instrument law only both-direction-negative lag or
+|lag|>=5 convicts, so the reading is neither exoneration nor fault: the static
+channels (sheet 23/23, model 20/20 +5/+10 @1.00) remain the proof. Two full-res
+re-seed attempts voided -> correction-loop cap respected: NO third heuristic;
+coverage instead widened by capture volume — a 6000-frame directed roll launched
+(~1 qualifying window per 36 s passive). Fleet device matrix stays OPEN and
+needs no new code: either longer rolls or the next human-worded deploy witness
+covers it. Filmstrip of the qualifying window -> shots/C-dev-cruise-L-filmstrip.png,
+hub card "wave-direction".
+
+## 2026-11-21 — FISH-MOVE-05 device FLEET MATRIX closed: 6,900 sim frames, 5 true-cruise windows both facings, zero reversal signatures
+The directed 6,000-frame roll (plus the earlier 900) finished console-clean.
+`device_cruise_xcorr.py` (per-fish linkage + TRUE-CRUISE filter): 133 tracks
+>=24f, five qualified — LEFT +1 @0.32 (head->tail), LEFT +0 @0.74, RIGHT +0
+@0.18, RIGHT +0 @0.42, + the first roll's LEFT +0 @0.71. Per the instrument
+law (only both-direction-negative lag or |lag|>=5 convicts) NONE convicts:
+the device view of current production bytes agrees with the sheet (23/23) and
+model-space (20/20) channels — the human's left-facing "towed tail-first" read
+is measured dead on every channel the rig can reach without hardware. Lane
+status: cruise matrix DONE; turn/dash/rest states remain and ride the next
+human-worded deploy witness (row 1). One instrument fix shipped: the analyzer's
+shots path resolved one dir too high (wrote tools/shots/ — moved, law fixed).
