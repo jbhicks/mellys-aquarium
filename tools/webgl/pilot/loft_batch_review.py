@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 
 PILOT = os.path.dirname(__file__)
 SPECIES = [('raccoon_butterfly', 105), ('ornate_butterfly', 100), ('saddle_wrasse', 130),
-           ('anthias', 75), ('stripebelly_puffer', 90)]
+           ('anthias', 75), ('stripebelly_puffer', 120)]   # puffer cell = v0.25.25 round
 LABEL = {'raccoon_butterfly': 'raccoon butterfly', 'ornate_butterfly': 'ornate butterfly',
          'saddle_wrasse': 'saddle wrasse', 'anthias': 'anthias',
          'stripebelly_puffer': 'stripebelly puffer'}
@@ -24,10 +24,12 @@ def checker(w, h):
 
 rows = []
 for name, cw in SPECIES:
-    im = Image.open(os.path.join(PILOT, f'{name}_studio12_r.png')).convert('RGBA')
+    # production bytes law: the SHIPPED sheet (images/fish), not the pilot candidate
+    im = Image.open(os.path.join(PILOT, '..', '..', '..', 'images', 'fish',
+                                 f'{name}_r.png')).convert('RGBA')
     scale = 2 if im.height <= 80 else 1
     cells = []
-    for k in range(12):
+    for k in range(im.width // cw):
         cell = im.crop((k * cw, 0, (k + 1) * cw, im.height))
         if scale != 1:
             cell = cell.resize((cell.width * scale, cell.height * scale), Image.NEAREST)
@@ -40,10 +42,10 @@ for name, cw in SPECIES:
 
 LABEL_W = 190
 gap = 6
-width = LABEL_W + rows[0][1][0].width * 12 + 10
+width = LABEL_W + max(c[0].width for _, c in rows) + 12
 height = sum(c[0].height for _, c in rows) + gap * len(rows) + 12
 frames = []
-for k in range(12):
+for k in range(max(len(c) for _, c in rows)):
     canvas = Image.new('RGB', (width, height), (24, 32, 38))
     dr = ImageDraw.Draw(canvas)
     y = 6
