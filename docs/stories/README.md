@@ -50,7 +50,7 @@ Evidence basis: git log through `083f87a`, `tools/webgl/pilot/REPORT.json`,
 | FISH-ART-01 | M0 | Verification | Canonical asset manifest and per-species orientation |
 | FISH-ART-02 | M0 | In progress | Fin attributes, anatomical classification, and shader wiring |
 | FISH-ART-03 | M0 | Done | Eliminate holes, dust, clipping, and unintended transparency |
-| FISH-ART-04 | M0 | In progress | Canonical puffer orientation and artifact cleanup |
+| FISH-ART-04 | M0 | Measured 2026-11-21; remainder priced into APPROVALS row 17 | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Blocked by M0 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | Photo accuracy, coherent materials, and efficient sprite resolution |
 | FISH-MOVE-01 | M1 | Done | Full-turn continuity and pivot-stable art |
