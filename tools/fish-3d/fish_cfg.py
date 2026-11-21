@@ -61,7 +61,8 @@ SPECIES = {
     # they get procedural loft bodies (loft_body.py, below)
     # bottom dwellers (v0.22.0): procedural src art (gen_bottom_dwellers.py)
     "moray": dict(loft=True, src="moray.jpg", thick=1.0, cell=(232, 76)),
-    "garden_eel": dict(loft=True, src="garden_eel.jpg", thick=0.9, cell=(60, 70)),
+    "garden_eel": dict(loft=True, src="garden_eel.png", thick=0.9, cell=(60, 70),
+                       grid=(50, 620), nose="right"),
     "crab": dict(loft=True, src="crab.jpg", thick=1.4, cell=(92, 58)),
 }
 
