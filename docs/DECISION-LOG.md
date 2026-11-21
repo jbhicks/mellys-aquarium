@@ -3291,3 +3291,24 @@ full 1037x2400 silhouette from snout to frame edge. Next: garden_eel entry in
 fish_cfg + thin closed loft via loft_body.py, then the 4-film peek/sway/retract
 rig per the story (creaturesEnabled stays false until acceptance; burrow-contact
 clause stays tied to REEF-07 as logged).
+
+## 2026-11-21 — LIFE-01 garden eel: PD lateral -> straightened skin -> closed loft GLB (candidate)
+Chain executed on the canonical fish pipeline: (1) cutout — new 60-line luma-floor
+polygon matte (tools/creatures-photo/eel_cut.py, see entry above; the fish chroma
+mats are measured unfit: pale flank sat ~0.14 vs the tool's 0.25 floor); (2) the
+vertical eel was straightened by per-column spine-CoM shift (eel_straighten.py,
+906px spine sag -> flat) and composited onto the chroma-magenta src convention
+(tools/fish-photo/src/garden_eel.png); (3) prep_fish_skin --nose right (the
+thin-end law picks the tail on an eel - tail is thinner than the head club;
+override logged in the sidecar) -> skin 2048x272, aspect 0.133; (4) loft_body
+via render_fish with new cfg grid (50,620): closed thin cylindrical body,
+143,392 verts / 76,730 tris / 7.2 MB, NO decimate step (the hollow-humu law),
+thick 0.9. Rest render (shots/life01/garden_eel_source_vs_loft.png): head, eye,
+mouth and pigment read as H. luteolus; body uniform-cylinder correct for the
+species. Durable bytes: models/garden_eel_2026-11-21.glb (git-ignored tree).
+Runtime contract mapped (source/main.brs updateCreature): f0=peek, f1/f2=extended
+sway pair (1+int(animPh)), f3=retract AND hidden -> the hidden frame must be
+transparent, no sand plate (story law). Next batch: the sway film rig (4f peek/
+sway pair/retract, per-cell transparent corners), then gates + legend as for
+fish; creaturesEnabled stays false; device art table row (fw/fh) moves with the
+art promotion, deployment behind its own human gate.
