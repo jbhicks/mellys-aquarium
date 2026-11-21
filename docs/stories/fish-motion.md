@@ -151,7 +151,15 @@ attribute mirror, no unflipped tail-first attribute: the orientation/flip
 defect class (the puffer reversed-wave) is measured EMPTY in production bytes.
 Caudal-membrane presence tabulated per asset (all live files carry membrane
 past the tail; v2 decimated copies carry less — census note, runtime loads
-the live files). Remaining: swim↔turn phase snap (measured, HELD),
+the live files). STEP 1b MOTION AUDIT DONE 2026-11-21 (`fish_articulation_audit.py`
+extended): the live law evaluated as closed arithmetic on each asset's shipped
+attributes (constants regex-parsed from main.js with a moved-law abort). All 41
+finned GLBs TRAIL their peduncle by 0.12-0.26 cycles with coherent caudal
+amplitude 1.31-1.90x the peduncle's and tip flutter reading everywhere — zero
+IN-PHASE/LEADING/NO-CAUDAL. The trail spread comes from tail morphology alone:
+one law already family-differentiates, shrinking the genuine step 3-6 rig work
+to bob/yaw masking, independent fin motion, and effort states.
+Remaining: swim↔turn phase snap (measured, HELD),
 fin/trunk articulation separation and gait families (art/rig work — own plan
 gate). DECISION-LOG 2026-11-21.
 
