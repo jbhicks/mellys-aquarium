@@ -5,7 +5,7 @@
 
 ## Status snapshot — 2026-11-21
 
-- **The human list is [`APPROVALS.md`](APPROVALS.md) (15 rows) + the review hub
+- **The human list is [`APPROVALS.md`](APPROVALS.md) (18 rows) + the review hub
   (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
 - **Device:** Melly's Roku still runs **v0.25.29** (witnessed 11-19, law-delta
   11-20). The repo carries three promoted art rounds since — anthias zoned tone
@@ -20,10 +20,16 @@
   priced on shipped bytes — story now MEASURED END TO END (row 16 humuhumu bob,
   row 17 fin/effort lane call); ROKU-01 deploy gate wired (`check_all.py
   --deploy` mandatory before `deploy_roku.py` uploads, release-default asserts
-  in preflight, sha256 identity line).
+  in preflight, sha256 identity line); FISH-MOVE-05 (the human's "towed
+   tail-first facing left" report) transplanted from the orphaned slot-C lineage
+   and measured CLOSED on every rig channel on current bytes — sheet 23/23,
+   model-space 20/20, screen filmstrips re-shot, device cruise matrix 6,900
+   frames / 5 windows / zero reversals (`5f1917c`, `dc47332`); APPROVALS row 18
+   branch-prune census (`a97983b`, updated post-transplant).
 - **Next agent-executable slice:** none unblocked — every open lane waits on an
-  APPROVALS row (1–17), is source-blocked (crab/NOAA browser passes), or needs
-  the device (ROKU-02/03 witness). The one unpriced candidate is the puffer
+  APPROVALS row (1–18), is source-blocked (crab/NOAA browser passes), or needs
+  the device (ROKU-02/03 witness; FISH-MOVE-05's turn/dash/rest states ride the
+  next deploy witness). The one unpriced candidate is the puffer
   separate-fin art arc (FISH-ART-04 artifact clause → FISH-ART-05 scope, plan-
   gate class). The next deploy runs through the new ROKU-01 gate.
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11 quick; `--full` 17/17 and
