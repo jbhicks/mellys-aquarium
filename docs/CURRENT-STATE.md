@@ -8,7 +8,10 @@
 - **The human list is [`APPROVALS.md`](APPROVALS.md) (19 rows) + the review hub
   (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
 - **Device:** Melly's Roku still runs **v0.25.29** (witnessed 11-19, law-delta
-  11-20). The repo carries three promoted art rounds since — anthias zoned tone
+  11-20) — with a measured daytime art-budget OOM defect live on it (2 species
+  fail to wake; see device table). **v0.25.30 candidate** (byte-budget eviction)
+  green on suite + brs-node, awaiting the deploy word (row 1).
+  The repo carries three promoted art rounds since — anthias zoned tone
   (`9390e08`), moorish v3 face skin (`3e7f517`), garden-eel creature sheet
   (`655faf4`, dormant: `creaturesEnabled()` false) — sim-pinned zip sha-verified;
   nothing ships without the deploy word (row 1).
@@ -126,6 +129,7 @@ deployed and witnessed. This file only says **where things stand**.
 |---|---|
 | installed + running | **v0.25.29** (witnessed 2026-11-19: identity MATCH md5 `8247f9b9…`, boot line `v0.25.29 start … model=3830X`, 58.2 fps dawn→day, fish=27, runtime console live) |
 | done 2026-11-20 | **DEPLOYED + WITNESSED on Melly's Roku: slice-3 (fish_art_table.brs + main.brs loader + fishArtRow crash fix) + LAW T saddle v1-turn re-grade** — install md5-match, boot line on :8087, stats advancing (fps 55.9, fish=15, zero engine errors); VERIFY OK [PRODUCTION] (`tools/sim/deploy_witness_v0.25.29delta.log`). Same version string 0.25.29 (4-file set kept, no manifest bump — deliberate) |
+| defect found 2026-11-21 | **Daytime fish-art OOM wall measured on-device** (console watcher): from fish art ≈ 51 MiB, wake builds fail `no bitmap memory` / `FAILED to load` every ~2 min; parrotfish + queen_angelfish never wake while day peak holds; `artDrops=0` (count cap 23 unreachable), OS memory warning never fires (availKiB stays ~467 MiB — the wall is the channel bitmap heap at artTotal ≈ 63-66 MiB). Fix = byte budget, shipped as **v0.25.30 candidate, NOT deployed** (row 1) |
 
 **Never `/keydown/PowerOff`** the stick to force a screensaver relaunch: it has
 no network wake and strands the device. Let it start on idle, or have the

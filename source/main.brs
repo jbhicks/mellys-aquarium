@@ -341,6 +341,10 @@ sub addSpecies(ctx as object)
         for each q in ctx.artQueue
             if q.cat.file = c.file then isLive = true
         end for
+        ' retired-but-still-draining species hold their set until the last fish
+        ' leaves; waking them would rebuild a second copy while the old one is
+        ' still counted against the art budget
+        if not isLive and ctx.artSets.DoesExist(c.file) then isLive = true
         if speciesHeldOut(c.file) then isLive = true
         if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
             cands.push(c)
@@ -369,6 +373,13 @@ sub activateSpecies(ctx as object, key as string)
     while ctx.liveOrder.count() > liveCap(ctx)
         retireOldestSpecies(ctx)
     end while
+    ' Byte budget (artBudgetBytes): one gentle retirement of the oldest species
+    ' per activation when over. Freed bytes lag fish turnover (50-100s life),
+    ' which the wake cadence outpaces, so no sweep-to-floor here.
+    if fishArtBytes(ctx) > artBudgetBytes() and ctx.liveOrder.count() > 4 then
+        print "[aquarium] fish art: over budget "; int(fishArtBytes(ctx) / 1024); "KiB, retiring "; ctx.liveOrder[0]
+        retireOldestSpecies(ctx)
+    end if
 end sub
 
 ' Synchronously run every queued job (startup only).

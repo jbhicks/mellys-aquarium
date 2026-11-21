@@ -3796,3 +3796,38 @@ behavior was changed — measurement closed the lane.
   connected (= real hang), guard/OOM lines, or multi-hour `fishArtKiB` growth
   past live-cap steady state. Reversal: any alarm line above reopens this as a
   defect with evidence.
+
+## 2026-11-21 — DEVICE DEFECT: daytime fish-art OOM wall; v0.25.30 byte-budget candidate [A]
+
+- **Caught by the console watcher** (set up under the freeze-report row): from
+  08:48 the live v0.25.29 instance enters a permanent failure loop —
+  `FAILED to scale parrotfish (no bitmap memory)`, then `FAILED to load
+  parrotfish_r.png` / `queen_angelfish_r.png` roughly every ~2 min through the
+  whole day peak. fps stayed ~59.9 (graceful guards from v0.25.29 hold), but
+  those two species never wake while day holds — a visible fleet defect.
+- **Measured wall:** allocations begin failing with fish art at 51.0-52.3 MiB
+  plus build transient; totalPeakKiB 62693 while the OS still reports
+  `availKiB≈478568` (467 MiB free!) and `memLevel=normal` — the ceiling is the
+  channel's bitmap heap, NOT system memory, which is why
+  `roAppMemoryNotificationEvent` never fires and the existing LOW-MEMORY shed
+  handler never runs. `artDrops=0`: the retirement path exists but the count cap
+  (maxLiveSpecies 23 × ~2.6 MiB avg set ≈ 60 MiB) can never trip before the wall.
+- **Fix (main.brs activateSpecies + addSpecies, fish_catalog.brs):**
+  `artBudgetBytes() = 40 MiB` on FISH ART; when a completed activation leaves
+  fish art over budget, the oldest species retires gracefully (one per
+  activation, floor 4 live; freed bytes lag fish turnover 50-100 s, which the
+  wake cadence outpaces — deliberately NOT a sweep-to-floor like the OS
+  handler). Plus re-wake guard: `addSpecies` skips a retired-but-still-draining
+  species (set still in artSets) so a retiring species is never rebuilt while
+  its old set is still counted. Budget calibration in the function comment
+  (overhead scene+cleaner+turn2 ≈ 13 MiB; transients ≤ ~6; margin vs ~63-66 MiB
+  observed failure point). This is also the leading suspect mechanism for the
+  human-reported earlier "freeze" — an earlier instance walking the same wall.
+- **Evidence:** functional test with budget temporarily forced to 4 MiB on the
+  brs-node engine: `fish art: over budget 12864KiB, retiring ornate_butterfly`
+  fires, tank keeps running (stats advance, live drops 5→4 gracefully, no
+  crash). Final bytes boot clean `v0.25.30 start` + quick suite 11/11.
+  Manifest bumped build_version=30 so a deployed witness is self-identifying.
+- **NOT deployed** — device word is row 1; candidate ships on the next gated
+  deploy. Post-deploy witness target: dawn→day peak with `artDrops>0`,
+  `over budget` lines, zero `no bitmap memory`.
