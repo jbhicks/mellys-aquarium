@@ -3838,3 +3838,22 @@ behavior was changed — measurement closed the lane.
   the rokudev password (Windows-clone keyring), not present on this Linux box.
   Hub card "device-oom" + evidence chart `pilot/oom_wall_chart.png` (46 failed
   wakes plotted against the wall).
+
+## 2026-11-21 — WEBGL CARVE: fish-shader.js extracted (pure move, witnessed) [A]
+
+- **Backlog:** the board's `fish-shader.js extraction` row (marked unblocked,
+  "rebase onto A's pushed tip" — done on tip `c4fe7b3`; single-agent mode owns
+  both slots). Extracted the fish skin/wave/normal-fix/vibrance block from
+  `main.js` L797-1007 into `tools/webgl/fish-shader.js` with the house carve
+  style (water.js/coral.js precedent: module header states the laws).
+- **Purity proof:** `git show HEAD:main.js | sed -n 797,1007p` vs the new file
+  diffs = exactly 6 intended deltas (2 exports; `shared`/`bakeId` replace page
+  globals as params) — the GLSL template literals are byte-identical. Call
+  sites updated (3 in makeFish); `window.__fishNrmFix` witness handle points
+  at the imported object (probes unaffected).
+- **Witnesses:** studio live page, before/after on the same rig: fleet 18 both
+  boots, shared uniforms OK, `__fishNrmFix` A/B pixel delta real on both sides
+  (741k/758k differing screenshot bytes), only console error the same
+  pre-existing 404. BAKE path (`?bake=yellow_tang`, the device-sheet spec
+  renderer): 0 page errors, 626k opaque px rendered. Quick suite 11/11.
+- **Reversal:** revert the commit; no behavior, uniform, or asset bytes changed.
