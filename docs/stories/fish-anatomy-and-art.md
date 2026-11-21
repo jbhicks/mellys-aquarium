@@ -308,10 +308,23 @@ CREDITS lines with verified license pages). Materials/sheets untouched; the
 art round per species is the next slice. ART ROUND anthias (2026-11-20):
 violet-tail law settled from the adopted photos (males carry orange body +
 violet rear blush — DECISION-LOG); uniform retone rejected (killed lawful
-anatomy), UV-ZONED de-wash shipped CANDIDATE-ONLY: front-zone B/R .96->.31,
-tail violet .21->.38, all five pre-set rules pass, panel
-`shots/TONE_AB_anthias_zoned.png`. Promotion (re-film + legend) is the next
-gate.
+anatomy), UV-ZONED de-wash: front-zone B/R .96->.31, tail violet .21->.38,
+all five pre-set rules pass, panel `shots/TONE_AB_anthias_zoned.png`.
+PROMOTED 2026-11-21 (`9390e08`): welded GLB (loft double-wall lines removed
+under the FISH-MOVE-03 normal law), re-filmed swim/turn sheets from prov
+123716d6, fish_gate anthias all green, fleet v1-parity all pass; the
+tank-fidelity blue-collapse stays HELD as the approved violet-vs-photo-blue
+delta (DECISION-LOG). ART ROUND humuhumu (2026-11-21): de-lit slice EXECUTED as
+diagnosis, NOT a candidate — the embedded GLB skin (37bb47b6) measures tan-family
+B/R 0.313, already law-side of the PD specimen's de-lit 0.367 (anthias-class fault
+was 0.96, the opposite direction), and the black identity band is alive in the
+sheet (dark share 0.230 vs the gate reference's 0.226). PD specimen confirmed
+structure/tonal-value-only (band-less preserved pigment, dark 0.004 — consistent
+with the two REJECTED 2026-11-20 attempts); Gratwicke box reads are
+background-confounded. The wash law convicts nothing: no UV-zoned op owed.
+Remaining named path stays a flat-lit straight-pose lateral — human browser pass
+(APPROVALS row 9). Evidence `shots/FISHART_humuhumu_delit_diag.png`, hub card
+"humuhumu-delit".
 
 ### Current evidence
 

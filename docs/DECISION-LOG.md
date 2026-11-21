@@ -3375,3 +3375,26 @@ cited nowhere: achilles_tang_headfix_c2.glb (c1/c3 kept; c2 lost the tang round)
 and convict_tang_webgl.undec.glb. 69 MB, git-ignored build dir, deletion queued
 as APPROVALS row 13 - census reports, humans prune. Report:
 tools/webgl/pilot/GLB_CENSUS_2026-11-21.md (method re-runnable from repo state).
+
+## 2026-11-21 — FISH-ART-06 humuhumu de-lit round: DIAGNOSED, no candidate owed (shipped bytes already law-side)
+The named per-species de-lit slice, executed as measurement against the adopted
+authorities. Findings, all from the production bytes: (1) the EMBEDDED GLB skin
+(sha 37bb47b6) is not the disk skin (9f615d09) — the census class is known, the
+GLB carries its own; measurement used the real thing. (2) Tan-family flank
+comparison vs the PD de-lit specimen: embedded B/R 0.313 vs PD law 0.367, sat
+0.69 vs 0.63, lum 154 vs 136 — the shipped albedo is already ON the law side
+(the anthias wash fault ran B/R 0.96 vs its law 0.53, the OPPOSITE direction);
+no UV-zoned de-wash is convictable. (3) Identity band alive: sheet dark share
+0.230 vs gate-reference photo 0.226, black diagonal band renders in every band.
+(4) Confirms the 2026-11-20 double-REJECT's root cause: PD specimen is
+band-less preserved pigment (whole-fish dark share 0.004) — structure/tonal-value
+source only, never a pattern authority. (5) Gratwicke in-situ box hue stats are
+background-confounded (yellow sponge/dark reef) — logged so nobody re-uses them
+as numbers. (6) The old gate reference (src/humuhumu.jpg) itself carries violet
+0.188 — explains why stage-7 never convicted, and why the wash-law instrument,
+not the gate delta, was the right check. VERDICT: round closes at diagnosis;
+the named remaining path is unchanged — a flat-lit straight-pose lateral via the
+human NOAA/SI browser pass (APPROVALS row 9, humuhumu need now named specifically
+there). Evidence: shots/FISHART_humuhumu_delit_diag.png (Gratwicke law / embedded
+skin / shipped sheet rows), hub card "humuhumu-delit". No asset or gate change;
+suite state untouched.
