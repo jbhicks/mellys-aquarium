@@ -3831,3 +3831,10 @@ behavior was changed — measurement closed the lane.
 - **NOT deployed** — device word is row 1; candidate ships on the next gated
   deploy. Post-deploy witness target: dawn→day peak with `artDrops>0`,
   `over budget` lines, zero `no bitmap memory`.
+- **Deploy path pre-cleared (same day):** `check_all --deploy` GREEN on the
+  candidate — 14/14, deterministic double-package, local brs-node boot witness,
+  zip-vs-tree recheck; deploy identity `dist/aquarium.zip` 18,053,065 B sha256
+  `8509b999c09ae42d…`. Recorded caveat for the human: the sideload step needs
+  the rokudev password (Windows-clone keyring), not present on this Linux box.
+  Hub card "device-oom" + evidence chart `pilot/oom_wall_chart.png` (46 failed
+  wakes plotted against the wall).
