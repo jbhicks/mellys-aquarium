@@ -3429,3 +3429,25 @@ creatures untouched, no runtime row (horizontal crevice behavior is its own slic
 crevice substrate anchor = REEF-07-class pending clause like the eel burrow).
 Promotion is the human's display-size/art verdict (APPROVALS row 14). No device
 bytes, no deploy.
+
+## 2026-11-21 — FISH-MOVE-03 step 1: model-space articulation audit ships — 43 studio GLBs, ZERO flagged
+The story's step-1 instrument gap was model-space: the screen-space legs already
+ship fleet-wide (sheet_gait_probe wave direction, baked_tail_flutter_probe whip
+localization, both off production bytes). New pilot/fish_articulation_audit.py
+grades, per studio-mapped GLB: (a) s-attribute registration on the body axis
+(corr(s,z) must be strongly negative - the raw-synthesis law), (b) spec.flip
+consistency (flip on a correctly-ordered attribute = the runtime mirror that
+produced the puffer-class reversed wave; tail-first attribute without flip =
+head-first propagation), (c) where the fin-flagged membrane sits: fin share and
+the share past the tail (no caudal membrane flagged = the flutter law cannot
+read on that asset). RESULT, all 43 mapped files: corr = -1.00 everywhere, no
+UNFLIPPED-TAIL-FIRST, no FLIP-MIRROR, zero flagged. Raw sculpts (butterfly,
+copperband) reported per the topology-probe exception law. Caudal-membrane
+tabulation notes: v2 decimated copies carry less fin share past the tail than
+their live siblings in several species (humuhumu_v2 5% vs live 44%) - noted,
+the runtime loads the live files, census law; no action. VERDICT: the
+orientation/flip defect class is measured EMPTY in production bytes; remaining
+FISH-MOVE-03 is genuine rig work (fin/trunk separation, gait families) with its
+own plan gate. Instrument is diagnosis-only (no art convictions), kept out of
+the blocking suite until a defect class justifies wiring it. check_all untouched,
+bytes untouched.

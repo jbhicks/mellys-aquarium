@@ -144,8 +144,16 @@ live law PASSed 2026-11-19 (all 8 checks on 63k real-time samples,
 `pilot/fish_stroke_probe.py`, DECISION-LOG). Deformation-corrected normals
 SHIPPED 2026-11-19 (plan gate → measured → implement; analytic slope of the
 wave law re-derives the vertex normal; witness toggle `window.__fishNrmFix`,
-0 = old law; DECISION-LOG). Remaining: swim↔turn phase snap (measured, HELD),
-fin/trunk articulation separation and gait families (art/rig work).
+0 = old law; DECISION-LOG). STEP 1 MODEL-SPACE AUDIT DONE 2026-11-21
+(`pilot/fish_articulation_audit.py`): 43 studio-mapped GLBs, ZERO flagged —
+s registers along the body axis at corr −1.00 everywhere, no flip-on-correct-
+attribute mirror, no unflipped tail-first attribute: the orientation/flip
+defect class (the puffer reversed-wave) is measured EMPTY in production bytes.
+Caudal-membrane presence tabulated per asset (all live files carry membrane
+past the tail; v2 decimated copies carry less — census note, runtime loads
+the live files). Remaining: swim↔turn phase snap (measured, HELD),
+fin/trunk articulation separation and gait families (art/rig work — own plan
+gate). DECISION-LOG 2026-11-21.
 
 ### Viewer story
 
