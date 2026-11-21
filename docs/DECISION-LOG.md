@@ -3892,3 +3892,8 @@ behavior was changed — measurement closed the lane.
 - **Human action:** paused the standing goal 2026-11-21 ~15:45 for a host
   upgrade. Watcher/hub/deploy-witness processes die with the host; on resume:
   restart `watch_console.py` + hub server, read the budget lines, report.
+- **Human report during TV witness (11-21):** queen angelfish face reads as a
+  cyclops from the front — eyes blend at nose-on yaw. New story **FISH-ART-07**
+  (fish-anatomy-and-art.md): diagnose sheet-vs-geometry-vs-family, repaint eye
+  region, gate + legend at quarter-yaw. Human then paused for host upgrade —
+  shutdown requested 2026-11-21.

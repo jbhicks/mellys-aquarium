@@ -435,3 +435,34 @@ pick on the chart):** (a) head ramp convex, reaching ~0.55–0.6 depth by 0.08 L
 (b) dorsal-fin origin forward to ~0.14–0.16 L (achilles needs the biggest
 change); (c) max-depth position forward to ~0.36 L; (d) eye sits at ~0.10 L on
 the ramp. Anal origin and peduncle already match — do not touch.
+
+## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
+
+**Status:** OPEN — created 2026-11-21 from human report while witnessing the
+v0.25.30 deploy on the TV (queen angelfish back in the tank for the first
+time since the OOM fix, and its face failed the eye test).
+
+**Report (human, on-device):** from the front — i.e. when the fish angles
+toward camera on a turn arc — the queen angelfish's eyes blend together and it
+reads as a cyclops. Head/eye/mouth must read as anatomy (fleet-legend law);
+this is that law failing in motion at display scale.
+
+**Suspect classes (diagnose before touching — pick the one that measures):**
+1. Sheet face art: eye too small / low-contrast against the blue head spots
+   and vertical bands at display size (queen's own pigment is the classic
+   confusion pattern — source photos show a crisp dark pupil ring).
+2. Bake geometry: head foreshortening in the GLB skin pushing the painted eye
+   toward the midline at nose-on yaw angles.
+3. Family artifact, not species: check moorish idol + any angelfish-family
+   sheet at the same yaw before treating the queen alone.
+
+**Implementation shape:** freeze the studio on queen_angelfish, render a
+head-on-to-quarter yaw fan (same rig as the wave-direction filmstrips),
+measure eye-centre separation and pupil contrast vs the source photo at device
+display scale; repaint the eye region on the skin (or the sheet) to restore
+separation; re-film only the affected species; pass `pilot/fish_gate.py` end
+to end + fleet legend (eyes read as anatomy at nose-on yaw, not just broadside).
+
+**Acceptance:** human sees two distinct eyes on the TV during turns; legend
+frame includes a quarter-yaw crop; gate green. Art-side only — no rig law
+changes; deploy word for any resulting build stays human.
