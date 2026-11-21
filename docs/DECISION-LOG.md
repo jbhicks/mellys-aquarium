@@ -3657,3 +3657,26 @@ is measured dead on every channel the rig can reach without hardware. Lane
 status: cruise matrix DONE; turn/dash/rest states remain and ride the next
 human-worded deploy witness (row 1). One instrument fix shipped: the analyzer's
 shots path resolved one dir too high (wrote tools/shots/ — moved, law fixed).
+
+## 2026-11-21 — REEF-06 candidate-mode gate transplanted from `feat/fish-integrity-milestone` and fired on current bytes: candidate C fails all three laws
+Row-18 triage round two. `main`'s own CURRENT-STATE awaited "the extended
+composition probe (depth-order/occlusion + contact-shadow laws) when it lands" —
+it existed, unmerged, on the fish-integrity branch. Spliced onto main's probe as
+opt-in `--candidate DIR` (default builder mode, which check_all runs, is
+byte-identical; 549-line block is self-contained `_cand_*` + selftest), then
+verified the instrument before trusting it: `--selftest` synthesizes a composed
+scene (must pass) and a flat collage (must fail C1/C2/C3) — all 8 checks green,
+exit-code contract confirmed on a red fixture too (`--expect-fail` exits 0 iff
+the named laws fail). First verdicts on TODAY's bytes: candidate-C
+(`composed_c/`) FAILS all three laws — C1 two bg_reef clone clusters; C2 the fg
+pair covers only 0.046 of the mid body (DEEP_MIN 0.06); C3 orphan shadow mass
+24% (a 19.7k-px shadow pool over the right-hand sand with no body casting it).
+Shipped scene passes C2/C3 (the central-arch era lifted far->mid occlusion from
+the branch-era 0.032 to 0.121) and trips only C1's visible-silhouette family
+repeats — the known gap behind builder-mode's 0 clones, exactly as the law's own
+comment predicted. Consequence: candidate C's prior "PASS" was measured by the
+weaker builder-mode lens; the story now carries the story-text transplant, the
+law definitions and these numbers, and the next candidate-C chunk is defined by
+three measured faults instead of a vibe. Residual unique fish-integrity bytes:
+encoder-proof caustic pin + F1/F2 bottom-edge repair (reef-era), + that era's
+mid_reef/sand_floor bytes.

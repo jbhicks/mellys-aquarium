@@ -32,6 +32,17 @@ Metrics per band (output px, 1280x720 staging):
   suspect      pairs at 0.80..0.90 - same outline family, different genus or
                individual; listed for the eye, not counted as clones
 
+CANDIDATE MODE (REEF-06 gate, transplanted from the feat/fish-integrity-milestone
+lineage 2026-11-21 - see CANDIDATE LAWS below):
+       python reef_density_probe.py --candidate DIR [--report r.json]
+                                    [--expect-fail C1,C2]
+       python reef_density_probe.py --selftest
+Default mode (used by check_all's `reef-density` stage) is unchanged.
+--candidate judges the BYTES of any layer set - a composed-scene directory or
+images/scenery itself - from PNGs + manifest only, and never touches the
+baseline path. Exit 0 iff every measurable candidate law passes (NO-VERDICT
+blocks too); --expect-fail inverts the verdict for negative-control testing.
+
 Usage: python reef_density_probe.py [--write-baseline]
 Exit 0 iff the baseline laws hold: no repeated silhouettes, and cover/gap/sand-line
 coverage within the recorded baseline (a gap may improve; it may not regress).
@@ -272,10 +283,545 @@ def measure(lay, top=None):
                 worst_pair_iou=round(worst, 3))
 
 
+# ======================================================================
+# CANDIDATE MODE (REEF-06, 2026-11-17) - judge the BYTES of any layer set
+# ======================================================================
+# REEF-06 replaces the collage with ONE composed 3D scene exported as the
+# same layer-PNG + manifest format. This mode judges a candidate directory
+# (or images/scenery itself) from its PNGs + manifest only - no builder, no
+# filenames - so the orchestrator can verify a composition without trusting
+# the composer. Laws (every one measured, none vacuous by construction):
+#
+#   C1 REPEATED SILHOUETTES per band: bodies are segmented from the band's
+#      visible alpha (skyline bumps split at valleys), their silhouettes are
+#      normalised with ASPECT PRESERVED (scale+translation invariant, the
+#      reef_density_probe.silhouette normalisation), and compared pairwise.
+#      FAIL on any non-adjacent pair at IoU >= CLONE_IOU_PIX, or on any
+#      >= FAMILY_IOU_PIX cluster with >= 3 members (the "same boulder four
+#      times across the frame" class). Adjacent/near bump pairs are excluded:
+#      over-segmenting one wide object would otherwise fake a repeat.
+#      (The default-mode `repeats` metric compares TRUE per-object masks from
+#      the builder; this one compares what the eye sees in the composed band
+#      and is the law that must hold for candidates. On the shipped bytes
+#      builder-mode reports 0 clones while the visible-silhouette law still
+#      fires - the clone FIX was parameter-level, the family repeats are not.)
+#
+#   C2 DEPTH ORDER / REAL OCCLUSION: z classes come from the manifest draw
+#      order (layers side by side share a class); the far->near sequence must
+#      show front classes covering the BODY (above the per-column foot line,
+#      i.e. not just the base skirt) of the class behind them. FAIL if any
+#      far->near pair covers less than DEEP_MIN of that upper body, or if
+#      more than ZERO_PARTNER_MAX of the bodies have no occlusion partner.
+#      Measured on the shipped scene: far->mid = 0.032 (mid covers only the
+#      far ridge's feet - every band stands on the same sand line), mid->fg
+#      = 0.193. That is exactly the REEF-06 "no reef wall receding" defect.
+#
+#   C3 CONTACT FOOTPRINT (complements floor_gate, which owns the bottom-edge
+#      / alpha-cliff laws): on the static runtime composite, sand that is
+#      dark relative to its own row's sunlit level (>= SHADOW_DIN luma below
+#      the row p80 over visible sand) must sit downstream of a caster body
+#      (dilate(occupancy, shadow tol)), and every body base with visible sand
+#      below it must show a contact pool (>= POOL_DIN luma dip within 24 rows
+#      of the base) at >= POOL_MIN of measurable columns. The sunlit baseline
+#      is the per-row p80 of VISIBLE sand, so no global reference is assumed.
+#      Far-band bases are excluded (the runtime bakes contact shadow from the
+#      mid/fg occupancy only - floor law, documented). Coverage guard: if
+#      < BASE_COVER_MIN of base columns are measurable, C3 is NO-VERDICT.
+#
+# All three laws are measured from the visible bytes alone (layer PNGs +
+# manifest) - what the eye sees and what the REEF-06 exporter guarantees -
+# with no object-placement sidecar assumed or trusted. --report writes per-law
+# metrics and the failing bodies (clone pairs/clusters, zero-occlusion-partner
+# bodies, orphan shadow components and missing pool columns) as JSON.
+#
+# Calibration (measured on the shipped images/scenery bytes, 2026-11-17,
+# re-measured through the final selftest-fixed code path):
+#   C1: bg_reef family clusters of 4 (feet at x 43/714/944/1252) and 3
+#       (x 311/755/1207); mid_reef cluster of 3 (x 356-398/492-533/730-760);
+#       worst non-adjacent pair IoU 0.889 -> FAIL (required negative control,
+#       the repeated green boulders).   C2: far->mid deep 0.0324 -> FAIL.
+#   C3: 1.000 of strong-shadow px within the caster tolerance, 0 orphan
+#       components, and 0.943 of measurable base columns pooled (coverage
+#       0.484) - PASS.
+# `--selftest` builds two synthetic 480x270 scenes (a passing composed one
+# and a failing flat collage) and asserts both directions.
+
+CLONE_IOU_PIX = 0.90      # hard repeat line (same as builder-mode CLONE_IOU)
+FAMILY_IOU_PIX = 0.80     # cluster link line (the probe's documented "eye queue")
+SEP_FACTOR = 0.75         # min centre distance, as a share of mean bump width
+DEEP_MIN = 0.06           # far->near pair: min share of back upper body covered
+ZERO_PARTNER_MAX = 0.50   # max share of bodies with no occlusion partner
+SHADOW_DIN = 10.0         # luma below the row's sunlit sand = shadow
+POOL_DIN = 6.0            # luma dip required under a body base
+POOL_MIN = 0.85           # share of measurable base columns that must pool
+BASE_COVER_MIN = 0.25     # below this measurable coverage -> C3 NO-VERDICT
+SAND_NAMES = ('sand_floor', 'sand')
+
+
+def _cand_file(d, nm, fn):
+    p = os.path.join(d, fn)
+    if not os.path.isfile(p) and os.path.abspath(d) != SCENE:
+        p = os.path.join(SCENE, fn)      # partial candidate dirs fall back, as in floor_gate
+    return p
+
+
+def _layer_rgba(d, man, nm):
+    from PIL import Image as _I
+    L = man['layers'][nm]
+    a = np.asarray(_I.open(_cand_file(d, nm, L['file'])).convert('RGBA'))
+    sc = L.get('scale', 1)
+    if sc != 1:                          # stored half-res: drawn 2x
+        a = np.asarray(_I.fromarray(a).resize((a.shape[1] * sc, a.shape[0] * sc), _I.BILINEAR))
+    return int(L['x']), int(L['y']), a
+
+
+def _layer_alpha(d, man, nm, W, H):
+    x, y, a = _layer_rgba(d, man, nm)
+    acc = np.zeros((H, W), np.float32)
+    hh, ww = min(a.shape[0], H - y), min(a.shape[1], W - x)
+    if hh > 0 and ww > 0:
+        acc[y:y + hh, x:x + ww] = a[:hh, :ww, 3].astype(np.float32) / 255
+    return acc
+
+
+def _z_classes(man, W):
+    """Far -> near groups of reef layers from the manifest draw order.
+    A layer joins the most recent class it does not overlap in x (side-by-side
+    foreground frames share a depth class); a layer that overlaps opens a new,
+    nearer class. Sand layers are not part of any class."""
+    names = [nm for nm in man['layers'] if not any(s in nm.lower() for s in SAND_NAMES)]
+    order = [nm for nm in man.get('draw_order', []) if nm in names]
+    order += [nm for nm in names if nm not in order]
+    if 'draw_order' not in man:
+        order = sorted(names, key=lambda nm: man['layers'][nm]['y'])
+    classes = []
+    for nm in order:
+        L = man['layers'][nm]
+        x0, x1 = L['x'], L['x'] + L.get('w', 0)
+        if classes:
+            cx = [man['layers'][m] for m in classes[-1]]
+            if all(x1 <= m['x'] or x0 >= m['x'] + m.get('w', 0) for m in cx):
+                classes[-1].append(nm); continue
+        classes.append([nm])
+    return classes
+
+
+def _skyline(M, H):
+    s = np.full(M.shape[1], H, np.int32)
+    for c in range(M.shape[1]):
+        r = np.nonzero(M[:, c])[0]
+        if len(r): s[c] = r[0]
+    return s
+
+
+def _bumps(M, H, min_w, prom):
+    """Split a band's visible skyline into bodies at valleys/gaps."""
+    from scipy import ndimage
+    s = _skyline(M, H)
+    cols = np.nonzero(s < H)[0]
+    if not len(cols): return []
+    segs, start, prev = [], cols[0], cols[0]
+    for c in cols[1:]:
+        if c - prev > 2: segs.append((start, prev)); start = c
+        prev = c
+    segs.append((start, prev))
+    out = []
+    for (a, b) in segs:
+        hs = ndimage.uniform_filter1d((H - s[a:b + 1]).astype(float), 5, mode='nearest')
+        mins = [i for i in range(1, len(hs) - 1)
+                if hs[i] <= hs[i - 1] and hs[i] < hs[i + 1]
+                and min(hs[:i].max(), hs[i:].max()) - hs[i] >= prom]
+        cut = []
+        for m in mins:
+            if cut and m - cut[-1] < min_w:
+                if hs[m] < hs[cut[-1]]: cut[-1] = m
+            else: cut.append(m)
+        bounds = [0] + [c + 1 for c in cut] + [len(hs)]
+        for i in range(len(bounds) - 1):
+            x0, x1 = int(a + bounds[i]), int(a + bounds[i + 1] - 1)
+            if x1 - x0 + 1 >= min_w: out.append((x0, x1))
+    return out
+
+
+def _sil_norm(M, x0, x1, minpx):
+    """Aspect-preserving 64x64 normalised silhouette of the bump's visible body."""
+    from PIL import Image as _I
+    sub = M[:, x0:x1 + 1]
+    ys, xs = np.nonzero(sub)
+    if len(ys) < minpx: return None
+    m = sub[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    h, w = m.shape; s = GRID / max(h, w)
+    im = _I.fromarray((m * 255).astype(np.uint8)).resize(
+        (max(1, int(round(w * s))), max(1, int(round(h * s)))), _I.NEAREST)
+    a = np.zeros((GRID, GRID), bool)
+    oy, ox = (GRID - im.height) // 2, (GRID - im.width) // 2
+    a[oy:oy + im.height, ox:ox + im.width] = np.asarray(im) > 127
+    return a
+
+
+def _iou(a, b):
+    u = np.logical_or(a, b).sum()
+    return float(np.logical_and(a, b).sum() / u) if u else 0.0
+
+
+def _separable(x0a, x1a, x0b, x1b):
+    """Two bumps are comparable only if neither is a neighbour/over-split half."""
+    if x0a > x0b:                                   # compare left-to-right
+        x0a, x1a, x0b, x1b = x0b, x1b, x0a, x1a
+    if x0b - x1a <= 2: return False                 # adjacent / overlapping
+    ca, cb = (x0a + x1a) / 2, (x0b + x1b) / 2
+    return abs(cb - ca) >= SEP_FACTOR * ((x1a - x0a) + (x1b - x0b)) / 4
+
+
+def _cand_c1(d, man, classes, W, H):
+    from scipy import ndimage
+    min_w = max(8, int(round(25 * W / 1280)))
+    prom = max(4, int(round(12 * H / 720)))
+    minpx = max(80, int(200 * W * H / (1280 * 720)))
+    per, fails = {}, []
+    for k, cls in enumerate(classes):
+        M = np.logical_or.reduce([_layer_alpha(d, man, nm, W, H) > 0.5 for nm in cls])
+        shapes = [((x0, x1), sh) for (x0, x1) in _bumps(M, H, min_w, prom)
+                  if (sh := _sil_norm(M, x0, x1, minpx)) is not None]
+        n = len(shapes)
+        pairs = []
+        ious = np.zeros((n, n))
+        for i in range(n):
+            for j in range(i + 1, n):
+                (a0, a1), (b0, b1) = shapes[i][0], shapes[j][0]
+                if not _separable(a0, a1, b0, b1): continue
+                v = _iou(shapes[i][1], shapes[j][1])
+                ious[i, j] = ious[j, i] = v
+                if v >= CLONE_IOU_PIX:
+                    pairs.append([list(shapes[i][0]), list(shapes[j][0]), round(v, 3)])
+        par = list(range(n))
+        def find(i):
+            while par[i] != i: par[i] = par[par[i]]; i = par[i]
+            return i
+        for i in range(n):
+            for j in range(i + 1, n):
+                if ious[i, j] >= FAMILY_IOU_PIX: par[find(i)] = find(j)
+        groups = {}
+        for i in range(n): groups.setdefault(find(i), []).append(i)
+        clusters = [[list(shapes[i][0]) for i in g] for g in groups.values() if len(g) >= 3]
+        worst = float(ious.max()) if n > 1 else 0.0
+        m = dict(bodies=n, clone_pairs=pairs, clusters=clusters,
+                 worst_pair_iou=round(worst, 3))
+        per['+'.join(cls)] = m
+        if pairs or clusters:
+            fails.append('+'.join(cls))
+    return dict(verdict='FAIL' if fails else 'PASS', bands=per,
+                fail_bands=fails, thresholds=dict(clone=CLONE_IOU_PIX,
+                                                 family=FAMILY_IOU_PIX, cluster_min=3)), None
+
+
+def _body_masks(d, man, classes, W, H):
+    return [np.logical_or.reduce([_layer_alpha(d, man, nm, W, H) > 0.5 for nm in cls])
+            for cls in classes]
+
+
+def _cand_c2(d, man, classes, masks, W, H):
+    from scipy import ndimage
+    min_w = max(8, int(round(25 * W / 1280)))
+    prom = max(4, int(round(12 * H / 720)))
+    pairs_rep = []
+    ok = True
+    if len(classes) < 2:
+        return dict(verdict='NO-VERDICT', reason='only one reef depth class in the '
+                    'manifest; depth ordering between bands cannot be measured'), None
+    for i in range(len(classes) - 1):
+        back = masks[i]
+        front = masks[i + 1]          # the IMMEDIATELY nearer class only: a side
+        # frame must not stand in for "the mid ground covers the far ridge" -
+        # unioning all nearer classes is what let the flat collage pass (2026-11-17)
+        t, b = _skyline(back, H), np.full(W, -1, np.int32)
+        for c in range(W):
+            r = np.nonzero(back[:, c])[0]
+            if len(r): b[c] = r[-1]
+        upper = np.zeros((H, W), bool)
+        for c in range(W):
+            if b[c] < 0: continue
+            foot = int(t[c] + 0.6 * (b[c] - t[c]))
+            upper[t[c]:foot + 1, c] = True
+        ub = back & upper
+        deep = float((front & ub).sum() / ub.sum()) if ub.sum() else 0.0
+        rep = dict(pair='+'.join(classes[i]) + ' <- ' + '+'.join(classes[i + 1]),
+                   deep_cover=round(deep, 4),
+                   front_overlap=round(float((front & masks[i]).sum() / max(masks[i].sum(), 1)), 4))
+        if ub.sum() == 0:
+            rep['note'] = 'back band has no measurable upper body'
+        pairs_rep.append(rep)
+        if ub.sum() and deep < DEEP_MIN: ok = False
+    # per-body occlusion partners
+    bodies, zero = 0, []
+    for i, cls in enumerate(classes):
+        M = masks[i]
+        others = np.zeros((H, W), bool)
+        for j in range(len(masks)):
+            if j != i: others |= masks[j]
+        for (x0, x1) in _bumps(M, H, min_w, prom):
+            body = np.zeros((H, W), bool); body[:, x0:x1 + 1] = M[:, x0:x1 + 1]
+            bodies += 1
+            if (body & others).sum() < 60: zero.append(['+'.join(cls), x0, x1])
+    zf = round(len(zero) / bodies, 3) if bodies else None
+    if zf is not None and zf > ZERO_PARTNER_MAX: ok = False
+    return dict(verdict='PASS' if ok else 'FAIL', pairs=pairs_rep,
+                bodies=bodies, zero_partner_n=len(zero), zero_partner_frac=zf,
+                zero_partner_bodies=zero, deep_min=DEEP_MIN,
+                zero_partner_max=ZERO_PARTNER_MAX), pairs_rep
+
+
+def _cand_composite(d, man, W, H):
+    """Static day runtime composite (water + every layer in draw order), day luma."""
+    img = BS.water_backdrop(night=False)
+    if img.shape[:2] != (H, W):
+        u8 = (BS.lin_to_srgb(np.clip(img, 0, 1)) * 255 + 0.5).astype(np.uint8)
+        from PIL import Image as _I
+        img = BS.srgb_to_lin(np.asarray(_I.fromarray(u8).resize((W, H), _I.LANCZOS))
+                             .astype(np.float32) / 255).astype(np.float32)
+    order = [nm for nm in man.get('draw_order', []) if nm in man['layers']]
+    order += [nm for nm in man['layers'] if nm not in order]
+    for nm in order:
+        x, y, a = _layer_rgba(d, man, nm)
+        BS.over(img, a, x, y)
+    LUMA = np.array([0.2126, 0.7152, 0.0722])
+    return (BS.lin_to_srgb(np.clip(img, 0, 1)) * 255.0) @ LUMA
+
+
+def _cand_c3(d, man, classes, masks, W, H):
+    from scipy import ndimage
+    sand_nm = next((nm for nm in man['layers']
+                    if any(s in nm.lower() for s in SAND_NAMES)), None)
+    if sand_nm is None:
+        return dict(verdict='NO-VERDICT', reason='no sand layer in the candidate set'), None
+    sandA = _layer_alpha(d, man, sand_nm, W, H)
+    sand = sandA > 0.95
+    body_all = np.zeros((H, W), bool)
+    for M in masks: body_all |= M
+    vis_sand = sand & ~body_all
+    lum = _cand_composite(d, man, W, H)
+    ref = np.full(H, np.nan)
+    for r in range(H):
+        v = lum[r][vis_sand[r]]
+        if len(v) >= max(40, int(60 * W / 1280)): ref[r] = np.percentile(v, 80)
+    if not np.isfinite(ref).any():
+        return dict(verdict='NO-VERDICT', reason='no visible-sand population to '
+                    'reference (every sand pixel is covered by a body)'), None
+    dip = np.where(np.isfinite(ref)[:, None], ref[:, None] - lum, -99.0)
+    # casters: every class nearer than the far band (the floor law bakes mid/fg only)
+    casters = np.logical_or.reduce(masks[1:]) if len(masks) > 1 else masks[0]
+    tol = max(12, int(round(24 * min(W, H) / 720)))
+    shifted = np.roll(np.roll(casters, -4, axis=0), 3, axis=1)   # rig light: +x, slightly up
+    zone = ndimage.binary_dilation(shifted, iterations=tol)
+    shadow = vis_sand & np.isfinite(ref)[:, None] & (dip >= SHADOW_DIN)
+    lab, n = ndimage.label(shadow)
+    mincomp = max(20, int(60 * W * H / (1280 * 720)))
+    comps = [i + 1 for i in range(n)
+             if (lab == i + 1).sum() >= mincomp] if n else []
+    strong = np.isin(lab, comps) if comps else np.zeros_like(shadow)
+    hb = float((strong & zone).sum() / strong.sum()) if strong.sum() else None
+    orphans = []
+    for i in comps:
+        comp = lab == i
+        if (comp & zone).sum() < 0.9 * comp.sum():
+            ys, xs = np.nonzero(comp)
+            orphans.append(dict(px=int(comp.sum()), x=[int(xs.min()), int(xs.max())],
+                                y=[int(ys.min()), int(ys.max())]))
+    base = np.full(W, -1, np.int32)
+    for c in range(W):
+        r = np.nonzero(casters[:, c] & sand[:, c])[0]
+        if len(r) and r[0] >= 0: base[c] = r[-1]
+    base_cols = int((base >= 0).sum())
+    meas, pooled = 0, 0
+    miss = []
+    for c in np.nonzero(base >= 0)[0]:
+        win = [dip[r, c] for r in range(base[c] + 1, min(H, base[c] + 25))
+               if vis_sand[r, c] and np.isfinite(dip[r, c])]
+        if len(win) < 4: continue
+        meas += 1
+        if max(win) >= POOL_DIN: pooled += 1
+        elif len(miss) < 12: miss.append(int(c))
+    cov = meas / base_cols if base_cols else 0.0
+    rep = dict(verdict='PASS', sand_layer=sand_nm,
+               shadow_px=int(strong.sum()), shadow_components=len(comps),
+               shadow_with_body_frac=None if hb is None else round(hb, 3),
+               orphan_components=orphans,
+               base_cols=base_cols, measurable_cols=meas, coverage=round(cov, 3),
+               pooled_frac=None if meas == 0 else round(pooled / meas, 3),
+               pooled_missing_x=miss,
+               thresholds=dict(shadow_din=SHADOW_DIN, pool_din=POOL_DIN,
+                               pool_min=POOL_MIN, tol_px=tol))
+    if cov < BASE_COVER_MIN:
+        rep['verdict'] = 'NO-VERDICT'
+        rep['reason'] = ('only %.0f%% of body-base columns have visible sand below them; '
+                         'contact pools cannot be adjudicated honestly' % (100 * cov))
+        return rep, None
+    if (hb is not None and (hb < 0.90 or orphans)) or (meas and pooled / meas < POOL_MIN):
+        rep['verdict'] = 'FAIL'
+    return rep, None
+
+
+def run_candidate(d, report=None, expect_fail=None):
+    man_path = os.path.join(d, 'manifest.json')
+    if not os.path.isfile(man_path):
+        print('NO-VERDICT: no manifest.json in %s (the candidate set must ship one; '
+              'production manifest NOT substituted - placements must be the candidate\'s own)' % d)
+        return 1
+    man = json.load(open(man_path, encoding='utf-8'))
+    W, H = man.get('screen', [1280, 720]); W, H = int(W), int(H)
+    classes = _z_classes(man, W)
+    masks = _body_masks(d, man, classes, W, H)
+    print('candidate dir ', d)
+    print('depth classes (far -> near):', ' | '.join('+'.join(c) for c in classes))
+    l1, _ = _cand_c1(d, man, classes, W, H)
+    l2, _ = _cand_c2(d, man, classes, masks, W, H)
+    l3, _ = _cand_c3(d, man, classes, masks, W, H)
+    laws = {'C1': l1, 'C2': l2, 'C3': l3}
+    out = {'mode': 'candidate', 'dir': d, 'screen': [W, H],
+           'depth_classes': classes, 'laws': laws,
+           'failures': [k for k, v in laws.items() if v['verdict'] == 'FAIL'],
+           'no_verdict': [k for k, v in laws.items() if v['verdict'] == 'NO-VERDICT']}
+    for k, short, what in (('C1', 'silhouettes', 'repeated silhouettes'),
+                           ('C2', 'occlusion', 'depth-order/occlusion'),
+                           ('C3', 'contact', 'contact footprint')):
+        v = laws[k]['verdict']
+        extra = ''
+        if k == 'C1' and v == 'FAIL':
+            extra = ' clusters/pairs in: ' + ', '.join(laws[k]['fail_bands'])
+        if k == 'C2' and 'pairs' in laws[k]:
+            extra = ' deep cover ' + ', '.join(
+                '%s=%.3f' % (p['pair'], p['deep_cover']) for p in laws[k]['pairs'])
+        print('%-6s %-10s %s%s' % (k, v, what, extra))
+    if expect_fail:
+        want = [w.strip().upper() for w in expect_fail.split(',')]
+        bad = [w for w in want if laws.get(w, {}).get('verdict') != 'FAIL']
+        code = 1 if bad else 0
+        out['expect_fail'], out['expect_unmet'] = want, bad
+        print('EXPECT-FAIL %s -> %s' % (want, 'met' if not bad else 'UNMET: ' + ','.join(bad)))
+    else:
+        code = 0 if not out['failures'] and not out['no_verdict'] else 1
+    if report:
+        def npj(o):
+            if isinstance(o, (np.bool_,)): return bool(o)
+            if isinstance(o, np.generic): return float(o)
+            raise TypeError(repr(o))
+        json.dump(out, open(report, 'w', encoding='utf-8', newline='\n'),
+                  indent=1, default=npj)
+        print('report ->', report)
+    return code
+
+
+def selftest():
+    """Synthetic composed scene (must pass C1/C2/C3) vs flat collage (must fail
+    C1/C2 and C3), both judged through the exact candidate code path."""
+    import shutil, tempfile
+    from PIL import Image as _I, ImageDraw
+    W2, H2 = 480, 270
+    root = tempfile.mkdtemp(prefix='reef_cand_selftest_')
+    codes = {}
+    try:
+        def _write(d, layers, sand_rgb, caster_polys):
+            """layers: name -> (rgb, [polygon, ...]) in screen coords. Each layer
+            PNG is cropped to its own alpha bbox and the manifest carries that
+            box, like the real shipped layers - _z_classes reads x/w from the
+            manifest, and that is how side-by-side fg frames share a depth class.
+            Every polygon is drawn in its OWN polygon() call: passing a nested
+            xy list is not merely a misdraw - Pillow's C rasteriser reads the
+            point list out of bounds and corrupts the process heap, which then
+            aborts (0xc0000374) at an unrelated allocation (found 2026-11-17,
+            it made this selftest crash in PIL open and np.percentile)."""
+            os.makedirs(d)
+            man = {'screen': [W2, H2], 'layers': {}}
+            from scipy import ndimage as nd2
+            occ = np.zeros((H2, W2), bool)
+            for pts in caster_polys:
+                im = _I.new('L', (W2, H2), 0)
+                ImageDraw.Draw(im).polygon(pts, fill=1)
+                occ |= np.asarray(im, bool)
+            ss = np.repeat(np.repeat(occ.astype(np.float32), 2, 0), 2, 1)
+            dark = np.clip(0.65 * nd2.gaussian_filter(
+                np.roll(np.roll(ss, -8, 0), 6, 1), 12) + 0.35 * nd2.gaussian_filter(ss, 6), 0, 0.7)
+            dark = np.asarray(_I.fromarray((dark * 255).astype(np.uint8)).resize(
+                (W2, H2), _I.BILINEAR)).astype(np.float32) / 255
+            sand = sand_rgb * (1 - dark[H2 - sand_rgb.shape[0]:][..., None])
+            _I.fromarray(sand.astype(np.uint8)).convert('RGB').save(os.path.join(d, 'sand_floor.png'))
+            man['layers']['sand_floor'] = dict(file='sand_floor.png', x=0, y=150, w=W2, h=H2 - 150)
+            for nm, (rgb, polys) in layers.items():
+                im = _I.new('RGBA', (W2, H2), (0, 0, 0, 0))
+                dr = ImageDraw.Draw(im)
+                for p in polys:
+                    dr.polygon(p, fill=rgb + (255,))
+                a = np.asarray(im)[:, :, 3] > 0
+                cs = np.nonzero(a.any(axis=0))[0]
+                rs = np.nonzero(a.any(axis=1))[0]
+                l, r = (int(cs[0]), int(cs[-1]) + 1) if len(cs) else (0, W2)
+                t, b = (int(rs[0]), int(rs[-1]) + 1) if len(rs) else (0, H2)
+                im.crop((l, t, r, b)).save(os.path.join(d, nm + '.png'))
+                man['layers'][nm] = dict(file=nm + '.png', x=l, y=t, w=r - l, h=b - t)
+            man['draw_order'] = ['bg_reef', 'sand_floor', 'mid_reef', 'fg_left', 'fg_right']
+            json.dump(man, open(os.path.join(d, 'manifest.json'), 'w'), indent=1)
+        sandbase = np.zeros((H2 - 150, W2, 3), np.float32)
+        sandbase[:] = np.linspace(205, 180, H2 - 150)[:, None, None]
+        # (a) composed: distinct shapes, mid covers the ridge body, fg crops the mid, baked pools
+        ok_dir = os.path.join(root, 'composed_ok')
+        dome = [(60, 155), (120, 108), (200, 108), (260, 155), (260, 195), (60, 195)]
+        ridge = [(300, 150), (360, 66), (430, 150), (430, 195), (300, 195)]
+        mono = [(150, 85), (235, 85), (235, 205), (150, 205)]
+        spike = [(320, 190), (345, 92), (370, 190)]
+        wedge = [(0, 270), (0, 118), (175, 118), (175, 270)]
+        block = [(390, 100), (480, 100), (480, 270), (390, 270)]
+        _write(ok_dir,
+               {'bg_reef': ((95, 120, 108), [dome, ridge]),
+                'mid_reef': ((70, 105, 95), [mono, spike]),
+                'fg_left': ((45, 75, 70), [wedge]),
+                'fg_right': ((45, 75, 70), [block])},
+               sandbase, [mono, spike, wedge, block])
+        codes['composed'] = run_candidate(ok_dir, report=os.path.join(root, 'ok.json'))
+        # (b) flat collage: four identical boulders, nothing covering the ridge
+        # body, and no baked contact pool under any base (the sticker footprint)
+        bad_dir = os.path.join(root, 'collage_fail')
+        strip = [(0, 100), (480, 100), (480, 170), (0, 170)]
+        dom = lambda cx: [(cx - 40, 170), (cx - 26, 147), (cx + 26, 147), (cx + 40, 170)]
+        _write(bad_dir,
+               {'bg_reef': ((95, 120, 108), [strip]),
+                'mid_reef': ((70, 105, 95), [dom(c) for c in (90, 200, 310, 420)])},
+               sandbase, [])
+        codes['collage'] = run_candidate(bad_dir, report=os.path.join(root, 'bad.json'))
+        good = json.load(open(os.path.join(root, 'ok.json'), encoding='utf-8'))['laws']
+        badv = json.load(open(os.path.join(root, 'bad.json'), encoding='utf-8'))['laws']
+        checks = [
+            ('composed C1 pass', good['C1']['verdict'] == 'PASS'),
+            ('composed C2 pass', good['C2']['verdict'] == 'PASS'),
+            ('composed C3 pass', good['C3']['verdict'] == 'PASS'),
+            ('collage C1 fail', badv['C1']['verdict'] == 'FAIL'),
+            ('collage C2 fail', badv['C2']['verdict'] == 'FAIL'),
+            ('collage C3 fail', badv['C3']['verdict'] == 'FAIL'),
+            ('composed exit 0', codes['composed'] == 0),
+            ('collage exit 1', codes['collage'] == 1)]
+        bad_ = [n for n, c in checks if not c]
+        for n, c in checks: print('  selftest', 'ok  ' if c else 'BAD ', n)
+        return 1 if bad_ else 0
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write-baseline', action='store_true')
+    ap.add_argument('--candidate', metavar='DIR', default=None,
+                    help='judge the bytes of a layer-PNG + manifest set (composed-scene '
+                         'candidate, or images/scenery) instead of the builder baseline')
+    ap.add_argument('--report', default=None)
+    ap.add_argument('--expect-fail', metavar='LAWS', default=None,
+                    help='negative control: exit 0 only if ALL of these laws FAIL (e.g. C1,C2)')
+    ap.add_argument('--selftest', action='store_true',
+                    help='run the synthetic composed/collage fixtures through the candidate path')
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if a.candidate:
+        return run_candidate(a.candidate, a.report, a.expect_fail)
     got = {}
     top = sand_top()
     if top is None:

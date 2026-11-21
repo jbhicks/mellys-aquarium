@@ -178,6 +178,87 @@ No plastic cylinders, bare branch-tree fans, flat disc plate tiers, or albedo-
  driven fake relief at hero distance. Materials remain matte/wet as appropriate,
 scan shadows are not doubled, and soft life bends without sliding its base.
 
+## REEF-06 — Compose one reef, not a collage of props (top visual priority)
+
+**Priority/status:** M2 / Highest visual priority after the fish are correct.
+Supersedes the "one prop at a time" replacement ladder for the *structural*
+problem; the ladder still applies to individual material defects.
+
+### Current evidence (the sticker problem)
+
+The scene reads as a row of independent cut-outs on a sand line, not a reef:
+
+- every object sits at nearly the same depth, so there is no occlusion and no
+  sense of a reef wall receding into water;
+- the same green porous boulder silhouette repeats at least four times across
+  the frame;
+- scale, texture resolution and lighting are inconsistent from object to
+  object;
+- the far band is flat teal silhouettes, and the caustic pools read as a
+  spotlight rather than as light moving through water.
+
+**Root cause: the composition method, not the asset quality.** `build_scene.py`
+places independent procedural/scan elements at fixed x/y coordinates and
+composites them into static layers. There is no shared 3D scene, no depth
+ordering, no occlusion, and no consistent perspective. Swapping one prop for a
+scan improves the prop and changes nothing structural.
+
+### Required approach
+
+**Bake the reef from ONE composed 3D scene** rather than from independent
+props:
+
+1. Build a single 3D reef set from the licensed scans already in the repo
+   (rocks, corals, sand, encrusting life) with **one camera, one light rig, one
+   fog/extinction model and one tone transform** — the same rig the fish use.
+2. Compose a real structure: a back ridge that occludes the mid ground, a few
+   large hero colonies with side branches and overhangs, rubble and encrusting
+   life between them, and sand channels. No evenly spaced identical boulders,
+   and no repeated silhouettes within a band.
+3. Render the **far / mid / foreground layers FROM THAT SCENE**, with depth
+   and object-ID buffers, so occlusion, scale falloff, atmospheric extinction,
+   contact AO in crevices and frame cropping all come from the same geometry
+   rather than being painted per prop.
+4. Export those layers in the existing static-layer + manifest format
+   (plus sprites), with the F1 tail/taper laws intact, and **derive the
+   anchors** (graze spots, cleaning station, hide spots, collision proxies)
+   from the composed scene's projected geometry instead of hand-listed pixels.
+5. Keep the runtime contract unchanged: baked look, live behavior. This is a
+   content/composition change, not a renderer rewrite.
+
+### Acceptance and evidence
+
+- A/B at actual display size against the current scene: the candidate reads as
+  one place, not a strip of props. No repeated silhouettes in a band, real
+  occlusion between bodies, and contact shadows that match the geometry.
+- REEF-05 per-band measurements (coverage, overlap, repeated silhouettes) pass
+  on the new composition.
+- Anchors provably land on surfaces in the built layers; fish pass behind and
+  in front of the intended bands.
+- Floor and caustic gates, `fish_gate --photo`, package identity and a
+  production simulator A/B all pass, with a motion strip and a day/twilight/
+  dusk composite.
+- **Stop rule:** if two composed candidates still read as a collage, return
+  the evidence and alternatives instead of shipping more stickers.
+
+### Gate + measurement — 2026-11-21 (transplanted to `main`)
+
+The candidate-mode gate written for this story (2026-11-17, unmerged on
+`feat/fish-integrity-milestone`) now lives on `main` in `reef_density_probe.py`
+(`--candidate DIR`, `--selftest`, `--expect-fail`): C1 repeated silhouettes,
+C2 depth-order/real occlusion, C3 contact-footprint shadows, all judged from the
+candidate's own PNGs + manifest. Selftest calibrates both ways: a synthetic
+composed scene passes all three, a synthetic flat collage fails all three
+(exit-code contract verified). First measured verdicts on THIS tree's bytes:
+candidate-C (`tools/fish-render/scenery/composed_c/`) **fails all three laws**
+— C1 two bg_reef clone clusters, C2 fg covers only 0.046 of the mid body
+(DEEP_MIN 0.06), C3 orphan shadow components (24% of shadow mass with no body);
+the SHIPPED scene passes C2 (0.121/0.169 — the central-arch era lifted far->mid
+over the law; the branch-era reading was 0.032) and C3, and still trips C1's
+visible-silhouette family repeats — the known gap behind builder-mode's 0 clones
+(the clone fix was parameter-level). The gate now fails exactly the defect
+class this story names; candidate C must pass it before any promotion review.
+
 ## REEF-05 — Layered reef depth, density and detail
 
 **Priority/status:** M2 / Staged now, one hero replacement per milestone

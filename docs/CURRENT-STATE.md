@@ -170,7 +170,13 @@ operator pick it in Settings → Theme → Screensavers.
     `fg_left`, and `fg_right` as fallbacks. The 3D-rendered back ridge and
     frames do not yet match production coverage/brightness on the right side,
     so the fallback keeps the gate set green while the 3D art is tuned.
-  - `reef_density_probe.py`: candidate C **PASS**.
+  - `reef_density_probe.py` default (builder) mode: candidate C **PASS**.
+    The CANDIDATE-MODE laws (C1 silhouettes / C2 occlusion / C3 contact
+    footprints — transplanted from `feat/fish-integrity-milestone`
+    2026-11-21) tell a harsher, truer story: candidate C **fails all three**
+    (bg clone clusters; fg covers only 0.046 of mid body < DEEP_MIN 0.06;
+    orphan shadow mass 24%). Shipped bytes pass C2/C3, trip only C1's known
+    visible-silhouette family repeats. Selftest green on both fixture classes.
   - `reef_anchors.py --write/--check`: **12/12 anchors hit** after adding a
     top-graze fallback for side-face spots with no open approach.
   - `floor_gate.py --cand tools/fish-render/scenery/composed_c` (evaluated
@@ -181,9 +187,10 @@ operator pick it in Settings → Theme → Screensavers.
     shipped mid layer and leaves dark open sand on the right. The next chunk
     is to widen/brighten the right-hand mid coverage so the candidate is
     self-consistent without the production mid fallback.
-  - Next: run the extended composition probe (depth-order/occlusion +
-    contact-shadow laws) when it lands, fix any new defects, then move to
-    production sim A/B.
+  - DONE 2026-11-21: the extended composition probe (`--candidate` mode)
+    landed and was run — candidate C fails C1/C2/C3 (see above), so the next
+    chunk is composition fixes against those three measured faults, not just
+    the G2 width/brightness issue.
 - Known open items:
   1. **REEF-06** — compose one reef from a single 3D scene (top visual
      priority; two measured candidates need a continuous composition next).
