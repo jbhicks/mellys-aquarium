@@ -3474,3 +3474,27 @@ families move differently" is already partly geometry-fed, which shrinks the rea
 step 3-6 rig work (bob/yaw masking, independent pectoral/dorsal motion, effort
 states). Diagnosis-only instrument, still out of the blocking suite; no bytes moved,
 no renderer change owed on this evidence. check_all unaffected.
+
+## 2026-11-21 — FISH-MOVE-03 step 3 PRICED: bob-masks-propulsion is funded for exactly ONE fish; puffer's flag is the wrong story
+`pilot/fish_bob_vs_propulsion.py` measures what the device actually draws: per
+shipped 24-frame _r sheet, head-vertical p2p (rigid: bob + pitch, the head has
+~0 wave by the pow-2.2 foot) vs tail-lateral p2p (propulsion). 21/23 species
+land <=0.40 — the story's "reduce non-anatomical bob/yaw" clause is UNFUNDED
+fleet-wide. Two flags, adjudicated differently:
+  humuhumu 0.87 — the fleet's only max-default-uBob (0.026) fish riding the
+  weakest documented body wave (fishcore swim 0.07 L vs labriform 0.16). RAW
+  negative attribution (B-pilot-humuhumu, 24 frames, world-pinned): head-vertical
+  4.99 px at sheet scale = the shipped 4.7 -> IN THE RENDER, not the baker.
+  NOT shipped as an edit: the film gait uAmp 0.369/bob 0.026 is the human-
+  APPROVED gait of the current art (BOARD 2026-11-11) — changing it changes
+  approved runtime behavior, so it goes to the human as APPROVALS 16
+  (options: accept a bob ~0.012 + two-sheet re-film / hold the approved look).
+  Evidence montage shots/FISHMOVE03_bob_vs_propulsion.png (hub "bob-vs-propulsion").
+  stripebelly_puffer 0.73 — bob is ALREADY 0.006; the vertical read is the
+  fleet-uniform radians(2.1) pitch lean projected over a deep body with a tiny
+  lateral whip, because puffer propulsion is dorsal/anal-fin-driven anatomy the
+  rig does not animate. A bob change cannot fix it and the pitch term is
+  fleet-wide (no measured defect on the other 22) — this flag is STEP-5
+  evidence (independent fin motion), not step-3 work. Verdict recorded in the
+  story; no bytes moved; instrument stays diagnosis-only, out of the blocking
+  suite (it prices a plan, it does not gate art).

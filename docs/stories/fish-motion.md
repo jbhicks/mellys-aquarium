@@ -159,6 +159,16 @@ amplitude 1.31-1.90x the peduncle's and tip flutter reading everywhere — zero
 IN-PHASE/LEADING/NO-CAUDAL. The trail spread comes from tail morphology alone:
 one law already family-differentiates, shrinking the genuine step 3-6 rig work
 to bob/yaw masking, independent fin motion, and effort states.
+STEP 3 PRICED 2026-11-21 (`pilot/fish_bob_vs_propulsion.py`, shipped _r bytes):
+rigid head-vertical vs propulsive tail-lateral p2p — 21/23 species at ratio
+<=0.40; flagged: humuhumu 0.87 (default uBob 0.026 — the fleet's only max-bob
+weak-whipper, fishcore swim 0.07L; raw-negative attribution puts the vertical
+IN THE RENDER, 4.99px vs shipped 4.7px) and stripebelly_puffer 0.73 (bob
+already 0.006 — the read is the fleet-uniform 2.1-degree pitch lean over a
+tiny lateral whip; its propulsion is fin-driven, a STEP-5 subject, not a bob
+fix). Verdict: the bob/yaw clause is funded ONLY as the humuhumu gait decision
+(APPROVALS 16 — bob 0.026 is the human-approved film gait, so it is a verdict,
+not an edit); no fleet-uniform lever is justified by measurement.
 Remaining: swim↔turn phase snap (measured, HELD),
 fin/trunk articulation separation and gait families (art/rig work — own plan
 gate). DECISION-LOG 2026-11-21.
