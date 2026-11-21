@@ -3498,3 +3498,31 @@ fleet-wide. Two flags, adjudicated differently:
   evidence (independent fin motion), not step-3 work. Verdict recorded in the
   story; no bytes moved; instrument stays diagnosis-only, out of the blocking
   suite (it prices a plan, it does not gate art).
+
+## 2026-11-21 — FISH-MOVE-03 steps 5-6 PRICED: independent fin motion is subpixel in the shipped art (1/23 species reach the visible law); effort states cost ~a fleet-swim-art doubling
+Closing the story's remaining rig clauses by measurement, same pattern as the
+step-3 pricing. `pilot/fish_fin_travel_probe.py` measures what the device draws:
+per shipped _r sheet, the vertical travel of the DORSO/ANAL FIN EDGE minus the
+trunk band in the same columns across the 24-frame cycle - rigid bob and pitch
+cancel in the difference, so what remains is non-rigid membrane motion that
+survived shader -> film -> bake -> downscale. RESULT: >= 1.5 px in exactly 1/23
+species (anthias 2.2 - its long trailing fins let the existing ripple reach the
+pixels; fleet median 0.9; stripebelly_puffer, the step-5 MOTIVE CASE from the
+step-3 adjudication, 0.7). Attribution arithmetic agrees: the live ripple term
+is (0.010+0.008*uAmp)*uLen ~ 2 px at cell scale BEFORE the cancellation the
+downscale adds. VERDICT step 5: rig code here buys a fleet re-film of invisible
+motion - UNFUNDED by measurement; the puffer/anthias fin-fidelity remainder is
+an art question (shape of the membranes in the GLB), not a displacement law.
+STEP 6 priced on bytes, no film owed: one extra baked stroke state = the whole
+swim fleet re-authored at another effort - measured cost +6.1 MiB PNG, and the
+decoded art the channel already carries for swim sheets is 15.7 MiB per mirror
+(31.5 MiB _r+_l), so every added state is a doubling against the 3830R
+bitmap-alloc guards that took a shipped fix to earn. The story's own law ("more
+frames are not the default fix; current 24-frame art plus 60 fps presentation is
+already a reasonable cruise base") plus these numbers make DEFER the measured
+default. Both lanes to the human as APPROVALS 17; evidence chart
+shots/FISHMOVE03_fin_visibility.png, hub card "fin-visibility". Instruments
+stay diagnosis-only, out of the blocking suite; no bytes moved, no renderer
+change owed. FISH-MOVE-03 is now MEASURED END TO END: every remaining clause
+is either HELD (phase snap), a named gait verdict (row 16), or this lane call
+(row 17).

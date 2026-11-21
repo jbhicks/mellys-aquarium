@@ -169,6 +169,16 @@ tiny lateral whip; its propulsion is fin-driven, a STEP-5 subject, not a bob
 fix). Verdict: the bob/yaw clause is funded ONLY as the humuhumu gait decision
 (APPROVALS 16 — bob 0.026 is the human-approved film gait, so it is a verdict,
 not an edit); no fleet-uniform lever is justified by measurement.
+STEP 5/6 PRICED 2026-11-21 (`pilot/fish_fin_travel_probe.py`): the
+independent-fin-motion clause needed pixels, not opinions — non-rigid fin-vs-trunk
+vertical travel in the SHIPPED art is >=1.5 px in exactly 1/23 species (anthias
+2.2; puffer, the motive case, 0.7 — its flag is ART fidelity, not rig code). The
+law's ripple term is ~(0.010+0.008*uAmp)*uLen ≈ 2 px at cell scale: step-5 rig
+work would be a fleet re-bake for sub-pixel motion. Step 6 priced on bytes: one
+extra baked stroke state ≈ +6.1 MiB PNG / +31.5 MiB decoded (fleet swim art x2
+mirrors) against the 3830R bitmap guards. Both lanes to the human (APPROVALS 17);
+measured default is close-5 / defer-6 — the story itself calls the current 24f
+cruise base reasonable.
 Remaining: swim↔turn phase snap (measured, HELD),
 fin/trunk articulation separation and gait families (art/rig work — own plan
 gate). DECISION-LOG 2026-11-21.
