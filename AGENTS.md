@@ -104,6 +104,11 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   architecture, lowering a gate, changing runtime behavior, or deploying to
   hardware requires orchestrator approval. Unresolved/inconclusive evidence is
   a blocker, never a silent green.
+- **A gate never pauses the round (human clarification 2026-11-21):** gated
+  lanes are written up in `docs/APPROVALS.md` + `docs/DECISION-LOG.md` and the
+  round KEEPS WORKING on everything unblocked; stopping to ask is not a
+  permitted autonomous action, and only the human stops or pauses the standing
+  goal — then reviews the log.
 
 ## Canonical clones — 2026-11-10 census (single-worktree mode)
 

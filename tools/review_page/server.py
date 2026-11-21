@@ -25,6 +25,7 @@ ROOTS = {
     "refs": REPO / "tools" / "creatures-photo" / "ref",
     "creatures": REPO / "images" / "creatures",
     "scenery": REPO / "tools" / "fish-render" / "scenery",
+    "dist": REPO / "dist",
 }
 PORT = int(os.environ.get("REVIEW_PORT", "8094"))
 
@@ -33,7 +34,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         path = path.split("?", 1)[0].split("#", 1)[0].lstrip("/")
         head, _, rest = path.partition("/")
-        root = ROOTS.get("" if path in ("", "index.html") else head)
+        if not rest and "/" not in path:  # bare files (index.html, verify.html) live in the hub root
+            root, rest = ROOTS[""], head
+        else:
+            root = ROOTS.get(head)
         if root is None or ".." in Path(rest or ".").parts:
             return ""
         return str(root / rest) if rest else str(root / "index.html")

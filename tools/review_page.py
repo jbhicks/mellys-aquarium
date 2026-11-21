@@ -23,6 +23,7 @@ ROUTES = [
     ("/refs", "tools/creatures-photo/ref"),
     ("/creatures", "images/creatures"),
     ("/scenery", "tools/fish-render/scenery"),
+    ("/dist", "dist"),
 ]
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 
@@ -269,7 +270,7 @@ def render(entries):
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Human review hub</title><style>{CSS}</style>
 <main><h1>🐠 Needs Joshua's eyes</h1>
-<p class="meta">{len(entries)} open review items · generated {now} · re-run
+<p class="meta">{len(entries)} open review items · <a href="/verify.html">assets to verify →</a> · generated {now} · re-run
 <span class="py">python3 tools/review_page.py</span></p>
 {"".join(arts)}</main>"""
 
@@ -280,10 +281,62 @@ def main():
     entries = cur if "--with-scanned" not in sys.argv else cur + scan_docs()[:20]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(entries), encoding="utf8")
-    print(f"wrote {OUT.relative_to(REPO)}: {len(entries)} entries")
+    (OUT.parent / "verify.html").write_text(build_verify(entries), encoding="utf8")
+    print(f"wrote {OUT.relative_to(REPO)}: {len(entries)} entries + verify.html")
     for e in entries:
         print(" -", e["title"])
     return 0
+
+
+def build_verify(entries):
+    """/verify.html - every asset a human needs to complete a verdict, in one
+    route: candidate artifact identity + each open card's full-size evidence."""
+    import hashlib
+    man = {}
+    for ln in (REPO / "manifest").read_text().splitlines():
+        if "=" in ln:
+            k, _, v = ln.partition("=")
+            man[k.strip()] = v.strip()
+    ver = f'{man.get("major_version")}.{man.get("minor_version")}.{man.get("build_version")}'
+    zp = REPO / "dist" / "aquarium.zip"
+    if zp.is_file():
+        sha = hashlib.sha256(zp.read_bytes()).hexdigest()
+        deploy = (f'<li>deploy candidate (APPROVALS row 1): <a href="/dist/aquarium.zip">aquarium.zip</a> '
+                  f'v{ver} — {zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> '
+                  f'(exact bytes the ROKU-01 gate verified green; download + <code>sha256sum</code> to confirm)</li>')
+    else:
+        deploy = f'<li>deploy candidate: <b>not built on this tree</b> — run <code>.venv/bin/python tools/package.py</code> (version would be v{ver})</li>'
+    arts = []
+    for e in entries:
+        lis = []
+        for u, ok in e["evidence"]:
+            if not ok:
+                lis.append(f'<li><s>{html.escape(str(u))}</s> — evidence off-disk (other machine)</li>')
+            elif u.endswith(IMG_EXT):
+                lis.append(f'<li><a href="{u}" target=_blank>{html.escape(Path(u).name)}</a> '
+                           f'<a href="{u}" target=_blank><img class=thumb loading=lazy src="{u}"></a></li>')
+            else:
+                lis.append(f'<li><a class=py href="{u}">{html.escape(Path(u).name)}</a> (tool, not an image)</li>')
+        ask = html.escape(e["ask"])
+        ask = (ask[:240] + "…") if len(ask) > 240 else ask
+        arts.append(f'<article><h2><a href="/#{e["id"]}">{html.escape(e["title"])}</a></h2>'
+                    f'<p class=ask>{ask}</p><ul>{"".join(lis) or "<li>no file assets — decision is text/source-linked</li>"}</ul>'
+                    f'<div class=src>source: {html.escape(e["src"])}</div></article>')
+    return f"""<!doctype html><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Verify — assets index</title><style>{CSS}
+.thumb{{max-width:220px;margin:4px 0;display:block}} ul{{margin:4px 0;padding-left:18px}} li{{margin:6px 0}}
+code{{font-family:ui-monospace,monospace;font-size:.85em}}
+</style>
+<main><h1>✅ Assets to verify</h1>
+<p class=meta><a href="/">← review hub</a> · every open verdict's files on one page ·
+generated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
+<article class=pinned><h2>Artifact identity</h2><ul>{deploy}
+<li>device now: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>http://192.168.1.158:8060/query/active-app</a>
+(live screensaver element + version) · OOM-wall evidence: <a href="/#device-oom">card</a></li>
+<li>studio (live 3D, same bytes as the bake chain): <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 studio</a>
+· sim stage: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></li></ul></article>
+{"".join(arts)}</main>"""
 
 
 if __name__ == "__main__":
