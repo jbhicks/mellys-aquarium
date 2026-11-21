@@ -55,3 +55,9 @@ tools/webgl/pilot/*.gif
 *.bak
 
 tools/webgl/pilot/promote_evidence/
+
+# review legends: outside git by law (quality-loop, legends are cache-size);
+# creature-sheet pilot output too (regenerable by *_sheet.py)
+tools/webgl/pilot/**/fleet_legend_*.png
+tools/webgl/pilot/garden_eel_creature_*.png
+tools/webgl/pilot/moray_creature_*.png
