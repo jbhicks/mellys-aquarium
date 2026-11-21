@@ -216,8 +216,18 @@ The same method has now been applied to the two other species that share that
 sculpt: convict tang (worst profile ratio 2.85 to 1.26) and Achilles tang (2.14
 to 1.08), each fitted to its own reference photo with the skin, markings, gait
 attributes and UVs untouched. Twelve of thirteen catalog species now pass the
-profile gate; the remaining spotfin row is under review as a probable
-measurement artifact rather than geometry. A permanent law also compares each
+profile gate; the remaining spotfin row AUDITED 2026-11-21 — the "measurement
+artifact" theory is HALF right: the headline f6% ratio (12.95) IS a keying
+artifact (the photo mask keeps a 2-10px run where ~100px keys raw at the snout;
+the gate's own valid-guard voids that fraction), but f15% = 0.57 is REAL -
+against the independent, keying-free provenance alpha the ratio is still 0.63
+(< 0.70 band): the shipped GLB lacks the tall dorsal-fin ramp 12-18% from the
+snout the current reference shows (model 0.18 vs provenance 0.31) while all
+other gate fractions agree within ±0.13. Consistent with a loft predating the
+v0.25.24 reference swap and with the named disc-species "balloon" defect; the
+route stays FISH-ART-05's (direct-2D cutout or genuine sculpt), spotfin held
+out of the active roster meanwhile. Evidence `shots/FISHART_spotfin_profile_audit.png`,
+DECISION-LOG 2026-11-21. A permanent law also compares each
 species' baked three-cell turn sheet with its own swim sheet for tone and crease
 parity, so the stale-negative re-film failure class cannot recur.
 

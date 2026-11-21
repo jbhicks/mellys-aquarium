@@ -3335,3 +3335,28 @@ creaturesEnabled() STAYS FALSE: acceptance still owes the substrate/burrow-
 contact clause (REEF-07, human browser pass) + the human display-size verdict
 (hub card "eel-sheet"); suite = the two documented standing reds only, brs-sim
 + zip-art green on the new bytes. Deploy behind its own human word.
+
+## 2026-11-21 — FISH-ART-05 spotfin profile row AUDITED: artifact half-true, real gap at f15 (no gate/asset change)
+The last of the thirteen profile-gate rows resolved by measurement. The scary
+headline (f6% ratio 12.95) is a PHOTO-KEYING artifact: on this cluttered
+background the gate's largest-component mask keeps a 2-10px column at the snout
+where ~100px keys raw; the valid-guard (ph_h >= 0.03) already voids that
+fraction, so lawA never read it. What DID fail lawA is f15% = 0.569 - and it is
+REAL: cross-measured against the keying-free provenance alpha
+(tools/fish-photo/cut/spotfin.png, fill-holes, column-span) the model reads
+0.87/0.87/0.63/0.96 at the gate fractions - every fraction agrees within
++-0.13 except f15, where the GLB lacks the tall dorsal-fin ramp 12-18% from the
+snout the current (v0.25.24) reference carries (model H 0.175 vs provenance
+0.278). Orientation confounders tested and excluded: four-way nose-side cross
+(model s-channel vs photo, both ends) - the shipped pairing is the coherent
+one; the thin-end auto law flips on this disc species, which is WHY the
+2026-11-14 census verified orientation per species. Verdict: geometry, not
+instrument - consistent with a loft built before the reference swap and with
+the named disc-species "balloon" defect class. NO gate change (the artifact it
+produces is already voided by its own guard; a provenance-alpha fallback is
+the named cheap upgrade if a second cluttered photo ever matters) and NO asset
+change: the fix route is FISH-ART-05's (segmented direct-2D or genuine sculpt
+for disc species), and spotfin lawfully stays out of the active roster
+(v0.25.28) until that route lands - now a human route call (APPROVALS row 12).
+Evidence: shots/FISHART_spotfin_profile_audit.png (GLB vs photo-key vs clean
+alpha curves + snout mask), story fish-anatomy-and-art.md updated.
