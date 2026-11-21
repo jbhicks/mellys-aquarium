@@ -139,7 +139,10 @@ def build():
             row['cell'] = [w // (24 if w % 24 == 0 else 12), h]   # 24f contract
         out['fish'][stem] = row
     out['creatures'] = {'garden_eel': 'runtime creatureCatalog sprite class; no film '
-                        'driver yet (BAKE-01 clause activates here)'}
+                        'driver yet (BAKE-01 clause activates here)',
+                        'moray': 'LIFE-02: horizontal crevice-emergence creature, NO runtime '
+                        'row yet (sheet candidate pending human verdict; crevice substrate '
+                        'anchor is a REEF-07-class pending clause)'}
     return out
 
 

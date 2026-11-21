@@ -3398,3 +3398,34 @@ human NOAA/SI browser pass (APPROVALS row 9, humuhumu need now named specificall
 there). Evidence: shots/FISHART_humuhumu_delit_diag.png (Gratwicke law / embedded
 skin / shipped sheet rows), hub card "humuhumu-delit". No asset or gate change;
 suite state untouched.
+
+## 2026-11-21 — LIFE-02 moray: PD source -> loft -> horizontal-crevice film rig -> sheet CANDIDATE (gates green, awaiting human verdict)
+Full eel-lane pipeline run on the adopted NOAA PD lateral, adapted to a HORIZONTAL
+fixed base (the eel's window law rotated 90 degrees: the crevice chord is a fixed
+canvas COLUMN, emergence moves the nose along it; f0 peek / f1,f2 extended sway
+pair / f3 hidden EMPTY per the ground-plate law; rear enters shadow in the source,
+tail never painted). Chain: 52-vert polygon traced on gridded crops (nape + belly
+chords corrected twice against 3x zooms + a numeric dark-edge probe — the probe
+false-reads where the BACKGROUND is dark too, lesson logged); matte = poly AND
+bright-intruder rejection (boundary-connected sponge excluded, deep gold speckles
+kept); straightened with the eel straightener (rotation now argv[3], eel bytes
+unchanged); `fish_cfg` legacy moray row (zero consumers, verified) re-pointed to
+the PD src, nose=right; loft GLB bounds L=11.89 H=5.42; fish_gate moray ALL GREEN
+(topology/axis ran, sheet stages skip — no device art yet). Evidence gates: rest
+render reads as moray; the pale sliver at the jaw zoom-verified as the animal's
+OWN TEETH row (not a specimen artefact); gold-speckle family survives prep
+(measured 209/182/113 vs law 178/185/122). Film rig law bug caught numerically:
+first pass projected nose/tail px as px-per-WORLD-unit instead of px-per-FULL-
+SCALE-UNIT (fish filmed 435px -> ~50px cells); fixed basis + 4000x2600 canvas ->
+window 1223x897px, cell 185x136 (DIV 6.6, the eel's resolution law). Sheet gates
+ALL OK: f3 empty, 0 closed interior holes, corner alpha 0, f1/f2 sway divergence
+0.095 (alternation reads), measured nose_dir=+1 (no mirror guesswork). Defect
+caught by the contact sheet (the law works): first _l build mirrored the whole
+sheet AND per-cell -> re-created _r; fixed to per-cell mirror, frames stay in
+index order (runtime addresses cells by index). Candidate bytes:
+tools/webgl/pilot/moray_creature_{r,l}.png (740x136 RGBA); contact sheet
+shots/LIFE02-moray-sheet_r.png, hub card "moray-sheet". NOT promoted: images/
+creatures untouched, no runtime row (horizontal crevice behavior is its own slice;
+crevice substrate anchor = REEF-07-class pending clause like the eel burrow).
+Promotion is the human's display-size/art verdict (APPROVALS row 14). No device
+bytes, no deploy.

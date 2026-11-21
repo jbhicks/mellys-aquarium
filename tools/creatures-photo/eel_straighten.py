@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Straighten the vertical eel cutout into the horizontal leveled convention
+"""Straighten a creature cutout into the horizontal leveled convention
 the fish loft pipeline (prep_fish_skin.py -> loft_body.py) expects.
+Optional argv[3] = source rotation in deg (default -90: vertical eel swims
+head-up; LIFE-02 moray is already horizontal head-right, so 0).
 
 The PD lateral swims up-frame with a curved spine; prep_fish_skin levels by ONE
 line fit, which leaves a curved eel a hundreds-of-px residual sag - the loft's
@@ -16,7 +18,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-cut = Image.open(sys.argv[1]).convert('RGBA').rotate(-90, expand=True, fillcolor=(0, 0, 0, 0))
+rot = float(sys.argv[3]) if len(sys.argv) > 3 else -90
+cut = Image.open(sys.argv[1]).convert('RGBA').rotate(rot, expand=True, fillcolor=(0, 0, 0, 0))
 a = np.asarray(cut).astype(np.float32)
 alpha = a[..., 3] / 255.0
 lab, n = ndimage.label(alpha > 0.5)

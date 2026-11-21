@@ -45,12 +45,23 @@ Roku display size before the feature is enabled.
 
 ## LIFE-02 — Moray, crab, and other bottom-life candidates
 
-**Priority/status:** M3 / Blocked by source art and reef anchor support.
+**Priority/status:** M2 / moray art CANDIDATE (gates green, awaiting human
+verdict — APPROVALS 14); crevice substrate anchor + runtime row pending.
 SOURCE INTAKE 2026-11-20: giant moray *Gymnothorax eurostus* PD reference
 adopted (NOAA Meadows, anatomy+pigment law measured, CREDITS written); the
 crab lane closed at source — zero bake-safe Hawaiian crab files on Commons
 (pool is BY-SA or wrong-ocean *O. quadrata*), unlock = human-browser
 iNaturalist sweep. DECISION-LOG 2026-11-20.
+ART ROUND moray (2026-11-21): PD lateral -> traced-polygon matte -> eel
+straightener (rotation parameterized, eel bytes unchanged) -> loft GLB ->
+horizontal fixed-crevice film rig (eel law rotated 90deg: crease chord is a
+fixed canvas column; f0 peek / f1,f2 sway pair / f3 EMPTY per ground-plate
+law; tail enters the crevice, never painted). Own-teeth jaw verified at zoom;
+gold-speckle family measured alive; fish_gate moray ALL GREEN; sheet gates
+ALL OK (cell 185x136, contact sheet `shots/LIFE02-moray-sheet_r.png`, hub
+card "moray-sheet"). Candidate bytes in `tools/webgl/pilot/`; promotion
+(device art + runtime row) is the next gate, REEF-07-class crevice anchor
+stays a pending clause. DECISION-LOG 2026-11-21.
 
 ### Implementation shape
 

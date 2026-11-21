@@ -59,8 +59,12 @@ SPECIES = {
     "cleaner_wrasse": dict(loft=True, src="cleaner_wrasse.jpg", thick=0.8),
     # anthias / saddle_wrasse / cleaner_wrasse have no viable CC-BY sculpt:
     # they get procedural loft bodies (loft_body.py, below)
-    # bottom dwellers (v0.22.0): procedural src art (gen_bottom_dwellers.py)
-    "moray": dict(loft=True, src="moray.jpg", thick=1.0, cell=(232, 76)),
+    # LIFE-02 (2026-11-21): moray re-pointed from the v0.22.0 procedural mock
+    # (zero consumers, verified) to the NOAA PD lateral loft; nose=right per the
+    # Meadows photo orientation. Crevice-emergence species: rear enters shadow in
+    # the source, tail never painted (same law as the eel's burrow clause).
+    "moray": dict(loft=True, src="moray.png", thick=1.0, cell=(232, 76),
+                  nose="right"),
     "garden_eel": dict(loft=True, src="garden_eel.png", thick=0.9, cell=(60, 70),
                        grid=(50, 620), nose="right"),
     "crab": dict(loft=True, src="crab.jpg", thick=1.4, cell=(92, 58)),

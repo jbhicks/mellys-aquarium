@@ -1,6 +1,7 @@
 {
  "creatures": {
-  "garden_eel": "runtime creatureCatalog sprite class; no film driver yet (BAKE-01 clause activates here)"
+  "garden_eel": "runtime creatureCatalog sprite class; no film driver yet (BAKE-01 clause activates here)",
+  "moray": "LIFE-02: horizontal crevice-emergence creature, NO runtime row yet (sheet candidate pending human verdict; crevice substrate anchor is a REEF-07-class pending clause)"
  },
  "fish": {
   "achilles_tang": {
@@ -1044,7 +1045,7 @@
    }
   }
  },
- "generated": "2026-11-21T04:43:16+00:00",
+ "generated": "2026-11-21T08:15:44+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
