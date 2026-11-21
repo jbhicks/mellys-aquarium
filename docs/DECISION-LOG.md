@@ -3253,3 +3253,24 @@ shifting the tail zone ~30 deg bluer (273->240, photo 214) would clear the
 family test but re-opens a CLOSED human art verdict — that's the human's call,
 recorded as an option next to the legend frame. Same class: photo pelvic/anal
 fins blue-white vs our approved yellow-green jaw/fins.
+
+## 2026-11-21 — Moorish idol v3 face skin PROMOTED (repo-side): rebuilt candidate bytes + full chain green
+Human verdict 2026-11-16 "moorish face candidate (v3 skin): APPROVED" with the
+promotion re-film explicitly queued. The candidate GLB itself had been lost
+with the /tmp tang-face round; rebuilt it deterministically: shipped
+moorish_idol_v2.glb geometry (gate JSONs prove v3 era == shipped geometry:
+dip_model 0.0601 identical) + committed moorish_idol_v3_skin_tex.png, PNG
+appended per the round's own swap recipe => sha 2a47568c, recorded in
+bake_provenance for every negative filmed. (The append leaves the superseded
+1.3 MB skin orphaned in the BIN; an in-place-replace variant 3a1b0ee6 renders
+identically — not promoted, to keep one GLB byte identity on the record.)
+Chain: swim 24f (140x117 cells, fishcore amp 0.423, shader_errors 0),
+turn2 5-pose, v1 turn 3-pose (new registry id moorishv3, old 'moorish' id
+superseded), all through film.py canonical drivers. fish_gate moorish_idol
+ALL GREEN; fleet v1-parity ALL PASS with prov=attested (first fully
+registry-certified moorish round); tank stage OK; fleet legend regenerated
+from the new production bytes; live studio fleet + BAKE_GLB both point at v3
+so page and art cannot drift. check_all back to the two documented reds only
+(clown pigment waiver, anthias violet-vs-blue hold). Sheet dims unchanged
+(3360x117 / 700x117 / 420x117) — device art table byte-equal. DEPLOY word
+still pending for both this and the anthias round.

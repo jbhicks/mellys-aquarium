@@ -531,44 +531,45 @@
    ],
    "class": "3d-film",
    "filmed_ids": {
-    "moorish": "current"
+    "moorish": "superseded",
+    "moorishv3": "current"
    },
    "provenance": {
     "current_ids": [
-     "moorish"
+     "moorishv3"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/moorish_idol_l.png",
-     "sha256": "7c8100794430a40d87b8a59ae15b82ed13f101e2d1238abb9f1eee52f851a55e"
+     "sha256": "fa03d83a2fcfed370f22abf1fdddfbc7cfadd804622de4750989a34d69c535ba"
     },
     "r": {
      "file": "images/fish/moorish_idol_r.png",
-     "sha256": "2730bfa5af52ca5b7cda698650c7e2288c22aa5e6d6e0a886f4cad8b4132b421"
+     "sha256": "f31be69c5c5211d623b215939b3511d1404440070764fac594410d31dadbc505"
     },
     "turn2_l": {
      "file": "images/fish/turn2_moorish_idol_l.png",
-     "sha256": "623751c986b89ba38a71a36b3f4bfd4b598b55bc68dc769c4adfc3b8f157dc3c"
+     "sha256": "75c443b44e7da65f258e89b0c41a4df9b9070836301788bf6562bcd45b1bcc33"
     },
     "turn2_r": {
      "file": "images/fish/turn2_moorish_idol_r.png",
-     "sha256": "66ef60f30607819fc694eb78c4eb89b35e1a3e6f7da732ce3348441fcf230657"
+     "sha256": "9814b7228b81f98bcaa8d6c848a8ab68b1d902789e37dc8f22d552db64e1f438"
     },
     "turn_l": {
      "file": "images/fish/turn_moorish_idol_l.png",
-     "sha256": "cdd620e63b0141aeba7efaa72691a684bf658c0b57285702b976c06158788673"
+     "sha256": "64d7a276cc32412233f8406823b7e4479294e776f13c102e2cfd9e37a5871f46"
     },
     "turn_r": {
      "file": "images/fish/turn_moorish_idol_r.png",
-     "sha256": "8b0412873e8b8e3bb0237dd3798492963fbab9121b93a55d29d054ea76bbbaee"
+     "sha256": "6186b333dfa2cad6a02668bba0bc0f4119f4a7d4f8aa81452cbab28821608c37"
     }
    },
    "studio": {
     "flip": false,
-    "glb_live": "/tools/fish-3d/build/gltf/moorish_idol_v2.glb",
-    "glb_live_sha256": "46eef2169d3d2709d7eae1a7ccc48aceefca491cc9cb05c1cc8b564330e046f6",
+    "glb_live": "/tools/fish-3d/build/gltf/moorish_idol_v3.glb",
+    "glb_live_sha256": "2a47568cdab125cdce575f60f8fc5ea6fff1cd41bfeb360fac3051f1cebc2f32",
     "id": "moorish"
    }
   },
@@ -1043,7 +1044,7 @@
    }
   }
  },
- "generated": "2026-11-20T23:41:51+00:00",
+ "generated": "2026-11-21T04:43:16+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

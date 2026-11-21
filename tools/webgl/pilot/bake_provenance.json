@@ -522,5 +522,59 @@
    "r_bytes": 12561,
    "l_bytes": 12541
   }
+ },
+ {
+  "filmed_id": "moorishv3",
+  "species": "moorish_idol",
+  "baked_at": "2026-11-20 21:36:51",
+  "negatives": [
+   {
+    "file": "B-turn-moorishv3-f0.png",
+    "md5": "6e38c56624b37b8aefde5f15a9fa6e13",
+    "mtime": "2026-11-20 21:36:34"
+   },
+   {
+    "file": "B-turn-moorishv3-f1.png",
+    "md5": "bc8a6da4329ece7857fb1bbd658b1617",
+    "mtime": "2026-11-20 21:36:35"
+   },
+   {
+    "file": "B-turn-moorishv3-f2.png",
+    "md5": "6e1515d1dc935c8a01857060f9606a4b",
+    "mtime": "2026-11-20 21:36:36"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 1,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       65,
+       102
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  "cell": [
+   140,
+   117
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "c7cc9ae86e538f7efee6644436675b65",
+   "l": "e6fd67e9389a3664143fbe0672422276",
+   "r_bytes": 51291,
+   "l_bytes": 51591
+  }
  }
 ]

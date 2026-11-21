@@ -283,57 +283,57 @@
   {
    "species": "moorish_idol",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id moorishv3",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
-      "w": 127,
-      "h": 109,
-      "fill": 0.562,
-      "margin": 4,
-      "longs": 1,
-      "lum_r": 1.003,
-      "sat_r": 0.87,
-      "r10": 0.649,
-      "r22": 0.717
+      "w": 128,
+      "h": 110,
+      "fill": 0.555,
+      "margin": 3,
+      "longs": 0,
+      "lum_r": 1.005,
+      "sat_r": 1.003,
+      "r10": 0.976,
+      "r22": 1.074
      },
      {
       "w": 83,
-      "h": 107,
-      "fill": 0.621,
-      "margin": 5,
-      "longs": 1,
-      "lum_r": 0.912,
-      "sat_r": 0.99,
-      "r10": 0.635,
-      "r22": 0.746
+      "h": 108,
+      "fill": 0.601,
+      "margin": 4,
+      "longs": 0,
+      "lum_r": 0.906,
+      "sat_r": 1.039,
+      "r10": 1.097,
+      "r22": 1.126
      },
      {
-      "w": 28,
-      "h": 105,
-      "fill": 0.84,
-      "margin": 6,
+      "w": 63,
+      "h": 106,
+      "fill": 0.459,
+      "margin": 5,
       "longs": 0,
-      "lum_r": 0.891,
-      "sat_r": 1.083,
-      "r10": 1.104,
-      "r22": 1.515
+      "lum_r": 0.879,
+      "sat_r": 1.047,
+      "r10": 1.706,
+      "r22": 1.95
      }
     ],
     "widths": [
-     127,
+     128,
      83,
-     28
+     63
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
     "canyon": 0.0,
-    "swim_longs_max": 2
+    "swim_longs_max": 0
    }
   },
   {

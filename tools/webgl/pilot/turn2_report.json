@@ -905,11 +905,11 @@
      ]
     }
    ],
-   "bytes_r": 81059,
-   "bytes_l": 81470,
-   "tone_sheet_mean_lum": 95.1,
+   "bytes_r": 80963,
+   "bytes_l": 81294,
+   "tone_sheet_mean_lum": 97.7,
    "tone_swim_cell0_mean_lum": 103.5,
-   "tone_ratio": 0.918
+   "tone_ratio": 0.943
   },
   "raccoon_butterfly": {
    "cell": [

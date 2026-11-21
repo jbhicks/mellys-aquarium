@@ -401,7 +401,7 @@
    ],
    "species": "moorish_idol",
    "note": "2026-11-09 prod-era film",
-   "status": "current"
+   "status": "superseded"
   },
   "moorish-i5": {
    "negatives": [
@@ -976,6 +976,31 @@
    ],
    "species": "anthias",
    "note": "zoned+welded re-film round 2026-11-21 - THE v0.25.29 v1 turn film",
+   "status": "current"
+  },
+  "moorishv3": {
+   "negatives": [
+    {
+     "file": "B-turn-moorishv3-f0.png",
+     "md5": "6e38c56624b37b8aefde5f15a9fa6e13",
+     "bytes": 711736,
+     "mtime": "2026-11-20 21:36:34"
+    },
+    {
+     "file": "B-turn-moorishv3-f1.png",
+     "md5": "bc8a6da4329ece7857fb1bbd658b1617",
+     "bytes": 520103,
+     "mtime": "2026-11-20 21:36:35"
+    },
+    {
+     "file": "B-turn-moorishv3-f2.png",
+     "md5": "6e1515d1dc935c8a01857060f9606a4b",
+     "bytes": 358070,
+     "mtime": "2026-11-20 21:36:36"
+    }
+   ],
+   "species": "moorish_idol",
+   "note": "v3 face-skin re-film round 2026-11-21 (glb 2a47568c)",
    "status": "current"
   }
  },

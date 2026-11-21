@@ -500,7 +500,7 @@ const SPECIES = [
     skin: '/tools/fish-3d/build/skins/achilles_tang_skin.png' },
   { id: 'humuhumu', glb: 'humuhumu',     len: [3.2, 3.9], speed: [1.5, 2.2], group: [1, 2], school: 0.2,  band: [-2.5, 1.5], z: [-9, 4],   graze: 0.0,  predator: true, aggr: 0.6 },
   { id: 'parrot',   glb: 'parrotfish',   len: [4.4, 5.2], speed: [1.5, 2.2], group: [1, 2], school: 0.15, band: [-3.2, 0.5], z: [-2, 11],  graze: 0.75, herb: true, flipU: true },
-  { id: 'moorish',  glb: 'moorish_idol_v2', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
+  { id: 'moorish',  glb: 'moorish_idol_v3', len: [2.8, 3.4], speed: [1.9, 2.7], group: [1, 2], school: 0.3,  band: [-1.0, 3.2], z: [-5, 9],   graze: 0.5,  herb: true, bob: 0.012 },
   { id: 'raccoon',  glb: 'raccoon', len: [2.9, 3.5], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.2, 3.4],  z: [-6, 7],   graze: 0.4,  herb: true, bob: 0.012 },
   { id: 'ornate',   glb: 'ornate_butterfly_v2',  len: [2.8, 3.4], speed: [1.8, 2.5], group: [1, 2], school: 0.35, band: [0.4, 3.6],  z: [-6, 6],   graze: 0.4,  herb: true, bob: 0.012 },
   // Reverted off the v2 GLB (fleet-wide skin audit, glb_skin_identity.py): the
@@ -596,6 +596,7 @@ const GLB = {
   convict_tang_v2: '/tools/fish-3d/build/gltf/convict_tang_v2.glb',
   achilles_tang_v2: '/tools/fish-3d/build/gltf/achilles_tang_v2.glb',
   moorish_idol_v2: '/tools/fish-3d/build/gltf/moorish_idol_v2.glb',
+  moorish_idol_v3: '/tools/fish-3d/build/gltf/moorish_idol_v3.glb',  // v3 skin, film prov 2a47568c
   raccoon_butterfly_v2: '/tools/fish-3d/build/gltf/raccoon_butterfly_v2.glb',
   ornate_butterfly_v2: '/tools/fish-3d/build/gltf/ornate_butterfly_v2.glb',
   humuhumu_v2: '/tools/fish-3d/build/gltf/humuhumu_v2.glb',
@@ -625,7 +626,11 @@ const BAKE_GLB = {
   achilles: '/tools/fish-3d/build/gltf/achilles_tang.glb',
   humuhumu: '/tools/fish-3d/build/gltf/humuhumu.glb',
   parrot: '/tools/fish-3d/build/gltf/parrotfish.glb',
-  moorish: GLB.moorish_idol_v2,
+  // 2026-11-21: v3 face skin (human-approved 2026-11-16 "v3 skin" verdict),
+  // rebuilt from moorish_idol_v2.glb + moorish_idol_v3_skin_tex.png, film-
+  // provenance sha 2a47568c. Live fleet and bake source both moved: the v3
+  // sheets shipped from exactly these bytes.
+  moorish: '/tools/fish-3d/build/gltf/moorish_idol_v3.glb',
   ornate: GLB.ornate_butterfly_v2,
   // anthias reverted off v2 (wrong-fish skin, see SPECIES note + glb_skin_identity.py).
   anthias: GLB.anthias,
