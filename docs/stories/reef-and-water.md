@@ -269,6 +269,30 @@ already blocks promotion on. One composition fix (widen/raise the right-hand mid
 to the shipped layer's silhouette envelope) is measured to clear all three of
 the candidate's faults; the bg C1 family repeats stay a shipped-scene lane item.
 
+### Iteration rounds — 2026-11-21 (correction-loop cap reached on rock_09 placement)
+
+The attribution's "one composition fix" prediction was tested and did NOT hold,
+measured: two materially different extensions of the mid wall with the current
+`rock_09` asset (the lane's correction-loop cap) both fail:
+
+- **Attempt 1** — four near-right rocks (z -10..-13, base -14.5): C2 fixed
+  (0.075->0.319 upper-body cover), C3 fixed, BUT mid_reef tripped **C1** (a
+  4-member same-rock family cluster plus a 0.906 pair) and floor **G2 fell to
+  100.2** (near rocks darken open sand globally).
+- **Attempt 2** — three varied-aspect rocks: C2 holds (0.299) but **C3 worse**
+  (0.571 shadow-with-body) and **G2 87.9** — the near-wall class of fix darkens
+  open sand by ~50-70 luma no matter the spread, because the rocks sit between
+  the sun and the sand the laws measure.
+
+Verdict: the defect is not rock placement but ASSET VOCABULARY — one rock GLB
+cannot fill the right wall without cloning itself (C1's exact complaint), and
+anything tall enough to occlude the fg on the right shadows the sand the G2 law
+pins. Next route (sanctioned simpler path, NOT a third tuning of the same
+heuristic): compose the right-hand mass from the repo's OTHER scans
+(`reef_head.glb`, `reef_scan_small.glb` - already credited, in-tree) at lower
+profiles. Bakes reverted; `reef_bake.js` ships unchanged. Evidence:
+`shots/C-reef06-candidateC-iterations.png` (review hub).
+
 ## REEF-05 — Layered reef depth, density and detail
 
 **Priority/status:** M2 / Staged now, one hero replacement per milestone

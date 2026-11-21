@@ -3697,3 +3697,18 @@ fixture — law fires on all four. The `floor` suite stage passes unchanged.
 `feat/fish-integrity-milestone`'s gate CODE is now fully on main; what remains
 unique to it is its F1/F2 bottom-edge ART repair and its reef-era layer bytes
 (art-promotion decisions, not tooling).
+
+## 2026-11-21 — REEF-06 right-wall iterations capped: rock_09 placement cannot clear C1+C2+C3+G2 together; route changes to in-repo scan variety
+Tried the attribution's single composition fix as two materially different bakes
+(attempt 1: 4 near-right rocks -> C2/C3 fixed, C1 family cluster + G2 100.2 red;
+attempt 2: 3 varied-aspect rocks -> C2 holds, C3 worse 0.571, G2 87.9).
+Measurement kills the placement hypothesis: any right-hand mass tall enough to
+occlude the fg (C2 >= 0.06) darkens open sand ~50-70 luma below the G2 band, and
+any rock_09 repetition trips the visible-silhouette C1 the shipped single-clump
+had hidden. Per the correction-loop cap the bake table was NOT shipped (git
+checkout; reef_bake.js unchanged, composed_c bytes unchanged) and the lane moves
+to the sanctioned simpler path: build the right mass from the OTHER in-repo
+scans (reef_head.glb / reef_scan_small.glb, provenance already in CREDITS.md)
+at lower profiles, where silhouette variety is free and shadow mass is bounded.
+Evidence pair (committed vs iteration-2 day composites, both labeled): review
+hub "reef06-iterations", shots/C-reef06-candidateC-iterations.png.
