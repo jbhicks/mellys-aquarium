@@ -40,6 +40,7 @@ FILMED = {  # bake id -> catalog art stem
     # 'cleaner' negatives produced the shipped 60x19 art (pre-registry era);
     # cleanerv26 is the first cleaner film the registry has ever certified.
     'cleanerv26': 'cleaner_wrasse',
+    'anthiasv29': 'anthias',  # zoned-tone v1 turn re-film 2026-11-21
 }
 PAD = 10
 
@@ -123,6 +124,16 @@ for bid in jobs:
         content = cell.crop((cx0, cy0, cx0 + cw, cy0 + ch))
         ox, oy = (cell_w - cw) // 2, (cell_h - ch) // 2
         sheet.alpha_composite(content, (k * cell_w + ox, oy))
+    # continuity law: the turn cell must carry the SAME final grade as the swim
+    # sheet it flips from (pilot_bake applies --saturation-boost post-downscale;
+    # pre-boost turns only matched because un-zoned pigments sat inside G2).
+    boost = rep.get(stem, {}).get('saturation_boost') or 1.0
+    if boost != 1.0:
+        W601 = np.array([0.299, 0.587, 0.114])
+        arr = np.asarray(sheet, np.float32) / 255.0
+        l = arr[..., :3] @ W601
+        arr[..., :3] = np.clip(l[..., None] + (arr[..., :3] - l[..., None]) * boost, 0.0, 1.0)
+        sheet = Image.fromarray((arr * 255 + 0.5).astype('uint8'), 'RGBA')
     turn_closure = None
     if CLOSE:
         # per-cell repair with the swim bake's law (pilot/sheet_repair.py): the

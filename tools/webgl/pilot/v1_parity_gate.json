@@ -59,8 +59,8 @@
   {
    "species": "anthias",
    "verdict": "PASS",
-   "provenance": "legacy",
-   "provenance_note": "pre-law bytes, frozen at freeze baseline",
+   "provenance": "attested",
+   "provenance_note": "certified by id anthiasv29",
    "fails": [],
    "info": [],
    "metrics": {
@@ -71,10 +71,10 @@
       "fill": 0.413,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.997,
-      "sat_r": 0.903,
-      "r10": 0.898,
-      "r22": 0.683
+      "lum_r": 1.007,
+      "sat_r": 0.998,
+      "r10": 0.943,
+      "r22": 0.687
      },
      {
       "w": 42,
@@ -82,10 +82,10 @@
       "fill": 0.462,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.929,
-      "sat_r": 0.999,
-      "r10": 1.114,
-      "r22": 1.053
+      "lum_r": 0.956,
+      "sat_r": 1.063,
+      "r10": 1.086,
+      "r22": 0.864
      },
      {
       "w": 13,
@@ -93,10 +93,10 @@
       "fill": 0.663,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.811,
-      "sat_r": 1.077,
-      "r10": 2.209,
-      "r22": 2.273
+      "lum_r": 0.85,
+      "sat_r": 1.069,
+      "r10": 2.186,
+      "r22": 2.435
      }
     ],
     "widths": [

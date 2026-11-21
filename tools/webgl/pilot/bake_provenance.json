@@ -418,5 +418,109 @@
    "turn_r": "cf6d74002dd8622e9a82e555c15ab8d1",
    "turn_l": "68cfff2b730d292d2636e53df223a786"
   }
+ },
+ {
+  "filmed_id": "anthiasv29",
+  "species": "anthias",
+  "baked_at": "2026-11-20 16:41:43",
+  "negatives": [
+   {
+    "file": "B-turn-anthiasv29-f0.png",
+    "md5": "6298b0ddf8a4d89748374ad5d81c1bd8",
+    "mtime": "2026-11-20 16:39:20"
+   },
+   {
+    "file": "B-turn-anthiasv29-f1.png",
+    "md5": "5a45bb80b7deb7d7c48ab5dc18ebeb35",
+    "mtime": "2026-11-20 16:39:20"
+   },
+   {
+    "file": "B-turn-anthiasv29-f2.png",
+    "md5": "44c974a8a87b07196c4eb62497e81540",
+    "mtime": "2026-11-20 16:39:21"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 7,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       46,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       47,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       12
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       40,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       41,
+       8
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       36,
+       42
+      ],
+      "cls": "FILLED"
+     }
+    ]
+   ]
+  },
+  "cell": [
+   75,
+   53
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "39c52f80e1aba96f498ece3c34768b7d",
+   "l": "49eda81bf2078e9178ea850e3b1a8d4a",
+   "r_bytes": 12561,
+   "l_bytes": 12541
+  }
  }
 ]

@@ -126,7 +126,7 @@
    ],
    "species": "anthias",
    "note": "2026-11-09 prod-era film",
-   "status": "current"
+   "status": "superseded"
   },
   "anthias-i10b": {
    "negatives": [
@@ -951,6 +951,31 @@
    ],
    "species": "yellow_tang",
    "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
+   "status": "current"
+  },
+  "anthiasv29": {
+   "negatives": [
+    {
+     "file": "B-turn-anthiasv29-f0.png",
+     "md5": "6298b0ddf8a4d89748374ad5d81c1bd8",
+     "bytes": 412327,
+     "mtime": "2026-11-20 16:39:20"
+    },
+    {
+     "file": "B-turn-anthiasv29-f1.png",
+     "md5": "5a45bb80b7deb7d7c48ab5dc18ebeb35",
+     "bytes": 325462,
+     "mtime": "2026-11-20 16:39:20"
+    },
+    {
+     "file": "B-turn-anthiasv29-f2.png",
+     "md5": "44c974a8a87b07196c4eb62497e81540",
+     "bytes": 209745,
+     "mtime": "2026-11-20 16:39:21"
+    }
+   ],
+   "species": "anthias",
+   "note": "zoned+welded re-film round 2026-11-21 - THE v0.25.29 v1 turn film",
    "status": "current"
   }
  },

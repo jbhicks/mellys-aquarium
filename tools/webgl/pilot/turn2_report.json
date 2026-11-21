@@ -1365,11 +1365,11 @@
      ]
     }
    ],
-   "bytes_r": 20222,
-   "bytes_l": 20102,
-   "tone_sheet_mean_lum": 116.4,
+   "bytes_r": 19676,
+   "bytes_l": 19619,
+   "tone_sheet_mean_lum": 101.6,
    "tone_swim_cell0_mean_lum": 133.9,
-   "tone_ratio": 0.87
+   "tone_ratio": 0.759
   },
   "cleaner_wrasse": {
    "cell": [

@@ -3866,1166 +3866,6 @@
   }
  },
  {
-  "species": "anthias",
-  "frames": 24,
-  "distinct_hashes": 24,
-  "saturation_boost": 1.65,
-  "hole_closure": null,
-  "sheet_closure": {
-   "max_px": 64,
-   "filled": 126,
-   "kept_big": 0,
-   "kept_body": 0,
-   "kept_no_tissue": 0,
-   "per_cell": [
-    [
-     {
-      "area": 1,
-      "xy": [
-       47,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       47,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       47,
-       5
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 4,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       51,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       52,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       53,
-       12
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       47,
-       5
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 7,
-      "xy": [
-       49,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       29,
-       19
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       30
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       47
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       48,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       29,
-       19
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 5,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       52,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       30
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       28,
-       36
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       52,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       67,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       12
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       46,
-       5
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 3,
-      "xy": [
-       47,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       47,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       45,
-       5
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 4,
-      "xy": [
-       47,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       10
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       47,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       47,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 3,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 4,
-      "xy": [
-       49,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       30
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       53,
-       47
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 3,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 4,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       12
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       30
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 4,
-      "xy": [
-       49,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       12
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       46,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       47,
-       7
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 2,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 1,
-      "xy": [
-       48,
-       8
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       50,
-       10
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       66,
-       31
-      ],
-      "cls": "FILLED"
-     }
-    ],
-    [
-     {
-      "area": 3,
-      "xy": [
-       47,
-       6
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 4,
-      "xy": [
-       49,
-       9
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       51,
-       11
-      ],
-      "cls": "FILLED"
-     },
-     {
-      "area": 1,
-      "xy": [
-       52,
-       12
-      ],
-      "cls": "FILLED"
-     }
-    ]
-   ]
-  },
-  "union_bbox": [
-   1195,
-   622,
-   1987,
-   1179
-  ],
-  "cell_capture_px": [
-   792,
-   557
-  ],
-  "coverages_px": [
-   130222,
-   131559,
-   132989,
-   134447,
-   136244,
-   137871,
-   139239,
-   140246,
-   140758,
-   140664,
-   139708,
-   138801,
-   137860,
-   136575,
-   134766,
-   132657,
-   130452,
-   128351,
-   127033,
-   126255,
-   125988,
-   126257,
-   127036,
-   128052
-  ],
-  "master_png": {
-   "bytes": 6378491,
-   "px": [
-    19008,
-    557
-   ]
-  },
-  "sheet6": {
-   "r": [
-    79668,
-    [
-     900,
-     53
-    ]
-   ],
-   "l": [
-    79057,
-    [
-     900,
-     53
-    ]
-   ],
-   "cell": [
-    75,
-    53
-   ]
-  },
-  "sheet12": {
-   "r": [
-    158314,
-    [
-     1800,
-     53
-    ]
-   ],
-   "l": [
-    156930,
-    [
-     1800,
-     53
-    ]
-   ]
-  },
-  "production": {
-   "files": 22,
-   "png_bytes": 5585834,
-   "decoded_bytes_model": 101521199
-  },
-  "studio_vs_prod": {
-   "studio12_r_bytes": 158314,
-   "current_r_bytes": 160913
-  }
- },
- {
   "species": "stripebelly_puffer",
   "frames": 24,
   "distinct_hashes": 24,
@@ -7574,6 +6414,1168 @@
   "studio_vs_prod": {
    "studio12_r_bytes": 408450,
    "current_r_bytes": 415633
+  }
+ },
+ {
+  "species": "anthias",
+  "frames": 24,
+  "distinct_hashes": 24,
+  "saturation_boost": 1.65,
+  "dorsal_shade": 0.0,
+  "dark_ink": 0.0,
+  "hole_closure": null,
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 126,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       47,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       47,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       47,
+       5
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 4,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       51,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       52,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       53,
+       12
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       47,
+       5
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 7,
+      "xy": [
+       49,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       29,
+       19
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       30
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       47
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       48,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       29,
+       19
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 5,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       52,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       30
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       28,
+       36
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       52,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       67,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       12
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       46,
+       5
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 3,
+      "xy": [
+       47,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       47,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       45,
+       5
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 4,
+      "xy": [
+       47,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       10
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       47,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       47,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 3,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 4,
+      "xy": [
+       49,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       30
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       53,
+       47
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 3,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 4,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       12
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       30
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 4,
+      "xy": [
+       49,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       12
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       46,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       47,
+       7
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       48,
+       8
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       50,
+       10
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       66,
+       31
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 3,
+      "xy": [
+       47,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 4,
+      "xy": [
+       49,
+       9
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       51,
+       11
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       52,
+       12
+      ],
+      "cls": "FILLED"
+     }
+    ]
+   ]
+  },
+  "union_bbox": [
+   1195,
+   622,
+   1987,
+   1179
+  ],
+  "cell_capture_px": [
+   792,
+   557
+  ],
+  "coverages_px": [
+   130224,
+   131559,
+   132989,
+   134447,
+   136242,
+   137871,
+   139242,
+   140246,
+   140758,
+   140664,
+   139708,
+   138801,
+   137860,
+   136576,
+   134766,
+   132657,
+   130452,
+   128352,
+   127034,
+   126255,
+   125987,
+   126258,
+   127034,
+   128052
+  ],
+  "master_png": {
+   "bytes": 6053397,
+   "px": [
+    19008,
+    557
+   ]
+  },
+  "sheet6": {
+   "r": [
+    78183,
+    [
+     900,
+     53
+    ]
+   ],
+   "l": [
+    77655,
+    [
+     900,
+     53
+    ]
+   ],
+   "cell": [
+    75,
+    53
+   ]
+  },
+  "sheet12": {
+   "r": [
+    155744,
+    [
+     1800,
+     53
+    ]
+   ],
+   "l": [
+    154491,
+    [
+     1800,
+     53
+    ]
+   ]
+  },
+  "production": {
+   "files": 45,
+   "png_bytes": 7239376,
+   "decoded_bytes_model": 132790796
+  },
+  "studio_vs_prod": {
+   "studio12_r_bytes": 155744,
+   "current_r_bytes": 154722
   }
  }
 ]

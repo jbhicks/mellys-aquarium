@@ -35,7 +35,10 @@ IDS = {
     'raccoon': ('raccoon_butterfly', '2026-11-12 film', 'superseded'),
     'ornate': ('ornate_butterfly', '2026-11-09 prod-era film', 'current'),
     'saddle': ('saddle_wrasse', '2026-11-12 film', 'superseded'),
-    'anthias': ('anthias', '2026-11-09 prod-era film', 'current'),
+    'anthias': ('anthias', '2026-11-09 prod-era film; superseded by anthiasv29 '
+                '(zoned-tone welded re-film)', 'superseded'),
+    'anthiasv29': ('anthias', 'zoned+welded re-film round 2026-11-21 - THE v0.25.29 v1 turn film',
+                   'current'),
     'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film; superseded by puffv25 '
                '(v0.25.25 stage (a) larger-cell round)', 'superseded'),
     'puffv25': ('stripebelly_puffer', 'v0.25.25 stage (a) 120 px cell film - THE v0.25.25 sheets',

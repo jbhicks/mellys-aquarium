@@ -3207,3 +3207,32 @@ PRODUCTION big render -> inherited loft double-wall overlap; shipped sheet cells
 detectors find nothing -> sub-pixel at product scale, not carried by the bake.
 Candidate tone remains the fair object of the verdict. Filming caveat: after any
 candidate film, re-run the sheet line detector before promotion.
+
+## 2026-11-21 — ANTHIAS zoned tone PROMOTED (repo-side): weld + refilm + full gate chain green
+Human verdict "tone is good" + line investigation cleared (anthias_lines entry).
+Promotion executed on production bytes only, never the on-screen candidate frame:
+- WELD: the loft shell shipped 4x duplicate verts + split custom normals; under
+  the post-eaf26a5 (FISH-MOVE-03) normal law the double-wall seams rendered as
+  the human-seen vertical lines. Welded candidate (99,495 verts, sha 123716d6,
+  pilot/archive/anthias_promote_2026-11-21/README.md + weld script) renders
+  line-free in the studio AND films line-free: detector 0 hits on all 24 shipped
+  swim cells.
+- REFILM: swim 24f (glb_prov 123716d6, shader_errors 0), turn2 5-pose, v1 turn
+  3-pose (id anthiasv29) — all through the canonical drivers/servers.
+- BAKE: pilot_bake --frames 24 --target-w 75 --saturation-boost 1.65
+  --close-sheet-holes (first bake without closure failed the sholes dust law);
+  turn2_bake; turn_bake (new registry ids merged, old anthias id superseded).
+- GATE LAW FOUND ON THE WAY: turn_bake never applied the swim bake's
+  saturation boost. Pre-zoned art pairs sat close enough to stay inside G2; the
+  zoned palette exposed the gap (G2 sat 0.695/0.833 vs floors 0.70/0.85).
+  turn_bake now applies the boost recorded in REPORT.json — continuity law, not
+  a per-fish patch. After it, v1 FLEET PARITY: ALL PASS (13 species, control
+  rejected); anthias prov=attested (fresh registered negatives).
+- SUITE: fish_gate anthias ALL GREEN; fleet gate only clown_wrasse pigment (the
+  standing waiver); anthias colour-collapse red CLEARED; check_all 16 pass /
+  1 fail (that waiver).
+- LEGEND: fleet legend regenerated from current production bytes (fresh J-set;
+  untracked frame on the hub card, archive path). Manifest/registry/zip
+  (package --sim) rebuilt; all sheet shas re-pinned; dims unchanged (1800x53
+  swim, 375x53 turn2, 225x53 turn) so the device art table is byte-equal.
+DEPLOY still needs the explicit human word.

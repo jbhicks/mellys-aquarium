@@ -61,44 +61,45 @@
    ],
    "class": "3d-film",
    "filmed_ids": {
-    "anthias": "current"
+    "anthias": "superseded",
+    "anthiasv29": "current"
    },
    "provenance": {
     "current_ids": [
-     "anthias"
+     "anthiasv29"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/anthias_l.png",
-     "sha256": "47b98aa8e95d16c658b2a080446c075e47c574717cd35a7364ce520d224335eb"
+     "sha256": "8b5c64084cb5f8bdfcb89d9f97cdc748cac2819345900577294c2375a849a070"
     },
     "r": {
      "file": "images/fish/anthias_r.png",
-     "sha256": "594dff8925fe95e656125ae125ffb23fe6ebcf77e0201905745f5fe11a93020a"
+     "sha256": "31f7ebad372fb565b597f6fc08f91cd95289f2a15274988162e7711bdbef5e6a"
     },
     "turn2_l": {
      "file": "images/fish/turn2_anthias_l.png",
-     "sha256": "737447b539bae6a4496733025d666b441d865db9a688659f662359d5235f987f"
+     "sha256": "569a363f9e1b474f30d6db90008015ff433dd2d4b3b44a1f65a067c8622fef5f"
     },
     "turn2_r": {
      "file": "images/fish/turn2_anthias_r.png",
-     "sha256": "c4b77c17d78d5e65b29a2e29cac75b327355876a1c653ee917c8d9621ea7fe94"
+     "sha256": "f2e5123ac0a050916397b88c2d196793720048fc77e7b5946c412d1ffa8f36ef"
     },
     "turn_l": {
      "file": "images/fish/turn_anthias_l.png",
-     "sha256": "00e3bcff476391cc7e2f4d099aa5b3fd5ce3a73de2030845375bf856f618a1fa"
+     "sha256": "fe5d6262feca5d76ccf787a077622c22a27df7b12a110ab537d25b52a1285f6d"
     },
     "turn_r": {
      "file": "images/fish/turn_anthias_r.png",
-     "sha256": "a4346c03b577b279b2d4461696655eb9b717e56b96298dcc93de6661200d3866"
+     "sha256": "6d1ae2772c4bdd3425f20d7bdaf31015b380534f4ae141120884131ac33c8a20"
     }
    },
    "studio": {
     "flip": false,
     "glb_live": "/tools/fish-3d/build/gltf/anthias.glb",
-    "glb_live_sha256": "46eee103712085da1dee50355969a33837c3d3ee9c718b9cecca037b3b85fdac",
+    "glb_live_sha256": "123716d6932b10480161166c68ed0f638d964c214cdbb4c7c2898dff63b720c5",
     "glb_v2_rule": "/tools/fish-3d/build/gltf/anthias_v2.glb",
     "id": "anthias"
    }
@@ -1042,7 +1043,7 @@
    }
   }
  },
- "generated": "2026-11-20T11:54:41+00:00",
+ "generated": "2026-11-20T23:41:51+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

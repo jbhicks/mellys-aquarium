@@ -44,6 +44,9 @@ CMD = {
 if len(sys.argv) < 2 or sys.argv[1] not in CMD:
     sys.exit(__doc__)
 exe, script = CMD[sys.argv[1]]
+if not os.path.sep in exe:
+    import shutil
+    exe = shutil.which(exe) or exe
 path = os.path.join(ROOT, script)
 for missing in (exe if not os.path.exists(exe) else None,
                 path if not os.path.exists(path) else None):
