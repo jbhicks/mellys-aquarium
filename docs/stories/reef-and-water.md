@@ -258,6 +258,16 @@ over the law; the branch-era reading was 0.032) and C3, and still trips C1's
 visible-silhouette family repeats — the known gap behind builder-mode's 0 clones
 (the clone fix was parameter-level). The gate now fails exactly the defect
 class this story names; candidate C must pass it before any promotion review.
+**Failure attribution (same day):** in `composed_c/` only `mid_reef.png` differs
+from shipped bytes — bg/fg/sand are identical fallbacks. C1 therefore belongs to
+the SHIPPED bg ridge (pre-existing family repeats, the known builder-mode gap),
+not to the candidate; C2 (fg covers 0.046 of the mid body) and C3 (the 19.7k-px
+orphan shadow pool over the right-hand sand) are both caused by the one new
+layer: the 3D mid wall is too narrow/low on the right to occlude the fg or cast
+the shadow its composite paints — the same right-side gap the G2 open-sand law
+already blocks promotion on. One composition fix (widen/raise the right-hand mid
+to the shipped layer's silhouette envelope) is measured to clear all three of
+the candidate's faults; the bg C1 family repeats stay a shipped-scene lane item.
 
 ## REEF-05 — Layered reef depth, density and detail
 
