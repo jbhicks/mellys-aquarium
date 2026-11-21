@@ -3857,3 +3857,38 @@ behavior was changed — measurement closed the lane.
   pre-existing 404. BAKE path (`?bake=yellow_tang`, the device-sheet spec
   renderer): 0 page errors, 626k opaque px rendered. Quick suite 11/11.
 - **Reversal:** revert the commit; no behavior, uniform, or asset bytes changed.
+
+## 2026-11-21 — VERIFY-PAGE WALKTHROUGH (items 1–4) + v0.25.30 DEPLOYED
+
+- **Walkthrough protocol:** one question per verify-page card, stopping at each
+  (human request). Answers so far:
+  - **1 · Deploy = YES, from this Linux box.** Executed same sitting (below).
+  - **2 · REEF-06 right wall = I fetch + vet CC0 boulders.** Human asked whether
+    their re-capture had been seen — yes: `tools/webgl/assets/reef/reef_head.glb`
+    + `reef_scan_*.glb` (VIVID REALITY) are on disk but shattered-cloud (46-part,
+    law of 15b783c/REEF-07) → topology-void for boulder duty. Agent lane now:
+    Poly Haven CC0 boulders (API works with User-Agent; ~25 candidates) →
+    trimesh closed-body pre-vet → reef law suite → green candidates only.
+  - **3 · FISH-MOVE-05 CLOSED** (all channels measured head-leading; the final
+    turn/dash/rest device witness rides the v0.25.30 instance, next session).
+  - **4 · FISH-MOVE-03 step 5 CLOSED / step 6 DEFERRED** (subpixel membrane
+    motion measured; effort states = fleet art doubling, no story needs it yet).
+- **Credential path resolved:** the documented store `~/.config/roku_env.sh`
+  (runbook L136-141) exists on this box and is sourced by ~/.bashrc, but agent
+  shells are non-interactive — earlier "no ROKU line in bashrc" was a bad grep.
+  Store refreshed with the human-supplied value (11-17 copy was stale), mode 600
+  kept; `deploy_roku.py` now also reads the file directly as third fallback
+  (`5761380`). Password never printed, never committed.
+- **DEPLOY v0.25.30 (word = item 1):** `deploy_roku.py` re-ran the ROKU-01 gate
+  green 14/14, uploaded `sha256 8509b999…` (18,053,065 B), install md5+size
+  MATCH on device; identity `<screensaver id="dev" type="ssvr" version="0.25.30">`.
+- **New-instance witness (partial — human paused for a system upgrade):** boot
+  ~15:16, console watcher restarted after it dropped on instance kill; at
+  t=1500s: 59.6 fps day, art warming (15 sets, 43.7 MiB fish art), **`artDrops=2`
+  budget retirements fired and the wake-failure loop is GONE** — zero `FAILED`/
+  `no bitmap memory` lines since boot (old build: 60+/day). Remaining witness:
+  full-fleet climb past the old 52 MiB/20-set wall with artDrops absorbing it;
+  parrotfish + queen_angelfish visibly in the daytime tank.
+- **Human action:** paused the standing goal 2026-11-21 ~15:45 for a host
+  upgrade. Watcher/hub/deploy-witness processes die with the host; on resume:
+  restart `watch_console.py` + hub server, read the budget lines, report.
