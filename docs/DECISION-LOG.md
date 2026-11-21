@@ -3586,3 +3586,18 @@ lawfully carry the studio12-era height (turn_bake.py continuity law; the
 region-swap height law is v2-only, as turn2_check G1 already says). Corrected
 law, all green; quick suite 11/11. No art bytes moved; no runtime change (emit
 only reads swim cells, fish_art_table.brs untouched).
+
+## 2026-11-21 — puffer "separate fins" PRICED at its true scope: the live GLB position-welds to 2 islands (loft double-wall) — fin verts are skin-welded, so it's a full FISH-ART-05 re-sculpt, not a trim
+FISH-ART-04's open artifact clause names FISH-ART-05 "separate-fin geometry,
+pending Blender" as its remaining path, and APPROVALS row 17 offers the membrane
+SHAPE as an art-side option. Priced before anyone touches Blender: union-find on
+the shipped stripebelly_puffer.glb (665,432 indexed verts, 168,659 unique
+positions) over the position-welded triangle graph -> exactly 2 islands of ~84k
+positions (the documented loft double-wall; z -11.99..-0.01, full body). All
+7,136 fin-flagged (COLOR_0.r>0.5) verts are welded INTO the flank skin — there
+is no detached part to lift, no seam to cut along an attribute boundary. So the
+lane's true cost is the story's full route (explicit centerline, body-only
+cross-sections, separate fin parts + skinning, new UVs), a plan-gate arc with a
+fleet-legend re-review — recorded in the story + row 17 so the human's lane call
+is made against the real number. No bytes moved; instrument unchanged (read-only
+analysis, same parse helpers as the articulation audit).

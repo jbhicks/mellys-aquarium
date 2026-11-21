@@ -174,6 +174,11 @@ skin island — two pre-capped texture attempts (inpaint; recess tone-map+feathe
 moved the rim-sharpness metric only 0% and 16-18% against a 40% bar, with
 spot-pattern collateral. The defect is mesh-level (painted fin at 54 px), so
 the named remaining path is FISH-ART-05 separate-fin geometry, pending Blender.
+ISLAND MEASURED 2026-11-21 (`fish_articulation_audit` union-find, position-
+welded): the live GLB is exactly 2 islands (the loft double-wall, ~84k unique
+positions each; 665k indexed verts) — all 7,136 fin-flagged verts are welded
+INTO the flank skin, so there is no part to detach: "separate fins" is the full
+FISH-ART-05 centerline re-sculpt route, not a trim. Priced into APPROVALS row 17.
 
 ### Current evidence (pre-2026-11-20, orientation part now historical)
 

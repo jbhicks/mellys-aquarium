@@ -23,7 +23,9 @@
   in preflight, sha256 identity line).
 - **Next agent-executable slice:** none unblocked — every open lane waits on an
   APPROVALS row (1–17), is source-blocked (crab/NOAA browser passes), or needs
-  the device (ROKU-02/03 witness). The next deploy runs through the new gate.
+  the device (ROKU-02/03 witness). The one unpriced candidate is the puffer
+  separate-fin art arc (FISH-ART-04 artifact clause → FISH-ART-05 scope, plan-
+  gate class). The next deploy runs through the new ROKU-01 gate.
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11 quick; `--full` 17/17 and
   `--deploy` 14/14 (first green runs on this tree, 2026-11-21) — the two
   human-adjudicated reds print as signature-pinned EXCUSED lines (GATES.md
