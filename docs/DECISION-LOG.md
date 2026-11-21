@@ -3754,3 +3754,22 @@ firing. Re-pinned to the promoted bytes (the re-pin IS the ratchet tightening,
 improvement-only); quick suite green. Side-confirmations from the same run: the
 mid seam x=30 (1 accidental seam, weakest x=30) and fg_left 0.454/155 px are
 UNCHANGED since 2026-11-16 — both REEF-05 art calls remain live and open.
+
+## 2026-11-21 — Fish-vs-boulder collisions measured CLEAR fleet-wide; collision-proxy clause closes with evidence, not proxies
+The last unpriced engineering note on the board ("collision proxies for rocks")
+was measured instead of built. The studio steering law reads `__reefHeads`
+(coral only) — the 52 rock_09 boulders in `__rocks` are never consulted, so the
+open question was whether fish actually enter them. New re-runnable probe
+`pilot/fish_rock_collision_probe.js`: point-vs-world-AABB, an upper bound on true
+penetration (the rounded surface sits inside the box). First wall-clock roll was
+void by its own honesty metric (SwiftShader rendered ~7 frames in 40 s — fish
+barely moved); the fix is the established pump pattern: drive the page rAF queue
+on a 16 ms interval with `__composer.render` stubbed, N ticks == N sim frames at
+real speed. Two pumped rolls (6,000 + 20,000 ticks, fresh behavior seed each,
+~7 min of live fleet): 18 fish x 52 boulders, **zero entries** — the boulder
+ridge is never penetrated. Ten fish do transit rock x/z columns riding the crown
+plane (center clearance down to ~0 recorded against the box corner). Verdict: no
+collision proxies needed at current composition; the clause closes with
+numbers, and the upgrade trigger is recorded (rock crowns join the avoidance
+list, graze-excluded, if heights ever move into the swim band). No runtime
+behavior was changed — measurement closed the lane.
