@@ -5,7 +5,7 @@
 
 ## Status snapshot — 2026-11-21
 
-- **The human list is [`APPROVALS.md`](APPROVALS.md) (18 rows) + the review hub
+- **The human list is [`APPROVALS.md`](APPROVALS.md) (19 rows) + the review hub
   (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
 - **Device:** Melly's Roku still runs **v0.25.29** (witnessed 11-19, law-delta
   11-20). The repo carries three promoted art rounds since — anthias zoned tone
@@ -27,7 +27,7 @@
    frames / 5 windows / zero reversals (`5f1917c`, `dc47332`); APPROVALS row 18
    branch-prune census (`a97983b`, updated post-transplant).
 - **Next agent-executable slice:** none unblocked — every open lane waits on an
-  APPROVALS row (1–18), is source-blocked (crab/NOAA browser passes), or needs
+  APPROVALS row (1–19), is source-blocked (crab/NOAA browser passes), or needs
   the device (ROKU-02/03 witness; FISH-MOVE-05's turn/dash/rest states ride the
   next deploy witness). The one unpriced candidate is the puffer
   separate-fin art arc (FISH-ART-04 artifact clause → FISH-ART-05 scope, plan-
@@ -188,9 +188,11 @@ operator pick it in Settings → Theme → Screensavers.
     is to widen/brighten the right-hand mid coverage so the candidate is
     self-consistent without the production mid fallback.
   - DONE 2026-11-21: the extended composition probe (`--candidate` mode)
-    landed and was run — candidate C fails C1/C2/C3 (see above), so the next
-    chunk is composition fixes against those three measured faults, not just
-    the G2 width/brightness issue.
+    landed and was run — candidate C fails C1/C2/C3 (see above). Three bake routes
+    then measured red (2× rock_09 placement, 1× low coral domes; C2 fixable, C3/G2/C1
+    not with in-repo assets) — the defect is ASSET VOCABULARY. Lane is now
+    BLOCKED-ON-SOURCE as APPROVALS row 19 (fund boulder scans / re-capture / accept
+    + waiver). Bake table + candidate bytes unchanged; evidence: hub "reef06-iterations".
 - Known open items:
   1. **REEF-06** — compose one reef from a single 3D scene (top visual
      priority; two measured candidates need a continuous composition next).

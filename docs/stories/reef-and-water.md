@@ -287,11 +287,24 @@ measured: two materially different extensions of the mid wall with the current
 Verdict: the defect is not rock placement but ASSET VOCABULARY — one rock GLB
 cannot fill the right wall without cloning itself (C1's exact complaint), and
 anything tall enough to occlude the fg on the right shadows the sand the G2 law
-pins. Next route (sanctioned simpler path, NOT a third tuning of the same
-heuristic): compose the right-hand mass from the repo's OTHER scans
-(`reef_head.glb`, `reef_scan_small.glb` - already credited, in-tree) at lower
-profiles. Bakes reverted; `reef_bake.js` ships unchanged. Evidence:
-`shots/C-reef06-candidateC-iterations.png` (review hub).
+pins.
+
+**Route 3 (pre-registered final, same day) — also RED.** The first-named escape
+(`reef_head.glb` / `reef_scan_small.glb`) was voided before baking: both are the
+VIVID shattered-cloud lineage, and the 2026-11-19 REEF-07 source-proof gate
+blocks `reef_head.glb` for ANY production use. The only other in-repo rock-class
+vocabulary is the credited coral scans; three wide LOW domes (brain/pavona/soft
+at far x, bases on the seabed) were baked and measured: C2 PASSES (0.219 — the
+broad bodies give the fg real mass to occlude), but C3 still fails (0.401
+shadow-with-body; the 11.3k-px painted right-hand shadow pool remains largely
+orphaned), C1 gains a mid_reef 3-member cluster + a 0.904 pair, and G2 open sand
+falls to 85.4 — the domes darken the band too. Three materially different routes
+now measured red; per the correction-loop cap the bake table was NOT shipped
+(`reef_bake.js` reverted, `composed_c/` bytes unchanged) and the lane returns to
+the human as a SOURCE FUNDING CALL (APPROVALS row 19): new closed-exterior
+boulder scans, a re-capture, or an explicit acceptance of the candidate's
+current limitations. Evidence (three labeled day composites):
+`shots/C-reef06-candidateC-iterations.png` (review hub "reef06-iterations").
 
 ## REEF-05 — Layered reef depth, density and detail
 

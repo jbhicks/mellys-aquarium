@@ -3712,3 +3712,31 @@ scans (reef_head.glb / reef_scan_small.glb, provenance already in CREDITS.md)
 at lower profiles, where silhouette variety is free and shadow mass is bounded.
 Evidence pair (committed vs iteration-2 day composites, both labeled): review
 hub "reef06-iterations", shots/C-reef06-candidateC-iterations.png.
+SAME-DAY CORRECTION before any bake ran on it: the named escape assets
+(reef_head.glb / reef_scan_small.glb) are the VIVID shattered-cloud lineage —
+the 2026-11-19 REEF-07 source-proof gate blocks reef_head for ANY production
+use, and the capture is already retired from the studio for the same cause.
+The only remaining in-repo vocabulary is the credited coral scans; one
+domed-mass bake is the pre-registered final route, after which the lane is a
+human funding call (re-capture / new boulder scans), not a third tuning round.
+
+## 2026-11-21 — REEF-06 right wall: pre-registered final route (low coral domes) measured RED; lane closes as human SOURCE FUNDING CALL (row 19)
+Third and final pre-registered route, executed exactly as the cap law requires
+(no fourth tuning round). Escape assets named in the previous entry were voided
+before baking — `reef_head.glb`/`reef_scan_small.glb` are the VIVID shattered-cloud
+lineage, and the 2026-11-19 REEF-07 source-proof gate blocks reef_head for ANY
+production use (record corrected same-day, before any bake touched them). The
+only remaining in-repo rock-class vocabulary — three wide LOW coral domes
+(brain/pavona/soft, bases on the seabed, far x) — was baked through the unchanged
+pipeline and measured: C2 PASSES (0.219 — broad bodies give the fg real mass to
+occlude), but C3 fails (0.401 shadow-with-body; the 11.3k-px painted right-hand
+shadow pool stays orphaned), C1 gains a mid_reef 3-cluster + 0.904 pair, and G2
+open sand drops to 85.4 (threshold 154.5 +/- 4). Three materially different routes
+(4 rocks / 3 varied rocks / 3 domes) all red: the defect is confirmed
+ASSET VOCABULARY — the repo owns no closed-exterior boulder scan beyond rock_09,
+and any mass that satisfies C2's occlusion law on the right shades the sand band
+G2 pins. Bake table reverted (`reef_bake.js` unchanged, `composed_c/` unchanged);
+evidence re-cut as a labeled three-route stack (hub "reef06-iterations"). Lane
+status: BLOCKED-ON-SOURCE — APPROVALS row 19 (fund new boulder scans / re-capture
+/ accept current candidate limitations and ship candidate-C's central-arch gains
+under an explicit waiver).
