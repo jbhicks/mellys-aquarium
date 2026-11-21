@@ -1,0 +1,19 @@
+# APPROVALS — the human-decision list
+
+Standing list of everything waiting on a human word, newest first. Agents keep
+this current: add a row when a lane reaches a gate, strike rows when decided.
+Visual evidence for each row lives on the review hub (`coord` ports; usually
+http://192.168.1.49:8094/).
+
+| # | needs | decision options | state / evidence |
+|---|---|---|---|
+| 1 | **DEPLOY WORD** — sideload the current build to Melly's Roku | deploy / hold | Repo has two promoted art rounds since the last deployment: anthias zoned-tone (welded, `9390e08`) + moorish v3 face skin (`3e7f517`). Sim-pinned zip rebuilt and sha-verified; sheet dims unchanged so the device art table is byte-equal; `check_all` green except the two documented reds below. Nothing ships without your word. |
+| 2 | **Loft/turn review loops — final verdict** | accept / name a row that still reads wrong | Both GIFs rebuilt 2026-11-21 from the exact shipped `images/fish/` bytes (generators were reading pilot candidates — production-bytes law now enforced in the scripts). Hub card "Loft/turn batch". |
+| 3 | **Anthias tail hue: keep approved violet, or go bluer** | keep (gate red stays HELD) / bluer (re-opens tone verdict) | Your approved tail reads violet-magenta (film-verified tail p50 hue 273); the reference photo's tail is true blue (p50 214). The tank gate flags the family difference every run — currently HELD with evidence (DECISION-LOG 2026-11-21). A ~30° bluer tail zone clears the gate but re-opens a closed art verdict. |
+| 4 | **Tang family route** (yellow/achilles/convict re-model) | (a) direct-2D to the measurement chart / (b) geometry from the UF:FISH:4456 scan / (c) better sculpt / (d) leave as-is | Surgery arc CLOSED 2026-11-21 ("melted, not better" — your verdict); the anatomy chart exists, so (a) is ready to execute. Shipped tang bytes untouched. |
+| 5 | **Achilles LOD paler sail membrane** | keep paler / revert | Card "achilles-sail" on the hub — still open from the 2026-11-20 verdict round. |
+| 6 | **`eval/reef06-b1fe9b3` branch** | merge / discard | Sand-scan fog-seam eval branch, tip `dd437cf` (law-2 check passes); superseded work if the REEF-07 re-capture goes another way. |
+| 7 | **Branch prune** | keep / delete `wip/achilles-tang-face`, `wip/fish-quality-2026-11-15`, `wip/lobe-hero-v27`, `live/c-qwen2` | Historical work; force-push/removal is human-only per publishing rules. |
+| 8 | **FISH-MOVE-02 posture pilot** | (blocked by #4) | Held until the tang direction is picked; the batch would re-present on the new family art. |
+| 9 | **NOAA library browser pass (~2 min)** | do it / drop the lane | CloudFront 403s agent fetches; only your browser can sweep the NOAA PD image library for the substrate/teal reference set. |
+| — | *Decided, for the record* | | Clown-wrasse pigment waiver: keep, log-only (2026-11-20). Facing calibration trio: APPROVED + run (2026-11-21). Garden eel species: flipped to H. luteolus, PD source adopted (2026-11-20). Moorish v3 face: approved 2026-11-16, promoted repo-side 2026-11-21 — your eye on the new verdict frames is welcome but the gate chain is green. |

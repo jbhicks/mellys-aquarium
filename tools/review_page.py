@@ -145,10 +145,10 @@ CURATED = [
      "Investigation done: static checks convict nothing in the art (zip-vs-tree byte-identical, canyon 0-0.7%, v1 parity attested, fish_gate ALL GREEN fleet-wide this promotion included). Both review loops were rebuilt straight from images/fish - the exact bytes the channel loads, not candidate files - and now include the promoted anthias (swim loop row 4, flip loop anthias row). If the loops look right to your eye now, the batch closes; if a specific row still reads wrong, name it and the probe starts on that species.",
      "loft_batch_review.gif turn_batch_review.gif",
      "coord/BOARD.md (LOFT PANCAKE FIX row), verdict round 2026-11-20"),
-    ("human-hands", "Browser-only lanes waiting on you",
-     "(1) iNaturalist source-art sweep for bottom-life; (2) REEF-07 asset re-capture; (3) on-device simulator-composite witness (do it once the approved build is deployed and idle-starts). The garden-eel item was DECIDED — H. luteolus adopted, PD lateral sourced (commit 242382f); the re-cut is agent work now.",
+    ("human-hands", "Browser-only lanes + the standing decision list",
+     "Full human-decision list now lives in docs/APPROVALS.md (hub renders each open card below it). Browser items: (1) NOAA PD image-library sweep (~2 min, CloudFront blocks agents); (2) iNaturalist bottom-life candidates. Verdicts waiting on eyes: loft/turn loops, anthias tail-hue option, tang family route, achilles sail.",
      "",
-     "docs/stories/creatures.md (LIFE-02), docs/stories/reef-and-water.md (REEF-07)"),
+     "docs/APPROVALS.md, docs/stories/creatures.md (LIFE-02), docs/stories/reef-and-water.md (REEF-07)"),
 ]
 
 # tokens that live outside tools/webgl/shots: name -> token the resolver understands

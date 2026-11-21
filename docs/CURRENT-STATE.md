@@ -1,5 +1,8 @@
 # Current state — handoff for a session move
 
+> **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
+> (2026-11-21). Keep it current; the stale roll-call below is kept for history.
+
 ## ⏳ Awaiting human decisions (as of 2026-11-19 late)
 
 1. **Review the decision log** — `docs/DECISION-LOG.md` is the running record
