@@ -3601,3 +3601,26 @@ cross-sections, separate fin parts + skinning, new UVs), a plan-gate arc with a
 fleet-legend re-review — recorded in the story + row 17 so the human's lane call
 is made against the real number. No bytes moved; instrument unchanged (read-only
 analysis, same parse helpers as the articulation audit).
+
+## 2026-11-21 — FISH-MOVE-05 TRANSPLANTED from the orphaned slot-C branch and RE-VERIFIED green on current production bytes
+The branch census for APPROVALS row 18 found a whole live lane sitting unmerged:
+`origin/live/c-qwen2` carried FISH-MOVE-05 — the human's 2026-11-17 report that
+v1 fish swimming left look towed tail-first — with three measurement rounds and
+four probes, none of it on `main`. Triage beats deletion: story + probes
+transplanted, then re-measured on TODAY's bytes (the branch's own rounds predate
+the anthias weld, moorish v3 and the whole 2026-11-19+ art arc, so its green
+proved nothing about what ships now). Results: sheet channel, all 23 swim sheets
+— zero species negative lag in both directions (the only trustworthy reversal
+signature), 5 read clean head→tail, rest inside the calibrated ±2 instrument band;
+model channel, all 20 studio species — +5 frames peduncle→caudal (|corr| 1.00,
+spotfin & the flipped `butterfly` +4 @0.99) and +10 to the tail tip, every one
+`head->tail OK`; screen channel — 24-phase filmstrips re-shot (raccoon, yellow),
+verdict frame on the hub. Two instrument fixes shipped with the port: the sheet
+probe's ROOT walk was one level short (silently globbed nothing until fixed —
+the empty-run-was-quiet lesson again), and the filmstrip's fixed camera cropped
+the butterflyfish family — new law fits the mesh's own nose-up extent (measured
+in-frame: local y x world scale, 1.15 margin). The ported CPU law omits uAmp/
+uBob: common-mode scalars, cannot flip a propagation sign. The lane stays OPEN:
+acceptance still needs the device 60 fps cruise matrix across the fleet +
+turn/dash/rest states — the probe (`device_motion_capture.py`) is in-tree now,
+and the static channels green means the sign-flip temptation is measured dead.

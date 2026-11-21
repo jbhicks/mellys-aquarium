@@ -277,3 +277,152 @@ art switching, memory cost, and hysteresis.
 Fish approach/recede smoothly, pass through intended reef depth bands, and make
 occasional foreground passes without z-popping, resolution pumping, memory
 warnings, or a drop below the measured frame-rate target.
+## FISH-MOVE-05 — Left-facing tail beat reads backwards on the v1 fleet
+
+**Priority/status:** M1 / diagnosis rounds complete (sheet + model + screen, all
+clear); remaining live channels: device 60 fps motion strips and the states the
+static probe holds fixed (turn entry, dash, rest). Do NOT sign-flip the wave law.
+TRANSPLANTED TO `main` 2026-11-21 from the orphaned slot-C lineage
+(`origin/live/c-qwen2`, rounds 1–3, 2026-11-18) and RE-VERIFIED on current
+production bytes the same day: `sheet_wave_direction.py` on all 23 shipped swim
+sheets — zero species negative lag in both directions, 5 read clearly head→tail
+(clown/flame/milletseed/pyramid/spotfin), the rest inside the calibrated ±2 noise
+band; `fish_wave_modelspace.py` over all 20 studio species — every one reads
++5 frames ped→caudal (|corr| 1.00; spotfin & flipped `butterfly` +4 @0.99) and
++10 to the tail-tip band, all `head->tail OK`; `fish_wave_filmstrip.py` re-shot
+R+L 24-phase strips (raccoon, yellow) under a new framing law (fit the mesh's
+own nose-up extent — fixed distance cropped the butterflyfish family; measured
+law in the probe). The ported probes omit the uAmp/uBob scalars — common-mode,
+cannot flip a propagation sign. Device-channel probe (`device_motion_capture.py`)
+is also in-tree; the fleet-wide cruise matrix + turn/dash/rest states remain
+open. Evidence: `shots/C-wave2-raccoon-filmstrip-24f.png` (review hub
+"wave-direction").
+Filed 2026-11-17 from the human eye: "all the v1 fish look like they should be
+moving backwards based on the way the tail moves when they are moving pointing
+left."
+
+### Viewer story
+
+When a v1 (fishcore) fish cruises left, its caudal fin trails the peduncle and
+the body wave visibly travels head→tail, exactly as it does when the same fish
+cruises right. Nothing about the tail suggests the fish is being towed
+tail-first.
+
+### Current evidence
+
+- **2026-11-18 device-channel round (brs-engine sim, promoted zip).** New probe
+  `tools/webgl/pilot/device_motion_capture.py` drives the local brs-engine sim
+  (`tools/package.py --sim` zip on `tools/sim/web/server.py 8666`, HTTPS) and
+  grabs compositor screenshots at ~24 fps — `toDataURL` is black because the
+  engine's WebGL canvas invalidates its drawing buffer after present. Device
+  clock pinned to day via the channel's own `dayCycleDebug()` hook (1 a.m. real
+  time renders night; override reverted before commit). 900-frame capture, zero
+  engine errors, fleet art sets built (console-verified). Evidence
+  `shots/C-dev-raccoon-R-filmstrip.png` (raccoon butterflyfish cruising RIGHT,
+  head-right, 51 native frames + GIF) and `shots/C-dev-leftL-filmstrip.png`
+  (same species sheet cruising LEFT on `_l`, head-left, tail fin trailing, head
+  leading the travel across the full approach). Both read as forward motion by
+  eye. A peduncle->tail xcorr on the device crops was **tried and voided**:
+  the tracked left-mover was decelerating into a station visit (FFT shows no
+  dominant gait period in-window, and the cleaner wrasse shares the band) —
+  inconclusive, not a fault; cruise-speed windows are needed for the per-species
+  matrix. Device coverage so far: 1 species x 2 directions; the acceptance
+  needs the rest of the fleet at true cruise and the turn/dash/rest states.
+- **2026-11-18 model-space + screen-space round — all three independent
+  channels are GREEN on the current shipped bytes; the defect does not
+  reproduce.** (a) *Model space*
+  `tools/webgl/pilot/fish_wave_modelspace.py` ports the shader body-wave maths
+  (main.js L748-761) to CPU and runs it on the **real** GLB vertices + the
+  **real** resolved uniforms (`fish.flip`, `uLen`), sampling 24 phases and
+  cross-correlating peduncle→caudal and peduncle→tail-tip tissue bands. Every
+  species reads **+5 frames** peduncle→caudal and **+10** peduncle→tip,
+  |corr| ~1.0, verdict head→tail — including the two flagged assets: `butterfly`
+  (`flip:true`) and `spotfin`. A first run wrongly flagged `butterfly` at
+  corr 0.00 because the band windows were taken in RAW `aFish.y` instead of
+  flip-corrected s; fixed and re-run green, so the "flipped species read
+  backwards" hypothesis is **measured false**. (b) *Screen space*
+  `tools/webgl/pilot/fish_wave_filmstrip.py` renders one fish through a full
+  24-phase cycle at the film-rig yaw in the live studio, both facings, close-up
+  with scene isolation; the montage `shots/C-wave2-yellow-filmstrip-24f.png`
+  reads as a continuous head→tail undulation with the caudal trailing, in BOTH
+  facings. (c) *Sheet bytes* (previous row): `_l == mirror(_r)` byte-exact, no
+  species negative in both directions. **Conclusion: on every measurable channel
+  of the CURRENT art/spec, the wave is correct. The remaining live channel is
+  the 60 fps device motion strip at cruise (this turn's static phase-sampling
+  can show a wrong frame-order but not a perceptual smear), and per-species
+  states the static probe holds fixed: turn entry, dash, and rest.** Do NOT
+  re-open the global wave sign — the model-space probe proves it correct.
+- **2026-11-18 sheet-channel round (measured, probe shipped).**
+  `tools/webgl/pilot/sheet_wave_direction.py` cross-correlates peduncle-band and
+  tail-band vertical silhouette centroid across the 24-frame cycle. Synthetic
+  controls calibrate it: canonical-law art reads **+4** frames (tail lags), the
+  reversed twin **−4**, and a mirrored canonical sheet (frame order preserved,
+  as `main.brs` does) still reads **+4** when orientation is handled — so the
+  probe cannot confuse sheet orientation with wave direction. On the 19 shipped
+  swim sheets: **zero species show negative lag in both directions** (the only
+  trustworthy reversal signature), 7 read positive head→tail, the rest sit in a
+  ±2-frame band measured to be a band-window artifact of the hard-curl filmed
+  pose. `_l == mirror(_r)` byte-EXACT on every species spot-checked — the
+  runtime flip contract is innocent. **So the reported defect is NOT provable
+  from sheet bytes alone**; the fault class remains open and the trustworthy
+  channel is the model-space landmark probe in Implementation step 1 (track
+  head/peduncle/tail landmarks through the live film rig at every phase, which
+  samples tissue instead of image columns).
+- Measured precedent: the fleet legend history already caught a mirrored wave
+  *inside a PNG* once (AGENTS.md, fish-gate §"a sheet can be perfectly formed
+  and still be the wrong fish"), so per-asset wave direction is a known fault
+  class — but the baked-gait gate was calibrated on the v2 studio sheets; the
+  v1 fishcore fleet predates it and may never have had its wave direction
+  verified in either direction.
+- Contract facts to check against, not hypotheses: `_l.png` frames are the
+  `_r` frames mirrored in place with **the same phase order**
+  (`main.brs` L74–77), and the canonical wave law is `sin(2π·(ph − 0.80·s))`
+  with `s` increasing head→tail (`main.js` L760). A per-frame mirror with
+  preserved phase order is physically correct **only if each source frame's
+  wave already obeys the canonical law**. If the v1 bake ran with `s`
+  tail→head (or baked the wave into art authored nose-left), the mirrored
+  `_l` sequence then shows a tail-driven fish — which is exactly the
+  "only when pointing left" asymmetry reported.
+- WebGL's `flip` species (yaw +π) share the same `s` axis, so the studio
+  exhibits or refutes the same fault per species; the Roku and the studio must
+  agree (the shader is the spec).
+
+### Implementation shape
+
+1. Diagnose before editing: extract the peduncle and tail-tip lateral position
+   across the full frame cycle of every v1 sheet, both `_r` and `_l`, by
+   landmark tracking (silhouette column centroid per band, per frame). Report
+   per species per direction the measured propagation direction head→tail vs
+   tail→head. This is a frames-only offline probe; no runtime change.
+2. If the diagnosis shows reversed propagation, the fix is at the bake:
+   regenerate the affected v1 sheets with the canonical `s` axis and sign
+   (never a global runtime sign patch — the law already passed review), and
+   re-derive `_l` via the standard mirror-in-place path so the byte law of
+   `main.brs` keeps holding.
+3. If some species are correct and some reversed, treat it as per-asset
+   orientation (the FISH-MOVE-03 puffer precedent) and fix only the offenders.
+
+### Dependencies
+
+None blocking: sheets, bake scripts, and a static probe are enough to start.
+Re-bakes must not land on top of an unreconciled `images/fish/` (v0.25.28+
+holdouts: spotfin, creatures).
+
+### Regression coverage
+
+- Extend the fish-gate baked-gait stage (or a new probe beside it) to v1
+  fishcore sheets: wave direction measured from frames, both L and R, every
+  species, before any promotion. `sheet_wave_direction.py` is the first cut
+  (calibrated; flags only both-direction-negative lag); it is a screen, not a
+  proof — the model-space landmark probe is the gate the acceptance needs.
+- Motion strip/GIF per affected species at cruise, left AND right, frozen-phase
+  A/B against the old sheets (a single still is necessary, not sufficient).
+- Fleet legend contact-sheet re-check after any re-bake (orientation law and
+  tone gates as usual).
+
+### Acceptance
+
+Every shipped v1 sheet, viewed left or right, shows head→tail wave propagation
+and a caudal fin that trails the peduncle, measured frame-by-frame; the studio
+and the device motion strips agree; the gate that missed this now fails on the
+old bytes.
