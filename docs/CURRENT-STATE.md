@@ -15,7 +15,10 @@
 - **Device: v0.25.31 — DEPLOYED + WITNESSED 2026-11-22 (first package under
   the standing order).** `check_all --deploy` 14/14 green (double-package
   byte-identical), zip sha `6da53421…` identity MATCH on device, runtime
-  `<screensaver> id=dev v0.25.31: Aquarium` RUNNING, VERIFY OK. Package =
+  `<screensaver> id=dev v0.25.31: Aquarium` RUNNING, VERIFY OK; console
+  witness: fps 59.8, stats uptime advancing, zero error lines
+  (note: port 8087 carries ONE console session — stale `watch_console.py`
+  processes squat it; killed a day-old one 11-22). Package =
   REEF-06c corrected wall + FA07-R3 queen yaw cap (`yawCapCandidate()
   enabled:true`; 511 flips / zero fused-cell presentations / flag-off control
   byte-reproduces PRE) + FLEET-PROMO-MAOMAO 24th species. Housekeeping prunes
