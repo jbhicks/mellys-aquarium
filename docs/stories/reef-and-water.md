@@ -182,7 +182,11 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 **Priority/status:** M2 / Highest visual priority after the fish are correct.
 Supersedes the "one prop at a time" replacement ladder for the *structural*
-problem; the ladder still applies to individual material defects.
+problem; the ladder still applies to individual material defects. SOURCE
+UNBLOCKED 2026-11-21: the human answered APPROVALS row 19 with "fetch + vet
+CC0 boulders", so the right-wall lane is an executable source-intake slice
+(REEF-06a below), not a funding call. The three measured RED bake routes and
+candidate C's status are unchanged. DECISION-LOG 2026-11-21.
 
 ### Current evidence (the sticker problem)
 
@@ -305,6 +309,33 @@ the human as a SOURCE FUNDING CALL (APPROVALS row 19): new closed-exterior
 boulder scans, a re-capture, or an explicit acceptance of the candidate's
 current limitations. Evidence (three labeled day composites):
 `shots/C-reef06-candidateC-iterations.png` (review hub "reef06-iterations").
+
+### REEF-06a — CC0 boulder intake (right-wall source slice, 2026-11-22)
+
+**Priority/status:** M2 / In progress — the human answered APPROVALS row 19 on
+2026-11-21 with "fetch + vet CC0 boulders", so the previously blocked source is
+an executable intake lane. The three measured RED bake routes above stand as
+the reason new source is needed; candidate C bytes and the gate table remain
+unchanged until a source passes.
+
+**Current evidence:** the in-repo vocabulary is exhausted — `rock_09` is the
+only closed-exterior boulder and clones into C1 when repeated; `reef_head.glb`
+/ `reef_scan_*.glb` are shattered-cloud (46 identity-transform parts) and
+blocked for ANY production use by the 2026-11-19 REEF-07 source-proof gate.
+Poly Haven's assets API is reachable with a User-Agent (~25 candidates).
+
+**Implementation shape (dispatched per DECISION-LOG 2026-11-21):** Poly Haven
+CC0 boulder candidates → trimesh closed-body pre-vet → reef law suite → green
+candidates only. Measure one representative hero frame on one candidate before
+any wall work (early-evidence gate). Log source, license, URL and date in
+`tools/fish-3d/CREDITS.md` per the AGENTS.md provenance law.
+
+**Acceptance:** a candidate passes the REEF-07 source-proof/topology gate
+(single closed exterior; no identity-transform shards or bbox cut-planes); in
+the composed candidate it clears C2 occlusion without reintroducing C1 family
+repeats or dropping G2 open sand below law; one measured hero frame plus day
+composite reaches the review hub; its provenance row exists. No production bake
+or deploy without the orchestrator's art verdict and the separate deploy word.
 
 ## REEF-05 — Layered reef depth, density and detail
 

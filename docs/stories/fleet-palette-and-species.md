@@ -205,3 +205,13 @@ not a reduced version of them.
 
 Easter-egg catalogs, novelty visitors, and bottom-dweller species remain out
 of scope until the core fleet and reef read correctly.
+
+## SKIN-01 — Authored shading depth for the 7 waiver species (closed 2026-11-19; stub)
+
+The stories index linked here without a section; this stub repairs the link.
+Goal: re-author the seven held species' v2 skins with authored shading depth so
+they clear the photo pigment gate without a waiver. Evidence: `DECISION-LOG.md`
+2026-11-19 — batch 1 (green chromis, queen angelfish) and batch 2 (last five)
+all gate-GREEN without waiver; runtime witness on pin `1fbba4aa…`. Outcome: all
+seven promoted, arc closed. Remaining tone work is FISH-ART-06 (APPROVALS 3, 9).
+No work queued.

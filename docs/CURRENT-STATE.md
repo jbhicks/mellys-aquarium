@@ -31,13 +31,21 @@
    model-space 20/20, screen filmstrips re-shot, device cruise matrix 6,900
    frames / 5 windows / zero reversals (`5f1917c`, `dc47332`); APPROVALS row 18
    branch-prune census (`a97983b`, updated post-transplant).
-- **Next agent-executable slice (updated 2026-11-22):** **FISH-ART-07** —
-  diagnosis-only lane RUNNING (sub-agent, slot `D-orch`): queen angelfish
-  cyclops face at nose-on yaw, class 1/2/3 measurement before any repaint.
-  Everything else open waits on an APPROVALS row (1–19), is source-blocked
-  (crab/NOAA browser passes), or needs the device (ROKU-02/03 witness;
-  FISH-MOVE-05's turn/dash/rest states ride the next deploy witness). The
-  puffer separate-fin arc (FISH-ART-04 artifact clause) is measured + priced
+- **Planning hygiene 2026-11-22:** stories index re-synced — REEF-05/06/06a,
+  FISH-MOVE-05, FISH-ART-07, ROKU-05 restored to `docs/stories/README.md`;
+  an `Approval` crosswalk column added; SKIN-01 / TURN-03 dangling links
+  repaired with closed stubs; BAKE-04 given the standing-fleet-legend clause;
+  ROADMAP's 11-15 priority table marked historical.
+- **Next agent-executable slices (updated 2026-11-22):** **FISH-ART-07** —
+  diagnosis CLOSED 2026-11-22 (class 1, fused-gold-iris disc); FA07-R1 repaint
+  CANDIDATE in flight (no re-film/promotion until orchestrator review).
+  **REEF-06a** — CC0 boulder intake for the reef's right wall is unblocked by
+  the human's 2026-11-21 answer to APPROVALS row 19 (fetch + vet closed-exterior
+  boulders). Other open lanes wait on an APPROVALS row, source-blocked browser
+  passes (crab/NOAA), or device witness (ROKU-02/03). FISH-MOVE-05's
+  turn/dash/rest states remain UNWITNESSED — the v0.25.30 witness measured the
+  OOM/budget fix, not wave states; see that story's "Device witness outcome".
+  The puffer separate-fin arc (FISH-ART-04 artifact clause) is measured + priced
   into row 17 (2-island weld: full centerline re-sculpt, not a trim). The
   next deploy runs through the new ROKU-01 gate.
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11 quick; `--full` 17/17 and

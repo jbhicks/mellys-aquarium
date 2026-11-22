@@ -97,7 +97,12 @@ library on top of known anatomy, orientation, hole, or provenance defects.
 M5 work can begin incrementally whenever it removes risk from an earlier
 milestone; it is not permission for a big-bang rewrite.
 
-## Active operational priorities (2026-11-15 review)
+## Historical operational priorities (2026-11-15 review — superseded)
+
+**Live priorities:** [stories/README.md](stories/README.md) holds the single
+dated priority table (2026-11-22 re-read); the human-decision queue is
+[APPROVALS.md](APPROVALS.md). This section is history — item 1 below (the
+`feat/fish-integrity-milestone` merge) shipped 2026-11-19.
 
 Identified during the mid-November architecture review to resolve current
 blockers and operational debt:

@@ -282,8 +282,9 @@ warnings, or a drop below the measured frame-rate target.
 **Priority/status:** M1 / all rig channels measured CLEAR on current bytes (sheet,
 model, screen, device cruise matrix 2026-11-21 — zero reversal signatures
 anywhere); remaining: the states the static probe holds fixed (turn entry, dash,
-rest), which ride the next human-worded deploy witness. Do NOT sign-flip the
-wave law.
+rest) — still UNWITNESSED. The v0.25.30 deploy witness closed the OOM/budget
+question but recorded no wave states; see "Device witness outcome" below.
+Do NOT sign-flip the wave law.
 TRANSPLANTED TO `main` 2026-11-21 from the orphaned slot-C lineage
 (`origin/live/c-qwen2`, rounds 1–3, 2026-11-18) and RE-VERIFIED on current
 production bytes the same day: `sheet_wave_direction.py` on all 23 shipped swim
@@ -316,6 +317,18 @@ deploy witness). Evidence: `shots/C-wave2-raccoon-filmstrip-24f.png`,
 Filed 2026-11-17 from the human eye: "all the v1 fish look like they should be
 moving backwards based on the way the tail moves when they are moving pointing
 left."
+
+### Device witness outcome (2026-11-22 re-read)
+
+The final "turn/dash/rest ride the next deploy witness" clause must not be
+silently closed: v0.25.30 was deployed and its instance witnessed to completion
+on 2026-11-21 (`DECISION-LOG.md`, "v0.25.30 DEPLOY WITNESS COMPLETE"). That
+witness measures the OOM/budget fix (59.9 fps, `artDrops=70`, art ~54 MiB, zero
+`FAILED`/`no bitmap memory` lines, parrotfish + queen art built) — it does not
+record a turn-entry / dash / rest wave-direction capture. Those three states
+remain the one unpiloted class; do not claim them as witnessed. The cruise
+channels (sheet 23/23, model-space 20/20, filmstrips, 6,900 device frames)
+stay closed.
 
 ### Viewer story
 
@@ -442,3 +455,12 @@ Every shipped v1 sheet, viewed left or right, shows head→tail wave propagation
 and a caudal fin that trails the peduncle, measured frame-by-frame; the studio
 and the device motion strips agree; the gate that missed this now fails on the
 old bytes.
+
+## TURN-03 — Fleet turn2 arc (closed 2026-11-19; stub)
+
+The stories index linked here for years without a section, so this is a short
+record rather than an open story. Goal: graded five-pose, pivot-stable turns for
+the fleet with no card flips or seams. Evidence: `DECISION-LOG.md` 2026-11-19
+("TURN-03 fleet turn2 SHIPPED" — 19 species, gate 140/0, runtime witness;
+fleet legend reviewed and arc closed; seam fixed fleet-wide). Outcome: shipped;
+remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.

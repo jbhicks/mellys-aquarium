@@ -126,6 +126,15 @@ repository history is untouched.
   Chain `preflight.py`, `fish_gate.py --photo`, `turn2_check.py`, `caustics_gate.py`,
   `floor_gate.py`, `package.py`, and `brs-node` into one blocking CLI command so
   no gate can be bypassed or forgotten before review or hardware deployment.
+- **Standing fleet legend (owner of this gate, added 2026-11-22):** after any
+  fish model, skin, orientation, material, shader, or scenery change, generate
+  a labeled contact sheet from the CURRENT production bytes — one representative
+  cruise frame per catalog species, same frame/phase, neutral background,
+  aspect-preserving display boxes, accurate labels — plus motion strips/GIFs and
+  a comparison against source photos and the previous legend. Include a
+  quarter-yaw eye-read crop when a face/eye changes (FISH-ART-07). A single
+  still is necessary, not sufficient. This is the law `DECISION-LOG.md`
+  2026-11-21 refers to as "the standing legend law"; this clause is its home.
 
 ### Acceptance
 
@@ -133,3 +142,6 @@ The suite catches historical classes including wrong model, open shell, zero
 fin attributes, reversed wave, wrong facing, boxes, holes, edge clipping,
 mirror-order reversal, loop/turn pops, and lighting/channel collapse. Controls
 fail when intentionally broken, and review artifacts identify current bytes.
+A fish/reef change without a current-bytes legend and motion evidence is not
+reviewable; head, eye, and mouth must read as anatomy at broadside and nose-on
+yaw, not merely pass the machine stages.

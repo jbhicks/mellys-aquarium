@@ -185,3 +185,50 @@ meaning ECP `POST /launch/dev` is unavailable on Roku OS 16.
 Every capture names its checkout, build, and source hash. A stale server fails
 loudly. No agent restarts another measurement's server, edits another lane's
 work, or captures a different tree than the report claims.
+
+## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
+
+**Priority/status:** M5 / DONE — shipped and device-witnessed 2026-11-21.
+Recorded as a closed story because the defect class (channel bitmap heap, not OS
+memory) had no owner: ROKU-03 covers the soak, not the budget law.
+
+### Current evidence
+
+The daytime OOM wall was measured on-device in v0.25.29: from ~51–52 MiB of fish
+art plus a wake transient, `no bitmap memory` / `FAILED to load` fired every
+~2 min all day (~60 failed wakes/day); parrotfish and queen_angelfish never
+woke. The OS still reported ~467 MiB free, so the low-memory handler never ran;
+the species-count cap could not trip (`artDrops=0`). v0.25.30 replaces it with
+a 40 MiB fish-art budget and one graceful oldest-species retirement per
+activation (floor 4, re-wake guard, `artDrops` telemetry). Witness at t≈10k s:
+59.9 fps sunset, `artDrops=70` named retirements, art ~54 MiB, zero
+`FAILED`/`no bitmap memory` lines, both formerly blocked species built their
+art and parrotfish was live on prowl. APPROVALS row 1 closed; DECISION-LOG
+2026-11-21 ("v0.25.30 DEPLOY WITNESS COMPLETE"). The fleet legend check on the
+rebuilt sheets is folded into BAKE-04's standing-legend clause.
+
+### Implementation shape (what shipped)
+
+`artBudgetBytes()` = 40 MiB on fish art; over budget, retire the oldest species
+gracefully — one retirement per activation, floor 4 live — with a re-wake guard
+so a draining species is never rebuilt while its old set still counts. Log each
+retirement by name through `artDrops`.
+
+### Dependencies
+
+None open. Any future art addition that raises decoded set sizes must re-check
+the budget against the 40 MiB law; device deployment still needs the human word.
+
+### Regression coverage
+
+`check_all --deploy` (14/14 on the v0.25.30 candidate), brs-node boot witness,
+forced-low-budget functional test on the engine, and the tracked
+`pilot/watch_console.py` witness for `artDrops` / `no bitmap memory` lines.
+A future regression is any return of the failed-wake signature or a retirement
+that drops the live set below the floor of 4.
+
+### Acceptance
+
+No `no bitmap memory` wake-failure loop at day peak; retirement is graceful,
+named, and bounded; fps stays in the measured target; the full-fleet climb
+holds art within the documented budget margin. Verified on hardware 2026-11-21.
