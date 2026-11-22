@@ -190,6 +190,10 @@ CURATED = [
      "Full human-decision list now lives in docs/APPROVALS.md (hub renders each open card below it). Browser items: (1) NOAA PD image-library sweep (~2 min, CloudFront blocks agents); (2) iNaturalist bottom-life candidates. Verdicts waiting on eyes: loft/turn loops, anthias tail-hue option, tang family route, achilles sail.",
      "",
      "docs/APPROVALS.md, docs/stories/creatures.md (LIFE-02), docs/stories/reef-and-water.md (REEF-07)"),
+    ("fish-art07", "FISH-ART-07 queen angelfish 'cyclops' — CLASS 1 (skin face art) confirmed; repaint candidate A/B awaits the human eye",
+     "Your TV report (eyes blend nose-on) measured: the queen skin paints a HUGE solid-gold iris disc; at nose-on yaw the two walls' discs fuse into one gold band with two dark holes across the nose midline — device scale onlyOneEye=true, gold span 0.92 of the head row, and the shipped turn2 f3/f4 cells carry it (wave-off A/B proves static art, not motion). Geometry REFUTED (pupil separation 0.52x head width, raycasts hit real pupil skin); moorish/raccoon merge too but their photos camouflage the eyes, so they stay. Repaint candidate (true thin ring + light tissue across the midline) is being measured through the same probe; when it lands this card grows an A/B fan — approve the candidate -> queen-only re-film + gate + legend follows; your deploy word stays yours.",
+     "FISH-ART-07-fan-display-combined.png FISH-ART-07-capsule-waveoff-3x.png FISH-ART-07-zoom-sheet-vs-photo.png FISH-ART-07-turn2-queen-shipped-4x.png",
+     "docs/stories/fish-anatomy-and-art.md §FISH-ART-07, docs/DECISION-LOG.md 2026-11-22 x2"),
 ]
 
 # tokens that live outside tools/webgl/shots: name -> token the resolver understands

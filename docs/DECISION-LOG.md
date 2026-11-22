@@ -3945,3 +3945,26 @@ behavior was changed — measurement closed the lane.
   0.14.1 + repo history). Server half had worked; the `preview` tool will be
   absent from agent sessions until a port lands — hub pages + `grab()` shots
   remain the evidence path. Package bytes kept on disk for a future port.
+
+## 2026-11-22 — FISH-ART-07 DIAGNOSED: class 1 (skin face art), mechanism fused-gold-iris-disc [orch review]
+
+- Diagnosis lane (sub-agent, slot D-orch, measure-only) returned; orchestrator
+  review: artifacts verified — probe `pilot/fish_face_yaw_probe.{js,py}`,
+  determinism byte-checked by eye (RUN_A sha == RUN_B sha,
+  `3276b45f…`), 21 shots on disk, BOARD row released, no server left running,
+  nothing committed by the lane. Key numbers re-read from measure-RUN_A.json
+  independently: queen yaw90 **device onlyOneEye=true, contrast 0.81**;
+  broadside yaw0 healthy (sep 0.84×head row, pupil 12.4 px); wave-off A/B kills
+  the tail-beat hypothesis; class 2 refuted at 0.52× separation + raycast hit
+  on real pupil skin; moorish/raccoon merge too but faithfully to their photos.
+  The capsule close-up is unmistakable: one gold band, two holes, wider than
+  the head row. **Verdict: class 1 confirmed — accepted.**
+- **FA07-R1 dispatched (repaint CANDIDATE only, early-evidence gate):** shrink
+  the gold disc to a true ring on light tissue + restore pale tissue across the
+  nose midline; contained-diff proof (changed-pixel bbox); candidate GLB regen
+  command recorded for reproducible promotion; A/B through the existing probe
+  with five numeric gates (yaw90 onlyOneEye->false, span 0.92-><=0.55, contrast
+  held, yaw0 drift <=5%, determinism x2). NO re-film, NO bake, NO legend, NO
+  promotion until the orchestrator approves the candidate fan; then the story's
+  chain runs (re-film queen -> fish_gate end-to-end -> fleet legend incl.
+  quarter-yaw crop -> deploy word stays human). CREDITS gets a CANDIDATE row.

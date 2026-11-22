@@ -438,9 +438,30 @@ the ramp. Anal origin and peduncle already match — do not touch.
 
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
-**Status:** OPEN — created 2026-11-21 from human report while witnessing the
-v0.25.30 deploy on the TV (queen angelfish back in the tank for the first
-time since the OOM fix, and its face failed the eye test).
+**Status:** DIAGNOSED 2026-11-22 (class 1 confirmed) — repaint candidate in
+work; candidate A/B needs human eyes before any re-film/legend/gate chain.
+
+**Diagnosis (sub-agent, slot D-orch, measure-only):** **Class 1 — the skin
+face art.** The eye artwork in `build/skins/queen_angelfish_v2_skin.png` is a
+huge solid-gold iris disc (source-photo law: small pupil + thin ring on light
+blue tissue). Nose-on, the two walls' discs project side-by-side and FUSE into
+one gold band with two dark pupil holes across the nose midline — the wave-off
+A/B (`uAmp=0`) proves it is static baked geometry+skin, not a tail-beat
+artifact; the shipped `turn2` f3/f4 cells carry it. Numbers
+(`pilot/measure-RUN_A.json`, RUN_B byte-identical; probe
+`pilot/fish_face_yaw_probe.{js,py}`): queen nose-on device-scale
+`onlyOneEye=true`, gold span 340/370 px head row (0.92), contrast 0.81.
+**Class 2 refuted:** projected pupil-centre separation nose-on is 0.52× head
+width, raycasts hit real pupil skin on correct walls — geometry does not push
+eyes together. **Class 3:** moorish/raccoon also merge nose-on at device
+scale, but their source photos camouflage the eyes in dark bands — faithful;
+only the queen's reference demands separation. Cheapest repair: repaint the
+queen skin eye zone (true ring + light tissue across the nose midline),
+re-film only queen, gate + legend at quarter-yaw.
+Evidence: `FISH-ART-07-fan-display-combined.png` (3-species yaw fan at device
+scale), `FISH-ART-07-capsule-waveoff-3x.png` (the fused gold band, wave off),
+`FISH-ART-07-zoom-sheet-vs-photo.png`, `FISH-ART-07-turn2-queen-shipped-4x.png`
+— **candidate eye review pending** (report: /tmp/opencode/fish-art-07/DIAGNOSIS.md).
 
 **Report (human, on-device):** from the front — i.e. when the fish angles
 toward camera on a turn arc — the queen angelfish's eyes blend together and it
