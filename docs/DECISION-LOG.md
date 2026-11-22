@@ -4379,3 +4379,43 @@ behavior was changed — measurement closed the lane.
   opt-in token would add friction to every standing-order deploy while closing
   a class the test-driver law covers better at its source. Revisit only if a
   second flow-exec incident occurs.
+
+## 2026-11-22 — LIFE-RUNTIME-PARK PLAN GATE: PASSED with 7 rulings; implementation slice dispatched [orch]
+
+- Plan accepted as measured (3/5 hand-listed eel holes inside deployed fg
+  rock, measured against v0.25.31 bytes; shared-art-set memory bug: 3.49 MiB
+  worst case vs 581 KiB shared; eel runtime ~80% built-and-dark). Placement
+  data = generated `images/creatures/manifest.json` via NEW
+  `creature_anchors.py` importing (never editing) `reef_anchors.py` — option C,
+  octopus-manifest precedent.
+- **(1) Sim-only debug variant witness: ACCEPTED**, incl. the release-build
+  grep guard (`creaturesEnabled` body must read `return false`;
+  signature-pinned-EXCUSED pattern). No device deploy in-slice — nothing new
+  to witness while the flag is false and row-10 substrate clause is open.
+- **(2) Night handling: (a) retract-at-night — APPROVED** on the
+  night-composite frame evidence. Moray inversion (nocturnal): DEFERRED —
+  the crevice role stays empty-emitting, so the moray never spawns and an
+  inversion path today is untestable code. Re-decide with the REEF-07-class
+  crevice clause.
+- **(3) Facing: per-anchor from day one** (manifest carries `facing`;
+  shared set holds both sheets; eel `_l` bytes already promoted — the ~0.23
+  MiB is the price of not shipping dead weight forever).
+- **(4) Moray promo: SPLIT.** LIFE-RUNTIME-PARK = code + eel data now.
+  LIFE-RUNTIME-PROMO = moray bytes + moray catalog row + manifest_build prose
+  together, gated on the humuhumu lane releasing images/ + package territory
+  (zip-collision law). No moray catalog row without its bytes — a contract
+  gate would go stale-red, which is the gate working, not a bug to design
+  around.
+- **(5) Retract visual: accept "disappear behind a sway"** for the runtime
+  row; a genuine half-retracted cell is a separate sheet slice, opened only if
+  the contact-strip evidence demands it.
+- **(6) `creatureHoles` deleted outright** — no stale-coord fallback (REEF-05
+  item-6 law, just re-proven by the measurements). Missing manifest = console
+  line + no creatures, which is identical to the flag-false state today.
+- **(7) Confirmed: every witness rebuilds `--sim` from the tree**
+  (`package.py --sim`), never the stale `tools/sim/web/aquarium.zip`.
+- Extra serialization directive: the lane authors the two new gates and makes
+  them PASS standalone FIRST, then wires the 2 check_all QUICK members last
+  (a fleet lane is mid-gate-chain; false-red economy), and the orchestrator
+  re-runs the quick suite at review. `artSetForCreature` is IMPLEMENTED (the
+  shared-set law the story always wanted), not deleted.
