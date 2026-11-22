@@ -4203,3 +4203,29 @@ behavior was changed — measurement closed the lane.
 - Pre-promotion baseline pinned for the deploy runbook: shipped-bytes gate
   sweep (floor/density/caustics) ALL PASS + 16-file sha list staged in
   /tmp/opencode/reef06{d,e}/ — so post-promotion red is unambiguously the art.
+
+## 2026-11-22 — TANG-01 PLAN GATE PASSED (orchestrator) + story correction [orch]
+
+- Human verdict row 4 = route (b) scan geometry; the measure-only PLAN returned
+  and I verified its load-bearing claims against the tree before approving:
+  convict maps to `convict_tang_v2` in main.js L411/519/550; disk sha d22b69e0
+  matches the manifest claim; REFERENCES.md proves our convict IS Acanthurus
+  triostegus (gratwicke CC BY 2.0) — the scan's OWN species. Spot-check of
+  live_measure.json matches the plan's table. Approved with one path
+  correction (lod_fish.py lives in tools/webgl/, not tools/fish-3d/).
+- Architecture adopted: rebuild the three tangs as photo-mask LOFTS governed by
+  the specimen laws (head-window follow, mouth-tip freeze, dorsal origin
+  0.14-0.16 / yellow 0.16-0.18, max depth 0.36-0.40, thickness ~0.40D). Species
+  authority: convict SPECIES-level, achilles GENUS-level, yellow LAW-LEVEL ONLY
+  (a literal Zebrasoma transplant from a 0.526-aspect specimen onto a 0.676
+  photo would be the wrong fish — flagged to the human on hub card
+  tang-01-plan). The no-photo-anchor root cause that stopped rounds 3/4 cannot
+  occur in a silhouette loft: every vertex has a texel by construction.
+- Story §Specimen measurement pass gets a correction annotation: the 11-21
+  convict row measured stale m1 bytes; re-measured on live v2 bytes.
+- TANG-01-S1 DISPATCHED (headless only): spec-table script, mask warps,
+  candidate loft GLBs (new filenames), GLB-stage gates 1/1b/1c/2 + snout gate +
+  specimen-overlay chart AFTER frames. NO films, NO shared-file writes
+  (fish_manifest.json / main.js / CREDITS.md stay untouched while the fleet lane
+  owns package territory; re-films queued behind it). Verdict chart shipped to
+  shots/tang01_head_profile_LIVE.png for the hub.

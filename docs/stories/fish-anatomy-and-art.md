@@ -414,6 +414,21 @@ in `tools/webgl/pilot/archive/tang_anatomy_2026-11-21/` (chart:
 | peduncle (min slice 70–90%) | 0.35 | 0.31 | 0.32 | 0.35 |
 | eye lateral bulge at | ~0.10 | — | — | — |
 
+> **Correction 2026-11-22 (TANG-01-PLAN, verified by the orchestrator against the
+> tree):** the CONVICT row above measured `build/gltf/convict_tang.glb` (m1 morph
+> bytes), but the live/bake geometry has since been the v2 AI sculpt — `main.js`
+> L411/L519/L550 map convict to `convict_tang_v2`, disk sha `d22b69e0…` confirmed.
+> Re-measured on the v2 bytes (`/tmp/opencode/tang-01/live_measure.json`): snout
+> 0.19/0.36/0.49/0.59/0.76 (accidentally near-law), dorsal origin still **0.24**.
+> Also: our convict IS *Acanthurus triostegus* (REFERENCES.md — gratwicke CC BY 2.0),
+> i.e. the scan's own species, so the UF:FISH:4456 transfer is species-level for it,
+> genus-level for achilles, and LAW-LEVEL ONLY for yellow (*Zebrasoma flavescens* —
+> a literal geometry transplant there would be the wrong fish: scan aspect 0.526 vs
+> photo 0.676). New headline from the same round: all three species' own photo
+> masks already satisfy the specimen snout law (convict's matches to <=0.01 all
+> five bands) — the pointiness lives in the sculpt, not our references. Chart at
+> studio camera angle: `shots/tang01_head_profile_LIVE.png` (hub card tang-01-plan).
+
 **Both indictments confirmed on numbers:**
 1. *Pointy snout*: the real fish blunts to ~58% of body depth by 8% L; yellow
    gets there at ~13%, achilles not until ~16%. Achilles is the worst wedge
