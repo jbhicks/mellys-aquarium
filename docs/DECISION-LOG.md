@@ -4251,3 +4251,42 @@ behavior was changed — measurement closed the lane.
   paragraph annotated with correction banners, hub card "spotfin-audit"
   rewritten, A/B frame shots/SPOTFIN-direct2d-AB.png (legacy loft / shipped /
   turn cells).
+
+## 2026-11-22 — REEF-06c art verdict PASSED + bytes PROMOTED (§REEF-06d steps 1-5) [orch]
+
+- **Art verdict (orchestrator, step 1):** PASS on `REEF-06c-HERO` (right wall
+  before/after, same instrument/day bucket — the rock_09 clone wall visibly
+  becomes a varied massif with the hero boulder closing the corner) and
+  `REEF-06c-DAY` (full day composite — continuous reef band, corals landed).
+  Remaining bg-band flatness is pre-existing shipped art, out of the candidate
+  table's reach — stays a future lane item, not a silent excuse.
+- **Promotion (steps 2-5):** sha-verified MINIMAL copy — only `mid_reef.png`
+  (23ccab68 -> 6b7f37db) + `manifest.json` changed; bg/fg/sand layers and all
+  sprite/instance/caustics/sway/night_tint blocks byte-identical. New mid_reef
+  geometry x101 y424 1176x239 (wider, lower-cropped wall). `reef_anchors.py
+  --write` AFTER the copy (no candidate mode, as measured): 14/14 anchors hit,
+  surface columns 1001 -> 1176/1280. Determinism RE-PIN recorded LOUDLY:
+  `determinism_check.py` now exits with the designed red (builder produces the
+  old 248x1003 collage band vs the 3D-baked 239x1176 wall) — the builder keeps
+  bit-reproducibility for every other layer; §REEF-02 clause (7) annotated.
+- **G2 re-pin (instrument honesty moment):** post-copy `floor_gate` FAILED G2
+  (112.77 vs pin 154.53 +/-4). Cross-instrument diagnosis instead of tuning:
+  the SAME OLD open-sand pixel population under the NEW art reads **155.43**
+  (inside the old band — the art darkens nothing), while the new arch undercuts
+  open ~40k genuinely-transparent pixels over inherently darker deep sand
+  (p50 108). A population shift by art verdict, not global darkening ->
+  CALIBRATION re-pinned to 112.77 with the proof measured into the code
+  comment. Post-re-pin sweep: density ALL PASS, floor_gate ALL PASS, caustics
+  ALL LAWS PASS (sweeps pinned at /tmp/opencode/reef06d/POST_PROMO_gates.txt).
+- CREDITS.md merged from the lane's staged PROVENANCE-append.json: 4 CC0 Poly
+  Haven boulders (namaqualand_boulder_04 hero, boulder_01, namaqualand_
+  boulder_06, rock_07) with per-asset author/page/date, gltf+bin+glb shas, and
+  the photogrammetry "prompt: none / model: none" policy line; intake GLB shas
+  re-verified against disk at merge time.
+- Lane report's honest disclosures kept on the record: interim 0.967 gate reads
+  were STALE pre-final files (forensics-proven); de-clone solved on placement
+  attempt 2/2; determinism x2 bit-identical across full bakes.
+- **Step 6 (build_version 31 -> package -> check_all --deploy -> deploy ->
+  witness) HELD** while the fleet lane owns package territory — the maomao
+  promotion rides the same package by plan, and zips from a lane-mid tree are
+  forbidden. Serialization law, not indecision.

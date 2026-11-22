@@ -30,11 +30,11 @@
   },
   "mid_reef": {
    "file": "mid_reef.png",
-   "x": 37,
-   "y": 470,
-   "w": 1003,
-   "h": 248,
-   "bytes": 994976,
+   "x": 101,
+   "y": 424,
+   "w": 1176,
+   "h": 239,
+   "bytes": 1124256,
    "first_fully_opaque_row": null
   },
   "fg_left": {

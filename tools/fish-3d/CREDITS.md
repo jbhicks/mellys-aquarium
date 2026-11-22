@@ -208,11 +208,24 @@ page), license read from the source page same-day.
 | `garden_eel_hassi_Zerpe_CC-BY2.jpg` (1832×1374, sha256 `734c2e3b…`) — head-on portrait: eye-ring + spot-pattern PIGMENT LAW reference (measured: neutral patterned skin (154,163,150), eye-ring (203,177,67)); BAKE-SAFE | [Commons: File:Spotted garden eel (Heteroconger hassi) (28487993518).jpg](https://commons.wikimedia.org/wiki/File:Spotted_garden_eel_(Heteroconger_hassi)_(28487993518).jpg) | CC BY 2.0 (API LicenseShortName, size == downloaded bytes) | 2026-11-20 | "Rickard Zerpe, CC BY 2.0, via Wikimedia Commons" |
 | `garden_eel_hassi_Sonse_CC-BY2.jpg` (4032×3024, sha256 `d3ee2bf0…`) — colony in situ, peek heights/spacing BEHAVIOR law; NOT a tone reference (actinic tank light; measured sand mean (151,168,223)); BAKE-SAFE | [Commons: File:Spotted Garden Eel, heteroconger hassi, Lisbon Oceanarium - 49707919707.jpg](https://commons.wikimedia.org/wiki/File:Spotted_Garden_Eel,_heteroconger_hassi,_Lisbon_Oceanarium_-_49707919707.jpg) | CC BY 2.0 (API LicenseShortName, size == downloaded bytes) | 2026-11-20 | "Sonse, CC BY 2.0, via Wikimedia Commons" |
 
-## 2026-11-20 — FLEET-01 magenta species: pink maomao film-source candidate (adoption)
+## 2026-11-20 — FLEET-01 magenta species: pink maomao film source (PROMOTED 2026-11-22)
+
+Candidate round (adoption) 2026-11-20, gates green; PROMOTED 2026-11-22 on the
+human word (APPROVALS row 15): cruise + v1-turn sheets installed at
+`images/fish/` (24f cruise r/l + 3-pose turn r/l, cell 110x48, v1-fallback law —
+no turn2 art) and registered in catalog/art table/manifest. Production bytes
+(sha256): `pink_maomao_r.png 963e26138df366be…557a1694`,
+`pink_maomao_l.png e4ab52c44bcfdcd0…251afb3d`,
+`turn_pink_maomao_r.png caf5215affc9e5f4…6fcda386`,
+`turn_pink_maomao_l.png d651de832da92a5e…b9afcba5441` (full shas in
+`tools/fish-3d/fish_manifest.json`; fleet legend + tank-stage evidence on the
+hub). Fleet legend re-verified against the adopted photo below: `_r` faces
+right (silhouette IoU 0.948 vs the mirrored lateral, eye-ring centroid at body
+frac 0.80), magenta census survives (sheet 22.1% vs photo 23.2% body px).
 
 | Asset | Source | License | Date | Credit line if shipped |
 |---|---|---|---|---|
-| `tools/fish-photo/src/maomao_longimanus_Gratwicke_CC-BY2.jpg` (3000×2000, 1104274 B == API size, sha256 `33db4988…`) — lateral, head left, black background; measured pigment law: mauve-pink body, magenta-family 15.7% of body px at mean RGB (178,109,124) | [Commons: File:Pink maomao Caprodon longimanus.jpg](https://commons.wikimedia.org/wiki/File:Pink_maomao_Caprodon_longimanus.jpg) — photograph by Brian Gratwicke | CC BY 2.0 (API LicenseShortName, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 | "Brian Gratwicke, CC BY 2.0, via Wikimedia Commons" |
+| `tools/fish-photo/src/maomao_longimanus_Gratwicke_CC-BY2.jpg` (3000×2000, 1104274 B == API size, sha256 `33db4988…`) — lateral, head left, black background; measured pigment law: mauve-pink body, magenta-family 15.7% of body px at mean RGB (178,109,124) | [Commons: File:Pink maomao Caprodon longimanus.jpg](https://commons.wikimedia.org/wiki/File:Pink_maomao_Caprodon_longimanus.jpg) — photograph by Brian Gratwicke | CC BY 2.0 (API LicenseShortName, size == downloaded bytes, verified 2026-11-20) | 2026-11-20 (candidate) / 2026-11-22 (promoted) | "Brian Gratwicke, CC BY 2.0, via Wikimedia Commons" |
 
 ## 2026-11-20 — LIFE-02 source intake: giant moray reference (adoption)
 
@@ -264,3 +277,22 @@ page), license read from the source page same-day.
   unit meters, single mesh, normals + UVs, no textures.
   Sibling media: 000775900 (source photo series), 000775904 (highpoly mesh) —
   not downloaded (photo/textures come from live references per pipeline law).
+
+## REEF-06c right-wall boulders (Poly Haven CC0, promoted 2026-11-22)
+
+Provenance merged from the lane's staged record
+(`/tmp/opencode/reef06c/PROVENANCE-append.json`; source metadata verbatim from
+`/tmp/opencode/reef06a/PROVENANCE.json`, Poly Haven assets API fetch,
+REEF-06a-P1). All CC0 per https://polyhaven.com/license (library-level policy +
+per-asset page/author/date below). AI/scan policy note: photogrammetry scans,
+**no prompt, no model** — `prompt: none`, `model: none`. GLB conversions made
+locally with trimesh (.gltf+sidecar .bin -> single .glb, textures embedded); no
+geometry, UV, or texture resampling beyond glTF packaging. Git-ignored like the
+fish GLBs; intake SHAs below pin the exact bytes baked into `mid_reef.png`.
+
+| asset | role in REEF-06c candidate (promoted) | author / page / published | intake GLB sha256 (source gltf / bin) |
+|---|---|---|---|
+| `namaqualand_boulder_04` | hero boulder (`mid_boulder04`, x27 z−15.5 h6.5 yaw1.2, base y −14.16) | Jenelle van Heerden — [polyhaven.com/a/namaqualand_boulder_04](https://polyhaven.com/a/namaqualand_boulder_04) — 2024-10-08 | `7a22513b…f8123a` (gltf `04c858a3…192078`, bin `99ba28dd…85318a`) |
+| `boulder_01` | right-wall de-clone rock (replaces rock_09 clone 1013) | Rico Cilliers — [polyhaven.com/a/boulder_01](https://polyhaven.com/a/boulder_01) — 2024-02-06 | `cb1c3c45…0cc640` (gltf `51487934…4019e92`, bin `7f5b0650…db4232d7`) |
+| `namaqualand_boulder_06` | right-wall de-clone boulder (replaces rock_09 clone 1016) | Greg Zaal & Jenelle van Heerden — [polyhaven.com/a/namaqualand_boulder_06](https://polyhaven.com/a/namaqualand_boulder_06) — 2024-10-08 | `8abf569a…d3734e` (gltf `4331febb…6d49db`, bin `c74e1f84…ac5e08f3`) |
+| `rock_07` | right-wall de-clone rock (replaces rock_09 clone 1020) | Jenelle van Heerden — [polyhaven.com/a/rock_07](https://polyhaven.com/a/rock_07) — 2024-02-06 | `38014ade…5e3952` (gltf `efcc2dca…36b6e6`, bin `e4a532a6…cd39369e7e`) |

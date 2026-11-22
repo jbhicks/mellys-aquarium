@@ -44,7 +44,11 @@ rather than merely a smaller reef.
 **Priority/status:** M2 / Ready; depends on REEF-01 geometry. DETERMINISM
 CLAUSE (7) CLOSED 2026-11-20 by measurement: baseline `build_scene.py`
 reproduces the committed `images/scenery/mid_reef.png` (sha `23ccab68…`,
-post-v0.25.27) BIT-IDENTICALLY, and two consecutive builds are bit-identical
+post-v0.25.27) BIT-IDENTICALLY, **(lineage SUPERSEDED for mid_reef only
+2026-11-22 by §REEF-06d: the layer is now the REEF-06c 3D-baked wall, sha
+`6b7f37db…`, bake-determinism proven x2 bit-identical by the lane; the builder
+keeps its own bit-reproducibility for every other layer — loud re-pin, not a
+quiet break)**, and two consecutive builds are bit-identical
 (seeds pinned per plant, compositing clamped). The clause's baseline sha
 `16da1685…` is the pre-v0.25.27 value — the promotion it named as blocked
 already shipped (`821e2c4`), and reproducibility holds at the current bytes.
@@ -384,8 +388,30 @@ screen x≈24 world vs table x=4 and is tiny (possibly near-culled).
 
 ### REEF-06c — right-wall authoring on honest bytes (2026-11-22)
 
-**Priority/status:** M2 / DISPATCHED (slot `E-orch-reef`) — compose the fix for
-the ONE standing defect: boulder_04 hero at base y −14.16 (REEF-06b sweep
+**Priority/status:** M2 / **COMPLETE 2026-11-22 — art verdict PASSED, bytes
+promoted via §REEF-06d the same night.** Lane result (slot `E-orch-reef`): the
+standing C1 defect is dissolved on honest bytes — mid band went from 3 clone
+pairs (0.919/0.932/0.943) + a 5-member cluster to **0 pairs, 0 clusters, worst
+silhouette IoU 0.829** across 16 bodies; C2 0.648/0.109 PASS (up from
+0.6323/0.0971); G2 p50 155.43 in law; determinism x2 BIT-IDENTICAL across two
+full bakes (stricter than the 06b jitter tolerance). (a) hero `mid_boulder04`
+placed at x27 z−15.5 h6.5 yaw1.2 base y −14.16, reproducing the 06b-recommended
+m_up10 frame (31.8% visible, hidden-behind-fg 0.682); (b) clones 1013/1016/1020
+replaced by vetted CC0 boulders (boulder_01 / namaqualand_boulder_06 / rock_07,
+long-axis-broadside yaw), 1017 stays the sole rock_09 — solved on placement
+attempt 2/2, cap respected; (c) all 6 mid colonies LANDED on measured pillar
+tops (ID-pass gap ≤1 px, seats from exact `computeBoundingBox` boxes); (d) the
+`mid_stag` x anomaly was the INSTRUMENT — `normalizeCoral()` double-applied the
+staghorn GLB's `Sketchfab_model` wrapper (same class as `refine_coral.py`'s
+2026-11-16 fix); baked-into-mesh + re-parent to root, mid_stag now projects at
+its authored position. Honest disclosure kept from the lane report: two interim
+gate reads showed a 0.967 pair + clusters — forensics proved those were STALE
+pre-final layer files, and every number above recomputed from a re-split of the
+current passes, agreeing across both split instruments and both bake duplicates.
+Remaining bg_reef shipped-art clusters (worst 0.835) + the C3 shadow-coverage
+no-verdict are pre-existing and out of the candidate table's reach (future
+lane). Evidence: `shots/REEF-06c-{HERO,DAY}.png`, gate JSONs
+`/tmp/opencode/reef06c/`. Composed the fix for the ONE standing defect: boulder_04 hero at base y −14.16 (REEF-06b sweep
 rec) + de-clone the C1 wall (rock_09 clones 1013/1016/1017/1020 broken up with
 the vetted CC0 boulder variety) + land the 5 floating hero corals + resolve the
 `mid_stag` x anomaly. Deliverables: corrected candidate bake table, honest
@@ -410,7 +436,24 @@ rewritten hub strips, and a DECISION-LOG history correction.
 
 ### REEF-06d — promotion + device deploy runbook (2026-11-22, human standing order)
 
-**Priority/status:** M2 / QUEUED behind REEF-06c. Human standing order
+**Priority/status:** M2 / **EXECUTING 2026-11-22 — steps 1-5 COMPLETE tonight,
+step 6 (package/deploy) HELD** while the fleet lane owns package territory
+(maomao promotion is in the same package). Done: art verdict on
+`REEF-06c-{HERO,DAY}` vs `REEF-06b-BASELINE` (PASS — clone wall became a varied
+massif, hero closes the corner, continuous band); step 2 copy verified minimal
+by sha — ONLY `mid_reef.png` (23ccab68->6b7f37db) + `manifest.json` differ,
+bg/fg/sand byte-identical, sprites/instances/caustics/sway/night_tint blocks
+identical, geometry x101 y424 1176x239; step 3 anchors re-derived AFTER the
+copy — `reef_anchors.py --write` + `--check` = 14/14 hit, 1176/1280 surface
+columns (was 1001); step 4 determinism re-pin recorded (see §REEF-02 note);
+step 5 shipped-bytes gates: density ALL PASS + caustics ALL LAWS PASS on the
+new bytes, floor_gate G2 needed the documented RE-PIN (154.53 -> 112.77, code
+comment + DECISION-LOG: NEW art on the OLD open-sand population reads 155.43 —
+inside the old band, so the sand did not darken; the ~40k newly-open pixels are
+the arch undercuts exposing inherently darker deep-sand, p50 108 — a population
+shift by art verdict, not a regression). CREDITS merged from the lane's staged
+PROVENANCE (4 CC0 Poly Haven boulders, per-asset author/page/date + intake GLB
+shas re-verified against disk). Then step 6 when the fleet slot frees. Human standing order
 2026-11-22 (DECISION-LOG): **deploy after major features**, with the
 bottom/rocks/coral changes named as the priority payload, then refine the
 sticker look further. When REEF-06c returns its corrected candidate

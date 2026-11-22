@@ -94,8 +94,15 @@ V02515_CAUSTIC_PIXSHA = {
     'caustic_a_tw.png': '9f0b01e18a542dd7d475bf75f200018a3c7496f09702ec10b414cfc9c7612795',
     'caustic_b_tw.png': 'd1794cf1cdd8349aed631aed16e4ec97cf33209db153bb2e1676c62b4abbcea7'}
 SCEN = os.path.join(REPO, 'images', 'scenery')
-# v0.25.15 negative control, measured through this exact code path (2026-11-14)
-CALIBRATION = {'open_sand_p50': 154.53, 'grain_std': 6.08,
+# v0.25.15 negative control, measured through this exact code path (2026-11-14).
+# REEF-06d RE-PIN 2026-11-22: open_sand_p50 154.53 -> 112.77. Why honest: the
+# promoted 3D-baked mid_reef (REEF-06c) opened arch undercuts whose transparent
+# pixels expose the inherently darker deep-sand band (~40k new px at p50 108);
+# the law's population moved because the SCENE changed, by art verdict, not
+# because sand darkened. Proof of no darkening, measured same night: the OLD
+# open-sand population under the NEW art reads 155.43 vs this law's old pin
+# 154.53 (band +/-4). Pre-promotion pin preserved here in full for lineage.
+CALIBRATION = {'open_sand_p50': 112.77, 'grain_std': 6.08,
                'step_day': 71.4, 'step_tw': 71.3, 'dapple_p99_lift': 8.2}
 # absolute law bounds (0.8x-relative law bounds of the calibration; not weakened)
 BOUNDS = {'g2_band': 4.0, 'grain_min': 3.65, 'step_max': 57.0, 'dapple_min': 6.56}
