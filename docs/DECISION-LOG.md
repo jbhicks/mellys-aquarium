@@ -4419,3 +4419,35 @@ behavior was changed — measurement closed the lane.
   (a fleet lane is mid-gate-chain; false-red economy), and the orchestrator
   re-runs the quick suite at review. `artSetForCreature` is IMPLEMENTED (the
   shared-set law the story always wanted), not deleted.
+
+## 2026-11-22 — strixite crash takes out all 5 live lanes; recovery = 3 finish-briefs, cap at 3 [orch]
+
+- **Event:** the local model server (`strixite`, Qwen) died mid-load and was
+  back up ~3 min later (docker `unless-stopped`; container "Up 3 min", last
+  log = a healthy prompt-cache-hit prefill, no clean shutdown line — same
+  silent-death signature as the 11-19 SIGSEGV; `coredumpctl` also shows a
+  11-21 23:45 `strix_server` SIGABRT, unanalyzed). All five running lanes
+  errored at once with ECONNREFUSED/ECONNRESET — the documented failure
+  class, now caused, not guessed: the queue had reached 5-6 deep
+  (`--total-slots 1`: five lanes + orchestrator = a serial model tier).
+- **Zero data loss expected:** all lane work-products live on disk (working
+  tree sheets, /tmp/opencode/ evidence dirs), and lanes resume in their OWN
+  sessions (parked K/V = cheap reattach per server logs).
+- **Recovery:** the two most-advanced lanes resumed with NARROW FINISH
+  BRIEFS — HUMUHUMU-REFILM (film done in-tree: gate chain + PRE/POST strip
+  + legend only) and TANG-01-S1 (candidates on disk: leveled-mask `nose_right:false`
+  diagnosis + INK lineage summary + convict/yellow build-if-cheap +
+  REPORT-S1 only). REEF-06e resumed for lever 4 (its own probe script bug)
+  + consolidated gate table + report. HELD for now: creatures-runtime impl
+  (empty footprint, nothing lost) and promote.py tank-N/A law (tooling,
+  unblocked either way) — they get dispatched as lanes report, keeping <=3
+  concurrent.
+- **Orchestration law adopted (was a pending question to the human):** cap
+  live implementation lanes at 3 on the single-slot server. Evidence, not
+  taste: a sampled request spent 387 s of 397 s in queue; multi-minute
+  first-token waits are what the client timeouts call dead sockets. Crashes
+  are server bugs, but queue depth is ours, and deep queues maximize the
+  blast radius of every crash.
+- Forensics owed (human/system, pre-existing): the `sudo-strixite-coredump-
+  backtrace.sh` run from the 11-19 incident is still unexecuted; the new
+  SIGABRT core strengthens the case.
