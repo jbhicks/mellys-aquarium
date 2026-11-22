@@ -4321,3 +4321,27 @@ behavior was changed — measurement closed the lane.
   package EXECUTED, 16 DISPATCHED (humuhumu re-film lane launching now).
   Next under the order: REEF-06e sticker-refinement against the deployed
   composition (dispatching now), then TANG-01 re-films when S1's candidates land.
+
+## 2026-11-22 — TANG-01-S1 mid-run rulings: scan-vs-photo collision resolved to SPECIMEN authority (gate never pauses) [orch]
+
+- Checkpoint from the headless lane: spec table frozen green (specimen rows
+  reproduce the archive exactly; scan orient claim VERIFIED, not trusted);
+  achilles candidate 1 built; **f6 snout-gate red = a real law collision**,
+  root-caused by measurement: the reference photo is pitched ~10 degrees, and
+  its head-wall column-span overstates the specimen ramp by ~0.24H at 5-10% L.
+- Ruling A (geometry authority): under the human's route-(b) decision the
+  specimen governs where photo and scan PROVABLY disagree. Sequence: (1) re-judge
+  law-A f6 against the pitch-leveled mask (law unchanged, reference INPUT
+  corrected — same class as the G2 population re-pin, recorded in numbers);
+  (2) if still red, ship the scan-correct head under a documented waiver for
+  orchestrator + human review at legend stage; (3) never shape the head to the
+  raw tilted photo — that re-imports the defect route (b) was funded to kill.
+- Ruling B (INK topology): NOT a recalibration — measure the SAME probe on the
+  old production bytes first. Same reading -> law floor never applied to this
+  species' skin; log the per-species expectation, law untouched. Candidate-only
+  delta -> UV/loft build defect, report the delta map, do not tune the probe.
+- Ruling C (dorsal-origin offsets): report-only; the §2b spec table stays frozen
+  law (it is the approved target set).
+- Partial-green discipline: the checkpoint reports what's green (spec table,
+  orient, finattr, topology-minus-ink, negative controls firing) — a real
+  finding, not a failure. Correction-loop cap still two attempts/species.
