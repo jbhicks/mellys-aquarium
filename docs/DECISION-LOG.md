@@ -3968,3 +3968,21 @@ behavior was changed — measurement closed the lane.
   promotion until the orchestrator approves the candidate fan; then the story's
   chain runs (re-film queen -> fish_gate end-to-end -> fleet legend incl.
   quarter-yaw crop -> deploy word stays human). CREDITS gets a CANDIDATE row.
+
+## 2026-11-22 — HUMAN ROW-19 ANSWER + REEF-06a intake lane opened [orch]
+
+- Human docs commit `9f19a60` answered APPROVALS row 19 ("fetch + vet CC0
+  boulders"), restored REEF-06a/05/06/FISH-MOVE-05/FISH-ART-07/ROKU-05 to the
+  story index, gave BAKE-04 the standing fleet-legend gate (quarter-yaw eye
+  crop for face changes — adopted into the FISH-ART-07 chain), and closed
+  ROKU-05 (the v0.25.30 budget story). Orchestrator struck row 19 to ANSWERED
+  and retitled the hub card; nothing else in the human's commit touched.
+- **REEF-06a-P1 dispatched** (sub-agent slot `E-orch-reef`): Poly Haven CC0
+  boulder candidates -> download + OFFLINE trimesh pre-vet only (watertight,
+  component count, plan/height slab law, shard-cloud rejection, map inventory,
+  silhouette-family proxy vs rock_09), deterministic double-run, PROVENANCE
+  sidecar for the orchestrator to merge into CREDITS.md. Deliberately
+  file-disjoint from the concurrent FA07-R1 skin lane (no CREDITS.md, no
+  fish assets, no browser — one studio session per tree, already in use).
+  Green shortlist returns for orchestrator review; studio hero-frame
+  (early-evidence gate) is the NEXT slice, not this one.
