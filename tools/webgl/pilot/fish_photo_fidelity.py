@@ -49,7 +49,7 @@ CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_i
            'humuhumu', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
            'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse',
            'milletseed_butterfly',
-           'pyramid_butterfly']
+           'pyramid_butterfly', 'pink_maomao']
 # species whose art legitimately has no photo in this repo (borrowed skins, or a
 # subject photographed elsewhere) - listed, not silently skipped
 # 2026-11-10 correction: cleaner_wrasse's entry here was STALE - tools/fish-photo/src/cleaner_wrasse.jpg

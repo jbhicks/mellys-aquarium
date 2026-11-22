@@ -75,9 +75,19 @@ def fin_coverage(path):
 
 
 def uniform_wiring():
-    """(declared, unwired) from main.js's injectFishShader."""
-    src = open(os.path.join(ROOT, 'tools', 'webgl', 'main.js'),
-               encoding='utf-8').read()
+    """(declared, unwired) from injectFishShader's GLSL. LIVES IN fish-shader.js
+    since the 2026-11-21 carve (64bb3a0, GLSL byte-identical move out of
+    main.js); main.js stays the fallback so the probe keeps failing LOUDLY if
+    the definition vanishes from both."""
+    src = None
+    for f in (('tools', 'webgl', 'fish-shader.js'), ('tools', 'webgl', 'main.js')):
+        p = os.path.join(ROOT, *f)
+        if os.path.exists(p) and 'function injectFishShader' in open(
+                p, encoding='utf-8').read():
+            src = open(p, encoding='utf-8').read()
+            break
+    if src is None:
+        return None, None
     i0 = src.find('function injectFishShader')
     i1 = src.find('function fishMaterial')
     if i0 < 0 or i1 < 0:

@@ -1208,6 +1208,59 @@
     }
    }
   },
+  "pink_maomao": {
+   "cell": [
+    110,
+    48
+   ],
+   "class": "2d-photo-route",
+   "filmed_ids": {},
+   "provenance": {
+    "card": {
+     "file": "tools/fish-photo/cut/pink_maomao.png",
+     "md5": "4a92d63836c9d155132f54fda3a3f066"
+    },
+    "params": {
+     "fill_holes": true,
+     "frames": 24,
+     "grade": 1.0
+    },
+    "state": "attested",
+    "tool": "tools/fish-photo/swim.py"
+   },
+   "sheets": {
+    "l": {
+     "file": "images/fish/pink_maomao_l.png",
+     "sha256": "e4ab52c44bcfdcd08d87b94042c8ec152741535aa5f55f8d40e28267251afb3d"
+    },
+    "r": {
+     "file": "images/fish/pink_maomao_r.png",
+     "sha256": "963e26138df366be3394b2cea2648e9c78a3951abb565a72b2466879557a1694"
+    },
+    "turn_l": {
+     "file": "images/fish/turn_pink_maomao_l.png",
+     "sha256": "d651de832da92a5efd6af2ec768e051eb996df698f3d23a2d5212b9afcba5441"
+    },
+    "turn_r": {
+     "file": "images/fish/turn_pink_maomao_r.png",
+     "sha256": "caf5215affc9e5f42212b0824325c6b38002a6c7feea832a5e32ec966fcda386"
+    }
+   },
+   "turn": {
+    "v1": {
+     "cell": [
+      110,
+      48
+     ],
+     "frames": 3,
+     "yaw_deg": [
+      28.0,
+      58.0,
+      85.0
+     ]
+    }
+   }
+  },
   "pyramid_butterfly": {
    "cell": [
     105,
@@ -1763,7 +1816,7 @@
    }
   }
  },
- "generated": "2026-11-21T10:26:43+00:00",
+ "generated": "2026-11-22T09:41:24+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

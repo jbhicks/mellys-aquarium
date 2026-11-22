@@ -53,7 +53,8 @@ ROUND_REVIEWED = ('spotfin', 'hawaiian_sergeant', 'green_chromis', 'garibaldi_da
                   'yellow_tang', 'convict_tang', 'achilles_tang', 'humuhumu', 'parrotfish',
                   'moorish_idol', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
                   'anthias', 'stripebelly_puffer', 'cleaner_wrasse',
-                  'milletseed_butterfly', 'pyramid_butterfly')  # v0.25.24 re-cut + 2026-11-16 new species + v0.25.28 luminance-preserving color-grade round
+                  'milletseed_butterfly', 'pyramid_butterfly',
+                  'pink_maomao')  # v0.25.24 re-cut + 2026-11-16 new species + v0.25.28 luminance-preserving color-grade round; pink_maomao promoted 2026-11-22 (direct-2D, v1-fallback art: no turn2 sheet - one appearing for it is a leak)
 CELLS = 5
 OPAQUE = 64          # alpha above this is content
 LOW = 64             # alpha at/below this is transparent for flood/hole laws

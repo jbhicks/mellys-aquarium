@@ -27,6 +27,7 @@ function fishArtTable() as object
         mandarin_fish: { fw: 80, fh: 57 },
         queen_angelfish: { fw: 120, fh: 76 },
         pacific_blue_tang: { fw: 110, fh: 62 },
-        stripebelly_puffer: { fw: 120, fh: 60 }
+        stripebelly_puffer: { fw: 120, fh: 60 },
+        pink_maomao: { fw: 110, fh: 48 }
     }
 end function

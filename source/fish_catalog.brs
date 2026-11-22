@@ -110,7 +110,14 @@ function fishCatalog() as object
         { name: "pacific blue tang", file: "pacific_blue_tang", group: [2, 4], speed: [38, 58], weight: 11,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.55, school: 0.4, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
         { name: "puffer", file: "stripebelly_puffer", group: [1, 1], speed: [20, 32], weight: 7, bottom: true, night: true,
-          size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" }
+          size: 2, threat: 0.0, dash: false, prey: false, aggr: 0.1, bold: 1.0, school: 0.0, band: [0.55, 0.84], curious: 0.7, diet: "carnivore (toxic; ignored by predators)" },
+        ' Pink maomao 2026-11-22 (FLEET-01 magenta census closer, human promote
+        ' word): Caprodon longimanus, anthiid body plan - lawful neighbour of the
+        ' shipped lyretail anthias (family Anthiadidae). Diurnal water-column
+        ' planktivore, schooling over structure; direct-2D photo-route art
+        ' (Gratwicke CC BY 2.0, DECISION-LOG 2026-11-20 adoption ruling).
+        { name: "pink maomao", file: "pink_maomao", group: [3, 6], speed: [42, 66], weight: 8,
+          size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.3, school: 0.85, band: [0.12, 0.60], curious: 0.2, diet: "planktivore" }
     ]
 end function
 
@@ -118,7 +125,7 @@ end function
 ' Live species at once (each has one art set; retiring sets linger only
 ' until their last fish swims off).
 function maxLiveSpecies() as integer
-    return 23
+    return 24
 end function
 
 ' Fleet-art bitmap budget (bytes), not a species count. Measured on-device
