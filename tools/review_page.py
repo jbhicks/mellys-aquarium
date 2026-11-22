@@ -139,7 +139,7 @@ CURATED = [
      "The console watcher set up after the freeze report caught it in the act: from 08:48 the live v0.25.29 instance runs a permanent failure loop — `no bitmap memory`, then `FAILED to load` on parrotfish and queen_angelfish, ~every 2 min all day (46 FAILED wakes by mid-morning). fps held ~59.9 (the v0.25.29 alloc guards fail gracefully), but those two species simply are not in the tank during the day peak. Measured wall: allocations fail once fleet art sits at 51-52 MiB with a wake transient on top, while the OS still reports 467 MiB free — the ceiling is the channel's bitmap heap, so the OS memory warning NEVER fires and the existing LOW-MEMORY shed handler never runs. The count cap (23 species x ~2.6 MiB avg set) can't trip before the wall (artDrops stayed 0 — retirement is never asked to happen). Fix (candidate, green on quick suite + brs-node boot + forced-low-budget functional test on the engine): artBudgetBytes() = 40 MiB on fish art; over budget, the OLDEST species retires gracefully — one retirement per activation, floor 4 live, re-wake guard so a draining species is never rebuilt while its old set still counts. This is also the leading suspect mechanism for the earlier 'frozen' sighting — an instance walking the same wall. Post-deploy witness: dawn-to-day peak with artDrops>0, 'over budget' retire lines, and zero 'no bitmap memory'.",
      "oom_wall_chart.png",
      "DECISION-LOG 2026-11-21 (device OOM wall + v0.25.30 candidate), docs/CURRENT-STATE.md device table, docs/APPROVALS.md row 1"),
-    ("reef06-iterations", "REEF-06 CORRECTED (REEF-06b): the instrument had stored every pass UPSIDE-DOWN — C2/C3/G2 convictions were VOID; honest table = ONE real defect (C1 rock_09 clone wall); red-route-1 exonerated; corrected shots below",
+    ("reef06-iterations", "REEF-06b CLOSED: instrument had stored every bake pass UPSIDE-DOWN — C2/C3/G2 convictions were VOID; honest table = ONE real defect (C1 rock_09 clone wall); red-route-1 exonerated; corrected shots below",
       "History: three bake routes measured RED on 2026-11-21 (the old strip at bottom is from that flipped era, kept for the record only). The instrument fix + re-adjudication says: C2 mid<-fg 0.097 PASSES (was 0.046 FAIL); C3 NO-VERDICT (was orphaned-shadow FAIL); G2 151.16 PASSES (was 144.97). The committed candidate-C table was ONE defect from green all along: the C1 wall of rock_09 clones (pairs 0.919-0.943, confirmed on honest bytes; ID-forensics name the clone owners). Red-route-1 re-run on honest bytes PASSES (C2 0.179, no new C1 repeat, G2 bit-identical) — the 'vocabulary exhausted' conviction was the mirror, not the reef. Blast radius proven: shipped images/scenery shas identical before/after the fix; determinism holds on geometry (color jitter 0.018% texture-settle, gate numbers identical). Honest passes promoted over composed_c/ (void mirrored set preserved as composed_c.pre06b_void). New first-true-view defects: 5/6 mid-band hero corals float 86-128 px off pillar tops; mid_stag renders at wrong x. REEF-06c authoring dispatched: boulder_04 hero at the recommended base (-14.16: C2 0.115 PASS, G2 bit-identical, zero new C1, crown visible) + wall de-clone + float fixes.",
       "REEF-06b-BASELINE.png REEF-06b-C1WALL.png REEF-06b-BOULDER04.png shots/C-reef06-candidateC-iterations.png",
       "docs/stories/reef-and-water.md REEF-06b/06c, docs/DECISION-LOG.md 2026-11-22 x3, /tmp/opencode/reef06b/SUMMARY.json"),
@@ -211,7 +211,7 @@ CURATED = [
      "Route 1 shipped repo-side: the runtime now never PRESENTS the queen's fused-nose cells (cap 45 deg, pyawPose parks included; moorish/raccoon stay uncapped — photo-faithful). Witness: 511 capped flips with ZERO fused-cell presentations, flips complete on the 45-deg mirror seam, fused exposure 255.6->0 ms per turnaround, pacing law PASS, zero engine errors; flag-off control byte-reproduces PRE. Human-eye frames below: PRE max-nose = fused cyclops; CAPPED 45-deg = two-eye read; the seam is a 1-frame apparent 90-deg step, SMALLER than the 180-deg flash every other fish already ships. YOUR CALL (row 20): (a) review the filmstrips and decide whether to FUND ROUTE 2 (model/UV eye re-anchor — the true anatomy fix; you chose 'fund after R3 evidence' — the evidence is now on this card); (b) none — deploy is now a STANDING ORDER (row 21, 11-22): this cap ships with the reef package on the next gated deploy, no per-feature word needed. Route-3 (accept) stays rejected by the photo.",
      "max-nose-PRE90-vs-CAP45.png strip-queen-turn-PRE.png strip-queen-turn-CAP.png FISH-ART-07R-step0-yaw90-cyclops-2x.png",
      "docs/APPROVALS.md row 20, docs/stories/fish-anatomy-and-art.md §FISH-ART-07, /tmp/opencode/fish-art-07/R3/REPORT-R3.md, docs/DECISION-LOG.md 2026-11-22"),
-    ("reef06a-intake", "REEF-06a COMPLETE: boulder_04 CLEAN source + sweep-optimized placement (base y -14.16) — ready for REEF-06c authoring",
+    ("reef06a-intake", "REEF-06a COMPLETE: boulder_04 CLEAN source + sweep-optimized placement (base y -14.16)",
       "Full chain done: 10 Poly Haven CC0 boulders pre-vetted offline (6 pass the closed-body/slab/shard laws; the slab law independently re-flags rock_09's own 4.40 pathology), hero-frame measured, then the REEF-06b sweep at x27 z-15.5 yaw1.2 found the honest optimum: base y=-14.16 keeps a visible warm crown closing the right corner, C2 0.115 PASS, G2 151.16 bit-identical, ZERO new C1 repeats, max IoU 0.696 (clone line 0.90). The P2 stored frame was genuinely red (0.043 + a 0.873 brain-coral silhouette hit) — real, not instrument-shadowed. Authoring (REEF-06c) composes: hero boulder_04 + fix the C1 clone wall + land the 5 floating hero corals + mid_stag x anomaly. Provenance sidecar staged; CREDITS merge at promotion.",
       "REEF-06a-boulder04-HERO.png REEF-06b-BOULDER04.png",
       "tools/webgl/pilot/boulder_intake_report.json, docs/stories/reef-and-water.md §REEF-06a/06b/06c, docs/DECISION-LOG.md 2026-11-22"),
@@ -352,11 +352,22 @@ def build_verify(entries):
             man[k.strip()] = v.strip()
     ver = f'{man.get("major_version")}.{man.get("minor_version")}.{man.get("build_version")}'
     zp = REPO / "dist" / "aquarium.zip"
+    # The zip IS the deployed artifact only when its sha matches what the last
+    # on-device witness identity-MATCHed (update this constant at each witnessed
+    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.31, 11-22.
+    DEPLOYED_SHA = "6da534211118be5fe9a3af38f7a569aa1b762383c8bea10d4e0bf26d552ecf12"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        deploy = (f'<li>deployed build v0.25.30 (row 1 closed, witnessed 11-21): <a href="/dist/aquarium.zip">aquarium.zip</a> '
-                  f'v{ver} — {zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> '
-                  f'(exact bytes the ROKU-01 gate verified green; download + <code>sha256sum</code> to confirm)</li>')
+        if sha == DEPLOYED_SHA:
+            deploy = (f'<li>DEPLOYED + WITNESSED build <b>v0.25.31</b> (standing order 11-22; identity MATCH '
+                      f'on device, runtime line v0.25.31): <a href="/dist/aquarium.zip">aquarium.zip</a> '
+                      f'{zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> — REEF-06c wall + queen yaw cap '
+                      f'+ maomao (exact bytes the ROKU-01 gate verified green; download + <code>sha256sum</code> '
+                      f'to confirm)</li>')
+        else:
+            deploy = (f'<li>deployed build: v0.25.31 (zip <b>rebuilt since</b>, sha {sha[:12]}… != witnessed '
+                      f'6da53421…) — <a href="/dist/aquarium.zip">current candidate zip</a> v{ver}, '
+                      f'{zp.stat().st_size:,} B</li>')
     else:
         deploy = f'<li>deploy candidate: <b>not built on this tree</b> — run <code>.venv/bin/python tools/package.py</code> (version would be v{ver})</li>'
     arts = []
