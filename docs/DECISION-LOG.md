@@ -3986,3 +3986,45 @@ behavior was changed — measurement closed the lane.
   fish assets, no browser — one studio session per tree, already in use).
   Green shortlist returns for orchestrator review; studio hero-frame
   (early-evidence gate) is the NEXT slice, not this one.
+
+## 2026-11-22 — REEF-06a-P1 GREEN (CC0 boulder intake) + FA07-R1 repaint MEASURED FAILURE [orch]
+
+- **REEF-06a-P1 complete** (sub-agent slot `E-orch-reef`, released). Offline
+  pre-vet of Poly Haven CC0 boulders; 10 downloaded, 6 PASS the closed-body +
+  slab (plan/height<=~2.2) + shard-cloud laws, 4 REJECT slab. The slab law
+  **validated against repo truth**: it independently re-flags rock_09's own
+  pathological 4.40 plan/height (and corrects BOARD's stale "12.4k" memory —
+  the production rock_09 the loader uses is 74,496 faces in 2 welded open-patch
+  shells; the laws were calibrated on those real bytes). Determinism: two runs
+  byte-identical, report sha `b920b452…` (orchestrator re-verified). C1
+  silhouette proxy 0.54-0.79 vs rock_09, none near the 0.90 clone line.
+  Recommendation: `namaqualand_boulder_04` (aspect 1.33, most boulder-like,
+  furthest from rock_09, brown Karoo granite vs green porous) → `boulder_01` →
+  `namaqualand_boulder_06`. Artifacts: intake tree
+  `tools/webgl/assets/reef/intake/<asset>/` (git-ignored, 59 MB, .gltf+bin+1k
+  maps+meta), tools `pilot/boulder_intake{_fetch,}.py`, report
+  `pilot/boulder_intake_report.json`, provenance sidecar
+  /tmp/opencode/reef06a/PROVENANCE.json (CREDITS merge pending promotion).
+  Caveat logged: Poly Haven ships gltf+bin (no .glb) — a one-line trimesh
+  convert is required before the studio loader import.
+- **REEF-06a-P2 QUEUED (studio hero-frame, early-evidence gate):** single
+  hero-frame measure of boulder_04 only (the story's law: prove ONE candidate
+  hero frame before any wall work). BLOCKED behind FA07-R2 (one studio session
+  per tree). Green hero frame -> C2 occlusion + C1 silhouette family re-run.
+- **FA07-R1 repaint MEASURED FAILURE (human no-go confirmed).** Orchestrator
+  verified the evidence chain is SOUND (not an instrument fault): served.glb
+  sha == CAND (probe measured the repaint, not the old bytes), NEW1==NEW2
+  byte-identical (determinism). The repaint DID change the skin (PRE json !=
+  NEW json) but yaw90 device fusion UNMOVED: onlyOneEye=True, contrast=0.81
+  (== PRE). Mechanism now precise: the fusion is the two DARK PUPILS
+  projecting toward the nose midline at device scale — shrinking the gold iris
+  ring cannot separate them. Human eye agreed.
+- **FA07-R2 dispatched (last attempt under the 2-strike cap) — but CLASS-FIRST:**
+  measure nose-on device-scale projected pupil separation, then a THROWAWAY
+  in-page lateral-eye-shift to test if skin can flip onlyOneEye at all. If
+  YES: minimal reposition + thin-ring, pass all 5 gates. If NO (geometric —
+  eyes on opposite sides of a pointed snout necessarily converge nose-on): STOP
+  painting and return the decision — the "two eyes during turns" acceptance is
+  only physically true at quarter-yaw, so the real fix is TURN-ART YAW SAMPLING
+  (runtime/turn-sheet lane, needs orchestrator sign-off), not endless skin
+  tuning. This is a deliberate no-silent-tuning gate per AGENTS.md.
