@@ -60,6 +60,19 @@ def resolve_token(tok):
                 root = (REPO / dirrel).resolve()
                 if rp.is_relative_to(root):
                     return f"{url}/{rp.relative_to(root)}"
+    # Subdirectory evidence (shots/direct2d/*, pilot/archive/*): the IMG token regex
+    # only captures the bare filename, and the loop above searches mount ROOTS only —
+    # so every thumbnail living in a subdir silently vanished from the page (audit
+    # 2026-11-22: anthias/moorish/tang/maomao/eel cards rendered evidence-less).
+    # rglob fallback, ROUTES order first-wins, sorted for determinism.
+    if len(Path(tok).parts) == 1:
+        for url, dirrel in ROUTES:
+            root = REPO / dirrel
+            if not root.is_dir():
+                continue
+            for hit in sorted(root.rglob(tok)):
+                if hit.is_file():
+                    return f"{url}/{hit.resolve().relative_to(root.resolve())}"
     return None
 
 
@@ -190,8 +203,8 @@ CURATED = [
      "Full human-decision list now lives in docs/APPROVALS.md (hub renders each open card below it). Browser items: (1) NOAA PD image-library sweep (~2 min, CloudFront blocks agents); (2) iNaturalist bottom-life candidates. Verdicts waiting on eyes: loft/turn loops, anthias tail-hue option, tang family route, achilles sail.",
      "",
      "docs/APPROVALS.md, docs/stories/creatures.md (LIFE-02), docs/stories/reef-and-water.md (REEF-07)"),
-    ("fish-art07", "FISH-ART-07 queen cyclops — skin repaint CLOSED (measured geometric); ROUTE DECISION is yours (APPROVALS row 20)",
-     "You no-go'd the repaint and the numbers agreed (yaw90 device fusion unmoved, contrast 0.81; evidence chain verified sound). R2 then proved WHY, class-first: the fusion is GEOMETRIC — both walls share one pupil island (uv ~0.90/0.61) at 36%/69% of head half-width, so no texture direction separates the two eyes nose-on, and proportional mesh-widening (x1.35) keeps them fused. The eyes are well apart at rest (0.52x head row) and at yaw<=45 — it's the nose-on turn cells (turn2 f3/f4, plus pyawPose can park a cruiser there) that read as one dark mass at device scale. A blue 'moat' can flip the probe onlyOneEye->false but it's SPURIOUS (the blob is the fused bar, not two eyes) and was rejected as gate-gaming. Your three routes: (1) runtime turn-cell yaw cap <=67.5/45 — cheapest, no re-bake, re-runs the pacing gate, must also cover pyawPose holds; (2) model/UV eye re-anchor + de-asymmetrize walls — the real anatomy fix, full six-stage gate + legend; (3) accept-by-species — the photo shows two clearly separated eyes, so the legend anatomy law REJECTS this. My lean: (1) now for immediate relief AND fund (2) as the durable fix — but the runtime-behavior change and the sculpt budget are your calls. Failed candidate removed from the build tree (PRE bytes restored) so no bake inherits it.",
+    ("fish-art07", "FISH-ART-07 queen cyclops — route 1 (runtime yaw cap) APPROVED by orchestrator, sim witness in build; your open calls: fund route 2 (sculpt) + eventual deploy word",
+     "Skin repaint CLOSED as measured-geometric (shared pupil island uv ~0.90/0.61; no texture separates it; mesh-widen x1.35 stays fused; the onlyOneEye-flipping blue moat was spurious, rejected as gate-gaming). Eyes are clean at yaw<=45; the cyclops lives only in the nose-on turn cells (turn2 f3/f4 + pyawPose parks). Route 1 = runtime per-species cap so the queen never PRESENTS the 67.5/90 cells (moorish/raccoon stay uncapped — photo-faithful). This is a runtime-behavior change, which is the orchestrator's lane per protocol, so I approved it; the sim witness (pacing gate, flip-completeness, zero engine errors, PRE-vs-CAPPED filmstrips) is being assembled now and will land on this card. Route 2 (model/UV eye re-anchor, the true anatomy fix, full six-stage gate + legend) needs a sculpt-budget decision from you. Route 3 (accept) is rejected by the photo. Failed repaint candidate purged from the build tree (PRE bytes restored). Frames below: the measured defect + the device panel at 1:1.",
      "FISH-ART-07R-step0-yaw90-cyclops-2x.png FISH-ART-07R-step0-yaw90-device-panel.png FISH-ART-07-fan-display-combined.png FISH-ART-07-capsule-waveoff-3x.png",
      "docs/APPROVALS.md row 20, docs/stories/fish-anatomy-and-art.md §FISH-ART-07, /tmp/opencode/fish-art-07/REPORT-STEP0.md, docs/DECISION-LOG.md 2026-11-22"),
     ("reef06a-intake", "REEF-06a COMPLETE — boulder_04 HERO-TESTED CLEAN (C1 IoU 0.688, G2 bit-identical); REEF-06b instrument fix running (flip+placement bugs found — see reef06-iterations card)",

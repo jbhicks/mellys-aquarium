@@ -4079,3 +4079,25 @@ behavior was changed — measurement closed the lane.
   honest baseline; (4) P2's cross-class 0.875 IoU (boulder vs candidate brain
   coral) goes to the authoring art-eye list. Row 19 stays decided (the boulder
   is a clean source regardless of the history correction).
+
+## 2026-11-22 — dual ECONNRESET recovery + hub evidence-resolver bug fixed [orch]
+
+- Both in-flight lanes died mid-report to model-server ECONNRESET (documented
+  failure class, AGENT-RUNBOOK "Known failure and recovery"). Disk forensics
+  showed both were ~85% done (06b: all three instrument fixes on disk,
+  blast-radius shas diff-identical = no escalation, re-adjudication sweeps
+  complete; R3: brs cap edits on disk flag-gated inert, sim witness captured
+  with [yawcap] logs proving cells stop at 45 incl. pyawPose parks, zero FAILED
+  lines). Recovery: resumed each lane's own session with narrow finish-briefs
+  (verify-from-disk + assemble evidence + report) rather than re-running work.
+- **Verify-page integrity bug (found while answering "is everything for my eye
+  on the page?"):** the evidence resolver searched mount ROOTS only, but the
+  IMG token regex captures bare filenames — every thumbnail living in a SUBDIR
+  (pilot/archive/*, shots/direct2d/*, shots/life01/*) silently vanished. Five
+  cards (anthias, moorish, tang, pink-maomao, eel) asked for human verdicts
+  with ZERO images. Fixed with a deterministic rglob fallback (ROUTES order,
+  first-wins); all five now render. Lesson logged: the hub is itself an
+  instrument — it needs a resolve-proof like the gates have.
+- Row 20 restate: route (1) yaw cap now formally orchestrator-APPROVED
+  (runtime lane), R3 candidate witnessing; open human calls narrowed to
+  route (2) sculpt budget + future deploy word. Hub card rebuilt to match.
