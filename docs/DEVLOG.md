@@ -1943,3 +1943,54 @@ sway rates so hero corals don't read dead beside live ones, and night-tint
 parity so a warm hero doesn't go stranger-than-grey after dark. Reef art, queen
 yaw cap and the promoted maomao ship as one witnessed package when the lanes
 land — under the human's standing order, with the gates still holding veto.
+
+## 18ah. The night the reef shipped: one verdict, two re-pins, and a law that questioned itself
+
+Seven lanes, one television. The evening opened with closures written from
+forensics rather than vibes: **APPROVALS row 12 died by measurement** — the
+spotfin "direct-2D build order" turned out to be a confirmation, the cutout
+having shipped two days before the audit that re-opened it (`9a8cd3c`, roster
+re-armed same night, riding the deployed art). The audit's dorsal-ramp
+indictment was real but measured the orphaned loft GLB; on the shipped sheet the
+same band reads 0.844 against the keying-free provenance alpha's 0.814 — ratio
+1.04, in law. Third stale-record find in one day, and the pattern finally
+explicit: *the ledger convicts bytes that no longer exist; re-measure shipped
+art before believing any verdict.*
+
+Then the reef came home. **REEF-06c** returned the wall the fixed instruments
+had left as the one true defect: zero clone pairs where the honest baseline had
+three and a five-member cluster, hero boulder at the sweep optimum, all six mid
+corals landed on measured pillar tops, and the `mid_stag` x-anomaly resolved as
+*another instrument bug* — `normalizeCoral()` double-applying a Sketchfab
+wrapper transform, the same class the production scans fixed in September.
+Determinism x2 bit-identical. The eye check did the rest: the before/after at
+the right wall is the difference between a row of props and a massif, so the
+art verdict passed and **§REEF-06d executed end to end the same night**:
+sha-minimal promotion (only `mid_reef.png` + manifest changed — the copy knew
+exactly how little it was allowed to touch), anchors re-derived to 14/14 on the
+wider wall, and the two honest-instrument moments the runbook had promised.
+The determinism check went **designed-red** — the builder still paints the old
+collage band, the layer is now a 3D bake, and the re-pin is recorded in the
+story instead of the red being tuned away. And `floor_gate` G2 failed *after*
+promotion, which took the cross-instrument route instead of the tuning route:
+the old open-sand pixel population under the new art reads 155.43 — inside the
+old band, nothing darkened — while the new arch undercuts legitimately opened
+forty thousand pixels of inherently darker deep sand. A population shift by art
+verdict; the calibration re-pinned with the proof in the code comment.
+
+The fleet lane landed between the verdict and the gate: pink maomao, 24th
+species, mirror-verified and facing-proven three ways, fleet roll all green,
+legend + tank stage to the hub — and the **standing order's first package
+shipped**: v0.25.31 = corrected reef wall + queen yaw cap + maomao, `check_all
+--deploy` 14/14, identity MATCH on the stick, runtime line reading
+`v0.25.31: Aquarium` while the screensaver runs. (One operator fumble earned
+its footnote: invoking the deployer with system python made its gate
+subprocess die on missing PIL — the gate refused the upload exactly as designed
+and the venv re-run was byte-identical. A safety that fails loudly is a safety
+that works.)
+
+Three lanes are out back: the tang headless slice, the **REEF-06e** refinement
+pass against the now-deployed bytes — grounding rims, living light on the new
+boulder albedo, sway for the hero corals, night-tint parity — and the
+human-consented humuhumu bob re-film. Baked cels, live puppeteer, and since
+tonight, a reef that occludes on the living-room television.

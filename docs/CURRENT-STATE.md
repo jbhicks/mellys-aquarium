@@ -7,18 +7,19 @@
 
 - **Human list is [`APPROVALS.md`](APPROVALS.md) — a 10-call verdict batch was
   ANSWERED 2026-11-22** (rows re-struck; open now: row 20 remainder = fund
-  queen route-2 sculpt + a future DEPLOY WORD; row 17 fin/effort lane call;
+  queen route-2 sculpt; row 17 fin/effort lane call;
   rows 9/10 browser lanes scheduled/deferred; row 18 residual = 2 feat/*
   branches). Hub: http://192.168.1.49:8094/ — all cards re-titled to match the
   verdicts; evidence-resolver bug fixed (subdir thumbnails had silently dropped
   from 5 verdict cards).
-- **Device: still v0.25.30** (verified via :8060 active-app, 11-22). Repo-side
-  since: **FA07-R3 queen yaw cap WITNESSED GREEN and promoted in code**
-  (511 flips / zero fused-cell presentations / pacing PASS / flag-off control
-  byte-reproduces PRE; `yawCapCandidate() enabled:true`) + housekeeping prunes
-  executed per authorization (2 zero-cited
-  GLBs; origin wip x2 + live/c-qwen2; local wip/achilles + eval/reef06 — tips
-  recorded in DECISION-LOG).
+- **Device: v0.25.31 — DEPLOYED + WITNESSED 2026-11-22 (first package under
+  the standing order).** `check_all --deploy` 14/14 green (double-package
+  byte-identical), zip sha `6da53421…` identity MATCH on device, runtime
+  `<screensaver> id=dev v0.25.31: Aquarium` RUNNING, VERIFY OK. Package =
+  REEF-06c corrected wall + FA07-R3 queen yaw cap (`yawCapCandidate()
+  enabled:true`; 511 flips / zero fused-cell presentations / flag-off control
+  byte-reproduces PRE) + FLEET-PROMO-MAOMAO 24th species. Housekeeping prunes
+  executed per authorization (tips in DECISION-LOG).
 - **REEF-06b closed the instrument scandal**: bake passes had been stored
   UPSIDE-DOWN for every bake ever made (+ candidate layers composited at wrong
   offsets). Honest re-adjudication: C2/C3/G2 convictions VOID — the committed
@@ -33,20 +34,28 @@
   reef-and-water.md §REEF-06d; first package = REEF-06 art + yaw cap + maomao
   (build_version 31). Post-deploy: §REEF-06e sticker refinement (caustics /
   wet-specular / grounding on the new vocabulary).
-- **Running now (3 lanes):** REEF-06c right-wall authoring (boulder_04 hero at
-  base -14.16 + wall de-clone + hero-coral float fixes); FLEET-PROMO-MAOMAO
-  (row-15 promote word: images/fish bytes + roster rows + zip/legend chain);
-  TANG-01-S1 (HEADLESS only: approved-plan steps 1-3 — spec-table, mask-warps,
-  candidate loft GLBs + GLB-stage gates; no films, no shared-file writes).
-  TANG-01-PLAN passed its PLAN GATE the same evening (claims verified against
-  the tree; story §measurement-pass got its convict-row correction; yellow is
-  law-level-only, flagged on hub card tang-01-plan). Queued after the fleet
-  slot: TANG-01 re-films + manifest/main.js promotion writes, HUMUHUMU-REFILM
-  (0.012 bob), SPOTFIN direct-2D, moray runtime row (row 14 word given).
+- **REEF-06c/06d landed the same night:** lane returned the corrected wall
+  (0 clone pairs worst IoU 0.829, C2 up, G2 in law, determinism x2
+  bit-identical; mid_stag anomaly was a normalizeCoral double-apply —
+  instrument, not table); orchestrator art verdict PASSED on
+  `REEF-06c-{HERO,DAY}`; §REEF-06d steps 1-5 executed (sha-minimal copy,
+  anchors 14/14 on the wider wall, determinism + G2 re-pins recorded LOUDLY —
+  the arch undercuts opened darker deep-sand pixels; same old sand pixels under
+  the new art still read 155.43, nothing darkened).
+- **Running now (3 lanes):** TANG-01-S1 headless GLB slice (spec-table, mask
+  warps, `_t01c1` candidates + GLB-stage gates; no films, no shared writes);
+  REEF-06e sticker-refinement vs the deployed bytes (grounding audit,
+  caustics_audit.js on the new vocabulary, hero-coral sway, night-tint parity —
+  staged candidates only); HUMUHUMU-REFILM (row 16 word: bob 0.026 -> 0.012,
+  re-film + full gate chain + legend, fish slot, :8092).
+  QUEUED: TANG-01 re-films + manifest/main.js promotion writes when S1 lands;
+  moray runtime row (row 14 word given, main.brs territory);
+  `promote.py` tank-N/A law for sheet-only species (fleet-lane flagged follow-up).
+  SPOTFIN direct-2D: CLOSED 11-22 — verdict was already shipped (row 12).
 - **Hub is instrumented:** `python3 tools/review_page.py --check` fails any
   verdict card with zero image evidence (the morning's silent-failure class).
-- Suite: `.venv/bin/python tools/check_all.py` → 11/11 green on the current
-  tree (yaw cap enabled, instrument fixes, housekeeping).
+- Suite: `check_all --deploy` → **14/14 green** on the v31 tree (reef bytes
+  promoted, maomao fleet roll ALL GREEN, instrument re-pins in force).
 
 ## Status snapshot — 2026-11-21 (historical)
 
