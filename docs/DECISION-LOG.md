@@ -4290,3 +4290,34 @@ behavior was changed — measurement closed the lane.
   witness) HELD** while the fleet lane owns package territory — the maomao
   promotion rides the same package by plan, and zips from a lane-mid tree are
   forbidden. Serialization law, not indecision.
+
+## 2026-11-22 — v0.25.31 DEPLOYED + WITNESSED: first package under the standing order [orch]
+
+- **Step 6 of §REEF-06d executed the same night the lanes landed.** Package:
+  REEF-06c corrected wall (hero boulder + de-cloned right wall + landed corals)
+  + FA07-R3 queen yaw cap + FLEET-PROMO-MAOMAO (24th species). Fleet lane
+  reported first, freeing zip territory — serialization law honored, then
+  promotion chain committed (`7440bc6`) after the orchestrator re-verified the
+  lane's load-bearing claims against the tree (sheet shas exact, 24-fish
+  manifest, generated art-table row, CREDITS promoted).
+- ROKU-01: manifest build_version 30 -> **31**; `check_all --deploy` **14/14
+  PASS** (double-package byte-identical, brs-sim booted, zip-vs-tree clean);
+  deploy identity `dist/aquarium.zip` 18,265,251 B sha256 `6da53421…552ecf12`.
+- `deploy_roku.py`: install ok, **package identity MATCH** on device, runtime
+  evidence `<screensaver> id=dev v0.25.31: Aquarium` RUNNING, VERIFY OK. One
+  operator fumble logged: first invocation ran under system python3 and the
+  gate's `sys.executable` chain died on missing PIL — the gate itself did its
+  job (refused upload, nothing installed); the venv re-run passed identically.
+- The reef the human named is now ON the television: a wall that occludes,
+  varies, and grounds, replacing the last convicted clone run — with honest
+  instrument re-pins (determinism lineage, G2 calibration) written into code
+  comments, not swept under a green.
+- Lane tooling decisions reviewed and ACCEPTED (fleet lane's two flags):
+  (1) `fish_fin_coverage.py` wiring leg now reads `fish-shader.js` (post-carve
+  pre-existing red, law unchanged) — commit `7440bc6`; (2) `promote.py --staged`
+  tank-probe limitation for sheet-only species — NOT touched tonight; follow-up
+  slice queued (implement the documented "tank N/A for 2d-photo-route" law).
+- Rows closed/advanced in APPROVALS: 15 CLOSED (promoted+deployed), 21 first
+  package EXECUTED, 16 DISPATCHED (humuhumu re-film lane launching now).
+  Next under the order: REEF-06e sticker-refinement against the deployed
+  composition (dispatching now), then TANG-01 re-films when S1's candidates land.
