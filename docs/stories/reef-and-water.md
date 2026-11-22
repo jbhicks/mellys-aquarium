@@ -337,6 +337,41 @@ repeats or dropping G2 open sand below law; one measured hero frame plus day
 composite reaches the review hub; its provenance row exists. No production bake
 or deploy without the orchestrator's art verdict and the separate deploy word.
 
+**P2 hero-frame RESULT (2026-11-22, slot E-orch-reef):** `namaqualand_boulder_04`
+is a **clean source** — real-render C1 max IoU 0.688 vs rock_09 (clone line 0.90),
+G2 bit-identical (zero darkening; the "anything tall darkens G2" hypothesis did
+NOT reproduce — production occupancy excludes the right corner from the G2
+population), hero composite reads as a warm-brown rounded mass closing the right
+corner, visibly a different family from the grey slabby wall. BUT the same lane
+found **two instrument bugs that void the REEF-06 measurement lineage**: (1)
+`reef_bake.js bufToPng()` never flips the bottom-row-first `readRenderTargetPixels`
+buffer — every stored bake pass is vertically mirrored (byte-identity of fresh
+re-renders vs committed `composed_c/` passes proves it held for every bake); (2)
+`composed_reef.build_manifest` draws the bbox-cropped candidate mid at production
+x/y, and `floor_gate.compose` always composites candidate layers at production
+positions. On corrected bytes: mid←fg C2 was ALREADY passing (0.097), the
+right-wall "failure" was judged upside-down art, and the standing defects become
+the C1 rock_09-only mid wall (pairs 0.919–0.943 — confirmed on honest bytes) and
+the bg←mid pair (0.632, passes). All prior candidate numbers + hub
+reef06-iterations strips are VOID pending REEF-06b.
+
+### REEF-06b — bake instrument fix + measurement re-adjudication (2026-11-22)
+
+**Priority/status:** M2 / RUNNING (slot `E-orch-reef`) — fix the flip
+(`reef_bake.js`), the candidate layer placement (`composed_reef.py` manifest),
+and `floor_gate.compose` candidate positioning; prove by sha that SHIPPED
+production art was never contaminated by the flip (expected: flip lives only in
+the diagnostic pass readback; if any shipped byte changes, that's an escalation,
+not a fix); re-bake the committed candidate table (determinism x2), re-derive
+the honest C1/C2/C3 + G2 baseline, re-run the boulder_04 hero placement (P2 rec:
+nudge so more upper body overlaps the fg-skyline zone; note P2 flagged its
+0.875 IoU vs the candidate's BRAIN CORAL — cross-class, needs an art eye), and
+re-try red-route-1's placement hypothesis cheaply on the corrected bake table —
+the 2026-11-21 "asset vocabulary is exhausted" conclusion (row 19 history) may
+itself have been convicted by the bug and must be re-stated on honest bytes.
+Outputs: corrected baseline table, REEF-06b-{BASELINE,BOULDER04,C1WALL} shots,
+rewritten hub strips, and a DECISION-LOG history correction.
+
 ## REEF-05 — Layered reef depth, density and detail
 
 **Priority/status:** M2 / Staged now, one hero replacement per milestone

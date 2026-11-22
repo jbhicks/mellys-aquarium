@@ -4049,3 +4049,33 @@ behavior was changed — measurement closed the lane.
   Orchestrator lean (1)+fund(2); runtime change + sculpt budget = human calls.
   Hub card "fish-art07" rebuilt as the decision card. Roadmap keeps moving:
   REEF-06a-P2 (boulder_04 hero-frame) dispatched on the freed studio.
+
+## 2026-11-22 — REEF-06a-P2: boulder_04 CLEAN, but TWO INSTRUMENT BUGS VOID the REEF-06 lineage [orch]
+
+- P2 hero-frame lane (slot E-orch-reef, released, measure-only — orchestrator
+  verified: protected paths clean in git status, bufToPng missing-flip confirmed
+  by eye in reef_bake.js L293-299, hero + passesAB shots on disk, instruments
+  left at pilot/reef_hero_*).
+- **Source verdict: namaqualand_boulder_04 PASSES** — real-render C1 max IoU
+  0.688 (line 0.90), G2 bit-identical (the darkening hypothesis did not
+  reproduce: production G2 occupancy excludes the right corner), composition
+  visibly improved (eye-checked the hero frame). Proceed to authoring.
+- **Instrument verdict (the bigger result):** every stored bake pass is
+  vertically mirrored (bufToPng never flips the GL readback; byte-identity of
+  fresh re-renders vs committed composed_c/ passes = it held for EVERY bake),
+  and the candidate-layer placement in composed_reef.build_manifest +
+  floor_gate.compose is production-x/y-on-a-bbox-cropped-PNG (measured offset
+  ~101,~302). All REEF-06 numbers ever quoted — C2 0.046, orphan shadow pool
+  19.7k, the three red routes' G2 collapses, hub strips — judged upside-down,
+  displaced art. On corrected bytes: mid<-"fg" C2 already passed (0.097); the
+  standing defects are the C1 rock_09-only mid wall (0.919-0.943) and nothing
+  else previously convicted.
+- **Orchestrator calls:** (1) REEF-06b lane DISPATCHED (fix flip + placement,
+  sha-proof shipped art never contaminated, re-adjudicate the committed table,
+  re-baseline C1/C2/C3/G2, retry red-route-1 cheaply — its "asset vocabulary
+  exhausted" conclusion and therefore part of row 19's history may need
+  re-stating); (2) hub reef06-iterations card marked VOID pending re-shoot;
+  (3) authoring (right-wall composition with boulder_04) gated behind REEF-06b's
+  honest baseline; (4) P2's cross-class 0.875 IoU (boulder vs candidate brain
+  coral) goes to the authoring art-eye list. Row 19 stays decided (the boulder
+  is a clean source regardless of the history correction).
