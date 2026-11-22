@@ -51,9 +51,13 @@
   caustics_audit.js on the new vocabulary, hero-coral sway, night-tint parity —
   staged candidates only); HUMUHUMU-REFILM (row 16 word: bob 0.026 -> 0.012,
   re-film + full gate chain + legend, fish slot, :8092).
-  Also running: LIFE-RUNTIME-PARK plan gate (eel/moray runtime row behind
-  `creaturesEnabled()`, measure-only) and DEPLOY-GUARD (deploy_roku.py
-  interpreter preflight after tonight's false-red). QUEUED: TANG-01 re-films +
+  Also running: LIFE-RUNTIME-PARK implementation (plan gate PASSED 11-22 —
+  runtime row behind `creaturesEnabled()`=false: generated burrow anchors,
+  shared art set, retract-at-night, sim-only witness; moray promo bytes split
+  to a gated follow-up). DEPLOY-GUARD LANDED (`095784d`): deployer now
+  preflights its gate interpreter (exit 3 + named fix before any device
+  contact); its disclosed exec'd-test incident ruled zero-impact (byte-
+  identical sanctioned bytes, re-MATCHED). QUEUED: TANG-01 re-films +
   manifest/main.js promotion writes when S1 lands;
   `promote.py` tank-N/A law for sheet-only species (fleet-lane flagged follow-up).
   SPOTFIN direct-2D: CLOSED 11-22 — verdict was already shipped (row 12).
