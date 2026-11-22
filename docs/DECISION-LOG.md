@@ -3936,9 +3936,9 @@ behavior was changed — measurement closed the lane.
 - **Harness cleanup (machine-level, enables clean v2 rounds):** OpenCode v1
   removed — `~/.opencode/bin/opencode` (1.18.35) + its `~/.bashrc` PATH line
   deleted; orphan mise shim `~/.local/bin/opencode` (npx'd v1 `opencode-ai`)
-  deleted; pacman-owned `/usr/bin/opencode` (opencode-bin 1.19.5) queued for
-  human `sudo /home/josh/sudo.sh`. Single install now `~/.npm-global` —
-  **opencode v2.3.0**. The `opencode-preview-plus` plugin was **disabled**
+  deleted; pacman-owned `opencode-bin` (1.19.5, /usr/bin) removed by the human
+  via `sudo /home/josh/sudo.sh` — 204 MiB freed, single install now
+  `~/.npm-global` = **opencode v2.3.0** (`which -a`: single hit). The `opencode-preview-plus` plugin was **disabled**
   (removed from `plugin` in `~/.config/opencode/opencode.json`): its `./tui`
   export is still the V1 `{id, tui}` shape and OpenCode 2 rejects it
   ("Invalid V2 TUI plugin module"); no V2 port exists upstream (checked npm
