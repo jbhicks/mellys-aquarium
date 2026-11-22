@@ -36,10 +36,15 @@
 - **Running now (3 lanes):** REEF-06c right-wall authoring (boulder_04 hero at
   base -14.16 + wall de-clone + hero-coral float fixes); FLEET-PROMO-MAOMAO
   (row-15 promote word: images/fish bytes + roster rows + zip/legend chain);
-  TANG-01-PLAN (row-4 (b): measure-only param-map plan from the UF:FISH:4456
-  scan — plan gate before any topology edit; honest genus-transfer question is
-  part of the deliverable). Queued after: HUMUHUMU-REFILM (0.012 bob),
-  SPOTFIN direct-2D.
+  TANG-01-S1 (HEADLESS only: approved-plan steps 1-3 — spec-table, mask-warps,
+  candidate loft GLBs + GLB-stage gates; no films, no shared-file writes).
+  TANG-01-PLAN passed its PLAN GATE the same evening (claims verified against
+  the tree; story §measurement-pass got its convict-row correction; yellow is
+  law-level-only, flagged on hub card tang-01-plan). Queued after the fleet
+  slot: TANG-01 re-films + manifest/main.js promotion writes, HUMUHUMU-REFILM
+  (0.012 bob), SPOTFIN direct-2D, moray runtime row (row 14 word given).
+- **Hub is instrumented:** `python3 tools/review_page.py --check` fails any
+  verdict card with zero image evidence (the morning's silent-failure class).
 - Suite: `.venv/bin/python tools/check_all.py` → 11/11 green on the current
   tree (yaw cap enabled, instrument fixes, housekeeping).
 

@@ -424,7 +424,10 @@ sticker look further. When REEF-06c returns its corrected candidate
    shipped ONLY in `mid_reef` (geometry x101 y339 1134x324 vs shipped x37 y470
    1003x248) — 06c's float fixes may move more; diff before copy.
 3. **Re-derive anchors:** `reef_anchors.py --write` then `--check` (anchors
-   follow geometry; the generated brs must hit the new layers).
+   follow geometry; the generated brs must hit the new layers). NOTE measured
+   11-22: the tool has no `--scene`/candidate mode — it only reads
+   `images/scenery`. So anchors are derived AFTER the step-2 copy, and the
+   regenerated `source/reef_anchors.brs` lands in the same promotion commit.
 4. **Re-pin the determinism lineage:** REEF-02 clause (7) pins
    `build_scene.py` -> shipped `mid_reef.png` bit-identical (sha 23ccab68…).
    A 3D-baked candidate mid_reef ENDS that builder lineage for this layer —

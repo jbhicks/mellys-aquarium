@@ -1912,3 +1912,34 @@ promotion runbook is written (§REEF-06d), including the honest bit: a 3D-baked
 mid_reef ends the build_scene.py lineage for that layer, so the determinism
 baseline gets re-pinned, not quietly broken. Baked cels, live puppeteer — and
 now, finally, a reef that occludes.
+
+## 18ag. A three-lane evening: the plan gate, the hub's own speedometer, and the runbook to the reef
+
+The orchestrator's job when the sub-agents are the hands is to keep the eyes on
+three places at once, and tonight all three held. The **tang lane** returned its
+measure-only plan and the plan gate did its work: two premises of my own
+dispatch came back corrected by the tree — our convict tang *is* the museum
+scan's species (*Acanthurus triostegus*, provenance in REFERENCES.md all
+along), and the 11-21 indictment table had measured stale m1 bytes while the
+live geometry was the v2 sculpt. The plan's real find is quiet and decisive:
+the species' own photo masks already satisfy the specimen's snout law — the
+pointiness was never in our references, it lives in the sculpt. So the rebuild
+becomes photo-mask lofts under the scan's *laws* (every vertex with a texel
+behind it — the no-anchor failure that stopped rounds 3 and 4 becomes
+structurally impossible), with the honest genus caveat: (b) bites fully for
+convict and achilles, law-level only for the yellow, and shipping a literal
+scan body on a *Zebrasoma* would trade one defect for the worse one — flagged
+for the human on the hub rather than decided silently.
+
+The **hub** got its speedometer: `review_page.py --check` now fails any verdict
+card that would ask for human eyes with zero images — the exact silent failure
+found this morning, made structural. And the **deploy chain** got its paper:
+§REEF-06d is a step-by-step promotion runbook (anchors must be derived *after*
+the byte copy — measured today that the tool has no candidate mode; the
+determinism baseline gets re-pinned loudly, not broken quietly), with
+§REEF-06e defining what "less like stickers" means in numbers: contact
+grounding rims, the caustic field actually landing on the new boulder albedo,
+sway rates so hero corals don't read dead beside live ones, and night-tint
+parity so a warm hero doesn't go stranger-than-grey after dark. Reef art, queen
+yaw cap and the promoted maomao ship as one witnessed package when the lanes
+land — under the human's standing order, with the gates still holding veto.
