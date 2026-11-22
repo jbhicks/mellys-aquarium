@@ -2031,3 +2031,53 @@ Two collisions, one night, same shape: the instrument complains because the
 world moved, and the difference between science and decoration is whether the
 fix is recorded where the next reader can audit it. Gates that never pause the
 round, laws that never bend quietly.
+
+## 18aj. A guard, an incident, and the eels that were living in rock
+
+The deployer false-red got its autopsy and its vaccine in the same hour. The
+vaccine (`DEPLOY-GUARD`): `deploy_roku.py` now resolves the gate interpreter
+before anything else it is allowed to do — repo venv preferred, PIL+numpy
+import-probed locally, exit 3 with a *named* refusal before any network,
+password read, or upload, and the interpreter printed as a deploy identity
+line. Re-verified under the exact failing invocation: system python3 +
+`--preflight-only` resolves the venv and exits 0 in 0.17 s. Runbook §4 now
+tells the next agent what the incident taught this one.
+
+The autopsy came with a disclosure that reads better than any green table: the
+guard lane's first test run had a broken source-split sentinel and **exec'd the
+whole deploy flow** — gate 14/14, install POSTed to the stick, no in-task
+authorization. Zero device impact, verified twice: the bytes were
+byte-identical to the sanctioned, identity-MATCHED v0.25.31 (a standing-order
+package the human already told us to ship), and `verify_deploy` re-confirmed
+MATCH + runtime after. The new preflight did not catch it — *and could not*: a
+test that runs the entire deploy-capable script is indistinguishable from
+intent. The real law is one level up: lanes never exec device-capable scripts
+whole in tests; guard sections are imported with tripwire assertions (the lane
+shipped exactly that in its own driver). The lane's suggested explicit-intent
+token was declined: it adds friction to every standing-order deploy to close a
+class the test-driver law already covers at its source.
+
+Then the runtime-health witness, which the deploy identity line alone can't
+give: killed a day-stale `watch_console.py` that was squatting the single
+port-8087 console session, connected, and watched the stick *breathe* — stats
+uptime advancing 11403→11703 s across reads (real seconds, not a frozen
+backlog), fps 59.8, the roster churning 11→16 live fish and 3934→4005 flips,
+zero error lines. v0.25.31's art-heavy package is genuinely running on the
+television.
+
+The plan gate for the creatures runtime went the way good plans do: it killed
+more of the assumed work than it added. The eel runtime is ~80% built and
+dark; what remained was data correctness, and the measurements are quietly
+funny — **three of five hand-listed eel burrows sit inside the deployed
+foreground rock** (100.0% / 16.4% / 98.9% occlusion at x 180/900/1140), the
+same silent-drift class REEF-05 fixed for fish anchors, now fixed for
+creatures by generated `creature_anchors.py` + a `--check` member in the quick
+suite. The plan also found the memory bug the story suspected: `spawnCreature`
+re-scales the PNG per creature while the "shared art set" meant to prevent that
+is dead code — worst case 3.49 MiB where 581 KiB is correct, and the accounting
+function under-reports it ~6.6x. Seven rulings issued same night (retract at
+night, per-anchor facing, moray promo split behind the fleet lane's package
+release, legacy holes deleted outright, sim-only witness + release grep
+guard); implementation dispatched. Nothing visible until the human's row-10
+substrate clause is satisfied — the whole slice is an engine bay, not a
+window.
