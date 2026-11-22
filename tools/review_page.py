@@ -122,7 +122,7 @@ def scan_docs():
 
 
 CURATED = [
-    ("device-oom", "v0.25.30 candidate: daytime OOM wall MEASURED on the live device — 2 species never wake; deploy word (row 1) now carries this fix",
+    ("device-oom", "v0.25.30 OOM-wall fix DEPLOYED + WITNESSED (row 1 CLOSED 11-21) — evidence record: the measured wall + how the budget fix defeated it",
      "The console watcher set up after the freeze report caught it in the act: from 08:48 the live v0.25.29 instance runs a permanent failure loop — `no bitmap memory`, then `FAILED to load` on parrotfish and queen_angelfish, ~every 2 min all day (46 FAILED wakes by mid-morning). fps held ~59.9 (the v0.25.29 alloc guards fail gracefully), but those two species simply are not in the tank during the day peak. Measured wall: allocations fail once fleet art sits at 51-52 MiB with a wake transient on top, while the OS still reports 467 MiB free — the ceiling is the channel's bitmap heap, so the OS memory warning NEVER fires and the existing LOW-MEMORY shed handler never runs. The count cap (23 species x ~2.6 MiB avg set) can't trip before the wall (artDrops stayed 0 — retirement is never asked to happen). Fix (candidate, green on quick suite + brs-node boot + forced-low-budget functional test on the engine): artBudgetBytes() = 40 MiB on fish art; over budget, the OLDEST species retires gracefully — one retirement per activation, floor 4 live, re-wake guard so a draining species is never rebuilt while its old set still counts. This is also the leading suspect mechanism for the earlier 'frozen' sighting — an instance walking the same wall. Post-deploy witness: dawn-to-day peak with artDrops>0, 'over budget' retire lines, and zero 'no bitmap memory'.",
      "oom_wall_chart.png",
      "DECISION-LOG 2026-11-21 (device OOM wall + v0.25.30 candidate), docs/CURRENT-STATE.md device table, docs/APPROVALS.md row 1"),
@@ -305,7 +305,7 @@ def build_verify(entries):
     zp = REPO / "dist" / "aquarium.zip"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        deploy = (f'<li>deploy candidate (APPROVALS row 1): <a href="/dist/aquarium.zip">aquarium.zip</a> '
+        deploy = (f'<li>deployed build v0.25.30 (row 1 closed, witnessed 11-21): <a href="/dist/aquarium.zip">aquarium.zip</a> '
                   f'v{ver} — {zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> '
                   f'(exact bytes the ROKU-01 gate verified green; download + <code>sha256sum</code> to confirm)</li>')
     else:
