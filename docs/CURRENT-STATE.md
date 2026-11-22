@@ -3,7 +3,39 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
-## Status snapshot — 2026-11-21
+## Status snapshot — 2026-11-22 (evening)
+
+- **Human list is [`APPROVALS.md`](APPROVALS.md) — a 10-call verdict batch was
+  ANSWERED 2026-11-22** (rows re-struck; open now: row 20 remainder = fund
+  queen route-2 sculpt + a future DEPLOY WORD; row 17 fin/effort lane call;
+  rows 9/10 browser lanes scheduled/deferred; row 18 residual = 2 feat/*
+  branches). Hub: http://192.168.1.49:8094/ — all cards re-titled to match the
+  verdicts; evidence-resolver bug fixed (subdir thumbnails had silently dropped
+  from 5 verdict cards).
+- **Device: still v0.25.30** (verified via :8060 active-app, 11-22). Repo-side
+  since: **FA07-R3 queen yaw cap WITNESSED GREEN and promoted in code**
+  (511 flips / zero fused-cell presentations / pacing PASS / flag-off control
+  byte-reproduces PRE; `yawCapCandidate() enabled:true`, deploy word still
+  separate) + housekeeping prunes executed per authorization (2 zero-cited
+  GLBs; origin wip x2 + live/c-qwen2; local wip/achilles + eval/reef06 — tips
+  recorded in DECISION-LOG).
+- **REEF-06b closed the instrument scandal**: bake passes had been stored
+  UPSIDE-DOWN for every bake ever made (+ candidate layers composited at wrong
+  offsets). Honest re-adjudication: C2/C3/G2 convictions VOID — the committed
+  candidate-C table was ONE defect from green: the C1 rock_09 clone wall.
+  Red-route-1 exonerated on honest bytes. Shipped `images/scenery` never
+  contaminated (sha-proven). Corrected passes promoted over `composed_c/`.
+- **Running now (3 lanes):** REEF-06c right-wall authoring (boulder_04 hero at
+  base -14.16 + wall de-clone + hero-coral float fixes); FLEET-PROMO-MAOMAO
+  (row-15 promote word: images/fish bytes + roster rows + zip/legend chain);
+  TANG-01-PLAN (row-4 (b): measure-only param-map plan from the UF:FISH:4456
+  scan — plan gate before any topology edit; honest genus-transfer question is
+  part of the deliverable). Queued after: HUMUHUMU-REFILM (0.012 bob),
+  SPOTFIN direct-2D.
+- Suite: `.venv/bin/python tools/check_all.py` → 11/11 green on the current
+  tree (yaw cap enabled, instrument fixes, housekeeping).
+
+## Status snapshot — 2026-11-21 (historical)
 
 - **The human list is [`APPROVALS.md`](APPROVALS.md) (19 rows) + the review hub
   (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
