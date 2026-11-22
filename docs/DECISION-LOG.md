@@ -3897,3 +3897,20 @@ behavior was changed — measurement closed the lane.
   (fish-anatomy-and-art.md): diagnose sheet-vs-geometry-vs-family, repaint eye
   region, gate + legend at quarter-yaw. Human then paused for host upgrade —
   shutdown requested 2026-11-21.
+
+## 2026-11-21 — v0.25.30 DEPLOY WITNESS COMPLETE (host reboot gap closed)
+
+- Host upgrade + reboot ate the untracked watcher and its log; the console
+  capture is rebuilt as a **tracked tool** (`tools/webgl/pilot/watch_console.py`)
+  so this cannot happen a third time. Reconnected post-boot; the device had
+  run ~2.7 h unsupervised on v0.25.30.
+- **Verdict: the OOM-wall fix works on hardware.** At t≈10k s, sunset: 59.9 fps,
+  `artDrops=70` graceful named retirements (log lines like `over budget
+  46530KiB, retiring stripebelly_puffer`), art held ~54 MiB vs the old ~63 MiB
+  wall, **zero `FAILED`/`no bitmap memory` lines since boot** (old build: 60+/day,
+  the two blocked species never waking). Both formerly-blocked species built
+  their art this run (`built parrotfish set=3678KiB`, `built queen`), and the
+  parrotfish is live on prowl (`[pyaw] parrotfish id 4120`). APPROVALS row 1 closed.
+- The fleet legend check on rebuilt parrotfish/queen sheets still follows (the
+  budget eviction churns art sets; the legend gate must run against re-baked
+  production bytes as usual) — folded into the standing legend law, no new story.
