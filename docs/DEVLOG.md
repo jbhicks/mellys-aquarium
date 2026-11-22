@@ -1872,3 +1872,43 @@ From the [ROADMAP](ROADMAP.md):
 4. **Octopus polish** (parked by Joshua).
 
 The stack (PRs #1–#16) was merged into `main` on 2026-11-02. See [HANDOFF.md](HANDOFF.md) §3.
+
+## 18af. The instrument ate its own testimony: one round of verdicts, mirrors, and a cap
+
+Two human batches, one lesson about trusting the rig. The morning round asked
+the human all nineteen open calls at once (question tool, evidence linked per
+card); the answers landed as a single verdict batch — tangs to the museum-scan
+route, maomao promoted, humuhumu re-filmed, both creature sheets accepted, the
+disc species to direct-2D, four branch/GLB prunes authorized and executed the
+same hour. The hub then confessed its own bug: the evidence resolver searched
+mount roots only, while the token regex captures bare filenames — every
+thumbnail in a subdirectory had been silently vanishing, and five cards had
+been asking for human eyes with zero images. Fixed with a deterministic rglob
+fallback; the lesson is that the review rig is itself an instrument and needs
+a resolve-proof like the gates have.
+
+The reef story was stranger. The bake transplants kept coming back convicted —
+C2 at 0.046, an orphaned shadow pool, G2 failing — three routes red, "asset
+vocabulary exhausted," a funding call written. Then the hero-frame lane noticed
+the bake's PNGs were stored **upside-down**: `bufToPng` never flipped the GL
+readback, and candidate layers composited at wrong offsets. Every REEF-06
+measurement ever made had been judging mirrored art. The instrument was fixed,
+the blast radius proven by sha (the shipped `images/scenery` bytes had never
+been contaminated — the flip lived only in the diagnostic readback), and the
+whole lineage re-adjudicated on honest bytes: C2 0.097 PASS, C3 no-verdict,
+G2 151.16 PASS. The candidate had been **one defect from green all along** —
+the C1 wall of rock_09 clones, which really is real and is what REEF-06c is
+now authoring away with the CC0 boulders. Red route 1, re-run honestly,
+passes; the "exhausted vocabulary" conviction was the mirror, not the reef.
+
+The queen's cyclops closed its lap the same evening: the runtime yaw cap
+(never present the fused-nose cells; moorish and raccoon stay uncapped because
+their photos earn the head-on) witnessed green — 511 capped flips, zero fused
+presentations, pacing law PASS, the flag-off control byte-reproducing the old
+build — and was promoted repo-side. The human's standing order that evening
+changed the rhythm going forward: **deploy after major features**, reef art
+named as the priority payload, then keep pushing it past the sticker look. The
+promotion runbook is written (§REEF-06d), including the honest bit: a 3D-baked
+mid_reef ends the build_scene.py lineage for that layer, so the determinism
+baseline gets re-pinned, not quietly broken. Baked cels, live puppeteer — and
+now, finally, a reef that occludes.
