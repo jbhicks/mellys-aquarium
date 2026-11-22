@@ -235,7 +235,13 @@ other gate fractions agree within ±0.13. Consistent with a loft predating the
 v0.25.24 reference swap and with the named disc-species "balloon" defect; the
 route stays FISH-ART-05's (direct-2D cutout or genuine sculpt), spotfin held
 out of the active roster meanwhile. Evidence `shots/FISHART_spotfin_profile_audit.png`,
-DECISION-LOG 2026-11-21. A permanent law also compares each
+DECISION-LOG 2026-11-21.
+> **Correction 2026-11-22:** the audit's GLB indictment stands only for the
+> orphaned loft bytes. The roster clause was stale when written — the direct-2D
+> cutout had already been promoted 2026-11-19 (`9a8cd3c` art + `ebf8078` roster
+> re-arm) and rides the deployed v0.25.29/30 art. Re-measured on the SHIPPED
+> sheet: f15 ramp band 0.844 vs provenance alpha 0.814 (ratio 1.04, in law).
+> APPROVALS row 12 CLOSED; see direct-2d-audit.md status correction. A permanent law also compares each
 species' baked three-cell turn sheet with its own swim sheet for tone and crease
 parity, so the stale-negative re-film failure class cannot recur.
 

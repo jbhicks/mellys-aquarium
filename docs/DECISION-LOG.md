@@ -4229,3 +4229,25 @@ behavior was changed — measurement closed the lane.
   (fish_manifest.json / main.js / CREDITS.md stay untouched while the fleet lane
   owns package territory; re-films queued behind it). Verdict chart shipped to
   shots/tang01_head_profile_LIVE.png for the hub.
+
+## 2026-11-22 — APPROVALS row 12 CLOSED: spotfin direct-2D verdict was already shipped [orch]
+
+- The 11-22 human batch ("disc species -> direct-2D") looked like a build
+  order; tree forensics says it was a confirmation. Direct-2D spotfin shipped
+  2026-11-19: `9a8cd3c` (swim + turn2 + v1 turn from the Jacobson CC BY 4.0
+  reference) + `ebf8078` (roster re-arm, weight 8, fleet gate 20/20 PASS).
+  The 2026-11-21 profile audit that opened row 12 measured the ORPHANED LOFT
+  GLB and repeated the retired "held out of the active roster" wording — two
+  days stale at writing time. Third stale-record find today (convict table row,
+  upside-down bake, this).
+- Orchestrator re-measurement on SHIPPED bytes: f15 dorsal-ramp column-span
+  0.844 vs keying-free provenance alpha 0.814 — ratio 1.04, inside law; all
+  four gate fractions agree within +/-7%. The audited defect (GLB 0.175 vs
+  photo 0.278) lives only in the loft geometry the channel no longer shows.
+  Photo cutouts carry the photographed outline by construction.
+- Disc-family census likewise done: milletseed + pyramid butterflyfish, green
+  chromis, Hawaiian sergeant all shipped (fleet-palette census 11-20).
+  Nothing to build; row 12 closed, direct-2d-audit.md + FISH-ART-05 audit
+  paragraph annotated with correction banners, hub card "spotfin-audit"
+  rewritten, A/B frame shots/SPOTFIN-direct2d-AB.png (legacy loft / shipped /
+  turn cells).

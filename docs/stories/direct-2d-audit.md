@@ -4,6 +4,26 @@
 [fleet-palette-and-species](fleet-palette-and-species.md). This audit records the
 reference checks and the first built candidate.
 
+> **STATUS CORRECTION 2026-11-22 (row-12 closure — read before the "Not
+> promoted" lines below, which are dated snapshots, not current state):**
+> the direct-2D route SHIPPED. Forensics on the tree: spotfin was promoted
+> 2026-11-19 (`9a8cd3c` art: swim + turn2 + v1 turn from the Jacobson
+> CC BY 4.0 reference) and re-armed in the runtime roster the same night
+> (`ebf8078`, weight 8, fleet gate 20/20) — it rides the DEPLOYED v0.25.30.
+> The 2026-11-21 FISH-ART-05 profile audit that re-opened APPROVALS row 12
+> measured the ORPHANED LOFT GLB and repeated the retired hold-out wording;
+> its roster claim was two days stale when written. Re-measured on the
+> SHIPPED sheet tonight: dorsal-ramp band (f15) column-span 0.844 vs the
+> keying-free provenance alpha 0.814 — ratio 1.04, inside law; every gate
+> fraction agrees within ±7%. The audited defect exists only in the
+> pre-promotion geometry. Row 12 CLOSED; A/B frame
+> `shots/SPOTFIN-direct2d-AB.png` (legacy loft vs shipped), hub card
+> "spotfin-audit". Per-candidate truth: spotfin SHIPPED (above); milletseed
+> + pyramid butterflyfish SHIPPED; Hawaiian sergeant shipped via its own
+> direct-2D cutout after the Commons rejection (see
+> fleet-palette-and-species census 11-20); pink maomao promotion word given
+> 11-22, chain running.
+
 ## Why this route
 
 The photo-loft inflates a side silhouette by an image-column thickness law. For
