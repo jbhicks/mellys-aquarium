@@ -447,6 +447,38 @@ sticker look further. When REEF-06c returns its corrected candidate
 
 No deploy before steps 1-6 complete; an inconclusive gate is a blocker, not a
 green.
+### REEF-06e — post-deploy sticker-refinement pass (queued; dispatch after 06d witness)
+
+**Priority/status:** M2 / QUEUED. The human's standing order names this the
+continuation of the reef work ("refine them further to look even less like
+stickers pasted on"). Measured levers, in priority order, each one a small
+lane against the deployed composition:
+
+1. **Contact grounding audit** — the C3 law proves footprints exist in the
+   bake; on DEVICE bytes the eye also needs the shadow to sit where the rock
+   meets sand at the layer seam. Probe: sample the shipped `mid_reef`/`fg_*`
+   alpha bottoms vs the sand luminance band under each hero body (hero boulder
+   first); any body with a visible bright rim under it is a sticker — re-bake
+   that placement's AO, or add the documented painted contact darkening in
+   `composed_reef.py` (same law the G5 caustic pins guard).
+2. **Living light on the new vocabulary** — run `pilot/caustics_audit.js`
+   against the promoted scene (three laws: sand dapple moves per band, fish
+   carry the dapple 0.93..1.07, wet-not-clipped with corals MATTE rough ~0.9).
+   The CC0 boulders bake with their own albedo — verify they take the shared
+   caustic field, not just the rocks that were tuned for it.
+3. **Motion beside the static** — hero corals read dead next to swaying
+   seagrass unless they get per-instance sway (manifest `rate`/`phase`, v0.25.19
+   runtime law). Candidate: subtle rate on the two nearest mid-band colonies
+   only; no geometry change, no re-bake.
+4. **Day/twilight/dusk parity** — the boulder family is warm-toned; check the
+   night-tint path keeps them in the reef's hue family at `light=0` (the
+   `night_tint` manifest block applies per layer — a hero that desaturates
+   differently from its neighbours is the sticker at night).
+
+Evidence law unchanged: honest gates + eye frames on the hub, verdict via
+`grab()` composites at device scale (1280x720 downscaled check), never a bare
+path.
+
 
 ## REEF-05 — Layered reef depth, density and detail
 

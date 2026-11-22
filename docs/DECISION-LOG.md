@@ -4184,3 +4184,22 @@ behavior was changed — measurement closed the lane.
   hero boulder, sway rates on the hero corals if they read static live beside
   the animated ones.
 - Hub: new card "reef-to-device" (plan up for objection; otherwise it ships).
+
+## 2026-11-22 (night) — hub gets its resolve-proof + REEF-06e slice spec [orch]
+
+- `tools/review_page.py --check` added (hub-instrument lesson from today's
+  resolver bug): fails on any verdict card with zero IMAGE evidence or
+  unresolved evidence tokens. First run: PASS 20 cards. Law recorded in
+  AGENT-RUNBOOK §6: after touching the hub or card evidence, run --check.
+- §REEF-06e queued in reef-and-water.md: measured sticker-refinement levers
+  (contact-grounding audit on promoted bytes, caustics_audit.js over the new
+  boulder/coral vocabulary, per-instance sway rates on hero corals, night-tint
+  parity for the warm boulder family). Dispatch only after 06d promotes + the
+  device witness — refinement targets the DEPLOYED composition.
+- Creature story statuses closed for the verdict batch (eel 11 / moray 14
+  ACCEPTED); moray next slice = images/creatures bytes + runtime row + crevice
+  anchor, deliberately QUEUED while the fleet lane owns images/ + package
+  identity (zip collision law: fish/creatures bytes ship in the same artifact).
+- Pre-promotion baseline pinned for the deploy runbook: shipped-bytes gate
+  sweep (floor/density/caustics) ALL PASS + 16-file sha list staged in
+  /tmp/opencode/reef06{d,e}/ — so post-promotion red is unambiguously the art.

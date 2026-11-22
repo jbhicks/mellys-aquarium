@@ -300,10 +300,34 @@ def render(entries):
 {"".join(arts)}</main>"""
 
 
+def check(entries):
+    """--check: the hub is an instrument (lesson of 2026-11-22: the resolver
+    silently dropped subdir thumbnails and 5 verdict cards asked for human eyes
+    with ZERO images). Fail if any card has no resolvable IMAGE evidence, or
+    names evidence tokens that don't resolve. Exit 1 on any finding."""
+    bad = 0
+    for e in entries:
+        ok = [u for u, good in e["evidence"] if good]
+        missing = [u for u, good in e["evidence"] if not good]
+        has_img = any(u.lower().rsplit(".", 1)[-1] in
+                      {"png", "jpg", "jpeg", "gif", "webp"} for u in ok)
+        if missing:
+            bad += 1
+            print(f"UNRESOLVED {e['id']}: {' '.join(map(str, missing))}")
+        if not has_img:
+            bad += 1
+            print(f"NO IMAGE   {e['id']}: {e['title'][:70]}")
+    print(f"review_page --check: {'FAIL ' + str(bad) + ' finding(s)' if bad else 'PASS'} "
+          f"({len(entries)} cards)")
+    return 1 if bad else 0
+
+
 def main():
     cur = curated_entries()
     # human verdict 2026-11-20: BOARD one-liners read as empty cards; queue only.
     entries = cur if "--with-scanned" not in sys.argv else cur + scan_docs()[:20]
+    if "--check" in sys.argv:
+        return check(entries)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(entries), encoding="utf8")
     (OUT.parent / "verify.html").write_text(build_verify(entries), encoding="utf8")

@@ -215,6 +215,11 @@ If a session dies, the repo still tells you what was done, what was verified,
 and what was left. Rebuild that understanding from `docs/ROADMAP.md`,
 `coord/BOARD.md` and the evidence JSONs — not from a transcript.
 
+
+**The review hub is an instrument:** after touching `tools/review_page.py` or
+any card's evidence, run `python3 tools/review_page.py --check` — it fails on
+cards with zero image evidence or unresolvable tokens (2026-11-22: a resolver
+bug silently stripped thumbnails from 5 verdict cards; verdicts asked blind).
 ## 7. First ten minutes on a new machine
 
 1. `git clone` + `git checkout feat/fish-integrity-milestone`; read
