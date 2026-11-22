@@ -3914,3 +3914,34 @@ behavior was changed — measurement closed the lane.
 - The fleet legend check on rebuilt parrotfish/queen sheets still follows (the
   budget eviction churns art sets; the legend gate must run against re-baked
   production bytes as usual) — folded into the standing legend law, no new story.
+
+## 2026-11-22 — GOAL RESUMED + FISH-ART-07 diagnosis lane + harness v1→v2 cutover [orch]
+
+- Human resumed the standing goal ("keep going on the roadmap, keep a fresh
+  verify page, keep the devlog update") after the host upgrade. Support
+  services verified back: hub :8094 up (pid 20786), `watch_console.py` running,
+  sim web :8665 up. Device at home screen (screensaver not running — fine,
+  witness arc closed on row 1).
+- **FISH-ART-07 dispatched as a diagnosis-only sub-agent task** (slot
+  `D-orch` claim). Scope per story: yaw fan head-on→quarter on
+  queen_angelfish at device display cell scale, measure eye-centre separation +
+  pupil contrast vs `queen_angelfish.jpg`, run the family control (moorish,
+  raccoon) at the same yaw; classify suspect class 1 (sheet art) / 2 (bake
+  geometry) / 3 (family artifact) on numbers before any repaint. No art/GLB/
+  shader/main.js edits authorized at this stage; deliverable is a
+  measured classification + reproducible probe
+  (`pilot/fish_face_yaw_probe.js`) + hub-visible shots
+  (`shots/FISH-ART-07-*`). Correction-loop cap in force (2 attempts, then
+  evidence + alternatives).
+- **Harness cleanup (machine-level, enables clean v2 rounds):** OpenCode v1
+  removed — `~/.opencode/bin/opencode` (1.18.35) + its `~/.bashrc` PATH line
+  deleted; orphan mise shim `~/.local/bin/opencode` (npx'd v1 `opencode-ai`)
+  deleted; pacman-owned `/usr/bin/opencode` (opencode-bin 1.19.5) queued for
+  human `sudo /home/josh/sudo.sh`. Single install now `~/.npm-global` —
+  **opencode v2.3.0**. The `opencode-preview-plus` plugin was **disabled**
+  (removed from `plugin` in `~/.config/opencode/opencode.json`): its `./tui`
+  export is still the V1 `{id, tui}` shape and OpenCode 2 rejects it
+  ("Invalid V2 TUI plugin module"); no V2 port exists upstream (checked npm
+  0.14.1 + repo history). Server half had worked; the `preview` tool will be
+  absent from agent sessions until a port lands — hub pages + `grab()` shots
+  remain the evidence path. Package bytes kept on disk for a future port.
