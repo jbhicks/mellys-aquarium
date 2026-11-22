@@ -32,14 +32,13 @@ studio and visual benchmark, not a runtime dependency of the Roku channel.
 
 ## Current baseline
 
-The source/package baseline is **v0.25.26** on `feat/fish-integrity-milestone`, and
-it is **installed and running on Melly's Roku with an exact identity match and
-a live runtime witness**: boot line `v0.25.26 start ... model=3830X`,
-**59.8 fps in the daytime phase**, `exc=1 roam=1` (the cleaner's reef walk and
-the roaming second cleaner both fired on hardware), 14 fish, totalPeakKiB
-20,104, availKiB 501,760, zero errors. The fleet gate is now **ALL GREEN**
-(`fish_gate --photo`, including the new identity-mark stage) for the first time
-in its history.
+**v0.25.31 is DEPLOYED + WITNESSED on Melly's Roku (2026-11-22, standing
+deploy order APPROVALS row 21):** package sha `6da53421…`, identity MATCH,
+runtime `<screensaver> id=dev v0.25.31: Aquarium` RUNNING. Contents since
+v0.25.30: REEF-06c corrected reef wall (hero boulder, de-cloned right wall,
+landed corals — gates re-pinned honestly, §REEF-06d), FA07-R3 queen yaw cap,
+pink maomao as the 24th species. `check_all --deploy` 14/14 green. The
+historical baseline paragraph below is kept for lineage.
 
 v0.25.25 and v0.25.26 healed two measured fish defects: the puffer's fin yellow
 was being destroyed in the bake (21.4% soft yellow in the studio render down to

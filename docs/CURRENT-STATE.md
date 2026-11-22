@@ -48,8 +48,10 @@
   caustics_audit.js on the new vocabulary, hero-coral sway, night-tint parity —
   staged candidates only); HUMUHUMU-REFILM (row 16 word: bob 0.026 -> 0.012,
   re-film + full gate chain + legend, fish slot, :8092).
-  QUEUED: TANG-01 re-films + manifest/main.js promotion writes when S1 lands;
-  moray runtime row (row 14 word given, main.brs territory);
+  Also running: LIFE-RUNTIME-PARK plan gate (eel/moray runtime row behind
+  `creaturesEnabled()`, measure-only) and DEPLOY-GUARD (deploy_roku.py
+  interpreter preflight after tonight's false-red). QUEUED: TANG-01 re-films +
+  manifest/main.js promotion writes when S1 lands;
   `promote.py` tank-N/A law for sheet-only species (fleet-lane flagged follow-up).
   SPOTFIN direct-2D: CLOSED 11-22 — verdict was already shipped (row 12).
 - **Hub is instrumented:** `python3 tools/review_page.py --check` fails any
