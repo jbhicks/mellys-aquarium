@@ -1,0 +1,916 @@
+{
+  "assets": [
+    {
+      "bbox_max": [
+        0.523976,
+        0.930187,
+        0.881894
+      ],
+      "bbox_min": [
+        -0.74816,
+        -0.073643,
+        -0.94844
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.423869,
+        "front_profile_cosine_distance": 0.006146,
+        "mean_iou": 0.353408,
+        "silhouette_distance": 0.646592,
+        "view_ious": [
+          0.328461,
+          0.378356,
+          0.328461,
+          0.378356
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        1.272136,
+        1.00383,
+        1.830334
+      ],
+      "faces": 66122,
+      "has_normal_map": true,
+      "hull_area": 5.655804,
+      "hull_sphericity": 0.871365,
+      "hull_volume": 1.028763,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 66122,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "boulder_01_arm_1k.jpg",
+          "boulder_01_diff_1k.jpg",
+          "boulder_01_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 6.536726,
+      "name": "boulder_01",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/boulder_01/boulder_01_1k.gltf",
+      "plan_height_ratio_best": 1.823351,
+      "plan_height_ratio_yup": 1.823351,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.155755,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 33063,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        2.187289,
+        1.077226,
+        1.64567
+      ],
+      "bbox_min": [
+        -1.851398,
+        -0.253461,
+        -2.101979
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        0.999933
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.510649,
+        "front_profile_cosine_distance": 0.044661,
+        "mean_iou": 0.515866,
+        "silhouette_distance": 0.484134,
+        "view_ious": [
+          0.469748,
+          0.561983,
+          0.469748,
+          0.561983
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 3,
+      "components_total": 4,
+      "euler_largest_genus_proxy": 2.5,
+      "extents": [
+        4.038687,
+        1.330687,
+        3.747649
+      ],
+      "faces": 771724,
+      "has_normal_map": true,
+      "hull_area": 28.806837,
+      "hull_sphericity": 0.674607,
+      "hull_volume": 8.055519,
+      "largest_component": {
+        "boundary_edges": 1110,
+        "euler": -3,
+        "faces": 771672,
+        "nonmanifold_edges": 0,
+        "watertight": false
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "coast_rocks_05_arm_1k.jpg",
+          "coast_rocks_05_diff_1k.jpg",
+          "coast_rocks_05_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 26.997571,
+      "name": "coast_rocks_05",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/coast_rocks_05/coast_rocks_05_1k.gltf",
+      "plan_height_ratio_best": 3.035039,
+      "plan_height_ratio_yup": 3.035039,
+      "reject_reasons": [
+        "slab: plan/height 3.035039 > 2.5"
+      ],
+      "roundness_vs_hull": 0.937193,
+      "shard_cloud_mass_frac": 0.999933,
+      "tiny_component_max_faces": 50,
+      "union_boundary_edge_frac": 0.000964,
+      "verdict": "REJECT",
+      "verts": 386421,
+      "watertight_any": false
+    },
+    {
+      "bbox_max": [
+        0.107017,
+        0.072528,
+        0.061843
+      ],
+      "bbox_min": [
+        -0.105104,
+        -0.002607,
+        -0.049767
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.698712,
+        "front_profile_cosine_distance": 0.012771,
+        "mean_iou": 0.373562,
+        "silhouette_distance": 0.626438,
+        "view_ious": [
+          0.325411,
+          0.421713,
+          0.325411,
+          0.421713
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        0.212121,
+        0.075135,
+        0.11161
+      ],
+      "faces": 9958,
+      "has_normal_map": true,
+      "hull_area": 0.052554,
+      "hull_sphericity": 0.804605,
+      "hull_volume": 0.000818,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 9958,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [
+        "moon_rock_01_LOD1",
+        "moon_rock_01_LOD2",
+        "moon_rock_01_LOD3"
+      ],
+      "maps": {
+        "gltf_images": [
+          "moon_rock_01_arm_1k.jpg",
+          "moon_rock_01_diff_1k.jpg",
+          "moon_rock_01_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 0.05153,
+      "name": "moon_rock_01",
+      "nodes": 1,
+      "nodes_identity": 4,
+      "path": "tools/webgl/assets/reef/intake/moon_rock_01/moon_rock_01_1k.gltf",
+      "plan_height_ratio_best": 2.823198,
+      "plan_height_ratio_yup": 2.823198,
+      "reject_reasons": [
+        "slab: plan/height 2.823198 > 2.5"
+      ],
+      "roundness_vs_hull": 0.98051,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "REJECT",
+      "verts": 4981,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        1.348136,
+        0.823165,
+        0.625569
+      ],
+      "bbox_min": [
+        -1.184007,
+        -0.059473,
+        -0.608694
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.722453,
+        "front_profile_cosine_distance": 0.074181,
+        "mean_iou": 0.380392,
+        "silhouette_distance": 0.619608,
+        "view_ious": [
+          0.333817,
+          0.426966,
+          0.333817,
+          0.426966
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 4.5,
+      "extents": [
+        2.532143,
+        0.882638,
+        1.234263
+      ],
+      "faces": 97964,
+      "has_normal_map": true,
+      "hull_area": 8.023234,
+      "hull_sphericity": 0.793587,
+      "hull_volume": 1.51074,
+      "largest_component": {
+        "boundary_edges": 396,
+        "euler": -7,
+        "faces": 97964,
+        "nonmanifold_edges": 0,
+        "watertight": false
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "namaqualand_boulder_02_arm_1k.jpg",
+          "namaqualand_boulder_02_diff_1k.jpg",
+          "namaqualand_boulder_02_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 8.469455,
+      "name": "namaqualand_boulder_02",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf",
+      "plan_height_ratio_best": 2.868835,
+      "plan_height_ratio_yup": 2.868835,
+      "reject_reasons": [
+        "slab: plan/height 2.868835 > 2.5"
+      ],
+      "roundness_vs_hull": 1.055616,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.002691,
+      "verdict": "REJECT",
+      "verts": 49173,
+      "watertight_any": false
+    },
+    {
+      "bbox_max": [
+        1.352286,
+        1.45849,
+        1.675825
+      ],
+      "bbox_min": [
+        -1.054811,
+        -0.014703,
+        -1.389581
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.404956,
+        "front_profile_cosine_distance": 0.001829,
+        "mean_iou": 0.362558,
+        "silhouette_distance": 0.637442,
+        "view_ious": [
+          0.279685,
+          0.445432,
+          0.279685,
+          0.445432
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.5,
+      "extents": [
+        2.407097,
+        1.473193,
+        3.065406
+      ],
+      "faces": 64826,
+      "has_normal_map": true,
+      "hull_area": 16.420861,
+      "hull_sphericity": 0.870012,
+      "hull_volume": 5.077563,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 1,
+        "faces": 64826,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "namaqualand_boulder_03_arm_1k.jpg",
+          "namaqualand_boulder_03_diff_1k.jpg",
+          "namaqualand_boulder_03_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 16.797825,
+      "name": "namaqualand_boulder_03",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/namaqualand_boulder_03/namaqualand_boulder_03_1k.gltf",
+      "plan_height_ratio_best": 2.080791,
+      "plan_height_ratio_yup": 2.080791,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.022956,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 32414,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        1.18186,
+        1.871077,
+        1.465375
+      ],
+      "bbox_min": [
+        -1.340293,
+        -0.029386,
+        -1.031048
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.743602,
+        "front_profile_cosine_distance": 0.020342,
+        "mean_iou": 0.208394,
+        "silhouette_distance": 0.791606,
+        "view_ious": [
+          0.149123,
+          0.267665,
+          0.149123,
+          0.267665
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        2.522153,
+        1.900463,
+        2.496423
+      ],
+      "faces": 59066,
+      "has_normal_map": true,
+      "hull_area": 16.852406,
+      "hull_sphericity": 0.905804,
+      "hull_volume": 5.608133,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 59066,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "namaqualand_boulder_04_arm_1k.jpg",
+          "namaqualand_boulder_04_diff_1k.jpg",
+          "namaqualand_boulder_04_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 17.679038,
+      "name": "namaqualand_boulder_04",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/namaqualand_boulder_04/namaqualand_boulder_04_1k.gltf",
+      "plan_height_ratio_best": 1.327126,
+      "plan_height_ratio_yup": 1.327126,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.049051,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 29535,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        0.728956,
+        0.5285,
+        0.350021
+      ],
+      "bbox_min": [
+        -0.635075,
+        -0.009822,
+        -0.397959
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.706664,
+        "front_profile_cosine_distance": 0.009338,
+        "mean_iou": 0.383786,
+        "silhouette_distance": 0.616214,
+        "view_ious": [
+          0.322474,
+          0.445098,
+          0.322474,
+          0.445098
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        1.364031,
+        0.538322,
+        0.74798
+      ],
+      "faces": 89618,
+      "has_normal_map": true,
+      "hull_area": 2.303814,
+      "hull_sphericity": 0.86482,
+      "hull_volume": 0.264444,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 89618,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "namaqualand_boulder_05_arm_1k.jpg",
+          "namaqualand_boulder_05_diff_1k.jpg",
+          "namaqualand_boulder_05_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 2.548192,
+      "name": "namaqualand_boulder_05",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/namaqualand_boulder_05/namaqualand_boulder_05_1k.gltf",
+      "plan_height_ratio_best": 2.533857,
+      "plan_height_ratio_yup": 2.533857,
+      "reject_reasons": [
+        "slab: plan/height 2.533857 > 2.5"
+      ],
+      "roundness_vs_hull": 1.106076,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "REJECT",
+      "verts": 44811,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        0.354256,
+        0.633179,
+        0.551062
+      ],
+      "bbox_min": [
+        -0.320727,
+        -0.018452,
+        -0.660813
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.366607,
+        "front_profile_cosine_distance": 0.019469,
+        "mean_iou": 0.379943,
+        "silhouette_distance": 0.620057,
+        "view_ious": [
+          0.359447,
+          0.400439,
+          0.359447,
+          0.400439
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        0.674983,
+        0.651631,
+        1.211875
+      ],
+      "faces": 109114,
+      "has_normal_map": true,
+      "hull_area": 2.361562,
+      "hull_sphericity": 0.892032,
+      "hull_volume": 0.287504,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 109114,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "namaqualand_boulder_06_arm_1k.jpg",
+          "namaqualand_boulder_06_diff_1k.jpg",
+          "namaqualand_boulder_06_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 2.535634,
+      "name": "namaqualand_boulder_06",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/namaqualand_boulder_06/namaqualand_boulder_06_1k.gltf",
+      "plan_height_ratio_best": 1.859757,
+      "plan_height_ratio_yup": 1.859757,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.07371,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 54559,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        0.081302,
+        0.141813,
+        0.142302
+      ],
+      "bbox_min": [
+        -0.08758,
+        -0.001907,
+        -0.177975
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.255431,
+        "front_profile_cosine_distance": 0.018737,
+        "mean_iou": 0.457905,
+        "silhouette_distance": 0.542096,
+        "view_ious": [
+          0.43686,
+          0.478949,
+          0.43686,
+          0.478949
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        0.168882,
+        0.14372,
+        0.320277
+      ],
+      "faces": 14844,
+      "has_normal_map": true,
+      "hull_area": 0.156378,
+      "hull_sphericity": 0.834457,
+      "hull_volume": 0.004432,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 14844,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "rock_07_arm_1k.jpg",
+          "rock_07_diff_1k.jpg",
+          "rock_07_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 0.159039,
+      "name": "rock_07",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/rock_07/rock_07_1k.gltf",
+      "plan_height_ratio_best": 2.228479,
+      "plan_height_ratio_yup": 2.228479,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.017018,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 7424,
+      "watertight_any": true
+    },
+    {
+      "bbox_max": [
+        0.037593,
+        0.032295,
+        0.083562
+      ],
+      "bbox_min": [
+        -0.036733,
+        -0.000574,
+        -0.061063
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.0,
+        "front_profile_cosine_distance": 0.0,
+        "mean_iou": 1.0,
+        "silhouette_distance": 0.0,
+        "view_ious": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components_significant": 2,
+      "components_tiny": 0,
+      "components_total": 2,
+      "euler_largest_genus_proxy": 0.5,
+      "extents": [
+        0.074326,
+        0.032869,
+        0.144625
+      ],
+      "faces": 74496,
+      "has_normal_map": true,
+      "hull_area": 0.021501,
+      "hull_sphericity": 0.708149,
+      "hull_volume": 0.000177,
+      "largest_component": {
+        "boundary_edges": 440,
+        "euler": 1,
+        "faces": 55806,
+        "nonmanifold_edges": 0,
+        "watertight": false
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "rock_09_arm_2k.jpg",
+          "rock_09_diff_2k.jpg",
+          "rock_09_nor_gl_2k.jpg"
+        ],
+        "maps_available": [
+          "rock_09_arm_2k.jpg",
+          "rock_09_diff_2k.jpg",
+          "rock_09_height_2k.f32",
+          "rock_09_height_2k.png",
+          "rock_09_height_2k.relief.txt",
+          "rock_09_nor_gl_2k.jpg"
+        ]
+      },
+      "mesh_area": 0.02204,
+      "name": "rock_09",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/rock_09/rock_09_2k.gltf",
+      "plan_height_ratio_best": 4.400043,
+      "plan_height_ratio_yup": 4.400043,
+      "reject_reasons": [
+        "slab: plan/height 4.400043 > 2.5"
+      ],
+      "roundness_vs_hull": 1.025083,
+      "shard_cloud_mass_frac": 0.749114,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.006618,
+      "verdict": "REJECT",
+      "verts": 37621,
+      "watertight_any": false
+    },
+    {
+      "bbox_max": [
+        0.076587,
+        0.057155,
+        0.044396
+      ],
+      "bbox_min": [
+        -0.070278,
+        -0.01464,
+        -0.044661
+      ],
+      "bodies": 1,
+      "body_faces_shares": [
+        1.0
+      ],
+      "c1_vs_rock_09": {
+        "feature_distance": 0.693485,
+        "front_profile_cosine_distance": 0.025264,
+        "mean_iou": 0.332211,
+        "silhouette_distance": 0.667789,
+        "view_ious": [
+          0.277261,
+          0.387161,
+          0.277261,
+          0.387161
+        ]
+      },
+      "components_significant": 1,
+      "components_tiny": 0,
+      "components_total": 1,
+      "euler_largest_genus_proxy": 0.0,
+      "extents": [
+        0.146865,
+        0.071795,
+        0.089057
+      ],
+      "faces": 53520,
+      "has_normal_map": true,
+      "hull_area": 0.032485,
+      "hull_sphericity": 0.853396,
+      "hull_volume": 0.000434,
+      "largest_component": {
+        "boundary_edges": 0,
+        "euler": 2,
+        "faces": 53520,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "lod_nodes_excluded": [],
+      "maps": {
+        "gltf_images": [
+          "stone_01_arm_1k.jpg",
+          "stone_01_diff_1k.jpg",
+          "stone_01_nor_gl_1k.jpg"
+        ],
+        "maps_available": [
+          "AO",
+          "Diffuse",
+          "Displacement",
+          "Mask",
+          "Rough",
+          "arm",
+          "nor_dx",
+          "nor_gl"
+        ]
+      },
+      "mesh_area": 0.032842,
+      "name": "stone_01",
+      "nodes": 1,
+      "nodes_identity": 1,
+      "path": "tools/webgl/assets/reef/intake/stone_01/stone_01_1k.gltf",
+      "plan_height_ratio_best": 2.045616,
+      "plan_height_ratio_yup": 2.045616,
+      "reject_reasons": [],
+      "roundness_vs_hull": 1.011,
+      "shard_cloud_mass_frac": 1.0,
+      "tiny_component_max_faces": 0,
+      "union_boundary_edge_frac": 0.0,
+      "verdict": "PASS",
+      "verts": 26762,
+      "watertight_any": true
+    }
+  ],
+  "laws": {
+    "boundary_frac_max": 0.05,
+    "c1_proxy_limits": "bbox-normalized even-odd scanline silhouettes at yaw 0/90/180/270; scale/translation invariant but AUTHORING-YAW DEPENDENT; ignores pigment and relief; convex-ish blobs score similar. Queue signal only - the 0.90 IoU clone gate stays in reef_density_probe.",
+    "calibration_note": "reef_head.glb shard calibration (2026-11-22): 46 parts, 100% of mass at min-axis bbox fraction >=0.60; rock_09 patches max 0.46.",
+    "shard_axis_frac": 0.6,
+    "shard_mass_frac": 0.5,
+    "shard_min_parts": 5,
+    "slab_plan_height_max": 2.5
+  }
+}
