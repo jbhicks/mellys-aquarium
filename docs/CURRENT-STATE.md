@@ -72,7 +72,8 @@
   The repo carries three promoted art rounds since — anthias zoned tone
   (`9390e08`), moorish v3 face skin (`3e7f517`), garden-eel creature sheet
   (`655faf4`, dormant: `creaturesEnabled()` false) — sim-pinned zip sha-verified;
-  nothing ships without the deploy word (row 1).
+  nothing ships without the deploy word (row 1). *(superseded 11-22: standing
+  order row 21 — v0.25.31 has since shipped and is the witnessed baseline)*.
 - **Closed 2026-11-21 (pushed `origin main`):** LIFE-02 giant moray sheet
   CANDIDATE (`97a800b` → verdict row 14); pink maomao candidate ledger rows
   (`1a4c8e5` → row 15); FISH-MOVE-03 steps 1+1b articulation audits — the

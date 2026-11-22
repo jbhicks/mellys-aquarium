@@ -457,10 +457,29 @@ pick on the chart):** (a) head ramp convex, reaching ~0.55–0.6 depth by 0.08 L
 change); (c) max-depth position forward to ~0.36 L; (d) eye sits at ~0.10 L on
 the ramp. Anal origin and peduncle already match — do not touch.
 
+> **STATUS 2026-11-22 (supersedes the "pending human eye pick" framing):** the
+> human answered row 4 with route (b) — geometry from the UF:FISH:4456 specimen.
+> TANG-01-PLAN passed its PLAN GATE (photo-mask lofts under the specimen laws;
+> convict SPECIES-level = the scan's own species, achilles GENUS-level, yellow
+> LAW-LEVEL ONLY). **TANG-01-S1 executing headless now:** spec table frozen
+> green (specimen rows reproduce the archive exactly), achilles candidate
+> built, first collision ruled mid-run — the f6 snout law red root-caused to a
+> ~10-degree pitch in the reference photo (head-wall span overstates the
+> specimen ramp ~0.24H at 5-10 % L): under route (b) the specimen governs where
+> photo and scan provably disagree, so the gate re-judges against the
+> pitch-leveled mask with a documented waiver reserved for human review at
+> legend stage (DECISION-LOG 2026-11-22, hub card tang-01-plan). The recipe
+> (a)-(d) above lives on as the frozen §2b target table.
+
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
-**Status:** MEASURED GEOMETRIC (2026-11-22, FA07-R2) — skin repaint lane at its
-ceiling; the fix is now a decision, not more painting. See "Decision" below.
+**Status:** PART-RESOLVED + DEPLOYED (2026-11-22) — skin repaint lane hit its
+ceiling; route (1), the runtime yaw cap, was orchestrated-approved, WITNESSED
+GREEN (FA07-R3: 511 flips / zero fused-cell presentations / pacing PASS /
+flag-off control byte-reproduces PRE), promoted (`yawCapCandidate()
+enabled:true`) and **shipped on the device in v0.25.31 the same night** under
+the standing deploy order. See "Decision" below — only route (2) funding is
+still a human call (APPROVALS row 20).
 
 **DECISION (awaiting human):** nose-on fusion is geometric, not skin-repositionable
 (measured — see below). Three routes: **(1) runtime cell cap** — limit the on-device
