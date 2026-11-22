@@ -13,6 +13,15 @@ lofted, filmed (peek/sway/retract/hidden) and gated to
 APPROVALS row 11).** Remaining: substrate/burrow-contact clause (REEF-07
 browser re-capture, human — deferred 11-22) + the runtime row;
 `creaturesEnabled()` stays false until both land.
+> **RUNTIME ROW EXECUTING 2026-11-22:** LIFE-RUNTIME-PARK passed its plan gate
+> the same night (DECISION-LOG: 7 rulings — generated `images/creatures/
+> manifest.json` placement via new `creature_anchors.py` importing (never
+> editing) `reef_anchors.py`; hardcoded `creatureHoles` DELETED outright —
+> 3 of the 5 legacy coords measured INSIDE the deployed fg rock; shared art
+> set implemented — measured 6x per-instance memory error, 3.49 MiB -> 581 KiB
+> worst case; eels retract at night; per-anchor facing; sim-only debug-variant
+> witness + release-build grep guard; `creaturesEnabled()` stays false — the
+> row-10 substrate clause is untouched).
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
@@ -47,9 +56,14 @@ Roku display size before the feature is enabled.
 ## LIFE-02 — Moray, crab, and other bottom-life candidates
 
 **Priority/status:** M2 / moray art **ACCEPTED 2026-11-22 (human batch,
-APPROVALS row 14)** — next slice: `images/creatures/` promo bytes + runtime row
-(main.brs territory — sequenced after the fleet slot frees) + crevice substrate
-anchor (row-10-class, gated with the eel).
+APPROVALS row 14)** — SPLIT 2026-11-22 by plan gate: **LIFE-RUNTIME-PARK**
+(code + gates, executing now, eel-only data) then **LIFE-RUNTIME-PROMO**
+(moray bytes + catalog row + manifest_build prose together, gated on the
+fleet lane releasing package territory — zip-collision law; no moray catalog
+row before its bytes, else the new contract gate goes stale-red, which is the
+gate working). The `crevice` anchor role stays EMPTY-EMITTING until a
+REEF-07-class crevice exists, so the moray ships dark and inert; its
+nocturnal night-inversion question is deferred with that clause.
 SOURCE INTAKE 2026-11-20: giant moray *Gymnothorax eurostus* PD reference
 adopted (NOAA Meadows, anatomy+pigment law measured, CREDITS written); the
 crab lane closed at source — zero bake-safe Hawaiian crab files on Commons
