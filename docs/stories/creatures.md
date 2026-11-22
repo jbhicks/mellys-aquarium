@@ -9,9 +9,10 @@ close a feature checkbox.
 **Priority/status:** M3 / Art lane PROMOTED 2026-11-21: PD lateral cut out,
 lofted, filmed (peek/sway/retract/hidden) and gated to
 `images/creatures/garden_eel_{r,l}.png` + contract row 71x206 (DECISION-LOG
-2026-11-21). Remaining for acceptance: substrate/burrow-contact clause
-(REEF-07 browser re-capture, human) + human display-size verdict (hub card
-"eel-sheet"); `creaturesEnabled()` stays false, deploy behind its own word.
+2026-11-21). **Display-size verdict CLOSED 2026-11-22 (human batch: ACCEPT,
+APPROVALS row 11).** Remaining: substrate/burrow-contact clause (REEF-07
+browser re-capture, human — deferred 11-22) + the runtime row;
+`creaturesEnabled()` stays false until both land.
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
@@ -45,8 +46,10 @@ Roku display size before the feature is enabled.
 
 ## LIFE-02 — Moray, crab, and other bottom-life candidates
 
-**Priority/status:** M2 / moray art CANDIDATE (gates green, awaiting human
-verdict — APPROVALS 14); crevice substrate anchor + runtime row pending.
+**Priority/status:** M2 / moray art **ACCEPTED 2026-11-22 (human batch,
+APPROVALS row 14)** — next slice: `images/creatures/` promo bytes + runtime row
+(main.brs territory — sequenced after the fleet slot frees) + crevice substrate
+anchor (row-10-class, gated with the eel).
 SOURCE INTAKE 2026-11-20: giant moray *Gymnothorax eurostus* PD reference
 adopted (NOAA Meadows, anatomy+pigment law measured, CREDITS written); the
 crab lane closed at source — zero bake-safe Hawaiian crab files on Commons

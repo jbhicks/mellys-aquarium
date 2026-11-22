@@ -15,8 +15,8 @@
 - **Device: still v0.25.30** (verified via :8060 active-app, 11-22). Repo-side
   since: **FA07-R3 queen yaw cap WITNESSED GREEN and promoted in code**
   (511 flips / zero fused-cell presentations / pacing PASS / flag-off control
-  byte-reproduces PRE; `yawCapCandidate() enabled:true`, deploy word still
-  separate) + housekeeping prunes executed per authorization (2 zero-cited
+  byte-reproduces PRE; `yawCapCandidate() enabled:true`) + housekeeping prunes
+  executed per authorization (2 zero-cited
   GLBs; origin wip x2 + live/c-qwen2; local wip/achilles + eval/reef06 — tips
   recorded in DECISION-LOG).
 - **REEF-06b closed the instrument scandal**: bake passes had been stored
@@ -25,6 +25,14 @@
   candidate-C table was ONE defect from green: the C1 rock_09 clone wall.
   Red-route-1 exonerated on honest bytes. Shipped `images/scenery` never
   contaminated (sha-proven). Corrected passes promoted over `composed_c/`.
+- **STANDING DEPLOY ORDER (human, 11-22 evening, APPROVALS row 21): deploy to
+  the Roku after major features — the bottom/rocks/coral work is the named
+  priority payload, then refine the sticker look further.** This supersedes the
+  per-feature deploy-word default (rows 15/16/20 amended); the ROKU-01 gate
+  (`check_all --deploy` green) + on-device witness remain law. Runbook:
+  reef-and-water.md §REEF-06d; first package = REEF-06 art + yaw cap + maomao
+  (build_version 31). Post-deploy: §REEF-06e sticker refinement (caustics /
+  wet-specular / grounding on the new vocabulary).
 - **Running now (3 lanes):** REEF-06c right-wall authoring (boulder_04 hero at
   base -14.16 + wall de-clone + hero-coral float fixes); FLEET-PROMO-MAOMAO
   (row-15 promote word: images/fish bytes + roster rows + zip/legend chain);
