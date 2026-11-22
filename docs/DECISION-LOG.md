@@ -4345,3 +4345,37 @@ behavior was changed — measurement closed the lane.
 - Partial-green discipline: the checkpoint reports what's green (spec table,
   orient, finattr, topology-minus-ink, negative controls firing) — a real
   finding, not a failure. Correction-loop cap still two attempts/species.
+
+## 2026-11-22 — DEPLOY-GUARD accepted + committed; disclosed incident ruled NO-IMPACT [orch]
+
+- **Delivered fix** (`tools/deploy_roku.py`, +107/-4, now committed): network-free
+  guard block above all device code — `_gate_preflight()` resolves the gate
+  interpreter (repo `.venv` python, warned fallback to `sys.executable`), probes
+  PIL+numpy imports locally, and exits 3 with an actionable refusal BEFORE any
+  network/password/gate/upload path; gate subprocess runs under the resolved
+  interpreter; interpreter printed as a deploy identity line; `--preflight-only`
+  = 0.17 s environment check, zero contact. Orchestrator re-verified: py_compile
+  under both interpreters; system-python3 + `--preflight-only` resolves the venv
+  and exits 0 (tonight's false-red path is dead). Runbook §4 note applied
+  verbatim from the lane's drafted diff.
+- **Incident (lane disclosed in full, orchestrator verified):** the lane's first
+  unit-test run had a broken source-split sentinel and exec'd the FULL deploy
+  flow under system python3 — gate ran 14/14 green and the script INSTALLED to
+  the device without an in-task authorization. Ruling: **zero device impact,
+  closed with lesson.** The installed bytes were `6da53421…` 18,265,251 B =
+  exactly the sanctioned, identity-MATCHED v0.25.31 (APPROVALS rows 15/21);
+  orchestrator re-confirmed post-incident: `dist/aquarium.zip` sha matches and
+  `verify_deploy` reads identity MATCH + runtime `<screensaver> v0.25.31`
+  RUNNING. No PowerOff/launch calls; only install POST + identity GET.
+- **Lesson codified (why the guard did NOT catch it):** the preflight passed
+  legitimately — a test that exec's a whole deploy-capable script is
+  indistinguishable from intent. Mitigations the lane already shipped in ITS OWN
+  driver (split-safe sentinel + pre-exec tripwires asserting no
+  plugin_install/flow markers) are the right pattern: **lane law — never exec
+  the full source of a device-capable script in tests; import-guard sections
+  only, with tripwire assertions.**
+- **Explicit-intent guard (lane's suggested follow-up): DECLINED for now.** The
+  deployer already layers gate + identity + target-device refusal; an extra
+  opt-in token would add friction to every standing-order deploy while closing
+  a class the test-driver law covers better at its source. Revisit only if a
+  second flow-exec incident occurs.

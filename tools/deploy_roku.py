@@ -3,9 +3,12 @@ Windows Credential Manager (service "roku_dev", account "api"). Never prints
 the password.
 
 Usage: python tools/deploy_roku.py [ip] [--wait[=MINUTES]] [--witness[=MINUTES]]
+                              [--preflight-only]
 With no IP it tries 192.168.1.158, then scans the /24 for Melly's
 Streaming Stick Plus (model-number 3830R). --wait polls for the Roku /
 developer mode and deploys automatically (default 30 minutes).
+--preflight-only runs the deploy-guard interpreter/deps check and exits 0
+before any device contact or gate run (verification aid, see _gate_preflight).
 
 This channel is a STANDALONE SCREENSAVER: it cannot be launched over the
 network (/launch/dev -> 404 is correct behaviour, not a fault), and the old
@@ -15,7 +18,9 @@ screensaver running, prints the one human action that starts it, and with
 --witness waits a bounded time for the screensaver element to appear before
 running the port-8087 runtime witness (verify_deploy.py). Exit codes:
 0 = installed (and witnessed, with --witness); 2 = installed+verified but
-timed out waiting for the screensaver to start (NOT a package failure).
+timed out waiting for the screensaver to start (NOT a package failure);
+3 = refused at deploy-guard preflight (gate interpreter cannot import the
+gate's hard deps - run with .venv/bin/python).
 """
 import json
 import socket
@@ -32,6 +37,91 @@ try:
     import keyring
 except Exception:
     keyring = None
+
+# ---------------------------------------------------------------------------
+# DEPLOY-GUARD (incident 2026-11-22): the ROKU-01 gate below re-invokes
+# tools/check_all.py with sys.executable. Under a system python that lacks
+# PIL/numpy the gate produced 10 false-red ModuleNotFoundError stages and the
+# deploy refused upload for the wrong reason. So: prefer the repo venv
+# interpreter for the gate subprocess (same .venv idiom as
+# tools/webgl/pilot/film.py), and fail fast - before ANY network/device
+# contact or long gate run - if the chosen interpreter cannot import the
+# gate's hard deps. Nothing above this block may touch the network; tests
+# exec the source up to the guard-end sentinel line below.
+# ---------------------------------------------------------------------------
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GATE_DEPS = ("PIL", "numpy")  # hard imports of the gate suite's stages
+
+
+def _venv_python(root=None):
+    """Repo venv interpreter path if it exists, else None."""
+    root = root or REPO_ROOT
+    if os.name == "nt":
+        cand = os.path.join(root, ".venv", "Scripts", "python.exe")
+    else:
+        cand = os.path.join(root, ".venv", "bin", "python")
+    return cand if os.path.exists(cand) else None
+
+
+def _resolve_gate_python(root=None):
+    """Interpreter for the gate subprocess, plus a source label or warning."""
+    venv = _venv_python(root)
+    if venv:
+        return venv, "repo venv"
+    return sys.executable, ("WARNING: repo venv python not found under %s; "
+                            "falling back to sys.executable %s"
+                            % (os.path.join(root or REPO_ROOT, ".venv"),
+                               sys.executable))
+
+
+def _probe_gate_deps(py, deps=GATE_DEPS, timeout=60):
+    """Import-probe `deps` inside interpreter `py`; return (ok, missing, detail).
+
+    Local subprocess only - no network, no gate, no device contact.
+    """
+    code = (
+        "import json, sys\n"
+        "missing = []\n"
+        "for _m in %r:\n"
+        "    try:\n"
+        "        __import__(_m)\n"
+        "    except BaseException:\n"
+        "        missing.append(_m)\n"
+        "print(json.dumps({'exe': sys.executable, 'missing': missing}))\n"
+    ) % (list(deps),)
+    try:
+        r = subprocess.run([py, "-c", code], capture_output=True,
+                           text=True, timeout=timeout)
+    except Exception as exc:
+        return False, list(deps), "probe could not run %s (%s)" % (py, exc)
+    try:
+        payload = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        return False, list(deps), "probe gave no verdict (exit %s): %s" % (
+            r.returncode, (r.stderr or r.stdout).strip()[-200:])
+    missing = payload.get("missing") or []
+    return (not missing), missing, (payload.get("exe") or py)
+
+
+def _gate_preflight():
+    """Pick + validate the gate interpreter; loud actionable fail BEFORE any
+    network/subprocess gate work. Returns the interpreter path."""
+    py, how = _resolve_gate_python()
+    if how != "repo venv":
+        print(how)
+    ok, missing, detail = _probe_gate_deps(py)
+    if not ok:
+        print("")
+        print("DEPLOY REFUSED AT PREFLIGHT - no gate ran, no network, nothing")
+        print("was uploaded. The ROKU-01 gate would run under %s, which cannot"
+              % py)
+        print("import: %s  (probe detail: %s)" % (", ".join(missing), detail))
+        print("Run the deployer with the repo venv, from the repo root:")
+        print("    .venv/bin/python tools/deploy_roku.py [args]")
+        sys.exit(3)
+    return py
+# DEPLOY-GUARD-END: everything above is network-free defs; tests exec up to
+# this line. Nothing above may call the flow (split on "DEPLOY-GUARD-END").
 
 
 def _device_info(ip, timeout=4):
@@ -100,6 +190,7 @@ EXPLICIT = len(sys.argv) > 1 and not sys.argv[1].startswith("-")
 IP = sys.argv[1] if EXPLICIT else "192.168.1.158"
 WAIT = 0
 WITNESS = 0
+PREFLIGHT_ONLY = False
 for arg in sys.argv[1:]:
     if arg == "--wait":
         WAIT = 1800
@@ -117,6 +208,15 @@ for arg in sys.argv[1:]:
         except ValueError:
             print("--witness=MINUTES expects an integer")
             sys.exit(2)
+    elif arg == "--preflight-only":
+        PREFLIGHT_ONLY = True
+# DEPLOY-GUARD: validate the gate interpreter FIRST - before discovery,
+# waiting, password reads, the gate subprocess, or any other device contact.
+GATE_PY = _gate_preflight()
+print("identity: gate interpreter -> %s" % GATE_PY)
+if PREFLIGHT_ONLY:
+    print("preflight only: gate deps OK - stopping before any device contact.")
+    sys.exit(0)
 if not EXPLICIT:
     info = _device_info(IP) if _reachable(IP, 8060, 0.6) else ""
     is_target = (
@@ -194,16 +294,19 @@ if not CURL:
 # recheck) runs HERE, before a byte leaves this machine; the production zip it
 # rebuilds is the one uploaded below. A red gate - or a machine that cannot
 # compile BrightScript locally - never reaches Melly's stick.
-print("running ROKU-01 deploy gate (tools/check_all.py --deploy) ...")
-_gate = subprocess.run([sys.executable, "tools/check_all.py", "--deploy"], timeout=3600)
+print("running ROKU-01 deploy gate (tools/check_all.py --deploy) with %s ..."
+      % GATE_PY)
+_gate = subprocess.run([GATE_PY, "tools/check_all.py", "--deploy"], timeout=3600)
 if _gate.returncode != 0:
-    print("deploy gate FAILED - nothing uploaded (see check_all output above)")
+    print("deploy gate FAILED - nothing uploaded (see check_all output above;"
+          " gate interpreter was %s)" % GATE_PY)
     sys.exit(1)
 
 zippath = os.path.abspath("dist/aquarium.zip")
 _zipbytes = open(zippath, "rb").read()
 print("deploying", zippath, len(_zipbytes), "bytes sha256 %s -> %s"
       % (hashlib.sha256(_zipbytes).hexdigest(), IP))
+print("identity: gate interpreter %s | device %s" % (GATE_PY, IP))
 r = subprocess.run(
     [CURL, "-sS", "--max-time", "240", "--digest",
      "-u", "rokudev:" + pwd,

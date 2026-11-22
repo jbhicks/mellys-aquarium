@@ -130,9 +130,21 @@ OS 16.0.4, time zone America/Phoenix. `tools/deploy_roku.py` refuses any
 other target device.
 
 ```
-python tools/deploy_roku.py                     # install
-python tools/verify_deploy.py --observe=8      # identity + runtime witness
+.venv/bin/python tools/deploy_roku.py           # install
+.venv/bin/python tools/verify_deploy.py --observe=8   # identity + runtime witness
 ```
+
+**Invoke `deploy_roku.py` with `.venv/bin/python` — the deployer now guards
+this itself** (DEPLOY-GUARD, incident 2026-11-22): at startup, before any
+device contact or gate subprocess, it resolves the ROKU-01 gate interpreter
+(repo `.venv` python, falling back to `sys.executable` with a warning), prints
+that interpreter as a deploy identity line, and exits 3 with a loud
+"cannot import PIL/numpy — run with `.venv/bin/python`" refusal if the chosen
+interpreter lacks the gate's hard deps. This kills the failure mode where the
+deployer was invoked with a system python3 and the gate produced 10 false-red
+`ModuleNotFoundError` stages minutes after passing 14/14 under the venv.
+`--preflight-only` runs just this check (exit 0 = good) and stops before any
+network contact; use it to verify an environment cheaply.
 
 Credentials on this machine: `deploy_roku.py` reads the environment variable
 **`ROKU_DEV_PASSWORD`** (the Windows Credential-Manager path only exists on the
