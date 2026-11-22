@@ -1994,3 +1994,40 @@ pass against the now-deployed bytes — grounding rims, living light on the new
 boulder albedo, sway for the hero corals, night-tint parity — and the
 human-consented humuhumu bob re-film. Baked cels, live puppeteer, and since
 tonight, a reef that occludes on the living-room television.
+
+## 18ai. Specimen authority: the first collision, and the law that moved nobody
+
+The deploy was a comma, not a period — that's what the standing order means in
+practice. By the small hours v0.25.31 was witnessed on the television and five
+lanes were out: the refinement pass against the deployed bytes, the
+human-consented humuhumu bob re-film, the tang headless slice, a measure-only
+plan gate for wiring the accepted creatures behind their runtime flag, and a
+small tooling fix so tonight's deployer false-red (system-python gate dying on
+missing PIL — it refused the upload correctly, but for the wrong reason) cannot
+cost another gate cycle.
+
+Then the tang arc produced exactly the collision its plan-gate had budgeted
+for, and it broke right. The achilles rebuild went **red at the f6 snout-law
+band** — while the specimen scan itself demands head geometry the photo-relative
+law would call too tall. The lane did the correct rare thing: it stopped,
+computed *both* verdicts, and reported the disagreement instead of tuning
+through it. Measurement settled the blame: the reference photo is pitched about
+ten degrees, and its head-wall column-span overstates the scan's ramp by ~0.24H
+in the 5-10 % length window. The photo was never the authority; it was the
+reference.
+
+The ruling wrote itself from the human's own decision — route (b) means the
+specimen governs wherever photo and scan *provably* disagree — but the
+discipline matters more than the direction. The law does not move. Its reference
+INPUT gets a documented correction (the pitch-leveled mask, both f6 numbers on
+record, same class as the reef's G2 population re-pin hours earlier), and if the
+corrected input still reads red, the scan-correct head ships under an explicit
+**waiver that waits for the human's eye at legend stage** — never a silent
+override. The INK-line species gap got the same treatment: measure the old
+production bytes with the same probe before anyone speaks of recalibration; a
+candidate-only delta is a build defect, not a law that's wrong.
+
+Two collisions, one night, same shape: the instrument complains because the
+world moved, and the difference between science and decoration is whether the
+fix is recorded where the next reader can audit it. Gates that never pause the
+round, laws that never bend quietly.
