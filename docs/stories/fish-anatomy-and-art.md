@@ -438,8 +438,39 @@ the ramp. Anal origin and peduncle already match — do not touch.
 
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
-**Status:** DIAGNOSED 2026-11-22 (class 1 confirmed) — repaint candidate in
-work; candidate A/B needs human eyes before any re-film/legend/gate chain.
+**Status:** MEASURED GEOMETRIC (2026-11-22, FA07-R2) — skin repaint lane at its
+ceiling; the fix is now a decision, not more painting. See "Decision" below.
+
+**DECISION (awaiting human):** nose-on fusion is geometric, not skin-repositionable
+(measured — see below). Three routes: **(1) runtime cell cap** — limit the on-device
+turn sequence to yaw <= 67.5°/45° so it never parks on the nose-on f3/f4 capsule cells
+(cheapest, no re-bake, but re-runs the pacing gate and pyawPose can still hold a cruise
+fish on those cells, so the cap must cover the hold case too); **(2) model/UV arc** —
+re-anchor the eye island laterally + de-asymmetrize the two walls' eyes (the true
+anatomy fix; full six-stage fish_gate + legend, largest effort); **(3) accept-by-species**
+— REJECTED by evidence: the source photo shows two clearly separated eyes, so "leave it"
+fails the fleet-legend anatomy law. Orchestrator lean: **(1)** for immediate relief +
+**(2)** funded as the real fix, but the runtime-behavior change (1) and the model
+re-sculpt budget (2) are the human's calls.
+
+**FA07-R2 STEP-0 (class-first, last attempt under the 2-strike cap):** the R1
+repaint was a measured FAILURE confirmed by both the human eye and the numbers
+(yaw90 device onlyOneEye stayed TRUE, contrast 0.81, unchanged; evidence chain
+verified sound — served.glb == candidate). Throwaway in-page experiment (9 variants):
+disc-thinning alone = zero metric movement; a blue-exclusion "moat" DID flip
+onlyOneEye->FALSE (contrast 1.92, span 0.29x head) but **spurious** — the qualifying
+blob is the isolated fused bar, not two eyes, TV look unchanged; rejected as gate-gaming.
+Root cause measured: **both walls share one pupil island (uv ~0.90/0.61)** sitting at 36%
+vs 69% of head half-width — no texture direction separates the two projections, and
+proportional mesh widening (tested x1.35) keeps them fused. At rest pupils are 0.522x
+head-row apart (well separated) but the rendered tail-beat frame converges them from
++-96px to ~+-65px bridging dark across the midline = the cyclops; at device scale the
+whole 73x75 head is one dark component (2181/2435 px, mean luma 44) with a lone 2px
+gold sliver. Runtime exposure: turn2 cells = yaw {0,22.5,45,67.5,90}, f3+f4 carry the
+capsule (~87ms+82ms per turnaround) AND `pyawPose` can park a cruising fish on those
+indefinitely. Two-eye reads hold at yaw <= 45. Full report: /tmp/opencode/fish-art-07/
+REPORT-STEP0.md. Failed candidate bytes REMOVED from the build tree (PRE restored,
+GLB 2ae27b32 / skin 7854416511ae) so no future bake inherits a measured-failure.
 
 **Diagnosis (sub-agent, slot D-orch, measure-only):** **Class 1 — the skin
 face art.** The eye artwork in `build/skins/queen_angelfish_v2_skin.png` is a

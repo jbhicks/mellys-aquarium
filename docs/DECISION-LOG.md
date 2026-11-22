@@ -4028,3 +4028,24 @@ behavior was changed — measurement closed the lane.
   only physically true at quarter-yaw, so the real fix is TURN-ART YAW SAMPLING
   (runtime/turn-sheet lane, needs orchestrator sign-off), not endless skin
   tuning. This is a deliberate no-silent-tuning gate per AGENTS.md.
+
+## 2026-11-22 — FA07-R2: cyclops MEASURED GEOMETRIC — repaint lane CLOSED, route decision to human [orch]
+
+- STEP-0 class-first verdict (slot D-orch, released): NO skin-repositionable
+  path. Shared pupil island (uv ~0.90/0.61) at 36%/69% head half-width; no
+  texture direction separates the projections; mesh-widen x1.35 keeps fused.
+  Rest geometry separated (0.522x head row) — the rendered tail-beat frame
+  converges pupils +-96->+-65 px; device panel: whole 73x75 head is ONE dark
+  component (mean luma 44, lone 2px gold sliver). Wave-independent (uAmp 0
+  fuses too). Gate-gaming rejected (blue moat flips the metric spuriously).
+- Orchestrator accepted; R1 measured-failure independently confirmed via
+  sha forensics (served.glb == CAND; determinism sound). **Hygiene:** failed
+  CAND skin+GLB were left live in the build tree — restored PRE bytes
+  (GLB 2ae27b32 / skin 7854416511ae, sidecar unchanged) per the e91f077
+  wrong-fish law: measured-failures must not sit where a bake can find them.
+- Runtime exposure measured (turn2 yaw set, f3/f4 dwell ~169 ms/turn +
+  pyawPose park) -> routed to APPROVALS row 20: (1) runtime turn-cell yaw cap /
+  (2) model-UV eye re-anchor / (3) accept — photo-evidence REJECTS (3).
+  Orchestrator lean (1)+fund(2); runtime change + sculpt budget = human calls.
+  Hub card "fish-art07" rebuilt as the decision card. Roadmap keeps moving:
+  REEF-06a-P2 (boulder_04 hero-frame) dispatched on the freed studio.
