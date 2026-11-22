@@ -10,7 +10,10 @@ variants; static-only (no caustics) for the geometry laws. Laws are ABSOLUTE
 (usable with candidate == control, non-vacuous on current bytes); relative
 comparison vs an old-art directory is optional reporting only.
 Files missing from --cand fall back to images/scenery (partial candidate
-dirs allowed). Manifest layer positions are always read from production.
+dirs allowed). Layer positions come from the judged dir's own manifest when it
+ships one (REEF-06b: candidate layers are cropped to their own bbox, so drawing
+them at production x/y judged pixels no renderer ever draws); partial dirs and the
+shipped bytes fall back to production positions.
 
 CALIBRATION (negative control = reviewed v0.25.15 bytes, measured through
 this exact code path on 2026-11-14; absolutes are the 0.8x-relative law
@@ -117,15 +120,33 @@ def lay_xy(sc, nm):
     return L['x'], L['y']
 
 
+def lay_xy_of(d, sc, nm):
+    """Draw position for layer `nm` of the judged dir.
+
+    REEF-06b (2026-11-22): a candidate layer PNG cut out of a bake is cropped to
+    its own alpha bbox, so it carries its own screen offset. Composing it at the
+    PRODUCTION position drew candidate art displaced by the crop margin (~101,~339
+    px on REEF-06 candidate C), so every historical candidate G2/G1 number judged
+    pixels that no renderer ever draws. A dir that ships a manifest.json is judged
+    at ITS OWN geometry (the same contract reef_density_probe --candidate uses);
+    partial candidate dirs and the shipped bytes fall back to production.
+    """
+    if os.path.abspath(d) != SCEN:
+        p = os.path.join(d, 'manifest.json')
+        if os.path.isfile(p):
+            L = json.load(open(p)).get('layers', {}).get(nm)
+            if L is not None:
+                return int(L['x']), int(L['y'])
+    return lay_xy(sc, nm)
+
+
 def compose(d, sc, phase, bucket):
     """bucket 0=day 1=twilight 2=static only (no caustics)."""
     img = BS.water_backdrop(night=False).copy()
-    bx, by = lay_xy(sc, 'bg_reef')
-    BS.over(img, arr(sc, 'bg_reef.png'), bx, by)
-    sx, sy = lay_xy(d, 'sand_floor') if os.path.isfile(os.path.join(d, 'manifest.json')) \
-        else lay_xy(sc, 'sand_floor'), None
-    sy = lay_xy(sc, 'sand_floor')[1]
-    BS.over(img, arr(d, 'sand_floor.png'), lay_xy(sc, 'sand_floor')[0], sy)
+    bx, by = lay_xy_of(d, sc, 'bg_reef')
+    BS.over(img, arr(d, 'bg_reef.png'), bx, by)
+    fx, fy = lay_xy_of(d, sc, 'sand_floor')
+    BS.over(img, arr(d, 'sand_floor.png'), fx, fy)
     if bucket < 2:
         suf = '' if bucket == 0 else '_tw'
         cy = json.load(open(os.path.join(sc, 'manifest.json')))['caustics']['y']
@@ -136,12 +157,12 @@ def compose(d, sc, phase, bucket):
             o = int(ph) % tw_
             for k in range(-1, W // tw_ + 1):
                 BS.over_gamma(img, c, o + k * tw_, cy)
-    mx, my = lay_xy(sc, 'mid_reef')
+    mx, my = lay_xy_of(d, sc, 'mid_reef')
     mid = arr(d, 'mid_reef.png')
     BS.over(img, mid, mx, my)
     for nm in ('fg_left', 'fg_right'):
-        x, y = lay_xy(sc, nm)
-        BS.over(img, arr(sc, nm + '.png'), x, y)
+        x, y = lay_xy_of(d, sc, nm)
+        BS.over(img, arr(d, nm + '.png'), x, y)
     return BS.lin_to_srgb(np.clip(img, 0, 1)) * 255.0
 
 
@@ -222,6 +243,12 @@ def mesh_metrics(sand_dir):
 
 
 def occ_screen(sc):
+    """Open-sand population for G2: deliberately the SHIPPED scene's occupancy,
+    never the candidate's. The G2 law pins luma of the sand the shipped scene leaves
+    open, so the measured population is fixed and every candidate stays comparable
+    to the 154.53 calibration (a candidate that moved the mask would be scored
+    against a different sand). REEF-06a-P2's corrected-G2 instrument did the same.
+    """
     acc = np.zeros((H, W), np.float32)
     for nm in ('mid_reef', 'fg_left', 'fg_right'):
         p = os.path.join(sc, nm + '.png')

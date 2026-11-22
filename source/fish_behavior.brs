@@ -368,7 +368,7 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
         sgn = -1
     end if
     if oldFace = 1 then sideMark = "R" else sideMark = "L"
-    f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), cells: sideMark, done: false }
+    f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), capCell: turnCapCell(ctx, f.artKey), cells: sideMark, done: false }
     print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
 end sub
 
@@ -422,7 +422,7 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         if f.resting then return
         ta2 = turn2ArtFor(ctx, f.artKey)
         if ta2 = invalid then return
-        f.pyaw = { cell: 0, dkey: -1, art: ta2, deg: deg, hold: 0.0 }
+        f.pyaw = { cell: 0, dkey: -1, art: ta2, deg: deg, hold: 0.0, cap: turnCapCell(ctx, f.artKey) }
         p = f.pyaw
         print "[pyaw] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " spd="; Int(spd)
     else if deg < 8.0 or spd < f.cruise * 0.18 then
@@ -436,12 +436,16 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
     p.deg = deg
     c = Int(deg / 22.5 + 0.5)
     if c > 4 then c = 4
+    ' FA07-R3 candidate: a capped species may never PARK on a fused-nose cell
+    ' (no-op at cap 4; the hysteresis below then only rings within allowed cells)
+    if c > p.cap then c = p.cap
     ' hysteresis is BOTH spatial (half-step + 5 deg band) and temporal: a cell
     ' holds for 0.2 s so a tightly schooling fish cannot pop between yaw poses
     ' frame to frame (the clause-4 chatter law, per-fish measured).
-    if Abs(deg - p.cell * 22.5) > 16.25 and tnow >= p.hold then
+    if c <> p.cell and Abs(deg - p.cell * 22.5) > 16.25 and tnow >= p.hold then
         p.cell = c
         p.hold = tnow + 0.2
+        if ctx.yawCap.cellLog then print "[yawcap] pyaw "; f.artKey; " id"; f.id; " cell="; c; " yaw="; c * 22.5; " cap="; p.cap; " deg="; Int(deg)
         print "[pyaw] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; c
     end if
 end sub

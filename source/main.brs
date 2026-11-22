@@ -805,6 +805,47 @@ function turn2MetaFor(key as string) as dynamic
     return { dur: 0.8, dip: 0.35 }
 end function
 
+' FA07-R3 CANDIDATE (2026-11-22, route 1 of APPROVALS row 20): per-species
+' nose-yaw presentation cap for the turn2 cell set. The queen's f3/f4 cells
+' (yaw 67.5/90) project its shared-island eyes into one fused cyclops mass at
+' device scale - measured GEOMETRIC by FA07-R2, art cannot fix it by skin.
+' Until the route-2 eye re-anchor ships, the runtime must not PRESENT those
+' cells. Art bytes are untouched; the smoothstep/180-deg turn law is untouched
+' (the flip still completes and the velocity stays art-synced); only the cell
+' index drawn near the seam is clamped, so the mirror-side swap crosses on the
+' 45-deg cell - both sheets' f2 are the same yaw by the per-cell mirror bake
+' law, so the seam stays a side transition, not a half-turn.
+' Data-driven like turn2MetaFor: moorish idol / raccoon butterfly are
+' DELIBERATELY absent - their nose-on is photo-faithful, they stay uncapped.
+' Value = max yaw degrees presented (cell = floor(cap/22.5)); -1 = uncapped.
+function faceYawCapDeg(key as string) as dynamic
+    if key = "queen_angelfish" then return 45.0
+    return -1.0
+end function
+
+' Candidate flag (house debug-function convention, cf. dayCycleDebug): the cap
+' is inert until enabled, so the sim A/Bs exact PRE vs CAPPED bytes. cellLog
+' prints every turn2 cell the runtime actually presents (witness/debug only -
+' default off, per the forceHour print-hygiene lesson).
+' PROMOTED 2026-11-22 (FA07-R3): enabled=true after the full witness - 511
+' capped flips with zero fused-cell presentations, flip completes on the
+' 45-deg mirror seam, pacing PASS, zero engine errors (REPORT-R3.md; hub
+' card fish-art07). Device deploy still needs the separate human word.
+function yawCapCandidate() as object
+    return { enabled: true, cellLog: false }
+end function
+
+' Highest turn2 cell index this fish may present (4 = the uncapped law).
+' Called at arc/pose start only, never in the per-frame draw path.
+function turnCapCell(ctx as object, key as string) as integer
+    if not ctx.yawCap.enabled then return 4
+    d = faceYawCapDeg(key)
+    if d < 0 then return 4
+    c = Int(d / 22.5 + 0.0001)
+    if c > 4 then c = 4
+    return c
+end function
+
 ' Lazy 5-cell turn2 sheet pair (near bucket only, native size). The _l sheet
 ' ships as the exact per-cell mirror; if it is missing we mirror at load,
 ' which is the same byte law mirrorSheet implements.
@@ -1745,7 +1786,7 @@ sub runAquarium()
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
-        turnArt: {}, turn2Art: {}, turn2KiB: 0, catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        turnArt: {}, turn2Art: {}, turn2KiB: 0, yawCap: yawCapCandidate(), catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
@@ -1960,9 +2001,12 @@ sub runAquarium()
                     tc = Int((180.0 - a2.deg) / 22.5 + 0.5)
                     tr = not a2.oldRight
                 end if
+                ' FA07-R3 candidate: never present a fused-nose cell (no-op at cap 4)
+                if tc > a2.capCell then tc = a2.capCell
                 tk = tc
                 if tr then tk = tk + 8
                 if tk <> a2.dkey then
+                    if ctx.yawCap.cellLog then print "[yawcap] arc "; f.artKey; " id"; f.id; " cell="; tc; " yaw="; tc * 22.5; " cap="; a2.capCell; " side="; a2.cells
                     if tr <> a2.lastSide then
                         a2.cells = a2.cells + "|"
                         a2.lastSide = tr

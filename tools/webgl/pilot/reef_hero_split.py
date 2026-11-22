@@ -24,22 +24,27 @@ import floor_fix as FF                           # noqa: E402
 
 W, H = 1280, 720
 TH_MID, TH_FAR = 38.56, 68.06
-# FINDING (REEF-06a-P2, 2026-11-22): reef_bake.js bufToPng() pastes the raw
+# FINDING (REEF-06a-P2, 2026-11-22): reef_bake.js bufToPng() pasted the raw
 # render-target readback (bottom row first) straight into a top-first ImageData ->
-# every baked pass is stored VERTICALLY MIRRORED (verified: fg boulders at world
-# z=+7 occupy rows 0-129 of reef_color.png; the far ridge z=-31 occupies ~179-289).
-# Production files are NOT edited (measure-only lane); this split stage flips the
-# passes upright before splitting, so candidate gates judge what the eye would see.
-FLIP = True
+# every baked pass was stored VERTICALLY MIRRORED (re-measured in REEF-06b on the
+# committed composed_c/ passes: fg boulders at world z=+7 occupied rows 0-379 and
+# the far ridge at z=-31 sat BELOW them at rows 198-341 - upside down).
+# REEF-06b (2026-11-22) fixed bufToPng at the source (reef_bake.js + the copy in
+# reef_hero_bake04.js), so passes now arrive upright and this compensation is OFF.
+# Set it back to True only when splitting passes baked before that fix - e.g. the
+# stored passes in tools/fish-render/scenery/composed_c/, which are mirrored.
+FLIP = False
 
 
-def split_dir(out_dir):
+def split_dir(out_dir, flip=FLIP):
+    """flip=False for passes baked after the REEF-06b bufToPng fix (upright at the
+    source); pass True for pre-fix/mirrored passes such as composed_c/'s."""
     color = np.asarray(Image.open(os.path.join(out_dir, 'reef_color.png'))).astype(np.uint8)
     depth = CR.decode_depth(np.asarray(Image.open(os.path.join(out_dir, 'reef_depth.png'))
                                        ).astype(np.uint8))
     idp = CR.decode_id(np.asarray(Image.open(os.path.join(out_dir, 'reef_id.png'))
                                   ).astype(np.uint8))
-    if FLIP:
+    if flip:
         color = np.flipud(color)
         depth = np.flipud(depth)
         idp = np.flipud(idp)
@@ -61,19 +66,11 @@ def split_dir(out_dir):
     mid = np.asarray(Image.open(os.path.join(out_dir, 'mid_reef.png')))
     mid = FF.f1_tail(mid)
     Image.fromarray(mid, 'RGBA').save(os.path.join(out_dir, 'mid_reef.png'), optimize=True)
-    man = CR.build_manifest(out_dir)
-    # composed_reef mirrors the PRODUCTION manifest (no draw_order/screen);
-    # stamp the candidate's own from composed_c's (same layer set/format).
-    ref = json.load(open(os.path.join(COMP_C, 'manifest.json')))
-    man['screen'] = ref.get('screen', [W, H])
-    if 'draw_order' in ref:
-        man['draw_order'] = ref['draw_order']
-    # MEASURE-ONLY FIX: composed_reef.build_manifest keeps PRODUCTION x/y for a
-    # PNG cropped to its own bbox -> the layer draws displaced (all prior REEF-06
-    # candidate gate numbers inherit this). Stamp the true crop offsets instead.
-    man['layers']['mid_reef']['x'], man['layers']['mid_reef']['y'] = Crop
-    man['layers']['mid_reef']['w'], man['layers']['mid_reef']['h'] = c.shape[1], mid.shape[0]
-    json.dump(man, open(os.path.join(out_dir, 'manifest.json'), 'w'), indent=1)
+    # REEF-06b: build_manifest now takes the crop offsets natively, so the
+    # manifest and the bbox-cropped PNG agree (was: production x/y on a layer
+    # cropped to its own bbox, which drew candidate art ~101/339 px off).
+    # screen/draw_order ride along from the production manifest it mirrors.
+    CR.build_manifest(out_dir, crops={'mid_reef': Crop})
     # ---- C1 direct: per-object projected silhouettes from the ID pass ----------
     # (actual composed render, not a bbox proxy): boulder vs every rock_09 instance,
     # aspect-preserving 64x64 normalised outlines, same metric as the C1 candidate law.

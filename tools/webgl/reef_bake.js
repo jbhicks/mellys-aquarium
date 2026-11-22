@@ -294,7 +294,18 @@ function bufToPng(buf, w, h) {
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d');
-  ctx.putImageData(new ImageData(new Uint8ClampedArray(buf), w, h), 0, 0);
+  // REEF-06b (2026-11-22): readRenderTargetPixels returns GL rows, i.e. BOTTOM row
+  // first, while ImageData is TOP row first. Pasting without a flip stored every
+  // REEF-06 pass vertically mirrored (fg boulders at world z=+7 landed in rows
+  // 0-379, the far ridge below them; measured in DECISION-LOG REEF-06a-P2 and
+  // re-proved in REEF-06b). Flip the buffer row by row before the paste.
+  const src = new Uint8ClampedArray(buf);
+  const out = new Uint8ClampedArray(src.length);
+  const stride = w * 4;
+  for (let y = 0; y < h; y++) {
+    out.set(src.subarray(y * stride, (y + 1) * stride), (h - 1 - y) * stride);
+  }
+  ctx.putImageData(new ImageData(out, w, h), 0, 0);
   return canvas.toDataURL('image/png');
 }
 

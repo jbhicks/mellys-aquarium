@@ -67,6 +67,12 @@ class Sink(BaseHTTPRequestHandler):
         pass
 
 
+def _opt(place, key):
+    """capture() is called with an argparse Namespace (orchestrated path) or a
+    plain dict (phase-replay path)."""
+    return place[key] if isinstance(place, dict) else getattr(place, key, None)
+
+
 def capture(out_dir, show_boulder, place, page):
     from playwright.sync_api import sync_playwright
     os.makedirs(out_dir, exist_ok=True)
@@ -76,6 +82,8 @@ def capture(out_dir, show_boulder, place, page):
     srv.timeout = 0.5
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     qs = 'shotPort=%d&candidate=C' % port
+    if _opt(place, 'extra'):
+        qs += '&extra=%s' % _opt(place, 'extra')
     if show_boulder:
         qs += '&bshow=1&bx=%g&by=%g&bz=%g&bh=%g&byaw=%g' % (
             place['bx'], place['by'], place['bz'], place['bh'], place['byaw'])
@@ -111,6 +119,9 @@ def main():
     ap.add_argument('--bz', type=float, default=-11.5)
     ap.add_argument('--bh', type=float, default=5.0)
     ap.add_argument('--byaw', type=float, default=0.4)
+    ap.add_argument('--extra', default=None,
+                    help='measure-only extra placement class on the hero page '
+                         "(e.g. '4rr' = red-route-1's four near-right rocks)")
     ap.add_argument('--page', default='http://127.0.0.1:8091')
     ap.add_argument('--split-py', default=os.path.join(
         REPO, 'tools', 'fish-render', '.venv', 'bin', 'python'))
@@ -123,7 +134,7 @@ def main():
         return capture(out, a.show_boulder, a, a.page)
     # orchestrate: capture here (has playwright), split in the scenery venv (has PIL)
     capture(out, a.show_boulder,
-            dict(bx=a.bx, by=a.by, bz=a.bz, bh=a.bh, byaw=a.byaw), a.page)
+            dict(bx=a.bx, by=a.by, bz=a.bz, bh=a.bh, byaw=a.byaw, extra=a.extra), a.page)
     cmd = [a.split_py, os.path.abspath(__file__), out, '--phase', 'split']
     r = subprocess.run(cmd)
     sys.exit(r.returncode)

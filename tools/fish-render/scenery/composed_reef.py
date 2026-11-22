@@ -222,10 +222,19 @@ def tone_layer(arr, gamma=0.55, gain=1.8, sand_tint=(0.95, 0.88, 0.72)):
     return out.astype(np.uint8)
 
 
-def build_manifest(out_dir):
+def build_manifest(out_dir, crops=None):
     """Mirror the production manifest, updating only the reef layer entries.
-    Keep production draw positions so gates evaluate the new art in the
-    same screen layout; only width/height/bytes change with the new bake."""
+
+    REEF-06b (2026-11-22): a layer cut out of the bake is saved cropped to its own
+    alpha bbox, so it carries its own screen offset. Drawing that PNG at the
+    PRODUCTION x/y displaced the candidate art by the crop margin (~101,~339 px
+    on candidate C) and every candidate-mode gate judged that displaced layout
+    (measured in DECISION-LOG REEF-06a-P2). `crops` maps layer name -> (x, y) of
+    the crop, and those offsets are written for those layers; layers copied through
+    from production (no crop entry) keep their shipped positions, so the manifest
+    and the PNGs always agree.
+    """
+    crops = crops or {}
     man_path = os.path.join(SCEN, 'manifest.json')
     if not os.path.exists(man_path):
         print('WARN: no production manifest at', man_path)
@@ -237,8 +246,10 @@ def build_manifest(out_dir):
             continue
         im = Image.open(p)
         prod = man['layers'].get(nm, {})
-        x = prod.get('x', 0)
-        y = prod.get('y', 0)
+        if nm in crops:
+            x, y = int(crops[nm][0]), int(crops[nm][1])
+        else:
+            x, y = prod.get('x', 0), prod.get('y', 0)
         man['layers'][nm] = dict(
             file=nm + '.png', x=x, y=y, w=im.width, h=im.height,
             bytes=im.width * im.height * 4,
@@ -351,6 +362,13 @@ def main():
         x, y, c = crop_alpha(layer)
         layers['bg_reef'] = (x, y, c)
         Image.fromarray(c, 'RGBA').save(out_bg, optimize=True)
+    # REEF-06b: carry the shipped sand through too, so the bake table is a complete
+    # layer set. Without it floor_gate.py's G4 mesh law crashes on the dir
+    # (it opens <dir>/sand_floor.png directly); composed_c/ only ever worked because
+    # the file was hand-copied there.
+    prod_sand = os.path.join(SCEN, 'sand_floor.png')
+    if os.path.exists(prod_sand):
+        shutil.copy2(prod_sand, os.path.join(out_dir, 'sand_floor.png'))
 
     # Foreground frames: retain the shipped frames. The 3D scene still renders
     # its own fg boulders for depth/object-ID, but the exported fg layers are
@@ -378,10 +396,15 @@ def main():
     mid = np.asarray(Image.open(mid_path))
     mid = FF.f1_tail(mid)
     Image.fromarray(mid, 'RGBA').save(mid_path, optimize=True)
-    # update crop after F1
+    # Update the layer record after F1. REEF-06b: F1 only ever ADDS rows below the
+    # crop, so the layer keeps its screen offset; re-deriving x/y from the post-F1
+    # alpha bbox gives (0,0) (the crop is already tight) and would draw the
+    # candidate in the top-left corner of the frame.
+    ox, oy, _ = layers['mid_reef']
     ys, xs = np.where(mid[..., 3] > 0)
     if len(xs):
-        layers['mid_reef'] = (int(xs.min()), int(ys.min()), mid[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+        layers['mid_reef'] = (ox + int(xs.min()), oy + int(ys.min()),
+                              mid[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
 
     # metrics
     per_layer = {}
@@ -393,7 +416,7 @@ def main():
                  per_layer[name]['components'], per_layer[name]['clones'],
                  per_layer[name]['suspect'], per_layer[name]['worst_iou']))
 
-    build_manifest(out_dir)
+    build_manifest(out_dir, crops={nm: (v[0], v[1]) for nm, v in layers.items()})
 
     report = {
         'candidate': 'C',

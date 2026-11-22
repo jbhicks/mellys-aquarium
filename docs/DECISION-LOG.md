@@ -4101,3 +4101,65 @@ behavior was changed — measurement closed the lane.
 - Row 20 restate: route (1) yaw cap now formally orchestrator-APPROVED
   (runtime lane), R3 candidate witnessing; open human calls narrowed to
   route (2) sculpt budget + future deploy word. Hub card rebuilt to match.
+
+## 2026-11-22 — HUMAN VERDICT BATCH (10 calls) + R3 yaw-cap WITNESSED GREEN + repo-promoted + housekeeping executed [orch]
+
+- **The batch (human, via review round):** row 4 tang family -> **(b) UF:FISH:4456
+  scan geometry** (overrides the direct-2D lean); row 15 maomao -> **PROMOTE**;
+  row 16 humuhumu -> **re-film at uBob ~0.012**; rows 11+14 eel + moray ->
+  **accept both** (creatures stay flag-gated until runtime wiring + row-10
+  re-capture); rows 2/3/5 -> **accept all** (loft/turn final, anthias violet
+  kept, achilles paler kept); row 12 spotfin + disc family -> **direct-2D**;
+  row 9 NOAA sweep -> human will do it this week; row 10 re-capture deferred;
+  row 20 route 2 -> **fund AFTER R3 evidence review**.
+- **Housekeeping executed on the authorizations:** 2 zero-cited GLBs deleted
+  (69 MB); origin `wip/fish-quality-2026-11-15` (4e58bcb) + `wip/lobe-hero-v27`
+  (3ff8640) + `live/c-qwen2` deleted; local `wip/achilles-tang-face` (b0f5d0e)
+  + `eval/reef06-b1fe9b3` (dd437cf) deleted. Residual origin branches
+  `feat/deploy-portability` + `feat/fish-integrity-milestone` NOT authorized —
+  stay. APPROVALS rewritten (rows re-struck; 17 stays open, was not in batch).
+- **FA07-R3 WITNESSED GREEN** (recovered lane finished from disk): code law
+  verified (cell = floor(cap/22.5); queen 45 deg; moorish/raccoon deliberately
+  uncapped; pyawPose park respects cap; debug prints flag-gated). Pacing: fused
+  exposure 255.6->0 ms/turnaround, total turn unchanged, min dwell 14 frames.
+  brs-node witness 240 s x3: CAP 511 flips ZERO fused-cell presentations,
+  flips complete side-to-side; PRE 346 flips 100% fused; PRECL (flag off)
+  byte-reproduces PRE; zero engine FAILED lines. check_all 11/11 with diff.
+  Frames reviewed by eye: PRE max-nose = fused cyclops, CAPPED 45-deg = two-eye
+  read; seam reads as a side transition (1-frame 90-deg apparent step vs the
+  fleet-standard 180-deg flash — smaller than what every other fish already ships).
+- **Orchestrator promotion:** `yawCapCandidate() enabled:true` committed to
+  repo (device deploy word still separate, not given). Route-2 funding decision
+  now rides on the human review of the two filmstrips on hub card fish-art07.
+- **Lanes dispatched on the verdicts:** MAOMAO-PROMOTE (promotion chain),
+  HUMUHUMU-REFILM (uBob 0.012 re-film + gates), TANG-01-PLAN (measure-only
+  param-mapping plan from the on-disk UF:FISH:4456 measurements — plan gate
+  before any topology edit). REEF-06b finisher still running (studio).
+
+## 2026-11-22 — REEF-06b FINAL: honest table = ONE defect; red-route-1 EXONERATED; orchestrator promotions + REEF-06c/TANG-01 dispatch [orch]
+
+- REEF-06b finisher closed (slot released, :8091 free, check_all 11/11).
+  Honest re-adjudication: C2/C3/G2 convictions were all instrument-shadow
+  (mirrored passes + layer offsets); the committed candidate-C table was ONE
+  defect from green — the C1 rock_09 clone wall (0.919/0.932/0.943 +
+  5-member cluster, owners ID'd 1013/1016/1017/1020). Red route 1 re-run on
+  honest bytes PASSES — the 2026-11-21 "asset vocabulary exhausted" history
+  that drove row 19 is RE-STATED: it convicted the mirror, not the reef.
+  Row 19's ANSWER (fetch+vet CC0 boulders) stands on its own merits.
+- Orchestrator calls: (1) promoted the corrected bake passes over
+  composed_c/ (corrC; void mirrored set preserved as composed_c.pre06b_void,
+  git-ignored tree, sha of manifest matches corrC/corrD pair); (2) eye-checked
+  the BOULDER04 sweep sheet — up10/dn10 crowns close the right corner, warm
+  boulder family vs grey slab wall, composition reads better than baseline;
+  (3) new art defects queued (floating hero corals x5, mid_stag x anomaly);
+  (4) hub reef06-iterations card rewritten VOID->CORRECTED with the honest
+  table + REEF-06b shots; reef06a-intake card updated to sweep-optimal.
+- **REEF-06c DISPATCHED** (right-wall authoring on honest bytes: hero
+  boulder_04 @ base -14.16 + de-clone wall + float fixes + full honest
+  re-measure + hero/day composites + provenance staging).
+- **TANG-01-PLAN DISPATCHED** (row 4 verdict (b)): measure-only param-mapping
+  plan from the already-mounted UF:FISH:4456 scan + existing anatomy archive;
+  PLAN returns for orchestrator approval BEFORE any topology edit (plan gate).
+- Fleet-slot queue from the verdict batch (serial, after current lanes):
+  MAOMAO-PROMOTE (row 15 word), HUMUHUMU-REFILM (row 16 word), SPOTFIN-2D
+  (row 12 decision). Yaw cap is repo-live (enabled) but NOT deployed.

@@ -355,9 +355,45 @@ the C1 rock_09-only mid wall (pairs 0.919–0.943 — confirmed on honest bytes)
 the bg←mid pair (0.632, passes). All prior candidate numbers + hub
 reef06-iterations strips are VOID pending REEF-06b.
 
-### REEF-06b — bake instrument fix + measurement re-adjudication (2026-11-22)
+### REEF-06b — bake instrument fix + measurement re-adjudication (2026-11-22) — COMPLETE
 
-**Priority/status:** M2 / RUNNING (slot `E-orch-reef`) — fix the flip
+**Result (slot `E-orch-reef`, released; orchestrator promoted the honest
+passes over `composed_c/`, keeping the void mirrored set as
+`composed_c.pre06b_void`):** blast radius proven by sha — shipped
+`images/scenery` bytes were never contaminated (BEFORE == FINAL, 16 files).
+Determinism: geometry/ID/composed layers byte-identical x2; `reef_color` jitters
+0.018% (texture settle), every gate number identical. Honest baseline vs the
+void history on the committed candidate-C table:
+
+| Law | Void (mirrored bytes) | Honest | Verdict change |
+|---|---|---|---|
+| C2 mid←fg | 0.0458 FAIL | **0.0971 PASS** | overturned |
+| C3 | FAIL, 24% orphan shadow | **NO-VERDICT** (base coverage 0.201 < 0.25) | overturned |
+| G2 open_sand | 144.97 FAIL | **151.16 PASS** | overturned |
+| C1 mid wall | "right-centre" conviction | **0.919/0.932/0.943 + 5-member cluster — owners = `mid_rock` rock_09 clones 1013/1016/1017/1020** | **stands — the one real defect** |
+
+Red route 1 re-baked on honest bytes: **C2 0.179 PASS, no new C1 repeat, G2
+151.16 PASS** — the 2026-11-21 conviction (and the "vocabulary exhausted"
+conclusion behind row 19) was produced by the mirrored instrument. Boulder
+sweep at x27 z−15.5 yaw1.2: recommended base **y −14.16** — C2 0.115 PASS, G2
+bit-identical, zero new C1 repeats, max IoU 0.696, visible crown; the P2 stored
+frame was genuinely red (0.043 + 0.873 brain-coral hit). New first-true-view
+art defects (authoring queue): 5/6 mid-band hero corals float 86–128 px above
+pillar tops (bake world z=−8 vs mid_rock tops −11.5…−12); `mid_stag` renders at
+screen x≈24 world vs table x=4 and is tiny (possibly near-culled).
+
+### REEF-06c — right-wall authoring on honest bytes (2026-11-22)
+
+**Priority/status:** M2 / DISPATCHED (slot `E-orch-reef`) — compose the fix for
+the ONE standing defect: boulder_04 hero at base y −14.16 (REEF-06b sweep
+rec) + de-clone the C1 wall (rock_09 clones 1013/1016/1017/1020 broken up with
+the vetted CC0 boulder variety) + land the 5 floating hero corals + resolve the
+`mid_stag` x anomaly. Deliverables: corrected candidate bake table, honest
+C1/C2/C3/G2 re-run via the fixed instruments, hero + day composite to the hub,
+provenance row staged (CREDITS merge at promotion). No production bake or
+deploy without the orchestrator's art verdict and the separate deploy word.
+
+**Legacy text (superseded by the result above — kept for the audit trail):** fix the flip
 (`reef_bake.js`), the candidate layer placement (`composed_reef.py` manifest),
 and `floor_gate.compose` candidate positioning; prove by sha that SHIPPED
 production art was never contaminated by the flip (expected: flip lives only in

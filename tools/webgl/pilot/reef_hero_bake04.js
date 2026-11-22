@@ -13,6 +13,9 @@ import { createWater } from '../water.js';
 
 const W = 1280, H = 720;
 const DEPTH_FAR = 120.0;
+// REEF-06b: read the query string at module scope so the placement tables below
+// can be parameterised (?extra=4rr).
+const BAKE_PARAMS = new URLSearchParams(location.search);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(1);
@@ -246,6 +249,21 @@ async function composeCandidateC() {
     placeRock(rock, x, z, h, yaw, 'mid_rock', midY, 1.6);
   }
 
+  // ---- REEF-06b measure-only: reconstructed red-route-1 right-wall mass ------
+  // Red route 1 (2026-11-21) was reverted uncommitted, so its exact spots are
+  // gone; this re-lays the same documented placement CLASS - "four near-right
+  // rocks (z -10..-13, base -14.5)" - on the current table, so the conviction
+  // ("asset vocabulary exhausted") can be re-tested on corrected bytes.
+  // Baked ONLY through this measure-only page, never by reef_bake.js. ?extra=4rr
+  if (BAKE_PARAMS.get('extra') === '4rr') {
+    const route1Spots = [
+      [15.5, -10.0, 3.6, 0.20], [19.0, -11.5, 4.2, -0.15],
+      [22.5, -12.5, 3.9, 0.30], [26.0, -13.0, 3.5, -0.25],
+    ];
+    for (const [x, z, h, yaw] of route1Spots)
+      placeRock(rock, x, z, h, yaw, 'mid_rock_r1', -14.5, 1.6);
+  }
+
   // Foreground frames: modest side boulders close to camera
   placeRock(rock, -13, 7, 4.2, 0.35, 'fg_rock_l', -9.8);
   placeRock(rock, 13, 7, 4.2, -0.35, 'fg_rock_r', -9.8);
@@ -356,7 +374,16 @@ function bufToPng(buf, w, h) {
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d');
-  ctx.putImageData(new ImageData(new Uint8ClampedArray(buf), w, h), 0, 0);
+  // REEF-06b: flipped like tools/webgl/reef_bake.js (GL readback is bottom-row-first).
+  // Keep the two copies byte-equivalent in this function; reef_hero_split.py's FLIP
+  // compensation is off since this fix.
+  const src = new Uint8ClampedArray(buf);
+  const out = new Uint8ClampedArray(src.length);
+  const stride = w * 4;
+  for (let y = 0; y < h; y++) {
+    out.set(src.subarray(y * stride, (y + 1) * stride), (h - 1 - y) * stride);
+  }
+  ctx.putImageData(new ImageData(out, w, h), 0, 0);
   return canvas.toDataURL('image/png');
 }
 
