@@ -408,6 +408,46 @@ itself have been convicted by the bug and must be re-stated on honest bytes.
 Outputs: corrected baseline table, REEF-06b-{BASELINE,BOULDER04,C1WALL} shots,
 rewritten hub strips, and a DECISION-LOG history correction.
 
+### REEF-06d — promotion + device deploy runbook (2026-11-22, human standing order)
+
+**Priority/status:** M2 / QUEUED behind REEF-06c. Human standing order
+2026-11-22 (DECISION-LOG): **deploy after major features**, with the
+bottom/rocks/coral changes named as the priority payload, then refine the
+sticker look further. When REEF-06c returns its corrected candidate
+(boulder_04 hero + de-cloned wall + landed hero corals, honest gates green):
+
+1. **Orchestrator art verdict** — eye-check hero + day composites on the hub
+   (`REEF-06c-HERO/DAY`) against `REEF-06b-BASELINE` before anything moves.
+2. **Promote bytes** (composed_reef.py's own documented step, made explicit):
+   copy the candidate's `bg_reef/mid_reef/fg_left/fg_right/sand_floor` PNGs +
+   `manifest.json` over `images/scenery/`. Today the candidate differs from
+   shipped ONLY in `mid_reef` (geometry x101 y339 1134x324 vs shipped x37 y470
+   1003x248) — 06c's float fixes may move more; diff before copy.
+3. **Re-derive anchors:** `reef_anchors.py --write` then `--check` (anchors
+   follow geometry; the generated brs must hit the new layers).
+4. **Re-pin the determinism lineage:** REEF-02 clause (7) pins
+   `build_scene.py` -> shipped `mid_reef.png` bit-identical (sha 23ccab68…).
+   A 3D-baked candidate mid_reef ENDS that builder lineage for this layer —
+   re-run `determinism_check.py` against the NEW bytes, record the re-pin
+   here, and keep the builder's own bit-reproducibility (other layers) intact.
+5. **Shipped-bytes gates:** `reef_density_probe.py`, `floor_gate.py`,
+   `caustics_gate.py` judge `images/scenery` by default — run after copy;
+   they become the new honest baseline.
+6. **Deploy chain (ROKU-01 law):** bump manifest `build_version` 30 -> 31,
+   `tools/package.py`, `.venv/bin/python tools/check_all.py --deploy` GREEN,
+   then `tools/deploy_roku.py` (password from `~/.config/roku_env.sh`, never
+   printed). Wait for idle to start the screensaver — NEVER `/keydown/PowerOff`
+   (strands the stick). Witness: `tools/verify_deploy.py --observe=8` — boot
+   line must show the NEW version, advancing fps, zero error lines.
+   The package also carries the promoted yaw cap (FA07-R3) + maomao promotion.
+7. **Post-deploy sticker-refinement slice (REEF-06e, next):** ground the new
+   art on-device — caustics/wet-specular audit over the new coral vocabulary,
+   C3 contact-footprint check on the hero boulder, and per-instance sway rates
+   if the hero corals read static beside live ones.
+
+No deploy before steps 1-6 complete; an inconclusive gate is a blocker, not a
+green.
+
 ## REEF-05 — Layered reef depth, density and detail
 
 **Priority/status:** M2 / Staged now, one hero replacement per milestone

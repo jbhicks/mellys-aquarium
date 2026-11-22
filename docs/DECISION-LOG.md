@@ -4163,3 +4163,24 @@ behavior was changed — measurement closed the lane.
 - Fleet-slot queue from the verdict batch (serial, after current lanes):
   MAOMAO-PROMOTE (row 15 word), HUMUHUMU-REFILM (row 16 word), SPOTFIN-2D
   (row 12 decision). Yaw cap is repo-live (enabled) but NOT deployed.
+
+## 2026-11-22 — HUMAN STANDING ORDER: deploy after major features, reef is the priority payload [orch]
+
+- Evening instruction from the human: keep working the roadmap until paused,
+  keep the verify page fresh, keep this log current — and **deploy to the Roku
+  after major features**, explicitly naming the bottom/rocks/coral work as the
+  thing to get onto the device, then to refine further past the sticker look.
+  This SUPERSEDES the per-feature deploy-word default (rows 15/16/20 amended);
+  the ROKU-01 gate (check_all --deploy green) + runtime witness remain law.
+- Recorded as APPROVALS row 21 (standing order) + story §REEF-06d promotion +
+  deploy RUNBOOK: art verdict -> composed layers over images/scenery ->
+  reef_anchors --write/--check -> determinism RE-PIN (a 3D-baked mid_reef ends
+  the build_scene.py lineage for that one layer — honest, logged; other layers
+  stay bit-reproducible) -> shipped-bytes gates -> build_version 31 ->
+  check_all --deploy -> deploy_roku.py -> verify_deploy witness. First package
+  under the order: REEF-06 art + queen yaw cap (promoted today) + maomao.
+- Post-deploy slice queued as §REEF-06e sticker-refinement: caustics/wet-
+  specular audit over the new coral vocabulary, C3 contact-footprint on the
+  hero boulder, sway rates on the hero corals if they read static live beside
+  the animated ones.
+- Hub: new card "reef-to-device" (plan up for objection; otherwise it ships).
