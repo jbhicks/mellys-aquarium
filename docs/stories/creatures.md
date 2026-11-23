@@ -13,15 +13,20 @@ lofted, filmed (peek/sway/retract/hidden) and gated to
 APPROVALS row 11).** Remaining: substrate/burrow-contact clause (REEF-07
 browser re-capture, human — deferred 11-22) + the runtime row;
 `creaturesEnabled()` stays false until both land.
-> **RUNTIME ROW EXECUTING 2026-11-22:** LIFE-RUNTIME-PARK passed its plan gate
-> the same night (DECISION-LOG: 7 rulings — generated `images/creatures/
+> **RUNTIME ROW RE-DISPATCHED 2026-11-23:** LIFE-RUNTIME-PARK passed its plan
+> gate 2026-11-22 (DECISION-LOG: 7 rulings — generated `images/creatures/
 > manifest.json` placement via new `creature_anchors.py` importing (never
 > editing) `reef_anchors.py`; hardcoded `creatureHoles` DELETED outright —
 > 3 of the 5 legacy coords measured INSIDE the deployed fg rock; shared art
 > set implemented — measured 6x per-instance memory error, 3.49 MiB -> 581 KiB
 > worst case; eels retract at night; per-anchor facing; sim-only debug-variant
 > witness + release-build grep guard; `creaturesEnabled()` stays false — the
-> row-10 substrate clause is untouched).
+> row-10 substrate clause is untouched). **Crash audit 2026-11-23: the
+> dispatched implementation lane died in the 11-22 strixite crash before
+> landing any byte** — `creatureHoles` still hand-listed, `artSetForCreature`
+> still dead code, no `creature_anchors.py` in the tree. Re-dispatched as
+> BOARD row K-orch-life under the same seven rulings; nothing lands until the
+> orchestrator reviews its sim-witness evidence.
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL

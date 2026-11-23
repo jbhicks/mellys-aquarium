@@ -4582,3 +4582,18 @@ behavior was changed — measurement closed the lane.
 - **Lanes:** TANG-S1 and REEF-06e finish lanes DONE + released. Next dispatch:
   TANG-01-S2 (film the cleared candidates; sheets through the six-stage gate +
   legend law), and the b01 residual pass before sandC2 promotion.
+- **Orphan audit: LIFE-RUNTIME-PARK never landed (2026-11-23 late, orchestrator):**
+  DEVLOG §18aj + the eel hub card said the creatures runtime slice was
+  "implementation dispatched" the 11-22 night — that lane died in the strixite
+  crash with ZERO bytes landed. Tree audit today: `ctx.creatureHoles` still the
+  hand-listed five (the same five with 3/5 measured inside deployed fg rock),
+  `artSetForCreature` still dead code (returns invalid on cache-miss, nobody
+  calls it — the per-spawn load+rescale 3.49 MiB bug stands), no
+  `creature_anchors.py` anywhere, no LIFE commits after 655faf4. **Decision:
+  re-dispatch the SAME slice under the SAME seven rulings** (lane K, BOARD row) —
+  the plan gate already passed; the rulings are the spec. Added protections from
+  the day's lessons: all evidence under `shots/` (reboot law), atomic .brs
+  writes + immediate self-suite (lane I runs check_all concurrently), and gates
+  pass standalone before the deferred check_all wiring (serialization directive).
+  Story `creatures.md` "EXECUTING" claim corrected to "RE-DISPATCHED" — a stale
+  executing-claim is how a dead lane hides.
