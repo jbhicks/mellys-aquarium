@@ -54,6 +54,10 @@
   0 px bare run, orchestrator re-measured + crop eye-verified; no art change; the
   11-16 'art call' framing corrected; side findings for determinism_check.py +
   probe C3-leg calibration on BOARD).
+  P: REEF05R TOOLING **CLOSED** (determinism_check.py retired; probe C3 sentinel+
+  denominator fixes, pooled truth 1.000; C3 VERDICT SPLIT: top pool-driven, shadow half
+  PASS/OPEN/FAIL honest; prose/md5-anchor hygiene across RESCENE-PROCEDURE et al;
+  selftest 11/11, check_all 13/13. PARKED open item: shadow-half redesign).
 - **Suite:** quick `check_all` 13/13 green (two creature gates wired);
   `--full` **17/17 — zero reds for the first time** (the last red was the
   TANG-01 stale-waiver verdict above).

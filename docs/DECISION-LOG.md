@@ -4831,3 +4831,25 @@ behavior was changed — measurement closed the lane.
   + unwired (mid-half drifted from composed bytes; floor-half 107k px vs sandC3
   — needs re-pin or retirement), and the probe's candidate C3 leg is
   uncalibrated post-06c/sandC3.
+- **REEF05R TOOLING verdict (2026-11-23, orchestrator):** lane P's two
+  findings ruled after independent re-measurement (selftest 11/11 both
+  directions re-run by me; candidate mode reproduced exactly; promotion md5s
+  717be515/43f7f95d verified against shipped bytes). (1) determinism_check.py
+  RETIRED — composed reef bytes are only regenerable by the bake rig, so the
+  script was structurally unrepairable as a comparator; hash-pinning would go
+  red at every promotion while detecting nothing the x2-md5 bake laws +
+  zip_verify_art don't already prove. (2) The C3 instrument lies are fixed: the
+  -99.0 sentinel is finite (fake "measurements"), and the old denominator
+  counted 930/1167 grounded-boulder base columns that cannot have sand under
+  them; the honest pooled reading is 1.000 and BASE_COVER_MIN needed no change.
+  (3) SHADOW-HALF LAW RULING — neither silent PASS nor misleading single FAIL:
+  C3 now splits pool/shadow sub-verdicts; top verdict rides the honestly-
+  adjudicating pool half; the shadow half reads OPEN on post-06c bytes (the
+  row-p80 uniform-sunlit-sand premise is FALSE for the REEF-06c-DAY-approved
+  shaft-cloud shading baked into the floor) — OPEN is informational, numbers
+  always print, never green, never counted in failures; the bimodal-sand
+  sunlit-level redesign is PARKED on BOARD pending explicit go. (4) Hygiene:
+  floor_rebuild stale claim annotated, RESCENE-PROCEDURE rewritten to the true
+  determinism law, ROADMAP/stories instruction lines dated-RETIRED (history left
+  intact). check_all 13/13 with the full set; C1 known-bg_reef-cluster FAIL is
+  a documented art-queue item, not a gate regression.
