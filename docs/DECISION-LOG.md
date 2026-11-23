@@ -4645,3 +4645,26 @@ behavior was changed — measurement closed the lane.
   promotion stays a separate gated act). Probe interface note logged: the
   topology probe's `--glb` entries are NOT joined to `--dir` — bare names
   ERROR by design of that flag; use stem resolution or full paths.
+- **LIFE-RUNTIME-PARK checkpoint 1 RULED — anchors ACCEPTED (2026-11-23,
+  orchestrator):** lane K's generated colony verified with my own instruments
+  before continuation: `--check` = 6 hit / 0 MISS on current bytes;
+  `--check-legacy` re-convicted the same 3-of-5 legacy holes the plan gate
+  measured on 11-22 bytes (x180: reef material at the mouth + 60.4% of the
+  animated body behind fg_left rock; x900: mouth -14 px from the reef foot,
+  swaying head clips the corner; x1140: 99.8% hidden behind fg_right — the
+  shipped code "believed in a nearly invisible colony"), and honestly PASSED
+  x420/x660 (the hand-list wasn't crazy, it ROTTED — the reef grew over it).
+  New colony: 6 burrows, flat sand shelf x 350..878 at the deepest open level,
+  76 px spacing, per-anchor measured facing (3 right / 3 left). Anchor-preview
+  frames eye-verified (colony reads as animals on the sand apron; hub card
+  `creatures-p-anchors`, preview PNGs frozen as verdict evidence). Continuation
+  approved: runtime edits (creatureHoles deleted outright, shared art set,
+  retract-at-night), gates standalone-then-wired-last, flag stays false in repo
+  bytes. The generator running in ~6 s makes it a permanent anti-rot quick
+  gate — the REEF-05 anchor-drift law now enforced for creatures.
+- **HANDOFF §11 de-staled (2026-11-23, orchestrator):** the "old plan still
+  stands" creatures item and the stale WebGL next-steps list are the same
+  stale-claim class that hid the dead 11-22 creatures lane; §11 now carries an
+  editorial pointer (live state = CURRENT-STATE + BOARD + stories index) and
+  item 6 states the LIFE arc facts (eel art promoted, LIFE-RUNTIME-PARK = lane
+  K, moray rides LIFE-RUNTIME-PROMO). Duplicate item numbering fixed.

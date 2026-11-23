@@ -575,6 +575,15 @@ re-download the scan, the boulders and the scallop; the commands are in
    open `http://<pc-ip>:8081/tools/webgl/` on the Shield. Watch the fps line
    in the corner; if the 33 MB tang GLB loads slowly, that is the skin, not
    the browser.
+
+> **Editorial 2026-11-23 (orchestrator):** items 1-5 below are the 2026-11-0x
+> plan-of-the-day and many have since EXECUTED or been superseded — do not
+> treat this list as current: species work moved to the six-stage gate chain +
+> film pipeline (tools/webgl/README, pilot/GATES.md), the tang family is the
+> TANG-01 arc (cards tang-ink-ruling / tang-s2a-cleared), reef realism became
+> the REEF-05/06 series, and GLB decimation shipped long ago (the `lod_fish`
+> `_webgl` convention). LIVE state lives in docs/CURRENT-STATE.md,
+> tools/webgl/coord/BOARD.md and docs/stories/README.md — not here.
 2. **Port more species to the WebGL scene.** Butterflies, wrasses, puffer and
    moray export the same way (the moorish idol does not - it was dropped
    because the loft reads as a cardboard cutout).
@@ -594,11 +603,15 @@ re-download the scan, the boulders and the scallop; the commands are in
    - a proper 3D reef backdrop for the Roku build, sharing the fish light rig;
    - real fin geometry from the mesh builder (needs geometric thin-sheet
      classification).
-5. **Phase 7/8 Roku creatures** (moray, menpachi, cucumber/crab, then eels,
-   seahorses, baitfish) — the old plan still stands, but the WebGL branch is
-   the faster way to judge whether a creature reads before baking it.
-6. **Phase 9 easter eggs** (Joshua's list, unchanged).
-7. ~~Merge the stack~~ done 2026-11-02 (§3).
+6. **Phase 7/8 Roku creatures** — SUPERSEDED by the LIFE arc (2026-11-22/23):
+   garden-eel art PROMOTED (`655faf4`), giant moray art ACCEPTED (APPROVALS
+   row 14); runtime is LIFE-RUNTIME-PARK (BOARD row K, seven-ruling plan gate:
+   generated burrow anchors — 3 of 5 legacy holes re-convicted on deployed
+   bytes 11-23 — + shared art set + retract-at-night, flag stays false behind
+   the release grep guard); moray bytes ride LIFE-RUNTIME-PROMO, a separate
+   gated slice. See docs/stories/creatures.md.
+7. **Phase 9 easter eggs** (Joshua's list, unchanged).
+8. ~~Merge the stack~~ done 2026-11-02 (§3).
 
 ## 12. Checklist for every new feature
 
