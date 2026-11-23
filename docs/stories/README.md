@@ -63,7 +63,7 @@ change both in the same commit.
 | FISH-ART-07 | M1 | In progress — diagnosed class 1; repaint candidate | — | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-MOVE-01 | M1 | In progress | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | In progress | 4 | Motion-driven turns and ordinary course changes |
-| FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred) | 16, 17 | Swim-gait correctness and species-specific propulsion |
+| FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
 | FISH-MOVE-05 | M1 | Verification — cruise closed; turn/dash/rest unobserved | — | Left-facing tail beat reads backwards on the v1 fleet |
 | FLEET-01 | M1b | In progress | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |

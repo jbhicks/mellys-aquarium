@@ -468,13 +468,13 @@
   "humuhumu": {
    "cell": [
     115,
-    66
+    63
    ],
    "sheet_px": [
     575,
-    66
+    63
    ],
-   "scale": 0.09944,
+   "scale": 0.09953,
    "fit_cap": 0.9416,
    "union_crop": [
     1024,
@@ -483,8 +483,8 @@
     1181
    ],
    "pivot_in_cell": [
-    58.39,
-    33.5
+    58.4,
+    32.0
    ],
    "mirror_exact": true,
    "poses": [
@@ -496,13 +496,13 @@
      ],
      "content_bbox_in_cell": [
       2,
-      6,
+      4,
       111,
-      58
+      56
      ],
      "paste_px": [
       1,
-      5
+      3
      ]
     },
     {
@@ -513,13 +513,13 @@
      ],
      "content_bbox_in_cell": [
       9,
-      7,
+      5,
       112,
-      58
+      56
      ],
      "paste_px": [
       1,
-      5
+      3
      ]
     },
     {
@@ -530,13 +530,13 @@
      ],
      "content_bbox_in_cell": [
       20,
-      7,
+      5,
       104,
-      57
+      55
      ],
      "paste_px": [
       1,
-      5
+      3
      ]
     },
     {
@@ -547,13 +547,13 @@
      ],
      "content_bbox_in_cell": [
       34,
-      7,
+      5,
       86,
-      57
+      55
      ],
      "paste_px": [
       1,
-      5
+      3
      ]
     },
     {
@@ -564,21 +564,21 @@
      ],
      "content_bbox_in_cell": [
       48,
-      7,
+      5,
       66,
-      57
+      55
      ],
      "paste_px": [
       1,
-      5
+      3
      ]
     }
    ],
-   "bytes_r": 40484,
-   "bytes_l": 40735,
-   "tone_sheet_mean_lum": 127.9,
-   "tone_swim_cell0_mean_lum": 132.6,
-   "tone_ratio": 0.965
+   "bytes_r": 40530,
+   "bytes_l": 40837,
+   "tone_sheet_mean_lum": 128.4,
+   "tone_swim_cell0_mean_lum": 132.5,
+   "tone_ratio": 0.969
   },
   "parrotfish": {
    "cell": [

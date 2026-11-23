@@ -41,6 +41,9 @@ IDS = {
                    'current'),
     'moorishv3': ('moorish_idol', 'v3 face-skin re-film round 2026-11-21 (glb 2a47568c)',
                   'current'),
+    'humuhumub1': ('humuhumu', 'HUMUHUMU-REFILM gait round 2026-11-22 (uBob 0.026->0.012, '
+                   'APPROVALS 16): v1 turn film of the round - turn POSE is bob-independent '
+                   '(driver uBob=0 law), cell follows the new swim bake geometry', 'current'),
     'puffer': ('stripebelly_puffer', '2026-11-09 prod-era film; superseded by puffv25 '
                '(v0.25.25 stage (a) larger-cell round)', 'superseded'),
     'puffv25': ('stripebelly_puffer', 'v0.25.25 stage (a) 120 px cell film - THE v0.25.25 sheets',

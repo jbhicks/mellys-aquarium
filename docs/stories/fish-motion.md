@@ -177,12 +177,17 @@ tiny lateral whip; its propulsion is fin-driven, a STEP-5 subject, not a bob
 fix). Verdict: the bob/yaw clause is funded ONLY as the humuhumu gait decision
 (APPROVALS 16 — bob 0.026 is the human-approved film gait, so it is a verdict,
 not an edit); no fleet-uniform lever is justified by measurement.
-**RE-FILM EXECUTING 2026-11-22: the human gave the 16-row word (explicit
-consent to change an approved gait); lane dispatched on the fish slot to set
-`bob: 0.012` on the humuhumu spec row (main.js L417; 0.012 precedent =
-film_clip_sweep.js), re-film both sheets, run the full six-stage gate chain +
-fleet legend re-check + PRE-vs-POST motion strip. Rides the next gated deploy
-after v0.25.31 under the standing order.**
+**RE-FILM EXECUTED 2026-11-23: the human gave the 16-row word (explicit
+consent to change an approved gait); lane set `bob: 0.012` on the humuhumu
+spec row (main.js L417; 0.012 precedent = film_clip_sweep.js) and re-filmed
+both sheets 11-22, but the reboot crash killed its report and fleet-gate
+triage caught a sheet-dust regression (baked without `--close-sheet-holes`).
+Orchestrator re-baked from the registered negatives under the canonical dust
+law (DECISION-LOG 2026-11-23): swim + turn filled exactly the probe's 2+4
+islands, determinism x2, provenance chained. Gates on final bytes ALL GREEN
+(fish_gate humuhumu --photo, v1-parity fleet, zip 140/140, legend re-eye);
+sim witness clean; the in-cruise device eye rides the next gated package
+under the standing order (row 21).**
 STEP 5/6 PRICED 2026-11-21 (`pilot/fish_fin_travel_probe.py`): the
 independent-fin-motion clause needed pixels, not opinions — non-rigid fin-vs-trunk
 vertical travel in the SHIPPED art is >=1.5 px in exactly 1/23 species (anthias

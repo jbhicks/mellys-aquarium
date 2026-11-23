@@ -1002,6 +1002,28 @@
    "species": "moorish_idol",
    "note": "v3 face-skin re-film round 2026-11-21 (glb 2a47568c)",
    "status": "current"
+  },
+  "humuhumub1": {
+   "species": "humuhumu",
+   "note": "HUMUHUMU-REFILM gait round 2026-11-22 (uBob 0.026->0.012, APPROVALS 16): v1 turn film of the round - turn POSE is bob-independent (driver uBob=0 law), cell follows the new swim bake geometry",
+   "status": "current",
+   "negatives": [
+    {
+     "file": "B-turn-humuhumub1-f0.png",
+     "md5": "a21f21ec0c01dd7e83be170f4ab9b364",
+     "mtime": "2026-11-22 09:09:49"
+    },
+    {
+     "file": "B-turn-humuhumub1-f1.png",
+     "md5": "5d29173a0fc3d45ac63453ab63d992dd",
+     "mtime": "2026-11-22 09:09:50"
+    },
+    {
+     "file": "B-turn-humuhumub1-f2.png",
+     "md5": "c2f1630e3957d8ce9dd8f7a250a1b500",
+     "mtime": "2026-11-22 09:09:50"
+    }
+   ]
   }
  },
  "archival_unavailable": [

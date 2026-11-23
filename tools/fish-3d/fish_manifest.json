@@ -697,40 +697,43 @@
   "humuhumu": {
    "cell": [
     115,
-    66
+    63
    ],
    "class": "3d-film",
    "filmed_ids": {
-    "humuhumu": "superseded"
+    "humuhumu": "superseded",
+    "humuhumub1": "current"
    },
    "provenance": {
-    "current_ids": [],
-    "state": "legacy/unattested"
+    "current_ids": [
+     "humuhumub1"
+    ],
+    "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/humuhumu_l.png",
-     "sha256": "99ecadf25a56dffa0d91c4ae3ce351bb78c754007c0bd6dd39c4f200bc0a8807"
+     "sha256": "7bd9e2e6318806c050c5dd30dd83b2d374b09a794cbccb0993a2110e08d3c8f2"
     },
     "r": {
      "file": "images/fish/humuhumu_r.png",
-     "sha256": "bc5b001721eaa26902bf7fc6757617bc3c6ef1448647c7ddf9542a29bc434392"
+     "sha256": "833ade429f7e0b4a56578de0f03825671fbd61774e7df863b7441817a42681a6"
     },
     "turn2_l": {
      "file": "images/fish/turn2_humuhumu_l.png",
-     "sha256": "ea3a83cdb5f105e560a256bcb8c0ee81f3659f8790d2a391c2bc94c30ed00434"
+     "sha256": "ca5d92467e51569719dba6e1e844cac3eb5ad828eadbadc5d572901d20c037f3"
     },
     "turn2_r": {
      "file": "images/fish/turn2_humuhumu_r.png",
-     "sha256": "0b51275fc7719569ef14c2abcf4ad37bc10c8f7b3a02ee06bbd74cd29ac7e2cc"
+     "sha256": "864cbe4422033cd75c70396d00f5074af4549726d0c8188ad656d5ca279db774"
     },
     "turn_l": {
      "file": "images/fish/turn_humuhumu_l.png",
-     "sha256": "9b25b0d0b425cae53951f0937b8571ba697a49eef6d19909e540898ef645776b"
+     "sha256": "8cc2b214551d7f10c36453072de1adbac13d90265210c580d23742e767385ee1"
     },
     "turn_r": {
      "file": "images/fish/turn_humuhumu_r.png",
-     "sha256": "fa4bf0704d197eca3dc5f7175333650c95c7ed78bd2f35632fb513dbd4536631"
+     "sha256": "03ab27c32c0df36dcd99764c3deda0ec92df7076369c28c28bdd930a15e5c4d8"
     }
    },
    "studio": {
@@ -744,7 +747,7 @@
     "v1": {
      "cell": [
       115,
-      66
+      63
      ],
      "frames": 3,
      "yaw_deg": [
@@ -756,12 +759,12 @@
     "v2": {
      "cell": [
       115,
-      66
+      63
      ],
      "frames": 5,
      "pivot_in_cell": [
-      58.39,
-      33.5
+      58.4,
+      32.0
      ],
      "yaw_deg": [
       0.0,
@@ -1816,7 +1819,7 @@
    }
   }
  },
- "generated": "2026-11-22T09:41:24+00:00",
+ "generated": "2026-11-23T07:01:11+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

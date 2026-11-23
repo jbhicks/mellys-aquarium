@@ -576,5 +576,84 @@
    "r_bytes": 51291,
    "l_bytes": 51591
   }
+ },
+ {
+  "filmed_id": "humuhumub1",
+  "species": "humuhumu",
+  "baked_at": "2026-11-22 23:59:12",
+  "negatives": [
+   {
+    "file": "B-turn-humuhumub1-f0.png",
+    "md5": "a21f21ec0c01dd7e83be170f4ab9b364",
+    "mtime": "2026-11-22 09:09:49"
+   },
+   {
+    "file": "B-turn-humuhumub1-f1.png",
+    "md5": "5d29173a0fc3d45ac63453ab63d992dd",
+    "mtime": "2026-11-22 09:09:50"
+   },
+   {
+    "file": "B-turn-humuhumub1-f2.png",
+    "md5": "c2f1630e3957d8ce9dd8f7a250a1b500",
+    "mtime": "2026-11-22 09:09:50"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 4,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [
+     {
+      "area": 1,
+      "xy": [
+       26,
+       18
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [
+     {
+      "area": 1,
+      "xy": [
+       54,
+       5
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 2,
+      "xy": [
+       55,
+       6
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       53,
+       57
+      ],
+      "cls": "FILLED"
+     }
+    ]
+   ]
+  },
+  "cell": [
+   115,
+   63
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "b2c631d4c73eaa8e235aec3de958c0e0",
+   "l": "278c0076062def04197a1244f434d0a8",
+   "r_bytes": 25551,
+   "l_bytes": 25725
+  }
  }
 ]

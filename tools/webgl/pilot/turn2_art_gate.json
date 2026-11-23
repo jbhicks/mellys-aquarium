@@ -106,9 +106,9 @@
   "humuhumu": {
    "cell": [
     115,
-    66
+    63
    ],
-   "tone_ratio": 0.965,
+   "tone_ratio": 0.969,
    "pose0_vs_swim0": {
     "wh": [
      110,
@@ -117,24 +117,24 @@
     "area": 3452,
     "swim_wh": [
      107,
-     57
+     56
     ],
-    "swim_area": 3760
+    "swim_area": 3750
    },
-   "pose0_swim0_height_ratio": 0.93,
+   "pose0_swim0_height_ratio": 0.946,
    "pose0_swim0_height_px": [
     53,
-    57
+    56
    ],
    "swim_cycle_height_px": [
     56,
     58
    ],
    "pivot_in_cell": [
-    58.39,
-    33.5
+    58.4,
+    32.0
    ],
-   "scale": 0.09944,
+   "scale": 0.09953,
    "fit_cap": 0.9416
   },
   "parrotfish": {

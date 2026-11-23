@@ -19,13 +19,21 @@ usage:
   promote.py <stem> --staged [--skip-zip]
       Stage B - bytes are staged into images/fish: runs fish_gate <stem> --photo
       (all per-species + fleet stages) + v1_parity_check. Reds are blocking
-      EXCEPT the two human-adjudicated expected reds (excused with their
+      EXCEPT the human-adjudicated expected reds (excused with their
       provenance recorded in the evidence, never silenced):
         facing  - probe controls self-suspended pending the calibration event
                   (control sheets re-baked 11-18; DECISION-LOG 2026-11-19).
                   Still BLOCKS if the probe explicitly names <stem>.
         pigment - only for clown_wrasse (admission waiver, byte-identical
                   numbers; DECISION-LOG 2026-11-19 clown entry).
+        tank    - only for direct-2D-route species with NO studio body: the
+                  stage grades a studio J capture, which can never exist for
+                  them (documented law, docs/stories/direct-2d-audit.md; the
+                  promotion half was queued by DECISION-LOG 2026-11-22 - the
+                  fleet-wide tank roll certifies the route instead). Excused
+                  ONLY on the exact single-NO-SHOT signature; any other tank
+                  red stays blocking, and an UNKNOWN route class blocks stage
+                  B before the gate even runs (a blind row is not a pass).
 
 MIRROR LAW (measured 2026-11-19 on all 23 shipped swim pairs, not invented):
 two byte-exact conventions exist in production and both are gate-green -
@@ -96,6 +104,76 @@ def mirror_check(cand_r, cand_l, ship_r, ship_l):
     return {'ok': True, 'convention': conv}
 
 
+# Tank-stage route law (docs/stories/direct-2d-audit.md, measured: "tank FAILED
+# (no shot) - the stage needs a studio J capture of the species, which cannot
+# exist without a GLB"). fish_tank_fidelity grades J-fish-<id>.png renders, so
+# for a sheet-only species the red is structural: promote stage B must excuse it
+# by law, not let NO SHOT masquerade as a fish fault (pink_maomao promotion,
+# fleet lane; DECISION-LOG 2026-11-22 queued this promotion-half fix; the
+# fleet-wide tank roll owns route certification). Classification is DERIVED
+# from data that already exists - the row's studio block (the manifest names
+# its GLB there) cross-checked against `class`, no new field. The cross-check
+# matters: spotfin + saddle_wrasse are class 2d-photo-route but DO have studio
+# bodies and real J shots, so N/A must track the body, never the label alone.
+# An unknown class, a missing row, or a class-vs-body contradiction returns
+# mode 'unknown' and BLOCKS - a blind row is not a pass (raccoon law,
+# fish_tank_fidelity.py).
+STUDIO_CLASSES = ('3d-film', 'flat-render-2d')       # studio body mandatory
+SHEET_ONLY_CLASSES = ('2d-photo-route', 'photo-cutout-2d')
+
+
+def tank_route(stem, manifest_path=None):
+    """Structural tank classification from the manifest (runs no probe).
+    mode 'required' - a studio body exists, so a missing J capture is a due
+                      re-shoot and NO SHOT stays blocking;
+    mode 'na'       - direct-2D route with no studio body (stage is N/A);
+    mode 'unknown'  - cannot be derived: never defaults to either side."""
+    path = manifest_path or os.path.join(ROOT, 'tools', 'fish-3d',
+                                         'fish_manifest.json')
+    try:
+        row = json.load(open(path))['fish'].get(stem)
+    except (OSError, ValueError, KeyError) as e:
+        return {'mode': 'unknown', 'stem': stem,
+                'note': 'manifest unreadable (%s) - tank route cannot be '
+                        'derived from it' % e.__class__.__name__}
+    if not isinstance(row, dict):
+        return {'mode': 'unknown', 'stem': stem,
+                'note': 'no manifest row for %r (unknown species)' % stem}
+    cls = row.get('class')
+    studio = row.get('studio') or {}
+    body = bool(studio.get('glb_live') or studio.get('glb_v2_rule'))
+    if cls in STUDIO_CLASSES:
+        if not body:
+            return {'mode': 'unknown', 'stem': stem, 'class': cls,
+                    'note': 'class %r claims a studio species but the row '
+                            'names no studio GLB - fix the manifest, do not '
+                            'guess' % cls}
+        return {'mode': 'required', 'stem': stem, 'class': cls,
+                'note': 'studio body on disk path - tank grades it'}
+    if cls in SHEET_ONLY_CLASSES:
+        if body:
+            return {'mode': 'required', 'stem': stem, 'class': cls,
+                    'note': 'sheet-class species WITH a studio body '
+                            '(spotfin/saddle_wrasse precedent) - tank grades '
+                            'it'}
+        return {'mode': 'na', 'stem': stem, 'class': cls,
+                'note': 'direct-2D route, no studio body: a studio J capture '
+                        'can never exist'}
+    return {'mode': 'unknown', 'stem': stem, 'class': cls,
+            'note': 'class %r is not a known route class %s - refusing to '
+                    'default the tank stage either way'
+                    % (cls, (STUDIO_CLASSES + SHEET_ONLY_CLASSES))}
+
+
+def tank_no_shot_only(section, stem):
+    """True iff the tank probe's ONLY complaint is NO SHOT for our own stem -
+    the sheet-only-route expectation. Any other line (a real FAIL, a too-small
+    shot, a second species) means bytes existed to grade: stays blocking."""
+    nos = [ln for ln in section.splitlines() if ' NO SHOT' in ln]
+    return (len(nos) == 1 and nos[0].split()[0] == stem
+            and not re.search(r'\bFAIL\b|too small', section))
+
+
 def stage_a(stem, cand, allow_divergence, skip_heavy):
     checks = {}
     ok = True
@@ -159,7 +237,7 @@ def stage_a(stem, cand, allow_divergence, skip_heavy):
     return checks, ok
 
 
-def stage_b(stem, skip_zip):
+def _run_fish_gate(stem, skip_zip):
     cmd = [sys.executable, os.path.join(HERE, 'fish_gate.py'), stem, '--photo']
     if skip_zip:
         cmd.append('--skip-zip')
@@ -168,7 +246,28 @@ def stage_b(stem, skip_zip):
     print('== promote stage B: fish_gate %s --photo%s (buffered, slow)'
           % (stem, ' --skip-zip' if skip_zip else ''), flush=True)
     r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
-    out = r.stdout + r.stderr
+    return r.stdout + r.stderr, r.returncode
+
+
+def _run_v1_parity():
+    return subprocess.run([sys.executable, os.path.join(HERE, 'v1_parity_check.py')],
+                          cwd=HERE, capture_output=True, text=True)
+
+
+def stage_b(stem, skip_zip, gate_runner=None, parity_runner=None):
+    """gate_runner/parity_runner: injection seams so the tank-route law can be
+    probed structurally (tests in /tmp feed canned gate output); the promoted
+    CLI path never passes them and behaves exactly as before."""
+    route = tank_route(stem)
+    if route['mode'] == 'unknown':
+        print('== tank route for %s: UNKNOWN' % stem)
+        print('--> BLOCK: %s - stage B refuses to guess (fail loudly, never '
+              'default)' % route['note'], flush=True)
+        return ({'tank-route': dict(route, ok=False),
+                 'fish_gate': {'ok': False,
+                               'note': 'not run: tank route unknown'}},
+                False)
+    out, gate_exit = (gate_runner or _run_fish_gate)(stem, skip_zip)
     sys.stdout.write(out)
     sys.stdout.flush()
     m = re.search(r'FAILED STAGES: (.+)', out)
@@ -188,12 +287,30 @@ def stage_b(stem, skip_zip):
         excused['pigment'] = ('admission waiver, byte-identical numbers - DECISION-LOG '
                               '2026-11-19 clown entry')
         failed.remove('pigment')
-    checks = {'fish_gate': {'ok': r.returncode == 0, 'exit': r.returncode,
+    if 'tank' in failed:
+        if route['mode'] != 'na':
+            pass                       # studio species: NO SHOT is a due re-shoot
+        else:
+            sec = re.search(r'^== tank ==\n(.*?)\n--> ', out, re.M | re.S)
+            if sec and tank_no_shot_only(sec.group(1), stem):
+                excused['tank'] = ('N/A (direct-2D route, class %s): no studio '
+                                   'body, NO SHOT is structural - fleet-wide '
+                                   'tank roll certifies the route '
+                                   '(direct-2d-audit.md, DECISION-LOG 2026-11-22)'
+                                   % route['class'])
+                failed.remove('tank')
+                print('--> tank: N/A (direct-2D route, class %s) - no studio '
+                      'body exists, a studio J capture can never exist; the '
+                      'fleet-wide tank roll owns this route\'s certification'
+                      % route['class'])
+            else:
+                print('--> tank FAILED beyond the NO-SHOT signature - route N/A '
+                      'excuses nothing here, red stands')
+    checks = {'fish_gate': {'ok': not failed, 'exit': gate_exit,        # only UNEXCUSED reds block
                             'failed_stages': failed, 'excused_expected_reds': excused}}
-    checks['fish_gate']['ok'] = not failed        # only UNEXCUSED reds block
     ok = not failed
-    pr = subprocess.run([sys.executable, os.path.join(HERE, 'v1_parity_check.py')],
-                        cwd=HERE, capture_output=True, text=True)
+    checks['tank-route'] = dict(route, ok=True)
+    pr = (parity_runner or _run_v1_parity)()
     checks['v1_parity'] = {'ok': pr.returncode == 0, 'exit': pr.returncode,
                            'tail': (pr.stdout + pr.stderr).strip().splitlines()[-1:]}
     return checks, ok and checks['v1_parity']['ok']

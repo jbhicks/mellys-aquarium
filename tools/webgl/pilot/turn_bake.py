@@ -42,6 +42,8 @@ FILMED = {  # bake id -> catalog art stem
     'cleanerv26': 'cleaner_wrasse',
     'anthiasv29': 'anthias',  # zoned-tone v1 turn re-film 2026-11-21
     'moorishv3': 'moorish_idol',  # v3 face-skin v1 turn re-film 2026-11-21
+    'humuhumub1': 'humuhumu',  # HUMUHUMU-REFILM bob 0.012 round 2026-11-22 (turn film
+                               # is bob-independent by driver law uBob=0; repro probe)
 }
 PAD = 10
 

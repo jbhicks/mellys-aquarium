@@ -3,6 +3,32 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-23 (orchestrator, standing goal)
+
+- **Lanes:** the 11-22 23:00 double reboot killed every running lane and wiped
+  `/tmp/opencode`. HUMUHUMU-REFILM (row 16) was FINISHED by the orchestrator:
+  fleet-gate triage caught a sheet-dust regression in the lane's uncommitted
+  sheets (baked without `--close-sheet-holes`), sheets RE-BAKED from the
+  registered negatives under the canonical dust law, all gates green on final
+  bytes (DECISION-LOG 2026-11-23). TANG-01-S1 and REEF-06e lanes died
+  mid-flight; their untracked WIP (pilot `tang_*`, `reef06e_*` probes,
+  `*_t01c1*.glb`) stays lane-owned and OUT of commits; REEF-06e is being
+  re-dispatched as a narrow finish-brief (probes on disk, evidence lost).
+- **DEPLOY QUEUE (row 21 standing order):** the next gated package =
+  reef-06e refinement payload + tang fleet (when S1 clears its topology
+  candidate) + humuhumu re-film (uBob 0.012, row 16 executed). Device eye
+  owed on re-film: in-cruise humuhumu bob + turn/dash/rest witness
+  (FISH-MOVE-05). Hub card `bob-vs-propulsion` carries the PRE/POST strip,
+  regenerated fleet legend, and sim-witness frames.
+- **Suite:** quick `check_all` 11/11 green; `--full` 16/17 — the only red is
+  fish-gate topology on TANG-01 WIP candidate GLBs (cited by no shipped
+  byte; that lane's gate to clear, recorded so it never reads as this
+  round's).
+- **Tooling:** the roadmap sidebar plugin is fixed + improved in-repo
+  (`.opencode/plugins/roadmap/tui.tsx`): stale global duplicate disabled (the
+  "Plugin failed" cause), header-name index parsing, suffixed-id support,
+  status badges, collapsed Done rows. Needs a TUI restart to take effect.
+
 ## Status snapshot — 2026-11-22 (evening)
 
 - **Human list is [`APPROVALS.md`](APPROVALS.md) — a 10-call verdict batch was

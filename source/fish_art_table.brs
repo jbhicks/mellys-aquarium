@@ -11,7 +11,7 @@ function fishArtTable() as object
         convict_tang: { fw: 100, fh: 49 },
         achilles_tang: { fw: 110, fh: 79 },
         moorish_idol: { fw: 140, fh: 117 },
-        humuhumu: { fw: 115, fh: 66 },
+        humuhumu: { fw: 115, fh: 63 },
         raccoon_butterfly: { fw: 105, fh: 90 },
         ornate_butterfly: { fw: 100, fh: 69 },
         milletseed_butterfly: { fw: 105, fh: 85 },

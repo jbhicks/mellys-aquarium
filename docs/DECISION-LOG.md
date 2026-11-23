@@ -4451,3 +4451,77 @@ behavior was changed — measurement closed the lane.
 - Forensics owed (human/system, pre-existing): the `sudo-strixite-coredump-
   backtrace.sh` run from the 11-19 incident is still unexecuted; the new
   SIGABRT core strengthens the case.
+
+## 2026-11-23 (late) — HUMUHUMU-REFILM rescue: canonical re-bake under the sheet-hole law + lane triage post-reboot
+
+- **Context (standing goal, orchestrator seat):** two reboots at 22:51/23:00
+  11-22 killed every running lane and wiped `/tmp/opencode` (all lane reports).
+  Worktree bytes survived. This entry records the orchestrator's recovery of
+  the HUMUHUMU-REFILM lane (APPROVALS 16) and the rulings made doing it.
+- **The lane's promoted-but-uncommitted sheets carried a real regression:**
+  `sheet_holes_probe` RED — 2 enclosed-dust islands in `humuhumu_r.png`, 4 in
+  `turn_humuhumu_r.png`, where the deployed HEAD bytes measure 0 on every cell.
+  The bake chain ran WITHOUT `--close-sheet-holes` (the repair law exists as an
+  opt-in on both bakers; it was simply not passed this round).
+- **RULING — re-bake, do not pixel-patch.** Interim: while diagnosing, the
+  orchestrator hand-filled the flagged pixels. That result was DISCARDED: the
+  canonical repair (premultiplied ring mean, `pilot/sheet_repair.py`, the ONE
+  implementation of the dust law) produces different values, and the hand job
+  also exposed a convention trap — swim `_l` is a WHOLE-STRIP flip while turn
+  `_l` is PER-CELL (both exist in production, promote.py documents the
+  mirror-law split). Final bytes come from the bakers, never from manual work.
+- **Swim re-bake** (`pilot_bake.py --close-sheet-holes`, saturation 1.65, 24f,
+  target-w 115, negatives `B-pilot-humuhumu-f*` filmed 11-22 08:45): filled
+  EXACTLY the 2 islands the probe flagged (cells 9, 11; 1 px each) — and the
+  result differs from the hand-patched bytes by precisely 2 px. Determinism
+  run x2: byte-identical.
+- **Turn re-bake** (`turn_bake.py --close-sheet-holes` + declared
+  cell-divergence 66->63 per the 3d stale-report law): filled EXACTLY the 4
+  flagged islands; new `bake_provenance.json` record chains to the on-disk
+  r+l md5; determinism x2 byte-identical. `film_registry.json`: film id
+  `humuhumub1` registered manually — see next bullet.
+- **LESSON + DEFECT (logged, not fixed this round):** `film.py registry`
+  (film_registry_build.py) silently DROPPED 35 of 40 ids when re-run — ids
+  whose negatives were long-GC'd from shots/. Rebuilt-once-lost-forever is the
+  wrong shape for an authority registry; it was restored from HEAD + hand-
+  registered `humuhumub1` (hashes verified against the negatives on disk).
+  A guard (never remove ids; require --prune with listing) is owed before any
+  future registry rebuild. Not urgent: the registry is only rebuilt per round,
+  and this round's id is now in.
+- **Gates (all on the final bytes):** `fish_gate humuhumu --photo` ALL GREEN
+  (14 stages); v1 parity FLEET ALL PASS, humuhumu `prov=attested`; zip-vs-tree
+  140/140, turns ALL MATCH, manifest OK; quick suite 11/11. `check_all --full`
+  16/17 — the single red is fish-gate stage 1 (topology) on the **TANG-01-S1
+  in-progress candidate GLBs** (`achilles_tang_t01c1*.glb`, 72% rays-in), cited
+  by NO shipped byte: owned by the tang lane, must clear before THAT lane's
+  promotion; not a blocker for this art round (pre-existing-scope, recorded
+  here so the red never reads as this commit's).
+- **Witness:** clean-room engine session (own :8667 instance — :8665 was live
+  for 192.168.1.221 at the time; the shared instance is left alone): 6 art
+  sets built by t=300 s, artDrops=0, zero FAILED, zero bitmap errors, fps ~39
+  headless. humuhumu did not win the wake lottery inside 5 min, so the
+  in-cruise humuhumu eye rides the DEVICE witness on the next gated package
+  (standing order row 21; this round is exactly the "next gated deploy" art
+  row 16 promised).
+- **Fleet-legend law (BAKE-04 standing):** `LEGEND-sheets.png` regenerated
+  from the CURRENT production bytes, 24 rows — orchestrator eye: humuhumu row
+  reads as a fish both facings, `_r` faces right, no holes/clipping, pigment
+  intact; PRE/POST bob strip shows the same identity with calmer vertical.
+  Evidence frames live on the review hub (card `bob-vs-propulsion`), never
+  only as paths.
+- **PROMOTE:** humuhumu round committed (sheets, art-table row fh 66->63,
+  main.js bob 0.012, manifest, registry, prov, REPORT, baker/registry/promote
+  tooling, hub + stories/docs sync). DEPLOY: not now — rides the next gated
+  package with the reef/tang payload per rows 16 + 21. The package gate must
+  be green first, which now provably includes the tang lane clearing its WIP
+  topology candidate.
+- **Sidebar plugin (tooling):** OpenCode 2 showed "Plugin failed:
+  aquarium.roadmap" — root cause was a STALE GLOBAL DUPLICATE of the tracked
+  repo plugin registering the same ids (V2 loads both `~/.config/opencode/
+  plugins/` and `.opencode/plugins/`). Global copy moved aside
+  (`plugin-roadmap-global.disabled`); ONE copy rule recorded in SYSTEM_CONFIG.
+  `tui.tsx` now parses the stories index by header name (the Approval column
+  had silently become the story title), accepts `REEF-06a`-style suffixed and
+  `FISH-ART-07`-style multi-hyphen ids, shows compact status badges, and hides
+  Done rows behind a `[+] Done (n)` toggle. Verified: bun build OK, 36 rows
+  (23 active/13 done), no failed entry in `/plugins`.
