@@ -42,10 +42,13 @@
   attempt at promotion prep, human floor call if it misses; hub card
   `tang-s2b-verdict` carries the legend + f6 waiver review; lane registry +
   turn-id deltas committed `7dbb330`). **Deploy slice EXECUTED 2026-11-23 —
-  v0.25.32 deployed + witnessed (device bullet below); next gated slices:
-  tang fleet promotion (ink disposition + human legend/f6 review first) and
-  LIFE-RUNTIME-PROMO. Device eyes owed on v0.25.32: in-cruise humuhumu +
-  turn/dash/rest (FISH-MOVE-05).**
+  v0.25.32 deployed + witnessed (device bullet below). **TANG FLEET PROMOTED
+  2026-11-23 (VERIFY-02 word; row 4 CLOSED; commits 5e21846 + e9f27b2, all gates
+  19/19)** — v0.25.33 packaged, awaiting its deploy word (VERIFY-04). Device
+  eyes owed on v0.25.32 tonight (VERIFY-01): in-cruise humuhumu + turn/dash/rest
+  (FISH-MOVE-05) + queen-turn cap read. Next autonomous lanes: rows 9/10 hybrid
+  sweeps (orchestrator drafts, human picks) and the FISH-ART-07 route-2 plan
+  gate.**
   M: TANG-01-S2c **CLOSED — INK DEFECT CLOSED 2026-11-23** (attempt 1/2 green:
   rear-thickness export knob, frac 0.82, orchestrator re-measured 0.816; tang fleet
   now fully cleared on the six-stage chain — convict promotion bytes = S2c sheets;

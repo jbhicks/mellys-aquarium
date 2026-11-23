@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("pkg-33-pending", "v0.25.33 PACKAGE PENDING DEPLOY WORD - tang fleet (scan-geometry art) + rebuilt manifests",
+      "Promotion + full-suite plumbing are green (check_all --full 19/19, zip-vs-tree 140/0, v1-parity ALL PASS). Deploying replaces v0.25.32 on the device, so the word should come AFTER tonight's V-01 watching (that verdict is about 32). Legends below are the promoted production bytes: tang rows changed, everything else is the standing fleet.",
+      "shots/LEGEND-sheets-post-tang.png shots/LEGEND-turn2-post-tang.png",
+      "docs/DECISION-LOG.md 2026-11-23 promotion + plumbing entries, docs/APPROVALS.md row 4 (CLOSED)"),
     ("device-eyes-32", "v0.25.32 DEVICE EYES - humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn 'cyclops' check - start Aquarium from TV idle ~2 min and reply with the three verdicts",
       "Console evidence says the build is healthy (fps 56.3, zero errors, identity MATCH) - what only your TV can answer is listed on the /verify.html checklist V-01. Studio-side references below: the bob strip is what the re-film targeted (0.026 -> 0.012), the filmstrip is the 'towed vs swimming' read the FISH-MOVE-05 transplant is supposed to fix, and the PRE strip shows what the yaw cap now prevents (compare on device).",
       "shots/HUMU-REFILM-bob-strip.png shots/C-wave2-raccoon-filmstrip-24f.png strip-queen-turn-PRE.png",
@@ -305,13 +309,22 @@ VERIFY = [
             "(3) queen angelfish nose-on turns - any fused 'cyclops' eye frame (yaw cap, row 20 context)?"},
     {"vid": "V-02", "card": "tang-s2c-ink-green", "status": "signed",
      "title": "Tang fleet legend + f6 waiver -> promotion sign-off",
-     "signed": "SIGNED OFF 2026-11-23 (verbal Q&A): 'Both look right - promote'. Orchestrator had "
-               "re-measured the ink fix, determinism and fleet law before the ask. Promotion executing."},
+     "signed": "SIGNED OFF + EXECUTED 2026-11-23: 'Both look right - promote'. 18 sheets promoted "
+               "(5e21846), attestations merged, all gates green (5B) - full record in DECISION-LOG."},
+    {"vid": "V-04", "card": "pkg-33-pending", "status": "open",
+     "title": "DEPLOY WORD v0.25.33 (tang fleet art on device)",
+     "ask": "Reply 'deploy 33' when the package should go to Melly's Roku. Recommended AFTER the V-01 "
+            "watching, since deploying replaces the build you are judging. Evidence: hub card pkg-33-pending."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
                "tooling findings ruled same round (determinism_check retired, C3 verdict split)."},
 ]
+
+
+def vlabel(v):
+    """THE label humans see and quote: VERIFY-NN (law 2026-11-23)."""
+    return "VERIFY-" + v["vid"].split("-")[1]
 
 
 def curated_entries():
@@ -320,7 +333,7 @@ def curated_entries():
     vsig = {v["card"]: v for v in VERIFY if v["status"] == "signed"}
     for eid, title, ask, ev, src in CURATED:
         if eid in vopen:
-            title = f"🔍 VERIFY-{vopen[eid].split('-')[1]} - SIGN-OFF OWED - " + title
+            title = f"🔍 VERIFY {vopen[eid]} - SIGN-OFF OWED - " + title
         elif eid in vsig:
             title = "✅ signed off - " + vsig[eid]["signed"].split(".")[0] + " - " + title
         text = " ".join(EXTRA_PATHS.get(t, t) for t in ev.split())
@@ -450,11 +463,11 @@ def build_verify(entries):
                 elif ok:
                     lis.append(f'<li><a class=py href="{u}">{html.escape(str(u))}</a></li>')
         body = (f'<p class=ask>{html.escape(v["ask"])}</p>' if "ask" in v else '')
-        art = (f'<article class=pinned><h2><a href="/#{v["card"]}">🔍 {html.escape(v["vid"])}'
+        art = (f'<article class=pinned><h2><a href="/#{v["card"]}">🔍 {html.escape(vlabel(v))}'
                f' &mdash; {html.escape(v["title"])}</a></h2>{body}<ul>{"".join(lis)}</ul></article>')
         (open_html if v["status"] == "open" else done_html).append(art)
     ledger = ('<article><h2>✅ Signed off / cleared</h2><ul>' +
-              "".join(f'<li><b>{v["vid"]}</b> {html.escape(v["title"])} &mdash; {html.escape(v["signed"])}</li>'
+              "".join(f'<li><b>{html.escape(vlabel(v))}</b> {html.escape(v["title"])} &mdash; {html.escape(v["signed"])}</li>'
                       for v in VERIFY if v["status"] == "signed") +
               '</ul><p class=meta>history stays on the cards + DECISION-LOG; the checklist shows only open items</p></article>')
 
@@ -488,7 +501,7 @@ generated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
 (live screensaver element + version) · OOM-wall evidence: <a href="/#device-oom">card</a></li>
 <li>studio (live 3D, same bytes as the bake chain): <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 studio</a>
 · sim stage: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></li></ul></article>
-{"".join(open_html)}{ledger}<article><h2>Everything else</h2><p class=ask>Full evidence lives on the <a href="/">review hub</a> cards. This page lists ONLY open sign-offs (<a href="/#device-eyes-32">current: V-01</a>); signed items are cleared here the moment their verdict is recorded.</p></article></main>"""
+{"".join(open_html)}{ledger}<article><h2>Everything else</h2><p class=ask>Full evidence lives on the <a href="/">review hub</a> cards. This page lists ONLY open sign-offs &mdash; this round: <b>{", ".join(vlabel(v) for v in VERIFY if v["status"] == "open") or "none"}</b>; signed items are cleared here the moment their verdict is recorded.</p></article></main>"""
 
 
 if __name__ == "__main__":
