@@ -2133,3 +2133,53 @@ Re-baking from the registered negatives under the canonical close law filled
 exactly the flagged islands — determinism x2, provenance chained. The gates
 that keep this honest only work because the law they encode keeps a history
 of being wrong; today added to it three times.
+
+## 18al. Two verdicts, one honest no-op, and the instrument that reproduced itself
+
+The afternoon the crash-round's last arcs closed, the interesting measurement was
+the one that came back **byte-identical**: lane J's reconstructed export step —
+the piece the 11-22 reboot had eaten — re-ran the full headless chain and
+landed `5fcda1db…`/`35018d6a…`, exactly the shipped achilles `t01c1` bytes.
+A reconstructed tool that reproduces the original is proven, so convict and
+yellow `t01c1` candidates went from "lane reported" to "orchestrator measured":
+embedded textures md5'd straight out of the GLBs (each species' OWN photo —
+the wrong-fish law satisfied by construction), stage 1 PASS x4 (71-72% rays-in,
+0% odd, ink 172/165 on the *generic* floor: the md5-pinned waiver is never
+consulted for these two, so their PASS reads are the honest kind), stage 2 axis
+CLEAN x3 driven through `fish_axis_probe.run()` itself rather than a copy of
+its logic. The head montages close the anatomical argument the way the ink
+ruling closed the gate argument: production's long pointy spike versus the
+specimen's steep convex forehead ramp, all three species — and convict IS the
+scanned animal, so that match is direct authority, not a genus transfer.
+
+REEF-06e-P is this round's cleanest promotion: the b01 residual (+4.55 vs the
++3.0 sticker law) was measured to be un-reachable by re-blending — sandC2's rim
+pixels already sat at full builder bytes, blend weight 1.000 — so the law got
+applied a second time where the first pass under-covered it: one accumulation of
+the SAME builder shadow field inside b01's contact seam, one calibrated constant
+(`AO2_K=0.40`), K-swept against the audit's own rim math and documented in the
+script. +4.55 -> +0.83, wall p90 bit-identical at 14.34, r07 still grounded,
+2,741 pixels all-darkening within 22 px of the silhouette, determinism x2. The
+sha-minimal check is the whole argument for why this ships cheap: of the six
+scenery layers, exactly ONE byte changed (`sand_floor.png`) plus two manifest
+lines. And the sway rows turned out to be pure channel-side data — the studio
+JS never reads the scenery manifest — a consumer question answered by grep, not
+guess. Promoted `35566f1` after my own audit re-run reproduced the rim numbers
+and my own quick suite went 11/11 on the promoted tree; no bump, no deploy,
+per the row-21 sequencing.
+
+The quietest work of the day was auditing silence itself. The 11-22 crash entry
+said five lanes died; four were rescued or accounted for, and the fifth (the
+creatures runtime) had *nobody noticing*, because a stale "EXECUTING" claim in
+three files reads exactly like a live lane. Tree audit: `creatureHoles` still
+the hand-listed five with 3/5 inside deployed rock, `artSetForCreature` still
+dead code, no `creature_anchors.py` anywhere — the lane had landed ZERO bytes.
+Re-dispatched under the same seven rulings (lane K), and every stale-claim the
+sweep found (story lines, hub cards, APPROVALS row 14, the reef story's "then
+step 6 later" when step 6 had shipped the same night) got corrected the same
+day: a stale executing-claim is how a dead lane hides. The hub now carries the
+round's verdicts as cards with serving evidence — `reef06ep-promoted` and
+`tang-s2a-cleared` among them — and the fleet's next gate is honest about its
+order: S2b films, the legend reviews, promotion waits, and the deploy slice
+waits for K's tree to go quiet — because `package.py` packages the working
+tree, and unreviewed bytes never ride along silently.
