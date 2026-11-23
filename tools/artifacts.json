@@ -1,6 +1,6 @@
 {
   "purpose": "BAKE-03 artifact manifest: where generated-but-not-production bytes live, and the cleanup rules. Production art is tracked in git (images/, tools/fish-photo/src + cut inputs, tools/fish-3d/build); everything listed here is a local cache, ignored by .gitignore. Do NOT rewrite git history to shrink these - growth is checked at the door, not after the fact.",
-  "updated": "2026-11-19",
+  "updated": "2026-11-23",
   "canonical_entry_points": {
     "full pre-flight suite": "python tools/check_all.py",
     "fleet turn2 art gate": "python tools/webgl/pilot/turn2_check.py",
@@ -19,7 +19,7 @@
     },
     {
       "path": "tools/webgl/shots/",
-      "rule": "grab() frames from the shot server; delete anything older than the last device witness",
+      "rule": "grab() frames from the shot server; delete anything older than the last device witness. EXCEPTION (reboot law, DECISION-LOG 2026-11-23): lane REPORTS (*-REPORT*.md) and staged candidate dirs under shots/ (e.g. reef06e-candidates/, tang/) are the ONLY copies the reboot wiped twice — they are authoritative until their verdict is logged AND their bytes promoted or explicitly dropped; never age-delete those, only plain frames.",
       "ignore": "tools/webgl/shots/"
     },
     {
