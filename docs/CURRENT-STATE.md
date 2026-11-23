@@ -26,7 +26,7 @@
   L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
   byte-identical). L4 night tint — no-op. Report + 8 frames in
   `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
-- **LANES (cap 3; L live, 2 slots free):** I: REEF-06e-P **CLOSED —
+- **LANES (cap 3; none live — 3 slots free):** I: REEF-06e-P **CLOSED —
   PROMOTED `35566f1`** (b01 rim +0.83 vs +3.0 law via one documented constant;
   sha-minimal sand_floor + 2 sway rows; orchestrator-verified audit re-run +
   suite). J: TANG-01-S2a **CLOSED — CLEARED** (convict + yellow candidates
@@ -35,13 +35,17 @@
   anchors + shared art set + retract-at-night, flag byte stays false; sim
   witness complete: night retract 15->0 eel px, 682 KiB shared vs ~2,047 KiB
   HEAD = 3.0x; hub card `creatures-p-anchors`).
-  L: TANG-01-S2b filming the three cleared `t01c1` candidates (six-stage gate
-   chain + fleet legend + motion strips, candidates only). **Deploy slice
-   UNBLOCKED 2026-11-23** — K's tree went quiet, every channel byte reviewed
-   and committed; row-21 standing order package v0.25.32 carries REEF-06e-P +
-   humuhumu re-film + the inert flag-false creature runtime; tang fleet rides
-   a later package when S2 clears. Device eyes owed on the package: in-cruise
-   humuhumu + turn/dash/rest (FISH-MOVE-05).
+  L: TANG-01-S2b **CLOSED — CANDIDATES ACCEPTED** (3/3 t01c1 films, 18 sheets
+  determinism-x2 orchestrator-proven; convict facing ruled RIGHT — ref-IoU/
+  gait/construction/legend over the flipped rise heuristic; convict ink 0.79 =
+  documented open defect, fleet floor stays 0.80, one bounded warp-anchor
+  attempt at promotion prep, human floor call if it misses; hub card
+  `tang-s2b-verdict` carries the legend + f6 waiver review; lane registry +
+  turn-id deltas committed `7dbb330`). **Deploy slice EXECUTED 2026-11-23 —
+  v0.25.32 deployed + witnessed (device bullet below); next gated slices:
+  tang fleet promotion (ink disposition + human legend/f6 review first) and
+  LIFE-RUNTIME-PROMO. Device eyes owed on v0.25.32: in-cruise humuhumu +
+  turn/dash/rest (FISH-MOVE-05).**
 - **Suite:** quick `check_all` 13/13 green (two creature gates wired);
   `--full` **17/17 — zero reds for the first time** (the last red was the
   TANG-01 stale-waiver verdict above).

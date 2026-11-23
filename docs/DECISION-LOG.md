@@ -4738,3 +4738,39 @@ behavior was changed — measurement closed the lane.
   sha256 — verify.html now labels the live dist zip as deployed). Note for
   lane hygiene: lane L's server cleanup stopped the SHARED :8082 shot server;
   restarted (orchestrator-owned infrastructure; lanes stop only their own).
+- **TANG-01-S2b verdict (2026-11-23, orchestrator): CANDIDATES ACCEPTED — 3/3
+  species; promote stage awaits one bounded ink attempt + the human legend/f6
+  review.** Orchestrator re-measurements, not lane report: determinism x2 proven
+  directly (12 turn/turn2 mirrors byte-identical in cand/*det2*/ dirs; final swim
+  sheets byte-identical to the second-bake studio12 intermediates — yellow's are
+  prefixed `tang_studio12_*`); film_registry 899+/0− append-only confirmed;
+  incident-restored `images/fish/achilles_tang_{r,l}.png` md5s match HEAD and
+  images/fish is git-clean; convict skin md5 bit-identical across all three
+  generations (cd73778f…), so the art-level ink law is intact by the §2e law.
+  (1) **FACING RULING: convict candidate faces RIGHT.** ref-IoU 0.976 vs the
+  right-facing reference, gait sign, construction law, and the orchestrator's
+  own legend eye-check all read right; only the weak dorsal-profile "rise"
+  heuristic flipped under the corrected warp. Four independent measures vs one
+  known-soft metric: no re-film, and the legend review rides the human's card.
+  (2) **CONVICT INK: documented OPEN DEFECT on the candidate — floor NOT
+  lowered.** Committed sheet reads frac 0.88; candidate 0.79 (floor 0.80), sat
+  leg passes (0.62 vs 0.45). My own px-count diagnostic shows the honest story
+  is thinning AND count-set desaturation (ink px 7897→7197, ship sat 43→31) from
+  how the t01c1 warp renders provably-identical skin ink — bands keep count,
+  pattern and identity per the ink A/B. Disposition: at promotion prep, ONE
+  bounded warp-anchor refinement attempt (attempt 1 of the 2-attempt cap); if it
+  does not clear the floor, the floor-vs-individual-variation question goes to
+  the human with the A/B evidence — a paper waiver is not a permitted path
+  because the fleet gate would then re-run red on committed bytes.
+  (3) Yellow eye watch-item CLOSED: zero isolated bright-ring specks in candidate
+  bytes; head-window dark islands are the eye+mouth continuum identical to
+  shipped — any in-tank specks would be render-layer, not the t01c1 skin path.
+  (4) achilles ladder VOID + production parity stands per S2a chain result.
+  Lane hygiene: the four disclosed incidents (two farm-symlink clobbers among
+  them) were restored correctly (verified above); the lane again stopped the
+  SHARED :8082 shot server — restarted, lanes must not touch orchestrator
+  infra. Lane L's three tracked deltas (registry + turn/turn2 film-id appends,
+  all candidate-scoped and commented) reviewed clean and committed by
+  orchestrator. **Tang fleet promotion stays a later gated slice**: ink
+  disposition above + human legend/f6 review first; v0.25.32 (deployed) is
+  unaffected.
