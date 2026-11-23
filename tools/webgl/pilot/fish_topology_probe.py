@@ -371,6 +371,14 @@ def main():
     a = ap.parse_args()
 
     files = list(a.glb)
+    # --glb entries accept bare filenames too: resolve them against --dir when
+    # the name does not exist as given (2026-11-23: bare --glb names ERROR'd
+    # "No such file" for two lanes, reading as a gate failure, not usage).
+    files = [f if os.path.exists(f) and not os.path.isdir(f)
+             else (os.path.join(a.dir, os.path.basename(f))
+                   if os.path.exists(os.path.join(a.dir, os.path.basename(f)))
+                   else f)
+             for f in files]
     raw_files = set()
     models_dir = os.path.normpath(os.path.join(HERE, '..', '..', 'fish-3d', 'models'))
     studio = studio_glb_map()
