@@ -26,13 +26,15 @@
   L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
   byte-identical). L4 night tint — no-op. Report + 8 frames in
   `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
-- **LANES (cap 3; J + K live, slot 1 free):** I: REEF-06e-P **CLOSED —
+- **LANES (cap 3; K + L live, 1 slot free):** I: REEF-06e-P **CLOSED —
   PROMOTED `35566f1`** (b01 rim +0.83 vs +3.0 law via one documented constant;
   sha-minimal sand_floor + 2 sway rows; orchestrator-verified audit re-run +
-  suite). J: TANG-01-S2a (convict + yellow `t01c1` headless candidates,
-  achilles byte-reproduction first) and K: LIFE-RUNTIME-PARK re-dispatch
-  (crash-audited zero-byte orphan of 11-22; seven rulings are the spec,
-  flag stays false, sim-only witness) still in flight. **Deploy slice is
+  suite). J: TANG-01-S2a **CLOSED — CLEARED** (convict + yellow candidates
+  verified; chain reproduces achilles byte-identical; card `tang-s2a-cleared`).
+  K: LIFE-RUNTIME-PARK re-dispatch (crash-audited zero-byte orphan of 11-22;
+  seven rulings are the spec, flag stays false, sim-only witness).
+  L: TANG-01-S2b filming the three cleared `t01c1` candidates (six-stage gate
+  chain + fleet legend + motion strips, candidates only). **Deploy slice is
   gated until K closes** — `package.py` packages the WORKING TREE and K holds
   uncommitted `source/*.brs` edits (DECISION-LOG 2026-11-23: deploy
   sequencing). Deploy queue: REEF-06e-P payload + humuhumu re-film ride the
