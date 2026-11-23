@@ -72,8 +72,8 @@ change both in the same commit.
 | REEF-03 | M2 | In progress | — | Coral/rock material fidelity and soft-life movement |
 | REEF-04 | M2 | In progress | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | REEF-05 | M2 | In progress (one hero per milestone) | — | Layered reef depth, density and detail |
-| REEF-06 | M2 | In progress — top visual priority | 19 | Compose one reef, not a collage of props |
-| REEF-06a | M2 | In progress — CC0 boulder intake (row 19 answer) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
+| REEF-06 | M2 | In progress — 06d shipped + witnessed (v0.25.31); 06e-P promoted, rides next package | 19 | Compose one reef, not a collage of props |
+| REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
 | REEF-07 | M2 | Blocked on source | 10 | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | Done | — | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done (byte gate added 11-20) | — | Provenance, reproducibility, and full-quality bake assets |

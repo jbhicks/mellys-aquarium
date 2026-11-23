@@ -471,6 +471,23 @@ the ramp. Anal origin and peduncle already match — do not touch.
 > legend stage (DECISION-LOG 2026-11-22, hub card tang-01-plan). The recipe
 > (a)-(d) above lives on as the frozen §2b target table.
 
+> **STATUS 2026-11-23 (supersedes the S1-executing block above):** **S1
+> CLOSED** — achilles `t01c1` candidates cleared on the corrected INK-WAIVER
+> law (waiver now follows the pinned source-skin md5, floor unchanged; the
+> "topology red" was a stale filename-keyed waiver convicting the right art —
+> hub card `tang-ink-ruling`, DECISION-LOG 2026-11-23). **S2a CLOSED —
+> CLEARED** — convict + yellow `t01c1` candidates produced headless; the
+> reboot-lost export step was reconstructed from shipped-byte fingerprints and
+> PROVED by byte-identical achilles reproduction (`5fcda1db…`/`35018d6a…`);
+> stage 1 PASS ×4 + stage 2 axis CLEAN ×3 independently re-run by the
+> orchestrator; wrong-fish law verified by embedded-texture md5 (each candidate
+> carries only its own species photo). Hub card `tang-s2a-cleared`. **S2b
+> executing 2026-11-23** (BOARD row L): filming the three cleared candidates
+> through the six-stage gate chain + fleet legend + motion strips, staged
+> candidates only — promotion is a separate gated act; the f6 waiver stands as
+> ruled and is due its legend-stage human review when the S2b contact sheet
+> lands.
+
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
 **Status:** PART-RESOLVED + DEPLOYED (2026-11-22) — skin repaint lane hit its
