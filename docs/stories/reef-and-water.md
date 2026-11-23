@@ -436,9 +436,9 @@ rewritten hub strips, and a DECISION-LOG history correction.
 
 ### REEF-06d — promotion + device deploy runbook (2026-11-22, human standing order)
 
-**Priority/status:** M2 / **EXECUTING 2026-11-22 — steps 1-5 COMPLETE tonight,
-step 6 (package/deploy) HELD** while the fleet lane owns package territory
-(maomao promotion is in the same package). Done: art verdict on
+**Priority/status:** M2 / **CLOSED 2026-11-22 — all 6 steps COMPLETE the same
+night (v0.25.31 DEPLOYED + WITNESSED, DECISION-LOG 2026-11-22).**
+Steps 1-5: art verdict on
 `REEF-06c-{HERO,DAY}` vs `REEF-06b-BASELINE` (PASS — clone wall became a varied
 massif, hero closes the corner, continuous band); step 2 copy verified minimal
 by sha — ONLY `mid_reef.png` (23ccab68->6b7f37db) + `manifest.json` differ,
@@ -453,7 +453,9 @@ inside the old band, so the sand did not darken; the ~40k newly-open pixels are
 the arch undercuts exposing inherently darker deep-sand, p50 108 — a population
 shift by art verdict, not a regression). CREDITS merged from the lane's staged
 PROVENANCE (4 CC0 Poly Haven boulders, per-asset author/page/date + intake GLB
-shas re-verified against disk). Then step 6 when the fleet slot frees. Human standing order
+shas re-verified against disk). Step 6 EXECUTED the same night: build_version
+31, `check_all --deploy` 14/14, zip sha identity MATCH on-device, runtime
+v0.25.31 witnessed (hub card `reef-to-device`). Human standing order
 2026-11-22 (DECISION-LOG): **deploy after major features**, with the
 bottom/rocks/coral changes named as the priority payload, then refine the
 sticker look further. When REEF-06c returns its corrected candidate
@@ -493,12 +495,24 @@ sticker look further. When REEF-06c returns its corrected candidate
 
 No deploy before steps 1-6 complete; an inconclusive gate is a blocker, not a
 green.
-### REEF-06e — post-deploy sticker-refinement pass (queued; dispatch after 06d witness)
+### REEF-06e — post-deploy sticker-refinement pass (VERDICTS RULED 2026-11-23; promotion slice REEF-06e-P RUNNING)
 
-**Priority/status:** M2 / QUEUED. The human's standing order names this the
-continuation of the reef work ("refine them further to look even less like
-stickers pasted on"). Measured levers, in priority order, each one a small
-lane against the deployed composition:
+**Priority/status:** M2 / **measured + ruled 2026-11-23** (two lanes: the
+11-22 original died to the 23:00 reboot; the finish lane reproduced every
+wiped number on current bytes — report `shots/REEF-06e-F-REPORT-06e.md`, hub
+card `reef06e-verdicts`). Rulings per lever, against the four below: **L1
+grounding** — scoped contact-AO candidate `sandC2` ACCEPTED (wall p90 +23.7 ->
++14.3, r07 grounded -11.2, floor_gate 10/10); residual b01 +4.55 vs the +3
+law -> ONE b01-only seam pass, then promote (lane I, in flight). **L2 living
+light** — no-op SHIPS: all 4 CC0 boulder families take the shared field, 0
+clipped px (one single-sample fish-carrier caveat logged for opportunistic
+re-measure). **L3 sway** — ACCEPTED as 2 manifest rows only (5 -> 9 distinct
+separations, 39.2 s beat, t0 byte-identical). **L4 night tint** — NO-OP (lum/
+sat in the rock band; hue outliers are angle artifacts on near-achromatic
+bodies). The full documented re-bake stays rejected: 3 red laws, reference
+only.
+
+Original measured levers, in priority order:
 
 1. **Contact grounding audit** — the C3 law proves footprints exist in the
    bake; on DEVICE bytes the eye also needs the shadow to sit where the rock
