@@ -26,13 +26,17 @@
   L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
   byte-identical). L4 night tint — no-op. Report + 8 frames in
   `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
-- **LANES (cap 3, all slots live):** REEF-06e-P (I: b01 seam pass → sandC3
-  promotion + sway rows, full battery, no deploy), TANG-01-S2a (J: convict +
-  yellow `t01c1` candidates via the achilles-proven headless chain), and
-  LIFE-RUNTIME-PARK re-dispatch (K: the 11-22 crash had silently killed it
-  with ZERO bytes landed — tree audit 11-23; re-run under the same seven
-  rulings, flag stays false, sim-only witness). All three report into the
-  orchestrator review; candidates/evidence land under `shots/` per reboot law. Deploy queue unchanged (row 21): next
+- **LANES (cap 3; J + K live, slot 1 free):** I: REEF-06e-P **CLOSED —
+  PROMOTED `35566f1`** (b01 rim +0.83 vs +3.0 law via one documented constant;
+  sha-minimal sand_floor + 2 sway rows; orchestrator-verified audit re-run +
+  suite). J: TANG-01-S2a (convict + yellow `t01c1` headless candidates,
+  achilles byte-reproduction first) and K: LIFE-RUNTIME-PARK re-dispatch
+  (crash-audited zero-byte orphan of 11-22; seven rulings are the spec,
+  flag stays false, sim-only witness) still in flight. **Deploy slice is
+  gated until K closes** — `package.py` packages the WORKING TREE and K holds
+  uncommitted `source/*.brs` edits (DECISION-LOG 2026-11-23: deploy
+  sequencing). Deploy queue: REEF-06e-P payload + humuhumu re-film ride the
+  next package; tang fleet rides a later one when S2 clears. Deploy queue unchanged (row 21): next
   gated package = REEF-06e-P payload + tang fleet + humuhumu re-film; device
   eye owed on in-cruise humuhumu + turn/dash/rest (FISH-MOVE-05).
 - **Suite:** quick `check_all` 11/11 green; `--full` **17/17 — zero reds for

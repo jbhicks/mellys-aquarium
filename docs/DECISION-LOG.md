@@ -4597,3 +4597,51 @@ behavior was changed — measurement closed the lane.
   pass standalone before the deferred check_all wiring (serialization directive).
   Story `creatures.md` "EXECUTING" claim corrected to "RE-DISPATCHED" — a stale
   executing-claim is how a dead lane hides.
+- **REEF-06e-P EXECUTED + PROMOTED (2026-11-23, commit `35566f1`):** lane I
+  closed both jobs green in one round. The b01 residual (+4.55 vs the +3.0
+  sticker law) could NOT be reached by re-blending — the audit proved sandC2's
+  rim pixels already sat at full builder bytes (blend weight 1.000) — so the
+  lane added ONE documented constant (`AO2_K=0.40`, K-swept on the audit's own
+  rim math) accumulating the SAME builder shadow law a second time inside b01's
+  contact seam only: +4.55 -> +0.83, wall p90 bit-identical at 14.34, r07
+  still grounded, 2,741 px all-darkening within 22 px of the silhouette,
+  determinism x2. Orchestrator verified independently before promoting: md5
+  tree == sandC3 candidate, own contact-audit re-run reproduced the rim
+  numbers exactly, quick suite 11/11 on the promoted bytes; sha-minimal diff
+  = `sand_floor.png` + 2 sway rows (0.96/1.045, in-band, identity-default-safe
+  for non-configured instances; consumer is the CHANNEL runtime, studio JS
+  never reads the scenery manifest). RULING accepted: this is the law
+  re-applied to a seam the first pass under-covered, not a threshold shave —
+  the +3.0 law is now MEET, not waived.
+- **DEPLOY SEQUENCING (row 21 mechanics, 2026-11-23):** the deploy slice is
+  gated until lane K CLOSES, not by lane count. `package.py` packages the
+  WORKING TREE — while K holds uncommitted runtime edits in `source/*.brs`,
+  any artifact would ship unreviewed bytes. After K's review: bump,
+  `check_all --deploy`, double-package identity, deploy, witness. Queue stays
+  honest: the tang fleet rides a LATER package when S2 clears — the re-film
+  device eye (FISH-MOVE-05) and the grounded sand floor should not wait on it.
+- **TANG-01-S2a VERDICT: candidates CLEARED (2026-11-23, orchestrator review):**
+  lane J produced convict + yellow `t01c1` GLBs headless; every headline claim
+  re-measured with my own instruments, not accepted on report: (a) chain
+  validation is real — re-run reproduces `achilles_tang_t01c1.glb` +
+  `_webgl` BYTE-IDENTICAL (`5fcda1db…`/`35018d6a…`), so the export step lost to
+  the reboot was faithfully reconstructed from shipped-byte fingerprints, which
+  also exonerates the whole S1 evidence chain; (b) wrong-fish law holds — my
+  own embedded-texture extraction gives convict `cd73778f…`, yellow `d1e15c72…`,
+  each == its OWN `build/skins/` PNG; (c) stage 1 PASS ×4 on my re-run (solid
+  71–72% in / 0% odd; ink 172/165 PASS on the GENERIC floor 24 — the md5-pinned
+  waiver is never consulted, proving the ruling cut both ways); (d) stage 2 axis
+  CLEAN ×3 driven through `fish_axis_probe.run()` itself (one-implementation
+  law) — the convict/yellow `[shape rule is the suspect]` notes are the same
+  bracket the shipped v2 fleet rows print, i.e. candidates read inside their own
+  species class; (e) head montages eye-checked: production's long pointy spike
+  replaced by the specimen's steep convex forehead ramp on all three species —
+  the TANG-01 thesis visible per species, convict IS the scanned specimen so its
+  match is direct authority. One watch-item for S2b: the yellow candidate solid
+  panel shows 2–3 dark specks at the eye region — overlay-panel class (stage-1
+  hole scan clean), to be re-verified under real shading in the legend.
+  **Decision: S2b filming slice dispatched** (three species `t01c1` through the
+  six-stage gate chain + fleet legend + motion strips, candidates only;
+  promotion stays a separate gated act). Probe interface note logged: the
+  topology probe's `--glb` entries are NOT joined to `--dir` — bare names
+  ERROR by design of that flag; use stem resolution or full paths.
