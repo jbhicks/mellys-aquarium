@@ -46,7 +46,9 @@ JOBS = {'yellow': 'yellow_tang', 'puffer': 'stripebelly_puffer',
         'saddle': 'saddle_wrasse', 'anthias': 'anthias', 'cleaner': 'cleaner_wrasse',
         'garibaldi_damselfish': 'garibaldi_damselfish', 'green_chromis': 'green_chromis',
         'hawaiian_sergeant': 'hawaiian_sergeant', 'mandarin_fish': 'mandarin_fish',
-        'pacific_blue_tang': 'pacific_blue_tang', 'queen_angelfish': 'queen_angelfish'}
+        'pacific_blue_tang': 'pacific_blue_tang', 'queen_angelfish': 'queen_angelfish',
+        # TANG-01-S2b candidate t01c1 rounds 2026-11-23 (candidates only, same stems)
+        'S2bachilles': 'achilles_tang', 'S2bconvict': 'convict_tang', 'S2byellow': 'yellow_tang'}
 
 # Sheet-grade parity law: the turn cell MUST carry the SAME pixel vibrance as
 # the species' swim sheet (per-species boosts from the grade re-bake arc; the

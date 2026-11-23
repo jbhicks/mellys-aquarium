@@ -1027,6 +1027,905 @@
    "species": "yellow_tang",
    "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
    "status": "current"
+  },
+  "S2bachilles": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2bachilles-f0.png",
+     "md5": "100aaec7c623bd6730c12a58809f2119",
+     "bytes": 806575,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f1.png",
+     "md5": "417021bafaa3f3554bc61412e45f0871",
+     "bytes": 817029,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f2.png",
+     "md5": "9243b9b0bc76e9dd5737a2f1e894d90d",
+     "bytes": 831556,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f3.png",
+     "md5": "e3efe59db259ca06f3bb81be038ffa4c",
+     "bytes": 844063,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f4.png",
+     "md5": "09932dc97a295b3ab35a3813f41e51f0",
+     "bytes": 854029,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f5.png",
+     "md5": "dbdae13658e34bb785a39aa4f2512ef6",
+     "bytes": 862834,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f6.png",
+     "md5": "48e48a549cf80dcda90543bcf6c3fd99",
+     "bytes": 871871,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f7.png",
+     "md5": "ec2f579710c73acf13327ee07e900e5e",
+     "bytes": 879208,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f8.png",
+     "md5": "cb18fa14827247405c8180cc9cb65756",
+     "bytes": 886559,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f9.png",
+     "md5": "a8c84fbb31f1c4c24186b2d73ef5b3f5",
+     "bytes": 897605,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f10.png",
+     "md5": "f3f9f015111f9b852ffdaa35a1a3e127",
+     "bytes": 901772,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f11.png",
+     "md5": "226724e753fee65330bb2992d255047c",
+     "bytes": 903841,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f12.png",
+     "md5": "3ab33b1f71532e9aff932eb42434813b",
+     "bytes": 896654,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f13.png",
+     "md5": "ee474a9d98070a9d7efabec1097ccaa9",
+     "bytes": 889615,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f14.png",
+     "md5": "a4856761258fff764609d1830dbab4d8",
+     "bytes": 881797,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f15.png",
+     "md5": "97991af38522032b578eafcc0ec1e630",
+     "bytes": 871406,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f16.png",
+     "md5": "0af3e11e354cefb2554209daa1495745",
+     "bytes": 858454,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f17.png",
+     "md5": "0a2e7a6b318400fc8d8bc83ddf7ab4f6",
+     "bytes": 845079,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f18.png",
+     "md5": "6be42eb9bfd2a955692f7f9b9baeb163",
+     "bytes": 830582,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f19.png",
+     "md5": "1deeedda46f192782c10b05bb72c58b8",
+     "bytes": 814703,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f20.png",
+     "md5": "bb1db8202402f20f924ced3b0ca69a4e",
+     "bytes": 803138,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f21.png",
+     "md5": "d0d2ac83dcfbb864230e40298d65209c",
+     "bytes": 798309,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f22.png",
+     "md5": "0ad8998642e005d0d9f0edc2dd488347",
+     "bytes": 797339,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-pilot-S2bachilles-f23.png",
+     "md5": "59b15025e00f8785bffd2672018529ba",
+     "bytes": 800866,
+     "mtime": "2026-11-23 05:22:00"
+    },
+    {
+     "file": "B-turn-S2bachilles-f0.png",
+     "md5": "8b668b34dbc1070b4c0ba4c1b0281ac3",
+     "bytes": 852585,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B-turn-S2bachilles-f1.png",
+     "md5": "78940521bee04fccd119f5dee04fcfba",
+     "bytes": 655588,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B-turn-S2bachilles-f2.png",
+     "md5": "a15a28889e9eb179ad48491a88fb94f2",
+     "bytes": 339179,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B2-turn-S2bachilles-f0.png",
+     "md5": "28827fe1ff53a3be6faa07e78ac2b8e6",
+     "bytes": 857519,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B2-turn-S2bachilles-f1.png",
+     "md5": "d97dc6360c390ec6a7c84a180cc6dcbc",
+     "bytes": 867809,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B2-turn-S2bachilles-f2.png",
+     "md5": "40e4ecce6a29b3f5c867f375fe4ffdf5",
+     "bytes": 766766,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B2-turn-S2bachilles-f3.png",
+     "md5": "3bf014f4ba3e771c6452ced4b97d857f",
+     "bytes": 546785,
+     "mtime": "2026-11-23 05:55:08"
+    },
+    {
+     "file": "B2-turn-S2bachilles-f4.png",
+     "md5": "77458a8084e8775f74ee4ec8022dbcb0",
+     "bytes": 307764,
+     "mtime": "2026-11-23 05:55:08"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "TANG-01-S2b candidate film of achilles_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/achilles_tang_t01c1/",
+   "status": "candidate"
+  },
+  "S2bconvict": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2bconvict-f0.png",
+     "md5": "fdbfe7b327c0e9507bf723192668b789",
+     "bytes": 755785,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f1.png",
+     "md5": "777a638c9f80a44787972546e23e3a17",
+     "bytes": 760425,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f2.png",
+     "md5": "b69a89185031569f30be9c5386a89e80",
+     "bytes": 765681,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f3.png",
+     "md5": "1aaad8fb9b0adba0e7d142dafc1214ef",
+     "bytes": 771326,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f4.png",
+     "md5": "39edbbd809f1bd07097727b63f991c4d",
+     "bytes": 778471,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f5.png",
+     "md5": "ee11a7bba5b9d1ef6e175db3ed560b59",
+     "bytes": 785839,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f6.png",
+     "md5": "f45e60e652d1495479f659479312a336",
+     "bytes": 792608,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f7.png",
+     "md5": "e87787f08eb5882d8336b692b6030220",
+     "bytes": 798486,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f8.png",
+     "md5": "e58e60266e6f90eed5e06166e4cc9d85",
+     "bytes": 803939,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f9.png",
+     "md5": "ac78d6fd2a155d76714116b753809678",
+     "bytes": 807797,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f10.png",
+     "md5": "a8acfc3219f987b3e69486c97b13a5ef",
+     "bytes": 811402,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f11.png",
+     "md5": "6e8d1a36c4af09dd69a440bcff93f0eb",
+     "bytes": 813811,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f12.png",
+     "md5": "3515c7073f3b2d17ed6a0629fbf04456",
+     "bytes": 812418,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f13.png",
+     "md5": "484deb74e2ef7a196d0464e4bd106a66",
+     "bytes": 808343,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f14.png",
+     "md5": "716601a51a3ae10fee06d4f2943f6329",
+     "bytes": 804055,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f15.png",
+     "md5": "6a720f1342565590333d14f36a42a242",
+     "bytes": 797315,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f16.png",
+     "md5": "f7448b167e7b9d81f23a59edde5b87c8",
+     "bytes": 789458,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f17.png",
+     "md5": "4dd0aea853e2c39be0cd565663304bba",
+     "bytes": 782522,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f18.png",
+     "md5": "54aa8eae7938e8073704c1b749f6d91b",
+     "bytes": 774942,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f19.png",
+     "md5": "688d7593ad0491b9461cf522cef59f7e",
+     "bytes": 767743,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f20.png",
+     "md5": "86fef3ebb5d1356c8ec60108268cb2bc",
+     "bytes": 760906,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f21.png",
+     "md5": "ab98c0a0162a72a54f4673ddbd79f587",
+     "bytes": 754640,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f22.png",
+     "md5": "c0baa1bfad3103059d617bb2fc8485a7",
+     "bytes": 752426,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-pilot-S2bconvict-f23.png",
+     "md5": "e4b12f44a8fa0e5a88a23a57a79ce39b",
+     "bytes": 753936,
+     "mtime": "2026-11-23 08:11:32"
+    },
+    {
+     "file": "B-turn-S2bconvict-f0.png",
+     "md5": "75e1011647f7222e5c3595fe4a636516",
+     "bytes": 783649,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B-turn-S2bconvict-f1.png",
+     "md5": "45bcbb0e1ec9c8c78e2b6bee1514292f",
+     "bytes": 599950,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B-turn-S2bconvict-f2.png",
+     "md5": "cb738ba67251053db44b82a1129e9477",
+     "bytes": 337280,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B2-turn-S2bconvict-f0.png",
+     "md5": "5de83d696ecd77a5f1f56a9ffbfa3dfc",
+     "bytes": 802526,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B2-turn-S2bconvict-f1.png",
+     "md5": "1c70bca490149644d00e1b0643f44bfd",
+     "bytes": 796392,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B2-turn-S2bconvict-f2.png",
+     "md5": "29e9447605db328ce2b5725ba5401cf9",
+     "bytes": 700230,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B2-turn-S2bconvict-f3.png",
+     "md5": "bb5ffe6a8fc66f19455a458ec91b1aaa",
+     "bytes": 506943,
+     "mtime": "2026-11-23 08:25:37"
+    },
+    {
+     "file": "B2-turn-S2bconvict-f4.png",
+     "md5": "3cde41ed6eacbf5bf602493a0bb54b55",
+     "bytes": 304390,
+     "mtime": "2026-11-23 08:25:37"
+    }
+   ],
+   "species": "convict_tang",
+   "note": "TANG-01-S2b candidate film of convict_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/convict_tang_t01c1/",
+   "status": "candidate"
+  },
+  "S2byellow": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2byellow-f0.png",
+     "md5": "63458c0d52335522ed8bf5406387317d",
+     "bytes": 1127348,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f1.png",
+     "md5": "096e54573425bd5162b9056065501028",
+     "bytes": 1132435,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f2.png",
+     "md5": "7d5316c9c90b0676d2c730b07254ab4a",
+     "bytes": 1141003,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f3.png",
+     "md5": "357e390eb1c33ee246892529d8da3911",
+     "bytes": 1150433,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f4.png",
+     "md5": "9e32a0618e22ff1cd725cfa5e9ab94ee",
+     "bytes": 1157955,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f5.png",
+     "md5": "87630cf0c8c421708b272ff1965a627f",
+     "bytes": 1171800,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f6.png",
+     "md5": "c04ac8dbdd9868fc40a74d29c9f3f5cf",
+     "bytes": 1185363,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f7.png",
+     "md5": "1c9ac9a17ce019158302f8c51ec67cac",
+     "bytes": 1198569,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f8.png",
+     "md5": "85a8b65299751d67396c6625abaed283",
+     "bytes": 1209790,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f9.png",
+     "md5": "40d6d8fe3a8b95f7b43fb726713cef41",
+     "bytes": 1220474,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f10.png",
+     "md5": "5076e6fc40183c5c39f964861c81dcbb",
+     "bytes": 1230483,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f11.png",
+     "md5": "d31f32c945b9d91762c172753b60a1fd",
+     "bytes": 1234648,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f12.png",
+     "md5": "eaf7271303fbd5131fa8d4c6eaf3a74d",
+     "bytes": 1232084,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f13.png",
+     "md5": "23b0cc176844c1b44bcfe2fea2620036",
+     "bytes": 1225977,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f14.png",
+     "md5": "bcbd0f3bf9dff7b83b9c503fa2ed37d2",
+     "bytes": 1216184,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f15.png",
+     "md5": "bcf7c6258140d12fdcc6196d8fbbe728",
+     "bytes": 1203532,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f16.png",
+     "md5": "2eae4690cd3dd4723e8d2fd41dbe059f",
+     "bytes": 1189696,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f17.png",
+     "md5": "d725cccf9f4726ad9861c8a61bac82f1",
+     "bytes": 1173266,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f18.png",
+     "md5": "44f095a6e707ab615a493ad635a9e953",
+     "bytes": 1162550,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f19.png",
+     "md5": "0fb643924c1cb5cacafa3bcc3db7e12c",
+     "bytes": 1148795,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f20.png",
+     "md5": "8002a21d2a24d47507eb95884d9639ca",
+     "bytes": 1134643,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f21.png",
+     "md5": "728784816ef1b1e62b7783487b925e35",
+     "bytes": 1126806,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f22.png",
+     "md5": "e44b4cfbcf013229cd605f1cc44f2230",
+     "bytes": 1123542,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-pilot-S2byellow-f23.png",
+     "md5": "d94c9b018109dd9a0e637e5b438b47a6",
+     "bytes": 1124010,
+     "mtime": "2026-11-23 08:28:01"
+    },
+    {
+     "file": "B-turn-S2byellow-f0.png",
+     "md5": "a05b615dfc296a9b6972a7158d04ad02",
+     "bytes": 1166233,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B-turn-S2byellow-f1.png",
+     "md5": "53dac3936bac06caffeb24ea49e2b56f",
+     "bytes": 838581,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B-turn-S2byellow-f2.png",
+     "md5": "d1a50f760e39591b1976d735d5b9eabb",
+     "bytes": 418828,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B2-turn-S2byellow-f0.png",
+     "md5": "cd5c54dc41782546c78ae363274c8ce3",
+     "bytes": 1254759,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B2-turn-S2byellow-f1.png",
+     "md5": "8c63d54e71f62739bb978ef77905bc43",
+     "bytes": 1204469,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B2-turn-S2byellow-f2.png",
+     "md5": "ba985532b6a419632a71a56f78f213d6",
+     "bytes": 1006939,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B2-turn-S2byellow-f3.png",
+     "md5": "e17d97eeb2736cf92d2ae6dcebec4497",
+     "bytes": 682437,
+     "mtime": "2026-11-23 08:31:50"
+    },
+    {
+     "file": "B2-turn-S2byellow-f4.png",
+     "md5": "1a4b9358dcf0249446552106f715c080",
+     "bytes": 374899,
+     "mtime": "2026-11-23 08:31:50"
+    }
+   ],
+   "species": "yellow_tang",
+   "note": "TANG-01-S2b candidate film of yellow_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/yellow_tang_t01c1/",
+   "status": "candidate"
+  },
+  "S2bCTLachilles": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2bCTLachilles-f0.png",
+     "md5": "4b9b5c0bf412daed2c4c7b989ffa9da2",
+     "bytes": 717452,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f1.png",
+     "md5": "7bc6957102d989acda7d4d8bead5bc94",
+     "bytes": 724127,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f2.png",
+     "md5": "73e921f003d33854d26c89a6dfe3a058",
+     "bytes": 733579,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f3.png",
+     "md5": "23baa1571ae4a66b6580ff176db3867a",
+     "bytes": 745803,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f4.png",
+     "md5": "b7f503953254889c774b2f6eac3f8078",
+     "bytes": 758806,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f5.png",
+     "md5": "213c16c60181ce6a8b3fc3251edecd39",
+     "bytes": 773934,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f6.png",
+     "md5": "2b5644830aeb69ed4a0928639ebe3f97",
+     "bytes": 790590,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f7.png",
+     "md5": "a318797f142e16b6fb3344814ab1ccdd",
+     "bytes": 803090,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f8.png",
+     "md5": "8497aa801d2d6d9426bac3f294555741",
+     "bytes": 813269,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f9.png",
+     "md5": "0483a4a92161b7d51d43af8c93c69189",
+     "bytes": 820627,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f10.png",
+     "md5": "294d578b382d279d152841948e0690f7",
+     "bytes": 823694,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f11.png",
+     "md5": "c4a6ab6672d10eb4b8770b36e6e78e66",
+     "bytes": 822591,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f12.png",
+     "md5": "47baeee76cf691b502e2cd6efb6cae65",
+     "bytes": 822772,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f13.png",
+     "md5": "969fd9b58c1131eb62ab6227f7f33f3b",
+     "bytes": 820235,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f14.png",
+     "md5": "ced031b8ab9a7c3a9a1b447b0d7b7b2a",
+     "bytes": 811757,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f15.png",
+     "md5": "7ec03bf0c77e6b2a85ec42d8b9fe4507",
+     "bytes": 801022,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f16.png",
+     "md5": "f620d751d421920c3da56556579f4e90",
+     "bytes": 779656,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f17.png",
+     "md5": "75d0fc92ff603e3dda45cc73a10d18c5",
+     "bytes": 754842,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f18.png",
+     "md5": "123a7dec10a106f18059c07918457fe8",
+     "bytes": 731000,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f19.png",
+     "md5": "4c2c66306c77b5ff74c5b053adc292c6",
+     "bytes": 715899,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f20.png",
+     "md5": "a0a41d92f1e6ec3795a9f234c9de4729",
+     "bytes": 708786,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f21.png",
+     "md5": "a71a611b5acaea671f2dd5e01da90504",
+     "bytes": 707003,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f22.png",
+     "md5": "cc645b8b860735b2ecd8cbcb7ffac644",
+     "bytes": 710164,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bCTLachilles-f23.png",
+     "md5": "32631b2ad49e28ddc929057a166d72a0",
+     "bytes": 716571,
+     "mtime": "2026-11-23 05:17:58"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "DIAGNOSTIC control: current production achilles_tang.glb refilmed 2026-11-23 (cell 110x58) - shipped 79-row belongs to m1-era geometry, not current production",
+   "status": "diagnostic"
+  },
+  "S2bALTachilles": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2bALTachilles-f0.png",
+     "md5": "9ce229069f7b298c3ff43b9d354cbf8c",
+     "bytes": 911634,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f1.png",
+     "md5": "8032bfb7853ba967e8d742858b8643fd",
+     "bytes": 921770,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f2.png",
+     "md5": "dfcbdb7855ce6319c9bacfad7218a29b",
+     "bytes": 936582,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f3.png",
+     "md5": "513f39fac2ae77b16be7db0b2ad20c60",
+     "bytes": 952721,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f4.png",
+     "md5": "cfaf95ca65ab34dec3e4612481019e2b",
+     "bytes": 970866,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f5.png",
+     "md5": "df78d9bc0d7b073f1a3114e8e1d041de",
+     "bytes": 992913,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f6.png",
+     "md5": "3f88eb55d0ca45a59bf96c5181501098",
+     "bytes": 1013217,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f7.png",
+     "md5": "04e67cdb87417bc03716863697e5862c",
+     "bytes": 1030333,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f8.png",
+     "md5": "79d0cab41da35e2ebdc751839a1552f2",
+     "bytes": 1042374,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f9.png",
+     "md5": "8a077929b50b1e61ce3ec5e7b1f588f1",
+     "bytes": 1053769,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f10.png",
+     "md5": "8725e8d800d1f7c22c760696d04b833c",
+     "bytes": 1058550,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f11.png",
+     "md5": "9e93508a528f3d78d16af6228c3aaba7",
+     "bytes": 1059982,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f12.png",
+     "md5": "6b2af62dcb09bfb851a0d5d24b2730bb",
+     "bytes": 1057876,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f13.png",
+     "md5": "2029f363b3403ed37d4fd7b8c4b13aee",
+     "bytes": 1050597,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f14.png",
+     "md5": "9863e6ea56ab82f143d722c90325a0ae",
+     "bytes": 1036697,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f15.png",
+     "md5": "689604a42cb2dd499aafeca1bae00a0f",
+     "bytes": 1013383,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f16.png",
+     "md5": "0586b42240934e6af8e9aa4dbea5c18a",
+     "bytes": 982765,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f17.png",
+     "md5": "c458ce929af0f802214b0f9c53e3ac20",
+     "bytes": 950987,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f18.png",
+     "md5": "4fbdcb1c040fafdb0e4ea279b9190d0c",
+     "bytes": 923545,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f19.png",
+     "md5": "19f7309b604a466de8873cf74b464ecc",
+     "bytes": 906428,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f20.png",
+     "md5": "e7bf6ce22a46d0e76ac0bfb8defe4e8c",
+     "bytes": 898697,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f21.png",
+     "md5": "7c40eee90ec70e20f3dfddc873d84b68",
+     "bytes": 894709,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f22.png",
+     "md5": "1938d2bcafc5689f30aeebecd1034942",
+     "bytes": 898358,
+     "mtime": "2026-11-23 05:17:58"
+    },
+    {
+     "file": "B-pilot-S2bALTachilles-f23.png",
+     "md5": "2f90b670762c051174f057ac844ec173",
+     "bytes": 903613,
+     "mtime": "2026-11-23 05:17:58"
+    }
+   ],
+   "species": "achilles_tang",
+   "note": "DIAGNOSTIC control: achilles_tang_m1.glb refilmed 2026-11-23 (cell 110x79 == shipped row, proves the shipped sheet generation)",
+   "status": "diagnostic"
   }
  },
  "archival_unavailable": [

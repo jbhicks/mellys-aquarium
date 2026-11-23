@@ -44,6 +44,10 @@ FILMED = {  # bake id -> catalog art stem
     'moorishv3': 'moorish_idol',  # v3 face-skin v1 turn re-film 2026-11-21
     'humuhumub1': 'humuhumu',  # HUMUHUMU-REFILM bob 0.012 round 2026-11-22 (turn film
                                # is bob-independent by driver law uBob=0; repro probe)
+    # TANG-01-S2b CANDIDATE rounds (t01c1 specimen GLBs, 2026-11-23): negatives
+    # filmed by shots/tang/S2b/scripts/s2b_film.py route-intercept; CANDIDATES ONLY,
+    # promotion is a separate orchestrator act.
+    'S2bachilles': 'achilles_tang', 'S2bconvict': 'convict_tang', 'S2byellow': 'yellow_tang',
 }
 PAD = 10
 
