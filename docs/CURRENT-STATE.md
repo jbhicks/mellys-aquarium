@@ -26,23 +26,25 @@
   L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
   byte-identical). L4 night tint — no-op. Report + 8 frames in
   `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
-- **LANES (cap 3; K + L live, 1 slot free):** I: REEF-06e-P **CLOSED —
+- **LANES (cap 3; L live, 2 slots free):** I: REEF-06e-P **CLOSED —
   PROMOTED `35566f1`** (b01 rim +0.83 vs +3.0 law via one documented constant;
   sha-minimal sand_floor + 2 sway rows; orchestrator-verified audit re-run +
   suite). J: TANG-01-S2a **CLOSED — CLEARED** (convict + yellow candidates
   verified; chain reproduces achilles byte-identical; card `tang-s2a-cleared`).
-  K: LIFE-RUNTIME-PARK re-dispatch (crash-audited zero-byte orphan of 11-22;
-  seven rulings are the spec, flag stays false, sim-only witness).
+  K: LIFE-RUNTIME-PARK **CLOSED — PROMOTED `ecd1c9a`** (generated burrow
+  anchors + shared art set + retract-at-night, flag byte stays false; sim
+  witness complete: night retract 15->0 eel px, 682 KiB shared vs ~2,047 KiB
+  HEAD = 3.0x; hub card `creatures-p-anchors`).
   L: TANG-01-S2b filming the three cleared `t01c1` candidates (six-stage gate
-  chain + fleet legend + motion strips, candidates only). **Deploy slice is
-  gated until K closes** — `package.py` packages the WORKING TREE and K holds
-  uncommitted `source/*.brs` edits (DECISION-LOG 2026-11-23: deploy
-  sequencing). Deploy queue: REEF-06e-P payload + humuhumu re-film ride the
-  next package; tang fleet rides a later one when S2 clears. Deploy queue unchanged (row 21): next
-  gated package = REEF-06e-P payload + tang fleet + humuhumu re-film; device
-  eye owed on in-cruise humuhumu + turn/dash/rest (FISH-MOVE-05).
-- **Suite:** quick `check_all` 11/11 green; `--full` **17/17 — zero reds for
-  the first time** (the last red was the TANG-01 stale-waiver verdict above).
+   chain + fleet legend + motion strips, candidates only). **Deploy slice
+   UNBLOCKED 2026-11-23** — K's tree went quiet, every channel byte reviewed
+   and committed; row-21 standing order package v0.25.32 carries REEF-06e-P +
+   humuhumu re-film + the inert flag-false creature runtime; tang fleet rides
+   a later package when S2 clears. Device eyes owed on the package: in-cruise
+   humuhumu + turn/dash/rest (FISH-MOVE-05).
+- **Suite:** quick `check_all` 13/13 green (two creature gates wired);
+  `--full` **17/17 — zero reds for the first time** (the last red was the
+  TANG-01 stale-waiver verdict above).
 - **Tooling:** the roadmap sidebar plugin is fixed + improved in-repo
   (`.opencode/plugins/roadmap/tui.tsx`): stale global duplicate disabled (the
   "Plugin failed" cause), header-name index parsing, suffixed-id support,
@@ -99,7 +101,9 @@
   Also running: LIFE-RUNTIME-PARK implementation (plan gate PASSED 11-22 —
   runtime row behind `creaturesEnabled()`=false: generated burrow anchors,
   shared art set, retract-at-night, sim-only witness; moray promo bytes split
-  to a gated follow-up). DEPLOY-GUARD LANDED (`095784d`): deployer now
+  to a gated follow-up). **Correction 11-23: this claim was false at writing —
+  the crash audit proved the lane landed ZERO bytes; re-dispatched as BOARD
+  row K same day.** DEPLOY-GUARD LANDED (`095784d`): deployer now
   preflights its gate interpreter (exit 3 + named fix before any device
   contact); its disclosed exec'd-test incident ruled zero-impact (byte-
   identical sanctioned bytes, re-MATCHED). QUEUED: TANG-01 re-films +

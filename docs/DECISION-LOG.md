@@ -4700,3 +4700,25 @@ behavior was changed — measurement closed the lane.
   the fish fieldPct block REMOVED and that trap documented in the comment.
   Evidence: shots/REEF-06e-L2-FISHD-multi{,2}.json, REEF-06e-L2-LOWFISH{,2}*.json,
   REEF-06e-L2-FISHFIELD-ab.json, REEF-06e-L2-FISHTRI.json.
+- **LIFE-RUNTIME-PARK PROMOTED `ecd1c9a` — flag stays false, deploy slice now
+  unblocked (2026-11-23, orchestrator):** lane K's final sim witness cleared
+  every headline on re-measurement or direct review. Code review: full `.brs`
+  diff read line-by-line (the only creature-path change is spawnCreature;
+  residual `.hx` references are cleaner-wrasse code, correct as-is); shared art
+  set lands in `ctx.creatureArt` deliberately outside the fish-walked
+  `ctx.artSets`, raw sheet released after scale, facing pair size-checked at
+  build; night law forces retract and blocks BOTH emergence transitions (ruling
+  2a, no moray inversion); `creatureHoles` deleted outright, missing manifest =
+  one console line + fleet off. Witness: day colony eye-verified on the sand
+  apron; dusk crossing shows 15->0 eel pixel columns at `phase=night light=2`
+  and 0 through deep night (17-frame scan); memory headline holds with the
+  before/after boot logs — 682 KiB shared constant across all spawns vs ~2,047
+  KiB held on HEAD (3.0x), and the HEAD boot convicted the anchor story itself:
+  spawns printed on four convicted holes with the nudge-hack walking two more
+  *deeper* into rock. Gates re-run on the final tree: creature_gate PASS,
+  anchors 6/6, check_all 13/0/0. Committed the six paths explicitly (lane L's
+  pilot artifacts left untouched). **Consequence: the working tree is now
+  quiet of unreviewed channel bytes — the DEPLOY SLICE (row-21 standing order)
+  proceeds: bump to v0.25.32 carrying REEF-06e-P + humuhumu re-film + this
+  inert flag-false runtime slice.** LIFE-RUNTIME-PROMO (moray bytes, flag
+  flip, crevice substrate row-10 clause) stays its own gated slice.
