@@ -4722,3 +4722,19 @@ behavior was changed — measurement closed the lane.
   proceeds: bump to v0.25.32 carrying REEF-06e-P + humuhumu re-film + this
   inert flag-false runtime slice.** LIFE-RUNTIME-PROMO (moray bytes, flag
   flip, crevice substrate row-10 clause) stays its own gated slice.
+- **v0.25.32 DEPLOYED + WITNESSED 2026-11-23 (row-21 standing order, second
+  package):** the unblocked deploy slice went green end-to-end: ROKU-01 deploy
+  gate `check_all --deploy` 16/16 (now including both creature gates + the
+  deterministic double-package identity), install identity MATCH both ways
+  (18,262,181 B, md5 1675ba05…), screensaver element witnessed active and the
+  port-8087 console gave the fresh boot line `v0.25.32 start screen=1280x720
+  ui=FHD display=1920x1080 model=3830X`, stats uptime advancing, fps 56.3,
+  fish=17, zero error lines. Payload: REEF-06e-P grounded floor + 2 sway rows,
+  the humuhumu bob re-film (row 16 word), and the LIFE-RUNTIME-PARK runtime
+  which SHIPS DARK exactly as ruled (`creaturesEnabled()` byte false; the
+  console shows no creature spawn). Device eyes now owed on this build (hub
+  verify page): in-cruise humuhumu read (uBob 0.012) + FISH-MOVE-05
+  turn/dash/rest. Hub DEPLOYED_SHA updated to a2b81f98… (the witnessed zip's
+  sha256 — verify.html now labels the live dist zip as deployed). Note for
+  lane hygiene: lane L's server cleanup stopped the SHARED :8082 shot server;
+  restarted (orchestrator-owned infrastructure; lanes stop only their own).

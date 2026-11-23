@@ -59,7 +59,17 @@
   branches). Hub: http://192.168.1.49:8094/ — all cards re-titled to match the
   verdicts; evidence-resolver bug fixed (subdir thumbnails had silently dropped
   from 5 verdict cards).
-- **Device: v0.25.31 — DEPLOYED + WITNESSED 2026-11-22 (first package under
+- **Device: v0.25.32 — DEPLOYED + WITNESSED 2026-11-23 (row-21 second
+  package).** `check_all --deploy` **16/16** green (two creature gates +
+  deterministic double-package identity), install MATCH (18,262,181 B, md5
+  `1675ba05…`), witnessed `<screensaver> id=dev v0.25.32: Aquarium` RUNNING,
+  boot line `v0.25.32 start … model=3830X`, fps 56.3, uptime advancing, zero
+  error lines. Package = REEF-06e-P grounded floor + 2 sway rows + humuhumu
+  bob re-film + LIFE-RUNTIME-PARK runtime SHIP DARK (flag byte false, no
+  creature spawn in console — exactly as ruled). Device eyes now owed on this
+  build (hub verify page): in-cruise humuhumu (uBob 0.012) + FISH-MOVE-05
+  turn/dash/rest. Witnessed zip sha256 `a2b81f98…` (hub DEPLOYED_SHA updated).
+- **Device (previous): v0.25.31 — DEPLOYED + WITNESSED 2026-11-22 (first package under
   the standing order).** `check_all --deploy` 14/14 green (double-package
   byte-identical), zip sha `6da53421…` identity MATCH on device, runtime
   `<screensaver> id=dev v0.25.31: Aquarium` RUNNING, VERIFY OK; console

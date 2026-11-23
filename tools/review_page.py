@@ -375,18 +375,18 @@ def build_verify(entries):
     # The zip IS the deployed artifact only when its sha matches what the last
     # on-device witness identity-MATCHed (update this constant at each witnessed
     # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.31, 11-22.
-    DEPLOYED_SHA = "6da534211118be5fe9a3af38f7a569aa1b762383c8bea10d4e0bf26d552ecf12"
+    DEPLOYED_SHA = "a2b81f982139b6716929a8b9c7c3cbc3d4342ddffe758be4c850ff96719d47c1"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
         if sha == DEPLOYED_SHA:
-            deploy = (f'<li>DEPLOYED + WITNESSED build <b>v0.25.31</b> (standing order 11-22; identity MATCH '
-                      f'on device, runtime line v0.25.31): <a href="/dist/aquarium.zip">aquarium.zip</a> '
-                      f'{zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> — REEF-06c wall + queen yaw cap '
-                      f'+ maomao (exact bytes the ROKU-01 gate verified green; download + <code>sha256sum</code> '
-                      f'to confirm)</li>')
+            deploy = (f'<li>DEPLOYED + WITNESSED build <b>v0.25.32</b> (standing order 11-22; identity MATCH '
+                      f'on device, runtime line v0.25.32, fps 56.3, boot line seen live): <a href="/dist/aquarium.zip">aquarium.zip</a> '
+                      f'{zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> — REEF-06e-P floor + sway rows '
+                      f'+ humuhumu re-film + inert flag-false creature runtime (exact bytes the ROKU-01 gate '
+                      f'verified green 16/16; download + <code>sha256sum</code> to confirm)</li>')
         else:
-            deploy = (f'<li>deployed build: v0.25.31 (zip <b>rebuilt since</b>, sha {sha[:12]}… != witnessed '
-                      f'6da53421…) — <a href="/dist/aquarium.zip">current candidate zip</a> v{ver}, '
+            deploy = (f'<li>deployed build: v0.25.32 (zip <b>rebuilt since</b>, sha {sha[:12]}… != witnessed '
+                      f'a2b81f98…) — <a href="/dist/aquarium.zip">current candidate zip</a> v{ver}, '
                       f'{zp.stat().st_size:,} B</li>')
     else:
         deploy = f'<li>deploy candidate: <b>not built on this tree</b> — run <code>.venv/bin/python tools/package.py</code> (version would be v{ver})</li>'
