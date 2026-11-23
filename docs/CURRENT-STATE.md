@@ -46,6 +46,10 @@
   tang fleet promotion (ink disposition + human legend/f6 review first) and
   LIFE-RUNTIME-PROMO. Device eyes owed on v0.25.32: in-cruise humuhumu +
   turn/dash/rest (FISH-MOVE-05).**
+  M: TANG-01-S2c **CLOSED — INK DEFECT CLOSED 2026-11-23** (attempt 1/2 green:
+  rear-thickness export knob, frac 0.82, orchestrator re-measured 0.816; tang fleet
+  now fully cleared on the six-stage chain — convict promotion bytes = S2c sheets;
+  promotion gated on human legend/f6 review; hub card `tang-s2c-ink-green`).
 - **Suite:** quick `check_all` 13/13 green (two creature gates wired);
   `--full` **17/17 — zero reds for the first time** (the last red was the
   TANG-01 stale-waiver verdict above).

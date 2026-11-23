@@ -4789,3 +4789,26 @@ behavior was changed — measurement closed the lane.
   head-window warp REJECTED; --dark-ink reserve Option B locked behind explicit
   word. If attempt 1 undershoots it is SPENT and the floor question goes to the
   human with all measurements. Fleet floor 0.80 unchanged throughout.
+- **TANG-01-S2c VERDICT 2026-11-23 (orchestrator): INK DEFECT CLOSED on the
+  candidate — rear-thickness attempt 1/2 GREEN on first try; no floor change was
+  ever needed.** Re-measured, not accepted on report: my own ink-count probe on
+  the S2c swim sheets gives frac 0.816 / sat-ret 0.64 (law's own farm re-run by
+  me: 0.82 / 0.65, ALL RETAINED, control convicted x3); population grew only
+  +0.26% and ink px 7197->7413 — the +56-px requirement met ~4x over; bake x2
+  6/6 byte-identical (my cmp); legend eye-checked (head right, 6 bands
+  continuous, reads closer to the photo than shipped); ink A/B eye-checked. The
+  mechanism story stands as measured: flatter rear flanks starved the rig-light
+  tint, fixed in the export law's own inflation knob, silhouette-invariant
+  (profile diffs +1 px height). Record corrections folded: (a) committed swim
+  sheet was the 65bf12d v2-sculpt chain bake, not m1 (turn sheet is m1); (b)
+  the S2b verdict's "warp rendering" mechanism and its "0.976" ref-IoU citation
+  are SUPERSEDED — that pairing isn't reconstructible; the facing law now reads
+  same-0.819 vs flipped-0.744 against the HEAD reference (gap +0.075) and the
+  patch effect is +0.288 same-flip gap vs the t01c1 baseline, i.e. facing=right
+  with the patch invisible in profile. Farm v1-parity ALL PASS with convict
+  prov=attested; two farm-symlink clobbers disclosed + git-restored (md5
+  verified; third occurrence of this class — the addendum law is now recorded).
+  Lane deltas committed `b30b1c0`. **The tang fleet now has all three species
+  cleared end-to-end on the six-stage chain; promotion = orchestrator act gated
+  on the human's legend + f6-waiver review (cards tang-s2b-verdict +
+  tang-s2c-ink-green; the S2c sheets are the promotion bytes for convict).**
