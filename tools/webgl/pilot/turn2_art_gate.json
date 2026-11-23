@@ -4,103 +4,103 @@
   "yellow_tang": {
    "cell": [
     110,
-    79
+    78
    ],
-   "tone_ratio": 0.971,
+   "tone_ratio": 0.967,
    "pose0_vs_swim0": {
     "wh": [
-     102,
-     71
+     105,
+     72
     ],
-    "area": 4451,
+    "area": 5065,
     "swim_wh": [
      95,
-     76
+     73
     ],
-    "swim_area": 4305
+    "swim_area": 4828
    },
-   "pose0_swim0_height_ratio": 0.934,
+   "pose0_swim0_height_ratio": 0.986,
    "pose0_swim0_height_px": [
-    71,
-    76
+    72,
+    73
    ],
    "swim_cycle_height_px": [
-    73,
-    76
+    72,
+    75
    ],
    "pivot_in_cell": [
-    55.72,
-    39.54
+    55.82,
+    39.22
    ],
-   "scale": 0.08505,
-   "fit_cap": 0.9704
+   "scale": 0.08655,
+   "fit_cap": 0.9851
   },
   "convict_tang": {
    "cell": [
     100,
     49
    ],
-   "tone_ratio": 0.949,
+   "tone_ratio": 0.965,
    "pose0_vs_swim0": {
     "wh": [
      95,
-     43
-    ],
-    "area": 2706,
-    "swim_wh": [
-     87,
      44
     ],
-    "swim_area": 2514
+    "area": 2631,
+    "swim_wh": [
+     86,
+     45
+    ],
+    "swim_area": 2563
    },
-   "pose0_swim0_height_ratio": 0.977,
+   "pose0_swim0_height_ratio": 0.978,
    "pose0_swim0_height_px": [
-    43,
-    44
+    44,
+    45
    ],
    "swim_cycle_height_px": [
-    44,
+    45,
     46
    ],
    "pivot_in_cell": [
     50.43,
-    24.54
+    24.02
    ],
-   "scale": 0.08656,
-   "fit_cap": 0.9851
+   "scale": 0.08692,
+   "fit_cap": 0.99
   },
   "achilles_tang": {
    "cell": [
     110,
-    79
+    61
    ],
-   "tone_ratio": 0.932,
+   "tone_ratio": 0.872,
    "pose0_vs_swim0": {
     "wh": [
-     101,
-     71
+     103,
+     53
     ],
-    "area": 4578,
+    "area": 3587,
     "swim_wh": [
      95,
-     76
+     57
     ],
-    "swim_area": 4475
+    "swim_area": 3734
    },
-   "pose0_swim0_height_ratio": 0.934,
+   "pose0_swim0_height_ratio": 0.93,
    "pose0_swim0_height_px": [
-    71,
-    76
+    53,
+    57
    ],
    "swim_cycle_height_px": [
-    73,
-    76
+    56,
+    58
    ],
    "pivot_in_cell": [
-    55.79,
-    39.54
+    55.95,
+    29.83
    ],
-   "scale": 0.07856,
+   "scale": 0.07938,
    "fit_cap": 0.9655
   },
   "humuhumu": {

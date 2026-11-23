@@ -1,29 +1,29 @@
 {
  "yellow_tang_r.png": {
-  "sha256": "14122577f3cad6a7b6458f266f8350af9acc3dfc7ed267ccac4eea909d55047f",
+  "sha256": "4fc4014a3ff3bec6900fbdde6234cbe5a5ad3aa14ca133d7ac7bc4a988ff255e",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.773,
+  "ref_iou_flip": 0.748,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.7,
-  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20",
-  "date": "2026-11-20"
+  "tail_iou_flip": 0.676,
+  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
  },
  "convict_tang_r.png": {
-  "sha256": "8350faa32e16e34f333121713783c3a02621e0227c1d66bd1699d5d54934b7f2",
+  "sha256": "1549e343eb6e99995cbcd99649a8f25d9580225526cfbbeeda1e6f8277d3d170",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.75,
+  "ref_iou_flip": 0.705,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.688,
-  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20",
-  "date": "2026-11-20"
+  "tail_iou_flip": 0.63,
+  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
  },
  "achilles_tang_r.png": {
-  "sha256": "6088b8be3152038f9991c6f4b008a564de0be58d8426295c4012be6ee70dbd7f",
+  "sha256": "1150ec2d0adef3a8693af5a5587d8d6121a97d12d6dc056c339271fe2d824dca",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.76,
+  "ref_iou_flip": 0.653,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.685,
-  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-20",
-  "date": "2026-11-20"
+  "tail_iou_flip": 0.573,
+  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-14",
+  "date": "2026-11-14"
  }
 }

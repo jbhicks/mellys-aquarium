@@ -8,117 +8,117 @@
   "yellow_tang": {
    "cell": [
     110,
-    79
+    78
    ],
    "sheet_px": [
     550,
-    79
+    78
    ],
-   "scale": 0.08505,
-   "fit_cap": 0.9704,
+   "scale": 0.08655,
+   "fit_cap": 0.9851,
    "union_crop": [
-    977,
-    443,
-    2234,
-    1335
+    973,
+    469,
+    2223,
+    1326
    ],
    "pivot_in_cell": [
-    55.72,
-    39.54
+    55.82,
+    39.22
    ],
    "mirror_exact": true,
    "poses": [
     {
      "yaw": 0,
      "content_wh": [
-      102,
-      71
-     ],
-     "content_bbox_in_cell": [
-      4,
-      4,
       105,
-      74
-     ],
-     "paste_px": [
-      3,
-      1
-     ]
-    },
-    {
-     "yaw": 22.5,
-     "content_wh": [
-      96,
       72
      ],
      "content_bbox_in_cell": [
-      12,
+      3,
       3,
       107,
       74
      ],
      "paste_px": [
+      2,
+      2
+     ]
+    },
+    {
+     "yaw": 22.5,
+     "content_wh": [
+      99,
+      71
+     ],
+     "content_bbox_in_cell": [
+      10,
       3,
-      1
+      108,
+      73
+     ],
+     "paste_px": [
+      2,
+      2
      ]
     },
     {
      "yaw": 45,
      "content_wh": [
-      78,
+      80,
       71
      ],
      "content_bbox_in_cell": [
-      24,
+      22,
       3,
       101,
       73
      ],
      "paste_px": [
-      3,
-      1
+      2,
+      2
      ]
     },
     {
      "yaw": 67.5,
      "content_wh": [
-      48,
-      72
+      49,
+      70
      ],
      "content_bbox_in_cell": [
-      39,
-      2,
-      86,
-      73
+      36,
+      3,
+      84,
+      72
      ],
      "paste_px": [
-      3,
-      1
+      2,
+      2
      ]
     },
     {
      "yaw": 90,
      "content_wh": [
-      38,
-      72
+      20,
+      69
      ],
      "content_bbox_in_cell": [
-      36,
-      2,
-      73,
-      73
+      46,
+      4,
+      65,
+      72
      ],
      "paste_px": [
-      3,
-      1
+      2,
+      2
      ]
     }
    ],
-   "bytes_r": 38973,
-   "bytes_l": 39251,
-   "tone_sheet_mean_lum": 126.0,
-   "tone_swim_cell0_mean_lum": 129.8,
-   "tone_ratio": 0.971
+   "bytes_r": 40450,
+   "bytes_l": 40326,
+   "tone_sheet_mean_lum": 125.9,
+   "tone_swim_cell0_mean_lum": 130.1,
+   "tone_ratio": 0.967
   },
   "stripebelly_puffer": {
    "cell": [
@@ -244,17 +244,17 @@
     500,
     49
    ],
-   "scale": 0.08656,
-   "fit_cap": 0.9851,
+   "scale": 0.08692,
+   "fit_cap": 0.99,
    "union_crop": [
-    1030,
-    630,
-    2169,
-    1159
+    1033,
+    638,
+    2167,
+    1172
    ],
    "pivot_in_cell": [
     50.43,
-    24.54
+    24.02
    ],
    "mirror_exact": true,
    "poses": [
@@ -262,11 +262,11 @@
      "yaw": 0,
      "content_wh": [
       95,
-      43
+      44
      ],
      "content_bbox_in_cell": [
       2,
-      3,
+      2,
       96,
       45
      ],
@@ -278,12 +278,12 @@
     {
      "yaw": 22.5,
      "content_wh": [
-      90,
-      43
+      89,
+      44
      ],
      "content_bbox_in_cell": [
-      8,
-      3,
+      9,
+      2,
       97,
       45
      ],
@@ -295,14 +295,14 @@
     {
      "yaw": 45,
      "content_wh": [
-      72,
-      43
+      73,
+      44
      ],
      "content_bbox_in_cell": [
-      20,
+      18,
       2,
-      91,
-      44
+      90,
+      45
      ],
      "paste_px": [
       1,
@@ -312,14 +312,14 @@
     {
      "yaw": 67.5,
      "content_wh": [
-      46,
-      43
+      45,
+      44
      ],
      "content_bbox_in_cell": [
-      33,
+      31,
       2,
-      78,
-      44
+      75,
+      45
      ],
      "paste_px": [
       1,
@@ -329,14 +329,14 @@
     {
      "yaw": 90,
      "content_wh": [
-      42,
-      43
+      27,
+      44
      ],
      "content_bbox_in_cell": [
-      30,
+      37,
       2,
-      71,
-      44
+      63,
+      45
      ],
      "paste_px": [
       1,
@@ -344,126 +344,126 @@
      ]
     }
    ],
-   "bytes_r": 32734,
-   "bytes_l": 32722,
-   "tone_sheet_mean_lum": 145.5,
-   "tone_swim_cell0_mean_lum": 153.4,
-   "tone_ratio": 0.949
+   "bytes_r": 32574,
+   "bytes_l": 32516,
+   "tone_sheet_mean_lum": 145.1,
+   "tone_swim_cell0_mean_lum": 150.3,
+   "tone_ratio": 0.965
   },
   "achilles_tang": {
    "cell": [
     110,
-    79
+    61
    ],
    "sheet_px": [
     550,
-    79
+    61
    ],
-   "scale": 0.07856,
+   "scale": 0.07938,
    "fit_cap": 0.9655,
    "union_crop": [
-    930,
-    410,
-    2285,
-    1366
+    921,
+    538,
+    2276,
+    1272
    ],
    "pivot_in_cell": [
-    55.79,
-    39.54
+    55.95,
+    29.83
    ],
    "mirror_exact": true,
    "poses": [
     {
      "yaw": 0,
      "content_wh": [
-      101,
-      71
+      103,
+      53
      ],
      "content_bbox_in_cell": [
       4,
       4,
-      104,
-      74
+      106,
+      56
      ],
      "paste_px": [
-      3,
+      2,
       1
      ]
     },
     {
      "yaw": 22.5,
      "content_wh": [
-      96,
-      72
+      97,
+      54
      ],
      "content_bbox_in_cell": [
-      12,
+      11,
       3,
       107,
-      74
+      56
      ],
      "paste_px": [
-      3,
+      2,
       1
      ]
     },
     {
      "yaw": 45,
      "content_wh": [
-      78,
-      71
+      79,
+      55
      ],
      "content_bbox_in_cell": [
-      24,
+      22,
       3,
-      101,
-      73
+      100,
+      57
      ],
      "paste_px": [
-      3,
+      2,
       1
      ]
     },
     {
      "yaw": 67.5,
      "content_wh": [
-      49,
-      72
+      51,
+      56
      ],
      "content_bbox_in_cell": [
-      39,
+      35,
       2,
-      87,
-      73
+      85,
+      57
      ],
      "paste_px": [
-      3,
+      2,
       1
      ]
     },
     {
      "yaw": 90,
      "content_wh": [
-      38,
-      72
+      22,
+      56
      ],
      "content_bbox_in_cell": [
-      36,
+      46,
       2,
-      73,
-      73
+      67,
+      57
      ],
      "paste_px": [
-      3,
+      2,
       1
      ]
     }
    ],
-   "bytes_r": 45175,
-   "bytes_l": 45165,
+   "bytes_r": 35149,
+   "bytes_l": 35011,
    "tone_sheet_mean_lum": 43.7,
-   "tone_swim_cell0_mean_lum": 46.8,
-   "tone_ratio": 0.932
+   "tone_swim_cell0_mean_lum": 50.2,
+   "tone_ratio": 0.872
   },
   "humuhumu": {
    "cell": [

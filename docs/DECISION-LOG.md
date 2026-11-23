@@ -4898,3 +4898,21 @@ behavior was changed — measurement closed the lane.
   PASS, incident self-test CAUGHT). Fleet legends (sheets + turn2) regenerated from the
   promoted bytes; check_all 13/13. Art rides the next gated package (build 33) per the
   row-21 standing order; deployment itself stays a separate human act.
+- **Post-promotion gate fallout closed + build 33 packaged (2026-11-23).** check_all
+  --full after staging the tang bytes showed three reds, all plumbing, none an art
+  fault, none closed by weakening a law: (1) turn2_check graded the OLD bake report —
+  merged the farm sandboxes' authentic turn2_report.json records (S2b for achilles/
+  yellow, S2c for convict; the thicker rear makes convict's nose-on cell wider, which
+  is exactly what the promoted bytes show) — gate PASS. (2) manifest fished section
+  was stale vs the new report (C1) — rebuilt; art table came out byte-equal (no
+  runtime change). (3) sheet_facing_probe CONTROL self-suspended — its controls ARE
+  the three tangles, and the promoted bytes did not match the 11-20 calibration
+  entries (hash-keyed law). Executed the tool's own recalibration: --calibrate per
+  stem pinned to --ref-rev 5e21846 (the human-verified V-02 legend bytes), each
+  passing the mirrored negative control (flip IoU 0.65–0.75 vs same 1.00). The probe
+  now runs fleet-green with its doctrine note that the anthias/moorish_idol rise-LEFT
+  flags stay UNVERDICTED per the ladder anatomy-confound ruling. Result:
+  **check_all --full 19/19 PASS**, zip-vs-tree 140/0. manifest bumped to v0.25.33;
+  dist + sim zips rebuilt. Deployment stays a separate human act; note for tonight:
+  the device runs v0.25.32 until the deploy word, which keeps the V-01 watching
+  valid.

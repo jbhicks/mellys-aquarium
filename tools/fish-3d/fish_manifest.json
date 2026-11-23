@@ -77,8 +77,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      55.79,
-      39.54
+      55.95,
+      29.83
      ],
      "yaw_deg": [
       0.0,
@@ -393,7 +393,7 @@
      "frames": 5,
      "pivot_in_cell": [
       50.43,
-      24.54
+      24.02
      ],
      "yaw_deg": [
       0.0,
@@ -1811,8 +1811,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      55.72,
-      39.54
+      55.82,
+      39.22
      ],
      "yaw_deg": [
       0.0,
@@ -1825,7 +1825,7 @@
    }
   }
  },
- "generated": "2026-11-23T20:12:11+00:00",
+ "generated": "2026-11-23T20:41:26+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
