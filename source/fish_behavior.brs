@@ -1608,58 +1608,51 @@ end sub
 sub spawnCreature(ctx as object)
     if not creaturesEnabled() then return
     if ctx.creatures.count() >= 6 then return
+    sites = ctx.creatureSites
+    if sites = invalid then return
     cat = ctx.creatureCat[0]   ' garden eel for now
-    holes = ctx.creatureHoles
-    hx = holes[Rnd(holes.count()) - 1]
-    ' don't double up on the same hole
-    for each c in ctx.creatures
-        if Abs(c.hx - hx) < 60 * ctx.scale then hx = hx + 40 * ctx.scale
+    ' pick a free burrow from the generated manifest (one eel per hole; the
+    ' hand-listed holes table is gone - ruling 6, see loadCreatureSites)
+    free = []
+    for each a in sites
+        taken = false
+        for each c in ctx.creatures
+            if Abs(c.siteX - a.x) < 1.0 then taken = true
+        end for
+        if not taken then free.Push(a)
     end for
+    if free.count() = 0 then return
+    a = free[Rnd(free.count()) - 1]
     sc = ctx.scale
-    fw = cat.fw * sc
-    fh = cat.fh * sc
-    ' y: near the sand floor, eel body curves up from the hole
-    hy = ctx.H * 0.80 - fh * 0.5
+    art = artSetForCreature(ctx, cat)
+    if art = invalid then return   ' artSetForCreature printed the reason
+    ' the manifest is measured at 720p design coords; y is the burrow mouth
+    ' (the sprite's bottom edge), facing -1 is the _l sheet (ruling 3)
+    dir = 1
+    if a.facing = -1 then dir = -1
     c = {
-        cat: cat, hx: hx * 1.0, x: hx * 1.0 - fw * 0.5, y: hy * 1.0,
-        w: fw, h: fh, dir: 1, state: "peeking", stateT: 0.0,
+        cat: cat, siteX: a.x, x: a.x * sc - art.fw * 0.5, y: a.y * sc - art.fh,
+        w: art.fw, h: art.fh, dir: dir, state: "peeking", stateT: 0.0,
         frame: 0, animPh: 0.0, sprite: invalid, scared: false,
         scareT: 0.0, emergeT: cat.emergeT, hideT: cat.hideT, peekT: cat.peekT,
         swayAmp: cat.swayAmp * sc, swayFreq: cat.swayFreq,
         phase: Rnd(0) * 6.2832,
     }
-    ' load the art sheet (shared across all eels)
-    suf = "_r.png"
-    raw = CreateObject("roBitmap", "pkg:/images/creatures/" + cat.file + suf)
-    if raw = invalid then
-        print "[aquarium] creature: FAILED to load "; cat.file; suf
+    if dir = -1 then
+        c.regs = art.left
+    else
+        c.regs = art.right
+    end if
+    c.fw = art.fw : c.fh = art.fh
+    c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), c.regs[0], cat.z)
+    if c.sprite = invalid then
+        print "[aquarium] creature: no sprite for "; cat.name
         return
     end if
-    nf = cat.frames
-    fw0 = int(raw.GetWidth() / nf)
-    fh0 = raw.GetHeight()
-    col = &HFFFFFFFF
-    bm = raw
-    bk = ctx.buckets[0]   ' near bucket
-    if bk.scale <> 1 then
-        bw = int(fw0 * bk.scale + 0.5)
-        bh = int(fh0 * bk.scale + 0.5)
-        bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, col)
-        if bm = invalid then
-            print "[aquarium] creature: no bitmap memory for "; cat.name
-            return
-        end if
-        fw0 = bw : fh0 = bh
-    end if
-    regs = frameRegions(bm, nf, fw0, fh0)
-    c.regs = regs
-    c.fw = fw0 : c.fh = fh0
-    c.w = fw0 : c.h = fh0
-    c.x = hx * 1.0 - fw0 * 0.5
-    c.sprite = ctx.compositor.NewSprite(int(c.x), int(c.y), regs[0], cat.z)
-    ctx.creatures.push(c)
+    if ctx.creatures.count() + 1 > ctx.creaturePeak then ctx.creaturePeak = ctx.creatures.count() + 1
+    ctx.creatures.Push(c)
     ctx.creatureT = 8.0 + Rnd(0) * 10.0
-    print "[aquarium] creature: "; cat.name; " at hole"; int(hx); " frames="; nf
+    print "[aquarium] creature: "; cat.name; " at burrow x"; int(a.x); " facing"; dir; " creatureKiB="; int(creatureBytes(ctx) / 1024)
 end sub
 
 

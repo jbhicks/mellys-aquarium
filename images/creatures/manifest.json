@@ -1,0 +1,61 @@
+{
+ "generated_by": "tools/fish-render/scenery/creature_anchors.py --write",
+ "law": "burrow mouth on shipped sand material with >= 24 px of open sand below the reef foot; zero foreground (higher-z) coverage of the extended silhouette; reef material behind <= 60% of the body; silhouette inside the frame; colony members 76 px apart on one level. Measured at 720p design coords against images/scenery/manifest.json layers, sway envelope included.",
+ "screen": [
+  1280,
+  720
+ ],
+ "runtime": "multiply x/y by ctx.scale; y is the burrow mouth (the sprite's bottom edge); facing -1 loads the _l sheet, +1 the _r sheet",
+ "colonies": [
+  {
+   "file": "garden_eel",
+   "name": "garden eel",
+   "z": 20,
+   "site": "sand shelf x 350..878, level y 710",
+   "anchors": [
+    {
+     "x": 422.0,
+     "y": 710.0,
+     "facing": 1,
+     "reef_behind_pct": 38.2,
+     "collar_px": 115
+    },
+    {
+     "x": 500.0,
+     "y": 710.0,
+     "facing": 1,
+     "reef_behind_pct": 25.5,
+     "collar_px": 133
+    },
+    {
+     "x": 578.0,
+     "y": 710.0,
+     "facing": 1,
+     "reef_behind_pct": 17.9,
+     "collar_px": 136
+    },
+    {
+     "x": 650.0,
+     "y": 710.0,
+     "facing": -1,
+     "reef_behind_pct": 27.5,
+     "collar_px": 134
+    },
+    {
+     "x": 728.0,
+     "y": 710.0,
+     "facing": -1,
+     "reef_behind_pct": 26.2,
+     "collar_px": 134
+    },
+    {
+     "x": 806.0,
+     "y": 710.0,
+     "facing": -1,
+     "reef_behind_pct": 27.4,
+     "collar_px": 124
+    }
+   ]
+  }
+ ]
+}

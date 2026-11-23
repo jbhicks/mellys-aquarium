@@ -48,6 +48,10 @@ QUICK = [
     # FISH-ART-01: the asset manifest must be current and every recorded file must resolve
     ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py"], 120),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
+    # LIFE-RUNTIME-PARK: generated burrow anchors must survive every scenery
+    # change, and the parked creature fleet must stay parked in shipped bytes
+    ("creature-anchors", [PY, "tools/fish-render/scenery/creature_anchors.py", "--check"], 300),
+    ("creature-gate", [PY, "tools/creature_gate.py"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

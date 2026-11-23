@@ -1575,43 +1575,127 @@ sub initCreatures(ctx as object)
     ctx.creatures = []
     ctx.creatureT = 0.0
     ctx.creaturePeak = 0
-    ' sand-hole x positions (720p), clear of foreground rocks
-    ctx.creatureHoles = [180, 420, 660, 900, 1140]
-    ' spawn a first colony after a short delay
-    ctx.creatureT = 6.0 + Rnd(0) * 6.0
+    ctx.creatureSites = loadCreatureSites(ctx)
+    if ctx.creatureSites <> invalid then
+        ' spawn a first colony after a short delay
+        ctx.creatureT = 6.0 + Rnd(0) * 6.0
+    end if
     print "[aquarium] creatures: catalog="; ctx.creatureCat.count()
 end sub
 
-function creatureBytes(ctx as object) as integer
-    t = 0
-    for each c in ctx.creatures
-        if c.sprite <> invalid then
-            ' sprite regions are shared from the art set; count sheet bytes once
-            t = t + c.w * c.h * 4
+' Generated burrow anchors (LIFE-RUNTIME-PARK ruling 6, 2026-11-23): the
+' hand-listed hole table is DELETED, not kept as a fallback. It
+' predates the current reef; measured against the shipped scenery bytes three
+' of its five holes sat behind the foreground rock (x 180 hid 60.4% of the
+' swaying body, x 1140 hid 99.8%). tools/fish-render/scenery/creature_anchors.py
+' derives images/creatures/manifest.json from those same bytes and the
+' check_all gate re-checks it after any scenery change. A missing manifest
+' prints once here and leaves the fleet off (octopus-manifest precedent).
+function loadCreatureSites(ctx as object) as object
+    if not creaturesEnabled() then return invalid
+    js = ReadAsciiFile("pkg:/images/creatures/manifest.json")
+    man = invalid
+    if js <> invalid and js <> "" then man = ParseJson(js)
+    if man = invalid or not man.DoesExist("colonies") then
+        print "[aquarium] creatures: no images/creatures/manifest.json - staying off"
+        return invalid
+    end if
+    file = ctx.creatureCat[0].file
+    out = []
+    for each col in man.colonies
+        if col.file = file then
+            for each an in col.anchors
+                out.Push({ x: an.x * 1.0, y: an.y * 1.0, facing: an.facing })
+            end for
         end if
+    end for
+    if out.count() = 0 then
+        print "[aquarium] creatures: manifest holds no anchors for "; file; " - staying off"
+        return invalid
+    end if
+    return out
+end function
+
+function creatureBytes(ctx as object) as integer
+    ' One shared art set per species (artSetForCreature), counted once: every
+    ' sprite references its regions. The old per-creature count priced one sprite
+    ' frame per animal, which both double-counted pixels held once and missed the
+    ' rest of the sheet - 6 eels reported ~512 KiB against a 682 KiB shared set,
+    ' while each spawn allocated a fresh ~569 KiB of raw+scaled bitmaps (the
+    ' per-spawn load+rescale this replaces; worst case ~3.4 MiB of churn).
+    t = 0
+    for each k in ctx.creatureArt
+        t = t + ctx.creatureArt[k].bytes
     end for
     return t
 end function
 
-' Creatures are gated off until their art meets the fleet standard. The
-' Phase-8 garden eel sheets (e136245) are procedural placeholders: every frame's
-' silhouette is 110 px - the whole cell - of flat rgb(205,165,97) with a hard
-' top edge, so the colony paints its own sand plate that cannot match the real
-' floor (human verdict 2026-11-09: "absolutely awful"). The behaviour below is
-' untouched; flip this to true once the creature art is re-baked with the film
-' pipeline and carries no ground plate.
+' Creatures stay gated (LIFE-RUNTIME-PARK, 2026-11-23). The placeholder sheets
+' that first closed this gate (e136245: every frame a flat rgb(205,165,97) sand
+' plate; human verdict 2026-11-09 "absolutely awful") were replaced by the
+' film-pipeline garden eel pair promoted in 655faf4, the runtime now spawns at
+' generated anchors through a shared art set, and the sim witness flips this
+' body to true ONLY in a staged /tmp copy. Flipping the shipped byte is a
+' separate human decision; tools/check_all.py pins that it reads
+' `return false`.
 function creaturesEnabled() as boolean
     return false
 end function
 
 function artSetForCreature(ctx as object, cat as object) as object
-    ' creatures share one art set; build it lazily on first spawn
+    ' The shared-art-set law, built (LIFE-RUNTIME-PARK ruling: implement, do not
+    ' delete): one scaled sheet per species AND per facing, built lazily on the
+    ' first spawn, held for the session; every creature takes its regions from
+    ' it. NOT stored in ctx.artSets - that container is walked by the fish art
+    ' machinery (night rebuild jobs, liveCap, fishArtBytes) which would choke on
+    ' a non-fish set - so creature sets live in ctx.creatureArt.
     key = cat.file
-    if ctx.artSets.DoesExist(key) then
-        s = ctx.artSets[key]
+    if ctx.creatureArt.DoesExist(key) then
+        s = ctx.creatureArt[key]
         if s <> invalid then return s
     end if
-    return invalid
+    nf = cat.frames
+    bk = ctx.buckets[0]   ' creatures live on the sand: near bucket
+    sheets = { r: invalid, l: invalid }
+    dims = invalid
+    for each k in ["r", "l"]
+        raw = CreateObject("roBitmap", "pkg:/images/creatures/" + cat.file + "_" + k + ".png")
+        if raw = invalid then
+            print "[aquarium] creature: FAILED to load "; cat.file; "_"; k; ".png"
+            return invalid
+        end if
+        fw0 = int(raw.GetWidth() / nf)
+        fh0 = raw.GetHeight()
+        bw = int(fw0 * bk.scale + 0.5)
+        bh = int(fh0 * bk.scale + 0.5)
+        if bk.scale <> 1 then
+            bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, &HFFFFFFFF)
+            raw = invalid   ' the raw sheet is no longer referenced: release it
+            if bm = invalid then
+                print "[aquarium] creature: no bitmap memory for "; cat.name
+                return invalid
+            end if
+        else
+            bm = raw
+        end if
+        if dims = invalid then
+            dims = { fw: bw, fh: bh }
+        else if bw <> dims.fw or bh <> dims.fh then
+            print "[aquarium] creature: facing sheets disagree on size for "; cat.name
+            return invalid
+        end if
+        sheets[k] = bm
+    end for
+    set = {
+        cat: cat, nf: nf, fw: dims.fw, fh: dims.fh,
+        sheetR: sheets["r"], sheetL: sheets["l"],
+        right: frameRegions(sheets["r"], nf, dims.fw, dims.fh),
+        left: frameRegions(sheets["l"], nf, dims.fw, dims.fh),
+        bytes: dims.fw * dims.fh * nf * 4 * 2
+    }
+    ctx.creatureArt[key] = set
+    print "[aquarium] creature art: built "; cat.name; " set="; int(set.bytes / 1024); "KiB"
+    return set
 end function
 
 sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
@@ -1639,6 +1723,17 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
         end for
     end if
 
+    ' Ruling 2a (LIFE-RUNTIME-PARK): garden eels are day animals - at night the
+    ' colony retracts and stays down. No night inversion: the species that would
+    ' own an empty burrow after dark (moray) is not in this catalog slice. The
+    ' night law is the same one the fish behavior uses (ctx.lightBucket = 2).
+    night = ctx.lightBucket = 2
+    if night then
+        if c.state <> "retracting" and c.state <> "hidden" then
+            c.state = "retracting" : c.stateT = 0.0 : c.animPh = 0
+        end if
+    end if
+
     ' state machine
     if c.scared and c.state <> "retracting" and c.state <> "hidden" then
         c.state = "retracting" : c.stateT = 0.0
@@ -1646,7 +1741,7 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
 
     if c.state = "peeking" then
         ' small head visible, gentle sway
-        if c.stateT > c.peekT and not c.scared then
+        if c.stateT > c.peekT and not c.scared and not night then
             c.state = "extended" : c.stateT = 0.0
         end if
         c.animPh = c.animPh + dt * 2.0
@@ -1668,8 +1763,8 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
         end if
         fi = 3
     else if c.state = "hidden" then
-        ' fully in hole, waiting to re-emerge
-        if c.stateT > c.hideT then
+        ' fully in hole, waiting to re-emerge (never into the dark)
+        if c.stateT > c.hideT and not night then
             c.state = "peeking" : c.stateT = 0.0
             c.animPh = 0
         end if
@@ -1800,6 +1895,7 @@ sub runAquarium()
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, roam: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, excursions: 0, roamVisits: 0, roamExits: 0, cdbg: false, feedBytes: 0,
         creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
+        creatureArt: {}, creatureSites: invalid,
     }
     ' ---- day/night: initial look, then two full-size background buffers ----
     ctx.dayKeys = sunKeyframes(ctx)
