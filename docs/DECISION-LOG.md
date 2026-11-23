@@ -4853,3 +4853,18 @@ behavior was changed — measurement closed the lane.
   determinism law, ROADMAP/stories instruction lines dated-RETIRED (history left
   intact). check_all 13/13 with the full set; C1 known-bg_reef-cluster FAIL is
   a documented art-queue item, not a gate regression.
+- **Human Q&A session 2026-11-23 (stepwise review of every open eye-item).**
+  Verdicts: row 17 FISH-MOVE-03 — **step 5 CLOSED / step 6 DEFERRED** (adopted
+  the measured recommendation; re-presents only on a visible device read
+  failure). Row 18 — **keep both residual feat/ branches** (unique bytes;
+  revisit post-tang-arc). Rows 9+10 — browser lanes **RE-OWNED hybrid**:
+  orchestrator mines NOAA/SI + eel-substrate candidates with its own web tools
+  and posts shortlists to the hub; the human keeps only the pick (this
+  un-sticks LIFE-RUNTIME-PROMO's upstream input). Row 20 — **FISH-ART-07
+  route 2 (queen frontal-face sculpt) FUNDED** — its plan gate becomes the next
+  art-arc planning task after the tang promotion resolves. Row 7-tooling —
+  shadow-half redesign **stays parked** (human-confirmed). Device eyes on
+  v0.25.32: the human will watch tonight/today (humuhumu + turn/dash/rest +
+  queen-turn read for the cap) — verdict awaited, records will follow. Tang
+  fleet promotion: the hub ask proved unclear ("which item do I look at") —
+  re-presented as a guided direct-link checklist before any promotion act.
