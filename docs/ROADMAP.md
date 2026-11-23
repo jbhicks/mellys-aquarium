@@ -117,8 +117,11 @@ blockers and operational debt:
    zlib/PIL encoder. The earlier 0.949% “cut-out” diff was the raw 183-row
    build compared against the tailed 191-row shipped file (bbox rows 169–182 =
    the F1 tail band), not the cut-outs. Proof:
-   `tools/fish-render/scenery/determinism_check.py` (exit 0) and the corrected
-   `RESCENE-PROCEDURE.md`. **`v0.25.27` (lobe coral) is unblocked.**
+   `tools/fish-render/scenery/determinism_check.py` (exit 0, of its day) and the corrected
+   `RESCENE-PROCEDURE.md` — retired 2026-11-23: once the shipped layers became 3D-composed
+   (REEF-06), identity is proven at the bake slice (x2-md5) plus the promotion md5
+   anchors (mid_reef `717be515`, sand_floor `43f7f95d`).
+   **`v0.25.27` (lobe coral) is unblocked.**
    *(Tracked in [Reef and water](stories/reef-and-water.md) — REEF-02)*
 3. **Direct-2D cutouts for deep-bodied species (Spotfin balloon defect) [P1]:**
    Retire procedural photo-lofts (`loft_body.py`) for deep-bodied/disc species.

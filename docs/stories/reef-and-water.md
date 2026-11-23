@@ -478,6 +478,10 @@ sticker look further. When REEF-06c returns its corrected candidate
    A 3D-baked candidate mid_reef ENDS that builder lineage for this layer —
    re-run `determinism_check.py` against the NEW bytes, record the re-pin
    here, and keep the builder's own bit-reproducibility (other layers) intact.
+   *(RETIRED 2026-11-23, never executed as written: `determinism_check.py` is
+   retired — composed bytes are proven by the x2-md5 bake-slice laws + the
+   promotion md5 anchors, mid_reef `717be515` / sand_floor `43f7f95d`, with
+   zip_verify_art for package-vs-tree.)*
 5. **Shipped-bytes gates:** `reef_density_probe.py`, `floor_gate.py`,
    `caustics_gate.py` judge `images/scenery` by default — run after copy;
    they become the new honest baseline.

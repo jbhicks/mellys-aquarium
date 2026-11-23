@@ -1,17 +1,27 @@
-"""floor_rebuild.py - rebuild recipe for the shipped sand_floor.png (pixel-exact).
+"""floor_rebuild.py - the builder floor path (re-produced the shipped
+sand_floor.png pixel-exact as of 2026-11-18; see STATUS below for 2026-11-23).
 
 HISTORY (why this file changed twice in two days, 2026-11-18). The recipe
 recorded on 2026-11-16 pinned occupancy to git 319e04e (v0.25.16) plus F3
 (contact anchor, cap 0.30) and F2 (tone, 0.32/694). It left a "10,924 px
 irreproducible residual", which determinism_check --floor reported as a known
-gap. That residual was an ARTEFACT OF THE STALE PIN, not an irreproducible
+gap (determinism_check.py retired 2026-11-23, see STATUS; this paragraph is
+history). That residual was an ARTEFACT OF THE STALE PIN, not an irreproducible
 asset: the floor was RE-PROMOTED at 821e2c4 (v0.25.27, 2026-11-17), so the
 pinned recipe was grading bytes that no longer exist (it measured 129,768 px
 against the current file; the mid_reef comparison bailed even earlier on shape).
 
-Measured recipe for the CURRENT shipped bytes - pixel-identical, 0 px changed,
-max delta 0, verified 2026-11-18 against both the full build_scene.py output
-(out/sand_floor.png) and this in-process rebuild:
+STATUS (2026-11-23, REEF05R tooling review): the vs-shipped pixel-identity law
+below held only for the 2026-11-18 bytes. The shipped floor is now REEF-06e-P
+sandC3 (35566f1, md5 43f7f95d) - this recorded builder path PLUS the scoped
+b01 contact-AO slice - so the vs-shipped comparison now measures 107,049 px
+and is a historical diagnostic, not a gate. The MODULE stays live: occupancy()
+and rebuild() are the documented builder floor path that the AO-law harnesses
+(pilot/reef06e_sand_rebake.py, pilot/reef06e_sand_ao.py) accumulate against.
+
+Measured recipe for the shipped bytes of its day (2026-11-18) - pixel-identical,
+0 px changed, max delta 0, verified 2026-11-18 against both the full
+build_scene.py output (out/sand_floor.png) and this in-process rebuild:
 
     occupancy  union alpha of the working-tree mid_reef / fg_left / fg_right
                PNGs placed at their manifest.json x/y (exactly the alpha the
@@ -25,8 +35,10 @@ delta): it predates bottom_fade. F3/F2 are gone from the pipeline; the
 v0.25.16-era floor bytes they describe live in git history.
 
 Usage:
-  python floor_rebuild.py            verify the rebuild is pixel-identical
-Exit 0 iff it is (it is, today).
+  python floor_rebuild.py            diagnose the rebuild against the shipped floor
+Exit 0 iff pixel-identical - it is NOT since REEF-06e-P (see STATUS; a real
+drift of the shipped bytes past its recorded recipe must be explained, never
+re-pinned blind).
 """
 import json
 import os

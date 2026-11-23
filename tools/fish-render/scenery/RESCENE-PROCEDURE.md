@@ -29,8 +29,15 @@ stop condition.
 2. **Preview directory.** `build_scene.py` now creates
    `tools/fish-render/preview` itself (fixed 2026-11-15; it previously crashed
    after the layers were already written).
-3. **PNG encoder.** Same pixels, different compressed bytes across zlib/PIL
-   versions. Compare pixels with `determinism_check.py`, not PNG shas.
+3. **Byte identity (law current 2026-11-23).** PNG bytes differ by encoder
+   across zlib/PIL versions, so identity is proven at the BAKE slice: run the
+   bake twice — x2-md5 of the output layers is the law (e.g.
+   `pilot/reef06e_sand_ao.py`, sandC3 md5 `43f7f95d`). The shipped tree is
+   anchored by the promotion md5s recorded in the commit (mid_reef
+   `717be515`, sand_floor `43f7f95d`), and `zip_verify_art` re-checks the
+   package against the tree. `determinism_check.py` (builder-vs-shipped pixel
+   compare) was RETIRED 2026-11-23: the shipped reef layers are 3D-composed
+   bytes the legacy builder no longer produces.
 
 ## Correct procedure for a scenery candidate
 
@@ -38,10 +45,13 @@ stop condition.
    `python tools/fish-render/scenery/build_scene.py` (never writes
    `images/scenery`).
 2. Apply F1 to the layer under test (the probe does this).
-3. Pixel-compare against the shipped layer:
-   `python tools/fish-render/scenery/determinism_check.py` → must print
-   `changed pixels 0, max delta 0`. A change outside the intended element's
-   footprint is a stop condition.
+3. ~~Pixel-compare against the shipped layer with `determinism_check.py`~~
+   (RETIRED 2026-11-23 — the shipped reef/floor layers are 3D-composed bytes
+   the builder cannot regenerate, so a builder-vs-shipped pixel compare is not
+   a determinism test). Today's identity proof for a composed candidate is the
+   x2-md5 bake-slice law plus the promotion md5 anchor recorded at copy time
+   (see "Byte identity" above); a change outside the intended element's
+   footprint remains a stop condition.
 4. Run the gates on the *promoted* bytes: `caustics_gate.py`,
    `floor_gate.py`, `preflight.py`.
 5. Promote by copying the reviewed candidate PNGs into `images/scenery`, and
