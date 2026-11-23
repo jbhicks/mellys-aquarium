@@ -4933,3 +4933,12 @@ script, candidate stem first, full-chain re-film); B rejected (breaks sheet-is-s
 provenance law). Yaw cap stays shipped; its retirement is a separate later slice needing
 on-device witness. Execution lane dispatched with early-evidence gate (candidate GLB + nose-on
 strip before any fleet/film work) and the 2-attempt correction cap.
+- **Row 9 hybrid sweep EXECUTED by orchestrator web lane (2026-11-23).** Six NOAA reef-seabed
+palette refs (CC BY 2.0 via the official Flickr mirror, since photolib is WAF-walled) + five
+humuhumu refs; palette claims independently re-measured on orchestrator instruments (teal hue
+189-202deg, pale low-sat sand across A-refs; corl0352 tilt and Pete Chen horizontality both
+confirmed by PCA). Gaps recorded: no PD live humuhumu lateral exists anywhere (NOAA's single
+holding is tilted; Smithsonian = 1905 plates only); Flickr-mirror resolution cap 1024 px.
+Sheet + picks ask posted as card row9-ref-sweep + VERIFY-06. Review copies under
+tools/webgl/shots/ref/row9/ (git-ignored, refs not assets — CREDITS entries will be written only
+if/when any ref informs shipped art, per the provenance law).

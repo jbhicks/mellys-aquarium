@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("row9-ref-sweep", "ROW-9 SHORTLIST: NOAA/SI substrate-palette refs (A1-A6) + humuhumu pose/pigment donors (B1-B5) - orchestrator-mined, licenses quoted, palette claims independently re-measured",
+      "Picks feed the backdrop-palette law anchors and any future humuhumu art work (VERIFY-06). Honest gaps, measured this round: NOAA first-party usage pages sit behind a WAF wall, so license evidence is the official NOAA Photo Library Flickr mirror's machine-readable CC BY 2.0 strings (one archived first-party page cited); NO public-domain live humuhumu lateral exists anywhere - the only NOAA holding (B1) is a 65-degree tilt portrait frame; Smithsonian holds zero triggerfish photos (1905 plates only). All A-refs re-measured on orchestrator instruments: teal median hue 189-202deg, pale low-sat substrate, matching the reported law-anchor values.",
+      "shots/ref/row9/ROW9-REF-shortlist.png",
+      "docs/APPROVALS.md row 9 (RE-OWNED hybrid), DECISION-LOG row-9 sweep entry"),
     ("queen-frontal-plan", "FISH-ART-07 route 2 PLAN GATE APPROVED - queen frontal-face sculpt: measured 3-layer root cause (one painted eye shared by both head walls + asymmetric placement + ~11x oversized disc) - Option C (repaint + per-wall UV split, tang-script precedent) funded for execution",
       "No verdict owed - informational. Orchestrator re-measured the lane's claims on its own instruments (fused 12-16 px centerline dark bars at cells 2-4, 1910-px single pupil island, embedded==standalone texture sha). Yaw cap (route 1, v0.25.31) STAYS shipped during this lane; retirement is a separate later slice gated on on-device witness.",
       "shots/QUEEN-frontal-6x-fused.png shots/QUEEN-frontal-MEASURE.json",
@@ -329,6 +333,12 @@ VERIFY = [
            "(recommendation: C+A core, B composition, F anatomy; E as hi-res texture; G posture-only), "
            "and (2) sand-grain law: procedural grain in the bake (recommended - no ref is raking-lit) "
            "or defer grain and re-capture later."},
+    {"vid": "V-06", "card": "row9-ref-sweep", "status": "open",
+     "title": "ROW-9 reference PICKS: substrate-palette anchors (A) + humuhumu donors (B)",
+     "ask": "Open the shortlist sheet on card row9-ref-sweep and reply with (1) which A-refs become "
+           "the palette law anchors (recommendation: A1 core teal/sand, A2 shaft structure, A4 brightness "
+           "ceiling; A5/A6 optional), and (2) humuhumu donors (recommendation: B2 pose, B1 texture, "
+           "B4+B5 anatomy/pigment truth - no PD live lateral exists, CC is reference-grade use only)."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
