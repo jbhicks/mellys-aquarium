@@ -4868,3 +4868,15 @@ behavior was changed — measurement closed the lane.
   queen-turn read for the cap) — verdict awaited, records will follow. Tang
   fleet promotion: the hub ask proved unclear ("which item do I look at") —
   re-presented as a guided direct-link checklist before any promotion act.
+- **VERIFY-item law + first session ledger (2026-11-23, human instruction "clearly
+  labeling the verify items... clear out the verify page after each round"):**
+  every ask for a human sign-off is now a numbered VERIFY item (registry in
+  tools/review_page.py; badge on the hub card; /verify.html is a checklist of
+  OPEN items + a collapsed signed-off ledger, artifact identity on top).
+  Ledger opened: **V-01 OPEN** = v0.25.32 device eyes (humuhumu in-cruise,
+  FISH-MOVE-05 turn/dash/rest, queen-turn cap read; human watching tonight).
+  **V-02 SIGNED OFF** = tang fleet legend + f6 waiver — "Both look right —
+  promote"; promotion lane executing now (stage A 3/3 PROMOTABLE, achilles +
+  yellow on the declared cell divergences S2b pre-declared, convict exact).
+  **V-03 CLEARED** = fg_left art call (not-a-visible-defect, same round's
+  Q&A). Q&A batch verdicts logged to APPROVALS rows 9/10/17/18/20 in 8c7db80.

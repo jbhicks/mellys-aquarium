@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("device-eyes-32", "v0.25.32 DEVICE EYES - humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn 'cyclops' check - start Aquarium from TV idle ~2 min and reply with the three verdicts",
+      "Console evidence says the build is healthy (fps 56.3, zero errors, identity MATCH) - what only your TV can answer is listed on the /verify.html checklist V-01. Studio-side references below: the bob strip is what the re-film targeted (0.026 -> 0.012), the filmstrip is the 'towed vs swimming' read the FISH-MOVE-05 transplant is supposed to fix, and the PRE strip shows what the yaw cap now prevents (compare on device).",
+      "shots/HUMU-REFILM-bob-strip.png shots/C-wave2-raccoon-filmstrip-24f.png strip-queen-turn-PRE.png",
+      "docs/CURRENT-STATE.md 2026-11-23 device bullet, docs/APPROVALS.md rows 16/21, DECISION-LOG v0.25.32 deploy entry"),
     ("reef06ep-promoted", "REEF-06e-P PROMOTED `35566f1` — grounded sand floor (b01 seam pass) + per-instance sway rows; rides the NEXT gated package (no deploy yet) — eye: the 4x rim card + day tank frame below",
       "The authorized follow-through of your sticker-refinement arc, now in the tree (un-deployed). L1 grounding finished in ONE pass: the residual b01 rim (+4.55 vs the +3.0 sticker law) could not be reached by re-blending — the audit proved sandC2's rim pixels already sat at FULL builder bytes — so the lane accumulated the SAME documented builder shadow law a second time inside b01's contact seam only, via ONE calibrated constant (AO2_K=0.40, K-swept on the audit's own rim math, documented in the law script): +4.55 -> +0.83. No threshold shaved: the law is now MEET, not waived. Regression-checked with my own re-run of the contact audit on the promoted bytes (not just the lane's): wall p90 bit-identical 14.34, r07 still grounded -11.12, floor_gate 10/10, determinism x2, 2,741 px changed all-darkening within 22 px of the silhouette. sha-minimal proof: of the six scenery layers ONLY sand_floor.png differs (1b3c1d4f -> 43f7f95d). L3 sway ships as 2 manifest lines (rates 0.96/1.045 on the two front_mid seagrass colonies, inside the 0.92-1.08 identity band; non-configured instances tick frame-for-frame as before by the swayRate/swayPhase identity defaults); consumer verified in-tree: the CHANNEL runtime reads ins.rate, the studio JS never reads the scenery manifest. Full battery green on promoted bytes: quick suite 11/11 (orchestrator re-run), --full 17/17, caustics + density verdicts identical to deployed. NO build_version bump, NO deploy: this payload rides the next gated package under the row-21 standing order. Frames below: 4x rim card (deployed vs promoted under b01 and r07) + day tank frame.",
       "shots/REEF-06e-P-L1-GROUNDING-zoom4x.png shots/REEF-06e-P-TANK-day.png",
@@ -285,9 +289,40 @@ EXTRA_PATHS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# VERIFY ITEMS (law 2026-11-23, human instruction): every open ask for a human
+# sign-off is a numbered VERIFY item - numbered here, badged on its hub card,
+# and listed on verify.html. Sign-offs are recorded with a dated verdict and
+# then CLEARED from the verify page (history stays in the cards + DECISION-LOG),
+# so after each round the page shrinks to what is actually owed.
+# ---------------------------------------------------------------------------
+VERIFY = [
+    {"vid": "V-01", "card": "device-eyes-32", "status": "open",
+     "title": "v0.25.32 device eyes (TV): humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn read",
+     "ask": "Leave the TV idle ~2 min to start Aquarium, then reply with three verdicts: "
+            "(1) humuhumu cruising - does the bob read as swimming, not rocking (uBob 0.012 re-film, row 16)? "
+            "(2) turns/dashes/rests - do fish look towed-along, bank into turns, settle at rest (FISH-MOVE-05)? "
+            "(3) queen angelfish nose-on turns - any fused 'cyclops' eye frame (yaw cap, row 20 context)?"},
+    {"vid": "V-02", "card": "tang-s2c-ink-green", "status": "signed",
+     "title": "Tang fleet legend + f6 waiver -> promotion sign-off",
+     "signed": "SIGNED OFF 2026-11-23 (verbal Q&A): 'Both look right - promote'. Orchestrator had "
+               "re-measured the ink fix, determinism and fleet law before the ask. Promotion executing."},
+    {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
+     "title": "fg_left 'bare sand run' art call",
+     "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
+               "tooling findings ruled same round (determinism_check retired, C3 verdict split)."},
+]
+
+
 def curated_entries():
     entries = []
+    vopen = {v["card"]: v["vid"] for v in VERIFY if v["status"] == "open"}
+    vsig = {v["card"]: v for v in VERIFY if v["status"] == "signed"}
     for eid, title, ask, ev, src in CURATED:
+        if eid in vopen:
+            title = f"🔍 VERIFY-{vopen[eid].split('-')[1]} - SIGN-OFF OWED - " + title
+        elif eid in vsig:
+            title = "✅ signed off - " + vsig[eid]["signed"].split(".")[0] + " - " + title
         text = " ".join(EXTRA_PATHS.get(t, t) for t in ev.split())
         entries.append({"id": eid, "pinned": True, "title": title, "ask": ask,
                         "evidence": resolve_evidence(text, cap=8), "src": src})
@@ -402,6 +437,27 @@ def build_verify(entries):
                       f'{zp.stat().st_size:,} B</li>')
     else:
         deploy = f'<li>deploy candidate: <b>not built on this tree</b> — run <code>.venv/bin/python tools/package.py</code> (version would be v{ver})</li>'
+    # VERIFY-items page (law 2026-11-23): open sign-offs, numbered, first.
+    bycard = {e["id"]: e for e in entries}
+    open_html, done_html = [], []
+    for v in VERIFY:
+        e = bycard.get(v["card"])
+        lis = []
+        if e:
+            for u, ok in e["evidence"]:
+                if ok and u.lower().rsplit(".", 1)[-1] in {"png", "jpg", "jpeg", "gif", "webp"}:
+                    lis.append(f'<li><a href="{u}" target=_blank><img class=thumb src="{u}" loading=lazy></a></li>')
+                elif ok:
+                    lis.append(f'<li><a class=py href="{u}">{html.escape(str(u))}</a></li>')
+        body = (f'<p class=ask>{html.escape(v["ask"])}</p>' if "ask" in v else '')
+        art = (f'<article class=pinned><h2><a href="/#{v["card"]}">🔍 {html.escape(v["vid"])}'
+               f' &mdash; {html.escape(v["title"])}</a></h2>{body}<ul>{"".join(lis)}</ul></article>')
+        (open_html if v["status"] == "open" else done_html).append(art)
+    ledger = ('<article><h2>✅ Signed off / cleared</h2><ul>' +
+              "".join(f'<li><b>{v["vid"]}</b> {html.escape(v["title"])} &mdash; {html.escape(v["signed"])}</li>'
+                      for v in VERIFY if v["status"] == "signed") +
+              '</ul><p class=meta>history stays on the cards + DECISION-LOG; the checklist shows only open items</p></article>')
+
     arts = []
     for e in entries:
         lis = []
@@ -424,7 +480,7 @@ def build_verify(entries):
 .thumb{{max-width:220px;margin:4px 0;display:block}} ul{{margin:4px 0;padding-left:18px}} li{{margin:6px 0}}
 code{{font-family:ui-monospace,monospace;font-size:.85em}}
 </style>
-<main><h1>✅ Assets to verify</h1>
+<main><h1>✅ Sign-off checklist</h1><p class=meta>Numbered VERIFY items — open items first, cleared when you sign off.</p>
 <p class=meta><a href="/">← review hub</a> · every open verdict's files on one page ·
 generated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
 <article class=pinned><h2>Artifact identity</h2><ul>{deploy}
@@ -432,7 +488,7 @@ generated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
 (live screensaver element + version) · OOM-wall evidence: <a href="/#device-oom">card</a></li>
 <li>studio (live 3D, same bytes as the bake chain): <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 studio</a>
 · sim stage: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></li></ul></article>
-{"".join(arts)}</main>"""
+{"".join(open_html)}{ledger}<article><h2>Everything else</h2><p class=ask>Full evidence lives on the <a href="/">review hub</a> cards. This page lists ONLY open sign-offs (<a href="/#device-eyes-32">current: V-01</a>); signed items are cleared here the moment their verdict is recorded.</p></article></main>"""
 
 
 if __name__ == "__main__":
