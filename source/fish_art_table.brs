@@ -6,10 +6,10 @@
 ' (FISH-ART-01 slice 3, human GO 2026-11-20 with equivalence proof.)
 function fishArtTable() as object
     return {
-        yellow_tang: { fw: 110, fh: 79 },
+        yellow_tang: { fw: 110, fh: 78 },
         anthias: { fw: 75, fh: 53 },
         convict_tang: { fw: 100, fh: 49 },
-        achilles_tang: { fw: 110, fh: 79 },
+        achilles_tang: { fw: 110, fh: 61 },
         moorish_idol: { fw: 140, fh: 117 },
         humuhumu: { fw: 115, fh: 63 },
         raccoon_butterfly: { fw: 105, fh: 90 },

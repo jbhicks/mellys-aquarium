@@ -201,7 +201,7 @@
    ],
    "species": "achilles_tang",
    "note": "achilles m1 morph film, 2026-11-14",
-   "status": "current"
+   "status": "superseded"
   },
   "achillesv24": {
    "negatives": [
@@ -426,7 +426,7 @@
    ],
    "species": "convict_tang",
    "note": "convict m1 morph film, 2026-11-14",
-   "status": "current"
+   "status": "superseded"
   },
   "convictv24": {
    "negatives": [
@@ -1026,7 +1026,7 @@
    ],
    "species": "yellow_tang",
    "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
-   "status": "current"
+   "status": "superseded"
   },
   "S2bachilles": {
    "negatives": [
@@ -1225,7 +1225,7 @@
    ],
    "species": "achilles_tang",
    "note": "TANG-01-S2b candidate film of achilles_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/achilles_tang_t01c1/",
-   "status": "candidate"
+   "status": "current"
   },
   "S2bconvict": {
    "negatives": [
@@ -1623,7 +1623,7 @@
    ],
    "species": "yellow_tang",
    "note": "TANG-01-S2b candidate film of yellow_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/yellow_tang_t01c1/",
-   "status": "candidate"
+   "status": "current"
   },
   "S2bCTLachilles": {
    "negatives": [
@@ -2124,7 +2124,7 @@
    ],
    "species": "convict_tang",
    "note": "TANG-01-S2c candidate film of convict_tang_t01c1_thk GLB (rear-flank thick-scale x1.6, window u 0.52-0.92 tail->nose) via route-intercept of the production bake URL (page/drivers unmodified); film runs wrote driver-name prefix S2bALTconvict (S2B_GLB override quirk) and the canonical S2cconvict ids are re-POSTs of those exact bytes to the shot sink (S2bALT files removed; determinism x2 archived in shots/tang/S2c/negs/); negatives md5 from the S2c/negs/ archives; sheets staged in shots/tang/S2c/sandbox/images/fish",
-   "status": "candidate"
+   "status": "current"
   }
  },
  "archival_unavailable": [

@@ -3,56 +3,56 @@
   {
    "species": "achilles_tang",
    "verdict": "PASS",
-   "provenance": "archival",
-   "provenance_note": "3 declared archival negative(s) unavailable",
+   "provenance": "attested",
+   "provenance_note": "certified by id S2bachilles",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
-      "w": 97,
-      "h": 74,
-      "fill": 0.649,
+      "w": 98,
+      "h": 56,
+      "fill": 0.706,
       "margin": 2,
       "longs": 0,
-      "lum_r": 0.953,
-      "sat_r": 1.065,
-      "r10": 0.774,
-      "r22": 0.876
+      "lum_r": 1.006,
+      "sat_r": 1.004,
+      "r10": 1.027,
+      "r22": 0.967
      },
      {
-      "w": 65,
-      "h": 75,
-      "fill": 0.67,
+      "w": 66,
+      "h": 58,
+      "fill": 0.752,
       "margin": 1,
       "longs": 0,
-      "lum_r": 0.732,
-      "sat_r": 1.243,
-      "r10": 0.714,
-      "r22": 0.906
+      "lum_r": 0.682,
+      "sat_r": 1.246,
+      "r10": 0.972,
+      "r22": 0.931
      },
      {
-      "w": 43,
-      "h": 75,
-      "fill": 0.495,
-      "margin": 2,
+      "w": 28,
+      "h": 58,
+      "fill": 0.804,
+      "margin": 1,
       "longs": 0,
-      "lum_r": 0.455,
-      "sat_r": 1.174,
-      "r10": 0.708,
-      "r22": 0.645
+      "lum_r": 0.45,
+      "sat_r": 1.175,
+      "r10": 0.659,
+      "r22": 0.33
      }
     ],
     "widths": [
-     97,
-     65,
-     43
+     98,
+     66,
+     28
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
-    "canyon": 0.0233,
+    "canyon": 0.0,
     "swim_longs_max": 0
    }
   },
@@ -171,57 +171,57 @@
   {
    "species": "convict_tang",
    "verdict": "PASS",
-   "provenance": "archival",
-   "provenance_note": "3 declared archival negative(s) unavailable",
+   "provenance": "attested",
+   "provenance_note": "certified by id S2cconvict",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
       "w": 88,
-      "h": 67,
-      "fill": 0.62,
-      "margin": 1,
-      "longs": 0,
-      "lum_r": 0.989,
-      "sat_r": 0.951,
-      "r10": 0.818,
-      "r22": 0.795
+      "h": 45,
+      "fill": 0.676,
+      "margin": 2,
+      "longs": 1,
+      "lum_r": 1.002,
+      "sat_r": 1.019,
+      "r10": 1.025,
+      "r22": 1.01
      },
      {
       "w": 59,
-      "h": 67,
-      "fill": 0.642,
+      "h": 45,
+      "fill": 0.731,
       "margin": 2,
       "longs": 1,
-      "lum_r": 0.967,
-      "sat_r": 0.983,
-      "r10": 1.201,
-      "r22": 1.359
+      "lum_r": 0.994,
+      "sat_r": 1.112,
+      "r10": 1.407,
+      "r22": 1.703
      },
      {
-      "w": 37,
-      "h": 67,
-      "fill": 0.491,
+      "w": 30,
+      "h": 45,
+      "fill": 0.775,
       "margin": 2,
-      "longs": 0,
-      "lum_r": 0.943,
-      "sat_r": 0.893,
-      "r10": 1.296,
-      "r22": 1.35
+      "longs": 1,
+      "lum_r": 1.005,
+      "sat_r": 1.094,
+      "r10": 1.695,
+      "r22": 2.104
      }
     ],
     "widths": [
      88,
      59,
-     37
+     30
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
-    "canyon": 0.027,
-    "swim_longs_max": 0
+    "canyon": 0.0,
+    "swim_longs_max": 1
    }
   },
   {
@@ -677,50 +677,50 @@
   {
    "species": "yellow_tang",
    "verdict": "PASS",
-   "provenance": "archival",
-   "provenance_note": "3 declared archival negative(s) unavailable",
+   "provenance": "attested",
+   "provenance_note": "certified by id S2byellow",
    "fails": [],
    "info": [],
    "metrics": {
     "cells": [
      {
       "w": 97,
-      "h": 75,
-      "fill": 0.626,
-      "margin": 1,
+      "h": 72,
+      "fill": 0.711,
+      "margin": 3,
       "longs": 0,
-      "lum_r": 1.035,
-      "sat_r": 0.936,
-      "r10": 1.091,
-      "r22": 1.043
+      "lum_r": 1.002,
+      "sat_r": 0.996,
+      "r10": 0.977,
+      "r22": 0.999
      },
      {
       "w": 65,
-      "h": 76,
-      "fill": 0.647,
-      "margin": 1,
+      "h": 72,
+      "fill": 0.746,
+      "margin": 3,
       "longs": 0,
-      "lum_r": 1.026,
-      "sat_r": 0.961,
-      "r10": 1.298,
-      "r22": 1.277
+      "lum_r": 0.989,
+      "sat_r": 1.023,
+      "r10": 1.32,
+      "r22": 1.4
      },
      {
-      "w": 42,
-      "h": 76,
-      "fill": 0.494,
-      "margin": 1,
+      "w": 26,
+      "h": 71,
+      "fill": 0.828,
+      "margin": 3,
       "longs": 0,
-      "lum_r": 1.023,
-      "sat_r": 0.97,
-      "r10": 2.316,
-      "r22": 3.73
+      "lum_r": 0.964,
+      "sat_r": 1.03,
+      "r10": 2.188,
+      "r22": 1.728
      }
     ],
     "widths": [
      97,
      65,
-     42
+     26
     ],
     "mono": true,
     "ring": 0,
@@ -734,10 +734,10 @@
  "negative_control": {
   "fails": [
    "G2 luma cell0 0.937 outside [0.945,1.060]",
-   "G3 crease cell0 r10=1.537 outside [0.55,1.30]",
-   "G3 crease cell0 r22=1.435 outside [0.45,1.30]",
-   "G3 crease cell1 r10=2.119 outside [0.55,1.70]",
-   "G3 crease cell1 r22=2.059 outside [0.50,1.85]"
+   "G3 crease cell0 r10=1.629 outside [0.55,1.30]",
+   "G3 crease cell0 r22=1.472 outside [0.45,1.30]",
+   "G3 crease cell1 r10=2.246 outside [0.55,1.70]",
+   "G3 crease cell1 r22=2.111 outside [0.50,1.85]"
   ],
   "metrics": {
    "cells": [
@@ -749,8 +749,8 @@
      "longs": 0,
      "lum_r": 0.937,
      "sat_r": 0.797,
-     "r10": 1.537,
-     "r22": 1.435
+     "r10": 1.629,
+     "r22": 1.472
     },
     {
      "w": 65,
@@ -758,10 +758,10 @@
      "fill": 0.618,
      "margin": 4,
      "longs": 0,
-     "lum_r": 0.867,
+     "lum_r": 0.868,
      "sat_r": 0.854,
-     "r10": 2.119,
-     "r22": 2.059
+     "r10": 2.246,
+     "r22": 2.111
     },
     {
      "w": 39,
@@ -769,10 +769,10 @@
      "fill": 0.459,
      "margin": 4,
      "longs": 0,
-     "lum_r": 0.799,
+     "lum_r": 0.8,
      "sat_r": 0.869,
-     "r10": 2.887,
-     "r22": 3.213
+     "r10": 3.06,
+     "r22": 3.295
     }
    ],
    "widths": [

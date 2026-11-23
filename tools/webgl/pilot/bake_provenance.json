@@ -655,5 +655,166 @@
    "r_bytes": 25551,
    "l_bytes": 25725
   }
+ },
+ {
+  "filmed_id": "S2bachilles",
+  "species": "achilles_tang",
+  "baked_at": "2026-11-23 07:14:49",
+  "negatives": [
+   {
+    "file": "B-turn-S2bachilles-f0.png",
+    "md5": "8b668b34dbc1070b4c0ba4c1b0281ac3",
+    "mtime": "2026-11-23 05:31:05"
+   },
+   {
+    "file": "B-turn-S2bachilles-f1.png",
+    "md5": "78940521bee04fccd119f5dee04fcfba",
+    "mtime": "2026-11-23 05:31:06"
+   },
+   {
+    "file": "B-turn-S2bachilles-f2.png",
+    "md5": "a15a28889e9eb179ad48491a88fb94f2",
+    "mtime": "2026-11-23 05:31:06"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 1,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [
+     {
+      "area": 1,
+      "xy": [
+       27,
+       19
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  "cell": [
+   110,
+   61
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "376e357900c84c1925fd55526f521aaf",
+   "l": "10da7ceb059b4efd56835373edca5b3a",
+   "r_bytes": 22482,
+   "l_bytes": 22420
+  }
+ },
+ {
+  "filmed_id": "S2byellow",
+  "species": "yellow_tang",
+  "baked_at": "2026-11-23 08:31:36",
+  "negatives": [
+   {
+    "file": "B-turn-S2byellow-f0.png",
+    "md5": "a05b615dfc296a9b6972a7158d04ad02",
+    "mtime": "2026-11-23 08:31:01"
+   },
+   {
+    "file": "B-turn-S2byellow-f1.png",
+    "md5": "53dac3936bac06caffeb24ea49e2b56f",
+    "mtime": "2026-11-23 08:31:02"
+   },
+   {
+    "file": "B-turn-S2byellow-f2.png",
+    "md5": "d1a50f760e39591b1976d735d5b9eabb",
+    "mtime": "2026-11-23 08:31:03"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 0,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [],
+    []
+   ]
+  },
+  "cell": [
+   110,
+   78
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "91e2ea499de147e5fb7ef4de339266c1",
+   "l": "b60fc7505b388838204dee67004adc0c",
+   "r_bytes": 22788,
+   "l_bytes": 22829
+  }
+ },
+ {
+  "filmed_id": "S2cconvict",
+  "species": "convict_tang",
+  "baked_at": "2026-11-23 11:14:25",
+  "negatives": [
+   {
+    "file": "B-turn-S2cconvict-f0.png",
+    "md5": "ebcea3a3b60202d130102ef7a576a1ae",
+    "mtime": "2026-11-23 11:14:14"
+   },
+   {
+    "file": "B-turn-S2cconvict-f1.png",
+    "md5": "a666ce4a74b1206a756172346f6c5027",
+    "mtime": "2026-11-23 11:14:14"
+   },
+   {
+    "file": "B-turn-S2cconvict-f2.png",
+    "md5": "2cf16b33f94e26f1c6f56141af429345",
+    "mtime": "2026-11-23 11:14:14"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 2,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [
+     {
+      "area": 2,
+      "xy": [
+       28,
+       27
+      ],
+      "cls": "FILLED"
+     },
+     {
+      "area": 1,
+      "xy": [
+       27,
+       29
+      ],
+      "cls": "FILLED"
+     }
+    ],
+    []
+   ]
+  },
+  "cell": [
+   100,
+   49
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "15a40a7103899e2ff3eb0be748dee818",
+   "l": "d726fcf40bbfe6ead3ed666b5d8a6b60",
+   "r_bytes": 19858,
+   "l_bytes": 19731
+  }
  }
 ]

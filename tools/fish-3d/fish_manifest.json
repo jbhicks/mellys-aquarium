@@ -7,47 +7,47 @@
   "achilles_tang": {
    "cell": [
     110,
-    79
+    61
    ],
    "class": "3d-film",
    "filmed_ids": {
     "S2bALTachilles": "diagnostic",
     "S2bCTLachilles": "diagnostic",
-    "S2bachilles": "candidate",
+    "S2bachilles": "current",
     "achilles": "superseded",
-    "achillesm1": "current",
+    "achillesm1": "superseded",
     "achillesv24": "diagnostic"
    },
    "provenance": {
     "current_ids": [
-     "achillesm1"
+     "S2bachilles"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/achilles_tang_l.png",
-     "sha256": "1e8381794769dba2992155be3a0f888ffc01a5b830d08f0408da5897379506e2"
+     "sha256": "f65fb4fee95ebfaa7df4cb5c3c4e5940df09aff19ba7a1b87acc050a01696763"
     },
     "r": {
      "file": "images/fish/achilles_tang_r.png",
-     "sha256": "6088b8be3152038f9991c6f4b008a564de0be58d8426295c4012be6ee70dbd7f"
+     "sha256": "1150ec2d0adef3a8693af5a5587d8d6121a97d12d6dc056c339271fe2d824dca"
     },
     "turn2_l": {
      "file": "images/fish/turn2_achilles_tang_l.png",
-     "sha256": "351f092b92cd3aba96d55b2922420e031d44bb6025d772305ae3e5fc4842cee1"
+     "sha256": "c694a2fa2ddd19ffdfb7cb5b08f31321957f51cc71edb7ab1e7470892d623861"
     },
     "turn2_r": {
      "file": "images/fish/turn2_achilles_tang_r.png",
-     "sha256": "7ae1574bcd3682dc3d23e35bd80da54851afd39c37367e8c2fe2e8e4c4d1ccdd"
+     "sha256": "debe526c73f8d6b0fab14c161d4b722b15eb5c7ed011c3861884389ec013c397"
     },
     "turn_l": {
      "file": "images/fish/turn_achilles_tang_l.png",
-     "sha256": "b060ad1a9a174850ca270e02bceffcbf1a480b3c8470553c7a2dcd2e0c6ad236"
+     "sha256": "192aed3cec3e23098bb0050f9c9fab202011833bddc29b65de4b892eac116bf2"
     },
     "turn_r": {
      "file": "images/fish/turn_achilles_tang_r.png",
-     "sha256": "a826f443548286d3faf359d026bf9f04b527826561096ee99a020f0ae81542fd"
+     "sha256": "647282b70861f93db013f87064523708b7ee278778f787910abb1e50fae2a614"
     }
    },
    "studio": {
@@ -61,7 +61,7 @@
     "v1": {
      "cell": [
       110,
-      79
+      61
      ],
      "frames": 3,
      "yaw_deg": [
@@ -73,7 +73,7 @@
     "v2": {
      "cell": [
       110,
-      79
+      61
      ],
      "frames": 5,
      "pivot_in_cell": [
@@ -329,41 +329,41 @@
    "class": "3d-film",
    "filmed_ids": {
     "S2bconvict": "candidate",
-    "S2cconvict": "candidate",
+    "S2cconvict": "current",
     "convict": "superseded",
-    "convictm1": "current",
+    "convictm1": "superseded",
     "convictv24": "diagnostic"
    },
    "provenance": {
     "current_ids": [
-     "convictm1"
+     "S2cconvict"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/convict_tang_l.png",
-     "sha256": "218ff0d92da0ba83d3350f781fd1c81eb511da2ce9e78f62e6eecc576293bc9f"
+     "sha256": "a0d4155849be5c205ee801da7a2bedd5685f2a4db5f72a23854d8fb30b22adda"
     },
     "r": {
      "file": "images/fish/convict_tang_r.png",
-     "sha256": "8350faa32e16e34f333121713783c3a02621e0227c1d66bd1699d5d54934b7f2"
+     "sha256": "1549e343eb6e99995cbcd99649a8f25d9580225526cfbbeeda1e6f8277d3d170"
     },
     "turn2_l": {
      "file": "images/fish/turn2_convict_tang_l.png",
-     "sha256": "b6f53810ed81d033dbbea3852d9b8bcb1adae59e4fefe4a3fd790ef94371b639"
+     "sha256": "57d55280583dd718c21852147cf0f64b87a1c3a0477ea501a1c677027ed167ad"
     },
     "turn2_r": {
      "file": "images/fish/turn2_convict_tang_r.png",
-     "sha256": "8e4e450481a7ff96f5210a2eba4d6b2b7a3a949ba36273cb31102765ad0c1bb8"
+     "sha256": "2478828cbf0a94668f2108b79c67c0717aeedaa3f0c51b0309adae816e4e7adc"
     },
     "turn_l": {
      "file": "images/fish/turn_convict_tang_l.png",
-     "sha256": "5300c40d3a4cf7d1c4d8109a5ed72e8bcb29a7935e7f3db1eeee65a1a83032eb"
+     "sha256": "d6fcb5d5633ce9fc0bed1bad669d3d2e69a2475ac9a3bd2bc30566e0ee4f9ac3"
     },
     "turn_r": {
      "file": "images/fish/turn_convict_tang_r.png",
-     "sha256": "852ce3ec29ecdc64663675682ac4496bcdbbbe95e7a447f9436f0a04f6c9c792"
+     "sha256": "7710f8afc7f359c91e09805ef492d6297cce2f869ebb79935acaee266a59bc42"
     }
    },
    "studio": {
@@ -1743,45 +1743,45 @@
   "yellow_tang": {
    "cell": [
     110,
-    79
+    78
    ],
    "class": "3d-film",
    "filmed_ids": {
-    "S2byellow": "candidate",
+    "S2byellow": "current",
     "yellow": "superseded",
     "yellowv24": "diagnostic",
-    "ytsnoutv1": "current"
+    "ytsnoutv1": "superseded"
    },
    "provenance": {
     "current_ids": [
-     "ytsnoutv1"
+     "S2byellow"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/yellow_tang_l.png",
-     "sha256": "7c0ee9a4af65523c57e2d05af987f2622a1f0e6ab2600594f9daa59d7afa0b8d"
+     "sha256": "92a5a30964c0a57bac228b4a2099e9696fac6d0f84cd20a21fd0ef431051f640"
     },
     "r": {
      "file": "images/fish/yellow_tang_r.png",
-     "sha256": "14122577f3cad6a7b6458f266f8350af9acc3dfc7ed267ccac4eea909d55047f"
+     "sha256": "4fc4014a3ff3bec6900fbdde6234cbe5a5ad3aa14ca133d7ac7bc4a988ff255e"
     },
     "turn2_l": {
      "file": "images/fish/turn2_yellow_tang_l.png",
-     "sha256": "1e256ee16f40ebd4527c4727c504a467f5ffefa5cf4c447448e7bf418783779f"
+     "sha256": "83fc0f9499a33e0fce1cd2be3e3a7aeebc7f0b5e1cd78f89f7cb1b57b1e3580b"
     },
     "turn2_r": {
      "file": "images/fish/turn2_yellow_tang_r.png",
-     "sha256": "7313f1df8b73892dfe1e5317b3de0ad60ee5052490349ef849b5d32c037f8d26"
+     "sha256": "28147e37d4260a25b7d23562030b79ca7d2c7fff5bcc09164426aa773a372c11"
     },
     "turn_l": {
      "file": "images/fish/turn_yellow_tang_l.png",
-     "sha256": "f8bc7d71bcccb3c4d5010077ac6abd9feb5cf1aafb8c3ac3db5bd945415cbebe"
+     "sha256": "6f2da5c567ef53a90061111db7079b9df733943e1e31e1bacbf2a2308a37ef3e"
     },
     "turn_r": {
      "file": "images/fish/turn_yellow_tang_r.png",
-     "sha256": "66fe6dca5967156aa17238824d78be52ba111661e1825382a09b2d317e112c45"
+     "sha256": "f768fbbafc13d82c8ad006ce7dfc915d3f8d936f5794cd744ea833a916b28f47"
     }
    },
    "studio": {
@@ -1795,7 +1795,7 @@
     "v1": {
      "cell": [
       110,
-      79
+      78
      ],
      "frames": 3,
      "yaw_deg": [
@@ -1807,7 +1807,7 @@
     "v2": {
      "cell": [
       110,
-      79
+      78
      ],
      "frames": 5,
      "pivot_in_cell": [
@@ -1825,7 +1825,7 @@
    }
   }
  },
- "generated": "2026-11-23T18:53:25+00:00",
+ "generated": "2026-11-23T20:12:11+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"

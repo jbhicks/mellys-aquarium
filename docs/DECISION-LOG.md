@@ -4880,3 +4880,21 @@ behavior was changed — measurement closed the lane.
   yellow on the declared cell divergences S2b pre-declared, convict exact).
   **V-03 CLEARED** = fg_left art call (not-a-visible-defect, same round's
   Q&A). Q&A batch verdicts logged to APPROVALS rows 9/10/17/18/20 in 8c7db80.
+- **TANG FLEET PROMOTION EXECUTED (2026-11-23, closes APPROVALS row 4; human word V-02
+  "Both look right — promote").** 18 production sheets replaced with the t01c1/t01c2
+  candidate bytes (each md5-verified against its candidate dir before and after copy);
+  film_registry status flip (S2bachilles/S2byellow/S2cconvict -> current; achillesm1 /
+  ytsnoutv1 / convictm1 -> superseded); fish_manifest rebuilt; fish_art_table.brs
+  re-emitted (achilles 110x61, yellow 110x78 — the declared cell divergences S2b
+  pre-declared, convict swim exact). Stage B initially blocked on two plumbing reds,
+  both diagnosed + closed WITHOUT lowering any law: (1) zip_verify_art grades
+  tools/sim/web/aquarium.zip — re-synced via package.py --sim then clean production
+  package (zip-vs-tree 140 checked / 0 mismatch); (2) v1-parity VIOLATION x3 — the farm
+  sandboxes' bake attestations (S2b/S2c bake_provenance.json) had never been merged into
+  the production provenance ledger. Merged after re-checking the full certification chain
+  on production instruments (filmed ids registered + non-diagnostic, negatives on disk
+  md5-matching both record and registry, mtime<=baked_at, sheets.r == staged bytes).
+  Then promote.py stage B x3 PROMOTABLE (fish_gate all stages, tank route, v1-parity ALL
+  PASS, incident self-test CAUGHT). Fleet legends (sheets + turn2) regenerated from the
+  promoted bytes; check_all 13/13. Art rides the next gated package (build 33) per the
+  row-21 standing order; deployment itself stays a separate human act.
