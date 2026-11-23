@@ -36,7 +36,7 @@ updating this table in the same commit as the adjudicating human word:
 |---|---|---|
 | `solid` | thick-axis rays (entering through intact skin, trunk band only) must hit an even number of triangles | hollow/open-shell bodies. Spotfin ghost swam as a wireframe (4.7% coverage, DoubleSide changed nothing). **Calibration: yellow_tang source 6.3% odd (healthy floor), humuhumu source 0.0%, humuhumu_webgl 16.4%, top-view 33% — decimation visibly tears shells; a ghost reads ~100%.** Fail >25% odd or <25% rays-in. |
 | `textured` | material carries `pbrMetallicRoughness` base colour | spec-gloss-only GLBs load **untextured** in the vendored GLTFLoader (spotfin fault 2, the "Unknown extension" warning). |
-| `ink` | base-colour image median luminance of opaque pixels | black diffuse textures paint fish black regardless of loader (spotfin fault 3: median 0). |
+| `ink` | base-colour image median luminance of opaque pixels | black diffuse textures paint fish black regardless of loader (spotfin fault 3: median 0). Waiver for the legitimately-dark achilles photo keyed to the SOURCE SKIN BYTES (md5-pinned), not a filename — see law history. |
 | `skin` | `COLOR_0` present | the wave's `s` is an authored property; where it is absent/synthesized, the nose choice must be *argued per species* by raw_nose_anatomy (the butterfly-vs-humuhumu lesson) — never by accident. |
 
 Context numbers reported but NOT failed: trunk boundary-edge %, top/axial
@@ -89,6 +89,18 @@ thick-rays are the honest axis.
   nose argument lives in stage 2, which measures what the renderer does not.
   copperband PASSes: 3.7k tris, solid, diffuse lum 197; fish_gate butterfly
   --photo ALL GREEN end to end (its first full run ever).
+- INK WAIVER FOLLOWS THE SOURCE BYTES, NOT A FILENAME (2026-11-23, TANG-01-S1
+  ruling). The achilles floor-15 waiver was keyed to the string `achilles_tang_v2`;
+  when the TANG-01 candidate `achilles_tang_t01c1` embedded the BYTE-IDENTICAL
+  achilles photo (verified 3-way: candidate GLB = v2 GLB = build/skins/
+  achilles_tang_skin.png, md5 27395c91.., orchestrator-measured) the law read
+  median 20 against the generic floor 24 and convicted the RIGHT art as the
+  spotfin black-diffuse fault. Name-keyed waivers rot at every rename; the law
+  now matches the pinned md5 of the species photo itself, floor unchanged at 15
+  (a true black diffuse, median ~0, still fails). Candidate: solid 72% in / 0%
+  odd + axis green = all stage-1/2 laws GREEN. Control that kept this honest:
+  brightening the art instead was REJECTED — median-24+ achilles is the yellow-
+  impostor look TANG-01 exists to kill (stage-7 tone authority).
 
 ## Stage 1b — ANATOMICAL FACING (file space).  `fish_eye_facing_probe.py`  [NEW 2026-11-12, minted by the human eye]
 

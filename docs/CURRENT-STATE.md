@@ -6,24 +6,33 @@
 ## Status snapshot — 2026-11-23 (orchestrator, standing goal)
 
 - **Lanes:** the 11-22 23:00 double reboot killed every running lane and wiped
-  `/tmp/opencode`. HUMUHUMU-REFILM (row 16) was FINISHED by the orchestrator:
-  fleet-gate triage caught a sheet-dust regression in the lane's uncommitted
-  sheets (baked without `--close-sheet-holes`), sheets RE-BAKED from the
-  registered negatives under the canonical dust law, all gates green on final
-  bytes (DECISION-LOG 2026-11-23). TANG-01-S1 and REEF-06e lanes died
-  mid-flight; their untracked WIP (pilot `tang_*`, `reef06e_*` probes,
-  `*_t01c1*.glb`) stays lane-owned and OUT of commits; REEF-06e is being
-  re-dispatched as a narrow finish-brief (probes on disk, evidence lost).
-- **DEPLOY QUEUE (row 21 standing order):** the next gated package =
-  reef-06e refinement payload + tang fleet (when S1 clears its topology
-  candidate) + humuhumu re-film (uBob 0.012, row 16 executed). Device eye
-  owed on re-film: in-cruise humuhumu bob + turn/dash/rest witness
-  (FISH-MOVE-05). Hub card `bob-vs-propulsion` carries the PRE/POST strip,
-  regenerated fleet legend, and sim-witness frames.
-- **Suite:** quick `check_all` 11/11 green; `--full` 16/17 — the only red is
-  fish-gate topology on TANG-01 WIP candidate GLBs (cited by no shipped
-  byte; that lane's gate to clear, recorded so it never reads as this
-  round's).
+  `/tmp/opencode`; all three affected arcs were rescued today. HUMUHUMU-REFILM
+  (row 16) FINISHED by the orchestrator (sheet-dust regression caught by fleet
+  gates, sheets re-baked under the canonical close law, all gates green, commit
+  `7d41da3`). TANG-01-S1 and REEF-06e finish-lanes ran to completion and are
+  RULED (see below); both slots released. Registered probes + lane tooling
+  committed (`f5c7378` + today's bundle); candidates mirrored into
+  `shots/reef06e-candidates/` and `shots/tang/` (reboot-safe per 11-22 law).
+- **TANG-01-S1 RULING:** the "topology red" was NOT geometry — solid reads 72%
+  in / 0% odd (healthier than shipped achilles 60%/1%). Sole fault was the INK
+  law convicting the REAL dark achilles photo because the floor-15 waiver was
+  filename-keyed to `_v2`. Orchestrator verified texture identity 3-way (md5
+  `27395c91…`: candidate == v2 == `build/skins/achilles_tang_skin.png`) and
+  amended the waiver to follow the pinned SOURCE BYTES (floor stays 15;
+  spotfin black-diffuse control re-run green). Hub card `tang-ink-ruling`.
+- **REEF-06e RULINGS:** L1 grounding — scoped-AO `sandC2` ACCEPTED (wall p90
+  +23.7→+14.3, r07 grounded −11.2, floor_gate 10/10); residual b01 +4.55 > +3
+  law → ONE b01-only seam pass, then promote. L2 living light — no-op ships.
+  L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
+  byte-identical). L4 night tint — no-op. Report + 8 frames in
+  `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
+- **NEXT DISPATCH:** REEF-06e-P (b01 seam pass → sandC2 + sway-row promotion,
+  full battery + package, NO deploy) and TANG-01-S2a (convict + yellow `t01c1`
+  candidates, headless stages 1+2). Deploy queue unchanged (row 21): next
+  gated package = REEF-06e-P payload + tang fleet + humuhumu re-film; device
+  eye owed on in-cruise humuhumu + turn/dash/rest (FISH-MOVE-05).
+- **Suite:** quick `check_all` 11/11 green; `--full` **17/17 — zero reds for
+  the first time** (the last red was the TANG-01 stale-waiver verdict above).
 - **Tooling:** the roadmap sidebar plugin is fixed + improved in-repo
   (`.opencode/plugins/roadmap/tui.tsx`): stale global duplicate disabled (the
   "Plugin failed" cause), header-name index parsing, suffixed-id support,

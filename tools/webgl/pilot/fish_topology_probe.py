@@ -25,6 +25,7 @@ Exit 0 = all pass. Exit 1 = at least one species failed a gate.
 Usage: python fish_topology_probe.py [stem ...] [--dir PATH] [--glb name...]
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -303,6 +304,7 @@ def probe(path):
     # --- textured / ink ----------------------------------------------------
     has_pbr = has_tex = False
     ink = None
+    ink_md5 = None
     for mi_set in {p[3] for p in prims}:
         if mi_set is None or 'materials' not in j:
             continue
@@ -314,6 +316,7 @@ def probe(path):
         b = image_bytes(j, binbuf, mi_set)
         if b:
             has_tex = True
+            ink_md5 = hashlib.md5(b).hexdigest()
             im = Image.open(io.BytesIO(b)).convert('RGBA')
             a = np.asarray(im)
             op = a[:, :, 3] > 127
@@ -326,8 +329,15 @@ def probe(path):
         fails['textured'] = 'no pbrMetallicRoughness base colour texture'
     # achilles_tang_v2 carries the real achilles photo (dark orange/black body);
     # median lum ~20 is a legitimately dark source, not a black diffuse fault.
+    # LAW AMENDED 2026-11-23 (TANG-01-S1 ruling): the waiver FOLLOWS THE SPECIES
+    # SKIN, not a filename - the t01c1 candidates embed the byte-identical achilles
+    # photo (md5 below = achilles_tang_skin.png) and correctly read median ~20; a
+    # name-keyed waiver turns every new bake of the RIGHT art into a false BLACK
+    # verdict. Floor stays 15: a truly black diffuse (spotfin fault, median 0)
+    # still fails. The old filename clause stays as historical cover for v2 bytes.
+    ACHILLES_PHOTO_MD5 = {'27395c918fa9a1813d6d398555e49cd3'}
     ink_floor = 24
-    if 'achilles_tang_v2' in path:
+    if 'achilles_tang_v2' in path or ink_md5 in ACHILLES_PHOTO_MD5:
         ink_floor = 15
     if ink is None:
         fails.setdefault('ink', 'no readable base colour image')

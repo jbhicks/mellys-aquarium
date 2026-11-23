@@ -4541,3 +4541,44 @@ behavior was changed — measurement closed the lane.
   Lesson logged: the registry is not just `films` — provenance authority also
   lives in the top-level sections, and a "never drop silently" guard has to
   cover them too.
+
+## 2026-11-23 (late-2) — TANG-01-S1 finish: the "topology red" was a stale waiver convicting the RIGHT art + REEF-06e verdict round
+
+- **TANG-01-S1 finish lane** (re-dispatched post-reboot) reported, and the
+  package's last red is NOT a geometry defect. Diagnosis + orchestrator
+  verification: `achilles_tang_t01c1{,_webgl}.glb` read solid 72%-in / 0%-odd
+  (HEALTHIER than the shipped achilles loft at 60%/1%) — the brief's "72% rays"
+  numbers were non-verdict context notes. The sole faulting law is INK: median
+  lum 20 vs generic floor 24 — fired on the REAL dark achilles photo. The floor-15
+  waiver existed but was keyed to the filename `achilles_tang_v2`.
+  Orchestrator re-measured the identity claim independently: embedded baseColour
+  md5 `27395c91…` is the same bytes in candidate, v2, and
+  `build/skins/achilles_tang_skin.png`.
+- **RULING (gate law, orchestrator's call):** the waiver now follows the
+  SPECIES SOURCE BYTES (pinned md5), floor unchanged at 15 — name-keyed waivers
+  rot at every rename and convict correct art (GATES.md stage-1 law history
+  records the full lesson). The lane's rejected alternative — brightening the
+  art past floor 24 — would have re-baked the median-164 YELLOW impostor look
+  TANG-01 exists to kill, crossing stage-7 tone authority. Candidate axis
+  verified (s@-Z 0.92 nose-first, matches shipped flip law).
+- **Result: `check_all --full` 17/17 — zero reds for the first time.** The
+  package gate that rows 16+21 ride is open: the next gated package =
+  reef-06e payload + tang fleet + humuhumu re-film.
+- **REEF-06e verdict round** (finish lane, second half of the reboot rescue):
+  every wiped-lane headline number REPRODUCED on current bytes (the candidate
+  wall re-bakes byte-exact to deployed `6b7f37db`). Verdicts: L1 grounding —
+  scoped contact-AO candidate `sandC2` (wall p90 +23.7→+14.3, r07 +15.2→−11.2
+  fully grounded, floor_gate 10/10, G2 112.84 in pin) recommended SHIP;
+  residual b01 +4.55 still over the +3 sticker law on 63% of its edge cols —
+  ruling: ONE more scoped pass (b01 seam only), then promote; the full re-bake
+  `sandC/` stays 3-red-law, reference only. L2 living light — no-op ships (all
+  4 CC0 families take the shared field, clip 0; single-sample fish carrier
+  caveat noted for the next studio run). L3 sway — candidate SHIP (2 manifest
+  rows, rates in the 0.92–1.08 identity band, t0 byte-identical, 5→9 distinct
+  inter-instance frames, 39.2 s beat — kills the "one plant pasted twice" read).
+  L4 night tint — no-op (lum/sat ratios in the rock band; hue outliers are
+  artifacts on near-achromatic bodies). Evidence: `shots/REEF-06e-F-*.png`,
+  report in `shots/REEF-06e-F-REPORT-06e.md` (reboot-safe, git-ignored).
+- **Lanes:** TANG-S1 and REEF-06e finish lanes DONE + released. Next dispatch:
+  TANG-01-S2 (film the cleared candidates; sheets through the six-stage gate +
+  legend law), and the b01 residual pass before sandC2 promotion.
