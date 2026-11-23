@@ -4774,3 +4774,18 @@ behavior was changed — measurement closed the lane.
   orchestrator. **Tang fleet promotion stays a later gated slice**: ink
   disposition above + human legend/f6 review first; v0.25.32 (deployed) is
   unaffected.
+- **TANG-01-S2c plan-gate APPROVED with re-scope (2026-11-23, orchestrator):**
+  the dispatch ran plan-first (read-only, rerunnable probes). Two record
+  corrections from measurement: (1) S2b verdict said the ink gap was "the warp
+  rendering" it — WRONG mechanism, superseded: the warp window (u 0.04-0.30)
+  provably cannot reach the loss span (u 0.52-0.92); the true cause is the
+  t01c1 loft's flatter REAR flanks (half-thickness ~1.4-2.6x below v2), which
+  reduces rig-light tinting so counted ink lands thinner + desaturated (all
+  sheet ink chroma is rig tint; ink sat is an orientation readout). (2) The
+  committed convict SWIM sheet is the 65bf12d v2-sculpt fleet-grade bake, not
+  m1 (turn sheet is m1) — makes v2-vs-t01c1 a same-chain same-boost A/B and
+  eliminates bake-flag drift. Option A APPROVED (export-local rear-window
+  thickness refinement, inert at scale 1.0 with md5-proof, only +56 px needed);
+  head-window warp REJECTED; --dark-ink reserve Option B locked behind explicit
+  word. If attempt 1 undershoots it is SPENT and the floor question goes to the
+  human with all measurements. Fleet floor 0.80 unchanged throughout.
