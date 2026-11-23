@@ -22,7 +22,8 @@ reference checks and the first built candidate.
 > + pyramid butterflyfish SHIPPED; Hawaiian sergeant shipped via its own
 > direct-2D cutout after the Commons rejection (see
 > fleet-palette-and-species census 11-20); pink maomao promotion word given
-> 11-22, chain running.
+> 11-22 — chain CLOSED: promoted `7440bc6` (24th species, fleet roll ALL
+> GREEN), shipped in v0.25.31 and witnessed on-device 11-22.
 
 ## Why this route
 

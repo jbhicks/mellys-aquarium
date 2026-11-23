@@ -495,7 +495,7 @@ sticker look further. When REEF-06c returns its corrected candidate
 
 No deploy before steps 1-6 complete; an inconclusive gate is a blocker, not a
 green.
-### REEF-06e — post-deploy sticker-refinement pass (VERDICTS RULED 2026-11-23; promotion slice REEF-06e-P RUNNING)
+### REEF-06e — post-deploy sticker-refinement pass (VERDICTS RULED 2026-11-23; REEF-06e-P CLOSED — PROMOTED `35566f1`, rides next gated package)
 
 **Priority/status:** M2 / **measured + ruled 2026-11-23** (two lanes: the
 11-22 original died to the 23:00 reboot; the finish lane reproduced every
@@ -503,10 +503,14 @@ wiped number on current bytes — report `shots/REEF-06e-F-REPORT-06e.md`, hub
 card `reef06e-verdicts`). Rulings per lever, against the four below: **L1
 grounding** — scoped contact-AO candidate `sandC2` ACCEPTED (wall p90 +23.7 ->
 +14.3, r07 grounded -11.2, floor_gate 10/10); residual b01 +4.55 vs the +3
-law -> ONE b01-only seam pass, then promote (lane I, in flight). **L2 living
+law -> ONE b01-only seam pass, then promote. **CLOSED 11-23: the seam pass
+landed +0.83 vs the +3.0 law in ONE attempt; REEF-06e-P PROMOTED `35566f1`
+(sha-minimal: `sand_floor.png` + 2 sway rows) — hub card `reef06ep-promoted`.**
+**L2 living
 light** — no-op SHIPS: all 4 CC0 boulder families take the shared field, 0
-clipped px (one single-sample fish-carrier caveat logged for opportunistic
-re-measure). **L3 sway** — ACCEPTED as 2 manifest rows only (5 -> 9 distinct
+clipped px (the single-sample fish-carrier caveat since CLOSED 11-23: three-way
+`uCaustic` A/B proves the fish-side law live, law bytes md5-unchanged, fleet
+readings 0-0.2% are the law's honest size at cruising height — DECISION-LOG). **L3 sway** — ACCEPTED as 2 manifest rows only (5 -> 9 distinct
 separations, 39.2 s beat, t0 byte-identical). **L4 night tint** — NO-OP (lum/
 sat in the rock band; hue outliers are angle artifacts on near-achromatic
 bodies). The full documented re-bake stays rejected: 3 red laws, reference

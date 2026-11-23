@@ -37,7 +37,7 @@ row 1 closed). The live human-decision queue is `docs/APPROVALS.md`.
 |---|---|---|---|---|
 | — | ROKU-01 | [Roku runtime](roku-runtime.md#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment) | Mandatory preflight blocks packaging | Done (device witness 11-21) |
 | **P0** | REEF-06 / REEF-06a | [Reef and water](reef-and-water.md#reef-06--compose-one-reef-not-a-collage-of-props-top-visual-priority) | One reef, not a collage — CC0 boulder intake for the right wall | In progress (row 19 answered) |
-| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on eye merge | In progress — diagnosed class 1; repaint candidate FA07-R1 |
+| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on eye merge | PART-RESOLVED — route (1) yaw cap deployed + witnessed v0.25.31; route (2) sculpt decision on the filmstrips (row 20) |
 | **P1** | FISH-ART-05 / FLEET-01 | [Fish art](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins), [Palette](fleet-palette-and-species.md) | Direct-2D cutouts for deep-bodied species | In progress (APPROVALS 12) |
 | ~~P1~~ | SKIN-01 | [Palette](fleet-palette-and-species.md) | Re-author the 7 waiver species' v2 skins with authored shading depth | Done |
 | ~~P1~~ | TURN-03 | [Fish motion](fish-motion.md) | Turn2 fleet arc | Done |
@@ -60,7 +60,7 @@ change both in the same commit.
 | FISH-ART-04 | M0 | In progress — artifact clause priced | 17 | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Ready (M0 closed; route via row 12) | 12 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
-| FISH-ART-07 | M1 | In progress — diagnosed class 1; repaint candidate | — | Angelfish frontal face read: "cyclops" eye merge |
+| FISH-ART-07 | M1 | PART-RESOLVED — yaw cap deployed+witnessed v0.25.31 | 20 | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-MOVE-01 | M1 | In progress | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | In progress | 4 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |

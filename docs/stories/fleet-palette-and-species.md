@@ -79,8 +79,9 @@ flame angelfish SHIPPED 11-19 (CC BY anatomical-mask route, red-gap closer);
 the MAGENTA row: species PINNED (*C. longimanus*), film source adopted, and the
 direct-2D candidate BUILT + GATED 2026-11-20 (keyability fringe 0.0000,
 contract ALL PASS, pigment keep 112% ncc 0.91, eye-check PASS —
-`shots/direct2d/pink_maomao_candidate.png`); CANDIDATE ONLY, promotion is the
-human+device gate. DECISION-LOG 2026-11-20.
+`shots/direct2d/pink_maomao_candidate.png`); **CLOSED: promotion word given
+11-22 (row 15), PROMOTED `7440bc6` — 24th species, fleet roll ALL GREEN,
+shipped in v0.25.31 + device-witnessed 11-22.** DECISION-LOG 2026-11-20.
 Also open, roster-state not art: `spotfin` is held out of the active roster per
 the route decision but still ships a catalog row — a device-bytes ruling, not
 unilateral.
