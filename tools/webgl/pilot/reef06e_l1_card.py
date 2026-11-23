@@ -26,12 +26,13 @@ AUD_PATH = sys.argv[1] if len(sys.argv) > 1 else "/tmp/opencode/reef06e/contact_
 AUD2_PATH = sys.argv[2] if len(sys.argv) > 2 else "/tmp/opencode/reef06e/contact_audit_sandC2.json"
 OUT = Path(sys.argv[3] if len(sys.argv) > 3
            else "/tmp/opencode/reef06e/REEF-06e-L1-GROUNDING-zoom4x.png")
+CAND2_DIR = sys.argv[4] if len(sys.argv) > 4 else "/tmp/opencode/reef06e/sandC2"
 AUD = json.load(open(AUD_PATH))
 AUD2 = json.load(open(AUD2_PATH))
 SHIPPED = np.clip(compose("/tmp/opencode/reef06c/v2",
                           str(REPO / "images" / "scenery"), 137.0, 2),
                   0, 255).astype(np.uint8)
-C2 = np.clip(compose("/tmp/opencode/reef06e/sandC2",
+C2 = np.clip(compose(CAND2_DIR,
                      str(REPO / "images" / "scenery"), 137.0, 2),
              0, 255).astype(np.uint8)
 
@@ -65,7 +66,7 @@ zoom, pad, labelh = 4, 6, 20
 tiles = []
 for ri, (base, tag, data) in enumerate((
         (SHIPPED, "SHIPPED v0.25.31 (deployed bytes)", AUD),
-        (C2, "sandC2 candidate (scoped contact AO)", AUD2))):
+        (C2, f"{Path(CAND2_DIR).name} candidate (scoped contact AO)", AUD2))):
     cells = []
     for name, c in CROPS:
         crop = Image.fromarray(base[c[2]:c[3], c[0]:c[1]]).resize(

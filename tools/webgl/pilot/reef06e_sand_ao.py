@@ -22,6 +22,21 @@ Stages /tmp/opencode/reef06e/sandC2 (full layer set + this sand). The gate
 battery (floor_gate --cand, caustics_gate --dir, reef_density_probe
 --candidate) + the rim audit run after.
 
+REEF-06e-P ADDENDUM (2026-11-23, authorized promotion slice): sandC2 was
+ACCEPTED but the orchestrator required ONE b01-only residual seam pass to
+bring b01's rim (sandC2 +4.55 vs the +3.0 sticker law, 63% of edge columns)
+under threshold. Measured cause: at b01's rim pixels the pass-1 blend weight
+is already 1.0 (rim bytes == rebuilt bytes, med luma 115.13 on both), so the
+blend-to-rebuilt lever is spent. sandC3 = sandC2 + ONE additional pass of the
+SAME documented builder shadow field, painted ONLY inside b01's measured
+contact seam (open sand within SEAM_PX of the body's visible silhouette from
+the promoted id pass, under the same `more` condition). Accumulation uses the
+exact law form Layer.render applies (`col *= (1 - dark)`, linear space).
+AO2_K (below) is the single accumulation-strength constant, calibrated on the
+audit's own rim math with a K-sweep (K=0.40 -> b01 +0.85, wall p90 and r07
+bit-unchanged); the shadow FIELD, feather and scope rules are untouched.
+Stages /tmp/opencode/reef06e/sandC3 (identical layer set, only sand differs).
+
 usage: tools/fish-render/.venv/bin/python tools/webgl/pilot/reef06e_sand_ao.py
 """
 import json
@@ -39,16 +54,19 @@ SCEN = os.path.join(REPO, 'images', 'scenery')
 sys.path.insert(0, os.path.join(REPO, 'tools', 'fish-render', 'scenery'))
 import floor_gate as FG                        # noqa: E402
 import floor_rebuild as FR                     # noqa: E402
+import composed_reef as CR                     # noqa: E402
 
 W, H = 1280, 720
 V2 = '/tmp/opencode/reef06c/v2'
 PRE = '/tmp/opencode/reef06e/mid_reef_PRE.png'
 OUT = '/tmp/opencode/reef06e/sandC2'
+OUT3 = '/tmp/opencode/reef06e/sandC3'
 SEAM_PX = 18                                  # shadow skirt width (gaussian 9*2s)
+AO2_K = 0.40                                  # b01 seam 2nd-pass AO strength (see header)
 
 
-def screen(arr, x, y):
-    a = arr[:, :, 3] > 0.5 * 255
+def screen(arr, x, y, thr=0.5):
+    a = arr[:, :, 3] > thr * 255
     m = np.zeros((H, W), bool)
     hh, ww = min(a.shape[0], H - y), min(a.shape[1], W - x)
     m[y:y + hh, x:x + ww] = a[:hh, :ww]
@@ -61,7 +79,8 @@ def main():
     man = json.load(open(os.path.join(SCEN, 'manifest.json')))
     sy = man['layers']['sand_floor']['y']
     mx, my = man['layers']['mid_reef']['x'], man['layers']['mid_reef']['y']
-    new_mid = screen(np.asarray(Image.open(os.path.join(SCEN, 'mid_reef.png'))), mx, my)
+    mid_rgba = np.asarray(Image.open(os.path.join(SCEN, 'mid_reef.png')))
+    new_mid = screen(mid_rgba, mx, my)
     old_mid = screen(np.asarray(Image.open(PRE)), 37, 470)
     fg = np.zeros((H, W), bool)
     for nm in ('fg_left', 'fg_right'):
@@ -141,6 +160,50 @@ def main():
     print(json.dumps(res, indent=1))
     json.dump(res, open('/tmp/opencode/reef06e/sand_ao.json', 'w'), indent=1)
     print('staged -> %s' % OUT)
+
+    # ---- REEF-06e-P: sandC3 = sandC2 + b01-only residual seam pass --------
+    # Same shadow law, second accumulation pass, b01 seam band only (header).
+    idp = CR.decode_id(np.asarray(Image.open(os.path.join(OUT, 'reef_id.png')))
+                       .astype(np.uint8))
+    oids = [int(o['id']) for o in json.load(
+        open(os.path.join(OUT, 'hero_report.json')))['objects']
+        if o['name'] == 'mid_rock_b01']
+    assert len(oids) == 1, 'mid_rock_b01 id-pass lookup: %r' % oids
+    b01_vis = (idp == oids[0]) & screen(mid_rgba, mx, my, 10 / 255) & ~fg
+    dist_b01 = ndimage.distance_transform_edt(~b01_vis)
+    band = open_new & more & (dist_b01 <= SEAM_PX)
+    a2 = ndimage.gaussian_filter(band.astype(np.float32), 2.0)
+    a2 = np.clip(a2 / max(a2.max(), 1e-6), 0, 1) if band.any() else a2
+    extra = (AO2_K * a2 * dark_new)[sy:720, :][:cand.shape[0], :]
+
+    def apply_ao2(base, e):
+        lin = BS.srgb_to_lin(base.astype(np.float32) / 255.0)
+        lin[..., :3] *= (1.0 - e)[..., None]
+        c = np.round(BS.lin_to_srgb(np.clip(lin, 0, 1)) * 255.0
+                      ).astype(np.uint8)
+        c[..., 3] = base[..., 3]              # alpha untouched (masks unchanged)
+        return c
+
+    cand3 = apply_ao2(cand, extra)
+    os.makedirs(OUT3, exist_ok=True)
+    Image.fromarray(cand3, 'RGBA').save(os.path.join(OUT3, 'sand_floor.png'),
+                                         optimize=True)
+    for f in sorted(os.listdir(OUT)):         # byte-identical companion layers
+        if f != 'sand_floor.png':
+            shutil.copy2(os.path.join(OUT, f), os.path.join(OUT3, f))
+    changed3 = np.abs(cand3.astype(np.int16) - cand.astype(np.int16)).max(2) > 0
+    d3 = (cand3.astype(np.int16) - cand.astype(np.int16))[:, :, :3] \
+        @ np.array([0.2126, 0.7152, 0.0722])
+    res3 = dict(ao2_k=AO2_K, band_px=int(band.sum()),
+                changed_px_vs_sandC2=int(changed3.sum()),
+                delta_med_changed=round(float(np.median(d3[changed3])), 2)
+                if changed3.any() else None,
+                delta_min=float(d3.min()), delta_max=float(d3.max()))
+    cand3b = apply_ao2(cand, extra)           # determinism x2 (in-run)
+    res3['deterministic_x2'] = bool((cand3 == cand3b).all())
+    print(json.dumps(res3, indent=1))
+    json.dump(res3, open('/tmp/opencode/reef06e/sand_ao_c3.json', 'w'), indent=1)
+    print('staged -> %s' % OUT3)
     return 0
 
 

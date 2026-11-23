@@ -126,6 +126,7 @@
    "x": 421,
    "y": 613,
    "frame_offset": 0,
+   "rate": 0.96,
    "slot": "front_mid"
   },
   {
@@ -133,6 +134,7 @@
    "x": 483,
    "y": 619,
    "frame_offset": 5,
+   "rate": 1.045,
    "slot": "front_mid"
   },
   {
