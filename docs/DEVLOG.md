@@ -2081,3 +2081,55 @@ release, legacy holes deleted outright, sim-only witness + release grep
 guard); implementation dispatched. Nothing visible until the human's row-10
 substrate clause is satisfied — the whole slice is an engine bay, not a
 window.
+
+## 18ak. The round the instruments turned on their keepers
+
+A reboot had eaten two live lanes and their `/tmp` evidence; the recovery
+round produced the project's first zero-red `check_all --full` (17/17) — and
+every single step toward it came from a **keeper error**, not an asset error.
+Three times in one day the instrument was wrong while reporting correctly.
+
+The first was mine, twice. Rebuilding `film_registry.json` after the crash
+dropped 35 of 40 ids whose negatives were long-GC'd from `shots/` — the
+registry is a provenance **authority**, not a cache of one directory. The
+guard I wrote for that law then committed the same sin at the next level up:
+it carried `films` but silently dropped the top-level `archival_unavailable`
+section, and v1-parity's integrity law dutifully turned 108 lawful absences
+into false violations, failing five fleet species that were fine. The fleet
+gate caught the gate-fixer inside the hour (it works in both directions);
+the amended builder preserves every curated top-level section and refuses
+`--prune` without the literal `--confirm-drop` word. Lesson logged: *an
+authority has to be carried whole, or not at all.*
+
+The second keeper error had been shipping for weeks. The TANG-01 candidates
+were dispatched as "topology-red"; measurement says there is no topology
+defect — solid reads 72% in / **0% odd**, healthier than the shipped achilles
+loft it was supposed to replace. The faulting law was INK: the real
+achilles photo (dark orange/black, median lum 20) convicting itself because
+the species' floor-15 waiver was keyed to the **filename** `achilles_tang_v2`.
+Any new bake of the *right art* reads as the spotfin black-diffuse fault.
+The 3-way md5 proof (candidate GLB == v2 GLB == `achilles_tang_skin.png`)
+made the ruling clean: the waiver now follows the **pinned source bytes**,
+floor unchanged — a name-keyed exemption rots at every rename; a hash-keyed
+one follows the art it was written for. Brightening the fish to please the
+floor was rejected on the spot: that is how achilles swims as a literal
+yellow tang again — the art does not move to the instrument's mistake.
+
+REEF-06e finished as pure measurement: the re-run reproduced every
+crash-wiped headline number on bytes that re-bake byte-exact to deployed,
+and four levers came back with numbers instead of opinions — grounding AO
+accepted with one residual body still +4.55 over its +3 law (so one more
+scoped pass is owed, not a full re-bake and not a threshold shave); living
+light and night tint honest no-ops; sway shipping as two manifest rows and
+zero art bytes. Two lanes then went out under those verdicts (b01 seam pass
++ sha-minimal promotion; convict/yellow candidates through the proven
+headless chain, achilles byte-reproduction validating the pipeline first).
+
+And the round's quietest rule came from the humuhumu rescue the day before:
+the interim hand-patch for the dust islands was discarded even though it
+"looked fine", because the mirror convention differs per sheet class
+(whole-strip flip vs per-cell) and manual pixels can never be final bytes.
+Re-baking from the registered negatives under the canonical close law filled
+exactly the flagged islands — determinism x2, provenance chained. The gates
+that keep this honest only work because the law they encode keeps a history
+of being wrong; today added to it three times.
