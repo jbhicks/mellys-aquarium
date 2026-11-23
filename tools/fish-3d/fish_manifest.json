@@ -11,6 +11,9 @@
    ],
    "class": "3d-film",
    "filmed_ids": {
+    "S2bALTachilles": "diagnostic",
+    "S2bCTLachilles": "diagnostic",
+    "S2bachilles": "candidate",
     "achilles": "superseded",
     "achillesm1": "current",
     "achillesv24": "diagnostic"
@@ -325,6 +328,8 @@
    ],
    "class": "3d-film",
    "filmed_ids": {
+    "S2bconvict": "candidate",
+    "S2cconvict": "candidate",
     "convict": "superseded",
     "convictm1": "current",
     "convictv24": "diagnostic"
@@ -1742,6 +1747,7 @@
    ],
    "class": "3d-film",
    "filmed_ids": {
+    "S2byellow": "candidate",
     "yellow": "superseded",
     "yellowv24": "diagnostic",
     "ytsnoutv1": "current"
@@ -1819,7 +1825,7 @@
    }
   }
  },
- "generated": "2026-11-23T07:01:11+00:00",
+ "generated": "2026-11-23T18:53:25+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
