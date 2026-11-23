@@ -1,8 +1,133 @@
 {
- "generated": "2026-11-15 00:53:02",
+ "generated": "2026-11-23 00:50:44",
  "tool": "film_registry_build.py",
  "note": "provenance registry for the v1 parity law (v1_parity_check.py); re-run after every film round",
  "films": {
+  "anthiasv29": {
+   "negatives": [
+    {
+     "file": "B-turn-anthiasv29-f0.png",
+     "md5": "6298b0ddf8a4d89748374ad5d81c1bd8",
+     "bytes": 412327,
+     "mtime": "2026-11-20 16:39:20"
+    },
+    {
+     "file": "B-turn-anthiasv29-f1.png",
+     "md5": "5a45bb80b7deb7d7c48ab5dc18ebeb35",
+     "bytes": 325462,
+     "mtime": "2026-11-20 16:39:20"
+    },
+    {
+     "file": "B-turn-anthiasv29-f2.png",
+     "md5": "44c974a8a87b07196c4eb62497e81540",
+     "bytes": 209745,
+     "mtime": "2026-11-20 16:39:21"
+    }
+   ],
+   "species": "anthias",
+   "note": "zoned+welded re-film round 2026-11-21 - THE v0.25.29 v1 turn film",
+   "status": "current"
+  },
+  "humuhumub1": {
+   "negatives": [
+    {
+     "file": "B-turn-humuhumub1-f0.png",
+     "md5": "a21f21ec0c01dd7e83be170f4ab9b364",
+     "bytes": 781431,
+     "mtime": "2026-11-22 09:09:49"
+    },
+    {
+     "file": "B-turn-humuhumub1-f1.png",
+     "md5": "5d29173a0fc3d45ac63453ab63d992dd",
+     "bytes": 606289,
+     "mtime": "2026-11-22 09:09:50"
+    },
+    {
+     "file": "B-turn-humuhumub1-f2.png",
+     "md5": "c2f1630e3957d8ce9dd8f7a250a1b500",
+     "bytes": 331863,
+     "mtime": "2026-11-22 09:09:50"
+    }
+   ],
+   "species": "humuhumu",
+   "note": "HUMUHUMU-REFILM gait round 2026-11-22 (uBob 0.026->0.012, APPROVALS 16): v1 turn film of the round - turn POSE is bob-independent (driver uBob=0 law), cell follows the new swim bake geometry",
+   "status": "current"
+  },
+  "moorishv3": {
+   "negatives": [
+    {
+     "file": "B-turn-moorishv3-f0.png",
+     "md5": "6e38c56624b37b8aefde5f15a9fa6e13",
+     "bytes": 711736,
+     "mtime": "2026-11-20 21:36:34"
+    },
+    {
+     "file": "B-turn-moorishv3-f1.png",
+     "md5": "bc8a6da4329ece7857fb1bbd658b1617",
+     "bytes": 520103,
+     "mtime": "2026-11-20 21:36:35"
+    },
+    {
+     "file": "B-turn-moorishv3-f2.png",
+     "md5": "6e1515d1dc935c8a01857060f9606a4b",
+     "bytes": 358070,
+     "mtime": "2026-11-20 21:36:36"
+    }
+   ],
+   "species": "moorish_idol",
+   "note": "v3 face-skin re-film round 2026-11-21 (glb 2a47568c)",
+   "status": "current"
+  },
+  "puffer-can": {
+   "negatives": [
+    {
+     "file": "B-turn-puffer-can-f0.png",
+     "md5": "e72f0a549879d864fd98c58d8b4f9a50",
+     "bytes": 582799,
+     "mtime": "2026-11-12 22:59:22"
+    },
+    {
+     "file": "B-turn-puffer-can-f1.png",
+     "md5": "00db7cfbc1c7aa555f2e5a04523f4579",
+     "bytes": 455544,
+     "mtime": "2026-11-12 22:59:22"
+    },
+    {
+     "file": "B-turn-puffer-can-f2.png",
+     "md5": "6fe1ba92f21aba908728cac587f44a56",
+     "bytes": 290508,
+     "mtime": "2026-11-12 22:59:22"
+    }
+   ],
+   "species": null,
+   "note": "head-on canyon diagnostic",
+   "status": "diagnostic"
+  },
+  "puffer": {
+   "negatives": [
+    {
+     "file": "B-turn-puffer-f0.png",
+     "md5": "48b0a661b08a631cd31c56af6d708194",
+     "bytes": 545649,
+     "mtime": "2026-11-09 16:55:19"
+    },
+    {
+     "file": "B-turn-puffer-f1.png",
+     "md5": "2eb42e6f2a397d9fc0980b84525fcdd5",
+     "bytes": 423587,
+     "mtime": "2026-11-09 16:55:19"
+    },
+    {
+     "file": "B-turn-puffer-f2.png",
+     "md5": "f82fb0f09cddd6e17307047340c2d274",
+     "bytes": 272363,
+     "mtime": "2026-11-09 16:55:20"
+    }
+   ],
+   "species": "stripebelly_puffer",
+   "note": "2026-11-09 prod-era film; superseded by puffv25 (v0.25.25 stage (a) larger-cell round)",
+   "status": "superseded"
+  },
   "achilles-can": {
    "negatives": [
     {
@@ -528,56 +653,6 @@
    "note": "tone-sweep iteration film",
    "status": "diagnostic"
   },
-  "puffer-can": {
-   "negatives": [
-    {
-     "file": "B-turn-puffer-can-f0.png",
-     "md5": "e72f0a549879d864fd98c58d8b4f9a50",
-     "bytes": 582799,
-     "mtime": "2026-11-12 22:59:22"
-    },
-    {
-     "file": "B-turn-puffer-can-f1.png",
-     "md5": "00db7cfbc1c7aa555f2e5a04523f4579",
-     "bytes": 455544,
-     "mtime": "2026-11-12 22:59:22"
-    },
-    {
-     "file": "B-turn-puffer-can-f2.png",
-     "md5": "6fe1ba92f21aba908728cac587f44a56",
-     "bytes": 290508,
-     "mtime": "2026-11-12 22:59:22"
-    }
-   ],
-   "species": null,
-   "note": "head-on canyon diagnostic",
-   "status": "diagnostic"
-  },
-  "puffer": {
-   "negatives": [
-    {
-     "file": "B-turn-puffer-f0.png",
-     "md5": "48b0a661b08a631cd31c56af6d708194",
-     "bytes": 545649,
-     "mtime": "2026-11-09 16:55:19"
-    },
-    {
-     "file": "B-turn-puffer-f1.png",
-     "md5": "2eb42e6f2a397d9fc0980b84525fcdd5",
-     "bytes": 423587,
-     "mtime": "2026-11-09 16:55:19"
-    },
-    {
-     "file": "B-turn-puffer-f2.png",
-     "md5": "f82fb0f09cddd6e17307047340c2d274",
-     "bytes": 272363,
-     "mtime": "2026-11-09 16:55:20"
-    }
-   ],
-   "species": "stripebelly_puffer",
-   "note": "2026-11-09 prod-era film; superseded by puffv25 (v0.25.25 stage (a) larger-cell round)",
-   "status": "superseded"
-  },
   "puffv25": {
    "negatives": [
     {
@@ -952,78 +1027,6 @@
    "species": "yellow_tang",
    "note": "snoutv1 morph, legacy rig, 2026-11-14 - THE v0.25.22 film",
    "status": "current"
-  },
-  "anthiasv29": {
-   "negatives": [
-    {
-     "file": "B-turn-anthiasv29-f0.png",
-     "md5": "6298b0ddf8a4d89748374ad5d81c1bd8",
-     "bytes": 412327,
-     "mtime": "2026-11-20 16:39:20"
-    },
-    {
-     "file": "B-turn-anthiasv29-f1.png",
-     "md5": "5a45bb80b7deb7d7c48ab5dc18ebeb35",
-     "bytes": 325462,
-     "mtime": "2026-11-20 16:39:20"
-    },
-    {
-     "file": "B-turn-anthiasv29-f2.png",
-     "md5": "44c974a8a87b07196c4eb62497e81540",
-     "bytes": 209745,
-     "mtime": "2026-11-20 16:39:21"
-    }
-   ],
-   "species": "anthias",
-   "note": "zoned+welded re-film round 2026-11-21 - THE v0.25.29 v1 turn film",
-   "status": "current"
-  },
-  "moorishv3": {
-   "negatives": [
-    {
-     "file": "B-turn-moorishv3-f0.png",
-     "md5": "6e38c56624b37b8aefde5f15a9fa6e13",
-     "bytes": 711736,
-     "mtime": "2026-11-20 21:36:34"
-    },
-    {
-     "file": "B-turn-moorishv3-f1.png",
-     "md5": "bc8a6da4329ece7857fb1bbd658b1617",
-     "bytes": 520103,
-     "mtime": "2026-11-20 21:36:35"
-    },
-    {
-     "file": "B-turn-moorishv3-f2.png",
-     "md5": "6e1515d1dc935c8a01857060f9606a4b",
-     "bytes": 358070,
-     "mtime": "2026-11-20 21:36:36"
-    }
-   ],
-   "species": "moorish_idol",
-   "note": "v3 face-skin re-film round 2026-11-21 (glb 2a47568c)",
-   "status": "current"
-  },
-  "humuhumub1": {
-   "species": "humuhumu",
-   "note": "HUMUHUMU-REFILM gait round 2026-11-22 (uBob 0.026->0.012, APPROVALS 16): v1 turn film of the round - turn POSE is bob-independent (driver uBob=0 law), cell follows the new swim bake geometry",
-   "status": "current",
-   "negatives": [
-    {
-     "file": "B-turn-humuhumub1-f0.png",
-     "md5": "a21f21ec0c01dd7e83be170f4ab9b364",
-     "mtime": "2026-11-22 09:09:49"
-    },
-    {
-     "file": "B-turn-humuhumub1-f1.png",
-     "md5": "5d29173a0fc3d45ac63453ab63d992dd",
-     "mtime": "2026-11-22 09:09:50"
-    },
-    {
-     "file": "B-turn-humuhumub1-f2.png",
-     "md5": "c2f1630e3957d8ce9dd8f7a250a1b500",
-     "mtime": "2026-11-22 09:09:50"
-    }
-   ]
   }
  },
  "archival_unavailable": [

@@ -4525,3 +4525,19 @@ behavior was changed — measurement closed the lane.
   `FISH-ART-07`-style multi-hyphen ids, shows compact status badges, and hides
   Done rows behind a `[+] Done (n)` toggle. Verified: bun build OK, 36 rows
   (23 active/13 done), no failed entry in `/plugins`.
+- **Follow-up same day (registry guard IMPLEMENTED, with a self-caught bug):**
+  `film_registry_build.py` now carries every previously registered id forward
+  unchanged when its negatives are GC'd from shots/, prints the carry list,
+  and refuses `--prune` without the literal `--confirm-drop` word. The FIRST
+  version of the guard still lost one authority section: the registry's
+  top-level `archival_unavailable` list (108 curated entries declaring
+  legitimately-GC'd negatives) — dropping it flipped v1-parity's
+  registry-integrity law to 108 false "missing" violations and wrongly failed
+  5 fleet species. Caught by the fleet gate the same hour (the gate works,
+  including on the gate fixer): the builder now preserves ALL curated top-level
+  sections. Verified on the full chain: rebuild = 41 ids, archival section
+  intact, id set + every negative md5 identical to HEAD (only the tool's own
+  `bytes` field + timestamp differ); v1-parity FLEET ALL PASS, manifest OK.
+  Lesson logged: the registry is not just `films` — provenance authority also
+  lives in the top-level sections, and a "never drop silently" guard has to
+  cover them too.

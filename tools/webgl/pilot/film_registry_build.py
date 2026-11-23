@@ -11,11 +11,19 @@ Curated tables below map parsed id -> (species art stem, round note, status).
 status: 'current' = latest round that produced the promoted sheet;
         'diagnostic' = probe film, must NEVER be consumed by a promotion bake;
         'superseded' = older round, kept for history.
+
+CONTINUITY LAW (2026-11-23, incident HUMUHUMU-REFILM round): the registry is
+an AUTHORITY, not a cache of shots/. A rebuild must NEVER silently drop ids
+whose negatives were GC'd from shots/ - a naive rebuild 2026-11-22 dropped
+35 of 40 ids (restored from HEAD by hand). Rebuilds now carry every
+previously registered id forward unchanged; removal requires --prune, which
+refuses to run blind (prints the list, needs the literal word).
 """
 import glob
 import hashlib
 import json
 import os
+import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -114,10 +122,40 @@ for fid in films:
     films[fid].update(species=stem, note=note, status=status)
     films[fid]['negatives'].sort(key=lambda n: n['file'])
 
+# CONTINUITY LAW (see docstring): carry previously registered ids whose
+# negatives are gone from shots/ forward UNCHANGED; never drop silently.
+# Top-level curated sections (archival_unavailable/archival_note) are part of
+# the same authority: they declare GC'd negatives as INTENTIONALLY absent, and
+# v1_parity_check's registry-integrity law counts them instead of flagging
+# "missing". A rebuild that drops them turns 108 lawful absences into false
+# violations (caught by the fleet gate 2026-11-23, same hour as the guard).
+dropped = []
+PRIOR = {}
+if os.path.exists(OUT):
+    PRIOR = json.load(open(OUT))
+    prior = PRIOR.get('films', {})
+    carried = [f for f in prior if f not in films]
+    for fid in carried:
+        films[fid] = prior[fid]
+    if carried:
+        print('carried %d id(s) with GC-d negatives (unchanged): %s'
+              % (len(carried), ', '.join(sorted(carried))))
+    if '--prune' in sys.argv:
+        if '--confirm-drop' not in sys.argv:
+            raise SystemExit('--prune refuses to run blind: re-run with '
+                             '--confirm-drop after reviewing the ids above')
+        print('PRUNE: dropping %d id(s): %s' % (len(carried), ', '.join(sorted(carried))))
+        films = {f: films[f] for f in films if f not in carried}
+    elif carried:
+        print('(use --prune --confirm-drop to drop them for real)')
+
 reg = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'), 'tool': 'film_registry_build.py',
        'note': 'provenance registry for the v1 parity law (v1_parity_check.py); '
                're-run after every film round',
        'films': films}
+for k, v in PRIOR.items():          # curated top-level sections survive rebuilds
+    if k not in reg:
+        reg[k] = v
 json.dump(reg, open(OUT, 'w', encoding='utf-8', newline='\n'), indent=1)
 print('registry written:', OUT, len(films), 'ids,',
       sum(len(f['negatives']) for f in films.values()), 'negatives')
