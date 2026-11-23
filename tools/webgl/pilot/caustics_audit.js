@@ -53,16 +53,17 @@
       dPct: n ? Math.round(1000 * dd / n / (mean / n)) / 10 : 0,
       peakPct: n ? Math.round(100 * pk / Math.max(mean / n, 1)) : 0 });
   }
-  // -- 2. fish dapple: nearest validly-projected fish, body-luma window
-  let fish = null;
+  // -- 2. fish dapple: EVERY validly-projected fish body (up to 6), each with
+  // its window center's screen height so the per-fish delta can be judged
+  // against the sand band at the same depth. Was: nearest fish only - the
+  // single-sample caveat REEF-06e L2 (DECISION-LOG 2026-11-23), re-measured
+  // multi-sample the same day. fishD stays = nearest for backward compat.
   const cands = [...window.__fleet].sort((a, b) =>
     a.mesh.position.distanceTo(C.position) - b.mesh.position.distanceTo(C.position));
-  for (const f of cands) {
-    const q = f.mesh.position.clone().project(C);
-    if (q.z < 1 && q.x > -0.8 && q.x < 0.8 && q.y > -0.7 && q.y < 0.7) { fish = f; break; }
-  }
-  let fishD = null;
-  if (fish) {
+  const fishDs = [];
+  for (const fish of cands) {
+    const q0 = fish.mesh.position.clone().project(C);
+    if (!(q0.z < 1 && q0.x > -0.8 && q0.x < 0.8 && q0.y > -0.7 && q0.y < 0.7)) continue;
     const pA = fish.mesh.position.clone().add(new T.Vector3(fish.len * 0.35, 0.2, 0));
     const pB = fish.mesh.position.clone().add(new T.Vector3(-fish.len * 0.35, -0.2, 0));
     const [a, b] = [pA, pB].map(v => { const q = v.project(C);
@@ -76,9 +77,19 @@
       n++; mean += la; dd += Math.abs(la - lum(B, i));
       if (A[i] > 251 && A[i + 1] > 251 && A[i + 2] > 251) clip++;
     }
-    fishD = { id: fish.spec && fish.spec.id, px: n, meanL: n ? Math.round(mean / n) : 0,
-      dPct: n ? Math.round(1000 * dd / n / Math.max(mean / n, 1)) / 10 : 0, clipped: clip };
+    // NO fieldPct here: the `uField` A/B only reaches patchCausticField
+    // materials (rocks/corals); fish dapple rides the separate multiplicative
+    // uCaustic sampler (fish-shader.js). A fish fieldPct is instrument
+    // misapplication - it reads 0 no matter what the fish law does (found the
+    // hard way, REEF-06e L2 close-out 2026-11-23; see DECISION-LOG).
+    fishDs.push({ id: fish.spec && fish.spec.id, px: n,
+      meanL: n ? Math.round(mean / n) : 0,
+      dPct: n ? Math.round(1000 * dd / n / Math.max(mean / n, 1)) / 10 : 0,
+      clipped: clip, z: Math.round(fish.mesh.position.z * 10) / 10,
+      yPct: Math.round((y0 + y1) / 2 / H * 100) });
+    if (fishDs.length >= 6) break;
   }
+  const fishD = fishDs[0] || null;
   // -- 3. materials: wet fish vs matte coral
   const mats = { fish: [], coral: [] };
   for (const f of cands.slice(0, 3)) {
@@ -184,7 +195,7 @@
   const solids = {};
   for (const k of Object.keys(solidRows)) solids[k] = agg(solidRows[k]);
   uTime.value = t0; K.render(); window.pauseAll(false);
-  return { bands, fishD, mats, solids };
+  return { bands, fishD, fishDs, mats, solids };
 })().then(r => { window.__causticsAuditResult = r; });
 window.__causticsAudit = async () => {
   // poll until the IIFE above finishes (renders + probes take a few seconds)

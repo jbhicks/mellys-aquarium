@@ -4668,3 +4668,35 @@ behavior was changed — measurement closed the lane.
   editorial pointer (live state = CURRENT-STATE + BOARD + stories index) and
   item 6 states the LIFE arc facts (eel art promoted, LIFE-RUNTIME-PARK = lane
   K, moray rides LIFE-RUNTIME-PROMO). Duplicate item numbering fixed.
+- **REEF-06e L2 fish-carrier caveat CLOSED — law live, instrument lesson logged
+  (2026-11-23, orchestrator):** the promoted-bytes living-light audit carried one
+  honest caveat (a single fish sample read dPct 0.1 vs the 2.1% witness
+  calibration; "re-attest opportunistically"). Closed it with position-
+  independent evidence, and the close-out measured MY instrument before the law:
+  (a) 12 fish samples across two multi-sample runs — every validly-projected
+  fleet fish — all read temporal dPct 0-0.2% at frame heights yPct 36-55, i.e.
+  above the topmost sand band (58% -> 0.2%): consistent with the field taper,
+  but not attesting; (b) parked-fish probes (scene-only on my private :8095
+  instance, restored after): a near-sand park lands at yPct 58 — the fish's
+  natural cruising height is ABOVE the dapple, the near band measures the TOP of
+  the sand; only a FAR park (z -3) projects into the 4.9%-moving sand band;
+  (c) the decisive three-way A/B at that spot: swapping the fish-side `uCaustic`
+  texture itself real -> 1x1 white -> 1x1 black moves the fish-body window
+  white-vs-black 0.4% (binding LIVE on fish materials) while real-vs-black reads
+  0 (the fish sits in a near-black region of its OWN field sampler) — the law is
+  a 0.14-multiplicative on a diffuse term already deep in ambient+fog, so on a
+  dark flank (meanL 77) it is a fraction of the sand's additive law; 0.1% is the
+  law's honest size HERE, not a dead uniform; (d) byte-anchor: `fish-shader.js`
+  md5 unchanged since before the promotion arc and `git diff 35566f1..HEAD` on
+  fish-shader+water.js is EMPTY — nothing in REEF-06e-P could have damaged the
+  fish law. **Ruling: L2 stands as promoted (the promotion never touched the
+  fish sampler); the 2.1% calibration remains a valid high-field witness reading,
+  fleet-average fish dapple is 0-0.2% by law design, and the witness list keeps
+  its ✅ with the amplitude truth recorded.** Instrument law updated: the earlier
+  fish-side `fieldPct` readings were MISAPPLICATION — `uField` only reaches
+  `patchCausticField` materials (rocks/corals), never the fish's separate
+  multiplicative `uCaustic` sampler; a fish `fieldPct` reads 0 no matter what the
+  fish law does. Probe keeps the multi-sample `fishDs` array (it paid off) with
+  the fish fieldPct block REMOVED and that trap documented in the comment.
+  Evidence: shots/REEF-06e-L2-FISHD-multi{,2}.json, REEF-06e-L2-LOWFISH{,2}*.json,
+  REEF-06e-L2-FISHFIELD-ab.json, REEF-06e-L2-FISHTRI.json.
