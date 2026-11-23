@@ -46,6 +46,11 @@ The revndk arc stays closed (clean-room only).
   Screenshots for the human via `grab()` → shot server. **Verdict frames always
   reach the human as a clickable link on the review hub**
   (`http://<host>:8094/`, runbook §6) — never a bare path.
+- **Sign-offs are numbered VERIFY items** (human law 2026-11-23): every open
+  human verdict is a `VERIFY` entry in `tools/review_page.py` — numbered, badged on
+  its hub card, listed open-first on `/verify.html` with what-to-look-for steps.
+  When a verdict arrives, record it (dated, in the entry + APPROVALS/DECISION-LOG)
+  and CLEAR it from the verify page the same round; history stays on the cards.
 - **Every fish change passes `tools/webgl/pilot/fish_gate.py`** (the six-stage
   list, per-fault history, and calibration numbers live in `pilot/GATES.md`:
   GLB topology → axis → sheet facing → baked gait → zip contract → tone vs
