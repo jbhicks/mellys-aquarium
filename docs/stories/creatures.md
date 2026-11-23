@@ -62,7 +62,8 @@ Roku display size before the feature is enabled.
 
 **Priority/status:** M2 / moray art **ACCEPTED 2026-11-22 (human batch,
 APPROVALS row 14)** — SPLIT 2026-11-22 by plan gate: **LIFE-RUNTIME-PARK**
-(code + gates, executing now, eel-only data) then **LIFE-RUNTIME-PROMO**
+(code + gates, eel-only data; re-dispatched 2026-11-23 as BOARD row K after the
+crash audit proved the 11-22 lane landed zero bytes) then **LIFE-RUNTIME-PROMO**
 (moray bytes + catalog row + manifest_build prose together, gated on the
 fleet lane releasing package territory — zip-collision law; no moray catalog
 row before its bytes, else the new contract gate goes stale-red, which is the
