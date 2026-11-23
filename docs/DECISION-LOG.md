@@ -4916,3 +4916,10 @@ behavior was changed — measurement closed the lane.
   dist + sim zips rebuilt. Deployment stays a separate human act; note for tonight:
   the device runs v0.25.32 until the deploy word, which keeps the V-01 watching
   valid.
+- **Row 10 eel-substrate sweep EXECUTED by orchestrator web lane (2026-11-23).** Seven vetted
+refs (NOAA PD anchor + six Commons, licenses quoted on the shortlist sheet in
+tools/webgl/shots/ref/eel/): target-species H. hassi colony (CC BY-SA 4.0, VRTS ticket),
+genus contrast, hi-res texture, head anatomy, PD anchor, posture-only aquarium shot.
+Measured gaps recorded honestly: no NOAA/SI Hawaii/Indo-Pacific colony shot exists;
+raking-light sand-grain ref UNMET (proposed procedural grain); two plausible Commons
+uploads flagged suspected AI and excluded. VERIFY-05 asks the picks + grain call.

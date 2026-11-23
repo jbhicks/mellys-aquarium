@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("row10-eel-refs", "REEF-07 eel-substrate reference shortlist (orchestrator-mined, your pick) - 7 vetted refs with quoted licenses: NOAA public-domain anchor + six Commons candidates (CC BY/BY-SA), target-species H. hassi included",
+      "Pick which references feed the eel re-capture lane (VERIFY-05). Honest gaps, quoted on this card's source: no NOAA/SI-held Hawaii/Indo-Pacific COLONY shot exists (NOAA's only garden-eel holding is a Caribbean single eel; SI returned zero) - Commons CC covers the rest; raking-light grain texture is UNMET (all refs are mid-depth), so the grain law needs procedural grain or a separate macro ref; two perfect-looking Commons uploads were checked and flagged suspected AI-generated and excluded. A/B/C/D/E/F/G labels match the shortlist sheet.",
+      "shots/ref/eel/EEL-REF-shortlist.png",
+      "docs/APPROVALS.md row 10 (RE-OWNED hybrid), DECISION-LOG 8c7db80 rows 9+10 verdict"),
     ("pkg-33-pending", "v0.25.33 PACKAGE PENDING DEPLOY WORD - tang fleet (scan-geometry art) + rebuilt manifests",
       "Promotion + full-suite plumbing are green (check_all --full 19/19, zip-vs-tree 140/0, v1-parity ALL PASS). Deploying replaces v0.25.32 on the device, so the word should come AFTER tonight's V-01 watching (that verdict is about 32). Legends below are the promoted production bytes: tang rows changed, everything else is the standing fleet.",
       "shots/LEGEND-sheets-post-tang.png shots/LEGEND-turn2-post-tang.png",
@@ -315,6 +319,12 @@ VERIFY = [
      "title": "DEPLOY WORD v0.25.33 (tang fleet art on device)",
      "ask": "Reply 'deploy 33' when the package should go to Melly's Roku. Recommended AFTER the V-01 "
             "watching, since deploying replaces the build you are judging. Evidence: hub card pkg-33-pending."},
+    {"vid": "V-05", "card": "row10-eel-refs", "status": "open",
+     "title": "REEF-07 eel-substrate reference PICKS + grain-texture decision",
+     "ask": "Open the shortlist sheet on card row10-eel-refs and reply with (1) your picks A-G "
+           "(recommendation: C+A core, B composition, F anatomy; E as hi-res texture; G posture-only), "
+           "and (2) sand-grain law: procedural grain in the bake (recommended - no ref is raking-lit) "
+           "or defer grain and re-capture later."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
