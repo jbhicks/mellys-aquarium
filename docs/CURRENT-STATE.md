@@ -26,9 +26,13 @@
   L3 sway — ACCEPTED, 2 manifest rows only (5→9 distinct separations, t0
   byte-identical). L4 night tint — no-op. Report + 8 frames in
   `shots/REEF-06e-F-*`; hub card `reef06e-verdicts`.
-- **NEXT DISPATCH:** REEF-06e-P (b01 seam pass → sandC2 + sway-row promotion,
-  full battery + package, NO deploy) and TANG-01-S2a (convict + yellow `t01c1`
-  candidates, headless stages 1+2). Deploy queue unchanged (row 21): next
+- **LANES (cap 3, all slots live):** REEF-06e-P (I: b01 seam pass → sandC3
+  promotion + sway rows, full battery, no deploy), TANG-01-S2a (J: convict +
+  yellow `t01c1` candidates via the achilles-proven headless chain), and
+  LIFE-RUNTIME-PARK re-dispatch (K: the 11-22 crash had silently killed it
+  with ZERO bytes landed — tree audit 11-23; re-run under the same seven
+  rulings, flag stays false, sim-only witness). All three report into the
+  orchestrator review; candidates/evidence land under `shots/` per reboot law. Deploy queue unchanged (row 21): next
   gated package = REEF-06e-P payload + tang fleet + humuhumu re-film; device
   eye owed on in-cruise humuhumu + turn/dash/rest (FISH-MOVE-05).
 - **Suite:** quick `check_all` 11/11 green; `--full` **17/17 — zero reds for
