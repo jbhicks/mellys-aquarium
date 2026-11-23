@@ -31,6 +31,28 @@ SKINS = os.path.join(REPO, 'tools', 'fish-3d', 'build', 'skins')
 GLTF = os.path.join(REPO, 'tools', 'fish-3d', 'build', 'gltf')
 
 args = sys.argv[sys.argv.index('--') + 1:]
+
+# S2c geometry knob (orchestrator-approved 2026-11-23, rear-flank thick-scale):
+# --thick-scale F widens the loft cross-section (local X, the mirror/thickness
+# axis; exported file places it on Z) by factor F across a window of the
+# ink-census axis u: the fraction counted from the TAIL edge of the (right-
+# facing) swim sheet toward the nose (P2 frame; the identity_mark ink loss at
+# u 0.5-0.95 lives there). The loft places the nose at local y=0, so
+# u = 1 - (y - ymin)/(ymax - ymin). Default F=1.0: the wrapper is never
+# installed and the export is byte-identical (md5 inert-proof law).
+# --thick-window A B overrides the window bounds (tail->nose fraction).
+thick_scale = 1.0
+thick_window = (0.52, 0.92)
+pos = []
+i = 0
+while i < len(args):
+    if args[i] == '--thick-scale':
+        thick_scale = float(args[i + 1]); i += 2
+    elif args[i] == '--thick-window':
+        thick_window = (float(args[i + 1]), float(args[i + 2])); i += 3
+    else:
+        pos.append(args[i]); i += 1
+args = pos
 stem = args[0]
 out = args[1] if len(args) > 1 else os.path.join(GLTF, stem + '.glb')
 base = stem[:stem.index('_t01c1')]
@@ -60,6 +82,48 @@ import fish_cfg  # noqa: E402
 # spec table's runtime-weight _grid law, nose from the mask's declared nose.
 fish_cfg.SPECIES[stem] = dict(loft=True, src=base + '.jpg', thick=thick,
                               grid=grid, nose=nose)
+
+# The S2c knob itself: wrap the loft so the cross-section (local X, the
+# thickness/mirror axis) is widened by F across the approved window of the
+# nose-counted body fraction u (loft places the nose at local -Y: mask is
+# flipped so nose = column 0, and u = (y - ymin)/(ymax - ymin) counts nose
+# -> tail, the same frame as the identity_mark sheet census). Cosine taper
+# of half-width h at both window edges keeps the shell C1-smooth; with
+# F = 1.0 the wrapper is never installed and the export stays byte-identical.
+if thick_scale != 1.0:
+    import loft_body
+    _orig_build = loft_body.build
+
+    def _thick_build(sp, skin_path, cfg, _s=thick_scale, _win=thick_window):
+        ob = _orig_build(sp, skin_path, cfg)
+        a, b = _win
+        h = 0.06
+        n = len(ob.data.vertices)
+        P = np.empty(n * 3)
+        ob.data.vertices.foreach_get("co", P)
+        P = P.reshape(-1, 3)
+        ymin, ymax = P[:, 1].min(), P[:, 1].max()
+        # u in the APPROVED window frame: the identity_mark/sheet ink axis,
+        # counted from the TAIL edge of the (right-facing) swim sheet toward
+        # the nose. The loft places the nose at local y=0, so tail->nose is
+        # 1 - (y - ymin)/(ymax - ymin).
+        u = 1.0 - (P[:, 1] - ymin) / (ymax - ymin)
+        w = np.ones_like(u)
+        lo, hi = u < a, u > b
+        w[lo] = np.where(u[lo] > a - h,
+                         0.5 - 0.5 * np.cos(np.pi * np.clip(u[lo] - (a - h), 0, h) / h),
+                         0.0)
+        w[hi] = np.where(u[hi] < b + h,
+                         0.5 + 0.5 * np.cos(np.pi * np.clip(u[hi] - b, 0, h) / h),
+                         0.0)
+        P[:, 0] *= 1.0 + (_s - 1.0) * w
+        ob.data.vertices.foreach_set("co", P.ravel())
+        ob.data.update()
+        print("T01EXPORT thick-scale %.2f window %.2f-%.2f on %d verts"
+              % (_s, a, b, int((w > 0).sum())), flush=True)
+        return ob
+
+    loft_body.build = _thick_build
 
 os.environ['FISH_GLTF'] = '1'
 os.environ['FISH_GLTF_ONLY'] = '1'

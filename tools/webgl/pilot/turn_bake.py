@@ -48,6 +48,9 @@ FILMED = {  # bake id -> catalog art stem
     # filmed by shots/tang/S2b/scripts/s2b_film.py route-intercept; CANDIDATES ONLY,
     # promotion is a separate orchestrator act.
     'S2bachilles': 'achilles_tang', 'S2bconvict': 'convict_tang', 'S2byellow': 'yellow_tang',
+    # TANG-01-S2c candidate (t01c1_thk, rear-flank thick-scale): same chain, S2c
+    # negative ids. CANDIDATES ONLY.
+    'S2cconvict': 'convict_tang',
 }
 PAD = 10
 

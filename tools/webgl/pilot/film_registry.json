@@ -1926,6 +1926,205 @@
    "species": "achilles_tang",
    "note": "DIAGNOSTIC control: achilles_tang_m1.glb refilmed 2026-11-23 (cell 110x79 == shipped row, proves the shipped sheet generation)",
    "status": "diagnostic"
+  },
+  "S2cconvict": {
+   "negatives": [
+    {
+     "file": "B-pilot-S2cconvict-f0.png",
+     "md5": "857e00944b64a12aa44bdbccebae7087",
+     "bytes": 759014,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f1.png",
+     "md5": "abdd067a90bfb768519da5af09e39e6d",
+     "bytes": 763041,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f2.png",
+     "md5": "146e3b657f867af89a8c085b56547d9b",
+     "bytes": 767319,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f3.png",
+     "md5": "3db84319f1e1915e3616135851d71413",
+     "bytes": 772511,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f4.png",
+     "md5": "4c75c085819e6f0fb4a140cc3d484201",
+     "bytes": 779421,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f5.png",
+     "md5": "89f83c45d0917b0873f0cc41164d2106",
+     "bytes": 786925,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f6.png",
+     "md5": "04d3e4dde28e89f668d1b4c797b0d3fd",
+     "bytes": 793589,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f7.png",
+     "md5": "e7d4d62b946487baf290d68abd88280c",
+     "bytes": 799467,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f8.png",
+     "md5": "3d1fe7a6fa3c1b9a7e94d7ff66820fbe",
+     "bytes": 805057,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f9.png",
+     "md5": "793a65031b352d5d4799ed285b86df11",
+     "bytes": 810245,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f10.png",
+     "md5": "a13039bdd26b28527c84b1e59e7e5dab",
+     "bytes": 813354,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f11.png",
+     "md5": "4e931a818048706d9b4aa3716f18be9b",
+     "bytes": 815340,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f12.png",
+     "md5": "4e25f3587406db6ef309fe83e8645f18",
+     "bytes": 814717,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f13.png",
+     "md5": "097af74e7f4013b032545b6b3396a3a0",
+     "bytes": 811821,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f14.png",
+     "md5": "148bb04dbdd5f0e8eff5aaea39f4276a",
+     "bytes": 807051,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f15.png",
+     "md5": "db9fae5a70d2281d3901c7a53919483e",
+     "bytes": 801079,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f16.png",
+     "md5": "77c385837182826f6c6f4b636e20844c",
+     "bytes": 793034,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f17.png",
+     "md5": "56d9ca9c8ad2e5f835f248a28afa4f57",
+     "bytes": 786836,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f18.png",
+     "md5": "66cb4279ac722c41fa1f1e523a90918b",
+     "bytes": 779630,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f19.png",
+     "md5": "306392282cf022ea2daeda12a5052986",
+     "bytes": 772643,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f20.png",
+     "md5": "b8d16f4d0d33438ce28c52ae05a0057e",
+     "bytes": 765059,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f21.png",
+     "md5": "c24be339d0c752812daef3c8e4cb3a5d",
+     "bytes": 758449,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f22.png",
+     "md5": "46ca0aa46518e8caf1afcdd725aff63f",
+     "bytes": 754884,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-pilot-S2cconvict-f23.png",
+     "md5": "351a8369059324e8538446727f33150d",
+     "bytes": 755817,
+     "mtime": "2026-11-23 11:07:22"
+    },
+    {
+     "file": "B-turn-S2cconvict-f0.png",
+     "md5": "ebcea3a3b60202d130102ef7a576a1ae",
+     "bytes": 785052,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B-turn-S2cconvict-f1.png",
+     "md5": "a666ce4a74b1206a756172346f6c5027",
+     "bytes": 625629,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B-turn-S2cconvict-f2.png",
+     "md5": "2cf16b33f94e26f1c6f56141af429345",
+     "bytes": 411704,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B2-turn-S2cconvict-f0.png",
+     "md5": "439eec273ed7b911adfa9612721664c7",
+     "bytes": 803543,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B2-turn-S2cconvict-f1.png",
+     "md5": "c96cbdc8e82d27cdd6b73c94cfdae09b",
+     "bytes": 797043,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B2-turn-S2cconvict-f2.png",
+     "md5": "88fe8946e66d0e90f00f484ffe0d30ec",
+     "bytes": 712236,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B2-turn-S2cconvict-f3.png",
+     "md5": "d00b593ab32dac7d177d91753fb200f1",
+     "bytes": 541357,
+     "mtime": "2026-11-23 11:14:14"
+    },
+    {
+     "file": "B2-turn-S2cconvict-f4.png",
+     "md5": "a3512d1e259f06be1fe32ba9917eedb7",
+     "bytes": 397657,
+     "mtime": "2026-11-23 11:14:14"
+    }
+   ],
+   "species": "convict_tang",
+   "note": "TANG-01-S2c candidate film of convict_tang_t01c1_thk GLB (rear-flank thick-scale x1.6, window u 0.52-0.92 tail->nose) via route-intercept of the production bake URL (page/drivers unmodified); film runs wrote driver-name prefix S2bALTconvict (S2B_GLB override quirk) and the canonical S2cconvict ids are re-POSTs of those exact bytes to the shot sink (S2bALT files removed; determinism x2 archived in shots/tang/S2c/negs/); negatives md5 from the S2c/negs/ archives; sheets staged in shots/tang/S2c/sandbox/images/fish",
+   "status": "candidate"
   }
  },
  "archival_unavailable": [
