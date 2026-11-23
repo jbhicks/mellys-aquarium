@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("queen-frontal-plan", "FISH-ART-07 route 2 PLAN GATE APPROVED - queen frontal-face sculpt: measured 3-layer root cause (one painted eye shared by both head walls + asymmetric placement + ~11x oversized disc) - Option C (repaint + per-wall UV split, tang-script precedent) funded for execution",
+      "No verdict owed - informational. Orchestrator re-measured the lane's claims on its own instruments (fused 12-16 px centerline dark bars at cells 2-4, 1910-px single pupil island, embedded==standalone texture sha). Yaw cap (route 1, v0.25.31) STAYS shipped during this lane; retirement is a separate later slice gated on on-device witness.",
+      "shots/QUEEN-frontal-6x-fused.png shots/QUEEN-frontal-MEASURE.json",
+      "docs/APPROVALS.md row 20 (route 2 FUNDED), DECISION-LOG plan-approval entry below"),
     ("row10-eel-refs", "REEF-07 eel-substrate reference shortlist (orchestrator-mined, your pick) - 7 vetted refs with quoted licenses: NOAA public-domain anchor + six Commons candidates (CC BY/BY-SA), target-species H. hassi included",
       "Pick which references feed the eel re-capture lane (VERIFY-05). Honest gaps, quoted on this card's source: no NOAA/SI-held Hawaii/Indo-Pacific COLONY shot exists (NOAA's only garden-eel holding is a Caribbean single eel; SI returned zero) - Commons CC covers the rest; raking-light grain texture is UNMET (all refs are mid-depth), so the grain law needs procedural grain or a separate macro ref; two perfect-looking Commons uploads were checked and flagged suspected AI-generated and excluded. A/B/C/D/E/F/G labels match the shortlist sheet.",
       "shots/ref/eel/EEL-REF-shortlist.png",

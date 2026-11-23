@@ -4923,3 +4923,13 @@ genus contrast, hi-res texture, head anatomy, PD anchor, posture-only aquarium s
 Measured gaps recorded honestly: no NOAA/SI Hawaii/Indo-Pacific colony shot exists;
 raking-light sand-grain ref UNMET (proposed procedural grain); two plausible Commons
 uploads flagged suspected AI and excluded. VERIFY-05 asks the picks + grain call.
+- **Queen frontal-sculpt PLAN GATE APPROVED (2026-11-23, route 2 of row 20).** Lane returned
+a 3-layer measured root cause; orchestrator re-measured on own instruments and reproduced
+every headline (single 1910-px pupil island shared by both head walls via 1:1 silhouette UV;
+asymmetric wall centroids; ~11x disc scale; fused 12-16 px centerline dark bars at shipped
+turn2 cells 2-4; embedded==standalone texture sha 9bbc390b). Option **C** approved (photo-true
+repaint + second island + per-wall lateral re-anchor via one dated reproducible Blender
+script, candidate stem first, full-chain re-film); B rejected (breaks sheet-is-shader-export
+provenance law). Yaw cap stays shipped; its retirement is a separate later slice needing
+on-device witness. Execution lane dispatched with early-evidence gate (candidate GLB + nose-on
+strip before any fleet/film work) and the 2-attempt correction cap.
