@@ -4812,3 +4812,22 @@ behavior was changed — measurement closed the lane.
   cleared end-to-end on the six-stage chain; promotion = orchestrator act gated
   on the human's legend + f6-waiver review (cards tang-s2b-verdict +
   tang-s2c-ink-green; the S2c sheets are the promotion bytes for convict).**
+- **REEF-05R CLOSED as not-a-visible-defect (2026-11-23, orchestrator):** the
+  last live REEF-05 residue — fg_left "155 px bare sand run / sand-line 0.454"
+  (open since 11-16, labelled "art call") — was dispatched as a plan-gate lane
+  to re-attack it with the post-2026-11 tools (CC0 boulder family, grounded
+  06e-P floor). The lane's answer was better than art: MEASUREMENT. On the full
+  static composite (the C3 path = exactly what the channel draws), union reef
+  cover across the whole fg_left span is 1.000 with 0 px worst bare run; zero
+  gap between reef bottom and sand top at x129-283; and the same test on
+  pre-06d bytes also gives 0 — the per-layer 0.454 describes build_fg_l()
+  geometry, always invisible against bg_reef behind it. Orchestrator re-ran the
+  probe myself (numbers reproduce exactly) and eye-verified the composite crop
+  (shots/REEF05R-composite-left-x0-400.png: natural sand cove, no frame edge).
+  Record correction: the 11-16 "art call" framing was wrong — the rejected
+  flat-plate attempt was chasing a metric with no visible referent, and the
+  right answer was always "close", not "better art". No scenery bytes touched.
+  Side findings logged on BOARD (unowned tooling): determinism_check.py is stale
+  + unwired (mid-half drifted from composed bytes; floor-half 107k px vs sandC3
+  — needs re-pin or retirement), and the probe's candidate C3 leg is
+  uncalibrated post-06c/sandC3.

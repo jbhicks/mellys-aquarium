@@ -50,6 +50,10 @@
   rear-thickness export knob, frac 0.82, orchestrator re-measured 0.816; tang fleet
   now fully cleared on the six-stage chain — convict promotion bytes = S2c sheets;
   promotion gated on human legend/f6 review; hub card `tang-s2c-ink-green`).
+  N: REEF-05R plan-gate **CLOSED — NOT-A-VISIBLE-DEFECT** (composite union cover 1.000 /
+  0 px bare run, orchestrator re-measured + crop eye-verified; no art change; the
+  11-16 'art call' framing corrected; side findings for determinism_check.py +
+  probe C3-leg calibration on BOARD).
 - **Suite:** quick `check_all` 13/13 green (two creature gates wired);
   `--full` **17/17 — zero reds for the first time** (the last red was the
   TANG-01 stale-waiver verdict above).
