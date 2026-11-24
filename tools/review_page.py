@@ -259,7 +259,7 @@ CURATED = [
      "the decimal; the whole set is byte-deterministic across two passes (22/22 negatives). Two committed PROXY "
      "bars now miss on the NEW bytes (yellow bank pair-gap 9/8 px vs >=15; achilles steep_dive fill -23.2% vs "
      "+-20%) — both measured to be geometry of the correct new shell (the bars were calibrated on the rejected "
-     "loft art); arithmetic in the README, and the misses are NOT hidden from the gates' history. VERDICT 2026-11-24: RELEASE — fleet posture batch scheduled; proxy-bar re-derivation + ±16-rung call are its first two steps.",
+     "loft art); arithmetic in the README, and the misses are NOT hidden from the gates' history. SUB-RULING (a) DATA IN (2026-11-24): both bars re-derived on scan geometry (shots/lane-reports/posture-bars/PROPOSAL.md) — pair-gap becomes a separation-channel law (Δh/Δtop/Δθ), fill becomes true projected-AREA vs yaw-matched ref: 44/44 cells pass, and the new laws CONVICT the old loft pairs + a synthesized sign-lost bank + an 11% dorsal area loss the old bbox bar let through. Awaiting your pick when the batch opens: adopt, or keep current bars + documented misses. VERDICT 2026-11-24: RELEASE — fleet posture batch scheduled; proxy-bar re-derivation + ±16-rung call are its first two steps.",
      "shots/ROW8/ROW8_posture_yellow_tang.png shots/ROW8/ROW8_posture_achilles_tang.png shots/ROW8/ROW8_snout_ab_old_vs_new.png shots/ROW8/ROW8_bank_ab_old_vs_new.png shots/ROW8/README.md",
      "shots/ROW8/ROW8_metrics.json, docs/APPROVALS.md row 8, docs/DECISION-LOG.md 2026-11-20 (pilot PASS + hold) + 2026-11-24 (re-present)"),
     ("anthias-v2", "Anthias zoned tone PROMOTED — hue call CLOSED 11-22: violet KEPT (tank gate stays HELD)",

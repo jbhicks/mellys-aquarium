@@ -5187,3 +5187,22 @@ Law notes recorded this round:
    False, eye separation 1.31×/1.95× head row), with one honest caveat: at exactly 90° at device px the
    1.4-px pupils undersample the blob detector while the probe's declared metric still separates.
    Unlocked by tonight's TV cyclops read, not by V-08 alone.
+
+## 2026-11-24 — V-11(a) calibration data returned; three lane claims corrected; plugin v4
+
+Posture-bars analysis lane (read-only, from ROW8 bytes) delivered the sub-ruling (a) proposal: pair-gap
+= separation-channel law (foreshortening >=8 AND one of Δh/Δtop >=8 px or Δθ pair-differential >=2.0°,
+opposite-signed lean law), fill = true projected area vs yaw-matched refs. 44/44 shipped bytes pass;
+negative controls show it catches a sign-lost bank (old law caught it too — the separation channel is
+what lets a *narrower* geometric bar through safely) and an 11% dorsal area-loss that the old bbox-fill
+bar PASSed (bbox shrinks with the defect) — anti-relaxation evidence, both old-loft pairs convicted.
+No gate edited: the adopt/keep call rides the batch as the human's deferred sub-ruling; proposal +
+recomputable evidence on the fishmove02 card.
+
+Orchestrator re-measure caught three README overstatements (sn5/sn10 metric mix, "0 delta" tilt,
+undocumented per-rung catalog scale) — corrected in place on the README, recorded here; all core
+numbers recomputed clean, determinism reconfirmed.
+
+Sidebar v4 shipped (`5f1eea6`): NEEDS YOU queue from the registry with `unblocks:` chains, per-row vid,
+attention-first ordering, 60-s refresh tick; VERIFY-13 opened (the TV cyclops read was an unnumbered
+open verdict hiding inside signed V-08 — law: every open human verdict is numbered).
