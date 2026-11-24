@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Generate the human-review hub page (tools/review_page/index.html).
 
-Scans BOARD.md, docs/stories/*.md and docs/CURRENT-STATE.md for rows awaiting
-a human verdict/eye/word, merges them with the orchestrator-curated entries,
-resolves evidence files against the known shot/pilot dirs, and writes a
-phone-friendly static page. Re-run any time:  python3 tools/review_page.py
+Content source is STRUCTURED ONLY (VERIFY-registry law 2026-11-23, ROKU-06 half-1
+2026-11-24): the CARDS registry below + the VERIFY registry. The hub renders every
+pending human item from those two tables — nothing is phrase-mined out of prose
+anymore. A remnant phrase scanner survives as the PROSE LEFTOVER GUARD (see that
+section): it re-reads BOARD.md / CURRENT-STATE.md / docs/stories/*.md only to make
+sure no still-open human ask lives exclusively in prose; uncovered hits land in a
+loud section on the page and fail --check. Evidence files are resolved against the
+known shot/pilot dirs. Re-run any time:  python3 tools/review_page.py
 Served by tools/review_page/server.py (stdlib, :8083). No dependencies.
 """
 import datetime
@@ -27,12 +31,16 @@ ROUTES = [
 ]
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 
+# --- PROSE LEFTOVER GUARD inputs (see the PROSE_LEDGER section for the law) ---
+# These do NOT feed the page's card list. They feed prose_leftovers(), which only
+# checks whether prose "pending" phrases still hide asks that lack a VERIFY/CARDS
+# registry home. Changing PENDING changes what the guard can catch, nothing else.
 SCAN_FILES = [
     REPO / "tools/webgl/coord/BOARD.md",
     REPO / "docs/CURRENT-STATE.md",
 ] + sorted((REPO / "docs/stories").glob("*.md"))
 
-PENDING = [  # phrases marking a row as waiting on the human
+PENDING = [  # phrases marking a row as waiting on the human (guard-only)
     "human verdict pending", "human verdicts", "re-verdict pending", "verdicts pending",
     "awaiting the human", "awaits the human", "awaiting human", "pending the human",
     "needs the human word", "need the human word", "awaits the human word",
@@ -99,6 +107,11 @@ def clean_ask(line, pos):
 
 
 def scan_docs():
+    """GUARD-ONLY (see PROSE_LEDGER below): phrase-scan the prose docs for
+    lines that read as waiting on the human. Their output is never rendered as
+    hub cards; it is only reconciled against the VERIFY registry + CARDS so an
+    open ask cannot live in prose alone. The matched raw line is kept on each
+    entry so the guard can check it for a VERIFY-NN reference / ledger fragment."""
     entries, seen = [], set()
     for f in SCAN_FILES:
         heading = f.name
@@ -129,6 +142,7 @@ def scan_docs():
                     "ask": clean_ask(line, pos),
                     "evidence": resolve_evidence(line),
                     "src": f"{f.relative_to(REPO)}:{n}",
+                    "line": line,
                 })
                 break
     return entries
@@ -460,6 +474,96 @@ def vlabel(v):
     return "VERIFY-" + v["vid"].split("-")[1]
 
 
+# ---------------------------------------------------------------------------
+# PROSE LEFTOVER GUARD (ROKU-06 half 1, 2026-11-24). The hub page renders ONLY
+# from CARDS + VERIFY above — the old --with-scanned mode that merged phrase-mined
+# prose rows into the card queue was retired (nothing ran it; the generated page
+# had zero auto- entries). scan_docs() now exists for one job: proving that no
+# still-open human ask lives only in prose. Every line it finds must be covered:
+#   (1) the line itself cites a live verify id (VERIFY-NN / V-NN from VERIFY), or
+#   (2) PROSE_LEDGER has a fragment of the line pointing at its registry home.
+# An uncovered line shows up in the 🔈 PROSE LEFTOVERS section on index.html and
+# makes --check FAIL, until the orchestrator converts it into a VERIFY entry
+# (preferred — the registry is the single source of truth) or, if a registry item
+# already supersedes it, adds a ledger note naming that item. Never add a ledger
+# row silently: the note must cite the VERIFY id / card that really covers it.
+# ---------------------------------------------------------------------------
+PROSE_VID = re.compile(r"\b(?:VERIFY-\d+|V-\d\d)\b")
+
+PROSE_LEDGER = {  # lowercase fragment of the prose line -> superseded by
+    "film remaining species with the tang5-corrected":
+        "history (11-13 filming batch): fleet art arc closed via VERIFY-02 + cards tang-s2c-ink-green / pkg-33-pending",
+    "loft-species filming batch":
+        "card loft-turn (loft/turn loops ACCEPTED, closed 2026-11-22)",
+    "loft pancake fix batch done":
+        "card loft-turn (loft/turn loops ACCEPTED, closed 2026-11-22)",
+    "black pixels are a resampler artifact":
+        "cards tang-ink-ruling / tang-s2c-ink-green + VERIFY-02 (tang fleet promoted)",
+    "eye residual: authored skin yellow excess":
+        "history (11-12 tone residuals): fleet re-gated since, VERIFY-02 signed",
+    "final six: all green":
+        "VERIFY-02 signed + fleet legend cards (anthias-v2 / moorish-v3 / pink-maomao)",
+    "moorish face candidate":
+        "card moorish-v3 (v3 skin PROMOTED, approved 2026-11-16)",
+    "lobe containment measured":
+        "history (11-15 hero-lobe era): reef art arc closed via VERIFY-03 + card reef-to-device",
+    "lobe strict-containment variant":
+        "history (11-15 hero-lobe era): reef art arc closed via VERIFY-03 + card reef-to-device",
+    "direct-2d turn sheet + full gate on final bytes":
+        "direct-2d route promoted — cards pink-maomao / anthias-v2 / spotfin-audit",
+    "155 px bare stretch at the sand line":
+        "VERIFY-03 CLOSED (measured not-a-visible-defect) + card reef05r-closed",
+    "fish-collision proxies: closed measured":
+        "card device-oom (row 1 CLOSED 11-21); device eyes now VERIFY-12 / VERIFY-13",
+    "three shoulders measured, one rejected":
+        "same art-call class closed by VERIFY-03 + cards reef06e-verdicts / reef-to-device",
+    "still open in reef-05":
+        "VERIFY-03 CLOSED + card reef-to-device (REEF-06c/d shipped the replacements)",
+    "'art call' framing corrected":
+        "VERIFY-03 CLOSED + card reef05r-closed",
+    "fleet legend) awaits":
+        "history (11-18 pre-promotion state): fleet promoted, VERIFY-02 signed",
+    "call to refine/revert":
+        "card bob-vs-propulsion (humuhumu re-film executed) + VERIFY-01 signed",
+    "pending eye review of the paler 15%-flag sail":
+        "card achilles-sail CLOSED 2026-11-22 (sail KEPT, human batch)",
+    "nose-on fusion is geometric":
+        "cards fish-art07 / queen-r2-e2 (VERIFY-07 signed; device re-check open as VERIFY-13)",
+    "re-sculpt budget (2) are the human":
+        "queen arc registry: VERIFY-07 signed; device eye open as VERIFY-13",
+    "candidate eye review pending":
+        "VERIFY-07 signed (queen R3 evidence on card queen-r2-e2)",
+    "awaits the human eye gate on the pilot":
+        "VERIFY-11 signed (ROW 8 RELEASE) + card fishmove02",
+    "integration needs the human word":
+        "VERIFY-11 signed (ROW 8 RELEASE) + card fishmove02",
+    "changed and need the eye on hardware":
+        "open device eyes are VERIFY-12 (deploy 35) + card creatures-p-anchors (gated promo)",
+    "needs its own bake + the human":
+        "card moray-sheet (sheet ACCEPTED 11-22; bytes promo gated under LIFE-RUNTIME-PROMO)",
+    "device deployment still needs the human word":
+        "VERIFY-12 open (deploy word for v0.25.35)",
+    "rglob`-searching":
+        "meta: ROKU-06 story text describing this scanner itself — not a pending item",
+}
+
+
+def prose_leftovers():
+    """Prose-found pending lines whose open-ask status has no registry home.
+    Returns (leftovers, scanned_count)."""
+    ids = {v["vid"].upper() for v in VERIFY} | {vlabel(v) for v in VERIFY}
+    leftovers = []
+    scanned = scan_docs()
+    for e in scanned:
+        if any(m.group(0).upper() in ids for m in PROSE_VID.finditer(e["line"])):
+            continue
+        low = e["line"].lower()
+        if any(frag in low for frag in PROSE_LEDGER):
+            continue
+        leftovers.append(e)
+    return leftovers, len(scanned)
+
+
 def curated_entries():
     entries = []
     vopen = {v["card"]: v["vid"] for v in VERIFY if v["status"] == "open"}
@@ -487,10 +591,12 @@ h2{font-size:1.05em;margin:0 0 6px} .ask{margin:0 0 10px}
 .ev img{width:100%;border-radius:6px;border:1px solid #2a5a6b;display:block}
 .miss{font-size:.8em;color:#c9a15e;align-self:center}
 .py{font-family:ui-monospace,monospace;font-size:.85em;background:#0d242e;padding:2px 6px;border-radius:4px;color:#9fd3c2}
+article.leftover{border-color:#a34a39;background:#241318}
+article.leftover h2{color:#f0b4a4}
 """
 
 
-def render(entries):
+def render(entries, leftovers=()):
     arts = []
     for e in entries:
         ev = []
@@ -508,20 +614,38 @@ def render(entries):
             f'<div class="ev">{"".join(ev)}</div>'
             f'<div class="src">source: {html.escape(e["src"])}</div></article>')
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    # PROSE LEFTOVER GUARD section (see PROSE_LEDGER): only ever lists prose rows
+    # that lack a VERIFY/CARDS home. Empty list = guard ran and found nothing.
+    if leftovers:
+        guard = (f'<article class="leftover" id="prose-leftovers"><h2>🔈 PROSE LEFTOVERS — {len(leftovers)} '
+                 'prose line(s) look like they wait on you but have NO VERIFY/card registry entry</h2>'
+                 '<p class="ask">Per the VERIFY-registry law (2026-11-23) every open human ask lives in this '
+                 'page\u2019s structured registries. These were phrase-mined from prose anyway \u2014 flag them to the '
+                 'orchestrator to convert into VERIFY entries (or retire the prose wording).</p>')
+        for e in leftovers:
+            guard += (f'<p><b>{html.escape(e["title"])}</b><br>{html.escape(e["ask"])}'
+                      f'<br><span class="src">guard source: {html.escape(e["src"])} \u2014 '
+                      'not a registry card</span></p>')
+        guard += "</article>"
+        gmeta = f' · <a href="#prose-leftovers">🔈 prose-guard: {len(leftovers)} UNCOVERED line(s)</a>'
+    else:
+        guard = ""
+        gmeta = " · 🛡 prose-guard: every prose pending-line maps to a VERIFY/card entry"
     return f"""<!doctype html><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Human review hub</title><style>{CSS}</style>
 <main><h1>🐠 Needs Joshua's eyes</h1>
 <p class="meta">{len(entries)} open review items · <a href="/verify.html">assets to verify →</a> · generated {now} · re-run
-<span class="py">python3 tools/review_page.py</span></p>
-{"".join(arts)}</main>"""
+<span class="py">python3 tools/review_page.py</span>{gmeta}</p>
+{"".join(arts)}{guard}</main>"""
 
 
-def check(entries):
+def check(entries, leftovers=()):
     """--check: the hub is an instrument (lesson of 2026-11-22: the resolver
     silently dropped subdir thumbnails and 5 verdict cards asked for human eyes
     with ZERO images). Fail if any card has no resolvable IMAGE evidence, or
-    names evidence tokens that don't resolve. Exit 1 on any finding."""
+    names evidence tokens that don't resolve, or the prose guard finds a pending
+    line with no VERIFY/CARDS home. Exit 1 on any finding."""
     bad = 0
     for e in entries:
         ok = [u for u, good in e["evidence"] if good]
@@ -534,22 +658,32 @@ def check(entries):
         if not has_img:
             bad += 1
             print(f"NO IMAGE   {e['id']}: {e['title'][:70]}")
+    for e in leftovers:  # prose pending-line without a registry home (guard law)
+        bad += 1
+        print(f"LEFTOVER   {e['src']}: {e['title'][:70]}")
     print(f"review_page --check: {'FAIL ' + str(bad) + ' finding(s)' if bad else 'PASS'} "
-          f"({len(entries)} cards)")
+          f"({len(entries)} cards, prose-guard {len(leftovers)} uncovered)")
     return 1 if bad else 0
 
 
 def main():
     cur = curated_entries()
-    # human verdict 2026-11-20: BOARD one-liners read as empty cards; queue only.
-    entries = cur if "--with-scanned" not in sys.argv else cur + scan_docs()[:20]
+    # ROKU-06 half 1 (2026-11-24): prose rows are NO LONGER merged into the card
+    # queue (the old --with-scanned mode had zero callers and its output was never
+    # in the generated page). scan_docs only feeds the leftover guard below.
+    if "--with-scanned" in sys.argv:
+        print("note: --with-scanned was retired; prose scans now only feed the "
+              "PROSE LEFTOVERS guard (page + --check fail if it finds uncovered lines)")
+    leftovers, scanned = prose_leftovers()
     if "--check" in sys.argv:
-        return check(entries)
+        return check(cur, leftovers)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(render(entries), encoding="utf8")
-    (OUT.parent / "verify.html").write_text(build_verify(entries), encoding="utf8")
-    print(f"wrote {OUT.relative_to(REPO)}: {len(entries)} entries + verify.html")
-    for e in entries:
+    OUT.write_text(render(cur, leftovers), encoding="utf8")
+    (OUT.parent / "verify.html").write_text(build_verify(cur), encoding="utf8")
+    print(f"wrote {OUT.relative_to(REPO)}: {len(cur)} entries + verify.html")
+    print(f"prose-guard: {scanned} prose pending-line(s) scanned, {len(leftovers)} uncovered "
+          f"by VERIFY/CARDS {'— see the PROSE LEFTOVERS section' if leftovers else '(guard clean)'}")
+    for e in cur:
         print(" -", e["title"])
     return 0
 
