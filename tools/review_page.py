@@ -159,7 +159,7 @@ CURATED = [
       "shots/PALETTE-AB/README.md /tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
     ("pkg-35-pending", "v0.25.35 PACKAGE PENDING DEPLOY WORD - REEF-07 promoted substrate (raked sand floor, 4-burrow anchors)",
       "VERIFY-10 promotion bytes: sand_floor 4cf87f02 (was 43f7f95d), creature manifest 57e1bfdf (spacing 160/4). "
-      "PACKAGED + WITNESSED 2026-11-24: build 35 zip md5 47be1dc7 (zip-vs-tree byte-identical on both promoted files), explicit battery green: floor_gate, creature_gate, density shadow-half PASS (0 convicted), check_all quick 13/13. Copy mirrored at shots/lane-reports/build35-witnessed.zip. Creature fleet ships dark-on (creature_gate pins the flag). Evidence: REEF07 card frames + the shadow-half "
+      "PACKAGED + WITNESSED 2026-11-24: build 35 zip md5 1342dd46 (was 47be1dc7, re-baselined by the same-day packaging determinism fix; channel content unchanged) (zip-vs-tree byte-identical on both promoted files), explicit battery green: floor_gate, creature_gate, density shadow-half PASS (0 convicted), check_all quick 13/13. Copy mirrored at shots/lane-reports/build35-witnessed.zip. Creature fleet ships dark-on (creature_gate pins the flag). Evidence: REEF07 card frames + the shadow-half "
       "redesign's real verdict (candidate floor = shadow PASS, 0 convicted).",
       "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07-S2-candidate-sand_floor.png",
       "docs/DECISION-LOG.md 2026-11-24 REEF-07 promotion + packaging incident entries"),

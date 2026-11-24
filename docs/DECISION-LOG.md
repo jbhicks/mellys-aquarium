@@ -5175,6 +5175,10 @@ Law notes recorded this round:
 2. **Tooling debt (open):** `package.py` zip output is not byte-reproducible across trees/runs (timestamp
    + entry-order noise), so cross-tree zip md5 equality cannot be asserted — content md5s must be, and
    now are, the witness contract. Follow-up slice.
+   RESOLVED same evening: package.py deterministic (sorted entries, ZIP-epoch stamps, pinned
+   attrs + level); two real builds + two divergent-mtime trees md5-identical (`1342dd46`, orchestrator
+   re-measured); selftest wired into check_all (quick now 14/14). Canonical build-35 zip md5
+   re-baselined 47be1dc7 -> 1342dd46 (content identical — floor 4cf87f02, manifest 57e1bfdf).
 3. **Cap-slice plan gate returned** (`/tmp/opencode/cap-slice/PLAN.md`, mirrored to
    `shots/lane-reports/cap-slice-PLAN.md`): retirement is a PURE RUNTIME change — `source/main.brs`
    L822 `queen_angelfish -> 45.0` deleted (mechanism stays, provably inert); the ±31.5° BANK clamp at
