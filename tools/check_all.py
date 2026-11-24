@@ -48,6 +48,9 @@ QUICK = [
     # FISH-ART-01: the asset manifest must be current and every recorded file must resolve
     ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py"], 120),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
+    # PKG-determinism (incident 2026-11-24: same content, different zip md5 across trees made the
+    # v34 witness ambiguous). In-memory only — writes nothing, cannot re-bake dist (packaging law).
+    ("pkg-determinism", [PY, "tools/package.py", "--selftest-deterministic"], 120),
     # LIFE-RUNTIME-PARK: generated burrow anchors must survive every scenery
     # change, and the parked creature fleet must stay parked in shipped bytes
     ("creature-anchors", [PY, "tools/fish-render/scenery/creature_anchors.py", "--check"], 300),
