@@ -13,6 +13,36 @@ type Story = {
   title: string
   short: string
   done: boolean
+  verifies: string[]
+}
+
+// Text scan finds ids in prose too; explicit `stories:` tags in the VERIFY
+// registry are merged on top of it (review_page.py, law 2026-11-23).
+const VERIFY_ID = /V-\d+/
+const STORIES_TAG = /"stories":\s*\[([^\]]*)\]/
+const OPEN_MARK = /"status":\s*"open"/
+const TOKEN = /\b[A-Z]+(?:-[A-Z]+)*-\d+[A-Za-z]?\b/g
+
+/** Open VERIFY items per story id, read from the hub registry (single source
+ * of truth stays in tools/review_page.py; the plugin never duplicates data). */
+function parseVerifies(dir: string, storyIDs: Set<string>): Map<string, string[]> {
+  const file = path.join(dir, "tools", "review_page.py")
+  const out = new Map<string, string[]>()
+  if (!fs.existsSync(file)) return out
+  const text = fs.readFileSync(file, "utf8")
+  for (const chunk of text.split('"vid":').slice(1)) {
+    if (!OPEN_MARK.test(chunk)) continue
+    const vid = chunk.match(VERIFY_ID)?.[0]
+    if (!vid) continue
+    const ids = new Set<string>()
+    for (const m of chunk.match(STORIES_TAG)?.[1]?.matchAll(TOKEN) ?? []) ids.add(m[0])
+    for (const m of chunk.matchAll(TOKEN)) ids.add(m[0])
+    for (const id of ids) {
+      if (!storyIDs.has(id)) continue
+      out.set(id, [...(out.get(id) ?? []), vid])
+    }
+  }
+  return out
 }
 
 // Longest-prefix match: FISH-ART-07 must not be mistaken for a bare FISH id.
@@ -92,8 +122,11 @@ function parseStories(dir: string): Story[] {
       title: cells[col.title] ?? "",
       short: bits.short,
       done: bits.done,
+      verifies: [],
     })
   }
+  const flags = parseVerifies(dir, new Set(stories.map((s) => s.id)))
+  for (const s of stories) s.verifies = flags.get(s.id) ?? []
   return stories
 }
 
@@ -106,6 +139,19 @@ function statusColor(status: string, theme: any): string {
   if (s.includes("verification")) return theme?.semantic?.info ?? "#79c0ff"
   if (s.includes("deferred")) return theme?.text?.muted ?? "#8b949e"
   return theme?.text?.base ?? "#c9d1d9"
+}
+
+/** One colored glyph instead of a text badge: shape carries the state, color
+ * reinforces it (shape+color, never color alone). */
+function statusIcon(status: string): string {
+  const s = status.toLowerCase()
+  if (s.startsWith("done")) return "●"
+  if (s.includes("ready")) return "◉"
+  if (s.includes("in progress")) return "◐"
+  if (s.includes("blocked")) return "✕"
+  if (s.includes("verification")) return "◈"
+  if (s.includes("deferred")) return "○"
+  return "●"
 }
 
 function StoryPopup(props: {
@@ -151,6 +197,7 @@ function RoadmapPanel(props: {
 
   const active = createMemo(() => props.stories.filter((s) => !s.done))
   const done = createMemo(() => props.stories.filter((s) => s.done))
+  const flagged = createMemo(() => props.stories.filter((s) => !s.done && s.verifies.length > 0))
   const muted = () => props.theme?.text?.muted ?? "#8b949e"
   const base = () => props.theme?.text?.base ?? "#c9d1d9"
 
@@ -194,16 +241,24 @@ function RoadmapPanel(props: {
       }}
     >
       <text width={12} wrapMode="none" fg={muted()}>{story.id}</text>
-      <text width={6} wrapMode="none" fg={statusColor(story.status, props.theme)}>
-        {story.short}
+      <text width={2} wrapMode="none" fg={statusColor(story.status, props.theme)}>
+        {statusIcon(story.status)}
       </text>
-      <text flexGrow={1} wrapMode="none" fg={titleFg}>{clip(story.title, 22)}</text>
+      <text width={2} wrapMode="none" fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
+        {story.verifies.length > 0 ? "⚑" : ""}
+      </text>
+      <text flexGrow={1} wrapMode="none" fg={titleFg}>{clip(story.title, 26)}</text>
     </box>
   )
 
   return (
     <box flexDirection="column">
-      <text bold wrapMode="none" fg={base()}>Roadmap {active().length}/{done().length}</text>
+      <text bold wrapMode="none" fg={base()}>
+        Roadmap {active().length}/{done().length}
+        <text fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
+          {flagged().length > 0 ? `  ⚑${flagged().length}` : ""}
+        </text>
+      </text>
 
       <box flexDirection="column">
         <For each={active()}>{(story) => row(story, base())}</For>
@@ -258,12 +313,58 @@ function StoriesSlot(props: { sessionID?: string }) {
   )
 }
 
+/**
+ * Auto-clear the sidebar agent list: finished subagent sessions (anything with
+ * a parent) archive themselves after a grace window, so the list shows today's
+ * lanes, not every lane since the repo began. Archive is reversible
+ * (PATCH archived:false) and follow-ups still reach the session — this only
+ * clears the VIEW, never the history. Tune with GRACE_MIN.
+ */
+const GRACE_MIN = 30
+const SWEEP_SEC = 300
+
+function laneAutoClear(context: any): () => void {
+  const archived = new Set<string>() // per-TUI-run memory; the API no-ops anyway
+  const sweep = async () => {
+    try {
+      const sessions: any[] = context.data.session.list() ?? []
+      const cutoff = Date.now() - GRACE_MIN * 60_000
+      for (const s of sessions) {
+        if (!s?.parentID || !s?.time?.idle) continue
+        if (s.time.idle > cutoff) continue
+        const dir = s.location?.directory ?? s.directory
+        if (dir && path.resolve(dir) !== REPO) continue
+        if (archived.has(s.id)) continue
+        try {
+          await context.client.session.update({ sessionID: s.id, archived: true })
+          archived.add(s.id)
+        } catch (err) {
+          console.warn("[roadmap] lane archive failed:", s.id, err)
+        }
+      }
+    } catch (err) {
+      console.warn("[roadmap] lane sweep failed:", err)
+    }
+  }
+  const first = setTimeout(sweep, 5_000)
+  const timer = setInterval(sweep, SWEEP_SEC * 1000)
+  return () => {
+    clearTimeout(first)
+    clearInterval(timer)
+  }
+}
+
 export default Plugin.define({
   id: "aquarium.roadmap.tui",
   setup(context) {
-    return context.ui.slot({
+    const stopAutoClear = laneAutoClear(context)
+    const slot = context.ui.slot({
       prepend: "sidebar.content",
       render: ({ sessionID }) => <StoriesSlot sessionID={sessionID} />,
     })
+    return () => {
+      stopAutoClear()
+      if (typeof slot === "function") slot()
+    }
   },
 })

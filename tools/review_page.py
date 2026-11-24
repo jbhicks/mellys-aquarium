@@ -383,12 +383,12 @@ VERIFY = [
            "(name what reads wrong), or hold. The 45-degree yaw cap stays shipped regardless.",
      "signed": "PROMOTE 2026-11-23: queen face-fix goes to production bytes (registry flip + manifest + package); yaw cap stays shipped; retirement = separate later slice; deploy separately gated."},
     {"vid": "V-08", "card": "pkg-34-pending", "status": "open",
-     "title": "DEPLOY WORD v0.25.34 (queen face fix on device)",
+"stories": ["FISH-ART-07"], "title": "DEPLOY WORD v0.25.34 (queen face fix on device)",
      "ask": "Reply 'deploy 34' when the queen face-fix package should go to Melly's Roku. It also "
            "contains the already-signed tang art (33 shipped first, so this is the queen delta). "
            "After deploy: eyes on nose-on turns - the cyclops should be gone."},
     {"vid": "V-09", "card": "palette-ab", "status": "open",
-     "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
+"stories": ["REEF-04"], "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
      "ask": "Round-1 pairs on this card + round-2 what-ifs on card `palette-ab2` (ship left, candidate right; all pixel-registered, zero clips) — answer "
             "per delta: (1) uTop violet -> pale green? reverses the PSYCHE pass. (2) warm sand tint? (dapple "
             "witness number re-baselines if yes; fleet legend gate owed). (3) shafts x2.4? supersedes the "
@@ -397,7 +397,7 @@ VERIFY = [
             "put 4-5 columns on-frame. (5) fog line ~0x6e98ad + uMid!=uLow reading of law #2? No repo bytes "
             "moved; water.js md5 byte-identical throughout."},
     {"vid": "V-10", "card": "reef07-eelsub", "status": "open",
-     "title": "REEF-07 SUBSTRATE VERDICT (promote / correct / hold)",
+"stories": ["REEF-07", "LIFE-01"], "title": "REEF-07 SUBSTRATE VERDICT (promote / correct / hold)",
      "ask": "(1) 3x colony crop: does the procedural grain read as raked sand at display size (your "
             "grain ruling 2026-11-23), or too busy? (2) A/B full floor + delta map: anything reading as "
             "speckle/dots? (3) the 4-burrow colony (374/536/692/854) vs your picked refs' spacing. If "
