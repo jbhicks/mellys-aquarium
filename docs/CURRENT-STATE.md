@@ -78,7 +78,8 @@
   branches). Hub: http://192.168.1.49:8094/ — all cards re-titled to match the
   verdicts; evidence-resolver bug fixed (subdir thumbnails had silently dropped
   from 5 verdict cards).
-- **Device: v0.25.32 — DEPLOYED + WITNESSED 2026-11-23 (row-21 second
+- **Device: v0.25.33 — DEPLOYED + WITNESSED 2026-11-23 (VERIFY-04 word; tang fleet art live;
+  identity MATCH, boot line v0.25.33, fps 59.8). Prior: v0.25.32 — deployed + witnessed 2026-11-23 (row-21 second
   package).** `check_all --deploy` **16/16** green (two creature gates +
   deterministic double-package identity), install MATCH (18,262,181 B, md5
   `1675ba05…`), witnessed `<screensaver> id=dev v0.25.32: Aquarium` RUNNING,

@@ -330,10 +330,11 @@ VERIFY = [
      "title": "Tang fleet legend + f6 waiver -> promotion sign-off",
      "signed": "SIGNED OFF + EXECUTED 2026-11-23: 'Both look right - promote'. 18 sheets promoted "
                "(5e21846), attestations merged, all gates green (5B) - full record in DECISION-LOG."},
-    {"vid": "V-04", "card": "pkg-33-pending", "status": "open",
+    {"vid": "V-04", "card": "pkg-33-pending", "status": "signed",
      "title": "DEPLOY WORD v0.25.33 (tang fleet art on device)",
      "ask": "Reply 'deploy 33' when the package should go to Melly's Roku. Recommended AFTER the V-01 "
-            "watching, since deploying replaces the build you are judging. Evidence: hub card pkg-33-pending."},
+            "watching, since deploying replaces the build you are judging. Evidence: hub card pkg-33-pending.",
+     "signed": "DEPLOY WORD GIVEN + EXECUTED 2026-11-23: v0.25.33 (tang fleet art) installed md5-identical, identity MATCH, boot line v0.25.33 start, fps 59.8, uptime advancing - VERIFIED."},
     {"vid": "V-05", "card": "row10-eel-refs", "status": "open",
      "title": "REEF-07 eel-substrate reference PICKS + grain-texture decision",
      "ask": "Open the shortlist sheet on card row10-eel-refs and reply with (1) your picks A-G "

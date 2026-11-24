@@ -4968,3 +4968,8 @@ GIF + TV), FISH-MOVE-05 turn/dash/rest PASS (TV). QUEEN NOSE-ON FAIL — "a bit 
 persists despite the shipped 45-deg yaw cap. Recorded as device evidence on VERIFY-07 (route-2
 face-fix candidate, already gate-green). The cap alone is now measured insufficient on device;
 cap retirement is blocked until the art fix ships.
+- **VERIFY-04 DEPLOY WORD -> v0.25.33 DEPLOYED + WITNESSED 2026-11-23.** md5-identical install,
+identity MATCH, boot line `v0.25.33 start`, fps 59.8, uptime advancing. Tang fleet art (scan-
+geometry achilles/yellow/convict, VERIFY-02 promotion) now on the device. Note the first
+observe pass saw only a dead instance's frozen BACKLOG replay - re-ran after the idle-start
+landed; witness law did its job.
