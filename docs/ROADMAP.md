@@ -120,7 +120,7 @@ blockers and operational debt:
    `tools/fish-render/scenery/determinism_check.py` (exit 0, of its day) and the corrected
    `RESCENE-PROCEDURE.md` — retired 2026-11-23: once the shipped layers became 3D-composed
    (REEF-06), identity is proven at the bake slice (x2-md5) plus the promotion md5
-   anchors (mid_reef `717be515`, sand_floor `43f7f95d`).
+   anchors (mid_reef `717be515`, sand_floor `4cf87f02` (RE-promoted 2026-11-24, VERIFY-10 raking grain; prior anchor 43f7f95d)).
    **`v0.25.27` (lobe coral) is unblocked.**
    *(Tracked in [Reef and water](stories/reef-and-water.md) — REEF-02)*
 3. **Direct-2D cutouts for deep-bodied species (Spotfin balloon defect) [P1]:**

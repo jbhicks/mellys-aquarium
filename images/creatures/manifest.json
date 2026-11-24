@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/fish-render/scenery/creature_anchors.py --write",
- "law": "burrow mouth on shipped sand material with >= 24 px of open sand below the reef foot; zero foreground (higher-z) coverage of the extended silhouette; reef material behind <= 60% of the body; silhouette inside the frame; colony members 76 px apart on one level. Measured at 720p design coords against images/scenery/manifest.json layers, sway envelope included.",
+ "law": "burrow mouth on shipped sand material with >= 24 px of open sand below the reef foot; zero foreground (higher-z) coverage of the extended silhouette; reef material behind <= 60% of the body; silhouette inside the frame; colony members 160 px apart on one level. Measured at 720p design coords against images/scenery/manifest.json layers, sway envelope included.",
  "screen": [
   1280,
   720
@@ -14,46 +14,32 @@
    "site": "sand shelf x 350..878, level y 710",
    "anchors": [
     {
-     "x": 422.0,
+     "x": 374.0,
      "y": 710.0,
      "facing": 1,
-     "reef_behind_pct": 38.2,
-     "collar_px": 115
+     "reef_behind_pct": 41.4,
+     "collar_px": 94
     },
     {
-     "x": 500.0,
+     "x": 536.0,
      "y": 710.0,
      "facing": 1,
-     "reef_behind_pct": 25.5,
-     "collar_px": 133
+     "reef_behind_pct": 18.4,
+     "collar_px": 144
     },
     {
-     "x": 578.0,
-     "y": 710.0,
-     "facing": 1,
-     "reef_behind_pct": 17.9,
-     "collar_px": 136
-    },
-    {
-     "x": 650.0,
+     "x": 692.0,
      "y": 710.0,
      "facing": -1,
-     "reef_behind_pct": 27.5,
+     "reef_behind_pct": 26.3,
      "collar_px": 134
     },
     {
-     "x": 728.0,
+     "x": 854.0,
      "y": 710.0,
      "facing": -1,
-     "reef_behind_pct": 26.2,
-     "collar_px": 134
-    },
-    {
-     "x": 806.0,
-     "y": 710.0,
-     "facing": -1,
-     "reef_behind_pct": 27.4,
-     "collar_px": 124
+     "reef_behind_pct": 37.7,
+     "collar_px": 114
     }
    ]
   }

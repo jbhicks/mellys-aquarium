@@ -68,8 +68,14 @@ COLLAR_PX = 24          # open sand between the reef foot and the burrow mouth
 FRAME_MARGIN = 8        # the extended silhouette stays this far inside the frame
 BOTTOM_MARGIN = 10      # ... and this far above the bottom edge (the tank's lip)
 ROCK_CAP = 60.0         # max % of the silhouette allowed to have reef behind it
-SPACING_PX = 76         # burrow-to-burrow spacing (the widest sway-envelope body is 74 px)
-COLONY_SIZE = 6         # runtime creature budget: spawnCreature caps the fleet at 6
+SPACING_PX = 160        # REEF-07 law (2026-11-24, PLAN.md S1): measured colony spacing from
+                        # the picked refs (Bali/C-Maldives nearest pairs >= ~0.83x extended
+                        # emergence; 0.87 x the 183 px extended cell at runtime scale). The
+                        # old 76 was only the sway-envelope floor (widest body 74 px) - a
+                        # picket fence, denser than every pair the refs show. STRICTER.
+COLONY_SIZE = 4         # members the 160 px law fits on the sand shelf (the runtime cap in
+                        # spawnCreature stays 6; a smaller derived colony is simply fewer
+                        # burrows - the engine spawns at free burrows only)
 Y_STEP = 2              # search resolution for the colony level (px)
 X_STEP = 2              # search resolution across the shelf (px)
 LAW_X_STRIDE = 3        # law-pass resolution: every 3rd shelf column (derive only)
