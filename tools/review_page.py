@@ -136,32 +136,32 @@ def scan_docs():
 
 CURATED = [
     ("palette-ab", "PALETTE A/B: row-9 anchor audit -> five proposed rig-constant deltas (evidence frames + probes; two reverse recorded verdicts)",
-      "Measured vs your picked anchors A1/A2/A4 (report shots/PALETTE-AB/README.md + /tmp/opencode/palette-refs/PALETTE-COMPARE.md). "
+      "Measured vs your picked anchors A1/A2/A4 (report shots/PALETTE-AB/README.md + shots/lane-reports/PALETTE-COMPARE.md). "
       "All five are DECISIONS, none applied: (1) violet ceiling uTop -> pale green reverses the PSYCHE pass; "
       "(2) warm sand tint (big visual gain, but near-sand dapple witness number re-baselines); "
       "(3) shafts x2.4 reverses your 2026-11-20 '0.045 stands' close - new evidence: the new pair reaches the A1-anchor level at 0 clipped px; "
       "(4) shaft lattice 3->5 needs a corrected v2 (lane caught itself: my columns land off-frame); "
       "(5) fog line needs the uMid!=uLow reading of law #2.",
       "shots/PALETTE-AB/PALETTE-AB-ship-full.png shots/PALETTE-AB/PALETTE-AB-cand-full.png shots/PALETTE-AB/PALETTE-AB-sand2x-PAIR.png shots/PALETTE-AB/PALETTE-AB-shafts-PAIR.png shots/PALETTE-AB/PALETTE-AB-seabed2x-PAIR.png shots/PALETTE-AB/README.md",
-      "/tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md 2026-11-24 palette entries"),
+      "shots/lane-reports/PALETTE-COMPARE.md docs/DECISION-LOG.md 2026-11-24 palette entries"),
     ("reef07-eelsub", "REEF-07 SUBSTRATE RE-CAPTURE CANDIDATES: spacing law 76->160 (6->4 burrows) + procedural raking-grain sand floor (gate-complete, nothing promoted)",
       "Plan-gate option (d) executed on your VERIFY-05 picks. S1: SPACING_PX 160 (0.87x emergence = densest honest front pair in Bali-B; strictly stricter than the 74 px law floor) -> colony x 374/536/692/854 "
       "(gaps ~160 px vs old 6x78 picket fence). S2: offline procedural raking grain, pit/bump 0.77->1.07 (refs C 1.08 / E 1.26), luma ~neutral; x3-runs md5 4cf87f02; floor NOT overwritten (anchor stays 43f7f95d). "
       "Gates: floor_gate 10/10, creature_gate PASS, check_all --full 19/0/0; density probe's C3 shadow half REDESIGNED since (2026-11-24, real verdict, negative-control-proven): candidate floor = shadow PASS (44,340 flag px, 0 convicted). One honest deviation: fine-grain RMS 0.092->0.144 (instrument sweep says 1.05 floor unreachable at shipped fine amplitude - the 3x crop is the check).",
-      "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07/REEF07-S2-delta-colony-3x.png shots/REEF07-S2-candidate-sand_floor.png shots/REEF07/REEF07-SUMMARY.md shots/REEF07-S1-anchors.md",
+      "shots/REEF07-S2-MOTION/REEF07-S2-MOTION-strip-A.png shots/REEF07-S2-MOTION/REEF07-S2-MOTION-cand-A.gif shots/REEF07-S2-MOTION/REEF07-S2-MOTION-AB-t101.png shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07/REEF07-S2-delta-colony-3x.png shots/REEF07-S2-candidate-sand_floor.png shots/REEF07/REEF07-SUMMARY.md shots/REEF07-S1-anchors.md",
       "/tmp/opencode/reef07/PLAN.md docs/DECISION-LOG.md 2026-11-24 REEF-07 entries"),
     ("palette-ab2", "PALETTE A/B ROUND 2: what-if frames for every open option — uTop, fog-pair (strict uMid==uLow), corrected lattice-v2, and the combo",
       "Same frozen-session rig, 0 page errors, 0 clipped px, water.js md5-identical after both rounds. LATTICE-v2: 5/5 columns on-frame, p90 0.016->0.028 (A1 scale); honest cap: simultaneous STRONG count ~3 at a "
       "frozen instant is the breath law (untouched), not the lattice. DELTA 1 what-if: ceiling violet->pale green, zone luma 0.515->0.651 — the PSYCHE-pass reversal made visible. DELTA 5 what-if (fog quad ->0x6e98ad, "
       "uMid==uLow KEPT equal per strict law): seam step SOFTENS +11.0->+8.6, no new line; the gradient (uMid!=uLow) reading stays prose-only, it is your law-#2 interpretation to give. COMBO: deltas 2+4+5 under the "
-      "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts).",
-      "shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
-      "shots/PALETTE-AB/README.md /tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
+      "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts). APPLIED 2026-11-24 (VERIFY-09 word): deltas 2-5 in tree — lattice-v2 (i<5, cx 0.31+0.098fi, falloff 0.9-0.13fi) + amp 0.108 + sand 0xf7ddbe + fog quad 0x6e98ad with uMid==uLow==fog==bg all four moved (seamless-horizon law); uTop violet KEPT (delta 1 declined). Constants assert-verified against the AB3 candidate regexes byte-exact; check_all 14/14. AB3 honest costs recorded: fleet pigment -20..45% paler (identity survives; yellow tang luma margin +26.9->-2.5 rides on hue alone); breath: 1-3 strong columns any instant, never 4-5 — the busy-shaft look is a breath-law question, not lattice.",
+      "shots/PALETTE-AB3/PALETTE-AB3-LEGIBILITY-ship-vs-combo.png shots/PALETTE-AB3/PALETTE-AB3-BREATH-cand.gif shots/PALETTE-AB3/PALETTE-AB3-BREATH-ship.gif shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
+      "shots/PALETTE-AB/README.md shots/lane-reports/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
     ("pkg-35-pending", "v0.25.35 PACKAGE PENDING DEPLOY WORD - REEF-07 promoted substrate (raked sand floor, 4-burrow anchors)",
       "VERIFY-10 promotion bytes: sand_floor 4cf87f02 (was 43f7f95d), creature manifest 57e1bfdf (spacing 160/4). "
       "PACKAGED + WITNESSED 2026-11-24: build 35 zip md5 1342dd46 (was 47be1dc7, re-baselined by the same-day packaging determinism fix; channel content unchanged) (zip-vs-tree byte-identical on both promoted files), explicit battery green: floor_gate, creature_gate, density shadow-half PASS (0 convicted), check_all quick 13/13. Copy mirrored at shots/lane-reports/build35-witnessed.zip. Creature fleet ships dark-on (creature_gate pins the flag). Evidence: REEF07 card frames + the shadow-half "
       "redesign's real verdict (candidate floor = shadow PASS, 0 convicted).",
-      "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07-S2-candidate-sand_floor.png",
+      "shots/REEF07-S2-MOTION/REEF07-S2-MOTION-strip-A.png shots/REEF07-S2-MOTION/REEF07-S2-MOTION-cand-A.gif shots/REEF07-S2-MOTION/REEF07-S2-MOTION-AB-t101.png shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07-S2-candidate-sand_floor.png",
       "docs/DECISION-LOG.md 2026-11-24 REEF-07 promotion + packaging incident entries"),
     ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
       "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
