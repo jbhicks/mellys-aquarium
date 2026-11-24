@@ -5103,3 +5103,11 @@ posture has zero shipped art and zero surviving measurement on current bytes. Ba
 2 species x 11 rungs + old-GLB controls + determinism x2, evidence-only under shots/ROW8/, hub card
 fishmove02 + one VERIFY item, human owes a single word. Studio-only: no check_all/fish_gate stages
 apply; device integration stays a separate gated lane.
+- **PARKED ITEM UN-PARKED: C3 shadow-half redesign (2026-11-24, autonomous).** Orchestrator-verified
+before dispatch: probe plain mode on shipped bytes = "reef density: ALL PASS" with the shadow half
+sub-verdict structurally never-green (source comment: "informational, never green, premise documented"
++ the 2026-11-23 VERDICT SPLIT ruling text at reef_density_probe.py L336-338); REEF-07 lane's
+record shows exactly why it matters now — the candidate raking pits move the shadow-class population
+36.7k->44.3k px with no verdict to attach. Giving this leg an honest PASS/FAIL directly strengthens
+the VERIFY-10 evidence the human will weigh. Lane constraints: probe file only, shipped-mode exit
+contract unchanged, selftest + synthetic negative controls, quick-only suite, --full forbidden.
