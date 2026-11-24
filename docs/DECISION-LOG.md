@@ -5066,3 +5066,16 @@ is reserved. Un-pausing and re-scoping: verdict prep is unblocked work. Dispatch
 (lattice v2 A/B + what-if frames for deltas 1/5 so VERIFY-09 is eye-decidable, temp-edit + revert
 like its predecessor). CURRENT-STATE.md refresh (device/pending-verdict reality) by the
 orchestrator. Pause log entry 9d490c9 stands as history, superseded here.
+- **LIFE-RUNTIME-PROMO PLAN GATE DELIVERED + RE-MEASURED (2026-11-24).** Plan saved durable at
+docs/stories/life-runtime-promo-plan.md. Orchestrator spot-verified the load-bearing claims:
+creaturesEnabled() return false at main.brs:1642 (flip ~1 byte + creature_gate.py check 1 must
+re-arm in the SAME commit or the suite blocks packaging); spawn path is creatureCat[0]-only
+(main.brs:1603, fish_behavior.brs:1613) -> moray NOT promo-droppable, confirmed; garden_eel
+thick=0.9 at fish_cfg.py:68 confirms the width-lever re-film knob. Lane's burrow-mark recommendation
+= (i) runtime-drawn ellipse (fish_shadow reuse; +0 B zip, no md5 coupling), with quantitative
+rejections of painted-floor marks (breaks G2/G3 pins) and no-mark (hard alpha cuts, f3 empty).
+SEQUENCE RULED (autonomous, logged): V-08 deploy FIRST (keeps queen-only promise honest), then
+V-10 promote, then PROMO slice (flag+mark+gate re-arm together, eels-only), witness greps recorded
+in the plan. The burrow-mark WORD remains human-owned; promo stays gated. Stale claims fixed en
+passant: moray card EXECUTING->CLOSED/gated, APPROVALS row 9 ->V-09 owed, row 8 release condition
+struck as MET.
