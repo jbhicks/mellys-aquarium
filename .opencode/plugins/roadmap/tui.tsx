@@ -25,9 +25,10 @@ const TOKEN = /\b[A-Z]+(?:-[A-Z]+)*-\d+[A-Za-z]?\b/g
 
 /** An open sign-off as the sidebar understands it: what is owed, on which
  *  stories, and which stories your word unblocks next (registry `unblocks:`). */
-type Verify = { vid: string; title: string; stories: string[]; unblocks: string[] }
+type Verify = { vid: string; short: string; title: string; stories: string[]; unblocks: string[] }
 
 const TITLE_RE = /"title":\s*"([^"]*)"/
+const VERIFY_SHORT_RE = /"short":\s*"([^"]*)"/
 const UNBLOCKS_TAG = /"unblocks":\s*\[([^\]]*)\]/
 
 /** Open VERIFY items, read from the hub registry (single source of truth stays
@@ -48,6 +49,7 @@ function parseOpenVerifies(dir: string): Verify[] {
     for (const m of chunk.match(UNBLOCKS_TAG)?.[1]?.matchAll(TOKEN) ?? []) unblocks.add(m[0])
     out.push({
       vid,
+      short: chunk.match(VERIFY_SHORT_RE)?.[1] ?? "",
       title: chunk.match(TITLE_RE)?.[1] ?? "",
       stories: [...stories],
       unblocks: [...unblocks],
@@ -286,7 +288,11 @@ function RoadmapPanel(props: {
           ? "⚑" + story.verifies[0] + (story.verifies.length > 1 ? `+${story.verifies.length - 1}` : "")
           : ""}
       </text>
-      <text flexGrow={1} wrapMode="none" fg={titleFg}>{clip(story.title, 26)}</text>
+      {/* Compact badge, not prose: the full title + status live in the click popup. */}
+      <text width={8} wrapMode="none" fg={statusColor(story.status, props.theme)}>
+        {story.short}
+      </text>
+      <text flexGrow={1} wrapMode="none" fg={muted()}>{story.priority}</text>
     </box>
   )
 
@@ -311,9 +317,11 @@ function RoadmapPanel(props: {
           {(v) => (
             <text wrapMode="none">
               <span style={{ fg: props.theme?.semantic?.warning ?? "#f2cc60" }}>{v.vid.padEnd(5)}</span>
-              <span style={{ fg: base() }}>{clip(v.title, 28)}</span>
-              {v.unblocks.length > 0 && (
-                <span style={{ fg: muted() }}>{` →${v.unblocks.join(" ")}`}</span>
+              <span style={{ fg: base() }}>{v.short ? v.short.padEnd(14) : clip(v.title, 14)}</span>
+              {v.unblocks.filter((u) => !v.stories.includes(u)).length > 0 && (
+                <span style={{ fg: muted() }}>
+                  {` →${v.unblocks.filter((u) => !v.stories.includes(u)).join(" ")}`}
+                </span>
               )}
             </text>
           )}
