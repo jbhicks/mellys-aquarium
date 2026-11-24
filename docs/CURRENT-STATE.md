@@ -3,6 +3,34 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-24 (orchestrator, standing goal — pause word is the human's)
+
+- **Device: v0.25.33 LIVE + WITNESSED** (tangs, deployed 2026-11-24 on the
+  VERIFY-04 word; identity MATCH, fps 59.8). Walk-through verdicts 11-23/24 all
+  recorded + cleared (V-01 bob/move PASS, queen cyclops FAIL on device; V-04
+  deploy; V-05/06 picks confirmed; V-07 PROMOTE).
+- **QUEEN FACE-FIX PROMOTED** (`3f8718d`, VERIFY-07 word): 6 sheets (Q2queen,
+  md5-verified), registry current w/ 32 negatives, provenance+turn2 merged,
+  studio loader on `queen_angelfish_v3.glb` (sha 7de4fdac…), tank J due
+  re-shoot delivered (fish_gate ALL GREEN, zero excused reds). **v0.25.34 =
+  queen delta ONLY — packaged, gate-green (check_all --full 19/19), zip
+  re-witnessed 175/0 after the packaging pitfall; deploy = VERIFY-08 (human
+  word).** Yaw-cap retirement stays blocked until 34 is device-witnessed.
+- **REEF-07 candidates gate-complete, verdict owed (VERIFY-10):** S1 spacing
+  law 76->160 / 6->4 (stashed: patch in `shots/REEF07/`), S2 raking-grain
+  floor candidate x3-md5 `4cf87f02` (shipped anchor `43f7f95d` untouched).
+  LIFE-RUNTIME-PROMO remains a separate gate; these are its inputs.
+- **PALETTE (VERIFY-09, in progress):** row-9 anchor audit -> 5 rig-constant
+  deltas, ALL human-verdict territory (uTop reverses PSYCHE pass; shaft x2.4
+  supersedes the 11-20 "0.045 stands" close; fog needs the uMid!=uLow reading).
+  v2 what-if/lattice A/B frames being shot now; `water.js` byte-identical
+  throughout (md5 `14f66c59…`).
+- **LAW NOTES this round:** (1) only the human pauses the standing goal — a
+  2026-11-24 "pause" entry was rescinded (`74cd8f2`); (2) `check_all --full`
+  re-bakes dist from the WORKING TREE and leaves the SIM variant — never run
+  it with uncommitted channel bytes, always finish on production `package.py`.
+- **Suite:** quick 13/13; `--full` 19/19 (queen promotion round).
+
 ## Status snapshot — 2026-11-23 (orchestrator, standing goal)
 
 - **Lanes:** the 11-22 23:00 double reboot killed every running lane and wiped
