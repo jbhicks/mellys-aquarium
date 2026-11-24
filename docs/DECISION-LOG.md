@@ -5060,3 +5060,9 @@ device re-check -> yaw-cap retirement slice), VERIFY-09 (any subset of the 5 pal
 VERIFY-10 (promote 4cf87f02 floor + 4-anchor manifest -> feeds LIFE-RUNTIME-PROMO inputs). On
 resume: read /verify.html open items first; nothing may touch sand_floor.png, the anchors law, or
 water.js constants while these verdicts are open.
+- **PAUSE RESCINDED (2026-11-24, human correction): the standing goal continues — only the human
+pauses it.** My previous entry read "pause when dry" into the standing order; wrong - the pause word
+is reserved. Un-pausing and re-scoping: verdict prep is unblocked work. Dispatched: palette v2 lane
+(lattice v2 A/B + what-if frames for deltas 1/5 so VERIFY-09 is eye-decidable, temp-edit + revert
+like its predecessor). CURRENT-STATE.md refresh (device/pending-verdict reality) by the
+orchestrator. Pause log entry 9d490c9 stands as history, superseded here.
