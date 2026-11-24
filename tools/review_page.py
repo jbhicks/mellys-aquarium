@@ -433,8 +433,16 @@ VERIFY = [
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
             "(achilles) — keep that rung, or ship pitch + hardbank only.",
              "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
+    {"vid": "V-13", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "open",
+     "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
+     "ask": "On tonight's viewing: leave the TV idle ~2 min, watch the queen angelfish turn toward camera. "
+            "Verdict = CLEAN (the fused 'cyclops' frame is gone on device) | STILL FUSED (name what you see). "
+            "CLEAN is the unlock the 2026-11-23 ruling set for yaw-cap retirement: a pre-planned one-line "
+            "runtime change (source/main.brs L822; studio probes already grade the post-cap world two-eyed, "
+            "shots/lane-reports/cap-slice-PLAN.md) + gates + build 36 deploy word. STILL FUSED = cap stays, "
+            "no art rework."},
     {"vid": "V-12", "card": "pkg-35-pending", "status": "open",
-     "stories": ["REEF-07", "LIFE-01"], "title": "DEPLOY WORD v0.25.35 (raked-sand floor + eel anchors — device-visible)",
+     "unblocks": ["LIFE-01", "REEF-07"], "stories": ["REEF-07", "LIFE-01"], "title": "DEPLOY WORD v0.25.35 (raked-sand floor + eel anchors — device-visible)",
      "ask": "Reply 'deploy 35' when the promoted REEF-07 substrate should go to the TV. This changes the "
             "screensaver's seabed texture (raking grain; VERIFY-10 bytes) + the switched-off eel colony's "
             "anchors; eels themselves stay dark-on until the runtime promo word. Packaging note: an earlier "

@@ -23,27 +23,51 @@ const STORIES_TAG = /"stories":\s*\[([^\]]*)\]/
 const OPEN_MARK = /"status":\s*"open"/
 const TOKEN = /\b[A-Z]+(?:-[A-Z]+)*-\d+[A-Za-z]?\b/g
 
-/** Open VERIFY items per story id, read from the hub registry (single source
- * of truth stays in tools/review_page.py; the plugin never duplicates data). */
-function parseVerifies(dir: string, storyIDs: Set<string>): Map<string, string[]> {
+/** An open sign-off as the sidebar understands it: what is owed, on which
+ *  stories, and which stories your word unblocks next (registry `unblocks:`). */
+type Verify = { vid: string; title: string; stories: string[]; unblocks: string[] }
+
+const TITLE_RE = /"title":\s*"([^"]*)"/
+const UNBLOCKS_TAG = /"unblocks":\s*\[([^\]]*)\]/
+
+/** Open VERIFY items, read from the hub registry (single source of truth stays
+ * in tools/review_page.py; the plugin never duplicates data). */
+function parseOpenVerifies(dir: string): Verify[] {
   const file = path.join(dir, "tools", "review_page.py")
-  const out = new Map<string, string[]>()
-  if (!fs.existsSync(file)) return out
+  if (!fs.existsSync(file)) return []
   const text = fs.readFileSync(file, "utf8")
+  const out: Verify[] = []
   for (const chunk of text.split('"vid":').slice(1)) {
     if (!OPEN_MARK.test(chunk)) continue
     const vid = chunk.match(VERIFY_ID)?.[0]
     if (!vid) continue
-    const ids = new Set<string>()
-    for (const m of chunk.match(STORIES_TAG)?.[1]?.matchAll(TOKEN) ?? []) ids.add(m[0])
-    for (const m of chunk.matchAll(TOKEN)) ids.add(m[0])
-    for (const id of ids) {
-      if (!storyIDs.has(id)) continue
-      out.set(id, [...(out.get(id) ?? []), vid])
-    }
+    const stories = new Set<string>()
+    for (const m of chunk.match(STORIES_TAG)?.[1]?.matchAll(TOKEN) ?? []) stories.add(m[0])
+    for (const m of chunk.matchAll(TOKEN)) stories.add(m[0])
+    const unblocks = new Set<string>()
+    for (const m of chunk.match(UNBLOCKS_TAG)?.[1]?.matchAll(TOKEN) ?? []) unblocks.add(m[0])
+    out.push({
+      vid,
+      title: chunk.match(TITLE_RE)?.[1] ?? "",
+      stories: [...stories],
+      unblocks: [...unblocks],
+    })
   }
+  return out.sort((a, b) => a.vid.localeCompare(b.vid, undefined, { numeric: true }))
+}
+
+/** Open VERIFY items per story id. */
+function parseVerifies(verifies: Verify[], storyIDs: Set<string>): Map<string, string[]> {
+  const out = new Map<string, string[]>()
+  for (const v of verifies)
+    for (const id of v.stories) {
+      if (!storyIDs.has(id)) continue
+      out.set(id, [...(out.get(id) ?? []), v.vid])
+    }
   return out
 }
+
+
 
 // Longest-prefix match: FISH-ART-07 must not be mistaken for a bare FISH id.
 const FILE_BY_PREFIX: Record<string, string> = {
@@ -88,7 +112,9 @@ function statusBits(status: string): { short: string; done: boolean } {
  * gained an Approval column and REEF-06a-style suffixed ids. Positional parsing
  * silently showed the approval number as the story title and dropped 06a.
  */
-function parseStories(dir: string): Story[] {
+type Panel = { stories: Story[]; open: Verify[] }
+
+function parseStories(dir: string): Panel {
   const file = path.join(dir, "docs", "stories", "README.md")
   if (!fs.existsSync(file)) return []
 
@@ -126,14 +152,15 @@ function parseStories(dir: string): Story[] {
     })
   }
   // A registry-parsing failure may cost the flags, never the stories panel.
-  let flags = new Map<string, string[]>()
+  let open: Verify[] = []
   try {
-    flags = parseVerifies(dir, new Set(stories.map((s) => s.id)))
+    open = parseOpenVerifies(dir)
   } catch (err) {
     console.warn("[roadmap] verify parse failed:", err)
   }
+  const flags = parseVerifies(open, new Set(stories.map((s) => s.id)))
   for (const s of stories) s.verifies = flags.get(s.id) ?? []
-  return stories
+  return { stories, open }
 }
 
 function statusColor(status: string, theme: any): string {
@@ -193,6 +220,7 @@ function StoryPopup(props: {
 
 function RoadmapPanel(props: {
   stories: Story[]
+  verifies: Verify[]
   dir: string
   theme: any
   renderer: any
@@ -201,9 +229,12 @@ function RoadmapPanel(props: {
   const [pressed, setPressed] = createSignal<string | null>(null)
   const [showDone, setShowDone] = createSignal(false)
 
-  const active = createMemo(() => props.stories.filter((s) => !s.done))
+  // Attention-first: flagged stories lead the active list.
+  const active = createMemo(() => {
+    const a = props.stories.filter((s) => !s.done)
+    return [...a.filter((s) => s.verifies.length > 0), ...a.filter((s) => s.verifies.length === 0)]
+  })
   const done = createMemo(() => props.stories.filter((s) => s.done))
-  const flagged = createMemo(() => props.stories.filter((s) => !s.done && s.verifies.length > 0))
   const muted = () => props.theme?.text?.muted ?? "#8b949e"
   const base = () => props.theme?.text?.base ?? "#c9d1d9"
 
@@ -250,8 +281,10 @@ function RoadmapPanel(props: {
       <text width={2} wrapMode="none" fg={statusColor(story.status, props.theme)}>
         {statusIcon(story.status)}
       </text>
-      <text width={2} wrapMode="none" fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
-        {story.verifies.length > 0 ? "⚑" : ""}
+      <text width={7} wrapMode="none" fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
+        {story.verifies.length > 0
+          ? "⚑" + story.verifies[0] + (story.verifies.length > 1 ? `+${story.verifies.length - 1}` : "")
+          : ""}
       </text>
       <text flexGrow={1} wrapMode="none" fg={titleFg}>{clip(story.title, 26)}</text>
     </box>
@@ -261,12 +294,31 @@ function RoadmapPanel(props: {
     <box flexDirection="column">
       <text bold wrapMode="none">
         <span style={{ fg: base() }}>{`Roadmap ${active().length}/${done().length}`}</span>
-        {flagged().length > 0 && (
+        {props.verifies.length > 0 && (
           <span style={{ fg: props.theme?.semantic?.warning ?? "#f2cc60" }}>
-            {`  ⚑${flagged().length}`}
+            {`  ⚑${props.verifies.length}`}
           </span>
         )}
       </text>
+
+      {/* The human's queue: every open numbered verdict, with what each word unlocks.
+          Live lanes are the AGENTS list's job (usage-meters plugin) — no duplicate here. */}
+      <Show when={props.verifies.length > 0}>
+        <text bold wrapMode="none" fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
+          {`⚑ NEEDS YOU (${props.verifies.length})`}
+        </text>
+        <For each={props.verifies}>
+          {(v) => (
+            <text wrapMode="none">
+              <span style={{ fg: props.theme?.semantic?.warning ?? "#f2cc60" }}>{v.vid.padEnd(5)}</span>
+              <span style={{ fg: base() }}>{clip(v.title, 28)}</span>
+              {v.unblocks.length > 0 && (
+                <span style={{ fg: muted() }}>{` →${v.unblocks.join(" ")}`}</span>
+              )}
+            </text>
+          )}
+        </For>
+      </Show>
 
       <box flexDirection="column">
         <For each={active()}>{(story) => row(story, base())}</For>
@@ -311,12 +363,13 @@ function StoriesSlot(props: { sessionID?: string }) {
   const [tick, setTick] = createSignal(0)
   const timer = setInterval(() => setTick((n) => n + 1), 60_000)
   onCleanup(() => clearInterval(timer))
-  const stories = createMemo(() => (tick(), parseStories(dir())))
+  const panel = createMemo(() => (tick(), parseStories(dir())))
 
   return (
-    <Show when={stories().length > 0} fallback={<text>Roadmap: no stories in {dir()}</text>}>
+    <Show when={panel().stories.length > 0} fallback={<text>Roadmap: no stories in {dir()}</text>}>
       <RoadmapPanel
-        stories={stories()}
+        stories={panel().stories}
+        verifies={panel().open}
         dir={dir()}
         theme={context.theme}
         renderer={context.renderer}
