@@ -5088,3 +5088,18 @@ points at both cards. Frame-measured results fold into the ask: lattice-v2 5/5 o
 at one instant = breath-law cap, nameable side-effect for the verdict); delta-1 what-if unmistakable;
 delta-5 STRICT-pair variant softens the seam (+11.0->+8.6) — first evidence that the human's fog-law
 concern may be smaller than prose suggested; combo frame = the one-decision path.
+- **ROW 8 UNBLOCKED -> RE-PRESENT BATCH APPROVED (2026-11-24, autonomous under standing order).**
+Scoping lane proved the row is nearly empty: the ONLY open question is whether the 11-cell
+pitch/bank witness rungs read correctly on the NEW scan-geometry tang silhouettes — every other
+clause of FISH-MOVE-02 is settled on the record (live behavior PASS :876, partial-yaw shipped,
+clause-5 durations lawful; FISH-MOVE-05/VERIFY-01 are gait/cruise, never posture). Orchestrator
+verified all four load-bearing claims: fish_art_table.brs carries ZERO posture entries (shipped fleet
+does NOT answer the row); BAKE_GLB main.js:550/552 still maps the REJECTED old GLBs (naive re-shoot
+would film dead art -> t01c1 route-intercept mandatory, main.js NOT edited); t01c1 GLBs + thk convict
+on disk; pacific_blue_tang sheets sha-identical pre/post promotion (f8bc1af6 both revs) -> correctly
+EXCLUDED, it never got scan heads. Hold premise quantitatively cured on cruise sheets (snout
+thickness yellow 0.16->0.473, achilles 0.333->0.655). Closure-without-re-present rejected honestly:
+posture has zero shipped art and zero surviving measurement on current bytes. Batch approved:
+2 species x 11 rungs + old-GLB controls + determinism x2, evidence-only under shots/ROW8/, hub card
+fishmove02 + one VERIFY item, human owes a single word. Studio-only: no check_all/fish_gate stages
+apply; device integration stays a separate gated lane.
