@@ -4973,3 +4973,19 @@ identity MATCH, boot line `v0.25.33 start`, fps 59.8, uptime advancing. Tang fle
 geometry achilles/yellow/convict, VERIFY-02 promotion) now on the device. Note the first
 observe pass saw only a dead instance's frozen BACKLOG replay - re-ran after the idle-start
 landed; witness law did its job.
+- **Standing order 2026-11-24 (user): keep working the backlog, decide autonomously, log everything
+  for review, keep the verify page cleared, add new VERIFY items as they arise; pause when dry.**
+  Recorded verdicts from the walk-through session: VERIFY-01 closed (bob PASS / move PASS / queen
+  cyclops FAIL on device); VERIFY-04 word -> v0.25.33 DEPLOYED + WITNESSED; VERIFY-05 picks
+  CONFIRMED (C+E core, B, F, G; procedural grain); VERIFY-06 picks CONFIRMED (A1/A2/A4 + B2/B1/B4/B5);
+  VERIFY-07 PROMOTE. Queen promotion executed autonomously to the extent gate-legal: sheets staged
+  + md5-verified, Q2queen registered current with 32 disk-verified negatives, bake provenance +
+  turn2 report merged, studio loader repointed to queen_angelfish_v3.glb (permanent copy, sha
+  7de4fdac...), manifest rebuilt (art table byte-equal), build 34 packaged (zip 18131557 B,
+  zip-vs-tree 140/0, check_all --full 19/19). ONE red honestly held: promote stage B tank NO SHOT =
+  DUE RE-SHOOT per tank-route law (studio body exists) - dispatched to the queen lane (J capture +
+  stage B re-run). VERIFY-08 (deploy word for 34) added; deploy stays a human act. Lanes also
+  dispatched: row-9 palette-anchor measurement (read-only, proposes deltas vs rig constants only)
+  and (queued behind the browser rig) the REEF-07 eel-substrate re-capture slice on the picked refs.
+  CREDITS: queen v3 derivative provenance block written. Goal PAUSE when lanes return + nothing
+  unblocked remains; full ledger here for the user's review.

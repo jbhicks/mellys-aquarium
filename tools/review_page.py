@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
+      "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
+      "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/LEGEND-sheets-post-queen.png",
+      "docs/DECISION-LOG.md 2026-11-23 queen promotion entry"),
     ("queen-r2-e2", "FISH-ART-07 route 2 E2 - queen candidate (v3 GLB face fix) six-stage gate round, gate-green vs its own production control - verdict frame + legend + yaw GIF on this card",
       "Eyes asked (VERIFY-07): the nose-on fix at production sheet scale. Legend row: candidate faces right, mirror exact, marks match shipped; eye-read strip: clean two-eye reads at 67.5/90 deg inside the yaw-45 cap frame box (cap STAYS shipped either way); GIF ends with labelled cap-lift preview cells. Orchestrator re-measured: bake x2 byte-identical, pigment 0.477/keep 105% vs shipped 0.474/104%, tone robust-ratio 1.44 vs 1.45 (LEVEL VOID is a standing property of the queen source photo, not a regression - flagged honestly), production tree untouched, fused centreline 47-50px fill -> 3px line-art. If promoted, the later slices are: registry flip + manifest + package (promotion) and, separately, the yaw-cap retirement slice with its own device witness.",
       "shots/queen-r2/E2/legend/E2-queen-LEGEND-cand-vs-ship.png shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/queen-r2/E2/legend/E2-queen-eyeread.gif shots/queen-r2/E2/gates/E2-GATE-TABLE.md",
@@ -335,24 +339,32 @@ VERIFY = [
      "ask": "Reply 'deploy 33' when the package should go to Melly's Roku. Recommended AFTER the V-01 "
             "watching, since deploying replaces the build you are judging. Evidence: hub card pkg-33-pending.",
      "signed": "DEPLOY WORD GIVEN + EXECUTED 2026-11-23: v0.25.33 (tang fleet art) installed md5-identical, identity MATCH, boot line v0.25.33 start, fps 59.8, uptime advancing - VERIFIED."},
-    {"vid": "V-05", "card": "row10-eel-refs", "status": "open",
+    {"vid": "V-05", "card": "row10-eel-refs", "status": "signed",
      "title": "REEF-07 eel-substrate reference PICKS + grain-texture decision",
      "ask": "Open the shortlist sheet on card row10-eel-refs and reply with (1) your picks A-G "
            "(recommendation: C+A core, B composition, F anatomy; E as hi-res texture; G posture-only), "
            "and (2) sand-grain law: procedural grain in the bake (recommended - no ref is raking-lit) "
-           "or defer grain and re-capture later."},
-    {"vid": "V-06", "card": "row9-ref-sweep", "status": "open",
+           "or defer grain and re-capture later.",
+     "signed": "SIGNED 2026-11-23: recommendation taken - C+E core, B spacing, F anatomy, G posture-only; PROCEDURAL grain ruled (no raking-lit ref exists). REEF-07 re-capture lane unblocked."},
+    {"vid": "V-06", "card": "row9-ref-sweep", "status": "signed",
      "title": "ROW-9 reference PICKS: substrate-palette anchors (A) + humuhumu donors (B)",
      "ask": "Open the shortlist sheet on card row9-ref-sweep and reply with (1) which A-refs become "
            "the palette law anchors (recommendation: A1 core teal/sand, A2 shaft structure, A4 brightness "
            "ceiling; A5/A6 optional), and (2) humuhumu donors (recommendation: B2 pose, B1 texture, "
-           "B4+B5 anatomy/pigment truth - no PD live lateral exists, CC is reference-grade use only)."},
-    {"vid": "V-07", "card": "queen-r2-e2", "status": "open",
+           "B4+B5 anatomy/pigment truth - no PD live lateral exists, CC is reference-grade use only).",
+     "signed": "SIGNED 2026-11-23: recommendation taken - palette anchors A1+A2+A4; humuhumu donors B2 pose / B1 texture / B4+B5 anatomy. LIFE-RUNTIME-PROMO upstream input unblocked."},
+    {"vid": "V-07", "card": "queen-r2-e2", "status": "signed",
      "title": "Queen face-fix E2 verdict: PROMOTE / CORRECT / HOLD",
      "ask": "Look at card queen-r2-e2: the legend row (candidate vs shipped, production size) and the "
            "eye-read strip/GIF (does the nose-on face read as a fish, not a mask?). Reply promote (start "
            "the promotion slice: registry+manifest+package, deploy stays separately gated), correct "
-           "(name what reads wrong), or hold. The 45-degree yaw cap stays shipped regardless."},
+           "(name what reads wrong), or hold. The 45-degree yaw cap stays shipped regardless.",
+     "signed": "PROMOTE 2026-11-23: queen face-fix goes to production bytes (registry flip + manifest + package); yaw cap stays shipped; retirement = separate later slice; deploy separately gated."},
+    {"vid": "V-08", "card": "pkg-34-pending", "status": "open",
+     "title": "DEPLOY WORD v0.25.34 (queen face fix on device)",
+     "ask": "Reply 'deploy 34' when the queen face-fix package should go to Melly's Roku. It also "
+           "contains the already-signed tang art (33 shipped first, so this is the queen delta). "
+           "After deploy: eyes on nose-on turns - the cyclops should be gone."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
