@@ -1,0 +1,31 @@
+BROKEN PATHS — read before running anything here (BAKE-05 census, 2026-11-24)
+
+The scripts in this folder are RETIRED one-off probes, moved out of pilot/
+root as historical evidence. Their file-relative paths were NOT fixed after
+the 2026-11-24 move, and will not be — archived scripts are records, not
+supported tools. Status per class, measured (not assumed):
+
+1. FILE-relative scripts (resolve inputs as __file__ + "../../../..."):
+   glb_probe.py, glb_split_probe.py, loop_seam.py, moorish_audit.py,
+   moorish_nose_wide.py, sheet_provenance.py
+   BROKEN by the move: three levels up from pilot/archive/ is tools/, so repo
+   paths resolve to nonexistent tools/... locations. Worse than a crash:
+   measured on 2026-11-24, `loop_seam.py` run from the repo root with the
+   project venv exits 0 while printing "MISSING" for all 13 species
+   (it silently found no sheets — a green run that means nothing).
+
+2. CWD-relative scripts (expect to be run from the REPO ROOT):
+   art_change_ab.py, sheet_refilm_ab.py — these still work if launched from
+   the repository root, per the README's run-from-root semantics.
+
+3. Page-side JS (nose_lead_probe.js, reef_perf_hero_witness.js,
+   reef_relief_swap_probe.js, s_landmark_film.js): no filesystem paths;
+   they are eval'd into the live WebGL studio page by their round's runner.
+
+4. Take paths purely from argv (dup_frames.py, measure_parked_relief.py,
+   relief_rewrap.py): still work from anywhere if given absolute args.
+
+To reactivate any of these: follow README.md (git mv back to pilot/, re-run
+against current bytes, fix the one relative-path constant, wire to an entry
+point or re-archive). Fixing all archived probes up front was explicitly out
+of scope for BAKE-05.

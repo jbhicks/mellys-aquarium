@@ -605,3 +605,10 @@ deviation, reported).
 - decimated `*_webgl` shells (humu/tang) remain 7-8% odd thick-rays vs 0-1%
   sources: below the fault line, visible in nothing measured so far - a gentler
   decimation is still worth doing at the next export.
+
+---
+
+Archival note (BAKE-05, 2026-11-24): retired one-off probes moved out of the
+`pilot/` root to `pilot/archive/` (15 scripts, census law documented in
+`archive/README.md`). No gate listed above moved; the six-stage list and every
+stage script stay in `pilot/`.

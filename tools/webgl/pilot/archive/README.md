@@ -7,3 +7,12 @@ deleted: forensic history is evidence. To reactivate: `git mv` back to
 `pilot/`, re-run once against current bytes, and either wire it into a
 documented entry point (check_all stage, fish_gate stage, or the pilot
 README command chain) or let the round close and re-archive it.
+
+Second census (BAKE-05, 2026-11-24, 15 more scripts): same law, except the
+grep now EXCLUDES `tools/webgl/coord/` — coord/*.md are live multi-agent
+journals whose past-tense round entries name every probe a closed round used,
+so a coord-only mention is history prose, not a reference (the BAKE-03 census
+pre-dated the coord journals; archived-then-mentioned files are not guilty).
+Executable references (tools/**/*.py|js|html), markdown docs, check_all.py
+stages, git activity since 2026-11-15, and code-closure from kept scripts all
+still command a KEEP.

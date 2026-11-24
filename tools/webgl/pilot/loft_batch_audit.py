@@ -1,5 +1,6 @@
 """Audit the five loft-batch studio12 sheets before promotion (same checks as
-moorish_audit.py, parameterized): 12 distinct cells, straight-alpha hygiene
+moorish_audit.py — archived to pilot/archive/ 2026-11-24, BAKE-05 — parameterized):
+12 distinct cells, straight-alpha hygiene
 (hidden px RGB-clean, no opaque-on-hidden, small fringe), per-cell fill,
 centroid drift, L/R byte-mirror parity, and luminance parity vs the fishcore
 sheets in pilot/fish_restore (the human-reviewed look).
