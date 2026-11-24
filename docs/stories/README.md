@@ -66,6 +66,7 @@ change both in the same commit.
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
 | FISH-MOVE-05 | M1 | Verification — cruise closed; turn/dash/rest unobserved | — | Left-facing tail beat reads backwards on the v1 fleet |
+| FISH-MOVE-06 | M1 | Ready | — | Curved vertebral kinematics for baked turn poses |
 | FLEET-01 | M1b | In progress | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | Coherent layered reef composition and Roku scenery bake |
@@ -79,11 +80,13 @@ change both in the same commit.
 | BAKE-02 | M0 | Done (byte gate added 11-20) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
+| BAKE-05 | M5 | Ready | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed) | 1 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device behavior witness still open) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Done (v0.25.30 device witness) | — | Fish-art byte budget and graceful eviction |
+| ROKU-06 | M5 | Ready | — | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | In progress — art + substrate promoted (11-24); runtime promo word open, deploy 35 (V-12) first | 10, 11 | Garden-eel colony without ground-plate artifacts |

@@ -475,3 +475,47 @@ the fleet with no card flips or seams. Evidence: `DECISION-LOG.md` 2026-11-19
 ("TURN-03 fleet turn2 SHIPPED" — 19 species, gate 140/0, runtime witness;
 fleet legend reviewed and arc closed; seam fixed fleet-wide). Outcome: shipped;
 remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.
+
+
+## FISH-MOVE-06 — Curved vertebral kinematics for baked turn poses
+
+**Priority/status:** M1 / Ready.
+
+### Goal
+
+Turn poses read as a living fish flexing its spine through an arc, rather than
+a rigid cardboard mesh rotating around its centroid.
+
+### Current evidence
+
+[`tools/fish-3d/render_fish.py`](../../tools/fish-3d/render_fish.py) (`--turn`
+mode) renders turn poses at `28°`, `58°`, and `85°` by applying a rigid global
+Z-rotation (`Matrix.Rotation(yaws[fi], 4, "Z")`) around the mesh mean. At steep
+yaw angles (`85°`), this exposes a flat/knife-edge profile with zero head lead,
+vertebral C-bend, or caudal flexion.
+
+### Implementation shape
+
+- Replace the rigid `--turn` rotation in `render_fish.py` / `turn2_bake.py`
+  with an analytic C-bend spine deformation (head leading into the turn, smooth
+  curvature along normalized body `s`, trailing caudal flexion).
+- Keep the anatomical pivot and cell-height contract compatible with
+  `manifest_check.py` (C7) and `turn2_check.py`.
+- Compare old vs. new 5-pose turn strips at actual Roku display size before
+  promoting any species.
+
+### Dependencies
+
+- [FISH-ART-05](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins)
+  (manifold/volumetric snout helps prevent grazing-angle rim artifacts at
+  head-on turn angles).
+
+### Regression coverage
+
+- `turn2_check.py`, `turn2_pacing_check.py`, and `v1_parity_check.py` remain
+  green with no entry/exit gait snap or pivot drift.
+
+### Acceptance
+
+Turn-through frames at `28°–85°` show continuous axial curvature and natural
+head/tail lead at Roku display scale, with no rigid-card silhouette.

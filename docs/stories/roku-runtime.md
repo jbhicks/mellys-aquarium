@@ -232,3 +232,52 @@ that drops the live set below the floor of 4.
 No `no bitmap memory` wake-failure loop at day peak; retirement is graceful,
 named, and bounded; fps stays in the measured target; the full-fleet climb
 holds art within the documented budget margin. Verified on hardware 2026-11-21.
+
+
+## ROKU-06 — Structured review hub & depth-bucket water tinting
+
+**Priority/status:** M5 / Ready.
+
+### Goal
+
+Eliminate fragile prose-scraping in the human review hub and apply realistic
+water-extinction tinting across BrightScript depth buckets.
+
+### Current evidence
+
+- [`tools/review_page.py`](../../tools/review_page.py) (633 lines, 91 KB)
+  extracts pending verdicts by regex-scanning freeform Markdown in `BOARD.md`,
+  `CURRENT-STATE.md`, and `docs/stories/*.md` for 22 English phrases (`"human
+  verdict pending"`, `"awaits the human word"`, etc.) and `rglob`-searching 6
+  directories for image tokens. Any wording change silently drops items from the
+  review page.
+- In [`source/fish_catalog.brs`](../../source/fish_catalog.brs), `depthBuckets()`
+  hardcodes `tint: &HFFFFFFFF` identically for `near`, `mid`, and `far` depth
+  tiers, providing no distance-based water-color attenuation.
+
+### Implementation shape
+
+- Drive `review_page.py` from structured data (`APPROVALS.md` table / a
+  JSON/YAML card registry) with explicit evidence paths instead of phrase-matching
+  prose.
+- Calibrate and apply subtle water-color tint modulation to `mid` and `far`
+  entries in `depthBuckets()` (preserving day/twilight/night coherence in
+  `environment.brs`) and verify via simulator/device capture that far fish sit
+  in water depth without losing silhouette readability.
+
+### Dependencies
+
+- [ROKU-01](#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment),
+  [REEF-04](reef-and-water.md#reef-04--sand-caustics-shafts-shadows-bubbles-and-marine-snow).
+
+### Regression coverage
+
+- `review_page.py` produces deterministic output with zero missing evidence
+  links on all open `APPROVALS.md` rows.
+- `check_all.py --deploy` passes and hardware/simulator A/B confirms no
+  day/night tint regression.
+
+### Acceptance
+
+Review hub cards cannot silently vanish due to prose edits, and far-bucket fish
+exhibit subtle, measured water-depth attenuation matching the reef's haze curve.

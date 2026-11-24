@@ -281,6 +281,16 @@ deep-bodied/disc species (spotfin butterflyfish, high-aspect ratio fish), column
 thickness transforms create swollen, hollow "balloons" that distort anatomy
 (the spotfin balloon case, held out of active roster for v0.25.28).
 
+**Code audit (2026-11-24):**
+- [`tools/fish-3d/loft_body.py`](../../tools/fish-3d/loft_body.py) builds
+  `front` (+X) and `backmap` (-X) quad grids by duplicating/negating vertices
+  with `t -> 0` at the silhouette rim and **no boundary welding or perimeter
+  bridge quads**—leaving two disconnected non-manifold open sheets and a
+  razor-thin snout/mouth rim.
+- [`tools/fish-3d/render_fish.py`](../../tools/fish-3d/render_fish.py) still
+  assigns UVs purely by orthographic `(y, z)` bounding-box projection, mirroring
+  asymmetric flank highlights and smearing dorsal/ventral ridges.
+
 ### Implementation shape
 
 - **Route deep-bodied disc species away from procedural photo-lofts:**

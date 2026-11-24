@@ -145,3 +145,52 @@ fail when intentionally broken, and review artifacts identify current bytes.
 A fish/reef change without a current-bytes legend and motion evidence is not
 reviewable; head, eye, and mouth must read as anatomy at broadside and nose-on
 yaw, not merely pass the machine stages.
+
+
+## BAKE-05 — Single-source species metadata & pilot script hygiene
+
+**Priority/status:** M5 / Ready.
+
+### Goal
+
+Every species property lives in one canonical manifest instead of three manual
+tables, and `tools/webgl/pilot/` cleanly separates production gates from
+historical one-off probes.
+
+### Current evidence
+
+- `source/fish_art_table.brs` is cleanly generated from
+  `tools/fish-3d/fish_manifest.json` (`fw`, `fh`), but species config is still
+  duplicated across [`tools/fish-3d/fish_cfg.py`](../../tools/fish-3d/fish_cfg.py)
+  (models/sources/thickness/grid), [`tools/webgl/main.js`](../../tools/webgl/main.js)
+  (`SPECIES`, `GLB`, `BAKE_GLB`), and [`source/fish_catalog.brs`](../../source/fish_catalog.brs)
+  (`fishCatalog()` weights, speeds, traits, depth bands).
+- [`tools/webgl/pilot/`](../../tools/webgl/pilot/) holds 170 `.py`/`.js` scripts,
+  mixing active `check_all.py` gates (`fish_gate.py`, `turn2_check.py`,
+  `identity_mark_check.py`, `v1_parity_check.py`, `manifest_check.py`) with
+  ~160 one-off probe/fix scripts.
+
+### Implementation shape
+
+- Extend `fish_manifest.json` + `manifest_emit.py` to emit the shared studio
+  (`main.js`) and bake (`fish_cfg.py`) lookup tables, and validate consistency
+  against `fishCatalog()` in `manifest_check.py`.
+- Move retired one-off diagnostic scripts out of the active `pilot/` root into
+  `pilot/archive/`, keeping only production gates, active studio runners, and
+  shared helpers in the top-level directory.
+
+### Dependencies
+
+- [FISH-ART-01](fish-anatomy-and-art.md#fish-art-01--canonical-asset-manifest-and-orientation),
+  [BAKE-04](#bake-04--generalized-visual-regression-gates-and-review-rig).
+
+### Regression coverage
+
+- `python tools/check_all.py` passes with zero broken imports or missing gate
+  paths after archiving probes and emitting manifest-driven tables.
+
+### Acceptance
+
+Adding or modifying a species updates one manifest and regenerates downstream
+tables without manual synchronization across Python, JS, and BrightScript.
+`tools/webgl/pilot/` top-level contains only active gates and tooling.
