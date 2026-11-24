@@ -4995,3 +4995,14 @@ all - face proof stays E1's nose-on ladder; J determinism x3, run-1 sil rejected
 afterimage blobs - good self-policing). fish_gate ALL GREEN with ZERO excused reds; v1-parity ALL
 PASS; stage B PROMOTABLE; check_all --full 19/19. v0.25.34 zip current (dist + sim synced);
 VERIFY-08 (deploy word) awaits the human.
+- **REEF-07 PLAN GATE APPROVED -> option (d) = S1+S2+S3 (2026-11-24, autonomous under standing
+  order).** Orchestrator verified the lane's convictions on shipped bytes: anchor deltas 72-78 px
+  (0.43x emergence) vs picked-ref spacing 0.83-3.8x (B) / 1.15-1.61x (C); grain character pit/bump
+  0.78 vs 1.08/1.26 refs; sheets NOT convicted (f 66/147/150 px, mirror exact). S1 raises
+  SPACING_PX 76 -> 160 (STRICTER than the law floor — a spacing increase, never a floor
+  lowering) + tool-regenerated creature manifest; S2 procedural raking-grain CANDIDATE floor
+  (luma-neutral, pin-preserving, x2-md5, full battery) — the sand_floor md5 promotion anchor
+  (43f7f95d) changes ONLY on orchestrator promotion, recorded here first. Sheets findings ESCALATED
+  untouched (row-11 bytes): sheet 1.26x floor luma vs refs 0.80-0.94x; emergence/width 4.8 vs
+  refs 8.5-12 — candidates for a post-promo sheet re-film decision. LIFE-RUNTIME-PROMO stays a
+  separate gate; this hands it the new manifest + the burrow-mark element decision.
