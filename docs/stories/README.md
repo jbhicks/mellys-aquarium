@@ -60,9 +60,9 @@ change both in the same commit.
 | FISH-ART-04 | M0 | In progress — artifact clause priced | 17 | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Ready (M0 closed; route via row 12) | 12 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
-| FISH-ART-07 | M1 | PART-RESOLVED — yaw cap deployed+witnessed v0.25.31 | 20 | Angelfish frontal face read: "cyclops" eye merge |
+| FISH-ART-07 | M1 | PART-RESOLVED — face-fix promoted + deployed+witnessed v0.25.34 (11-24); TV cyclops read -> yaw-cap retirement (slice pre-planned) | 20 | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-MOVE-01 | M1 | In progress | — | Full-turn continuity and pivot-stable art |
-| FISH-MOVE-02 | M1 | In progress | 4 | Motion-driven turns and ordinary course changes |
+| FISH-MOVE-02 | M1 | In progress — posture re-present RELEASED 11-24 (VERIFY-11); fleet posture batch scheduled | 4 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
 | FISH-MOVE-05 | M1 | Verification — cruise closed; turn/dash/rest unobserved | — | Left-facing tail beat reads backwards on the v1 fleet |
@@ -70,11 +70,11 @@ change both in the same commit.
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | In progress | — | Coral/rock material fidelity and soft-life movement |
-| REEF-04 | M2 | In progress | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
+| REEF-04 | M2 | In progress — palette deltas 2-5 APPROVED 11-24 (V-09), apply queued behind live AB3 rig lane | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | REEF-05 | M2 | In progress (one hero per milestone) | — | Layered reef depth, density and detail |
 | REEF-06 | M2 | In progress — 06d shipped + witnessed (v0.25.31); 06e-P promoted, rides next package | 19 | Compose one reef, not a collage of props |
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
-| REEF-07 | M2 | Blocked on source | 10 | Whole-floor seabed capture as production substrate |
+| REEF-07 | M2 | Verification — substrate PROMOTED 11-24 (floor 4cf87f02, 4-burrow spacing); build 35 witnessed, deploy word = VERIFY-12 | 10 | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | Done | — | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done (byte gate added 11-20) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
@@ -86,7 +86,7 @@ change both in the same commit.
 | ROKU-05 | M5 | Done (v0.25.30 device witness) | — | Fish-art byte budget and graceful eviction |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
-| LIFE-01 | M3 | In progress — art promoted, substrate + display verdict open | 10, 11 | Garden-eel colony without ground-plate artifacts |
+| LIFE-01 | M3 | In progress — art + substrate promoted (11-24); runtime promo word open, deploy 35 (V-12) first | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |

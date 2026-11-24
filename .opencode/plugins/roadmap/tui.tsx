@@ -3,7 +3,7 @@ import { Plugin, usePlugin } from "@opencode/plugin/tui"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { For, Show, createMemo, createSignal } from "solid-js"
+import { For, Show, createMemo, createSignal, onCleanup } from "solid-js"
 import { SyntaxStyle } from "@opentui/core"
 
 type Story = {
@@ -306,7 +306,12 @@ function projectDir(context: ReturnType<typeof usePlugin>, sessionID?: string): 
 function StoriesSlot(props: { sessionID?: string }) {
   const context = usePlugin()
   const dir = createMemo(() => projectDir(context, props.sessionID))
-  const stories = createMemo(() => parseStories(dir()))
+  // Registry edits must reach the panel without a TUI restart: re-parse on a
+  // slow tick (file read + regex over one py file — trivially cheap).
+  const [tick, setTick] = createSignal(0)
+  const timer = setInterval(() => setTick((n) => n + 1), 60_000)
+  onCleanup(() => clearInterval(timer))
+  const stories = createMemo(() => (tick(), parseStories(dir())))
 
   return (
     <Show when={stories().length > 0} fallback={<text>Roadmap: no stories in {dir()}</text>}>
