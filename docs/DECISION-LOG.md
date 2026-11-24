@@ -4989,3 +4989,9 @@ landed; witness law did its job.
   and (queued behind the browser rig) the REEF-07 eel-substrate re-capture slice on the picked refs.
   CREDITS: queen v3 derivative provenance block written. Goal PAUSE when lanes return + nothing
   unblocked remains; full ledger here for the user's review.
+- **QUEEN PROMOTION COMMITTED (2026-11-24, closes VERIFY-07 execution): 3f8718d.** Tank J due
+re-shoot landed attempt-1 (broadside pose law means the tank scene cannot show the fused frame at
+all - face proof stays E1's nose-on ladder; J determinism x3, run-1 sil rejected for composer
+afterimage blobs - good self-policing). fish_gate ALL GREEN with ZERO excused reds; v1-parity ALL
+PASS; stage B PROMOTABLE; check_all --full 19/19. v0.25.34 zip current (dist + sim synced);
+VERIFY-08 (deploy word) awaits the human.
