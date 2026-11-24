@@ -5133,3 +5133,12 @@ shadow PASS (44,340 flag px, hb 0.329, 0 convicted); check_all quick 13/13; diff
 The lane's baseline confirmation of the parked lane's 36,664 -> 44,340 px numbers matched to the
 unit. VERIFY-10 card amended: the human's floor candidate now ships with an honest shadow verdict.
 Documented limitation stays: soft grain-consistent floating shadows remain a human art-verdict class.
+- **MIRROR + MOTION-EVIDENCE round (2026-11-24, after human challenge "no unblocked work?").**
+Challenge was right: promised-but-unfinished evidence was sitting on my own cards (V-09 "fleet
+legend gate owed"; legend law "single still necessary not sufficient"). Dispatched PALETTE-AB3
+lane: combo-lighting fleet legibility sheet (8 species, ship-vs-combo same phase), lattice-v2
+breath strip, and REEF07-S2-MOTION caustic-animation floor GIF pair. Also applied the 11-22
+reboot law retroactively: today's lane reports (row8/reef07/promo-plan PLANs, PALETTE-COMPARE +
+metrics, shadow-half before/after evidence + run scripts) mirrored from /tmp to
+tools/webgl/shots/lane-reports/ (on-disk durable, git-ignored like all shots). DEVLOG 18am
+written. Row 17 confirmed properly CLOSED (step 6 DEFERRED = the human's own word).

@@ -2183,3 +2183,35 @@ round's verdicts as cards with serving evidence — `reef06ep-promoted` and
 order: S2b films, the legend reviews, promotion waits, and the deploy slice
 waits for K's tree to go quiet — because `package.py` packages the working
 tree, and unreviewed bytes never ride along silently.
+
+## 18am. The verdict machine: four asks, two caught keepers, and the instruments that grew spines
+
+The 11-23/24 arc was, end to end, about making human verdicts *cheap and honest*.
+From the walk-through to this evening: queen face-fix promoted on the PROMOTE
+word (tank J due re-shoot delivered attempt-1; the lane rejected its own first
+silhouette for composer afterimages — instruments self-policing now), v0.25.34
+packaged queen-only and re-witnessed 175/0 after the packaging pitfall; the
+row-9 anchor audit came back with five rig-constant deltas and *every one of
+them* turned out to sit on a recorded human verdict — the fleet's palette
+questions now arrive as pixel-registered A/B pairs on two cards, with a strict
+surprise: the fog candidate (uMid==uLow kept) makes the seam step *smaller*.
+REEF-07 shipped its substrate candidates behind a real verdict, and when the
+pilot's proxy bars missed on the new scan art, the misses were documented on
+the card instead of the bars being quietly re-derived.
+
+Two catches belong to the re-measure law, not to any lane: the orchestrator's
+own first palette ruling mis-filed the shaft amplitude as non-law until a grep
+of the constant's history surfaced "0.045 stands" — a human close from 11-20;
+and the "pause" logged mid-arc was the goal's keeper overstepping — only the
+human holds that word. Both corrected same-day, in the open, in the log.
+
+The instruments grew spines the same way the fleet's did: the C3 shadow half,
+parked as "OPEN, premise false," now convicts grain-free dark clusters far from
+any caster and cannot be fooled by global tone — the first verdict leg in this
+repo that ships with its own negative controls wired into the selftest. And
+the sidebar learned to show status as a glyph and owed-verdicts as a flag,
+reading the registry as the single source of truth it always was.
+
+What remains is deliberately one thing: four numbered words — deploy 34, five
+palette picks, a floor verdict, a posture ruling — because the machine's whole
+job is that the human's part should be a sitting, not a hunt.
