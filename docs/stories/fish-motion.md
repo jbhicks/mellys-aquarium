@@ -6,9 +6,8 @@ and prebuilt compositor regions; the expensive deformation is filmed offline.
 
 ## FISH-MOVE-01 — Full-turn continuity and pivot-stable art
 
-**Priority/status:** M1 / Five-pose prototype shipped for yellow tang and
-stripebelly puffer in v0.25.13–v0.25.14; other species remain on legacy turns
-until their anatomy and source poses pass review.
+**Priority/status:** M1 / Done — 19-species `turn2` fleet arc shipped via
+`TURN-03` (2026-11-19); <=3.8 px entry seam pop measured and held.
 
 ### Viewer story
 
@@ -95,8 +94,16 @@ passive event-mining verdict + instrument lessons in DECISION-LOG).
 PILOT FILMED 2026-11-20 (`pilot/pitchbank_film.py` + additive `filmPosture`):
 yellow_tang witness-rung cells (pitch ±12°/±22°, bank ±16°/±31° @ yaw 20/30 +
 refs) — all posture gates PASS measured, sheet `FISHMOVE02_posture_yellow.png`;
-fleet batch awaits the human eye gate on the pilot; device-path art-table
-integration needs the human word (DECISION-LOG 2026-11-20).
+**RE-PRESENTED + RELEASED 2026-11-24 (`VERIFY-11`, `docs/APPROVALS.md` row 8):**
+re-filmed on the promoted scan-geometry tangs (`ROW8`). Architecture constraint
+(2026-11-24 audit): `roCompositor` sprites blit `roRegion`s 1:1 (each sheet
+multiplies decoded RGBA by `2 dirs × (1 + 0.76² + 0.54²) = 3.74×`), and `ROW8`
+proved pitch rungs (`±12°/±22°`) are 100% pure 2D in-plane rotations (0.005%
+area delta) while `±16°` bank separates by ~2 px at 110 px catalog scale —
+price decoded VRAM explicitly and prefer load-time `DrawRotatedObject` into
+cached regions for pure 2D pitch, reserving baked cells strictly for 3D
+bank/yaw foreshortening. Mass species filming stays gated on the deferred
+scan-geometry bar-law pick (`b69ffb8`).
 
 ### Viewer story
 
@@ -290,11 +297,10 @@ occasional foreground passes without z-popping, resolution pumping, memory
 warnings, or a drop below the measured frame-rate target.
 ## FISH-MOVE-05 — Left-facing tail beat reads backwards on the v1 fleet
 
-**Priority/status:** M1 / all rig channels measured CLEAR on current bytes (sheet,
-model, screen, device cruise matrix 2026-11-21 — zero reversal signatures
-anywhere); remaining: the states the static probe holds fixed (turn entry, dash,
-rest) — still UNWITNESSED. The v0.25.30 deploy witness closed the OOM/budget
-question but recorded no wave states; see "Device witness outcome" below.
+**Priority/status:** M1 / Done — all rig channels measured CLEAR on current
+bytes (sheet, model, screen, device cruise matrix 2026-11-21 — zero reversal
+signatures anywhere) and **TV device witness PASS 2026-11-23 (`VERIFY-01`:
+cruise + turn/dash/rest closed on Melly's Roku, `5e3e0e1`)**.
 Do NOT sign-flip the wave law.
 TRANSPLANTED TO `main` 2026-11-21 from the orphaned slot-C lineage
 (`origin/live/c-qwen2`, rounds 1–3, 2026-11-18) and RE-VERIFIED on current
@@ -479,7 +485,8 @@ remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.
 
 ## FISH-MOVE-06 — Curved vertebral kinematics for baked turn poses
 
-**Priority/status:** M1 / Ready.
+**Priority/status:** M1 / Ready (spec corrected 2026-11-24 to target the live
+WebGL `turn2` rig rather than dead Blender rotation).
 
 ### Goal
 
@@ -488,17 +495,25 @@ a rigid cardboard mesh rotating around its centroid.
 
 ### Current evidence
 
-[`tools/fish-3d/render_fish.py`](../../tools/fish-3d/render_fish.py) (`--turn`
-mode) renders turn poses at `28°`, `58°`, and `85°` by applying a rigid global
-Z-rotation (`Matrix.Rotation(yaws[fi], 4, "Z")`) around the mesh mean. At steep
-yaw angles (`85°`), this exposes a flat/knife-edge profile with zero head lead,
-vertebral C-bend, or caudal flexion.
+Shipped 5-pose `turn2` sheets (`[0°, 22.5°, 45°, 67.5°, 90°]`) are filmed in
+the **WebGL studio** via [`tools/webgl/pilot/turn2_page_runner.js`](../../tools/webgl/pilot/turn2_page_runner.js)
+and [`tools/webgl/main.js`](../../tools/webgl/main.js) (`turn2_bake.py` only
+packs negatives; [`tools/fish-3d/render_fish.py`](../../tools/fish-3d/render_fish.py)
+only exports rest-pose GLBs today — its `--turn` `Matrix.Rotation` is a legacy
+Blender path, and [`tools/fish-photo/swim.py`](../../tools/fish-photo/swim.py)
+synthesizes cosine-foreshortened turns separately for direct-2D species). At
+steep yaw angles (`67.5°–90°`), rigid mesh yaw exposes a stiff profile without
+head lead, vertebral C-bend, or trailing caudal flexion.
 
 ### Implementation shape
 
-- Replace the rigid `--turn` rotation in `render_fish.py` / `turn2_bake.py`
-  with an analytic C-bend spine deformation (head leading into the turn, smooth
-  curvature along normalized body `s`, trailing caudal flexion).
+- Implement analytic C-bend spine deformation in the canonical **WebGL vertex
+  shader / `turn2` filming rig** (`tools/webgl/main.js` + `turn2_page_runner.js`:
+  head leading into the turn, smooth curvature along normalized body `s`,
+  trailing caudal flexion), retiring or syncing `render_fish.py --turn` so the
+  shader remains the single deformation spec (`AGENTS.md`).
+- Evaluate whether direct-2D turn synthesis (`tools/fish-photo/swim.py`) needs
+  a matching axial warp or explicit exemption.
 - Keep the anatomical pivot and cell-height contract compatible with
   `manifest_check.py` (C7) and `turn2_check.py`.
 - Compare old vs. new 5-pose turn strips at actual Roku display size before

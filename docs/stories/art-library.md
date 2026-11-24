@@ -31,7 +31,11 @@ unchanged.
 - Include source/provenance identity so downloaded art cannot be confused with a
   different model or bake.
 - Model transient download/decode and light-bucket rebuild peaks, not only the
-  steady-state set size.
+  steady-state set size. Account for the actual Roku `roBitmap` decoded-RGBA
+  multiplier (`2_dirs × (1 + 0.76² + 0.54²) = 3.74×` single-direction sheet
+  RGBA across `near`/`mid`/`far` buckets in `source/main.brs:221-253`), and
+  close the `ctx.turn2Art` budget/eviction omission (`main.brs:852, 1567`) first
+  so tier selection cannot blow the ~63–66 MiB device heap wall.
 
 ### Acceptance
 

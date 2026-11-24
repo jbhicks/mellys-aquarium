@@ -82,9 +82,9 @@ contract ALL PASS, pigment keep 112% ncc 0.91, eye-check PASS —
 `shots/direct2d/pink_maomao_candidate.png`); **CLOSED: promotion word given
 11-22 (row 15), PROMOTED `7440bc6` — 24th species, fleet roll ALL GREEN,
 shipped in v0.25.31 + device-witnessed 11-22.** DECISION-LOG 2026-11-20.
-Also open, roster-state not art: `spotfin` is held out of the active roster per
-the route decision but still ships a catalog row — a device-bytes ruling, not
-unilateral.
+`spotfin` direct-2D was PROMOTED (`9a8cd3c`) and active roster RE-ARMED
+(`ebf8078`, APPROVALS row 12 closed 2026-11-22) — all 24 sheeted species are
+live.
 
 ## Target distribution
 

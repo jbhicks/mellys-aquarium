@@ -841,7 +841,13 @@ law (transparent centre/thin rim/asymmetric highlight), bubbles concentrated
 into two vent plumes, marine snow given per-particle sizes; standing rig
 instrument `pilot/reef04_particles_audit.js` — ALL LAWS PASS. The row-476
 tone line is the INTENTIONAL fogged-ridge silhouette (law #2; toggle +
-projection + profile receipts). DECISION-LOG 2026-11-20.
+projection + profile receipts). DECISION-LOG 2026-11-20. **STUDIO PALETTE
+APPLIED + WITNESSED 2026-11-24 (`VERIFY-09`, `6ac04a4` + `b69ffb8`):** warm sand
+`0xf7ddbe`, shaft amplitude `0.108`, 5-column `lattice-v2`, desaturated fog
+`0x6e98ad` (`uMid==uLow==fog==bg`), violet ceiling kept. Remaining open clauses
+are on the **Roku 2D translation** side: multi-frame/evolving caustics + fish
+dapple variant, virtual-depth/light-skewed fish shadows (replacing the 2-ellipse
+scheme in `source/main.brs:1150-1180`), and subtle shaft motion.
 
 ### Current caustics evidence
 
@@ -908,15 +914,15 @@ composite.
 
 ## REEF-07 — Whole-floor seabed capture as production substrate
 
-**Priority/status:** M2 / Blocked-on-source (both clauses, 2026-11-19): asset
-rejected as seabed (clause-1 verdict) AND as hero boulder (pivot verdict);
-needs a re-capture (floor: flat slab; boulder: closed exterior).
-SOURCE UPDATE 2026-11-20: the texture-side input is no longer AI/capture-only —
-`tools/reef-photo/ref/sand_aragonite_StJohn_CC-BY2.jpg` (3008×2000, CC BY 2.0,
-bake-safe, license verified) is adopted as biogenic-sand grain reference for
-whichever substrate route ships; the GLB capture clause stays open. SWEEP
-CONFIRM 2026-11-20: rows unchanged — both clauses remain blocked on the human
-re-capture (DECISION-LOG 2026-11-20).
+**Priority/status:** M2 / Verification — **SUBSTRATE PROMOTED 2026-11-24
+(`VERIFY-10`, `114750b`):** procedural raking-grain `images/scenery/sand_floor.png`
+(`4cf87f02`, derived from the CC BY 2.0 aragonite grain reference, shadow-half
+redesign PASS `c68343c`, motion-under-caustics verified `PALETTE-AB3`) +
+4-burrow spacing (`57e1bfdf`) packaged and witnessed in deterministic build 35
+(`1342dd46`), awaiting deploy word `VERIFY-12`. Historical note: the 2026-11-08
+`reef_head.glb` 3D capture failed source-proof both as seabed and hero boulder
+(2026-11-19 verdicts below); the promoted procedural grain bake satisfies the
+production substrate need for `LIFE-01`.
 
 The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
 (28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one

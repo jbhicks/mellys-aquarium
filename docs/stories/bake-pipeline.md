@@ -107,7 +107,7 @@ repository history is untouched.
 
 ## BAKE-04 — Generalized visual regression gates and review rig
 
-**Priority/status:** M0/M5 / In progress; expand as defects are found.
+**Priority/status:** M0/M5 / Done (runner); expand as defects are found.
 
 ### Implementation shape
 
@@ -149,7 +149,11 @@ yaw, not merely pass the machine stages.
 
 ## BAKE-05 — Single-source species metadata & pilot script hygiene
 
-**Priority/status:** M5 / Ready.
+**Priority/status:** M5 / In progress — half-2 (pilot archive hygiene) shipped
+2026-11-24 (`fdea4b4`: 155 active scripts kept by reference/recency/import
+closure, 15 retired probes moved to `pilot/archive/` with `BROKEN-PATHS.txt`,
+7 zero-ref gate-named scripts flagged for audit); half-1 (single-source metadata
+emit across Python, JS, and BrightScript) is Ready.
 
 ### Goal
 

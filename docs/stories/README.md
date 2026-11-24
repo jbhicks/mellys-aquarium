@@ -26,24 +26,23 @@ Every visual story must include still and motion evidence from the current
 pipeline. Every defect found in one fish should prompt a fleet-wide check before
 a species-specific exception is considered.
 
-## Active operational priorities (2026-11-22 re-read; supersedes the 2026-11-19 and 2026-11-15 tables where they differ)
+## Active operational priorities (2026-11-24 audit; supersedes 2026-11-22)
 
-Evidence basis: `docs/CURRENT-STATE.md` status snapshot, `docs/DECISION-LOG.md`
-through the 2026-11-22 FISH-ART-07 diagnosis entry, and commits through
-`89a9f57`. Device is v0.25.30 with the OOM/budget witness complete (APPROVALS
-row 1 closed). The live human-decision queue is `docs/APPROVALS.md`.
+Evidence basis: `docs/CURRENT-STATE.md`, `docs/DECISION-LOG.md` through the
+2026-11-24 verdict/palette/hygiene rounds, and commits through `d11da18`.
+Device is **v0.25.34** live + runtime-witnessed (`ce6fbd73`); **v0.25.35**
+(REEF-07 raking-grain floor + 4-burrow anchors) is deterministic-packaged and
+witnessed (`1342dd46`), awaiting `VERIFY-12`. Live human sign-offs live in the
+`VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
-| — | ROKU-01 | [Roku runtime](roku-runtime.md#roku-01--mandatory-compilepackageart-preflight-and-safe-deployment) | Mandatory preflight blocks packaging | Done (device witness 11-21) |
-| **P0** | REEF-06 / REEF-06a | [Reef and water](reef-and-water.md#reef-06--compose-one-reef-not-a-collage-of-props-top-visual-priority) | One reef, not a collage — CC0 boulder intake for the right wall | In progress (row 19 answered) |
-| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on eye merge | PART-RESOLVED — route (1) yaw cap deployed + witnessed v0.25.31; route (2) sculpt decision on the filmstrips (row 20) |
-| **P1** | FISH-ART-05 / FLEET-01 | [Fish art](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins), [Palette](fleet-palette-and-species.md) | Direct-2D cutouts for deep-bodied species | In progress (APPROVALS 12) |
-| ~~P1~~ | SKIN-01 | [Palette](fleet-palette-and-species.md) | Re-author the 7 waiver species' v2 skins with authored shading depth | Done |
-| ~~P1~~ | TURN-03 | [Fish motion](fish-motion.md) | Turn2 fleet arc | Done |
-| **P1** | BAKE-04 | [Bake pipeline](bake-pipeline.md#bake-04--generalized-visual-regression-gates-and-review-rig) | Unified blocking pre-flight + standing fleet legend | Done (runner); gate list grows with defects |
-| ~~P2~~ | ROKU-02 | [Roku runtime](roku-runtime.md#roku-02--incremental-brightscript-modularization) | Modularize `source/main.brs` | Done |
-| ~~P2~~ | ROKU-04 | [Roku runtime](roku-runtime.md#roku-04--simulatorbuild-identity-and-workspaceruntime-safety) | Simulator/build identity and workspace/runtime safety | Done |
+| **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Close `turn2Art` ~8 MiB budget/eviction leak + wire free `mid`/`far` depth-bucket water tint | Ready (audit finding 11-24; half-1 hub shipped `029c630`) |
+| **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Verification (`VERIFY-12` deploy 35 open) |
+| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
+| **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
+| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Single-source species metadata emit (`fish_manifest.json` -> Python/JS/BRS) | In progress (half-2 pilot archive shipped `fdea4b4`) |
+| **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Analytic C-bend spine kinematics in the WebGL `turn2` rig (spec fixed 11-24) | Ready (gated on FISH-ART-05 snout volume) |
 
 
 ## Index
@@ -61,32 +60,32 @@ change both in the same commit.
 | FISH-ART-05 | M1 | Ready (M0 closed; route via row 12) | 12 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
 | FISH-ART-07 | M1 | PART-RESOLVED — face-fix promoted + deployed+witnessed v0.25.34 (11-24); TV cyclops read -> yaw-cap retirement (slice pre-planned) | 20 | Angelfish frontal face read: "cyclops" eye merge |
-| FISH-MOVE-01 | M1 | In progress | — | Full-turn continuity and pivot-stable art |
-| FISH-MOVE-02 | M1 | In progress — posture re-present RELEASED 11-24 (VERIFY-11); fleet posture batch scheduled | 4 | Motion-driven turns and ordinary course changes |
+| FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
+| FISH-MOVE-02 | M1 | In progress — posture re-present RELEASED 11-24 (VERIFY-11); bar-law + VRAM/pitch architecture next | 8 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
-| FISH-MOVE-05 | M1 | Verification — cruise closed; turn/dash/rest unobserved | — | Left-facing tail beat reads backwards on the v1 fleet |
-| FISH-MOVE-06 | M1 | Ready | — | Curved vertebral kinematics for baked turn poses |
-| FLEET-01 | M1b | In progress | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |
+| FISH-MOVE-05 | M1 | Done (TV witness PASS 11-23, VERIFY-01) | — | Left-facing tail beat reads backwards on the v1 fleet |
+| FISH-MOVE-06 | M1 | Ready (spec fixed 11-24: WebGL turn2 rig) | — | Curved vertebral kinematics for baked turn poses |
+| FLEET-01 | M1b | In progress (24 species live; spotfin + maomao shipped) | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | In progress | — | Coral/rock material fidelity and soft-life movement |
-| REEF-04 | M2 | In progress — palette deltas 2-5 APPROVED 11-24 (V-09), apply queued behind live AB3 rig lane | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
+| REEF-04 | M2 | In progress — studio palette 2-5 APPLIED+WITNESSED 11-24 (V-09); Roku caustic/shadow translation open | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | REEF-05 | M2 | In progress (one hero per milestone) | — | Layered reef depth, density and detail |
-| REEF-06 | M2 | In progress — 06d shipped + witnessed (v0.25.31); 06e-P promoted, rides next package | 19 | Compose one reef, not a collage of props |
+| REEF-06 | M2 | In progress — 06d (v0.25.31) + 06e-P (v0.25.32) shipped; floor superseded by REEF-07 in build 35 | 19 | Compose one reef, not a collage of props |
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
 | REEF-07 | M2 | Verification — substrate PROMOTED 11-24 (floor 4cf87f02, 4-burrow spacing); build 35 witnessed, deploy word = VERIFY-12 | 10 | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | Done | — | One canonical transparent-RT bake path |
-| BAKE-02 | M0 | Done (byte gate added 11-20) | — | Provenance, reproducibility, and full-quality bake assets |
+| BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
-| BAKE-05 | M5 | Ready | — | Single-source species metadata & pilot script hygiene |
+| BAKE-05 | M5 | In progress — half-2 pilot archive shipped (fdea4b4); half-1 metadata emit ready | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed) | 1 | Mandatory compile/package/art preflight and safe deployment |
-| ROKU-02 | M5 | Done (device behavior witness still open) | — | Incremental BrightScript modularization |
+| ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
-| ROKU-05 | M5 | Done (v0.25.30 device witness) | — | Fish-art byte budget and graceful eviction |
-| ROKU-06 | M5 | Ready | — | Structured review hub & depth-bucket water tinting |
+| ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24) | — | Fish-art byte budget and graceful eviction |
+| ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint ready | — | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | In progress — art + substrate promoted (11-24); runtime promo word open, deploy 35 (V-12) first | 10, 11 | Garden-eel colony without ground-plate artifacts |

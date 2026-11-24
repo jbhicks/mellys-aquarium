@@ -492,21 +492,17 @@ the ramp. Anal origin and peduncle already match — do not touch.
 > stage 1 PASS ×4 + stage 2 axis CLEAN ×3 independently re-run by the
 > orchestrator; wrong-fish law verified by embedded-texture md5 (each candidate
 > carries only its own species photo). Hub card `tang-s2a-cleared`. **S2b
-> executing 2026-11-23** (BOARD row L): filming the three cleared candidates
-> through the six-stage gate chain + fleet legend + motion strips, staged
-> candidates only — promotion is a separate gated act; the f6 waiver stands as
-> ruled and is due its legend-stage human review when the S2b contact sheet
-> lands.
+> PROMOTED + DEPLOYED 2026-11-23 (`VERIFY-02`, `5e21846`, rode v0.25.33 `2bfec1f`):**
+> scan-geometry tang fleet promoted and live on device.
 
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
-**Status:** PART-RESOLVED + DEPLOYED (2026-11-22) — skin repaint lane hit its
-ceiling; route (1), the runtime yaw cap, was orchestrated-approved, WITNESSED
-GREEN (FA07-R3: 511 flips / zero fused-cell presentations / pacing PASS /
-flag-off control byte-reproduces PRE), promoted (`yawCapCandidate()
-enabled:true`) and **shipped on the device in v0.25.31 the same night** under
-the standing deploy order. See "Decision" below — only route (2) funding is
-still a human call (APPROVALS row 20).
+**Status:** PART-RESOLVED + ROUTE (2) DEPLOYED (2026-11-24) — route (1) runtime
+yaw cap (`source/main.brs:822`) shipped in v0.25.31; route (2) model/UV sculpt
+was funded 2026-11-23 (`docs/APPROVALS.md` row 20), **PROMOTED (`3f8718d`)**,
+and **DEPLOYED + WITNESSED in v0.25.34 (`1602f9b`, `VERIFY-08`)**. Open:
+`VERIFY-13` TV cyclops eyeball check — if clean, execute the pre-planned 1-line
+runtime yaw-cap retirement (`shots/lane-reports/cap-slice-PLAN.md`).
 
 **DECISION (awaiting human):** nose-on fusion is geometric, not skin-repositionable
 (measured — see below). Three routes: **(1) runtime cell cap** — limit the on-device

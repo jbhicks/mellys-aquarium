@@ -63,7 +63,10 @@ for the current build.
 
 ## ROKU-02 — Incremental BrightScript modularization
 
-**Priority/status:** M5 / Ready when it reduces risk for an active feature.
+**Priority/status:** M5 / Done — device witnessed across v0.25.30–34 (`main.brs`
+reduced 4,624 → 2,327 lines across `fish_catalog.brs`, `diagnostics.brs`,
+`environment.brs`, `fish_behavior.brs`, `reef_anchors.brs`, and generated
+`fish_art_table.brs`).
 
 ### Current evidence
 
@@ -236,7 +239,12 @@ holds art within the documented budget margin. Verified on hardware 2026-11-21.
 
 ## ROKU-06 — Structured review hub & depth-bucket water tinting
 
-**Priority/status:** M5 / Ready.
+**Priority/status:** M5 / In progress — half-1 (structured review hub +
+`PROSE_LEFTOVER` guard) shipped 2026-11-24 (`029c630`: `--with-scanned` dead
+path deleted, `CARDS` + `VERIFY` registries are sole content source, 25-phrase
+scanner enforces 0 uncovered pending lines in `--check`); half-2 (`depthBuckets`
+water-extinction tinting) is Ready and zero per-frame cost (`source/main.brs:244`
+already bakes `coolDim(bk.tint, lf)` into pre-scaled `mid`/`far` sheets).
 
 ### Goal
 

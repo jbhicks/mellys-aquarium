@@ -21,12 +21,16 @@ browser re-capture, human — deferred 11-22) + the runtime row;
 > set implemented — measured 6x per-instance memory error, 3.49 MiB -> 581 KiB
 > worst case; eels retract at night; per-anchor facing; sim-only debug-variant
 > witness + release-build grep guard; `creaturesEnabled()` stays false — the
-> row-10 substrate clause is untouched). **Crash audit 2026-11-23: the
-> dispatched implementation lane died in the 11-22 strixite crash before
-> landing any byte** — `creatureHoles` still hand-listed, `artSetForCreature`
-> still dead code, no `creature_anchors.py` in the tree. Re-dispatched as
-> BOARD row K-orch-life under the same seven rulings; nothing lands until the
-> orchestrator reviews its sim-witness evidence.
+> row-10 substrate clause is untouched). **SHIPPED (`K-orch-life`, 2026-11-23):**
+> `tools/fish-render/scenery/creature_anchors.py` + generated
+> `images/creatures/manifest.json`, `creatureHoles` deleted, shared art set +
+> night retraction live in `source/main.brs:1594-1645` and
+> `source/fish_behavior.brs:1627`. **SUBSTRATE PROMOTED 2026-11-24 (`VERIFY-10`,
+> `114750b`):** raking-grain floor + 4-burrow colony spacing in build 35
+> (`VERIFY-12` deploy word open). Audit catch before `LIFE-RUNTIME-PROMO`:
+> `source/main.brs:1658,1669-1672` applies `depthBuckets.near.scale` (`1.22`) to
+> creatures (fish ignore `near.scale` at `main.brs:239`), upscaling eels 22%
+> blurry — pin creature near scale to `1.0` when enabling.
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
