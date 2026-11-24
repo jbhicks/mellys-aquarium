@@ -5206,3 +5206,20 @@ numbers recomputed clean, determinism reconfirmed.
 Sidebar v4 shipped (`5f1eea6`): NEEDS YOU queue from the registry with `unblocks:` chains, per-row vid,
 attention-first ordering, 60-s refresh tick; VERIFY-13 opened (the TV cyclops read was an unnumbered
 open verdict hiding inside signed V-08 — law: every open human verdict is numbered).
+
+## 2026-11-24 — AB3 evidence accepted; VERIFY-09 deltas 2-5 APPLIED to the studio rig
+
+AB3 lane re-measured: water.js md5 = the locked `14f66c59…`; tree clean; all six new hub links 200.
+Its honest flags are kept on the card, not smoothed: fleet-wide pigment wash -20..-45% (identity
+survives; yellow tang crosses to hue-only legibility at -2.5 luma margin), breath never shows 4-5
+strong columns (lattice fixes SPACING, the breath law owns COUNT), candidate pits slightly grubby in
+vignettes. Motion result for VERIFY-10's file: candidate grain reads as fired-in substrate — temporal
+std 1.71% vs 1.72%, zero pattern swim (lag-0 minimum), render-vs-art correlation 0.985.
+
+Execution (human word 2026-11-24, queued behind this lane by the water.js conflict law): deltas 2-5
+applied — sand `0xf7ddbe`, amp `0.108`, lattice-v2 (`i<5`, `cx 0.31+0.098fi`, falloff `0.9-0.13fi`),
+fog `0x6e98ad` with uMid==uLow==fog==bg moved together; `uTop` violet untouched (delta 1 declined).
+The applied constants were assert-verified through the AB3 lane's own probe regexes (byte-exact vs
+the candidate side the human judged), esbuild parses, check_all quick 14/14. Post-apply witness
+re-baseline (dapple numbers, caustics audit under the new light rig) dispatched as its own lane;
+future bakes inherit the new tone and fish_gate tone-vs-photo grades them at bake time.

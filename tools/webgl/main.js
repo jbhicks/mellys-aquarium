@@ -49,8 +49,8 @@ const scene = new THREE.Scene();
 if (!BAKE_ID) {
   // PSYCHE pass: these two MUST equal the backdrop's uMid/uLow in water.js
   // (seamless-horizon law) — recolouring moves all three together.
-  scene.background = new THREE.Color(0x0f8fa8);
-  scene.fog = new THREE.FogExp2(0x0f8fa8, 0.010);
+  scene.background = new THREE.Color(0x6e98ad);
+  scene.fog = new THREE.FogExp2(0x6e98ad, 0.010);
 }
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 400);

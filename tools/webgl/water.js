@@ -60,9 +60,11 @@ export function createWater(scene, renderer) {
       // (see the gradient window in the shader) or it never reads violet.
       uTop: { value: new THREE.Color(0x9b30f0) },
       // uMid and uLow are the fog colour: the water has to meet the far sand
-      // without a seam, so only the upper half carries the gradient
-      uMid: { value: new THREE.Color(0x0f8fa8) },
-      uLow: { value: new THREE.Color(0x0f8fa8) },
+      // without a seam, so only the upper half carries the gradient.
+      // VERIFY-09 delta 5 (2026-11-24): desaturated toward the A1/A2/A4 anchors;
+      // moved TOGETHER with scene.fog/background in main.js (seamless-horizon law).
+      uMid: { value: new THREE.Color(0x6e98ad) },
+      uLow: { value: new THREE.Color(0x6e98ad) },
       uTime: { value: 0 },
     },
     vertexShader: `
@@ -92,19 +94,23 @@ export function createWater(scene, renderer) {
         // met the sand. Columns are soft gaussians that sway, tilt, breathe,
         // and fade out before the seabed - like the caustics fade with distance.
         float shafts = 0.0;
-        for (int i = 0; i < 3; i++) {
+        // VERIFY-09 delta 4 (2026-11-24): lattice v2 — five columns across the
+        // anchor-measured span, flatter falloff (the old one went negative at i=4).
+        for (int i = 0; i < 5; i++) {
           float fi = float(i);
-          float cx = 0.22 + 0.27 * fi + 0.05 * sin(uTime * 0.05 + fi * 2.4);
+          float cx = 0.31 + 0.098 * fi + 0.05 * sin(uTime * 0.05 + fi * 2.4);
           float xx = (vUv.x - cx + 0.09 * (0.5 - y)) / (0.030 + 0.016 * fi);
           float breath = 0.55 + 0.45 * sin(uTime * 0.037 + fi * 1.7);
-          shafts += exp(-xx * xx) * (0.9 - 0.28 * fi) * breath;
+          shafts += exp(-xx * xx) * (0.9 - 0.13 * fi) * breath;
         }
         float shaftMask = smoothstep(0.02, 0.42, y);
         // taper the painted light to zero at the seabed line: past the horizon
         // the sand carries the light (its own caustics), and if the water side
         // stays brighter than the sand side the junction draws a clean line
         float seam = smoothstep(0.43, 0.60, y);
-        c += (vec3(0.70, 1.0, 0.92) * shafts * shaftMask * 0.045 + glow) * seam;
+        // VERIFY-09 delta 3 (2026-11-24, supersedes the 11-20 "0.045 stands"):
+        // amplitude at the picked anchors' level (x2.4).
+        c += (vec3(0.70, 1.0, 0.92) * shafts * shaftMask * 0.108 + glow) * seam;
         gl_FragColor = vec4(c, 1.0);
         // go through the same tone map and output transform as the lit
         // geometry, otherwise the backdrop cannot match the fogged sand
@@ -157,7 +163,8 @@ export function createWater(scene, renderer) {
   shared.uCFExp = { value: 2.0 };
   const sandMat = new THREE.MeshStandardMaterial({
     map: sandTex,
-    color: 0x74b3b0,
+    // VERIFY-09 delta 2 (2026-11-24): warm pale sand toward the anchor photos.
+    color: 0xf7ddbe,
     roughness: 1.0,
   });
   // fine, fast-moving filaments: a coarse web reads as a plastic net tiled
