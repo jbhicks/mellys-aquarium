@@ -135,6 +135,21 @@ def scan_docs():
 
 
 CURATED = [
+    ("palette-ab", "PALETTE A/B: row-9 anchor audit -> five proposed rig-constant deltas (evidence frames + probes; two reverse recorded verdicts)",
+      "Measured vs your picked anchors A1/A2/A4 (report shots/PALETTE-AB/README.md + /tmp/opencode/palette-refs/PALETTE-COMPARE.md). "
+      "All five are DECISIONS, none applied: (1) violet ceiling uTop -> pale green reverses the PSYCHE pass; "
+      "(2) warm sand tint (big visual gain, but near-sand dapple witness number re-baselines); "
+      "(3) shafts x2.4 reverses your 2026-11-20 '0.045 stands' close - new evidence: the new pair reaches the A1-anchor level at 0 clipped px; "
+      "(4) shaft lattice 3->5 needs a corrected v2 (lane caught itself: my columns land off-frame); "
+      "(5) fog line needs the uMid!=uLow reading of law #2.",
+      "shots/PALETTE-AB/PALETTE-AB-ship-full.png shots/PALETTE-AB/PALETTE-AB-cand-full.png shots/PALETTE-AB/PALETTE-AB-sand2x-PAIR.png shots/PALETTE-AB/PALETTE-AB-shafts-PAIR.png shots/PALETTE-AB/PALETTE-AB-seabed2x-PAIR.png shots/PALETTE-AB/README.md",
+      "/tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md 2026-11-24 palette entries"),
+    ("reef07-eelsub", "REEF-07 SUBSTRATE RE-CAPTURE CANDIDATES: spacing law 76->160 (6->4 burrows) + procedural raking-grain sand floor (gate-complete, nothing promoted)",
+      "Plan-gate option (d) executed on your VERIFY-05 picks. S1: SPACING_PX 160 (0.87x emergence = densest honest front pair in Bali-B; strictly stricter than the 74 px law floor) -> colony x 374/536/692/854 "
+      "(gaps ~160 px vs old 6x78 picket fence). S2: offline procedural raking grain, pit/bump 0.77->1.07 (refs C 1.08 / E 1.26), luma ~neutral; x3-runs md5 4cf87f02; floor NOT overwritten (anchor stays 43f7f95d). "
+      "Gates: floor_gate 10/10, density probe unchanged, creature_gate PASS, check_all --full 19/0/0. One honest deviation: fine-grain RMS 0.092->0.144 (instrument sweep says 1.05 floor unreachable at shipped fine amplitude - the 3x crop is the check).",
+      "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07/REEF07-S2-delta-colony-3x.png shots/REEF07-S2-candidate-sand_floor.png shots/REEF07/REEF07-SUMMARY.md shots/REEF07-S1-anchors.md",
+      "/tmp/opencode/reef07/PLAN.md docs/DECISION-LOG.md 2026-11-24 REEF-07 entries"),
     ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
       "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
       "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/LEGEND-sheets-post-queen.png",
@@ -365,6 +380,24 @@ VERIFY = [
      "ask": "Reply 'deploy 34' when the queen face-fix package should go to Melly's Roku. It also "
            "contains the already-signed tang art (33 shipped first, so this is the queen delta). "
            "After deploy: eyes on nose-on turns - the cyclops should be gone."},
+    {"vid": "V-09", "card": "palette-ab", "status": "open",
+     "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
+     "ask": "Walk the A/B pairs (ship left, candidate right; all pixel-registered, zero clips) and answer "
+            "per delta: (1) uTop violet -> pale green? reverses the PSYCHE pass. (2) warm sand tint? (dapple "
+            "witness number re-baselines if yes; fleet legend gate owed). (3) shafts x2.4? supersedes the "
+            "11-20 '0.045 stands' close - that A/B read as imperceptible at its presentation; this one lands "
+            "at your picked anchors' level. (4) if 3 is yes: lattice v2 (~0.31+0.098*i, flatter falloff) to "
+            "put 4-5 columns on-frame. (5) fog line ~0x6e98ad + uMid!=uLow reading of law #2? No repo bytes "
+            "moved; water.js md5 byte-identical throughout."},
+    {"vid": "V-10", "card": "reef07-eelsub", "status": "open",
+     "title": "REEF-07 SUBSTRATE VERDICT (promote / correct / hold)",
+     "ask": "(1) 3x colony crop: does the procedural grain read as raked sand at display size (your "
+            "grain ruling 2026-11-23), or too busy? (2) A/B full floor + delta map: anything reading as "
+            "speckle/dots? (3) the 4-burrow colony (374/536/692/854) vs your picked refs' spacing. If "
+            "green: I promote candidate 4cf87f02 (one-file md5-anchored sand swap) + tool-regenerated "
+            "4-anchor manifest for the next gated package; creatures stay dark-on until LIFE-RUNTIME-PROMO "
+            "regardless. Note: a full-suite packaging side effect briefly baked the candidate manifest "
+            "into dist - caught, reverted, production zip re-witnessed 175/0 byte-identical (see log)."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "

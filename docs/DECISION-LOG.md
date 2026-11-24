@@ -5020,3 +5020,32 @@ VERIFY-08 (deploy word) awaits the human.
   candidate because warm albedo moves them. If A/B clean: single committed water.js palette commit +
   VERIFY item with A/B frames for the human's eye. Verify-page stays cleared otherwise; sole open
   checklist item remains VERIFY-08 (deploy 34).
+- **PALETTE RULING CORRECTED -> VERIFY-09, nothing applied (2026-11-24).** My earlier split ("deltas
+2-4 non-law") was WRONG on delta 3: DECISION-LOG 2026-11-20 verdict round records "**Light shafts:
+CLOSED as-is** (human saw no difference; 0.045 stands)" — the amplitude constant IS a human verdict,
+so x2.4 supersedes rather than follows it. Caught by the re-measure law (grep of the constant's
+history before editing). A/B lane evidence meanwhile proved out: pixel-registered pairs, shaft p90
+0.016->0.033 at A1-anchor level, 0 clipped px, seam step unchanged, water.js md5 byte-identical
+throughout (temp-edit + revert honored); the lane also caught MY lattice spec (5 columns land mostly
+off-frame; the (0.9-0.28*fi) falloff goes NEGATIVE at i=4 — verified from source) and self-corrected
+to a v2 spec (cx 0.31+0.098i, flatter). Shadow-depth window read deepens 23.6->30.8% on candidate
+(canonical 9.5% was a different window; delta is the valid read) and the caustics-audit dapple metric
+relatively re-baselines 6.2->2.4% on the brighter sand (absolute field untouched, 0 clipped) — both
+flagged on the card. Final: ALL FIVE deltas are human decisions, frames on card `palette-ab`.
+- **REEF-07 S1+S2 DELIVERED, candidates only; VERIFY-10 opened (2026-11-24).** Orchestrator
+re-measured the lane's claims on shipped bytes: SPACING_PX 76->160 + COLONY_SIZE 6->4 in the tool
+law (STRICTER, never a floor lowering), manifest tool-regenerated to x 374/536/692/854 (gaps
+162/156/162), candidate floor x3-runs md5 4cf87f02 (shipped anchor 43f7f95d untouched), floor_gate
+10/10, check_all --full 19/0/0. S1 candidate bytes STASHED out of the tree
+(/tmp/opencode/reef07/s1-candidate.patch + shots/REEF07/REEF07-S1-candidate-manifest.json) until
+the word; grain generator committed as a reproducible tool.
+- **PACKAGING PITFALL FOUND + DIST RESTORED (2026-11-24, LAW NOTE).** The full-suite run with S1
+bytes uncommitted in the tree RE-BAKED dist/aquarium.zip with the CANDIDATE creature manifest
+(check_all --full runs package.py x2 then package --sim, and --sim LEAVES dist as the daytime sim
+variant: +sim_entry, patched environment.brs). VERIFY-08's "queen delta only" promise was thus
+briefly untrue at the byte level. Caught by zip-vs-tree re-witness; fixed by reverting the two S1
+files and re-running package.py (production) LAST. Re-witnessed: dist zip 175 entries byte-identical
+to tree, no sim_entry, build_version=34, size back to 18131557. LANE LAW going forward: never run
+check_all --full with uncommitted CHANNEL bytes in the tree; and always finish the session with a
+production package.py run before quoting dist bytes to the human. tools/sim/web copy correctly holds
+the sim variant.
