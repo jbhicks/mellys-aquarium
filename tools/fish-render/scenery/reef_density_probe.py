@@ -42,10 +42,11 @@ Default mode (used by check_all's `reef-density` stage) is unchanged.
 images/scenery itself - from PNGs + manifest only, and never touches the
 baseline path. Exit 0 iff every measurable candidate law passes (NO-VERDICT
 blocks too); --expect-fail inverts the verdict for negative-control testing.
-The C3 shadow sub-verdict OPEN (verdict split, orchestrator ruling 2026-11-23)
-is printed with its numbers and recorded in the JSON, never counted green, and
-does not gate the exit - the pool half drives C3, see the C3 calibration
-addendum.
+The C3 shadow sub-verdict is a real PASS/FAIL since the 2026-11-24 bimodal-sand
+redesign (orchestrator go; supersedes the 2026-11-23 OPEN parking, which existed
+only because the row-p80 sunlit premise was non-adjudicable on post-06c art).
+The pool/shadow verdict split still reports per-half verdicts; C3 FAILs if either
+half convicts. See the C3 calibration addendum.
 
 Usage: python reef_density_probe.py [--write-baseline]
 Exit 0 iff the baseline laws hold: no repeated silhouettes, and cover/gap/sand-line
@@ -321,23 +322,32 @@ def measure(lay, top=None):
 #      = 0.193. That is exactly the REEF-06 "no reef wall receding" defect.
 #
 #   C3 CONTACT FOOTPRINT (complements floor_gate, which owns the bottom-edge
-#      / alpha-cliff laws): on the static runtime composite, sand that is
-#      dark relative to its own row's sunlit level (>= SHADOW_DIN luma below
-#      the row p80 over visible sand) must sit downstream of a caster body
-#      (dilate(occupancy, shadow tol)), and every body base with visible sand
-#      below it must show a contact pool (>= POOL_DIN luma dip within 24 rows
-#      of the base) at >= POOL_MIN of measurable columns. The sunlit baseline
-#      is the per-row p80 of VISIBLE sand, so no global reference is assumed.
-#      Far-band bases are excluded (the runtime bakes contact shadow from the
-#      mid/fg occupancy only - floor law, documented). Coverage guard: if
-#      < BASE_COVER_MIN of the body-base columns that HAVE visible sand below
-#      them are measurable, C3 is NO-VERDICT (2026-11-23: the denominator used
-#      to be ALL base columns - see the dated addendum below for why that
-#      structurally no-verified on grounded art). VERDICT SPLIT (2026-11-23
-#      ruling): the top-level C3 verdict is driven by the POOL half; the
-#      shadow half reports its own sub-verdict, OPEN (never green) where it
-#      convicts on an otherwise pool-clean scene, FAIL on collage-class scenes
-#      whose pool half also fails.
+#      / alpha-cliff laws): on the static runtime composite, TWO halves:
+#      POOL (unchanged): every body base with visible sand below it must show a
+#      contact pool (>= POOL_DIN luma dip below the row p80 within 24 rows of the
+#      base) at >= POOL_MIN of measurable columns. Far-band bases are excluded
+#      (the runtime bakes contact shadow from the mid/fg occupancy only - floor
+#      law, documented). Coverage guard: if < BASE_COVER_MIN of the body-base
+#      columns that HAVE visible sand below them are measurable, C3 is
+#      NO-VERDICT (2026-11-23: the denominator used to be ALL base columns -
+#      see the dated addendum below for why that structurally no-verified on
+#      grounded art).
+#      SHADOW (recalibrated 2026-11-24, bimodal-sand redesign - the row-p80
+#      "sunlit level" premise was FALSE for post-06c shaft-cloud art, see the
+#      dated addendum): the p80 flag stays, but a flag alone no longer convicts.
+#      A defect is a GRAIN-FREE dark patch: >= SHADOW_CONVICT_PX px of shadow-flag
+#      sand whose local 5x5 grain spread (max-min of visible sand luma) is below
+#      SHADOW_FLAT_MAX, downstream of NO body - the zone spans ALL reef classes,
+#      because the composed art bakes shadows from every depth (measured: the deep
+#      residual cores sit 6-27 px from bg_reef feet, 50-95 px from mid/fg).
+#      Rationale: shading painted INTO the floor keeps the floor's baked grain
+#      (shafts, caustics, soft clouds all spread >= ~8 luma over 5x5); flat pasted
+#      content is the one population that is both dark and textureless. The floor's
+#      own texture pockets cluster <= 40 px grain-free. Broad soft shade and uniform
+#      global darkening therefore never convict the shadow half (the POOL half owns
+#      global tone); a real dark blob pasted on open sand always does. A conviction
+#      on either half is C3 FAIL (the 2026-11-23 OPEN parking is retired; per-half
+#      verdicts remain reported separately).
 #
 # All three laws are measured from the visible bytes alone (layer PNGs +
 # manifest) - what the eye sees and what the REEF-06 exporter guarantees -
@@ -354,8 +364,9 @@ def measure(lay, top=None):
 #   C3: 1.000 of strong-shadow px within the caster tolerance, 0 orphan
 #       components, and 0.943 of measurable base columns pooled (coverage
 #       0.484) - PASS.
-# `--selftest` builds two synthetic 480x270 scenes (a passing composed one
-# and a failing flat collage) and asserts both directions.
+# `--selftest` builds synthetic 480x270 scenes (a passing composed one, a failing
+# flat collage, a pasted-blob scene and a uniformly darkened one) and asserts both
+# directions of every half of every law.
 #
 # CALIBRATION ADDENDUM - coverage guard re-pinned to POST-06c BYTES
 # (REEF05R TOOLING measurement run, 2026-11-23, images/scenery @ 35566f1-era
@@ -407,13 +418,55 @@ def measure(lay, top=None):
 #     its own future law slice needing explicit orchestrator go; the quantified
 #     options in tools/webgl/shots/REEF05R-tooling-report.md are the starting
 #     evidence. Do not re-tune it silently.
+#   * SHADOW HALF RECALIBRATED - SUPERSEDES THE PARKING ABOVE (orchestrator go,
+#     lane "shadow-half redesign", 2026-11-24). Measured before the change, row-p80
+#     law: shipped 06e-P shadow 36,664 px / hb 0.141 / 10 convicted; REEF-07 S2
+#     candidate floor 44,340 px / hb 0.127 / 6 convicted (pool half PASS on both).
+#     Root cause, quantified: the shaft-cloud columns centre at x ~290/508/577/691
+#     in the sand band; removing the shaft-lit columns drops the row-p80 baseline
+#     by a MEDIAN OF 37 LUMA (p90 48) - the row is not bimodal with a separable
+#     bright mode, it carries a smooth horizontal luminance gradient, so NO single
+#     row-wide percentile places the sunlit level (p50 flags 2.3k-6.2k px, p80
+#     36.7k-44.3k, p95 51k-57k; at p80, 58-68% of visible sand convicts). The
+#     2026-11-23 "local horizontal-max reference" test failed for exactly this
+#     reason (a max window reaches INTO the shaft light). New law (in _cand_c3,
+#     pool half untouched): the p80 flag remains the dark-candidate detector, but
+#     conviction requires GRAIN-FREE dark content: shadow-flag px whose 5x5 local
+#     visible-sand luma spread < SHADOW_FLAT_MAX, clustered outside the dilated
+#     zone of ALL reef classes (composed art bakes every depth's shadows; the deep
+#     residual cores measured 6-27 px from bg_reef feet, 50-95 px from mid/fg),
+#     in components >= SHADOW_CONVICT_PX px. Physical basis: shading integrated
+#     into the floor keeps the floor's baked grain; flat-and-dark is the signature
+#     of content the floor did not paint. Measured grain-free out-of-zone clusters
+#     on approved art: <= 40 px (shipped), 1 px (S2) - versus 4,927 px for a
+#     120x52 luma-70 blob pasted at (562,662). Re-measured through the new path:
+#     shipped 06e-P shadow PASS (36,664 flag px, 12 comps, hb 0.386, 0 convicted);
+#     S2 candidate floor shadow PASS (44,340 px, 7 comps, hb 0.329, 0 convicted);
+#     v0.25.27-era bytes PASS (6,217 px, 13 comps, hb 1.000, 0 convicted - real
+#     cast-shadow population, pool unchanged at 0.985/0.610); composite selftest
+#     fixture shadow PASS; collage still convicted by the POOL half. hb is now a
+#     reported metric, no longer the verdict line. Negative controls: in
+#     --selftest a pasted dark blob FAILs the shadow half alone (pool clean) and
+#     a uniform whole-band darkening does NOT convict the shadow half; on full-
+#     scale copies of the shipped bytes a pasted blob FAILs C3 with pool 1.000
+#     while uniform x0.75 and x0.55 darkening leave shadow_verdict PASS. C3
+#     top-level verdict = AND of the halves (the split's pool dominance was the
+#     parking-lot for the broken premise; per-half verdicts stay reported).
+#     KNOWN LIMITATION (documented, accepted): the shadow half adjudicates FLAT
+#     pasted foreign content; a soft, grain-consistent floating shadow would read
+#     as ambience - that class remains under the human art verdict and the pool
+#     half, as it has been since 06c.
 
 CLONE_IOU_PIX = 0.90      # hard repeat line (same as builder-mode CLONE_IOU)
 FAMILY_IOU_PIX = 0.80     # cluster link line (the probe's documented "eye queue")
 SEP_FACTOR = 0.75         # min centre distance, as a share of mean bump width
 DEEP_MIN = 0.06           # far->near pair: min share of back upper body covered
 ZERO_PARTNER_MAX = 0.50   # max share of bodies with no occlusion partner
-SHADOW_DIN = 10.0         # luma below the row's sunlit sand = shadow
+SHADOW_DIN = 10.0         # luma below the row's sunlit sand = shadow flag
+SHADOW_FLAT_MAX = 8.0     # 5x5 visible-sand spread below this = grain-free (pasted) content;
+                          # the floor's own shading keeps grain (2026-11-24 law, see addendum)
+SHADOW_CONVICT_PX = 400   # min px for a grain-free dark cluster outside all bodies to convict
+                          # (floor texture pockets cluster <= 40 px; calibrated on 06e-P bytes)
 POOL_DIN = 6.0            # luma dip required under a body base
 POOL_MIN = 0.85           # share of measurable base columns that must pool
 BASE_COVER_MIN = 0.25     # of visible-sand base columns measurable, else C3 NO-VERDICT
@@ -651,6 +704,22 @@ def _cand_composite(d, man, W, H):
     return (BS.lin_to_srgb(np.clip(img, 0, 1)) * 255.0) @ LUMA
 
 
+def _sand_grain_spread(lum, vis_sand):
+    """5x5 max-minus-min luma of VISIBLE sand around every pixel: the floor's own
+    baked grain. Shading painted into the grainy floor keeps grain (spread large);
+    flat pasted/foreign dark content is grain-free (spread ~0). 2026-11-24 shadow
+    half law — see the addendum."""
+    import warnings
+    H, W = lum.shape
+    A = np.where(vis_sand, lum, np.nan).astype(np.float32)
+    pad = np.full((H + 4, W + 4), np.nan, np.float32)
+    pad[2:H + 2, 2:W + 2] = A
+    win = np.lib.stride_tricks.sliding_window_view(pad, (5, 5))[:H, :W]
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', RuntimeWarning)   # all-NaN windows (under bodies)
+        return np.nanmax(win, (-1, -2)) - np.nanmin(win, (-1, -2))
+
+
 def _cand_c3(d, man, classes, masks, W, H):
     from scipy import ndimage
     sand_nm = next((nm for nm in man['layers']
@@ -671,22 +740,38 @@ def _cand_c3(d, man, classes, masks, W, H):
         return dict(verdict='NO-VERDICT', reason='no visible-sand population to '
                     'reference (every sand pixel is covered by a body)'), None
     dip = np.where(np.isfinite(ref)[:, None], ref[:, None] - lum, -99.0)
-    # casters: every class nearer than the far band (the floor law bakes mid/fg only)
+    # casters (POOL half): every class nearer than the far band (the floor law bakes
+    # mid/fg contact pools only - unchanged builder-era contract)
     casters = np.logical_or.reduce(masks[1:]) if len(masks) > 1 else masks[0]
     tol = max(12, int(round(24 * min(W, H) / 720)))
-    shifted = np.roll(np.roll(casters, -4, axis=0), 3, axis=1)   # rig light: +x, slightly up
-    zone = ndimage.binary_dilation(shifted, iterations=tol)
+    # SHADOW half (recalibrated 2026-11-24, addendum above): the row-p80 flag stays,
+    # but it no longer convicts band-wide - post-06c shaft-cloud shading is a smooth
+    # gradient painted INTO grainy floor texture (measured: removing the shaft-lit
+    # columns drops row p80 by a median 37 luma; NO row percentile places a sunlit
+    # level). Conviction moves to the two-component model: dark (p80 flag) AND
+    # GRAIN-FREE (5x5 sand spread < SHADOW_FLAT_MAX) = flat pasted content the floor
+    # did not paint, at cast-shadow scale (>= SHADOW_CONVICT_PX px; the floor's own
+    # texture pockets cluster <= 40 px flat) and unexplained by any body (the zone
+    # spans ALL reef classes - composed art bakes shadows from every depth: deep
+    # residual cores sit 6-27 px off bg_reef feet, 50-95 px off mid/fg).
+    all_bodies = np.logical_or.reduce(masks)
+    ashift = np.roll(np.roll(all_bodies, -4, axis=0), 3, axis=1)   # rig light: +x, slightly up
+    zone = ndimage.binary_dilation(ashift, iterations=tol)
     shadow = vis_sand & np.isfinite(ref)[:, None] & (dip >= SHADOW_DIN)
     lab, n = ndimage.label(shadow)
     mincomp = max(20, int(60 * W * H / (1280 * 720)))
     comps = [i + 1 for i in range(n)
              if (lab == i + 1).sum() >= mincomp] if n else []
     strong = np.isin(lab, comps) if comps else np.zeros_like(shadow)
-    hb = float((strong & zone).sum() / strong.sum()) if strong.sum() else None
+    hb = float((strong & zone).sum() / strong.sum()) if strong.sum() else None   # reported metric
+    spread = _sand_grain_spread(lum, vis_sand)
+    convpx = max(50, int(round(SHADOW_CONVICT_PX * W * H / (1280 * 720))))
+    defect = shadow & ~zone & (spread < SHADOW_FLAT_MAX)
+    dlab, dn = ndimage.label(defect, structure=np.ones((3, 3), bool))
     orphans = []
-    for i in comps:
-        comp = lab == i
-        if (comp & zone).sum() < 0.9 * comp.sum():
+    for i in range(1, dn + 1):
+        comp = dlab == i
+        if comp.sum() >= convpx:
             ys, xs = np.nonzero(comp)
             orphans.append(dict(px=int(comp.sum()), x=[int(xs.min()), int(xs.max())],
                                 y=[int(ys.min()), int(ys.max())]))
@@ -722,37 +807,36 @@ def _cand_c3(d, man, classes, masks, W, H):
                pooled_frac=None if meas == 0 else round(pooled / meas, 3),
                pooled_missing_x=miss, pool_verdict=None, shadow_verdict=None,
                thresholds=dict(shadow_din=SHADOW_DIN, pool_din=POOL_DIN,
-                               pool_min=POOL_MIN, tol_px=tol))
+                               pool_min=POOL_MIN, tol_px=tol,
+                               shadow_flat_max=SHADOW_FLAT_MAX, shadow_convict_px=convpx))
     if cov < BASE_COVER_MIN:
         rep['verdict'] = rep['pool_verdict'] = rep['shadow_verdict'] = 'NO-VERDICT'
         rep['reason'] = ('only %.0f%% of the body-base columns with visible sand below '
                          'them are measurable; contact pools cannot be adjudicated honestly'
                          % (100 * cov))
         return rep, None
-    # VERDICT SPLIT (orchestrator ruling 2026-11-23, addendum above): the POOL
-    # half drives the top-level C3 verdict; the SHADOW half stays reported and
-    # can park as OPEN when the pool half is clean (its uniform-sunlit-sand
-    # premise is false for the promoted post-06c art). A shadow conviction on
-    # a scene whose pool half also fails stays a hard FAIL (collage class).
+    # PER-HALF VERDICTS (split reporting kept from the 2026-11-23 ruling; its OPEN
+    # parking is RETIRED by the 2026-11-24 shadow recalibration - the parking existed
+    # only because the row-p80 premise made the shadow half non-adjudicable on
+    # post-06c art. With the local sunlit reference the half verdicts for real, so a
+    # shadow conviction is a hard FAIL even on a pool-clean scene and the top-level
+    # C3 verdict is the AND of the halves again (selftest: blob scene = shadow FAIL
+    # with pool PASS -> C3 FAIL; collage = pool FAIL -> C3 FAIL).
     pf = pooled / meas if meas else 0.0
     rep['pool_verdict'] = 'PASS' if pf >= POOL_MIN else 'FAIL'
-    convicted = hb is not None and (hb < 0.90 or orphans)      # 0.90 = the law's hb line
+    convicted = bool(orphans)      # comps >= convpx with < 90% px downstream of a body
     if not convicted:
         rep['shadow_verdict'] = 'PASS'
-    elif rep['pool_verdict'] == 'PASS':
-        rep['shadow_verdict'] = 'OPEN'
-        rep['shadow_open_reason'] = (
-            'shadow half OPEN (informational, NOT green): %d strong-shadow px across %d '
-            'orphan components outside the caster zone (shadow_with_body_frac %.3f) match '
-            'the broad soft-shade class baked into promoted post-06c floors - the law\'s '
-            'row-p80 uniform-sunlit-sand premise is FALSE for that art (REEF-06c-DAY '
-            'class). Pool half is clean (%.3f >= %.2f) and drives the C3 verdict. '
-            'Sunlit-level redesign for bimodal sand is parked pending orchestrator go '
-            '(options: shots/REEF05R-tooling-report.md).'
-            % (int(strong.sum()), len(orphans), hb, pf, POOL_MIN))
     else:
         rep['shadow_verdict'] = 'FAIL'
-    rep['verdict'] = rep['pool_verdict']
+        rep['shadow_fail_reason'] = (
+            'shadow half FAIL: %d strong-shadow component(s) of >= %d px with < 90%% of '
+            'their pixels downstream of ANY reef body (hb %.3f of all strong-shadow px '
+            'in the zone) - dark sand no body explains (defect class: floating/baked-in '
+            'shadow on open sand, cast-shadow scale).'
+            % (len(orphans), convpx, hb if hb is not None else -1.0))
+    rep['verdict'] = ('FAIL' if 'FAIL' in (rep['pool_verdict'], rep['shadow_verdict'])
+                      else 'PASS')
     return rep, None
 
 
@@ -797,6 +881,8 @@ def run_candidate(d, report=None, expect_fail=None):
         if k == 'C3' and laws[k].get('shadow_verdict') == 'OPEN':
             print('       SHADOW OPEN (informational, never green): '
                   + laws[k]['shadow_open_reason'].split(': ', 1)[1])
+        if k == 'C3' and laws[k].get('shadow_verdict') == 'FAIL' and 'shadow_fail_reason' in laws[k]:
+            print('       ' + laws[k]['shadow_fail_reason'])
     if expect_fail:
         want = [w.strip().upper() for w in expect_fail.split(',')]
         bad = [w for w in want if laws.get(w, {}).get('verdict') != 'FAIL']
@@ -892,8 +978,33 @@ def selftest():
                 'mid_reef': ((70, 105, 95), [dom(c) for c in (90, 200, 310, 420)])},
                sandbase, [])
         codes['collage'] = run_candidate(bad_dir, report=os.path.join(root, 'bad.json'))
+        # (c) 2026-11-24 shadow-redesign negative controls, both on copies of the
+        # PASSING composed fixture's bytes: a deep dark blob pasted on open sand far
+        # from every caster must convict the SHADOW half alone (pool stays clean);
+        # a uniform whole-band darkening must NOT convict the shadow half (the pool
+        # half owns global tone - absolute-luma dips shrink under darkening).
+        def _sand_patch(src, dst, fn):
+            shutil.copytree(src, dst)
+            p = os.path.join(dst, 'sand_floor.png')
+            a = np.asarray(_I.open(p).convert('RGB')).astype(np.float32)
+            fn(a)
+            _I.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(p)
+
+        def _blob(a):    # screen x 236-296, y 236-269: open sand between the mid
+            a[86:120, 236:296] = np.minimum(a[86:120, 236:296], 60.0)   # base and bg feet
+
+        def _dim(a):
+            a *= 0.55
+        blob_dir = os.path.join(root, 'blob_fail')
+        _sand_patch(ok_dir, blob_dir, _blob)
+        codes['blob'] = run_candidate(blob_dir, report=os.path.join(root, 'blob.json'))
+        dark_dir = os.path.join(root, 'uniform_dark')
+        _sand_patch(ok_dir, dark_dir, _dim)
+        codes['dark'] = run_candidate(dark_dir, report=os.path.join(root, 'dark.json'))
         good = json.load(open(os.path.join(root, 'ok.json'), encoding='utf-8'))['laws']
         badv = json.load(open(os.path.join(root, 'bad.json'), encoding='utf-8'))['laws']
+        blobv = json.load(open(os.path.join(root, 'blob.json'), encoding='utf-8'))['laws']
+        darkv = json.load(open(os.path.join(root, 'dark.json'), encoding='utf-8'))['laws']
         checks = [
             ('composed C1 pass', good['C1']['verdict'] == 'PASS'),
             ('composed C2 pass', good['C2']['verdict'] == 'PASS'),
@@ -905,8 +1016,18 @@ def selftest():
             ('collage C2 fail', badv['C2']['verdict'] == 'FAIL'),
             ('collage C3 fail', badv['C3']['verdict'] == 'FAIL'),
             ('collage C3 pool fail', badv['C3'].get('pool_verdict') == 'FAIL'),
+            ('composed shadow population non-vacuous', good['C3']['shadow_px'] > 0),
+            ('blob C3 fail', blobv['C3']['verdict'] == 'FAIL'),
+            ('blob C3 shadow fail (pool clean)',
+             blobv['C3'].get('shadow_verdict') == 'FAIL' and
+             blobv['C3'].get('pool_verdict') == 'PASS'),
+            ('blob shadow reason names conviction', 'shadow half FAIL' in
+             blobv['C3'].get('shadow_fail_reason', '')),
+            ('uniform-dark shadow not convicted',
+             darkv['C3'].get('shadow_verdict') != 'FAIL'),
             ('composed exit 0', codes['composed'] == 0),
-            ('collage exit 1', codes['collage'] == 1)]
+            ('collage exit 1', codes['collage'] == 1),
+            ('blob exit 1', codes['blob'] == 1)]
         bad_ = [n for n, c in checks if not c]
         for n, c in checks: print('  selftest', 'ok  ' if c else 'BAD ', n)
         return 1 if bad_ else 0

@@ -147,7 +147,7 @@ CURATED = [
     ("reef07-eelsub", "REEF-07 SUBSTRATE RE-CAPTURE CANDIDATES: spacing law 76->160 (6->4 burrows) + procedural raking-grain sand floor (gate-complete, nothing promoted)",
       "Plan-gate option (d) executed on your VERIFY-05 picks. S1: SPACING_PX 160 (0.87x emergence = densest honest front pair in Bali-B; strictly stricter than the 74 px law floor) -> colony x 374/536/692/854 "
       "(gaps ~160 px vs old 6x78 picket fence). S2: offline procedural raking grain, pit/bump 0.77->1.07 (refs C 1.08 / E 1.26), luma ~neutral; x3-runs md5 4cf87f02; floor NOT overwritten (anchor stays 43f7f95d). "
-      "Gates: floor_gate 10/10, density probe unchanged, creature_gate PASS, check_all --full 19/0/0. One honest deviation: fine-grain RMS 0.092->0.144 (instrument sweep says 1.05 floor unreachable at shipped fine amplitude - the 3x crop is the check).",
+      "Gates: floor_gate 10/10, creature_gate PASS, check_all --full 19/0/0; density probe's C3 shadow half REDESIGNED since (2026-11-24, real verdict, negative-control-proven): candidate floor = shadow PASS (44,340 flag px, 0 convicted). One honest deviation: fine-grain RMS 0.092->0.144 (instrument sweep says 1.05 floor unreachable at shipped fine amplitude - the 3x crop is the check).",
       "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07/REEF07-S2-delta-colony-3x.png shots/REEF07-S2-candidate-sand_floor.png shots/REEF07/REEF07-SUMMARY.md shots/REEF07-S1-anchors.md",
       "/tmp/opencode/reef07/PLAN.md docs/DECISION-LOG.md 2026-11-24 REEF-07 entries"),
     ("palette-ab2", "PALETTE A/B ROUND 2: what-if frames for every open option — uTop, fog-pair (strict uMid==uLow), corrected lattice-v2, and the combo",

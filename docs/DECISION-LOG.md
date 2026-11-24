@@ -5123,3 +5123,13 @@ rejected loft art, not art faults — and I did NOT re-derive the bars unilatera
 a human-touch area; both misses stay visible on the card, never silenced). The two sub-rulings
 (bar re-derivation; ±16 rung at catalog scale) ride the VERIFY-11 ask. Card fishmove02 rewritten
 from HELD; row 8 status -> verdict owed.
+- **C3 SHADOW-HALF REDESIGN COMMITTED (2026-11-24, orchestrator re-measured).** The parked leg now
+carries a real PASS/FAIL: conviction moved from the (false) uniform-sunlit p80 premise to the
+GRAIN-FREE signature — defect = dark-flagged, textureless (<8 spread), clustered >=400 px, outside
+the dilated zone of ALL reef classes. Baked grain survives; pasted/floating content convicts; global
+tone can't (pool half owns it). Orchestrator re-ran independently: plain ALL PASS exit 0; selftest
+17/17 incl. new blob/collage negatives convicting (exit 1); --candidate on the REEF-07 S2 floor =
+shadow PASS (44,340 flag px, hb 0.329, 0 convicted); check_all quick 13/13; diff = probe file only.
+The lane's baseline confirmation of the parked lane's 36,664 -> 44,340 px numbers matched to the
+unit. VERIFY-10 card amended: the human's floor candidate now ships with an honest shadow verdict.
+Documented limitation stays: soft grain-consistent floating shadows remain a human art-verdict class.
