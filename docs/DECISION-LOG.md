@@ -5006,3 +5006,17 @@ VERIFY-08 (deploy word) awaits the human.
   untouched (row-11 bytes): sheet 1.26x floor luma vs refs 0.80-0.94x; emergence/width 4.8 vs
   refs 8.5-12 — candidates for a post-promo sheet re-film decision. LIFE-RUNTIME-PROMO stays a
   separate gate; this hands it the new manifest + the burrow-mark element decision.
+- **PALETTE AUDIT RULED (2026-11-24, autonomous under standing order; human picked anchors = the
+  law, magnitude of change = orchestrator process).** Row-9 anchor audit returned 5 named deltas vs
+  the rig constants (report /tmp/opencode/palette-refs/PALETTE-COMPARE.md; all 5 lines re-verified
+  by the orchestrator in water.js). RULING: deltas 1 (uTop violet, water.js:61) and 5 (fog line
+  0x0f8fa8 -> ~0x6e98ad + uMid!=uLow reading) REVERSE HUMAN LOOK/LAW (the "PSYCHE pass" violet
+  ceiling, law #2 seam law) -> never acted autonomously: they go to the hub as a VERIFY item with
+  analysis + optional what-if frames. Deltas 2-4 (sand albedo tint 0x74b3b0->~0xf7ddbe, shaft
+  amplitude x0.045->x0.108, shaft lattice 3->5 cols) are fidelity fixes TOWARD the human-picked
+  anchors, law-compliant on their face (far sand still dissolves into unchanged fog) -> plan-gate
+  evidence first: A/B lane dispatched on the real rig (temp edits + guaranteed revert, no persisted
+  change until evidence reviewed); shadow-depth (~9.5% witness number) and seam probes rerun on
+  candidate because warm albedo moves them. If A/B clean: single committed water.js palette commit +
+  VERIFY item with A/B frames for the human's eye. Verify-page stays cleared otherwise; sole open
+  checklist item remains VERIFY-08 (deploy 34).
