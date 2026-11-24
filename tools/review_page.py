@@ -245,10 +245,17 @@ CURATED = [
      "Not covered by the face decision: fleet-wide re-export is stopped on this call — accept the paler sail render from the 15%-flag envelope-ridge LOD, or keep the current live LOD?",
      "AB-envcand.png J-fish-achilles-envcand.png",
      "docs/stories/fish-anatomy-and-art.md (sail clause)"),
-    ("fishmove02", "FISH-MOVE-02 posture pilot — HELD until the new tang head ships",
-     "Your word: snout first. With the new-source route chosen, the posture fleet batch waits for the re-modelled family, then re-present the pilot on the new art.",
-     "FISHMOVE02_posture_yellow.png",
-     "docs/stories/fish-motion.md (FISH-MOVE-02), verdict round 2026-11-20"),
+    ("fishmove02", "ROW 8 RE-PRESENT — posture cells re-filmed on the shipped scan-geometry tangs (was: HELD)",
+     "The hold is cured on numbers: the two rejected-art defects are gone from the bytes the fleet now ships "
+     "(cruise-sheet snout thickness ~x3.0 yellow / ~x2.0 achilles, re-measured in ROW8_metrics.json) — the 11-20 "
+     "pilot was re-shot on the promoted t01c1 GLBs, same rig, same rungs (S2b route-intercept; GLB md5s recorded). "
+     "Pitch reads 97-101% of rung on both species; the un-intercepted control arm re-prints the 11-20 labels to "
+     "the decimal; the whole set is byte-deterministic across two passes (22/22 negatives). Two committed PROXY "
+     "bars now miss on the NEW bytes (yellow bank pair-gap 9/8 px vs >=15; achilles steep_dive fill -23.2% vs "
+     "+-20%) — both measured to be geometry of the correct new shell (the bars were calibrated on the rejected "
+     "loft art); arithmetic in the README, and the misses are NOT hidden from the gates' history.",
+     "shots/ROW8/ROW8_posture_yellow_tang.png shots/ROW8/ROW8_posture_achilles_tang.png shots/ROW8/ROW8_snout_ab_old_vs_new.png shots/ROW8/ROW8_bank_ab_old_vs_new.png shots/ROW8/README.md",
+     "shots/ROW8/ROW8_metrics.json, docs/APPROVALS.md row 8, docs/DECISION-LOG.md 2026-11-20 (pilot PASS + hold) + 2026-11-24 (re-present)"),
     ("anthias-v2", "Anthias zoned tone PROMOTED — hue call CLOSED 11-22: violet KEPT (tank gate stays HELD)",
      "You said tone is good, so the zoned-tone fish shipped repo-side: candidate was vertex-welded (the loft shell carried 4x duplicate verts; the post-FISH-MOVE-03 normal law made its double-wall seams readable as your 'vertical lines' - the weld removes them, and they were never in the texture or the sprite cells), re-filmed through the production chain (24 swim + 5 turn2 + 3 v1-turn negatives, welded-GLB provenance sha 123716d6), and promoted through fish_gate (ALL GREEN, sheets line-free 0 hits on all 24 cells), fleet v1-parity ALL PASS, fleet legend below. The v1 turn sheet had to be re-filmed too - turn_bake never carried the swim bake's saturation boost (older art pairs were close enough to sit inside G2; the zoned palette exposed the gap). A/B rows: shipped blue wash vs promoted zoned fish. Deploy to the Roku still needs your word.",
      "anthias_promotion_rows.png fleet_legend_anthias.png",
@@ -405,6 +412,17 @@ VERIFY = [
             "4-anchor manifest for the next gated package; creatures stay dark-on until LIFE-RUNTIME-PROMO "
             "regardless. Note: a full-suite packaging side effect briefly baked the candidate manifest "
             "into dist - caught, reverted, production zip re-witnessed 175/0 byte-identical (see log)."},
+    {"vid": "V-11", "card": "fishmove02", "status": "open",
+     "stories": ["FISH-MOVE-02"], "title": "ROW 8 posture re-present: RELEASE / CORRECT / STRIKE",
+     "ask": "One word after ~2 minutes of looking. (1) The two 11-cell sheets: do climb / dive / bank read "
+            "on the NEW heads — is the 11-20 'too pointy' objection gone? (2) Snout A/B: left = the art you "
+            "rejected, right = what ships now, same rig same rung. (3) Bank A/B rows 1-2: same rungs, both "
+            "byte generations. Verdict = RELEASE (schedule the posture fleet batch: more species + art-table/"
+            "runtime selection, gates separate) | CORRECT (name the cell that reads wrong) | STRIKE (row "
+            "considered answered). Two sub-rulings, answer with the verdict or defer: (a) the two proxy bars "
+            "were calibrated on rejected art — re-derive on scan geometry, or keep and accept the documented "
+            "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
+            "(achilles) — keep that rung, or ship pitch + hardbank only."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "

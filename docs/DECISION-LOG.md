@@ -5111,3 +5111,15 @@ record shows exactly why it matters now — the candidate raking pits move the s
 36.7k->44.3k px with no verdict to attach. Giving this leg an honest PASS/FAIL directly strengthens
 the VERIFY-10 evidence the human will weigh. Lane constraints: probe file only, shipped-mode exit
 contract unchanged, selftest + synthetic negative controls, quick-only suite, --full forbidden.
+- **ROW 8 RE-PRESENT DELIVERED -> VERIFY-11 (2026-11-24).** Orchestrator re-measured before
+registering: all hub links 200; metrics JSON carries the intercept provenance (GLB md5s
+fcf4c350/5fcda1db), determinism 22/22, and snout numbers consistent with the plan lane (yellow
+~0.22->~0.48, achilles ->~0.68); git showed the lane touched zero production bytes, as claimed.
+Pitch = rung (97-101%, 3D-probe-ground-truthed); bank ±16°/±31° is largely a FORESHORTENING (5.6°/
+16.7° apparent lean) — new, honest finding: at 110 px catalog cell the ±16 pair separates by 2.1 px
+(yellow) / 0.2 px (achilles). Two pilot proxy bars miss on candidate bytes (dorsal pair-gap 9/8px
+vs >=15; steep_dive fill -23.2% vs ±20%): lane proved both are bar CALIBRATION artifacts of the
+rejected loft art, not art faults — and I did NOT re-derive the bars unilaterally (gate floors are
+a human-touch area; both misses stay visible on the card, never silenced). The two sub-rulings
+(bar re-derivation; ±16 rung at catalog scale) ride the VERIFY-11 ask. Card fishmove02 rewritten
+from HELD; row 8 status -> verdict owed.
