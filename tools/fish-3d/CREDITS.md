@@ -296,3 +296,9 @@ fish GLBs; intake SHAs below pin the exact bytes baked into `mid_reef.png`.
 | `boulder_01` | right-wall de-clone rock (replaces rock_09 clone 1013) | Rico Cilliers — [polyhaven.com/a/boulder_01](https://polyhaven.com/a/boulder_01) — 2024-02-06 | `cb1c3c45…0cc640` (gltf `51487934…4019e92`, bin `7f5b0650…db4232d7`) |
 | `namaqualand_boulder_06` | right-wall de-clone boulder (replaces rock_09 clone 1016) | Greg Zaal & Jenelle van Heerden — [polyhaven.com/a/namaqualand_boulder_06](https://polyhaven.com/a/namaqualand_boulder_06) — 2024-10-08 | `8abf569a…d3734e` (gltf `4331febb…6d49db`, bin `c74e1f84…ac5e08f3`) |
 | `rock_07` | right-wall de-clone rock (replaces rock_09 clone 1020) | Jenelle van Heerden — [polyhaven.com/a/rock_07](https://polyhaven.com/a/rock_07) — 2024-02-06 | `38014ade…5e3952` (gltf `efcc2dca…36b6e6`, bin `e4a532a6…cd39369e7e`) |
+
+## 2026-11-23 — Queen frontal-face fix (FISH-ART-07 route 2, promoted)
+
+| Asset | Source | Tool / method | License | Notes |
+|---|---|---|---|---|
+| `queen_angelfish_v3_candidate.glb` (sha `7de4fdac…7357`) → production sheets `images/fish/queen_angelfish*` (film id `Q2queen`) | derivative of `Queen_Angelfish_Vibrant_Refined_v2.glb` (row above) | reproducible scripts `tools/fish-3d/queen_frontal_reanchor.py` (per-wall eye re-anchor, UV island fix, photo-true disc repaint) + `queen_frontal_strip.py` (flat-emission measurement rig; documents the glTF-importer UV V-flip law); baked via farm route, close law active; 32 negatives + bake provenance registered | all rights reserved, project use | fixes nose-on fused-eye (47-50 px fill → 3 px line-art); yaw cap (v0.25.31) stays shipped; ref photos consulted for this slice: none new (existing photo authority per stage 6) |

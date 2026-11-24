@@ -2138,13 +2138,13 @@
     {
      "yaw": 67.5,
      "content_wh": [
-      65,
+      67,
       62
      ],
      "content_bbox_in_cell": [
       29,
       8,
-      93,
+      95,
       69
      ],
      "paste_px": [
@@ -2170,11 +2170,11 @@
      ]
     }
    ],
-   "bytes_r": 58196,
-   "bytes_l": 58118,
-   "tone_sheet_mean_lum": 91.7,
-   "tone_swim_cell0_mean_lum": 99.3,
-   "tone_ratio": 0.923
+   "bytes_r": 58308,
+   "bytes_l": 58201,
+   "tone_sheet_mean_lum": 92.2,
+   "tone_swim_cell0_mean_lum": 97.4,
+   "tone_ratio": 0.946
   },
   "pyramid_butterfly": {
    "cell": [

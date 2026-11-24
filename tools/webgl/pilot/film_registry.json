@@ -2125,6 +2125,205 @@
    "species": "convict_tang",
    "note": "TANG-01-S2c candidate film of convict_tang_t01c1_thk GLB (rear-flank thick-scale x1.6, window u 0.52-0.92 tail->nose) via route-intercept of the production bake URL (page/drivers unmodified); film runs wrote driver-name prefix S2bALTconvict (S2B_GLB override quirk) and the canonical S2cconvict ids are re-POSTs of those exact bytes to the shot sink (S2bALT files removed; determinism x2 archived in shots/tang/S2c/negs/); negatives md5 from the S2c/negs/ archives; sheets staged in shots/tang/S2c/sandbox/images/fish",
    "status": "current"
+  },
+  "Q2queen": {
+   "negatives": [
+    {
+     "file": "B-pilot-Q2queen-f0.png",
+     "md5": "68aee8d48e740ecab8803810e208d04c",
+     "bytes": 977326,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f1.png",
+     "md5": "6b7deffc1b97b618a97b470d0784357b",
+     "bytes": 988100,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f10.png",
+     "md5": "5deb7d4f5b45895c681ccd1a6caf364f",
+     "bytes": 1106519,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f11.png",
+     "md5": "a96a2923595f54b576982524cf72166e",
+     "bytes": 1107253,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f12.png",
+     "md5": "ff645d467ccab17dc8f25b9b77703465",
+     "bytes": 1102948,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f13.png",
+     "md5": "a1a643b72775bfc62f10d192cf2d0e60",
+     "bytes": 1094699,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f14.png",
+     "md5": "df81a1ffc84adcdb65732e409f73dc77",
+     "bytes": 1079703,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f15.png",
+     "md5": "ac329ff9796bfcacf7ceed67c829e826",
+     "bytes": 1063090,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f16.png",
+     "md5": "cc9a386d3f3e7b4ccebf588014ab099d",
+     "bytes": 1042681,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f17.png",
+     "md5": "9db6adbae33376552b78a9f3910e4626",
+     "bytes": 1022614,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f18.png",
+     "md5": "18298530c7c589767599bc970730d234",
+     "bytes": 1002682,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f19.png",
+     "md5": "217d9317637f0d49b0e1692d4a874804",
+     "bytes": 988549,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f2.png",
+     "md5": "c379db17c57f0dabb8b1e887a3efc169",
+     "bytes": 1000578,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f20.png",
+     "md5": "8809df6a7e4261a6bbcfd5ff49b8d504",
+     "bytes": 976566,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f21.png",
+     "md5": "8b4c60bf4e522f499a05670544b29c60",
+     "bytes": 968136,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f22.png",
+     "md5": "c646e6380d5683a4c141b2d03dab5600",
+     "bytes": 966429,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f23.png",
+     "md5": "d178ab3cbee2367a3ba9ce0080f6dcc1",
+     "bytes": 970080,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f3.png",
+     "md5": "b7a1ba07e49536c425092c04b08ceac4",
+     "bytes": 1017969,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f4.png",
+     "md5": "17d0d02f93f64e25f40cc6f36214f6b4",
+     "bytes": 1035092,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f5.png",
+     "md5": "2e81a8c9a997b559fbc537acaed60704",
+     "bytes": 1054682,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f6.png",
+     "md5": "6d0e2b5cf0a06645dadda29f1d77ed8e",
+     "bytes": 1069197,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f7.png",
+     "md5": "febfd16f8b5b1f9ba0fd9a418c872fc3",
+     "bytes": 1084476,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f8.png",
+     "md5": "aa47fa2e72af03e6ee233a8b2f700015",
+     "bytes": 1094560,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-pilot-Q2queen-f9.png",
+     "md5": "3aaa92aa47857caec15b747a701f5b3a",
+     "bytes": 1101174,
+     "mtime": "2026-11-23 17:47:26"
+    },
+    {
+     "file": "B-turn-Q2queen-f0.png",
+     "md5": "e4e60579d94dfcab7ca28297e5ae71e3",
+     "bytes": 1040901,
+     "mtime": "2026-11-23 17:48:11"
+    },
+    {
+     "file": "B-turn-Q2queen-f1.png",
+     "md5": "b187609083670e715609e28917259ea1",
+     "bytes": 762229,
+     "mtime": "2026-11-23 17:48:11"
+    },
+    {
+     "file": "B-turn-Q2queen-f2.png",
+     "md5": "9d4316bdba82ec298e9180a5d70b8574",
+     "bytes": 453535,
+     "mtime": "2026-11-23 17:48:11"
+    },
+    {
+     "file": "B2-turn-Q2queen-f0.png",
+     "md5": "efb82bf74bddfba09241cbf130f8a3a4",
+     "bytes": 1098390,
+     "mtime": "2026-11-23 17:48:45"
+    },
+    {
+     "file": "B2-turn-Q2queen-f1.png",
+     "md5": "8ada044b142a20493050c8d8afe29111",
+     "bytes": 1068180,
+     "mtime": "2026-11-23 17:48:45"
+    },
+    {
+     "file": "B2-turn-Q2queen-f2.png",
+     "md5": "f14bd4da6692cfcafe08140dbdde5c74",
+     "bytes": 903600,
+     "mtime": "2026-11-23 17:48:45"
+    },
+    {
+     "file": "B2-turn-Q2queen-f3.png",
+     "md5": "ad0e4a1c3d40fc27e0dcab8cb51d76c0",
+     "bytes": 645825,
+     "mtime": "2026-11-23 17:48:45"
+    },
+    {
+     "file": "B2-turn-Q2queen-f4.png",
+     "md5": "6e97e007b067cde1063cd46cec775c75",
+     "bytes": 417106,
+     "mtime": "2026-11-23 17:48:45"
+    }
+   ],
+   "species": "queen_angelfish",
+   "note": "FISH-ART-07 route-2 E2 CANDIDATE film of queen_angelfish_v3_candidate GLB (md5 2ea43a33d4fddb43d6eaf6ad0d535894) via route-intercept of the production bake URL (page/drivers unmodified; own serve.py :8098, shared sink :8082); swim 24f amp 0.615 bob 0.010 + turn 3-yaw + turn2 5-pose amp 0.1538, all determinism x2 archived in shots/queen-r2/E2/negs/ (swim combo md5 c4134bf2c03b2c06ee470fa418d85c1c); swim sheet baked with the PRODUCTION per-species grade law (sat 1.3 / dorsal-shade 0.6 / dark-ink 0.7, close-sheet-holes, 24f target-w 120) after a first pass with defaults produced a false pigment FAIL (keep 47%); sheets staged in shots/queen-r2/E2/sandbox/images/fish",
+   "status": "current"
   }
  },
  "archival_unavailable": [

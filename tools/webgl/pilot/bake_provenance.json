@@ -816,5 +816,50 @@
    "r_bytes": 19858,
    "l_bytes": 19731
   }
+ },
+ {
+  "filmed_id": "Q2queen",
+  "species": "queen_angelfish",
+  "baked_at": "2026-11-23 18:05:39",
+  "negatives": [
+   {
+    "file": "B-turn-Q2queen-f0.png",
+    "md5": "e4e60579d94dfcab7ca28297e5ae71e3",
+    "mtime": "2026-11-23 18:04:41"
+   },
+   {
+    "file": "B-turn-Q2queen-f1.png",
+    "md5": "b187609083670e715609e28917259ea1",
+    "mtime": "2026-11-23 18:04:41"
+   },
+   {
+    "file": "B-turn-Q2queen-f2.png",
+    "md5": "9d4316bdba82ec298e9180a5d70b8574",
+    "mtime": "2026-11-23 18:04:41"
+   }
+  ],
+  "sheet_closure": {
+   "max_px": 64,
+   "filled": 0,
+   "kept_big": 0,
+   "kept_body": 0,
+   "kept_no_tissue": 0,
+   "per_cell": [
+    [],
+    [],
+    []
+   ]
+  },
+  "cell": [
+   120,
+   76
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "e416be353b9ff89d56a4c62f35f6e3b4",
+   "l": "36da4292f4e6f6f25bf0be839af91ea3",
+   "r_bytes": 36197,
+   "l_bytes": 36118
+  }
  }
 ]

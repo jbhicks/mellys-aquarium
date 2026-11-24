@@ -1344,40 +1344,42 @@
     76
    ],
    "class": "flat-render-2d",
-   "filmed_ids": {},
+   "filmed_ids": {
+    "Q2queen": "current"
+   },
    "provenance": {
     "state": "pre-emitter bake from AI flat render source; art provenance in tools/fish-3d/CREDITS.md"
    },
    "sheets": {
     "l": {
      "file": "images/fish/queen_angelfish_l.png",
-     "sha256": "ae2f9061fffc12676a995bb997ed9747e645c6ab3bb10073fd8f9462fffc79ff"
+     "sha256": "07b9bf5182577a0bf3b80d4f17b2eccc3209d6f375c44e86c73ac9de46bc5802"
     },
     "r": {
      "file": "images/fish/queen_angelfish_r.png",
-     "sha256": "ff324a716a9f43e15fc25225acdb8cc916a19767b7cc0fb423358437acfcedd6"
+     "sha256": "d4bd2ff845826585c7083cfee46cd8c5d34ba04da0c1ff80f80e6fa605b46169"
     },
     "turn2_l": {
      "file": "images/fish/turn2_queen_angelfish_l.png",
-     "sha256": "8f73a0caa959862e204f7cecc878589ab47881727501cc454b811ad29f5c172a"
+     "sha256": "c7a420e1311aa706a0453b704440b6f727395688c3b4fdabfba32e9c5747b36a"
     },
     "turn2_r": {
      "file": "images/fish/turn2_queen_angelfish_r.png",
-     "sha256": "768151a72e1f14ea45ae1bdcd123500c9526bd6e9f5b29c50fe532d0b31f8df1"
+     "sha256": "54360452eead9888de82f4574bdcaeba639dd6a63a93bfc2b36a341f31b1dd45"
     },
     "turn_l": {
      "file": "images/fish/turn_queen_angelfish_l.png",
-     "sha256": "a5b82197a4f2c0d2842c4e38f05fd0061cf93e8e3111c89fb8308994f762b2d7"
+     "sha256": "430dbd94bc0dd613acb0da17b62cfa4012f39cf0fc799b3dd95558331049a7b4"
     },
     "turn_r": {
      "file": "images/fish/turn_queen_angelfish_r.png",
-     "sha256": "e3f3100a13c84fda0a65e2d28fc6a7baa57eefc04cc96fbd0cafced1d53fc5fb"
+     "sha256": "87c9251782bd4e8268cb237ab73da0ffe0a0fa49fb131aa2a5d3b92fb6e8fa11"
     }
    },
    "studio": {
     "flip": false,
-    "glb_live": "/tools/fish-3d/build/gltf/queen_angelfish_v2.glb",
-    "glb_live_sha256": "861b26c859eaa41c078eb22018ac842d5b0d59d43c9c19accb93423f79d0eacb",
+    "glb_live": "/tools/fish-3d/build/gltf/queen_angelfish_v3.glb",
+    "glb_live_sha256": "7de4fdacfa64c84462e49953925466cdcd294fe8f47f5634b518d259a9937357",
     "id": "queen_angelfish"
    },
    "turn": {
@@ -1825,7 +1827,7 @@
    }
   }
  },
- "generated": "2026-11-23T20:41:26+00:00",
+ "generated": "2026-11-24T05:03:03+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
