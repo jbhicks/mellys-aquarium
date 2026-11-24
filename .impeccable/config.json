@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tools/review_page/*.html"
+        ],
+        "createdAt": "2026-11-24T23:36:13.077Z",
+        "reason": "Dark-theme page; detector assumes white default background and cannot see the CSS body background"
+      }
+    ]
+  }
+}

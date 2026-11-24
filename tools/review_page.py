@@ -171,12 +171,12 @@ CURATED = [
       "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts). APPLIED 2026-11-24 (VERIFY-09 word): deltas 2-5 in tree — lattice-v2 (i<5, cx 0.31+0.098fi, falloff 0.9-0.13fi) + amp 0.108 + sand 0xf7ddbe + fog quad 0x6e98ad with uMid==uLow==fog==bg all four moved (seamless-horizon law); uTop violet KEPT (delta 1 declined). Constants assert-verified against the AB3 candidate regexes byte-exact; check_all 14/14. AB3 honest costs recorded: fleet pigment -20..45% paler (identity survives; yellow tang luma margin +26.9->-2.5 rides on hue alone); breath: 1-3 strong columns any instant, never 4-5 — the busy-shaft look is a breath-law question, not lattice. POST-APPLY WITNESS RE-BASELINE (2026-11-24, shots/PALETTE-POST/): applied tree == judged bytes — 98.66% pixels byte-identical to the AB3 candidate frame, speck-masked max delta 2/255; seam top step IMPROVED +6.7->+5.7; dapple rhythm identical (2.1/2.0/2.1%), caustics audit all-laws green on the new rig; the one wrong-way mover stays logged: seabed-row step +0.8->+3.1 (2.7x under the +8.6 gate, fish-position sensitive).",
       "shots/PALETTE-AB3/PALETTE-AB3-LEGIBILITY-ship-vs-combo.png shots/PALETTE-AB3/PALETTE-AB3-BREATH-cand.gif shots/PALETTE-AB3/PALETTE-AB3-BREATH-ship.gif shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
       "shots/PALETTE-AB/README.md shots/lane-reports/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
-    ("pkg-35-pending", "v0.25.35 PACKAGE PENDING DEPLOY WORD - REEF-07 promoted substrate (raked sand floor, 4-burrow anchors)",
-      "VERIFY-10 promotion bytes: sand_floor 4cf87f02 (was 43f7f95d), creature manifest 57e1bfdf (spacing 160/4). "
-      "PACKAGED + WITNESSED 2026-11-24: build 35 zip md5 1342dd46 (was 47be1dc7, re-baselined by the same-day packaging determinism fix; channel content unchanged) (zip-vs-tree byte-identical on both promoted files), explicit battery green: floor_gate, creature_gate, density shadow-half PASS (0 convicted), check_all quick 13/13. Copy mirrored at shots/lane-reports/build35-witnessed.zip. Creature fleet ships dark-on (creature_gate pins the flag). Evidence: REEF07 card frames + the shadow-half "
-      "redesign's real verdict (candidate floor = shadow PASS, 0 convicted).",
-      "shots/REEF07-S2-MOTION/REEF07-S2-MOTION-strip-A.png shots/REEF07-S2-MOTION/REEF07-S2-MOTION-cand-A.gif shots/REEF07-S2-MOTION/REEF07-S2-MOTION-AB-t101.png shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07-S2-candidate-sand_floor.png",
-      "docs/DECISION-LOG.md 2026-11-24 REEF-07 promotion + packaging incident entries"),
+    ("pkg-35-pending", "DEPLOY v0.25.35 — Raked-sand foreground floor (eels still OFF)",
+      "WHAT CHANGES ON TV: Replaces the smooth foreground sand with procedural raked sand grain and updates hidden eel burrow spacing for a later release. Eels remain turned OFF in this build.\n"
+      "WHAT TO CHECK: Look at the full-tank and 2x cove comparisons below. Note that the raked grain has a crisp transition edge near the foreground rocks where the rock-seam protection mask ends.\n"
+      "YOUR CALL: Reply 'deploy 35' to ship to the TV as-is, or 'hold — blend sand edge' to soften that transition before deploying.",
+      "shots/REEF07/REEF07-TANK-AB-v34-vs-v35.png shots/REEF07/REEF07-SAND-ZOOM-v34-vs-v35.png shots/REEF07-S2-MOTION/REEF07-S2-MOTION-cand-B.gif",
+      "docs/DECISION-LOG.md 2026-11-24 REEF-07 promotion"),
     ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
       "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
       "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/LEGEND-sheets-post-queen.png",
@@ -201,10 +201,10 @@ CURATED = [
       "Promotion + full-suite plumbing are green (check_all --full 19/19, zip-vs-tree 140/0, v1-parity ALL PASS). Deploying replaces v0.25.32 on the device, so the word should come AFTER tonight's V-01 watching (that verdict is about 32). Legends below are the promoted production bytes: tang rows changed, everything else is the standing fleet.",
       "shots/LEGEND-sheets-post-tang.png shots/LEGEND-turn2-post-tang.png",
       "docs/DECISION-LOG.md 2026-11-23 promotion + plumbing entries, docs/APPROVALS.md row 4 (CLOSED)"),
-    ("device-eyes-32", "v0.25.32 DEVICE EYES - humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn 'cyclops' check - start Aquarium from TV idle ~2 min and reply with the three verdicts",
-      "Console evidence says the build is healthy (fps 56.3, zero errors, identity MATCH) - what only your TV can answer is listed on the /verify.html checklist V-01. Studio-side references below: the bob strip is what the re-film targeted (0.026 -> 0.012), the filmstrip is the 'towed vs swimming' read the FISH-MOVE-05 transplant is supposed to fix, and the PRE strip shows what the yaw cap now prevents (compare on device).",
-      "shots/V01-humuhumu-cruise.gif shots/HUMU-REFILM-bob-strip.png shots/C-wave2-raccoon-filmstrip-24f.png strip-queen-turn-PRE.png",
-      "docs/CURRENT-STATE.md 2026-11-23 device bullet, docs/APPROVALS.md rows 16/21, DECISION-LOG v0.25.32 deploy entry"),
+    ("device-eyes-32", "v0.25.32–34 DEVICE EYES — humuhumu bob + FISH-MOVE-05 + queen nose-on eye check",
+      "v0.25.32 humuhumu bob & FISH-MOVE-05 passed on TV (VERIFY-01). v0.25.34 queen nose-on eye check (VERIFY-13, 2026-11-24): two separate pupil dots, but one continuous dark band still bridges across both eyes — 45-deg yaw cap stays shipped.",
+      "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/V01-humuhumu-cruise.gif shots/HUMU-REFILM-bob-strip.png shots/C-wave2-raccoon-filmstrip-24f.png",
+      "docs/CURRENT-STATE.md, docs/APPROVALS.md rows 16/20/21, DECISION-LOG 2026-11-24"),
     ("reef06ep-promoted", "REEF-06e-P PROMOTED `35566f1` — grounded sand floor (b01 seam pass) + per-instance sway rows; rides the NEXT gated package (no deploy yet) — eye: the 4x rim card + day tank frame below",
       "The authorized follow-through of your sticker-refinement arc, now in the tree (un-deployed). L1 grounding finished in ONE pass: the residual b01 rim (+4.55 vs the +3.0 sticker law) could not be reached by re-blending — the audit proved sandC2's rim pixels already sat at FULL builder bytes — so the lane accumulated the SAME documented builder shadow law a second time inside b01's contact seam only, via ONE calibrated constant (AO2_K=0.40, K-swept on the audit's own rim math, documented in the law script): +4.55 -> +0.83. No threshold shaved: the law is now MEET, not waived. Regression-checked with my own re-run of the contact audit on the promoted bytes (not just the lane's): wall p90 bit-identical 14.34, r07 still grounded -11.12, floor_gate 10/10, determinism x2, 2,741 px changed all-darkening within 22 px of the silhouette. sha-minimal proof: of the six scenery layers ONLY sand_floor.png differs (1b3c1d4f -> 43f7f95d). L3 sway ships as 2 manifest lines (rates 0.96/1.045 on the two front_mid seagrass colonies, inside the 0.92-1.08 identity band; non-configured instances tick frame-for-frame as before by the swayRate/swayPhase identity defaults); consumer verified in-tree: the CHANNEL runtime reads ins.rate, the studio JS never reads the scenery manifest. Full battery green on promoted bytes: quick suite 11/11 (orchestrator re-run), --full 17/17, caustics + density verdicts identical to deployed. NO build_version bump, NO deploy: this payload rides the next gated package under the row-21 standing order. Frames below: 4x rim card (deployed vs promoted under b01 and r07) + day tank frame.",
       "shots/REEF-06e-P-L1-GROUNDING-zoom4x.png shots/REEF-06e-P-TANK-day.png",
@@ -447,21 +447,14 @@ VERIFY = [
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
             "(achilles) — keep that rung, or ship pitch + hardbank only.",
              "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
-    {"vid": "V-13", "short": "queen eyes OK?", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "open",
+    {"vid": "V-13", "short": "queen eyes OK?", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "signed",
      "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
-     "ask": "On tonight's viewing: leave the TV idle ~2 min, watch the queen angelfish turn toward camera. "
-            "Verdict = CLEAN (the fused 'cyclops' frame is gone on device) | STILL FUSED (name what you see). "
-            "CLEAN is the unlock the 2026-11-23 ruling set for yaw-cap retirement: a pre-planned one-line "
-            "runtime change (source/main.brs L822; studio probes already grade the post-cap world two-eyed, "
-            "shots/lane-reports/cap-slice-PLAN.md) + gates + build 36 deploy word. STILL FUSED = cap stays, "
-            "no art rework."},
+     "ask": "Watch the queen angelfish turn toward camera on v0.25.34: CLEAN (cyclops gone) or STILL FUSED.",
+     "signed": "VERDICT 2026-11-24: PARTIAL / STILL BRIDGED — 'two different dots, but still one dark band around both'. Yaw cap stays shipped (cap-slice NOT retired)."},
     {"vid": "V-12", "short": "deploy 35", "card": "pkg-35-pending", "status": "open",
-     "unblocks": ["LIFE-01", "REEF-07"], "stories": ["REEF-07", "LIFE-01"], "title": "DEPLOY WORD v0.25.35 (raked-sand floor + eel anchors — device-visible)",
-     "ask": "Reply 'deploy 35' when the promoted REEF-07 substrate should go to the TV. This changes the "
-            "screensaver's seabed texture (raking grain; VERIFY-10 bytes) + the switched-off eel colony's "
-            "anchors; eels themselves stay dark-on until the runtime promo word. Packaging note: an earlier "
-            "install briefly landed these floor bytes labeled v0.25.34; the device was restored to canonical "
-            "34 bytes same evening — incident in DECISION-LOG 2026-11-24."},
+     "unblocks": ["LIFE-01", "REEF-07"], "stories": ["REEF-07", "LIFE-01"],
+     "title": "Deploy v0.25.35 to TV (raked foreground sand)",
+     "ask": "Updates the smooth foreground sand to raked grain texture (eels stay OFF). Check the Before vs After tank comparison and 2x foreground cove zoom below — note the crisp edge near the rocks where the raked grain mask ends. Reply 'deploy 35' to ship as-is, or 'hold — blend sand edge' to soften that transition first."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
@@ -564,80 +557,189 @@ def prose_leftovers():
     return leftovers, len(scanned)
 
 
+EVIDENCE_CAPTIONS = {
+    "REEF07-TANK-AB-v34-vs-v35.png": "Full tank comparison: currently on TV (v0.25.34) vs Build 35 (v0.25.35). Eels remain OFF.",
+    "REEF07-SAND-ZOOM-v34-vs-v35.png": "2x zoom on the foreground sand cove. Look at the sand grain and the crisp edge near the rocks.",
+    "REEF07-S2-MOTION-cand-B.gif": "Caustic light drifting over the Build 35 raked sand (6x speed so motion is easy to see).",
+    "E2-queen-eyeread-strip.png": "Queen angelfish nose-on yaw cells (0° to 90°). Note the two pupil dots with a dark band bridging across them at 67.5°–90°.",
+    "V01-humuhumu-cruise.gif": "Humuhumu triggerfish in-cruise motion check (v0.25.32).",
+    "HUMU-REFILM-bob-strip.png": "Humuhumu bob reduction before vs after strip.",
+    "C-wave2-raccoon-filmstrip-24f.png": "Raccoon butterflyfish 24-frame swim direction check.",
+}
+
+
+def caption_for(url):
+    name = Path(url).name
+    if name in EVIDENCE_CAPTIONS:
+        return EVIDENCE_CAPTIONS[name]
+    stem = Path(url).stem.replace("-", " ").replace("_", " ")
+    return stem
+
+
 def curated_entries():
     entries = []
     vopen = {v["card"]: v["vid"] for v in VERIFY if v["status"] == "open"}
     vsig = {v["card"]: v for v in VERIFY if v["status"] == "signed"}
     for eid, title, ask, ev, src in CURATED:
+        status = "open" if eid in vopen else ("signed" if eid in vsig else "info")
+        vid = vopen.get(eid) or (vsig[eid]["vid"] if eid in vsig else None)
         if eid in vopen:
-            title = f"🔍 VERIFY {vopen[eid]} - SIGN-OFF OWED - " + title
+            badge = f"VERIFY-{vopen[eid].split('-')[1]} · NEEDS DECISION"
         elif eid in vsig:
-            title = "✅ signed off - " + vsig[eid]["signed"].split(".")[0] + " - " + title
+            badge = f"SIGNED OFF · {vsig[eid]['signed'].split('.')[0]}"
+        else:
+            badge = "LOGGED"
         text = " ".join(EXTRA_PATHS.get(t, t) for t in ev.split())
-        entries.append({"id": eid, "pinned": True, "title": title, "ask": ask,
-                        "evidence": resolve_evidence(text, cap=8), "src": src})
+        entries.append({
+            "id": eid, "pinned": True, "status": status, "vid": vid,
+            "badge": badge, "title": title, "ask": ask,
+            "evidence": resolve_evidence(text, cap=8), "src": src,
+        })
+    entries.sort(key=lambda e: 0 if e["status"] == "open" else 1)
     return entries
 
 
 CSS = """
-body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#0b2733;color:#dcebe6}
-main{max-width:760px;margin:0 auto;padding:12px}
-h1{font-size:1.4em;margin-bottom:2px} .meta{color:#8fb8ab;font-size:.85em;margin-top:0}
-article{background:#12323f;border:1px solid #1e4c5e;border-radius:10px;padding:14px;margin:14px 0}
-article.pinned{border-color:#2f7d68}
-h2{font-size:1.05em;margin:0 0 6px} .ask{margin:0 0 10px}
-.src{color:#7ea89b;font-size:.78em;margin-top:8px;word-break:break-all}
-.ev{display:flex;flex-wrap:wrap;gap:8px} .ev a{flex:1 1 220px;min-width:160px}
-.ev img{width:100%;border-radius:6px;border:1px solid #2a5a6b;display:block}
-.miss{font-size:.8em;color:#c9a15e;align-self:center}
-.py{font-family:ui-monospace,monospace;font-size:.85em;background:#0d242e;padding:2px 6px;border-radius:4px;color:#9fd3c2}
-article.leftover{border-color:#a34a39;background:#241318}
-article.leftover h2{color:#f0b4a4}
+* { box-sizing: border-box; }
+body {
+  font: 16px/1.55 system-ui, -apple-system, sans-serif;
+  margin: 0;
+  background: #081c26;
+  color: #e6f2ef;
+}
+a { color: #a5dcff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.01em; color: #e6f2ef; }
+h2.section-head {
+  font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #c4ded7; margin: 28px 0 12px; border-bottom: 1px solid #244f63; padding-bottom: 6px;
+}
+.meta { color: #c4ded7; font-size: 0.9rem; margin: 0 0 18px; }
+article {
+  background: #0f2a38;
+  border: 1px solid #244f63;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+article.open {
+  background: #123444;
+  border: 2px solid #e0a642;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.badge-open { background: #3a2d10; color: #ffd27a; border: 1px solid #e0a642; }
+.badge-signed { background: #10382a; color: #9ef2cc; border: 1px solid #2f7d68; }
+.badge-info { background: #10304a; color: #a5dcff; border: 1px solid #2a5a7d; }
+article h2, article h3 { font-size: 1.12rem; margin: 0 0 8px; color: #e6f2ef; }
+.ask { margin: 0 0 14px; color: #e6f2ef; white-space: pre-line; }
+.src { color: #c4ded7; font-size: 0.8rem; margin-top: 12px; word-break: break-word; }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ev-stack { display: flex; flex-direction: column; gap: 16px; }
+figure.shot {
+  margin: 0;
+  background: #091d27;
+  border: 1px solid #244f63;
+  border-radius: 8px;
+  overflow: hidden;
+}
+figure.shot img { width: 100%; height: auto; display: block; }
+figure.shot figcaption {
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  color: #c4ded7;
+  border-top: 1px solid #244f63;
+}
+.miss { font-size: 0.85rem; color: #ffd27a; }
+.py, code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  background: #091d27;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #a7f3d0;
+}
+.status-bar {
+  display: flex; flex-wrap: wrap; gap: 12px 20px;
+  font-size: 0.9rem; color: #c4ded7;
+}
+.ledger-list { margin: 8px 0 0; padding-left: 20px; }
+.ledger-list li { margin: 6px 0; color: #c4ded7; }
+.ledger-list li b { color: #e6f2ef; }
+article.leftover { border-color: #c25742; background: #261419; }
+article.leftover h2 { color: #fca5a5; }
 """
 
 
+def render_figures(evidence, full_width=False):
+    items = []
+    for u, ok in evidence:
+        if not ok:
+            items.append(f'<div class="miss">evidence off-disk: {html.escape(str(u))}</div>')
+        elif u.endswith(IMG_EXT):
+            cap = html.escape(caption_for(u))
+            items.append(
+                f'<figure class="shot"><a href="{u}" target="_blank" title="Open full size">'
+                f'<img loading="lazy" src="{u}" alt="{cap}"></a>'
+                f'<figcaption>{cap}</figcaption></figure>'
+            )
+        else:
+            items.append(f'<a class="py" href="{u}">{html.escape(Path(u).name)}</a>')
+    cls = "ev-stack" if full_width else "ev-grid"
+    return f'<div class="{cls}">{"".join(items)}</div>'
+
+
 def render(entries, leftovers=()):
-    arts = []
-    for e in entries:
-        ev = []
-        for u, ok in e["evidence"]:
-            if not ok:
-                ev.append(f'<span class="miss">evidence off-disk: {html.escape(str(u))}</span>')
-            elif u.endswith(IMG_EXT):
-                ev.append(f'<a href="{u}"><img loading="lazy" src="{u}" alt="{html.escape(Path(u).name)}"></a>')
-            else:
-                ev.append(f'<a class="py" href="{u}">{html.escape(Path(u).name)}</a>')
-        arts.append(
-            f'<article class="{"pinned" if e["pinned"] else ""}" id="{e["id"]}">'
-            f'<h2>{"📌 " if e["pinned"] else ""}{html.escape(e["title"])}</h2>'
+    open_entries = [e for e in entries if e["status"] == "open"]
+    hist_entries = [e for e in entries if e["status"] != "open"]
+
+    def card_html(e):
+        cls = "open" if e["status"] == "open" else "pinned"
+        bcls = "badge-open" if e["status"] == "open" else ("badge-signed" if e["status"] == "signed" else "badge-info")
+        figs = render_figures(e["evidence"], full_width=(e["status"] == "open"))
+        return (
+            f'<article class="{cls}" id="{e["id"]}">'
+            f'<div class="badge {bcls}">{html.escape(e["badge"])}</div>'
+            f'<h3>{html.escape(e["title"])}</h3>'
             f'<p class="ask">{html.escape(e["ask"])}</p>'
-            f'<div class="ev">{"".join(ev)}</div>'
-            f'<div class="src">source: {html.escape(e["src"])}</div></article>')
+            f'{figs}'
+            f'<div class="src">source: {html.escape(e["src"])}</div></article>'
+        )
+
+    open_block = (
+        f'<h2 class="section-head">Needs Your Decision ({len(open_entries)})</h2>'
+        + ("".join(card_html(e) for e in open_entries) if open_entries else '<article><p class="ask">Nothing awaiting your sign-off right now.</p></article>')
+    )
+    hist_block = f'<h2 class="section-head">Signed-off &amp; History ({len(hist_entries)})</h2>' + "".join(
+        card_html(e) for e in hist_entries
+    )
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    # PROSE LEFTOVER GUARD section (see PROSE_LEDGER): only ever lists prose rows
-    # that lack a VERIFY/CARDS home. Empty list = guard ran and found nothing.
     if leftovers:
-        guard = (f'<article class="leftover" id="prose-leftovers"><h2>🔈 PROSE LEFTOVERS — {len(leftovers)} '
-                 'prose line(s) look like they wait on you but have NO VERIFY/card registry entry</h2>'
-                 '<p class="ask">Per the VERIFY-registry law (2026-11-23) every open human ask lives in this '
-                 'page\u2019s structured registries. These were phrase-mined from prose anyway \u2014 flag them to the '
-                 'orchestrator to convert into VERIFY entries (or retire the prose wording).</p>')
+        guard = (f'<article class="leftover" id="prose-leftovers"><h2>PROSE LEFTOVERS ({len(leftovers)})</h2>'
+                 '<p class="ask">Prose lines that look like open asks but have no VERIFY/card entry. '
+                 'Flag to the orchestrator to convert or retire.</p>')
         for e in leftovers:
             guard += (f'<p><b>{html.escape(e["title"])}</b><br>{html.escape(e["ask"])}'
-                      f'<br><span class="src">guard source: {html.escape(e["src"])} \u2014 '
-                      'not a registry card</span></p>')
+                      f'<br><span class="src">guard source: {html.escape(e["src"])}</span></p>')
         guard += "</article>"
-        gmeta = f' · <a href="#prose-leftovers">🔈 prose-guard: {len(leftovers)} UNCOVERED line(s)</a>'
+        gmeta = f' · <a href="#prose-leftovers">prose-guard: {len(leftovers)} uncovered</a>'
     else:
         guard = ""
-        gmeta = " · 🛡 prose-guard: every prose pending-line maps to a VERIFY/card entry"
-    return f"""<!doctype html><meta charset=utf-8>
+        gmeta = " · prose-guard clean"
+    return f"""<!doctype html><html lang="en"><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>Human review hub</title><style>{CSS}</style>
-<main><h1>🐠 Needs Joshua's eyes</h1>
-<p class="meta">{len(entries)} open review items · <a href="/verify.html">assets to verify →</a> · generated {now} · re-run
-<span class="py">python3 tools/review_page.py</span>{gmeta}</p>
-{"".join(arts)}{guard}</main>"""
+<title>Aquarium review hub</title><style>{CSS}</style>
+<main><h1>Aquarium Review Hub</h1>
+<p class="meta">{len(open_entries)} open sign-off(s) · {len(hist_entries)} history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated {now}{gmeta}</p>
+{open_block}{hist_block}{guard}</main></html>"""
 
 
 def check(entries, leftovers=()):
@@ -705,70 +807,49 @@ def build_verify(entries):
     DEPLOYED_SHA = "a2b81f982139b6716929a8b9c7c3cbc3d4342ddffe758be4c850ff96719d47c1"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        if sha == DEPLOYED_SHA:
-            deploy = (f'<li>DEPLOYED + WITNESSED build <b>v0.25.32</b> (standing order 11-22; identity MATCH '
-                      f'on device, runtime line v0.25.32, fps 56.3, boot line seen live): <a href="/dist/aquarium.zip">aquarium.zip</a> '
-                      f'{zp.stat().st_size:,} B, sha256 <code>{sha[:16]}…</code> — REEF-06e-P floor + sway rows '
-                      f'+ humuhumu re-film + inert flag-false creature runtime (exact bytes the ROKU-01 gate '
-                      f'verified green 16/16; download + <code>sha256sum</code> to confirm)</li>')
-        else:
-            deploy = (f'<li>deployed build: v0.25.32 (zip <b>rebuilt since</b>, sha {sha[:12]}… != witnessed '
-                      f'a2b81f98…) — <a href="/dist/aquarium.zip">current candidate zip</a> v{ver}, '
-                      f'{zp.stat().st_size:,} B</li>')
+        deploy = f'<span>On TV: <b>v0.25.34</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
     else:
-        deploy = f'<li>deploy candidate: <b>not built on this tree</b> — run <code>.venv/bin/python tools/package.py</code> (version would be v{ver})</li>'
+        deploy = f'<span>On TV: <b>v0.25.34</b></span><span>Candidate zip: not built (v{ver})</span>'
     # VERIFY-items page (law 2026-11-23): open sign-offs, numbered, first.
     bycard = {e["id"]: e for e in entries}
-    open_html, done_html = [], []
+    open_html = []
     for v in VERIFY:
+        if v["status"] != "open":
+            continue
         e = bycard.get(v["card"])
-        lis = []
-        if e:
-            for u, ok in e["evidence"]:
-                if ok and u.lower().rsplit(".", 1)[-1] in {"png", "jpg", "jpeg", "gif", "webp"}:
-                    lis.append(f'<li><a href="{u}" target=_blank><img class=thumb src="{u}" loading=lazy></a></li>')
-                elif ok:
-                    lis.append(f'<li><a class=py href="{u}">{html.escape(str(u))}</a></li>')
-        body = (f'<p class=ask>{html.escape(v["ask"])}</p>' if "ask" in v else '')
-        art = (f'<article class=pinned><h2><a href="/#{v["card"]}">🔍 {html.escape(vlabel(v))}'
-               f' &mdash; {html.escape(v["title"])}</a></h2>{body}<ul>{"".join(lis)}</ul></article>')
-        (open_html if v["status"] == "open" else done_html).append(art)
-    ledger = ('<article><h2>✅ Signed off / cleared</h2><ul>' +
-              "".join(f'<li><b>{html.escape(vlabel(v))}</b> {html.escape(v["title"])} &mdash; {html.escape(v["signed"])}</li>'
-                      for v in VERIFY if v["status"] == "signed") +
-              '</ul><p class=meta>history stays on the cards + DECISION-LOG; the checklist shows only open items</p></article>')
+        figs = render_figures(e["evidence"], full_width=True) if e else ""
+        body = f'<p class="ask">{html.escape(e["ask"] if e else v.get("ask", ""))}</p>'
+        open_html.append(
+            f'<article class="open">'
+            f'<div class="badge badge-open">{html.escape(vlabel(v))} · OPEN SIGN-OFF</div>'
+            f'<h2><a href="/#{v["card"]}">{html.escape(v["title"])}</a></h2>'
+            f'{body}{figs}</article>'
+        )
+    if not open_html:
+        open_html.append('<article><p class="ask">All sign-offs are cleared. Nothing waiting on you right now.</p></article>')
+    ledger = (
+        '<article><h2>Signed Off &amp; Cleared</h2><ul class="ledger-list">'
+        + "".join(
+            f'<li><b>{html.escape(vlabel(v))}</b> — <a href="/#{v["card"]}">{html.escape(v["title"])}</a>: '
+            f'{html.escape(v["signed"])}</li>'
+            for v in VERIFY if v["status"] == "signed"
+        )
+        + '</ul></article>'
+    )
 
-    arts = []
-    for e in entries:
-        lis = []
-        for u, ok in e["evidence"]:
-            if not ok:
-                lis.append(f'<li><s>{html.escape(str(u))}</s> — evidence off-disk (other machine)</li>')
-            elif u.endswith(IMG_EXT):
-                lis.append(f'<li><a href="{u}" target=_blank>{html.escape(Path(u).name)}</a> '
-                           f'<a href="{u}" target=_blank><img class=thumb loading=lazy src="{u}"></a></li>')
-            else:
-                lis.append(f'<li><a class=py href="{u}">{html.escape(Path(u).name)}</a> (tool, not an image)</li>')
-        ask = html.escape(e["ask"])
-        ask = (ask[:240] + "…") if len(ask) > 240 else ask
-        arts.append(f'<article><h2><a href="/#{e["id"]}">{html.escape(e["title"])}</a></h2>'
-                    f'<p class=ask>{ask}</p><ul>{"".join(lis) or "<li>no file assets — decision is text/source-linked</li>"}</ul>'
-                    f'<div class=src>source: {html.escape(e["src"])}</div></article>')
-    return f"""<!doctype html><meta charset=utf-8>
+    return f"""<!doctype html><html lang="en"><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>Verify — assets index</title><style>{CSS}
-.thumb{{max-width:220px;margin:4px 0;display:block}} ul{{margin:4px 0;padding-left:18px}} li{{margin:6px 0}}
-code{{font-family:ui-monospace,monospace;font-size:.85em}}
-</style>
-<main><h1>✅ Sign-off checklist</h1><p class=meta>Numbered VERIFY items — open items first, cleared when you sign off.</p>
-<p class=meta><a href="/">← review hub</a> · every open verdict's files on one page ·
-generated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
-<article class=pinned><h2>Artifact identity</h2><ul>{deploy}
-<li>device now: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>http://192.168.1.158:8060/query/active-app</a>
-(live screensaver element + version) · OOM-wall evidence: <a href="/#device-oom">card</a></li>
-<li>studio (live 3D, same bytes as the bake chain): <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 studio</a>
-· sim stage: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></li></ul></article>
-{"".join(open_html)}{ledger}<article><h2>Everything else</h2><p class=ask>Full evidence lives on the <a href="/">review hub</a> cards. This page lists ONLY open sign-offs &mdash; this round: <b>{", ".join(vlabel(v) for v in VERIFY if v["status"] == "open") or "none"}</b>; signed items are cleared here the moment their verdict is recorded.</p></article></main>"""
+<title>Sign-off checklist</title><style>{CSS}</style>
+<main><h1>Sign-off Checklist</h1>
+<p class="meta"><a href="/">← Review hub</a> · {len([v for v in VERIFY if v["status"] == "open"])} open item(s) · updated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
+<article><div class="status-bar">{deploy}
+<span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
+<span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
+<span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
+<h2 class="section-head">Open Decisions</h2>
+{"".join(open_html)}
+<h2 class="section-head">History</h2>
+{ledger}</main></html>"""
 
 
 if __name__ == "__main__":
