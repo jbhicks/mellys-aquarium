@@ -5142,3 +5142,44 @@ reboot law retroactively: today's lane reports (row8/reef07/promo-plan PLANs, PA
 metrics, shadow-half before/after evidence + run scripts) mirrored from /tmp to
 tools/webgl/shots/lane-reports/ (on-disk durable, git-ignored like all shots). DEVLOG 18am
 written. Row 17 confirmed properly CLOSED (step 6 DEFERRED = the human's own word).
+
+## 2026-11-24 — Verdict round V-08..V-11 received; v34 deploy incident + canonical recovery
+
+Human walk-through verdicts (question tool, all four answered, each "Recommended" option):
+
+- **V-08 DEPLOY 34** — executed + witnessed. First run's `--full` gate re-baked the WORKING TREE
+  mid version-bump and briefly installed build-35 substrate bytes labeled `v0.25.34` (md5 `62e2e575`).
+  Recovery: rolled the three promoted files back to `ff30dc9`, rebuilt canonical queen-only 34 in a
+  throwaway worktree at `ff30dc9` (`fbe47f00`, 18131557 B), redeployed with `--witness=6`: identity
+  MATCH `ce6fbd73` 18131557 B, runtime LIVE (`v0.25.34 start`, stats advancing t=60s, fps 59.1) — the
+  earlier BACKLOG-replay false-read did not recur. Same size / different zip md5 vs the worktree build
+  is zip timestamp noise; identity proven by content (build_version + floor + creature md5s), logged
+  under tooling debt below.
+- **V-09 APPLY 2–5, KEEP violet ceiling** (delta 1 declined). Execution deliberately queued behind the
+  running AB3 evidence lane, which temp-edits `water.js` (md5 `14f66c59…` must be identical when it
+  returns — conflict law).
+- **V-10 PROMOTE substrate** — executed: floor `4cf87f02` (was `43f7f95d`), spacing law 160 px/4
+  burrows, tool-regenerated creature manifest `57e1bfdf`; anchors --check 4/4 hit, creature_gate PASS.
+- **V-11 RELEASE posture batch** — fleet batch scheduled; sub-rulings (a) proxy-bar re-derivation on
+  scan geometry and (b) the ±16° rung are the batch's first two steps. Bars NOT re-derived early.
+
+Build 35 then packaged from the restored tree and witnessed zip-vs-tree byte-identical on both
+promoted files (`47be1dc7`); explicit battery green on the promoted bytes: floor_gate, creature_gate,
+density probe (shadow half now carries a real verdict — 0 convicted), `check_all` quick 13/13.
+**V-12 opens the deploy word for 35** (device-visible substrate change).
+
+Law notes recorded this round:
+1. **Packaging pitfall (re-confirmed, cost a rollback):** `check_all --full` and `deploy_roku.py`'s gate
+   re-package dist FROM THE WORKING TREE and leave the sim variant. Never run a full suite or deploy
+  while channel bytes are uncommitted; finish on production `package.py`.
+2. **Tooling debt (open):** `package.py` zip output is not byte-reproducible across trees/runs (timestamp
+   + entry-order noise), so cross-tree zip md5 equality cannot be asserted — content md5s must be, and
+   now are, the witness contract. Follow-up slice.
+3. **Cap-slice plan gate returned** (`/tmp/opencode/cap-slice/PLAN.md`, mirrored to
+   `shots/lane-reports/cap-slice-PLAN.md`): retirement is a PURE RUNTIME change — `source/main.brs`
+   L822 `queen_angelfish -> 45.0` deleted (mechanism stays, provably inert); the ±31.5° BANK clamp at
+   `tools/webgl/main.js:1263` is a behaviour law and must NOT move. Read-only probes on current v3
+   bytes already grade the post-cap world two-eyed at 67.5° and 90° (`fish_face_yaw_probe.py`: onlyOneEye
+   False, eye separation 1.31×/1.95× head row), with one honest caveat: at exactly 90° at device px the
+   1.4-px pupils undersample the blob detector while the probe's declared metric still separates.
+   Unlocked by tonight's TV cyclops read, not by V-08 alone.

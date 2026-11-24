@@ -20,6 +20,12 @@
   law 76->160 / 6->4 (stashed: patch in `shots/REEF07/`), S2 raking-grain
   floor candidate x3-md5 `4cf87f02` (shipped anchor `43f7f95d` untouched).
   LIFE-RUNTIME-PROMO remains a separate gate; these are its inputs.
+- **LATE 11-24 VERDICT ROUND:** V-08 DEPLOY 34 executed+witnessed (`ce6fbd73`; first-run `--full`
+  gate incident — stale-tree bytes briefly labeled 34 — rolled back + redeployed canonical, log dated).
+  V-09 APPLY 2-5 (keep violet), apply queued behind AB3 lane's water.js temp-edit. V-10 PROMOTE executed
+  (floor `4cf87f02`, manifest `57e1bfdf`, build 35 witnessed `47be1dc7`). V-11 RELEASE posture batch.
+  Open: **VERIFY-12 only** (deploy word for 35) + tonight's TV cyclops read (unlocks yaw-cap retirement;
+  pure-runtime slice pre-planned in shots/lane-reports/cap-slice-PLAN.md).
 - **POST-SNAPSHOT (later 11-24):** row-8 posture RE-PRESENT delivered -> VERIFY-11 (pitch=rung;
   bank = foreshortening law, 2 px at catalog scale; 2 proxy-bar misses proven calibration artifacts,
   documented not silenced); C3 shadow-half parked item RESOLVED (grain-free conviction law, real

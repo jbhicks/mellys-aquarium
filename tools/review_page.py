@@ -157,6 +157,12 @@ CURATED = [
       "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts).",
       "shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
       "shots/PALETTE-AB/README.md /tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
+    ("pkg-35-pending", "v0.25.35 PACKAGE PENDING DEPLOY WORD - REEF-07 promoted substrate (raked sand floor, 4-burrow anchors)",
+      "VERIFY-10 promotion bytes: sand_floor 4cf87f02 (was 43f7f95d), creature manifest 57e1bfdf (spacing 160/4). "
+      "PACKAGED + WITNESSED 2026-11-24: build 35 zip md5 47be1dc7 (zip-vs-tree byte-identical on both promoted files), explicit battery green: floor_gate, creature_gate, density shadow-half PASS (0 convicted), check_all quick 13/13. Copy mirrored at shots/lane-reports/build35-witnessed.zip. Creature fleet ships dark-on (creature_gate pins the flag). Evidence: REEF07 card frames + the shadow-half "
+      "redesign's real verdict (candidate floor = shadow PASS, 0 convicted).",
+      "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07-S2-candidate-sand_floor.png",
+      "docs/DECISION-LOG.md 2026-11-24 REEF-07 promotion + packaging incident entries"),
     ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
       "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
       "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/LEGEND-sheets-post-queen.png",
@@ -253,7 +259,7 @@ CURATED = [
      "the decimal; the whole set is byte-deterministic across two passes (22/22 negatives). Two committed PROXY "
      "bars now miss on the NEW bytes (yellow bank pair-gap 9/8 px vs >=15; achilles steep_dive fill -23.2% vs "
      "+-20%) — both measured to be geometry of the correct new shell (the bars were calibrated on the rejected "
-     "loft art); arithmetic in the README, and the misses are NOT hidden from the gates' history.",
+     "loft art); arithmetic in the README, and the misses are NOT hidden from the gates' history. VERDICT 2026-11-24: RELEASE — fleet posture batch scheduled; proxy-bar re-derivation + ±16-rung call are its first two steps.",
      "shots/ROW8/ROW8_posture_yellow_tang.png shots/ROW8/ROW8_posture_achilles_tang.png shots/ROW8/ROW8_snout_ab_old_vs_new.png shots/ROW8/ROW8_bank_ab_old_vs_new.png shots/ROW8/README.md",
      "shots/ROW8/ROW8_metrics.json, docs/APPROVALS.md row 8, docs/DECISION-LOG.md 2026-11-20 (pilot PASS + hold) + 2026-11-24 (re-present)"),
     ("anthias-v2", "Anthias zoned tone PROMOTED — hue call CLOSED 11-22: violet KEPT (tank gate stays HELD)",
@@ -389,30 +395,33 @@ VERIFY = [
            "the promotion slice: registry+manifest+package, deploy stays separately gated), correct "
            "(name what reads wrong), or hold. The 45-degree yaw cap stays shipped regardless.",
      "signed": "PROMOTE 2026-11-23: queen face-fix goes to production bytes (registry flip + manifest + package); yaw cap stays shipped; retirement = separate later slice; deploy separately gated."},
-    {"vid": "V-08", "card": "pkg-34-pending", "status": "open",
+    {"vid": "V-08", "card": "pkg-34-pending", "status": "signed",
 "stories": ["FISH-ART-07"], "title": "DEPLOY WORD v0.25.34 (queen face fix on device)",
      "ask": "Reply 'deploy 34' when the queen face-fix package should go to Melly's Roku. It also "
            "contains the already-signed tang art (33 shipped first, so this is the queen delta). "
-           "After deploy: eyes on nose-on turns - the cyclops should be gone."},
-    {"vid": "V-09", "card": "palette-ab", "status": "open",
-"stories": ["REEF-04"], "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
+           "After deploy: eyes on nose-on turns - the cyclops should be gone.",
+     "signed": "DEPLOYED + WITNESSED 2026-11-24 (V-08 word). Identity MATCH md5 ce6fbd73 18131557 B; runtime live: boot v0.25.34 start, stats advancing t=60s fps=59.1 (the earlier BACKLOG-replay false-read did not recur). Incident, same evening: the first deploy run's --full gate re-baked the tree mid version-bump and briefly installed REEF-07 floor bytes labeled 34; rolled back and redeployed canonical 34 (floor 43f7f95d, queen sheets) with witness. Cyclops TV check rides tonight's viewing (unlocks yaw-cap retirement)."},
+    {"vid": "V-09", "card": "palette-ab", "status": "signed",
+     "stories": ["REEF-04"], "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
      "ask": "Round-1 pairs on this card + round-2 what-ifs on card `palette-ab2` (ship left, candidate right; all pixel-registered, zero clips) — answer "
             "per delta: (1) uTop violet -> pale green? reverses the PSYCHE pass. (2) warm sand tint? (dapple "
             "witness number re-baselines if yes; fleet legend gate owed). (3) shafts x2.4? supersedes the "
             "11-20 '0.045 stands' close - that A/B read as imperceptible at its presentation; this one lands "
             "at your picked anchors' level. (4) if 3 is yes: lattice v2 (~0.31+0.098*i, flatter falloff) to "
             "put 4-5 columns on-frame. (5) fog line ~0x6e98ad + uMid!=uLow reading of law #2? No repo bytes "
-            "moved; water.js md5 byte-identical throughout."},
-    {"vid": "V-10", "card": "reef07-eelsub", "status": "open",
-"stories": ["REEF-07", "LIFE-01"], "title": "REEF-07 SUBSTRATE VERDICT (promote / correct / hold)",
+            "moved; water.js md5 byte-identical throughout.",
+             "signed": "VERDICT 2026-11-24 (walk-through session): APPLY 2-5, KEEP violet ceiling (delta 1 declined). Applied: warm sand 0x74b3b0->0xf7ddbe, shaft amp x0.108, lattice-v2 5 columns, fog quad 0x6e98ad (uMid==uLow kept). Execution queued behind the running AB3 temp-edit lane (water.js conflict law); witness numbers + combo frame on cards palette-ab/ab2."},
+    {"vid": "V-10", "card": "reef07-eelsub", "status": "signed",
+     "stories": ["REEF-07", "LIFE-01"], "title": "REEF-07 SUBSTRATE VERDICT (promote / correct / hold)",
      "ask": "(1) 3x colony crop: does the procedural grain read as raked sand at display size (your "
             "grain ruling 2026-11-23), or too busy? (2) A/B full floor + delta map: anything reading as "
             "speckle/dots? (3) the 4-burrow colony (374/536/692/854) vs your picked refs' spacing. If "
             "green: I promote candidate 4cf87f02 (one-file md5-anchored sand swap) + tool-regenerated "
             "4-anchor manifest for the next gated package; creatures stay dark-on until LIFE-RUNTIME-PROMO "
             "regardless. Note: a full-suite packaging side effect briefly baked the candidate manifest "
-            "into dist - caught, reverted, production zip re-witnessed 175/0 byte-identical (see log)."},
-    {"vid": "V-11", "card": "fishmove02", "status": "open",
+            "into dist - caught, reverted, production zip re-witnessed 175/0 byte-identical (see log).",
+             "signed": "VERDICT 2026-11-24: PROMOTE. Raking-grain floor 4cf87f02 + spacing law 160/4 committed 114750b; first accidental full-suite pass of the promoted bytes inside the v34-repack incident; explicit battery + build-35 packaging tracked on pkg-35 card / V-12."},
+    {"vid": "V-11", "card": "fishmove02", "status": "signed",
      "stories": ["FISH-MOVE-02"], "title": "ROW 8 posture re-present: RELEASE / CORRECT / STRIKE",
      "ask": "One word after ~2 minutes of looking. (1) The two 11-cell sheets: do climb / dive / bank read "
             "on the NEW heads — is the 11-20 'too pointy' objection gone? (2) Snout A/B: left = the art you "
@@ -422,7 +431,15 @@ VERIFY = [
             "considered answered). Two sub-rulings, answer with the verdict or defer: (a) the two proxy bars "
             "were calibrated on rejected art — re-derive on scan geometry, or keep and accept the documented "
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
-            "(achilles) — keep that rung, or ship pitch + hardbank only."},
+            "(achilles) — keep that rung, or ship pitch + hardbank only.",
+             "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
+    {"vid": "V-12", "card": "pkg-35-pending", "status": "open",
+     "stories": ["REEF-07", "LIFE-01"], "title": "DEPLOY WORD v0.25.35 (raked-sand floor + eel anchors — device-visible)",
+     "ask": "Reply 'deploy 35' when the promoted REEF-07 substrate should go to the TV. This changes the "
+            "screensaver's seabed texture (raking grain; VERIFY-10 bytes) + the switched-off eel colony's "
+            "anchors; eels themselves stay dark-on until the runtime promo word. Packaging note: an earlier "
+            "install briefly landed these floor bytes labeled v0.25.34; the device was restored to canonical "
+            "34 bytes same evening — incident in DECISION-LOG 2026-11-24."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
