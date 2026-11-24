@@ -20,6 +20,11 @@
   law 76->160 / 6->4 (stashed: patch in `shots/REEF07/`), S2 raking-grain
   floor candidate x3-md5 `4cf87f02` (shipped anchor `43f7f95d` untouched).
   LIFE-RUNTIME-PROMO remains a separate gate; these are its inputs.
+- **POST-SNAPSHOT (later 11-24):** row-8 posture RE-PRESENT delivered -> VERIFY-11 (pitch=rung;
+  bank = foreshortening law, 2 px at catalog scale; 2 proxy-bar misses proven calibration artifacts,
+  documented not silenced); C3 shadow-half parked item RESOLVED (grain-free conviction law, real
+  verdict, `c68343c`) -> VERIFY-10 card amended with candidate shadow PASS; row 18 feat/* branches
+  measured superseded. Open verdicts now: V-08 / V-09 (+card palette-ab2) / V-10 / V-11.
 - **PALETTE (VERIFY-09, in progress):** row-9 anchor audit -> 5 rig-constant
   deltas, ALL human-verdict territory (uTop reverses PSYCHE pass; shaft x2.4
   supersedes the 11-20 "0.045 stands" close; fog needs the uMid!=uLow reading).
