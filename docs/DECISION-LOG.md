@@ -5235,3 +5235,25 @@ delta 2/255), caustics audit green on the new rig, dapple rhythm unchanged, seam
 Posture-batch species filming deliberately NOT dispatched until the human's deferred bar-law pick:
 mass-capturing under bars known-miscalibrated for scan geometry manufactures evidence needing relitiga-
 tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pick, promo word).
+
+## 2026-11-24 (late) — V-12 DEPLOY 35 executed + witnessed; V-13 verdict STILL BRIDGED
+
+- **V-12 (deploy 35) EXECUTED**: v0.25.35 (REEF-07 raked-sand floor `4cf87f02` +
+  4-burrow eel anchors `57e1bfdf`, eels still flag-off) installed on 192.168.1.158.
+  ROKU-01 gate 17/17 green first; identity MATCH md5 `1342dd46` 18,184,501 B;
+  runtime LIVE: boot `v0.25.35 start screen=1280x720 ui=FHD display=1920x1080
+  model=3830X`, fps 59.7, stats t=60s advancing, zero error lines. Hub check
+  page + verify.html record the witness.
+- **V-13 (TV cyclops on v0.25.34) VERDICT**: human words — "two different dots
+  but there's still one dark band around both" = **STILL BRIDGED** (partial
+  improvement, not CLEAN). Consequence per the 2026-11-23 ruling: yaw-cap
+  retirement is BLOCKED (the `source/main.brs` 45-degree cap stays shipped);
+  no art rework is auto-triggered. FISH-ART-07 route 2 (funded sculpt, plan
+  gate approved 11-23) remains the only remaining path to a clean nose-on read.
+- **Review hub redesigned (human ask: "redo this and /unslop it")**: the
+  verify/checklist page now leads with the OPEN decision(s) in plain English
+  (WHAT CHANGES / WHAT TO CHECK / YOUR CALL), full-width captioned evidence
+  images sized for reading (new REEF07-TANK-AB-v34-vs-v35.png and
+  REEF07-SAND-ZOOM-v34-vs-v35.png composites built from the real scenery
+  manifest layers), a live "On TV / Candidate zip" status bar, and history
+  demoted below. `--check` PASS; link/contrast issues fixed.

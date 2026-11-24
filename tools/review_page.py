@@ -451,10 +451,11 @@ VERIFY = [
      "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
      "ask": "Watch the queen angelfish turn toward camera on v0.25.34: CLEAN (cyclops gone) or STILL FUSED.",
      "signed": "VERDICT 2026-11-24: PARTIAL / STILL BRIDGED — 'two different dots, but still one dark band around both'. Yaw cap stays shipped (cap-slice NOT retired)."},
-    {"vid": "V-12", "short": "deploy 35", "card": "pkg-35-pending", "status": "open",
+    {"vid": "V-12", "short": "deploy 35", "card": "pkg-35-pending", "status": "signed",
      "unblocks": ["LIFE-01", "REEF-07"], "stories": ["REEF-07", "LIFE-01"],
      "title": "Deploy v0.25.35 to TV (raked foreground sand)",
-     "ask": "Updates the smooth foreground sand to raked grain texture (eels stay OFF). Check the Before vs After tank comparison and 2x foreground cove zoom below — note the crisp edge near the rocks where the raked grain mask ends. Reply 'deploy 35' to ship as-is, or 'hold — blend sand edge' to soften that transition first."},
+     "ask": "Updates the smooth foreground sand to raked grain texture (eels stay OFF). Check the Before vs After tank comparison and 2x foreground cove zoom below — note the crisp edge near the rocks where the raked grain mask ends. Reply 'deploy 35' to ship as-is, or 'hold — blend sand edge' to soften that transition first.",
+     "signed": "DEPLOY WORD GIVEN + EXECUTED 2026-11-24: v0.25.35 installed on 192.168.1.158, identity MATCH md5 1342dd46 18184501 B, runtime LIVE (boot line v0.25.35 start, fps 59.7, stats advancing, zero errors), ROKU-01 gate 17/17 green first."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "

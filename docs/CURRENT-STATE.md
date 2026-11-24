@@ -5,10 +5,14 @@
 
 ## Status snapshot — 2026-11-24 (orchestrator, standing goal — pause word is the human's)
 
-- **Device: v0.25.33 LIVE + WITNESSED** (tangs, deployed 2026-11-24 on the
-  VERIFY-04 word; identity MATCH, fps 59.8). Walk-through verdicts 11-23/24 all
-  recorded + cleared (V-01 bob/move PASS, queen cyclops FAIL on device; V-04
-  deploy; V-05/06 picks confirmed; V-07 PROMOTE).
+- **Device: v0.25.35 LIVE + WITNESSED** (2026-11-24, V-12 word): REEF-07 raked-sand
+  floor `4cf87f02` + 4-burrow eel anchors `57e1bfdf` on device. Identity MATCH
+  md5 `1342dd46` 18,184,501 B; runtime witness: boot line `v0.25.35 start`,
+  fps 59.7, stats advancing, zero errors; ROKU-01 gate 17/17 green before upload.
+- **VERIFY-13 verdict recorded 2026-11-24 (human):** "two different dots but one
+  dark band still bridges both" = STILL BRIDGED. Yaw-cap retirement BLOCKED
+  (source/main.brs cap stays); FISH-ART-07 route-2 sculpt (already funded,
+  plan-gate approved) is the only remaining path. Route-2 lane is next.
 - **QUEEN FACE-FIX PROMOTED** (`3f8718d`, VERIFY-07 word): 6 sheets (Q2queen,
   md5-verified), registry current w/ 32 negatives, provenance+turn2 merged,
   studio loader on `queen_angelfish_v3.glb` (sha 7de4fdac…), tank J due
