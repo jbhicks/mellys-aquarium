@@ -125,7 +125,13 @@ function parseStories(dir: string): Story[] {
       verifies: [],
     })
   }
-  const flags = parseVerifies(dir, new Set(stories.map((s) => s.id)))
+  // A registry-parsing failure may cost the flags, never the stories panel.
+  let flags = new Map<string, string[]>()
+  try {
+    flags = parseVerifies(dir, new Set(stories.map((s) => s.id)))
+  } catch (err) {
+    console.warn("[roadmap] verify parse failed:", err)
+  }
   for (const s of stories) s.verifies = flags.get(s.id) ?? []
   return stories
 }
@@ -253,11 +259,13 @@ function RoadmapPanel(props: {
 
   return (
     <box flexDirection="column">
-      <text bold wrapMode="none" fg={base()}>
-        Roadmap {active().length}/{done().length}
-        <text fg={props.theme?.semantic?.warning ?? "#f2cc60"}>
-          {flagged().length > 0 ? `  ⚑${flagged().length}` : ""}
-        </text>
+      <text bold wrapMode="none">
+        <span style={{ fg: base() }}>{`Roadmap ${active().length}/${done().length}`}</span>
+        {flagged().length > 0 && (
+          <span style={{ fg: props.theme?.semantic?.warning ?? "#f2cc60" }}>
+            {`  ⚑${flagged().length}`}
+          </span>
+        )}
       </text>
 
       <box flexDirection="column">
