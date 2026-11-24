@@ -4963,3 +4963,8 @@ eye-read strip inspected directly (candidate _r faces right, mirror exact, clean
 self-caught grade-law error (pilot_bake defaults -> false pigment FAIL, re-baked on production law)
 is recorded as good process, not a defect. Promotion (registry flip, images/fish, manifest,
 package) + the yaw-cap retirement slice remain separate later acts; deploy stays separately gated.
+- **VERIFY-01 CLOSED 2026-11-23 (device eyes v0.25.32).** humuhumu bob PASS (shipped-cell cruise
+GIF + TV), FISH-MOVE-05 turn/dash/rest PASS (TV). QUEEN NOSE-ON FAIL — "a bit of a cyclops"
+persists despite the shipped 45-deg yaw cap. Recorded as device evidence on VERIFY-07 (route-2
+face-fix candidate, already gate-green). The cap alone is now measured insufficient on device;
+cap retirement is blocked until the art fix ships.

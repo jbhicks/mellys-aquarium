@@ -317,12 +317,15 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-01", "card": "device-eyes-32", "status": "open",
+    {"vid": "V-01", "card": "device-eyes-32", "status": "signed",
      "title": "v0.25.32 device eyes (TV): humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn read",
      "ask": "Leave the TV idle ~2 min to start Aquarium, then reply with three verdicts: "
             "(1) humuhumu cruising - does the bob read as swimming, not rocking (uBob 0.012 re-film, row 16)? "
             "(2) turns/dashes/rests - do fish look towed-along, bank into turns, settle at rest (FISH-MOVE-05)? "
-            "(3) queen angelfish nose-on turns - any fused 'cyclops' eye frame (yaw cap, row 20 context)?"},
+            "(3) queen angelfish nose-on turns - any fused 'cyclops' eye frame (yaw cap, row 20 context)?",
+     "signed": "VERDICT 2026-11-23 (device + cruise-GIF session): bob PASS, FISH-MOVE-05 PASS on TV, "
+               "queen cyclops FAIL ('still a bit of a cyclops' despite the 45-deg cap). Device evidence "
+               "folded into VERIFY-07 (route-2 candidate fix pending)."},
     {"vid": "V-02", "card": "tang-s2c-ink-green", "status": "signed",
      "title": "Tang fleet legend + f6 waiver -> promotion sign-off",
      "signed": "SIGNED OFF + EXECUTED 2026-11-23: 'Both look right - promote'. 18 sheets promoted "
