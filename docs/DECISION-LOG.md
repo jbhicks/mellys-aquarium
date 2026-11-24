@@ -5223,3 +5223,15 @@ The applied constants were assert-verified through the AB3 lane's own probe rege
 the candidate side the human judged), esbuild parses, check_all quick 14/14. Post-apply witness
 re-baseline (dapple numbers, caustics audit under the new light rig) dispatched as its own lane;
 future bakes inherit the new tone and fish_gate tone-vs-photo grades them at bake time.
+
+## 2026-11-24 — PALETTE-POST re-baseline PASS; palette arc closes clean
+
+Orchestrator re-measured before banking: water.js md5 `bbcec636…` (the applied bytes) stable before/
+after the lane; tree clean; all POST frames 200; runners mirrored to shots/lane-reports/ (17 artifacts
+durable). Verdict accepted: applied tree == judged bytes (98.66% pixel-identity, speck-masked max
+delta 2/255), caustics audit green on the new rig, dapple rhythm unchanged, seam top step improved
+(+6.7->+5.7); the one wrong-way mover (seabed-row step +0.8->+3.1) stays on the card, 2.7x under the
++8.6 gate. Old-palette md5 `14f66c59…` is now historic — future lanes lock against `bbcec636…`.
+Posture-batch species filming deliberately NOT dispatched until the human's deferred bar-law pick:
+mass-capturing under bars known-miscalibrated for scan geometry manufactures evidence needing relitiga-
+tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pick, promo word).
