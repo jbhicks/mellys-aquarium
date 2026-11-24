@@ -5049,3 +5049,14 @@ to tree, no sim_entry, build_version=34, size back to 18131557. LANE LAW going f
 check_all --full with uncommitted CHANNEL bytes in the tree; and always finish the session with a
 production package.py run before quoting dist bytes to the human. tools/sim/web copy correctly holds
 the sim variant.
+- **GOAL PAUSED per standing order (2026-11-24, backlog dry of unblocked work).** All four lanes
+returned and closed: queen face-fix PROMOTED (3f8718d) + dist re-witnessed queen-only; REEF-07
+candidates gate-complete (VERIFY-10, S1 stash durable in shots/REEF07/); palette audit fully
+escalated as VERIFY-09 (all five deltas human-verdict territory — including the x2.4 shafts, which
+supersedes rather than follows the 2026-11-20 "0.045 stands" close); tooling re-dispatch proved the
+determinism_check retirement already landed (26ece2c, no-op, stale board note sealed cbcf195).
+Human-owed words, in order of what they unblock: VERIFY-08 (deploy 34 -> then queen cyclops
+device re-check -> yaw-cap retirement slice), VERIFY-09 (any subset of the 5 palette deltas),
+VERIFY-10 (promote 4cf87f02 floor + 4-anchor manifest -> feeds LIFE-RUNTIME-PROMO inputs). On
+resume: read /verify.html open items first; nothing may touch sand_floor.png, the anchors law, or
+water.js constants while these verdicts are open.
