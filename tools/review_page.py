@@ -150,6 +150,13 @@ CURATED = [
       "Gates: floor_gate 10/10, density probe unchanged, creature_gate PASS, check_all --full 19/0/0. One honest deviation: fine-grain RMS 0.092->0.144 (instrument sweep says 1.05 floor unreachable at shipped fine amplitude - the 3x crop is the check).",
       "shots/REEF07/REEF07-S2-AB-colony-3x.png shots/REEF07/REEF07-S2-AB-full.png shots/REEF07/REEF07-S2-delta-colony-3x.png shots/REEF07-S2-candidate-sand_floor.png shots/REEF07/REEF07-SUMMARY.md shots/REEF07-S1-anchors.md",
       "/tmp/opencode/reef07/PLAN.md docs/DECISION-LOG.md 2026-11-24 REEF-07 entries"),
+    ("palette-ab2", "PALETTE A/B ROUND 2: what-if frames for every open option — uTop, fog-pair (strict uMid==uLow), corrected lattice-v2, and the combo",
+      "Same frozen-session rig, 0 page errors, 0 clipped px, water.js md5-identical after both rounds. LATTICE-v2: 5/5 columns on-frame, p90 0.016->0.028 (A1 scale); honest cap: simultaneous STRONG count ~3 at a "
+      "frozen instant is the breath law (untouched), not the lattice. DELTA 1 what-if: ceiling violet->pale green, zone luma 0.515->0.651 — the PSYCHE-pass reversal made visible. DELTA 5 what-if (fog quad ->0x6e98ad, "
+      "uMid==uLow KEPT equal per strict law): seam step SOFTENS +11.0->+8.6, no new line; the gradient (uMid!=uLow) reading stays prose-only, it is your law-#2 interpretation to give. COMBO: deltas 2+4+5 under the "
+      "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts).",
+      "shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
+      "shots/PALETTE-AB/README.md /tmp/opencode/palette-refs/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
     ("pkg-34-pending", "v0.25.34 PACKAGE PENDING DEPLOY WORD - queen frontal-face fix (two eyes nose-on) on top of the tang fleet",
       "Promotion evidence: six-stage chain green (v1-parity ALL PASS with Q2queen attestation, zip-vs-tree 140/0, check_all --full 19/19; tank J re-shoot = last due item, tracked on card queen-r2-e2/DECISION-LOG). The fix you signed (VERIFY-07) replaces images/fish/queen_angelfish* sheets and the studio GLB (v3, loader repointed); yaw cap stays shipped.",
       "shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/LEGEND-sheets-post-queen.png",
@@ -382,7 +389,7 @@ VERIFY = [
            "After deploy: eyes on nose-on turns - the cyclops should be gone."},
     {"vid": "V-09", "card": "palette-ab", "status": "open",
      "title": "PALETTE VERDICTS x5 (anchor audit A/B)",
-     "ask": "Walk the A/B pairs (ship left, candidate right; all pixel-registered, zero clips) and answer "
+     "ask": "Round-1 pairs on this card + round-2 what-ifs on card `palette-ab2` (ship left, candidate right; all pixel-registered, zero clips) — answer "
             "per delta: (1) uTop violet -> pale green? reverses the PSYCHE pass. (2) warm sand tint? (dapple "
             "witness number re-baselines if yes; fleet legend gate owed). (3) shafts x2.4? supersedes the "
             "11-20 '0.045 stands' close - that A/B read as imperceptible at its presentation; this one lands "

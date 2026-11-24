@@ -5079,3 +5079,12 @@ V-10 promote, then PROMO slice (flag+mark+gate re-arm together, eels-only), witn
 in the plan. The burrow-mark WORD remains human-owned; promo stays gated. Stale claims fixed en
 passant: moray card EXECUTING->CLOSED/gated, APPROVALS row 9 ->V-09 owed, row 8 release condition
 struck as MET.
+- **PALETTE v2 FRAMES LANDED -> hub card `palette-ab2` (2026-11-24).** All four what-if variants
+shot pixel-registered, 0 clips, water.js md5-identical after BOTH evidence rounds (revert law held
+twice). Orchestrator fixed the wiring en passant: lane filenames carry the PALETTE-AB2- prefix (my
+first tokens 404'd -> resolver-returned-None caught in review, not by the human), and the cap=6
+evidence budget means follow-up slices need their own card (queen E1/E2/E3 pattern) — V-09 now
+points at both cards. Frame-measured results fold into the ask: lattice-v2 5/5 on-frame (~3 strong
+at one instant = breath-law cap, nameable side-effect for the verdict); delta-1 what-if unmistakable;
+delta-5 STRICT-pair variant softens the seam (+11.0->+8.6) — first evidence that the human's fog-law
+concern may be smaller than prose suggested; combo frame = the one-decision path.
