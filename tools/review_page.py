@@ -135,6 +135,10 @@ def scan_docs():
 
 
 CURATED = [
+    ("queen-r2-e2", "FISH-ART-07 route 2 E2 - queen candidate (v3 GLB face fix) six-stage gate round, gate-green vs its own production control - verdict frame + legend + yaw GIF on this card",
+      "Eyes asked (VERIFY-07): the nose-on fix at production sheet scale. Legend row: candidate faces right, mirror exact, marks match shipped; eye-read strip: clean two-eye reads at 67.5/90 deg inside the yaw-45 cap frame box (cap STAYS shipped either way); GIF ends with labelled cap-lift preview cells. Orchestrator re-measured: bake x2 byte-identical, pigment 0.477/keep 105% vs shipped 0.474/104%, tone robust-ratio 1.44 vs 1.45 (LEVEL VOID is a standing property of the queen source photo, not a regression - flagged honestly), production tree untouched, fused centreline 47-50px fill -> 3px line-art. If promoted, the later slices are: registry flip + manifest + package (promotion) and, separately, the yaw-cap retirement slice with its own device witness.",
+      "shots/queen-r2/E2/legend/E2-queen-LEGEND-cand-vs-ship.png shots/queen-r2/E2/legend/E2-queen-eyeread-strip.png shots/queen-r2/E2/legend/E2-queen-eyeread.gif shots/queen-r2/E2/gates/E2-GATE-TABLE.md",
+      "docs/APPROVALS.md row 20, DECISION-LOG slice-1/slice-2 entries"),
     ("row9-ref-sweep", "ROW-9 SHORTLIST: NOAA/SI substrate-palette refs (A1-A6) + humuhumu pose/pigment donors (B1-B5) - orchestrator-mined, licenses quoted, palette claims independently re-measured",
       "Picks feed the backdrop-palette law anchors and any future humuhumu art work (VERIFY-06). Honest gaps, measured this round: NOAA first-party usage pages sit behind a WAF wall, so license evidence is the official NOAA Photo Library Flickr mirror's machine-readable CC BY 2.0 strings (one archived first-party page cited); NO public-domain live humuhumu lateral exists anywhere - the only NOAA holding (B1) is a 65-degree tilt portrait frame; Smithsonian holds zero triggerfish photos (1905 plates only). All A-refs re-measured on orchestrator instruments: teal median hue 189-202deg, pale low-sat substrate, matching the reported law-anchor values.",
       "shots/ref/row9/ROW9-REF-shortlist.png",
@@ -339,6 +343,12 @@ VERIFY = [
            "the palette law anchors (recommendation: A1 core teal/sand, A2 shaft structure, A4 brightness "
            "ceiling; A5/A6 optional), and (2) humuhumu donors (recommendation: B2 pose, B1 texture, "
            "B4+B5 anatomy/pigment truth - no PD live lateral exists, CC is reference-grade use only)."},
+    {"vid": "V-07", "card": "queen-r2-e2", "status": "open",
+     "title": "Queen face-fix E2 verdict: PROMOTE / CORRECT / HOLD",
+     "ask": "Look at card queen-r2-e2: the legend row (candidate vs shipped, production size) and the "
+           "eye-read strip/GIF (does the nose-on face read as a fish, not a mask?). Reply promote (start "
+           "the promotion slice: registry+manifest+package, deploy stays separately gated), correct "
+           "(name what reads wrong), or hold. The 45-degree yaw cap stays shipped regardless."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "

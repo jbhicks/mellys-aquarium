@@ -4954,3 +4954,12 @@ to pectoral-patch misdetect in fish_face_yaw_probe.js; stage-6 tone-vs-photo sta
 in slice 2). Slice 2 (candidate re-film through six-stage chain + legend row, no production
 bytes) dispatched. Candidate scripts committed this round; E1 evidence under
 tools/webgl/shots/queen-r2/E1/ served on hub card queen-frontal-plan.
+- **Queen slice 2 E2 REGISTERED as VERIFY-07 (2026-11-23).** Orchestrator re-measurement before
+registering: production tree verified untouched; bake/bake2 swim byte-identical (determinism x2
+confirmed independently); pigment/tone numbers reproduced from gate outputs (0.477/keep 105% vs
+shipped 0.474/104%; robust tone 1.44 vs 1.45 with the standing VOID noted honestly); legend and
+eye-read strip inspected directly (candidate _r faces right, mirror exact, clean two-eye reads at
+67.5/90 deg, no centreline smear; cap-frame box + preview-only cells correctly labelled). Lane's
+self-caught grade-law error (pilot_bake defaults -> false pigment FAIL, re-baked on production law)
+is recorded as good process, not a defect. Promotion (registry flip, images/fish, manifest,
+package) + the yaw-cap retirement slice remain separate later acts; deploy stays separately gated.
