@@ -4942,3 +4942,15 @@ holding is tilted; Smithsonian = 1905 plates only); Flickr-mirror resolution cap
 Sheet + picks ask posted as card row9-ref-sweep + VERIFY-06. Review copies under
 tools/webgl/shots/ref/row9/ (git-ignored, refs not assets — CREDITS entries will be written only
 if/when any ref informs shipped art, per the provenance law).
+- **Queen frontal-sculpt SLICE 1 APPROVED (2026-11-23, early-evidence gate).** Orchestrator
+re-measured the candidate independently: GLB sha 7de4fdac matches SHA256SUMS; production v2
+untouched (861b26c8); nose-on hero frames inspected directly (v2 = single fused black mass,
+candidate = two symmetric pupils + gold bridge); centerline at eye band measured by
+orchestrator instruments: v2 47-50 px dark FILL vs candidate 3 px line-art (sub-pixel at
+device scale); lateral 0-degree frames byte-visually identical. Deviations accepted:
+unsampled corridor (no new paint = no bleed risk, zero gate gain otherwise), UV V-flip frame
+law (documented in queen_frontal_strip.py), and the RUN_A stage-6 lesson (pupilDia 4.6 traced
+to pectoral-patch misdetect in fish_face_yaw_probe.js; stage-6 tone-vs-photo stays authoritative
+in slice 2). Slice 2 (candidate re-film through six-stage chain + legend row, no production
+bytes) dispatched. Candidate scripts committed this round; E1 evidence under
+tools/webgl/shots/queen-r2/E1/ served on hub card queen-frontal-plan.
