@@ -152,8 +152,9 @@ yaw, not merely pass the machine stages.
 **Priority/status:** M5 / In progress — half-2 (pilot archive hygiene) shipped
 2026-11-24 (`fdea4b4`: 155 active scripts kept by reference/recency/import
 closure, 15 retired probes moved to `pilot/archive/` with `BROKEN-PATHS.txt`,
-7 zero-ref gate-named scripts flagged for audit); half-1 (single-source metadata
-emit across Python, JS, and BrightScript) is Ready.
+7 zero-ref gate-named scripts flagged for audit); half-1 is **partly shipped
+2026-11-24 — the DIMENSION half** (see "Half-1: dimensions single-sourced"
+below); the studio-tuning half remains open, now with a measured reason.
 
 ### Goal
 
@@ -198,3 +199,64 @@ historical one-off probes.
 Adding or modifying a species updates one manifest and regenerates downstream
 tables without manual synchronization across Python, JS, and BrightScript.
 `tools/webgl/pilot/` top-level contains only active gates and tooling.
+
+### Half-1: dimensions single-sourced (2026-11-24)
+
+`manifest_emit.py` now emits **three** targets from one source, and
+`manifest_check.py` C8 re-derives all of them and fails on drift (same
+regeneration law C6 already used for the BrightScript table):
+
+| target | content | source of the values |
+|---|---|---|
+| `source/fish_art_table.brs` | `fw`/`fh` per device stem (23 rows) | manifest `cell` (= shipped PNG bytes) |
+| `tools/fish-photo/swim.py` → `FRAME` | 25 entries: 24 fish + `runtime_special` + `visitors` | manifest `cell`; `visitors`/`runtime_special` cells now recorded in the manifest |
+| `tools/fish-render/make_sheets.py` → `TARGET_W` | 24 widths (fish + `runtime_special`; no visitor) | manifest `cell[0]` |
+
+Each file carries one `BEGIN/END GENERATED` marker region; everything outside it
+(all provenance prose) stays hand-written. The emitter writes text only (it never
+imports the heavy bake modules) and is idempotent — verified by two further
+`--write` runs leaving all three files byte-identical.
+
+**What this fixed (measured, before -> after, 12 stale `FRAME` entries):**
+achilles_tang (110,79)->(110,61), convict_tang (100,71)->(100,49),
+garibaldi_damselfish (110,85)->(110,80), green_chromis (80,48)->(80,47),
+hawaiian_sergeant (100,72)->(100,45), humuhumu (115,66)->(115,63),
+mandarin_fish (80,50)->(80,57), pacific_blue_tang (110,80)->(110,62),
+queen_angelfish (120,95)->(120,76), saddle_wrasse (130,45)->(130,46),
+yellow_tang (110,79)->(110,78), cleaner_wrasse (52,17)->(100,31). Eleven were
+v0.9.0-era heights left behind by later re-cuts; the cleaner value was the
+v0.21.0-era mismatch `coord/BOARD.md:214` already records as healed. `FRAME` is a
+**bake-time** table, so no shipped pixel moved — what this removes is the class
+where the next re-film resizes a shipped fish off an obsolete note.
+
+`whitetip` (350,120) is the one entry with **no shipped bytes** (rare visitor,
+never a catalog species): it is now carried as `visitors.cell` in the manifest
+and round-trips from there, so "generated from bytes" could not silently drop it.
+
+**Verification that the law is real, not decorative** (all four convicted, exit
+1, naming the stem; clean tree exits 0): a drifted `FRAME` value, a deleted stem,
+a stem present in `FRAME` but in no manifest section, and a `TARGET_W` width
+drift. Direction-of-truth was tested the other way too: pointing
+`manifest_build`'s output at a fake `spotfin` cell [123,45] made the emitter
+**abort** (`emit: spotfin manifest cell [123, 45] != sheet bytes 2400x73`)
+rather than propagate a lie — the manifest is itself chained to the PNG bytes.
+
+**Why JS and `fish_cfg.py` were NOT emitted (measured, not assumed):**
+`tools/webgl/main.js` `SPECIES` holds no pixel dimensions at all — only studio
+units (`len`, `speed`, `band`, `z`, `graze`, `bob`) — and `manifest_build.py:60`
+already *parses* `main.js` as an input, so writing it back from its own
+derivative is circular. `tools/fish-3d/fish_cfg.py` holds sculpt parameters plus
+`_v2` sculpt-era cells (a *bake-resolution* input read by `t01c1_export.py`, an
+active arc); for every shipped stem its cell **width already equals** the
+manifest width (verified, 0 drift), and its heights are sculpt-era by design.
+`tools/fish-render/species.py` is live (imported by `render.py`,
+`make_sheets.py`, `fleet_film_run.py`) and holds procedural pattern data, not
+dimensions — the "legacy/unused" assumption was wrong.
+
+**Still open (the honest remainder of half-1):** behavioural metadata —
+`fishCatalog()` weights/speeds/traits/depth bands, `main.js` studio tuning,
+`swim.py` gait styles, `fish_cfg` sculpt params — is still hand-authored in four
+places. Single-sourcing that means the manifest owning those fields and the
+studio/catalog *reading* a generated file, which is a pipeline inversion, not an
+emit: it needs the studio (`:8091`) and `fish_catalog.brs` to consume generated
+output, so it stays a separate slice with its own plan gate.

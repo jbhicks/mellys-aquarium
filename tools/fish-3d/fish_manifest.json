@@ -1827,16 +1827,28 @@
    }
   }
  },
- "generated": "2026-11-24T05:03:03+00:00",
+ "generated": "2026-11-25T06:23:38+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
-  "cleaner_wrasse": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
+  "cleaner_wrasse": {
+   "cell": [
+    100,
+    31
+   ],
+   "note": "cleaning-station resident: sheet art loaded directly in fish_behavior.brs, not in the catalog array"
+  }
  },
  "studio_only": {
   "butterfly": "copperband sculpt: studio-only species, no channel art"
  },
  "tool": "tools/webgl/pilot/manifest_build.py",
  "visitors": {
-  "whitetip": "rare visitor (not a catalog species), swim.py FRAME table"
+  "whitetip": {
+   "cell": [
+    350,
+    120
+   ],
+   "note": "rare visitor (not a catalog species), swim.py FRAME table"
+  }
  }
 }

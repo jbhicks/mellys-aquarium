@@ -5338,3 +5338,51 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `depthBuckets()` tint bytes (only `creature_anchors.py` regex-scrapes the near `scale`),
   so the sim + arithmetic figures are the whole verification - recorded here so nobody
   later mistakes a green suite for a graded tint.
+
+## 2026-11-24 (later) — BAKE-05 half-1 (dimensions): one source, three emitted tables, C8 drift law
+
+- **What shipped:** `manifest_emit.py` now regenerates `swim.FRAME` and
+  `make_sheets.TARGET_W` from `fish_manifest.json` inside `BEGIN/END GENERATED`
+  marker regions, joining the existing `source/fish_art_table.brs` target;
+  `manifest_check.py` gains **C8**, which re-derives the regions (the C6 pattern)
+  and fails per stem. The manifest itself gained `cell` on the `visitors` and
+  `runtime_special` sections so the one entry with no shipped bytes (`whitetip`
+  350x120) round-trips instead of being "generated from bytes" and vanishing.
+- **The bug class this closes (measured 12 stale values):** `FRAME` is the
+  photo-route *bake* target, and 12 of its 25 entries no longer matched the
+  shipped sheets — e.g. queen_angelfish (120,95) vs the shipped (120,76),
+  convict_tang (100,71) vs (100,49), hawaiian_sergeant (100,72) vs (100,45),
+  cleaner_wrasse (52,17) vs (100,31) (the last is the v0.21.0-era mismatch
+  `coord/BOARD.md:214` already calls healed). No shipped pixel changes — `FRAME`
+  is not read by the device — but the next re-film of any of those species would
+  have silently re-sized a fish that is currently correct on the TV. `TARGET_W`
+  had **zero** width drift; it is emitted to lock the law, not to fix bytes.
+- **Verification, not assertion:** four independent tampers each convicted with a
+  named stem and exit 1 (value drift, deleted stem, stem in no manifest section,
+  `TARGET_W` width drift), clean tree exit 0; emitter run twice more left all three
+  files byte-identical (idempotence); and the direction-of-truth test — a fake
+  manifest cell for spotfin — made the emitter **abort** (`manifest cell [123, 45]
+  != sheet bytes 2400x73`) instead of propagating it, proving bytes -> manifest ->
+  tables and not the reverse. `source/` untouched, `fish_art_table.brs`
+  byte-identical to HEAD, channel zip unchanged (`e183f7c0`).
+- **Scope cut with evidence (the brief's premise was wrong twice):** `main.js`
+  holds no pixel dimensions and `manifest_build.py:60` already *parses* it, so
+  emitting it is circular; `fish_cfg.py` holds sculpt/bake params whose cell
+  **widths already match** the manifest for every shipped stem (heights are
+  sculpt-era by design, read by the active T01C1 lane) — so neither was rewritten.
+  `tools/fish-render/species.py` turned out to be LIVE (imported by `render.py`,
+  `make_sheets.py`, `fleet_film_run.py`), not the legacy module the brief assumed.
+- **Process incident, recorded because it nearly produced a false verdict:** the
+  implementer lane reported PASS while the tree was still being written, and the
+  orchestrator's first review pass (a) summarized "claims" from a digest that had
+  not been delivered at all, and (b) from a pre-write filesystem snapshot,
+  concluded the lane had fabricated its work. Both were wrong: the lane was alive
+  and its files landed seconds later. Laws taken from it: **never** quote a report
+  that has not arrived; **never** gate or judge a tree while a lane is mid-write
+  (check mtimes / wait for the idle notice); a child's digest is a claim to be
+  re-measured (here: its "24 FRAME entries" was 25, and its own C8 message had a
+  cosmetic double comma, which the orchestrator fixed).
+- **Still open:** behavioural metadata (catalog traits/speeds/weights, studio
+  tuning, gait styles, sculpt params) stays hand-kept in four places; closing that
+  needs the studio and `fish_catalog.brs` to *consume* generated output — a
+  pipeline inversion, so it is its own plan-gated slice, not a follow-up emit.

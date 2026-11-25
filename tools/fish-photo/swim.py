@@ -51,25 +51,52 @@ def emit_provenance(name, a_):
 
 
 
-# on-screen frame size (px, 720p) of the near/native depth bucket: identical to the v0.9.0 sheets
-FRAME = {'yellow_tang': (110, 79), 'moorish_idol': (140, 117), 'humuhumu': (115, 66),
-         'raccoon_butterfly': (105, 90), 'ornate_butterfly': (100, 69), 'saddle_wrasse': (130, 45),
-         'milletseed_butterfly': (105, 85),   # v0.25.28 direct-2D candidate (Hawaiian endemic, same disc body as the raccoon)
-         'pyramid_butterfly': (105, 85),      # v0.25.28 direct-2D candidate (white/orange teardrop body)
-         'parrotfish': (150, 70), 'anthias': (75, 53), 'stripebelly_puffer': (120, 60),
-         'convict_tang': (100, 71), 'achilles_tang': (110, 79),
-         'cleaner_wrasse': (52, 17),
-         'hawaiian_sergeant': (100, 72),
-         'green_chromis': (80, 48),
-         'garibaldi_damselfish': (110, 85),
-         'mandarin_fish': (80, 50),
-         'queen_angelfish': (120, 95),
-         'pacific_blue_tang': (110, 80),
-         'spotfin': (100, 73),          # v0.25.28 direct-2D candidate: same cell as the shipped sheet
-         'flame_angel': (105, 85),      # FLEET-01 red census gap: small deep-bodied angelfish
-         'clown_wrasse': (135, 52),     # FLEET-01 magenta/pink census gap: slender terminal-phase wrasse
-         'pink_maomao': (110, 48),      # FLEET-01 magenta census closer (direct-2D candidate, fusiform anthiid)
-         'whitetip': (350, 120)}       # v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut)   # v0.15.0 cleaning station (not a catalog species)
+# On-screen frame size (px, 720p) of the near/native depth bucket. This was the
+# hand-kept v0.9.0 sheet table until 2026-11-24; the values below are now
+# GENERATED from the shipped sheet bytes via fish_manifest.json (BAKE-05 half-1),
+# which corrected 12 stale entries - most were v0.9.0-era heights left behind by
+# later re-cuts (e.g. queen_angelfish 95 -> the shipped 76). A future re-film
+# therefore cannot silently resize a shipped fish off an old note.
+# (provenance for the FRAME values below; comments preserved verbatim from the
+#  hand-maintained table, values now generated - BAKE-05 half-1, 2026-11-24)
+# milletseed_butterfly: v0.25.28 direct-2D candidate (Hawaiian endemic, same disc body as the raccoon)
+# pyramid_butterfly: v0.25.28 direct-2D candidate (white/orange teardrop body)
+# spotfin: v0.25.28 direct-2D candidate: same cell as the shipped sheet
+# flame_angel: FLEET-01 red census gap: small deep-bodied angelfish
+# clown_wrasse: FLEET-01 magenta/pink census gap: slender terminal-phase wrasse
+# pink_maomao: FLEET-01 magenta census closer (direct-2D candidate, fusiform anthiid)
+# whitetip: v0.17.0 rare visitor (tools/fish-photo/visitors, --cut visitors/cut); no shipped sheet -
+#   value owned by fish_manifest.json visitors.cell, NOT byte-derived
+# cleaner_wrasse: v0.15.0 cleaning station (not a catalog species), runtime_special
+# BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
+FRAME = {
+    'achilles_tang': (110, 61),
+    'anthias': (75, 53),
+    'cleaner_wrasse': (100, 31),
+    'clown_wrasse': (135, 52),
+    'convict_tang': (100, 49),
+    'flame_angel': (105, 85),
+    'garibaldi_damselfish': (110, 80),
+    'green_chromis': (80, 47),
+    'hawaiian_sergeant': (100, 45),
+    'humuhumu': (115, 63),
+    'mandarin_fish': (80, 57),
+    'milletseed_butterfly': (105, 85),
+    'moorish_idol': (140, 117),
+    'ornate_butterfly': (100, 69),
+    'pacific_blue_tang': (110, 62),
+    'parrotfish': (150, 70),
+    'pink_maomao': (110, 48),
+    'pyramid_butterfly': (105, 85),
+    'queen_angelfish': (120, 76),
+    'raccoon_butterfly': (105, 90),
+    'saddle_wrasse': (130, 46),
+    'spotfin': (100, 73),
+    'stripebelly_puffer': (120, 60),
+    'whitetip': (350, 120),
+    'yellow_tang': (110, 78),
+}
+# END GENERATED (fish_manifest.json via manifest_emit.py)
 
 TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
 BODY = dict(amp=0.014, head=0.002, pow=2.2, k=2.6, s_mid=0.94, s_amp=0.06, flutter=0.006, tail_shade=0.08, pect=None)

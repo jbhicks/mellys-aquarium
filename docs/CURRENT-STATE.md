@@ -26,10 +26,23 @@
   when the depth tint changed the bytes — ROKU-01 gate 17/17 on both. `VERIFY-14`
   (deploy word for the bundle) + `VERIFY-15` (tint look) open. Full record:
   DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-05.
-- **NEXT LANE (unblocked, P0):** ROKU-06 half-2 — `depthBuckets()` mid/far water
-  tint (`source/fish_catalog.brs:32-39`; consumer already wired at
-  `source/main.brs:241-250`, zero per-frame cost). Tint only, NOT `near.scale`
-  (that 1.22 upscale is the open LIFE-01 creature defect).
+- **BAKE-05 HALF-1 (DIMENSIONS) SHIPPED 2026-11-24 — tooling only, zero channel
+  bytes:** `manifest_emit.py` now regenerates `swim.FRAME` (25 entries) and
+  `make_sheets.TARGET_W` (24) inside `BEGIN/END GENERATED` regions from
+  `fish_manifest.json`, joining `fish_art_table.brs`; `manifest_check.py` **C8**
+  re-derives them and fails per stem. 12 stale FRAME values corrected to the
+  shipped sheets (queen 95 -> the shipped 76, cleaner 52x17 -> 100x31, …); the
+  manifest gained `cell` on `visitors`/`runtime_special` so `whitetip` (350,120,
+  no shipped sheet) round-trips instead of vanishing. Law proven by four tamper
+  classes + an aborted emit on a fake cell; `main.js`/`fish_cfg.py` measured
+  non-dimension or circular and were left hand-kept. Gate 17/17, zip **unchanged**
+  `e183f7c0`. Record: DECISION-LOG 2026-11-24 (later), `docs/stories/bake-pipeline.md`.
+- **NEXT:** the two human words (VERIFY-15 tint look, VERIFY-14 bundled deploy).
+  Unblocked autonomous candidates: **LIFE-01** creature depth — one plan-gated fix
+  at `source/main.brs:1689` (`bk = ctx.buckets[0]` forces `near` scale 1.22 on
+  creatures; the cited `:1658-1672` block is stale story context) plus the coupled
+  `tools/fish-render/scenery/creature_anchors.py` re-derivation, and the dark
+  reef-base patches question below (needs the human's eye).
 - **Device: v0.25.35 LIVE + WITNESSED** (2026-11-24, V-12 word): REEF-07 raked-sand
   floor `4cf87f02` + 4-burrow eel anchors `57e1bfdf` on device. Identity MATCH
   md5 `1342dd46` 18,184,501 B; runtime witness: boot line `v0.25.35 start`,

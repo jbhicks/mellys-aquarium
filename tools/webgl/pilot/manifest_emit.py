@@ -8,7 +8,13 @@ bytes it pins, so "table == reality" is re-proven every check_all run (C6 in
 manifest_check.py). The device loader keeps an equality check against the
 loaded bitmap, so a stale table fails LOUD at load, never silently mis-sized.
 
-Usage: manifest_emit.py [--write] [--stdout]   (exit 0 = in-tree file current)
+BAKE-05 half-1: also owns the in-file generated dims regions (swim.FRAME and
+make_sheets.TARGET_W) derived from the same manifest (fish cells + the
+runtime_special/visitors `cell` facts, whitetip never byte-derived). Text-only
+writes: this module must not import swim.py/make_sheets.py (heavy deps).
+C8 in manifest_check.py gates the regions.
+
+Usage: manifest_emit.py [--write] [--stdout]   (exit 0 = in-tree table current)
 """
 import json
 import os
@@ -19,12 +25,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 FRAMES = 24  # fishFrames() global law; per-species frames do not exist
 OUT = os.path.join(ROOT, 'source', 'fish_art_table.brs')
+MANIFEST = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
+
+# BAKE-05 marker-block delimiters (exact text, shared with manifest_check C8)
+GEN_BEGIN = '# BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND'
+GEN_END = '# END GENERATED (fish_manifest.json via manifest_emit.py)'
+SWIM = os.path.join(ROOT, 'tools', 'fish-photo', 'swim.py')
+MAKE_SHEETS = os.path.join(ROOT, 'tools', 'fish-render', 'make_sheets.py')
+GEN_PAT = re.compile(re.escape(GEN_BEGIN) + r'.*?' + re.escape(GEN_END) + r'\n', re.S)
 
 
 def rows():
     """[(stem, fw, fh)] from manifest cell facts, membership from the device
     catalog, cells re-read from the sheet bytes the manifest just hashed."""
-    man = json.load(open(os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')))
+    man = json.load(open(MANIFEST))
     cat = re.findall(r'file:\s*"([a-z0-9_]+)"',
                      open(os.path.join(ROOT, 'source', 'fish_catalog.brs')).read())
     out = []
@@ -69,23 +83,89 @@ def emit_text():
     return '\n'.join(lines)
 
 
+def dims_tables():
+    """BAKE-05 half-1: the bake-route dimension tables derived from the
+    manifest. FRAME membership = fish + runtime_special + visitors cells
+    (whitetip from the manifest, never from bytes; cleaner_wrasse deduped);
+    TARGET_W = fish + runtime_special widths (a visitor has no device sheet).
+    Returns ({stem: (w, h)}, {stem: w})."""
+    man = json.load(open(MANIFEST))
+    frame = {s: tuple(row['cell']) for s, row in man['fish'].items()}
+    for sec in ('runtime_special', 'visitors'):
+        for stem, ent in man[sec].items():
+            frame.setdefault(stem, tuple(ent['cell']))
+    target = {s: frame[s][0] for s in man['fish']}
+    for stem in man['runtime_special']:
+        target.setdefault(stem, frame[stem][0])
+    return frame, target
+
+
+def splice_region(text, block, name):
+    """Replace the marked generated region in `text` with `block`. Refuses to
+    invent an anchor: a file without the marker pair is an emit/check error."""
+    m = GEN_PAT.search(text)
+    if not m:
+        raise SystemExit('emit: %s has no GENERATED marker - refusing to guess '
+                         'where the region belongs' % name)
+    return text[:m.start()] + block + text[m.end():]
+
+
+def dims_regions():
+    """{path: region block text incl. markers + trailing newline}, byte-stable
+    (sorted stems, ASCII only) - C8 re-runs this and diffs against the tree."""
+    frame, target = dims_tables()
+    blocks = {}
+    lines = [GEN_BEGIN, 'FRAME = {']
+    lines += ["    '%s': (%d, %d)," % (s, frame[s][0], frame[s][1])
+              for s in sorted(frame)]
+    lines += ['}', GEN_END]
+    blocks[SWIM] = '\n'.join(lines) + '\n'
+    lines = [GEN_BEGIN, 'TARGET_W = {']
+    lines += ["    '%s': %d," % (s, target[s]) for s in sorted(target)]
+    lines += ['}', GEN_END]
+    blocks[MAKE_SHEETS] = '\n'.join(lines) + '\n'
+    for block in blocks.values():
+        block.encode('ascii')  # law: generated regions are ASCII only
+    return blocks
+
+
 def main():
     text = emit_text()
     cur = open(OUT).read() if os.path.exists(OUT) else None
     if '--stdout' in sys.argv:
         sys.stdout.write(text)
         return 0
+    rc = 0
     if cur != text:
         if '--write' in sys.argv:
             open(OUT, 'w').write(text)
             print('wrote %s (%d rows)' % (OUT, len(rows())))
-            return 0
-        print('fish_art_table.brs is STALE vs manifest+bytes; regenerate with '
-              'manifest_emit.py --write')
-        return 1
-    print('fish_art_table.brs current (%d rows, byte-equal to generated)'
-          % len(rows()))
-    return 0
+        else:
+            print('fish_art_table.brs is STALE vs manifest+bytes; regenerate '
+                  'with manifest_emit.py --write')
+            rc = 1
+    else:
+        print('fish_art_table.brs current (%d rows, byte-equal to generated)'
+              % len(rows()))
+    # BAKE-05 dims regions. The exit code stays the .brs law (brief gate 4.2:
+    # check mode exits 0 while the table is current); region drift is printed
+    # here and CONVICTED by manifest_check C8 on every check_all run.
+    for path, block in dims_regions().items():
+        rel = os.path.relpath(path, ROOT)
+        cur = open(path).read() if os.path.exists(path) else ''
+        if not cur:
+            print('%s MISSING - C8 will fail' % rel)
+            continue
+        new = splice_region(cur, block, rel)
+        if new == cur:
+            print('%s generated region current' % rel)
+        elif '--write' in sys.argv:
+            open(path, 'w').write(new)
+            print('wrote generated region in %s' % rel)
+        else:
+            print('%s generated region STALE or MISSING (run manifest_emit.py '
+                  '--write; manifest_check C8 will fail)' % rel)
+    return rc
 
 
 if __name__ == '__main__':

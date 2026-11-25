@@ -42,7 +42,7 @@ live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Deployed; `LIFE-RUNTIME-PROMO` (flag flip) is the separate open gate |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
-| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Single-source species metadata emit (`fish_manifest.json` -> Python/JS/BRS) | In progress (half-2 pilot archive shipped `fdea4b4`) |
+| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced 2026-11-24 (manifest -> `fish_art_table.brs` + `swim.FRAME` + `make_sheets.TARGET_W`, C8 drift law, 12 stale FRAME values corrected); behavioural metadata (studio/catalog/gait/sculpt tuning) still hand-kept | Half-1 dimensions DONE; behavioural half = separate plan-gated slice |
 | **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Analytic C-bend spine kinematics in the WebGL `turn2` rig (spec fixed 11-24) | Ready (gated on FISH-ART-05 snout volume) |
 
 
@@ -80,7 +80,7 @@ change both in the same commit.
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
-| BAKE-05 | M5 | In progress — half-2 pilot archive shipped (fdea4b4); half-1 metadata emit ready | — | Single-source species metadata & pilot script hygiene |
+| BAKE-05 | M5 | In progress — half-2 pilot archive shipped (fdea4b4); half-1 **dimensions** emitted + C8-gated 2026-11-24 (JS/`fish_cfg` measured as non-dimension/circular — see story) | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed) | 1 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |

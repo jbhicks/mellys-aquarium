@@ -41,11 +41,17 @@ STEM2STUDIO = {
     'stripebelly_puffer': 'puffer', 'yellow_tang': 'yellow',
 }
 STUDIO_ONLY = {'butterfly': 'copperband sculpt: studio-only species, no channel art'}
-RUNTIME_SPECIAL = {'cleaner_wrasse': 'cleaning-station resident: sheet art loaded '
-                   'directly in fish_behavior.brs, not in the catalog array'}
+# BAKE-05: special-class entries carry their own `cell` (BAKE-05 half-1 dims
+# law). cleaner_wrasse [100,31] equals the shipped-sheet-derived cell in
+# fish; whitetip [350,120] has NO shipped sheet (rare visitor) so the
+# manifest is its only source of truth - the value swim.FRAME always ran.
+RUNTIME_SPECIAL = {'cleaner_wrasse': {
+    'note': 'cleaning-station resident: sheet art loaded directly in '
+            'fish_behavior.brs, not in the catalog array', 'cell': [100, 31]}}
 # channel stems with no 3D studio body (direct-2D photo art from day one)
 PHOTO_ROUTE = ['clown_wrasse', 'flame_angel', 'milletseed_butterfly', 'pyramid_butterfly']
-VISITORS = {'whitetip': 'rare visitor (not a catalog species), swim.py FRAME table'}
+VISITORS = {'whitetip': {'note': 'rare visitor (not a catalog species), '
+                                 'swim.py FRAME table', 'cell': [350, 120]}}
 
 
 def sha(p):

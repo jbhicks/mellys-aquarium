@@ -16,6 +16,7 @@ Exit 0 = manifest is the truth; nonzero = every divergence is printed.
 """
 import json
 import os
+import re
 import sys
 
 from PIL import Image
@@ -112,6 +113,30 @@ def main():
             elif kind == 'v2' and h != cell[1]:
                 errs.append('C7 %s v2: sheet height %d != swim cell %d '
                             '(region-swap law, turn2_check G1)' % (stem, h, cell[1]))
+    # C8 (BAKE-05 half-1): the in-file dims regions (swim.FRAME,
+    # make_sheets.TARGET_W) must equal their regeneration from the manifest -
+    # same emit-regeneration pattern as C6. Convicts per stem: value drift, a
+    # stem in the region that is in NO manifest section, and a manifest fish
+    # stem missing from FRAME or TARGET_W (the 12-key swim.FRAME drift class).
+    import manifest_emit
+    for path, block in manifest_emit.dims_regions().items():
+        rel = os.path.relpath(path, MB.ROOT)
+        cur = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        m = manifest_emit.GEN_PAT.search(cur)
+        if m and m.group(0) == block:
+            continue
+        if not m:
+            errs.append('C8 %s has NO generated dims region (run manifest_emit.py '
+                        '--write)' % rel)
+            continue
+        pat = re.compile(r"^\s+'([a-z0-9_]+)':\s+(.+?),?\s*$", re.M)
+        got = dict(pat.findall(m.group(0)))
+        want = dict(pat.findall(block))
+        for stem in sorted(set(want) | set(got)):
+            if want.get(stem) != got.get(stem):
+                errs.append('C8 %s %s: manifest says %s, tree says %s'
+                            % (rel, stem, want.get(stem) or 'NOT-IN-MANIFEST',
+                               got.get(stem) or 'MISSING'))
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))

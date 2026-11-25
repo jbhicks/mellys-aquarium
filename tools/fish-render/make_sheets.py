@@ -23,28 +23,49 @@ from species import SPECIES  # noqa: E402
 # On-screen frame width (px at 720p, fins included) for the near/native depth
 # bucket. Typical body length ~6-12% of screen width: idol/parrotfish at the
 # top, anthias smallest (puffer raised to 120 in v0.25.25, see below).
+# (provenance for the TARGET_W values below; comments preserved verbatim from
+#  the hand-maintained table, values now generated - BAKE-05 half-1, 2026-11-24)
+# v0.25.25 stage (a): puffer 90 -> 120. Its fin-yellow identity mark was
+# measurably eaten at the old cell (identity_mark_check: sheet retention
+# 0.71 vs the 0.75 floor while the tank render kept 1.5x of it), and the
+# true-route one-frame A/B showed retention climbing with cell width
+# (recon 0.80/0.82/0.84 at 90/120/132, lanczos). 120 px = 9.4% of 1280,
+# inside the 6-12% screen-size rule; the species was also visibly small.
+# v0.25.26 stage (b): cleaner 60 -> 100 (was not in this map until now - the
+# 60x19 cell predates it). A ~19 px-high station dancer read as a blue smear
+# at tank distance; 100 px = 7.8% of 1280, body height ~31 px, inside the
+# fleet band with cruise content 26-27 px (spec: body height ~30-40 px).
+# v0.25.27 v2 fleet: these sheets filmed via the v2 bake route; widths are
+# the SHIPPED cells, recorded here so the WebGL film path reproduces the
+# exact zip contract for the 2026-11-18 full-fleet grade re-bake.
+# BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
 TARGET_W = {
-    'parrotfish': 150, 'moorish_idol': 140, 'saddle_wrasse': 130, 'humuhumu': 115,
-    'yellow_tang': 110, 'achilles_tang': 110, 'convict_tang': 100,
-    'raccoon_butterfly': 105, 'ornate_butterfly': 100, 'spotfin': 100,
-    # v0.25.25 stage (a): puffer 90 -> 120. Its fin-yellow identity mark was
-    # measurably eaten at the old cell (identity_mark_check: sheet retention
-    # 0.71 vs the 0.75 floor while the tank render kept 1.5x of it), and the
-    # true-route one-frame A/B showed retention climbing with cell width
-    # (recon 0.80/0.82/0.84 at 90/120/132, lanczos). 120 px = 9.4% of 1280,
-    # inside the 6-12% screen-size rule; the species was also visibly small.
-    'stripebelly_puffer': 120, 'anthias': 75,
-    # v0.25.26 stage (b): cleaner 60 -> 100 (was not in this map until now - the
-    # 60x19 cell predates it). A ~19 px-high station dancer read as a blue smear
-    # at tank distance; 100 px = 7.8% of 1280, body height ~31 px, inside the
-    # fleet band with cruise content 26-27 px (spec: body height ~30-40 px).
+    'achilles_tang': 110,
+    'anthias': 75,
     'cleaner_wrasse': 100,
-    # v0.25.27 v2 fleet: these sheets filmed via the v2 bake route; widths are
-    # the SHIPPED cells, recorded here so the WebGL film path reproduces the
-    # exact zip contract for the 2026-11-18 full-fleet grade re-bake.
-    'garibaldi_damselfish': 110, 'green_chromis': 80, 'hawaiian_sergeant': 100,
-    'mandarin_fish': 80, 'pacific_blue_tang': 110, 'queen_angelfish': 120,
+    'clown_wrasse': 135,
+    'convict_tang': 100,
+    'flame_angel': 105,
+    'garibaldi_damselfish': 110,
+    'green_chromis': 80,
+    'hawaiian_sergeant': 100,
+    'humuhumu': 115,
+    'mandarin_fish': 80,
+    'milletseed_butterfly': 105,
+    'moorish_idol': 140,
+    'ornate_butterfly': 100,
+    'pacific_blue_tang': 110,
+    'parrotfish': 150,
+    'pink_maomao': 110,
+    'pyramid_butterfly': 105,
+    'queen_angelfish': 120,
+    'raccoon_butterfly': 105,
+    'saddle_wrasse': 130,
+    'spotfin': 100,
+    'stripebelly_puffer': 120,
+    'yellow_tang': 110,
 }
+# END GENERATED (fish_manifest.json via manifest_emit.py)
 
 
 def _source_range(a, tw, th):
