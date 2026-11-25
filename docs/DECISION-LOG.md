@@ -5498,3 +5498,23 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `snout_profile_gate.py` and `audit_sheets.py` stay; the first is an unwired
   law (runner gap, not an archive), the second still has a KEEP signal.
 - `check_all` quick 14/14 after the moves. No channel bytes.
+
+## 2026-11-25 — FISH-MOVE-02 bars measured, FISH-ART-05 snout closed, FISH-MOVE-06 prototype filmed
+
+- **FISH-MOVE-02a/b.** Proxy bars re-derived on the existing scan-geometry yellow
+  sheet (`posture_bars.py`, rig re-measure matched area/height/top/tilt). Old
+  gap bar misses at 9 px and 8 px. New separation-channel + true-area law passes
+  both pairs and still catches a copied-sign hardbank, an 11% dorsal erase, and
+  the rejected loft's same-sign hardbank. At one shared scale (110 / level width)
+  the ±16 pair differs by 1.9 px; ±31 shortens by 7.6 / 10.5 px. Floors in
+  `pitchbank_film.py` were not flipped. Pick is `VERIFY-18`.
+- **FISH-ART-05 snout.** Shipped `yellow_tang_t01c1.glb` (`fcf4c350`) filmed
+  head-on by route intercept, `main.js` untouched. Mesh law C canyon 0.000.
+  Rendered hole 0.000 at 67.5° and 0.0001 at 90°. No morph.
+- **FISH-MOVE-06.** Opt-in `balance.bend` on `filmTurn2` (default 0 does not
+  install the shader, so ordinary films stay the rigid program). Witnessed law:
+  head keeps the mesh yaw, tail trails by 0.6 of that yaw about the film pivot.
+  Five-cell arc filmed rigid and bent. Promotion is `VERIFY-19`, not this commit.
+- **REEF-04.** Roku caustic/shadow translation is planned only. Code holds until
+  `VERIFY-14` clears build 39.
+- Channel bytes untouched. `dist/aquarium.zip` remains `ad2395ef` / 18,186,580 B.

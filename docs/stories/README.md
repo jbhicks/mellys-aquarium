@@ -44,9 +44,9 @@ live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html
 | **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
-| **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
-| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced 2026-11-24 (manifest -> `fish_art_table.brs` + `swim.FRAME` + `make_sheets.TARGET_W`, C8 drift law, 12 stale FRAME values corrected); behavioural metadata (studio/catalog/gait/sculpt tuning) still hand-kept | Half-1 dimensions DONE; behavioural half = separate plan-gated slice |
-| **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Analytic C-bend spine kinematics in the WebGL `turn2` rig (spec fixed 11-24) | Ready (gated on FISH-ART-05 snout volume) |
+| **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-geometry bars re-derived; ±16 rung measured at 1.9 px on the 110 px cell | `VERIFY-18` (adopt bars / drop ±16 / keep ±31) |
+| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced; gate-named archive remainder closed 2026-11-25 (4 archived, 13 kept) | Half-1 DONE; behavioural half still plan-gated |
+| **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Opt-in C-bend filmed on yellow t01c1 (snout closed). Flag default off | `VERIFY-19` (bake C-bend or keep rigid) |
 
 
 ## Index
@@ -61,15 +61,15 @@ change both in the same commit.
 | FISH-ART-02 | M0 | Verification (clauses closed; motion witness next) | — | Fin attributes, anatomical classification, and shader wiring |
 | FISH-ART-03 | M0 | In progress (fleet re-stamp 11-20) | — | Eliminate holes, dust, clipping, and unintended transparency |
 | FISH-ART-04 | M0 | In progress — artifact clause priced | 17 | Canonical puffer orientation and artifact cleanup |
-| FISH-ART-05 | M1 | Ready (M0 closed; route via row 12) | 12 | Anatomical lofts, separate fins, and multi-view PBR skins |
+| FISH-ART-05 | M1 | Snout-closure CLOSED on yellow t01c1 (canyon 0.000); fins/skins still open | 12, 19 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
 | FISH-ART-07 | M1 | PART-RESOLVED — face-fix promoted + deployed+witnessed v0.25.34 (11-24); TV cyclops read -> yaw-cap retirement (slice pre-planned) | 20 | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
-| FISH-MOVE-02 | M1 | In progress — posture re-present RELEASED 11-24 (VERIFY-11); bar-law + VRAM/pitch architecture next | 8 | Motion-driven turns and ordinary course changes |
+| FISH-MOVE-02 | M1 | Bars re-derived on scan geometry; ±16 measured, not yet adopted | 8, 18 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
 | FISH-MOVE-05 | M1 | Done (TV witness PASS 11-23, VERIFY-01) | — | Left-facing tail beat reads backwards on the v1 fleet |
-| FISH-MOVE-06 | M1 | Ready (spec fixed 11-24: WebGL turn2 rig) | — | Curved vertebral kinematics for baked turn poses |
+| FISH-MOVE-06 | M1 | Prototype filmed, opt-in flag default off (`VERIFY-19`) | 19 | Curved vertebral kinematics for baked turn poses |
 | FLEET-01 | M1b | In progress (24 species live; spotfin + maomao shipped) | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | Coherent layered reef composition and Roku scenery bake |
@@ -83,7 +83,7 @@ change both in the same commit.
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
-| BAKE-05 | M5 | In progress — half-2 pilot archive shipped (fdea4b4); half-1 **dimensions** emitted + C8-gated 2026-11-24 (JS/`fish_cfg` measured as non-dimension/circular — see story) | — | Single-source species metadata & pilot script hygiene |
+| BAKE-05 | M5 | Half-1 dimensions done; gate-named archive remainder closed 2026-11-25 (4 in, 13 kept). Behavioural emit still plan-gated | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed) | 1 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |

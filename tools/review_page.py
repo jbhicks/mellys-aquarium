@@ -149,6 +149,18 @@ def scan_docs():
 
 
 CURATED = [
+    ("posture-bars", "FISH-MOVE-02 — scan-geometry posture bars, and whether the ±16° bank rung is worth a baked cell",
+      "WHAT CHANGES: Nothing on the TV. This is the first step of the posture batch you released (VERIFY-11). The two proxy bars were calibrated on the rejected loft. On the shipped scan tang they false-fail a symmetric disc (pair gap 9 px and 8 px vs a floor of 15) and a pure rotation (box-fill, not area).\n"
+      "WHAT TO CHECK: The first figure is the yellow tang at the 110 px catalog cell, one scale for every rung. The ±16 pair differs by 1.9 px of height. The ±31 pair is 7.6 and 10.5 px shorter than the yaw-only fish. The second figure is the old law versus the re-derived one: the new law still catches a copied-sign turn, an 11% dorsal erase, and the rejected loft's same-sign hardbank.\n"
+      "YOUR CALL: 'adopt bars, drop ±16, keep ±31' (pitch stays a runtime rotation, not a baked cell), or name the rung you still want filmed.",
+      "shots/FISHMOVE02/FISHMOVE02-rung16-catalog.png shots/FISHMOVE02/FISHMOVE02-bars-scan.png",
+      "docs/stories/fish-motion.md FISH-MOVE-02, tools/webgl/pilot/posture_bars.py"),
+    ("cbend-19", "FISH-MOVE-06 — C-bend turn prototype: approve baking it, or keep the rigid card",
+      "WHAT CHANGES: Nothing on the TV yet. The yellow tang scan snout is closed (mesh canyon 0.000, rendered hole at or under 0.01%), so the turn can bend. The prototype is an opt-in flag on the film rig (balance.bend, default off). Existing bakes are untouched.\n"
+      "WHAT TO CHECK: The still is the head-on snout. The A/B is rigid card versus C-bend at the same head yaw. The strip is the five-cell arc. The GIF plays that arc at studio zoom and at the 110 px catalog cell, rigid on the left, C-bend on the right. The tail should trail. The nose should not jump.\n"
+      "YOUR CALL: 'bake C-bend' to film the fleet turn2 sheets with the flag on (promotion stays a separate gate), or 'keep rigid' and the flag stays off.",
+      "shots/FISHART05/FISHART05-snout-closed.png shots/FISHMOVE06/FISHMOVE06-cbend-ab.png shots/FISHMOVE06/FISHMOVE06-turn-arc-strip.png shots/FISHMOVE06/FISHMOVE06-turn-arc.gif",
+      "docs/stories/fish-motion.md FISH-MOVE-06, tools/webgl/pilot/turn_film_driver.js"),
     ("palette-ab", "PALETTE A/B: row-9 anchor audit -> five proposed rig-constant deltas (evidence frames + probes; two reverse recorded verdicts)",
       "Measured vs your picked anchors A1/A2/A4 (report shots/PALETTE-AB/README.md + shots/lane-reports/PALETTE-COMPARE.md). "
       "All five are DECISIONS, none applied: (1) violet ceiling uTop -> pale green reverses the PSYCHE pass; "
@@ -412,6 +424,18 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-18", "short": "drop ±16 bank rung?", "card": "posture-bars", "status": "open",
+     "unblocks": ["FISH-MOVE-02"], "stories": ["FISH-MOVE-02"],
+     "title": "Posture bars on scan geometry: adopt them, and drop the ±16° baked rung",
+     "ask": "WHAT CHANGES ON TV: Nothing in this slice. It decides what the posture batch is allowed to film.\n"
+            "WHAT TO CHECK: At the 110 px catalog cell the ±16 bank pair differs by 1.9 px. The ±31 pair shortens by 7.6 and 10.5 px. The old loft-era bars false-fail the scan disc; the re-derived bars still catch a copied-sign turn and an erased dorsal.\n"
+            "YOUR CALL: 'adopt bars, drop ±16, keep ±31' — pitch stays a runtime rotation. Or name a rung you still want as a baked cell."},
+    {"vid": "V-19", "short": "bake the C-bend?", "card": "cbend-19", "status": "open",
+     "unblocks": ["FISH-MOVE-06", "FISH-ART-05"], "stories": ["FISH-MOVE-06", "FISH-ART-05"],
+     "title": "C-bend turn2: bake it, or keep the rigid card",
+     "ask": "WHAT CHANGES ON TV: Nothing until a later promotion. The yellow scan snout is closed, so a bend will not open a hole in the nose.\n"
+            "WHAT TO CHECK: Watch the GIF. Left is the rigid card, right is the C-bend, same head yaw, studio zoom on top and the 110 px cell below. The tail should trail. The nose should stay put.\n"
+            "YOUR CALL: 'bake C-bend' to film turn2 sheets with the opt-in flag (promotion stays separate), or 'keep rigid' and the flag stays off."},
     {"vid": "V-01", "card": "device-eyes-32", "status": "signed",
      "title": "v0.25.32 device eyes (TV): humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn read",
      "ask": "Leave the TV idle ~2 min to start Aquarium, then reply with three verdicts: "
@@ -654,6 +678,12 @@ EVIDENCE_CAPTIONS = {
     "V01-humuhumu-cruise.gif": "Humuhumu triggerfish in-cruise motion check (v0.25.32).",
     "HUMU-REFILM-bob-strip.png": "Humuhumu bob reduction before vs after strip.",
     "C-wave2-raccoon-filmstrip-24f.png": "Raccoon butterflyfish 24-frame swim direction check.",
+    "FISHMOVE02-rung16-catalog.png": "Yellow tang at the 110 px catalog cell, one scale for every rung. ±16 differs by 1.9 px. ±31 shortens by 7.6 and 10.5 px.",
+    "FISHMOVE02-bars-scan.png": "Old loft-era posture bars versus the scan-geometry replacement. The new law still catches a copied-sign turn and an erased dorsal.",
+    "FISHART05-snout-closed.png": "Shipped yellow tang scan body, yaw 67.5 and 90. The snout is one solid volume. The midline is a seam, not a hole.",
+    "FISHMOVE06-cbend-ab.png": "Same head yaw. Left column is the rigid card. Right column is the C-bend: the tail trails, the nose stays.",
+    "FISHMOVE06-turn-arc-strip.png": "Five-cell turn2 arc. Top row rigid, bottom row C-bend, same scale, pivot held.",
+    "FISHMOVE06-turn-arc.gif": "The turn, looping. Left rigid, right C-bend. Studio zoom on top, 110 px catalog cell below.",
 }
 
 

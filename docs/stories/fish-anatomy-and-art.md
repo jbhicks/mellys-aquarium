@@ -205,7 +205,11 @@ species, with no face/tail substitution or opaque polygonal fin artifacts.
 
 ## FISH-ART-05 — Anatomical lofts, separate fins, and multi-view PBR skins
 
-**Priority/status:** M1 / Blocked by M0 integrity work.
+**Priority/status:** M1 / Snout-closure clause CLOSED 2026-11-25 on the shipped
+yellow tang scan body (`yellow_tang_t01c1.glb`, md5 `fcf4c350`): mesh law C
+canyon **0.000**, filmed yaw 67.5/90 rendered hole **0.000 / 0.0001**. No morph.
+That clause unlocks FISH-MOVE-06 (`VERIFY-19`). Separate-fin and multi-view skin
+work remains open; disc species stay on the direct-2D route (row 12).
 
 ### Current evidence
 

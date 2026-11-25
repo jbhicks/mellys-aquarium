@@ -102,8 +102,9 @@ proved pitch rungs (`±12°/±22°`) are 100% pure 2D in-plane rotations (0.005%
 area delta) while `±16°` bank separates by ~2 px at 110 px catalog scale —
 price decoded VRAM explicitly and prefer load-time `DrawRotatedObject` into
 cached regions for pure 2D pitch, reserving baked cells strictly for 3D
-bank/yaw foreshortening. Mass species filming stays gated on the deferred
-scan-geometry bar-law pick (`b69ffb8`).
+bank/yaw foreshortening. Mass species filming stays gated on the bar pick. That pick is now measured
+(`VERIFY-18`, 2026-11-25): ±16 differs by 1.9 px at the 110 px cell; the
+re-derived bars are not yet the committed floors.
 
 ### Viewer story
 
@@ -485,8 +486,10 @@ remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.
 
 ## FISH-MOVE-06 — Curved vertebral kinematics for baked turn poses
 
-**Priority/status:** M1 / Ready (spec corrected 2026-11-24 to target the live
-WebGL `turn2` rig rather than dead Blender rotation).
+**Priority/status:** M1 / Prototype filmed 2026-11-25. Opt-in `balance.bend`
+on `filmTurn2` (default 0, compiler untouched, so shipped bakes stay the rigid
+card). Yellow t01c1 snout closure cleared the dependency (`VERIFY-19` asks
+whether to bake the fleet with the flag on).
 
 ### Goal
 
@@ -522,8 +525,9 @@ head lead, vertebral C-bend, or trailing caudal flexion.
 ### Dependencies
 
 - [FISH-ART-05](fish-anatomy-and-art.md#fish-art-05--anatomical-lofts-separate-fins-and-multi-view-pbr-skins)
-  (manifold/volumetric snout helps prevent grazing-angle rim artifacts at
-  head-on turn angles).
+  snout-closure clause: CLOSED 2026-11-25 on yellow t01c1 (canyon 0.000,
+  rendered hole <= 0.01%). The prototype filmed against that body. Fleet bake
+  is `VERIFY-19`, not an automatic promotion.
 
 ### Regression coverage
 

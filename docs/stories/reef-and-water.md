@@ -856,6 +856,14 @@ are on the **Roku 2D translation** side: multi-frame/evolving caustics + fish
 dapple variant, virtual-depth/light-skewed fish shadows (replacing the 2-ellipse
 scheme in `source/main.brs:1150-1180`), and subtle shaft motion.
 
+**Translation plan (2026-11-25, code holds until `VERIFY-14` clears build 39).**
+A scenery or `source/*.brs` edit renumbers the candidate, so this slice does not
+start while 39 is the open deploy word. When it does: (1) a 2–3 frame caustic
+sheet from the existing world-space field, not a new shader; (2) a fish shadow
+whose x, width, and alpha follow the body and the light bucket, replacing the
+fixed `0.82H` two-ellipse scheme; (3) evidence is a frozen 1280×720 sim A/B on
+the review hub. No deploy in that slice either.
+
 ### Current caustics evidence
 
 The v0.25.14 composite shows a continuous white polygonal net over the sand and

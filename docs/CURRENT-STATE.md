@@ -52,13 +52,12 @@
   zero `no burrow mark`/`no bitmap memory`/page errors, no spawn after dusk. Frames +
   numbers: `tools/webgl/shots/LIFE01/` (hub `creatures-39`). **`VERIFY-17`** asks the
   flag word and the mark level.
-- **NEXT:** the three human words (VERIFY-15 tint look, VERIFY-14 bundled deploy 39,
-  VERIFY-17 eels on + mark level).
-  Unblocked autonomous candidates: **LIFE-01** creature depth — one plan-gated fix
-  at `source/main.brs:1689` (`bk = ctx.buckets[0]` forces `near` scale 1.22 on
-  creatures; the cited `:1658-1672` block is stale story context) plus the coupled
-  `tools/fish-render/scenery/creature_anchors.py` re-derivation, and the dark
-  reef-base patches question below (needs the human's eye).
+- **NEXT (2026-11-25):** open human words are `VERIFY-14` (deploy 39),
+  `VERIFY-15` (tint look), `VERIFY-16` (reef-base patches), `VERIFY-17` (eels),
+  `VERIFY-18` (posture bars / drop ±16), `VERIFY-19` (bake the C-bend or keep
+  the rigid card). LIFE-01's 1.22 upscale is already fixed in build 39. REEF-04's
+  Roku caustic/shadow translation is planned and holds until `VERIFY-14` clears,
+  because a scenery or runtime edit would renumber 39.
 - **Device: v0.25.35 LIVE + WITNESSED** (2026-11-24, V-12 word): REEF-07 raked-sand
   floor `4cf87f02` + 4-burrow eel anchors `57e1bfdf` on device. Identity MATCH
   md5 `1342dd46` 18,184,501 B; runtime witness: boot line `v0.25.35 start`,
