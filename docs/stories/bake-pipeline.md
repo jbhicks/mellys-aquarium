@@ -150,11 +150,14 @@ yaw, not merely pass the machine stages.
 ## BAKE-05 — Single-source species metadata & pilot script hygiene
 
 **Priority/status:** M5 / In progress — half-2 (pilot archive hygiene) shipped
-2026-11-24 (`fdea4b4`: 155 active scripts kept by reference/recency/import
-closure, 15 retired probes moved to `pilot/archive/` with `BROKEN-PATHS.txt`,
-7 zero-ref gate-named scripts flagged for audit); half-1 is **partly shipped
-2026-11-24 — the DIMENSION half** (see "Half-1: dimensions single-sourced"
-below); the studio-tuning half remains open, now with a measured reason.
+2026-11-24 (`fdea4b4`) and closed 2026-11-25: the flagged gate-named remainder
+was re-derived (25 gate-named scripts; 7 were mentions, not uses) and 4
+zero-reference probes moved to `pilot/archive/` (`lum_parity.py`,
+`moorish_gates.py`, `zip_verify_turns.py`, `turn_check.py`). 13 gate-named
+scripts kept on purpose, including `snout_profile_gate.py` (a real law, unwired
+from `check_all.py` — a runner gap, not an archive). `check_all` quick stayed
+14/14. Half-1 dimensions shipped 2026-11-24; the behavioural half stays a
+separate plan-gated slice.
 
 ### Goal
 

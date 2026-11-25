@@ -29,3 +29,98 @@ To reactivate any of these: follow README.md (git mv back to pilot/, re-run
 against current bytes, fix the one relative-path constant, wire to an entry
 point or re-archive). Fixing all archived probes up front was explicitly out
 of scope for BAKE-05.
+
+--------------------------------------------------------------------------------
+GATE-NAMED AUDIT PASS (BAKE-05 remainder, 2026-11-25): 4 more scripts in, 13
+gate-named probes KEPT
+
+The 2026-11-24 census flagged "7 gate-like unreferenced scripts" for a second,
+stricter pass instead of archiving them. That pass ran 2026-11-25. The flag list
+itself was never written down — only the count survives, in `fdea4b4`'s commit
+message and one line of docs/stories/bake-pipeline.md — so the population was
+re-derived from pilot/ root: 155 scripts, 25 of them gate-named
+(check/gate/verify/parity/validate/audit). References were bucketed by what they
+DO rather than by mere mention: RUNNER (wired into check_all.py / package.py /
+*.sh), INVOKED (imported or subprocess'd by a program), MENTION (comment or
+print inside code), DOC (markdown narrative). Result: 7 RUNNER, 1 INVOKED
+(pigment_gate.py, via pigment_controls.py), and 17 with prose only or nothing —
+4 of which are archived here.
+
+Counting only real pointers — executable code, docs and reports, but NOT the
+past-tense entries in coord/ journals (per the README's census law) — exactly
+THREE of the 25 were referenced by nothing at all: lum_parity.py,
+moorish_gates.py, zip_verify_turns.py. All three are archived. The census's "7"
+therefore counted mentions, not uses: no script was load-bearing without also
+being visible to a grep.
+
+Status of each new arrival was MEASURED by running it after the move (project
+venv, from the repo root), not assumed:
+
+  lum_parity.py        exit 0, 5x "ABSENT", 0 hits — SILENT GREEN, the same
+                       failure mode as loop_seam.py above. Doubly broken: ROOT =
+                       ../../.. now lands in tools/, and pilot/fish_restore (its
+                       50-file fishcore reference set, still on disk) now
+                       resolves to archive/fish_restore. Rationale: era-parity
+                       probe for the 2026-11-09 studio-filmed vs fishcore
+                       promotion, a promotion long closed; the live tone law is
+                       fish_gate.py stage 4b (pigment_gate.py, tone vs the
+                       PHOTO), which IS wired into check_all.py. Its reference
+                       means survive in the KEPT pilot/audit_sheets.py.
+
+  moorish_gates.py     exit 1 FileNotFoundError — SHOTS = __file__/../shots now
+                       points at pilot/shots instead of tools/webgl/shots (the
+                       70 moorish capture PNGs it reads are still on disk).
+                       Rationale: pre-bake gates for the 2026-11-09 moorish-idol
+                       film batch, same family as moorish_audit.py, which the
+                       2026-11-24 census had already archived; its parameterized
+                       successor loft_batch_audit.py is KEPT, and its three laws
+                       are now enforced fleet-wide by the wired fish_gate.py
+                       stages 2/3 (axis, facing) and by loft_nose_gate.py. No
+                       method is lost: the helper probes bob_raw.py and
+                       nose_probe.py cited in its docstring both remain in
+                       pilot/.
+
+  zip_verify_turns.py  exit 1 — zip path now tools/tools/sim/web/aquarium.zip.
+                       Rationale: fully subsumed by the RUNNER-wired
+                       zip_verify_art.py, which hashes swim AND turn sheets, both
+                       _r and _l, zip-vs-tree, and adds three art contracts
+                       (cell count, corner opacity, silhouette fill).
+
+  turn_check.py        exit 0 printing "FAIL ... MISSING" per species — the text
+                       is self-louding, the exit code is not; treat a clean-
+                       looking run here as meaningless, same class as above.
+                       Rationale: pre-bake check of studio turn negatives
+                       (2026-11-09 batch), superseded by the wired fish_gate.py
+                       (facing + gait, whole fleet) and by snout_profile_gate.py
+                       for the hull/"pancake-canyon" law. Its one prose pointer
+                       is that file's line 13, which now names an archived
+                       script; left as-is — correct history, and the law it
+                       describes is enforced by the kept file itself.
+
+  KEPT ON PURPOSE (13): caustics_audit.js and reef04_particles_audit.js (named
+  in AGENTS.md as the re-runnable living-light probe pair),
+  reef06e_contact_audit.py (the contact-grounding instrument behind the open
+  REEF-06e verdict, cited by two shot reports), snout_profile_gate.py,
+  loft_nose_gate.py ("authoritative nose-side gate"), loft_batch_audit.py
+  (maintained by the census commit itself), rebake_verify.py, turn_audit.py (v1
+  turn art still ships), fish_articulation_audit.py, glb_bbox_parity.py,
+  skin_dark_audit.py, turn2_pacing_check.py (named as standing regression
+  coverage in docs/stories/fish-motion.md), and audit_sheets.py.
+
+  Two of those deserve the reason written down:
+    - snout_profile_gate.py is a codified gate ("THE LAW (approved 2026-11-14)",
+      laws A-G) and is NOT called by check_all.py (grep -c snout = 0). That is a
+      gap in the runner, not a reason to archive it — recorded here as a finding
+      for whoever owns check_all.py; editing that runner is outside this pass.
+    - audit_sheets.py looked archivable on substance (it audits one closed
+      2026-11-20 sheet batch), but the commit that makes it look maintained,
+      1580c62, changed ONE line of it as part of a 4-tool "de-Windowsed"
+      portability sweep — not maintenance. It still carries two KEEP signals
+      under the README's census law (activity since 2026-11-15 plus a
+      DECISION-LOG.md mention), and lum_parity's reference means point into it,
+      so it stays until a round owns that prose. Revisit it together with
+      DECISION-LOG.md.
+
+  Note for the next census: this section NAMES the scripts above, so a plain
+  grep now finds "references" to the four archived files inside this file. Treat
+  BROKEN-PATHS.txt as narrative, like coord/, not as a reference.

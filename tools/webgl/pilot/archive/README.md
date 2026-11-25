@@ -16,3 +16,9 @@ pre-dated the coord journals; archived-then-mentioned files are not guilty).
 Executable references (tools/**/*.py|js|html), markdown docs, check_all.py
 stages, git activity since 2026-11-15, and code-closure from kept scripts all
 still command a KEEP.
+
+Third census (BAKE-05 remainder, 2026-11-25): the gate-named scripts the second
+census flagged for audit. 4 in, 13 kept — per-script reasons, measured post-move
+run status, and two findings for their owners (`snout_profile_gate.py` is a
+codified law unwired from check_all.py; `audit_sheets.py` stays until
+DECISION-LOG.md is next owned) are in BROKEN-PATHS.txt, not here.

@@ -5482,3 +5482,19 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   driver URL dies with `ERR_CONNECTION_REFUSED`, not a blank frame; (c) verify clock pins
   *inside* the packaged zip, since `package.py` prints its "patched" note unconditionally.
   Servers 8177–8179 released at close-out; :8094/:8665 untouched.
+
+
+## 2026-11-25 — BAKE-05 gate-named pilot audit CLOSED (4 archived, 13 kept)
+
+- The 2026-11-24 census flagged 7 gate-named scripts and never wrote the list
+  down. Re-derived from `pilot/` root: 25 gate-named files, bucketed by what a
+  reference does (runner / invoked / mention / doc), coord journals excluded.
+  Three had no reference at all (`lum_parity.py`, `moorish_gates.py`,
+  `zip_verify_turns.py`). `turn_check.py` is the 2026-11-09 pre-bake negative
+  checker, superseded by wired `fish_gate.py` and kept `snout_profile_gate.py`;
+  it is not `turn2_check.py` and is not a `check_all` stage.
+- Archived those four. Each was run after the move: silent-green, missing-path,
+  or self-loud FAIL — the archive path class, recorded in `BROKEN-PATHS.txt`.
+  `snout_profile_gate.py` and `audit_sheets.py` stay; the first is an unwired
+  law (runner gap, not an archive), the second still has a KEEP signal.
+- `check_all` quick 14/14 after the moves. No channel bytes.
