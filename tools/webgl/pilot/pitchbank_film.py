@@ -29,6 +29,10 @@ POSES = [
 ]
 # bank PASS = dorsal/ventral edge shifts SYMMETRICALLY about the yaw-only ref:
 # mean(|top(ref) - top(bank±)|) >= 15 px per pair (roll toward/away from camera reads)
+# FISH-MOVE-02a: these floors were fit to the rejected loft. On scan geometry the
+# 15 px gap false-fails a symmetric disc (yellow 9/8 px) and the bbox-fill bar
+# false-fails a pure rotation. Replacement law is posture_bars.py. Do not
+# silence a miss here until that law is the adopted floor.
 
 with __import__('playwright.sync_api', fromlist=['sync_playwright']).sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/chromium', headless=True,

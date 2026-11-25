@@ -87,11 +87,56 @@ window.__filmTurn = filmTurn;
 //   pivot px, alpha(>8) bbox (image coords, y down), w/h, area, fill,
 //   centroid px, edge-touching px (clipping probe), POST status.
 // prefix names the negatives <prefix>-f<k>, default B2-turn-<id> (:8082 adds .png).
+// FISH-MOVE-06 opt-in. balance.bend = 0 (default) is the shipped rigid yaw:
+// the material compiler is not touched, so an ordinary filmTurn2 call is the
+// same program as before. A positive bend is the fraction of the commanded
+// yaw the tail trails (0.6 = the witnessed prototype). Head (s near 0) keeps
+// the mesh yaw; the tail rotates back about the film pivot. Not a channel byte.
+function installTurnBend(fish) {
+  if (fish.__bendInstalled) return fish.__uBend;
+  const uBend = { value: 0 };
+  fish.__uBend = uBend;
+  const hook = 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;';
+  const glsl = `
+        {
+          float alpha = 0.60 * uBend * smoothstep(0.12, 1.0, s);
+          alpha += 0.10 * uBend * smoothstep(0.88, 1.0, s);
+          float cba = cos(alpha), sba = sin(alpha);
+          vec3 bq = transformed - uPivot;
+          bq = vec3(bq.x * cba + bq.z * sba, bq.y, -bq.x * sba + bq.z * cba);
+          transformed = bq + uPivot;
+        }
+        `;
+  fish.mesh.traverse(ch => {
+    if (!ch.material || !ch.material.isMaterial) return;
+    const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+    for (const mat of mats) {
+      const prev = mat.onBeforeCompile;
+      mat.onBeforeCompile = (shader) => {
+        if (prev) prev(shader);
+        shader.uniforms.uBend = uBend;
+        if (shader.vertexShader.indexOf('uniform float uBend') < 0)
+          shader.vertexShader = shader.vertexShader.replace(
+            'uniform float uNrmFix;', 'uniform float uNrmFix;\n        uniform float uBend;');
+        if (shader.vertexShader.indexOf('float alpha = 0.60 * uBend') < 0
+            && shader.vertexShader.indexOf(hook) >= 0)
+          shader.vertexShader = shader.vertexShader.replace(hook, glsl + '\n        ' + hook);
+      };
+      mat.customProgramCacheKey = () => 'turn2-cbend';
+      mat.needsUpdate = true;
+    }
+  });
+  fish.__bendInstalled = true;
+  return uBend;
+}
+
 async function filmTurn2(id, amp, ys, prefix, balance) {
   // balance = { d, s } exactly as in filmTurn/filmSwim: DEFAULT {1,1} keeps the
   // shipped rig; non-default ONLY from a level-held rig_tone_sweep row.
+  // balance.bend (FISH-MOVE-06) is opt-in and defaults off.
   balance = balance || {};
   const d = balance.d || 1.0, s = balance.s || 1.0;
+  const bend = +balance.bend || 0;
   const T = await import('three');
   const S = window.__scene, C = window.__camera, R = window.__renderer;
   const fish = window.__fleet[0];
@@ -108,6 +153,8 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
   fish.uniforms.uAmp.value = amp; fish.uniforms.uPivot.value.set(0, 0, 0);
   fish.uniforms.uBob.value = 0; fish.uniforms.uPhase.value = 0.25;
   fish.mesh.traverse(ch => { if (ch.material) { ch.material.metalness = 0; ch.material.needsUpdate = true; } });
+  // Opt-in only. bend=0 never installs the shader, so the rigid program is unchanged.
+  const uBend = bend ? installTurnBend(fish) : null;
   R.setPixelRatio(1);
   const RT = new T.WebGLRenderTarget(3200, 1800, { samples: 0 });
   RT.texture.format = T.RGBAFormat; RT.texture.type = T.UnsignedByteType;
@@ -117,6 +164,7 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
   const out = [], poses = [];
   for (let k = 0; k < ys.length; k++) {
     const th = ys[k];
+    if (uBend) uBend.value = bend * th * Math.PI / 180;
     // THE HALF-TURN LAW, identical to filmTurn above: rotation is relative to the
     // AUTHORED mesh, so a flip species (face at the s=1 end, e.g. puffer) starts
     // at yaw PI/2+PI or the camera watches the tail come around.
