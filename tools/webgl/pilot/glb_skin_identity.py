@@ -9,7 +9,7 @@ from the promoted sheet art; the file-level gates cannot see it (they grade
 the sheet, not the GLB).
 
 METHOD (pure heuristic, no browser): extract the embedded skin texture from
-each GLB the fleet loads (main.js SPECIES `glb:` name -> GLB map path), and
+each GLB the fleet loads (fish.js SPECIES `glb:` name -> GLB map path), and
 compare its saturated-hue band signature to the shipped device sheet
 (_r.png). Sheets are photo-baked art, so a species whose GLB skin is the same
 fish must share the dominant chroma families. Distance metric: per-band share
@@ -34,6 +34,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 MAIN = os.path.join(ROOT, 'tools', 'webgl', 'main.js')
+FISH = os.path.join(ROOT, 'tools', 'webgl', 'fish.js')
 SHEET_DIR = os.path.join(ROOT, 'images', 'fish')
 
 BANDS = (('red', 0, 25), ('orange', 25, 70), ('yellow', 70, 160),
@@ -131,8 +132,12 @@ def sheet_bands(sheet_id):
 
 
 def parse_main():
-    """species id -> (glb key, glb path); plus the raw main.js source."""
-    src = open(MAIN, encoding='utf8').read()
+    """species id -> (glb key, glb path); plus the concatenated studio source.
+
+    SPECIES / GLB / BAKE_GLB moved verbatim into fish.js (2026-11-25). Concatenate
+    main.js + fish.js (manifest_build.studio_tables() precedent) so a table that
+    stays in main.js still parses."""
+    src = open(MAIN, encoding='utf8').read() + '\n' + open(FISH, encoding='utf8').read()
     paths = dict(re.findall(r"^\s*(\w+):\s*'(/tools/fish-3d/[^']+\.glb)'", src, re.M))
     live = {}
     for m in re.finditer(r"\{\s*id:\s*'([a-z_]+)'.*?glb:\s*'([a-z0-9_]+)'", src):

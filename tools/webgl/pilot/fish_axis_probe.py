@@ -21,7 +21,7 @@ consults the flag to decide the geometry: it reads the vertices, applies the ren
 COLOR_0.g wave parameter straight out of the file. Then it compares the two requirements against what the flag
 says. Disagreement is the bug, and it says which of the two jobs is wrong.
 
-usage: fish_axis_probe.py            (fleet from main.js SPECIES + GLB map)
+usage: fish_axis_probe.py            (fleet from fish.js SPECIES + GLB map)
 """
 import json
 import os
@@ -34,15 +34,18 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 MAIN = os.path.join(ROOT, 'tools', 'webgl', 'main.js')
+FISH = os.path.join(ROOT, 'tools', 'webgl', 'fish.js')
 
 
 def fleet():
-    """id, glb key, flip, flipU from SPECIES, and the GLB path map - parsed from main.js so this probe cannot
-    drift from the code it audits.
+    """id, glb key, flip, flipU from SPECIES, and the GLB path map - parsed from the studio sources so this
+    probe cannot drift from the code it audits.
     Brace-balanced per object rather than line-matched: convict / achilles / butterfly / spotfin wrap their `skin`
     onto a second line, and a line-based regex drops precisely the two RAW-sculpt species (copperband, spotfin)
     whose flip need is the one thing this table must not miss."""
-    src = open(MAIN, encoding='utf-8').read()
+    # SPECIES / GLB / BAKE_GLB moved verbatim into fish.js (2026-11-25). Concatenate so a table that stays in
+    # main.js still parses (manifest_build.studio_tables precedent).
+    src = open(MAIN, encoding='utf-8').read() + '\n' + open(FISH, encoding='utf-8').read()
     paths = dict(re.findall(r"^\s*(\w+):\s*'(/[^']+\.glb)',", src[src.index('const GLB'):], re.M))
     start = src.index('const SPECIES')
     end = src.index('const GLB')
