@@ -296,3 +296,27 @@ water-extinction tinting across BrightScript depth buckets.
 
 Review hub cards cannot silently vanish due to prose edits, and far-bucket fish
 exhibit subtle, measured water-depth attenuation matching the reef's haze curve.
+
+### Half-2 shipped to review (2026-11-24)
+
+- `depthBuckets()` now carries `mid: &HECF6FFFF` / `far: &HD9ECFFFF`; `near`
+  stays identity (its build path skips `bk.tint` outright, `source/main.brs:227`).
+  Values are a **brightness-preserving** blend toward the measured noon mid-water
+  colour `&H0B5FB0FF` (`source/environment.brs:251`) at 8% / 16%, i.e. hue only:
+  `coolDim`'s `lf` and the night cast are applied to all three buckets alike, so
+  the depth offset is phase-invariant by construction and cannot double-crush red
+  at night (measured: far-red output at night = 54.5% of near-red at day, above
+  the 45% readability floor).
+- Zero per-frame cost confirmed by reading the draw loop: `coolDim(bk.tint, lf)`
+  is evaluated in `artJobStep`/`scaledSheet` (`main.brs:244`, `:129-140`) when a
+  set is baked, and `artMaintenance` (`main.brs:419-442`) rebuilds sets on light
+  bucket change - `runAquarium` only does `SetRegion`/`MoveTo` + `DrawAll`.
+- Instruments (`tools/webgl/shots/ROKU06/`): `ROKU06-TINT-PREDICTED.png` (exact
+  shader arithmetic on the real shipped sheet pixels, day + night, near as control)
+  and `ROKU06-TINT-CONTEXT.png` (full-tank sim render + population-level measured
+  chroma shift, with an open-water control showing the backdrop did not move).
+  A matched simulator A/B is **not** possible and is deliberately not claimed:
+  spawns are unseeded, so two runs are never the same two fish.
+- Status: implemented, gated, packaged as **v0.25.37**, human verdict owed as
+  `VERIFY-15` (tint right / softer / harder) with the deploy word bundled into
+  `VERIFY-14`. Device A/B remains open until a deploy word.

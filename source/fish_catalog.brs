@@ -29,11 +29,18 @@ end function
 ' water color (modulate), speed factor (parallax), base z, spawn weight %.
 ' z (v0.8.0): far fish (8-13) swim behind the midground reef (15); mid and
 ' near fish (21-34) in front of it but behind the foreground rocks (36+).
+' Depth tints (ROKU-06 half-2): a hue-only blend toward the measured day mid-water
+' color &H0B5FB0FF (environment.brs:251) at 8% (mid) / 16% (far). Hue only:
+' brightness stays with coolDim's lf, so the night dimming cannot crush red twice.
+' coolDim + the night cast apply to all three buckets alike, so the depth offset is
+' the same at day and night. Baked per light bucket by artMaintenance (main.brs:419)
+' - zero per-frame cost. Also reaches the visitor mid skin (fish_behavior.brs:1494).
+' near stays identity: its bucket path skips bk.tint entirely (main.brs:227).
 function depthBuckets() as object
     return [
         { name: "near", scale: 1.22, tint: &HFFFFFFFF, speed: 1.0, z: 30, weight: 40 },
-        { name: "mid", scale: 0.76, tint: &HFFFFFFFF, speed: 0.85, z: 22, weight: 35 },
-        { name: "far", scale: 0.54, tint: &HFFFFFFFF, speed: 0.7, z: 9, weight: 25 }
+        { name: "mid", scale: 0.76, tint: &HECF6FFFF, speed: 0.85, z: 22, weight: 35 },
+        { name: "far", scale: 0.54, tint: &HD9ECFFFF, speed: 0.7, z: 9, weight: 25 }
     ]
 end function
 

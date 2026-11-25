@@ -31,13 +31,14 @@ a species-specific exception is considered.
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/DECISION-LOG.md` through the
 2026-11-24 verdict/palette/hygiene rounds, and commits through `d11da18`.
 Device is **v0.25.35** live + runtime-witnessed (`1342dd46`, `VERIFY-12` executed
-2026-11-24); **v0.25.36** (ROKU-05 turn-art budget/eviction fix) is
-deterministic-packaged (`404d1e81`) with `VERIFY-14` open. Live human sign-offs
+2026-11-24); **v0.25.37** — the bundled build: ROKU-05 turn-art budget/eviction fix
++ ROKU-06 depth-bucket tint — is deterministic-packaged (`e183f7c0`) with
+`VERIFY-14` (deploy word) and `VERIFY-15` (tint look) open. Live human sign-offs
 live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
-| **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Remaining open half: wire free `mid`/`far` depth-bucket water tint (the `turn2Art` ~8 MiB budget/eviction leak is CLOSED 2026-11-24 — turn bytes now charged into the art budget and evicted in `dropArtSet()`, matching the ROKU-05 row below) | Ready (audit finding 11-24; half-1 hub shipped `029c630`) |
+| **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Deployed; `LIFE-RUNTIME-PROMO` (flag flip) is the separate open gate |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
@@ -85,7 +86,7 @@ change both in the same commit.
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
-| ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint ready | — | Structured review hub & depth-bucket water tinting |
+| ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | In progress — art + substrate promoted (11-24); runtime promo word open, deploy 35 (V-12) first | 10, 11 | Garden-eel colony without ground-plate artifacts |

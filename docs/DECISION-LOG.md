@@ -5297,3 +5297,44 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   **DEPLOY IS GATED:** `VERIFY-14` opened with an explicit recommendation to BUNDLE
   this invisible-by-design slice with the next visible change (ROKU-06 half-2 depth
   tint) rather than spend a device cycle and a human review on it alone.
+
+## 2026-11-24 (later) — ROKU-06 half-2 shipped to review: depth tints applied (v0.25.37, VERIFY-15)
+
+- **What changed:** `depthBuckets()` (`source/fish_catalog.brs:32-39`) went from three
+  identical `&HFFFFFFFF` tints to `mid &HECF6FFFF` / `far &HD9ECFFFF`, `near` identity.
+  Nothing else in the table moved (no `scale`/`speed`/`z`/`weight` edits - the open
+  LIFE-01 `near.scale` 1.22 defect stays a separate problem).
+- **Calibration law (orchestrator-decided, not worker-tasted):** derived from the
+  measured noon mid-water colour `&H0B5FB0FF` (`source/environment.brs:251`) as an 8%
+  (mid) / 16% (far) blend, then **normalised for brightness** so the tint carries hue
+  only. Reason: `coolDim` already multiplies by `lf` and adds a violet night cast, so a
+  tint carrying darkness too would crush red twice at night. Measured consequence:
+  per-channel factors vs near are mid R .925/G .965/B 1.0, far R .851/G .926/B 1.0, and
+  these are IDENTICAL at day (`lf` 1.0) and night (`lf` 0.6) - phase-invariance is a
+  property of the maths, not a hope. Far-red at night lands at 54.5% of near-red at day,
+  above the 45% silhouette floor.
+- **Cost:** zero per frame, verified by reading the code, not assumed - `coolDim(bk.tint, lf)`
+  runs in `artJobStep`/`scaledSheet` (`main.brs:244`, `:129-140`) at sheet-BAKE time, and
+  `artMaintenance` (`main.brs:419-442`) rebuilds sets when the light bucket changes, so
+  the tint re-derives with the day cycle for free. The draw loop itself only issues
+  `SetRegion`/`MoveTo` + `DrawAll`. Side effect noted in the source comment: the visitor
+  "mid" skin shares the constant (`fish_behavior.brs:1494`), so visitors get depth hue too.
+- **Evidence honesty (the part that matters):** a matched simulator before/after is
+  IMPOSSIBLE here - spawns are unseeded, so two runs never contain the same two fish.
+  The first composite this lane produced was rejected for exactly that reason (different
+  species per column, and an apparent "bluer water" that an open-water pixel control
+  proved was sun-shaft placement, not a tint leak: 28.9/146.9/205 vs 27.1/146.2/204.5).
+  What ships as evidence instead: (1) `ROKU06-TINT-PREDICTED.png`, the exact shader
+  arithmetic applied to the real shipped sheet pixels over the real backdrop colours,
+  with near as the control; (2) `ROKU06-TINT-CONTEXT.png`, the full-tank render plus a
+  population-level measured chroma shift (day r .2357→.1983, b .4208→.4494; night
+  r .2834→.2139, b .4533→.5692) with the backdrop control stated on the image.
+- **Version/bundle decision:** ROKU-05's fix had been packaged as build 36 with `VERIFY-14`
+  open. The tint changes shipped bytes, so the candidate is renumbered **v0.25.37** (never
+  re-label changed bytes - the mislabel class bit twice this week) and `VERIFY-14` is
+  re-worded as the deploy word for the BUNDLED build (memory fix + tint); `VERIFY-15` is
+  the tint look verdict alone. Deploy still needs the human word; nothing is installed.
+- **Gates:** ROKU-01 deploy gate 17/17 with the tint in the tree; no gate asserts
+  `depthBuckets()` tint bytes (only `creature_anchors.py` regex-scrapes the near `scale`),
+  so the sim + arithmetic figures are the whole verification - recorded here so nobody
+  later mistakes a green suite for a graded tint.

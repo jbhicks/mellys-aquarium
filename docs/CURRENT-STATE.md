@@ -5,13 +5,26 @@
 
 ## Status snapshot — 2026-11-24 (orchestrator, standing goal — pause word is the human's)
 
+- **ROKU-06 HALF-2 SHIPPED TO REVIEW 2026-11-24 (deploy gated with ROKU-05):**
+  `depthBuckets()` now tints `mid` `&HECF6FFFF` / `far` `&HD9ECFFFF`, `near` identity
+  as the control. Hue-only, brightness-preserving blend toward the measured noon
+  mid-water `&H0B5FB0FF` (`environment.brs:251`), so `coolDim`'s lf + night cast stay
+  the only brightness source: depth factors are identical at day and night, and
+  far-red at night stays at 54.5% of near-red at day. Zero per-frame cost (baked per
+  light bucket by `artMaintenance`). Evidence deliberately avoids a fake matched sim
+  A/B (spawns are unseeded): `tools/webgl/shots/ROKU06/ROKU06-TINT-PREDICTED.png`
+  (exact maths on real sheet pixels) + `ROKU06-TINT-CONTEXT.png` (full tank +
+  measured population chroma with an open-water control). Gate 17/17; verdict
+  **VERIFY-15** open, deploy word **VERIFY-14** re-worded to the bundled build 37.
+  Record: DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-06.
 - **ROKU-05 FOLLOW-UP CLOSED 2026-11-24 (lane complete, deploy gated):** lazy turn
   art is now charged into the 40 MiB fish-art budget and evicted with its species
   (`turnArtBytes()` feeds `fishArtBytes()`/`artTotalBytes()`; `dropArtSet()` frees
   both turn tables, keeping `invalid` no-art markers). Witness: forced 6 MiB budget,
-  303 retirements, counters reach exactly 0/0 KiB at t=145-155 s. **v0.25.36**
-  packaged (`404d1e81`, deterministic, ROKU-01 gate 17/17) -> `VERIFY-14` open
-  (deploy now vs BUNDLE with the depth tint; bundling recommended). Full record:
+  303 retirements, counters reach exactly 0/0 KiB at t=145-155 s. First packaged as
+  v0.25.36 (`404d1e81`), then **renumbered into the bundled v0.25.37** (`e183f7c0`)
+  when the depth tint changed the bytes — ROKU-01 gate 17/17 on both. `VERIFY-14`
+  (deploy word for the bundle) + `VERIFY-15` (tint look) open. Full record:
   DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-05.
 - **NEXT LANE (unblocked, P0):** ROKU-06 half-2 — `depthBuckets()` mid/far water
   tint (`source/fish_catalog.brs:32-39`; consumer already wired at
