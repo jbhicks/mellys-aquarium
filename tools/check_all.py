@@ -47,6 +47,11 @@ QUICK = [
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),
     # FISH-ART-01: the asset manifest must be current and every recorded file must resolve
     ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py"], 120),
+    # snout/head fidelity laws (glb vs segmented photo). Quick mode = report-only:
+    # the designed negative controls (un-morphed yellow_tang fails D/E/F, spotfin
+    # law A, moorish law H/I) must not redden the suite; run the gate without
+    # --report for the blocking verdict (pilot/GATES.md context).
+    ("snout-profile", [PY, "tools/webgl/pilot/snout_profile_gate.py", "--report"], 300),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # PKG-determinism (incident 2026-11-24: same content, different zip md5 across trees made the
     # v34 witness ambiguous). In-memory only — writes nothing, cannot re-bake dist (packaging law).

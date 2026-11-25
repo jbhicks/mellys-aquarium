@@ -5518,3 +5518,12 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **REEF-04.** Roku caustic/shadow translation is planned only. Code holds until
   `VERIFY-14` clears build 39.
 - Channel bytes untouched. `dist/aquarium.zip` remains `ad2395ef` / 18,186,580 B.
+
+## 2026-11-25 — snout profile gate is visible in the quick suite, not blocking
+
+- `snout_profile_gate.py` was a real law with no `check_all` stage. Default mode
+  still exits 1: yellow_tang, spotfin, and moorish are the designed failures.
+- Quick suite now runs it with `--report`: same lines print, harness errors
+  (missing GLB, segmentation crash) still exit 1, designed FAILs do not redden
+  the suite. Blocking mode stays the invocation without `--report`, for when
+  those three controls are actually fixed.
