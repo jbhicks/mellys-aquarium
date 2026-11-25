@@ -1649,6 +1649,29 @@ sub spawnCreature(ctx as object)
         print "[aquarium] creature: no sprite for "; cat.name
         return
     end if
+    ' LIFE-01 PROMO option (i): the burrow mark - the big-row level-0 cell of
+    ' the already-resident fish_shadow.png (0 new asset bytes), z 7: above the
+    ' caustics (z6), below the mid reef (z15), centred on the burrow mouth with
+    ' the same coord law as the body sprite (a.x*sc, a.y*sc). Big row because
+    ' at the 1:1 sheet (LIFE-01) the eel body is 62 px wide and the big-cell
+    ' core >=128 alpha is 64 px (~1.0x body, feather 130 px ~2.1x); the small
+    ' row's 42 px core would draw a hole narrower than the animal. The mark
+    ' OUTLIVES the eel - a hole is a hole at night, and frame 3 is the empty
+    ' burrow - so nothing ever moves or hides it: no per-frame work, created
+    ' at spawn only, inside the flag-gated path (zero boot-time allocation).
+    ' It is polish, not function: if the region or sprite is unavailable the
+    ' eel spawns anyway.
+    c.mark = invalid
+    if ctx.shadowRegsBig = invalid or ctx.shadowRegsBig.count() = 0 then
+        print "[aquarium] creature: no burrow mark (shadow big row absent)"
+    else
+        c.mark = ctx.compositor.NewSprite(int(a.x * sc - ctx.shadowBigW * 0.5),
+                                           int(a.y * sc - ctx.shadowBigH * 0.5),
+                                           ctx.shadowRegsBig[0], 7)
+        if c.mark = invalid then
+            print "[aquarium] creature: no burrow mark sprite for "; cat.name
+        end if
+    end if
     if ctx.creatures.count() + 1 > ctx.creaturePeak then ctx.creaturePeak = ctx.creatures.count() + 1
     ctx.creatures.Push(c)
     ctx.creatureT = 8.0 + Rnd(0) * 10.0

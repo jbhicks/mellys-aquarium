@@ -14,8 +14,9 @@ tools judge one alpha/surface law over one set of bytes (octopus-manifest preced
 for the generated placement file, DECISION-LOG option C).
 
 Law per burrow (720p design coords, screen space). The silhouette is the promoted
-creature sheet's own alpha at the runtime scale, dilated by the sway envelope the
-engine animates (+-4 px x, +-2 px y), not a guess:
+creature sheet's own alpha at the runtime scale - parsed from artSetForCreature in
+main.brs, currently 1:1 with the shipped sheet (LIFE-01) - dilated by the sway
+envelope the engine animates (+-4 px x, +-2 px y), not a guess:
   mouth       the burrow mouth (the sprite's bottom edge) sits on SANDB material:
               sand alpha >= 0.5 over the whole mouth window, no reef material there
   collar      the reef foot is COLLAR_PX or more ABOVE the mouth, so the hole is
@@ -127,14 +128,30 @@ def creature_rows():
     return out
 
 
-def near_scale():
-    """depthBuckets()[0].scale: the scale spawnCreature builds creature art at."""
-    src = scene_src(CAT_BRS)
-    m = re.search(r'function depthBuckets\(\) as object(.*?)end function', src, re.S)
+def creature_scale():
+    """The creature art scale, PARSED from artSetForCreature in main.brs.
+
+    The creature art scale is parsed from the runtime, not assumed from
+    depthBuckets() (LIFE-01: creature art is 1:1 with the shipped sheet; the
+    near bucket's scale is a fish depth cue only). If the runtime ever scales
+    creature art by a bucket again this aborts rather than record anchors
+    measured against a dead contract (manifest_build.py yaw_laws precedent).
+    """
+    src = scene_src(MAIN_BRS)
+    m = re.search(r'function artSetForCreature\(.*?\nend function', src, re.S)
     if not m:
-        return 1.0
-    s = re.search(r'scale: ([\d.]+)', m.group(1))
-    return float(s.group(1)) if s else 1.0
+        sys.exit('artSetForCreature: creature scale law moved - re-derive before recording it')
+    # judge CODE, not prose: an apostrophe-led BrightScript comment that merely
+    # names bk.scale must not convict the runtime (the LIFE-01 note in that
+    # function does exactly that).
+    code = '\n'.join(l.split("'")[0] for l in m.group(0).splitlines())
+    if 'bk.scale' in code or 'scaledSheet' in code:
+        sys.exit('artSetForCreature: REGRESSION - creature art is scaled by a depth '
+                 'bucket again (bk.scale/scaledSheet); the LIFE-01 law is 1:1 with the '
+                 'shipped sheet, and these anchors are measured against that law')
+    if 'bm = raw' not in code:
+        sys.exit('artSetForCreature: creature scale law moved - re-derive before recording it')
+    return 1.0
 
 
 def scene_z():
@@ -495,7 +512,7 @@ def main():
     if not cats:
         print('no creatureCatalog() rows in source/fish_catalog.brs')
         return 1
-    scale = near_scale()
+    scale = creature_scale()
     z_map = scene_z()
     man_scene = scene_manifest()
 
@@ -514,8 +531,8 @@ def main():
     foot = bottom_rows(rock)
     print('judged bytes: reef foot %d..%d, foreground occluders cover %d px'
           % (int(foot[foot >= 0].min()), int(foot.max()), int((occl > 0.5).sum())))
-    print('creature %s: runtime cell %dx%d at bucket scale %.2f, envelope %d rows '
-          '(body %d px wide), z=%d'
+    print('creature %s: runtime cell %dx%d at creature scale %.2f (1:1 sheet, parsed '
+          'from artSetForCreature), envelope %d rows (body %d px wide), z=%d'
           % (row['file'], sil['w'], sil['h'], scale, len(sil['rows']),
              max(a1 - a0 for _, a0, a1 in sil['rows']), row['z']))
 

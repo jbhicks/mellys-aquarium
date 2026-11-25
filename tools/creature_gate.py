@@ -16,6 +16,13 @@ This one greps the shipped runtime bytes and asset pair:
      matches frames * fw from creatureCatalog() - a half-promoted pair would
      load one facing and print the other as garbage.
 
+  4. artSetForCreature() must NOT scale creature art by a depth bucket: the
+     LIFE-01 law (2026-11-25) is that creature art is 1:1 with the shipped
+     sheet - the near bucket's 1.22 is a fish depth cue, and an upscale of
+     authored art is blur. A re-introduced `bk.scale`/`scaledSheet` in that
+     function would silently break the anchor contract (creature_anchors.py
+     parses the same law) and the 457 KiB (468,032 B) art-set bytes law.
+
 Exit 0 = release-clean. Wired into tools/check_all.py QUICK.
 """
 import os
@@ -70,13 +77,32 @@ def main():
                     errs.append("%s%s.png is %dx%d, creatureCatalog row %s wants "
                                 "%dx%d" % (file_, suf, im.width, im.height,
                                             file_, int(nf) * int(fw), int(fh)))
+    # 4. LIFE-01 creature scale law: artSetForCreature builds its art sets 1:1
+    #    with the shipped sheet - a re-introduced bucket upscale is a conviction.
+    main = open(os.path.join(ROOT, "source", "main.brs"), encoding="utf-8").read()
+    m = re.search(r"function artSetForCreature\(.*?\nend function", main, re.S)
+    if not m:
+        errs.append("artSetForCreature() not found in source/main.brs - the LIFE-01 "
+                    "creature scale law (art is 1:1 with the shipped sheet) cannot be checked")
+    else:
+        # CODE only: the LIFE-01 note inside that function names bk.scale in prose,
+        # and a prose mention must never convict the runtime (or let a real
+        # regression hide behind the "law moved" wording).
+        code = "\n".join(l.split("'")[0] for l in m.group(0).splitlines())
+        if "bk.scale" in code or "scaledSheet" in code:
+            errs.append("artSetForCreature() REGRESSION: creature art is scaled by a depth "
+                        "bucket again (bk.scale/scaledSheet) - LIFE-01 law: creature art is "
+                        "1:1 with the shipped sheet, never upscaled")
+        elif "bm = raw" not in code:
+            errs.append("artSetForCreature() no longer builds art 1:1 with the sheet "
+                        "(no `bm = raw`) - re-derive the LIFE-01 law and its anchors")
     if errs:
         print("creature_gate: FAIL")
         for e in errs:
             print("  -", e)
         return 1
-    print("creature_gate: PASS (flag off, holes table gone, %d species x 2 facings "
-          "sized to catalog)" % len(rows))
+    print("creature_gate: PASS (flag off, holes table gone, creature art 1:1 per LIFE-01, "
+          "%d species x 2 facings sized to catalog)" % len(rows))
     return 0
 
 

@@ -1686,7 +1686,8 @@ function artSetForCreature(ctx as object, cat as object) as object
         if s <> invalid then return s
     end if
     nf = cat.frames
-    bk = ctx.buckets[0]   ' creatures live on the sand: near bucket
+    ' creatures still live on the sand (near bucket depth); their art does not
+    ' take the bucket's scale (see the 1:1 law in the loop below, LIFE-01).
     sheets = { r: invalid, l: invalid }
     dims = invalid
     for each k in ["r", "l"]
@@ -1697,21 +1698,16 @@ function artSetForCreature(ctx as object, cat as object) as object
         end if
         fw0 = int(raw.GetWidth() / nf)
         fh0 = raw.GetHeight()
-        bw = int(fw0 * bk.scale + 0.5)
-        bh = int(fh0 * bk.scale + 0.5)
-        if bk.scale <> 1 then
-            bm = scaledSheet(raw, nf, fw0, fh0, bw, bh, &HFFFFFFFF)
-            raw = invalid   ' the raw sheet is no longer referenced: release it
-            if bm = invalid then
-                print "[aquarium] creature: no bitmap memory for "; cat.name
-                return invalid
-            end if
-        else
-            bm = raw
-        end if
+        ' LIFE-01: creature art is 1:1 with the shipped sheet. The near bucket's 1.22 is a
+        ' FISH depth cue and even fish never get it as an upscale of authored art
+        ' (see main.brs:239-241) - scaling a 71x206 sheet up 22% is blur, not size. It
+        ' also cuts the shared creature set 682 KiB -> 457 KiB (468,032 B). Anchors were
+        ' re-proven at 1.00 (4 hit / 0 MISS), so images/creatures/manifest.json is
+        ' unchanged.
+        bm = raw
         if dims = invalid then
-            dims = { fw: bw, fh: bh }
-        else if bw <> dims.fw or bh <> dims.fh then
+            dims = { fw: fw0, fh: fh0 }
+        else if fw0 <> dims.fw or fh0 <> dims.fh then
             print "[aquarium] creature: facing sheets disagree on size for "; cat.name
             return invalid
         end if
