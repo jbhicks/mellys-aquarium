@@ -5,6 +5,18 @@
 
 ## Status snapshot — 2026-11-24 (orchestrator, standing goal — pause word is the human's)
 
+- **ROKU-05 FOLLOW-UP CLOSED 2026-11-24 (lane complete, deploy gated):** lazy turn
+  art is now charged into the 40 MiB fish-art budget and evicted with its species
+  (`turnArtBytes()` feeds `fishArtBytes()`/`artTotalBytes()`; `dropArtSet()` frees
+  both turn tables, keeping `invalid` no-art markers). Witness: forced 6 MiB budget,
+  303 retirements, counters reach exactly 0/0 KiB at t=145-155 s. **v0.25.36**
+  packaged (`404d1e81`, deterministic, ROKU-01 gate 17/17) -> `VERIFY-14` open
+  (deploy now vs BUNDLE with the depth tint; bundling recommended). Full record:
+  DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-05.
+- **NEXT LANE (unblocked, P0):** ROKU-06 half-2 — `depthBuckets()` mid/far water
+  tint (`source/fish_catalog.brs:32-39`; consumer already wired at
+  `source/main.brs:241-250`, zero per-frame cost). Tint only, NOT `near.scale`
+  (that 1.22 upscale is the open LIFE-01 creature defect).
 - **Device: v0.25.35 LIVE + WITNESSED** (2026-11-24, V-12 word): REEF-07 raked-sand
   floor `4cf87f02` + 4-burrow eel anchors `57e1bfdf` on device. Identity MATCH
   md5 `1342dd46` 18,184,501 B; runtime witness: boot line `v0.25.35 start`,

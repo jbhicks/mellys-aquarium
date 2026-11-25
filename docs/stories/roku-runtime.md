@@ -230,6 +230,13 @@ forced-low-budget functional test on the engine, and the tracked
 A future regression is any return of the failed-wake signature or a retirement
 that drops the live set below the floor of 4.
 
+- 2026-11-24: Omission closed — `turn2Art`/`turnArt` bytes are now charged into
+  `fishArtBytes()`/`artTotalBytes()` (with a `turnKiB=` token in the diagnostics
+  line) and evicted alongside cruise art in `dropArtSet()`, so the ~8 MiB of
+  turn art no longer sits outside the 40 MiB budget law. Witnessed with a
+  forced-low-budget (6 MiB) simulator run: `turn2KiB` 738→171→0 across 22
+  graceful named retirements, floor respected, no `no bitmap memory` lines.
+
 ### Acceptance
 
 No `no bitmap memory` wake-failure loop at day peak; retirement is graceful,

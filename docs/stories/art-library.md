@@ -33,9 +33,13 @@ unchanged.
 - Model transient download/decode and light-bucket rebuild peaks, not only the
   steady-state set size. Account for the actual Roku `roBitmap` decoded-RGBA
   multiplier (`2_dirs × (1 + 0.76² + 0.54²) = 3.74×` single-direction sheet
-  RGBA across `near`/`mid`/`far` buckets in `source/main.brs:221-253`), and
-  close the `ctx.turn2Art` budget/eviction omission (`main.brs:852, 1567`) first
-  so tier selection cannot blow the ~63–66 MiB device heap wall.
+  RGBA across `near`/`mid`/`far` buckets in `source/main.brs:221-253`). The
+  `ctx.turn2Art`/`ctx.turnArt` budget/eviction omission (`main.brs:852, 1567`)
+  is CLOSED 2026-11-24 (ROKU-05 follow-up): turn records now carry their byte
+  size, both tables are charged to the fish-art budget via `turnArtBytes()`
+  and evicted from `dropArtSet()` with the species' swim set (invalid
+  no-turn-art markers stay), so tier selection cannot blow the ~63–66 MiB
+  device heap wall.
 
 ### Acceptance
 

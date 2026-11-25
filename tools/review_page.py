@@ -171,6 +171,12 @@ CURATED = [
       "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts). APPLIED 2026-11-24 (VERIFY-09 word): deltas 2-5 in tree — lattice-v2 (i<5, cx 0.31+0.098fi, falloff 0.9-0.13fi) + amp 0.108 + sand 0xf7ddbe + fog quad 0x6e98ad with uMid==uLow==fog==bg all four moved (seamless-horizon law); uTop violet KEPT (delta 1 declined). Constants assert-verified against the AB3 candidate regexes byte-exact; check_all 14/14. AB3 honest costs recorded: fleet pigment -20..45% paler (identity survives; yellow tang luma margin +26.9->-2.5 rides on hue alone); breath: 1-3 strong columns any instant, never 4-5 — the busy-shaft look is a breath-law question, not lattice. POST-APPLY WITNESS RE-BASELINE (2026-11-24, shots/PALETTE-POST/): applied tree == judged bytes — 98.66% pixels byte-identical to the AB3 candidate frame, speck-masked max delta 2/255; seam top step IMPROVED +6.7->+5.7; dapple rhythm identical (2.1/2.0/2.1%), caustics audit all-laws green on the new rig; the one wrong-way mover stays logged: seabed-row step +0.8->+3.1 (2.7x under the +8.6 gate, fish-position sensitive).",
       "shots/PALETTE-AB3/PALETTE-AB3-LEGIBILITY-ship-vs-combo.png shots/PALETTE-AB3/PALETTE-AB3-BREATH-cand.gif shots/PALETTE-AB3/PALETTE-AB3-BREATH-ship.gif shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
       "shots/PALETTE-AB/README.md shots/lane-reports/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
+    ("pkg-36-pending", "DEPLOY v0.25.36 — Turn-art memory fix (nothing new to look at)",
+      "WHAT CHANGES ON TV: Nothing you can see. Lazy turn art (the extra sheets a fish loads the first time it turns) is now counted inside the 40 MiB fish-art budget and freed when its species retires. Before this, those bytes were never released for the life of the session, so the byte law under-reported what the channel actually held.\n"
+      "WHAT TO CHECK: The chart below is the whole case: in a simulated run with the budget forced down to 6 MiB, the turn-art counters step down at every retirement and reach exactly 0 KiB once everything is evicted, then climb again as species re-wake. On the TV there is only the normal health check (about 60 fps, fish turn normally).\n"
+      "YOUR CALL: Reply 'deploy 36' to ship it now, or 'bundle' to deploy it together with the next visible change (the depth-bucket water tint) and review once instead of twice.",
+      "shots/ROKU05/ROKU05-turn-kib-witness.png",
+      "docs/stories/roku-runtime.md ROKU-05 follow-up, docs/DECISION-LOG.md 2026-11-24 turn-art accounting"),
     ("pkg-35-pending", "DEPLOY v0.25.35 — Raked-sand foreground floor (eels still OFF)",
       "WHAT CHANGES ON TV: Replaces the smooth foreground sand with procedural raked sand grain and updates hidden eel burrow spacing for a later release. Eels remain turned OFF in this build.\n"
       "WHAT TO CHECK: Look at the full-tank and 2x cove comparisons below. Note that the raked grain has a crisp transition edge near the foreground rocks where the rock-seam protection mask ends.\n"
@@ -447,6 +453,12 @@ VERIFY = [
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
             "(achilles) — keep that rung, or ship pitch + hardbank only.",
              "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
+    {"vid": "V-14", "short": "deploy 36 or bundle?", "card": "pkg-36-pending", "status": "open",
+     "unblocks": ["ROKU-05", "LIB-01"], "stories": ["ROKU-05", "LIB-01"],
+     "title": "Deploy v0.25.36 (turn-art memory fix) now, or bundle it with the next visible change",
+     "ask": "WHAT CHANGES ON TV: Nothing you can see. Lazy turn art is now counted in the 40 MiB fish-art budget and freed when a species retires, instead of quietly piling up for the whole session. It protects the same bitmap-heap wall that caused the daytime wake-failure loop back in v0.25.29.\n"
+            "WHAT TO CHECK: There is no before/after frame to judge - the chart below IS the evidence (a simulated 382-second run with the budget forced down to 6 MiB so retirements had to happen). On the TV you would only confirm the ordinary health lines: about 60 fps and fish still turning normally.\n"
+            "YOUR CALL: Reply 'deploy 36' to ship it now, or 'bundle' to hold it and deploy together with the next visible change (the depth-bucket water tint, ROKU-06 half-2) so you review once instead of twice. Bundling is my recommendation - this slice is invisible by design."},
     {"vid": "V-13", "short": "queen eyes OK?", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "signed",
      "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
      "ask": "Watch the queen angelfish turn toward camera on v0.25.34: CLEAN (cyclops gone) or STILL FUSED.",
@@ -559,6 +571,7 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "ROKU05-turn-kib-witness.png": "Memory witness, not a picture of the tank: turn-art bytes held (top) and graceful retirements (bottom) over a 382 s simulated run with the budget forced to 6 MiB. Both byte counters reach exactly 0 KiB at 145-155 s, then climb again as species re-wake.",
     "REEF07-TANK-AB-v34-vs-v35.png": "Full tank comparison: currently on TV (v0.25.34) vs Build 35 (v0.25.35). Eels remain OFF.",
     "REEF07-SAND-ZOOM-v34-vs-v35.png": "2x zoom on the foreground sand cove. Look at the sand grain and the crisp edge near the rocks.",
     "REEF07-S2-MOTION-cand-B.gif": "Caustic light drifting over the Build 35 raked sand (6x speed so motion is easy to see).",
@@ -806,9 +819,13 @@ def build_verify(entries):
     # on-device witness identity-MATCHed (update this constant at each witnessed
     # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.31, 11-22.
     DEPLOYED_SHA = "a2b81f982139b6716929a8b9c7c3cbc3d4342ddffe758be4c850ff96719d47c1"
+    # Update this literal at each witnessed deploy (VERIFY law: the hub must never
+    # claim a build the device hasn't been seen running). v0.25.35 = VERIFY-12 word,
+    # identity MATCH md5 1342dd46, runtime boot line + fps 59.7 witnessed 2026-11-24.
+    DEPLOYED_VERSION = "v0.25.35"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        deploy = f'<span>On TV: <b>v0.25.34</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
+        deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
     else:
         deploy = f'<span>On TV: <b>v0.25.34</b></span><span>Candidate zip: not built (v{ver})</span>'
     # VERIFY-items page (law 2026-11-23): open sign-offs, numbered, first.

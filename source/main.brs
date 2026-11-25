@@ -293,8 +293,14 @@ function artJobStep(ctx as object, job as object) as boolean
     return true
 end function
 
+' Lazy turn tables (turn2 + legacy turn) counted in the fish-art budget;
+' disjoint from artSets bytes (swim sheets only). KiB counters, bytes out.
+function turnArtBytes(ctx as object) as integer
+    return (ctx.turn2KiB + ctx.turnKiB) * 1024
+end function
+
 function fishArtBytes(ctx as object) as integer
-    t = 0
+    t = turnArtBytes(ctx)
     for each k in ctx.artSets
         t = t + ctx.artSets[k].bytes
     end for
@@ -305,6 +311,22 @@ sub dropArtSet(ctx as object, key as string)
     if ctx.artSets.DoesExist(key) then
         ctx.artSets.Delete(key)
         ctx.artDrops = ctx.artDrops + 1
+        ' artKey IS set.key IS cat.file (underscore form): the turn tables are
+        ' keyed identically, so the same key evicts them here. Runs only once
+        ' refs = 0 and the set is not live, so no fish holds turn regions.
+        ' Invalid failure markers stay in place; only real tables are evicted.
+        if ctx.turn2Art.DoesExist(key) and ctx.turn2Art[key] <> invalid then
+            ta = ctx.turn2Art[key]
+            ctx.turn2Art.Delete(key)
+            ctx.turn2KiB = ctx.turn2KiB - ta.kib
+            if ctx.turn2KiB < 0 then ctx.turn2KiB = 0
+        end if
+        if ctx.turnArt.DoesExist(key) and ctx.turnArt[key] <> invalid then
+            ta = ctx.turnArt[key]
+            ctx.turnArt.Delete(key)
+            ctx.turnKiB = ctx.turnKiB - ta.kib
+            if ctx.turnKiB < 0 then ctx.turnKiB = 0
+        end if
     end if
 end sub
 
@@ -866,8 +888,14 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
         end if
         fw = int(rawR.GetWidth() / 5)
         fh = rawR.GetHeight()
-        ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh) }
-        ctx.turn2KiB = ctx.turn2KiB + 2 * int(bitmapBytes(rawR) / 1024)
+        ' bytes = right + mirrored left (same size); charged to the fish-art
+        ' budget and evicted with the species' swim set (ROKU-05 follow-up).
+        ' kib is the charged amount itself so the refund in dropArtSet() is
+        ' exact - charging 2*int(x/1024) and refunding int(2x/1024) would
+        ' round differently and drift the counter down one KiB per cycle.
+        tk = 2 * int(bitmapBytes(rawR) / 1024)
+        ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh), bytes: 2 * bitmapBytes(rawR), kib: tk }
+        ctx.turn2KiB = ctx.turn2KiB + tk
         print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " turn2KiB="; ctx.turn2KiB
     end if
     ctx.turn2Art[key] = ta
@@ -893,7 +921,10 @@ function turnArtFor(ctx as object, key as string) as dynamic
         rawL = mirrorSheet(rawR, 3)
         if rawL <> invalid then
             left = frameRegions(rawL, 3, fw, fh)
-            ta = { fw: fw, fh: fh, right: right, left: left }
+            ' bytes = right + mirrored left; counted like the turn2 tables.
+            tk = 2 * int(bitmapBytes(rawR) / 1024)
+            ta = { fw: fw, fh: fh, right: right, left: left, bytes: 2 * bitmapBytes(rawR), kib: tk }
+            ctx.turnKiB = ctx.turnKiB + tk
         end if
     end if
     ctx.turnArt[key] = ta
@@ -1881,7 +1912,7 @@ sub runAquarium()
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
-        turnArt: {}, turn2Art: {}, turn2KiB: 0, yawCap: yawCapCandidate(), catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        turnArt: {}, turn2Art: {}, turn2KiB: 0, turnKiB: 0, yawCap: yawCapCandidate(), catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,

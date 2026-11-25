@@ -133,10 +133,14 @@ end function
 ' at 51.0 MiB with a wake build's transient pushing past ~53.5 MiB; the OS
 ' memory warning never fired, so the app must self-gate. The count cap above
 ' (23 x ~2.6 MiB avg set) cannot trip before that wall - artDrops stayed 0
-' while two species failed every wake for hours. Budget is on FISH ART only;
-' measured overhead (scene+cleaner+turn2) sits at ~13 MiB and transient builds
-' add up to ~6, so retiring at 40 MiB keeps the worst artTotal (~59 MiB) a
-' safe margin under the measured failure point (~63-66 MiB - and note the OS
+' while two species failed every wake for hours. Budget is on FISH ART: since
+' 2026-11-24 (ROKU-05 follow-up) fishArtBytes also counts the lazy turn
+' tables (turn2 + turn), i.e. swim sheets AND turn art. The measured overhead
+' note below (scene+cleaner+turn2 ~13 MiB) predates that accounting - the
+' turn2 piece is now inside the budget, so real non-fish overhead is lower.
+' Transient builds add up to ~6, so retiring at 40 MiB keeps the worst artTotal
+' (~59 MiB) a safe margin under the measured failure point (~63-66 MiB - and
+' note the OS
 ' still reported ~467 MiB availKiB: the wall is the channel's bitmap heap,
 ' not system memory, so no OS warning ever precedes it).
 ' Re-measure the wall if set sizes grow materially.

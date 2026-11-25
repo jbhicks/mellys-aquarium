@@ -5257,3 +5257,43 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   REEF07-SAND-ZOOM-v34-vs-v35.png composites built from the real scenery
   manifest layers), a live "On TV / Candidate zip" status bar, and history
   demoted below. `--check` PASS; link/contrast issues fixed.
+
+## 2026-11-24 (later) — ROKU-05 follow-up CLOSED: turn art is now inside the byte law (v0.25.36 packaged, gated)
+
+- **What was wrong (measured in code, not tasted):** `turn2ArtFor()`/`turnArtFor()`
+  (`source/main.brs:852,880`) lazily loaded per-species turn sheets and counted them
+  into `ctx.turn2KiB`, but NOTHING ever freed them: `retireOldestSpecies()` and
+  `dropArtSet()` touched only `ctx.artSets`, `fishArtBytes()` (the thing the
+  `artBudgetBytes()` 40 MiB law measures) never saw turn art, and `artTotalBytes()`
+  omitted it too — so the peak telemetry under-reported the heap by the whole turn
+  cache. The catalog comment had even filed that overhead away as "scene+cleaner+
+  turn2 ~13 MiB" outside the law. LIB-01's downloader tiers would have stacked on
+  top of an unaccounted, never-shrinking cache.
+- **Fix (orchestrator-reviewed diff):** both turn records carry their charged bytes;
+  `turnArtBytes()` = (`turn2KiB` + `turnKiB`) feeds `fishArtBytes()` + `artTotalBytes()`;
+  `dropArtSet()` evicts `ctx.turn2Art[key]`/`ctx.turnArt[key]` for the SAME key
+  (`f.artKey` IS `set.key` IS `cat.file`, verified at `main.brs:693`/`:256`).
+  `invalid` "no turn art" markers are deliberately KEPT — deleting them would turn
+  every flip into a fresh `pkg:` decode. 40 MiB law value untouched.
+- **Orchestrator catch before promotion:** the lane charged `2*int(x/1024)` KiB but
+  refunded `int(2x/1024)`, which rounds the OTHER way and drifts the counter down up
+  to 1 KiB per load/evict cycle, clamping at 0 — a budget law that silently goes
+  blind. Fixed by storing the charged `kib` on the record and refunding exactly that;
+  the witness below is the assertion that proves it (a plain sim boot cannot).
+- **Version hygiene:** the first post-fix package landed v0.25.35-LABELED bytes that
+  differed from the witnessed-deployed 35 (`1342dd46` -> `6b1c02e9`) — the same
+  same-version/different-bytes trap that mislabeled build 34 earlier today. Candidate
+  renumbered to **build 36**; `manifest` bumped before the final gate.
+- **Witness (forced-low-budget, brs-node, 382 s, budget pinned 6 MiB + accelerated
+  day):** 303 retirements; turn bytes step down at every retirement and reach exactly
+  `turn2KiB=0 turnKiB=0` for 6 consecutive diag lines at t=145-155 s (~15 full
+  load/evict cycles), then climb again as species re-wake. Run END cannot be 0/0 by
+  design — the floor of 4 live species legitimately holds its turns (`turn2=0`,
+  `turn=218` at t=388 s), which is why the sustained dip is the honest assertion.
+  Patched budget bytes reverse-sed restored, md5-verified, zero residue.
+  Chart: `tools/webgl/shots/ROKU05/ROKU05-turn-kib-witness.png`; log `/tmp/opencode/roku05/turn-witness.log`.
+- **Candidate:** v0.25.36, `dist/aquarium.zip` 18,185,188 B sha256 `404d1e81…`
+  (deterministic, zip-vs-tree current). ROKU-01 deploy gate 17/17 green.
+  **DEPLOY IS GATED:** `VERIFY-14` opened with an explicit recommendation to BUNDLE
+  this invisible-by-design slice with the next visible change (ROKU-06 half-2 depth
+  tint) rather than spend a device cycle and a human review on it alone.

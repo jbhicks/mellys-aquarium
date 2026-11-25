@@ -91,7 +91,7 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     notePeak(ctx)
     vs = "none"
     if ctx.visit <> invalid then vs = ctx.visit.cat.file + ":" + ctx.visit.state
-    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim() + " turn2KiB=" + stri(ctx.turn2KiB).trim()
+    line = line + " visit=" + vs + " visits=" + stri(ctx.visits).trim() + " visitorKiB=" + stri(int(vb / 1024)).trim() + " visitPeakKiB=" + stri(int(ctx.visitPeak / 1024)).trim() + " liveCap=" + stri(liveCap(ctx)).trim() + " turn2KiB=" + stri(ctx.turn2KiB).trim() + " turnKiB=" + stri(ctx.turnKiB).trim()
     line = line + " artTotalKiB=" + stri(int((sk + tot + jb + ob + fb + vb) / 1024)).trim() + " totalPeakKiB=" + stri(int(ctx.totalPeak / 1024)).trim()
     line = line + " spawns=" + stri(ctx.nextId).trim()
     line = line + memoryInfo(ctx)

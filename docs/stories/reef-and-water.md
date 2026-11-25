@@ -919,7 +919,7 @@ composite.
 (`4cf87f02`, derived from the CC BY 2.0 aragonite grain reference, shadow-half
 redesign PASS `c68343c`, motion-under-caustics verified `PALETTE-AB3`) +
 4-burrow spacing (`57e1bfdf`) packaged and witnessed in deterministic build 35
-(`1342dd46`), awaiting deploy word `VERIFY-12`. Historical note: the 2026-11-08
+(`1342dd46`), **DEPLOYED + WITNESSED 2026-11-24 in v0.25.35** (`VERIFY-12` word: identity MATCH, boot line `v0.25.35 start`, fps 59.7). Historical note: the 2026-11-08
 `reef_head.glb` 3D capture failed source-proof both as seabed and hero boulder
 (2026-11-19 verdicts below); the promoted procedural grain bake satisfies the
 production substrate need for `LIFE-01`.

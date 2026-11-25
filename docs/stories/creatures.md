@@ -27,7 +27,7 @@ browser re-capture, human — deferred 11-22) + the runtime row;
 > night retraction live in `source/main.brs:1594-1645` and
 > `source/fish_behavior.brs:1627`. **SUBSTRATE PROMOTED 2026-11-24 (`VERIFY-10`,
 > `114750b`):** raking-grain floor + 4-burrow colony spacing in build 35
-> (`VERIFY-12` deploy word open). Audit catch before `LIFE-RUNTIME-PROMO`:
+> (`VERIFY-12` DEPLOYED + WITNESSED in v0.25.35, 2026-11-24). Audit catch before `LIFE-RUNTIME-PROMO`:
 > `source/main.brs:1658,1669-1672` applies `depthBuckets.near.scale` (`1.22`) to
 > creatures (fish ignore `near.scale` at `main.brs:239`), upscaling eels 22%
 > blurry — pin creature near scale to `1.0` when enabling.

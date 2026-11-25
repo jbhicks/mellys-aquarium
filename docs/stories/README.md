@@ -30,15 +30,15 @@ a species-specific exception is considered.
 
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/DECISION-LOG.md` through the
 2026-11-24 verdict/palette/hygiene rounds, and commits through `d11da18`.
-Device is **v0.25.34** live + runtime-witnessed (`ce6fbd73`); **v0.25.35**
-(REEF-07 raking-grain floor + 4-burrow anchors) is deterministic-packaged and
-witnessed (`1342dd46`), awaiting `VERIFY-12`. Live human sign-offs live in the
-`VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
+Device is **v0.25.35** live + runtime-witnessed (`1342dd46`, `VERIFY-12` executed
+2026-11-24); **v0.25.36** (ROKU-05 turn-art budget/eviction fix) is
+deterministic-packaged (`404d1e81`) with `VERIFY-14` open. Live human sign-offs
+live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
-| **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Close `turn2Art` ~8 MiB budget/eviction leak + wire free `mid`/`far` depth-bucket water tint | Ready (audit finding 11-24; half-1 hub shipped `029c630`) |
-| **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Verification (`VERIFY-12` deploy 35 open) |
+| **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Remaining open half: wire free `mid`/`far` depth-bucket water tint (the `turn2Art` ~8 MiB budget/eviction leak is CLOSED 2026-11-24 — turn bytes now charged into the art budget and evicted in `dropArtSet()`, matching the ROKU-05 row below) | Ready (audit finding 11-24; half-1 hub shipped `029c630`) |
+| **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Deployed; `LIFE-RUNTIME-PROMO` (flag flip) is the separate open gate |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
 | **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Single-source species metadata emit (`fish_manifest.json` -> Python/JS/BRS) | In progress (half-2 pilot archive shipped `fdea4b4`) |
@@ -74,7 +74,7 @@ change both in the same commit.
 | REEF-05 | M2 | In progress (one hero per milestone) | — | Layered reef depth, density and detail |
 | REEF-06 | M2 | In progress — 06d (v0.25.31) + 06e-P (v0.25.32) shipped; floor superseded by REEF-07 in build 35 | 19 | Compose one reef, not a collage of props |
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
-| REEF-07 | M2 | Verification — substrate PROMOTED 11-24 (floor 4cf87f02, 4-burrow spacing); build 35 witnessed, deploy word = VERIFY-12 | 10 | Whole-floor seabed capture as production substrate |
+| REEF-07 | M2 | DEPLOYED + WITNESSED 2026-11-24 in v0.25.35 (floor 4cf87f02, 4-burrow spacing; `VERIFY-12` word) | 10 | Whole-floor seabed capture as production substrate |
 | BAKE-01 | M0 | Done | — | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
@@ -84,7 +84,7 @@ change both in the same commit.
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
-| ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24) | — | Fish-art byte budget and graceful eviction |
+| ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint ready | — | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
