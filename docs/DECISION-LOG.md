@@ -5527,3 +5527,13 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (missing GLB, segmentation crash) still exit 1, designed FAILs do not redden
   the suite. Blocking mode stays the invocation without `--report`, for when
   those three controls are actually fixed.
+
+## 2026-11-25 — studio fish fleet moved into fish.js
+
+- Verbatim move of the fleet tables and the per-frame update out of main.js
+  into tools/webgl/fish.js. window.__fleet, pauseAll, and __fishNrmFix unchanged.
+- manifest_build.py now reads both files. Manifest check OK, 24 fish, output
+  unchanged. check_all quick 15/15. Live page: fleet 18, zero page errors.
+- fish_axis_probe.py and glb_skin_identity.py still parse main.js only. They
+  are not on the quick suite. Next person who runs them must point them at
+  fish.js too.

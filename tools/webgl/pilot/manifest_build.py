@@ -63,7 +63,9 @@ def read(p):
 
 
 def studio_tables():
-    js = read('tools/webgl/main.js')
+    # SPECIES / GLB / BAKE_GLB moved verbatim into fish.js (2026-11-25).
+    # Concatenate so a table that stays in main.js still parses.
+    js = read('tools/webgl/main.js') + '\n' + read('tools/webgl/fish.js')
     fleet = {m[0]: {'glb_key': m[1], 'flip': 'flip: true' in m[2]}
              for m in re.findall(r"\{ id: '([a-z0-9_]+)',\s*glb: '([a-z0-9_]+)',(.*)", js)}
     glb = dict(re.findall(r"^\s{2}([a-z0-9_]+): '(/tools/[^']+)',", js, re.M))
