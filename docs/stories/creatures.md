@@ -28,9 +28,24 @@ browser re-capture, human — deferred 11-22) + the runtime row;
 > `source/fish_behavior.brs:1627`. **SUBSTRATE PROMOTED 2026-11-24 (`VERIFY-10`,
 > `114750b`):** raking-grain floor + 4-burrow colony spacing in build 35
 > (`VERIFY-12` DEPLOYED + WITNESSED in v0.25.35, 2026-11-24). Audit catch before `LIFE-RUNTIME-PROMO`:
-> `source/main.brs:1658,1669-1672` applies `depthBuckets.near.scale` (`1.22`) to
-> creatures (fish ignore `near.scale` at `main.brs:239`), upscaling eels 22%
-> blurry — pin creature near scale to `1.0` when enabling.
+> `source/main.brs` `artSetForCreature()` applied
+> `depthBuckets.near.scale` (`1.22`) to creatures — and the audit's own line
+> refs had rotted (it cited `:1658,1669-1672`; the live lines were `1689` and
+> `1700-1702`). **FIXED 2026-11-25 (`f301aed`):** creature art is 1:1 with the
+> shipped sheet (`bm = raw`; the `scaledSheet` branch is gone from that function).
+> Fish ignore `near.scale` for authored pixels at `main.brs:239-241`, and now
+> creatures do too. The law is self-guarding: `creature_anchors.py`
+> `creature_scale()` parses `artSetForCreature` and aborts if a bucket scale
+> reappears (the `yaw_laws` pattern), and `creature_gate.py` check 4 convicts it —
+> both judge code, not comments. Shared art set 682 KiB → 457 KiB, read off the
+> runtime's own boot line.
+>
+> **PROMO SLICE + FLAG WORD 2026-11-25:** the burrow mark (plan option (i)) is
+> implemented in the flag-gated spawn path, with the cell row *corrected away*
+> from the plan's recommendation — the big cell cannot fit the colony's own 162 px
+> burrow spacing and merges into a dark band (DECISION-LOG 2026-11-25). Marking
+> `creaturesEnabled()` true is still a human word: **VERIFY-17**, evidence in
+> `tools/webgl/shots/LIFE01/`.
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL

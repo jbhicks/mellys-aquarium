@@ -135,6 +135,19 @@ else nearby conflicts; the mark sits at
 `(a.x*ctx.scale − cw/2, a.y*ctx.scale − ch/2)` (same coord law as the sprite,
 fish_behavior.brs:1634).
 
+> **CORRECTED BEFORE SHIPPING (2026-11-25) — the fit above is wrong twice, and the
+> shipped mark uses the SMALL row.** (1) It sized against the 1.22-scaled eel; with the
+> 1:1 fix the body is ~30 px, so the big core (64 px) is 2.1x the animal — outside this
+> plan's own 1x–1.7x band. The "body 62 px" quoted while implementing it was the *sway
+> envelope* printed by `creature_anchors.py`, not the body. (2) Worse and decisive: the
+> big cell is 196 px wide while the colony law spaces burrows 162 px apart
+> (x374/536/692/854), so four marks overlap by 34 px and read as one continuous dark
+> band, not four mouths. Flag-on sim, averaged over every frame of each run and compared
+> at the same anchors against build 37: big row costs the *open sand between* burrows
+> 39% of its brightness and pushes 49% of the seabed row near-black (3% unmarked); the
+> small row (130 px, fits the spacing) measures −5% at the same gap. The plan's own
+> recommendation is therefore superseded on its own geometry, not on taste.
+
 Cost: **0 new asset bytes** (region reuse of the already-resident shadow bitmap —
 `bitmapBytes` already counted in `shadowBytes`), +1 roRegion +1 sprite per anchor
 (4 post-V-10); **~8–12 lines of .brs** in `spawnCreature` (create beside the body
@@ -176,7 +189,9 @@ Section head numbers: bottom row α=255 hard cut at the burrow row, f3 empty.
 retract — the exact sticker-look the shadow law exists to kill (main.brs:1153–1155
 rationale, applied one level down).
 
-**RECOMMENDATION: (i), `fish_shadow.png` big-row lvl0 reuse.**
+**RECOMMENDATION: (i), `fish_shadow.png` big-row lvl0 reuse.** *(Shipped 2026-11-25
+as (i) with the row corrected to the SMALL cell, level 0 — see the correction note in
+the option-(i) section; the level itself is the open human call, VERIFY-17.)*
 Zip +0 B, RAM +0 B (bitmap already resident), ~10 .brs lines, zero new md5
 anchors, zero gate coupling. This is the decision being asked of the human at
 the PROMO card; options (ii)/(iii) are evidenced-rejected above.

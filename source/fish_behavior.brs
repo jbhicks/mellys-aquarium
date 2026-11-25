@@ -1649,25 +1649,36 @@ sub spawnCreature(ctx as object)
         print "[aquarium] creature: no sprite for "; cat.name
         return
     end if
-    ' LIFE-01 PROMO option (i): the burrow mark - the big-row level-0 cell of
-    ' the already-resident fish_shadow.png (0 new asset bytes), z 7: above the
+    ' LIFE-01 PROMO option (i): the burrow mark - the level-0 cell of the
+    ' already-resident fish_shadow.png (0 new asset bytes), z 7: above the
     ' caustics (z6), below the mid reef (z15), centred on the burrow mouth with
-    ' the same coord law as the body sprite (a.x*sc, a.y*sc). Big row because
-    ' at the 1:1 sheet (LIFE-01) the eel body is 62 px wide and the big-cell
-    ' core >=128 alpha is 64 px (~1.0x body, feather 130 px ~2.1x); the small
-    ' row's 42 px core would draw a hole narrower than the animal. The mark
-    ' OUTLIVES the eel - a hole is a hole at night, and frame 3 is the empty
-    ' burrow - so nothing ever moves or hides it: no per-frame work, created
+    ' the same coord law as the body sprite (a.x*sc, a.y*sc).
+    ' ROW = SMALL (130x48), not the big row the plan first recommended: the plan
+    ' sized the fit against the 1.22-scaled eel (38 dpx body, big core 64 px =
+    ' 1.7x). With the 1:1 art the body is ~30 px, so the big cell's 64 px core is
+    ' 2.1x the animal AND - decisively - a 196 px cell cannot fit the manifest's
+    ' 160 px colony spacing: the four burrows are 162 px apart, so big-row marks
+    ' overlap by 34 px and merge into one continuous dark band (measured in the
+    ' flag-on sim: the open sand BETWEEN burrows loses 39% of its brightness, and
+    ' 49% of the seabed row goes near-black vs 3% without marks - a decorative
+    ' plane bleeding across the frame, which the quality-loop laws forbid). The
+    ' 130 px small cell fits the spacing and stays local: same measurement at the
+    ' gap is -5%, with a 42 px core on the mouth (1.4x the body, inside the
+    ' plan's own 1x-1.7x band). LEVEL 0 is the firmest collar; the runtime gives
+    ' level 0 to fish within 90 px of the sand line (main.brs:2268-2280), and the
+    ' softer levels 1-2 are the alternatives offered to the human (VERIFY-17).
+    ' The mark OUTLIVES the eel - a hole is a hole at night, and frame 3 is the
+    ' empty burrow - so nothing ever moves or hides it: no per-frame work, created
     ' at spawn only, inside the flag-gated path (zero boot-time allocation).
     ' It is polish, not function: if the region or sprite is unavailable the
     ' eel spawns anyway.
     c.mark = invalid
-    if ctx.shadowRegsBig = invalid or ctx.shadowRegsBig.count() = 0 then
-        print "[aquarium] creature: no burrow mark (shadow big row absent)"
+    if ctx.shadowRegs = invalid or ctx.shadowRegs.count() = 0 then
+        print "[aquarium] creature: no burrow mark (shadow row absent)"
     else
-        c.mark = ctx.compositor.NewSprite(int(a.x * sc - ctx.shadowBigW * 0.5),
-                                           int(a.y * sc - ctx.shadowBigH * 0.5),
-                                           ctx.shadowRegsBig[0], 7)
+        c.mark = ctx.compositor.NewSprite(int(a.x * sc - ctx.shadowCellW * 0.5),
+                                           int(a.y * sc - ctx.shadowCellH * 0.5),
+                                           ctx.shadowRegs[0], 7)
         if c.mark = invalid then
             print "[aquarium] creature: no burrow mark sprite for "; cat.name
         end if

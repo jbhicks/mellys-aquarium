@@ -5407,3 +5407,78 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   black pockets under a rock foot are outside every existing law. That is the gap
   the verdict decides how to close (cap the floor, or make the openings explicit
   with a lit rim); it is reef-bake art work, so it does not touch build 37.
+
+## 2026-11-25 — LIFE-01: creature art stops being upscaled, and the assumption that caused it is deleted (`f301aed`)
+
+- **The defect.** `artSetForCreature()` took `depthBuckets().near.scale` (1.22) and
+  upscaled the signed 71×206 eel sheet to 87×251 — blur, not size. The near bucket's
+  1.22 is a *fish* depth cue, and even fish never receive it as an upscale of authored
+  art: `main.brs:239-241` takes `job.fw`/`job.fh` for the near band and only mid/far go
+  through `scaledSheet`.
+- **Fix expressed as a law, not a value.** `creature_anchors.py::near_scale()` parsed
+  `depthBuckets` and *assumed* the runtime scaled creature art by it — that assumption is
+  why the bug was internally consistent instead of obviously wrong. It is now
+  `creature_scale()`: it reads `artSetForCreature` out of `main.brs` and aborts if a
+  bucket scale reappears (the `manifest_build.py` `yaw_laws` pattern). `creature_gate.py`
+  check 4 carries the same conviction. Both judge **code, not prose** — the LIFE-01 note
+  inside that function names `bk.scale` in a comment, and a prose mention must never
+  convict (an earlier draft of the guard false-convicted the orchestrator's own comment).
+  Tamper-tested: re-adding `bw = int(fw0 * bk.scale + 0.5)` fails both tools with
+  "REGRESSION …" (exit 1); a comment-only mention passes.
+- **Anchor contract re-proven, not assumed.** The occlusion law is measured on a
+  silhouette that had been built at 1.22, so the fix could have invalidated the promoted
+  burrows. Probe run (patched copy in /tmp, never the tree) at 1.00: `4 anchors, 4 hit /
+  0 MISS`, exit 0 — only the silhouette shrank (87×251 → 71×206, envelope 184 → 152 rows).
+  `images/creatures/manifest.json` is byte-identical; eels keep landing in REEF-07 holes.
+- **Memory, corrected mid-lane.** Art-set law `fw*fh*nf*4*2`: 698,784 B (`set=682KiB`) →
+  468,032 B (`set=457KiB`), saving 225 KiB. The lane caught an *orchestrator* arithmetic
+  error (457, not the 456 first written: 71·206·32 = 468,032); the boot log is the
+  witness, NEW `set= 457KiB` vs OLD `set= 682KiB`.
+- **Gate-race hygiene.** The implementation lane admitted its `check_all --deploy` run
+  overlapped a late comment edit, so the byte claim was re-tested instead of trusted: two
+  independent `tools/package.py` runs reproduced `be72c4ed…` exactly, and the whole gate
+  was re-run after the guard-message edits so the green describes the committed tree.
+
+## 2026-11-25 — LIFE-01 burrow mark: measurement overrules this plan's own recommendation; flag flip opened as VERIFY-17
+
+- **What shipped (parked).** One ground mark per creature, created inside the flag-gated
+  `spawnCreature` (z 7, resident `fish_shadow.png`, **0 new asset bytes**, no per-frame
+  work, never moved or hidden — a hole is a hole at night, and sheet frame 3 is the empty
+  burrow). Creatures stay off-screen: `creaturesEnabled()` returns false and
+  `check_all` pins it.
+- **The plan sized the mark against an animal that no longer exists.**
+  `life-runtime-promo-plan.md` justified the big cell as 64 px core ≈ 1.7× the 1.22-scaled
+  38 dpx body. At 1:1 the body is ~30 px, so the core is 2.1× — outside the plan's own
+  1×–1.7× band. Compounding it, the lane read "body 62 px" off `creature_anchors.py`,
+  which is the **sway envelope**, not the body (sheet body alpha is 29–32 px). Lesson
+  recorded: quote the envelope and the body as different named numbers.
+- **The disqualifier is compositional, not aesthetic.** A 196 px cell cannot fit the
+  manifest's 160 px colony law — burrows sit at x374/536/692/854, 162 px apart, so four
+  marks overlap 34 px and read as one dark band. Measured on flag-on day captures,
+  averaged over every frame of each run and compared at identical anchor coordinates
+  against build 37 (time-averaging cancels the animated caustics, which made single-frame
+  cross-run comparison meaningless in a first attempt): at the mouth the big cell removes
+  56% of sand brightness and **the open sand *between* burrows loses 39%**; 49% of the
+  seabed row falls below luma 60 vs 3% unmarked. Small row: same collar −12%, gap −5%,
+  near-black 11–16%. That is the quality-loop law about decorative planes bleeding across
+  the frame, so the row was changed on measurement and the *level* left to the human.
+- **Level choice stays human.** `shadowRegs[0]` (peak α158) ships as the firm collar; it
+  is the level the fish-shadow law reserves for fish within 90 px of the sand line
+  (`main.brs:2268-2280`), with cruising fish at 1–3. small[1] (α112) and small[2] (α76)
+  were captured as staged /tmp builds only and are on the hub; VERIFY-17 asks for the
+  flag word and the level in one reply. Rejected big[0] frames are kept for contrast.
+- **Night claim stated correctly.** The night law is a forced retract
+  (`ctx.lightBucket = 2`), so night builds *do* print spawn lines — my first brief called
+  that a failure and was wrong. The real claim, supported by the transition capture
+  (last spawn 35 s before `light bucket -> 1`) and the frames, is **no new spawn after
+  dusk and no eel standing above a hole once dark**.
+- **Build 39** (`ad2395ef6daadbcfdce6f48899e9b455bcfeb134552172848ec5fdbc329decdf`,
+  18,186,580 B). 37 → 38 → 39 were all forced by shipped-byte changes; nothing was ever
+  re-labelled. `check_all --deploy` 17/17; the creature fix is invisible on the TV until
+  VERIFY-17 lands, so VERIFY-14/15 judge the same bytes they were opened with.
+- **Rig gotchas for the next staged witness.** (a) `tools/sim/web/{lib,assets}` are
+  git-ignored, so a `git archive` stage must copy them in or the page boots nothing and
+  prints `brs is not defined`; (b) the sim server is plain **HTTP** — an `https://`
+  driver URL dies with `ERR_CONNECTION_REFUSED`, not a blank frame; (c) verify clock pins
+  *inside* the packaged zip, since `package.py` prints its "patched" note unconditionally.
+  Servers 8177–8179 released at close-out; :8094/:8665 untouched.

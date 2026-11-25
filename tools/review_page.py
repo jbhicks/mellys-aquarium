@@ -188,19 +188,29 @@ CURATED = [
        "YOUR CALL: 'intended' if these are burrow or crevice mouths - I will log the ruling and stop asking. Or "
        "'holes', and pick the direction: give the contact shadow a floor so no reef-base pixel is fully black, or lean "
        "into it and let them read as real openings with a lit rim. Both are reef-bake art work, so it is its own slice "
-       "either way, and build 37 is unaffected.",
+       "either way, and build 39 is unaffected.",
        "shots/REEFBASE/REEFBASE-void-probe.png",
        "docs/stories/reef-and-water.md REEF-06e L1 grounding ruling, docs/CURRENT-STATE.md standing open items"),
-    ("depth-tint-37", "DEPTH TINT — mid and far fish now sit in the water (v0.25.37, nothing else changes)",
+    ("creatures-39", "GARDEN EELS — art is now 1:1 and every burrow gets a ground mark: flip them on, and pick the mark's strength (v0.25.39, still OFF on the TV)",
+      "WHAT YOU ARE BEING ASKED: two words, one card. (1) Whether to turn the garden-eel colony ON at all - the runtime flag is still false, so nothing on this card has ever appeared on the TV. (2) If yes, how dark the ground mark under each burrow should be.\n"
+      "WHAT CHANGED SINCE THE LAST EEL VERDICT: the eel was being drawn 22% larger than the artwork you already signed off. That came from the front-of-tank depth value being applied as an upscale, and even fish never get that - the near band takes authored pixels 1:1. The runtime proves the fix with its own numbers: the shared eel art set goes from `set=682KiB` (build 37) to `set=457KiB` (build 39) in the boot log, and the four burrows still hit their promoted anchors (`4 anchors, 4 hit / 0 MISS`), so the animals land in the same real holes REEF-07 measured.\n"
+      "WHAT I FOUND AND CHANGED MYSELF: the plan recommended the big shadow cell for the burrow mark. Measured against the 1:1 eel it is wrong twice over. Its 196 px width cannot fit the colony's own 162 px burrow spacing, so four marks merge into one dark band across the seabed - the open sand between burrows loses 39% of its brightness, and 49% of that sand row goes near-black against 3% with no marks at all. And its darkest level is what the runtime reserves for fish touching the sand. The small cell fits the spacing and stays on the mouth (gap sand -5%), so that is the shipped byte now; the strength question below is about it.\n"
+      "WHAT TO CHECK: panel 1 vs 2 is the art fix - the same eel, same burrow, and the left one is the blur. Panels 2-5 are the mark: the rejected big row, then the shipped small row at its three sensible levels. The bottom strip is what a close-up hides: two burrows and the open sand between them.\n"
+      "WHAT THE SIM CANNOT PROVE: it is not the TV - no bitmap-heap pressure, no device scaler, and spawns are unseeded, so each run shows a different population and extension state. The frames are for shape and look; the memory and anchor claims come from the runtime's own log lines.\n"
+      "YOUR CALL: 'eels on' to flip the flag (it ships in the next build, never retroactively), or 'keep parked' and the lane stays closed. If on: 'mark OK' for the shipped small[0], 'softer' for small[1], 'faintest' for small[2], or 'no mark' to drop it - all four are the same resident asset, so none of them costs a byte.",
+     "shots/LIFE01/LIFE01-scale-before-after.png shots/LIFE01/LIFE01-day-39-small0.png shots/LIFE01/LIFE01-day-old.png shots/LIFE01/LIFE01-night-new.png",
+     "docs/stories/creatures.md LIFE-01, docs/stories/life-runtime-promo-plan.md option (i), docs/APPROVALS.md row 22"),
+     ("depth-tint-39", "DEPTH TINT — mid and far fish now sit in the water (v0.25.39, nothing else changes)",
       "WHAT CHANGES ON TV: Fish that swim in the middle and back of the tank pick up a slight blue-green water cast and lose a little red, the way they do in a real aquarium. Fish in the front band are untouched by design - that is the control you can judge against. Nothing about behaviour, speed or size changes; it is colour only, and it is subtle on purpose.\n"
       "WHAT TO CHECK: The first figure is the honest instrument: the SAME fish, the actual shipped artwork, drawn through the actual shading maths at each depth, day and night. Judge whether the far fish reads as further away without going pale or ghostly, and whether night stays readable. The second figure is what the build looks like full-tank; its fish differ from any other run (the simulator does not spawn the same two fish twice), so use it for atmosphere, not for comparison.\n"
       "YOUR CALL: Reply 'tint OK' to ship these values, or 'softer' / 'harder' - name the bucket and what you want (for example 'far red too low' or 'mid too subtle'). Night legibility is the thing I would look at hardest.",
       "shots/ROKU06/ROKU06-TINT-PREDICTED.png shots/ROKU06/ROKU06-TINT-CONTEXT.png",
       "docs/DECISION-LOG.md 2026-11-24 depth tint, docs/stories/roku-runtime.md ROKU-06"),
-    ("pkg-37-pending", "DEPLOY v0.25.37 — turn-art memory fix + depth tint (bundled)",
+    ("pkg-39-pending", "DEPLOY v0.25.39 — turn-art memory fix + depth tint (bundled; garden eels still OFF)",
       "WHAT CHANGES ON TV: Two things, one build. (1) The depth tint from the card above - mid and far fish sit into the water. (2) Nothing you can see: lazy turn art is now counted inside the channel's 40 MiB fish-art budget and freed when a species retires, instead of quietly piling up for the whole session. That protects the same bitmap-heap wall that caused the daytime wake-failure loop back in v0.25.29.\n"
       "WHAT TO CHECK: The depth tint has its own verdict (VERIFY-15, card above) - answer that first. For the memory fix there is no frame to judge; the chart below IS the evidence: in a simulated run with the budget forced down to 6 MiB, the turn-art counters step down at every retirement and reach exactly 0 KiB once everything is evicted, then climb again as species re-wake. On the TV, the ordinary health check only: about 60 fps and fish still turning normally.\n"
-      "YOUR CALL: Reply 'deploy 37' to put this bundled build on the TV, or 'hold' to keep v0.25.35 running while you sit on either half. Bundling is my recommendation - the memory fix has nothing to look at on its own, so it is nearly free to ride along with a change you do have to judge.",
+      "YOUR CALL: Reply 'deploy 39' to put this bundled build on the TV, or 'hold' to keep v0.25.35 running while you sit on either half. Bundling is my recommendation - the memory fix has nothing to look at on its own, so it is nearly free to ride along with a change you do have to judge. Note this build also carries the LIFE-01 creature fix (eel art no longer upscaled 22%, plus a ground mark at each burrow) - but creaturesEnabled() is still false, so nothing about eels appears on the TV until you give that separate word (VERIFY-17).\n"
+      "WHY THE NUMBER MOVED: this card was v0.25.37. The creature fix changes shipped bytes, so the candidate was renumbered rather than re-labelled - the tint and memory bytes you were shown are identical, and the re-numbering is the project's build-identity law, not a new change to judge.",
       "shots/ROKU05/ROKU05-turn-kib-witness.png",
       "docs/stories/roku-runtime.md ROKU-05 follow-up, docs/DECISION-LOG.md 2026-11-24 turn-art accounting + depth tint"),
     ("pkg-35-pending", "DEPLOY v0.25.35 — Raked-sand foreground floor (eels still OFF)",
@@ -479,7 +489,15 @@ VERIFY = [
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
             "(achilles) — keep that rung, or ship pitch + hardbank only.",
              "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
-    {"vid": "V-15", "short": "depth tint OK?", "card": "depth-tint-37", "status": "open",
+    {"vid": "V-17", "short": "eels on? mark strength?", "card": "creatures-39", "status": "open",
+     "unblocks": ["LIFE-01"], "stories": ["LIFE-01"],
+     "title": "Turn the garden-eel colony on (creaturesEnabled -> true), and pick the burrow-mark level",
+     "ask": "WHAT THE FLAG DOES: it is the last byte between the promoted eel art and your TV. Everything else on this story is signed already - the sheet (2026-11-21), the display size (2026-11-22, ACCEPT), and the raked sand it sits in (v0.25.35). The runtime spawns at the four promoted burrows and the colony cap is 4 members.\n"
+            "WHAT I WITNESSED, FLAG ON, IN A /tmp COPY (the tree keeps the flag false): the build boots clean and the eels appear at all four burrows - `creature art: built garden eel set=457KiB`, four `at burrow x374/536/692/854` prints, and zero `no bitmap memory`, zero `no burrow mark`, zero page errors. At night the colony retracts into its holes and nothing new spawns after dusk (the transition run's last spawn was 35 s before the light bucket flipped). The art-set fix also cut the eels' footprint from 682 KiB to 457 KiB.\n"
+            "WHAT I CHANGED ON MY OWN CALL: the plan's burrow mark used the big shadow cell. Against the 1:1 eel that is a defect, not a taste call - a 196 px mark on burrows 162 px apart merges into one dark band along the seabed (measured: open sand between burrows -39% brightness, 49% of that row near-black vs 3% unmarked). I switched it to the small cell, which fits the spacing (gap -5%) and keeps the collar on the mouth. Strength is still your word: small[0] ships now, small[1] and small[2] are softer, or no mark at all.\n"
+            "LIMITS, STATED: the simulator is not the TV. No bitmap-heap pressure, no hardware scaler, and spawns are unseeded so every run differs. A hold is cheap - parked costs nothing.\n"
+            "YOUR CALL: reply 'eels on' (with 'mark OK' / 'softer' / 'faintest' / 'no mark') to have the flag flipped in the next build and witnessed on the device per the runbook, or 'keep parked' to leave this closed and logged."},
+    {"vid": "V-15", "short": "depth tint OK?", "card": "depth-tint-39", "status": "open",
      "unblocks": ["ROKU-06"], "stories": ["ROKU-06"],
      "title": "Depth tint on mid and far fish: right, softer, or harder",
      "ask": "WHAT CHANGES ON TV: Fish swimming in the middle and back of the tank take on a slight water cast and lose a little red; front-band fish are deliberately untouched so you have a control.\n"
@@ -502,13 +520,13 @@ VERIFY = [
              "YOUR CALL: 'intended' (they are burrow or crevice mouths - leave them, I log the ruling and close the "
              "question), or 'holes' - and if holes, name the fix you prefer: put a floor under the contact shadow so "
              "no reef-base pixel is fully black, or let them read deliberately as openings (dark but with a lit rim). "
-             "Either way it is art work on the reef bake: a separate slice, and it does not touch build 37."},
-     {"vid": "V-14", "short": "deploy 37 (bundled)?", "card": "pkg-37-pending", "status": "open",
+             "Either way it is art work on the reef bake: a separate slice, and it does not touch build 39."},
+     {"vid": "V-14", "short": "deploy 39 (bundled)?", "card": "pkg-39-pending", "status": "open",
      "unblocks": ["ROKU-05", "LIB-01"], "stories": ["ROKU-05", "LIB-01"],
-     "title": "Deploy v0.25.37 - the bundled build (turn-art memory fix + depth tint)",
+     "title": "Deploy v0.25.39 - the bundled build (turn-art memory fix + depth tint)",
      "ask": "WHAT IS IN IT: The invisible half is the turn-art memory fix - lazy turn sheets are now counted in the 40 MiB fish-art budget and freed when a species retires, instead of piling up for the whole session (it protects the same bitmap-heap wall behind the v0.25.29 wake-failure loop). The visible half is the depth tint, which has its own verdict above (VERIFY-15).\n"
             "WHAT TO CHECK: Nothing to eyeball for the memory fix - the chart below is the witness (a 382-second simulated run with the budget forced to 6 MiB so retirements had to happen; the counters reach exactly 0 KiB, then re-climb as species wake). On the TV: about 60 fps and fish still turning normally.\n"
-            "YOUR CALL: Reply 'deploy 37' to put the bundled build on the TV, or 'hold' to leave v0.25.35 running. Answer VERIFY-15 first - if the tint needs another pass, holding is cheaper."},
+            "YOUR CALL: Reply 'deploy 39' to put the bundled build on the TV, or 'hold' to leave v0.25.35 running. Answer VERIFY-15 first - if the tint needs another pass, holding is cheaper. The garden-eel work in this build is invisible (the flag is still false), so it does not change what you would see on the TV; the eel decision is VERIFY-17."},
     {"vid": "V-13", "short": "queen eyes OK?", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "signed",
      "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
      "ask": "Watch the queen angelfish turn toward camera on v0.25.34: CLEAN (cyclops gone) or STILL FUSED.",
@@ -621,6 +639,10 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "LIFE01-scale-before-after.png": "The garden-eel verdict. Top row: the same burrow (x374) in five builds, each panel that build's most-extended frame of that eel, at 2x with no smoothing. Left is build 37, where the near depth value upscaled the signed sheet to 87x251 - the eel is bigger and softer. The four panels after it are the 1:1 art, differing only in the ground mark: the rejected big cell, then the small cell at levels 0/1/2. The numbers under each panel are measured darkening of the sand at the burrow and, more importantly, in the gap between burrows. Bottom strip: two adjacent burrows and the open sand between them, 1x, which is where the big-cell stripe shows.",
+    "LIFE01-day-39-small0.png": "Build 39 flag-on, full tank, day: the colony at its burrows with the shipped small-cell mark. Spawns are unseeded, so the population in this frame is not the population in any other capture.",
+    "LIFE01-day-old.png": "Build 37 flag-on, full tank, day, same rig. For atmosphere comparison only - different animals, different poses.",
+    "LIFE01-night-new.png": "Night, flag on: the colony retracts and the burrows stay marked. What to look for is that no eel is standing above a hole in the dark.",
     "REEFBASE-void-probe.png": "The reef base in the day frame, with every dark pocket outlined. Yellow marks the class that holds NO light at all (at least 15% of their pixels below luma 25, which no bounce-lit shadow reaches); the six outlined in cyan are ordinary soft shading and are not in question. Below the frame: the two worst at 4x with no smoothing. Judge whether those black pockets read as burrow or crevice openings you would expect, or as a hole punched in the sand.",
     "ROKU06-TINT-PREDICTED.png": "Judge this one. The same fish - the real shipped artwork - drawn through the channel's actual shading maths at each depth, over the real day and night water colours. Near is the control (unchanged); mid and far carry the new tint. Red comes down, blue stays, and the day/night dimming applies equally to all three, so depth cannot compound with night.",
     "ROKU06-TINT-CONTEXT.png": "The candidate build running full-tank, day and night, for atmosphere only. The fish differ from every other capture - the simulator spawns unseeded - so this is not a before/after. The numbers below it are the measured shift across whole fish populations, with an open-water control showing the backdrop itself did not move.",

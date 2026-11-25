@@ -15,16 +15,20 @@
   A/B (spawns are unseeded): `tools/webgl/shots/ROKU06/ROKU06-TINT-PREDICTED.png`
   (exact maths on real sheet pixels) + `ROKU06-TINT-CONTEXT.png` (full tank +
   measured population chroma with an open-water control). Gate 17/17; verdict
-  **VERIFY-15** open, deploy word **VERIFY-14** re-worded to the bundled build 37.
+  **VERIFY-15** open, deploy word **VERIFY-14** re-worded to the bundled build 39
+  (37 → 38 → 39: each renumbering was forced by shipped bytes, see LIFE-01 below).
   Record: DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-06.
 - **ROKU-05 FOLLOW-UP CLOSED 2026-11-24 (lane complete, deploy gated):** lazy turn
   art is now charged into the 40 MiB fish-art budget and evicted with its species
   (`turnArtBytes()` feeds `fishArtBytes()`/`artTotalBytes()`; `dropArtSet()` frees
   both turn tables, keeping `invalid` no-art markers). Witness: forced 6 MiB budget,
   303 retirements, counters reach exactly 0/0 KiB at t=145-155 s. First packaged as
-  v0.25.36 (`404d1e81`), then **renumbered into the bundled v0.25.37** (`e183f7c0`)
-  when the depth tint changed the bytes — ROKU-01 gate 17/17 on both. `VERIFY-14`
-  (deploy word for the bundle) + `VERIFY-15` (tint look) open. Full record:
+  v0.25.36 (`404d1e81`), **renumbered into the bundled v0.25.37** (`e183f7c0`) when
+  the depth tint changed the bytes, then **into v0.25.39** (`ad2395ef6daadb…`,
+  18,186,580 B) when the LIFE-01 creature fix changed them — ROKU-01 gate 17/17 on all
+  three, zip re-produced byte-identically by an independent package run. Tint and memory
+  bytes are unchanged across 37/38/39, so `VERIFY-15` is unaffected by the renumber.
+  `VERIFY-14` (deploy word for the bundle) + `VERIFY-15` (tint look) open. Full record:
   DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-05.
 - **BAKE-05 HALF-1 (DIMENSIONS) SHIPPED 2026-11-24 — tooling only, zero channel
   bytes:** `manifest_emit.py` now regenerates `swim.FRAME` (25 entries) and
@@ -37,7 +41,19 @@
   classes + an aborted emit on a fake cell; `main.js`/`fish_cfg.py` measured
   non-dimension or circular and were left hand-kept. Gate 17/17, zip **unchanged**
   `e183f7c0`. Record: DECISION-LOG 2026-11-24 (later), `docs/stories/bake-pipeline.md`.
-- **NEXT:** the two human words (VERIFY-15 tint look, VERIFY-14 bundled deploy).
+- **LIFE-01 (garden eels) CODE COMPLETE 2026-11-25, flag still false:** the 1.22
+  upscale of the signed 71×206 sheet is gone (art is 1:1, law parsed back out of the
+  runtime by `creature_scale()` + `creature_gate.py` check 4, both proved to convict);
+  anchors re-proven `4 hit / 0 MISS` at 1.00 so `images/creatures/manifest.json` never
+  moved; art set 682 → 457 KiB measured in-boot. The PROMO burrow mark shipped on the
+  **small** cell after measurement showed the plan's big cell (196 px) cannot fit the
+  colony's 162 px burrow spacing and bleeds into one dark band (gap sand −39% vs −5%;
+  near-black 49% vs 3%). Flag-on /tmp witness: `set=457KiB`, spawns at x374/536/692/854,
+  zero `no burrow mark`/`no bitmap memory`/page errors, no spawn after dusk. Frames +
+  numbers: `tools/webgl/shots/LIFE01/` (hub `creatures-39`). **`VERIFY-17`** asks the
+  flag word and the mark level.
+- **NEXT:** the three human words (VERIFY-15 tint look, VERIFY-14 bundled deploy 39,
+  VERIFY-17 eels on + mark level).
   Unblocked autonomous candidates: **LIFE-01** creature depth — one plan-gated fix
   at `source/main.brs:1689` (`bk = ctx.buckets[0]` forces `near` scale 1.22 on
   creatures; the cited `:1658-1672` block is stale story context) plus the coupled

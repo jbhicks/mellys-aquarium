@@ -31,15 +31,18 @@ a species-specific exception is considered.
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/DECISION-LOG.md` through the
 2026-11-24 verdict/palette/hygiene rounds, and commits through `d11da18`.
 Device is **v0.25.35** live + runtime-witnessed (`1342dd46`, `VERIFY-12` executed
-2026-11-24); **v0.25.37** — the bundled build: ROKU-05 turn-art budget/eviction fix
-+ ROKU-06 depth-bucket tint — is deterministic-packaged (`e183f7c0`) with
-`VERIFY-14` (deploy word) and `VERIFY-15` (tint look) open. Live human sign-offs
+2026-11-24); **v0.25.39** — the same bundled candidate (ROKU-05 turn-art
+budget/eviction fix + ROKU-06 depth-bucket tint) plus the LIFE-01 creature fix
+(eel art 1:1 + burrow mark, flag still false) — deterministic-packaged (`ad2395ef`,
+18,186,580 B) with `VERIFY-14` (deploy word), `VERIFY-15` (tint look) and
+`VERIFY-17` (eels on? mark strength?) open. 37 → 38 → 39 are renumberings forced by
+shipped-byte changes, never re-labels; the tint and memory bytes never changed. Live human sign-offs
 live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
 | **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
-| **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo prep (fix `near.scale` 1.22× upscale before enabling) | Deployed; `LIFE-RUNTIME-PROMO` (flag flip) is the separate open gate |
+| **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-tang posture batch (bar-law pick + `roCompositor` VRAM/pitch architecture) | In progress (`VERIFY-11` RELEASED 11-24) |
 | **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced 2026-11-24 (manifest -> `fish_art_table.brs` + `swim.FRAME` + `make_sheets.TARGET_W`, C8 drift law, 12 stale FRAME values corrected); behavioural metadata (studio/catalog/gait/sculpt tuning) still hand-kept | Half-1 dimensions DONE; behavioural half = separate plan-gated slice |
@@ -89,7 +92,7 @@ change both in the same commit.
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
-| LIFE-01 | M3 | In progress — art + substrate promoted (11-24); runtime promo word open, deploy 35 (V-12) first | 10, 11 | Garden-eel colony without ground-plate artifacts |
+| LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |
