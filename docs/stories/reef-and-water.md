@@ -520,6 +520,13 @@ sat in the rock band; hue outliers are angle artifacts on near-achromatic
 bodies). The full documented re-bake stays rejected: 3 red laws, reference
 only.
 
+**Open question raised 2026-11-24 (VERIFY-16, hub card `reefbase-voids`):** the
+L1 law capped the seam *step*, never the *floor*, so three reef-base pockets that
+hold no light at all (59.5% / 34.3% / 19.1% of pixels below luma 25; worst 68.6%
+under the surrounding sand) sit outside every law on record. Ruling asked: intended
+openings, or fix the contact-shadow floor. Evidence
+`tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`, DECISION-LOG 2026-11-24.
+
 Original measured levers, in priority order:
 
 1. **Contact grounding audit** — the C3 law proves footprints exist in the

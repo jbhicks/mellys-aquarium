@@ -5386,3 +5386,24 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   tuning, gait styles, sculpt params) stays hand-kept in four places; closing that
   needs the studio and `fish_catalog.brs` to *consume* generated output — a
   pipeline inversion, so it is its own plan-gated slice, not a follow-up emit.
+
+## 2026-11-24 (later) — reef-base dark patches: measured class split, opened as VERIFY-16
+
+- **Not a regression, never ruled:** the dark elliptical patches along the reef base
+  are in the bytes running on the TV (v0.25.35). They surfaced while shooting the
+  ROKU-06 tint frames and have now been given a number instead of staying prose
+  (VERIFY-16, card `reefbase-voids`).
+- **Measurement (probe `/tmp/opencode/reefbase/probe.py`, figure
+  `tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`):** on the day frame's
+  reef-wall region, a local-contrast detector finds 9 dark blobs. Split by whether
+  the pixels hold *any* light: 6 are soft shading (0-3.3% of pixels below luma 25),
+  **3 are the void class — 59.5%, 34.3% and 19.1% near-black**, worst one sitting
+  68.6% below the brightness of the surrounding sand. A bounce-lit contact shadow
+  cannot reach zero; the eye reads the black pocket above the frame's brightest
+  caustic pool as a hole.
+- **Why our gates missed it:** REEF-06e L1 capped the seam **step** where rock
+  meets sand (wall p90 +23.7 -> +14.3, b01 seam +0.83 vs the +3.0 law) and the
+  witness law fixes shadow *depth* at ~9.5%. Neither measures a **floor**, so fully
+  black pockets under a rock foot are outside every existing law. That is the gap
+  the verdict decides how to close (cap the floor, or make the openings explicit
+  with a lit rim); it is reef-bake art work, so it does not touch build 37.

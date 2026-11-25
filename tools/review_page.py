@@ -171,6 +171,26 @@ CURATED = [
       "violet ceiling kept — the 'all compatible at once' look incl. the hazier daylight-wash trade. Not shot, by design (README): delta1+delta5 together (confounds per-delta verdicts). APPLIED 2026-11-24 (VERIFY-09 word): deltas 2-5 in tree — lattice-v2 (i<5, cx 0.31+0.098fi, falloff 0.9-0.13fi) + amp 0.108 + sand 0xf7ddbe + fog quad 0x6e98ad with uMid==uLow==fog==bg all four moved (seamless-horizon law); uTop violet KEPT (delta 1 declined). Constants assert-verified against the AB3 candidate regexes byte-exact; check_all 14/14. AB3 honest costs recorded: fleet pigment -20..45% paler (identity survives; yellow tang luma margin +26.9->-2.5 rides on hue alone); breath: 1-3 strong columns any instant, never 4-5 — the busy-shaft look is a breath-law question, not lattice. POST-APPLY WITNESS RE-BASELINE (2026-11-24, shots/PALETTE-POST/): applied tree == judged bytes — 98.66% pixels byte-identical to the AB3 candidate frame, speck-masked max delta 2/255; seam top step IMPROVED +6.7->+5.7; dapple rhythm identical (2.1/2.0/2.1%), caustics audit all-laws green on the new rig; the one wrong-way mover stays logged: seabed-row step +0.8->+3.1 (2.7x under the +8.6 gate, fish-position sensitive).",
       "shots/PALETTE-AB3/PALETTE-AB3-LEGIBILITY-ship-vs-combo.png shots/PALETTE-AB3/PALETTE-AB3-BREATH-cand.gif shots/PALETTE-AB3/PALETTE-AB3-BREATH-ship.gif shots/PALETTE-AB2/PALETTE-AB2-d1-topband2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-d5-seabed2x-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-shafts-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-combo-full-PAIR.png shots/PALETTE-AB2/PALETTE-AB2-lat-full-PAIR.png shots/PALETTE-AB2/README.md",
       "shots/PALETTE-AB/README.md shots/lane-reports/PALETTE-COMPARE.md docs/DECISION-LOG.md palette entries"),
+    ("reefbase-voids", "REEF BASE: three dark patches that hold NO light - intended openings, or holes in the sand?",
+       "WHAT YOU ARE LOOKING AT: the day frame's reef base, with every dark pocket outlined. Nothing here is new - "
+       "these pixels are in the build on the TV now (v0.25.35); it came up while shooting the depth-tint frames, and "
+       "nobody has ever ruled on them, so they are logged as a question rather than a defect.\n"
+       "WHAT I MEASURED: a real contact shadow still holds bounce light, so I classified every patch by whether any of "
+       "its pixels are simply black (luma below 25). Six of the nine are ordinary soft shading - 0 to 3% near-black. "
+       "Three are not: 59%, 34% and 19% of their pixels are solid black, and the worst sits 69% below the brightness of "
+       "the sand around it. The two zooms are the worst offenders at 4x with no smoothing, so you can see there is no "
+       "detail hiding in there.\n"
+       "WHY IT MIGHT BE WRONG: our own laws say painted light tapers to zero AT the seabed line, and the fish-shadow "
+       "reference depth on record is about 9.5% - nothing in a lit tank should be at zero. The grounding pass "
+       "(REEF-06e L1) capped the brightness STEP where rock meets sand but never measured the FLOOR, so a fully black "
+       "pocket slipped through that gate. And each of the three sits right above the brightest caustic pool in the "
+       "frame, which is exactly the contrast that reads as a hole rather than a shadow.\n"
+       "YOUR CALL: 'intended' if these are burrow or crevice mouths - I will log the ruling and stop asking. Or "
+       "'holes', and pick the direction: give the contact shadow a floor so no reef-base pixel is fully black, or lean "
+       "into it and let them read as real openings with a lit rim. Both are reef-bake art work, so it is its own slice "
+       "either way, and build 37 is unaffected.",
+       "shots/REEFBASE/REEFBASE-void-probe.png",
+       "docs/stories/reef-and-water.md REEF-06e L1 grounding ruling, docs/CURRENT-STATE.md standing open items"),
     ("depth-tint-37", "DEPTH TINT — mid and far fish now sit in the water (v0.25.37, nothing else changes)",
       "WHAT CHANGES ON TV: Fish that swim in the middle and back of the tank pick up a slight blue-green water cast and lose a little red, the way they do in a real aquarium. Fish in the front band are untouched by design - that is the control you can judge against. Nothing about behaviour, speed or size changes; it is colour only, and it is subtle on purpose.\n"
       "WHAT TO CHECK: The first figure is the honest instrument: the SAME fish, the actual shipped artwork, drawn through the actual shading maths at each depth, day and night. Judge whether the far fish reads as further away without going pale or ghostly, and whether night stays readable. The second figure is what the build looks like full-tank; its fish differ from any other run (the simulator does not spawn the same two fish twice), so use it for atmosphere, not for comparison.\n"
@@ -465,7 +485,25 @@ VERIFY = [
      "ask": "WHAT CHANGES ON TV: Fish swimming in the middle and back of the tank take on a slight water cast and lose a little red; front-band fish are deliberately untouched so you have a control.\n"
             "WHAT TO CHECK: The first figure is the instrument to judge - the SAME fish (real shipped artwork) drawn through the real shading maths at each depth, day and night. The far fish should read as further away, not pale or ghostly, and night must stay readable. The second figure is the full tank for atmosphere only; the simulator never spawns the same two fish twice, so it cannot be a before/after.\n"
             "YOUR CALL: 'tint OK' to ship these values as tuned, or 'softer' / 'harder' naming the bucket and the fault (for example 'far red too low', 'mid too subtle'). Night legibility is the risk I would look at hardest."},
-    {"vid": "V-14", "short": "deploy 37 (bundled)?", "card": "pkg-37-pending", "status": "open",
+    {"vid": "V-16", "short": "reef-base dark patches: intended or holes?", "card": "reefbase-voids", "status": "open",
+      "unblocks": ["REEF-06e"], "stories": ["REEF-06e"],
+      "title": "The near-black patches along the reef base: shadow, burrow, or a hole in the sand",
+      "ask": "WHAT YOU ARE LOOKING AT: this is NOT new and NOT a regression - the same pixels are in the build "
+             "running on the TV right now (v0.25.35). It surfaced while I was shooting the depth-tint frames.\n"
+             "WHAT I MEASURED: I split every dark patch along the reef base into two classes by whether the pixels "
+             "hold any light at all. Six of nine are ordinary soft shading (0-3% near-black). THREE are not: they "
+             "hold solid black - 59%, 34% and 19% of their pixels are below luma 25, and the worst is 69% darker than "
+             "the sand around it. A real contact shadow keeps bounce light; these do not.\n"
+             "WHY IT MIGHT BE WRONG: the law on record says painted light tapers to zero AT the seabed line, and the "
+             "fish-shadow reference depth is ~9.5%. REEF-06e L1 capped the seam STEP where rock meets sand but never "
+             "measured the FLOOR, so a fully black pocket under a rock foot passed that gate unseen. Each of the three "
+             "also sits directly above the brightest caustic pool in the frame, and that contrast is what makes the "
+             "eye read 'hole' rather than 'shadow'.\n"
+             "YOUR CALL: 'intended' (they are burrow or crevice mouths - leave them, I log the ruling and close the "
+             "question), or 'holes' - and if holes, name the fix you prefer: put a floor under the contact shadow so "
+             "no reef-base pixel is fully black, or let them read deliberately as openings (dark but with a lit rim). "
+             "Either way it is art work on the reef bake: a separate slice, and it does not touch build 37."},
+     {"vid": "V-14", "short": "deploy 37 (bundled)?", "card": "pkg-37-pending", "status": "open",
      "unblocks": ["ROKU-05", "LIB-01"], "stories": ["ROKU-05", "LIB-01"],
      "title": "Deploy v0.25.37 - the bundled build (turn-art memory fix + depth tint)",
      "ask": "WHAT IS IN IT: The invisible half is the turn-art memory fix - lazy turn sheets are now counted in the 40 MiB fish-art budget and freed when a species retires, instead of piling up for the whole session (it protects the same bitmap-heap wall behind the v0.25.29 wake-failure loop). The visible half is the depth tint, which has its own verdict above (VERIFY-15).\n"
@@ -583,6 +621,7 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "REEFBASE-void-probe.png": "The reef base in the day frame, with every dark pocket outlined. Yellow marks the class that holds NO light at all (at least 15% of their pixels below luma 25, which no bounce-lit shadow reaches); the six outlined in cyan are ordinary soft shading and are not in question. Below the frame: the two worst at 4x with no smoothing. Judge whether those black pockets read as burrow or crevice openings you would expect, or as a hole punched in the sand.",
     "ROKU06-TINT-PREDICTED.png": "Judge this one. The same fish - the real shipped artwork - drawn through the channel's actual shading maths at each depth, over the real day and night water colours. Near is the control (unchanged); mid and far carry the new tint. Red comes down, blue stays, and the day/night dimming applies equally to all three, so depth cannot compound with night.",
     "ROKU06-TINT-CONTEXT.png": "The candidate build running full-tank, day and night, for atmosphere only. The fish differ from every other capture - the simulator spawns unseeded - so this is not a before/after. The numbers below it are the measured shift across whole fish populations, with an open-water control showing the backdrop itself did not move.",
     "ROKU05-turn-kib-witness.png": "Memory witness, not a picture of the tank: turn-art bytes held (top) and graceful retirements (bottom) over a 382 s simulated run with the budget forced to 6 MiB. Both byte counters reach exactly 0 KiB at 145-155 s, then climb again as species re-wake.",
