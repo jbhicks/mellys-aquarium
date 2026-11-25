@@ -45,7 +45,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 
 
 def studio_glb_map():
-    """The renderer's OWN id -> GLB table (const GLB in tools/webgl/main.js).
+    """The renderer's OWN id -> GLB table (const GLB in tools/webgl/fish.js since 2026-11-25, main.js before).
 
     THE FILENAME LAW (2026-11-12): the topology probe must grade the file the
     studio actually loads, not the file a fuzzy stem search finds first. When
@@ -57,7 +57,10 @@ def studio_glb_map():
     but a studio-mapped stem must never fall through to a retired generation.
     """
     try:
-        src = open(os.path.join(ROOT, 'tools', 'webgl', 'main.js'), encoding='utf-8').read()
+        # SPECIES / GLB moved verbatim into fish.js (2026-11-25). Concatenate so a table that stays in
+        # main.js still parses (fish_axis_probe.fleet / manifest_build.studio_tables precedent).
+        src = (open(os.path.join(ROOT, 'tools', 'webgl', 'main.js'), encoding='utf-8').read()
+               + '\n' + open(os.path.join(ROOT, 'tools', 'webgl', 'fish.js'), encoding='utf-8').read())
     except OSError:
         return {}
     blk = re.search(r'const GLB = \{(.*?)\n\};', src, re.S)

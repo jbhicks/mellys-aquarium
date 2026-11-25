@@ -52,11 +52,16 @@ from fish_topology_probe import (accessor, is_raw_sculpt, parse_glb,  # noqa: E4
                                  studio_glb_map)
 
 MAIN_JS = os.path.join(ROOT, 'tools', 'webgl', 'main.js')
+FISH_JS = os.path.join(ROOT, 'tools', 'webgl', 'fish.js')
+FISH_SHADER_JS = os.path.join(ROOT, 'tools', 'webgl', 'fish-shader.js')
 
 
 def spec_flips():
-    """id -> flip bool, read from the live FLEET registry rows in main.js."""
-    txt = open(MAIN_JS, encoding='utf-8').read()
+    """id -> flip bool, read from the live FLEET registry rows in fish.js.
+
+    SPECIES moved verbatim into fish.js (2026-11-25); concatenate main.js first so a row that stays there
+    still parses (fish_axis_probe.fleet / manifest_build.studio_tables precedent)."""
+    txt = open(MAIN_JS, encoding='utf-8').read() + '\n' + open(FISH_JS, encoding='utf-8').read()
     out = {}
     for m in re.finditer(r"\{ id: '(\w+)'[^}]*\}", txt):
         out[m.group(1)] = 1 if 'flip: true' in m.group(0) else 0
@@ -64,11 +69,12 @@ def spec_flips():
 
 
 def wave_law():
-    """The x-wave/flutter constants PARSED from the live shader in main.js.
+    """The x-wave/flutter constants PARSED from the live shader in fish-shader.js
+    (the amp/lag law text moved out of main.js with the 2026-11-25 shader carve).
 
     Never hand-copied (the exec-the-gate lesson from the tone campaign): if
     the law text moves, this aborts instead of measuring a dead expression."""
-    txt = open(MAIN_JS, encoding='utf-8').read()
+    txt = open(FISH_SHADER_JS, encoding='utf-8').read()
     pats = {
         'amp': r'float amp = ([\d.]+) \* uAmp \* pow\(clamp\(\(s - ([\d.]+)\) / ([\d.]+), 0\.0, 1\.0\), ([\d.]+)\) \* uLen',
         'lag': r'float lag = ([\d.]+) \* pow\(clamp\(\(s - ([\d.]+)\) / ([\d.]+), 0\.0, 1\.0\), ([\d.]+)\)',
@@ -80,7 +86,7 @@ def wave_law():
     for key, pat in pats.items():
         m = re.search(pat, txt)
         if not m:
-            sys.exit('WAVE LAW MOVED in main.js (%s pattern not found) - '
+            sys.exit('WAVE LAW MOVED in fish-shader.js (%s pattern not found) - '
                      're-derive this instrument before trusting any number' % key)
         out[key] = [float(v) for v in m.groups()]
     return out

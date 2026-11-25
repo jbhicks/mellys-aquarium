@@ -72,6 +72,10 @@ thick-rays are the honest axis.
   in main.js first (single source of truth, same law as the axis probe reading
   the flip flags); the models/ fallback survives only for stems the map does
   not name. A gate verdict against an unloaded file is no verdict at all.
+   NOTE 2026-11-25: `SPECIES`/`GLB` moved verbatim to `fish.js` and the amp/lag
+   wave law to `fish-shader.js`; the file-side parsers (this probe, the
+   articulation audit, the axis probe) concatenate main.js+fish.js and read the
+   law from fish-shader.js — same regexes, no law changed.
 - THE MAP HAS TWO KEYS AND RAW IS A CLASS, NOT A FAULT (same round). Butterfly
   FAILED the first cut of that fix twice over: (1) the gate passes SPECIES IDs
   and the GLB map is keyed by GLB NAME - id `butterfly` is loaded as
