@@ -1,4 +1,4 @@
-"""Studio asset audit - every asset URL declared in main.js must exist on disk.
+"""Studio asset audit - every asset URL declared in main.js or fish.js must exist on disk.
 
 WHY. The 2026-11-15 machine transfer left three species skins out of the shared
 artifact bundle. The studio 404'd them and kept rendering: convict_tang,
@@ -8,7 +8,8 @@ The law: a declared asset that cannot be served is a missing asset, whether or
 not the page notices.
 
 Checks:
-  * every absolute '/tools/...' or '/images/...' URL in main.js (skins, scenery);
+  * every absolute '/tools/...' or '/images/...' URL in main.js + fish.js
+    (skins, scenery, fish GLBs);
   * every CORAL_SCANS `file:` path under assets/reef/coral/.
 
 Usage: python tools/webgl/pilot/studio_asset_audit.py [--json]
@@ -22,9 +23,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 MAIN = os.path.join(ROOT, "tools", "webgl", "main.js")
+FISH = os.path.join(ROOT, "tools", "webgl", "fish.js")
 CORAL = os.path.join(ROOT, "tools", "webgl", "assets", "reef", "coral")
 
-src = open(MAIN, encoding="utf8").read()
+# SPECIES / GLB / BAKE_GLB moved verbatim into fish.js (2026-11-25). Concatenate
+# so fish assets stay visible to this audit (fish_axis_probe.fleet precedent).
+src = open(MAIN, encoding="utf8").read() + "\n" + open(FISH, encoding="utf8").read()
 urls = sorted(set(re.findall(r"'((?:/tools|/images)[^']+\.(?:png|glb|gltf|jpg))'", src)))
 coral = sorted(set(re.findall(r"file:\s*'([^']+\.glb)'", src)))
 
