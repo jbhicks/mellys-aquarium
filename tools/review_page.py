@@ -200,7 +200,11 @@ CURATED = [
        "YOUR CALL: 'intended' if these are burrow or crevice mouths - I will log the ruling and stop asking. Or "
        "'holes', and pick the direction: give the contact shadow a floor so no reef-base pixel is fully black, or lean "
        "into it and let them read as real openings with a lit rim. Both are reef-bake art work, so it is its own slice "
-       "either way, and build 39 is unaffected.",
+       "either way, and build 39 is unaffected.\n"
+       "VERDICT RECEIVED 2026-11-25 (human word: 'Lift shadow floor'): HOLES, floor direction - the patches are "
+       "too dark; raise the darkest shadow floor while preserving natural overhang and contact shading. Not intended "
+       "openings, and the lit-rim route is declined. The fix itself is the REEF-06e follow-up reef-bake lane: no "
+       "reef bytes changed and nothing deployed by this verdict.",
        "shots/REEFBASE/REEFBASE-void-probe.png",
        "docs/stories/reef-and-water.md REEF-06e L1 grounding ruling, docs/CURRENT-STATE.md standing open items"),
     ("creatures-39", "GARDEN EELS — art is now 1:1 and every burrow gets a ground mark: flip them on, and pick the mark's strength (v0.25.39, still OFF on the TV)",
@@ -220,9 +224,10 @@ CURATED = [
       "docs/DECISION-LOG.md 2026-11-24 depth tint, docs/stories/roku-runtime.md ROKU-06"),
     ("pkg-39-pending", "DEPLOY v0.25.39 — turn-art memory fix + depth tint (bundled; garden eels still OFF)",
       "WHAT CHANGES ON TV: Two things, one build. (1) The depth tint from the card above - mid and far fish sit into the water. (2) Nothing you can see: lazy turn art is now counted inside the channel's 40 MiB fish-art budget and freed when a species retires, instead of quietly piling up for the whole session. That protects the same bitmap-heap wall that caused the daytime wake-failure loop back in v0.25.29.\n"
-      "WHAT TO CHECK: The depth tint has its own verdict (VERIFY-15, card above) - answer that first. For the memory fix there is no frame to judge; the chart below IS the evidence: in a simulated run with the budget forced down to 6 MiB, the turn-art counters step down at every retirement and reach exactly 0 KiB once everything is evicted, then climb again as species re-wake. On the TV, the ordinary health check only: about 60 fps and fish still turning normally.\n"
+      "WHAT TO CHECK: The depth tint verdict is in: VERIFY-15 TINT OK (human word, 2026-11-25). For the memory fix there is no frame to judge; the chart below IS the evidence: in a simulated run with the budget forced down to 6 MiB, the turn-art counters step down at every retirement and reach exactly 0 KiB once everything is evicted, then climb again as species re-wake. On the TV, the ordinary health check only: about 60 fps and fish still turning normally.\n"
       "YOUR CALL: Reply 'deploy 39' to put this bundled build on the TV, or 'hold' to keep v0.25.35 running while you sit on either half. Bundling is my recommendation - the memory fix has nothing to look at on its own, so it is nearly free to ride along with a change you do have to judge. Note this build also carries the LIFE-01 creature fix (eel art no longer upscaled 22%, plus a ground mark at each burrow) - but creaturesEnabled() is still false, so nothing about eels appears on the TV until you give that separate word (VERIFY-17).\n"
-      "WHY THE NUMBER MOVED: this card was v0.25.37. The creature fix changes shipped bytes, so the candidate was renumbered rather than re-labelled - the tint and memory bytes you were shown are identical, and the re-numbering is the project's build-identity law, not a new change to judge.",
+      "WHY THE NUMBER MOVED: this card was v0.25.37. The creature fix changes shipped bytes, so the candidate was renumbered rather than re-labelled - the tint and memory bytes you were shown are identical, and the re-numbering is the project's build-identity law, not a new change to judge.\n"
+      "DEPLOY WORD RECEIVED + EXECUTED + WITNESSED 2026-11-25 (human word: 'Deploy 39'): v0.25.39 is on Melly's Roku - identity MATCH (zip 18,186,580 B, sha256 ad2395ef6daadbcf…, on-device md5 identical), check_all 18 pass / 0 fail before upload, uptime advancing, fps 56.9-59.9, fish 14-23 with territory/cleaning behaviors, zero error lines, screensaver auto-start with no PowerOff. Garden eels stay OFF: this word does not touch VERIFY-17 (or VERIFY-18/19).",
       "shots/ROKU05/ROKU05-turn-kib-witness.png",
       "docs/stories/roku-runtime.md ROKU-05 follow-up, docs/DECISION-LOG.md 2026-11-24 turn-art accounting + depth tint"),
     ("pkg-35-pending", "DEPLOY v0.25.35 — Raked-sand foreground floor (eels still OFF)",
@@ -521,13 +526,14 @@ VERIFY = [
             "WHAT I CHANGED ON MY OWN CALL: the plan's burrow mark used the big shadow cell. Against the 1:1 eel that is a defect, not a taste call - a 196 px mark on burrows 162 px apart merges into one dark band along the seabed (measured: open sand between burrows -39% brightness, 49% of that row near-black vs 3% unmarked). I switched it to the small cell, which fits the spacing (gap -5%) and keeps the collar on the mouth. Strength is still your word: small[0] ships now, small[1] and small[2] are softer, or no mark at all.\n"
             "LIMITS, STATED: the simulator is not the TV. No bitmap-heap pressure, no hardware scaler, and spawns are unseeded so every run differs. A hold is cheap - parked costs nothing.\n"
             "YOUR CALL: reply 'eels on' (with 'mark OK' / 'softer' / 'faintest' / 'no mark') to have the flag flipped in the next build and witnessed on the device per the runbook, or 'keep parked' to leave this closed and logged."},
-    {"vid": "V-15", "short": "depth tint OK?", "card": "depth-tint-39", "status": "open",
+    {"vid": "V-15", "short": "depth tint OK?", "card": "depth-tint-39", "status": "signed",
      "unblocks": ["ROKU-06"], "stories": ["ROKU-06"],
      "title": "Depth tint on mid and far fish: right, softer, or harder",
      "ask": "WHAT CHANGES ON TV: Fish swimming in the middle and back of the tank take on a slight water cast and lose a little red; front-band fish are deliberately untouched so you have a control.\n"
             "WHAT TO CHECK: The first figure is the instrument to judge - the SAME fish (real shipped artwork) drawn through the real shading maths at each depth, day and night. The far fish should read as further away, not pale or ghostly, and night must stay readable. The second figure is the full tank for atmosphere only; the simulator never spawns the same two fish twice, so it cannot be a before/after.\n"
-            "YOUR CALL: 'tint OK' to ship these values as tuned, or 'softer' / 'harder' naming the bucket and the fault (for example 'far red too low', 'mid too subtle'). Night legibility is the risk I would look at hardest."},
-    {"vid": "V-16", "short": "reef-base dark patches: intended or holes?", "card": "reefbase-voids", "status": "open",
+            "YOUR CALL: 'tint OK' to ship these values as tuned, or 'softer' / 'harder' naming the bucket and the fault (for example 'far red too low', 'mid too subtle'). Night legibility is the risk I would look at hardest.",
+     "signed": "VERDICT 2026-11-25 (human word: 'Pass on VERIFY-15 on my end'): TINT OK — ship as tuned. Mid/far fish read as more distant without pale/ghost wash; night silhouettes and eye/body markings remain legible, and dimming stays consistent with the near control. Full-tank day/night context is clean. Evidence (ROKU06-TINT-PREDICTED.png + ROKU06-TINT-CONTEXT.png) matches the shipped tint values, so no re-shoot is needed."},
+    {"vid": "V-16", "short": "reef-base dark patches: intended or holes?", "card": "reefbase-voids", "status": "signed",
       "unblocks": ["REEF-06e"], "stories": ["REEF-06e"],
       "title": "The near-black patches along the reef base: shadow, burrow, or a hole in the sand",
       "ask": "WHAT YOU ARE LOOKING AT: this is NOT new and NOT a regression - the same pixels are in the build "
@@ -544,13 +550,20 @@ VERIFY = [
              "YOUR CALL: 'intended' (they are burrow or crevice mouths - leave them, I log the ruling and close the "
              "question), or 'holes' - and if holes, name the fix you prefer: put a floor under the contact shadow so "
              "no reef-base pixel is fully black, or let them read deliberately as openings (dark but with a lit rim). "
-             "Either way it is art work on the reef bake: a separate slice, and it does not touch build 39."},
-     {"vid": "V-14", "short": "deploy 39 (bundled)?", "card": "pkg-39-pending", "status": "open",
+             "Either way it is art work on the reef bake: a separate slice, and it does not touch build 39.",
+      "signed": "VERDICT 2026-11-25 (human word: 'Lift shadow floor'). Reviewed the void-probe figure "
+             "(shots/REEFBASE/REEFBASE-void-probe.png) and ruled HOLES, floor direction: the three solid-black "
+             "reef-base patches are too dark — raise the darkest shadow floor while preserving natural "
+             "overhang/contact shading. Not intended openings, and the lit-rim route is declined. Implementation "
+             "is the REEF-06e follow-up reef-bake art lane: this verdict changes no reef bytes and deploys "
+             "nothing; no art fix has shipped yet."},
+     {"vid": "V-14", "short": "deploy 39 (bundled)?", "card": "pkg-39-pending", "status": "signed",
      "unblocks": ["ROKU-05", "LIB-01"], "stories": ["ROKU-05", "LIB-01"],
      "title": "Deploy v0.25.39 - the bundled build (turn-art memory fix + depth tint)",
-     "ask": "WHAT IS IN IT: The invisible half is the turn-art memory fix - lazy turn sheets are now counted in the 40 MiB fish-art budget and freed when a species retires, instead of piling up for the whole session (it protects the same bitmap-heap wall behind the v0.25.29 wake-failure loop). The visible half is the depth tint, which has its own verdict above (VERIFY-15).\n"
+     "ask": "WHAT IS IN IT: The invisible half is the turn-art memory fix - lazy turn sheets are now counted in the 40 MiB fish-art budget and freed when a species retires, instead of piling up for the whole session (it protects the same bitmap-heap wall behind the v0.25.29 wake-failure loop). The visible half is the depth tint, whose verdict is in: VERIFY-15 TINT OK (human word, 2026-11-25).\n"
             "WHAT TO CHECK: Nothing to eyeball for the memory fix - the chart below is the witness (a 382-second simulated run with the budget forced to 6 MiB so retirements had to happen; the counters reach exactly 0 KiB, then re-climb as species wake). On the TV: about 60 fps and fish still turning normally.\n"
-            "YOUR CALL: Reply 'deploy 39' to put the bundled build on the TV, or 'hold' to leave v0.25.35 running. Answer VERIFY-15 first - if the tint needs another pass, holding is cheaper. The garden-eel work in this build is invisible (the flag is still false), so it does not change what you would see on the TV; the eel decision is VERIFY-17."},
+            "YOUR CALL: Reply 'deploy 39' to put the bundled build on the TV, or 'hold' to leave v0.25.35 running. VERIFY-15 came back TINT OK (2026-11-25), so the tint half is no longer holding this word. The garden-eel work in this build is invisible (the flag is still false), so it does not change what you would see on the TV; the eel decision is VERIFY-17.",
+      "signed": "DEPLOYED + WITNESSED 2026-11-25 (human word: 'Deploy 39'). Identity MATCH v0.25.39 — dist/aquarium.zip 18,186,580 B sha256 ad2395ef6daadbcf… installed on Melly's Roku (3830R, OS 16.0.4) with identical on-device md5; check_all 18 pass / 0 fail before upload; verify_deploy --observe=8 exit 0: active app dev/ssvr Aquarium, uptime advancing 420→480→540→660 s, fps 56.9–59.9, fish 14–23 with territory/cleaning behaviors, zero error/panic/exception lines; screensaver auto-started after ~140 s idle, no PowerOff. Deploy word only — garden eels stay OFF (flag false) and the open words VERIFY-17/18/19 are unaffected by this verdict."},
     {"vid": "V-13", "short": "queen eyes OK?", "unblocks": ["FISH-ART-07"], "card": "device-eyes-32", "status": "signed",
      "stories": ["FISH-ART-07"], "title": "TV EYEBALL: queen nose-on turns on v0.25.34 (cyclops gone?)",
      "ask": "Watch the queen angelfish turn toward camera on v0.25.34: CLEAN (cyclops gone) or STILL FUSED.",
@@ -922,12 +935,15 @@ def build_verify(entries):
     zp = REPO / "dist" / "aquarium.zip"
     # The zip IS the deployed artifact only when its sha matches what the last
     # on-device witness identity-MATCHed (update this constant at each witnessed
-    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.31, 11-22.
-    DEPLOYED_SHA = "a2b81f982139b6716929a8b9c7c3cbc3d4342ddffe758be4c850ff96719d47c1"
+    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.39, 11-25.
+    DEPLOYED_SHA = "ad2395ef6daadbcfdce6f48899e9b455bcfeb134552172848ec5fdbc329decdf"
     # Update this literal at each witnessed deploy (VERIFY law: the hub must never
-    # claim a build the device hasn't been seen running). v0.25.35 = VERIFY-12 word,
-    # identity MATCH md5 1342dd46, runtime boot line + fps 59.7 witnessed 2026-11-24.
-    DEPLOYED_VERSION = "v0.25.35"
+    # claim a build the device hasn't been seen running). v0.25.39 = VERIFY-14 word
+    # ('Deploy 39'): identity MATCH, on-device md5 identical to the packaged zip
+    # (18,186,580 B, sha256 ad2395ef6daadbcf…), uptime advancing, fps 56.9-59.9,
+    # zero error lines, screensaver witnessed 2026-11-25. Predecessor v0.25.35 =
+    # VERIFY-12 word, identity MATCH md5 1342dd46, witnessed 2026-11-24.
+    DEPLOYED_VERSION = "v0.25.39"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
         deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'

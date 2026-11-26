@@ -3,7 +3,7 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
-## Status snapshot — 2026-11-24 (orchestrator, standing goal — pause word is the human's)
+## Status snapshot — 2026-11-25 (orchestrator, standing goal — pause word is the human's)
 
 - **ROKU-06 HALF-2 SHIPPED TO REVIEW 2026-11-24 (deploy gated with ROKU-05):**
   `depthBuckets()` now tints `mid` `&HECF6FFFF` / `far` `&HD9ECFFFF`, `near` identity
@@ -15,7 +15,8 @@
   A/B (spawns are unseeded): `tools/webgl/shots/ROKU06/ROKU06-TINT-PREDICTED.png`
   (exact maths on real sheet pixels) + `ROKU06-TINT-CONTEXT.png` (full tank +
   measured population chroma with an open-water control). Gate 17/17; verdict
-  **VERIFY-15** open, deploy word **VERIFY-14** re-worded to the bundled build 39
+  **VERIFY-15** (SIGNED 2026-11-25, tint OK) + deploy word **VERIFY-14** (word GIVEN +
+  EXECUTED 2026-11-25 — device record below), re-worded to the bundled build 39
   (37 → 38 → 39: each renumbering was forced by shipped bytes, see LIFE-01 below).
   Record: DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-06.
 - **ROKU-05 FOLLOW-UP CLOSED 2026-11-24 (lane complete, deploy gated):** lazy turn
@@ -28,7 +29,9 @@
   18,186,580 B) when the LIFE-01 creature fix changed them — ROKU-01 gate 17/17 on all
   three, zip re-produced byte-identically by an independent package run. Tint and memory
   bytes are unchanged across 37/38/39, so `VERIFY-15` is unaffected by the renumber.
-  `VERIFY-14` (deploy word for the bundle) + `VERIFY-15` (tint look) open. Full record:
+  Both since closed: `VERIFY-15` SIGNED 2026-11-25 (tint OK) and `VERIFY-14` (deploy
+  word for the bundle) GIVEN + EXECUTED 2026-11-25 — build 39 is DEPLOYED, not pending
+  (Device bullet below). Full record:
   DECISION-LOG 2026-11-24 (later), `docs/stories/roku-runtime.md` ROKU-05.
 - **BAKE-05 HALF-1 (DIMENSIONS) SHIPPED 2026-11-24 — tooling only, zero channel
   bytes:** `manifest_emit.py` now regenerates `swim.FRAME` (25 entries) and
@@ -52,16 +55,26 @@
   zero `no burrow mark`/`no bitmap memory`/page errors, no spawn after dusk. Frames +
   numbers: `tools/webgl/shots/LIFE01/` (hub `creatures-39`). **`VERIFY-17`** asks the
   flag word and the mark level.
-- **NEXT (2026-11-25):** open human words are `VERIFY-14` (deploy 39),
-  `VERIFY-15` (tint look), `VERIFY-16` (reef-base patches), `VERIFY-17` (eels),
-  `VERIFY-18` (posture bars / drop ±16), `VERIFY-19` (bake the C-bend or keep
-  the rigid card). LIFE-01's 1.22 upscale is already fixed in build 39. REEF-04's
-  Roku caustic/shadow translation is planned and holds until `VERIFY-14` clears,
-  because a scenery or runtime edit would renumber 39.
-- **Device: v0.25.35 LIVE + WITNESSED** (2026-11-24, V-12 word): REEF-07 raked-sand
-  floor `4cf87f02` + 4-burrow eel anchors `57e1bfdf` on device. Identity MATCH
-  md5 `1342dd46` 18,184,501 B; runtime witness: boot line `v0.25.35 start`,
-  fps 59.7, stats advancing, zero errors; ROKU-01 gate 17/17 green before upload.
+- **NEXT (2026-11-25):** `VERIFY-14` was GIVEN + EXECUTED 2026-11-25 — build 39 is
+  DEPLOYED (Device bullet below), no longer pending. Remaining open human words:
+  `VERIFY-17` (eels — still OFF on the device), `VERIFY-18` (posture bars / drop
+  ±16), `VERIFY-19` (bake the C-bend or keep the rigid card); `VERIFY-15` (tint,
+  TINT OK) and `VERIFY-16` (reef-base patches, lift shadow floor) were signed
+  earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
+  Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is
+  moot with 39 deployed, scheduling stays the orchestrator's call.
+- **Device: v0.25.39 LIVE + WITNESSED (DEPLOYED, not pending)** (2026-11-25,
+  VERIFY-14 word 'Deploy 39'): bundled build = ROKU-05 turn-art memory fix +
+  ROKU-06 depth tint (TINT OK) + LIFE-01 creature fix parked — garden eels still
+  OFF (`creaturesEnabled()` false). check_all 18 pass / 0 fail before upload; zip
+  18,186,580 B sha256 `ad2395ef6daadbcf…` installed on Melly's Roku (3830R,
+  OS 16.0.4) with identical on-device md5; identity MATCH v0.25.39 — active
+  `dev/ssvr: Aquarium`, uptime advancing 420→480→540→660 s, fps 56.9–59.9, fish
+  14–23 with territory/cleaning behaviors, zero error/panic/exception lines;
+  screensaver auto-started after ~140 s idle, no PowerOff. Supersedes v0.25.35
+  (2026-11-24, V-12 word): REEF-07 raked-sand floor `4cf87f02` + 4-burrow eel
+  anchors `57e1bfdf` — both ride in 39; that witness: identity MATCH md5
+  `1342dd46` 18,184,501 B, boot line `v0.25.35 start`, fps 59.7, zero errors.
 - **VERIFY-13 verdict recorded 2026-11-24 (human):** "two different dots but one
   dark band still bridges both" = STILL BRIDGED. Yaw-cap retirement BLOCKED
   (source/main.brs cap stays); FISH-ART-07 route-2 sculpt (already funded,

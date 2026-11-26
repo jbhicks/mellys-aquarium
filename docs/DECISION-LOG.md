@@ -5537,3 +5537,82 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - fish_axis_probe.py and glb_skin_identity.py still parse main.js only. They
   are not on the quick suite. Next person who runs them must point them at
   fish.js too.
+
+## 2026-11-25 — VERIFY-15 depth tint: human verdict RECEIVED — TINT OK (signed)
+
+- **The word.** Human verdict 2026-11-25, quoted: "Pass on VERIFY-15 on my end",
+  delivered with the dated verdict text — "Depth tint OK — mid/far fish read as more
+  distant without pale/ghost wash; night silhouettes and eye/body markings remain
+  legible, and dimming stays consistent with the near control. Full-tank day/night
+  context is clean." This is the human sign-off on the `mid &HECF6FFFF` /
+  `far &HD9ECFFFF` tints (near identity control) opened 2026-11-24; the tint ships
+  as tuned, no softer/harder pass requested.
+- **No re-shoot.** The current `depthBuckets()` values in the tree are the same
+  bytes as the judged evidence (`ROKU06-TINT-PREDICTED.png` +
+  `ROKU06-TINT-CONTEXT.png`); nothing moved since capture, so the evidence stands
+  as the record (evidence-honesty law — a fresh frame would add nothing).
+- **Recorded the same round (VERIFY-items law 2026-11-23):** `VERIFY-15` set to
+  signed in the VERIFY registry with the dated verdict text (`tools/review_page.py`);
+  hub card `depth-tint-39` now badges SIGNED OFF and the verdict drops off
+  `/verify.html` into the cleared ledger; APPROVALS row 23 struck as answered and
+  row 22's "answer VERIFY-15 first" condition marked satisfied.
+- **What this does NOT do.** No deploy word implied: `VERIFY-14` (deploy v0.25.39
+  bundled) stays OPEN — the tint half of that bundle is now graded, the memory-fix
+  half still waits on the same single word, plus VERIFY-16/17/18/19 elsewhere.
+  Nothing installed on the device. Reversal: a later named-bucket correction
+  (e.g. 'far red too low') reopens the tint as a new VERIFY item; the signed text
+  and these numbers stay as history.
+
+## 2026-11-25 — VERIFY-16 reef-base voids: human verdict RECEIVED — LIFT SHADOW FLOOR (signed)
+
+- **The word.** Human verdict 2026-11-25, chosen after reviewing the verdict frame
+  `tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`: **"Lift shadow floor"**.
+  This rules the three solid-black reef-base patches (59.5% / 34.3% / 19.1% of
+  their pixels below luma 25) **too dark** — they are not intended burrow or
+  crevice openings, and the "explicit openings with a lit rim" route is declined.
+  The direction: raise the darkest shadow floor while preserving natural overhang
+  and contact shading (the 6 soft-shading patches stay as they are; only the
+  fully-black pockets are in question).
+- **Recorded the same round (VERIFY-items law 2026-11-23):** `VERIFY-16` set to
+  signed in the VERIFY registry with the dated verdict text
+  (`tools/review_page.py`); hub card `reefbase-voids` now badges SIGNED OFF and
+  the verdict drops off `/verify.html` into the cleared ledger; APPROVALS row 24
+  struck as answered.
+- **What this does NOT do.** No art fix is implemented or deployed by this word:
+  the shipped reef bake is untouched and the TV still runs v0.25.35. The
+  implementation lane is **REEF-06e (follow-up: shadow-floor pass on the reef
+  bake)** — a separate gated art slice with its own evidence, not build 39 and
+  not a deploy word. Reversal: a later correction naming a different direction
+  reopens this as a new VERIFY item; the signed text and measurements above stay
+  as history.
+
+## 2026-11-25 — VERIFY-14 deploy word: "Deploy 39" RECEIVED — v0.25.39 EXECUTED + WITNESSED on device (signed)
+
+- **The word.** Human deploy decision 2026-11-25, chosen explicitly from the
+  VERIFY-14 options: **"Deploy 39"**. This is the gated word for the bundled
+  build (ROKU-05 turn-art memory fix + ROKU-06 depth tint [VERIFY-15 TINT OK] +
+  LIFE-01 creature fix, flag still false), renumbered 36 → 37 → 39 only because
+  shipped bytes changed; the tint and memory bytes are the judged ones.
+- **Executed + witnessed the same round.** `deploy_roku` preflight and install
+  exited 0 onto Melly's Roku (3830R, OS 16.0.4). ROKU-01 discipline first:
+  check_all 18 pass / 0 fail before any byte uploaded. Identity: installed zip
+  `dist/aquarium.zip` 18,186,580 B sha256 `ad2395ef6daadbcf…` with an identical
+  on-device md5. `verify_deploy --observe=8` exit 0: identity MATCH v0.25.39,
+  active app `dev/ssvr: Aquarium`, uptime advancing 420→480→540→660 s, fps
+  56.9–59.9, fish count 14–23 with territory/cleaning behaviors, zero
+  error/panic/exception lines; the screensaver auto-started after ~140 s idle
+  and no PowerOff fired. Device now runs v0.25.39; v0.25.35 superseded.
+- **Recorded the same round (VERIFY-items law 2026-11-23):** `VERIFY-14` set to
+  signed in the VERIFY registry with the dated word + witness summary
+  (`tools/review_page.py`); hub card `pkg-39-pending` badges DEPLOYED and the
+  item drops off `/verify.html` into the cleared ledger; the hub's
+  DEPLOYED_VERSION/DEPLOYED_SHA literals were repointed to the witnessed
+  v0.25.39 identity; APPROVALS row 22 struck as answered; `docs/CURRENT-STATE.md`
+  moved from pending-39 to deployed-39.
+- **What this does NOT do.** It ships no eels: `creaturesEnabled()` is still
+  false in the deployed bytes — the flag word is **VERIFY-17**, still open,
+  together with **VERIFY-18** and **VERIFY-19** (VERIFY-15/16 stay as signed
+  earlier today; nothing here re-grades them). REEF-04's on-device translation
+  was held to avoid renumbering the 39 candidate; that hold is moot now, but
+  scheduling stays the orchestrator's call. Reversal: a hold/rollback word
+  reinstalls the v0.25.35 package (md5 `1342dd46`); this record stands either way.
