@@ -5647,3 +5647,32 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   sha256 `ad2395ef…` byte-unchanged — the candidate is in the working tree
   only. Reversal: a "keep current shadows" word drops the clamp; no bytes to
   revert beyond discarding the uncommitted `main.brs` hunk.
+
+## 2026-11-26 — VERIFY-21 registered: evolving-caustics candidate awaits the package word
+
+- **What was registered.** The proven evolving-caustics candidate is now
+  **VERIFY-21** on the review hub (open): hub card `caustics-evolving-21` +
+  `/verify.html`, registered in `tools/review_page.py` VERIFY registry;
+  APPROVALS row 29; CURRENT-STATE open-words list updated; REEF-04 story
+  status references it. The word asked, plain English: approve the evolving
+  caustics for the next package, or keep the static pattern. Nothing was
+  signed, packaged, or deployed by this registration.
+- **The candidate.** Two new pattern sheets per caustic layer —
+  `images/scenery/caustic_a2/a3.png` + `caustic_b2/b3.png` (untracked) —
+  cycled in the channel runtime (`source/environment.brs`, working tree
+  candidate, uncommitted): each layer swaps among its three sheets on a 12 s
+  cycle, with a 6 s stagger between the two layers so they never swap in the
+  same frame. The four shipped caustic PNGs are byte-unchanged; the day
+  bucket only (twilight keeps its single `_tw` sheet).
+- **The evidence (frozen sim, sand-band frame
+  `tools/webgl/shots/REEF04/REEF04-evolving-caustics.png`).** The pattern
+  genuinely changes shape rather than only translating: best-x-shift
+  correlations 0.678 (A) / 0.693 (B) between cycle points (pure translation
+  would be 1.0). No brightness lift: sand-band mean 106.56 before, 103.51 at
+  t14, 93.28 at t26 across the cycle.
+- **Gates.** `caustics_gate` passes for both layers at cycle seeds 31/32 (A)
+  and 52/53 (B); `floor_gate` all pass; check_all quick suite 15/15.
+- **Byte state.** `dist/aquarium.zip` (build 39) sha256 `ad2395ef…`
+  byte-unchanged — the candidate lives in the working tree only. Reversal: a
+  "keep the static pattern" word drops the `environment.brs` hunks and the
+  four untracked PNGs; no shipped bytes to revert.

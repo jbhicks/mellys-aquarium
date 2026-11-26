@@ -877,6 +877,16 @@ root cause is stacked fish shadows, not the VERIFY-16 baked voids. The verdict
 word is `VERIFY-20`, not this file: approve the cap + softer ramp for the next
 package, or keep current shadows.
 
+**EVOLVING-CAUSTICS CANDIDATE REGISTERED 2026-11-26 — `VERIFY-21` (open).** Two
+new shapes per layer cycle every 12 s with a 6 s stagger, alongside the existing
+translation. The original four caustic PNGs are unchanged. All four variants pass
+`caustics_gate.py`; floor and quick suites stay green (15/15) and build 39 is
+untouched. Measured A/B: `tools/webgl/shots/REEF04/REEF04-evolving-caustics.png`.
+Band mean 106.56 before vs 103.51/93.28 after (no brightness lift); best-x-shift
+correlation 0.678/0.693 proves the pattern changes rather than only drifting.
+The verdict word is `VERIFY-21`: evolve caustics in the next package, or keep
+the static pattern.
+
 ### Current caustics evidence
 
 The v0.25.14 composite shows a continuous white polygonal net over the sand and
