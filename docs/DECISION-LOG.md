@@ -5676,3 +5676,31 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   byte-unchanged — the candidate lives in the working tree only. Reversal: a
   "keep the static pattern" word drops the `environment.brs` hunks and the
   four untracked PNGs; no shipped bytes to revert.
+
+## 2026-11-26 — VERIFY-22 registered: virtual-depth fish-shadow candidate awaits the package word
+
+- **What was registered.** The proven virtual-depth fish-shadow candidate is
+  now **VERIFY-22** on the review hub (open): hub card `depth-shadows-22` +
+  `/verify.html`, registered in `tools/review_page.py` VERIFY registry;
+  APPROVALS row 30; CURRENT-STATE open-words list updated; REEF-04 story
+  status references it. The word asked, plain English: approve the
+  virtual-depth / light-skewed fish shadows for the next package, or keep
+  fixed-centre shadows. Nothing was signed, packaged, or deployed by this
+  registration.
+- **The candidate.** Two lines of placement maths in the fish-shadow code
+  (`source/main.brs:2306-2315`, working tree candidate, uncommitted): the
+  shadow's x skews by `0.055 × height above sand × sun-hour direction`
+  (±1 normalized over the day), capped at 18% of the shadow-cell width —
+  morning shadows fall left, afternoon right — and a mid-bucket fish's shadow
+  is drawn one alpha level fainter. The VERIFY-20 school overlap-count cap is
+  preserved; this candidate stacks on top of it and replaces only the fixed
+  centre, not the scheme's shadow art.
+- **The evidence (frozen sim, `tools/webgl/shots/REEF04/REEF04-depth-shadows.png`).**
+  Near-black (<luma 20) pixels 5320 / 4626 in two after-frames vs 6710
+  before. Spawns are unseeded, so before/after frames hold different
+  populations — population-level measurement only, no matched-fish claim.
+- **Gates.** check_all quick suite 15/15.
+- **Byte state.** `dist/aquarium.zip` (build 39) sha256 `ad2395ef…`
+  byte-unchanged — the candidate lives in the working tree only. Reversal: a
+  "keep fixed-centre shadows" word drops the skew/fade lines from the
+  uncommitted `main.brs` candidate; no shipped bytes to revert.

@@ -64,7 +64,13 @@
   untouched); `VERIFY-21` (evolving caustics: two extra pattern sheets per layer
   on a 12 s cycle + 6 s stagger, candidate uncommitted in `source/environment.brs`
   + four untracked `caustic_*2/*3.png` — approve for the next package or keep the
-  static pattern; shipped caustic PNGs and the build-39 zip untouched); `VERIFY-15` (tint,
+  static pattern; shipped caustic PNGs and the build-39 zip untouched); `VERIFY-22`
+  (virtual-depth fish shadows: shadow x skews `0.055 × height above sand ×
+  sun-hour direction` capped at 18% of cell width — morning left, afternoon right —
+  and mid-bucket shadows one alpha level fainter, VERIFY-20 overlap cap preserved;
+  candidate uncommitted in `source/main.brs`, evidence
+  `shots/REEF04/REEF04-depth-shadows.png` — approve for the next package or keep
+  fixed-centre shadows; build-39 zip untouched); `VERIFY-15` (tint,
   TINT OK) and `VERIFY-16` (reef-base patches, lift shadow floor) were signed
   earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
   Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is

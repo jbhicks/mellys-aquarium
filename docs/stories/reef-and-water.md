@@ -887,6 +887,19 @@ correlation 0.678/0.693 proves the pattern changes rather than only drifting.
 The verdict word is `VERIFY-21`: evolve caustics in the next package, or keep
 the static pattern.
 
+**VIRTUAL-DEPTH SHADOW CANDIDATE REGISTERED 2026-11-26 — `VERIFY-22` (open).**
+The skew half of the translation's shadow clause has a proven candidate: in the
+`source/main.brs` working tree (uncommitted, not packaged — build-39 zip
+`ad2395ef` unchanged, check_all quick 15/15), the shadow's x skews by
+`0.055 × height above sand × sun-hour direction`, capped at 18% of the
+shadow-cell width (morning left, afternoon right), and a mid-bucket fish's
+shadow is one alpha level fainter. The VERIFY-20 overlap cap is preserved; the
+fixed centre — not the shadow art — is what changes. Measured on the frozen
+frame (`tools/webgl/shots/REEF04/REEF04-depth-shadows.png`): near-black
+(<luma 20) px 5320/4626 in two after-frames vs 6710 before; unseeded spawns,
+so population-level numbers only. The verdict word is `VERIFY-22`: skew fish
+shadows in the next package, or keep fixed-centre shadows.
+
 ### Current caustics evidence
 
 The v0.25.14 composite shows a continuous white polygonal net over the sand and
