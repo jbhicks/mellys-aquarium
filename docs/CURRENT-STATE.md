@@ -61,7 +61,12 @@
   ±16 — gate law IMPLEMENTED in the film rig 2026-11-26, true-area bands +
   separation-channel bank + 3D dorsal_deg_from_up roll sign, current bytes measure
   clean and forgeries still convicted; awaiting the pick, nothing signed),
-  `VERIFY-19` (bake the C-bend or keep the rigid card), `VERIFY-20`
+  `VERIFY-19` (bake the C-bend or keep the rigid card — yellow tang C-bend
+  turn2 sheet BAKED 2026-11-26, gate-green: turn2_check 10/10, fish_gate all
+  green, pacing PASS 33/33 arcs no chains, check_all quick 15/15, build-39 sha
+  unchanged; pacing run also caught + fixed `hAbove` unset at night in the
+  uncommitted shadow candidate; awaiting the pick, nothing signed),
+  `VERIFY-20`
   (school-shadow overlap clamp + softer ramp: approve for the next package or
   keep current shadows; candidate uncommitted in `source/main.brs`, build-39 zip
   untouched); `VERIFY-21` (evolving caustics: two extra pattern sheets per layer

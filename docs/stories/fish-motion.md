@@ -491,10 +491,11 @@ remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.
 
 ## FISH-MOVE-06 — Curved vertebral kinematics for baked turn poses
 
-**Priority/status:** M1 / Prototype filmed 2026-11-25. Opt-in `balance.bend`
-on `filmTurn2` (default 0, compiler untouched, so shipped bakes stay the rigid
-card). Yellow t01c1 snout closure cleared the dependency (`VERIFY-19` asks
-whether to bake the fleet with the flag on).
+**Priority/status:** M1 / C-bend sheet BAKED 2026-11-26 (yellow tang candidate,
+all gates green — see gate evidence below), awaiting the `VERIFY-19` pick.
+Opt-in `balance.bend` on `filmTurn2` (default 0, compiler untouched, so shipped
+bakes stay the rigid card). Yellow t01c1 snout closure cleared the dependency
+(`VERIFY-19` asks whether to bake the fleet with the flag on).
 
 ### Goal
 
@@ -512,6 +513,18 @@ Blender path, and [`tools/fish-photo/swim.py`](../../tools/fish-photo/swim.py)
 synthesizes cosine-foreshortened turns separately for direct-2D species). At
 steep yaw angles (`67.5°–90°`), rigid mesh yaw exposes a stiff profile without
 head lead, vertebral C-bend, or trailing caudal flexion.
+
+**Bake candidate (2026-11-26).** The C-bend is now baked, not just filmed: the
+yellow tang turn2 sheet (`tools/webgl/shots/FISHMOVE06/CBEND19/`) is gate-green
+on final bytes — `turn2_check` 10/10 PASS (cell 110x78, tone ratio 0.959 vs the
+swim cell, byte-exact L/R mirror, pose0 reads as a swim frame, leak controls
+hold), `fish_gate` ALL GREEN, and `turn2_pacing_check` PASS (33 completed arcs,
+every one continued travel, no pacing chains). The pacing run also caught
+`hAbove` unset on the night path of the uncommitted shadow-skew candidate in
+`source/main.brs` — hoisted above the day/night branch, no other changes.
+`check_all` quick 15/15, dist build-39 sha unchanged. Sheet A/B, regenerated GIF
+and the baked L/R sheets are on hub card `cbend-19` / `VERIFY-19`; nothing
+signed, promoted, packaged or deployed.
 
 ### Implementation shape
 

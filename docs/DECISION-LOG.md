@@ -5727,3 +5727,30 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Status.** V-18 stays OPEN on the hub: card `posture-bars` + APPROVALS
   row 26 amended to record implementation complete, awaiting the human pick
   (adopt bars / drop ±16 / keep ±31, or name a rung). Nothing signed.
+
+## 2026-11-26 — VERIFY-19 C-bend sheet BAKED: yellow tang turn2 candidate gate-green (not signed)
+
+- **What landed (candidate bytes only — no sign-off, no promotion, no
+  package, no deploy).** The C-bend left prototype stage: the yellow tang
+  turn2 sheet is baked from the current scan bytes with the opt-in
+  `balance.bend` flag (`tools/webgl/shots/FISHMOVE06/CBEND19/` — five poses
+  0–90°, 110x78 cells, `turn2_yellow_tang_r.png` / `_l.png`, report + art-gate
+  JSON alongside). Shipped sheets untouched; dist build-39 unchanged.
+- **Gates on final bytes.** `turn2_check` 10/10 PASS — cell 110x78, tone
+  ratio 0.959 vs the swim cell, byte-exact L/R mirror, pose0 reads as a swim
+  frame, leak controls hold. `fish_gate` ALL GREEN. `turn2_pacing_check`
+  PASS — 33 completed arcs (yellow tang), every one continued its travel,
+  no pacing chains. check_all quick 15/15; `dist/aquarium.zip` (build 39)
+  sha `ad2395ef…` byte-unchanged.
+- **Side-effect the pacing run caught (fixed).** `hAbove` was unset on the
+  night path of the uncommitted shadow-skew candidate in `source/main.brs`
+  (the day-only assignment left the night branch reading a stale value) —
+  hoisted above the day/night branch. No other runtime changes.
+- **Evidence.** Sheet A/B production-rigid vs baked C-bend
+  (`FISHMOVE06-cbend-sheet-ab.png`, inspected) and the arc GIF regenerated
+  from the baked frames (`FISHMOVE06-turn-arc.gif`) on hub card `cbend-19`;
+  story FISH-MOVE-06 bake-candidate section.
+- **Status.** V-19 stays OPEN, amended to "sheet baked, awaiting the pick":
+  card + VERIFY-19 + APPROVALS row 27 all record bake-complete/gate-green.
+  "bake C-bend" now means fleet filming (promotion a separate gate);
+  "keep rigid" leaves the candidate unpromoted. Nothing signed.

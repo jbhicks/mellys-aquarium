@@ -123,7 +123,8 @@ def patch_once(text, old, new, tag):
     return text.replace(old, new)
 
 
-BIAS = ('speed: [38, 58], weight: 11,', 'speed: [38, 58], weight: 400,')
+BIAS = ('name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,',
+        'name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 400,')
 
 
 def build_variant(src_root, out_zip, tag, bias=True):
@@ -143,13 +144,29 @@ def build_variant(src_root, out_zip, tag, bias=True):
     open(os.path.join(work, 'source', 'zz_sim_main.brs'), 'w').write(MAIN_SHIM)
     p = os.path.join(work, 'source', 'main.brs')
     s = open(p, encoding='utf-8').read()
+    env_path = os.path.join(work, 'source', 'environment.brs')
+    env = open(env_path, encoding='utf-8').read() if os.path.exists(env_path) else ''
+    behavior_path = os.path.join(work, 'source', 'fish_behavior.brs')
+    behavior = open(behavior_path, encoding='utf-8').read() if os.path.exists(behavior_path) else ''
     for tag_, old, new in PATCHES:
-        s = patch_once(s, old, new, tag_)
+        if tag_ == 'C-helpers':
+            env = patch_once(env, old, new, tag_)
+        elif tag_ == 'E1-arc-start':
+            behavior = patch_once(behavior, old, new, tag_)
+        else:
+            s = patch_once(s, old, new, tag_)
     if bias:
         # deterministic capture population: without a nudge the species lottery
         # can skip the turn2 species for minutes. Laws still judge EVERY fish.
-        s = patch_once(s, BIAS[0], BIAS[1], 'F-bias')
+        catalog_path = os.path.join(work, 'source', 'fish_catalog.brs')
+        catalog = open(catalog_path, encoding='utf-8').read()
+        catalog = patch_once(catalog, BIAS[0], BIAS[1], 'F-bias')
+        open(catalog_path, 'w', encoding='utf-8', newline='').write(catalog)
     open(p, 'w', encoding='utf-8', newline='').write(s)
+    if env_path:
+        open(env_path, 'w', encoding='utf-8', newline='').write(env)
+    if behavior_path:
+        open(behavior_path, 'w', encoding='utf-8', newline='').write(behavior)
     with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
         for base, _, files in os.walk(work):
             for fn in files:
@@ -169,11 +186,27 @@ def instrument_zip(src_zip, out_zip, bias=True):
     open(os.path.join(work, 'source', 'zz_sim_main.brs'), 'w').write(MAIN_SHIM)
     p = os.path.join(work, 'source', 'main.brs')
     s = open(p, encoding='utf-8').read()
+    env_path = os.path.join(work, 'source', 'environment.brs')
+    env = open(env_path, encoding='utf-8').read() if os.path.exists(env_path) else ''
+    behavior_path = os.path.join(work, 'source', 'fish_behavior.brs')
+    behavior = open(behavior_path, encoding='utf-8').read() if os.path.exists(behavior_path) else ''
     for tag_, old, new in PATCHES:
-        s = patch_once(s, old, new, tag_)
+        if tag_ == 'C-helpers':
+            env = patch_once(env, old, new, tag_)
+        elif tag_ == 'E1-arc-start':
+            behavior = patch_once(behavior, old, new, tag_)
+        else:
+            s = patch_once(s, old, new, tag_)
     if bias:
-        s = patch_once(s, BIAS[0], BIAS[1], 'F-bias')
+        catalog_path = os.path.join(work, 'source', 'fish_catalog.brs')
+        catalog = open(catalog_path, encoding='utf-8').read()
+        catalog = patch_once(catalog, BIAS[0], BIAS[1], 'F-bias')
+        open(catalog_path, 'w', encoding='utf-8', newline='').write(catalog)
     open(p, 'w', encoding='utf-8', newline='').write(s)
+    if env_path:
+        open(env_path, 'w', encoding='utf-8', newline='').write(env)
+    if behavior_path:
+        open(behavior_path, 'w', encoding='utf-8', newline='').write(behavior)
     with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
         for base, _, files in os.walk(work):
             for fn in files:

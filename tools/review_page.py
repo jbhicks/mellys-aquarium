@@ -156,11 +156,12 @@ CURATED = [
       "YOUR CALL: 'adopt bars, drop ±16, keep ±31' (pitch stays a runtime rotation, not a baked cell), or name the rung you still want filmed.",
       "shots/FISHMOVE02/FISHMOVE02-rung16-catalog.png shots/FISHMOVE02/FISHMOVE02-bars-scan.png",
       "docs/stories/fish-motion.md FISH-MOVE-02, tools/webgl/pilot/posture_bars.py"),
-    ("cbend-19", "FISH-MOVE-06 — C-bend turn prototype: approve baking it, or keep the rigid card",
+    ("cbend-19", "FISH-MOVE-06 — C-bend turn2: yellow sheet BAKED and gate-green — approve baking the fleet, or keep the rigid card",
       "WHAT CHANGES: Nothing on the TV yet. The yellow tang scan snout is closed (mesh canyon 0.000, rendered hole at or under 0.01%), so the turn can bend. The prototype is an opt-in flag on the film rig (balance.bend, default off). Existing bakes are untouched.\n"
       "WHAT TO CHECK: The still is the head-on snout. The A/B is rigid card versus C-bend at the same head yaw. The strip is the five-cell arc. The GIF plays that arc at studio zoom and at the 110 px catalog cell, rigid on the left, C-bend on the right. The tail should trail. The nose should not jump.\n"
-      "YOUR CALL: 'bake C-bend' to film the fleet turn2 sheets with the flag on (promotion stays a separate gate), or 'keep rigid' and the flag stays off.",
-      "shots/FISHART05/FISHART05-snout-closed.png shots/FISHMOVE06/FISHMOVE06-cbend-ab.png shots/FISHMOVE06/FISHMOVE06-turn-arc-strip.png shots/FISHMOVE06/FISHMOVE06-turn-arc.gif",
+      "GATE UPDATE (2026-11-26): the C-bend is now a BAKED SHEET, not just a prototype. The yellow tang turn2 sheet baked from the current scan bytes: turn2_check 10/10 PASS (cell 110x78, tone ratio 0.959 vs the swim cell, byte-exact L/R mirror, pose0 reads as a swim frame, leak controls hold); fish_gate ALL GREEN on the baked bytes; turn2_pacing_check PASS (33 completed arcs, every one continued its travel, no pacing chains). One side-effect caught and fixed by the pacing run: hAbove was unset on the night path of the uncommitted shadow-skew candidate in source/main.brs (the night frames would have used a stale value) — hoisted above the day/night branch, no other changes. check_all quick 15/15, dist build-39 sha unchanged. The GIF below is regenerated from the baked C-bend frames; the sheet A/B shows production rigid vs the baked sheet. BAKE COMPLETE, AWAITING THE PICK — nothing signed, promoted, packaged or deployed; a 'bake C-bend' word now means fleet filming, promotion stays its own gate.\n"
+      "YOUR CALL: 'bake C-bend' to film the fleet turn2 sheets with the flag on (promotion stays a separate gate), or 'keep rigid' and the flag stays off — the yellow sheet on disk stays a candidate either way.",
+      "shots/FISHART05/FISHART05-snout-closed.png shots/FISHMOVE06/FISHMOVE06-cbend-ab.png shots/FISHMOVE06/FISHMOVE06-cbend-sheet-ab.png shots/FISHMOVE06/FISHMOVE06-turn-arc-strip.png shots/FISHMOVE06/FISHMOVE06-turn-arc.gif shots/FISHMOVE06/CBEND19/turn2_yellow_tang_r.png shots/FISHMOVE06/CBEND19/turn2_yellow_tang_l.png",
       "docs/stories/fish-motion.md FISH-MOVE-06, tools/webgl/pilot/turn_film_driver.js"),
     ("palette-ab", "PALETTE A/B: row-9 anchor audit -> five proposed rig-constant deltas (evidence frames + probes; two reverse recorded verdicts)",
       "Measured vs your picked anchors A1/A2/A4 (report shots/PALETTE-AB/README.md + shots/lane-reports/PALETTE-COMPARE.md). "
@@ -479,10 +480,11 @@ VERIFY = [
             "YOUR CALL: 'adopt bars, drop ±16, keep ±31' — pitch stays a runtime rotation. Or name a rung you still want as a baked cell."},
     {"vid": "V-19", "short": "bake the C-bend?", "card": "cbend-19", "status": "open",
      "unblocks": ["FISH-MOVE-06", "FISH-ART-05"], "stories": ["FISH-MOVE-06", "FISH-ART-05"],
-     "title": "C-bend turn2: bake it, or keep the rigid card",
+     "title": "C-bend turn2: sheet baked, gate-green — bake the fleet, or keep the rigid card",
      "ask": "WHAT CHANGES ON TV: Nothing until a later promotion. The yellow scan snout is closed, so a bend will not open a hole in the nose.\n"
-            "WHAT TO CHECK: Watch the GIF. Left is the rigid card, right is the C-bend, same head yaw, studio zoom on top and the 110 px cell below. The tail should trail. The nose should stay put.\n"
-            "YOUR CALL: 'bake C-bend' to film turn2 sheets with the opt-in flag (promotion stays separate), or 'keep rigid' and the flag stays off."},
+            "WHAT TO CHECK: Watch the GIF — regenerated from the baked C-bend frames. Left is the rigid card, right is the C-bend, same head yaw, studio zoom on top and the 110 px cell below. The new sheet A/B is production rigid versus the baked sheet; the sheet PNGs below it are the actual baked L/R bytes. The tail should trail. The nose should stay put.\n"
+            "GATE UPDATE (2026-11-26): the yellow tang C-bend turn2 sheet is BAKED and every gate is green on the final bytes — turn2_check 10/10 PASS (cell 110x78, tone 0.959, byte-exact L/R mirror, pose0==swim, leak controls), fish_gate ALL GREEN, turn2_pacing_check PASS (33 completed arcs, all continued travel, no pacing chains), check_all quick 15/15, dist build-39 sha unchanged. The pacing run also caught hAbove unset on the night path of the uncommitted shadow-skew candidate (source/main.brs) — fixed, no other changes. Baked sheet complete, awaiting the human pick — not signed, nothing promoted, packaged or deployed.\n"
+            "YOUR CALL: 'bake C-bend' to film the fleet turn2 sheets with the opt-in flag (promotion stays separate), or 'keep rigid' and the flag stays off."},
     {"vid": "V-20", "short": "cap school shadows?", "card": "school-shadow-20", "status": "open",
      "unblocks": ["REEF-04"], "stories": ["REEF-04"],
      "title": "School shadows: approve the overlap clamp + softer ramp for the next package, or keep current shadows",
@@ -761,7 +763,10 @@ EVIDENCE_CAPTIONS = {
     "FISHART05-snout-closed.png": "Shipped yellow tang scan body, yaw 67.5 and 90. The snout is one solid volume. The midline is a seam, not a hole.",
     "FISHMOVE06-cbend-ab.png": "Same head yaw. Left column is the rigid card. Right column is the C-bend: the tail trails, the nose stays.",
     "FISHMOVE06-turn-arc-strip.png": "Five-cell turn2 arc. Top row rigid, bottom row C-bend, same scale, pivot held.",
-    "FISHMOVE06-turn-arc.gif": "The turn, looping. Left rigid, right C-bend. Studio zoom on top, 110 px catalog cell below.",
+    "FISHMOVE06-turn-arc.gif": "The turn, looping, cut from the BAKED C-bend frames. Left rigid, right C-bend. Studio zoom on top, 110 px catalog cell below.",
+    "FISHMOVE06-cbend-sheet-ab.png": "Production rigid sheet (left) versus the baked C-bend sheet (right), the actual catalog bytes side by side at their shipped cell size.",
+    "turn2_yellow_tang_r.png": "The baked C-bend turn2 sheet, right-facing: five poses 0-90 deg in a 550x78 sheet, 110x78 cells, pivot held. Gate numbers are on the card.",
+    "turn2_yellow_tang_l.png": "The baked C-bend turn2 sheet, left-facing: byte-exact mirror of the right sheet (turn2_check mirror check PASS).",
 }
 
 
