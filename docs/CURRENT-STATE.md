@@ -58,7 +58,10 @@
 - **NEXT (2026-11-25):** `VERIFY-14` was GIVEN + EXECUTED 2026-11-25 — build 39 is
   DEPLOYED (Device bullet below), no longer pending. Remaining open human words:
   `VERIFY-17` (eels — still OFF on the device), `VERIFY-18` (posture bars / drop
-  ±16), `VERIFY-19` (bake the C-bend or keep the rigid card); `VERIFY-15` (tint,
+  ±16), `VERIFY-19` (bake the C-bend or keep the rigid card), `VERIFY-20`
+  (school-shadow overlap clamp + softer ramp: approve for the next package or
+  keep current shadows; candidate uncommitted in `source/main.brs`, build-39 zip
+  untouched); `VERIFY-15` (tint,
   TINT OK) and `VERIFY-16` (reef-base patches, lift shadow floor) were signed
   earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
   Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is

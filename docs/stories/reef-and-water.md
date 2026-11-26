@@ -863,6 +863,19 @@ sheet from the existing world-space field, not a new shader; (2) a fish shadow
 whose x, width, and alpha follow the body and the light bucket, replacing the
 fixed `0.82H` two-ellipse scheme; (3) evidence is a frozen 1280×720 sim A/B on
 the review hub. No deploy in that slice either.
+**SCHOOL-SHADOW CANDIDATE REGISTERED 2026-11-26 — `VERIFY-20` (open).** The
+shadow half of the translation has a proven candidate ahead of the rest: a
+`source/main.brs` overlap-count clamp (working tree, uncommitted, not packaged —
+build-39 zip `ad2395ef` unchanged, check_all quick 15/15) over the already-shipped
+softer `fish_shadow.png` alpha ramp. Measured on the reef-base A/B
+(`tools/webgl/shots/REEFBASE/REEFBASE-void-shadowAB-sim021-schoolcap.png`):
+near-black (<luma 20) px 682/1062/1916/1540 in four after-frames vs 4670 before
+(pools −60–85%, no fully black school pool); darkest blob mean luma 7.3 → 12.6–19.2;
+single-fish shadow preserved ~90k px; unseeded spawns, so population-level numbers
+only. Two earlier routes (tone floor, shadow-intensity) measured and ruled out —
+root cause is stacked fish shadows, not the VERIFY-16 baked voids. The verdict
+word is `VERIFY-20`, not this file: approve the cap + softer ramp for the next
+package, or keep current shadows.
 
 ### Current caustics evidence
 

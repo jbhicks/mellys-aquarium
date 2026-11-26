@@ -207,6 +207,30 @@ CURATED = [
        "reef bytes changed and nothing deployed by this verdict.",
        "shots/REEFBASE/REEFBASE-void-probe.png",
        "docs/stories/reef-and-water.md REEF-06e L1 grounding ruling, docs/CURRENT-STATE.md standing open items"),
+    ("school-shadow-20", "SCHOOL SHADOWS — schools stack their fish shadows into near-black pools on the sand: approve the cap for the next package, or keep current shadows",
+       "WHAT YOU ARE BEING ASKED: one yes/no on a measured shadow fix. It changes how dark a GROUP of fish "
+       "gets on the sand; a single fish's shadow is untouched.\n"
+       "WHAT THE CANDIDATE IS: two halves. (1) An overlap-count clamp in the runtime (source/main.brs, a working "
+       "candidate, NOT yet packaged): each fish's shadow level is capped by how many live shadows actually cross "
+       "its path, so a school can no longer composite multiplicatively into a black puddle. (2) The softer "
+       "fish_shadow.png alpha ramp that already ships in the current package — unchanged by this candidate, it is "
+       "part of what the A/B was shot against.\n"
+       "WHAT I MEASURED (frozen sim, the reef-base A/B frame): across four after-frames the near-black pixels "
+       "(luma below 20) drop to 682 / 1062 / 1916 / 1540 from 4670 before — near-black pools reduced 60-85%, and "
+       "no fully black school pool remains. The darkest blob's mean brightness lifts from 7.3 to 12.6-19.2, i.e. "
+       "the pool keeps bounce light instead of reading as a hole. The single-fish shadow is preserved at ~90k px. "
+       "Honest limit, stated up front: the simulator spawns unseeded, so before and after frames hold different "
+       "populations — this is a population-level measurement, not a matched-fish comparison.\n"
+       "WHAT THIS IS NOT: two earlier ideas were tried and ruled out by measurement (a global tone floor, and "
+       "lowering shadow intensity) — both fixed nothing because the root cause is STACKED fish shadows, not the "
+       "baked reef voids of VERIFY-16 and not the overall tone.\n"
+       "PACKAGE STATE: nothing has been packaged or deployed by this candidate — check_all quick 15/15, and the "
+       "dist build-39 zip is byte-identical (sha ad2395ef unchanged). Your word decides whether the clamp joins "
+       "the next package.\n"
+       "YOUR CALL: reply 'cap school shadows' to schedule the clamp for the next package (promotion and deploy "
+       "stay separately gated), or 'keep current shadows' and the clamp is dropped.",
+       "shots/REEFBASE/REEFBASE-void-shadowAB-sim021-schoolcap.png",
+       "docs/stories/reef-and-water.md REEF-04 (fish shadows clause), docs/APPROVALS.md row 28, docs/DECISION-LOG.md 2026-11-26"),
     ("creatures-39", "GARDEN EELS — art is now 1:1 and every burrow gets a ground mark: flip them on, and pick the mark's strength (v0.25.39, still OFF on the TV)",
       "WHAT YOU ARE BEING ASKED: two words, one card. (1) Whether to turn the garden-eel colony ON at all - the runtime flag is still false, so nothing on this card has ever appeared on the TV. (2) If yes, how dark the ground mark under each burrow should be.\n"
       "WHAT CHANGED SINCE THE LAST EEL VERDICT: the eel was being drawn 22% larger than the artwork you already signed off. That came from the front-of-tank depth value being applied as an upscale, and even fish never get that - the near band takes authored pixels 1:1. The runtime proves the fix with its own numbers: the shared eel art set goes from `set=682KiB` (build 37) to `set=457KiB` (build 39) in the boot log, and the four burrows still hit their promoted anchors (`4 anchors, 4 hit / 0 MISS`), so the animals land in the same real holes REEF-07 measured.\n"
@@ -441,6 +465,13 @@ VERIFY = [
      "ask": "WHAT CHANGES ON TV: Nothing until a later promotion. The yellow scan snout is closed, so a bend will not open a hole in the nose.\n"
             "WHAT TO CHECK: Watch the GIF. Left is the rigid card, right is the C-bend, same head yaw, studio zoom on top and the 110 px cell below. The tail should trail. The nose should stay put.\n"
             "YOUR CALL: 'bake C-bend' to film turn2 sheets with the opt-in flag (promotion stays separate), or 'keep rigid' and the flag stays off."},
+    {"vid": "V-20", "short": "cap school shadows?", "card": "school-shadow-20", "status": "open",
+     "unblocks": ["REEF-04"], "stories": ["REEF-04"],
+     "title": "School shadows: approve the overlap clamp + softer ramp for the next package, or keep current shadows",
+     "ask": "WHAT CHANGES: Only how dark a GROUP of fish gets on the sand - a single fish's shadow is untouched. The candidate is the runtime overlap-count clamp (source/main.brs, working candidate, not yet packaged) plus the softer fish_shadow.png alpha ramp already in the current package.\n"
+            "WHAT TO CHECK: The A/B frame below. Before, a school's stacked shadows composite into a near-black pool (4670 near-black px); after, four frames read 682/1062/1916/1540 - pools reduced 60-85%, no fully black pool left, darkest blob lifted from 7.3 to 12.6-19.2 mean luma, single-fish shadow preserved (~90k px). Populations differ between frames (unseeded sim spawns), so this is a population-level measurement, not a matched-fish one.\n"
+            "CONTEXT: two earlier routes - a tone floor and lower shadow intensity - were measured and ruled out; the root cause is stacked fish shadows, not the baked reef voids of VERIFY-16. Nothing packaged or deployed: check_all quick 15/15, dist build-39 sha ad2395ef unchanged.\n"
+            "YOUR CALL: reply 'cap school shadows' to schedule the clamp for the next package (promotion and deploy stay separately gated), or 'keep current shadows' and the clamp is dropped."},
     {"vid": "V-01", "card": "device-eyes-32", "status": "signed",
      "title": "v0.25.32 device eyes (TV): humuhumu in-cruise bob + FISH-MOVE-05 turn/dash/rest + queen-turn read",
      "ask": "Leave the TV idle ~2 min to start Aquarium, then reply with three verdicts: "
@@ -681,6 +712,7 @@ EVIDENCE_CAPTIONS = {
     "LIFE01-day-old.png": "Build 37 flag-on, full tank, day, same rig. For atmosphere comparison only - different animals, different poses.",
     "LIFE01-night-new.png": "Night, flag on: the colony retracts and the burrows stay marked. What to look for is that no eel is standing above a hole in the dark.",
     "REEFBASE-void-probe.png": "The reef base in the day frame, with every dark pocket outlined. Yellow marks the class that holds NO light at all (at least 15% of their pixels below luma 25, which no bounce-lit shadow reaches); the six outlined in cyan are ordinary soft shading and are not in question. Below the frame: the two worst at 4x with no smoothing. Judge whether those black pockets read as burrow or crevice openings you would expect, or as a hole punched in the sand.",
+    "REEFBASE-void-shadowAB-sim021-schoolcap.png": "The school-shadow A/B, frozen simulator, one frame: the same reef-base stretch before (left) and after (right) the overlap-count clamp. Before, the school's stacked shadows composite into a near-black pool with no bounce light; after, the pool lifts to 12.6-19.2 mean luma while single fish keep their full shadow. Different frames spawn different fish populations (the simulator is unseeded), so compare the pools, not individual fish.",
     "ROKU06-TINT-PREDICTED.png": "Judge this one. The same fish - the real shipped artwork - drawn through the channel's actual shading maths at each depth, over the real day and night water colours. Near is the control (unchanged); mid and far carry the new tint. Red comes down, blue stays, and the day/night dimming applies equally to all three, so depth cannot compound with night.",
     "ROKU06-TINT-CONTEXT.png": "The candidate build running full-tank, day and night, for atmosphere only. The fish differ from every other capture - the simulator spawns unseeded - so this is not a before/after. The numbers below it are the measured shift across whole fish populations, with an open-water control showing the backdrop itself did not move.",
     "ROKU05-turn-kib-witness.png": "Memory witness, not a picture of the tank: turn-art bytes held (top) and graceful retirements (bottom) over a 382 s simulated run with the budget forced to 6 MiB. Both byte counters reach exactly 0 KiB at 145-155 s, then climb again as species re-wake.",

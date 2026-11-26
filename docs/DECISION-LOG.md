@@ -5616,3 +5616,34 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   was held to avoid renumbering the 39 candidate; that hold is moot now, but
   scheduling stays the orchestrator's call. Reversal: a hold/rollback word
   reinstalls the v0.25.35 package (md5 `1342dd46`); this record stands either way.
+
+## 2026-11-26 — VERIFY-20 registered: school-shadow overlap clamp candidate awaits the package word
+
+- **What was registered.** The proven school-shadow candidate is now
+  **VERIFY-20** on the review hub (open): hub card `school-shadow-20` +
+  `/verify.html`, registered in `tools/review_page.py` VERIFY registry;
+  APPROVALS row 28; CURRENT-STATE open-words list updated; REEF-04 story
+  status references it. The word asked, plain English: approve the school
+  shadow cap + softer ramp for the next package, or keep current shadows.
+  Nothing was signed, packaged, or deployed by this registration.
+- **The candidate.** `source/main.brs` overlap-count clamp (working tree
+  candidate, uncommitted) + the existing softer `fish_shadow.png` alpha ramp
+  already in the sim zip. A school's shadows composite multiplicatively on the
+  sand; the clamp caps each fish's shadow level by how many live shadows cross
+  its path, so stacked shadows can no longer pool to solid black.
+- **The evidence (frozen sim, reef-base A/B frame
+  `tools/webgl/shots/REEFBASE/REEFBASE-void-shadowAB-sim021-schoolcap.png`).**
+  Near-black (luma < 20) pixels in four after-frames: 682 / 1062 / 1916 / 1540
+  vs 4670 before — near-black pools reduced 60–85%, no fully black school pool
+  remains. Darkest blob mean luma 12.6–19.2 after vs 7.3 before (bounce light
+  survives). Single-fish shadow preserved at ~90k px. Honest limit recorded on
+  the card: sim spawns are unseeded, so before/after frames hold different
+  populations — a population-level measurement, not a matched-fish claim.
+- **Ruled-out predecessors.** Two earlier attempts were measured and rejected:
+  a global tone floor, and lowered shadow intensity. Neither addressed the
+  defect because the root cause is STACKED fish shadows — not the baked reef
+  voids ruled under VERIFY-16, and not the overall tone.
+- **Byte state.** check_all quick suite 15/15; `dist/aquarium.zip` (build 39)
+  sha256 `ad2395ef…` byte-unchanged — the candidate is in the working tree
+  only. Reversal: a "keep current shadows" word drops the clamp; no bytes to
+  revert beyond discarding the uncommitted `main.brs` hunk.
