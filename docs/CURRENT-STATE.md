@@ -58,7 +58,10 @@
 - **NEXT (2026-11-25):** `VERIFY-14` was GIVEN + EXECUTED 2026-11-25 — build 39 is
   DEPLOYED (Device bullet below), no longer pending. Remaining open human words:
   `VERIFY-17` (eels — still OFF on the device), `VERIFY-18` (posture bars / drop
-  ±16), `VERIFY-19` (bake the C-bend or keep the rigid card), `VERIFY-20`
+  ±16 — gate law IMPLEMENTED in the film rig 2026-11-26, true-area bands +
+  separation-channel bank + 3D dorsal_deg_from_up roll sign, current bytes measure
+  clean and forgeries still convicted; awaiting the pick, nothing signed),
+  `VERIFY-19` (bake the C-bend or keep the rigid card), `VERIFY-20`
   (school-shadow overlap clamp + softer ramp: approve for the next package or
   keep current shadows; candidate uncommitted in `source/main.brs`, build-39 zip
   untouched); `VERIFY-21` (evolving caustics: two extra pattern sheets per layer

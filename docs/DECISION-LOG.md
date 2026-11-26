@@ -5704,3 +5704,26 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   byte-unchanged — the candidate lives in the working tree only. Reversal: a
   "keep fixed-centre shadows" word drops the skew/fade lines from the
   uncommitted `main.brs` candidate; no shipped bytes to revert.
+
+## 2026-11-26 — VERIFY-18 gate implementation complete: posture law now enforced in pitchbank_film.py (not signed)
+
+- **What landed (working tree, gate tooling only — no sign-off, no pick).**
+  The V-18 law is now the implemented film gate: `pitchbank_film.py` scores
+  the floors by calling `posture_bars.py`'s own `area_grade`/`bank_grade`
+  (per-pose true projected-area bands + the separation-channel bank law) —
+  no divergent copy of the maths lives in the film driver. Retired from the
+  gate path: the loft-era bbox-fill ±20% band and the dorsal pair-gap ≥15 px.
+- **Roll-sign fix.** The same-sign bank test now reads each cell's 3D
+  `dorsal_deg_from_up` probe (metrics `probe3d`), not the sign of its PCA
+  tilt delta from the yaw-ref — a yaw-only ref can itself sit off-level,
+  which had been printing a false same-sign on the current bytes. PCA
+  stays a silhouette-separation proxy, never the roll-direction source.
+- **Measurements on current bytes.** The current yellow film GATES PASS;
+  achilles passes all 11 rungs (the old-fill false-miss `steep_dive` now
+  passes); the copied-sign bank and 11% dorsal-erase forgeries still FAIL
+  — negative controls run through this same gate path (`v18_controls.py`).
+- **Byte state.** check_all quick 15/15; `dist/aquarium.zip` (build 39) sha
+  `ad2395ef…` unchanged — gate tooling only, no channel bytes.
+- **Status.** V-18 stays OPEN on the hub: card `posture-bars` + APPROVALS
+  row 26 amended to record implementation complete, awaiting the human pick
+  (adopt bars / drop ±16 / keep ±31, or name a rung). Nothing signed.

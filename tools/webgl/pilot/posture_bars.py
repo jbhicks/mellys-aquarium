@@ -17,7 +17,14 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+
+# V-18: pitchbank_film.py imports this module for the pure law (area_grade /
+# bank_grade) from the system python that has no imaging stack, so PIL loads
+# lazily and only the measure/figure paths need it.
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:  # pragma: no cover - law-only import
+    Image = ImageDraw = ImageFont = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
@@ -98,6 +105,14 @@ def load_arm(species, arm):
     out = {}
     for i, name in enumerate(POSES):
         out[name] = measure(os.path.join(base, 'R8-%s-%s-f%d.png' % (arm, folder, i)))
+    # The 3D probe, when present, is the roll-sign witness. PCA stays a
+    # silhouette-separation proxy, never the roll-direction source.
+    if os.path.exists(METRICS):
+        data = json.load(open(METRICS))
+        for name in out:
+            probe = data['cells']['%s.%s.%s' % (species, arm, name)].get('probe3d')
+            if probe and 'dorsal_deg_from_up' in probe:
+                out[name]['roll'] = probe['dorsal_deg_from_up']
     return out
 
 
@@ -118,9 +133,10 @@ def check_against_rig(species, arm, cells, metrics):
     return errs
 
 
-def bank_grade(cells, ref_name, pair, beta, tilt_of=None):
+def bank_grade(cells, ref_name, pair, beta, tilt_of=None, roll_of=None):
     """Old dorsal-gap bar and the re-derived separation-channel law."""
     tilt_of = tilt_of or (lambda c: c['tilt'])
+    roll_of = roll_of or (lambda c: c.get('roll', c['tilt']))
     ref = cells[ref_name]
     a, b = cells[pair[0]], cells[pair[1]]
     fore = [ref['h'] - a['h'], ref['h'] - b['h']]
@@ -128,13 +144,19 @@ def bank_grade(cells, ref_name, pair, beta, tilt_of=None):
     dtop = abs(a['top'] - b['top'])
     ta, tb = tilt_of(a) - tilt_of(ref), tilt_of(b) - tilt_of(ref)
     dth = abs(ta - tb)
-    same = (ta >= SAME_SIGN and tb >= SAME_SIGN) or (ta <= -SAME_SIGN and tb <= -SAME_SIGN)
+    # Roll direction is the sign of each cell's own PCA tilt, not the sign of
+    # its delta from the yaw reference. A yaw-only ref can itself sit at +18 deg,
+    # which made a real opposite pair both read as negative deltas.
+    a_tilt, b_tilt = roll_of(a), roll_of(b)
+    same = ((a_tilt >= SAME_SIGN and b_tilt >= SAME_SIGN)
+            or (a_tilt <= -SAME_SIGN and b_tilt <= -SAME_SIGN))
     old_ok = min(fore) >= FORESHORT_MIN and dtop >= OLD_GAP
     sep_ok = dh >= SEP_H_MIN or dtop >= SEP_TOP_MIN or dth >= SEP_THETA_MIN
     new_ok = min(fore) >= FORESHORT_MIN and sep_ok and not same
     return {
         'beta': beta, 'fore_px': fore, 'dh': dh, 'dtop': dtop,
         'dtheta': round(dth, 2), 'theta': [round(ta, 2), round(tb, 2)],
+        'roll': [round(a_tilt, 2), round(b_tilt, 2)],
         'same_sign': bool(same), 'old_pass': bool(old_ok), 'new_pass': bool(new_ok),
         'channel': 'h' if dh >= SEP_H_MIN else ('top' if dtop >= SEP_TOP_MIN else 'theta'),
     }

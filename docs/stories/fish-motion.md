@@ -103,8 +103,13 @@ area delta) while `±16°` bank separates by ~2 px at 110 px catalog scale —
 price decoded VRAM explicitly and prefer load-time `DrawRotatedObject` into
 cached regions for pure 2D pitch, reserving baked cells strictly for 3D
 bank/yaw foreshortening. Mass species filming stays gated on the bar pick. That pick is now measured
-(`VERIFY-18`, 2026-11-25): ±16 differs by 1.9 px at the 110 px cell; the
-re-derived bars are not yet the committed floors.
+(`VERIFY-18`, 2026-11-25): ±16 differs by 1.9 px at the 110 px cell. GATE
+IMPLEMENTATION COMPLETE 2026-11-26 (no sign-off yet): the re-derived law is now
+the implemented floor — `pitchbank_film.py` scores true-area bands + the
+separation-channel bank law through `posture_bars.py`'s own functions, roll sign
+from the 3D `dorsal_deg_from_up` probe. On current bytes the yellow film GATES
+PASS and achilles passes all 11 rungs; the copied-sign and 11% dorsal-erase
+forgeries still FAIL. The pick itself remains open.
 
 ### Viewer story
 
