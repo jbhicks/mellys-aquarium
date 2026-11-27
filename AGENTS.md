@@ -19,14 +19,18 @@ The revndk arc stays closed (clean-room only).
 
 ## WebGL proof (`tools/webgl/`)
 
-- Lives on `main` and on the integration branch `feat/webgl-live` (all WebGL
-  work goes there; `--ff-only` merges back after witness checks pass).
+- Lives on `main` (as of coord protocol v2.2 the old `feat/webgl-live`
+  integration branch is merged and retired; slots work in `live/<slot>`
+  worktrees and push rebased, witness-green tips onto `main` — §7 of
+  `coord/README.md`).
 - Module state: `water.js` (light rig, backdrop, sand, caustics) and
   `coral.js` (coral kit, bommies, scan-material helpers) are extracted modules;
   `main.js` remains the monolith being carved (reef loading, particles, fish
   shader + behavior) — check `coord/BOARD.md` before touching any of them.
-- Served by `tools/webgl/serve.py [port]` from **your own tree** (needs repo
-  root: GLBs under `tools/fish-3d/build/`, art under `images/scenery/`).
+- Served by `tools/webgl/serve.py <port>` from **your own tree** (needs repo
+  root: GLBs under `tools/fish-3d/build/`, art under `images/scenery/`). Port
+  map: A:8091 B:8101 C:8102 — never the serve.py default 8081, which is taken
+  on this host by the strixite LLM shim.
   `Cache-Control: no-store` — page edits need only a browser refresh, never a
   server restart. `shot_server.py [port]` receives `window.grab()` frames when
   the caller POSTs them; shots land in `tools/webgl/shots/`.
@@ -115,21 +119,18 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   permitted autonomous action, and only the human stops or pauses the standing
   goal — then reviews the log.
 
-## Canonical clones — 2026-11-10 census (single-worktree mode)
+## Canonical clones — 2026-11-27 census (two-agent mode re-armed)
 
-Per human decision 2026-11-10: not running multiple agents, so we **squashed
-to one checkout** — `C:\Users\joshu\Projects\roku-aquarium`, on `main`.
-The `aquarium-qwen` worktree (slot B) was removed after merging: `live/qwen`
-was already an ancestor of `main` (content-identical), and its git-ignored
-artifacts (fish GLBs + `models/`, reef assets, 1.3 GB of shots, pilot temps)
-were copied into the canonical tree first. The empty
-`Projects\aquarium-qwen` folder is a process-lock ghost, leave it (it dies
-with the holding shell). `feat/webgl-live` is likewise merged; all work lands
-on `main` directly while single-agent mode holds. The slot protocol below
-(worktrees, per-slot page ports) is **dormant, not repealed** — if a second
-agent returns, re-establish slots per `coord/README.md` §2 and re-run the
-INCIDENTS #6 artifact copy into the new tree. A worktree contains only
-tracked files; git-ignored build artifacts live in this tree alone.
+Canonical clone: `/home/josh/mellys-aquarium` (Linux host `192.168.1.49`), on
+`main` — slot A, the duty-holder's and the human's. The Windows box
+(`C:\Users\joshu\Projects\roku-aquarium`) and its worktrees are retired; the
+2026-11-10 single-worktree decision it embodied was **lifted by human request
+2026-11-27**, and the slot protocol was re-based onto this machine as
+`coord/README.md` v2.2 (INCIDENTS #8): second agent gets a worktree at
+`/home/josh/aquarium-<slot>` on `live/<slot>`, page port per the §4 map, and
+the `cp -a` artifact bootstrap (a worktree contains only tracked files; the
+git-ignored build artifacts — GLBs, reef scans, plant cutouts — live in this
+tree alone and must be copied in).
 
 ## Git publishing (human instruction 2026-11-20)
 

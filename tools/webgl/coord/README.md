@@ -1,5 +1,8 @@
-# WebGL multi-agent protocol v2.1 — 2026-11-08
-(v2.1: §2 asset bootstrap — INCIDENTS #6)
+# Multi-agent protocol v2.2 — 2026-11-27
+(v2.1: §2 asset bootstrap — INCIDENTS #6; v2.2: Linux machine move +
+integration branch folded into `main` + live port map — INCIDENTS #8. Claims
+on BOARD cover the whole repo, not just `tools/webgl/` — runtime/art/docs lanes
+claim there too.)
 
 Every rule below is traceable to a dated entry in [INCIDENTS.md](INCIDENTS.md).
 When something here doesn't match reality, reality wins: log the incident, fix
@@ -24,41 +27,45 @@ by two sessions of one operator, colliding with a third OpenCode session
 it: a `git checkout` by agent 2 silently moves agent 1's HEAD, and `git add`
 sweeps agent 1's untracked work into agent 2's commit. Both happened tonight
 (INCIDENTS #2). The canonical clone
-(`C:\Users\joshu\Projects\roku-aquarium`) is **slot A** — the duty-holder's
-and the human's. Everyone else gets a worktree from it:
+(`/home/josh/mellys-aquarium`, Linux host `192.168.1.49`) is **slot A** — the
+duty-holder's and the human's. Everyone else gets a worktree from it:
 
 ```
-cd C:\Users\joshu\Projects\roku-aquarium
+cd /home/josh/mellys-aquarium
 git fetch origin
-git worktree add ..\aquarium-<slot> -b live/<slot> feat/webgl-live
-cd ..\aquarium-<slot>
+git worktree add ../aquarium-<slot> -b live/<slot> origin/main
+cd ../aquarium-<slot>
 ```
 
 A worktree sees only *tracked* files, but the page needs the git-ignored
-build artifacts (fish GLBs, `assets/reef/` scans). Copy them once, from the
-canonical tree — without them the page loads "fine" but the tank is empty
+build artifacts (fish GLBs, `assets/reef/` scans, plant cutouts — ~2.7 GB of
+data, but copy-on-write `--reflink` on this btrfs tree makes it near-free —
+they live only in this tree). Copy them once, from the canonical tree —
+without them the page loads "fine" but the tank is empty
 (404s only in the console):
 
 ```
-robocopy tools\fish-3d ..\aquarium-<slot>\tools\fish-3d /E /XD __pycache__
-robocopy tools\webgl\assets ..\aquarium-<slot>\tools\webgl\assets /E
+cp -a --reflink=auto tools/fish-3d ../aquarium-<slot>/tools/fish-3d
+cp -a --reflink=auto tools/webgl/assets ../aquarium-<slot>/tools/webgl/assets
+cp -a --reflink=auto tools/fish-photo/plants/cut ../aquarium-<slot>/tools/fish-photo/plants/cut
 ```
 
 Your branch is disposable (`live/<slot>`); the shared truth is
-`origin/feat/webgl-live`. Push yours onto it (rebase first, §3):
+`origin/main` (since v2.2: `feat/webgl-live` was merged and retired —
+INCIDENTS #8). Push yours onto it (rebase first, §3):
 
 ```
 git fetch origin
-git rebase origin/feat/webgl-live
-git push origin HEAD:feat/webgl-live
+git rebase origin/main
+git push origin HEAD:main
 ```
 
-When a worktree is no longer needed: `git worktree remove ..\aquarium-<slot>`
+When a worktree is no longer needed: `git worktree remove ../aquarium-<slot>`
 (from the canonical clone) and free the slot row on the board.
 
 ## 3. The session loop (start / work / end)
 
-- **start** — `git fetch origin`, rebase onto `origin/feat/webgl-live`, read
+- **start** — `git fetch origin`, rebase onto `origin/main`, read
   BOARD + the journals of agents whose files you'll touch. Claim your task in
   BOARD *before* editing (claim = a commit, §5).
 - **work** — small coherent commits; never leave work uncommitted at idle.
@@ -70,10 +77,12 @@ When a worktree is no longer needed: `git worktree remove ..\aquarium-<slot>`
 ## 4. Runtime — your port, your page, your freeze
 
 Shared runtime is how agent A's pixel diff ends up measuring agent B's fish.
-Each slot owns a page server started **from its own tree**:
+Each slot owns a page server started **from its own tree** (always pass the
+port explicitly — the serve.py default of 8081 is occupied on this host by
+the strixite LLM shim, INCIDENTS #8):
 
 ```
-python tools/webgl/serve.py <slot page port>     # A:8081 B:8091 C:8101
+python tools/webgl/serve.py <slot page port>     # A:8091 B:8101 C:8102
 ```
 
 Verify only against your port; `pauseAll`/freeze/grab only on your page. The
@@ -99,10 +108,13 @@ journal; you edit theirs never — add your note in yours ("re: kilo, …").
 
 ## 7. Branch policy
 
-`feat/webgl-live` is the integration branch for all WebGL work. When the
-witness checks pass on a pushed tip, `--ff-only` merge it into `main` and
-`origin/main` follows; never rewrite pushed history on `feat/webgl-live`
-after a second agent exists (rebase your *local* onto it, always).
+`main` is the single integration branch (v2.2: the old `feat/webgl-live` was
+merged and deleted; `feat/*` lanes such as `feat/deploy-portability` are
+historic and awaiting a human prune word, docs/APPROVALS.md row 18). Slots
+push to `main` only with rebased, witness-green tips — a pushed tip is a
+publish (human law 2026-11-20), never a staging area; promotion, packaging
+and deploy stay separately gated. Never rewrite pushed history on `main` once
+a second agent exists (rebase your *local* onto it, always).
 
 ## 8. Continual revision (the point of this file)
 

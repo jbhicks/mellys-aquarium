@@ -11,10 +11,11 @@ the *analytic* swim wave from the bake in a vertex shader. The Roku gets six
 frames per species; this gets continuous motion from the same maths.
 
 ```
-python tools/webgl/serve.py            # serves the repo on :8081
+python tools/webgl/serve.py 8091         # slot A page port (B:8101 C:8102;
+                                          # never the 8081 default — strixite shim)
 ```
 
-Open `http://<this-machine-ip>:8081/tools/webgl/` on the Shield.
+Open `http://<this-machine-ip>:8091/tools/webgl/` on the Shield.
 
 ## What is here
 
@@ -54,8 +55,9 @@ should always be checkable against a baked frame of the same species/pose.
 That is the studio/quality loop. DEVLOG §18ad's witness list defines what
 "alive" looks like; §18ae adds membrane motion to it.
 
-**Run.** `python tools/webgl/serve.py` serves the repo on :8081 — open
-`http://<this-machine-ip>:8081/tools/webgl/` on the Shield. `shot_server.py`
+**Run.** `python tools/webgl/serve.py 8091` serves the repo on :8091 (slot A;
+always pass the port — see `coord/README.md` §4) — open
+`http://<this-machine-ip>:8091/tools/webgl/` on the Shield. `shot_server.py`
 is the tiny POST receiver on :8082 used to pull frames out of a headless
 browser; call `window.grab()` from the console to snap the current frame to it.
 

@@ -336,3 +336,19 @@
   REJECTED (single diagonal whip + plug); CaptainObvious 'Coral' scan selected to replace the cluster-A
   procedural lobes (yaw-030 candidate: mean 105.1 vs target 104.0, mock reviewed); limu repetition fix
   is zero-memory (kind rebalance + per-instance stride/dir gait + placement). tools/sim/scenery_plan_C_v0.25.26.md.
+- PROTOCOL v2.2 + TWO-AGENT RE-ARM (2026-11-27, A-opencode, human request): the
+  coordination layer had aged out with the retired Windows box (INCIDENTS #8) —
+  fixed in-place: README rewritten for this host (canonical
+  `/home/josh/mellys-aquarium`, `cp -a` artifact bootstrap, `main` is the
+  integration branch since `feat/webgl-live` was merged+deleted, port map
+  A:8091 B:8101 C:8102 — 8081 is the strixite caddy shim here and cannot bind);
+  serve.py default port 8081→8091; BOARD slots table + volatile runtime table
+  re-censused from `ss -tlnp` (shot_server 898277, hub 1616633, web server
+  2073518) and the in-flight uncommitted candidates (VERIFY-24 shafts hunk,
+  eel sculpt lane) put under named ownership; AGENTS.md census section +
+  AGENT-RUNBOOK prerequisites/first-commands refreshed for Linux (Blender
+  5.2.2 on PATH, .venv Python 3.14.8, Sketchfab token absent on this host);
+  slot A page server started from the canonical tree on :8091 (log
+  `tmp/serve-8091.log`) — the hub's "Studio :8091" link is live again. Single-
+  worktree mode (2026-11-10 human decision) lifted on the human's word today.
+  DUTY unchanged: A. B/C free to claim.

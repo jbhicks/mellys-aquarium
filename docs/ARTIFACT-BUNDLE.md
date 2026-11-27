@@ -34,6 +34,11 @@ milestone is committed in the repo as JSON under `tools/sim/` and
 
 ## Restoring on a new machine
 
+> **2026-11-27 note:** the steps below describe the 2026-11 Windows→Z:-bundle
+> migration and are historical. On the current Linux canonical tree the
+> artifacts already exist; for a new agent **worktree**, use the `cp -a`
+> bootstrap of `tools/webgl/coord/README.md` §2, and all work tracks `main`.
+
 ```powershell
 git clone <remote> && cd roku-aquarium
 git checkout feat/fish-integrity-milestone

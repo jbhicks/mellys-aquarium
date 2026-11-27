@@ -3,32 +3,45 @@
 Single source of live truth. **You own your rows — never edit another agent's
 row or journal.** DUTY rotates per §6 of README. Protocol v2, 2026-11-08 21:05.
 
-DUTY (owns :8081 runtime + merges to main): A-duty (kilo→opencode lineage)
+DUTY (owns :8091 runtime + pushes to main): A-duty (kilo→opencode lineage)
 
 ## Slots
 
-**2026-11-10: single-worktree mode (human decision).** No parallel agents;
-all work lands in the canonical checkout on `main`. The slot protocol below
-is dormant — task claims/journals still apply if a second agent returns.
-Slot B (`live/qwen`) merged and its worktree removed; artifacts copied to
-canonical (INCIDENTS #6 law applied).
+**2026-11-27: two-agent protocol re-armed (human request).** The 2026-11-10
+single-worktree decision is lifted on this Linux host; protocol v2.2 (README +
+INCIDENTS #8) maps slots, ports and the worktree bootstrap to
+`/home/josh/mellys-aquarium`. The old Windows canonical tree is gone; `main`
+is the integration branch (`feat/webgl-live` merged + deleted).
 
 | slot | agent | checkout | branch → integration | page port | journal |
 |---|---|---|---|---|---|
-| A | opencode (was kilo) | `C:\Users\joshu\Projects\roku-aquarium` | `main` | 8081 | kilo.md + opencode.md |
-| B | dormant (was qwen) | *(removed; see 2026-11-10 note)* | `live/qwen` merged | — | qwen.md |
-| C | free | `..\aquarium-C` (worktree) | `live/C` | 8101 | — |
+| A | opencode | `/home/josh/mellys-aquarium` | `main` | 8091 | kilo.md + opencode.md |
+| B | free | `/home/josh/aquarium-B` (worktree) | `live/B` | 8101 | — |
+| C | free | `/home/josh/aquarium-C` (worktree) | `live/C` | 8102 | — |
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
 ## Volatile runtime state (duty keeps this fresh)
 
+Censused live 2026-11-27 on `192.168.1.49` (Linux):
+
 | what | value |
 |---|---|
-| serve.py :8081 | PID 21316 (canonical tree, auto-reload; tree fast-forwarded to `8244c55` + ignored artifacts synced from B) |
-| brs sim :8665 | PID 3948 (canonical tree, `--build` auto package+reload — the ONE sim; :8666/:8091 retired 2026-11-10) |
-| shot_server :8082 | PID 41088 (crash-restarted 2026-11-10: the single-threaded handler died on a raw-bytes POST — it expects base64 dataURL STRINGS; restart from canonical tree) |
-| fleet | 7+ species; web GLBs now the decimated builds (`f1de4de`) — sync assets after any A artifact rebuild |
+| serve.py :8091 (slot A page) | started from canonical tree (see journal); **never** start on 8081 — caddy strixite shim owns it |
+| shot_server :8082 | PID 898277 (127.0.0.1; expects base64 dataURL strings) |
+| review hub :8094 | PID 1616633 (LAN) |
+| web sim server :8665 | PID 2073518 |
+| brs-node sim | run via `npx brs-node` when needed (no persistent PID) |
+| fleet | 7+ species; web GLBs are the decimated builds in the ignored tree |
+
+## In-flight uncommitted work (A lane — hands off per §3)
+
+- `source/main.brs` — VERIFY-24 shaft-motion candidate hunk, held uncommitted
+  until the human verdict (docs/APPROVALS.md row 32); a "keep constant linear
+  drift" word reverts exactly this hunk.
+- `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py` + untracked
+  `eel_loft_head.py`/`eel_sculpt.py` — garden-eel anatomical sculpt lane,
+  species-guarded, eels stay OFF; evidence-only round, not promoted.
 
 ## Tasks
 

@@ -9,6 +9,9 @@ open browser refreshes on changes (JS/modules have no-store; a page refresh is
 enough). For a running server started before this feature, restart it.
 
 Usage: python tools/webgl/serve.py [port]
+
+The default is slot A's page port per coord/README.md v2.2 (8091). Do not use
+8081 on this host — it is held by the strixite LLM shim (INCIDENTS #8).
 """
 import base64
 import json
@@ -23,7 +26,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SHOTS_DIR = os.path.join(ROOT, "tools", "webgl", "shots")
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8081
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8091
 WATCH_PATHS = [
     os.path.join(ROOT, "tools", "webgl"),
     os.path.join(ROOT, "images", "scenery"),

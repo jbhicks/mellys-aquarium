@@ -195,11 +195,11 @@ witnessed.
 
 | need | detail |
 |---|---|
-| Python | 3.11 with `numpy`, `scipy`, `Pillow` (verified: numpy 2.3.5, scipy 1.16.3, Pillow 11.3.0) |
-| Node | ≥ 22 for `npx brs-node` (verified: v24.5.0) |
-| Blender | 5.2, at `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` or on `PATH` (the `BLENDER` env var overrides) |
-| Git-ignored build artifacts | fish GLBs under `tools/fish-3d/build/`, reef scans under `tools/webgl/assets/reef/`, plant cutouts under `tools/fish-photo/plants/cut/` — **not in git**; re-create them with the documented scripts or copy them from an existing tree (the INCIDENTS #6 law) |
-| Credentials | Sketchfab API token in Windows Credential Manager (service `sketchfab`), for CC-BY source models |
+| Python | the repo `.venv` (measured 2026-11-27: Python 3.14.8, numpy 2.5.5, scipy 1.18.1, Pillow 13.0.0) — gates and the deployer **must** run with `.venv/bin/python` (DEPLOY-GUARD, §4) |
+| Node | ≥ 22 for `npx brs-node` (measured 2026-11-27: v26.12.0) |
+| Blender | 5.2 LTS at `/usr/bin/blender` (measured 2026-11-27: 5.2.2; the `BLENDER` env var overrides) |
+| Git-ignored build artifacts | fish GLBs + models under `tools/fish-3d/` (2.1 GB), reef scans under `tools/webgl/assets/reef/` (506 MB), plant cutouts under `tools/fish-photo/plants/cut/` — **not in git**; on this machine they live in the canonical tree, and any new worktree must run the `cp -a` bootstrap of `coord/README.md` §2 (the INCIDENTS #6 law) |
+| Credentials | `ROKU_DEV_PASSWORD` in `~/.config/roku_env.sh` (mode 600, auto-sourced) and `MORPHOSOURCE_API_TOKEN` in `~/.config/morphosource_env.sh` (§4). The old Windows-credential-manager Sketchfab token is **not configured on this host** — source art via MorphoSource/Commons routes, or have the operator set a token env var first |
 | Device | only the 3830R named "Melly's Roku" is authorised for deployment |
 
 ## 6. Where the durable record lives
@@ -207,7 +207,7 @@ witnessed.
 Sub-agent **sessions are ephemeral and are not in the repo**. The durable
 record is:
 
-- the code and its commit history on `feat/fish-integrity-milestone`
+- the code and its commit history on `main`
 - **the review hub** — the human's window into verdict frames. Evidence images
   are committed (or generated) under a hub-mounted root and listed on a card in
   `tools/review_page.py`; regenerate with `python3 tools/review_page.py`. The
@@ -234,8 +234,9 @@ cards with zero image evidence or unresolvable tokens (2026-11-22: a resolver
 bug silently stripped thumbnails from 5 verdict cards; verdicts asked blind).
 ## 7. First ten minutes on a new machine
 
-1. `git clone` + `git checkout feat/fish-integrity-milestone`; read
-   `AGENTS.md`, then `docs/ROADMAP.md` and `coord/README.md` + `coord/BOARD.md`.
+1. `git clone` + `git checkout main`; read `AGENTS.md`, then
+   `docs/ROADMAP.md` and `coord/README.md` + `coord/BOARD.md` (multi-agent
+   slots, ports and the artifact bootstrap for a second tree live there).
 2. Install the toolchain above; confirm `python -c "import numpy, scipy, PIL"`,
    `node --version`, and `blender --version`.
 3. Restore the git-ignored artifacts (or plan to regenerate them).

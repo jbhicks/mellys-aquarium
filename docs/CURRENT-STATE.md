@@ -563,7 +563,7 @@ exits 2 — installed but not witnessed, not a failure.
 ## First commands on the new machine
 
 ```powershell
-git clone <remote> && git checkout feat/fish-integrity-milestone
+git clone <remote> && git checkout main
 python -c "import numpy, scipy, PIL; print('py ok')"; node --version
 sh tools/fish-photo/cut_plants.sh                 # regenerate the plant cutouts (blocker 1)
 python tools/preflight.py --require screensaver_private=0
