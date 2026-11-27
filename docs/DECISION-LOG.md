@@ -5965,3 +5965,17 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   scale (−5.1% / −3.8% vs the 15% target); the goggles fix was the promotion driver.
 - **Byte state.** `dist/aquarium.zip` build-39 (`ad2395ef…`) unchanged — packaging/deploy
   separately gated (deploy word for v0.25.40 given 2026-11-27, after the full gate).
+
+## 2026-11-27 — v0.25.40 DEPLOYED + WITNESSED (user word: "when ready you can deploy")
+
+- **Payload:** queen_angelfish_v4 promotion (V-25, yaw-cap retired) + V-19 C-bend turn2 fleet
+  (18 species) + V-20 school-shadow cap + softer fish_shadow.png + V-21 evolving caustics +
+  V-22 depth/sun-skewed shadows + V-24 lattice sway + breathing light shafts.
+- **Gate:** ROKU-01 `check_all --deploy` 18/18 PASS (deterministic package ×2 byte-identical,
+  brs-node boot witness clean).
+- **Package:** dist/aquarium.zip 18,313,939 B sha256 `1e1f77f7c430842181586022030d577d64504b31546afb014dc15508622f4477`.
+- **Witness (Melly's Roku 3830R, OS 16.0.4):** install ok; on-device size/md5 MATCH; runtime
+  `<screensaver> id=dev v0.25.40: Aquarium`; live console boot line
+  `v0.25.40 start screen=1280x720 ui=FHD display=1920x1080 model=3830X`; stats t=60s
+  `fps=59.7 phase=day hour=10.5 fish=18 bubbles=26`, uptime advancing, zero error lines;
+  screensaver auto-started. VERIFY OK: identity + runtime evidence [PRODUCTION].

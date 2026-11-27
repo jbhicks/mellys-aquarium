@@ -88,7 +88,7 @@
   earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
   Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is
   moot with 39 deployed, scheduling stays the orchestrator's call.
-- **Device: v0.25.39 LIVE + WITNESSED (DEPLOYED, not pending)** (2026-11-25,
+- **Device: v0.25.40 LIVE + WITNESSED (DEPLOYED 2026-11-27)** (user deploy word; supersedes v0.25.39 of 2026-11-25): queen v4 (goggles fixed, yaw-cap retired) + C-bend fleet turns + school-shadow cap + evolving caustics + depth/sun-skewed shadows + swaying breathing shafts. Gate ROKU-01 18/18; zip 18,313,939 B sha256 `1e1f77f7…`; on-device md5 MATCH; boot line v0.25.40; live stats fps=59.7 phase=day fish=18; zero errors. Supersedes v0.25.39 (sha `ad2395ef`):
   VERIFY-14 word 'Deploy 39'): bundled build = ROKU-05 turn-art memory fix +
   ROKU-06 depth tint (TINT OK) + LIFE-01 creature fix parked — garden eels still
   OFF (`creaturesEnabled()` false). check_all 18 pass / 0 fail before upload; zip
