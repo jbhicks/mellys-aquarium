@@ -508,7 +508,8 @@ VERIFY = [
             "HONEST GAP: the 'pixellated in 2D' complaint is NOT proven fixed — texture-level filter −28.5% but filmed cell-scale speckle only −5.1% (metric A 6.6574→6.3203) / −3.8% (metric B 6.1097→5.8756), below the 15% target; pigment-band structure dominates at cell scale.\n"
             "BYTE STATE: nothing promoted; dist build-39 sha ad2395ef unchanged.\n"
             "YOUR CALL: reply 'promote queen v4' (GLB + sheets + yaw-cap retirement, packaging separately gated), 'keep v3 + yaw-cap' (candidate shelved), or 'iterate the texture filter' (hold v4 for a stronger cell-scale speckle pass, then re-present)."},
-    {"vid": "V-24", "short": "sway & breathe light shafts?", "card": "shaft-motion-24", "status": "open",
+    {"vid": "V-24", "short": "sway & breathe light shafts?", "card": "shaft-motion-24", "status": "signed",
+      "signed": "VERDICT 2026-11-27 (OpenCode click): sway & breathe light shafts",
      "unblocks": ["REEF-04"], "stories": ["REEF-04"],
      "title": "Subtle shaft motion: approve the swaying, breathing light shafts for the next package, or keep constant linear drift",
      "ask": "WHAT CHANGES ON TV: Only the sun shafts in the upper water — they sway gently around their lattice anchors and breathe in and out of step, instead of drifting at one constant speed with every column lit. Fish, sand, caustics, shadows are untouched.\n"

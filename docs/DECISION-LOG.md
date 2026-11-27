@@ -5936,3 +5936,8 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   A/B, motion GIF, cell-speckle A/B). Reversal: "keep v3 + yaw-cap" shelves
   the candidate; "iterate the texture filter" holds it for a stronger
   cell-scale speckle pass and re-presents.
+
+## 2026-11-27 — VERIFY-24 verdict (OpenCode click): sway & breathe light shafts (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **sway & breathe light shafts**
+- VERIFY-24 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
