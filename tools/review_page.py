@@ -517,7 +517,8 @@ VERIFY = [
             "HONEST GAP: the 'pixellated in 2D' complaint is NOT proven fixed — texture-level filter −28.5% but filmed cell-scale speckle only −5.1% (metric A 6.6574→6.3203) / −3.8% (metric B 6.1097→5.8756), below the 15% target; pigment-band structure dominates at cell scale.\n"
             "BYTE STATE: nothing promoted; dist build-39 sha ad2395ef unchanged.\n"
             "YOUR CALL: reply 'promote queen v4' (GLB + sheets + yaw-cap retirement, packaging separately gated), 'keep v3 + yaw-cap' (candidate shelved), or 'iterate the texture filter' (hold v4 for a stronger cell-scale speckle pass, then re-present)."},
-    {"vid": "V-26", "short": "swap in the PD-pigment 2D eels?", "card": "eel2d-26", "status": "open",
+    {"vid": "V-26", "short": "swap in the PD-pigment 2D eels?", "card": "eel2d-26", "status": "signed",
+      "signed": "VERDICT 2026-11-27 (OpenCode click): reject",
      "unblocks": ["LIFE-01"], "stories": ["LIFE-01"],
      "title": "Garden eel art, round two: swap the parked loft sheet for the direct-2D PD-pigment warp (your queue-walk pick), or keep the loft sheet",
      "ask": "WHAT CHANGES ON TV: Nothing yet — eels stay OFF either way (V-17 keep-parked stands). This is only about WHICH art is waiting behind that flag.\n"

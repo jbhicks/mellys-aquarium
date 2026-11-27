@@ -6043,3 +6043,21 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   V-17 stands). Evidence: shots/LIFE01-2D/ (sheet, old-vs-new, sway GIF).
 - **Registered as VERIFY-26 (open)**: swap in the PD eels / keep the loft sheet / refine
   first. Nothing promoted; dist v0.25.41 untouched.
+
+## 2026-11-27 — VERIFY-26 verdict (OpenCode click): reject (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **reject**
+- VERIFY-26 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-27 — VERIFY-26 verdict: reject the PD-pigment 2D eels (candidate shelved)
+
+- **The word.** `V-26` signed via the roadmap plugin: **reject**. The direct-2D PD-pigment
+  warp candidate (peek/sway/sway/retract, gate-clean, pigment-true) is SHELVED — the
+  shipped loft-era sheet stays behind the parked flag.
+- **Lane state after the word:** the queue-walk arc's eel half is CLOSED (2D candidate
+  built, measured, presented, rejected — the revert of the dead 3D SCULPT1 lane stands,
+  which was ruled independently by measurement). The moray-crevice half of the arc
+  (LIFE-02 `creature_anchors.py` crevice class) remains the open follow-on if pursued.
+- **Nothing was promoted**; `images/creatures/`, the runtime and `dist/aquarium.zip`
+  (v0.25.41) untouched; `creature_gate` stays green with eels parked (V-17).
+- Evidence preserved on hub card `eel2d-26` (`shots/LIFE01-2D/`) for any future re-look.
