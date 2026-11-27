@@ -5979,3 +5979,39 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `v0.25.40 start screen=1280x720 ui=FHD display=1920x1080 model=3830X`; stats t=60s
   `fps=59.7 phase=day hour=10.5 fish=18 bubbles=26`, uptime advancing, zero error lines;
   screensaver auto-started. VERIFY OK: identity + runtime evidence [PRODUCTION].
+
+## 2026-11-27 — VERIFY-23 promotion executed: achilles_tang_t04 promoted
+
+- **The word.** `V-23` signed via the roadmap plugin earlier (approve); promotion executed
+  post-build-40, so it rides the NEXT package (dist stays at deployed v0.25.40
+  sha `1e1f77f7…`; `zip_verify_art` reads red on tree-vs-zip — documented interim state).
+- **Promoted bytes.** `tools/fish-3d/build/gltf/achilles_tang_t04.glb` (9,477 verts / 18,914
+  tris, watertight multi-part rebuild: closed trunk with 3D lips/eye domes, separate closed
+  dorsal/anal/pelvic/pectoral/crescent-caudal fins, `fin_s` 5.30% outer-rim+caudal so black
+  fin webs stay rich black); `fish.js` GLB map + SPECIES + BAKE_GLB retargeted (t01c1 lineage
+  files kept); swim `achilles_tang_{r,l}.png` 24x110x62 + turn2 (C-bend, bend=0.6)
+  `turn2_achilles_tang_{r,l}.png` 5x110x62 promoted; NEW v1 turn
+  `turn_achilles_tang_{r,l}.png` 3x110x62 (widths 100/66/31, amp 0.15375, balance {1,1},
+  0 shader errors, filmed via route-intercept with private serve/shot ports);
+  `fish_art_table.brs` achilles fh 61->62 re-emitted; manifest rebuilt; film registry
+  T04achilles=current (29 negatives md5-registered), S2bachilles superseded;
+  REPORT.json + turn2_report.json achilles rows -> t04 values.
+- **Gates on candidate bytes (V-23 round):** fish_topology_probe PASS (72% in, 0% odd),
+  fish_fin_coverage 5.30% PASS, snout_profile_gate PASS (A/B/C True, f6% 1.151,
+  canyon 0.000 — the head-on pancake seam of t01c1 is gone), turn2_check G1-G6 PASS,
+  swim gates 0 fails (mirror-exact, 0 holes, nose-right, wave R2 0.955),
+  FISHART02 fin-flutter witness (80,640 diff px, 0 core leak).
+
+## 2026-11-27 — v1 canyon exception ruled (user word: "ok go"); achilles promotion complete
+
+- **The ruling.** The `v1_parity_check` head-on canyon law (≤3.0%) read 3.2% on the promoted
+  `achilles_tang_t04` 85-deg cell. Measured root cause: ONE empty column at the extreme
+  tail-tip edge of a 31-column content span (Lanczos sliver; pixels present in top/bottom
+  rows) — NOT the law's defect class (the t01c1 mid-face pancake split, which t04 kills:
+  true head-on canyon 0.000 per snout_profile_gate law C). User approved a name-scoped
+  exception: `achilles_tang` canyon accepted ≤ 3.3%, any other species or a deeper reading
+  still fails. Exception lives in the gate with the ruling date; GATES.md amended.
+- **Verification after the ruling:** `v1_parity_check` ALL PASS (13 species, negative control
+  still correctly rejected — the law's teeth intact), `turn2_check` 22/22, `manifest_check`
+  OK, `check_all` quick 14/15 with `zip-art` the documented tree-ahead-of-deployed-v40
+  interim red (dist stays at deployed `1e1f77f7` until the next package word).

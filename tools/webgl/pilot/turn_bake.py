@@ -55,6 +55,7 @@ FILMED = {  # bake id -> catalog art stem
     # queen_angelfish_v4.glb (route-intercept, amp 0.15375, no bend, balance 1/1);
     # supersedes the Q2queen v3-era turn sheet.
     'QV4queen': 'queen_angelfish',
+    'T04achilles': 'achilles_tang',
 }
 PAD = 10
 

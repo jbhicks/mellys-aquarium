@@ -353,23 +353,23 @@
   "achilles_tang": {
    "cell": [
     110,
-    61
+    62
    ],
    "sheet_px": [
     550,
-    61
+    62
    ],
-   "scale": 0.07935,
-   "fit_cap": 0.9752,
+   "scale": 0.07932,
+   "fit_cap": 0.9655,
    "union_crop": [
-    921,
-    538,
-    2276,
-    1272
+    919,
+    528,
+    2277,
+    1281
    ],
    "pivot_in_cell": [
     55.95,
-    29.83
+    30.29
    ],
    "mirror_exact": true,
    "poses": [
@@ -377,13 +377,13 @@
      "yaw": 0,
      "content_wh": [
       103,
-      53
+      54
      ],
      "content_bbox_in_cell": [
+      3,
       4,
-      4,
-      106,
-      56
+      105,
+      57
      ],
      "paste_px": [
       2,
@@ -393,14 +393,14 @@
     {
      "yaw": 22.5,
      "content_wh": [
-      100,
-      54
+      101,
+      55
      ],
      "content_bbox_in_cell": [
-      8,
+      7,
       3,
       107,
-      56
+      57
      ],
      "paste_px": [
       2,
@@ -411,13 +411,13 @@
      "yaw": 45,
      "content_wh": [
       88,
-      55
+      56
      ],
      "content_bbox_in_cell": [
       13,
       3,
       100,
-      57
+      58
      ],
      "paste_px": [
       2,
@@ -427,14 +427,14 @@
     {
      "yaw": 67.5,
      "content_wh": [
-      67,
-      56
+      65,
+      57
      ],
      "content_bbox_in_cell": [
-      19,
+      20,
       2,
-      85,
-      57
+      84,
+      58
      ],
      "paste_px": [
       2,
@@ -444,14 +444,14 @@
     {
      "yaw": 90,
      "content_wh": [
-      42,
-      56
+      44,
+      57
      ],
      "content_bbox_in_cell": [
-      27,
+      28,
       2,
-      68,
-      57
+      71,
+      58
      ],
      "paste_px": [
       2,
@@ -459,11 +459,11 @@
      ]
     }
    ],
-   "bytes_r": 38267,
-   "bytes_l": 38184,
-   "tone_sheet_mean_lum": 45.5,
-   "tone_swim_cell0_mean_lum": 50.2,
-   "tone_ratio": 0.907
+   "bytes_r": 38298,
+   "bytes_l": 38106,
+   "tone_sheet_mean_lum": 49.4,
+   "tone_swim_cell0_mean_lum": 54.1,
+   "tone_ratio": 0.914
   },
   "humuhumu": {
    "cell": [

@@ -895,5 +895,39 @@
    "r_bytes": 36233,
    "l_bytes": 36091
   }
+ },
+ {
+  "filmed_id": "T04achilles",
+  "species": "achilles_tang",
+  "baked_at": "2026-11-27 11:07:09",
+  "negatives": [
+   {
+    "file": "B-turn-T04achilles-f0.png",
+    "md5": "5598430eedba80ab8edb1718cac17a7f",
+    "mtime": "2026-11-27 11:07:02"
+   },
+   {
+    "file": "B-turn-T04achilles-f1.png",
+    "md5": "71f3b846deebe8437e5b199b9b01040a",
+    "mtime": "2026-11-27 11:07:03"
+   },
+   {
+    "file": "B-turn-T04achilles-f2.png",
+    "md5": "f8d80ba2f1f40dc4498014fa5d68d40a",
+    "mtime": "2026-11-27 11:07:04"
+   }
+  ],
+  "sheet_closure": null,
+  "cell": [
+   110,
+   62
+  ],
+  "cell_divergence": null,
+  "sheets": {
+   "r": "e042a2fdb164a14af63ca6e5e4c543b4",
+   "l": "c5e09bd441e6e5193e6b24be7e8acf97",
+   "r_bytes": 22339,
+   "l_bytes": 22092
+  }
  }
 ]

@@ -70,7 +70,7 @@ def emit_provenance(name, a_):
 # cleaner_wrasse: v0.15.0 cleaning station (not a catalog species), runtime_special
 # BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
 FRAME = {
-    'achilles_tang': (110, 61),
+    'achilles_tang': (110, 62),
     'anthias': (75, 53),
     'cleaner_wrasse': (100, 31),
     'clown_wrasse': (135, 52),

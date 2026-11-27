@@ -1224,8 +1224,8 @@
     }
    ],
    "species": "achilles_tang",
-   "note": "TANG-01-S2b candidate film of achilles_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/achilles_tang_t01c1/",
-   "status": "current"
+   "note": "TANG-01-S2b candidate film of achilles_tang_t01c1 GLB via route-intercept of the production bake URL (page/drivers unmodified); swim+turn+turn2 negatives md5 from S2b/negs/ archive; sheets in tools/fish-render/out/achilles_tang_t01c1/ | SUPERSEDED 2026-11-27 by T04achilles (V-23 promotion: achilles_tang_t04 rebuild).",
+   "status": "superseded"
   },
   "S2bconvict": {
    "negatives": [
@@ -2523,6 +2523,205 @@
    "species": "queen_angelfish",
    "note": "FISH-ART-07/V-25 queen_angelfish_v4 CANDIDATE film (md5 d824cd2ad95fd9dd970cdbe72f3dc87f) via route-intercept of the production bake URL (page/drivers unmodified; private serve.py + shot sink, :8082 occupied on host 2026-11-27); swim 24f amp 0.615 bob 0.010 (QV4SWIM-queen-f*, combo archived /tmp/opencode/queen-v4/raw) + v1 turn 3-yaw amp 0.15375 no bend balance 1/1 (widths 984/692/561) + turn2 5-pose bend 0.6 (QV4B-turn-f*); sheets baked in /tmp/opencode/queen-v4/sandbox, promoted 2026-11-27: swim 24x120x75 (r 402690 B), turn2 5x120x75 (r 63199 B), v1 turn re-baked in-tree (turn_bake.py QV4queen, r 36233 B)",
    "status": "current"
+  },
+  "T04achilles": {
+   "species": "achilles_tang",
+   "note": "FISH-ART-05/V-23 achilles_tang_t04 PROMOTION film (9,477 verts, fin_s 5.30%, skin md5 27395c91) via route-intercept of the production bake URL (page/drivers unmodified; private serve.py + shot sink); swim 24f amp 0.615 bob 0.012 + turn2 5-pose bend 0.6 (V-19 law) negatives archived /tmp/opencode/achilles-t04/raw; sheets promoted 2026-11-27: swim 24x110x62, turn2 5x110x62 (C-bend), v1 turn re-baked in-tree (turn_bake.py T04achilles)",
+   "status": "current",
+   "negatives": [
+    {
+     "file": "T04SWIM-achilles-f0.png",
+     "md5": "ab1e77fc01bd401a61bf1bb0e669b90e",
+     "bytes": 775488,
+     "mtime": "2026-11-27 01:33:45"
+    },
+    {
+     "file": "T04SWIM-achilles-f1.png",
+     "md5": "140c9c1d7731574ae760ff1a69097902",
+     "bytes": 782114,
+     "mtime": "2026-11-27 01:33:45"
+    },
+    {
+     "file": "T04SWIM-achilles-f10.png",
+     "md5": "02b04aabc4933d49e073c00bb438d23a",
+     "bytes": 869697,
+     "mtime": "2026-11-27 01:33:47"
+    },
+    {
+     "file": "T04SWIM-achilles-f11.png",
+     "md5": "695f8c8fed94d8f4e4374dc9370db3d5",
+     "bytes": 867262,
+     "mtime": "2026-11-27 01:33:48"
+    },
+    {
+     "file": "T04SWIM-achilles-f12.png",
+     "md5": "aa18b0e88149edaace82dd4832aca2d5",
+     "bytes": 864505,
+     "mtime": "2026-11-27 01:33:48"
+    },
+    {
+     "file": "T04SWIM-achilles-f13.png",
+     "md5": "07255b9e43935c00de7b8fa02eec40ca",
+     "bytes": 860083,
+     "mtime": "2026-11-27 01:33:48"
+    },
+    {
+     "file": "T04SWIM-achilles-f14.png",
+     "md5": "6e110aa6a7ef2b2d9154b72699366620",
+     "bytes": 849795,
+     "mtime": "2026-11-27 01:33:48"
+    },
+    {
+     "file": "T04SWIM-achilles-f15.png",
+     "md5": "9d728437919715695945d32cc46f497d",
+     "bytes": 834776,
+     "mtime": "2026-11-27 01:33:49"
+    },
+    {
+     "file": "T04SWIM-achilles-f16.png",
+     "md5": "9f1d7351b9b088aecc901ab7737b39de",
+     "bytes": 820716,
+     "mtime": "2026-11-27 01:33:49"
+    },
+    {
+     "file": "T04SWIM-achilles-f17.png",
+     "md5": "c5dae91db7725c097321b034763c5527",
+     "bytes": 804900,
+     "mtime": "2026-11-27 01:33:49"
+    },
+    {
+     "file": "T04SWIM-achilles-f18.png",
+     "md5": "e0ad66fad87359d89301bd6bf0985d65",
+     "bytes": 791542,
+     "mtime": "2026-11-27 01:33:49"
+    },
+    {
+     "file": "T04SWIM-achilles-f19.png",
+     "md5": "8d51bab40e775ebfe62e617a51744df8",
+     "bytes": 782804,
+     "mtime": "2026-11-27 01:33:49"
+    },
+    {
+     "file": "T04SWIM-achilles-f2.png",
+     "md5": "08f5af83b7a1fb42469372609fca9177",
+     "bytes": 792398,
+     "mtime": "2026-11-27 01:33:45"
+    },
+    {
+     "file": "T04SWIM-achilles-f20.png",
+     "md5": "9029dd470228a96e552ed8ce383359c6",
+     "bytes": 772926,
+     "mtime": "2026-11-27 01:33:50"
+    },
+    {
+     "file": "T04SWIM-achilles-f21.png",
+     "md5": "c7ae1e52f1963296b97a760769f9ce57",
+     "bytes": 765661,
+     "mtime": "2026-11-27 01:33:50"
+    },
+    {
+     "file": "T04SWIM-achilles-f22.png",
+     "md5": "46145872e2320fb09542cba300a518ee",
+     "bytes": 763268,
+     "mtime": "2026-11-27 01:33:50"
+    },
+    {
+     "file": "T04SWIM-achilles-f23.png",
+     "md5": "9fbee78b5b224c7efb2255c2ef74fc79",
+     "bytes": 765624,
+     "mtime": "2026-11-27 01:33:50"
+    },
+    {
+     "file": "T04SWIM-achilles-f3.png",
+     "md5": "4f85ac1419308b21bbdd6ce951cb1722",
+     "bytes": 806471,
+     "mtime": "2026-11-27 01:33:46"
+    },
+    {
+     "file": "T04SWIM-achilles-f4.png",
+     "md5": "78762984d57bca1513266b62fcd7d2a0",
+     "bytes": 820364,
+     "mtime": "2026-11-27 01:33:46"
+    },
+    {
+     "file": "T04SWIM-achilles-f5.png",
+     "md5": "b8599fb576ddfee0ff3da36f992db8ac",
+     "bytes": 839173,
+     "mtime": "2026-11-27 01:33:46"
+    },
+    {
+     "file": "T04SWIM-achilles-f6.png",
+     "md5": "705d84119aac5461c9d2a55d3cc91a6b",
+     "bytes": 853740,
+     "mtime": "2026-11-27 01:33:46"
+    },
+    {
+     "file": "T04SWIM-achilles-f7.png",
+     "md5": "2ac620637df8490375b89f38034e6870",
+     "bytes": 863757,
+     "mtime": "2026-11-27 01:33:47"
+    },
+    {
+     "file": "T04SWIM-achilles-f8.png",
+     "md5": "760de64c0c28956d97446c0da45547a7",
+     "bytes": 868570,
+     "mtime": "2026-11-27 01:33:47"
+    },
+    {
+     "file": "T04SWIM-achilles-f9.png",
+     "md5": "c328226e0b70ee1ac710a0260719d133",
+     "bytes": 872693,
+     "mtime": "2026-11-27 01:33:47"
+    },
+    {
+     "file": "T04TURN2-achilles-f0.png",
+     "md5": "547742a770193f6ce00c32a04701a820",
+     "bytes": 861836,
+     "mtime": "2026-11-27 01:33:50"
+    },
+    {
+     "file": "T04TURN2-achilles-f1.png",
+     "md5": "5778b6c3f3aaec55d317a69317aa31b3",
+     "bytes": 872981,
+     "mtime": "2026-11-27 01:33:51"
+    },
+    {
+     "file": "T04TURN2-achilles-f2.png",
+     "md5": "29b5cf5b4dded1d68321656e266b278a",
+     "bytes": 769275,
+     "mtime": "2026-11-27 01:33:51"
+    },
+    {
+     "file": "T04TURN2-achilles-f3.png",
+     "md5": "89e1746ccb835af3864c487f08adeb6a",
+     "bytes": 580925,
+     "mtime": "2026-11-27 01:33:51"
+    },
+    {
+     "file": "T04TURN2-achilles-f4.png",
+     "md5": "7dd33c987cc86e0d5279c7c74b1517c0",
+     "bytes": 371563,
+     "mtime": "2026-11-27 01:33:51"
+    },
+    {
+     "file": "B-turn-T04achilles-f0.png",
+     "md5": "5598430eedba80ab8edb1718cac17a7f",
+     "bytes": 828295,
+     "mtime": "2026-11-27 11:07:02"
+    },
+    {
+     "file": "B-turn-T04achilles-f1.png",
+     "md5": "71f3b846deebe8437e5b199b9b01040a",
+     "bytes": 587476,
+     "mtime": "2026-11-27 11:07:03"
+    },
+    {
+     "file": "B-turn-T04achilles-f2.png",
+     "md5": "f8d80ba2f1f40dc4498014fa5d68d40a",
+     "bytes": 287458,
+     "mtime": "2026-11-27 11:07:04"
+    }
+   ]
   }
  },
  "archival_unavailable": [

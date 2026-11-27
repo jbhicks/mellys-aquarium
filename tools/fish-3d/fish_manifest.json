@@ -7,61 +7,61 @@
   "achilles_tang": {
    "cell": [
     110,
-    61
+    62
    ],
    "class": "3d-film",
    "filmed_ids": {
     "S2bALTachilles": "diagnostic",
     "S2bCTLachilles": "diagnostic",
-    "S2bachilles": "current",
+    "S2bachilles": "superseded",
+    "T04achilles": "current",
     "achilles": "superseded",
     "achillesm1": "superseded",
     "achillesv24": "diagnostic"
    },
    "provenance": {
     "current_ids": [
-     "S2bachilles"
+     "T04achilles"
     ],
     "state": "registry rounds"
    },
    "sheets": {
     "l": {
      "file": "images/fish/achilles_tang_l.png",
-     "sha256": "f65fb4fee95ebfaa7df4cb5c3c4e5940df09aff19ba7a1b87acc050a01696763"
+     "sha256": "a45a45a6d65eb7a483d50fe49f28e8eb08f590f0334f41a80f4d953fbdd35cb6"
     },
     "r": {
      "file": "images/fish/achilles_tang_r.png",
-     "sha256": "1150ec2d0adef3a8693af5a5587d8d6121a97d12d6dc056c339271fe2d824dca"
+     "sha256": "6c14bedee600b0851a20a635f56fbab89894f10dac67a008dab789dbd03e95a7"
     },
     "turn2_l": {
      "file": "images/fish/turn2_achilles_tang_l.png",
-     "sha256": "03599dc51e5ab244b1fdc0a67b8e97ad7c065e227d1dd0470e2532000185af70"
+     "sha256": "3a6f0a33a82276439c360537a2c996cb52aca73c4fd770557b54bad4454ff805"
     },
     "turn2_r": {
      "file": "images/fish/turn2_achilles_tang_r.png",
-     "sha256": "721337a3a3689660982f82bd1dad7291d7fca17b4b2eb495705aad5c142fad91"
+     "sha256": "60aa6a39aabe5dcb0ef8866d78edb3c459910091692f1b584f212a6de300cc13"
     },
     "turn_l": {
      "file": "images/fish/turn_achilles_tang_l.png",
-     "sha256": "192aed3cec3e23098bb0050f9c9fab202011833bddc29b65de4b892eac116bf2"
+     "sha256": "f787476c25e12c7dec330b7518c3461957795af43e9a733cbfc9c00c47e6a0b2"
     },
     "turn_r": {
      "file": "images/fish/turn_achilles_tang_r.png",
-     "sha256": "647282b70861f93db013f87064523708b7ee278778f787910abb1e50fae2a614"
+     "sha256": "1abf79e264d90c7da7e703699559cff0219e06de97399c466083bd8f2aea194c"
     }
    },
    "studio": {
     "flip": false,
-    "glb_live": "/tools/fish-3d/build/gltf/achilles_tang_webgl.glb",
-    "glb_live_sha256": "79d8dc96e6dad4f9fa7d1d738626f70ce4523b6fd21c6bb6edef5b53eb76524b",
-    "glb_v2_rule": "/tools/fish-3d/build/gltf/achilles_tang_v2.glb",
+    "glb_live": "/tools/fish-3d/build/gltf/achilles_tang_t04.glb",
+    "glb_live_sha256": "b0c73db3841e907d8ae4cf6b3715c5882cc256a082147d5c84862b2f343cc3c5",
     "id": "achilles"
    },
    "turn": {
     "v1": {
      "cell": [
       110,
-      61
+      62
      ],
      "frames": 3,
      "yaw_deg": [
@@ -73,12 +73,12 @@
     "v2": {
      "cell": [
       110,
-      61
+      62
      ],
      "frames": 5,
      "pivot_in_cell": [
       55.95,
-      29.83
+      30.29
      ],
      "yaw_deg": [
       0.0,
@@ -1828,7 +1828,7 @@
    }
   }
  },
- "generated": "2026-11-27T17:21:50+00:00",
+ "generated": "2026-11-27T18:08:11+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

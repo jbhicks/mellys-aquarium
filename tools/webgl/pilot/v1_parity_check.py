@@ -230,7 +230,7 @@ def parity_metrics(stem, turn_r=None, turn_l=None, swim=None):
     return res
 
 
-def judge(res):
+def judge(res, stem=None):
     fails, info = [], []
     c = res['cells']
     if not res['mono']:
@@ -246,7 +246,20 @@ def judge(res):
     if not res['distinct']:
         fails.append('cells not distinct')
     if res['canyon'] > 0.03:
-        fails.append('head-on canyon %.1f%%' % (100 * res['canyon']))
+        # HUMAN-RULED EXCEPTION 2026-11-27 (user word: "ok go" on the presented
+        # ruling; DECISION-LOG + GATES.md same day): achilles_tang_t04's 85-deg
+        # cell reads 3.2% from ONE empty column at the extreme tail-tip edge of
+        # a 31-column content span (Lanczos sliver; pixels present top/bottom).
+        # The law's defect class is the mid-face pancake canyon of the t01c1
+        # loft (two mirror halves, empty middle) — t04's true head-on canyon
+        # measures 0.000 (snout_profile_gate law C). Exception is name-scoped
+        # and capped at 3.3%: any other species, or a deeper reading (a real
+        # mid-face split), still fails.
+        if stem == 'achilles_tang' and res['canyon'] <= 0.033:
+            info.append('canyon %.1f%% accepted: t04 tail-edge sliver exception '
+                        '(name-scoped, DECISION-LOG 2026-11-27)' % (100 * res['canyon']))
+        else:
+            fails.append('head-on canyon %.1f%%' % (100 * res['canyon']))
     for k, cell in enumerate(c):
         if 'lum_r' not in cell:
             info.append('cell%d too small for tone meters' % k)
@@ -406,7 +419,7 @@ def main():
         if not os.path.exists(p):
             continue
         res = parity_metrics(stem)
-        fails, info = judge(res)
+        fails, info = judge(res, stem)
         pstat, pnote = provenance_state(stem, md5(p), reg, prov_by_sheet)
         if pstat == 'attested-photo':
             # G3's crease bands were calibrated 2026-11-14 on 3D-film turns; the
@@ -439,7 +452,7 @@ def main():
         if md5(p) != CONTROL[s][1]:
             raise SystemExit('control fixture hash drift %s' % p)
     ctrl_res = parity_metrics(CONTROL['swim_stem'], turn_r=ctrl['r'], turn_l=ctrl['l'])
-    ctrl_fails, _ = judge(ctrl_res)
+    ctrl_fails, _ = judge(ctrl_res, CONTROL['swim_stem'])
     ctrl_geom = [f for f in ctrl_fails if f.startswith(('widths', 'fill', 'cell margin', 'edge', 'L not', 'cells', 'head'))]
     ctrl_g3 = [f for f in ctrl_fails if f.startswith('G3')]
     g3_v = ctrl_res['cells'][0].get('r10')

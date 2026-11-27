@@ -27,6 +27,7 @@ updating this table in the same commit as the adjudicating human word:
 
 | stage | species | signature | human record |
 |---|---|---|---|
+| v1_parity canyon | achilles_tang | head-on cell2 canyon 3.2% ≤ 3.3 (name-scoped; t04 tail-tip Lanczos sliver, not the mid-face pancake class — t04 true head-on canyon 0.000) | user word "ok go" on the presented ruling, DECISION-LOG 2026-11-27 |
 | pigment | clown_wrasse | keep 13% (photo 0.113 → sheet 0.015) | admission waiver, "keep, log-only" — APPROVALS Decided line, DECISION-LOG 2026-11-19/20 |
 | tank | anthias | colour collapse blue: ref 17.5% → render 3.1% | HELD pending APPROVALS row 3 (keep violet vs go bluer) — DECISION-LOG 587e5d6 |
 
