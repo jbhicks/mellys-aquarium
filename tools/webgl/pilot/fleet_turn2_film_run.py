@@ -6,8 +6,16 @@ TURN convention (25% of swim amp, witness law), shader-error-watched, and the
 balance defaults {1,1} = the rig the swim sheets were filmed at.
 
 Usage (system python3 has playwright):
-  python3 fleet_turn2_film_run.py [bakeid ...]
+  python3 fleet_turn2_film_run.py [bakeid ...] [--bend <frac>] [--prefix <pfx>]
 Requires: serve.py :8091 + shot_server :8082.
+
+--bend <frac>: FISH-MOVE-06 C-bend fraction, passed through to
+  turn2_page_runner.js (&bend=) ONLY when given and non-zero; absent/0 keeps
+  the shipped rigid-yaw film byte-for-byte.
+--prefix <pfx>: film candidate negatives as <pfx>-<id>-f0..4 instead of
+  B2-turn-<id>-f0..4 (clean AND count follow the prefix, so shipped B2-turn
+  negatives are never touched). The runner's prefix is the FULL stem, so we
+  send &prefix=<pfx>- and let it append <id>.
 """
 import glob
 import json
@@ -27,8 +35,33 @@ ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
         "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 
 
+def parse_args(argv):
+    """Split [bakeid ...] [--bend <frac>] [--prefix <pfx>]. Returns
+    (ids, bend, prefix); bend None = flag absent (rigid film, unchanged path)."""
+    ids, bend, prefix = [], None, None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--bend':
+            bend = float(argv[i + 1]); i += 2
+        elif a == '--prefix':
+            prefix = argv[i + 1]; i += 2
+        elif a.startswith('--'):
+            i += 1
+        else:
+            ids.append(a); i += 1
+    return (ids or list(STEM)), bend, prefix
+
+
 def main():
-    ids = [a for a in sys.argv[1:] if not a.startswith('--')] or list(STEM)
+    ids, bend, prefix = parse_args(sys.argv[1:])
+    # runner contract (turn2_page_runner.js): prefix is the FULL stem,
+    # negatives are <prefix>-f<k>; we build <pfx>-<id> per species here.
+    q = ('&bend=%g' % bend) if bend else ''
+
+    def full_prefix(bid):
+        # runner contract: prefix is the FULL stem -> <pfx>-<id>, or shipped B2-turn-<id>
+        return ('%s-%s' % (prefix, bid)) if prefix else ('B2-turn-' + bid)
     results = []
     with sync_playwright() as p:
         try:
@@ -36,7 +69,8 @@ def main():
         except Exception:
             b = p.chromium.launch(headless=True, args=ARGS)
         for bid in ids:
-            for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B2-turn-%s-f*.png' % bid)):
+            negs = os.path.join(ROOT, 'tools/webgl/shots', full_prefix(bid) + '-f*.png')
+            for f in glob.glob(negs):
                 os.remove(f)
             pg = b.new_page(viewport={"width": 1600, "height": 900})
             errs = []
@@ -53,12 +87,13 @@ def main():
                 else:
                     raise RuntimeError('fish page never booted')
                 # main-world arm (orphaned-promise law: script tag, not evaluate)
-                pg.evaluate("""(amp) => {
+                qs = q + (('&prefix=' + full_prefix(bid)) if prefix else '')
+                pg.evaluate("""(a) => {
                     const s = document.createElement('script');
                     s.src = '/tools/webgl/pilot/turn2_page_runner.js?id=' + ARGS_ID +
-                            '&amp=' + amp;
+                            '&amp=' + a.amp + a.qs;
                     document.head.appendChild(s);
-                }""".replace('ARGS_ID', json.dumps(bid)), amp)
+                }""".replace('ARGS_ID', json.dumps(bid)), {'amp': amp, 'qs': qs})
                 state = ''
                 t0 = time.time()
                 while time.time() - t0 < 300:
@@ -66,8 +101,9 @@ def main():
                     if state.startswith('done') or state.startswith('error'):
                         break
                     time.sleep(3)
-                n = len(glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B2-turn-%s-f*.png' % bid)))
-                row.update(state=state[:120], negatives=n, shader_errors=len(errs))
+                n = len(glob.glob(negs))
+                row.update(state=state[:120], negatives=n, shader_errors=len(errs),
+                           bend=bend or 0, prefix=full_prefix(bid))
                 if n < 5 or not state.startswith('done') or errs:
                     row['error'] = 'n=%d state=%s errs=%d' % (n, state[:60], len(errs))
             except Exception as e:
