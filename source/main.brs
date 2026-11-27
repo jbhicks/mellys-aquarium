@@ -1146,35 +1146,53 @@ sub initShafts(ctx as object)
         ctx.shaftRegs.push(CreateObject("roRegion", bm, i * ctx.shaftCellW, 0, ctx.shaftCellW, ctx.shaftCellH))
     end for
     ctx.shaftBytes = bitmapBytes(bm)
+    ctx.shaftT = 0.0
+    ' Anchor-spaced lattice across the water column, each column with its own
+    ' sway and breath rhythm: adjacent shafts stay separated (no 2x glare
+    ' pileup) and fade in and out of step with one another.
     for i = 0 to 3
-        ctx.shafts.push({ x: Rnd(ctx.W) * 1.0, v: (Rnd(0) - 0.5) * 9.0, y: int(-ctx.H * 0.30), lvl: -1, sprite: invalid })
+        x0 = ctx.W * (0.10 + i * 0.21) + (Rnd(0) - 0.5) * ctx.W * 0.05
+        ctx.shafts.push({ x0: x0, x: x0, y: int(-ctx.H * 0.30), swayAmp: ctx.W * (0.042 + i * 0.004), freq: 0.08 + i * 0.019, ph: i * 1.6 + Rnd(0) * 1.2, bFreq: 0.16 + i * 0.025, bPh: i * 1.9 + Rnd(0) * 1.4, lvl: -1, sprite: invalid })
     end for
     print "[aquarium] shafts: "; ctx.shaftRegs.count(); " levels, "; ctx.shafts.count(); " drifting"
 end sub
 
 sub updateShafts(ctx as object, dt as float)
     if ctx.shaftRegs.count() = 0 then return
+    ctx.shaftT = ctx.shaftT + dt
     ' bright in full sun, dim at twilight, gone at night
-    lvl = 2
+    baseLvl = 2
     if ctx.dayNow <> invalid then
         if ctx.dayNow.sun > 0.06 then
-            lvl = 0
+            baseLvl = 0
         else if ctx.dayNow.sun > 0.015 then
-            lvl = 1
+            baseLvl = 1
         end if
     end if
+    nightLvl = ctx.shaftRegs.count() - 1
     for each s in ctx.shafts
-        s.x = s.x + s.v * dt
-        if s.x < -ctx.shaftCellW then s.x = s.x + ctx.W + ctx.shaftCellW
-        if s.x > ctx.W then s.x = s.x - ctx.W - ctx.shaftCellW
+        ' Gentle organic sway around the lattice anchor. y stays fixed so the
+        ' sprite's top and bottom edges never cross into view.
+        s.x = s.x0 + s.swayAmp * Sin(ctx.shaftT * s.freq + s.ph)
+        breath = 0.5 + 0.5 * Sin(ctx.shaftT * s.bFreq + s.bPh)
+        if baseLvl >= nightLvl then
+            sLvl = nightLvl
+        else if baseLvl = 0 then
+            ' Day: 1-2 columns gently soften to dim while the rest stay
+            ' bright, like the WebGL rig's living light.
+            if breath < 0.34 and nightLvl >= 2 then sLvl = 1 else sLvl = 0
+        else
+            ' Twilight: breathing picks between the dim cell and off.
+            if breath < 0.45 then sLvl = nightLvl else sLvl = 1
+        end if
         if s.sprite = invalid then
-            s.sprite = ctx.compositor.NewSprite(int(s.x), int(s.y), ctx.shaftRegs[lvl], 35)
+            s.sprite = ctx.compositor.NewSprite(int(s.x), int(s.y), ctx.shaftRegs[sLvl], 35)
         else
             s.sprite.MoveTo(int(s.x), int(s.y))
         end if
-        if lvl <> s.lvl then
-            s.lvl = lvl
-            s.sprite.SetRegion(ctx.shaftRegs[lvl])
+        if sLvl <> s.lvl then
+            s.lvl = sLvl
+            s.sprite.SetRegion(ctx.shaftRegs[sLvl])
         end if
     end for
 end sub
