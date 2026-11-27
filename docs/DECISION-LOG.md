@@ -5835,3 +5835,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `package.py --sim` and `dist/aquarium.zip` immediately restored to build-39
   sha256 `ad2395ef…`); `review_page.py --check` PASS (50 cards, 0 uncovered).
   Fleet A/B evidence: `tools/webgl/shots/FISHMOVE06/FISHMOVE06-cbend-fleet-ab.png`.
+
+## 2026-11-27 — FISH-ART-02 studio fin-flutter A/B witness complete
+
+- **What was proven.** Added `tools/webgl/pilot/fin_flutter_witness.py` to test
+  `aFish.x` ON (`fin=1`) vs zeroed in-memory (`fin=0` control, all wave/light/
+  camera state identical) across phases `0.00/0.25/0.50/0.75` (`uAmp=0.615`,
+  `uSpd=2.60`, fish isolated): `anthias` (`fin_diff_px=29,240`,
+  `edge_travel_px=7,843`, `leak=0` across `83,565` core px) and candidate
+  `achilles_tang_t04` (`fin_diff_px=80,640`, `edge_travel_px=18,420`, `leak=0`
+  across `593,856` core px; dark fin web stays near-black while outer rim and
+  crescent tail ripple).
+- **Evidence.** `tools/webgl/shots/FISHART02/FISHART02-fin-flutter-ab.png` and
+  `FISHART02-fin-flutter.gif`. Shipped-sheet probes: `fish_fin_travel_probe.py`
+  (2.2 px anthias) and `baked_tail_flutter_probe.py` (0 non-tail-ward sheets).
+  Device review rides on open `VERIFY-23`.

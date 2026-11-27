@@ -51,10 +51,12 @@ retiring an asset cannot make a gate grade the wrong file.
 
 ## FISH-ART-02 — Fin attributes, anatomical classification, and shader wiring
 
-**Priority/status:** M0 / Verification — all clauses CLOSED 2026-11-20 (coverage
-gate OK fleet-wide, sail-on-body closed by the envelope law, region clause
-transferred to FISH-ART-05, census done); motion witness on the next re-export
-completes acceptance.
+**Priority/status:** M0 / Verification — all clauses CLOSED 2026-11-20; **studio
+fin-flutter A/B witness COMPLETE 2026-11-27** (`pilot/fin_flutter_witness.py`
+on live `anthias` + candidate `achilles_tang_t04` — `fin=1` vs `fin=0` at
+identical frozen phases proves fin ripple/shimmer with **0 px** body-core
+leak). Device/human review rides on `VERIFY-23` (`achilles_tang_t04` outer-rim
+fin flags).
 
 Fleet measurement 2026-11-20: fin-attribute gate OK on all 23 pipeline GLBs (coverage in law, 10/10 uniforms
 wired). Residual suspects named for the next probe: `raccoon_butterfly_v2`
@@ -91,9 +93,17 @@ story's topology work is otherwise complete.
 
 Prepared skins are RGB, so the old alpha-based fin test marked zero vertices.
 The new `fish_fin_coverage.py` gate reproduces that failure and `uSpd` is now
-wired. Candidate exports have nonzero flags and representative studio A/B
-captures. This proves the dead path is repaired, not that fin anatomy or motion
-is complete.
+wired. **Studio fin-flutter A/B witness (2026-11-27):** `pilot/fin_flutter_witness.py`
+compares `aFish.x` ON vs zeroed in-memory (`fin=0` control) across four frozen
+swim phases (`uAmp=0.615`, `uSpd=2.6`, fish isolated on transparent background):
+`anthias` (`fin_diff_px=29,240`, `edge_travel_px=7,843`, `body_core=83,565 px`,
+**`leak=0 px`**, `luma ON/OFF=76.4/67.3`) and candidate `achilles_tang_t04`
+(`fin_diff_px=80,640`, `edge_travel_px=18,420`, `body_core=593,856 px`,
+**`leak=0 px`**, `luma ON/OFF=66.9/54.3`, dark web stays black). Evidence:
+`shots/FISHART02/FISHART02-fin-flutter-ab.png` and `FISHART02-fin-flutter.gif`
+(linked to `VERIFY-23`). Shipped-sheet travel baseline: `fish_fin_travel_probe.py`
+(`anthias 2.2 px`, `mandarin_fish 1.5 px`) and `baked_tail_flutter_probe.py`
+(0 non-tail-ward sheets).
 
 ### Remaining implementation shape
 
