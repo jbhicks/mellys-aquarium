@@ -20,6 +20,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import hashlib
 import urllib.request
@@ -28,7 +29,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'fish-render'))
 
+TMP_DIR = '/tmp/opencode' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'opencode')
+
 # args parsed before importing playwright-only deps
+if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
+    print(__doc__)
+    sys.exit(0)
+
 IDS = [a for a in sys.argv[1:] if not a.startswith('--')]
 URL = "http://127.0.0.1:8091/tools/webgl/index.html"
 
@@ -72,14 +79,56 @@ def fishcore_amp(stem):
     return round((sw or 0.16) / 0.26, 3)
 
 
+def launch_browser(p, browser_path=None):
+    """Cross-platform browser launch: /usr/bin/chromium on Linux,
+    fallback to Playwright Chromium or system Chrome on Windows."""
+    launch_kwargs = {'headless': True, 'args': ARGS}
+    if browser_path:
+        launch_kwargs['executable_path'] = browser_path
+    elif os.path.exists('/usr/bin/chromium'):
+        launch_kwargs['executable_path'] = '/usr/bin/chromium'
+
+    try:
+        return p.chromium.launch(**launch_kwargs)
+    except Exception:
+        launch_kwargs.pop('executable_path', None)
+        try:
+            return p.chromium.launch(**launch_kwargs)
+        except Exception:
+            launch_kwargs['channel'] = 'chrome'
+            return p.chromium.launch(**launch_kwargs)
+
+
+def parse_args(argv):
+    ids = []
+    port = 8091
+    browser_path = None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ('-h', '--help'):
+            print(__doc__)
+            sys.exit(0)
+        elif a == '--port':
+            port = int(argv[i + 1]); i += 2
+        elif a == '--browser-path':
+            browser_path = argv[i + 1]; i += 2
+        elif a.startswith('--'):
+            i += 1
+        else:
+            ids.append(a); i += 1
+    return (ids or IDS or list(STEM)), port, browser_path
+
+
 def main():
-    ids = IDS or list(STEM)
+    if '-h' in sys.argv or '--help' in sys.argv:
+        print(__doc__)
+        return 0
+    ids, port, browser_path = parse_args(sys.argv[1:])
+    url = f"http://127.0.0.1:{port}/tools/webgl/index.html"
     results = []
     with sync_playwright() as p:
-        try:
-            b = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
-        except Exception:
-            b = p.chromium.launch(headless=True, args=ARGS)
+        b = launch_browser(p, browser_path)
         for bid in ids:
             stem = STEM[bid]
             for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-pilot-' + bid + '-f*.png')):
@@ -89,7 +138,7 @@ def main():
             pg.on("console", lambda m: errs.append(m.text[:90]) if "Shader Error" in m.text else None)
             row = {'id': bid, 'stem': stem, 'amp': fishcore_amp(stem)}
             try:
-                pg.goto(f"{URL}?bake={bid}&frames=1&v=fleet-1118", wait_until="load", timeout=120000)
+                pg.goto(f"{url}?bake={bid}&frames=1&v=fleet-1118", wait_until="load", timeout=120000)
                 t0 = time.time()
                 while time.time() - t0 < 240:
                     if pg.evaluate("() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)"):

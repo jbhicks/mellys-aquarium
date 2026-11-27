@@ -29,3 +29,10 @@
 - **`FISH-ART-02` / `FISH-MOVE-02` cross-platform probes (`fin_flutter_witness.py`, `fish_arc_dur_controlled.py`)**: updated for Windows execution (thresholds untouched); both **PASS** on `59077df` (`yellow` 3.67x / `parrot` 5.07x settle ratios; `anthias` 29,496 / `achilles_t04` 31,092 fin px with `0` body-core leak).
 - **`FISH-MOVE-02` 15-species posture spread**: finished filming all 15 available species into gitignored `tools/fish-3d/build/candidate_posture/` + `SUMMARY.md` (`100%` PCA tilt pass).
 - **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.
+
+## 2026-11-27 11:58 — Batch 10 complete & pushed to `main`
+
+- **`LIB-01` / `BAKE-04` (`tools/check_all.py`)**: wired `ram-budget` (`tools/webgl/pilot/ram_budget_audit.py --selftest`, 0.1s) into `QUICK`.
+- **`REEF-03` / `REEF-04` studio probes**: ran `reef_integration_probe.js` (148 bodies, 0 floating, `baseGapMin 0.052`) and `reef_silhouette_probe.js` (`moduleIdentity True`, 0 false daylight leaks, 0 JS errors) on `f313eb4`.
+- **`BAKE-05` cross-platform runners**: updated `fleet_film_run.py`, `fleet_turn2_film_run.py`, `turn2_fleet_legend.py`, `eel_film_run.py`, `moray_film_run.py`, and `capture_fish_runner.py` with `--help`, `--port`, `--browser-path`, Playwright/Chrome fallback, and `tempfile.gettempdir()` fallback (preserving Linux defaults).
+- **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.

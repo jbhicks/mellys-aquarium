@@ -43,10 +43,18 @@ def have():
 args = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
         "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 with sync_playwright() as p:
+    launch_kwargs = {'headless': True, 'args': args}
+    if os.path.exists('/usr/bin/chromium'):
+        launch_kwargs['executable_path'] = '/usr/bin/chromium'
     try:
-        b = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=args)
+        b = p.chromium.launch(**launch_kwargs)
     except Exception:
-        b = p.chromium.launch(headless=True, args=args)
+        launch_kwargs.pop('executable_path', None)
+        try:
+            b = p.chromium.launch(**launch_kwargs)
+        except Exception:
+            launch_kwargs['channel'] = 'chrome'
+            b = p.chromium.launch(**launch_kwargs)
     def spawn(pg, sid):
         # the fleet is capped, so rare species never seed; trim and ask the page
         # to spawn the missing one (window.__spawnSchool is the boot debug handle)

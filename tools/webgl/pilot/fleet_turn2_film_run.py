@@ -21,12 +21,17 @@ import glob
 import json
 import os
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
-from fleet_film_run import STEM, fishcore_amp  # noqa: E402  (single source of truth)
+from fleet_film_run import STEM, fishcore_amp, launch_browser, TMP_DIR  # noqa: E402  (single source of truth)
+
+if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
+    print(__doc__)
+    sys.exit(0)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -36,25 +41,38 @@ ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
 
 
 def parse_args(argv):
-    """Split [bakeid ...] [--bend <frac>] [--prefix <pfx>]. Returns
-    (ids, bend, prefix); bend None = flag absent (rigid film, unchanged path)."""
+    """Split [bakeid ...] [--bend <frac>] [--prefix <pfx>] [--port <port>] [--browser-path <path>]. Returns
+    (ids, bend, prefix, port, browser_path); bend None = flag absent (rigid film, unchanged path)."""
     ids, bend, prefix = [], None, None
+    port = 8091
+    browser_path = None
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a == '--bend':
+        if a in ('-h', '--help'):
+            print(__doc__)
+            sys.exit(0)
+        elif a == '--bend':
             bend = float(argv[i + 1]); i += 2
         elif a == '--prefix':
             prefix = argv[i + 1]; i += 2
+        elif a == '--port':
+            port = int(argv[i + 1]); i += 2
+        elif a == '--browser-path':
+            browser_path = argv[i + 1]; i += 2
         elif a.startswith('--'):
             i += 1
         else:
             ids.append(a); i += 1
-    return (ids or list(STEM)), bend, prefix
+    return (ids or list(STEM)), bend, prefix, port, browser_path
 
 
 def main():
-    ids, bend, prefix = parse_args(sys.argv[1:])
+    if '-h' in sys.argv or '--help' in sys.argv:
+        print(__doc__)
+        return 0
+    ids, bend, prefix, port, browser_path = parse_args(sys.argv[1:])
+    url = f"http://127.0.0.1:{port}/tools/webgl/index.html"
     # runner contract (turn2_page_runner.js): prefix is the FULL stem,
     # negatives are <prefix>-f<k>; we build <pfx>-<id> per species here.
     q = ('&bend=%g' % bend) if bend else ''
@@ -64,10 +82,7 @@ def main():
         return ('%s-%s' % (prefix, bid)) if prefix else ('B2-turn-' + bid)
     results = []
     with sync_playwright() as p:
-        try:
-            b = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
-        except Exception:
-            b = p.chromium.launch(headless=True, args=ARGS)
+        b = launch_browser(p, browser_path)
         for bid in ids:
             negs = os.path.join(ROOT, 'tools/webgl/shots', full_prefix(bid) + '-f*.png')
             for f in glob.glob(negs):
@@ -78,7 +93,7 @@ def main():
             amp = round(fishcore_amp(STEM[bid]) * 0.25, 4)
             row = {'id': bid, 'amp': amp}
             try:
-                pg.goto(f"{URL}?bake={bid}&frames=1&v=turn2-1119", wait_until="load", timeout=120000)
+                pg.goto(f"{url}?bake={bid}&frames=1&v=turn2-1119", wait_until="load", timeout=120000)
                 t0 = time.time()
                 while time.time() - t0 < 240:
                     if pg.evaluate("() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)"):

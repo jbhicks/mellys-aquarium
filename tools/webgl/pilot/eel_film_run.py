@@ -24,7 +24,7 @@ import time
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-ROOT = '/home/josh/mellys-aquarium'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 URL = "http://127.0.0.1:8091/tools/webgl/index.html"
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
         "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
@@ -48,10 +48,18 @@ PROJECT = """(a) => {
 
 def main():
     with sync_playwright() as p:
+        launch_kwargs = {'headless': True, 'args': ARGS}
+        if os.path.exists('/usr/bin/chromium'):
+            launch_kwargs['executable_path'] = '/usr/bin/chromium'
         try:
-            b = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+            b = p.chromium.launch(**launch_kwargs)
         except Exception:
-            b = p.chromium.launch(headless=True, args=ARGS)
+            launch_kwargs.pop('executable_path', None)
+            try:
+                b = p.chromium.launch(**launch_kwargs)
+            except Exception:
+                launch_kwargs['channel'] = 'chrome'
+                b = p.chromium.launch(**launch_kwargs)
         pg = b.new_page(viewport={"width": 1600, "height": 900})
         errs = []
         pg.on("console", lambda m: errs.append(m.text[:90]) if "Shader Error" in m.text else None)
