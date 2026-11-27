@@ -17,7 +17,7 @@ is the integration branch (`feat/webgl-live` merged + deleted).
 |---|---|---|---|---|---|
 | A | opencode | `/home/josh/mellys-aquarium` | `main` | 8091 | kilo.md + opencode.md |
 | B | free | `/home/josh/aquarium-B` (worktree) | `live/B` | 8101 | — |
-| C | free | `/home/josh/aquarium-C` (worktree) | `live/C` | 8102 | — |
+| C | gemini (Windows swarm) | `C:\Users\joshu\Projects\roku-aquarium` | `main` | 8102 | C-gemini.md |
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
