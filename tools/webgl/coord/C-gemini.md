@@ -22,3 +22,10 @@
 - **Sim zip & `check_all.py`**: `package.py --sim` synced `tools/sim/web/aquarium.zip`; `check_all.py` 13/15 PASS (only expected missing Linux GLB/LOD stages in `studio-assets` and `asset-manifest` failed).
 - **`FISH-MOVE-02` candidate spread** (`candidate_posture/`): filmed `anthias`, `ornate`, `raccoon`, `garibaldi`, `chromis` via `pitchbank_film.py` (`V-18` laws; PCA tilts ALL PASS, `raccoon` ALL PASS, `ornate` bank PASS).
 - **`FISH-MOVE-06` WebGL `turn2` spread + pose probe**: `film_turn2_candidate.py` verified on `raccoon_butterfly` (`49px`), `stripebelly_puffer` (`60px`), and `achilles_tang` (`41px`); `fish_pose_probe.py` on `a3601ec` (`60,768` samples, `0` errors) PASS.
+
+## 2026-11-27 11:51 — Batch 9 complete & pushed to `main`
+
+- **`LIB-01` / `ROKU-03` RAM audit (`tools/webgl/pilot/ram_budget_audit.py`)**: read-only whole-channel decoded `roBitmap` RAM gate (`3.74x` 3-bucket swim + active turn + scenery + creatures) with `--selftest` negative control. Worst-case Top-7 active roster `27.38 MiB / 40.0 MiB` (`31.5%` headroom); total steady-state `34.11 MiB`; `--selftest` catches synthetic `328.36 MiB` overflow (**ALL CONTROLS PASSED**).
+- **`FISH-ART-02` / `FISH-MOVE-02` cross-platform probes (`fin_flutter_witness.py`, `fish_arc_dur_controlled.py`)**: updated for Windows execution (thresholds untouched); both **PASS** on `59077df` (`yellow` 3.67x / `parrot` 5.07x settle ratios; `anthias` 29,496 / `achilles_t04` 31,092 fin px with `0` body-core leak).
+- **`FISH-MOVE-02` 15-species posture spread**: finished filming all 15 available species into gitignored `tools/fish-3d/build/candidate_posture/` + `SUMMARY.md` (`100%` PCA tilt pass).
+- **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.

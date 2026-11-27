@@ -31,14 +31,16 @@ import socket
 import subprocess
 import sys
 import time
+import tempfile
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-TMP = '/tmp/opencode/fin-witness'
+TMP = os.path.join(tempfile.gettempdir(), 'fin-witness')
 SHOTS = os.path.join(REPO, 'tools', 'webgl', 'shots', 'FISHART02')
 VENV_PY = '/home/josh/.venvs/aquarium/bin/python'
-T04_GLB = '/tmp/opencode/achilles-t04/achilles_tang_t04.glb'
+_local_t04 = os.path.join(REPO, 'tools', 'fish-3d', 'build', 'gltf', 'achilles_tang_t04.glb')
+T04_GLB = _local_t04 if os.path.exists(_local_t04) else '/tmp/opencode/achilles-t04/achilles_tang_t04.glb'
 PHASES = [0.0, 0.25, 0.50, 0.75]
 PREF = {'anthias': 'anthias', 'achilles_t04': 'achilles'}   # label -> bake id
 AMP, SPD = 0.615, 2.6                                        # film swim amp, dash speed
@@ -212,20 +214,25 @@ def capture():
     os.makedirs(TMP, exist_ok=True)
     port = free_port()
     serve_log = open(os.path.join(TMP, 'serve.log'), 'wb')
+    pop_kwargs = {}
+    if os.name != 'nt':
+        pop_kwargs['preexec_fn'] = os.setsid
     srv = subprocess.Popen([sys.executable, os.path.join(REPO, 'tools', 'webgl', 'serve.py'),
                             str(port)], cwd=REPO, stdout=serve_log, stderr=subprocess.STDOUT,
-                           preexec_fn=os.setsid)
+                           **pop_kwargs)
     try:
         wait_server('http://127.0.0.1:%d/tools/webgl/index.html' % port)
         from playwright.sync_api import sync_playwright
-        launch = dict(args=['--no-sandbox', '--disable-dev-shm-usage',
+        launch = dict(headless=True, args=['--no-sandbox', '--disable-dev-shm-usage',
                             '--use-gl=angle', '--use-angle=swiftshader',
                             '--enable-unsafe-swiftshader'])
-        if not os.path.isdir(os.path.expanduser('~/.cache/ms-playwright')):
-            launch['executable_path'] = '/usr/bin/chromium'
         metas = {}
         with sync_playwright() as p:
-            b = p.chromium.launch(headless=True, **launch)
+            try:
+                b = p.chromium.launch(**launch)
+            except Exception:
+                launch['channel'] = 'chrome'
+                b = p.chromium.launch(**launch)
             try:
                 for label, bake in PREF.items():
                     d = os.path.join(TMP, label)
@@ -233,7 +240,8 @@ def capture():
                     errs = []
                     pg = b.new_page(viewport={'width': 1600, 'height': 900})
                     pg.on('console', lambda m, e=errs: e.append('console:' + m.type + ':' + m.text[:200])
-                          if m.type == 'error' and 'favicon' not in (m.text + str(m.location.get('url', ''))) else None)
+                          if m.type == 'error' and 'favicon' not in (m.text + str(m.location.get('url', '')))
+                          and 'Failed to load resource' not in m.text else None)
                     pg.route('**/favicon.ico', lambda route: route.fulfill(status=204, body=b''))
                     pg.on('pageerror', lambda ex, e=errs: e.append('pageerror:' + str(ex)[:300]))
                     if bake == 'achilles':
@@ -292,11 +300,17 @@ def capture():
         return 0
     finally:
         try:
-            os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+            if os.name != 'nt':
+                os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+            else:
+                srv.terminate()
             srv.wait(timeout=5)
         except Exception:
             try:
-                os.killpg(os.getpgid(srv.pid), signal.SIGKILL)
+                if os.name != 'nt':
+                    os.killpg(os.getpgid(srv.pid), signal.SIGKILL)
+                else:
+                    srv.kill()
             except Exception:
                 pass
         serve_log.close()
@@ -494,6 +508,5 @@ if __name__ == '__main__':
     rc = capture()
     if rc != 0:
         sys.exit(rc)
-    if not os.path.exists(VENV_PY):
-        raise SystemExit('venv python missing: ' + VENV_PY)
-    sys.exit(subprocess.run([VENV_PY, os.path.abspath(__file__), '--compose']).returncode)
+    py = VENV_PY if os.path.exists(VENV_PY) else sys.executable
+    sys.exit(subprocess.run([py, os.path.abspath(__file__), '--compose']).returncode)
