@@ -149,6 +149,15 @@ def scan_docs():
 
 
 CURATED = [
+    ("achilles-t04-23", "ACHILLES TANG REBUILD — multi-part `achilles_tang_t04` (18.9k tris vs t01c1's 266k pancake), closed watertight head + separate fins, all gates green: promote into the studio GLB and swim/turn2 sheets, or keep t01c1",
+      "WHAT YOU ARE BEING ASKED: one word — 'promote Achilles t04' (the rebuilt candidate replaces the studio achilles GLB and the swim/turn2 sheets get re-baked from it; packaging and deploy stay separately gated) or 'keep t01c1' (the candidate stays shelved, nothing moves).\n"
+      "WHAT THE CANDIDATE IS: `achilles_tang_t04.glb` (/tmp/opencode/achilles-t04/, 18,914 tris, 9,477 verts, 2.06 MB — vs the shipped t01c1's 266K tris / 25.9 MB), built cleanly from the real *Acanthurus achilles* silhouette + the pinned PBR skin (md5 `27395c91…`). t01c1's head is a pancake with an open midline canyon; t04's trunk is closed and watertight — 3D lips, eye domes — with separate closed dorsal/anal/pelvic/3D pectoral/crescent caudal fins. A `COLOR_0` `fin_s` attribute (5.30% of verts: outer rim + caudal) keeps the black fin webs rich black under `fish-shader.js` instead of turning chalky grey.\n"
+      "WHAT TO CHECK: The sheet A/B is the 24-cell swim + 5-pose turn2 bend vs the shipped t01c1, head-on A/B included, gate metrics printed on it. The GIF loops the swim and the turn arc. The 3D comparison is the point of the rebuild: t01c1's pancake canyon vs t04's closed head, lips, eyes and pectorals. The turntable shows the same candidate from four angles.\n"
+      "GATES (all on the candidate bytes): fish_topology_probe PASS (72% rays-in, 0% odd-parity, median lum 20 under the pinned dark-skin waiver); fish_fin_coverage OK (all 10 uniforms wired — the FISH-ART-02 contract); snout_profile_gate PASS (A=True B=True C=True, f6% 1.151, canyon 0.000 — the FISH-ART-05 snout law); turn2_check PASS (G1–G6 candidate scope, foreshortening widths [103, 101, 88, 65, 44]; honest flag: tone ratio 0.914 is a content review note, not a seam failure); swim checks 0 fails (24×110×62, byte-exact mirror, 0 holes, nose_right IoU gap 0.281, wave sine R²=0.955).\n"
+      "BYTE STATE: nothing moved — no GLB, sheet, runtime or package file touched; `dist/aquarium.zip` build-39 sha `ad2395ef` unchanged.\n"
+      "YOUR CALL: reply 'promote Achilles t04' to schedule the studio GLB + sheet promotion (deploy stays separately gated), or 'keep t01c1' and the candidate is shelved.",
+      "shots/ACHILLES_T04/ACHILLES_T04-sheet-ab.png shots/ACHILLES_T04/ACHILLES_T04-motion.gif shots/ACHILLES_T04/ACHILLES_T04-compare-3d.png shots/ACHILLES_T04/ACHILLES_T04-turntable.png",
+      "docs/stories/fish-anatomy-and-art.md §FISH-ART-05 + §FISH-ART-02, docs/APPROVALS.md row 31, docs/DECISION-LOG.md 2026-11-27"),
     ("posture-bars", "FISH-MOVE-02 — scan-geometry posture bars, and whether the ±16° bank rung is worth a baked cell",
       "WHAT CHANGES: Nothing on the TV. This is the first step of the posture batch you released (VERIFY-11). The two proxy bars were calibrated on the rejected loft. On the shipped scan tang they false-fail a symmetric disc (pair gap 9 px and 8 px vs a floor of 15) and a pure rotation (box-fill, not area).\n"
       "WHAT TO CHECK: The first figure is the yellow tang at the 110 px catalog cell, one scale for every rung. The ±16 pair differs by 1.9 px of height. The ±31 pair is 7.6 and 10.5 px shorter than the yaw-only fish. The second figure is the old law versus the re-derived one: the new law still catches a copied-sign turn, an 11% dorsal erase, and the rejected loft's same-sign hardbank.\n"
@@ -471,35 +480,47 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-18", "short": "drop ±16 bank rung?", "card": "posture-bars", "status": "open",
+    {"vid": "V-23", "short": "promote new Achilles tang?", "card": "achilles-t04-23", "status": "open",
+     "unblocks": ["FISH-ART-05", "FISH-ART-02"], "stories": ["FISH-ART-05", "FISH-ART-02"],
+     "title": "Rebuilt multi-part Achilles Tang (achilles_tang_t04): promote into the studio GLB + swim/turn2 sheets, or keep t01c1",
+     "ask": "WHAT CHANGES ON TV: Nothing yet. A 'promote' word schedules the studio GLB + swim/turn2 sheet re-bake from the rebuilt candidate; packaging and deploy stay separately gated.\n"
+            "WHAT TO CHECK: Card achilles-t04-23. The 3D comparison is the heart of it — shipped t01c1 is a pancake with an open midline canyon; t04 is a closed watertight head (3D lips, eye domes, pectorals) with separate closed fins, built from the real Acanthurus achilles silhouette + the pinned PBR skin. The sheet A/B and GIF are the swim/turn art the promotion would bake. Gates are green on the candidate bytes (topology 72%/0%-odd, fin coverage OK, snout A/B/C PASS with canyon 0.000, turn2 PASS with tone 0.914 flagged as a content note, swim 0 fails).\n"
+            "BYTE STATE: no repo asset, runtime or package touched; dist build-39 sha ad2395ef unchanged.\n"
+            "YOUR CALL: reply 'promote Achilles t04' or 'keep t01c1'."},
+    {"vid": "V-18", "short": "drop ±16 bank rung?", "card": "posture-bars", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): adopt bars, drop ±16, keep ±31",
      "unblocks": ["FISH-MOVE-02"], "stories": ["FISH-MOVE-02"],
      "title": "Posture bars on scan geometry: adopt them, and drop the ±16° baked rung",
      "ask": "WHAT CHANGES ON TV: Nothing in this slice. It decides what the posture batch is allowed to film.\n"
             "WHAT TO CHECK: At the 110 px catalog cell the ±16 bank pair differs by 1.9 px. The ±31 pair shortens by 7.6 and 10.5 px. The old loft-era bars false-fail the scan disc; the re-derived bars still catch a copied-sign turn and an erased dorsal.\n"
             "GATE UPDATE (2026-11-26): the re-derived law is now the implemented gate — pitchbank_film.py scores true-area bands + the separation-channel bank law through posture_bars.py's own functions, and the roll sign reads the 3D dorsal_deg_from_up probe (fixing a false same-sign on the current bytes). Yellow film GATES PASS; achilles passes all 11 rungs; the copied-sign and 11% dorsal-erase forgeries still FAIL. check_all quick 15/15, dist build-39 sha unchanged. Implementation complete, awaiting the human pick (VERIFY-18) — not signed.\n"
             "YOUR CALL: 'adopt bars, drop ±16, keep ±31' — pitch stays a runtime rotation. Or name a rung you still want as a baked cell."},
-    {"vid": "V-19", "short": "bake the C-bend?", "card": "cbend-19", "status": "open",
+    {"vid": "V-19", "short": "bake the C-bend?", "card": "cbend-19", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): bake C-bend",
      "unblocks": ["FISH-MOVE-06", "FISH-ART-05"], "stories": ["FISH-MOVE-06", "FISH-ART-05"],
      "title": "C-bend turn2: sheet baked, gate-green — bake the fleet, or keep the rigid card",
      "ask": "WHAT CHANGES ON TV: Nothing until a later promotion. The yellow scan snout is closed, so a bend will not open a hole in the nose.\n"
             "WHAT TO CHECK: Watch the GIF — regenerated from the baked C-bend frames. Left is the rigid card, right is the C-bend, same head yaw, studio zoom on top and the 110 px cell below. The new sheet A/B is production rigid versus the baked sheet; the sheet PNGs below it are the actual baked L/R bytes. The tail should trail. The nose should stay put.\n"
             "GATE UPDATE (2026-11-26): the yellow tang C-bend turn2 sheet is BAKED and every gate is green on the final bytes — turn2_check 10/10 PASS (cell 110x78, tone 0.959, byte-exact L/R mirror, pose0==swim, leak controls), fish_gate ALL GREEN, turn2_pacing_check PASS (33 completed arcs, all continued travel, no pacing chains), check_all quick 15/15, dist build-39 sha unchanged. The pacing run also caught hAbove unset on the night path of the uncommitted shadow-skew candidate (source/main.brs) — fixed, no other changes. Baked sheet complete, awaiting the human pick — not signed, nothing promoted, packaged or deployed.\n"
             "YOUR CALL: 'bake C-bend' to film the fleet turn2 sheets with the opt-in flag (promotion stays separate), or 'keep rigid' and the flag stays off."},
-    {"vid": "V-20", "short": "cap school shadows?", "card": "school-shadow-20", "status": "open",
+    {"vid": "V-20", "short": "cap school shadows?", "card": "school-shadow-20", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): approve",
      "unblocks": ["REEF-04"], "stories": ["REEF-04"],
      "title": "School shadows: approve the overlap clamp + softer ramp for the next package, or keep current shadows",
      "ask": "WHAT CHANGES: Only how dark a GROUP of fish gets on the sand - a single fish's shadow is untouched. The candidate is the runtime overlap-count clamp (source/main.brs, working candidate, not yet packaged) plus the softer fish_shadow.png alpha ramp already in the current package.\n"
             "WHAT TO CHECK: The A/B frame below. Before, a school's stacked shadows composite into a near-black pool (4670 near-black px); after, four frames read 682/1062/1916/1540 - pools reduced 60-85%, no fully black pool left, darkest blob lifted from 7.3 to 12.6-19.2 mean luma, single-fish shadow preserved (~90k px). Populations differ between frames (unseeded sim spawns), so this is a population-level measurement, not a matched-fish one.\n"
             "CONTEXT: two earlier routes - a tone floor and lower shadow intensity - were measured and ruled out; the root cause is stacked fish shadows, not the baked reef voids of VERIFY-16. Nothing packaged or deployed: check_all quick 15/15, dist build-39 sha ad2395ef unchanged.\n"
             "YOUR CALL: reply 'cap school shadows' to schedule the clamp for the next package (promotion and deploy stay separately gated), or 'keep current shadows' and the clamp is dropped."},
-    {"vid": "V-21", "short": "evolve caustics?", "card": "caustics-evolving-21", "status": "open",
+    {"vid": "V-21", "short": "evolve caustics?", "card": "caustics-evolving-21", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): approve",
      "unblocks": ["REEF-04"], "stories": ["REEF-04"],
      "title": "Evolving caustics: approve the shape-changing light sequence for the next package, or keep the static pattern",
      "ask": "WHAT CHANGES: Only the caustic light on the sand - it now changes shape over time instead of drifting one fixed pattern forever. Fish, shadows and reef art are untouched.\n"
             "WHAT TO CHECK: The sand-band frame below. It should read as the same kind of light as today - same contrast, same fine net, no brighter. The measurements show the pattern really morphs rather than just sliding (best-x-shift correlations 0.678 / 0.693 between cycle points; pure translation would be 1.0) and brings no brightness lift (band mean 106.56 before, 103.51 at t14, 93.28 at t26).\n"
             "CONTEXT: two new pattern sheets per layer (caustic_a2/a3, caustic_b2/b3) cycled on a 12s timer with a 6s inter-layer stagger, wired in the source/environment.brs working tree - NOT packaged. The four shipped caustic PNGs are byte-unchanged; gates are green (caustics_gate seeds 31/32 A and 52/53 B, floor_gate all pass, check_all quick 15/15) and the dist build-39 zip sha ad2395ef is unchanged.\n"
             "YOUR CALL: reply 'evolve caustics' to schedule the sequence for the next package (promotion and deploy stay separately gated), or 'keep the static pattern' and the candidate is dropped."},
-    {"vid": "V-22", "short": "skew fish shadows?", "card": "depth-shadows-22", "status": "open",
+    {"vid": "V-22", "short": "skew fish shadows?", "card": "depth-shadows-22", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): approve",
      "unblocks": ["REEF-04"], "stories": ["REEF-04"],
      "title": "Virtual-depth fish shadows: approve the light-skewed, depth-faded shadow for the next package, or keep fixed-centre shadows",
      "ask": "WHAT CHANGES: Only where a fish's shadow sits on the sand and how strong it is by depth — the shadow art is untouched. The candidate is uncommitted placement maths in source/main.brs, NOT yet packaged.\n"
@@ -583,7 +604,8 @@ VERIFY = [
             "misses; (b) at the 110 px catalog cell the +/-16 bank separates by 2.1 px (yellow) / 0.2 px "
             "(achilles) — keep that rung, or ship pitch + hardbank only.",
              "signed": "VERDICT 2026-11-24: RELEASE. Posture fleet batch scheduled (species spread + art-table/runtime cell selection); sub-ruling (a) proxy-bar re-derivation and (b) +/-16 rung ride that batch as its first steps. Slice plan: studio+bake lane, gates separate, no runtime until batch review."},
-    {"vid": "V-17", "short": "eels on? mark strength?", "card": "creatures-39", "status": "open",
+    {"vid": "V-17", "short": "eels on? mark strength?", "card": "creatures-39", "status": "signed",
+      "signed": "VERDICT 2026-11-26 (OpenCode click): keep parked",
      "unblocks": ["LIFE-01"], "stories": ["LIFE-01"],
      "title": "Turn the garden-eel colony on (creaturesEnabled -> true), and pick the burrow-mark level",
      "ask": "WHAT THE FLAG DOES: it is the last byte between the promoted eel art and your TV. Everything else on this story is signed already - the sheet (2026-11-21), the display size (2026-11-22, ACCEPT), and the raked sand it sits in (v0.25.35). The runtime spawns at the four promoted burrows and the colony cap is 4 members.\n"
@@ -741,6 +763,10 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "ACHILLES_T04-sheet-ab.png": "The sheet contract on the candidate bytes: the 24-cell t04 swim cycle and the 5-pose turn2 bend (bend=0.6) above the shipped t01c1 art at the same cell scale, the head-on A/B, and the gate metrics. Judge silhouette, fin read and the head-on body against the shipped fish — this is the art a promotion would bake.",
+    "ACHILLES_T04-motion.gif": "The t04 candidate looping its swim cycle and turn arc, same rig and pacing law as the shipped fleet. The wave should travel head-to-tail and the turn should bank with the separate fins staying attached — no card flap.",
+    "ACHILLES_T04-compare-3d.png": "The point of the rebuild: head-on and 3/4 renders, shipped t01c1 (left) vs candidate t04 (right). t01c1 is a pancake with an open midline canyon; t04 is a closed watertight trunk — 3D lips, eye domes, pectorals — with separate closed fins.",
+    "ACHILLES_T04-turntable.png": "The t04 candidate from four angles on the turntable: closed trunk, separate dorsal/anal/pelvic/3D pectoral/crescent caudal parts, and the pinned dark achilles skin under studio light.",
     "LIFE01-scale-before-after.png": "The garden-eel verdict. Top row: the same burrow (x374) in five builds, each panel that build's most-extended frame of that eel, at 2x with no smoothing. Left is build 37, where the near depth value upscaled the signed sheet to 87x251 - the eel is bigger and softer. The four panels after it are the 1:1 art, differing only in the ground mark: the rejected big cell, then the small cell at levels 0/1/2. The numbers under each panel are measured darkening of the sand at the burrow and, more importantly, in the gap between burrows. Bottom strip: two adjacent burrows and the open sand between them, 1x, which is where the big-cell stripe shows.",
     "LIFE01-day-39-small0.png": "Build 39 flag-on, full tank, day: the colony at its burrows with the shipped small-cell mark. Spawns are unseeded, so the population in this frame is not the population in any other capture.",
     "LIFE01-day-old.png": "Build 37 flag-on, full tank, day, same rig. For atmosphere comparison only - different animals, different poses.",

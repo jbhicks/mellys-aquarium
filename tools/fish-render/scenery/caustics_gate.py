@@ -57,6 +57,12 @@ LAWS
                   from the moving layers is the sim caustics-OFF control's
                   job (see the candidate evidence protocol), not this gate's.
 
+VERIFY-21 EXTRA SHEETS: when the signed alternate pattern sheets
+caustic_{a2,a3,b2,b3}.png are present in the judged dir, L1 tiling and L2
+edges run per file and L3 morphology + L4 glare run on the runtime composites
+of the pairs (a2, b2) and (a3, b3) with the same caps. Absent files change
+nothing.
+
 Exit 0 = all laws pass. Exit 1 = any violation (harness/parse errors too).
 Usage: python caustics_gate.py [--dir D] [--baseline D] [--tile-w 320]
        [--band-y 536] [--band-h 184] [--phase 137] [--vx-a 7] [--vx-b -11]
@@ -71,6 +77,9 @@ from PIL import Image
 from scipy import ndimage
 
 FILES = ('caustic_a.png', 'caustic_b.png', 'caustic_a_tw.png', 'caustic_b_tw.png')
+# VERIFY-21 alternate pattern sheets: optional in the judged dir; complete
+# pairs get the same L1-L4 laws as (a, b).
+EXTRA_PAIRS = (('caustic_a2.png', 'caustic_b2.png'), ('caustic_a3.png', 'caustic_b3.png'))
 WARM = np.array([255, 247, 222], np.float64)
 WARM_LUM = WARM @ np.array([0.2126, 0.7152, 0.0722])
 SPAN_THR = 0.07
@@ -118,9 +127,54 @@ def composite(A, B, tiles, phase):
     return 1.0 - (1.0 - wideA) * (1.0 - wideB)
 
 
+def l3_net(A, B, phase):
+    """L3 net/knots/peak/wire/beat on the runtime composite of two layers."""
+    comb = composite(A, B, 4, phase)
+    span, frac = largest_comp_xextent(comb, SPAN_THR)
+    knot99 = float(np.percentile(comb, 99))
+    width = strand_width(A, SPAN_THR)
+    colmean = A.mean(axis=0)
+    pw = np.abs(np.fft.rfft(colmean - colmean.mean())) ** 2
+    beat = float(pw[2] / max(pw[1:].sum(), 1e-12))  # exactly-2/tile spectral line
+    return dict(
+        span=dict(max_x_extent_frac=round(span, 2), max_area_frac=round(frac, 3),
+                  ok=span <= 0.25),
+        knot=dict(composite_p99=round(knot99, 3), ok=knot99 <= 0.30),
+        peak=dict(a_max=round(float(A.max()), 3), ok=float(A.max()) <= 0.31),
+        wire=dict(strand_width_px=round(width, 2), ok=width >= 4.6),
+        beat=dict(spike2_tile_frac=round(beat, 3), ok=beat <= 0.25))
+
+
+def l4_glare(aA, aB, base, cap_peak, cap_glare, phase, thr_on, export_path=None):
+    """L4 final synthetic composite over a matched base (see LAWS above)."""
+    c = composite(aA, aB, 4, phase)
+    lum = base * (1.0 - c) + WARM_LUM * c
+    lift = c * (WARM_LUM - base)
+    p995 = float(np.percentile(lift, 99.5))
+    glare = float(lift.mean())
+    on = c > thr_on
+    off = c < 0.015
+    ratio = float(lum[on].mean() / max(lum[off].mean(), 1e-6)) if on.any() and off.any() else 1.0
+    d = dict(base=base, peak_lift_p995=round(p995, 1), cap_peak=cap_peak,
+             integrated_lift=round(glare, 2), cap_glare=cap_glare,
+             mean_ratio_info=round(ratio, 2),
+             ok=(p995 <= cap_peak) and (glare <= cap_glare))
+    if export_path:
+        rgb = np.broadcast_to(WARM, c.shape + (3,)).copy()
+        img = np.dstack([np.full(c.shape, base, np.float64),
+                         np.full(c.shape, base, np.float64),
+                         np.full(c.shape, base, np.float64)])
+        img = img * (1 - c[..., None]) + rgb * c[..., None]
+        Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB').save(export_path)
+    return d
+
+
 def run(dirp, args):
     res = {}
     a = {f: alpha(dirp, f) for f in FILES}
+    for f in sorted(x for pair in EXTRA_PAIRS for x in pair):  # VERIFY-21 sheets, optional
+        if os.path.isfile(os.path.join(dirp, f)):
+            a[f] = alpha(dirp, f)
     # ---- L1 tiling seam
     l1 = {}
     for f, A in a.items():
@@ -142,50 +196,35 @@ def run(dirp, args):
                      ok=(A[0].max() <= 2 / 255.0) and (bot95 <= 0.15 * max(mid95, 1e-6)))
     res['L2_edges'] = l2
     # ---- L3 net/knots on runtime composite
-    A, B = a['caustic_a.png'], a['caustic_b.png']
-    tiles = 4
-    comb = composite(A, B, tiles, args.phase)
-    span, frac = largest_comp_xextent(comb, SPAN_THR)
-    knot99 = float(np.percentile(comb, 99))
-    width = strand_width(A, SPAN_THR)
-    colmean = A.mean(axis=0)
-    pw = np.abs(np.fft.rfft(colmean - colmean.mean())) ** 2
-    beat = float(pw[2] / max(pw[1:].sum(), 1e-12))  # exactly-2/tile spectral line
-    res['L3_net'] = dict(
-        span=dict(max_x_extent_frac=round(span, 2), max_area_frac=round(frac, 3),
-                  ok=span <= 0.25),
-        knot=dict(composite_p99=round(knot99, 3), ok=knot99 <= 0.30),
-        peak=dict(a_max=round(float(A.max()), 3), ok=float(A.max()) <= 0.31),
-        wire=dict(strand_width_px=round(width, 2), ok=width >= 4.6),
-        beat=dict(spike2_tile_frac=round(beat, 3), ok=beat <= 0.25))
+    res['L3_net'] = l3_net(a['caustic_a.png'], a['caustic_b.png'], args.phase)
     # ---- L4 final synthetic composite over matched bases
     l4 = {}
-    for tag, aA, aB, base, cap_peak, cap_glare in (
-            ('day', a['caustic_a.png'], a['caustic_b.png'], BASE_DAY, 45.0, 6.0),
-            ('twilight', a['caustic_a_tw.png'], a['caustic_b_tw.png'], BASE_TW, 26.0, 3.6)):
-        c = composite(aA, aB, tiles, args.phase)
-        lum = base * (1.0 - c) + WARM_LUM * c
-        lift = c * (WARM_LUM - base)
-        p995 = float(np.percentile(lift, 99.5))
-        glare = float(lift.mean())
-        on = c > (0.08 if tag == 'day' else 0.045)
-        off = c < 0.015
-        ratio = float(lum[on].mean() / max(lum[off].mean(), 1e-6)) if on.any() and off.any() else 1.0
-        l4[tag] = dict(base=base, peak_lift_p995=round(p995, 1), cap_peak=cap_peak,
-                       integrated_lift=round(glare, 2), cap_glare=cap_glare,
-                       mean_ratio_info=round(ratio, 2),
-                       ok=(p995 <= cap_peak) and (glare <= cap_glare))
+    for tag, aA, aB, base, cap_peak, cap_glare, thr_on in (
+            ('day', 'caustic_a.png', 'caustic_b.png', BASE_DAY, 45.0, 6.0, 0.08),
+            ('twilight', 'caustic_a_tw.png', 'caustic_b_tw.png', BASE_TW, 26.0, 3.6, 0.045)):
+        exp = None
         if args.export_cmp:
             os.makedirs(args.export_cmp, exist_ok=True)
-            rgb = np.broadcast_to(WARM, c.shape + (3,)).copy()
-            img = np.dstack([np.full(c.shape, base, np.float64) * np.ones_like(c) * 0 + base,
-                             np.full(c.shape, base, np.float64),
-                             np.full(c.shape, base, np.float64)])
-            img = img * (1 - c[..., None]) + rgb * c[..., None]
-            Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB').save(
-                os.path.join(args.export_cmp, 'composite_%s_%s.png' % (
-                    tag, os.path.basename(dirp.rstrip('/\\')))))
+            exp = os.path.join(args.export_cmp, 'composite_%s_%s.png' % (
+                tag, os.path.basename(dirp.rstrip('/\\'))))
+        l4[tag] = l4_glare(a[aA], a[aB], base, cap_peak, cap_glare, args.phase, thr_on, exp)
     res['L4_composite'] = l4
+    # ---- VERIFY-21 alternate sheets (optional in this dir): same laws
+    l3x, l4x = {}, {}
+    for aA, aB in EXTRA_PAIRS:
+        if aA not in a or aB not in a:
+            continue
+        tag = '%s+%s' % (aA[:-4], aB[:-4])
+        l3x[tag] = l3_net(a[aA], a[aB], args.phase)
+        exp = None
+        if args.export_cmp:
+            os.makedirs(args.export_cmp, exist_ok=True)
+            exp = os.path.join(args.export_cmp, 'composite_day_%s_%s.png' % (
+                tag, os.path.basename(dirp.rstrip('/\\'))))
+        l4x[tag] = l4_glare(a[aA], a[aB], BASE_DAY, 45.0, 6.0, args.phase, 0.08, exp)
+    if l3x:
+        res['L3_net_extra'] = l3x
+        res['L4_composite_extra'] = l4x
     return res
 
 
@@ -201,10 +240,19 @@ def law_failures(res):
         d = res['L3_net'][k]
         if not d['ok']:
             out.append('L3 %s: %s' % (k, {kk: vv for kk, vv in d.items() if kk != 'ok'}))
+    for tag, l3 in res.get('L3_net_extra', {}).items():
+        for k in ('span', 'knot', 'peak', 'wire', 'beat'):
+            if not l3[k]['ok']:
+                out.append('L3 %s [%s]: %s' % (k, tag,
+                           {kk: vv for kk, vv in l3[k].items() if kk != 'ok'}))
     for k, d in res['L4_composite'].items():
         if not d['ok']:
             out.append('L4 composite %s: peak lift %.1f (cap %.0f), integrated %.2f (cap %.1f)'
                        % (k, d['peak_lift_p995'], d['cap_peak'], d['integrated_lift'], d['cap_glare']))
+    for tag, d in res.get('L4_composite_extra', {}).items():
+        if not d['ok']:
+            out.append('L4 composite %s: peak lift %.1f (cap %.0f), integrated %.2f (cap %.1f)'
+                       % (tag, d['peak_lift_p995'], d['cap_peak'], d['integrated_lift'], d['cap_glare']))
     return out
 
 
@@ -243,6 +291,13 @@ def main():
             res['L4_composite']['day']['peak_lift_p995'], res['L4_composite']['twilight']['peak_lift_p995'],
             res['L4_composite']['day']['integrated_lift'], res['L4_composite']['twilight']['integrated_lift'],
             res['L4_composite']['day']['mean_ratio_info'], res['L4_composite']['twilight']['mean_ratio_info']))
+        for tag in res.get('L3_net_extra', {}):
+            x = res['L3_net_extra'][tag]
+            y = res['L4_composite_extra'][tag]
+            print('  %s: L3 span=%.2f knot=%.3f peak=%.3f wire=%.1fpx beat=%.3f | L4 peak %.1f glare %.2f' % (
+                tag, x['span']['max_x_extent_frac'], x['knot']['composite_p99'], x['peak']['a_max'],
+                x['wire']['strand_width_px'], x['beat']['spike2_tile_frac'],
+                y['peak_lift_p995'], y['integrated_lift']))
         for m in fails:
             print('  FAIL', m)
             if not tag.startswith('baseline'):  # baseline is comparison evidence;

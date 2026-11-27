@@ -76,7 +76,10 @@ loft vertices (mesh, not flags — FISH-ART-05). PILOT RUN 2026-11-20: achilles
 live LOD re-exported WITH the envelope law (flags 2.67%->15.49%, attribute-only
 proven, topology+gate green after a texture-generation catch, DECISION-LOG);
 fleet-wide re-export STOPPED pending eye review of the paler 15%-flag sail
-render (`shots/AB-envcand.png`). Region-classification clause
+render (`AB-envcand.png` — obsolete 2026-11-20 debug shot; superseded on
+achilles by `VERIFY-23` outer-rim fin flags, see
+`shots/ACHILLES_T04/ACHILLES_T04-sheet-ab.png` and
+`shots/ACHILLES_T04/ACHILLES_T04-motion.gif`). Region-classification clause
 RESOLVED-BY-TRANSFER 2026-11-20 (plan-gate audit, DECISION-LOG): the runtime
 contract is binary (`aFish = vec2(fin, s)`) and NO consumer exists today; fused
 loft meshes can only carry region names via a new guess-law — the class this
@@ -210,6 +213,12 @@ yellow tang scan body (`yellow_tang_t01c1.glb`, md5 `fcf4c350`): mesh law C
 canyon **0.000**, filmed yaw 67.5/90 rendered hole **0.000 / 0.0001**. No morph.
 That clause unlocks FISH-MOVE-06 (`VERIFY-19`). Separate-fin and multi-view skin
 work remains open; disc species stay on the direct-2D route (row 12).
+**ACHILLES TANG REBUILD CANDIDATE REGISTERED 2026-11-27 — `VERIFY-23` (open):**
+watertight multi-part 3D `achilles_tang_t04` (`18,914` tris, closed trunk + 3D
+lips/eyes/pectorals + separate dorsal/anal/pelvic/crescent caudal blades,
+`COLOR_0` outer rim+caudal `5.30%` so dark fins stay velvety black) passes
+topology, fin-coverage, snout profile (`canyon 0.000`, `f6% 1.151`),
+`turn2_check` (`bend 0.6`), and swim-sheet gates (`shots/ACHILLES_T04/`).
 
 ### Current evidence
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """FISH-MOVE-02a/b — proxy-bar re-derivation on scan geometry, and the
-±16° bank rung at the 110 px catalog cell.
+±31° bank rung at the 110 px catalog cell (verdict V-18, signed 2026-11-26:
+drop ±16, keep ±31 — the POSES film set still carries the ±16 rungs for the
+film and the true-area law, but no ±16 bank pair is graded or drawn).
 
 Measures the existing ROW8 negatives (no re-film, no main.js, no channel
 bytes). The committed floors in pitchbank_film.py stay the loft-era bars;
@@ -37,8 +39,10 @@ POSES = ['level', 'climb', 'dive', 'steep_climb', 'steep_dive', 'ref_yaw20',
 BANK = {'bank_a': 16, 'bank_b': -16, 'hardbank_a': 31, 'hardbank_b': -31}
 YAWREF = {'bank_a': 'ref_yaw20', 'bank_b': 'ref_yaw20',
           'hardbank_a': 'ref_yaw30', 'hardbank_b': 'ref_yaw30'}
-PAIRS = [('ref_yaw20', ('bank_a', 'bank_b'), 16),
-         ('ref_yaw30', ('hardbank_a', 'hardbank_b'), 31)]
+# V-18 signed: the ±16 bank pair is dropped from the graded law. POSES, BANK
+# and YAWREF keep the ±16 rungs — POSES indexes the R8-*-f*.png negatives and
+# area_grade still band-checks every filmed rung against its yaw-only ref.
+PAIRS = [('ref_yaw30', ('hardbank_a', 'hardbank_b'), 31)]
 CATALOG_W = 110  # yellow_tang near-bucket cell, fish_manifest / TARGET_W
 
 # Re-derived floors. Frame px for the bank channels (the film is 3200x1800);
@@ -342,7 +346,7 @@ def draw_contact(yellow, cat):
             sh.font_s, MUTED)
 
     groups = [
-        ('Bank ±16°  at yaw 20°', 'ref_yaw20', ('bank_a', 'bank_b'),
+        ('Bank ±16° at yaw 20° — DROPPED (V-18)', 'ref_yaw20', ('bank_a', 'bank_b'),
          ('yaw only', 'bank +16°', 'bank −16°')),
         ('Bank ±31°  at yaw 30°', 'ref_yaw30', ('hardbank_a', 'hardbank_b'),
          ('yaw only', 'bank +31°', 'bank −31°')),
@@ -392,17 +396,17 @@ def draw_bars(yellow_grades, cat, n_sign, n_area, old_hardbank_caught):
     sh = Sheet(w, h)
     sh.text((m, m), 'Proxy bars, re-derived on the yellow scan sheet', sh.font_b)
     sh.text((m, m + 28),
-            'Old floors were fit to the rejected loft. They are not flipped in pitchbank_film.py.',
+            'V-18 signed: the graded bank law is ±31 only. ±16 stays a measurement, not a rung.',
             sh.font_s, MUTED)
     col_w = 400
     y = m + 72
     sh.text((m, y), 'Old law on this sheet', sh.font_bb, FAIL)
     sh.text((m + col_w, y), 'Re-derived law', sh.font_bb, PASS)
     y += 32
-    g16, g31 = yellow_grades
+    g31 = yellow_grades[0]  # V-18: PAIRS keeps only the ±31 rung
     left = [
-        'Pair gap ±16: %d px  (floor 15)  %s' % (g16['dtop'], 'MISS' if not g16['old_pass'] else 'pass'),
         'Pair gap ±31: %d px  (floor 15)  %s' % (g31['dtop'], 'MISS' if not g31['old_pass'] else 'pass'),
+        '±16 dropped by V-18: %0.1f px height at 110 px.' % cat['pm16_height_sep_px'],
         'Foreshorten floor of 8 px still holds.',
         'Fill ±20% of the level box: yellow passes.',
         'That fill bar missed achilles steep-dive',
@@ -410,9 +414,8 @@ def draw_bars(yellow_grades, cat, n_sign, n_area, old_hardbank_caught):
         'Loft hardbank passed the old gap bar.',
     ]
     right = [
-        '±16 separation |Δh| = %d px  (floor 8)  pass' % g16['dh'],
         '±31 separation |Δh| = %d px  (floor 8)  pass' % g31['dh'],
-        'Both pairs lean opposite ways.',
+        '±31 leans opposite ways; signs differ.',
         'True area, not box fill: 11/11 yellow pass.',
         'Copied-sign hardbank: new law %s.' % ('CATCHES' if not n_sign['new_pass'] else 'MISSES'),
         '11%% dorsal erase: new law %s, old fill %s.' % (
@@ -422,8 +425,8 @@ def draw_bars(yellow_grades, cat, n_sign, n_area, old_hardbank_caught):
     ]
     for i, (L, R) in enumerate(zip(left, right)):
         yy = y + i * 28
-        sh.text((m, yy), L, sh.font, INK if i < 2 else MUTED)
-        sh.text((m + col_w, yy), R, sh.font, INK if i < 2 else MUTED)
+        sh.text((m, yy), L, sh.font, INK if i < 1 else MUTED)
+        sh.text((m + col_w, yy), R, sh.font, INK if i < 1 else MUTED)
     y = y + 7 * 28 + 24
     sh.draw.rectangle((m, y, w - m, y + 88), fill=(236, 230, 216))
     sh.text((m + 16, y + 14), 'Pick for the batch', sh.font_bb)
@@ -471,7 +474,7 @@ def main():
         return 1
     # the re-derivation has to reproduce the known scan misses and the catches
     ynew = arms['yellow_tang.NEW']
-    if ynew['bank'][0]['old_pass'] or ynew['bank'][1]['old_pass']:
+    if ynew['bank'][0]['old_pass']:  # V-18: PAIRS is ±31 only
         print('expected the old gap bar to miss yellow NEW')
         return 1
     if not all(g['new_pass'] for g in ynew['bank']):
@@ -504,7 +507,7 @@ def main():
         return o
     json.dump(scrub(report), open(os.path.join(OUT, 'FISHMOVE02-bars.json'), 'w'), indent=1)
     p1 = draw_contact(yellow, y_cat)
-    old_caught = not arms['yellow_tang.OLD']['bank'][1]['new_pass']
+    old_caught = not arms['yellow_tang.OLD']['bank'][0]['new_pass']  # ±31 (only graded rung)
     p2 = draw_bars(y_grades, y_cat, n_sign, n_area, old_caught)
     print('PASS')
     print('catalog', json.dumps(y_cat))

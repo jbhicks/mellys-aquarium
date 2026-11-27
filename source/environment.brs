@@ -74,7 +74,8 @@ sub initCaustics(ctx as object)
         if z = invalid then z = 16
         ph = L.phase
         if ph = invalid then ph = 0.0
-        ctx.caus.push({ day: L.file, tw: L.file_tw, vx: L.vx * 1.0, ph: ph * 1.0, tile: c.tile_w, y: c.y, z: z, light: -1, bm: invalid, reg: invalid, sprites: [], bytes: 0 })
+        stem = L.file.Mid(0, L.file.Len() - 4)
+        ctx.caus.push({ day: L.file, tw: L.file_tw, frames: [L.file, stem + "2.png", stem + "3.png"], fr: 0, seq: ctx.caus.count(), vx: L.vx * 1.0, ph: ph * 1.0, tile: c.tile_w, y: c.y, z: z, light: -1, bm: invalid, reg: invalid, sprites: [], bytes: 0 })
     end for
     for each L in ctx.caus
         causticApply(ctx, L, ctx.lightBucket)
@@ -95,6 +96,7 @@ sub causticApply(ctx as object, L as object, bucket as integer)
         return
     end if
     file = L.day
+    if bucket = 0 and L.frames <> invalid then file = L.frames[L.fr]
     if bucket = 1 and L.tw <> invalid then file = L.tw
     bm = sceneBitmap(file)
     if bm = invalid then
@@ -135,6 +137,13 @@ sub updateCaustics(ctx as object, nowS as float)
     if ctx.caus = invalid then return
     for each L in ctx.caus
         if L.sprites.count() > 0 then
+            ' REEF-04: evolve the light pattern as well as drifting it. The six-second
+            ' stagger keeps both layers from swapping bitmaps in the same frame.
+            fi = Int((nowS + L.seq * 6) / 12) mod L.frames.count()
+            if fi <> L.fr then
+                L.fr = fi
+                causticApply(ctx, L, ctx.lightBucket)
+            end if
             o = nowS * L.vx + L.ph
             o = o - Int(o / L.tile) * L.tile
             x0 = int(o) - L.tile

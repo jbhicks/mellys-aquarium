@@ -78,7 +78,15 @@
   and mid-bucket shadows one alpha level fainter, VERIFY-20 overlap cap preserved;
   candidate uncommitted in `source/main.brs`, evidence
   `shots/REEF04/REEF04-depth-shadows.png` — approve for the next package or keep
-  fixed-centre shadows; build-39 zip untouched); `VERIFY-15` (tint,
+  fixed-centre shadows; build-39 zip untouched); `VERIFY-23` (rebuilt multi-part
+  Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from
+  the real *A. achilles* silhouette + pinned skin (vs t01c1's 266K-tris pancake),
+  separate closed fins + `fin_s` for the shader — all gates green on candidate
+  bytes (`fish_topology_probe`/`fish_fin_coverage`/`snout_profile_gate`/
+  `turn2_check`/swim, tone 0.914 content note disclosed); evidence
+  `shots/ACHILLES_T04/` + hub card `achilles-t04-23` — promote into the studio
+  GLB + swim/turn2 sheets or keep t01c1; no repo asset touched, build-39 zip
+  untouched); `VERIFY-15` (tint,
   TINT OK) and `VERIFY-16` (reef-base patches, lift shadow floor) were signed
   earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
   Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is

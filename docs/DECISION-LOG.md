@@ -5754,3 +5754,69 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   card + VERIFY-19 + APPROVALS row 27 all record bake-complete/gate-green.
   "bake C-bend" now means fleet filming (promotion a separate gate);
   "keep rigid" leaves the candidate unpromoted. Nothing signed.
+
+## 2026-11-26 — VERIFY-17 verdict (OpenCode click): keep parked (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **keep parked**
+- VERIFY-17 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-26 — VERIFY-18 verdict (OpenCode click): adopt bars, drop ±16, keep ±31 (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **adopt bars, drop ±16, keep ±31**
+- VERIFY-18 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-26 — VERIFY-19 verdict (OpenCode click): bake C-bend (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **bake C-bend**
+- VERIFY-19 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-26 — VERIFY-20 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **approve**
+- VERIFY-20 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-26 — VERIFY-21 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **approve**
+- VERIFY-21 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-26 — VERIFY-22 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-26: **approve**
+- VERIFY-22 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-27 — VERIFY-23 registered: rebuilt multi-part Achilles Tang (achilles_t04) awaits the promotion word
+
+- **What was registered.** The rebuilt Achilles Tang candidate is now
+  **VERIFY-23** on the review hub (open): hub card `achilles-t04-23` +
+  `/verify.html`, registered in `tools/review_page.py` VERIFY registry;
+  APPROVALS row 31; CURRENT-STATE open-words list updated; FISH-ART-05 and
+  FISH-ART-02 story statuses reference it (the FISH-ART-02 eye-review clause
+  no longer points at the obsolete `shots/AB-envcand.png` — the sail was KEPT
+  per the 2026-11-22 human batch). The word asked, plain English: approve
+  promoting the rebuilt 3D Achilles Tang into the studio GLB and swim/turn2
+  sheets, or keep the current `t01c1`. Nothing was signed, packaged, or
+  deployed by this registration.
+- **The candidate.** `/tmp/opencode/achilles-t04/achilles_tang_t04.glb` —
+  18,914 tris, 9,477 verts, 2.06 MB (vs shipped `t01c1`: 266K tris, 25.9 MB),
+  built cleanly from the real *Acanthurus achilles* silhouette + the pinned PBR
+  skin (md5 `27395c91…`): closed watertight trunk (3D lips, eye domes),
+  separate closed dorsal/anal/pelvic/3D pectoral/crescent caudal fins, and a
+  `COLOR_0` `fin_s` attribute (5.30% of verts: outer rim + caudal) so the black
+  fin webs stay rich black under `fish-shader.js` instead of turning chalky grey.
+- **Gates (candidate bytes).** `fish_topology_probe` PASS (72% rays-in, 0%
+  odd-parity, median lum 20 under the pinned dark-skin waiver);
+  `fish_fin_coverage` OK (all 10 uniforms wired); `snout_profile_gate` PASS
+  (A=True B=True C=True, f6% 1.151, canyon 0.000); `turn2_check` PASS
+  (G1–G6 candidate scope; foreshortening [103, 101, 88, 65, 44]; tone ratio
+  0.914 disclosed as a content review note, not a seam failure); swim checks
+  0 fails (24×110×62, byte-exact mirror, 0 holes, nose-right IoU gap 0.281,
+  wave sine R²=0.955).
+- **The evidence.** `tools/webgl/shots/ACHILLES_T04/`: sheet A/B (24-cell swim
+  + 5-pose turn2 bend=0.6 + head-on A/B vs shipped t01c1 + metrics), motion
+  GIF (swim + turn arc loop), 3D compare (t01c1 pancake canyon vs t04 closed
+  watertight head/lips/eyes/pectorals), 4-angle turntable.
+- **Byte state.** No runtime, image, fish-3d, or package file touched by this
+  registration; `dist/aquarium.zip` (build 39) sha256 `ad2395ef…`
+  byte-unchanged. Reversal: a "keep t01c1" word shelves the candidate; no
+  shipped bytes to revert.

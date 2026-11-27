@@ -4,18 +4,18 @@ The reef is lit from almost overhead, so every fish throws a soft shadow
 onto the sand below it. Without that cue the fish read as stickers pasted
 on top of the background; with it they sit in the water.
 
-One PNG holds four cells with the same shape and four alpha levels, so the
+One PNG holds five cells with the same shape and five alpha levels, so the
 engine can fade the shadow as the fish rises (higher fish -> softer, wider
 shadow) without extra bitmaps:
 
-    cell 0  alpha 0.62  (fish close to the sand)
-    cell 1  alpha 0.44
-    cell 2  alpha 0.30
-    cell 3  alpha 0.16  (fish high in the water)
-    cell 4  alpha 0.04  (night: no sun, so barely any shadow at all)
+    cell 0  alpha 0.20  (fish close to the sand)
+    cell 1  alpha 0.14
+    cell 2  alpha 0.09
+    cell 3  alpha 0.05  (fish high in the water)
+    cell 4  alpha 0.015 (night: no sun, so barely any shadow at all)
 
 Usage: python tools/fish-render/scenery/fish_shadow.py
-Writes images/scenery/fish_shadow.png (440x44, RGBA).
+Writes images/scenery/fish_shadow.png (980x114, RGBA).
 """
 import os
 

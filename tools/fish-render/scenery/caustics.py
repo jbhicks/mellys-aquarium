@@ -24,7 +24,10 @@ Design (all periodic in x by construction):
     be cut there).
 Outputs out/caustic_{a,b}.png (day) and out/caustic_{a,b}_tw.png (twilight,
 half alpha) -- or --out DIR for staged builds; the promoted bytes live in
-images/scenery and are judged by caustics_gate.py. The game draws two of them
+images/scenery and are judged by caustics_gate.py. --all additionally writes
+the VERIFY-21 alternate pattern sheets caustic_{a2,a3,b2,b3}.png (day bucket
+only, fixed seeds 31/32 net + 52/53 glow) so those bytes are reproducible
+from this script. The game draws two of them
 over the sand / lower reef, drifting in opposite directions. NOTE (2026-11-14
 review): sand_floor.png itself carries a faint STATIC baked worley mesh
 (build_scene.py build_floor TR term); that contribution is separate art and
@@ -138,9 +141,17 @@ def save(a, out_dir, name, k=1.0):
     Image.fromarray(rgba, 'RGBA').save(os.path.join(out_dir, name), optimize=True)
 
 
+# VERIFY-21 alternate pattern sheets (signed 2026-11-26): same law, other
+# seeds; day bucket only (twilight keeps its single _tw sheet).
+EXTRA_SHEETS = (('caustic_a2', 31, 0.230, 'net'), ('caustic_a3', 32, 0.230, 'net'),
+                ('caustic_b2', 52, 0.060, 'glow'), ('caustic_b3', 53, 0.060, 'glow'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(HERE, 'out'))
+    ap.add_argument('--all', action='store_true',
+                    help='also write the VERIFY-21 alternate sheets caustic_{a2,a3,b2,b3}.png')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     A = dapple_field(23, 0.230, 'net')
@@ -149,6 +160,10 @@ def main():
         save(a, args.out, nm + '.png')
         save(a, args.out, nm + '_tw.png', 0.5)
     print('wrote caustic_a/b + _tw to', args.out)
+    if args.all:
+        for nm, seed, peak, mode in EXTRA_SHEETS:
+            save(dapple_field(seed, peak, mode), args.out, nm + '.png')
+        print('wrote caustic_a2/a3/b2/b3 (--all) to', args.out)
     return dict(tile_w=TW, y=BAND_Y0, h=BAND_H)
 
 
