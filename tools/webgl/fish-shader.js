@@ -40,6 +40,8 @@ function injectFishShader(mat, uniforms, flip, shared, bakeId) {
     shader.uniforms.uAmp = uniforms.uAmp;
     shader.uniforms.uBob = uniforms.uBob || { value: 0.026 };
     shader.uniforms.uFlip = { value: flip ? 1.0 : 0.0 };
+    if (!uniforms.uTurnYaw) uniforms.uTurnYaw = { value: 0.0 };
+    shader.uniforms.uTurnYaw = uniforms.uTurnYaw;
     // the fin ripple reads uSpd (effort term); declaring it without connecting
     // it pinned effort at the shader default - the update loop's per-frame
     // f.uniforms.uSpd.value never reached the GPU (fin gate law, 2026-11-12)
@@ -58,6 +60,7 @@ function injectFishShader(mat, uniforms, flip, shared, bakeId) {
         uniform float uFlip;
         uniform float uSpd;
         uniform float uNrmFix;
+        uniform float uTurnYaw;
         varying float vFin;
         varying float vFinU;
         varying vec3 vWorld;`)
@@ -83,6 +86,26 @@ function injectFishShader(mat, uniforms, flip, shared, bakeId) {
         float cy = cos(thy), sy = sin(thy);
         q = vec3(q.x * cy + q.z * sy, q.y, -q.x * sy + q.z * cy);
         transformed = q + uPivot;
+        // FISH-MOVE-06: analytic C-bend spine deformation for turn poses (head leading, trailing caudal flexion)
+        if (abs(uTurnYaw) > 0.001) {
+          float sp_pivot = 0.42;
+          float psi = uTurnYaw;
+          float dth = 0.0;
+          float xc = 0.0;
+          if (s < sp_pivot) {
+            float sh = (sp_pivot - s) / sp_pivot;
+            dth = psi * 0.20 * (1.5 * sh - 0.5 * sh * sh * sh);
+            xc = -uLen * psi * 0.20 * sp_pivot * (0.75 * sh * sh - 0.125 * sh * sh * sh * sh);
+          } else {
+            float st = (s - sp_pivot) / (1.0 - sp_pivot);
+            dth = -psi * 0.35 * (1.2 * st - 0.2 * st * st * st);
+            xc = -uLen * psi * 0.35 * (1.0 - sp_pivot) * (0.6 * st * st - 0.05 * st * st * st * st);
+          }
+          vec3 bq = transformed - uPivot;
+          float cb = cos(dth), sb = sin(dth);
+          transformed.x = bq.x * cb - bq.z * sb + xc + uPivot.x;
+          transformed.z = bq.x * sb + bq.z * cb + uPivot.z;
+        }
         // fins are not stiff paddles: the membrane ripples across its own
         // span, faster and finer than the body wave, quickening with speed.
         // Only the filmed look needs this - the live branch explores; the
@@ -122,6 +145,15 @@ function injectFishShader(mat, uniforms, flip, shared, bakeId) {
           vec3 cn = normalize(vec3(n.x, n.y, n.z - Xz * n.x - Yz * n.y));
           cn = vec3(cn.x, cn.y * cp - cn.z * sp, cn.y * sp + cn.z * cp);
           cn = vec3(cn.x * cy + cn.z * sy, cn.y, -cn.x * sy + cn.z * cy);
+          if (abs(uTurnYaw) > 0.001) {
+            float sp_pivot = 0.42;
+            float psi = uTurnYaw;
+            float dth = s < sp_pivot ?
+              psi * 0.20 * (1.5 * ((sp_pivot - s) / sp_pivot) - 0.5 * pow((sp_pivot - s) / sp_pivot, 3.0)) :
+              -psi * 0.35 * (1.2 * ((s - sp_pivot) / (1.0 - sp_pivot)) - 0.2 * pow((s - sp_pivot) / (1.0 - sp_pivot), 3.0));
+            float cb = cos(dth), sb = sin(dth);
+            cn = vec3(cn.x * cb - cn.z * sb, cn.y, cn.x * sb + cn.z * cb);
+          }
           vNormal = normalize(mix(vNormal, normalMatrix * cn, uNrmFix));
         }
         vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`);

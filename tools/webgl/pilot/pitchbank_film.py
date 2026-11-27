@@ -12,16 +12,23 @@
 # the achilles steep_dive false-fill) and the dorsal pair-gap >= 15 px (false-failed
 # the symmetric yellow disc at 9/8 px). Negative controls: /tmp/opencode/v18_controls.py
 # runs the copied-sign and 11% dorsal-erase forgeries through THIS gate path.
-# usage: python3 pitchbank_film.py [bake_id]
-import glob, os, shutil, sys, time, json
+# usage: python pitchbank_film.py [species] [--port 8091] [--out path/to/dir]
+import argparse
+import glob
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import posture_bars as PB  # canonical law: area_grade / bank_grade / PAIRS
 
-OUT = '/tmp/opencode/pbmove'
-BID = sys.argv[1] if len(sys.argv) > 1 else 'yellow'
 # rungs per S2: pitch sign = runtime law (climb = negative rotation.x); bank carries partial yaw
 POSES = [
     dict(name='level', yaw=0, pitch=0, bank=0),
@@ -70,46 +77,117 @@ def grade_poses(cells):
     return ok, rows, grades
 
 
+def is_port_listening(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(1.0)
+        return s.connect_ex(('127.0.0.1', port)) == 0
+
+
+def ensure_server(port, script_path, spawned_servers):
+    if not is_port_listening(port):
+        proc = subprocess.Popen([sys.executable, script_path, str(port)], cwd=ROOT)
+        spawned_servers.append(proc)
+        t0 = time.time()
+        while time.time() - t0 < 10:
+            if is_port_listening(port):
+                break
+            time.sleep(0.5)
+        else:
+            raise RuntimeError(f"Server at port {port} failed to start")
+
+
 def main():
     from fleet_film_run import fishcore_amp, STEM  # canonical amp law + id->stem map
-    with __import__('playwright.sync_api', fromlist=['sync_playwright']).sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path='/usr/bin/chromium', headless=True,
-                               args=['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle',
-                                     '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        pg = b.new_page(viewport={'width': 1600, 'height': 900})
-        pg.set_default_timeout(240000)
-        errs = []
-        pg.on('console', lambda m: errs.append(m.text[:90]) if 'Shader Error' in m.text else None)
-        pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
-        pg.goto('http://127.0.0.1:8091/tools/webgl/?bake=%s&frames=1&v=pb-1120' % BID,
-                wait_until='load', timeout=120000)
-        t0 = time.time()
-        while time.time() - t0 < 240:
-            if pg.evaluate('() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)'):
-                break
-            time.sleep(2)
-        else:
-            raise SystemExit('fish page never booted')
-        src = open(os.path.join(HERE, 'turn_film_driver.js'), encoding='utf8').read()
-        amp = fishcore_amp(STEM[BID])
-        res = pg.evaluate('(async () => { %s ; return await window.__filmPosture(%s, %s, %s, "B-posture-%s"); })()'
-                          % (src, json.dumps(BID), amp, json.dumps(POSES), BID))
-        pg.close()
-        b.close()
-    shutil.rmtree(OUT, ignore_errors=True)
-    os.makedirs(OUT, exist_ok=True)
-    with open(OUT + '.json', 'w') as f:
+
+    parser = argparse.ArgumentParser(description="Film witness-rung posture set for a species.")
+    parser.add_argument("species", nargs="?", default="yellow", help="Bake ID / species stem (default: yellow)")
+    parser.add_argument("--port", type=int, default=8091, help="Studio server port (default: 8091)")
+    parser.add_argument("--out", default=None, help="Output directory for negatives (default: /tmp/opencode/pbmove or tempdir)")
+    parser.add_argument("--browser-path", default=None, help="Custom browser executable path")
+    args = parser.parse_args()
+
+    bid = args.species
+    if bid not in STEM:
+        inv = {v: k for k, v in STEM.items()}
+        if bid in inv:
+            bid = inv[bid]
+
+    port = args.port
+    if args.out:
+        out = os.path.abspath(args.out)
+    else:
+        out = '/tmp/opencode/pbmove' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'pbmove')
+
+    spawned_servers = []
+    try:
+        ensure_server(port, os.path.join(ROOT, "tools", "webgl", "serve.py"), spawned_servers)
+        ensure_server(8082, os.path.join(ROOT, "tools", "webgl", "shot_server.py"), spawned_servers)
+
+        with __import__('playwright.sync_api', fromlist=['sync_playwright']).sync_playwright() as pw:
+            launch_kwargs = {
+                'headless': True,
+                'args': [
+                    '--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle',
+                    '--use-angle=swiftshader', '--enable-unsafe-swiftshader'
+                ]
+            }
+            if args.browser_path:
+                launch_kwargs['executable_path'] = args.browser_path
+            elif os.path.exists('/usr/bin/chromium'):
+                launch_kwargs['executable_path'] = '/usr/bin/chromium'
+
+            try:
+                b = pw.chromium.launch(**launch_kwargs)
+            except Exception:
+                launch_kwargs.pop('executable_path', None)
+                launch_kwargs['channel'] = 'chrome'
+                b = pw.chromium.launch(**launch_kwargs)
+
+            pg = b.new_page(viewport={'width': 1600, 'height': 900})
+            pg.set_default_timeout(240000)
+            errs = []
+            pg.on('console', lambda m: errs.append(m.text[:90]) if 'Shader Error' in m.text else None)
+            pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
+            pg.goto(f'http://127.0.0.1:{port}/tools/webgl/?bake={bid}&frames=1&v=pb-1120',
+                    wait_until='load', timeout=120000)
+            t0 = time.time()
+            while time.time() - t0 < 240:
+                if pg.evaluate('() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)'):
+                    break
+                time.sleep(2)
+            else:
+                raise SystemExit('fish page never booted')
+            src = open(os.path.join(HERE, 'turn_film_driver.js'), encoding='utf8').read()
+            amp = fishcore_amp(STEM[bid])
+            res = pg.evaluate('(async () => { %s ; return await window.__filmPosture(%s, %s, %s, "B-posture-%s"); })()'
+                              % (src, json.dumps(bid), amp, json.dumps(POSES), bid))
+            pg.close()
+            b.close()
+    finally:
+        for proc in spawned_servers:
+            try:
+                proc.terminate()
+                proc.wait(timeout=2)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out, exist_ok=True)
+    with open(out + '.json', 'w') as f:
         json.dump(res, f)
-    for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-posture-%s-f*.png' % BID)):
-        shutil.move(f, os.path.join(OUT, os.path.basename(f)))
-    negs = sorted(glob.glob(os.path.join(OUT, 'B-posture-%s-f*.png' % BID)))
+    for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-posture-%s-f*.png' % bid)):
+        shutil.move(f, os.path.join(out, os.path.basename(f)))
+    negs = sorted(glob.glob(os.path.join(out, 'B-posture-%s-f*.png' % bid)))
     print('amp', amp, 'negatives', len(negs), 'shader/page errors', errs[:2])
     print(json.dumps(res['poses'], indent=None))
     ok = True
     lev = res['poses'][0]
     by = {p['name']: p for p in res['poses']}
     roll_map = None
-    probe_path = os.path.join('/tmp/opencode/row8-film', 'probe3d-%s-NEW.json' % BID)
+    probe_path = os.path.join('/tmp/opencode/row8-film', 'probe3d-%s-NEW.json' % bid)
     if os.path.exists(probe_path):
         probe = json.load(open(probe_path))
         roll_map = {p['name']: p['dorsal_deg_from_up'] for p in probe['poses']}

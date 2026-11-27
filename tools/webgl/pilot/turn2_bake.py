@@ -104,13 +104,29 @@ def bbox(im, thr=8):
 
 
 def main():
-    only = sys.argv[1:] or list(JOBS)
+    argv = sys.argv[1:]
+    out_fish = FISH
+    out_rep_path = OUT_REPORT
+    shots_dir = SHOTS
+    only = []
+    for a in argv:
+        if a.startswith('--outdir='):
+            out_fish = os.path.abspath(a.split('=', 1)[1])
+        elif a.startswith('--report='):
+            out_rep_path = os.path.abspath(a.split('=', 1)[1])
+        elif a.startswith('--shots='):
+            shots_dir = os.path.abspath(a.split('=', 1)[1])
+        else:
+            only.append(a)
+    if not only:
+        only = list(JOBS)
+    os.makedirs(out_fish, exist_ok=True)
     report = {'pivot_capture_px': list(PIVOT), 'cells': CELLS, 'species': {}}
     # partial runs must not clobber the fleet report (2026-11-19: a single-species
     # re-bake wiped the other 19 rows and turned turn2_check red on "report missing")
-    if os.path.exists(OUT_REPORT):
+    if os.path.exists(out_rep_path):
         try:
-            report['species'].update(json.load(open(OUT_REPORT)).get('species', {}))
+            report['species'].update(json.load(open(out_rep_path)).get('species', {}))
         except Exception:
             pass
     for bid in only:
@@ -124,7 +140,7 @@ def main():
         cell_h = swim.height
         sw_box = rep[stem]['union_bbox']
         scale0 = cell_w / (sw_box[2] - sw_box[0])
-        frs = [load_graded(os.path.join(SHOTS, 'B2-turn-%s-f%d.png' % (bid, k)))
+        frs = [load_graded(os.path.join(shots_dir, 'B2-turn-%s-f%d.png' % (bid, k)))
                for k in range(CELLS)]
         u = [10 ** 9, 10 ** 9, -1, -1]
         boxes = []
@@ -205,8 +221,8 @@ def main():
             poses[k]['content_bbox_in_cell'] = list(bb)
         if closure['filled']:
             print('   %s: sheet closure filled %d dust px' % (stem, closure['filled']))
-        r_path = os.path.join(FISH, 'turn2_%s_r.png' % stem)
-        l_path = os.path.join(FISH, 'turn2_%s_l.png' % stem)
+        r_path = os.path.join(out_fish, 'turn2_%s_r.png' % stem)
+        l_path = os.path.join(out_fish, 'turn2_%s_l.png' % stem)
         sheet.save(r_path, optimize=True)
         left.save(l_path, optimize=True)
         a = np.asarray(sheet.convert('RGBA'))
@@ -235,9 +251,9 @@ def main():
               % (stem, cell_w, cell_h, scale, cap, px0, py0, tone_r, tone_s, tone_r / tone_s))
         for p_ in poses:
             print('    yaw %5.1f content %s' % (p_['yaw'], p_['content_wh']))
-    with open(OUT_REPORT, 'w') as f:
+    with open(out_rep_path, 'w') as f:
         json.dump(report, f, indent=1)
-    print('report ->', OUT_REPORT)
+    print('report ->', out_rep_path)
 
 
 if __name__ == '__main__':

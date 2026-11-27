@@ -106,10 +106,10 @@ def hole_count(cell):
     return trapped
 
 
-def check_species(stem, rep):
-    r_path = os.path.join(FISH, 'turn2_%s_r.png' % stem)
-    l_path = os.path.join(FISH, 'turn2_%s_l.png' % stem)
-    swim_path = os.path.join(FISH, '%s_r.png' % stem)
+def check_species(stem, rep, fish_dir=FISH, swim_dir=FISH):
+    r_path = os.path.join(fish_dir, 'turn2_%s_r.png' % stem)
+    l_path = os.path.join(fish_dir, 'turn2_%s_l.png' % stem)
+    swim_path = os.path.join(swim_dir, '%s_r.png' % stem)
     for p in (r_path, l_path, swim_path):
         if not os.path.exists(p):
             fail('%s missing: %s' % (stem, os.path.basename(p)))
@@ -272,9 +272,26 @@ def check_species(stem, rep):
 
 
 def main():
-    rep = json.load(open(os.path.join(HERE, 'turn2_report.json')))
+    import argparse
+    parser = argparse.ArgumentParser(description="turn2 art gate")
+    parser.add_argument('--species', default=None, help='Check single species candidate')
+    parser.add_argument('--fish-dir', default=FISH, help='Fish directory (default: images/fish)')
+    parser.add_argument('--report', default=os.path.join(HERE, 'turn2_report.json'), help='Report path')
+    args = parser.parse_args()
+
+    rep = json.load(open(os.path.abspath(args.report)))
     if rep.get('cells') != CELLS:
         fail('report cells=%r != %d' % (rep.get('cells'), CELLS))
+
+    if args.species:
+        stem = args.species
+        if stem not in rep.get('species', {}):
+            fail('report missing species %s' % stem)
+        else:
+            notes[stem] = check_species(stem, rep['species'][stem], fish_dir=os.path.abspath(args.fish_dir)) or {}
+        print('GATE:', 'FAIL (%d)' % len(fails) if fails else 'PASS')
+        sys.exit(1 if fails else 0)
+
     for stem in V2:
         if stem not in rep['species']:
             fail('report missing species %s' % stem)
