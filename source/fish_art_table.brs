@@ -25,7 +25,7 @@ function fishArtTable() as object
         green_chromis: { fw: 80, fh: 47 },
         garibaldi_damselfish: { fw: 110, fh: 80 },
         mandarin_fish: { fw: 80, fh: 57 },
-        queen_angelfish: { fw: 120, fh: 76 },
+        queen_angelfish: { fw: 120, fh: 75 },
         pacific_blue_tang: { fw: 110, fh: 62 },
         stripebelly_puffer: { fw: 120, fh: 60 },
         pink_maomao: { fw: 110, fh: 48 }

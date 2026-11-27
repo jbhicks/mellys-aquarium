@@ -500,7 +500,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-25", "short": "promote queen v4 (fixes the goggles)?", "card": "queen-v4-25", "status": "open",
+    {"vid": "V-25", "short": "promote queen v4 (fixes the goggles)?", "card": "queen-v4-25", "status": "signed",
+      "signed": "VERDICT 2026-11-27 (OpenCode click): approve",
      "unblocks": ["FISH-ART-07"], "stories": ["FISH-ART-07"],
      "title": "Rebuilt queen angelfish (queen_angelfish_v4): promote (fixes the goggles, retires the yaw-cap), keep v3 + yaw-cap, or iterate the texture filter first",
      "ask": "WHAT CHANGES ON TV: Nothing yet. 'Promote' schedules the studio GLB + swim/turn/v1-turn sheet promotion and the yaw-cap retirement slice (`source/main.brs:822`); packaging and deploy stay separately gated.\n"

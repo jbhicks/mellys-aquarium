@@ -51,6 +51,10 @@ FILMED = {  # bake id -> catalog art stem
     # TANG-01-S2c candidate (t01c1_thk, rear-flank thick-scale): same chain, S2c
     # negative ids. CANDIDATES ONLY.
     'S2cconvict': 'convict_tang',
+    # FISH-ART-07/V-25 queen v4 promotion 2026-11-27: v1 3-yaw turn re-film of
+    # queen_angelfish_v4.glb (route-intercept, amp 0.15375, no bend, balance 1/1);
+    # supersedes the Q2queen v3-era turn sheet.
+    'QV4queen': 'queen_angelfish',
 }
 PAD = 10
 

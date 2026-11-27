@@ -5941,3 +5941,27 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **sway & breathe light shafts**
 - VERIFY-24 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-27 — VERIFY-25 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **approve**
+- VERIFY-25 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-27 — VERIFY-25 promotion executed: queen_angelfish_v4 promoted, yaw-cap retired
+
+- **The word.** `V-25` signed via the roadmap plugin (approve). Promotion executed same round.
+- **Promoted bytes.** `tools/fish-3d/build/gltf/queen_angelfish_v4.glb` (40,977 verts; own-UVMap
+  + filtered own-texture; `fin_s` 16.79% anatomical transfer); `fish.js` GLB/SPECIES/BAKE_GLB
+  retargeted (v3 file kept for lineage); `images/fish/queen_angelfish_{r,l}.png` (24×120×75),
+  `turn2_queen_angelfish_{r,l}.png` (5×120×75, bend=0.6), NEW v1
+  `turn_queen_angelfish_{r,l}.png` (3×120×75, widths 107/76/62, amp 0.15375, balance {1,1},
+  0 shader errors); manifest + `fish_art_table.brs` re-emitted (queen fh 76→75);
+  `film_registry.json` QV4queen=current / Q2queen superseded; REPORT.json queen row → v4 row;
+  turn2_report.json queen row → v4 sandbox values.
+- **Yaw-cap retired (Option A, cap-slice-PLAN):** `faceYawCapDeg` now returns −1 for every
+  species; the mechanism stays for any future species. The pre-planned retirement was blocked
+  exactly on this fix — v4's head-on read is measured clean (two separate eyes, 545 px gap).
+- **Honest gap stands:** the "pixellated in 2D" complaint is only marginally improved at cell
+  scale (−5.1% / −3.8% vs the 15% target); the goggles fix was the promotion driver.
+- **Byte state.** `dist/aquarium.zip` build-39 (`ad2395ef…`) unchanged — packaging/deploy
+  separately gated (deploy word for v0.25.40 given 2026-11-27, after the full gate).

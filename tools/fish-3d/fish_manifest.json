@@ -1341,11 +1341,12 @@
   "queen_angelfish": {
    "cell": [
     120,
-    76
+    75
    ],
    "class": "flat-render-2d",
    "filmed_ids": {
-    "Q2queen": "current"
+    "Q2queen": "superseded",
+    "QV4queen": "current"
    },
    "provenance": {
     "state": "pre-emitter bake from AI flat render source; art provenance in tools/fish-3d/CREDITS.md"
@@ -1353,40 +1354,40 @@
    "sheets": {
     "l": {
      "file": "images/fish/queen_angelfish_l.png",
-     "sha256": "07b9bf5182577a0bf3b80d4f17b2eccc3209d6f375c44e86c73ac9de46bc5802"
+     "sha256": "aadea07431a8b27a4c4c10177a3840f6ea3ffceb34e203983ad52de7cbc12337"
     },
     "r": {
      "file": "images/fish/queen_angelfish_r.png",
-     "sha256": "d4bd2ff845826585c7083cfee46cd8c5d34ba04da0c1ff80f80e6fa605b46169"
+     "sha256": "cd46c1f4d9eeff098d0fd35e9ca64b9124bbeb2a2871791c7ddba22c73346b8d"
     },
     "turn2_l": {
      "file": "images/fish/turn2_queen_angelfish_l.png",
-     "sha256": "5f235df2fe7eea118533094aba97af824ca1227b0569b79dd0278fe8b10b94eb"
+     "sha256": "3ba09b5427567926906e225d8cddf49f19a05bad68f5cf1a5e19b71171d6fcbf"
     },
     "turn2_r": {
      "file": "images/fish/turn2_queen_angelfish_r.png",
-     "sha256": "b16d994583eb976fa54479588ff79f191f21f89b3e0799c78b929943cc2bf8f1"
+     "sha256": "c5d949dc60b5c56c15e99d04f46f492b3c621870ed0cfb0d8341b447fec9892c"
     },
     "turn_l": {
      "file": "images/fish/turn_queen_angelfish_l.png",
-     "sha256": "430dbd94bc0dd613acb0da17b62cfa4012f39cf0fc799b3dd95558331049a7b4"
+     "sha256": "54d7a3cc60e6469e673656d4a12694d370112ec6ac4cce01b59bbeffebf2bcd1"
     },
     "turn_r": {
      "file": "images/fish/turn_queen_angelfish_r.png",
-     "sha256": "87c9251782bd4e8268cb237ab73da0ffe0a0fa49fb131aa2a5d3b92fb6e8fa11"
+     "sha256": "54e7f5972e4fe15f81bd2bace2fda5d764d03056656cb3f23916213c6c74b105"
     }
    },
    "studio": {
     "flip": false,
-    "glb_live": "/tools/fish-3d/build/gltf/queen_angelfish_v3.glb",
-    "glb_live_sha256": "7de4fdacfa64c84462e49953925466cdcd294fe8f47f5634b518d259a9937357",
+    "glb_live": "/tools/fish-3d/build/gltf/queen_angelfish_v4.glb",
+    "glb_live_sha256": "ea398d2a7be19233fda513d5759d190f5c90f1e41c2c042fae143c882a367812",
     "id": "queen_angelfish"
    },
    "turn": {
     "v1": {
      "cell": [
       120,
-      76
+      75
      ],
      "frames": 3,
      "yaw_deg": [
@@ -1398,12 +1399,12 @@
     "v2": {
      "cell": [
       120,
-      76
+      75
      ],
      "frames": 5,
      "pivot_in_cell": [
-      60.47,
-      39.05
+      60.48,
+      38.66
      ],
      "yaw_deg": [
       0.0,
@@ -1827,7 +1828,7 @@
    }
   }
  },
- "generated": "2026-11-27T09:40:33+00:00",
+ "generated": "2026-11-27T17:21:50+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

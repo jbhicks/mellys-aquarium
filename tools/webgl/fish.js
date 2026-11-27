@@ -46,7 +46,7 @@ const SPECIES = [
   { id: 'green_chromis',     glb: 'green_chromis_v2',     len: [2.0, 2.5], speed: [2.0, 2.8], group: [4, 8], school: 1.0,  band: [0.0, 3.5], z: [-2, 10],  graze: 0.15, herb: true, bob: 0.010 },
   { id: 'garibaldi_damselfish', glb: 'garibaldi_damselfish_v2', len: [3.0, 3.6], speed: [1.4, 2.0], group: [1, 3], school: 0.2,  band: [-1.5, 2.5], z: [-4, 8],   graze: 0.30, herb: true, bob: 0.010 },
   { id: 'mandarin_fish',     glb: 'mandarin_fish_v2',     len: [1.8, 2.2], speed: [0.8, 1.3], group: [1, 1], school: 0.0,  band: [-3.0, -0.5], z: [-6, 5],  graze: 0.0,  bob: 0.006 },
-  { id: 'queen_angelfish',   glb: 'queen_angelfish_v3',   len: [3.2, 3.8], speed: [1.3, 1.9], group: [1, 2], school: 0.15, band: [-1.0, 3.0], z: [-4, 9],   graze: 0.35, herb: true, bob: 0.010 },
+  { id: 'queen_angelfish',   glb: 'queen_angelfish_v4',   len: [3.2, 3.8], speed: [1.3, 1.9], group: [1, 2], school: 0.15, band: [-1.0, 3.0], z: [-4, 9],   graze: 0.35, herb: true, bob: 0.010 },
   { id: 'hawaiian_sergeant', glb: 'hawaiian_sergeant_v2', len: [2.4, 2.9], speed: [1.6, 2.4], group: [3, 6], school: 0.9,  band: [-0.5, 3.0], z: [-3, 9],   graze: 0.20, herb: true, bob: 0.010 },
   // flip:true here is CORRECTED-BY-NECESSITY, not decoration: main.js's raw-path rule picks the nose by the
   // smaller VERTICAL section, and on this disc-shaped sculpt that margin is only 10% (0.489 vs 0.537) - it
@@ -145,6 +145,7 @@ const GLB = {
   mandarin_fish_v2: '/tools/fish-3d/build/gltf/mandarin_fish_v2.glb',
   queen_angelfish_v2: '/tools/fish-3d/build/gltf/queen_angelfish_v2.glb',
   queen_angelfish_v3: '/tools/fish-3d/build/gltf/queen_angelfish_v3.glb',
+  queen_angelfish_v4: '/tools/fish-3d/build/gltf/queen_angelfish_v4.glb',
   hawaiian_sergeant_v2: '/tools/fish-3d/build/gltf/hawaiian_sergeant_v2.glb',
 };
 
@@ -176,7 +177,7 @@ const BAKE_GLB = {
   green_chromis: GLB.green_chromis_v2,
   garibaldi_damselfish: GLB.garibaldi_damselfish_v2,
   mandarin_fish: GLB.mandarin_fish_v2,
-  queen_angelfish: GLB.queen_angelfish_v3,
+  queen_angelfish: GLB.queen_angelfish_v4,
   hawaiian_sergeant: GLB.hawaiian_sergeant_v2,
 };
 

@@ -840,8 +840,12 @@ end function
 ' Data-driven like turn2MetaFor: moorish idol / raccoon butterfly are
 ' DELIBERATELY absent - their nose-on is photo-faithful, they stay uncapped.
 ' Value = max yaw degrees presented (cell = floor(cap/22.5)); -1 = uncapped.
+' RETIRED 2026-11-27 (VERIFY-25 approve): queen_angelfish_v4 keeps the raw
+' sculpt's own 3D UV/texture - the fused cyclops band is gone (head-on probe:
+' two separate eyes, 545 px clean forehead gap, canyon 0.000), so the queen's
+' cap line is removed and every species is uncapped. Mechanism stays for any
+' future species that needs it.
 function faceYawCapDeg(key as string) as dynamic
-    if key = "queen_angelfish" then return 45.0
     return -1.0
 end function
 

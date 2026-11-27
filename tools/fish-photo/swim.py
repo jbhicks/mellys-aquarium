@@ -88,7 +88,7 @@ FRAME = {
     'parrotfish': (150, 70),
     'pink_maomao': (110, 48),
     'pyramid_butterfly': (105, 85),
-    'queen_angelfish': (120, 76),
+    'queen_angelfish': (120, 75),
     'raccoon_butterfly': (105, 90),
     'saddle_wrasse': (130, 46),
     'spotfin': (100, 73),
