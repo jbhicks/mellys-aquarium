@@ -5850,3 +5850,34 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `FISHART02-fin-flutter.gif`. Shipped-sheet probes: `fish_fin_travel_probe.py`
   (2.2 px anthias) and `baked_tail_flutter_probe.py` (0 non-tail-ward sheets).
   Device review rides on open `VERIFY-23`.
+
+## 2026-11-27 — VERIFY-24 registered: subtle shaft motion (swaying, breathing light shafts) awaits the package word
+
+- **What was registered.** The subtle shaft-motion candidate is now
+  **VERIFY-24** on the review hub (open): hub card `shaft-motion-24` +
+  `/verify.html`, registered in the `tools/review_page.py` VERIFY registry;
+  APPROVALS row 32; CURRENT-STATE open-words updated; REEF-04 story status
+  paragraph added. The word asked, plain English: approve the swaying/
+  breathing light shafts for the next package, or keep constant linear drift.
+  Nothing was signed, packaged, or deployed by this registration.
+- **The candidate.** `source/main.brs` `initShafts`/`updateShafts` (uncommitted
+  working tree, stacks on the committed VERIFY-20/22 shadow code; NOT
+  packaged): 4 light shafts placed on an anchor-spaced lattice
+  (`0.10..0.73 W`), each swaying sinusoidally (±4.2–5.4% W) with `y` fixed at
+  `-0.30 H` so no bottom/top edge ever enters the frame, and each column
+  breathing independently across the existing `shafts.png` cells
+  (day 0/1, twilight 1/2, night 2) so 2–3 stay bright while the others soften.
+  Zero new texture bytes, zero new VRAM.
+- **Measured** (noon sim, upper-water band y20..220, fish/clock masked): peak
+  luma 241.9 → 190.8 (p99.9 229.1 → 183.1 — the random shaft pileup glare is
+  eliminated); max adjacent row/col deltas 162/186 → 126/126 (no hard edges);
+  column shift across t=5/13/21/29 s: 98.4/12c, 140.4/12c, 106.4/11c
+  (`cand_col_shift_ok=True`).
+- **Gates / byte state.** `check_all.py` quick 15/15 PASS;
+  `dist/aquarium.zip` build-39 (sha `ad2395ef…`) byte-unchanged. Evidence:
+  `tools/webgl/shots/REEF04/REEF04-shaft-motion-ab.png` (BEFORE vs CANDIDATE
+  at t=5/13/21 s + column mean-luma profiles + verdict metrics) and
+  `REEF04-shaft-motion.gif` (upper-water-band sway + staggered column
+  breathing loop). Reversal: a "keep constant linear drift" word drops the
+  candidate; the uncommitted `initShafts`/`updateShafts` hunk is reverted and
+  no shipped bytes change.

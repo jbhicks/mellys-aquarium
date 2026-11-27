@@ -900,6 +900,25 @@ frame (`tools/webgl/shots/REEF04/REEF04-depth-shadows.png`): near-black
 so population-level numbers only. The verdict word is `VERIFY-22`: skew fish
 shadows in the next package, or keep fixed-centre shadows.
 
+**SUBTLE SHAFT-MOTION CANDIDATE REGISTERED 2026-11-27 — `VERIFY-24` (open).**
+The last clause of the translation plan — subtle shaft motion — has a
+measured candidate: in the `source/main.brs` working tree (uncommitted, not
+packaged — build-39 zip `ad2395ef` unchanged, check_all quick 15/15),
+`initShafts`/`updateShafts` place 4 shafts on an anchor-spaced lattice
+(`0.10..0.73 W`), sway each sinusoidally (±4.2–5.4% W) with `y` fixed at
+`-0.30 H` so no bottom or top edge ever enters the frame, and breathe each
+column independently across the existing `shafts.png` cells (day 0/1,
+twilight 1/2, night 2) so 2–3 columns stay bright while the others soften.
+Zero new texture bytes or VRAM. Measured on the noon sim, upper-water band
+y20..220, fish/clock masked
+(`tools/webgl/shots/REEF04/REEF04-shaft-motion-ab.png` +
+`REEF04-shaft-motion.gif`): peak luma 241.9 → 190.8 (p99.9 229.1 → 183.1 —
+the random shaft pileup glare is eliminated), max adjacent row/col deltas
+162/186 → 126/126 (no hard edges), column shift across t=5/13/21/29 s
+98.4/12c, 140.4/12c, 106.4/11c (`cand_col_shift_ok=True`). The verdict word
+is `VERIFY-24`: sway & breathe the light shafts in the next package, or keep
+constant linear drift.
+
 ### Current caustics evidence
 
 The v0.25.14 composite shows a continuous white polygonal net over the sand and

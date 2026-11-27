@@ -60,7 +60,16 @@
   - `VERIFY-18`: `adopt bars, drop ±16, keep ±31` (`posture_bars.py` updated to ±31 only).
   - `VERIFY-19`: `bake C-bend` — all 18 3D species filmed/baked (`bend=0.6`, `cleaner_wrasse=0.35`), promoted into `images/fish/` + `fish_manifest.json` (4 direct-2D species unchanged), `turn2_check` 22/22 PASS, `dist/aquarium.zip` build-39 unchanged pending next package.
   - `VERIFY-20` / `VERIFY-21` / `VERIFY-22`: `approve` — `source/main.brs`, `source/environment.brs`, softer `images/scenery/fish_shadow.png`, and `caustic_{a2,a3,b2,b3}.png` committed (`55e9c9d`), awaiting next authorized package/deploy.
-  - **Only open human word:** `VERIFY-23` (rebuilt multi-part Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from the real *A. achilles* silhouette + pinned skin vs t01c1's 266K-tris pancake, separate closed fins + `fin_s` for the shader — all gates green on candidate
+  - **Open human words:** `VERIFY-24` (subtle shaft motion — `source/main.brs`
+  `initShafts`/`updateShafts` working candidate, NOT packaged, build-39 zip
+  untouched: 4 shafts on an anchor lattice `0.10..0.73 W`, sinusoidal sway
+  ±4.2–5.4% W with `y` fixed at `-0.30 H` so no edge enters frame, each column
+  breathing across existing `shafts.png` cells (day 0/1, twilight 1/2, night
+  2) so 2–3 stay bright; zero new texture bytes or VRAM; measured peak luma
+  241.9→190.8, row/col deltas 162/186→126/126, `cand_col_shift_ok=True`,
+  check_all quick 15/15; evidence `shots/REEF04/` + hub card
+  `shaft-motion-24` — approve sway & breathe for the next package, or keep
+  constant linear drift) and `VERIFY-23` (rebuilt multi-part Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from the real *A. achilles* silhouette + pinned skin vs t01c1's 266K-tris pancake, separate closed fins + `fin_s` for the shader — all gates green on candidate
   bytes (`fish_topology_probe`/`fish_fin_coverage`/`snout_profile_gate`/
   `turn2_check`/swim, tone 0.914 content note disclosed); evidence
   `shots/ACHILLES_T04/` + hub card `achilles-t04-23` — promote into the studio

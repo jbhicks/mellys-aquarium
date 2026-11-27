@@ -149,6 +149,14 @@ def scan_docs():
 
 
 CURATED = [
+    ("shaft-motion-24", "LIGHT SHAFT MOTION — the sun shafts now sway around their anchors and breathe in and out of step: approve the subtle shaft motion for the next package, or keep constant linear drift",
+       "WHAT YOU ARE BEING ASKED: one yes/no about the light shafts in the upper water. Today each column drifts sideways at a constant speed and every brightness cell is used; the candidate lets each column sway gently around its own anchor and fade in and out of step with the others. Fish, sand, caustics, shadows and reef art are untouched.\n"
+       "WHAT THE CANDIDATE IS: placement maths in the channel runtime (source/main.brs, `initShafts`/`updateShafts`, a working candidate, NOT yet packaged): (1) four shafts sit on an anchor-spaced lattice across the water column (`0.10..0.73 W`); (2) each sways sinusoidally around its anchor (±4.2–5.4% of screen width) with `y` fixed at `-0.30 H`, so a shaft's bottom or top edge never crosses into the frame; (3) each column breathes independently across the existing `shafts.png` cells (day 0/1, twilight 1/2, night 2), so 2–3 columns stay bright while the others soften. Zero new texture bytes, zero new VRAM.\n"
+       "WHAT TO CHECK: The A/B frame below — BEFORE (constant drift) vs CANDIDATE at t=5/13/21 s, with column mean-luma profiles and the verdict metrics on it. The random shaft pileup is gone: peak luma 241.9 → 190.8 (p99.9 229.1 → 183.1), and no hard edges appear (max adjacent row/col deltas 162/186 → 126/126). The GIF loops the sway and the staggered column breathing. The columns measurably move: shifts across t=5/13/21/29 s read 98.4/12c, 140.4/12c and 106.4/11c (cand_col_shift_ok=True).\n"
+       "GATES: check_all quick suite 15/15; the dist build-39 zip is byte-identical (sha ad2395ef unchanged). Nothing has been packaged or deployed by this candidate.\n"
+       "YOUR CALL: reply 'sway & breathe light shafts' to schedule the candidate for the next package (promotion and deploy stay separately gated), or 'keep constant linear drift' and the candidate is dropped.",
+       "shots/REEF04/REEF04-shaft-motion-ab.png shots/REEF04/REEF04-shaft-motion.gif",
+       "docs/stories/reef-and-water.md REEF-04 (shaft-motion clause), docs/APPROVALS.md row 32, docs/DECISION-LOG.md 2026-11-27"),
     ("achilles-t04-23", "ACHILLES TANG REBUILD — multi-part `achilles_tang_t04` (18.9k tris vs t01c1's 266k pancake), closed watertight head + separate fins, all gates green: promote into the studio GLB and swim/turn2 sheets, or keep t01c1",
       "WHAT YOU ARE BEING ASKED: one word — 'promote Achilles t04' (the rebuilt candidate replaces the studio achilles GLB and the swim/turn2 sheets get re-baked from it; packaging and deploy stay separately gated) or 'keep t01c1' (the candidate stays shelved, nothing moves).\n"
       "WHAT THE CANDIDATE IS: `achilles_tang_t04.glb` (/tmp/opencode/achilles-t04/, 18,914 tris, 9,477 verts, 2.06 MB — vs the shipped t01c1's 266K tris / 25.9 MB), built cleanly from the real *Acanthurus achilles* silhouette + the pinned PBR skin (md5 `27395c91…`). t01c1's head is a pancake with an open midline canyon; t04's trunk is closed and watertight — 3D lips, eye domes — with separate closed dorsal/anal/pelvic/3D pectoral/crescent caudal fins. A `COLOR_0` `fin_s` attribute (5.30% of verts: outer rim + caudal) keeps the black fin webs rich black under `fish-shader.js` instead of turning chalky grey.\n"
@@ -481,6 +489,14 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-24", "short": "sway & breathe light shafts?", "card": "shaft-motion-24", "status": "open",
+     "unblocks": ["REEF-04"], "stories": ["REEF-04"],
+     "title": "Subtle shaft motion: approve the swaying, breathing light shafts for the next package, or keep constant linear drift",
+     "ask": "WHAT CHANGES ON TV: Only the sun shafts in the upper water — they sway gently around their lattice anchors and breathe in and out of step, instead of drifting at one constant speed with every column lit. Fish, sand, caustics, shadows are untouched.\n"
+            "WHAT THE CANDIDATE IS: placement maths in source/main.brs (initShafts/updateShafts, working candidate, NOT packaged): 4 shafts on an anchor-spaced lattice (0.10..0.73 W), each swaying sinusoidally (±4.2–5.4% W) with y fixed at -0.30 H so no shaft edge ever crosses into frame, and each column breathing independently across the existing shafts.png cells (day 0/1, twilight 1/2, night 2) so 2–3 stay bright while the others soften. Zero new texture bytes or VRAM.\n"
+            "WHAT TO CHECK: The A/B frame — BEFORE vs CANDIDATE at t=5/13/21 s with column mean-luma profiles. The random shaft pileup glare is gone (peak luma 241.9 → 190.8, p99.9 229.1 → 183.1), no hard edges appear (max adjacent row/col deltas 162/186 → 126/126), and the GIF loops the sway plus the staggered column breathing. Column shifts across 5/13/21/29 s: 98.4/12c, 140.4/12c, 106.4/11c (cand_col_shift_ok=True).\n"
+            "CONTEXT: gates green — check_all quick 15/15, dist build-39 sha ad2395ef unchanged. Nothing packaged or deployed by this registration.\n"
+            "YOUR CALL: reply 'sway & breathe light shafts' to schedule the candidate for the next package (promotion and deploy stay separately gated), or 'keep constant linear drift' and the candidate is dropped."},
     {"vid": "V-23", "short": "promote new Achilles tang?", "card": "achilles-t04-23", "status": "open",
      "unblocks": ["FISH-ART-05", "FISH-ART-02"], "stories": ["FISH-ART-05", "FISH-ART-02"],
      "title": "Rebuilt multi-part Achilles Tang (achilles_tang_t04): promote into the studio GLB + swim/turn2 sheets, or keep t01c1",
@@ -764,6 +780,8 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "REEF04-shaft-motion-ab.png": "BEFORE (constant drift) vs CANDIDATE at t=5/13/21 s, noon sim, upper-water band y20..220 with fish and clock masked, plus column mean-luma profiles and the verdict metrics. Judge what disappeared: the random shaft pileup glare (peak luma 241.9 → 190.8, p99.9 229.1 → 183.1) and any hard edges (max adjacent row/col deltas 162/186 → 126/126).",
+    "REEF04-shaft-motion.gif": "The candidate's upper-water band, looping: each column sways around its lattice anchor while the columns breathe in and out of step — 2–3 stay bright while the others soften. Staggered breathing, never a synchronized blink.",
     "ACHILLES_T04-sheet-ab.png": "The sheet contract on the candidate bytes: the 24-cell t04 swim cycle and the 5-pose turn2 bend (bend=0.6) above the shipped t01c1 art at the same cell scale, the head-on A/B, and the gate metrics. Judge silhouette, fin read and the head-on body against the shipped fish — this is the art a promotion would bake.",
     "ACHILLES_T04-motion.gif": "The t04 candidate looping its swim cycle and turn arc, same rig and pacing law as the shipped fleet. The wave should travel head-to-tail and the turn should bank with the separate fins staying attached — no card flap.",
     "ACHILLES_T04-compare-3d.png": "The point of the rebuild: head-on and 3/4 renders, shipped t01c1 (left) vs candidate t04 (right). t01c1 is a pancake with an open midline canyon; t04 is a closed watertight trunk — 3D lips, eye domes, pectorals — with separate closed fins.",
