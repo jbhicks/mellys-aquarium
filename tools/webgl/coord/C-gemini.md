@@ -15,3 +15,10 @@
 - **`tools/webgl/fish-shader.js` + `tools/webgl/pilot/turn_film_driver.js` + `tools/webgl/pilot/film_turn2_candidate.py`**: wired optional `uTurnYaw` (default `0.0`, zero-change bypass for swim/cruise) analytic C-bend in WebGL and verified candidate 5-cell bakes into `candidate_turn2/` across `yellow_tang` (`52px` head-on), `humuhumu` (`54px`), and `saddle_wrasse` (`52px`), all passing `turn2_check.py`.
 - **Gates on synced tree (`6445522`+)**: `preflight.py` PASS, `turn2_check.py` PASS (22/22), `zip_verify_art.py` PASS (140/140), `package.py --selftest-deterministic` PASS (179 entries), `creature_anchors.py --check` PASS (4/4).
 - **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.
+
+## 2026-11-27 11:32 — Batch 8 complete on `a3601ec`
+
+- **Synced** to `origin/main` (`a3601ec`: `achilles_tang` `t04` + `v4/t04` `v1-turn`).
+- **Sim zip & `check_all.py`**: `package.py --sim` synced `tools/sim/web/aquarium.zip`; `check_all.py` 13/15 PASS (only expected missing Linux GLB/LOD stages in `studio-assets` and `asset-manifest` failed).
+- **`FISH-MOVE-02` candidate spread** (`candidate_posture/`): filmed `anthias`, `ornate`, `raccoon`, `garibaldi`, `chromis` via `pitchbank_film.py` (`V-18` laws; PCA tilts ALL PASS, `raccoon` ALL PASS, `ornate` bank PASS).
+- **`FISH-MOVE-06` WebGL `turn2` spread + pose probe**: `film_turn2_candidate.py` verified on `raccoon_butterfly` (`49px`), `stripebelly_puffer` (`60px`), and `achilles_tang` (`41px`); `fish_pose_probe.py` on `a3601ec` (`60,768` samples, `0` errors) PASS.
