@@ -55,6 +55,8 @@ QUICK = [
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LIB-01 / ROKU-03: Whole-channel RAM budget audit and selftest (positive + negative control)
     ("ram-budget", [PY, "tools/webgl/pilot/ram_budget_audit.py", "--selftest"], 120),
+    # LIB-01: Master species library manifest builder and selftest (positive + negative controls)
+    ("lib-manifest", [PY, "tools/webgl/pilot/lib_manifest_build.py", "--selftest"], 120),
     # PKG-determinism (incident 2026-11-24: same content, different zip md5 across trees made the
     # v34 witness ambiguous). In-memory only — writes nothing, cannot re-bake dist (packaging law).
     ("pkg-determinism", [PY, "tools/package.py", "--selftest-deterministic"], 120),

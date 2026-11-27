@@ -22,6 +22,8 @@ def emit_provenance(name, a_):
     Content-addressed: candidate-round records stay inert until those exact bytes
     ship. Last bake per species wins (same law as turn_bake's per-id rule).
     """
+    if getattr(a_, 'no_provenance', False):
+        return
     card = os.path.join(a_.cut, name + '.png')
     if not os.path.exists(card):
         print('provenance: NO CARD for %s (custom --cut?) - record skipped' % name)
@@ -40,7 +42,8 @@ def emit_provenance(name, a_):
            'card': {'file': os.path.relpath(card, root),
                     'md5': hashlib.md5(open(card, 'rb').read()).hexdigest()},
            'params': {'frames': a_.frames, 'grade': a_.grade,
-                      'fill_holes': bool(getattr(a_, 'fill_holes', False))},
+                      'fill_holes': bool(getattr(a_, 'fill_holes', False)),
+                      'lighting_3d': bool(getattr(a_, 'lighting_3d', False))},
            'sheets': sheets}
     ppath = os.path.join(root, 'tools', 'webgl', 'pilot', 'bake_provenance.json')
     allp = json.load(open(ppath)) if os.path.exists(ppath) else []
@@ -150,7 +153,82 @@ def analyse(a, ped=None):
     H = ((a > 0.5).sum(1) > 0).sum()
     return xt, xn, xc, yc, L, H
 
-def warp_frame(img, info, t, P, pect):
+def apply_lighting_3d(out, info, t, P, X, Y):
+    """2D-to-3D Wave-Synced Specular + Near/Far Tail Shading + Overhead Cyan-White Dorsal Rim Light.
+
+    Computes a smooth analytic elliptic normal map across the fish body, perturbed by the
+    local swim-wave slope (dz/dx = -dZ/du / L) to ripple dynamic lighting along the fish flank.
+    """
+    xt, xn, xc, yc, L, H = info
+    ph = 2 * np.pi * t
+    al = out[..., 3]
+    m_opaque = al > 0.05
+    if not m_opaque.any():
+        return out
+
+    # 1. Body & spine coordinates
+    u_col = np.clip((xn - X) / L, 0.0, 1.25)
+    v_raw = (Y - yc) / (0.5 * H)
+    v = np.clip(v_raw, -1.0, 1.0)
+
+    # 2. Analytic elliptic normal map (unperturbed body)
+    # v < 0 is dorsal (upward, Ny < 0), v > 0 is ventral (downward, Ny > 0)
+    N_by = 0.82 * v
+    # Body slopes forward at snout (u < 0.42), backward toward peduncle
+    N_bx = 0.45 * np.clip(0.42 - u_col, -0.7, 0.7) * np.clip(1.0 - v * v, 0.0, 1.0)
+
+    # 3. Wave slope perturbation (dz/dx)
+    # Wave displacement in Z: Z_wave = L * env(u) * sin(ph - k*u)
+    # Lateral slope: dZ/dX = - (dZ/du) / L = k * env(u) * cos(ph - k*u)
+    env = P['head'] + P['amp'] * (u_col ** P['pow'])
+    slope_x = P['k'] * env * np.cos(ph - P['k'] * u_col)
+
+    # Wave normal tilt (angular modulation in X-Z plane)
+    N_x = N_bx + 4.5 * slope_x
+    N_y = N_by
+    N_z = np.sqrt(np.maximum(0.04, 1.0 - np.clip(N_x * N_x + N_y * N_y, 0.0, 0.96)))
+    norm = np.sqrt(N_x * N_x + N_y * N_y + N_z * N_z + 1e-6)
+    Nx, Ny, Nz = N_x / norm, N_y / norm, N_z / norm
+
+    # Unpack un-premultiplied RGB
+    rgb = np.where(al[..., None] > 1e-4, out[..., :3] / np.maximum(al[..., None], 1e-4), 0.0)
+
+    # 4. Wave-synced wet specular sheen rippling head-to-tail
+    # Light from overhead shallow reef sun, slightly forward
+    L_dir = np.array([0.10, -0.75, 0.65], dtype=np.float64)
+    L_dir /= np.linalg.norm(L_dir)
+    V_dir = np.array([0.0, 0.0, 1.0], dtype=np.float64)
+    H_vec = L_dir + V_dir
+    H_vec /= np.linalg.norm(H_vec)
+
+    ndoth = np.clip(Nx * H_vec[0] + Ny * H_vec[1] + Nz * H_vec[2], 0.0, 1.0)
+    spec = ndoth ** 22
+    # Confine specular sheen to fish body/scales (exclude thin fin margins)
+    m_body = sstep(0.25, 0.85, al) * sstep(0.95, 0.65, np.abs(v_raw)) * sstep(1.15, 0.88, u_col)
+    spec_col = np.array([0.95, 1.0, 1.05], dtype=np.float64)
+    spec_sheen = 0.15 * spec * m_body
+
+    # 5. Near-swing vs far-swing tail shading
+    # When tail swings towards camera (+Z), brighten; away (-Z), darken
+    band = 0.05 * L
+    z_swing = np.sin(ph - P['k'] * u_col)
+    w_tail = sstep(xc + 1.5 * band, xc - 0.5 * band, X)
+    tail_swing_factor = 1.0 + 0.075 * z_swing * w_tail
+
+    # 6. Overhead cyan-white dorsal rim light
+    # Downwelling skylight catches upward-facing dorsal surfaces (Ny < 0)
+    dorsal_up = np.clip(-Ny, 0.0, 1.0) ** 1.8
+    m_dorsal = dorsal_up * sstep(0.05, 0.55, np.clip(-v_raw, 0.0, 1.0)) * sstep(0.2, 0.8, al)
+    rim_col = np.array([0.14, 0.24, 0.28], dtype=np.float64)
+    rim_light = 0.18 * m_dorsal
+
+    # Combine
+    rgb_lit = rgb * tail_swing_factor[..., None] + spec_sheen[..., None] * spec_col + rim_light[..., None] * rim_col
+    rgb_lit = np.clip(rgb_lit, 0.0, 1.0)
+    out[..., :3] = rgb_lit * al[..., None]
+    return out
+
+def warp_frame(img, info, t, P, pect, lighting_3d=False):
     xt, xn, xc, yc, L, H = info
     h, w = img.shape[:2]; ph = 2 * np.pi * t
     x = np.arange(w, dtype=np.float64)
@@ -183,6 +261,8 @@ def warp_frame(img, info, t, P, pect):
     lo = P['s_mid'] - P['s_amp']
     shade = 1 - P['tail_shade'] * (1 - (s - lo) / (2 * P['s_amp'])) * sstep(xc + band, xc - band, X)
     out[..., :3] *= shade[..., None]
+    if lighting_3d:
+        out = apply_lighting_3d(out, info, t, P, X, Y)
     return out.astype(np.float32)
 
 def to_lin(c): return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -316,7 +396,7 @@ def build(name, a_):
     pect = None if P['pect'] is None else (P['pect'][0] + ox, P['pect'][1] + oy, P['pect'][2], P['pect'][3])
     frames = []
     for i in range(a_.frames):
-        pm = warp_frame(can, info, i / a_.frames, P, pect)
+        pm = warp_frame(can, info, i / a_.frames, P, pect, lighting_3d=getattr(a_, 'lighting_3d', False))
         d = premul_down(pm, (tw, fh))
         al_ = d[..., 3:4]; st = np.where(al_ > 1e-4, d[..., :3] / np.maximum(al_, 1e-4), 0)
         st = grade(np.clip(st, 0, 1), al_[..., 0], a_.grade)
@@ -384,6 +464,10 @@ if __name__ == '__main__':
     ap.add_argument('--fill-holes', action='store_true', help='fill enclosed keying holes in the cutout (direct-2D candidates)')
     ap.add_argument('--turn', action='store_true', help='also bake the 3-cell v1 turn sheet (28/58/85 deg)')
     ap.add_argument('--turn2', action='store_true', help='also bake the 5-cell turn2 fleet sheet (yaw 0..90)')
+    ap.add_argument('--lighting-3d', action='store_true', default=False,
+                    help='opt-in 2D-to-3D lighting shader (analytic normal, wave-synced sheen, tail swing shading, dorsal rim light)')
+    ap.add_argument('--no-provenance', action='store_true', default=False,
+                    help='skip writing to bake_provenance.json (e.g. for candidate runs)')
     a_ = ap.parse_args()
     for nm in (a_.species or list(SPECIES)):
         pose = build(nm, a_)

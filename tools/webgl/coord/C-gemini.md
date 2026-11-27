@@ -50,3 +50,12 @@
 - **Tooling & Provenance**: added `tools/fish-render/scenery/slice_option_a.py`, `--scenery-dir` support in `reef_anchors.py`/`creature_anchors.py`, logged AI master-plate provenance in `tools/fish-3d/CREDITS.md`, and recorded decision in `docs/DECISION-LOG.md`.
 - **Production gates**: `floor_gate.py` PASS, `reef_density_probe.py` ALL PASS, `reef_anchors.py --check` 14/14 PASS, `creature_anchors.py --check` 4/4 PASS, `preflight.py` PASS, `zip_verify_art.py` 140/140 PASS, `ram_budget_audit.py --selftest` PASS, `lib_manifest_build.py --selftest` PASS, `package.py` x2 deterministic SHA-256 `B854AD80…`.
 - **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.
+
+## 2026-11-27 15:56 — Batch 13 complete & pushed to main
+
+- **LIB-01 / BAKE-04 (	ools/check_all.py)**: wired lib-manifest (	ools/webgl/pilot/lib_manifest_build.py --selftest, 0.2s) into QUICK.
+- **2.5D Fish Lighting Prototype (	ools/fish-photo/swim.py)**: added opt-in --lighting-3d (default OFF, 100% byte-identical baseline) and --no-provenance flags implementing analytic elliptic normal map + wave slope dz/dx wet specular sheen, near/far tail depth shading (+-7.5%), and soft cyan-white dorsal rim. Verified 	est_cutout.py PASS; images/fish/ untouched.
+- **Roku 2.5D Plan (
+eview-hub)**: audited source/main.brs + source/fish_behavior.brs (read-only) — confirmed itmap.DrawRotatedObject works in both Roku and rs-engine for zero-zip-byte +-12 deg pre-rotated climb/dive pitch regions inside 
+oCompositor, plus a 32-entry sandTop(x) contour table + high-altitude cutoff for ground shadows over the new Option A sand_floor.png.
+- **Hands-off honored**: zero edits to source/main.brs or 	ools/fish-3d/{fish_cfg,loft_body,render_fish}.py.
