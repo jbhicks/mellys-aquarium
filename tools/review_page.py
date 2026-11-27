@@ -497,7 +497,8 @@ VERIFY = [
             "WHAT TO CHECK: The A/B frame — BEFORE vs CANDIDATE at t=5/13/21 s with column mean-luma profiles. The random shaft pileup glare is gone (peak luma 241.9 → 190.8, p99.9 229.1 → 183.1), no hard edges appear (max adjacent row/col deltas 162/186 → 126/126), and the GIF loops the sway plus the staggered column breathing. Column shifts across 5/13/21/29 s: 98.4/12c, 140.4/12c, 106.4/11c (cand_col_shift_ok=True).\n"
             "CONTEXT: gates green — check_all quick 15/15, dist build-39 sha ad2395ef unchanged. Nothing packaged or deployed by this registration.\n"
             "YOUR CALL: reply 'sway & breathe light shafts' to schedule the candidate for the next package (promotion and deploy stay separately gated), or 'keep constant linear drift' and the candidate is dropped."},
-    {"vid": "V-23", "short": "promote new Achilles tang?", "card": "achilles-t04-23", "status": "open",
+    {"vid": "V-23", "short": "promote new Achilles tang?", "card": "achilles-t04-23", "status": "signed",
+      "signed": "VERDICT 2026-11-27 (OpenCode click): approve",
      "unblocks": ["FISH-ART-05", "FISH-ART-02"], "stories": ["FISH-ART-05", "FISH-ART-02"],
      "title": "Rebuilt multi-part Achilles Tang (achilles_tang_t04): promote into the studio GLB + swim/turn2 sheets, or keep t01c1",
      "ask": "WHAT CHANGES ON TV: Nothing yet. A 'promote' word schedules the studio GLB + swim/turn2 sheet re-bake from the rebuilt candidate; packaging and deploy stay separately gated.\n"

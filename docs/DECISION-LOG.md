@@ -5881,3 +5881,8 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   breathing loop). Reversal: a "keep constant linear drift" word drops the
   candidate; the uncommitted `initShafts`/`updateShafts` hunk is reverted and
   no shipped bytes change.
+
+## 2026-11-27 — VERIFY-23 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **approve**
+- VERIFY-23 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
