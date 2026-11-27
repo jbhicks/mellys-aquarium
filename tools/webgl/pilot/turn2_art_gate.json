@@ -72,36 +72,36 @@
   "achilles_tang": {
    "cell": [
     110,
-    61
+    62
    ],
-   "tone_ratio": 0.907,
+   "tone_ratio": 0.914,
    "pose0_vs_swim0": {
     "wh": [
      103,
-     53
+     54
     ],
-    "area": 3587,
+    "area": 3656,
     "swim_wh": [
-     95,
-     57
+     94,
+     58
     ],
-    "swim_area": 3734
+    "swim_area": 3691
    },
-   "pose0_swim0_height_ratio": 0.93,
+   "pose0_swim0_height_ratio": 0.931,
    "pose0_swim0_height_px": [
-    53,
-    57
+    54,
+    58
    ],
    "swim_cycle_height_px": [
-    56,
-    58
+    57,
+    59
    ],
    "pivot_in_cell": [
     55.95,
-    29.83
+    30.29
    ],
-   "scale": 0.07935,
-   "fit_cap": 0.9752
+   "scale": 0.07932,
+   "fit_cap": 0.9655
   },
   "humuhumu": {
    "cell": [

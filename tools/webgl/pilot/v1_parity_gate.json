@@ -4,55 +4,57 @@
    "species": "achilles_tang",
    "verdict": "PASS",
    "provenance": "attested",
-   "provenance_note": "certified by id S2bachilles",
+   "provenance_note": "certified by id T04achilles",
    "fails": [],
-   "info": [],
+   "info": [
+    "canyon 3.2% accepted: t04 tail-edge sliver exception (name-scoped, DECISION-LOG 2026-11-27)"
+   ],
    "metrics": {
     "cells": [
      {
       "w": 98,
-      "h": 56,
-      "fill": 0.706,
-      "margin": 2,
-      "longs": 0,
-      "lum_r": 1.006,
-      "sat_r": 1.004,
-      "r10": 1.027,
-      "r22": 0.967
-     },
-     {
-      "w": 66,
       "h": 58,
-      "fill": 0.752,
+      "fill": 0.686,
       "margin": 1,
       "longs": 0,
-      "lum_r": 0.682,
-      "sat_r": 1.246,
-      "r10": 0.972,
-      "r22": 0.931
+      "lum_r": 1.01,
+      "sat_r": 1.005,
+      "r10": 0.932,
+      "r22": 1.044
      },
      {
-      "w": 28,
-      "h": 58,
-      "fill": 0.804,
+      "w": 64,
+      "h": 60,
+      "fill": 0.716,
       "margin": 1,
       "longs": 0,
-      "lum_r": 0.45,
-      "sat_r": 1.175,
-      "r10": 0.659,
-      "r22": 0.33
+      "lum_r": 0.673,
+      "sat_r": 1.27,
+      "r10": 0.938,
+      "r22": 1.29
+     },
+     {
+      "w": 31,
+      "h": 60,
+      "fill": 0.598,
+      "margin": 1,
+      "longs": 0,
+      "lum_r": 0.363,
+      "sat_r": 1.116,
+      "r10": 0.472,
+      "r22": 0.201
      }
     ],
     "widths": [
      98,
-     66,
-     28
+     64,
+     31
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
-    "canyon": 0.0,
+    "canyon": 0.0323,
     "swim_longs_max": 0
    }
   },
