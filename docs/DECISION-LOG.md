@@ -6015,3 +6015,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   still correctly rejected — the law's teeth intact), `turn2_check` 22/22, `manifest_check`
   OK, `check_all` quick 14/15 with `zip-art` the documented tree-ahead-of-deployed-v40
   interim red (dist stays at deployed `1e1f77f7` until the next package word).
+
+## 2026-11-27 — v0.25.41 DEPLOYED + WITNESSED (user word: "deploy now")
+
+- **Payload:** achilles_tang_t04 promotion (V-23: watertight multi-part rebuild, separate
+  closed fins, `fin_s` 5.30%, goggles-class head-on seam gone — snout canyon 0.000; v1
+  turn re-baked 3x110x62 with the user-ruled name-scoped canyon exception).
+- **Gate:** ROKU-01 `check_all --deploy` 18/18 PASS on the v41 package identity
+  (first run read zip-art red against the pre-package v40 zip — sequencing artifact,
+  green on the re-run, precedent noted; package deterministic x2 byte-identical,
+  brs-node boot witness clean).
+- **Package:** dist/aquarium.zip 18,305,669 B sha256 `f9fb21c0a0647cb716c0c9465f394d6ad828ef396ec4bf79c7ec4951fcc78e4b`.
+- **Witness (Melly's Roku 3830R, OS 16.0.4):** install ok; on-device size/md5 MATCH
+  (`22d69cb8…`); runtime `<screensaver> id=dev v0.25.41: Aquarium`; live stats advancing
+  t=180→360 s, `fps=59.6 phase=day fish=13-18 flips=46`, zero error lines; screensaver
+  auto-started. VERIFY OK: identity + runtime evidence [PRODUCTION].
