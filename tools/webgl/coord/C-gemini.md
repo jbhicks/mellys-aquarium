@@ -36,3 +36,10 @@
 - **`REEF-03` / `REEF-04` studio probes**: ran `reef_integration_probe.js` (148 bodies, 0 floating, `baseGapMin 0.052`) and `reef_silhouette_probe.js` (`moduleIdentity True`, 0 false daylight leaks, 0 JS errors) on `f313eb4`.
 - **`BAKE-05` cross-platform runners**: updated `fleet_film_run.py`, `fleet_turn2_film_run.py`, `turn2_fleet_legend.py`, `eel_film_run.py`, `moray_film_run.py`, and `capture_fish_runner.py` with `--help`, `--port`, `--browser-path`, Playwright/Chrome fallback, and `tempfile.gettempdir()` fallback (preserving Linux defaults).
 - **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.
+
+## 2026-11-27 12:02 — Batch 11 complete & pushed to `main`
+
+- **`LIB-01` manifest builder (`tools/webgl/pilot/lib_manifest_build.py`)**: deterministic schema `"lib-01"` v1.0 manifest with SHA-256 checksums, compressed sizes, `3.7384x` decoded `roBitmap` RAM footprints, and RAM tiers (`low`: 7, `medium`: 14, `high`: 3; 24 species, 155 assets, 17.08 MiB disk, 27.38 MiB top-7 RAM, 31.5% headroom). `--selftest` catches tampered SHA-256 and synthetic budget overflow (**ALL CONTROLS PASSED**).
+- **`ROKU-03` static memory/lifecycle audit**: audited `source/{diagnostics,fish_catalog,environment,fish_behavior}.brs` (read-only) — **PASS** (all arrays/tables bounded/pruned, double-buffered bg flipped in-place, night caustics freed, lazy turn caches purged on eviction).
+- **`BAKE-04` `turn2_fleet_legend.py`**: added `--out` + auto-mkdir; verified 23-row contact sheet (`850x3668`).
+- **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`. Slot `C` unblocked Windows lane complete.

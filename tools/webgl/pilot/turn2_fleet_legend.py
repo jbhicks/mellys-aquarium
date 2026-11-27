@@ -4,6 +4,7 @@ cruise cell | pose0 (broadside) | pose2 (45deg) | pose4 (head-on), aspect-
 preserving display boxes on a neutral background, plus the v1-fallback control
 (milletseed). Review artifact: kept OUTSIDE git (/tmp/opencode) per legend rule."""
 import os
+import sys
 import tempfile
 from PIL import Image, ImageDraw
 
@@ -56,8 +57,19 @@ for i, (label, cols) in enumerate(rows):
     for j, c in enumerate(cols):
         canvas.paste(c.convert('RGB'), (6 + j * (BOX + 6), y))
     d.text((gut + 8, y + BOX // 2 - 6), label, fill=(210, 225, 240))
-out_dir = '/tmp/opencode' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'opencode')
-os.makedirs(out_dir, exist_ok=True)
-out_path = os.path.join(out_dir, 'FLEET-legend-turn2.png')
+out_path = None
+i = 1
+while i < len(sys.argv):
+    if sys.argv[i] == '--out' and i + 1 < len(sys.argv):
+        out_path = sys.argv[i + 1]
+        i += 2
+    else:
+        i += 1
+
+if not out_path:
+    out_dir = '/tmp/opencode' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'opencode')
+    out_path = os.path.join(out_dir, 'FLEET-legend-turn2.png')
+
+os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
 canvas.save(out_path)
 print('rows', len(rows), '->', out_path)
