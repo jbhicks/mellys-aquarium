@@ -60,7 +60,16 @@
   - `VERIFY-18`: `adopt bars, drop ±16, keep ±31` (`posture_bars.py` updated to ±31 only).
   - `VERIFY-19`: `bake C-bend` — all 18 3D species filmed/baked (`bend=0.6`, `cleaner_wrasse=0.35`), promoted into `images/fish/` + `fish_manifest.json` (4 direct-2D species unchanged), `turn2_check` 22/22 PASS, `dist/aquarium.zip` build-39 unchanged pending next package.
   - `VERIFY-20` / `VERIFY-21` / `VERIFY-22`: `approve` — `source/main.brs`, `source/environment.brs`, softer `images/scenery/fish_shadow.png`, and `caustic_{a2,a3,b2,b3}.png` committed (`55e9c9d`), awaiting next authorized package/deploy.
-  - **Open human words:** `VERIFY-24` (subtle shaft motion — `source/main.brs`
+  - **Open human words:** `VERIFY-25` (rebuilt queen angelfish `queen_angelfish_v4` —
+  rebuild from the raw 3D sculpt keeping its own 3D UVMap + texture; head-on
+  probe: v3's one continuous 316 px fused forehead band → v4's two separate
+  eyes with a 545 px bright gap, enabling yaw-cap retirement on promotion; all
+  gates green on candidate bytes with Law A disclosed as failing only
+  identically to shipped v3; honest gap: the "pixellated in 2D" complaint is
+  only marginally improved — filmed cell-scale speckle −5.1%/−3.8% vs the 15%
+  target; evidence `shots/FISHART07/` + hub card `queen-v4-25` — promote v4 /
+  keep v3 + yaw-cap / iterate the texture filter; nothing promoted, build-39
+  zip untouched) and `VERIFY-24` (subtle shaft motion — `source/main.brs`
   `initShafts`/`updateShafts` working candidate, NOT packaged, build-39 zip
   untouched: 4 shafts on an anchor lattice `0.10..0.73 W`, sinusoidal sway
   ±4.2–5.4% W with `y` fixed at `-0.30 H` so no edge enters frame, each column

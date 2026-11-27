@@ -5886,3 +5886,53 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-27: **approve**
 - VERIFY-23 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-27 — VERIFY-25 registered: rebuilt queen angelfish (`queen_angelfish_v4`) awaits the promote / keep / iterate word
+
+- **What was registered.** The verified queen angelfish rebuild is now
+  **VERIFY-25** on the review hub (open): hub card `queen-v4-25` +
+  `/verify.html`, registered in the `tools/review_page.py` VERIFY registry;
+  APPROVALS row 33; CURRENT-STATE open-words updated; FISH-ART-07 story
+  status paragraph added. The word asked, plain English: promote v4 (fixes
+  the goggles), keep v3 + yaw-cap, or iterate the texture filter first.
+  Nothing was signed, promoted, packaged, or deployed by this registration.
+- **The candidate.** `/tmp/opencode/queen-v4/queen_angelfish_v4.glb`
+  (40,977 verts / 81,974 tris), rebuilt from the raw 3D sculpt keeping its
+  OWN 3D UVMap + OWN 3D texture — the v2/v3 export's flat side-projection UV
+  is what fused the eye-ring yellow across the forehead and speckled the
+  scales. Skin filtered (texture-level 3x3 sigma 0.0177 → 0.0127, −28.5%);
+  `fin_s` COLOR_0 16.79% transferred from production v3's own anatomical
+  flags (no body false-positives).
+- **The fix (measured).** Head-on 6x eye-line pixel probe: v3 = ONE
+  continuous 316 px dark segment straight across the forehead midline (the
+  goggles); v4 = TWO separate segments with a 545 px bright forehead gap —
+  two real eyes, clean teal between. On promotion, retiring the
+  `source/main.brs:822` yaw-cap becomes possible.
+- **Gates (candidate bytes).** `fish_topology_probe` PASS (61% in, 0% odd,
+  lum 120); `fish_fin_coverage` PASS (16.79%); snout Law B/C PASS + canyon
+  0.000 — Law A fails ONLY identically to shipped v3 (v4 0.305/0.495/0.604/
+  0.709 vs v3 0.302/0.468/0.594/0.714: pre-existing gap vs the AI reference
+  photo, v4 marginally better at every band — content note, not a
+  regression); swim 24×120×75 mirror-exact, 0 holes, corners clean, nose-
+  right IoU gap 0.195 vs mirror control −0.195, wave R² 0.91, amp 5.13 px;
+  turn2 5×120×75 bend=0.6, `turn2_check` G1–G6 PASS (tone 0.929 review
+  note; shipped queen reads 0.939); 0 shader errors; filmed at registry-
+  canonical amp 0.615/bob 0.010, turn amp 0.1538.
+- **Honest gap (disclosed).** The "pixellated in 2D" claim is NOT proven at
+  cell scale: texture-level filter −28.5%, but filmed cell-scale speckle
+  moved only −5.1% (metric A 6.6574 → 6.3203) and −3.8% (grain-only metric
+  B 6.1097 → 5.8756) — below the 15% target; pigment-band structure + rig
+  sampling dominate at cell scale. The candidate fixes the goggles; it only
+  marginally improves the pixelation complaint.
+- **Content disclosures.** Dorsal fin luma 161.9 → 145.1 (transferred flags
+  read richer, less chalky than v3's wash); candidate cell height 75 vs
+  shipped 76 — promotion re-emits the queen `fish_art_table` fh and re-bakes
+  v1 `turn_queen_angelfish` at 3×120×75 (the Achilles-t04 promotion pattern).
+- **Byte state.** Nothing promoted: no GLB, sheet, runtime or package file
+  touched; `dist/aquarium.zip` build-39 (sha `ad2395ef…`) unchanged.
+  Promotion would retire the yaw-cap in `source/main.brs` — the uncommitted
+  V-24 shaft hunk touches different functions of that file; both can land.
+  Evidence: `tools/webgl/shots/FISHART07/` (goggles A/B, turntable, sheet
+  A/B, motion GIF, cell-speckle A/B). Reversal: "keep v3 + yaw-cap" shelves
+  the candidate; "iterate the texture filter" holds it for a stronger
+  cell-scale speckle pass and re-presents.

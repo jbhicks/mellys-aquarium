@@ -527,6 +527,22 @@ and **DEPLOYED + WITNESSED in v0.25.34 (`1602f9b`, `VERIFY-08`)**. Open:
 `VERIFY-13` TV cyclops eyeball check — if clean, execute the pre-planned 1-line
 runtime yaw-cap retirement (`shots/lane-reports/cap-slice-PLAN.md`).
 
+**STATUS UPDATE (2026-11-27) — the true anatomical fix is a REGISTERED CANDIDATE:**
+the full rebuild `queen_angelfish_v4.glb` (/tmp/opencode/queen-v4/) — built from
+the raw 3D sculpt keeping its OWN 3D UVMap + OWN 3D texture, since the v2/v3
+export's flat side-projection UV is what fused the eye-ring yellow across the
+forehead — is awaiting the human word as **VERIFY-25** (hub card `queen-v4-25`).
+Measured: head-on 6x eye-line probe shows v3's ONE continuous 316 px forehead band
+vs v4's TWO separate eyes with a 545 px bright gap — on promotion the `:822`
+yaw-cap retirement becomes possible. All gates green on candidate bytes (topology
+61%/0%-odd, fin coverage 16.79% via flags transferred from production v3, snout
+B/C PASS + canyon 0.000 with Law A failing only identically to shipped v3, swim
+mirror-exact 0 holes, turn2 G1–G6 PASS). **Honest gap, disclosed on the card:**
+the "pixellated in 2D" complaint is NOT proven fixed — filmed cell-scale speckle
+moved only −5.1%/−3.8% vs the 15% target (structure dominates at cell scale).
+The three-way word (promote v4 / keep v3 + yaw-cap / iterate the texture filter)
+is open on the hub; nothing promoted, build-39 zip unchanged.
+
 **DECISION (awaiting human):** nose-on fusion is geometric, not skin-repositionable
 (measured — see below). Three routes: **(1) runtime cell cap** — limit the on-device
 turn sequence to yaw <= 67.5°/45° so it never parks on the nose-on f3/f4 capsule cells
