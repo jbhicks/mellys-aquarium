@@ -6030,3 +6030,16 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (`22d69cb8…`); runtime `<screensaver> id=dev v0.25.41: Aquarium`; live stats advancing
   t=180→360 s, `fps=59.6 phase=day fish=13-18 flips=46`, zero error lines; screensaver
   auto-started. VERIFY OK: identity + runtime evidence [PRODUCTION].
+
+## 2026-11-27 — VERIFY-26 registered: garden-eel round two (direct-2D PD warp) awaits the pick
+
+- **The pivot.** Per the human queue-walk word ("pivot to 2D eel + moray crevice"), the 3D
+  SCULPT1 lane was reverted (species-guarded hunks + untracked scripts) and a direct-2D
+  candidate built from the straightened public-domain Marco Almbauer photo: per-row 1-D
+  Lanczos3 arc anchored at the burrow; 4 frames x 71x206 (peek 35% / sway L / sway R /
+  empty retract). Independent numeric re-check of the worker's verification: 16/16 corners
+  transparent, f3 alpha-max 0, no ground plate (rows 196-205 alpha 0), mirrored +/-10px
+  head arcs, pigment luma delta +0.3/+0.2 vs source. creature_gate PASS (eels stay parked,
+  V-17 stands). Evidence: shots/LIFE01-2D/ (sheet, old-vs-new, sway GIF).
+- **Registered as VERIFY-26 (open)**: swap in the PD eels / keep the loft sheet / refine
+  first. Nothing promoted; dist v0.25.41 untouched.
