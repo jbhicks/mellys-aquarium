@@ -59,3 +59,11 @@
 eview-hub)**: audited source/main.brs + source/fish_behavior.brs (read-only) — confirmed itmap.DrawRotatedObject works in both Roku and rs-engine for zero-zip-byte +-12 deg pre-rotated climb/dive pitch regions inside 
 oCompositor, plus a 32-entry sandTop(x) contour table + high-altitude cutoff for ground shadows over the new Option A sand_floor.png.
 - **Hands-off honored**: zero edits to source/main.brs or 	ools/fish-3d/{fish_cfg,loft_body,render_fish}.py.
+
+## 2026-11-27 16:59 — Batch 14 complete & pushed to main
+
+- **Roku 2.5D Contour-Linked Ground Shadows (source/main.brs)**: added 32-entry ctx.sandContour + sampleSandTop(ctx, x) sampled from promoted Option A sand_floor.png, high-altitude cutoff (hAbove > 360 * scale -> lvl = 4), and low-cruise contact grounding (hAbove < 35 * scale -> lvl = 0, skew damped 50%).
+- **Roku 2.5D Zero-Zip-Byte Climb/Dive Pitch (source/fish_behavior.brs)**: added updatePitchPose(ctx, f, spd, tnow) using 
+oBitmap.DrawRotatedObject into a padded per-fish scratch 
+oBitmap (+-12 deg with hysteresis >10 deg engage / <7 deg release, bypassed during turn/turn2/rest, freed on fish exit).
+- **2.5D Direct-2D Fish Lighting Spread (	ools/fish-3d/build/candidate_2d3d/)**: generated 4-species Before vs After contact strip (spotfin, milletseed_butterfly, pyramid_butterfly, lame_angel; images/fish/ untouched).

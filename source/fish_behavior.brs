@@ -397,6 +397,101 @@ sub stepTurn2(ctx as object, f as object, dt as float)
 end sub
 
 
+' Subtle ±12° climb/dive pitch rotation during non-turning cruise (2.5D pitch).
+' Rotates cruise swim frames via roBitmap.DrawRotatedObject into a compact scratch bitmap.
+sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
+    if f = invalid or f.sprite = invalid then return
+    ' Never engage during turn or turn2 arcs, or when resting
+    if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.resting then
+        if f.pitch <> invalid then
+            f.pitch = invalid
+            f.frame = -99
+        end if
+        return
+    end if
+
+    a = Abs(f.vy)
+    b = f.vx * f.face
+    if b < 0.5 then b = 0.5
+    deg = Atn(a / b) * 57.29577951308232
+
+    p = f.pitch
+    if p = invalid then
+        ' Hysteresis: engage when Abs(deg) > 10.0 and fish has forward speed
+        if deg <= 10.0 then return
+        if spd < f.cruise * 0.35 then return
+        dir = 1
+        if f.vy < 0 then dir = -1
+        f.pitch = { dir: dir, deg: deg, lastFi: -1, lastFace: 0 }
+        p = f.pitch
+    else
+        ' Hysteresis: release when Abs(deg) < 7.0 or fish stops
+        if deg < 7.0 or spd < f.cruise * 0.18 then
+            f.pitch = invalid
+            f.frame = -99
+            return
+        end if
+        dir = 1
+        if f.vy < 0 then dir = -1
+        p.dir = dir
+        p.deg = deg
+    end if
+
+    ' Pitch is active: render subtle ±12° rotated frame into scratch roBitmap
+    fi = int(f.animPh)
+    fk = (fi + 1) * f.face
+    if fi = p.lastFi and f.face = p.lastFace and f.pitchReg <> invalid then
+        f.frame = fk
+        return
+    end if
+
+    ' Ensure scratch bitmap is allocated with ~22% padding
+    pw = int(f.w * 1.22)
+    ph = int(f.h * 1.22)
+    if f.pitchBm = invalid or f.pitchBm.GetWidth() <> pw or f.pitchBm.GetHeight() <> ph then
+        f.pitchBm = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
+        if f.pitchBm = invalid then
+            f.pitch = invalid
+            return
+        end if
+        f.pitchReg = CreateObject("roRegion", f.pitchBm, 0, 0, pw, ph)
+        ox = int((pw - f.w) / 2)
+        oy = int((ph - f.h) / 2)
+        f.pitchReg.SetPreTranslation(ox, oy)
+    end if
+
+    if f.art = invalid or f.art.buckets = invalid then return
+    if f.bucket < 0 or f.bucket >= f.art.buckets.count() then return
+    bkArt = f.art.buckets[f.bucket]
+    if bkArt = invalid then return
+    srcReg = invalid
+    if f.face = 1 then
+        if bkArt.right <> invalid and fi >= 0 and fi < bkArt.right.count() then
+            srcReg = bkArt.right[fi]
+        end if
+    else
+        if bkArt.left <> invalid and fi >= 0 and fi < bkArt.left.count() then
+            srcReg = bkArt.left[fi]
+        end if
+    end if
+    if srcReg = invalid then return
+
+    ' Angle: ±12°
+    ' Climbing (vy < 0): right -> -12° (head up), left -> +12° (head up)
+    ' Diving (vy > 0): right -> +12° (head down), left -> -12° (head down)
+    pitchDeg = p.dir * f.face * 12.0
+
+    f.pitchBm.Clear(&H00000000)
+    srcReg.SetPreTranslation(-int(f.w / 2), -int(f.h / 2))
+    f.pitchBm.DrawRotatedObject(int(pw / 2), int(ph / 2), pitchDeg, srcReg)
+    srcReg.SetPreTranslation(0, 0)
+
+    f.sprite.SetRegion(f.pitchReg)
+    f.frame = fk
+    p.lastFi = fi
+    p.lastFace = f.face
+end sub
+
 ' Partial-yaw pose selection (FISH-MOVE-02 clause 4). A NEAR fish whose
 ' velocity heads sharply off its displayed facing shows the turn2 cell that
 ' the heading angle maps to - the SAME achieved-angle law the reversal arc
@@ -406,6 +501,11 @@ end sub
 ' Pure pose layer: no velocity override, no new art (lazy turn2 sheets), and
 ' the flip/arc/flash paths release the pose and take over as usual.
 sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
+    updatePitchPose(ctx, f, spd, tnow)
+    if f.pitch <> invalid then
+        if f.pyaw <> invalid then f.pyaw = invalid
+        return
+    end if
     if f.bucket <> 0 then
         if f.pyaw <> invalid then f.pyaw = invalid
         return
@@ -1449,7 +1549,14 @@ sub startVisit(ctx as object, kind as integer)
             if st.refs = 0 then dropArtSet(ctx, key)
         end if
         for each f in ctx.fish
-            if f.art <> invalid and f.art.key = key then f.leaving = true
+            if f.art <> invalid and f.art.key = key then
+                f.leaving = true
+                if f.pitchBm <> invalid then
+                    f.pitchBm = invalid
+                    f.pitchReg = invalid
+                    f.pitch = invalid
+                end if
+            end if
         end for
         print "[aquarium] visitor: making room, retiring "; key; " ("; int(bb / 1024); " KiB)"
     end while

@@ -1239,8 +1239,41 @@ sub initFishShadows(ctx as object)
         end for
     end if
     ctx.shadowBytes = bitmapBytes(bm)
+    ctx.sandContour = [
+        586, 586, 586, 624, 614, 586, 586, 586,
+        578, 586, 586, 586, 586, 586, 586, 586,
+        586, 586, 586, 586, 586, 586, 586, 586,
+        586, 585, 582, 575, 572, 612, 610, 590
+    ]
     print "[aquarium] shadows: "; ctx.shadowRegs.count(); " levels, big row="; ctx.shadowRegsBig.count()
 end sub
+
+' 32-entry contour profile of the sand floor and reef foot across 720p width (0..1280)
+function sampleSandTop(ctx as object, x as float) as float
+    contour = ctx.sandContour
+    if contour = invalid or contour.count() < 32 then
+        return ctx.H * 0.82
+    end if
+    sc = ctx.scale
+    if sc <= 0.0 then sc = 1.0
+    nx = x / sc
+    if nx < 0.0 then
+        nx = 0.0
+    else if nx > 1280.0 then
+        nx = 1280.0
+    end if
+    stepW = 41.29032258064516
+    idx = int(nx / stepW)
+    if idx < 0 then
+        idx = 0
+    else if idx > 30 then
+        idx = 30
+    end if
+    frac = (nx - idx * stepW) / stepW
+    y0 = contour[idx]
+    y1 = contour[idx + 1]
+    return (y0 + (y1 - y0) * frac) * sc
+end function
 
 function sceneSpriteCount(ctx as object) as integer
     n = 0
@@ -1939,7 +1972,7 @@ sub runAquarium()
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
-        shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0,
+        shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0, sandContour: [],
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
         visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, roam: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, excursions: 0, roamVisits: 0, roamExits: 0, cdbg: false, feedBytes: 0,
@@ -2274,7 +2307,7 @@ sub runAquarium()
                 f.sprite.MoveTo(int(f.x), int(fy))
                 ' keep the shadow under the fish and fade it with height
                 if f.shadow <> invalid then
-                    sy = ctx.H * 0.82
+                    sy = sampleSandTop(ctx, f.x + f.w * 0.5)
                     ' the shadow scales with the fish: big fish get the
                     ' big row of cells
                     big = f.w > 118 * scale
@@ -2291,36 +2324,42 @@ sub runAquarium()
                     if hAbove < 0 then hAbove = 0
                     lvl = 4
                     if ctx.lightBucket < 2 then
-                        if hAbove < 90 * scale then
+                        if hAbove > 360 * scale then
+                            lvl = 4
+                        else if hAbove < 35 * scale then
                             lvl = 0
-                        else if hAbove < 190 * scale then
-                            lvl = 1
-                        else if hAbove < 300 * scale then
-                            lvl = 2
                         else
-                            lvl = 3
-                        end if
-                        ' overlapping shadow ellipses composite multiplicatively,
-                        ' so a school stacks its shadows into a near-black pool on
-                        ' the sand even when each fish alone looks right: cap the
-                        ' level by how many live shadows cross this fish's path
-                        ' (night keeps level 4 untouched above)
-                        shN = 0
-                        for shJ = 0 to ctx.fish.count() - 1
-                            shQ = ctx.fish[shJ]
-                            if shJ <> i and shQ.seen and shQ.bucket = f.bucket then
-                                if Abs(shQ.x - f.x) < f.w then shN = shN + 1
+                            if hAbove < 90 * scale then
+                                lvl = 0
+                            else if hAbove < 190 * scale then
+                                lvl = 1
+                            else if hAbove < 300 * scale then
+                                lvl = 2
+                            else
+                                lvl = 3
                             end if
-                        next
-                        shN = shN + 1 ' school size includes this fish
-                        if shN >= 4 and lvl < 3 then
-                            lvl = 3
-                        else if shN >= 2 and lvl < 1 then
-                            lvl = 1
+                            ' overlapping shadow ellipses composite multiplicatively,
+                            ' so a school stacks its shadows into a near-black pool on
+                            ' the sand even when each fish alone looks right: cap the
+                            ' level by how many live shadows cross this fish's path
+                            ' (night keeps level 4 untouched above)
+                            shN = 0
+                            for shJ = 0 to ctx.fish.count() - 1
+                                shQ = ctx.fish[shJ]
+                                if shJ <> i and shQ.seen and shQ.bucket = f.bucket then
+                                    if Abs(shQ.x - f.x) < f.w then shN = shN + 1
+                                end if
+                            next
+                            shN = shN + 1 ' school size includes this fish
+                            if shN >= 4 and lvl < 3 then
+                                lvl = 3
+                            else if shN >= 2 and lvl < 1 then
+                                lvl = 1
+                            end if
+                            ' Mid-depth fish sit further back in the water, so their
+                            ' shadow is one level fainter (before the overlap cap).
+                            if f.bucket = 1 and lvl > 0 and lvl < 4 then lvl = lvl + 1
                         end if
-                        ' Mid-depth fish sit further back in the water, so their
-                        ' shadow is one level fainter (before the overlap cap).
-                        if f.bucket = 1 and lvl > 0 then lvl = lvl + 1
                     end if
                     ' The sun leans the shadow away from its noon centre: morning
                     ' shadows fall left, afternoon shadows fall right, scaled by
@@ -2331,6 +2370,7 @@ sub runAquarium()
                         if sd > 1 then sd = 1
                         if sd < -1 then sd = -1
                         skew = 0.055 * hAbove * sd
+                        if hAbove < 35 * scale then skew = skew * 0.5
                         if skew > 0.18 * sw then skew = 0.18 * sw
                         if skew < -0.18 * sw then skew = -0.18 * sw
                     end if
