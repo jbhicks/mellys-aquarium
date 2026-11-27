@@ -55,33 +55,12 @@
   zero `no burrow mark`/`no bitmap memory`/page errors, no spawn after dusk. Frames +
   numbers: `tools/webgl/shots/LIFE01/` (hub `creatures-39`). **`VERIFY-17`** asks the
   flag word and the mark level.
-- **NEXT (2026-11-25):** `VERIFY-14` was GIVEN + EXECUTED 2026-11-25 — build 39 is
-  DEPLOYED (Device bullet below), no longer pending. Remaining open human words:
-  `VERIFY-17` (eels — still OFF on the device), `VERIFY-18` (posture bars / drop
-  ±16 — gate law IMPLEMENTED in the film rig 2026-11-26, true-area bands +
-  separation-channel bank + 3D dorsal_deg_from_up roll sign, current bytes measure
-  clean and forgeries still convicted; awaiting the pick, nothing signed),
-  `VERIFY-19` (bake the C-bend or keep the rigid card — yellow tang C-bend
-  turn2 sheet BAKED 2026-11-26, gate-green: turn2_check 10/10, fish_gate all
-  green, pacing PASS 33/33 arcs no chains, check_all quick 15/15, build-39 sha
-  unchanged; pacing run also caught + fixed `hAbove` unset at night in the
-  uncommitted shadow candidate; awaiting the pick, nothing signed),
-  `VERIFY-20`
-  (school-shadow overlap clamp + softer ramp: approve for the next package or
-  keep current shadows; candidate uncommitted in `source/main.brs`, build-39 zip
-  untouched); `VERIFY-21` (evolving caustics: two extra pattern sheets per layer
-  on a 12 s cycle + 6 s stagger, candidate uncommitted in `source/environment.brs`
-  + four untracked `caustic_*2/*3.png` — approve for the next package or keep the
-  static pattern; shipped caustic PNGs and the build-39 zip untouched); `VERIFY-22`
-  (virtual-depth fish shadows: shadow x skews `0.055 × height above sand ×
-  sun-hour direction` capped at 18% of cell width — morning left, afternoon right —
-  and mid-bucket shadows one alpha level fainter, VERIFY-20 overlap cap preserved;
-  candidate uncommitted in `source/main.brs`, evidence
-  `shots/REEF04/REEF04-depth-shadows.png` — approve for the next package or keep
-  fixed-centre shadows; build-39 zip untouched); `VERIFY-23` (rebuilt multi-part
-  Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from
-  the real *A. achilles* silhouette + pinned skin (vs t01c1's 266K-tris pancake),
-  separate closed fins + `fin_s` for the shader — all gates green on candidate
+- **NEXT (2026-11-27):** `V-17..V-22` were signed 2026-11-26 and executed (`55e9c9d` + `5b69243` + V-19 fleet promo):
+  - `VERIFY-17`: `keep parked` (`creaturesEnabled()` stays `false`).
+  - `VERIFY-18`: `adopt bars, drop ±16, keep ±31` (`posture_bars.py` updated to ±31 only).
+  - `VERIFY-19`: `bake C-bend` — all 18 3D species filmed/baked (`bend=0.6`, `cleaner_wrasse=0.35`), promoted into `images/fish/` + `fish_manifest.json` (4 direct-2D species unchanged), `turn2_check` 22/22 PASS, `dist/aquarium.zip` build-39 unchanged pending next package.
+  - `VERIFY-20` / `VERIFY-21` / `VERIFY-22`: `approve` — `source/main.brs`, `source/environment.brs`, softer `images/scenery/fish_shadow.png`, and `caustic_{a2,a3,b2,b3}.png` committed (`55e9c9d`), awaiting next authorized package/deploy.
+  - **Only open human word:** `VERIFY-23` (rebuilt multi-part Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from the real *A. achilles* silhouette + pinned skin vs t01c1's 266K-tris pancake, separate closed fins + `fin_s` for the shader — all gates green on candidate
   bytes (`fish_topology_probe`/`fish_fin_coverage`/`snout_profile_gate`/
   `turn2_check`/swim, tone 0.914 content note disclosed); evidence
   `shots/ACHILLES_T04/` + hub card `achilles-t04-23` — promote into the studio

@@ -5820,3 +5820,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   registration; `dist/aquarium.zip` (build 39) sha256 `ad2395ef…`
   byte-unchanged. Reversal: a "keep t01c1" word shelves the candidate; no
   shipped bytes to revert.
+
+## 2026-11-27 — VERIFY-19 C-bend turn2 fleet promoted (18 3D species, build 39 zip unchanged)
+
+- **Decision executed.** Per the signed `VERIFY-19` verdict (`bake C-bend`),
+  all 18 3D-filmed species were filmed and baked with `balance.bend = 0.6`
+  (`cleaner_wrasse = 0.35` so its black mid-tail stripe retains `tone_ratio`
+  `0.862 >= 0.85`), and their 36 `images/fish/turn2_*_{r,l}.png` sheets plus
+  `tools/webgl/pilot/turn2_report.json` and `tools/fish-3d/fish_manifest.json`
+  were promoted; the 4 direct-2D species (`spotfin`, `pyramid_butterfly`,
+  `flame_angel`, `clown_wrasse`) stay unchanged.
+- **Verification.** `turn2_check.py` 22/22 PASS; `manifest_check.py` OK;
+  `check_all.py` quick 15/15 PASS (with `tools/sim/web/aquarium.zip` synced via
+  `package.py --sim` and `dist/aquarium.zip` immediately restored to build-39
+  sha256 `ad2395ef…`); `review_page.py --check` PASS (50 cards, 0 uncovered).
+  Fleet A/B evidence: `tools/webgl/shots/FISHMOVE06/FISHMOVE06-cbend-fleet-ab.png`.

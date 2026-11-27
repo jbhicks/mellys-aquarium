@@ -491,11 +491,8 @@ remaining turn continuity work is tracked in FISH-MOVE-01/02. No work queued.
 
 ## FISH-MOVE-06 — Curved vertebral kinematics for baked turn poses
 
-**Priority/status:** M1 / C-bend sheet BAKED 2026-11-26 (yellow tang candidate,
-all gates green — see gate evidence below), awaiting the `VERIFY-19` pick.
-Opt-in `balance.bend` on `filmTurn2` (default 0, compiler untouched, so shipped
-bakes stay the rigid card). Yellow t01c1 snout closure cleared the dependency
-(`VERIFY-19` asks whether to bake the fleet with the flag on).
+**Priority/status:** M1 / **FLEET PROMOTED 2026-11-27 (`VERIFY-19` signed "bake C-bend"):**
+18 3D-filmed species baked with `balance.bend` (`0.6`; `cleaner_wrasse` `0.35` for tone balance) and promoted into `images/fish/turn2_*_{r,l}.png` + `tools/fish-3d/fish_manifest.json`; 4 direct-2D species (`spotfin`, `pyramid_butterfly`, `flame_angel`, `clown_wrasse`) unchanged. `turn2_check` 22/22 PASS, `manifest_check` OK, `dist/aquarium.zip` build-39 unchanged pending next package. Opt-in `balance.bend` on `filmTurn2` remains explicit via `--bend` in `fleet_turn2_film_run.py`.
 
 ### Goal
 
@@ -522,9 +519,9 @@ hold), `fish_gate` ALL GREEN, and `turn2_pacing_check` PASS (33 completed arcs,
 every one continued travel, no pacing chains). The pacing run also caught
 `hAbove` unset on the night path of the uncommitted shadow-skew candidate in
 `source/main.brs` — hoisted above the day/night branch, no other changes.
-`check_all` quick 15/15, dist build-39 sha unchanged. Sheet A/B, regenerated GIF
-and the baked L/R sheets are on hub card `cbend-19` / `VERIFY-19`; nothing
-signed, promoted, packaged or deployed.
+`check_all` quick 15/15, dist build-39 sha unchanged.
+
+**Fleet promotion (2026-11-27, `VERIFY-19` signed).** Wired `--bend` / `--prefix` into `tools/webgl/pilot/fleet_turn2_film_run.py` (`5b69243`), filmed and baked all 18 3D species (`bend=0.6`, `cleaner_wrasse=0.35` so its black tail stripe keeps tone ratio `0.862 >= 0.85`), and promoted the 36 sheets into `images/fish/` + `tools/fish-3d/fish_manifest.json`. `turn2_check.py` 22/22 PASS; `manifest_check.py` OK; `dist/aquarium.zip` build-39 (`ad2395ef`) unchanged pending next package/deploy. Evidence: `tools/webgl/shots/FISHMOVE06/FISHMOVE06-cbend-fleet-ab.png`.
 
 ### Implementation shape
 

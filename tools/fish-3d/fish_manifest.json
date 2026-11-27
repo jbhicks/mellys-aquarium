@@ -35,11 +35,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_achilles_tang_l.png",
-     "sha256": "c694a2fa2ddd19ffdfb7cb5b08f31321957f51cc71edb7ab1e7470892d623861"
+     "sha256": "03599dc51e5ab244b1fdc0a67b8e97ad7c065e227d1dd0470e2532000185af70"
     },
     "turn2_r": {
      "file": "images/fish/turn2_achilles_tang_r.png",
-     "sha256": "debe526c73f8d6b0fab14c161d4b722b15eb5c7ed011c3861884389ec013c397"
+     "sha256": "721337a3a3689660982f82bd1dad7291d7fca17b4b2eb495705aad5c142fad91"
     },
     "turn_l": {
      "file": "images/fish/turn_achilles_tang_l.png",
@@ -117,11 +117,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_anthias_l.png",
-     "sha256": "569a363f9e1b474f30d6db90008015ff433dd2d4b3b44a1f65a067c8622fef5f"
+     "sha256": "9ee8cb2ca5543ead1c677c42076f47923e4e0952d0e44cd2e44dc5b135a37f06"
     },
     "turn2_r": {
      "file": "images/fish/turn2_anthias_r.png",
-     "sha256": "f2e5123ac0a050916397b88c2d196793720048fc77e7b5946c412d1ffa8f36ef"
+     "sha256": "0c100c52d37f05597c7502e6660bb047320de2f971bf3bafcd3b2360f73e23ac"
     },
     "turn_l": {
      "file": "images/fish/turn_anthias_l.png",
@@ -198,11 +198,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_cleaner_wrasse_l.png",
-     "sha256": "684df68f45faaf4b8e17708acf3e065ccf041f7dee26461027b1e5d2f0f21683"
+     "sha256": "df5791a8ca8a84199d74c87958c35cab53810391c2bfb456a8e26b361adbfcdc"
     },
     "turn2_r": {
      "file": "images/fish/turn2_cleaner_wrasse_r.png",
-     "sha256": "f39b5839302aaabde2c081e918b0a1a8ee16c839b1a4a0c553c614f33e7de641"
+     "sha256": "6a730e5c54ef39362e2a1dab2afcb306544e972f949a0485dee37c765b84dd14"
     },
     "turn_l": {
      "file": "images/fish/turn_cleaner_wrasse_l.png",
@@ -351,11 +351,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_convict_tang_l.png",
-     "sha256": "57d55280583dd718c21852147cf0f64b87a1c3a0477ea501a1c677027ed167ad"
+     "sha256": "a6bd96ef229c1c4d27d30ef385e5d5a7564d9612621c55a2494b2538e12e654a"
     },
     "turn2_r": {
      "file": "images/fish/turn2_convict_tang_r.png",
-     "sha256": "2478828cbf0a94668f2108b79c67c0717aeedaa3f0c51b0309adae816e4e7adc"
+     "sha256": "fc37ad201a42e66d29fe9107e22b04d0ed05fa5f0bad1e21257f94d4c70558ab"
     },
     "turn_l": {
      "file": "images/fish/turn_convict_tang_l.png",
@@ -495,11 +495,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_garibaldi_damselfish_l.png",
-     "sha256": "f154ac6466b1d243c702e149dc957c2ddd993835c82c44ff4a2486bb442a8d29"
+     "sha256": "dd61a94c3197a9fc495dc2326202f0714b90cdda6c66c2e92123cf0b7a089f9e"
     },
     "turn2_r": {
      "file": "images/fish/turn2_garibaldi_damselfish_r.png",
-     "sha256": "2ded18f3f265937cc83f9509b2eaf250c7593c3304a0f3732b5463ea62e6b57e"
+     "sha256": "0e1395d164b1d3a3756df2375f0dfa8b736ed7af86b4cbed8cb63c567a78b53a"
     },
     "turn_l": {
      "file": "images/fish/turn_garibaldi_damselfish_l.png",
@@ -570,11 +570,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_green_chromis_l.png",
-     "sha256": "c1157e41dc74ef588f87da3e73b9110353722f04bbf758db6bb3e5743038af40"
+     "sha256": "33e443429b386eb165e02c6826694888ea467318e97b2b06e0689fa831145007"
     },
     "turn2_r": {
      "file": "images/fish/turn2_green_chromis_r.png",
-     "sha256": "ca48b38e1bec397cef50ff3b1fc0c2ec28ee44a9878f64e9c1fbf44644e0dcf6"
+     "sha256": "bc19944ea38bfdc78490dd7fcada82db5f6f8242e75aa8ab393acadecf688611"
     },
     "turn_l": {
      "file": "images/fish/turn_green_chromis_l.png",
@@ -645,11 +645,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_hawaiian_sergeant_l.png",
-     "sha256": "38e647b0f39578cb81784b03f05c55b11fea15c4deb6ac4bd3ba64219c5d9a28"
+     "sha256": "36850dac69aa299ef388c8acc1dd6d39fa748d80b936f623746e4c4cc9283899"
     },
     "turn2_r": {
      "file": "images/fish/turn2_hawaiian_sergeant_r.png",
-     "sha256": "dc02e3d7b69d6ee8ea6137187550e2445d8cb3a0d11fd336db237c534e126214"
+     "sha256": "daebdd1fc574607ece4386d638e5c7b4ef979f3fe502d091c6020838c2954eb7"
     },
     "turn_l": {
      "file": "images/fish/turn_hawaiian_sergeant_l.png",
@@ -726,11 +726,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_humuhumu_l.png",
-     "sha256": "ca5d92467e51569719dba6e1e844cac3eb5ad828eadbadc5d572901d20c037f3"
+     "sha256": "214c353774733470e4b680da3a4f6124e8d843e251bc004ed27acb425c113db1"
     },
     "turn2_r": {
      "file": "images/fish/turn2_humuhumu_r.png",
-     "sha256": "864cbe4422033cd75c70396d00f5074af4549726d0c8188ad656d5ca279db774"
+     "sha256": "eafe5647772620fe5bf419ef9c118424fa01c05ffc3e404b951d83ed6dd4974b"
     },
     "turn_l": {
      "file": "images/fish/turn_humuhumu_l.png",
@@ -802,11 +802,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_mandarin_fish_l.png",
-     "sha256": "39ed45e4f3e80ef3a7ef5c1ed351f694903baa7df56499e220b42c483aadd284"
+     "sha256": "8b626f87c864319d76a95a7a1012af448ddda350880f551e078e8c3c465f0dbc"
     },
     "turn2_r": {
      "file": "images/fish/turn2_mandarin_fish_r.png",
-     "sha256": "a8c8775de59bbef46a0ed0453563cf2133076e496d24e071c0aef7fbe4ed7c2e"
+     "sha256": "08db8dd400ee2dd56ce7679315fe2689d92404d4552e4a37d46ed9f9f4a15b3c"
     },
     "turn_l": {
      "file": "images/fish/turn_mandarin_fish_l.png",
@@ -926,11 +926,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_moorish_idol_l.png",
-     "sha256": "75c443b44e7da65f258e89b0c41a4df9b9070836301788bf6562bcd45b1bcc33"
+     "sha256": "c650e37d2d1f0589666697b101fc2fc7db01cbbfa0749a589b36ebd62494e0e1"
     },
     "turn2_r": {
      "file": "images/fish/turn2_moorish_idol_r.png",
-     "sha256": "9814b7228b81f98bcaa8d6c848a8ab68b1d902789e37dc8f22d552db64e1f438"
+     "sha256": "5fb3a939784edce5e1d55886d90781ab9cb2fc9b3258987d1ad31bb07ee1fb6b"
     },
     "turn_l": {
      "file": "images/fish/turn_moorish_idol_l.png",
@@ -1006,11 +1006,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_ornate_butterfly_l.png",
-     "sha256": "2fa5ad534b562f622655b08a0666e48b970cd667ea228956eadd96e0274376cc"
+     "sha256": "f4706a9ad248a29e755859c2e12e41ab81a269bedf8b36f8f4562b0723e0c82e"
     },
     "turn2_r": {
      "file": "images/fish/turn2_ornate_butterfly_r.png",
-     "sha256": "a9306bf4ae9ae12bf756bd6a69d07c33e6769ece37587f22db546f8844dda906"
+     "sha256": "acaccd0750eed95ce9611ae3411b2dd0afbdf66c7dce1f5f41635391f4624712"
     },
     "turn_l": {
      "file": "images/fish/turn_ornate_butterfly_l.png",
@@ -1081,11 +1081,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_pacific_blue_tang_l.png",
-     "sha256": "70a36119fe0ddfc84727dab0f18f297980ee226e8bb621b94c2b7cedb70ce216"
+     "sha256": "4f288b4935c123bb32c534c29f2d0670ffd01bb9e0c49ddd73906aa48881c224"
     },
     "turn2_r": {
      "file": "images/fish/turn2_pacific_blue_tang_r.png",
-     "sha256": "d9c91d013f72ce865b3ec0de12961de646b099cc038fe3ec30ff8a2eeb6b9b98"
+     "sha256": "531191ccec91d2f4451441e213a21b8066fea9f190087d21e3ed46e961b92c1f"
     },
     "turn_l": {
      "file": "images/fish/turn_pacific_blue_tang_l.png",
@@ -1161,11 +1161,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_parrotfish_l.png",
-     "sha256": "fc2f287a3cf233e57df9d21fc4203fe8e88224073890204793c13c09bf667ed8"
+     "sha256": "a5684a08db542b4bda0841b7742711f507c6c3983beb83dda927e26392cc0a14"
     },
     "turn2_r": {
      "file": "images/fish/turn2_parrotfish_r.png",
-     "sha256": "98d0979711a7847b9895483141a0377a57ae9cdcb6b9b4ffa7f94f9d4a88c6ff"
+     "sha256": "39921236f0ebd7d9bc17fbcd03516dfd78f409c0620fdf9dd2ca59417b9c4cee"
     },
     "turn_l": {
      "file": "images/fish/turn_parrotfish_l.png",
@@ -1361,11 +1361,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_queen_angelfish_l.png",
-     "sha256": "c7a420e1311aa706a0453b704440b6f727395688c3b4fdabfba32e9c5747b36a"
+     "sha256": "5f235df2fe7eea118533094aba97af824ca1227b0569b79dd0278fe8b10b94eb"
     },
     "turn2_r": {
      "file": "images/fish/turn2_queen_angelfish_r.png",
-     "sha256": "54360452eead9888de82f4574bdcaeba639dd6a63a93bfc2b36a341f31b1dd45"
+     "sha256": "b16d994583eb976fa54479588ff79f191f21f89b3e0799c78b929943cc2bf8f1"
     },
     "turn_l": {
      "file": "images/fish/turn_queen_angelfish_l.png",
@@ -1439,11 +1439,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_raccoon_butterfly_l.png",
-     "sha256": "08731eaae164d8ecbc7fa71d30560cea214ee62a82211fd8f1692eb4764eff4d"
+     "sha256": "8d9752bde6c5e94181e805347f3811da068cb66d05cd578e19656d3aef345ad8"
     },
     "turn2_r": {
      "file": "images/fish/turn2_raccoon_butterfly_r.png",
-     "sha256": "6839eb2db5c70f01a59c23e113511a401788e36959ea23d5c93cc0c35dc96e36"
+     "sha256": "802837aafeeb228d680b5c53b4d9f9f23a0c7e7dee9966c5890cefb5196f2513"
     },
     "turn_l": {
      "file": "images/fish/turn_raccoon_butterfly_l.png",
@@ -1519,11 +1519,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_saddle_wrasse_l.png",
-     "sha256": "a864d1d0f81cc0e317c10b9f100544b14dbc43598b43c9b1656b925592d3e18b"
+     "sha256": "985b468b11761f4a640ebc6675345e2d7764a0e1bea5bd7c024c6c195a34bc4d"
     },
     "turn2_r": {
      "file": "images/fish/turn2_saddle_wrasse_r.png",
-     "sha256": "a6cf8f4f39e8fef52e9935423441f54be7abe261847f44331644ed88f0c050e3"
+     "sha256": "0f792e710f8ea1b117e4ca2506808e14e8038f0d3de4f043cd5840dafbe55bc8"
     },
     "turn_l": {
      "file": "images/fish/turn_saddle_wrasse_l.png",
@@ -1688,11 +1688,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_stripebelly_puffer_l.png",
-     "sha256": "6a6a63010bc62369147f382b902200db35b59c2bd40cca16164b470727835a50"
+     "sha256": "83fbc09874d4e9983d0ec381b2fb818d8f1f85e777781392c895f566778f4243"
     },
     "turn2_r": {
      "file": "images/fish/turn2_stripebelly_puffer_r.png",
-     "sha256": "c079ab11809d3528f5b596c6786cf962950aad0259f4cba4502da0d46079807a"
+     "sha256": "5afcb74cff150a0fb9cc957b7f995f84327c3259677748e51a9e51a0aca6a4ed"
     },
     "turn_l": {
      "file": "images/fish/turn_stripebelly_puffer_l.png",
@@ -1771,11 +1771,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_yellow_tang_l.png",
-     "sha256": "83fc0f9499a33e0fce1cd2be3e3a7aeebc7f0b5e1cd78f89f7cb1b57b1e3580b"
+     "sha256": "0cbe90884f60b8b8179126584fd7bc8854392fbb54b616daa3115737cc3558bf"
     },
     "turn2_r": {
      "file": "images/fish/turn2_yellow_tang_r.png",
-     "sha256": "28147e37d4260a25b7d23562030b79ca7d2c7fff5bcc09164426aa773a372c11"
+     "sha256": "99d5663939fea04f22680780291aed738198fec1b930b29060f47e3931b4ca08"
     },
     "turn_l": {
      "file": "images/fish/turn_yellow_tang_l.png",
@@ -1827,7 +1827,7 @@
    }
   }
  },
- "generated": "2026-11-25T06:23:38+00:00",
+ "generated": "2026-11-27T09:40:33+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {
