@@ -302,3 +302,22 @@ fish GLBs; intake SHAs below pin the exact bytes baked into `mid_reef.png`.
 | Asset | Source | Tool / method | License | Notes |
 |---|---|---|---|---|
 | `queen_angelfish_v3_candidate.glb` (sha `7de4fdac…7357`) → production sheets `images/fish/queen_angelfish*` (film id `Q2queen`) | derivative of `Queen_Angelfish_Vibrant_Refined_v2.glb` (row above) | reproducible scripts `tools/fish-3d/queen_frontal_reanchor.py` (per-wall eye re-anchor, UV island fix, photo-true disc repaint) + `queen_frontal_strip.py` (flat-emission measurement rig; documents the glTF-importer UV V-flip law); baked via farm route, close law active; 32 negatives + bake provenance registered | all rights reserved, project use | fixes nose-on fused-eye (47-50 px fill → 3 px line-art); yaw cap (v0.25.31) stays shipped; ref photos consulted for this slice: none new (existing photo authority per stage 6) |
+
+
+## 2026-11-27 — Option A Hawaiian reef backdrop master plate & layer promotion (PROMOTED)
+
+Generated master backdrop plate sliced into the five production scenery layers
+(`bg_reef.png`, `sand_floor.png`, `mid_reef.png`, `fg_left.png`, `fg_right.png`)
+via reproducible pipeline `tools/fish-render/scenery/slice_option_a.py`. Evaluated and
+passing all four scenery release gates (`floor_gate.py`, `reef_density_probe.py`,
+`reef_anchors.py`, `creature_anchors.py`) and verified on real 1280x720 fish-composited
+day/night previews.
+
+| Asset | Source / Prompt | Model / Service | Date | License | Use / Status |
+|---|---|---|---|---|---|
+| `hawaiian_reef_backdrop_final_1795810260555.jpg` (sha256 `462a555f0378fb5d765b718e83b59eb68e5f528c2a72132699411cae8690d451`, 868,784 B) | Hawaiian coral reef scene in crystal clear tropical Pacific water with natural rippled white sand seabed, tall yellow Porites lobe coral bommie, rose plate corals, and foreground volcanic cauliflower coral flanks under dappled sunbeams | Antigravity image-generator | 2026-11-27 | all rights reserved, project use | Master plate input to `slice_option_a.py` |
+| `images/scenery/bg_reef.png` (sha256 `8ff7159e8330a157b4c509bf9f2170f2e9d15e9a7c1293ae9795cec2e2fe4376`, 878,352 B) | Sliced from master plate via `slice_option_a.py`; bounds (0, 290, 1280, 330), razor-sharp skyline masked cleanly against open blue water | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production background reef layer |
+| `images/scenery/sand_floor.png` (sha256 `72bccc4344c4c48a5d6f5a9fe2612bcf2613fb078c17f35d57a2aab1471f91c1`, 417,860 B) | Sliced from master plate via `slice_option_a.py`; bounds (0, 532, 1280, 188), natural rippled sand, smoothstep top feathering, G2 open-sand p50 = 113.12 luma | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production seabed sand floor |
+| `images/scenery/mid_reef.png` (sha256 `1ff71e7e206858c4eef39a116028be2bc8b413f75dbbff8f79404f0d1fe5e751`, 645,132 B) | Sliced from master plate via `slice_option_a.py`; bounds (101, 424, 1176, 239), anti-aliased de-fringed silhouettes, open sand corridor, passes C1/C2/C3 and 14/14 reef anchors | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production midground reef layer |
+| `images/scenery/fg_left.png` (sha256 `94ff96acf71d50f2317beb4575025f3c534524020b8f63065477f56766fb1787`, 163,929 B) | Sliced from master plate via `slice_option_a.py`; bounds (0, 504, 306, 216), foreground cauliflower coral cutout, 0% overlap with eel corridor | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production foreground left coral frame |
+| `images/scenery/fg_right.png` (sha256 `30e295959e27db05785c8c430f6cdea7ca2f720130db89bb5ff222f9a88e9fd8`, 204,717 B) | Sliced from master plate via `slice_option_a.py`; bounds (908, 496, 372, 222), foreground Porites coral cutout, 0% overlap with eel corridor | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production foreground right coral frame |

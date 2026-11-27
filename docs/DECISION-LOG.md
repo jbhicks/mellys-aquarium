@@ -6061,3 +6061,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Nothing was promoted**; `images/creatures/`, the runtime and `dist/aquarium.zip`
   (v0.25.41) untouched; `creature_gate` stays green with eels parked (V-17).
 - Evidence preserved on hub card `eel2d-26` (`shots/LIFE01-2D/`) for any future re-look.
+
+## 2026-11-27 — Option A Hawaiian reef backdrop promoted to production (human word: "i love it lets ship it")
+
+- **Payload:** Production scenery layers (`bg_reef.png`, `sand_floor.png`, `mid_reef.png`, `fg_left.png`, `fg_right.png`) and `images/scenery/manifest.json` promoted from Option A master plate (`hawaiian_reef_backdrop_final_1795810260555.jpg`, sha256 `462a555f…d451`) via `slice_option_a.py`.
+- **Visual Defect Fixes:**
+  * Foreground sand shadow band removed: natural continuous rippled sand preserved across full 1280px floor, smoothstep top boundary feathering into water backdrop, G2 open-sand p50 = 113.12 luma (target 112.77 ± 4.0).
+  * Red/orange pixel fringing eliminated on coral borders by replacing destructive RGB clamping with 1.0px anti-aliased alpha feathering on untouched master pixels.
+  * Razor-sharp coral skyline: `bg_reef` expanded up to y=290, masking the tall yellow Porites lobe coral and rose plate corals cleanly against open blue water with zero horizontal blur band.
+  * Vertical tone seam at x=880 and stair-stepped dark-teal water blocks eliminated.
+- **Gates Verified:**
+  * `floor_gate.py`: PASS across all G1-G5 laws (G1 edge ratio 0.98 <= 1.25, strip 3.68 <= 55, G2 open_sand_p50 113.12, G3 0 qualifying pockets, G4_mesh 20.6, G4_texture 5.11, G5 dapple lift 18.3).
+  * `reef_density_probe.py`: PASS across C1 (0 clone pairs), C2 (occlusion cover 0.152 / 0.148), C3 (contact footprint pooled 0.963, 0 orphan shadow defects).
+  * `reef_anchors.py`: PASS (14/14 shipped anchors hit).
+  * `creature_anchors.py`: PASS (4/4 garden eel anchors hit on open sand corridor, reef foot 537..719, 0% fg occlusion).
+- **Provenance & Provenance Logging:** Logged in `tools/fish-3d/CREDITS.md` with master plate SHA-256 and all layer hashes.

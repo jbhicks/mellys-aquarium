@@ -22,10 +22,10 @@
   "bg_reef": {
    "file": "bg_reef.png",
    "x": 0,
-   "y": 424,
+   "y": 290,
    "w": 1280,
-   "h": 196,
-   "bytes": 1003520,
+   "h": 330,
+   "bytes": 1689600,
    "first_fully_opaque_row": null
   },
   "mid_reef": {
@@ -224,8 +224,8 @@
   "frames": 16,
   "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
  },
- "total_decoded_bytes": 6587008,
- "total_decoded_MiB": 6.28,
- "zip_bytes": 2053405,
- "zip_MB": 2.05
+ "total_decoded_bytes": 6931328,
+ "total_decoded_MiB": 6.61,
+ "zip_bytes": 3311503,
+ "zip_MB": 3.31
 }

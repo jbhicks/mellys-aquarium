@@ -94,9 +94,9 @@ LEGACY_BASE_Y = 702.0
 
 
 # ------------------------------------------------------------------ shipped bytes
-def layer_alpha(names):
+def layer_alpha(names, scene_dir=None):
     """Union alpha of the named SHIPPED scenery layers (reef_anchors' canvas)."""
-    return reef.alpha_canvas(names)
+    return reef.alpha_canvas(names, scene_dir=scene_dir)
 
 
 def bottom_rows(A):
@@ -164,28 +164,36 @@ def scene_z():
             (p.split(':') for p in m.group(1).split(',') if ':' in p)}
 
 
-def scene_manifest():
-    return json.load(open(os.path.join(SCENE, 'manifest.json')))
+def scene_manifest(scene_dir=None):
+    sdir = scene_dir or SCENE
+    man_path = os.path.join(sdir, 'manifest.json')
+    if not os.path.exists(man_path):
+        man_path = os.path.join(SCENE, 'manifest.json')
+    return json.load(open(man_path))
 
 
-def occluder_canvas(man, z_map, creature_z):
+def occluder_canvas(man, z_map, creature_z, scene_dir=None):
     """Alpha of everything the scene draws IN FRONT of a creature at `creature_z`.
 
     Layers and sprite slots both carry a z in main.brs sceneZ(); a creature sprite is
     just another sprite, so "foreground" is a measured relation, not a layer name.
     """
+    sdir = scene_dir or SCENE
     acc = np.zeros((H, W), np.float32)
     for nm, L in man['layers'].items():
         z = z_map.get(nm)
         if z is None or z <= creature_z:
             continue
-        acc = np.maximum(acc, layer_alpha([nm]))
+        acc = np.maximum(acc, layer_alpha([nm], scene_dir=sdir))
     for ins in man['instances']:
         z = z_map.get(ins['slot'])
         if z is None or z <= creature_z:
             continue
         sp = man['sprites'][ins['sprite']]
-        a = np.asarray(Image.open(os.path.join(SCENE, sp['file'])).convert('RGBA'))[:, :, 3]
+        fpath = os.path.join(sdir, sp['file'])
+        if not os.path.exists(fpath):
+            fpath = os.path.join(SCENE, sp['file'])
+        a = np.asarray(Image.open(fpath).convert('RGBA'))[:, :, 3]
         a = a[:sp['frame_h'], :sp['frame_w']].astype(np.float32) / 255
         x, y = int(ins['x']), int(ins['y'])
         h, w = min(a.shape[0], H - y), min(a.shape[1], W - x)
@@ -506,6 +514,7 @@ def main():
     ap.add_argument('--check-legacy', action='store_true')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--report', action='store_true', help='print the measured colony table')
+    ap.add_argument('--scenery-dir', default=SCENE, help='scenery directory (default: images/scenery)')
     a = ap.parse_args()
 
     cats = creature_rows()
@@ -514,7 +523,7 @@ def main():
         return 1
     scale = creature_scale()
     z_map = scene_z()
-    man_scene = scene_manifest()
+    man_scene = scene_manifest(scene_dir=a.scenery_dir)
 
     row = cats['garden_eel']
     sil = silhouette(row['file'], row['frames'], row['fw'], row['fh'], scale)
@@ -523,11 +532,11 @@ def main():
               '(%d frames x %dx%d)' % (row['file'], row['frames'], row['fw'], row['fh']))
         return 1
 
-    sand = layer_alpha(['sand_floor'])
-    mid = layer_alpha(['mid_reef'])
-    occl = occluder_canvas(man_scene, z_map, row['z'])
+    sand = layer_alpha(['sand_floor'], scene_dir=a.scenery_dir)
+    mid = layer_alpha(['mid_reef'], scene_dir=a.scenery_dir)
+    occl = occluder_canvas(man_scene, z_map, row['z'], scene_dir=a.scenery_dir)
     rock = np.maximum(mid, layer_alpha([nm for nm in ('fg_left', 'fg_right')
-                                        if nm in man_scene['layers']]))
+                                        if nm in man_scene['layers']], scene_dir=a.scenery_dir))
     foot = bottom_rows(rock)
     print('judged bytes: reef foot %d..%d, foreground occluders cover %d px'
           % (int(foot[foot >= 0].min()), int(foot.max()), int((occl > 0.5).sum())))

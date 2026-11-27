@@ -43,13 +43,20 @@ OUT_BRS = os.path.join(ROOT, 'source', 'reef_anchors.brs')
 W, H = 1280, 720
 
 
-def alpha_canvas(names):
+def alpha_canvas(names, scene_dir=None):
     """Union alpha of the named layers at 720p screen resolution."""
-    man = json.load(open(os.path.join(SCENE, 'manifest.json')))
+    sdir = scene_dir or SCENE
+    man_path = os.path.join(sdir, 'manifest.json')
+    if not os.path.exists(man_path):
+        man_path = os.path.join(SCENE, 'manifest.json')
+    man = json.load(open(man_path))
     acc = np.zeros((H, W), np.float32)
     for nm in names:
         L = man['layers'][nm]
-        a = np.asarray(Image.open(os.path.join(SCENE, L['file'])).convert('RGBA'))[:, :, 3]
+        fpath = os.path.join(sdir, L['file'])
+        if not os.path.exists(fpath):
+            fpath = os.path.join(SCENE, L['file'])
+        a = np.asarray(Image.open(fpath).convert('RGBA'))[:, :, 3]
         a = a.astype(np.float32) / 255
         x, y = L['x'], L['y']
         sc = L.get('scale', 1)
@@ -333,13 +340,14 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--check-legacy', action='store_true')
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--scenery-dir', default=SCENE, help='scenery directory (default: images/scenery)')
     a = ap.parse_args()
     # ANCHORS LIVE ON THE MID BAND. The fg_left/fg_right frames are cropped
     # foreground drawn IN FRONT of the fish, so deriving an anchor from them would
     # pin a graze spot to a frame the fish cannot reach (and would make every
     # anchor move whenever the frame art changes - measured 2026-11-16 when a
     # fg_left shoulder landed and seven anchors shifted).
-    A = alpha_canvas(['mid_reef'])
+    A = alpha_canvas(['mid_reef'], scene_dir=a.scenery_dir)
     top = surfaces(A)
     print('reef columns with a surface: %d / %d' % (int((top >= 0).sum()), W))
     fails = 0

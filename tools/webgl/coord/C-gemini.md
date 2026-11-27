@@ -43,3 +43,10 @@
 - **`ROKU-03` static memory/lifecycle audit**: audited `source/{diagnostics,fish_catalog,environment,fish_behavior}.brs` (read-only) — **PASS** (all arrays/tables bounded/pruned, double-buffered bg flipped in-place, night caustics freed, lazy turn caches purged on eviction).
 - **`BAKE-04` `turn2_fleet_legend.py`**: added `--out` + auto-mkdir; verified 23-row contact sheet (`850x3668`).
 - **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`. Slot `C` unblocked Windows lane complete.
+
+## 2026-11-27 14:40 — Option A Hawaiian reef scenery promoted & pushed to `main`
+
+- **Promoted** (`"i love it lets ship it"`): 5 sliced Option A layers (`bg_reef.png`, `sand_floor.png`, `mid_reef.png`, `fg_left.png`, `fg_right.png`) + `manifest.json` into `images/scenery/` (6.61 MiB decoded), replacing the mismatched procedural/cliff/patch layers.
+- **Tooling & Provenance**: added `tools/fish-render/scenery/slice_option_a.py`, `--scenery-dir` support in `reef_anchors.py`/`creature_anchors.py`, logged AI master-plate provenance in `tools/fish-3d/CREDITS.md`, and recorded decision in `docs/DECISION-LOG.md`.
+- **Production gates**: `floor_gate.py` PASS, `reef_density_probe.py` ALL PASS, `reef_anchors.py --check` 14/14 PASS, `creature_anchors.py --check` 4/4 PASS, `preflight.py` PASS, `zip_verify_art.py` 140/140 PASS, `ram_budget_audit.py --selftest` PASS, `lib_manifest_build.py --selftest` PASS, `package.py` x2 deterministic SHA-256 `B854AD80…`.
+- **Hands-off honored**: zero edits to `source/main.brs` or `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`.
