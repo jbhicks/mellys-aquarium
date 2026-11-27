@@ -12,11 +12,48 @@ bank caps at +-0.55 rad (~31deg) and rolls INTO the arc; straight cruise is
 level (no unintended pitch/roll leak); climb/dive pitches with -vy.
 -> /tmp/opencode/pitchbank.json
 """
+import argparse
 import json
 import math
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
 from playwright.sync_api import sync_playwright
 
-URL = 'http://127.0.0.1:8092/tools/webgl/index.html'
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+
+parser = argparse.ArgumentParser(description="Live WebGL pitch/bank witness probe.")
+parser.add_argument("--port", type=int, default=8092, help="Studio server port (default: 8092)")
+parser.add_argument("--dur", type=int, default=70, help="Sampling duration in seconds (default: 70)")
+parser.add_argument("--out", default=None, help="Output path for pitchbank.json")
+parser.add_argument("--browser-path", default=None, help="Custom browser executable path")
+args_cli = parser.parse_args()
+
+PORT = args_cli.port
+DUR = args_cli.dur
+OUT_PATH = os.path.abspath(args_cli.out) if args_cli.out else os.path.join(tempfile.gettempdir(), 'pitchbank.json')
+URL = f'http://127.0.0.1:{PORT}/tools/webgl/index.html'
+
+def is_port_listening(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(1.0)
+        return s.connect_ex(('127.0.0.1', port)) == 0
+
+spawned_server = None
+if not is_port_listening(PORT):
+    spawned_server = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "webgl", "serve.py"), str(PORT)], cwd=ROOT)
+    t0 = time.time()
+    while time.time() - t0 < 10:
+        if is_port_listening(PORT):
+            break
+        time.sleep(0.5)
+    else:
+        raise RuntimeError(f"Server at port {PORT} failed to start")
+
 args = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
         "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--disable-gpu-sandbox"]
 
@@ -60,28 +97,41 @@ STOP = """
   window.__pb = null; window.__composer.render = window.__realRender; return r; }
 """
 
-DUR = 70
-with sync_playwright() as p:
-    br = p.chromium.launch(executable_path='/usr/bin/chromium', args=args)
-    pg = br.new_page(viewport={'width': 640, 'height': 360})
-    errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(URL)
-    pg.wait_for_function("window.__fleet && window.__fleet.length > 5", timeout=120000)
-    pg.wait_for_timeout(3000)
-    pg.evaluate(START)
-    # sanity: real-time motion? (cruise ~0.5-1 u/s)
-    x0 = pg.evaluate("() => window.__fleet[0].pos.x")
-    pg.wait_for_timeout(3000)
-    dx = pg.evaluate("() => window.__fleet[0].pos.x") - x0
-    print('pump check: fish0 dx/3s =', round(dx, 2), 'u', flush=True)
-    pg.wait_for_timeout(DUR * 1000 - 3000)
-    out = pg.evaluate(STOP)
-    json.dump({'rows': out['rows'], 'ticks': out['ticks'], 'errors': errs[:5]},
-              open('/tmp/opencode/pitchbank.json', 'w'))
-    print('ticks:', out['ticks'], '(~%.0f Hz)' % (out['ticks'] / DUR),
-          'samples:', len(out['rows']), 'errors:', errs[:3])
-    br.close()
+try:
+    with sync_playwright() as p:
+        launch_kwargs = {'headless': True, 'args': args}
+        if args_cli.browser_path:
+            launch_kwargs['executable_path'] = args_cli.browser_path
+        try:
+            br = p.chromium.launch(**launch_kwargs)
+        except Exception:
+            launch_kwargs.pop('executable_path', None)
+            launch_kwargs['channel'] = 'chrome'
+            br = p.chromium.launch(**launch_kwargs)
+
+        pg = br.new_page(viewport={'width': 640, 'height': 360})
+        errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(URL)
+        pg.wait_for_function("window.__fleet && window.__fleet.length > 5", timeout=120000)
+        pg.wait_for_timeout(3000)
+        pg.evaluate(START)
+        # sanity: real-time motion? (cruise ~0.5-1 u/s)
+        x0 = pg.evaluate("() => window.__fleet[0].pos.x")
+        pg.wait_for_timeout(3000)
+        dx = pg.evaluate("() => window.__fleet[0].pos.x") - x0
+        print('pump check: fish0 dx/3s =', round(dx, 2), 'u', flush=True)
+        pg.wait_for_timeout(DUR * 1000 - 3000)
+        out = pg.evaluate(STOP)
+        os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+        json.dump({'rows': out['rows'], 'ticks': out['ticks'], 'errors': errs[:5]},
+                  open(OUT_PATH, 'w'))
+        print('ticks:', out['ticks'], '(~%.0f Hz)' % (out['ticks'] / DUR),
+              'samples:', len(out['rows']), 'errors:', errs[:3])
+        br.close()
+finally:
+    if spawned_server:
+        spawned_server.terminate()
 
 # ---- witness-law verdicts ----------------------------------------------------
 R = [r for r in out['rows']]
