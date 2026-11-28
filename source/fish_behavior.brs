@@ -216,6 +216,21 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     if night and not f.leaving and (f.dashT = invalid or f.dashT <= 0) and (f.fear = invalid or f.fear < 0.05) then
         cr = cr * 0.85
     end if
+
+    ' Morning foraging wakeup (6.0 <= hour < 8.5, not night): lively 1.06x cruise for active fish
+    isMorning = false
+    if ctx.dayNow <> invalid and ctx.dayNow.hour <> invalid then
+        if ctx.dayNow.hour >= 6.0 and ctx.dayNow.hour < 8.5 and ctx.lightBucket <> 2 then isMorning = true
+    end if
+    if isMorning and not f.leaving and not (f.resting = true) then
+        isGrazing = false
+        if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
+        if f.task <> invalid and f.task.kind = "graze" then isGrazing = true
+        isTurning = (f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0))
+        if not isGrazing and not isTurning then
+            cr = cr * 1.06
+        end if
+    end if
     ' depth target wanders inside the band, and sits low at night
     f.tyT = f.tyT - dt
     if f.tyT <= 0 then
@@ -238,6 +253,17 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
             settlePull = (ctx.H * 0.65 - f.y) * 0.12
             if settlePull > 8.0 * sc then settlePull = 8.0 * sc
             tvy = tvy + settlePull
+        end if
+    end if
+
+    ' Morning foraging wakeup: gently rise out of nocturnal lower-reef cover when below 0.58 * ctx.H
+    if isMorning and not f.leaving and not (f.resting = true) then
+        isGrazing = false
+        if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
+        if f.task <> invalid and f.task.kind = "graze" then isGrazing = true
+        isTurning = (f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0))
+        if not isGrazing and not isTurning and f.y > 0.58 * ctx.H then
+            tvy = tvy - 4.0 * sc
         end if
     end if
 
@@ -264,6 +290,18 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         tvy = f.tty
         kr = f.tkr * dt
     end if
+
+    ' Cleaner-client station alignment and vertical damping
+    if f.cleanT <> invalid and f.cleanT > 0.0 then
+        if f.task = invalid or f.task.kind <> "clean" or f.task.phase <> 1 then
+            f.cleanT = 0.0
+        else if ctx.cleaner <> invalid then
+            stationY = ctx.cleaner.top - f.h * 0.98
+            ' Gentle vertical damping and restorative pull toward station depth
+            f.vy = f.vy * (1.0 - 2.0 * dt)
+            tvy = (stationY - f.y) * 1.6 + Sin(nowS * 1.3) * 1.5 * sc
+        end if
+    end if
     ' v0.22.1: at night the reef goes quiet. Most fish slow right down and
     ' hug the bottom of their depth band, spread out instead of schooling,
     ' and beat their tails slowly. They keep swimming - a parked sprite
@@ -280,6 +318,7 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
     if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
     isCleaning = false
+    if f.cleanT <> invalid and f.cleanT > 0 then isCleaning = true
     if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
     if (isGrazing or isCleaning or resting) and f.turn2 = invalid and f.turnT <= 0 then
         swell = Sin(nowS * 1.4 + f.id) * 1.2 * sc
@@ -864,6 +903,7 @@ sub updateTailCadence(ctx as object, f as object, spd as float)
         if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
         if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
         isCleaning = false
+        if f.cleanT <> invalid and f.cleanT > 0 then isCleaning = true
         if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
         isResting = (f.resting = true)
         isSlow = false
@@ -1179,10 +1219,12 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
             if d < 10 * sc then
                 t.phase = 1
                 t.t = 0.0
+                f.cleanT = t.dur
                 f.calm = true
                 f.fear = 0.0
                 print "[aquarium] cleaning: "; f.art.cat.name; " at the station"
             else if t.t > 16.0 then
+                f.cleanT = 0.0
                 if f.pitch <> invalid then
                     f.pitch = invalid
                     f.pitchState = 0
@@ -1193,10 +1235,13 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
         else
             ' hover, nose a touch down, holding station (fins flick: the swim
             ' cycle runs slowly at low speed)
+            f.cleanT = t.dur - t.t
+            if f.cleanT < 0.0 then f.cleanT = 0.0
             f.ttx = dx * 1.2
             f.tty = dy * 1.2 + Sin(t.t * 1.3) * 3 * sc
             f.tkr = 2.0
             if t.t > t.dur then
+                f.cleanT = 0.0
                 if f.pitch <> invalid then
                     f.pitch = invalid
                     f.pitchState = 0

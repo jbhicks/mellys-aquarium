@@ -1708,6 +1708,60 @@ function visitorBytes(ctx as object) as integer
     return n
 end function
 
+' Reusable visitor soft seabed shadow along the sand contour (zero per-frame allocations)
+sub updateVisitorShadow(ctx as object)
+    v = ctx.visit
+    if v = invalid or v.state <> "pass" or ctx.lightBucket = 2 or ctx.shadowRegsBig = invalid or ctx.shadowRegsBig.count() = 0 then
+        if ctx.visitShadow <> invalid then ctx.visitShadow.MoveTo(-999, -999)
+        return
+    end if
+
+    sc = ctx.scale
+    if sc <= 0.0 then sc = 1.0
+    vxMid = v.x + v.w * 0.5
+    vyMid = v.y + v.h * 0.5
+
+    ' Gated: visitor must be on-screen horizontally and low enough to cast a readable shadow
+    if vxMid < -50.0 or vxMid > ctx.W + 50.0 or vyMid <= 0.28 * ctx.H then
+        if ctx.visitShadow <> invalid then ctx.visitShadow.MoveTo(-999, -999)
+        return
+    end if
+
+    if ctx.visitShadow = invalid then
+        ' Allocate at most one reusable compositor sprite reusing existing fish_shadow.png
+        lvl = 3
+        if ctx.shadowRegsBig.count() <= lvl then lvl = ctx.shadowRegsBig.count() - 1
+        ctx.visitShadow = ctx.compositor.NewSprite(-999, -999, ctx.shadowRegsBig[lvl], 7)
+    end if
+
+    sy = sampleSandTop(ctx, vxMid)
+    if v.bucket = 0 then
+        sy = sy + 6.0 * sc
+    else
+        sy = sy - 6.0 * sc
+    end if
+
+    sw = ctx.shadowBigW
+    sh = ctx.shadowBigH
+    hAbove = sy - vyMid
+    if hAbove < 0.0 then hAbove = 0.0
+
+    ' Sun-hour skew direction matching fish shadows
+    skew = 0.0
+    if ctx.dayNow <> invalid then
+        sd = (ctx.dayNow.hour - 12.0) / 6.0
+        if sd > 1.0 then sd = 1.0
+        if sd < -1.0 then sd = -1.0
+        skew = 0.055 * hAbove * sd
+        if skew > 0.18 * sw then skew = 0.18 * sw
+        if skew < -0.18 * sw then skew = -0.18 * sw
+    end if
+
+    sx = int(vxMid - sw * 0.5 + skew)
+    syPos = int(sy - sh * 0.5)
+    ctx.visitShadow.MoveTo(sx, syPos)
+end sub
+
 ' Everything the tank holds in art right now (for the peak).
 function artTotalBytes(ctx as object) as integer
     return sceneBytes(ctx) + fishArtBytes(ctx) + artJobBytes(ctx) + octoBytes(ctx) + feedingBytes(ctx) + visitorBytes(ctx) + creatureBytes(ctx) + ctx.shadowBytes + ctx.shaftBytes
@@ -2059,7 +2113,7 @@ sub runAquarium()
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
         shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0, sandContour: [],
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
-        visit: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
+        visit: invalid, visitShadow: invalid, visitCat: [], visitT: 0.0, visits: 0, visitPeak: 0, totalPeak: 0,
         cleaner: invalid, roam: invalid, spots: [], food: [], puffs: [], zones: [], hides: [], guards: 0, chaseOffs: 0, hidings: 0, foodT: 60.0, cleans: 0, grazes: 0, picks: 0, foodClouds: 0, excursions: 0, roamVisits: 0, roamExits: 0, cdbg: false, feedBytes: 0,
         creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
         creatureArt: {}, creatureSites: invalid,
@@ -2520,6 +2574,7 @@ sub runAquarium()
         updateRoam(ctx, dt)
         updateFood(ctx, dt)
         updateVisitor(ctx, dt, nowS)
+        updateVisitorShadow(ctx)
         for each c in ctx.creatures
             updateCreature(ctx, c, dt, nowS)
         end for
