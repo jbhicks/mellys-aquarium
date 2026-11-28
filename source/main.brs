@@ -815,12 +815,25 @@ end sub
 
 sub spawnBubble(ctx as object, x as float, y as float, sizeIdx as integer)
     if ctx.bubbles.count() >= 26 then return
-    t = ctx.bubRegions[sizeIdx]
+    sz = sizeIdx
+    if sz < 0 then sz = 0
+    if sz > 2 then sz = 2
+    t = ctx.bubRegions[sz]
+    ' Natural size-proportional buoyancy: larger bubbles rise faster
+    rise = (15.0 + sz * 12.0 + Rnd(14)) * ctx.scale
+    ' Sinusoidal lateral wobble: micro-bubbles flutter with wider/faster wobble
+    wobFreq = 3.8 - sz * 0.7
+    wobAmp = (6.0 - sz * 1.6) * ctx.scale
+    ph = Rnd(0) * 6.2832
     b = {
         x: x,
         y: y,
-        rise: (18 + Rnd(30)) * ctx.scale,
-        wob: Rnd(0) * 6.2832,
+        size: sz,
+        rise: rise,
+        ph: ph,
+        wob: ph,
+        wobFreq: wobFreq,
+        wobAmp: wobAmp,
         sprite: ctx.compositor.NewSprite(int(x), int(y), t.reg, 40)
     }
     ctx.bubbles.push(b)
@@ -2445,15 +2458,22 @@ sub runAquarium()
 
         for each b in ctx.bubbles
             b.y = b.y - b.rise * dt
-            b.wob = b.wob + dt * 3
+            if b.ph = invalid then b.ph = b.wob
+            if b.wobFreq = invalid then b.wobFreq = 3.0
+            if b.wobAmp = invalid then b.wobAmp = 6.0 * scale
+            b.ph = b.ph + dt * b.wobFreq
+            b.wob = b.ph
             if b.y < -10 then
                 ' studio law (REEF-04): bubbles rise from the vent plumes only -
                 ' a bubble that leaves the top always re-enters at a plume base
                 v = bubbleVents[Rnd(bubbleVents.count()) - 1]
                 b.x = (v.x + Rnd(30) - 15) * scale
                 b.y = v.y * scale
+                sz = b.size
+                if sz = invalid then sz = 1
+                b.rise = (15.0 + sz * 12.0 + Rnd(14)) * scale
             end if
-            b.sprite.MoveTo(int(b.x + Sin(b.wob) * 6 * scale), int(b.y))
+            b.sprite.MoveTo(int(b.x + Sin(b.ph) * b.wobAmp), int(b.y))
         end for
 
         updateScenery(ctx, nowS)

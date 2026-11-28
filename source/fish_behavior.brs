@@ -251,6 +251,23 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
                     f.vx = f.vx + (dx / d) * 110 * sc * dt
                     f.vy = f.vy + (dy / d) * 110 * sc * dt
                 end if
+                ' Soft shoal separation when overlapping closely in same school
+                if not resting and f.turn2 = invalid and f.turnT <= 0 and f.schoolKey <> "" then
+                    adx = Abs(dx)
+                    ady = Abs(dy)
+                    if adx < 38.0 * sc and ady < 24.0 * sc then
+                        sx = 1.0
+                        if dx < 0.0 then sx = -1.0
+                        if adx < 0.1 and f.id < o.id then sx = -1.0
+                        sy = 1.0
+                        if dy < 0.0 then sy = -1.0
+                        if ady < 0.1 and f.id < o.id then sy = -1.0
+                        fx = 1.0 - adx / (38.0 * sc)
+                        fy = 1.0 - ady / (24.0 * sc)
+                        f.vx = f.vx + sx * 70.0 * sc * fx * dt
+                        f.vy = f.vy + sy * 55.0 * sc * fy * dt
+                    end if
+                end if
             end if
         end for
     end if
@@ -293,6 +310,22 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     if f.fear > 0.12 then
         if f.fearX > 40 * sc then want = 1
         if f.fearX < -40 * sc then want = -1
+    end if
+    ' Coordinated school turn countdown
+    if f.schoolTurnT <> invalid and f.schoolTurnT > 0.0 then
+        f.schoolTurnT = f.schoolTurnT - dt
+        if f.schoolTurnT <= 0.0 then
+            f.schoolTurnT = 0.0
+            if f.turn2 = invalid and f.turnT <= 0 then
+                turnDir = -f.face
+                if f.schoolTurnDir <> invalid then turnDir = f.schoolTurnDir
+                if turnDir <> f.face then
+                    want = turnDir
+                    f.vx = turnDir * Abs(f.vx)
+                    if Abs(f.vx) < 16.0 * sc then f.vx = turnDir * 16.0 * sc
+                end if
+            end if
+        end if
     end if
     ' while a v2 arc is running the fish is mid-turn: the facing is already
     ' the arc's exit facing, so re-trigger requests wait (same lock role the
@@ -422,6 +455,27 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
     if oldFace = 1 then sideMark = "R" else sideMark = "L"
     f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), capCell: turnCapCell(ctx, f.artKey), cells: sideMark, done: false }
     print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
+
+    ' Coordinated school turn ripple: trigger nearby same-school fish to turn in a rippling wave
+    if f.school and f.schoolKey <> invalid and f.schoolKey <> "" then
+        sc = ctx.scale
+        if sc <= 0.0 then sc = 1.0
+        rMax = 180.0 * sc
+        rMax2 = rMax * rMax
+        newDir = f.face
+        for each o in ctx.fish
+            if o.id <> f.id and o.school and o.schoolKey = f.schoolKey and o.face = oldFace then
+                if o.turn2 = invalid and o.turnT <= 0 and (o.schoolTurnT = invalid or o.schoolTurnT <= 0.0) then
+                    dx = o.x - f.x
+                    dy = o.y - f.y
+                    if (dx * dx + dy * dy) <= rMax2 then
+                        o.schoolTurnT = 0.08 + Rnd(0) * 0.16
+                        o.schoolTurnDir = newDir
+                    end if
+                end if
+            end if
+        end for
+    end if
 end sub
 
 
