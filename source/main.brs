@@ -1428,7 +1428,15 @@ sub updateScenery(ctx as object, nowS as float)
     pp = ctx.swayPP
     n = pp.count()
     if n = 0 then return
-    tt = nowS * ctx.swayFps
+    if ctx.swayLastS = invalid then ctx.swayLastS = nowS
+    dt = nowS - ctx.swayLastS
+    if dt < 0.0 or dt > 0.5 then dt = 0.016
+    ctx.swayLastS = nowS
+    if ctx.swayPhase = invalid then ctx.swayPhase = nowS * ctx.swayFps
+    ' Organic reef swell: modulate sway playback with slow shared surge (forward-only)
+    surge = 1.0 + 0.16 * Sin(nowS * 0.42)
+    ctx.swayPhase = ctx.swayPhase + dt * ctx.swayFps * surge
+    tt = ctx.swayPhase
     for each item in ctx.sceneItems
         if item.frames > 1 and item.regs.count() > 0 then
             for each inst in item.insts

@@ -225,6 +225,19 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         resting = true
     end if
     f.resting = resting
+
+    ' Ocean-swell vertical buoyancy drift during calm stationary states (grazing, cleaning, resting)
+    isGrazing = false
+    if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
+    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+    isCleaning = false
+    if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
+    if (isGrazing or isCleaning or resting) and f.turn2 = invalid and f.turnT <= 0 then
+        swell = Sin(nowS * 1.4 + f.id) * 1.2 * sc
+        tvy = tvy + swell
+        if hasTask then f.tty = f.tty + swell
+        f.vy = f.vy + swell * 0.45 * dt
+    end if
     if kr > 1 then kr = 1
     f.vx = f.vx + (tvx - f.vx) * kr
     f.vy = f.vy + (tvy - f.vy) * kr
@@ -748,7 +761,18 @@ sub updateTailCadence(ctx as object, f as object, spd as float)
         if dashK > 1.0 then dashK = 1.0
         if dashK < 0.0 then dashK = 0.0
         effort = 1.0 + 0.65 * dashK
-    else
+    end if
+
+    ' Startle sprint cadence boost: when f.fear > 0.35, blend smoothly up to 1.55x
+    if f.fear <> invalid and f.fear > 0.35 then
+        fearK = (f.fear - 0.35) / 0.65
+        if fearK > 1.0 then fearK = 1.0
+        if fearK < 0.0 then fearK = 0.0
+        fearEffort = 1.0 + 0.55 * fearK
+        if fearEffort > effort then effort = fearEffort
+    end if
+
+    if effort <= 1.0 then
         ' 2. Hover/graze/clean/rest cadence relaxation: smoothly relax down to 0.55x floor
         isGrazing = false
         if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true

@@ -6130,3 +6130,24 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   * Gate C9 in `tools/webgl/pilot/manifest_check.py` wired to enforce zero behavioral drift.
 - **Art Library Gates Wired (`LIB-01`)**:
   * `lib_manifest_build.py --selftest` and `ram_budget_audit.py --selftest` permanently wired into `tools/check_all.py` as `lib-manifest` and `ram-budget` stages.
+
+
+## 2026-11-28 — Batches 18–20: Speed-Synced Cadence, Shoal Waves, Bubble Physics, Cleaner Postures & LIB-02 Downloader Gate
+
+- **Speed-Synced Tail Cadence & Startle Bursts (`source/fish_behavior.brs`)**:
+  * Dash-burst cadence boost: When `f.dashT > 0`, tail-beat rate smoothly accelerates up to 1.65x, decaying naturally back to cruise cadence as dash timer expires.
+  * Hover/graze/rest relaxation: Stationary, grazing, and resting fish relax tail-beat effort down to a 0.55x floor (`updateTailCadence`), preventing unnatural frantic flapping in place while preserving swim phase continuity across depth-weave transitions.
+- **Soft Shoal Separation & Coordinated Turn Cascades (`source/fish_behavior.brs`)**:
+  * Soft shoal separation: In `steerFish`, proximate schooling neighbors (`Abs(dx) < 38*sc`, `Abs(dy) < 24*sc`) receive progressive, soft repulsion nudges so shoals fan out into natural 3D layered formations instead of overlapping rigidly.
+  * Wave turn cascades: In `startTurn2`, when a schooling fish turns, same-school neighbors within `180*sc` receive staggered trigger countdowns (`0.08..0.24s`), causing entire schools to wheel together in a realistic cascading ripple.
+- **Size-Buoyancy Bubble Physics & Sinusoidal Wobble (`source/main.brs`)**:
+  * Size-proportional buoyancy: Large bubbles surge upward buoyantly (~46 px/s) while micro-bubbles drift gently (~22 px/s), allowing rising bubbles to pass each other naturally.
+  * Inverse-size sinusoidal wobble: Bubble lateral wobble frequency and amplitude scale inversely with size (`wobFreq = 3.8 - sz * 0.7`, `wobAmp = (6.0 - sz * 1.6) * sc`), giving small bubbles a tight flutter and large bubbles a gentle, broad sway.
+- **Cleaner-Station Soliciting Posture & Hover (`source/fish_behavior.brs`)**:
+  * Authentic reef soliciting tilt: Client fish visiting the cleaner station (`task.kind = "clean"`, phase 1) adopt a gentle 8° nose-up soliciting posture (`dir = -1`, `rung = 8.0`, `pitchDeg = -f.face * 8.0`) rendered via zero-RAM scratch `roBitmap`, while relaxing tail cadence to 0.55x. Cleanly resets to level cruise upon task completion.
+- **Serene Twilight Caustic Drift & Dusk Polish (`source/environment.brs`)**:
+  * Twilight drift calming: Caustic drift speed in `updateCaustics` smoothly drops from 1.0x at bright day to 0.72x in twilight (`lightBucket = 1`), creating calm, serene late-afternoon water. Incremental time integration eliminates position jumps.
+  * Dusk keyframe polish: Preserves twilight caustics and motes throughout dusk before transitioning smoothly to night bioluminescence.
+- **LIB-02 Resumable Downloader Harness & Gate Integration**:
+  * Standalone simulator `tools/webgl/pilot/lib_downloader_sim.py` built with `--selftest` exercising HTTP Range resumption (`206 Partial Content`), SHA-256 verification against the `LIB-01` manifest, immediate unlinking of tainted partial files, and seamless zero-crash fallback to embedded `pkg:/images/` assets.
+  * Stage `lib-downloader` permanently wired into `tools/check_all.py` `QUICK` sequence.

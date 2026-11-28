@@ -89,3 +89,10 @@ untime_special per C7).
 - **2.5D Grazing Nose-Down Pitch + Far-Weave Corridor Guard (source/fish_behavior.brs)**: engages 15 deg nose-down tilt during phase-1 reef grazing via scratch 
 oBitmap, clamps far-woven fish to y <= 0.62 * H - 0.5 * h, and tracks ctx.weaves + .pitchState.
 - **2.5D Telemetry (source/diagnostics.brs)**: logs weaves=<n> pitched=<m> in periodic console diagnostics.
+
+
+## 2026-11-28 01:10 — Batches 18–20 complete & pushed to main
+
+- **Speed-Synced Tail Cadence & Dusk Polish (Batch 18, `41dc1f9`)**: added updateTailCadence(ctx, f, spd) boosting dash tail cadence up to 1.65x and relaxing hover/graze/rest cadence down to 0.55x floor; polished dusk keyframe (`light: 0.73`, `glow: 0.68`) and guarded animated caustics to lightBucket=0; marked BAKE-05 Done across docs.
+- **Shoal Separation, Ripple Turns & Buoyant Wobble Bubbles (Batch 19, `e28e17c`)**: added soft shoal separation nudges (`38*sc` dx, `24*sc` dy) and coordinated wave turn cascades (staggered 0.08..0.24s countdown in startTurn2); implemented size-proportional bubble buoyancy (22..46 px/s) + inverse sinusoidal lateral wobble in source/main.brs; created LIB-02 downloader harness `tools/webgl/pilot/lib_downloader_sim.py` with --selftest.
+- **Cleaner Soliciting Tilt, Serene Twilight Drift & LIB-02 Gate (Batch 20)**: visiting clients adopt authentic 8 deg nose-up soliciting posture (`pitchDeg = -f.face * 8.0`) with 0.55x cadence during cleaner-station visits; calmed caustic drift to 0.72x during twilight in source/environment.brs; wired `lib-downloader` into tools/check_all.py QUICK and updated LIB-02 docs.
