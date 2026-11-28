@@ -229,6 +229,17 @@ lips/eyes/pectorals + separate dorsal/anal/pelvic/crescent caudal blades,
 `COLOR_0` outer rim+caudal `5.30%` so dark fins stay velvety black) passes
 topology, fin-coverage, snout profile (`canyon 0.000`, `f6% 1.151`),
 `turn2_check` (`bend 0.6`), and swim-sheet gates (`shots/ACHILLES_T04/`).
+**MOORISH IDOL EARLY PROOF REJECTED/STOPPED 2026-11-27 — no active candidate,
+no open VERIFY, no production art changed:** watertight multi-part 3D
+`moorish_idol_t04` (md5 `5bf2b13a`, 16,756 tris, trunk + separate dorsal/
+filament, anal, caudal and pectoral shells, v2 loft mask/skin) passes the
+topology gate (`shots/MOORISH_T04_EARLY/topology_probe.txt`), and the
+fin-tube embedment polish resolved the dorsal-start horn, but the belly sliver
+and pectoral dark spike remain after the one permitted correction — FAIL-STOP
+per the correction-loop cap. Recipe + verdict preserved in
+`tools/fish-3d/rebuild/moorish_idol_t04/` (`REPORT.md` lists the three
+next-round alternatives: re-UV/tuck pectorals, fold pectorals into trunk, or
+widen anal blade / reject). The open Achilles `VERIFY-23` lane is unaffected.
 
 ### Current evidence
 
