@@ -2328,13 +2328,15 @@ sub runAquarium()
             end while
             fi = int(f.animPh)
             fk = (fi + 1) * f.face
-            if fk <> f.frame then
-                f.frame = fk
-                bkArt = f.art.buckets[f.bucket]
-                if f.face = 1 then
-                    f.sprite.SetRegion(bkArt.right[fi])
-                else
-                    f.sprite.SetRegion(bkArt.left[fi])
+            if not updatePitchPose(ctx, f, spd, nowS, fi) then
+                if fk <> f.frame then
+                    f.frame = fk
+                    bkArt = f.art.buckets[f.bucket]
+                    if f.face = 1 then
+                        f.sprite.SetRegion(bkArt.right[fi])
+                    else
+                        f.sprite.SetRegion(bkArt.left[fi])
+                    end if
                 end if
             end if
             end if ' turn-through else

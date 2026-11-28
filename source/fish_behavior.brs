@@ -556,8 +556,11 @@ sub stepTurn2(ctx as object, f as object, dt as float)
                 ctx.weaves = ctx.weaves + 1
             end if
             ' Clear scratch pitch bitmaps so there are zero stale bitmaps
-            f.pitchBm = invalid
-            f.pitchReg = invalid
+            f.pitchBmA = invalid
+            f.pitchBmB = invalid
+            f.pitchRegA = invalid
+            f.pitchRegB = invalid
+            f.pitchFlip = 0
             f.pitch = invalid
             f.pitchState = 0
             print "[turn2] "; f.artKey; " id"; f.id; " reef weave b"; oldBucket; " -> b"; targetBucket; " z="; f.z
@@ -571,10 +574,14 @@ end sub
 
 
 ' Subtle 2-rung climb/dive pitch rotation during non-turning cruise (2.5D pitch),
-' and 15° nose-down tilt during reef grazing.
-' Rotates cruise swim frames via roBitmap.DrawRotatedObject into a compact scratch bitmap.
-sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
-    if f = invalid or f.sprite = invalid then return
+' 15 deg nose-down tilt during reef grazing, and 8 deg nose-up cleaner soliciting.
+' Called ONLY from main.brs normal-cruise branch AFTER f.animPh advances, so it
+' never fights turn2/turnT/pyaw or gets overwritten by level-cruise SetRegion.
+' Double-buffered scratch bitmaps + Finish() + private src region copy avoid all
+' Roku GPU tearing/flicker and shared-region mutation.
+' Returns true when pitch owns f.sprite this frame, false for level cruise.
+function updatePitchPose(ctx as object, f as object, spd as float, tnow as float, fi as integer) as boolean
+    if f = invalid or f.sprite = invalid then return false
 
     ' Smooth vertical velocity to eliminate single-frame pitch jitter
     if f.smoothVy = invalid then
@@ -583,14 +590,14 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
         f.smoothVy = 0.75 * f.smoothVy + 0.25 * f.vy
     end if
 
-    ' Never engage during turn or turn2 arcs, or when resting
-    if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.resting then
+    ' Never engage during turn, turn2, pyaw, or when resting
+    if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.pyaw <> invalid or f.resting then
         if f.pitch <> invalid then
             f.pitch = invalid
             f.frame = -99
         end if
         f.pitchState = 0
-        return
+        return false
     end if
 
     isGrazing = false
@@ -602,9 +609,9 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
 
     p = f.pitch
     if isCleaning then
-        ' Cleaner-station soliciting posture: 8° nose-up relative to f.face
+        ' Cleaner-station soliciting posture: 8 deg nose-up relative to f.face
         if p = invalid then
-            f.pitch = { dir: -1, deg: 8.0, rung: 8.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: false, cleaning: true }
+            f.pitch = { dir: -1, deg: 8.0, rung: 8.0, lastFi: -1, lastFace: 0, lastRung: 0.0, lastDir: 0, grazing: false, cleaning: true }
             p = f.pitch
         else
             p.dir = -1
@@ -614,9 +621,9 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
             p.grazing = false
         end if
     else if isGrazing then
-        ' Grazing nose-down tilt: 15° nose-down relative to f.face
+        ' Grazing nose-down tilt: 15 deg nose-down relative to f.face
         if p = invalid then
-            f.pitch = { dir: 1, deg: 15.0, rung: 15.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: true, cleaning: false }
+            f.pitch = { dir: 1, deg: 15.0, rung: 15.0, lastFi: -1, lastFace: 0, lastRung: 0.0, lastDir: 0, grazing: true, cleaning: false }
             p = f.pitch
         else
             p.dir = 1
@@ -643,17 +650,17 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
             ' Hysteresis: engage when Abs(deg) > 8.0 and fish has forward cruise speed
             if deg <= 8.0 then
                 f.pitchState = 0
-                return
+                return false
             end if
             if spd < f.cruise * 0.35 then
                 f.pitchState = 0
-                return
+                return false
             end if
             dir = 1
             if f.smoothVy < 0 then dir = -1
             rung = 8.0
             if deg > 16.0 then rung = 15.0
-            f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: false }
+            f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0, lastDir: 0, grazing: false, cleaning: false }
             p = f.pitch
         else
             ' Hysteresis: release when Abs(deg) < 6.0 or fish stops
@@ -661,7 +668,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
                 f.pitch = invalid
                 f.pitchState = 0
                 f.frame = -99
-                return
+                return false
             end if
             dir = 1
             if f.smoothVy < 0 then dir = -1
@@ -671,38 +678,45 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
             if deg > 16.0 then rung = 15.0
             p.rung = rung
             p.grazing = false
+            p.cleaning = false
         end if
     end if
 
-    ' Pitch is active: render 2-rung (±8° or ±15°) rotated frame into scratch roBitmap
-    fi = int(f.animPh)
+    ' Pitch is active: render 2-rung (+-8 or +-15 deg) rotated frame into inactive scratch roBitmap
     fk = (fi + 1) * f.face
-    if fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and f.pitchReg <> invalid then
+    if fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and p.dir = p.lastDir and f.pitchRegA <> invalid then
         f.frame = fk
         f.pitchState = 1
-        return
+        return true
     end if
 
-    ' Ensure scratch bitmap is allocated with ~22% padding
+    ' Ensure double-buffered scratch bitmaps are allocated with ~22% padding
     pw = int(f.w * 1.22)
     ph = int(f.h * 1.22)
-    if f.pitchBm = invalid or f.pitchBm.GetWidth() <> pw or f.pitchBm.GetHeight() <> ph then
-        f.pitchBm = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
-        if f.pitchBm = invalid then
+    if f.pitchBmA = invalid or f.pitchBmA.GetWidth() <> pw or f.pitchBmA.GetHeight() <> ph then
+        f.pitchBmA = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
+        f.pitchBmB = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
+        if f.pitchBmA = invalid or f.pitchBmB = invalid then
+            f.pitchBmA = invalid
+            f.pitchBmB = invalid
             f.pitch = invalid
             f.pitchState = 0
-            return
+            return false
         end if
-        f.pitchReg = CreateObject("roRegion", f.pitchBm, 0, 0, pw, ph)
+        f.pitchRegA = CreateObject("roRegion", f.pitchBmA, 0, 0, pw, ph)
+        f.pitchRegB = CreateObject("roRegion", f.pitchBmB, 0, 0, pw, ph)
         ox = int((pw - f.w) / 2)
         oy = int((ph - f.h) / 2)
-        f.pitchReg.SetPreTranslation(ox, oy)
+        ' Negative pre-translation centers the larger padded bitmap over (f.x, f.y)
+        f.pitchRegA.SetPreTranslation(-ox, -oy)
+        f.pitchRegB.SetPreTranslation(-ox, -oy)
+        f.pitchFlip = 0
     end if
 
     bkArt = targetBucketArt(f, f.bucket)
     if bkArt = invalid then
         f.pitchState = 0
-        return
+        return false
     end if
     srcReg = invalid
     if f.face = 1 then
@@ -716,26 +730,42 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     end if
     if srcReg = invalid then
         f.pitchState = 0
-        return
+        return false
     end if
 
-    ' 2-rung pitch: ±8° for 8° < |deg| <= 16°, ±15° for |deg| > 16° (or 15° grazing nose-down)
-    ' Climbing (smoothVy < 0): right -> -rung (head up), left -> +rung (head up)
-    ' Diving (smoothVy > 0): right -> +rung (head down), left -> -rung (head down)
+    ' Use a private region copy so shared bkArt regions are NEVER mutated
+    tmpReg = CreateObject("roRegion", srcReg.GetBitmap(), srcReg.GetX(), srcReg.GetY(), srcReg.GetWidth(), srcReg.GetHeight())
+    if tmpReg = invalid then
+        f.pitchState = 0
+        return false
+    end if
+    tmpReg.SetPreTranslation(-int(f.w / 2), -int(f.h / 2))
+
+    ' Draw into the INACTIVE scratch buffer, Finish() GPU raster, then swap sprite
+    if f.pitchFlip = 0 then
+        dstBm = f.pitchBmA
+        dstReg = f.pitchRegA
+        f.pitchFlip = 1
+    else
+        dstBm = f.pitchBmB
+        dstReg = f.pitchRegB
+        f.pitchFlip = 0
+    end if
+
     pitchDeg = p.dir * f.face * p.rung
+    dstBm.Clear(&H00000000)
+    dstBm.DrawRotatedObject(int(pw / 2), int(ph / 2), pitchDeg, tmpReg)
+    dstBm.Finish()
 
-    f.pitchBm.Clear(&H00000000)
-    srcReg.SetPreTranslation(-int(f.w / 2), -int(f.h / 2))
-    f.pitchBm.DrawRotatedObject(int(pw / 2), int(ph / 2), pitchDeg, srcReg)
-    srcReg.SetPreTranslation(0, 0)
-
-    f.sprite.SetRegion(f.pitchReg)
+    f.sprite.SetRegion(dstReg)
     f.frame = fk
     p.lastFi = fi
     p.lastFace = f.face
     p.lastRung = p.rung
+    p.lastDir = p.dir
     f.pitchState = 1
-end sub
+    return true
+end function
 
 
 ' Speed-synced tail-beat cadence modulation:
@@ -817,11 +847,6 @@ end sub
 ' the flip/arc/flash paths release the pose and take over as usual.
 sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
     updateTailCadence(ctx, f, spd)
-    updatePitchPose(ctx, f, spd, tnow)
-    if f.pitch <> invalid then
-        if f.pyaw <> invalid then f.pyaw = invalid
-        return
-    end if
     if f.bucket <> 0 then
         if f.pyaw <> invalid then f.pyaw = invalid
         return
