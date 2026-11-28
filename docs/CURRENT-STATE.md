@@ -60,35 +60,35 @@
   - `VERIFY-18`: `adopt bars, drop ±16, keep ±31` (`posture_bars.py` updated to ±31 only).
   - `VERIFY-19`: `bake C-bend` — all 18 3D species filmed/baked (`bend=0.6`, `cleaner_wrasse=0.35`), promoted into `images/fish/` + `fish_manifest.json` (4 direct-2D species unchanged), `turn2_check` 22/22 PASS, `dist/aquarium.zip` build-39 unchanged pending next package.
   - `VERIFY-20` / `VERIFY-21` / `VERIFY-22`: `approve` — `source/main.brs`, `source/environment.brs`, softer `images/scenery/fish_shadow.png`, and `caustic_{a2,a3,b2,b3}.png` committed (`55e9c9d`), awaiting next authorized package/deploy.
-  - **Open human words:** `VERIFY-25` (rebuilt queen angelfish `queen_angelfish_v4` —
-  rebuild from the raw 3D sculpt keeping its own 3D UVMap + texture; head-on
-  probe: v3's one continuous 316 px fused forehead band → v4's two separate
-  eyes with a 545 px bright gap, enabling yaw-cap retirement on promotion; all
-  gates green on candidate bytes with Law A disclosed as failing only
-  identically to shipped v3; honest gap: the "pixellated in 2D" complaint is
-  only marginally improved — filmed cell-scale speckle −5.1%/−3.8% vs the 15%
-  target; evidence `shots/FISHART07/` + hub card `queen-v4-25` — promote v4 /
-  keep v3 + yaw-cap / iterate the texture filter; nothing promoted, build-39
-  zip untouched) and `VERIFY-24` (subtle shaft motion — `source/main.brs`
-  `initShafts`/`updateShafts` working candidate, NOT packaged, build-39 zip
-  untouched: 4 shafts on an anchor lattice `0.10..0.73 W`, sinusoidal sway
-  ±4.2–5.4% W with `y` fixed at `-0.30 H` so no edge enters frame, each column
-  breathing across existing `shafts.png` cells (day 0/1, twilight 1/2, night
-  2) so 2–3 stay bright; zero new texture bytes or VRAM; measured peak luma
-  241.9→190.8, row/col deltas 162/186→126/126, `cand_col_shift_ok=True`,
-  check_all quick 15/15; evidence `shots/REEF04/` + hub card
-  `shaft-motion-24` — approve sway & breathe for the next package, or keep
-  constant linear drift) and `VERIFY-23` (rebuilt multi-part Achilles Tang `achilles_tang_t04` — 18,914-tris closed watertight rebuild from the real *A. achilles* silhouette + pinned skin vs t01c1's 266K-tris pancake, separate closed fins + `fin_s` for the shader — all gates green on candidate
-  bytes (`fish_topology_probe`/`fish_fin_coverage`/`snout_profile_gate`/
-  `turn2_check`/swim, tone 0.914 content note disclosed); evidence
-  `shots/ACHILLES_T04/` + hub card `achilles-t04-23` — promote into the studio
-  GLB + swim/turn2 sheets or keep t01c1; no repo asset touched, build-39 zip
-  untouched); `VERIFY-15` (tint,
-  TINT OK) and `VERIFY-16` (reef-base patches, lift shadow floor) were signed
-  earlier 2026-11-25. LIFE-01's 1.22 upscale fix now runs on the device. REEF-04's
-  Roku caustic/shadow translation is planned; its hold (avoid renumbering 39) is
-  moot with 39 deployed, scheduling stays the orchestrator's call.
-- **Device: v0.25.40 LIVE + WITNESSED (DEPLOYED 2026-11-27)** (user deploy word; supersedes v0.25.39 of 2026-11-25): queen v4 (goggles fixed, yaw-cap retired) + C-bend fleet turns + school-shadow cap + evolving caustics + depth/sun-skewed shadows + swaying breathing shafts. Gate ROKU-01 18/18; zip 18,313,939 B sha256 `1e1f77f7…`; on-device md5 MATCH; boot line v0.25.40; live stats fps=59.7 phase=day fish=18; zero errors. Supersedes v0.25.39 (sha `ad2395ef`):
+  - **No open human words** (was: `VERIFY-23` / `VERIFY-24` / `VERIFY-25`, all
+    signed 2026-11-27): `VERIFY-25` queen v4 = **approve + PROMOTED** (yaw-cap
+    retired, shipped v0.25.40 — FISH-ART-07 CLOSED); `VERIFY-24` shafts =
+    **sway & breathe** (committed, shipped v0.25.40 — REEF-04 translation
+    deployed, device eye + bubbles clause remain); `VERIFY-23` achilles t04 =
+    **approve + PROMOTED** (shipped v0.25.41). `VERIFY-26` (2D PD eels)
+    registered and **rejected** 2026-11-27 — candidate shelved, eels stay
+    parked. VERIFY registry: zero open. LIFE-01's 1.22 upscale fix and REEF-04's
+    Roku caustic/shadow/shaft translation now run on the device; scheduling the
+    remaining witness/bubbles slice stays the orchestrator's call.
+- **Device: v0.25.41 + Option A backdrop LIVE + WITNESSED (deployed EXTERNALLY
+  2026-11-27; local witness — NOT a new deploy authorization on this host).**
+  The user re-deployed the rebuilt package (HEAD `bdb7035`: Option A unified
+  Hawaiian reef backdrop over the achilles-t04 v41 payload) **from another
+  computer**; this box only verified it. Local `dist/aquarium.zip` measured
+  2026-11-27T16:45:39-07:00: 19,580,590 B, sha256
+  `817156aa3c9f6a5463369f94801ba45b218ba2be285bd2bfa59944c40fa6b948`, md5
+  `2fed06dc231bb11b11cdfae1ec2a0cfa`; `verify_deploy.py --observe=5` proved
+  device Melly's Roku (3830R) carries the **identical package** and runtime
+  **v0.25.41** — fps 58.2 at t=60 s. This supersedes the same-version
+  pre-backdrop v41 witness (`f9fb21c0`, 18,305,669 B, DECISION-LOG 2026-11-27).
+  Record: DECISION-LOG 2026-11-27 (external deploy + local witness).
+  **Candidate update 17:01:** another slot rebuilt local `dist/aquarium.zip` to
+  19,581,892 B, sha256
+  `ed22804f57606c998633711e0d475a3b8e8ce52903ef8b7e3ae3539bba9f1007`, md5
+  `55be1c811c41c8aeb258462f7e3aae77` (still build 41). A 17:09 device recheck
+  proves the Roku still carries the witnessed `817156aa…` / `2fed06dc…` package;
+  the local zip is therefore a newer **UNDEPLOYED CANDIDATE**, not on-device bytes.
+- **Device (previous): v0.25.40 LIVE + WITNESSED (DEPLOYED 2026-11-27)** (user deploy word; supersedes v0.25.39 of 2026-11-25): queen v4 (goggles fixed, yaw-cap retired) + C-bend fleet turns + school-shadow cap + evolving caustics + depth/sun-skewed shadows + swaying breathing shafts. Gate ROKU-01 18/18; zip 18,313,939 B sha256 `1e1f77f7…`; on-device md5 MATCH; boot line v0.25.40; live stats fps=59.7 phase=day fish=18; zero errors. Supersedes v0.25.39 (sha `ad2395ef`):
   VERIFY-14 word 'Deploy 39'): bundled build = ROKU-05 turn-art memory fix +
   ROKU-06 depth tint (TINT OK) + LIFE-01 creature fix parked — garden eels still
   OFF (`creaturesEnabled()` false). check_all 18 pass / 0 fail before upload; zip

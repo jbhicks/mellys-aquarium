@@ -6076,3 +6076,22 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   * `reef_anchors.py`: PASS (14/14 shipped anchors hit).
   * `creature_anchors.py`: PASS (4/4 garden eel anchors hit on open sand corridor, reef foot 537..719, 0% fg occlusion).
 - **Provenance & Provenance Logging:** Logged in `tools/fish-3d/CREDITS.md` with master plate SHA-256 and all layer hashes.
+
+## 2026-11-27 — Option A backdrop build deployed EXTERNALLY + locally witnessed (v0.25.41, `817156aa…`)
+
+- **What happened.** After the Option A reef-backdrop promotion (HEAD `bdb7035`),
+  the user rebuilt and deployed the channel **from another computer** — this box
+  ran no `deploy_roku.py`. Recorded as **external deploy + local witness**: it is
+  a device fact, NOT a new deploy authorization and not a local gate record.
+- **Package identity (measured on this host, 2026-11-27T16:45:39-07:00):**
+  local `dist/aquarium.zip` = 19,580,590 B, sha256
+  `817156aa3c9f6a5463369f94801ba45b218ba2be285bd2bfa59944c40fa6b948`, md5
+  `2fed06dc231bb11b11cdfae1ec2a0cfa`.
+- **Witness.** `verify_deploy.py --observe=5` on Melly's Roku (3830R): on-device
+  package IDENTICAL to the local zip; runtime `v0.25.41`; fps 58.2 at t=60 s.
+- **Version note.** The device already ran runtime string `v0.25.41` from the
+  earlier pre-backdrop package (`f9fb21c0`, 18,305,669 B, entry above); the
+  externally deployed zip carries the same build_version with the Option A
+  scenery bytes — the identity-MATCH witness is against THIS zip, so the hub's
+  DEPLOYED_SHA moves to `817156aa…` (build = HEAD `bdb7035`), per the
+  witnessed-deploy law.

@@ -919,6 +919,16 @@ the random shaft pileup glare is eliminated), max adjacent row/col deltas
 is `VERIFY-24`: sway & breathe the light shafts in the next package, or keep
 constant linear drift.
 
+**TRANSLATION DEPLOYED (2026-11-27).** All four registered candidates were
+signed and shipped: `VERIFY-20` school-shadow cap, `VERIFY-21` evolving
+caustics, `VERIFY-22` depth/sun-skewed shadows and `VERIFY-24` sway & breathe
+shafts rode v0.25.40 (deployed + witnessed), now superseded on-device by the
+externally-deployed, locally identity-MATCH-witnessed **v0.25.41** package
+(`817156aa…`, 19,580,590 B — build at `bdb7035`, Option A backdrop; external
+deploy + local witness, DECISION-LOG 2026-11-27). Remaining open clauses:
+on-device eye witness of the caustic/shaft motion against the Option A
+backdrop, and the bubbles/marine-snow Roku translation.
+
 ### Current caustics evidence
 
 The v0.25.14 composite shows a continuous white polygonal net over the sand and

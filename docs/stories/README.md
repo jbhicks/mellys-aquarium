@@ -29,21 +29,22 @@ a species-specific exception is considered.
 ## Active operational priorities (2026-11-24 audit; supersedes 2026-11-22)
 
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/DECISION-LOG.md` through the
-2026-11-24 verdict/palette/hygiene rounds, and commits through `d11da18`.
-Device is **v0.25.35** live + runtime-witnessed (`1342dd46`, `VERIFY-12` executed
-2026-11-24); **v0.25.39** — the same bundled candidate (ROKU-05 turn-art
-budget/eviction fix + ROKU-06 depth-bucket tint) plus the LIFE-01 creature fix
-(eel art 1:1 + burrow mark, flag still false) — deterministic-packaged (`ad2395ef`,
-18,186,580 B) with `VERIFY-14` (deploy word), `VERIFY-15` (tint look) and
-`VERIFY-17` (eels on? mark strength?) open. 37 → 38 → 39 are renumberings forced by
-shipped-byte changes, never re-labels; the tint and memory bytes never changed. Live human sign-offs
+2026-11-27 promotion/deploy rounds, and commits through `bdb7035`.
+Device is **v0.25.41** live + witnessed (2026-11-27: deployed EXTERNALLY from
+another computer, locally identity-MATCH-witnessed, sha256 `817156aa…` — external
+deploy + local witness, not a new deploy authorization): queen v4 + yaw-cap
+retirement + C-bend fleet + school-shadow cap + evolving caustics + depth shadows
++ swaying shafts (v0.25.40 payload) + achilles t04 + Option A Hawaiian reef
+backdrop. `VERIFY-23`/`-24`/`-25` are signed, promoted/shipped and closed
+(achilles t04 / "sway & breathe" / queen v4), `VERIFY-26` (2D PD eels) was
+rejected; the `VERIFY` registry is zero-open. Live human sign-offs
 live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html`).
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
 | **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
-| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix on v0.25.34 -> 1-line yaw-cap retirement | Verification (`VERIFY-13` TV eyeball open) |
+| **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix — v4 rebuilt from the raw sculpt's own UV/texture PROMOTED on the `VERIFY-25` word; yaw-cap retired | **DONE** (shipped v0.25.40, running on witnessed v0.25.41) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-geometry bars re-derived; ±16 rung measured at 1.9 px on the 110 px cell | `VERIFY-18` (adopt bars / drop ±16 / keep ±31) |
 | **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced; gate-named archive remainder closed 2026-11-25 (4 archived, 13 kept) | Half-1 DONE; behavioural half still plan-gated |
 | **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Opt-in C-bend filmed on yellow t01c1 (snout closed). Flag default off | `VERIFY-19` (bake C-bend or keep rigid) |
@@ -63,7 +64,7 @@ change both in the same commit.
 | FISH-ART-04 | M0 | In progress — artifact clause priced | 17 | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | Snout-closure CLOSED on yellow t01c1 (canyon 0.000); fins/skins still open | 12, 19 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
-| FISH-ART-07 | M1 | PART-RESOLVED — face-fix promoted + deployed+witnessed v0.25.34 (11-24); TV cyclops read -> yaw-cap retirement (slice pre-planned) | 20 | Angelfish frontal face read: "cyclops" eye merge |
+| FISH-ART-07 | M1 | DONE — queen v4 promoted on `VERIFY-25` (2026-11-27), yaw-cap retired; shipped + witnessed v0.25.40, running on v0.25.41 | — | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Bars re-derived on scan geometry; ±16 measured, not yet adopted | 8, 18 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
@@ -74,7 +75,7 @@ change both in the same commit.
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | In progress | — | Coral/rock material fidelity and soft-life movement |
-| REEF-04 | M2 | In progress — studio palette 2-5 APPLIED+WITNESSED 11-24 (V-09); Roku caustic/shadow translation open | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
+| REEF-04 | M2 | Translation DEPLOYED — studio palette 2-5 APPLIED+WITNESSED 11-24 (V-09); evolving caustics + school-shadow cap + depth-skewed shadows + swaying shafts signed (V-20/21/22/24), shipped in v0.25.40 and running on witnessed v0.25.41. Remaining: on-device witness of the motion clauses + bubbles/marine-snow Roku clause | — | Sand, caustics, shafts, shadows, bubbles, and marine snow |
 | REEF-05 | M2 | In progress (one hero per milestone) | — | Layered reef depth, density and detail |
 | REEF-06 | M2 | In progress — 06d (v0.25.31) + 06e-P (v0.25.32) shipped; floor superseded by REEF-07 in build 35 | 19 | Compose one reef, not a collage of props |
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
@@ -90,7 +91,7 @@ change both in the same commit.
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
-| LIB-01 | M4 | Blocked | — | Versioned art manifest and RAM-tiered selection |
+| LIB-01 | M4 | Active — manifest builder + RAM-budget gate + cross-platform film runners landed 2026-11-27 (`08554ee`, `3c460dd`, `f313eb4`); measurements remain (RAM-tiered selection numbers on the fleet) | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |

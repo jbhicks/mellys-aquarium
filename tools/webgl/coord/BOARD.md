@@ -21,6 +21,14 @@ is the integration branch (`feat/webgl-live` merged + deleted).
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
+**Slot C drift — UNRESOLVED (2026-11-27 record, not a re-mapping).** The row
+above still maps C to the retired Windows canonical tree (INCIDENTS #8 v2.2
+re-based the protocol to this Linux host), yet C-gemini commits keep landing on
+`main` from an unrecorded host/checkout (`08554ee`, `f313eb4`, `bdb7035`…). No
+slot C journal entry records the new location. Logged as drift, not solved: the
+duty-holder and C-gemini must re-agree the mapping per README §4 — nobody invent
+one here.
+
 ## Volatile runtime state (duty keeps this fresh)
 
 Censused live 2026-11-27 on `192.168.1.49` (Linux):
@@ -36,12 +44,20 @@ Censused live 2026-11-27 on `192.168.1.49` (Linux):
 
 ## In-flight uncommitted work (A lane — hands off per §3)
 
-- `source/main.brs` — VERIFY-24 shaft-motion candidate hunk, held uncommitted
-  until the human verdict (docs/APPROVALS.md row 32); a "keep constant linear
-  drift" word reverts exactly this hunk.
-- `tools/fish-3d/{fish_cfg,loft_body,render_fish}.py` + untracked
-  `eel_loft_head.py`/`eel_sculpt.py` — garden-eel anatomical sculpt lane,
-  species-guarded, eels stay OFF; evidence-only round, not promoted.
+**Cleared 2026-11-27 (state sync): the A lane has no uncommitted work.**
+- `FISH-ART-07 queen v4 lane` claim — CLOSED, not in-flight: VERIFY-25 word
+  "approve" 2026-11-27, `queen_angelfish_v4` promoted + yaw-cap retired,
+  shipped in v0.25.40 (docs/DECISION-LOG.md 2026-11-27).
+- `source/main.brs` VERIFY-24 shaft hunk — CLOSED: word given ("sway & breathe
+  light shafts"), the hunk was committed and shipped in v0.25.40; no uncommitted
+  shaft code remains in the tree.
+- `LIFE-01 2D-eel` claim — CLOSED: the direct-2D PD candidate was built,
+  presented and REJECTED by VERIFY-26 (2026-11-27); the 3D sculpt-lane hunks
+  (`tools/fish-3d/{fish_cfg,loft_body,render_fish}.py`, `eel_loft_head.py`,
+  `eel_sculpt.py`) were reverted per DECISION-LOG — nothing to hold. Eels stay
+  parked (V-17 "keep parked"). The LIFE-02 moray-crevice
+  (`creature_anchors.py`) half of the queue-walk arc remains a follow-on TASK,
+  not uncommitted work.
 
 ## Tasks
 

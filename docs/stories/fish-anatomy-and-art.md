@@ -520,12 +520,13 @@ the ramp. Anal origin and peduncle already match — do not touch.
 
 ## FISH-ART-07 — Angelfish frontal face read: "cyclops" eye merge
 
-**Status:** PART-RESOLVED + ROUTE (2) DEPLOYED (2026-11-24) — route (1) runtime
+**Status:** DONE (closed 2026-11-27 — see the final status note at the end of
+this section). Historical: route (1) runtime
 yaw cap (`source/main.brs:822`) shipped in v0.25.31; route (2) model/UV sculpt
 was funded 2026-11-23 (`docs/APPROVALS.md` row 20), **PROMOTED (`3f8718d`)**,
-and **DEPLOYED + WITNESSED in v0.25.34 (`1602f9b`, `VERIFY-08`)**. Open:
-`VERIFY-13` TV cyclops eyeball check — if clean, execute the pre-planned 1-line
-runtime yaw-cap retirement (`shots/lane-reports/cap-slice-PLAN.md`).
+and **DEPLOYED + WITNESSED in v0.25.34 (`1602f9b`, `VERIFY-08`)**. The
+`VERIFY-13` TV cyclops read and the 1-line yaw-cap retirement were overtaken by
+the anatomical v4 fix (`VERIFY-25`, promoted + cap retired 2026-11-27).
 
 **STATUS UPDATE (2026-11-27) — the true anatomical fix is a REGISTERED CANDIDATE:**
 the full rebuild `queen_angelfish_v4.glb` (/tmp/opencode/queen-v4/) — built from
@@ -542,6 +543,15 @@ the "pixellated in 2D" complaint is NOT proven fixed — filmed cell-scale speck
 moved only −5.1%/−3.8% vs the 15% target (structure dominates at cell scale).
 The three-way word (promote v4 / keep v3 + yaw-cap / iterate the texture filter)
 is open on the hub; nothing promoted, build-39 zip unchanged.
+
+**STATUS (2026-11-27) — DONE / CLOSED:** `VERIFY-25` word = **approve**. The v4
+rebuild is PROMOTED (`fish.js` GLB live+bake retarget, swim/turn2/v1-turn sheets
+promoted, yaw-cap RETIRED — `faceYawCapDeg` returns −1), shipped in v0.25.40
+(device-witnessed) and running on the externally-deployed, locally-witnessed
+v0.25.41 package (`817156aa…`, DECISION-LOG 2026-11-27). The cyclops class is
+closed at the anatomical root: head-on probe reads two separate eyes with a
+545 px bright gap. The disclosed honest gap (filmed cell-scale speckle −5.1%/−3.8%
+vs the 15% target) stands as recorded history, not an open item.
 
 **DECISION (awaiting human):** nose-on fusion is geometric, not skin-repositionable
 (measured — see below). Three routes: **(1) runtime cell cap** — limit the on-device

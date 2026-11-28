@@ -1098,15 +1098,17 @@ def build_verify(entries):
     zp = REPO / "dist" / "aquarium.zip"
     # The zip IS the deployed artifact only when its sha matches what the last
     # on-device witness identity-MATCHed (update this constant at each witnessed
-    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.39, 11-25.
-    DEPLOYED_SHA = "ad2395ef6daadbcfdce6f48899e9b455bcfeb134552172848ec5fdbc329decdf"
+    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.41, 11-27.
+    DEPLOYED_SHA = "817156aa3c9f6a5463369f94801ba45b218ba2be285bd2bfa59944c40fa6b948"
     # Update this literal at each witnessed deploy (VERIFY law: the hub must never
-    # claim a build the device hasn't been seen running). v0.25.39 = VERIFY-14 word
-    # ('Deploy 39'): identity MATCH, on-device md5 identical to the packaged zip
-    # (18,186,580 B, sha256 ad2395ef6daadbcf…), uptime advancing, fps 56.9-59.9,
-    # zero error lines, screensaver witnessed 2026-11-25. Predecessor v0.25.35 =
-    # VERIFY-12 word, identity MATCH md5 1342dd46, witnessed 2026-11-24.
-    DEPLOYED_VERSION = "v0.25.39"
+    # claim a build the device hasn't been seen running). v0.25.41 = the build at
+    # commit bdb7035 (Option A Hawaiian reef backdrop over the achilles-t04 v41
+    # payload), deployed EXTERNALLY from another computer 2026-11-27 and locally
+    # witnessed: verify_deploy --observe=5 identity MATCH, on-device md5 identical
+    # to the packaged zip (19,580,590 B, sha256 817156aa3c9f6a54…), runtime
+    # v0.25.41, fps 58.2 at t=60 s. Record: DECISION-LOG 2026-11-27. Predecessor
+    # v0.25.39 = VERIFY-14 word, witnessed 2026-11-25.
+    DEPLOYED_VERSION = "v0.25.41"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
         deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
