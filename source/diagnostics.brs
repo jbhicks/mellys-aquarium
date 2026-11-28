@@ -36,6 +36,8 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         line = line + " phase=" + ctx.dayNow.name + " hour=" + fmt1(ctx.dayNow.hour)
         line = line + " light=" + stri(ctx.lightBucket).trim() + " glow=" + stri(ctx.glowLevel).trim()
         line = line + " bgRenders=" + stri(ctx.bgRenders).trim()
+    else if ctx.lightBucket <> invalid then
+        line = line + " light=" + stri(ctx.lightBucket).trim()
     end if
     line = line + " fish=" + stri(ctx.fish.count()).trim()
     line = line + " bubbles=" + stri(bubbleCount).trim()
@@ -44,6 +46,8 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     nRest = 0
     nNoct = 0
     nPitched = 0
+    nInsp = 0
+    nGlide = 0
     for each f in ctx.fish
         if f.fear > 0.1 then nScared = nScared + 1
         if f.dashT > 0 then nDash = nDash + 1
@@ -55,10 +59,16 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
         end if
         if f.pitch <> invalid then isPitched = true
         if isPitched then nPitched = nPitched + 1
+        if f.inspectT <> invalid then
+            if f.inspectT > 0 then nInsp = nInsp + 1
+        end if
+        if f.glideT <> invalid then
+            if f.glideT > 0 then nGlide = nGlide + 1
+        end if
     end for
     nWeaves = 0
     if ctx.weaves <> invalid then nWeaves = ctx.weaves
-    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim() + " weaves=" + stri(nWeaves).trim() + " pitched=" + stri(nPitched).trim()
+    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim() + " weaves=" + stri(nWeaves).trim() + " pitched=" + stri(nPitched).trim() + " insp=" + stri(nInsp).trim() + " glid=" + stri(nGlide).trim()
     ' draws/frame: compositor sprites (fish + their shadows + bubbles +
     ' particles + scenery + clock) plus the opaque background blit
     nShadow = 0

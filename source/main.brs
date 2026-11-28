@@ -1864,6 +1864,32 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
         end for
     end if
 
+    ' Overhead startle duck: large near/mid fish (w >= 110*sc) or visitor passing overhead
+    if not c.scared and cat.retractWhenScared then
+        for each f in ctx.fish
+            if f.bucket <> invalid and f.bucket <= 1 and f.w <> invalid and f.w >= 110.0 * sc then
+                fxMid = f.x + f.w * 0.5
+                fyMid = f.y + f.h * 0.5
+                if f.cx <> invalid then fxMid = f.cx
+                if f.cy <> invalid then fyMid = f.cy
+                if Abs(fxMid - cx) <= 110.0 * sc and fyMid < cy then
+                    c.scared = true
+                    exit for
+                end if
+            end if
+        end for
+        if not c.scared and ctx.visit <> invalid then
+            v = ctx.visit
+            if v.state = "pass" and v.w <> invalid and v.h <> invalid then
+                vxMid = v.x + v.w * 0.5
+                vyMid = v.y + v.h * 0.5
+                if Abs(vxMid - cx) <= 110.0 * sc and vyMid < cy then
+                    c.scared = true
+                end if
+            end if
+        end if
+    end if
+
     ' Ruling 2a (LIFE-RUNTIME-PARK): garden eels are day animals - at night the
     ' colony retracts and stays down. No night inversion: the species that would
     ' own an empty burrow after dark (moray) is not in this catalog slice. The

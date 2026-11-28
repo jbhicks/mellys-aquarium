@@ -96,6 +96,7 @@ sub behaviorPass(ctx as object, dt as float)
                         p.dashT = 0.0
                         p.target = invalid
                         p.dashCD = (14.0 + Rnd(0) * 20.0) * (1.4 - p.aggr)
+                        p.glideT = 1.1
                     end if
                 else
                     p.dashCD = p.dashCD - dt
@@ -118,6 +119,7 @@ sub behaviorPass(ctx as object, dt as float)
                         if best <> invalid then
                             p.target = best
                             p.dashT = 1.0 + p.aggr * 1.0
+                            p.glideT = 0.0
                             ctx.dashes = ctx.dashes + 1
                             print "[aquarium] dash: "; p.art.cat.name; " -> "; best.art.cat.name
                             hideNear(ctx, best.cx, best.cy, 260 * sc)
@@ -185,6 +187,17 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
             end if
         end if
     end if
+
+    ' Post-dash recovery glide: ease target speed gently while decaying f.glideT
+    if f.glideT <> invalid and f.glideT > 0.0 then
+        f.glideT = f.glideT - dt
+        if f.glideT < 0.0 then f.glideT = 0.0
+        if (f.fear <> invalid and f.fear > 0.05) or (f.dashT <> invalid and f.dashT > 0) or f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) then
+            f.glideT = 0.0
+        else if f.glideT > 0.0 then
+            cr = cr * (1.0 + 0.22 * (f.glideT / 1.1))
+        end if
+    end if
     ' bold fish linger (slow down) while low over the reef
     if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
     if f.leaving then cr = f.cruise * 1.25
@@ -199,6 +212,10 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     ' catalog (anthias, puffer) keep their full pace; the rest slow down.
     night = ctx.lightBucket = 2
     if night and not f.nocturnal and not f.leaving then cr = cr * 0.45
+    ' Deep-night nocturnal calm: non-leaving fish not currently dashing/scared gently slow cruise
+    if night and not f.leaving and (f.dashT = invalid or f.dashT <= 0) and (f.fear = invalid or f.fear < 0.05) then
+        cr = cr * 0.85
+    end if
     ' depth target wanders inside the band, and sits low at night
     f.tyT = f.tyT - dt
     if f.tyT <= 0 then
@@ -211,6 +228,19 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     end if
     tvx = f.dir * cr
     tvy = (f.ty - f.y) * 0.35
+
+    ' Deep-night nocturnal settling bias toward lower reef cover (ctx.H * 0.65)
+    if night and not f.leaving and (f.dashT = invalid or f.dashT <= 0) and (f.fear = invalid or f.fear < 0.05) then
+        isReef = false
+        if f.bold <> invalid and f.bold <= 0.5 then isReef = true
+        if f.bandB <> invalid and f.bandB >= ctx.H * 0.6 then isReef = true
+        if isReef and f.y < ctx.H * 0.65 then
+            settlePull = (ctx.H * 0.65 - f.y) * 0.12
+            if settlePull > 8.0 * sc then settlePull = 8.0 * sc
+            tvy = tvy + settlePull
+        end if
+    end if
+
     lim = 0.45 * f.cruise
     if tvy > lim then tvy = lim
     if tvy < -lim then tvy = -lim
@@ -843,6 +873,11 @@ sub updateTailCadence(ctx as object, f as object, spd as float)
 
         if isGrazing or isCleaning or isResting then
             effort = 0.55
+        else if f.glideT <> invalid and f.glideT > 0.0 then
+            glideK = f.glideT / 1.1
+            if glideK > 1.0 then glideK = 1.0
+            if glideK < 0.0 then glideK = 0.0
+            effort = 1.0 - 0.18 * glideK
         else if isSlow then
             slowThreshold = f.cruise * 0.35
             slowK = spd / slowThreshold
