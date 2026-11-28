@@ -65,7 +65,13 @@ end function
 '   terr    0..1 (optional, v0.16) territorial: claims and guards a reef zone
 function fishCatalog() as object
     return [
+        ' BAKE-05 behaviour pilot (yellow_tang only): the keys in the generated
+        ' region come from fish_manifest.json `behavior` (manifest_emit.py);
+        ' band is gated against the manifest by C9 but stays hand-placed in the
+        ' trait line below until the pilot widens. Traits stay hand-authored.
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "yellow tang", file: "yellow_tang", group: [2, 3], speed: [38, 58], weight: 11,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
         { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14, night: true,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },

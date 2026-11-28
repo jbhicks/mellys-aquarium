@@ -32,10 +32,20 @@ def main():
         sys.exit('no manifest - run manifest_build.py')
     on_disk = json.load(open(MB.OUT))
     fresh = MB.build()
-    # C1: semantic equality (timestamps excluded)
+    # C1: semantic equality (timestamps excluded). The per-fish `behavior` block
+    # is curated manifest-owned data BAKE-05 half-2 will wire into the builder;
+    # until then manifest_build rewrites cannot carry it, so it is exempted from
+    # the staleness diff HERE and gate-convicted where it matters: C9 fails if
+    # a rebuild dropped behaviour facts the shipped region still needs.
+    def _uncurated(section):
+        rows = on_disk.get(section)
+        if not isinstance(rows, dict):
+            return rows
+        return {s: {k: v for k, v in row.items() if k != 'behavior'}
+                if isinstance(row, dict) else row for s, row in rows.items()}
     for key in ('fish', 'studio_only', 'runtime_special', 'visitors', 'creatures'):
-        if on_disk.get(key) != fresh.get(key):
-            diff = sorted(set(on_disk.get(key, {})) ^ set(fresh.get(key, {}))) or ['(content)']
+        if _uncurated(key) != fresh.get(key):
+            diff = sorted(set(_uncurated(key) or {}) ^ set(fresh.get(key) or {})) or ['(content)']
             errs.append('C1 manifest section %r is STALE (rebuild): %s' % (key, diff))
     # C2 + C3 on the fresh build (it is the current truth if C1 passed)
     for stem, row in fresh['fish'].items():
@@ -137,6 +147,78 @@ def main():
                 errs.append('C8 %s %s: manifest says %s, tree says %s'
                             % (rel, stem, want.get(stem) or 'NOT-IN-MANIFEST',
                                got.get(stem) or 'MISSING'))
+    # C9 (BAKE-05 half-2 behaviour pilot): same regeneration law as C6/C8 over
+    # the behaviour region inside fishCatalog() - the region must equal its
+    # regeneration from the manifest `behavior` facts; every recorded fact
+    # (band included: gated before it is emitted) must equal the SHIPPED entry;
+    # no key may appear twice in an entry; and behaviour keys the entry carries
+    # from the schema (night/terr/bottom) must be recorded in the manifest.
+    cat_p = os.path.relpath(manifest_emit.CATALOG, MB.ROOT)
+    cat = open(manifest_emit.CATALOG, encoding='utf-8').read() \
+        if os.path.exists(manifest_emit.CATALOG) else ''
+    mc = re.compile(r'([a-z]+): (\[[^\]]*\]|"[^"]*"|[A-Za-z0-9.]+)')
+
+    def c9val(s):
+        s = s.strip()
+        if s.startswith('['):
+            return [float(x) for x in s[1:-1].split(',')]
+        if s.startswith('"'):
+            return s[1:-1]
+        if s in ('true', 'false'):
+            return s == 'true'
+        return float(s)
+
+    m = manifest_emit.BRS_GEN_PAT.search(cat)
+    try:
+        want_regions = manifest_emit.behavior_regions(on_disk)
+    except SystemExit as e:
+        errs.append('C9 emit refused: %s' % e)
+        want_regions = {}
+    if want_regions:
+        want = want_regions[manifest_emit.CATALOG]
+        if not m:
+            errs.append('C9 %s has NO generated behaviour region (run '
+                        'manifest_emit.py --write)' % cat_p)
+        else:
+            if m.group(0) != want:
+                errs.append('C9 %s behaviour region stale vs manifest (run '
+                            'manifest_emit.py --write)' % cat_p)
+            f0 = cat.find('function fishCatalog')
+            f1 = cat.find('end function', f0)
+            if not (0 <= f0 < m.start() and m.end() <= f1):
+                errs.append('C9 %s behaviour region is not inside '
+                            'fishCatalog()' % cat_p)
+    elif m:
+        errs.append('C9 %s carries a behaviour region but the manifest has no '
+                    'behavior facts (rebuild wipe - rebuild and re-emit)'
+                    % cat_p)
+    for stem, b in manifest_emit.behavior_facts(on_disk).items():
+        em = re.search(r'\{\s*name: "[^"]*", file: "%s".*?\}' % re.escape(stem),
+                       cat, re.S)
+        if not em:
+            errs.append('C9 %s: behaviour facts recorded but no fishCatalog() '
+                        'entry found' % stem)
+            continue
+        keys = [k for k, _ in mc.findall(em.group(0))]
+        dups = sorted({k for k in keys if keys.count(k) > 1})
+        if dups:
+            errs.append('C9 %s: duplicate keys %s in fishCatalog() entry'
+                        % (stem, dups))
+        entry = dict(mc.findall(em.group(0)))
+        for k, v in sorted(b.items()):
+            if k not in entry:
+                errs.append('C9 %s: manifest behaviour %s=%r missing from the '
+                            'shipped entry' % (stem, k, v))
+                continue
+            wantv = ([float(x) for x in v] if isinstance(v, list)
+                     else (v if isinstance(v, bool) else float(v)))
+            if c9val(entry[k]) != wantv:
+                errs.append('C9 %s: entry %s=%s != manifest behaviour %s'
+                            % (stem, k, entry[k], v))
+        for k in ('night', 'terr', 'bottom'):
+            if k in entry and k not in b:
+                errs.append('C9 %s: entry carries behaviour key %s that the '
+                            'manifest does not record' % (stem, k))
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))

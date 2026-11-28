@@ -8,11 +8,17 @@ bytes it pins, so "table == reality" is re-proven every check_all run (C6 in
 manifest_check.py). The device loader keeps an equality check against the
 loaded bitmap, so a stale table fails LOUD at load, never silently mis-sized.
 
-BAKE-05 half-1: also owns the in-file generated dims regions (swim.FRAME and
-make_sheets.TARGET_W) derived from the same manifest (fish cells + the
+BAKE-05 half-1: also owns the in-file generated dims regions (swim.FRAME
+and make_sheets.TARGET_W) derived from the same manifest (fish cells + the
 runtime_special/visitors `cell` facts, whitetip never byte-derived). Text-only
 writes: this module must not import swim.py/make_sheets.py (heavy deps).
 C8 in manifest_check.py gates the regions.
+
+BAKE-05 half-2 (behaviour pilot, one species): the yellow_tang entry inside
+fishCatalog() in source/fish_catalog.brs carries the same law - its group/speed/
+weight (+ night/terr/bottom when present) come from the manifest's per-fish
+`behavior` block; C9 in manifest_check.py gates the region and the entry's
+full behaviour-key set.
 
 Usage: manifest_emit.py [--write] [--stdout]   (exit 0 = in-tree table current)
 """
@@ -30,9 +36,17 @@ MANIFEST = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
 # BAKE-05 marker-block delimiters (exact text, shared with manifest_check C8)
 GEN_BEGIN = '# BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND'
 GEN_END = '# END GENERATED (fish_manifest.json via manifest_emit.py)'
+# BAKE-05 half-2 behaviour pilot: same splice law inside a .brs file, so the
+# markers are BrightScript comments (verified parseable inside an object
+# literal by brs-node v2.7.2, 2026-11-27).
+BRS_GEN_BEGIN = "' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND"
+BRS_GEN_END = "' END GENERATED (fish_manifest.json via manifest_emit.py)"
 SWIM = os.path.join(ROOT, 'tools', 'fish-photo', 'swim.py')
 MAKE_SHEETS = os.path.join(ROOT, 'tools', 'fish-render', 'make_sheets.py')
+CATALOG = os.path.join(ROOT, 'source', 'fish_catalog.brs')
 GEN_PAT = re.compile(re.escape(GEN_BEGIN) + r'.*?' + re.escape(GEN_END) + r'\n', re.S)
+BRS_GEN_PAT = re.compile(re.escape(BRS_GEN_BEGIN) + r'.*?' + re.escape(BRS_GEN_END) + r'\n',
+                         re.S)
 
 
 def rows():
@@ -100,10 +114,10 @@ def dims_tables():
     return frame, target
 
 
-def splice_region(text, block, name):
+def splice_region(text, block, name, pat=GEN_PAT):
     """Replace the marked generated region in `text` with `block`. Refuses to
     invent an anchor: a file without the marker pair is an emit/check error."""
-    m = GEN_PAT.search(text)
+    m = pat.search(text)
     if not m:
         raise SystemExit('emit: %s has no GENERATED marker - refusing to guess '
                          'where the region belongs' % name)
@@ -129,6 +143,62 @@ def dims_regions():
     return blocks
 
 
+def fmt_val(x):
+    """Manifest number -> BrightScript literal (ASCII; integral floats lose the
+    trailing .0 the same way the hand-authored catalog wrote them)."""
+    if isinstance(x, bool):
+        return 'true' if x else 'false'
+    if isinstance(x, int):
+        return str(x)
+    return str(int(x)) if float(x).is_integer() else '%g' % x
+
+
+def fmt_list(v):
+    return '[' + ', '.join(fmt_val(x) for x in v) + ']'
+
+
+def behavior_facts(man=None):
+    """BAKE-05 half-2: {stem: behavior dict} for manifest rows carrying a
+    `behavior` block (the pilot records this for yellow_tang only)."""
+    man = man or json.load(open(MANIFEST))
+    return {s: row['behavior'] for s, row in man['fish'].items()
+            if isinstance(row, dict) and 'behavior' in row}
+
+
+def behavior_regions(man=None):
+    """{path: region block} for the behaviour region inside fishCatalog().
+    The generated line carries the entry-opening keys in the catalog's
+    hand-authored order (name, file, group, speed, weight, then night/terr/
+    bottom when set); `band` is a manifest behaviour fact gated by C9 but stays
+    hand-placed in the entry's trait line until the pilot widens - moving it
+    would reorder the shipped entry text. No behaviour facts -> no region (a
+    leftover marker pair then fails C9, never silently)."""
+    beh = behavior_facts(man)
+    if not beh:
+        return {}
+    lines = [BRS_GEN_BEGIN]
+    for stem in sorted(beh):
+        b = beh[stem]
+        missing = [k for k in ('group', 'speed', 'weight') if k not in b]
+        if missing:
+            raise SystemExit('emit: %s behavior block lacks %s' % (stem, missing))
+        parts = ['name: "%s"' % stem.replace('_', ' '), 'file: "%s"' % stem,
+                 'group: %s' % fmt_list(b['group']),
+                 'speed: %s' % fmt_list(b['speed']),
+                 'weight: %s' % fmt_val(b['weight'])]
+        if b.get('night'):
+            parts.append('night: true')
+        if 'terr' in b:
+            parts.append('terr: %s' % fmt_val(b['terr']))
+        if b.get('bottom'):
+            parts.append('bottom: true')
+        lines.append('        { ' + ', '.join(parts) + ',')
+    lines.append(BRS_GEN_END)
+    block = '\n'.join(lines) + '\n'
+    block.encode('ascii')  # law: generated regions are ASCII only
+    return {CATALOG: block}
+
+
 def main():
     text = emit_text()
     cur = open(OUT).read() if os.path.exists(OUT) else None
@@ -147,16 +217,21 @@ def main():
     else:
         print('fish_art_table.brs current (%d rows, byte-equal to generated)'
               % len(rows()))
-    # BAKE-05 dims regions. The exit code stays the .brs law (brief gate 4.2:
-    # check mode exits 0 while the table is current); region drift is printed
-    # here and CONVICTED by manifest_check C8 on every check_all run.
-    for path, block in dims_regions().items():
+    # BAKE-05 in-file regions (half-1 dims, half-2 behaviour). The exit code
+    # stays the .brs law (brief gate 4.2: check mode exits 0 while the table is
+    # current); region drift is printed here and CONVICTED by manifest_check
+    # C8 (dims) / C9 (behaviour) on every check_all run.
+    regions = dims_regions()
+    regions.update(behavior_regions())
+    for path, block in regions.items():
         rel = os.path.relpath(path, ROOT)
+        is_brs = path == CATALOG
+        gate = 'C9' if is_brs else 'C8'
         cur = open(path).read() if os.path.exists(path) else ''
         if not cur:
-            print('%s MISSING - C8 will fail' % rel)
+            print('%s MISSING - %s will fail' % (rel, gate))
             continue
-        new = splice_region(cur, block, rel)
+        new = splice_region(cur, block, rel, BRS_GEN_PAT if is_brs else GEN_PAT)
         if new == cur:
             print('%s generated region current' % rel)
         elif '--write' in sys.argv:
@@ -164,7 +239,7 @@ def main():
             print('wrote generated region in %s' % rel)
         else:
             print('%s generated region STALE or MISSING (run manifest_emit.py '
-                  '--write; manifest_check C8 will fail)' % rel)
+                  '--write; manifest_check %s will fail)' % (rel, gate))
     return rc
 
 
