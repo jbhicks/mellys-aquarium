@@ -586,7 +586,7 @@ head/tail lead at Roku display scale, with no rigid-card silhouette.
 
 ## FISH-MOVE-07 — Eliminate jagged/pixelly diagonal poses (`SetScaleMode(1)` bilinear pitch + `pyawPose` climb decoupling)
 
-**Priority/status:** **P0 (M1) / IMPLEMENTED 2026-11-28 — local gates green; Roku 3830R witness pending.**
+**Priority/status:** **P0 (M1) / SHIPPED IN v0.25.43 2026-11-28 (deployed + console-witnessed; human eye-verify open as V-29).**
 
 ### Viewer story
 
@@ -629,7 +629,7 @@ None — zero new PNG bytes, zero extra VRAM, pure BrightScript `ifRegion` filte
 
 ## FISH-MOVE-08 — Far-fish occlusion ceiling above the mid reef
 
-**Priority/status:** **P1 / NEW 2026-11-28 — cap implemented; local gates + brs-sim green, Roku witness pending.**
+**Priority/status:** **P1 / SHIPPED IN v0.25.43 2026-11-28 (deployed + console-witnessed; human eye-verify open as V-29).**
 
 ### Viewer story
 

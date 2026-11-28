@@ -6162,6 +6162,36 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-28: **reject**
 - VERIFY-27 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
 
+## 2026-11-28 — v0.25.43 packaged, deployed and console-witnessed (FISH-MOVE-07 + FISH-MOVE-08)
+
+- **The word.** Human gave the deploy word for v0.25.43 this session ("deploy
+  the bilinear + far-band build"). Nothing before that point touched the device.
+- **Build.** `manifest` → `build_version=43`. Packaging is deterministic:
+  `tools/package.py` twice = `md5 99ef2afd7fbdea4af1f2365566347fbf`,
+  19,589,555 B. `check_all.py --deploy` → **deploy-ready: true** (18/18, zip
+  bytes identical across rebuilds, sheets byte-equal tree==zip).
+- **Content.** FISH-MOVE-07 (`fff7dc6`: bilinear `SetScaleMode(1)` on pitch +
+  mid/far downscale, `pyawPose` released from pure climbs) and FISH-MOVE-08
+  (`2cbba65`: far-band cap tracks live `mid_reef` top edge instead of a
+  hardcoded 424). No art bytes changed → the fleet legend for build 43 is
+  identity-only evidence (`tools/webgl/shots/FLEET-catalog-v43.png`, 24 species
+  + cleaner), and on-device sheet md5s are byte-equal to the tree.
+- **Console witness.** `verify_deploy.py --observe` → PASS, `build_version=43`,
+  console `v0.25.43 start`, `stats t=60s fps=59.7` / `t=120s fps=60.0`,
+  `fish=13 err=False`, uptime advanced across the re-push (fresh install ran).
+  Screensaver was never idle-struck in the window, so the long soak stays open.
+- **OPEN — package identity drift.** A later `verify_deploy.py` re-read reports
+  the device holding a v0.25.43 that is **398 B smaller, md5 `3a7d80ea…`** ≠ our
+  `99ef2afd…`. We did not re-push anything in between; the likeliest cause is
+  another slot re-packaging the same commits (its DEVLOG/docs tip differs, and
+  the package embeds the log). **Autonomous call [A]: do NOT re-sideload over
+  it** — one authoritative install per version is the rule, and the drift is
+  benign only while both trees carry the same `source/` + `images/`. To settle
+  it: next device window, run `verify_deploy.py` and if the drift persists,
+  re-push the canonical `99ef2afd…` once and record it.
+- **Registered verdict: V-29** (`tools/review_page.py`) — human look at bilinear
+  edges (queen angelfish is the sharpest test) and far fish passing behind coral.
+
 ## 2026-11-28 — FISH-MOVE-07 implemented: bilinear pitch and pyaw climb decoupling
 
 - **Runtime fix.** `source/fish_behavior.brs` now sets the private pitch-region copy to `SetScaleMode(1)` before every `DrawRotatedObject`, eliminating nearest-neighbor stair-stepping on `±8°` and `±15°` diagonal poses. `source/main.brs` applies the same bilinear mode to `scaledSheet()` mid/far downscale regions.
