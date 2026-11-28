@@ -582,3 +582,46 @@ every one continued travel, no pacing chains). The pacing run also caught
 
 Turn-through frames at `28°–85°` show continuous axial curvature and natural
 head/tail lead at Roku display scale, with no rigid-card silhouette.
+
+
+## FISH-MOVE-07 — Eliminate jagged/pixelly diagonal poses (`SetScaleMode(1)` bilinear pitch + `pyawPose` climb decoupling)
+
+**Priority/status:** **P0 (M1) / Ready — Filed 2026-11-28 from Roku TV witness.**
+
+### Viewer story
+
+When a fish climbs, dives, grazes (`15°` nose-down), or solicits cleaning (`8°`
+nose-up), its outline, eye ring, and body stripes stay just as smooth and
+anti-aliased as its horizontal cruise frames—never breaking into stair-stepped
+jaggies or snapping onto a flat horizontal yaw card during a steep vertical climb.
+
+### Root cause (measured 2026-11-28)
+
+1. **Primary culprit — Nearest-neighbor `DrawRotatedObject` (`ScaleMode = 0`) in `updatePitchPose` (`source/fish_behavior.brs` L831–853):**
+   - `updatePitchPose` creates a private `tmpReg = CreateObject("roRegion", ...)` and calls `dstBm.DrawRotatedObject(int(pw / 2), int(ph / 2), pitchDeg, tmpReg)` at `±8°` and `±15°`.
+   - In Roku BrightScript (`ifRegion`), newly created `roRegion` instances default to **`ScaleMode = 0` (fast nearest-neighbor point sampling)** unless `SetScaleMode(1)` (bilinear interpolation) is explicitly set!
+   - Rotating ~80–120 px sprites by shallow angles (`8°` and `15°`, where `tan(8°) ≈ 1/7`) under nearest-neighbor point sampling produces severe ~7-pixel stair-stepping ("jaggies") along dorsal/ventral silhouettes, eye rings, and stripes across all 24 species.
+   - The same `ScaleMode = 0` default also applies to `scaledSheet()` in `source/main.brs` L174 when downscaling `mid` (`0.76×`) and `far` (`0.54×`) depth-bucket sheets at load time.
+2. **Secondary culprit — `pyawPose` hijacking steep vertical climbs (`> 18°`) onto horizontal yaw cells (`source/fish_behavior.brs` L956–993):**
+   - `pyawPose` computes `deg = Atn(Abs(f.vy) / (f.vx * f.face))`—treating pure **vertical climb/dive** (`f.vy`) as if it were horizontal camera yaw!
+   - Above `18°`, `pyawPose` preempts `updatePitchPose` (`main.brs` L2378 `else if f.pyaw <> invalid`) and swaps a climbing/diving near-bucket fish onto a **level horizontal `turn2` yaw pose** (freezing tail animation and, for the 4 direct-2D photo species `spotfin`, `flame_angel`, `pyramid_butterfly`, `clown_wrasse`, displaying cosine-squished 2D turn cells).
+
+### Implementation shape
+
+1. **Enable GPU bilinear filtering on rotated pitch regions (`source/fish_behavior.brs` `updatePitchPose`):**
+   - Call **`tmpReg.SetScaleMode(1)`** before `dstBm.DrawRotatedObject(...)` (and verify premultiplied/straight alpha edge cleanliness against transparent `&H00000000` scratch `dstBm` in `brs-sim` and on real Roku 3830R hardware so bilinear filtering introduces zero dark fringe).
+   - Also evaluate `reg.SetScaleMode(1)` inside `scaledSheet()` (`source/main.brs` L174) for smoother `mid`/`far` bucket downscaling.
+2. **Decouple vertical climbs/dives from horizontal partial-yaw (`pyawPose` in `source/fish_behavior.brs`):**
+   - Let `updatePitchPose` (`±8°` / `±15°` smooth bilinear rotation, with continuous tail-beat animation) own pure vertical climbs and dives (`f.vy`), reserving `pyawPose` (`turn2` cell 1/2) strictly for genuine heading/turn transitions (or retire `pyawPose`'s `Abs(f.vy)` trigger so climbing fish tilt nose-up/down instead of yawing sideways toward the glass).
+3. **Verify in `brs-sim` (`https://192.168.1.49:8665/`) and on Roku (`192.168.1.158`):**
+   - Confirm `brs-node` (`check_all.py --deploy`) supports `ifRegion.SetScaleMode(1)` cleanly (or guard if needed, though standard Roku `ifRegion` implements `SetScaleMode`), capture side-by-side `ScaleMode 0` vs `ScaleMode 1` at `8°` and `15°`, and witness on Roku TV.
+
+### Dependencies
+
+None — zero new PNG bytes, zero extra VRAM, pure BrightScript `ifRegion` filtering + pose-routing cleanup.
+
+### Acceptance
+
+- `±8°` and `±15°` climb, dive, graze, and cleaner-soliciting poses render smoothly without stair-stepped jaggies or dark alpha halos on Roku 3830R.
+- Steep climbs/dives (`> 18°`) keep tilting nose-up/down with live tail-beat animation rather than snapping onto flat horizontal `turn2` cells.
+- `tools/check_all.py --deploy` passes 21/21 (`brs-sim` `booted=True crashed=False`).
