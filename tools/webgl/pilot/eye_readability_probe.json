@@ -1,0 +1,2198 @@
+{
+ "law": {
+  "head_on_cell": 4,
+  "upscale": 6,
+  "alpha_floor": 8,
+  "core_head_max": 0.75,
+  "ring_head_min": 1.35,
+  "ring_disc_min": 2.5,
+  "arc_min": 0.35,
+  "gap_head_min": 1.15,
+  "seg_min_w": 0.08,
+  "fuse_rel": 0.55,
+  "eye_band": [
+   0.08,
+   0.62
+  ]
+ },
+ "counts": {
+  "PASS": 3,
+  "FAIL": 19,
+  "skip": 2
+ },
+ "orphans": [],
+ "species": {
+  "achilles_tang": {
+   "r": {
+    "head_mean_luma": 33.7,
+    "content_wh": [
+     264,
+     342
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 12.8,
+     "disc_over_head": 0.38,
+     "ring_luma": 71.5,
+     "ring_over_head": 2.12,
+     "ring_over_disc": 5.573,
+     "pos": [
+      234,
+      98
+     ],
+     "pos_y_over_content": 0.251,
+     "arc": 0.647,
+     "ring_thr": 45.5,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      80,
+      116
+     ],
+     "head_row_w": 204,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 216,
+       "x1": 245,
+       "w": 30,
+       "w_over_head": 0.147
+      },
+      {
+       "x0": 294,
+       "x1": 311,
+       "w": 18,
+       "w_over_head": 0.088
+      },
+      {
+       "x0": 360,
+       "x1": 383,
+       "w": 24,
+       "w_over_head": 0.118
+      }
+     ],
+     "gap_columns": 66,
+     "fused_band_w_over_head": 0.147
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_achilles_tang_r.png"
+   },
+   "l": {
+    "head_mean_luma": 33.7,
+    "content_wh": [
+     264,
+     342
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 12.8,
+     "disc_over_head": 0.38,
+     "ring_luma": 71.5,
+     "ring_over_head": 2.12,
+     "ring_over_disc": 5.573,
+     "pos": [
+      425,
+      98
+     ],
+     "pos_y_over_content": 0.251,
+     "arc": 0.647,
+     "ring_thr": 45.5,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      80,
+      116
+     ],
+     "head_row_w": 204,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 276,
+       "x1": 299,
+       "w": 24,
+       "w_over_head": 0.118
+      },
+      {
+       "x0": 348,
+       "x1": 365,
+       "w": 18,
+       "w_over_head": 0.088
+      },
+      {
+       "x0": 414,
+       "x1": 443,
+       "w": 30,
+       "w_over_head": 0.147
+      }
+     ],
+     "gap_columns": 66,
+     "fused_band_w_over_head": 0.147
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_achilles_tang_l.png"
+   },
+   "verdict": "PASS"
+  },
+  "anthias": {
+   "r": {
+    "head_mean_luma": 81.1,
+    "content_wh": [
+     162,
+     276
+    ],
+    "disc": {
+     "r": 23,
+     "disc_luma": 49.4,
+     "disc_over_head": 0.61,
+     "ring_luma": 89.5,
+     "ring_over_head": 1.103,
+     "ring_over_disc": 1.81,
+     "pos": [
+      180,
+      200
+     ],
+     "pos_y_over_content": 0.616,
+     "arc": 0.192,
+     "ring_thr": 123.6,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      177,
+      223
+     ],
+     "head_row_w": 156,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 162,
+       "x1": 203,
+       "w": 42,
+       "w_over_head": 0.269
+      }
+     ],
+     "gap_columns": 18,
+     "fused_band_w_over_head": 0.269
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.19 < 0.35 (ring 89.5 vs head 81.1 = 1.10x, vs disc 1.81x)",
+    "sheet": "turn2_anthias_r.png"
+   },
+   "l": {
+    "head_mean_luma": 81.1,
+    "content_wh": [
+     162,
+     276
+    ],
+    "disc": {
+     "r": 23,
+     "disc_luma": 49.4,
+     "disc_over_head": 0.61,
+     "ring_luma": 89.5,
+     "ring_over_head": 1.103,
+     "ring_over_disc": 1.81,
+     "pos": [
+      269,
+      200
+     ],
+     "pos_y_over_content": 0.616,
+     "arc": 0.192,
+     "ring_thr": 123.6,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      177,
+      223
+     ],
+     "head_row_w": 156,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 246,
+       "x1": 287,
+       "w": 42,
+       "w_over_head": 0.269
+      }
+     ],
+     "gap_columns": 18,
+     "fused_band_w_over_head": 0.269
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.19 < 0.35 (ring 89.5 vs head 81.1 = 1.10x, vs disc 1.81x)",
+    "sheet": "turn2_anthias_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "cleaner_wrasse": {
+   "r": {
+    "head_mean_luma": 43.7,
+    "content_wh": [
+     126,
+     150
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 11.2,
+     "disc_over_head": 0.255,
+     "ring_luma": 58.9,
+     "ring_over_head": 1.349,
+     "ring_over_disc": 5.281,
+     "pos": [
+      281,
+      83
+     ],
+     "pos_y_over_content": 0.433,
+     "arc": 0.353,
+     "ring_thr": 58.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      65,
+      101
+     ],
+     "head_row_w": 126,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 246,
+       "x1": 293,
+       "w": 48,
+       "w_over_head": 0.381
+      }
+     ],
+     "gap_columns": 54,
+     "fused_band_w_over_head": 0.381
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.38 of head run, bright gap columns 54",
+    "sheet": "turn2_cleaner_wrasse_r.png"
+   },
+   "l": {
+    "head_mean_luma": 43.7,
+    "content_wh": [
+     126,
+     150
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 11.2,
+     "disc_over_head": 0.255,
+     "ring_luma": 58.9,
+     "ring_over_head": 1.349,
+     "ring_over_disc": 5.281,
+     "pos": [
+      318,
+      83
+     ],
+     "pos_y_over_content": 0.433,
+     "arc": 0.353,
+     "ring_thr": 58.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      65,
+      101
+     ],
+     "head_row_w": 126,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 306,
+       "x1": 353,
+       "w": 48,
+       "w_over_head": 0.381
+      }
+     ],
+     "gap_columns": 54,
+     "fused_band_w_over_head": 0.381
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.38 of head run, bright gap columns 54",
+    "sheet": "turn2_cleaner_wrasse_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "clown_wrasse": {
+   "r": {
+    "head_mean_luma": 59.5,
+    "content_wh": [
+     168,
+     252
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 38.4,
+     "disc_over_head": 0.645,
+     "ring_luma": 69.5,
+     "ring_over_head": 1.167,
+     "ring_over_disc": 1.81,
+     "pos": [
+      365,
+      119
+     ],
+     "pos_y_over_content": 0.377,
+     "arc": 0.35,
+     "ring_thr": 95.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      102,
+      136
+     ],
+     "head_row_w": 156,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 348,
+       "x1": 437,
+       "w": 90,
+       "w_over_head": 0.577
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.577
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band: 1 segment(s) in the eye row, widest 0.58 of head run, bright gap columns 0",
+    "sheet": "turn2_clown_wrasse_r.png"
+   },
+   "l": {
+    "head_mean_luma": 59.5,
+    "content_wh": [
+     168,
+     252
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 38.4,
+     "disc_over_head": 0.645,
+     "ring_luma": 69.5,
+     "ring_over_head": 1.167,
+     "ring_over_disc": 1.81,
+     "pos": [
+      444,
+      119
+     ],
+     "pos_y_over_content": 0.377,
+     "arc": 0.35,
+     "ring_thr": 95.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      102,
+      136
+     ],
+     "head_row_w": 156,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 372,
+       "x1": 461,
+       "w": 90,
+       "w_over_head": 0.577
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.577
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band: 1 segment(s) in the eye row, widest 0.58 of head run, bright gap columns 0",
+    "sheet": "turn2_clown_wrasse_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "convict_tang": {
+   "r": {
+    "head_mean_luma": 142.5,
+    "content_wh": [
+     264,
+     264
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 88.7,
+     "disc_over_head": 0.623,
+     "ring_luma": 137.0,
+     "ring_over_head": 0.961,
+     "ring_over_disc": 1.544,
+     "pos": [
+      136,
+      89
+     ],
+     "pos_y_over_content": 0.292,
+     "arc": 0.0,
+     "ring_thr": 221.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      76,
+      102
+     ],
+     "head_row_w": 258,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 102,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 137.0 vs head 142.5 = 0.96x, vs disc 1.54x)",
+    "sheet": "turn2_convict_tang_r.png"
+   },
+   "l": {
+    "head_mean_luma": 142.5,
+    "content_wh": [
+     264,
+     264
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 88.7,
+     "disc_over_head": 0.623,
+     "ring_luma": 137.0,
+     "ring_over_head": 0.961,
+     "ring_over_disc": 1.544,
+     "pos": [
+      463,
+      89
+     ],
+     "pos_y_over_content": 0.292,
+     "arc": 0.0,
+     "ring_thr": 221.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      76,
+      102
+     ],
+     "head_row_w": 258,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 102,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 137.0 vs head 142.5 = 0.96x, vs disc 1.54x)",
+    "sheet": "turn2_convict_tang_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "flame_angel": {
+   "r": {
+    "head_mean_luma": 82.9,
+    "content_wh": [
+     132,
+     318
+    ],
+    "disc": {
+     "r": 7,
+     "disc_luma": 59.1,
+     "disc_over_head": 0.712,
+     "ring_luma": 112.7,
+     "ring_over_head": 1.359,
+     "ring_over_disc": 1.908,
+     "pos": [
+      256,
+      190
+     ],
+     "pos_y_over_content": 0.296,
+     "arc": 0.028,
+     "ring_thr": 147.7,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      183,
+      197
+     ],
+     "head_row_w": 126,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 330,
+       "x1": 341,
+       "w": 12,
+       "w_over_head": 0.095
+      }
+     ],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.095
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.03 < 0.35 (ring 112.7 vs head 82.9 = 1.36x, vs disc 1.91x)",
+    "sheet": "turn2_flame_angel_r.png"
+   },
+   "l": {
+    "head_mean_luma": 82.9,
+    "content_wh": [
+     132,
+     318
+    ],
+    "disc": {
+     "r": 7,
+     "disc_luma": 59.1,
+     "disc_over_head": 0.712,
+     "ring_luma": 112.7,
+     "ring_over_head": 1.359,
+     "ring_over_disc": 1.908,
+     "pos": [
+      373,
+      190
+     ],
+     "pos_y_over_content": 0.296,
+     "arc": 0.028,
+     "ring_thr": 147.7,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      183,
+      197
+     ],
+     "head_row_w": 126,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 288,
+       "x1": 299,
+       "w": 12,
+       "w_over_head": 0.095
+      }
+     ],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.095
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.03 < 0.35 (ring 112.7 vs head 82.9 = 1.36x, vs disc 1.91x)",
+    "sheet": "turn2_flame_angel_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "garibaldi_damselfish": {
+   "r": {
+    "head_mean_luma": 82.5,
+    "content_wh": [
+     336,
+     444
+    ],
+    "disc": {
+     "r": 47,
+     "disc_luma": 60.0,
+     "disc_over_head": 0.728,
+     "ring_luma": 94.5,
+     "ring_over_head": 1.146,
+     "ring_over_disc": 1.574,
+     "pos": [
+      419,
+      143
+     ],
+     "pos_y_over_content": 0.282,
+     "arc": 0.073,
+     "ring_thr": 150.1,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      96,
+      190
+     ],
+     "head_row_w": 270,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 378,
+       "x1": 431,
+       "w": 54,
+       "w_over_head": 0.2
+      }
+     ],
+     "gap_columns": 60,
+     "fused_band_w_over_head": 0.2
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.07 < 0.35 (ring 94.5 vs head 82.5 = 1.15x, vs disc 1.57x)",
+    "sheet": "turn2_garibaldi_damselfish_r.png"
+   },
+   "l": {
+    "head_mean_luma": 82.5,
+    "content_wh": [
+     336,
+     444
+    ],
+    "disc": {
+     "r": 47,
+     "disc_luma": 60.0,
+     "disc_over_head": 0.728,
+     "ring_luma": 94.5,
+     "ring_over_head": 1.146,
+     "ring_over_disc": 1.574,
+     "pos": [
+      240,
+      143
+     ],
+     "pos_y_over_content": 0.282,
+     "arc": 0.073,
+     "ring_thr": 150.1,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      96,
+      190
+     ],
+     "head_row_w": 270,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 228,
+       "x1": 281,
+       "w": 54,
+       "w_over_head": 0.2
+      }
+     ],
+     "gap_columns": 60,
+     "fused_band_w_over_head": 0.2
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.07 < 0.35 (ring 94.5 vs head 82.5 = 1.15x, vs disc 1.57x)",
+    "sheet": "turn2_garibaldi_damselfish_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "green_chromis": {
+   "r": {
+    "head_mean_luma": 120.8,
+    "content_wh": [
+     246,
+     264
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 82.0,
+     "disc_over_head": 0.679,
+     "ring_luma": 124.1,
+     "ring_over_head": 1.028,
+     "ring_over_disc": 1.514,
+     "pos": [
+      275,
+      64
+     ],
+     "pos_y_over_content": 0.22,
+     "arc": 0.0,
+     "ring_thr": 204.9,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      47,
+      81
+     ],
+     "head_row_w": 174,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 258,
+       "x1": 287,
+       "w": 30,
+       "w_over_head": 0.172
+      }
+     ],
+     "gap_columns": 42,
+     "fused_band_w_over_head": 0.172
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 124.1 vs head 120.8 = 1.03x, vs disc 1.51x)",
+    "sheet": "turn2_green_chromis_r.png"
+   },
+   "l": {
+    "head_mean_luma": 120.8,
+    "content_wh": [
+     246,
+     264
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 82.0,
+     "disc_over_head": 0.679,
+     "ring_luma": 124.1,
+     "ring_over_head": 1.028,
+     "ring_over_disc": 1.514,
+     "pos": [
+      204,
+      64
+     ],
+     "pos_y_over_content": 0.22,
+     "arc": 0.0,
+     "ring_thr": 204.9,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      47,
+      81
+     ],
+     "head_row_w": 174,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 192,
+       "x1": 221,
+       "w": 30,
+       "w_over_head": 0.172
+      }
+     ],
+     "gap_columns": 42,
+     "fused_band_w_over_head": 0.172
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 124.1 vs head 120.8 = 1.03x, vs disc 1.51x)",
+    "sheet": "turn2_green_chromis_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "hawaiian_sergeant": {
+   "r": {
+    "head_mean_luma": 125.5,
+    "content_wh": [
+     306,
+     252
+    ],
+    "disc": {
+     "r": 43,
+     "disc_luma": 67.9,
+     "disc_over_head": 0.541,
+     "ring_luma": 112.5,
+     "ring_over_head": 0.896,
+     "ring_over_disc": 1.656,
+     "pos": [
+      373,
+      161
+     ],
+     "pos_y_over_content": 0.615,
+     "arc": 0.004,
+     "ring_thr": 169.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      118,
+      204
+     ],
+     "head_row_w": 288,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 312,
+       "x1": 425,
+       "w": 114,
+       "w_over_head": 0.396
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.396
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 112.5 vs head 125.5 = 0.90x, vs disc 1.66x)",
+    "sheet": "turn2_hawaiian_sergeant_r.png"
+   },
+   "l": {
+    "head_mean_luma": 125.5,
+    "content_wh": [
+     306,
+     252
+    ],
+    "disc": {
+     "r": 43,
+     "disc_luma": 67.9,
+     "disc_over_head": 0.541,
+     "ring_luma": 112.5,
+     "ring_over_head": 0.896,
+     "ring_over_disc": 1.656,
+     "pos": [
+      226,
+      161
+     ],
+     "pos_y_over_content": 0.615,
+     "arc": 0.004,
+     "ring_thr": 169.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      118,
+      204
+     ],
+     "head_row_w": 288,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 174,
+       "x1": 287,
+       "w": 114,
+       "w_over_head": 0.396
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.396
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 112.5 vs head 125.5 = 0.90x, vs disc 1.66x)",
+    "sheet": "turn2_hawaiian_sergeant_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "humuhumu": {
+   "r": {
+    "head_mean_luma": 121.7,
+    "content_wh": [
+     264,
+     312
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 61.8,
+     "disc_over_head": 0.508,
+     "ring_luma": 142.4,
+     "ring_over_head": 1.171,
+     "ring_over_disc": 2.303,
+     "pos": [
+      403,
+      121
+     ],
+     "pos_y_over_content": 0.292,
+     "arc": 0.517,
+     "ring_thr": 164.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      108,
+      134
+     ],
+     "head_row_w": 228,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 198,
+       "x1": 215,
+       "w": 18,
+       "w_over_head": 0.079
+      },
+      {
+       "x0": 246,
+       "x1": 263,
+       "w": 18,
+       "w_over_head": 0.079
+      }
+     ],
+     "gap_columns": 36,
+     "fused_band_w_over_head": 0.079
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_humuhumu_r.png"
+   },
+   "l": {
+    "head_mean_luma": 121.7,
+    "content_wh": [
+     264,
+     312
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 61.8,
+     "disc_over_head": 0.508,
+     "ring_luma": 142.4,
+     "ring_over_head": 1.171,
+     "ring_over_disc": 2.303,
+     "pos": [
+      286,
+      121
+     ],
+     "pos_y_over_content": 0.292,
+     "arc": 0.517,
+     "ring_thr": 164.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      108,
+      134
+     ],
+     "head_row_w": 228,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 426,
+       "x1": 443,
+       "w": 18,
+       "w_over_head": 0.079
+      },
+      {
+       "x0": 474,
+       "x1": 491,
+       "w": 18,
+       "w_over_head": 0.079
+      }
+     ],
+     "gap_columns": 36,
+     "fused_band_w_over_head": 0.079
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_humuhumu_l.png"
+   },
+   "verdict": "PASS"
+  },
+  "mandarin_fish": {
+   "r": {
+    "head_mean_luma": 83.1,
+    "content_wh": [
+     258,
+     318
+    ],
+    "disc": {
+     "r": 36,
+     "disc_luma": 57.0,
+     "disc_over_head": 0.686,
+     "ring_luma": 77.7,
+     "ring_over_head": 0.936,
+     "ring_over_disc": 1.364,
+     "pos": [
+      294,
+      208
+     ],
+     "pos_y_over_content": 0.616,
+     "arc": 0.057,
+     "ring_thr": 142.5,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      172,
+      244
+     ],
+     "head_row_w": 258,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 108,
+       "x1": 131,
+       "w": 24,
+       "w_over_head": 0.093
+      },
+      {
+       "x0": 300,
+       "x1": 365,
+       "w": 66,
+       "w_over_head": 0.256
+      }
+     ],
+     "gap_columns": 108,
+     "fused_band_w_over_head": 0.256
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.06 < 0.35 (ring 77.7 vs head 83.1 = 0.94x, vs disc 1.36x)",
+    "sheet": "turn2_mandarin_fish_r.png"
+   },
+   "l": {
+    "head_mean_luma": 83.1,
+    "content_wh": [
+     258,
+     318
+    ],
+    "disc": {
+     "r": 36,
+     "disc_luma": 57.0,
+     "disc_over_head": 0.686,
+     "ring_luma": 77.7,
+     "ring_over_head": 0.936,
+     "ring_over_disc": 1.364,
+     "pos": [
+      185,
+      208
+     ],
+     "pos_y_over_content": 0.616,
+     "arc": 0.057,
+     "ring_thr": 142.5,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      172,
+      244
+     ],
+     "head_row_w": 258,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 114,
+       "x1": 179,
+       "w": 66,
+       "w_over_head": 0.256
+      },
+      {
+       "x0": 348,
+       "x1": 371,
+       "w": 24,
+       "w_over_head": 0.093
+      }
+     ],
+     "gap_columns": 108,
+     "fused_band_w_over_head": 0.256
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.06 < 0.35 (ring 77.7 vs head 83.1 = 0.94x, vs disc 1.36x)",
+    "sheet": "turn2_mandarin_fish_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "milletseed_butterfly": {
+   "r": {
+    "verdict": "skip",
+    "reason": "no turn2 sheet"
+   },
+   "l": {
+    "verdict": "skip",
+    "reason": "no turn2 sheet"
+   },
+   "verdict": "skip"
+  },
+  "moorish_idol": {
+   "r": {
+    "head_mean_luma": 89.8,
+    "content_wh": [
+     426,
+     618
+    ],
+    "disc": {
+     "r": 21,
+     "disc_luma": 38.3,
+     "disc_over_head": 0.427,
+     "ring_luma": 130.4,
+     "ring_over_head": 1.453,
+     "ring_over_disc": 3.405,
+     "pos": [
+      351,
+      105
+     ],
+     "pos_y_over_content": 0.112,
+     "arc": 0.71,
+     "ring_thr": 121.2,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      84,
+      126
+     ],
+     "head_row_w": 144,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 348,
+       "x1": 365,
+       "w": 18,
+       "w_over_head": 0.125
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.125
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.12 of head run, bright gap columns 72",
+    "sheet": "turn2_moorish_idol_r.png"
+   },
+   "l": {
+    "head_mean_luma": 89.8,
+    "content_wh": [
+     426,
+     618
+    ],
+    "disc": {
+     "r": 21,
+     "disc_luma": 38.3,
+     "disc_over_head": 0.427,
+     "ring_luma": 130.4,
+     "ring_over_head": 1.453,
+     "ring_over_disc": 3.405,
+     "pos": [
+      488,
+      105
+     ],
+     "pos_y_over_content": 0.112,
+     "arc": 0.71,
+     "ring_thr": 121.2,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      84,
+      126
+     ],
+     "head_row_w": 144,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 474,
+       "x1": 491,
+       "w": 18,
+       "w_over_head": 0.125
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.125
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.12 of head run, bright gap columns 72",
+    "sheet": "turn2_moorish_idol_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "ornate_butterfly": {
+   "r": {
+    "head_mean_luma": 136.5,
+    "content_wh": [
+     348,
+     378
+    ],
+    "disc": {
+     "r": 24,
+     "disc_luma": 72.8,
+     "disc_over_head": 0.533,
+     "ring_luma": 143.9,
+     "ring_over_head": 1.054,
+     "ring_over_disc": 1.976,
+     "pos": [
+      155,
+      143
+     ],
+     "pos_y_over_content": 0.347,
+     "arc": 0.08,
+     "ring_thr": 184.3,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      119,
+      167
+     ],
+     "head_row_w": 252,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 96,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.08 < 0.35 (ring 143.9 vs head 136.5 = 1.05x, vs disc 1.98x)",
+    "sheet": "turn2_ornate_butterfly_r.png"
+   },
+   "l": {
+    "head_mean_luma": 136.5,
+    "content_wh": [
+     348,
+     378
+    ],
+    "disc": {
+     "r": 24,
+     "disc_luma": 72.8,
+     "disc_over_head": 0.533,
+     "ring_luma": 143.9,
+     "ring_over_head": 1.054,
+     "ring_over_disc": 1.976,
+     "pos": [
+      444,
+      143
+     ],
+     "pos_y_over_content": 0.347,
+     "arc": 0.08,
+     "ring_thr": 184.3,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      119,
+      167
+     ],
+     "head_row_w": 252,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 96,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.08 < 0.35 (ring 143.9 vs head 136.5 = 1.05x, vs disc 1.98x)",
+    "sheet": "turn2_ornate_butterfly_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "pacific_blue_tang": {
+   "r": {
+    "head_mean_luma": 52.6,
+    "content_wh": [
+     354,
+     342
+    ],
+    "disc": {
+     "r": 50,
+     "disc_luma": 36.6,
+     "disc_over_head": 0.695,
+     "ring_luma": 74.8,
+     "ring_over_head": 1.424,
+     "ring_over_disc": 2.047,
+     "pos": [
+      262,
+      135
+     ],
+     "pos_y_over_content": 0.36,
+     "arc": 0.256,
+     "ring_thr": 91.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      85,
+      185
+     ],
+     "head_row_w": 312,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 378,
+       "x1": 425,
+       "w": 48,
+       "w_over_head": 0.154
+      }
+     ],
+     "gap_columns": 144,
+     "fused_band_w_over_head": 0.154
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.26 < 0.35 (ring 74.8 vs head 52.6 = 1.42x, vs disc 2.05x)",
+    "sheet": "turn2_pacific_blue_tang_r.png"
+   },
+   "l": {
+    "head_mean_luma": 52.6,
+    "content_wh": [
+     354,
+     342
+    ],
+    "disc": {
+     "r": 50,
+     "disc_luma": 36.6,
+     "disc_over_head": 0.695,
+     "ring_luma": 74.8,
+     "ring_over_head": 1.424,
+     "ring_over_disc": 2.047,
+     "pos": [
+      397,
+      135
+     ],
+     "pos_y_over_content": 0.36,
+     "arc": 0.256,
+     "ring_thr": 91.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      85,
+      185
+     ],
+     "head_row_w": 312,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 234,
+       "x1": 281,
+       "w": 48,
+       "w_over_head": 0.154
+      }
+     ],
+     "gap_columns": 144,
+     "fused_band_w_over_head": 0.154
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.26 < 0.35 (ring 74.8 vs head 52.6 = 1.42x, vs disc 2.05x)",
+    "sheet": "turn2_pacific_blue_tang_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "parrotfish": {
+   "r": {
+    "head_mean_luma": 136.2,
+    "content_wh": [
+     360,
+     354
+    ],
+    "disc": {
+     "r": 36,
+     "disc_luma": 101.9,
+     "disc_over_head": 0.748,
+     "ring_luma": 118.0,
+     "ring_over_head": 0.866,
+     "ring_over_disc": 1.158,
+     "pos": [
+      423,
+      59
+     ],
+     "pos_y_over_content": 0.099,
+     "arc": 0.0,
+     "ring_thr": 254.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      23,
+      95
+     ],
+     "head_row_w": 180,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 234,
+       "x1": 257,
+       "w": 24,
+       "w_over_head": 0.133
+      },
+      {
+       "x0": 384,
+       "x1": 539,
+       "w": 156,
+       "w_over_head": 0.867
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.867
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 118.0 vs head 136.2 = 0.87x, vs disc 1.16x)",
+    "sheet": "turn2_parrotfish_r.png"
+   },
+   "l": {
+    "head_mean_luma": 136.2,
+    "content_wh": [
+     360,
+     354
+    ],
+    "disc": {
+     "r": 36,
+     "disc_luma": 101.9,
+     "disc_over_head": 0.748,
+     "ring_luma": 118.0,
+     "ring_over_head": 0.866,
+     "ring_over_disc": 1.158,
+     "pos": [
+      476,
+      59
+     ],
+     "pos_y_over_content": 0.099,
+     "arc": 0.0,
+     "ring_thr": 254.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      23,
+      95
+     ],
+     "head_row_w": 180,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 360,
+       "x1": 515,
+       "w": 156,
+       "w_over_head": 0.867
+      },
+      {
+       "x0": 642,
+       "x1": 665,
+       "w": 24,
+       "w_over_head": 0.133
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.867
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 118.0 vs head 136.2 = 0.87x, vs disc 1.16x)",
+    "sheet": "turn2_parrotfish_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "pink_maomao": {
+   "r": {
+    "verdict": "skip",
+    "reason": "no turn2 sheet"
+   },
+   "l": {
+    "verdict": "skip",
+    "reason": "no turn2 sheet"
+   },
+   "verdict": "skip"
+  },
+  "pyramid_butterfly": {
+   "r": {
+    "head_mean_luma": 136.8,
+    "content_wh": [
+     132,
+     396
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 45.0,
+     "disc_over_head": 0.329,
+     "ring_luma": 113.0,
+     "ring_over_head": 0.826,
+     "ring_over_disc": 2.51,
+     "pos": [
+      378,
+      228
+     ],
+     "pos_y_over_content": 0.439,
+     "arc": 0.0,
+     "ring_thr": 184.7,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      210,
+      246
+     ],
+     "head_row_w": 132,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 252,
+       "x1": 269,
+       "w": 18,
+       "w_over_head": 0.136
+      },
+      {
+       "x0": 360,
+       "x1": 383,
+       "w": 24,
+       "w_over_head": 0.182
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.182
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 113.0 vs head 136.8 = 0.83x, vs disc 2.51x)",
+    "sheet": "turn2_pyramid_butterfly_r.png"
+   },
+   "l": {
+    "head_mean_luma": 136.8,
+    "content_wh": [
+     132,
+     396
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 45.0,
+     "disc_over_head": 0.329,
+     "ring_luma": 113.0,
+     "ring_over_head": 0.826,
+     "ring_over_disc": 2.51,
+     "pos": [
+      251,
+      228
+     ],
+     "pos_y_over_content": 0.439,
+     "arc": 0.0,
+     "ring_thr": 184.7,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      210,
+      246
+     ],
+     "head_row_w": 132,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 246,
+       "x1": 269,
+       "w": 24,
+       "w_over_head": 0.182
+      },
+      {
+       "x0": 360,
+       "x1": 377,
+       "w": 18,
+       "w_over_head": 0.136
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.182
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 113.0 vs head 136.8 = 0.83x, vs disc 2.51x)",
+    "sheet": "turn2_pyramid_butterfly_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "queen_angelfish": {
+   "r": {
+    "head_mean_luma": 98.5,
+    "content_wh": [
+     408,
+     396
+    ],
+    "disc": {
+     "r": 57,
+     "disc_luma": 60.9,
+     "disc_over_head": 0.618,
+     "ring_luma": 93.6,
+     "ring_over_head": 0.95,
+     "ring_over_disc": 1.539,
+     "pos": [
+      432,
+      231
+     ],
+     "pos_y_over_content": 0.492,
+     "arc": 0.018,
+     "ring_thr": 152.2,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      174,
+      288
+     ],
+     "head_row_w": 402,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 414,
+       "x1": 461,
+       "w": 48,
+       "w_over_head": 0.119
+      },
+      {
+       "x0": 468,
+       "x1": 551,
+       "w": 84,
+       "w_over_head": 0.209
+      }
+     ],
+     "gap_columns": 132,
+     "fused_band_w_over_head": 0.209
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.02 < 0.35 (ring 93.6 vs head 98.5 = 0.95x, vs disc 1.54x)",
+    "sheet": "turn2_queen_angelfish_r.png"
+   },
+   "l": {
+    "head_mean_luma": 98.5,
+    "content_wh": [
+     408,
+     396
+    ],
+    "disc": {
+     "r": 57,
+     "disc_luma": 60.9,
+     "disc_over_head": 0.618,
+     "ring_luma": 93.6,
+     "ring_over_head": 0.95,
+     "ring_over_disc": 1.539,
+     "pos": [
+      287,
+      231
+     ],
+     "pos_y_over_content": 0.492,
+     "arc": 0.018,
+     "ring_thr": 152.2,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      174,
+      288
+     ],
+     "head_row_w": 402,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 168,
+       "x1": 251,
+       "w": 84,
+       "w_over_head": 0.209
+      },
+      {
+       "x0": 258,
+       "x1": 305,
+       "w": 48,
+       "w_over_head": 0.119
+      }
+     ],
+     "gap_columns": 132,
+     "fused_band_w_over_head": 0.209
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.02 < 0.35 (ring 93.6 vs head 98.5 = 0.95x, vs disc 1.54x)",
+    "sheet": "turn2_queen_angelfish_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "raccoon_butterfly": {
+   "r": {
+    "head_mean_luma": 97.0,
+    "content_wh": [
+     246,
+     504
+    ],
+    "disc": {
+     "r": 25,
+     "disc_luma": 32.0,
+     "disc_over_head": 0.329,
+     "ring_luma": 99.0,
+     "ring_over_head": 1.021,
+     "ring_over_disc": 3.099,
+     "pos": [
+      340,
+      250
+     ],
+     "pos_y_over_content": 0.46,
+     "arc": 0.365,
+     "ring_thr": 130.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      225,
+      275
+     ],
+     "head_row_w": 240,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 198,
+       "x1": 275,
+       "w": 78,
+       "w_over_head": 0.325
+      },
+      {
+       "x0": 318,
+       "x1": 353,
+       "w": 36,
+       "w_over_head": 0.15
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.325
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_raccoon_butterfly_r.png"
+   },
+   "l": {
+    "head_mean_luma": 97.0,
+    "content_wh": [
+     246,
+     504
+    ],
+    "disc": {
+     "r": 25,
+     "disc_luma": 32.0,
+     "disc_over_head": 0.329,
+     "ring_luma": 99.0,
+     "ring_over_head": 1.021,
+     "ring_over_disc": 3.099,
+     "pos": [
+      289,
+      250
+     ],
+     "pos_y_over_content": 0.46,
+     "arc": 0.365,
+     "ring_thr": 130.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      225,
+      275
+     ],
+     "head_row_w": 240,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 276,
+       "x1": 311,
+       "w": 36,
+       "w_over_head": 0.15
+      },
+      {
+       "x0": 354,
+       "x1": 431,
+       "w": 78,
+       "w_over_head": 0.325
+      }
+     ],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.325
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS",
+    "sheet": "turn2_raccoon_butterfly_l.png"
+   },
+   "verdict": "PASS"
+  },
+  "saddle_wrasse": {
+   "r": {
+    "head_mean_luma": 78.7,
+    "content_wh": [
+     252,
+     246
+    ],
+    "disc": {
+     "r": 35,
+     "disc_luma": 58.5,
+     "disc_over_head": 0.744,
+     "ring_luma": 74.7,
+     "ring_over_head": 0.949,
+     "ring_over_disc": 1.275,
+     "pos": [
+      257,
+      90
+     ],
+     "pos_y_over_content": 0.293,
+     "arc": 0.0,
+     "ring_thr": 146.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      55,
+      125
+     ],
+     "head_row_w": 252,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 222,
+       "x1": 305,
+       "w": 84,
+       "w_over_head": 0.333
+      }
+     ],
+     "gap_columns": 60,
+     "fused_band_w_over_head": 0.333
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 74.7 vs head 78.7 = 0.95x, vs disc 1.27x)",
+    "sheet": "turn2_saddle_wrasse_r.png"
+   },
+   "l": {
+    "head_mean_luma": 78.7,
+    "content_wh": [
+     252,
+     246
+    ],
+    "disc": {
+     "r": 35,
+     "disc_luma": 58.5,
+     "disc_over_head": 0.744,
+     "ring_luma": 74.7,
+     "ring_over_head": 0.949,
+     "ring_over_disc": 1.275,
+     "pos": [
+      522,
+      90
+     ],
+     "pos_y_over_content": 0.293,
+     "arc": 0.0,
+     "ring_thr": 146.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      55,
+      125
+     ],
+     "head_row_w": 252,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 474,
+       "x1": 557,
+       "w": 84,
+       "w_over_head": 0.333
+      }
+     ],
+     "gap_columns": 60,
+     "fused_band_w_over_head": 0.333
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 74.7 vs head 78.7 = 0.95x, vs disc 1.27x)",
+    "sheet": "turn2_saddle_wrasse_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "spotfin": {
+   "r": {
+    "head_mean_luma": 150.2,
+    "content_wh": [
+     126,
+     384
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 111.3,
+     "disc_over_head": 0.741,
+     "ring_luma": 168.5,
+     "ring_over_head": 1.122,
+     "ring_over_disc": 1.513,
+     "pos": [
+      325,
+      215
+     ],
+     "pos_y_over_content": 0.513,
+     "arc": 0.0,
+     "ring_thr": 278.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      197,
+      233
+     ],
+     "head_row_w": 114,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 216,
+       "x1": 233,
+       "w": 18,
+       "w_over_head": 0.158
+      },
+      {
+       "x0": 318,
+       "x1": 329,
+       "w": 12,
+       "w_over_head": 0.105
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.158
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 168.5 vs head 150.2 = 1.12x, vs disc 1.51x)",
+    "sheet": "turn2_spotfin_r.png"
+   },
+   "l": {
+    "head_mean_luma": 150.2,
+    "content_wh": [
+     126,
+     384
+    ],
+    "disc": {
+     "r": 18,
+     "disc_luma": 111.3,
+     "disc_over_head": 0.741,
+     "ring_luma": 168.5,
+     "ring_over_head": 1.122,
+     "ring_over_disc": 1.513,
+     "pos": [
+      274,
+      215
+     ],
+     "pos_y_over_content": 0.513,
+     "arc": 0.0,
+     "ring_thr": 278.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      197,
+      233
+     ],
+     "head_row_w": 114,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 270,
+       "x1": 281,
+       "w": 12,
+       "w_over_head": 0.105
+      },
+      {
+       "x0": 366,
+       "x1": 383,
+       "w": 18,
+       "w_over_head": 0.158
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.158
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 168.5 vs head 150.2 = 1.12x, vs disc 1.51x)",
+    "sheet": "turn2_spotfin_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "stripebelly_puffer": {
+   "r": {
+    "head_mean_luma": 89.0,
+    "content_wh": [
+     300,
+     300
+    ],
+    "disc": {
+     "r": 21,
+     "disc_luma": 50.1,
+     "disc_over_head": 0.563,
+     "ring_luma": 107.2,
+     "ring_over_head": 1.205,
+     "ring_over_disc": 2.139,
+     "pos": [
+      443,
+      145
+     ],
+     "pos_y_over_content": 0.383,
+     "arc": 0.358,
+     "ring_thr": 125.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      124,
+      166
+     ],
+     "head_row_w": 294,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 426,
+       "x1": 449,
+       "w": 24,
+       "w_over_head": 0.082
+      }
+     ],
+     "gap_columns": 102,
+     "fused_band_w_over_head": 0.082
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.08 of head run, bright gap columns 102",
+    "sheet": "turn2_stripebelly_puffer_r.png"
+   },
+   "l": {
+    "head_mean_luma": 89.0,
+    "content_wh": [
+     300,
+     300
+    ],
+    "disc": {
+     "r": 21,
+     "disc_luma": 50.1,
+     "disc_over_head": 0.563,
+     "ring_luma": 107.2,
+     "ring_over_head": 1.205,
+     "ring_over_disc": 2.139,
+     "pos": [
+      276,
+      145
+     ],
+     "pos_y_over_content": 0.383,
+     "arc": 0.358,
+     "ring_thr": 125.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      124,
+      166
+     ],
+     "head_row_w": 294,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 270,
+       "x1": 293,
+       "w": 24,
+       "w_over_head": 0.082
+      }
+     ],
+     "gap_columns": 102,
+     "fused_band_w_over_head": 0.082
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "single eye read: 1 segment(s) in the eye row, widest 0.08 of head run, bright gap columns 102",
+    "sheet": "turn2_stripebelly_puffer_l.png"
+   },
+   "verdict": "FAIL"
+  },
+  "yellow_tang": {
+   "r": {
+    "head_mean_luma": 150.7,
+    "content_wh": [
+     246,
+     420
+    ],
+    "disc": {
+     "r": 25,
+     "disc_luma": 104.3,
+     "disc_over_head": 0.692,
+     "ring_luma": 160.4,
+     "ring_over_head": 1.064,
+     "ring_over_disc": 1.537,
+     "pos": [
+      401,
+      226
+     ],
+     "pos_y_over_content": 0.495,
+     "arc": 0.0,
+     "ring_thr": 260.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      201,
+      251
+     ],
+     "head_row_w": 246,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 12,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 160.4 vs head 150.7 = 1.06x, vs disc 1.54x)",
+    "sheet": "turn2_yellow_tang_r.png"
+   },
+   "l": {
+    "head_mean_luma": 150.7,
+    "content_wh": [
+     246,
+     420
+    ],
+    "disc": {
+     "r": 25,
+     "disc_luma": 104.3,
+     "disc_over_head": 0.692,
+     "ring_luma": 160.4,
+     "ring_over_head": 1.064,
+     "ring_over_disc": 1.537,
+     "pos": [
+      258,
+      226
+     ],
+     "pos_y_over_content": 0.495,
+     "arc": 0.0,
+     "ring_thr": 260.8,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      201,
+      251
+     ],
+     "head_row_w": 246,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 12,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 160.4 vs head 150.7 = 1.06x, vs disc 1.54x)",
+    "sheet": "turn2_yellow_tang_l.png"
+   },
+   "verdict": "FAIL"
+  }
+ }
+}

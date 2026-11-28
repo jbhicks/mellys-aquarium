@@ -782,3 +782,48 @@ is WRONG for them; the probe must assert an OUTLINE read.
 - moorish_idol (`tools/fish-photo/src/moorish_idol.jpg`, 1024x1024, pupil ≈(764,346)): pupil
   core L≈30–40 (same class as the black band, L≈26–56), encircled by a ~3–6 px blue-white
   ring L≈145–230 (~3–6x the band) merging rearward into the white facial stripe behind the eye.
+
+### Task 1 first run — probe exists, calibration is NOT done (measured 2026-11-28)
+
+`tools/webgl/pilot/eye_readability_probe.py` (pilot-only, report-only; wired into
+no gate) over the shipped turn2 head-on cell: **3 PASS (achilles_tang, humuhumu,
+raccoon_butterfly), 19 FAIL, 2 skip** (milletseed_butterfly, pink_maomao — no
+turn2 sheet; reported as skip, never PASS). `evidence_png()` writes a crosshair
+overlay per cell for exactly this kind of diagnosis; overlays land under
+`tools/webgl/shots/` (git-ignored by design — review images stay off the repo).
+
+**The reference species failed, so the FAIL list is not an art verdict yet.**
+Queen_angelfish v4 — the fish whose fused-band defect was fixed and signed off —
+reads FAIL, and the crosshair shows why: the disc anchored at (432,231) on the
+dark BLUE HEAD BAND, radius 57 px, while the actual eyes (dark pupils in yellow-
+orange periocular rings) sit at ≈(300,290) and ≈(435,290), inside the green band
+but outside the disc — [queen overlay](http://192.168.1.49:8094/shots/EYE-READ/eye_evidence_queen_angelfish_r.png),
+alongside the achilles (PASS) and moorish overlays. Two measured law bugs account for 9 of the 19 FAILs:
+
+- **Unreachable threshold (2 species: spotfin 278.4, yellow_tang 260.8).** The
+  law takes `ring_thr = max(1.35×head, 2.5×disc)` with no luminance ceiling — on
+  a bright head (luma 150+) that exceeds 255, so no pixel can ever satisfy it.
+  Any bright-headed species is a guaranteed FAIL regardless of art.
+- **Disc search is unbounded in size (7 species: garibaldi 47, hawaiian_sergeant
+  43, mandarin 36, pacific_blue_tang 50, parrotfish 36, queen 57, saddle_wrasse
+  35).** Head-on content is only 41–71 px wide, so an eye disc is single-digit
+  native px; the detector instead locks onto the largest dark region (the queen's
+  blue band), which guarantees a low ring-contrast read.
+
+The remaining 10 FAILs are the honest candidate list — `clown_wrasse` (widest
+dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
+72 gap columns) read as the fused-band class, which is what this gate is for.
+
+- [ ] Fix the two law bugs (ceiling on `ring_thr`; bound the disc radius to a
+      plausible eye fraction of head-on content width), re-run, and require
+      queen/achilles/moorish to read PASS before any FAIL on the list above is
+      treated as an art defect.
+- [ ] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
+      (an eye-anchored overlay is the only acceptable evidence here — the queen
+      false FAIL proves a bare number is not).
+- [ ] Substrate caveat to settle before promotion: at 41–71 px content the
+      periocular ring is 1–2 native px of a ~9× Lanczos downscale, so this cell
+      may be measuring bake blur rather than pigment. If after recalibration the
+      fleet still fails en masse, the law moves UPSTREAM — probe the studio skin
+      at native resolution (`tools/fish-3d/build/skins/`), where the same ring is
+      8–14 px, and keep the sheet-level check as a coarse two-segment test only.
