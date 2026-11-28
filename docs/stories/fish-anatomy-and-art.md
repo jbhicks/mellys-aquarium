@@ -827,3 +827,42 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       fleet still fails en masse, the law moves UPSTREAM — probe the studio skin
       at native resolution (`tools/fish-3d/build/skins/`), where the same ring is
       8–14 px, and keep the sheet-level check as a coarse two-segment test only.
+
+### Task 1 recalibration — three law bugs fixed, queen verified on the eye (measured 2026-11-28)
+
+The two bugs above were fixed and a third surfaced while verifying them. Fleet
+now **7 PASS / 15 FAIL / 2 skip** (was 3/19/2). Law changes, all in the probe:
+
+1. **8-bit ceiling** — `thr = min(max(1.35×head, 2.5×disc), head + 0.75×(255−head))`.
+   K=0.75 is derived, not tuned: the cap never weakens the ratio term for
+   `head ≤ 173.9`, above the brightest measured head in the fleet (yellow_tang
+   150.7), and it only removes the pre-fix values no pixel can reach (spotfin
+   278.2 → was unsatisfiable).
+2. **Eye-sized discs only** — candidate radii bounded to `EYE_R_FRACS`
+   (0.015–0.05 of head-on content width ⇒ disc diameter ≤10% of width), and the
+   *smallest* law-passing radius wins instead of the strongest score. The old
+   detector sat at r 35–57 px (8.5–14% of width): always a band or blotch.
+3. **Containment** (`DISC_FILL_MIN = 0.85`) — found while verifying fix 2: a disc
+   can satisfy the outline law while hanging off the fish's own edge (humuhumu
+   "eye" at (412,175); its mirror side measured a *bright* core 205, i.e. not
+   anatomy). Measured separation: queen eye fill 1.00, humuhumu notch 0.73.
+
+**Calibration is now proven by overlay, not by a number.** queen_angelfish v4 —
+the human-signed-off fixed art — anchors at (317,269) r 6 fill 1.00, disc
+luma 54.5 vs ring 147.8 (1.50× head, 2.71× disc, arc 0.66) → PASS, and
+`shots/EYE-READ/eye_evidence_queen_angelfish_r.png` shows the disc sitting on the
+dark pupil inside its yellow-orange periocular ring, both eyes reading as separate
+segments. achilles_tang PASS (r 4, y/content 0.228).
+
+- [ ] Triage the 15 remaining FAILs **by overlay**, one accepted defect class per
+      round, before any of them becomes an art story: `clown_wrasse` (arc 0.34)
+      and `stripebelly_puffer` (arc 0.34) are knife-edge against ARC_MIN 0.35, so
+      they may be law, not art.
+- [ ] **Known remaining limitation — single-disc argmax.** moorish_idol still
+      anchors at y/content 0.553 while its eyes sit near 0.29 (the pale rings are
+      visible near the top of `eye_evidence_moorish_idol_r.png`), so its L2 read
+      ("1 segment, widest 0.09") measures the wrong row and must NOT be read as
+      confirming the fused-ring defect. The principled law for a head-on view is a
+      **symmetric eye pair** (two dark discs at equal height, mirrored about the
+      cell axis, plausible separation) rather than one argmax disc — that is the
+      next slice, and until it lands no L2 reason is trustworthy.

@@ -31,6 +31,26 @@ contract: turn2_bake.py L2/L199 ("5 cells ... yaw 0/22.5/45/67.5/90", poses
 appended per cell k) and turn2_check.py G5 (ws[4] "head-on vs broadside");
 fish_face_yaw_probe.py COMBINE likewise crops cell 4 labeled "(head-on)".
 
+MEASUREMENT FIXES (FISH-ART-10 law-bug recalibration, measured 2026-11-28;
+the OUTLINE LAW above is unchanged - these fix geometry + an 8-bit ceiling):
+  BUG 1 (unreachable threshold): max(RING_HEAD*head, RING_DISC*disc) had no
+    luminance ceiling - measured spotfin 278.4, yellow_tang 260.8, parrotfish
+    254.8, i.e. unsatisfiable by any 8-bit pixel for bright-headed species.
+    The requirement is now hard-capped at head + RING_CEIL_K*(255-head).
+  BUG 2 (size-unbounded disc search): the old radius ladder went to 0.14 of
+    content width and the argmax ring-core score locked onto the largest dark
+    mass - queen r=57 anchored at (432,231), the dark blue head BAND above
+    the eye, while the real eyes sit at ~(300,290)/(435,290) with yellow-
+    orange periocular rings (measured r 35-57 for queen, pacific_blue_tang,
+    garibaldi, hawaiian_sergeant, mandarin, parrotfish, saddle_wrasse).
+    Candidate radii are now bounded to EYE_R_FRACS of head-on content width
+    and among law-passing candidates the SMALLEST (most eye-like) wins.
+  BUG 3 (edge-notch anchors, found while re-verifying BUG 2): an outline-law
+    PASS can still be a notch on the silhouette boundary rather than anatomy
+    (humuhumu measured at (412,175); its mirror-side "eye" was bright, core
+    205). Candidate discs must now be >= DISC_FILL_MIN inside the alpha
+    silhouette, so a gate can never be greened by the fish's own edge.
+
 SCALE: cells are 21-71 native px wide; the queen ad-hoc probe (the only
 existing head-on eye probe, fish_face_yaw_probe.py) measures its eye-line at
 6x - same law here: NEAREST x6 upscale before pixel stats so a 2-4 px pupil
@@ -81,6 +101,28 @@ RING_HEAD_MIN = 1.35   # ring >= 1.35x head luminance; measured legit floor
                        # is the achilles slate annulus at 1.7x head
 RING_DISC_MIN = 2.5    # ring >= 2.5x disc core; achilles 73/18 = 4.1x,
                        # moorish 145-230 / 30-40 = ~3.6-7.7x
+RING_CEIL_K = 0.75     # 8-bit expressibility ceiling: the ring requirement is
+                       # capped at head + K*(255-head) (= ~75% of the way from
+                       # head mean to white). Why 0.75: the cap must never
+                       # weaken the law's primary RING_HEAD ratio term, i.e.
+                       # K*(255-Hm) >= (RING_HEAD_MIN-1)*Hm, which holds for
+                       # Hm <= 173.9 at K=0.75 - above the brightest measured
+                       # head in the fleet (yellow_tang Hm=150.7, spotfin
+                       # 150.2, parrotfish 136.2). The cap only removes the
+                       # pre-fix excess that no 8-bit pixel can reach (measured
+                       # unsatisfiable ring_thr: spotfin 278.2, yellow_tang
+                       # 260.8, parrotfish 254.8); the reference anchors stay
+                       # untouched (achilles eff thr 45.5, moorish 121.2, both
+                       # below their caps 199.7/213.7, ring ratios preserved).
+# Candidate disc radii, fraction of head-on content width (6x space). Bound:
+# 0.05 -> disc DIAMETER <= 10% of head-on width, i.e. at most eye-sized. Cited
+# content widths (native px): queen 68, achilles 44, moorish 71, yellow_tang 41
+# (fleet 41-71) -> a plausible pupil is 2-4 native px = 3-20 px at 6x; the
+# pre-fix detector sat at 35-57 px (8.5-14% of width), always a head band or
+# body blotch, never an eye (see docstring BUG 2).
+EYE_R_FRACS = (0.015, 0.025, 0.035, 0.05)
+DISC_FILL_MIN = 0.85   # BUG 3: fraction of the candidate disc that must lie on the
+                       # alpha silhouette (queen eye 1.00 vs humuhumu edge notch 0.73)
 ARC_MIN = 0.35         # fraction of the annulus meeting the ring law; moorish
                        # ring is a measured half-annulus (merges into stripe)
 GAP_HEAD_MIN = 1.15    # bright gap column >= 1.15x head mean between eye
@@ -164,32 +206,57 @@ def measure_cell(arr):
     out = {'head_mean_luma': round(Hm, 1), 'content_wh': [int(content_w), int(content_h)]}
 
     # ---- L1: best bright-ringed dark disc in the head band ---------------------
+    # Only eye-sized radii (EYE_R_FRACS, see BUG 2 note in the docstring);
+    # among law-passing candidates the SMALLEST radius wins (most eye-like),
+    # not the largest ring-core score, so big dark masses cannot outvote pupils.
+    ring_cap = Hm + RING_CEIL_K * (255.0 - Hm)   # 8-bit ceiling, BUG 1 fix
+    # BUG 3 (silhouette-edge anchors): a disc may satisfy the outline law while
+    # sitting half off the fish - the humuhumu "eye" measured at (412,175) was a
+    # notch on the last silhouette column (mirror side bright, core 205: not
+    # anatomy). Containment is therefore part of the law, not a nicety: the disc
+    # must lie DISC_FILL_MIN inside the alpha silhouette (measured: queen eye
+    # 1.00, humuhumu edge notch 0.73 -> 0.85 separates them with room either way).
     best = None
-    for rf in (0.05, 0.07, 0.10, 0.14):
+    for rf in EYE_R_FRACS:
         r = max(3, int(round(rf * content_w)))
         core, ring, _ = disc_score(L, M, r)
         score = ring - core
+        n_disc, _ = boxsums(M, L, r)
+        fill = n_disc / float((2 * r + 1) ** 2)
         band = np.zeros(L.shape, bool)
         band[int(y0 + EYE_BAND[0] * content_h):int(y0 + EYE_BAND[1] * content_h), :] = True
-        cand = band & np.isfinite(score) & (core <= CORE_HEAD_MAX * Hm)
+        cand = (band & np.isfinite(score) & (core <= CORE_HEAD_MAX * Hm)
+                & (fill >= DISC_FILL_MIN))
         if not cand.any():
             continue
         cy, cx = np.unravel_index(np.nanargmax(np.where(cand, score, -np.inf)), L.shape)
         c, rg = float(core[cy, cx]), float(ring[cy, cx])
-        thr = max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c)
+        thr = min(max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c), ring_cap)
         rec = {'r': int(r), 'disc_luma': round(c, 1), 'disc_over_head': round(c / Hm, 3),
                'ring_luma': round(rg, 1), 'ring_over_head': round(rg / Hm, 3),
                'ring_over_disc': round(rg / max(1e-6, c), 3),
+               'disc_fill': round(float(fill[cy, cx]), 3),
                'pos': [int(cx), int(cy)], 'pos_y_over_content': round((cy - y0) / content_h, 3)}
         rec['arc'] = round(arc_fraction(L, M, cy, cx, r, thr), 3)
         rec['ring_thr'] = round(thr, 1)
         rec['l1'] = bool(rec['arc'] >= ARC_MIN)
-        if best is None or (rec['l1'], score[cy, cx]) > (best['l1'], score[best['cy'], best['cx']]):
+        if best is None:
+            better = True
+        elif rec['l1'] and not best['l1']:
+            better = True                            # any pass beats any fail
+        elif rec['l1'] == best['l1'] and rec['l1']:
+            better = r < best['r']                   # pass vs pass: smaller wins
+        elif rec['l1'] == best['l1'] and not rec['l1']:
+            better = score[cy, cx] > score[best['cy'], best['cx']]
+        else:
+            better = False                           # best passes, rec fails
+        if better:
             rec['cy'], rec['cx'] = cy, cx
             best = rec
     if best is None:
         out.update(disc=None, l1=False, l2=None, verdict='FAIL',
-                   reason='no-dark-disc: no dark compact disc found in the eye band')
+                   reason='no-dark-disc: no eye-sized dark disc inside the silhouette '
+                          '(containment >= %.2f) in the eye band' % DISC_FILL_MIN)
         return out
     disc = {k: v for k, v in best.items() if k not in ('cy', 'cx')}
     out['disc'] = disc
@@ -308,7 +375,11 @@ def main():
                     help='comma-separated subset (default: whole fish_manifest catalog)')
     ap.add_argument('--json', default=os.path.join(HERE, 'eye_readability_probe.json'),
                     help='output JSON path')
+    ap.add_argument('--evidence', default=None, metavar='DIR',
+                    help='write eye-anchor overlay PNGs for every measured species into DIR')
     A = ap.parse_args()
+    if A.evidence:
+        os.makedirs(A.evidence, exist_ok=True)
     catalog = sorted(json.load(open(MANIFEST))['fish'])
     if A.species:
         want = [s for s in A.species.split(',') if s]
@@ -333,6 +404,11 @@ def main():
                        if e[s]['verdict'] == 'FAIL']
             e_line = '  <- ' + ' | '.join(dict.fromkeys(reasons))
         print('%-20s %s%s' % (stem, e['verdict'], e_line))
+        if A.evidence:
+            for side in 'rl':
+                p = evidence_png(stem, side, e[side], A.evidence)
+                if p:
+                    print('    evidence -> %s' % p)
     print('SUMMARY eye_readability: %d PASS, %d FAIL, %d skip of %d catalog species'
           ' (turn2 sheets on disk for %d%s)'
           % (counts['PASS'], counts['FAIL'], counts['skip'], len(results),
@@ -340,6 +416,8 @@ def main():
     out = {'law': {'head_on_cell': HEAD_ON_CELL, 'upscale': UP, 'alpha_floor': ALPHA,
                    'core_head_max': CORE_HEAD_MAX, 'ring_head_min': RING_HEAD_MIN,
                    'ring_disc_min': RING_DISC_MIN, 'arc_min': ARC_MIN,
+                   'ring_ceil_k': RING_CEIL_K, 'eye_r_fracs': list(EYE_R_FRACS),
+                   'disc_fill_min': DISC_FILL_MIN,
                    'gap_head_min': GAP_HEAD_MIN, 'seg_min_w': SEG_MIN_W,
                    'fuse_rel': FUSE_REL, 'eye_band': EYE_BAND},
            'counts': counts, 'orphans': orphans, 'species': results}
