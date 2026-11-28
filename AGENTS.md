@@ -113,6 +113,18 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   architecture, lowering a gate, changing runtime behavior, or deploying to
   hardware requires orchestrator approval. Unresolved/inconclusive evidence is
   a blocker, never a silent green.
+- **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
+  tree is ALWAYS the orchestrator, and the orchestrator is always the model the
+  human selected for the chat — never a sub-agent. So a child is never dispatched
+  at the root model: that slot is reserved for interactive reasoning, review and
+  verdicts. Children come from the fleet endpoints that are not the root,
+  preferring one with headroom and *verified* tool calling plus a context window
+  that fits the agent harness (measured: an 8k-context model cannot host a sub-agent
+  loop at all). If no non-root endpoint can carry the task, the orchestrator does it
+  itself or names the blocker — it does not silently self-dispatch. When the human
+  picks a cloud model, that model is the root and every local model becomes an
+  available child, so heavy lifting is parceled to the local fleet instead of
+  burning cloud quota.
 - **A gate never pauses the round (human clarification 2026-11-21):** gated
   lanes are written up in `docs/APPROVALS.md` + `docs/DECISION-LOG.md` and the
   round KEEPS WORKING on everything unblocked; stopping to ask is not a
