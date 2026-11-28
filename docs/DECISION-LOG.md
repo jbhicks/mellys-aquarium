@@ -6162,6 +6162,32 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-28: **reject**
 - VERIFY-27 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
 
+## 2026-11-28 — v0.25.43 witness COMPLETE + identity drift CLOSED + ROKU-05 REOPENED (V-30)
+
+- **Witness complete.** The tank came up: `v0.25.43 start`, then steady state
+  `stats t=721s fps=30.5 phase=day fish=9 bubbles=26 nightfish=2 flips=259
+  pitched=6`, uptime advancing, zero error lines. `pitched=6` is the FISH-MOVE-07
+  pitch-pose path actually being used on hardware. `VERIFY PENDING` → `VERIFY OK`.
+- **Drift CLOSED, and the cause was ours.** The device is **192.168.1.158**;
+  `verify_deploy.py` had been reading a second, offline `192.168.1.6` entry, so
+  the "another slot re-packaged our build" theory was wrong — I was comparing two
+  different hosts. Re-installing the canonical zip produced
+  `package identity: MATCH` (`md5 99ef2afd…`, 19,589,555 B, byte-exact).
+  Lesson recorded: the drift report should have started with "which host did each
+  tool read?" before "who else built our package?".
+- **ROKU-05 REOPENED → V-30 [A: registered, not acted].** The witness logged
+  `fish art: over budget 50163KiB, retiring hawaiian_sergeant`. That figure is the
+  ABSOLUTE fish-art total: ~10.1 MiB over the 40 MiB law on an ordinary daytime
+  run, so the graceful-eviction branch (design intent: a stress path) is now the
+  normal state and a catalog species never reaches the screen. Mechanism itself is
+  healthy — named retirements, floor 4 held, no `no bitmap memory`, 30.5 fps.
+  Registered with four costed options (cap the fleet / cut sheet bytes / raise the
+  budget / accept and label the legend N-1); **no art re-encode and no budget
+  change made autonomously** — the budget was sized for a smaller fleet and the
+  fix trades directly against the edge fidelity v0.25.43 just shipped.
+- **Gate gap named:** nothing fails today when a catalog species is absent from
+  the live on-device set. Any resolution of V-30 must add that check.
+
 ## 2026-11-28 — v0.25.43 packaged, deployed and console-witnessed (FISH-MOVE-07 + FISH-MOVE-08)
 
 - **The word.** Human gave the deploy word for v0.25.43 this session ("deploy

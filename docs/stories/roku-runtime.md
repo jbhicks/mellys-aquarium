@@ -199,7 +199,11 @@ work, or captures a different tree than the report claims.
 
 ## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
 
-**Priority/status:** M5 / DONE — shipped and device-witnessed 2026-11-21.
+**Priority/status:** M5 / REOPENED 2026-11-28 — law shipped and witnessed; on the
+current catalog the budget now evicts a species **on every normal run** (V-30).
+Originally recorded as closed because the defect class (channel bitmap heap, not OS
+memory) had no owner: ROKU-03 covers the soak, not the budget law.
+
 Recorded as a closed story because the defect class (channel bitmap heap, not OS
 memory) had no owner: ROKU-03 covers the soak, not the budget law.
 
@@ -250,6 +254,31 @@ that drops the live set below the floor of 4.
 No `no bitmap memory` wake-failure loop at day peak; retirement is graceful,
 named, and bounded; fps stays in the measured target; the full-fleet climb
 holds art within the documented budget margin. Verified on hardware 2026-11-21.
+
+### Follow-up — REOPENED 2026-11-28 (v0.25.43 console witness, V-30)
+
+The last acceptance clause is no longer met. Measured on the live Express
+(192.168.1.158) at t=721 s during the v0.25.43 witness:
+
+```
+[aquarium] fish art: over budget  50163KiB, retiring hawaiian_sergeant
+[aquarium] stats t=721s fps=30.5 phase=day fish=9 bubbles=26 nightfish=2 flips=259 pitched=6
+```
+
+50,163 KiB absolute against the 40 MiB law = **~10.1 MiB over on an ordinary
+daytime run**, so the graceful-eviction branch is no longer a stress path — it is
+the normal state, and it removes a catalog species from the screen. The mechanism
+is sound (named, one per activation, floor 4 respected, no `no bitmap memory`
+lines, fps 30.5); what changed underneath it is the fleet: the catalog is 24
+species + cleaner with turn art fully charged since the 2026-11-24 omission fix,
+so the working set grew past the budget the law was sized for.
+
+Options on the table (human's call — V-30): cap the on-device fleet honestly,
+re-encode the largest sheets to cut bytes (trades against the v0.25.43 edge
+fidelity), raise the budget (needs the ROKU-03 soak to say the Express can take
+it), or accept the eviction and state N-1 on the legend. Regression coverage
+already exists (`artDrops` in `pilot/watch_console.py`); what is missing is a
+gate that FAILS when a catalog species is absent from the live set.
 
 
 ## ROKU-06 — Structured review hub & depth-bucket water tinting

@@ -99,7 +99,7 @@ change both in the same commit.
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
-| ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
+| ROKU-05 | M5 | REOPENED 2026-11-28 (v0.25.43 console witness: live fish art 50,163 KiB = ~10.1 MiB over the 40 MiB law on a normal daytime run; graceful eviction is now the normal state and drops hawaiian_sergeant — verdict `VERIFY-30` open) | 30 | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Active — measurement gate PASSED 2026-11-27: 24 species / 155 assets, 7 low / 14 med / 3 high, top-7 27.38 MiB vs 40 MiB (31.5% headroom); `lib_manifest_build` and `ram_budget_audit` wired into `check_all.py` | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Active — Range-resume + SHA-256 + fallback harness landed in `lib_downloader_sim.py` and wired into `check_all.py` | — | Resumable downloader with verified built-in fallback |
