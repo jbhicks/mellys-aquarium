@@ -107,6 +107,22 @@
    }
   },
   "anthias": {
+   "behavior": {
+    "band": [
+     0.12,
+     0.6
+    ],
+    "group": [
+     4,
+     6
+    ],
+    "night": true,
+    "speed": [
+     55,
+     85
+    ],
+    "weight": 14
+   },
    "cell": [
     75,
     53
@@ -269,6 +285,21 @@
    }
   },
   "clown_wrasse": {
+   "behavior": {
+    "band": [
+     0.3,
+     0.75
+    ],
+    "group": [
+     1,
+     1
+    ],
+    "speed": [
+     45,
+     70
+    ],
+    "weight": 7
+   },
    "cell": [
     135,
     52
@@ -522,6 +553,21 @@
    }
   },
   "garibaldi_damselfish": {
+   "behavior": {
+    "band": [
+     0.18,
+     0.62
+    ],
+    "group": [
+     2,
+     4
+    ],
+    "speed": [
+     35,
+     55
+    ],
+    "weight": 11
+   },
    "cell": [
     110,
     80
@@ -597,6 +643,21 @@
    }
   },
   "green_chromis": {
+   "behavior": {
+    "band": [
+     0.1,
+     0.55
+    ],
+    "group": [
+     4,
+     8
+    ],
+    "speed": [
+     45,
+     70
+    ],
+    "weight": 10
+   },
    "cell": [
     80,
     47
@@ -672,6 +733,21 @@
    }
   },
   "hawaiian_sergeant": {
+   "behavior": {
+    "band": [
+     0.12,
+     0.58
+    ],
+    "group": [
+     3,
+     6
+    ],
+    "speed": [
+     40,
+     65
+    ],
+    "weight": 9
+   },
    "cell": [
     100,
     45
@@ -747,6 +823,22 @@
    }
   },
   "humuhumu": {
+   "behavior": {
+    "band": [
+     0.35,
+     0.76
+    ],
+    "group": [
+     1,
+     1
+    ],
+    "speed": [
+     28,
+     42
+    ],
+    "terr": 0.9,
+    "weight": 9
+   },
    "cell": [
     115,
     63
@@ -829,6 +921,23 @@
    }
   },
   "mandarin_fish": {
+   "behavior": {
+    "band": [
+     0.45,
+     0.78
+    ],
+    "bottom": true,
+    "group": [
+     1,
+     1
+    ],
+    "night": true,
+    "speed": [
+     20,
+     32
+    ],
+    "weight": 8
+   },
    "cell": [
     80,
     57
@@ -962,6 +1071,21 @@
    }
   },
   "moorish_idol": {
+   "behavior": {
+    "band": [
+     0.15,
+     0.62
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "speed": [
+     30,
+     45
+    ],
+    "weight": 9
+   },
    "cell": [
     140,
     117
@@ -1138,6 +1262,21 @@
    }
   },
   "pacific_blue_tang": {
+   "behavior": {
+    "band": [
+     0.15,
+     0.66
+    ],
+    "group": [
+     2,
+     4
+    ],
+    "speed": [
+     38,
+     58
+    ],
+    "weight": 11
+   },
    "cell": [
     110,
     62
@@ -1213,6 +1352,21 @@
    }
   },
   "parrotfish": {
+   "behavior": {
+    "band": [
+     0.3,
+     0.78
+    ],
+    "group": [
+     1,
+     1
+    ],
+    "speed": [
+     36,
+     52
+    ],
+    "weight": 9
+   },
    "cell": [
     150,
     70
@@ -1294,6 +1448,21 @@
    }
   },
   "pink_maomao": {
+   "behavior": {
+    "band": [
+     0.12,
+     0.6
+    ],
+    "group": [
+     3,
+     6
+    ],
+    "speed": [
+     42,
+     66
+    ],
+    "weight": 8
+   },
    "cell": [
     110,
     48
@@ -1617,6 +1786,22 @@
    }
   },
   "saddle_wrasse": {
+   "behavior": {
+    "band": [
+     0.28,
+     0.82
+    ],
+    "bottom": true,
+    "group": [
+     1,
+     1
+    ],
+    "speed": [
+     70,
+     100
+    ],
+    "weight": 9
+   },
    "cell": [
     130,
     46
@@ -1801,6 +1986,24 @@
    }
   },
   "stripebelly_puffer": {
+   "behavior": {
+    "band": [
+     0.55,
+     0.84
+    ],
+    "bottom": true,
+    "group": [
+     1,
+     1
+    ],
+    "name": "puffer",
+    "night": true,
+    "speed": [
+     20,
+     32
+    ],
+    "weight": 7
+   },
    "cell": [
     120,
     60

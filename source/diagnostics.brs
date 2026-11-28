@@ -43,13 +43,22 @@ sub logDiagnostics(ctx as object, nowS as float, reason as string)
     nDash = 0
     nRest = 0
     nNoct = 0
+    nPitched = 0
     for each f in ctx.fish
         if f.fear > 0.1 then nScared = nScared + 1
         if f.dashT > 0 then nDash = nDash + 1
         if f.resting then nRest = nRest + 1
         if f.nocturnal then nNoct = nNoct + 1
+        isPitched = false
+        if f.pitchState <> invalid then
+            if f.pitchState <> 0 then isPitched = true
+        end if
+        if f.pitch <> invalid then isPitched = true
+        if isPitched then nPitched = nPitched + 1
     end for
-    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim()
+    nWeaves = 0
+    if ctx.weaves <> invalid then nWeaves = ctx.weaves
+    line = line + " dashes=" + stri(ctx.dashes).trim() + " dashing=" + stri(nDash).trim() + " scared=" + stri(nScared).trim() + " calm=" + stri(nRest).trim() + " nightfish=" + stri(nNoct).trim() + " flips=" + stri(ctx.flips).trim() + " weaves=" + stri(nWeaves).trim() + " pitched=" + stri(nPitched).trim()
     ' draws/frame: compositor sprites (fish + their shadows + bubbles +
     ' particles + scenery + clock) plus the opaque background blit
     nShadow = 0

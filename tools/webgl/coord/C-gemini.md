@@ -81,3 +81,11 @@ ear (+8 * scale) vs mid (-6 * scale) shadows across the sand floor.
 ear <-> mid <-> far solo reef weaving at 	urn2 midpoint.
 - **3-Tier Depth-Parallax Marine Snow (source/environment.brs)**: added syncPlanktonDepthTiers(ctx) assigning far (z=4, 0.55x), mid (z=17, 1.0x), and near (z=45, 1.55x) depth parallax across marine snow motes at zero extra bitmap RAM.
 - **BAKE-05 Behavioral Emit (10 species)**: extended ish_manifest.json, manifest_emit.py, manifest_check.py (C9), and source/fish_catalog.brs to emit 7 butterflyfish & angelfish species alongside the 3 tangs.
+
+## 2026-11-27 22:49 — Batch 17 complete & pushed to main
+
+- **BAKE-05 Behavioral Emit Complete (23/23 catalog species)**: added authoritative behavior blocks for all remaining 13 catalog species in 	ools/fish-3d/fish_manifest.json, emitted clean BRS_GEN blocks into source/fish_catalog.brs, and verified manifest_emit.py --check + manifest_check.py C9 across all 23 species (cleaner_wrasse stays 
+untime_special per C7).
+- **2.5D Grazing Nose-Down Pitch + Far-Weave Corridor Guard (source/fish_behavior.brs)**: engages 15 deg nose-down tilt during phase-1 reef grazing via scratch 
+oBitmap, clamps far-woven fish to y <= 0.62 * H - 0.5 * h, and tracks ctx.weaves + .pitchState.
+- **2.5D Telemetry (source/diagnostics.brs)**: logs weaves=<n> pitched=<m> in periodic console diagnostics.

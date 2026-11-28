@@ -473,6 +473,20 @@ sub stepTurn2(ctx as object, f as object, dt as float)
             if sc <= 0.0 then sc = 1.0
             f.animK = 1.0 / (55.0 * sc * bk.speed)
             f.schoolKey = f.artKey + "|" + stri(targetBucket).trim()
+            ' Post-weave corridor guard: when weaving into far (b=2), gently clamp Y into visible corridor
+            if targetBucket = 2 then
+                maxFarY = ctx.H * 0.62 - f.h * 0.5
+                if f.y > maxFarY then
+                    f.y = maxFarY
+                    if f.vy > 0.0 then f.vy = 0.0
+                end if
+            end if
+            ' Track completed weaves on context for diagnostics telemetry
+            if ctx.weaves = invalid then
+                ctx.weaves = 1
+            else
+                ctx.weaves = ctx.weaves + 1
+            end if
             ' Clear scratch pitch bitmaps so there are zero stale bitmaps
             f.pitchBm = invalid
             f.pitchReg = invalid
@@ -488,7 +502,8 @@ sub stepTurn2(ctx as object, f as object, dt as float)
 end sub
 
 
-' Subtle 2-rung climb/dive pitch rotation during non-turning cruise (2.5D pitch).
+' Subtle 2-rung climb/dive pitch rotation during non-turning cruise (2.5D pitch),
+' and 15° nose-down tilt during reef grazing.
 ' Rotates cruise swim frames via roBitmap.DrawRotatedObject into a compact scratch bitmap.
 sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     if f = invalid or f.sprite = invalid then return
@@ -506,39 +521,72 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
             f.pitch = invalid
             f.frame = -99
         end if
+        f.pitchState = 0
         return
     end if
 
-    a = Abs(f.smoothVy)
-    b = f.vx * f.face
-    if b < 0.5 then b = 0.5
-    deg = Atn(a / b) * 57.29577951308232
+    isGrazing = false
+    if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
+    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
 
     p = f.pitch
-    if p = invalid then
-        ' Hysteresis: engage when Abs(deg) > 8.0 and fish has forward cruise speed
-        if deg <= 8.0 then return
-        if spd < f.cruise * 0.35 then return
-        dir = 1
-        if f.smoothVy < 0 then dir = -1
-        rung = 8.0
-        if deg > 16.0 then rung = 15.0
-        f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0 }
-        p = f.pitch
+    if isGrazing then
+        ' Grazing nose-down tilt: 15° nose-down relative to f.face
+        if p = invalid then
+            f.pitch = { dir: 1, deg: 15.0, rung: 15.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: true }
+            p = f.pitch
+        else
+            p.dir = 1
+            p.deg = 15.0
+            p.rung = 15.0
+            p.grazing = true
+        end if
     else
-        ' Hysteresis: release when Abs(deg) < 6.0 or fish stops
-        if deg < 6.0 or spd < f.cruise * 0.18 then
+        if p <> invalid and p.grazing = true then
+            ' Release grazing tilt cleanly back to level cruise
             f.pitch = invalid
             f.frame = -99
-            return
+            p = invalid
         end if
-        dir = 1
-        if f.smoothVy < 0 then dir = -1
-        p.dir = dir
-        p.deg = deg
-        rung = 8.0
-        if deg > 16.0 then rung = 15.0
-        p.rung = rung
+
+        a = Abs(f.smoothVy)
+        b = f.vx * f.face
+        if b < 0.5 then b = 0.5
+        deg = Atn(a / b) * 57.29577951308232
+
+        if p = invalid then
+            ' Hysteresis: engage when Abs(deg) > 8.0 and fish has forward cruise speed
+            if deg <= 8.0 then
+                f.pitchState = 0
+                return
+            end if
+            if spd < f.cruise * 0.35 then
+                f.pitchState = 0
+                return
+            end if
+            dir = 1
+            if f.smoothVy < 0 then dir = -1
+            rung = 8.0
+            if deg > 16.0 then rung = 15.0
+            f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: false }
+            p = f.pitch
+        else
+            ' Hysteresis: release when Abs(deg) < 6.0 or fish stops
+            if deg < 6.0 or spd < f.cruise * 0.18 then
+                f.pitch = invalid
+                f.pitchState = 0
+                f.frame = -99
+                return
+            end if
+            dir = 1
+            if f.smoothVy < 0 then dir = -1
+            p.dir = dir
+            p.deg = deg
+            rung = 8.0
+            if deg > 16.0 then rung = 15.0
+            p.rung = rung
+            p.grazing = false
+        end if
     end if
 
     ' Pitch is active: render 2-rung (±8° or ±15°) rotated frame into scratch roBitmap
@@ -546,6 +594,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     fk = (fi + 1) * f.face
     if fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and f.pitchReg <> invalid then
         f.frame = fk
+        f.pitchState = 1
         return
     end if
 
@@ -556,6 +605,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
         f.pitchBm = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
         if f.pitchBm = invalid then
             f.pitch = invalid
+            f.pitchState = 0
             return
         end if
         f.pitchReg = CreateObject("roRegion", f.pitchBm, 0, 0, pw, ph)
@@ -565,7 +615,10 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     end if
 
     bkArt = targetBucketArt(f, f.bucket)
-    if bkArt = invalid then return
+    if bkArt = invalid then
+        f.pitchState = 0
+        return
+    end if
     srcReg = invalid
     if f.face = 1 then
         if bkArt.right <> invalid and fi >= 0 and fi < bkArt.right.count() then
@@ -576,9 +629,12 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
             srcReg = bkArt.left[fi]
         end if
     end if
-    if srcReg = invalid then return
+    if srcReg = invalid then
+        f.pitchState = 0
+        return
+    end if
 
-    ' 2-rung pitch: ±8° for 8° < |deg| <= 16°, ±15° for |deg| > 16°
+    ' 2-rung pitch: ±8° for 8° < |deg| <= 16°, ±15° for |deg| > 16° (or 15° grazing nose-down)
     ' Climbing (smoothVy < 0): right -> -rung (head up), left -> +rung (head up)
     ' Diving (smoothVy > 0): right -> +rung (head down), left -> -rung (head down)
     pitchDeg = p.dir * f.face * p.rung
@@ -593,6 +649,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     p.lastFi = fi
     p.lastFace = f.face
     p.lastRung = p.rung
+    f.pitchState = 1
 end sub
 
 ' Partial-yaw pose selection (FISH-MOVE-02 clause 4). A NEAR fish whose
@@ -925,10 +982,13 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
                 t.phase = 1
                 t.t = 0.0
                 t.dur = 2.4 + Rnd(0) * 2.2
+                f.grazeT = t.dur
             else if t.t > 14.0 then
+                f.grazeT = 0.0
                 endTask(ctx, f)
             end if
         else
+            f.grazeT = t.dur - t.t
             ' peck: a quick nose-first dip (forward + down, a tail flick from the
             ' burst of speed), then ease back; the dip is what reads as a tilt
             ph = t.t * 1.15
@@ -945,6 +1005,7 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
             f.tkr = 4.0
             if t.t > t.dur then
                 ctx.grazes = ctx.grazes + 1
+                f.grazeT = 0.0
                 if f.art.cat.file = "parrotfish" then spawnPuff(ctx, s.x, s.y, f.sprite.GetZ() + 1)
                 endTask(ctx, f)
             end if
