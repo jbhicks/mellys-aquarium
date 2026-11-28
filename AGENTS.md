@@ -113,6 +113,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   architecture, lowering a gate, changing runtime behavior, or deploying to
   hardware requires orchestrator approval. Unresolved/inconclusive evidence is
   a blocker, never a silent green.
+- **Decomposition law for non-root children (2026-11-28):** a task may only be
+  dispatched to a smaller/remote model when a weak brain cannot mess it up — a
+  mechanically checkable acceptance command with expected literal output, all design
+  decisions pre-solved, exact strings and paths quoted, a named return format, and no
+  "or/pick/consider/decide" left in the brief. Two materially different failures means
+  stop and report, not a third attempt. Full table: `~/opencode-plugins/AGENTS.md`.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
