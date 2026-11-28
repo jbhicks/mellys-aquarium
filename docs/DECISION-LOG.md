@@ -6095,3 +6095,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   scenery bytes — the identity-MATCH witness is against THIS zip, so the hub's
   DEPLOYED_SHA moves to `817156aa…` (build = HEAD `bdb7035`), per the
   witnessed-deploy law.
+
+## 2026-11-27 — LIB-01 manifest/tier measurement gate PASS
+
+- **Command evidence.** `lib_manifest_build.py --selftest` printed ALL CONTROLS
+  PASSED (baseline plus tampered-SHA and budget-overflow negatives); the current
+  build wrote 24 species / 155 assets to `/tmp/opencode/lib_manifest.json` and
+  validated with zero missing, zero-byte, or SHA-256 errors.
+- **Measured tiers.** 7 low (<2.0 MiB), 14 medium (2.0–3.5 MiB), 3 high
+  (>3.5 MiB). Worst-case top-7 active roster = 28,711,842 B (27.38 MiB) against
+  the 40 MiB budget: 31.5% headroom. Scenery + creatures + top-7 steady state =
+  34.44 MiB.
+- **Decision.** The measurement blocker is cleared. LIB-02 and FISH-MOVE-04 may
+  plan against this frozen evidence; runtime tier selection is still
+  implementation work, not a completed runtime feature. Evidence remains in
+  `/tmp/opencode/` until deliberately promoted.

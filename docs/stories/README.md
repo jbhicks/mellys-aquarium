@@ -91,8 +91,8 @@ change both in the same commit.
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
-| LIB-01 | M4 | Active — manifest builder + RAM-budget gate + cross-platform film runners landed 2026-11-27 (`08554ee`, `3c460dd`, `f313eb4`); measurements remain (RAM-tiered selection numbers on the fleet) | — | Versioned art manifest and RAM-tiered selection |
-| LIB-02 | M4 | Blocked by LIB-01 | — | Resumable downloader with verified built-in fallback |
+| LIB-01 | M4 | Active — measurement gate PASSED 2026-11-27: 24 species / 155 assets, 7 low / 14 med / 3 high, top-7 27.38 MiB vs 40 MiB (31.5% headroom); runtime tier selection remains | — | Versioned art manifest and RAM-tiered selection |
+| LIB-02 | M4 | Ready to plan — LIB-01 measurement blocker cleared 2026-11-27 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |

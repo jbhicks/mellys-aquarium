@@ -6,16 +6,17 @@ never requires a large download to boot.
 
 ## LIB-01 — Versioned art manifest and RAM-tiered selection
 
-**Priority/status:** M4 / Blocked until representative swim, turn, scenery, and
-depth variants exist to measure. FOUNDATION PARTIALLY SHIPPED 2026-11-20:
-`tools/fish-3d/fish_manifest.json` (FISH-ART-01 slices 1-3) already carries
-schema, species IDs, paths, cell/pose counts, and SHA-256 for every fish file,
-with drift gates C1-C6 in check_all; scenery/depth variants and measured device
-data remain the missing inputs for the tier clauses. STATUS READ 2026-11-20:
-manifest also carries direction (sheet keys) and provenance identity; final
-gap inventory = scenery entries, depth/light/gait tags, anchors, decoded-bytes,
-device-measured tiers + transient peaks (DECISION-LOG 2026-11-20). Blocker
-unchanged.
+**Priority/status:** M4 / Active — MEASUREMENT GATE PASSED 2026-11-27.
+FOUNDATION SHIPPED: `tools/webgl/pilot/lib_manifest_build.py`, RAM-budget gate,
+and cross-platform probes landed (`f313eb4`, `3c460dd`, `08554ee`). The current
+manifest build validates 24 species / 155 assets with zero missing, zero-byte,
+or SHA-256 mismatches. Tiers: 7 low / 14 medium / 3 high. Worst-case top-7
+active roster = 28,711,842 B (27.38 MiB) against the 40 MiB budget, 31.5%
+headroom; steady-state scenery + creatures + top-7 = 34.44 MiB. Evidence:
+`/tmp/opencode/lib_manifest.json`, `/tmp/opencode/lib01-selftest.log` (ALL
+CONTROLS PASSED, including tampered-SHA and overflow negatives). Runtime tier
+selection remains implementation work; LIB-02 and FISH-MOVE-04 are no longer
+blocked on missing measurements.
 
 ### Implementation shape
 
@@ -49,7 +50,8 @@ checksum mismatch selects a known-good fallback rather than failing the tank.
 
 ## LIB-02 — Resumable downloader with verified built-in fallback
 
-**Priority/status:** M4 / Blocked by LIB-01.
+**Priority/status:** M4 / Ready to plan — LIB-01 manifest/tier measurement gate
+passed 2026-11-27; downloader implementation remains.
 
 ### Implementation shape
 
