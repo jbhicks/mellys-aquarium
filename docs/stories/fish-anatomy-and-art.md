@@ -669,3 +669,105 @@ defect: a single correctly placed eye darkened by a band crossing it.
 Eye pupil and ring remain readable at Roku display size; no dark band crosses
 the eye; species pigment elsewhere is unchanged. `pilot/fish_gate.py` green and
 the fleet legend shows the repaired species against source photos.
+
+## FISH-ART-09 — flame_angel caudal fin reads as a brown blob
+
+**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+
+### Viewer story
+
+The flame angelfish's tail should read as the photo's orange translucent
+fan; on screen the caudal end is a detached tan/brown amorphous blob.
+
+### Root cause (measured, read-only audit 2026-11-28)
+
+NOT clipping, NOT animation. `flame_angel` is a direct-2D photo species
+(no GLB exists): `tools/fish-photo/src/flame_angel_maerz.jpg` (CC BY 2.0,
+Andreas März) + matte polygons `tools/fish-photo/src/flame_angel_maerz.polys.json`
+→ cutout `tools/fish-photo/cut/flame_angel.png` (2588x1337, 60.8% opaque).
+Matte polygon #2 (src x 184–733) keeps rubble rock inside the fin
+silhouette because the live fin is translucent over rock: the tail-zone
+cutout is 82% opaque with mean RGB (128,90,62), matching the source region
+(125,92,60) byte-faithfully — so the bake is innocent; downsampling to the
+105x85 swim cell turns the fin+rock mix into the blob (swim mean tail RGB
+(138,83,74)). An identical blob at zero motion in the turn/turn2 poses
+rules out a gait artifact.
+
+Why the gates missed it: `tools/webgl/pilot/turn2_check.py` tone 0.969 and
+the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
+— a gate that grades against a defect cannot catch it. DECISION-LOG
+2026-11-19 even recorded the brownish tail as "honest to the ref".
+
+### Tasks
+
+- [ ] Re-trace polygon #2 tight to the fin silhouette (drop the rock;
+      accept holes or flat-fill them with sampled fin orange).
+- [ ] Re-cut via `tools/fish-photo/cutout_subject.py --poly`; re-bake via
+      `tools/fish-photo/swim.py --turn2 flame_angel`; regenerate the fleet
+      legend. No shader, no manifest change.
+- [ ] Files: `flame_angel_maerz.polys.json`, `cutout_subject.py`,
+      `cut/flame_angel.png`, `swim.py` (TAIL style ~L125), and
+      `images/fish/{flame_angel,turn_flame_angel,turn2_flame_angel}_{r,l}.png`.
+
+### Gate note
+
+After the re-bake: `tools/webgl/pilot/fish_gate.py` six stages + legend
+comparison against the source photo.
+
+## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
+
+**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+
+### Viewer story
+
+Head-on, every species must read as having two eyes with a visible eye
+line, not a fused dark band or an eyeless head (the queen "cyclops/
+goggles" defect class, now fixed for queen by `queen_angelfish_v4`, is
+latent fleet-wide).
+
+### Root cause (measured, read-only audit 2026-11-28)
+
+All listed species currently PASS every shipped gate
+(`tools/webgl/pilot/v1_parity_gate.json`, `turn2_art_gate.json` fails=[],
+`identity_mark_gate.json`) — there is NO head-on eye-readability gate.
+The only probe that exists is the queen-only ad-hoc head-on 6x eye-line
+pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
+
+### Tasks
+
+- [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
+      eye-band segmentation, two-segment read, bright gap between them), wired next to
+      `snout_profile_gate.py` in the `tools/webgl/pilot/fish_gate.py` six-stage list.
+- [ ] yellow_tang — 3D loft, eye-region texture: the photo-skin UV smears the eye into a
+      mouth band (film id S2byellow, `build/gltf/yellow_tang_t01c1{,_webgl}.glb` +
+      `build/skins/yellow_tang_t01c1_skin.png`) → eye-region repaint on the skin + re-film.
+- [ ] convict_tang — 3D loft, pigment/contrast: the sheet stage desaturates thin faces (ink
+      0.79→0.82 saga, review card tang-s2c; `convict_tang_t01c1_thk{,_webgl}.glb` +
+      `_skin.png`) → bounded dark-ink/eye-band restore warp pass.
+- [ ] achilles_tang — 3D loft (`achilles_tang_t04.glb`, VERIFY-23 closed), pigment: the
+      pinned dark photo (md5 27395c91…, ink median 20) crushes the eye read on an
+      already-dark face → LOCAL eye-ring repaint only (TANG-01 case law bans global brighten).
+- [ ] moorish_idol — 3D (`moorish_idol_v3.glb`), UV mapping: the v2/v3 flat side-projection UV
+      fuses the eye ring (queen-minted law, DECISION-LOG ~L5902) → frontal UV re-anchor per
+      the `tools/fish-3d/queen_frontal_reanchor.py` / `queen_frontal_strip.py` playbook.
+- [ ] raccoon_butterfly — 3D loft but LEGACY/unattested (`tools/fish-3d/fish_manifest.json`
+      current_ids=[], last touched 65bf12d, pre-tang-face arc) → re-film from the current
+      loft through the six-stage gate, then eye-check.
+- [ ] spotfin — direct-2D (`tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg` →
+      `cut/spotfin.png`), source/retone: the dark-ink 0.55 pass (spotfin row in
+      `tools/fish-3d/fish_cfg.py`) darkens a species whose identity IS a dark eye band, and
+      no true head-on view exists → re-key with reduced dark-ink / eye-band preservation.
+- [ ] milletseed_butterfly, pyramid_butterfly — direct-2D photo cutouts
+      (`src/milletseed_butterflyfish_irvine.jpg`, `src/pyramid_butterflyfish_zerpe.jpg`):
+      the face is one photo's lateral pixels and `_l` is a mirror, so eyes smear under the
+      swim warp → higher-fidelity head crop (repaint or re-cut) on the card; no re-bake route.
+- [ ] hawaiian_sergeant — flat-render-2d: shipped art is a magenta-keyed side-profile render
+      of the AI GLB `tools/fish-3d/models/Hawaiian_Sergeant.glb`; eyes were AI-painted onto a
+      flat emission texture and never photo-verified → replace the source via the proven
+      direct-2D photo route, or repaint the eye region.
+
+### Gate note — honest limit
+
+The "do achilles/moorish legitimately have dark eyes?" reference check is
+running separately; if a species' eye is legitimately dark, the gate must
+assert an eye LINE/outline read, not brightness.

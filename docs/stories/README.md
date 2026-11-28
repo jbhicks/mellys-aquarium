@@ -70,6 +70,8 @@ change both in the same commit.
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
 | FISH-ART-07 | M1 | DONE — queen v4 promoted on `VERIFY-25` (2026-11-27), yaw-cap retired; shipped + witnessed v0.25.40, running on v0.25.41 | — | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-ART-08 | P1 | New / Ready for diagnosis | — | Eye-stripe blackening and eye anatomy preservation |
+| FISH-ART-09 | P1 | New / Ready for diagnosis | — | flame_angel caudal fin reads as a brown blob |
+| FISH-ART-10 | P1 | New / Ready for diagnosis | — | Fleet eye-readability gate and per-species face classes |
 | FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Bars re-derived on scan geometry; ±16 measured, not yet adopted | 8, 18 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
