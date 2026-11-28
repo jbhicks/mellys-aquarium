@@ -166,6 +166,25 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     else if f.fear < 0.05 and not f.leaving and f.seen and Rnd(0) < dt * 0.035 * f.curious then
         f.pauseT = 1.0 + Rnd(0) * 2.5
     end if
+
+    ' curious front-glass inspect: near-bucket curious fish briefly slow to inspect the viewer
+    if f.inspectT <> invalid and f.inspectT > 0.0 then
+        f.inspectT = f.inspectT - dt
+        if f.fear > 0.05 or f.dashT > 0 or f.turn2 <> invalid or f.turnT > 0 then
+            f.inspectT = 0.0
+        else
+            cr = cr * 0.72
+        end if
+    else if f.curious <> invalid and f.curious > 0.5 and f.bucket = 0 and not f.leaving and f.seen then
+        if f.turn2 = invalid and f.turnT <= 0 and (f.fear = invalid or f.fear < 0.05) and (f.dashT = invalid or f.dashT <= 0) then
+            if f.x > 0.25 * ctx.W and f.x < 0.75 * ctx.W then
+                if Rnd(0) < dt * 0.08 then
+                    f.inspectT = 1.5 + Rnd(0) * 1.0
+                    cr = cr * 0.72
+                end if
+            end if
+        end if
+    end if
     ' bold fish linger (slow down) while low over the reef
     if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
     if f.leaving then cr = f.cruise * 1.25
@@ -250,6 +269,13 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
                 c = f.cohesion
                 f.vx = f.vx + ((s.cx - f.x) * 0.4 * c + (s.vx - f.vx) * 0.8 * c) * dt
                 f.vy = f.vy + ((s.cy - f.y) * 0.4 * c + (s.vy - f.vy) * 0.8 * c) * dt
+                ' School vertical cohesion: gentle vertical pull toward schoolCenterY when straying
+                if f.turn2 = invalid and f.turnT <= 0 and f.schoolKey <> "" then
+                    vDiff = s.cy - f.y
+                    if Abs(vDiff) > 90.0 * sc then
+                        f.vy = f.vy + vDiff * 0.85 * dt
+                    end if
+                end if
             end if
         end if
         minD = f.w * 0.7

@@ -137,6 +137,22 @@ sub updateCaustics(ctx as object, nowS as float)
     if ctx.planktonTiers = invalid and ctx.plankton <> invalid and ctx.plankton.count() > 0 then
         syncPlanktonDepthTiers(ctx)
     end if
+    ' Subtle organic night plankton shimmer for near/mid motes during deep night
+    if ctx.lightBucket = 2 and ctx.plankton <> invalid and ctx.speckDim <> invalid and ctx.speckDim.count() > 1 then
+        for each p in ctx.plankton
+            if p.tier <> invalid and p.tier > 0 then
+                ph = p.phase
+                if ph = invalid then ph = p.ph
+                if ph = invalid then ph = 0.0
+                targetTint = 0
+                if Sin(nowS * 0.85 + ph) > 0.65 then targetTint = 1
+                if targetTint <> p.nightShimmer then
+                    p.nightShimmer = targetTint
+                    p.sprite.SetRegion(ctx.speckDim[targetTint])
+                end if
+            end if
+        end for
+    end if
     if ctx.caus = invalid then return
     ' Calm drift to 0.72x during serene twilight
     spdK = 1.0
@@ -182,6 +198,7 @@ sub syncPlanktonDepthTiers(ctx as object)
     n = ctx.plankton.count()
     for i = 0 to n - 1
         p = ctx.plankton[i]
+        p.nightShimmer = invalid
         if p.tier = invalid then
             p.baseVx = p.vx
             p.baseVy = p.vy
