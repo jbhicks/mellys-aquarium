@@ -834,6 +834,11 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
         f.pitchState = 0
         return false
     end if
+    ' FISH-MOVE-07: a fresh roRegion defaults to ScaleMode 0 (nearest-neighbour
+    ' point sampling), which stair-steps ~100 px sprites rotated at 8/15 deg.
+    ' Bilinear on the PRIVATE copy only; dstBm is cleared fully transparent
+    ' (&H00000000) each bake, so filtered edges blend to alpha 0, no dark fringe.
+    tmpReg.SetScaleMode(1)
     tmpReg.SetPreTranslation(-int(f.w / 2), -int(f.h / 2))
 
     ' Draw into the INACTIVE scratch buffer, Finish() GPU raster, then swap sprite
@@ -946,6 +951,11 @@ end sub
 ' and a speed gate both ways) so hovering fish do not chatter between cells.
 ' Pure pose layer: no velocity override, no new art (lazy turn2 sheets), and
 ' the flip/arc/flash paths release the pose and take over as usual.
+' FISH-MOVE-07 clause 2: Abs(f.vy) ALONE never latches the pose. Pure vertical
+' climb/dive is owned by updatePitchPose (tilted swim frames, live tail-beat);
+' the yaw cells fire only during a genuine heading/turn transition - a
+' coordinated school turn already counting down (a pending flip). The 18/8 deg
+' hysteresis and speed gates are unchanged for those transitions.
 sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
     updateTailCadence(ctx, f, spd)
     if f.bucket <> 0 then
@@ -957,9 +967,13 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
     b = f.vx * f.face
     if b < 0.5 then b = 0.5
     deg = Atn(a / b) * 57.29577951308232
+    ' FISH-MOVE-07: the ONLY non-vertical off-axis evidence in this velocity
+    ' model is an in-flight heading transition; a school-turn countdown is it.
+    headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0)
     p = f.pyaw
     if p = invalid then
         if deg < 18.0 then return
+        if not headingTurn then return       ' climb/dive: updatePitchPose owns it
         if spd < f.cruise * 0.35 then return
         if f.resting then return
         ta2 = turn2ArtFor(ctx, f.artKey)
@@ -973,6 +987,13 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         f.pyaw = invalid
         f.frame = -99
         print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
+        return
+    else if not headingTurn then
+        ' the heading transition is over (or the pose predates the countdown):
+        ' hand the frame back so a climbing fish tilts instead of yawing sideways
+        f.pyaw = invalid
+        f.frame = -99
+        print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why=h"
         return
     end if
     p.deg = deg

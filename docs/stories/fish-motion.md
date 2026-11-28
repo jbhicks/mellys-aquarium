@@ -586,7 +586,7 @@ head/tail lead at Roku display scale, with no rigid-card silhouette.
 
 ## FISH-MOVE-07 — Eliminate jagged/pixelly diagonal poses (`SetScaleMode(1)` bilinear pitch + `pyawPose` climb decoupling)
 
-**Priority/status:** **P0 (M1) / Ready — Filed 2026-11-28 from Roku TV witness.**
+**Priority/status:** **P0 (M1) / IMPLEMENTED 2026-11-28 — local gates green; Roku 3830R witness pending.**
 
 ### Viewer story
 

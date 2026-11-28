@@ -6161,3 +6161,10 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-28: **reject**
 - VERIFY-27 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-28 — FISH-MOVE-07 implemented: bilinear pitch and pyaw climb decoupling
+
+- **Runtime fix.** `source/fish_behavior.brs` now sets the private pitch-region copy to `SetScaleMode(1)` before every `DrawRotatedObject`, eliminating nearest-neighbor stair-stepping on `±8°` and `±15°` diagonal poses. `source/main.brs` applies the same bilinear mode to `scaledSheet()` mid/far downscale regions.
+- **Pose-routing fix.** `pyawPose` no longer latches from `Abs(f.vy)` alone. It engages only during a genuine heading/turn transition (`f.schoolTurnT > 0`) and releases when that transition ends, so pure vertical climbs/dives stay with `updatePitchPose` and keep live tail-beat animation.
+- **Gates.** Local verification passed: `check_all.py` 18/18, `turn2_check.py` PASS (22 species), `v1_parity_check.py` ALL PASS, simulator boot clean with `SetScaleMode(1)`, and a temporary extracted-law probe confirmed pure climbs no longer engage `pyawPose` while coordinated turns still do.
+- **Remaining witness.** Roku 3830R human visual acceptance is still pending; no deploy was performed.

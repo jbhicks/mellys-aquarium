@@ -172,6 +172,10 @@ function scaledSheet(src as object, frames as integer, fw as integer, fh as inte
     sy = bh / (fh * 1.0)
     for i = 0 to frames - 1
         reg = CreateObject("roRegion", src, i * fw, 0, fw, fh)
+        ' FISH-MOVE-07: default ScaleMode 0 (nearest-neighbour) stair-steps the
+        ' 0.76x/0.54x mid/far bucket downscales at load. Bilinear keeps the
+        ' silhouettes smooth; output size/format unchanged.
+        reg.SetScaleMode(1)
         bm.DrawScaledObject(i * bw, 0, sx, sy, reg, color)
     end for
     return bm
