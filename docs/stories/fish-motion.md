@@ -301,13 +301,42 @@ art switching, memory cost, and hysteresis.
 Fish approach/recede smoothly, pass through intended reef depth bands, and make
 occasional foreground passes without z-popping, resolution pumping, memory
 warnings, or a drop below the measured frame-rate target.
-## FISH-MOVE-05 — Left-facing tail beat reads backwards on the v1 fleet
+## FISH-MOVE-05 — Left-facing tail beat reads backwards (whole-strip flip reverses frame order)
 
-**Priority/status:** M1 / Done — all rig channels measured CLEAR on current
-bytes (sheet, model, screen, device cruise matrix 2026-11-21 — zero reversal
-signatures anywhere) and **TV device witness PASS 2026-11-23 (`VERIFY-01`:
-cruise + turn/dash/rest closed on Melly's Roku, `5e3e0e1`)**.
-Do NOT sign-flip the wave law.
+**Priority/status:** **P0 (M0/M1) / Ready — REOPENED 2026-11-28 (smoking-gun root cause proven byte-for-byte).**
+Earlier 2026-11-21/23 "Done" closure VOIDED: human re-reported on Roku TV 2026-11-28 ("doesn't look like it's flapping the right way when swimming left, like it's backwards"), and direct byte audit of all 24 `images/fish/<species>_{r,l}.png` pairs uncovered the exact bug + the two gate blind spots that hid it:
+
+### Root cause (measured 2026-11-28)
+
+1. **Runtime contract (`source/main.brs` L111–113, L151, L180, L2408):**
+   - `main.brs` requires `<file>_l.png` to store all 24 frames in **forward phase order `0, 1, …, 23` left-to-right**, with each cell mirrored in place (`mirrorSheet()` L151 implements per-cell mirroring).
+   - During gameplay, `f.animPh` always advances forward (`0 → 23`) in both headings, indexing `frameRegions(bm, 24, ...)` left-to-right.
+2. **Baker bug (`tools/webgl/pilot_bake.py` L333–336):**
+   - `write_r_l()` wrote `flipped = img12.transpose(Image.FLIP_LEFT_RIGHT)` on the **entire 24-cell horizontal strip** (`2640×78` px) instead of mirroring each cell in place!
+   - Flipping an entire horizontal strip mirrors each fish to face left **and reverses the frame sequence to `23, 22, …, 0`**.
+   - Playing frames `23 → 0` turns the canonical head-to-tail traveling wave `sin(2π(t − 0.80·s))` into `sin(−2π(t + 0.80·s))` — **a wave propagating tail→head (swimming backwards)**!
+3. **Exact fleet split (verified across all shipped sheets):**
+   - **18 WebGL 3D-baked swim sheets (`whole_strip_mirror=True`, `per_cell_mirror=False` — REVERSED going left):** `achilles_tang`, `anthias`, `cleaner_wrasse`, `convict_tang`, `garibaldi_damselfish`, `green_chromis`, `hawaiian_sergeant`, `humuhumu`, `mandarin_fish`, `moorish_idol`, `ornate_butterfly`, `pacific_blue_tang`, `parrotfish`, `queen_angelfish`, `raccoon_butterfly`, `saddle_wrasse`, `stripebelly_puffer`, `yellow_tang`.
+   - **6 direct-2D photo swim sheets (`per_cell_mirror=True` — CORRECT in both directions):** `clown_wrasse`, `flame_angel`, `milletseed_butterfly`, `pink_maomao`, `pyramid_butterfly`, `spotfin` (built by `tools/fish-photo/swim.py`, which flips per-cell).
+   - **Not affected:** all 22 `turn2_*_l.png` sheets (`turn2_bake.py` flips per-cell) and `images/creatures/garden_eel_l.png` (per-cell at 4 frames). *(Note: this exact whole-strip bug occurred once before in the 6-frame era and was repaired by `tools/fish-3d/fix_sheet_order.py`, then reintroduced in `pilot_bake.py`.)*
+4. **Why the gates missed it (instrument blind spots to fix in the same round):**
+   - `tools/webgl/pilot/promote.py` L38–40 (`mirror_conventions`) explicitly accepted `whole-flip: _l == FLIP_LEFT_RIGHT(entire strip)` as a valid "law" alongside `per-cell`!
+   - `tools/webgl/pilot/sheet_gait_probe.py` L25, L98–102, L166–174 derived `nose_left = area[0] > area[2]` AND STILL expected `_l` to have the **opposite** phase-lag sign from `_r` — whereas when `nose_left` is already accounted for, a forward-swimming left-facing fish must have **positive** nose→tail lag (`lag > 0`, same `+` sign as `_r`, as confirmed on all 6 `per_cell` 2D species in `sheet_wave_direction.py`: `+2 / +2` vs `-2 / +2` on 3D species)!
+   - `tools/fish-3d/rebuild/achilles_t04/bake_evidence.py` L145 checked `np.array_equal(la, np.fliplr(ra))` (whole-strip flip).
+
+### Implementation plan (lossless, zero 3D re-filming required)
+
+1. **Fix the baker (`tools/webgl/pilot_bake.py` L333–341):** Mirror each cell in place (`strip([fr.transpose(Image.FLIP_LEFT_RIGHT) for fr in frames])`) before assembling the `_l` strip for both `tag12` and `tag6`. Never call `FLIP_LEFT_RIGHT` on a multi-cell strip.
+2. **Losslessly rebuild all 18 affected `images/fish/<species>_l.png` sheets** directly from their promoted `<species>_r.png` bytes by mirroring each of the 24 cells (`fw = width // 24`) in place, preserving frame indices `0..23` and exact RGBA pixel values (zero generation loss, zero RAM/zip delta; do NOT reverse `fi` in `main.brs`, which would break the 6 already-correct 2D species).
+3. **Fix the gates so whole-strip reversal is a hard FAIL forever:**
+   - `tools/webgl/pilot/promote.py`: require `per-cell` mirror (`l[:, i*fw:(i+1)*fw] == r[:, i*fw:(i+1)*fw][:, ::-1]`) for every multi-frame sheet; convict `whole-flip` (`l == r[:, ::-1]`) loudly as reversed frame order, with a negative control in selftest.
+   - `tools/webgl/pilot/sheet_gait_probe.py` & `tools/webgl/pilot/sheet_wave_direction.py`: require `_l` and `_r` to have the **same** forward nose→tail propagation sign (and add a direct per-cell mirror parity check in `zip_verify_art.py` / `manifest_check.py`).
+   - Update `tools/fish-3d/rebuild/achilles_t04/bake_evidence.py` L145 to check per-cell mirror.
+4. **Re-emit & verify:** Run `python tools/webgl/pilot/manifest_emit.py` (updating `_l.png` SHA-256s in `tools/fish-3d/fish_manifest.json`), generate L-swimming motion GIFs / A-B witness strips, run full `tools/check_all.py --deploy` on `server` (`21/21 PASS`), and verify on Roku TV (`VERIFY` item).
+
+### Historical note (2026-11-18..23 rounds — superseded by 2026-11-28 byte proof)
+
+*(Kept for provenance of why the earlier static/xcorr rounds missed the frame-order reversal:)*
 TRANSPLANTED TO `main` 2026-11-21 from the orphaned slot-C lineage
 (`origin/live/c-qwen2`, rounds 1–3, 2026-11-18) and RE-VERIFIED on current
 production bytes the same day: `sheet_wave_direction.py` on all 23 shipped swim

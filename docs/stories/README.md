@@ -42,6 +42,7 @@ live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html
 
 | Priority | ID | Tracked in | Description | Status |
 |---|---|---|---|---|
+| **P0** | FISH-MOVE-05 | [Fish motion](fish-motion.md#fish-move-05--left-facing-tail-beat-reads-backwards-whole-strip-flip-reverses-frame-order) | **REOPENED 2026-11-28:** `pilot_bake.py` flipped the entire 24-cell strip (`FLIP_LEFT_RIGHT`), reversing frame order `23..0` on all 18 3D-baked `_l.png` swim sheets so left-swimming 3D fish play their wave tail→head. Lossless per-cell mirror rebuild + baker/gate fix scoped (zero re-filming needed) | **Ready (P0)** |
 | **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix — v4 rebuilt from the raw sculpt's own UV/texture PROMOTED on the `VERIFY-25` word; yaw-cap retired | **DONE** (shipped v0.25.40, running on witnessed v0.25.41) |
@@ -69,7 +70,7 @@ change both in the same commit.
 | FISH-MOVE-02 | M1 | Bars re-derived on scan geometry; ±16 measured, not yet adopted | 8, 18 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
 | FISH-MOVE-04 | M3 | Blocked | — | Continuous pseudo-depth and foreground passes |
-| FISH-MOVE-05 | M1 | Done (TV witness PASS 11-23, VERIFY-01) | — | Left-facing tail beat reads backwards on the v1 fleet |
+| FISH-MOVE-05 | P0 (M0/M1) | **Ready — REOPENED 2026-11-28** (`pilot_bake.py` whole-strip flip reversed `_l.png` frame order `23..0` on all 18 3D species; lossless per-cell rebuild + gate fix scoped) | — | Left-facing tail beat reads backwards (whole-strip flip reverses frame order) |
 | FISH-MOVE-06 | M1 | Prototype filmed, opt-in flag default off (`VERIFY-19`) | 19 | Curved vertebral kinematics for baked turn poses |
 | FLEET-01 | M1b | In progress (24 species live; spotfin + maomao shipped) | 12, 15 | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Done | — | Correct rock dimensions, placement, and contact |
