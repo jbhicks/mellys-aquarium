@@ -47,6 +47,7 @@ live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html
 | **P0** | ROKU-05 / ROKU-06 | [Roku runtime](roku-runtime.md) | Both halves of the 11-24 audit finding are now CLOSED in code: `turn2Art`/`turnArt` budget + eviction leak fixed, and `mid`/`far` depth-bucket water tint applied (`&HECF6FFFF` / `&HD9ECFFFF`, near untouched). Awaiting human verdicts — tint look = `VERIFY-15`, bundled deploy word = `VERIFY-14` | Packaged v0.25.37, verdicts open (no deploy) |
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix — v4 rebuilt from the raw sculpt's own UV/texture PROMOTED on the `VERIFY-25` word; yaw-cap retired | **DONE** (shipped v0.25.40, running on witnessed v0.25.41) |
+| **P1** | FISH-ART-08 | [Fish art](fish-anatomy-and-art.md#fish-art-08--eye-stripe-blackening-and-eye-anatomy-preservation) | Dark stripe crosses the eye on some species — eye reads as black, not pupil/ring on tissue; separate from closed FISH-ART-07 | **New — Ready for diagnosis** |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-geometry bars re-derived; ±16 rung measured at 1.9 px on the 110 px cell | `VERIFY-18` (adopt bars / drop ±16 / keep ±31) |
 | **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; archive remainder closed | **DONE** (shipped 2026-11-27) |
 | **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Opt-in C-bend filmed on yellow t01c1 (snout closed). Flag default off | `VERIFY-19` (bake C-bend or keep rigid) |
@@ -67,6 +68,7 @@ change both in the same commit.
 | FISH-ART-05 | M1 | Snout-closure CLOSED on yellow t01c1 (canyon 0.000); fins/skins still open | 12, 19 | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress | 3, 9 | Photo accuracy, coherent materials, and efficient sprite resolution |
 | FISH-ART-07 | M1 | DONE — queen v4 promoted on `VERIFY-25` (2026-11-27), yaw-cap retired; shipped + witnessed v0.25.40, running on v0.25.41 | — | Angelfish frontal face read: "cyclops" eye merge |
+| FISH-ART-08 | P1 | New / Ready for diagnosis | — | Eye-stripe blackening and eye anatomy preservation |
 | FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | Bars re-derived on scan geometry; ±16 measured, not yet adopted | 8, 18 | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress (step 5 closed, 6 deferred; 16 EXECUTED 11-23) | 17 | Swim-gait correctness and species-specific propulsion |
@@ -83,6 +85,7 @@ change both in the same commit.
 | REEF-06 | M2 | In progress — 06d (v0.25.31) + 06e-P (v0.25.32) shipped; floor superseded by REEF-07 in build 35 | 19 | Compose one reef, not a collage of props |
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | 19 | REEF-06 source slice: fetch + vet closed-exterior boulders |
 | REEF-07 | M2 | DEPLOYED + WITNESSED 2026-11-24 in v0.25.35 (floor 4cf87f02, 4-burrow spacing; `VERIFY-12` word) | 10 | Whole-floor seabed capture as production substrate |
+| REEF-08 | M3 | New / Ready for diagnosis | — | Plant and foliage motion quality |
 | BAKE-01 | M0 | Done | — | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |

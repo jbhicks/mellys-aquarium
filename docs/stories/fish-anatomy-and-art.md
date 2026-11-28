@@ -641,3 +641,31 @@ to end + fleet legend (eyes read as anatomy at nose-on yaw, not just broadside).
 **Acceptance:** human sees two distinct eyes on the TV during turns; legend
 frame includes a quarter-yaw crop; gate green. Art-side only — no rig law
 changes; deploy word for any resulting build stays human.
+
+## FISH-ART-08 — Eye-stripe blackening and eye anatomy preservation
+
+**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+
+**Report (human):** some fish still show a dark stripe crossing the eye area,
+making the eye read as black rather than as a distinct pupil/ring on tissue.
+
+**Distinct from closed FISH-ART-07:** that story was the queen angelfish
+nose-on "cyclops" two-eye merge, closed at the anatomical root by the v4
+rebuild (`VERIFY-25`). This is a separate fleet-wide pigment/eye-region
+defect: a single correctly placed eye darkened by a band crossing it.
+
+### Implementation shape
+
+- Audit the affected species from the current shipped sheets; compare each
+  against its own source photo.
+- Measure eye-region luma and pupil-vs-surround contrast at Roku display size
+  (same probe law as FISH-ART-07's eye-line probe).
+- Repair only the eye-region texture or UV mapping per species; do not repaint
+  whole fish (the FISH-ART-07 R1 whole-face repaint is the measured failure
+  mode to avoid).
+
+### Acceptance
+
+Eye pupil and ring remain readable at Roku display size; no dark band crosses
+the eye; species pigment elsewhere is unchanged. `pilot/fish_gate.py` green and
+the fleet legend shows the repaired species against source photos.

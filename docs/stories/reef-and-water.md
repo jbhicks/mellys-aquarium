@@ -1069,3 +1069,30 @@ both clauses; the integration methodology it proved stays as `pilot/` tooling.
 Asset is git-ignored; the scene keeps the plane until a real floor asset
 arrives and passes clause 2. The boulder-candidate pivot is reversible by
 simply not registering it in `loadReef` — no production code exists yet.
+
+## REEF-08 — Plant and foliage motion quality
+
+**Priority/status:** M3 / New — Ready for diagnosis (raised 2026-11-28).
+
+**Report (human):** foliage/plants currently look bad and the motion is very
+low-framerate.
+
+**Existing fact:** plant (sway-sheet) motion runs on a global 16-frame /
+4.8 fps clock (`images/scenery/manifest.json` `sway`, consumed by
+`swayFps()`/`drawSway()` in `source/main.brs`), with optional per-instance
+`rate`/`phase` (v0.25.19). This lane must first measure whether that clock is
+still the bottleneck or whether art/composite quality is the primary defect.
+
+### Implementation shape
+
+- Capture current plant motion strips from the running build; measure
+  effective playback fps and perceived strobe at display size.
+- Test higher frame-rate or smoother interpolation (e.g. sub-frame sampling of
+  the existing seamless loop) without increasing resident RAM.
+- Improve plant art/composite only after the motion diagnosis, so the fix is
+  aimed at the measured defect class.
+
+### Acceptance
+
+Plants sway smoothly at display size with no visible strobe or plastic look,
+while resident RAM and fps remain within the existing device budget.
