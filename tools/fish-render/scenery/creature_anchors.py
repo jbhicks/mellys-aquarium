@@ -41,6 +41,25 @@ Usage: python creature_anchors.py [--write|--check|--check-legacy|--report]
                    pre-deletion commit - the "before" record, as reef_anchors does
   --report         print the measured colony table without writing
 Exit 0 iff every checked anchor hits.
+
+CREVICE MODE (LIFE-02, generator side only, 2026-11-27). The moray is a HORIZONTAL
+crevice animal: no burrow in the sand - its home is a dark recess IN the rock. The
+generator derives those recesses from the same shipped mid_reef/fg_* alpha canvases
+the eel laws judge, and places ONE candidate moray; it writes NO promoted bytes:
+  --derive-crevice  report the measured pockets and the chosen placement; with
+                    --write, emit the pilot placement JSON under tools/webgl/pilot/
+                    and one f0/f1 composite proof under tools/webgl/shots/.
+                    Report-only exits 0 cleanly when no pocket qualifies.
+  --creatures-dir   read creature sheets from here (the LIFE-02 pilot sheet is the
+                    accepted candidate bytes in tools/webgl/pilot, never copied
+                    into images/creatures; promoted art stays the default).
+Moray laws (laws_crevice): the base sits ON the rock floor (the mouth-on-rock law -
+the exact inverse of the eel's sand law), inside a recess whose lips overhang the
+floor by >= CREVICE_DEPTH on both sides, zero higher-z coverage of the extended
+silhouette, inside the frame; facing is measured from the open-water span (ruling 3,
+tie -> +1). The crevice sheet contract (frames/fw/fh, scale 1:1 per LIFE-01, sprite
+z) lives in the CREVICE_* constants until a runtime row exists - runtime dispatch,
+images/creatures/manifest.json and creaturesEnabled() are NOT this tool's job.
 """
 import argparse
 import json
@@ -91,6 +110,30 @@ LEGACY_COMMIT = '35566f1'
 # Legacy spawn math (fish_behavior.brs @ LEGACY_COMMIT): hy = ctx.H*0.80 - fh*0.5,
 # fh = 206 * 1.22 -> the sprite TOP; the burrow mouth (cell bottom) is at 702.
 LEGACY_BASE_Y = 702.0
+
+# ------------------------------------------------------------- crevice constants
+# LIFE-02 candidate contract (2026-11-21 sheet candidate + 2026-11-27 crevice law).
+# There is NO moray creatureCatalog row yet (horizontal crevice behavior is its own
+# runtime slice), so the placement contract is pinned here from the accepted pilot
+# sheet; it must be re-derived the day a runtime row exists (the eel path then reads
+# the truth from creatureCatalog/artSetForCreature - same discipline).
+PILOT_DIR = os.path.join(ROOT, 'tools', 'webgl', 'pilot')
+CREVICE_JSON = os.path.join(PILOT_DIR, 'LIFE02-crevice-anchors.json')
+CREVICE_SHOT_DIR = os.path.join(ROOT, 'tools', 'webgl', 'shots', 'LIFE02-ANCHOR')
+CREVICE_FILE = 'moray_creature'   # accepted pilot bytes: {file}_r.png / _l.png
+CREVICE_FRAMES = 4                # f0 peek / f1,f2 extended sway pair / f3 hidden EMPTY
+CREVICE_FW = 185
+CREVICE_FH = 136
+CREVICE_SCALE = 1.0               # LIFE-01 law: creature art is 1:1 with the sheet
+CREVICE_Z = 21                    # above front_mid (17), below fg_left/right (36/37):
+                                  # the crevice dweller draws in the rock band, in
+                                  # front of mid_reef, behind the foreground rock
+CREVICE_SPAN = 90                 # lip search radius for the recess (surface closing)
+CREVICE_DEPTH = 28                # a qualifying pocket floor sits >= this far below
+                                  # the highest rock lip within CREVICE_SPAN of it
+CREVICE_MIN_WIDTH = 40            # px of contiguous pocket floor (a slit is not a home)
+CREVICE_FLOOR_COVER = 50.0        # % of the mouth window that must be rock (bedding)
+CREVICE_X_STEP = 2                # candidate resolution across a pocket floor
 
 
 # ------------------------------------------------------------------ shipped bytes
@@ -204,14 +247,16 @@ def occluder_canvas(man, z_map, creature_z, scene_dir=None):
 
 
 # --------------------------------------------------------------------- silhouette
-def silhouette(file, frames, fw, fh, scale):
+def silhouette(file, frames, fw, fh, scale, creatures_dir=None):
     """The creature's own opaque mask at runtime size, as its sway envelope.
 
     The tall frames are the worst case for occlusion/frame laws; the peek frame is a
     subset of them, the empty frame carries no pixels at all. updateCreature then
     rocks the sprite +-3 px x / +-1.5 px y, so the mask is dilated by SWAY_X/SWAY_Y.
+    `creatures_dir` defaults to the promoted art; crevice mode points it at the
+    accepted LIFE-02 pilot sheet instead (no promotion needed to measure).
     """
-    path = os.path.join(CREATURES, file + '_r.png')
+    path = os.path.join(creatures_dir or CREATURES, file + '_r.png')
     if not os.path.exists(path):
         return None
     a = np.asarray(Image.open(path).convert('RGBA'))[:, :, 3]
@@ -432,7 +477,193 @@ def derive_colony(sil, sand, rock, occl, foot, wanted=COLONY_SIZE):
     return dict(base_y=base, anchors=anchors, run=(int(x0), int(x1)))
 
 
-# ------------------------------------------------------------------------ output
+# ---------------------------------------------------------------- crevice mode
+def _top_rows(A):
+    """First opaque row per column of a rock canvas (-1 where the column has none)."""
+    top = np.full(W, -1, np.int32)
+    for c in range(W):
+        rows = np.nonzero(A[:, c] > 0.5)[0]
+        if len(rows):
+            top[c] = rows[0]
+    return top
+
+
+def _closing_min(surf, span):
+    """Highest (min row) rock surface within +-span of every column: the lip line.
+
+    Columns whose surface sits deep below this line are a recess; the closing is
+    exactly the "highest lip flanking the floor within CREVICE_SPAN" law, so a
+    pocket cannot convict itself (its own floor never raises the lip line).
+    """
+    BIG = 1e6
+    s = np.where(surf < 0, BIG, surf.astype(np.float64))
+    pad = np.concatenate([np.full(span, BIG), s, np.full(span, BIG)])
+    lip = np.minimum.reduce([pad[k:k + W] for k in range(2 * span + 1)])
+    return lip
+
+
+def crevice_pockets(rock):
+    """Dark rock recesses in the shipped alpha: contiguous floor columns that sit
+    >= CREVICE_DEPTH px below their flanking lip line, >= CREVICE_MIN_WIDTH wide.
+    Returns (pockets, surf, lip); pockets are dicts x0/x1/floor_y/dip_lip/width.
+    """
+    surf = _top_rows(rock)
+    lip = _closing_min(surf, CREVICE_SPAN)
+    dip = np.where(surf >= 0, np.where(lip >= 1e5, -1.0, surf.astype(np.float64) - lip), -1.0)
+    pockets = []
+    st = None
+    for c in range(W + 1):
+        inside = c < W and dip[c] >= CREVICE_DEPTH
+        if inside and st is None:
+            st = c
+        elif not inside and st is not None:
+            if c - st >= CREVICE_MIN_WIDTH:
+                pockets.append(dict(x0=int(st), x1=int(c - 1), width=int(c - st),
+                                    floor_y=int(surf[st:c].max()),
+                                    dip_lip=int(dip[st:c].max())))
+            st = None
+    return pockets, surf, dip
+
+
+def _sil_bottom_span(sil, left):
+    """Screen columns of the silhouette's bottom (mouth) rows, in frame coords."""
+    bot = [(a0, a1) for (yy, a0, a1) in sil['rows'] if yy >= sil['base'] - MOUTH_ROWS]
+    if not bot:
+        return None, None
+    return left + min(a0 for a0, _ in bot), left + max(a1 for _, a1 in bot)
+
+
+def laws_crevice(x, base_y, sil, rock, occl, surf, dip):
+    """Measure one candidate moray placement in the rock. (ok, reason, numbers).
+
+    The moray law set is the eel law set seen from the rock side: the base is ON
+    rock (mouth-on-rock, not sand), it sits inside a recess with both lips >=
+    CREVICE_DEPTH above the floor, NO higher-z material may cover the extended
+    silhouette (the fg rock is the whole point of a crevice - but a fully buried
+    sprite is the eel-era invisibility bug again), and the frame law is unchanged.
+    """
+    left = int(x - sil['w'] / 2.0)          # runtime does int(c.x) of the same value
+    top = int(base_y - sil['h'])
+    n = dict(left=left, top=top)
+    if left < FRAME_MARGIN or left + sil['w'] > W - FRAME_MARGIN:
+        return False, 'silhouette leaves the frame edge', n
+    if top < FRAME_MARGIN:
+        return False, 'head leaves the frame top', n
+    if base_y > H - BOTTOM_MARGIN:
+        return False, 'crevice floor leaves the frame bottom', n
+    mx0, mx1 = _sil_bottom_span(sil, left)
+    if mx0 is None or mx1 <= mx0:
+        return False, 'empty base row', n
+    if mx0 < 0 or mx1 > W:
+        return False, 'base window leaves the frame', n
+    if (surf[mx0:mx1] < 0).any():
+        return False, 'base window spans open water', n
+    my0, my1 = max(0, top + sil['base'] - MOUTH_ROWS), min(H - 1, top + sil['base'])
+    if my1 <= my0:
+        return False, 'degenerate mouth window', n
+    n['floor'] = int(base_y)
+    # mouth-on-rock: the base edge touches rock material in EVERY column (nothing
+    # hangs over air), and the crevice floor fills >= CREVICE_FLOOR_COVER of the
+    # mouth window - the base is nestled into the recess, not skimming one point.
+    # (The shipped rock floor's relief is ~3 px at the flattest seat, so the eel's
+    # "flat sand" strict-min law would convict every real pocket; coverage is the
+    # measured analogue.)
+    if rock[my1, mx0:mx1].min() < 0.5:
+        return False, 'base edge is not on rock material (crevice floor)', n
+    cover = 100.0 * (rock[my0:my1 + 1, mx0:mx1] >= 0.5).mean()
+    n['floor_cover'] = round(cover, 1)
+    if cover < CREVICE_FLOOR_COVER:
+        return False, 'base only %.0f%% bedded in the crevice floor' % cover, n
+    # recess law: the ANCHOR column sits in the recess - its flanking lips (>=
+    # CREVICE_DEPTH above the floor, inside +-CREVICE_SPAN) are what the closing
+    # measures; a base window may spill onto those lips, which is the animal
+    # plugged into its home, not a law breach.
+    if dip[x] < CREVICE_DEPTH:
+        return False, 'anchor is not inside a recess (lip under %d px)' % CREVICE_DEPTH, n
+    # occlusion + rock-behind, measured on the extended silhouette itself
+    tot = occl_px = rock_px = 0
+    for yy, a0, a1 in sil['rows']:
+        sy = top + yy
+        if sy < 0 or sy >= H:
+            continue
+        idx = np.nonzero(sil['mask'][yy, a0:a1])[0] + a0 + left
+        if not len(idx):
+            continue
+        idx = idx[(idx >= 0) & (idx < W)]
+        if not len(idx):
+            continue
+        tot += len(idx)
+        occl_px += int((occl[sy, idx] > 0.5).sum())
+        rock_px += int((rock[sy, idx] > 0.5).sum())
+    if not tot:
+        return False, 'silhouette has no in-frame pixels', n
+    n['px'] = tot
+    n['occl'] = 100.0 * occl_px / tot
+    n['behind'] = 100.0 * rock_px / tot
+    n['dip'] = int(dip[x])
+    if occl_px:
+        return False, 'hidden by higher-z material (%.1f%% of the body)' % n['occl'], n
+    return True, ('on crevice floor, recessed %d px, reef behind %.1f%%'
+                   % (n['dip'], n['behind'])), n
+
+
+def facing_for_crevice(x, base_y, sil, rock):
+    """Ruling 3 again, sideways: the moray faces the OPEN-WATER span of its crevice.
+    Rock columns flank a recess; the side with the longer transparent run at head
+    height is where the animal can lean out. Tie faces right (the canonical `_r`).
+    """
+    half = int(sil['w'] / 2.0)
+    rows = [int(base_y - sil['h'] * f) for f in (0.25, 0.5)]
+    spans = [0, 0]                             # [left, right] open-water px
+    for row in rows:
+        row = max(0, min(H - 1, row))
+        for i, (c0, step) in enumerate(((x - half - 2, -1), (x + half + 2, 1))):
+            c, run = c0, 0
+            while 0 <= c < W and rock[row, c] < 0.5:
+                run += 1
+                c += step
+            spans[i] += run
+    return -1 if spans[0] > spans[1] * 1.15 else 1
+
+
+def derive_crevice(sil, rock, occl, surf, dip, pockets):
+    """Pick the pocket with the deepest recess that passes the laws, and one anchor
+    per pocket (the survivor closest to pocket centre - the animal sits in the
+    middle of its home, not on its edge). Returns (pocket, anchor) or (None, None).
+    """
+    best = None
+    for p in pockets:
+        survivors = []
+        for x in range(p['x0'], p['x1'] + 1, CREVICE_X_STEP):
+            mx0, mx1 = _sil_bottom_span(sil, int(x - sil['w'] / 2.0))
+            if mx0 is None or mx0 < 0 or mx1 > W:
+                continue                       # frame law measures this too
+            if (surf[mx0:mx1] < 0).any():
+                continue                       # base window spans open water
+            # Seat the envelope's lowest body row on the floor: the sheet cell's
+            # last (sil['h'] - sil['base']) rows are the film rig's empty margin,
+            # so the ANCHOR y (cell bottom) sits that far below the floor line.
+            base_y = int(surf[mx0:mx1].max()) + (sil['h'] - sil['base'])
+            good, why, n = laws_crevice(int(x), base_y, sil, rock, occl, surf, dip)
+            if good:
+                survivors.append((int(x), base_y, n, why))
+        if not survivors:
+            continue
+        mid = (p['x0'] + p['x1']) / 2.0
+        x, base_y, n, why = min(survivors, key=lambda s: (abs(s[0] - mid), -s[2]['dip']))
+        p = dict(p, hits=len(survivors))
+        if best is None or (n['dip'], p['width']) > (best[2]['dip'], best[0]['width']):
+            best = (p, dict(x=float(x), y=float(base_y), behind=round(n['behind'], 1),
+                            occl=round(n['occl'], 1), dip=n['dip'], hits=len(survivors),
+                            why=why), n)
+    if best is None:
+        return None, None
+    p, an, _ = best
+    an['facing'] = facing_for_crevice(int(an['x']), int(an['y']), sil, rock)
+    return p, an
+
+
+# --------------------------------------------------------------------- output
 def legacy_holes():
     """The hand-listed table from the pinned pre-deletion commit (the 'before')."""
     try:
@@ -508,14 +739,159 @@ def check(man, label, sil, sand, rock, occl, foot, row):
     return bad
 
 
+# ----------------------------------------------------------------- crevice proof
+def crevice_manifest(pocket, an):
+    return {
+        "generated_by": "tools/fish-render/scenery/creature_anchors.py --derive-crevice --write",
+        "law": ("moray base rests ON shipped rock material (union mid_reef + fg alpha) "
+                "inside a recess whose flanking lips overhang the floor by >= %d px within "
+                "+-%d px; zero higher-z (scene z > %d) coverage of the extended silhouette; "
+                "silhouette inside the frame; facing measured from the open-water span at "
+                "head height. Pilot-only candidate data - the promoted "
+                "images/creatures/manifest.json and the runtime are NOT touched."
+                % (CREVICE_DEPTH, CREVICE_SPAN, CREVICE_Z)),
+        "screen": [W, H],
+        "sheet": {"file": CREVICE_FILE, "frames": CREVICE_FRAMES, "fw": CREVICE_FW,
+                  "fh": CREVICE_FH, "scale": CREVICE_SCALE,
+                  "note": "accepted LIFE-02 pilot bytes (%s), 1:1 per the LIFE-01 law" % PILOT_DIR},
+        "sprite_z": CREVICE_Z,
+        "pocket": {"x0": pocket['x0'], "x1": pocket['x1'], "width_px": pocket['width'],
+                   "floor_y": pocket['floor_y'], "recess_depth_px": pocket['dip_lip'],
+                   "law_passing_positions": pocket['hits']},
+        "anchor": {"x": an['x'], "y": an['y'], "facing": an['facing'],
+                   "recess_dip_px": an['dip'], "reef_behind_pct": an['behind'],
+                   "fg_occlusion_pct": an['occl'],
+                   "note": "x is the sprite centre, y the sprite bottom (base on the "
+                           "crevice floor); facing -1 loads the _l sheet, +1 the _r sheet"},
+        "proof": "tools/webgl/shots/LIFE02-ANCHOR/moray-crevice-f0f1.png",
+    }
+
+
+def crevice_proof(sheet_path, an, scene_dir, out_path):
+    """One composite f0/f1 over the shipped scenery frame at the derived anchor.
+
+    Stacked the way the channel compositor orders it: bg_reef/sand_floor/mid_reef
+    (z <= sprite z), the moray, then the fg rock (z > it) painted OVER - the proof
+    shows both that the head clears the foreground rock and how the recess reads.
+    """
+    from PIL import ImageDraw, ImageFont
+    man = scene_manifest(scene_dir=scene_dir)
+    back = [nm for nm in ('bg_reef', 'sand_floor', 'mid_reef') if nm in man['layers']]
+    front = [nm for nm in ('fg_left', 'fg_right') if nm in man['layers']]
+
+    def paste_layer(img, nm):
+        L = man['layers'][nm]
+        path = os.path.join(scene_dir or SCENE, L['file'])
+        if not os.path.exists(path):
+            path = os.path.join(SCENE, L['file'])
+        img.alpha_composite(Image.open(path).convert('RGBA'), (int(L['x']), int(L['y'])))
+
+    def stack():
+        img = Image.new('RGBA', (W, H), (8, 40, 60, 255))
+        for nm in back:
+            paste_layer(img, nm)
+        return img
+
+    sheet = Image.open(sheet_path).convert('RGBA')
+    left = int(an['x'] - CREVICE_FW / 2.0)
+    top = int(an['y'] - CREVICE_FH)
+    try:
+        font = ImageFont.load_default()
+    except OSError:
+        font = None
+    panels = []
+    for fi, tag in ((0, 'f0 peek'), (1, 'f1 extended')):
+        img = stack()
+        cell = sheet.crop((fi * CREVICE_FW, 0, (fi + 1) * CREVICE_FW, CREVICE_FH))
+        img.alpha_composite(cell, (left, top))
+        for nm in front:
+            paste_layer(img, nm)
+        d = ImageDraw.Draw(img)
+        d.line((an['x'] - 8, an['y'], an['x'] + 8, an['y']), fill=(255, 220, 0, 255), width=2)
+        d.line((an['x'], an['y'] - 8, an['x'], an['y'] + 8), fill=(255, 220, 0, 255), width=2)
+        d.text((left, top - 10), 'LIFE-02 moray %s  anchor (%d,%d) facing %+d'
+               % (tag, an['x'], an['y'], an['facing']), fill=(255, 255, 255, 255), font=font)
+        panels.append(img)
+    out = Image.new('RGBA', (W * 2 + 4, H), (0, 0, 0, 255))
+    out.alpha_composite(panels[0], (0, 0))
+    out.alpha_composite(panels[1], (W + 4, 0))
+    if not os.path.exists(os.path.dirname(out_path)):
+        os.makedirs(os.path.dirname(out_path))
+    out.save(out_path)
+
+
+# ------------------------------------------------------------------ crevice mode
+def crevice_mode(a):
+    cdir = a.creatures_dir or PILOT_DIR
+    sil = silhouette(CREVICE_FILE, CREVICE_FRAMES, CREVICE_FW, CREVICE_FH, CREVICE_SCALE,
+                     creatures_dir=cdir)
+    if sil is None:
+        print('crevice sheet missing or mismatched: %s/%s_r.png (%d frames x %dx%d)'
+              % (cdir, CREVICE_FILE, CREVICE_FRAMES, CREVICE_FW, CREVICE_FH))
+        return 1
+    man_scene = scene_manifest(scene_dir=a.scenery_dir)
+    occl = occluder_canvas(man_scene, scene_z(), CREVICE_Z, scene_dir=a.scenery_dir)
+    rock = np.maximum(layer_alpha(['mid_reef'], scene_dir=a.scenery_dir),
+                      layer_alpha([nm for nm in ('fg_left', 'fg_right')
+                                   if nm in man_scene['layers']], scene_dir=a.scenery_dir))
+    print('crevice moray: runtime cell %dx%d at scale %.2f (1:1, pilot contract), envelope '
+          '%d rows, sprite z=%d; higher-z occluders cover %d px'
+          % (CREVICE_FW, CREVICE_FH, CREVICE_SCALE, len(sil['rows']), CREVICE_Z,
+             int((occl > 0.5).sum())))
+    pockets, surf, dip = crevice_pockets(rock)
+    if not pockets:
+        print('no qualifying crevice in the shipped rock alpha (depth >= %d px within '
+              '+-%d px, floor >= %d px) - nothing to report'
+              % (CREVICE_DEPTH, CREVICE_SPAN, CREVICE_MIN_WIDTH))
+        return 0
+    print('crevice pockets in shipped mid_reef+fg alpha (lip depth >= %d px, floor '
+          'width >= %d px):' % (CREVICE_DEPTH, CREVICE_MIN_WIDTH))
+    for p in pockets:
+        print('  x %4d..%4d  width %3d px  floor y %3d  recess depth %3d px'
+              % (p['x0'], p['x1'], p['width'], p['floor_y'], p['dip_lip']))
+    pocket, an = derive_crevice(sil, rock, occl, surf, dip, pockets)
+    if pocket is None:
+        print('no pocket passes the moray laws - nothing to write')
+        return 0
+    print('CHOSEN pocket x %d..%d (depth %d px, %d law-passing positions): base (%d,%d) '
+          'facing %+d  %s' % (pocket['x0'], pocket['x1'], pocket['dip_lip'], pocket['hits'],
+                              an['x'], an['y'], an['facing'], an['why']))
+    if not a.write:
+        print('report-only: add --write for the pilot JSON + composite proof')
+        return 0
+    with open(CREVICE_JSON, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(crevice_manifest(pocket, an), f, indent=1)
+        f.write('\n')
+    print('wrote', os.path.relpath(CREVICE_JSON, ROOT))
+    sheet_path = os.path.join(cdir, '%s_%s.png' % (CREVICE_FILE, 'l' if an['facing'] < 0 else 'r'))
+    proof = os.path.join(CREVICE_SHOT_DIR, 'moray-crevice-f0f1.png')
+    crevice_proof(sheet_path, an, a.scenery_dir, proof)
+    print('wrote', os.path.relpath(proof, ROOT))
+    g = json.load(open(CREVICE_JSON))
+    aa = g['anchor']
+    good, why, _ = laws_crevice(int(aa['x']), int(aa['y']), sil, rock, occl, surf, dip)
+    print('re-check of written anchor (%d,%d): %s' % (aa['x'], aa['y'], 'HIT ' + why if good
+                                                      else 'MISS ' + why))
+    return 0 if good else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--check-legacy', action='store_true')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--report', action='store_true', help='print the measured colony table')
+    ap.add_argument('--derive-crevice', action='store_true',
+                    help='LIFE-02 crevice mode: report rock recesses and one moray placement '
+                         '(with --write: pilot JSON + composite proof; never promoted bytes)')
+    ap.add_argument('--creatures-dir', default=None,
+                    help='creature sheet directory (default: images/creatures; for '
+                         '--derive-crevice, tools/webgl/pilot with the accepted sheet)')
     ap.add_argument('--scenery-dir', default=SCENE, help='scenery directory (default: images/scenery)')
     a = ap.parse_args()
+
+    if a.derive_crevice:
+        return crevice_mode(a)
 
     cats = creature_rows()
     if not cats:
@@ -526,7 +902,8 @@ def main():
     man_scene = scene_manifest(scene_dir=a.scenery_dir)
 
     row = cats['garden_eel']
-    sil = silhouette(row['file'], row['frames'], row['fw'], row['fh'], scale)
+    sil = silhouette(row['file'], row['frames'], row['fw'], row['fh'], scale,
+                     creatures_dir=a.creatures_dir)
     if sil is None:
         print('creature sheet missing or mismatched: images/creatures/%s_r.png '
               '(%d frames x %dx%d)' % (row['file'], row['frames'], row['fw'], row['fh']))
@@ -595,8 +972,8 @@ def main():
             return 1
         fails += check(g, 'shipped anchors (images/creatures/manifest.json)',
                        sil, sand, rock, occl, foot, row)
-    if not (a.check or a.check_legacy or a.write or a.report):
-        print('nothing requested (use --check, --check-legacy or --write)')
+    if not (a.check or a.check_legacy or a.write or a.report or a.derive_crevice):
+        print('nothing requested (use --check, --check-legacy, --write or --derive-crevice)')
     return 1 if fails else 0
 
 

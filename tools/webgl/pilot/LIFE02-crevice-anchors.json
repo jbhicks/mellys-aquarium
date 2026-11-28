@@ -1,0 +1,35 @@
+{
+ "generated_by": "tools/fish-render/scenery/creature_anchors.py --derive-crevice --write",
+ "law": "moray base rests ON shipped rock material (union mid_reef + fg alpha) inside a recess whose flanking lips overhang the floor by >= 28 px within +-90 px; zero higher-z (scene z > 21) coverage of the extended silhouette; silhouette inside the frame; facing measured from the open-water span at head height. Pilot-only candidate data - the promoted images/creatures/manifest.json and the runtime are NOT touched.",
+ "screen": [
+  1280,
+  720
+ ],
+ "sheet": {
+  "file": "moray_creature",
+  "frames": 4,
+  "fw": 185,
+  "fh": 136,
+  "scale": 1.0,
+  "note": "accepted LIFE-02 pilot bytes (/home/josh/mellys-aquarium/tools/webgl/pilot), 1:1 per the LIFE-01 law"
+ },
+ "sprite_z": 21,
+ "pocket": {
+  "x0": 212,
+  "x1": 409,
+  "width_px": 198,
+  "floor_y": 533,
+  "recess_depth_px": 65,
+  "law_passing_positions": 62
+ },
+ "anchor": {
+  "x": 310.0,
+  "y": 542.0,
+  "facing": -1,
+  "recess_dip_px": 65,
+  "reef_behind_pct": 14.5,
+  "fg_occlusion_pct": 0.0,
+  "note": "x is the sprite centre, y the sprite bottom (base on the crevice floor); facing -1 loads the _l sheet, +1 the _r sheet"
+ },
+ "proof": "tools/webgl/shots/LIFE02-ANCHOR/moray-crevice-f0f1.png"
+}
