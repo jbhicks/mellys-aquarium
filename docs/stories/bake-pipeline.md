@@ -149,15 +149,11 @@ yaw, not merely pass the machine stages.
 
 ## BAKE-05 — Single-source species metadata & pilot script hygiene
 
-**Priority/status:** M5 / In progress — half-2 (pilot archive hygiene) shipped
-2026-11-24 (`fdea4b4`) and closed 2026-11-25: the flagged gate-named remainder
-was re-derived (25 gate-named scripts; 7 were mentions, not uses) and 4
-zero-reference probes moved to `pilot/archive/` (`lum_parity.py`,
-`moorish_gates.py`, `zip_verify_turns.py`, `turn_check.py`). 13 gate-named
-scripts kept on purpose, including `snout_profile_gate.py` (a real law, unwired
-from `check_all.py` — a runner gap, not an archive). `check_all` quick stayed
-14/14. Half-1 dimensions shipped 2026-11-24; the behavioural half stays a
-separate plan-gated slice.
+**Priority/status:** M5 / Done (2026-11-27) — dimensions single-sourced (Half-1),
+pilot archive hygiene closed (`fdea4b4`, 4 archived, 13 kept), and behavioral
+metadata emit complete (Half-2, Batches 15-17): all 23 catalog species emitted
+into `source/fish_catalog.brs` from `tools/fish-3d/fish_manifest.json` under the
+C9 drift gate in `tools/webgl/pilot/manifest_check.py`.
 
 ### Goal
 
@@ -256,10 +252,23 @@ manifest width (verified, 0 drift), and its heights are sculpt-era by design.
 `make_sheets.py`, `fleet_film_run.py`) and holds procedural pattern data, not
 dimensions — the "legacy/unused" assumption was wrong.
 
-**Still open (the honest remainder of half-1):** behavioural metadata —
-`fishCatalog()` weights/speeds/traits/depth bands, `main.js` studio tuning,
-`swim.py` gait styles, `fish_cfg` sculpt params — is still hand-authored in four
-places. Single-sourcing that means the manifest owning those fields and the
-studio/catalog *reading* a generated file, which is a pipeline inversion, not an
-emit: it needs the studio (`:8091`) and `fish_catalog.brs` to consume generated
-output, so it stays a separate slice with its own plan gate.
+### Half-2: Behavioral metadata emit (2026-11-27, Batches 15-17)
+
+The behavioral metadata for all **23 catalog species** is now authoritatively
+owned by `tools/fish-3d/fish_manifest.json` under each species' `behavior` block
+(`name`, `file`, `group`, `speed`, `weight`, and optional `night`, `terr`, `bottom`).
+`tools/webgl/pilot/manifest_emit.py --write` generates the entry-opening line for
+each species in `source/fish_catalog.brs` between `BEGIN GENERATED` and
+`END GENERATED` markers, while hand-authored line 2 traits (`size`, `threat`,
+`dash`, `prey`, `aggr`, `bold`, `school`, `band`, `curious`, `diet`) remain untouched.
+
+- **Cleaner wrasse boundary strictly preserved**: `cleaner_wrasse` remains classified
+  as `runtime_special` in `fish_manifest.json` and is loaded directly in
+  `source/fish_behavior.brs`. It is strictly excluded from `source/fish_catalog.brs`
+  (asserted by Law C7 in `cleaner_behavior_test.py`).
+- **Drift Gate C9**: `tools/webgl/pilot/manifest_check.py` validates that on-disk
+  `source/fish_catalog.brs` entries exactly match `fish_manifest.json` behavior
+  records across all 23 species. Any manual drift or unsynchronized edit fails C9.
+- **Idempotence & Check Mode**: `manifest_emit.py --check` ensures all four generated
+  targets (`fish_art_table.brs`, `fish_catalog.brs`, `swim.py`, `make_sheets.py`)
+  are byte-current without modifying files.

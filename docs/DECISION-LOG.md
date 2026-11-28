@@ -6110,3 +6110,23 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   plan against this frozen evidence; runtime tier selection is still
   implementation work, not a completed runtime feature. Evidence remains in
   `/tmp/opencode/` until deliberately promoted.
+
+
+## 2026-11-27 — Batches 14–17: 2.5D Kinematics, Reef Weaving, Dynamic Lighting & BAKE-05 Completion
+
+- **2.5D Kinematics (2-Rung Pitch & Grazing Nose-Down Tilt)**:
+  * Cruise climb/dive pitch: Engages a 2-rung pitch rotation (±8° for moderate vertical velocity, ±15° for steep climbs/dives) via zero-RAM scratch `roBitmap.DrawRotatedObject` in `source/fish_behavior.brs` (`updatePitchPose`), restoring realistic non-planar vertical swimming.
+  * Reef grazing nose-down pitch: Active coral pecking/grazing tasks (`f.task.kind = "graze"`, phase 1) apply a 15° nose-down tilt (`pitchDeg = f.face * 15.0`) angling fish naturally toward coral substrate before returning cleanly to level cruise.
+- **3-Layer Depth Weaving & Corridor Guard**:
+  * Multi-depth weaving: Fish dynamic depth transitions (`stepTurn2`) weave across `near`, `mid`, and `far` buckets.
+  * Post-weave corridor guard: When weaving into `far` (`targetBucket = 2`), vertical coordinate is gently clamped (`f.y <= ctx.H * 0.62 - f.h * 0.5`) to ensure far-swimming fish cruise visibly above `mid_reef` rather than disappearing behind opaque floor boulders.
+- **Dynamic Scenery & Particulate Depth**:
+  * Contour-linked seabed shadows: Substrate shadows dynamically scale, skew, and position relative to local reef floor contours and light angles.
+  * 3-tier marine snow: Environmental particulate field stratified into near, mid, and far depth tiers swaying subtly with simulated currents.
+- **Runtime Diagnostics & Telemetry**:
+  * `source/diagnostics.brs` extended with `weaves=<n> pitched=<m>` metrics logging real-time weave transitions and actively pitched fish counts.
+- **BAKE-05 Part 2 Shipped (Single-Source Behavioral Emit)**:
+  * Complete single-sourcing across all 23 catalog species from `tools/fish-3d/fish_manifest.json` into `source/fish_catalog.brs` via `manifest_emit.py --write`. Hand-authored line 2 traits preserved; `cleaner_wrasse` separation maintained (Law C7).
+  * Gate C9 in `tools/webgl/pilot/manifest_check.py` wired to enforce zero behavioral drift.
+- **Art Library Gates Wired (`LIB-01`)**:
+  * `lib_manifest_build.py --selftest` and `ram_budget_audit.py --selftest` permanently wired into `tools/check_all.py` as `lib-manifest` and `ram-budget` stages.

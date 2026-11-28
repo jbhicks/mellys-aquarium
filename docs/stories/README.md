@@ -46,7 +46,7 @@ live in the `VERIFY` registry (`tools/review_page.py`, rendered on `/verify.html
 | **P0** | REEF-07 / LIFE-01 | [Reef](reef-and-water.md#reef-07--whole-floor-seabed-capture-as-production-substrate), [Creatures](creatures.md) | Promoted raked-sand floor (DEPLOYED + WITNESSED v0.25.35, `VERIFY-12`) + garden-eel colony promo (the `near.scale` 1.22× upscale is FIXED 11-25: creature art is 1:1 and self-guarded by `creature_scale()` + gate check 4; burrow mark shipped, row corrected to the small cell) | Deployed; flag flip + mark level = `VERIFY-17` (v0.25.39, creatures still parked) |
 | **P1** | FISH-ART-07 | [Fish art](fish-anatomy-and-art.md#fish-art-07--angelfish-frontal-face-read-cyclops-eye-merge) | Queen angelfish nose-on face fix — v4 rebuilt from the raw sculpt's own UV/texture PROMOTED on the `VERIFY-25` word; yaw-cap retired | **DONE** (shipped v0.25.40, running on witnessed v0.25.41) |
 | **P1** | FISH-MOVE-02 | [Fish motion](fish-motion.md#fish-move-02--motion-driven-turns-and-ordinary-course-changes) | Scan-geometry bars re-derived; ±16 rung measured at 1.9 px on the 110 px cell | `VERIFY-18` (adopt bars / drop ±16 / keep ±31) |
-| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions single-sourced; gate-named archive remainder closed 2026-11-25 (4 archived, 13 kept) | Half-1 DONE; behavioural half still plan-gated |
+| **P1** | BAKE-05 | [Bake pipeline](bake-pipeline.md#bake-05--single-source-species-metadata--pilot-script-hygiene) | Dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; archive remainder closed | **DONE** (shipped 2026-11-27) |
 | **P2** | FISH-MOVE-06 | [Fish motion](fish-motion.md#fish-move-06--curved-vertebral-kinematics-for-baked-turn-poses) | Opt-in C-bend filmed on yellow t01c1 (snout closed). Flag default off | `VERIFY-19` (bake C-bend or keep rigid) |
 
 
@@ -84,14 +84,14 @@ change both in the same commit.
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
-| BAKE-05 | M5 | Half-1 dimensions done; gate-named archive remainder closed 2026-11-25 (4 in, 13 kept). Behavioural emit still plan-gated | — | Single-source species metadata & pilot script hygiene |
+| BAKE-05 | M5 | Done (2026-11-27) — dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; pilot archive hygiene complete | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed) | 1 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification | — | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Done (v0.25.30 witness; turn2Art eviction/budget follow-up flagged 11-24, CLOSED 2026-11-24: turn art counted in `artBudgetBytes()` and evicted in `dropArtSet()`) | — | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | In progress — half-1 structured hub shipped (029c630); half-2 depth tint APPLIED 2026-11-24 (mid/far, near = control), packaged v0.25.37, verdict `VERIFY-15` open | 15 | Structured review hub & depth-bucket water tinting |
-| LIB-01 | M4 | Active — measurement gate PASSED 2026-11-27: 24 species / 155 assets, 7 low / 14 med / 3 high, top-7 27.38 MiB vs 40 MiB (31.5% headroom); runtime tier selection remains | — | Versioned art manifest and RAM-tiered selection |
+| LIB-01 | M4 | Active — measurement gate PASSED 2026-11-27: 24 species / 155 assets, 7 low / 14 med / 3 high, top-7 27.38 MiB vs 40 MiB (31.5% headroom); `lib_manifest_build` and `ram_budget_audit` wired into `check_all.py` | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Ready to plan — LIB-01 measurement blocker cleared 2026-11-27 | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |

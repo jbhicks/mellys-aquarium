@@ -145,7 +145,9 @@ sub updateCaustics(ctx as object, nowS as float)
             fi = Int((nowS + L.seq * 6) / 12) mod L.frames.count()
             if fi <> L.fr then
                 L.fr = fi
-                causticApply(ctx, L, ctx.lightBucket)
+                if ctx.lightBucket = 0 then
+                    causticApply(ctx, L, ctx.lightBucket)
+                end if
             end if
             o = nowS * L.vx + L.ph
             o = o - Int(o / L.tile) * L.tile
@@ -311,8 +313,9 @@ function dayKeyframes(rise as float, sset as float) as object
     dawn = { name: "dawn", top: &HB4A4E2FF, mid: &H4C8CCCFF, bot: &H13286AFF, sand: 0.8, light: 0.85, glow: 0.45, sun: 0.08, sunCol: &HEEDCF6FF, moon: 0.0 }
     noon = { name: "day", top: &H1FA6D8FF, mid: &H0B5FB0FF, bot: &H05205AFF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
     sunset = { name: "sunset", top: &HFF8A3DFF, mid: &HC4348CFF, bot: &H1A1258FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
-    ' dusk: the step from sunset into night, indigo/violet instead of magenta>black
-    dusk = { name: "dusk", top: &H40307EFF, mid: &H241F6EFF, bot: &H0B0A34FF, sand: 0.45, light: 0.68, glow: 0.8, sun: 0.03, sunCol: &HB8A8F0FF, moon: 0.05 }
+    ' dusk: the step from sunset into night, indigo/violet instead of magenta>black;
+    ' light 0.73 and glow 0.68 preserve twilight caustics/motes through dusk before smooth night transition
+    dusk = { name: "dusk", top: &H40307EFF, mid: &H241F6EFF, bot: &H0B0A34FF, sand: 0.45, light: 0.73, glow: 0.68, sun: 0.03, sunCol: &HB8A8F0FF, moon: 0.05 }
     return [
         { h: 0.0, p: night }, { h: rise - 1.25, p: night }, { h: rise - 0.5, p: dawn }, { h: rise + 0.25, p: dawn },
         { h: rise + 1.5, p: noon }, { h: sset - 1.5, p: noon }, { h: sset - 0.25, p: sunset }, { h: sset + 0.5, p: sunset },

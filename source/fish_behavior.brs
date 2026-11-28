@@ -472,6 +472,7 @@ sub stepTurn2(ctx as object, f as object, dt as float)
             sc = ctx.scale
             if sc <= 0.0 then sc = 1.0
             f.animK = 1.0 / (55.0 * sc * bk.speed)
+            f.baseAnimK = f.animK
             f.schoolKey = f.artKey + "|" + stri(targetBucket).trim()
             ' Post-weave corridor guard: when weaving into far (b=2), gently clamp Y into visible corridor
             if targetBucket = 2 then
@@ -652,6 +653,63 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     f.pitchState = 1
 end sub
 
+
+' Speed-synced tail-beat cadence modulation:
+' 1. Dash-burst cadence boost: smoothly boosts tail-beat rate up to 1.65x when f.dashT > 0
+' 2. Hover/graze/rest cadence relaxation: smoothly relaxes tail-beat rate down to a 0.55x floor
+sub updateTailCadence(ctx as object, f as object, spd as float)
+    if f = invalid then return
+
+    ' Cache baseline animK from bucket/scale
+    if f.baseAnimK = invalid then
+        f.baseAnimK = f.animK
+    end if
+    baseK = f.baseAnimK
+    if baseK = invalid or baseK <= 0.0 then return
+
+    effort = 1.0
+
+    ' 1. Dash-burst cadence boost: when f.dashT > 0, blend smoothly up to 1.65x
+    if f.dashT <> invalid and f.dashT > 0.0 then
+        maxT = 1.0
+        if f.aggr <> invalid and f.aggr > 0.0 then maxT = 1.0 + f.aggr * 1.0
+        dashK = f.dashT / maxT
+        if dashK > 1.0 then dashK = 1.0
+        if dashK < 0.0 then dashK = 0.0
+        effort = 1.0 + 0.65 * dashK
+    else
+        ' 2. Hover/graze/rest cadence relaxation: smoothly relax down to 0.55x floor
+        isGrazing = false
+        if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
+        if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+        isResting = (f.resting = true)
+        isSlow = false
+        if f.cruise <> invalid and f.cruise > 0.0 then
+            if spd < f.cruise * 0.35 then isSlow = true
+        end if
+
+        if isGrazing or isResting then
+            effort = 0.55
+        else if isSlow then
+            slowThreshold = f.cruise * 0.35
+            slowK = spd / slowThreshold
+            if slowK < 0.0 then slowK = 0.0
+            if slowK > 1.0 then slowK = 1.0
+            effort = 0.55 + 0.45 * slowK
+        end if
+    end if
+
+    ' Modulate f.animK so that in main.brs: (0.6 + spd * f.animK) == (0.6 + spd * baseK) * effort
+    effSpd = spd
+    if effSpd < 1.0 then effSpd = 1.0
+    modK = baseK * effort + 0.6 * (effort - 1.0) / effSpd
+    ' Safety clamp: ensure (0.6 + spd * modK) >= 0.15 so tail beats never freeze or reverse
+    minK = -0.45 / effSpd
+    if modK < minK then modK = minK
+    f.animK = modK
+end sub
+
+
 ' Partial-yaw pose selection (FISH-MOVE-02 clause 4). A NEAR fish whose
 ' velocity heads sharply off its displayed facing shows the turn2 cell that
 ' the heading angle maps to - the SAME achieved-angle law the reversal arc
@@ -661,6 +719,7 @@ end sub
 ' Pure pose layer: no velocity override, no new art (lazy turn2 sheets), and
 ' the flip/arc/flash paths release the pose and take over as usual.
 sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
+    updateTailCadence(ctx, f, spd)
     updatePitchPose(ctx, f, spd, tnow)
     if f.pitch <> invalid then
         if f.pyaw <> invalid then f.pyaw = invalid

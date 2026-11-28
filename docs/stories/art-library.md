@@ -14,7 +14,10 @@ or SHA-256 mismatches. Tiers: 7 low / 14 medium / 3 high. Worst-case top-7
 active roster = 28,711,842 B (27.38 MiB) against the 40 MiB budget, 31.5%
 headroom; steady-state scenery + creatures + top-7 = 34.44 MiB. Evidence:
 `/tmp/opencode/lib_manifest.json`, `/tmp/opencode/lib01-selftest.log` (ALL
-CONTROLS PASSED, including tampered-SHA and overflow negatives). Runtime tier
+CONTROLS PASSED, including tampered-SHA and overflow negatives). Both
+`tools/webgl/pilot/lib_manifest_build.py --selftest` and
+`tools/webgl/pilot/ram_budget_audit.py --selftest` are wired directly into
+`tools/check_all.py` as the `lib-manifest` and `ram-budget` stages. Runtime tier
 selection remains implementation work; LIB-02 and FISH-MOVE-04 are no longer
 blocked on missing measurements.
 
