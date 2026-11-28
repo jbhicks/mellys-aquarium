@@ -53,8 +53,10 @@ checksum mismatch selects a known-good fallback rather than failing the tank.
 
 ## LIB-02 — Resumable downloader with verified built-in fallback
 
-**Priority/status:** M4 / Ready to plan — LIB-01 manifest/tier measurement gate
-passed 2026-11-27; downloader implementation remains.
+**Priority/status:** M4 / Active — verification harness and negative-control test suite
+landed in `tools/webgl/pilot/lib_downloader_sim.py` and wired into `tools/check_all.py`
+(2026-11-28). Demonstrates HTTP Range resumption, SHA-256 manifest verification,
+corrupt payload unlinking, and seamless built-in fallback.
 
 ### Implementation shape
 

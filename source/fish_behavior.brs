@@ -584,22 +584,39 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
     if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
 
+    isCleaning = false
+    if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
+
     p = f.pitch
-    if isGrazing then
+    if isCleaning then
+        ' Cleaner-station soliciting posture: 8° nose-up relative to f.face
+        if p = invalid then
+            f.pitch = { dir: -1, deg: 8.0, rung: 8.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: false, cleaning: true }
+            p = f.pitch
+        else
+            p.dir = -1
+            p.deg = 8.0
+            p.rung = 8.0
+            p.cleaning = true
+            p.grazing = false
+        end if
+    else if isGrazing then
         ' Grazing nose-down tilt: 15° nose-down relative to f.face
         if p = invalid then
-            f.pitch = { dir: 1, deg: 15.0, rung: 15.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: true }
+            f.pitch = { dir: 1, deg: 15.0, rung: 15.0, lastFi: -1, lastFace: 0, lastRung: 0.0, grazing: true, cleaning: false }
             p = f.pitch
         else
             p.dir = 1
             p.deg = 15.0
             p.rung = 15.0
             p.grazing = true
+            p.cleaning = false
         end if
     else
-        if p <> invalid and p.grazing = true then
-            ' Release grazing tilt cleanly back to level cruise
+        if p <> invalid and (p.grazing = true or p.cleaning = true) then
+            ' Release special task posture cleanly back to level cruise
             f.pitch = invalid
+            f.pitchState = 0
             f.frame = -99
             p = invalid
         end if
@@ -732,17 +749,19 @@ sub updateTailCadence(ctx as object, f as object, spd as float)
         if dashK < 0.0 then dashK = 0.0
         effort = 1.0 + 0.65 * dashK
     else
-        ' 2. Hover/graze/rest cadence relaxation: smoothly relax down to 0.55x floor
+        ' 2. Hover/graze/clean/rest cadence relaxation: smoothly relax down to 0.55x floor
         isGrazing = false
         if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
         if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+        isCleaning = false
+        if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
         isResting = (f.resting = true)
         isSlow = false
         if f.cruise <> invalid and f.cruise > 0.0 then
             if spd < f.cruise * 0.35 then isSlow = true
         end if
 
-        if isGrazing or isResting then
+        if isGrazing or isCleaning or isResting then
             effort = 0.55
         else if isSlow then
             slowThreshold = f.cruise * 0.35
@@ -1054,6 +1073,11 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
                 f.fear = 0.0
                 print "[aquarium] cleaning: "; f.art.cat.name; " at the station"
             else if t.t > 16.0 then
+                if f.pitch <> invalid then
+                    f.pitch = invalid
+                    f.pitchState = 0
+                    f.frame = -99
+                end if
                 endTask(ctx, f)
             end if
         else
@@ -1063,6 +1087,11 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
             f.tty = dy * 1.2 + Sin(t.t * 1.3) * 3 * sc
             f.tkr = 2.0
             if t.t > t.dur then
+                if f.pitch <> invalid then
+                    f.pitch = invalid
+                    f.pitchState = 0
+                    f.frame = -99
+                end if
                 ctx.cleans = ctx.cleans + 1
                 endTask(ctx, f)
             end if

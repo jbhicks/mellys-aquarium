@@ -138,6 +138,9 @@ sub updateCaustics(ctx as object, nowS as float)
         syncPlanktonDepthTiers(ctx)
     end if
     if ctx.caus = invalid then return
+    ' Calm drift to 0.72x during serene twilight
+    spdK = 1.0
+    if ctx.lightBucket = 1 then spdK = 0.72
     for each L in ctx.caus
         if L.sprites.count() > 0 then
             ' REEF-04: evolve the light pattern as well as drifting it. The six-second
@@ -149,9 +152,18 @@ sub updateCaustics(ctx as object, nowS as float)
                     causticApply(ctx, L, ctx.lightBucket)
                 end if
             end if
-            o = nowS * L.vx + L.ph
-            o = o - Int(o / L.tile) * L.tile
-            x0 = int(o) - L.tile
+            if L.lastS = invalid then L.lastS = nowS
+            dt = nowS - L.lastS
+            if dt < 0.0 or dt > 0.5 then dt = 0.016
+            L.lastS = nowS
+            L.ph = L.ph + dt * L.vx * spdK
+            while L.ph < 0.0
+                L.ph = L.ph + L.tile
+            end while
+            while L.ph >= L.tile
+                L.ph = L.ph - L.tile
+            end while
+            x0 = int(L.ph) - L.tile
             k = 0
             for each sp in L.sprites
                 sp.MoveTo(x0 + k * L.tile, L.y)
