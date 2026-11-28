@@ -6151,3 +6151,13 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **LIB-02 Resumable Downloader Harness & Gate Integration**:
   * Standalone simulator `tools/webgl/pilot/lib_downloader_sim.py` built with `--selftest` exercising HTTP Range resumption (`206 Partial Content`), SHA-256 verification against the `LIB-01` manifest, immediate unlinking of tainted partial files, and seamless zero-crash fallback to embedded `pkg:/images/` assets.
   * Stage `lib-downloader` permanently wired into `tools/check_all.py` `QUICK` sequence.
+
+## 2026-11-28 — VERIFY-28 verdict (OpenCode click): 2026-11-28: schedule bubbles for v0.25.42 — optics/plume candidate approved; deployment remains separately gated. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-28: **2026-11-28: schedule bubbles for v0.25.42 — optics/plume candidate approved; deployment remains separately gated.**
+- VERIFY-28 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-28 — VERIFY-27 verdict (OpenCode click): reject (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-28: **reject**
+- VERIFY-27 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

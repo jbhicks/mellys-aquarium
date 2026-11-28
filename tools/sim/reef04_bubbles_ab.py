@@ -1,24 +1,41 @@
 #!/usr/bin/env python3
 """REEF-04 bubbles evidence harness (dev-only, NEVER deploys anything).
 
-  1. BUBBLE-LAW NUMBERS - Python/PIL arithmetic replica of the BEFORE (git HEAD)
-     and AFTER (worktree) init paint code. LABELLED A REPLICA on purpose: the
-     brs engine v2.7.2 (measured 2026-11-27) implements no roBitmap pixel
-     getters (GetPxl/GetPixel2 -> UNK_FUNC), so the numbers are computed in
-     Python from the identical integer arithmetic; the runtime boot witness in
-     stage 2 proves the real code executes.
+History note (2026-11-28 refresh): the original A/B ran 2026-11-27 while the
+candidate was uncommitted; e28e17c then committed it AND added size-
+proportional buoyancy + wobble. The rim/glint paint law and the two-plume
+recycle law are unchanged, so the BEFORE baseline evidence stands while the
+AFTER frames/telemetry are re-shot against the current tip. BEFORE is pinned
+to BEFORE_REF (the exact tree the original baseline was measured on), NOT to
+HEAD, which now contains the AFTER code.
+
+  1. BUBBLE-LAW NUMBERS - Python/PIL arithmetic replica of the BEFORE
+     (BEFORE_REF snapshot) and AFTER (worktree) init paint code. LABELLED A
+     REPLICA on purpose: the brs engine v2.7.2 (measured 2026-11-27)
+     implements no roBitmap pixel getters (GetPxl/GetPixel2 -> UNK_FUNC), so
+     the numbers are computed in Python from the identical integer
+     arithmetic; the runtime boot witness in stage 2 proves the real code
+     executes.
   2. RECYCLE LAW - instrumented BEFORE/AFTER zips in /tmp, run under brs-node;
-     every recycle prints `[bubdbg] rec vent|tank x y`. AFTER must be 100%
-     vent-column; BEFORE must show tank-wide recycles (evidence must bite).
+     every recycle prints `[bubdbg] rec vent|tank x y` (AFTER also sz/rise for
+     the e28e17c buoyancy law). AFTER must be 100% vent-column; BEFORE must
+     show tank-wide recycles (evidence must bite).
   3. FROZEN A/B SHOTS - dt pinned to 0 and the seed loop overridden with fixed
      coordinates (BEFORE: tank-wide scatter per old semantics; AFTER: the two
      plume columns), 1280x720 Ctrl-S via pty. The AFTER shot is captured twice
-     and the frozen seed dumps compared byte-wise for determinism.
+     and the frozen seed dumps compared byte-wise for determinism. NOTE
+     (measured 2026-11-28): the engine's Rnd stream is NOT stable across
+     processes, so determinism lines carry only seed-constant fields
+     (x/y/size/wobFreq/wobAmp); Rnd-derived rise values ride in the recycle
+     telemetry as distributions, never as byte comparisons.
 
 Writes tools/webgl/shots/REEF04-BUBBLES/{bub_law_before_after.json,
 law_before_log.txt,law_after_log.txt,AB_before_frozen.png,AB_after_frozen.png,
 AB_after_frozen2.png,bubble_contact_sheet.png,determinism.txt}
-Usage: python tools/sim/reef04_bubbles_ab.py [--skip-runtime]
+Usage: python tools/sim/reef04_bubbles_ab.py [--skip-runtime] [--after-only]
+  --after-only: regenerate all AFTER evidence + contact sheet + JSON against
+  the current tip, keeping the BEFORE baseline files untouched (numbers for
+  recycle_law.before are merged from the existing JSON).
 Exit 0 iff replica law passes AFTER, AFTER recycles are all vent and BEFORE
 shows tank-wide recycles.
 """
@@ -27,6 +44,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -38,6 +56,30 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EV = os.path.join(ROOT, "tools", "webgl", "shots", "REEF04-BUBBLES")
+
+# The BEFORE baseline is pinned to the tree the original 2026-11-27 A/B
+# measured against: parent of candidate commit 63df946 (whose bubble code
+# still had the old solid-dot paint + tank-wide recycle semantics). HEAD has
+# since absorbed the AFTER code, so "HEAD" is no longer a valid BEFORE ref.
+BEFORE_REF = "63df946^"
+
+
+def git_text(ref, path):
+    r = subprocess.run(["git", "show", "%s:%s" % (ref, path)], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit("git show %s:%s failed: %s" % (ref, path, r.stderr.strip()))
+    return r.stdout
+
+
+def git_sha(ref):
+    return subprocess.run(["git", "rev-parse", ref], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def git_subject(ref):
+    return subprocess.run(["git", "log", "-1", "--format=%h %s", ref], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip()
 
 # ---------------------------------------------------------------- 1. replica
 BODY_OLD = 0xCFE8FF55   # &HCFE8FF55 (RRGGBBAA: lavender, alpha 0x55)
@@ -127,10 +169,13 @@ def measure(px, r):
 
 def law_tables():
     src_after = open(os.path.join(ROOT, "source", "main.brs"), encoding="utf-8").read()
-    src_before = subprocess.run(["git", "show", "HEAD:source/main.brs"], cwd=ROOT,
-                                capture_output=True, text=True).stdout
+    src_before = git_text(BEFORE_REF, "source/main.brs")
     assert "paintBubbleBm" in src_after, "worktree main.brs lacks paintBubbleBm"
-    assert "paintBubbleBm" not in src_before, "HEAD main.brs unexpectedly has the new paint"
+    assert "paintBubbleBm" not in src_before, "BEFORE snapshot unexpectedly has the new paint"
+    # mirror sanity: paint_after() mirrors the exact rim/glint constants of
+    # paintBubbleBm; if these drift the replica numbers are stale.
+    for c in ("&HCFE8FF9E", "&HFFFFFFCC"):
+        assert c in src_after, "paintBubbleBm constants drifted from replica mirror: " + c
     out = []
     for r in (4, 8, 12):
         out.append({"r": r, "before": measure(paint_before(r), r), "after": measure(paint_after(r), r)})
@@ -182,6 +227,19 @@ REC_AFTER = """            if b.y < -10 then
                 v = bubbleVents[Rnd(bubbleVents.count()) - 1]
                 b.x = (v.x + Rnd(30) - 15) * scale
                 b.y = v.y * scale
+                sz = b.size
+                if sz = invalid then sz = 1
+                b.rise = (15.0 + sz * 12.0 + Rnd(14)) * scale
+            end if
+"""
+REC_AFTER_PRINT = """            if b.y < -10 then
+                v = bubbleVents[Rnd(bubbleVents.count()) - 1]
+                b.x = (v.x + Rnd(30) - 15) * scale
+                b.y = v.y * scale
+                sz = b.size
+                if sz = invalid then sz = 1
+                b.rise = (15.0 + sz * 12.0 + Rnd(14)) * scale
+                print "[bubdbg] rec vent x"; Int(b.x / scale); " y"; Int(b.y / scale); " sz"; sz; " rise"; Int(b.rise / scale)
             end if
 """
 VENTS_BEFORE = ("    bubbleVents = [{ x: 215, y: 560 }, { x: 470, y: 600 }, { x: 760, y: 615 },"
@@ -209,17 +267,25 @@ def patch_once(text, old, new, tag):
 
 def build_zip(variant, mode, out_zip):
     work = tempfile.mkdtemp(prefix="reef04_bub_%s_%s_" % (variant, mode))
-    for d in ("source", "components", "images"):
-        s = os.path.join(ROOT, d)
-        if os.path.isdir(s):
-            shutil.copytree(s, os.path.join(work, d))
-    shutil.copy(os.path.join(ROOT, "manifest"), os.path.join(work, "manifest"))
-    open(os.path.join(work, "source", "zz_sim_main.brs"), "w").write(MAIN_SHIM)
     if variant == "before":
-        src = subprocess.run(["git", "show", "HEAD:source/main.brs"], cwd=ROOT,
-                             capture_output=True, text=True).stdout
+        # exact BEFORE_REF tree, byte-faithful to the original baseline run
+        names = set(subprocess.run(["git", "ls-tree", "--name-only", BEFORE_REF], cwd=ROOT,
+                                   capture_output=True, text=True).stdout.split())
+        paths = [p for p in ("source", "components", "images", "manifest") if p in names]
+        arc = subprocess.run(["git", "archive", BEFORE_REF] + paths, cwd=ROOT, capture_output=True)
+        if arc.returncode != 0:
+            raise SystemExit("git archive %s failed: %s" % (BEFORE_REF, arc.stderr.decode().strip()))
+        with tarfile_module.open(fileobj=io.BytesIO(arc.stdout)) as tf:
+            tf.extractall(work)
+        src = open(os.path.join(work, "source", "main.brs"), encoding="utf-8").read()
     else:
+        for d in ("source", "components", "images"):
+            s = os.path.join(ROOT, d)
+            if os.path.isdir(s):
+                shutil.copytree(s, os.path.join(work, d))
+        shutil.copy(os.path.join(ROOT, "manifest"), os.path.join(work, "manifest"))
         src = open(os.path.join(ROOT, "source", "main.brs"), encoding="utf-8").read()
+    open(os.path.join(work, "source", "zz_sim_main.brs"), "w").write(MAIN_SHIM)
     env_path = os.path.join(work, "source", "environment.brs")
     env = open(env_path, encoding="utf-8").read()
     if mode == "law":
@@ -240,13 +306,7 @@ def build_zip(variant, mode, out_zip):
             end if
 """, "rec")
         else:
-            src = patch_once(src, REC_AFTER, """            if b.y < -10 then
-                v = bubbleVents[Rnd(bubbleVents.count()) - 1]
-                b.x = (v.x + Rnd(30) - 15) * scale
-                b.y = v.y * scale
-                print "[bubdbg] rec vent x"; Int(b.x / scale); " y"; Int(b.y / scale)
-            end if
-""", "rec")
+            src = patch_once(src, REC_AFTER, REC_AFTER_PRINT, "rec")
     else:  # shot
         env = patch_once(env, "return { forceHour: -1.0, hoursPerSecond: 0.0 }",
                          "return { forceHour: 13.0, hoursPerSecond: 0.0 }", "hour")
@@ -269,7 +329,11 @@ def build_zip(variant, mode, out_zip):
                          "        if not bubShotMark then\n            bubShotMark = true\n"
                          '            print "[bubdbg] FROZEN bubbles="; ctx.bubbles.count()\n'
                          "            for bi = 0 to ctx.bubbles.count() - 1\n                bb = ctx.bubbles[bi]\n"
-                         '                print "[bubdbg] seed "; bi; " x"; Int(bb.x); " y"; Int(bb.y)\n'
+                         "                bs = bb.size\n                if bs = invalid then bs = -1\n"
+                         "                bwf = bb.wobFreq\n                if bwf = invalid then bwf = 0.0\n"
+                         "                bwa = bb.wobAmp\n                if bwa = invalid then bwa = 0.0\n"
+                         '                print "[bubdbg] seed "; bi; " x"; Int(bb.x); " y"; Int(bb.y);'
+                         ' " sz"; bs; " wobF"; Int(bwf * 100); " wobA"; Int(bwa * 100)\n'
                          "            end for\n        end if\n", "dt")
     open(os.path.join(work, "source", "main.brs"), "w", encoding="utf-8", newline="").write(src)
     open(env_path, "w", encoding="utf-8", newline="").write(env)
@@ -282,18 +346,30 @@ def build_zip(variant, mode, out_zip):
     return out_zip
 
 
+import io  # noqa: E402
+import tarfile as tarfile_module  # noqa: E402
 import zipfile as zipfile_module  # noqa: E402
 
 
 def run_law(zip_path, log_path, seconds):
+    # fresh log: never judge a file that still carries a previous run's bytes
+    if os.path.exists(log_path):
+        os.remove(log_path)
     cmd = ["npx", "-y", "brs-node", zip_path, "-a", str(seconds), "-l", log_path]
-    p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+                         start_new_session=True)
+    natural_exit = True
     try:
-        p.wait(timeout=seconds + 60)
+        p.wait(timeout=seconds * 4 + 60)
     except subprocess.TimeoutExpired:
-        p.kill()
+        # kill the WHOLE process group: npx's child (brs-cli) survives plain
+        # p.kill() and keeps appending to the log after the harness exits
+        # (measured 2026-11-28 - orphan contaminated law_after_log.txt).
+        natural_exit = False
+        os.killpg(p.pid, signal.SIGKILL)
         p.wait()
-    return open(log_path, "rb").read().decode("utf-8", "replace")
+    text = ANSI.sub("", open(log_path, "rb").read().decode("utf-8", "replace"))
+    return text, natural_exit
 
 
 def run_shot(zip_path, png_path, log_path, secs_to_shot):
@@ -331,9 +407,21 @@ def run_shot(zip_path, png_path, log_path, secs_to_shot):
 
 
 RE_REC = re.compile(r"\[bubdbg\] rec (vent|tank)\s+x\s*(-?\d+)\s+y\s*(-?\d+)")
+RE_REC_RISE = re.compile(r"\[bubdbg\] rec vent\s+x\s*(-?\d+)\s+y\s*(-?\d+)\s+sz\s+(\d+)\s+rise\s+(\d+)")
 RE_VENT = re.compile(r"\[bubdbg\] vent\s+(\d+)\s+(\d+)")
 RE_SEED = re.compile(r"\[bubdbg\] seed ")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def buoyancy_summary(text):
+    """Per-size-class rise stats from AFTER recycle telemetry (Rnd-derived,
+    so a distribution check, not a determinism check)."""
+    per = {}
+    for _, _, sz, rise in RE_REC_RISE.findall(text):
+        per.setdefault(int(sz), []).append(int(rise))
+    return {str(k): {"n": len(v), "rise_min": min(v), "rise_max": max(v),
+                     "rise_mean": round(sum(v) / float(len(v)), 1)}
+            for k, v in sorted(per.items())}
 
 
 def judge(text, variant, law_ok_expect_vent_only):
@@ -357,34 +445,80 @@ def judge(text, variant, law_ok_expect_vent_only):
 
 def main():
     skip_runtime = "--skip-runtime" in sys.argv
+    after_only = "--after-only" in sys.argv
     os.makedirs(EV, exist_ok=True)
     laws = law_tables()
     contact_sheet(os.path.join(EV, "bubble_contact_sheet.png"))
+    wt_clean = not subprocess.run(["git", "status", "--porcelain", "--", "source", "manifest", "components"],
+                                  cwd=ROOT, capture_output=True, text=True).stdout.strip()
     report = {
         "method": "PAINT-LAW NUMBERS ARE AN ARITHMETIC REPLICA: brs-engine v2.7.2 has no "
                   "roBitmap pixel getters (measured GetPxl/GetPixel2 = member-not-found), so "
                   "centre/rim/highlight numbers are computed in Python from the identical "
                   "integer paint arithmetic of each variant's init code; runtime zips prove "
-                  "the real code boots and drive the recycle law from live telemetry.",
+                  "the real code boots and drive the recycle law from live telemetry. "
+                  "MOTION UPDATE (e28e17c, after the original 2026-11-27 A/B): size-"
+                  "proportional buoyancy and per-size wobble were added; the rim/glint paint "
+                  "law and the two-plume recycle law are unchanged, so the BEFORE baseline "
+                  "evidence stands while AFTER frames/telemetry are regenerated at the tip. "
+                  "The engine's Rnd stream is not stable across processes (measured "
+                  "2026-11-28), so determinism compares only seed-constant fields.",
+        "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "after_tip": {"sha": git_sha("HEAD"), "subject": git_subject("HEAD"),
+                      "worktree_source_clean": wt_clean},
+        "before_baseline": {"ref": BEFORE_REF, "sha": git_sha(BEFORE_REF),
+                            "subject": git_subject(BEFORE_REF)},
         "bubble_law": laws,
     }
     ok = all(t["after"]["law_pass"] for t in laws) and not all(t["before"]["law_pass"] for t in laws)
     if not skip_runtime:
         tmp = tempfile.mkdtemp(prefix="reef04_bub_")
+        exits = {}
         zips = {}
-        for v in ("before", "after"):
+        variants = ("after",) if after_only else ("before", "after")
+        for v in variants:
             for m in ("law", "shot"):
                 zips[(v, m)] = build_zip(v, m, os.path.join(tmp, "%s_%s.zip" % (v, m)))
         logs = {}
-        for v, sec in (("before", 75), ("after", 75)):
-            logs[v] = run_law(zips[(v, "law")], os.path.join(EV, "law_%s_log.txt" % v), sec)
-        rep_b = judge(ANSI.sub("", logs["before"]), "before", False)
-        rep_a = judge(ANSI.sub("", logs["after"]), "after", True)
+        if "before" in variants:
+            logs["before"], exits["before"] = run_law(zips[("before", "law")],
+                                                     os.path.join(EV, "law_before_log.txt"), 75)
+            rep_b = judge(logs["before"], "before", False)
+        else:
+            # rebuild the BEFORE judge result from the preserved baseline log
+            # (written by the original run; not touched in after-only mode)
+            bl = os.path.join(EV, "law_before_log.txt")
+            if os.path.exists(bl):
+                btext = open(bl, "rb").read().decode("utf-8", "replace")
+                rep_b = judge(ANSI.sub("", btext), "before", False)
+            else:
+                prev_path = os.path.join(EV, "bub_law_before_after.json")
+                if not os.path.exists(prev_path):
+                    raise SystemExit("--after-only needs law_before_log.txt or the baseline JSON: " + bl)
+                rep_b = json.load(open(prev_path))["recycle_law"]["before"]
+            report["before_baseline"]["evidence_files"] = "original 2026-11-27 baseline log kept untouched"
+        logs["after"], exits["after"] = run_law(zips[("after", "law")],
+                                                os.path.join(EV, "law_after_log.txt"), 75)
+        rep_a = judge(logs["after"], "after", True)
+        by_size = buoyancy_summary(logs["after"])
+        report["law_run_natural_exit"] = exits
+        means = [by_size[k]["rise_mean"] for k in sorted(by_size, key=int)]
+        report["after_buoyancy"] = {
+            "law": "rise = (15.0 + 12.0*size + Rnd(14)) * scale px/s; wobble = sin(t*(3.8-0.7*size))"
+                   " with amplitude (6.0 - 1.6*size) * scale px (e28e17c)",
+            "recycle_rise_by_size": by_size,
+            "rise_mean_increases_with_size": len(means) >= 2 and all(b > a for a, b in zip(means, means[1:])),
+        }
         shots = {}
-        for v in ("before", "after"):
-            png = os.path.join(EV, "AB_%s_frozen.png" % v)
-            got = run_shot(zips[(v, "shot")], png, os.path.join(EV, "shot_%s_log.txt" % v), 18)
-            shots[v] = png if got and os.path.exists(png) else "MISSING"
+        png_b = os.path.join(EV, "AB_before_frozen.png")
+        if "before" in variants:
+            got = run_shot(zips[("before", "shot")], png_b, os.path.join(EV, "shot_before_log.txt"), 18)
+            shots["before"] = png_b if got and os.path.exists(png_b) else "MISSING"
+        else:
+            shots["before"] = png_b if os.path.exists(png_b) else "MISSING"
+        png = os.path.join(EV, "AB_after_frozen.png")
+        got = run_shot(zips[("after", "shot")], png, os.path.join(EV, "shot_after_log.txt"), 18)
+        shots["after"] = png if got and os.path.exists(png) else "MISSING"
         png2 = os.path.join(EV, "AB_after_frozen2.png")
         run_shot(zips[("after", "shot")], png2, os.path.join(EV, "shot_after_log2.txt"), 18)
         dumps = []
@@ -392,9 +526,11 @@ def main():
             if os.path.exists(lp):
                 t = ANSI.sub("", open(lp, "rb").read().decode("utf-8", "replace"))
                 dumps.append("\n".join(l for l in t.splitlines() if RE_SEED.search(l) or "FROZEN" in l))
-        det = len(dumps) == 2 and dumps[0] == dumps[1] and len(dumps[0]) > 10
+        det = (len(dumps) == 2 and dumps[0] == dumps[1] and len(dumps[0]) > 10
+               and " wobA" in dumps[0])
         with open(os.path.join(EV, "determinism.txt"), "w") as f:
-            f.write("AFTER frozen seed dump, run 1 == run 2: %s\n\n" % det)
+            f.write("AFTER frozen seed dump (current tip, with e28e17c buoyancy/wobble fields),"
+                    " run 1 == run 2: %s\n\n" % det)
             f.write(dumps[0] if dumps else "(no dumps)")
         sizes = {}
         for k, p in shots.items():
@@ -415,6 +551,13 @@ def main():
             "PASS" if t["before"]["law_pass"] else "fail",
             t["after"]["centre_luma"], t["after"]["rim_luma"], t["after"]["highlight_luma"],
             "PASS" if t["after"]["law_pass"] else "fail"))
+    if not skip_runtime:
+        print("AFTER recycles vent/tank: %d/%d (off-plume %d); BEFORE kept: vent/tank %d/%d | det=%s" % (
+            rep_a["recycle_vent"], rep_a["recycle_tank"], rep_a["recycle_vent_off_plume"],
+            rep_b["recycle_vent"], rep_b["recycle_tank"], det))
+        print("buoyancy rise by size class (px/s): %s monotonic=%s" % (
+            json.dumps(report["after_buoyancy"]["recycle_rise_by_size"]),
+            report["after_buoyancy"]["rise_mean_increases_with_size"]))
     print("report:", os.path.join(EV, "bub_law_before_after.json"), report["overall"])
     sys.exit(0 if ok else 1)
 

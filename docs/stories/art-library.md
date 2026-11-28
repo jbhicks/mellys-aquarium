@@ -58,6 +58,13 @@ landed in `tools/webgl/pilot/lib_downloader_sim.py` and wired into `tools/check_
 (2026-11-28). Demonstrates HTTP Range resumption, SHA-256 manifest verification,
 corrupt payload unlinking, and seamless built-in fallback.
 
+**2026-11-28 selftest witness:** `lib_downloader_sim.py --selftest` exited 0 with
+ALL CONTROLS PASSED: 6/6 yellow-tang sheets downloaded/verified/atomically
+promoted; truncation preserved 136,576/273,153 bytes and resumed via HTTP Range;
+corruption was rejected by SHA-256 and fell back to the built-in sheet; offline
+fallback stayed clean. Temp-only sandbox; no repo/dist mutation. Runtime
+downloader implementation and hardware tests remain open.
+
 ### Implementation shape
 
 - Keep a lean, fully functional embedded art set in the installer. Respect the

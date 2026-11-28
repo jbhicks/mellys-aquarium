@@ -105,6 +105,16 @@ card "moray-sheet"). Candidate bytes in `tools/webgl/pilot/`; promotion
 (device art + runtime row) is the next gate, REEF-07-class crevice anchor
 stays a pending clause. DECISION-LOG 2026-11-21.
 
+**2026-11-28 verdict — moray crevice proof REJECTED.** The human ruled
+`V-27: reject` for the pilot-derived crevice-anchor proof
+(`tools/webgl/pilot/LIFE02-crevice-anchors.json`, evidence
+`tools/webgl/shots/LIFE02-ANCHOR/moray-crevice-f0f1.png`): no LIFE-RUNTIME-PROMO
+is scheduled, no moray catalog/manifest/runtime row is permitted from this
+candidate, and runtime creatures remain parked (`creaturesEnabled()` false).
+The generator/diagnostic code and rejected pilot data stay in-tree as evidence
+for any future, separately planned crevice substrate arc; they do not enable TV
+behavior. Eel verdict V-17 remains keep-parked.
+
 ### Implementation shape
 
 - Source or author species-correct geometry and texture before enabling behavior.

@@ -94,7 +94,7 @@ change both in the same commit.
 | LIB-01 | M4 | Active — measurement gate PASSED 2026-11-27: 24 species / 155 assets, 7 low / 14 med / 3 high, top-7 27.38 MiB vs 40 MiB (31.5% headroom); `lib_manifest_build` and `ram_budget_audit` wired into `check_all.py` | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Active — Range-resume + SHA-256 + fallback harness landed in `lib_downloader_sim.py` and wired into `check_all.py` | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
-| LIFE-02 | M2 | In progress — art candidate, promotion + crevice anchor open | 14 | Moray, crab, and other bottom-life candidates |
+| LIFE-02 | M2 | Rejected 2026-11-28 — moray crevice proof V-27 ruled reject; no runtime promo; creatures stay parked | 14 | Moray, crab, and other bottom-life candidates |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |
 
