@@ -732,6 +732,31 @@ sub spawnFish(ctx as object, atEdge as boolean)
     bandT = ctx.H * cat.band[0]
     bandB = ctx.H * cat.band[1] - h
     if b = 2 then bandB = bandB + ctx.H * 0.06
+    ' FISH-MOVE-08: the far band's +6% extension (above) can sink an idle far
+    ' fish (z 8-13) below the top of the opaque mid_reef sprite (z 15), which
+    ' swallows it mid-screen. Cap the far band's bottom just above the reef
+    ' silhouette: the mid_reef scenery item's first-instance y (manifest space,
+    ' same pixels as fish coords at 720p) minus the fish height, with a small
+    ' margin so the belly still grazes the rock line. Read from the loaded
+    ' scene, never hardcoded; no manifest means no cap. Hide tasks (z 13)
+    ' steer below the reef on purpose and are untouched by the band.
+    if b = 2 and ctx.sceneItems <> invalid then
+        reefTop = invalid
+        for each it in ctx.sceneItems
+            if it.name = "mid_reef" then
+                if it.insts.count() > 0 then reefTop = it.insts[0].y
+                exit for
+            end if
+        end for
+        if reefTop <> invalid then
+            cap = reefTop - h + sc * 2
+            if cap < bandB then
+                bandB = cap
+                ' keep the width invariant without letting it lift the cap back
+                if bandB < bandT + 10 then bandT = bandB - 10
+            end if
+        end if
+    end if
     if bandT < yMin then bandT = yMin
     if bandB > yMax then bandB = yMax
     if bandB < bandT + 10 then bandB = bandT + 10

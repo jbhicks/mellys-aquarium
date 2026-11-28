@@ -625,3 +625,61 @@ None — zero new PNG bytes, zero extra VRAM, pure BrightScript `ifRegion` filte
 - `±8°` and `±15°` climb, dive, graze, and cleaner-soliciting poses render smoothly without stair-stepped jaggies or dark alpha halos on Roku 3830R.
 - Steep climbs/dives (`> 18°`) keep tilting nose-up/down with live tail-beat animation rather than snapping onto flat horizontal `turn2` cells.
 - `tools/check_all.py --deploy` passes 21/21 (`brs-sim` `booted=True crashed=False`).
+
+
+## FISH-MOVE-08 — Far-fish occlusion ceiling above the mid reef
+
+**Priority/status:** **P1 / NEW 2026-11-28 — cap implemented; local gates + brs-sim green, Roku witness pending.**
+
+### Viewer story
+
+An idle far-depth fish cruising the lower part of its band stays visible as a
+hazy silhouette **above** the mid-reef ridge line — it never slides down and
+vanishes entirely behind the sand-colored `mid_reef` body in mid-screen. Fish
+that deliberately dart into the reef to hide (the z 13 hide task) still do so
+exactly as before: hiding on purpose stays, disappearing by accident goes.
+
+### Root cause (measured 2026-11-28)
+
+- Draw order (`source/main.brs` scenery header comment): far fish are
+  **z 8–13**, below the opaque `mid_reef` compositor sprite at **z 15**
+  (`sceneZ()`, `main.brs` L1015).
+- The `mid_reef` scenery item sits at **y 424** in manifest/sprite space
+  (`images/scenery/manifest.json`, layer `mid_reef`, 1176×239 at x 101) —
+  rendered at the same pixel scale as fish coordinates at 1280×720.
+- `spawnFish` (`source/main.brs`) extends the far band's bottom by **+6% of
+  screen height** (`if b = 2 then bandB = bandB + ctx.H * 0.06`, the line
+  formerly at L734). For far-band species this lets the stored spawn band,
+  and therefore idle cruise `ty` targets, reach **below y 424** — the fish
+  spawns or cruises *inside* the `mid_reef` body and is invisible in
+  mid-screen, looking like a missing fish rather than a shy one.
+
+### Implementation (cap rule)
+
+In `spawnFish`, when the picked bucket is the far bucket (`b = 2`), after the
+existing +6% band extension and **before** the `bandT`/`bandB` invariant
+clamps, the far band's bottom is capped:
+
+```
+cap = mid_reef.insts[0].y − h + ctx.scale × 2
+bandB = min(bandB, cap)
+```
+
+- `mid_reef.insts[0].y` is read live from `ctx.sceneItems` by item name —
+  **never hardcoded** (the current value 424 is data, not a constant); if the
+  manifest or item is absent there is no cap and behavior is as before.
+- The fish's top-left `bandB` is the reef top minus the fish height `h`, plus
+  a 2×`ctx.scale` margin so the belly still grazes the rock line.
+- If the cap would squeeze `bandB` below `bandT + 10`, **`bandT` is clamped
+  down instead** (`bandT = bandB − 10`), so the later width invariant can
+  never lift `bandB` back through the ceiling.
+- `hideSteer` and all z 13 hide-task behavior are untouched — deliberate
+  hiding behind the reef still works.
+
+### Acceptance
+
+- On-device / brs-sim: idle far fish cruise with their bellies at or above the
+  `mid_reef` ridge; no far fish sits stationary behind the reef body mid-screen.
+- Hide tasks still take fish down behind the reef and back out.
+- `.venv/bin/python tools/check_all.py`, `python3 tools/review_page.py --check`,
+  `git diff --check` green.
