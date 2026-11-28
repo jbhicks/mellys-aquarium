@@ -3,6 +3,26 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-28 late (orchestrator)
+
+- **ON THE DEVICE: v0.25.43** (`9ecf2eb`, deployed after the human's word) =
+  FISH-MOVE-07 bilinear scaling + climb/diving tail-beat, FISH-MOVE-08 far-fish
+  band tracks the live reef edge. Console-witnessed (`fps 59.7–60.0`, `fish=13`,
+  `err=False`); **V-29 open** for the human on-screen look
+  ([verify.html](http://192.168.1.49:8094/verify.html)). No art bytes moved in
+  this build — on-device sheet hashes are byte-equal to the tree.
+- **OPEN DRIFT:** a later `verify_deploy.py` re-read found the device holding a
+  398 B smaller v0.25.43 (`3a7d80ea…`) than our canonical zip (`99ef2afd…`) —
+  same commits, packaged by another slot. Do not re-sideload over it; settle it
+  in the next device window (DECISION-LOG 2026-11-28). ROKU-03 soak + the
+  caustic/shaft witness still need an idle tank (the device left the network at
+  midnight, so no idle-struck soak happened).
+- **LANES OPEN:** V-28 bubbles shipped with v0.25.42 per the verdict (they ride
+  43 too) — an on-screen bubble look is part of the V-29 pass; LIB-02 runtime
+  downloader, FISH-MOVE-04, FISH-ART-06 named species, and the marine-snow slice
+  (V-28's deferred follow-on) are unblocked backlog. Moorish idol stays blocked on
+  art direction (t04 rejected, recipe preserved).
+
 ## Status snapshot — 2026-11-25 (orchestrator, standing goal — pause word is the human's)
 
 - **ROKU-06 HALF-2 SHIPPED TO REVIEW 2026-11-24 (deploy gated with ROKU-05):**
