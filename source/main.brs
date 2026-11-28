@@ -66,6 +66,44 @@ sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, r
     end for
 end sub
 
+' REEF-04 bubble art, studio law (docs/stories/reef-and-water.md, "Bubbles and
+' particles"): clear centre, thin rim ring, asymmetric off-centre highlight.
+' Painted into a fresh (all-alpha-zero) bitmap once per size at init - the
+' interior is never filled, so water reads through the bubble. Called only
+' from the init template loop below; nothing here runs per frame.
+sub paintBubbleBm(bm as object, r as integer)
+    cx = r + 1
+    cy = r + 1
+    ' thin rim band: 1px at small radii, 2px at the largest (r \ 8)
+    t = 1 + (r \ 8)
+    rim = &HCFE8FF9E
+    inR = r - t
+    for dy = -r to r
+        tt = dy / (r * 1.0)
+        outW = int(r * Sqr(1.0 - tt * tt))
+        inW = -1
+        if dy * dy <= inR * inR then
+            t2 = dy / (inR * 1.0)
+            inW = int(inR * Sqr(1.0 - t2 * t2))
+        end if
+        yy = cy + dy
+        if inW < 0 then
+            bm.DrawLine(cx - outW, yy, cx + outW, yy, rim)
+        else
+            if outW > inW then
+                bm.DrawLine(cx - outW, yy, cx - inW - 1, yy, rim)
+                bm.DrawLine(cx + inW + 1, yy, cx + outW, yy, rim)
+            end if
+        end if
+    end for
+    ' specular glint sitting on the upper-left of the rim (asymmetric, and
+    ' far enough off-centre that the geometric centre stays clear)
+    hcx = cx - int((r - t / 2.0) * 0.7071)
+    hcy = cy - int((r - t / 2.0) * 0.7071)
+    hlR = 1 + (t \ 2)
+    fillEllipse(bm, hcx, hcy, hlR, hlR, &HFFFFFFCC)
+end sub
+
 ' ---------- realistic fish (v0.7.0): pre-rendered sprite sheets ----------
 '
 ' Art comes from tools/fish-render (offline renderer, see its README). Each
@@ -2018,13 +2056,12 @@ sub runAquarium()
         end try
     end if
 
-    ' bubble sprite templates (3 sizes)
+    ' bubble sprite templates (3 sizes), painted to the studio bubble law
     for i = 0 to 2
         r = int((2 + i * 2) * scale)
         if r < 2 then r = 2
         bm = CreateObject("roBitmap", { width: r * 2 + 2, height: r * 2 + 2, AlphaEnable: true })
-        fillEllipse(bm, r + 1, r + 1, r, r, &HCFE8FF55)
-        fillEllipse(bm, r, r, int(r * 0.5), int(r * 0.5), &HFFFFFF88)
+        paintBubbleBm(bm, r)
         ctx.bubRegions.push({ reg: CreateObject("roRegion", bm, 0, 0, r * 2 + 2, r * 2 + 2) })
     end for
 
@@ -2038,8 +2075,15 @@ sub runAquarium()
     for i = 1 to 8
         if ctx.fish.count() < 11 then spawnFish(ctx, false)
     end for
+    ' bubble vents among the reef rocks (720p coordinates) - studio law REEF-04
+    ' keeps continuous bubbles in one or two plumes so they read as a leak,
+    ' not confetti; defined before seeding so startup bubbles already sit in
+    ' the plume columns
+    bubbleVents = [{ x: 215, y: 560 }, { x: 1010, y: 545 }]
     for i = 1 to 8
-        spawnBubble(ctx, Rnd(W) * 1.0, Rnd(H) * 1.0, Rnd(3) - 1)
+        v = bubbleVents[Rnd(bubbleVents.count()) - 1]
+        ' pre-heat each plume: seed along the water column above the vent
+        spawnBubble(ctx, (v.x + Rnd(24) - 12) * scale, (80 + Rnd(int(v.y * scale) - 80)) * 1.0, Rnd(3) - 1)
     end for
     initPlankton(ctx, 26)
     initFeeding(ctx)
@@ -2072,8 +2116,6 @@ sub runAquarium()
     lastClockHour = -1
 
     nFrames = fishFrames()
-    ' bubble vents among the reef rocks (720p coordinates)
-    bubbleVents = [{ x: 215, y: 560 }, { x: 470, y: 600 }, { x: 760, y: 615 }, { x: 1010, y: 545 }, { x: 1170, y: 590 }]
     timer = CreateObject("roTimespan")
     timer.Mark()
     lastMs = 0
@@ -2405,15 +2447,11 @@ sub runAquarium()
             b.y = b.y - b.rise * dt
             b.wob = b.wob + dt * 3
             if b.y < -10 then
-                ' most bubbles rise from vents in the reef
-                if Rnd(3) > 1 then
-                    v = bubbleVents[Rnd(bubbleVents.count()) - 1]
-                    b.x = (v.x + Rnd(30) - 15) * scale
-                    b.y = v.y * scale
-                else
-                    b.y = H + 10
-                    b.x = Rnd(W) * 1.0
-                end if
+                ' studio law (REEF-04): bubbles rise from the vent plumes only -
+                ' a bubble that leaves the top always re-enters at a plume base
+                v = bubbleVents[Rnd(bubbleVents.count()) - 1]
+                b.x = (v.x + Rnd(30) - 15) * scale
+                b.y = v.y * scale
             end if
             b.sprite.MoveTo(int(b.x + Sin(b.wob) * 6 * scale), int(b.y))
         end for
