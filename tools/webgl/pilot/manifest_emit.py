@@ -159,44 +159,54 @@ def fmt_list(v):
 
 def behavior_facts(man=None):
     """BAKE-05 half-2: {stem: behavior dict} for manifest rows carrying a
-    `behavior` block (the pilot records this for yellow_tang only)."""
+    `behavior` block (yellow_tang, convict_tang, achilles_tang)."""
     man = man or json.load(open(MANIFEST))
     return {s: row['behavior'] for s, row in man['fish'].items()
             if isinstance(row, dict) and 'behavior' in row}
 
 
-def behavior_regions(man=None):
-    """{path: region block} for the behaviour region inside fishCatalog().
-    The generated line carries the entry-opening keys in the catalog's
-    hand-authored order (name, file, group, speed, weight, then night/terr/
-    bottom when set); `band` is a manifest behaviour fact gated by C9 but stays
-    hand-placed in the entry's trait line until the pilot widens - moving it
-    would reorder the shipped entry text. No behaviour facts -> no region (a
-    leftover marker pair then fails C9, never silently)."""
-    beh = behavior_facts(man)
-    if not beh:
-        return {}
-    lines = [BRS_GEN_BEGIN]
-    for stem in sorted(beh):
-        b = beh[stem]
-        missing = [k for k in ('group', 'speed', 'weight') if k not in b]
-        if missing:
-            raise SystemExit('emit: %s behavior block lacks %s' % (stem, missing))
-        parts = ['name: "%s"' % stem.replace('_', ' '), 'file: "%s"' % stem,
-                 'group: %s' % fmt_list(b['group']),
-                 'speed: %s' % fmt_list(b['speed']),
-                 'weight: %s' % fmt_val(b['weight'])]
-        if b.get('night'):
-            parts.append('night: true')
-        if 'terr' in b:
-            parts.append('terr: %s' % fmt_val(b['terr']))
-        if b.get('bottom'):
-            parts.append('bottom: true')
-        lines.append('        { ' + ', '.join(parts) + ',')
-    lines.append(BRS_GEN_END)
-    block = '\n'.join(lines) + '\n'
+def behavior_entry(stem, b):
+    missing = [k for k in ('group', 'speed', 'weight') if k not in b]
+    if missing:
+        raise SystemExit('emit: %s behavior block lacks %s' % (stem, missing))
+    parts = ['name: "%s"' % stem.replace('_', ' '), 'file: "%s"' % stem,
+             'group: %s' % fmt_list(b['group']),
+             'speed: %s' % fmt_list(b['speed']),
+             'weight: %s' % fmt_val(b['weight'])]
+    if b.get('night'):
+        parts.append('night: true')
+    if 'terr' in b:
+        parts.append('terr: %s' % fmt_val(b['terr']))
+    if b.get('bottom'):
+        parts.append('bottom: true')
+    line = '        { ' + ', '.join(parts) + ','
+    block = BRS_GEN_BEGIN + '\n' + line + '\n' + BRS_GEN_END + '\n'
     block.encode('ascii')  # law: generated regions are ASCII only
-    return {CATALOG: block}
+    return block
+
+
+def behavior_regions(man=None):
+    """{path: {stem: block}} for the behaviour regions inside fishCatalog()."""
+    beh = behavior_facts(man)
+    return {CATALOG: {s: behavior_entry(s, beh[s]) for s in sorted(beh)}}
+
+
+def update_catalog(cur, man=None):
+    """Splice or verify all behavior regions in fish_catalog.brs."""
+    beh = behavior_facts(man)
+    new = cur
+    for stem in sorted(beh):
+        block = behavior_entry(stem, beh[stem])
+        pat = re.compile(re.escape(BRS_GEN_BEGIN) + r'\n\s*\{\s*name: "[^"]*", file: "' +
+                         re.escape(stem) + r'".*?' + re.escape(BRS_GEN_END) + r'\n', re.S)
+        if pat.search(new):
+            new = pat.sub(block, new)
+        else:
+            pat_open = re.compile(r'(\s*\{\s*name: "[^"]*", file: "' + re.escape(stem) + r'",[^\n]*\n)')
+            if not pat_open.search(new):
+                raise SystemExit('emit: could not find entry for %s in fishCatalog()' % stem)
+            new = pat_open.sub(block, new, count=1)
+    return new
 
 
 def main():
@@ -221,25 +231,39 @@ def main():
     # stays the .brs law (brief gate 4.2: check mode exits 0 while the table is
     # current); region drift is printed here and CONVICTED by manifest_check
     # C8 (dims) / C9 (behaviour) on every check_all run.
-    regions = dims_regions()
-    regions.update(behavior_regions())
-    for path, block in regions.items():
+    cur_cat = open(CATALOG, encoding='utf-8').read() if os.path.exists(CATALOG) else ''
+    if not cur_cat:
+        print('%s MISSING - C9 will fail' % os.path.relpath(CATALOG, ROOT))
+        rc = 1
+    else:
+        new_cat = update_catalog(cur_cat)
+        if new_cat == cur_cat:
+            print('%s generated regions current' % os.path.relpath(CATALOG, ROOT))
+        elif '--write' in sys.argv:
+            open(CATALOG, 'w', encoding='utf-8', newline='\n').write(new_cat)
+            print('wrote generated regions in %s' % os.path.relpath(CATALOG, ROOT))
+        else:
+            print('%s generated regions STALE or MISSING (run manifest_emit.py '
+                  '--write; manifest_check C9 will fail)' % os.path.relpath(CATALOG, ROOT))
+            rc = 1
+
+    for path, block in dims_regions().items():
         rel = os.path.relpath(path, ROOT)
-        is_brs = path == CATALOG
-        gate = 'C9' if is_brs else 'C8'
         cur = open(path).read() if os.path.exists(path) else ''
         if not cur:
-            print('%s MISSING - %s will fail' % (rel, gate))
+            print('%s MISSING - C8 will fail' % rel)
+            rc = 1
             continue
-        new = splice_region(cur, block, rel, BRS_GEN_PAT if is_brs else GEN_PAT)
+        new = splice_region(cur, block, rel, GEN_PAT)
         if new == cur:
             print('%s generated region current' % rel)
         elif '--write' in sys.argv:
-            open(path, 'w').write(new)
+            open(path, 'w', encoding='utf-8', newline='\n').write(new)
             print('wrote generated region in %s' % rel)
         else:
             print('%s generated region STALE or MISSING (run manifest_emit.py '
-                  '--write; manifest_check %s will fail)' % (rel, gate))
+                  '--write; manifest_check C8 will fail)' % rel)
+            rc = 1
     return rc
 
 

@@ -2306,79 +2306,96 @@ sub runAquarium()
             else
                 f.sprite.MoveTo(int(f.x), int(fy))
                 ' keep the shadow under the fish and fade it with height
+                if f.shadow = invalid and f.bucket < 2 and ctx.shadowRegs.count() > 0 then
+                    f.shadow = ctx.compositor.NewSprite(-999, -999, ctx.shadowRegs[4], 7)
+                end if
                 if f.shadow <> invalid then
-                    sy = sampleSandTop(ctx, f.x + f.w * 0.5)
-                    ' the shadow scales with the fish: big fish get the
-                    ' big row of cells
-                    big = f.w > 118 * scale
-                    if big and ctx.shadowRegsBig.count() > 0 then
-                        sw = ctx.shadowBigW
-                        sh = ctx.shadowBigH
-                        regs = ctx.shadowRegsBig
-                    else
-                        sw = ctx.shadowCellW
-                        sh = ctx.shadowCellH
-                        regs = ctx.shadowRegs
-                    end if
-                    hAbove = sy - f.cy
-                    if hAbove < 0 then hAbove = 0
-                    lvl = 4
-                    if ctx.lightBucket < 2 then
-                        if hAbove > 360 * scale then
-                            lvl = 4
-                        else if hAbove < 35 * scale then
-                            lvl = 0
-                        else
-                            if hAbove < 90 * scale then
-                                lvl = 0
-                            else if hAbove < 190 * scale then
-                                lvl = 1
-                            else if hAbove < 300 * scale then
-                                lvl = 2
-                            else
-                                lvl = 3
-                            end if
-                            ' overlapping shadow ellipses composite multiplicatively,
-                            ' so a school stacks its shadows into a near-black pool on
-                            ' the sand even when each fish alone looks right: cap the
-                            ' level by how many live shadows cross this fish's path
-                            ' (night keeps level 4 untouched above)
-                            shN = 0
-                            for shJ = 0 to ctx.fish.count() - 1
-                                shQ = ctx.fish[shJ]
-                                if shJ <> i and shQ.seen and shQ.bucket = f.bucket then
-                                    if Abs(shQ.x - f.x) < f.w then shN = shN + 1
-                                end if
-                            next
-                            shN = shN + 1 ' school size includes this fish
-                            if shN >= 4 and lvl < 3 then
-                                lvl = 3
-                            else if shN >= 2 and lvl < 1 then
-                                lvl = 1
-                            end if
-                            ' Mid-depth fish sit further back in the water, so their
-                            ' shadow is one level fainter (before the overlap cap).
-                            if f.bucket = 1 and lvl > 0 and lvl < 4 then lvl = lvl + 1
+                    if f.bucket >= 2 then
+                        lvl = 4
+                        if lvl <> f.shadowLvl then
+                            f.shadowLvl = lvl
+                            f.shadow.SetRegion(ctx.shadowRegs[4])
                         end if
-                    end if
-                    ' The sun leans the shadow away from its noon centre: morning
-                    ' shadows fall left, afternoon shadows fall right, scaled by
-                    ' height above the sand and capped to a small cell fraction.
-                    skew = 0.0
-                    if ctx.dayNow <> invalid then
-                        sd = (ctx.dayNow.hour - 12.0) / 6.0
-                        if sd > 1 then sd = 1
-                        if sd < -1 then sd = -1
-                        skew = 0.055 * hAbove * sd
-                        if hAbove < 35 * scale then skew = skew * 0.5
-                        if skew > 0.18 * sw then skew = 0.18 * sw
-                        if skew < -0.18 * sw then skew = -0.18 * sw
-                    end if
-                    f.shadow.MoveTo(int(f.x + f.w * 0.5 - sw * 0.5 + skew), int(sy - sh * 0.5))
-                    if lvl <> f.shadowLvl or big <> f.shadowBig then
-                        f.shadowLvl = lvl
-                        f.shadowBig = big
-                        f.shadow.SetRegion(regs[lvl])
+                        f.shadow.MoveTo(-999, -999)
+                    else
+                        sy = sampleSandTop(ctx, f.x + f.w * 0.5)
+                        if f.bucket = 0 then
+                            sy = sy + 8.0 * scale
+                        else
+                            sy = sy - 6.0 * scale
+                        end if
+                        ' the shadow scales with the fish: big fish get the
+                        ' big row of cells
+                        big = f.w > 118 * scale
+                        if big and ctx.shadowRegsBig.count() > 0 then
+                            sw = ctx.shadowBigW
+                            sh = ctx.shadowBigH
+                            regs = ctx.shadowRegsBig
+                        else
+                            sw = ctx.shadowCellW
+                            sh = ctx.shadowCellH
+                            regs = ctx.shadowRegs
+                        end if
+                        hAbove = sy - f.cy
+                        if hAbove < 0 then hAbove = 0
+                        lvl = 4
+                        if ctx.lightBucket < 2 then
+                            if hAbove > 360 * scale then
+                                lvl = 4
+                            else if hAbove < 35 * scale then
+                                lvl = 0
+                            else
+                                if hAbove < 90 * scale then
+                                    lvl = 0
+                                else if hAbove < 190 * scale then
+                                    lvl = 1
+                                else if hAbove < 300 * scale then
+                                    lvl = 2
+                                else
+                                    lvl = 3
+                                end if
+                                ' overlapping shadow ellipses composite multiplicatively,
+                                ' so a school stacks its shadows into a near-black pool on
+                                ' the sand even when each fish alone looks right: cap the
+                                ' level by how many live shadows cross this fish's path
+                                ' (night keeps level 4 untouched above)
+                                shN = 0
+                                for shJ = 0 to ctx.fish.count() - 1
+                                    shQ = ctx.fish[shJ]
+                                    if shJ <> i and shQ.seen and shQ.bucket = f.bucket then
+                                        if Abs(shQ.x - f.x) < f.w then shN = shN + 1
+                                    end if
+                                end for
+                                shN = shN + 1 ' school size includes this fish
+                                if shN >= 4 and lvl < 3 then
+                                    lvl = 3
+                                else if shN >= 2 and lvl < 1 then
+                                    lvl = 1
+                                end if
+                                ' Mid-depth fish sit further back in the water, so their
+                                ' shadow is one level fainter (before the overlap cap).
+                                if f.bucket = 1 and lvl > 0 and lvl < 4 then lvl = lvl + 1
+                            end if
+                        end if
+                        ' The sun leans the shadow away from its noon centre: morning
+                        ' shadows fall left, afternoon shadows fall right, scaled by
+                        ' height above the sand and capped to a small cell fraction.
+                        skew = 0.0
+                        if ctx.dayNow <> invalid then
+                            sd = (ctx.dayNow.hour - 12.0) / 6.0
+                            if sd > 1 then sd = 1
+                            if sd < -1 then sd = -1
+                            skew = 0.055 * hAbove * sd
+                            if hAbove < 35 * scale then skew = skew * 0.5
+                            if skew > 0.18 * sw then skew = 0.18 * sw
+                            if skew < -0.18 * sw then skew = -0.18 * sw
+                        end if
+                        f.shadow.MoveTo(int(f.x + f.w * 0.5 - sw * 0.5 + skew), int(sy - sh * 0.5))
+                        if lvl <> f.shadowLvl or big <> f.shadowBig then
+                            f.shadowLvl = lvl
+                            f.shadowBig = big
+                            f.shadow.SetRegion(regs[lvl])
+                        end if
                     end if
                 end if
             end if

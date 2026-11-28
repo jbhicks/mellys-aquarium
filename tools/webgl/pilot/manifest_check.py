@@ -168,30 +168,24 @@ def main():
             return s == 'true'
         return float(s)
 
-    m = manifest_emit.BRS_GEN_PAT.search(cat)
-    try:
-        want_regions = manifest_emit.behavior_regions(on_disk)
-    except SystemExit as e:
-        errs.append('C9 emit refused: %s' % e)
-        want_regions = {}
-    if want_regions:
-        want = want_regions[manifest_emit.CATALOG]
+    f0 = cat.find('function fishCatalog')
+    f1 = cat.find('end function', f0)
+
+    for stem, b in sorted(manifest_emit.behavior_facts(on_disk).items()):
+        want = manifest_emit.behavior_entry(stem, b)
+        pat = re.compile(re.escape(manifest_emit.BRS_GEN_BEGIN) +
+                         r'\n\s*\{\s*name: "[^"]*", file: "' + re.escape(stem) +
+                         r'".*?' + re.escape(manifest_emit.BRS_GEN_END) + r'\n', re.S)
+        m = pat.search(cat)
         if not m:
-            errs.append('C9 %s has NO generated behaviour region (run '
-                        'manifest_emit.py --write)' % cat_p)
-        else:
-            if m.group(0) != want:
-                errs.append('C9 %s behaviour region stale vs manifest (run '
-                            'manifest_emit.py --write)' % cat_p)
-            f0 = cat.find('function fishCatalog')
-            f1 = cat.find('end function', f0)
-            if not (0 <= f0 < m.start() and m.end() <= f1):
-                errs.append('C9 %s behaviour region is not inside '
-                            'fishCatalog()' % cat_p)
-    elif m:
-        errs.append('C9 %s carries a behaviour region but the manifest has no '
-                    'behavior facts (rebuild wipe - rebuild and re-emit)'
-                    % cat_p)
+            errs.append('C9 %s: NO generated behaviour region for %s (run '
+                        'manifest_emit.py --write)' % (cat_p, stem))
+        elif m.group(0) != want:
+            errs.append('C9 %s behaviour region for %s stale vs manifest (run '
+                        'manifest_emit.py --write)' % (cat_p, stem))
+        elif not (0 <= f0 < m.start() and m.end() <= f1):
+            errs.append('C9 %s behaviour region for %s is not inside '
+                        'fishCatalog()' % (cat_p, stem))
     for stem, b in manifest_emit.behavior_facts(on_disk).items():
         em = re.search(r'\{\s*name: "[^"]*", file: "%s".*?\}' % re.escape(stem),
                        cat, re.S)

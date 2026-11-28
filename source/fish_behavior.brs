@@ -325,17 +325,49 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
 end sub
 
 
+' Helper to resolve a species art bucket (handles both f.art.buckets and f.art.b).
+function targetBucketArt(f as object, b as integer) as object
+    if f = invalid or f.art = invalid then return invalid
+    if f.art.buckets <> invalid and b >= 0 and b < f.art.buckets.count() then
+        return f.art.buckets[b]
+    else if f.art.b <> invalid and b >= 0 and b < f.art.b.count() then
+        return f.art.b[b]
+    end if
+    return invalid
+end function
+
+
 ' Begin an arc if this species/bucket/state qualifies. Runs INSIDE the facing
 ' flip: oldFace is the side the fish showed until this frame. Returning with
 ' f.turn2 = invalid means v1 takes the flip (its normal 3-cell flash).
 sub startTurn2(ctx as object, f as object, oldFace as integer)
     m2 = turn2MetaFor(f.artKey)
     if m2 = invalid then return
-    if f.bucket <> 0 then return                     ' near bucket only (art law)
     if f.resting then return                         ' bunched fish keep v1 flip
     if f.y + f.h * 0.5 > ctx.H * 0.82 then return   ' keep arcs off the sand
+
+    f.weaveTo = -1
+    if f.bucket = 1 or f.bucket = 2 then
+        ' Solo cruising fish near the reef band (mid_reef starts ~0.38*H, sand foot ~0.80*H)
+        nearReef = (f.y + f.h * 0.5 >= ctx.H * 0.38) and (f.y + f.h * 0.5 <= ctx.H * 0.80)
+        if not f.school and nearReef then
+            targetBucket = 2
+            if f.bucket = 2 then targetBucket = 1
+            bkArt = targetBucketArt(f, targetBucket)
+            if bkArt <> invalid and Rnd(100) <= 18 then
+                f.weaveTo = targetBucket
+            end if
+        end if
+        if f.weaveTo < 0 then return
+    else if f.bucket <> 0 then
+        return
+    end if
+
     ta2 = turn2ArtFor(ctx, f.artKey)
-    if ta2 = invalid then return
+    if ta2 = invalid then
+        f.weaveTo = -1
+        return
+    end if
     ' pivot of the arc = current velocity direction; a nearly-stationary fish
     ' starts from its facing instead
     v = Sqr(f.vx * f.vx + f.vy * f.vy)
@@ -392,6 +424,45 @@ sub stepTurn2(ctx as object, f as object, dt as float)
     vv = a2.spd0 * (1.0 - a2.dip * Sin(3.1415926535897932384 * es))
     f.vx = vv * (a2.ux * cs - a2.uy * sn)
     f.vy = vv * (a2.ux * sn + a2.uy * cs)
+
+    ' At the midpoint of the turn2 arc (head-on pose, t >= dur * 0.5), seamlessly switch depth layers
+    if f.weaveTo <> invalid and f.weaveTo >= 0 and a2.t >= a2.dur * 0.5 then
+        targetBucket = f.weaveTo
+        oldBucket = f.bucket
+        bk = invalid
+        if ctx.buckets <> invalid and targetBucket < ctx.buckets.count() then
+            bk = ctx.buckets[targetBucket]
+        end if
+        bkArt = targetBucketArt(f, targetBucket)
+        if bk <> invalid and bkArt <> invalid then
+            f.bucket = targetBucket
+            f.z = bk.z
+            f.sprite.SetZ(f.z)
+            f.w = bkArt.w
+            f.h = bkArt.h
+            f.spdMul = bk.speed
+            oldSpeed = 1.0
+            if ctx.buckets <> invalid and oldBucket < ctx.buckets.count() then
+                oldSpeed = ctx.buckets[oldBucket].speed
+            end if
+            if oldSpeed > 0.0 then
+                f.cruise = f.cruise * (bk.speed / oldSpeed)
+                f.speed = f.cruise
+            end if
+            sc = ctx.scale
+            if sc <= 0.0 then sc = 1.0
+            f.animK = 1.0 / (55.0 * sc * bk.speed)
+            f.schoolKey = f.artKey + "|" + stri(targetBucket).trim()
+            ' Clear scratch pitch bitmaps so there are zero stale bitmaps
+            f.pitchBm = invalid
+            f.pitchReg = invalid
+            f.pitch = invalid
+            f.pitchState = 0
+            print "[turn2] "; f.artKey; " id"; f.id; " reef weave b"; oldBucket; " -> b"; targetBucket; " z="; f.z
+        end if
+        f.weaveTo = -1
+    end if
+
     ' done is honored by the draw block, after the final cell is painted
     if e >= 1.0 then a2.done = true
 end sub

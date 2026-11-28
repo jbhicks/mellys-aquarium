@@ -65,8 +65,8 @@ end function
 '   terr    0..1 (optional, v0.16) territorial: claims and guards a reef zone
 function fishCatalog() as object
     return [
-        ' BAKE-05 behaviour pilot (yellow_tang only): the keys in the generated
-        ' region come from fish_manifest.json `behavior` (manifest_emit.py);
+        ' BAKE-05 behaviour emit (yellow_tang, convict_tang, achilles_tang): keys in the
+        ' generated regions come from fish_manifest.json `behavior` (manifest_emit.py);
         ' band is gated against the manifest by C9 but stays hand-placed in the
         ' trait line below until the pilot widens. Traits stay hand-authored.
 ' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
@@ -75,9 +75,13 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.2, bold: 0.6, school: 0.35, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
         { name: "anthias", file: "anthias", group: [4, 6], speed: [55, 85], weight: 14, night: true,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.25, school: 1.0, band: [0.12, 0.60], curious: 0.1, diet: "planktivore" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "convict tang", file: "convict_tang", group: [2, 3], speed: [40, 60], weight: 10,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.35, band: [0.20, 0.68], curious: 0.2, diet: "herbivore (turf algae)" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "achilles tang", file: "achilles_tang", group: [1, 1], speed: [45, 65], weight: 8, terr: 0.6,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.5, bold: 0.7, school: 0.0, band: [0.20, 0.68], curious: 0.3, diet: "herbivore (algae)" },
         { name: "moorish idol", file: "moorish_idol", group: [1, 2], speed: [30, 45], weight: 9,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.4, school: 0.15, band: [0.15, 0.62], curious: 0.5, diet: "omnivore (sponges, algae)" },

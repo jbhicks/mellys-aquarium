@@ -67,3 +67,10 @@ oCompositor, plus a 32-entry sandTop(x) contour table + high-altitude cutoff for
 oBitmap.DrawRotatedObject into a padded per-fish scratch 
 oBitmap (+-12 deg with hysteresis >10 deg engage / <7 deg release, bypassed during turn/turn2/rest, freed on fish exit).
 - **2.5D Direct-2D Fish Lighting Spread (	ools/fish-3d/build/candidate_2d3d/)**: generated 4-species Before vs After contact strip (spotfin, milletseed_butterfly, pyramid_butterfly, lame_angel; images/fish/ untouched).
+
+## 2026-11-27 18:50 — Batch 15 complete & pushed to main
+
+- **2.5D Reef Weaving (source/fish_behavior.brs)**: solo cruising fish in mid/ar near the reef band roll an 18% chance on startTurn2 to weave between mid (=1) and ar (=2) at the head-on midpoint (	 >= dur * 0.5), updating z, w, h, spdMul and clearing scratch pitch bitmaps cleanly.
+- **Shadow Bucket-Sync & Depth Separation (source/main.brs)**: hides shadows immediately when .bucket >= 2, lazily restores shadows on ar -> mid weaves, and separates 
+ear (+8 * scale) vs mid (-6 * scale) shadows across the sand floor.
+- **BAKE-05 Tang Behavioral Emit (ish_manifest.json, manifest_emit.py, manifest_check.py, source/fish_catalog.brs)**: extended 2202eae behavioral emit + C9 drift gate to chilles_tang and convict_tang alongside yellow_tang.

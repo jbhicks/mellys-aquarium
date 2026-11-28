@@ -5,6 +5,22 @@
  },
  "fish": {
   "achilles_tang": {
+   "behavior": {
+    "band": [
+     0.2,
+     0.68
+    ],
+    "group": [
+     1,
+     1
+    ],
+    "speed": [
+     45,
+     65
+    ],
+    "terr": 0.6,
+    "weight": 8
+   },
    "cell": [
     110,
     62
@@ -322,6 +338,21 @@
    }
   },
   "convict_tang": {
+   "behavior": {
+    "band": [
+     0.2,
+     0.68
+    ],
+    "group": [
+     2,
+     3
+    ],
+    "speed": [
+     40,
+     60
+    ],
+    "weight": 10
+   },
    "cell": [
     100,
     49
