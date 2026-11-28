@@ -736,8 +736,10 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 ### Tasks
 
 - [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
-      eye-band segmentation, two-segment read, bright gap between them), wired next to
-      `snout_profile_gate.py` in the `tools/webgl/pilot/fish_gate.py` six-stage list.
+      eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
+      a bright annular edge — ring/arc of ≥~3x local head luminance, partial or full annulus
+      — NOT eye-region brightness), wired next to `snout_profile_gate.py` in the
+      `tools/webgl/pilot/fish_gate.py` six-stage list.
 - [ ] yellow_tang — 3D loft, eye-region texture: the photo-skin UV smears the eye into a
       mouth band (film id S2byellow, `build/gltf/yellow_tang_t01c1{,_webgl}.glb` +
       `build/skins/yellow_tang_t01c1_skin.png`) → eye-region repaint on the skin + re-film.
@@ -746,7 +748,9 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       `_skin.png`) → bounded dark-ink/eye-band restore warp pass.
 - [ ] achilles_tang — 3D loft (`achilles_tang_t04.glb`, VERIFY-23 closed), pigment: the
       pinned dark photo (md5 27395c91…, ink median 20) crushes the eye read on an
-      already-dark face → LOCAL eye-ring repaint only (TANG-01 case law bans global brighten).
+      already-dark face → LOCAL eye-ring repaint only — the ring is measured in the photo, so
+      the repaint restores a feature rather than inventing brightness (TANG-01 case law bans
+      global brighten).
 - [ ] moorish_idol — 3D (`moorish_idol_v3.glb`), UV mapping: the v2/v3 flat side-projection UV
       fuses the eye ring (queen-minted law, DECISION-LOG ~L5902) → frontal UV re-anchor per
       the `tools/fish-3d/queen_frontal_reanchor.py` / `queen_frontal_strip.py` playbook.
@@ -766,8 +770,15 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       flat emission texture and never photo-verified → replace the source via the proven
       direct-2D photo route, or repaint the eye region.
 
-### Gate note — honest limit
+### Reference-law finding (measured 2026-11-28)
 
-The "do achilles/moorish legitimately have dark eyes?" reference check is
-running separately; if a species' eye is legitimately dark, the gate must
-assert an eye LINE/outline read, not brightness.
+Both species legitimately have a DARK eye — an "eye region brighter than head" gate
+is WRONG for them; the probe must assert an OUTLINE read.
+
+- achilles_tang (`tools/fish-photo/src/achilles_tang.jpg`, 1152x864, eye ≈(959,361)): pupil
+  #111213 L≈18 = 0.43x head; periocular annulus #444A51 L≈73 = 1.7x the #292A2D L≈42 head
+  pigment; ring band r12–26 (~8–14 px wide) around a ~24 px pupil; separate white cheek
+  teardrop. The pinned studio skin renders pupil+ring the same way.
+- moorish_idol (`tools/fish-photo/src/moorish_idol.jpg`, 1024x1024, pupil ≈(764,346)): pupil
+  core L≈30–40 (same class as the black band, L≈26–56), encircled by a ~3–6 px blue-white
+  ring L≈145–230 (~3–6x the band) merging rearward into the white facial stripe behind the eye.
