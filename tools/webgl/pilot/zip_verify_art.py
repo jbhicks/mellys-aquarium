@@ -138,6 +138,23 @@ def art_gate(name, data):
         fails.append('fill: cell %d is %.1f%% of its own silhouette bbox (< %.0f%%) - '
                      'hollow sheet, would draw as a transparent fish'
                      % (worst_k, worst * 100, MIN_FILL * 100))
+    # FISH-MOVE-05 law (2026-11-28): swim and turn2 _l.png sheets MUST be
+    # byte-exact PER-CELL mirrors of _r.png (preserving frame order 0..n-1).
+    # Whole-strip FLIP_LEFT_RIGHT reverses frame order to n-1..0 and makes
+    # left-swimming fish flap backwards (tail->head).
+    if name.endswith('_l.png') and not stem.startswith('turn_'):
+        r_path = os.path.join(FISH, stem + '_r.png')
+        if os.path.exists(r_path):
+            im_r = Image.open(r_path).convert('RGBA')
+            if im_r.size != im.size:
+                fails.append('mirror: _l size %s != _r size %s' % (im.size, im_r.size))
+            else:
+                bad_cells = [k for k in range(n)
+                             if im.crop((k * cw, 0, (k + 1) * cw, h)).tobytes()
+                             != im_r.crop((k * cw, 0, (k + 1) * cw, h)).transpose(Image.FLIP_LEFT_RIGHT).tobytes()]
+                if bad_cells:
+                    fails.append('mirror: %d/%d cells in _l are NOT per-cell mirrors of _r '
+                                 '(whole-strip flip reverses swim wave, FISH-MOVE-05)' % (len(bad_cells), n))
     return fails
 
 

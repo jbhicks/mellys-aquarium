@@ -142,7 +142,8 @@ def main():
     la = np.asarray(l_im.convert('RGBA'))
     cw = r_im.width // n
     worst_hole, corner_bad = 0, 0
-    mirror_ok = bool(np.array_equal(la, np.fliplr(ra)))
+    mirror_ok = bool(all(np.array_equal(la[:, k * cw:(k + 1) * cw], np.fliplr(ra[:, k * cw:(k + 1) * cw]))
+                         for k in range(n)))
     for k in range(n):
         cr = ra[:, k * cw:(k + 1) * cw]
         a = cr[..., 3]
@@ -152,7 +153,7 @@ def main():
     G['swim'] = {'cell': [cw, r_im.height], 'mirror_exact': bool(mirror_ok),
                  'corner_opaque_cells': corner_bad, 'worst_enclosed_hole_px': worst_hole}
     if not mirror_ok:
-        G['fails'].append('_l is NOT the byte-exact full-strip mirror of _r')
+        G['fails'].append('_l is NOT the byte-exact per-cell mirror of _r (FISH-MOVE-05)')
     if corner_bad:
         G['fails'].append('opaque swim corners in %d cells' % corner_bad)
     if worst_hole > 50:

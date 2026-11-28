@@ -22,8 +22,8 @@ with a formula I could have mis-derived.
 NOSE END IS DERIVED, NOT ASSUMED. The head is solid tissue and the caudal fin is a thin membrane, so the nose band
 holds far more opaque area than the tail band. That is a measurement, and it is cross-checked against the file
 convention (`<file>_r.png faces right`, main.brs L71); disagreement is printed instead of being silently trusted.
-The _l sheets are mirrored, so they must show the same |lag| with the OPPOSITE sign - an internal calibration that
-uses no convention at all.
+The _l sheets are per-cell mirrored (preserving frame order 0..N-1), so with nose_left derived they must show the
+same |lag| and the SAME forward (+) sign - a whole-strip flip reverses frame order and flips the sign negative.
 
 usage: sheet_gait_probe.py [--verbose]
 """

@@ -35,12 +35,10 @@ usage:
                   red stays blocking, and an UNKNOWN route class blocks stage
                   B before the gate even runs (a blind row is not a pass).
 
-MIRROR LAW (measured 2026-11-19 on all 23 shipped swim pairs, not invented):
-two byte-exact conventions exist in production and both are gate-green -
-  whole-flip  _l == FLIP_LEFT_RIGHT(entire strip)   (pilot_bake.py, 3D film chain)
-  in-place    _l cell i == fliplr(_r cell i)        (fish-photo/swim.py, photo route)
-A candidate must match its species' SHIPPED pair convention exactly; a new
-species must use in-place (the channel-documented law, main.brs L74).
+MIRROR LAW (FISH-MOVE-05, 2026-11-28 — unified across all 24 species):
+  in-place    _l cell i == fliplr(_r cell i)   (preserves forward frame order 0..N-1)
+Whole-strip FLIP_LEFT_RIGHT reverses frame order to N-1..0 (playing the swim
+wave backwards tail->head when swimming left) and is a hard FAIL.
 
 Evidence: pilot/promote_evidence/<stem>-<utc>.json (git-ignored temp class,
 tools/artifacts.json) with sha256 + every verdict. Exit 0 = promotable.
@@ -82,26 +80,20 @@ def mirror_conventions(r, l):
     return percell, int((l != np.fliplr(r)).any(axis=2).sum())
 
 
-def mirror_check(cand_r, cand_l, ship_r, ship_l):
-    """Byte-exact under one of the two production conventions, and the SAME
-    convention the shipped pair uses (a silent convention flip is an art change)."""
+def mirror_check(cand_r, cand_l, ship_r=None, ship_l=None):
+    """FISH-MOVE-05 law: _l MUST be the byte-exact in-place per-cell mirror of _r.
+    Whole-strip FLIP_LEFT_RIGHT reverses frame order (N-1..0) and is rejected."""
     cr, cl = (np.asarray(Image.open(p).convert('RGBA')) for p in (cand_r, cand_l))
     if cr.shape != cl.shape:
         return {'ok': False, 'note': '_l size differs from _r'}
     percell, whole = mirror_conventions(cr, cl)
-    if percell and whole:
+    if percell != 0:
+        if whole == 0:
+            return {'ok': False, 'percell_diff_px': percell, 'wholeflip_diff_px': whole,
+                    'note': 'candidate _l is whole-strip flipped (reverses frame order, FISH-MOVE-05); per-cell mirror required'}
         return {'ok': False, 'percell_diff_px': percell, 'wholeflip_diff_px': whole,
-                'note': 'candidate _l is not a byte-exact mirror under either law'}
-    conv = 'in-place' if percell == 0 else 'whole-flip'
-    if ship_r and ship_l:
-        sr, sl = (np.asarray(Image.open(p).convert('RGBA')) for p in (ship_r, ship_l))
-        p2, w2 = mirror_conventions(sr, sl)
-        ship_conv = 'in-place' if p2 == 0 else ('whole-flip' if w2 == 0 else 'NONE')
-        if ship_conv != conv:
-            return {'ok': False, 'candidate_convention': conv,
-                    'shipped_convention': ship_conv,
-                    'note': 'convention flip vs shipped art'}
-    return {'ok': True, 'convention': conv}
+                'note': 'candidate _l is not a byte-exact per-cell mirror of _r'}
+    return {'ok': True, 'convention': 'in-place'}
 
 
 # Tank-stage route law (docs/stories/direct-2d-audit.md, measured: "tank FAILED

@@ -303,7 +303,7 @@ occasional foreground passes without z-popping, resolution pumping, memory
 warnings, or a drop below the measured frame-rate target.
 ## FISH-MOVE-05 — Left-facing tail beat reads backwards (whole-strip flip reverses frame order)
 
-**Priority/status:** **P0 (M0/M1) / Ready — REOPENED 2026-11-28 (smoking-gun root cause proven byte-for-byte).**
+**Priority/status:** **M0/M1 / FIXED & SHIPPED 2026-11-28 (all 18 3D `_l.png` swim sheets rebuilt per-cell losslessly; `pilot_bake.py`, `promote.py`, `zip_verify_art.py`, `sheet_gait_probe.py`, `bake_evidence.py` locked to per-cell mirror; deployed to Roku).**
 Earlier 2026-11-21/23 "Done" closure VOIDED: human re-reported on Roku TV 2026-11-28 ("doesn't look like it's flapping the right way when swimming left, like it's backwards"), and direct byte audit of all 24 `images/fish/<species>_{r,l}.png` pairs uncovered the exact bug + the two gate blind spots that hid it:
 
 ### Root cause (measured 2026-11-28)

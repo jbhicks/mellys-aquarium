@@ -330,16 +330,20 @@ def main():
         print('sheet closure: filled %d | kept-big %d | kept-body %d' % (
             sheet_closure['filled'], sheet_closure['kept_big'], sheet_closure['kept_body']),
             file=sys.stderr)
-    def write_r_l(img12, tag):
+    def write_r_l(frames_list, tag):
         outs = {}
-        flipped = img12.transpose(Image.FLIP_LEFT_RIGHT)
-        for sfx, img in (('r', img12), ('l', flipped)):
+        img_r = strip(frames_list)
+        # FISH-MOVE-05 law: mirror EACH cell in place so frame order 0..N-1 is
+        # preserved on _l.png (whole-strip FLIP_LEFT_RIGHT reverses frame order
+        # to N-1..0 and plays the swim wave tail->head when swimming left).
+        img_l = strip([fr.transpose(Image.FLIP_LEFT_RIGHT) for fr in frames_list])
+        for sfx, img in (('r', img_r), ('l', img_l)):
             p = os.path.join(a.out, tag + '_' + sfx + '.png')
             img.save(p, optimize=True)
             outs[sfx] = (os.path.getsize(p), img.size)
         return outs
-    s12 = write_r_l(strip(small), tag12)
-    s6 = write_r_l(strip(small[::2]), tag6)
+    s12 = write_r_l(small, tag12)
+    s6 = write_r_l(small[::2], tag6)
 
     # 4. contact sheet for human review (per-CELL size — master.size is the
     # whole strip; using it for cells stretches every frame)
