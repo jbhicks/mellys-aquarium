@@ -133,6 +133,14 @@ readable without requiring a big-bang rewrite or new runtime dependency.
 **Priority/status:** M0/M5 / Verification. Historical reboots are not proof of a
 current defect; do not rewrite allocation code without new evidence.
 
+**2026-11-27 attempt:** a reconnect loop was armed against the witnessed
+v0.25.41 Option A package (`817156aa…`) for a >15-minute day/night soak. After
+3h the loop remained healthy but captured ZERO `[aquarium] stats` lines because
+the screensaver never stayed active on the TV (console accepted then immediately
+closed). This is an environmental block, not a soak result. Leave the Roku idle
+for Aquarium to start; the logger is `/tmp/opencode/roku03-soak-v0.25.41.log`.
+No ROKU-03 verdict is claimed.
+
 ### Implementation shape
 
 - Run extended day, night, twilight-transition, visitor, species-churn, and
