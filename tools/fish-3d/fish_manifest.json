@@ -437,6 +437,22 @@
    }
   },
   "flame_angel": {
+   "behavior": {
+    "band": [
+     0.2,
+     0.65
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "name": "flame angelfish",
+    "speed": [
+     30,
+     48
+    ],
+    "weight": 7
+   },
    "cell": [
     105,
     85
@@ -888,6 +904,21 @@
    }
   },
   "milletseed_butterfly": {
+   "behavior": {
+    "band": [
+     0.28,
+     0.7
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "speed": [
+     30,
+     45
+    ],
+    "weight": 8
+   },
    "cell": [
     105,
     85
@@ -1012,6 +1043,21 @@
    }
   },
   "ornate_butterfly": {
+   "behavior": {
+    "band": [
+     0.3,
+     0.72
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "speed": [
+     30,
+     45
+    ],
+    "weight": 8
+   },
    "cell": [
     100,
     69
@@ -1301,6 +1347,21 @@
    }
   },
   "pyramid_butterfly": {
+   "behavior": {
+    "band": [
+     0.15,
+     0.6
+    ],
+    "group": [
+     2,
+     4
+    ],
+    "speed": [
+     40,
+     60
+    ],
+    "weight": 8
+   },
    "cell": [
     105,
     85
@@ -1370,6 +1431,21 @@
    }
   },
   "queen_angelfish": {
+   "behavior": {
+    "band": [
+     0.25,
+     0.7
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "speed": [
+     30,
+     45
+    ],
+    "weight": 9
+   },
    "cell": [
     120,
     75
@@ -1448,6 +1524,21 @@
    }
   },
   "raccoon_butterfly": {
+   "behavior": {
+    "band": [
+     0.3,
+     0.72
+    ],
+    "group": [
+     1,
+     2
+    ],
+    "speed": [
+     30,
+     45
+    ],
+    "weight": 8
+   },
    "cell": [
     105,
     90
@@ -1606,6 +1697,22 @@
    }
   },
   "spotfin": {
+   "behavior": {
+    "band": [
+     0.25,
+     0.7
+    ],
+    "group": [
+     1,
+     3
+    ],
+    "name": "spotfin butterfly",
+    "speed": [
+     35,
+     55
+    ],
+    "weight": 8
+   },
    "cell": [
     100,
     73

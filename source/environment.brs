@@ -134,6 +134,9 @@ end function
 
 
 sub updateCaustics(ctx as object, nowS as float)
+    if ctx.planktonTiers = invalid and ctx.plankton <> invalid and ctx.plankton.count() > 0 then
+        syncPlanktonDepthTiers(ctx)
+    end if
     if ctx.caus = invalid then return
     for each L in ctx.caus
         if L.sprites.count() > 0 then
@@ -154,6 +157,55 @@ sub updateCaustics(ctx as object, nowS as float)
             end for
         end if
     end for
+end sub
+
+' Graduate marine snow / motes into 3 subtle depth parallax tiers:
+' Tier 0 (far): z 4 (behind mid-reef), 0.55x speed, smaller amp, cooler tint (tint 1)
+' Tier 1 (mid): z 17 (between mid-reef and front-mid), 1.0x speed, balanced
+' Tier 2 (near): z 45 (in front of foreground rock), 1.55x speed, larger amp, crisper tint (tint 0)
+sub syncPlanktonDepthTiers(ctx as object)
+    if ctx.plankton = invalid or ctx.plankton.count() = 0 then return
+    n = ctx.plankton.count()
+    for i = 0 to n - 1
+        p = ctx.plankton[i]
+        if p.tier = invalid then
+            p.baseVx = p.vx
+            p.baseVy = p.vy
+            p.baseAmp = p.amp
+            if i < int(n * 0.45) then
+                p.tier = 0
+            else if i < int(n * 0.78) then
+                p.tier = 1
+            else
+                p.tier = 2
+            end if
+        end if
+        if p.tier = 0 then
+            p.vx = p.baseVx * 0.55
+            p.vy = p.baseVy * 0.55
+            p.amp = p.baseAmp * 0.60
+            p.tint = 1
+            p.sprite.SetZ(4)
+            if ctx.speckDim <> invalid and ctx.speckDim.count() > 1 then
+                p.sprite.SetRegion(ctx.speckDim[1])
+            end if
+        else if p.tier = 1 then
+            p.vx = p.baseVx
+            p.vy = p.baseVy
+            p.amp = p.baseAmp
+            p.sprite.SetZ(17)
+        else
+            p.vx = p.baseVx * 1.55
+            p.vy = p.baseVy * 1.55
+            p.amp = p.baseAmp * 1.45
+            p.tint = 0
+            p.sprite.SetZ(45)
+            if ctx.speckDim <> invalid and ctx.speckDim.count() > 0 then
+                p.sprite.SetRegion(ctx.speckDim[0])
+            end if
+        end if
+    end for
+    ctx.planktonTiers = 3
 end sub
 
 
@@ -400,6 +452,7 @@ sub dayMaintenance(ctx as object)
     if ctx.glowJob >= 0 then
         buildParticleKit(ctx)
         reskinParticles(ctx)
+        syncPlanktonDepthTiers(ctx)
         ctx.glowJob = -1
         return
     end if

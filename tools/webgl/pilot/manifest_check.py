@@ -204,8 +204,12 @@ def main():
                 errs.append('C9 %s: manifest behaviour %s=%r missing from the '
                             'shipped entry' % (stem, k, v))
                 continue
-            wantv = ([float(x) for x in v] if isinstance(v, list)
-                     else (v if isinstance(v, bool) else float(v)))
+            if isinstance(v, list):
+                wantv = [float(x) for x in v]
+            elif isinstance(v, bool) or isinstance(v, str):
+                wantv = v
+            else:
+                wantv = float(v)
             if c9val(entry[k]) != wantv:
                 errs.append('C9 %s: entry %s=%s != manifest behaviour %s'
                             % (stem, k, entry[k], v))

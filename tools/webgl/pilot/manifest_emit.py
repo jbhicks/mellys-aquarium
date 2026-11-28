@@ -159,7 +159,7 @@ def fmt_list(v):
 
 def behavior_facts(man=None):
     """BAKE-05 half-2: {stem: behavior dict} for manifest rows carrying a
-    `behavior` block (yellow_tang, convict_tang, achilles_tang)."""
+    `behavior` block (10 manifest-managed species: 3 tangs, 5 butterflyfish, 2 angelfish)."""
     man = man or json.load(open(MANIFEST))
     return {s: row['behavior'] for s, row in man['fish'].items()
             if isinstance(row, dict) and 'behavior' in row}
@@ -169,7 +169,8 @@ def behavior_entry(stem, b):
     missing = [k for k in ('group', 'speed', 'weight') if k not in b]
     if missing:
         raise SystemExit('emit: %s behavior block lacks %s' % (stem, missing))
-    parts = ['name: "%s"' % stem.replace('_', ' '), 'file: "%s"' % stem,
+    name = b.get('name', stem.replace('_', ' '))
+    parts = ['name: "%s"' % name, 'file: "%s"' % stem,
              'group: %s' % fmt_list(b['group']),
              'speed: %s' % fmt_list(b['speed']),
              'weight: %s' % fmt_val(b['weight'])]
@@ -202,10 +203,10 @@ def update_catalog(cur, man=None):
         if pat.search(new):
             new = pat.sub(block, new)
         else:
-            pat_open = re.compile(r'(\s*\{\s*name: "[^"]*", file: "' + re.escape(stem) + r'",[^\n]*\n)')
+            pat_open = re.compile(r'(\n[ \t]*\{\s*name: "[^"]*", file: "' + re.escape(stem) + r'",[^\n]*\n)')
             if not pat_open.search(new):
                 raise SystemExit('emit: could not find entry for %s in fishCatalog()' % stem)
-            new = pat_open.sub(block, new, count=1)
+            new = pat_open.sub(lambda m: '\n' + block, new, count=1)
     return new
 
 

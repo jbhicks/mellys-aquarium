@@ -347,19 +347,39 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
     if f.y + f.h * 0.5 > ctx.H * 0.82 then return   ' keep arcs off the sand
 
     f.weaveTo = -1
-    if f.bucket = 1 or f.bucket = 2 then
+    if f.bucket = 0 then
+        ' Solo cruising fish in the lower tank (y + 0.5*h >= 0.48*H) can weave near -> mid (b=0 -> b=1)
+        if not f.school and (f.y + f.h * 0.5 >= ctx.H * 0.48) then
+            bkArt1 = targetBucketArt(f, 1)
+            if bkArt1 <> invalid and Rnd(100) <= 12 then
+                f.weaveTo = 1
+            end if
+        end if
+    else if f.bucket = 1 or f.bucket = 2 then
         ' Solo cruising fish near the reef band (mid_reef starts ~0.38*H, sand foot ~0.80*H)
         nearReef = (f.y + f.h * 0.5 >= ctx.H * 0.38) and (f.y + f.h * 0.5 <= ctx.H * 0.80)
         if not f.school and nearReef then
-            targetBucket = 2
-            if f.bucket = 2 then targetBucket = 1
-            bkArt = targetBucketArt(f, targetBucket)
-            if bkArt <> invalid and Rnd(100) <= 18 then
-                f.weaveTo = targetBucket
+            if f.bucket = 1 then
+                ' mid cruisers: 10% chance to weave mid -> near (b=0), else 18% chance to weave mid -> far (b=2)
+                bkArt0 = targetBucketArt(f, 0)
+                if bkArt0 <> invalid and Rnd(100) <= 10 then
+                    f.weaveTo = 0
+                else
+                    bkArt2 = targetBucketArt(f, 2)
+                    if bkArt2 <> invalid and Rnd(100) <= 18 then
+                        f.weaveTo = 2
+                    end if
+                end if
+            else if f.bucket = 2 then
+                ' far cruisers: 18% chance to weave far -> mid (b=1)
+                bkArt1 = targetBucketArt(f, 1)
+                if bkArt1 <> invalid and Rnd(100) <= 18 then
+                    f.weaveTo = 1
+                end if
             end if
         end if
         if f.weaveTo < 0 then return
-    else if f.bucket <> 0 then
+    else
         return
     end if
 
@@ -468,10 +488,18 @@ sub stepTurn2(ctx as object, f as object, dt as float)
 end sub
 
 
-' Subtle ±12° climb/dive pitch rotation during non-turning cruise (2.5D pitch).
+' Subtle 2-rung climb/dive pitch rotation during non-turning cruise (2.5D pitch).
 ' Rotates cruise swim frames via roBitmap.DrawRotatedObject into a compact scratch bitmap.
 sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     if f = invalid or f.sprite = invalid then return
+
+    ' Smooth vertical velocity to eliminate single-frame pitch jitter
+    if f.smoothVy = invalid then
+        f.smoothVy = f.vy
+    else
+        f.smoothVy = 0.75 * f.smoothVy + 0.25 * f.vy
+    end if
+
     ' Never engage during turn or turn2 arcs, or when resting
     if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.resting then
         if f.pitch <> invalid then
@@ -481,37 +509,42 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
         return
     end if
 
-    a = Abs(f.vy)
+    a = Abs(f.smoothVy)
     b = f.vx * f.face
     if b < 0.5 then b = 0.5
     deg = Atn(a / b) * 57.29577951308232
 
     p = f.pitch
     if p = invalid then
-        ' Hysteresis: engage when Abs(deg) > 10.0 and fish has forward speed
-        if deg <= 10.0 then return
+        ' Hysteresis: engage when Abs(deg) > 8.0 and fish has forward cruise speed
+        if deg <= 8.0 then return
         if spd < f.cruise * 0.35 then return
         dir = 1
-        if f.vy < 0 then dir = -1
-        f.pitch = { dir: dir, deg: deg, lastFi: -1, lastFace: 0 }
+        if f.smoothVy < 0 then dir = -1
+        rung = 8.0
+        if deg > 16.0 then rung = 15.0
+        f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0 }
         p = f.pitch
     else
-        ' Hysteresis: release when Abs(deg) < 7.0 or fish stops
-        if deg < 7.0 or spd < f.cruise * 0.18 then
+        ' Hysteresis: release when Abs(deg) < 6.0 or fish stops
+        if deg < 6.0 or spd < f.cruise * 0.18 then
             f.pitch = invalid
             f.frame = -99
             return
         end if
         dir = 1
-        if f.vy < 0 then dir = -1
+        if f.smoothVy < 0 then dir = -1
         p.dir = dir
         p.deg = deg
+        rung = 8.0
+        if deg > 16.0 then rung = 15.0
+        p.rung = rung
     end if
 
-    ' Pitch is active: render subtle ±12° rotated frame into scratch roBitmap
+    ' Pitch is active: render 2-rung (±8° or ±15°) rotated frame into scratch roBitmap
     fi = int(f.animPh)
     fk = (fi + 1) * f.face
-    if fi = p.lastFi and f.face = p.lastFace and f.pitchReg <> invalid then
+    if fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and f.pitchReg <> invalid then
         f.frame = fk
         return
     end if
@@ -531,9 +564,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
         f.pitchReg.SetPreTranslation(ox, oy)
     end if
 
-    if f.art = invalid or f.art.buckets = invalid then return
-    if f.bucket < 0 or f.bucket >= f.art.buckets.count() then return
-    bkArt = f.art.buckets[f.bucket]
+    bkArt = targetBucketArt(f, f.bucket)
     if bkArt = invalid then return
     srcReg = invalid
     if f.face = 1 then
@@ -547,10 +578,10 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     end if
     if srcReg = invalid then return
 
-    ' Angle: ±12°
-    ' Climbing (vy < 0): right -> -12° (head up), left -> +12° (head up)
-    ' Diving (vy > 0): right -> +12° (head down), left -> -12° (head down)
-    pitchDeg = p.dir * f.face * 12.0
+    ' 2-rung pitch: ±8° for 8° < |deg| <= 16°, ±15° for |deg| > 16°
+    ' Climbing (smoothVy < 0): right -> -rung (head up), left -> +rung (head up)
+    ' Diving (smoothVy > 0): right -> +rung (head down), left -> -rung (head down)
+    pitchDeg = p.dir * f.face * p.rung
 
     f.pitchBm.Clear(&H00000000)
     srcReg.SetPreTranslation(-int(f.w / 2), -int(f.h / 2))
@@ -561,6 +592,7 @@ sub updatePitchPose(ctx as object, f as object, spd as float, tnow as float)
     f.frame = fk
     p.lastFi = fi
     p.lastFace = f.face
+    p.lastRung = p.rung
 end sub
 
 ' Partial-yaw pose selection (FISH-MOVE-02 clause 4). A NEAR fish whose

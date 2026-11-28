@@ -74,3 +74,10 @@ oBitmap (+-12 deg with hysteresis >10 deg engage / <7 deg release, bypassed duri
 - **Shadow Bucket-Sync & Depth Separation (source/main.brs)**: hides shadows immediately when .bucket >= 2, lazily restores shadows on ar -> mid weaves, and separates 
 ear (+8 * scale) vs mid (-6 * scale) shadows across the sand floor.
 - **BAKE-05 Tang Behavioral Emit (ish_manifest.json, manifest_emit.py, manifest_check.py, source/fish_catalog.brs)**: extended 2202eae behavioral emit + C9 drift gate to chilles_tang and convict_tang alongside yellow_tang.
+
+## 2026-11-27 21:50 — Batch 16 complete & pushed to main
+
+- **2.5D 2-Rung Smooth Pitch + 3-Layer Weaving (source/fish_behavior.brs)**: exponential vertical velocity smoothing (.smoothVy), 2 smooth pitch rungs (+-8 deg and +-15 deg, <6 deg release), and full 
+ear <-> mid <-> far solo reef weaving at 	urn2 midpoint.
+- **3-Tier Depth-Parallax Marine Snow (source/environment.brs)**: added syncPlanktonDepthTiers(ctx) assigning far (z=4, 0.55x), mid (z=17, 1.0x), and near (z=45, 1.55x) depth parallax across marine snow motes at zero extra bitmap RAM.
+- **BAKE-05 Behavioral Emit (10 species)**: extended ish_manifest.json, manifest_emit.py, manifest_check.py (C9), and source/fish_catalog.brs to emit 7 butterflyfish & angelfish species alongside the 3 tangs.

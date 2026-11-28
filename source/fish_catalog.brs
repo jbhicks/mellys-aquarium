@@ -87,11 +87,17 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.4, school: 0.15, band: [0.15, 0.62], curious: 0.5, diet: "omnivore (sponges, algae)" },
         { name: "humuhumu", file: "humuhumu", group: [1, 1], speed: [28, 42], weight: 9, terr: 0.9,
           size: 2, threat: 0.45, dash: true, prey: false, aggr: 0.6, bold: 0.9, school: 0.0, band: [0.35, 0.76], curious: 0.8, diet: "carnivore (urchins, crabs)" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "raccoon butterfly", file: "raccoon_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore / omnivore" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "ornate butterfly", file: "ornate_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.30, 0.72], curious: 0.6, diet: "corallivore (coral polyps)" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "milletseed butterfly", file: "milletseed_butterfly", group: [1, 2], speed: [30, 45], weight: 8,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.2, band: [0.28, 0.70], curious: 0.6, diet: "corallivore / omnivore" },
         { name: "saddle wrasse", file: "saddle_wrasse", group: [1, 1], speed: [70, 100], weight: 9, bottom: true,
           size: 2, threat: 0.8, dash: true, prey: false, aggr: 0.8, bold: 0.8, school: 0.0, band: [0.28, 0.82], curious: 0.4, diet: "carnivore (small inverts, fish fry)" },
@@ -100,14 +106,20 @@ function fishCatalog() as object
         ' Spotfin re-armed 2026-11-19: the direct-2D cutout DID replace the
         ' procedural loft (FLEET-01, DECISION-LOG) - photo art shipped, fleet
         ' gate PASS. Held-out comment retired with the defect.
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "spotfin butterfly", file: "spotfin", group: [1, 3], speed: [35, 55], weight: 8,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.25, band: [0.25, 0.70], curious: 0.5, diet: "corallivore / omnivore" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "pyramid butterfly", file: "pyramid_butterfly", group: [2, 4], speed: [40, 60], weight: 8,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.45, school: 0.5, band: [0.15, 0.60], curious: 0.35, diet: "planktivore / coral omnivore" },
         ' Flame angelfish 2026-11-19 (FLEET-01): closes the red census gap
         ' (2.8% -> target 4%). Small deep-bodied angelfish, mid-water near
         ' structure, like the queen but faster and shyer.
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "flame angelfish", file: "flame_angel", group: [1, 2], speed: [30, 48], weight: 7,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.4, school: 0.1, band: [0.20, 0.65], curious: 0.5, diet: "omnivore (algae, coral tunicates)" },
         ' Clown wrasse 2026-11-19 (FLEET-01): terminal-phase Coris gaimard,
         ' closes the magenta/pink census gap (2.0% -> want 5). Solitary
@@ -122,7 +134,9 @@ function fishCatalog() as object
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.4, bold: 0.6, school: 0.2, band: [0.18, 0.62], curious: 0.4, diet: "omnivore (algae, inverts)" },
         { name: "mandarin fish", file: "mandarin_fish", group: [1, 1], speed: [20, 32], weight: 8, bottom: true, night: true,
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.0, bold: 0.15, school: 0.0, band: [0.45, 0.78], curious: 0.1, diet: "carnivore (small inverts)" },
+' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
         { name: "queen angelfish", file: "queen_angelfish", group: [1, 2], speed: [30, 45], weight: 9,
+' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.1, bold: 0.5, school: 0.15, band: [0.25, 0.70], curious: 0.5, diet: "omnivore (sponges, algae)" },
         { name: "pacific blue tang", file: "pacific_blue_tang", group: [2, 4], speed: [38, 58], weight: 11,
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.15, bold: 0.55, school: 0.4, band: [0.15, 0.66], curious: 0.3, diet: "herbivore (turf algae)" },
