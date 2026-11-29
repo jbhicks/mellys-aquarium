@@ -24,7 +24,9 @@ import re
 import statistics
 import sys
 
-DEFAULT_LOG = "/tmp/opencode/roku03-soak-v0.25.43-20261129.log"
+DEFAULT_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "tmp", "logs",
+    "roku03-soak-v0.25.43-20261129b.log")  # repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47)
 STATS_RE = re.compile(r"STATS\[(\w+)\s*\] t=(\d+)s")
 FPS_RE = re.compile(r"fps=([\d.]+)")
 PHASE_RE = re.compile(r"phase=(\w+)")

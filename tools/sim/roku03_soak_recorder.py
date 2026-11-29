@@ -12,13 +12,18 @@ screensaver context) to a log with gap bookkeeping. Laws respected:
     every 60 s and logs GAP lines — a night of gaps is itself ROKU-03 evidence.
 Dev-only; read-only network I/O. Ctrl-C or kill to stop; summary appended on exit.
 """
+import os
 import re
 import socket
 import sys
 import time
 
 IP, PORT = "192.168.1.158", 8087
-LOG = "/tmp/opencode/roku03-soak-v0.25.43-20261129.log"
+# repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47, mid-session)
+LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "tmp", "logs",
+    "roku03-soak-v0.25.43-20261129b.log")
+os.makedirs(os.path.dirname(LOG), exist_ok=True)
 STATS = re.compile(r"\[aquarium\] stats t=(\d+)s")
 
 def stamp():

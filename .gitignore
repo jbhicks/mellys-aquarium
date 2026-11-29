@@ -61,3 +61,4 @@ tools/webgl/pilot/promote_evidence/
 tools/webgl/pilot/**/fleet_legend_*.png
 tools/webgl/pilot/garden_eel_creature_*.png
 tools/webgl/pilot/moray_creature_*.png
+tmp/
