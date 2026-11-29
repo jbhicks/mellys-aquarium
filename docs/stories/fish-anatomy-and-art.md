@@ -674,6 +674,18 @@ the fleet legend shows the repaired species against source photos.
 
 **Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
 
+> Evidence correction (2026-11-29): the grid overlay (tools/webgl/shots/FA09/fa09_tail_grid.png,
+> 25/100px, polygon #2 stroked red) confirms the diagnosis: polygon #2 spans src
+> x184–733 with area-weighted CENTROID (454.8, 884.3) — dead in the tail-fin
+> membrane interior — so the rubble rock is confined to the top-left wedge ABOVE
+> the fin's natural edge, not the whole polygon. (An earlier commit message cited
+> a hand-eyeballed centroid (373,963); the script-measured (454.8,884.3) governs.)
+> The chosen re-trace is a 7-point chain following the fin's top arc — (200,870)
+> (235,720) (300,640) (390,600) (470,585) (545,585) (558,600) — which evicts the
+> rock wedge while keeping the whole translucent fan. FA09-T3a renders an
+> old-vs-new overlay (magenta = evicted rock strip) for orchestrator approval
+> BEFORE any re-cut/re-bake (evidence gate; story gate note below).
+
 ### Viewer story
 
 The flame angelfish's tail should read as the photo's orange translucent
