@@ -64,7 +64,14 @@ reasons (`tools/sim/bs/lib_fetch.brs`, `LIBFETCH PASS`) — both now
 `check_all --full` stages. Measured: pure-BS SHA is ~10.7 KB/s → device
 verification uses size+adler32, sha256 stays registry-side; boot resume O(1)
 via a cache index. Plan + human-gate rows: DECISION-LOG 2026-11-29,
-APPROVALS row 34.
+APPROVALS row 34. **S3a+S3b LANDED 2026-11-29:** adler32 lane in core +
+manifest (`LIBFETCH PASS (4 cases)`), in-channel SPIKE behind an OFF-by-default
+flag (`source/lib_{flag,boot,fetch,dev_transport}.brs`, 2-line
+`RunScreenSaver` guard; `S3B-SPIKE PASS` — registry fetch, manifest parse,
+verify, retry, fallback, resume-skip all sim-literal-proven; flag-off boot
+clean; candidate zip now md5 `e817e15e`, 19,593,660 B, NOT deployed). REMAINING:
+S3b-dev device witness (GetToFile binary fidelity + ReadFromFile on hardware),
+then S4 = art swap from cachefs + index persistence + UI.**
 
 **2026-11-28 selftest witness:** `lib_downloader_sim.py --selftest` exited 0 with
 ALL CONTROLS PASSED: 6/6 yellow-tang sheets downloaded/verified/atomically

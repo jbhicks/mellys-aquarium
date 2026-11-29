@@ -456,3 +456,9 @@
   natively); the sim-witnessed spike lane therefore carries ASCII-armored
   fixture payloads. WriteStringAsFile/ReadFileToString/LoadBmp: ABSENT in sim
   (device-witness items for S3b-dev).
+- LIB-02-S3b reviewed & COMMITTED (`4a3fd17`): the whole arc (S1 hash, S2
+  fetch core, S3a adler lane, S3b in-channel spike) is now green end-to-end
+  under my own re-runs. Child's deviations all correct (4th file was intended;
+  timeout-kill after clean boot is the screensaver-by-design behavior).
+  LIB-02 autonomous backlog exhausted at the plan-gate line: next ring is the
+  DEVICE window (human word) then S4 art-swap.
