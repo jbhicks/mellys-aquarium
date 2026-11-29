@@ -754,6 +754,18 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > the queen's original eye-line law (≥2 dark segments split by bright gap)
 > governs the read; cyclops fails l2 by construction. Slice E2d implements.
 > `eye_anchors_draft.json` is diagnostic-only — hand-picked anchors are retired.
+>
+> Fleet audit TRUSTWORTHY 2026-11-29 (E2d `eb8b8af`, controls green): PASS 6
+> (achilles_tang, green_chromis, pacific_blue_tang, queen, raccoon_butterfly,
+> saddle_wrasse); FAIL 15 — ring edge: clown_wrasse, flame_angel, garibaldi,
+> mandarin_fish, ornate_butterfly, parrotfish, pyramid_butterfly, spotfin,
+> stripebelly_puffer, yellow_tang; fused band: anthias, convict_tang,
+> hawaiian_sergeant, humuhumu, moorish_idol. Confirms 7 audit suspects;
+> DISAGREES 1 (achilles_tang passes the eye line — its concern is the dark-ink
+> pigment class, which this two-segment+gap law doesn't convict — use the
+> pigment gate for it); NEW suspect flame_angel (the FISH-ART-09 tail species
+> also fails the eye line). raccoon reads fine, so its concern is legacy/
+> attestation, not eyes.
 
 - [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
