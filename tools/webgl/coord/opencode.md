@@ -391,3 +391,9 @@
   sheets (mirror assumption vs per-side art convention) while the gated fleet
   passes fish_gate + legend — needs a deprecate-or-reframe decision, do not
   "fix" fleet bytes against it.
+- Board hygiene: exporter-conventions row CLOSED with evidence (fish.js
+  per-species convention comments + six-stage fish_gate history; blocker row
+  self-cleared by fish.js extraction). check_facing.py flagged as tool rot.
+  Two new children dispatched in parallel: V30-F2 (night-2 eviction fixture)
+  and LIB-02-S1 (pure-BrightScript SHA-256 proof) — hy4-flash-free, briefs in
+  /tmp/opencode/brief-{v30-fixture2,lib02-s1}.md.
