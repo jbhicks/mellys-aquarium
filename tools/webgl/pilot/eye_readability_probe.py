@@ -327,11 +327,19 @@ def measure_cell(arr):
     return out
 
 
-def load_cell(path):
+def split_cells(path):
+    """Cell geometry of the fleet path (FISH-ART-10-E2e): open the RGBA sheet,
+    cw = width // CELLS, cells 0..CELLS-1 left to right. This is the ONLY
+    splitter — load_cell (the gate's head-on cell) and --facing-scan share it,
+    so scan cell indices always match the gate's cell indices."""
     im = Image.open(path).convert('RGBA')
     cw = im.width // CELLS
-    a = np.asarray(im)[:, HEAD_ON_CELL * cw:(HEAD_ON_CELL + 1) * cw]
-    return a
+    a = np.asarray(im)
+    return [a[:, k * cw:(k + 1) * cw] for k in range(CELLS)]
+
+
+def load_cell(path):
+    return split_cells(path)[HEAD_ON_CELL]
 
 
 def run_species(stem):
@@ -414,6 +422,92 @@ def run_file(path):
     sys.exit(0)
 
 
+def run_facing_scan():
+    """FISH-ART-10-E2e diagnostic driver (READ-ONLY, report-only, exits 0):
+    measure EVERY turn2 cell for every fleet species (the same --fleet list)
+    from the _r sheets, so the orchestrator can pick the head-on cell per
+    species from evidence instead of re-running the gate blind. Reuses the
+    gate's exact cell geometry (split_cells) and calls measure_cell UNCHANGED
+    per cell; changes nothing else. Emits:
+      tools/webgl/pilot/eye_facing_scan.json  (per-cell table)
+      tools/webgl/shots/EYE10/facing_scan.png (labelled montage, one row/species)
+    NOTE (E2e geometry amendment, orchestrator-approved 2026-11-29): the brief
+    said "6 columns (cells 0..5)"; measured shipped bytes are the 5-cell turn2
+    contract (turn2_report.json "cells": 5, per-sheet gap analysis), so the
+    scan covers all CELLS=5 cells and prints the literal with the true count.
+    """
+    import datetime
+    import traceback
+    from PIL import ImageFont
+    SCAN_ALPHA = 40      # brief: content px are alpha > 40
+    SCAN_UP = 3          # brief: montage tile upscale x3 NEAREST
+    BG = (12, 26, 32)   # brief: montage backdrop
+    paths = sorted(p for p in glob.glob(os.path.join(FISH, 'turn2_*_r.png'))
+                   if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
+    data = {}
+    tiles = []           # (stem, [cell arrs], recs) for the montage
+    for p in paths:
+        stem = os.path.basename(p)[len('turn2_'):-len('.png')]
+        cells = split_cells(p)
+        recs = []
+        for i, cell in enumerate(cells):
+            op = cell[..., 3] > SCAN_ALPHA
+            frac = round(float(op.sum()) / float(cell.shape[0] * cell.shape[1]), 3)
+            if op.any():
+                ys, xs = np.where(op)
+                aspect = round(float(xs.max() - xs.min() + 1) /
+                               float(ys.max() - ys.min() + 1), 2)
+            else:
+                aspect = ''
+            try:
+                m = measure_cell(cell)
+                verdict = m.get('verdict', 'FAIL')
+                reason = m.get('reason', '')
+            except Exception as exc:
+                verdict = 'ERR'
+                reason = 'measure_cell raised: %r\n%s' % (exc, traceback.format_exc())
+            recs.append({'cell': i, 'content_frac': frac, 'aspect': aspect,
+                         'verdict': verdict, 'reason': reason})
+        data[stem] = recs
+        tiles.append((stem, cells, recs))
+        print('EYE-SCAN %s %s' % (stem, ' '.join(
+            'c%d:%s' % (r['cell'], r['verdict'][0]) for r in recs)))
+    jpath = os.path.join(HERE, 'eye_facing_scan.json')
+    with open(jpath, 'w') as fh:
+        json.dump({'generated': datetime.datetime.now().isoformat(timespec='seconds'),
+                   'species': data}, fh, indent=1)
+    # ---- montage: one row per species, CELLS tiles, label above each tile ---
+    font = ImageFont.load_default()
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    left = max(int(probe.textlength(stem, font=font)) for stem, _, _ in tiles) + 12
+    col_pitch = max(c.shape[1] for _, cs, _ in tiles for c in cs) * SCAN_UP + 4
+    label_h, pad = 14, 6
+    row_h = [label_h + cs[0].shape[0] * SCAN_UP + pad for _, cs, _ in tiles]
+    W = left + col_pitch * CELLS + pad
+    sheet = Image.new('RGB', (W, sum(row_h) + pad), BG)
+    d = ImageDraw.Draw(sheet)
+    y = pad
+    for (stem, cs, recs), rh in zip(tiles, row_h):
+        d.text((4, y + label_h + 2), stem, fill=(225, 232, 238), font=font)
+        for i, cell in enumerate(cs):
+            big = Image.fromarray(cell).resize(
+                (cell.shape[1] * SCAN_UP, cell.shape[0] * SCAN_UP), Image.NEAREST)
+            x = left + i * col_pitch
+            sheet.paste(big.convert('RGB'), (x, y + label_h), big)
+            d.text((x, y), 'c%d %s %s' % (i, recs[i]['aspect'],
+                                          recs[i]['verdict'][0]),
+                   fill=(225, 232, 238), font=font)
+        y += rh
+    mdir = os.path.join(ROOT, 'tools', 'webgl', 'shots', 'EYE10')
+    os.makedirs(mdir, exist_ok=True)
+    png = os.path.join(mdir, 'facing_scan.png')
+    sheet.save(png)
+    print('EYE-FACING-SCAN %d species %d cells' % (len(data), CELLS))
+    print('EYE-FACING-SCAN wrote tools/webgl/pilot/eye_facing_scan.json'
+          ' + tools/webgl/shots/EYE10/facing_scan.png')
+    sys.exit(0)
+
+
 def evidence_png(stem, side, m, outdir):
     """Crosshair overlay of the chosen disc + eye band on the head-on cell."""
     if m.get('verdict') == 'skip' or 'disc' not in m:
@@ -449,7 +543,13 @@ def main():
                          'print EYE-PROBE lines + one EYE-FLEET summary; exit 0')
     ap.add_argument('--file', default=None, metavar='PNG',
                     help='run the existing checks on one sheet file (control path); exit 0')
+    ap.add_argument('--facing-scan', action='store_true',
+                    help='FISH-ART-10-E2e read-only diagnostic: measure EVERY turn2 cell '
+                         'for every fleet species (_r sheets); write eye_facing_scan.json '
+                         '+ shots/EYE10/facing_scan.png; exit 0')
     A = ap.parse_args()
+    if A.facing_scan:
+        run_facing_scan()
     if A.fleet:
         run_fleet()
     if A.file:
