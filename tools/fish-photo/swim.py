@@ -43,6 +43,7 @@ def emit_provenance(name, a_):
                     'md5': hashlib.md5(open(card, 'rb').read()).hexdigest()},
            'params': {'frames': a_.frames, 'grade': a_.grade,
                       'fill_holes': bool(getattr(a_, 'fill_holes', False)),
+                      'fin_fill': bool(SPECIES.get(name, {}).get('fin_fill', False)),
                       'lighting_3d': bool(getattr(a_, 'lighting_3d', False))},
            'sheets': sheets}
     ppath = os.path.join(root, 'tools', 'webgl', 'pilot', 'bake_provenance.json')
@@ -122,7 +123,7 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
-    'flame_angel': style(TAIL),    # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
+    'flame_angel': style(TAIL, fin_fill=True),  # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
     'clown_wrasse': style(BODY, amp=0.016, pect=(1800, 465, 110, 9)),   # FLEET-01 labriform rowing like the saddle wrasse
     'pink_maomao': style(TAIL, amp=0.024, s_amp=0.08),  # anthiid tail wave, like the lyretail anthias
     # new-v2 species (AI flat-render source): a little more tail amp + flutter than
@@ -366,6 +367,47 @@ def build_turn2(name, a_, pose):
     print(f'turn2_{name:15s} cell {tw}x{fh} x5  widths {ws}')
 
 
+def fin_fill_card(rgb, al):
+    """FA09-T3e — localized caudal-fin REPINT of the flat card (per-species; only
+    species whose SPECIES entry carries fin_fill=True).
+
+    Replaces rock-toned pixels inside the caudal 32% of the card with a
+    luminance-modulated SAMPLED FIN ORANGE: keeps ray texture (per-pixel luma
+    modulation), kills the brown clump. NOT a topological hole-fill (T3d proved
+    the rock opens between ray tips -> not a hole). Alpha is untouched.
+    Thresholds are stated in 8-bit units; card colour is 0..1 float.
+    Safety: fewer than 30 ray pixels -> return unchanged (wrong card, no-op).
+    Returns (rgb, al).
+    """
+    A = al > 0.1
+    if not A.any():
+        return rgb, al
+    ys, xs = np.where(A)
+    x0, x1 = int(xs.min()), int(xs.max())
+    cols = np.arange(A.shape[1])
+    CAUDAL = A & (cols >= x0)[None, :] & (cols <= x0 + 0.32 * (x1 - x0))[None, :]
+    c = rgb * 255.0                                   # thresholds are 8-bit units
+    R, B = c[..., 0], c[..., 2]
+    ray = CAUDAL & (R >= 170) & ((R - B) >= 45)       # bright orange fin rays
+    if int(ray.sum()) < 30:
+        return rgb, al
+    fin_orange = np.median(c[ray], axis=0)            # sampled fin colour
+    luma = c @ np.array([0.2126, 0.7152, 0.0722])
+    med_ray_luma = np.median(luma[ray])
+    rock = CAUDAL & (np.linalg.norm(c - np.array([137.0, 72.6, 73.9]), axis=-1) < 60) & ~ray
+    if not rock.any():
+        return rgb, al
+    # FA09-T3e tweak 1: floor raised 0.55 -> 1.0 after measuring that the dark
+    # floor left 1123/1362 sheet rock px inside the r60 classifier (tail shade +
+    # reef grade pull dark orange back to brown). Floor 1.0 keeps every repainted
+    # px at >= the ray-median luma (still modulated 1.0..1.35), so the zone reads
+    # orange, not brown: >150 R post-pipeline.
+    mod = np.clip(luma[rock] / med_ray_luma, 1.0, 1.35)
+    out = rgb.copy()
+    out[rock] = np.clip(fin_orange[None, :] * mod[:, None], 0.0, 255.0) / 255.0
+    return out, al
+
+
 def build(name, a_):
     P = SPECIES[name]; tw, fh = FRAME[name]
     im = np.asarray(Image.open(os.path.join(a_.cut, name + '.png')).convert('RGBA')).astype(np.float64) / 255
@@ -381,6 +423,9 @@ def build(name, a_):
             bp = ndimage.gaussian_filter(pre, (2, 2, 0)); ba = ndimage.gaussian_filter(al, 2)
             fill = bp / (ba[..., None] + 1e-6)
             rgb[holes] = fill[holes]; al[holes] = 1.0
+    if P.get('fin_fill'):
+        # FA09-T3e localized caudal-fin repint (scoped per-species; see fin_fill_card)
+        rgb, al = fin_fill_card(rgb, al)
     xt, xn, xc, yc, L, H = analyse(al, P.get('ped'))
     ys = np.nonzero(al.max(1) > 0.02)[0]; y0, y1 = ys.min(), ys.max()
     # fit: length into width (3 px margin), height incl. wave travel into fh (2 px margin)
