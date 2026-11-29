@@ -6454,3 +6454,27 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   negative control rebuilt as TRACKED fixtures from the byte-exact v3-era
   commit blob (`3f8718d`), verified FAIL fused band on both facings.
 - Laws added to AGENTS.md (durable scratch repo-side; real liveness checks).
+
+## 2026-11-29 — YT2 yellow_tang eye: two strikes done, and BOTH died on the LAW, not the art
+
+- YT1 (measured): the skin carries a crisp ringed eye (disc at ~(1398,517),
+  r~29 px — the brief's (1560,350) estimate was WRONG and the child flagged it,
+  measured-numbers law working); head-on smear = compression of the single
+  side-projection island. YT2 candidate chain ran to completion on gitignored
+  bytes (backup+MANIFEST md5s kept in tmp/yt2/orig): ring bolding factor 0.45,
+  then the one sanctioned 0.60; each re-exported GLBs + filmed turn2 (S2b, real
+  rig, servers on 8098/8082) + baked via production turn2_bake geometry.
+  Probe: shipped ring 133 vs thr 203 -> 0.60 ring 161 vs thr 211, still
+  `FAIL ring edge`. MEASURED head luma 151-155: on a bright head the unbounded
+  ring_thr (max(1.35*head, 2.5*disc) = 211-214) demands a whiter-than-the-face
+  ring; the tang's real periocular ring is cream. Two strikes spent: ART lane
+  CLOSED for yellow_tang eyes.
+- FLEET-WIDE MEASURE (my table, this session): among the 10 real eye defects,
+  PASSing species read ring/head <= ~1.4 — and yellow_tang would need ring
+  1.4x ITS OWN NEAR-WHITE HEAD. This is precisely the story's still-open law
+  bug "Unreachable threshold (ceiling on ring_thr)" first flagged 2026-11-28
+  (yellow_tang 260.8, spotfin 278.4 then; 211.5 now after bolding). E2g
+  dispatches the story's own fix: RING_THR_CEIL=215, controls hard-gated
+  (queen PASS, v3 fixture FAIL, flame PASS), fleet flip list reported, not
+  steered. Whether yellow_tang then flips is a MEASUREMENT; art stays at the
+  0.60 candidate bytes (un-promoted, backups kept).
