@@ -810,6 +810,17 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > (verify eye-in-band caveat before bake), parrotfish (tiny-eye biology, low),
 > stripebelly_puffer (borderline, low), yellow_tang (already ticketed above),
 > hawaiian_sergeant (source-art route). 10 defects, not 15.
+>
+> YT1 FINDING 2026-11-29 (evidence: shots/EYE10/yt1_diagnosis.png — shipped
+> c4 @7x | t01c1 GLB 4-view render | gridded skin): the yellow_tang skin is
+> NOT missing the eye — a crisp dark disc + bright periocular ring sits at
+> ≈skin px (1560,350). The head-on smear is the yaw-90 projection compressing
+> that single side-projection island (both eyes sample the same pixels).
+> RULING: not a repaint-the-whole-face job; YT2 = periocular RING BOLDING in
+> build/skins (gitignored candidate chain: backup+md5 originals, edit skin,
+> re-export via t01c1_export.py, film turn2 only on the S2byellow route).
+> Acceptance: eye probe PASS on the filmed f4 cell + no other-cell surprises;
+> registry/manifest/tracked tables stay untouched (candidate law).
 
 - [ ] **NEW defect class (ruled 2026-11-29, E2f `cc543ae`): yaw-arc sheets with
       no face cell.** clown_wrasse, pyramid_butterfly, spotfin: the direct-2D
