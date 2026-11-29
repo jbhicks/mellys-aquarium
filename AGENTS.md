@@ -55,6 +55,18 @@ The revndk arc stays closed (clean-room only).
   its hub card, listed open-first on `/verify.html` with what-to-look-for steps.
   When a verdict arrives, record it (dated, in the entry + APPROVALS/DECISION-LOG)
   and CLEAR it from the verify page the same round; history stays on the cards.
+  Hub internals law (2026-11-29, bit twice): `verify.html` renders the **CURATED
+  card's** ask field, not the VERIFY entry's — verdict-text edits go to the card
+  — and regeneration is proven by grepping the **served** page, never a
+  generator exit code.
+- **Measured-numbers law (2026-11-29):** briefs and commits may quote only
+  script-measured values. Orchestrator numbers eyeballed off overlay images are
+  hypotheses until rendered back and confirmed — twice caught the same evening
+  (a phantom polygon chord, a wrong centroid, both flagged by children).
+- **A single-species-calibrated detector is not a fleet gate:** human-verified
+  anchors (or per-species controls) must precede any fleet-wide verdict from a
+  pixel-heuristic probe (FISH-ART-10 E1 ruling: 15/21 "fails" were the probe,
+  not the fish).
 - **Every fish change passes `tools/webgl/pilot/fish_gate.py`** (the six-stage
   list, per-fault history, and calibration numbers live in `pilot/GATES.md`:
   GLB topology → axis → sheet facing → baked gait → zip contract → tone vs
