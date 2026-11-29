@@ -56,6 +56,17 @@ after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
 - **`tools/sim/ms01_snow_law.py` + shots/MS01/ — COMMITTED (MS-03,
   day-phase frames for V-31 via dayCycleDebug forceHour pin; child-run, brief
   `/tmp/opencode/brief-marine-snow-03.md`; source/ untouched, no commit).**
+- **`tools/webgl/pilot/eye_readability_probe.py` + `eye_facing_scan.json` —
+  CLAIMED by A 2026-11-29 06:1x (FISH-ART-10-E2e facing scan, child-run,
+  diagnostic-only mode; fleet gate semantics must stay 15-fail; brief
+  `/tmp/opencode/brief-eye-e2e.md`). Hands off this file until A integrates.**
+- **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
+  two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
+  shipped bytes untouched, out/ == geometry-only candidate verified; funding call
+  V-32 on hub, DECISION-LOG 2026-11-29).**
+- **ROKU-03 soak recorder — RUNNING (A): `roku03_soak_recorder.py` capturing
+  v0.25.43 console to `/tmp/opencode/roku03-soak-v0.25.43-20261129.log`;
+  overnight digest (4h11m, 255 LIVE / 0 gaps / 0 errors) folded into V-30.**
 - `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
   (REEF-06 is long promoted through 6e-P; this bake is NOT a promotion source).
 
