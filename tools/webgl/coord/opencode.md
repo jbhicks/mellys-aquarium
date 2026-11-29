@@ -397,3 +397,13 @@
   Two new children dispatched in parallel: V30-F2 (night-2 eviction fixture)
   and LIB-02-S1 (pure-BrightScript SHA-256 proof) — hy4-flash-free, briefs in
   /tmp/opencode/brief-{v30-fixture2,lib02-s1}.md.
+- V30-F2 reviewed & integrated (`ad057b8`): night-2 fixture — 11 retirement
+  events in a 43 s live-soak slice at OVER-BY 7279KiB (queen, parrotfish,
+  both tangs, spotfin among them) — pinned as species_eviction_gate CONTROL 4
+  with exact stdout; V-30 card strengthened with the churn facts; gate exit 1,
+  selftest exit 0, check_all 19/0 re-run by the orchestrator. The child
+  corrected two of my brief-guesses (sorted(set) output order; OVER-BY comes
+  from the MAX over-budget line, not the last one) and recorded actuality
+  rather than editing the fixture — decomposition law working as designed.
+  (This entry is a re-append: the same text failed to land in the ad057b8
+  chain's heredoc, caught by grep, no content lost.)
