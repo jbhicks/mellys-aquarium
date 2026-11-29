@@ -4,6 +4,8 @@ import os, re, sys, subprocess, tempfile, shutil
 
 GATE_PATH = os.path.join(os.path.dirname(__file__), 'species_eviction_gate.py')
 FIXTURE   = os.path.join(os.path.dirname(__file__), 'fixtures', 'v30-console-night.log')
+NIGHT2_FIXTURE = os.path.join(os.path.dirname(__file__), 'fixtures',
+                             'v30-console-20261129-night2.log')
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
 
@@ -55,6 +57,32 @@ finally:
 r = run(['/nonexistent/v30-no-such-log.log'])
 if r.returncode != 2:
     fail(3, f"expected rc=2 got {r.returncode}")
+
+# CONTROL 4 — 2026-11-29 night-2 live eviction snapshot stays exactly as recorded.
+# The gate sorts species alphabetically and reports the largest over-budget value
+# (48239KiB - 40960KiB = 7279KiB), not first-seen order or the last line's 6920KiB.
+NIGHT2_EXPECTED = (
+    "EVICTED achilles_tang\n"
+    "EVICTED clown_wrasse\n"
+    "EVICTED convict_tang\n"
+    "EVICTED milletseed_butterfly\n"
+    "EVICTED moorish_idol\n"
+    "EVICTED parrotfish\n"
+    "EVICTED pink_maomao\n"
+    "EVICTED pyramid_butterfly\n"
+    "EVICTED queen_angelfish\n"
+    "EVICTED spotfin\n"
+    "EVICTED stripebelly_puffer\n"
+    "OVER-BY 7279KiB\n"
+    "GATE FAIL: fish art exceeded budget\n"
+)
+if not os.path.isfile(NIGHT2_FIXTURE):
+    fail(4, "night-2 fixture missing")
+r = run([NIGHT2_FIXTURE])
+if r.returncode != 1:
+    fail(4, f"expected rc=1 got {r.returncode}")
+if r.stdout != NIGHT2_EXPECTED:
+    fail(4, f"stdout mismatch, got:\n{r.stdout}")
 
 print("ALL CONTROLS PASSED")
 sys.exit(0)
