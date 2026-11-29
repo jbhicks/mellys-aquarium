@@ -6,7 +6,7 @@ images/creatures/manifest.json, and on-disk PNG assets in images/.
 
 Emits a versioned, authoritative LIB-01 manifest containing:
   - Schema "lib-01", version "1.0"
-  - Compressed on-disk bytes and SHA-256 checksums per asset
+  - Compressed on-disk bytes, SHA-256 and Adler-32 checksums per asset
   - Decoded 3.7384x depth-scaled roBitmap RGBA RAM footprints
   - Tiered selection categories: low (< 2.0 MiB), medium (2.0 - 3.5 MiB), high (> 3.5 MiB)
   - Whole-channel memory verification against ROKU-03 budget (40.0 MiB)
@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import sys
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 FISH_MANIFEST = os.path.join(ROOT, "tools", "fish-3d", "fish_manifest.json")
@@ -43,6 +44,26 @@ def sha256_file(filepath):
         while chunk := f.read(65536):
             h.update(chunk)
     return h.hexdigest()
+
+
+def adler32_file(filepath):
+    """Compute 8-hex Adler-32 for a file on disk (device verifier lane)."""
+    a = zlib.adler32(b"")
+    with open(filepath, "rb") as f:
+        while chunk := f.read(65536):
+            a = zlib.adler32(chunk, a)
+    return format(a & 0xFFFFFFFF, "08x")
+
+
+def file_hashes(filepath):
+    """Read bytes ONCE, return (sha256_hex, adler32_hex)."""
+    h = hashlib.sha256()
+    a = zlib.adler32(b"")
+    with open(filepath, "rb") as f:
+        while chunk := f.read(65536):
+            h.update(chunk)
+            a = zlib.adler32(chunk, a)
+    return h.hexdigest(), format(a & 0xFFFFFFFF, "08x")
 
 
 def build_lib_manifest():
@@ -124,17 +145,19 @@ def build_lib_manifest():
             sabs = os.path.join(ROOT, srel)
             if os.path.exists(sabs):
                 fsize = os.path.getsize(sabs)
-                fsha = sha256_file(sabs)
+                fsha, fadler = file_hashes(sabs)   # one read for both digests
                 total_disk_bytes += fsize
                 total_assets_count += 1
             else:
                 fsize = 0
                 fsha = fentry["sheets"][sk].get("sha256", "")
+                fadler = ""
 
             sheets[sk] = {
                 "file": srel,
                 "disk_bytes": fsize,
                 "sha256": fsha,
+                "adler32": fadler,
             }
 
         manifest["fish"][stem] = {
@@ -171,7 +194,7 @@ def build_lib_manifest():
         sabs = os.path.join(ROOT, srel)
         if os.path.exists(sabs):
             fsize = os.path.getsize(sabs)
-            fsha = sha256_file(sabs)
+            fsha, fadler = file_hashes(sabs)
             scenery_disk_total += fsize
             total_disk_bytes += fsize
             total_assets_count += 1
@@ -179,6 +202,7 @@ def build_lib_manifest():
                 "file": srel,
                 "disk_bytes": fsize,
                 "sha256": fsha,
+                "adler32": fadler,
             }
 
     scenery_decoded_bytes = sm.get("total_decoded_bytes", 6587008)
@@ -197,7 +221,7 @@ def build_lib_manifest():
         cabs = os.path.join(ROOT, crel)
         if os.path.exists(cabs):
             fsize = os.path.getsize(cabs)
-            fsha = sha256_file(cabs)
+            fsha, fadler = file_hashes(cabs)
             creatures_disk_total += fsize
             total_disk_bytes += fsize
             total_assets_count += 1
@@ -205,6 +229,7 @@ def build_lib_manifest():
                 "file": crel,
                 "disk_bytes": fsize,
                 "sha256": fsha,
+                "adler32": fadler,
             }
 
     manifest["creatures"] = {
@@ -254,6 +279,9 @@ def validate_manifest(manifest_dict):
                 actual_sha = sha256_file(fpath)
                 if actual_sha != sdata["sha256"]:
                     errors.append(f"SHA256 mismatch for {sdata['file']}: {actual_sha} != {sdata['sha256']}")
+                actual_adler = adler32_file(fpath)
+                if actual_adler != sdata["adler32"]:
+                    errors.append(f"ADLER32 mismatch for {sdata['file']}: {actual_adler} != {sdata['adler32']}")
 
     # 3. Check tier allocations
     tiers = manifest_dict.get("ram_tiers", {}).get("species_by_tier", {})
@@ -286,6 +314,26 @@ def run_selftest():
     print(f"[selftest] Tiers: Low={manifest['ram_tiers']['tier_counts']['low']}, "
           f"Med={manifest['ram_tiers']['tier_counts']['medium']}, "
           f"High={manifest['ram_tiers']['tier_counts']['high']}")
+
+    print("[selftest] Phase 1b: Literal Adler-32 positive controls (pre-measured)...")
+    cw_sheets = manifest.get("fish", {}).get("cleaner_wrasse", {}).get("sheets", {})
+    controls = {
+        "l": ("images/fish/cleaner_wrasse_l.png", 141133, "265d07ed"),
+        "r": ("images/fish/cleaner_wrasse_r.png", 141384, "12264ce6"),
+    }
+    for sk, (rel, size, adler) in controls.items():
+        sheet = cw_sheets.get(sk)
+        on_disk = os.path.join(ROOT, rel)
+        if not sheet or not os.path.exists(on_disk):
+            print(f"[selftest] FAIL: cleaner_wrasse sheet '{sk}' missing")
+            return 1
+        ok = (sheet["disk_bytes"] == size and sheet["adler32"] == adler
+              and os.path.getsize(on_disk) == size
+              and adler32_file(on_disk) == adler)
+        if not ok:
+            print(f"[selftest] FAIL: {rel} adler control mismatch: {sheet}")
+            return 1
+    print("[selftest] PASS: cleaner_wrasse l/r adler32 265d07ed / 12264ce6")
 
     print("[selftest] Phase 2: Negative control A (tampered SHA-256 hash)...")
     tampered_manifest = copy.deepcopy(manifest)

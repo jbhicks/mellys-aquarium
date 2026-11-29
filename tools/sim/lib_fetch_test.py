@@ -13,7 +13,7 @@ CStr, ReadFromFile or GetToByteArray is used -- those are absent/divergent in
 brs-node 2.7.3.  The local HTTP server only ever sends full ASCII bodies.
 
 Usage: .venv/bin/python tools/sim/lib_fetch_test.py
-Exit 0 iff all 3 cases and their per-file lines match exactly.
+Exit 0 iff all 4 cases (incl. Adler-32 vectors) match exactly.
 """
 import hashlib
 import os
@@ -27,6 +27,7 @@ import tempfile
 import threading
 import time
 import zipfile as zipfile_module
+import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -42,6 +43,7 @@ BASE = "http://%s:%d" % (HOST, PORT)
 FILE_NAMES = ["fish/a.png", "fish/b.png", "coral/c.png", "k.d"]
 RUN_SECONDS = 60
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+ADL_EXPECT_RE = re.compile(r"\bEXPECT-ADL\s+(\S+)\s+([0-9a-f]{8})\b")
 
 MANIFEST = ("title=SHA256 Fetcher Proof\n"
             "major=1\nminor=0\nbuild=0\n"
@@ -66,6 +68,7 @@ def build_files():
             "path": name,
             "data": data,
             "sha": hashlib.sha256(data.encode("ascii")).hexdigest(),
+            "adler": format(zlib.adler32(data.encode("ascii")), "08x"),
             "size": len(data),
         })
     # file2: same length, every byte different, still printable
@@ -119,8 +122,16 @@ def stop_server(server, thread):
 
 
 def _entry(rec, url):
-    return ('        { path: "%s", url: "%s", sha256: "%s", sizeBytes: %d }'
-            % (bs_str(rec["path"]), bs_str(url), rec["sha"], rec["size"]))
+    return ('        { path: "%s", url: "%s", sha256: "%s", adler32: "%s", sizeBytes: %d }'
+            % (bs_str(rec["path"]), bs_str(url), rec["sha"], rec["adler"], rec["size"]))
+
+
+def adl_expectations(files):
+    """S1-style: zlib-computed expected hex, embedded into generated brs."""
+    out = {"f%d" % (i + 1): r["adler"] for i, r in enumerate(files)}
+    out["empty"] = format(zlib.adler32(b""), "08x")
+    assert out["empty"] == "00000001", "empty adler literal drifted"
+    return out
 
 
 def make_testmain(files):
@@ -132,8 +143,13 @@ def make_testmain(files):
         "http://127.0.0.1:1/dead",
         BASE + "/" + files[3]["path"] + "?mode=short",
     ]
+    adl = adl_expectations(files)
     lines = [
-        "' LIB-02-S2 generated test main -- transport lives here, not in the core",
+        "' LIB-02-S3a generated test main -- transport lives here, not in the core",
+        "' Adler-32 expected values from Python zlib (byte-exact):",
+    ]
+    lines += ["' EXPECT-ADL %s %s" % (k, adl[k]) for k in ("f1", "f2", "f3", "f4", "empty")]
+    lines += [
         "function libSimGetBytes(url as string) as object",
         "    tf = CreateObject(\"roUrlTransfer\")",
         "    tf.SetUrl(url)",
@@ -171,7 +187,17 @@ def make_testmain(files):
             '    print "LIBFETCH CASE%s fetched="; Mid(Str(r%s.fetched), 2); " skipped="; Mid(Str(r%s.skipped), 2); " failed="; Mid(Str(r%s.failed), 2)'
             % (num, num, num, num),
         ]
-    lines += ["end sub"]
+    # CASE4: adler32 vectors -- four bodies via mode=ok + the empty-string case
+    for idx, url in enumerate(healthy_urls, 1):
+        lines += [
+            '    ab%d = libSimGetBytes("%s")' % (idx, bs_str(url)),
+            '    print "LIBFETCH ADL f%d "; adler32Hex(ab%d)' % (idx, idx),
+        ]
+    lines += [
+        "    eb = CreateObject(\"roByteArray\")",
+        '    print "LIBFETCH ADL empty "; adler32Hex(eb)',
+        "end sub",
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -217,7 +243,7 @@ def run_brs(zip_path, log_path, seconds):
     return text, natural, elapsed
 
 
-def expected_lines(files):
+def expected_lines(files, adl):
     a, b, c, d = files
     # libSyncLibrary prints per-file lines while it runs; Main prints the CASE
     # line after the call returns, so file lines precede their CASE line.
@@ -233,6 +259,9 @@ def expected_lines(files):
         "LIBFETCH file=%s result=failed reason=transport bytes=0" % c["path"],
         "LIBFETCH file=%s result=failed reason=transport bytes=%d" % (d["path"], len(d["short"])),
         "LIBFETCH CASE3 fetched=1 skipped=0 failed=3",
+    ] + [
+        "LIBFETCH ADL %s %s" % (label, adl[label])
+        for label in ("f1", "f2", "f3", "f4", "empty")
     ]
 
 
@@ -241,10 +270,16 @@ def error_lines(text):
             if re.search("error", ln, re.I) and not ln.lstrip().startswith("npm ")]
 
 
-def judge(text, files, natural):
-    want = expected_lines(files)
+def judge(text, brs_text, files, natural):
+    py_adl = adl_expectations(files)
+    embedded = {}
+    for label, hexv in ADL_EXPECT_RE.findall(brs_text):
+        embedded.setdefault(label, hexv)
+    want = expected_lines(files, embedded)
     got = [ln.strip() for ln in text.splitlines() if ln.strip().startswith("LIBFETCH ")]
     diffs = []
+    if embedded != py_adl:
+        diffs.append(("EXPECT-ADL embed matches zlib", "got %s" % embedded))
     for i in range(max(len(want), len(got))):
         w = want[i] if i < len(want) else "<EXTRA>"
         g = got[i] if i < len(got) else "<MISSING>"
@@ -267,7 +302,7 @@ def main():
         zip_path = build_zip(os.path.join(tmp, "lib_fetch.zip"), testmain)
         log_path = os.path.join(tmp, "lib_fetch.log")
         text, natural, elapsed = run_brs(zip_path, log_path, RUN_SECONDS)
-        result = judge(text, files, natural)
+        result = judge(text, testmain, files, natural)
     finally:
         stop_server(server, thread)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -283,7 +318,7 @@ def main():
     print("RUN %.2fs" % elapsed)
 
     ok = result["all_match"]
-    print("LIBFETCH %s (3 cases)" % ("PASS" if ok else "FAIL"))
+    print("LIBFETCH %s (4 cases)" % ("PASS" if ok else "FAIL"))
     sys.exit(0 if ok else 1)
 
 
