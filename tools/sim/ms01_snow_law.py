@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MS-01 marine-snow evidence harness (dev-only, NEVER deploys anything).
 
-Three stages, mirroring tools/sim/reef04_bubbles_ab.py:
+Three stages plus a day-frame stage, mirroring tools/sim/reef04_bubbles_ab.py:
 
   1. LAW REPLICA - pure Python arithmetic, no bitmaps, no zip. particleLook()
      tables are regexed out of git-show HEAD (BEFORE) and the work tree (AFTER);
@@ -16,7 +16,10 @@ Three stages, mirroring tools/sim/reef04_bubbles_ab.py:
 Writes tools/webgl/shots/MS01/{ms01_law.json,law_before_log.txt,
 law_after_log.txt,ms01_before_frozen.png,ms01_after_frozen.png,ms01_zoom.png}.
 Usage: .venv/bin/python tools/sim/ms01_snow_law.py
-Exit 0 iff the law replica, both boot witnesses and both shots pass.
+Stage 4 (MS-03) pins the clock to day in a ZIP COPY of environment.brs only.
+
+Exit 0 iff the law replica, both boot witnesses, both shots and the day frames
+(PNG > 20 KB + lvl=0 kit lines) pass.
 """
 import io
 import json
@@ -36,12 +39,19 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EV = os.path.join(ROOT, "tools", "webgl", "shots", "MS01")
-BEFORE_REF = "HEAD"          # MS-01 candidate is deliberately uncommitted
+# The MS-01 candidate is now COMMITTED (9a00531), so BEFORE must be its parent:
+# HEAD already carries sizes[] and the old "sizes: not in BEFORE" law breaks.
+BEFORE_REF = "9a00531^"
 MAIN_SHIM = "sub Main()\n    RunScreenSaver()\nend sub\n"
 FADE = [0.6, 0.8, 1.0]
 EXPECTED_SIZES = {2: [3, 5, 8], 1: [2, 3, 5], 0: [2, 3, 5]}
 LEVEL_NAME = {0: "day", 1: "twilight", 2: "night"}
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+# MS-03: forceHour >= 0 pins the clock (environment.brs:255-259). Patched only
+# in the /tmp variant ZIP copy -- never in source/.
+PIN_OLD = "    return { forceHour: -1.0, hoursPerSecond: 0.0 }"
+PIN_NEW = "    return { forceHour: 13.0, hoursPerSecond: 0.0 }"
 
 
 def git_text(ref, path):
@@ -148,8 +158,11 @@ def patch_once(text, old, new, tag):
     return text.replace(old, new)
 
 
-def build_zip(variant, out_zip):
-    """Bubbles' packaging path: git archive HEAD or work-tree copy + Main shim."""
+def build_zip(variant, out_zip, pin_day=False):
+    """Bubbles' packaging path: git archive BEFORE or work-tree copy + shim.
+
+    pin_day patches ONLY the ZIP copy of environment.brs (never source/).
+    """
     work = tempfile.mkdtemp(prefix="ms01_snow_%s_" % variant)
     if variant == "before":
         names = set(subprocess.run(["git", "ls-tree", "--name-only", BEFORE_REF], cwd=ROOT,
@@ -198,6 +211,11 @@ def build_zip(variant, out_zip):
     open(os.path.join(work, "source", "zz_sim_main.brs"), "w").write(MAIN_SHIM)
     open(os.path.join(work, "source", "main.brs"), "w", encoding="utf-8",
          newline="").write(src)
+    if pin_day:
+        env_path = os.path.join(work, "source", "environment.brs")
+        esrc = open(env_path, encoding="utf-8").read()
+        esrc = patch_once(esrc, PIN_OLD, PIN_NEW, "day pin")
+        open(env_path, "w", encoding="utf-8", newline="").write(esrc)
     with zipfile_module.ZipFile(out_zip, "w", zipfile_module.ZIP_DEFLATED) as zf:
         for base, _, files in os.walk(work):
             for fn in files:
@@ -262,6 +280,9 @@ def run_shot(zip_path, png_path, log_path, secs_to_shot):
 RE_KIT_BEFORE = re.compile(r"\[snowdbg\] kit BEFORE dim=\s*(\d+)\s+bright=\s*(\d+)")
 RE_KIT_AFTER = re.compile(r"\[snowdbg\] kit lvl=\s*(\d+)\s+dim=\s*(\d+)\s+bright=\s*(\d+)\s+sz=\s*(\d+)")
 RE_PARTS = re.compile(r"\[snowdbg\] parts total=\s*(\d+)\s+far=\s*(\d+)\s+near=\s*(\d+)")
+# MS-03 day-phase literals: level 0 kit is 4 regions -> 2/2 BEFORE, 12 -> 6/6 AFTER
+DAY_KIT_BEFORE = re.compile(r"\[snowdbg\] kit BEFORE dim=\s*2\s+bright=\s*2")
+DAY_KIT_AFTER = re.compile(r"\[snowdbg\] kit lvl=\s*0\s+dim=\s*6\s+bright=\s*6\s+sz=\s*3")
 
 
 def error_lines(text):
@@ -375,9 +396,65 @@ def main():
         and sizes.get("ms01_before_frozen.png") == [1280, 720]
         and sizes.get("ms01_after_frozen.png") == [1280, 720],
     }
+    # ------------------------------------------------- stage 4: day frames
+    zips_day = {}
+    for variant in ("before", "after"):
+        zips_day[variant] = build_zip(
+            variant, os.path.join(tmp, "%s_day.zip" % variant), pin_day=True)
+
+    png_before_day = os.path.join(EV, "ms01_before_frozen_day.png")
+    png_after_day = os.path.join(EV, "ms01_after_frozen_day.png")
+    log_before_day = os.path.join(EV, "law_before_day_log.txt")
+    log_after_day = os.path.join(EV, "law_after_day_log.txt")
+    got_bd = run_shot(zips_day["before"], png_before_day, log_before_day, 18)
+    got_ad = run_shot(zips_day["after"], png_after_day, log_after_day, 18)
+
+    # pty logs carry ANSI colour; normalize on disk so the day logs grep as
+    # plain literal kit lines, same as the -l night logs.
+    for p in (log_before_day, log_after_day):
+        clean = ANSI.sub("", open(p, "rb").read().decode("utf-8", "replace"))
+        clean = clean.replace("\r", "")
+        open(p, "w", encoding="utf-8", newline="").write(clean)
+    txt_bd = open(log_before_day, encoding="utf-8").read()
+    txt_ad = open(log_after_day, encoding="utf-8").read()
+    kit_bd = bool(DAY_KIT_BEFORE.search(txt_bd))
+    kit_ad = bool(DAY_KIT_AFTER.search(txt_ad))
+    if not (kit_bd and kit_ad):
+        raise SystemExit("MS-03 ABORT: day pin did not take effect: before=%s after=%s" % (
+            RE_KIT_BEFORE.findall(txt_bd), RE_KIT_AFTER.findall(txt_ad)))
+
+    png_zoom_day = os.path.join(EV, "ms01_zoom_day.png")
+    if got_bd and got_ad:
+        zoom_sheet(png_before_day, png_after_day, png_zoom_day)
+    day_paths = (png_before_day, png_after_day, png_zoom_day)
+    sizes_day = {}
+    for p in day_paths:
+        if os.path.exists(p):
+            sizes_day[os.path.basename(p)] = list(Image.open(p).size)
+    big_enough = (all(os.path.exists(p) for p in day_paths)
+                  and all(os.path.getsize(p) > 20 * 1024 for p in day_paths))
+    shots_day_ok = (got_bd and got_ad and kit_bd and kit_ad and big_enough
+                    and sizes_day.get("ms01_zoom_day.png") == [1280, 1440]
+                    and sizes_day.get("ms01_before_frozen_day.png") == [1280, 720]
+                    and sizes_day.get("ms01_after_frozen_day.png") == [1280, 720])
+    report["shots_day"] = {
+        "method": "forceHour 13.0 pinned in a ZIP COPY of environment.brs; "
+                  "pty + Ctrl-S at 18 s, brs-node -s, 1280x720; same center "
+                  "320x180 crop, 4x NEAREST, stacked with labels",
+        "paths": list(day_paths),
+        "logs": [log_before_day, log_after_day],
+        "kit_before": RE_KIT_BEFORE.findall(txt_bd)[:3],
+        "kit_after": RE_KIT_AFTER.findall(txt_ad)[:3],
+        "kit_ok": kit_bd and kit_ad,
+        "sizes": sizes_day,
+        "bytes": {os.path.basename(p): os.path.getsize(p)
+                  for p in day_paths if os.path.exists(p)},
+        "sizes_ok": shots_day_ok,
+    }
+
     report["overall"] = "PASS" if (
         law_ok and judged["before"]["law_ok"] and judged["after"]["law_ok"]
-        and report["shots"]["sizes_ok"]) else "FAIL"
+        and report["shots"]["sizes_ok"] and shots_day_ok) else "FAIL"
     with open(os.path.join(EV, "ms01_law.json"), "w") as f:
         json.dump(report, f, indent=1)
 
@@ -395,7 +472,10 @@ def main():
             variant.upper(), j["boots"], j["kit_lines"], j["parts_lines"],
             j["error_count"], "PASS" if j["law_ok"] else "FAIL"))
     print("shots: %s" % report["shots"]["sizes"])
-    print("MS01-LAW PASS" if report["overall"] == "PASS" else "MS01-LAW FAIL")
+    print("shots_day: %s kit_ok=%s" % (report["shots_day"]["sizes"],
+                                      report["shots_day"]["kit_ok"]))
+    print("MS01-LAW PASS + day frames" if report["overall"] == "PASS"
+          else "MS01-LAW FAIL")
     sys.exit(0 if report["overall"] == "PASS" else 1)
 
 
