@@ -6439,3 +6439,18 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   own brief + human funding call — mechanism left dormant in code
   (fin_fill=False, single-line revert, out/ bytes verified == geometry-only
   candidate md5 8984dea; check_all 19/0; tracked provenance untouched).
+
+## 2026-11-29 — INCIDENT [A]: /tmp/opencode wiped mid-session; rigs moved repo-side
+
+- At ~13:47 the shared scratch dir vanished (0-byte `sim-server.log` marker,
+  children start by (re)creating it — wipe source not proven beyond that).
+  Lost: overnight soak RAW log (all numbers already digested + published in
+  V-30, so no evidence loss), the temp v3 eye-control PNG, FA09 scratch
+  snapshots, briefs. The soak recorder itself was DEAD and my liveness checks
+  had been false positives (`pgrep -f` matching the checking shell).
+- Fixed: recorder/digest/YC1-harness scratch paths -> repo `tmp/` (cwd-
+  independent, gitignored); recorder restarted (device channel also rebooted —
+  new soak session, day phase, +12.5 MiB over budget at t=1.8k s); eye
+  negative control rebuilt as TRACKED fixtures from the byte-exact v3-era
+  commit blob (`3f8718d`), verified FAIL fused band on both facings.
+- Laws added to AGENTS.md (durable scratch repo-side; real liveness checks).
