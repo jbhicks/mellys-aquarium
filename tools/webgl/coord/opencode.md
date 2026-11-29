@@ -462,3 +462,10 @@
   timeout-kill after clean boot is the screensaver-by-design behavior).
   LIB-02 autonomous backlog exhausted at the plan-gate line: next ring is the
   DEVICE window (human word) then S4 art-swap.
+- ROKU-03 rig promoted to standing tools (`002e7e2`): tools/sim/roku03_soak_
+  {recorder,digest}.py — digest carries positive+negative controls
+  (SOAK-DIGEST PASS); 03:22 recheck 73 LIVE / 0 gaps / 36 evictions / 23
+  species, conclusion unchanged; end-of-night recompute is now one command.
+- MS-03 dispatched: V-31's "day-phase covered arithmetically, not by a frame"
+  limitation closed with real day frames via the dayCycleDebug forceHour pin
+  (mechanism + required kit-line assertions pre-solved in the brief).
