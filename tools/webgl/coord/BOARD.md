@@ -98,6 +98,23 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## Tasks
 
+- [ ] **FLEET-GATE RE-BASELINE after the 11-27/28 promotions (A lane, opened
+      2026-11-29 by the first full fish_gate run since `8212080`).** Two
+      stage-reds, both fail-closed BY DESIGN, both name no art verdict yet:
+      (1) `facing` — its own 3-species control reads 2/3 nose-right
+      (achilles_tang flagged "calibration stale"), so the stage blocks and
+      instructs a fresh rig A/B + human eye (probe's own law); suspect the
+      achilles t04 promotion `2651946` and/or the 18-sheet `_l` rebuild
+      changed what the discriminator sees — cheap git-version A/B first,
+      legend pass only if real. (2) `pigment` — NEW queen_angelfish row keep
+      127% (photo 0.438 -> sheet 0.557) breaks the exact clown_wrasse
+      keep-13% waiver signature so the waiver correctly refuses; suspect
+      un-gated consequence of the v4 promotion `6c96c97` (own-UV sculpt
+      texture; no pigment row history logged). Full log: tmp/fish-gate-eyeread.log.
+      Neither was caused by `4a869d1` (probes+bytes untouched by it). Until
+      resolved, fish_gate is RED fleet-wide: any fish change this round needs
+      these cleared or explicitly adjudicated.
+
 - [x] water.js + coral.js extraction — `e2d415e`
 - [x] main.js module wiring (water+coral integrated, cache-bumped) — `986d1a8`, `2e86eff`
 - [x] spotfin butterflyfish — 7th species, `4e2c119` (HANDOFF §11 item 2)
