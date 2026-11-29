@@ -53,7 +53,7 @@ after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
 - **`source/` LIB-02-S3b spike lane — CLOSED by A 2026-11-29: spike committed
   flag-OFF (`4a3fd17`, `S3B-SPIKE PASS`, candidate zip `e817e15e` not
   deployed); device-witness + S4 remain per APPROVALS row 34.** Baseline before edits: `check_all` 19/0.
-- **`tools/sim/ms01_snow_law.py` + shots/MS01/ — CLAIMED by A 2026-11-29 (MS-03,
+- **`tools/sim/ms01_snow_law.py` + shots/MS01/ — COMMITTED (MS-03,
   day-phase frames for V-31 via dayCycleDebug forceHour pin; child-run, brief
   `/tmp/opencode/brief-marine-snow-03.md`; source/ untouched, no commit).**
 - `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
