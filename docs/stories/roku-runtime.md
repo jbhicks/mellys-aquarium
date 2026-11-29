@@ -141,6 +141,12 @@ closed). This is an environmental block, not a soak result. Leave the Roku idle
 for Aquarium to start; the logger is `/tmp/opencode/roku03-soak-v0.25.41.log`.
 No ROKU-03 verdict is claimed.
 
+**2026-11-29 FIRST COMPLETE SOAK (in progress):** v0.25.43 console recorded
+LIVE 02:14-03:17+ — 68 advancing stats lines, 0 gaps, 0 errors, memLevel
+normal throughout, fps median 35.4 at night; 33 rotating species retirements
+(V-30 digest folded into its card). Stability clause looking clean; full-night
+number pending, see DECISION-LOG 2026-11-29.
+
 ### Implementation shape
 
 - Run extended day, night, twilight-transition, visitor, species-churn, and

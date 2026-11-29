@@ -6341,3 +6341,29 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   core + builder key + extended sim harness. S3b (source/, gated): channel
   integration behind the flag; sim-boot witness; DEVICE window (sideload +
   byte-fidelity witness) remains a separate human word.
+
+## 2026-11-29 — ROKU-03 first real soak: 67-minute digest (night phase, v0.25.43)
+
+- Window 02:14-03:17, recorder LIVE the whole time: 68 advancing stats lines
+  (`t=43,671→47,701 s`), **0 gaps, 0 disconnects, 0 error lines** — first soak
+  in project history that never lost the console (11-27 attempt captured
+  nothing for 3 h; the screensaver never stayed on).
+- Health: fps 30.0/35.4/49.6 (min/med/max, night), `memLevel=normal` every
+  sample, `availKiB` floor 442,040 with no downward trend, GC +342 over the
+  window. Nothing approaches an OOM signature (contrast: host-side strixite
+  incident of 11-28 was a different machine entirely).
+- V-30 refinement: 33 retirement events / 23 distinct species / none >2x —
+  the budget overrun is ROTATING CHURN, not an escalating death-spiral; worst
+  `artTotalKiB 57,765` (+16.8 MiB over the 40,960 KiB law) yet stability is
+  fine. The defect stays fidelity/visibility, weakening any "raise the budget
+  NOW or break" framing: digest folded into the V-30 card (SOAK DIGEST
+  paragraph).
+- INCIDENT-GRADE PROCESS CATCH: the night-2 V-30 card edit (`ad057b8`) had
+  committed review_page.py with an unterminated string literal (a `\n"` join
+  lost in a later edit round-trip), so `--check` had NOT actually run on the
+  committed file and the hub served a stale V-30 card for ~1 h. Fixed
+  (join restored), hub regenerated, served-artifact grep now part of the loop
+  (curl :8094 shows SOAK DIGEST). Law: regeneration is proven by grepping the
+  SERVED page, never by the generator's exit code alone.
+- Recorder stays armed; digest will be recomputed at the end of the night and
+  the ROKU-03 story line updated from "attempt" to "first complete soak".
