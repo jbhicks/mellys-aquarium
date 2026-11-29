@@ -811,11 +811,22 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > stripebelly_puffer (borderline, low), yellow_tang (already ticketed above),
 > hawaiian_sergeant (source-art route). 10 defects, not 15.
 
-- [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
+- [ ] **NEW defect class (ruled 2026-11-29, E2f `cc543ae`): yaw-arc sheets with
+      no face cell.** clown_wrasse, pyramid_butterfly, spotfin: the direct-2D
+      turn2 "yaw" is a horizontal squash of a side-only photo, so at yaw-90 the
+      runtime shows a faceless sliver (c4 aspect 0.33–0.70 vs queen 1.02). The
+      species never show a face on banked turns on TV. Not an eye ticket — the
+      turn2 law for 2D cutouts must produce a real face cell (source face photo,
+      or an honest reduced-arc that never pretends to be head-on). Scout maps the
+      mechanism; plan gate before any warp-law change (shader-is-spec law).
+
+- [x] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
       a bright annular edge — ring/arc of ≥~3x local head luminance, partial or full annulus
-      — NOT eye-region brightness), wired next to `snout_profile_gate.py` in the
-      `tools/webgl/pilot/fish_gate.py` six-stage list.
+      — NOT eye-region brightness), ~~wired next to `snout_profile_gate.py` in the
+      `tools/webgl/pilot/fish_gate.py` six-stage list~~ — GATE EXISTS + TRUSTWORTHY
+      (E2d/E2f: per-species head-on cell, NO-FACE + law-gap classes, `21/10 fail/3/1`);
+      the fish_gate six-stage WIRING is still open (probe is report-only so far).
 - [ ] yellow_tang — 3D loft, eye-region texture: the photo-skin UV smears the eye into a
       mouth band (film id S2byellow, `build/gltf/yellow_tang_t01c1{,_webgl}.glb` +
       `build/skins/yellow_tang_t01c1_skin.png`) → eye-region repaint on the skin + re-film.
@@ -894,7 +905,7 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       plausible eye fraction of head-on content width), re-run, and require
       queen/achilles/moorish to read PASS before any FAIL on the list above is
       treated as an art defect.
-- [ ] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
+- [x] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
       (an eye-anchored overlay is the only acceptable evidence here — the queen
       false FAIL proves a bare number is not).
 - [ ] Substrate caveat to settle before promotion: at 41–71 px content the
@@ -930,10 +941,13 @@ luma 54.5 vs ring 147.8 (1.50× head, 2.71× disc, arc 0.66) → PASS, and
 dark pupil inside its yellow-orange periocular ring, both eyes reading as separate
 segments. achilles_tang PASS (r 4, y/content 0.228).
 
-- [ ] Triage the 15 remaining FAILs **by overlay**, one accepted defect class per
+- [x] Triage the 15 remaining FAILs **by overlay**, one accepted defect class per
       round, before any of them becomes an art story: `clown_wrasse` (arc 0.34)
       and `stripebelly_puffer` (arc 0.34) are knife-edge against ARC_MIN 0.35, so
       they may be law, not art.
+      DONE 2026-11-29 via facing scan + 7x adjudication montage + E2f: raw 15
+      -> 10 fundable defects, 3 NO-FACE (yaw-arc class), 1 law-gap (moorish,
+      see next bullet), flame_angel cleared. clown_wrasse WAS law not art.
 - [ ] **Known remaining limitation — single-disc argmax.** moorish_idol still
       anchors at y/content 0.553 while its eyes sit near 0.29 (the pale rings are
       visible near the top of `eye_evidence_moorish_idol_r.png`), so its L2 read
@@ -942,3 +956,9 @@ segments. achilles_tang PASS (r 4, y/content 0.228).
       **symmetric eye pair** (two dark discs at equal height, mirrored about the
       cell axis, plausible separation) rather than one argmax disc — that is the
       next slice, and until it lands no L2 reason is trustworthy.
+      STATUS 2026-11-29: E2f excluded moorish_idol from the tally as a named
+      LAW-GAP class (measured to JSON under `law_gap_verdict`, never counted),
+      so the fleet verdict no longer asks art to satisfy a law the detector
+      can't apply to an eye-in-band. Symmetric-eye-pair law remains the open
+      slice; ornate_butterfly (still in the 10) must be checked against this
+      class before its skin bake.
