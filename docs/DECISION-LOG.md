@@ -6224,3 +6224,29 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Pose-routing fix.** `pyawPose` no longer latches from `Abs(f.vy)` alone. It engages only during a genuine heading/turn transition (`f.schoolTurnT > 0`) and releases when that transition ends, so pure vertical climbs/dives stay with `updatePitchPose` and keep live tail-beat animation.
 - **Gates.** Local verification passed: `check_all.py` 18/18, `turn2_check.py` PASS (22 species), `v1_parity_check.py` ALL PASS, simulator boot clean with `SetScaleMode(1)`, and a temporary extracted-law probe confirmed pure climbs no longer engage `pyawPose` while coordinated turns still do.
 - **Remaining witness.** Roku 3830R human visual acceptance is still pending; no deploy was performed.
+
+## 2026-11-28 — V-30 re-measured on a live night capture: FOUR species evicted; fleet-parcel gate shipped
+
+- **My earlier V-30 text under-reported the defect.** It was written from a single console
+  line (`retiring hawaiian_sergeant`). A 45-second live tail at `t=24067s`, `fps=38.2`,
+  `phase=night` logged `over budget 48172/49030/49055/49379KiB` and evicted **four** species:
+  `convict_tang`, `parrotfish`, `spotfin`, `yellow_tang`. Max 49,379 KiB = **8,419 KiB over**
+  the 40,960 KiB (40 MiB) law. The eviction is therefore chronic on an ordinary evening and
+  hits prominent fish, not one small surgeonfish.
+- **Arithmetic correction.** The card claimed "~10.1 MiB OVER" for the 50,163 KiB reading;
+  50,163 − 40,960 = **9,203 KiB (9.0 MiB)**. The old figure came from dividing by 40,000
+  instead of 40,960. Card and this log now agree on the law as KiB.
+- **Gate shipped (first parcel routed through the LAN fleet).** `tools/webgl/pilot/species_eviction_gate.py`
+  parses a console log, names every evicted species, prints the max over-budget by, and exits
+  1 on violation / 0 clean / 2 on unusable input. The night log is committed as a force-added
+  fixture (`tools/webgl/pilot/fixtures/v30-console-night.log`) because the repo's `*.log`
+  gitignore otherwise leaves the gate's default input existing only in `/tmp` — a gate that
+  passes here and dies on a fresh clone is a lie.
+- **Not wired into `check_all` yet, deliberately.** The fixture documents an OPEN defect, so
+  registering it as a hard gate reddens the whole suite before the human has chosen among
+  V-30 (a)–(d). Wiring is a separate step: when wired, its default input must be a *fresh*
+  capture rather than this evidence fixture.
+- **Process note (fleet law).** This was dispatched to `lemonade/Qwen3.6-35B-A3B-GGUF` as a
+  bounded brief with mechanically checkable acceptance, never to the root model. The worker's
+  `OVER-BY` number was recomputed independently here (8,419 KiB confirmed) and its exit codes
+  re-run for all three branches, per "a small model reports a plausible PASS".
