@@ -71,6 +71,11 @@ Usage:
   python eye_readability_probe.py                 # whole catalog
   python eye_readability_probe.py --species queen_angelfish,achilles_tang
   python eye_readability_probe.py --json PATH
+  python eye_readability_probe.py --fleet         # every turn2_*_r.png sheet (FISH-ART-10-E1)
+  python eye_readability_probe.py --file SHEET.png  # one arbitrary sheet (control path)
+--fleet/--file are report-only drivers: same per-sheet checks, one EYE-PROBE line
+per sheet (+ EYE-FLEET summary for --fleet), always exit 0 (the summary line
+carries the fail count; no production semantics attached).
 Exit 0 iff every measured species passes (skips are not passes); 1 on any FAIL.
 Writes pilot/eye_readability_probe.json with the full measurement dump.
 """
@@ -347,6 +352,62 @@ def run_species(stem):
     return entry
 
 
+def _check_name(m):
+    """First failing check NAME from the existing reason strings (no new
+    semantics): 'empty cell', 'no-dark-disc', 'ring edge', 'fused band',
+    'single eye read' — the text before the colon in measure_cell's reason."""
+    return m.get('reason', 'cell FAIL').split(':')[0].strip()
+
+
+def _checks_passed(m):
+    """How many of the two existing checks (L1 ring edge, L2 two segments) the
+    sheet passed, for fleet FAIL ranking only: no-disc/ring-edge fail = 0,
+    L1 pass + L2 fail = 1, PASS = 2."""
+    if m.get('verdict') == 'PASS':
+        return 2
+    if m.get('empty') or m.get('disc') is None or not m.get('l1'):
+        return 0
+    return 1
+
+
+def run_fleet():
+    """FISH-ART-10-E1 driver: every regular images/fish/turn2_*_r.png file
+    (right-facing cruise sheets; 'cleaner' skipped, audited separately). The
+    species name is the filename minus the 'turn2_' prefix and '.png' suffix,
+    exactly per brief. Runs the EXISTING per-sheet checks (load_cell +
+    measure_cell) unchanged, one EYE-PROBE line per sheet, then exactly one
+    EYE-FLEET summary line. Report-only: always exits 0."""
+    paths = sorted(p for p in glob.glob(os.path.join(FISH, 'turn2_*_r.png'))
+                   if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
+    fails = []
+    for p in paths:
+        species = os.path.basename(p)[len('turn2_'):-len('.png')]
+        m = measure_cell(load_cell(p))
+        if m.get('verdict') == 'PASS':
+            print('EYE-PROBE %s PASS' % species)
+        else:
+            print('EYE-PROBE %s FAIL %s' % (species, _check_name(m)))
+            fails.append((_checks_passed(m), species))
+    fails.sort(key=lambda t: (t[0], t[1]))    # fewest passing checks first, ties alpha
+    print('EYE-FLEET %d species, %d fail' % (len(paths), len(fails)))
+    sys.exit(0)
+
+
+def run_file(path):
+    """FISH-ART-10-E1 control path: the existing checks on one arbitrary sheet
+    file (e.g. a historic version extracted with git show). One EYE-PROBE line,
+    report-only, exits 0."""
+    m = measure_cell(load_cell(path))
+    label = os.path.basename(path)
+    if label.endswith('.png'):
+        label = label[:-len('.png')]
+    if m.get('verdict') == 'PASS':
+        print('EYE-PROBE %s PASS' % label)
+    else:
+        print('EYE-PROBE %s FAIL %s' % (label, _check_name(m)))
+    sys.exit(0)
+
+
 def evidence_png(stem, side, m, outdir):
     """Crosshair overlay of the chosen disc + eye band on the head-on cell."""
     if m.get('verdict') == 'skip' or 'disc' not in m:
@@ -377,7 +438,16 @@ def main():
                     help='output JSON path')
     ap.add_argument('--evidence', default=None, metavar='DIR',
                     help='write eye-anchor overlay PNGs for every measured species into DIR')
+    ap.add_argument('--fleet', action='store_true',
+                    help='audit every images/fish/turn2_*_r.png sheet (skip cleaner); '
+                         'print EYE-PROBE lines + one EYE-FLEET summary; exit 0')
+    ap.add_argument('--file', default=None, metavar='PNG',
+                    help='run the existing checks on one sheet file (control path); exit 0')
     A = ap.parse_args()
+    if A.fleet:
+        run_fleet()
+    if A.file:
+        run_file(A.file)
     if A.evidence:
         os.makedirs(A.evidence, exist_ok=True)
     catalog = sorted(json.load(open(MANIFEST))['fish'])
