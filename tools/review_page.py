@@ -1160,17 +1160,22 @@ def build_verify(entries):
     zp = REPO / "dist" / "aquarium.zip"
     # The zip IS the deployed artifact only when its sha matches what the last
     # on-device witness identity-MATCHed (update this constant at each witnessed
-    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.41, 11-27.
-    DEPLOYED_SHA = "817156aa3c9f6a5463369f94801ba45b218ba2be285bd2bfa59944c40fa6b948"
+    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.43, 11-29.
+    DEPLOYED_SHA = "69704767af27239775b22af8d463245052dc52188146553cbabd8e0d15d0476a"
     # Update this literal at each witnessed deploy (VERIFY law: the hub must never
-    # claim a build the device hasn't been seen running). v0.25.41 = the build at
-    # commit bdb7035 (Option A Hawaiian reef backdrop over the achilles-t04 v41
-    # payload), deployed EXTERNALLY from another computer 2026-11-27 and locally
-    # witnessed: verify_deploy --observe=5 identity MATCH, on-device md5 identical
-    # to the packaged zip (19,580,590 B, sha256 817156aa3c9f6a54…), runtime
-    # v0.25.41, fps 58.2 at t=60 s. Record: DECISION-LOG 2026-11-27. Predecessor
-    # v0.25.39 = VERIFY-14 word, witnessed 2026-11-25.
-    DEPLOYED_VERSION = "v0.25.41"
+    # claim a build the device hasn't been seen running). v0.25.43 = the build at
+    # commit 9ecf2eb (FISH-MOVE-07 bilinear scaling + climb/diving tail-beat,
+    # FISH-MOVE-08 far-band tracks live mid_reef edge), deploy word given
+    # 2026-11-28, packaged md5 99ef2afd7fbdea4af1f2365566347fbf / 19,589,555 B /
+    # sha256 69704767af272397… (sha re-hashed 2026-11-29 from a byte-exact
+    # re-derivation of the 9ecf2eb export). Witnessed: verify_deploy console
+    # PASS 2026-11-28 (`v0.25.43 start`, fps 59.7-60.0, fish=13, err=False) and
+    # RE-CONFIRMED identity MATCH + runtime RUNNING 2026-11-29 after the host
+    # power cycle (`stats t=43611s`, advancing). Record: DECISION-LOG
+    # 2026-11-28 (deploy + drift close c2539da) and 2026-11-29 (confirmation).
+    # Predecessor v0.25.41 (817156aa…, commit bdb7035) = deployed EXTERNALLY
+    # 2026-11-27, witnessed locally, superseded by 42 then 43.
+    DEPLOYED_VERSION = "v0.25.43"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
         deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
