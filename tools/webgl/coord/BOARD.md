@@ -31,20 +31,28 @@ one here.
 
 ## Volatile runtime state (duty keeps this fresh)
 
-Censused live 2026-11-27 on `192.168.1.49` (Linux):
+Censused live 2026-11-29 02:0x on `192.168.1.49` (Linux) — first re-census
+after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
 
 | what | value |
 |---|---|
-| serve.py :8091 (slot A page) | started from canonical tree (see journal); **never** start on 8081 — caddy strixite shim owns it |
-| shot_server :8082 | PID 898277 (127.0.0.1; expects base64 dataURL strings) |
-| review hub :8094 | PID 1616633 (LAN) |
-| web sim server :8665 | PID 2073518 |
+| serve.py :8091 (slot A page) | pid 114361, started from canonical tree; **never** start on 8081 — caddy strixite shim owns it |
+| shot_server :8082 | pid 114359 (127.0.0.1; expects base64 dataURL strings) |
+| review hub :8094 | pid 73928 (LAN) |
+| web sim server :8665 | DOWN (not needed since the power cycle; start when a browser-sim witness is next run) |
 | brs-node sim | run via `npx brs-node` when needed (no persistent PID) |
 | fleet | 7+ species; web GLBs are the decimated builds in the ignored tree |
 
 ## In-flight uncommitted work (A lane — hands off per §3)
 
-**Cleared 2026-11-27 (state sync): the A lane has no uncommitted work.**
+- **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
+  Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; brief
+  `/tmp/opencode/brief-marine-snow-01.md`, executed by A's sub-agent, candidate
+  only — no commit/deploy).** Baseline before edits: `check_all` 19/0.
+- `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
+  (REEF-06 is long promoted through 6e-P; this bake is NOT a promotion source).
+
+**Cleared 2026-11-27 (state sync): the A lane had no other uncommitted work.**
 - `FISH-ART-07 queen v4 lane` claim — CLOSED, not in-flight: VERIFY-25 word
   "approve" 2026-11-27, `queen_angelfish_v4` promoted + yaw-cap retired,
   shipped in v0.25.40 (docs/DECISION-LOG.md 2026-11-27).

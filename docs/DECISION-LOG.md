@@ -6268,3 +6268,19 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (2) My first mutation test was invalid: a copy in `/tmp` exited 3 ("gate or fixture missing")
   because the selftest resolves the repo root from `__file__` — a loud-usage-error design working
   as intended. Redone in-place: `SELFTEST FAIL: control 1`, exit 1, proving the selftest can fail.
+
+## 2026-11-29 — post-power-cycle confirmation: v0.25.43 device identity still canonical
+
+- NOT a closure — `c2539da` closed the drift 2026-11-28 (cause: a `verify_deploy`
+  read against an offline second entry `192.168.1.6`; the device is
+  `192.168.1.158`; canonical was re-installed then). This round only confirmed,
+  after the host power cycle: re-derived the canonical zip from `9ecf2eb`
+  (`git archive` + `tools/package.py`, scratch export) — reproduces
+  `md5 99ef2afd7fbdea4af1f2365566347fbf`, 19,589,555 B (determinism re-proven
+  one month on); read-only `verify_deploy.py` → `package identity: MATCH`,
+  `runtime: RUNNING via <screensaver> id=dev v0.25.43`, console LIVE
+  (`stats t=43611s fps=33.1 phase=night fish=31 bubbles=26`, advancing).
+- Housekeeping: the stale "OPEN DRIFT" bullet in CURRENT-STATE (which `c2539da`
+  updated in the hub card but not the snapshot) is swept and points here.
+  Lesson: before "settling" a recorded-open item, grep DECISION-LOG + hub text
+  for an existing close — a stale summary bullet can resurrect resolved work.

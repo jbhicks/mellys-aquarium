@@ -11,10 +11,15 @@
   `err=False`); **V-29 open** for the human on-screen look
   ([verify.html](http://192.168.1.49:8094/verify.html)). No art bytes moved in
   this build — on-device sheet hashes are byte-equal to the tree.
-- **OPEN DRIFT:** a later `verify_deploy.py` re-read found the device holding a
-  398 B smaller v0.25.43 (`3a7d80ea…`) than our canonical zip (`99ef2afd…`) —
-  same commits, packaged by another slot. Do not re-sideload over it; settle it
-  in the next device window (DECISION-LOG 2026-11-28). ROKU-03 soak + the
+- **DRIFT (device, v0.25.43): was already CLOSED 2026-11-28 by `c2539da`** —
+  the drifted reading was an instrument error (`verify_deploy` had read a second,
+  offline `192.168.1.6` entry; the device is `192.168.1.158`), and the
+  canonical zip was then re-installed byte-exact. This bullet lagged that close
+  (swept 2026-11-29 after the human power-cycle re-check, which CONFIRMED it:
+  canonical zip re-derived from `9ecf2eb` reproduces `md5 99ef2afd…` exactly,
+  and a read-only `verify_deploy.py` against it reports `package identity:
+  MATCH` + `runtime: RUNNING via <screensaver> id=dev v0.25.43`, console LIVE
+  with stats advancing). ROKU-03 soak + the
   caustic/shaft witness still need an idle tank (the device left the network at
   midnight, so no idle-struck soak happened).
 - **LANES OPEN:** V-28 bubbles shipped with v0.25.42 per the verdict (they ride

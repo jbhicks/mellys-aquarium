@@ -352,3 +352,26 @@
   `tmp/serve-8091.log`) — the hub's "Studio :8091" link is live again. Single-
   worktree mode (2026-11-10 human decision) lifted on the human's word today.
   DUTY unchanged: A. B/C free to claim.
+
+## 2026-11-29 01:0x-02:0x A-opencode (orchestrator) - power-cycle recovery, strixite OOM fix, MS-01 dispatched
+- Box power-cycled 01:02; all slot-A runtime ports were down and the review
+  hub's VERIFY cards unreachable. Re-censused BOARD, restarted hub (:8094),
+  slot-A page (:8091) and shot server (:8082) from the canonical tree.
+- Host brain incident closed: 2026-11-28 mid-decode `ErrorOutOfDeviceMemory`
+  root-caused to MemAvailable pinned at the strixite cache-eviction floor on a
+  Strix-Halo GTT-backed model server; recreate attempts 1-2 failed (attempt 2
+  was OUR flag: `--prompt-cache-checkpoints 0` is out of range on the current
+  image - the never-run 11-27 draft carried the same poison), attempt 3 landed:
+  margin 14 / cache 356 GiB / checkpoints 1, watchdog MARGIN_MIB synced. Full
+  record: `~/strixite-migration/JOURNAL.md` + `~/SYSTEM_CONFIG.md` 2026-11-29.
+- Reference re-bake of candidate-C composition run from the current tip into
+  `tools/fish-render/scenery/composed_c/` (report.json restored). Marked on
+  BOARD as NOT a promotion source (6e-P seam-pass bytes live in `images/scenery`).
+- **MS-01 dispatched** (first child per the 2026-11-28 decomposition/model
+  hierarchy laws): marine-snow Roku clause in `source/main.brs` - sizes array
+  bake, depth-fade alphas, layer-scaled speeds, twinkle behavior untouched.
+  Child model `opencode-go/hy4-flash-free` (root slot stays the human's chat
+  model; tool-calling probed green first). Brief: /tmp/opencode/brief-marine-snow-01.md;
+  acceptance = check_all 0-fail + package + 60 s brs-node run, grep-error-count 0.
+  Baseline recorded 19/0 before any edit. Awaiting candidate diff for orchestrator
+  review - nothing commits until then.
