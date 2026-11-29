@@ -31,17 +31,21 @@ one here.
 
 ## Volatile runtime state (duty keeps this fresh)
 
-Censused live 2026-11-29 02:0x on `192.168.1.49` (Linux) — first re-census
-after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
+Censused live 2026-11-29 ~14:3x (A duty) on `192.168.1.49` (Linux) — all three
+duty servers were DOWN (died with the earlier session); restarted from the
+canonical tree this census:
 
 | what | value |
 |---|---|
-| serve.py :8091 (slot A page) | pid 114361, started from canonical tree; **never** start on 8081 — caddy strixite shim owns it |
-| shot_server :8082 | pid 114359 (127.0.0.1; expects base64 dataURL strings) |
-| review hub :8094 | pid 73928 (LAN) |
-| web sim server :8665 | DOWN (not needed since the power cycle; start when a browser-sim witness is next run) |
+| serve.py :8091 (slot A page) | pid 96245, started from canonical tree; **never** start on 8081 — caddy strixite shim owns it; studio page 200-verified |
+| shot_server :8082 | pid 96247 (127.0.0.1; expects base64 dataURL strings; 501-on-GET is its normal idle answer) |
+| review hub :8094 | pid 96249 (LAN); hub + verify.html REGENERATED (proof = served page greps `VERIFY-32/31/30 · OPEN SIGN-OFF`) |
+| web sim server :8665 | UP (pre-existing) |
 | brs-node sim | run via `npx brs-node` when needed (no persistent PID) |
 | fleet | 7+ species; web GLBs are the decimated builds in the ignored tree |
+
+Previous census (2026-11-29 02:0x, post-power-cycle): serve.py pid 114361,
+shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## In-flight uncommitted work (A lane — hands off per §3)
 
