@@ -56,7 +56,15 @@ checksum mismatch selects a known-good fallback rather than failing the tank.
 **Priority/status:** M4 / Active — verification harness and negative-control test suite
 landed in `tools/webgl/pilot/lib_downloader_sim.py` and wired into `tools/check_all.py`
 (2026-11-28). Demonstrates HTTP Range resumption, SHA-256 manifest verification,
-corrupt payload unlinking, and seamless built-in fallback.
+corrupt payload unlinking, and seamless built-in fallback. **CHANNEL-SIDE
+PROGRESS 2026-11-29 (S1/S2 committed, S3 planned):** pure-BrightScript SHA-256
+proven byte-exact (`tools/sim/bs/sha256.brs`, `SHA256-BRS PASS`), transport-
+injected fetcher core proven under brs-node incl. resume-by-skip + failure
+reasons (`tools/sim/bs/lib_fetch.brs`, `LIBFETCH PASS`) — both now
+`check_all --full` stages. Measured: pure-BS SHA is ~10.7 KB/s → device
+verification uses size+adler32, sha256 stays registry-side; boot resume O(1)
+via a cache index. Plan + human-gate rows: DECISION-LOG 2026-11-29,
+APPROVALS row 34.
 
 **2026-11-28 selftest witness:** `lib_downloader_sim.py --selftest` exited 0 with
 ALL CONTROLS PASSED: 6/6 yellow-tang sheets downloaded/verified/atomically

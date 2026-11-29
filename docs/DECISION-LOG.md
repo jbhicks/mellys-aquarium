@@ -6307,3 +6307,37 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   integration) stays plan-gated: sync-vs-async UI law, registry path and
   cachefs layout are orchestrator decisions plus a device witness — next
   bounded slice.
+
+## 2026-11-29 — LIB-02-S3 plan gate: device verification model = size+adler32, NOT runtime SHA-256
+
+- **Measured constraints (probes `/tmp/opencode/urlprobe`, today):** pure-BS
+  SHA-256 runs at **~10.7 KB/s** under brs-node (310,000-byte string, 29 s
+  timed inside the run) — hashing the 10–20 MB library on-device is ~30 min of
+  interpreter work, so runtime full-file SHA verification is REJECTED.
+  `roByteArray.ToZlibString` is UNK_FUNC in brs-node (device existence
+  unverified — device-window item, not assumed). roUrlTransfer sim-vs-device
+  API divergence was measured earlier today (2b196d2): sync GetToString/
+  GetToFile work in both, async/headers differ.
+- **Design (orchestrator-approved for implementation):**
+  1. `lib-01` manifest gains per-file `adler32` (Python `zlib.adler32`) beside
+     the existing `file`/`disk_bytes`/`sha256`; sha256 stays the registry-side
+     canonical identity (build-time + sim verify).
+  2. Core (transport-injected `lib_fetch.brs`) adds pure-BS `adler32Hex(ba)`
+     and verifies size + adler32 per downloaded file; `reason="checksum"` on
+     mismatch. Interpreted adler32 is O(2 adds/byte): minutes worst-case for
+     the FIRST download of the whole library, zero on resume.
+  3. Boot-resume cost is O(1): cache index `cachefs:/aquarium/lib/index.json`
+     records verified entries (path → sha256/adler32/sizeBytes); a file is
+     trusted iff its manifest triple matches the index. No re-hash at boot.
+  4. Device transport (S3b, `source/lib_transport.brs`): per-file sync
+     `GetToFile` (+200 status) → read back → verify → `.part` rename;
+     warming-up UI paints BETWEEN files (a few seconds' hitch per file is
+     v1-acceptable over LAN; Range/async chunking is the named S4 upgrade if
+     the device window shows jank). Failed file after one retry → pkg:/ lean
+     fallback (existing law) + `[lib] failed <path> <reason>` console line.
+  5. Registry v1 = slot-A static server (:8091) serving the builder output;
+     channel base URL behind an OFF-by-default flag → nothing ships enabled.
+- **Slicing:** S3a (dispatched today, tools-only, check-gated): adler32 in the
+  core + builder key + extended sim harness. S3b (source/, gated): channel
+  integration behind the flag; sim-boot witness; DEVICE window (sideload +
+  byte-fidelity witness) remains a separate human word.

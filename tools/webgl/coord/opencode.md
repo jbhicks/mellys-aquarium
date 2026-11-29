@@ -436,3 +436,13 @@
   comparator caveat recorded so the 100% scan_clean figure can't be
   misquoted. Story + DECISION-LOG updated; check_all gains sha256-brs +
   lib-fetch-brs FULL stages (brs-node convention).
+- LIB-02-S3 PLAN GATE recorded (`APPROVALS` row 34 + DECISION-LOG today):
+  decisive probe first — pure-BS SHA measures ~10.7 KB/s (310 KB / 29 s timed
+  in-run), so device-side verification is size+adler32 with sha256 as the
+  registry-side identity, boot-resume O(1) via cachefs index.json, per-file
+  sync GetToFile transport (Range/async = named S4 upgrade), flag OFF by
+  default. ToZlibString confirmed absent in sim (device item unverified).
+  S3a (adler32 lane: core + builder key + sim vectors, pre-solved brief with
+  literal adler controls 265d07ed/12264ce6/00000001) dispatched to the
+  S1/S2 child session; S3b (source/ integration) stays gated behind S3a +
+  this plan.
