@@ -6,6 +6,7 @@
 ' UI for preview.
 
 sub RunScreenSaver()
+    if libBaseUrl() <> "" then libSpikeRun(libDevTransport())
     runAquarium()
 end sub
 
