@@ -425,3 +425,14 @@
   in comments incl. two NEW ones: `rem` reserved, shift-saturate bypass). S2
   dispatched to the same child session with the transport-injection design
   locked by my urlprobe facts (brief /tmp/opencode/brief-lib02-s2.md).
+- LIB-02-S2 reviewed & COMMITTED (`32bae39`): read the core line-by-line —
+  names no roUrlTransfer (grep: comment only), size-guard-then-checksum order
+  per spec, retry-once + fallback semantics right; independent re-run green.
+  Child kept its discipline: recorded the Str()-space print quirk itself.
+- REEF-07-S1 reviewed & VERDICTED (mine, from its numbers): reef_head.glb =
+  SHATTERED (17,052 components, largest 0.36%) — clause 1 FAIL, asset barred
+  from integration, procedural substrate stands. Topology script promoted to
+  tools/fish-render/scenery/ (re-runnable instrument, like the eviction gate);
+  comparator caveat recorded so the 100% scan_clean figure can't be
+  misquoted. Story + DECISION-LOG updated; check_all gains sha256-brs +
+  lib-fetch-brs FULL stages (brs-node convention).

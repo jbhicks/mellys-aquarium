@@ -77,6 +77,10 @@ FULL = [
     ("turn2", [PY, "tools/webgl/pilot/turn2_check.py"], 600),
     ("identity-marks", [PY, "tools/webgl/pilot/identity_mark_check.py"], 600),
     ("v1-parity", [PY, "tools/webgl/pilot/v1_parity_check.py"], 600),
+    # LIB-02-S1/S2: BrightScript SHA-256 + fetcher core proven byte-exact under
+    # brs-node (npx stages -> full tier per the runbook's brs-node convention).
+    ("sha256-brs", [PY, "tools/sim/sha256_brs_test.py"], 300),
+    ("lib-fetch-brs", [PY, "tools/sim/lib_fetch_test.py"], 300),
 ]
 
 

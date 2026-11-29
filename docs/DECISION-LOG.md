@@ -6284,3 +6284,26 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   updated in the hub card but not the snapshot) is swept and points here.
   Lesson: before "settling" a recorded-open item, grep DECISION-LOG + hub text
   for an existing close — a stale summary bullet can resurrect resolved work.
+
+## 2026-11-29 — REEF-07 clause 1: reef_head.glb source-proof FAILS (shattered cloud)
+
+- Child-executed measurement (brief `/tmp/opencode/brief-reef07-s1.md`),
+  orchestrator re-run reproduces byte-identical summary: `reef_head.glb`
+  28,405,924 B → 46 meshes / 16 materials / 149,689 verts / 119,963 tris;
+  union-find over shared vertex indices gives **17,052 components**, largest
+  holds **0.36 %** of triangles (431). Per clause 1's own words that is "a
+  shattered cloud of disconnected flakes" — the asset is barred from
+  placement/integration; the promoted procedural grain substrate (V-10,
+  v0.25.35) remains the production seabed. A future 3D floor needs a NEW
+  coherent capture asset; this one is archive-only.
+- Comparator note kept honest: `reef_scan_clean.glb` scores 2 components /
+  100 % under the same literal rule, but its single mesh restarts index ranges
+  per primitive, so that number over-merges and is NOT anatomical proof — it
+  only shows the instrument separates 17k-flake debris from plausible sheets.
+- LIB-02 status: S1 (SHA-256) + S2 (transport-injected fetcher core, 3 sim
+  cases incl. resume-by-skip and checksum/transport failure reasons) both
+  committed (`191e40b`, `32bae39`) and now wired as `check_all --full` stages
+  `sha256-brs` + `lib-fetch-brs`. S3 (device-API transport + channel
+  integration) stays plan-gated: sync-vs-async UI law, registry path and
+  cachefs layout are orchestrator decisions plus a device witness — next
+  bounded slice.

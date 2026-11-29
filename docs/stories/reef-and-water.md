@@ -1005,7 +1005,15 @@ redesign PASS `c68343c`, motion-under-caustics verified `PALETTE-AB3`) +
 (`1342dd46`), **DEPLOYED + WITNESSED 2026-11-24 in v0.25.35** (`VERIFY-12` word: identity MATCH, boot line `v0.25.35 start`, fps 59.7). Historical note: the 2026-11-08
 `reef_head.glb` 3D capture failed source-proof both as seabed and hero boulder
 (2026-11-19 verdicts below); the promoted procedural grain bake satisfies the
-production substrate need for `LIFE-01`.
+production substrate need for `LIFE-01`. **CLAUSE 1 SOURCE-PROOF MEASURED
+2026-11-29 (`tools/fish-render/scenery/glb_topology_report.py`, re-runnable,
+evidence JSON in `tools/webgl/shots/REEF-07/`): `reef_head.glb` FAILS it —
+46 meshes, 17,052 disjoint triangle components, LARGEST 0.36 % (431 of 119,963
+tris): a shattered cloud, not a floor, same failure class as the 2026-11-19
+`reef_scan_clean` verdict. No placement/integration work may proceed on this
+asset; a future 3D seabed requires a new coherent capture. Comparator:
+`reef_scan_clean.glb` 2 components/100 % (single-mesh, per-primitive index
+restart — literal-spec figure, not anatomical proof).**
 
 The human-generated whole-floor capture `tools/webgl/assets/reef/reef_head.glb`
 (28 MB, 2026-11-08) has sat unused since ingest. Today the seabed is one
