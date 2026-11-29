@@ -712,8 +712,22 @@ the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
 
 ### Tasks
 
-- [ ] Re-trace polygon #2 tight to the fin silhouette (drop the rock;
-      accept holes or flat-fill them with sampled fin orange).
+> RULING 2026-11-29 (DECISION-LOG, V-32 on the hub): the repaint ladder ran and
+> was closed by the correction-loop cap. Geometry re-trace committed — evicted
+> the rim rock (866 px @ mean (146,81,71)), added no fin. T3e rock-only repaint:
+> tail R 137→154, rock fraction 34.8→30.6% — still tan (the membrane itself is
+> rock-tinted). T3f whole-fin flat-fill (polygon #2 as anatomical mask): measured
+> WORSE (tight-zone rminusb 74 vs ≥120 gate; rock 40.9%) and visually flattened
+> the last ray texture. REFRAME from the photo crop: the caudal fan IS pale tan
+> in the source (region mean (109,73,51)) — colour was never the defect; what
+> downscale destroys is the RAY STRIATION. `fin_fill` mechanism left dormant
+> (`fin_fill=False`, out/ verified == geometry-only). Next lever is
+> texture-preserving, and it is a funding call: **V-32**.
+
+- [x] Re-trace polygon #2 tight to the fin silhouette (rim rock evicted;
+      flat-fill rung later REJECTED by measurement — see ruling above).
+- [ ] Blocked on V-32: texture lever (ray-striation contrast before downscale)
+      vs accept-as-is; only then re-cut/re-bake/legend per below.
 - [ ] Re-cut via `tools/fish-photo/cutout_subject.py --poly`; re-bake via
       `tools/fish-photo/swim.py --turn2 flame_angel`; regenerate the fleet
       legend. No shader, no manifest change.
