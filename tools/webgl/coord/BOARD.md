@@ -63,14 +63,21 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - **`tools/webgl/pilot/eye_readability_probe.py` + `eye_facing_scan.json` —
   CLAIMED by A 2026-11-29 06:1x (FISH-ART-10-E2e facing scan, child-run,
   diagnostic-only mode; fleet gate semantics must stay 15-fail; brief
-  `/tmp/opencode/brief-eye-e2e.md`). Hands off this file until A integrates.**
+  `/tmp/opencode/brief-eye-e2e.md`). **Extended 2026-11-29 (A): fish_gate
+  six-stage wiring in progress** — `--gate` driver + `EYE_GATE_BASELINE`
+  (10 human-verified defects held, E1 ruling). Hands off until A integrates.**
+- **`source/main.brs` faceYawCapDeg table + `tools/sim/yc1_yawcap_law.py` —
+  COMMITTED by A 2026-11-29 (ROKU-YC1: clown/pyramid/spotfin 45°, flame_angel
+  67.5°, UNDEPLOYED candidate; `YC1-LAW PASS` run-4, evidence
+  `tools/webgl/shots/YC1/`).**
+- **ROKU-03 soak recorder — RUNNING (A): `roku03_soak_recorder.py` capturing
+  v0.25.43 console to repo-side `tmp/logs/roku03-soak-v0.25.43-20261129b.log`
+  (path moved out of volatile /tmp/opencode per INCIDENTS); overnight digest
+  (4h11m, 255 LIVE / 0 gaps / 0 errors) folded into V-30.**
 - **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
   two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
   shipped bytes untouched, out/ == geometry-only candidate verified; funding call
   V-32 on hub, DECISION-LOG 2026-11-29).**
-- **ROKU-03 soak recorder — RUNNING (A): `roku03_soak_recorder.py` capturing
-  v0.25.43 console to `/tmp/opencode/roku03-soak-v0.25.43-20261129.log`;
-  overnight digest (4h11m, 255 LIVE / 0 gaps / 0 errors) folded into V-30.**
 - `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
   (REEF-06 is long promoted through 6e-P; this bake is NOT a promotion source).
 
@@ -393,3 +400,4 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - [x][~N-orch-reef07] **REEF-07 S1+S2 CANDIDATES DELIVERED, AWAITING HUMAN VERDICT (2026-11-24, orchestrator lane closed):** S1 = SPACING_PX 76->160 + COLONY_SIZE 6->4 law in creature_anchors.py -> tool-regenerated 4-anchor manifest (374/536/692/854); REVERTED OUT of the tree to keep dist queen-only — patch durable at shots/REEF07/REEF07-S1-candidate.patch (+ candidate manifest json; regenerable via the tool after re-applying the 2-line law). S2 = procedural raking grain, candidate floor shots/REEF07-S2-candidate-sand_floor.png x3-md5 4cf87f02 (shipped anchor 43f7f95d untouched), generator pilot/reef07_sand_grain.py committed. All gates green (floor_gate 10/10, full 19/0/0). Verdict owed: VERIFY-10. Slot released; no lane may touch sand_floor.png or the anchors law until the word. **ADDENDUM 2026-11-24 (verdict round): VERIFY-10 = PROMOTE — spacing law + floor 4cf87f02 + manifest 57e1bfdf committed `114750b`; build 35 packaged + zip-vs-tree witnessed `47be1dc7`; deploy word = VERIFY-12.**
 - [x][CLOSED] **C3 SHADOW-HALF REDESIGN UN-PARKED (2026-11-24, orchestrator; serves VERIFY-10):** 26ece2c parked it; probe source L325-352 confirms the shadow half is permanently OPEN on current art (p80-per-row sunlit premise vs post-06c shaft-cloud gradients). Lane dispatched (session ses_df20a88bdffe...): recalendar to a real PASS/FAIL, negative-control-proven, numbers on shipped + the S2 candidate floor. Files it may touch: ONLY reef_density_probe.py (+baseline json if unavoidable). Quick-suite gate; --full FORBIDDEN while it runs (packaging pitfall law). No other lane touches tools/fish-render/scenery/ while this is open. **LANE CLOSED 2026-11-24: shadow half = real verdict via grain-free clustering law; orchestrator re-measured (selftest 17/17, shipped ALL PASS, S2 candidate shadow PASS 0 convicted, quick 13/13); probe committed. Parked item RESOLVED; slot released.**
 - [x][CLOSED] **PKG-Determinism lane (2026-11-24, orchestrator; tooling debt from the v34 incident):** package.py zip output not byte-reproducible across runs/trees (timestamp/order noise) — cost a same-size/different-md5 witness ambiguity tonight. Scope: deterministic archive assembly (sorted entries, fixed mtime, canonical compression) + selftest proving byte-identity across two runs and two temp trees from identical sources; content-md5 witness contract documented. ONLY tools/package.py (+new probe); check_all quick only, --full FORBIDDEN (AB3 lane live; never rebake dist from a dirty tree). No commits; return evidence for orchestrator re-measure. **CLOSED 2026-11-24: deterministic archive (sorted/ZIP-epoch/pinned attrs+level); orchestrator re-measured (2x real builds + selftest identical 1342dd46, quick 14/14 with new pkg-determinism stage); committed, V-12 card md5 re-baselined.**
+- [x][~A-opencode] **ROKU-YC1 YAW-CAP CANDIDATE — YC1-LAW PASS, COMMITTED UNDEPLOYED (2026-11-29, A duty).** The story-ruled runtime fix for the faceless-sheet class: `faceYawCapDeg` re-armed — clown_wrasse/pyramid_butterfly/spotfin 45° (cell 2), flame_angel 67.5° (cell 3, its measured face), everything else uncapped. Evidence = `tools/sim/yc1_yawcap_law.py` BEFORE/AFTER instrumented zips under brs-node (BEFORE pinned `1099041`), verdict `YC1-LAW PASS` run-4: U1 2/4 targets presented cell=4 uncapped BEFORE; U2 ZERO over-cap lines AFTER (per-species max cells exact); U3 all four targets + queen logged real `[yawcap] arc` lines; U4 queen control still shows cell=4. Witness fairness needed two SANCTIONED zip-only amendments after runs 2-3 failed purely on coverage (clown_wrasse is a cleaning-station loiterer, zero banked arcs in any window): forced-spawn (already precedent), and a stats-tick flip nudge consumed at the production FLIP DECISION (`want <> f.face` gate — the first consumer placement after `want = f.face` was eaten by the velocity override, caught by smoke3) plus a forced bucket-weave feeding the production weave gate; the arc/cap machinery itself stays production code, every `[yawcap]` line real. Logs+json: `tools/webgl/shots/YC1/`. UNDEPLOYED — device promotion is a human word. check_all stays 19/0.

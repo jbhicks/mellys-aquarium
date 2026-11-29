@@ -838,6 +838,16 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       67.5 (its measured face reads at c3); all else uncapped. The art-side
       fix (a real face cell for the photo route) stays a separate later lane.
       Candidate, UNDEPLOYED — slice ROKU-YC1, evidence law `YC1-LAW`.
+      YC1-LAW **PASS 2026-11-29** (evidence `tools/webgl/shots/YC1/`, harness
+      `tools/sim/yc1_yawcap_law.py`, run-4): U1 BEFORE presented cell=4 for
+      pyramid_butterfly + spotfin uncapped; U2 AFTER zero over-cap lines
+      (flame_angel max cell 3 = 67.5° cap, clown/pyramid/spotfin max cell 2 =
+      45°); U3 every target incl. clown_wrasse logged real `[yawcap] arc`
+      lines; U4 uncapped queen_angelfish still presents cell=4 (control
+      bites). Witness fairness bought with two sanctioned zip-only
+      amendments (forced-spawn; stats-tick flip nudge + forced bucket-weave
+      that only feeds the production flip/weave gates — arc machinery
+      untouched). Still UNDEPLOYED: promotion is a human deploy word.
 
 - [x] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
