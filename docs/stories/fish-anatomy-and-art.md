@@ -924,6 +924,14 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       plausible eye fraction of head-on content width), re-run, and require
       queen/achilles/moorish to read PASS before any FAIL on the list above is
       treated as an art defect.
+      STATUS 2026-11-29: CEILING DONE (E2g `04f3e1b`, 215.0, controls exact,
+      fleet unchanged — engages only parrotfish thr 225->215). Disc-radius
+      bound still open. NEW measured law question from YT2/E2g: the `2.5*disc`
+      term itself is unreachable at cell scale when the disc is 2-3 native px
+      (yellow_tang needs 211 on a 151-luma head; art bolded 133->161 in vain —
+      art lane CLOSED two-strike). Candidates: scale the disc term with a
+      resolution floor, or use ring-vs-head only when disc < 4 px native.
+      Measure fleet-wide before any change.
 - [x] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
       (an eye-anchored overlay is the only acceptable evidence here — the queen
       false FAIL proves a bare number is not).
