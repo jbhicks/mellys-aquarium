@@ -6250,3 +6250,21 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   bounded brief with mechanically checkable acceptance, never to the root model. The worker's
   `OVER-BY` number was recomputed independently here (8,419 KiB confirmed) and its exit codes
   re-run for all three branches, per "a small model reports a plausible PASS".
+
+## 2026-11-28 — V-30 evidence is now suite-guarded: selftest wired, gate deliberately not
+
+- **Resolution of the deferred wiring.** `tools/webgl/pilot/species_eviction_gate_selftest.py`
+  (59 lines, stdlib) is wired into `check_all` QUICK as `species-eviction-selftest`. It pins the
+  gate's exact behaviour against the committed night fixture: control 1 requires the four
+  `EVICTED` lines + `OVER-BY 8419KiB` + `GATE FAIL` and exit 1; control 2 a filtered log passing
+  with exit 0; control 3 a missing log exiting 2. `check_all` measured **19 pass / 0 fail**.
+- **The gate stays out** of `QUICK`/`FULL`: its input is a fixture of an *open* defect, so wiring
+  it would redden every run until the human chooses among V-30 (a)-(d). The selftest is the safe
+  half: it fails only if the gate stops reporting what we measured.
+- **Two defects caught in review, both instructive.** (1) The selftest wrote its filtered temp log
+  as `FIXTURE + '.filtered.log'`, i.e. **inside the repo**, while its `finally` removed an unrelated
+  empty `mkdtemp()` dir — a permanent artifact hidden from `git status` by the repo's own `*.log`
+  ignore. Fixed to write under the temp dir; re-verified with a before/after file-set watch.
+  (2) My first mutation test was invalid: a copy in `/tmp` exited 3 ("gate or fixture missing")
+  because the selftest resolves the repo root from `__file__` — a loud-usage-error design working
+  as intended. Redone in-place: `SELFTEST FAIL: control 1`, exit 1, proving the selftest can fail.

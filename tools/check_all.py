@@ -66,6 +66,11 @@ QUICK = [
     # change, and the parked creature fleet must stay parked in shipped bytes
     ("creature-anchors", [PY, "tools/fish-render/scenery/creature_anchors.py", "--check"], 300),
     ("creature-gate", [PY, "tools/creature_gate.py"], 120),
+    # V-30: locks the species_eviction_gate contract (four evicted species, 8,419KiB over)
+    # against the committed night fixture. The GATE itself is deliberately not wired: its
+    # fixture records an OPEN defect, so a hard gate would redden the suite before the
+    # human verdict on V-30 (a)-(d). The selftest asserts the gate still fails as recorded.
+    ("species-eviction-selftest", [PY, "tools/webgl/pilot/species_eviction_gate_selftest.py"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
