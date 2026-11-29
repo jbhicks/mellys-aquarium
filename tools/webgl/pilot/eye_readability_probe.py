@@ -315,11 +315,15 @@ def measure_cell(arr):
                           'vs disc %.2fx)' % (disc['arc'], ARC_MIN, disc['ring_luma'],
                           Hm, disc['ring_over_head'], disc['ring_over_disc']))
     else:
+        # FISH-ART-10-E2d (orchestrator ruling 2026-11-29): the fleet law is
+        # the queen's original eye-line law, PASS iff l1 AND l2 (the strict
+        # ring-pair idea was rejected by evidence: the ACCEPTED queen art has
+        # only ONE law-qualifying bright annular ring in the head-on cell).
+        # An l1-passing sheet whose eye row has < 2 dark segments separated by
+        # bright gap columns is the fused-band defect class - one stable
+        # literal reason; the segment/gap numbers stay in out['eye_row'].
         out['verdict'] = 'FAIL'
-        fused = out['eye_row']['fused_band_w_over_head'] >= FUSE_REL
-        out['reason'] = ('%s: %d segment(s) in the eye row, widest %.2f of head run, '
-                          'bright gap columns %d' % ('fused band' if fused else 'single eye read',
-                          len(segs), out['eye_row']['fused_band_w_over_head'], gap_cols))
+        out['reason'] = 'fused band (eye row lacks bright gap)'
     return out
 
 
@@ -354,8 +358,10 @@ def run_species(stem):
 
 def _check_name(m):
     """First failing check NAME from the existing reason strings (no new
-    semantics): 'empty cell', 'no-dark-disc', 'ring edge', 'fused band',
-    'single eye read' — the text before the colon in measure_cell's reason."""
+    semantics): 'empty cell', 'no-dark-disc', 'ring edge',
+    'fused band (eye row lacks bright gap)' (FISH-ART-10-E2d: stable literal,
+    replacing the old fused/single-eye-read split) — the text before the colon
+    in measure_cell's reason."""
     return m.get('reason', 'cell FAIL').split(':')[0].strip()
 
 
