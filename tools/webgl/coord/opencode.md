@@ -446,3 +446,13 @@
   literal adler controls 265d07ed/12264ce6/00000001) dispatched to the
   S1/S2 child session; S3b (source/ integration) stays gated behind S3a +
   this plan.
+- LIB-02-S3a reviewed & COMMITTED (`9285ef5`): all four acceptance commands
+  re-run by me (LIBFETCH 4 cases, both pilot selftests, check_all 19/0); core
+  read line-by-line (RFC order, saturation-safe hex8 empirically proven by the
+  >2^31 vector 85a75cab; sha-only-<=64KiB rule correct).
+- NEW ENGINE FACT (kills an elegant idea): GetToString in the sim MANGLES
+  binary — real 141,133 B PNG came back 133,548 chars with head 137->253
+  (UTF-8 decode). Binary transport is device-only (GetToFile writes bytes
+  natively); the sim-witnessed spike lane therefore carries ASCII-armored
+  fixture payloads. WriteStringAsFile/ReadFileToString/LoadBmp: ABSENT in sim
+  (device-witness items for S3b-dev).
