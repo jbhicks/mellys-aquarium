@@ -846,7 +846,10 @@ DECISION-LOG). Roku caustic-variant clause remains open (device witness).
 PARTICLE CLAUSES EXECUTED 2026-11-20 (studio side): bubble sprite rebuilt to
 law (transparent centre/thin rim/asymmetric highlight), bubbles concentrated
 into two vent plumes, marine snow given per-particle sizes; standing rig
-instrument `pilot/reef04_particles_audit.js` — ALL LAWS PASS. The row-476
+instrument `pilot/reef04_particles_audit.js` — ALL LAWS PASS. **MARINE-SNOW
+ROKU CLAUSE CANDIDATE 2026-11-29** (V-31, un-deployed): channel speck kit now
+3 sizes/level with depth-fade alphas and layer-scaled speeds; harness
+`tools/sim/ms01_snow_law.py` (`MS01-LAW PASS`), check_all 19/0. The row-476
 tone line is the INTENTIONAL fogged-ridge silhouette (law #2; toggle +
 projection + profile receipts). DECISION-LOG 2026-11-20. **STUDIO PALETTE
 APPLIED + WITNESSED 2026-11-24 (`VERIFY-09`, `6ac04a4` + `b69ffb8`):** warm sand

@@ -375,3 +375,19 @@
   acceptance = check_all 0-fail + package + 60 s brs-node run, grep-error-count 0.
   Baseline recorded 19/0 before any edit. Awaiting candidate diff for orchestrator
   review - nothing commits until then.
+- MS-01/02 CLOSED as candidate: hy4-flash-free child implemented the particle
+  change and (second brief) the evidence harness; orchestrator review found the
+  one substantive bug — `glowBitmaps` is NOT dead (diagnostics.brs:84 prints it),
+  fixed to count the real kit and the harness anchor updated; full chain re-run
+  green (`MS01-LAW PASS`, check_all 19/0). Two of MY brief flaws caught by the
+  child: `CStr` doesn't exist in brs 2.7.3, and the kit-count assertion conflated
+  per-array vs total regions — future briefs: quote engine functions only after
+  grepping them, and pin expected literals to the exact print statement.
+- ROKU-03: soak recorder armed 02:14 (session artifact /tmp/opencode/
+  roku03_soak_recorder.py → /tmp/opencode/roku03-soak-v0.25.43-20261129.log);
+  screensaver genuinely active this time, LIVE advancing stats + fresh V-30
+  evictions (milletseed_butterfly, spotfin) captured. Digest in the morning.
+- Tool rot noted: `tools/fish-3d/check_facing.py` FAILs 27 shipped-fleet cruise
+  sheets (mirror assumption vs per-side art convention) while the gated fleet
+  passes fish_gate + legend — needs a deprecate-or-reframe decision, do not
+  "fix" fleet bytes against it.

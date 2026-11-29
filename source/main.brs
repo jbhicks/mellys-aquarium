@@ -574,29 +574,41 @@ end function
 ' (per second: chance to flash on, chance to fade back off).
 function particleLook(level as integer) as object
     if level = 2 then
-        return { tints: [&H46F0C8FF, &H3CC8F0FF], size: 8, dimA: 34, brightA: 175, core: 0.35, onRate: 0.10, offRate: 2.5 }
+        return { tints: [&H46F0C8FF, &H3CC8F0FF], size: 8, sizes: [3, 5, 8], dimA: 34, brightA: 175, core: 0.35, onRate: 0.10, offRate: 2.5 }
     else if level = 1 then
-        return { tints: [&HEEF3F5FF, &HD8E2E8FF], size: 5, dimA: 48, brightA: 70, core: 0.0, onRate: 0.0, offRate: 0.0 }
+        return { tints: [&HEEF3F5FF, &HD8E2E8FF], size: 5, sizes: [2, 3, 5], dimA: 48, brightA: 70, core: 0.0, onRate: 0.0, offRate: 0.0 }
     end if
-    return { tints: [&HF4F8FAFF, &HDCE6EBFF], size: 5, dimA: 58, brightA: 80, core: 0.0, onRate: 0.0, offRate: 0.0 }
+    return { tints: [&HF4F8FAFF, &HDCE6EBFF], size: 5, sizes: [2, 3, 5], dimA: 58, brightA: 80, core: 0.0, onRate: 0.0, offRate: 0.0 }
 end function
 
-' Bake the particle bitmaps (2 tints x dim/bright) for the current level.
+' Bake the particle bitmaps (sizes x tints x dim/bright) for the current level.
 sub buildParticleKit(ctx as object)
     look = particleLook(ctx.glowLevel)
-    sp = int(look.size * ctx.scale)
-    if sp < 4 then sp = 4
     ctx.speckDim = []
     ctx.speckBright = []
-    for each c in look.tints
-        dimBm = makeGlowBitmap(sp, sp, c, look.dimA, 4, look.core * 0.5, false)
-        ctx.speckDim.push(CreateObject("roRegion", dimBm, 0, 0, sp, sp))
-        brt = makeGlowBitmap(sp, sp, c, look.brightA, 4, look.core, false)
-        ctx.speckBright.push(CreateObject("roRegion", brt, 0, 0, sp, sp))
+    tints = look.tints.count()
+    minSp = 2
+    if ctx.glowLevel = 2 then minSp = 3
+    fades = [0.6, 0.8, 1.0]
+    for si = 0 to look.sizes.count() - 1
+        spd = int(look.sizes[si] * ctx.scale)
+        if spd < minSp then spd = minSp
+        f = fades[si]
+        da = int(look.dimA * f)
+        if da < 8 then da = 8
+        ba = int(look.brightA * f)
+        for ti = 0 to tints - 1
+            c = look.tints[ti]
+            ' flat slot si * tints + ti: pushed sizes-major, tint-minor
+            dimBm = makeGlowBitmap(spd, spd, c, da, 4, look.core * 0.5, false)
+            ctx.speckDim.push(CreateObject("roRegion", dimBm, 0, 0, spd, spd))
+            brt = makeGlowBitmap(spd, spd, c, ba, 4, look.core, false)
+            ctx.speckBright.push(CreateObject("roRegion", brt, 0, 0, spd, spd))
+        end for
     end for
     ctx.particleOn = look.onRate
     ctx.particleOff = look.offRate
-    ctx.glowBitmaps = look.tints.count() * 2
+    ctx.glowBitmaps = ctx.speckDim.count() + ctx.speckBright.count()
 end sub
 
 sub reskinParticles(ctx as object)
@@ -604,9 +616,9 @@ sub reskinParticles(ctx as object)
         pk.bright = false
         if ctx.particleOn <= 0 and pk.tint = 1 then pk.bright = true
         if pk.bright then
-            pk.sprite.SetRegion(ctx.speckBright[pk.tint])
+            pk.sprite.SetRegion(ctx.speckBright[pk.si * 2 + pk.tint])
         else
-            pk.sprite.SetRegion(ctx.speckDim[pk.tint])
+            pk.sprite.SetRegion(ctx.speckDim[pk.si * 2 + pk.tint])
         end if
     end for
 end sub
@@ -617,17 +629,31 @@ sub initPlankton(ctx as object, count as integer)
     for i = 1 to count
         z = 4
         if Rnd(3) = 1 then z = 45
-        vx = (2 + Rnd(0) * 6) * ctx.scale
+        si = Rnd(3) - 1
+        ' layer law: far (z=4) keeps si 0..1, near (z=45) keeps si 1..2; roll again if wrong
+        if z = 4 then
+            while si > 1
+                si = Rnd(3) - 1
+            end while
+        else
+            while si < 1
+                si = Rnd(3) - 1
+            end while
+        end if
+        depthMul = 0.6
+        if z = 45 then depthMul = 1.2
+        vx = (2 + Rnd(0) * 6) * ctx.scale * depthMul
         if Rnd(2) = 1 then vx = -vx
         px = Rnd(ctx.W) * 1.0
         py = (Rnd(int(ctx.H * 0.8)) + int(ctx.H * 0.06)) * 1.0
         tint = Rnd(2) - 1
+        ' particleLook() always has 2 tints: flat region index = si * 2 + tint
         ctx.plankton.push({
-            x: px, baseY: py, vx: vx, vy: (2 + Rnd(0) * 5) * ctx.scale,
-            amp: (4 + Rnd(12)) * ctx.scale,
+            x: px, baseY: py, vx: vx, vy: (2 + Rnd(0) * 5) * ctx.scale * depthMul,
+            amp: (4 + Rnd(12)) * ctx.scale * depthMul,
             freq: 0.15 + Rnd(0) * 0.35, phase: Rnd(0) * 6.2832,
-            tint: tint, bright: false,
-            sprite: ctx.compositor.NewSprite(int(px), int(py), ctx.speckDim[tint], z)
+            tint: tint, si: si, bright: false,
+            sprite: ctx.compositor.NewSprite(int(px), int(py), ctx.speckDim[si * 2 + tint], z)
         })
     end for
     reskinParticles(ctx)
@@ -650,11 +676,11 @@ sub updatePlankton(ctx as object, nowS as float, dt as float)
             if p.bright then
                 if Rnd(0) < offP then
                     p.bright = false
-                    p.sprite.SetRegion(ctx.speckDim[p.tint])
+                    p.sprite.SetRegion(ctx.speckDim[p.si * 2 + p.tint])
                 end if
             else if Rnd(0) < onP then
                 p.bright = true
-                p.sprite.SetRegion(ctx.speckBright[p.tint])
+                p.sprite.SetRegion(ctx.speckBright[p.si * 2 + p.tint])
             end if
         end if
         p.sprite.MoveTo(int(p.x), int(p.baseY + Sin(nowS * p.freq + p.phase) * p.amp))

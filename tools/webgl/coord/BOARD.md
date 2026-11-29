@@ -46,9 +46,10 @@ after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
 ## In-flight uncommitted work (A lane — hands off per §3)
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
-  Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; brief
-  `/tmp/opencode/brief-marine-snow-01.md`, executed by A's sub-agent, candidate
-  only — no commit/deploy).** Baseline before edits: `check_all` 19/0.
+  Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
+  `/tmp/opencode/brief-marine-snow-0{1,2}.md`, implemented + evidenced by A's
+  sub-agent (opencode-go/hy4-flash-free), orchestrator-reviewed and committed
+  as UNDEPLOYED candidate, verdict V-31 registered.** Baseline before edits: `check_all` 19/0.
 - `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
   (REEF-06 is long promoted through 6e-P; this bake is NOT a promotion source).
 
