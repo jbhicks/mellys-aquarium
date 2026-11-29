@@ -123,7 +123,11 @@ SPECIES = {
     'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
     'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
     'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
-    'flame_angel': style(TAIL, fin_fill=True),  # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
+    # FA09 ruling 2026-11-29: T3e/T3f repaint rungs REJECTED — the photo's
+    # caudal IS a pale tan fan (colour is faithful); the real defect is lost ray
+    # striation at bake scale. Repaint only blobs it further (rock 30.6->40.9%).
+    # Mechanism kept dormant pending a texture-preserving lever. See DECISION-LOG.
+    'flame_angel': style(TAIL, fin_fill=False),  # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
     'clown_wrasse': style(BODY, amp=0.016, pect=(1800, 465, 110, 9)),   # FLEET-01 labriform rowing like the saddle wrasse
     'pink_maomao': style(TAIL, amp=0.024, s_amp=0.08),  # anthiid tail wave, like the lyretail anthias
     # new-v2 species (AI flat-render source): a little more tail amp + flutter than

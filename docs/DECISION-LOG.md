@@ -6417,3 +6417,25 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   promotion when shipped bytes change. Reversal: none needed — the row was purely
   a stale attestation; the true fin_fill candidate provenance is regenerated at
   promotion.
+
+## 2026-11-29 — FA09 repaint arc CLOSED (two strikes): the defect was reframed by the photo itself
+
+- T3e (rock-only repaint) and T3f (whole-fin flat-fill via anatomical polygon
+  mask) both ran to completion with measured numbers; both REJECTED. T3f
+  measured worse than before on the shared classifier (tail-zone rock 30.6% ->
+  40.9%; tight-zone rminusb 74 vs gate 120) and visually flattened the last
+  ray striations into a darker smear (orchestrator A/B read, hub
+  shots/FA09/fa09_ab3.png archived /tmp/opencode/fa09_t3f/rejected_flatfill_AB.png).
+- ROOT REFRAME (measured, from the photo crop): the flame_angel caudal fan IS
+  pale tan in the source photo (photo caudal mean (109,73,51)); the shipped
+  bake is colour-faithful. The actual defect is LOST RAY STRIATION at bake
+  scale — the crisp alternating light/dark ray lines that make it read as a
+  translucent fan instead of a mud blob. The rminusb>=120 gate I set measured
+  the vivid BODY, not the tail — a wrong-target gate, caught by looking.
+- Two materially different failed repair attempts on this defect = stop per the
+  correction-loop cap. Repaint-class levers are dead for FA09. A
+  texture-preserving lever (ray-striation contrast before downscale, or higher
+  effective cell scale for the caudal region) is a NEW defect class needing its
+  own brief + human funding call — mechanism left dormant in code
+  (fin_fill=False, single-line revert, out/ bytes verified == geometry-only
+  candidate md5 8984dea; check_all 19/0; tracked provenance untouched).
