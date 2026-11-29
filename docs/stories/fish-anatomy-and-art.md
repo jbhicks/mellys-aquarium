@@ -791,6 +791,25 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > whose cell-4 is genuinely head-on; a per-species head-on-cell selection (or
 > a facing pre-check) is a PREREQUISITE before any FAIL becomes an art ticket.
 > Do not fund repairs from the raw list.
+>
+> HEAD-ON ADJUDICATION 2026-11-29 (orchestrator, facing scan `0c69377` +
+> 7x c3|c4 montage shots/EYE10/headon_adjudicate.png): per-species head-on
+> cell ruled from evidence — (1) FLAME_ANGEL head-on is c3 and PASSES there
+> (c4 overshoots to a faceless sliver): NOT an eye defect, cleared. (2) CLOWN_
+> WRASSE, PYRAMID_BUTTERFLY, SPOTFIN: no cell shows a face (c4 aspect 0.33–
+> 0.70, content a vertical sliver) — an eye-unjudgeable YAW-ARC sheet class:
+> the turn2 yaw warp for side-only photo cutouts squashes instead of turning; new
+> defect class, not FISH-ART-08 eye tickets. (3) MOORISH_IDOL: c4 IS a face,
+> but its eye sits inside the natural dark band — the l2 bright-gap law can
+> never pass an eye-in-band: ruled LAW GAP, excluded from the fail tally until
+> a band case exists (not an art ticket). (4) HAWAIIAN_SERGEANT passes only at
+> broadside c0 — not creditable to a head-on law; its c4 face genuinely lacks
+> a readable eye (soft side-render art) — real defect, route = better source
+> art. Remaining REAL eye defects (correct cell, face verified): anthias,
+> convict_tang, garibaldi_damselfish, humuhumu, mandarin_fish, ornate_butterfly
+> (verify eye-in-band caveat before bake), parrotfish (tiny-eye biology, low),
+> stripebelly_puffer (borderline, low), yellow_tang (already ticketed above),
+> hawaiian_sergeant (source-art route). 10 defects, not 15.
 
 - [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
