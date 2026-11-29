@@ -115,6 +115,31 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       Neither was caused by `4a869d1` (probes+bytes untouched by it). Until
       resolved, fish_gate is RED fleet-wide: any fish change this round needs
       these cleared or explicitly adjudicated.
+      STATUS 2026-11-29 (A duty): **(1) facing CLOSED — root cause was stale
+      calibration, not art.** A git-version A/B through the probe's own
+      `profile()` proved the flagged sheets' bytes are IDENTICAL to the
+      promotion-time blobs (anthias/moorish nose-left readings predate this
+      window; achilles' t04 promotion `2651946` changed the rise reading from
+      left-reading to ambiguous-right, and the 11-14 calibration entry no
+      longer hashes the current bytes). Cleared via the tool's OWN sanctioned
+      path — `--calibrate <stem> --ref-rev <legend-verified rev>`: achilles
+      vs 5e21846 (IoU 0.94 same / 0.66 flip), anthias vs 9390e08~1
+      (1.00/0.48), moorish vs 3e7f517~1 (1.00/0.71), each gated by the
+      tool's cross-check + mirrored negative control ("control passed").
+      No art byte touched; calibration rows carry honest proven + today's date
+      (also fixed a hardcoded `date='2026-11-14'` honesty bug in calibrate()).
+      Probe now exit 0: "sheets filmed facing the WRONG WAY: none".
+      **(2) pigment registered as V-33** (card queen-pig-33, evidence
+      shots/QUEEN-PIG-33/queen_pig_ab.png + a measured v3-vs-v4 comparison:
+      v3 sheet con 0.45 PASS keep 105% vs v4 con 0.54 FAIL keep 127%; only
+      the CONTRAST term fails — coverage improved). Fleet fish_gate stays RED
+      on pigment by design until the human verdict; nothing this round may
+      paper over it.
+      RE-RUN 2026-11-29 after the re-baseline (`tmp/fish-gate-rebaseline.log`):
+      **FAILED STAGES: pigment ONLY** — facing green (controls 3/3,
+      "sheets filmed facing the WRONG WAY: none"), eyeread green
+      (EYE-GATE PASS, 10 held), wall 133.4s. The fleet is exactly one human
+      verdict (V-33) away from a green fish_gate.
 
 - [x] water.js + coral.js extraction — `e2d415e`
 - [x] main.js module wiring (water+coral integrated, cache-bumped) — `986d1a8`, `2e86eff`
@@ -420,3 +445,4 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - [x][CLOSED] **PKG-Determinism lane (2026-11-24, orchestrator; tooling debt from the v34 incident):** package.py zip output not byte-reproducible across runs/trees (timestamp/order noise) — cost a same-size/different-md5 witness ambiguity tonight. Scope: deterministic archive assembly (sorted entries, fixed mtime, canonical compression) + selftest proving byte-identity across two runs and two temp trees from identical sources; content-md5 witness contract documented. ONLY tools/package.py (+new probe); check_all quick only, --full FORBIDDEN (AB3 lane live; never rebake dist from a dirty tree). No commits; return evidence for orchestrator re-measure. **CLOSED 2026-11-24: deterministic archive (sorted/ZIP-epoch/pinned attrs+level); orchestrator re-measured (2x real builds + selftest identical 1342dd46, quick 14/14 with new pkg-determinism stage); committed, V-12 card md5 re-baselined.**
 - [x][~A-opencode] **ROKU-YC1 YAW-CAP CANDIDATE — YC1-LAW PASS, COMMITTED UNDEPLOYED (2026-11-29, A duty).** The story-ruled runtime fix for the faceless-sheet class: `faceYawCapDeg` re-armed — clown_wrasse/pyramid_butterfly/spotfin 45° (cell 2), flame_angel 67.5° (cell 3, its measured face), everything else uncapped. Evidence = `tools/sim/yc1_yawcap_law.py` BEFORE/AFTER instrumented zips under brs-node (BEFORE pinned `1099041`), verdict `YC1-LAW PASS` run-4: U1 2/4 targets presented cell=4 uncapped BEFORE; U2 ZERO over-cap lines AFTER (per-species max cells exact); U3 all four targets + queen logged real `[yawcap] arc` lines; U4 queen control still shows cell=4. Witness fairness needed two SANCTIONED zip-only amendments after runs 2-3 failed purely on coverage (clown_wrasse is a cleaning-station loiterer, zero banked arcs in any window): forced-spawn (already precedent), and a stats-tick flip nudge consumed at the production FLIP DECISION (`want <> f.face` gate — the first consumer placement after `want = f.face` was eaten by the velocity override, caught by smoke3) plus a forced bucket-weave feeding the production weave gate; the arc/cap machinery itself stays production code, every `[yawcap]` line real. Logs+json: `tools/webgl/shots/YC1/`. UNDEPLOYED — device promotion is a human word. check_all stays 19/0.
 - [x][~A-opencode] **EYEREAD: THE EYE PROBE IS NOW A BLOCKING fish_gate STAGE + E2g LAW QUESTION CLOSED BY MEASUREMENT (2026-11-29, A duty).** (a) `eye_readability_probe.py --gate` + STAGES entry 2c + runner now passes stage driver args: GREEN = failing set EXACTLY the ten human-verified defects in `EYE_GATE_BASELINE` (fused band x4, ring edge x6); NEW FAULT / HEALED row / fault-class DRIFT all redden and self-name — every red path mutation-tested against the real fleet snapshot, unmutated control exit 0. Snapshot `pilot/eye_readability_gate.json`; GATES.md Stage 2c; fish_gate full fleet run in flight. (b) E2g `2.5*disc` unreachability: measured fleet-wide per the story requirement (`pilot/eye_law_variant_measure.py`, `eye_law_variants.json`; control reproduces the shipped gate's L1 exactly on all 17 gated sheets). Candidates collapse to ONE law at cell scale (all discs <= 2.8 native px), flip ZERO verdicts, and REGRESS flame_angel PASS->FAIL (disc term is what pins its correct anchor); yellow_tang's binding term is 1.35x head, not disc — the premise was a pre-bound-detector artifact. RULING: no law change; bright-head question stays open, owned by the story. DECISION-LOG 2026-11-29 x2.
+- [x][~A-opencode] **FACING STAGE UN-BLOCKED (stale calibration, NOT art) + QUEEN PIGMENT REGISTERED AS V-33 (2026-11-29, A duty).** The facing red from the first full fleet run since `8212080` was investigated per its own law: a git-version A/B through the probe's own `profile()` showed the flagged sheets are BYTE-IDENTICAL to their promotion-time blobs (achilles t04 `2651946` genuinely changed what the rise discriminator reads: left-reading -> ambiguous-right at margin 10%; anthias/moorish readings are invariant across the window, they simply never carried calibration rows). Cleared ONLY through the tool's sanctioned `--calibrate --ref-rev` path (ref-IoU vs legend-verified art + embedded mirrored control; tool REFUSES otherwise): achilles vs 5e21846 IoU 0.94/0.66, anthias vs 9390e08~1 1.00/0.48, moorish vs 3e7f517~1 1.00/0.71 — all "control passed". Zero art bytes touched. Also fixed a real honesty bug in the probe: `calibrate()` hardcoded `date='2026-11-14'` on every row. Probe exit 0, WRONG WAY: none. The pigment red became V-33 (card queen-pig-33): measured comparison v3-vs-v4 through the gate's own path — v3 PASS keep 105% con 0.45, v4 FAIL keep 127% con 0.54 vs law 0.47; ONLY the contrast term fails (coverage IMPROVED — the raw-sculpt head is bolder, not erased). Evidence A/B generated from the gate's registration path: shots/QUEEN-PIG-33/queen_pig_ab.png (head-window zooms + full pair, labeled, served on hub — grep-confirmed on the LIVE /verify.html). Fleet fish_gate stays RED on pigment by design until the human word.

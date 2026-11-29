@@ -6541,3 +6541,38 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   and break one verified green; yellow_tang's bright-head reach problem is
   confirmed as a HEAD-RATIO calibration question, owned by the still-open
   bright-head line in the story. Baseline stays 10/3/1.
+## 2026-11-29 — facing stage un-blocked: stale calibration (NOT art); cleared via the probe's own sanctioned ref-rev path
+
+- The first full `fish_gate` fleet run since `8212080` reddened `facing` with
+  its control 2/3 (achilles_tang "calibration stale"). Investigation per the
+  probe's own law ("cheap git-version A/B first"): the flagged sheets' bytes
+  are IDENTICAL to their promotion-time blobs (anthias/moorish readings are
+  invariant across the window; achilles' t04 promotion `2651946` genuinely
+  changed the rise discriminator's reading from left-reading to ambiguous
+  right at 10% margin). No fish was filmed backward; the calibration registry
+  simply predated human-signed promotions.
+- Cleared ONLY through the tool's sanctioned review path, `--calibrate <stem>
+  --ref-rev <legend-verified rev>` — which refuses without a right-confirmed
+  ref-IoU + embedded mirrored negative control: achilles vs `5e21846`
+  (IoU 0.94 same / 0.66 flip), anthias vs `9390e08~1` (1.00/0.48), moorish
+  vs `3e7f517~1` (1.00/0.71), all "control passed". Zero art bytes touched;
+  registry rows carry honest proven strings. Side fix: `calibrate()` hardcoded
+  `date='2026-11-14'` — every row dated the old review; now real dates.
+  Probe exit 0: "sheets filmed facing the WRONG WAY: none".
+
+## 2026-11-29 — V-33 registered: queen_angelfish v4 pigment red is a BOLDNESS finding, gate stays fail-closed
+
+- Fleet gate surfaced a NEW pigment row: queen keep 127% (photo head-dark
+  0.438 / con 0.19 -> sheet 0.557 / con 0.54) breaks the exact clown_wrasse
+  keep-13% waiver signature, so the waiver correctly refused and the stage
+  stayed red. Measured same-session against the pre-V-25 v3 bytes (`6c96c97
+  ~1`): v3 PASS keep 105% con 0.45 -> v4 FAIL — the step-change arrived with
+  the human-promoted raw-sculpt rebuild (`6c96c97`), whose saturated cobalt
+  facial markings raised head-window CONTRAST; the coverage term never failed.
+- RULING (orchestrator): this is a human art call, not a gate nuisance —
+  registered as VERIFY-33 (card queen-pig-33) with three named paths
+  (exact-signature waiver / desaturation art lane / law reformulation),
+  evidence A/B generated through the gate's own registration path
+  (`shots/QUEEN-PIG-33/queen_pig_ab.png`). No waiver added; no law softened;
+  fish_gate stays RED fleet-wide until the verdict (fail-closed is the
+  feature, per the waiver-signature law).

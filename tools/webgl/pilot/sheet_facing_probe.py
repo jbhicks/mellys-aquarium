@@ -65,6 +65,7 @@ an INDEPENDENT orientation proof that runs whenever a sheet's bytes differ from 
 usage: sheet_facing_probe.py [--frames]
        sheet_facing_probe.py --calibrate <stem> [--ref-rev <git rev of the legend-verified art>]
 """
+import datetime
 import hashlib
 import io
 import os
@@ -241,7 +242,7 @@ def calibrate(stem, path, iou, note):
         sha256=hashlib.sha256(open(path, 'rb').read()).hexdigest(),
         ref_iou_same=round(iou['same'], 3), ref_iou_flip=round(iou['flip'], 3),
         tail_iou_same=round(iou['tail_same'], 3), tail_iou_flip=round(iou['tail_flip'], 3),
-        proven=note, date='2026-11-14')
+        proven=note, date=datetime.date.today().isoformat())
     json.dump(cal, open(cal_path(), 'w', encoding='utf-8'), indent=1)
 
 
@@ -293,8 +294,8 @@ def main():
         if cls != 'right-confirmed':
             print('REFUSING to calibrate %s: cross-check says %s (%s)' % (stem, cls, why or iou))
             return 1
-        calibrate(stem, p, iou, 'ref-IoU vs %s legend-verified art + mirrored control, review 2026-11-14'
-                  % (rev or 'HEAD'))
+        calibrate(stem, p, iou, 'ref-IoU vs %s legend-verified art + mirrored control, review %s'
+                  % (rev or 'HEAD', datetime.date.today().isoformat()))
         print('calibrated %s from reviewed bytes (IoU %.2f/%.2f, control passed)'
               % (stem, iou['same'], iou['flip']))
         return 0
