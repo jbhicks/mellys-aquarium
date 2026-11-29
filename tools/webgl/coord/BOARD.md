@@ -49,7 +49,12 @@ after the 2026-11-29 01:02 power cycle; all previous PIDs were dead:
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
   `/tmp/opencode/brief-marine-snow-0{1,2}.md`, implemented + evidenced by A's
   sub-agent (opencode-go/hy4-flash-free), orchestrator-reviewed and committed
-  as UNDEPLOYED candidate, verdict V-31 registered.** Baseline before edits: `check_all` 19/0.
+  as UNDEPLOYED candidate, verdict V-31 registered.)**
+- **`source/` LIB-02-S3b spike lane — CLAIMED by A 2026-11-29 (child agent
+  writing `source/lib_{flag,boot,dev_transport,fetch}.brs` + exact 2-line
+  `RunScreenSaver` hunk + `tools/sim/lib02_s3b_sim.py`; flag ships OFF,
+  no commit/packaging. Brief `/tmp/opencode/brief-lib02-s3b.md`; plan gate
+  APPROVALS row 34).** Baseline before edits: `check_all` 19/0.
 - `composed_c/` was re-baked 2026-11-29 from the current tip for reference only
   (REEF-06 is long promoted through 6e-P; this bake is NOT a promotion source).
 
