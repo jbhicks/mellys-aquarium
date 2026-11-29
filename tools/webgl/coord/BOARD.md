@@ -63,9 +63,10 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - **`tools/webgl/pilot/eye_readability_probe.py` + `eye_facing_scan.json` —
   CLAIMED by A 2026-11-29 06:1x (FISH-ART-10-E2e facing scan, child-run,
   diagnostic-only mode; fleet gate semantics must stay 15-fail; brief
-  `/tmp/opencode/brief-eye-e2e.md`). **Extended 2026-11-29 (A): fish_gate
-  six-stage wiring in progress** — `--gate` driver + `EYE_GATE_BASELINE`
-  (10 human-verified defects held, E1 ruling). Hands off until A integrates.**
+  `/tmp/opencode/brief-eye-e2e.md`). **fish_gate wiring DONE 2026-11-29
+  (`4a869d1`):** `--gate` driver + `EYE_GATE_BASELINE` (10 human-verified
+  defects held, E1 ruling) + fleet-wide E2g variant measurement (ruling: no
+  law change). File released.**
 - **`source/main.brs` faceYawCapDeg table + `tools/sim/yc1_yawcap_law.py` —
   COMMITTED by A 2026-11-29 (ROKU-YC1: clown/pyramid/spotfin 45°, flame_angel
   67.5°, UNDEPLOYED candidate; `YC1-LAW PASS` run-4, evidence
