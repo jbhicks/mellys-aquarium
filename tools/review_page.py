@@ -149,6 +149,14 @@ def scan_docs():
 
 
 CURATED = [
+    ("fa09-tail-32", "FA09 flame_angel tail — repaint arc CLOSED by two strikes; the defect was REFRAMED by the photo. Fund a texture lever, or accept the fan? Verdict V-32",
+      "WHAT YOU ARE BEING ASKED: a funding call, not an art pick. Option A: 'fund the texture lever' (own brief for ray-striation preservation at bake scale); Option B: 'accept as-is' (closes FA09 with the geometry re-trace only); Option C: name a different lever.\n"
+      "THE REFRAME (measured 2026-11-29): the source photo's caudal fan IS pale tan — mean (109,73,51) in the polygon-#2 region. The shipped bake is COLOUR-FAITHFUL. What downscale destroys is the ray striation: crisp alternating light/dark lines in the photo read as a smeared blob on the 52 px-tall sheet. The complaint was 'brown blob'; the honest defect is 'structureless blob'.\n"
+      "WHAT WAS SPENT: T3e rock-only repaint (flame_angel-scoped fin_fill): tail R 137->154, rock fraction 34.8->30.6% — still tan, because the membrane itself is rock-tinted and was protected as 'rays'. T3f whole-fin flat-fill (anatomical polygon mask, vivid card orange (254,87,26) luminance-modulated, alpha kept): measured WORSE — tight-zone rminusb 74 vs the >=120 gate, rock fraction 30.6->40.9%, and visually it flattened the last ray texture into a darker smear (tile 4 vs tile 1 below). Two materially different failed repairs = correction-loop cap hit; the fin_fill mechanism sits dormant in code (flag False, out/ bytes verified == geometry-only candidate).\n"
+      "WHAT TO LOOK AT: tile 1 (photo) vs tile 2 (shipped): same colours, lost striations — that gap is the whole remaining defect. Tiles 3-4 show why repainting cannot cross it.\n"
+      "HONEST LIMITS: 'blob' severity at in-tank scale was judged from the legend, not a device frame; if the fish reads fine on TV, Option B may simply be right. Geometry re-trace (rim-rock eviction, 866 px) is committed and stands regardless.",
+      "shots/FA09/fa09_ab3.png",
+      "docs/DECISION-LOG.md 2026-11-29 FA09 close docs/stories/fish-anatomy-and-art.md FISH-ART-09"),
     ("marinesnow-31", "MS-01 marine-snow Roku clause COMMITTED AS UNDEPLOYED CANDIDATE — speck sizes [2,3,5]/[3,5,8] + depth-fade alphas + layer-scaled speeds; verdict V-31",
       "Closes the last studio particle law without a channel clause (V-28 did bubbles). Four functions touched in source/main.brs (particleLook/buildParticleKit/initPlankton/reskin+update indexing); counts, twinkle law, layers and sprites unchanged; kit regions 4->12 per level, +8 tiny bitmaps. Evidence harness tools/sim/ms01_snow_law.py mirrors the V-28 bubbles pattern: arithmetic law replica BEFORE(git HEAD)/AFTER(work tree) per light level, then instrumented Main-shimmed zips under brs-node — BEFORE kit dim=2/bright=2, AFTER 6/6 (harness bites, 3x), 26/26 particles, 0 error lines; frozen 1280x720 A/B + 4x center zoom, night AND day phase (dayCycleDebug forceHour=13; the day pair proves the day kit `kit lvl= 0 dim= 6 bright= 6 sz= 3` in real pixels). check_all 19/0. Telemetry fix included: diagnostics glowBitmaps= now counts the real kit (was a flat 4). Limits: day motes are sparse and low-contrast BY LAW in the same window (few of 26 specks land there), so the night zoom remains the strongest pixel evidence; fish cast differs between frames (engine Rnd is process-unstable, V-28 note) — judge the motes, not the cast. Lane run under the 2026-11-28 decomposition law: implementation + harness both executed by child model opencode-go/hy4-flash-free from pre-solved briefs, reviewed and re-run end-to-end by the orchestrator.",
       "shots/MS01/ms01_zoom.png shots/MS01/ms01_zoom_day.png shots/MS01/ms01_before_frozen.png shots/MS01/ms01_after_frozen.png shots/MS01/ms01_before_frozen_day.png shots/MS01/ms01_after_frozen_day.png",
@@ -536,6 +544,9 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-32", "short": "FA09 tail: repaint arc closed by two strikes; fund texture lever or accept the fan?", "card": "fa09-tail-32", "status": "open",
+      "unblocks": ["FISH-ART-09"], "stories": ["FISH-ART-09"],
+      "title": "FA09 flame_angel tail closed by correction-loop cap — the photo says the tan fan is faithful; the lost ray striation is the real defect. Fund a texture lever, or accept as-is?"},
     {"vid": "V-31", "short": "Marine-snow Roku clause: speck sizes + depth fade (candidate on main, un-deployed)", "card": "marinesnow-31", "status": "open",
       "unblocks": ["REEF-04"], "stories": ["REEF-04"],
       "title": "Marine snow, channel side: the single-size speck kit becomes three sizes with depth-faded alphas and layer-scaled speeds — the last studio particle law that had no Roku clause",
