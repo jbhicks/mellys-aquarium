@@ -929,5 +929,26 @@
    "r_bytes": 22339,
    "l_bytes": 22092
   }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "flame_angel",
+  "baked_at": "2026-11-29 04:57:29",
+  "card": {
+   "file": "tools/fish-photo/cut/flame_angel.png",
+   "md5": "9f7c502e2014430d47e8b6fff3d9e02e"
+  },
+  "params": {
+   "frames": 6,
+   "grade": 1.0,
+   "fill_holes": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "8984dea1502adffff8eaa3b34061079f",
+   "swim_l": "12d0cfc985c8dc1380b668931f1b4eb2",
+   "turn2_r": "eba3bbd86035418ea5d062a813505e2b",
+   "turn2_l": "05388b2cb5ac55b0f91fbf86d011488b"
+  }
  }
 ]
