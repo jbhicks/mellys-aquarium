@@ -145,7 +145,7 @@ No ROKU-03 verdict is claimed.
 LIVE 02:14-03:17+ — 68 advancing stats lines, 0 gaps, 0 errors, memLevel
 normal throughout, fps median 35.4 at night; 33 rotating species retirements
 (V-30 digest folded into its card). Stability clause looking clean; full-night
-number pending, see DECISION-LOG 2026-11-29.
+number pending, see DECISION-LOG 2026-11-29. Standing rig promoted: `tools/sim/roku03_soak_recorder.py` + `tools/sim/roku03_soak_digest.py`.
 
 ### Implementation shape
 
