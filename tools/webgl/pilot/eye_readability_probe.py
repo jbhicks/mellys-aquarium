@@ -127,6 +127,15 @@ RING_CEIL_K = 0.75     # 8-bit expressibility ceiling: the ring requirement is
                        # 260.8, parrotfish 254.8); the reference anchors stay
                        # untouched (achilles eff thr 45.5, moorish 121.2, both
                        # below their caps 199.7/213.7, ring ratios preserved).
+RING_THR_CEIL = 215.0  # FISH-ART-10-E2g (briefs/brief-eye-e2g.md, 2026-11-29;
+                       # story docs/stories/fish-anatomy-and-art.md "Unreachable
+                       # threshold" task, still OPEN): the head-relative ring_cap
+                       # above still leaves an unreachable law remainder on bright
+                       # heads (the yt2 yellow_tang candidate needs 211-214 on a
+                       # ~133-luma measured ring even after art bolding). Story
+                       # fix: absolute ceiling ring_thr = min(ring_thr,
+                       # RING_THR_CEIL). No other law term changes; fleet flips
+                       # are measured, never tuned to.
 # Candidate disc radii, fraction of head-on content width (6x space). Bound:
 # 0.05 -> disc DIAMETER <= 10% of head-on width, i.e. at most eye-sized. Cited
 # content widths (native px): queen 68, achilles 44, moorish 71, yellow_tang 41
@@ -245,6 +254,10 @@ def measure_cell(arr):
         cy, cx = np.unravel_index(np.nanargmax(np.where(cand, score, -np.inf)), L.shape)
         c, rg = float(core[cy, cx]), float(ring[cy, cx])
         thr = min(max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c), ring_cap)
+        # FISH-ART-10-E2g: story's sanctioned law fix - absolute 215 luminance
+        # ceiling on the computed ring_thr (see RING_THR_CEIL); everything below
+        # (arc fraction, l1, l2 eye-row law, tables) is untouched.
+        thr = min(thr, RING_THR_CEIL)
         rec = {'r': int(r), 'disc_luma': round(c, 1), 'disc_over_head': round(c / Hm, 3),
                'ring_luma': round(rg, 1), 'ring_over_head': round(rg / Hm, 3),
                'ring_over_disc': round(rg / max(1e-6, c), 3),

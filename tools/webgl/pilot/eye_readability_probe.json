@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T12:20:36",
+ "generated": "2026-11-29T14:19:37",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -699,7 +699,7 @@
      ],
      "pos_y_over_content": 0.435,
      "arc": 0.0,
-     "ring_thr": 225.3,
+     "ring_thr": 215.0,
      "l1": false
     },
     "eye_row": {
