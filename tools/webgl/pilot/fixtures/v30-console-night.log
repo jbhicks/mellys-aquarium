@@ -1,0 +1,55 @@
+nd cells=L01234|43210 dur= 0.705 
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 23 at  705, 294
+[turn2] green_chromis arc start t0 dur= 0.7  sgn= 1 spd0= 30 at  629, 303
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.73 
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.73 
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 23 at  161, 345
+[pyaw] green_chromis id 9731 eng t= 23704.8  deg= 18 spd= 35
+[pyaw] green_chromis id 9731 chg t= 23704.8  deg= 18 cell= 1
+[pyaw] green_chromis id 9731 flip-exit t= 23704.9  deg= 19
+[turn2] green_chromis arc start t0 dur= 0.7  sgn= 1 spd0= 32 at  193, 286
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 23 at  139, 289
+[turn2] green_chromis arc end cells=L01234|43210 dur= 0.701 
+[turn2] green_chromis arc end cells=L01234|43210 dur= 0.704 
+[turn2] green_chromis arc end cells=L01234|43210 dur= 0.704 
+[aquarium] stats t=23706s fps=37.8 phase=night hour=20.6 light=2 glow=2 bgRenders=243 fish=36 bubbles=26 dashes=86 dashing=0 scared=0 calm=23 nightfish=1 flips=11322 weaves=86 pitched=6 insp=0 glid=0 sprites=132 draws=133 glowBitmaps=4 live=16 artSets=16 fishArtKiB=46119 peakKiB=55706 artBuilds=232 artDrops=183 fishBitmapsCreated=1710 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2116 turnKiB=2280 artTotalKiB=54051 totalPeakKiB=66850 spawns=9762 memLevel=normal memLimitPct=0 availKiB=445140 gcCount=3729 gcOrphaned=0
+[turn2] art loaded hawaiian_sergeant cell  100x 45 turn2KiB= 2290
+[turn2] hawaiian_sergeant arc start t0 dur= 0.7  sgn=-1 spd0= 27 at -40, 310
+[pyaw] hawaiian_sergeant id 9725 eng t= 23708.1  deg= 87 spd= 15
+[pyaw] hawaiian_sergeant id 9725 chg t= 23708.1  deg= 87 cell= 4
+[pyaw] hawaiian_sergeant id 9725 flip-exit t= 23708.2  deg= 86
+[turn2] hawaiian_sergeant arc start t0 dur= 0.7  sgn=-1 spd0= 19 at -76, 368
+[turn2] hawaiian_sergeant arc end cells=L01234|43210 dur= 0.707 
+[turn2] hawaiian_sergeant arc end cells=L01234|43210 dur= 0.706 
+[turn2] hawaiian_sergeant arc start t0 dur= 0.7  sgn= 1 spd0= 17 at  212, 291
+[turn2] hawaiian_sergeant arc end cells=L01234|43210 dur= 0.732 
+[aquarium] fish art: built garibaldi damselfish light= 2 set= 3086KiB total= 49379KiB sets= 17
+[aquarium] fish art: over budget  49379KiB, retiring parrotfish
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 23 at  1212, 304
+[pyaw] green_chromis id 9695 eng t= 23744.9  deg= 66 spd= 18
+[pyaw] green_chromis id 9695 chg t= 23744.9  deg= 66 cell= 3
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 33 at  1263, 282
+[pyaw] green_chromis id 9695 flip-exit t= 23745.1  deg= 20
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 23 at  1242, 351
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.701 
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.708 
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.708 
+[aquarium] stats t=23767s fps=30.1 phase=night hour=20.6 light=2 glow=2 bgRenders=243 fish=41 bubbles=26 dashes=86 dashing=0 scared=0 calm=30 nightfish=0 flips=11334 weaves=86 pitched=3 insp=0 glid=0 sprites=144 draws=145 glowBitmaps=4 live=16 artSets=16 fishArtKiB=45700 peakKiB=55706 artBuilds=233 artDrops=184 fishBitmapsCreated=1718 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2290 turnKiB=2280 artTotalKiB=53632 totalPeakKiB=66850 spawns=9791 memLevel=normal memLimitPct=0 availKiB=445240 gcCount=3798 gcOrphaned=0
+[turn2] green_chromis arc start t0 dur= 0.7  sgn=-1 spd0= 28 at -23, 318
+[turn2] green_chromis arc end cells=L01234|43210 dur= 0.73 
+[turn2] green_chromis arc start t0 dur= 0.7  sgn= 1 spd0= 29 at  845, 297
+[turn2] green_chromis arc end cells=R01234|43210 dur= 0.729 
+[aquarium] stats t=23827s fps=35.0 phase=night hour=20.7 light=2 glow=2 bgRenders=243 fish=41 bubbles=26 dashes=86 dashing=0 scared=0 calm=26 nightfish=0 flips=11349 weaves=86 pitched=5 insp=0 glid=0 sprites=139 draws=140 glowBitmaps=4 live=16 artSets=16 fishArtKiB=45700 peakKiB=55706 artBuilds=233 artDrops=184 fishBitmapsCreated=1718 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2290 turnKiB=2280 artTotalKiB=53632 totalPeakKiB=66850 spawns=9813 memLevel=normal memLimitPct=0 availKiB=444692 gcCount=3775 gcOrphaned=0
+[aquarium] fish art: built clown wrasse light= 2 set= 2472KiB total= 48172KiB sets= 17
+[aquarium] fish art: over budget  48172KiB, retiring convict_tang
+[aquarium] stats t=23887s fps=30.3 phase=night hour=20.7 light=2 glow=2 bgRenders=243 fish=34 bubbles=26 dashes=86 dashing=0 scared=0 calm=28 nightfish=0 flips=11365 weaves=86 pitched=5 insp=0 glid=0 sprites=116 draws=117 glowBitmaps=4 live=16 artSets=17 fishArtKiB=48172 peakKiB=55706 artBuilds=234 artDrops=184 fishBitmapsCreated=1726 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2290 turnKiB=2280 artTotalKiB=56104 totalPeakKiB=66850 spawns=9841 memLevel=normal memLimitPct=0 availKiB=445012 gcCount=3890 gcOrphaned=0
+[turn2] art loaded yellow_tang cell  110x 78 turn2KiB= 2434
+[turn2] yellow_tang arc start t0 dur= 0.8  sgn= 1 spd0= 18 at  609, 325
+[turn2] yellow_tang arc end cells=R01234|43210 dur= 0.801 
+[aquarium] stats t=23947s fps=31.3 phase=night hour=20.7 light=2 glow=2 bgRenders=243 fish=25 bubbles=26 dashes=86 dashing=0 scared=0 calm=16 nightfish=1 flips=11373 weaves=86 pitched=5 insp=0 glid=0 sprites=103 draws=104 glowBitmaps=4 live=16 artSets=16 fishArtKiB=46493 peakKiB=55706 artBuilds=234 artDrops=185 fishBitmapsCreated=1726 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2434 turnKiB=2166 artTotalKiB=54425 totalPeakKiB=66850 spawns=9861 memLevel=normal memLimitPct=0 availKiB=446028 gcCount=3666 gcOrphaned=0
+[aquarium] fish art: built humuhumu light= 2 set= 2536KiB total= 49030KiB sets= 17
+[aquarium] fish art: over budget  49030KiB, retiring spotfin
+[aquarium] stats t=24007s fps=38.4 phase=night hour=20.7 light=2 glow=2 bgRenders=243 fish=32 bubbles=26 dashes=86 dashing=0 scared=0 calm=22 nightfish=1 flips=11377 weaves=86 pitched=3 insp=0 glid=0 sprites=124 draws=125 glowBitmaps=4 live=16 artSets=17 fishArtKiB=49248 peakKiB=55706 artBuilds=235 artDrops=185 fishBitmapsCreated=1734 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2434 turnKiB=2384 artTotalKiB=57180 totalPeakKiB=66850 spawns=9884 memLevel=normal memLimitPct=0 availKiB=445700 gcCount=3893 gcOrphaned=0
+[aquarium] fish art: built puffer light= 2 set= 2524KiB total= 49055KiB sets= 17
+[aquarium] fish art: over budget  49055KiB, retiring yellow_tang
+[aquarium] stats t=24067s fps=38.2 phase=night hour=20.7 light=2 glow=2 bgRenders=243 fish=17 bubbles=26 dashes=86 dashing=0 scared=0 calm=15 nightfish=0 flips=11378 weaves=86 pitched=1 insp=0 glid=0 sprites=96 draws=97 glowBitmaps=4 live=16 artSets=16 fishArtKiB=45519 peakKiB=55706 artBuilds=236 artDrops=187 fishBitmapsCreated=1742 mirror=sheets sceneKiB=6768 sceneBuilds=21 guards=92 chaseOffs=289 hidings=493 cleans=216 grazes=249 picks=1975 foodClouds=173 food=0 exc=177 roam=87 cleanerKiB=1162 visit=none visits=0 visitorKiB=0 visitPeakKiB=0 liveCap=24 turn2KiB=2100 turnKiB=2014 artTotalKiB=53451 totalPeakKiB=66850 spawns=9893 memLevel=normal memLimitPct=0 availKiB=445308 gcCount=3584 gcOrphaned=0
