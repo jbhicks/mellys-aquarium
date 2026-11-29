@@ -766,6 +766,17 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > pigment gate for it); NEW suspect flame_angel (the FISH-ART-09 tail species
 > also fails the eye line). raccoon reads fine, so its concern is legacy/
 > attestation, not eyes.
+>
+> VISUAL TRIAGE 2026-11-29 (orchestrator, 6x head-on crops, shots/EYE10/
+> knifedge_triage.png): the FAIL set is NOT 15 clean art defects. At least two
+> are probe/frame artifacts — moorish_idol (the story's known probe argmax-on-
+> dark-band bug) and clown_wrasse (its cell-4 is edge-on/tail-on, not head-on:
+> a per-species turn2 yaw mismatch, so the probe reads the wrong frame).
+> stripebelly_puffer is a genuine low-contrast small-eye case, knife-edge arc
+> 0.34, low priority. CONSEQUENCE: the audit is trustworthy only for species
+> whose cell-4 is genuinely head-on; a per-species head-on-cell selection (or
+> a facing pre-check) is a PREREQUISITE before any FAIL becomes an art ticket.
+> Do not fund repairs from the raw list.
 
 - [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
