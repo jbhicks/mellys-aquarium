@@ -12,6 +12,12 @@ are independent analysers and run concurrently; output prints in this order):
   2b eyefacing fish_eye_facing_probe.py - the EYE in the skin must sit at s~0
           (file-space anatomy; catches authored-s inversions the axis probe can
           only note - the puffer fault, 2026-11-12)
+  2c eyeread   eye_readability_probe.py --gate - head-on EYE READABILITY on the
+          shipping turn2 sheets (FISH-ART-10): per-species adjudicated head-on
+          cell must show dark disc + bright ring arc. GREEN = failing set is
+          EXACTLY the ten human-verified defects in EYE_GATE_BASELINE (E1
+          ruling: the probe must not block the fleet on verified art faults -
+          but a healed row, a new fault, or a fault-class drift all redden).
   3. facing    sheet_facing_probe.py   - sheets filmed nose-right (whole fleet)
   4. gait      sheet_gait_probe.py     - travelling wave not mirrored in PNGs
   4b pigment   pigment_gate.py         - dark head-feature coverage/contrast vs
@@ -59,6 +65,7 @@ STAGES = [
     ('finattr',  ['fish_fin_coverage.py'], False),
     ('axis',     ['fish_axis_probe.py'], False),
     ('eyefacing', ['fish_eye_facing_probe.py'], False),
+    ('eyeread',  ['eye_readability_probe.py', '--gate'], False),
     ('facing',   ['sheet_facing_probe.py'], False),
     ('gait',     ['sheet_gait_probe.py'], False),
     ('pigment',  ['pigment_gate.py'], True),
@@ -96,7 +103,10 @@ def main():
         if why:
             skips[name] = why
             continue
-        cmd = [sys.executable, os.path.join(HERE, script[0])]
+        # script[0] is the analyser; any further entries are its fixed args
+        # (e.g. eyeread's --gate) — stems append after them for per-species
+        # stages.
+        cmd = [sys.executable, os.path.join(HERE, script[0])] + list(script[1:])
         if per_species and stems:
             cmd += stems
         jobs.append((name, cmd))

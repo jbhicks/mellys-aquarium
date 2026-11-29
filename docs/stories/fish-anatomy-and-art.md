@@ -855,7 +855,14 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       — NOT eye-region brightness), ~~wired next to `snout_profile_gate.py` in the
       `tools/webgl/pilot/fish_gate.py` six-stage list~~ — GATE EXISTS + TRUSTWORTHY
       (E2d/E2f: per-species head-on cell, NO-FACE + law-gap classes, `21/10 fail/3/1`);
-      the fish_gate six-stage WIRING is still open (probe is report-only so far).
+      ~~the fish_gate six-stage WIRING is still open (probe is report-only so
+      far)~~ — WIRED 2026-11-29: `fish_gate.py` stage `eyeread` runs
+      `eye_readability_probe.py --gate`, green = failing set EXACTLY the ten
+      human-verified defects held in `EYE_GATE_BASELINE` (E1 ruling; same
+      honesty law as idmarks KNOWN_DEFECTS — healed row, new fault, or
+      fault-class drift all redden; all three red paths mutation-tested
+      against the real fleet snapshot, control green exit 0; stage docs
+      pilot/GATES.md "Stage 2c").
 - [ ] yellow_tang — 3D loft, eye-region texture: the photo-skin UV smears the eye into a
       mouth band (film id S2byellow, `build/gltf/yellow_tang_t01c1{,_webgl}.glb` +
       `build/skins/yellow_tang_t01c1_skin.png`) → eye-region repaint on the skin + re-film.
@@ -930,18 +937,48 @@ The remaining 10 FAILs are the honest candidate list — `clown_wrasse` (widest
 dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
 72 gap columns) read as the fused-band class, which is what this gate is for.
 
-- [ ] Fix the two law bugs (ceiling on `ring_thr`; bound the disc radius to a
+- [x] Fix the two law bugs (ceiling on `ring_thr`; bound the disc radius to a
       plausible eye fraction of head-on content width), re-run, and require
       queen/achilles/moorish to read PASS before any FAIL on the list above is
-      treated as an art defect.
+      treated as an art defect. CLOSED 2026-11-29: both bugs shipped
+      (ceiling `04f3e1b`; `EYE_R_FRACS` bound live in measure_cell), anchors
+      read queen PASS / achilles PASS / moorish law-gap held. The follow-on
+      "2.5*disc unreachable" question was measured fleet-wide the same day —
+      see the ANSWERED paragraph below the candidates (NO law change ruling).
       STATUS 2026-11-29: CEILING DONE (E2g `04f3e1b`, 215.0, controls exact,
       fleet unchanged — engages only parrotfish thr 225->215). Disc-radius
       bound still open. NEW measured law question from YT2/E2g: the `2.5*disc`
       term itself is unreachable at cell scale when the disc is 2-3 native px
       (yellow_tang needs 211 on a 151-luma head; art bolded 133->161 in vain —
       art lane CLOSED two-strike). Candidates: scale the disc term with a
-      resolution floor, or use ring-vs-head only when disc < 4 px native.
-      Measure fleet-wide before any change.
+      resolution floor, or use ring-vs-head only when disc < 4 px native.'
+      Measure fleet-wide before any change.' ANSWERED 2026-11-29 (measurement =
+      `pilot/eye_law_variant_measure.py`, report-only, evidence
+      `pilot/eye_law_variants.json`; CONTROL: the variant copy reproduces the
+      shipped gate's L1 exactly on all 17 gated sheets). Three findings:
+      (1) EVERY graded disc in the fleet is <= 2.8 native px, so head_only =
+      floor4px = floor3px — both candidate shapes collapse to the SAME law at
+      cell scale; (2) the disc term binds L1 on exactly two sheets
+      (garibaldi_damselfish, mandarin_fish, whose 2.8/2.2 px dark blobs score
+      better than their small true-eye candidates), and dropping it flips BOTH
+      L1 to PASS but NEITHER overall verdict (the eye-row law keeps both FAIL;
+      reason relabels ring edge -> fused band); AND — the decisive one — on a
+      FULL-verdict pass through the unmodified measure_cell with
+      `RING_DISC_MIN = 0`, flame_angel (a human-cleared PASS, E2f) FLIPS TO
+      FAIL: without the disc term its anchor slides to a different small dark
+      disc whose eye row then fails the two-segment law. The disc term is not
+      a dead letter at cell scale — it is what pins flame_angel's correct
+      anchor. (3) on yellow_tang the BINDING term is 1.35x head
+      (203.4), not 2.5x disc (141.5) — the "2.5*disc unreachable" premise was
+      measured under the pre-bound detector and does not survive the bounded
+      disc bytes. ORCHESTRATOR RULING 2026-11-29: NO law change. The candidate
+      floor/head-only shapes do not fix any verdict (10/3/1 under all of them)
+      and actively regress a verified green (flame_angel), so they fail the
+      E1 evidence bar; yellow_tang's reach problem lives in the head-ratio
+      term, which is the separate bright-head question. The flame_angel
+      regression + the two L1 flips are recorded so that if the disc or
+      eye-row law ever changes, these sheets re-enter adjudication from this
+      exact evidence.
 - [x] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
       (an eye-anchored overlay is the only acceptable evidence here — the queen
       false FAIL proves a bare number is not).

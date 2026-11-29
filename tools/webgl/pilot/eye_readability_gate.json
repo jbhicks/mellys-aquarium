@@ -1,0 +1,1008 @@
+{
+ "generated": "2026-11-29T16:08:31",
+ "law": {
+  "head_on_cell": 4,
+  "adj_head_on": {
+   "flame_angel": 3
+  },
+  "no_face": [
+   "clown_wrasse",
+   "pyramid_butterfly",
+   "spotfin"
+  ],
+  "law_gap": [
+   "moorish_idol"
+  ],
+  "upscale": 6,
+  "alpha_floor": 8
+ },
+ "summary": {
+  "species": 21,
+  "fail": 10,
+  "no_face": 3,
+  "law_gap": 1
+ },
+ "species": {
+  "achilles_tang_r": {
+   "sheet": "turn2_achilles_tang_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 33.7,
+    "content_wh": [
+     264,
+     342
+    ],
+    "disc": {
+     "r": 7,
+     "disc_luma": 10.0,
+     "disc_over_head": 0.298,
+     "ring_luma": 56.4,
+     "ring_over_head": 1.674,
+     "ring_over_disc": 5.615,
+     "disc_fill": 0.853,
+     "pos": [
+      223,
+      90
+     ],
+     "pos_y_over_content": 0.228,
+     "arc": 0.538,
+     "ring_thr": 45.5,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      83,
+      97
+     ],
+     "head_row_w": 174,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 216,
+       "x1": 233,
+       "w": 18,
+       "w_over_head": 0.103
+      },
+      {
+       "x0": 294,
+       "x1": 323,
+       "w": 30,
+       "w_over_head": 0.172
+      },
+      {
+       "x0": 354,
+       "x1": 395,
+       "w": 42,
+       "w_over_head": 0.241
+      }
+     ],
+     "gap_columns": 30,
+     "fused_band_w_over_head": 0.241
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "anthias_r": {
+   "sheet": "turn2_anthias_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 81.1,
+    "content_wh": [
+     162,
+     276
+    ],
+    "disc": {
+     "r": 3,
+     "disc_luma": 39.4,
+     "disc_over_head": 0.486,
+     "ring_luma": 132.6,
+     "ring_over_head": 1.635,
+     "ring_over_disc": 3.365,
+     "disc_fill": 0.857,
+     "pos": [
+      140,
+      98
+     ],
+     "pos_y_over_content": 0.246,
+     "arc": 0.842,
+     "ring_thr": 109.5,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      95,
+      101
+     ],
+     "head_row_w": 96,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band (eye row lacks bright gap)"
+   }
+  },
+  "clown_wrasse_r": {
+   "sheet": "turn2_clown_wrasse_r.png",
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE"
+  },
+  "convict_tang_r": {
+   "sheet": "turn2_convict_tang_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 142.5,
+    "content_wh": [
+     264,
+     264
+    ],
+    "disc": {
+     "r": 4,
+     "disc_luma": 52.0,
+     "disc_over_head": 0.365,
+     "ring_luma": 138.2,
+     "ring_over_head": 0.97,
+     "ring_over_disc": 2.658,
+     "disc_fill": 1.0,
+     "pos": [
+      262,
+      130
+     ],
+     "pos_y_over_content": 0.447,
+     "arc": 0.409,
+     "ring_thr": 192.4,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      126,
+      134
+     ],
+     "head_row_w": 246,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band (eye row lacks bright gap)"
+   }
+  },
+  "flame_angel_r": {
+   "sheet": "turn2_flame_angel_r.png",
+   "class": "gated",
+   "head_on_cell": 3,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 83.5,
+    "content_wh": [
+     228,
+     318
+    ],
+    "disc": {
+     "r": 11,
+     "disc_luma": 43.2,
+     "disc_over_head": 0.518,
+     "ring_luma": 92.3,
+     "ring_over_head": 1.105,
+     "ring_over_disc": 2.135,
+     "disc_fill": 1.0,
+     "pos": [
+      352,
+      258
+     ],
+     "pos_y_over_content": 0.509,
+     "arc": 0.403,
+     "ring_thr": 112.7,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      247,
+      269
+     ],
+     "head_row_w": 228,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 216,
+       "x1": 233,
+       "w": 18,
+       "w_over_head": 0.079
+      },
+      {
+       "x0": 342,
+       "x1": 365,
+       "w": 24,
+       "w_over_head": 0.105
+      }
+     ],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.105
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "garibaldi_damselfish_r": {
+   "sheet": "turn2_garibaldi_damselfish_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 82.5,
+    "content_wh": [
+     336,
+     444
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 61.8,
+     "disc_over_head": 0.75,
+     "ring_luma": 86.5,
+     "ring_over_head": 1.048,
+     "ring_over_disc": 1.398,
+     "disc_fill": 0.886,
+     "pos": [
+      175,
+      149
+     ],
+     "pos_y_over_content": 0.295,
+     "arc": 0.093,
+     "ring_thr": 154.6,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      132,
+      166
+     ],
+     "head_row_w": 270,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 174,
+       "x1": 197,
+       "w": 24,
+       "w_over_head": 0.089
+      },
+      {
+       "x0": 372,
+       "x1": 431,
+       "w": 60,
+       "w_over_head": 0.222
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.222
+    },
+    "l1": false,
+    "l2": true,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.09 < 0.35 (ring 86.5 vs head 82.5 = 1.05x, vs disc 1.40x)"
+   }
+  },
+  "green_chromis_r": {
+   "sheet": "turn2_green_chromis_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 120.8,
+    "content_wh": [
+     246,
+     264
+    ],
+    "disc": {
+     "r": 4,
+     "disc_luma": 54.7,
+     "disc_over_head": 0.453,
+     "ring_luma": 115.4,
+     "ring_over_head": 0.955,
+     "ring_over_disc": 2.108,
+     "disc_fill": 0.889,
+     "pos": [
+      166,
+      27
+     ],
+     "pos_y_over_content": 0.08,
+     "arc": 0.385,
+     "ring_thr": 163.0,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      23,
+      31
+     ],
+     "head_row_w": 60,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 162,
+       "x1": 167,
+       "w": 6,
+       "w_over_head": 0.1
+      },
+      {
+       "x0": 180,
+       "x1": 185,
+       "w": 6,
+       "w_over_head": 0.1
+      },
+      {
+       "x0": 222,
+       "x1": 227,
+       "w": 6,
+       "w_over_head": 0.1
+      }
+     ],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.1
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "hawaiian_sergeant_r": {
+   "sheet": "turn2_hawaiian_sergeant_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 125.5,
+    "content_wh": [
+     306,
+     252
+    ],
+    "disc": {
+     "r": 5,
+     "disc_luma": 46.9,
+     "disc_over_head": 0.374,
+     "ring_luma": 137.0,
+     "ring_over_head": 1.091,
+     "ring_over_disc": 2.92,
+     "disc_fill": 1.0,
+     "pos": [
+      210,
+      108
+     ],
+     "pos_y_over_content": 0.405,
+     "arc": 0.497,
+     "ring_thr": 169.4,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      103,
+      113
+     ],
+     "head_row_w": 234,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band (eye row lacks bright gap)"
+   }
+  },
+  "humuhumu_r": {
+   "sheet": "turn2_humuhumu_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 121.7,
+    "content_wh": [
+     264,
+     312
+    ],
+    "disc": {
+     "r": 4,
+     "disc_luma": 62.6,
+     "disc_over_head": 0.514,
+     "ring_luma": 137.5,
+     "ring_over_head": 1.13,
+     "ring_over_disc": 2.198,
+     "disc_fill": 1.0,
+     "pos": [
+      334,
+      127
+     ],
+     "pos_y_over_content": 0.311,
+     "arc": 0.413,
+     "ring_thr": 164.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      123,
+      131
+     ],
+     "head_row_w": 222,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 192,
+       "x1": 215,
+       "w": 24,
+       "w_over_head": 0.108
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.108
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band (eye row lacks bright gap)"
+   }
+  },
+  "mandarin_fish_r": {
+   "sheet": "turn2_mandarin_fish_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 83.1,
+    "content_wh": [
+     258,
+     318
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 31.0,
+     "disc_over_head": 0.373,
+     "ring_luma": 64.3,
+     "ring_over_head": 0.774,
+     "ring_over_disc": 2.074,
+     "disc_fill": 0.934,
+     "pos": [
+      313,
+      189
+     ],
+     "pos_y_over_content": 0.557,
+     "arc": 0.04,
+     "ring_thr": 112.2,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      176,
+      202
+     ],
+     "head_row_w": 258,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 300,
+       "x1": 335,
+       "w": 36,
+       "w_over_head": 0.14
+      }
+     ],
+     "gap_columns": 18,
+     "fused_band_w_over_head": 0.14
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.04 < 0.35 (ring 64.3 vs head 83.1 = 0.77x, vs disc 2.07x)"
+   }
+  },
+  "moorish_idol_r": {
+   "sheet": "turn2_moorish_idol_r.png",
+   "class": "law-gap",
+   "head_on_cell": 4,
+   "law_gap_verdict": {
+    "head_mean_luma": 89.8,
+    "content_wh": [
+     426,
+     618
+    ],
+    "disc": {
+     "r": 11,
+     "disc_luma": 25.5,
+     "disc_over_head": 0.284,
+     "ring_luma": 103.7,
+     "ring_over_head": 1.155,
+     "ring_over_disc": 4.069,
+     "disc_fill": 1.0,
+     "pos": [
+      306,
+      378
+     ],
+     "pos_y_over_content": 0.553,
+     "arc": 0.554,
+     "ring_thr": 121.2,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      367,
+      389
+     ],
+     "head_row_w": 330,
+     "n_segments": 1,
+     "segments": [
+      {
+       "x0": 246,
+       "x1": 275,
+       "w": 30,
+       "w_over_head": 0.091
+      }
+     ],
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.091
+    },
+    "l1": true,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "fused band (eye row lacks bright gap)"
+   }
+  },
+  "ornate_butterfly_r": {
+   "sheet": "turn2_ornate_butterfly_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 136.5,
+    "content_wh": [
+     348,
+     378
+    ],
+    "disc": {
+     "r": 17,
+     "disc_luma": 71.8,
+     "disc_over_head": 0.526,
+     "ring_luma": 134.6,
+     "ring_over_head": 0.986,
+     "ring_over_disc": 1.876,
+     "disc_fill": 0.856,
+     "pos": [
+      162,
+      146
+     ],
+     "pos_y_over_content": 0.354,
+     "arc": 0.038,
+     "ring_thr": 184.3,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      129,
+      163
+     ],
+     "head_row_w": 252,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 72,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.04 < 0.35 (ring 134.6 vs head 136.5 = 0.99x, vs disc 1.88x)"
+   }
+  },
+  "pacific_blue_tang_r": {
+   "sheet": "turn2_pacific_blue_tang_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 52.6,
+    "content_wh": [
+     354,
+     342
+    ],
+    "disc": {
+     "r": 5,
+     "disc_luma": 21.7,
+     "disc_over_head": 0.413,
+     "ring_luma": 99.4,
+     "ring_over_head": 1.89,
+     "ring_over_disc": 4.573,
+     "disc_fill": 1.0,
+     "pos": [
+      191,
+      155
+     ],
+     "pos_y_over_content": 0.418,
+     "arc": 0.609,
+     "ring_thr": 71.0,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      150,
+      160
+     ],
+     "head_row_w": 288,
+     "n_segments": 4,
+     "segments": [
+      {
+       "x0": 234,
+       "x1": 263,
+       "w": 30,
+       "w_over_head": 0.104
+      },
+      {
+       "x0": 270,
+       "x1": 305,
+       "w": 36,
+       "w_over_head": 0.125
+      },
+      {
+       "x0": 390,
+       "x1": 419,
+       "w": 30,
+       "w_over_head": 0.104
+      },
+      {
+       "x0": 486,
+       "x1": 509,
+       "w": 24,
+       "w_over_head": 0.083
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.125
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "parrotfish_r": {
+   "sheet": "turn2_parrotfish_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 136.2,
+    "content_wh": [
+     360,
+     354
+    ],
+    "disc": {
+     "r": 13,
+     "disc_luma": 101.7,
+     "disc_over_head": 0.746,
+     "ring_luma": 136.3,
+     "ring_over_head": 1.001,
+     "ring_over_disc": 1.341,
+     "disc_fill": 0.868,
+     "pos": [
+      297,
+      178
+     ],
+     "pos_y_over_content": 0.435,
+     "arc": 0.0,
+     "ring_thr": 215.0,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      165,
+      191
+     ],
+     "head_row_w": 276,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 136.3 vs head 136.2 = 1.00x, vs disc 1.34x)"
+   }
+  },
+  "pyramid_butterfly_r": {
+   "sheet": "turn2_pyramid_butterfly_r.png",
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE"
+  },
+  "queen_angelfish_r": {
+   "sheet": "turn2_queen_angelfish_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 98.5,
+    "content_wh": [
+     408,
+     396
+    ],
+    "disc": {
+     "r": 6,
+     "disc_luma": 54.5,
+     "disc_over_head": 0.553,
+     "ring_luma": 147.8,
+     "ring_over_head": 1.5,
+     "ring_over_disc": 2.712,
+     "disc_fill": 1.0,
+     "pos": [
+      317,
+      269
+     ],
+     "pos_y_over_content": 0.588,
+     "arc": 0.658,
+     "ring_thr": 136.3,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      263,
+      275
+     ],
+     "head_row_w": 366,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 414,
+       "x1": 461,
+       "w": 48,
+       "w_over_head": 0.131
+      },
+      {
+       "x0": 486,
+       "x1": 545,
+       "w": 60,
+       "w_over_head": 0.164
+      }
+     ],
+     "gap_columns": 18,
+     "fused_band_w_over_head": 0.164
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "raccoon_butterfly_r": {
+   "sheet": "turn2_raccoon_butterfly_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 97.0,
+    "content_wh": [
+     246,
+     504
+    ],
+    "disc": {
+     "r": 4,
+     "disc_luma": 16.5,
+     "disc_over_head": 0.17,
+     "ring_luma": 92.0,
+     "ring_over_head": 0.949,
+     "ring_over_disc": 5.589,
+     "disc_fill": 1.0,
+     "pos": [
+      289,
+      271
+     ],
+     "pos_y_over_content": 0.502,
+     "arc": 0.389,
+     "ring_thr": 130.9,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      267,
+      275
+     ],
+     "head_row_w": 240,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 168,
+       "x1": 191,
+       "w": 24,
+       "w_over_head": 0.1
+      },
+      {
+       "x0": 198,
+       "x1": 251,
+       "w": 54,
+       "w_over_head": 0.225
+      },
+      {
+       "x0": 306,
+       "x1": 371,
+       "w": 66,
+       "w_over_head": 0.275
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.275
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "saddle_wrasse_r": {
+   "sheet": "turn2_saddle_wrasse_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "PASS",
+   "measure": {
+    "head_mean_luma": 78.7,
+    "content_wh": [
+     252,
+     246
+    ],
+    "disc": {
+     "r": 9,
+     "disc_luma": 49.3,
+     "disc_over_head": 0.626,
+     "ring_luma": 96.4,
+     "ring_over_head": 1.224,
+     "ring_over_disc": 1.955,
+     "disc_fill": 1.0,
+     "pos": [
+      405,
+      117
+     ],
+     "pos_y_over_content": 0.402,
+     "arc": 0.354,
+     "ring_thr": 123.2,
+     "l1": true
+    },
+    "eye_row": {
+     "band_rows": [
+      108,
+      126
+     ],
+     "head_row_w": 222,
+     "n_segments": 3,
+     "segments": [
+      {
+       "x0": 222,
+       "x1": 257,
+       "w": 36,
+       "w_over_head": 0.162
+      },
+      {
+       "x0": 396,
+       "x1": 419,
+       "w": 24,
+       "w_over_head": 0.108
+      },
+      {
+       "x0": 426,
+       "x1": 443,
+       "w": 18,
+       "w_over_head": 0.081
+      }
+     ],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.162
+    },
+    "l1": true,
+    "l2": true,
+    "verdict": "PASS"
+   }
+  },
+  "spotfin_r": {
+   "sheet": "turn2_spotfin_r.png",
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE"
+  },
+  "stripebelly_puffer_r": {
+   "sheet": "turn2_stripebelly_puffer_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 89.0,
+    "content_wh": [
+     300,
+     300
+    ],
+    "disc": {
+     "r": 15,
+     "disc_luma": 49.8,
+     "disc_over_head": 0.56,
+     "ring_luma": 100.3,
+     "ring_over_head": 1.126,
+     "ring_over_disc": 2.012,
+     "disc_fill": 0.86,
+     "pos": [
+      431,
+      140
+     ],
+     "pos_y_over_content": 0.367,
+     "arc": 0.335,
+     "ring_thr": 124.6,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      125,
+      155
+     ],
+     "head_row_w": 276,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 84,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.34 < 0.35 (ring 100.3 vs head 89.0 = 1.13x, vs disc 2.01x)"
+   }
+  },
+  "yellow_tang_r": {
+   "sheet": "turn2_yellow_tang_r.png",
+   "class": "gated",
+   "head_on_cell": 4,
+   "verdict": "FAIL",
+   "measure": {
+    "head_mean_luma": 150.7,
+    "content_wh": [
+     246,
+     420
+    ],
+    "disc": {
+     "r": 9,
+     "disc_luma": 56.6,
+     "disc_over_head": 0.376,
+     "ring_luma": 132.7,
+     "ring_over_head": 0.88,
+     "ring_over_disc": 2.344,
+     "disc_fill": 0.947,
+     "pos": [
+      393,
+      218
+     ],
+     "pos_y_over_content": 0.476,
+     "arc": 0.0,
+     "ring_thr": 203.4,
+     "l1": false
+    },
+    "eye_row": {
+     "band_rows": [
+      209,
+      227
+     ],
+     "head_row_w": 246,
+     "n_segments": 0,
+     "segments": [],
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.0
+    },
+    "l1": false,
+    "l2": false,
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 132.7 vs head 150.7 = 0.88x, vs disc 2.34x)"
+   }
+  }
+ }
+}

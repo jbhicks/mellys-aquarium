@@ -72,8 +72,10 @@ Usage:
   python eye_readability_probe.py --species queen_angelfish,achilles_tang
   python eye_readability_probe.py --json PATH
   python eye_readability_probe.py --fleet         # every turn2_*_r.png sheet (FISH-ART-10-E1)
+  python eye_readability_probe.py --gate          # fish_gate stage: fleet split must hold
+                                                  # EYE_GATE_BASELINE exactly; exit=drift count
   python eye_readability_probe.py --file SHEET.png  # one arbitrary sheet (control path)
---fleet/--file are report-only drivers: same per-sheet checks, one EYE-PROBE line
+--file is a report-only driver: same per-sheet checks, one EYE-PROBE line
 per sheet (+ EYE-FLEET summary for --fleet), always exit 0 (the summary line
 carries the fail count; no production semantics attached).
 Exit 0 iff every measured species passes (skips are not passes); 1 on any FAIL.
@@ -104,6 +106,27 @@ HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
 ADJ_HEAD_ON = {'flame_angel': 3}         # c4 overshoots; face reads at c3
 NO_FACE = {'clown_wrasse', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
 LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
+# FISH-ART-10-E1 fleet-gate baseline (2026-11-29): the human-verified eye
+# defects the fleet gate must NOT block on (E1 ruling: a single-species-
+# calibrated pixel probe is not a fleet gate; these ten are verified anchors,
+# correct cell + face, awaiting the art lane). Each row = species -> recorded
+# fault class (prefix of measure_cell's reason). Same honesty law as
+# identity_mark_check.KNOWN_DEFECTS: a row that HEALS (sheet passes) is a gate
+# FAIL until the row is removed; a FAIL whose class drifted is a gate FAIL; a
+# failing sheet NOT listed is a gate FAIL (new fault). Snapshot: tip after
+# E2g, split 7 PASS / 10 FAIL / 3 no-face / 1 law-gap.
+EYE_GATE_BASELINE = {
+    'anthias': 'fused band',
+    'convict_tang': 'fused band',
+    'hawaiian_sergeant': 'fused band',
+    'humuhumu': 'fused band',
+    'garibaldi_damselfish': 'ring edge',
+    'mandarin_fish': 'ring edge',
+    'ornate_butterfly': 'ring edge',
+    'parrotfish': 'ring edge',
+    'stripebelly_puffer': 'ring edge',
+    'yellow_tang': 'ring edge',
+}
 ALPHA = 8            # content floor (fish_face_yaw_probe.js A_TH film law)
 UP = 6               # 6x eye-line scale (fish_face_yaw_probe.py header law)
 
@@ -405,7 +428,7 @@ def _checks_passed(m):
     return 1
 
 
-def run_fleet(json_path):
+def _fleet_measure(json_path):
     """FISH-ART-10-E1 driver: every regular images/fish/turn2_*_r.png file
     (right-facing cruise sheets; 'cleaner' skipped, audited separately). The
     species name is the filename minus the 'turn2_' prefix and '.png' suffix,
@@ -417,7 +440,7 @@ def run_fleet(json_path):
     per sheet, then exactly one EYE-FLEET summary line ('fail' counts only
     FAIL verdicts), and a fleet snapshot JSON (per species: head_on_cell used
     + class 'gated'|'no-face'|'law-gap'; the GAP measurement is recorded under
-    'law_gap_verdict'). Report-only: always exits 0."""
+    'law_gap_verdict'). Returns (results, fails); callers decide the exit."""
     import datetime
     paths = sorted(p for p in glob.glob(os.path.join(FISH, 'turn2_*_r.png'))
                    if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
@@ -464,7 +487,54 @@ def run_fleet(json_path):
            'species': results}
     with open(json_path, 'w') as fh:
         json.dump(out, fh, indent=1)
+    return results, fails
+
+
+def run_fleet(json_path):
+    """Report-only fleet driver (the E1 path): measures the fleet, writes the
+    tracked snapshot, always exits 0."""
+    _fleet_measure(json_path)
     sys.exit(0)
+
+
+def run_gate(json_path):
+    """FISH-ART-10 fleet-gate driver (fish_gate stage 'eyeread', 2026-11-29):
+    same measurement as --fleet, then compares against EYE_GATE_BASELINE.
+    GREEN = the failing set is EXACTLY the ten human-verified defects, each
+    still failing its recorded fault class. RED (exit = problem count):
+      * a FAIL on a species not in the baseline -> new fault, blocks;
+      * a baseline row whose sheet now PASSES -> HEALED, remove the row (the
+        E1 ruling holds defective art, it does not bless healed bytes);
+      * a baseline row failing a DIFFERENT fault class -> the defect changed
+        shape; re-verify before editing the baseline.
+    NO-FACE / law-gap classes come from the probe tables and are reported, not
+    judged here (they are probe-law adjudications, not per-sheet verdicts)."""
+    results, fails = _fleet_measure(json_path)
+    actual = {}
+    for stem, rec in results.items():
+        base = stem[:-2] if stem.endswith('_r') else stem
+        if rec['class'] == 'gated' and rec['verdict'] == 'FAIL':
+            actual[base] = _check_name(rec['measure'])
+    problems = []
+    for s in sorted(set(actual) - set(EYE_GATE_BASELINE)):
+        problems.append('NEW FAULT %s: %s (not in EYE_GATE_BASELINE)' % (s, actual[s]))
+    for s in sorted(set(EYE_GATE_BASELINE) - set(actual)):
+        problems.append('HEALED %s (baseline row "%s" must be removed)'
+                        % (s, EYE_GATE_BASELINE[s]))
+    for s in sorted(set(EYE_GATE_BASELINE) & set(actual)):
+        if not actual[s].startswith(EYE_GATE_BASELINE[s]):
+            problems.append('DRIFT %s: baseline "%s", measured "%s"'
+                            % (s, EYE_GATE_BASELINE[s], actual[s]))
+    n_pass = sum(1 for r in results.values()
+                 if r.get('verdict') == 'PASS')
+    if problems:
+        for msg in problems:
+            print('EYE-GATE FAIL %s' % msg)
+    print('EYE-GATE %s (%d green, %d failing, %d held known defects, wall '
+          'classes: %d no-face, %d law-gap)'
+          % ('PASS' if not problems else 'FAIL', n_pass, len(actual),
+             len(EYE_GATE_BASELINE), len(NO_FACE), len(LAW_GAP)))
+    sys.exit(len(problems))
 
 
 def run_file(path):
@@ -601,6 +671,10 @@ def main():
     ap.add_argument('--fleet', action='store_true',
                     help='audit every images/fish/turn2_*_r.png sheet (skip cleaner); '
                          'print EYE-PROBE lines + one EYE-FLEET summary; exit 0')
+    ap.add_argument('--gate', action='store_true',
+                    help='FISH-ART-10 fleet gate (fish_gate stage): same fleet '
+                         'measurement, then hold EYE_GATE_BASELINE exactly; exit = '
+                         'drift count (0 = green). Writes eye_readability_gate.json')
     ap.add_argument('--file', default=None, metavar='PNG',
                     help='run the existing checks on one sheet file (control path); exit 0')
     ap.add_argument('--facing-scan', action='store_true',
@@ -610,6 +684,10 @@ def main():
     A = ap.parse_args()
     if A.facing_scan:
         run_facing_scan()
+    if A.gate:
+        gate_json = (A.json if A.json != os.path.join(HERE, 'eye_readability_probe.json')
+                     else os.path.join(HERE, 'eye_readability_gate.json'))
+        run_gate(gate_json)
     if A.fleet:
         run_fleet(A.json)
     if A.file:

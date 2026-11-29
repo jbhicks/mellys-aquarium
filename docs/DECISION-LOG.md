@@ -6478,3 +6478,66 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (queen PASS, v3 fixture FAIL, flame PASS), fleet flip list reported, not
   steered. Whether yellow_tang then flips is a MEASUREMENT; art stays at the
   0.60 candidate bytes (un-promoted, backups kept).
+## 2026-11-29 — ROKU-YC1: yaw-cap candidate committed UNDEPLOYED with YC1-LAW PASS
+
+- Human-ruled route (story E2f follow-on): fix the faceless-sliver class at
+  RUNTIME with the dormant FA07-R3 cap. Candidate: `faceYawCapDeg` returns
+  45.0 for clown_wrasse / pyramid_butterfly / spotfin (no face at any cell;
+  cap at the last honest 3/4) and 67.5 for flame_angel (measured face at c3).
+  Everything else stays uncapped (moorish/raccoon photo-faithful nose-on;
+  queen retired 2026-11-27).
+- EVIDENCE: `tools/sim/yc1_yawcap_law.py` BEFORE (pinned `1099041`) / AFTER
+  instrumented zips under brs-node, verdict `YC1-LAW PASS` run-4 (U1 2/4
+  targets cell=4 uncapped BEFORE; U2 zero over-cap AFTER, per-species max
+  cells exact; U3 real `[yawcap] arc` lines for all four targets incl.
+  clown_wrasse; U4 uncapped queen control still presents cell=4). Logs +
+  JSON: `tools/webgl/shots/YC1/`.
+- METHOD NOTE (witness amendments): runs 2-3 failed purely on coverage —
+  clown_wrasse is a cleaning-station loiterer with zero banked arcs in every
+  window, capped or not. Two zip-copy-only amendments (never in the tree):
+  a stats-tick flip nudge consumed AT THE PRODUCTION FLIP DECISION (an early
+  consumer after `want = f.face` was silently eaten by the velocity override
+  — caught by smoke3, 4 nudges 0 arcs) plus a forced bucket-weave through
+  the production weave gate. Both are symmetric BEFORE/AFTER and touch no arc
+  math; every cap line remains a production presenter emission.
+- Status: UNDEPLOYED. Device promotion is a separate human word (runbook: a
+  green law never authorizes deployment).
+
+## 2026-11-29 — fish_gate stage 'eyeread': the eye probe becomes a BLOCKING stage (baseline, not silence)
+
+- The FISH-ART-10 probe existed since E1 but was report-only; nothing
+  reddened when a shipping sheet lost its eye story. Wiring =
+  `eye_readability_probe.py --gate` + `fish_gate.STAGES` entry 2c (`eyeread`),
+  with the runner extended to pass stage driver args.
+- GREEN is not "zero fails": per the E1 ruling the failing set must be
+  EXACTLY the ten human-verified defects held in `EYE_GATE_BASELINE`
+  (fused band x4: anthias, convict_tang, hawaiian_sergeant, humuhumu;
+  ring edge x6: garibaldi_damselfish, mandarin_fish, ornate_butterfly,
+  parrotfish, stripebelly_puffer, yellow_tang). Red paths, all
+  mutation-tested against the real fleet snapshot before wiring: NEW FAULT
+  (unlisted sheet fails), HEALED (baseline sheet passes - remove the row in
+  the promotion that heals it), DRIFT (fault class changed). Control green
+  exit 0. Snapshot: `pilot/eye_readability_gate.json`; stage docs:
+  pilot/GATES.md Stage 2c.
+## 2026-11-29 — E2g law question ANSWERED by fleet-wide measurement: NO change to the disc term
+
+- Story required "measure fleet-wide before any change" for the open
+  `2.5*disc` unreachability question. Measurement:
+  `pilot/eye_law_variant_measure.py` (report-only) recomputes L1 for all 17
+  gated sheets under current / head_only / floor4px / floor3px (probe's own
+  search+arc geometry, only the thr formula swapped) + a full-verdict pass
+  through unmodified `measure_cell` with `RING_DISC_MIN = 0`. CONTROL: the
+  variant copy reproduces the shipped gate's L1 exactly. Data:
+  `pilot/eye_law_variants.json`.
+- Findings: every graded disc is <= 2.8 native px, so all three candidate
+  shapes collapse to the SAME law at cell scale; the disc term binds L1 only
+  on garibaldi/mandarin (whose anchor is a dark blob beating their small true
+  eye) - dropping it flips both L1s but NEITHER verdict (eye-row law holds
+  both FAIL); and it REGRESSES flame_angel PASS->FAIL - without the disc
+  term the anchor slides to a different small disc whose row fails L2.
+  yellow_tang's binding term is 1.35x head (203.4), not 2.5x disc (141.5):
+  the unreachability premise was an artifact of the pre-bound detector.
+- RULING (orchestrator): no law change - the candidates fix zero verdicts
+  and break one verified green; yellow_tang's bright-head reach problem is
+  confirmed as a HEAD-RATIO calibration question, owned by the still-open
+  bright-head line in the story. Baseline stays 10/3/1.

@@ -176,6 +176,26 @@ any tested radius). Residual named honestly: on achilles_tang the sail ridge is
 rate-limited by the loft mesh (FISH-ART-05 anatomy work, not a flag gap).
 
 
+## Stage 2c — HEAD-ON EYE READABILITY (sheet art).  `eye_readability_probe.py --gate`  [NEW 2026-11-29, wiring the FISH-ART-10 probe into the fleet gate]
+
+The probe existed since 2026-11-28 (E1) but was report-only: a sheet could
+present a FACELESS or eye-less head-on cell to the TV and no gate reddened.
+This stage measures every shipping `turn2_*_r.png` at its ADJUDICATED head-on
+cell (per-species table: the fixed cell-4 assumption is dead - flame_angel's
+face reads at c3; clown_wrasse/pyramid_butterfly/spotfin are NO-FACE yaw-arc
+slivers, tracked by the story's sheet-art lane + the runtime yaw-cap; moorish
+is the recorded eye-in-band law gap) and demands dark disc + bright ring arc.
+E1 law: the fleet gate must NOT block on human-verified art faults, so GREEN =
+the failing set is EXACTLY the ten verified defects in `EYE_GATE_BASELINE`
+(fused band x4: anthias, convict_tang, hawaiian_sergeant, humuhumu; ring edge
+x6: garibaldi_damselfish, mandarin_fish, ornate_butterfly, parrotfish,
+stripebelly_puffer, yellow_tang). Drift either way is red and self-naming:
+a NEW FAULT on an unlisted sheet, a baseline row whose art HEALED (remove the
+row in the same change that promotes the art), or a fault-CLASS change. The
+three red paths were mutation-tested against the real fleet snapshot before
+wiring (drop-row -> NEW FAULT, wrong-class -> DRIFT, forced-PASS -> HEALED;
+unmutated control green, exit 0). Snapshot: `pilot/eye_readability_gate.json`.
+
 ## Stage 2 — AXIS (GLB vs studio config).  `fish_axis_probe.py`
 
 Audits every GLB's POSITION+COLOR_0 against the SPECIES table, **flag-blind**:
