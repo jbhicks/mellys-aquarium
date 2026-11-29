@@ -3,6 +3,34 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-29 late-night (orchestrator, standing goal)
+
+- **ON THE DEVICE: v0.25.43** (`9ecf2eb`), canonical identity RE-CONFIRMED
+  post-power-cycle: zip re-derived from the commit reproduces `md5 99ef2afd…`
+  byte-exact and `verify_deploy.py` reads `package identity: MATCH` +
+  `runtime: RUNNING` (drift row was already closed 11-28 by `c2539da`; see
+  DECISION-LOG 2026-11-29). Hub `DEPLOYED_*` re-pinned to 43.
+- **ROKU-03 FIRST REAL SOAK RUNNING** (`/tmp/opencode/roku03_soak_recorder.py`
+  since 02:14): screensaver stayed active — LIVE advancing stats, **zero gaps**,
+  21 species-retirement events logged (V-30 fodder; night-2 fixture already
+  pinned as eviction-gate CONTROL 4). Morning: digest into ROKU-03/V-30.
+- **UNDEPLOYED CANDIDATES awaiting words:** V-31 marine-snow Roku clause
+  (committed `9a00531`, `MS01-LAW PASS`); V-29 is the 43 on-screen pass;
+  V-30 budget call (a)-(d). None packaged or deployed — device untouched.
+- **LIB-02 advanced to the integration edge:** S1 pure-BS SHA-256 (`191e40b`)
+  and S2 transport-injected fetcher core (`32bae39`) committed, both now
+  `check_all --full` stages; S3 plan gate recorded (device verify =
+  size+adler32 — pure-BS SHA measured ~10.7 KB/s; APPROVALS row 34); S3a
+  (adler32 lane) in child execution as of this writing.
+- **REEF-07 clause 1: reef_head.glb FAILED source-proof** (17,052 components,
+  largest 0.36% — shattered cloud, `955e7ce`); procedural substrate stands;
+  integration clauses blocked on a NEW coherent capture (asset/human input).
+- **LANES BLOCKED (human acts):** V-29/30/31 verdicts; FISH-ART-06 tone calls
+  (APPROVALS 3, 9); LIFE-RUNTIME-PROMO (flip word + burrow-option pick +
+  deploy word); LIFE-02 row-11 eel re-film (re-opening row 11 is a human act);
+  deploy words generally.
+- Earlier snapshot (2026-11-28) follows, kept for history.
+
 ## Status snapshot — 2026-11-28 late (orchestrator)
 
 - **ON THE DEVICE: v0.25.43** (`9ecf2eb`, deployed after the human's word) =
