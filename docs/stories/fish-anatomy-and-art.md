@@ -819,6 +819,14 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       turn2 law for 2D cutouts must produce a real face cell (source face photo,
       or an honest reduced-arc that never pretends to be head-on). Scout maps the
       mechanism; plan gate before any warp-law change (shader-is-spec law).
+      ROUTE RULED 2026-11-29 (orchestrator): fix at RUNTIME, not art — the
+      dormant FA07-R3 yaw-cap mechanism exists exactly for "a fish that must
+      not present a fused/faceless cell" (call site live at main.brs L2382).
+      Re-arm `faceYawCapDeg`: clown_wrasse / pyramid_butterfly / spotfin ->
+      45.0 (no face at any cell; cap at the last honest 3/4), flame_angel ->
+      67.5 (its measured face reads at c3); all else uncapped. The art-side
+      fix (a real face cell for the photo route) stays a separate later lane.
+      Candidate, UNDEPLOYED — slice ROKU-YC1, evidence law `YC1-LAW`.
 
 - [x] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
