@@ -6393,3 +6393,27 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   numbers law, AGENTS.md 2026-11-29). Reversal: a species-by-species UV ground
   truth (`fish_eye_facing_probe.find_eye`, scout-mapped) could supersede both
   laws if ever persisted; nobody has argued the pixel laws can't do the job.
+
+## 2026-11-29 — FISH-ART-09 geometry done, fin-fill pending; the candidate-bake provenance trap
+
+- FA09 flame_angel caudal blob: geometry re-trace (polygon #2 -> 14 verts along
+  the fin silhouette) committed `ab05e26`; MEASURED verdict (child-run,
+  orchestrator-reviewed): tightening evicts the rim rock (866 px, brown
+  (146,81,71)) but NOT the central clump — the clump is opaque photo background
+  inside the translucent fin, topologically OPEN between ray tips (encloses only
+  6.6% of tail rock at the brief's disk r=5). So hole-fill can't finish it; the
+  story's "flat-fill with sampled fin orange" rung is the finisher. T3e slice
+  implements a luminance-modulated fin-orange repaint (flame_angel-only
+  `fin_fill` key), acceptance = measured tail rock fraction <=10%.
+- INCIDENT **[A]** — the asset-manifest gate (a STANDING gate) went red at HEAD
+  for ~30 min because a candidate `swim.py` bake (writing to gitignored `out/`)
+  auto-appends a swim.py row to the TRACKED `bake_provenance.json`, and
+  `manifest_build` uses that to derive the SHIPPED species row — so a candidate
+  re-cut falsely attested flame_angel as `2d-photo-route` -> C1 STALE. Worse, an
+  orchestrator revert + `git add` raced a still-baking sibling and re-committed
+  the poisoned row (9d9e3fa); the real fix scrubbed it from clean pre-candidate
+  state (92cff86), check_all 19/0 green. LAW added to AGENTS.md: candidate bakes
+  MUST use `--no-provenance`; tracked provenance/manifest move only at gated
+  promotion when shipped bytes change. Reversal: none needed — the row was purely
+  a stale attestation; the true fin_fill candidate provenance is regenerated at
+  promotion.

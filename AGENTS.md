@@ -143,6 +143,14 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   picks a cloud model, that model is the root and every local model becomes an
   available child, so heavy lifting is parceled to the local fleet instead of
   burning cloud quota.
+- **Candidate bakes never touch tracked provenance/manifest (2026-11-29):**
+  a `swim.py`/film run that writes to gitignored `out/` MUST pass
+  `--no-provenance` (or `git checkout` the tracked tables after). `manifest_build`
+  derives the SHIPPED species row from tracked `bake_provenance.json`, so a
+  candidate bake that appends a swim.py row falsely attests un-promoted art and
+  reds the `asset-manifest` gate (bit once: a flame_angel `out/` re-cut flipped
+  the shipped species to `2d-photo-route` → C1 STALE). Provenance/manifest move
+  only at the gated promotion step, when shipped bytes actually change.
 - **A gate never pauses the round (human clarification 2026-11-21):** gated
   lanes are written up in `docs/APPROVALS.md` + `docs/DECISION-LOG.md` and the
   round KEEPS WORKING on everything unblocked; stopping to ask is not a
