@@ -3,6 +3,36 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-29 noon (orchestrator, standing goal)
+
+- **DEVICE: v0.25.43 running, 10-hour soak COMPLETE and clean** — 604 LIVE
+  samples, 0 gaps / 0 errors, night→dawn→day crossed with zero error lines
+  (the day window is where v0.25.29 had its OOM wake-failure loop). Art
+  working set peaked +21.5 MiB over the 40 MiB law; evictions are rotating
+  churn across 23 species, nobody permanently exiled. Recorder stays armed.
+  Digest folded into V-30 (@67m / @4h11m / @10h01m rows).
+- **OPEN VERDICTS (hub `/verify.html`): V-32 NEW** (FA09 tail: repaint arc
+  closed by two strikes; photo proves the tan fan is colour-faithful — the
+  defect is lost ray striation; fund the texture lever vs accept), plus V-31
+  (marine snow), V-30 (express eviction — now with full day-cycle evidence),
+  V-29 (43 deploy witness).
+- **FISH-ART-10 eye gate — facing law ruled from evidence:** the fixed
+  cell-4=head-on assumption is DEAD (E2e facing scan, per-cell × fleet).
+  flame_angel cleared (face at c3, PASSES); clown_wrasse/pyramid_butterfly/
+  spotfin = NEW yaw-arc sheet defect class (their turn2 warp squashes side-
+  only cutouts — no cell shows a face); moorish_idol = law gap (eye lives in
+  the natural dark band). Real eye defects: **10**, down from a raw 15; E2f
+  is landing the per-species-cell gate now (`EYE-FLEET 21/10 fail/3 no-face/
+  1 law-gap`). Repair campaign may now be funded from the clean list.
+- **GATES: check_all 19/0 at tip; tracked provenance/manifest clean** (one
+  incident tonight: a candidate `out/` bake poisoned tracked provenance and
+  reded the standing asset-manifest gate ~30 min — fixed `92cff86`, new law
+  in AGENTS.md: candidate bakes always `--no-provenance`).
+- **Nothing deployed, promoted or packaged this session.** FA09 fin_fill
+  mechanism sits in code, dormant (`fin_fill=False`), shipped bytes untouched.
+- Docs: DEVLOG §18an, DECISION-LOG 2026-11-29 entries, story FISH-ART-09/10
+  rulings all current; BOARD A-lane claims updated.
+
 ## Status snapshot — 2026-11-29 late-night (orchestrator, standing goal)
 
 - **ON THE DEVICE: v0.25.43** (`9ecf2eb`), canonical identity RE-CONFIRMED
