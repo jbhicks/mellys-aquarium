@@ -747,6 +747,14 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 
 ### Tasks
 
+> Gate-law ruling 2026-11-29 (DECISION-LOG, E2c evidence): strict two-bright-
+> ring pairing FAILS the accepted queen art — her head-on cell presents one
+> law-qualifying annulus (swim warp tilts the face; the content-top centroid is
+> fin-biased). Fleet verdict law = l1 AND l2: ring law anchors the eye row,
+> the queen's original eye-line law (≥2 dark segments split by bright gap)
+> governs the read; cyclops fails l2 by construction. Slice E2d implements.
+> `eye_anchors_draft.json` is diagnostic-only — hand-picked anchors are retired.
+
 - [ ] The lever: generalize the queen head-on eye-line probe into a fleet gate (per-species
       eye-band segmentation, two-segment read, bright gap; asserts a dark disc surrounded by
       a bright annular edge — ring/arc of ≥~3x local head luminance, partial or full annulus

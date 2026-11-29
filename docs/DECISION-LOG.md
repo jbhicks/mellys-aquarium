@@ -6367,3 +6367,29 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   SERVED page, never by the generator's exit code alone.
 - Recorder stays armed; digest will be recomputed at the end of the night and
   the ROKU-03 story line updated from "attempt" to "first complete soak".
+
+## 2026-11-29 — FISH-ART-10 gate law: eye-row L2 governs, not the strict ring pair [A]
+
+- Two fleet-detector attempts fell to measured evidence. (1) E1 blind ring
+  sweep (commit `7f91d81`): fleet output untrusted — overlay review showed
+  anchors landing on fins/water for non-queen head classes. (2) E2c strict
+  bilateral pair (shared y, mirrored on content-top centroid): REJECTED BY THE
+  CONTROL — the accepted queen art fails it. Measured: in the head-on cell the
+  queen presents exactly ONE law-qualifying bright-annulus ring (dark core 40-54
+  with 137-147 ring at r5-6; the mirror-side sample measures core 94-108 = body
+  texture, no ring at all) because the swim warp tilts/occludes one side; the
+  content-top centroid is also fin-biased (queen's yellow pectoral pulls it 90+
+  px off the face axis). A gate that fails the gold-standard art is the wrong
+  gate — the FISH-ART-09 lesson inverted.
+- RULING **[A]**: fleet verdict = l1 AND l2 — the ring law supplies the eye-row
+  ANCHOR; the queen's ORIGINAL eye-line law governs readability: >= 2 dark
+  segments split by bright gap columns (computed since `3130769`, previously
+  diagnostic only). Cyclops/goggles fail l2 by construction (one fused band).
+  Slice E2d (`brief-eye-e2d.md`, child-run, queen controls hard-gated) lands
+  the flip; fleet list becomes trustworthy evidence for the FISH-ART-08 repair
+  set only after E2d controls + orchestrator re-run.
+- Hand-eyeballed per-species anchors are retired: `eye_anchors_draft.json` is
+  demoted to diagnostic (its own proof sheet caught the misses — measured-
+  numbers law, AGENTS.md 2026-11-29). Reversal: a species-by-species UV ground
+  truth (`fish_eye_facing_probe.find_eye`, scout-mapped) could supersede both
+  laws if ever persisted; nobody has argued the pixel laws can't do the job.
