@@ -1,5 +1,16 @@
 """Check that every `_r` sheet faces right, with the right frame order.
 
+**SCOPE NOTE (2026-11-29 orchestrator ruling — reframe, not delete):** the
+mirror-equality assumption below is PRE-LOFT-ERA. The current fleet bakes `_l`
+and `_r` as separate per-side renders (fish.js facing flags + per-frame wave
+poses), so an exact per-frame mirror is NOT the fleet convention: as measured
+2026-11-29 this tool FAILs 27 shipped, fish_gate-green cruise sheets (7-38 %
+differ) while all turn sheets pass. Do NOT "fix" fleet bytes against this tool.
+The canonical facing gates are `tools/webgl/pilot/fish_gate.py` (stage 3,
+sheet facing) + the fleet-legend contact-sheet law (AGENTS.md). This script
+remains valid only for legacy mirror-built pairs like the turn sheets named in
+its 2026 history below.
+
 The engine loads `<species>_r.png` and expects it to face RIGHT with the
 swim cycle in order; the `_l` sheet is the renderer's own output (nose
 left). `fix_sheet_order.py` rebuilds `_r` from `_l` cell by cell, so the
