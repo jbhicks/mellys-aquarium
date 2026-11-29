@@ -96,6 +96,14 @@ MANIFEST = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
 
 CELLS = 5            # turn2 contract (turn2_check.py G1)
 HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
+# FISH-ART-10-E2f per-species head-on cells (ORCHESTRATOR RULINGS 2026-11-29,
+# from the facing scan eye_facing_scan.json + shots/EYE10/headon_adjudicate.png;
+# fleet loop ONLY — --file and --species evidence paths keep HEAD_ON_CELL).
+# Keys are base species names: the fleet loop strips the trailing '_r' from the
+# sheet stem before lookup. Species not listed keep HEAD_ON_CELL = 4.
+ADJ_HEAD_ON = {'flame_angel': 3}         # c4 overshoots; face reads at c3
+NO_FACE = {'clown_wrasse', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
+LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
 ALPHA = 8            # content floor (fish_face_yaw_probe.js A_TH film law)
 UP = 6               # 6x eye-line scale (fish_face_yaw_probe.py header law)
 
@@ -384,26 +392,65 @@ def _checks_passed(m):
     return 1
 
 
-def run_fleet():
+def run_fleet(json_path):
     """FISH-ART-10-E1 driver: every regular images/fish/turn2_*_r.png file
     (right-facing cruise sheets; 'cleaner' skipped, audited separately). The
     species name is the filename minus the 'turn2_' prefix and '.png' suffix,
-    exactly per brief. Runs the EXISTING per-sheet checks (load_cell +
-    measure_cell) unchanged, one EYE-PROBE line per sheet, then exactly one
-    EYE-FLEET summary line. Report-only: always exits 0."""
+    exactly per brief. FISH-ART-10-E2f (orchestrator adjudication): the head-on
+    cell is per species per ADJ_HEAD_ON/NO_FACE/LAW_GAP above — yaw-arc slivers
+    print NO-FACE without a measurement (never an art verdict), the eye-in-band
+    law gap prints GAP and is measured but not counted as a fail; every other
+    species gates its adjudicated cell exactly as before. One EYE-PROBE line
+    per sheet, then exactly one EYE-FLEET summary line ('fail' counts only
+    FAIL verdicts), and a fleet snapshot JSON (per species: head_on_cell used
+    + class 'gated'|'no-face'|'law-gap'; the GAP measurement is recorded under
+    'law_gap_verdict'). Report-only: always exits 0."""
+    import datetime
     paths = sorted(p for p in glob.glob(os.path.join(FISH, 'turn2_*_r.png'))
                    if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
     fails = []
+    results = {}
+    n_no_face = n_law_gap = 0
     for p in paths:
-        species = os.path.basename(p)[len('turn2_'):-len('.png')]
-        m = measure_cell(load_cell(p))
-        if m.get('verdict') == 'PASS':
-            print('EYE-PROBE %s PASS' % species)
+        stem = os.path.basename(p)[len('turn2_'):-len('.png')]
+        base = stem[:-len('_r')] if stem.endswith('_r') else stem
+        rec = {'sheet': os.path.basename(p)}
+        if base in NO_FACE:
+            print('EYE-PROBE %s NO-FACE (no head-on cell — yaw-arc sheet defect class)'
+                  % stem)
+            rec.update({'class': 'no-face', 'head_on_cell': None,
+                        'verdict': 'NO-FACE'})
+            n_no_face += 1
         else:
-            print('EYE-PROBE %s FAIL %s' % (species, _check_name(m)))
-            fails.append((_checks_passed(m), species))
+            cell = ADJ_HEAD_ON.get(base, HEAD_ON_CELL)
+            m = measure_cell(split_cells(p)[cell])
+            if base in LAW_GAP:
+                print('EYE-PROBE %s GAP (eye-in-band — law limitation)' % stem)
+                rec.update({'class': 'law-gap', 'head_on_cell': cell,
+                            'law_gap_verdict': m})
+                n_law_gap += 1
+            elif m.get('verdict') == 'PASS':
+                print('EYE-PROBE %s PASS' % stem)
+                rec.update({'class': 'gated', 'head_on_cell': cell,
+                            'verdict': 'PASS', 'measure': m})
+            else:
+                print('EYE-PROBE %s FAIL %s' % (stem, _check_name(m)))
+                rec.update({'class': 'gated', 'head_on_cell': cell,
+                            'verdict': 'FAIL', 'measure': m})
+                fails.append((_checks_passed(m), stem))
+        results[stem] = rec
     fails.sort(key=lambda t: (t[0], t[1]))    # fewest passing checks first, ties alpha
-    print('EYE-FLEET %d species, %d fail' % (len(paths), len(fails)))
+    print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap'
+          % (len(paths), len(fails), n_no_face, n_law_gap))
+    out = {'generated': datetime.datetime.now().isoformat(timespec='seconds'),
+           'law': {'head_on_cell': HEAD_ON_CELL, 'adj_head_on': dict(ADJ_HEAD_ON),
+                   'no_face': sorted(NO_FACE), 'law_gap': sorted(LAW_GAP),
+                   'upscale': UP, 'alpha_floor': ALPHA},
+           'summary': {'species': len(paths), 'fail': len(fails),
+                       'no_face': n_no_face, 'law_gap': n_law_gap},
+           'species': results}
+    with open(json_path, 'w') as fh:
+        json.dump(out, fh, indent=1)
     sys.exit(0)
 
 
@@ -551,7 +598,7 @@ def main():
     if A.facing_scan:
         run_facing_scan()
     if A.fleet:
-        run_fleet()
+        run_fleet(A.json)
     if A.file:
         run_file(A.file)
     if A.evidence:
