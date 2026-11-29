@@ -2215,3 +2215,44 @@ reading the registry as the single source of truth it always was.
 What remains is deliberately one thing: four numbered words — deploy 34, five
 palette picks, a floor verdict, a posture ruling — because the machine's whole
 job is that the human's part should be a sitting, not a hunt.
+
+## 18an. The night the instruments audited their auditors
+
+This night belonged to a single question asked at three levels: can the thing
+that judges be trusted? At the fleet eye gate, the strict two-bright-ring law
+looked elegant on paper and then met the queen control: the *accepted* art has
+one law-qualifying annulus per head-on cell, because the swim warp tilts the
+face. The ring-pair overlay was reverted, the queen's own eye-line law (ring
+anchor plus at least two dark segments split by bright gap) was ratified as the
+fleet law, and the controls went green in both directions — a trustworthy
+15-fail verdict followed. It lasted about an hour. Six-x crops of three knife-
+edge species showed moorish_idol convicting on the probe's own known argmax
+bug, and clown_wrasse measured in a cell that is edge-on, not head-on — the
+turn2 yaw phase is not uniform across species. Two of fifteen "fails" were the
+instrument, not the fish. The ruling now in the story: no FAIL becomes an art
+ticket until a per-species facing pre-check says the cell is really a face.
+The fleet scan that will decide that selection prints every cell for every
+species and lets the evidence, not the convention, pick the head-on frame.
+The same law caught the orchestrator twice more. FA09's flame_angel tail:
+the geometry re-trace evicted the rim rock and added nothing; the child then
+measured that the central clump is not a topological hole at all — it opens
+between the ray tips — so the hole-fill plan died at 6.6% coverage before a
+line of production code. The targeted rock repaint that replaced it moved the
+mean orange but still rendered a pale tan blob, because the membrane itself is
+rock-tinted and had been *protected* by the ray criterion: the classifier could
+not separate Centropyge fin texture from rock at cell scale, the same
+single-species-calibration trap the eye probe fell into by other means. The
+story's flat-fill-the-whole-fin rung, masked by the approved anatomical
+polygon, is the current attempt; a stop-and-report gate stands behind it.
+And the night's own incident: a candidate bake into gitignored `out/` appended
+a row to the *tracked* provenance table, which `manifest_build` reads to attest
+the shipped species — so un-promoted art briefly became, on paper, shipped art,
+and the standing asset-manifest gate went red at HEAD. The first fix then raced
+the still-baking sibling and re-committed the poison; the real fix scrubbed
+the exact clean state after diffing HEAD against pre-candidate provenance and
+proving the only delta was one candidate row. Law added: candidate bakes carry
+`--no-provenance`; provenance and manifest move only at the gated promotion
+step, when shipped bytes actually change.
+Meanwhile the soak recorder said nothing interesting all night, which is the
+highest praise a rig can get: 201 samples, zero gaps, zero errors, thirty-five
+frames per second at night phase, still running when this section was written.
