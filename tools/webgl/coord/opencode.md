@@ -419,3 +419,9 @@
   own 206 server (probe srv.py does, verified). Design ruling: fetcher =
   transport-injected core (pure logic, sim-tested via a sim-API transport) +
   device-API transport (device-witness later); chunked Range loop, not async.
+- LIB-02-S1 reviewed & COMMITTED (`191e40b`): child's pure-BS SHA-256 — I
+  re-ran the harness independently (`SHA256-BRS PASS (27 vectors)`, 27.7 s),
+  read the module (signed-int32 wrap representation, every engine quirk pinned
+  in comments incl. two NEW ones: `rem` reserved, shift-saturate bypass). S2
+  dispatched to the same child session with the transport-injection design
+  locked by my urlprobe facts (brief /tmp/opencode/brief-lib02-s2.md).
