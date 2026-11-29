@@ -407,3 +407,15 @@
   rather than editing the fixture — decomposition law working as designed.
   (This entry is a re-append: the same text failed to land in the ad057b8
   chain's heredoc, caught by grep, no content lost.)
+- LIB-02-S2 feasibility probe (orchestrator, /tmp/opencode/urlprobe/): brs-node
+  2.7.3 roUrlTransfer surface MEASURED, one call per process: WORKS in sim —
+  sync GetToString (real HTTP, returns body), GetToFile incl. cachefs:/ target
+  (returns 200 status), GetURL, SetPort, roMessagePort; MISSING/DIVERGENT —
+  GetToByteArray & AsyncGetToByteArray (UNK_FUNC), AsyncGetToString exists but
+  takes ZERO args in sim vs requestID on device, AddHeader takes 2 args
+  (name,value) in sim vs single "Name: value" string on device,
+  GetRangeAsyncGetToString UNK_FUNC, SetCertificate UNK_FUNC. Also: python
+  http.server ignores Range (returns 200 whole file) — sim harness must ship its
+  own 206 server (probe srv.py does, verified). Design ruling: fetcher =
+  transport-injected core (pure logic, sim-tested via a sim-API transport) +
+  device-API transport (device-witness later); chunked Range loop, not async.
