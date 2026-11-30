@@ -3,6 +3,46 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## ⏸ PAUSED 2026-11-30 ~10:20 for a hardware power cycle (orchestrator A duty)
+
+**Nothing of mine was mid-run at the stop** — no gate, bake, soak or recorder in
+flight; the only processes were the two servers (`serve.py 8091`, `shot_server.py
+8082`), which die with the box. On boot: `cd ~/mellys-aquarium && git log --oneline -1`
+should read `0b497c7` or later, and `git status --short | wc -l` should be **55** —
+that count IS the staged-but-uncommitted F12 promotion, so a different number means
+the tree moved while the box was down.
+
+**Pushed to `origin/main` (publish only, never a deploy):** `9970e9f` derived
+swim-cell law + `0b497c7` V-40 split and the corrected disc-ratio.
+
+**The 55 dirty files are the F12 promotion and stay uncommitted on purpose** — they
+are gated on one word. Contents: 48 promoted 12-cell swim sheets in `images/fish/`,
+`fishFrames()` 24→12 in `source/fish_catalog.brs`, `manifest` `build_version=45`,
+rebuilt `dist/aquarium.zip` (13.3 MB) + `tools/sim/web/aquarium.zip`, and the byte-derived
+tables (`tools/fish-3d/fish_manifest.json`, `facing_calibration.json` re-keyed to the
+12-cell shas, gate JSONs). Candidate source lives in gitignored `tmp/diet_f12/`; the
+A/B digest in gitignored `tools/webgl/shots/F12-LM/digest.txt` (served, not tracked).
+
+**To finish on boot, in order:**
+1. Get the **VERIFY-40** word (re-anchor the landmark pool/TOL law / waive the
+   yellow_tang signature / book art debt) — this is the ONLY thing holding the commit.
+   Not the eye; see card `landmark-pool-40`.
+2. On a waiver: add the matcher line to the fish_gate harness (mechanical, V-33
+   pattern), then `git add` the 55 paths, commit, `git push origin main`.
+3. Re-run `tools/check_all.py --full` to confirm 26/1 → 27/0 (or 26/1 with the waiver
+   recorded). Sole expected red before the word: `fish-gate` landmarks(yellow_tang).
+4. Build 45 remains **UNDEPLOYED** — it needs its own deploy word.
+
+**Words outstanding (all four, hub: http://192.168.1.49:8094/):** V-40 (gates the F12
+commit) · V-37 (eye anatomy, its own clock) · V-39 (spotfin accept / re-key / anchor) ·
+FA-V32 (`fa09-tail-32` promote-vs-close) · plus the build-45 deploy word.
+
+**Re-dispatch after boot:** the slot-B lane (`frames_law_selftest.py` + `check_all.py`
+row, brief sent to `lemonade/Qwen3.8-27B-GGUF`) had written NOTHING before the stop —
+`/home/josh/aquarium-B` is clean at `4457c90`. Either re-send the brief or `git worktree
+remove /home/josh/aquarium-B` and re-create it off the new `main` (the brief's base
+commit was amended away, so the worktree base is now orphaned).
+
 ## Status snapshot — 2026-11-29 late night (orchestrator A duty, standing goal)
 
 - **DEVICE: v0.25.44 DEPLOYED + WITNESSED** (human deploy word): md5
