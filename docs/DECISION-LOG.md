@@ -6918,8 +6918,12 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   printed a line. Run by hand on the same bytes it boots: `[aquarium] v0.25.45 start screen=1280x720`,
   sun, shadows, shafts. A production zip has no `sim_entry.brs`, so its "No entry point" witness is the
   expected reading for that artifact and NOT the stage's input - checked and set aside.
-- **So**: sole real red stays `fish-gate` landmarks(yellow_tang) = **VERIFY-40**. `brs-sim` is being
-  re-run with `--timeout 150` for the record; result appended to this entry when it lands.
+- **So**: sole real red stays `fish-gate` landmarks(yellow_tang) = **VERIFY-40**.
+- **CONFIRMED by re-run** (`tmp/logs/check-all-post-powercycle-2.log`, `--full --timeout 150`):
+  **28 pass / 1 fail**, `brs-sim PASS 45.5s  booted=True crashed=False`, and the new law rows green in
+  the full suite (`bake-contract PASS`, `frames-law-selftest PASS`). The one red is `fish-gate 125.0s` -
+  the gated landmark signature. The router outage is fully accounted for: the same stage that captured
+  nothing while offline booted the channel at its natural pace once the network returned.
 - **Tooling**: the `brs-sim` stage now prints the offline class on an empty capture (npx/registry stall,
   how to prove the channel is fine) - **diagnostic only, the gate still fails**, because a silent stage
   is never a pass. `2daa8fd` pushed once the router returned.
