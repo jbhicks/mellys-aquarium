@@ -6697,3 +6697,20 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   eye_readability_gate.json); (2) waive with cand2 under an exact-signature waiver
   (V-33 pattern) + fleet legend pass; (3) catalogue as per-species debt. Gate-law
   change = human call (AGENTS.md); two-strike cap spent — only the verdict moves.
+
+## 2026-11-29 — VERIFY-38 opened: F12 frame diet measured — lossless even-cell selection halves swim art; gait verdict + combo choice is the human act
+
+- **Lane.** V-30 (CUT ART BYTES TO FIT, law stands) next slice: measured diet MENU
+  before touching a byte. `tools/webgl/pilot/diet_menu.py` computes per-species
+  loaded MiB (3.7384x engine law) from shipped bytes and prices the levers:
+  fleet 71.30 MiB; F12 fleet-wide 41.38 (still ≥ trigger); F12+swim-only W0.87
+  fleet-wide 34.10 FITS the 37 sweep target; W0.87-only 53.96 (not enough).
+- **The lever that needed no re-film:** F12 = keep even-index swim cells. The
+  candidate IS shipped cell bytes — `diet_f12_witness.py` assembles all 24 species
+  and asserts PNG round-trip byte-exactness; swim art 59.82 → 29.93 MiB measured
+  (digest in shots/DIET-F12/). The only open cost is gait smoothness (pacing floor:
+  ~15 of 24 poses reach the screen at the measured 33.1 fps), which is an art-quality
+  verdict — hence VERIFY V-38 with the moorish 24f-vs-12f same-cadence GIF.
+- **What:** hub card `diet-f12-38` + VERIFY V-38 (open) + APPROVALS row 44;
+  evidence shots/DIET-F12/ (gait GIF, fleet-cells.png, digests; 24 per-species GIFs
+  on disk gitignored). Paths: fund combo / F12-first / reject. No bytes promoted.
