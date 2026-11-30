@@ -25,12 +25,55 @@ LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     "roku03-soak-v0.25.43-20261129b.log")
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
 STATS = re.compile(r"\[aquarium\] stats t=(\d+)s")
+_LOCK = None
+
+def _single_instance():
+    """Refuse to start a second recorder (2026-11-29 incident: an accidental
+    extra launch - the device console serves ONE client, so the newcomer's
+    backlog replay kicked the live session's connection and muddled the log).
+    flock on a sidecar; the handle lives for the process lifetime."""
+    global _LOCK
+    import fcntl
+    _LOCK = open(LOG + ".lock", "w")
+    try:
+        fcntl.flock(_LOCK, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("another soak recorder holds the lock; not starting a second one")
 
 def stamp():
     return time.strftime("%F %T")
 
+def _dedupe_and_seed():
+    """Bookkeeping at start (we hold the flock, so we are the only writer):
+    drop duplicate `stats t=` lines (keep first), and return the max t= already
+    in the log so the freshness law seeds from history - without this a restart
+    labels the device's backlog replay as LIVE (measured 2026-11-29: sessions
+    re-sent up to 6 samples each). Rewrites IN PLACE (same inode, no fd
+    orphaning)."""
+    try:
+        lines = open(LOG).readlines()
+    except OSError:
+        return -1
+    seen, kept, max_t, dropped = set(), [], -1, 0
+    for l in lines:
+        m = STATS.search(l)
+        if m:
+            t = int(m.group(1))
+            max_t = max(max_t, t)
+            if t in seen:
+                dropped += 1
+                continue
+            seen.add(t)
+        kept.append(l)
+    if dropped:
+        with open(LOG, "r+") as f:
+            f.writelines(kept)
+            f.truncate()
+    return max_t
+
 def main():
-    max_t, lines_seen, stats_seen = -1, 0, 0
+    _single_instance()
+    max_t, lines_seen, stats_seen = _dedupe_and_seed(), 0, 0
     last_stats_wall = 0.0
     with open(LOG, "a") as f:
         f.write("%s SOAK START pid=%d target=%s:%d\n" % (stamp(), __import__("os").getpid(), IP, PORT))
