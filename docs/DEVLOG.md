@@ -2385,3 +2385,38 @@ Evening slices, all UNDEPLOYED, no fish or scenery bytes touched.
 The tank on the TV is unchanged; the studio and the rig got smarter. The standing
 verdict queue is seven deep, each with measured evidence and clickable frames -
 the round's work is now honestly the human's.
+
+## 18aq. The verdict round: seven words, a compiler wall, and the fleet goes tiered
+
+- **All seven open verdicts signed** in one queue walk (V-29..V-35, table in
+  CURRENT-STATE; DECISION-LOG carries each dated word). The V-33 waiver landed
+  same-commit with the word (expected-reds table law): exact con-0.54/keep-127%
+  signature in `fish_gate.py` + `promote.py`; fleet fish_gate ALL GREEN with
+  both pigment reds EXCUSED on their signatures.
+- **V-35 closed by measurement, not code**: the shadow half was ALREADY
+  redesigned on 2026-11-24 (two-component dark-AND-grain-free model, the
+  report's menu predates its own implementation). Current shipped bytes:
+  C3 PASS — pool 0.963, shadow PASS (hb 0.309, 0 orphans); selftest 17/17.
+  The V-35 card had been describing the 11-23 state; instruments audit their
+  auditors.
+- **v0.25.44 DEPLOYED (human word 2026-11-29)**: REEF-04 snow clause (V-31) +
+  ROKU-YC1 yaw-cap + LIB-02-S3b flag-off spike. First install attempt was
+  REFUSED BY THE DEVICE: `lib_dev_transport.brs` carried the channel's only
+  top-level executable statement (`libDevN = 0`) — brs-node parses it, the
+  OS 16.0.4 screensaver compiler does not (cascading Void-return syntax
+  errors, reported lines 2 off). Fix: state hangs off `GetGlobalObj()` inside
+  the function; a repo-wide sweep proved it was the sole violation. Second
+  install: md5 2b998ad6 MATCH, boot line `[aquarium] v0.25.44 start` at
+  21:08:07 on the live console, art/cleaner/creatures boot lines, 0 error
+  lines, soak recorder attached and advancing.
+- **Registry integrity caught a real drift** the same round: the fleet-sweep
+  window (14:10) overwrote five registered yellow-turn2 negatives under their
+  canonical ids in `shots/` while `film_registry.json` kept the old hashes —
+  `v1_parity` printed `hash drift` exactly as designed. Restored from the
+  byte-identical `shots/tang/S2b/negs/` copies; ALL PASS (13 species, control
+  rejected). Lesson: report-only probes must write ONLY to tmp/; anything under
+  a registered id is provenance.
+- **Fleet tiering (human directive)**: very simple -> MiMo (omarchlappy),
+  more complex -> Qwen3.6-35B (lemonade). First dispatches: MiMo a 3-command
+  no-judgment clerk task; lemonade a pre-solved-rules byte-diet script for the
+  V-30 lane. Results + capability findings recorded below as they land.
