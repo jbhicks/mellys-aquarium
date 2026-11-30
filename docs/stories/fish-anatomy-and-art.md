@@ -1046,6 +1046,16 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       nuisance — REGISTERED 2026-11-29 as VERIFY-34 (card ring-eyegap-34,
       evidence shots/RINGSURV/ring_survival_stations.png): fund the eye-gap
       art lane, accept the held defects as permanent, or reformulate the law.
+      FLEET SWEEP 2026-11-29 (`pilot/film_scale_sweep.py`, report-only, evidence
+      `pilot/film_scale_sweep.json`): the exoneration generalizes — the gate law
+      run at native film resolution on the sampled master frames of EVERY
+      held-defect species with a master on disk (anthias, convict_tang,
+      ornate_butterfly, parrotfish, stripebelly_puffer, yellow_tang) FAILS 6/6
+      frames each, same verdict class as the shipped cells across a ~10x
+      resolution gap (hawaiian_sergeant/garibaldi/mandarin: no master, honest
+      skips; humuhumu's swim master is pose-dependent 3/6, its head-on film
+      negative fails fused band per the scout). Source-level failure is
+      fleet-wide; sweep evidence wired into the V-34 card.
 
 ### Task 1 recalibration — three law bugs fixed, queen verified on the eye (measured 2026-11-28)
 
