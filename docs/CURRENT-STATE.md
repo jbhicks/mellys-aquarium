@@ -145,9 +145,17 @@
   modal 16-set roster artTotal = 49.0 MiB incl the legacy `turn_` class; measured
   combo fraction x0.439 -> ~21.5 MiB = zero-eviction margin. Build 45 (V-36 sweep)
   packaged-ready, needs its own deploy word.
-- **MORNING RUNBOOK:** (1) `grep ALARM tmp/logs/soak-watchdog-20261129.log` (empty =
-  clean night); (2) `.venv/bin/python tools/sim/roku03_soak_digest.py tmp/logs/roku03-soak-*.log`
-  for the official ROKU-03 numbers -> fold into the V-30/V-38 cards + DECISION-LOG;
+- **MORNING RUNBOOK:** (0) stop the soak deliberately: `kill` the
+  `roku03_soak_recorder.py` pid (it never ends on its own; the digest's final
+  span is its last flush); a `DONE` line in the watchdog log ~08:13 is its own
+  window closing - NORMAL, not a stall; (1) `grep ALARM
+  tmp/logs/soak-watchdog-20261129.log` (empty = clean night); (2)
+  `.venv/bin/python tools/sim/roku03_soak_digest.py tmp/logs/roku03-soak-*.log`
+  for the official ROKU-03 numbers -> fold into the V-30/V-38 cards +
+  DECISION-LOG. READING THE DIGEST HONESTLY: LIVE stats froze at the 21:08
+  v0.25.44 reboot (console serves one client; uptime span reads 0..27495 s) -
+  freshness since then is proven by ADVANCING t= REPLAY + BOOT lines, and the
+  night's zero-error count covers the whole log either way;
   (3) fleet legend is current (no shipped bytes changed all day — candidates live in
   tmp/diet_f12/, tmp/diet_w087/, both gitignored).
 - **Lanes closed by measurement tonight:** FA09b (bake preserves the fan, x0.95/1.07);
