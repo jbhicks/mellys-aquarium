@@ -6732,3 +6732,24 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Also witnessed tonight:** the F12 CANDIDATE tree (24 species 12-cell sheets +
   fishFrames()=12 + art table regenerated from candidate bytes: 23/23 rows satisfy
   fw*12 == sheet width, zero TABLE/BYTES conflicts) compiles clean in the sim engine.
+
+## 2026-11-29 — VERIFY-35 lane CLOSED BY MEASUREMENT (late-night correction round): the GO REDESIGN was already shipped 2026-11-24; the card was stale at signing
+
+- **What the verdict said vs what the code says.** V-35 was signed today (queue walk) as
+  GO REDESIGN from the Finding-2 menu. Before dispatching any implementation slice, the
+  live probe was run first — and the redesign it asked for ALREADY LANDED 2026-11-24 in
+  `c68343c` ("C3 shadow half gets a real verdict (parked item resolved): grain-free-cluster
+  conviction law, negative-control-proven"), the grounded-component + shade-tolerant hybrid
+  of the approved menu. The probe's own calibration comment records the orchestrator go and
+  the supersession of the parking; the hub card had not been updated since.
+- **Live witness (shipped bytes, 2026-11-29 night).** C3 PASS: pool 0.963 PASS, shadow
+  hb 0.309 PASS, 0 convicted components (34,027 strong-shadow px over 25 components; the
+  old law's 12-component population incl. the 5 grounded contact skirts is correctly legal).
+  `--selftest` exit 0: composed PASS on all laws, collage C3 FAIL, blob C3 shadow FAIL with
+  pool clean (1 orphan component, hb 0.425) — the controls still convict ungrounded dark
+  mass, so the redesign did not blinder the instrument. `check_all --full` 27/0 the same
+  evening including the reef-density stage; fish_gate ALL GREEN.
+- **What:** closure banner paragraph on hub card `c3-shadow-35` + APPROVALS row 41 CLOSED
+  append. No bytes changed, no code to write — the honest close of a verdict whose work was
+  done five days before the word arrived. Lesson folded: before implementing a signed
+  verdict, re-run its acceptance commands FIRST — gates can move under card text.
