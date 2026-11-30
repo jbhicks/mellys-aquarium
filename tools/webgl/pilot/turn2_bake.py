@@ -30,6 +30,9 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+from frames_law import runtime_frames       # V-38: the swim cell count IS fishFrames()
+
+SWIM_FRAMES = runtime_frames()
 from pilot_bake import aces_then_srgb, downscale, shade_ink   # noqa: E402
 
 SHOTS = os.path.join(HERE, '..', 'shots')
@@ -136,7 +139,7 @@ def main():
         # cell (artJobStep b=0 => bm=src, no scaling), so the turn cell MUST
         # equal the production swim cell exactly, or the region swap makes the
         # fish jump. Read it from the shipped bytes, not the studio report.
-        cell_w = swim.width // 24
+        cell_w = swim.width // SWIM_FRAMES   # V-38: the runtime cell, never a literal 24
         cell_h = swim.height
         sw_box = rep[stem]['union_bbox']
         scale0 = cell_w / (sw_box[2] - sw_box[0])
@@ -228,7 +231,7 @@ def main():
         a = np.asarray(sheet.convert('RGBA'))
         tone_r = float(a[..., :3].mean(2)[a[..., 3] > 8].mean())
         sc = np.asarray(swim.convert('RGBA'))
-        cw24 = swim.width // 24
+        cw24 = swim.width // SWIM_FRAMES
         sm = sc[:, 0:cw24]
         tone_s = float(sm[..., :3].mean(2)[sm[..., 3] > 8].mean())
         # second-half validity, byte-exact law: L cell k IS mirror(R cell k)

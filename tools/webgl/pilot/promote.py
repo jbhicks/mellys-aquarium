@@ -59,6 +59,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 FISH = os.path.join(ROOT, 'images', 'fish')
 EVID = os.path.join(HERE, 'promote_evidence')
 sys.path.insert(0, HERE)
+from frames_law import runtime_frames       # V-38: the swim cell count IS fishFrames()
+
+SWIM_FRAMES = runtime_frames()
 
 
 def sha(p):
@@ -67,13 +70,13 @@ def sha(p):
 
 def cell_of(path):
     w, h = Image.open(path).size
-    n = 24 if w % 24 == 0 else 12
+    n = SWIM_FRAMES      # V-38: 1320 % 24 == 0 - the old ternary read half-cells
     return w // n, h, n
 
 
 def mirror_conventions(r, l):
     """(percell_diff, wholeflip_diff) mismatch px under the two laws."""
-    n = 24 if r.shape[1] % 24 == 0 else 12
+    n = SWIM_FRAMES      # V-38: same law as cell_of
     cw = r.shape[1] // n
     percell = sum(int((l[:, i * cw:(i + 1) * cw] != np.fliplr(r[:, i * cw:(i + 1) * cw]))
                       .any(axis=2).sum()) for i in range(n))

@@ -6870,3 +6870,39 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   one-line gate-law word and has no art consequence. V-37 stays open on its own clock.
 - **Evidence:** `tools/webgl/shots/F12-LM/digest.txt` (24-species A/B: every landmark class under the 24-cell
   law on the pre-diet bytes vs the runtime law on the shipped bytes; max fleet shift 0.05, mixed sign).
+
+## 2026-11-30 — power cycle survived; the last FIVE literal-24 sites were in the bake/promotion path itself
+
+- **Resume check ran as written** (the PAUSED block in `docs/CURRENT-STATE.md`): `main` at `6fc80c3`,
+  pushed, `git status --short | wc -l` = **55** - the gated F12 promotion is intact and still
+  uncommitted, because the VERIFY-40 word did not arrive while the box was down. Two "cancelled"
+  watchers surfaced from the restart; both were MY 11-29 16:10/16:47 runs (logs complete), so no
+  concurrent agent and no half-written artifact.
+- **Servers restored** from this tree: hub `:8094`, slot-A page `:8091`, shot sink `:8082`. Note for
+  the next boot: `shot_server.py` implements `do_POST` only, so a `curl` GET returns nothing - that is
+  health, not failure. `:8081` belongs to caddy/strixite, not us.
+- **Five more functional holdouts of the literal, all in the art pipeline** (the forensic one-shots
+  stay on their own lane): `bake_contract.expected_cell` (`frames=24` + silent `% 24 else 12`),
+  `promote.cell_of` / `promote.mirror_conventions`, `turn2_bake` (cell width AND its tone reference,
+  which was slicing a half-cell as "cell 0"), `fish_bob_vs_propulsion`, `fish_fin_travel_probe`. All
+  derive from `frames_law` now. Measured after the fix: `expected_cell(1320, 78) == (110, 78)` (the
+  old law returned **(55, 78)**), and `promote.mirror_conventions` on the promoted sheets reports
+  per-cell mismatch **0** vs whole-flip 71,122 / 24,230 - under the old literal it compared 24
+  half-cells, so the promotion tool would have mis-attested the F12 bytes it exists to certify. A
+  width that is not a whole number of runtime cells is now FATAL rather than guessed at 12.
+- **`test_bake_contract.py` had the trap written down as impossible**: its law-4 comment reads "a 12f
+  sheet whose width is also 24-divisible is inherently ambiguous - documented, never produced by this
+  pipeline". The diet shipped exactly that (12 x 110 = 1320). Historical 24f fixtures now pass
+  `frames=24` explicitly (they are history, not the contract), and the 12 x 110 case is a POSITIVE
+  control. It was also **never wired into `check_all`** - which is precisely why it rotted; it is
+  row `bake-contract` now.
+- **`frames_law_selftest.py` added** (the lane I had dispatched to z13: the restart took the child, and
+  it had written nothing). Six control groups: the parser follows an arbitrary `fishFrames()` value; a
+  catalog without the law is fatal; the import-time constant equals a fresh read of the shipped
+  catalog; all **15** gate-path slicers import the shared law; exactly one file may hold the
+  `fishFrames()` regex; and no gate-path file may contain `% 24 == 0 else 12` or `// 24` on a code
+  line. **Teeth demonstrated**: re-introducing `1320 // 24` in `sheet_holes_probe.py` failed control F
+  naming file and line with exit 1, and the revert restored green. Wired as row `frames-law-selftest`;
+  quick suite **21/21**.
+- **Reversal:** every change is law-plumbing on tools; reverting them returns each tool to its old
+  literal. No bytes, no manifest, no package moved in this round.

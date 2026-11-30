@@ -71,6 +71,13 @@ QUICK = [
     # fixture records an OPEN defect, so a hard gate would redden the suite before the
     # human verdict on V-30 (a)-(d). The selftest asserts the gate still fails as recorded.
     ("species-eviction-selftest", [PY, "tools/webgl/pilot/species_eviction_gate_selftest.py"], 120),
+    # LAW FIX 2026-11-30: this regression has existed since the v0.25.25 round but was
+    # never wired into the suite, so the stale-report cell law rotted silently through the
+    # F12 frame diet (it asserted a 12x110-cell sheet could not exist; it now ships).
+    ("bake-contract", [PY, "tools/webgl/pilot/test_bake_contract.py"], 60),
+    # The F12 diet exposed the same literal-24 in 11 tools; this locks the single derived law.
+    # Negative control demonstrated 2026-11-30: a re-introduced `// 24` names file and line.
+    ("frames-law-selftest", [PY, "tools/webgl/pilot/frames_law_selftest.py"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

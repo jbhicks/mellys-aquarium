@@ -21,6 +21,10 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      '..', '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from frames_law import runtime_frames    # V-38: ONE copy of the cell-count law
+
+SWIM_FRAMES = runtime_frames()
 
 
 def p2p(series):
@@ -38,10 +42,10 @@ def dft_amp(series):
 def cells(path):
     im = np.asarray(Image.open(path).convert('RGBA'))
     W = im.shape[1]
-    n = 24 if W % 24 == 0 else 12
+    n = SWIM_FRAMES      # V-38: the runtime cell count, never a 24/12 guess
     cw = W // n
     out = []
-    for i in range(n if n == 24 else 12):  # the 24-frame contract; 12f legacy folded
+    for i in range(n):
         c = im[:, i * cw:(i + 1) * cw]
         out.append(c[..., 3] > 40)
     return out, cw, n

@@ -3,45 +3,27 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
-## ⏸ PAUSED 2026-11-30 ~10:20 for a hardware power cycle (orchestrator A duty)
+## ▶ RESUMED 2026-11-30 (orchestrator A duty, post power cycle)
 
-**Nothing of mine was mid-run at the stop** — no gate, bake, soak or recorder in
-flight; the only processes were the two servers (`serve.py 8091`, `shot_server.py
-8082`), which die with the box. On boot: `cd ~/mellys-aquarium && git log --oneline -1`
-should read `0b497c7` or later, and `git status --short | wc -l` should be **55** —
-that count IS the staged-but-uncommitted F12 promotion, so a different number means
-the tree moved while the box was down.
-
-**Pushed to `origin/main` (publish only, never a deploy):** `9970e9f` derived
-swim-cell law + `0b497c7` V-40 split and the corrected disc-ratio.
-
-**The 55 dirty files are the F12 promotion and stay uncommitted on purpose** — they
-are gated on one word. Contents: 48 promoted 12-cell swim sheets in `images/fish/`,
-`fishFrames()` 24→12 in `source/fish_catalog.brs`, `manifest` `build_version=45`,
-rebuilt `dist/aquarium.zip` (13.3 MB) + `tools/sim/web/aquarium.zip`, and the byte-derived
-tables (`tools/fish-3d/fish_manifest.json`, `facing_calibration.json` re-keyed to the
-12-cell shas, gate JSONs). Candidate source lives in gitignored `tmp/diet_f12/`; the
-A/B digest in gitignored `tools/webgl/shots/F12-LM/digest.txt` (served, not tracked).
-
-**To finish on boot, in order:**
-1. Get the **VERIFY-40** word (re-anchor the landmark pool/TOL law / waive the
-   yellow_tang signature / book art debt) — this is the ONLY thing holding the commit.
-   Not the eye; see card `landmark-pool-40`.
-2. On a waiver: add the matcher line to the fish_gate harness (mechanical, V-33
-   pattern), then `git add` the 55 paths, commit, `git push origin main`.
-3. Re-run `tools/check_all.py --full` to confirm 26/1 → 27/0 (or 26/1 with the waiver
-   recorded). Sole expected red before the word: `fish-gate` landmarks(yellow_tang).
-4. Build 45 remains **UNDEPLOYED** — it needs its own deploy word.
-
-**Words outstanding (all four, hub: http://192.168.1.49:8094/):** V-40 (gates the F12
-commit) · V-37 (eye anatomy, its own clock) · V-39 (spotfin accept / re-key / anchor) ·
-FA-V32 (`fa09-tail-32` promote-vs-close) · plus the build-45 deploy word.
-
-**Re-dispatch after boot:** the slot-B lane (`frames_law_selftest.py` + `check_all.py`
-row, brief sent to `lemonade/Qwen3.8-27B-GGUF`) had written NOTHING before the stop —
-`/home/josh/aquarium-B` is clean at `4457c90`. Either re-send the brief or `git worktree
-remove /home/josh/aquarium-B` and re-create it off the new `main` (the brief's base
-commit was amended away, so the worktree base is now orphaned).
+- **Boot check passed**: `main` was at `6fc80c3` + pushed, `git status --short | wc -l` = **55**, which IS
+  the gated F12 promotion (48 12-cell sheets, `fishFrames()` 24→12, `build_version=45`, rebuilt
+  13.3 MB zip, byte-derived tables). Still uncommitted ON PURPOSE: no **VERIFY-40** word yet.
+- **Round 3 committed** (`9fb3971`): the last five literal-24 sites were functional and in the
+  bake/promotion path (`bake_contract`, `promote`, `turn2_bake`, two probes); `test_bake_contract`
+  rewritten + wired; NEW `frames_law_selftest.py` wired (quick suite 21/21, negative control
+  demonstrated). 21 consumers of the swim-cell law now derive it from one module.
+- **`9fb3971` is NOT PUSHED** — the push died mid-round: gateway `192.168.1.1` unreachable, DNS
+  failing, i.e. the ROUTER was still down after the cycle (that also, and only, explains the
+  "z13 unreachable" reading — the bedroom box's state is unknown, not confirmed off). FIRST ACT ON
+  A HEALTHY NETWORK: `git push origin main`, then re-probe `curl -m 6 http://192.168.1.196:13305/api/v1/models`
+  (the runbook records an IP drift `.195 -> .196` once before).
+- **Servers running from this tree**: hub `:8094`, slot A page `:8091`, shot sink `:8082` (POST-only —
+  a GET returns nothing, that is health). `:8081` is caddy/strixite, not ours.
+- **Queued, nothing else in flight**: the slot-B prose-law lane (16 present-tense "24-frame" sentences
+  in `pilot/GATES.md`, `docs/ROADMAP.md`, four stories) waits on the z13 endpoint — see the `[~B]`
+  QUEUED row in `coord/BOARD.md`.
+- **Words outstanding**: **V-40** (gates the F12 commit + push) · V-37 (eye anatomy) · V-39 (spotfin) ·
+  FA-V32 (`fa09-tail-32`) · and build-45's deploy word. Build 45 stays UNDEPLOYED.
 
 ## Status snapshot — 2026-11-29 late night (orchestrator A duty, standing goal)
 

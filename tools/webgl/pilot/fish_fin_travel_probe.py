@@ -15,18 +15,23 @@ usage: fish_fin_travel_probe.py
 """
 import glob
 import os
+import sys
 
 import numpy as np
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      '..', '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from frames_law import runtime_frames    # V-38: ONE copy of the cell-count law
+
+SWIM_FRAMES = runtime_frames()
 
 
 def measure(path):
     im = np.asarray(Image.open(path).convert('RGBA'))
     W = im.shape[1]
-    n = 24 if W % 24 == 0 else 12
+    n = SWIM_FRAMES      # V-38: the runtime cell count, never a 24/12 guess
     cw = W // n
     d_pp, t_pp = [], []
     for i in range(n):
