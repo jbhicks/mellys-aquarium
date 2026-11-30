@@ -53,7 +53,7 @@ def make_fault(src, dst, zone, mode):
     the orchestrator named: a band at 50% thinning must stay readable).
     Returns total ink px removed across frames."""
     im = Image.open(src).convert('RGBA')
-    n = 24
+    n = G.FISH_FRAMES   # V-38 contract: inject into the REAL runtime cells (fishFrames law)
     cw, H = im.width // n, im.height
     out = im.copy()
     removed = 0
@@ -138,8 +138,8 @@ def main(scratch):
         d = os.path.join(scratch, 'band_paled_' + stem)
         rem = make_fault(os.path.join(G.FISH, stem + '_r.png'),
                          os.path.join(d, stem + '_r.png'), 'BAND', 'pale')
-        print('\n[band-paled %s] lifted %d ink px across 24 frames' % (stem, rem))
-        expect(rem >= 24 * 8, '%s fault actually moved real band ink' % stem)
+        print('\n[band-paled %s] lifted %d ink px across %d frames' % (stem, rem, G.FISH_FRAMES))
+        expect(rem >= G.FISH_FRAMES * 8, '%s fault actually moved real band ink' % stem)
         _, v, dd, _ = L.run(stem, d)
         print('  landmarks -> %s | %s' % (v, dd))
         cr = class_rows(dd)
@@ -191,8 +191,8 @@ def main(scratch):
         d = os.path.join(scratch, 'blotch_erased_' + stem)
         rem = make_fault(os.path.join(G.FISH, stem + '_r.png'),
                          os.path.join(d, stem + '_r.png'), 'REAR', 'erase')
-        print('\n[blotch-erased %s] painted out %d ink px across 24 frames' % (stem, rem))
-        expect(rem >= 24 * 5, '%s fault actually moved real rear ink' % stem)
+        print('\n[blotch-erased %s] painted out %d ink px across %d frames' % (stem, rem, G.FISH_FRAMES))
+        expect(rem >= G.FISH_FRAMES * 5, '%s fault actually moved real rear ink' % stem)
         _, v, dd, _ = L.run(stem, d)
         print('  landmarks -> %s | %s' % (v, dd))
         cr = class_rows(dd)

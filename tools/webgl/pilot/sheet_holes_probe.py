@@ -2,7 +2,7 @@
 (stage 7c). Every catalog swim/turn sheet checked as the shipping artifact -
 the file the viewer actually composites - not only the studio J render.
 
-For each cell (24 swim / 3 turn) of every *_r.png:
+For each cell (fishFrames() swim / 3 turn) of every *_r.png:
   - ENCLOSED BACKGROUND HOLES: alpha<=8 pixels unreachable from the cell border
     (background flood). These are exactly the pixels through which the viewer
     sees the tank: torn shells, culled-membrane slivers, bake cracks.
@@ -49,6 +49,13 @@ from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+
+# V-38 promotion contract: swim cell count is the runtime law itself. A literal 24
+# silently sliced a 12-cell sheet as 24 half-cells (1320 % 24 == 0) - never again.
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+from frames_law import runtime_frames
+
+FISH_FRAMES = runtime_frames()
 FISH = os.path.join(ROOT, 'images', 'fish')
 DUST_MAX_PX = 64
 EDGE_CONTACT_MAX = 40   # px of opaque art on a cell border (graze tolerance)
@@ -84,7 +91,7 @@ def cells_of(path):
     else:
         a = np.asarray(im)
     al = a[..., 3]
-    nf = 24 if W % 24 == 0 and W // 24 >= 40 else (3 if W % 3 == 0 else None)
+    nf = FISH_FRAMES if W % FISH_FRAMES == 0 and W // FISH_FRAMES >= 40 else (3 if W % 3 == 0 else None)
     if nf is None:
         raise SystemExit('%s: cannot divide into cells (%dx%d)' % (path, W, H))
     return al, nf

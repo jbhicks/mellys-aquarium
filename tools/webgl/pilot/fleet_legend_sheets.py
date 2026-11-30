@@ -4,7 +4,7 @@ AGENTS.md legend law). The studio legend (fleet_legend.py) covers the GLB
 fleet's J-render frames; direct-2D photo-route species have no studio body, so
 their legend rows can only come from the shipped sheets themselves. To keep ONE
 sheet judging the whole roster, this legend draws every catalog species (plus
-the cleaner) from sheet bytes only: same cruise frame (cell 6, phase ~0.25),
+the cleaner) from sheet bytes only: same cruise frame (phase 0.25, cell = round(0.25*n)),
 both facings, aspect-preserving display boxes on a neutral background, accurate
 labels. Review artifact: keep OUTSIDE git (shots/ is git-ignored).
 
@@ -17,11 +17,21 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+from frames_law import runtime_frames    # V-38: the swim cell count IS fishFrames()
+
+SWIM_FRAMES = runtime_frames()
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 FISH = os.path.join(ROOT, 'images', 'fish')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     ROOT, 'tools', 'webgl', 'shots', 'LEGEND-sheets.png')
-CELL = 6           # one representative cruise frame, same phase law as the turn2 legend
+PHASE = 0.25         # one representative cruise frame, same phase law as the turn2 legend
+# V-38 promotion contract: the phase, not the index, is the law - a literal cell 6
+# reads 0.25 on a 24f sheet but 0.5 on a 12f one.
+
+
+def cell_index(n):
+    return int(round(PHASE * n))
 BOX, PAD = 240, 10
 BG = (22, 52, 80)  # same neutral water tone as the turn2 legend
 
@@ -56,18 +66,18 @@ def main():
     w = 190 + 2 * (BOX + PAD) + PAD
     canvas = Image.new('RGB', (w, 40 + len(sp) * (BOX + PAD)), (24, 30, 44))
     d = ImageDraw.Draw(canvas)
-    d.text((198, 12), 'CRUISE cell %d, _r (faces RIGHT)' % CELL, fill=(160, 220, 255), font=small)
-    d.text((198 + BOX + PAD, 12), 'CRUISE cell %d, _l (mirror)' % CELL, fill=(160, 220, 255), font=small)
+    d.text((198, 12), 'CRUISE phase %.2f, _r (faces RIGHT)' % PHASE, fill=(160, 220, 255), font=small)
+    d.text((198 + BOX + PAD, 12), 'CRUISE phase %.2f, _l (mirror)' % PHASE, fill=(160, 220, 255), font=small)
     for i, stem in enumerate(sp):
         y = 40 + i * (BOX + PAD)
         swim = Image.open(os.path.join(FISH, stem + '_r.png')).convert('RGBA')
-        n = 24 if swim.width % 24 == 0 else 12
-        r_im = fit(cell(swim, CELL, n))
+        n = SWIM_FRAMES          # the runtime law: 1320 % 24 == 0 made a literal read half-cells
+        r_im = fit(cell(swim, cell_index(n), n))
         lw = os.path.join(FISH, stem + '_l.png')
         if os.path.exists(lw):
-            l_im = fit(cell(Image.open(lw).convert('RGBA'), CELL, n))
+            l_im = fit(cell(Image.open(lw).convert('RGBA'), cell_index(n), n))
         else:
-            l_im = fit(cell(swim, CELL, n).transpose(Image.FLIP_LEFT_RIGHT))
+            l_im = fit(cell(swim, cell_index(n), n).transpose(Image.FLIP_LEFT_RIGHT))
         canvas.paste(r_im.convert('RGB'), (198, y), r_im)
         canvas.paste(l_im.convert('RGB'), (198 + BOX + PAD, y), l_im)
         d.text((6, y + BOX // 2 - 8), stem.replace('_', ' '), fill=(210, 225, 240), font=font)

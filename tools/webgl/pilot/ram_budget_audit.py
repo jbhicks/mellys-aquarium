@@ -11,7 +11,7 @@ Depth-bucket scaling law (source/fish_catalog.brs:41-43, source/main.brs:221-253
   Multiplier = 2 * (1.00^2 + 0.76^2 + 0.54^2) = 3.7384x single-direction sheet RGBA.
 
 Turn memory law (source/main.brs:896-905, 1567):
-  Turn1 (3 frames, L/R): fw * 3 * fh * 4 * 2
+  Turn1 (3 frames, L/R): tw * 3 * th * 4 * 2
   Turn2 (5 frames, L/R): fw * 5 * fh * 4 * 2
 
 Usage:
@@ -29,7 +29,12 @@ FISH_MANIFEST = os.path.join(ROOT, "tools", "fish-3d", "fish_manifest.json")
 SCENERY_MANIFEST = os.path.join(ROOT, "images", "scenery", "manifest.json")
 CREATURES_MANIFEST = os.path.join(ROOT, "images", "creatures", "manifest.json")
 
-SWIM_FRAMES = 24
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sibling pilot modules
+# V-38 promotion contract: the swim cell count IS fishFrames(). With cell widths that
+# did not change at the F12 diet, a literal 24 counted every sheet twice over.
+from frames_law import runtime_frames
+
+SWIM_FRAMES = runtime_frames()
 ROKU_SWIM_DEPTH_MULTIPLIER = 2.0 * (1.00**2 + 0.76**2 + 0.54**2)  # 3.7384x
 
 

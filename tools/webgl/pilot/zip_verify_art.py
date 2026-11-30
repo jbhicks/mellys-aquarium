@@ -33,7 +33,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 ZIP = os.path.join(ROOT, 'tools', 'sim', 'web', 'aquarium.zip')
 FISH = os.path.join(ROOT, 'images', 'fish')
 
-FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv else 24
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sibling pilot modules (frames_law)
+# fishFrames() in source/fish_catalog.brs is the frame law (V-38 promotion);
+# --frames overrides for forensic runs on older byte sets.
+from frames_law import runtime_frames
+
+FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv else runtime_frames()
 # catalog file stems (creatureCatalog in source/main.brs); everything else in
 # images/fish is dead 6f-era flat art (opaque by design) or a visitor with its
 # own framing, so it is hash-checked but not art-gated.

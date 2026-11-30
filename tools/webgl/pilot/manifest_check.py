@@ -37,15 +37,19 @@ def main():
     # until then manifest_build rewrites cannot carry it, so it is exempted from
     # the staleness diff HERE and gate-convicted where it matters: C9 fails if
     # a rebuild dropped behaviour facts the shipped region still needs.
-    def _uncurated(section):
-        rows = on_disk.get(section)
+    def _uncurated(section, src):
+        rows = src.get(section)
         if not isinstance(rows, dict):
             return rows
         return {s: {k: v for k, v in row.items() if k != 'behavior'}
                 if isinstance(row, dict) else row for s, row in rows.items()}
+    # LAW FIX 2026-11-30 (V-38 promotion round): the exemption was applied to the
+    # ON-DISK side only, so the moment a builder carried `behavior` forward the check
+    # compared stripped disk vs unstripped fresh and cried STALE on a correct file.
+    # Both sides are now stripped; C9 remains the conviction path for dropped facts.
     for key in ('fish', 'studio_only', 'runtime_special', 'visitors', 'creatures'):
-        if _uncurated(key) != fresh.get(key):
-            diff = sorted(set(_uncurated(key) or {}) ^ set(fresh.get(key) or {})) or ['(content)']
+        if _uncurated(key, on_disk) != _uncurated(key, fresh):
+            diff = sorted(set(_uncurated(key, on_disk) or {}) ^ set(fresh.get(key, on_disk) or {})) or ['(content)']
             errs.append('C1 manifest section %r is STALE (rebuild): %s' % (key, diff))
     # C2 + C3 on the fresh build (it is the current truth if C1 passed)
     for stem, row in fresh['fish'].items():

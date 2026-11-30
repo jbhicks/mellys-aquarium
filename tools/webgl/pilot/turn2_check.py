@@ -4,7 +4,7 @@ Checks the SHIPPED bytes in images/fish/, not the bake's in-memory state:
 
   G1 5-cell contract: sheet exists (RGBA PNG) at exactly 5 x the production
      swim cell, cell re-derived from the shipped swim sheet bytes (the near
-     bucket draws swim art at native width//24 x height, so the turn cell
+     bucket draws swim art at native width//fishFrames() x height, so the turn cell
      MUST equal it or the region swap makes the fish jump).
   G2 Edge law: zero opaque pixels in the outermost row/col of the sheet, and
      every cell's content keeps >= 1 px margin inside its cell.
@@ -36,6 +36,12 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+# V-38 promotion contract: the swim cell count IS the runtime law (fishFrames()).
+# A literal 24 here half-sliced the 12-cell sheets: 44 size FAILs on untouched art.
+from frames_law import runtime_frames
+
+SWIM_FRAMES = runtime_frames()
 FISH = os.path.join(ROOT, 'images', 'fish')
 # 2026-11-19 turn2 fleet arc (DECISION-LOG): every shipped species is reviewed
 # for graded turn art; G7 now guards against art OUTSIDE this set (the leak law).
@@ -115,7 +121,7 @@ def check_species(stem, rep, fish_dir=FISH, swim_dir=FISH):
             fail('%s missing: %s' % (stem, os.path.basename(p)))
             return
     swim = Image.open(swim_path).convert('RGBA')
-    cell_w, cell_h = swim.width // 24, swim.height      # near-bucket native law
+    cell_w, cell_h = swim.width // SWIM_FRAMES, swim.height   # near-bucket native law
     info = {'cell': [cell_w, cell_h]}
 
     # G1 contract vs report AND vs shipped swim bytes
@@ -217,7 +223,7 @@ def check_species(stem, rep, fish_dir=FISH, swim_dir=FISH):
     h_ratio = hs[0] / sw_h
     info['pose0_swim0_height_ratio'] = round(h_ratio, 3)
     info['pose0_swim0_height_px'] = [hs[0], sw_h]
-    # Identity law vs the species' OWN 24-frame gait cycle (same alpha>64 law),
+    # Identity law vs the species' OWN full gait cycle (fishFrames() cells, same alpha>64 law),
     # not cell0 alone: height swings with the dorsal beat, and the turn rig
     # films at 25% amplitude (flatter body - fleet max 3px below cycle floor).
     cyc = [bbox(sc[:, i * cell_w:(i + 1) * cell_w])

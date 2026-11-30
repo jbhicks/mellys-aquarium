@@ -6811,3 +6811,43 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Execution:** the full pre-staged promotion contract (DIET-W087 digest spec) — see the
   follow-on entry for the file-by-file trail. Evidence stays on card `diet-f12-38`; the
   VERIFY page moved V-38 to Signed Off & Cleared the same round (proven on the served page).
+
+## 2026-11-30 — F12 round 2: the frame law lived in ELEVEN tools, not the ~5 the contract predicted
+
+- **Sweep.** The promotion contract estimated five consumers of the swim cell count.
+  Measurement this round found eleven holdouts of the literal 24: `manifest_emit`,
+  `zip_verify_art`, `sheet_facing_probe`, `sheet_holes_probe`, `pigment_gate`,
+  `pigment_controls` (fault injection), `fleet_legend_sheets` (cell count AND phase),
+  `turn2_check`, `ram_budget_audit`, `lib_manifest_build`, `manifest_build`. All now
+  import ONE source, `tools/webgl/pilot/frames_law.py`, which reads `fishFrames()` out of
+  `source/fish_catalog.brs` at import and raises if it cannot. The next frame-count
+  change needs no tool edit.
+- **Two silent classes, both born of `1320 % 24 == 0`.** (1) `manifest_build.py` recorded
+  `cell = width // 24` — 55 px for a 12-cell sheet whose true cell is 110 px, a BUILDER bug
+  that feeds every cell-x-frames consumer; it escaped the direct check and was caught only
+  when collateral detectors exploded (manifest C8: 35 rows). The cell is now sheet width //
+  `fishFrames()`, and a sheet that is not a whole number of runtime cells is refused.
+  (2) `fleet_legend_sheets.py` sliced the human-facing review legend at n = 24, i.e. every
+  row was a HALF-CELL crop (measured counterfactual: yellow_tang aspect 0.58 half vs 1.31
+  full). Regenerated with the corrected law and re-measured: 24/24 rows match the true
+  cell silhouette, worst deviation 3.4%.
+- **Two detector corrections [A — flagged for human review, not gate-lowering]:**
+  `manifest_check.py` C1's curated-`behavior` exemption was ONE-SIDED (stripped on the
+  disk copy, not on the fresh build); it stayed invisible while the builder could not
+  carry curated data, and cried STALE on a correct file the moment `manifest_build.py`
+  was made to preserve-forward (the drop class C1 excuses is now prevented at the source).
+  C9 remains the conviction path for dropped behaviour facts. And `lib_manifest_build.py
+  --selftest`'s literal Adler sentinels were re-measured on the promoted bytes
+  (cleaner_wrasse l 71507/`6ee7f23e`, r 71580/`fdaa2e65`), with the re-measure command
+  quoted in the source so the next gated promotion knows to update them.
+- **RAM numbers corrected under the runtime law** (audit and lib manifest derive the same
+  count; the model was cross-checked against bytes — 24/24 species satisfy
+  `cell x frames == shipped sheet width` exactly): worst-7 roster **15.06 MiB**, top-10
+  churn **20.12 MiB**, **entire 24-species fleet resident 36.37 MiB against the 40 MiB
+  eviction trigger**; pre-diet under the same law **66.30 MiB** (166% of trigger — which is
+  why the 18.3 h soak logged 535 evictions). Eviction is now structurally impossible rather
+  than tuned. Supersedes the raw-decode figure (worst-16 20.90 MiB) quoted earlier today:
+  that model omitted the runtime's 3.7384x depth-bucket law; the hub card was corrected.
+- **Reversal:** the tooling is byte-neutral — revert the tooling commit and every gate
+  recomputes the same numbers from the literal it used to carry. The promotion itself stays
+  commit-gated on VERIFY-37 (yellow_tang landmark red), separate entry.

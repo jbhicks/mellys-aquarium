@@ -28,7 +28,13 @@ FISH_MANIFEST = os.path.join(ROOT, "tools", "fish-3d", "fish_manifest.json")
 SCENERY_MANIFEST = os.path.join(ROOT, "images", "scenery", "manifest.json")
 CREATURES_MANIFEST = os.path.join(ROOT, "images", "creatures", "manifest.json")
 
-SWIM_FRAMES = 24
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sibling pilot modules
+# V-38 promotion contract: the swim cell count IS fishFrames() (same law as
+# ram_budget_audit.py). The F12 diet halved the cells at unchanged cell width, so a
+# literal 24 here double-counted every species in the TRACKED lib manifest summary.
+from frames_law import runtime_frames
+
+SWIM_FRAMES = runtime_frames()
 ROKU_SWIM_DEPTH_MULTIPLIER = 2.0 * (1.00**2 + 0.76**2 + 0.54**2)  # 3.7384x
 ROKU_ART_BUDGET_BYTES = 40 * 1024 * 1024  # 40 MiB (artBudgetBytes)
 
@@ -317,9 +323,14 @@ def run_selftest():
 
     print("[selftest] Phase 1b: Literal Adler-32 positive controls (pre-measured)...")
     cw_sheets = manifest.get("fish", {}).get("cleaner_wrasse", {}).get("sheets", {})
+    # These literals are the SENTINEL half of the control: they catch a generator and a
+    # byte set drifting together (a silent art change the manifest happily attests). They
+    # therefore move only at a GATED ART PROMOTION - re-measure with
+    #   python -c "import zlib,os;f=open(PATH,'rb').read();print(len(f),'%08x'%(zlib.adler32(f)&0xffffffff))"
+    # Values: the F12 12-cell diet bytes (V-38 promotion, human word 2026-11-30).
     controls = {
-        "l": ("images/fish/cleaner_wrasse_l.png", 141133, "265d07ed"),
-        "r": ("images/fish/cleaner_wrasse_r.png", 141384, "12264ce6"),
+        "l": ("images/fish/cleaner_wrasse_l.png", 71507, "6ee7f23e"),
+        "r": ("images/fish/cleaner_wrasse_r.png", 71580, "fdaa2e65"),
     }
     for sk, (rel, size, adler) in controls.items():
         sheet = cw_sheets.get(sk)
@@ -333,7 +344,8 @@ def run_selftest():
         if not ok:
             print(f"[selftest] FAIL: {rel} adler control mismatch: {sheet}")
             return 1
-    print("[selftest] PASS: cleaner_wrasse l/r adler32 265d07ed / 12264ce6")
+    print("[selftest] PASS: cleaner_wrasse l/r adler32 %s / %s (F12 diet bytes)"
+          % (controls["l"][2], controls["r"][2]))
 
     print("[selftest] Phase 2: Negative control A (tampered SHA-256 hash)...")
     tampered_manifest = copy.deepcopy(manifest)

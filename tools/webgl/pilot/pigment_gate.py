@@ -23,10 +23,10 @@ Law (all in nose-LEFT coordinates; sheets folded, photo LEVELLED):
     dark features = pixels < DARKx x body-median. Reference stats: frac of body in
     the head window (x 0.05-0.45 from nose) that is dark, and their contrast
     (median lum / body med).
-  SHEET (production 24-frame _r): same window on the alpha mask at every frame's
+  SHEET (production fishFrames()-cell _r): same window on the alpha mask at every frame's
     percentile-normalised... (lit median differs - so the test is RANK-based): same
     dark-frac the photo shows, and the contrast must not be worse than CONTRAST_CAP
-    of body median, measured over all 24 frames (median).
+    of body median, measured over all cells (median).
   A species PASSES iff the sheet keeps at least MIN_KEEP of the photo's head-window
   dark coverage AND sheet contrast <= photo contrast + TOL (lit lift tolerance,
   fleet-calibrated). Species without a photo or without a detectable dark head
@@ -105,9 +105,18 @@ def level_subject(img, sub):
         M[ys.min():ys.max() + 1, xs.min():xs.max() + 1], theta
 
 
-def sheet_cells(path, n=24):
+# V-38 promotion contract: the swim cell count IS the runtime law (fishFrames());
+# a literal 24 half-slices 12-cell sheets and silently moves every window stat.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from frames_law import runtime_frames    # ONE copy of the law, shared by every sheet slicer
+
+FISH_FRAMES = runtime_frames()
+
+
+def sheet_cells(path, n=None):
     """[(rgb, alpha-mask)] nose-left folded (the blind _r facing contract - owned
     by the facing gate), usable cells only."""
+    n = n or FISH_FRAMES
     im = Image.open(path).convert('RGBA')
     cw, H = im.width // n, im.height
     cells = []

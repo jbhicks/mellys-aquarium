@@ -69,6 +69,7 @@ import datetime
 import hashlib
 import io
 import os
+import re
 import subprocess
 import sys
 
@@ -78,7 +79,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 FISH = os.path.join(ROOT, 'images', 'fish')
-FRAMES = 24
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+from frames_law import runtime_frames    # V-38: cell count derives from fishFrames(), never a copy
+
+FRAMES = runtime_frames()
 
 # the species whose art the channel loads, and the flag each carried AT FILM TIME (not the flag it carries now)
 CATALOGUE = [
@@ -147,11 +151,12 @@ def head_ref(path):
     return r.stdout if r.returncode == 0 else None
 
 
-def _norm_masks(img):
-    """[per-cell bbox-normalized alpha mask on GRID] for a 24-frame sheet."""
-    cw = img.width // FRAMES
+def _norm_masks(img, frames=None):
+    """[per-cell bbox-normalized alpha mask on GRID] for a frames-cell sheet."""
+    frames = frames or FRAMES
+    cw = img.width // frames
     out = []
-    for i in range(FRAMES):
+    for i in range(frames):
         cell = np.asarray(img.crop((i * cw, 0, (i + 1) * cw, img.height)))[..., 3] >= 128
         ys, xs = np.where(cell)
         if len(xs) < 40:
@@ -166,10 +171,16 @@ def orient_iou(work_path, ref_bytes):
     """Whole and tail-region mean IoU of the shipped sheet vs its git-HEAD reference,
     in the sheet's own orientation and mirrored. gap > 0 means the sheet matches the
     reference orientation (which legend review fixed as nose-RIGHT)."""
-    W = _norm_masks(Image.open(work_path).convert('RGBA'))
-    R = _norm_masks(Image.open(io.BytesIO(ref_bytes)).convert('RGBA'))
-    if not W or not R or len(W) != len(R):
-        return None
+    _wimg = Image.open(work_path).convert('RGBA')
+    W = _norm_masks(_wimg)
+    _rimg = Image.open(io.BytesIO(ref_bytes)).convert('RGBA')
+    if W and _rimg.width == 2 * _wimg.width:
+        # F12 era (V-38): the reference is the previous 24f sheet. The lossless
+        # selection law says reviewed cell k IS ref cell 2k - align, don't confuse.
+        R2 = _norm_masks(_rimg, FRAMES * 2)
+        R = R2[::2] if R2 and len(R2) == len(W) * 2 else _norm_masks(_rimg)
+    else:
+        R = _norm_masks(_rimg)
     tw = int(GRID[0] * (1 - TAIL_FRAC))                  # left columns = tail side (nose right)
     ws, wf, ts, tf = [], [], [], []
     for w, r in zip(W, R):

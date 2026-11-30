@@ -24,6 +24,10 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+from frames_law import runtime_frames    # V-38: the swim cell count IS fishFrames()
+
+SWIM_FRAMES = runtime_frames()
 OUT = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
 
 # Curated join, the manifest's own table (film_registry IDS style): channel
@@ -161,7 +165,15 @@ def build():
         rp = os.path.join(ROOT, 'images', 'fish', stem + '_r.png')
         if os.path.exists(rp):
             w, h = Image.open(rp).size
-            row['cell'] = [w // (24 if w % 24 == 0 else 12), h]   # 24f contract
+            # The cell is the sheet width divided by the RUNTIME frame count. The old
+            # literal ("24 if w % 24 == 0 else 12") could not see the F12 diet: a
+            # 12-cell sheet is still divisible by 24, so it recorded a half-size cell
+            # and every consumer that multiplies cell x frames (RAM law, studio TARGET_W)
+            # silently desynced from the bytes.
+            if w % SWIM_FRAMES:
+                raise SystemExit('manifest: %s swim width %d is not a whole number of '
+                                 'fishFrames() (=%d) cells' % (stem, w, SWIM_FRAMES))
+            row['cell'] = [w // SWIM_FRAMES, h]
         # FISH-MOVE-01 clause 3: the turn/bake contract, recorded not implicit.
         # frames+cell measured from shipped bytes, yaw laws parsed from the bake
         # tools, and the v2 anatomical pivot joined from the bake report.
@@ -182,6 +194,17 @@ def build():
                 turn[kind] = d
             if turn:
                 row['turn'] = turn
+        # C9 law: a rebuild must never DROP the curated `behavior` block (BAKE-05
+        # half-2 owns the region, the builder only joins derived facts). Carry the
+        # curated fields forward verbatim unless a future builder authors them itself.
+        if os.path.exists(OUT):
+            try:
+                prev = json.load(open(OUT, encoding='utf-8')).get('fish', {}).get(stem, {})
+            except (ValueError, OSError):
+                prev = {}
+            for k in ('behavior',):
+                if k in prev and k not in row:
+                    row[k] = prev[k]
         out['fish'][stem] = row
     out['creatures'] = {'garden_eel': 'runtime creatureCatalog sprite class; no film '
                         'driver yet (BAKE-01 clause activates here)',

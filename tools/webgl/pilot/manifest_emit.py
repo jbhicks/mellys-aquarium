@@ -29,7 +29,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
-FRAMES = 24  # fishFrames() global law; per-species frames do not exist
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+from frames_law import runtime_frames    # V-38: ONE copy of the cell-count law
+
+FRAMES = runtime_frames()
 OUT = os.path.join(ROOT, 'source', 'fish_art_table.brs')
 MANIFEST = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
 
