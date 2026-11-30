@@ -6714,3 +6714,21 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **What:** hub card `diet-f12-38` + VERIFY V-38 (open) + APPROVALS row 44;
   evidence shots/DIET-F12/ (gait GIF, fleet-cells.png, digests; 24 per-species GIFs
   on disk gitignored). Paths: fund combo / F12-first / reject. No bytes promoted.
+
+## 2026-11-29 — Build-45 compile catch (autonomous fix, law-preserving): the V-36 sweep used `do while`, which brs engines reject
+
+- **Caught by:** the F12 runtime-witness work. A candidate tree carrying main@HEAD
+  failed `brs-node` compile at `main.brs` L449 (`Expected newline or ':'`,
+  `unexpected token 'end while'`); the production zip built from main failed
+  identically — build 45 would have shipped a sweep loop only the on-device compiler
+  had ever seen. This is the same class as the OS 16.0.4 top-level-statement
+  incident (`dc3c4ef`) that law now documents; `do while` is a second dialect trap.
+- **Fix:** rewrite to the codebase's loop-while idiom (`while true` / guarded
+  `exit while`) — semantically identical sweep. Evidence: law replica
+  `v36_multiretire_law.py` ALL PASS; `brs-node` compile clean on prod + candidate
+  zips (EXIT_USER_NAV, the documented screensaver-only terminal state);
+  `check_all` 19/0. No behavior law change, so no VERIFY item; flagged here
+  because it gates the build-45 package.
+- **Also witnessed tonight:** the F12 CANDIDATE tree (24 species 12-cell sheets +
+  fishFrames()=12 + art table regenerated from candidate bytes: 23/23 rows satisfy
+  fw*12 == sheet width, zero TABLE/BYTES conflicts) compiles clean in the sim engine.
