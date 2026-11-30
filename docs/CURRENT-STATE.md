@@ -3,6 +3,36 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-29 evening (orchestrator A duty, standing goal)
+
+- **LEMONADE/METERS FIX CLOSED** (root cause + router reservation, see the
+  afternoon snapshot; box is a sleeper by design — no data while asleep is not
+  a fault).
+- **DEVICE: v0.25.43 running; extended soak clean and advancing** — 334 LIVE
+  samples @19:45, 0 duplicate `t=`, 0 gaps / 0 error lines through
+  day→sunset→dusk→night, `memLevel=normal` throughout. Recorder hardened this
+  evening (flock single-instance guard + start-time replay-seed dedupe,
+  `5b95574`) after a self-inflicted double incident — see DEVLOG §18ap.
+- **OPEN VERDICTS (hub `/verify.html`): SEVEN — V-29..V-35.** New this round:
+  **V-34's evidence went FLEET-WIDE** (film-scale sweep: 6 species FAIL 6/6
+  master frames each, `74f9622` — resize exonerated fleet-scale, repair route
+  is a human call) and **V-35 REGISTERED** (`7e6f1be`): C3 shadow-half law
+  slice, three paths (GO redesign / keep parked / accept the art contract) —
+  the last human-owned lane without a numbered item. V-30 card carries the
+  extended-soak EXT-b digest row (`8709639`).
+- **REEF-05 CLOSED TO MEASUREMENT** (`95e976b`): the mid seam x=30 is real
+  (law: 1 seam, 6 px) but leaves 0 bare px on the composite the channel draws
+  (fg_left descriptor class again); the far-band near-miss @ x=1118 does not
+  exist on current geometry (stale baseline text). No composition decision was
+  ever needed; no silhouette moved. RNG law for scripts touching reef builders
+  recorded (shared seeded stream + single module instance — probe docstring).
+- **GATES: check_all 19/0 at tip; hub 61 cards, prose-guard 0, 7 open badges
+  proven on SERVED pages.** fish_gate fleet stays RED on pigment ONLY — by
+  design, fail-closed until the V-33 word. **Nothing deployed, promoted or
+  packaged; no fish or scenery bytes changed this session.**
+- **AUTONOMOUS BACKLOG: EXHAUSTED** — every remaining lane is gated on a human
+  verdict (V-29..V-35); duty keeps the soak, hub, and gates warm.
+
 ## Status snapshot — 2026-11-29 afternoon (orchestrator A duty, standing goal)
 
 - **HOST/SYSTEM: usage-meters error fixed — root cause was the plugin

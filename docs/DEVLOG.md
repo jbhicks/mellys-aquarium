@@ -2323,3 +2323,65 @@ campaign is now cleanly a human call: ten human-verified defects, root cause
 measured, three named paths, no self-authorized art moves. Nothing deployed,
 promoted or packaged; no fish byte touched; the extended soak is still saying
 nothing interesting, which remains the highest praise a rig can get.
+
+## 18ap. The evening the reef answered for itself: a fleet-wide film verdict, a self-inflicted soak incident, and two lanes closed by measurement
+
+Evening slices, all UNDEPLOYED, no fish or scenery bytes touched.
+
+- **RING-SURVIVAL FLEET SWEEP (`74f9622`).** The afternoon scout exonerated the
+  supersample/resize lever on two byte-verifiable species; `pilot/film_scale_sweep.py`
+  (report-only) ran the GATE'S OWN law at native film resolution on sampled master
+  frames of every held-defect species with a master on disk. MEASURED: anthias,
+  convict_tang, ornate_butterfly, parrotfish, stripebelly_puffer, yellow_tang all
+  FAIL 6/6 master frames each, same verdict class as their shipped cells across a
+  ~10x resolution gap; hawaiian_sergeant/garibaldi/mandarin have no master on disk
+  (honest skips); humuhumu's swim master is pose-dependent (3/6). The source-level
+  eye failure is FLEET-WIDE, not two species' quirk - evidence wired into V-34,
+  proven on the served verify.html. Run 1 of the sweep mislabelled two in-window
+  masters as stale (a `calendar.timegm` comparison double-counted the timezone
+  offset); corrected and re-run before commit.
+- **SOAK RECORDER HARDENED, after eating its own tail twice (`5b95574`).** An
+  accidental extra invocation opened a second console client - the Roku console
+  serves ONE - and the cleanup made it worse: a stray-line strip via `os.replace`
+  rewrote the inode under the live recorder's fd, orphaning subsequent samples
+  into a deleted file (caught by the bytes-advancing liveness law, not by pgrep).
+  Recovered the orphaned tail through `/proc/<pid>/fd`, then fixed the CLASS: a
+  flock single-instance guard (second launch exits 1 and never touches the socket),
+  and start-time dedupe + `max_t` seed so restart backlog replay is labelled REPLAY
+  instead of faking LIVE samples - the tool was violating its own freshness law at
+  every restart (measured: 6-7 mislabelled samples per session). Post-fix ledger:
+  334 LIVE samples, 0 duplicate `t=`, 0 gaps, 0 error lines through day->sunset->
+  dusk->night, `memLevel=normal` throughout, worst `artTotalKiB` 62,003, 176
+  eviction events across 23 species. The EXT-b digest row folded into V-30
+  (`8709639`), proven on the served page.
+- **REEF-05 CONTACTS CLOSED BY MEASUREMENT (`95e976b`).** The last open
+  scripted-adjacent BOARD lane ("mid seam x=30 + far-band near-miss - eye review,
+  not a parameter", parked since 11-21) got the REEF-05R treatment. New tracked
+  probe `tools/fish-render/scenery/reef_contact_visibility.py` (report-only)
+  reproduces the authoritative contact law in-process (mid: 1 seam at x=30, gap
+  6 px) and then asks the only question the frame cares about: are the gap columns
+  BARE on the composite union reef cover the channel actually draws? 0 bare px,
+  worst row run 0, rows_with_bare 0/79 - the bg band backs every gap column. The
+  far-band near-miss does not exist on current geometry at all (law reads 0/0/0):
+  stale baseline text, caught before any silhouette was moved. No composition
+  decision was ever needed.
+- **THE RNG LAW, minted the hard way.** The reef builders consume one shared
+  seeded stream, so a script must replicate `reef_density_probe.main()`'s exact
+  build+measure sequence through ONE `build_scene` module instance; importlib
+  loading under a second name silently duplicates the module and measures a
+  DIFFERENT reef (sig ab82d9f4.. vs the authoritative f86fcae4..; phantom
+  "near-miss 1 @15px" vs the real seam 1 @6px). Three contradictory readings in
+  one evening all traced to this. Decisive move was monkeypatching the CLI's own
+  `neighbour_overlap` to capture the geometry it actually judged.
+- **V-35 REGISTERED (`7e6f1be`); every open human call is now a numbered item.**
+  The sign-offs-law sweep found the parked C3 shadow-half redesign ("needs
+  explicit go", 2026-11-23) was the one human-owned lane without a VERIFY entry:
+  registered with its three paths (GO redesign from the report's menu / keep
+  parked / accept the post-06c art contract) on card `c3-shadow-35`. Guard law,
+  second bite: the prose guard convicts a CLOSED journal line that QUOTES a
+  pending phrase - rephrase the quote, don't soften the guard. Open verdicts are
+  now V-29..V-35; nothing further is self-decidable, which is the point.
+
+The tank on the TV is unchanged; the studio and the rig got smarter. The standing
+verdict queue is seven deep, each with measured evidence and clickable frames -
+the round's work is now honestly the human's.
