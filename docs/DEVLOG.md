@@ -2256,3 +2256,70 @@ step, when shipped bytes actually change.
 Meanwhile the soak recorder said nothing interesting all night, which is the
 highest praise a rig can get: 201 samples, zero gaps, zero errors, thirty-five
 frames per second at night phase, still running when this section was written.
+
+## 18ao. The round that re-audited its own premises: stale calibrations, a bold queen, and the bake chain's day in court
+
+The morning's meters error closed cheaply: the plugin was pointing at a stale
+lemonade IP. `z13-lemonade` had drifted `.195 -> .196`; the config was
+repointed, a router DHCP reservation added so it stops drifting, and the fix
+verified end-to-end while the box was awake — a sleeper box is a feature, not
+an outage, and the row now says so honestly.
+
+The afternoon was the fleet gate's turn under the microscope it enforces on
+everyone else. Its first full run since `8212080` came back red on two stages,
+and both greens from 11-27 were suspected of having moved under the
+instruments. `facing` convicted achilles_tang at its own control — but a
+git-version A/B through the probe's own `profile()` proved the flagged sheets
+were BYTE-IDENTICAL to their promotion-time blobs: nobody filmed a fish
+backward, the calibration registry simply predated human-signed promotions.
+Cleared only through the tool's sanctioned `--calibrate --ref-rev` path (ref
+IoU against legend-verified art plus its embedded mirrored control): achilles
+vs `5e21846` 0.94/0.66, anthias vs `9390e08~1` 1.00/0.48, moorish vs
+`3e7f517~1` 1.00/0.71, all "control passed", zero art bytes touched. A side
+honesty bug fell out of the same diff: `calibrate()` hardcoded
+`date='2026-11-14'` on every row it wrote. The probe now exits 0.
+
+`pigment`'s new queen_angelfish row refused the clown_wrasse waiver exactly as
+designed — different fish, different failing term — and the git-version A/B
+again named the culprit: pre-V-25 v3 measured PASS keep 105% con 0.45; the
+promoted raw-sculpt v4 measures keep 127% con 0.54 against the law's 0.47.
+COVERAGE improved — the head is bolder, not erased — which is a different
+complaint than the one that minted the stage. Registered V-33 with three named
+paths, no waiver papering over it; the fleet re-run says **FAILED STAGES:
+pigment ONLY**, wall 133.4 s, one human verdict from green, and it stays red
+until that word because fail-closed is the feature.
+
+Then the eye lane audited ITS OWN conclusion from the morning. The
+substrate-caveat measurement (`pilot/skin_eye_measure.py`) had found the eye
+structure alive in every measurable defect's native skin (ring/pupil 3.1–83.8x,
+disc radius 23–47 px against the 1–2 px the cell keeps) — and called the
+defects "downstream, the bake chain crushes them". The scout that was supposed
+to find where the chain crushes instead put the chain on the stand and exonerated
+it (`pilot/ring_survival_scout.py`, still read-only): on the byte-faithful
+production path — the CBEND19 report row matches the shipped yellow_tang sheet
+(`bytes_r` is a FILE SIZE, a trap learned the hard way), and the cell rebuilt
+from the film negatives byte-compares to the shipped cell to one paste-rounding
+px — the GATE'S OWN law fails at full film resolution, at every yaw (arc 0.00,
+ring 1.04–1.08x head against the 1.35x law) with the same verdict at every
+station down to the shipped cell (1.42 -> 2.344 == 2.344). humuhumu agrees:
+4.31 -> 6.3 -> 4.08 -> 4.21 through the whole chain while reading fused band
+at both ends. The earlier "downstream" word had mixed denominators — skin
+ring/PUPIL compared against the sheet's HEAD-relative gate ratio; both readings
+stand once each is read against its own law, but the failure the gate sees is
+born at or before the render. No supersample or resize lever can heal these;
+the repair route points back at skin pigment contrast, which fights the
+photo-anchored pigment law on fish whose photos genuinely lack the gap — the
+same fidelity seam as V-33, one level up. Registered V-34 (fund the eye-gap art
+lane / accept as permanent / reformulate the law). Two instruments, one
+session, both corrected by their own follow-up measurements — and the scout
+detritus was useful too: it caught that the on-disk `B2-turn-humuhumu` set is
+pre-C-bend and is NOT the shipped turn2's ancestor, which is exactly the kind
+of stale-film trap this arc keeps tripping over and now writes down.
+
+The fleet's only standing reds today are numbered verdicts — six of them,
+V-29 through V-34, each proven on the served `/verify.html`, each given its
+row in APPROVALS.md as the sign-offs law pairs them. The eye lane's repair
+campaign is now cleanly a human call: ten human-verified defects, root cause
+measured, three named paths, no self-authorized art moves. Nothing deployed,
+promoted or packaged; no fish byte touched; the extended soak is still saying
+nothing interesting, which remains the highest praise a rig can get.
