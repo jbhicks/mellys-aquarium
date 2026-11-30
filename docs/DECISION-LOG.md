@@ -6906,3 +6906,24 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   quick suite **21/21**.
 - **Reversal:** every change is law-plumbing on tools; reverting them returns each tool to its old
   literal. No bytes, no manifest, no package moved in this round.
+
+## 2026-11-30 — full suite red #2 was the OFFLINE ROUTER, not the channel (brs-sim stall, measured)
+
+- **What went red**: `check_all --full` came back 26/2 - `fish-gate` (the known, human-gated
+  yellow_tang landmark) and `brs-sim` with `booted=False crashed=False`.
+- **Cause, from the captured evidence**: the stage burned its entire 45 s timeout and the captured
+  output was **empty**. `npx -y brs-node` resolves through the npm registry, so with gateway
+  `192.168.1.1` down (the post-cycle router, also responsible for `Could not resolve host: github.com`
+  and for `lib-fetch-brs` going 4.0 s -> 74.5 s and `sha256-brs` 27.9 s -> 131.7 s) the engine never
+  printed a line. Run by hand on the same bytes it boots: `[aquarium] v0.25.45 start screen=1280x720`,
+  sun, shadows, shafts. A production zip has no `sim_entry.brs`, so its "No entry point" witness is the
+  expected reading for that artifact and NOT the stage's input - checked and set aside.
+- **So**: sole real red stays `fish-gate` landmarks(yellow_tang) = **VERIFY-40**. `brs-sim` is being
+  re-run with `--timeout 150` for the record; result appended to this entry when it lands.
+- **Tooling**: the `brs-sim` stage now prints the offline class on an empty capture (npx/registry stall,
+  how to prove the channel is fine) - **diagnostic only, the gate still fails**, because a silent stage
+  is never a pass. `2daa8fd` pushed once the router returned.
+- **z13 state, measured on a healthy LAN**: `.196` dark, `.195` answers ping but **13305 refuses** ->
+  the Windows Lemonade service is not up (or the lease moved again; the runbook already records one
+  drift `.195 -> .196`). No config edit made: with the port closed at both addresses, changing the URL
+  would be guessing. The queued slot-B prose-law lane waits on that box.

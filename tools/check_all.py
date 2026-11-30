@@ -161,6 +161,16 @@ def brs_sim():
     print("[%s] %-14s %5.1fs  booted=%s crashed=%s" % (status, "brs-sim", time.time() - t0, booted, crashed))
     if status != "PASS":
         print(tail(out))
+        if not out.strip():
+            # Measured 2026-11-30 (post power cycle, router still down): the stage burned its
+            # whole timeout and captured NOTHING - `npx -y` resolves brs-node through the npm
+            # registry, so an offline host stalls it before the engine prints a single line.
+            # The channel booted fine when the same zip was run by hand. Diagnostic only: the
+            # gate still FAILS, because a silent stage is never a pass.
+            print("       (no output at all: brs-node is fetched through the npm registry, so "
+                  "an offline host stalls this stage with an empty capture. Check the network, "
+                  "or re-run with a larger --timeout; a manual `npx -y brs-node dist/aquarium.zip` "
+                  "that prints the boot line proves the channel is not at fault.)")
     subprocess.run([PY, "tools/package.py"], cwd=ROOT, capture_output=True, timeout=240)
     return "brs-sim", status, time.time() - t0, 0 if status == "PASS" else 1
 
