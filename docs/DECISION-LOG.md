@@ -6851,3 +6851,22 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Reversal:** the tooling is byte-neutral — revert the tooling commit and every gate
   recomputes the same numbers from the literal it used to carry. The promotion itself stays
   commit-gated on VERIFY-37 (yellow_tang landmark red), separate entry.
+
+## 2026-11-30 — the human asked "did we fix the too-large eye?": NO, and my V-37 card had it wrong twice
+
+- **The answer, measured.** Nothing about the yellow_tang eye shipped. The shipped head-on cell still reads
+  ring/head **0.88x** against the 1.35x law, arc **0.00** = FAIL (`eye_readability_gate.json`, regenerated
+  today). The candidate the human was looking at (strike2) reads ring/disc **3.57x** vs **2.34x** shipped, so
+  "way too large" is a fact against the boldening roads, not a bug to revert.
+- **My error #1 (measured-numbers law).** The V-37 extension I wrote yesterday evening quoted the shipped
+  disc-ratio as **1.84**. The measured value is **2.34**. Corrected on the card and re-proven on the served
+  page (`grep -c 1.84` = 0, `WAY TOO LARGE` = 1).
+- **My error #2 (one card, one decision).** I had bundled the F12 frame-diet landmark red onto the eye card
+  because it is the same species. It is not the same question, and bundling made an eye-anatomy verdict the
+  hostage of a gate-calibration number. Split: **VERIFY-40 / card `landmark-pool-40`** now carries the
+  landmark question (re-anchor / waive / debt) with its own A/B digest; V-37 is eye-only again, title and
+  short restored to their original scope.
+- **What that unblocks:** nothing by itself — the F12 fleet art commit is gated on **V-40**, which is a
+  one-line gate-law word and has no art consequence. V-37 stays open on its own clock.
+- **Evidence:** `tools/webgl/shots/F12-LM/digest.txt` (24-species A/B: every landmark class under the 24-cell
+  law on the pre-diet bytes vs the runtime law on the shipped bytes; max fleet shift 0.05, mixed sign).
