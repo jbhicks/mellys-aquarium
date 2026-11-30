@@ -6599,3 +6599,25 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   YT2's two skin-level strikes structurally could not hit. RING-SURVIVAL task
   opened on the story with a plan gate + named acceptance (EYE-GATE HEALED row
   at unchanged sheet dims, then fleet legend + motion strips).
+## 2026-11-29 — RING-SURVIVAL scout: the resize law is EXONERATED as the eye-crusher; correction to the same-day "downstream" attribution
+
+- The bake-chain hypothesis opened by the substrate caveat was tested directly:
+  `pilot/ring_survival_scout.py` (report-only) walks the production chain with
+  the GATE'S OWN law on the provenance-verified species - yellow_tang (CBEND19
+  report bytes_r 43814 == shipped turn2 size; reconstruction byte-compares to
+  the shipped cell to 1 paste-rounding px) and humuhumu (master mtime ==
+  bake_provenance baked_at to the minute).
+- MEASURED: yellow_tang FAILS ring edge at FULL FILM RESOLUTION at every yaw
+  (arc 0.00; ring 1.04-1.08x head vs the 1.35x law), and the production
+  assembly transmits the verdict (DS 1.42 -> CELL 2.344 == SHIP 2.344).
+  humuhumu's ring/pupil structure survives EVERY station (skin 4.31 -> master
+  6.3 -> production-downscale reconstruction 4.08 -> shipped cell 4.21) while
+  its fused-band verdict is identical at film scale and at cell. The supersample/
+  resize lever cannot heal either - exonerated by measurement.
+- CORRECTION (measured-numbers law): the earlier same-day "8/10 DOWNSTREAM"
+  attribution had compared the skin's ring/PUPIL ratio against the sheet's
+  HEAD-relative gate ratio - two denominators. Both findings stand once read
+  per-law: the ring IS bright against the pupil everywhere (that survived the
+  chain), and the gate's head-relative law fails at source, not at resize.
+  The repair route moves UPSTREAM to skin pigment contrast (a periocular gap
+  that beats the head mean) - a human art-lane funding call, registered V-34.

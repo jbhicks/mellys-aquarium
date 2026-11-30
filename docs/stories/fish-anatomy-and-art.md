@@ -1010,13 +1010,40 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       cell scale) now covers the whole ring-edge/fused family from a single
       root cause, which YT2's two strikes could not hit (skin-level bolding
       fails precisely because the crush is downstream of the skin).
-- [ ] RING-SURVIVAL bake-chain lever (opened 2026-11-29 by the caveat
+- [x] RING-SURVIVAL bake-chain lever (opened 2026-11-29 by the caveat
       measurement): where in the film chain does the 23–47 px-radius skin eye
       lose its contrast at cell scale? Scout the film/bake resolution path
       (supersampling, resize law, shader ring term) with one species end-to-end
       BEFORE any bake-law change (shader-is-spec + plan gate laws apply;
       acceptance = EYE-GATE flips a named defect row to HEALED at unchanged
       sheet dims, then fleet legend + motion strips per the legend law).
+      SCOUT ANSWERED 2026-11-29 (`pilot/ring_survival_scout.py`, report-only,
+      evidence `pilot/ring_survival_scout.json` + `shots/RINGSURV/
+      ring_survival_stations.png`). Chain: CBEND19 report row == shipped
+      yellow_tang turn2 (bytes_r 43814 == shipped size); my rebuild of cell 4
+      through the production assembly law byte-compares to the shipped cell to
+      1 paste-rounding px — the reconstruction IS the chain. MEASURED, gate's
+      OWN law: yellow_tang FAILS ring edge at FULL FILM RESOLUTION at every
+      yaw (arc 0.00 < 0.35; ring 1.04–1.08x head vs the 1.35x law; negatives
+      468–1212 px tall), and the same verdict at DS (1.42) / rebuilt-CELL
+      (2.344) / SHIPPED (2.344) — the assembly TRANSMITS, it does not crush.
+      humuhumu agrees across the whole ring/pupil chain (skin 4.31 -> master
+      film 6.3 (n=24) -> production-downscale reconstruction 4.08 (n=20) ->
+      shipped cell 4.21: survives every station) while its gate-law verdict is
+      fused band at full res AND at cell. RULING: the resize/supersample lever
+      is EXONERATED by measurement — no resolution change can heal these two.
+      CORRECTION to the caveat entry above (measured-numbers law): its
+      "8/10 DOWNSTREAM (the film chain crushes)" attribution compared the
+      skin's ring/PUPIL ratio against the sheet's HEAD-relative gate ratio —
+      two different denominators. The scout ran the gate law itself at film
+      scale: the failure is HEAD-RELATIVE CONTRAST AT/SOURCE OF THE RENDER
+      (the ring is bright against the pupil — that part of the earlier
+      finding stands — but never beats the head mean by 1.35x, at ANY
+      resolution). The repair route therefore points UPSTREAM of the resize:
+      skin pigment contrast (a bright periocular gap that beats the head),
+      species by species — which reopens the funding question the caveat
+      thought it had moved past; that is a human art-lane call, not a gate
+      nuisance, and joins the V-33-family asks next round.
 
 ### Task 1 recalibration — three law bugs fixed, queen verified on the eye (measured 2026-11-28)
 
