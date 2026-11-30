@@ -446,7 +446,10 @@ sub activateSpecies(ctx as object, key as string)
     ' transient, DECISION-LOG 2026-11-21). Retiring to target puts the worst
     ' peak plus <=6 MiB transients back under the wall with margin.
     if fishArtBytes(ctx) > artBudgetBytes() then
-        do while fishArtBytes(ctx) > artRetireTargetBytes() and ctx.liveOrder.count() > 4
+        ' brs compilers reject the `do while` form (device OS 16.0.4 incident
+        ' dc3c4ef; sim engine measured 2026-11-29) - plain loop-while idiom only.
+        while true
+            if fishArtBytes(ctx) <= artRetireTargetBytes() or ctx.liveOrder.count() <= 4 then exit while
             print "[aquarium] fish art: over budget "; int(fishArtBytes(ctx) / 1024); "KiB, retiring "; ctx.liveOrder[0]
             retireOldestSpecies(ctx)
         end while
