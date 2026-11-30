@@ -6656,3 +6656,15 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **GO REDESIGN (human word 2026-11-29, queue walk): C3 shadow-half law-shape slice authorized from the REEF05R report Finding-2 menu (grounded-component form / shade-tolerant sunlit reference / re-pinned SHADOW_DIN; local-window ref stays rejected); pool half unchanged; selftest + collage control must still PASS**
 - VERIFY-35 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — V-36 REGISTERED (registration ONLY, no decision): retirement swing vs the bitmap-heap wall
+
+- **Why:** the soak witness (v0.25.43 session, 219 retire lines) shows the 40 MiB
+  per-activation trigger firing at fish-art 41,564-54,793 KiB with observed art
+  up to 53,611 KiB - above the 2026-11-21 measured allocation-failure onset
+  (51.0-52.3 MiB + transient). Zero failures this soak: the single-retire-per-
+  activation guard outruns the wall by a hair, not by margin.
+- **What:** hub card `retire-swing-36` + VERIFY V-36 (open) + APPROVALS row 42;
+  evidence `tools/webgl/shots/ROKU-RETIRE/` (histogram + digest). Paths:
+  multi-retire to <=37 MiB / lower trigger to 36 / accept with alarms. Runtime
+  behavior = gated; byte diet (V-30) proceeds under every path.

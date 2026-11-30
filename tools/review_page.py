@@ -149,6 +149,13 @@ def scan_docs():
 
 
 CURATED = [
+    ("retire-swing-36",
+     "RETIREMENT SWING PUTS LIVE FISH ART ABOVE THE MEASURED ALLOCATION-FAILURE ONSET \u2014 the 40 MiB law is a per-activation TRIGGER; the soak witness shows retirement firing at 41,564\u201354,793 KiB of fish art (219 retire lines in one session) with observed art up to 53,611 KiB, against a 2026-11-21 measured failure-onset of 51.0\u201352.3 MiB + build transient. The guard has been outrunning the wall by a hair, not by margin.\n",
+     "WHAT YOU ARE BEING ASKED: one word on retirement pacing (a runtime-behavior change, so gated): (1) MULTI-RETIRE \u2014 retire until art <= 37 MiB on activation (floor 4 unchanged; the peak drops below onset with transient margin); (2) LOWER THE TRIGGER \u2014 single-retire stays, trigger 40->36 MiB (simpler law, one more species churns); (3) ACCEPT THE MEASURED RISK \u2014 keep the law, rely on the eviction gate + soak alarms watching the wall. The V-30 byte diet proceeds under ALL paths; this item is only about the swing between triggers.\n"
+     "WHAT\u2019S MEASURED (tools/webgl/shots/ROKU-RETIRE/retire-swing-digest.txt from the live recorder log): 219 retire lines; trigger KiB 41,564\u201354,793; fishArtKiB max 53,611. Failure-onset reference: DECISION-LOG 2026-11-21 (allocations began failing at 51.0\u201352.3 MiB + transient while the OS reported ~467 MiB free \u2014 the wall is the channel bitmap heap, no OS warning precedes it).\n"
+     "WHY THIS IS YOURS: paths 1/2 change runtime behavior (AGENTS.md: gated); path 3 leaves the fleet living between trigger and wall, defended only by witness alarms.",
+     "shots/ROKU-RETIRE/retire-swing-hist.png tools/webgl/shots/ROKU-RETIRE/retire-swing-digest.txt",
+     "docs/DECISION-LOG.md 2026-11-21 OOM-wall entry, source/fish_catalog.brs artBudgetBytes comment"),
     ("c3-shadow-35",
      "C3 SHADOW HALF FAILS ON SHIPPED BYTES FOR A MODEL REASON, NOT AN ART DEFECT \u2014 the row-p80 sunlit reference sits on the bright mode of strongly bimodal sand: the deep-shade population it convicts is the shaft-cloud shading that lives IN the promoted floor bytes the REEF-06c-DAY verdict approved. The contact-pool half (the one that catches floating corals and the sticker collage) is clean: true pooled 1.000",
      "WHAT YOU ARE BEING ASKED: a go/no-go on the C3 shadow-half law slice (parked since 2026-11-23 with \u2018needs explicit go\u2019). Three paths: (1) GO, REDESIGN \u2014 a scoped law-shape slice from the report\u2019s menu (grounded-component form, shade-tolerant sunlit reference, or re-pinned SHADOW_DIN; the local horizontal-window reference was already tested and is WORSE \u2014 58k strong px, hb 0.099 \u2014 rejected, not shipped); (2) KEEP PARKED \u2014 the verdict split stands: pool half drives C3, shadow half prints OPEN every run, documented and never silently green, never blocking; (3) ACCEPT THE ART CONTRACT \u2014 declare the broad baked-ambience shade population legal by design and shrink the shadow law to the grounded contact skirts only. Nothing has been tuned away and no gate softened: until your word the half just reports honestly as OPEN.\n"
@@ -569,6 +576,9 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-36", "short": "Retirement swing fires at 41.6-54.8 MiB, peak ABOVE measured failure-onset (51-52.3): multi-retire / lower trigger / accept-with-alarms", "card": "retire-swing-36", "status": "open",
+      "unblocks": ["retirement pacing decision (ROKU-05 lane companion)"], "stories": ["ROKU-05"],
+      "title": "Retirement swing vs the bitmap-heap wall \u2014 soak witness 2026-11-29: trigger fires 41,564\u201354,793 KiB, art max 53,611 KiB, failure-onset 51.0\u201352.3 MiB (2026-11-21); choose multi-retire to 37 MiB, lower trigger, or accept with alarms"},
     {"vid": "V-35", "short": "C3 shadow-half law slice: GO redesign / keep parked / accept art contract (shadow 0.141 is a model-vs-art mismatch; pool half 1.000 clean)", "card": "c3-shadow-35", "status": "signed",
       "signed": "VERDICT 2026-11-29 (OpenCode click): GO REDESIGN (human word 2026-11-29, queue walk): C3 shadow-half law-shape slice authorized from the REEF05R report Finding-2 menu (grounded-component form / shade-tolerant sunlit reference / re-pinned SHADOW_DIN; local-window ref stays rejected); pool half unchanged; selftest + collage control must still PASS",
       "unblocks": ["REEF-05 C3 shadow law slice"], "stories": ["REEF-05"],
