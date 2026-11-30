@@ -6576,3 +6576,26 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (`shots/QUEEN-PIG-33/queen_pig_ab.png`). No waiver added; no law softened;
   fish_gate stays RED fleet-wide until the verdict (fail-closed is the
   feature, per the waiver-signature law).
+## 2026-11-29 — substrate caveat settled: eye defects are DOWNSTREAM of the skin; law stays at sheet level, repair route moves to the bake chain
+
+- The story's open caveat (fleet eye failures may be bake blur, not pigment) ran
+  its named measurement: `pilot/skin_eye_measure.py` (report-only) against the
+  native-resolution studio skins. Instrument honesty required two passes: the
+  cell law's head-mean denominator does NOT transfer to skin scale (run 1 faked
+  a queen-control FAIL); the rebuilt probe compares the scale-invariant
+  ring/pupil ratio and passes controls on all three sheet-PASS 3D species
+  (queen 2.71, achilles 5.62, pacific_blue_tang 4.57).
+- MEASURED: 8/10 held defects carry their eye structure in the skin (ring/pupil
+  3.1-83.8x, disc radius 23-47 px vs 1-2 px surviving on the cell); 0 UPSTREAM;
+  2 skips are already-ruled biology/eye-in-band tickets. hawaiian_sergeant's
+  "better source art" route corrected to downstream (skin 3.11). flame_angel and
+  raccoon_butterfly confirmed 2D-photo route (no skin exists in the fish.js GLB
+  census) - recorded as honest skips.
+- RULING (orchestrator): the eye law does NOT move upstream. The gate measures
+  what the television shows, and the fused eye is what the viewer gets; the
+  sheet-level law and its human-verified baseline stand unchanged. What moves is
+  the REPAIR ROUTE: a single bake-chain lever (ring survival at cell scale)
+  addresses the whole ring-edge/fused family from one root cause - the lever
+  YT2's two skin-level strikes structurally could not hit. RING-SURVIVAL task
+  opened on the story with a plan gate + named acceptance (EYE-GATE HEALED row
+  at unchanged sheet dims, then fleet legend + motion strips).

@@ -982,12 +982,41 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
 - [x] Report the corrected PASS/FAIL/skip split with overlays for every FAIL
       (an eye-anchored overlay is the only acceptable evidence here — the queen
       false FAIL proves a bare number is not).
-- [ ] Substrate caveat to settle before promotion: at 41–71 px content the
-      periocular ring is 1–2 native px of a ~9× Lanczos downscale, so this cell
-      may be measuring bake blur rather than pigment. If after recalibration the
-      fleet still fails en masse, the law moves UPSTREAM — probe the studio skin
-      at native resolution (`tools/fish-3d/build/skins/`), where the same ring is
-      8–14 px, and keep the sheet-level check as a coarse two-segment test only.
+- [x] Substrate caveat SETTLED 2026-11-29 by the named measurement (`pilot/
+      skin_eye_measure.py`, report-only, evidence `pilot/skin_eye_measure.json`).
+      Trigger met (fleet still 10 FAIL post-recalibration), so the skin probe
+      ran: eye placed by the eye-facing gate's OWN finder + ocellus law, and the
+      scale-INVARIANT metric compared (ring/pupil at native skin px vs the
+      committed sheet ring/disc for the same disc — a head-mean denominator does
+      NOT transfer across scales; the naive version faked a queen-control FAIL
+      in run 1 and was rebuilt; the control now passes on all three sheet-PASS
+      3D species — queen 2.71, achilles 5.62, pacific_blue_tang 4.57 on-sheet).
+      FINDING: the eye structure is PRESENT in every measurable defect's skin —
+      skin ring/pupil 3.1–83.8× at native scale, disc radius 23–47 px (the cell
+      keeps 1–2 px) — so 8/10 defects are DOWNSTREAM of the pigment (the
+      film/bake chain crushes a real structure to a smear); 0 are UPSTREAM; 2 skip because no finder-eligible
+      eye exists in the skin at all (ornate_butterfly eye-in-band caveat,
+      parrotfish tiny-eye biology — both stay the source-art/biology tickets
+      already ruled). hawaiian_sergeant's "better source art" route is
+      CORRECTED by the measurement: its eye reads ring/pupil 3.11 in the skin
+      (vs 2.92 on the sheet), so it
+      is a downstream case like the rest. flame_angel and raccoon_butterfly are
+      2D-photo route: no skin exists (fish.js GLB census — recorded honestly,
+      not counted).
+      RULING (orchestrator 2026-11-29): the law does NOT move wholesale
+      upstream. The gate measures what the TV shows, and the fused eye is what
+      the viewer gets — sheet-level stays the law's seat, baseline unchanged.
+      What moves is the REPAIR ROUTE: one bake-chain lever (ring survival at
+      cell scale) now covers the whole ring-edge/fused family from a single
+      root cause, which YT2's two strikes could not hit (skin-level bolding
+      fails precisely because the crush is downstream of the skin).
+- [ ] RING-SURVIVAL bake-chain lever (opened 2026-11-29 by the caveat
+      measurement): where in the film chain does the 23–47 px-radius skin eye
+      lose its contrast at cell scale? Scout the film/bake resolution path
+      (supersampling, resize law, shader ring term) with one species end-to-end
+      BEFORE any bake-law change (shader-is-spec + plan gate laws apply;
+      acceptance = EYE-GATE flips a named defect row to HEALED at unchanged
+      sheet dims, then fleet legend + motion strips per the legend law).
 
 ### Task 1 recalibration — three law bugs fixed, queen verified on the eye (measured 2026-11-28)
 

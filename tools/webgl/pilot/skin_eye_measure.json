@@ -1,0 +1,229 @@
+{
+ "anthias": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 3.365,
+  "skin": "embedded",
+  "raw_sculpt": false,
+  "emb": "emb",
+  "eye_uv": [
+   0.911,
+   0.574
+  ],
+  "head_wm": 164.3,
+  "disc_lum": 2.0,
+  "ring_lum": 168.3,
+  "ring_px_r": 26.1,
+  "ring_disc": 83.76,
+  "ring_thr": 215.0,
+  "arc": 0.029
+ },
+ "convict_tang": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.658,
+  "skin": "convict_tang_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.849,
+   0.44
+  ],
+  "head_wm": 64.8,
+  "disc_lum": 13.5,
+  "ring_lum": 139.8,
+  "ring_px_r": 36.6,
+  "ring_disc": 10.37,
+  "ring_thr": 87.4,
+  "arc": 0.653
+ },
+ "garibaldi_damselfish": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 1.398,
+  "skin": "garibaldi_damselfish_v2_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.895,
+   0.435
+  ],
+  "head_wm": 116.9,
+  "disc_lum": 11.3,
+  "ring_lum": 128.3,
+  "ring_px_r": 27.8,
+  "ring_disc": 11.34,
+  "ring_thr": 157.8,
+  "arc": 0.141
+ },
+ "hawaiian_sergeant": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.92,
+  "skin": "hawaiian_sergeant_v2_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.651,
+   0.292
+  ],
+  "head_wm": 31.2,
+  "disc_lum": 29.8,
+  "ring_lum": 92.8,
+  "ring_px_r": 44.3,
+  "ring_disc": 3.11,
+  "ring_thr": 42.2,
+  "arc": 0.579
+ },
+ "humuhumu": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.198,
+  "skin": "humuhumu_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.731,
+   0.326
+  ],
+  "head_wm": 50.4,
+  "disc_lum": 14.0,
+  "ring_lum": 60.2,
+  "ring_px_r": 23.2,
+  "ring_disc": 4.31,
+  "ring_thr": 68.1,
+  "arc": 0.36
+ },
+ "mandarin_fish": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.074,
+  "skin": "mandarin_fish_v2_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.895,
+   0.459
+  ],
+  "head_wm": 54.9,
+  "disc_lum": 16.1,
+  "ring_lum": 77.6,
+  "ring_px_r": 27.0,
+  "ring_disc": 4.81,
+  "ring_thr": 74.2,
+  "arc": 0.425
+ },
+ "ornate_butterfly": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 1.876,
+  "skip": "eye not found in skin (ocellus law)"
+ },
+ "parrotfish": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 1.341,
+  "skip": "eye not found in skin (ocellus law)"
+ },
+ "stripebelly_puffer": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.012,
+  "skin": "embedded",
+  "raw_sculpt": false,
+  "emb": "emb",
+  "eye_uv": [
+   0.822,
+   0.377
+  ],
+  "head_wm": 16.4,
+  "disc_lum": 11.0,
+  "ring_lum": 32.3,
+  "ring_px_r": 46.9,
+  "ring_disc": 2.93,
+  "ring_thr": 22.1,
+  "arc": 0.662
+ },
+ "yellow_tang": {
+  "group": "defect",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.344,
+  "skin": "yellow_tang_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.835,
+   0.457
+  ],
+  "head_wm": 119.5,
+  "disc_lum": 2.9,
+  "ring_lum": 133.0,
+  "ring_px_r": 29.6,
+  "ring_disc": 46.61,
+  "ring_thr": 161.3,
+  "arc": 0.191
+ },
+ "queen_angelfish": {
+  "group": "control",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 2.712,
+  "skin": "embedded",
+  "raw_sculpt": false,
+  "emb": "emb",
+  "eye_uv": [
+   0.301,
+   0.558
+  ],
+  "head_wm": 142.1,
+  "disc_lum": 16.4,
+  "ring_lum": 144.0,
+  "ring_px_r": 26.3,
+  "ring_disc": 8.77,
+  "ring_thr": 191.9,
+  "arc": 0.009
+ },
+ "achilles_tang": {
+  "group": "control",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 5.615,
+  "skin": "achilles_tang_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.922,
+   0.469
+  ],
+  "head_wm": 17.1,
+  "disc_lum": 2.5,
+  "ring_lum": 26.1,
+  "ring_px_r": 23.5,
+  "ring_disc": 10.35,
+  "ring_thr": 23.1,
+  "arc": 0.421
+ },
+ "pacific_blue_tang": {
+  "group": "control",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 4.573,
+  "skin": "pacific_blue_tang_v2_skin.png",
+  "raw_sculpt": false,
+  "emb": "",
+  "eye_uv": [
+   0.867,
+   0.445
+  ],
+  "head_wm": 35.1,
+  "disc_lum": 6.9,
+  "ring_lum": 41.5,
+  "ring_px_r": 28.8,
+  "ring_disc": 6.01,
+  "ring_thr": 47.4,
+  "arc": 0.277
+ },
+ "raccoon_butterfly": {
+  "group": "control",
+  "head_on_cell": 4,
+  "sheet_ring_over_disc": 5.589,
+  "skip": "no studio GLB (2D-photo route: no 3D skin exists)"
+ }
+}
