@@ -60,6 +60,11 @@ def main():
         cand_bytes = cand.tobytes()  # raw = the loaded bitmap; PNG re-encode is cosmetic
         cand_img = Image.fromarray(cand, "RGBA")
         cand_img.save(os.path.join(OUT, f"{stem}_r.png"))
+        # runtime contract: _l is the exact PER-CELL mirror of _r (mirrorSheet law);
+        # written here so the candidate dir is drop-in for a gated promote round.
+        cw12 = cand.shape[1] // 12
+        mirror = np.hstack([cand[:, k * cw12:(k + 1) * cw12][:, ::-1] for k in range(12)])
+        Image.fromarray(mirror, "RGBA").save(os.path.join(OUT, f"{stem}_l.png"))
         m_ship = loaded_mib(arr)
         m_cand = loaded_mib(cand)
         lines.append(f"{stem:22s} {m_ship:10.2f}M {m_cand:8.2f}M {m_ship - m_cand:6.2f}M")
