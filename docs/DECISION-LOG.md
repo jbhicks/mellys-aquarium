@@ -6753,3 +6753,47 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   append. No bytes changed, no code to write — the honest close of a verdict whose work was
   done five days before the word arrived. Lesson folded: before implementing a signed
   verdict, re-run its acceptance commands FIRST — gates can move under card text.
+
+## 2026-11-30 — ROKU-03 soak window CLOSED (final digest) + spotfin ledger strike turns into VERIFY-39 (premise measured false)
+
+- **Soak FINAL (ROKU-03, recorder 2026-11-29 13:55 → 2026-11-30 08:13, watchdog
+  `DONE` on schedule, 0 `ALARM` lines):** 618 LIVE + 465 REPLAY stats, 2 gaps (one =
+  the 21:08 v0.25.44 re-flash/reboot), **0 error lines across the whole 18.3 h span**,
+  `memLevel=normal` in all 1,083 samples, `availKiB` floor 440,572 (no downward trend,
+  11.1 h device-uptime span t=0→39,939 s), GC delta 2,689, fps 0.0/31.9/54.7 (0.0 = boot
+  artifact). Evictions: **535 events across 23 distinct species**, worst
+  `artTotalKiB 62,003 KiB` = +21.0 MiB over the 40 MiB law. Digest folded into the V-30
+  card as the FINAL paragraph; the eviction/overrun numbers strengthen the V-38 (F12 diet)
+  case: halving the resident fishArt class puts the working set under the trigger, making
+  the measured churn structurally impossible. Recorder killed to finalize the span; the
+  soak lane is closed pending the human words (V-36 pacing + V-30 fleet promise unchanged).
+- **Spotfin strike (art ledger L883): registered as VERIFY-39, no bytes changed.** The
+  ticket claimed the dark-ink 0.55 pass crushed the identity eye band; measurement on the
+  shipped cruise cell says otherwise — band column median 42 vs head background 179
+  (**0.23x**, near-black on white), whole-sheet luma distribution indistinguishable from
+  the raw cutout (p5/p10/p50 84/103/169 vs 85/102/169), and bright in-band structure
+  survives (band-region p90 148, max 192) — the outline read the 2026-11-28 reference-law
+  finding demands. The one real leftover (no head-on face cell) is runtime-covered by the
+  YC1 45° cap (YC1-LAW PASS, undeployed, rides the deploy word). Per the correction-loop
+  cap the ink-reduction re-key was NOT run on a contradicted premise; the human verdict
+  (accept / re-key anyway / demand an eye-gate anchor row first) is on hub card
+  `spotfin-band-39` with 8x head crops. Ledger strike rewritten with the numbers.
+- **Ledger hygiene:** flame_angel L729 box closed citing the signed V-32 word (FIX TAIL
+  POLYGONS — re-trace/re-cut/re-bake lane released, texture-lever question retired); the
+  yaw-arc sheet box flipped (YC1-LAW PASS recorded, candidate undeployed); BOARD L441 C3
+  row flipped to the V-35 closure. Next released art strike: the V-32 flame_angel
+  caudal-fan re-trace.
+- **FA-V32 strike 1 (V-32 word executed, candidates only):** re-traced the
+  flame_angel caudal-fan polygon (26 pts following the rounded ray margin),
+  re-cut, re-baked all three sheet pairs to `tmp/fa_v32/` (`--no-provenance`).
+  Cut-level win measured (+24,025 px of fan, rear reach +20 px, largest added
+  blob 10,720 px = upper rear rays); sheet-level wash (bake fit normalizes
+  geometry; fan mean luma 89 unchanged because the pale striped region already
+  averages to 90 in the photo pixels — the FA09b ray-striation finding stands,
+  now byte-confirmed). Dormant `--caudal-sharpen` lever measured inert at cell
+  scale (+0.7 edge energy). No second attempt run: the correction-loop cap
+  says the residual defect is a downscale-average question, and the polygon
+  route is done — promotion-or-close is the human's call, packaged on the
+  signed card `fa09-tail-32` with served A/Bs (shots/FA-V32/). Promotion
+  contract noted: the wider cut invalidates the hard-coded OX/OY=181,144
+  caudal-sharpen mapping.

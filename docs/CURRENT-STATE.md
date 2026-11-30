@@ -129,6 +129,31 @@
 - Docs: DEVLOG §18an, DECISION-LOG 2026-11-29 entries, story FISH-ART-09/10
   rulings all current; BOARD A-lane claims updated.
 
+## Status snapshot — 2026-11-30 morning (orchestrator, standing goal)
+
+- **ROKU-03 SOAK WINDOW CLOSED (morning runbook executed 08:13+):** recorder
+  killed, watchdog `DONE` on schedule, **0 ALARM / 0 error lines across the
+  18.3 h span** — final digest: 618 LIVE + 465 REPLAY, 2 gaps, memLevel
+  normal ×1,083, availKiB floor 440,572 (no trend, uptime t=0→39,939 s),
+  535 evictions / 23 species, worst `artTotalKiB 62,003 KiB`. Folded into
+  the V-30 card (FINAL paragraph) + V-38 card (OVERNIGHT STRENGTHENING) +
+  DECISION-LOG; served-page grep proven on `verify.html`.
+- **OPEN VERDICTS (hub `/verify.html`): V-37** (eye-law vs anatomy, yellow_tang
+  only), **V-38** (F12 diet: fund combo / F12-first / reject — now with
+  full-night eviction evidence), **V-39 NEW** (spotfin re-key premise measured
+  FALSE: band 0.23x vs head, sheet matches source distribution, faceless cell
+  covered by YC1 — accept / re-key anyway / eye-gate anchor first; crops on
+  card `spotfin-band-39`), plus the standing **build-45 deploy word**
+  (V-36 sweep + YC1 + compile fix, UNDEPLOYED candidates; V-36 pacing and the
+  V-30 fleet-promise clauses were SIGNED 2026-11-29).
+- **RELEASED NEXT STRIKE (no gate):** the V-32 signed word (FIX TAIL
+  POLYGONS) puts the flame_angel caudal-fan re-trace → re-cut → re-bake →
+  legend lane on the board; story box L729 closed citing the verdict.
+- **Ledger hygiene done:** YC1 story box flipped (law PASS, candidate
+  undeployed), BOARD C3 row flipped to the V-35 closure, spotfin strike
+  rewritten with the measured numbers, `docs/stories/` now has only real
+  open work: the art ledger strikes list + the released V-32 lane.
+
 ## Status snapshot — 2026-11-29 pre-dawn (orchestrator, standing goal)
 
 - **DEVICE: v0.25.44 running** (deployed + witnessed earlier, md5 `2b998ad6`);

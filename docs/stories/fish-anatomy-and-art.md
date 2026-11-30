@@ -726,11 +726,17 @@ the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
 
 - [x] Re-trace polygon #2 tight to the fin silhouette (rim rock evicted;
       flat-fill rung later REJECTED by measurement — see ruling above).
-- [ ] Blocked on V-32: texture lever (ray-striation contrast before downscale)
-      vs accept-as-is; only then re-cut/re-bake/legend per below.
-- [ ] Re-cut via `tools/fish-photo/cutout_subject.py --poly`; re-bake via
-      `tools/fish-photo/swim.py --turn2 flame_angel`; regenerate the fleet
-      legend. No shader, no manifest change.
+- [x] V-32 verdict (2026-11-29, signed): neither texture lever nor
+      accept-as-is — FIX TAIL POLYGONS. The re-trace/re-cut/re-bake lane below is
+      the released route; the ray-striation lever question is retired by the word.
+- [x] Re-cut via `tools/fish-photo/cutout_subject.py --poly`; re-bake via
+      `tools/fish-photo/swim.py --turn2 flame_angel` — STRIKE 1 RUN 2026-11-30,
+      candidates UNPROMOTED in `tmp/fa_v32/` (26-pt re-traced poly, cut +20 px rear
+      reach, swim/turn/turn2 re-baked, pigment gate PASS). Measured finding: bake fit
+      re-normalizes cell geometry, fan luma unchanged 89 (cut averages 90 — FA09b
+      confirmed); ray edge energy +7.2%; `--caudal-sharpen` inert at cell scale.
+      Evidence `tools/webgl/shots/FA-V32/digest.txt`; promotion is a human call
+      (V-32 card word-executed paragraph). Legend regeneration rides promotion.
 - [ ] Files: `flame_angel_maerz.polys.json`, `cutout_subject.py`,
       `cut/flame_angel.png`, `swim.py` (TAIL style ~L125), and
       `images/fish/{flame_angel,turn_flame_angel,turn2_flame_angel}_{r,l}.png`.
@@ -822,7 +828,7 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 > Acceptance: eye probe PASS on the filmed f4 cell + no other-cell surprises;
 > registry/manifest/tracked tables stay untouched (candidate law).
 
-- [ ] **NEW defect class (ruled 2026-11-29, E2f `cc543ae`): yaw-arc sheets with
+- [x] **NEW defect class (ruled 2026-11-29, E2f `cc543ae`): yaw-arc sheets with
       no face cell.** clown_wrasse, pyramid_butterfly, spotfin: the direct-2D
       turn2 "yaw" is a horizontal squash of a side-only photo, so at yaw-90 the
       runtime shows a faceless sliver (c4 aspect 0.33–0.70 vs queen 1.02). The
@@ -880,10 +886,17 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 - [ ] raccoon_butterfly — 3D loft but LEGACY/unattested (`tools/fish-3d/fish_manifest.json`
       current_ids=[], last touched 65bf12d, pre-tang-face arc) → re-film from the current
       loft through the six-stage gate, then eye-check.
-- [ ] spotfin — direct-2D (`tools/fish-photo/src/spotfin_butterflyfish_jacobson.jpg` →
-      `cut/spotfin.png`), source/retone: the dark-ink 0.55 pass (spotfin row in
-      `tools/fish-3d/fish_cfg.py`) darkens a species whose identity IS a dark eye band, and
-      no true head-on view exists → re-key with reduced dark-ink / eye-band preservation.
+- [ ] spotfin — **premise measured FALSE 2026-11-30; registered as V-39** (card
+      `spotfin-band-39`, crops `tools/webgl/shots/SPOTFIN/`). Shipped cruise cell:
+      eye band column median 42 vs head background 179 = **0.23x contrast** (band
+      reads near-black on white); whole-sheet luma distribution indistinguishable
+      from the raw cutout (p5/p10/p50 84/103/169 vs 85/102/169) — the dark-ink 0.55
+      pass PRESERVED the identity band, it did not crush it. Inside the band a bright
+      structure survives (band-region luma p90 148, max 192) = the outline read the
+      2026-11-28 reference-law finding demands. The remaining defect (no true
+      head-on cell) is runtime-covered by the YC1 45° yaw cap (YC1-LAW PASS,
+      UNDEPLOYED). Strike re-key (reduce ink / re-export / re-film) is NOT run
+      without the V-39 word — evidence-first per the correction-loop cap.
 - [ ] milletseed_butterfly, pyramid_butterfly — direct-2D photo cutouts
       (`src/milletseed_butterflyfish_irvine.jpg`, `src/pyramid_butterflyfish_zerpe.jpg`):
       the face is one photo's lateral pixels and `_l` is a mirror, so eyes smear under the
