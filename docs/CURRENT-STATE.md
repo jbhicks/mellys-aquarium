@@ -129,6 +129,30 @@
 - Docs: DEVLOG §18an, DECISION-LOG 2026-11-29 entries, story FISH-ART-09/10
   rulings all current; BOARD A-lane claims updated.
 
+## Status snapshot — 2026-11-29 pre-dawn (orchestrator, standing goal)
+
+- **DEVICE: v0.25.44 running** (deployed + witnessed earlier, md5 `2b998ad6`);
+  soak recorder log `tmp/logs/roku03-soak-v0.25.43-20261129b.log` spans both boots
+  (v0.25.44 start line @21:08:07). @9h19m: 0 error lines, memLevel all-normal,
+  261 old-law retire events (build 45's V-36 sweep is NOT on the device yet).
+  Watchdog `tools/sim/soak_watchdog.py` alarms into
+  `tmp/logs/soak-watchdog-20261129.log` if the log stalls >12 min.
+- **OPEN VERDICTS (hub http://192.168.1.49:8094/verify.html):** V-37 eye-law vs
+  anatomy on solid-colour heads (reformulate / waive+cand2 / debt); V-38 F12 frame
+  diet (fund combo / F12-first / reject) — now carries the DEVICE-CURRENCY numbers:
+  modal 16-set roster artTotal = 49.0 MiB incl the legacy `turn_` class; measured
+  combo fraction x0.439 -> ~21.5 MiB = zero-eviction margin. Build 45 (V-36 sweep)
+  packaged-ready, needs its own deploy word.
+- **MORNING RUNBOOK:** (1) `grep ALARM tmp/logs/soak-watchdog-20261129.log` (empty =
+  clean night); (2) `.venv/bin/python tools/sim/roku03_soak_digest.py tmp/logs/roku03-soak-*.log`
+  for the official ROKU-03 numbers -> fold into the V-30/V-38 cards + DECISION-LOG;
+  (3) fleet legend is current (no shipped bytes changed all day — candidates live in
+  tmp/diet_f12/, tmp/diet_w087/, both gitignored).
+- **Lanes closed by measurement tonight:** FA09b (bake preserves the fan, x0.95/1.07);
+  Qwen3.8-27B verified working on z13 (7.5 tok/s, tool_calls, sub-agent loop PASS;
+  clerk tier Qwen3.6 re-loaded for overnight dispatches); fish_gate background reds
+  folded to their signed waiver signatures (live pigment stage ALL GREEN).
+
 ## Status snapshot — 2026-11-29 late-night (orchestrator, standing goal)
 
 - **ON THE DEVICE: v0.25.43** (`9ecf2eb`), canonical identity RE-CONFIRMED
