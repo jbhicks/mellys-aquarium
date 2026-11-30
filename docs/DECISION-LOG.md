@@ -6797,3 +6797,17 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   signed card `fa09-tail-32` with served A/Bs (shots/FA-V32/). Promotion
   contract noted: the wider cut invalidates the hard-coded OX/OY=181,144
   caudal-sharpen mapping.
+
+## 2026-11-30 — VERIFY-38 verdict (OpenCode click): approve (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-30: **approve**
+- VERIFY-38 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-30 — VERIFY-38 SIGNED: F12 frame diet APPROVED — promotion contract executed same round
+
+- **Word:** "approve" (OpenCode click + chat). Recorded interpretation: gait accepted,
+  F12-FIRST execution (the lossless half-diet promotes now; the swim-only W0.87 re-shrink
+  from the combo option is NOT commissioned by this word and stays its own verdict lane).
+- **Execution:** the full pre-staged promotion contract (DIET-W087 digest spec) — see the
+  follow-on entry for the file-by-file trail. Evidence stays on card `diet-f12-38`; the
+  VERIFY page moved V-38 to Signed Off & Cleared the same round (proven on the served page).
