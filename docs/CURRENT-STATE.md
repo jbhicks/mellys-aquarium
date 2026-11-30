@@ -13,13 +13,13 @@
   day→sunset→dusk→night, `memLevel=normal` throughout. Recorder hardened this
   evening (flock single-instance guard + start-time replay-seed dedupe,
   `5b95574`) after a self-inflicted double incident — see DEVLOG §18ap.
-- **OPEN VERDICTS (hub `/verify.html`): SEVEN — V-29..V-35.** New this round:
-  **V-34's evidence went FLEET-WIDE** (film-scale sweep: 6 species FAIL 6/6
-  master frames each, `74f9622` — resize exonerated fleet-scale, repair route
-  is a human call) and **V-35 REGISTERED** (`7e6f1be`): C3 shadow-half law
-  slice, three paths (GO redesign / keep parked / accept the art contract) —
-  the last human-owned lane without a numbered item. V-30 card carries the
-  extended-soak EXT-b digest row (`8709639`).
+- **VERDICTS: ALL SEVEN SIGNED 2026-11-29 (queue walk, human at the helm).**
+  V-29 WITNESSED OK · V-30 CUT ART BYTES TO FIT (40 MiB law stands) ·
+  V-31 SIGNED OFF (rides next deploy word) · V-32 FIX TAIL POLYGONS (new
+  FA09b lane) · V-33 WAIVE QUEEN PIGMENT (exact-signature waiver in
+  GATES.md + gate code) · V-34 FUND THE EYE-GAP ART LANE · V-35 GO REDESIGN
+  (C3 shadow half). Four new authorized lanes on the BOARD (byte diet, tail
+  retrace, eye-gap, C3 slice); `verify.html` prints 0 open.
 - **REEF-05 CLOSED TO MEASUREMENT** (`95e976b`): the mid seam x=30 is real
   (law: 1 seam, 6 px) but leaves 0 bare px on the composite the channel draws
   (fg_left descriptor class again); the far-band near-miss @ x=1118 does not

@@ -29,6 +29,7 @@ updating this table in the same commit as the adjudicating human word:
 |---|---|---|---|
 | v1_parity canyon | achilles_tang | head-on cell2 canyon 3.2% ≤ 3.3 (name-scoped; t04 tail-tip Lanczos sliver, not the mid-face pancake class — t04 true head-on canyon 0.000) | user word "ok go" on the presented ruling, DECISION-LOG 2026-11-27 |
 | pigment | clown_wrasse | keep 13% (photo 0.113 → sheet 0.015) | admission waiver, "keep, log-only" — APPROVALS Decided line, DECISION-LOG 2026-11-19/20 |
+| pigment | queen_angelfish | con 0.54, keep 127% (photo 0.438/con 0.19+0.28 tol → sheet 0.557/con 0.54; contrast term ONLY — coverage PASSES, bolder not erased; v3 pre-V-25 measured PASS) | V-33 waiver "bolder, not erased" — human word 2026-11-29 (queue walk), APPROVALS row 39, DECISION-LOG 2026-11-29 |
 | tank | anthias | colour collapse blue: ref 17.5% → render 3.1% | HELD pending APPROVALS row 3 (keep violet vs go bluer) — DECISION-LOG 587e5d6 |
 
 ## Stage 1 — MODEL (GLB, pre-film).  `fish_topology_probe.py`  [NEW 2026-11-10]

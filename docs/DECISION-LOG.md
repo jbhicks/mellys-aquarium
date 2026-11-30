@@ -6621,3 +6621,38 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   chain), and the gate's head-relative law fails at source, not at resize.
   The repair route moves UPSTREAM to skin pigment contrast (a periocular gap
   that beats the head mean) - a human art-lane funding call, registered V-34.
+
+## 2026-11-29 — VERIFY-29 verdict (OpenCode click): v0.25.43 WITNESSED OK (human word 2026-11-29, queue walk): bilinear edges on rotated/downscaled sprites and the far-fish band tracking the live mid_reef crown are right on the TV; FISH-MOVE-07/08 witnessed; no revert (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **v0.25.43 WITNESSED OK (human word 2026-11-29, queue walk): bilinear edges on rotated/downscaled sprites and the far-fish band tracking the live mid_reef crown are right on the TV; FISH-MOVE-07/08 witnessed; no revert**
+- VERIFY-29 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-30 verdict (OpenCode click): CUT ART BYTES TO FIT (human word 2026-11-29, queue walk): the Express is the floor - open the art-byte diet lane (sheet sizes/palette depth) until the loaded fleet fits artBudgetBytes() with margin so every species survives on every device; the 40 MiB law value STANDS - no wall re-measure, no per-device tiers authorized (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **CUT ART BYTES TO FIT (human word 2026-11-29, queue walk): the Express is the floor - open the art-byte diet lane (sheet sizes/palette depth) until the loaded fleet fits artBudgetBytes() with margin so every species survives on every device; the 40 MiB law value STANDS - no wall re-measure, no per-device tiers authorized**
+- VERIFY-30 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-31 verdict (OpenCode click): SIGNED OFF (human word 2026-11-29, queue walk): marine-snow Roku clause speck sizes [2,3,5]/[3,5,8] + depth-fade alphas + layer-scaled speeds approved as channel law; candidate stays UNDEPLOYED on main and rides the next explicitly-authorized deploy word (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **SIGNED OFF (human word 2026-11-29, queue walk): marine-snow Roku clause speck sizes [2,3,5]/[3,5,8] + depth-fade alphas + layer-scaled speeds approved as channel law; candidate stays UNDEPLOYED on main and rides the next explicitly-authorized deploy word**
+- VERIFY-31 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-32 verdict (OpenCode click): FIX TAIL POLYGONS (human word 2026-11-29, queue walk): FA09 RE-ROUTED, not closed as-is — the shipped sheet's caudal fan IS truncated vs the source photo (which carries the full pale striped fan; the cutout keeps it); new lane: re-trace the caudal-fan polygons in flame_angel_maerz.polys.json, re-cut, re-bake; repaint arc (two strikes) stays closed (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **FIX TAIL POLYGONS (human word 2026-11-29, queue walk): FA09 RE-ROUTED, not closed as-is — the shipped sheet's caudal fan IS truncated vs the source photo (which carries the full pale striped fan; the cutout keeps it); new lane: re-trace the caudal-fan polygons in flame_angel_maerz.polys.json, re-cut, re-bake; repaint arc (two strikes) stays closed**
+- VERIFY-32 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-33 verdict (OpenCode click): WAIVE QUEEN PIGMENT (human word 2026-11-29, queue walk): exact measured signature recorded in pilot/GATES.md expected-reds (keep 127% PASS, contrast 0.54 vs law 0.47, photo ref 0.19+0.28); art unchanged, numbers keep printing; unblocks fish_gate fleet green (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **WAIVE QUEEN PIGMENT (human word 2026-11-29, queue walk): exact measured signature recorded in pilot/GATES.md expected-reds (keep 127% PASS, contrast 0.54 vs law 0.47, photo ref 0.19+0.28); art unchanged, numbers keep printing; unblocks fish_gate fleet green**
+- VERIFY-33 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-34 verdict (OpenCode click): FUND THE EYE-GAP ART LANE (human word 2026-11-29, queue walk): per-species periocular contrast work on the skins, starting yellow_tang; every candidate passes fish_gate + the fleet legend; two-strike cap applies; resize stays exonerated (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **FUND THE EYE-GAP ART LANE (human word 2026-11-29, queue walk): per-species periocular contrast work on the skins, starting yellow_tang; every candidate passes fish_gate + the fleet legend; two-strike cap applies; resize stays exonerated**
+- VERIFY-34 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-35 verdict (OpenCode click): GO REDESIGN (human word 2026-11-29, queue walk): C3 shadow-half law-shape slice authorized from the REEF05R report Finding-2 menu (grounded-component form / shade-tolerant sunlit reference / re-pinned SHADOW_DIN; local-window ref stays rejected); pool half unchanged; selftest + collage control must still PASS (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **GO REDESIGN (human word 2026-11-29, queue walk): C3 shadow-half law-shape slice authorized from the REEF05R report Finding-2 menu (grounded-component form / shade-tolerant sunlit reference / re-pinned SHADOW_DIN; local-window ref stays rejected); pool half unchanged; selftest + collage control must still PASS**
+- VERIFY-35 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

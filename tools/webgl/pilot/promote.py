@@ -279,6 +279,18 @@ def stage_b(stem, skip_zip, gate_runner=None, parity_runner=None):
         excused['pigment'] = ('admission waiver, byte-identical numbers - DECISION-LOG '
                               '2026-11-19 clown entry')
         failed.remove('pigment')
+    if 'pigment' in failed and stem == 'queen_angelfish':
+        # V-33 waiver (human word 2026-11-29, APPROVALS row 39): excused ONLY on
+        # the exact recorded signature - contrast term, coverage passes. Drift
+        # re-blocks. Mirrors fish_gate.py pigment stage B.
+        sig_ln = [ln for ln in out.splitlines()
+                  if ln.startswith('queen_angelfish') and ' FAIL' in ln]
+        if len(sig_ln) == 1 and '(con 0.54) keep 127%' in sig_ln[0] \
+                and 'NO-VERDICT' not in out:
+            excused['pigment'] = ('V-33 waiver, con-0.54/keep-127% signature '
+                                  'matched (boldness, not erasure) - human word '
+                                  '2026-11-29, APPROVALS row 39')
+            failed.remove('pigment')
     if 'tank' in failed:
         if route['mode'] != 'na':
             pass                       # studio species: NO SHOT is a due re-shoot

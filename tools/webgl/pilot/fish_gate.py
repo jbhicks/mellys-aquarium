@@ -139,12 +139,28 @@ def main():
             # ONLY on its recorded signature (keep 13%); any drift, any other
             # failing species, or a NO-VERDICT (a blind row is not a pass)
             # stays red. Mirrors promote.py stage B.
+            # Human adjudication 2026-11-29 (V-33, APPROVALS row 39): the
+            # queen_angelfish v4 red is WAIVED on its exact signature —
+            # contrast term only (con 0.54 vs law 0.47), coverage keep 127%
+            # PASSES: "bolder, not erased". Same law: drift or a new species
+            # re-blocks.
             rows = re.findall(r'^(\S+)\s+FAIL\s+.*keep (\d+)%', r.stdout, re.M)
-            if rows == [('clown_wrasse', '13')] and 'NO-VERDICT' not in r.stdout:
+            queen_lines = [ln for ln in r.stdout.splitlines()
+                           if ln.startswith('queen_angelfish') and ' FAIL' in ln]
+            queen_ok = all('(con 0.54) keep 127%' in ln for ln in queen_lines)
+            if rows and set(rows) <= {('clown_wrasse', '13'),
+                                      ('queen_angelfish', '127')} and queen_ok \
+                    and 'NO-VERDICT' not in r.stdout:
                 code = 0
-                excused.append('pigment(clown_wrasse): admission waiver, '
-                               'keep-13% signature matched - log-only by human '
-                               'decision, DECISION-LOG 2026-11-19 clown entry')
+                if ('clown_wrasse', '13') in rows:
+                    excused.append('pigment(clown_wrasse): admission waiver, '
+                                   'keep-13% signature matched - log-only by human '
+                                   'decision, DECISION-LOG 2026-11-19 clown entry')
+                if ('queen_angelfish', '127') in rows:
+                    excused.append('pigment(queen_angelfish): V-33 waiver, '
+                                   'con-0.54/keep-127% signature matched '
+                                   '(boldness, not erasure) - human word '
+                                   '2026-11-29, APPROVALS row 39')
                 print('--> pigment EXCUSED (log-only human waiver, numbers above)')
         if name == 'tank' and code != 0:
             # APPROVALS row 3 (OPEN, human keep/bluer call pending): the
