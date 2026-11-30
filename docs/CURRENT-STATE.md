@@ -136,7 +136,9 @@
   (v0.25.44 start line @21:08:07). @9h19m: 0 error lines, memLevel all-normal,
   261 old-law retire events (build 45's V-36 sweep is NOT on the device yet).
   Watchdog `tools/sim/soak_watchdog.py` alarms into
-  `tmp/logs/soak-watchdog-20261129.log` if the log stalls >12 min.
+  `tmp/logs/soak-watchdog-20261129.log` if the log stalls >12 min. (relaunched under setsid after the first
+  plain-nohup launch died with its shell; verified alive 2 min in by its python
+  invocation pid 950096 + START line, not a bare pgrep echo).
 - **OPEN VERDICTS (hub http://192.168.1.49:8094/verify.html):** V-37 eye-law vs
   anatomy on solid-colour heads (reformulate / waive+cand2 / debt); V-38 F12 frame
   diet (fund combo / F12-first / reject) — now carries the DEVICE-CURRENCY numbers:
