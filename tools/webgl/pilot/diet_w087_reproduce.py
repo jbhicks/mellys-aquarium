@@ -38,6 +38,12 @@ LAW = 3.7384
 K = 0.87
 
 PREFIX = {
+    "yellow_tang": ["S2byellow"],
+    "queen_angelfish": ["QV4queen", "Q2queen", "queen_angelfish"],
+    "achilles_tang": ["S2bachilles", "S2bALTachilles", "S2bCTLachilles", "achilles"],
+    "convict_tang": ["S2cconvict", "S2bconvict", "convict"],
+    "humuhumu": ["humuhumu_v2", "humuhumu"],
+    "cleaner_wrasse": ["cleaner"],
     "moorish_idol": "moorish",
     "parrotfish": "parrot",
     "raccoon_butterfly": "raccoon",
@@ -87,7 +93,7 @@ def main():
     os.makedirs(tone_dir, exist_ok=True)
     rows = []
     for stem in stems:
-        prefix = PREFIX[stem]
+        prefixes = PREFIX[stem] if isinstance(PREFIX[stem], list) else [PREFIX[stem]]
         rec = report_row(stem)
         extra = []
         for flag, key in (("--saturation-boost", "saturation_boost"),
@@ -97,17 +103,29 @@ def main():
         ship = np.asarray(Image.open(os.path.join(FISH, f"{stem}_r.png")).convert("RGBA"))
         fw = ship.shape[1] // 24
         best = None
-        for flags in (extra, extra + ["--close-sheet-holes"]):
-            tag = "base" if len(flags) == len(extra) else "holes"
-            p1 = bake(stem, prefix, fw, os.path.join(STAGING, stem, f"repro_{tag}"), flags)
-            md, npix = diff_stats(np.asarray(Image.open(p1).convert("RGBA")), ship)
-            if best is None or md < best[1]:
-                best = (flags, md, npix, tag)
-            if md == 0:
+        for prefix in prefixes:
+            for flags in (extra, extra + ["--close-sheet-holes"]):
+                tag = "base" if len(flags) == len(extra) else "holes"
+                try:
+                    p1 = bake(stem, prefix, fw, os.path.join(STAGING, stem, f"repro_{prefix}_{tag}"), flags)
+                    rep = np.asarray(Image.open(p1).convert("RGBA"))
+                    if rep.shape != ship.shape:
+                        # honest class: union-height mismatch -> not the promoted round
+                        md, npix, tag = 256, None, f"{tag}+geom{rep.shape[0]}v{ship.shape[0]}"
+                    else:
+                        md, npix = diff_stats(rep, ship)
+                except RuntimeError as e:
+                    print(f"  {stem} {prefix} {tag}: BAKE FAILED ({e})", flush=True)
+                    continue
+                if best is None or md < best[1]:
+                    best = (flags, md, npix, tag, prefix)
+                if md == 0:
+                    break
+            if best[1] == 0:
                 break
-        flags, md, npix, tag = best
+        flags, md, npix, tag, prefix = best
         w = max(8, int(round(fw * K)))
-        p2 = bake(stem, prefix, w, os.path.join(STAGING, stem, f"w{w}_{tag}"), flags)
+        p2 = bake(stem, prefix, w, os.path.join(STAGING, stem, f"w{w}_{prefix}_{tag}"), flags)
         cand = np.asarray(Image.open(p2).convert("RGBA"))
         mib_ship = LAW * ship.shape[0] * ship.shape[1] * 4 / 2 ** 20
         mib_cand = LAW * cand.shape[0] * cand.shape[1] * 4 / 2 ** 20
@@ -117,7 +135,7 @@ def main():
                          mib_ship=round(mib_ship, 2), mib_w=round(mib_cand, 2),
                          ratio=round(mib_cand / mib_ship, 4),
                          combo=round(mib_cand / 2, 2)))
-        print(f"{stem:22s} repro maxdiff={md:3d} px={npix:7d} [{tag}]  "
+        print(f"{stem:22s} repro maxdiff={md:3d} px={str(npix):>7s} [{tag}]  "
               f"W{w}: {mib_cand:.2f}/{mib_ship:.2f} MiB ratio={mib_cand/mib_ship:.4f}",
               flush=True)
     json.dump(rows, open(os.path.join(STAGING, "w087_witness.json"), "w"), indent=1)
