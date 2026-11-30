@@ -114,7 +114,7 @@ def main():
     canvas = Image.new("RGB", (cols * (BOX_W + PAD) + PAD,
                                rows * (BOX_H + LABEL_H + PAD) + 44), BG)
     d = ImageDraw.Draw(canvas)
-    d.text((PAD, 10), "F12 CANDIDATE LEGEND - tmp/diet_f12 bytes, cell 4 cruise, "
+    d.text((PAD, 10), "F12 CANDIDATE LEGEND - tmp/diet_f12 bytes, candidate cell 4 = shipped frame 8 (cruise), "
                       "facing proof = even-cell identity + shipped facing calibration",
            fill=(225, 225, 225), font=f12)
     for i, (label, ia, ok) in enumerate(tiles):
