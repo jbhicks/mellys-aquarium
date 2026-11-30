@@ -8,9 +8,9 @@ frame size for that species (same WxH as the existing images/fish sheets: FRAME[
 warped per frame with a smooth backward-mapped displacement field on PREMULTIPLIED RGBA
 (cubic sampling), downscaled with premultiplied Lanczos, colour graded, and written as
 <name>_r.png (frames left->right) and <name>_l.png (each frame mirrored in place)."""
-import sys, os, argparse, json, hashlib, time
+import sys, os, argparse, json, hashlib, time, glob
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -412,9 +412,50 @@ def fin_fill_card(rgb, al):
     return out, al
 
 
+def apply_caudal_sharpen(im, name):
+    """FA09b: pre-sharpen the caudal-fan region of a cutout before baking.
+
+    Finds the polygon JSON in tools/fish-photo/src/, uses polygon index 1
+    (caudal fan, src-JPG pixel space), maps to cutout coords via x-181, y-144,
+    builds an alpha mask, sharpens the RGB channels where the mask is solid,
+    and returns a float64 0..1 RGBA array identical to input elsewhere.
+    """
+    src_dir = os.path.join(HERE, 'src')
+    files = glob.glob(os.path.join(src_dir, name + '_*.polys.json'))
+    if not files:
+        return im
+    polys = json.load(open(files[0]))
+    poly = polys[1]  # polygon index 1 = caudal fan
+    OX, OY = 181, 144
+
+    # Build L-mask at cutout size
+    cw, ch = im.shape[1], im.shape[0]
+    mask_img = Image.new('L', (cw, ch), 0)
+    dd = ImageDraw.Draw(mask_img)
+    mapped = [(p[0] - OX, p[1] - OY) for p in poly]
+    dd.polygon(mapped, fill=255)
+    mask_arr = np.asarray(mask_img, dtype=np.uint8)
+
+    # Sharpen RGB channels
+    sharpened_rgb = im[..., :3].copy()
+    rgb_pil = Image.fromarray((im[..., :3] * 255).astype(np.uint8), 'RGB')
+    sharpened = rgb_pil.filter(ImageFilter.UnsharpMask(radius=2, percent=120, threshold=2))
+    sharpened_rgb = np.asarray(sharpened, dtype=np.float64) / 255
+
+    # FA09b strike 2: density deficit is alpha-driven (translucent pale membrane),
+    # so lift alpha inside the fan mask and push stripe contrast harder.
+    m = mask_arr > 0
+    out = im.copy()
+    out[m, :3] = sharpened_rgb[m]
+    out[..., 3] = np.where(mask_arr > 0, np.minimum(1.0, im[..., 3] * 1.18), im[..., 3])
+    return out
+
+
 def build(name, a_):
     P = SPECIES[name]; tw, fh = FRAME[name]
     im = np.asarray(Image.open(os.path.join(a_.cut, name + '.png')).convert('RGBA')).astype(np.float64) / 255
+    if getattr(a_, 'caudal_sharpen', False):
+        im = apply_caudal_sharpen(im, name)
     al = im[..., 3]; rgb = im[..., :3]
     if getattr(a_, 'fill_holes', False):
         # direct-2D candidate: keying leaves enclosed alpha holes (dust after
@@ -510,6 +551,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('species', nargs='*')
     ap.add_argument('--frames', type=int, default=6); ap.add_argument('--cut', default=os.path.join(HERE, 'cut'))
     ap.add_argument('--out', default=os.path.join(HERE, 'out')); ap.add_argument('--grade', type=float, default=1.0)
+    ap.add_argument('--caudal-sharpen', action='store_true', help='pre-sharpen caudal-fan polygons (FA09b)')
     ap.add_argument('--fill-holes', action='store_true', help='fill enclosed keying holes in the cutout (direct-2D candidates)')
     ap.add_argument('--turn', action='store_true', help='also bake the 3-cell v1 turn sheet (28/58/85 deg)')
     ap.add_argument('--turn2', action='store_true', help='also bake the 5-cell turn2 fleet sheet (yaw 0..90)')
