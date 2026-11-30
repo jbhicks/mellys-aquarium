@@ -6673,3 +6673,27 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **MULTI-RETIRE TO 37 MiB (human word 2026-11-29, queue walk part 2): on activation, retire oldest species until fish art <= 37888 KiB (floor 4 live unchanged, trigger law stays 40 MiB); peak drops below the 2026-11-21 failure-onset with transient margin**
 - VERIFY-36 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-11-29 — VERIFY-37 opened: EYE-GAP art lane spent on yellow_tang — law-vs-anatomy conflict needs a human word (reformulate / waive+cand2 / catalogue debt)
+
+- **The lane.** V-34 funded an art lane for the held eye defects; yellow_tang got the
+  two authorized strikes on the EMBEDDED GLB texture (films consume GLB bytes; the
+  sidecar PNG differs — BAKE-02 consumed-URL witnessed per run). Strike 1: pale
+  periocular cream band. Strike 2: wider near-white band + outer periocular shade.
+  Both filmed through the canonical chain with unregistered prefixes
+  (`B-pilot-EYEGAP{1,2}yellow-f*`, `B2-EYEGAP{1,2}-yellow-f*`); registry untouched;
+  fish.js BAKE_GLB redirect reverted same command (verified 0 matches).
+- **The measurement.** Film-scale law probe (head-on turn2 cell): shipped ring 132.7
+  vs head 150.7 = 0.88x; cand1 1.23x; cand2 202.6 vs 161.1 = **1.26x, disc-ratio
+  2.34 → 3.57** — the eye reads far better — but **arc stays 0.00** in all three.
+  Cause (measured): brightening the ring raises the head-mean the ring is measured
+  against; at cell scale cand2's head luma p99 is 213, max 218 vs threshold ~215-217,
+  so ~1% of head pixels can clear where the law demands >=35% of the annulus. The
+  1.35x-head-mean law is self-defeating on solid-coloured heads; only non-honest
+  pure-white goggles clear it on the pixel budget.
+- **What:** hub card `eyegap-yt-37` + VERIFY V-37 (open) + APPROVALS row 43;
+  evidence `tools/webgl/shots/EYEGAP-YT/` (digest + head-on A/B). Paths: (1)
+  reformulate the law with a per-species reference (fleet numbers already exist in
+  eye_readability_gate.json); (2) waive with cand2 under an exact-signature waiver
+  (V-33 pattern) + fleet legend pass; (3) catalogue as per-species debt. Gate-law
+  change = human call (AGENTS.md); two-strike cap spent — only the verdict moves.

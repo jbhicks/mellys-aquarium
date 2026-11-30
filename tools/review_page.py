@@ -149,6 +149,13 @@ def scan_docs():
 
 
 CURATED = [
+    ("eyegap-yt-37",
+     "THE 1.35x RING LAW IS SELF-DEFEATING ON SOLID-COLOURED HEADS \u2014 the funded EYE-GAP art lane ran two honest strikes on yellow_tang: periocular contrast moved 0.88x \u2192 1.23x \u2192 1.26x (disc-ratio 2.34 \u2192 3.57, the eye reads far better), but arc stays 0.00 because brightening the ring raises the head-mean the ring is measured against: at cell scale only ~1% of head pixels can clear the ~215 threshold where the law demands 35% of the annulus. Pure-white goggles are the only pixel-budget path that clears \u2014 not photo-honest.\n",
+     "WHAT YOU ARE BEING ASKED: one word on the law-vs-anatomy conflict (gate law change = yours): (1) REFORMULATE \u2014 per-species reference instead of the head-mean self-reference (e.g. ring measured vs the species own pre-edit skin baseline, or vs a fixed sunlit reference): fleet-wide film numbers already exist (eye_readability_gate.json, 21 species) so calibration is a slice, not a study; (2) WAIVE WITH CANDIDATE \u2014 promote cand2 skin as an eye-readability improvement under an exact-signature waiver (like V-33) + fleet legend pass; (3) CATALOGUE AS DEBT \u2014 keep shipped bytes, note the law conflict per species.\n"
+     "WHAT\u2019S MEASURED (tools/webgl/shots/EYEGAP-YT/digest.txt): shipped ring 132.7 vs head 150.7 = 0.88x; strike1 1.23x; strike2 202.6 vs 161.1 = 1.26x, disc-ratio 3.57; head-region luma p99 213, max 218 vs thr ~215-217. Skin-level arc 0.191 \u2192 0.476 (probe\u2019s own constants, embedded GLB texture reproduced the lane record exactly). Candidates filmed through the canonical chain (BAKE-02 consumed-URL witnessed; unregistered B2-EYEGAP prefixes; fish.js redirect reverted same command).\n"
+     "WHY THIS IS YOURS: paths 1/2 change the gate law or sign an expected-red (AGENTS.md: gate calibration = human); path 3 leaves the TV eye reading soft on solid-colour species. The lane\u2019s two-strike cap is spent either way \u2014 only these three roads move.",
+     "shots/EYEGAP-YT/yt-headon-ab.png tools/webgl/shots/EYEGAP-YT/digest.txt",
+     "tools/webgl/pilot/eye_readability_probe.py law block, tools/webgl/pilot/ring_survival_scout.json (V-34 basis), docs/DEVLOG.md \u00a718aq+"),
     ("retire-swing-36",
      "RETIREMENT SWING PUTS LIVE FISH ART ABOVE THE MEASURED ALLOCATION-FAILURE ONSET \u2014 the 40 MiB law is a per-activation TRIGGER; the soak witness shows retirement firing at 41,564\u201354,793 KiB of fish art (219 retire lines in one session) with observed art up to 53,611 KiB, against a 2026-11-21 measured failure-onset of 51.0\u201352.3 MiB + build transient. The guard has been outrunning the wall by a hair, not by margin.\n",
      "WHAT YOU ARE BEING ASKED: one word on retirement pacing (a runtime-behavior change, so gated): (1) MULTI-RETIRE \u2014 retire until art <= 37 MiB on activation (floor 4 unchanged; the peak drops below onset with transient margin); (2) LOWER THE TRIGGER \u2014 single-retire stays, trigger 40->36 MiB (simpler law, one more species churns); (3) ACCEPT THE MEASURED RISK \u2014 keep the law, rely on the eviction gate + soak alarms watching the wall. The V-30 byte diet proceeds under ALL paths; this item is only about the swing between triggers.\n"
@@ -576,6 +583,9 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-37", "short": "EYE-GAP art lane spent (2 strikes): periocular contrast 0.88x->1.26x but arc stays 0 - law self-defeats on solid-yellow heads. Reformulate / waive-with-candidate / debt", "card": "eyegap-yt-37", "status": "open",
+      "unblocks": ["eye law shape for solid-colour species (6+ fleet FAILs share this class)"], "stories": ["FISH-ART-10"],
+      "title": "Yellow_tang eye law vs anatomy \u2014 funded art lane ran, measured, capped: ring ratio 0.88\u21921.26x, disc-ratio 3.57, arc 0.00 (thr ~215 unreachable over 35% of annulus at cell scale); choose reformulate / waive+cand2 / catalogue debt"},
     {"vid": "V-36", "short": "Retirement swing fires at 41.6-54.8 MiB, peak ABOVE measured failure-onset (51-52.3): multi-retire / lower trigger / accept-with-alarms", "card": "retire-swing-36", "status": "signed",
       "signed": "VERDICT 2026-11-29 (OpenCode click): MULTI-RETIRE TO 37 MiB (human word 2026-11-29, queue walk part 2): on activation, retire oldest species until fish art <= 37888 KiB (floor 4 live unchanged, trigger law stays 40 MiB); peak drops below the 2026-11-21 failure-onset with transient margin",
       "unblocks": ["retirement pacing decision (ROKU-05 lane companion)"], "stories": ["ROKU-05"],
