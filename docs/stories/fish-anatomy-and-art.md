@@ -1024,8 +1024,8 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       through the production assembly law byte-compares to the shipped cell to
       1 paste-rounding px — the reconstruction IS the chain. MEASURED, gate's
       OWN law: yellow_tang FAILS ring edge at FULL FILM RESOLUTION at every
-      yaw (arc 0.00 < 0.35; ring 1.04–1.08x head vs the 1.35x law; negatives
-      468–1212 px tall), and the same verdict at DS (1.42) / rebuilt-CELL
+      yaw (arc 0.00 < 0.35; ring 1.04–1.08x head vs the 1.35x law; head-on
+      negative content 468x812 px growing to 1215x837 px across the arc), and the same verdict at DS (1.42) / rebuilt-CELL
       (2.344) / SHIPPED (2.344) — the assembly TRANSMITS, it does not crush.
       humuhumu agrees across the whole ring/pupil chain (skin 4.31 -> master
       film 6.3 (n=24) -> production-downscale reconstruction 4.08 (n=20) ->
@@ -1043,7 +1043,9 @@ dark run 0.58 of the head, 0 bright gap columns) and `moorish_idol` (0.12 wide,
       skin pigment contrast (a bright periocular gap that beats the head),
       species by species — which reopens the funding question the caveat
       thought it had moved past; that is a human art-lane call, not a gate
-      nuisance, and joins the V-33-family asks next round.
+      nuisance — REGISTERED 2026-11-29 as VERIFY-34 (card ring-eyegap-34,
+      evidence shots/RINGSURV/ring_survival_stations.png): fund the eye-gap
+      art lane, accept the held defects as permanent, or reformulate the law.
 
 ### Task 1 recalibration — three law bugs fixed, queen verified on the eye (measured 2026-11-28)
 
