@@ -99,7 +99,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## Tasks
 
-- [ ] **FLEET-GATE RE-BASELINE after the 11-27/28 promotions (A lane, opened
+- [x] **FLEET-GATE RE-BASELINE after the 11-27/28 promotions (A lane, opened
       2026-11-29 by the first full fish_gate run since `8212080`).** Two
       stage-reds, both fail-closed BY DESIGN, both name no art verdict yet:
       (1) `facing` — its own 3-species control reads 2/3 nose-right
@@ -140,6 +140,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       "sheets filmed facing the WRONG WAY: none"), eyeread green
       (EYE-GATE PASS, 10 held), wall 133.4s. The fleet is exactly one human
       verdict (V-33) away from a green fish_gate.
+      CLOSED 2026-11-29: the re-baseline work itself is done and committed
+      (`3ddaad0`); the sole standing red is fail-closed BY DESIGN pending the
+      numbered verdicts (V-33 pigment; V-34 registers the eye-law ruling that
+      the re-run's eyeread context produced). Open human asks live on
+      `/verify.html`, not in the task list — no further board work here.
 
 - [x] water.js + coral.js extraction — `e2d415e`
 - [x] main.js module wiring (water+coral integrated, cache-bumped) — `986d1a8`, `2e86eff`

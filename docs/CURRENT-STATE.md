@@ -3,6 +3,53 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-29 afternoon (orchestrator A duty, standing goal)
+
+- **HOST/SYSTEM: usage-meters error fixed — root cause was the plugin
+  pointing at a stale lemonade IP.** `z13-lemonade` (the bedroom box) moved
+  `.195 -> .196` via DHCP; the meters config was repointed and a router DHCP
+  reservation added so it stops drifting; verified end-to-end while the box
+  was awake (real readings through the new path). The box is a sleeper: when
+  asleep the row shows no data — that is expected, not a fault.
+- **DEVICE: v0.25.43 still running; the extended soak is alive** (repo-side
+  `tmp/logs/roku03-soak-v0.25.43-20261129b.log`, bytes verified advancing —
+  liveness by output, never by bare pgrep).
+- **fish_gate fleet re-baseline CLOSED (`3ddaad0`):** the 11-29 fleet run's
+  two reds resolved — `facing` was STALE CALIBRATION, not art (cleared via
+  the probe's sanctioned `--calibrate --ref-rev` path: achilles vs `5e21846`
+  0.94/0.66, anthias vs `9390e08~1` 1.00/0.48, moorish vs `3e7f517~1`
+  1.00/0.71, mirrored controls all passed; zero art bytes touched; also fixed
+  a hardcoded-date honesty bug in `calibrate()`). Fleet re-run: **FAILED
+  STAGES: pigment ONLY**, wall 133.4s — the fleet is exactly one human
+  verdict (V-33) away from a green fish_gate, and correctly stays RED until
+  then (fail-closed is the feature).
+- **EYE LANE, two rulings, both measured:** (1) substrate caveat SETTLED
+  (`9040c42`): the native skins carry the eye structure for every measurable
+  held defect (ring/pupil 3.1–83.8x, disc radius 23–47 px vs 1–2 px surviving
+  to the cell); law stays at sheet level — the fused eye IS what the TV shows.
+  (2) RING-SURVIVAL scout ANSWERED (`ede93f0`): walking the byte-faithful
+  production chain with the GATE'S OWN law, the failures exist AT FULL FILM
+  RESOLUTION (yellow_tang ring edge arc 0.00 at all 5 yaws, ring 1.04–1.08x
+  head vs the 1.35x law; humuhumu fused band at film scale AND cell; rebuilt
+  cells byte-match shipped to 1 paste-rounding px) — **the resize law is
+  exonerated; the correction to (1)'s denominators is recorded in the story;
+  the repair route is skin contrast, a human art-lane call.**
+- **OPEN VERDICTS (hub `/verify.html`): V-33** queen v4 pigment red — a
+  BOLDNESS finding (keep 127% coverage passes, contrast 0.54 vs law 0.47
+  fails; v3 measured PASS keep 105% con 0.45, so the step came with the V-25
+  raw-sculpt promotion): waiver / desaturation lane / law change. **V-34 NEW:**
+  eye-gap fidelity conflict at source (fund the art lane / accept as permanent
+  / reformulate the law). Plus V-32 (FA09 tail), V-31 (marine snow), V-30
+  (express eviction, full day-cycle evidence), V-29 (43 deploy witness).
+  Hub 60 cards, prose-guard 0; V-33/V-34 badges proven on the SERVED pages.
+- **GATES: check_all 19/0 at tip; no fish bytes changed this session** (fish
+  changes stay gated on V-33 by design). Nothing deployed, promoted or
+  packaged this session.
+- Docs: DECISION-LOG x3 today (facing re-baseline, V-33, scout + correction),
+  story FISH-ART-10 caveat + scout rulings, BOARD journal + task closure all
+  current; duty servers re-armed after this morning's outage (8091/8082/8094
+  all answering).
+
 ## Status snapshot — 2026-11-29 noon (orchestrator, standing goal)
 
 - **DEVICE: v0.25.43 running, 10-hour soak COMPLETE and clean** — 604 LIVE
