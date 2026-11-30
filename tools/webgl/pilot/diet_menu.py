@@ -120,6 +120,10 @@ def main():
     scen = [
         scenario(rws, "F12 fleet-wide (12-frame gait, human verdict required)", f12),
         scenario(rws, "F12 + swim-only W0.87 fleet-wide", f12w),
+        scenario(rws, "W0.75 swim+turn fleet-wide (deep shrink, gait kept)",
+                 lambda r: wk(r, 0.75)),
+        scenario(rws, "swim-only W0.75 fleet-wide (gait + turn native)",
+                 lambda r: r["swim_mib"] * 0.75 ** 2 + r["turn_mib"]),
         scenario(rws, "W0.87 fleet-wide (-24% per species, same frames)",
                  lambda r: wk(r)),
         scenario(rws, "W0.87 top-6 only",
