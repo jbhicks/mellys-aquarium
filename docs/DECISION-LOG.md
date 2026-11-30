@@ -6868,7 +6868,7 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   short restored to their original scope.
 - **What that unblocks:** nothing by itself — the F12 fleet art commit is gated on **V-40**, which is a
   one-line gate-law word and has no art consequence. V-37 stays open on its own clock.
-- **Evidence:** `tools/webgl/shots/F12-LM/digest.txt` (24-species A/B: every landmark class under the 24-cell
+- **Evidence:** `tools/webgl/shots/F12-LM/digest.txt` (13-row A/B, one per anchored species of the 24-species fleet: every landmark class under the 24-cell
   law on the pre-diet bytes vs the runtime law on the shipped bytes; max fleet shift 0.05, mixed sign).
 
 ## 2026-11-30 — power cycle survived; the last FIVE literal-24 sites were in the bake/promotion path itself
@@ -6957,3 +6957,42 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Acceptance:** the sweep grep, widened to include `README`/`RUNBOOK`/`CURRENT-STATE`/`DEVLOG`, returns **0
   unanchored present-tense hits** (a hit counts as anchored if a date or past-tense marker is within ±8 lines).
   Quick suite unchanged at 21/21; these are prose-only edits, no bytes, no manifest, no package.
+
+## 2026-11-30 — the hub was serving the WRONG EVIDENCE FILE, not just hiding some (measured 4 collisions)
+
+- **Found while making VERIFY-40 decidable.** I went to check that the V-40 card linked its own digest and
+  it did not — and the reason was worse than a missing link. Two independent bugs in `review_page.py`'s
+  evidence pipeline, both silent:
+  1. **Dropped**: the token regex admitted images and `.py` only, so every written digest cited on a card
+     (`shots/**/digest.txt`, `*-SUMMARY.md`, `MEASURE.json`, `*-GATE-TABLE.md`) was filtered out with no
+     marker. Measured after the fix: **18 text-evidence links now served** on the index, **2 on**
+     `verify.html` — which is the whole difference between "here are some pictures" and an evidence-backed
+     verdict on the two blocking cards.
+  2. **Wrong file**: the token character class excluded `/`, so a *qualified* citation like
+     `shots/F12-LM/digest.txt` was captured as the bare name `digest.txt`, then resolved by ROUTES-order
+     `rglob`, **first match wins**. Measured: **4 distinct citations served a file other than the one named** —
+     VERIFY-40 was handed `shots/DIET-F12/digest.txt` (another round's numbers), and three gate scripts
+     (`fish_gate.py`, `pigment_gate.py`, `pigment_landmarks.py`) resolved into a **frozen sandbox copy of the
+     repo under `shots/queen-r2/E2/sandbox/`**. A human clicking "the gate source" would have read a stale
+     snapshot and reasoned from it. Same class hit `shots/direct2d/pink_maomao_motion.gif` (a root-level
+     lookalike won). A wrong link is worse than a dead one: it looks verified.
+- **Fix**: both token regexes are path-aware (cited path always wins; the basename `rglob` guess is now
+  reachable only for genuinely bare citations), text evidence is admitted and capped separately so a new text
+  link can never evict a verdict frame from the image cap, and any qualified citation inside a mounted tree
+  that is *not* on disk now prints `evidence off-disk` instead of vanishing. Repo paths the hub does not mount
+  (`docs/APPROVALS.md`) stay plain text on purpose — a dead link is not an improvement.
+- **`tools/review_page_selftest.py`, wired as `hub-evidence`** (quick suite now **22/22**): the 5 measured
+  collisions, a full-pipeline extraction control using the real `pink_maomao_motion.gif` basename clash, a
+  hub-wide "no served URL may come from a sandbox/tmp snapshot" sweep over all 66 cards, the vanished-evidence
+  reporting, and a source control that no path-blind token regex survives. **Teeth shown**: restoring the
+  path-blind IMG regex failed 5 controls with exit 1 and printed the substitution it caught
+  (`/shots/pink_maomao_motion.gif` where `direct2d/` was cited); the revert restored green.
+- **Proven on the served pages, not the generator's exit code** (hub-internals law): index carries
+  `/shots/F12-LM/digest.txt`, zero `sandbox` URLs, zero off-disk false alarms; `verify.html` carries both
+  blocking cards' digests.
+- **Measured-numbers correction while linking the digest**: `docs/APPROVALS.md` row 46 and the 2026-11-30
+  DECISION-LOG entry both called it a "24-species A/B". The digest is **13 rows** — one per species with a
+  landmark anchor, out of the 24-species fleet. The fleet count is 24; the detector's pool is not. Both
+  corrected rather than left to be believed by the next reader (that is the same class as the phantom chord).
+- **Reversal**: hub rendering only + one test file. Cards, evidence bytes, gates and the gated F12 promotion
+  are untouched; the 55-file change set is unchanged.

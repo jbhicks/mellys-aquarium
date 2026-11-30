@@ -50,7 +50,14 @@ PENDING = [  # phrases marking a row as waiting on the human (guard-only)
     "review, not a parameter", "queued with the verdict",
 ]
 NEAR_NEGATED = re.compile(r"(?i)\b(closed|resolved|retracting|landed|moot)\b")
-IMG = re.compile(r"[A-Za-z0-9_.{}-]+\.(?:png|jpg|jpeg|gif|webp|py)\b")
+# PATH-AWARE SINCE 2026-11-30. The class used to exclude "/", so a qualified token like
+# `shots/F12-LM/digest.txt` was captured as the BARE NAME `digest.txt`, which then went
+# through the bare-filename rglob fallback and came back as whatever same-named file sorts
+# first under the mounts - the VERIFY-40 card was serving `shots/DIET-F12/digest.txt`, a
+# DIFFERENT round's evidence, as its own. A wrong link is worse than a missing one: it
+# looks verified. Qualified tokens now resolve exactly (the rglob fallback is guarded to
+# single-segment tokens, so it only ever guesses where the citation never named a path).
+IMG = re.compile(r"(?:[A-Za-z0-9_.{}-]+/)*[A-Za-z0-9_.{}-]+\.(?:png|jpg|jpeg|gif|webp|py)\b")
 
 
 def resolve_token(tok):
@@ -84,17 +91,71 @@ def resolve_token(tok):
     return None
 
 
-def resolve_evidence(text, cap=6):
-    out, seen, missing = [], set(), []
-    for tok in IMG.findall(text):
+TEXT_EVIDENCE = re.compile(r"(?:[A-Za-z0-9_.{}-]+/)*[A-Za-z0-9_.{}-]+\.(?:txt|md|json|log)\b")
+MOUNT_ROOTS = [(REPO / dirrel).resolve() for _, dirrel in ROUTES]
+MOUNT_REPO_PARTS = [tuple(p.relative_to(REPO).parts) for p in MOUNT_ROOTS]
+
+
+def _served_relatives(tok):
+    """A citation may reach a mount as `shots/x/y.png`, `tools/webgl/shots/x/y.png`, or a
+    bare name. Yield (root, relative path) for every mount the token claims to sit in."""
+    parts = Path(tok).parts
+    for root, mount_parts in zip(MOUNT_ROOTS, MOUNT_REPO_PARTS):
+        if parts[:len(mount_parts)] == mount_parts:          # full repo-style path
+            yield root, Path(*parts[len(mount_parts):])
+        elif parts[0] == mount_parts[-1]:                    # mount-relative path
+            yield root, Path(*parts[1:])
+        elif len(parts) == 1:                                # bare name: the mount itself
+            yield root, Path(*parts)
+
+
+def _looks_served(tok):
+    """Could the hub have served this, i.e. does the cited path sit inside a mounted
+    tree? Measured by the bytes, not by a prefix list: a citation like
+    `docs/APPROVALS.md` is a repo pointer the hub never mounts (a dead link would be
+    worse than none), while `shots/F12-LM/gone.txt` is evidence that USED to be on disk
+    and must be reported rather than vanish. Parent directory exists under a mount and
+    the file does not -> served-capable-but-missing."""
+    for root, rel in _served_relatives(tok):
+        if len(rel.parts) < 2:
+            continue          # bare names are guessed by rglob, never reported missing
+        p = root / rel
+        if p.is_file() or (p.parent.is_dir() and root in p.parents):
+            return True
+    return False
+
+
+def resolve_evidence(text, cap=6, text_cap=3):
+    """Evidence tokens -> served URLs, images first (they are the verdict frames).
+
+    FIXED 2026-11-30. This took one regex (images + `.py`) and dropped anything else
+    with no marker at all, so every WRITTEN digest a card cited - `shots/**/digest.txt`,
+    `*-SUMMARY.md`, `MEASURE.json` - vanished from the served page. The blocking item
+    (VERIFY-40) was one of them: the human was handed the pictures without the numbers
+    that the three roads are measured on. Two laws drove the shape of the fix: (a) a
+    text token that names a MOUNTABLE location must never vanish silently - it is now
+    reported `evidence off-disk` like a missing image; a bare repo citation such as
+    `docs/APPROVALS.md` stays unlinked because the hub does not mount `docs/` and a
+    dead link is worse than none; (b) the new links must not evict a verdict frame from
+    `cap`, so text evidence gets its own `text_cap` and is appended after the images.
+    """
+    out, docs, seen, missing = [], [], set(), []
+    pairs = [(tok, False) for tok in IMG.findall(text)] + \
+            [(tok, True) for tok in TEXT_EVIDENCE.findall(text)]
+    for tok, is_text in pairs:
+        if tok in seen:
+            continue
+        seen.add(tok)
         if "{" in tok:
             missing.append(tok)  # brace-globbed series, bytes on another machine
             continue
         url = resolve_token(tok)
-        if url and url not in seen:
-            seen.add(url)
-            out.append(url)
-    return [(u, True) for u in out[:cap]] + [(m, False) for m in missing[:2]]
+        if url:
+            (docs if is_text else out).append(url)
+        elif _looks_served(tok):
+            missing.append(tok)   # a qualified verdict frame may vanish just as quietly
+    return ([(u, True) for u in out[:cap]] + [(u, True) for u in docs[:text_cap]] +
+            [(m, False) for m in missing[:2]])
 
 
 def clean_ask(line, pos):

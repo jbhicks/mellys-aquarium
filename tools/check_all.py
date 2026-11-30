@@ -78,6 +78,11 @@ QUICK = [
     # The F12 diet exposed the same literal-24 in 11 tools; this locks the single derived law.
     # Negative control demonstrated 2026-11-30: a re-introduced `// 24` names file and line.
     ("frames-law-selftest", [PY, "tools/webgl/pilot/frames_law_selftest.py"], 60),
+    # The hub is the human's only window on verdict evidence. Found 2026-11-30: text digests
+    # were dropped from cards entirely, and 4 qualified citations resolved to the WRONG FILE
+    # (a basename collision served another round's digest; 3 gate scripts came from a frozen
+    # sandbox copy under shots/). This locks cited-path-wins and reports vanished evidence.
+    ("hub-evidence", [PY, "tools/review_page_selftest.py"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
