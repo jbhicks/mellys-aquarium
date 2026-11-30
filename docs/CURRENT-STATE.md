@@ -19,6 +19,10 @@
   (the runbook records an IP drift `.195 -> .196` once before).
 - **Servers running from this tree**: hub `:8094`, slot A page `:8091`, shot sink `:8082` (POST-only —
   a GET returns nothing, that is health). `:8081` is caddy/strixite, not ours.
+- **Hub evidence bug fixed (`ad8110b` + regenerated pages)**: qualified citations were resolving to the
+  WRONG FILE by basename collision - VERIFY-40 was served another round's digest, and three gate scripts
+  came from a frozen sandbox copy under `shots/`. Text digests were also being dropped entirely (18 links
+  now serve, 0 before). Guard wired as check_all row `hub-evidence`; quick suite **22/22**.
 - **Prose-law sweep DONE in-house** (8 live sentences restated, 15 dated histories left as evidence,
   0 unanchored present-tense hits; two stale-shipped-claim bugs found by measuring). Nothing queued in
   that lane; the z13 box only matters if it is needed for a future bounded child.
