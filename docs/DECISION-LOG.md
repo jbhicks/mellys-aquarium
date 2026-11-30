@@ -6996,3 +6996,33 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   corrected rather than left to be believed by the next reader (that is the same class as the phantom chord).
 - **Reversal**: hub rendering only + one test file. Cards, evidence bytes, gates and the gated F12 promotion
   are untouched; the 55-file change set is unchanged.
+
+## 2026-11-30 — the dead child came back alive: a late `frames_law_selftest` delivery, judged by re-running it
+
+- **What arrived.** `dccb19b` on `live/B` (12:05, i.e. **after** `59fb4c6`): the pre-power-cycle slot-B
+  dispatch delivered its own `tools/webgl/pilot/frames_law_selftest.py` + a `frames-law-selftest` row in
+  `check_all.py` — the identical path and identical row id I had written in-house at `2daa8fd`. Reported
+  "ACCEPTANCE: PASS", and the acceptance was real; it was simply the wrong copy of a closed lane.
+- **My first read was wrong and measuring fixed it.** I opened by telling the human the child's numbers
+  were "the *old* world" (`agree at 24`, `10 consumers`). Running the child's file against the current tree
+  printed **`TEST C - runtime and FISH_FRAMES agree at 12`** and exit 0: there is no hard-coded 24 anywhere
+  in it — control A parametrizes `(24, 12, 17, 1)`. The 24 came from the catalog in *its* tree (the diet is
+  still uncommitted), which is correct behaviour for a test that reads the runtime. Same law I keep applying
+  to children: an orchestrator's eyeballed inference is a hypothesis until it is run.
+- **Verdict: not merged, nothing ported, nothing lost.** Coverage is a strict subset (10 of 15 slicers; its
+  "exactly one copy" scan walks the same closed list mine does, so no repo-wide reach), and it lacks the
+  forbidden-literal control that the shipped version's demonstrated negative control exercises. Merging would
+  have been a pure clobber: same filename, same `check_all` row id, weaker gate.
+- **`live/B` is not a divergence.** `4457c90` (its base) is absent from `main` because it is the **pre-amend**
+  commit of round 2: `git diff 4457c90 9970e9f` is exactly one line of `manifest_check.py` — the one-arg
+  `_uncurated(key)` call the round-2 amend replaced with the two-arg form. Proven, not inferred, so the earlier
+  "orphaned worktree base" note in CURRENT-STATE now has its mechanism on record.
+- **Protocol damage, and the fix.** Two agents held one lane: the child kept a claim the orchestrator had
+  silently re-taken when the endpoint looked dead. Neither side did anything wrong, and no merge conflict
+  would ever have caught it — which is why it is INCIDENTS **#9**, with two laws: (a) a stalled lane is not
+  re-takable until a pushed BOARD commit cancels the claim and names the canonical file; (b) a late delivery is
+  judged by re-running it and diffing its base against the amended-away commit, never by reading its report.
+  Pointer added to `coord/README.md` §5.
+- **Housekeeping:** the child's implementation kept as evidence in gitignored
+  `tmp/late-child-frames_law_selftest-dccb19b.py` (5070 bytes) and `live/B` left pointing at its commit; slot B
+  tree clean (0 modified). No tracked file of mine was overwritten — `dirty` stayed at the 55 gated F12 files.

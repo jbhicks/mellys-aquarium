@@ -57,3 +57,31 @@ hits friction without adding an entry here has let the strategy rot.
    absolute paths, integration branch existence, and `ss -tlnp` port owners
    before assigning slots — and keep machine-specific volatile facts on
    BOARD, not in README.**
+
+## 2026-11-30 — a dispatch outlived the reboot and delivered a second copy of a closed lane
+
+9. **A lane re-taken in-house was still live in the child.** Before the 2026-11-30 power cycle the
+   `frames_law_selftest.py` lane was briefed to slot B (Lemonade/Qwen on z13). The box went dark with
+   the rest of the LAN, the child had written nothing at the stop, and the orchestrator re-took the
+   lane in-house the same morning — committing `frames_law_selftest.py` plus a `frames-law-selftest`
+   row in `check_all.py` (`2daa8fd`). Two hours later the child came back and delivered **a different
+   implementation of the same file at the same path, adding the same row name** (`dccb19b` on
+   `live/B`, based on `4457c90`). Merging it in merge order would have silently replaced a 15-importer
+   gate with a 10-importer one and left `check_all` carrying a duplicate row id.
+- **What the measured check said** (before any of it was called lost work): the child's 10 consumers
+  are a strict subset of the shipped 15; its "one copy" scan walks the same closed list, so no extra
+  coverage; and run against the CURRENT tree it **passes** — its `agree at 24` had come from the
+  catalog in *its* tree, not from a hard-coded 24, which is exactly why the report had to be re-run
+  rather than read. `4457c90` is not in `main` because it is the **pre-amend** base: `git diff
+  4457c90 9970e9f` is one line of `manifest_check.py`, the one-arg `_uncurated(key)` the round-2 amend
+  fixed. Nothing diverged, nothing was lost, nothing was merged.
+- **New law: a stalled lane must be cancelled before it is re-taken.** When a child goes silent
+  (crash, reboot, offline endpoint), the lane is not yours again until a pushed BOARD commit says the
+  claim is cancelled/superseded — and that commit must name the file you are about to write as the
+  canonical one. Silent in-house re-taking is the verbal claim that INCIDENTS #3 already cost us once,
+  wearing a different hat: there is no merge conflict to catch it, because both authors did the work
+  correctly.
+- **New law: judge a late delivery by re-running it, not by reading its report.** A child's numbers
+  are measurements of the tree it stood in. Check `git log main..<slot>`, `git merge-base
+  --is-ancestor`, and a content diff against the amended-away base before deciding whether a late
+  commit is a conflict, a gap, or just history.

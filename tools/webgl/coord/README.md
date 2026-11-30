@@ -99,6 +99,11 @@ verbally and done by two agents at once — INCIDENTS #3). A task is yours only
 when the `[~slot]` in BOARD is a **pushed commit**. If someone rebased over
 your claim, they won; pick another line, don't re-do work.
 
+**Reclaiming a stalled lane (INCIDENTS #9).** A lane whose child went silent (crash, reboot, offline
+endpoint) is NOT yours again until a pushed commit here cancels/supersedes the claim and names the
+file you intend to write as canonical. Re-taking it in-house without that line risks two correct
+implementations of one path — which no merge conflict will catch.
+
 ## 6. Journals and handoff
 
 Write only in `coord/<slot>.md` (append-only; TEMPLATE.md to start). To hand
