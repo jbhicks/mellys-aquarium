@@ -142,8 +142,8 @@
 - **OPEN VERDICTS (hub http://192.168.1.49:8094/verify.html):** V-37 eye-law vs
   anatomy on solid-colour heads (reformulate / waive+cand2 / debt); V-38 F12 frame
   diet (fund combo / F12-first / reject) — now carries the DEVICE-CURRENCY numbers:
-  modal 16-set roster artTotal = 49.0 MiB incl the legacy `turn_` class; measured
-  combo fraction x0.439 -> ~21.5 MiB = zero-eviction margin. Build 45 (V-36 sweep)
+  modal 16-set roster artTotal = 49.0 MiB incl the legacy `turn_` class; corrected
+  combo fraction x0.4745 (legacy turn_ = 3-cell, never halves) -> ~23.3 MiB = zero-eviction margin. Build 45 (V-36 sweep)
   packaged-ready, needs its own deploy word.
 - **MORNING RUNBOOK:** (0) stop the soak deliberately: `kill` the
   `roku03_soak_recorder.py` pid (it never ends on its own; the digest's final
