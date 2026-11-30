@@ -254,8 +254,10 @@ effort agree. Different families move differently.
 6. Film slow/cruise/burst variants where visible at Roku size. Select and blend
    state by effort with hysteresis; do not simply play one cycle faster for
    every speed.
-7. Retune only after A/B review. More frames are not the default fix; current
-   24-frame art plus 60 fps presentation is already a reasonable cruise base.
+7. Retune only after A/B review. More frames are not the default fix; the runtime-frame
+   cruise art (24f when written; the measured F12 diet halved it to 12 cells at an unchanged
+   cell size on 2026-11-30, VERIFY-38) plus 60 fps presentation is already a reasonable cruise
+   base. The count is `fishFrames()`, never a literal — see `tools/webgl/pilot/frames_law.py`.
 
 ### Seam measurement (2026-11-19)
 

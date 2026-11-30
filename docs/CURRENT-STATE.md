@@ -19,9 +19,9 @@
   (the runbook records an IP drift `.195 -> .196` once before).
 - **Servers running from this tree**: hub `:8094`, slot A page `:8091`, shot sink `:8082` (POST-only —
   a GET returns nothing, that is health). `:8081` is caddy/strixite, not ours.
-- **Queued, nothing else in flight**: the slot-B prose-law lane (16 present-tense "24-frame" sentences
-  in `pilot/GATES.md`, `docs/ROADMAP.md`, four stories) waits on the z13 endpoint — see the `[~B]`
-  QUEUED row in `coord/BOARD.md`.
+- **Prose-law sweep DONE in-house** (8 live sentences restated, 15 dated histories left as evidence,
+  0 unanchored present-tense hits; two stale-shipped-claim bugs found by measuring). Nothing queued in
+  that lane; the z13 box only matters if it is needed for a future bounded child.
 - **Words outstanding**: **V-40** (gates the F12 commit + push) · V-37 (eye anatomy) · V-39 (spotfin) ·
   FA-V32 (`fa09-tail-32`) · and build-45's deploy word. Build 45 stays UNDEPLOYED.
 

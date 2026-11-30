@@ -36,7 +36,8 @@ The active product line lives on `main` (see [`CURRENT-STATE.md`](CURRENT-STATE.
 for the latest deployed build, live runtime witness, and active lanes, and
 [`APPROVALS.md`](APPROVALS.md) for queued human decisions).
 
-The foundational pipeline is proven: 24-frame transparent swim sheets, lazy
+The foundational pipeline is proven: transparent swim sheets at the runtime frame law
+(`fishFrames()` cells — 24 until the measured V-38 F12 diet halved them to 12 on 2026-11-30), lazy
 turn art, deterministic packaging (`tools/package.py`), a unified blocking
 pre-flight and regression runner (`tools/check_all.py`), generated runtime
 tables (`source/fish_art_table.brs`, `source/reef_anchors.brs`), modular

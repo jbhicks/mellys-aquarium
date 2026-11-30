@@ -180,8 +180,10 @@ Every new species must satisfy, before promotion:
 
 ## Cost and risk
 
-Each 24-frame species at a small cell (60–100 px wide) costs roughly 300–700
-KiB decoded, plus a turn sheet. The device currently peaks near 20 MB with
+Each species costs **290–1535 KiB decoded across both directions** (measured 2026-11-30
+over the shipped 12-cell sheets: min `cleaner_wrasse` 1200×31 = 290 KiB, median 675 KiB,
+max `moorish_idol` 1680×117 = 1535 KiB; 16.00 MiB for the whole 24-species swim fleet),
+plus a turn sheet. The device currently peaks near 20 MB with
 ~500 MB available, so memory is not the constraint; **zip size and visual
 density are** — a tank that suddenly has twenty small fish will look busy
 rather than alive.

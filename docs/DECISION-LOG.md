@@ -6931,3 +6931,29 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   the Windows Lemonade service is not up (or the lease moved again; the runbook already records one
   drift `.195 -> .196`). No config edit made: with the port closed at both addresses, changing the URL
   would be guessing. The queued slot-B prose-law lane waits on that box.
+
+## 2026-11-30 — the frame-law PROSE sweep (closed in-house, not slotted): 8 live sentences, 15 histories kept
+
+- **Why in-house:** the lane was specified for slot B, but the orchestrator owns roadmap/story prose anyway
+  (`AGENTS.md`, orchestrator/sub-agent protocol) and the z13 endpoint is dark on a healthy LAN. Blocking my own
+  doc lane behind an unreachable clerk would have been the worse error.
+- **Classification was the work, not the edit.** 23 hits across the doc set; only 8 were live law. The rest are
+  dated evidence — the 6f-era dead-art `git rm`s at 630px, the `b459b94`/`73308e9` backward-ART sheets, the
+  2026-11-19 seam measurements (17/22), the filmstrip filenames, the FIXED-&-SHIPPED 2026-11-28 rebuild plan.
+  Rewriting those would have destroyed the record the measured-numbers law exists to protect. Fixed: the
+  `pigment_gate` window-law input, the `expected_cell` formula in the stage-3d write-up (it taught `width//24`,
+  the exact half-cell bug), the ROADMAP pipeline claim, the anatomy art-allocation law, the motion retune bullet,
+  two `direct-2d-audit` bullets, and the per-species RAM cost.
+- **Two genuine doc-vs-bytes divergences surfaced by measuring instead of relabelling** (measured-numbers law):
+  `direct-2d-audit` claimed `spotfin_r.png` *is* 2400×71 — the shipped bytes are **1200×73**, so the height was
+  already wrong before the diet moved (the direct-2D promotion changed it) and the fill numbers quoted against it
+  belong to a sheet that no longer exists; they are now attributed to 2026-11-21 rather than deleted. And the
+  same story's recipe says `--frames 24`: copied today, that produces a 24-cell sheet whose mismatch **cannot
+  raise** (cell size unchanged by the diet) — the trap class, in a document. Marked, with the reason.
+- **Re-measured cost law for the palette story:** per species, both directions, from the shipped bytes:
+  min 290 KiB (`cleaner_wrasse` 1200×31), median 675 KiB, max 1535 KiB (`moorish_idol` 1680×117), **16.00 MiB for
+  the 24-species swim fleet**. The old prose said "roughly 300–700 KiB decoded", which was a 24f-era estimate.
+  The device peak clause stays (a different quantity, measured on hardware, and now only an upper bound).
+- **Acceptance:** the sweep grep, widened to include `README`/`RUNBOOK`/`CURRENT-STATE`/`DEVLOG`, returns **0
+  unanchored present-tense hits** (a hit counts as anchored if a date or past-tense marker is within ±8 lines).
+  Quick suite unchanged at 21/21; these are prose-only edits, no bytes, no manifest, no package.

@@ -67,10 +67,14 @@ target frame cell, nose side recorded.
 - **Measured:** 731×493; alpha coverage 237,558 px; **fill-of-bbox 0.687**;
   holes 409 px (0.17%); **no edge contact**; cutout-vs-photo bright-mask IoU
   0.841.
-- **Shipped comparison:** `images/fish/spotfin_r.png` is 2400×71 (24 cells of
-  100×71), fill min 0.576 / median 0.647 / max 0.722. Its fill is healthy — the
+- **Shipped comparison (as measured 2026-11-21):** `images/fish/spotfin_r.png` was then
+  2400×71 (24 cells of 100×71), fill min 0.576 / median 0.647 / max 0.722. Its fill is healthy — the
   loft defect is the **silhouette shape**, so a fill gate alone cannot catch
   it. The cutout carries the photographed outline.
+- **Shipped bytes now (measured 2026-11-30):** `spotfin_r.png`/`_l.png` are **1200×73 = 12
+  cells of 100×73** — the cell height moved when the direct-2D sheet was promoted, and the
+  V-38 F12 diet halved the count; fill was not re-measured here, so the 2026-11-21 numbers
+  above belong to the sheet they were taken from, not to the current bytes.
 - **Montage:** `tools/webgl/shots/direct2d/spotfin_direct2d_candidate.png`
   (reference | cutout on checker | alpha mask), also on the shared drive under
   `evidence/direct2d/`.
@@ -82,6 +86,10 @@ target frame cell, nose side recorded.
 - Sheet: **2400×71, 24 cells**, fish 93×62 px, ped 0.84, 215 KB/dir.
 - Contract: **24 distinct cells, L/R mirror 24/24, no border contact, no corner
   leaks, fill 0.683–0.704**.
+- **Recipe is 24f-era — do not copy the frame count.** `--frames` now follows the runtime
+  law (`fishFrames()`, 12 since the V-38 diet): a 24-cell sheet is not what the shipped
+  slicer divides, and because the cell size did not change the mismatch cannot raise — it
+  silently ships double-width sheets. See `tools/webgl/pilot/frames_law.py`.
 - Hole repair: the raw sheet first read `membrane dust x73` (enclosed specks
   created by the warp/downscale). `--fill-holes` now fills the cutout's enclosed
   keying holes, drops <4 px alpha islands, and closes/fills the post-warp

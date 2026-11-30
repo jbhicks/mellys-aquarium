@@ -401,7 +401,8 @@ scene-level problem.
   transparent waste while retaining the full animation envelope and a safe
   filter margin.
 - Allocate more poses/resolution to near hero fish, fewer to far fish. Preserve
-  24-frame cruise art unless a measured motion test justifies a change.
+  the `fishFrames()` cruise art unless a measured motion test justifies a change (the V-38
+  F12 diet of 2026-11-30 was exactly such a test: 24 cells to 12 at an unchanged cell size).
 
 ### Acceptance
 
