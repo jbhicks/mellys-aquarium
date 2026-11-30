@@ -205,6 +205,13 @@ function artBudgetBytes() as integer
     return 40 * 1048576
 end function
 
+' V-36 (human word 2026-11-29): once over the trigger, retire until fish art is
+' back at or below THIS target (the wall math: target + <=6 MiB transient stays
+' under the measured 63-66 MiB artTotal failure point). Trigger law unchanged.
+function artRetireTargetBytes() as integer
+    return 37 * 1048576
+end function
+
 
 function maxFish() as integer
     return 45

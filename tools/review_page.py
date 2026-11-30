@@ -576,7 +576,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-36", "short": "Retirement swing fires at 41.6-54.8 MiB, peak ABOVE measured failure-onset (51-52.3): multi-retire / lower trigger / accept-with-alarms", "card": "retire-swing-36", "status": "open",
+    {"vid": "V-36", "short": "Retirement swing fires at 41.6-54.8 MiB, peak ABOVE measured failure-onset (51-52.3): multi-retire / lower trigger / accept-with-alarms", "card": "retire-swing-36", "status": "signed",
+      "signed": "VERDICT 2026-11-29 (OpenCode click): MULTI-RETIRE TO 37 MiB (human word 2026-11-29, queue walk part 2): on activation, retire oldest species until fish art <= 37888 KiB (floor 4 live unchanged, trigger law stays 40 MiB); peak drops below the 2026-11-21 failure-onset with transient margin",
       "unblocks": ["retirement pacing decision (ROKU-05 lane companion)"], "stories": ["ROKU-05"],
       "title": "Retirement swing vs the bitmap-heap wall \u2014 soak witness 2026-11-29: trigger fires 41,564\u201354,793 KiB, art max 53,611 KiB, failure-onset 51.0\u201352.3 MiB (2026-11-21); choose multi-retire to 37 MiB, lower trigger, or accept with alarms"},
     {"vid": "V-35", "short": "C3 shadow-half law slice: GO redesign / keep parked / accept art contract (shadow 0.141 is a model-vs-art mismatch; pool half 1.000 clean)", "card": "c3-shadow-35", "status": "signed",

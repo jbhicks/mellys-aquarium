@@ -3,6 +3,25 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-11-29 late night (orchestrator A duty, standing goal)
+
+- **DEVICE: v0.25.44 DEPLOYED + WITNESSED** (human deploy word): md5
+  `2b998ad6` MATCH, `[aquarium] v0.25.44 start` @21:08:07, 0 error lines,
+  soak recorder advancing. First install attempt was REFUSED by the OS 16.0.4
+  compiler (`lib_dev_transport.brs` top-level statement — `dc3c4ef`, DEVLOG
+  §18aq). Carries REEF-04 snow clause + ROKU-YC1 + LIB-02-S3b flag-off spike.
+- **V-36 SIGNED + IMPLEMENTED (candidate UNDEPLOYED)**: MULTI-RETIRE TO
+  37 MiB (human word, queue-walk part 2). `activateSpecies` now sweeps
+  oldest-first until art ≤ `artRetireTargetBytes()` (37 MiB; floor 4, trigger
+  law unchanged) — `tools/sim/v36_multiretire_law.py` ALL PASS, check_all
+  19/0. `build_version=45` queued for the next package/deploy word.
+- **FA09b RE-ANCHOR AUTHORIZED** (human pick after two-strike cap): rebuild
+  the tail metric with human-witnessed anchors (V-29 TV legend + photo
+  crops), then re-judge once. `--caudal-sharpen` stays default-OFF.
+- **FLEET TIERING MEASURED**: lemonade Qwen3.6-35B = clerk-grade usable
+  (byte-exact arithmetic, no judgment); MiMo endpoints unusable for agent
+  loops (server-side OOM/404, 3 fails/2 endpoints). Details on the BOARD.
+
 ## Status snapshot — 2026-11-29 evening (orchestrator A duty, standing goal)
 
 - **LEMONADE/METERS FIX CLOSED** (root cause + router reservation, see the

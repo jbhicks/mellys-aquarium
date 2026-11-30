@@ -438,12 +438,18 @@ sub activateSpecies(ctx as object, key as string)
     while ctx.liveOrder.count() > liveCap(ctx)
         retireOldestSpecies(ctx)
     end while
-    ' Byte budget (artBudgetBytes): one gentle retirement of the oldest species
-    ' per activation when over. Freed bytes lag fish turnover (50-100s life),
-    ' which the wake cadence outpaces, so no sweep-to-floor here.
-    if fishArtBytes(ctx) > artBudgetBytes() and ctx.liveOrder.count() > 4 then
-        print "[aquarium] fish art: over budget "; int(fishArtBytes(ctx) / 1024); "KiB, retiring "; ctx.liveOrder[0]
-        retireOldestSpecies(ctx)
+    ' Byte budget (artBudgetBytes): V-36 (human word 2026-11-29) - when over the
+    ' trigger, retire the oldest species repeatedly until fish art is back at or
+    ' below artRetireTargetBytes (floor of 4 live kept). The former "one gentle
+    ' retirement per activation" let the soak witness fire at 41,564-54,793 KiB,
+    ' peaking ABOVE the measured allocation-failure onset (51.0-52.3 MiB +
+    ' transient, DECISION-LOG 2026-11-21). Retiring to target puts the worst
+    ' peak plus <=6 MiB transients back under the wall with margin.
+    if fishArtBytes(ctx) > artBudgetBytes() then
+        do while fishArtBytes(ctx) > artRetireTargetBytes() and ctx.liveOrder.count() > 4
+            print "[aquarium] fish art: over budget "; int(fishArtBytes(ctx) / 1024); "KiB, retiring "; ctx.liveOrder[0]
+            retireOldestSpecies(ctx)
+        end while
     end if
 end sub
 

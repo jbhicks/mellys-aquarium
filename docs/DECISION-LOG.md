@@ -6668,3 +6668,8 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   evidence `tools/webgl/shots/ROKU-RETIRE/` (histogram + digest). Paths:
   multi-retire to <=37 MiB / lower trigger to 36 / accept with alarms. Runtime
   behavior = gated; byte diet (V-30) proceeds under every path.
+
+## 2026-11-29 — VERIFY-36 verdict (OpenCode click): MULTI-RETIRE TO 37 MiB (human word 2026-11-29, queue walk part 2): on activation, retire oldest species until fish art <= 37888 KiB (floor 4 live unchanged, trigger law stays 40 MiB); peak drops below the 2026-11-21 failure-onset with transient margin (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-11-29: **MULTI-RETIRE TO 37 MiB (human word 2026-11-29, queue walk part 2): on activation, retire oldest species until fish art <= 37888 KiB (floor 4 live unchanged, trigger law stays 40 MiB); peak drops below the 2026-11-21 failure-onset with transient margin**
+- VERIFY-36 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
