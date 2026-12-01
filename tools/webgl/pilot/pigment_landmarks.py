@@ -27,20 +27,23 @@ orientation; an unconfident anchor is NO-VERDICT, never a silent green):
   KEEP     : whole-class-zone ink MASS at EXPORT RESOLUTION. The photo ink map is
              BOX-downsampled to the cell's body length (an area-average exactly
              like the bake's) and summed as soft ink area; the sheet's zone ink px
-             are counted per frame (BAND median frame, REAR* MAX - the gait swings
-             marks, a mark present in some frames and erased in none must not
-             average away). Per-blob windows were tried first and failed honestly
-             (2026-11-13): photo spread fins and solid pupils make blob-area ratios
-             pose-bound (healthy achilles head 32%, spotfin pupil 20%). Zone mass
-             still false-failed the thinnest healthy lines to subpixel bake loss
-             (raw density ratio: humuhumu 64%, puffer 57%) - the export-resolution
-             reference removes that bias; the floor is set from the measured
-             healthy-vs-synthetic-fault separation (see pigment_controls), not
-             transplanted between metrics.
-  CONTRAST : sheet ink contrast vs the photo's true-black reference, <= TOL_CON,
-             computed from the SAME frame as the aggregated coverage (a gait frame
-             where the mark rotated out of the window must not inject the no-ink
-             default 1.0 - the parrotfish +0.71 false lift, 2026-11-13).
+             are counted per frame (BAND true median across runtime frames, REAR*
+             MAX - the gait swings marks, a mark present in some frames and erased
+             in none must not average away). Per-blob windows were tried first and
+             failed honestly (2026-11-13): photo spread fins and solid pupils make
+             blob-area ratios pose-bound (healthy achilles head 32%, spotfin pupil
+             20%). Zone mass still false-failed the thinnest healthy lines to
+             subpixel bake loss (raw density ratio: humuhumu 64%, puffer 57%) - the
+             export-resolution reference removes that bias; the floor is set from
+             the measured healthy-vs-synthetic-fault separation (see
+             pigment_controls), not transplanted between metrics.
+  CONTRAST : sheet ink contrast vs the photo's true-black reference, <= TOL_CON.
+             For REAR*, computed from the MAX-coverage frame; for BAND (VERIFY-40,
+             2026-12-01), true median over frames carrying the band mark
+             (n >= max(4, 0.5 * median_n)) so gait frames where the mark rotated
+             out cannot inject the 1.0 default AND integer-pixel count ties in
+             even-length sheets (12 runtime cells) cannot arbitrarily pick a
+             single outlier frame.
   VERDICT  : PASS iff every owed class keep >= its per-class floor (0.50 BAND /
              0.65 REAR, both set between measured healthy-fleet and synthetic-
              fault populations - see the constants block) and contrast ok.
@@ -239,9 +242,15 @@ def run(stem, sheet_dir=None):
             dk = ww & (lc < BLACKX * md_c)
             n = int(dk.sum())
             fr.append((n, float(np.median(lc[dk]) / md_c) if n >= 4 else 1.0))
-        # head is static across frames; rear marks swing with the gait -> MAX
-        agg = sorted(fr, key=lambda t: t[0])[len(fr) // 2] if name == 'BAND' \
-            else max(fr, key=lambda t: t[0])
+        # head is static across frames (VERIFY-40: true median across runtime
+        # frames rather than tie-dependent single-index [len//2]); rear marks
+        # swing with the gait -> MAX
+        if name == 'BAND':
+            med_n = float(np.median([t[0] for t in fr]))
+            valid_c = [t[1] for t in fr if t[0] >= max(4, 0.5 * med_n)]
+            agg = (med_n, float(np.median(valid_c)) if valid_c else 1.0)
+        else:
+            agg = max(fr, key=lambda t: t[0])
         keep = agg[0] / ink_p
         pcon = np.median(lum[core]) / med if core.sum() >= 10 else 0.5
         dcon = agg[1] - float(pcon)

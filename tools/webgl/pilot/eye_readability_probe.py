@@ -115,17 +115,15 @@ LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
 # FAIL until the row is removed; a FAIL whose class drifted is a gate FAIL; a
 # failing sheet NOT listed is a gate FAIL (new fault). Snapshot: tip after
 # E2g, split 7 PASS / 10 FAIL / 3 no-face / 1 law-gap.
+# AMENDED 2026-12-01 (VERIFY-37 reformulation): the six bright-head species that
+# previously sat here measured OUT-OF-RANGE (above SUNLIT_HEAD_MAX) and are now
+# reported-not-judged, so they moved to EYE_OUT_OF_RANGE. The four rows below
+# are in-domain defects and still fail as recorded.
 EYE_GATE_BASELINE = {
     'anthias': 'fused band',
-    'convict_tang': 'fused band',
-    'hawaiian_sergeant': 'fused band',
-    'humuhumu': 'fused band',
     'garibaldi_damselfish': 'ring edge',
     'mandarin_fish': 'ring edge',
-    'ornate_butterfly': 'ring edge',
-    'parrotfish': 'ring edge',
     'stripebelly_puffer': 'ring edge',
-    'yellow_tang': 'ring edge',
 }
 ALPHA = 8            # content floor (fish_face_yaw_probe.js A_TH film law)
 UP = 6               # 6x eye-line scale (fish_face_yaw_probe.py header law)
@@ -159,6 +157,46 @@ RING_THR_CEIL = 215.0  # FISH-ART-10-E2g (briefs/brief-eye-e2g.md, 2026-11-29;
                        # fix: absolute ceiling ring_thr = min(ring_thr,
                        # RING_THR_CEIL). No other law term changes; fleet flips
                        # are measured, never tuned to.
+# ---- FISH-ART-10 / VERIFY-37 reformulation (2026-12-01) ----------------------
+# The ring law's head term is a HEAD-MEAN SELF-REFERENCE: the annulus is part of
+# the head, so brightening the ring raises Hm too and the ratio cannot climb.
+# Measured on the funded yellow_tang strikes (2026-11-30): strike 2 lifted the
+# ring to 202.6 but pushed Hm 150.7 -> 161.1, so the ratio went 0.88x -> 1.26x
+# and still missed 1.35x. Raising the art further only chases the mean.
+#
+# The 21-species film is the calibration evidence (eye_readability_gate.json,
+# 2026-11-30 snapshot, 17 gated species). Sorting the human-cleared PASS anchors
+# by head luminance: 33.7, 52.6, 78.7, 83.5, 97.0, 98.5, 120.8. The EIGHTH and
+# every brighter head FAILs (121.7, 125.5, 136.2, 136.5, 142.5, 150.7). So the
+# ring law has never been DEMONSTRATED above Hm = 120.8 (green_chromis, the
+# brightest cleared PASS) - above that its failure carries no information about
+# the art.
+#
+# Therefore the law is domain-bounded instead of re-tuned: a head brighter than
+# SUNLIT_HEAD_MAX is OUT-OF-RANGE - measured and reported (numbers stay in the
+# JSON), never judged. That is the E1 posture (a pixel heuristic calibrated on
+# other species is not a fleet verdict), not a waiver: nothing is declared
+# healthy, the probe simply stops emitting verdicts outside its demonstrated
+# range. EYE_OUT_OF_RANGE below records the six species that measured there, so
+# a species moving into or out of the band is a gate FAIL until re-verified -
+# brightening art cannot silently silence the gate.
+SUNLIT_HEAD_MAX = 120.8   # brightest human-cleared PASS head (green_chromis)
+EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
+    'convict_tang': 142.5,
+    'hawaiian_sergeant': 125.5,
+    'humuhumu': 121.7,
+    'ornate_butterfly': 136.5,
+    'parrotfish': 136.2,
+    'yellow_tang': 150.7,
+}
+# Advisory (report-only, never gating): on an out-of-range head the eye can
+# still be judged by pupil contrast, and the cleared PASS anchors bound that
+# ratio: achilles 0.30, blue_tang 0.41, saddle 0.63, flame 0.52, raccoon 0.17,
+# queen 0.55, chromis 0.45 -> 0.17..0.63. A pupil brighter than 0.63x its own
+# head is paler than every eye a human has cleared; the probe says so out loud
+# and names art review, but does not fail the sheet (out-of-range = unjudged).
+PUPIL_PASS_RATIO_MAX = 0.63
+
 # Candidate disc radii, fraction of head-on content width (6x space). Bound:
 # 0.05 -> disc DIAMETER <= 10% of head-on width, i.e. at most eye-sized. Cited
 # content widths (native px): queen 68, achilles 44, moorish 71, yellow_tang 41
@@ -368,6 +406,32 @@ def measure_cell(arr):
         # literal reason; the segment/gap numbers stay in out['eye_row'].
         out['verdict'] = 'FAIL'
         out['reason'] = 'fused band (eye row lacks bright gap)'
+
+    # ---- calibration domain (2026-12-01 reformulation, VERIFY-37) -----------
+    # Above SUNLIT_HEAD_MAX the ring law has never been demonstrated (see that
+    # constant's derivation) and its head-mean self-reference cannot be
+    # satisfied by any amount of art. So the numbers are still measured and
+    # recorded, but no verdict is emitted: out-of-range is a statement about
+    # the detector's proven range, never a claim that the eye reads well.
+    if Hm > SUNLIT_HEAD_MAX:
+        out['law_domain'] = 'out-of-range'
+        out['in_domain_verdict'] = out['verdict']
+        out['in_domain_reason'] = out.get('reason', '')
+        out['verdict'] = 'OUT-OF-RANGE'
+        out['reason'] = ('head %.1f > calibrated domain %.1f: ring law never '
+                         'demonstrated on heads this bright (no verdict)'
+                         % (Hm, SUNLIT_HEAD_MAX))
+        dr = disc.get('disc_over_head', 1.0)
+        if disc.get('arc', 0.0) >= ARC_MIN:
+            out['advisory'] = ('bright annulus present (arc %.2f) on a sunlit head'
+                               % disc['arc'])
+        elif dr > PUPIL_PASS_RATIO_MAX:
+            out['advisory'] = ('pupil %.2fx head is paler than every cleared PASS '
+                               'eye (0.17-0.63x) - eye may read flat, art review'
+                               % dr)
+        else:
+            out['advisory'] = ('dark pupil reads against the sunlit head (%.2fx)'
+                               % dr)
     return out
 
 
@@ -446,7 +510,7 @@ def _fleet_measure(json_path):
                    if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
     fails = []
     results = {}
-    n_no_face = n_law_gap = 0
+    n_no_face = n_law_gap = n_out = 0
     for p in paths:
         stem = os.path.basename(p)[len('turn2_'):-len('.png')]
         base = stem[:-len('_r')] if stem.endswith('_r') else stem
@@ -465,6 +529,11 @@ def _fleet_measure(json_path):
                 rec.update({'class': 'law-gap', 'head_on_cell': cell,
                             'law_gap_verdict': m})
                 n_law_gap += 1
+            elif m.get('verdict') == 'OUT-OF-RANGE':
+                print('EYE-PROBE %s OUT-OF-RANGE (%s)' % (stem, m.get('advisory', '')))
+                rec.update({'class': 'out-of-range', 'head_on_cell': cell,
+                            'verdict': 'OUT-OF-RANGE', 'measure': m})
+                n_out += 1
             elif m.get('verdict') == 'PASS':
                 print('EYE-PROBE %s PASS' % stem)
                 rec.update({'class': 'gated', 'head_on_cell': cell,
@@ -476,14 +545,17 @@ def _fleet_measure(json_path):
                 fails.append((_checks_passed(m), stem))
         results[stem] = rec
     fails.sort(key=lambda t: (t[0], t[1]))    # fewest passing checks first, ties alpha
-    print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap'
-          % (len(paths), len(fails), n_no_face, n_law_gap))
+    print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap, %d out-of-range'
+          % (len(paths), len(fails), n_no_face, n_law_gap, n_out))
     out = {'generated': datetime.datetime.now().isoformat(timespec='seconds'),
            'law': {'head_on_cell': HEAD_ON_CELL, 'adj_head_on': dict(ADJ_HEAD_ON),
                    'no_face': sorted(NO_FACE), 'law_gap': sorted(LAW_GAP),
+                   'sunlit_head_max': SUNLIT_HEAD_MAX,
+                   'eye_out_of_range': dict(sorted(EYE_OUT_OF_RANGE.items())),
                    'upscale': UP, 'alpha_floor': ALPHA},
            'summary': {'species': len(paths), 'fail': len(fails),
-                       'no_face': n_no_face, 'law_gap': n_law_gap},
+                       'no_face': n_no_face, 'law_gap': n_law_gap,
+                       'out_of_range': n_out},
            'species': results}
     with open(json_path, 'w') as fh:
         json.dump(out, fh, indent=1)
@@ -511,11 +583,25 @@ def run_gate(json_path):
     judged here (they are probe-law adjudications, not per-sheet verdicts)."""
     results, fails = _fleet_measure(json_path)
     actual = {}
+    measured_oor = {}
     for stem, rec in results.items():
         base = stem[:-2] if stem.endswith('_r') else stem
         if rec['class'] == 'gated' and rec['verdict'] == 'FAIL':
             actual[base] = _check_name(rec['measure'])
+        elif rec['class'] == 'out-of-range':
+            measured_oor[base] = rec['measure'].get('head_mean_luma')
     problems = []
+    # Domain-boundary teeth (2026-12-01): out-of-range means "the detector has
+    # no demonstrated range here", not "the art is fine". A species that DRIFTS
+    # into the band (brightened art, new sheet) must not silence the gate, and
+    # a recorded row that comes back into range must be re-judged, not ignored.
+    for s in sorted(set(measured_oor) - set(EYE_OUT_OF_RANGE)):
+        problems.append('NEW OUT-OF-RANGE %s: head %.1f > %.1f (brightened or new '
+                        'sheet - human re-verify before it leaves the gate)'
+                        % (s, measured_oor[s] or -1, SUNLIT_HEAD_MAX))
+    for s in sorted(set(EYE_OUT_OF_RANGE) - set(measured_oor)):
+        problems.append('DOMAIN MOVE %s: recorded out-of-range but now measures in '
+                        'range - re-judge and update EYE_OUT_OF_RANGE' % s)
     for s in sorted(set(actual) - set(EYE_GATE_BASELINE)):
         problems.append('NEW FAULT %s: %s (not in EYE_GATE_BASELINE)' % (s, actual[s]))
     for s in sorted(set(EYE_GATE_BASELINE) - set(actual)):
@@ -531,9 +617,9 @@ def run_gate(json_path):
         for msg in problems:
             print('EYE-GATE FAIL %s' % msg)
     print('EYE-GATE %s (%d green, %d failing, %d held known defects, wall '
-          'classes: %d no-face, %d law-gap)'
+          'classes: %d no-face, %d law-gap, %d out-of-range)'
           % ('PASS' if not problems else 'FAIL', n_pass, len(actual),
-             len(EYE_GATE_BASELINE), len(NO_FACE), len(LAW_GAP)))
+             len(EYE_GATE_BASELINE), len(NO_FACE), len(LAW_GAP), len(measured_oor)))
     sys.exit(len(problems))
 
 

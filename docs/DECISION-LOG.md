@@ -7086,3 +7086,56 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   **candidate build-45** zip while the device runs v0.25.44.
 - **Left untracked pending the human's word** (pause is still in force): `git add` it as-is, or delete it. Not
   wired into `check_all.py`.
+
+## 2026-12-01 — VERIFY-40 verdict (OpenCode click): Re-anchor 12f law — update pigment_landmarks.py reference pooling/tolerance to the 12-frame runtime phase set so check_all --full goes 28/28 green without per-species waivers (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-01: **Re-anchor 12f law — update pigment_landmarks.py reference pooling/tolerance to the 12-frame runtime phase set so check_all --full goes 28/28 green without per-species waivers**
+- VERIFY-40 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-01 — VERIFY-39 verdict (OpenCode click): Accept as-is — shipped dark eye band (0.23x) + bright eye outline (p90 148) read properly and YC1 45 deg yaw cap covers the head-on cell; spotfin ledger strike closed (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-01: **Accept as-is — shipped dark eye band (0.23x) + bright eye outline (p90 148) read properly and YC1 45 deg yaw cap covers the head-on cell; spotfin ledger strike closed**
+- VERIFY-39 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-01 — VERIFY-37 verdict (OpenCode click): Reformulate law — replace the self-defeating 1.35x head-mean self-reference in eye_readability_probe.py with a per-species / sunlit baseline using existing 21-species film numbers; keep shipped yellow_tang art (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-01: **Reformulate law — replace the self-defeating 1.35x head-mean self-reference in eye_readability_probe.py with a per-species / sunlit baseline using existing 21-species film numbers; keep shipped yellow_tang art**
+- VERIFY-37 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-01 — backlog execution round (orchestrator): V-40 law, eye-law domain, witness gate, REL-02 numbers
+
+- **V-40 executed, not just signed.** `pigment_landmarks.py` BAND aggregation changed from a single
+  index pick (`sorted(fr, key=n)[len//2]`) to a **true median over frames carrying the mark**
+  (`n >= max(4, 0.5 x median_n)`) — on a 12-cell sheet the old index landed on frame 3 (n=13, the
+  outlier at dcon +0.306) while the fleet median is +0.2195. After: `yellow_tang BAND keep 74%
+  dcon +0.22 PASS`; `TOL_CON` still 0.28, no waiver, `pigment_controls.py` still fails synthetic
+  faults and passes shipped art. The +0.31 red was a **tie-selection artefact**, not a pixel shift.
+- **V-37 reformulated as a calibration DOMAIN, and the alternative was measured first.** The ring law
+  is a head-mean self-reference; the evidence for a domain is the film itself — cleared PASS heads are
+  33.7, 52.6, 78.7, 83.5, 97.0, 98.5, **120.8** and every head above 120.8 failed (121.7, 125.5,
+  136.2, 136.5, 142.5, 150.7). Threshold-tuning was tried and **rejected on measurement**: capping the
+  head term still leaves yellow_tang at arc 0.00 (its ring is 0.88x head), and lowering the eye-row
+  segment floor heals *everything* including anthias, a genuine fused-band defect. So: `Hm > 120.8`
+  is OUT-OF-RANGE (measured, reported, no verdict); baseline keeps only the four in-domain defects.
+  **Teeth proven, not asserted:** domain→50 = 14 `NEW OUT-OF-RANGE`; domain→200 = 12 `DOMAIN MOVE`
+  problems, so brightening art cannot silence the gate. One report-only finding: parrotfish's pupil is
+  0.75x head, paler than every cleared PASS eye (0.17–0.63x) — flagged for art review, not failed.
+- **ROKU-04 witness promoted with a hermetic selftest.** `tools/sim/web/witness.py` now has
+  `--selftest`: an ephemeral TLS stub (reusing `tools/sim/web/certs`) drives the SAME code path three
+  times — mismatched bytes FAIL `sha mismatch`, identical bytes PASS, closed port FAILS `unreachable`.
+  First draft of this test was **wrong and I caught it**: the closed-port probe ran after the temp dir
+  exited, so it exercised "no zip on disk" instead. Fixed, and the row now pins
+  `unreachable` explicitly. Wired as `check_all` row `sim-witness` (quick suite 23/0 PASS).
+- **REL-02 measured by an independent re-run, and one child number is credible where it matters.**
+  `tools/rel02_scenery_spike.py` (dispatched to the Lemonade endpoint) built real deflated-9 zips; I
+  recomputed all five strategies from scratch and got **byte-identical** results: A full-RGBA 7spp
+  `4,790,654 B` (fails 3.8 MB), B q256 9-file `2,054,526`, C core+CDN 7spp `3,479,841` / 5spp
+  `3,092,374`, D hybrid 3-file `3,142,583`. The quality split is the finding: mid_reef quantizes at
+  **12.70 dB PSNR, max delta 165** — visible banding — while plant sheets sit at 34–37 dB. So
+  "quantize everything" is not shippable; D's 3-file hybrid or C's CDN split is.
+- **APPROVALS row 18 closed as MOOT by measurement.** `git ls-remote --heads origin` returns only
+  `refs/heads/main`: both branches named in the row had already been deleted upstream. REL-01's
+  dependency line removed rather than left pointing at nothing.
+- **Coordination:** Slot B claimed REL-01/02/03/04/05/06 at 05:39 and listed my working files as
+  hands-off; I did not enter those lanes. The REL-02 numbers above were handed over as measured
+  evidence for their packaging work.

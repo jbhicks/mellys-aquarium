@@ -11,15 +11,17 @@ sacrificing visual fidelity, offline reliability, or clean-room provenance.
 
 1. **Roku Certification 3.7 (`<= 4.0 MB` `.pkg` hard limit):**
    - Sideloaded developer `.zip` archives have no 4 MB ceiling (`v0.25.44` is
-     `19.59 MB`; the staged `F12` 12-frame build `v0.25.45` is `13.30 MB`).
+     `19.59 MB`; the pushed `F12` 12-frame build `v0.25.45` is `13,339,850` B
+     = `13.34 MB`).
    - Public **Roku Streaming Store** packages (`.pkg`) must be **`<= 4.0 MB`**.
    - Measured asset breakdown on `main` (`2026-12-01`):
      - `images/scenery/`: **`3.16 MiB`** (`bg_reef` 858 KiB, `mid_reef` 630 KiB,
        `limu_a_sheet` 427 KiB, `sand_floor` 408 KiB, `limu_b_sheet` 204 KiB,
        `fg_right` 200 KiB, `seagrass_sheet` 191 KiB, `fg_left` 160 KiB,
        `anemone_sheet` 97 KiB, caustics/shafts/shadows ~48 KiB).
-     - `images/fish/`: **`15.09 MiB`** at 24 frames (`~8.8 MiB` at 12 frames;
-       half of that is pre-flipped `_l.png` files).
+     - `images/fish/`: **`9,563,934` B = `9.12 MiB`** at `fishFrames() = 12`
+       (was `15.09 MiB` at 24 frames); ~50.0% of it is pre-flipped `_l.png`
+       files (`du -sb` measured 2026-12-01).
      - `images/visitors/` + `images/creatures/`: **`0.32 MiB`** (both currently
        parked off-screen in release defaults).
    - Therefore, Store release **requires** pairing a lean `<= 3.8 MB` embedded
@@ -57,18 +59,19 @@ defaults.
 
 ### Current evidence
 
-- Root directory is compact (7 tracked files), and `tools/artifacts.json`
+- Root directory is compact (**6** tracked files: `.gitattributes`, `.gitignore`,
+    `AGENTS.md`, `README.md`, `bsconfig.json`, `manifest`), and `tools/artifacts.json`
   defines git-ignored cache rules (`BAKE-03`), **but**:
   - One-off investigation scripts have accumulated inside `tools/fish-photo/`
     (`fa09_ab3.py`, `fa09_tail_diag.py`, `fa09_tail_grid.py`, `fa09_tail_zoom2.py`,
     etc.) and `tools/webgl/` (`bake_sheets.py` deprecated since `BAKE-01`).
-  - Two superseded remote branches remain (`feat/deploy-portability`,
-    `feat/fish-integrity-milestone` — measured superseded in `APPROVALS` row 18,
-    awaiting prune word).
   - Multi-agent coordination files (`tools/webgl/coord/BOARD.md`) still carry an
     unresolved `Slot C` checkout note, and several helper scripts default to
     `192.168.1.49` / `192.168.1.158` instead of reading environment variables
     (`ROKU_HOST`, `AQUARIUM_HUB_URL`) with documented fallbacks.
+  - ~~Two superseded remote branches remain~~ **CLEARED 2026-12-01:** `origin`
+    carries only `main` (measured `git ls-remote --heads origin`); the branches
+    named here had already been deleted upstream. APPROVALS row 18 is closed.
 
 ### Implementation shape
 
@@ -81,8 +84,9 @@ defaults.
    `~/.config/roku_env.sh` so public scripts contain no hardcoded home-LAN
    assumptions (keeping Melly's `3830R` model-number safety guard optional via
    env config).
-3. **Branch & git-tree cleanup:** Upon human word on `APPROVALS` row 18, delete
-   superseded remote branches; verify `git status --ignored` matches
+3. **Branch & git-tree cleanup:** ~~Upon human word on `APPROVALS` row 18, delete
+   superseded remote branches~~ (closed 2026-12-01: they were already gone);
+   verify `git status --ignored` matches
    `tools/artifacts.json` cache classes with no uncategorized build residue.
 4. **Documentation sync:** Keep `README.md`, `docs/ROADMAP.md`, and
    `docs/stories/README.md` synchronized as the single entry path for humans and
@@ -91,7 +95,8 @@ defaults.
 
 ### Dependencies
 
-- Human confirmation on `APPROVALS` row 18 before deleting remote branches.
+- ~~Human confirmation on `APPROVALS` row 18 before deleting remote branches.~~
+  **Cleared 2026-12-01:** `origin` has only `main`; nothing remained to delete.
 
 ### Regression coverage
 
@@ -123,11 +128,13 @@ full-fleet `dist/aquarium.zip` (`~13.3 MB` post-F12) for one-step sideloading.
 ### Current evidence
 
 - Post-`F12` 12-frame diet (`V-38` signed), embedded 24-species zip size drops
-  from `19.59 MB` to **`13.30 MB`** (`images/scenery/` = `3.16 MiB`,
-  `images/fish/` = `~8.8 MiB`).
+  from `19.59 MB` to **`13.34 MB`** (`images/scenery/` = `3.16 MiB`,
+  `images/fish/` = `9.12 MiB`).
 - Two lossless levers already exist in the architecture:
   1. **Load-time `_l` mirroring (`mirrorMode() = "load"` in `source/main.brs`
-     L129, `mirrorSheet()` L151):** Omitting pre-flipped `*_l.png` files from
+     L130 — **returns `"sheets"` today**; the `"load"` branch at L245–246 is
+     the one this lever needs, fallback L249–251; `mirrorSheet()` L152):**
+     Omitting pre-flipped `*_l.png` files from
      the Store starter zip cuts per-species PNG archive bytes by **~50%** with
      **zero change to decoded RAM** (`rawL` is mirrored once in memory during
      staggered `artJobStep` loading and freed after bucket sheets build).

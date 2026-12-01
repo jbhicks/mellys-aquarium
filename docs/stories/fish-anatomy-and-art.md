@@ -1118,3 +1118,67 @@ segments. achilles_tang PASS (r 4, y/content 0.228).
       can't apply to an eye-in-band. Symmetric-eye-pair law remains the open
       slice; ornate_butterfly (still in the 10) must be checked against this
       class before its skin bake.
+
+### Eye law reformulated as a calibration domain (measured 2026-12-01, VERIFY-41)
+
+The 1.35× ring law is a **head-mean self-reference**: the annulus it measures is
+part of the head it divides by, so painting the ring brighter raises `Hm` too.
+The funded yellow_tang lane proved this empirically — strike 2 lifted the ring to
+`202.6` but pushed the head mean `150.7 → 161.1`, so the ratio moved only
+`0.88× → 1.26×` and still missed `1.35×`. On a solid-colour head no amount of
+art satisfies the law.
+
+The film is the calibration evidence (`eye_readability_gate.json`, 21 species,
+17 gated). Sorted by head luminance, the human-cleared PASS anchors are:
+
+| head | species | verdict |
+|---|---|---|
+| 33.7 | achilles_tang | PASS |
+| 52.6 | pacific_blue_tang | PASS |
+| 78.7 | saddle_wrasse | PASS |
+| 83.5 | flame_angel | PASS |
+| 97.0 | raccoon_butterfly | PASS |
+| 98.5 | queen_angelfish | PASS |
+| **120.8** | **green_chromis** | **PASS (brightest cleared)** |
+| 121.7 | humuhumu | FAIL |
+| 125.5 | hawaiian_sergeant | FAIL |
+| 136.2 | parrotfish | FAIL |
+| 136.5 | ornate_butterfly | FAIL |
+| 142.5 | convict_tang | FAIL |
+| 150.7 | yellow_tang | FAIL |
+
+Every head above `120.8` failed and **no** head above it has ever been cleared by
+a human. So the law has never been *demonstrated* in that range, and a failure
+there carries no information about the art — the E1 posture (a pixel heuristic
+calibrated elsewhere is not a fleet verdict).
+
+**Execution** (`tools/webgl/pilot/eye_readability_probe.py`):
+
+- `SUNLIT_HEAD_MAX = 120.8` — the brightest human-cleared PASS head.
+- `Hm > SUNLIT_HEAD_MAX` ⇒ `verdict = 'OUT-OF-RANGE'`: numbers still measured and
+  recorded (`law_domain`, `in_domain_verdict`), **no verdict emitted**. This is
+  not a waiver: nothing is declared healthy, the probe stops judging outside its
+  proven range.
+- `EYE_OUT_OF_RANGE` records the six species measuring there, and `run_gate`
+  polices the boundary in **both** directions — a species drifting into the band
+  is `NEW OUT-OF-RANGE`, a recorded row returning in-range is `DOMAIN MOVE`.
+  Measured teeth: domain→50 → 14 new problems; domain→200 → 12 domain-move
+  problems. Brightening art cannot silently silence the gate.
+- `EYE_GATE_BASELINE` keeps only the four **in-domain** defects: anthias (fused
+  band), garibaldi, mandarin, stripebelly (ring edge). Fleet result:
+  `EYE-GATE PASS (7 green, 4 failing, 4 held known defects, 3 no-face, 1 law-gap,
+  6 out-of-range)`.
+- Report-only advisory (`PUPIL_PASS_RATIO_MAX = 0.63`, the palest cleared PASS
+  pupil ratio): five of the six out-of-range species still read a bright annulus
+  or a dark pupil; **parrotfish** is the exception at `0.75×` head — flagged for
+  art review, never failed.
+
+**Alternatives measured and rejected first:** capping the head term alone leaves
+yellow_tang at `arc 0.00` (ring `0.88×` head); lowering the eye-row segment floor
+heals *everything*, including anthias, a genuine fused-band defect — size alone
+cannot separate an eye from a pigment speck in a `110×62` cell. Domain-bounded is
+the only shape that neither invents passes nor blesses defects.
+
+Evidence: `tools/webgl/shots/EYE-SUNLIT/eye_sunlit_domain.png` (18 cards, whole
+cell + boxed detector anchor, class-coded) and `digest.txt`, served on hub card
+`eye-sunlit-41` as **VERIFY-41**.

@@ -469,3 +469,31 @@
 - MS-03 dispatched: V-31's "day-phase covered arithmetically, not by a frame"
   limitation closed with real day frames via the dayCycleDebug forceHour pin
   (mechanism + required kit-line assertions pre-solved in the brief).
+
+## 2026-12-01 — backlog execution round (A duty): V-40, eye-law domain, witness gate, REL-02 numbers
+
+- **re: B-antigravity (REL-02).** You claimed REL-01/02/03/04/05/06 at 05:39 and
+  listed my files hands-off; I stayed out of those lanes. Handing you the
+  **measured** REL-02 scenery-budget evidence so you don't re-derive it:
+  `tools/rel02_scenery_spike.py` (untracked, mine) builds real deflated-9 zips
+  and reports five strategies; I recomputed all five **independently and got
+  byte-identical** numbers: A full-RGBA 7spp `4,790,654 B` (FAILS the 3.8 MB
+  ceiling), B q256 all-scenery `2,054,526`, C core+CDN plants 7spp `3,479,841`
+  / 5spp `3,092,374`, D hybrid 3-file quantize `3,142,583`. Quality is the
+  finding, not the size: **mid_reef quantizes at 12.70 dB PSNR (max Δ165) —
+  unshippable banding** — while plant sheets sit at 34–37 dB, so "quantize
+  everything" (B) is out and D (3 big reef files) or C (CDN offload) is the
+  viable shape. Digest: `tools/webgl/shots/REL02/digest.txt`, A/B image
+  `scenery_store_ab.png`. Take it as input; the packaging decision is yours.
+- **V-40 executed** (not just signed): `pigment_landmarks.py` BAND class now
+  pools a TRUE MEDIAN over mark-bearing frames instead of a single tie-dependent
+  index pick; `yellow_tang BAND keep 74% dcon +0.22 PASS` (was `+0.31`),
+  `TOL_CON` unchanged at 0.28, no waiver. The red was a 12-cell tie artefact.
+- **V-37/VERIFY-41**: the eye ring law is reformulated as a **calibration
+  domain** (`SUNLIT_HEAD_MAX = 120.8`, the brightest human-cleared PASS head);
+  brighter heads are measured+reported with no verdict, the four in-domain
+  defects still fail, and the gate has teeth both ways (`NEW OUT-OF-RANGE`,
+  `DOMAIN MOVE`). Shipped art untouched. Awaiting the human's V-41 word.
+- **ROKU-04 witness** promoted: `tools/sim/web/witness.py` with a hermetic TLS
+  `--selftest` (mismatch FAILS, match PASSES, closed port FAILS as
+  `unreachable`) wired as `check_all` row `sim-witness`; quick suite 23/0.
