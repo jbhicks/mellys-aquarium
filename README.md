@@ -1,106 +1,227 @@
 # Aquarium
 
-An open aquarium screensaver for Roku: a sunlit **Hawaiian reef** with photo-real
-fish, a living reef, and a day/night cycle that follows the real sun. It replaces
-Roku's "Aquatic Life" screensaver (the SereneScreen Marine Aquarium classic),
-which retires on Dec 1, 2026.
+An open, 60 fps **Hawaiian coral-reef screensaver** for Roku (`roScreen` +
+`roCompositor`), built to replace Roku's retiring *Aquatic Life / SereneScreen
+Marine Aquarium* with one coherent, living underwater scene—sunlit lava rock and
+coral, 24 reef fish species with curved 3D-baked turns, swaying sunbeams,
+evolving sand caustics, depth-layered marine snow, and a real-time solar
+day/dusk/night cycle.
 
-![Aquarium v0.17.0](docs/devlog/15-tank-v0.17.jpg)
+![Aquarium reef preview](docs/devlog/15-tank-v0.17.jpg)
 
-- **[docs/DEVLOG.md](docs/DEVLOG.md):** the development blog, which tells how this went
-  from math-drawn ovals to a photo-real reef in 17 versions.
-- **[docs/HANDOFF.md](docs/HANDOFF.md):** everything a new developer or agent needs:
-  preferences, PR stack, code map, build, deploy, budgets, backlog and next steps.
+---
 
-## Features (v0.18.0)
+## Why Real-Time 3D Can't Be Used on Roku (and How Aquarium Works Instead)
 
-- **Fish:** 11 Hawaiian reef species, plus a cleaner wrasse.
-  - The fish are photo-real: generated from Wikimedia Commons reference photos,
-    chroma-keyed, and warped offline into 6-frame swim loops.
-  - Species: yellow tang, moorish idol, humuhumu, raccoon and ornate butterflyfish,
-    saddle wrasse, parrotfish, anthias, stripebelly puffer, convict and achilles tangs.
-  - They swim at near, mid and far depths, and the far fish pass behind the
-    midground reef.
-  - Fish enter from one edge and leave from the other.
-- **Reef:** a pre-rendered reef of lava rock, coral and rippled sand.
-  - Photo limu, sea grass and glass anemones grow out of the rock and sway in
-    the surge.
-  - Animated caustics light the sand.
-- **Light:** dawn, day, sunset, dusk and night follow the **real sunrise and
-  sunset** for the site set in the manifest (`aquarium_lat` / `aquarium_lon`,
-  Phoenix by default).
-  - The palette runs deep blue and indigo, with a moonbeam at night.
-  - Marine snow by day; faint bioluminescence at night.
-- **Behaviors:**
-  - Fish have traits; they school and flee from predators.
-  - Wrasse and humuhumu make predator dashes.
-  - A **cleaning station** where a Hawaiian cleaner wrasse services clients.
-  - Grazing, parrotfish sand puffs, plankton picks and drifting food clouds.
-  - **Territory** guards chase intruders off, and anthias **hide** behind the reef.
-- **Rare visitors** come every 8–12 minutes: a **honu** (green sea turtle) or a
-  **hihimanu** (spotted eagle ray). (The camouflage octopus and the reef shark
-  were removed in v0.18.0.)
-- **Performance:** runs at the 33 fps cap on a Roku Streaming Stick Plus
-  (3830R, Roku OS 15.3.4), measured on device through v0.16.0. The zip is about
-  3.4 MB, under the 3.5 MB budget.
+A natural first question is: *"Why not run a real-time 3D engine (WebGL /
+OpenGL / Three.js) directly on the Roku?"* Four hard platform and hardware
+realities rule out real-time 3D on Roku devices:
 
-It is built on the classic 2D API (`roScreen` + `roCompositor`), so it runs both
-on real Roku hardware and in the [brs-engine](https://github.com/lvcabral/brs-engine)
-simulator.
+1. **No public 3D GPU API on Roku OS:** Roku OS exposes **no** OpenGL ES,
+   WebGL, Vulkan, vertex/fragment shaders, depth buffer, or triangle-mesh
+   pipeline to public BrightScript or SceneGraph channels and screensavers.
+   (Low-level C/NDK access is restricted to private OEM/tier-1 partner
+   agreements, and this project strictly enforces clean-room rules with zero
+   undocumented interfaces.) Public channels have 2D compositing APIs only
+   (`roScreen`, `roBitmap`, `roRegion`, `roCompositor`).
+2. **Interpreted BrightScript CPU ceiling:** BrightScript executes in an
+   interpreted bytecode VM without SIMD or GPU compute shaders. Software-rendering
+   20+ animated 15k–80k-triangle PBR fish meshes with travelling spine waves,
+   deformed vertex normals, caustics, alpha membranes, and ACES filmic
+   tone-mapping at 60 fps in BrightScript is impossible by orders of magnitude.
+3. **1:1 sprite blitting & no draw-time horizontal mirror:** `roCompositor`
+   blits pre-sliced `roRegion` rectangles 1:1 onto the screen (`DrawScaledObject`
+   requires `scale > 0`, so Roku cannot even mirror a sprite horizontally at
+   draw time). Every heading (`_r` / `_l`) and depth tier (`near` / `mid` /
+   `far`) must live in decoded 2D `roBitmap` memory (`2 dirs × (1 + 0.76² +
+   0.54²) = 3.74×` a single sheet's uncompressed RGBA bytes).
+4. **Strict ~51 MiB bitmap heap wall & 4 MB Store package cap:** On baseline
+   hardware like the Roku Streaming Stick+ / Express (`3830R`), channel bitmap
+   allocations begin failing around **~51–52 MiB** of decoded RGBA, and the
+   Roku Streaming Store enforces a **4.0 MB maximum package size**
+   (Certification Requirement 3.7) on uploaded `.pkg` archives.
 
-## Layout
+### The Solution: Two-Layer "Baked Look, Live Behavior" Architecture
 
-- `manifest`: the channel manifest (public screensaver, HD/FHD, site lat/lon).
-- `source/main.brs`: the whole app (`RunScreenSaver` / `RunUserInterface`). The
-  section map is in [HANDOFF §4](docs/HANDOFF.md#4-repo-layout).
-- Art:
-  - `images/fish/`: fish sheets `<species>_r.png` plus a pre-flipped `_l.png`.
-  - `images/scenery/`: reef layers, sway sheets, caustics and `manifest.json`.
-  - `images/visitors/`: rare visitor sheets.
-- Art pipelines:
-  - `tools/fish-photo/`: the photo-real pipeline (`cutout.py`, `swim.py`).
-    Subfolders hold plants and the visitors. `PROMPTS.md` has the
-    prompts and `REFERENCES.md` has the Commons references and licenses.
-  - `tools/fish-3d/`: the 3D render pipeline (v0.18.1+): CC-BY sculpt + photo
-    skin into sprite sheets (`sketchfab_download.py`, `prep_skin.py`,
-    `render_tang.py`, `make_sheet.py`; see `CREDITS.md` for licenses).
-  - `tools/fish-render/`: the earlier procedural fish renderer. Its
-    `scenery/` subfolder is the reef renderer.
-- Build and test tools:
-  - `tools/sim/`: brs-node demo variants and screenshot helpers.
-  - `tools/package.py`: builds `dist/aquarium.zip`.
-  - `tools/make_images.py`: icons and splash.
+Instead of fighting the Roku hardware, **the WebGL 3D studio is the offline
+film stage and BrightScript is the live choreographer**—*"the shader is the
+spec, and the sprite sheet is an export of it"*:
 
-## Develop
+```mermaid
+flowchart LR
+  subgraph Studio["Layer 1 — Offline 3D Studio & Art Pipelines (PC / Linux)"]
+    GLB["Watertight 3D Meshes & PBR Skins\n(tools/fish-3d/ + CC0/PD/CC-BY refs)"]
+    WGL["WebGL 3D Studio & GLSL Spine Shader\n(tools/webgl/: wave, C-bend, ACES, caustics)"]
+    P2D["Direct-2D Photo Cutout & Warp\n(tools/fish-photo/: translucent fins)"]
+    GATES["29-Stage Deterministic Gate Suite\n(tools/check_all.py + pilot/fish_gate.py)"]
+    GLB --> WGL --> GATES
+    P2D --> GATES
+  end
 
-```bash
-# Node >= 22 (brs-node 2.6.2)
-npx -p brighterscript bsc --project bsconfig.json   # lint
-python3 tools/package.py                            # -> dist/aquarium.zip (keep <= 3.5 MB)
-npx brs-node dist/aquarium.zip -a 100               # headless simulator run (stats on stdout)
+  subgraph Roku["Layer 2 — Live 60 fps Roku Screensaver (BrightScript)"]
+    PKG["Deterministic Package + Cache Library\n(pkg:/ starter + cachefs:/ LIB-01/02)"]
+    SIM["Non-Repeating Behavior & Solar Cycle\n(schooling, weaving, pitch, station, night)"]
+    COMP["roScreen + roCompositor @ 60 fps\n(37–40 MiB RAM budget + multi-retire)"]
+    GATES --> PKG --> SIM --> COMP
+  end
 ```
 
-Pipelines for regenerating the art are covered in
-[HANDOFF §9](docs/HANDOFF.md#9-asset-pipelines) and the READMEs under `tools/`.
-Note that brs-node over-brightens low-alpha layers such as the caustics, so judge
-those on a TV.
+- **Offline 3D Studio (`tools/webgl/`, `tools/fish-3d/`):** Runs Three.js with
+  custom GLSL vertex/fragment shaders (`fish-shader.js`, `water.js`,
+  `coral.js`)—evaluating analytic head-to-tail travelling waves
+  `sin(2π(t − 0.80·s))`, deformation-corrected normals, vertebral C-bend turn
+  arcs (`0°–90°`), overhead sunlight, and ACES filmic tone-mapping—and captures
+  linear render-target negatives into transparent RGBA sprite strips.
+- **Live BrightScript Runtime (`source/*.brs`):** Drives 60 fps continuous
+  physics, boids schooling, 3-layer reef weaving (`near` ↔ `mid` ↔ `far`),
+  `SetScaleMode(1)` bilinear climb/dive/graze pitch (`±8°`/`±15°`), territory
+  dashes, cleaner-wrasse grooming, swaying light shafts, evolving sand caustics,
+  and real sunrise/sunset transitions—never playing a canned video loop.
 
-## Install on a Roku
+---
 
-1. Enable developer mode on the Roku: press Home ×3, Up ×2, Right, Left, Right,
-   Left, Right, then set a web password.
-2. Open `http://<roku-ip>/`, sign in as `rokudev`, and upload `dist/aquarium.zip`.
-   You can also script it:
-   `curl --digest -u "rokudev:$ROKU_DEV_PASSWORD" -F mysubmit=Install -F archive=@dist/aquarium.zip http://<roku-ip>/plugin_install`
-3. Make it the screensaver: Settings → Theme → Screensavers → Aquarium.
+## Current Capabilities (`v0.25.44` Live / `v0.25.45` Staged)
 
-Any key press exits the screensaver. The debug console is at
-`telnet <roku-ip> 8085`; a `[aquarium] stats` line prints every 60 s.
+- **24 Hawaiian Reef Species:**
+  - *18 3D-baked species:* Yellow tang, Achilles tang (`t04` multi-part), convict
+    tang, Pacific blue tang, Queen angelfish (`v4` 3D-UV), Moorish idol,
+    humuhumu (reef triggerfish), parrotfish, raccoon & ornate butterflyfish,
+    saddle wrasse, Hawaiian cleaner wrasse, anthias, green chromis, Hawaiian
+    sergeant, Garibaldi damselfish, mandarin fish, and stripebelly puffer.
+  - *6 direct-2D photo species:* Spotfin butterflyfish, flame angelfish,
+    pyramid & milletseed butterflyfish, clown wrasse, and pink maomao.
+- **Natural 2.5D Swimming & Turning:**
+  - Per-cell phase-locked left/right cruise sheets (12-frame lossless diet staged
+    for `v0.25.45`, halving swim RAM from `59.8 MiB` to `29.9 MiB`).
+  - 5-cell pivot-stable `turn2` reversal arcs with baked vertebral C-bend
+    kinematics (`ROKU-YC1` yaw caps prevent faceless slivers on side-cutout 2D
+    species).
+  - Speed-synced tail-beat effort, post-dash recovery glides, startle sprints,
+    curious front-glass inspect pauses, and `SetScaleMode(1)` bilinear pitch
+    tilts for climbing, diving, grazing (`15°` nose-down), and cleaner
+    soliciting (`8°` nose-up).
+- **Coherent Hawaiian Reef & Living Water:**
+  - Unified sunlit Hawaiian reef layers (`bg_reef`, `mid_reef`, `fg_left`,
+    `fg_right`) over a raked-grain sand floor (`REEF-07`) with derived surface
+    anchors (`source/reef_anchors.brs`).
+  - Four anchor-spaced sunbeams swaying and breathing independently, morphing
+    2-layer sand/rock caustics, ocean-swell plant surge (limu, seagrass,
+    anemone), contour-following sun-skewed fish shadows (with school-overlap
+    clamping), clear-rim/glint bubbles, and 3-tier depth-faded marine snow.
+  - Real NOAA solar day/dawn/dusk/night progression with nocturnal reef settling
+    and shimmering night plankton.
+- **Hardware-Proven Stability & Memory Governance:**
+  - **18.3-hour continuous hardware soak passed** on a Roku Streaming Stick+
+    (`3830R`, Roku OS 16.0.4): **0 errors, 0 panics, ~59–60 fps daytime**,
+    1,083 normal-memory telemetry intervals across full day→night→dawn cycles.
+  - Byte-exact `40 MiB` fish-art budget (`37 MiB` multi-retire sweep in `V-36`)
+    with full turn-art accounting and graceful species rotation.
 
-## Docs
+---
 
-- [docs/DEVLOG.md](docs/DEVLOG.md): the development blog.
-- [docs/HANDOFF.md](docs/HANDOFF.md): the agent and developer handoff.
-- [docs/ROADMAP.md](docs/ROADMAP.md): the plan and status, Phases 1–9, and art direction.
-- [docs/DEVNOTES.md](docs/DEVNOTES.md): architecture, BrightScript gotchas, device
-  inventory, and deploy and debug commands.
+## Roadmap & Release Status
+
+Live operational state is tracked in [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md),
+queued human sign-offs in [`docs/APPROVALS.md`](docs/APPROVALS.md), and scoped
+implementation stories in [`docs/stories/README.md`](docs/stories/README.md).
+
+| Milestone | Scope | Status | What Remains |
+|---|---|---|---|
+| **M0 — Asset & Runtime Integrity** | Canonical RT bake, manifest/hashes, preflight, 18.3h hardware soak | **~95% Done** | Clear `VERIFY-40` landmark pooling ruling to commit staged `F12` 12-frame sheets |
+| **M1 — Natural Swimming & Turning** | Head→tail gait, 5-pose C-bend `turn2`, bilinear diagonal pitch, reef ceiling | **~92% Done** | Optional `±31°` banked-turn cells (`FISH-MOVE-02`) if desired after TV review |
+| **M1b — Fleet Palette & Species** | 24 Hawaii-plausible species across full reef color spectrum | **~88% Done** | Surgical eye-readability & tail touch-ups on ~6–8 species (`FISH-ART-08/09/10`) |
+| **M2 — Coherent 3D Reef & Water** | Composed reef, raked sand, shafts, evolving caustics, shadows, bubbles, snow | **~90% Done** | Lift 3 dark overhang shadow patches (`VERIFY-16` / `REEF-06e`) & coral polish |
+| **M3 — Depth, Foliage & Creatures** | Multi-tier depth, foliage surge, garden-eel colony (code complete, parked) | **~42% Done** | Optional `FISH-MOVE-04` continuous `(x,y,z)` depth, `REEF-08` plant audit, eel flag flip |
+| **M4 — Scalable Art Library** | Checksummed manifest (`LIB-01`) + resumable `cachefs:/` downloader (`LIB-02`) | **~76% Done** | Hardware `GetToFile` witness (`S3b-dev`) + live `cachefs:/` art swap (`S4`) |
+| **M5 — Sustained Product Quality** | Modular BrightScript, 29-stage `check_all`, deterministic zip, RAM diet | **~96% Done** | Commit & deploy staged `v0.25.45` (`F12` + `V-36` zero-eviction RAM profile) |
+| **M6 — Roku Store & v1.0 Release** | Repo cleanup, `<= 4 MB` Store starter `.pkg`, `RunScreenSaverSettings`, Static Analysis, `genkey` signing | **Scoped (`REL-01..07`)** | Execute [`docs/stories/release-readiness.md`](docs/stories/release-readiness.md) |
+
+### What Needs to Happen to Release on Roku (`M6`)
+
+ Going from our sideloaded developer archive (`~13.3–19.6 MB`) to a clean public
+ **Roku Streaming Store** release and **v1.0 open-source tag** is tracked in
+ [`docs/stories/release-readiness.md`](docs/stories/release-readiness.md):
+
+1. **Repo & Tree Cleanup (`REL-01`):** Prune superseded branches, archive
+   one-off diagnostic scripts, enforce `tools/artifacts.json` cache boundaries,
+   and remove any hardcoded LAN host/device defaults from public workflows.
+2. **Store `<= 4.0 MB` Starter Package + CDN Full Fleet (`REL-02`):** Meet Roku
+   Certification Requirement 3.7 (`<= 4 MB` `.pkg`) via `package.py --store`
+   (bundling 6–7 iconic starter species using load-time `_l` mirroring +
+   losslessly optimized scenery so offline boot is instant, while `LIB-02`
+   streams the remaining 17 species into `cachefs:/aquarium/lib/` over HTTPS).
+3. **Screensaver Manifest & Static Analysis Compliance (`REL-03`):** Validate
+   against Roku Developer Dashboard *Static Analysis* (including Requirement 4.5
+   standalone-screensaver manifest rules), gate debug `print` telemetry off in
+   release builds, and verify `< 2.5 s` splash-to-first-frame boot.
+4. **User Settings & On-TV Credits (`REL-04`):** Add `RunScreenSaverSettings()`
+   for solar cycle / timezone / day-night preferences, optional clock toggle,
+   and an on-TV **About & Credits** screen displaying required CC BY 2.0
+   attributions.
+5. **Store Artwork, Legal Audit & `.pkg` Signing (`REL-05`, `REL-06`, `REL-07`):**
+   Author final HD/FHD Store posters & splash screens, complete SHA-pinned
+   license/clean-room audit + static Privacy Policy URL, sign with hardware
+   `genkey`, pass 24h RC soak, and publish v1.0.
+
+---
+
+## Repository Layout
+
+- `manifest` — Roku screensaver manifest (`RunScreenSaver` entry contract).
+- `source/` — Modular BrightScript runtime:
+  - `main.brs` — Render loop, compositor, art cache/budget, scenery, creatures.
+  - `fish_behavior.brs` — Boids schooling, `turn2` arcs, pitch, grazing, cleaning, dashes.
+  - `environment.brs` — NOAA sunrise/sunset math, light buckets, water tint, caustics.
+  - `fish_catalog.brs` / `fish_art_table.brs` / `reef_anchors.brs` — Catalog & generated geometry tables.
+  - `diagnostics.brs` — Periodic console heartbeat, memory watermarks, draw counters.
+  - `lib_*.brs` — Dormant `LIB-02` downloadable art-library client (flag-gated).
+- `images/` — Production channel assets (`fish/`, `scenery/`, `visitors/`, `creatures/`).
+- `tools/` — Offline 3D studio, bake pipelines, simulator harnesses, and gates:
+  - `tools/webgl/` — Three.js 3D reef/fish studio (`serve.py`, `fish-shader.js`, `water.js`, `coral.js`) and `pilot/` quality gates (`fish_gate.py`, `promote.py`, `lib_manifest_build.py`).
+  - `tools/fish-3d/` — 3D loft/sculpt exporters, `fish_manifest.json`, and `CREDITS.md` provenance log.
+  - `tools/fish-photo/` — Direct-2D photo cutouts, polygon mattes, and `swim.py` wave synthesis.
+  - `tools/fish-render/scenery/` — Layered reef & sand bake pipeline, `floor_gate.py`, `caustics_gate.py`, `reef_anchors.py`.
+  - `tools/sim/` — Headless & browser `brs-engine` simulator server (`web/server.py`), soak recorder, and law tests.
+  - `tools/check_all.py` — Unified pre-flight, art-gate, determinism, and simulator test runner.
+  - `tools/package.py` / `tools/deploy_roku.py` / `tools/verify_deploy.py` — Byte-deterministic packager and gated Roku deployer.
+
+---
+
+## Quick Start: Build, Verify & Run
+
+```bash
+# 1. Run the fast pre-flight & deterministic gate suite
+python3 tools/check_all.py
+
+# 2. Build a byte-reproducible channel archive (-> dist/aquarium.zip)
+python3 tools/package.py
+
+# 3. Build & sync the daytime-pinned Web Simulator package
+python3 tools/package.py --sim
+python3 tools/sim/web/server.py 8665   # Serve HTTPS web sim (requires TLS for SharedArrayBuffer)
+
+# 4. Full pre-deploy gate (includes headless brs-node compile + boot witness)
+python3 tools/check_all.py --deploy
+```
+
+### Sideloading to a Roku in Developer Mode
+
+1. On your Roku, enable Developer Mode (`Home ×3, Up ×2, Right, Left, Right, Left, Right`), reboot, and set a developer web password.
+2. Store credentials in `~/.config/roku_env.sh` (`ROKU_DEV_PASSWORD=...`) or Windows Credential Manager (`roku_dev` / `api`), then run the gated deployer:
+   ```bash
+   python3 tools/deploy_roku.py <roku-ip> --witness=5
+   ```
+   *(Or upload `dist/aquarium.zip` manually at `http://<roku-ip>/` as user `rokudev`.)*
+3. Activate via **Settings → Theme → Screensavers → Aquarium** (or leave the TV idle ~2 minutes). Any remote key exits the screensaver; live telemetry prints on `telnet <roku-ip> 8085` every 60 seconds.
+
+---
+
+## Documentation Map
+
+- **[docs/ROADMAP.md](docs/ROADMAP.md)** — Product goals, working rules, milestone sequence (`M0`–`M6`), and release gates.
+- **[docs/CURRENT-STATE.md](docs/CURRENT-STATE.md)** — Live deployed build, hardware soak digests, and active session handoff.
+- **[docs/APPROVALS.md](docs/APPROVALS.md)** — Ledger of human visual verdicts and pending `VERIFY` sign-offs.
+- **[docs/stories/README.md](docs/stories/README.md)** — Full index of engineering & art stories, including **[Release Readiness (`REL-01`..`REL-07`)](docs/stories/release-readiness.md)**.
+- **[tools/webgl/pilot/GATES.md](tools/webgl/pilot/GATES.md)** — The six-stage `fish_gate.py` specification and calibration history.
+- **[tools/fish-3d/CREDITS.md](tools/fish-3d/CREDITS.md)** — Mandatory asset provenance, upstream licenses, and attribution ledger.
+- **[docs/AGENT-RUNBOOK.md](docs/AGENT-RUNBOOK.md)** & **[docs/DEVLOG.md](docs/DEVLOG.md)** — Multi-agent runbook and engineering chronicle.

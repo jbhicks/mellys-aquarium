@@ -105,6 +105,13 @@ change both in the same commit.
 | LIB-02 | M4 | Active — Range-resume + SHA-256 + fallback harness landed in `lib_downloader_sim.py` and wired into `check_all.py` | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | Rejected 2026-11-28 — moray crevice proof V-27 ruled reject; no runtime promo; creatures stay parked | 14 | Moray, crab, and other bottom-life candidates |
+| REL-01 | M6 | Ready | — | Repository hygiene, script consolidation, and config sanitization |
+| REL-02 | M4/M6 | Ready (builds on `V-38` `F12` diet + `LIB-01`/`LIB-02`) | 34, 46 | Roku Store `<= 4.0 MB` starter package & CDN library integration |
+| REL-03 | M6 | Ready | — | Roku Screensaver certification, Static Analysis & release telemetry gate |
+| REL-04 | M6 | Ready | — | User settings UI (`RunScreenSaverSettings`) & on-TV credits |
+| REL-05 | M6 | Ready | — | Channel Store branding, splash screens, and store listing assets |
+| REL-06 | M6 | Ready | — | Legal, provenance, clean-room, and privacy policy audit |
+| REL-07 | M6 | Blocked on `REL-01`..`REL-06` + open `VERIFY` words | — | Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |
 

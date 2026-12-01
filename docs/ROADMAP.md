@@ -64,6 +64,7 @@ library on top of known anatomy, orientation, hole, or provenance defects.
 | M3 | **Depth, efficiency, and variety** | Continuous pseudo-depth, occasional foreground passes, efficient per-depth art, natural plants, and carefully sourced bottom life. | [Fish motion](stories/fish-motion.md), [Reef and water](stories/reef-and-water.md), [Creatures](stories/creatures.md) |
 | M4 | **Scalable art delivery** | A small reliable built-in set plus a checksummed, resumable downloadable library with per-scene RAM-tiered selection. | [Art library](stories/art-library.md) |
 | M5 | **Sustained product quality** | Modular BrightScript, automated preflight, long hardware soaks, deterministic review rigs, and maintainable tooling. | [Roku runtime](stories/roku-runtime.md), [Bake pipeline](stories/bake-pipeline.md) |
+| M6 | **Roku Store & v1.0 release readiness** | Clean repository, `<= 4.0 MB` Store starter `.pkg` + HTTPS library, Static Analysis compliance, `RunScreenSaverSettings` + on-TV credits, provenance audit, and `genkey` signing. | [Release readiness](stories/release-readiness.md) |
 
 M5 work can begin incrementally whenever it removes risk from an earlier
 milestone; it is not permission for a big-bang rewrite.
@@ -91,6 +92,7 @@ multiple files:
 | [Roku runtime](stories/roku-runtime.md) | Performance, memory, modularization, simulator identity, preflight, deployment |
 | [Art library](stories/art-library.md) | Manifest, downloader, quality tiers, RAM budgeting, fallback behavior |
 | [Creatures](stories/creatures.md) | Garden eels, morays, crabs, and other bottom life after source art passes |
+| [Release readiness](stories/release-readiness.md) | Repo cleanup, `<= 4 MB` Store `.pkg`, `RunScreenSaverSettings`, Static Analysis, provenance audit, and `genkey` v1.0 launch |
 
 ## Release gates
 

@@ -1,0 +1,450 @@
+# Release readiness & Roku Channel Store stories (M6)
+
+Goal: take Aquarium from a hardware-proven sideloaded developer build
+(`v0.25.44` / `v0.25.45`) to a **clean, tidy open-source repository** and a
+**certification-compliant Roku Streaming Store screensaver (`v1.0.0`)** without
+sacrificing visual fidelity, offline reliability, or clean-room provenance.
+
+---
+
+## Why Roku Release Requires Explicit Engineering (Measured Baseline)
+
+1. **Roku Certification 3.7 (`<= 4.0 MB` `.pkg` hard limit):**
+   - Sideloaded developer `.zip` archives have no 4 MB ceiling (`v0.25.44` is
+     `19.59 MB`; the staged `F12` 12-frame build `v0.25.45` is `13.30 MB`).
+   - Public **Roku Streaming Store** packages (`.pkg`) must be **`<= 4.0 MB`**.
+   - Measured asset breakdown on `main` (`2026-12-01`):
+     - `images/scenery/`: **`3.16 MiB`** (`bg_reef` 858 KiB, `mid_reef` 630 KiB,
+       `limu_a_sheet` 427 KiB, `sand_floor` 408 KiB, `limu_b_sheet` 204 KiB,
+       `fg_right` 200 KiB, `seagrass_sheet` 191 KiB, `fg_left` 160 KiB,
+       `anemone_sheet` 97 KiB, caustics/shafts/shadows ~48 KiB).
+     - `images/fish/`: **`15.09 MiB`** at 24 frames (`~8.8 MiB` at 12 frames;
+       half of that is pre-flipped `_l.png` files).
+     - `images/visitors/` + `images/creatures/`: **`0.32 MiB`** (both currently
+       parked off-screen in release defaults).
+   - Therefore, Store release **requires** pairing a lean `<= 3.8 MB` embedded
+     starter package (`REL-02`) with the `LIB-01`/`LIB-02` `cachefs:/`
+     background art downloader—while preserving the single-file full sideload
+     `.zip` for GitHub / developer-mode users.
+2. **Roku Static Analysis Requirement 4.5 (Standalone Screensaver Manifest):**
+   - Roku OS 16 already requires standalone screensavers to omit `Main()` and
+     `RunUserInterface()` (enforced by `tools/preflight.py`).
+   - In addition, Roku's **Static Analysis** scanner flags standalone
+     screensaver `.pkg` submissions under **Requirement 4.5** if channel-only
+     manifest keys (`title=`, `supports_input_launch=1`) make the package look
+     like a streaming channel attempting to override the system screensaver.
+3. **User Configuration & CC BY 2.0 Attribution (`RunScreenSaverSettings`):**
+   - `manifest` currently hardcodes Phoenix coordinates (`aquarium_lat=33.45`,
+     `aquarium_lon=-112.07`), and several direct-2D photo cutouts use **CC BY
+     2.0** Wikimedia Commons photographs requiring visible creator attribution.
+   - Roku provides `RunScreenSaverSettings()` specifically to expose a native
+     **"Change screensaver settings"** entry in *Settings → Theme →
+     Screensavers*, giving users solar/daylight controls, clock toggles, and an
+     on-TV **Credits & Licenses** screen.
+
+---
+
+## REL-01 — Repository hygiene, script consolidation, and config sanitization
+
+**Priority/status:** M6 / Ready.
+
+### Goal
+
+A newcomer or reviewer cloning the repository finds a clean root, clearly
+separated production vs. studio vs. archive directories, zero dead branches or
+orphaned scratch scripts, and zero hardcoded personal LAN IPs in build/deploy
+defaults.
+
+### Current evidence
+
+- Root directory is compact (7 tracked files), and `tools/artifacts.json`
+  defines git-ignored cache rules (`BAKE-03`), **but**:
+  - One-off investigation scripts have accumulated inside `tools/fish-photo/`
+    (`fa09_ab3.py`, `fa09_tail_diag.py`, `fa09_tail_grid.py`, `fa09_tail_zoom2.py`,
+    etc.) and `tools/webgl/` (`bake_sheets.py` deprecated since `BAKE-01`).
+  - Two superseded remote branches remain (`feat/deploy-portability`,
+    `feat/fish-integrity-milestone` — measured superseded in `APPROVALS` row 18,
+    awaiting prune word).
+  - Multi-agent coordination files (`tools/webgl/coord/BOARD.md`) still carry an
+    unresolved `Slot C` checkout note, and several helper scripts default to
+    `192.168.1.49` / `192.168.1.158` instead of reading environment variables
+    (`ROKU_HOST`, `AQUARIUM_HUB_URL`) with documented fallbacks.
+
+### Implementation shape
+
+1. **Archive or prune one-off diagnostic scripts:** Move superseded/single-round
+   probe scripts under `tools/fish-photo/archive/` and `tools/webgl/pilot/archive/`
+   (verifying via `git grep` and `tools/check_all.py --full` that zero active
+   gates or workflows import them).
+2. **Parameterize LAN host/device addresses:** Centralize `ROKU_IP` /
+   `SIM_HOST` / `REVIEW_HUB_URL` resolution through environment variables /
+   `~/.config/roku_env.sh` so public scripts contain no hardcoded home-LAN
+   assumptions (keeping Melly's `3830R` model-number safety guard optional via
+   env config).
+3. **Branch & git-tree cleanup:** Upon human word on `APPROVALS` row 18, delete
+   superseded remote branches; verify `git status --ignored` matches
+   `tools/artifacts.json` cache classes with no uncategorized build residue.
+4. **Documentation sync:** Keep `README.md`, `docs/ROADMAP.md`, and
+   `docs/stories/README.md` synchronized as the single entry path for humans and
+   agents; mark historical phase docs (`HANDOFF.md` pre-WebGL sections) clearly
+   with a banner pointing to `README.md` and `CURRENT-STATE.md`.
+
+### Dependencies
+
+- Human confirmation on `APPROVALS` row 18 before deleting remote branches.
+
+### Regression coverage
+
+- Add a `repo-hygiene` check in `tools/preflight.py` or `tools/check_all.py`
+  asserting: no untracked/stray files inside `source/`, `components/`, or
+  `images/`; no deprecated scripts re-imported by active gates; no credentials
+  or tokens in tracked files.
+
+### Acceptance
+
+Clean `git status`, `tools/check_all.py --full` green, `README.md` commands work
+out-of-the-box on a fresh clone, and all active vs. archived tools are clearly
+separated.
+
+---
+
+## REL-02 — Roku Store `<= 4.0 MB` starter package & CDN library integration
+
+**Priority/status:** M4/M6 / Ready (builds on `V-38` `F12` diet + `LIB-01`/`LIB-02`).
+
+### Goal
+
+Produce a certification-compliant **`dist/aquarium-store.zip` (`<= 3.8 MB`,
+comfortably under Roku's `4.0 MB` Certification 3.7 ceiling)** that boots
+100% offline with a rich, living Hawaiian reef, while seamlessly downloading the
+remaining species into `cachefs:/aquarium/lib/` over HTTPS—and keeping the
+full-fleet `dist/aquarium.zip` (`~13.3 MB` post-F12) for one-step sideloading.
+
+### Current evidence
+
+- Post-`F12` 12-frame diet (`V-38` signed), embedded 24-species zip size drops
+  from `19.59 MB` to **`13.30 MB`** (`images/scenery/` = `3.16 MiB`,
+  `images/fish/` = `~8.8 MiB`).
+- Two lossless levers already exist in the architecture:
+  1. **Load-time `_l` mirroring (`mirrorMode() = "load"` in `source/main.brs`
+     L129, `mirrorSheet()` L151):** Omitting pre-flipped `*_l.png` files from
+     the Store starter zip cuts per-species PNG archive bytes by **~50%** with
+     **zero change to decoded RAM** (`rawL` is mirrored once in memory during
+     staggered `artJobStep` loading and freed after bucket sheets build).
+  2. **Starter species roster + lossless scenery PNG optimization:**
+     - Lossless `oxipng -o 4 --strip safe` / `zopfli` pass on `images/scenery/`
+       reduces `3.16 MiB` without touching a single RGBA pixel value (so all
+       scenery gates `floor_gate`, `reef_density_probe`, `caustics_gate`, and
+       `reef_anchors` stay 100% byte-identical in decoded RGBA!).
+     - Bundling **6–7 iconic Hawaiian starter species** (`_r.png` + `turn2_*_r.png`
+       at 12 frames: e.g. `yellow_tang`, `moorish_idol`, `humuhumu`,
+       `queen_angelfish`, `flame_angel`, `green_chromis`, `cleaner_wrasse` ≈
+       **`~1.1–1.3 MiB`**) brings total `dist/aquarium-store.zip` to **`~3.4–3.7 MB`**.
+- Meanwhile, **`LIB-02`** (`source/lib_{flag,boot,fetch,dev_transport}.brs`) is
+  already proven in `brs-sim` (`S3B-SPIKE PASS`, `size + adler32` verification).
+
+### Implementation shape
+
+1. **Land staged `F12` 12-frame diet (`v0.25.45`)** once `VERIFY-40` clears.
+2. **Lossless PNG recompression audit (`images/scenery/`):** Run a strictly
+   pixel-identical RGBA lossless compression pass (`np.array_equal` verified
+   before/after on every PNG) to trim compressed zip overhead on the 5 scenery
+   layers and plant sheets.
+3. **Add `--store` profile to `tools/package.py`:**
+   - Emits `dist/aquarium-store.zip` containing full scenery + the curated 6–7
+     starter species (`_r.png` + `turn2_*_r.png` only, omitting parked
+     `visitors/` and `creatures/` PNGs unless enabled, and switching
+     `mirrorMode()` to `"load"` when `_l.png` is absent—already supported by
+     `main.brs` L244–247 fallback!).
+   - Enforces a **hard `<= 3,900,000` byte (`3.72 MiB`) size gate** so Store
+     builds can never drift above Roku's `4.0 MB` limit.
+4. **Finish `LIB-02` `S3b-dev` + `S4` (`cachefs:/` live swap + HTTPS CDN):**
+   - Witness `roUrlTransfer.GetToFile` binary fidelity on the `3830R`.
+   - Host versioned `lib_manifest.json` + remaining 17 species packs over HTTPS
+     (e.g. GitHub Releases / Cloudflare R2 static bucket).
+   - Wire `artJobStep` / `turn2ArtFor` to prefer verified `cachefs:/aquarium/lib/`
+     sheets when present, falling back transparently to `pkg:/` starter species
+     when offline or if Roku OS evicts `cachefs:/` under storage pressure.
+
+### Dependencies
+
+- `VERIFY-40` (commits `F12` 12-frame sheets) and `LIB-02` `S3b-dev` hardware
+  witness (`APPROVALS` row 34).
+
+### Regression coverage
+
+- `package.py --store --selftest`: verifies byte reproducibility, `<= 3.9 MB`
+  archive ceiling, `brs-node` offline boot with zero network access, and zero
+  missing-asset errors when `cachefs:/` is empty or wiped mid-run.
+
+### Acceptance
+
+`dist/aquarium-store.zip` is `<= 3.9 MB`, boots offline into a full reef with
+6–7 active species at 60 fps, and populates all 24 species automatically over
+HTTPS without exceeding the `37–40 MiB` bitmap heap budget.
+
+---
+
+## REL-03 — Roku Screensaver certification, Static Analysis & release telemetry gate
+
+**Priority/status:** M6 / Ready.
+
+### Goal
+
+Pass **Roku Developer Dashboard → Static Analysis** and all **Roku Screensaver
+Certification Criteria** with zero errors or warnings on the first submission.
+
+### Current evidence
+
+- `source/main.brs` already obeys Roku OS 16's `RunScreenSaver()`-only entry law
+  (`Main()` / `RunUserInterface()` absent, enforced by `preflight.py`).
+- **Open certification risks identified (`2026-12-01` audit):**
+  1. **Manifest `title=` vs `screensaver_title=` (Requirement 4.5):** Roku's
+     screensaver publishing docs warn that including channel attributes like
+     `title=` / `supports_input_launch=1` in a standalone screensaver manifest
+     can trigger Static Analysis **Requirement 4.5** ("channel overriding system
+     screensaver"). `tools/preflight.py` currently requires `title` and
+     `manifest` sets `supports_input_launch=1`.
+  2. **Production console `print` volume:** `[pyaw]`, `[turn2]`, `[aquarium]
+     cleaning`, and per-retirement `print` statements are invaluable during
+     telnet soak debugging, but release `.pkg` builds should silence high-rate
+     debug prints so UART/console logging never stalls frame pacing.
+  3. **Boot-to-first-frame budget & input exit:** Screensavers must present
+     their first rendered frame promptly without black-screen stalls and exit
+     cleanly on any remote key/navigation event without `PowerOff` side effects.
+
+### Implementation shape
+
+1. **Static Analysis dry-run on Roku Developer Dashboard:** Package a signed
+   test `.pkg` (`REL-07`) and upload it to *Manage My Apps → Static Analysis*
+   (unsubmitted draft) to get Roku's authoritative automated verdict on
+   `manifest` keys (`screensaver_title` with vs. without `title` /
+   `supports_input_launch`) and BrightScript AST rules; update `preflight.py`
+   and `package.py --store` to match the exact passing manifest profile.
+2. **Release logging gate (`releaseMode()` / `bs_const`):** Gate verbose per-arc
+   `[turn2]` / `[yawcap]` / `[aquarium] cleaning` prints behind a release toggle
+   (defaulting silent in `--store` / `--release` builds while keeping 60s
+   summary health or enabling verbose logs in dev builds).
+3. **Cold-boot latency measurement:** Measure splash-to-first-`SwapBuffers()`
+   latency on `3830R` (`< 2.5 s` target), ensuring staggered `artMaintenance`
+   paints the sunlit reef + starter fish on frame 1 rather than blocking boot on
+   all species decodes.
+
+### Dependencies
+
+- Roku Developer account + `genkey`-signed `.pkg` (`REL-07`) for the Static
+  Analysis dry-run.
+
+### Regression coverage
+
+- `tools/preflight.py --store` enforces exact Store manifest keys, release
+  logging defaults, and forbidden debug/demo hooks.
+
+### Acceptance
+
+Zero errors in Roku Developer Dashboard *Static Analysis*, `< 2.5 s` cold start
+on `3830R`, clean exit on remote input, and zero debug hooks or verbose print
+spam in release packages.
+
+---
+
+## REL-04 — User settings UI (`RunScreenSaverSettings`) & on-TV credits
+
+**Priority/status:** M6 / Ready.
+
+### Goal
+
+Give Roku users a clean, native **"Change screensaver settings"** screen (via
+`RunScreenSaverSettings()`) for solar/day-night preferences, optional clock
+display, and open-source / photo credits—removing the hardcoded Phoenix
+latitude/longitude limitation.
+
+### Current evidence
+
+- `manifest` currently pins `aquarium_lat=33.45` and `aquarium_lon=-112.07`
+  (Phoenix, AZ). Users in other timezones/latitudes—or users who always want a
+  bright sunlit Hawaiian daytime reef in a dark living room—have no way to
+  choose their preference.
+- Six direct-2D species and reference assets derive from **CC BY 2.0** Commons
+  photography (`tools/fish-3d/CREDITS.md`, `tools/fish-photo/REFERENCES.md`),
+  which requires reasonable creator attribution to end users.
+
+### Implementation shape
+
+1. **Implement `RunScreenSaverSettings()`** (using lightweight SceneGraph
+   settings dialog or standard Roku screensaver settings componentry compatible
+   with OS 16 standalone screensavers, verified in Static Analysis):
+   - **Reef Lighting Mode:** *Follow Local Sun (Hawaii / US West / US Mountain /
+     US Central / US East)* · *Always Sunlit Day* · *Always Serene Twilight/Night*
+     · *20-Minute Full-Day Cycle*.
+   - **Corner Clock:** *Off (default)* · *12-Hour* · *24-Hour*.
+   - **About & Credits:** Displays version, clean-room open-source notice, and
+     CC BY 2.0 / Smithsonian CC0 / NOAA Public Domain attributions.
+2. **Persist in `roRegistrySection("aquarium")`:** Read settings once at the
+   top of `RunScreenSaver()` with defensive validation and exact fallback to
+   current defaults when no registry keys exist (and zero interference with
+   `preflight.py`'s `dayCycleDebug` guard).
+
+### Dependencies
+
+- Verify `RunScreenSaverSettings()` UI component compatibility alongside
+  `roScreen` `RunScreenSaver()` on `3830R` (Roku OS 16 runs `RunScreenSaverSettings`
+  in a separate invocation from `RunScreenSaver`).
+
+### Regression coverage
+
+- Unit/sim test in `tools/sim/` verifying default, corrupt, and user-populated
+  `roRegistrySection` values all boot cleanly and select the expected solar
+  curve and clock state.
+
+### Acceptance
+
+"Change screensaver settings" appears in Roku's Screensaver picker, saves
+choices persistently across reboots, displays full photo/3D credits on TV, and
+never affects `RunScreenSaver()` 60 fps pacing.
+
+---
+
+## REL-05 — Channel Store branding, splash screens, and store listing assets
+
+**Priority/status:** M6 / Ready.
+
+### Goal
+
+Replace minimal procedural placeholder icons/splashes with authentic, crisp
+artwork captured from Aquarium's own promoted Hawaiian reef and hero fish,
+meeting every Roku Developer Dashboard pixel-dimension and safe-zone rule.
+
+### Current evidence
+
+- Shipped `images/icon_hd.png` (`2.1 KiB`), `images/icon_fhd.png` (`4.3 KiB`),
+  `images/splash_hd.png` (`9.1 KiB`), and `images/splash_fhd.png` (`16.4 KiB`)
+  were generated early by `tools/make_images.py` as tiny placeholders.
+- Roku Channel Store submission requires both **in-package** icons/splashes and
+  **portal-uploaded** marketing assets (Store poster `540×405` HD / `1080×720`
+  or `1920×1080` FHD, up to 6 FHD `1920×1080` screenshots, description, category
+  *Screensavers*).
+
+### Implementation shape
+
+1. **In-package Splash & Focus Icons (`images/`):** Compose `splash_fhd.png`
+   (`1920×1080`), `splash_hd.png` (`1280×720`), `icon_fhd.png` (`336×210` /
+   Roku spec), and `icon_hd.png` (`248×140` / Roku spec) directly from the
+   promoted Option A Hawaiian reef + Queen Angelfish / Yellow Tang production
+   renders, compressed cleanly (`oxipng`) so total icon+splash overhead stays
+   `< 250 KiB` inside the `4 MB` Store budget.
+2. **Store Portal Kit (`docs/store-assets/`, git-tracked small refs or builder
+   script):** Generate the `540×405` & `1920×1080` Store posters (no Roku logo
+   or misleading badges per Roku branding rules) + 4–6 real `1920×1080` /
+   `1280×720` device/sim screenshots (Sunlit Noon Reef, Schooling Chromis &
+   Tangs, Cleaner Wrasse Station, Twilight Caustics, Deep Night Shimmer).
+
+### Dependencies
+
+- Finalize high-visibility art touch-ups (`FA-V32` flame angel tail + top
+  `FISH-ART-08` eye strikes) before shooting final Store screenshots.
+
+### Regression coverage
+
+- Extend `tools/preflight.py` to verify exact pixel dimensions and color mode
+  (non-interlaced RGB/RGBA PNG) of `icon_hd`, `icon_fhd`, `splash_hd`, and
+  `splash_fhd`.
+
+### Acceptance
+
+All in-package and Store-portal images match Roku's exact resolution specs, use
+genuine production Aquarium art, and keep `dist/aquarium-store.zip` within the
+`REL-02` byte budget.
+
+---
+
+## REL-06 — Legal, provenance, clean-room, and privacy policy audit
+
+**Priority/status:** M6 / Ready.
+
+### Goal
+
+Ensure 100% of shipped code and art is legally clear for public open-source and
+Roku Streaming Store distribution, with a published Privacy Policy URL as
+required by Roku Developer Dashboard.
+
+### Current evidence
+
+- `tools/fish-3d/CREDITS.md` and `tools/fish-photo/REFERENCES.md` log upstream
+  sources, models, prompts, and licenses, and `AGENTS.md` enforces clean-room
+  separation from the retiring *Aquatic Life / SereneScreen* app (`revndk`
+  closed).
+- Before public Store distribution, every single file in `images/` and
+  downloadable `LIB-01` packs needs a mechanical SHA-cross-checked audit
+  confirming:
+  - Zero `CC BY-SA` or `CC BY-NC` contamination in shipped sprites (only Public
+    Domain, CC0, CC BY, or original/permissively licensed renders).
+  - Root `LICENSE` (code) + `NOTICE.md` (art & photo attributions) present at
+    the repository root.
+  - A static, publicly reachable **Privacy Policy URL** (e.g. GitHub Pages
+    `PRIVACY.md`) stating plainly that Aquarium collects **zero personal data,
+    zero analytics, and zero telemetry** (making HTTPS requests solely to fetch
+    static fish sprite packs if `LIB-02` is enabled).
+
+### Implementation shape
+
+1. Write `tools/provenance_audit.py` (wired into `check_all.py --release`)
+   verifying every shipped asset in `images/` and `lib_manifest.json` maps to a
+   documented, Store-compatible license entry in `CREDITS.md` / `REFERENCES.md`.
+2. Add root `LICENSE`, `NOTICE.md`, and `docs/PRIVACY.md` (ready for GitHub
+   Pages URL entry in the Roku Developer Portal).
+
+### Dependencies
+
+None.
+
+### Regression coverage
+
+- `provenance_audit.py` fails on any uncredited PNG in `images/` or any
+  `BY-NC` / `BY-SA` license tag on a shipped asset.
+
+### Acceptance
+
+100% of shipped assets pass `provenance_audit.py`, root `LICENSE` + `NOTICE.md`
+are committed, and the Privacy Policy URL is live over HTTPS.
+
+---
+
+## REL-07 — Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch
+
+**Priority/status:** M6 / Blocked on `REL-01`..`REL-06` + open `VERIFY` words.
+
+### Goal
+
+Close the remaining targeted visual items, sign the official encrypted `.pkg`
+with a backed-up hardware `genkey` identity, pass a 24-hour Release Candidate
+soak on `3830R`, and submit `v1.0.0` to the Roku Streaming Store + GitHub
+Releases.
+
+### Final visual & engineering checklist before `v1.0.0` freeze
+
+- [ ] Clear open `VERIFY` items (`V-40` F12 commit, `V-39` spotfin, `V-37`
+      yellow tang eye law, `FA-V32` flame angel tail) and deploy `v0.25.45`.
+- [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
+      frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
+      and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).
+- [ ] Complete `REL-01`..`REL-06` (`<= 3.9 MB` Store zip + `LIB-02` CDN +
+      `RunScreenSaverSettings` + Store artwork + provenance audit).
+- [ ] Run `genkey` once on the target Roku hardware, back up the **Developer ID
+      + signing password** offline (Roku permanently binds a published channel's
+      update lineage to its initial signing key!), and document the exact
+      re-packaging steps in `docs/RELEASE-RUNBOOK.md`.
+- [ ] Add `tools/check_all.py --release` combining `--full` (29 stages) +
+      `--store` size/manifest/offline-boot checks + `provenance_audit.py`.
+- [ ] Run a final **24-hour Release Candidate soak** on `3830R` verifying zero
+      errors, `< 37–40 MiB` steady-state RAM, clean `cachefs:/` library fetch,
+      and 60 fps daytime pacing.
+- [ ] Upload signed `.pkg` to Roku Developer Dashboard, verify **0 Static
+      Analysis errors**, attach Store posters/screenshots/Privacy URL, and
+      submit for Roku certification + tag `v1.0.0` on GitHub.
+
+### Acceptance
+
+Signed `.pkg` passes Roku Static Analysis with 0 errors and 24h hardware soak
+with 0 errors; `v1.0.0` is tagged on `main` with reproducible sideload `.zip`
+and Store `.pkg` artifacts.
