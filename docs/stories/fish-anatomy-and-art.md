@@ -919,17 +919,15 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 - [ ] raccoon_butterfly — 3D loft but LEGACY/unattested (`tools/fish-3d/fish_manifest.json`
       current_ids=[], last touched 65bf12d, pre-tang-face arc) → re-film from the current
       loft through the six-stage gate, then eye-check.
-- [ ] spotfin — **premise measured FALSE 2026-11-30; registered as V-39** (card
-      `spotfin-band-39`, crops `tools/webgl/shots/SPOTFIN/`). Shipped cruise cell:
-      eye band column median 42 vs head background 179 = **0.23x contrast** (band
-      reads near-black on white); whole-sheet luma distribution indistinguishable
-      from the raw cutout (p5/p10/p50 84/103/169 vs 85/102/169) — the dark-ink 0.55
-      pass PRESERVED the identity band, it did not crush it. Inside the band a bright
-      structure survives (band-region luma p90 148, max 192) = the outline read the
-      2026-11-28 reference-law finding demands. The remaining defect (no true
-      head-on cell) is runtime-covered by the YC1 45° yaw cap (YC1-LAW PASS,
-      UNDEPLOYED). Strike re-key (reduce ink / re-export / re-film) is NOT run
-      without the V-39 word — evidence-first per the correction-loop cap.
+- [x] spotfin — **CLOSED 2026-12-01, VERIFY-39 accept as-is.** Premise measured
+      FALSE 2026-11-30 (card `spotfin-band-39`, crops `tools/webgl/shots/SPOTFIN/`).
+      Shipped cruise cell: eye band column median 42 vs head background 179 = **0.23x
+      contrast** (band reads near-black on white); whole-sheet luma distribution
+      indistinguishable from the raw cutout (p5/p10/p50 84/103/169 vs 85/102/169) —
+      the dark-ink 0.55 pass PRESERVED the identity band, it did not crush it. Inside
+      the band a bright structure survives (band-region luma p90 148, max 192) = the
+      outline read. The faceless head-on cell stays runtime-covered by the YC1 45° yaw
+      cap. Signed word: accept as-is. No re-key, no art-byte change.
 - [ ] milletseed_butterfly, pyramid_butterfly — direct-2D photo cutouts
       (`src/milletseed_butterflyfish_irvine.jpg`, `src/pyramid_butterflyfish_zerpe.jpg`):
       the face is one photo's lateral pixels and `_l` is a mirror, so eyes smear under the

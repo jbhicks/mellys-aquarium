@@ -7168,3 +7168,21 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   (Gratwicke's fan "measured" (26,26,16) because its pale fan failed the chroma
   mask). Caught by comparing against the prior run, dimming removed, measurement
   restored to raw pixels. A visual aid must never sit upstream of a measurement.
+
+## 2026-12-01 — V-37 / V-39 records closed; witness and REL-02 spike returned to untracked
+
+- **V-40** was already executed in `3c8d3f5`: BAND contrast is the median over runtime
+  frames that carry the mark (`n >= max(4, 0.5 x median_n)`), not `len//2`. The printed
+  line now names that pool. `TOL_CON` stays 0.28. No waiver. No fish/skin/sheet bytes change.
+- **V-37** signed word executed: above the sunlit film baseline `SUNLIT_HEAD_MAX = 120.8`
+  (brightest human-cleared PASS head on the 21-species film) the probe does not fail a head
+  by `1.35 x` that head's own mean. The verdict is OUT-OF-RANGE. In-domain held defects stay
+  fails (anthias fused band; garibaldi, mandarin, stripebelly ring edge). Shipped yellow_tang
+  art unchanged. APPROVALS row 43 closed. VERIFY-41 stays the open confirm-the-domain card.
+- **V-39** signed word is record-only: accept the shipped spotfin eye band as-is. Art bytes
+  unchanged. The ledger strike in `docs/stories/fish-anatomy-and-art.md` is closed.
+  APPROVALS row 45 closed. Row 46 was already signed.
+- **`tools/sim/web/witness.py` and `tools/rel02_scenery_spike.py` are untracked again.**
+  `3c8d3f5` committed both and wired `sim-witness` into `check_all.py`. The standing word
+  (this log, earlier today) is still pending a human add-or-delete. The working copies stay
+  on disk. `check_all.py` no longer has that stage. A fresh clone does not import them.

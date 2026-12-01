@@ -17,8 +17,9 @@ crashed=False, package two runs byte-identical, zip-art 140/0). Quick suite 25/0
   Heads brighter are measured+reported with **no verdict**; the four in-domain defects still fail; the gate
   has teeth both ways (`NEW OUT-OF-RANGE` / `DOMAIN MOVE`); report-only pupil-contrast advisory flags
   parrotfish (0.75× head, paler than every cleared PASS eye). Shipped art untouched.
-- **ROKU-04 promoted** — `tools/sim/web/witness.py` with a hermetic TLS `--selftest` (mismatch FAILS, match
-  PASSES, closed port FAILS as `unreachable`), wired as the `check_all` row `sim-witness`.
+- **ROKU-04 witness stays untracked.** `3c8d3f5` wired `tools/sim/web/witness.py` as `check_all` row
+  `sim-witness` and tracked `tools/rel02_scenery_spike.py`. Both are back to untracked working copies.
+  The add-or-delete word is still open. `check_all` does not call `witness.py`.
 - **REL-02 measured** — five Store-budget strategies on real deflated zips, independently reproduced
   byte-identically; handed to slot B. mid_reef quantizes at 12.70 dB PSNR → "quantize everything" is not
   shippable; the 3-file hybrid (3,142,583 B) or the CDN split (3,479,841 B) is.

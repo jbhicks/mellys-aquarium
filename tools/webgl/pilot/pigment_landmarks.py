@@ -249,8 +249,12 @@ def run(stem, sheet_dir=None):
             med_n = float(np.median([t[0] for t in fr]))
             valid_c = [t[1] for t in fr if t[0] >= max(4, 0.5 * med_n)]
             agg = (med_n, float(np.median(valid_c)) if valid_c else 1.0)
+            # VERIFY-40: the printed line names the pool so a log shows the
+            # median over mark-bearing runtime frames, not a len//2 index.
+            band_how = ' median over %d/%d mark-frames' % (len(valid_c), len(fr))
         else:
             agg = max(fr, key=lambda t: t[0])
+            band_how = ''
         keep = agg[0] / ink_p
         pcon = np.median(lum[core]) / med if core.sum() >= 10 else 0.5
         dcon = agg[1] - float(pcon)
@@ -258,8 +262,8 @@ def run(stem, sheet_dir=None):
         ok = keep >= floor and dcon <= TOL_CON
         oks.append(ok)
         measured += 1
-        rows.append('%s keep %3.0f%% dcon %+.2f%s' % (name, 100 * keep, dcon,
-                                                      '' if ok else ' FAIL'))
+        rows.append('%s%s keep %3.0f%% dcon %+.2f%s' % (
+            name, band_how, 100 * keep, dcon, '' if ok else ' FAIL'))
     if not measured:
         return (stem, 'SKIP', 'no true-black ink landmark (erosion survivor blob >= %d px) '
                 'in any class zone - window law still covers tone' % PHOTO_FLOOR, None)

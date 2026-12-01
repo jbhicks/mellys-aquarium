@@ -430,8 +430,9 @@ Releases.
 
 ### Final visual & engineering checklist before `v1.0.0` freeze
 
-- [ ] Clear open `VERIFY` items (`V-40` F12 commit, `V-39` spotfin, `V-37`
-      yellow tang eye law, `FA-V32` flame angel tail) and deploy `v0.25.45`.
+- [ ] Clear the remaining open `VERIFY` item (`FA-V32` / V-42 flame angel
+      source) and deploy `v0.25.45`. V-40, V-39, and V-37 were signed 2026-12-01
+      (re-anchor the 12f landmark pool, accept spotfin as-is, sunlit eye baseline).
 - [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
       frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
       and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).

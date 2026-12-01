@@ -467,6 +467,10 @@ def run_species(stem):
         entry['verdict'] = 'FAIL'
     elif 'skip' in verdicts:                       # one side only: still a defect
         entry['verdict'] = 'FAIL'
+    elif 'OUT-OF-RANGE' in verdicts:
+        # A sunlit head is unjudged, not a pass. Collapsing it to PASS would
+        # hide the domain (VERIFY-37).
+        entry['verdict'] = 'OUT-OF-RANGE'
     else:
         entry['verdict'] = 'PASS'
     return entry
@@ -530,7 +534,11 @@ def _fleet_measure(json_path):
                             'law_gap_verdict': m})
                 n_law_gap += 1
             elif m.get('verdict') == 'OUT-OF-RANGE':
-                print('EYE-PROBE %s OUT-OF-RANGE (%s)' % (stem, m.get('advisory', '')))
+                # Sunlit baseline from the 21-species film (SUNLIT_HEAD_MAX),
+                # not 1.35x this head's own mean. The verdict is not FAIL.
+                print('EYE-PROBE %s OUT-OF-RANGE sunlit baseline %.1f '
+                      '(not 1.35x own-head; %s)'
+                      % (stem, SUNLIT_HEAD_MAX, m.get('reason', '')))
                 rec.update({'class': 'out-of-range', 'head_on_cell': cell,
                             'verdict': 'OUT-OF-RANGE', 'measure': m})
                 n_out += 1
@@ -810,7 +818,7 @@ def main():
     stems_on_disk = sorted(os.path.basename(p)[6:-6] for p in
                            glob.glob(os.path.join(FISH, 'turn2_*_r.png')))
     orphans = [s for s in stems_on_disk if s not in catalog]
-    counts = {v: 0 for v in ('PASS', 'FAIL', 'skip')}
+    counts = {v: 0 for v in ('PASS', 'FAIL', 'skip', 'OUT-OF-RANGE')}
     for stem, e in results.items():
         counts[e['verdict']] += 1
         e_line = ''
@@ -824,10 +832,12 @@ def main():
                 p = evidence_png(stem, side, e[side], A.evidence)
                 if p:
                     print('    evidence -> %s' % p)
-    print('SUMMARY eye_readability: %d PASS, %d FAIL, %d skip of %d catalog species'
-          ' (turn2 sheets on disk for %d%s)'
-          % (counts['PASS'], counts['FAIL'], counts['skip'], len(results),
-             len(stems_on_disk), ('; orphans: %s' % orphans) if orphans else ''))
+    print('SUMMARY eye_readability: %d PASS, %d FAIL, %d OUT-OF-RANGE, %d skip '
+          'of %d catalog species (sunlit baseline %.1f, not 1.35x own-head; '
+          'turn2 sheets on disk for %d%s)'
+          % (counts['PASS'], counts['FAIL'], counts['OUT-OF-RANGE'], counts['skip'],
+             len(results), SUNLIT_HEAD_MAX, len(stems_on_disk),
+             ('; orphans: %s' % orphans) if orphans else ''))
     out = {'law': {'head_on_cell': HEAD_ON_CELL, 'upscale': UP, 'alpha_floor': ALPHA,
                    'core_head_max': CORE_HEAD_MAX, 'ring_head_min': RING_HEAD_MIN,
                    'ring_disc_min': RING_DISC_MIN, 'arc_min': ARC_MIN,

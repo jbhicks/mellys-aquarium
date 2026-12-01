@@ -89,12 +89,11 @@ QUICK = [
     # REL-01: shipped dirs free of stray files, active gates free of deprecated/archived
     # imports, tracked files free of leaked credentials/tokens.
     ("repo-hygiene", [PY, "tools/repo_hygiene.py", "--selftest"], 60),
-    # ROKU-04 (VERIFY walk 2026-12-01): the sim server can serve a stale zip while
-    # looking healthy (0 clients attached is not proof). The witness compares served bytes
-    # to disk bytes. Its sha-mismatch branch can never be demonstrated against a GOOD
-    # server, so this row runs the hermetic TLS-stub selftest instead of the live check;
-    # the live served-vs-disk check stays a pre-deploy step (`witness.py --port 8665`).
-    ("sim-witness", [PY, "tools/sim/web/witness.py", "--selftest"], 60),
+    # ROKU-04 witness.py stays UNTRACKED. The 2026-12-01 word is still
+    # "git add it, or delete it" (DECISION-LOG). 3c8d3f5 wired a sim-witness
+    # stage against that word; this row is the reversal. Do not re-add the
+    # stage until that word arrives. The live check, when someone runs it by
+    # hand, is `tools/sim/web/witness.py --port 8665`.
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
