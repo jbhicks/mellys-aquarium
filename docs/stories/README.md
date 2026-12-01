@@ -110,7 +110,7 @@ change both in the same commit.
 | REL-03 | M6 | Ready | — | Roku Screensaver certification, Static Analysis & release telemetry gate |
 | REL-04 | M6 | Ready | — | User settings UI (`RunScreenSaverSettings`) & on-TV credits |
 | REL-05 | M6 | Ready | — | Channel Store branding, splash screens, and store listing assets |
-| REL-06 | M6 | Ready | — | Legal, provenance, clean-room, and privacy policy audit |
+| REL-06 | M6 | Done (2026-12-01) — `provenance_audit.py --selftest` wired in `check_all`, `LICENSE` + `NOTICE.md` + `docs/PRIVACY.md` committed | — | Legal, provenance, clean-room, and privacy policy audit |
 | REL-07 | M6 | Blocked on `REL-01`..`REL-06` + open `VERIFY` words | — | Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |

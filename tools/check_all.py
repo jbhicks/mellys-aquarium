@@ -83,6 +83,9 @@ QUICK = [
     # (a basename collision served another round's digest; 3 gate scripts came from a frozen
     # sandbox copy under shots/). This locks cited-path-wins and reports vanished evidence.
     ("hub-evidence", [PY, "tools/review_page_selftest.py"], 120),
+    # REL-06: 100% of shipped PNGs + LIB-01 manifest assets must map to documented,
+    # Store-compatible licenses in CREDITS.md/REFERENCES.md/NOTICE.md with clean-room guard.
+    ("provenance-audit", [PY, "tools/provenance_audit.py", "--selftest"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

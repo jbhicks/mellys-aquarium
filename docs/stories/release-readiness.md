@@ -360,7 +360,7 @@ genuine production Aquarium art, and keep `dist/aquarium-store.zip` within the
 
 ## REL-06 — Legal, provenance, clean-room, and privacy policy audit
 
-**Priority/status:** M6 / Ready.
+**Priority/status:** M6 / Done (2026-12-01, `B-antigravity`) — `tools/provenance_audit.py` wired into `check_all.py` QUICK (`provenance-audit`), auditing 169/169 `images/` PNGs + 140/140 `LIB-01` manifest assets with 5 negative controls (`--selftest`); root `LICENSE` (MIT code), `NOTICE.md` (full CC BY / CC0 / PD / FLMNH ARK attributions + clean-room statement), and `docs/PRIVACY.md` committed and published on `main`.
 
 ### Goal
 

@@ -1,0 +1,95 @@
+# Third-Party Notices, Art Provenance & Attributions
+
+Aquarium is a **clean-room** open-source Hawaiian coral-reef screensaver for
+Roku. No code, binary, shader, texture, or sprite from *Aquatic Life /
+SereneScreen Marine Aquarium* is included in this repository or in any shipped
+package.
+
+Full per-asset provenance (download URLs, SHA-256 digests, model/prompt notes,
+and adoption dates) is maintained in
+[`tools/fish-3d/CREDITS.md`](tools/fish-3d/CREDITS.md) and
+[`tools/fish-photo/REFERENCES.md`](tools/fish-photo/REFERENCES.md).
+
+---
+
+## Direct-2D Photographed Fish Sprites (`images/fish/`)
+
+The following species sprites are baked directly from openly licensed Wikimedia
+Commons photographs (credit required under CC BY):
+
+- **Spotfin butterflyfish (`spotfin`)** — *"Chaetodon ocellatus 325258505.jpg"*
+  by **Pauline Walsh Jacobson**, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
+- **Milletseed butterflyfish (`milletseed_butterfly`)** — *"Chaetodon miliaris
+  502143413.jpg"* by **Thomas Irvine**, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
+- **Pyramid butterflyfish (`pyramid_butterfly`)** — *"Pyramid butterflyfish
+  (Hemitaurichthys polylepis) (49605552652).jpg"* by **Rickard Zerpe**,
+  licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via
+  Wikimedia Commons.
+- **Flame angelfish (`flame_angel`)** — *"Centropyge loricula, 2010.jpg"* by
+  **Andreas März**, licensed under
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.
+- **Clown wrasse / Yellowtail coris (`clown_wrasse`)** — *"Yellowtail coris
+  (Coris gaimard) (25632690057).jpg"* by **Rickard Zerpe**, licensed under
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.
+- **Pink maomao (`pink_maomao`)** — *"Pink maomao Caprodon longimanus.jpg"* by
+  **Brian Gratwicke**, licensed under
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.
+
+---
+
+## 3D Studio Sculpt & Photogrammetry Sources (`tools/fish-3d/`, `tools/webgl/`)
+
+Sprites rendered through the offline WebGL 3D studio derive geometry or
+anatomical proportions from the following openly licensed assets:
+
+- **Yellow Tang sculpt** by **arwenrivendell** (Sketchfab) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Orange Lined Triggerfish sculpt** by **MTSUichthyology** (Sketchfab) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Stylized Parrot Fish sculpt** by **SammyCAnimation** (Sketchfab) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Copperband Butterflyfish sculpt** by **Dsanchez13** (Sketchfab) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Smithsonian Open Access Coral & Sponge Scans** (*Porites compressa
+  divaricans* USNM 21269, *Montipora verrilli auaensis* USNM 68213, *Spongia
+  graminea tampa* USNM 23542) — **Smithsonian National Museum of Natural
+  History**, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) via
+  Smithsonian Open Access.
+- **Poly Haven Boulder Scans** (`rock_09`, `namaqualand_boulder_04`,
+  `boulder_01`, `namaqualand_boulder_06`, `rock_07`) by **Jenelle van Heerden**,
+  **Rico Cilliers**, and **Greg Zaal** — [CC0 1.0](https://polyhaven.com/license).
+- **Scallop Shell Scan** (*Argopecten gibbus*, PRI 50125) by **Digital Atlas of
+  Ancient Life** — [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **WebGL Coral Photogrammetry Scans** by **RISD Nature Lab**,
+  **CaptainObvious**, **Valery.Li**, **Kanna-Nakajima**, **Sharon Kunne**,
+  **Ben M. Ritt**, and **VIVID REALITY** (Sketchfab) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Museum Anatomy Reference (Tang-Family Head Proportions — Non-Commercial)** —
+  *Acanthurus triostegus triostegus*, specimen **UF:FISH:4456**, Florida Museum
+  of Natural History Division of Ichthyology, MorphoSource media `000775911`
+  (`ark:/87602/m4/775911`). Used under the FLMNH MorphoSource non-commercial
+  digital data policy for head-profile proportion laws on `convict_tang` and
+  `yellow_tang` (Aquarium is distributed free and non-commercially; the raw
+  specimen mesh is not redistributed).
+
+---
+
+## Public Domain, Procedural & Project-Generated Assets
+
+- **Spotted / Yellow Garden Eel (`images/creatures/garden_eel_*.png`, currently
+  parked)** — derived from *"Heteroconger luteolus.jpg"* by **Marco Almbauer**,
+  **Public Domain**, via Wikimedia Commons.
+- **Hawaiian Reef Scenery Layers (`images/scenery/bg_reef.png`,
+  `sand_floor.png`, `mid_reef.png`, `fg_left.png`, `fg_right.png`)** — sliced
+  via `tools/fish-render/scenery/slice_option_a.py` from the project's
+  generated Option A Hawaiian reef master plate (recorded in `CREDITS.md`).
+- **Animated Caustics, Light Shafts, Contact Shadows, Icons & Splash Screens** —
+  original procedural artwork generated by project scripts
+  (`tools/fish-render/scenery/`, `tools/make_images.py`).
+- **Project-Generated 3D Models, Flat-Lit Skins, Plant Foliage & Parked Visitor
+  Sprites** — user-generated AI models (`_v2` GLBs) and reference-guided
+  generated sprites documented in `tools/fish-3d/CREDITS.md` and
+  `tools/fish-photo/REFERENCES.md` (no upstream Wikimedia Commons reference
+  photographs are included in the repository or shipped package).
