@@ -10,7 +10,7 @@
 ' hangs off GetGlobalObj() inside functions instead.
 
 function libDevGetBytes(url as string) as object
-    g = GetGlobalObj()
+    g = GetGlobalAA()
     if g.libDevN = invalid then g.libDevN = 0
     g.libDevN = g.libDevN + 1
     part = "cachefs:/aquarium/dl_" + Mid(Str(g.libDevN), 2) + ".bin"

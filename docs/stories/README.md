@@ -105,8 +105,8 @@ change both in the same commit.
 | LIB-02 | M4 | Active — Range-resume + SHA-256 + fallback harness landed in `lib_downloader_sim.py` and wired into `check_all.py` | — | Resumable downloader with verified built-in fallback |
 | LIFE-01 | M3 | Code complete in v0.25.39, flag still false — art 1:1 + burrow mark implemented and flag-on witnessed in /tmp (4 anchors, 457 KiB, zero failures); the flag word + mark level are `VERIFY-17` | 10, 11 | Garden-eel colony without ground-plate artifacts |
 | LIFE-02 | M2 | Rejected 2026-11-28 — moray crevice proof V-27 ruled reject; no runtime promo; creatures stay parked | 14 | Moray, crab, and other bottom-life candidates |
-| REL-01 | M6 | In progress (2026-12-01) — scripts archived, `roku_config.py` env config + `repo_hygiene.py --selftest` wired; remote branch prune awaits row 18 | 18 | Repository hygiene, script consolidation, and config sanitization |
-| REL-02 | M4/M6 | Ready (builds on `V-38` `F12` diet + `LIB-01`/`LIB-02`) | 34, 46 | Roku Store `<= 4.0 MB` starter package & CDN library integration |
+| REL-01 | M6 | Done (2026-12-01) — scripts archived, `roku_config.py` env config + `repo_hygiene.py --selftest` wired; remote branch prune closed MOOT (row 18) | — | Repository hygiene, script consolidation, and config sanitization |
+| REL-02 | M4/M6 | In progress (2026-12-01) — `package.py --store` (`3.39 MB <= 3.9 MB`) + `cachefs:/` resolver + offline `brs-node` boot PASS; hardware `S3b-dev` witness & HTTPS CDN remain | 34 | Roku Store `<= 4.0 MB` starter package & CDN library integration |
 | REL-03 | M6 | Ready | — | Roku Screensaver certification, Static Analysis & release telemetry gate |
 | REL-04 | M6 | Ready | — | User settings UI (`RunScreenSaverSettings`) & on-TV credits |
 | REL-05 | M6 | Ready | — | Channel Store branding, splash screens, and store listing assets |

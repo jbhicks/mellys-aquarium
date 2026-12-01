@@ -48,7 +48,7 @@ sacrificing visual fidelity, offline reliability, or clean-room provenance.
 
 ## REL-01 — Repository hygiene, script consolidation, and config sanitization
 
-**Priority/status:** M6 / In progress — implementation complete (2026-12-01, `B-antigravity`): archived 8 one-off `fa09*` scripts (`tools/fish-photo/archive/`) and deprecated `bake_sheets.py` (`tools/webgl/pilot/archive/`); centralized Roku/LAN env config in `tools/roku_config.py` across deploy/verify/soak/console tools; added `tools/repo_hygiene.py --selftest` wired into `check_all.py` (`repo-hygiene`); added historical banner to `docs/HANDOFF.md`. Remaining: delete superseded remote branches (`feat/deploy-portability`, `feat/fish-integrity-milestone`) upon human word on `APPROVALS` row 18.
+**Priority/status:** M6 / Done (2026-12-01, `B-antigravity`): archived 8 one-off `fa09*` scripts (`tools/fish-photo/archive/`) and deprecated `bake_sheets.py` (`tools/webgl/pilot/archive/`); centralized Roku/LAN env config in `tools/roku_config.py` across deploy/verify/soak/console tools; added `tools/repo_hygiene.py --selftest` wired into `check_all.py` (`repo-hygiene`); added historical banner to `docs/HANDOFF.md`; `APPROVALS` row 18 remote branch prune closed MOOT (origin carries only `main`).
 
 ### Goal
 
@@ -115,7 +115,7 @@ separated.
 
 ## REL-02 — Roku Store `<= 4.0 MB` starter package & CDN library integration
 
-**Priority/status:** M4/M6 / Ready (builds on `V-38` `F12` diet + `LIB-01`/`LIB-02`).
+**Priority/status:** M4/M6 / In progress — local Store packager & `cachefs:/` resolver COMPLETE (2026-12-01, `B-antigravity`): `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3.39 MB`** (`3,393,969 B <= 3.90 MB` ceiling — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, parked visitors/creatures omitted); `source/lib_boot.brs` + `main.brs` + `fish_behavior.brs` now resolve fish art via `libResolveArtPath()` (`cachefs:/aquarium/lib/` preferred when verified in `index.json`, falling back cleanly to `pkg:/` or holding out absent offline species with zero load errors; fixed latent `GetGlobalObj`→`GetGlobalAA` bug in `lib_dev_transport.brs`); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. Remaining: `LIB-02` `S3b-dev` hardware `GetToFile` witness on `3830R` + static HTTPS CDN hosting.
 
 ### Goal
 

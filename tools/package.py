@@ -39,6 +39,41 @@ import preflight  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 OUT = os.path.join(DIST, "aquarium.zip")
+STORE_OUT = os.path.join(DIST, "aquarium-store.zip")
+
+# REL-02 Roku Streaming Store Certification 3.7 ceiling: hard <= 3.90 MB
+# (comfortably below Roku's 4.0 MB .pkg limit).
+STORE_MAX_BYTES = 3_900_000
+
+# Curated 7 iconic Hawaiian starter species bundled offline in --store builds
+# (_r.png + turn2_*_r.png only; remaining 17 species stream into cachefs:/ via LIB-02).
+STORE_STARTER_SPECIES = (
+    "yellow_tang",
+    "moorish_idol",
+    "humuhumu",
+    "queen_angelfish",
+    "flame_angel",
+    "green_chromis",
+    "cleaner_wrasse",
+)
+
+# Foliage sheets quantized to indexed RGBA (pal8) inside --store archives only;
+# all reef/sand/caustic/shaft/shadow layers and all 7 starter fish stay 100% lossless RGBA.
+STORE_PAL8_SCENERY = {
+    "images/scenery/anemone_sheet.png",
+    "images/scenery/limu_a_sheet.png",
+    "images/scenery/limu_b_sheet.png",
+    "images/scenery/seagrass_sheet.png",
+}
+
+STORE_LOSSLESS_CLEAN_PREFIXES = (
+    "images/scenery/bg_reef.png",
+    "images/scenery/sand_floor.png",
+    "images/scenery/mid_reef.png",
+    "images/scenery/fg_left.png",
+    "images/scenery/fg_right.png",
+    "images/fish/",
+)
 
 INCLUDE = ["manifest", "source", "components", "images"]
 
@@ -56,7 +91,56 @@ EXTERNAL_ATTR = 0o644 << 16
 COMPRESS_LEVEL = 9
 
 
-def collect_entries(root, sim_mode=False):
+def _store_allowed_arc(arc):
+    """Return True iff `arc` belongs in the <= 3.9 MB Roku Store starter archive."""
+    if arc.startswith("images/visitors/") or arc.startswith("images/creatures/"):
+        return False
+    if arc.startswith("images/fish/"):
+        fname = arc[len("images/fish/"):]
+        allowed = set()
+        for stem in STORE_STARTER_SPECIES:
+            allowed.add(stem + "_r.png")
+            allowed.add("turn2_" + stem + "_r.png")
+        return fname in allowed
+    return True
+
+
+def _store_optimize_png(raw_bytes, quantize_pal8=False):
+    """Deterministic PNG optimization for --store builds.
+    Zeroes invisible RGB where alpha == 0 (100% visually identical under alpha
+    compositing) and optionally quantizes foliage sheets to 256-color indexed RGBA."""
+    import numpy as np
+    from PIL import Image
+
+    im = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
+    arr = np.array(im)
+    arr[arr[:, :, 3] == 0, :3] = 0
+    clean = Image.fromarray(arr, "RGBA")
+    if quantize_pal8:
+        out_im = clean.quantize(
+            colors=256,
+            method=Image.Quantize.FASTOCTREE,
+            dither=Image.Dither.FLOYDSTEINBERG,
+        )
+    else:
+        out_im = clean
+    buf = io.BytesIO()
+    out_im.save(buf, format="PNG", optimize=True, compress_level=9)
+    opt = buf.getvalue()
+    return opt if len(opt) < len(raw_bytes) else raw_bytes
+
+
+def _store_mirror_patch(data):
+    """Patch mirrorMode() to 'load' inside --store archives only."""
+    txt = data.decode("utf-8")
+    old = 'function mirrorMode() as string\n    return "sheets"'
+    new = 'function mirrorMode() as string\n    return "load"'
+    if old in txt:
+        txt = txt.replace(old, new, 1)
+    return txt.encode("utf-8")
+
+
+def collect_entries(root, sim_mode=False, store_mode=False):
     """Return (entries, notes): entries is the sorted, canonical
     [(arcname, bytes)] list for one build; notes are the build's informational
     stdout lines. Reads the tree; writes nothing. Deliberately performs no
@@ -72,22 +156,34 @@ def collect_entries(root, sim_mode=False):
                 for name in names:
                     full = os.path.join(dirpath, name)
                     arc = os.path.relpath(full, root).replace(os.sep, "/")
+                    if store_mode and not _store_allowed_arc(arc):
+                        continue
                     files.append((arc, full))
+    notes = []
     if sim_mode:
-        files = _sim_daytime_patch(files, notes := [])
+        files = _sim_daytime_patch(files, notes)
         if os.path.isfile(SIM_ENTRY_SRC):
             with open(SIM_ENTRY_SRC, "rb") as f:
                 files.append((SIM_ENTRY_ZIP, f.read()))
             notes.append("added sim entry point " + SIM_ENTRY_ZIP)
-    else:
-        notes = []
     entries = []
     for arc, payload in files:
         if isinstance(payload, bytes):
-            entries.append((arc, payload))
+            data = payload
         else:
             with open(payload, "rb") as f:
-                entries.append((arc, f.read()))
+                data = f.read()
+        if store_mode:
+            if arc == "source/main.brs":
+                data = _store_mirror_patch(data)
+            elif arc in STORE_PAL8_SCENERY:
+                data = _store_optimize_png(data, quantize_pal8=True)
+            elif arc.endswith(".png") and any(arc.startswith(p) for p in STORE_LOSSLESS_CLEAN_PREFIXES):
+                data = _store_optimize_png(data, quantize_pal8=False)
+        entries.append((arc, data))
+    if store_mode:
+        notes.append("store profile: %d starter species, load-time mirroring, pal8 foliage"
+                     % len(STORE_STARTER_SPECIES))
     entries.sort(key=lambda e: e[0])
     return entries, notes
 
@@ -160,8 +256,87 @@ def selftest_deterministic():
     raise SystemExit(0 if ok else 1)
 
 
+def check_store_size(nbytes, limit=STORE_MAX_BYTES):
+    if nbytes > limit:
+        return "Store archive %d B (%.2f MB) exceeds hard ceiling %d B (%.2f MB)" % (
+            nbytes, nbytes / 1e6, limit, limit / 1e6
+        )
+    return None
+
+
+def selftest_store(run_boot=False):
+    """--store --selftest: verifies Store archive determinism, <= 3.9 MB ceiling,
+    omitted _l/visitors/creatures contract, negative size-overflow control, and
+    (with --boot) offline brs-node boot with zero missing-asset errors."""
+    a, _ = collect_entries(ROOT, sim_mode=False, store_mode=True)
+    b, _ = collect_entries(ROOT, sim_mode=False, store_mode=True)
+    digests = []
+    blobs = []
+    for entries in (a, b, list(reversed(a))):
+        buf = io.BytesIO()
+        build_zip(entries, buf)
+        blobs.append(buf.getvalue())
+        digests.append(hashlib.md5(buf.getvalue()).hexdigest())
+    names = [arc for arc, _ in a]
+    errs = []
+    if len(set(digests)) != 1:
+        errs.append("Store builds are not byte-identical: %s" % digests)
+    sz_err = check_store_size(len(blobs[0]))
+    if sz_err:
+        errs.append(sz_err)
+    if any(n.startswith("images/visitors/") or n.startswith("images/creatures/") for n in names):
+        errs.append("Store archive contains parked visitors/ or creatures/ assets")
+    if any(n.startswith("images/fish/") and n.endswith("_l.png") for n in names):
+        errs.append("Store archive contains pre-flipped _l.png sheets")
+    for stem in STORE_STARTER_SPECIES:
+        for want in ("images/fish/%s_r.png" % stem, "images/fish/turn2_%s_r.png" % stem):
+            if want not in names:
+                errs.append("Store archive missing starter asset: %s" % want)
+    # Negative control: synthetic overflow MUST be caught
+    if check_store_size(STORE_MAX_BYTES + 1) is None:
+        errs.append("negative control failed: size ceiling did not reject overflow")
+
+    if run_boot and not errs:
+        import subprocess
+        import tempfile
+        sim_entries, _ = collect_entries(ROOT, sim_mode=True, store_mode=True)
+        with tempfile.TemporaryDirectory() as td:
+            zpath = os.path.join(td, "aquarium-store-sim.zip")
+            build_zip(sim_entries, zpath)
+            try:
+                r = subprocess.run(
+                    ["npx", "-y", "brs-node", zpath, "-a", "60"],
+                    cwd=ROOT, capture_output=True, text=True, timeout=45,
+                )
+                out = r.stdout + r.stderr
+            except subprocess.TimeoutExpired as e:
+                out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
+                out += (e.stderr or b"").decode() if isinstance(e.stderr, bytes) else (e.stderr or "")
+            booted = "[aquarium] v" in out
+            crashed = "EXIT_BRIGHTSCRIPT_CRASH" in out or "No entry point" in out
+            failed_loads = [ln for ln in out.splitlines() if "FAILED to load" in ln]
+            if not booted or crashed or failed_loads:
+                errs.append(
+                    "Store offline brs-node boot failed (booted=%s crashed=%s failed_loads=%d): %s"
+                    % (booted, crashed, len(failed_loads), out.strip()[-400:])
+                )
+            else:
+                print("  [PASS] store offline brs-node boot: booted=True crashed=False failed_loads=0")
+
+    if errs:
+        print("selftest-store: FAIL")
+        for e in errs:
+            print("  -", e)
+        raise SystemExit(1)
+    print("selftest-store: PASS (%d entries, %d B / %.2f MB <= %.2f MB, 3 builds byte-identical, "
+          "md5 %s, overflow negative control PASS)"
+          % (len(a), len(blobs[0]), len(blobs[0]) / 1e6, STORE_MAX_BYTES / 1e6, digests[0]))
+    raise SystemExit(0)
+
+
 def main():
     sim_mode = "--sim" in sys.argv
+    store_mode = "--store" in sys.argv
     bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
     bad += preflight.check_catalog(ROOT, preflight.DEFAULT_CATALOG,
                                    preflight.DEFAULT_FORBID, [])
@@ -171,22 +346,29 @@ def main():
             print("  -", e)
         raise SystemExit(1)
     os.makedirs(DIST, exist_ok=True)
-    entries, notes = collect_entries(ROOT, sim_mode=sim_mode)
-    build_zip(entries, OUT)
+    entries, notes = collect_entries(ROOT, sim_mode=sim_mode, store_mode=store_mode)
+    out_path = STORE_OUT if store_mode else OUT
+    build_zip(entries, out_path)
+    sz = os.path.getsize(out_path)
+    if store_mode:
+        sz_err = check_store_size(sz)
+        if sz_err:
+            print("STORE SIZE GATE FAIL:", sz_err)
+            raise SystemExit(1)
     for note in notes:
         print(note)
-    print("wrote", OUT, os.path.getsize(OUT), "bytes")
+    print("wrote", out_path, sz, "bytes")
     # Keep the local browser sim on the same build. It serves its own copy,
     # and a stale copy looks exactly like a regression (v0.21.2).
-    # Only sync when --sim: a production build must not clobber the sim entry
-    # point (source/sim_entry.brs is added only in sim mode).
-    if sim_mode:
+    # Only sync when --sim (non-store): a production/store build must not clobber
+    # the full-fleet sim package.
+    if sim_mode and not store_mode:
         web = os.path.join(ROOT, "tools", "sim", "web")
         if os.path.isdir(web):
             import shutil
-            shutil.copyfile(OUT, os.path.join(web, "aquarium.zip"))
+            shutil.copyfile(out_path, os.path.join(web, "aquarium.zip"))
             print("synced tools/sim/web/aquarium.zip")
-    with zipfile.ZipFile(OUT) as z:
+    with zipfile.ZipFile(out_path) as z:
         for n in z.namelist():
             print("  ", n)
 
@@ -194,4 +376,6 @@ def main():
 if __name__ == "__main__":
     if "--selftest-deterministic" in sys.argv:
         selftest_deterministic()
+    if "--store" in sys.argv and "--selftest" in sys.argv:
+        selftest_store(run_boot=("--boot" in sys.argv))
     main()

@@ -216,7 +216,12 @@ function artJobStep(ctx as object, job as object) as boolean
     st = job.step
     job.step = st + 1
     if st = 0 then
-        job.rawR = CreateObject("roBitmap", "pkg:/images/fish/" + job.cat.file + "_r.png")
+        rPath = libResolveArtPath("images/fish/" + job.cat.file + "_r.png")
+        if rPath <> "" then
+            job.rawR = CreateObject("roBitmap", rPath)
+        else
+            job.rawR = invalid
+        end if
         if job.rawR = invalid then
             print "[aquarium] fish art: FAILED to load "; job.cat.file; "_r.png"
             job.failed = true
@@ -245,7 +250,12 @@ function artJobStep(ctx as object, job as object) as boolean
         if mirrorMode() = "load" then
             job.rawL = mirrorSheet(job.rawR, nf)
         else
-            job.rawL = CreateObject("roBitmap", "pkg:/images/fish/" + job.cat.file + "_l.png")
+            lPath = libResolveArtPath("images/fish/" + job.cat.file + "_l.png")
+            if lPath <> "" then
+                job.rawL = CreateObject("roBitmap", lPath)
+            else
+                job.rawL = invalid
+            end if
             if job.rawL = invalid then
                 print "[aquarium] fish art: no "; job.cat.file; "_l.png, mirroring at load"
                 job.rawL = mirrorSheet(job.rawR, nf)
@@ -411,6 +421,7 @@ sub addSpecies(ctx as object)
         ' still counted against the art budget
         if not isLive and ctx.artSets.DoesExist(c.file) then isLive = true
         if speciesHeldOut(c.file) then isLive = true
+        if not isLive and libResolveArtPath("images/fish/" + c.file + "_r.png") = "" then isLive = true
         if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
             cands.push(c)
             totalW = totalW + c.weight
@@ -1001,10 +1012,16 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
     if ctx.turn2Art.DoesExist(key) then return ctx.turn2Art[key]
     rx = CreateObject("roRegex", " ", "_")
     fname = rx.ReplaceAll(key, "_")
-    rawR = CreateObject("roBitmap", "pkg:/images/fish/turn2_" + fname + "_r.png")
+    t2rPath = libResolveArtPath("images/fish/turn2_" + fname + "_r.png")
+    rawR = invalid
+    if t2rPath <> "" then rawR = CreateObject("roBitmap", t2rPath)
     ta = invalid
     if rawR <> invalid then
-        rawL = CreateObject("roBitmap", "pkg:/images/fish/turn2_" + fname + "_l.png")
+        rawL = invalid
+        if mirrorMode() <> "load" then
+            t2lPath = libResolveArtPath("images/fish/turn2_" + fname + "_l.png")
+            if t2lPath <> "" then rawL = CreateObject("roBitmap", t2lPath)
+        end if
         if rawL = invalid then rawL = mirrorSheet(rawR, 5)
         if rawL = invalid then
             print "[turn2] art: no memory mirroring "; fname
@@ -1035,7 +1052,9 @@ function turnArtFor(ctx as object, key as string) as dynamic
     if ctx.turnArt.DoesExist(key) then return ctx.turnArt[key]
     rx = CreateObject("roRegex", " ", "")
     fname = rx.ReplaceAll(key, "_")
-    rawR = CreateObject("roBitmap", "pkg:/images/fish/turn_" + fname + "_r.png")
+    t1rPath = libResolveArtPath("images/fish/turn_" + fname + "_r.png")
+    rawR = invalid
+    if t1rPath <> "" then rawR = CreateObject("roBitmap", t1rPath)
     ta = invalid
     if rawR <> invalid then
         bw = rawR.GetWidth()

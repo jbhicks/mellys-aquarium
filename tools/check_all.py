@@ -94,6 +94,9 @@ QUICK = [
     # stage against that word; this row is the reversal. Do not re-add the
     # stage until that word arrives. The live check, when someone runs it by
     # hand, is `tools/sim/web/witness.py --port 8665`.
+    # REL-02: Roku Store <= 3.9 MB starter archive determinism, starter-roster contract,
+    # and overflow negative control (in-memory, writes nothing to dist/).
+    ("store-pkg-selftest", [PY, "tools/package.py", "--store", "--selftest"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

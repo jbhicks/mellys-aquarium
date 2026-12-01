@@ -1095,8 +1095,19 @@ sub initFeeding(ctx as object)
     ctx.puffReg = CreateObject("roRegion", pb, 0, 0, psz, psz)
     ctx.feedBytes = bitmapBytes(fb) + bitmapBytes(pb)
     nf = fishFrames()
-    rawR = CreateObject("roBitmap", "pkg:/images/fish/cleaner_wrasse_r.png")
-    rawL = CreateObject("roBitmap", "pkg:/images/fish/cleaner_wrasse_l.png")
+    cPathR = libResolveArtPath("images/fish/cleaner_wrasse_r.png")
+    rawR = invalid
+    if cPathR <> "" then rawR = CreateObject("roBitmap", cPathR)
+    rawL = invalid
+    if rawR <> invalid then
+        if mirrorMode() = "load" then
+            rawL = mirrorSheet(rawR, nf)
+        else
+            cPathL = libResolveArtPath("images/fish/cleaner_wrasse_l.png")
+            if cPathL <> "" then rawL = CreateObject("roBitmap", cPathL)
+            if rawL = invalid then rawL = mirrorSheet(rawR, nf)
+        end if
+    end if
     if rawR = invalid or rawL = invalid then
         print "[aquarium] cleaner: art missing, no cleaning station"
         return
