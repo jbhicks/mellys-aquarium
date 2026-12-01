@@ -557,6 +557,21 @@ def _fleet_measure(json_path):
                        'no_face': n_no_face, 'law_gap': n_law_gap,
                        'out_of_range': n_out},
            'species': results}
+    # Keep the committed snapshot stable when nothing but the clock moved.
+    # The gate rewrites its own JSON on every run, so a bare timestamp write
+    # left the tree permanently dirty after any gate run - which reads as
+    # uncommitted work and violates the clean-tree packaging law. If the body
+    # is byte-identical apart from 'generated', keep the old stamp.
+    try:
+        with open(json_path) as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        prev = None
+    if prev is not None:
+        same = {k: v for k, v in prev.items() if k != 'generated'} == \
+               {k: v for k, v in out.items() if k != 'generated'}
+        if same and prev.get('generated'):
+            out['generated'] = prev['generated']
     with open(json_path, 'w') as fh:
         json.dump(out, fh, indent=1)
     return results, fails
