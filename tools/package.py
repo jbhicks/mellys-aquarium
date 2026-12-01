@@ -140,6 +140,34 @@ def _store_mirror_patch(data):
     return txt.encode("utf-8")
 
 
+# Dev tree stays `return false` (chatty sideload). The Store zip flips that
+# one return so the gated [pyaw]/[turn2]/[yawcap]/cleaning prints go quiet.
+RELEASE_MODE_FROM = "function releaseMode() as boolean\n    return false"
+RELEASE_MODE_TO = "function releaseMode() as boolean\n    return true"
+
+
+def _store_release_mode_patch(data):
+    txt = data.decode("utf-8")
+    if RELEASE_MODE_FROM not in txt:
+        raise RuntimeError("source/release_mode.brs is missing the dev return false pin")
+    return txt.replace(RELEASE_MODE_FROM, RELEASE_MODE_TO, 1).encode("utf-8")
+
+
+def _store_manifest_patch(data):
+    """Drop supports_input_launch from the Store zip only. title= stays:
+    dashboard Static Analysis has not been run, so Requirement 4.5 is still
+    an open question for that key."""
+    kept = []
+    for line in data.decode("utf-8").splitlines():
+        if line.startswith("supports_input_launch="):
+            continue
+        kept.append(line)
+    out = "\n".join(kept)
+    if not out.endswith("\n"):
+        out += "\n"
+    return out.encode("utf-8")
+
+
 def collect_entries(root, sim_mode=False, store_mode=False):
     """Return (entries, notes): entries is the sorted, canonical
     [(arcname, bytes)] list for one build; notes are the build's informational
@@ -176,6 +204,10 @@ def collect_entries(root, sim_mode=False, store_mode=False):
         if store_mode:
             if arc == "source/main.brs":
                 data = _store_mirror_patch(data)
+            elif arc == "source/release_mode.brs":
+                data = _store_release_mode_patch(data)
+            elif arc == "manifest":
+                data = _store_manifest_patch(data)
             elif arc in STORE_PAL8_SCENERY:
                 data = _store_optimize_png(data, quantize_pal8=True)
             elif arc.endswith(".png") and any(arc.startswith(p) for p in STORE_LOSSLESS_CLEAN_PREFIXES):
@@ -288,6 +320,23 @@ def selftest_store(run_boot=False):
         errs.append("Store archive contains parked visitors/ or creatures/ assets")
     if any(n.startswith("images/fish/") and n.endswith("_l.png") for n in names):
         errs.append("Store archive contains pre-flipped _l.png sheets")
+    with zipfile.ZipFile(io.BytesIO(blobs[0])) as zstore:
+        man = zstore.read("manifest").decode("utf-8")
+        rel = zstore.read("source/release_mode.brs").decode("utf-8")
+    man_keys = {}
+    for line in man.splitlines():
+        if "=" in line:
+            k, _, v = line.partition("=")
+            man_keys[k] = v
+    if "supports_input_launch" in man_keys:
+        errs.append("Store manifest still contains supports_input_launch")
+    if "title" not in man_keys or "screensaver_title" not in man_keys:
+        errs.append("Store manifest lost title or screensaver_title")
+    if "return true" not in rel or "return false" in rel:
+        errs.append("Store releaseMode() was not flipped off the dev return")
+    dev_rel = open(os.path.join(ROOT, "source", "release_mode.brs"), encoding="utf-8").read()
+    if "return false" not in dev_rel or "return true" in dev_rel:
+        errs.append("dev tree releaseMode() must stay return false")
     for stem in STORE_STARTER_SPECIES:
         for want in ("images/fish/%s_r.png" % stem, "images/fish/turn2_%s_r.png" % stem):
             if want not in names:
@@ -340,6 +389,7 @@ def main():
     bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
     bad += preflight.check_catalog(ROOT, preflight.DEFAULT_CATALOG,
                                    preflight.DEFAULT_FORBID, [])
+    bad += preflight.check_brand_images(ROOT)
     if bad:
         print("PREFLIGHT FAIL — refusing to package:")
         for e in bad:

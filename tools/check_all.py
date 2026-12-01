@@ -14,7 +14,11 @@ screensaver-only, so brs-node has no entry point on it); after the witness the
 production zip is rebuilt so dist/ again holds exact production bytes. The
 deployed-channel witness remains the device (:8087).
 
-Usage: python tools/check_all.py [--full] [--timeout SECONDS]
+Usage: python tools/check_all.py [--full] [--release] [--timeout SECONDS]
+
+--release implies --full, then adds the Store preflight and the settings
+sim (npx). Those two stay off --full so the everyday full suite does not
+grow an extra registry boot.
 Run with the project venv python (numpy/scipy/Pillow).
 Exit 0 iff every applicable stage passes.
 """
@@ -97,6 +101,9 @@ QUICK = [
     # REL-02: Roku Store <= 3.9 MB starter archive determinism, starter-roster contract,
     # and overflow negative control (in-memory, writes nothing to dist/).
     ("store-pkg-selftest", [PY, "tools/package.py", "--store", "--selftest"], 120),
+    # REL-05: official icon/splash pixel sizes and the 250 KiB budget. --check
+    # never rewrites the PNGs.
+    ("store-branding", [PY, "tools/store_branding.py", "--check"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
@@ -197,20 +204,32 @@ def brs_sim():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="include the fish gate, turn/identity/parity, package and brs-node")
+    ap.add_argument("--release", action="store_true",
+                    help="--full plus Store preflight and the settings sim")
     ap.add_argument("--deploy", action="store_true",
                     help="ROKU-01 blocking pre-upload gate: quick stages + deterministic "
                          "package + brs-node boot witness (mandatory) + zip-vs-tree recheck")
     ap.add_argument("--timeout", type=int, default=0, help="override every stage timeout")
     args = ap.parse_args()
+    if args.release:
+        args.full = True
 
     stages = QUICK + (FULL if args.full else [])
     if args.timeout:
         stages = [(n, c, args.timeout) for n, c, _ in stages]
-    print("check_all: %s mode, %d stages, python=%s" % ("full" if args.full else "quick", len(stages), PY))
+    mode = "release" if args.release else ("full" if args.full else "quick")
+    print("check_all: %s mode, %d stages, python=%s" % (mode, len(stages), PY))
     results = [run_stage(*s) for s in stages]
     if args.full:
         results.append(package_twice())
         results.append(brs_sim())
+    if args.release:
+        results.append(run_stage("store-preflight", [PY, "tools/preflight.py", "--store"], 180))
+        results.append(run_stage("settings", [PY, "tools/sim/settings_test.py"], 120))
+        # Offline store boot is release-only. QUICK already runs the in-memory
+        # size/roster selftest; this adds the brs-node boot B recorded by hand.
+        results.append(run_stage("store-boot",
+                                 [PY, "tools/package.py", "--store", "--selftest", "--boot"], 240))
     if args.deploy:
         # ROKU-01 order: gates on the tree -> deterministic production build ->
         # local-engine boot witness -> verify the REBUILT zip still equals the

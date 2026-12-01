@@ -1038,7 +1038,7 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
         tk = 2 * int(bitmapBytes(rawR) / 1024)
         ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh), bytes: 2 * bitmapBytes(rawR), kib: tk }
         ctx.turn2KiB = ctx.turn2KiB + tk
-        print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " turn2KiB="; ctx.turn2KiB
+        if not releaseMode() then print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " turn2KiB="; ctx.turn2KiB
     end if
     ctx.turn2Art[key] = ta
     return ta
@@ -1551,6 +1551,13 @@ function siteLocation() as object
         if v <> invalid and v <> "" then loc.lat = Val(v)
         v = ai.GetValue("aquarium_lon")
         if v <> invalid and v <> "" then loc.lon = Val(v)
+    end if
+    ' A saved zone overrides the manifest. An empty registry leaves zoneSet
+    ' false, so Phoenix (or whatever aquarium_lat/lon say) still wins.
+    s = loadAquariumSettings()
+    if s <> invalid and s.zoneSet then
+        loc.lat = s.lat
+        loc.lon = s.lon
     end if
     return loc
 end function
@@ -2207,6 +2214,10 @@ sub runAquarium()
         creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
         creatureArt: {}, creatureSites: invalid,
     }
+    ' User lighting applies only when dayCycleDebug() is at its release pin.
+    ' The debug function itself is not edited (preflight RELEASE_HOOKS).
+    ctx.settings = loadAquariumSettings()
+    ctx.dayDbg = applyUserLighting(ctx.dayDbg, ctx.settings)
     ' ---- day/night: initial look, then two full-size background buffers ----
     ctx.dayKeys = sunKeyframes(ctx)
     if ctx.dayDbg.forceHour >= 0 then
@@ -2294,12 +2305,16 @@ sub runAquarium()
     lastClockMove = -60.0
     clockStr = ""
     ' Clock text is rendered into a small bitmap once a minute and shown as
-    ' a sprite instead of DrawText every frame.
-    clockBmW = font.GetOneLineWidth("88:88", 1000) + 8
+    ' a sprite instead of DrawText every frame. Empty registry keeps the
+    ' shipped 24-hour clock. "off" hides the sprite; "12" needs room for AM/PM.
+    clockSample = "88:88"
+    if ctx.settings.clock = "12" then clockSample = "88:88 PM"
+    clockBmW = font.GetOneLineWidth(clockSample, 1000) + 8
     clockBmH = font.GetOneLineHeight() + 4
     clockBm = CreateObject("roBitmap", { width: clockBmW, height: clockBmH, AlphaEnable: true })
     clockBm.Clear(&HFFFFFF00)
     clockSprite = compositor.NewSprite(clockX, clockY, CreateObject("roRegion", clockBm, 0, 0, clockBmW, clockBmH), 60)
+    if ctx.settings.clock = "off" then clockSprite.SetDrawable(false)
     fpsFrames = 0
     fpsMarkS = 0.0
     lastClockMin = -1
@@ -2416,7 +2431,7 @@ sub runAquarium()
                 tk = tc
                 if tr then tk = tk + 8
                 if tk <> a2.dkey then
-                    if ctx.yawCap.cellLog then print "[yawcap] arc "; f.artKey; " id"; f.id; " cell="; tc; " yaw="; tc * 22.5; " cap="; a2.capCell; " side="; a2.cells
+                    if ctx.yawCap.cellLog and not releaseMode() then print "[yawcap] arc "; f.artKey; " id"; f.id; " cell="; tc; " yaw="; tc * 22.5; " cap="; a2.capCell; " side="; a2.cells
                     if tr <> a2.lastSide then
                         a2.cells = a2.cells + "|"
                         a2.lastSide = tr
@@ -2431,7 +2446,7 @@ sub runAquarium()
                 end if
                 if a2.done then
                     ' final broadside painted this frame: hand the sprite back
-                    print "[turn2] "; f.artKey; " arc end cells="; a2.cells; " dur="; a2.t
+                    if not releaseMode() then print "[turn2] "; f.artKey; " arc end cells="; a2.cells; " dur="; a2.t
                     f.turn2 = invalid
                     f.frame = -99
                 end if
@@ -2669,25 +2684,40 @@ sub runAquarium()
         end for
 
         ' clock: move every minute (anti-burn-in); re-render text only when
-        ' the minute changes, and always before this frame's draws
-        if nowS - lastClockMove > 60 then
-            clockX = int((Rnd(70) + 5) / 100.0 * W)
-            clockY = int((Rnd(60) + 5) / 100.0 * H)
-            clockSprite.MoveTo(clockX, clockY)
-            lastClockMove = nowS
-        end if
-        now0.Mark()
-        now0.ToLocalTime()
-        mm = now0.GetMinutes()
-        hr = now0.GetHours()
-        if mm <> lastClockMin or hr <> lastClockHour then
-            mmStr = stri(mm).trim()
-            if mm < 10 then mmStr = "0" + mmStr
-            clockStr = stri(hr).trim() + ":" + mmStr
-            lastClockMin = mm
-            lastClockHour = hr
-            clockBm.Clear(&HFFFFFF00)
-            clockBm.DrawText(clockStr, 4, 2, &H50B8D0E0, font)
+        ' the minute changes, and always before this frame's draws.
+        ' "off" leaves the sprite undrawn for the whole run.
+        if ctx.settings.clock <> "off" then
+            if nowS - lastClockMove > 60 then
+                clockX = int((Rnd(70) + 5) / 100.0 * W)
+                clockY = int((Rnd(60) + 5) / 100.0 * H)
+                clockSprite.MoveTo(clockX, clockY)
+                lastClockMove = nowS
+            end if
+            now0.Mark()
+            now0.ToLocalTime()
+            mm = now0.GetMinutes()
+            hr = now0.GetHours()
+            if mm <> lastClockMin or hr <> lastClockHour then
+                mmStr = stri(mm).trim()
+                if mm < 10 then mmStr = "0" + mmStr
+                if ctx.settings.clock = "12" then
+                    suf = " AM"
+                    h12 = hr
+                    if hr = 0 then
+                        h12 = 12
+                    else if hr >= 12 then
+                        suf = " PM"
+                        if hr > 12 then h12 = hr - 12
+                    end if
+                    clockStr = stri(h12).trim() + ":" + mmStr + suf
+                else
+                    clockStr = stri(hr).trim() + ":" + mmStr
+                end if
+                lastClockMin = mm
+                lastClockHour = hr
+                clockBm.Clear(&HFFFFFF00)
+                clockBm.DrawText(clockStr, 4, 2, &H50B8D0E0, font)
+            end if
         end if
 
         if bgDirect then

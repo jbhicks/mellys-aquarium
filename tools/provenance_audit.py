@@ -374,25 +374,25 @@ VISITOR_PROVENANCE = {
 ROOT_IMAGE_PROVENANCE = {
     "icon_hd.png": {
         "license": "MIT-Original",
-        "source_doc": "tools/make_images.py",
+        "source_doc": "tools/store_branding.py",
         "doc_anchor": "icon_hd.png",
         "notice_anchor": "Icons & Splash Screens",
     },
     "icon_fhd.png": {
         "license": "MIT-Original",
-        "source_doc": "tools/make_images.py",
+        "source_doc": "tools/store_branding.py",
         "doc_anchor": "icon_fhd.png",
         "notice_anchor": "Icons & Splash Screens",
     },
     "splash_hd.png": {
         "license": "MIT-Original",
-        "source_doc": "tools/make_images.py",
+        "source_doc": "tools/store_branding.py",
         "doc_anchor": "splash_hd.png",
         "notice_anchor": "Icons & Splash Screens",
     },
     "splash_fhd.png": {
         "license": "MIT-Original",
-        "source_doc": "tools/make_images.py",
+        "source_doc": "tools/store_branding.py",
         "doc_anchor": "splash_fhd.png",
         "notice_anchor": "Icons & Splash Screens",
     },

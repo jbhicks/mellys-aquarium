@@ -445,7 +445,7 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         ctx.flips = ctx.flips + 1
         if f.pyaw <> invalid then
             ' the flip is itself a heading crossing - arc/flash art takes over
-            print "[pyaw] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.pyaw.deg)
+            if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.pyaw.deg)
             f.pyaw = invalid
         end if
         ' a fish that turned around keeps going that way
@@ -562,7 +562,7 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
     end if
     if oldFace = 1 then sideMark = "R" else sideMark = "L"
     f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), capCell: turnCapCell(ctx, f.artKey), cells: sideMark, done: false }
-    print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
+    if not releaseMode() then print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
 
     ' Coordinated school turn ripple: trigger nearby same-school fish to turn in a rippling wave
     if f.school and f.schoolKey <> invalid and f.schoolKey <> "" then
@@ -658,7 +658,7 @@ sub stepTurn2(ctx as object, f as object, dt as float)
             f.pitchFlip = 0
             f.pitch = invalid
             f.pitchState = 0
-            print "[turn2] "; f.artKey; " id"; f.id; " reef weave b"; oldBucket; " -> b"; targetBucket; " z="; f.z
+            if not releaseMode() then print "[turn2] "; f.artKey; " id"; f.id; " reef weave b"; oldBucket; " -> b"; targetBucket; " z="; f.z
         end if
         f.weaveTo = -1
     end if
@@ -980,20 +980,20 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         if ta2 = invalid then return
         f.pyaw = { cell: 0, dkey: -1, art: ta2, deg: deg, hold: 0.0, cap: turnCapCell(ctx, f.artKey) }
         p = f.pyaw
-        print "[pyaw] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " spd="; Int(spd)
+        if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " spd="; Int(spd)
     else if deg < 8.0 or spd < f.cruise * 0.18 then
         rs = "d"
         if spd < f.cruise * 0.18 then rs = "s"
         f.pyaw = invalid
         f.frame = -99
-        print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
+        if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
         return
     else if not headingTurn then
         ' the heading transition is over (or the pose predates the countdown):
         ' hand the frame back so a climbing fish tilts instead of yawing sideways
         f.pyaw = invalid
         f.frame = -99
-        print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why=h"
+        if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why=h"
         return
     end if
     p.deg = deg
@@ -1008,8 +1008,8 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
     if c <> p.cell and Abs(deg - p.cell * 22.5) > 16.25 and tnow >= p.hold then
         p.cell = c
         p.hold = tnow + 0.2
-        if ctx.yawCap.cellLog then print "[yawcap] pyaw "; f.artKey; " id"; f.id; " cell="; c; " yaw="; c * 22.5; " cap="; p.cap; " deg="; Int(deg)
-        print "[pyaw] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; c
+        if ctx.yawCap.cellLog and not releaseMode() then print "[yawcap] pyaw "; f.artKey; " id"; f.id; " cell="; c; " yaw="; c * 22.5; " cap="; p.cap; " deg="; Int(deg)
+        if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; c
     end if
 end sub
 
@@ -1254,7 +1254,7 @@ function taskSteer(ctx as object, f as object, dt as float) as boolean
                 f.cleanT = t.dur
                 f.calm = true
                 f.fear = 0.0
-                print "[aquarium] cleaning: "; f.art.cat.name; " at the station"
+                if not releaseMode() then print "[aquarium] cleaning: "; f.art.cat.name; " at the station"
             else if t.t > 16.0 then
                 f.cleanT = 0.0
                 if f.pitch <> invalid then
@@ -1422,7 +1422,7 @@ sub updateCleaner(ctx as object, dt as float)
                 best.task = { kind: "clean", phase: 0, t: 0.0, dur: 4.5 + Rnd(0) * 4.0 }
                 c.client = best
                 c.pickT = 0.0
-                print "[aquarium] cleaning: "; best.art.cat.name; " heads for the station"
+                if not releaseMode() then print "[aquarium] cleaning: "; best.art.cat.name; " heads for the station"
             else
                 c.cd = 3.0 + Rnd(0) * 3.0
             end if

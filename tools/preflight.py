@@ -38,7 +38,14 @@ ever shipping again and are build-agnostic so any Roku channel can use them:
 Usage: python tools/preflight.py [pkgdir] [--require KEY[=VALUE]]...
        [--catalog NAME] [--forbid-catalog-entry KW[,KW...]]
        [--require-catalog-entry NAME[,NAME...]] [--assert-release-defaults]
+       [--store]
 Exit code 0 = pass, 1 = fail with reasons printed.
+
+--store (REL-03) checks the in-memory Store archive from package.collect_entries
+(store_mode) plus the on-disk branding images. It does not write dist/. The dev
+manifest may still carry supports_input_launch; the Store archive must not.
+title= is kept in both until a dashboard Static Analysis run says otherwise.
+Dev-tree releaseMode() must stay the chatty return; the Store zip flips it.
 """
 import os
 import re
@@ -63,6 +70,18 @@ RELEASE_HOOKS = {
     "visitdelay": ["240.0+rnd(0)*240.0", "480.0+rnd(0)*240.0"],
     "octowaitscale": ["return1.0"],
 }
+
+# Official Channel Store sizes (developer.roku.com, mm_icon_focus_* and splash).
+# The REL-05 story's 336x210 / 248x140 numbers are stale against that page.
+# Kept here, not imported from package.py, so preflight stays import-cycle free
+# at module load (package.py imports preflight).
+STORE_BRAND = (
+    ("images/icon_hd.png", 290, 218),
+    ("images/icon_fhd.png", 540, 405),
+    ("images/splash_hd.png", 1280, 720),
+    ("images/splash_fhd.png", 1920, 1080),
+)
+STORE_BRAND_MAX = 250 * 1024
 
 
 def _fn_bodies(pkgdir, fname):
@@ -215,6 +234,75 @@ def check(pkgdir, requires):
     return errs, fields
 
 
+def check_brand_images(pkgdir):
+    """Exact pixel size, RGB/RGBA, non-interlaced, and the 250 KiB budget."""
+    errs = []
+    try:
+        from PIL import Image
+    except ImportError:
+        return ["Pillow is required to check store branding images"]
+    total = 0
+    for rel, w, h in STORE_BRAND:
+        path = os.path.join(pkgdir, rel.replace("/", os.sep))
+        if not os.path.isfile(path):
+            errs.append("missing branding image %s" % rel)
+            continue
+        total += os.path.getsize(path)
+        with Image.open(path) as im:
+            if im.size != (w, h):
+                errs.append("%s is %dx%d, expected %dx%d" % (rel, im.size[0], im.size[1], w, h))
+            # Indexed (P) is required to fit the 250 KiB cap. A 48-colour plate
+            # converted back to RGB measured 1.3 MB and an 8-colour RGB plate
+            # still measured 749154 B. Roku decodes non-interlaced indexed PNG.
+            if im.mode not in ("RGB", "RGBA", "P"):
+                errs.append("%s mode is %s, expected RGB, RGBA, or P" % (rel, im.mode))
+            if im.info.get("interlace"):
+                errs.append("%s is interlaced" % rel)
+    if total >= STORE_BRAND_MAX:
+        errs.append("icon+splash total %d B exceeds %d B" % (total, STORE_BRAND_MAX))
+    return errs
+
+
+def check_store(pkgdir):
+    """Store-zip contract (manifest keys + releaseMode flip). Image sizes are
+    check_brand_images(); the CLI runs that too. Imports package inside the
+    function (package.py imports preflight at module top)."""
+    errs = []
+    dev_path = os.path.join(pkgdir, "source", "release_mode.brs")
+    if not os.path.isfile(dev_path):
+        errs.append("dev tree is missing source/release_mode.brs")
+    else:
+        dev_rel = open(dev_path, encoding="utf-8").read()
+        if "return false" not in dev_rel or "return true" in dev_rel:
+            errs.append("dev tree releaseMode() must stay return false")
+    import package  # local import: package.py imports preflight at module top
+    try:
+        entries, _notes = package.collect_entries(pkgdir, sim_mode=False, store_mode=True)
+    except RuntimeError as exc:
+        return errs + ["store collect failed: %s" % exc]
+    by_name = dict(entries)
+    man = by_name.get("manifest", b"").decode("utf-8", "replace")
+    rel = by_name.get("source/release_mode.brs", b"").decode("utf-8", "replace")
+    keys = {}
+    for line in man.splitlines():
+        if "=" in line:
+            k, _, v = line.partition("=")
+            keys[k] = v
+    if "screensaver_title" not in keys:
+        errs.append("store manifest is missing screensaver_title")
+    if "title" not in keys:
+        errs.append("store manifest is missing title (kept until Static Analysis says otherwise)")
+    if "supports_input_launch" in keys:
+        errs.append("store manifest still contains supports_input_launch")
+    if "return true" not in rel or "return false" in rel:
+        errs.append("store releaseMode() must be the silent return and must not keep the dev return")
+    if b"\r" in by_name.get("manifest", b""):
+        errs.append("store manifest contains CR")
+    if not by_name.get("manifest", b"").endswith(b"\n"):
+        errs.append("store manifest has no final newline")
+    return errs
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     pkgdir = None
@@ -223,6 +311,7 @@ def main(argv=None):
     forbid = list(DEFAULT_FORBID)
     require_cat = []
     assert_release = False
+    store = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -233,6 +322,9 @@ def main(argv=None):
             i += 2
         elif a == "--assert-release-defaults":
             assert_release = True
+            i += 1
+        elif a == "--store":
+            store = True
             i += 1
         elif a == "--catalog" and i + 1 < len(argv):
             cat_name = argv[i + 1]
@@ -256,6 +348,9 @@ def main(argv=None):
     errs += check_catalog(pkgdir, cat_name, forbid, require_cat)
     if assert_release:
         errs += check_release(pkgdir)
+    errs += check_brand_images(pkgdir)
+    if store:
+        errs += check_store(pkgdir)
     if errs:
         print("PREFLIGHT FAIL (%s):" % pkgdir)
         for e in errs:
@@ -269,6 +364,8 @@ def main(argv=None):
              ", ".join(forbid) if forbid else "-"))
     for k, v in fields.items():
         print("  %s = %s" % (k, v))
+    if store:
+        print("  store: releaseMode flipped, supports_input_launch dropped, branding within budget")
     return 0
 
 

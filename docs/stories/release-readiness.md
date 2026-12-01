@@ -115,7 +115,7 @@ separated.
 
 ## REL-02 — Roku Store `<= 4.0 MB` starter package & CDN library integration
 
-**Priority/status:** M4/M6 / In progress — local Store packager & `cachefs:/` resolver COMPLETE (2026-12-01, `B-antigravity`): `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3.39 MB`** (`3,393,969 B <= 3.90 MB` ceiling — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, parked visitors/creatures omitted); `source/lib_boot.brs` + `main.brs` + `fish_behavior.brs` now resolve fish art via `libResolveArtPath()` (`cachefs:/aquarium/lib/` preferred when verified in `index.json`, falling back cleanly to `pkg:/` or holding out absent offline species with zero load errors; fixed latent `GetGlobalObj`→`GetGlobalAA` bug in `lib_dev_transport.brs`); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. Remaining: `LIB-02` `S3b-dev` hardware `GetToFile` witness on `3830R` + static HTTPS CDN hosting.
+**Priority/status:** M4/M6 / In progress — local Store packager & `cachefs:/` resolver COMPLETE (2026-12-01, `B-antigravity`): `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3.39 MB`** (`3,393,969 B <= 3.90 MB` ceiling — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, parked visitors/creatures omitted); `source/lib_boot.brs` + `main.brs` + `fish_behavior.brs` now resolve fish art via `libResolveArtPath()` (`cachefs:/aquarium/lib/` preferred when verified in `index.json`, falling back cleanly to `pkg:/` or holding out absent offline species with zero load errors; fixed latent `GetGlobalObj`→`GetGlobalAA` bug in `lib_dev_transport.brs`); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. Remaining: `LIB-02` `S3b-dev` hardware `GetToFile` witness on `3830R` + static HTTPS CDN hosting. Re-measured after the REL-05 icons (`A-grok`, same day): `package.py --store --selftest` PASS at `3,575,232 B` (`3.58 MB` <= `3.90 MB`).
 
 ### Goal
 
@@ -194,7 +194,7 @@ HTTPS without exceeding the `37–40 MiB` bitmap heap budget.
 
 ## REL-03 — Roku Screensaver certification, Static Analysis & release telemetry gate
 
-**Priority/status:** M6 / Ready.
+**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). `preflight.py --store` passes. Measured store zip `3,575,232 B` (`3.58 MB`, ceiling `3,900,000 B`). Dev manifest still has `supports_input_launch=1` and `title=Aquarium`; the store archive drops only `supports_input_launch`. `releaseMode()` stays `return false` in the tree and is `return true` inside the store zip. The 13 chatty `[pyaw]` / `[turn2]` / `[yawcap]` / cleaning prints are gated; the `[turn2] art: no memory mirroring` line and the 60s diagnostics stay. Dashboard Static Analysis and the `< 2.5 s` 3830R cold boot stay blocked on a `genkey` package (`REL-07`).
 
 ### Goal
 
@@ -257,7 +257,7 @@ spam in release packages.
 
 ## REL-04 — User settings UI (`RunScreenSaverSettings`) & on-TV credits
 
-**Priority/status:** M6 / Ready.
+**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). `tools/sim/settings_test.py` PASS, 9 lines, `natural=True`. Empty registry keeps the shipped clock (24-hour, on) and the manifest sun (`zoneSet` false). The story's "clock Off is the default" loses to that fallback: the settings list can still select Off, 12-hour, or 24-hour, and an empty registry does not hide the clock. `applyUserLighting` does not override a debug pin (`--sim` boot printed `hour=12.0`). `RunScreenSaverSettings` returns after printing the credits line when `roListScreen` is unavailable. The 3830R settings click-through is not witnessed.
 
 ### Goal
 
@@ -314,7 +314,7 @@ never affects `RunScreenSaver()` 60 fps pacing.
 
 ## REL-05 — Channel Store branding, splash screens, and store listing assets
 
-**Priority/status:** M6 / Ready.
+**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). Official sizes, not the stale `336×210` / `248×140` story numbers: `icon_hd` `290×218` `19,963 B`, `icon_fhd` `540×405` `60,453 B`, `splash_hd` `1280×720` `43,434 B`, `splash_fhd` `1920×1080` `89,340 B`. Package total `213,190 B` (budget `256,000 B`). Indexed PNG: an 8-colour RGB export of the same plate measured `749,154 B` and does not fit. `docs/store-assets/` posters are that composite. Device screenshots stay blocked on FA-V32 (VERIFY-42).
 
 ### Goal
 
