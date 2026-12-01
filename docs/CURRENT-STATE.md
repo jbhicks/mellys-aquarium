@@ -5,9 +5,10 @@
 
 ## Status snapshot — 2026-12-01 execution round (orchestrator A duty, after the queue walk)
 
-**Gates:** `check_all --full` = **PASS 33 / FAIL 0 / N-A 0** (fish-gate 95.5 s, brs-sim booted=True
-crashed=False, package two runs byte-identical, zip-art 140/0). Quick suite 25/0. Log:
-`tmp/check-all-full-20261201.log`.
+**Gates:** re-run on `d117ba3` after the `sim-witness` stage was removed: `check_all --full` =
+**PASS 32 / FAIL 0 / N-A 0** (fish-gate 101.7 s, brs-sim booted=True crashed=False, package two
+runs byte-identical). The earlier 33/0 figure included the `sim-witness` row that is no longer
+in the suite.
 
 **Shipped this round** (`main` `2d13279`, pushed; four commits including slot B's REL-01/REL-06):
 - **V-40 executed** — `pigment_landmarks.py` BAND pools a TRUE MEDIAN over mark-bearing frames instead of a

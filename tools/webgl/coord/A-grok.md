@@ -7,7 +7,16 @@ hands-off: slot B's REL lanes in /home/josh/aquarium-B; opencode.md, B-antigravi
 ## entries (append only; newest last)
 - 2026-12-01 claim pushed before edits. Measured on the already-landed median law, before this session's edits: `pigment_landmarks.py yellow_tang` PASS `BAND keep 74% dcon +0.22`; `humuhumu` PASS `BAND keep 67% dcon +0.07`. Next: print that median on the BAND line, print the sunlit eye baseline, close APPROVALS rows 43 and 45 and the spotfin strike, return witness.py and the scenery spike to untracked, drop the sim-witness stage.
 
+- 2026-12-01 close-out committed `d117ba3` (parent claim `375bf7d`, both to be pushed).
+  Landmark, clean worktree: `yellow_tang PASS ncc 0.92 BAND median over 12/12 mark-frames keep 74% dcon +0.22`;
+  `humuhumu PASS ncc 0.96 BAND median over 12/12 mark-frames keep 67% dcon +0.07`.
+  Eye gate: `yellow_tang_r OUT-OF-RANGE sunlit baseline 120.8 (not 1.35x own-head; head 150.7)`;
+  `anthias_r FAIL fused band`; `EYE-GATE PASS (7 green, 4 failing, 4 held known defects)`.
+  `check_all --full` on a clean worktree of `d117ba3` with the ignored artifact trees present:
+  `PASS (32 pass, 0 fail, 0 n/a)`, exit 0, `brs-sim PASS booted=True`.
+  `witness.py` and `rel02_scenery_spike.py` untracked. No art bytes. No port 8081.
+
 ## handoff (fill when leaving)
-- state: claim only; law edits not started
-- next: eye-gate run, record close, untrack the two experiments, clean-worktree check_all --full
+- state: tip includes `375bf7d` and `d117ba3`; page :8091 and hub :8094 were already up; not restarted
+- next: none for V-37/V-39/V-40. VERIFY-41 and VERIFY-42 stay open human asks. Deploy stays gated.
 - blocked_by: none
