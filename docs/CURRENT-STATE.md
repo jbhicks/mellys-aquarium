@@ -3,6 +3,42 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-01 execution round (orchestrator A duty, after the queue walk)
+
+**Gates:** `check_all --full` = **PASS 33 / FAIL 0 / N-A 0** (fish-gate 95.5 s, brs-sim booted=True
+crashed=False, package two runs byte-identical, zip-art 140/0). Quick suite 25/0. Log:
+`tmp/check-all-full-20261201.log`.
+
+**Shipped this round** (`main` `2d13279`, pushed; four commits including slot B's REL-01/REL-06):
+- **V-40 executed** — `pigment_landmarks.py` BAND pools a TRUE MEDIAN over mark-bearing frames instead of a
+  tie-dependent index pick. `yellow_tang BAND keep 74% dcon +0.22 PASS` (was +0.31 vs TOL_CON 0.28);
+  `TOL_CON` unchanged, no waiver, `pigment_controls.py` still convicts synthetic faults both ways.
+- **V-37 executed as a calibration DOMAIN** — `SUNLIT_HEAD_MAX = 120.8` (brightest human-cleared PASS head).
+  Heads brighter are measured+reported with **no verdict**; the four in-domain defects still fail; the gate
+  has teeth both ways (`NEW OUT-OF-RANGE` / `DOMAIN MOVE`); report-only pupil-contrast advisory flags
+  parrotfish (0.75× head, paler than every cleared PASS eye). Shipped art untouched.
+- **ROKU-04 promoted** — `tools/sim/web/witness.py` with a hermetic TLS `--selftest` (mismatch FAILS, match
+  PASSES, closed port FAILS as `unreachable`), wired as the `check_all` row `sim-witness`.
+- **REL-02 measured** — five Store-budget strategies on real deflated zips, independently reproduced
+  byte-identically; handed to slot B. mid_reef quantizes at 12.70 dB PSNR → "quantize everything" is not
+  shippable; the 3-file hybrid (3,142,583 B) or the CDN split (3,479,841 B) is.
+- **FA-V32 sourced** — four Store-safe flame-angelfish photos measured on one fan law. The ask's premise is
+  measurably false: no licensed photo has an orange caudal fan. Maerz 2012 is still a better fan
+  (ray 2.39 → 5.89, sat 46 % → 51 %, 3699×2466, same photographer/licence). Nothing adopted.
+
+**Open human verdicts (2):** **VERIFY-41** eye-law calibration domain
+(<http://192.168.1.49:8094/#eye-sunlit-41>) and **VERIFY-42** which flame-angel photo
+(<http://192.168.1.49:8094/#fa32-source-42>). Everything else is signed and cleared.
+
+**Device:** still **undeployed** — build 45 packaged and gated; `192.168.1.158` is off-LAN. A `/24` ECP sweep
+found three Rokus (Kitchen TV 55S403, Bedroom Streaming Stick 4K, Living Room 65S535) and **none is the
+3830R target**, so the stick is really absent, not re-addressed. Deploy stays human-gated.
+
+**Incident #10:** slot B's REL-01 commit landed `.venv` as a tracked self-loop symlink, which broke
+`.venv/bin/python` with "too many levels of symbolic links" in this checkout — i.e. every runbook gate
+command. Untracked upstream (`476b471`), recorded in `tools/webgl/coord/INCIDENTS.md`, and `.venv` is now
+gitignored; the real venv (`/home/josh/.venvs/aquarium`) was never gone.
+
 ## ▶ PAUSED 2026-12-01 (human: "get everything pushed to github and roku, pause work for now")
 
 **GitHub side: complete.** `origin/main` carries the F12 promotion `bdfdf69` — 48 12-cell swim sheets +
