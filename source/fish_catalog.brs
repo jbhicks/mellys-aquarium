@@ -4,10 +4,12 @@
 
 
 function fishFrames() as integer
-    ' studio fleet: 24-frame filming round (film art native 24f; smoother swim
-    ' gait than 12f). 24f at ~2.2Hz animPh law ~= 52 swaps/s - well above flicker
-    ' fusion for the swim gait.
-    return 24
+    ' F12 frame diet (VERIFY-38 signed 2026-11-30): shipped swim sheets are lossless
+    ' even-cell selections of the 24f film (cell k = film frame 2k), halving resident
+    ' fish art. Pacing floor measures ~33 fps so only ~15 of 24 poses reached the
+    ' screen at 24f; 12f at the same animPh law swaps every produced frame.
+    ' (turn/turn2 sheets keep their own 3- and 5-cell laws - unaffected.)
+    return 12
 end function
 
 

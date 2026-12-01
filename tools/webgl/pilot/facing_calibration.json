@@ -1,47 +1,110 @@
 {
  "yellow_tang_r.png": {
-  "sha256": "4fc4014a3ff3bec6900fbdde6234cbe5a5ad3aa14ca133d7ac7bc4a988ff255e",
+  "sha256": "750b34f6f10772fcadb39920d00367cf248fca16d71009c100cec8bb2ec4103c",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.748,
+  "ref_iou_flip": 0.749,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.676,
-  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-14",
-  "date": "2026-11-14"
+  "tail_iou_flip": 0.678,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
  },
  "convict_tang_r.png": {
-  "sha256": "1549e343eb6e99995cbcd99649a8f25d9580225526cfbbeeda1e6f8277d3d170",
+  "sha256": "748fa5f5723f51029dc322d900595f24812b66bddbdeb0c6493c2245441e999f",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.705,
+  "ref_iou_flip": 0.706,
   "tail_iou_same": 1.0,
   "tail_iou_flip": 0.63,
-  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-14",
-  "date": "2026-11-14"
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
  },
  "achilles_tang_r.png": {
-  "sha256": "6c14bedee600b0851a20a635f56fbab89894f10dac67a008dab789dbd03e95a7",
-  "ref_iou_same": 0.941,
-  "ref_iou_flip": 0.66,
-  "tail_iou_same": 0.909,
-  "tail_iou_flip": 0.589,
-  "proven": "ref-IoU vs 5e21846 legend-verified art + mirrored control, review 2026-11-29",
-  "date": "2026-11-29"
+  "sha256": "4abc0ce060efc5c36c9910a25843436a7fc8a08ef598652a148dbb629d9a38b5",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.673,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.595,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
  },
  "anthias_r.png": {
-  "sha256": "31f7ebad372fb565b597f6fc08f91cd95289f2a15274988162e7711bdbef5e6a",
+  "sha256": "8323a95d668b5156de965ce3a4ddb5251617d4065178b4aaba1355605d546c09",
   "ref_iou_same": 1.0,
-  "ref_iou_flip": 0.477,
+  "ref_iou_flip": 0.478,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.375,
-  "proven": "ref-IoU vs 9390e08~1 legend-verified art + mirrored control, review 2026-11-29",
-  "date": "2026-11-29"
+  "tail_iou_flip": 0.376,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
  },
  "moorish_idol_r.png": {
-  "sha256": "f31be69c5c5211d623b215939b3511d1404440070764fac594410d31dadbc505",
+  "sha256": "928faddf889f47d937b6fc263d5cc2aa4036b23a4ecf780c11b256c0117912da",
   "ref_iou_same": 1.0,
   "ref_iou_flip": 0.715,
   "tail_iou_same": 1.0,
-  "tail_iou_flip": 0.625,
-  "proven": "ref-IoU vs 3e7f517~1 legend-verified art + mirrored control, review 2026-11-29",
-  "date": "2026-11-29"
+  "tail_iou_flip": 0.626,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "raccoon_butterfly_r.png": {
+  "sha256": "85c2af0b9d616d7f352cbbc8fe09d7542d4bd0f55a5018eefcf7022a0e2cbf0f",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.73,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.669,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "ornate_butterfly_r.png": {
+  "sha256": "56f8cb4dd0faeb0075bf59a20acda078dbc9e817f27726b9626255031ca855c5",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.797,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.742,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "saddle_wrasse_r.png": {
+  "sha256": "8a656e38a14485c0c102519c3d65787dd78b8ae228a83ae484bd7ae55c9685f3",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.708,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.632,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "parrotfish_r.png": {
+  "sha256": "d5462221e07bb296bbf99f4287cc05b50271a5120a3afa209b791e66266270ca",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.682,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.607,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "stripebelly_puffer_r.png": {
+  "sha256": "9a137d90b36c4f7f26f16a380494bd568039a95187c2aa27fad558cdb312dc41",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.722,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.661,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "humuhumu_r.png": {
+  "sha256": "c17e83cac1656127e4d7b04c1ae361f2d4d53c85accdb5f3000bc77d051713d0",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.77,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.71,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
+ },
+ "spotfin_r.png": {
+  "sha256": "1b7cdecf64254f78c841cba24d439c25b26be1a45463a4a319d487e06d5146ae",
+  "ref_iou_same": 1.0,
+  "ref_iou_flip": 0.739,
+  "tail_iou_same": 1.0,
+  "tail_iou_flip": 0.662,
+  "proven": "ref-IoU vs HEAD legend-verified art + mirrored control, review 2026-11-30",
+  "date": "2026-11-30"
  }
 }
