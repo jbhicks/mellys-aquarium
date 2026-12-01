@@ -7139,3 +7139,32 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Coordination:** Slot B claimed REL-01/02/03/04/05/06 at 05:39 and listed my working files as
   hands-off; I did not enter those lanes. The REL-02 numbers above were handed over as measured
   evidence for their packaging work.
+
+## 2026-12-01 — FA-V32 sourcing round: the "orange fan" premise measured false, a better fan found
+
+- **The ask named something the species does not have.** FA-V32 said "source a
+  photo with a clean bright orange caudal fan". Measured across the entire legal
+  pool (Commons `Category:Centropyge loricula` + iNaturalist
+  `photo_license=cc0,cc-by`, 31 photos), **no** flame-angelfish photo has an
+  orange caudal fan: the fin is pale amber-to-yellow with a blue-white margin and
+  the orange is the body. So the lane could not be satisfied as written, and
+  saying so is the honest delivery.
+- **Four candidates measured on one law** (`tools/webgl/pilot/fa32_candidates.py`,
+  fan = leftmost 16% of the chroma-located body box with mask-derived rows).
+  Fan `ray` energy (mean |dL/dx| across fan columns): shipped 2.39, **Maerz 2012
+  5.89**, Gratwicke 4.78, Baker 6.07; fan saturation: shipped 46%, **Maerz 2012
+  51%**, Gratwicke 24%, Baker 38%; fan hue: 21 / 32 / 60 / 24 deg.
+- **Why A is the recommendation despite C's higher ray number:** A is
+  3699x2466 with the fan fully clear of the background and both lobes in frame;
+  C is a small fish in a two-fish frame with a strong blue cast (the cutout
+  material is the problem, not the fin). A also shares the shipped photo's
+  photographer and CC BY 2.0 license, so provenance is a CREDITS row swap.
+- **Nothing adopted.** Candidates staged in gitignored `tmp/fa_v32/`; VERIFY-42
+  (`fa32-source-42`) asks adopt A / B / C / keep shipped, with the sheet and the
+  digest served on the hub. Adoption order is fixed: copy into
+  `tools/fish-photo/src/` → CREDITS → re-cut/re-film → fleet legend → promotion.
+- **Instrumentation lesson (mine, again):** the first version of the sheet dimmed
+  non-fish pixels before measuring, which contaminated the hue/sat numbers
+  (Gratwicke's fan "measured" (26,26,16) because its pale fan failed the chroma
+  mask). Caught by comparing against the prior run, dimming removed, measurement
+  restored to raw pixels. A visual aid must never sit upstream of a measurement.

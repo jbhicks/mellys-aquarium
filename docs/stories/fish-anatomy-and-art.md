@@ -747,6 +747,38 @@ the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
 After the re-bake: `tools/webgl/pilot/fish_gate.py` six stages + legend
 comparison against the source photo.
 
+### FA-V32 source shortlist — the premise corrected by measurement (2026-12-01, VERIFY-42)
+
+The human's FA-V32 word was "source a new photo". The ask named a *clean bright
+orange caudal fan*; that does not exist for this species. Measured over the whole
+legal pool (Commons `Category:Centropyge loricula` + an iNaturalist query for
+`Centropyge loriculus` with `photo_license=cc0,cc-by`, 31 photos), every caudal
+fin is pale amber-to-yellow with a blue-white margin. The orange is the BODY and
+the dorsal/anal fins.
+
+Four Store-safe candidates were measured with one law
+(`tools/webgl/pilot/fa32_candidates.py`: fish located by chroma, largest blob
+only; fan = leftmost 16% of the body box with rows taken from the mask; hue/sat
+on saturated pixels; `ray` = mean `|dL/dx|` across fan columns):
+
+| candidate | license | fan RGB | hue | sat | ray |
+|---|---|---|---|---|---|
+| shipped Maerz 2010 | CC BY 2.0 | (122, 72, 45) | 21 | 46% | **2.39** |
+| **A Maerz 2012** | **CC BY 2.0**, 3699x2466 | (151, 103, 49) | **32** | **51%** | **5.89** |
+| B Gratwicke | CC BY 2.0, 2178x1413 | (117, 117, 71) | 60 | 24% | 4.78 |
+| C Baker / Tuvalu | CC BY 4.0, 2048x1669 | (109, 73, 49) | 24 | 38% | 6.07 |
+
+A has **2.5x the shipped fan's ray energy**, the highest fan saturation of the
+four, the highest resolution, and an unobstructed fan silhouette; it is the same
+photographer and the same license as the shipped photo, so adoption is a CREDITS
+row swap rather than a new license review. C shows the highest ray energy but the
+fish is small in a two-fish frame with a strong blue cast — worst cutout material.
+
+Status: **V-42 open**, nothing adopted. Candidates live in gitignored
+`tmp/fa_v32/`; adoption = copy into `tools/fish-photo/src/`, log provenance in
+`tools/fish-3d/CREDITS.md`, then re-cut + re-film + fleet legend before any art
+byte is promoted.
+
 ## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
 
 **Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
