@@ -210,6 +210,57 @@ def scan_docs():
 
 
 CURATED = [
+    ("fa42-tank-43",
+     "THE FLAME ANGEL IN THE TANK \u2014 the reason you asked to see it before deciding, measured "
+     "on the channel runtime, and it says the fan win does not reach the screen. FA-V32 exists because "
+     "FA09 called the shipped caudal fin a dull mass. Last round I measured a better fan on the Maerz "
+     "2012 sheet (fan saturation +11.2 points, hue +6.5 deg, fish height +20.8%) and you adopted the "
+     "photo. This round the candidate was baked, gated, and then RENDERED: brs-node running the actual "
+     "channel, 105x85 cell, day light and depth tint included, roster pinned to this one species so it "
+     "is not luck (`tools/package.py --sim --sim-species=flame_angel`, refused for any non-sim build). "
+     "28 frames, 137 + 125 measured fish blobs.\n",
+     "WHAT THE TANK MEASURES (`tools/webgl/pilot/fa42_tank_ab.py`, shipped bytes read from "
+     "`git show HEAD:` so a staged sheet cannot contaminate the control). (1) THE HEIGHT DOES SHIP: "
+     "measured on the runtime's own ruler (both builds paste the same 105x85 cell, so cell-px is "
+     "depth-free) the fish is 54.8 px tall shipped vs 62.3 px candidate = **+13.7%**. The instrument "
+     "reproduces each build's own sheet extent to +3.4% and -2.7%, so that is the error bar. (2) THE "
+     "FAN DOES NOT: in the tank the caudal lobe measures sat 63.3% shipped vs 63.7% candidate \u2014 "
+     "**+0.4 points, i.e. nothing** \u2014 where the sheet promised +11.2. Relative to its own body the "
+     "lobe is -13.0 sat points in BOTH builds, and the candidate's is DARKER (-22.2 val points vs "
+     "-17.0). The +6.5 deg hue shift does survive. So the fix you paid the height cost for is visible in "
+     "shape (a fan on a narrow peduncle instead of a lobe fused to the body, see the cyan boxes) but not "
+     "in colour.\n"
+     "WHAT I DO NOT KNOW (named, not hidden): WHY the saturation advantage evaporates. My first "
+     "explanation \u2014 the candidate's fan is translucent, so blue water desaturates it \u2014 is "
+     "**measured FALSE**: the fan band's alpha is identical in the two sheets (mean 228.0 both, 74.1% vs "
+     "75.5% fully opaque pixels). The remaining candidates (edge mixing at tank scale, the day-light "
+     "tint acting differently on two different palettes) are untested. Per the correction-loop cap I am "
+     "not tuning further; the measurement stands whichever mechanism it is.\n"
+     "THE OTHER THING THE TANK SHOWED. The turn sheets were never re-cut \u2014 `turn_flame_angel_*` "
+     "and `turn2_flame_angel_*` are still shipped bytes, so a promoted candidate would cruise tall and "
+     "turn flat. Measured: 3% of detected blobs already sit on the shared turn profile. Also unchanged "
+     "from the sheet round: `pigment_landmarks` and `identity_mark_check` both report SKIP (no "
+     "true-black ink) on this source, so the ink-mass guard that caught the spotfin eye-band erasure goes "
+     "blind on this species.\n"
+     "WHAT YOU ARE BEING ASKED (open the fan exhibit: one specimen per build, the measured caudal lobe "
+     "boxed in cyan, then the full tank frames): (1) PROMOTE \u2014 accept it for the shape win and the "
+     "cleaner silhouette, at +13.7% height, softer bars, blind ink laws, and a turn/cruise profile "
+     "mismatch until the turn sheets are re-cut; (2) KEEP SHIPPED \u2014 close FA-V32: the measured reason "
+     "to adopt this photo does not reach the screen; (3) RE-CUT TARGETED \u2014 go back to the 2012 frame "
+     "for the fan SHAPE only (flatten the profile back toward the 2010 outline, and re-cut the lobe so "
+     "it survives compositing), plus its turn sheets, then re-measure. Nothing ships either way until "
+     "you say so.\n"
+     "WHY THIS IS YOURS: it is an art-promotion call against a defect that is now measured as "
+     "partially incurable by this source, and option 3 spends another sourcing round. The fleet legend "
+     "law also still applies: any promotion re-runs the 24-row legend from the production bytes before "
+     "the word on deployment.\n"
+     "YOUR CALL: reply 'promote' / 'keep shipped, close FA-V32' / 're-cut the fan only'.",
+     "shots/FA42/tank_ab_fan.png shots/FA42/tank_ab_crops.png shots/FA42/tank_frame_shipped.png "
+     "shots/FA42/tank_frame_candidate.png shots/FA42/tank_overlay_shipped.png "
+     "shots/FA42/tank_overlay_candidate.png shots/FA42/tank_ab_digest.txt shots/FA42/ab_fan.png "
+     "shots/FA42/legend_candidate.png",
+     "tools/webgl/pilot/fa42_tank_ab.py, tools/package.py _sim_species_patch, "
+     "tools/webgl/pilot/fa42_ab.py, tools/fish-photo/out/flame_angel_r.png, docs/APPROVALS.md rows 48-50"),
     ("eye-sunlit-41",
      "THE EYE LAW IS NOW A CALIBRATION DOMAIN, NOT A THRESHOLD \u2014 the 1.35x ring law is a head-mean SELF-REFERENCE (the annulus is part of the head, so brightening the ring raises the mean too: strike 2 measured ring 202.6 with head 150.7\u2192161.1 = 1.26x, still short of 1.35x). Sorting the 21-species film by head luminance shows the law has never been DEMONSTRATED above 120.8 (the brightest human-cleared PASS, green_chromis): every cleared PASS sits at 33.7\u2013120.8, and every head above that FAILED. So heads brighter than 120.8 are now OUT-OF-RANGE \u2014 measured, numbers recorded, NO verdict \u2014 while the four in-domain defects (anthias, garibaldi, mandarin, stripebelly) keep failing exactly as recorded. Shipped art is untouched.\n",
      "WHAT YOU ARE BEING ASKED (look at the 18-card sheet: red anchor = the detector's own disc): (1) ACCEPT THE DOMAIN \u2014 confirm that 'no verdict above the demonstrated range' is the honest shape for the eye law; the six bright-head species stop failing, the four real defects stay held, and every number keeps printing; (2) PER-SPECIES CONTROLS \u2014 keep a verdict for every species by adding a human-verified anchor row per bright-head fish (the E1 route), which costs you six looks on the TV; (3) REJECT \u2014 restore the unsatisfiable 1.35x-on-raw-head law and book the six as permanent catalogue debt.\n"
@@ -685,6 +736,15 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-43", "short": "flame angel RENDERED on the channel runtime: the caudal-fan saturation "
+      "win measured on the sheet (+11.2 pts) does NOT reach the screen (+0.4 pts, and darker vs its own "
+      "body), while the height cost does (+13.7% on the runtime's own ruler) - promote / keep shipped / "
+      "re-cut the fan only", "card": "fa42-tank-43", "status": "open",
+      "unblocks": ["FISH-ART-09 tail re-cut: whether FA-V32 closes as a win or as a dead end",
+                   "FA42 turn-sheet re-cut lane"], "stories": ["FISH-ART-09"],
+      "title": "In-tank A/B on the adopted Maerz 2012 art: the fan's shape wins and its colour does not, "
+               "the +21% height does ship, and the mechanism is still unnamed - promote / keep shipped / "
+               "re-cut the fan only"},
     {"vid": "V-42", "short": "flame_angel source photo: four Store-safe candidates measured on one fan law - Maerz 2012 has the crispest rays (2.5x shipped) and a clear silhouette, Gratwicke is the palest, Baker is a small two-fish frame, no photo in the legal pool has an orange fan - adopt A / B / C / keep shipped", "card": "fa32-source-42", "status": "signed",
       "signed": "VERDICT 2026-12-01 (human, queue walk): ADOPT A — Andreas Maerz 2012 (CC BY 2.0, 3699x2466, fan ray energy 5.89 vs 2.39 shipped). Execution order fixed: staged bytes -> tools/fish-photo/src/ + CREDITS row -> polygon re-trace + cutout -> re-film/bake -> fish_gate + fleet legend. No art byte is promoted until the legend and the sheet-scale A/B pass; promotion is a separate human word. VERIFY-42 CLOSED.",
       "unblocks": ["FISH-ART-09 tail re-cut from a better source", "FA-V32 sourcing lane"], "stories": ["FISH-ART-09"],

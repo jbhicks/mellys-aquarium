@@ -7243,3 +7243,63 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Reversal.** Verdicts: revert this commit's APPROVALS/hub hunks. Flame art: nothing to revert (no
   shipped byte changed); the candidate lives in `tools/fish-photo/out/` + `tools/fish-photo/cut/`, and
   `tmp/fa_v32/ship_backup/` holds the shipped bytes it was A/B'd against.
+
+## 2026-12-01 — V-42 candidate RENDERED in the channel runtime: the fan win does not reach the screen
+
+- **Why this round exists.** The human's queue-walk answer on the flame angel was *"show me in the tank
+  first"*. It was the right instinct and it changed the answer. The studio cannot oblige —
+  `grep flame_angel tools/webgl/*.js` is empty (a direct-2D species), so `fish_tank_fidelity` can only ever
+  print `flame_angel NO SHOT`. The only tank this species has is the channel runtime under brs-node, and the
+  runtime draws each new species at random by weight every 90–150 s, so seeing *this* fish is luck
+  unless the roster is pinned.
+- **The instrument.** `tools/package.py --sim --sim-species=<name>` patches `speciesHeldOut()` (one runtime
+  use: the `addSpecies` candidate filter) to pin the roster; it is **refused for non-sim builds** and the
+  build prints `SIM-ONLY ... (not a shippable archive)`. The measurement script is
+  `tools/webgl/pilot/fa42_tank_ab.py`; captures came from two roster-pinned packages differing **only** in
+  the two cruise sheets, and the tracked art was restored by an EXIT trap before anything else ran.
+- **Detector law learned the hard way (three false starts, all mine).** An absolute colour gate is not a
+  fair instrument across two pigments: with `val > 0.52` the shipped fish stayed whole (137 blobs) while the
+  candidate shredded into fragments (26), because the gate was calibrated on the other fish's body. The fix
+  is to stop using colour as the subject detector: **the reef is static and the fish move**, so segmentation
+  is motion against the per-pixel median of the capture, with a loose shared hue window only to name the
+  species. Second trap: the flame angels *school*, so most components are two or three fish touching; a
+  merged pair is one component and is invisible to a neighbour test, so the bound that works is geometric
+  — a blob cannot be wider than its own sheet's broadside extent (this excluded 17 of 53 candidate
+  blobs, whose median aspect 1.78 sat above the sheet's 1.595). With those fixed the instrument validates
+  itself: it recovers the shipped fish's own sheet extent to +3.4%.
+- **Result 1 — the height DOES ship.** Measured on the runtime's own ruler (both builds paste the same
+  105x85 cell, so cell px is depth-free): **54.8 px → 62.3 px = +13.7%**, against +20.8% on the sheets.
+  Per-build error is bounded by that same self-check (+3.4% shipped, −2.7% candidate).
+- **Result 2 — the fan does NOT, and this is the decision.** FA-V32/FA09 exist because the shipped
+  caudal fin reads as a dull mass. On the sheet the candidate's fan is measurably better (sat +11.2 pts).
+  **In the tank it is not:** the caudal lobe measures sat 63.3% shipped vs 63.7% candidate = **+0.4 pts,
+  i.e. nothing**, and relative to its own body the lobe is −13.0 sat points in *both* builds while the
+  candidate's is darker (−22.2 vs −17.0 val points). The hue shift does survive (+6.5 deg). Shape
+  improves (a fan on a narrow peduncle instead of a lobe fused to the body — visible in the cyan-boxed
+  exhibit); colour does not.
+- **Mechanism NOT established, and the first guess was wrong.** I hypothesised the candidate's fan is
+  translucent so blue water desaturates it. **Measured false:** the fan band's alpha is identical in the two
+  sheets (mean 228.0 both; 74.1% vs 75.5% fully-opaque pixels). Remaining candidates (edge mixing at tank
+  scale; the day-light tint acting differently on two palettes) are untested. Per the correction-loop cap I
+  am reporting the measurement rather than tuning a fourth instrument; the number stands whichever way the
+  mechanism goes.
+- **Two further costs the tank exposed.** (1) `turn_flame_angel_*` / `turn2_flame_angel_*` are still shipped
+  bytes — a promoted candidate would cruise at the new profile and *turn at the old one* (3% of
+  detected blobs already sit on the shared turn profile); the bake produced cruise sheets only. (2) Unchanged
+  from the sheet round: `pigment_landmarks` and `identity_mark_check` both SKIP on this source (no
+  true-black ink), so the ink-mass guard that caught the spotfin eye-band erasure is blind for this species.
+- **Housekeeping hazard I created and fixed.** `tools/sim/web/aquarium.zip` was left holding the
+  candidate-art roster-pinned package, which is exactly the stale-sim failure mode the packager warns about
+  (v0.21.2) — it turned `zip-art` red with two honest MISMATCH lines. Both archives are now rebuilt
+  from the shipped tree and verified free of the roster pin (`dist/aquarium.zip` md5
+  `5ed73bc52bd159e62d4b8694b136fb5e`, 13,521,834 B, 185 entries, no sim entry).
+- **Measured this round.** `check_all --full` = **34 PASS / 0 FAIL / 0 N/A**; `zip_verify_art` 140 files /
+  0 mismatch; hub regenerated, 69 cards, `--check` PASS, served `/verify.html` = **1 open item
+  (VERIFY-43)** with the measured strings present and all seven new evidence links serving 200.
+- **Deploy state.** The word was given for the 3820R2 and the package is ready, but **no install
+  happened**: all three online devices report `developer-enabled=false` and refuse :80 (`.142` Living Room
+  TV, `.190` Kitchen TV, `.244` Bedroom Roku), and `deploy_roku.py:170` records that the 3820R2 *is* the
+  Bedroom Roku the project was written never to install onto. APPROVALS row 49 carries the blocker and the
+  one human action needed.
+- **Reversal.** Nothing shipped changed: `images/fish/flame_angel_*.png` are HEAD bytes, no provenance or
+  manifest row moved, and the sim/species pin is inert unless `--sim-species` is passed.

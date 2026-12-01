@@ -168,7 +168,7 @@ def _store_manifest_patch(data):
     return out.encode("utf-8")
 
 
-def collect_entries(root, sim_mode=False, store_mode=False):
+def collect_entries(root, sim_mode=False, store_mode=False, sim_species=None):
     """Return (entries, notes): entries is the sorted, canonical
     [(arcname, bytes)] list for one build; notes are the build's informational
     stdout lines. Reads the tree; writes nothing. Deliberately performs no
@@ -190,6 +190,8 @@ def collect_entries(root, sim_mode=False, store_mode=False):
     notes = []
     if sim_mode:
         files = _sim_daytime_patch(files, notes)
+        if sim_species:
+            files = _sim_species_patch(files, notes, sim_species)
         if os.path.isfile(SIM_ENTRY_SRC):
             with open(SIM_ENTRY_SRC, "rb") as f:
                 files.append((SIM_ENTRY_ZIP, f.read()))
@@ -224,6 +226,46 @@ def collect_entries(root, sim_mode=False, store_mode=False):
 ENV_PATCH_ARC = "source/environment.brs"
 ENV_PATCH_FROM = ("return { forceHour: -1.0, hoursPerSecond: 0.0 }")
 ENV_PATCH_TO = ("return { forceHour: 12.0, hoursPerSecond: 0.0 }")
+
+
+# SIM-ONLY single-species witness. The runtime draws each new species at random
+# by weight every speciesDelay() (90-150 s), so a species the WebGL studio does
+# not model at all (flame_angel is direct-2D only) can take many minutes to appear
+# in a sim capture. speciesHeldOut() has exactly ONE runtime use - the addSpecies
+# candidate filter (main.brs:423) - so pinning it to one file changes the spawn
+# roster and nothing else. Never applied outside --sim.
+SPECIES_PATCH_ARC = "source/fish_catalog.brs"
+SPECIES_PATCH_FROM = ("function speciesHeldOut(file as string) as boolean\n"
+                      "    held = []")
+
+
+def _sim_species_patch(files, notes, name):
+    patched = False
+    out = []
+    for arc, payload in files:
+        if arc == SPECIES_PATCH_ARC:
+            if isinstance(payload, bytes):
+                data = payload.decode("utf-8")
+            else:
+                with open(payload, "rb") as f:
+                    data = f.read().decode("utf-8")
+            if SPECIES_PATCH_FROM not in data:
+                raise SystemExit("sim-species: %s no longer carries the "
+                                 "speciesHeldOut() roster hook - refusing to build a "
+                                 "sim build that would silently show the wrong roster"
+                                 % SPECIES_PATCH_ARC)
+            data = data.replace(
+                SPECIES_PATCH_FROM,
+                SPECIES_PATCH_FROM + '\n    if file <> "%s" then return true' % name, 1)
+            patched = True
+            out.append((arc, data.encode("utf-8")))
+        else:
+            out.append((arc, payload))
+    if not patched:
+        raise SystemExit("sim-species: %s missing from the archive" % SPECIES_PATCH_ARC)
+    notes.append("SIM-ONLY roster pinned to species '%s' "
+                 "(not a shippable archive)" % name)
+    return out
 
 
 def _sim_daytime_patch(files, notes):
@@ -386,6 +428,15 @@ def selftest_store(run_boot=False):
 def main():
     sim_mode = "--sim" in sys.argv
     store_mode = "--store" in sys.argv
+    # SIM-ONLY roster pin (see _sim_species_patch). Refused for any build that is
+    # not --sim, so a pinned archive can never be mistaken for a shippable one.
+    sim_species = None
+    for arg in sys.argv[1:]:
+        if arg.startswith("--sim-species="):
+            sim_species = arg.split("=", 1)[1].strip()
+    if sim_species and not sim_mode:
+        raise SystemExit("--sim-species needs --sim: a roster-pinned archive is a "
+                         "capture instrument, never a shippable package")
     bad, _ = preflight.check(ROOT, [("screensaver_private", "0")])
     bad += preflight.check_catalog(ROOT, preflight.DEFAULT_CATALOG,
                                    preflight.DEFAULT_FORBID, [])
@@ -396,7 +447,8 @@ def main():
             print("  -", e)
         raise SystemExit(1)
     os.makedirs(DIST, exist_ok=True)
-    entries, notes = collect_entries(ROOT, sim_mode=sim_mode, store_mode=store_mode)
+    entries, notes = collect_entries(ROOT, sim_mode=sim_mode, store_mode=store_mode,
+                                     sim_species=sim_species)
     out_path = STORE_OUT if store_mode else OUT
     build_zip(entries, out_path)
     sz = os.path.getsize(out_path)
