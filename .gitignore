@@ -1,5 +1,7 @@
 dist/
 .out/
+.venv/
+.venv
 *.log
 logs/
 tools/fish-render/build/
