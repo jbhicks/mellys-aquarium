@@ -18,7 +18,10 @@ import socket
 import sys
 import time
 
-IP, PORT = "192.168.1.158", 8087
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import roku_config as _rcfg  # noqa: E402
+
+IP, PORT = _rcfg.default_roku_ip(), 8087
 # repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47, mid-session)
 LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "tmp", "logs",

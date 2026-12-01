@@ -5,13 +5,21 @@ The v0.25.29 OOM-wall defect was only caught because this was running —
 kept in the repo so a host reboot cannot eat it again.
 Usage: python3 watch_console.py [outfile]   (default: next to script)
 """
+import os
 import socket
 import sys
 import time
 
-IP = "192.168.1.158"
+_TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_REPO_ROOT = os.path.dirname(_TOOLS_DIR)
+sys.path.insert(0, _TOOLS_DIR)
+import roku_config as _rcfg  # noqa: E402
+
+IP = _rcfg.default_roku_ip()
 PORT = 8087
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/opencode/aquarium_console.log"
+_DEFAULT_OUT = os.path.join(_REPO_ROOT, "tmp", "logs", "aquarium_console.log")
+OUT = sys.argv[1] if len(sys.argv) > 1 else _DEFAULT_OUT
+os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 
 buf = b""
 while True:

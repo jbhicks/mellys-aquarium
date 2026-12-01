@@ -86,6 +86,9 @@ QUICK = [
     # REL-06: 100% of shipped PNGs + LIB-01 manifest assets must map to documented,
     # Store-compatible licenses in CREDITS.md/REFERENCES.md/NOTICE.md with clean-room guard.
     ("provenance-audit", [PY, "tools/provenance_audit.py", "--selftest"], 120),
+    # REL-01: shipped dirs free of stray files, active gates free of deprecated/archived
+    # imports, tracked files free of leaked credentials/tokens.
+    ("repo-hygiene", [PY, "tools/repo_hygiene.py", "--selftest"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

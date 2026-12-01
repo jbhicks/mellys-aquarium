@@ -46,7 +46,7 @@ sacrificing visual fidelity, offline reliability, or clean-room provenance.
 
 ## REL-01 — Repository hygiene, script consolidation, and config sanitization
 
-**Priority/status:** M6 / Ready.
+**Priority/status:** M6 / In progress — implementation complete (2026-12-01, `B-antigravity`): archived 8 one-off `fa09*` scripts (`tools/fish-photo/archive/`) and deprecated `bake_sheets.py` (`tools/webgl/pilot/archive/`); centralized Roku/LAN env config in `tools/roku_config.py` across deploy/verify/soak/console tools; added `tools/repo_hygiene.py --selftest` wired into `check_all.py` (`repo-hygiene`); added historical banner to `docs/HANDOFF.md`. Remaining: delete superseded remote branches (`feat/deploy-portability`, `feat/fish-integrity-milestone`) upon human word on `APPROVALS` row 18.
 
 ### Goal
 

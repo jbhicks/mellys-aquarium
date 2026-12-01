@@ -1,5 +1,11 @@
 # Aquarium: agent handoff
 
+> **Historical document (v0.17.0 era, 2026-11-02).** For current architecture,
+> build commands, deployed build state, and active stories, start with
+> [`README.md`](../README.md), [`docs/CURRENT-STATE.md`](CURRENT-STATE.md), and
+> [`docs/stories/README.md`](stories/README.md). Section 11 below records the
+> transition into the WebGL 3D studio; earlier sections are preserved for history.
+
 This is everything a new agent (or developer) needs to pick up the Roku
 Aquarium screensaver. It was written at the end of the Nov 2, 2026 session,
 v0.17.0 plus this docs PR. The story of how the project got here is in

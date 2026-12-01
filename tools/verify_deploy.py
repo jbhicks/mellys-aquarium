@@ -50,6 +50,8 @@ except Exception:
     keyring = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import roku_config as _rcfg  # noqa: E402
 ENTRY_RE = re.compile(r"(?im)^\s*(sub|function)\s+(RunUserInterface|Main)\b")
 
 
@@ -73,7 +75,7 @@ def main():
     positional = [a for a in sys.argv[1:] if not a.startswith("--")]
     if positional:
         zip_path = positional[0]
-    ip = _arg("ip", "192.168.1.158")
+    ip = _arg("ip", _rcfg.default_roku_ip())
     observe = float(_arg("observe", "45"))
     if not os.path.isfile(zip_path):
         print("FAIL: no package at", zip_path)
@@ -105,8 +107,9 @@ def main():
         return 1
     g = lambda t: (re.search(r"<%s>(.*?)</%s>" % (t, t), x, re.S) or [None, ""])[1]
     model, friendly = g("model-number"), g("friendly-device-name")
-    if not (model.upper() == "3830R" or "melly" in friendly.lower()):
-        print("FAIL: wrong device: %s / %s (expected 3830R / Melly's Roku)" % (model, friendly))
+    if not _rcfg.matches_target_device(model, friendly):
+        print("FAIL: wrong device: %s / %s (expected %s / %s; set ROKU_ALLOW_ANY_DEVICE=1 to override)"
+              % (model, friendly, _rcfg.target_model(), _rcfg.target_friendly()))
         return 1
     print("device:   %s (%s) OS %s" % (friendly, model, g("software-version")))
 

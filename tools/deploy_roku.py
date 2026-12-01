@@ -123,6 +123,9 @@ def _gate_preflight():
 # DEPLOY-GUARD-END: everything above is network-free defs; tests exec up to
 # this line. Nothing above may call the flow (split on "DEPLOY-GUARD-END").
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import roku_config as _rcfg  # noqa: E402
+
 
 def _device_info(ip, timeout=4):
     try:
@@ -169,11 +172,13 @@ def _discover():
     import concurrent.futures
 
     def probe(i):
-        ip = "192.168.1.%d" % i
+        ip = "%s.%d" % (_rcfg.default_roku_subnet(), i)
         if _reachable(ip, 8060, 0.35):
             info = _device_info(ip, 3)
-            model = info.split("|")[0].upper()
-            if model == "3830R" or "melly" in info.lower():
+            parts = info.split("|")
+            model = parts[0] if parts else ""
+            friendly = parts[2] if len(parts) > 2 else info
+            if _rcfg.matches_target_device(model, friendly):
                 return ip
         return None
 
@@ -187,7 +192,7 @@ def _discover():
 
 
 EXPLICIT = len(sys.argv) > 1 and not sys.argv[1].startswith("-")
-IP = sys.argv[1] if EXPLICIT else "192.168.1.158"
+IP = sys.argv[1] if EXPLICIT else _rcfg.default_roku_ip()
 WAIT = 0
 WITNESS = 0
 PREFLIGHT_ONLY = False
@@ -219,8 +224,9 @@ if PREFLIGHT_ONLY:
     sys.exit(0)
 if not EXPLICIT:
     info = _device_info(IP) if _reachable(IP, 8060, 0.6) else ""
-    is_target = (
-        info.split("|")[0].upper() == "3830R" or "melly" in info.lower()
+    parts = info.split("|")
+    is_target = bool(info) and _rcfg.matches_target_device(
+        parts[0] if parts else "", parts[2] if len(parts) > 2 else info
     )
     if not is_target:
         found = _discover()
