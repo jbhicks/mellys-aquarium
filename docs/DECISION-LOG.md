@@ -7054,8 +7054,35 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   the network, not merely refusing HTTP — the install cannot be issued from here, and per the runbook the
   device must not be power-cycled over the network. GitHub side is complete; the Roku side needs the stick
   awake.
-- **Fleet endpoint capability fact (measured 2026-12-01, explains a whole silent lane):** `lemonade/Qwen3.8-27B-GGUF` cannot host a sub-agent loop at all — every request the harness makes carries a forced `tool_choice`, and the endpoint refuses it: `400 … 'tool_choice' ... does not support forced tool choice`. The lane produced zero bytes and reported only that error; the sibling `Qwen3.6-35B-A3B-GGUF` on the same dead-for-40-minutes host produced nothing either. Neither contributed a byte to the pushed tree (dirty stayed exactly 55 the whole time), which is the fence working. **Consequence for dispatch: this endpoint is an inference API, not an agent host** — use it for single-shot prompts, or pick an endpoint that survives forced tool choice.
+- **Fleet endpoint capability fact (measured 2026-12-01, explains a whole silent lane):** `lemonade/Qwen3.8-27B-GGUF` cannot host a sub-agent loop at all — every request the harness makes carries a forced `tool_choice`, and the endpoint refuses it: `400 … 'tool_choice' ... does not support forced tool choice`. The lane produced zero bytes and reported only that error; the sibling `Qwen3.6-35B-A3B-GGUF` on the same dead-for-40-minutes host produced nothing either. Neither contributed a byte to the pushed tree (dirty stayed exactly 55 the whole time), which is the fence working. **Consequence for dispatch: this endpoint is an inference API, not an agent host** — use it for single-shot prompts, or pick an endpoint that survives forced tool choice. **Amended after the lane's second report: `No model loaded: Qwen3.8-27B-GGUF`** — so the host flap had two distinct failure modes: a protocol refusal while loaded, and a bare `200` from `/api/v1/models` with NOTHING loaded. Dispatch law therefore: an endpoint may host a lane only if it (a) accepts a forced `tool_choice` and (b) reports the named model as loaded. An HTTP 200 proves a socket is listening, nothing more — the same class of instrumentation error as the `pgrep` liveness trap in INCIDENTS #9.
 - **Paused on the human's word.** Work is stopped at their instruction; the only thing outstanding on the push-to-everywhere request is the install itself, waiting on hardware.
 
 - **Pre-upload gate before the push (ROKU-01, `tmp/logs/deploy-gate-prepush-20261201.log`): `check_all --deploy` = PASS 25 / FAIL 0 / N-A 0**, run against exactly this tree — including the mandatory `brs-node` boot witness (`brs-sim PASS 46.0s booted=True crashed=False`), the deterministic package check (`pkg-determinism PASS`), `asset-manifest PASS`, `zip-art PASS` (zip-vs-tree art: checked=140 mismatch=0) and `ram-budget PASS`. Note what this gate does *not* run: `fish_gate` is a `--full` stage, so the recorded yellow_tang landmark red is not what this number asserts, and VERIFY-40 remains open because of it.
 - **Process note on this very entry:** the first attempt to append this line failed its own `assert` (the anchor text is line-wrapped in the file) but the commit command after it sat on a new line rather than behind `&&`, so the record was pushed without it. Corrected here. Lesson kept: a verification that cannot abort the chain is decoration.
+
+## 2026-12-01 — late child delivery adjudicated: `witness.py` verified; my own brief contained an impossible acceptance check
+
+- **The delivery.** After the Lemonade flap, the `strix-worker` lane came back with `tools/sim/web/witness.py`
+  (86 lines, stdlib only). Adjudicated by **re-running** it, not by reading its report: `py_compile` →
+  `COMPILE_OK`; live run → `SIM-WITNESS PASS  build=45  served-sha=e9efd4c8 disk-sha=e9efd4c8  bytes=13340147
+  port=8665` exit 0, which **cross-checks my own independent `sha256sum` of the served zip earlier the same day**;
+  `git status --short` = `?? tools/sim/web/witness.py` and nothing else, so the one-file fence held across a
+  ~50-minute endpoint outage.
+- **Two negative tests I added (a witness that cannot fail is decoration):** `--port 1` → `SIM-WITNESS FAIL
+  unreachable URLError: [Errno 111] Connection refused` exit 1; and pointed at the **plaintext hub** on `:8094` →
+  `SIM-WITNESS FAIL  unreachable URLError: [SSL: WRONG_VERSION_NUMBER]` exit 1, i.e. it refuses to report PASS
+  against a server that isn't the TLS sim server. **Known gap, stated not hidden:** the `sha mismatch` branch is
+  code-reviewed but not yet executed — exercising it needs two zips on one port, so a stub-server self-test is
+  the first thing to add if this is promoted and wired into a gate row.
+- **My brief was wrong and the child caught it.** Acceptance check C demanded `git status --short` show
+  ` M tools/sim/web/aquarium.zip`; the file is matched by **`.gitignore:17`** (`git ls-files --error-unmatch`
+  confirms it is untracked), so that output was *unreachable by construction* and the correct answer was one `??`
+  line. Root cause is the same assumption I corrected this morning in CURRENT-STATE (that the sim zip is a
+  tracked artifact). **Brief-authoring law: every acceptance check must be checked against the VCS rules before
+  it is written down** — an impossible expectation does not just mis-score a lane, it teaches the child to
+  report failure on a correct result (which it did, honestly, and is the only reason I found it).
+- **Fleet-wide consequence:** with this tool, "is the sim page running the bytes I think it is" is a one-command
+  measured fact instead of an assumption — relevant because it was, at the time of writing, serving the
+  **candidate build-45** zip while the device runs v0.25.44.
+- **Left untracked pending the human's word** (pause is still in force): `git add` it as-is, or delete it. Not
+  wired into `check_all.py`.

@@ -25,12 +25,11 @@ cd ~/mellys-aquarium && .venv/bin/python tools/deploy_roku.py
 `CROP=120` / waive on signature / book F13 debt — the fleet now ships *with* that red recorded, so only the
 verdict remains), **VERIFY-37** (eye anatomy), **VERIFY-39** (spotfin mask), **FA-V32** (`fa09-tail-32`).
 
-**Two lanes stalled with the Lemonade outage and are unclaimed** (neither produced a byte; re-dispatch only to
-an endpoint that survives forced `tool_choice` — `lemonade/Qwen3.8-27B-GGUF` answers `400 … does not support
-forced tool choice`, i.e. it is an inference API, not an agent host): the read-only inventory of the last 7
-files still carrying `// 24`, and `tools/sim/web/witness.py` (ROKU-04 witness: served-zip sha vs disk sha — the
-sim server was caught serving the *candidate* build-45 zip, sha `e9efd4c8…`, so that risk is measured, not
-hypothetical).
+**Two lanes from the Lemonade outage — one delivered, one dead.** `tools/sim/web/witness.py` (the ROKU-04
+served-zip-vs-disk witness) **was delivered and verified** (PASS on :8665, fails correctly on :1 and on the
+plaintext hub) but is **left untracked pending your word** — `git add` or delete; it is not wired into
+check_all. The read-only inventory of the last 7 files carrying `// 24` **died with the endpoint** and is
+still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DECISION-LOG 2026-12-01).
 
 ## ▶ RESUMED 2026-11-30 (orchestrator A duty, post power cycle)
 
