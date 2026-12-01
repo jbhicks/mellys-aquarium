@@ -442,8 +442,12 @@ Releases.
       + signing password** offline (Roku permanently binds a published channel's
       update lineage to its initial signing key!), and document the exact
       re-packaging steps in `docs/RELEASE-RUNBOOK.md`.
-- [ ] Add `tools/check_all.py --release` combining `--full` (29 stages) +
-      `--store` size/manifest/offline-boot checks + `provenance_audit.py`.
+- [x] `tools/check_all.py --release` is `--full` plus `preflight.py --store`,
+      `settings_test.py`, and `package.py --store --selftest --boot`.
+      Provenance stays on the QUICK list, so it runs here too. Measured on a
+      clean worktree of `8dabccc`: PASS `37 pass, 0 fail, 0 n/a`,
+      `brs-sim booted=True crashed=False`, store boot `failed_loads=0`.
+      Dashboard upload is still the open box below.
 - [ ] Run a final **24-hour Release Candidate soak** on `3830R` verifying zero
       errors, `< 37–40 MiB` steady-state RAM, clean `cachefs:/` library fetch,
       and 60 fps daytime pacing.
