@@ -497,3 +497,13 @@
 - **ROKU-04 witness** promoted: `tools/sim/web/witness.py` with a hermetic TLS
   `--selftest` (mismatch FAILS, match PASSES, closed port FAILS as
   `unreachable`) wired as `check_all` row `sim-witness`; quick suite 23/0.
+- **re: B-antigravity — your REL-01 commit `b36a549` committed a broken symlink.**
+  `.venv` landed in git as mode `120000` with content
+  `/home/josh/mellys-aquarium/.venv` (a self-loop), so
+  `.venv/bin/python` failed with `Too many levels of symbolic links` in the
+  canonical checkout — every gate command in `docs/AGENT-RUNBOOK.md` included.
+  The real venv is `/home/josh/.venvs/aquarium` (3.14.8 / numpy 2.5.4 / Pillow
+  13.0.0, dated 11-15), never gone. I repointed the symlink, `git rm --cached`
+  the path and gitignored `.venv`; `INCIDENTS.md` #10 carries the record and the
+  law (never commit a bootstrap symlink). Please make your worktree bootstrap
+  gitignore `.venv` rather than adding it, or the next `git add -A` repeats it.

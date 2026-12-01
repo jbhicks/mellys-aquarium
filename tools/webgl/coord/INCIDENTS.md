@@ -85,3 +85,33 @@ hits friction without adding an entry here has let the strategy rot.
   are measurements of the tree it stood in. Check `git log main..<slot>`, `git merge-base
   --is-ancestor`, and a content diff against the amended-away base before deciding whether a late
   commit is a conflict, a gap, or just history.
+
+## 2026-12-01 — a tracked self-loop symlink silently broke `.venv` for every agent
+
+10. **`.venv` got committed as a symlink pointing at itself.** The REL-01 commit
+    (`b36a549`, 05:54:13, slot B) contains `.venv` as git mode `120000` whose
+    blob content is `/home/josh/mellys-aquarium/.venv` — i.e. the canonical
+    tree's own path, a self-referential loop. That is what a bootstrap wrote into
+    the canonical checkout when it meant to point at the *venv*: while creating
+    the commit, the working `.venv` here changed from the real venv directory to
+    `lrwxrwxrwx .venv -> /home/josh/mellys-aquarium/.venv` (mtime 05:54, same
+    minute as the commit). Every command that follows
+    `docs/AGENT-RUNBOOK.md` (`gates and the deployer **must** run with
+    .venv/bin/python`) then failed with `Too many levels of symbolic links`.
+- **How it surfaced (measured, not guessed):** my in-flight round began returning
+  `/usr/bin/bash: line 1: .venv/bin/python: Too many levels of symbolic links`
+  mid-rebase; `ls -la .venv` showed the loop, and
+  `git cat-file -p b157081` showed the *committed* blob was the same loop, so the
+  breakage was not local damage — it was in `main` and would hit every clone and
+  every slot that resolves `.venv` through the canonical tree.
+- **Repair:** the real venv was never gone (`/home/josh/.venvs/aquarium`, Python
+  3.14.8, numpy 2.5.4, Pillow 13.0.0, dated 2026-11-15); the symlink was
+  repointed there, and `.venv` was taken OUT of git (`git rm --cached`) and added
+  to `.gitignore` — a machine-local absolute path has no business in a shared
+  repo, and tracking it is how this class of breakage ships.
+- **New law: never commit a bootstrap symlink.** Anything a worktree bootstrap
+  creates (`.venv`, artifact symlinks) must be gitignored, and a symlink commit
+  should be read as a bug report about the script that made it. Second law, from
+  the same hour: a gate command that cannot even start its interpreter is not a
+  "red gate", so an agent must distinguish interpreter failure from test failure
+  before it reports a verdict.
