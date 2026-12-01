@@ -3,6 +3,35 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## ▶ PAUSED 2026-12-01 (human: "get everything pushed to github and roku, pause work for now")
+
+**GitHub side: complete.** `origin/main` carries the F12 promotion `bdfdf69` — 48 12-cell swim sheets +
+`manifest` build 45 + `source/fish_catalog.brs` (`fishFrames()` 24→12) + `fish_manifest.json` + 4 byte-derived
+gate JSONs — plus the record commits. Working tree clean, nothing unpushed. Pre-push gate `check_all --deploy`
+= **PASS 25 / FAIL 0 / N-A 0** (`brs-sim PASS 46.0s booted=True crashed=False`, `zip-art checked=140 mismatch=0`,
+`pkg-determinism PASS`, `ram-budget PASS`).
+
+**Roku side: blocked on hardware, not on work.** `192.168.1.158` is off the LAN (`ip neigh … FAILED`, no ARP,
+`:8060` and `:8087` unreachable, router fine), so **build 45 is packaged and gated but undeployed** and the
+device still runs **v0.25.44**. Never power-cycle the stick over HTTP (`/keydown/PowerOff` stranded it for hours).
+When it answers `:8060`, that is all that is left of this instruction:
+
+```
+cd ~/mellys-aquarium && .venv/bin/python tools/deploy_roku.py
+.venv/bin/python tools/verify_deploy.py --observe=8      # expect: [aquarium] v0.25.45 start
+```
+
+**Open human verdicts — nothing waits on me:** **VERIFY-40** (yellow_tang landmark red, road unnamed: re-anchor
+`CROP=120` / waive on signature / book F13 debt — the fleet now ships *with* that red recorded, so only the
+verdict remains), **VERIFY-37** (eye anatomy), **VERIFY-39** (spotfin mask), **FA-V32** (`fa09-tail-32`).
+
+**Two lanes stalled with the Lemonade outage and are unclaimed** (neither produced a byte; re-dispatch only to
+an endpoint that survives forced `tool_choice` — `lemonade/Qwen3.8-27B-GGUF` answers `400 … does not support
+forced tool choice`, i.e. it is an inference API, not an agent host): the read-only inventory of the last 7
+files still carrying `// 24`, and `tools/sim/web/witness.py` (ROKU-04 witness: served-zip sha vs disk sha — the
+sim server was caught serving the *candidate* build-45 zip, sha `e9efd4c8…`, so that risk is measured, not
+hypothetical).
+
 ## ▶ RESUMED 2026-11-30 (orchestrator A duty, post power cycle)
 
 - **Boot check passed**: `main` was at `6fc80c3` + pushed, `git status --short | wc -l` = **55**, which IS
