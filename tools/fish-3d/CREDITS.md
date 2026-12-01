@@ -13,6 +13,8 @@ The v0.18.1 yellow tang is rendered offline from two openly-licensed inputs:
 | Milletseed butterflyfish reference (`tools/fish-photo/src/milletseed_butterflyfish_irvine.jpg`, adopted 2026-11-15; first **Hawaiian-endemic** direct-2D candidate) | [Commons: "Chaetodon miliaris 502143413.jpg"](https://commons.wikimedia.org/wiki/File:Chaetodon_miliaris_502143413.jpg) — photograph by Thomas Irvine | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
 | Pyramid butterflyfish reference (`tools/fish-photo/src/pyramid_butterflyfish_zerpe.jpg`, adopted 2026-11-16; taxon corrected from the palette story's mis-ID "*Chaetodon auriga*") | [Commons: "Pyramid butterflyfish (Hemitaurichthys polylepis) (49605552652).jpg"](https://commons.wikimedia.org/wiki/File:Pyramid_butterflyfish_(Hemitaurichthys_polylepis)_(49605552652).jpg) — photograph by Rickard Zerpe, Raja Ampat (the species is Hawaiian as well; the Hawaiian PMNM frames could not be isolated cleanly) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Flame angelfish reference (`tools/fish-photo/src/flame_angel_maerz.jpg` + `flame_angel_maerz.polys.json`, adopted 2026-11-19; closes the fleet red-census gap) | [Commons: "Centropyge loricula, 2010.jpg"](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) — photograph by Andreas März | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Flame angelfish reference, SUPERSEDED 2026-12-01 by the 2012 frame below (`tools/fish-photo/src/flame_angel_maerz.jpg` + `flame_angel_maerz.polys.json`, adopted 2026-11-19; still the photo the SHIPPED sheet was cut from) | [Commons: "Centropyge loricula, 2010.jpg"](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) — photograph by Andreas März | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Flame angelfish reference, re-adopted source (V-42 word 2026-12-01) (`tools/fish-photo/src/flame_angel_maerz2012.jpg` + `flame_angel_maerz2012.polys.json`; **source photo only — no shipped byte derives from it yet; sheet promotion is a separate open word**) | [Commons: "Flame angelfish (Centropyge loricula).jpg"](https://commons.wikimedia.org/wiki/File:Flame_angelfish_(Centropyge_loricula).jpg) — photograph by Andreas März, 2012 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Clown wrasse reference (`tools/fish-photo/src/clown_wrasse_zerpe.jpg` + `clown_wrasse_zerpe.polys.json`, adopted 2026-11-19; closes the fleet magenta/pink-census gap) | [Commons: "Yellowtail coris (Coris gaimard) (25632690057).jpg"](https://commons.wikimedia.org/wiki/File:Yellowtail_coris_(Coris_gaimard)_(25632690057).jpg) — photograph by Rickard Zerpe | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Spotfin reference photo, superseded (`tools/fish-photo/src/spotfin_butterflyfish.jpg`, gate photo 2026-11-11 - 2026-11-14; the earlier NOAA PD candidate was rejected by mask measurement - reef sprawl) | [Commons: "Chaetodon ocellatus, Cuba"](https://commons.wikimedia.org/wiki/File:Chaetodon_ocellatus,_Cuba.jpg) — photograph by Fernando Herranz Martín, Animalandia (Educa Madrid) image 5096 | [GPL](http://www.gnu.org/licenses/gpl.html) |
 | WebGL reef kit (15 low-poly corals, rocks, arch, fans) - **no longer used**: the cartoon foreground was dropped, and the reef is now the procedural coral kit in `main.js` plus the photogrammetry scan | [Polyfork — Coral Reef kit](https://polyfork.dev/kit/coral-reef-a7128a) (e.g. reef-swim-through-arch-648930, encrusted-reef-boulder-972d95, staghorn-coral-422d23) | Polyfork Free — commercial use, attribution not required, no redistribution of raw files (hotlink only) |
@@ -57,6 +59,34 @@ contact), März 3699×2466 (3/4 view breaks the flat-profile law), Karner CC BY 
 (cluttered tank). The single-component cut bakes 101×51 px content — the
 flattest fleet member, honest to the 2010 photograph; the translucent tail over
 dark background reads brownish, which is how the fin actually looks in the ref.
+
+## Flame angelfish source re-adoption (V-42 word 2026-12-01, candidate only)
+
+**Adopted as source:** [Commons: "Flame angelfish (Centropyge loricula).jpg"]
+(https://commons.wikimedia.org/wiki/File:Flame_angelfish_(Centropyge_loricula).jpg) — Andreas März,
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 3699×2466, 2012. Same photographer and same
+licence as the 2010 frame above, so this is a credits-row swap and not a new licence review.
+Provenance verified against the Commons API (title/artist/license/size) AND the staged bytes are
+**byte-identical to the upstream original** (`md5 987f28111b402770789c68ad9632179a`, re-downloaded and
+compared 2026-12-01).
+
+**Why.** FA-V32 asked for a photo with a readable caudal fan. The 2010 cut's fan bakes to an amorphous
+brown mass at sprite scale — the fault that opened FA09. Measured on the sheet the tank actually plays
+(`tools/webgl/pilot/fa42_ab.py`, 12 frames, 105×85 cell): the 2012 cut's fan reads as a ray-striated fan
+on a slender peduncle; fan hue 9°→20.5°, saturation 55%→61%, fan area +2.1%.
+
+**Costs, measured, not hidden.** The 2012 frame is the 3/4 view the 2026-11-19 scouting note rejected
+("breaks the flat-profile law"): fish height grows 52→63 px (**+21.2%**) at the same 99.5 px length, and
+the bars are softer because the subject downscales 31× vs 25×. Two fleet identity laws
+(`pigment_landmarks.py`, `identity_mark_check.py`) now report **SKIP — photo shows no true-black ink**
+for this species, because this individual's bars are maroon rather than true black. Shipped bytes are
+UNCHANGED: no sprite in `images/fish` and no entry in `bake_provenance.json`/the manifest derives from
+this photo. Sheet promotion is a separate open word (VERIFY-43).
+
+**Matte.** Anatomical-mask path again (`cutout_subject.py --poly`), two polygons (body+fins, caudal fan)
+traced on a 100 px overlay grid over the full-resolution frame and iterated against an alpha-over-grey
+render and an alpha-boundary overlay; stored as `flame_angel_maerz2012.polys.json` beside the photo
+(provenance law). Cut 3139×1964, 58% opaque.
 
 ## Spotfin reference lineage (adopted 2026-11-14, v0.25.24)
 

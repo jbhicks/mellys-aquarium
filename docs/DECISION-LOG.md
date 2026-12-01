@@ -7186,3 +7186,60 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   `3c8d3f5` committed both and wired `sim-witness` into `check_all.py`. The standing word
   (this log, earlier today) is still pending a human add-or-delete. The working copies stay
   on disk. `check_all.py` no longer has that stage. A fresh clone does not import them.
+
+## 2026-12-01 — V-41/V-42 verdicts recovered from a cross-slot revert; V-42 EXECUTED and measured at sheet scale; device order widened
+
+- **The recovery (and the lesson).** The human answered VERIFY-41 ("accept the domain") and VERIFY-42
+  ("adopt A — Maerz 2012") in the 06:45 queue walk. Both signatures were written into APPROVALS rows
+  47–48, `tools/review_page.py` and the hub HTML, regenerated, and proven on the served page (0 open
+  items) — but the round ended before the four paths were committed. `2267000` (another slot, 06:56)
+  diffed those paths, found only "the unauthored V-41 / V-42 signature", and **restored all four to
+  HEAD**, so the hub began asking the human to re-decide two verdicts they had already given. Nothing
+  told that session the verdicts were real, because the only surviving record was a dirty diff. Both
+  signatures are restored verbatim here, rows 47/48 re-signed, and **committed in the same round that
+  holds the word**. `coord/INCIDENTS.md` #11 carries the new law: *a verdict is not recorded until it is
+  committed*, and a session that finds a verdict signature it did not author must check the ledger and
+  the journals — and ask, not revert. The law itself was never at risk: `SUNLIT_HEAD_MAX = 120.8`,
+  `EYE_OUT_OF_RANGE` and the OUT-OF-RANGE branch are all still in `eye_readability_probe.py`.
+- **V-42 executed on the human's order, in the fixed order.** Staged bytes →
+  `tools/fish-photo/src/flame_angel_maerz2012.jpg` + `flame_angel_maerz2012.polys.json` (two polygons:
+  body+fins, caudal fan; traced on a 100 px grid and iterated against an alpha-over-grey render and an
+  alpha-boundary overlay) → `cutout_subject.py --poly` cut 3139×1964 / 58 % opaque → `swim.py --frames 12
+  --fill-holes` → `fish_gate` → fleet legend → sheet-scale A/B. Provenance verified two ways: Commons API
+  (title/artist/license 3699×2466 CC BY 2.0 Andreas März) **and** the staged file re-downloaded from
+  upstream and compared — `md5 987f28111b402770789c68ad9632179a`, byte-identical.
+- **The premise I sold the shortlist on does NOT survive the downscale, and the fix still wins.**
+  "Ray energy 5.89 vs 2.39" was measured on the 3699 px photo; the tank plays a 105×85 cell with a ~101 px
+  fish (31× downscale). Re-measured at that scale by `tools/webgl/pilot/fa42_ab.py` (12 frames each,
+  shipped bytes read from `git show HEAD:` so a staged candidate cannot contaminate the control): fan
+  hue 9° → 20.5°, saturation 55 % → 61 %, fan area +2.1 %, and a striation proxy that came out **−8.9 %**.
+  That −8.9 % is the instrument, not the art: the high-pass metric scores the shipped blob's blotch noise
+  as "rays". At 10× the shipped caudal fin is an amorphous brown mass with no fan shape — the exact FA09
+  complaint — while the candidate is a ray-striated fan on a slender peduncle (`shots/FA42/ab_fan.png`).
+  Recorded so no future round re-quotes the raw-photo number as a sheet-scale fact.
+- **Measured costs (why promotion is still the human's word).** fish box 99.5×52 → 99.5×63 = **+21.2 %
+  body height** at unchanged length: this is the 3/4 view the 2026-11-19 scouting note rejected ("breaks
+  the flat-profile law"), now quantified. Bars are softer (31× vs 25× downscale). And `pigment_landmarks`
+  + `identity_mark_check` both report **SKIP — photo shows no true-black ink (floor 40 px)** for this
+  species: this individual's bars are maroon, so the ink-mass guard that caught the spotfin eye-band
+  erasure cannot judge it any more. Gate on the candidate: eyeread PASS, pigment PASS (head-dark keep
+  159 % inside +0.28), facing/gait clean, `sholes` clean **only with `--fill-holes`** (without it:
+  membrane dust ×78). `ship`/`tank` reds are expected for an unpackaged, un-photographed candidate.
+  **No shipped byte moved**: `images/fish/flame_angel_*.png` restored to HEAD bytes
+  (`b5ae0be8…`), `PHOTO_ALIAS` back to `flame_angel_maerz`, provenance/manifest untouched.
+- **Three new human words (2026-12-01 queue walk).** (1) *Flame angel:* "show me in the tank first" —
+  promotion stays open as VERIFY-43 until runtime-frame evidence reaches the hub. (2) *Device:* **"Deploy
+  to the 3820R2 at .244"** — the 3830R "Melly's Roku" is still off-LAN (`.158:8060` → `000`, twice; ECP
+  /24 sweep found exactly `.142` TCL 65S535, `.190` TCL 55S403, `.244` Streaming Stick 4K **3820R2** serial
+  `X02500HY00GW`), so this widens the row-21 standing order to a NEW device rather than a re-addressed
+  lease; executed with `ROKU_IP=192.168.1.244 ROKU_MODEL=3820R2` so the identity guard stays positive.
+  (3) *Housekeeping:* `tools/sim/web/witness.py` **deleted** (ROKU-04 is closed by `identity.py` +
+  `deploy_roku.py --witness`, so the duplicate is dead weight) and `tools/rel02_scenery_spike.py` kept.
+- **Measured this round.** `check_all --full` = **34 PASS / 0 FAIL / 0 N/A** (`fish-gate` 102.9 s,
+  `brs-sim` booted, `package` PASS); `zip_verify_art` 140 art files / 0 mismatch; `tools/package.py`
+  re-run reproduces `dist/aquarium.zip` md5 `5ed73bc52bd159e62d4b8694b136fb5e`, 13,521,834 B,
+  `build_version=45`, no sim entries. Hub: 68 cards, `--check` PASS, served `/verify.html` **0 open
+  items** with both verdict strings present.
+- **Reversal.** Verdicts: revert this commit's APPROVALS/hub hunks. Flame art: nothing to revert (no
+  shipped byte changed); the candidate lives in `tools/fish-photo/out/` + `tools/fish-photo/cut/`, and
+  `tmp/fa_v32/ship_backup/` holds the shipped bytes it was A/B'd against.

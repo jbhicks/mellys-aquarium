@@ -115,3 +115,27 @@ hits friction without adding an entry here has let the strategy rot.
   the same hour: a gate command that cannot even start its interpreter is not a
   "red gate", so an agent must distinguish interpreter failure from test failure
   before it reports a verdict.
+
+## 2026-12-01 — a human verdict left uncommitted was reverted by another slot
+
+- **What happened.** The human answered VERIFY-41 ("accept the domain") and VERIFY-42 ("adopt A") in a
+  queue walk at ~06:45. I wrote both signatures into `docs/APPROVALS.md` rows 47–48, `tools/review_page.py`
+  and the generated hub HTML, regenerated, and proved it on the **served** page (0 open items). The round
+  ended before those four paths were committed.
+- **How it surfaced (measured).** A later `A-grok` commit (`2267000`) diffed the same four paths, found
+  only "the unauthored V-41 / V-42 signature", concluded *"this session did not author those verdicts"* and
+  **restored all four files to HEAD**. `curl :8094/verify.html` then reported `2 open item(s)` — the hub was
+  asking the human to re-decide two verdicts they had already given. Nothing told that session the verdicts
+  were real, because the only record of them was an uncommitted diff.
+- **Why this is a protocol failure, not a bad call.** That session behaved correctly by the letter of the
+  law: an unexplained working-tree diff in a shared tree IS suspect, and history was not rewritten. The
+  fault is mine — verdict state is the one artefact that must never live only in the working tree, because
+  in a two-slot tree it is indistinguishable from another agent's experiment.
+- **Repair.** Both signatures restored verbatim from this session's record, hub regenerated, re-proven on
+  the served page (`ACCEPT THE DOMAIN`, `ADOPT A — Andreas Maerz 2012`, `VERIFY-41/42 CLOSED`, 0 open), and
+  committed **in the same round** they are written.
+- **New law: a verdict is not recorded until it is committed.** Every human word goes into APPROVALS + the
+  hub card + a DECISION-LOG entry, the hub is regenerated and grepped **as served**, and the four paths are
+  committed before the round that received the word ends. A session that finds a dirty verdict signature it
+  did not author must check `docs/APPROVALS.md` history and the journal for the queue-walk record **before**
+  restoring — and if the word is recent and unverified, leave it dirty and ask, rather than revert.
