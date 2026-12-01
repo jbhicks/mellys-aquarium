@@ -7026,3 +7026,31 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Housekeeping:** the child's implementation kept as evidence in gitignored
   `tmp/late-child-frames_law_selftest-dccb19b.py` (5070 bytes) and `live/B` left pointing at its commit; slot B
   tree clean (0 modified). No tracked file of mine was overwritten — `dirty` stayed at the 55 gated F12 files.
+
+## 2026-12-01 — "get everything pushed to github and roku": promotion executed, verdict NOT assumed, deploy blocked by hardware
+
+- **The word and its limit.** The human asked to push everything to GitHub and to the Roku. That is read as
+  the promotion + deploy authorization; it is **not** a VERIFY-40 verdict: no road was named, so the gate law
+  (`pigment_landmarks.TOL_CON`, the landmark pool) is untouched and the yellow_tang landmark red is committed
+  **as recorded**, which is what road (2) of that card says happens ("commits and pushes as it stands with the
+  red recorded"). Row 46 of APPROVALS now carries that distinction on its face, and the hub card says the
+  verdict is still open. Reverting the single promotion commit is the clean unwind.
+- **Corrected my own record before shipping it.** Yesterday's CURRENT-STATE resume block asserted the 55
+  change set contained `dist/aquarium.zip` + `tools/sim/web/aquarium.zip`. Measured: the 55 paths are **48 swim
+  sheets + `manifest` + `source/fish_catalog.brs` + `tools/fish-3d/fish_manifest.json` + 4 gate JSONs**
+  (`facing_calibration`, `eye_readability`, `turn2_art`, `v1_parity`). Both zips are gitignored artifacts and
+  were never in the change set. Fixed in the resume block so the next reader does not go looking for them.
+- **Pre-commit geometry check** (the trap class this whole arc is about): all **48** promoted swim sheets
+  divide by 12, zero exceptions; the 12 cells are byte-exact even-cell copies of the 24-cell sheets, so the
+  diet changed presentation density, not a single pixel of art.
+- **Fleet endpoint flapped mid-round.** Lemonade `.196:13305` answered 200 at 04:16 and is fully dark by the
+  deploy attempt (no ping, port closed). Two bounded lanes had just been dispatched to it (`explore` @ Qwen3.8-27B:
+  inventory of the last 7 files holding `// 24`; `strix-worker` @ Qwen3.6-35B: `tools/sim/web/witness.py`, the
+  stale-sim-zip witness). Neither produced a byte in the tree (still exactly 55 paths, no `witness.py`), so
+  nothing from them is in this push — and that is the point of the fence: an endpoint dying mid-lane cannot
+  contaminate a promotion.
+- **Deploy blocked at the device, measured not assumed:** `192.168.1.158` shows **`ip neigh ... FAILED`** (no
+  ARP entry at all), `:8060` and `:8087` both unreachable, while the router itself answers. So the stick is off
+  the network, not merely refusing HTTP — the install cannot be issued from here, and per the runbook the
+  device must not be power-cycled over the network. GitHub side is complete; the Roku side needs the stick
+  awake.

@@ -6,8 +6,9 @@
 ## ▶ RESUMED 2026-11-30 (orchestrator A duty, post power cycle)
 
 - **Boot check passed**: `main` was at `6fc80c3` + pushed, `git status --short | wc -l` = **55**, which IS
-  the gated F12 promotion (48 12-cell sheets, `fishFrames()` 24→12, `build_version=45`, rebuilt
-  13.3 MB zip, byte-derived tables). Still uncommitted ON PURPOSE: no **VERIFY-40** word yet.
+  the gated F12 promotion = 48 12-cell sheets + `manifest` (build 45) + `source/fish_catalog.brs`
+  (`fishFrames()` 24→12) + `fish_manifest.json` + 4 gate JSONs. **The two `aquarium.zip` files are NOT in
+  that count — they are gitignored artifacts** (this corrects what an earlier revision of this block said).
 - **Round 3 committed** (`9fb3971`): the last five literal-24 sites were functional and in the
   bake/promotion path (`bake_contract`, `promote`, `turn2_bake`, two probes); `test_bake_contract`
   rewritten + wired; NEW `frames_law_selftest.py` wired (quick suite 21/21, negative control
