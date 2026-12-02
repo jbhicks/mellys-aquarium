@@ -83,6 +83,12 @@ def main():
         d.text((6, y + BOX // 2 - 8), stem.replace('_', ' '), fill=(210, 225, 240), font=font)
     canvas.save(OUT)
     print('wrote', OUT, len(sp), 'species rows')
+    # The legend is a LAW, and on 2026-12-02 the law was found to have no teeth: 49 shipped
+    # sheets were promoted 19 h after the last legend and every gate stayed green. So building
+    # the legend also records WHICH bytes it drew (legend_gate.py), and that gate fails the
+    # suite when shipped sheets are no longer the ones the fleet was reviewed as.
+    import legend_gate
+    print(legend_gate.write_attestation(OUT))
 
 
 if __name__ == '__main__':

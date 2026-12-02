@@ -76,6 +76,9 @@ The revndk arc stays closed (clean-room only).
   orientation, material, shader, or sheet change, generate a labeled contact
   sheet with one representative cruise frame per catalog species plus the
   cleaner, taken from the actual current production bytes (never AI-redrawn).
+  Measured check since 2026-12-02: `pilot/legend_gate.py` (suite stage `legend`)
+  content-attests the roster sheets a legend build drew, so shipping sheets the
+  fleet was never reviewed as now reddens `check_all`.
   Use the same frame/phase, neutral background, consistent aspect-preserving
   display boxes, and accurate labels. Compare against source photos and the
   previous legend: `_r` must face right, cruise fish must not carry unintended

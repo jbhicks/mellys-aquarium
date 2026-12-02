@@ -12,7 +12,8 @@ found and worked the unblocked lane instead of idling on V-44.
 
 **Gates:** `check_all --full` on `9af887b` = **PASS 34 / FAIL 0 / N-A 0** (fish-gate 151.3 s,
 asset-manifest PASS, brs-sim PASS). The 32/0 figure in the snapshot below predates two
-stages landing in the suite; 34 is the current count.
+stages landing in the suite; 34 was the count then. After LEGEND-GATE-1 (below) the suite is
+**35 stages, PASS 35 / FAIL 0 / N-A 0** measured with the new blocking `legend` stage in it.
 
 **Open human verdicts (1):** **VERIFY-44** eye-law diagnosis
 (<http://192.168.1.49:8094/#eye-anchor-44>). V-41, V-42 and V-43 are signed, recorded and
@@ -35,12 +36,20 @@ faces right, identity marks and pigments read, no clipping/hole/transparency fai
 promotion's *own* claim was tested against git rather than trusted — **48/48 sheets byte-exact
 lineage, `promoted cell k == pre-promotion cell 2k`, both facings, whole roster**, so
 lossless-selection holds and the legend's facing proof is inherited from a fact.
-`fleet_gait_strips.py` was born for the motion half (the still is necessary, not sufficient);
-its fleet run is dispatched to the re-armed clerk lane.
+`fleet_gait_strips.py` was born for the motion half (the still is necessary, not sufficient):
+**24 species, 24 loops, 0 flagged, 0 missing**, least-opaque cell 0.46–0.57 of area fleet-wide, so
+the "one blank cell = 1/12 of the loop" on-device flicker mode is ruled out by measurement. Then
+the owed autonomous call was **taken**: the legend law got a blocking suite stage
+(`pilot/legend_gate.py`, content-hash attestation, not mtime) and replaying it against the real
+incident yields **49 failures** where the suite of the day said 0.
 
-**Fleet endpoints:** Lemonade (z13-lappy) is back, so the two-model child tier is live again;
-`lemonade/Qwen3.6-35B-A3B-GGUF` is the clerk target (Qwen3.8-27B still cannot host a sub-agent
-loop — forced `tool_choice` is refused, measured 2026-12-01).
+**Fleet endpoints:** Lemonade is *half* back. `lemond` answers on this host at loopback `:13305`
+but has **no models** (`lemonade list` = "No local models downloaded", `/api/v1/models` = `[]`),
+and the configured target `192.168.1.196:13305` (z13-lappy, ARP-reachable at its recorded MAC)
+**refuses** connections. The dispatched clerk run died on `ETIMEDOUT`; the fleet work above ran
+locally instead and is complete. No provider config edited — pointing it at a model-less endpoint
+would just move the failure. `lemonade/Qwen3.6-35B-A3B-GGUF` remains the clerk tier when an
+endpoint has a model (Qwen3.8-27B cannot host a sub-agent loop — forced `tool_choice` refused).
 
 **Device:** still **undeployed**, and this one is genuinely human-blocked — all three online
 Rokus report `developer-enabled=false` and refuse `:80`. Waiting on dev mode + the new `.244`

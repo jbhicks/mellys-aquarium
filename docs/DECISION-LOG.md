@@ -7443,3 +7443,32 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   move the failure, and a multi-GB pull on the human's box is their call.
 - **Why the round moved at all:** the previous turn ended by waiting on V-44, which the
   gate-never-pauses law does not permit. This round is the correction.
+
+## 2026-12-02 — LEGEND-GATE-1: the fleet legend law got a check (`legend` stage); owed call taken
+
+- **The call named but not taken yesterday is taken today.** The legend gap (48 shipped sheets
+  promoted ~19 h after the last fleet legend, suite green the whole time) was a law with no
+  mechanism. Adding a check is not a gate *lowering*, so it is inside orchestrator remit; it was
+  left hanging only because V-44 was open. It is now a blocking QUICK stage in `check_all`.
+- **Content hashes, never mtimes.** `pilot/legend_gate.py` attests the SHA-256 of every roster
+  sheet the legend drew (`pilot/fixtures/legend_attestation.json`, tracked, 48 sheets) plus the
+  runtime cell law it was composed under; the gate re-derives the roster through the ONE law
+  (`fleet_legend_sheets.stems()` ← `fishCatalog`) and re-hashes the shipped bytes. An mtime rule
+  would have been worthless here: worktrees contain only tracked files and slot bootstraps `cp -a`
+  artifacts, so mtimes do not mean anything in the trees that need judging.
+- **Any cell change invalidates a sheet**, so this bites on every promotion touching
+  legend-relevant art, including a single-cell re-bake that a still legend would not show.
+- **Replay-proven against the real incident** (stronger than a synthetic control): attest the
+  bytes as of `bdfdf69^` and diff them against the post-promotion tree → **49 failures**: 48
+  sheets convicted by byte change + the 24→12 cell-law change. The suite of that day reported
+  PASS 34 / FAIL 0. `fleet_legend_sheets.py` writes the attestation as part of building the
+  legend, so the artifact and its hash set cannot drift apart.
+- **Teeth both ways:** `--selftest` = 6/6 (clean attestation passes; a re-baked sheet, an
+  unattested new roster sheet, a removed roster sheet, a wrong cell law and an old schema are
+  each named and convicted). `--suite` runs the controls first, then the live verdict, so a
+  suite PASS means both. Current tree: `LEGEND CURRENT - 48 roster sheets, cell law 12,
+  phase 0.25`.
+- **Honest limits, recorded:** the gate proves *which bytes were composed into a fleet legend*;
+  it cannot prove the legend was *looked at*, and it is not a human sign-off (verdicts stay
+  VERIFY items). Out-of-catalog sheets in `images/fish` (140 pngs, 48 roster) are reported as
+  out of scope, not silently passed.

@@ -57,6 +57,12 @@ QUICK = [
     # --report for the blocking verdict (pilot/GATES.md context).
     ("snout-profile", [PY, "tools/webgl/pilot/snout_profile_gate.py", "--report"], 300),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
+    # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
+    # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was
+    # 34/0. Content-hash attestation (not mtime), so it bites in every clone and worktree.
+    # --suite = negative controls first (a stale/added/removed sheet, wrong cell law, old
+    # schema), then the live verdict on this tree's bytes.
+    ("legend", [PY, "tools/webgl/pilot/legend_gate.py", "--suite"], 120),
     # LIB-01 / ROKU-03: Whole-channel RAM budget audit and selftest (positive + negative control)
     ("ram-budget", [PY, "tools/webgl/pilot/ram_budget_audit.py", "--selftest"], 120),
     # LIB-01: Master species library manifest builder and selftest (positive + negative controls)
