@@ -1217,6 +1217,7 @@ sub initScenery(ctx as object)
             if item = invalid then
                 item = {
                     name: key, file: sp.file, frames: sp.frames, fw: sp.frame_w, fh: sp.frame_h,
+                    fps: swayItemFps(sp, 0.0), pp: invalid, fpsScale: 1.0,
                     tintKey: "sprite_" + ins.slot, z: zs[ins.slot],
                     insts: [], bm: invalid, regs: [], light: -1, bytes: 0
                 }
@@ -1252,14 +1253,14 @@ sub initScenery(ctx as object)
         if sw.fps <> invalid then ctx.swayFps = sw.fps
         if sw.mode = "loop" then loopMode = true
     end if
-    for i = 0 to nf - 1
-        ctx.swayPP.push(i)
+    ctx.swayPP = buildSwayPP(nf, loopMode)
+    for each item in ctx.sceneItems
+        if item.frames > 1 then
+            item.pp = buildSwayPP(item.frames, loopMode)
+            if item.fps = invalid or item.fps <= 0.0 then item.fps = ctx.swayFps
+            if ctx.swayFps > 0.0 then item.fpsScale = item.fps / ctx.swayFps
+        end if
     end for
-    if not loopMode then
-        for i = nf - 2 to 1 step -1
-            ctx.swayPP.push(i)
-        end for
-    end if
     initCaustics(ctx)
     initFishShadows(ctx)
     initShafts(ctx)
@@ -1514,9 +1515,8 @@ end function
 ' instance without a manifest rate/phase produces the exact legacy frame
 ' sequence; only configured instances drift apart, slowly (0.92-1.08 = <±8%).
 sub updateScenery(ctx as object, nowS as float)
-    pp = ctx.swayPP
-    n = pp.count()
-    if n = 0 then return
+    ppDef = ctx.swayPP
+    if ppDef = invalid then ppDef = []
     if ctx.swayLastS = invalid then ctx.swayLastS = nowS
     dt = nowS - ctx.swayLastS
     if dt < 0.0 or dt > 0.5 then dt = 0.016
@@ -1525,17 +1525,24 @@ sub updateScenery(ctx as object, nowS as float)
     ' Organic reef swell: modulate sway playback with slow shared surge (forward-only)
     surge = 1.0 + 0.16 * Sin(nowS * 0.42)
     ctx.swayPhase = ctx.swayPhase + dt * ctx.swayFps * surge
-    tt = ctx.swayPhase
+    baseT = ctx.swayPhase
     for each item in ctx.sceneItems
         if item.frames > 1 and item.regs.count() > 0 then
-            for each inst in item.insts
-                idx = (int(tt * inst.rate + inst.ph) + inst.offset) mod n
-                fi = pp[idx]
-                if fi <> inst.frame then
-                    inst.frame = fi
-                    inst.sprite.SetRegion(item.regs[fi])
-                end if
-            end for
+            pp = item.pp
+            if pp = invalid then pp = ppDef
+            n = pp.count()
+            if n > 0 then
+                tt = baseT
+                if item.fpsScale <> invalid and item.fpsScale <> 1.0 then tt = baseT * item.fpsScale
+                for each inst in item.insts
+                    idx = (int(tt * inst.rate + inst.ph) + inst.offset) mod n
+                    fi = pp[idx]
+                    if fi <> inst.frame then
+                        inst.frame = fi
+                        inst.sprite.SetRegion(item.regs[fi])
+                    end if
+                end for
+            end if
         end if
     end for
 end sub

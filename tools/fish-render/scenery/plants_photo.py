@@ -52,8 +52,17 @@ def _surge(ph):
     v = np.sin(ph) + 0.35 * np.sin(2 * ph + 0.9) + 0.08 * np.sin(3 * ph + 2.1)
     return v / 1.25
 
-def sway_frames(pm, base, nfr=12, amp=0.12, lag=1.1, colvar=0.35, pow_=1.7, pad=None, seed=0, pulse=0.0):
-    """Warp premultiplied RGBA into nfr frames. amp: tip displacement as a fraction of height."""
+
+def _surge_smooth(ph):
+    """REEF-08 smooth asymmetric surge: lowers peak/mean velocity 2.49x -> 1.91x
+    while preserving subtle shoreward asymmetry (avoids 1-frame tip teleports)."""
+    v = np.sin(ph) + 0.14 * np.sin(2 * ph + 0.7)
+    return v / 1.08
+
+
+def sway_frames(pm, base, nfr=12, amp=0.12, lag=1.1, colvar=0.35, pow_=1.7, pad=None, seed=0, pulse=0.0, surge_mode='legacy'):
+    """Warp premultiplied RGBA into nfr frames. amp: tip displacement as a fraction of height.
+    surge_mode: 'legacy' (default, bit-identical), 'smooth' (REEF-08 2-harmonic), or 'sine'."""
     h, w = pm.shape[:2]; bx, by = base
     Ht = by + 1
     padx = int(np.ceil(amp * Ht * 1.15)) + 2 if pad is None else pad
@@ -64,11 +73,12 @@ def sway_frames(pm, base, nfr=12, amp=0.12, lag=1.1, colvar=0.35, pow_=1.7, pad=
     hh = np.clip((by + 1 - Y) / Ht, 0, 1)                      # 0 at base, 1 at top
     rnd = np.random.default_rng(seed)
     cph = ndimage.gaussian_filter1d(rnd.normal(0, 1, W2), max(2, w / 14)) ; cph = cph / (np.abs(cph).max() + 1e-6)
+    surge_fn = _surge_smooth if surge_mode == 'smooth' else (np.sin if surge_mode == 'sine' else _surge)
     frames = []
     for i in range(nfr):
         ph = 2 * np.pi * i / nfr
         phase = ph - lag * hh - colvar * cph[None, :] * hh
-        dx = amp * Ht * hh ** pow_ * _surge(phase)
+        dx = amp * Ht * hh ** pow_ * surge_fn(phase)
         dy = -(dx ** 2) / (2.2 * Ht) * hh                          # arc length: bending tips dip
         sx = X - dx; sy = Y - dy
         if pulse:                                                  # anemone: crowns breathe slightly

@@ -109,7 +109,21 @@ the implemented floor — `pitchbank_film.py` scores true-area bands + the
 separation-channel bank law through `posture_bars.py`'s own functions, roll sign
 from the 3D `dorsal_deg_from_up` probe. On current bytes the yellow film GATES
 PASS and achilles passes all 11 rungs; the copied-sign and 11% dorsal-erase
-forgeries still FAIL. The pick itself remains open.
+forgeries still FAIL. **VERDICT SIGNED 2026-11-26 (`VERIFY-18`, `DECISION-LOG.md` L5763):**
+`adopt bars, drop ±16, keep ±31` — fleet ±31° bank art filming/promotion remains
+human-gated. **ROKU RUNTIME CLAUSE 5 + POSE HYGIENE LANDED 2026-12-02 (`source/fish_behavior.brs`):**
+`turn2ArcParams(f, m2, spd0)` now drives `startTurn2` duration and mid-arc speed
+dip from behavior state and approach speed while preserving the cruise baseline
+(measured under `brs-node` in `tools/sim/fish_motion_laws.py`: `yellow_tang`
+cruise `0.80 s`, flee `0.488 s`, dash `0.446 s`, hover/graze `1.066 s`,
+`stripebelly_puffer` cruise `1.25 s`, clamped `[0.36, 1.60] s`; `turn2_pacing_check.py --seconds 120`
+PASS: 20/20 completed extended arcs across 58 sampled fish and 9,947 sampler
+lines, 0 exit/pacing violations). Also fixed three runtime pose-state defects
+(all proven red-before-green in `tools/sim/fish_motion_laws.py`, 4/10 → 10/10 PASS):
+(1) `updatePitchPose` 8°↔15° rung hysteresis deadband (`13.5°..16.5°`, 0 chatter
+across 10-step sweeps), (2) clearing stale `f.pitch` on facing flip / `pyaw`
+engage plus `f.frame = fk` cache-hit guard and `pyaw` release on `f.resting`,
+and (3) clearing leaked `f.grazeT` when grazing is interrupted via `endTask`.
 
 ### Viewer story
 
@@ -213,7 +227,13 @@ measured default is close-5 / defer-6 — the story itself calls the current 24f
 cruise base reasonable.
 Remaining: swim↔turn phase snap (measured, HELD),
 fin/trunk articulation separation and gait families (art/rig work — own plan
-gate). DECISION-LOG 2026-11-21.
+gate). DECISION-LOG 2026-11-21. **2026-12-02 runtime cadence hygiene & law test:**
+fixed leaked `f.grazeT` after interrupted grazing (previously left a scared
+grazer stuck at `0.55×` tail cadence in `updateTailCadence`), and locked
+`updateTailCadence` effort ratios (`cruise 1.00×`, `dash 1.65×`, `fear 1.55×`,
+`glide 0.82×`, `rest/graze/clean 0.55×`, monotonic floor `>= 0.15`, measured min
+`0.34`) under `brs-node` in `tools/sim/fish_motion_laws.py` (`FM03-CADENCE`,
+`FM02-GRAZE-ABORT`).
 
 ### Viewer story
 
@@ -283,8 +303,15 @@ species movement remains distinguishable at normal display size.
 
 ## FISH-MOVE-04 — Continuous pseudo-depth and foreground passes
 
-**Priority/status:** M3 / Blocked until the pose and runtime prototypes establish
-art switching, memory cost, and hysteresis.
+**Priority/status:** M3 / Blocked on native foreground-tier hero art (clause 4
+forbids upscaling near art) and overscanned scenery for synchronized camera
+drift (clause 5). **Established prerequisites (as of 2026-12-02):** discrete
+3-tier depth buckets (`near`/`mid`/`far`) with ROKU-06 depth tints, F12 memory
+headroom (`fishFrames()=12`, 40 MiB cap / 37 MiB multi-retire), and midpoint-`turn2`
+3-layer reef weaving (`weaveTo` preserving `animPh`, hardened 2026-12-02 in
+`source/fish_behavior.brs` to sync `bandT`/`bandB`/`ty`/`yBot` with live
+`mid_reef` and guard low-y teleports; locked by `tools/sim/fish_motion_laws.py`
+`FM08-WEAVE-CAP`).
 
 ### Implementation shape
 
@@ -588,7 +615,7 @@ head/tail lead at Roku display scale, with no rigid-card silhouette.
 
 ## FISH-MOVE-07 — Eliminate jagged/pixelly diagonal poses (`SetScaleMode(1)` bilinear pitch + `pyawPose` climb decoupling)
 
-**Priority/status:** **P0 (M1) / SHIPPED IN v0.25.43 2026-11-28 (deployed + console-witnessed; human eye-verify open as V-29).**
+**Priority/status:** **P0 (M1) / DONE — SHIPPED IN v0.25.43 2026-11-28 (`fff7dc6`), human-signed `VERIFY-29 WITNESSED OK` 2026-11-29 (`DECISION-LOG.md` L6625); automated `brs-node` regression laws & pitch/pyaw edge-case fixes added 2026-12-02 (`tools/sim/fish_motion_laws.py`: `FM07-SRC`, `FM07-PYAW-DECPL`, `FM02-PITCH-HYST`, `FM02-TURN-PITCH`, `FM02-GRAZE-ABORT` — 10/10 PASS).**
 
 ### Viewer story
 
@@ -631,7 +658,7 @@ None — zero new PNG bytes, zero extra VRAM, pure BrightScript `ifRegion` filte
 
 ## FISH-MOVE-08 — Far-fish occlusion ceiling above the mid reef
 
-**Priority/status:** **P1 / SHIPPED IN v0.25.43 2026-11-28 (deployed + console-witnessed; human eye-verify open as V-29).**
+**Priority/status:** **P1 / DONE — SHIPPED IN v0.25.43 2026-11-28 (`2cbba65`), human-signed `VERIFY-29 WITNESSED OK` 2026-11-29 (`DECISION-LOG.md` L6625); 2026-12-02 extended cap to `stepTurn2` far-weave (`farReefCapY`) + added automated `brs-node` regression laws (`tools/sim/fish_motion_laws.py`: `FM08-SPAWN-CAP` 23/23 catalog species vs live `mid_reef.y=424`, `FM08-WEAVE-CAP` + `hideSteer` z=13 preservation — 10/10 PASS).**
 
 ### Viewer story
 
@@ -677,6 +704,16 @@ bandB = min(bandB, cap)
   never lift `bandB` back through the ceiling.
 - `hideSteer` and all z 13 hide-task behavior are untouched — deliberate
   hiding behind the reef still works.
+- **2026-12-02 weave-path closure (`source/fish_behavior.brs`):** `stepTurn2`
+  mid→far reef weaving (`b=1 → b=2`) previously used a hardcoded
+  `ctx.H * 0.62 - f.h * 0.5` guard (putting the belly ~44 px behind `mid_reef`
+  at 720p) and left `f.bandB`/`f.ty` at mid-bucket values. Added `farReefCapY(ctx, h)`
+  reading live `mid_reef.insts[0].y` (`reefTop - h + sc * 2`), gated `b=1→b=2`
+  weave initiation in `startTurn2` (`f.y <= farCap + h * 0.5`, eliminating low-y
+  teleports — measured 32/200 before → 0/200 after), synced `f.bandB`/`f.bandT`/
+  `f.ty`/`f.y`/`f.yBot` on weave to `b=2`, and restored the mid band on `b=2→b=1`.
+  Locked in `tools/sim/fish_motion_laws.py` (`FM08-SPAWN-CAP`: 23/23 catalog
+  species, `viol=0`, `maxOver=0`; `FM08-WEAVE-CAP`: PASS).
 
 ### Acceptance
 

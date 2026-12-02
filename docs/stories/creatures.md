@@ -6,13 +6,14 @@ close a feature checkbox.
 
 ## LIFE-01 — Garden-eel colony without ground-plate artifacts
 
-**Priority/status:** M3 / Art lane PROMOTED 2026-11-21: PD lateral cut out,
-lofted, filmed (peek/sway/retract/hidden) and gated to
-`images/creatures/garden_eel_{r,l}.png` + contract row 71x206 (DECISION-LOG
-2026-11-21). **Display-size verdict CLOSED 2026-11-22 (human batch: ACCEPT,
-APPROVALS row 11).** Remaining: substrate/burrow-contact clause (REEF-07
-browser re-capture, human — deferred 11-22) + the runtime row;
-`creaturesEnabled()` stays false until both land.
+**Priority/status:** M3 / **Parked by human verdict** — code & burrow-mark runtime
+shipped parked in v0.25.39 (`creaturesEnabled()` false); **`VERIFY-17` signed 2026-11-26
+("keep parked", `55e9c9d`, `APPROVALS` row 25)** and **`VERIFY-26` (round-2 direct-2D PD
+eel candidate) rejected 2026-11-27 (`4920053`)**. No runtime enablement is queued; parked
+state is enforced by `tools/creature_gate.py` in `check_all.py`.
+*(Historical trail: art lane promoted 2026-11-21 to `images/creatures/garden_eel_{r,l}.png`
+71×206; display-size verdict closed 2026-11-22 `APPROVALS` row 11; substrate promoted
+2026-11-24 `VERIFY-10` / deployed v0.25.35 `VERIFY-12`.)*
 > **RUNTIME ROW RE-DISPATCHED 2026-11-23:** LIFE-RUNTIME-PARK passed its plan
 > gate 2026-11-22 (DECISION-LOG: 7 rulings — generated `images/creatures/
 > manifest.json` placement via new `creature_anchors.py` importing (never
@@ -40,12 +41,13 @@ browser re-capture, human — deferred 11-22) + the runtime row;
 > both judge code, not comments. Shared art set 682 KiB → 457 KiB, read off the
 > runtime's own boot line.
 >
-> **PROMO SLICE + FLAG WORD 2026-11-25:** the burrow mark (plan option (i)) is
-> implemented in the flag-gated spawn path, with the cell row *corrected away*
-> from the plan's recommendation — the big cell cannot fit the colony's own 162 px
-> burrow spacing and merges into a dark band (DECISION-LOG 2026-11-25). Marking
-> `creaturesEnabled()` true is still a human word: **VERIFY-17**, evidence in
-> `tools/webgl/shots/LIFE01/`.
+> **PROMO SLICE + VERDICTS CLOSED (2026-11-25 – 2026-11-27):** the burrow mark (plan
+> option (i)) shipped parked in v0.25.39 on the small cell (the big cell could not fit
+> the 162 px burrow spacing; DECISION-LOG 2026-11-25, evidence `tools/webgl/shots/LIFE01/`).
+> **`VERIFY-17` signed 2026-11-26 (`55e9c9d`, `APPROVALS` row 25):** human ruled
+> **"keep parked"** — `creaturesEnabled()` stays `false` (guarded by `tools/creature_gate.py`).
+> **`VERIFY-26` rejected 2026-11-27 (`4920053`):** round-2 direct-2D PD-pigment eel
+> candidate shelved; garden eels stay parked with no runtime promotion scheduled.
 SOURCE INTAKE 2026-11-20: two CC BY 2.0 *H. hassi* refs adopted into
 `tools/creatures-photo/ref/` (pigment law + colony-behavior law, grades
 measured, CREDITS written). Blocker narrowed to: one clean bake-safe LATERAL
@@ -79,8 +81,9 @@ Roku display size before the feature is enabled.
 
 ## LIFE-02 — Moray, crab, and other bottom-life candidates
 
-**Priority/status:** M2 / moray art **ACCEPTED 2026-11-22 (human batch,
-APPROVALS row 14)** — SPLIT 2026-11-22 by plan gate: **LIFE-RUNTIME-PARK**
+**Priority/status:** M2 / **Rejected & parked (2026-11-28, `V-27` reject; crab blocked at
+source)** — moray art was **ACCEPTED 2026-11-22 (human batch,
+APPROVALS row 14)** and split by plan gate into **LIFE-RUNTIME-PARK**
 (code + gates, eel-only data; re-dispatched 2026-11-23 as BOARD row K after the
 crash audit proved the 11-22 lane landed zero bytes) then **LIFE-RUNTIME-PROMO**
 (moray bytes + catalog row + manifest_build prose together, gated on the

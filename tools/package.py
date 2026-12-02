@@ -154,12 +154,12 @@ def _store_release_mode_patch(data):
 
 
 def _store_manifest_patch(data):
-    """Drop supports_input_launch from the Store zip only. title= stays:
-    dashboard Static Analysis has not been run, so Requirement 4.5 is still
-    an open question for that key."""
+    """Strip channel-only manifest keys from the Store zip (Roku Static Analysis
+    Requirement 4.5): standalone screensavers must declare screensaver_title=
+    and omit both title= and supports_input_launch=. Dev root manifest keeps them."""
     kept = []
     for line in data.decode("utf-8").splitlines():
-        if line.startswith("supports_input_launch="):
+        if line.startswith("supports_input_launch=") or line.startswith("title="):
             continue
         kept.append(line)
     out = "\n".join(kept)
@@ -372,8 +372,15 @@ def selftest_store(run_boot=False):
             man_keys[k] = v
     if "supports_input_launch" in man_keys:
         errs.append("Store manifest still contains supports_input_launch")
-    if "title" not in man_keys or "screensaver_title" not in man_keys:
-        errs.append("Store manifest lost title or screensaver_title")
+    if "title" in man_keys:
+        errs.append("Store manifest still contains title= (violates Roku Static Analysis Req 4.5)")
+    if "screensaver_title" not in man_keys:
+        errs.append("Store manifest lost screensaver_title")
+    if man_keys.get("screensaver_private") != "0":
+        errs.append("Store manifest screensaver_private=%r (expected '0')" % man_keys.get("screensaver_private"))
+    for req_arc in ("components/SettingsScene.xml", "components/SettingsScene.brs", "source/lib_sha256.brs"):
+        if req_arc not in names:
+            errs.append("Store archive missing required release file: %s" % req_arc)
     if "return true" not in rel or "return false" in rel:
         errs.append("Store releaseMode() was not flipped off the dev return")
     dev_rel = open(os.path.join(ROOT, "source", "release_mode.brs"), encoding="utf-8").read()

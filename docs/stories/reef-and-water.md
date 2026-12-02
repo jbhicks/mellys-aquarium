@@ -527,6 +527,28 @@ under the surrounding sand) sit outside every law on record. Ruling asked: inten
 openings, or fix the contact-shadow floor. Evidence
 `tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`, DECISION-LOG 2026-11-24.
 
+**Option A baseline re-measurement (2026-12-02, `tools/webgl/pilot/reefbase_void_recheck.py`, `--selftest` 4/4 PASS):**
+Option A `images/scenery/` (`bdb7035`, 2026-11-27) replaced all 5 `v0.25.35` layers
+after `VERIFY-16` was measured on `114750b` (`reef_base` `553 px / 0.17% < 25`).
+On current Option A shipped bytes:
+- **Open middle sand corridor** (`open_sand_center x=360..908, y=532..720`, `full_day`):
+  `138 px (0.13%) < luma 25`, `0 void / 5 soft` — middle sand is clean.
+- **Composited `reef_base` (`y=424..680`)**: `bg_sand_mid_static` (no fg) has
+  `23,386 px (7.14%) < 25` across 25 blobs (`16 void / 9 soft`; top 3 voids:
+  `82.0%` `sand_floor` `(306,614)..(350,652)` area `562` mean `17.3` drop `69.0%`,
+  `80.2%` `mid_reef` `(127,610)..(166,662)` area `897` mean `13.9` drop `82.0%`,
+  `79.5%` `bg_reef` `(103,426)..(212,464)` area `1600` mean `16.0` drop `78.2%`);
+  `full_day` (with caustics + fg) has `35,141 px (10.72%) < 25` across 31 blobs
+  (`23 void / 8 soft`; top 3 voids: `97.7%` `fg_left` `(234,652)..(281,677)` mean
+  `3.0` drop `90.8%`, `97.3%` `fg_right` `(1156,651)..(1236,677)` mean `6.8` drop
+  `84.4%`, `93.6%` `fg_left` `(111,610)..(212,677)` mean `7.7` drop `83.8%`).
+- **Per-layer opaque (`alpha > 128`) `< luma 25`**: `bg_reef` `8.49%`
+  (`30,596/360,393`), `mid_reef` `12.04%` (`9,918/82,393`), `sand_floor` `1.95%`
+  (`4,191/215,040`), `fg_left` `40.36%` (`17,379/43,055`), `fg_right` `22.04%`
+  (`12,477/56,611`).
+Crushed `< luma 25` pockets sit in the Option A flank overhangs/crevices rather
+than the open sand floor; any art/shadow-floor lift stays human-gated.
+
 Original measured levers, in priority order:
 
 1. **Contact grounding audit** — the C3 law proves footprints exist in the
@@ -849,7 +871,16 @@ into two vent plumes, marine snow given per-particle sizes; standing rig
 instrument `pilot/reef04_particles_audit.js` — ALL LAWS PASS. **MARINE-SNOW
 ROKU CLAUSE CANDIDATE 2026-11-29** (V-31, un-deployed): channel speck kit now
 3 sizes/level with depth-fade alphas and layer-scaled speeds; harness
-`tools/sim/ms01_snow_law.py` (`MS01-LAW PASS`), check_all 19/0. The row-476
+`tools/sim/ms01_snow_law.py` (`MS01-LAW PASS`), check_all 19/0. **MS-01
+TIER/NIGHT-SHIMMER BUG FIXED 2026-12-02 (`source/environment.brs`):**
+`syncPlanktonDepthTiers()` and `updateCaustics()` night shimmer still indexed
+the legacy 2-region `ctx.speckDim[0]/[1]` layout after MS-01 expanded the kit
+to 6 regions (`si * 2 + tint`), collapsing foreground Tier-2 motes (z=45) and
+night mid/near motes down to the smallest `si=0` speck and clobbering active
+`p.bright` twinkles. Fixed via `planktonRegionIdx(si, tint, nRegs)` aligning
+`p.si` per tier (`0/1/2`) and preserving `p.bright` in tier sync and night
+shimmer; proven red-before-green under `brs-node` (`tools/sim/environment_laws.py`
+E1–E4 PASS). The row-476
 tone line is the INTENTIONAL fogged-ridge silhouette (law #2; toggle +
 projection + profile receipts). DECISION-LOG 2026-11-20. **STUDIO PALETTE
 APPLIED + WITNESSED 2026-11-24 (`VERIFY-09`, `6ac04a4` + `b69ffb8`):** warm sand
@@ -1083,25 +1114,113 @@ simply not registering it in `loadReef` — no production code exists yet.
 
 ## REEF-08 — Plant and foliage motion quality
 
-**Priority/status:** M3 / New — Ready for diagnosis (raised 2026-11-28).
+**Priority/status:** M3 / **Diagnosed + runtime/tooling unlocked 2026-12-02**;
+art/sheet re-bake + Option-A placement refresh remain **human art-promotion gated**
+(raised 2026-11-28).
 
 **Report (human):** foliage/plants currently look bad and the motion is very
 low-framerate.
 
 **Existing fact:** plant (sway-sheet) motion runs on a global 16-frame /
 4.8 fps clock (`images/scenery/manifest.json` `sway`, consumed by
-`swayFps()`/`drawSway()` in `source/main.brs`), with optional per-instance
-`rate`/`phase` (v0.25.19). This lane must first measure whether that clock is
-still the bottleneck or whether art/composite quality is the primary defect.
+`swayFps()`/`updateScenery()` in `source/main.brs`), with optional per-instance
+`rate`/`phase` (v0.25.19).
+
+### Measured Diagnosis (2026-12-02, `tools/fish-render/scenery/plant_motion_probe.py`)
+
+Both motion strobe **and** Option-A compositing defects are confirmed on the
+actual shipped `images/scenery/` bytes (decoded plant RAM = **2,560,192 B = 2.44 MiB**,
+`2/8` probe laws pass):
+
+| Sheet | Cell × frames | Playback / hold | Tip span | Max single-step jump | Worst step | Max sil. churn | Base drift | Edge/core halo |
+|---|---|---|---|---|---|---|---|---|
+| `seagrass` | 114×91 × 16 | 4.8 fps / 208 ms | 25.55 px | **9.75 px** (38.2%) | `f01→f02` | **42.4%** | 0.49 px | 1.05× |
+| `limu_a` | 118×151 × 16 | 4.8 fps / 208 ms | 32.31 px | **11.51 px** (35.6%) | `f01→f02` | **44.1%** | 0.99 px | **1.23×** |
+| `limu_b` | 80×101 × 16 | 4.8 fps / 208 ms | 22.24 px | **6.80 px** (30.6%) | `f01→f02` | **39.6%** | 0.67 px | **1.19×** |
+| `anemone` | 91×41 × 16 | 4.8 fps / 208 ms | 5.08 px | 1.58 px (31.1%) | `f00→f01` | 15.6% | 0.07 px | 0.97× |
+
+1. **Primary motion defect — 4.8 fps hold (12.5 display frames @ 60 Hz) + spiky
+   3-harmonic `_surge` (`peak/mean velocity = 2.49×`, `max|ds/dph| = 1.421`):**
+   during `f01→f02`, tips jump **9.75–11.51 px** in a single 208 ms snap (3–5×
+   seagrass blade width, flipping 40–44% of the silhouette in one tick) while
+   adjacent fish/bubbles glide at 60 fps. `limu_a` moves **21.18 px (65.5% of
+   its entire swing)** across just two ticks (`f01→f03`).
+2. **Runtime sub-frame interpolation test (0 extra RAM) — rejected by eye:**
+   symmetric half-step 12-band horizontal `roRegion` shear on the existing 16f
+   sheets drops max tip jump `9.75 → 2.18 px` (`26–34` eff fps) with max `1 px`
+   adjacent-band seam, **but** 3× visual inspection shows visible 1 px
+   "venetian-blind" horizontal cut lines slicing across thin 2–3 px vertical
+   seagrass blades, and leaves all compositing defects unaddressed.
+3. **Option-A compositing & art defects (shipped `images/scenery/`):**
+   - `limu_b[0]` `(342,461)` and `limu_b[1]` `(862,457)` (`behind_mid`, z=7)
+     are **80.8% (`2,347/2,904 px`)** and **87.2% (`2,533/2,904 px`)** occluded
+     from above by Option-A `mid_reef.png` (which cuts off horizontally at
+     `y=540` across `x=350..980`), leaving two severed bottom stumps on open sand.
+   - `limu_b[2]` `(572,520)` floats in the bright open sand channel with
+     `shadow=0.0`, **7.2% top tip sliced** at `y=540`, and mismatched cool
+     blue-grey `fog=0.38` baked for the pre-Option-A dark reef.
+   - `limu_a` (`1.23×`) and `limu_b` (`1.19×`) exhibit bright cutout edge halos;
+     `seagrass` (`64 px` bottom clip) and `anemone` (`44 px` bottom clip) clip
+     their contact shadows at the frame bottom.
+   - **`tools/sim/sway_rate_test.py` currently FAILS S5 divergence** on shipped
+     `images/scenery/manifest.json`: REEF-06d (`4578a05`) wiped the v0.25.19
+     per-instance `rate`/`phase` entries and REEF-06e-P (`35566f1`) only restored
+     the two `seagrass` rows (`0.96`/`1.045`), leaving all three `limu_b`
+     instances locked at `rate=1.0` (`1/16` distinct relative deltas forever).
+
+### Unblocked Code & Tooling Delivered (2026-12-02, zero art bytes changed)
+
+- **Per-item sway runtime (`source/environment.brs` + `source/main.brs`):**
+  previously `initScenery()` built a single global `ctx.swayPP` from the LAST
+  multi-frame item's `frames` and drove every plant off one global `ctx.swayFps`,
+  preventing mixed-framerate sheets (which are needed to raise seagrass/limu fps
+  without exceeding the 2.44 MiB RAM ceiling). Added `buildSwayPP(nf, loopMode)`
+  and `swayItemFps(sp, defaultFps)` in `source/environment.brs` and per-item
+  `item.pp` / `item.fpsScale` in `source/main.brs:initScenery`/`updateScenery`
+  (100% bit-identical on shipped 16f @ 4.8 fps bytes; `sway_rate_test.py` S1–S4
+  unchanged; proven under `brs-node` in `tools/sim/environment_laws.py` E5 with
+  mixed 32f@9.6fps + 16f@4.8fps sheets).
+- **Smooth surge waveform opt-in (`tools/fish-render/scenery/plants_photo.py`):**
+  added `surge_mode='smooth'` (`(sin(ph) + 0.14*sin(2*ph+0.7))/1.08`, lowering
+  `peak/mean` velocity `2.49× → 1.91×`) while keeping `surge_mode='legacy'`
+  default bit-identical for existing builders.
+- **Permanent probe & selftest (`tools/fish-render/scenery/plant_motion_probe.py`):**
+  measures M1–M6 on `images/scenery/` (`--strict`, `--json`, `--selftest`
+  positive + negative controls PASS).
+
+### Concrete Art-Promotion Plan (Human-Gated Next Round)
+
+Measured candidate benchmarks (`plants_photo.py`, `surge_mode='smooth'`, tight
+frame crop) fit inside the existing **2.44 MiB (2,560,192 B)** decoded plant
+RAM budget without any runtime shear artifacts:
+
+- Re-bake `seagrass` at **32f @ 9.6 fps** (`amp=0.17`, `lag=1.40`): max tip jump
+  `9.75 → 3.32 px` (or **40f @ 12.0 fps**, `amp=0.15`: `2.28 px`, churn `24.7%`),
+  frame hold `208 → 104 ms`.
+- Consolidate/re-scale `sargassum` (`limu_a` at reef-matched `h=110`, **32f @
+  9.6 fps**, `amp=0.13`: max tip jump `11.51 → 2.28 px`, churn `28.4%`), de-halo
+  cutout edges (`halo ≤ 1.15×`), and retire or relocate the buried `behind_mid`
+  `limu_b` instances onto actual Option-A reef crevices with contact shadows and
+  distinct per-instance `rate`/`phase` (restoring `sway_rate_test.py` S5 PASS).
+- Keep `anemone` at **16f @ 4.8 fps** (already `≤ 1.85 px/step`, `233 KiB`) via
+  the new per-item `fps_hint` / `item.pp` runtime support, keeping total decoded
+  plant RAM ≤ 2.44 MiB.
+- Gate every promoted candidate through `plant_motion_probe.py --strict`,
+  `sway_rate_test.py`, `floor_gate.py`, `caustics_gate.py`, `ram_budget_audit.py`,
+  and hub day/night motion-strip A/B review before any promotion or deploy.
 
 ### Implementation shape
 
 - Capture current plant motion strips from the running build; measure
-  effective playback fps and perceived strobe at display size.
+  effective playback fps and perceived strobe at display size. *(Done 2026-12-02.)*
 - Test higher frame-rate or smoother interpolation (e.g. sub-frame sampling of
-  the existing seamless loop) without increasing resident RAM.
+  the existing seamless loop) without increasing resident RAM. *(Done 2026-12-02:
+  band-shear tested & rejected for 1 px vertical-blade slicing; per-item `pp`/
+  `fps_hint` runtime + smooth-surge baker landed to enable 32f@9.6fps within
+  2.44 MiB.)*
 - Improve plant art/composite only after the motion diagnosis, so the fix is
-  aimed at the measured defect class.
+  aimed at the measured defect class. *(Queued as human-gated art-promotion
+  batch above.)*
 
 ### Acceptance
 

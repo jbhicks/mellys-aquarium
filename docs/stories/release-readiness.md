@@ -115,7 +115,7 @@ separated.
 
 ## REL-02 — Roku Store `<= 4.0 MB` starter package & CDN library integration
 
-**Priority/status:** M4/M6 / In progress — local Store packager & `cachefs:/` resolver COMPLETE (2026-12-01, `B-antigravity`): `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3.39 MB`** (`3,393,969 B <= 3.90 MB` ceiling — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, parked visitors/creatures omitted); `source/lib_boot.brs` + `main.brs` + `fish_behavior.brs` now resolve fish art via `libResolveArtPath()` (`cachefs:/aquarium/lib/` preferred when verified in `index.json`, falling back cleanly to `pkg:/` or holding out absent offline species with zero load errors; fixed latent `GetGlobalObj`→`GetGlobalAA` bug in `lib_dev_transport.brs`); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. Remaining: `LIB-02` `S3b-dev` hardware `GetToFile` witness on `3830R` + static HTTPS CDN hosting. Re-measured after the REL-05 icons (`A-grok`, same day): `package.py --store --selftest` PASS at `3,575,232 B` (`3.58 MB` <= `3.90 MB`).
+**Priority/status:** M4/M6 / Local slice COMPLETE — hardware & CDN hosting remain (`2026-12-01` `B-antigravity`, `A-grok`; hardened `2026-12-02` `release-lib`). `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3,582,361 B`** (`3.58 MB <= 3.90 MB` ceiling, `55 entries`, `md5 6ea1d77d415bc2ca91982977acfe30a0` — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, official REL-05 branding, SceneGraph `components/SettingsScene.{xml,brs}`, `source/lib_sha256.brs`, parked visitors/creatures omitted); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. `tools/lib_cdn_bundle.py` builds & verifies the deterministic `store-delta` CDN bundle (`17 species, 32 files, 2,780,948 B / 2.65 MiB`; `--selftest` PASS with 4 negative controls), and `tools/sim/lib_e2e_test.py` proves `source/lib_*.brs` atomic `cachefs:/` promotion, relaunch resume, eviction recovery, corrupt/schema rejection, and offline fallback under `brs-node` (`LIB-E2E PASS`, 15 assertions). Remaining (blocked): Roku hardware `GetToFile` witness + static HTTPS CDN hosting.
 
 ### Goal
 
@@ -194,7 +194,7 @@ HTTPS without exceeding the `37–40 MiB` bitmap heap budget.
 
 ## REL-03 — Roku Screensaver certification, Static Analysis & release telemetry gate
 
-**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). `preflight.py --store` passes. Measured store zip `3,575,232 B` (`3.58 MB`, ceiling `3,900,000 B`). Dev manifest still has `supports_input_launch=1` and `title=Aquarium`; the store archive drops only `supports_input_launch`. `releaseMode()` stays `return false` in the tree and is `return true` inside the store zip. The 13 chatty `[pyaw]` / `[turn2]` / `[yawcap]` / cleaning prints are gated; the `[turn2] art: no memory mirroring` line and the 60s diagnostics stay. Dashboard Static Analysis and the `< 2.5 s` 3830R cold boot stay blocked on a `genkey` package (`REL-07`).
+**Priority/status:** M6 / Local slice COMPLETE (2026-12-01 `A-grok`; Static Analysis hardening 2026-12-02 `release-lib`). `preflight.py --store` and `preflight.py --selftest` PASS (positive + 7 negative controls). Measured store zip `3,582,361 B` (`3.58 MB`, ceiling `3,900,000 B`). Dev root `manifest` keeps `supports_input_launch=1` and `title=Aquarium`; the Store archive drops **both** `supports_input_launch=` and `title=` per official Roku Developer Requirement 4.5 standalone screensaver docs (proven booting cleanly under `brs-node 2.7.3`). `preflight.py` now mechanically enforces: Req 4.5 manifest keys, zero deprecated SDK1 visual components (`roListScreen`, etc.), zero bare `stop` statements, zero OS 16 top-level `.brs` statements, well-formed SceneGraph XML + script URI resolution, and HTTPS-only `libBaseUrl()`. `releaseMode()` stays `return false` in the tree and flips to `return true` inside the Store zip. Dashboard Static Analysis upload and `< 2.5 s` hardware cold boot remain blocked on Roku hardware + `genkey` (`REL-07`).
 
 ### Goal
 
@@ -257,7 +257,7 @@ spam in release packages.
 
 ## REL-04 — User settings UI (`RunScreenSaverSettings`) & on-TV credits
 
-**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). `tools/sim/settings_test.py` PASS, 9 lines, `natural=True`. Empty registry keeps the shipped clock (24-hour, on) and the manifest sun (`zoneSet` false). The story's "clock Off is the default" loses to that fallback: the settings list can still select Off, 12-hour, or 24-hour, and an empty registry does not hide the clock. `applyUserLighting` does not override a debug pin (`--sim` boot printed `hour=12.0`). `RunScreenSaverSettings` returns after printing the credits line when `roListScreen` is unavailable. The 3830R settings click-through is not witnessed.
+**Priority/status:** M6 / Local slice COMPLETE (2026-12-01 `A-grok`; SceneGraph migration & on-TV credits 2026-12-02 `release-lib`). Replaced deprecated SDK1 `roListScreen` (which fails Roku Static Analysis and called nonexistent `AddItem()`) with Roku OS 16 SceneGraph `roSGScreen` (`components/SettingsScene.xml` + `components/SettingsScene.brs`) featuring `[Active]` selection badges, live save confirmation, and a full on-TV **Credits & Open-Source Licenses** overlay naming every CC BY 2.0/4.0 photographer, CC0 scan source, and FLMNH `UF:FISH:4456` from `NOTICE.md`. `tools/sim/settings_test.py` PASS (`18 lines, 9 credit tokens verified, SettingsScene.xml OK, natural=True`) covering invalid/corrupt/whitespace/mixed-case/non-string registry inputs, `cycle-20`, `applyUserLighting` pins, out-of-bounds indices, and `RunScreenSaverSettings()` graceful fallback. Empty registry keeps the shipped 24-hour clock and manifest sun (`zoneSet=false`). Remaining (blocked): on-hardware settings click-through and reboot persistence witness.
 
 ### Goal
 
@@ -314,7 +314,7 @@ never affects `RunScreenSaver()` 60 fps pacing.
 
 ## REL-05 — Channel Store branding, splash screens, and store listing assets
 
-**Priority/status:** M6 / Local slice done (2026-12-01, `A-grok`). Official sizes, not the stale `336×210` / `248×140` story numbers: `icon_hd` `290×218` `19,963 B`, `icon_fhd` `540×405` `60,453 B`, `splash_hd` `1280×720` `43,434 B`, `splash_fhd` `1920×1080` `89,340 B`. Package total `213,190 B` (budget `256,000 B`). Indexed PNG: an 8-colour RGB export of the same plate measured `749,154 B` and does not fit. `docs/store-assets/` posters are that composite. Device screenshots stay blocked on FA-V32 (VERIFY-42).
+**Priority/status:** M6 / Local slice COMPLETE (2026-12-01 `A-grok`; Store portal listing kit 2026-12-02 `release-lib`). Official sizes, not the stale `336×210` / `248×140` story numbers: `icon_hd` `290×218` `19,963 B`, `icon_fhd` `540×405` `60,453 B`, `splash_hd` `1280×720` `43,434 B`, `splash_fhd` `1920×1080` `89,340 B`. Package total `213,190 B` (budget `256,000 B`). Indexed PNG: an 8-colour RGB export of the same plate measured `749,154 B` and does not fit. `docs/store-assets/` holds `poster_540x405.png`, `poster_1920x1080.png`, and `LISTING.md` (ready-to-paste Store title/descriptions/keywords/privacy answers/asset table/5-shot screenshot plan). `FA-V32` (V-42/V-43) closed 2026-12-01; live device screenshots stay blocked only on Roku hardware availability.
 
 ### Goal
 
@@ -438,12 +438,13 @@ Releases.
 - [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
       frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
       and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).
-- [ ] Complete `REL-01`..`REL-06` (`<= 3.9 MB` Store zip + `LIB-02` CDN +
-      `RunScreenSaverSettings` + Store artwork + provenance audit).
-- [ ] Run `genkey` once on the target Roku hardware, back up the **Developer ID
+- [ ] Complete `REL-01`..`REL-06` — **all local/automated slices COMPLETE 2026-12-02** (`REL-01` Done, `REL-06` Done, `REL-02..05` local slices + `tools/lib_cdn_bundle.py` + `components/SettingsScene.{xml,brs}` + `preflight.py` Static Analysis + `docs/store-assets/LISTING.md` + `tools/rc_preflight.py` PASS 8/8). Remaining: hardware `GetToFile` witness + public HTTPS CDN hosting (`REL-02`), Dashboard Static Analysis & `< 2.5 s` cold boot (`REL-03`), on-hardware settings click-through (`REL-04`), live hardware screenshots (`REL-05`), and public Privacy URL (`REL-06`).
+- [ ] Run `genkey` once on the target Roku hardware and back up the **Developer ID
       + signing password** offline (Roku permanently binds a published channel's
-      update lineage to its initial signing key!), and document the exact
-      re-packaging steps in `docs/RELEASE-RUNBOOK.md`.
+      update lineage to its initial signing key!). Exact step-by-step release,
+      `genkey`, CDN, `.pkg` signing, soak, and `v1.0.0` tagging instructions are
+      now documented in [`docs/RELEASE-RUNBOOK.md`](../RELEASE-RUNBOOK.md) and
+      locally gated by `tools/rc_preflight.py` (`8/8 PASS`, `--selftest` PASS).
 - [x] `tools/check_all.py --release` is `--full` plus `preflight.py --store`,
       `settings_test.py`, and `package.py --store --selftest --boot`.
       Provenance stays on the QUICK list, so it runs here too. Measured on a

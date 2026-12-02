@@ -105,17 +105,29 @@ QUICK = [
     # REL-01: shipped dirs free of stray files, active gates free of deprecated/archived
     # imports, tracked files free of leaked credentials/tokens.
     ("repo-hygiene", [PY, "tools/repo_hygiene.py", "--selftest"], 60),
-    # ROKU-04 witness.py stays UNTRACKED. The 2026-12-01 word is still
-    # "git add it, or delete it" (DECISION-LOG). 3c8d3f5 wired a sim-witness
-    # stage against that word; this row is the reversal. Do not re-add the
-    # stage until that word arrives. The live check, when someone runs it by
-    # hand, is `tools/sim/web/witness.py --port 8665`.
     # REL-02: Roku Store <= 3.9 MB starter archive determinism, starter-roster contract,
     # and overflow negative control (in-memory, writes nothing to dist/).
     ("store-pkg-selftest", [PY, "tools/package.py", "--store", "--selftest"], 120),
     # REL-05: official icon/splash pixel sizes and the 250 KiB budget. --check
     # never rewrites the PNGs.
     ("store-branding", [PY, "tools/store_branding.py", "--check"], 60),
+    # ROKU-05 (V-36): multi-retire sweep arithmetic law (<= 37 MiB target, floor 4 live).
+    ("v36-multiretire", [PY, "tools/sim/v36_multiretire_law.py"], 60),
+    # NOTE: tools/sim/cleaner_behavior_test.py is deliberately NOT wired here:
+    # its v0.25.20 source-contract regexes still read source/main.brs and pre-Option-A
+    # hardcoded waypoints/station (moved to source/fish_behavior.brs + source/reef_anchors.brs).
+    # REL-03: preflight positive + 7 Static Analysis / Req 4.5 negative controls.
+    ("preflight-selftest", [PY, "tools/preflight.py", "--selftest"], 60),
+    # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter & 4 negative controls.
+    ("lib-cdn-bundle", [PY, "tools/lib_cdn_bundle.py", "--selftest"], 120),
+    # REL-07: read-only Release Candidate readiness gate (8/8 checks + negative controls).
+    ("rc-preflight", [PY, "tools/rc_preflight.py", "--selftest"], 120),
+    # FISH-ART-02: synthetic GLB COLOR_0 & injectFishShader uniform-wiring selftest.
+    ("fin-coverage-selftest", [PY, "tools/webgl/pilot/fish_fin_coverage.py", "--selftest"], 60),
+    # REEF-08: plant sway strobe/occlusion/RAM probe positive + negative controls.
+    ("plant-motion-selftest", [PY, "tools/fish-render/scenery/plant_motion_probe.py", "--selftest"], 60),
+    # REEF-06e / VERIFY-16: reef-base dark-pocket probe positive + negative controls.
+    ("reefbase-void-selftest", [PY, "tools/webgl/pilot/reefbase_void_recheck.py", "--selftest"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
@@ -126,6 +138,14 @@ FULL = [
     # brs-node (npx stages -> full tier per the runbook's brs-node convention).
     ("sha256-brs", [PY, "tools/sim/sha256_brs_test.py"], 300),
     ("lib-fetch-brs", [PY, "tools/sim/lib_fetch_test.py"], 300),
+    # FISH-MOVE-02/03/07/08: deterministic brs-node law suite over source/fish_behavior.brs.
+    ("fish-motion-laws", [PY, "tools/sim/fish_motion_laws.py"], 300),
+    # REEF-04 / REEF-08: deterministic brs-node law suite over source/environment.brs + sway.
+    ("environment-laws", [PY, "tools/sim/environment_laws.py"], 300),
+    # LIB-01 / LIB-02: end-to-end cachefs/manifest/SHA-256 brs-node suite over source/lib_*.brs.
+    ("lib-e2e", [PY, "tools/sim/lib_e2e_test.py"], 300),
+    # LIB-02-S3b: dormant downloader spike & flag-off boot witness under brs-node.
+    ("lib02-s3b-sim", [PY, "tools/sim/lib02_s3b_sim.py"], 300),
 ]
 
 
@@ -144,7 +164,7 @@ def run_stage(name, cmd, timeout):
         out, err, code = "", "timeout after %ss" % timeout, 124
     dt = time.time() - t0
     status = "PASS" if code == 0 else "FAIL"
-    print("[%s] %-14s %5.1fs  %s" % (status, name, dt, " ".join(cmd[:2])))
+    print("[%s] %-24s %5.1fs  %s" % (status, name, dt, " ".join(cmd[:2])))
     if code != 0:
         print(tail(out + "\n" + err))
     return name, status, dt, code
@@ -261,9 +281,9 @@ def main():
               % (len(data), hashlib.sha256(data).hexdigest()))
 
     fails = [r for r in results if r[1] == "FAIL"]
-    print("\n%-16s %-5s %s" % ("stage", "state", "time"))
+    print("\n%-24s %-5s %s" % ("stage", "state", "time"))
     for name, status, dt, _ in results:
-        print("%-16s %-5s %5.1fs" % (name, status, dt))
+        print("%-24s %-5s %5.1fs" % (name, status, dt))
     print("\ncheck_all: %s (%d pass, %d fail, %d n/a)" % (
         "PASS" if not fails else "FAIL",
         sum(1 for r in results if r[1] == "PASS"),

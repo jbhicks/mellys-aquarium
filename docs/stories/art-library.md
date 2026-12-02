@@ -6,20 +6,29 @@ never requires a large download to boot.
 
 ## LIB-01 — Versioned art manifest and RAM-tiered selection
 
-**Priority/status:** M4 / Active — MEASUREMENT GATE PASSED 2026-11-27.
+**Priority/status:** M4 / Active — MEASUREMENT GATE PASSED 2026-11-27; LOCAL CDN BUNDLE & RUNTIME CONTRACT COMPLETE 2026-12-02 (`release-lib`).
 FOUNDATION SHIPPED: `tools/webgl/pilot/lib_manifest_build.py`, RAM-budget gate,
-and cross-platform probes landed (`f313eb4`, `3c460dd`, `08554ee`). The current
-manifest build validates 24 species / 155 assets with zero missing, zero-byte,
-or SHA-256 mismatches. Tiers: 7 low / 14 medium / 3 high. Worst-case top-7
-active roster = 28,711,842 B (27.38 MiB) against the 40 MiB budget, 31.5%
-headroom; steady-state scenery + creatures + top-7 = 34.44 MiB. Evidence:
-`/tmp/opencode/lib_manifest.json`, `/tmp/opencode/lib01-selftest.log` (ALL
-CONTROLS PASSED, including tampered-SHA and overflow negatives). Both
+and cross-platform probes landed (`f313eb4`, `3c460dd`, `08554ee`).
+**Re-measured post-F12 (2026-12-02, `lib_manifest_build.py --selftest` + `ram_budget_audit.py --selftest`):**
+24 species / 155 tracked assets / `12.33 MiB` disk with zero missing, zero-byte,
+SHA-256, or Adler-32 mismatches (`cleaner_wrasse` F12 controls `6ee7f23e` / `fdaa2e65`).
+Tiers: **22 low / 2 medium / 0 high** (was 7/14/3 pre-F12 at 24 frames). Worst-case
+top-7 active roster = **`15.06 MiB`** against the `40.0 MiB` budget (**`62.3%`
+headroom**); steady-state scenery + creatures + top-7 = **`22.12 MiB`**. Both
 `tools/webgl/pilot/lib_manifest_build.py --selftest` and
-`tools/webgl/pilot/ram_budget_audit.py --selftest` are wired directly into
-`tools/check_all.py` as the `lib-manifest` and `ram-budget` stages. Runtime tier
-selection remains implementation work; LIB-02 and FISH-MOVE-04 are no longer
-blocked on missing measurements.
+`tools/webgl/pilot/ram_budget_audit.py --selftest` are wired into `tools/check_all.py`
+as `lib-manifest` and `ram-budget`.
+**2026-12-02 local additions:**
+- `tools/lib_cdn_bundle.py`: deterministic HTTPS CDN bundle exporter & verifier
+  (`--profile store-delta` emits the 17 non-starter species / 32 lossless clean-alpha
+  sheets / `2,780,948 B` = `2.65 MiB` + `library.json` sha256 `c72db362fd56`;
+  `--selftest` PASS with 4 negative controls: tampered PNG, missing asset, stray
+  file, incompatible `swim_frames`).
+- `source/lib_boot.brs`: `libManifestCompatible()` enforces schema `"lib-01"`,
+  major version `"1."`, and matching `engine_laws.swim_frames`; `libCollectManifestEntries()`
+  + `libTierRank()` implement `low → medium → high` RAM-tier download ordering and
+  `skipBundled` skipping of embedded `pkg:/` starter species.
+Remaining: live HTTPS CDN hosting + hardware witness on Roku (`APPROVALS` #34/#49).
 
 ### Implementation shape
 
@@ -64,14 +73,28 @@ reasons (`tools/sim/bs/lib_fetch.brs`, `LIBFETCH PASS`) — both now
 `check_all --full` stages. Measured: pure-BS SHA is ~10.7 KB/s → device
 verification uses size+adler32, sha256 stays registry-side; boot resume O(1)
 via a cache index. Plan + human-gate rows: DECISION-LOG 2026-11-29,
-APPROVALS row 34. **S3a+S3b LANDED 2026-11-29:** adler32 lane in core +
-manifest (`LIBFETCH PASS (4 cases)`), in-channel SPIKE behind an OFF-by-default
-flag (`source/lib_{flag,boot,fetch,dev_transport}.brs`, 2-line
-`RunScreenSaver` guard; `S3B-SPIKE PASS` — registry fetch, manifest parse,
-verify, retry, fallback, resume-skip all sim-literal-proven; flag-off boot
-clean; candidate zip now md5 `e817e15e`, 19,593,660 B, NOT deployed). REMAINING:
-S3b-dev device witness (GetToFile binary fidelity + ReadFromFile on hardware),
-then S4 = art swap from cachefs + index persistence + UI.**
+APPROVALS row 34. **S3a+S3b LANDED 2026-11-29; HARDENED & E2E-PROVEN 2026-12-02 (`release-lib`):**
+in-channel downloader remains dormant behind `libBaseUrl() = ""` (`source/lib_flag.brs`,
+`APPROVALS` #34). Fixes landed 2026-12-02:
+- Added `source/lib_sha256.brs` + native `roEVPDigest("sha256")` fast path in
+  `source/lib_fetch.brs` (fixes latent undefined-function crash on `<= 65,536 B`
+  sheets — 90/140 fish PNGs — when `lib_fetch.brs` runs in the channel zip without
+  `tools/sim/bs/sha256.brs`; native vs pure-BS parity proven byte-exact under `brs-node`).
+- Added atomic `.part` → `fs.Rename` cache promotion (`libWriteCacheFile`),
+  eviction-safe index pruning (`libPruneEvictedIndex`), schema/`swim_frames`
+  compatibility guard (`libManifestCompatible`), and full `libSyncFromManifest()`
+  in `source/lib_boot.brs`.
+- Hardened `source/lib_dev_transport.brs` for Roku OS 16 HTTPS (`SetCertificatesFile("common:/certs/ca-bundle.crt")`,
+  `InitClientCertificates()`, `cachefs:/aquarium` directory creation, and `dl_*.bin` temp cleanup).
+- Proven under `brs-node`: `tools/sim/lib_fetch_test.py` (`LIBFETCH PASS (4 cases)`),
+  `tools/sim/lib02_s3b_sim.py` (`S3B-SPIKE PASS (2 modes + flag-off boot)`), and
+  new `tools/sim/lib_e2e_test.py` (`LIB-E2E PASS (15 assertions, natural=True)` —
+  exercises shipped `source/lib_*.brs` end-to-end: tier ordering, `skipBundled`,
+  atomic `cachefs:/` promotion, `libResolveArtPath`, relaunch `index.json` resume,
+  cache eviction recovery, corrupt payload rejection, bad schema/version/`swim_frames`
+  rejection, offline fallback, and `roEVPDigest` vs pure-BS SHA-256 parity).
+REMAINING (hardware-blocked): `S3b-dev` device witness (`GetToFile` binary fidelity +
+`ReadFromFile` on Roku hardware) and live HTTPS CDN URL hosting.
 
 **2026-11-28 selftest witness:** `lib_downloader_sim.py --selftest` exited 0 with
 ALL CONTROLS PASSED: 6/6 yellow-tang sheets downloaded/verified/atomically
