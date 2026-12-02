@@ -3,6 +3,50 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-02 execution round (orchestrator A duty, round resumed)
+
+**The standing goal is running again.** It was paused on the human's word on 2026-12-01 and
+un-paused when they chose the eye lane. An orchestrator turn that ends by waiting on a
+VERIFY item is *not* a permitted way to close a round (gate-never-pauses law), so this round
+found and worked the unblocked lane instead of idling on V-44.
+
+**Gates:** `check_all --full` on `9af887b` = **PASS 34 / FAIL 0 / N-A 0** (fish-gate 151.3 s,
+asset-manifest PASS, brs-sim PASS). The 32/0 figure in the snapshot below predates two
+stages landing in the suite; 34 is the current count.
+
+**Open human verdicts (1):** **VERIFY-44** eye-law diagnosis
+(<http://192.168.1.49:8094/#eye-anchor-44>). V-41, V-42 and V-43 are signed, recorded and
+cleared from the served `verify.html`.
+
+**Eye lane: diagnosed, not edited.** The four in-domain defects were measured before any art
+was touched and split **four ways, not two** — 1 gate artefact (anthias: 32 legal anchors, 20
+real PASSes), 1 double fault (stripebelly: fails L1 *and* L2, so no gate fix clears it), and
+2 species with **zero** legal anchors anywhere (garibaldi, mandarin). Every head-on eye in the
+fleet is a 0.5–2.8 native-px structure, and the replay that proved it reproduces every
+published arc to 0.000 and every segment count across 17 species. Full numbers in the
+2026-12-02 DECISION-LOG entry; **no art touched, gate untouched, nothing promoted.**
+
+**A real gate gap was found and closed.** The fleet legend — the standing fidelity gate that
+must follow *any* sheet change — had last been built 2026-11-30 09:42, i.e. **~19 h before the
+F12 promotion rewrote 49 shipped sheets** at 2026-12-01 04:32. Nobody had looked at the
+promoted bytes as a fleet. Rebuilt from current production bytes
+(`shots/LEGEND-sheets-20261202.png`, 24 roster rows at the derived 12-cell law): every `_r`
+faces right, identity marks and pigments read, no clipping/hole/transparency failures. Then the
+promotion's *own* claim was tested against git rather than trusted — **48/48 sheets byte-exact
+lineage, `promoted cell k == pre-promotion cell 2k`, both facings, whole roster**, so
+lossless-selection holds and the legend's facing proof is inherited from a fact.
+`fleet_gait_strips.py` was born for the motion half (the still is necessary, not sufficient);
+its fleet run is dispatched to the re-armed clerk lane.
+
+**Fleet endpoints:** Lemonade (z13-lappy) is back, so the two-model child tier is live again;
+`lemonade/Qwen3.6-35B-A3B-GGUF` is the clerk target (Qwen3.8-27B still cannot host a sub-agent
+loop — forced `tool_choice` is refused, measured 2026-12-01).
+
+**Device:** still **undeployed**, and this one is genuinely human-blocked — all three online
+Rokus report `developer-enabled=false` and refuse `:80`. Waiting on dev mode + the new `.244`
+per-device password for `~/.config/roku_env.sh`. Build 45 stays packaged and gated
+(`md5 5ed73bc5…` after a plain rebuild).
+
 ## Status snapshot — 2026-12-01 execution round (orchestrator A duty, after the queue walk)
 
 **Gates:** re-run on `d117ba3` after the `sim-witness` stage was removed: `check_all --full` =
@@ -42,6 +86,9 @@ command. Untracked upstream (`476b471`), recorded in `tools/webgl/coord/INCIDENT
 gitignored; the real venv (`/home/josh/.venvs/aquarium`) was never gone.
 
 ## ▶ PAUSED 2026-12-01 (human: "get everything pushed to github and roku, pause work for now")
+
+> **LIFTED 2026-12-02** by the human's own next instruction (they chose the eye lane as the next
+> lane). Kept as history; the device blocker it describes is still live.
 
 **GitHub side: complete.** `origin/main` carries the F12 promotion `bdfdf69` — 48 12-cell swim sheets +
 `manifest` build 45 + `source/fish_catalog.brs` (`fishFrames()` 24→12) + `fish_manifest.json` + 4 byte-derived
