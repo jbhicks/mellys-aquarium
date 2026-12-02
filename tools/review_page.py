@@ -210,6 +210,47 @@ def scan_docs():
 
 
 CURATED = [
+    ("legend-f12-gate",
+     "FLEET LEGEND GATE CLOSED FOR THE PROMOTED BYTES \u2014 no decision needed, this card exists "
+     "because the standing fidelity gate had been left unsatisfied for ~19 hours. The fleet legend "
+     "must follow *any* sheet change. The F12 promotion (`bdfdf69`) rewrote **49 files under "
+     "`images/fish/` at 2026-12-01 04:32**, and the last legend had been built **2026-11-30 09:42** "
+     "\u2014 before those bytes existed. So nothing in the fleet had been looked at as a fleet since "
+     "the swim cell count halved, including the bytes sitting in the package staged for the device. "
+     "That is now measured, on the shipped bytes.\n\n"
+     "WHAT WAS MEASURED. (1) **Still gate, rebuilt from production bytes**: 24 roster rows at the "
+     "derived cell law (`frames_law` \u2190 `fishFrames()` = 12, phase 0.25 \u2192 cell 3). Every `_r` "
+     "faces right; identity marks and pigment read; no clipping, holes or transparency failures. "
+     "(2) **The promotion's own claim tested instead of trusted**: for all 24 species and both "
+     "facings, `promoted cell k == pre-promotion cell 2k`, byte for byte, against git \u2014 **48/48 "
+     "sheets, 0 lineage failures**. F12 really was lossless selection, so the legend's facing proof "
+     "is inherited from a fact rather than an assertion. (3) **The motion half, which a still cannot "
+     "cover**: `fleet_gait_strips.py` replays every cell of every shipped sheet and adds mechanical "
+     "teeth \u2014 per-cell **opaque fraction** (a near-empty cell is on-device flicker, and at 12 "
+     "cells one blank cell is 1/12 of the loop) and per-cell **silhouette width** vs the species "
+     "median. Result: **24/24 species, 24 loops, 0 flagged, 0 missing**; the whole fleet's least "
+     "opaque cell is 0.46\u20130.57 of its area, so the flicker failure mode is ruled out by "
+     "measurement, not by eye.\n\n"
+     "ONE HONEST OBSERVATION, NOT AN F12 DEFECT. In cruise, stripebelly_puffer and mandarin_fish "
+     "read with **both eyes visible**, i.e. their faces are angled toward camera in a side-on cruise "
+     "frame. Because lineage is byte-exact this **cannot** have been introduced by the promotion "
+     "\u2014 it is pre-existing art character, and it belongs to the yaw/facing lane (and is "
+     "circumstantial background for the stripebelly half of VERIFY-44). Recording it rather than "
+     "acting on it: no art is being edited while V-44 is open.\n\n"
+     "ALSO MEASURED, FOR THE RECORD: the clerk fleet lane could not take this run. The Lemonade "
+     "server is up on this host (loopback :13305 answers) but `lemonade list` reports **no local "
+     "models downloaded** and `/api/v1/models` returns an empty list, while the provider's "
+     "configured target `192.168.1.196:13305` (z13-lappy, ARP-reachable at its recorded MAC) "
+     "**refuses the connection**. So the dispatched sub-agent died on `ETIMEDOUT` and the work ran "
+     "locally instead. Two independent things must land before the tier is usable again: a model on "
+     "an endpoint, and the provider pointed at it.\n\n",
+     "No action requested. The gate is satisfied for the bytes currently shipped and packaged; the "
+     "loop is the thing to watch if you want to see what the still cannot show.",
+     "shots/LEGEND-sheets-20261202.png shots/LEGEND-20261202/fleet_gait_master.gif "
+     "shots/LEGEND-20261202/gait_digest.txt shots/LEGEND-20261202/strips/queen_angelfish_r_strip.png "
+     "shots/LEGEND-20261202/strips/stripebelly_puffer_r_strip.png",
+     "tools/webgl/pilot/fleet_gait_strips.py, tools/webgl/pilot/fleet_legend_sheets.py, "
+     "tools/webgl/pilot/frames_law.py"),
     ("eye-anchor-44",
      "THE EYE LAW IS MEASURING THE WRONG SPOTS \u2014 and the art lane you chose is smaller than "
      "the ledger implies. I went to measure the four in-domain defects (anthias, garibaldi, "

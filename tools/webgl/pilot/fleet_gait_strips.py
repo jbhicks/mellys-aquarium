@@ -85,6 +85,52 @@ def fit(im, box_w=BOX_W, box_h=BOX_H):
     return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.NEAREST)
 
 
+
+
+def master_sheet(n, out_path):
+    """FleetGait-1 - ONE animated sheet: every roster species x every cell.
+
+    The per-species GIFs are the right granularity for a defect, but reviewing 24 of them is
+    not a gate anyone will actually run. This composes the same cells, same law, same phase
+    order, into a labelled grid so the whole fleet's gait can be watched in one loop: which
+    is what the legend law means by "a single still is necessary, not sufficient".
+
+    Frame count = the runtime cell law; each output frame is one cell index across all
+    species, so a species that snaps between two poses shows up as a jump in its row.
+    """
+    stems = roster()
+    tiles = {}
+    for stem in stems:
+        p = os.path.join(FISH, stem + "_r.png")
+        if not os.path.exists(p):
+            continue
+        tiles[stem] = [fit(c) for c in cells_of(p, n)]
+    order = [s for s in stems if s in tiles]
+    if not order:
+        return None
+    LABEL = 26
+    x0 = 190
+    # one cell per row, at a FIXED x, because the animation IS the cell index: sizing the
+    # canvas for a concatenated strip left ~75% of every frame empty.
+    w = x0 + BOX_W + 8
+    h = 26 + len(order) * (BOX_H + LABEL + 8) + 8
+    frames = []
+    for k in range(n):
+        sheet = Image.new("RGB", (w, h), (16, 22, 28))
+        d = ImageDraw.Draw(sheet)
+        d.text((12, 8), "FLEET GAIT - shipped cells, runtime law = %d cells/frame, cell %d of %d"
+               % (n, k, n), fill=(255, 226, 120))
+        y = 26
+        for stem in order:
+            d.text((8, y + BOX_H // 2), stem.replace("_", " "), fill=(210, 225, 240))
+            t_im = tiles[stem][k]
+            sheet.paste(t_im.convert("RGB"), (x0, y + LABEL), t_im)
+            y += BOX_H + LABEL + 8
+        frames.append(sheet.convert("P", palette=Image.ADAPTIVE))
+    frames[0].save(out_path, save_all=True, append_images=frames[1:], duration=DUR_MS, loop=0)
+    return {"path": out_path, "species": len(order), "cells": n}
+
+
 def main():
     only = sys.argv[1:]
     n = runtime_frames()
@@ -138,13 +184,35 @@ def main():
             fh.write("%s\t%s\t%d\t%.4f\t%s\t%s\n"
                      % (r["stem"], r["sha256_16"], r["cells"], r["min_opaque"],
                         "; ".join(r["flags"]) or "-", ",".join(map(str, r["widths"]))))
+    txt = os.path.join(OUT_DIR, "gait_digest.txt")
+    with open(txt, "w") as fh:
+        fh.write("FLEET GAIT - shipped 12-cell fleet, one row per roster species\n")
+        fh.write("runtime cell law = %d cells/frame (frames_law <- fishFrames in "
+                 "source/main.brs)\n" % n)
+        fh.write("alpha flag floor: cell opaque fraction < %.2f x the species median; "
+                 "stride flag: |width - median| > %.0f%%\n" % (ALPHA_FLOOR, 100 * STRIDE_TOL))
+        fh.write("loop: %d ms/frame (review artifact, not a device pacing claim)\n\n" % DUR_MS)
+        fh.write("%-24s %-17s %5s %11s  %s\n" % ("species", "sheet sha256[:16]", "cells",
+                                                 "min_alpha", "flags"))
+        for r in rows:
+            fh.write("%-24s %-17s %5d %11.4f  %s\n"
+                     % (r["stem"], r["sha256_16"], r["cells"], r["min_opaque"],
+                        "; ".join(r["flags"]) or "clean"))
+        fh.write("\n%d species, %d flagged, %d missing.\n"
+                 % (len(rows), sum(1 for r in rows if r["flags"]), len(missing)))
     json.dump({"runtime_frames_law": n, "rows": rows, "missing": missing,
                "alpha_floor_frac": ALPHA_FLOOR, "stride_tol": STRIDE_TOL,
                "dur_ms": DUR_MS},
               open(os.path.join(OUT_DIR, "gait_digest.json"), "w"), indent=1)
+    ms = None
+    if not only:
+        ms = master_sheet(n, os.path.join(OUT_DIR, "fleet_gait_master.gif"))
     nflag = sum(1 for r in rows if r["flags"])
+    print("GAIT TEXT", txt)
     print("GAIT OK %d species, %d gifs, %d with stride/alpha flags, %d missing -> %s"
           % (len(rows), len(rows), nflag, len(missing), tsv))
+    if ms:
+        print("GAIT MASTER %s (%d species x %d cells)" % (ms["path"], ms["species"], ms["cells"]))
     if missing:
         print("MISSING:", ", ".join(missing))
         return 1

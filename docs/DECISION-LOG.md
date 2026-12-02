@@ -7404,3 +7404,42 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   recommendation because it is the only road that cannot make the art lie, and the only one
   that ends with a fleet number worth citing — measured effect: clears anthias, leaves a true
   3-species lane.
+
+## 2026-12-02 — F12 fleet-legend gate closed on the shipped bytes; the clerk fleet lane is NOT usable
+
+- **A standing gate had been left unsatisfied for ~19 h, and nothing red showed it.** The fleet
+  legend is required after *any* sheet change. F12 (`bdfdf69`) rewrote 49 files under
+  `images/fish/` at 2026-12-01 04:32; the last legend was built 2026-11-30 09:42. Found by
+  inspection while looking for unblocked work after V-44, not by a failing check. This is the
+  class of gap a "green gates" summary hides: the legend was never wired as a check, only as a
+  law. Consider giving it teeth in `check_all` (a staleness rule: legend mtime must postdate the
+  newest `images/fish/*` commit) \u2014 **autonomous call owed, not taken here.**
+- **Still gate rebuilt** from production bytes: 24 roster rows, derived 12-cell law
+  (`frames_law` \u2190 `fishFrames()`), phase 0.25 \u2192 cell 3. Every `_r` faces right; identity
+  marks and pigment read; no clipping/hole/transparency failures.
+- **The promotion's premise tested against git, not trusted:** `promoted cell k == pre-promotion
+  cell 2k` byte-exact for 24 species \u00d7 2 facings \u2014 **48/48, 0 lineage failures**. So
+  lossless-selection holds and the legend's facing proof rests on a fact.
+- **Motion half added** (`tools/webgl/pilot/fleet_gait_strips.py`, report-only): per-species loops
+  plus per-cell **opaque fraction** and **silhouette width** flags. Fleet result: **24 species, 24
+  loops, 0 flagged, 0 missing**, least-opaque cell 0.46\u20130.57 of area \u2014 the
+  "blank cell = 1/12 of the loop" flicker mode is ruled out by measurement. Emits a single
+  12-frame master sheet (`fleet_gait_master.gif`, 24 rows) so the whole fleet's gait is watchable
+  in one artifact, and writes `gait_digest.txt` because the hub resolver does not take `.tsv`
+  (a `.tsv` citation would have vanished silently \u2014 the exact failure `resolve_evidence` was
+  rewritten to stop).
+- **One honest observation, explicitly not an F12 defect:** stripebelly_puffer and mandarin_fish
+  show **both eyes** in side-on cruise frames. Lineage is byte-exact, so this predates the
+  promotion; it belongs to the yaw/facing lane and is circumstantial background for the stripebelly
+  half of V-44. Recorded, not acted on \u2014 no art moves while V-44 is open.
+- **Fleet-endpoint truth, measured (the human's "lemonade is back up" is half true):**
+  `lemond` answers on this host at `127.0.0.1:13305` (and `:9000`), but `lemonade list` = **"No
+  local models downloaded"** with an empty catalogue and `/api/v1/models` = `{"data":[]}`; the
+  provider's configured target `http://192.168.1.196:13305/api/v1` is **refused** although
+  `192.168.1.196` is ARP-REACHABLE at `f0:68:e3:ad:81:b8`, z13-lappy's recorded MAC \u2014 so the box
+  is on the network and its server is not listening (or is firewalled). The dispatched clerk run
+  died on `ETIMEDOUT`; the work ran locally in ~2 min and is complete. **No config edit made** to
+  `~/.config/opencode/opencode.json`: pointing the provider at a model-less endpoint would just
+  move the failure, and a multi-GB pull on the human's box is their call.
+- **Why the round moved at all:** the previous turn ended by waiting on V-44, which the
+  gate-never-pauses law does not permit. This round is the correction.
