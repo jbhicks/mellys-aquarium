@@ -527,6 +527,28 @@ under the surrounding sand) sit outside every law on record. Ruling asked: inten
 openings, or fix the contact-shadow floor. Evidence
 `tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`, DECISION-LOG 2026-11-24.
 
+**Option A baseline re-measurement (2026-12-02, `tools/webgl/pilot/reefbase_void_recheck.py`, `--selftest` 4/4 PASS):**
+Option A `images/scenery/` (`bdb7035`, 2026-11-27) replaced all 5 `v0.25.35` layers
+after `VERIFY-16` was measured on `114750b` (`reef_base` `553 px / 0.17% < 25`).
+On current Option A shipped bytes:
+- **Open middle sand corridor** (`open_sand_center x=360..908, y=532..720`, `full_day`):
+  `138 px (0.13%) < luma 25`, `0 void / 5 soft` — middle sand is clean.
+- **Composited `reef_base` (`y=424..680`)**: `bg_sand_mid_static` (no fg) has
+  `23,386 px (7.14%) < 25` across 25 blobs (`16 void / 9 soft`; top 3 voids:
+  `82.0%` `sand_floor` `(306,614)..(350,652)` area `562` mean `17.3` drop `69.0%`,
+  `80.2%` `mid_reef` `(127,610)..(166,662)` area `897` mean `13.9` drop `82.0%`,
+  `79.5%` `bg_reef` `(103,426)..(212,464)` area `1600` mean `16.0` drop `78.2%`);
+  `full_day` (with caustics + fg) has `35,141 px (10.72%) < 25` across 31 blobs
+  (`23 void / 8 soft`; top 3 voids: `97.7%` `fg_left` `(234,652)..(281,677)` mean
+  `3.0` drop `90.8%`, `97.3%` `fg_right` `(1156,651)..(1236,677)` mean `6.8` drop
+  `84.4%`, `93.6%` `fg_left` `(111,610)..(212,677)` mean `7.7` drop `83.8%`).
+- **Per-layer opaque (`alpha > 128`) `< luma 25`**: `bg_reef` `8.49%`
+  (`30,596/360,393`), `mid_reef` `12.04%` (`9,918/82,393`), `sand_floor` `1.95%`
+  (`4,191/215,040`), `fg_left` `40.36%` (`17,379/43,055`), `fg_right` `22.04%`
+  (`12,477/56,611`).
+Crushed `< luma 25` pockets sit in the Option A flank overhangs/crevices rather
+than the open sand floor; any art/shadow-floor lift stays human-gated.
+
 Original measured levers, in priority order:
 
 1. **Contact grounding audit** — the C3 law proves footprints exist in the
