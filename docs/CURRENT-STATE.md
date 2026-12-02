@@ -12,8 +12,9 @@ found and worked the unblocked lane instead of idling on V-44.
 
 **Gates:** `check_all --full` on `9af887b` = **PASS 34 / FAIL 0 / N-A 0** (fish-gate 151.3 s,
 asset-manifest PASS, brs-sim PASS). The 32/0 figure in the snapshot below predates two
-stages landing in the suite; 34 was the count then. After LEGEND-GATE-1 (below) the suite is
-**35 stages, PASS 35 / FAIL 0 / N-A 0** measured with the new blocking `legend` stage in it.
+stages landing in the suite; 34 was the count then. After LEGEND-GATE-1 and the gait detector's
+teeth stage (below) the suite is **36 stages, PASS 36 / FAIL 0 / N-A 0**, measured with both new
+blocking stages in it.
 
 **Open human verdicts (1):** **VERIFY-44** eye-law diagnosis
 (<http://192.168.1.49:8094/#eye-anchor-44>). V-41, V-42 and V-43 are signed, recorded and
@@ -37,8 +38,11 @@ promotion's *own* claim was tested against git rather than trusted — **48/48 s
 lineage, `promoted cell k == pre-promotion cell 2k`, both facings, whole roster**, so
 lossless-selection holds and the legend's facing proof is inherited from a fact.
 `fleet_gait_strips.py` was born for the motion half (the still is necessary, not sufficient):
-**24 species, 24 loops, 0 flagged, 0 missing**, least-opaque cell 0.46–0.57 of area fleet-wide, so
-the "one blank cell = 1/12 of the loop" on-device flicker mode is ruled out by measurement. Then
+**24 species, 24 loops, 0 flagged, 0 missing**; a cell spans 0.332–0.589 of its area fleet-wide
+(body size, not defect), while the worst cell anywhere keeps **0.918** of its own species median —
+and that ratio is the statistic that rules out the "one blank cell = 1/12 of the loop" flicker mode.
+(An earlier draft of this line read 0.46–0.57, taken from three spot-checked rows; corrected the
+same round — see the 2026-12-02 correction entry in `DECISION-LOG.md`.) Then
 the owed autonomous call was **taken**: the legend law got a blocking suite stage
 (`pilot/legend_gate.py`, content-hash attestation, not mtime) and replaying it against the real
 incident yields **49 failures** where the suite of the day said 0.

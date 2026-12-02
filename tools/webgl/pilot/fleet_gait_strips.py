@@ -37,15 +37,25 @@ from frames_law import runtime_frames          # noqa: E402  the ONE cell-count 
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FISH = os.path.join(ROOT, "images", "fish")
-OUT_DIR = os.path.join(ROOT, "tools", "webgl", "shots", "LEGEND-20261202")
+# A stable path, like the still legend's own default: a date-stamped output dir in a permanent
+# instrument silently becomes a pile of stale evidence (nobody knows which run the human is looking at).
+# Override with --out DIR for a named comparison run.
+OUT_DIR = os.path.join(ROOT, "tools", "webgl", "shots", "GAIT")
 BOX_W, BOX_H = 200, 150            # display box per frame, aspect preserved
 DUR_MS = 100                       # 10 fps review loop (see docstring)
-ALPHA_FLOOR = 0.35                 # a cell below this opaque fraction of the roster median
-#   is a flicker candidate. Set from the roster's own distribution, reported per species;
-#   the law's floor for the still legend is DISC_FILL-style containment, this is gait space.
-STRIDE_TOL = 0.22                  # max per-cell width deviation from the species median
-#   before the cell is named. Generous on purpose: it flags for human eyes, it does not
-#   convict (a turning pose legitimately narrows the silhouette).
+# CALIBRATED 2026-12-02 against the shipped fleet, not chosen by taste. Measured over all 24
+# roster species x 12 cells (fleet_gait_strips.py --selftest re-measures this as its positive
+# control): the worst CLEAN cell anywhere in the fleet keeps 0.918 of its own species' median
+# opaque fraction (queen_angelfish) and deviates 8.1% from its species' median silhouette width
+# (convict_tang). The first floors were far looser than the data required (0.35 / 0.22), so a
+# cell that lost 60% of its body, or a frame squashed to 85% width, would have passed clean -
+# i.e. the detector claimed a failure mode it could not see.
+ALPHA_FLOOR = 0.75                 # a cell below this fraction of the SPECIES median opaque
+#   fraction is named: 18% of margin below the worst clean value, and a true blank cell (ratio
+#   ~0, the on-device flicker this exists to catch) is convicted with room to spare.
+STRIDE_TOL = 0.12                  # max per-cell width deviation from the species median before
+#   the cell is named: 1.5x the worst clean deviation. Report-only by design - a named cell is
+#   for human eyes; the blocking gates are fish_gate and legend_gate.
 
 # ONE roster law, imported, never re-derived: fleet_legend_sheets.stems() reads the shipped
 # art table (source/fish_catalog.brs fishCatalog + the cleaner), which is what the device
@@ -131,8 +141,97 @@ def master_sheet(n, out_path):
     return {"path": out_path, "species": len(order), "cells": n}
 
 
+def _stats(opaque, widths):
+    """Build per-cell stats the way cell_stats() does, for synthetic faults."""
+    return [{"cell": i, "opaque_frac": o, "width": w, "cx": 0, "cy": 0}
+            for i, (o, w) in enumerate(zip(opaque, widths))]
+
+
+def selftest():
+    """Prove the detector can see what it claims to see (the pigment_controls precedent).
+
+    Positive control = the shipped fleet itself, re-measured live. Negative controls = synthetic
+    faults pushed through the SAME predicate, including two that the pre-calibration floors
+    (0.35 / 0.22) would have passed.
+    """
+    n = runtime_frames()
+    worst_a, worst_w, bad_species = 9.0, 0.0, []
+    for stem in roster():
+        path = os.path.join(FISH, stem + "_r.png")
+        if not os.path.exists(path):
+            continue
+        st = cell_stats(cells_of(path, n))
+        med_a = float(np.median([s["opaque_frac"] for s in st])) or 1e-9
+        med_w = float(np.median([s["width"] for s in st])) or 1.0
+        # the fleet's WORST cell is the LOWEST per-species ratio, not the highest
+        worst_a = min(worst_a, min(s["opaque_frac"] for s in st) / med_a)
+        worst_w = max(worst_w, max(abs(s["width"] - med_w) for s in st) / med_w)
+        if flag_cells(st):
+            bad_species.append(stem)
+    print("clean fleet     : worst cell keeps %.3f of its species median opacity "
+          "(floor %.2f), worst width deviation %.1f%% (tol %.0f%%)"
+          % (worst_a, ALPHA_FLOOR, 100 * worst_w, 100 * STRIDE_TOL))
+    # every case is (label, flagged?, should_be_flagged?) - one semantic, no inversions to misread
+    blank = [0.5] * 12
+    blank[7] = 0.5 * 0.02
+    half = [0.5] * 12
+    half[7] = 0.5 * 0.60
+    sq = [100] * 12
+    sq[7] = 85
+    cases = [
+        ("shipped fleet raises no flags (positive control)", bool(bad_species), False),
+        ("a truly blank cell (0.02x median) is convicted",
+         bool(flag_cells(_stats(blank, [100] * 12))), True),
+        ("a cell missing 40% of its body is convicted (the old 0.35 floor passed it)",
+         bool(flag_cells(_stats(half, [100] * 12))), True),
+        ("a frame squashed to 85% width is convicted (the old 0.22 tol passed it)",
+         bool(flag_cells(_stats([0.5] * 12, sq))), True),
+        ("a uniform gait is not flagged",
+         bool(flag_cells(_stats([0.5] * 12, [100] * 12))), False),
+    ]
+    nfail = 0
+    for label, got, want in cases:
+        ok = got == want
+        nfail += 0 if ok else 1
+        print("%-72s want=%-5s got=%-5s %s"
+              % (label, str(want), str(got), "OK" if ok else "WRONG"))
+    if nfail or bad_species:
+        print("GAIT SELFTEST FAILED: %d case(s) mishandled%s"
+              % (nfail, "; flagged species: " + ", ".join(bad_species) if bad_species else ""))
+        return 1
+    print("GAIT SELFTEST PASS: clean fleet silent, every injected fault named, margins measured "
+          "not assumed")
+    return 0
+
+
+def flag_cells(st):
+    """The whole detector: name any cell whose opaque fraction or silhouette width is out of
+    step with its own species. Kept as a function of the per-cell stats so --selftest can push
+    synthetic faults through the SAME predicate that judges the fleet."""
+    med_a = float(np.median([s["opaque_frac"] for s in st])) or 1e-9
+    med_w = float(np.median([s["width"] for s in st])) or 1.0
+    flags = []
+    for s in st:
+        if s["opaque_frac"] < ALPHA_FLOOR * med_a:
+            flags.append("cell %d near-empty (%.3f vs median %.3f)"
+                         % (s["cell"], s["opaque_frac"], med_a))
+        if abs(s["width"] - med_w) / med_w > STRIDE_TOL:
+            flags.append("cell %d width %d vs median %.0f (%+.0f%%)"
+                         % (s["cell"], s["width"], med_w,
+                            100.0 * (s["width"] - med_w) / med_w))
+    return flags
+
+
 def main():
-    only = sys.argv[1:]
+    argv = sys.argv[1:]
+    global OUT_DIR
+    if "--out" in argv:
+        i = argv.index("--out")
+        OUT_DIR = os.path.abspath(argv[i + 1])
+        del argv[i:i + 2]
+    if "--selftest" in argv:
+        return selftest()
+    only = argv
     n = runtime_frames()
     os.makedirs(os.path.join(OUT_DIR, "strips"), exist_ok=True)
     rows, missing = [], []
@@ -144,17 +243,7 @@ def main():
         sha = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
         crops = cells_of(p, n)
         st = cell_stats(crops)
-        med_w = float(np.median([s["width"] for s in st])) or 1.0
-        med_a = float(np.median([s["opaque_frac"] for s in st])) or 1e-9
-        flags = []
-        for s in st:
-            if s["opaque_frac"] < ALPHA_FLOOR * med_a:
-                flags.append("cell %d near-empty (%.3f vs median %.3f)"
-                             % (s["cell"], s["opaque_frac"], med_a))
-            if abs(s["width"] - med_w) / med_w > STRIDE_TOL:
-                flags.append("cell %d width %d vs median %.0f (%+.0f%%)"
-                             % (s["cell"], s["width"], med_w,
-                                100.0 * (s["width"] - med_w) / med_w))
+        flags = flag_cells(st)
         # the still filmstrip: all cells, index-labelled, aspect-preserved
         tiles = [fit(c) for c in crops]
         strip = Image.new("RGB", (sum(t.width for t in tiles) + 4 * len(tiles),

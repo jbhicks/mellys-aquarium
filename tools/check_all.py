@@ -63,6 +63,12 @@ QUICK = [
     # --suite = negative controls first (a stale/added/removed sheet, wrong cell law, old
     # schema), then the live verdict on this tree's bytes.
     ("legend", [PY, "tools/webgl/pilot/legend_gate.py", "--suite"], 120),
+    # GAIT-1: the motion half of the legend gate is report-only, but its DETECTOR must keep its
+    # teeth: positive control = the shipped fleet stays silent, negative controls = a blank cell,
+    # a 40%-body-loss cell and an 85%-width frame are each named. Floors are calibrated to the
+    # fleet's measured worst-clean values (0.918 opacity ratio, 8.1% width deviation), so loosening
+    # them silently is a red here, not a shrug.
+    ("gait-selftest", [PY, "tools/webgl/pilot/fleet_gait_strips.py", "--selftest"], 120),
     # LIB-01 / ROKU-03: Whole-channel RAM budget audit and selftest (positive + negative control)
     ("ram-budget", [PY, "tools/webgl/pilot/ram_budget_audit.py", "--selftest"], 120),
     # LIB-01: Master species library manifest builder and selftest (positive + negative controls)

@@ -7472,3 +7472,35 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   it cannot prove the legend was *looked at*, and it is not a human sign-off (verdicts stay
   VERIFY items). Out-of-catalog sheets in `images/fish` (140 pngs, 48 roster) are reported as
   out of scope, not silently passed.
+
+## 2026-12-02 — my published range was wrong (0.46–0.57 → measured 0.332–0.589); gait detector calibrated + given teeth
+
+- **The error, named:** the same round's hub card and log entry asserted "the whole fleet's least
+  opaque cell is 0.46–0.57 of its area". Measured from the complete digest, the range is
+  **0.332 (anthias) – 0.589**. The published figure came from three rows I had looked at, not from
+  the digest — the precise failure mode the measured-numbers law (2026-11-29) names, committed by
+  the orchestrator rather than a child, and caught only by finishing the arithmetic. Corrected in
+  the live card with the error visible, not silently rewritten.
+- **Does it change any verdict? No.** The flicker detector does not use absolute area; it flags a
+  cell's opaque fraction against its **own species' median**. On that statistic the fleet is far
+  tighter than the absolute spread suggests (0.918 worst), so the conclusion "no blank-cell flicker"
+  stands — but it now stands on a statistic that was actually measured.
+- **Measured, then calibrated (this is the real win).** Worst CLEAN values across all 24 species ×
+  12 cells: a cell keeps **0.918** of its species median opacity (queen_angelfish) and deviates
+  **8.1%** from its median silhouette width (convict_tang). The instrument's guessed floors were
+  0.35 / 0.22, i.e. **it would have passed a cell missing 60% of its body and a frame squashed to
+  85% width** — a detector claiming a failure mode it could not detect. Floors are now **0.75 / 12%**
+  (measured margin, documented with the numbers that set them).
+- **Teeth proven by injection, not assertion:** `--selftest` = 5/5. Positive control = the shipped
+  fleet re-measured live, silent. Negative controls = blank cell, 40%-body-loss cell, 85%-width
+  frame each named; the latter two are the exact faults the old floors would have passed. Two
+  defects found in the instrument while writing this (a fleet-"worst" that took the max instead of
+  the min ratio, and a duplicated case with inverted expectation) are fixed; the suite now states
+  one semantic per case.
+- **Re-run after tightening: `GAIT OK 24 species, 24 gifs, 0 flagged, 0 missing`** — now a
+  meaningful zero.
+- **Path hygiene:** outputs moved from the frozen `shots/LEGEND-20261202/` to stable `shots/GAIT/`
+  (`--out DIR` for a named comparison), matching the still legend's overwrite-in-place convention,
+  and the hub card's links were repointed and re-proven against the served page.
+- **Still true:** no art touched, nothing promoted; the deploy and the clerk lane remain
+  human-blocked.
