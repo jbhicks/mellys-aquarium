@@ -29,6 +29,47 @@ slot C journal entry records the new location. Logged as drift, not solved: the
 duty-holder and C-gemini must re-agree the mapping per README §4 — nobody invent
 one here.
 
+## Duty census — 2026-12-02 (A duty, measured, and it corrected the board)
+
+| what | measured value |
+|---|---|
+| serve.py :8091 (slot A page) | pid **16739** (board previously claimed 96245 — stale) |
+| shot_server :8082 | pid **16741** (was 96247) |
+| review hub :8094 | pid **16737** (was 96249); hub regenerated, served page proves 1 open item |
+| web sim server :8665 | pid 3219 (unchanged) |
+| brs-node sim | exercised by the suite (brs-sim PASS), no persistent PID |
+| fleet / art | 24 roster species, 12-cell law; `legend` + `gait-selftest` stages green on merged bytes |
+
+**Roku facts, measured on `:8060/query/device-info` (the board/runbook language said "all three
+report developer-enabled=false"; that is no longer the whole truth):**
+
+| device | model | developer-enabled | `:80` |
+|---|---|---|---|
+| 192.168.1.158 (living room) | 3830R | **true** | 401 `Digest realm="rokudev"` — dev server up |
+| 192.168.1.244 (bedroom) | 3820R2 | false | no response |
+| 192.168.1.221 / .211 | — | no response on 8060 | offline |
+
+A `ROKU_DEV_PASSWORD` **is** present in `~/.config/roku_env.sh` (an orchestrator grep filtered
+the line out because the variable name contains "PASS", and it briefly reported the store as
+empty — corrected by re-measuring). So the living-room device is deploy-capable now; what it lacks
+is the human's deploy word, which is separately gated and has not been given.
+
+## Integration — 2026-12-02: `swarm/backlog-blitz` merged into `main` (A duty, witness-green)
+
+Slot B's batch (6 commits, 37 files, +5,750/-446: FISH-MOVE-02/03/07/08, REEF-04/08, REL-02..07,
+LIB-01/02, FISH-ART-02/09, REEF-06e probes + 12 new suite stages) was **local-only and
+unpublished**; `live/B` itself has been stale since 2026-12-01 06:43.
+
+- Merge base `46df0f2`; `git merge-tree` reported **zero conflicts**, merged as `9490ec4`.
+- **No shipped art and no `tools/webgl/*.js`** on the branch → the studio page and the legend
+  attestation are untouched, and `legend` stayed green through the merge.
+- `check_all --full` on the merged tree: **PASS 47 / FAIL 0 / N-A 0** (45 stage entries +
+  deterministic double-package + brs-node boot witness), including all 12 of B's new stages.
+- One deletion checked rather than reverted: the branch dropped the "ROKU-04 … do not re-add the
+  `sim-witness` stage" note from `check_all.py`. ROKU-04 is **closed** (DECISION-LOG: `witness.py`
+  deleted, closed by `identity.py`), so removing the stale guard was correct — no restore.
+- Suite is now 45 stage entries (was 34 on A's tip): slot A's `legend`/`gait-selftest` and slot B's 12 coexist.
+
 ## Volatile runtime state (duty keeps this fresh)
 
 Censused live 2026-11-29 ~14:3x (A duty) on `192.168.1.49` (Linux) — all three

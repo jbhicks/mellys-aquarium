@@ -55,10 +55,20 @@ locally instead and is complete. No provider config edited — pointing it at a 
 would just move the failure. `lemonade/Qwen3.6-35B-A3B-GGUF` remains the clerk tier when an
 endpoint has a model (Qwen3.8-27B cannot host a sub-agent loop — forced `tool_choice` refused).
 
-**Device:** still **undeployed**, and this one is genuinely human-blocked — all three online
-Rokus report `developer-enabled=false` and refuse `:80`. Waiting on dev mode + the new `.244`
-per-device password for `~/.config/roku_env.sh`. Build 45 stays packaged and gated
-(`md5 5ed73bc5…` after a plain rebuild).
+**Device: nothing is installed, and the blocker is now only the human's word, not the hardware.**
+Measured 2026-12-02 on `:8060/query/device-info`: the living-room **3830R (`.158`) reports
+`developer-enabled=true`** and its dev server answers `:80` with `401 Digest realm="rokudev"`; the
+bedroom **3820R2 (`.244`) reports `false`**; `.221`/`.211` do not answer on 8060. A
+`ROKU_DEV_PASSWORD` **is** in `~/.config/roku_env.sh` — an earlier pass reported the store as empty
+because the grep pattern excluded any line containing "PASS", which is exactly the kind of
+measurement artifact the measured-numbers law exists to catch. Recorded on TV: v0.25.43; the
+candidate is build 45.
+The candidate zip has been rebuilt from the post-merge tree (`dist/aquarium.zip` 13,530,940 B,
+**md5 `b3422c4e51181307c8848ac4f0b2eb54`**, `major/minor/build = 0/25/45`, and its embedded
+`manifest` is byte-identical to the tree's — i.e. a plain production build, not a `--sim` or
+`--store` leftover). The identity `5ed73bc5…` recorded earlier is superseded by the merge.
+`tools/deploy_roku.py` re-runs the blocking `--deploy` gate itself before a byte leaves, and
+installing still requires the explicit human word (separately gated).
 
 ## Status snapshot — 2026-12-01 execution round (orchestrator A duty, after the queue walk)
 
