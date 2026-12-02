@@ -430,9 +430,11 @@ Releases.
 
 ### Final visual & engineering checklist before `v1.0.0` freeze
 
-- [ ] Clear the remaining open `VERIFY` item (`FA-V32` / V-42 flame angel
-      source) and deploy `v0.25.45`. V-40, V-39, and V-37 were signed 2026-12-01
-      (re-anchor the 12f landmark pool, accept spotfin as-is, sunlit eye baseline).
+- [x] Clear the remaining open `VERIFY` items (`FA-V32` / V-42 flame angel
+      source, and V-43 its in-tank A/B) — both signed 2026-12-01, V-43 as
+      "keep shipped, close FA-V32". Deploy of `v0.25.45` is still BLOCKED: every
+      online Roku device reports `developer-enabled=false` and the 3830R is off-LAN
+      (APPROVALS row 49). V-40, V-39, and V-37 were signed 2026-12-01 as well.
 - [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
       frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
       and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).

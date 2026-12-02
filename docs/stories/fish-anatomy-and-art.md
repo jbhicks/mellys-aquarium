@@ -742,6 +742,18 @@ the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
       `cut/flame_angel.png`, `swim.py` (TAIL style ~L125), and
       `images/fish/{flame_angel,turn_flame_angel,turn2_flame_angel}_{r,l}.png`.
 
+### FA-V32 CLOSED 2026-12-01 (V-43 word: keep shipped)
+
+The adopted Maerz 2012 source was baked, gated and then RENDERED on the channel runtime
+(`tools/webgl/pilot/fa42_tank_ab.py`, roster-pinned sim build, 28 frames). Result: the fish height cost
+ships (+13.7% on the runtime's own ruler, 54.8 to 62.3 cell px) but the fan colour win does not (lobe
+saturation 63.3% to 63.7% in tank = +0.4 pts, against +11.2 pts on the sheet; lobe darker against its own
+body by 22.2 vs 17.0 val pts). Shape and hue do improve. Nothing was promoted. The lane is closed with the
+in-tank numbers as its recorded reason, so a future round must not re-open it on sheet-scale measurements;
+re-opening requires a new source whose fan advantage survives COMPOSITING, measured in the tank. The
+turn-sheet drift this round exposed (turn art stayed shipped while cruise art changed) is a pipeline finding
+and stands on its own merits.
+
 ### Gate note
 
 After the re-bake: `tools/webgl/pilot/fish_gate.py` six stages + legend

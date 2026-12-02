@@ -254,7 +254,8 @@ CURATED = [
      "partially incurable by this source, and option 3 spends another sourcing round. The fleet legend "
      "law also still applies: any promotion re-runs the 24-row legend from the production bytes before "
      "the word on deployment.\n"
-     "YOUR CALL: reply 'promote' / 'keep shipped, close FA-V32' / 're-cut the fan only'.",
+     "YOUR CALL: reply 'promote' / 'keep shipped, close FA-V32' / 're-cut the fan only'.\n"
+     "VERDICT 2026-12-01 (human, queue walk): KEEP SHIPPED, CLOSE FA-V32 — the measured reason to adopt (caudal-lobe saturation +11.2 pts on the sheet) does not reach the screen (+0.4 pts in the tank, and the lobe is darker against its own body), while the height cost does (+13.7% on the runtime's own ruler). No art byte promoted: the shipped sheet stays cut from the Maerz 2010 frame, and the 2012 photo remains a licensed reference in tools/fish-photo/src/ that derives no shipped byte. FA-V32 is closed WITH the in-tank measurement as its recorded reason, so the lane is not re-litigated on sheet-scale numbers. VERIFY-43 CLOSED.",
      "shots/FA42/tank_ab_fan.png shots/FA42/tank_ab_crops.png shots/FA42/tank_frame_shipped.png "
      "shots/FA42/tank_frame_candidate.png shots/FA42/tank_overlay_shipped.png "
      "shots/FA42/tank_overlay_candidate.png shots/FA42/tank_ab_digest.txt shots/FA42/ab_fan.png "
@@ -739,7 +740,8 @@ VERIFY = [
     {"vid": "V-43", "short": "flame angel RENDERED on the channel runtime: the caudal-fan saturation "
       "win measured on the sheet (+11.2 pts) does NOT reach the screen (+0.4 pts, and darker vs its own "
       "body), while the height cost does (+13.7% on the runtime's own ruler) - promote / keep shipped / "
-      "re-cut the fan only", "card": "fa42-tank-43", "status": "open",
+      "re-cut the fan only", "card": "fa42-tank-43", "status": "signed",
+      "signed": "VERDICT 2026-12-01 (human, queue walk): KEEP SHIPPED, CLOSE FA-V32 — the measured reason to adopt (caudal-lobe saturation +11.2 pts on the sheet) does not reach the screen (+0.4 pts in the tank, and the lobe is darker against its own body), while the height cost does (+13.7% on the runtime's own ruler). No art byte promoted: the shipped sheet stays cut from the Maerz 2010 frame, and the 2012 photo remains a licensed reference in tools/fish-photo/src/ that derives no shipped byte. FA-V32 is closed WITH the in-tank measurement as its recorded reason, so the lane is not re-litigated on sheet-scale numbers. VERIFY-43 CLOSED.",
       "unblocks": ["FISH-ART-09 tail re-cut: whether FA-V32 closes as a win or as a dead end",
                    "FA42 turn-sheet re-cut lane"], "stories": ["FISH-ART-09"],
       "title": "In-tank A/B on the adopted Maerz 2012 art: the fan's shape wins and its colour does not, "

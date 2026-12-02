@@ -7303,3 +7303,31 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   one human action needed.
 - **Reversal.** Nothing shipped changed: `images/fish/flame_angel_*.png` are HEAD bytes, no provenance or
   manifest row moved, and the sim/species pin is inert unless `--sim-species` is passed.
+
+## 2026-12-01 — V-43 verdict: FA-V32 CLOSED as "keep shipped" (the lane's own measurement is the reason)
+
+- **The word.** In the queue walk the human chose **keep shipped, close FA-V32**, on the in-tank evidence
+  rather than the sheet evidence: the caudal-lobe saturation gain that justified adopting Maerz 2012
+  (+11.2 pts on the sheet) measures **+0.4 pts** on the channel runtime, while the height cost does reach the
+  screen (+13.7% on the runtime's own ruler). Nothing was promoted, so there is no art byte to reverse.
+  Recorded in APPROVALS row 50, on the hub card `fa42-tank-43`, and VERIFY-43 cleared from the served
+  verify page in the same round it was answered (INCIDENTS #11 law).
+- **Provenance kept honest.** `tools/fish-3d/CREDITS.md` and `tools/fish-photo/REFERENCES.md` said "sheet
+  promotion is a separate open word"; both now say **NOT PROMOTED**, with the measured reason, so no future
+  round reads the 2012 adoption as a half-finished promotion. `docs/stories/fish-anatomy-and-art.md` carries
+  the closure with an explicit re-opening condition (a new source whose fan advantage survives COMPOSITING,
+  measured in the tank). The release checklist's last open VERIFY item is cleared; the `v0.25.45` deploy line
+  now states its real blocker.
+- **A trap removed.** `tools/fish-photo/cut/flame_angel.png` and `out/flame_angel_{r,l}.png` held
+  CANDIDATE bytes in the paths the photo pipeline treats as canonical. Since the lane is closed and the
+  shipped art is untouched, those files moved to gitignored `tmp/fa_v32/candidate_art/`; leaving them would
+  have been the next round's "which fish is this?" bug.
+- **Device route.** The human will enable developer mode on the Bedroom Roku (3820R2, `.244`), which
+  supersedes the v0.21.2 warning at `deploy_roku.py:170` that this device must never be a target. The
+  comment and the runbook device table must be updated in the round the install actually lands — not now,
+  because nothing has been installed and a comment is a claim about the world. The enable flow sets a NEW
+  per-device password, so the stored 3830R credential will not authenticate it; the deploy stays blocked
+  until that is supplied.
+- **Next lane (human's choice).** The four **in-domain** eye defects V-41 left held: anthias, garibaldi,
+  mandarin, stripebelly. Diagnosis first, per the plan gate — measured baseline per species, then one
+  species at a time.
