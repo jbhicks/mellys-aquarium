@@ -6,7 +6,10 @@ and deployment the easiest path.
 
 ## ROKU-01 — Mandatory compile/package/art preflight and safe deployment
 
-**Priority/status:** M0/M5 / Ready.
+**Priority/status:** M0/M5 / Done — gate wired end-to-end 2026-11-21 and device-witnessed
+across v0.25.30–v0.25.44 (`check_all --deploy`, `deploy_roku.py`, `verify_deploy.py`);
+v0.25.45 is packaged and gate-green, hardware-blocked on Bedroom Roku `3820R2` (`.244`)
+developer mode (`APPROVALS` row 49).
 
 ### Current evidence
 
@@ -27,9 +30,9 @@ false verification.
 - Preserve useful installer error extraction and report the failed stage plainly.
 - Do not deploy accelerated clocks, forced-hour hooks, demo behavior, or review
   variants. Assert release defaults in preflight.
-- **Fast-forward merge to `main`:** Once the fleet gate is green and hardware
-  witness passes (current v0.25.26 status), merge `feat/fish-integrity-milestone`
-  to `main` (`--ff-only`) to retire the 50-commit integration debt.
+- **Fast-forward merge to `main` (retired):** `feat/fish-integrity-milestone` was
+  superseded and deleted upstream (`APPROVALS` row 18 closed MOOT 2026-12-01);
+  `origin` carries only `main`.
 
 ### Acceptance
 
@@ -58,8 +61,16 @@ for the current build.
   `19900b1b…`, 18,052,348 B) and red fixture runs catching a planted
   `forceHour: 12.0` and a demo-patched `visitDelay`. ROKU-01's remaining
   acceptance clauses (install result, launch/runtime status) already live in the
-  install-error extraction + `verify_deploy.py` :8087 witness path; first
-  gate-guarded deploy happens at the next human deploy word.
+  install-error extraction + `verify_deploy.py` :8087 witness path.
+- **Closure & current deploy state (2026-12-02):** gate-guarded deploys have been
+  executed and device-witnessed through **v0.25.44** (2026-11-29, md5 `2b998ad6`
+  MATCH). `tools/roku_config.py` centralized LAN/device identity configuration
+  (`REL-01`). **v0.25.45** (`dist/aquarium.zip` md5 `5ed73bc5…`, 13,521,834 B)
+  passes `check_all --deploy` (25/0 on `bdfdf69`) and `check_all --full` (34/0 on
+  `9af887b`); hardware installation is blocked until developer mode is enabled on
+  the newly authorized Bedroom Roku `3820R2` (`.244`, `APPROVALS` row 49; `3830R`
+  `.158` is off-LAN; `deploy_roku.py:170` comment & runbook device table update
+  when the install actually lands).
 
 ## ROKU-02 — Incremental BrightScript modularization
 
@@ -141,11 +152,14 @@ closed). This is an environmental block, not a soak result. Leave the Roku idle
 for Aquarium to start; the logger is `/tmp/opencode/roku03-soak-v0.25.41.log`.
 No ROKU-03 verdict is claimed.
 
-**2026-11-29 FIRST COMPLETE SOAK (in progress):** v0.25.43 console recorded
-LIVE 02:14-03:17+ — 68 advancing stats lines, 0 gaps, 0 errors, memLevel
-normal throughout, fps median 35.4 at night; 33 rotating species retirements
-(V-30 digest folded into its card). Stability clause looking clean; full-night
-number pending, see DECISION-LOG 2026-11-29. Standing rig promoted: `tools/sim/roku03_soak_recorder.py` + `tools/sim/roku03_soak_digest.py`.
+**2026-11-29 – 2026-11-30 FIRST COMPLETE SOAK (CLOSED CLEAN):** v0.25.43 →
+v0.25.44 console recorded across an **18.3 h** span (618 LIVE + 465 REPLAY,
+2 gaps, 0 errors, `memLevel=normal` ×1,083, availKiB floor 440,572, uptime
+t=0→39,939 s, 535 rotating evictions across 23 species, worst `artTotalKiB`
+62,003 KiB). Standing rig promoted: `tools/sim/roku03_soak_recorder.py` +
+`tools/sim/roku03_soak_digest.py` + `tools/sim/soak_watchdog.py`. Next soak
+target is **v0.25.45** (`V-38` F12 + `V-36` multi-retire), hardware-blocked on
+Bedroom Roku `3820R2` (`.244`) developer mode (`APPROVALS` row 49).
 
 ### Implementation shape
 
@@ -167,7 +181,9 @@ scenario and generalized regression test.
 
 ## ROKU-04 — Simulator/build identity, workspace/runtime safety, and screensaver witness workflow
 
-**Priority/status:** M0/M5 / Ready.
+**Priority/status:** M0/M5 / Done — closed 2026-11-19 (`797da99`: `tools/webgl/identity.py`
+provenance + `deploy_roku.py --witness`); confirmed closed 2026-12-01 (`75660d9`: temporary
+untracked `tools/sim/web/witness.py` deleted).
 
 ### Current evidence
 
@@ -203,15 +219,24 @@ Every capture names its checkout, build, and source hash. A stale server fails
 loudly. No agent restarts another measurement's server, edits another lane's
 work, or captures a different tree than the report claims.
 
+### Status — closed (2026-11-19; confirmed 2026-12-01)
+
+- `tools/webgl/identity.py` (`797da99`) reports `branch@sha`, dirty state, and zip
+  `sha256` across `tools/webgl/serve.py`, `tools/webgl/shot_server.py`, and
+  `tools/sim/web/server.py`.
+- `tools/deploy_roku.py` + `tools/verify_deploy.py --observe` implement the Roku OS 16
+  screensaver install-identity and telnet witness workflow without power-cycling.
+- Multi-agent worktree isolation was re-armed 2026-11-27 under `tools/webgl/coord/README.md`
+  v2.2 (lifting the earlier single-worktree posture).
+- The experimental untracked `tools/sim/web/witness.py` script was deleted on
+  2026-12-01 (`75660d9`), leaving `ROKU-04` closed on `identity.py` + `deploy_roku.py --witness`.
+
 ## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
 
-**Priority/status:** M5 / REOPENED 2026-11-28 — law shipped and witnessed; on the
-current catalog the budget now evicts a species **on every normal run** (V-30).
-Originally recorded as closed because the defect class (channel bitmap heap, not OS
-memory) had no owner: ROKU-03 covers the soak, not the budget law.
-
-Recorded as a closed story because the defect class (channel bitmap heap, not OS
-memory) had no owner: ROKU-03 covers the soak, not the budget law.
+**Priority/status:** M5 / **Implemented in build 45 (`v0.25.45` staged; hardware soak
+blocked on `.244` dev mode, `APPROVALS` row 49)** — originally closed on v0.25.30,
+reopened 2026-11-28 (`V-30`), and resolved on `main` via signed `V-30` (40 MiB law
+stands), `V-36` (multi-retire to ≤ 37 MiB), and `V-38` (lossless F12 12-cell swim fleet).
 
 ### Current evidence
 
@@ -286,15 +311,36 @@ it), or accept the eviction and state N-1 on the legend. Regression coverage
 already exists (`artDrops` in `pilot/watch_console.py`); what is missing is a
 gate that FAILS when a catalog species is absent from the live set.
 
+### Resolution executed on `main` (2026-11-29 – 2026-12-01, staged in v0.25.45)
+
+- **V-30 signed 2026-11-29 (`f07a9c8`, `APPROVALS` row 36):** "cut art bytes to fit" —
+  the 40 MiB Express budget law stands (no per-device tiers). `species_eviction_gate_selftest.py`
+  is wired into `check_all.py`.
+- **V-36 signed & implemented 2026-11-29 (`4be5589`, compile fix `682bd39`, `APPROVALS`
+  row 42):** `activateSpecies` now multi-retires oldest-first until fish art is ≤
+  `artRetireTargetBytes()` (37 MiB; floor 4 and 40 MiB trigger unchanged). Proven by
+  `tools/sim/v36_multiretire_law.py` (soak peak 54,792 → 36,528 KiB in 4 retirements).
+- **V-38 signed & promoted 2026-11-30 / 2026-12-01 (`1e5f19a`, `bdfdf69`, `APPROVALS`
+  row 44):** lossless F12 12-cell swim-sheet diet promoted across all 24 catalog
+  species (`fishFrames()` 24 → 12; 48/48 promoted sheets re-verified byte-exact
+  `cell k == pre-promotion cell 2k` in `5559260`; `frames_law_selftest.py` and
+  `test_bake_contract.py` wired into `check_all.py`). Loaded fleet art drops
+  71.30 → 41.38 MiB (swim art 59.82 → 29.93 MiB; ~26.4 MiB at modal 16-set roster).
+  Optional `W0.87` combo re-shrink stays a separate future verdict if build-45 hardware
+  soak still requires margin.
+- **Current state:** packaged in `v0.25.45` (`dist/aquarium.zip` md5 `5ed73bc5…`,
+  13,521,834 B, `check_all --full` 34/0 on `9af887b`); hardware deploy and soak
+  witness are blocked until developer mode is enabled on Bedroom Roku `3820R2`
+  (`.244`, `APPROVALS` row 49).
+
 
 ## ROKU-06 — Structured review hub & depth-bucket water tinting
 
-**Priority/status:** M5 / In progress — half-1 (structured review hub +
-`PROSE_LEFTOVER` guard) shipped 2026-11-24 (`029c630`: `--with-scanned` dead
-path deleted, `CARDS` + `VERIFY` registries are sole content source, 25-phrase
-scanner enforces 0 uncovered pending lines in `--check`); half-2 (`depthBuckets`
-water-extinction tinting) is Ready and zero per-frame cost (`source/main.brs:244`
-already bakes `coolDim(bk.tint, lf)` into pre-scaled `mid`/`far` sheets).
+**Priority/status:** M5 / **Done (2026-11-25)** — half-1 (structured review hub +
+`PROSE_LEFTOVER` guard) shipped 2026-11-24 (`029c630`) and was hardened with
+`hub-evidence` (`ad8110b`, 2026-11-30); half-2 (`depthBuckets` water-extinction
+tinting) was signed off (`VERIFY-15` "TINT OK", `APPROVALS` row 23) and deployed +
+witnessed in **v0.25.39** (`VERIFY-14`, 2026-11-25, `APPROVALS` row 22).
 
 ### Goal
 
@@ -360,6 +406,9 @@ exhibit subtle, measured water-depth attenuation matching the reef's haze curve.
   chroma shift, with an open-water control showing the backdrop did not move).
   A matched simulator A/B is **not** possible and is deliberately not claimed:
   spawns are unseeded, so two runs are never the same two fish.
-- Status: implemented, gated, packaged as **v0.25.37**, human verdict owed as
-  `VERIFY-15` (tint right / softer / harder) with the deploy word bundled into
-  `VERIFY-14`. Device A/B remains open until a deploy word.
+- Status: **DONE / CLOSED (2026-11-25).** `VERIFY-15` signed 2026-11-25 ("Pass on
+  VERIFY-15 on my end" — TINT OK as tuned, `APPROVALS` row 23); bundled into
+  **v0.25.39** (`ad2395ef…`, `VERIFY-14` signed + deployed + witnessed 2026-11-25,
+  `APPROVALS` row 22). Half-1 hub evidence resolution was subsequently hardened
+  with `tools/review_page_selftest.py` (`ad8110b`, wired into `check_all.py` as
+  `hub-evidence`).

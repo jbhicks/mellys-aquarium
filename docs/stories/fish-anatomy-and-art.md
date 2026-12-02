@@ -645,7 +645,12 @@ changes; deploy word for any resulting build stays human.
 
 ## FISH-ART-08 — Eye-stripe blackening and eye anatomy preservation
 
-**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+**Priority/status:** P1 / **Diagnosed — blocked on `VERIFY-44` (`APPROVALS` row 51,
+`hub#eye-anchor-44`; 2026-12-02).** Fleet-wide eye diagnosis ran under `FISH-ART-10`
+(`V-39` spotfin closed accept-as-is, `V-41` sunlit calibration domain `SUNLIT_HEAD_MAX = 120.8`
+signed); the 4 remaining in-domain defects split four ways (`9af887b`: 1 gate artefact
+`anthias`, 1 double fault `stripebelly_puffer`, 2 zero-anchor species `garibaldi_damselfish`
+and `mandarin_fish`). No art edits until `V-44` selects a road.
 
 **Report (human):** some fish still show a dark stripe crossing the eye area,
 making the eye read as black rather than as a distinct pupil/ring on tissue.
@@ -673,7 +678,8 @@ the fleet legend shows the repaired species against source photos.
 
 ## FISH-ART-09 — flame_angel caudal fin reads as a brown blob
 
-**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+**Priority/status:** P1 / **CLOSED 2026-12-01 (`VERIFY-43`: "keep shipped", `2400b7a`,
+`APPROVALS` row 50).** No art byte promoted; shipped sheets remain on Maerz 2010.
 
 > Evidence correction (2026-11-29): the grid overlay (tools/webgl/shots/FA09/fa09_tail_grid.png,
 > 25/100px, polygon #2 stroked red) confirms the diagnosis: polygon #2 spans src
@@ -738,9 +744,12 @@ the tone-vs-photo gate compare against the SAME rubble-tinted photo pixels
       confirmed); ray edge energy +7.2%; `--caudal-sharpen` inert at cell scale.
       Evidence `tools/webgl/shots/FA-V32/digest.txt`; promotion is a human call
       (V-32 card word-executed paragraph). Legend regeneration rides promotion.
-- [ ] Files: `flame_angel_maerz.polys.json`, `cutout_subject.py`,
-      `cut/flame_angel.png`, `swim.py` (TAIL style ~L125), and
-      `images/fish/{flame_angel,turn_flame_angel,turn2_flame_angel}_{r,l}.png`.
+- [x] V-42 source adoption & V-43 runtime A/B complete (`75660d9`, `4843988`, `2400b7a`):
+      `flame_angel_maerz2012.{jpg,polys.json}` archived in `tools/fish-photo/src/` as a
+      licensed non-promoted reference; shipped
+      `images/fish/{flame_angel,turn_flame_angel,turn2_flame_angel}_{r,l}.png` kept
+      unchanged on Maerz 2010; candidate `cut/` and `out/` artifacts moved to gitignored
+      `tmp/fa_v32/candidate_art/`.
 
 ### FA-V32 CLOSED 2026-12-01 (V-43 word: keep shipped)
 
@@ -786,14 +795,22 @@ photographer and the same license as the shipped photo, so adoption is a CREDITS
 row swap rather than a new license review. C shows the highest ray energy but the
 fish is small in a two-fish frame with a strong blue cast — worst cutout material.
 
-Status: **V-42 open**, nothing adopted. Candidates live in gitignored
-`tmp/fa_v32/`; adoption = copy into `tools/fish-photo/src/`, log provenance in
-`tools/fish-3d/CREDITS.md`, then re-cut + re-film + fleet legend before any art
-byte is promoted.
+Status: **V-42 signed 2026-12-01 (adopt A — Maerz 2012, `75660d9`, `APPROVALS` row 48)** —
+copied into `tools/fish-photo/src/flame_angel_maerz2012.{jpg,polys.json}`, provenance
+logged in `tools/fish-3d/CREDITS.md` and `tools/fish-photo/REFERENCES.md`, re-cut,
+re-baked, sheet-A/B measured (`fa42_ab.py`), and rendered on the channel runtime
+(`fa42_tank_ab.py`, `4843988`). **V-43 signed 2026-12-01 ("keep shipped", `2400b7a`,
+`APPROVALS` row 50)** — nothing promoted, shipped bytes unchanged, lane **CLOSED**
+(see `FA-V32 CLOSED` above).
 
 ## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
 
-**Priority/status:** P1 / New — Ready for diagnosis (raised 2026-11-28).
+**Priority/status:** P1 / **Blocked on `VERIFY-44` (`APPROVALS` row 51, `hub#eye-anchor-44`;
+2026-12-02).** Fleet eye gate (`eyeread`) wired into `fish_gate.py`; `V-39` spotfin closed
+accept-as-is (`d117ba3`), `V-40` yellow_tang landmark median signed (`d117ba3`), and `V-41`
+sunlit calibration domain (`SUNLIT_HEAD_MAX = 120.8`) signed (`75660d9`). Full-law replay
+diagnosis of the 4 remaining in-domain defects (`9af887b`) split them four ways (1 gate
+artefact, 1 double fault, 2 zero-anchor species); no art or gate edits until `V-44` lands.
 
 ### Viewer story
 
@@ -1223,4 +1240,29 @@ the only shape that neither invents passes nor blesses defects.
 
 Evidence: `tools/webgl/shots/EYE-SUNLIT/eye_sunlit_domain.png` (18 cards, whole
 cell + boxed detector anchor, class-coded) and `digest.txt`, served on hub card
-`eye-sunlit-41` as **VERIFY-41**.
+`eye-sunlit-41` as **VERIFY-41** (**SIGNED 2026-12-01: "accept the domain"**, `75660d9`,
+`APPROVALS` row 47).
+
+### Four in-domain defects diagnosed — split four ways (measured 2026-12-02, VERIFY-44)
+
+Before touching art on the four remaining in-domain defects (`9af887b`, `APPROVALS` row 51,
+`DECISION-LOG` 2026-12-02), a report-only full-law replay (`eye_verdict_at_anchor.py`,
+reproducing published arcs to `0.000` max delta and exact segment counts across all 17
+species) evaluated every legal anchor the gate would accept (`arc >= 0.35`,
+`bg_in_ring <= 0.455`):
+
+- **Sub-pixel scale:** every head-on eye in the fleet (cleared PASS anchors included) is a
+  `0.5–2.8` native-px structure measured at `UP=6` NEAREST duplication. `measure_cell()`
+  picks the argmax-contrast dark blob per radius and only then applies the law.
+- **`anthias` (gate artefact):** 32 legal anchors, **20 real PASSes** (best arc 0.71, 2
+  segments); its published anchor sits on a purple fin ray at the ladder floor (0.50 native
+  px) with 53% of the annulus on background.
+- **`stripebelly_puffer` (double fault):** fails both L1 and L2 (arc 0.34, 0 segments); 5
+  legal anchors reach L1, **none passes L2**, so a gate-aim fix alone cannot clear it.
+- **`garibaldi_damselfish` (0.09) & `mandarin_fish` (0.04):** **zero** legal anchors
+  anywhere in the cell.
+- `--facing-scan` geometry confirms cell 4 is genuinely the most head-on frame for all four
+  (wrong-cell ruled out); hand-picked anchors stay retired (E2c/E2d).
+
+Status: **VERIFY-44 OPEN** (`hub#eye-anchor-44`, `APPROVALS` row 51). No art touched, gate
+untouched, nothing promoted.
