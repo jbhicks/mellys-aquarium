@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""environment_laws.py - BrightScript brs-node regression laws for source/environment.brs
+and the per-item scenery sway runtime in source/main.brs (REEF-04 / REEF-08).
+
+Proves the real BrightScript code under brs-node:
+
+  E1 PLANKTON TIER-SIZE  syncPlanktonDepthTiers() sets 3 depth parallax tiers
+                         (z=4/17/45, speed 0.55x/1.0x/1.55x, amp 0.60x/1.0x/1.45x)
+                         AND preserves the MS-01 6-region size*2+tint indexing law:
+                         Tier 0 (far) uses si=0 (regs 0..1), Tier 1 (mid) uses si=1
+                         (regs 2..3), Tier 2 (near) uses si=2 (regs 4..5), and
+                         respects p.bright (selects speckBright vs speckDim).
+  E2 NIGHT SHIMMER       updateCaustics() night shimmer (lightBucket=2) preserves
+                         p.si (never collapses mid/near motes down to si=0 regs 0..1)
+                         and never clobbers an active p.bright bioluminescent flash.
+  E3 CAUSTICS EVOLUTION  updateCaustics() evolves day caustic frames (0->1->2) with
+                         a 6-second stagger between layer 0 and layer 1, slows drift
+                         to 0.72x at twilight (lightBucket=1), and frees sprites at
+                         night (lightBucket=2).
+  E4 DAY CYCLE & TINT    dayParams() smoothstep interpolation, lightBucketFor() /
+                         glowLevelFor() thresholds, sceneTint() night=0 identity,
+                         and coolDim() channel bounds over 24h.
+  E5 PER-ITEM SWAY       Real updateScenery()/swayRate()/swayPhase() from main.brs +
+                         buildSwayPP()/swayItemFps() from environment.brs:
+                         (a) 16f@4.8fps legacy items match global clock bit-for-bit;
+                         (b) mixed 32f@9.6fps + 16f@4.8fps sheets advance independently
+                             through all 32 / 16 frames with zero OOB and ~2x step rate;
+                         (c) ping-pong mode builds [0..nf-1, nf-2..1].
+
+Usage:
+  python tools/sim/environment_laws.py
+Exit 0 iff all 5 laws pass under brs-node.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ENV_BRS = os.path.join(ROOT, "source", "environment.brs")
+MAIN_BRS = os.path.join(ROOT, "source", "main.brs")
+
+MANIFEST = (
+    "title=Environment Laws BRS Proof\n"
+    "major_version=1\nminor_version=0\nbuild_version=0\n"
+)
+
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def extract_brs_funcs(src_path, names):
+    """Extract named function/sub blocks verbatim from a BrightScript file."""
+    text = open(src_path, encoding="utf-8").read()
+    blocks = []
+    for name in names:
+        m = re.search(
+            r"^((?:function|sub)\s+%s\b[\s\S]*?^end\s+(?:function|sub))" % re.escape(name),
+            text,
+            re.M,
+        )
+        if not m:
+            raise RuntimeError("Could not extract %s from %s" % (name, src_path))
+        blocks.append(m.group(1))
+    return "\n\n".join(blocks) + "\n"
+
+
+TEST_MAIN = r'''
+' Minimal helpers normally provided by source/main.brs (only what environment.brs calls)
+function rgb(r as integer, g as integer, b as integer) as integer
+    return (r << 24) or (g << 16) or (b << 8) or &hFF
+end function
+
+function lerpColor(a as integer, b as integer, f as float) as integer
+    ra = (a >> 24) and &hFF
+    ga = (a >> 16) and &hFF
+    ba = (a >> 8) and &hFF
+    rb = (b >> 24) and &hFF
+    gb = (b >> 16) and &hFF
+    bb = (b >> 8) and &hFF
+    r = int(ra + (rb - ra) * f + 0.5)
+    g = int(ga + (gb - ga) * f + 0.5)
+    bl = int(ba + (bb - ba) * f + 0.5)
+    return rgb(r, g, bl)
+end function
+
+function acosDeg(x as float) as float
+    if x < -1.0 then x = -1.0
+    if x > 1.0 then x = 1.0
+    return (1.5707963 - x - (x * x * x) / 6.0) * 57.29578
+end function
+
+function siteLocation() as object
+    return { lat: 33.45, lon: -112.07 }
+end function
+
+function bitmapBytes(bm as object) as integer
+    return bm.GetWidth() * bm.GetHeight() * 4
+end function
+
+function sceneBitmap(file as string) as dynamic
+    return CreateObject("roBitmap", { width: 320, height: 184, AlphaEnable: true })
+end function
+
+function makeMockSprite(x as integer, y as integer, reg as object, z as integer) as object
+    sp = {
+        x: x, y: y, z: z, reg: reg, removed: false, changes: 0,
+        SetZ: sub(nz as integer)
+            m.z = nz
+        end sub,
+        SetRegion: sub(nr as object)
+            m.reg = nr
+            m.changes = m.changes + 1
+        end sub,
+        MoveTo: sub(nx as integer, ny as integer)
+            m.x = nx
+            m.y = ny
+        end sub,
+        Remove: sub()
+            m.removed = true
+        end sub
+    }
+    return sp
+end function
+
+function makeMockCompositor() as object
+    return {
+        NewSprite: function(x as integer, y as integer, reg as object, z as integer) as object
+            return makeMockSprite(x, y, reg, z)
+        end function
+    }
+end function
+
+sub report(tag as string, ok as boolean, detail as string)
+    st = "FAIL"
+    if ok then st = "PASS"
+    print "[ENVLAW] "; st; " "; tag; " "; detail
+end sub
+
+sub Main()
+    print "[ENVLAW] begin"
+
+    ' ---- E1: syncPlanktonDepthTiers MS-01 6-region size*2+tint & parallax ----
+    speckDim = []
+    speckBright = []
+    for i = 0 to 5
+        speckDim.push({ kind: "dim", idx: i, si: int(i / 2), tint: i mod 2 })
+        speckBright.push({ kind: "bright", idx: i, si: int(i / 2), tint: i mod 2 })
+    end for
+
+    plankton = []
+    for i = 0 to 9
+        brt = (i = 8)
+        sp = makeMockSprite(100, 100, speckDim[0], 4)
+        plankton.push({
+            vx: 10.0, vy: 4.0, amp: 10.0, phase: i * 0.7,
+            tint: i mod 2, si: 0, bright: brt, sprite: sp
+        })
+    end for
+    ctx = {
+        W: 1280, H: 720, lightBucket: 0, glowLevel: 0,
+        plankton: plankton, speckDim: speckDim, speckBright: speckBright,
+        caus: invalid
+    }
+    syncPlanktonDepthTiers(ctx)
+
+    e1_ok = true
+    e1_msg = ""
+    for i = 0 to 9
+        p = ctx.plankton[i]
+        reg = p.sprite.reg
+        if p.tier = 0 then
+            if p.sprite.z <> 4 or reg.si <> 0 or abs(p.vx - 5.5) > 0.01 then
+                e1_ok = false
+                e1_msg = e1_msg + "t0#" + i.ToStr() + "(z=" + p.sprite.z.ToStr() + ",si=" + reg.si.ToStr() + ") "
+            end if
+        else if p.tier = 1 then
+            if p.sprite.z <> 17 or reg.si <> 1 or abs(p.vx - 10.0) > 0.01 then
+                e1_ok = false
+                e1_msg = e1_msg + "t1#" + i.ToStr() + "(z=" + p.sprite.z.ToStr() + ",si=" + reg.si.ToStr() + ") "
+            end if
+        else if p.tier = 2 then
+            if p.sprite.z <> 45 or reg.si <> 2 or abs(p.vx - 15.5) > 0.01 then
+                e1_ok = false
+                e1_msg = e1_msg + "t2#" + i.ToStr() + "(z=" + p.sprite.z.ToStr() + ",si=" + reg.si.ToStr() + ",idx=" + reg.idx.ToStr() + ") "
+            end if
+            if p.bright and reg.kind <> "bright" then
+                e1_ok = false
+                e1_msg = e1_msg + "t2_bright_clobbered#" + i.ToStr() + " "
+            end if
+        end if
+    end for
+    if e1_msg = "" then e1_msg = "10/10 motes match tier z/speed/si/bright"
+    report("E1_plankton_tiers", e1_ok, e1_msg)
+
+    ' ---- E2: Night shimmer preserves p.si and does not clobber p.bright ----
+    ctx.lightBucket = 2
+    ctx.plankton[5].phase = 1.57
+    ctx.plankton[7].phase = 1.57
+    ctx.plankton[8].phase = 1.57
+    ctx.plankton[8].bright = true
+    ctx.plankton[8].sprite.SetRegion(speckBright[2 * 2 + 0])
+    updateCaustics(ctx, 0.0)
+
+    r5 = ctx.plankton[5].sprite.reg
+    r7 = ctx.plankton[7].sprite.reg
+    r8 = ctx.plankton[8].sprite.reg
+    e2_ok = (r5.si = 1 and r5.tint = 1) and (r7.si = 2 and r7.tint = 1) and (r8.kind = "bright" and r8.si = 2)
+    e2_msg = "m5=(si=" + r5.si.ToStr() + ",t=" + r5.tint.ToStr() + ") m7=(si=" + r7.si.ToStr() + ",t=" + r7.tint.ToStr() + ") m8=(k=" + r8.kind + ",si=" + r8.si.ToStr() + ")"
+    report("E2_night_shimmer", e2_ok, e2_msg)
+
+    ' ---- E3: Caustics 6s stagger evolution + 0.72x twilight drift + night free ----
+    cSp0 = makeMockSprite(0, 536, { id: "init" }, 6)
+    cSp1 = makeMockSprite(0, 536, { id: "init" }, 16)
+    L0 = { day: "caustic_a.png", tw: "caustic_a_tw.png", frames: ["caustic_a.png", "caustic_a2.png", "caustic_a3.png"], fr: 0, seq: 0, vx: 10.0, ph: 0.0, tile: 320, y: 536, z: 6, light: 0, bm: invalid, reg: invalid, sprites: [cSp0], bytes: 0 }
+    L1 = { day: "caustic_b.png", tw: "caustic_b_tw.png", frames: ["caustic_b.png", "caustic_b2.png", "caustic_b3.png"], fr: 0, seq: 1, vx: -10.0, ph: 100.0, tile: 320, y: 536, z: 16, light: 0, bm: invalid, reg: invalid, sprites: [cSp1], bytes: 0 }
+    ctxC = { W: 1280, H: 720, lightBucket: 0, compositor: makeMockCompositor(), caus: [L0, L1], plankton: invalid }
+    updateCaustics(ctxC, 7.0)
+    stagger_ok = (L0.fr = 0 and L1.fr = 1)
+    ph_day0 = L0.ph
+    updateCaustics(ctxC, 7.25)
+    d_day = L0.ph - ph_day0
+    ctxC.lightBucket = 1
+    ph_tw0 = L0.ph
+    updateCaustics(ctxC, 7.50)
+    d_tw = L0.ph - ph_tw0
+    tw_ok = (abs(d_day - 2.5) < 0.01) and (abs(d_tw - 1.8) < 0.01)
+    causticApply(ctxC, L0, 2)
+    night_ok = (L0.sprites.count() = 0 and L0.bytes = 0 and cSp0.removed)
+    report("E3_caustics_laws", stagger_ok and tw_ok and night_ok, "stagger=" + stagger_ok.ToStr() + " d_day=" + d_day.ToStr() + " d_tw=" + d_tw.ToStr() + " night_free=" + night_ok.ToStr())
+
+    ' ---- E4: Day cycle & tint invariants ----
+    keys = dayKeyframes(7.0, 18.75)
+    pNoon = dayParams(keys, 12.0)
+    pDusk = dayParams(keys, 19.6)
+    pNight = dayParams(keys, 23.0)
+    b_ok = (lightBucketFor(pNoon.light) = 0 and lightBucketFor(pDusk.light) = 1 and lightBucketFor(pNight.light) = 2)
+    g_ok = (glowLevelFor(pNoon.glow) = 0 and glowLevelFor(pDusk.glow) = 1 and glowLevelFor(pNight.glow) = 2)
+    ctxT = { sceneMan: { night_tint: { mid_reef: [0.2, 0.25, 0.36] } } }
+    t_day = sceneTint(ctxT, "mid_reef", 0)
+    t_ngt = sceneTint(ctxT, "mid_reef", 2)
+    t_ok = (t_day = &hFFFFFFFF and t_ngt <> &hFFFFFFFF)
+    c_day = coolDim(&h80A0C0FF, 1.0)
+    c_ok = (c_day = &h80A0C0FF)
+    report("E4_daycycle_tint", b_ok and g_ok and t_ok and c_ok, "buckets=" + b_ok.ToStr() + " glow=" + g_ok.ToStr() + " tint=" + t_ok.ToStr() + " coolDim=" + c_ok.ToStr())
+
+    ' ---- E5: Per-item sway frames + fps_hint + legacy-exact compatibility (REEF-08) ----
+    pp6 = buildSwayPP(6, false)
+    pp_ok = (pp6.count() = 10 and pp6[0] = 0 and pp6[5] = 5 and pp6[9] = 1)
+    fpsA = swayItemFps({ fps_hint: 9.6 }, 4.8)
+    fpsB = swayItemFps({}, 4.8)
+    fps_ok = (abs(fpsA - 9.6) < 0.001 and abs(fpsB - 4.8) < 0.001)
+
+    regs16 = []
+    for i = 0 to 15
+        regs16.push({ f: i })
+    end for
+    regs32 = []
+    for i = 0 to 31
+        regs32.push({ f: i })
+    end for
+    sp16 = makeMockSprite(0, 0, regs16[0], 17)
+    sp32 = makeMockSprite(0, 0, regs32[0], 17)
+    item16 = {
+        name: "anemone@fg", frames: 16, fps: 4.8, fpsScale: 1.0,
+        pp: buildSwayPP(16, true), regs: regs16,
+        insts: [{ offset: 3, frame: 3, rate: swayRate({}), ph: swayPhase({}), sprite: sp16 }]
+    }
+    item32 = {
+        name: "seagrass@front_mid", frames: 32, fps: 9.6, fpsScale: 2.0,
+        pp: buildSwayPP(32, true), regs: regs32,
+        insts: [{ offset: 0, frame: 0, rate: swayRate({}), ph: swayPhase({}), sprite: sp32 }]
+    }
+    ctxS = {
+        swayFps: 4.8, swayPP: buildSwayPP(16, true),
+        sceneItems: [item16, item32]
+    }
+    seen16 = {}
+    seen32 = {}
+    leg_mismatch = 0
+    oob = 0
+    for stp = 0 to 120
+        nowS = stp * 0.05
+        updateScenery(ctxS, nowS)
+        f16 = item16.insts[0].frame
+        f32 = item32.insts[0].frame
+        ' Legacy formula on item16 (fpsScale=1.0, rate=1.0, ph=0.0):
+        exp16 = (int(ctxS.swayPhase) + 3) mod 16
+        if f16 <> exp16 then leg_mismatch = leg_mismatch + 1
+        if f16 < 0 or f16 >= 16 or f32 < 0 or f32 >= 32 then oob = oob + 1
+        seen16[f16.ToStr()] = true
+        seen32[f32.ToStr()] = true
+    end for
+    e5_ok = pp_ok and fps_ok and (leg_mismatch = 0) and (oob = 0) and (seen16.count() = 16) and (seen32.count() = 32) and (sp32.changes > sp16.changes)
+    e5_msg = "pp6=" + pp_ok.ToStr() + " fps=" + fps_ok.ToStr() + " leg_mis=" + leg_mismatch.ToStr() + " oob=" + oob.ToStr() + " seen16=" + seen16.count().ToStr() + " seen32=" + seen32.count().ToStr() + " chg16=" + sp16.changes.ToStr() + " chg32=" + sp32.changes.ToStr()
+    report("E5_per_item_sway", e5_ok, e5_msg)
+
+    print "[ENVLAW] end"
+end sub
+'''
+
+
+def main():
+    sway_brs = extract_brs_funcs(MAIN_BRS, ["swayFps", "swayRate", "swayPhase", "updateScenery"])
+    tmp = tempfile.mkdtemp(prefix="envlaws_")
+    try:
+        zpath = os.path.join(tmp, "envlaws.zip")
+        logpath = os.path.join(tmp, "envlaws.log")
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("manifest", MANIFEST)
+            z.write(ENV_BRS, "source/environment.brs")
+            z.writestr("source/sway_slice.brs", sway_brs)
+            z.writestr("source/main.brs", TEST_MAIN)
+
+        t0 = time.time()
+        r = subprocess.run(
+            ["npx", "-y", "brs-node", zpath, "-a", "30", "-l", logpath],
+            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        )
+        dt = time.time() - t0
+        raw = ""
+        if os.path.isfile(logpath):
+            raw = open(logpath, encoding="utf-8", errors="replace").read()
+        raw = ANSI.sub("", raw + "\n" + r.stdout + "\n" + r.stderr)
+
+        lines = [ln.strip() for ln in raw.splitlines() if "[ENVLAW]" in ln]
+        results = []
+        for ln in lines:
+            m = re.search(r"\[ENVLAW\]\s+(PASS|FAIL)\s+(\S+)\s*(.*)", ln)
+            if m:
+                results.append((m.group(1), m.group(2), m.group(3)))
+
+        print("environment_laws (brs-node, %.2fs):" % dt)
+        for st, tag, detail in results:
+            print("  %-4s %-20s %s" % (st, tag, detail))
+
+        if len(results) < 5:
+            print("FAIL: expected 5 law lines, got %d" % len(results))
+            print(raw[-1000:])
+            return 1
+        ok = all(st == "PASS" for st, _, _ in results)
+        print("environment_laws:", "PASS (%d/5)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
+        return 0 if ok else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

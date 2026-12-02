@@ -137,10 +137,12 @@ sub updateCaustics(ctx as object, nowS as float)
     if ctx.planktonTiers = invalid and ctx.plankton <> invalid and ctx.plankton.count() > 0 then
         syncPlanktonDepthTiers(ctx)
     end if
-    ' Subtle organic night plankton shimmer for near/mid motes during deep night
+    ' Subtle organic night plankton shimmer for near/mid motes during deep night.
+    ' Preserves MS-01 p.si size index (si * 2 + tint) and skips active p.bright twinkles.
     if ctx.lightBucket = 2 and ctx.plankton <> invalid and ctx.speckDim <> invalid and ctx.speckDim.count() > 1 then
+        nDim = ctx.speckDim.count()
         for each p in ctx.plankton
-            if p.tier <> invalid and p.tier > 0 then
+            if p.tier <> invalid and p.tier > 0 and p.bright <> true then
                 ph = p.phase
                 if ph = invalid then ph = p.ph
                 if ph = invalid then ph = 0.0
@@ -148,7 +150,9 @@ sub updateCaustics(ctx as object, nowS as float)
                 if Sin(nowS * 0.85 + ph) > 0.65 then targetTint = 1
                 if targetTint <> p.nightShimmer then
                     p.nightShimmer = targetTint
-                    p.sprite.SetRegion(ctx.speckDim[targetTint])
+                    si = 0
+                    if p.si <> invalid then si = p.si
+                    p.sprite.SetRegion(ctx.speckDim[planktonRegionIdx(si, targetTint, nDim)])
                 end if
             end if
         end for
@@ -189,13 +193,60 @@ sub updateCaustics(ctx as object, nowS as float)
     end for
 end sub
 
+' Flat region index for MS-01 3-size x 2-tint speck kits (fallback for 2-region kits).
+function planktonRegionIdx(si as integer, tint as integer, nRegs as integer) as integer
+    if nRegs <= 0 then return 0
+    t = tint
+    if t < 0 then t = 0
+    if nRegs >= 6 then
+        s = si
+        if s < 0 then s = 0
+        if s > 2 then s = 2
+        idx = s * 2 + (t mod 2)
+    else
+        idx = t mod nRegs
+    end if
+    if idx >= nRegs then idx = nRegs - 1
+    return idx
+end function
+
+
+' Per-item sway frame sequence (loop or ping-pong) and optional per-sprite fps_hint (REEF-08).
+function buildSwayPP(nf as integer, loopMode as boolean) as object
+    pp = []
+    if nf <= 0 then return pp
+    for i = 0 to nf - 1
+        pp.push(i)
+    end for
+    if not loopMode then
+        for i = nf - 2 to 1 step -1
+            pp.push(i)
+        end for
+    end if
+    return pp
+end function
+
+
+function swayItemFps(sp as object, defaultFps as float) as float
+    if sp <> invalid and sp.fps_hint <> invalid then
+        f = sp.fps_hint * 1.0
+        if f > 0.0 then return f
+    end if
+    return defaultFps
+end function
+
+
 ' Graduate marine snow / motes into 3 subtle depth parallax tiers:
-' Tier 0 (far): z 4 (behind mid-reef), 0.55x speed, smaller amp, cooler tint (tint 1)
-' Tier 1 (mid): z 17 (between mid-reef and front-mid), 1.0x speed, balanced
-' Tier 2 (near): z 45 (in front of foreground rock), 1.55x speed, larger amp, crisper tint (tint 0)
+' Tier 0 (far): z 4 (behind mid-reef), 0.55x speed, smaller amp, cooler tint (tint 1), si 0
+' Tier 1 (mid): z 17 (between mid-reef and front-mid), 1.0x speed, balanced, si 1
+' Tier 2 (near): z 45 (in front of foreground rock), 1.55x speed, larger amp, crisper tint (tint 0), si 2
 sub syncPlanktonDepthTiers(ctx as object)
     if ctx.plankton = invalid or ctx.plankton.count() = 0 then return
     n = ctx.plankton.count()
+    hasDim = (ctx.speckDim <> invalid and ctx.speckDim.count() > 0)
+    hasBright = (ctx.speckBright <> invalid and ctx.speckBright.count() > 0)
+    nDim = 0
+    if hasDim then nDim = ctx.speckDim.count()
     for i = 0 to n - 1
         p = ctx.plankton[i]
         p.nightShimmer = invalid
@@ -216,24 +267,30 @@ sub syncPlanktonDepthTiers(ctx as object)
             p.vy = p.baseVy * 0.55
             p.amp = p.baseAmp * 0.60
             p.tint = 1
+            if nDim >= 6 then p.si = 0
             p.sprite.SetZ(4)
-            if ctx.speckDim <> invalid and ctx.speckDim.count() > 1 then
-                p.sprite.SetRegion(ctx.speckDim[1])
-            end if
         else if p.tier = 1 then
             p.vx = p.baseVx
             p.vy = p.baseVy
             p.amp = p.baseAmp
+            if nDim >= 6 then p.si = 1
             p.sprite.SetZ(17)
         else
             p.vx = p.baseVx * 1.55
             p.vy = p.baseVy * 1.55
             p.amp = p.baseAmp * 1.45
             p.tint = 0
+            if nDim >= 6 then p.si = 2
             p.sprite.SetZ(45)
-            if ctx.speckDim <> invalid and ctx.speckDim.count() > 0 then
-                p.sprite.SetRegion(ctx.speckDim[0])
-            end if
+        end if
+        si = 0
+        if p.si <> invalid then si = p.si
+        ti = 0
+        if p.tint <> invalid then ti = p.tint
+        if p.bright = true and hasBright then
+            p.sprite.SetRegion(ctx.speckBright[planktonRegionIdx(si, ti, ctx.speckBright.count())])
+        else if hasDim then
+            p.sprite.SetRegion(ctx.speckDim[planktonRegionIdx(si, ti, nDim)])
         end if
     end for
     ctx.planktonTiers = 3
