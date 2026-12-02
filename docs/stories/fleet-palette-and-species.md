@@ -8,8 +8,9 @@ AI-generated images with logged prompts, model/service, and date.
 
 ## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
 
-**Priority/status:** M1b / In progress — census instrument shipped + re-run 2026-11-20
-(2/5 palette targets remain open; see "Census v2" below).
+**Priority/status:** M1b / In progress — census instrument shipped + re-run 2026-12-02
+over the full 24-species F12 fleet (2/5 palette targets remain open: `y/o 34.8% > 30%`,
+`pink 2.4% < 5%`; see "Census v2" below).
 
 ## Current evidence (measured, 2026-11-15)
 
@@ -85,6 +86,51 @@ shipped in v0.25.31 + device-witnessed 11-22.** DECISION-LOG 2026-11-20.
 `spotfin` direct-2D was PROMOTED (`9a8cd3c`) and active roster RE-ARMED
 (`ebf8078`, APPROVALS row 12 closed 2026-11-22) — all 24 sheeted species are
 live.
+
+### Census v2 re-run (2026-12-02, 24-species F12 fleet — `pilot/fleet_palette_census.py`)
+
+Re-run over the current 24 shipped F12 `_r` sheets (default frame 6, including
+`pink_maomao`, `queen_angelfish` v4, `achilles_tang` t04, and `spotfin` direct-2D;
+equal-species-weighted average across all 24 sheets, mean cell height **66 px**):
+
+| species | cellH | yellow/orange | green | cyan/blue | blue/violet | magenta/pink | red | white/grey | dark |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| achilles_tang | 62 | 41.6% | 0.8% | 15.2% | 1.9% | 3.8% | 17.7% | 7.9% | 11.1% |
+| anthias | 53 | 66.0% | 14.5% | 4.7% | 5.7% | 2.0% | 1.6% | 5.3% | 0.0% |
+| cleaner_wrasse | 31 | 33.0% | 0.5% | 12.0% | 37.0% | 12.8% | 4.0% | 0.2% | 0.6% |
+| clown_wrasse | 52 | 15.6% | 0.7% | 16.0% | 6.3% | 12.1% | 48.9% | 0.1% | 0.3% |
+| convict_tang | 49 | 36.0% | 6.1% | 0.5% | 0.0% | 0.4% | 5.7% | 47.9% | 3.3% |
+| flame_angel | 85 | 21.0% | 0.1% | 6.8% | 4.5% | 3.8% | 63.6% | 0.0% | 0.1% |
+| garibaldi_damselfish | 80 | 87.3% | 0.0% | 0.0% | 0.0% | 0.0% | 12.6% | 0.0% | 0.0% |
+| green_chromis | 47 | 11.8% | 61.7% | 16.6% | 0.0% | 0.1% | 0.4% | 9.4% | 0.1% |
+| hawaiian_sergeant | 45 | 0.0% | 16.0% | 63.9% | 0.3% | 0.0% | 0.1% | 17.6% | 2.1% |
+| humuhumu | 63 | 42.2% | 1.0% | 31.2% | 2.8% | 1.1% | 4.5% | 11.1% | 6.2% |
+| mandarin_fish | 57 | 36.7% | 7.0% | 42.0% | 1.5% | 1.3% | 6.1% | 4.8% | 0.6% |
+| milletseed_butterfly | 85 | 41.9% | 47.8% | 8.0% | 0.0% | 0.0% | 0.0% | 2.1% | 0.2% |
+| moorish_idol | 117 | 25.8% | 5.9% | 14.3% | 11.1% | 5.6% | 3.9% | 25.1% | 8.4% |
+| ornate_butterfly | 69 | 38.7% | 2.9% | 29.3% | 0.0% | 0.0% | 0.2% | 28.1% | 0.7% |
+| pacific_blue_tang | 62 | 14.0% | 0.9% | 76.0% | 1.0% | 0.8% | 5.3% | 0.2% | 1.7% |
+| parrotfish | 70 | 13.8% | 6.7% | 51.4% | 0.3% | 0.1% | 0.1% | 27.6% | 0.0% |
+| pink_maomao | 48 | 5.5% | 0.9% | 12.7% | 1.5% | 11.9% | 17.7% | 48.0% | 1.8% |
+| pyramid_butterfly | 85 | 38.1% | 0.0% | 2.4% | 0.0% | 0.0% | 2.5% | 56.7% | 0.3% |
+| queen_angelfish | 75 | 22.0% | 46.2% | 30.4% | 0.2% | 0.0% | 0.0% | 0.9% | 0.2% |
+| raccoon_butterfly | 90 | 79.1% | 0.1% | 7.8% | 4.1% | 0.9% | 3.3% | 3.7% | 1.0% |
+| saddle_wrasse | 46 | 13.2% | 39.0% | 38.2% | 3.1% | 0.6% | 0.6% | 5.2% | 0.1% |
+| spotfin | 73 | 32.9% | 2.5% | 20.4% | 1.2% | 0.1% | 0.0% | 42.9% | 0.0% |
+| stripebelly_puffer | 60 | 19.6% | 8.0% | 17.6% | 0.6% | 0.1% | 0.3% | 41.9% | 12.0% |
+| yellow_tang | 78 | 99.8% | 0.0% | 0.2% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+**Fleet totals (24 species, equal-species-weighted, frame 6, mean cellH 66 px):**
+**yellow/orange 34.8% · green 11.2% · cyan/blue 21.6% · blue/violet 3.5% ·
+magenta/pink 2.4% · red 8.3% · white/grey 16.1% · dark 2.1%**.
+
+Versus FLEET-01 targets (delta vs 2026-11-20 23-species run):
+- **green 11.2% ✅** (≥ 8%, +0.1 pts) — led by `green_chromis` 61.7%, `milletseed_butterfly` 47.8%, `queen_angelfish` 46.2%, `saddle_wrasse` 39.0%.
+- **cyan/blue 21.6% ✅** (≥ 12%, −1.3 pts) — led by `pacific_blue_tang` 76.0%, `hawaiian_sergeant` 63.9%, `parrotfish` 51.4%, `mandarin_fish` 42.0%.
+- **red 8.3% ✅** (≥ 4%, +0.3 pts) — led by `flame_angel` 63.6%, `clown_wrasse` 48.9%, `achilles_tang` 17.7%, `pink_maomao` 17.7%.
+- **yellow/orange 34.8% ❌** (> 30%, +0.0 pts) — led by `yellow_tang` 99.8%, `garibaldi_damselfish` 87.3%, `raccoon_butterfly` 79.1%, `anthias` 66.0%.
+- **magenta/pink 2.4% ❌** (< 5%, +0.1 pts) — `pink_maomao` adds 11.9% magenta/pink (its belly/flank is 48.0% white/grey and 17.7% red in the v2 HSV bands), alongside `cleaner_wrasse` 12.8% and `clown_wrasse` 12.1%.
+- **Display-rename check (`"garibaldi damselfish"` → `"orange damselfish"`):** still **QUEUED / human-gated** (`DECISION-LOG.md` 2026-11-20 explicitly marked it "QUEUED, NOT EXECUTED — device runtime bytes require the human word" and listed it under `HUMAN-GATED`, with no subsequent human sign-off; display names also live in `source/fish_catalog.brs`, not `fish_manifest.json`). Left untouched.
 
 ## Target distribution
 

@@ -547,6 +547,164 @@ def build_turn(name, a_, pose):
         imx.save(os.path.join(a_.out, f'turn_{name}_{suf}.png'), optimize=True)
     print(f'turn_{name:15s} cell {tw}x{fh} x{len(cells)}  widths {[c.getchannel("A").getbbox() and c.getchannel("A").getbbox()[2]-c.getchannel("A").getbbox()[0] for c in cells]}')
 
+
+def check_cruise_turn_parity(name, sheet_dir, expected_cell=None,
+                             max_height_delta=1, min_turn_iou=0.95,
+                             min_turn2_iou=0.98, require_turn=False,
+                             require_turn2=False):
+    """FISH-ART-09 drift guard: assert cruise<->turn/turn2 cell and geometry
+    parity for a 2D-photo species (read-only on sheet_dir).
+
+    Catches two real failure modes exposed by FA-V32 (2026-12-01):
+      1. Cell-dimension mismatch between cruise and turn/turn2 sheets.
+      2. Stale turn/turn2 geometry when cruise art is re-baked from a new
+         cutout/source without re-running --turn / --turn2 (same cell box,
+         different silhouette height or shape).
+
+    Returns (ok: bool, metrics: dict, errors: list[str]).
+    """
+    errors = []
+    metrics = {'species': name}
+    if expected_cell is not None:
+        cw, ch = int(expected_cell[0]), int(expected_cell[1])
+    elif name in FRAME:
+        cw, ch = FRAME[name]
+    else:
+        return False, metrics, [f'{name}: unknown cell size (not in FRAME)']
+
+    cr_path = os.path.join(sheet_dir, f'{name}_r.png')
+    cl_path = os.path.join(sheet_dir, f'{name}_l.png')
+    if not os.path.isfile(cr_path) or not os.path.isfile(cl_path):
+        return False, metrics, [f'{name}: missing cruise sheet(s) in {sheet_dir}']
+
+    cr = np.asarray(Image.open(cr_path).convert('RGBA'))
+    cl = np.asarray(Image.open(cl_path).convert('RGBA'))
+    if cr.shape != cl.shape:
+        errors.append(f'{name}: cruise _r shape {cr.shape} != _l shape {cl.shape}')
+    if cr.shape[0] != ch or cr.shape[1] < cw or cr.shape[1] % cw != 0:
+        errors.append(f'{name}: cruise shape {cr.shape[:2]} incompatible with cell {cw}x{ch}')
+        return False, metrics, errors
+
+    c0 = cr[:, :cw]
+    cm = c0[..., 3] > 64
+    if not cm.any():
+        errors.append(f'{name}: cruise frame 0 has no opaque pixels (alpha>64)')
+        return False, metrics, errors
+    cy, cx = np.where(cm)
+    cy0, cy1 = int(cy.min()), int(cy.max())
+    ch_px = cy1 - cy0 + 1
+    metrics['cell'] = (cw, ch)
+    metrics['cruise_y'] = (cy0, cy1)
+    metrics['cruise_h'] = ch_px
+
+    def _check_lr(arr_r, arr_l, ncells, tag):
+        if arr_r.shape != arr_l.shape:
+            errors.append(f'{name} {tag}: _r shape {arr_r.shape} != _l shape {arr_l.shape}')
+            return False
+        for i in range(ncells):
+            if not np.array_equal(arr_l[:, i * cw:(i + 1) * cw],
+                                  arr_r[:, i * cw:(i + 1) * cw][:, ::-1]):
+                errors.append(f'{name} {tag}: cell {i} L/R mirror mismatch')
+                return False
+        return True
+
+    # v1 3-cell turn sheet parity
+    tr_path = os.path.join(sheet_dir, f'turn_{name}_r.png')
+    tl_path = os.path.join(sheet_dir, f'turn_{name}_l.png')
+    if os.path.isfile(tr_path) or os.path.isfile(tl_path) or require_turn:
+        if not (os.path.isfile(tr_path) and os.path.isfile(tl_path)):
+            errors.append(f'{name} turn: missing pair ({tr_path} / {tl_path})')
+        else:
+            tr = np.asarray(Image.open(tr_path).convert('RGBA'))
+            tl = np.asarray(Image.open(tl_path).convert('RGBA'))
+            nc = len(TURN_ANGLES)
+            exp_shape = (ch, cw * nc, 4)
+            if tr.shape != exp_shape or tl.shape != exp_shape:
+                errors.append(
+                    f'{name} turn: cell dimension mismatch got _r={tr.shape[:2]} '
+                    f'_l={tl.shape[:2]} expected {exp_shape[:2]} (cell {cw}x{ch} x{nc})'
+                )
+            else:
+                _check_lr(tr, tl, nc, 'turn')
+                tr0 = tr[:, :cw]
+                tm = tr0[..., 3] > 64
+                if not tm.any():
+                    errors.append(f'{name} turn: cell 0 has no opaque pixels')
+                else:
+                    ty, _ = np.where(tm)
+                    ty0, ty1 = int(ty.min()), int(ty.max())
+                    th_px = ty1 - ty0 + 1
+                    dh = abs(th_px - ch_px)
+                    dy0, dy1 = abs(ty0 - cy0), abs(ty1 - cy1)
+                    k = max(0.22, float(np.cos(np.radians(TURN_ANGLES[0]))))
+                    w = max(1, int(round(cw * k * 0.94)))
+                    pred = np.zeros((ch, cw, 4), dtype=np.uint8)
+                    x0 = (cw - w) // 2
+                    pred[:, x0:x0 + w] = np.asarray(
+                        Image.fromarray(c0, 'RGBA').resize((w, ch), Image.LANCZOS))
+                    pm = pred[..., 3] > 64
+                    union = int((tm | pm).sum())
+                    tiou = float((tm & pm).sum()) / float(union) if union else 0.0
+                    metrics['turn_y'] = (ty0, ty1)
+                    metrics['turn_h'] = th_px
+                    metrics['turn_h_delta'] = dh
+                    metrics['turn_iou'] = round(tiou, 4)
+                    if dh > max_height_delta or dy0 > max_height_delta or dy1 > max_height_delta:
+                        errors.append(
+                            f'{name} turn: stale geometry vertical drift '
+                            f'cruise_y=({cy0},{cy1}) h={ch_px} vs turn_y=({ty0},{ty1}) h={th_px}'
+                        )
+                    if tiou < min_turn_iou:
+                        errors.append(
+                            f'{name} turn: stale geometry cell0 IoU {tiou:.4f} < {min_turn_iou:.2f}'
+                        )
+
+    # v2 5-cell turn2 sheet parity
+    t2r_path = os.path.join(sheet_dir, f'turn2_{name}_r.png')
+    t2l_path = os.path.join(sheet_dir, f'turn2_{name}_l.png')
+    if os.path.isfile(t2r_path) or os.path.isfile(t2l_path) or require_turn2:
+        if not (os.path.isfile(t2r_path) and os.path.isfile(t2l_path)):
+            errors.append(f'{name} turn2: missing pair ({t2r_path} / {t2l_path})')
+        else:
+            t2r = np.asarray(Image.open(t2r_path).convert('RGBA'))
+            t2l = np.asarray(Image.open(t2l_path).convert('RGBA'))
+            exp_shape = (ch, cw * 5, 4)
+            if t2r.shape != exp_shape or t2l.shape != exp_shape:
+                errors.append(
+                    f'{name} turn2: cell dimension mismatch got _r={t2r.shape[:2]} '
+                    f'_l={t2l.shape[:2]} expected {exp_shape[:2]} (cell {cw}x{ch} x5)'
+                )
+            else:
+                _check_lr(t2r, t2l, 5, 'turn2')
+                t2r0 = t2r[:, :cw]
+                t2m = t2r0[..., 3] > 64
+                if not t2m.any():
+                    errors.append(f'{name} turn2: cell 0 has no opaque pixels')
+                else:
+                    t2y, _ = np.where(t2m)
+                    t2y0, t2y1 = int(t2y.min()), int(t2y.max())
+                    t2h_px = t2y1 - t2y0 + 1
+                    dh2 = abs(t2h_px - ch_px)
+                    dy0_2, dy1_2 = abs(t2y0 - cy0), abs(t2y1 - cy1)
+                    union2 = int((t2m | cm).sum())
+                    t2iou = float((t2m & cm).sum()) / float(union2) if union2 else 0.0
+                    metrics['turn2_y'] = (t2y0, t2y1)
+                    metrics['turn2_h'] = t2h_px
+                    metrics['turn2_h_delta'] = dh2
+                    metrics['turn2_iou'] = round(t2iou, 4)
+                    if dh2 > max_height_delta or dy0_2 > max_height_delta or dy1_2 > max_height_delta:
+                        errors.append(
+                            f'{name} turn2: stale geometry vertical drift '
+                            f'cruise_y=({cy0},{cy1}) h={ch_px} vs turn2_y=({t2y0},{t2y1}) h={t2h_px}'
+                        )
+                    if t2iou < min_turn2_iou:
+                        errors.append(
+                            f'{name} turn2: stale geometry cell0 IoU {t2iou:.4f} < {min_turn2_iou:.2f}'
+                        )
+
+    return len(errors) == 0, metrics, errors
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('species', nargs='*')
     ap.add_argument('--frames', type=int, default=6); ap.add_argument('--cut', default=os.path.join(HERE, 'cut'))
@@ -559,6 +717,8 @@ if __name__ == '__main__':
                     help='opt-in 2D-to-3D lighting shader (analytic normal, wave-synced sheen, tail swing shading, dorsal rim light)')
     ap.add_argument('--no-provenance', action='store_true', default=False,
                     help='skip writing to bake_provenance.json (e.g. for candidate runs)')
+    ap.add_argument('--allow-turn-drift', action='store_true', default=False,
+                    help='allow stale turn/turn2 sheets in --out when re-baking cruise art without --turn/--turn2')
     a_ = ap.parse_args()
     for nm in (a_.species or list(SPECIES)):
         pose = build(nm, a_)
@@ -566,4 +726,11 @@ if __name__ == '__main__':
             build_turn(nm, a_, pose)
         if a_.turn2:
             build_turn2(nm, a_, pose)
+        if not a_.allow_turn_drift:
+            ok, _, errs = check_cruise_turn_parity(nm, a_.out)
+            if not ok:
+                print('DRIFT FAIL (re-run with --turn / --turn2 or --allow-turn-drift):', file=sys.stderr)
+                for e in errs:
+                    print('  ' + e, file=sys.stderr)
+                sys.exit(1)
         emit_provenance(nm, a_)
