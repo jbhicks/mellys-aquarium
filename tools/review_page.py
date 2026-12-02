@@ -1405,6 +1405,9 @@ article.open {
 .badge-info { background: #10304a; color: #a5dcff; border: 1px solid #2a5a7d; }
 article h2, article h3 { font-size: 1.12rem; margin: 0 0 8px; color: #e6f2ef; }
 .ask { margin: 0 0 14px; color: #e6f2ef; white-space: pre-line; }
+.ask code, li code, h3 code { background: #16302e; color: #bff2e4; padding: 1px 5px;
+  border-radius: 4px; font: 0.86em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ask strong { color: #fff; font-weight: 650; }
 .src { color: #c4ded7; font-size: 0.8rem; margin-top: 12px; word-break: break-word; }
 .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .ev-stack { display: flex; flex-direction: column; gap: 16px; }
@@ -1443,6 +1446,22 @@ article.leftover h2 { color: #fca5a5; }
 """
 
 
+# Cards are written in markdown-lite (**bold**, `code`) — 20 literal ** pairs were being served
+# as text across the hub. Escape FIRST, then substitute: the input to these patterns can never
+# contain markup, and only these two tag pairs are ever emitted.
+_MD_CODE = re.compile(r"`([^`\n]{1,160})`")
+_MD_BOLD = re.compile(r"\*\*([^*\n]{1,400})\*\*")
+_MD_EM = re.compile(r"(?<![\w*])\*([^*\s](?:[^*\n]{0,118}[^*\s])?)\*(?!\w)")
+
+
+def prose(s):
+    """html-escape a card's prose and render its **bold** / *em* / `code` markers."""
+    s = html.escape(s)
+    s = _MD_CODE.sub(r"<code>\1</code>", s)
+    s = _MD_BOLD.sub(r"<strong>\1</strong>", s)
+    return _MD_EM.sub(r"<em>\1</em>", s)
+
+
 def render_figures(evidence, full_width=False):
     items = []
     for u, ok in evidence:
@@ -1472,8 +1491,8 @@ def render(entries, leftovers=()):
         return (
             f'<article class="{cls}" id="{e["id"]}">'
             f'<div class="badge {bcls}">{html.escape(e["badge"])}</div>'
-            f'<h3>{html.escape(e["title"])}</h3>'
-            f'<p class="ask">{html.escape(e["ask"])}</p>'
+            f'<h3>{prose(e["title"])}</h3>'
+            f'<p class="ask">{prose(e["ask"])}</p>'
             f'{figs}'
             f'<div class="src">source: {html.escape(e["src"])}</div></article>'
         )
@@ -1491,7 +1510,7 @@ def render(entries, leftovers=()):
                  '<p class="ask">Prose lines that look like open asks but have no VERIFY/card entry. '
                  'Flag to the orchestrator to convert or retire.</p>')
         for e in leftovers:
-            guard += (f'<p><b>{html.escape(e["title"])}</b><br>{html.escape(e["ask"])}'
+            guard += (f'<p><b>{prose(e["title"])}</b><br>{prose(e["ask"])}'
                       f'<br><span class="src">guard source: {html.escape(e["src"])}</span></p>')
         guard += "</article>"
         gmeta = f' · <a href="#prose-leftovers">prose-guard: {len(leftovers)} uncovered</a>'
@@ -1596,7 +1615,7 @@ def build_verify(entries):
             continue
         e = bycard.get(v["card"])
         figs = render_figures(e["evidence"], full_width=True) if e else ""
-        body = f'<p class="ask">{html.escape(e["ask"] if e else v.get("ask", ""))}</p>'
+        body = f'<p class="ask">{prose(e["ask"] if e else v.get("ask", ""))}</p>'
         open_html.append(
             f'<article class="open">'
             f'<div class="badge badge-open">{html.escape(vlabel(v))} · OPEN SIGN-OFF</div>'
@@ -1609,7 +1628,7 @@ def build_verify(entries):
         '<article><h2>Signed Off &amp; Cleared</h2><ul class="ledger-list">'
         + "".join(
             f'<li><b>{html.escape(vlabel(v))}</b> — <a href="/#{v["card"]}">{html.escape(v["title"])}</a>: '
-            f'{html.escape(v["signed"])}</li>'
+            f'{prose(v["signed"])}</li>'
             for v in VERIFY if v["status"] == "signed"
         )
         + '</ul></article>'

@@ -99,6 +99,24 @@ check('r"[A-Za-z0-9_.{}-]+\\.(?:txt|md|json|log)' not in src
       and 'r"[A-Za-z0-9_.{}-]+\\.(?:png|jpg' not in src,
       "E: no path-blind token regex survives (the collision class)", "")
 
+print("\n== F: card prose is RENDERED, not printed with its markdown markers ==")
+check("<strong>x</strong>" in hub.prose("**x**"), "F: **bold** renders")
+check("<code>x</code>" in hub.prose("`x`"), "F: `code` renders")
+check("<em>any</em>" in hub.prose("*any*"), "F: *em* renders")
+check("a * b = c * d" == hub.prose("a * b = c * d"),
+      "F: arithmetic asterisks are left alone", hub.prose("a * b = c * d"))
+esc = hub.prose("<script>**a**</script>")
+check("&lt;script&gt;" in esc and "<script>" not in esc,
+      "F: escaping happens BEFORE formatting (no markup from card text)", esc)
+check("**unbalanced" in hub.prose("**unbalanced"),
+      "F: an unbalanced marker stays visible instead of mangling the rest")
+# the law at the data, not at the call site: no card may ship literal bold markers
+fields = ([c[1] + "\n" + c[2] for c in hub.CURATED]
+          + [v.get("ask", "") + "\n" + v.get("signed", "") for v in hub.VERIFY])
+unrendered = [f[:48] for f in fields if "**" in hub.prose(f)]
+check(not unrendered, "F: every card/VERIFY field renders its bold markers",
+      "; ".join(unrendered[:3]))
+
 print()
 if fails:
     print("review_page selftest: %d FAILURE(S) - %s" % (len(fails), ", ".join(fails)))
