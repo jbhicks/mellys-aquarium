@@ -217,6 +217,13 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         cr = cr * 0.85
     end if
 
+    ' Clear stale grazing timer if grazing task was interrupted (e.g. fear/leaving via endTask)
+    if f.grazeT <> invalid and f.grazeT > 0.0 then
+        if f.task = invalid or f.task.kind <> "graze" or f.task.phase <> 1 then
+            f.grazeT = 0.0
+        end if
+    end if
+
     ' Morning foraging wakeup (6.0 <= hour < 8.5, not night): lively 1.06x cruise for active fish
     isMorning = false
     if ctx.dayNow <> invalid and ctx.dayNow.hour <> invalid then
@@ -315,8 +322,11 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
 
     ' Ocean-swell vertical buoyancy drift during calm stationary states (grazing, cleaning, resting)
     isGrazing = false
-    if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
-    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then
+        isGrazing = true
+    else if f.grazeT <> invalid and f.grazeT > 0 then
+        f.grazeT = 0.0
+    end if
     isCleaning = false
     if f.cleanT <> invalid and f.cleanT > 0 then isCleaning = true
     if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
@@ -448,6 +458,11 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
             if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.pyaw.deg)
             f.pyaw = invalid
         end if
+        if f.pitch <> invalid then
+            ' FISH-MOVE-02/07: clear stale pitch before turn art takes over f.sprite
+            f.pitch = invalid
+            f.pitchState = 0
+        end if
         ' a fish that turned around keeps going that way
         if f.dashT <= 0 then f.dir = want
         ' v2 (two prototype species, near bucket): a real curved arc
@@ -475,6 +490,82 @@ function targetBucketArt(f as object, b as integer) as object
         return f.art.b[b]
     end if
     return invalid
+end function
+
+
+' FISH-MOVE-08: live far-bucket ceiling above mid_reef (same formula as spawnFish).
+' Reads mid_reef.insts[0].y from ctx.sceneItems; returns invalid if absent.
+function farReefCapY(ctx as object, h as float) as dynamic
+    if ctx = invalid or ctx.sceneItems = invalid then return invalid
+    sc = ctx.scale
+    if sc <= 0.0 then sc = 1.0
+    for each it in ctx.sceneItems
+        if it.name = "mid_reef" then
+            if it.insts <> invalid and it.insts.count() > 0 then
+                return it.insts[0].y - h + sc * 2.0
+            end if
+            exit for
+        end if
+    end for
+    return invalid
+end function
+
+
+' FISH-MOVE-02 clause 5: modulate turn2 arc duration and mid-arc speed dip from
+' behavior state and approach speed while keeping species class (m2) as baseline.
+' Urgent escape/pursuit turns tighter and faster; curious hover/graze/clean
+' turns unhurried and flatter. Always stays within [0.36, 1.60] s so all 5 yaw
+' poses register cleanly and pacing bounds hold.
+function turn2ArcParams(f as object, m2 as object, spd0 as float) as object
+    dur = m2.dur
+    dip = m2.dip
+
+    urgent = 0.0
+    if f.dashT <> invalid and f.dashT > 0.0 then urgent = 1.0
+    if f.fear <> invalid and f.fear > 0.15 then
+        fk = (f.fear - 0.15) / 0.85
+        if fk > 1.0 then fk = 1.0
+        uFear = 0.45 + 0.55 * fk
+        if uFear > urgent then urgent = uFear
+    end if
+    if f.task <> invalid then
+        tk = f.task.kind
+        if tk = "hide" then
+            if urgent < 0.85 then urgent = 0.85
+        else if tk = "guard" and f.task.chase <> invalid then
+            if urgent < 0.90 then urgent = 0.90
+        end if
+    end if
+
+    if urgent > 0.0 then
+        dur = dur * (1.0 - 0.38 * urgent)
+        dip = dip * (1.0 + 0.15 * urgent)
+    else
+        relaxed = false
+        if f.pauseT <> invalid and f.pauseT > 0.0 then relaxed = true
+        if f.inspectT <> invalid and f.inspectT > 0.0 then relaxed = true
+        if f.task <> invalid then
+            if f.task.kind = "graze" or f.task.kind = "clean" then relaxed = true
+        end if
+        if relaxed then
+            dur = dur * 1.25
+            dip = dip * 0.78
+        end if
+    end if
+
+    if f.cruise <> invalid and f.cruise > 1.0 then
+        rel = spd0 / f.cruise
+        spdFactor = 1.0 - (rel - 1.0) * 0.12
+        if spdFactor < 0.90 then spdFactor = 0.90
+        if spdFactor > 1.12 then spdFactor = 1.12
+        dur = dur * spdFactor
+    end if
+
+    if dur < 0.36 then dur = 0.36
+    if dur > 1.60 then dur = 1.60
+    if dip < 0.12 then dip = 0.12
+    if dip > 0.48 then dip = 0.48
+    return { dur: dur, dip: dip }
 end function
 
 
@@ -507,8 +598,12 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
                     f.weaveTo = 0
                 else
                     bkArt2 = targetBucketArt(f, 2)
-                    if bkArt2 <> invalid and Rnd(100) <= 18 then
-                        f.weaveTo = 2
+                    if bkArt2 <> invalid then
+                        farCap = farReefCapY(ctx, bkArt2.h)
+                        canWeaveFar = (farCap = invalid or f.y <= farCap + bkArt2.h * 0.5)
+                        if canWeaveFar and Rnd(100) <= 18 then
+                            f.weaveTo = 2
+                        end if
                     end if
                 end if
             else if f.bucket = 2 then
@@ -560,9 +655,10 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
     else if f.y + f.h * 0.5 > ctx.H * 0.5 then
         sgn = -1
     end if
+    arcP = turn2ArcParams(f, m2, spd0)
     if oldFace = 1 then sideMark = "R" else sideMark = "L"
-    f.turn2 = { t: 0.0, dur: m2.dur, dip: m2.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), capCell: turnCapCell(ctx, f.artKey), cells: sideMark, done: false }
-    if not releaseMode() then print "[turn2] "; f.artKey; " arc start t0 dur="; m2.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
+    f.turn2 = { t: 0.0, dur: arcP.dur, dip: arcP.dip, ux: ux, uy: uy, sgn: sgn, spd0: spd0, art: ta2, oldRight: (oldFace = 1), deg: 0.0, dkey: -1, lastSide: (oldFace = 1), capCell: turnCapCell(ctx, f.artKey), cells: sideMark, done: false }
+    if not releaseMode() then print "[turn2] "; f.artKey; " arc start t0 dur="; arcP.dur; " sgn="; sgn; " spd0="; Int(spd0); " at "; Int(f.x); ","; Int(f.y)
 
     ' Coordinated school turn ripple: trigger nearby same-school fish to turn in a rippling wave
     if f.school and f.schoolKey <> invalid and f.schoolKey <> "" then
@@ -636,13 +732,34 @@ sub stepTurn2(ctx as object, f as object, dt as float)
             f.animK = 1.0 / (55.0 * sc * bk.speed)
             f.baseAnimK = f.animK
             f.schoolKey = f.artKey + "|" + stri(targetBucket).trim()
-            ' Post-weave corridor guard: when weaving into far (b=2), gently clamp Y into visible corridor
+            ' FISH-MOVE-08 / FISH-MOVE-04: sync depth band + live mid_reef occlusion ceiling on weave
+            yMin = ctx.H * 0.06
             if targetBucket = 2 then
-                maxFarY = ctx.H * 0.62 - f.h * 0.5
-                if f.y > maxFarY then
-                    f.y = maxFarY
+                farCap = farReefCapY(ctx, f.h)
+                if farCap = invalid then farCap = ctx.H * 0.62 - f.h
+                if f.bandB > farCap then
+                    f.bandB = farCap
+                    if f.bandB < f.bandT + 10.0 then f.bandT = f.bandB - 10.0
+                    if f.bandT < yMin then f.bandT = yMin
+                end if
+                if f.ty > f.bandB then f.ty = f.bandB
+                if f.y > farCap then
+                    f.y = farCap
                     if f.vy > 0.0 then f.vy = 0.0
                 end if
+                f.yBot = farCap + f.h
+            else if oldBucket = 2 and f.art <> invalid and f.art.cat <> invalid then
+                cat = f.art.cat
+                f.bandT = ctx.H * cat.band[0]
+                f.bandB = ctx.H * cat.band[1] - f.h
+                bot = 0.70
+                if cat.DoesExist("bottom") then bot = 0.84
+                yMax = ctx.H * bot - f.h
+                if yMax < yMin then yMax = yMin
+                if f.bandT < yMin then f.bandT = yMin
+                if f.bandB > yMax then f.bandB = yMax
+                if f.bandB < f.bandT + 10.0 then f.bandB = f.bandT + 10.0
+                f.yBot = yMax + f.h
             end if
             ' Track completed weaves on context for diagnostics telemetry
             if ctx.weaves = invalid then
@@ -696,8 +813,11 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
     end if
 
     isGrazing = false
-    if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
-    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+    if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then
+        isGrazing = true
+    else if f.grazeT <> invalid and f.grazeT > 0 then
+        f.grazeT = 0.0
+    end if
 
     isCleaning = false
     if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
@@ -754,7 +874,7 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
             dir = 1
             if f.smoothVy < 0 then dir = -1
             rung = 8.0
-            if deg > 16.0 then rung = 15.0
+            if deg > 16.5 then rung = 15.0
             f.pitch = { dir: dir, deg: deg, rung: rung, lastFi: -1, lastFace: 0, lastRung: 0.0, lastDir: 0, grazing: false, cleaning: false }
             p = f.pitch
         else
@@ -769,8 +889,13 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
             if f.smoothVy < 0 then dir = -1
             p.dir = dir
             p.deg = deg
-            rung = 8.0
-            if deg > 16.0 then rung = 15.0
+            ' 8<->15 deg hysteresis deadband (13.5..16.5 deg) prevents rung chatter
+            rung = p.rung
+            if rung < 12.0 then
+                if deg > 16.5 then rung = 15.0
+            else
+                if deg < 13.5 then rung = 8.0
+            end if
             p.rung = rung
             p.grazing = false
             p.cleaning = false
@@ -779,7 +904,7 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
 
     ' Pitch is active: render 2-rung (+-8 or +-15 deg) rotated frame into inactive scratch roBitmap
     fk = (fi + 1) * f.face
-    if fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and p.dir = p.lastDir and f.pitchRegA <> invalid then
+    if f.frame = fk and fi = p.lastFi and f.face = p.lastFace and p.rung = p.lastRung and p.dir = p.lastDir and f.pitchRegA <> invalid then
         f.frame = fk
         f.pitchState = 1
         return true
@@ -905,11 +1030,17 @@ sub updateTailCadence(ctx as object, f as object, spd as float)
     if effort <= 1.0 then
         ' 2. Hover/graze/clean/rest cadence relaxation: smoothly relax down to 0.55x floor
         isGrazing = false
-        if f.grazeT <> invalid and f.grazeT > 0 then isGrazing = true
-        if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then isGrazing = true
+        if f.task <> invalid and f.task.kind = "graze" and f.task.phase = 1 then
+            isGrazing = true
+        else if f.grazeT <> invalid and f.grazeT > 0 then
+            f.grazeT = 0.0
+        end if
         isCleaning = false
-        if f.cleanT <> invalid and f.cleanT > 0 then isCleaning = true
-        if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then isCleaning = true
+        if f.task <> invalid and f.task.kind = "clean" and f.task.phase = 1 then
+            isCleaning = true
+        else if f.cleanT <> invalid and f.cleanT > 0 then
+            f.cleanT = 0.0
+        end if
         isResting = (f.resting = true)
         isSlow = false
         if f.cruise <> invalid and f.cruise > 0.0 then
@@ -978,12 +1109,20 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         if f.resting then return
         ta2 = turn2ArtFor(ctx, f.artKey)
         if ta2 = invalid then return
+        if f.pitch <> invalid then
+            f.pitch = invalid
+            f.pitchState = 0
+        end if
         f.pyaw = { cell: 0, dkey: -1, art: ta2, deg: deg, hold: 0.0, cap: turnCapCell(ctx, f.artKey) }
         p = f.pyaw
         if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " spd="; Int(spd)
-    else if deg < 8.0 or spd < f.cruise * 0.18 then
+    else if deg < 8.0 or spd < f.cruise * 0.18 or f.resting then
         rs = "d"
-        if spd < f.cruise * 0.18 then rs = "s"
+        if f.resting then
+            rs = "r"
+        else if spd < f.cruise * 0.18 then
+            rs = "s"
+        end if
         f.pyaw = invalid
         f.frame = -99
         if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
