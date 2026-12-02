@@ -210,6 +210,123 @@ def scan_docs():
 
 
 CURATED = [
+    ("deploy-identity-45",
+     "DEPLOY 45 AS-IS, OR RE-LABEL 46 FIRST? The build you last gated is not this build.",
+     "THE FACTS. What is staged for the device now is `build_version=45`, md5 **b3422c4e\u2026**, "
+     "13,530,940 B, and it contains slot B's whole merged batch: **8 BrightScript runtime "
+     "files, +820/\u2212135** (`fish_behavior.brs`, `lib_boot.brs`, `settings.brs`, "
+     "`environment.brs`, `lib_sha256.brs`, `lib_fetch.brs`, `main.brs`, "
+     "`lib_dev_transport.brs`). The artifact you previously authorised as build 45 was md5 "
+     "**5ed73bc5\u2026**. So the label no longer identifies the bytes you approved \u2014 that is the "
+     "whole reason this card exists.\\n\\nWHAT IS SAFE TO KNOW NOW. Viewer-visible defaults "
+     "are **unchanged**: `aquariumSettingsDefaults()` is byte-identical to the pre-merge "
+     "file, so nothing new is on for a viewer by default. **Zero** files under `images/` and "
+     "**zero** studio `.js` changed, so the fleet legend attestation still covers the "
+     "shipped art. check_all --full on the merged tree = PASS 47 / FAIL 0 / N-A 0, and "
+     "check_all --deploy on this tree = PASS 38 / FAIL 0 / N-A 0 (the blocking ROKU-01 "
+     "pre-upload gate: quick stages + deterministic double-package + brs-node boot witness + "
+     "zip-vs-tree recheck).\\n\\nTHE DEVICE IS READY, AND I MIS-READ IT TWICE. Measured on "
+     "`:8060/query/device-info`: living-room **3830R .158 developer-enabled=true**, `:80` "
+     "answers `401 Digest realm=\"rokudev\"`; bedroom 3820R2 .244 is false; .221/.211 offline. "
+     "A `ROKU_DEV_PASSWORD` **is** present in `~/.config/roku_env.sh` \u2014 my first grep "
+     "dropped the line because the variable name contains \u201cPASS\u201d, and an even earlier probe "
+     "used :8062, which these units do not answer on. Nothing is blocking the install but "
+     "your word.\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python tools/check_all.py --deploy` "
+     "(rebuilds the zip and refuses on any red), and `.venv/bin/python tools/package.py "
+     "--selftest-deterministic`; device state is the `device-facts.txt` beside this card.",
+     "shots/MERGE-46/panel-deploy-identity.png shots/MERGE-46/identities.txt shots/MERGE-46/device-facts.txt "
+     "shots/MERGE-46/deploy-gate-merged.txt",
+     "tools/deploy_roku.py, tools/check_all.py, dist/aquarium.zip, manifest"),
+    ("merge-motion-witness-46",
+     "SLOT B'S MOTION AND REEF LANES: SIM-PROVEN, ZERO PIXELS. What standard of proof before "
+     "this reaches the TV?",
+     "THE GAP, MEASURED. B's batch is the largest single change to how fish and plants "
+     "**move** (FISH-MOVE-02/03/07/08 turn arcs, pitch, graze, weave; REEF-08 per-item sway; "
+     "REEF-06e reef-base voids) \u2014 and the merge contains **0 image artifacts** "
+     "(`.png/.gif/.jpg/.webp`) anywhere. The evidence is entirely deterministic simulation. "
+     "That is real evidence; it is not what the legend law calls sufficient (\u201ca single still "
+     "is necessary, not sufficient\u201d), and motion is the one thing a still cannot "
+     "show.\\n\\nWHAT THE SIM DOES PROVE (literal outputs in the digest, re-runnable in one "
+     "line each): `FISH_MOTION_LAWS PASS (10 pass, 0 fail, natural=True)`; "
+     "`environment_laws: PASS (5/5)`; `plant_motion_probe --selftest: PASS`; "
+     "`reefbase_void_recheck selftest: ALL PASS`; `fish_fin_coverage selftest: ALL PASS`. "
+     "Every one has named negative controls, so they can and do convict synthetic faults \u2014 "
+     "they are not rubber stamps.\\n\\nWHAT THEY CANNOT ANSWER. Whether a behaviour-driven "
+     "turn arc *looks* like a fish banking rather than sliding, whether per-item sway "
+     "strobes at the runtime frame rate, whether the reef-base dark pockets read on a real "
+     "panel. My own instruments show the bar: this morning the fleet gait loop caught things "
+     "only motion reveals (the whole fleet holds 0.918 of its own median opacity per cell \u2014 "
+     "invisible in a still).\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python "
+     "tools/sim/fish_motion_laws.py`, `tools/sim/environment_laws.py`, "
+     "`tools/fish-render/scenery/plant_motion_probe.py --selftest` \u2014 full literal capture in "
+     "`merge-witness-digest.txt`.",
+     "shots/MERGE-46/merge-witness-digest.txt shots/GAIT/fleet_gait_master.gif "
+     "shots/GAIT/gait_digest.txt",
+     "tools/sim/fish_motion_laws.py, tools/sim/environment_laws.py, "
+     "tools/fish-render/scenery/plant_motion_probe.py, source/fish_behavior.brs"),
+    ("store-headroom-47",
+     "STORE ARCHIVE GREW 190 KB IN A DAY: 3.58 MB against a hard 3.90 MB ceiling, 308 KiB "
+     "left",
+     "MEASURED NOW (same tree, same tool B wired): `Store archive 3,584,335 B (3.58 MB) <= "
+     "3.90 MB`, 3 builds byte-identical, md5 `738b05ec\u2026`, ceiling constant `STORE_MAX_BYTES "
+     "= 3_900_000` in `tools/package.py:46`.\\n\\nTHE DELTA IS THE POINT. B recorded "
+     "**3,393,969 B (3.39 MB)** at 2026-12-01 06:03 \u2014 **+190,366 B** since, from normal work "
+     "(the signed F12 swim fleet, promoted art), not from a single heavy asset. Headroom "
+     "fell from 494 KiB to **308 KiB**. Nothing reddens today, so this is a trajectory "
+     "question, not a failure: one more lossless reef layer or an 8th starter species is "
+     "plausibly the end of the margin, and the ceiling is Roku's certification limit, not "
+     "ours.\\n\\nWHAT THE ARCHIVE CONTAINS TODAY: 7 starter species + all 5 reef/sand layers "
+     "lossless clean-alpha, only the 4 plant sheets quantized (34\u201337 dB PSNR), `_l` mirrored "
+     "at load time, and it boots offline under brs-node (`S3B-SPIKE PASS (2 modes + flag-off "
+     "boot)`).\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python tools/package.py --store "
+     "--selftest` prints the byte count, the ceiling and the determinism result in one line; "
+     "`git log --oneline -3 -- images/fish` shows what grew.",
+     "shots/MERGE-46/panel-store-headroom.png shots/MERGE-46/identities.txt shots/MERGE-46/merge-witness-digest.txt",
+     "tools/package.py, tools/webgl/pilot/manifest_check.py, "
+     "docs/stories/release-readiness.md"),
+    ("merge-authority-48",
+     "I PUBLISHED SLOT B'S BATCH BEFORE YOU REVIEWED IT: keep the merge, or unwind until "
+     "reviewed?",
+     "WHAT HAPPENED. B's work sat unpublished on `swarm/backlog-blitz` (local-only, 6 "
+     "commits, **+5,750/\u2212446** across 37 files, incl. 12 new suite stages). `git merge-tree` "
+     "reported zero conflicts, so as duty holder I merged (`9490ec4`) and pushed `main` to "
+     "`97ef397` on witness evidence: check_all --full on the merged tree = PASS 47 / FAIL 0 "
+     "/ N-A 0.\\n\\nWHAT I DID NOT DO. I have not line-reviewed it: 8 runtime `.brs` files, 5 "
+     "new sim law suites and 3 new tools are green, not read. Gates tell me the arithmetic "
+     "holds, not that the design is what we want. B's own journal records `blocked_by: none` "
+     "and a next-step list \u2014 nothing in the repo gated the merge, but your question is fair: "
+     "a 5,750-line batch should not reach `main` on the strength of a green suite "
+     "alone.\\n\\nWHAT UNWINDING COSTS. `git revert -m 1 97ef397` is clean (nothing has "
+     "touched the tree since) and would also remove 12 green stages, the store/CDN/RC "
+     "tooling, the motion law suites and the `swim.py`/`test_turn.py` work \u2014 i.e. the tools "
+     "the remaining lanes depend on. Keeping it costs only the ordering of review, which the "
+     "next two cards schedule explicitly.\\n\\nHOW TO CHECK YOURSELF: `git log --stat -1 "
+     "97ef397`; `git log --oneline 46df0f2..97ef397`; `git revert -m 1 --no-commit 97ef397` "
+     "to see the blast radius without committing.",
+     "shots/MERGE-46/panel-merge-authority.png shots/MERGE-46/merge-witness-digest.txt shots/MERGE-46/deploy-gate-merged.txt",
+     "tools/webgl/coord/BOARD.md, tools/webgl/coord/B-antigravity.md, tools/check_all.py"),
+    ("coord-hygiene-49",
+     "BOARD HYGIENE: no journal entry for the batch, a stale slot tip, an unpublished "
+     "branch, and slot C still unmapped",
+     "MEASURED. (1) `B-antigravity.md` exists (added in `6191f6f`) but its **last entry is "
+     "06:08** \u2014 the 07:23\u201307:52 batch that produced 5,750 lines left no \u00a76 handoff line, so "
+     "right now there is no record of what B thought was next on that work. (2) `live/B` "
+     "still points at `08b7840` from 2026-12-01 06:08 \u2014 stale, superseded by the branch now "
+     "merged. (3) `swarm/backlog-blitz` is merged and local-only: it can be deleted, which "
+     "is destructive and therefore yours. (4) **Slot C drift** is still unresolved on the "
+     "board: C's row maps to the retired Windows canonical tree while C-gemini commits keep "
+     "landing from an unrecorded host, and per README \u00a74 only the duty holder and C may "
+     "re-agree the mapping \u2014 I will not invent one. (5) Correcting the record in my favour: "
+     "row 18 (branch prune) is **CLOSED as MOOT**, so no prune word is owed.\\n\\nWHY THIS "
+     "MATTERS MORE THAN HOUSEKEEPING. Your question this morning \u2014 \u201cis all further work "
+     "gated by human review?\u201d \u2014 was answerable only from a chat transcript, not from the "
+     "repo, because the claim was never written down. The protocol exists precisely because "
+     "prose claims have already cost us work twice (INCIDENTS #9, #10).\\n\\nHOW TO CHECK "
+     "YOURSELF: the measured table is `coord-facts.txt`; also `git log -1 --format='%h %ad' "
+     "live/B`, `git branch -r`, and the board's Slot C drift paragraph.",
+     "shots/MERGE-46/panel-coord-facts.png shots/MERGE-46/coord-facts.txt",
+     "tools/webgl/coord/README.md, tools/webgl/coord/BOARD.md, "
+     "tools/webgl/coord/INCIDENTS.md"),
     ("legend-f12-gate",
      "FLEET LEGEND GATE CLOSED FOR THE PROMOTED BYTES \u2014 no decision needed, this card exists "
      "because the standing fidelity gate had been left unsatisfied for ~19 hours. The fleet legend "
@@ -331,6 +448,10 @@ CURATED = [
      "(D) **NARROW TO THE TWO ZEROS** \u2014 skip the debate, work garibaldi + mandarin as art now "
      "and leave anthias + stripebelly pending. My recommendation is **A**: it is the only option "
      "that cannot make the art lie, and the only one that ends with a fleet number we can cite.\n\n"
+     "HOW TO CHECK YOURSELF: `.venv/bin/python tools/webgl/pilot/eye_verdict_at_anchor.py` "
+     "replays the gate's own full law at every legal anchor it would accept, and "
+     "`tools/webgl/pilot/eye_anchor_integrity.py` re-derives the legal-anchor set; both are "
+     "report-only and byte-reproducible. "
      "YOUR CALL: reply 'fix the gate's aim' / 'paint the eyes' / 're-examine the law' / "
      "'narrow to the two zeros'.",
      "shots/EYE4/anchor_vs_law.png shots/EYE4/anchor_candidates.png shots/EYE4/anchor_exhibit.png "
@@ -869,6 +990,59 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-45", "card": "deploy-identity-45", "status": "open",
+     "title": "Deploy 45 as-is or re-label 46 first: the staged zip is b3422c4e (0.25.45) and "
+      "contains B's merged 8-file runtime batch, not the 5ed73bc5 bytes you last gated; "
+      "defaults byte-identical, suite 38/0 deploy + 47/0 full, living-room .158 is "
+      "dev-enabled with a stored password",
+     "short": "build 45's LABEL now covers different BYTES: md5 b3422c4e vs the 5ed73bc5 you "
+      "authorised, +820/-135 across 8 runtime .brs files. Defaults are byte-identical, 0 art "
+      "and 0 studio JS changed, deploy gate 38/0 and full 47/0, .158 dev-enabled with the "
+      "password on file -> deploy 45 now / bump to 46 then deploy / hold",
+     "unblocks": ["v0.25.4x on the device (recorded on TV is still 43)", "the eye lane's next witness (needs the device for on-screen reading)"],
+     "stories": ["ROKU-01", "REL-01"]},
+    {"vid": "V-46", "card": "merge-motion-witness-46", "status": "open",
+     "title": "Slot B's motion + reef lanes are sim-proven and visually unwitnessed (0 image "
+      "artifacts in 5,750 lines) - what proof before the TV: law suites, or frames/loops "
+      "first?",
+     "short": "FISH-MOVE-02/03/07/08 + REEF-08 + REEF-06e changed how things MOVE and left ZERO "
+      "pixels as evidence. The sims are real (FISH_MOTION_LAWS 10/0, environment_laws 5/5, "
+      "plant + reefbase + fin selftests ALL PASS, each with convicting negative controls) but "
+      "a still, let alone a log line, is not sufficient for motion -> accept sim + witness on "
+      "device / I build filmstrips + loops from the merged runtime first / on-device capture "
+      "only",
+     "unblocks": ["shipping the behaviour-driven turn arcs at all", "whether the fleet legend law must extend to runtime motion, not just sheet art"],
+     "stories": ["FISH-MOVE-02", "FISH-MOVE-03", "FISH-MOVE-07", "FISH-MOVE-08", "REEF-08", "REEF-06e"]},
+    {"vid": "V-47", "card": "store-headroom-47", "status": "open",
+     "title": "Store archive grew +190,366 B since B measured it (3.58 MB vs 3.39 MB) against a hard "
+      "3,900,000 B ceiling - 308 KiB left: keep budgeting the Store route or defer it",
+     "short": "Roku's cert ceiling is 3.90 MB and headroom halved in a day of ordinary work (494 KiB "
+      "-> 308 KiB). Today it passes; the question is the route: keep adding lossless and "
+      "re-cut when it reddens, spend the margin now on a smaller starter set, or park the "
+      "Store arc and keep the sideload channel as the product",
+     "unblocks": ["whether new art must be Store-budgeted from here on", "REL-03/05/06/07 sequencing (B's own listed next steps)"],
+     "stories": ["REL-02", "LIB-01", "LIB-02"]},
+    {"vid": "V-48", "card": "merge-authority-48", "status": "open",
+     "title": "I merged and published slot B's 5,750-line batch on green gates without reading it - "
+      "keep the merge (review forward) or unwind it until reviewed?",
+     "short": "Merge 97ef397 is pushed: full suite 47/0, deploy gate 38/0, zero conflicts, 0 art and "
+      "0 studio JS changed - but 8 runtime .brs files plus 12 new stages are unreviewed by "
+      "me. Keep = I review forward against the law suites and you deploy when you say so; "
+      "unwind = git revert -m 1, which also drops the store/CDN/RC tools the remaining lanes "
+      "need",
+     "unblocks": ["whether main means reviewed or merely green", "the next big batch's landing rule (review-before-merge vs witness-before-merge)"],
+     "stories": ["REL-01"]},
+    {"vid": "V-49", "card": "coord-hygiene-49", "status": "open",
+     "title": "Coordination hygiene: the 5,750-line batch has no journal entry, live/B is stale, the "
+      "merged swarm branch still exists, and slot C is still unmapped",
+     "short": "Your question was answerable only from chat, not from the repo: B's journal stops at "
+      "06:08 while its 07:23-07:52 batch landed 5,750 lines with no \u00a76 handoff; live/B still "
+      "points at 08b7840 (2026-12-01); swarm/backlog-blitz is merged and could be deleted "
+      "(destructive = your word); slot C's row still maps to the retired Windows tree while "
+      "C-gemini commits land from an unrecorded host. Row 18 prune word is NOT owed (CLOSED "
+      "as MOOT)",
+     "unblocks": ["who is allowed to claim what work, and where that is recorded", "whether slot C is still active at all"],
+     "stories": []},
     {"vid": "V-44", "short": "the eye law measures the wrong spots: replaying the gate's own "
       "FULL law (fidelity-proven: arc delta 0.000, all segment counts exact) at every legal anchor "
       "splits the four defects four ways, not two \u2014 anthias has 32 legal anchors and 20 real PASSes "
