@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- REL-04 Roku OS 16 SceneGraph Screensaver Settings & On-TV Credits UI -->
+<component name="SettingsScene" extends="Scene">
+    <interface>
+        <field id="closeRequested" type="bool" value="false" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/settings.brs" />
+    <script type="text/brightscript" uri="pkg:/components/SettingsScene.brs" />
+
+    <children>
+        <!-- Deep Hawaiian reef background -->
+        <Rectangle
+            id="bgRect"
+            width="1280"
+            height="720"
+            color="0x061A2BFF" />
+
+        <Rectangle
+            id="headerBar"
+            width="1280"
+            height="112"
+            color="0x0A2A42FF" />
+
+        <Label
+            id="titleLabel"
+            translation="[64, 24]"
+            width="1152"
+            height="44"
+            text="Aquarium — Screensaver Settings"
+            color="0xE8F6FFFF"
+            font="font:LargeBoldSystemFont" />
+
+        <Label
+            id="statusLabel"
+            translation="[64, 72]"
+            width="1152"
+            height="32"
+            text=""
+            color="0x7ED8F8FF"
+            font="font:SmallSystemFont" />
+
+        <!-- Settings choice list -->
+        <LabelList
+            id="menuList"
+            translation="[64, 140]"
+            itemSize="[620, 42]"
+            numRows="12"
+            color="0xC8E4F2FF"
+            focusedColor="0x061A2BFF"
+            focusFootprintBitmapUri="" />
+
+        <!-- Right-hand detail & save confirmation panel -->
+        <Rectangle
+            id="infoPanel"
+            translation="[724, 140]"
+            width="492"
+            height="492"
+            color="0x0B2438FF" />
+
+        <Label
+            id="infoTitle"
+            translation="[752, 168]"
+            width="436"
+            height="44"
+            text=""
+            wrap="true"
+            color="0xE8F6FFFF"
+            font="font:MediumBoldSystemFont" />
+
+        <Label
+            id="infoDesc"
+            translation="[752, 228]"
+            width="436"
+            height="220"
+            text=""
+            wrap="true"
+            color="0xB8D8E8FF"
+            font="font:SmallSystemFont" />
+
+        <Label
+            id="savedBanner"
+            translation="[752, 470]"
+            width="436"
+            height="72"
+            text="Press OK to apply a setting. Press Back to exit."
+            wrap="true"
+            color="0x7ED8F8FF"
+            font="font:SmallSystemFont" />
+
+        <!-- On-TV Credits & Licenses Overlay (shown when "About and credits" is selected) -->
+        <Group id="creditsOverlay" visible="false">
+            <Rectangle
+                width="1280"
+                height="720"
+                color="0x04121FF2" />
+
+            <Rectangle
+                translation="[84, 52]"
+                width="1112"
+                height="616"
+                color="0x0A253AFF" />
+
+            <Label
+                id="creditsTitle"
+                translation="[116, 76]"
+                width="1048"
+                height="42"
+                text="About Aquarium — Credits &amp; Open-Source Licenses"
+                color="0xE8F6FFFF"
+                font="font:MediumBoldSystemFont" />
+
+            <Label
+                id="creditsBody"
+                translation="[116, 130]"
+                width="1048"
+                height="476"
+                text=""
+                wrap="true"
+                lineSpacing="4"
+                color="0xCDE6F4FF"
+                font="font:SmallestSystemFont" />
+
+            <Label
+                id="creditsHint"
+                translation="[116, 620]"
+                width="1048"
+                height="32"
+                text="Press OK or Back to return to settings."
+                color="0x7ED8F8FF"
+                font="font:SmallSystemFont" />
+        </Group>
+    </children>
+</component>

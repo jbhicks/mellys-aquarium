@@ -3,6 +3,10 @@
 ' sun from the manifest (zoneSet stays false so aquarium_lat/lon still win).
 ' dayCycleDebug() is not modified. applyUserLighting() copies a user curve
 ' only when that debug pin is off (forceHour < 0 and hoursPerSecond = 0).
+'
+' RunScreenSaverSettings() launches the Roku SceneGraph SettingsScene
+' (components/SettingsScene.xml) via roSGScreen — zero deprecated SDK1 screens
+' (Static Analysis compliant on Roku OS 16).
 
 function aquariumZoneTable() as object
     z = {}
@@ -143,25 +147,97 @@ function aquariumChoiceSpec(index as integer) as dynamic
     return invalid
 end function
 
+function aquariumAppVersion() as string
+    ver = ""
+    try
+        ai = CreateObject("roAppInfo")
+        if ai <> invalid then ver = ai.GetVersion()
+    catch e
+        ver = ""
+    end try
+    if ver = "" then return "Aquarium"
+    return "Aquarium v" + ver
+end function
+
 function aquariumCreditsLine() as string
-    return "[aquarium] credits: clean-room BrightScript. Photo and model credits are in NOTICE.md (CC BY 2.0, Smithsonian CC0, NOAA public domain)."
+    return "[aquarium] credits: clean-room open-source BrightScript (MIT). Photos CC BY: Pauline Walsh Jacobson, Thomas Irvine, Rickard Zerpe, Andreas Maerz, Brian Gratwicke; 3D/reef: Smithsonian CC0, Poly Haven CC0, Sketchfab CC BY 4.0, FLMNH UF:FISH:4456. See NOTICE.md."
+end function
+
+function aquariumCreditsLines() as object
+    return [
+        aquariumAppVersion() + " - Clean-room open-source Hawaiian reef screensaver (MIT License).",
+        "No third-party screensaver code or assets are used. Zero telemetry, ads, or data collection.",
+        "Direct-2D Fish Photos (Wikimedia Commons):",
+        "  Spotfin butterflyfish: Pauline Walsh Jacobson (CC BY 4.0)",
+        "  Milletseed butterflyfish: Thomas Irvine (CC BY 4.0)",
+        "  Pyramid butterflyfish & Clown wrasse: Rickard Zerpe (CC BY 2.0)",
+        "  Flame angelfish: Andreas Maerz (CC BY 2.0)",
+        "  Pink maomao: Brian Gratwicke (CC BY 2.0)",
+        "3D Studio Sculpt & Reef Photogrammetry Sources:",
+        "  Fish sculpts: arwenrivendell, MTSUichthyology, SammyCAnimation, Dsanchez13 (CC BY 4.0)",
+        "  Coral & rock scans: Smithsonian Open Access (CC0), Poly Haven (CC0),",
+        "  Digital Atlas of Ancient Life (CC0), Sketchfab coral contributors (CC BY 4.0)",
+        "  Tang anatomy ref: FLMNH UF:FISH:4456 (MorphoSource, non-commercial free distribution)",
+        "  Garden eel (parked): Marco Almbauer (Public Domain). Full list: NOTICE.md."
+    ]
 end function
 
 function aquariumSettingsItems() as object
     return [
-        { title: "Follow local sun - Hawaii", desc: "21.31 N, 157.86 W" },
-        { title: "Follow local sun - US West", desc: "34.05 N, 118.24 W" },
-        { title: "Follow local sun - US Mountain", desc: "33.45 N, 112.07 W" },
-        { title: "Follow local sun - US Central", desc: "41.88 N, 87.63 W" },
-        { title: "Follow local sun - US East", desc: "40.71 N, 74.01 W" },
-        { title: "Always sunlit day", desc: "Hold the reef at noon" },
-        { title: "Always serene night", desc: "Hold the reef at 22:00" },
-        { title: "20-minute full-day cycle", desc: "One day every 20 minutes" },
-        { title: "Clock off", desc: "Hide the corner clock" },
-        { title: "Clock 12-hour", desc: "Corner clock, 12-hour" },
-        { title: "Clock 24-hour", desc: "Corner clock, 24-hour" },
-        { title: "About and credits", desc: "Licenses and attributions" }
+        { title: "Follow local sun - Hawaii", desc: "Real Hawaiian daylight curve (21.31 N, 157.86 W)" },
+        { title: "Follow local sun - US West", desc: "Pacific coast daylight curve (34.05 N, 118.24 W)" },
+        { title: "Follow local sun - US Mountain", desc: "Mountain daylight curve (33.45 N, 112.07 W)" },
+        { title: "Follow local sun - US Central", desc: "Central daylight curve (41.88 N, 87.63 W)" },
+        { title: "Follow local sun - US East", desc: "East coast daylight curve (40.71 N, 74.01 W)" },
+        { title: "Always sunlit day", desc: "Hold the reef at bright noon sunlight" },
+        { title: "Always serene night", desc: "Hold the reef at calm 22:00 moonlit twilight" },
+        { title: "20-minute full-day cycle", desc: "Experience dawn, noon, dusk, and night every 20 minutes" },
+        { title: "Clock off", desc: "Hide the wandering corner clock" },
+        { title: "Clock 12-hour", desc: "Show the wandering corner clock in 12-hour AM/PM format" },
+        { title: "Clock 24-hour", desc: "Show the wandering corner clock in 24-hour format" },
+        { title: "About and credits", desc: "View version, privacy notice, and photo/3D attributions" }
     ]
+end function
+
+function aquariumIsChoiceActive(index as integer, current as object) as boolean
+    if current = invalid then return false
+    spec = aquariumChoiceSpec(index)
+    if spec = invalid then return false
+    if spec.kind = "lighting" then
+        if spec.lighting <> current.lighting then return false
+        if spec.lighting = "follow-local" then
+            return spec.zone = current.zone
+        end if
+        return true
+    else if spec.kind = "clock" then
+        return spec.clock = current.clock
+    end if
+    return false
+end function
+
+function aquariumFormatItemLabel(index as integer, current as object) as string
+    items = aquariumSettingsItems()
+    if index < 0 or index >= items.Count() then return ""
+    label = items[index].title
+    if aquariumIsChoiceActive(index, current) then
+        return label + "  [Active]"
+    end if
+    return label
+end function
+
+function aquariumStatusSummary(current as object) as string
+    if current = invalid then current = aquariumSettingsDefaults()
+    modeLabel = "Follow local sun (" + current.zone + ")"
+    if current.lighting = "always-day" then
+        modeLabel = "Always sunlit day"
+    else if current.lighting = "always-night" then
+        modeLabel = "Always serene night"
+    else if current.lighting = "cycle-20" then
+        modeLabel = "20-minute full-day cycle"
+    end if
+    clockLabel = current.clock + "-hour"
+    if current.clock = "off" then clockLabel = "Off"
+    return "Current: " + modeLabel + "  |  Clock: " + clockLabel
 end function
 
 sub aquariumWriteChoice(spec as object)
@@ -183,31 +259,30 @@ sub aquariumWriteChoice(spec as object)
     end try
 end sub
 
-' Separate invocation from RunScreenSaver (Roku OS 16). roListScreen is not
-' available under brs-node; an invalid screen prints the credits line and
-' returns so the settings entry cannot crash the channel.
+' Separate invocation from RunScreenSaver (Roku OS 16). Uses modern SceneGraph
+' roSGScreen (components/SettingsScene.xml). When SceneGraph is absent (e.g.
+' minimal brs-node unit zip), prints the credits summary and returns cleanly.
 sub RunScreenSaverSettings()
     screen = invalid
     port = invalid
+    scene = invalid
     try
-        screen = CreateObject("roListScreen")
+        screen = CreateObject("roSGScreen")
         port = CreateObject("roMessagePort")
+        if screen <> invalid and port <> invalid then
+            screen.SetMessagePort(port)
+            scene = screen.CreateScene("SettingsScene")
+        end if
     catch e
-        screen = invalid
-        port = invalid
+        scene = invalid
     end try
-    if screen = invalid or port = invalid then
+    if screen = invalid or port = invalid or scene = invalid then
         print aquariumCreditsLine()
         return
     end if
     shown = false
     try
-        screen.SetMessagePort(port)
-        screen.SetHeader("Aquarium")
-        items = aquariumSettingsItems()
-        for each it in items
-            screen.AddItem(it.title, it.desc)
-        end for
+        scene.ObserveField("closeRequested", port)
         screen.Show()
         shown = true
     catch e
@@ -219,15 +294,12 @@ sub RunScreenSaverSettings()
     end if
     while true
         msg = wait(0, port)
-        if type(msg) = "roListScreenEvent" then
+        mt = type(msg)
+        if mt = "roSGScreenEvent" then
             if msg.isScreenClosed() then exit while
-            if msg.isListItemSelected() then
-                spec = aquariumChoiceSpec(msg.GetIndex())
-                if spec <> invalid and spec.kind = "credits" then
-                    print aquariumCreditsLine()
-                else
-                    aquariumWriteChoice(spec)
-                end if
+        else if mt = "roSGNodeEvent" then
+            if msg.GetField() = "closeRequested" and msg.GetData() = true then
+                exit while
             end if
         end if
     end while

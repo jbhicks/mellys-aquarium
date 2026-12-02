@@ -38,18 +38,21 @@ ever shipping again and are build-agnostic so any Roku channel can use them:
 Usage: python tools/preflight.py [pkgdir] [--require KEY[=VALUE]]...
        [--catalog NAME] [--forbid-catalog-entry KW[,KW...]]
        [--require-catalog-entry NAME[,NAME...]] [--assert-release-defaults]
-       [--store]
+       [--store] [--selftest]
 Exit code 0 = pass, 1 = fail with reasons printed.
 
 --store (REL-03) checks the in-memory Store archive from package.collect_entries
-(store_mode) plus the on-disk branding images. It does not write dist/. The dev
-manifest may still carry supports_input_launch; the Store archive must not.
-title= is kept in both until a dashboard Static Analysis run says otherwise.
-Dev-tree releaseMode() must stay the chatty return; the Store zip flips it.
+(store_mode), Roku Static Analysis rules (Requirement 4.5 manifest keys, zero
+deprecated SDK1 screens, zero bare `stop` statements, zero top-level .brs
+statements, well-formed SceneGraph XML, HTTPS-only libBaseUrl), and the on-disk
+branding images. It does not write dist/. The dev manifest keeps title= and
+supports_input_launch=; the Store archive drops both.
+--selftest runs all checks on the repo plus negative controls (zero disk writes).
 """
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 CORE_REQUIRED = [
     "title", "subtitle", "major_version", "minor_version", "build_version",
@@ -82,6 +85,22 @@ STORE_BRAND = (
     ("images/splash_fhd.png", 1920, 1080),
 )
 STORE_BRAND_MAX = 250 * 1024
+
+# Deprecated SDK1 visual screen components removed from Roku OS / rejected by
+# Roku Static Analysis (replaced by SceneGraph roSGScreen).
+DEPRECATED_SDK1_RE = re.compile(
+    r"\b("
+    r"roListScreen|roPosterScreen|roGridScreen|roSpringboardScreen|"
+    r"roVideoScreen|roMessageDialog|roOneLineDialog|roSearchScreen|"
+    r"roTextScreen|roParagraphScreen|roPinEntryDialog|roKeyboardScreen|"
+    r"roImageCanvas|roSlideShow"
+    r")\b",
+    re.I,
+)
+BARE_STOP_RE = re.compile(r"(?i)^\s*stop\b")
+BRS_DEF_OPEN_RE = re.compile(r"(?i)^\s*(?:sub|function)\s+[A-Za-z_]")
+BRS_DEF_CLOSE_RE = re.compile(r"(?i)^\s*end\s+(?:sub|function)\b")
+CLEARTEXT_HTTP_RE = re.compile(r'"http://[^"]+"', re.I)
 
 
 def _fn_bodies(pkgdir, fname):
@@ -263,8 +282,127 @@ def check_brand_images(pkgdir):
     return errs
 
 
+def _strip_brs_comment(line):
+    """Return BrightScript line up to an unquoted apostrophe comment."""
+    in_str = False
+    for i, ch in enumerate(line):
+        if ch == '"':
+            in_str = not in_str
+        elif ch == "'" and not in_str:
+            return line[:i]
+    return line
+
+
+def check_static_analysis(pkgdir, entries_by_name=None):
+    """Local Roku Static Analysis & OS 16 screensaver compiler checks (REL-03).
+
+    When `entries_by_name` ({arcname: bytes}) is supplied, inspects those exact
+    in-memory archive bytes; otherwise reads source/ and components/ from `pkgdir`.
+    """
+    errs = []
+    brs_files = {}
+    xml_files = {}
+    all_arcs = set()
+
+    if entries_by_name is not None:
+        all_arcs = set(entries_by_name.keys())
+        for arc, data in sorted(entries_by_name.items()):
+            low = arc.lower()
+            if (low.startswith("source/") or low.startswith("components/")) and low.endswith(".brs"):
+                brs_files[arc] = data.decode("utf-8", "replace")
+            elif low.startswith("components/") and low.endswith(".xml"):
+                xml_files[arc] = data.decode("utf-8", "replace")
+    else:
+        for top in ("source", "components", "images"):
+            base = os.path.join(pkgdir, top)
+            if not os.path.isdir(base):
+                continue
+            for dp, _, names in os.walk(base):
+                for n in sorted(names):
+                    full = os.path.join(dp, n)
+                    arc = os.path.relpath(full, pkgdir).replace(os.sep, "/")
+                    all_arcs.add(arc)
+                    low = arc.lower()
+                    if (low.startswith("source/") or low.startswith("components/")) and low.endswith(".brs"):
+                        brs_files[arc] = open(full, "r", encoding="utf-8", errors="replace").read()
+                    elif low.startswith("components/") and low.endswith(".xml"):
+                        xml_files[arc] = open(full, "r", encoding="utf-8", errors="replace").read()
+
+    for arc, txt in sorted(brs_files.items()):
+        depth = 0
+        for lineno, raw in enumerate(txt.splitlines(), 1):
+            code = _strip_brs_comment(raw).strip()
+            if not code or code.lower().startswith("rem "):
+                continue
+            m_dep = DEPRECATED_SDK1_RE.search(code)
+            if m_dep:
+                errs.append("Static Analysis: deprecated SDK1 component %s in %s:%d"
+                            % (m_dep.group(1), arc, lineno))
+            if BARE_STOP_RE.match(code):
+                errs.append("Static Analysis: debugger 'stop' statement in %s:%d" % (arc, lineno))
+            if BRS_DEF_OPEN_RE.match(code):
+                depth += 1
+            elif BRS_DEF_CLOSE_RE.match(code):
+                depth = max(0, depth - 1)
+            elif depth == 0 and arc.startswith("source/"):
+                errs.append("OS 16 compiler law: top-level executable statement in %s:%d (%s)"
+                            % (arc, lineno, code[:60]))
+            if arc == "source/lib_flag.brs" and CLEARTEXT_HTTP_RE.search(code):
+                errs.append("Static Analysis: cleartext http:// libBaseUrl in %s:%d (HTTPS required)"
+                            % (arc, lineno))
+
+    for arc, txt in sorted(xml_files.items()):
+        try:
+            root = ET.fromstring(txt)
+        except ET.ParseError as exc:
+            errs.append("SceneGraph XML parse error in %s: %s" % (arc, exc))
+            continue
+        if root.tag != "component":
+            errs.append("SceneGraph XML %s root tag is <%s>, expected <component>" % (arc, root.tag))
+        for sc in root.findall("script"):
+            uri = sc.attrib.get("uri", "")
+            if uri.startswith("pkg:/"):
+                rel = uri[len("pkg:/"):].lstrip("/")
+                if rel not in all_arcs:
+                    errs.append("SceneGraph XML %s references missing script %s" % (arc, uri))
+
+    return errs
+
+
+def check_store_entries(by_name, pkgdir=None):
+    """Validate Store-archive manifest (Req 4.5), releaseMode, components, and Static Analysis."""
+    errs = []
+    man_bytes = by_name.get("manifest", b"")
+    man = man_bytes.decode("utf-8", "replace")
+    rel = by_name.get("source/release_mode.brs", b"").decode("utf-8", "replace")
+    keys = {}
+    for line in man.splitlines():
+        if "=" in line:
+            k, _, v = line.partition("=")
+            keys[k] = v
+    if "screensaver_title" not in keys:
+        errs.append("store manifest is missing screensaver_title")
+    if keys.get("screensaver_private") != "0":
+        errs.append("store manifest screensaver_private=%r (expected '0')" % keys.get("screensaver_private"))
+    if "title" in keys:
+        errs.append("store manifest contains title= (violates Roku Static Analysis Requirement 4.5)")
+    if "supports_input_launch" in keys:
+        errs.append("store manifest still contains supports_input_launch")
+    if "return true" not in rel or "return false" in rel:
+        errs.append("store releaseMode() must be the silent return and must not keep the dev return")
+    if b"\r" in man_bytes:
+        errs.append("store manifest contains CR")
+    if not man_bytes.endswith(b"\n"):
+        errs.append("store manifest has no final newline")
+    for req_arc in ("components/SettingsScene.xml", "components/SettingsScene.brs", "source/lib_sha256.brs"):
+        if req_arc not in by_name:
+            errs.append("store archive missing required release file: %s" % req_arc)
+    errs.extend(check_static_analysis(pkgdir or "", entries_by_name=by_name))
+    return errs
+
+
 def check_store(pkgdir):
-    """Store-zip contract (manifest keys + releaseMode flip). Image sizes are
+    """Store-zip contract (manifest Req 4.5, releaseMode flip, Static Analysis). Image sizes are
     check_brand_images(); the CLI runs that too. Imports package inside the
     function (package.py imports preflight at module top)."""
     errs = []
@@ -280,27 +418,67 @@ def check_store(pkgdir):
         entries, _notes = package.collect_entries(pkgdir, sim_mode=False, store_mode=True)
     except RuntimeError as exc:
         return errs + ["store collect failed: %s" % exc]
-    by_name = dict(entries)
-    man = by_name.get("manifest", b"").decode("utf-8", "replace")
-    rel = by_name.get("source/release_mode.brs", b"").decode("utf-8", "replace")
-    keys = {}
-    for line in man.splitlines():
-        if "=" in line:
-            k, _, v = line.partition("=")
-            keys[k] = v
-    if "screensaver_title" not in keys:
-        errs.append("store manifest is missing screensaver_title")
-    if "title" not in keys:
-        errs.append("store manifest is missing title (kept until Static Analysis says otherwise)")
-    if "supports_input_launch" in keys:
-        errs.append("store manifest still contains supports_input_launch")
-    if "return true" not in rel or "return false" in rel:
-        errs.append("store releaseMode() must be the silent return and must not keep the dev return")
-    if b"\r" in by_name.get("manifest", b""):
-        errs.append("store manifest contains CR")
-    if not by_name.get("manifest", b"").endswith(b"\n"):
-        errs.append("store manifest has no final newline")
+    errs.extend(check_store_entries(dict(entries), pkgdir=pkgdir))
     return errs
+
+
+def run_selftest(pkgdir):
+    """Positive + 7 negative controls for preflight & local Roku Static Analysis."""
+    print("preflight --selftest:")
+    errs, _ = check(pkgdir, [("screensaver_private", "0")])
+    errs += check_catalog(pkgdir, DEFAULT_CATALOG, DEFAULT_FORBID, [])
+    errs += check_release(pkgdir)
+    errs += check_brand_images(pkgdir)
+    errs += check_static_analysis(pkgdir)
+    errs += check_store(pkgdir)
+    if errs:
+        print("  [FAIL] positive control failed:")
+        for e in errs:
+            print("    -", e)
+        return 1
+    print("  [PASS] positive control: dev manifest, release hooks, branding, Static Analysis, and Store archive clean")
+
+    import package
+    entries, _ = package.collect_entries(pkgdir, sim_mode=False, store_mode=True)
+    base_map = dict(entries)
+
+    def _neg(label, mutate_fn, expect_substr):
+        m = dict(base_map)
+        mutate_fn(m)
+        e = check_store_entries(m, pkgdir=pkgdir)
+        if not any(expect_substr in x for x in e):
+            print("  [FAIL] %s was NOT caught! got=%s" % (label, e))
+            return False
+        print("  [PASS] %s caught" % label)
+        return True
+
+    ok = True
+    ok &= _neg("neg-1: Req 4.5 title= in Store manifest",
+               lambda m: m.__setitem__("manifest", b"title=Aquarium\n" + m["manifest"]),
+               "Requirement 4.5")
+    ok &= _neg("neg-2: supports_input_launch in Store manifest",
+               lambda m: m.__setitem__("manifest", m["manifest"] + b"supports_input_launch=1\n"),
+               "supports_input_launch")
+    ok &= _neg("neg-3: deprecated roListScreen in settings.brs",
+               lambda m: m.__setitem__("source/settings.brs", b'sub Foo()\n    s = CreateObject("roListScreen")\nend sub\n'),
+               "deprecated SDK1 component roListScreen")
+    ok &= _neg("neg-4: debugger stop statement",
+               lambda m: m.__setitem__("source/debug_bad.brs", b"sub Foo()\n    stop\nend sub\n"),
+               "debugger 'stop'")
+    ok &= _neg("neg-5: OS 16 top-level statement outside sub/function",
+               lambda m: m.__setitem__("source/toplevel_bad.brs", b"x = 1\nsub Foo()\nend sub\n"),
+               "top-level executable statement")
+    ok &= _neg("neg-6: cleartext http:// libBaseUrl",
+               lambda m: m.__setitem__("source/lib_flag.brs", b'function libBaseUrl() as string\n    return "http://example.com/"\nend function\n'),
+               "cleartext http://")
+    ok &= _neg("neg-7: malformed SceneGraph XML",
+               lambda m: m.__setitem__("components/SettingsScene.xml", b"<component name='SettingsScene'><broken></component>"),
+               "SceneGraph XML parse error")
+
+    if not ok:
+        return 1
+    print("PREFLIGHT SELFTEST: ALL CONTROLS PASSED")
+    return 0
 
 
 def main(argv=None):
@@ -312,6 +490,7 @@ def main(argv=None):
     require_cat = []
     assert_release = False
     store = False
+    selftest = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -325,6 +504,9 @@ def main(argv=None):
             i += 1
         elif a == "--store":
             store = True
+            i += 1
+        elif a == "--selftest":
+            selftest = True
             i += 1
         elif a == "--catalog" and i + 1 < len(argv):
             cat_name = argv[i + 1]
@@ -344,11 +526,14 @@ def main(argv=None):
             i += 1
     if pkgdir is None:
         pkgdir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if selftest:
+        return run_selftest(pkgdir)
     errs, fields = check(pkgdir, requires)
     errs += check_catalog(pkgdir, cat_name, forbid, require_cat)
     if assert_release:
         errs += check_release(pkgdir)
     errs += check_brand_images(pkgdir)
+    errs += check_static_analysis(pkgdir)
     if store:
         errs += check_store(pkgdir)
     if errs:
@@ -365,7 +550,7 @@ def main(argv=None):
     for k, v in fields.items():
         print("  %s = %s" % (k, v))
     if store:
-        print("  store: releaseMode flipped, supports_input_launch dropped, branding within budget")
+        print("  store: releaseMode flipped, title+supports_input_launch dropped (Req 4.5), Static Analysis + branding PASS")
     return 0
 
 
