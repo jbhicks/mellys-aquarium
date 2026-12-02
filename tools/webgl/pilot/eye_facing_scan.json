@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T12:14:05",
+ "generated": "2026-12-01T20:03:37",
  "species": {
   "achilles_tang_r": [
    {
@@ -50,15 +50,15 @@
     "cell": 1,
     "content_frac": 0.314,
     "aspect": 1.5,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 98.5 vs head 125.5 = 0.79x, vs disc 1.26x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 125.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.278,
     "aspect": 1.28,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 93.0 vs head 122.5 = 0.76x, vs disc 1.36x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 122.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
@@ -117,36 +117,36 @@
     "cell": 0,
     "content_frac": 0.543,
     "aspect": 2.16,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 151.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.541,
     "aspect": 2.11,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 168.9 vs head 153.0 = 1.10x, vs disc 1.96x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 153.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.484,
     "aspect": 1.84,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 151.8 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.369,
     "aspect": 1.36,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 151.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.253,
     "aspect": 0.95,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 142.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "flame_angel_r": [
@@ -228,29 +228,29 @@
     "cell": 0,
     "content_frac": 0.504,
     "aspect": 1.83,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 86.7 vs head 132.1 = 0.66x, vs disc 1.35x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 132.1 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.495,
     "aspect": 1.7,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 92.9 vs head 133.1 = 0.70x, vs disc 1.40x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 133.1 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.437,
     "aspect": 1.48,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 94.7 vs head 130.7 = 0.72x, vs disc 1.49x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 130.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.331,
     "aspect": 1.11,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 100.7 vs head 124.3 = 0.81x, vs disc 1.52x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 124.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
@@ -265,36 +265,36 @@
     "cell": 0,
     "content_frac": 0.582,
     "aspect": 2.49,
-    "verdict": "PASS",
-    "reason": ""
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 130.6 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.573,
     "aspect": 2.35,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 129.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.5,
     "aspect": 1.98,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 127.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.375,
     "aspect": 1.48,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 121.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.228,
     "aspect": 1.19,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 125.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "humuhumu_r": [
@@ -302,36 +302,36 @@
     "cell": 0,
     "content_frac": 0.481,
     "aspect": 2.04,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 129.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.479,
     "aspect": 2.04,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 131.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.426,
     "aspect": 1.83,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 132.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.321,
     "aspect": 1.37,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 129.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.205,
     "aspect": 0.85,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 121.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "mandarin_fish_r": [
@@ -413,36 +413,36 @@
     "cell": 0,
     "content_frac": 0.659,
     "aspect": 1.49,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 142.4 vs head 167.5 = 0.85x, vs disc 1.69x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 167.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.641,
     "aspect": 1.47,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 153.4 vs head 165.8 = 0.93x, vs disc 1.39x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 165.8 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.565,
     "aspect": 1.28,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 155.7 vs head 161.0 = 0.97x, vs disc 1.53x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 161.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.434,
     "aspect": 1.03,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.06 < 0.35 (ring 120.3 vs head 151.0 = 0.80x, vs disc 1.76x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 151.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.299,
     "aspect": 0.92,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.04 < 0.35 (ring 134.6 vs head 136.5 = 0.99x, vs disc 1.88x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 136.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "pacific_blue_tang_r": [
@@ -487,36 +487,36 @@
     "cell": 0,
     "content_frac": 0.408,
     "aspect": 2.47,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 161.4 vs head 158.2 = 1.02x, vs disc 1.43x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 158.2 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.411,
     "aspect": 2.38,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 155.4 vs head 159.8 = 0.97x, vs disc 1.38x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 159.8 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.367,
     "aspect": 2.1,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 138.1 vs head 156.0 = 0.89x, vs disc 1.20x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 156.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.272,
     "aspect": 1.56,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 148.6 vs head 149.0 = 1.00x, vs disc 1.33x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 149.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.159,
     "aspect": 1.0,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 136.3 vs head 136.2 = 1.00x, vs disc 1.34x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 136.2 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "pyramid_butterfly_r": [
@@ -524,36 +524,36 @@
     "cell": 0,
     "content_frac": 0.561,
     "aspect": 1.53,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 106.9 vs head 151.6 = 0.70x, vs disc 1.80x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 151.6 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.489,
     "aspect": 1.33,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 102.3 vs head 147.0 = 0.70x, vs disc 1.85x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 147.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.376,
     "aspect": 1.03,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 73.3 vs head 143.4 = 0.51x, vs disc 1.53x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 143.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.207,
     "aspect": 0.56,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 96.3 vs head 139.7 = 0.69x, vs disc 1.85x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 139.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.124,
     "aspect": 0.33,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 102.2 vs head 136.8 = 0.75x, vs disc 1.95x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 136.8 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "queen_angelfish_r": [
@@ -672,36 +672,36 @@
     "cell": 0,
     "content_frac": 0.592,
     "aspect": 1.5,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 133.5 vs head 164.8 = 0.81x, vs disc 1.46x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 164.8 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.516,
     "aspect": 1.31,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 129.1 vs head 160.0 = 0.81x, vs disc 1.47x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 160.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.393,
     "aspect": 1.0,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 123.0 vs head 156.0 = 0.79x, vs disc 1.51x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 156.0 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.217,
     "aspect": 0.56,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 118.0 vs head 152.3 = 0.78x, vs disc 1.45x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 152.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.13,
     "aspect": 0.33,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 130.1 vs head 150.2 = 0.87x, vs disc 1.59x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 150.2 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ],
   "stripebelly_puffer_r": [
@@ -746,36 +746,36 @@
     "cell": 0,
     "content_frac": 0.579,
     "aspect": 1.46,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 176.9 vs head 166.3 = 1.06x, vs disc 1.52x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 166.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 1,
     "content_frac": 0.575,
     "aspect": 1.44,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 176.0 vs head 166.1 = 1.06x, vs disc 1.58x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 166.1 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 2,
     "content_frac": 0.509,
     "aspect": 1.29,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 169.7 vs head 164.4 = 1.03x, vs disc 1.73x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 164.4 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 3,
     "content_frac": 0.379,
     "aspect": 0.94,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 174.0 vs head 160.3 = 1.08x, vs disc 1.58x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 160.3 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    },
    {
     "cell": 4,
     "content_frac": 0.23,
     "aspect": 0.58,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 (ring 132.7 vs head 150.7 = 0.88x, vs disc 2.34x)"
+    "verdict": "OUT-OF-RANGE",
+    "reason": "head 150.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)"
    }
   ]
  }

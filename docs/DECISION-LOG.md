@@ -7331,3 +7331,76 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Next lane (human's choice).** The four **in-domain** eye defects V-41 left held: anthias, garibaldi,
   mandarin, stripebelly. Diagnosis first, per the plan gate — measured baseline per species, then one
   species at a time.
+
+## 2026-12-02 — Eye lane diagnosed before any art was touched; the four defects split four ways, not two
+
+- **The lane is not four art tickets.** The human chose the four in-domain eye defects
+  (anthias, garibaldi, mandarin, stripebelly). Per the plan gate the diagnosis came first, and
+  it moved: replaying the fleet gate's **own full law** over every anchor the gate would
+  accept gives **1 gate artefact (anthias), 1 double fault (stripebelly_puffer), and 2
+  genuine zero-anchor species (garibaldi, mandarin)**. Recorded as **V-44 / VERIFY-44** with
+  the four roads; no art touched, gate untouched, nothing promoted.
+- **My first fleet number was wrong and the ledger was right.** A bare (non-fleet) run of
+  `eye_readability_probe.py` reports **7 FAIL**; the authoritative `--fleet` run reports **4**,
+  exactly the set V-41 recorded, because `NO_FACE` / `ADJ_HEAD_ON` / `LAW_GAP` are applied by
+  the fleet loop only. A bare run judges clown_wrasse (no head-on cell), moorish_idol
+  (law-gap) and flame_angel (adjacent cell). **Fleet numbers come from `--fleet`.** The
+  7-vs-4 gap was an invocation error, not a fleet regression, and the committed snapshot's
+  `summary`-keyed schema (vs this run's `counts` key) is the same probe at a different path,
+  not a different law.
+- **The law is judged at sub-pixel scale.** Every head-on eye in the fleet — the cleared
+  PASS anchors included — is a **0.5–2.8 native-px** structure: head-on turn2 cells are
+  27–74 px of fish and the probe measures them at `UP=6` with NEAREST, which duplicates
+  samples rather than adding detail. `anthias` scores at the ladder floor (r=3 UP px = **0.50
+  native px**), i.e. the smallest radius the law can express, which is itself the finding:
+  no eye-sized structure exists. So `stripebelly`'s `arc 0.335` against the `0.35` floor is a
+  sub-pixel margin, not the same kind of fact as garibaldi's 0.09.
+- **The gate never looks for an eye.** `measure_cell()` takes, per ladder radius, the single
+  highest-contrast dark blob (`argmax` of ring−core inside the eye band, subject to
+  `CORE_HEAD_MAX` / `DISC_FILL_MIN`) and only *then* measures the law on it. "FAIL" therefore
+  means "the most contrasting blob is not a good eye", which is not the statement our
+  verdicts rest on.
+- **Replay fidelity proved, not assumed.** `eye_verdict_at_anchor.py` re-expresses L1 *and* L2
+  from the probe's own `disc_score` / `arc_fraction` / `clusters_in_band` and constants, and
+  first reproduces every published verdict at its published anchor: **max arc delta 0.000 and
+  every segment count exact, across all 17 measured species**; a divergent replay refuses to
+  report. This mattered: an earlier arc-only draft of the audit called stripebelly a selection
+  artefact, and the full-law replay disproved it — PASS is `l1 AND l2`, and L2's eye-row band
+  is `cy-r..cy+r`, so it moves with the anchor.
+- **Measured, per species** (legal anchor = the gate's accept set with `arc >= 0.35` and
+  `bg_in_ring <= 0.455`, the worst among human-cleared PASS anchors; stride 2): **anthias** 32
+  legal anchors, **20 produce a real PASS** (best arc 0.71, 2 segments) — its published anchor
+  fails L2 with 0 segments and sits on a purple fin ray with **53 % of the law's annulus on
+  background**; **stripebelly_puffer** fails **both** terms (arc 0.34, 0 segments), 5 legal
+  anchors reach L1 and **none passes L2**, so a gate fix cannot clear it; **garibaldi** (arc
+  0.09) and **mandarin** (arc 0.04) have **zero** legal anchors anywhere in the cell.
+  `anchor_vs_law.png` was checked against its own pixels: green ring only on anthias, amber
+  only on stripebelly, no second ring on the two zero-anchor species.
+- **The E1 law held, in both directions.** `bg_in_ring` separates the groups on the median
+  (FAILs 0.311 vs PASSes 0.000) but **two cleared PASS anchors share the symptom**
+  (green_chromis 0.455, achilles_tang 0.370), because a head-on eye legitimately sits near the
+  head outline. So the metric flags anchors for human review; it cannot overturn a verdict by
+  itself. A cell-choice explanation was also tested and rejected: `--facing-scan` geometry
+  shows cell 4 is the most foreshortened frame for all four (lowest `content_frac`), so the
+  defects are not a wrong-cell artefact.
+- **Hand-picked anchors stay retired.** `eye_anchors_draft.json` is diagnostic-only by the
+  2026-11-29 E2c/E2d ruling, so road A must extend an existing mechanism (the `ADJ_HEAD_ON`
+  cell-selection pattern) rather than add a parallel truth table. Any gate change is a law
+  change and needs its own verdict — which is why this round stopped at evidence.
+- **Instruments promoted to tracked pilots** (`tools/webgl/pilot/`):
+  `eye_verdict_at_anchor.py` (full-law replay + `anchor_vs_law.png`),
+  `eye_anchor_integrity.py` (`bg_in_ring` / edge-containment with the PASS control group),
+  `eye_native_scale.py` (native-px resolution table), `eye_anchor_selection_check.py`
+  (arc-term-only audit, now carrying a forward pointer to the full-law authority),
+  `eye_search_audit.py` and `eye_anchor_candidates.py` (promoted out of `tmp/`),
+  `eye_four_defects.py` (probe-overlay contact sheet), `eye4_digest.py` (the human-readable
+  digest, written from the instruments' JSON, never transcribed off an overlay). Raw frames
+  live in gitignored `tools/webgl/shots/EYE4/`; the numbers are in this entry.
+- **One stale committed snapshot found and fixed.** `eye_facing_scan.json` is regenerated by
+  `--facing-scan`; this round's re-run legitimately changed verdicts (the V-41 calibration
+  domain now applies to the scan, moving several cells FAIL → OUT-OF-RANGE) and the complete
+  21-species scan is committed with this entry.
+- **What would reverse this:** a human verdict on V-44. Road A (fix the gate's aim) is the
+  recommendation because it is the only road that cannot make the art lie, and the only one
+  that ends with a fleet number worth citing — measured effect: clears anthias, leaves a true
+  3-species lane.
