@@ -136,6 +136,9 @@ LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
 # stripebelly_puffer onto its interior eye ([417, 151] arc 0.365 L1 PASS, 1 seg
 # L2 FAIL -> 'fused band', confirming the 9af887b full-law replay). True
 # measured in-domain art lane = 3 species (down from 4); zero art bytes touched.
+# AMENDED 2026-12-03 (VERIFY-50): strict halo bound 0.00 shipped; green_chromis moved from the
+# cleared PASS column to the registered NO_LEGAL_SPOT column (EYE_NO_LEGAL_SPOT) - rule limit,
+# no art bytes touched; the 3 rows above stay the FAIL column.
 EYE_GATE_BASELINE = {
     'garibaldi_damselfish': 'ring edge',
     'mandarin_fish': 'ring edge',
@@ -212,6 +215,13 @@ EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
 # head is paler than every eye a human has cleared; the probe says so out loud
 # and names art review, but does not fail the sheet (out-of-range = unjudged).
 PUPIL_PASS_RATIO_MAX = 0.63
+# VERIFY-50 (2026-12-03): species whose published eye measure comes back NO_LEGAL_SPOT - under the
+# shipped strict halo bound no measurement spot keeps its whole periocular halo on the fish, so the
+# rule cannot measure the eye at all (the retired 0.50 bound can). Same honesty law as
+# EYE_OUT_OF_RANGE below: a new NO_LEGAL_SPOT species not listed here is a gate FAIL, and a listed
+# species that comes back measurable is a gate FAIL until re-judged. An unjudged fish is never a
+# silent green.
+EYE_NO_LEGAL_SPOT = {'green_chromis'}    # VERIFY-50 2026-12-03 (see block above)
 
 # Candidate disc radii, fraction of head-on content width (6x space). Bound:
 # 0.05 -> disc DIAMETER <= 10% of head-on width, i.e. at most eye-sized. Cited
@@ -230,9 +240,20 @@ DISC_FILL_MIN = 0.85   # BUG 3: fraction of the candidate disc that must lie on 
 # anthias's failing tail-fin-ray anchor sat at bg_in_ring 0.528 (>50% open water).
 # Requiring bg_in_ring <= 0.50 (at least half of the periocular halo on the fish)
 # is symmetric, species-agnostic, preserves all 7 cleared PASSes, and rejects
-# fin-ray/edge hijacks.
-RING_BG_MAX = 0.50
+# fin-ray/edge hijacks.  [Superseded 2026-12-03 by the VERIFY-50 word: 0.00 -
+# see the block below; the 0.50 measurement history above stands as recorded.]
+# VERIFY-50 (2026-12-03, queue walk, APPROVALS row 59): the human's rule is the WHOLE halo on the
+# fish, so the bound goes to 0.00. The retired 0.50 stays as RING_BG_LOOSE_REF for exactly one use:
+# telling "this rule cannot measure the fish" from "this fish has no eye".
+# Measured on tracked bytes:
+# green_chromis has 0 strict-legal anchors but a loose-legal spot passing the full law (arc 0.385),
+# which is a detector gap on a cleared fish; garibaldi_damselfish and mandarin_fish have no legal
+# anchor under either bound, which is the art defect. One search, two bounds, no second code path.
+# The loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL.
+RING_BG_MAX = 0.00
+RING_BG_LOOSE_REF = 0.50
 RING_FILL_MIN = 1.0 - RING_BG_MAX
+RING_FILL_LOOSE = 1.0 - RING_BG_LOOSE_REF
 ARC_MIN = 0.35         # fraction of the annulus meeting the ring law; moorish
                        # ring is a measured half-annulus (merges into stripe)
 GAP_HEAD_MIN = 1.15    # bright gap column >= 1.15x head mean between eye
@@ -268,7 +289,8 @@ def load_fleet(path=None, quiet=True):
     d = json.load(open(p))
     law = d.get("law") or {}
     drift = []
-    for key, want in (('ring_bg_max', RING_BG_MAX), ('upscale', UP), ('alpha_floor', ALPHA)):
+    for key, want in (('ring_bg_max', RING_BG_MAX), ('ring_bg_loose_ref', RING_BG_LOOSE_REF),
+                      ('upscale', UP), ('alpha_floor', ALPHA)):
         if key not in law:
             drift.append("%s absent (code says %s)" % (key, want))
         elif abs(float(law[key]) - float(want)) > 1e-9:
@@ -424,115 +446,158 @@ def measure_cell(arr):
     band = np.zeros(L.shape, bool)
     band[int(y0 + EYE_BAND[0] * content_h):int(y0 + EYE_BAND[1] * content_h), :] = True
 
-    # BUG 3 (disc containment) + VERIFY-44 (halo legality & full-law aim):
-    # A legal measurement spot must keep >= DISC_FILL_MIN of its disc AND
-    # >= RING_FILL_MIN (bg_in_ring <= RING_BG_MAX = 0.50) of its periocular halo
-    # on the fish silhouette. Legal candidates are ranked by zero-extrapolation
-    # halo-weighted contrast ((ring - core) * ring_fill) so background pixels
-    # never vote as bright ring highlights, and evaluated against the FULL law
-    # (L1 AND L2) instead of stopping at one highest-contrast edge/fin blob.
-    best = None
-    for rf in EYE_R_FRACS:
-        r = max(3, int(round(rf * content_w)))
-        core, ring, _ = disc_score(L, M, r)
-        ring_fill = ring_fill_map(M, r)
-        raw_score = ring - core
-        n_disc, _ = boxsums(M, L, r)
-        fill = n_disc / float((2 * r + 1) ** 2)
-        cand = (band & np.isfinite(raw_score) & (core <= CORE_HEAD_MAX * Hm)
-                & (fill >= DISC_FILL_MIN) & (ring_fill >= RING_FILL_MIN))
-        if not cand.any():
-            continue
-        rank_score = raw_score * ring_fill
+    # BUG 3 (disc containment) + VERIFY-44 (halo legality & full-law aim) + VERIFY-50 (strict halo
+    # bound): a legal measurement spot must keep >= DISC_FILL_MIN of its disc AND >= RING_FILL_MIN
+    # (bg_in_ring <= RING_BG_MAX, the shipped strict bound) of its periocular halo on the fish
+    # silhouette. Legal candidates are ranked by zero-extrapolation halo-weighted contrast
+    # ((ring - core) * ring_fill) so background pixels never vote as bright ring highlights, and
+    # evaluated against the FULL law (L1 AND L2) instead of stopping at one highest-contrast
+    # edge/fin blob. VERIFY-50: the same search also runs once against the retired
+    # RING_FILL_LOOSE bound, used ONLY to tell "this rule cannot measure the fish"
+    # (NO_LEGAL_SPOT) from "this fish has no eye" (FAIL). Never a second verdict path.
+    def _search(ring_fill_min):
+        best = None
+        for rf in EYE_R_FRACS:
+            r = max(3, int(round(rf * content_w)))
+            core, ring, _ = disc_score(L, M, r)
+            ring_fill = ring_fill_map(M, r)
+            raw_score = ring - core
+            n_disc, _ = boxsums(M, L, r)
+            fill = n_disc / float((2 * r + 1) ** 2)
+            cand = (band & np.isfinite(raw_score) & (core <= CORE_HEAD_MAX * Hm)
+                    & (fill >= DISC_FILL_MIN) & (ring_fill >= ring_fill_min))
+            if not cand.any():
+                continue
+            rank_score = raw_score * ring_fill
 
-        # Exact vectorized upper bound on arc_fraction(cy, cx, r, thr) since
-        # thr >= thr_floor everywhere: any pixel with arc_ub < ARC_MIN cannot
-        # satisfy L1.
-        n2_m, _ = boxsums(M, L, 2 * r)
-        n1_m, _ = boxsums(M, L, r)
-        nann = n2_m - n1_m
-        n2_h, _ = boxsums(hi, L, 2 * r)
-        n1_h, _ = boxsums(hi, L, r)
-        nhi = n2_h - n1_h
-        with np.errstate(invalid='ignore', divide='ignore'):
-            arc_ub = np.where(nann > 0, nhi / nann, 0.0)
+            # Exact vectorized upper bound on arc_fraction(cy, cx, r, thr) since
+            # thr >= thr_floor everywhere: any pixel with arc_ub < ARC_MIN cannot
+            # satisfy L1.
+            n2_m, _ = boxsums(M, L, 2 * r)
+            n1_m, _ = boxsums(M, L, r)
+            nann = n2_m - n1_m
+            n2_h, _ = boxsums(hi, L, 2 * r)
+            n1_h, _ = boxsums(hi, L, r)
+            nhi = n2_h - n1_h
+            with np.errstate(invalid='ignore', divide='ignore'):
+                arc_ub = np.where(nann > 0, nhi / nann, 0.0)
 
-        def _make_rec(cy, cx, arc_val, thr_val, eye_row_val=None, l2_val=False):
-            c = float(core[cy, cx])
-            rg = float(ring[cy, cx])
-            bg = max(0.0, 1.0 - float(ring_fill[cy, cx]))
-            return {
-                'r': int(r), 'disc_luma': round(c, 1),
-                'disc_over_head': round(c / Hm, 3),
-                'ring_luma': round(rg, 1), 'ring_over_head': round(rg / Hm, 3),
-                'ring_over_disc': round(rg / max(1e-6, c), 3),
-                'disc_fill': round(float(fill[cy, cx]), 3),
-                'bg_in_ring': round(bg, 3),
-                'pos': [int(cx), int(cy)],
-                'pos_y_over_content': round(float((cy - y0) / content_h), 3),
-                'arc': round(float(arc_val), 3),
-                'ring_thr': round(float(thr_val), 1),
-                'l1': bool(arc_val >= ARC_MIN),
-                'l2': bool(l2_val),
-                'eye_row': eye_row_val,
-                'rank_score': float(rank_score[cy, cx]),
-                'cy': int(cy), 'cx': int(cx),
-            }
+            def _make_rec(cy, cx, arc_val, thr_val, eye_row_val=None, l2_val=False):
+                c = float(core[cy, cx])
+                rg = float(ring[cy, cx])
+                bg = max(0.0, 1.0 - float(ring_fill[cy, cx]))
+                return {
+                    'r': int(r), 'disc_luma': round(c, 1),
+                    'disc_over_head': round(c / Hm, 3),
+                    'ring_luma': round(rg, 1), 'ring_over_head': round(rg / Hm, 3),
+                    'ring_over_disc': round(rg / max(1e-6, c), 3),
+                    'disc_fill': round(float(fill[cy, cx]), 3),
+                    'bg_in_ring': round(bg, 3),
+                    'pos': [int(cx), int(cy)],
+                    'pos_y_over_content': round(float((cy - y0) / content_h), 3),
+                    'arc': round(float(arc_val), 3),
+                    'ring_thr': round(float(thr_val), 1),
+                    'l1': bool(arc_val >= ARC_MIN),
+                    'l2': bool(l2_val),
+                    'eye_row': eye_row_val,
+                    'rank_score': float(rank_score[cy, cx]),
+                    'cy': int(cy), 'cx': int(cx),
+                }
 
-        best_r = None
-        l1_poss = cand & (arc_ub >= ARC_MIN - 1e-9)
-        if l1_poss.any():
-            pts = np.argwhere(l1_poss)
-            vals = rank_score[pts[:, 0], pts[:, 1]]
-            order = np.argsort(-vals)
-            l2_cache = {}
-            for idx in order:
-                cy, cx = int(pts[idx, 0]), int(pts[idx, 1])
+            best_r = None
+            l1_poss = cand & (arc_ub >= ARC_MIN - 1e-9)
+            if l1_poss.any():
+                pts = np.argwhere(l1_poss)
+                vals = rank_score[pts[:, 0], pts[:, 1]]
+                order = np.argsort(-vals)
+                l2_cache = {}
+                for idx in order:
+                    cy, cx = int(pts[idx, 0]), int(pts[idx, 1])
+                    c = float(core[cy, cx])
+                    thr = min(max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c), ring_cap)
+                    # FISH-ART-10-E2g: absolute 215 luminance ceiling on ring_thr.
+                    thr = min(thr, RING_THR_CEIL)
+                    arc = arc_fraction(L, M, cy, cx, r, thr)
+                    if arc < ARC_MIN:
+                        continue
+                    if cy not in l2_cache:
+                        l2_cache[cy] = _eval_eye_row(L, M, dark, cy, r, Hm)
+                    eye_row_val, l2_val = l2_cache[cy]
+                    rec = _make_rec(cy, cx, arc, thr, eye_row_val, l2_val)
+                    if l2_val:
+                        best_r = rec
+                        break                            # highest-ranked legal full PASS at r
+                    if best_r is None:
+                        best_r = rec                     # highest-ranked legal L1-only at r
+
+            if best_r is None:
+                (cy, cx) = np.unravel_index(np.nanargmax(
+                    np.where(cand, rank_score, -np.inf)), L.shape)
+                cy, cx = int(cy), int(cx)
                 c = float(core[cy, cx])
                 thr = min(max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c), ring_cap)
-                # FISH-ART-10-E2g: absolute 215 luminance ceiling on ring_thr.
                 thr = min(thr, RING_THR_CEIL)
                 arc = arc_fraction(L, M, cy, cx, r, thr)
-                if arc < ARC_MIN:
-                    continue
-                if cy not in l2_cache:
-                    l2_cache[cy] = _eval_eye_row(L, M, dark, cy, r, Hm)
-                eye_row_val, l2_val = l2_cache[cy]
-                rec = _make_rec(cy, cx, arc, thr, eye_row_val, l2_val)
-                if l2_val:
-                    best_r = rec
-                    break                            # highest-ranked legal full PASS at r
-                if best_r is None:
-                    best_r = rec                     # highest-ranked legal L1-only at r
+                best_r = _make_rec(cy, cx, arc, thr)
 
-        if best_r is None:
-            cy, cx = np.unravel_index(np.nanargmax(np.where(cand, rank_score, -np.inf)), L.shape)
-            cy, cx = int(cy), int(cx)
-            c = float(core[cy, cx])
-            thr = min(max(RING_HEAD_MIN * Hm, RING_DISC_MIN * c), ring_cap)
-            thr = min(thr, RING_THR_CEIL)
-            arc = arc_fraction(L, M, cy, cx, r, thr)
-            best_r = _make_rec(cy, cx, arc, thr)
-
-        best_pass = bool(best and best['l1'] and best['l2'])
-        rec_pass = bool(best_r['l1'] and best_r['l2'])
-        if best is None:
-            better = True
-        elif rec_pass and not best_pass:
-            better = True                            # any full-law pass beats any fail
-        elif rec_pass and best_pass:
-            better = r < best['r']                   # full pass vs full pass: smaller wins
-        elif not best_pass:
-            if best_r['l1'] and not best['l1']:
-                better = True                        # L1-only beats L1-fail
-            elif best_r['l1'] == best['l1']:
-                better = best_r['rank_score'] > best['rank_score']
+            best_pass = bool(best and best['l1'] and best['l2'])
+            rec_pass = bool(best_r['l1'] and best_r['l2'])
+            if best is None:
+                better = True
+            elif rec_pass and not best_pass:
+                better = True                            # any full-law pass beats any fail
+            elif rec_pass and best_pass:
+                better = r < best['r']                   # full pass vs full pass: smaller wins
+            elif not best_pass:
+                if best_r['l1'] and not best['l1']:
+                    better = True                        # L1-only beats L1-fail
+                elif best_r['l1'] == best['l1']:
+                    better = best_r['rank_score'] > best['rank_score']
+                else:
+                    better = False
             else:
                 better = False
-        else:
-            better = False
-        if better:
-            best = best_r
+            if better:
+                best = best_r
+        return best
+
+    best = _search(RING_FILL_MIN)
+
+    # ---- VERIFY-50 (2026-12-03): rule limit vs art defect ---------------------------------
+    # "No spot under the strict bound" comes in two measured flavours, and printing the
+    # wrong one is a fake defect (the human's word): (a) no legal candidate at all, or
+    # only plain-body candidates that cannot pass, WHILE the retired 0.50 bound still
+    # finds a spot that passes the FULL law -> the rule cannot measure this eye, so
+    # NO_LEGAL_SPOT; (b) nothing passes under either bound -> the existing FAIL paths.
+    # green_chromis is (a): its cleared [166, 28] anchor (bg_in_ring 0.364, arc 0.355,
+    # 3 segments) is loose-legal and passes; the strict search only ever finds plain
+    # body (arc 0.00). garibaldi_damselfish / mandarin_fish are (b) - the art defects.
+    if best is None or not (best['l1'] and best['l2']):
+        loose = _search(RING_FILL_LOOSE)
+        if loose is not None and loose['l1'] and loose['l2']:
+            n_seg = (loose.get('eye_row') or {}).get('n_segments', -1)
+            out.update(disc=None, l1=False, l2=None, verdict='NO_LEGAL_SPOT',
+                       reason='no spot keeps its whole periocular halo on the fish: the only '
+                              'full-law-passing spot is near-legal (bg_in_ring %.3f > the %.2f '
+                              'bound, arc %.2f, %d eye-row segments) - this rule cannot measure '
+                              'this eye; not a measured defect: look at the fish, then update '
+                              'EYE_NO_LEGAL_SPOT'
+                              % (loose['bg_in_ring'], RING_BG_MAX, loose['arc'], n_seg),
+                       near_legal={k: loose[k] for k in ('pos', 'r', 'arc', 'bg_in_ring',
+                                                         'disc_luma', 'ring_luma')})
+            if Hm > SUNLIT_HEAD_MAX:
+                # the calibrated-domain statement still outranks this state (same registry
+                # law as OUT-OF-RANGE; no fleet species is in both states on current bytes)
+                out['law_domain'] = 'out-of-range'
+                out['in_domain_verdict'] = 'NO_LEGAL_SPOT'
+                out['in_domain_reason'] = out['reason']
+                out['verdict'] = 'OUT-OF-RANGE'
+                out['reason'] = ('head %.1f > calibrated domain %.1f: ring law never '
+                                 'demonstrated on heads this bright (no verdict)'
+                                 % (Hm, SUNLIT_HEAD_MAX))
+                out['advisory'] = ('whole-halo rule cannot measure the eye on a sunlit '
+                                   'head (no verdict)')
+            return out
 
     if best is None:
         out.update(disc=None, l1=False, l2=None, verdict='FAIL',
@@ -630,6 +695,10 @@ def run_species(stem):
         entry['verdict'] = 'FAIL'
     elif 'skip' in verdicts:                       # one side only: still a defect
         entry['verdict'] = 'FAIL'
+    elif 'NO_LEGAL_SPOT' in verdicts:
+        # VERIFY-50: the strict rule could not measure either side. Unjudged, not a
+        # pass (same non-collapsing posture as OUT-OF-RANGE below).
+        entry['verdict'] = 'NO_LEGAL_SPOT'
     elif 'OUT-OF-RANGE' in verdicts:
         # A sunlit head is unjudged, not a pass. Collapsing it to PASS would
         # hide the domain (VERIFY-37).
@@ -677,7 +746,7 @@ def _fleet_measure(json_path):
                    if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
     fails = []
     results = {}
-    n_no_face = n_law_gap = n_out = 0
+    n_no_face = n_law_gap = n_out = n_no_legal = 0
     for p in paths:
         stem = os.path.basename(p)[len('turn2_'):-len('.png')]
         base = stem[:-len('_r')] if stem.endswith('_r') else stem
@@ -705,6 +774,14 @@ def _fleet_measure(json_path):
                 rec.update({'class': 'out-of-range', 'head_on_cell': cell,
                             'verdict': 'OUT-OF-RANGE', 'measure': m})
                 n_out += 1
+            elif m.get('verdict') == 'NO_LEGAL_SPOT':
+                # VERIFY-50: the strict whole-halo rule has no legal spot on this fish, but the
+                # retired bound found one that passes the full law. Unjudged, not a defect - it
+                # must never reach the fails list (same wall-class posture as OUT-OF-RANGE).
+                print('EYE-PROBE %s NO-LEGAL-SPOT (%s)' % (stem, m.get('reason', '')))
+                rec.update({'class': 'no-legal-spot', 'head_on_cell': cell,
+                            'verdict': 'NO_LEGAL_SPOT', 'measure': m})
+                n_no_legal += 1
             elif m.get('verdict') == 'PASS':
                 print('EYE-PROBE %s PASS' % stem)
                 rec.update({'class': 'gated', 'head_on_cell': cell,
@@ -716,18 +793,21 @@ def _fleet_measure(json_path):
                 fails.append((_checks_passed(m), stem))
         results[stem] = rec
     fails.sort(key=lambda t: (t[0], t[1]))    # fewest passing checks first, ties alpha
-    print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap, %d out-of-range'
-          % (len(paths), len(fails), n_no_face, n_law_gap, n_out))
+    print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap, %d out-of-range, '
+          '%d no-legal-spot'
+          % (len(paths), len(fails), n_no_face, n_law_gap, n_out, n_no_legal))
     out = {'generated': datetime.datetime.now().isoformat(timespec='seconds'),
            'law': {'head_on_cell': HEAD_ON_CELL, 'adj_head_on': dict(ADJ_HEAD_ON),
                    'no_face': sorted(NO_FACE), 'law_gap': sorted(LAW_GAP),
                    'sunlit_head_max': SUNLIT_HEAD_MAX,
                    'ring_bg_max': RING_BG_MAX,
+                   'ring_bg_loose_ref': RING_BG_LOOSE_REF,
                    'eye_out_of_range': dict(sorted(EYE_OUT_OF_RANGE.items())),
+                   'eye_no_legal_spot': sorted(EYE_NO_LEGAL_SPOT),
                    'upscale': UP, 'alpha_floor': ALPHA},
            'summary': {'species': len(paths), 'fail': len(fails),
                        'no_face': n_no_face, 'law_gap': n_law_gap,
-                       'out_of_range': n_out},
+                       'out_of_range': n_out, 'no_legal_spot': n_no_legal},
            'species': results}
     # Keep the committed snapshot stable when nothing but the clock moved.
     # The gate rewrites its own JSON on every run, so a bare timestamp write
@@ -756,26 +836,33 @@ def run_fleet(json_path):
     sys.exit(0)
 
 
-def evaluate_gate(results, baseline=None, oor=None, sunlit_max=None):
-    """Compare fleet results against EYE_GATE_BASELINE and EYE_OUT_OF_RANGE.
+def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
+    """Compare fleet results against EYE_GATE_BASELINE, EYE_OUT_OF_RANGE and
+    EYE_NO_LEGAL_SPOT.
 
-    Returns (problems, actual, measured_oor, n_pass) without printing or exiting,
-    so both run_gate() and the selftest exercise the exact same policy logic.
+    Returns (problems, actual, measured_oor, measured_nls, n_pass) without printing
+    or exiting, so both run_gate() and the selftest exercise the exact same policy
+    logic.
     """
     if baseline is None:
         baseline = EYE_GATE_BASELINE
     if oor is None:
         oor = EYE_OUT_OF_RANGE
+    if nls is None:
+        nls = EYE_NO_LEGAL_SPOT
     if sunlit_max is None:
         sunlit_max = SUNLIT_HEAD_MAX
     actual = {}
     measured_oor = {}
+    measured_nls = {}
     for stem, rec in results.items():
         base = stem[:-2] if stem.endswith('_r') else stem
         if rec['class'] == 'gated' and rec['verdict'] == 'FAIL':
             actual[base] = _check_name(rec['measure'])
         elif rec['class'] == 'out-of-range':
             measured_oor[base] = rec['measure'].get('head_mean_luma')
+        elif rec['class'] == 'no-legal-spot':
+            measured_nls[base] = (rec['measure'].get('near_legal') or {}).get('bg_in_ring')
     problems = []
     # Domain-boundary teeth (2026-12-01): out-of-range means "the detector has
     # no demonstrated range here", not "the art is fine". A species that DRIFTS
@@ -788,6 +875,17 @@ def evaluate_gate(results, baseline=None, oor=None, sunlit_max=None):
     for s in sorted(set(oor) - set(measured_oor)):
         problems.append('DOMAIN MOVE %s: recorded out-of-range but now measures in '
                         'range - re-judge and update EYE_OUT_OF_RANGE' % s)
+    # VERIFY-50 teeth (2026-12-03; project law: inconclusive is a blocker, never a
+    # silent green): NO_LEGAL_SPOT means the rule
+    # cannot measure the eye - an unjudged fish, never a silent green, so both
+    # directions bite: an unregistered NO_LEGAL_SPOT species, and a registered one
+    # that art changes made measurable again.
+    for s in sorted(set(measured_nls) - set(nls)):
+        problems.append('NEW NO-LEGAL-SPOT %s: strict halo bound leaves no legal spot '
+                        '(not in EYE_NO_LEGAL_SPOT - human re-verify)' % s)
+    for s in sorted(set(nls) - set(measured_nls)):
+        problems.append('MEASURABLE AGAIN %s: registered no-legal-spot but now '
+                        'measurable again - re-judge and update EYE_NO_LEGAL_SPOT' % s)
     for s in sorted(set(actual) - set(baseline)):
         problems.append('NEW FAULT %s: %s (not in EYE_GATE_BASELINE)' % (s, actual[s]))
     for s in sorted(set(baseline) - set(actual)):
@@ -798,7 +896,7 @@ def evaluate_gate(results, baseline=None, oor=None, sunlit_max=None):
             problems.append('DRIFT %s: baseline "%s", measured "%s"'
                             % (s, baseline[s], actual[s]))
     n_pass = sum(1 for r in results.values() if r.get('verdict') == 'PASS')
-    return problems, actual, measured_oor, n_pass
+    return problems, actual, measured_oor, measured_nls, n_pass
 
 
 def run_gate(json_path):
@@ -814,14 +912,16 @@ def run_gate(json_path):
     NO-FACE / law-gap classes come from the probe tables and are reported, not
     judged here (they are probe-law adjudications, not per-sheet verdicts)."""
     results, fails = _fleet_measure(json_path)
-    problems, actual, measured_oor, n_pass = evaluate_gate(results)
+    problems, actual, measured_oor, measured_nls, n_pass = evaluate_gate(results)
     if problems:
         for msg in problems:
             print('EYE-GATE FAIL %s' % msg)
-    print('EYE-GATE %s (%d green, %d failing, %d held known defects, wall '
-          'classes: %d no-face, %d law-gap, %d out-of-range)'
+    print('EYE-GATE %s (%d green, %d failing, %d held known defects, '
+          '%d held no-legal-spot, wall classes: %d no-face, %d law-gap, '
+          '%d out-of-range)'
           % ('PASS' if not problems else 'FAIL', n_pass, len(actual),
-             len(EYE_GATE_BASELINE), len(NO_FACE), len(LAW_GAP), len(measured_oor)))
+             len(EYE_GATE_BASELINE), len(EYE_NO_LEGAL_SPOT),
+             len(NO_FACE), len(LAW_GAP), len(measured_oor)))
     sys.exit(len(problems))
 
 
@@ -928,7 +1028,8 @@ def run_facing_scan():
 
 def evidence_png(stem, side, m, outdir):
     """Crosshair overlay of the chosen disc + eye band on the head-on cell."""
-    if m.get('verdict') == 'skip' or 'disc' not in m:
+    if m.get('verdict') == 'skip' or not m.get('disc'):
+        # VERIFY-50: NO_LEGAL_SPOT records disc=None - there is nothing to crosshair.
         return None
     cell = load_cell(os.path.join(FISH, 'turn2_%s_%s.png' % (stem, side)))
     big = np.asarray(Image.fromarray(cell).resize(
@@ -1008,7 +1109,7 @@ def main():
     stems_on_disk = sorted(os.path.basename(p)[6:-6] for p in
                            glob.glob(os.path.join(FISH, 'turn2_*_r.png')))
     orphans = [s for s in stems_on_disk if s not in catalog]
-    counts = {v: 0 for v in ('PASS', 'FAIL', 'skip', 'OUT-OF-RANGE')}
+    counts = {v: 0 for v in ('PASS', 'FAIL', 'skip', 'OUT-OF-RANGE', 'NO_LEGAL_SPOT')}
     for stem, e in results.items():
         counts[e['verdict']] += 1
         e_line = ''
@@ -1016,16 +1117,23 @@ def main():
             reasons = [e[s].get('reason', 'cell FAIL') for s in 'rl'
                        if e[s]['verdict'] == 'FAIL']
             e_line = '  <- ' + ' | '.join(dict.fromkeys(reasons))
+        elif e['verdict'] == 'NO_LEGAL_SPOT':
+            # VERIFY-50: unjudged, not green - print why beside the line, like a FAIL.
+            reasons = [e[s].get('reason', '') for s in 'rl'
+                       if e[s]['verdict'] == 'NO_LEGAL_SPOT']
+            e_line = '  <- ' + ' | '.join(dict.fromkeys(reasons))
         print('%-20s %s%s' % (stem, e['verdict'], e_line))
         if A.evidence:
             for side in 'rl':
                 p = evidence_png(stem, side, e[side], A.evidence)
                 if p:
                     print('    evidence -> %s' % p)
-    print('SUMMARY eye_readability: %d PASS, %d FAIL, %d OUT-OF-RANGE, %d skip '
+    print('SUMMARY eye_readability: %d PASS, %d FAIL, %d NO_LEGAL_SPOT, '
+          '%d OUT-OF-RANGE, %d skip '
           'of %d catalog species (sunlit baseline %.1f, not 1.35x own-head; '
           'turn2 sheets on disk for %d%s)'
-          % (counts['PASS'], counts['FAIL'], counts['OUT-OF-RANGE'], counts['skip'],
+          % (counts['PASS'], counts['FAIL'], counts['NO_LEGAL_SPOT'],
+             counts['OUT-OF-RANGE'], counts['skip'],
              len(results), SUNLIT_HEAD_MAX, len(stems_on_disk),
              ('; orphans: %s' % orphans) if orphans else ''))
     out = {'law': {'head_on_cell': HEAD_ON_CELL, 'upscale': UP, 'alpha_floor': ALPHA,
@@ -1034,6 +1142,8 @@ def main():
                    'ring_ceil_k': RING_CEIL_K, 'eye_r_fracs': list(EYE_R_FRACS),
                    'disc_fill_min': DISC_FILL_MIN,
                    'ring_bg_max': RING_BG_MAX,
+                   'ring_bg_loose_ref': RING_BG_LOOSE_REF,
+                   'eye_no_legal_spot': sorted(EYE_NO_LEGAL_SPOT),
                    'gap_head_min': GAP_HEAD_MIN, 'seg_min_w': SEG_MIN_W,
                    'fuse_rel': FUSE_REL, 'eye_band': EYE_BAND},
            'counts': counts, 'orphans': orphans, 'species': results}

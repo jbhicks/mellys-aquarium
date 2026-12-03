@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """eye_readability_selftest.py - positive and negative controls for eye_readability_probe.py.
 
-Verifies the VERIFY-44 checker-aim fix (halo legality bg_in_ring <= RING_BG_MAX = 0.50
-+ halo-weighted full-law legal-anchor selection) without mutating any tracked file:
-  1. Positive: live fleet gate passes (8 green, 3 failing, 3 no-face, 1 law-gap,
-     6 out-of-range); all 7 pre-V-44 human-cleared PASS anchors + cleared anthias
-     pass with zero regressions; every chosen anchor obeys bg_in_ring <= 0.50.
-  2. Positive: L/R mirror symmetry across all 11 in-domain gated species.
+Verifies the VERIFY-50 strict halo rule (bg_in_ring <= RING_BG_MAX = 0.00, APPROVALS row 59:
+the WHOLE periocular halo on the fish; the retired VERIFY-44 bound 0.50 survives only as
+RING_BG_LOOSE_REF to tell "this rule cannot measure the fish" from "this fish has no eye";
+the loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL), without mutating any
+tracked file:
+  1. Positive: live fleet gate passes (7 green, 3 failing, 3 no-face, 1 law-gap,
+     6 out-of-range, 1 registered no-legal-spot); the 6 still-strict-measurable
+     human-cleared anchors + cleared anthias pass; green_chromis reports the registered
+     NO_LEGAL_SPOT state; every chosen anchor obeys bg_in_ring <= RING_BG_MAX (0.00).
+  2. Positive: L/R mirror symmetry across all in-domain gated species.
   3. Negative: synthetic fin-ray / silhouette-edge dark blob (>50% background in
      halo, higher raw contrast than real eyes) is rejected rather than hijacking
      the measurement; an edge-only cell with no interior eyes fails no-dark-disc.
-  4. Positive: synthetic partial-halo eye near the head rim (0.20 <= bg_in_ring
-     <= 0.50, matching the 2 cleared partial-halo PASSes) still passes.
-  5. Negative: genuine fused-eye faults (historic queen v3 control fixtures _r/_l
-     AND synthetic fused-forehead cell) are still convicted as fused band.
+  4. Negative (VERIFY-50): a partial-halo rim eye (0.20 <= bg_in_ring <= 0.50, the
+     class the retired bound still measured) now prints NO_LEGAL_SPOT, not PASS -
+     its near_legal values match the planted spot, and green_chromis matches its
+     measured cleared anchor.
+  5. Negative: genuine fused-eye faults are still convicted - the historic queen v3
+     control fixtures _r/_l FAIL as ring edge with a one-segment fused eye row under
+     the strict bound (their eye-row anchor is loose-only-legal), and the synthetic
+     fused-forehead cell (interior anchor) stays class fused band.
   6. Negative: genuine erased-eye faults (mutated queen v4 AND synthetic eyeless
      head) are still convicted as no-dark-disc.
   7. Negative: genuine darkened-ring faults (mutated queen v4 AND synthetic
@@ -21,6 +29,16 @@ Verifies the VERIFY-44 checker-aim fix (halo legality bg_in_ring <= RING_BG_MAX 
   8. Negative: sunlit domain teeth fire in BOTH directions (NEW OUT-OF-RANGE when
      SUNLIT_HEAD_MAX drops to 50.0; DOMAIN MOVE for all 6 rows when raised to 200.0).
   9. Negative: EYE_GATE_BASELINE honesty teeth fire for HEALED, NEW FAULT, DRIFT.
+ 10. VERIFY-50 (a): a planted loose-legal-only spot prints NO_LEGAL_SPOT, and the
+     registered fleet species (green_chromis) reports NO_LEGAL_SPOT without ever
+     entering the fleet fails list or a gate problem (unjudged, never a silent green
+     - the registry teeth are control 12).
+ 11. VERIFY-50 (b): a planted spot illegal under BOTH bounds (its own measured
+     bg_in_ring asserted above RING_BG_LOOSE_REF before scoring) prints FAIL with
+     its real reason, never the rule-limit NO_LEGAL_SPOT.
+ 12. VERIFY-50 (c): EYE_NO_LEGAL_SPOT registry teeth fire BOTH ways: an
+     unregistered species landing in NO_LEGAL_SPOT is a NEW NO-LEGAL-SPOT gate
+     problem, and a registered species measured back to PASS is MEASURABLE AGAIN.
 
 Usage:
   /home/josh/.venvs/aquarium/bin/python tools/webgl/pilot/eye_readability_selftest.py
@@ -122,13 +140,16 @@ def run_selftest():
     with tempfile.TemporaryDirectory() as td:
         tmp_json = os.path.join(td, 'fleet.json')
 
-        # ---- 1. Positive: live fleet gate + all 7 human-cleared PASS anchors -
-        results, _fails = _silent_fleet_measure(tmp_json)
-        problems, actual, measured_oor, n_pass = erp.evaluate_gate(results)
-        missing_pass = [s for s in CLEARED_SEVEN
-                        if results.get(s + '_r', {}).get('verdict') != 'PASS']
+        # ---- 1. Positive: live fleet gate + cleared anchors under strict floor --
+        results, fleet_fails = _silent_fleet_measure(tmp_json)
+        problems, actual, measured_oor, measured_nls, n_pass = erp.evaluate_gate(results)
+        missing_pass = [s for s in CLEARED_SEVEN if s != 'green_chromis'
+                        and results.get(s + '_r', {}).get('verdict') != 'PASS']
         anthias_v = results.get('anthias_r', {}).get('verdict')
         anthias_bg = results.get('anthias_r', {}).get('measure', {}).get('disc', {}).get('bg_in_ring')
+        gc_rec = results.get('green_chromis_r', {})
+        gc_nls = (gc_rec.get('verdict') == 'NO_LEGAL_SPOT'
+                  and gc_rec.get('class') == 'no-legal-spot')
         max_bg = max(
             (r['measure']['disc']['bg_in_ring']
              for r in results.values()
@@ -137,27 +158,32 @@ def run_selftest():
         )
         ok_fleet = (
             len(problems) == 0
-            and n_pass == 8
+            and n_pass == 7                                  # 8 minus registered green_chromis
             and len(actual) == 3
             and len(measured_oor) == 6
+            and list(measured_nls) == ['green_chromis']      # the one registered no-legal-spot
             and not missing_pass
+            and gc_nls
             and anthias_v == 'PASS'
             and max_bg <= erp.RING_BG_MAX
         )
         record(
-            'live_fleet_and_cleared_7',
+            'live_fleet_and_cleared_anchors',
             ok_fleet,
-            'problems=%d pass=%d fail=%d oor=%d anthias=%s(bg=%.3f) max_bg=%.3f missing_cleared=%s'
-            % (len(problems), n_pass, len(actual), len(measured_oor),
+            'problems=%d pass=%d fail=%d oor=%d no_legal_spot=%d anthias=%s(bg=%.3f) '
+            'max_bg=%.3f gc=%s missing_cleared=%s'
+            % (len(problems), n_pass, len(actual), len(measured_oor), len(measured_nls),
                anthias_v, anthias_bg if anthias_bg is not None else -1.0,
-               max_bg, missing_pass),
+               max_bg, gc_rec.get('verdict'), missing_pass),
         )
 
         # ---- 2. Positive: L/R mirror symmetry across all gated species -------
         asym = []
+        n_gated = 0
         for stem_r, rec in sorted(results.items()):
             if rec['class'] != 'gated':
                 continue
+            n_gated += 1
             stem = stem_r[:-2]
             cell_idx = rec['head_on_cell']
             mr = rec['measure']
@@ -169,7 +195,7 @@ def run_selftest():
                     or abs(mr['disc']['arc'] - ml['disc']['arc']) > 0.002):
                 asym.append(stem)
         record('lr_mirror_symmetry', len(asym) == 0,
-               'checked=11 asymmetric=%s' % asym)
+               'checked=%d asymmetric=%s' % (n_gated, asym))
 
         # ---- 3a. Negative: synthetic fin-ray hijack rejected -----------------
         cell_hijack = _make_synth_head(edge_fin_ray=True)
@@ -211,36 +237,47 @@ def run_selftest():
             'verdict=%s check=%s' % (m_edge_only['verdict'], erp._check_name(m_edge_only)),
         )
 
-        # ---- 4. Positive: partial-halo eye within legality bound -------------
+        # ---- 4. Negative (VERIFY-50): partial-halo rim eye now NO_LEGAL_SPOT ---
+        # The 0.20..0.50-bg rim eye class the retired bound still measured must print
+        # NO_LEGAL_SPOT with its near_legal numbers, never a PASS and never a FAIL.
         m_rim = erp.measure_cell(_make_synth_partial_halo_head())
-        rim_bg = m_rim['disc']['bg_in_ring'] if m_rim.get('disc') else -1.0
-        gc_rec = results.get('green_chromis_r', {})
-        gc_bg = gc_rec.get('measure', {}).get('disc', {}).get('bg_in_ring', -1.0)
+        rim_nl = m_rim.get('near_legal') or {}
+        gc_measure = results.get('green_chromis_r', {}).get('measure', {})
+        gc_nl = gc_measure.get('near_legal') or {}
         ok_rim = (
-            m_rim['verdict'] == 'PASS'
-            and 0.20 <= rim_bg <= erp.RING_BG_MAX
-            and gc_rec.get('verdict') == 'PASS'
-            and 0.20 <= gc_bg <= erp.RING_BG_MAX
+            m_rim['verdict'] == 'NO_LEGAL_SPOT'
+            and m_rim.get('disc') is None
+            and 0.20 <= rim_nl.get('bg_in_ring', -1.0) <= erp.RING_BG_LOOSE_REF
+            and rim_nl.get('arc', 0.0) >= erp.ARC_MIN
+            and gc_measure.get('verdict') == 'NO_LEGAL_SPOT'
+            and gc_nl.get('pos') == [166, 28]
+            and abs(gc_nl.get('bg_in_ring', -1.0) - 0.364) < 0.01
         )
         record(
-            'pos_partial_halo_rim_eye',
+            'neg_partial_halo_rim_eye_no_legal_spot',
             ok_rim,
-            'synth=%s(bg=%.3f,arc=%.3f,segs=%d) green_chromis=%s(bg=%.3f)'
-            % (m_rim['verdict'], rim_bg,
-               m_rim['disc']['arc'] if m_rim.get('disc') else -1.0,
-               m_rim.get('eye_row', {}).get('n_segments', -1),
-               gc_rec.get('verdict'), gc_bg),
+            'synth=%s(near_bg=%.3f,arc=%.3f) green_chromis=%s(near_pos=%s,near_bg=%.3f)'
+            % (m_rim['verdict'], rim_nl.get('bg_in_ring', -1.0), rim_nl.get('arc', -1.0),
+               gc_measure.get('verdict'), gc_nl.get('pos'),
+               gc_nl.get('bg_in_ring', -1.0)),
         )
 
         # ---- 5. Negative: genuine fused-eye faults (queen v3 + synthetic) ----
+        # VERIFY-50 re-anchor: under the strict bound the queen v3 fixture's eye-row
+        # anchor (bg_in_ring > 0.00) is no longer legal, so the remaining strict-legal
+        # disc convicts it as 'ring edge' instead of 'fused band'. Still a genuine FAIL,
+        # and the eye row must still measure as the ONE fused cluster that is the defect
+        # - that is the load this control carries. The synthetic fused cell keeps the
+        # 'fused band' class (its band anchor is interior, legal under both bounds).
         q3_ok = True
         q3_details = []
         for side in ('r', 'l'):
             p = os.path.join(FIXTURES, 'eye_queen_v3_control_%s.png' % side)
             mq3 = erp.measure_cell(erp.load_cell(p))
             chk = erp._check_name(mq3)
-            q3_details.append('%s=%s(%s)' % (side, mq3['verdict'], chk))
-            if mq3['verdict'] != 'FAIL' or not chk.startswith('fused band'):
+            segs = (mq3.get('eye_row') or {}).get('n_segments')
+            q3_details.append('%s=%s(%s,segs=%s)' % (side, mq3['verdict'], chk, segs))
+            if mq3['verdict'] != 'FAIL' or not chk.startswith('ring edge') or segs != 1:
                 q3_ok = False
         m_sfused = erp.measure_cell(_make_synth_head(fused=True))
         sf_chk = erp._check_name(m_sfused)
@@ -294,12 +331,12 @@ def run_selftest():
         try:
             erp.SUNLIT_HEAD_MAX = 50.0
             res_low, _ = _silent_fleet_measure(os.path.join(td, 'low.json'))
-            probs_low, _, _, _ = erp.evaluate_gate(res_low, sunlit_max=50.0)
+            probs_low, _, _, _, _ = erp.evaluate_gate(res_low, sunlit_max=50.0)
             n_new_oor = sum(1 for p in probs_low if p.startswith('NEW OUT-OF-RANGE'))
 
             erp.SUNLIT_HEAD_MAX = 200.0
             res_hi, _ = _silent_fleet_measure(os.path.join(td, 'hi.json'))
-            probs_hi, _, _, _ = erp.evaluate_gate(res_hi, sunlit_max=200.0)
+            probs_hi, _, _, _, _ = erp.evaluate_gate(res_hi, sunlit_max=200.0)
             n_dom_move = sum(1 for p in probs_hi if p.startswith('DOMAIN MOVE'))
         finally:
             erp.SUNLIT_HEAD_MAX = orig_sunlit
@@ -313,11 +350,11 @@ def run_selftest():
 
         # ---- 9. Negative: EYE_GATE_BASELINE honesty teeth --------------------
         b_heal = dict(erp.EYE_GATE_BASELINE, anthias='fused band')
-        p_heal, _, _, _ = erp.evaluate_gate(results, baseline=b_heal)
+        p_heal, _, _, _, _ = erp.evaluate_gate(results, baseline=b_heal)
         b_new = {k: v for k, v in erp.EYE_GATE_BASELINE.items() if k != 'garibaldi_damselfish'}
-        p_new, _, _, _ = erp.evaluate_gate(results, baseline=b_new)
+        p_new, _, _, _, _ = erp.evaluate_gate(results, baseline=b_new)
         b_drift = dict(erp.EYE_GATE_BASELINE, stripebelly_puffer='ring edge')
-        p_drift, _, _, _ = erp.evaluate_gate(results, baseline=b_drift)
+        p_drift, _, _, _, _ = erp.evaluate_gate(results, baseline=b_drift)
         ok_base = (
             any(p.startswith('HEALED anthias') for p in p_heal)
             and any(p.startswith('NEW FAULT garibaldi_damselfish') for p in p_new)
@@ -327,6 +364,80 @@ def run_selftest():
             'neg_baseline_honesty_teeth',
             ok_base,
             'healed=%d new_fault=%d drift=%d' % (len(p_heal), len(p_new), len(p_drift)),
+        )
+
+        # ---- 10. VERIFY-50 (a): loose-legal-only spot -> NO_LEGAL_SPOT, not fail --
+        # The planted partial-halo blob (bg_in_ring 0.20..0.50: full-law pass under the
+        # retired bound, illegal under the shipped strict one) must print NO_LEGAL_SPOT,
+        # never FAIL; and the registered fleet species living in that state
+        # (green_chromis) must stay OUT of the fleet fails list and out of the gate
+        # problems - an unjudged fish is a registry row, not a red.
+        m_plant_a = erp.measure_cell(_make_synth_partial_halo_head())
+        gc_fails = [s for _, s in fleet_fails if s.startswith('green_chromis')]
+        ok_nolegal_notfail = (
+            m_plant_a['verdict'] == 'NO_LEGAL_SPOT'
+            and not gc_fails
+            and results.get('green_chromis_r', {}).get('class') == 'no-legal-spot'
+            and results.get('green_chromis_r', {}).get('verdict') == 'NO_LEGAL_SPOT'
+            and len(problems) == 0
+        )
+        record(
+            'pos_nolegalspot_not_a_fleet_fail',
+            ok_nolegal_notfail,
+            'planted=%s green_chromis: fails_list=%s class=%s gate_problems=%d'
+            % (m_plant_a['verdict'], gc_fails or 'none',
+               results.get('green_chromis_r', {}).get('class'), len(problems)),
+        )
+
+        # ---- 11. VERIFY-50 (b): illegal under BOTH bounds -> real FAIL ----------
+        # Planted blob whose halo is more than half open water even against the RETIRED
+        # bound: the pre-score attestation below (measured bg_in_ring of the planted
+        # disc-fill-passing tip > RING_BG_LOOSE_REF) proves "no candidate under either
+        # bound" BEFORE the probe runs, so a FAIL here is the art defect, not the
+        # rule's limit. (The brief's "ring_fill > RING_BG_LOOSE_REF" is this same claim
+        # in fill form: ring_fill < 1 - 0.50.)
+        cell_b = _make_synth_head(with_eyes=False, edge_fin_ray=True)
+        big_b = np.repeat(np.repeat(cell_b[..., 3] > erp.ALPHA, erp.UP, axis=0),
+                          erp.UP, axis=1)
+        n_d_b, _ = erp.boxsums(big_b, big_b.astype(float), 5)
+        tip_b = np.zeros(big_b.shape, bool)
+        tip_b[21 * erp.UP:23 * erp.UP, 10 * erp.UP:11 * erp.UP] = True
+        rf_b = erp.ring_fill_map(big_b, 5)
+        tip_ok_b = tip_b & (n_d_b / float((2 * 5 + 1) ** 2) >= erp.DISC_FILL_MIN)
+        planted_bg_b = float((1.0 - rf_b)[tip_ok_b].max()) if tip_ok_b.any() else 0.0
+        m_b = erp.measure_cell(cell_b)
+        ok_both_illegal = (
+            planted_bg_b > erp.RING_BG_LOOSE_REF
+            and m_b['verdict'] == 'FAIL'
+            and m_b.get('disc') is None
+            and erp._check_name(m_b) == 'no-dark-disc'
+        )
+        record(
+            'neg_illegal_under_both_bounds_fails',
+            ok_both_illegal,
+            'planted_spot: disc_fill_ok=%d bg=%.3f>%.2f -> verdict=%s(%s)'
+            % (int(tip_ok_b.any()), planted_bg_b, erp.RING_BG_LOOSE_REF,
+               m_b['verdict'], erp._check_name(m_b)),
+        )
+
+        # ---- 12. VERIFY-50 (c): EYE_NO_LEGAL_SPOT registry teeth, both ways -----
+        # Unregistered NO_LEGAL_SPOT = instrument error (NEW NO-LEGAL-SPOT), never a
+        # silent green; a registered species measured back to PASS = MEASURABLE AGAIN.
+        p_unreg, _, _, _, _ = erp.evaluate_gate(results, nls=set())
+        fake_results = {k: v for k, v in results.items() if k != 'green_chromis_r'}
+        fake_results['green_chromis_r'] = {'class': 'gated', 'head_on_cell': 4,
+                                           'verdict': 'PASS',
+                                           'measure': {'verdict': 'PASS', 'disc': {}}}
+        p_again, _, _, _, _ = erp.evaluate_gate(fake_results)
+        ok_nls_teeth = (
+            any(p.startswith('NEW NO-LEGAL-SPOT green_chromis') for p in p_unreg)
+            and any(p.startswith('MEASURABLE AGAIN green_chromis') for p in p_again)
+        )
+        record(
+            'neg_nolegalspot_registry_teeth',
+            ok_nls_teeth,
+            'unregistered run: %d problem(s); measurable-again run: %d problem(s)'
+            % (len(p_unreg), len(p_again)),
         )
 
     n_ok = sum(1 for _, ok, _ in checks if ok)

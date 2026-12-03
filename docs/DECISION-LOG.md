@@ -7745,3 +7745,24 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   species need a head-on frame to exist before any rule can judge them, so it lands as a turn-path ticket
   against the bake, not against the paint.
 
+## 2026-12-03 - V-50 EXECUTED: strict halo bound ships, and one human eye breaks the law's premise
+
+Verdict (row 59): ship `RING_BG_MAX = 0.00`, and it must not print a fake defect. Implemented: the
+retired 0.50 stays available as `RING_BG_LOOSE_REF`; `NO_LEGAL_SPOT` is a recorded state, printed in
+the fleet line and the snapshot, with the chosen spot kept as `near_legal` for evidence and a clause
+that reddens the suite if a registered species ever passes again.
+
+Measured on the tracked bytes: exactly one verdict moves, `green_chromis` PASS -> NO_LEGAL_SPOT. The
+3 real art defects and the 6 out-of-range fish are unchanged; 7 green, 3 failing, 3 held known
+defects, 1 held no-legal-spot. `eye_readability_selftest.py` 13/13 (three new controls, including a
+blob illegal under BOTH bounds and a registry-integrity check). `check_all: PASS (44 pass, 0 fail,
+0 n/a)`, re-run by the orchestrator rather than trusted from the implementer's log.
+
+DECISION, measured, not tasted: the human's nominated eye at [210,132] clears the strict halo bound
+exactly (bg_in_ring 0.000) and fails the arc term because the periocular band is 23.7 DARKER than the
+head mean (97.1 against 120.8) where the law asks for 163.1. No position in a +/-40 px window around
+it passes the full law (1524 halo-legal positions, best arc 0.104). So the eye here is a dark pupil on
+a darker patch, and the loose rule's "cleared" PASS was sitting on the dorsal fin tip at 36% open
+water. Consequence for V-52A: the replacement floor must accept a pupil darker than its surround, and
+no verdict counts as an anchor until a human has named the pixel. No art byte was touched and no
+threshold beyond the signed halo bound was moved.

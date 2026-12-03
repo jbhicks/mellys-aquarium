@@ -2483,3 +2483,44 @@ the round's work is now honestly the human's.
   served hub rather than trust an exit code says the same about a file edit. This round's
   appends go through a script that asserts its anchor, and every one is read back off disk
   before it is believed. **Commit the record in the same commit as the work it describes.**
+
+## 18as. The strict halo rule ships with teeth, and one human eye disproves its premise
+
+The V-50 word was two sentences: ship the strict halo bound, and do not let it print a fake
+defect. Both are now in the tree, and the second one turned out to be the interesting half.
+
+`RING_BG_MAX` is 0.00: the whole periocular halo must sit on the fish, no open water in the ring.
+The retired 0.50 bound stays in code as `RING_BG_LOOSE_REF` so the two rules can still be compared
+(`eye_halo_floor_check.py` prints shipped-strict against retired-loose). Measured across the 21
+head-on fish, exactly one verdict moves: `green_chromis` PASS -> NO_LEGAL_SPOT. The fleet line is
+`EYE-FLEET 21 species, 3 fail, 3 no-face, 1 law-gap, 6 out-of-range, 1 no-legal-spot`, and the art
+lane is untouched: garibaldi_damselfish 0.094, mandarin_fish 0.184, stripebelly_puffer fused band
+0.365. `eye_readability_selftest.py` is 13 controls (the three new ones plant a loose-only blob,
+a blob illegal under both bounds, and an unregistered no-legal-spot), and `check_all` is
+`PASS (44 pass, 0 fail, 0 n/a)`.
+
+WHAT NO_LEGAL_SPOT IS FOR. Under the strict bound the chosen spot on green_chromis disappears, and
+the naive output is `FAIL ring edge` - a defect report on a fish a human already called good. The
+instrument now says what is true instead: no spot on this fish satisfies the law, so the law cannot
+measure this eye. It is registered, printed, and re-checked every run, and the selftest reddens if
+a registered species starts passing again (the clause has to be re-justified, not quietly dropped).
+
+THEN THE HUMAN ANCHOR WAS MEASURED. In the slot B walk the human read the zoomed sprites and said
+the real green_chromis eye is at [210,132], and that the old PASS anchor [166,28] is the dorsal fin
+tip. Replaying the law at both, with the published record re-derived first (arc 0.355, bg 0.364,
+faithful):
+
+    [166,28] r4  bg_in_ring 0.364  arc 0.355  segs 3   -> the loose rule's PASS, on a fin tip
+    [210,132] r4 core 63.7 (0.53x head)  ring 97.1 (0.80x head)  bg_in_ring 0.000  arc 0.000
+
+So the nominated eye is not rejected by the strict halo bound - it clears it perfectly, 0.000. It
+fails because the band around the pupil is 23.7 *darker* than the head mean, while the law asks for
+a band at 1.35x head, i.e. 163.1 of 255. A ±40 px window around it holds 1524 positions that satisfy
+the strict halo bound and not one of them passes the full law; the best arc anywhere in it is 0.104.
+
+That is the finding, and it is bigger than the pale-head story it started as. The law assumes an eye
+is a dark pupil ringed by a band brighter than the head. On this fish the eye is a dark pupil on a
+darker patch, so no anchor anywhere can satisfy it, and the loose rule only ever "passed" the fish by
+landing on a fin with a third of its ring in open water. Two lessons for the V-52A re-derivation: the
+replacement floor has to allow a pupil darker than its surround, and a cleared PASS is not an anchor
+until a human has said which pixel the eye is on.

@@ -128,7 +128,9 @@ QUICK = [
     ("plant-motion-selftest", [PY, "tools/fish-render/scenery/plant_motion_probe.py", "--selftest"], 60),
     # REEF-06e / VERIFY-16: reef-base dark-pocket probe positive + negative controls.
     ("reefbase-void-selftest", [PY, "tools/webgl/pilot/reefbase_void_recheck.py", "--selftest"], 60),
-    # V-44 / FISH-ART-10: geometric halo legality (RING_BG_MAX=0.50) + 10 positive/negative eye-law controls.
+    # V-44/V-50 / FISH-ART-10: strict geometric halo legality (RING_BG_MAX=0.00 per VERIFY-50; the
+    # retired 0.50 only separates NO_LEGAL_SPOT - the rule's limit - from FAIL) + 13 eye-law
+    # positive/negative controls.
     ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
