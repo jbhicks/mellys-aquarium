@@ -10,10 +10,12 @@ Enforces three standing repository-cleanliness laws:
      `tools/package.py`, `tools/provenance_audit.py`, `tools/webgl/pilot/fish_gate.py`)
      never import or invoke deprecated/archived scripts (`bake_sheets`, `/archive/`).
   3. Zero hardcoded credentials, tokens, or private keys in tracked source/tool files.
+  4. Every tracked Python file parses, so no file can hide from the guards that read code with
+     `ast` (panel_font's legibility scan, the evidence-source guard, this file's own scans).
 
 Usage:
   python tools/repo_hygiene.py             # audit repo
-  python tools/repo_hygiene.py --selftest  # audit repo + 3 negative controls
+  python tools/repo_hygiene.py --selftest  # audit repo + 4 negative controls
 """
 import argparse
 import os
@@ -154,11 +156,46 @@ def check_secrets(root=ROOT, extra_blobs=None):
     return errs
 
 
+def check_python_parses(root=ROOT, extra_blobs=None):
+    """Law 4: every tracked Python file must parse.
+
+    WHY THIS IS A HYGIENE LAW AND NOT A LINT. Three guards in this repo read *code* rather than
+    output: `panel_font.guard()` scans tracked tools for silent font fallbacks, `evidence_source_guard`
+    scans them for untracked default inputs, and both do it with the `ast` module because a text search
+    convicts docstrings. Both skip a file they cannot parse: a truncated file is therefore invisible to
+    every AST guard in the suite while still sitting in `git ls-files` looking like covered code.
+    Measured 2026-12-03: 1 of 405 tracked .py files failed to parse (`tools/fish-3d/inventory.py`,
+    committed already-broken in `7a401d5`, referenced by nothing). Naming it is the whole point.
+    """
+    import ast
+    errs = []
+    candidates = [(rel, None) for rel in _tracked_files(root) if rel.endswith(".py")]
+    candidates += sorted((extra_blobs or {}).items())
+    for rel, content in candidates:
+        if content is None:
+            full = os.path.join(root, rel)
+            if not os.path.isfile(full):
+                continue                          # tracked but absent: a sparse/other-slot tree
+            raw = open(full, "rb").read()
+        else:
+            raw = content.encode("utf-8")
+        try:
+            ast.parse(raw, filename=rel)
+        except SyntaxError as exc:
+            errs.append("unparsable tracked Python %s:%s (%s) - it escapes every AST-based guard"
+                        % (rel, exc.lineno, exc.msg))
+        except (ValueError, UnicodeDecodeError) as exc:
+            errs.append("unparsable tracked Python %s (%s) - it escapes every AST-based guard"
+                        % (rel, str(exc)[:60]))
+    return errs
+
+
 def audit_repo(root=ROOT):
     errs = []
     errs.extend(check_shipped_dirs(root))
     errs.extend(check_active_gates(root))
     errs.extend(check_secrets(root))
+    errs.extend(check_python_parses(root))
     return errs
 
 
@@ -170,7 +207,8 @@ def run_selftest():
         for e in errs:
             print("    -", e)
         return 1
-    print("  [PASS] positive control: shipped dirs clean, active gates clean, 0 secret leaks")
+    print("  [PASS] positive control: shipped dirs clean, active gates clean, 0 secret leaks, "
+          "every tracked .py parses")
 
     # Neg 1: stray file in source/
     e1 = check_shipped_dirs(ROOT, extra_files=["source/scratch_backup.brs.bak"])
@@ -193,13 +231,24 @@ def run_selftest():
         return 1
     print("  [PASS] neg-3: hardcoded credential leak convicted")
 
+    # Neg 4: tracked Python that does not parse - the shape that escapes the AST guards. Planted in the
+    # exact form of the real crime (a truncated conditional), so the control proves the shape, not just
+    # the presence of garbage.
+    e4 = check_python_parses(ROOT, extra_blobs={"tools/fake_truncated.py":
+                                                 'x = ("has" if y)[:1]\n' + "print(\n"})
+    if not any("unparsable tracked Python" in e for e in e4):
+        print("  [FAIL] neg-4 (unparsable tracked Python) was NOT caught!")
+        return 1
+    print("  [PASS] neg-4: unparsable tracked Python convicted (%s)"
+          % [e for e in e4 if "unparsable" in e][0].split(" - ")[0])
+
     print("REPO HYGIENE SELFTEST: ALL CONTROLS PASSED")
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description="REL-01 repository hygiene & secret-leak gate")
-    ap.add_argument("--selftest", action="store_true", help="run audit + 3 negative controls")
+    ap.add_argument("--selftest", action="store_true", help="run audit + 4 negative controls")
     args = ap.parse_args()
     if args.selftest:
         return run_selftest()

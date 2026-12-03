@@ -183,11 +183,21 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       `eye_anchor_exhibit.py` 8, `eye_anchor_selection_check.py` 7, `eye_verdict_at_anchor.py` 9,
       `fa42_tank_ab.py` 3, `fleet_gait_strips.py` 3, `fleet_legend.py` 2, `posture_bars.py` 19.
       Converting one means taking its line out of the table and re-looking at the render.
-- [ ] **`tools/fish-3d/inventory.py` is unparsable tracked code (fish-3d lane, found 2026-12-03).**
+- [x] **`tools/fish-3d/inventory.py` is unparsable tracked code (fish-3d lane, found 2026-12-03).**
       `ast.parse` refuses it: `expected 'else' after 'if' expression` at line 15 - a truncated `sum(...)`
       and a dangling `"has" if j.get("extensions")`, committed in `7a401d5` ("the fleet pass") and
       unnoticed because nothing imports it. It is the only tracked tool the new AST guards genuinely
       cannot vouch for, which is worth fixing before another guard is added, not after.
+      CLOSED 2026-12-03 (A duty): deleted, not repaired. It has never parsed in any revision, so it
+      never produced output; nothing imports or cites it; and its report is a subset of the gated
+      `pilot/fish_topology_probe.py`, which prints per-GLB tris and trunk tris and takes `--dir`, so it
+      covers `models/` as well as `build/gltf/` (both run, measured). Bytes live in history at
+      `7a401d5`. Correction to this ticket's own text: the `sum(...)` line parses fine, the sole fault
+      is the dangling conditional. The class was the point, and it is closed as hygiene law 4: three
+      guards read tracked code with `ast` and skip what they cannot parse, so an unparsable tracked tool
+      hides from all of them at suite-green. `repo_hygiene.check_python_parses` now fails on it, with a
+      planted-fake control (neg-4), and the real file was convicted first: 1 unparsable of 405 tracked
+      .py before, 0 of 404 after.
 - [ ] **EYE ART: three confirmed defects after the checker-aim fix (A lane owns triage, V-50 does not
       block these).** All three already sit with the halo fully on the body, so they fail under either
       halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused

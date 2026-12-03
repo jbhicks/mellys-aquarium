@@ -591,3 +591,17 @@
   hub grepped. New board tickets: evidence-sheet legibility debt, and the genuinely unparsable tracked
   `tools/fish-3d/inventory.py` (truncated `sum(...)` since `7a401d5`) - the one tracked tool the new AST
   guards cannot vouch for.
+- **Addendum, same duty (02:3x-03:0x).** Published the eye lane (`1596443..2945d4f`, fast-forward, 4
+  commits; suite 43/0 at the tip before push, 0/0 with origin after) and closed the `inventory.py`
+  ticket. It was deleted, not repaired: it has never parsed in any revision, so it never emitted
+  output, nothing imports it, and `pilot/fish_topology_probe.py` is a superset - same per-GLB tri counts
+  plus parity and luminance, and its `--dir` covers `tools/fish-3d/models` as well as the build dir
+  (both run this round). The file is a Windows-tree artifact: it split paths on `\\`.
+  The ticket's real point was the class, and the class is now law 4 of `repo_hygiene`: three guards in
+  this repo read tracked code with `ast` and skip a file they cannot parse, so an unparsable tool hides
+  from all three while `check_all` prints PASS. `check_python_parses` covers every tracked .py repo-wide,
+  and the teeth were proven in the order that matters - the audit convicted the *real* file first
+  (`REPO HYGIENE FAIL ... inventory.py:15`), then the planted fake became control neg-4. Measured: 1
+  unparsable of 405 tracked .py before, 0 of 404 after; the law costs 1.0s in the suite. One correction
+  to my own ticket text, which blamed a truncated `sum(...)`: that line parses fine, the fault is the
+  dangling conditional alone.
