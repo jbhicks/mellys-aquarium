@@ -615,7 +615,7 @@ head/tail lead at Roku display scale, with no rigid-card silhouette.
 
 ## FISH-MOVE-07 — Eliminate jagged/pixelly diagonal poses (`SetScaleMode(1)` bilinear pitch + `pyawPose` climb decoupling)
 
-**Priority/status:** **P0 (M1) / DONE — SHIPPED IN v0.25.43 2026-11-28 (`fff7dc6`), human-signed `VERIFY-29 WITNESSED OK` 2026-11-29 (`DECISION-LOG.md` L6625); automated `brs-node` regression laws & pitch/pyaw edge-case fixes added 2026-12-02 (`tools/sim/fish_motion_laws.py`: `FM07-SRC`, `FM07-PYAW-DECPL`, `FM02-PITCH-HYST`, `FM02-TURN-PITCH`, `FM02-GRAZE-ABORT` — 10/10 PASS).**
+**Priority/status:** **P0 (M1) / DONE — SHIPPED IN v0.25.43 2026-11-28 (`fff7dc6`), human-signed `VERIFY-29 WITNESSED OK` 2026-11-29 (`DECISION-LOG.md` L6625); automated `brs-node` regression laws & pitch/pyaw edge-case fixes added 2026-12-02 (`tools/sim/fish_motion_laws.py`: `FM07-SRC`, `FM07-PYAW-DECPL`, `FM02-PITCH-HYST`, `FM02-TURN-PITCH`, `FM02-GRAZE-ABORT`); 2026-12-03 TV-witnessed pitch-sign inversion fixed (`source/fish_behavior.brs` L983 `pitchDeg = -p.dir * f.face * p.rung`, locked by `FM07-PITCH-SIGN` — 11/11 PASS).**
 
 ### Viewer story
 
@@ -648,6 +648,15 @@ jaggies or snapping onto a flat horizontal yaw card during a steep vertical clim
 ### Dependencies
 
 None — zero new PNG bytes, zero extra VRAM, pure BrightScript `ifRegion` filtering + pose-routing cleanup.
+
+### Pitch-sign inversion fix (2026-12-03, TV-witnessed)
+
+- **Reported symptom on Roku TV:** fish angled upward while swimming downward and angled downward while swimming upward ("fish angling up and swimming downward and vice versa").
+- **Root cause (`source/fish_behavior.brs`, `updatePitchPose` L980 before fix, originally introduced in `c1ad88f`):** `updatePitchPose` computed `pitchDeg = p.dir * f.face * p.rung` under the assumption that positive `theta` in `ifDraw2D.DrawRotatedObject` rotates clockwise. In Roku OS `ifDraw2D` (and `brs-node`'s matching `drawRotatedObject`, which rotates canvas by `-theta * pi / 180`), **positive `theta` rotates counter-clockwise**: `+theta` tilts a right-facing nose UP (`y_nose < y_tail`) and tilts a left-facing nose DOWN (`y_nose > y_tail`). Because `p.dir = -1` encodes nose-up (climb `smoothVy < 0` or cleaner soliciting) and `p.dir = +1` encodes nose-down (dive `smoothVy >= 0` or reef grazing), all 12 pitch poses (4 climb/dive × 2 rungs + 2 graze + 2 clean) were inverted. Audit of all `source/*.brs` confirmed `updatePitchPose` is the sole `DrawRotatedObject` call in the codebase; cleaner, visitor, `pyawPose`, and `turn2` carry no rotation sign bug.
+- **Fix (`source/fish_behavior.brs` L983):** changed `pitchDeg = p.dir * f.face * p.rung` to `pitchDeg = -p.dir * f.face * p.rung` with explicit CCW-positive sign documentation.
+- **Measured red-before-green proof (`tools/sim/fish_motion_laws.py` `FM07-PITCH-SIGN` under `brs-node`, asymmetric 110×78 nose/tail markers read via `roBitmap.GetByteArray`, `dy = noseY - tailY`):**
+  - Before fix: **12/12 FAIL** (`R_UP_15`: emitted `theta = -15°`, `dy = +21.8289 px` nose below tail; `R_DOWN_15`: `dy = -21.8289 px`; `L_UP_15`: `dy = +21.8289 px`; `L_DOWN_15`: `dy = -21.8289 px`; `R/L_UP_8`: `dy = +11.6173 px`; `R/L_DOWN_8`: `dy = -11.6173 px`; `R/L_GRAZE`: `dy = -21.8289 px` nose pointing up away from reef; `R/L_CLEAN`: `dy = +11.6173 px`).
+  - After fix: **12/12 PASS** (`R_UP_15`: `theta = +15°`, `noseY = 35.5723 < tailY = 57.4012`, `dy = -21.8289 px`; `R_DOWN_15`: `theta = -15°`, `noseY = 57.4277 > tailY = 35.5988`, `dy = +21.8289 px`; `L_UP_15`: `theta = -15°`, `noseY = 35.5988 < tailY = 57.4277`, `dy = -21.8289 px`; `L_DOWN_15`: `theta = +15°`, `noseY = 57.4012 > tailY = 35.5723`, `dy = +21.8289 px`; `R/L_UP_8` and `R/L_CLEAN`: `dy = -11.6173 px`; `R/L_DOWN_8`: `dy = +11.6173 px`; `R/L_GRAZE`: `dy = +21.8289 px` nose angled down toward reef).
 
 ### Acceptance
 

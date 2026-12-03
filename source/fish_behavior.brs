@@ -977,7 +977,10 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
         f.pitchFlip = 0
     end if
 
-    pitchDeg = p.dir * f.face * p.rung
+    ' Roku ifDraw2D.DrawRotatedObject rotates COUNTER-CLOCKWISE for positive theta:
+    ' p.dir = -1 (nose-up: climb/clean) -> +rung when facing right (f.face=1), -rung when facing left (-1)
+    ' p.dir = +1 (nose-down: dive/graze) -> -rung when facing right (f.face=1), +rung when facing left (-1)
+    pitchDeg = -p.dir * f.face * p.rung
     dstBm.Clear(&H00000000)
     dstBm.DrawRotatedObject(int(pw / 2), int(ph / 2), pitchDeg, tmpReg)
     dstBm.Finish()

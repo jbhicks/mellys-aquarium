@@ -24,6 +24,10 @@ packages or deploys). Proves:
                     updatePitchPose with real roBitmap/SetScaleMode(1)); genuine
                     schoolTurnT engages pyaw, obeys 0.2s dwell, releases on end
                     or f.resting
+  FM07-PITCH-SIGN   updatePitchPose obeys Roku OS CCW-positive DrawRotatedObject
+                    convention on BOTH emitted theta AND real rotated pixels
+                    (GetByteArray noseY vs tailY) across all 4 (face,vy) pairs
+                    at 8/15 deg + both grazing facings + both cleaning facings
   FM08-SPAWN-CAP    real spawnFish caps far-bucket bandB <= mid_reef.y - h + 2*sc
                     (from live images/scenery/manifest.json) for all 24 species
   FM08-WEAVE-CAP    stepTurn2 mid->far weave syncs y/bandB/bandT/ty to live
@@ -164,6 +168,79 @@ end function
 
 function fmMakeTurn2Art(w as integer, h as integer) as object
     return fmMakeBucketArt(w, h, 5)
+end function
+
+function fmMakeAsymPitchArt(w as integer, h as integer) as object
+    bmR = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
+    bmR.Clear(&H00000000)
+    bmR.DrawRect(90, 33, 14, 12, &HFF0000FF)   ' RED nose on right (cx=97, cy=39)
+    bmR.DrawRect(6, 33, 14, 12, &H0000FFFF)    ' BLUE tail on left (cx=13, cy=39)
+    bmL = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
+    bmL.Clear(&H00000000)
+    bmL.DrawRect(6, 33, 14, 12, &HFF0000FF)    ' RED nose on left (cx=13, cy=39)
+    bmL.DrawRect(90, 33, 14, 12, &H0000FFFF)   ' BLUE tail on right (cx=97, cy=39)
+    return {
+        w: w, h: h,
+        right: [CreateObject("roRegion", bmR, 0, 0, w, h)],
+        left: [CreateObject("roRegion", bmL, 0, 0, w, h)],
+        bmR: bmR, bmL: bmL
+    }
+end function
+
+function fmWrapPitchBitmap(pw as integer, ph as integer) as object
+    bm = CreateObject("roBitmap", { width: pw, height: ph, AlphaEnable: true })
+    reg = CreateObject("roRegion", bm, 0, 0, pw, ph)
+    return {
+        bm: bm,
+        reg: reg,
+        calls: 0,
+        lastTheta: 0.0,
+        GetWidth: function() as integer
+            return m.bm.GetWidth()
+        end function,
+        GetHeight: function() as integer
+            return m.bm.GetHeight()
+        end function,
+        Clear: sub(rgba as integer)
+            m.bm.Clear(rgba)
+        end sub,
+        DrawRotatedObject: function(x as integer, y as integer, theta as float, src as object) as boolean
+            m.calls = m.calls + 1
+            m.lastTheta = theta
+            return m.bm.DrawRotatedObject(x, y, theta, src)
+        end function,
+        Finish: sub()
+            m.bm.Finish()
+        end sub
+    }
+end function
+
+function fmMeasureNoseTail(bm as object) as object
+    pw = bm.GetWidth()
+    ph = bm.GetHeight()
+    ba = bm.GetByteArray(0, 0, pw, ph)
+    rx = 0.0 : ry = 0.0 : rn = 0
+    bx = 0.0 : by = 0.0 : bn = 0
+    for y = 0 to ph - 1
+        rowOff = y * pw * 4
+        for x = 0 to pw - 1
+            idx = rowOff + x * 4
+            r = ba[idx]
+            b = ba[idx + 2]
+            a = ba[idx + 3]
+            if a > 128 then
+                if r > 180 and b < 60 then
+                    rx = rx + x : ry = ry + y : rn = rn + 1
+                else if b > 180 and r < 60 then
+                    bx = bx + x : by = by + y : bn = bn + 1
+                end if
+            end if
+        end for
+    end for
+    if rn = 0 or bn = 0 then return { ok: false, rn: rn, bn: bn, ny: 0.0, ty: 0.0, dy: 0.0 }
+    ny = ry / rn
+    ty = by / bn
+    return { ok: true, rn: rn, bn: bn, ny: ny, ty: ty, dy: ny - ty }
 end function
 
 function fmMakeArtSet(cat as object) as object
@@ -709,6 +786,75 @@ sub Main()
     end if
     if wWhy = "" then wWhy = "weave b1->b2 cap+band+ty+no-teleport, b2->b1 restore, hideSteer z13 ok"
     fmReport("FM08-WEAVE-CAP", wOk, wWhy)
+
+    ' ---- 10. FM07-PITCH-SIGN: Roku OS CCW-positive DrawRotatedObject + real pixel noseY vs tailY ----
+    ' All 4 (face, vy) pairs at 8/15 deg + both grazing facings + both cleaning facings.
+    asymB0 = fmMakeAsymPitchArt(110, 78)
+    asymSet = { key: "yellow_tang", cat: tangCat, buckets: [asymB0], refs: 0 }
+    psCases = [
+        { name: "R_UP_15",   face:  1, vx:  40.0, vy: -25.0, graze: false, clean: false, expTheta:  15.0, noseUp: true,  minDy: 15.0 },
+        { name: "R_DOWN_15", face:  1, vx:  40.0, vy:  25.0, graze: false, clean: false, expTheta: -15.0, noseUp: false, minDy: 15.0 },
+        { name: "L_UP_15",   face: -1, vx: -40.0, vy: -25.0, graze: false, clean: false, expTheta: -15.0, noseUp: true,  minDy: 15.0 },
+        { name: "L_DOWN_15", face: -1, vx: -40.0, vy:  25.0, graze: false, clean: false, expTheta:  15.0, noseUp: false, minDy: 15.0 },
+        { name: "R_UP_8",    face:  1, vx:  50.0, vy: -10.0, graze: false, clean: false, expTheta:   8.0, noseUp: true,  minDy:  8.0 },
+        { name: "R_DOWN_8",  face:  1, vx:  50.0, vy:  10.0, graze: false, clean: false, expTheta:  -8.0, noseUp: false, minDy:  8.0 },
+        { name: "L_UP_8",    face: -1, vx: -50.0, vy: -10.0, graze: false, clean: false, expTheta:  -8.0, noseUp: true,  minDy:  8.0 },
+        { name: "L_DOWN_8",  face: -1, vx: -50.0, vy:  10.0, graze: false, clean: false, expTheta:   8.0, noseUp: false, minDy:  8.0 },
+        { name: "R_GRAZE",   face:  1, vx:  10.0, vy:   0.0, graze: true,  clean: false, expTheta: -15.0, noseUp: false, minDy: 15.0 },
+        { name: "L_GRAZE",   face: -1, vx: -10.0, vy:   0.0, graze: true,  clean: false, expTheta:  15.0, noseUp: false, minDy: 15.0 },
+        { name: "R_CLEAN",   face:  1, vx:  10.0, vy:   0.0, graze: false, clean: true,  expTheta:   8.0, noseUp: true,  minDy:  8.0 },
+        { name: "L_CLEAN",   face: -1, vx: -10.0, vy:   0.0, graze: false, clean: true,  expTheta:  -8.0, noseUp: true,  minDy:  8.0 }
+    ]
+    psOk = true
+    psFails = 0
+    psFirstFail = ""
+    pw0 = int(110 * 1.22)
+    ph0 = int(78 * 1.22)
+    for each tc in psCases
+        fs = fmMakeFish(ctx, "yellow_tang", 0, asymSet)
+        fs.face = tc.face : fs.dir = tc.face
+        fs.vx = tc.vx : fs.vy = tc.vy : fs.smoothVy = tc.vy
+        fs.frame = -99
+        if tc.graze then
+            fs.task = { kind: "graze", phase: 1 }
+            fs.grazeT = 2.0
+        else if tc.clean then
+            fs.task = { kind: "clean", phase: 1 }
+            fs.cleanT = 2.0
+        end if
+        wrapA = fmWrapPitchBitmap(pw0, ph0)
+        wrapB = fmWrapPitchBitmap(pw0, ph0)
+        fs.pitchBmA = wrapA : fs.pitchRegA = wrapA.reg
+        fs.pitchBmB = wrapB : fs.pitchRegB = wrapB.reg
+        fs.pitchFlip = 0
+        spdS = Sqr(fs.vx * fs.vx + fs.vy * fs.vy)
+        engaged = updatePitchPose(ctx, fs, spdS, 1.0, 0)
+        mPx = fmMeasureNoseTail(wrapA.bm)
+        caseOk = true
+        reason = ""
+        if not engaged or wrapA.calls <> 1 then
+            caseOk = false : reason = "no-draw"
+        else if Abs(wrapA.lastTheta - tc.expTheta) > 0.01 then
+            caseOk = false : reason = "theta=" + Str(wrapA.lastTheta).trim() + " exp=" + Str(tc.expTheta).trim()
+        else if not mPx.ok or mPx.rn < 50 or mPx.bn < 50 then
+            caseOk = false : reason = "missing-pixels"
+        else if tc.noseUp and not (mPx.dy < -tc.minDy) then
+            caseOk = false : reason = "dy=" + Str(mPx.dy).trim() + " exp<-" + Str(tc.minDy).trim()
+        else if not tc.noseUp and not (mPx.dy > tc.minDy) then
+            caseOk = false : reason = "dy=" + Str(mPx.dy).trim() + " exp>" + Str(tc.minDy).trim()
+        end if
+        if not caseOk then
+            psOk = false
+            psFails = psFails + 1
+            if psFirstFail = "" then psFirstFail = tc.name + "(" + reason + " dy=" + Str(mPx.dy).trim() + ")"
+        end if
+    end for
+    if psOk then
+        psMsg = "12/12 cases theta+pixels ok (4x15deg + 4x8deg + 2xgraze + 2xclean)"
+    else
+        psMsg = stri(psFails).trim() + "/12 failed; first=" + psFirstFail
+    end if
+    fmReport("FM07-PITCH-SIGN", psOk, psMsg)
 
     print "FISH_MOTION_LAWS DONE"
 end sub
