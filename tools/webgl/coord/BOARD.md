@@ -219,6 +219,27 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused
       band (eye row lacks bright gap)". Per the walk word, other frames get looked at before any art is
       cut; the six OUT-OF-RANGE and three NO-FACE species are a separate lane (`ADJ_HEAD_ON` re-look).
+      **THE RE-LOOK IS DONE (2026-12-03, A duty) - and it says the separate lane is NOT art.**
+      `pilot/eye_other_frames.py` replays the gate and the V-44 anchor law on all 5 frames of all 9
+      sheets from the tracked snapshot; artifacts in `shots/EYE-OTHER/`. Measured, per frame: no row is
+      claimable, so the art lane stays exactly the three fish above. What the nine are, by cause:
+      (1) SIX PALE-HEAD SPECIES - an instrument gap, not a defect. The ring test is head-relative, so a
+      bright head demands a near-white ring: at yellow_tang head 166.3 the rule wants ring >= 225 of 255,
+      while its real eye measures pupil 6 / ring 139. Its frames show an eye a human can read in all
+      five, including the head-on one (looked at, `other_frames.png`). Same for parrotfish (136.2) and
+      ornate_butterfly (136.5), all reading arc 0.000 with 0 legal anchors. The blindness is two-way:
+      humuhumu (121.7) returns 2118-3627 'legal' anchors and 175-513 full-law PASSes per frame. No fish
+      has 513 eyes, so no out-of-domain number may be quoted in either direction.
+      (2) THREE NO-FACE SHEETS - a geometry gap. clown_wrasse/pyramid_butterfly/spotfin have no
+      head-on frame at all (their last frame is a 21.0/22.0/28.0 px sliver), and frame WIDTH cannot
+      classify them: anthias at 27.0 px is a cleared PASS, so a width rule would have convicted a judged
+      fish. Face presence stays with the yaw probe, which is calibrated for it.
+      (3) ONE TRAP CAUGHT BEFORE IT SHIPPED. clown_wrasse frame 0 PASSes the law - arc 0.358, 2
+      segments, plus 2 legal-anchor PASSes. Zooming the disc it chose ([123, 97], r 28) shows the yellow
+      tail meeting the blue speckled body: no eye. The V-44 fin-ray fault, on an unjudged sheet. So the
+      instrument grades only the judged frame in domain and carries that false pass as a `--selftest`
+      control. Recorded for the human as VERIFY-52 (A fund the checker / B accept unjudged / C fix the
+      turn arc).
 - [ ] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
       The deploy gate prints `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium'
       is listed and selected` on every install because Roku exposes no picker-list API, and it has been

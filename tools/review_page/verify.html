@@ -82,13 +82,43 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Sign-off Checklist</h1>
-<p class="meta"><a href="/">← Review hub</a> · 2 open item(s) · updated 2026-12-03 02:25</p>
+<p class="meta"><a href="/">← Review hub</a> · 3 open item(s) · updated 2026-12-03 03:08</p>
 <article><div class="status-bar"><span>On TV: <b>v0.25.43</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v0.25.47</a> (12.9 MB)</span>
 <span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
 <span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
 <span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
 <h2 class="section-head">Open Decisions</h2>
-<article class="open"><div class="badge badge-open">VERIFY-51 · OPEN SIGN-OFF</div><h2><a href="/#deploy-47-51">Build 47 was installed on `.158` at 22:50 by slot B and is the build running on the TV now; the only deploy word on file (VERIFY-45) covers build 46, so tonight&#x27;s on-screen look would be about bytes nobody signed</a></h2><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
+<article class="open"><div class="badge badge-open">VERIFY-52 · OPEN SIGN-OFF</div><h2><a href="/#unseeable-eyes-52">Nine fish carry no eye verdict at all: measured now, six have eyes the checker cannot see and three have no head-on frame to check</a></h2><p class="ask">You asked me to count the eye art work, and to look at the other frames first. Here is the count, and it is smaller than the labels suggest.
+
+Nine shipped fish have no eye verdict at all. Three are tagged NO FACE and six are tagged OUT OF RANGE. I replayed the checker&#x27;s own rules on every frame of their sheets. The frames are on the sheet beside this card, five per fish, with the numbers printed under each.
+
+WHAT THE TWO TAGS MEAN.
+The eye check only judges one frame per fish, the head-on one. And it only trusts a fish whose head is no brighter than the brightest head a human has cleared. That limit is a number: head brightness 120.8 of 255. Above it, the check prints OUT OF RANGE and refuses to decide.
+
+SIX OF THEM ARE NOT ART PROBLEMS.
+The yellow tang reads: no eye anywhere, score 0.000, not one legal spot, in all five frames. Look at its frames anyway. The eye is plain, and it is plain even in the head-on frame. The parrotfish and the ornate butterflyfish read the same way, and you can see their eyes too.
+Here is why the check cannot see them. Its test is relative: the lighter band around the pupil must sit at 1.35 times the brightness of the whole head. On the yellow tang that means the band has to measure 225 of 255, which is nearly white. The real band there measures 139, around a pupil of 6. No eye on any pale fish can reach 225. So the check says a fish has no eye when it clearly has one.
+
+AND THE SAME BLINDNESS GOES THE OTHER WAY.
+On the humuhumu, head 121.7, the same spot hunter reports 96 acceptable eye spots in one frame, and 378 in another. No fish has 96 eyes. Out of range, its numbers mean nothing in either direction, so I have not quoted a single one as a verdict on this card.
+
+THE THREE TAGGED NO FACE ARE A DIFFERENT PROBLEM.
+Their sheets turn the fish from side to front, and the last frame is a sliver 21 to 28 pixels wide. There is no head-on face to judge. On the pyramid butterflyfish you can see the eye in the side frames. So this is the turn arc, not the painting of the eye.
+
+ONE NUMBER HERE WOULD HAVE FOOLED US BOTH.
+The clown wrasse passes the eye check on its side frame: score 0.358 with the two segments the law wants. That is a pass on the face of it. I zoomed into the spot the checker chose, a circle 28 pixels wide, and it is the yellow tail meeting the blue speckled body. There is no eye there. Same fault you had me fix on the anthias, on a fish nobody had ever looked at. So the new report refuses to grade any frame it is not entitled to judge, and it carries this false pass as a planted test.
+
+WHAT THIS DOES NOT CHANGE.
+The three real defects stand: garibaldi damselfish 0.094, mandarin fish 0.184, stripebelly puffer 0.365. The art lane is still those three fish, and nothing here clears them.
+
+YOUR CHOICES, AND THEY ARE THREE DIFFERENT BILLS.
+A. Fix the checker for pale fish. Start with the two nearest the limit, the humuhumu at 121.7 and the Hawaiian sergeant at 125.5: you verify where each eye is, and the rule is re-tested at those spots. This is the six fish, and on the evidence they need no art.
+B. Leave all nine unjudged, and I record that as your call, so the tags stop reading like suspected defects.
+C. Fix the turn arc so the three NO FACE fish get a head-on frame at all. That is sheet work, and until it exists no eye rule can ever grade those three.
+
+HOW TO CHECK YOURSELF. <code>.venv/bin/python tools/webgl/pilot/eye_other_frames.py</code> replays the checker over every frame of those nine sheets from the tracked bytes, and writes the sheet beside this card. Add <code>--selftest</code> and it proves the report still refuses the clown wrasse false pass.
+
+YOUR CALL: reply A, B, or C, or any pair like A and C.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-OTHER/other_frames.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-OTHER/other_frames.png" alt="other frames"></a><figcaption>other frames</figcaption></figure><a class="py" href="/shots/EYE-OTHER/other_frames.txt">other_frames.txt</a></div></article><article class="open"><div class="badge badge-open">VERIFY-51 · OPEN SIGN-OFF</div><h2><a href="/#deploy-47-51">Build 47 was installed on `.158` at 22:50 by slot B and is the build running on the TV now; the only deploy word on file (VERIFY-45) covers build 46, so tonight&#x27;s on-screen look would be about bytes nobody signed</a></h2><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
 
 Slot B installed build 47 at 22:50 and wrote it in its own journal. At 22:5x I installed build 46, because VERIFY-45 gave its word for build 46 on this device. Nothing on file authorises build 47 on any device. Both installs were real, and the stick holds one build, so what you see is whatever ran last. Measured on the device now: it answers <code>&lt;screensaver id=&quot;dev&quot; type=&quot;ssvr&quot; version=&quot;0.25.47&quot;&gt;</code>, and it had been running 45 minutes.
 

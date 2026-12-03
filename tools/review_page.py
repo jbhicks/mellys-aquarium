@@ -293,6 +293,59 @@ CURATED = [
      "shots/EYE4/halo_floor_panel.png shots/EYE4/halo_floor_check.txt shots/EYE4/halo_floor_rows.txt",
      "tools/webgl/pilot/eye_halo_floor_check.py, tools/webgl/pilot/eye_readability_probe.py, "
      "tools/webgl/pilot/eye_halo_floor_panel.py"),
+    ("unseeable-eyes-52",
+     "NINE FISH THE EYE CHECK CANNOT SEE, AND SIX OF THEM ARE FINE",
+     "You asked me to count the eye art work, and to look at the other frames first. Here is the "
+     "count, and it is smaller than the labels suggest.\n\n"
+     "Nine shipped fish have no eye verdict at all. Three are tagged NO FACE and six are tagged OUT "
+     "OF RANGE. I replayed the checker's own rules on every frame of their sheets. The frames are on "
+     "the sheet beside this card, five per fish, with the numbers printed under each.\n\n"
+     "WHAT THE TWO TAGS MEAN.\nThe eye check only judges one frame per fish, the head-on one. And it "
+     "only trusts a fish whose head is no brighter than the brightest head a human has cleared. That "
+     "limit is a number: head brightness 120.8 of 255. Above it, the check prints OUT OF RANGE and "
+     "refuses to decide.\n\n"
+     "SIX OF THEM ARE NOT ART PROBLEMS.\nThe yellow tang reads: no eye anywhere, score 0.000, not one "
+     "legal spot, in all five frames. Look at its frames anyway. The eye is plain, and it is plain "
+     "even in the head-on frame. The parrotfish and the ornate butterflyfish read the same way, and "
+     "you can see their eyes too.\n"
+     "Here is why the check cannot see them. Its test is relative: the lighter band around the pupil "
+     "must sit at 1.35 times the brightness of the whole head. On the yellow tang that means the band "
+     "has to measure 225 of 255, which is nearly white. The real band there measures 139, around a "
+     "pupil of 6. No eye on any pale fish can reach 225. So the check says a fish has no eye when it "
+     "clearly has one.\n\n"
+     "AND THE SAME BLINDNESS GOES THE OTHER WAY.\nOn the humuhumu, head 121.7, the same spot hunter "
+     "reports 96 acceptable eye spots in one frame, and 378 in another. No fish has 96 eyes. Out of "
+     "range, its numbers mean nothing in either direction, so I have not quoted a single one as a "
+     "verdict on this card.\n\n"
+     "THE THREE TAGGED NO FACE ARE A DIFFERENT PROBLEM.\nTheir sheets turn the fish from side to "
+     "front, and the last frame is a sliver 21 to 28 pixels wide. There is no head-on face to judge. "
+     "On the pyramid butterflyfish you can see the eye in the side frames. So this is the turn arc, "
+     "not the painting of the eye.\n\n"
+     "ONE NUMBER HERE WOULD HAVE FOOLED US BOTH.\nThe clown wrasse passes the eye check on its side "
+     "frame: score 0.358 with the two segments the law wants. That is a pass on the face of it. I "
+     "zoomed into the spot the checker chose, a circle 28 pixels wide, and it is the yellow tail "
+     "meeting the blue speckled body. There is no eye there. Same fault you had me fix on the anthias, "
+     "on a fish nobody had ever looked at. So the new report refuses to grade any frame it is not "
+     "entitled to judge, and it carries this false pass as a planted test.\n\n"
+     "WHAT THIS DOES NOT CHANGE.\nThe three real defects stand: garibaldi damselfish 0.094, mandarin "
+     "fish 0.184, stripebelly puffer 0.365. The art lane is still those three fish, and nothing here "
+     "clears them.\n\n"
+     "YOUR CHOICES, AND THEY ARE THREE DIFFERENT BILLS.\nA. Fix the checker for pale fish. Start with "
+     "the two nearest the limit, the humuhumu at 121.7 and the Hawaiian sergeant at 125.5: you verify "
+     "where each eye is, and the rule is re-tested at those spots. This is the six fish, and on the "
+     "evidence they need no art.\n"
+     "B. Leave all nine unjudged, and I record that as your call, so the tags stop reading like "
+     "suspected defects.\n"
+     "C. Fix the turn arc so the three NO FACE fish get a head-on frame at all. That is sheet work, "
+     "and until it exists no eye rule can ever grade those three.\n\n"
+     "HOW TO CHECK YOURSELF. `.venv/bin/python tools/webgl/pilot/eye_other_frames.py` replays the "
+     "checker over every frame of those nine sheets from the tracked bytes, and writes the sheet "
+     "beside this card. Add `--selftest` and it proves the report still refuses the clown wrasse "
+     "false pass.\n\n"
+     "YOUR CALL: reply A, B, or C, or any pair like A and C.",
+     "shots/EYE-OTHER/other_frames.png shots/EYE-OTHER/other_frames.txt",
+     "tools/webgl/pilot/eye_other_frames.py, tools/webgl/pilot/eye_readability_probe.py, "
+     "tools/webgl/shots/EYE-OTHER/other_frames.json"),
     ("deploy-identity-45",
      "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED",
      "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED. Deploy it anyway, or call it 46?\n\n"
@@ -1191,6 +1244,18 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-52", "card": "unseeable-eyes-52", "status": "open",
+     "title": "Nine fish carry no eye verdict at all: measured now, six have eyes the checker cannot "
+              "see and three have no head-on frame to check",
+     "short": "the ring test is set from head brightness, so pale fish cannot pass it: the yellow "
+              "tang's real eye has a pupil of 6 and a ring of 139 where the rule demands 225, while "
+              "humuhumu returns 378 'passes' in one frame. So the six OUT-OF-RANGE are an instrument "
+              "gap, not art, and the three NO-FACE sheets have no frontal frame (slivers 21-28 px). "
+              "One trap caught: clown wrasse PASSes a fin, so the report now refuses frames it cannot "
+              "judge -> fund the checker / accept unjudged / fix the turn arc -> A / B / C",
+     "unblocks": ["the true size of the eye art lane beyond the 3 confirmed defects",
+                  "whether the six pale-head species need art at all or only a measurable rule"],
+     "stories": ["FISH-ART-10"]},
     {"vid": "V-51", "card": "deploy-47-51", "status": "open",
      "title": "Build 47 was installed on `.158` at 22:50 by slot B and is the build running on the TV "
       "now; the only deploy word on file (VERIFY-45) covers build 46, so tonight's on-screen look "

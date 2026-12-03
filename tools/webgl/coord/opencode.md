@@ -624,3 +624,25 @@
   build), not my change - checked before trusting it. Suite 43/0; tracked tools scanned 354 (was 355,
   `inventory.py`), and the log entry that carried the bad count now bears a dated inline correction
   rather than a rewrite.
+- **Addendum, same duty (03:0x-03:5x).** Did the other-frame re-look the walk word made a precondition
+  for art work, and the answer is not art. New instrument `pilot/eye_other_frames.py` replays the gate
+  (`measure_cell`, as amended) and the V-44 anchor law over all 5 frames of the 9 sheets the fleet has
+  never judged, reading the tracked snapshot with no argument. Artifacts: `shots/EYE-OTHER/`.
+  Measured: **zero claimable frames**, so the eye art lane stays exactly the three fish already known
+  (garibaldi 0.094, mandarin 0.184, puffer 0.365). Cause split: the six OUT-OF-RANGE fish are an
+  instrument gap - the ring floor is head-relative, so yellow_tang head 166.3 demands a ring >= 225 of
+  255, while the eye I can see in its frames measures pupil 6, ring 139; and the failure is two-way,
+  humuhumu (121.7) yields 2118-3627 "legal" anchors and 175-513 full-law PASSes per frame, which is not
+  a fish with 513 eyes but a rule that means nothing out of domain. The three NO-FACE sheets are
+  geometry: no frontal frame at all (slivers 21.0/22.0/28.0 px). I did NOT invent a width test, because
+  width cannot classify them - anthias at 27.0 px is a cleared PASS, so a width rule would have
+  convicted a judged fish.
+  The find that mattered came from looking: clown_wrasse frame 0 PASSes the law (arc 0.358, 2 segments,
+  2 more PASSes at legal halos) and the disc it chose is the yellow tail meeting blue speckles. Same
+  fault class as the anthias fin ray, on a sheet nobody had ever opened. So the instrument only grades
+  the judged frame inside the domain, labels every other number with the reason it cannot carry a
+  verdict, and carries that false pass as a `--selftest` control (control 1 PASS; control 2 refuses to
+  pass silently when the artifact is missing). Card VERIFY-52 written for the human with the measured
+  numbers, prose at grade 4.7 / ease 85.8 / max 33 words / no em dashes, and confirmed in the served
+  hub and on the served verify page (3 open items, VERIFY-52 rendered). Suite 43/0 with the new tracked
+  tool covered by all three AST guards and adding no font debt.
