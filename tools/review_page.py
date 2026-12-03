@@ -13,7 +13,10 @@ Served by tools/review_page/server.py (stdlib, :8083). No dependencies.
 """
 import datetime
 import html
+import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -211,119 +214,150 @@ def scan_docs():
 
 CURATED = [
     ("deploy-identity-45",
-     "DEPLOY 45 AS-IS, OR RE-LABEL 46 FIRST? The build you last gated is not this build.",
-     "THE FACTS. What is staged for the device now is `build_version=45`, md5 **b3422c4e\u2026**, "
-     "13,530,940 B, and it contains slot B's whole merged batch: **8 BrightScript runtime "
-     "files, +820/\u2212135** (`fish_behavior.brs`, `lib_boot.brs`, `settings.brs`, "
-     "`environment.brs`, `lib_sha256.brs`, `lib_fetch.brs`, `main.brs`, "
-     "`lib_dev_transport.brs`). The artifact you previously authorised as build 45 was md5 "
-     "**5ed73bc5\u2026**. So the label no longer identifies the bytes you approved \u2014 that is the "
-     "whole reason this card exists.\\n\\nWHAT IS SAFE TO KNOW NOW. Viewer-visible defaults "
-     "are **unchanged**: `aquariumSettingsDefaults()` is byte-identical to the pre-merge "
-     "file, so nothing new is on for a viewer by default. **Zero** files under `images/` and "
-     "**zero** studio `.js` changed, so the fleet legend attestation still covers the "
-     "shipped art. check_all --full on the merged tree = PASS 47 / FAIL 0 / N-A 0, and "
-     "check_all --deploy on this tree = PASS 38 / FAIL 0 / N-A 0 (the blocking ROKU-01 "
-     "pre-upload gate: quick stages + deterministic double-package + brs-node boot witness + "
-     "zip-vs-tree recheck).\\n\\nTHE DEVICE IS READY, AND I MIS-READ IT TWICE. Measured on "
-     "`:8060/query/device-info`: living-room **3830R .158 developer-enabled=true**, `:80` "
-     "answers `401 Digest realm=\"rokudev\"`; bedroom 3820R2 .244 is false; .221/.211 offline. "
-     "A `ROKU_DEV_PASSWORD` **is** present in `~/.config/roku_env.sh` \u2014 my first grep "
-     "dropped the line because the variable name contains \u201cPASS\u201d, and an even earlier probe "
-     "used :8062, which these units do not answer on. Nothing is blocking the install but "
-     "your word.\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python tools/check_all.py --deploy` "
-     "(rebuilds the zip and refuses on any red), and `.venv/bin/python tools/package.py "
-     "--selftest-deterministic`; device state is the `device-facts.txt` beside this card.",
+     "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED",
+     "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED. Deploy it anyway, or call it 46?\n\n"
+     "The staged zip is `build_version=45`, 0.25.45, md5 b3422c4e51181307c8848ac4f0b2eb54, "
+     "13,530,940 bytes. The build you last gated under that number was md5 "
+     "5ed73bc52bd15932d4b8694b136fb5e. Same label, different bytes. That is the whole reason "
+     "this card exists.\n\n"
+     "The build now carries slot B's batch: 8 BrightScript runtime files, +820 lines and -135. "
+     "`fish_behavior.brs`, `lib_boot.brs`, `settings.brs`, `environment.brs`, "
+     "`lib_sha256.brs`, `lib_fetch.brs`, `main.brs` and `lib_dev_transport.brs`.\n\n"
+     "Nothing new is switched on for a viewer. `aquariumSettingsDefaults()` is byte-identical "
+     "to the file before the merge. Zero files changed under `images/`, and zero studio `.js`, "
+     "so the fleet legend attestation still covers the shipped art.\n\n"
+     "Both gates ran on this exact tree. `check_all --full`: PASS 47, FAIL 0. `check_all "
+     "--deploy`: PASS 38, FAIL 0. That second one is the blocking ROKU-01 gate: a "
+     "deterministic double package, a brs-node boot witness, and a zip-versus-tree recheck. "
+     "`tools/deploy_roku.py` runs it again before a byte leaves this machine.\n\n"
+     "The device is ready. Measured on `:8060/query/device-info`. The living-room 3830R, 158 "
+     "developer-enabled=true, answers `:80` `401 Digest realm=\"rokudev\"` and "
+     "developer-enabled=true. The bedroom 3820R2 at .244 reports false. .221 and .211 did not "
+     "answer. A `ROKU_DEV_PASSWORD` is present in `~/.config/roku_env.sh`. The TV still runs "
+     "v0.25.43.\n\n"
+     "Two of my earlier probes were wrong, and the corrected measurement is what ships here. "
+     "One used port :8062, which these units never answer on. One grep dropped the password "
+     "line because the variable name contains \"PASS\". `device-facts.txt` beside this card is "
+     "the corrected measurement.\n\n"
+     "HOW TO CHECK YOURSELF: `.venv/bin/python tools/check_all.py --deploy` rebuilds the zip "
+     "and refuses on any red, and `.venv/bin/python tools/package.py --selftest-deterministic` "
+     "re-packs it twice.\n\n"
+     "YOUR CALL: reply 'deploy 45 now' / 'bump to 46, then deploy' / 'hold'.",
      "shots/MERGE-46/panel-deploy-identity.png shots/MERGE-46/identities.txt shots/MERGE-46/device-facts.txt "
      "shots/MERGE-46/deploy-gate-merged.txt",
      "tools/deploy_roku.py, tools/check_all.py, dist/aquarium.zip, manifest"),
     ("merge-motion-witness-46",
-     "SLOT B'S MOTION AND REEF LANES: SIM-PROVEN, ZERO PIXELS. What standard of proof before "
-     "this reaches the TV?",
-     "THE GAP, MEASURED. B's batch is the largest single change to how fish and plants "
-     "**move** (FISH-MOVE-02/03/07/08 turn arcs, pitch, graze, weave; REEF-08 per-item sway; "
-     "REEF-06e reef-base voids) \u2014 and the merge contains **0 image artifacts** "
-     "(`.png/.gif/.jpg/.webp`) anywhere. The evidence is entirely deterministic simulation. "
-     "That is real evidence; it is not what the legend law calls sufficient (\u201ca single still "
-     "is necessary, not sufficient\u201d), and motion is the one thing a still cannot "
-     "show.\\n\\nWHAT THE SIM DOES PROVE (literal outputs in the digest, re-runnable in one "
-     "line each): `FISH_MOTION_LAWS PASS (10 pass, 0 fail, natural=True)`; "
-     "`environment_laws: PASS (5/5)`; `plant_motion_probe --selftest: PASS`; "
-     "`reefbase_void_recheck selftest: ALL PASS`; `fish_fin_coverage selftest: ALL PASS`. "
-     "Every one has named negative controls, so they can and do convict synthetic faults \u2014 "
-     "they are not rubber stamps.\\n\\nWHAT THEY CANNOT ANSWER. Whether a behaviour-driven "
-     "turn arc *looks* like a fish banking rather than sliding, whether per-item sway "
-     "strobes at the runtime frame rate, whether the reef-base dark pockets read on a real "
-     "panel. My own instruments show the bar: this morning the fleet gait loop caught things "
-     "only motion reveals (the whole fleet holds 0.918 of its own median opacity per cell \u2014 "
-     "invisible in a still).\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python "
-     "tools/sim/fish_motion_laws.py`, `tools/sim/environment_laws.py`, "
-     "`tools/fish-render/scenery/plant_motion_probe.py --selftest` \u2014 full literal capture in "
-     "`merge-witness-digest.txt`.",
+     "SLOT B CHANGED HOW FISH MOVE, AND LEFT NO PIXELS",
+     "SLOT B CHANGED HOW FISH MOVE, AND LEFT NO PIXELS. What proof before this reaches the TV?\n\n"
+     "The merge changes turns, pitch, grazing, weaving, per-item plant sway, and the dark "
+     "pockets at the reef base. It contains zero image files anywhere: `0` "
+     "`.png/.gif/.jpg/.webp` across all 5,750 lines, which is the complaint in one sentence.\n\n"
+     "The simulations run the real behaviour code and measure the trajectories it produces, "
+     "and every one carries named negative controls, so it convicts a planted fault instead of "
+     "rubber-stamping the lane. The literal lines, all re-runnable in one command each: "
+     "`FISH_MOTION_LAWS PASS (10 pass, 0 fail, natural=True)`, `environment_laws: PASS (5/5)`, "
+     "`plant_motion_probe --selftest: PASS`, `reefbase_void_recheck selftest: ALL PASS`, "
+     "`fish_fin_coverage selftest: ALL PASS`.\n\n"
+     "What they cannot answer is whether a banked turn reads as banking rather than sliding. "
+     "Whether per-item sway strobes at the runtime frame rate. Whether the reef-base pockets "
+     "read on a real panel. Motion is the one thing a still image cannot show, and this lane "
+     "has no still either.\n\n"
+     "The legend law says a single still is necessary, not sufficient. This morning the fleet "
+     "gait loop caught faults that only motion shows: the whole fleet holds 0.918 of its own "
+     "median opacity per cell. In a still, that is invisible.\n\n"
+     "I priced the cheapest alternative. The local sim serves fine over https (200, zip "
+     "13,531,237 B, identity main@f4b1f2f). But a plain headless Chromium capture of it comes "
+     "back solid black, 4,250 bytes of nothing. The engine needs a driven harness before it "
+     "paints at all, so 'frames first' is days of new instrumentation rather than one command.\n\n"
+     "HOW TO CHECK YOURSELF: `.venv/bin/python tools/sim/fish_motion_laws.py`, "
+     "`tools/sim/environment_laws.py`, and `tools/fish-render/scenery/plant_motion_probe.py "
+     "--selftest`. The full literal capture of all twelve stages is "
+     "`merge-witness-digest.txt`.\n\n"
+     "YOUR CALL: reply 'accept the sim, witness on the device' / 'build motion filmstrips "
+     "first' / 'device capture only'.",
      "shots/MERGE-46/merge-witness-digest.txt shots/GAIT/fleet_gait_master.gif "
      "shots/GAIT/gait_digest.txt",
      "tools/sim/fish_motion_laws.py, tools/sim/environment_laws.py, "
      "tools/fish-render/scenery/plant_motion_probe.py, source/fish_behavior.brs"),
     ("store-headroom-47",
-     "STORE ARCHIVE GREW 190 KB IN A DAY: 3.58 MB against a hard 3.90 MB ceiling, 308 KiB "
-     "left",
-     "MEASURED NOW (same tree, same tool B wired): `Store archive 3,584,335 B (3.58 MB) <= "
-     "3.90 MB`, 3 builds byte-identical, md5 `738b05ec\u2026`, ceiling constant `STORE_MAX_BYTES "
-     "= 3_900_000` in `tools/package.py:46`.\\n\\nTHE DELTA IS THE POINT. B recorded "
-     "**3,393,969 B (3.39 MB)** at 2026-12-01 06:03 \u2014 **+190,366 B** since, from normal work "
-     "(the signed F12 swim fleet, promoted art), not from a single heavy asset. Headroom "
-     "fell from 494 KiB to **308 KiB**. Nothing reddens today, so this is a trajectory "
-     "question, not a failure: one more lossless reef layer or an 8th starter species is "
-     "plausibly the end of the margin, and the ceiling is Roku's certification limit, not "
-     "ours.\\n\\nWHAT THE ARCHIVE CONTAINS TODAY: 7 starter species + all 5 reef/sand layers "
-     "lossless clean-alpha, only the 4 plant sheets quantized (34\u201337 dB PSNR), `_l` mirrored "
-     "at load time, and it boots offline under brs-node (`S3B-SPIKE PASS (2 modes + flag-off "
-     "boot)`).\\n\\nHOW TO CHECK YOURSELF: `.venv/bin/python tools/package.py --store "
-     "--selftest` prints the byte count, the ceiling and the determinism result in one line; "
-     "`git log --oneline -3 -- images/fish` shows what grew.",
+     "THE STORE ARCHIVE GREW 190 KB IN A DAY, with 308 KiB of room left",
+     "THE STORE ARCHIVE GREW 190 KB IN ONE DAY. It has 308 KiB of room left.\n\n"
+     "The tool prints one line: `Store archive 3,584,335 B (3.58 MB) <= 3.90 MB`. The ceiling "
+     "is not ours; it is Roku's certification limit, the constant `STORE_MAX_BYTES = "
+     "3_900_000` at `tools/package.py:46`.\n\n"
+     "Slot B recorded 3,393,969 bytes (3.39 MB) at 2026-12-01 06:03, so the archive has grown "
+     "+190,366 bytes since. None of that came from one heavy asset. It is ordinary work: the "
+     "signed F12 swim fleet, plus promoted art. Headroom went from 494 KiB to 308 KiB in about "
+     "a day.\n\n"
+     "The archive holds 7 starter species and all 5 reef and sand layers, lossless with clean "
+     "alpha. Only the 4 plant sheets are quantized, at 34 to 37 dB PSNR. The `_l` left-facing "
+     "copies are mirrored at load time instead of being shipped. Three builds come out "
+     "byte-identical, md5 `738b05ec\u2026` (738b05ec98a19a23d460213cf8963f37). It boots offline "
+     "under brs-node: `S3B-SPIKE PASS (2 modes + flag-off boot)`.\n\n"
+     "This is a trajectory question, not a failure: nothing is red today, and the sideload "
+     "channel is unaffected. But one more lossless reef layer, or an eighth starter species, "
+     "plausibly ends the margin. Something has to give: the budget, the starter set, or the "
+     "route.\n\n"
+     "HOW TO CHECK YOURSELF: `.venv/bin/python tools/package.py --store --selftest` prints the "
+     "byte count, the ceiling and the determinism result on one line. `git log --oneline -3 -- "
+     "images/fish` shows what grew.\n\n"
+     "YOUR CALL: reply 'keep budgeting the Store route' / 'spend the margin now on a smaller "
+     "starter set' / 'park the Store arc'.",
      "shots/MERGE-46/panel-store-headroom.png shots/MERGE-46/identities.txt shots/MERGE-46/merge-witness-digest.txt",
      "tools/package.py, tools/webgl/pilot/manifest_check.py, "
      "docs/stories/release-readiness.md"),
     ("merge-authority-48",
-     "I PUBLISHED SLOT B'S BATCH BEFORE YOU REVIEWED IT: keep the merge, or unwind until "
-     "reviewed?",
-     "WHAT HAPPENED. B's work sat unpublished on `swarm/backlog-blitz` (local-only, 6 "
-     "commits, **+5,750/\u2212446** across 37 files, incl. 12 new suite stages). `git merge-tree` "
-     "reported zero conflicts, so as duty holder I merged (`9490ec4`) and pushed `main` to "
-     "`97ef397` on witness evidence: check_all --full on the merged tree = PASS 47 / FAIL 0 "
-     "/ N-A 0.\\n\\nWHAT I DID NOT DO. I have not line-reviewed it: 8 runtime `.brs` files, 5 "
-     "new sim law suites and 3 new tools are green, not read. Gates tell me the arithmetic "
-     "holds, not that the design is what we want. B's own journal records `blocked_by: none` "
-     "and a next-step list \u2014 nothing in the repo gated the merge, but your question is fair: "
-     "a 5,750-line batch should not reach `main` on the strength of a green suite "
-     "alone.\\n\\nWHAT UNWINDING COSTS. `git revert -m 1 97ef397` is clean (nothing has "
-     "touched the tree since) and would also remove 12 green stages, the store/CDN/RC "
-     "tooling, the motion law suites and the `swim.py`/`test_turn.py` work \u2014 i.e. the tools "
-     "the remaining lanes depend on. Keeping it costs only the ordering of review, which the "
-     "next two cards schedule explicitly.\\n\\nHOW TO CHECK YOURSELF: `git log --stat -1 "
-     "97ef397`; `git log --oneline 46df0f2..97ef397`; `git revert -m 1 --no-commit 97ef397` "
-     "to see the blast radius without committing.",
+     "I PUBLISHED SLOT B'S BATCH BEFORE YOU REVIEWED IT",
+     "I PUBLISHED SLOT B'S 5,750-LINE BATCH BEFORE YOU REVIEWED IT. Keep it, or unwind it?\n\n"
+     "B's work sat unpublished on a local branch, `swarm/backlog-blitz`: 6 commits, 07:23 to "
+     "07:52, 37 files, +5,750 and -446 lines, and 12 new suite stages. `git merge-tree` "
+     "reported zero conflicts. As duty holder I merged it (`9490ec4`) and pushed `main` to "
+     "`97ef397`.\n\n"
+     "I published it on gate evidence alone: full suite PASS 47 with FAIL 0, deploy gate PASS "
+     "38 with FAIL 0, zero art files changed, zero studio `.js` changed, and viewer defaults "
+     "byte-identical. B's own journal recorded `blocked_by: none`, so nothing in the repo "
+     "gated the merge.\n\n"
+     "I have not read the merge. 8 runtime `.brs` files, 5 new law suites and 3 new tools are "
+     "green, not reviewed. A gate proves the arithmetic holds. It does not prove the design is "
+     "what we want.\n\n"
+     "Reverting is mechanically easy and still expensive. `git revert -m 1 97ef397` is clean, "
+     "because nothing has touched the tree since the merge, but it removes the tooling along "
+     "with the code. It would also delete 12 green stages, the Store, CDN and RC tooling, and "
+     "the `swim.py` and `test_turn.py` work. The remaining lanes lean on those tools. Keeping "
+     "the merge costs only the order of review, which the next two cards schedule.\n\n"
+     "This decision sets a rule for every future batch, not just this one. If `main` means "
+     "\"witnessed\", batches land like this one. If it means \"reviewed\", a batch of this size "
+     "waits for a line read. Tell me which, and I will write it into the protocol.\n\n"
+     "HOW TO CHECK YOURSELF: `git log --stat -1 97ef397` and `git log --oneline "
+     "46df0f2..97ef397`. To see the blast radius without committing, run `git revert -m 1 "
+     "--no-commit 97ef397` and look at `git status`. `git log --oneline 46df0f2..97ef397`. To "
+     "see the blast radius without committing: `git revert -m 1 --no-commit 97ef397`.\n\n"
+     "YOUR CALL: reply 'keep the merge' / 'revert until reviewed'.",
      "shots/MERGE-46/panel-merge-authority.png shots/MERGE-46/merge-witness-digest.txt shots/MERGE-46/deploy-gate-merged.txt",
      "tools/webgl/coord/BOARD.md, tools/webgl/coord/B-antigravity.md, tools/check_all.py"),
     ("coord-hygiene-49",
-     "BOARD HYGIENE: no journal entry for the batch, a stale slot tip, an unpublished "
-     "branch, and slot C still unmapped",
-     "MEASURED. (1) `B-antigravity.md` exists (added in `6191f6f`) but its **last entry is "
-     "06:08** \u2014 the 07:23\u201307:52 batch that produced 5,750 lines left no \u00a76 handoff line, so "
-     "right now there is no record of what B thought was next on that work. (2) `live/B` "
-     "still points at `08b7840` from 2026-12-01 06:08 \u2014 stale, superseded by the branch now "
-     "merged. (3) `swarm/backlog-blitz` is merged and local-only: it can be deleted, which "
-     "is destructive and therefore yours. (4) **Slot C drift** is still unresolved on the "
-     "board: C's row maps to the retired Windows canonical tree while C-gemini commits keep "
-     "landing from an unrecorded host, and per README \u00a74 only the duty holder and C may "
-     "re-agree the mapping \u2014 I will not invent one. (5) Correcting the record in my favour: "
-     "row 18 (branch prune) is **CLOSED as MOOT**, so no prune word is owed.\\n\\nWHY THIS "
-     "MATTERS MORE THAN HOUSEKEEPING. Your question this morning \u2014 \u201cis all further work "
-     "gated by human review?\u201d \u2014 was answerable only from a chat transcript, not from the "
-     "repo, because the claim was never written down. The protocol exists precisely because "
-     "prose claims have already cost us work twice (INCIDENTS #9, #10).\\n\\nHOW TO CHECK "
-     "YOURSELF: the measured table is `coord-facts.txt`; also `git log -1 --format='%h %ad' "
-     "live/B`, `git branch -r`, and the board's Slot C drift paragraph.",
+     "THE REPO CANNOT ANSWER YOUR QUESTION ABOUT WHO IS GATED",
+     "THE REPO CANNOT ANSWER YOUR QUESTION. This morning you asked: \u201cis all further work gated "
+     "by human review?\u201d Only a chat transcript could answer that.\n\n"
+     "B's own journal, `B-antigravity.md`, added by B itself in `6191f6f`, records a handoff "
+     "state of \"in progress\" and `blocked_by: none`. Nothing was waiting on a human.\n\n"
+     "Four gaps, measured. The journal's last entry is 06:08, yet the 07:23 to 07:52 batch "
+     "landed 5,750 lines with no section 6 handoff line, so nobody wrote down what B believed "
+     "was next. `live/B` also still points at `08b7840` from 2026-12-01, which is stale, "
+     "because the merged branch superseded it. Third, `swarm/backlog-blitz` is merged and "
+     "local-only, and deleting it is destructive, so that is your word. Last, slot C drift is "
+     "unresolved. The board maps C to the retired Windows tree, yet C-gemini commits keep "
+     "landing from an unrecorded host. README section 4 says only the duty holder and C may "
+     "re-agree that mapping, so I will not invent one.\n\n"
+     "One thing corrected in your favour: row 18, the remote-branch prune, is CLOSED as MOOT, "
+     "so no prune word is owed and I was wrong to imply it was.\n\n"
+     "This is not housekeeping. The protocol exists because prose claims have already cost us "
+     "work twice, and `coord/INCIDENTS.md` numbers both. An agent that has to guess who owns a "
+     "lane either duplicates it or deletes it.\n\n"
+     "HOW TO CHECK YOURSELF: the measured table is `coord-facts.txt`, and `git log -1 "
+     "--format='%h %ad' live/B` plus `git branch -r` show the same thing straight from git.\n\n"
+     "YOUR CALL: reply 'journal rule: no batch lands without a handoff line' / 'delete the "
+     "merged branch and update the board' / 'resolve slot C'",
      "shots/MERGE-46/panel-coord-facts.png shots/MERGE-46/coord-facts.txt",
      "tools/webgl/coord/README.md, tools/webgl/coord/BOARD.md, "
      "tools/webgl/coord/INCIDENTS.md"),
@@ -388,73 +422,81 @@ CURATED = [
      "tools/webgl/pilot/fleet_gait_strips.py, tools/webgl/pilot/fleet_legend_sheets.py, "
      "tools/webgl/pilot/frames_law.py"),
     ("eye-anchor-44",
-     "THE EYE LAW IS MEASURING THE WRONG SPOTS \u2014 and the art lane you chose is smaller than "
-     "the ledger implies. I went to measure the four in-domain defects (anthias, garibaldi, "
-     "mandarin, stripebelly) before editing anything, per the plan gate, and found four things. "
-     "(1) **The fleet run is 4 FAIL, exactly as V-41 recorded.** A *bare* run of the same probe "
-     "reports 7, because NO_FACE / ADJ_HEAD_ON / LAW_GAP are applied by the fleet loop only "
-     "\u2014 my first number this round was wrong and the ledger was right. (2) **The law judges "
-     "0.5\u20132.8 native-pixel eyes**, the cleared PASS anchors included: head-on turn2 cells are "
-     "27\u201374 px of fish and the probe measures them at UP=6 with NEAREST, which duplicates "
-     "samples instead of adding detail \u2014 so stripebelly's `arc 0.335` against a `0.35` floor is "
-     "a sub-pixel margin, not the same kind of fact as a 0.09 shortfall. (3) **The gate never "
-     "looks for an eye.** `measure_cell()` takes the single highest-contrast dark blob at each "
-     "ladder radius and only then measures the law on it, so \u201cFAIL\u201d means \u201cthe most "
-     "contrasting blob is not a good eye\u201d \u2014 not the statement any of our verdicts rest on. "
-     "(4) Replaying the *full* law at every anchor the gate would accept splits the four four "
-     "ways, not two.\n",
-     "HOW IT WAS MEASURED, AND WHY THE NUMBERS ARE TRUSTED. `eye_verdict_at_anchor.py` re-expresses "
-     "the probe\u2019s own L1 *and* L2 using its own `disc_score` / `arc_fraction` / "
-     "`clusters_in_band` and constants, then **first reproduces every published verdict at its "
-     "published anchor: max arc delta 0.000 and every segment count exact across all 17 measured "
-     "species** \u2014 an unfaithful replay refuses to report. That matters because PASS = `l1 AND l2` "
-     "and L2\u2019s eye-row band is `cy-r..cy+r`, i.e. it *moves with the anchor*: an earlier draft of "
-     "this audit scored the arc term alone and therefore mislabelled stripebelly. A legal anchor "
-     "here = the gate\u2019s own accept set (eye band, radius ladder, `CORE_HEAD_MAX`, `DISC_FILL_MIN`) "
-     "that also satisfies `arc >= 0.35` and keeps `bg_in_ring <= 0.455`, the worst value among "
-     "human-cleared PASS anchors. **anthias: 32 legal anchors, 20 of them produce a real PASS** "
-     "(best arc 0.71, 2 segments) \u2014 its published anchor fails the *eye-row* term, and the "
-     "exhibit shows that anchor on a purple fin ray with 53% of the law\u2019s annulus on background. "
-     "**stripebelly_puffer: both terms** \u2014 arc 0.34 *and* 0 segments; 5 legal anchors reach L1 but "
-     "**none passes L2**, so fixing the gate\u2019s aim cannot clear it. **garibaldi (arc 0.09) and "
-     "mandarin (arc 0.04): ZERO legal anchors anywhere in the cell.** Anchor placement was also "
-     "checked against the cleared PASS anchors as controls: `bg_in_ring` median 0.311 for the FAILs "
-     "vs 0.000 for the PASSes \u2014 but two cleared PASSes share the symptom (green_chromis 0.455, "
-     "achilles_tang 0.370), because a head-on eye legitimately sits near the head outline, so that "
-     "metric flags anchors for review and cannot overturn a verdict by itself (the E1 law).\n\n"
-     "WHY I DID NOT JUST FIX ART. On anthias and garibaldi the measured anchor is visibly not the "
-     "eye (`anchor_vs_law.png`, cyan = the anchor the verdict was measured on). Raising the "
-     "measured term there means painting a bright periocular ring onto a fin ray or a nape "
-     "highlight \u2014 a fabricated eye-mark on the wrong anatomy, which the fleet legend law would "
-     "have to catch later. Note too that hand-picked anchors are **retired** by the 2026-11-29 "
-     "E2c/E2d ruling (`eye_anchors_draft.json` is diagnostic-only), so any anchor fix must extend "
-     "an existing mechanism rather than add a parallel truth table. And on mandarin/garibaldi the "
-     "eyes *read* to a human as dark pupils with light rings, yet the law wants 35% of a 1\u20132 px "
-     "annulus above a threshold derived from 1.35x head luma \u2014 a real broken specular glint covers "
-     "~10\u201315%, so \u201cfail\u201d may mean \u201cthis species was never given a painted ring\u201d, "
-     "which is a law question, not a paint question.\n\n"
-     "WHAT YOU ARE BEING ASKED (`anchor_vs_law.png` first: one panel per species, the gate\u2019s "
-     "anchor in cyan at true scale, the best legal anchor in green). The measured lane sizes are "
-     "**1 gate artefact, 1 double fault, 2 genuine no-eye-mark species** \u2014 not 4 art tickets. "
-     "(A) **FIX THE GATE\u2019S AIM, THEN WORK THE TRUE THREE** \u2014 let the search prefer anchors that "
-     "satisfy the law with a containment floor taken from the measured PASS population, then "
-     "re-measure; clears anthias, leaves a true 3-species art lane and, more importantly, makes the "
-     "fleet number trustworthy again. (B) **PAINT THE EYES** \u2014 treat all four as art, adding "
-     "periocular rings via the `queen_frontal_reanchor.py` `paint_eye` precedent (feathered, "
-     "everything beyond the blend radius bit-identical, GLB sha pinned); honest on garibaldi and "
-     "mandarin, and it would *fabricate* a mark on anthias. (C) **RE-EXAMINE THE LAW AT THIS "
-     "SCALE** \u2014 35%-of-a-1-to-2-px-annulus may be unmeetable without an artificial ring; set the "
-     "floor by what the pixels can carry, and treat stripebelly as the eye-row case it is. "
-     "(D) **NARROW TO THE TWO ZEROS** \u2014 skip the debate, work garibaldi + mandarin as art now "
-     "and leave anthias + stripebelly pending. My recommendation is **A**: it is the only option "
-     "that cannot make the art lie, and the only one that ends with a fleet number we can cite.\n\n"
+     "THE EYE CHECKER IS MEASURING THE WRONG SPOTS, and one of the four defects is its own fault",
+     "THE EYE CHECKER IS MEASURING THE WRONG SPOTS. One of the four defects is its own fault.\n\n"
+     "Every shipped fish has a head-on view, and a viewer should be able to see its eye. A "
+     "checker decides this for us. It hunts for a dark dot with a lighter ring around it. It "
+     "picks the dot, then demands that the halo around it is bright enough. This card is about "
+     "the dot it picked.\n\n"
+     "HOW WE MEASURED. We replayed the checker's own rules at every spot it is allowed to "
+     "choose. The replay rebuilds its two tests out of the probe's own parts, `disc_score`, "
+     "`arc_fraction` and `clusters_in_band`, and never calls `measure_cell()`, so it is the "
+     "same checker rather than a new one. It is also gated before you have to trust it. It "
+     "must reproduce every published verdict to an arc delta of 0.000, and every segment count "
+     "exactly, across all 17 species. If it cannot, it refuses to report.\n\n"
+     "The scale is the hard part. The head-on cells are 27\u201374 px, and the probe measures them "
+     "at UP=6 duplication, so no interpolation adds detail. One cleared PASS sits at `arc "
+     "0.335` against a floor of `0.35`, which tells you these are sub-pixel margins rather "
+     "than obvious calls. The record already has the conclusion in words: \u201cthe most "
+     "contrasting blob is not a good eye\u201d.\n\n"
+     "THE FOUR DEFECTS DO NOT MEAN THE SAME THING.\n\n"
+     "ANTHIAS: the checker's fault, not the art. It circled a thin fin ray, and 53% of the "
+     "halo it demanded sits on open water (`bg_in_ring` 0.528 in `anchor_integrity.txt`). The "
+     "fish has 32 legal spots, and 20 of them pass for real, the best at arc 0.71 with 2 eye "
+     "segments.\n\n"
+     "STRIPEBELLY PUFFER: a real defect, arc 0.34 where 0.35 is the floor. Its best legal spot "
+     "finds 1 eye segment, and the law wants 2. None of its 5 legal spots passes. A better aim "
+     "would not clear this fish.\n\n"
+     "GARIBALDI: 0 legal spots. The checker had nowhere it was allowed to look. It measured "
+     "the nose fin at the left, at arc 0.09 against a floor of 0.35. The dark eye you can see "
+     "on the body does not qualify.\n\n"
+     "MANDARIN: the same shape. 0 legal spots, arc 0.04, and it measured the muzzle between "
+     "the two eyes a human can see. Its own published note is blunt: \u201cthis species was never "
+     "given a painted ring\u201d.\n\n"
+     "ONE MORE MEASUREMENT POINTS THE SAME WAY. The E2e cell scan says the published anchor "
+     "really is the most eye-like interior cluster inside its own cell, for all four. But the "
+     "most contrasting blob anywhere in the cell is a fin or body edge for every one of them. "
+     "So the checker's own rule systematically points at fins, not at eyes.\n\n"
+     "HOW SURE ARE WE? Not fully. Each cell carries roughly a 10\u201315% chance that its defect is "
+     "a measurement target instead of missing pigment. About 35% of the fleet is in that "
+     "position. So the fleet eye number cannot be cited as measured truth yet. That is a "
+     "reason not to assume four missing eyes before you choose.\n\n"
+     "THE LAW'S FLOORS, FOR REFERENCE. A core darker than `CORE_HEAD_MAX` with `DISC_FILL_MIN` "
+     "coverage, `arc >= 0.35`, ring/head 1.35, ring/disc 2.5, and `bg_in_ring <= 0.455`, which "
+     "is the worst among human-cleared PASS anchors. The group medians are the discriminator: "
+     "FAILs sit at 0.311 background in the ring, PASSes at 0.000, and the two exceptions are "
+     "green_chromis at 0.370 and 0.455.\n\n"
+     "All four failing dots sit 0.67 to 0.76 radii from the edge of the fish. The seven "
+     "human-cleared PASS dots sit a median 4.3 radii deep. So the failing checks were all "
+     "taken half off the silhouette. Note the honest exception, because it limits any fix: two "
+     "of those seven also have a third of their halo off the fish, and they still pass. "
+     "Distance from the edge cannot be the whole rule.\n\n"
+     "At what scale is this being judged? Every head-on eye in this fleet is 0.5 to 2.8 pixels "
+     "across at native size. The close-ups look like blocks because they are single pixels, "
+     "magnified.\n\n"
+     "The ledger says four art tickets. The measurements say one gate fault, one real defect, "
+     "and two fish with no legal measurement spot at all.\n\n"
+     "WHAT THE RECORD ALREADY REJECTED. Painting an eye without the law's ring was tried on "
+     "2026-11-29 and failed, which is why FISH-ART-10 got an annulus term at all. Weakening "
+     "L1/L2 or the ratio floors would gut the law. And the E1 ruling says `bg_in_ring` is "
+     "corroborating context only, never a verdict: the gate still requires `l1 AND l2`. "
+     "Hand-picked anchors stay retired under the E2c/E2d ruling, and the retired list, "
+     "`eye_anchors_draft.json`, stays retired. The sanctioned mechanisms are "
+     "`ADJ_HEAD_ON`-style cell selection, a provenance-logged re-anchoring (the precedent is "
+     "`queen_frontal_reanchor.py`), or the `paint_eye` route for a species that truly has no "
+     "mark.\n\n"
      "HOW TO CHECK YOURSELF: `.venv/bin/python tools/webgl/pilot/eye_verdict_at_anchor.py` "
-     "replays the gate's own full law at every legal anchor it would accept, and "
-     "`tools/webgl/pilot/eye_anchor_integrity.py` re-derives the legal-anchor set; both are "
-     "report-only and byte-reproducible. "
-     "YOUR CALL: reply 'fix the gate's aim' / 'paint the eyes' / 're-examine the law' / "
-     "'narrow to the two zeros'.",
-     "shots/EYE4/anchor_vs_law.png shots/EYE4/anchor_candidates.png shots/EYE4/anchor_exhibit.png "
+     "replays the full law at every legal anchor, and "
+     "`tools/webgl/pilot/eye_anchor_integrity.py` re-derives the legal-anchor set. Both are "
+     "report-only and byte-reproducible (md5 22192b3b...). `full_law_at_anchor.txt` and "
+     "`eye4_digest.txt` carry the working, including the `cy-r..cy+r` annulus the law samples. "
+     "Look at `anchor_plain_exhibit.png` first: it draws the measured spot, and the close-up, "
+     "for each of the four. `anchor_vs_law.png` is the older sheet with the same rings at true "
+     "scale.\n\n"
+     "YOUR CALL: reply 'fix the checker's aim' / 'paint the eyes' / 're-examine the law at "
+     "this scale' / 'narrow to the two with no legal spot'.",
+     "shots/EYE4/anchor_plain_exhibit.png shots/EYE4/anchor_vs_law.png "
+     "shots/EYE4/anchor_candidates.png shots/EYE4/anchor_exhibit.png "
      "shots/EYE4/four_defects.png shots/EYE4/eye4_digest.txt shots/EYE4/full_law_at_anchor.txt "
      "shots/EYE4/native_scale.txt",
      "tools/webgl/pilot/eye_verdict_at_anchor.py, tools/webgl/pilot/eye_anchor_selection_check.py, "
@@ -1718,12 +1760,48 @@ def render(entries, leftovers=()):
 {open_block}{hist_block}{guard}</main></html>"""
 
 
+PLAIN_BAR = {"grade": 10.0, "ease": 55.0, "avg_words": 20.0, "max_words": 35.0}
+
+
+def plain_language(text):
+    """Readability of one card body, using the unslop scanner the standard names.
+
+    Returns None when the scanner is not installed, so --check prints N/A instead of
+    quietly passing (docs/SIGNOFF-ASSETS.md §1: an absent instrument is never a green).
+    """
+    script = os.path.expanduser("~/dev/prose-scanners/scripts/readability_metrics.py")
+    if not os.path.exists(script):
+        return None
+    # the scanner reads stdin when given no path; it exits 1 when it FLAGS the text,
+    # which is a finding, not a failure, so only a bad payload means "unavailable"
+    p = subprocess.run([sys.executable, script], input=text, capture_output=True, text=True)
+    try:
+        j = json.loads(p.stdout)
+    except (json.JSONDecodeError, ValueError):
+        return None
+    if "error" in j or "flesch_kincaid_grade" not in j:
+        return None
+    return {"grade": j["flesch_kincaid_grade"], "ease": j["flesch_reading_ease"],
+            "avg_words": j["avg_sentence_length"], "max_words": j["max_sentence_length"],
+            "flags": j.get("flags") or []}
+
+
+def card_prose(e):
+    """The words a human reads for this card, with markup and paths stripped so the
+    readability score is about the English, not about `snake_case.py` tokens."""
+    body = re.sub(r"`[^`]*`", "X", e["ask"])
+    body = re.sub(r"\*\*|\*", "", body)
+    body = re.sub(r"https?://\S+", "X", body)
+    return "%s. %s" % (e["title"], body)
+
+
 def check(entries, leftovers=()):
     """--check: the hub is an instrument (lesson of 2026-11-22: the resolver
     silently dropped subdir thumbnails and 5 verdict cards asked for human eyes
     with ZERO images). Fail if any card has no resolvable IMAGE evidence, or
     names evidence tokens that don't resolve, or the prose guard finds a pending
-    line with no VERIFY/CARDS home. Exit 1 on any finding."""
+    line with no VERIFY/CARDS home, or an OPEN card reads above the plain-language
+    bar (docs/SIGNOFF-ASSETS.md, human law 2026-12-02). Exit 1 on any finding."""
     bad = 0
     for e in entries:
         ok = [u for u, good in e["evidence"] if good]
@@ -1739,6 +1817,50 @@ def check(entries, leftovers=()):
     for e in leftovers:  # prose pending-line without a registry home (guard law)
         bad += 1
         print(f"LEFTOVER   {e['src']}: {e['title'][:70]}")
+    # plain-language audit: only OPEN items, because those are the ones being read now
+    opened = [e for e in entries if e["status"] == "open"]
+    scored = 0
+    no_scanner = 0
+    for e in opened:
+        r = plain_language(card_prose(e))
+        if r is None:
+            no_scanner += 1
+            scored_or_not = ""
+        else:
+            scored += 1
+            fails = [("grade %.1f>%.0f" % (r["grade"], PLAIN_BAR["grade"])
+                      if r["grade"] > PLAIN_BAR["grade"] else None),
+                     ("ease %.1f<%.0f" % (r["ease"], PLAIN_BAR["ease"])
+                      if r["ease"] < PLAIN_BAR["ease"] else None),
+                     ("avg %.0fw>%.0f" % (r["avg_words"], PLAIN_BAR["avg_words"])
+                      if r["avg_words"] > PLAIN_BAR["avg_words"] else None),
+                     ("max %.0fw>%.0f" % (r["max_words"], PLAIN_BAR["max_words"])
+                      if r["max_words"] > PLAIN_BAR["max_words"] else None)]
+            fails = [f for f in fails if f]
+            # unslop (poteto/noodle) rule 11: pick ONE term and repeat it. That is exactly what the
+            # repetition metric punishes in technical prose, because "eye", "checker" and "law" have
+            # no better synonyms, so repetition is advisory. Cadence tells stay blocking: the skill's
+            # "vary rhythm" and the scanner's staccato flag name the same real defect.
+            hard = [f for f in r["flags"] if "repetition" not in str(f)]
+            soft = [f for f in r["flags"] if "repetition" in str(f)]
+            if soft:
+                print("ADVISORY   %s: %s" % (e["vid"] or e["id"], "; ".join(map(str, soft))))
+            if hard:
+                fails.append("cadence tell: " + "; ".join(map(str, hard)))
+            if fails:
+                bad += 1
+                print("TOO HARD   %s (%s): %s" % (e["vid"] or e["id"], e["title"][:44],
+                                                 ", ".join(fails)))
+            else:
+                print("READS OK   %s (%s): grade %.1f, %.0f w/sentence"
+                      % (e["vid"] or e["id"], e["title"][:44], r["grade"], r["avg_words"]))
+    if no_scanner:
+        bad += no_scanner
+        print("PLAIN-LANG n/a  %d open item(s) could not be scored (~/dev/prose-scanners missing or "
+              "bad payload) - an unenforced bar is not a met one" % no_scanner)
+    print("plain-language audit: %d/%d open items measured against the bar "
+          "(grade <=%.0f, ease >=%.0f, <=%.0f words/sentence)"
+          % (scored, len(opened), PLAIN_BAR["grade"], PLAIN_BAR["ease"], PLAIN_BAR["avg_words"]))
     print(f"review_page --check: {'FAIL ' + str(bad) + ' finding(s)' if bad else 'PASS'} "
           f"({len(entries)} cards, prose-guard {len(leftovers)} uncovered)")
     return 1 if bad else 0

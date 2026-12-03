@@ -59,6 +59,19 @@ The revndk arc stays closed (clean-room only).
   card's** ask field, not the VERIFY entry's — verdict-text edits go to the card
   — and regeneration is proven by grepping the **served** page, never a
   generator exit code.
+- **Sign-off assets are written for a human, not for the record** (human law
+  2026-12-02, full standard in `docs/SIGNOFF-ASSETS.md`): every card, evidence
+  panel and walk question passes an `unslop` pass (the global skill is
+  `poteto/noodle`'s 25-pattern checklist; the measured bar comes from the
+  `~/dev/prose-scanners` scanners) against grade ≤ 10, reading ease ≥ 55 and ≤ 20
+  words per sentence, and survives the jargon test (every noun defined before it
+  carries an argument). A green suite is not a verdict: the first card that
+  morning scored grade 23 with 54-word sentences, and the honest answer was "I
+  don't understand what I'm being told here". Also: look at the render before
+  shipping an evidence image, and let `validate_preservation.py` disagree with
+  you. Six layout faults (OOM generator, mis-parsed bars, markers drawn in the
+  header, a colour check that sampled its own drawing, colliding captions, and an
+  emitter that glued words at every wrap) all had exit code 0.
 - **Measured-numbers law (2026-11-29):** briefs and commits may quote only
   script-measured values. Orchestrator numbers eyeballed off overlay images are
   hypotheses until rendered back and confirmed — twice caught the same evening
@@ -192,6 +205,8 @@ tree alone and must be copied in).
 ## Relevant docs
 
 - `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
+- `docs/SIGNOFF-ASSETS.md` — the standard for anything the human must read to decide:
+  readability bar, mandatory `unslop` pass, evidence-image and layout laws
 - `docs/CURRENT-STATE.md` — where the project stands right now, what is deployed, what is in flight, and the first commands on a new machine
 - `tools/webgl/README.md` — full WebGL reference (fleet, reef, shader, fish re-export, credits)
 - `tools/artifacts.json` — artifact manifest: cache locations + cleanup rules (BAKE-03)

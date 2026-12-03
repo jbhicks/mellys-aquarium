@@ -31,6 +31,10 @@ one here.
 
 ## Duty census — 2026-12-02 (A duty, measured, and it corrected the board)
 
+> **Refreshed 2026-12-02 ~11:0x:** (second bounce of the same three servers; they were again killed with the
+> shell session that started them. A duty now starts them with `setsid nohup ... < /dev/null &` so they
+> survive; the PIDs below are the live ones.)
+>
 > **Refreshed 2026-12-02 ~10:1x:** the OpenCode server restart killed all three duty servers
 > (8091/8082/8094 were gone; only the pre-existing web sim on 8665 survived). A duty restarted
 > them from the canonical tree; the PIDs below are the live ones, and `:8094/index.html`,
@@ -38,9 +42,9 @@ one here.
 
 | what | measured value |
 |---|---|
-| serve.py :8091 (slot A page) | pid **2794784** (restarted after the server bounce; earlier today 16739, before that 96245) |
-| shot_server :8082 | pid **2794785** (was 16741, before that 96247) |
-| review hub :8094 | pid **2794783** (was 16737, before that 96249); hub regenerated, served page proves **6** open items VERIFY-44…49 |
+| serve.py :8091 (slot A page) | pid **4034181** (restarted after the server bounce; earlier today 16739, before that 96245) |
+| shot_server :8082 | pid **4034182** (was 16741, before that 96247) |
+| review hub :8094 | pid **4034184** (was 16737, before that 96249); hub regenerated, served page proves **6** open items VERIFY-44…49 |
 | web sim server :8665 | pid 3219 (unchanged) |
 | brs-node sim | exercised by the suite (brs-sim PASS), no persistent PID |
 | fleet / art | 24 roster species, 12-cell law; `legend` + `gait-selftest` stages green on merged bytes |

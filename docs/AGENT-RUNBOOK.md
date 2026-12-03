@@ -232,6 +232,9 @@ and what was left. Rebuild that understanding from `docs/ROADMAP.md`,
 any card's evidence, run `python3 tools/review_page.py --check` — it fails on
 cards with zero image evidence or unresolvable tokens (2026-11-22: a resolver
 bug silently stripped thumbnails from 5 verdict cards; verdicts asked blind).
+It also audits card prose against the plain-language bar; the standard for every
+sign-off asset (readability numbers, the mandatory `unslop` pass, and the
+"look at the render" rules) is **`docs/SIGNOFF-ASSETS.md`**.
 ## 7. First ten minutes on a new machine
 
 1. `git clone` + `git checkout main`; read `AGENTS.md`, then
