@@ -394,7 +394,8 @@ CURATED = [
      "that touches no art and no studio code, which is what the gates can actually attest. "
      "VERIFY-48 CLOSED.",
      "shots/MERGE-46/panel-merge-authority.png shots/MERGE-46/merge-witness-digest.txt shots/MERGE-46/deploy-gate-merged.txt",
-     "tools/webgl/coord/BOARD.md, tools/webgl/coord/B-antigravity.md, tools/check_all.py"),
+     "tools/webgl/coord/BOARD.md, tools/webgl/coord/B-antigravity.md, tools/check_all.py, "
+     "docs/V48-LANE-REPORTS.md"),
     ("coord-hygiene-49",
      "THE REPO CANNOT ANSWER YOUR QUESTION ABOUT WHO IS GATED",
      "THE REPO CANNOT ANSWER YOUR QUESTION. This morning you asked: \u201cis all further work gated "

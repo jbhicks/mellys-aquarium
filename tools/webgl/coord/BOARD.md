@@ -170,12 +170,23 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused
       band (eye row lacks bright gap)". Per the walk word, other frames get looked at before any art is
       cut; the six OUT-OF-RANGE and three NO-FACE species are a separate lane (`ADJ_HEAD_ON` re-look).
+- [ ] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
+      The deploy gate prints `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium'
+      is listed and selected` on every install because Roku exposes no picker-list API, and it has been
+      unanswered across both installs today. One screen, one photo. Until it is answered, builds 46 and
+      47 are "installed", not "in use", and the V-46 on-panel verdict stays open.
+- [ ] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
+      change removes a double-premultiplied-alpha dark line, which is a pixel fact no law suite can see;
+      same camera and phase both sides, and the pair is looked at by a human before it is quoted. Blocked
+      behind the build-47 deploy word, since the fix is not on the device.
 - [ ] **DEPLOY WORD NEEDED FOR BUILD 47 (`2e8d599`, mid_reef alpha fix).** The stick runs the
       build-46-at-HEAD archive, md5 `b30e9f0176e981f0ea7e645adc9ac04c`, 13,534,813 B; V-45's word
       covered build 46 only. Store margin at 47 measured 285.7 KiB, still above the 200 KiB floor.
-- [ ] **V-48 FOLLOW-UP: five lane reports over slot B's 8 runtime `.brs` files (A lane, promised on
-      the walk).** One short report per lane, measured numbers only, each defect raised as a ticket
-      above rather than argued in prose.
+- [x] **V-48 FOLLOW-UP: five lane reports over slot B's 8 runtime `.brs` files (A lane, promised on
+      the walk).** DONE 2026-12-02: `docs/V48-LANE-REPORTS.md`, one short report per lane, measured
+      per-file commit/diff/hunk/definition table, gate wiring verified stage by stage, and two new
+      tickets (SET-01, REEF-07) plus one claim of mine refuted and withdrawn in print (lane 2 already
+      has a `brs-node` SHA-256 known-vector stage).
 
 - [x] **FLEET-GATE RE-BASELINE after the 11-27/28 promotions (A lane, opened
       2026-11-29 by the first full fish_gate run since `8212080`).** Two
