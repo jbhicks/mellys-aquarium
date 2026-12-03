@@ -295,17 +295,17 @@ CURATED = [
      "tools/webgl/pilot/eye_halo_floor_panel.py"),
     ("unseeable-eyes-52",
      "NINE FISH THE EYE CHECK CANNOT SEE, AND SIX OF THEM ARE FINE",
-     "You asked me to count the eye art work, and to look at the other frames first. Here is the "
-     "count, and it is smaller than the labels suggest.\n\n"
-     "Nine shipped fish have no eye verdict at all. Three are tagged NO FACE and six are tagged OUT "
-     "OF RANGE. I replayed the checker's own rules on every frame of their sheets. The frames are on "
+     "You asked me to count the eye art work, and to look at the other frames first. Here is that "
+     "count: it is smaller than the labels suggest, and far less of it is art than the tags imply.\n\n"
+     "Nine shipped fish have no eye verdict at all: three are tagged NO FACE, six are tagged OUT OF "
+     "RANGE. I replayed the checker's own rules on every frame of all nine sheets. The frames are on "
      "the sheet beside this card, five per fish, with the numbers printed under each.\n\n"
      "WHAT THE TWO TAGS MEAN.\nThe eye check only judges one frame per fish, the head-on one. And it "
-     "only trusts a fish whose head is no brighter than the brightest head a human has cleared. That "
+     "only trusts a fish whose head is no brighter than the brightest head a human has signed off on. "
      "limit is a number: head brightness 120.8 of 255. Above it, the check prints OUT OF RANGE and "
      "refuses to decide.\n\n"
      "SIX OF THEM ARE NOT ART PROBLEMS.\nThe yellow tang reads: no eye anywhere, score 0.000, not one "
-     "legal spot, in all five frames. Look at its frames anyway. The eye is plain, and it is plain "
+     "spot that passes the rules, in all five frames. Look at its frames anyway. The eye is plain, "
      "even in the head-on frame. The parrotfish and the ornate butterflyfish read the same way, and "
      "you can see their eyes too.\n"
      "Here is why the check cannot see them. Its test is relative: the lighter band around the pupil "
@@ -319,7 +319,7 @@ CURATED = [
      "verdict on this card.\n\n"
      "THE THREE TAGGED NO FACE ARE A DIFFERENT PROBLEM.\nTheir sheets turn the fish from side to "
      "front, and the last frame is a sliver 21 to 28 pixels wide. There is no head-on face to judge. "
-     "On the pyramid butterflyfish you can see the eye in the side frames. So this is the turn arc, "
+     "On the pyramid butterflyfish you can see the eye in the side frames. So this is the turn path, "
      "not the painting of the eye.\n\n"
      "ONE NUMBER HERE WOULD HAVE FOOLED US BOTH.\nThe clown wrasse passes the eye check on its side "
      "frame: score 0.358 with the two segments the law wants. That is a pass on the face of it. I "
@@ -336,7 +336,7 @@ CURATED = [
      "evidence they need no art.\n"
      "B. Leave all nine unjudged, and I record that as your call, so the tags stop reading like "
      "suspected defects.\n"
-     "C. Fix the turn arc so the three NO FACE fish get a head-on frame at all. That is sheet work, "
+     "C. Fix the turn path so the three NO FACE fish get a head-on frame at all. That is sheet work, "
      "and until it exists no eye rule can ever grade those three.\n\n"
      "HOW TO CHECK YOURSELF. `.venv/bin/python tools/webgl/pilot/eye_other_frames.py` replays the "
      "checker over every frame of those nine sheets from the tracked bytes, and writes the sheet "
@@ -1245,35 +1245,37 @@ EXTRA_PATHS = {
 # ---------------------------------------------------------------------------
 VERIFY = [
     {"vid": "V-52", "card": "unseeable-eyes-52", "status": "open",
-     "title": "Nine fish carry no eye verdict at all: measured now, six have eyes the checker cannot "
-              "see and three have no head-on frame to check",
-     "short": "the ring test is set from head brightness, so pale fish cannot pass it: the yellow "
-              "tang's real eye has a pupil of 6 and a ring of 139 where the rule demands 225, while "
-              "humuhumu returns 378 'passes' in one frame. So the six OUT-OF-RANGE are an instrument "
-              "gap, not art, and the three NO-FACE sheets have no frontal frame (slivers 21-28 px). "
-              "One trap caught: clown wrasse PASSes a fin, so the report now refuses frames it cannot "
-              "judge -> fund the checker / accept unjudged / fix the turn arc -> A / B / C",
+     "title": "Nine fish carry no eye verdict at all. Measured now, six have eyes the checker cannot "
+              "see, and three have no head-on frame to judge.",
+     "short": "The ring test is set from head brightness, so a pale fish cannot pass it. The yellow "
+              "tang's real eye has a pupil of 6 and a ring of 139, where the rule wants 225. On "
+              "humuhumu the same test returns 378 passes in one frame. Six bright-head fish look like "
+              "an instrument gap, not art. The three no-face sheets have no frontal frame, only "
+              "slivers 21 to 28 px wide. One trap caught first: the clown wrasse passes on a fin, so "
+              "the report now grades only frames it may judge. Fund the checker, accept them "
+              "unjudged, or fix the turn path -> A / B / C",
      "unblocks": ["the true size of the eye art lane beyond the 3 confirmed defects",
                   "whether the six pale-head species need art at all or only a measurable rule"],
      "stories": ["FISH-ART-10"]},
     {"vid": "V-51", "card": "deploy-47-51", "status": "open",
-     "title": "Build 47 was installed on `.158` at 22:50 by slot B and is the build running on the TV "
-      "now; the only deploy word on file (VERIFY-45) covers build 46, so tonight's on-screen look "
-      "would be about bytes nobody signed",
-     "short": "device answers version 0.25.47 after two installs in ten minutes; A's 22:5x install "
-      "was build 46 (md5 b30e9f01…). Accept 47 as covered, roll back to the 46 bytes, or hold the "
-      "device and the V-46 look -> A / B / C",
+     "title": "Slot B put build 47 on `.158` at 22:50, and that is what the TV is running now. The "
+      "only deploy word on file (VERIFY-45) covers build 46. So tonight's on-screen look would judge "
+      "bytes nobody signed.",
+     "short": "The device answers version 0.25.47 after two installs in ten minutes. The 22:5x "
+      "install from A was build 46 (md5 b30e9f01…). Accept 47 as covered, roll back to the 46 bytes, "
+      "or hold the device and the V-46 on-screen look -> A / B / C",
      "unblocks": ["the V-46 on-screen witness, which needs to know which build it is about",
                   "whether the shared-device rule needs writing into coord README §7"],
      "stories": ["ROKU-01", "REL-01"]},
     {"vid": "V-50", "card": "halo-rule-50", "status": "open",
-     "title": "The eye rule that shipped (half the halo on the fish) is weaker than the rule you "
-      "gave (all of it): both measured on 21 head-on fish, 3 fail either way, and the strict one "
-      "retires your cleared verdict on green chromis",
-     "short": "shipped RING_BG_MAX 0.50 = 3 fails / strict 0.00 = 4 fails, and the extra one is "
-      "green_chromis, which you cleared. Its arc drops 0.355 to 0.0 because the strict rule pushes "
-      "the spot onto plain body. Keep the shipped rule, ship yours, or treat green_chromis as an "
-      "open art question -> A / B / C",
+     "title": "The eye rule that shipped is weaker than the rule you gave. Both are measured on the "
+      "same 21 head-on fish, and 3 fail either way. The strict one cancels your cleared verdict on "
+      "green chromis.",
+     "short": "The shipped rule wants half the halo on the fish (RING_BG_MAX 0.50), and gives 3 "
+      "fails. Yours wants all of it (0.00), and gives 4. The extra fish is green_chromis, which you "
+      "cleared. Its arc falls from 0.355 to 0.0, because the strict rule moves the spot onto plain "
+      "body. Keep the shipped rule, ship yours, or treat green_chromis as an open art question -> "
+      "A / B / C",
      "unblocks": ["the eye lane's remaining art work (the 3 real defects get their tickets)",
                   "whether green_chromis needs new art or a false-alarm note in the law file"],
      "stories": ["FISH-ART-10"]},
