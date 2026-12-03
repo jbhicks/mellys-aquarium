@@ -26,19 +26,29 @@ Proves the real BrightScript code under brs-node:
                          (b) mixed 32f@9.6fps + 16f@4.8fps sheets advance independently
                              through all 32 / 16 frames with zero OOB and ~2x step rate;
                          (c) ping-pong mode builds [0..nf-1, nf-2..1].
+  E6 LIGHTING SEAM LAW   Shipped Option A scenery layers (images/scenery/manifest.json +
+                         bg_reef.png) cannot draw horizontal lighting seams:
+                         (a) bg_reef / sand_floor / mid_reef share matching night_tint
+                             (prevents a night brightness cliff at mid_reef's y=540 cut);
+                         (b) bg_reef.png's top 100 rows dissolve smoothly into alpha=0
+                             (max row-mean alpha jump <= 12.0, prevents a horizon cut
+                             against the procedural day/dusk/night water gradient).
 
 Usage:
   python tools/sim/environment_laws.py
-Exit 0 iff all 5 laws pass under brs-node.
+Exit 0 iff all 6 laws pass under brs-node.
 """
+import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import time
 import zipfile
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -304,6 +314,76 @@ end sub
 '''
 
 
+def check_lighting_seam_law():
+    """E6: verify shipped Option A scenery cannot draw horizontal lighting seams."""
+    man_path = os.path.join(ROOT, "images", "scenery", "manifest.json")
+    bg_path = os.path.join(ROOT, "images", "scenery", "bg_reef.png")
+    man = json.load(open(man_path, encoding="utf-8"))
+    nt = man.get("night_tint", {})
+    t_bg = nt.get("bg_reef")
+    t_sand = nt.get("sand_floor")
+    t_mid = nt.get("mid_reef")
+    tint_ok = bool(t_bg and t_sand and t_mid) and (t_bg == t_sand == t_mid)
+
+    # Pure-stdlib RGBA PNG decode (avoids PIL dependency outside venv)
+    data = open(bg_path, "rb").read()
+    pos = 8
+    idat = bytearray()
+    w = h = bd = ct = 0
+    while pos < len(data):
+        ln, typ = struct.unpack(">I4s", data[pos : pos + 8])
+        chunk = data[pos + 8 : pos + 8 + ln]
+        pos += 12 + ln
+        if typ == b"IHDR":
+            w, h, bd, ct = struct.unpack(">IIBB", chunk[:10])
+        elif typ == b"IDAT":
+            idat.extend(chunk)
+        elif typ == b"IEND":
+            break
+    raw = zlib.decompress(bytes(idat))
+    stride = w * 4
+    out = bytearray(h * stride)
+    for y in range(h):
+        ft = raw[y * (stride + 1)]
+        row = raw[y * (stride + 1) + 1 : (y + 1) * (stride + 1)]
+        base = y * stride
+        prev = (y - 1) * stride
+        for x in range(stride):
+            val = row[x]
+            a = out[base + x - 4] if x >= 4 else 0
+            b = out[prev + x] if y > 0 else 0
+            c = out[prev + x - 4] if (y > 0 and x >= 4) else 0
+            if ft == 0:
+                p = val
+            elif ft == 1:
+                p = (val + a) & 255
+            elif ft == 2:
+                p = (val + b) & 255
+            elif ft == 3:
+                p = (val + ((a + b) >> 1)) & 255
+            elif ft == 4:
+                pa = abs(b - c)
+                pb = abs(a - c)
+                pc = abs(a + b - 2 * c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                p = (val + pr) & 255
+            out[base + x] = p
+    top_rows = min(100, h)
+    step = max(1, w // 320)
+    xs = range(0, w, step)
+    row_means = [
+        sum(out[(y * w + x) * 4 + 3] for x in xs) / float(len(xs))
+        for y in range(top_rows)
+    ]
+    max_da, max_y = max(
+        (abs(row_means[y] - row_means[y - 1]), y) for y in range(1, top_rows)
+    )
+    horizon_ok = max_da <= 12.0
+    ok = tint_ok and horizon_ok
+    detail = "tint_eq=%s max_top_da=%.2f@r%d (<=12.0)" % (tint_ok, max_da, max_y)
+    return ("PASS" if ok else "FAIL", "E6_no_lighting_seam", detail)
+
+
 def main():
     sway_brs = extract_brs_funcs(MAIN_BRS, ["swayFps", "swayRate", "swayPhase", "updateScenery"])
     tmp = tempfile.mkdtemp(prefix="envlaws_")
@@ -334,16 +414,18 @@ def main():
             if m:
                 results.append((m.group(1), m.group(2), m.group(3)))
 
+        results.append(check_lighting_seam_law())
+
         print("environment_laws (brs-node, %.2fs):" % dt)
         for st, tag, detail in results:
             print("  %-4s %-20s %s" % (st, tag, detail))
 
-        if len(results) < 5:
-            print("FAIL: expected 5 law lines, got %d" % len(results))
+        if len(results) < 6:
+            print("FAIL: expected 6 law lines, got %d" % len(results))
             print(raw[-1000:])
             return 1
         ok = all(st == "PASS" for st, _, _ in results)
-        print("environment_laws:", "PASS (%d/5)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
+        print("environment_laws:", "PASS (%d/6)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
         return 0 if ok else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -123,6 +123,40 @@ def slice_layers(master, out_dir):
     bg_a_screen = ndimage.gaussian_filter(M_bg.astype(np.float32) * 255.0, 1.0)
     bg_rgb = master[290:620, :].copy()
     bg_alpha = bg_a_screen[290:620, :].copy()
+
+    # Smoothly dissolve the top open-water shelf above the coral horizon into alpha=0
+    # so the procedural day/dusk/night water gradient never hits a horizontal cut line.
+    bh, bw = bg_alpha.shape
+    top_curve = np.full(bw, bh, dtype=np.float32)
+    bot_curve = np.full(bw, bh, dtype=np.float32)
+    for x in range(bw):
+        nz = np.nonzero(bg_alpha[:, x] > 10)[0]
+        if len(nz) == 0:
+            continue
+        yf = int(nz[0])
+        yc = yf
+        for y in range(yf, min(bh, yf + 80)):
+            if bg_alpha[y, x] < 10:
+                yc = y + 1
+                continue
+            r, g, b = bg_rgb[y, x, 0], bg_rgb[y, x, 1], bg_rgb[y, x, 2]
+            if not (r < 16 and (b - r) > 65 and (g - r) > 55):
+                yc = y
+                break
+        else:
+            yc = min(bh, yf + 80)
+        top_curve[x] = yf
+        bot_curve[x] = max(yf + 34, yc + 18)
+    top_s = ndimage.uniform_filter1d(ndimage.uniform_filter1d(top_curve, size=49, mode='nearest'), size=49, mode='nearest')
+    bot_s = ndimage.uniform_filter1d(ndimage.uniform_filter1d(bot_curve, size=37, mode='nearest'), size=37, mode='nearest')
+    for x in range(bw):
+        y0 = max(int(top_curve[x]), int(top_s[x]))
+        y1 = max(y0 + 28, int(bot_s[x]))
+        bg_alpha[:min(y0 + 1, bh), x] = 0.0
+        for y in range(y0 + 1, min(y1, bh)):
+            t = (y - y0) / float(y1 - y0)
+            bg_alpha[y, x] *= (t * t * (3.0 - 2.0 * t))
+
     bg_rgba = np.dstack([bg_rgb, bg_alpha]).astype(np.uint8)
     bg_path = os.path.join(out_dir, 'bg_reef.png')
     Image.fromarray(bg_rgba).save(bg_path)
@@ -257,6 +291,11 @@ def slice_layers(master, out_dir):
                  ('fg_left', fgl_path), ('fg_right', fgr_path)]:
         manifest['layers'][k]['bytes'] = os.path.getsize(p)
     manifest['layers']['sand_floor']['first_fully_opaque_row'] = 39
+    # Option A slices bg_reef, sand_floor, and mid_reef from one unified plate:
+    # keep their night_tint matched so mid_reef's y=540 cut cannot draw a night lighting line.
+    unified_tint = [0.199, 0.232, 0.348]
+    for k in ('bg_reef', 'sand_floor', 'mid_reef'):
+        manifest['night_tint'][k] = list(unified_tint)
 
     man_path = os.path.join(out_dir, 'manifest.json')
     with open(man_path, 'w', encoding='utf-8') as fp:
