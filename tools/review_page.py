@@ -213,6 +213,38 @@ def scan_docs():
 
 
 CURATED = [
+    ("where-is-the-eye-53",
+     "FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS",
+     "You signed off fixing the eye checker for pale heads first. One thing is missing: a person who "
+     "says where each eye is.\n\n"
+     "WHY I CANNOT READ IT MYSELF.\nThe checker was tuned on one dark fish. On a pale fish it goes "
+     "blind both ways. It misses real eyes, and it invents ones that are not there, so the starting "
+     "points have to come from a person rather than from me. That is a rule you set after a bad "
+     "count, not a shortcut I am avoiding.\n\n"
+     "HOW TO ANSWER.\nOpen the picture beside this card. Each panel is one fish, head on, blown up "
+     "until the pupil is a dark disc you can point at, and a grid lies over it. Every square has a "
+     "name, like C2. The red circle marks the spot the checker uses today. Answer with one word per "
+     "fish: either \"as marked\" if that circle already sits on the pupil, or the name of the square "
+     "holding the pupil. Letters run left to right, numbers top down.\n\n"
+     "WHAT I DO WITH YOUR ANSWER.\nThe square only tells me where to look. An eye is a few pixels "
+     "wide, so I take the darkest shape inside your square and print that exact point back to you "
+     "before any rule is scored against it. You will see my point before I use your answer.\n\n"
+     "WHAT THE PANELS SHOW.\nThe checker is lost on these four, and the picture proves it. On the "
+     "yellow tang it circled the blank space between the two dark marks on its face. Its head reads "
+     "150.7, so the rule asked for a band of 203.4 of 255, and it found no spot it may measure at "
+     "all. On the convict tang the judged frame asks 192.4 from a band that measures 144.8. On the "
+     "humuhumu the same rule reports 96 eye spots in one frame, and no fish has 96 eyes.\n\n"
+     "THE FOUR.\nThe humuhumu, the Hawaiian sergeant, the convict tang, and the yellow tang. They are "
+     "the palest heads in the fleet, so one sitting calibrates the whole pale end of it.\n\n"
+     "HOW TO CHECK MY WORK.\n`.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py` rebuilds "
+     "the sheet from the tracked sprite bytes. Add `--selftest` for its four controls. A planted "
+     "pupil has to land under the drawn circle, and a named square has to map back to the box the "
+     "grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet "
+     "rather than shipping half a sheet.\n\n"
+     "YOUR CALL: four short answers, in the order above.",
+     "shots/EYE-PALE/pale_anchors.png shots/EYE-PALE/pale_anchors.txt",
+     "tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, "
+     "tools/webgl/shots/EYE-OTHER/other_frames.json"),
     ("deploy-47-51",
      "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT",
      "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device "
@@ -309,12 +341,13 @@ CURATED = [
      "even in the head-on frame. The parrotfish and the ornate butterflyfish read the same way, and "
      "you can see their eyes too.\n"
      "Here is why the check cannot see them. Its test is relative: the lighter band around the pupil "
-     "must sit at 1.35 times the brightness of the whole head. The yellow tang's head reads 166.3, "
-     "so its band would have to reach 224.5 of 255, and that is nearly white. It never gets asked: "
+     "must sit at 1.35 times the brightness of the whole head. On its judged head-on frame the yellow "
+     "tang's head reads 150.7, so its band would have to reach 203.4 of 255, which is nearly white. "
+     "It never gets asked: "
      "the check finds no spot it may measure, in any of the five frames.\n\n"
      "Where the check does measure, the gap is just as plain. The darkest spot on the Hawaiian "
      "sergeant has a band of 123.0, while its head of 125.5 is asked for 169.4. The convict tang "
-     "reads 102.1 against 204.4. No pale fish reaches a number like that, so a FAIL here says "
+     "on its judged frame wants 192.4 from a band of 144.8. No pale fish reaches that, so a FAIL says "
      "nothing about the painting of the eye.\n\n"
      "AND THE SAME BLINDNESS GOES THE OTHER WAY.\nOn the humuhumu, head 121.7, the same spot hunter "
      "reports 96 acceptable eye spots in one frame, and 378 in another. No fish has 96 eyes. Out of "
@@ -1247,12 +1280,34 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-53", "card": "where-is-the-eye-53", "status": "open",
+     "title": "Four pale fish: tell me which square holds the eye",
+     "short": "V-52 option A needs eye positions a person has verified. Open the picker sheet and "
+              "answer once per fish: \"as marked\", or a square name like C2. Four words unblock the "
+              "floor re-derivation, and no art changes for them.",
+     "ask": "WHAT YOU ARE BEING ASKED: one short answer per fish, in this order: humuhumu, Hawaiian "
+            "sergeant, convict tang, yellow tang. Say \"as marked\" if the red circle sits on the dark "
+            "pupil. If it does not, name the square that holds the pupil, like C2.\n"
+            "WHAT TO LOOK FOR: the dark pupil only. Do not follow the pale ring, and do not follow the "
+            "bright band above the eye. On the yellow tang the circle sits in blank skin between two "
+            "dark marks, so that panel is a fresh answer, not a yes or no.\n"
+            "WHY IT HAS TO BE YOU: the ring test is set from head brightness, so a pale head is asked "
+            "for a near-white band it can never reach. On the judged frame the yellow tang head reads "
+            "150.7 and the rule asks 203.4 of 255, with no spot it may measure at all. Your eye "
+            "positions are the anchors the replacement floor is tested against, which is the rule you "
+            "set after the 15-of-21 false count.\n"
+            "WHAT I DO NEXT: the square says where to look, and I take the exact point from the darkest "
+            "shape inside it. I print that point back to you before any rule is scored against it.\n"
+            "YOUR CALL: four answers, one word each.",
+     "unblocks": ["re-deriving the head-relative ring floor against human-verified anchors",
+                  "closing the six OUT-OF-RANGE eye verdicts as instrument gaps rather than art"],
+     "stories": ["FISH-ART-10"]},
     {"vid": "V-52", "card": "unseeable-eyes-52", "status": "signed",
       "signed": "VERDICT 2026-12-03 (OpenCode click): A NOW, THEN C. First make the ring rule measurable for pale heads, using eye positions the human verifies on the two fish nearest the limit (humuhumu 121.7, hawaiian_sergeant 125.5). Then do the turn-path sheet work so the three NO FACE fish get a head-on frame at all. The six are treated as an instrument gap, not art, and the 3 real defects stay open.",
      "title": "Nine fish carry no eye verdict at all. Measured now, six have eyes the checker cannot "
               "see, and three have no head-on frame to judge.",
      "short": "The ring test is set from head brightness, so a pale fish cannot pass it. The yellow "
-              "tang's head reads 166.3, so the rule wants a band of 224.5 of 255, and it never finds a spot "
+              "tang's head reads 150.7, so the rule wants a band of 203.4 of 255, and it never finds a spot "
               "it may measure. On humuhumu the same test returns 96 passes in the judged frame and 378 in "
               "another. Six bright-head fish look like "
               "an instrument gap, not art. The three no-face sheets have no frontal frame, only "

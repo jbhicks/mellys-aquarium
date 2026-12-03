@@ -82,8 +82,28 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">0 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 11:16 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (0)</h2><article><p class="ask">Nothing awaiting your sign-off right now.</p></article><h2 class="section-head">Signed-off &amp; History (79)</h2><article class="pinned" id="deploy-47-51"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-03 (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD</div><h3>THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT</h3><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
+<p class="meta">1 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 12:11 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (1)</h2><article class="open" id="where-is-the-eye-53"><div class="badge badge-open">VERIFY-53 · NEEDS DECISION</div><h3>FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS</h3><p class="ask">You signed off fixing the eye checker for pale heads first. One thing is missing: a person who says where each eye is.
+
+WHY I CANNOT READ IT MYSELF.
+The checker was tuned on one dark fish. On a pale fish it goes blind both ways. It misses real eyes, and it invents ones that are not there, so the starting points have to come from a person rather than from me. That is a rule you set after a bad count, not a shortcut I am avoiding.
+
+HOW TO ANSWER.
+Open the picture beside this card. Each panel is one fish, head on, blown up until the pupil is a dark disc you can point at, and a grid lies over it. Every square has a name, like C2. The red circle marks the spot the checker uses today. Answer with one word per fish: either &quot;as marked&quot; if that circle already sits on the pupil, or the name of the square holding the pupil. Letters run left to right, numbers top down.
+
+WHAT I DO WITH YOUR ANSWER.
+The square only tells me where to look. An eye is a few pixels wide, so I take the darkest shape inside your square and print that exact point back to you before any rule is scored against it. You will see my point before I use your answer.
+
+WHAT THE PANELS SHOW.
+The checker is lost on these four, and the picture proves it. On the yellow tang it circled the blank space between the two dark marks on its face. Its head reads 150.7, so the rule asked for a band of 203.4 of 255, and it found no spot it may measure at all. On the convict tang the judged frame asks 192.4 from a band that measures 144.8. On the humuhumu the same rule reports 96 eye spots in one frame, and no fish has 96 eyes.
+
+THE FOUR.
+The humuhumu, the Hawaiian sergeant, the convict tang, and the yellow tang. They are the palest heads in the fleet, so one sitting calibrates the whole pale end of it.
+
+HOW TO CHECK MY WORK.
+<code>.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py</code> rebuilds the sheet from the tracked sprite bytes. Add <code>--selftest</code> for its four controls. A planted pupil has to land under the drawn circle, and a named square has to map back to the box the grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet rather than shipping half a sheet.
+
+YOUR CALL: four short answers, in the order above.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-PALE/pale_anchors.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-PALE/pale_anchors.png" alt="pale anchors"></a><figcaption>pale anchors</figcaption></figure><a class="py" href="/shots/EYE-PALE/pale_anchors.txt">pale_anchors.txt</a></div><div class="src">source: tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, tools/webgl/shots/EYE-OTHER/other_frames.json</div></article><h2 class="section-head">Signed-off &amp; History (79)</h2><article class="pinned" id="deploy-47-51"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-03 (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD</div><h3>THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT</h3><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
 
 Slot B installed build 47 at 22:50 and wrote it in its own journal. At 22:5x I installed build 46, because VERIFY-45 gave its word for build 46 on this device. Nothing on file authorises build 47 on any device. Both installs were real, and the stick holds one build, so what you see is whatever ran last. Measured on the device now: it answers <code>&lt;screensaver id=&quot;dev&quot; type=&quot;ssvr&quot; version=&quot;0.25.47&quot;&gt;</code>, and it had been running 45 minutes.
 
@@ -141,9 +161,9 @@ The eye check only judges one frame per fish, the head-on one. And it only trust
 
 SIX OF THEM ARE NOT ART PROBLEMS.
 The yellow tang reads: no eye anywhere, score 0.000, not one spot that passes the rules, in all five frames. Look at its frames anyway. The eye is plain, even in the head-on frame. The parrotfish and the ornate butterflyfish read the same way, and you can see their eyes too.
-Here is why the check cannot see them. Its test is relative: the lighter band around the pupil must sit at 1.35 times the brightness of the whole head. The yellow tang&#x27;s head reads 166.3, so its band would have to reach 224.5 of 255, and that is nearly white. It never gets asked: the check finds no spot it may measure, in any of the five frames.
+Here is why the check cannot see them. Its test is relative: the lighter band around the pupil must sit at 1.35 times the brightness of the whole head. On its judged head-on frame the yellow tang&#x27;s head reads 150.7, so its band would have to reach 203.4 of 255, which is nearly white. It never gets asked: the check finds no spot it may measure, in any of the five frames.
 
-Where the check does measure, the gap is just as plain. The darkest spot on the Hawaiian sergeant has a band of 123.0, while its head of 125.5 is asked for 169.4. The convict tang reads 102.1 against 204.4. No pale fish reaches a number like that, so a FAIL here says nothing about the painting of the eye.
+Where the check does measure, the gap is just as plain. The darkest spot on the Hawaiian sergeant has a band of 123.0, while its head of 125.5 is asked for 169.4. The convict tang on its judged frame wants 192.4 from a band of 144.8. No pale fish reaches that, so a FAIL says nothing about the painting of the eye.
 
 AND THE SAME BLINDNESS GOES THE OTHER WAY.
 On the humuhumu, head 121.7, the same spot hunter reports 96 acceptable eye spots in one frame, and 378 in another. No fish has 96 eyes. Out of range, its numbers mean nothing in either direction, so I have not quoted a single one as a verdict on this card.
