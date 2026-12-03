@@ -225,7 +225,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       claimable, so the art lane stays exactly the three fish above. What the nine are, by cause:
       (1) SIX PALE-HEAD SPECIES - an instrument gap, not a defect. The ring test is head-relative, so a
       bright head demands a near-white ring: at yellow_tang head 166.3 the rule wants ring >= 225 of 255,
-      while its real eye measures pupil 6 / ring 139. Its frames show an eye a human can read in all
+      while its real eye measures pupil 6 / ring 139 [NOT MEASURED - CORRECTED 2026-12-03, see the
+      foot note: yellow_tang has 0 legal anchors, so no ring is measured there at all]. Its frames
+      show an eye a human can read in all
       five, including the head-on one (looked at, `other_frames.png`). Same for parrotfish (136.2) and
       ornate_butterfly (136.5), all reading arc 0.000 with 0 legal anchors. The blindness is two-way:
       humuhumu (121.7) returns 2118-3627 'legal' anchors and 175-513 full-law PASSes per frame. No fish
@@ -665,8 +667,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - [~][~A-opencode] **EYE ART RE-LOOK DONE 2026-12-03, VERIFY-52 RAISED (A duty, head-on).** Ran
   `pilot/eye_other_frames.py` (five frames x nine species, tracked bytes, selftest green) and the
   answer is that the six `OUT-OF-RANGE` species are an instrument gap, not art: the ring floor is
-  head-relative, so yellow_tang (head 166.3) needs ring >= 225/255 where its visible eye measures
-  pupil 6 / ring 139, while humuhumu (121.7) hands back 2118-3627 legal anchors per frame. Zero
+  head-relative, so yellow_tang (head 166.3) is asked for a ring >= 224.5 of 255 while the check
+  finds no spot it may measure in any frame. CORRECTION to the ticket text above, measured the
+  same day: its "pupil 6 / ring 139" pair is not in the report and is not reproducible - no ring
+  is measured on yellow_tang, and 139.0 is hawaiian_sergeant c1's darkest spot. The instrument now
+  prints the pair per frame, and those are the quoted numbers: sergeant 123.0 vs floor 169.4,
+  convict_tang 102.1 vs 204.4. humuhumu (121.7, judged frame) hands back 96 full-law PASSes, and
+  2118-3627 legal anchors in the off-axis frames. Zero
   claimable verdicts; the art lane stays the same three fish. Caught and gated a self-false-pass:
   clown_wrasse "passes" on its tail at 0.358, so the report now refuses frames it cannot judge and
   carries that frame as a control. Card + VERIFY-52 live on the hub, prose inside the bar. Not

@@ -669,3 +669,12 @@
   build 47 as covered, roll back to the 46 bytes, or hold the device (V-46's look depends on it);
   **V-52** fund the checker for pale heads, accept the nine unjudged, or fix the turn path. Still
   owed on V-46: the three on-screen witness frames.
+- **A number on the V-52 card was not measured, and the instrument owns it now.** The card, this
+  journal, DEVLOG 18ar and the BOARD ticket all said the yellow tang's eye reads pupil 6 / ring 139
+  against a floor of 225. The gated report prints nothing of the kind: yellow_tang has zero legal
+  anchors, so the rule never measures a ring there, and 139.0 belongs to hawaiian_sergeant cell 1.
+  `eye_other_frames.py` now computes the darkest legal spot and the head-relative floor per frame
+  (sergeant 123.0 vs 169.4 in the judged frame, convict_tang 102.1 vs 204.4), prints both in the
+  report, and the card quotes only that. Second slip, same cause: clown_wrasse's false pass is its
+  tail, not a fin. Nothing about the decision changes - the six are still an instrument gap - but
+  a card that tells you to run a command has to be reproducible by that command.

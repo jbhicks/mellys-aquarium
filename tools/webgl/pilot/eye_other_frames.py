@@ -70,6 +70,28 @@ def arrays(cell):
     return erp.lum(big), big[..., 3] > erp.ALPHA
 
 
+def darkest_legal(L, M, legal):
+    """The most eye-like spot the law is willing to look at: the legal anchor with the darkest core.
+
+    The ring floor is head-relative (ring >= RING_HEAD_MIN x head mean), so a brighter head is asked for
+    a brighter ring. Putting the darkest legal core and its ring beside that floor is what shows the gap
+    in the law's own arithmetic, which is why this report prints it: a card that says "the rule wants 225
+    and the fish has 139" has to be checkable by the command the card tells you to run.
+    """
+    best = None
+    for r in sorted({a[0] for a in legal}):
+        core_a, ring_a, _fill = erp.disc_score(L, M, r)
+        for (rr, cy, cx, _arc, _bg) in legal:
+            if rr != r:
+                continue
+            c = float(core_a[cy, cx])
+            if not np.isfinite(c) or (best is not None and c >= best["core"]):
+                continue
+            best = {"r": int(r), "pos": [int(cx), int(cy)], "core": round(c, 1),
+                    "ring": round(float(ring_a[cy, cx]), 1)}
+    return best
+
+
 def measure_cell_frames(sheet_path, floor, hoc):
     """Every cell of one sheet, judged by the gate and then replayed at every legal anchor.
 
@@ -124,6 +146,10 @@ def measure_cell_frames(sheet_path, floor, hoc):
             best = max(passes, key=lambda f: f["arc"])
             rec["best_pass"] = {"arc": best["arc"], "segs": best["n_segments"],
                                 "gap_cols": best["gap_cols"]}
+        dk = darkest_legal(L, M, legal) if legal else None
+        if dk:
+            rec["darkest_legal"] = dk
+            rec["ring_floor"] = round(erp.RING_HEAD_MIN * Hm, 1)
         out.append(rec)
     return out
 
@@ -180,6 +206,10 @@ def report(snap, law, rows, floor):
             L.append("       legal anchors %4d   full-law PASSes %4d   best legal arc %s   [%s: %s]"
                      % (f["n_legal"], f["n_pass"], f["best_legal_arc"], tag,
                         f["not_claimable_because"]))
+            if f.get("darkest_legal"):
+                d = f["darkest_legal"]
+                L.append("       darkest legal spot: core %5.1f ring %5.1f at %s r%d, ring floor %5.1f"
+                         % (d["core"], d["ring"], d["pos"], d["r"], f["ring_floor"]))
             if f["gate_reason"]:
                 L.append("       the law's own words: %s" % f["gate_reason"])
         L.append("")
@@ -196,6 +226,23 @@ def report(snap, law, rows, floor):
                  % (worst[0], worst[1], worst[4], worst[3], worst[2]))
         L.append("No fish has %d eyes. That count is a statement about the detector, not the fish."
                  % worst[2])
+    dim = None
+    for r in rows:
+        for f in r["frames"]:
+            d = f.get("darkest_legal")
+            if not d or f.get("ring_floor") is None:
+                continue
+            short = f["ring_floor"] - d["ring"]
+            if short > 0 and (dim is None or short > dim[4]):
+                dim = (r["stem"], f["cell"], f["head_mean_luma"], d["ring"], short, f["ring_floor"])
+    if dim:
+        L.append("")
+        L.append("And the floor the other way. %s, cell %d, head %.1f: the darkest spot the law will even"
+                 % (dim[0], dim[1], dim[2]))
+        L.append("look at has a ring of %.1f, while a head that bright is asked for %.1f (RING_HEAD_MIN"
+                 % (dim[3], dim[5]))
+        L.append("1.35 x head). The fish would have to be nearly white to pass, so a FAIL here says nothing")
+        L.append("about whether it has an eye. That is the six OUT-OF-RANGE species in one measurement.")
     fake = None
     for r in rows:
         for f in r["frames"]:
@@ -331,7 +378,7 @@ def selftest():
     elif fin["claimable"]:
         msgs.append("FAIL  the claim rule accepted the fin-as-eye PASS as a verdict")
     else:
-        msgs.append("PASS  control 1: gate PASSes a fin at arc %s on %s, the rule prints it NOT "
+        msgs.append("PASS  control 1: gate PASSes a tail at arc %s on %s, the rule prints it NOT "
                     "claimable (%s)" % (fin["gate_arc"], "clown_wrasse c0",
                                         fin["not_claimable_because"]))
     art_p = os.path.join(OUT_DIR, "other_frames.json")

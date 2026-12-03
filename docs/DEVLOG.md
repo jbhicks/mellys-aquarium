@@ -2435,6 +2435,12 @@ the round's work is now honestly the human's.
   but two. Verdict: zero claimable verdicts, and the art lane stays exactly three fish
   (garibaldi 0.094, mandarin 0.184, puffer 0.365). Filed as VERIFY-52 with three options that
   cost different amounts.
+  **Correction, measured the same day:** the "pupil 6, ring 139" pair was never printed by the
+  gated report. yellow_tang has ZERO legal anchors, so the rule measures no ring there at all,
+  and 139.0 is the Hawaiian sergeant's darkest spot in cell 1. `eye_other_frames.py` now prints
+  the darkest legal spot and its head-relative floor for every frame - sergeant 123.0 against a
+  floor of 169.4, convict_tang 102.1 against 204.4 - and the card quotes only what it prints.
+  The same pass found a second slip: clown_wrasse's false pass is its tail, not a fin.
 - **The re-look caught a false pass on itself.** clown_wrasse "PASSES" its side frame at arc
   0.358 with the two segments the law wants. Its head-on frame is 28.0 px wide, so no width
   rule separates it from cleared anthias at 27.0 px; the only classifier is the yaw probe.
