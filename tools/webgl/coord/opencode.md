@@ -630,7 +630,8 @@
   never judged, reading the tracked snapshot with no argument. Artifacts: `shots/EYE-OTHER/`.
   Measured: **zero claimable frames**, so the eye art lane stays exactly the three fish already known
   (garibaldi 0.094, mandarin 0.184, puffer 0.365). Cause split: the six OUT-OF-RANGE fish are an
-  instrument gap - the ring floor is head-relative, so yellow_tang head 166.3 demands a ring >= 225 of
+  instrument gap - the ring floor is head-relative, so yellow_tang head 166.3 (judged frame cell 4 reads
+  150.7, so the demand is 203.4) demands a ring >= 225 of
   255, while the eye I can see in its frames measures pupil 6, ring 139; and the failure is two-way,
   humuhumu (121.7) yields 2118-3627 "legal" anchors and 175-513 full-law PASSes per frame, which is not
   a fish with 513 eyes but a rule that means nothing out of domain. The three NO-FACE sheets are

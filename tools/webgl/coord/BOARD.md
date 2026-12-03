@@ -224,7 +224,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       sheets from the tracked snapshot; artifacts in `shots/EYE-OTHER/`. Measured, per frame: no row is
       claimable, so the art lane stays exactly the three fish above. What the nine are, by cause:
       (1) SIX PALE-HEAD SPECIES - an instrument gap, not a defect. The ring test is head-relative, so a
-      bright head demands a near-white ring: at yellow_tang head 166.3 the rule wants ring >= 225 of 255,
+      bright head demands a near-white ring: at yellow_tang head 166.3 (corrected same day: the judged
+      frame is cell 4, head 150.7, so the rule wants ring >= 203.4 of 255) the rule wants a near-white ring,
       while its real eye measures pupil 6 / ring 139 [NOT MEASURED - CORRECTED 2026-12-03, see the
       foot note: yellow_tang has 0 legal anchors, so no ring is measured there at all]. Its frames
       show an eye a human can read in all
@@ -667,7 +668,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - [~][~A-opencode] **EYE ART RE-LOOK DONE 2026-12-03, VERIFY-52 RAISED (A duty, head-on).** Ran
   `pilot/eye_other_frames.py` (five frames x nine species, tracked bytes, selftest green) and the
   answer is that the six `OUT-OF-RANGE` species are an instrument gap, not art: the ring floor is
-  head-relative, so yellow_tang (head 166.3) is asked for a ring >= 224.5 of 255 while the check
+  head-relative, so yellow_tang (head 166.3; judged frame cell 4 is 150.7, so the demand is 203.4) is
+  asked for a ring >= 224.5 of 255 while the check
   finds no spot it may measure in any frame. CORRECTION to the ticket text above, measured the
   same day: its "pupil 6 / ring 139" pair is not in the report and is not reproducible - no ring
   is measured on yellow_tang, and 139.0 is hawaiian_sergeant c1's darkest spot. The instrument now

@@ -2429,7 +2429,8 @@ the round's work is now honestly the human's.
   on the tracked bytes) says the six are an instrument gap, not art. The yellow tang reads "no
   eye anywhere, 0.000, zero passing spots" in all five frames, yet its eye is plain to see even
   head-on: pupil 6, ring 139, against a floor the rule computes as 225 of 255 because the ring
-  test is head-relative and its head is bright (166.3). On humuhumu (head 121.7) the same spot
+  test is head-relative and its head is bright (166.3, since corrected: the judged head-on frame is
+  cell 4 and reads 150.7, so the rule demands 203.4). On humuhumu (head 121.7) the same spot
   hunter returns 2118 to 3627 legal anchors in a frame, and 175 to 513 of them pass the law -
   it is not blind in one direction
   but two. Verdict: zero claimable verdicts, and the art lane stays exactly three fish
