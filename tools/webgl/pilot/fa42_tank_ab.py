@@ -34,6 +34,13 @@ import argparse
 import glob
 import os
 import sys
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -247,10 +254,17 @@ def overlay(path, blbs, out, lo, hi):
     rgb = np.asarray(im)
     h, s, v = hsv(rgb)
     dr = ImageDraw.Draw(im)
+    tag_font = panel_font.load(panel_font.MONO, 14, "tag")
     for b in blbs:
         l, t, r, bt = b["box"]
         dr.rectangle([l, t, r, bt], outline=(0, 255, 140), width=2)
-        dr.text((l, max(0, t - 13)), "%.2f" % b["aspect"], fill=(255, 255, 0))
+        lab = "%.2f" % b["aspect"]
+        bb = dr.textbbox((0, 0), lab, font=tag_font)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        tx = min(max(2, l), max(2, im.width - tw - 4))
+        ty = t - th - 6 if t - th - 6 >= 2 else min(bt + 4, max(2, im.height - th - 4))
+        dr.rectangle([tx - 2, ty - 2, tx + tw + 2, ty + th + 2], fill=(14, 20, 28))
+        dr.text((tx - bb[0], ty - bb[1]), lab, font=tag_font, fill=(255, 255, 0))
     im.save(out)
     return len(blbs)
 
@@ -459,16 +473,27 @@ def main():
         c.save(os.path.join(a.out, "tank_crop_%s.png" % name))
         tiles.append((name, p, c, src))
     if len(tiles) == 2:
-        w = sum(t[2].width for t in tiles) + 60
-        ht = max(t[2].height for t in tiles) + 46
+        cap_font = panel_font.load(panel_font.SANS_BOLD, 15, "caption")
+        probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+        PAD, GAP, TOP = 20, 40, 12
+        crop_caps = [
+            "%s  %dx%d px  aspect %.2f  %s"
+            % (name, p["w"], p["h"], p["aspect"], os.path.basename(src))
+            for name, p, c, src in tiles
+        ]
+        crop_bbs = [probe.textbbox((0, 0), s, font=cap_font) for s in crop_caps]
+        crop_col_ws = [max(t[2].width, bb[2] - bb[0]) for t, bb in zip(tiles, crop_bbs)]
+        crop_cap_h = max(bb[3] - bb[1] for bb in crop_bbs)
+        img_y = TOP + crop_cap_h + 12
+        w = PAD + sum(crop_col_ws) + GAP * (len(tiles) - 1) + PAD
+        ht = img_y + max(t[2].height for t in tiles) + PAD
         sheet = Image.new("RGB", (w, ht), (18, 24, 30))
         dr = ImageDraw.Draw(sheet)
-        x = 20
-        for name, p, c, src in tiles:
-            sheet.paste(c, (x, 40))
-            dr.text((x, 12), "%s  %dx%d px  aspect %.2f  %s" % (name, p["w"], p["h"], p["aspect"],
-                    os.path.basename(src)), fill=(235, 240, 245))
-            x += c.width + 40
+        x = PAD
+        for (name, p, c, src), cap, bb, cw in zip(tiles, crop_caps, crop_bbs, crop_col_ws):
+            sheet.paste(c, (x, img_y))
+            dr.text((x - bb[0], TOP - bb[1]), cap, font=cap_font, fill=(235, 240, 245))
+            x += cw + GAP
         sheet.save(os.path.join(a.out, "tank_ab_crops.png"))
         # FAN EXHIBIT: the FA09 defect is the caudal lobe, so show one specimen per
         # build with the measured lobe region outlined - the number above it and the
@@ -498,16 +523,24 @@ def main():
             d2.rectangle([(x0 - l + 8) * 6, 0, (x1 - l + 8) * 6, cc.height], outline=(90, 255, 255),
                          width=3)
             ex.append((name, big, cc))
-        ew = sum(e[2].width for e in ex) + 60
-        eh = max(e[2].height for e in ex) + 46
+        fan_caps = [
+            "%s  caudal lobe outlined (cyan)  %dx%d px  %s"
+            % (name, big["w"], big["h"], big["file"])
+            for name, big, cc in ex
+        ]
+        fan_bbs = [probe.textbbox((0, 0), s, font=cap_font) for s in fan_caps]
+        fan_col_ws = [max(e[2].width, bb[2] - bb[0]) for e, bb in zip(ex, fan_bbs)]
+        fan_cap_h = max(bb[3] - bb[1] for bb in fan_bbs)
+        fan_img_y = TOP + fan_cap_h + 12
+        ew = PAD + sum(fan_col_ws) + GAP * (len(ex) - 1) + PAD
+        eh = fan_img_y + max(e[2].height for e in ex) + PAD
         exi = Image.new("RGB", (ew, eh), (18, 24, 30))
         dr2 = ImageDraw.Draw(exi)
-        x = 20
-        for name, big, cc in ex:
-            exi.paste(cc, (x, 40))
-            dr2.text((x, 12), "%s  caudal lobe outlined (cyan)  %dx%d px  %s"
-                     % (name, big["w"], big["h"], big["file"]), fill=(235, 240, 245))
-            x += cc.width + 40
+        x = PAD
+        for (name, big, cc), cap, bb, cw in zip(ex, fan_caps, fan_bbs, fan_col_ws):
+            exi.paste(cc, (x, fan_img_y))
+            dr2.text((x - bb[0], TOP - bb[1]), cap, font=cap_font, fill=(235, 240, 245))
+            x += cw + GAP
         exi.save(os.path.join(a.out, "tank_ab_fan.png"))
     print("wrote to %s: tank_ab_digest.txt tank_frame_<build>.png tank_crop_<build>.png "
           "tank_ab_crops.png" % a.out)

@@ -25,8 +25,16 @@ Usage: .venv/bin/python tools/webgl/pilot/fleet_gait_strips.py [STEM ...]
 """
 import hashlib
 import json
+import math
 import os
 import sys
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -118,24 +126,43 @@ def master_sheet(n, out_path):
     order = [s for s in stems if s in tiles]
     if not order:
         return None
-    LABEL = 26
-    x0 = 190
+    head_font = panel_font.load(panel_font.SANS_BOLD, 16, "heading")
+    label_font = panel_font.load(panel_font.SANS, 15, "label")
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+    headers = [
+        "FLEET GAIT - shipped cells, runtime law = %d cells/frame, cell %d of %d" % (n, k, n)
+        for k in range(n)
+    ]
+    max_head_w = max(int(math.ceil(probe.textlength(t, font=head_font))) for t in headers)
+    hb = probe.textbbox((0, 0), headers[-1], font=head_font)
+    head_h = hb[3] - hb[1]
+    labels = [s.replace("_", " ") for s in order]
+    max_label_w = max(int(math.ceil(probe.textlength(t, font=label_font))) for t in labels)
+    lb = probe.textbbox((0, 0), "Ag", font=label_font)
+    label_h = lb[3] - lb[1]
+    PAD_X = 12
+    HEAD_Y = 10
+    ROW_GAP = 12
     # one cell per row, at a FIXED x, because the animation IS the cell index: sizing the
     # canvas for a concatenated strip left ~75% of every frame empty.
-    w = x0 + BOX_W + 8
-    h = 26 + len(order) * (BOX_H + LABEL + 8) + 8
+    x0 = max(190, PAD_X + max_label_w + 16)
+    w = max(x0 + BOX_W + PAD_X, 2 * PAD_X + max_head_w)
+    top_y = HEAD_Y + head_h + 14
+    row_h = max(BOX_H, label_h)
+    h = top_y + len(order) * (row_h + ROW_GAP) + 8
     frames = []
     for k in range(n):
         sheet = Image.new("RGB", (w, h), (16, 22, 28))
         d = ImageDraw.Draw(sheet)
-        d.text((12, 8), "FLEET GAIT - shipped cells, runtime law = %d cells/frame, cell %d of %d"
-               % (n, k, n), fill=(255, 226, 120))
-        y = 26
-        for stem in order:
-            d.text((8, y + BOX_H // 2), stem.replace("_", " "), fill=(210, 225, 240))
+        d.text((PAD_X - hb[0], HEAD_Y - hb[1]), headers[k], font=head_font, fill=(255, 226, 120))
+        y = top_y
+        for stem, label in zip(order, labels):
+            ly = y + (row_h - label_h) // 2 - lb[1]
+            d.text((PAD_X, ly), label, font=label_font, fill=(210, 225, 240))
             t_im = tiles[stem][k]
-            sheet.paste(t_im.convert("RGB"), (x0, y + LABEL), t_im)
-            y += BOX_H + LABEL + 8
+            ty = y + (row_h - t_im.height) // 2
+            sheet.paste(t_im.convert("RGB"), (x0, ty), t_im)
+            y += row_h + ROW_GAP
         frames.append(sheet.convert("P", palette=Image.ADAPTIVE))
     frames[0].save(out_path, save_all=True, append_images=frames[1:], duration=DUR_MS, loop=0)
     return {"path": out_path, "species": len(order), "cells": n}
@@ -234,6 +261,11 @@ def main():
     only = argv
     n = runtime_frames()
     os.makedirs(os.path.join(OUT_DIR, "strips"), exist_ok=True)
+    cell_font = panel_font.load(panel_font.MONO, 15, "cell")
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+    cb = probe.textbbox((0, 0), "00", font=cell_font)
+    band_h = (cb[3] - cb[1]) + 10
+    label_y = 4 - cb[1]
     rows, missing = [], []
     for stem in (only or roster()):
         p = os.path.join(FISH, stem + "_r.png")
@@ -246,14 +278,16 @@ def main():
         flags = flag_cells(st)
         # the still filmstrip: all cells, index-labelled, aspect-preserved
         tiles = [fit(c) for c in crops]
-        strip = Image.new("RGB", (sum(t.width for t in tiles) + 4 * len(tiles),
-                                  max(t.height for t in tiles) + 20), (24, 30, 44))
+        slot_ws = [max(t.width, int(math.ceil(probe.textlength(str(s["cell"]), font=cell_font))) + 4)
+                   for t, s in zip(tiles, st)]
+        strip = Image.new("RGB", (sum(slot_ws) + 4 * len(tiles),
+                                  band_h + max(t.height for t in tiles) + 4), (24, 30, 44))
         d = ImageDraw.Draw(strip)
         x = 2
-        for t, s in zip(tiles, st):
-            strip.paste(t.convert("RGB"), (x, 18), t)
-            d.text((x + 2, 2), str(s["cell"]), fill=(160, 220, 255))
-            x += t.width + 4
+        for t, s, sw in zip(tiles, st, slot_ws):
+            strip.paste(t.convert("RGB"), (x, band_h), t)
+            d.text((x + 2, label_y), str(s["cell"]), font=cell_font, fill=(160, 220, 255))
+            x += sw + 4
         sp = os.path.join(OUT_DIR, "strips", stem + "_r_strip.png")
         strip.save(sp)
         # the loop

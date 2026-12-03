@@ -21,12 +21,20 @@ import sys
 import numpy as np
 
 # V-18: pitchbank_film.py imports this module for the pure law (area_grade /
-# bank_grade) from the system python that has no imaging stack, so PIL loads
-# lazily and only the measure/figure paths need it.
+# bank_grade) from the system python that has no imaging stack, so PIL and
+# panel_font load lazily and only the measure/figure paths need them.
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
+    _pf_d = os.path.dirname(os.path.abspath(__file__))
+    while _pf_d != os.path.dirname(_pf_d) and not os.path.exists(
+            os.path.join(_pf_d, 'tools', 'webgl', 'pilot', 'panel_font.py')):
+        _pf_d = os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+    _pf_p = os.path.join(_pf_d, 'tools', 'webgl', 'pilot')
+    if _pf_p not in sys.path:
+        sys.path.insert(0, _pf_p)
+    import panel_font  # one legible font resolver; raises instead of drawing unreadably
 except ImportError:  # pragma: no cover - law-only import
-    Image = ImageDraw = ImageFont = None
+    Image = ImageDraw = panel_font = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
@@ -58,8 +66,6 @@ AREA_HI = 1.03
 OLD_GAP = 15
 OLD_FILL = 0.20
 
-FONT = '/usr/share/fonts/noto/NotoSans-Regular.ttf'
-FONT_B = '/usr/share/fonts/noto/NotoSans-Bold.ttf'
 INK = (30, 26, 22)
 MUTED = (92, 86, 78)
 PAPER = (243, 239, 230)
@@ -265,10 +271,10 @@ class Sheet:
     def __init__(self, w, h):
         self.im = Image.new('RGB', (w, h), PAPER)
         self.draw = ImageDraw.Draw(self.im)
-        self.font = ImageFont.truetype(FONT, 15)
-        self.font_s = ImageFont.truetype(FONT, 13)
-        self.font_b = ImageFont.truetype(FONT_B, 18)
-        self.font_bb = ImageFont.truetype(FONT_B, 15)
+        self.font = panel_font.load(panel_font.SANS, 15, 'body')
+        self.font_s = panel_font.load(panel_font.SANS, 13, 'caption')
+        self.font_b = panel_font.load(panel_font.SANS_BOLD, 18, 'title')
+        self.font_bb = panel_font.load(panel_font.SANS_BOLD, 15, 'heading')
         self.texts = []
         self.fish = []
         self.w, self.h = w, h
@@ -340,10 +346,10 @@ def draw_contact(yellow, cat):
     h = m + header + group_h + 24 + group_h + footer + m
     sh = Sheet(w, h)
     s = CATALOG_W / yellow['level']['w']
-    sh.text((m, m), 'Yellow tang, scan geometry, catalog cell', sh.font_b)
+    sh.text((m, m), 'Yellow tang, scan geometry, catalog cell', font=sh.font_b)
     sh.text((m, m + 28),
             'One scale: level bbox width becomes 110 px. Same scale on every rung.',
-            sh.font_s, MUTED)
+            font=sh.font_s, fill=MUTED)
 
     groups = [
         ('Bank ±16° at yaw 20° — DROPPED (V-18)', 'ref_yaw20', ('bank_a', 'bank_b'),
@@ -353,23 +359,23 @@ def draw_contact(yellow, cat):
     ]
     y = m + header
     for title, ref, pair, labels in groups:
-        sh.text((m, y), title, sh.font_bb)
+        sh.text((m, y), title, font=sh.font_bb)
         y += title_h
         names = (ref,) + pair
         for i, (name, lab) in enumerate(zip(names, labels)):
             x = m + i * (box_w + gap_x)
             sh.paste_fish((x, y, box_w, box_h), yellow[name]['im'], s)
             cap_y = y + box_h + 10
-            sh.text((x, cap_y), lab, sh.font_bb)
+            sh.text((x, cap_y), lab, font=sh.font_bb)
             dh = yellow[name]['h'] - yellow[ref]['h']
-            sh.text((x, cap_y + 22), 'vs yaw  %+0.1f px' % (dh * s), sh.font_s, MUTED)
+            sh.text((x, cap_y + 22), 'vs yaw  %+0.1f px' % (dh * s), font=sh.font_s, fill=MUTED)
         y += box_h + 10 + cap_h + 24
 
     # rail sits in its own column, clear of every fish box and caption
     rx = m + 3 * box_w + 2 * gap_x + rail_gap
     ry = m + header + title_h
     sh.draw.rectangle((rx - 14, ry - 10, w - m, ry + 248), fill=(236, 230, 216))
-    sh.text((rx, ry), 'At 110 px', sh.font_bb)
+    sh.text((rx, ry), 'At 110 px', font=sh.font_bb)
     lines = [
         ('±16, signs differ by', '%0.1f px' % cat['pm16_height_sep_px'], FAIL),
         ('±16, shorter than yaw', '%0.1f / %0.1f px' % tuple(cat['pm16_foreshorten_px']), MUTED),
@@ -377,13 +383,13 @@ def draw_contact(yellow, cat):
     ]
     yy = ry + 36
     for lab, val, col in lines:
-        sh.text((rx, yy), lab, sh.font_s, MUTED)
-        sh.text((rx, yy + 18), val, sh.font_bb, col)
+        sh.text((rx, yy), lab, font=sh.font_s, fill=MUTED)
+        sh.text((rx, yy + 18), val, font=sh.font_bb, fill=col)
         yy += 52
-    sh.text((rx, yy + 8), 'Drop ±16. Keep ±31.', sh.font_bb, INK)
+    sh.text((rx, yy + 8), 'Drop ±16. Keep ±31.', font=sh.font_bb, fill=INK)
     sh.text((m, h - m - 22),
             'Pitch is a flat rotation, not a baked cell. No runtime change in this slice.',
-            sh.font_s, MUTED)
+            font=sh.font_s, fill=MUTED)
     path = os.path.join(OUT, 'FISHMOVE02-rung16-catalog.png')
     assert_clean(sh, path)
     sh.im.save(path)
@@ -394,14 +400,14 @@ def draw_bars(yellow_grades, cat, n_sign, n_area, old_hardbank_caught):
     m = 36
     w, h = 980, 560
     sh = Sheet(w, h)
-    sh.text((m, m), 'Proxy bars, re-derived on the yellow scan sheet', sh.font_b)
+    sh.text((m, m), 'Proxy bars, re-derived on the yellow scan sheet', font=sh.font_b)
     sh.text((m, m + 28),
             'V-18 signed: the graded bank law is ±31 only. ±16 stays a measurement, not a rung.',
-            sh.font_s, MUTED)
+            font=sh.font_s, fill=MUTED)
     col_w = 400
     y = m + 72
-    sh.text((m, y), 'Old law on this sheet', sh.font_bb, FAIL)
-    sh.text((m + col_w, y), 'Re-derived law', sh.font_bb, PASS)
+    sh.text((m, y), 'Old law on this sheet', font=sh.font_bb, fill=FAIL)
+    sh.text((m + col_w, y), 'Re-derived law', font=sh.font_bb, fill=PASS)
     y += 32
     g31 = yellow_grades[0]  # V-18: PAIRS keeps only the ±31 rung
     left = [
@@ -425,18 +431,18 @@ def draw_bars(yellow_grades, cat, n_sign, n_area, old_hardbank_caught):
     ]
     for i, (L, R) in enumerate(zip(left, right)):
         yy = y + i * 28
-        sh.text((m, yy), L, sh.font, INK if i < 1 else MUTED)
-        sh.text((m + col_w, yy), R, sh.font, INK if i < 1 else MUTED)
+        sh.text((m, yy), L, font=sh.font, fill=INK if i < 1 else MUTED)
+        sh.text((m + col_w, yy), R, font=sh.font, fill=INK if i < 1 else MUTED)
     y = y + 7 * 28 + 24
     sh.draw.rectangle((m, y, w - m, y + 88), fill=(236, 230, 216))
-    sh.text((m + 16, y + 14), 'Pick for the batch', sh.font_bb)
+    sh.text((m + 16, y + 14), 'Pick for the batch', font=sh.font_bb)
     sh.text((m + 16, y + 40),
             'Adopt these bars. Do not bake ±16: %0.1f px of height at 110 px.' % cat['pm16_height_sep_px'],
-            sh.font)
+            font=sh.font)
     sh.text((m + 16, y + 62),
             'Keep pitch as a runtime rotation. Keep ±31 (foreshortens %0.1f / %0.1f px).' % tuple(
                 cat['pm31_foreshorten_px']),
-            sh.font)
+            font=sh.font)
     path = os.path.join(OUT, 'FISHMOVE02-bars-scan.png')
     assert_clean(sh, path)
     sh.im.save(path)
