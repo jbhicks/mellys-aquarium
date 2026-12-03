@@ -232,7 +232,13 @@ def alt_anchor_report(rows, floor):
                        "anchor selection would NOT clear this species"
                        % (len(got), max(z[6]["n_segments"] for z in scored)))
         res[stem] = {"n_legal": len(got), "n_pass": npass,
-                     "best": None if not best else {"r": best[1], "pos": [best[2], best[3]],
+                     # pos is [x, y], the convention every other record in this lane uses (disc.pos,
+                     # alt_pos). This used to emit [cy, cx]: legal_anchors yields (r, cy, cx, ...) and
+                     # the tuple was unpacked in place, so the two were silently swapped. Caught by
+                     # LOOKING at the exhibit render - the puffer's marker landed in open water at the
+                     # bottom-left of the cell, when the real anchor is on the body beside the
+                     # published dot. anchor_vs_law.png drew the same transposed marker.
+                     "best": None if not best else {"r": best[1], "pos": [best[3], best[2]],
                                                     "arc": best[4], "bg": best[5],
                                                     "segs": best[6]["n_segments"],
                                                     "verdict": best[6]["verdict"]}}

@@ -116,6 +116,7 @@ def main():
         if interior.sum() > (2 * inner) ** 2:
             iy, ix = np.unravel_index(np.argmin(sm_masked), sm.shape)
             alt = law_on(L, M, iy, ix, r, m["head_mean_luma"], 0, 0, 0, 0)
+            rows_out["alt_pos"] = [int(ix), int(iy)]      # UP=6 space, same as disc.pos
             rows_out["alt_arc"] = alt["arc"]
             rows_out["alt_rh"] = round(alt["ring"] / max(m["head_mean_luma"], 1e-6), 2)
             rows_out["alt_rd"] = round(alt["ring"] / max(alt["disc"], 1e-6), 2)
