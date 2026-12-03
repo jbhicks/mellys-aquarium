@@ -202,20 +202,13 @@ def _font_positions():
 FONT_POSITION = _font_positions()
 
 
-# Evidence images the hub cites must be legible (docs/SIGNOFF-ASSETS.md). Every file here still draws
-# at least one caption in PIL's built-in face; the numbers are site counts measured 2026-12-03 by the
-# AST pass below, and the guard FAILS if any of them grows. It is debt with a ratchet, not a silence:
-# each sheet converts by taking its line out of this table, the way four_defects.py and fleet_legend.py
-# did on 2026-12-03. Measured total at commit: 47 sites.
-LEGIBILITY_DEBT = {
-    "eye_anchor_candidates.py": 9,
-    "eye_anchor_exhibit.py": 8,
-    "eye_anchor_selection_check.py": 7,
-    "eye_verdict_at_anchor.py": 9,
-    "fa42_tank_ab.py": 3,
-    "fleet_gait_strips.py": 3,
-    "posture_bars.py": 8,
-}
+# Evidence images the hub cites must be legible (docs/SIGNOFF-ASSETS.md). This ratchet held the
+# measured site counts for sheets still drawing in PIL's built-in bitmap face (60 over 8 initially,
+# re-baselined to 47 over 7 in 00edd43 when positional fonts were measured from PIL). All 7 remaining
+# sheets (`eye_anchor_candidates.py`, `eye_anchor_exhibit.py`, `eye_anchor_selection_check.py`,
+# `eye_verdict_at_anchor.py`, `fa42_tank_ab.py`, `fleet_gait_strips.py`, `posture_bars.py`) were
+# converted to `panel_font` on 2026-12-03, tightening the standing budget to 0.
+LEGIBILITY_DEBT = {}
 
 
 def legibility_scan(root):

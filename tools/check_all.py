@@ -149,6 +149,9 @@ QUICK = [
     # media block, a value column past the canvas edge, a painted-out cross arm, a cross with an arm off
     # the canvas, a transposed anchor coordinate, prose that ignores the verdict, and a stale snapshot.
     ("exhibit-selftest", [PY, "tools/webgl/pilot/eye_anchor_plain_exhibit.py", "--selftest"], 120),
+    # INCIDENTS #15 / V-51 + V-48 lane-5 loud-failure law: offline loopback-only deploy_roku safety
+    # (fresh zip, explicit build-word, ECP readback) + cleaner_behavior_test loud-fail controls (16/16).
+    ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
@@ -161,6 +164,8 @@ FULL = [
     ("lib-fetch-brs", [PY, "tools/sim/lib_fetch_test.py"], 300),
     # FISH-MOVE-02/03/07/08: deterministic brs-node law suite over source/fish_behavior.brs.
     ("fish-motion-laws", [PY, "tools/sim/fish_motion_laws.py"], 300),
+    # BEH-01: brs-node day/night activity law proving all 9 diagnostics counters + 10 negative controls.
+    ("beh01-activity", [PY, "tools/sim/beh01_activity_law.py"], 300),
     # REEF-04 / REEF-08: deterministic brs-node law suite over source/environment.brs + sway.
     ("environment-laws", [PY, "tools/sim/environment_laws.py"], 300),
     # LIB-01 / LIB-02: end-to-end cachefs/manifest/SHA-256 brs-node suite over source/lib_*.brs.
