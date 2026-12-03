@@ -7708,3 +7708,17 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Not taken:** no art promotion, no deploy, no rollback, no shipped gate threshold changed.
   `dist/aquarium.zip` still holds build-46 bytes, so no packaging claim is made for 47. The
   eye art lane stays three fish until VERIFY-52 is called.
+
+## 2026-12-03 — VERIFY-51 verdict (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD. Installs are unblocked, and the V-46 on-screen look is judged on 0.25.47. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-03: **ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD. Installs are unblocked, and the V-46 on-screen look is judged on 0.25.47.**
+- VERIFY-51 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+- **What the word unblocks.** Build 47 is now the signed build on `.158`, so the V-46 on-screen
+  look judges 47 and nobody has to wonder which bytes it is about. Consequence measured after the
+  fact: `dist/aquarium.zip` still holds the build-46 bytes, so the staged package is stale against
+  a signed build. Re-staging it is packaging, not deployment, so slot A does that without a further
+  word. Any *later* build still needs its own word: this one covers 47, it is not a standing license.
+- **Still owed by V-46**, unchanged and now unblocked: the three on-screen frames (a banked turn that
+  reads as banking, plant sway that does not strobe, the reef-base pockets on a real panel).
+

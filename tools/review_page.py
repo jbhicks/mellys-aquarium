@@ -1257,7 +1257,8 @@ VERIFY = [
      "unblocks": ["the true size of the eye art lane beyond the 3 confirmed defects",
                   "whether the six pale-head species need art at all or only a measurable rule"],
      "stories": ["FISH-ART-10"]},
-    {"vid": "V-51", "card": "deploy-47-51", "status": "open",
+    {"vid": "V-51", "card": "deploy-47-51", "status": "signed",
+      "signed": "VERDICT 2026-12-03 (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD. Installs are unblocked, and the V-46 on-screen look is judged on 0.25.47.",
      "title": "Slot B put build 47 on `.158` at 22:50, and that is what the TV is running now. The "
       "only deploy word on file (VERIFY-45) covers build 46. So tonight's on-screen look would judge "
       "bytes nobody signed.",
