@@ -1264,5 +1264,77 @@ species) evaluated every legal anchor the gate would accept (`arc >= 0.35`,
 - `--facing-scan` geometry confirms cell 4 is genuinely the most head-on frame for all four
   (wrong-cell ruled out); hand-picked anchors stay retired (E2c/E2d).
 
-Status: **VERIFY-44 OPEN** (`hub#eye-anchor-44`, `APPROVALS` row 51). No art touched, gate
-untouched, nothing promoted.
+Status: **VERIFY-44 SIGNED & EXECUTED (2026-12-02)** (`hub#eye-anchor-44`, `APPROVALS` row 51: "FIX THE CHECKER'S AIM, THEN COUNT THE WORK"). Zero art bytes touched.
+
+### V-44 checker-aim fix and fleet re-measure (measured 2026-12-02)
+
+Implemented in `tools/webgl/pilot/eye_readability_probe.py` with zero species names, zero
+hand-picked anchors, and zero changes to L1/L2 thresholds or `SUNLIT_HEAD_MAX = 120.8`:
+
+- **Halo legality (`RING_BG_MAX = 0.50` / `RING_FILL_MIN = 0.50`):** candidate discs must now
+  keep at least half of their circular periocular halo (`(r+1)^2 <= d^2 <= (r+inner)^2`,
+  `inner = max(2, round(0.55*r))`, via `ring_fill_map()`) on the fish silhouette (`bg_in_ring
+  <= 0.50`), alongside existing `disc_fill >= 0.85` and `core <= 0.75 * Hm`. All 7 pre-V-44
+  human-cleared PASS anchors already lay inside this bound (`0.000..0.455`, including the two
+  partial-halo PASSes `achilles_tang` `0.370` and `green_chromis` `0.455`), while `anthias`'s
+  tail-fin-ray anchor sat at `0.528`.
+- **Zero-extrapolation ranking + full-law legal search:** legal candidates are ranked by
+  `(ring - core) * ring_fill` (so background water in a partial halo contributes zero contrast
+  instead of extrapolating a few bright edge pixels) and evaluated against the **full law
+  (L1 AND L2)** at each ladder radius instead of stopping at one contrast-argmax blob.
+  Smallest full-law-passing radius still wins (BUG 2 law).
+- **Anchor integrity before → after (`eye_anchor_integrity.py`):**
+  - `bg_in_ring` median: FAILs `0.311 → 0.000` (PASSes `0.000 → 0.000`); FAILs with `>25%`
+    background in ring **`3/4 → 0/3`**.
+  - `edge/r` median: FAILs **`0.70 → 6.50`** (`3.18–10.28`), PASSes **`4.28 → 7.76`**.
+- **True measured post-fix art lane: 3 in-domain species (down from 4).**
+  `EYE-GATE PASS (8 green, 3 failing, 3 held known defects, wall classes: 3 no-face, 1 law-gap,
+  6 out-of-range)`:
+  - **Cleared (gate artefact):** `anthias` (`FAIL fused band` at tail-fin `[140, 98]` `bg 0.528`
+    → **`PASS`** at interior `[237, 75]` `r=3 arc 0.70 segs 4 bg 0.000`; removed from
+    `EYE_GATE_BASELINE`).
+  - **True 3-species in-domain art lane (`EYE_GATE_BASELINE`):**
+    - `garibaldi_damselfish`: `FAIL ring edge` (`[175, 149] r=17 bg 0.288` → interior eye
+      `[276, 215] r=5 arc 0.09 segs 1 bg 0.000 e/r 10.28`).
+    - `mandarin_fish`: `FAIL ring edge` (`[313, 189] r=13 bg 0.142` → interior `[219, 90] r=6
+      arc 0.18 segs 1 bg 0.000 e/r 3.18`).
+    - `stripebelly_puffer`: `FAIL ring edge` → **`FAIL fused band`** (`[431, 140] r=15 arc 0.34
+      segs 0 bg 0.334` → interior eye `[417, 151] r=4 arc 0.36 L1 PASS, segs 1 L2 FAIL, bg
+      0.000 e/r 6.50`, confirming the `9af887b` full-law replay).
+  - **All 7 pre-V-44 human-cleared PASS anchors preserved (0 regressions):** `achilles_tang`
+    (`bg 0.370 → 0.000`), `flame_angel` (`bg 0.000`), `green_chromis` (`bg 0.455 → 0.364`),
+    `pacific_blue_tang` (`bg 0.000`), `queen_angelfish` (`bg 0.000`), `raccoon_butterfly`
+    (`bg 0.000`), `saddle_wrasse` (`bg 0.000`).
+
+| species | class | cell | before | before anchor (`pos r arc segs bg e/r`) | after | after anchor (`pos r arc segs bg e/r`) |
+|---|---|---|---|---|---|---|
+| achilles_tang | gated | 4 | PASS | `[223, 90]` r=7 arc=0.54 s=3 bg=0.370 e/r=0.59 | PASS | `[220, 115]` r=4 arc=0.44 s=3 bg=0.000 e/r=4.78 |
+| anthias | gated | 4 | FAIL (fused band) | `[140, 98]` r=3 arc=0.84 s=0 bg=0.528 e/r=0.67 | **PASS** | `[237, 75]` r=3 arc=0.70 s=4 bg=0.000 e/r=2.98 |
+| clown_wrasse | no-face | — | NO-FACE | — | NO-FACE | — |
+| convict_tang | out-of-range | 4 | OUT-OF-RANGE | `[262, 130]` r=4 arc=0.41 s=0 bg=0.000 e/r=14.53 | OUT-OF-RANGE | `[316, 49]` r=7 arc=0.37 s=0 bg=0.000 e/r=5.29 |
+| flame_angel | gated | 3 | PASS | `[352, 258]` r=11 arc=0.40 s=2 bg=0.000 e/r=5.98 | PASS | `[308, 212]` r=3 arc=0.38 s=2 bg=0.000 e/r=17.40 |
+| garibaldi_damselfish | gated | 4 | FAIL (ring edge) | `[175, 149]` r=17 arc=0.09 s=2 bg=0.288 e/r=0.76 | FAIL (ring edge) | `[276, 215]` r=5 arc=0.09 s=1 bg=0.000 e/r=10.28 |
+| green_chromis | gated | 4 | PASS | `[166, 27]` r=4 arc=0.39 s=3 bg=0.455 e/r=0.75 | PASS | `[166, 28]` r=4 arc=0.35 s=3 bg=0.364 e/r=1.00 |
+| hawaiian_sergeant | out-of-range | 4 | OUT-OF-RANGE | `[210, 108]` r=5 arc=0.50 s=0 bg=0.000 e/r=3.39 | OUT-OF-RANGE | `[253, 57]` r=5 arc=0.35 s=2 bg=0.000 e/r=1.84 |
+| humuhumu | out-of-range | 4 | OUT-OF-RANGE | `[334, 127]` r=4 arc=0.41 s=1 bg=0.000 e/r=15.21 | OUT-OF-RANGE | `[310, 197]` r=4 arc=0.38 s=2 bg=0.000 e/r=18.58 |
+| mandarin_fish | gated | 4 | FAIL (ring edge) | `[313, 189]` r=13 arc=0.04 s=1 bg=0.142 e/r=0.69 | FAIL (ring edge) | `[219, 90]` r=6 arc=0.18 s=1 bg=0.000 e/r=3.18 |
+| moorish_idol | law-gap | 4 | GAP | — | GAP | — |
+| ornate_butterfly | out-of-range | 4 | OUT-OF-RANGE | `[162, 146]` r=17 arc=0.04 s=0 bg=0.390 e/r=0.63 | OUT-OF-RANGE | `[378, 239]` r=5 arc=0.00 s=3 bg=0.000 e/r=2.51 |
+| pacific_blue_tang | gated | 4 | PASS | `[191, 155]` r=5 arc=0.61 s=4 bg=0.000 e/r=4.28 | PASS | `[191, 155]` r=5 arc=0.61 s=4 bg=0.000 e/r=4.28 |
+| parrotfish | out-of-range | 4 | OUT-OF-RANGE | `[297, 178]` r=13 arc=0.00 s=0 bg=0.315 e/r=0.69 | OUT-OF-RANGE | `[431, 138]` r=5 arc=0.00 s=1 bg=0.000 e/r=11.96 |
+| pyramid_butterfly | no-face | — | NO-FACE | — | NO-FACE | — |
+| queen_angelfish | gated | 4 | PASS | `[317, 269]` r=6 arc=0.66 s=2 bg=0.000 e/r=12.47 | PASS | `[317, 269]` r=6 arc=0.66 s=2 bg=0.000 e/r=12.47 |
+| raccoon_butterfly | gated | 4 | PASS | `[289, 271]` r=4 arc=0.39 s=3 bg=0.000 e/r=23.50 | PASS | `[289, 271]` r=4 arc=0.39 s=3 bg=0.000 e/r=23.50 |
+| saddle_wrasse | gated | 4 | PASS | `[405, 117]` r=9 arc=0.35 s=3 bg=0.000 e/r=4.22 | PASS | `[400, 127]` r=4 arc=0.36 s=2 bg=0.000 e/r=10.75 |
+| spotfin | no-face | — | NO-FACE | — | NO-FACE | — |
+| stripebelly_puffer | gated | 4 | FAIL (ring edge) | `[431, 140]` r=15 arc=0.34 s=0 bg=0.334 e/r=0.71 | FAIL (**fused band**) | `[417, 151]` r=4 arc=0.36 s=1 bg=0.000 e/r=6.50 |
+| yellow_tang | out-of-range | 4 | OUT-OF-RANGE | `[393, 218]` r=9 arc=0.00 s=0 bg=0.244 e/r=0.89 | OUT-OF-RANGE | `[313, 214]` r=4 arc=0.00 s=0 bg=0.000 e/r=22.00 |
+
+- **Selftest proof (`tools/webgl/pilot/eye_readability_selftest.py` / `eye_readability_probe.py --selftest`):**
+  **10/10 controls PASS** — live fleet + all 7 pre-V-44 cleared PASSes + `anthias` (`max_bg=0.364`),
+  L/R mirror symmetry across all 11 gated species, synthetic `>50%`-background fin-ray hijack
+  rejection (`max_bg=0.580`) + edge-only `no-dark-disc` conviction, partial-halo rim-eye PASS
+  (`synth bg=0.333`, `green_chromis bg=0.364`), historic `queen_v3` `_r`/`_l` + synthetic fused-eye
+  conviction, erased-eye conviction, darkened-ring conviction, sunlit domain teeth both ways
+  (`domain=50 -> 10 NEW OUT-OF-RANGE`, `domain=200 -> 6 DOMAIN MOVE`), and `EYE_GATE_BASELINE`
+  honesty teeth (`HEALED` / `NEW FAULT` / `DRIFT`).
