@@ -7654,6 +7654,13 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   ratchet that can fall but not rise. And the teeth proof became a stage: `panel_font.py --selftest`
   had never been in `check_all`, so the guard could have stopped convicting anything while the suite
   stayed green.
+  *Corrected the same day: 60 across 8 was the count produced by a miscalibrated counter.* The new AST
+  pass only recognised a `font=` **keyword**, so it convicted correct code that passes the face
+  positionally (`fleet_legend.py`); the position is now read from PIL itself (index 3 for `text`, 2 for
+  `textbbox`, 1 for `textlength`) and the measured debt is **47 across 7 sheets**. The selftest carries
+  two controls for the counter's own behaviour, one each way: a positional face must survive, a
+  positional `None` must be convicted. Same lesson as the typed floor above: a number a guard remembers
+  is a liability whether it went stale or was simply wrong at birth.
 - **The signed card is not rewritten.** V-44 keeps its verdict and its pre-fix evidence, and carries
   dated corrections for what measures differently now: eye size 1.00-2.33 native px across (the old
   "0.5 to 2.8" was the radius column read as a diameter), cells 75-150 px with the fish filling 27-68,

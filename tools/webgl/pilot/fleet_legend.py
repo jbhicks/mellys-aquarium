@@ -67,7 +67,10 @@ def main():
         x = PAD + c * (CELL_W + PAD)
         y = PAD + r * (CELL_H + LABEL_H + PAD)
         if fish is None:
-            draw.text((x + 6, y + CELL_H // 2), f'{sid}: GHOST FRAME', 'red')
+            # The ghost warning is the one line on this sheet a human MUST be able to read, and it was
+            # the only site left drawing in PIL's built-in bitmap face (measured widest ghost string
+            # 243.2 px against CELL_W 340, so a real 15 px face fits the cell without touching the next).
+            draw.text((x + 6, y + CELL_H // 2), f'{sid}: GHOST FRAME', 'red', font=font)
             continue
         scale = min(CELL_W / fish.width, CELL_H / fish.height)
         w, h = round(fish.width * scale), round(fish.height * scale)

@@ -183,6 +183,22 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       `eye_anchor_exhibit.py` 8, `eye_anchor_selection_check.py` 7, `eye_verdict_at_anchor.py` 9,
       `fa42_tank_ab.py` 3, `fleet_gait_strips.py` 3, `fleet_legend.py` 2, `posture_bars.py` 19.
       Converting one means taking its line out of the table and re-looking at the render.
+      **PROGRESS 2026-12-03 (A duty): 60 was wrong, and so was the instrument that counted it.**
+      `fontless_text_sites` only looked for a `font=` KEYWORD, so it convicted `fleet_legend.py`'s
+      correct `draw.text(xy, sid, (210, 220, 235), font)`, where PIL takes the face positionally
+      (measured from PIL: index 3 for `text`, 2 for `textbbox`, 1 for `textlength`). Re-measured with
+      the position read from PIL, never typed: **47 sites across 7 sheets** -
+      `eye_anchor_candidates.py` 9, `eye_verdict_at_anchor.py` 9, `eye_anchor_exhibit.py` 8,
+      `posture_bars.py` 8 (was 19), `eye_anchor_selection_check.py` 7, `fa42_tank_ab.py` 3,
+      `fleet_gait_strips.py` 3. A debt ratchet calibrated against a lying counter is fiction, so the
+      selftest now carries two controls for the counter itself: a positional face must survive, and a
+      positional `None` must not. `fleet_legend.py` is CONVERTED and out of the table - its one real
+      site was the `GHOST FRAME` warning, the one line a human most needs to read, drawn in the
+      built-in face. Proven by planting the fault (every roster shot forced to None) and looking at
+      the render: the widest ghost string measures 243.2 px against a 340 px cell, so it fits without
+      touching its neighbour. Normal legend bytes are unaffected (the branch only fires on an absent
+      shot), the build is deterministic across two runs, `LEGEND.png` is gitignored, and the `legend`
+      stage stays green.
 - [x] **`tools/fish-3d/inventory.py` is unparsable tracked code (fish-3d lane, found 2026-12-03).**
       `ast.parse` refuses it: `expected 'else' after 'if' expression` at line 15 - a truncated `sum(...)`
       and a dangling `"has" if j.get("extensions")`, committed in `7a401d5` ("the fleet pass") and

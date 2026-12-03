@@ -605,3 +605,22 @@
   unparsable of 405 tracked .py before, 0 of 404 after; the law costs 1.0s in the suite. One correction
   to my own ticket text, which blamed a truncated `sum(...)`: that line parses fine, the fault is the
   dangling conditional alone.
+- **Addendum, same duty (03:1x-03:4x).** Converted the cheapest legibility sheet and got caught by my
+  own new checker. `fontless_text_sites` recognised only a `font=` *keyword*, so it convicted
+  `fleet_legend.py`'s correct `draw.text(xy, sid, (210, 220, 235), font)` - PIL takes the face
+  positionally, at index 3 for `text`, 2 for `textbbox`, 1 for `textlength`, now READ from PIL rather
+  than typed, same law that moved the containment floor. The ratchet therefore had fiction in it:
+  measured debt is 47 sites across 7 sheets, not the 60 across 8 I opened the ticket with
+  (`posture_bars.py` was 8, not 19). A debt counter that over-counts is as bad as one that under-counts
+  - it hides which sheets are actually clean - so `panel_font --selftest` now carries a control in each
+  direction: a positional face must survive, a positional `None` must be convicted. 11/11 controls PASS.
+  `fleet_legend.py` is converted and out of the table. Its one real site was the `GHOST FRAME` warning:
+  the one line on that sheet a human most needs to read was the one drawn in PIL's built-in bitmap face.
+  Proven by planting the fault (every roster shot forced to None) and looking at the render; widest
+  ghost string measures 243.2 px against a 340 px cell, so the real face cannot touch its neighbour.
+  Normal legend bytes are untouched (branch only fires on an absent shot), two rebuilds are
+  byte-identical, `LEGEND.png` is gitignored, `legend` stage green. Also: the earlier LEGEND.png diff
+  against my pre-edit build was stale *input* (shots regenerated in this tree since the last legend
+  build), not my change - checked before trusting it. Suite 43/0; tracked tools scanned 354 (was 355,
+  `inventory.py`), and the log entry that carried the bad count now bears a dated inline correction
+  rather than a rewrite.

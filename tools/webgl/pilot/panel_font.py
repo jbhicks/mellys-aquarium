@@ -125,6 +125,18 @@ def selftest():
     fd_sites = fontless_text_sites(open(fd, encoding="utf-8-sig").read(), fd)
     msgs.append("PASS  four_defects.py draws every caption with a named font" if fd_sites == []
                 else "FAIL  four_defects.py still has %d font-less site(s)" % len(fd_sites or []))
+    # The over-count side, which is how this function first shipped. `fleet_legend.py` passes the face
+    # positionally, so a keyword-only check convicted correct code and inflated the recorded debt.
+    positional = 'draw.text((6, 6), "queen_angelfish", (210, 220, 235), font)\n'
+    got3 = fontless_text_sites(positional)
+    msgs.append("PASS  a positional face is left alone (indices from PIL: %s)" % FONT_POSITION
+                if not got3 else
+                "FAIL  false positive on a positional font, the fleet_legend shape: %s" % got3)
+    # ...and the reverse: a positional literal None is the silent fallback wearing a positional argument.
+    none_font = 'w = draw.textlength("arc 0.34", None)\n'
+    got4 = fontless_text_sites(none_font)
+    msgs.append("PASS  convicts a positional font passed as None (line %s)" % got4 if got4
+                else "FAIL  a None font slipped through the positional branch")
     print("panel-font selftest: " + " | ".join(msgs))
     return 0 if all(m.startswith("PASS") for m in msgs) else 1
 
@@ -137,6 +149,13 @@ def fontless_text_sites(src, name="<string>"):
     bitmap face at call time, so a text search for the fallback finds nothing while the shipped PNG is
     still unreadable. That is how `four_defects.png`, a sheet cited on the signed V-44 card, was found
     drawing every caption in the default face on 2026-12-03.
+
+    A THIRD DRAFT'S OWN MISTAKE, found the same day by re-measuring its output. The first version of
+    this function only looked for a `font=` KEYWORD, so it convicted `fleet_legend.py`'s correct call,
+    `draw.text(xy, sid, (210, 220, 235), font)`, where the face is passed positionally. A checker that
+    over-counts its own debt is the same fault class as one that under-counts it: the ratchet it writes
+    is fiction, and the real number gets lost. So the font's position is READ from PIL rather than
+    typed, and a positional face counts as supplied - but a positional `None` does not.
     """
     import ast
     try:
@@ -145,17 +164,49 @@ def fontless_text_sites(src, name="<string>"):
         return None                                   # unparsable: the caller decides how to report it
     out = []
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and getattr(node.func, "attr", "") in (
-                "text", "textbbox", "textlength", "multiline_text", "multiline_textbbox"):
-            if not any(k.arg == "font" for k in node.keywords):
-                out.append(node.lineno)
+        attr = getattr(node.func, "attr", "") if isinstance(node, ast.Call) else ""
+        if attr not in FONT_POSITION:
+            continue
+        if any(k.arg == "font" for k in node.keywords):
+            continue                                   # keyword form: the common case
+        pos = FONT_POSITION[attr]
+        if pos is not None and len(node.args) > pos:
+            given = node.args[pos]
+            if not (isinstance(given, ast.Constant) and given.value is None):
+                continue                               # font passed positionally, and it is not None
+        out.append(node.lineno)
     return out
 
 
+def _font_positions():
+    """Where `font` sits among the POSITIONAL arguments of each PIL draw call, measured from PIL.
+
+    Typed indices rot the way a typed floor rotted in `eye_verdict_at_anchor.py`: PIL 13 puts font at
+    position 3 for `text()` but 2 for `textbbox()` and 1 for `textlength()`, and a future signature change
+    would silently turn this guard back into the over-counting one it just was. Introspection failing, the
+    index is None and only the keyword form is provable, which under-claims rather than invents.
+    """
+    import inspect
+    from PIL import ImageDraw
+    pos = {}
+    for name in ("text", "textbbox", "textlength", "multiline_text", "multiline_textbbox"):
+        try:
+            params = [p for p in inspect.signature(getattr(ImageDraw.ImageDraw, name)).parameters
+                      if p != "self"]
+            pos[name] = params.index("font")
+        except (TypeError, ValueError):
+            pos[name] = None
+    return pos
+
+
+FONT_POSITION = _font_positions()
+
+
 # Evidence images the hub cites must be legible (docs/SIGNOFF-ASSETS.md). Every file here still draws
-# at least one caption in PIL's built-in face; the number is the site count measured 2026-12-03, and
-# the guard FAILS if any of it grows. It is debt with a ratchet, not a silence: each sheet converts by
-# taking its line out of this table, the way four_defects.py did on 2026-12-03.
+# at least one caption in PIL's built-in face; the numbers are site counts measured 2026-12-03 by the
+# AST pass below, and the guard FAILS if any of them grows. It is debt with a ratchet, not a silence:
+# each sheet converts by taking its line out of this table, the way four_defects.py and fleet_legend.py
+# did on 2026-12-03. Measured total at commit: 47 sites.
 LEGIBILITY_DEBT = {
     "eye_anchor_candidates.py": 9,
     "eye_anchor_exhibit.py": 8,
@@ -163,8 +214,7 @@ LEGIBILITY_DEBT = {
     "eye_verdict_at_anchor.py": 9,
     "fa42_tank_ab.py": 3,
     "fleet_gait_strips.py": 3,
-    "fleet_legend.py": 2,
-    "posture_bars.py": 19,
+    "posture_bars.py": 8,
 }
 
 
