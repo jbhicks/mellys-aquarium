@@ -1247,7 +1247,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-52", "card": "unseeable-eyes-52", "status": "open",
+    {"vid": "V-52", "card": "unseeable-eyes-52", "status": "signed",
+      "signed": "VERDICT 2026-12-03 (OpenCode click): A NOW, THEN C. First make the ring rule measurable for pale heads, using eye positions the human verifies on the two fish nearest the limit (humuhumu 121.7, hawaiian_sergeant 125.5). Then do the turn-path sheet work so the three NO FACE fish get a head-on frame at all. The six are treated as an instrument gap, not art, and the 3 real defects stay open.",
      "title": "Nine fish carry no eye verdict at all. Measured now, six have eyes the checker cannot "
               "see, and three have no head-on frame to judge.",
      "short": "The ring test is set from head brightness, so a pale fish cannot pass it. The yellow "
@@ -1272,7 +1273,8 @@ VERIFY = [
      "unblocks": ["the V-46 on-screen witness, which needs to know which build it is about",
                   "whether the shared-device rule needs writing into coord README §7"],
      "stories": ["ROKU-01", "REL-01"]},
-    {"vid": "V-50", "card": "halo-rule-50", "status": "open",
+    {"vid": "V-50", "card": "halo-rule-50", "status": "signed",
+      "signed": "VERDICT 2026-12-03 (OpenCode click): SHIP THE STRICT RULE: RING_BG_MAX 0.00, the whole halo on the fish. AND IT MUST NOT PRINT A FAKE DEFECT. When the only remaining spot is plain body, the report prints NO_LEGAL_SPOT, not FAIL. So green chromis becomes a fish to look at, not a fish to paint, and the 3 real art defects stand.",
      "title": "The eye rule that shipped is weaker than the rule you gave. Both are measured on the "
       "same 21 head-on fish, and 3 fail either way. The strict one cancels your cleared verdict on "
       "green chromis.",

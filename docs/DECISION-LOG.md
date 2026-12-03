@@ -7722,3 +7722,26 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Still owed by V-46**, unchanged and now unblocked: the three on-screen frames (a banked turn that
   reads as banking, plant sway that does not strobe, the reef-base pockets on a real panel).
 
+## 2026-12-03 — VERIFY-50 verdict (OpenCode click): SHIP THE STRICT RULE: RING_BG_MAX 0.00, the whole halo on the fish. AND IT MUST NOT PRINT A FAKE DEFECT. When the only remaining spot is plain body, the report prints NO_LEGAL_SPOT, not FAIL. So green chromis becomes a fish to look at, not a fish to paint, and the 3 real art defects stand. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-03: **SHIP THE STRICT RULE: RING_BG_MAX 0.00, the whole halo on the fish. AND IT MUST NOT PRINT A FAKE DEFECT. When the only remaining spot is plain body, the report prints NO_LEGAL_SPOT, not FAIL. So green chromis becomes a fish to look at, not a fish to paint, and the 3 real art defects stand.**
+- VERIFY-50 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-03 — VERIFY-52 verdict (OpenCode click): A NOW, THEN C. First make the ring rule measurable for pale heads, using eye positions the human verifies on the two fish nearest the limit (humuhumu 121.7, hawaiian_sergeant 125.5). Then do the turn-path sheet work so the three NO FACE fish get a head-on frame at all. The six are treated as an instrument gap, not art, and the 3 real defects stay open. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-03: **A NOW, THEN C. First make the ring rule measurable for pale heads, using eye positions the human verifies on the two fish nearest the limit (humuhumu 121.7, hawaiian_sergeant 125.5). Then do the turn-path sheet work so the three NO FACE fish get a head-on frame at all. The six are treated as an instrument gap, not art, and the 3 real defects stay open.**
+- VERIFY-52 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+- **What V-50 obliges, concretely.** `RING_BG_MAX` goes 0.50 -> 0.00, and the probe gains a real fourth
+  state: when no anchor passes halo legality, the species prints `NO_LEGAL_SPOT`, not `FAIL`. Without that
+  state the strict rule manufactures defects, which is the V-44 fault in a new costume: green chromis would
+  have been reported broken on the strength of a measurement taken on plain body at `[210,132]`. Re-running
+  the fleet under the strict floor is part of the same change, and every card that quotes `0.50` takes a
+  dated correction.
+- **What V-52 obliges, and what it needs from the human.** `A` is not a code-only task: the re-derived
+  floor has to be tested against eye positions a person has verified, per the E1 ruling that a
+  single-species-calibrated detector is not a fleet gate. So the next ask is one sitting - confirm where the
+  eye is on humuhumu (head 121.7) and hawaiian_sergeant (head 125.5). `C` is sheet work: the three `NO FACE`
+  species need a head-on frame to exist before any rule can judge them, so it lands as a turn-path ticket
+  against the bake, not against the paint.
+
