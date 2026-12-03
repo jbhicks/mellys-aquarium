@@ -26,8 +26,12 @@ import importlib.util
 import json
 import os
 import sys
-import sys as _pf_sys, os as _pf_os
-_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
 import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 
@@ -98,13 +102,8 @@ HEADER = [
 
 
 def fonts():
-    out = []
-    for name, size in (("DejaVuSans-Bold.ttf", 26), ("DejaVuSans-Bold.ttf", 16),
-                       ("DejaVuSans.ttf", 14), ("DejaVuSansMono.ttf", 14)):
-        try:
-            out.append(ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, size))
-        except OSError:
-            out.append(None)
+    """The four roles from the one resolver. The DejaVu probe loop above it was dead code on
+    every run this host ever made: the path does not exist, so it always fell through."""
     return panel_font.fonts()
 
 

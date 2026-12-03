@@ -24,8 +24,12 @@ import json
 import os
 import subprocess
 import sys
-import sys as _pf_sys, os as _pf_os
-_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
 import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 
@@ -47,11 +51,9 @@ MOTION_STEM = "moorish_idol"
 
 
 def font(sz):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
-        if os.path.exists(p):
-            return ImageFont.truetype(p, sz)
-    return panel_font.load(panel_font.SANS, 15, "label")
+    """Requested size, always, from the one resolver. The old version probed a DejaVu path that
+    is absent here and then fell back at a hard-coded size 15, so font(22) silently drew 15 px."""
+    return panel_font.load(panel_font.SANS, sz, "legend label")
 
 
 def shipped_head_calibrated(stem):

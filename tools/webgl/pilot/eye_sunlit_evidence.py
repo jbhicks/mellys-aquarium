@@ -7,8 +7,12 @@ species grouped by class. Written to tools/webgl/shots/EYE-SUNLIT/.
 import glob
 import os
 import sys
-import sys as _pf_sys, os as _pf_os
-_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
 import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 
@@ -29,11 +33,8 @@ CELL_ZOOM = 2
 
 
 def font(sz):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
-        if os.path.exists(p):
-            return ImageFont.truetype(p, sz)
-    return panel_font.load(panel_font.SANS, 15, "label")
+    """One resolver, and it honours the size asked for (see diet_f12_legend.py)."""
+    return panel_font.load(panel_font.SANS, sz, "evidence label")
 
 
 def whole_cell(arr, m):

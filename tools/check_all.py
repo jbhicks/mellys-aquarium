@@ -132,6 +132,9 @@ QUICK = [
     ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
+    # INCIDENTS #14: no tool may draw verdict evidence with a silent font fallback again. Static scan of
+    # tracked tools; the defect it guards cost a day of legible sign-off assets at exit code 0.
+    ("font-guard", [PY, "tools/webgl/pilot/panel_font.py", "--guard"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

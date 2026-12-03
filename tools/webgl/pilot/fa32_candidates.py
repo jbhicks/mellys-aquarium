@@ -15,8 +15,12 @@ Writes tools/webgl/shots/FA32/fa32_candidates.png + digest.txt.
 import colorsys
 import os
 import sys
-import sys as _pf_sys, os as _pf_os
-_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
 import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 
@@ -44,12 +48,8 @@ IMG_H, ZOOM_H = 300, 210
 
 
 def font(sz, bold=False):
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    for d in ("/usr/share/fonts/truetype/dejavu/",):
-        p = os.path.join(d, name)
-        if os.path.exists(p):
-            return ImageFont.truetype(p, sz)
-    return panel_font.load(panel_font.SANS, 15, "label")
+    """Bold or regular at the requested size, from panel_font (no absent-path probe)."""
+    return panel_font.load(panel_font.SANS_BOLD if bold else panel_font.SANS, sz, "candidate label")
 
 
 def fish_mask(arr):

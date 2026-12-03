@@ -28,11 +28,47 @@ LOADERS = [
     re.compile(r"    default = ImageFont\.load_default\(\)\n"
                r"    return \[f if f is not None else default for f in out\]"),
 ]
-# Self-contained on purpose: it must not assume the host file already imports os or sys, since the
-# sweep cannot tell what those files import and in what order.
-IMPORT_LINE = ("import sys as _pf_sys, os as _pf_os\n"
-               "_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))\n"
-               "import panel_font  # one legible font resolver; raises instead of drawing unreadably\n")
+# Self-contained on purpose: it must not assume the host file already imports os or sys. It walks up
+# to the repo root rather than using the file's own directory, because patched callers live in more than
+# one tree (tools/webgl/pilot and tools/fish-render/scenery) - the first version of this inserted the
+# caller's own directory and broke creature_anchors.py, which the full gate caught red.
+IMPORT_LINE = (
+    "import os as _pf_os, sys as _pf_sys\n"
+    "_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))\n"
+    "while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(\n"
+    '        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):\n'
+    "    _pf_d = _pf_os.path.dirname(_pf_d)   # walk up to the repo root, wherever this file sits\n"
+    '_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))\n'
+    "import panel_font  # one legible font resolver; raises instead of drawing unreadably\n")
+
+
+def verify():
+    """Every file that imports panel_font must be able to find it from its own directory.
+
+    A static replay of the inserted lookup, so it costs nothing and needs no import side effects. If a
+    future sweep patches a file in a third tree, this reddens instead of a gate stage failing later.
+    """
+    # Deliberately bounded to TARGETS, NOT a recursive walk of tools/: the first version globbed
+    # tools/**/*.py and timed out at 300 s, because tools/ contains a 100k-file .venv and a dangling
+    # symlink tree under shots/. Those are the two ways this check could fail by never finishing.
+    bad = []
+    n = 0
+    for path in TARGETS:
+        if ".venv" in path or os.path.islink(path):
+            continue
+        src = open(path, encoding="utf-8", errors="replace").read()
+        if "import panel_font" not in src:
+            continue
+        n += 1
+        d = os.path.dirname(os.path.abspath(path))
+        while d != os.path.dirname(d) and not os.path.exists(
+                os.path.join(d, "tools", "webgl", "pilot", "panel_font.py")):
+            d = os.path.dirname(d)
+        if not os.path.exists(os.path.join(d, "tools", "webgl", "pilot", "panel_font.py")):
+            bad.append(os.path.relpath(path, ROOT))
+    print("font-sweep verify: %s  %d file(s) import panel_font; %d cannot resolve it%s"
+          % ("PASS" if not bad else "FAIL", n, len(bad), (": " + ", ".join(bad)) if bad else ""))
+    return 1 if bad else 0
 
 
 def add_import(src):
@@ -47,7 +83,10 @@ def add_import(src):
 
 def patch(path, write):
     src = open(path, encoding="utf-8").read()
-    if "load_default" not in src:
+    # The first version of this tool reported "0 remaining" while five tools still probed the absent
+    # DejaVu path, because it only looked for load_default. An absent path is the same defect: the
+    # probe fails, and whatever follows decides what the human can read. So both shapes are scanned.
+    if "load_default" not in src and "truetype/dejavu" not in src:
         return None
     new, notes = src, []
     for rx in LOADERS:
@@ -73,6 +112,8 @@ def patch(path, write):
 
 
 def main():
+    if "--verify" in sys.argv:
+        return verify()
     write = "--write" in sys.argv
     hits = skipped = 0
     for path in TARGETS:
@@ -86,7 +127,8 @@ def main():
             skipped += 1
         print("%-44s %s" % (os.path.relpath(path, ROOT), r))
     left = [os.path.relpath(p, ROOT) for p in TARGETS
-            if "load_default" in open(p, encoding="utf-8", errors="replace").read()
+            if any(s in open(p, encoding="utf-8", errors="replace").read()
+                   for s in ("load_default", "truetype/dejavu"))
             and os.path.basename(p) not in (SELF, "panel_font.py")]
     print("font-sweep: %s %d file(s); %d need a human look; %d still call load_default: %s"
           % ("APPLIED" if write else "REPORT", hits, skipped, len(left), ", ".join(left) or "none"))

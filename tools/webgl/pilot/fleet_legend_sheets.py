@@ -1,7 +1,11 @@
 """fleet_legend_sheets.py - FLEET-01 addition: the fleet contact sheet built
 from the ACTUAL PRODUCTION BYTES in images/fish (standard fidelity gate,
-import sys as _pf_sys, os as _pf_os
-_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
 import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 AGENTS.md legend law). The studio legend (fleet_legend.py) covers the GLB
@@ -62,11 +66,10 @@ def stems():
 
 def main():
     sp = stems()
-    try:
-        font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
-        small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12)
-    except OSError:
-        font = small = panel_font.load(panel_font.SANS, 15, "label")
+    # The legend is a fidelity gate artifact, so its labels come from the resolver that raises rather
+    # than drawing at the wrong size: the old except-arm collapsed 15 and 12 into a single 15.
+    font = panel_font.load(panel_font.SANS_BOLD, 15, "legend heading")
+    small = panel_font.load(panel_font.SANS, 12, "legend caption")
     w = 190 + 2 * (BOX + PAD) + PAD
     canvas = Image.new('RGB', (w, 40 + len(sp) * (BOX + PAD)), (24, 30, 44))
     d = ImageDraw.Draw(canvas)

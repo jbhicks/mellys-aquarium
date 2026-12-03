@@ -115,9 +115,55 @@ def selftest():
     return 0 if all(m.startswith("PASS") for m in msgs) else 1
 
 
+def guard():
+    """Standing check behind INCIDENTS #14: no active tool may re-introduce a silent font fallback.
+
+    Two forbidden shapes, in tracked code under `tools/` (excluding `.venv` and `archive`, which are
+    deliberate history): a bare `ImageFont.load_default(`, which silently substitutes a face smaller than
+    the caller asked for, and a literal path to the DejaVu tree, which does not exist on this host and so
+    always fell through. Tracked files only, and the scan is bounded by `git ls-files`, because a
+    recursive walk of `tools/` here takes minutes on a 100k-file venv - a guard that never finishes is
+    not a guard.
+    """
+    import subprocess
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+    listed = subprocess.run(["git", "-C", root, "ls-files", "-z", "tools"],
+                            capture_output=True).stdout.split(b"\0")
+    forbidden = ("ImageFont.load_default(", "/usr/share/fonts/truetype/dejavu/")
+    skip = ("panel_font.py", "font_sweep.py")      # this file tests the fallback; the sweeper searches for it
+    hits = []
+    scanned = 0
+    for raw in listed:
+        rel = raw.decode("utf-8", "replace")
+        if not rel.endswith(".py") or "/.venv/" in rel or "/archive/" in rel:
+            continue
+        if os.path.basename(rel) in skip:
+            continue
+        path = os.path.join(root, rel)
+        if os.path.islink(path) or not os.path.isfile(path):
+            continue
+        scanned += 1
+        for num, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
+            if line.lstrip().startswith("#"):
+                continue
+            for pat in forbidden:
+                if pat in line:
+                    hits.append("%s:%d %s" % (rel, num, pat))
+    if hits:
+        print("font-guard: FAIL  %d silent-font-fallback site(s):" % len(hits))
+        for h in hits[:12]:
+            print("  -", h)
+        return 1
+    print("font-guard: PASS  %d tracked tool(s) scanned, no load_default fallback, no absent "
+          "DejaVu path" % scanned)
+    return 0
+
+
 def main():
     if "--selftest" in sys.argv:
         return selftest()
+    if "--guard" in sys.argv:
+        return guard()
     for name, f in zip(("title", "heading", "body", "mono"), fonts()):
         print("%-8s %-44s size %2d  space %.1f px"
               % (name, os.path.basename(f.path), f.size, f.getlength(" ")))
