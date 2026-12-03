@@ -103,6 +103,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 FISH = os.path.join(ROOT, 'images', 'fish')
 MANIFEST = os.path.join(ROOT, 'tools', 'fish-3d', 'fish_manifest.json')
+# The fleet snapshot every report-only instrument in this lane must read by default. TRACKED, so
+# anyone can reproduce the number; see load_fleet().
+PUBLISHED_JSON = os.path.join(HERE, 'eye_readability_probe.json')
 
 CELLS = 5            # turn2 contract (turn2_check.py G1)
 HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
@@ -241,6 +244,44 @@ FUSE_REL = 0.55        # a single dark cluster >= 55% of the head-row opaque
 EYE_BAND = (0.08, 0.62)   # search band, fraction of content height from top
                           # (eyes sit on the upper face; verified against the
                           # 22-species head-on contact montage 2026-11-28)
+
+
+def load_fleet(path=None, quiet=True):
+    """The fleet snapshot this lane's reports must read.
+
+    The default is PUBLISHED_JSON: the TRACKED file the fleet gate itself runs on. This exists
+    because eight instruments in this lane defaulted to tmp/eye4/fleet_ev.json - a scratch replay
+    which is not in git at all (so no other tree, worktree or person can reproduce the evidence the
+    hub is citing), and which on 2026-12-03 disagreed with the published record on 14 of 21
+    species' measured dots, the anthias FAIL/PASS flip included. That is how an instrument put a
+    superseded verdict in front of a human.
+
+    An explicit path is still honoured, because replaying a candidate is legitimate work, but the
+    source is named on stderr and its law block is verified, so superseded bytes cannot silently
+    become evidence again. A snapshot measured under different law constants than the code reporting
+    it is refused, exactly as the plain-language exhibit refuses one.
+    """
+    p = path or PUBLISHED_JSON
+    if not os.path.exists(p):
+        raise SystemExit("no fleet snapshot at %s - regenerate it: %s --fleet"
+                         % (p, os.path.relpath(__file__, ROOT)))
+    d = json.load(open(p))
+    law = d.get("law") or {}
+    drift = []
+    for key, want in (('ring_bg_max', RING_BG_MAX), ('upscale', UP), ('alpha_floor', ALPHA)):
+        if key not in law:
+            drift.append("%s absent (code says %s)" % (key, want))
+        elif abs(float(law[key]) - float(want)) > 1e-9:
+            drift.append("%s: snapshot %.3f vs code %.3f" % (key, law[key], want))
+    if drift:
+        raise SystemExit("%s was measured under a different law than the instrument reporting it "
+                         "(%s) - re-run: %s --fleet"
+                         % (p, "; ".join(drift), os.path.relpath(__file__, ROOT)))
+    if not quiet:
+        sys.stderr.write("SOURCE %s  generated %s  %d species  ring_bg_max %.2f\n"
+                         % (os.path.relpath(p, ROOT), d.get("generated"),
+                            len(d.get("species", {})), float(law["ring_bg_max"])))
+    return d
 
 
 def lum(rgb):

@@ -92,7 +92,7 @@ def audit(cell):
 
 
 def main():
-    fleet = json.load(open(os.path.join(ROOT, "tmp", "eye4", "fleet_ev.json")))["species"]
+    fleet = erp.load_fleet()["species"]
     out = ["SEARCH AUDIT - is there ANY anchor in the gate's own search space that satisfies"
            " arc >= %.2f?" % erp.ARC_MIN,
            "(positions also obey the gate's floors: core <= %.2f x head, containment >= %.2f, inside"

@@ -135,6 +135,16 @@ QUICK = [
     # INCIDENTS #14: no tool may draw verdict evidence with a silent font fallback again. Static scan of
     # tracked tools; the defect it guards cost a day of legible sign-off assets at exit code 0.
     ("font-guard", [PY, "tools/webgl/pilot/panel_font.py", "--guard"], 60),
+    # V-44 (2026-12-03): no fleet-evidence instrument may DEFAULT to a snapshot that is untracked. Static
+    # AST scan, so the docstrings naming the old scratch path stay legal. That default put a superseded
+    # verdict in front of the human: the replay was 14 of 21 species out of date and cited on a signed
+    # card as "run it yourself", and every check in the chain returned 0.
+    ("evidence-source-guard", [PY, "tools/webgl/pilot/evidence_source_guard.py", "--selftest"], 60),
+    ("evidence-source-scan", [PY, "tools/webgl/pilot/evidence_source_guard.py"], 120),
+    # V-44: the sheet the human actually reads. Ten planted-fake controls: a caption dragged into the
+    # media block, a value column past the canvas edge, a painted-out cross arm, a cross with an arm off
+    # the canvas, a transposed anchor coordinate, prose that ignores the verdict, and a stale snapshot.
+    ("exhibit-selftest", [PY, "tools/webgl/pilot/eye_anchor_plain_exhibit.py", "--selftest"], 120),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),

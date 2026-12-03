@@ -526,3 +526,48 @@
   and logged as INCIDENTS #15 along with the stale `dist/aquarium.zip` hazard in a shared tree. The
   behaviour counters captured from the live console (zero dashes, scares, weaves or cleaner visits against
   414 flips) became ticket **BEH-01**. Hub now carries two open numbered items: V-50 and V-51.
+
+## 2026-12-03 00:0x-01:3x — handoff (A duty, opencode): the exhibit that testified to a reversed verdict
+
+- **Duty:** slot A, this checkout, orchestrator/verifier. No art bytes moved, no deploy word used.
+- **Landed:** `ce6b881` and `e71040e`, plus this round's source sweep (uncommitted at the time of
+  writing, see below).
+- **The find, and it is an incident, not a bug.** The V-44 exhibit told the human the anthias was a
+  defect. The amended gate had cleared it hours earlier. The instrument that drew the sheet defaulted to
+  `tmp/eye4/fleet_ev.json`: scratch bytes, absent from git so no other tree can reproduce them, left
+  over from Dec 1 19:45 and superseded by the aim fix at Dec 2 21:29. Diffed against the tracked
+  published snapshot it disagrees on **14 of 21 species' measured dots**, anthias included. Two of
+  those eight instruments are named in the signed card under "HOW TO CHECK YOURSELF", so the command a
+  human is told to run reproduces the wrong answer at exit code 0.
+- **Also landed by looking at the render** (`ce6b881`): the legal-anchor report serialised best-anchor
+  positions as `[cy, cx]` while every other record in the lane is `[x, y]`. Measured on the puffer: the
+  real best legal anchor is x=356 y=148, on the body beside the published dot (417,151); the field said
+  `[148, 356]`, which is open water at the bottom-left of a 720x360 overlay, and that is where two
+  evidence sheets drew the marker. Counts were unaffected; only the drawn position moved. No exit code
+  ever noticed.
+- **Fixed at the root, not at the symptom:** one resolver, `erp.load_fleet()` + `PUBLISHED_JSON`, in
+  the module all eight instruments already import. Default is now the TRACKED snapshot, and a snapshot
+  whose `law` block differs from the code reporting it is refused. All eight (`eye4_digest`,
+  `eye_anchor_candidates`, `eye_anchor_exhibit`, `eye_anchor_selection_check`, `eye_four_defects`,
+  `eye_native_scale`, `eye_search_audit`, `eye_verdict_at_anchor`) now run **with no argument**, rc=0,
+  which is literally what the card tells a human to type.
+- `eye4_digest.py` was also carrying remembered numbers as prose. Measured against the tracked
+  snapshot, and all four were wrong or stale: fleet line "4 fail" (measured 3), bare-run "7 FAIL"
+  (measured 5), puffer "arc 0.34, both terms" (measured 0.365, which is ABOVE the 0.35 floor, failing
+  L2 alone), and the PASS controls named at 0.455/0.370 (measured green_chromis 0.364, achilles_tang
+  0.000). Every count in that report is now read from the snapshot, and `eye_verdict_at_anchor.py`
+  writes its own fidelity attestation into the JSON (17 replayed, max arc delta 0.0000, 0 segment
+  mismatches) so reports read it instead of memorising it.
+- **New standing gate, two stages:** `pilot/evidence_source_guard.py` — an AST scan (so the docstrings
+  naming the old scratch path stay legal) failing any fleet-evidence instrument whose default input is
+  untracked. Six controls, both planted crimes convicted, and the three shapes that are NOT the class
+  left alone: the fix, an explicit candidate replay, and card prose listing evidence paths. It scans 11
+  lane instruments clean. My first draft of it was over-broad and convicted a review-hub card for
+  naming its own evidence; that near-miss is now a selftest case.
+- **Fleet as measured now:** 21 species, 11 judged, 8 PASS, 3 FAIL (garibaldi, mandarin, puffer), 3
+  no-face, 6 out-of-range, 1 law-gap. Anchor search would clear 1 of the 4 candidates (anthias); the
+  other 3 stay FAIL at every anchor the law admits, so they are art questions.
+- **Needs a human:** V-50, V-51 and the V-46 on-screen witness, unchanged from last duty. The V-44
+  card's live pointers (a dangling `md5 22192b3b…` and the "0.5 to 2.8 pixels across" line, which
+  quotes the radius column as a diameter: measured diameters are 1.00-2.33 native px over 17 species)
+  get a dated correction this round; the signed verdict stays as history.

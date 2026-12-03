@@ -9,7 +9,9 @@ touched: a verdict measured on the wrong pixels is not a verdict on the fish
 (FISH-ART-10 E1: a single-species-calibrated detector is not a fleet gate).
 
 Numbers come from the authoritative --fleet snapshot, never re-derived here.
-Usage: .venv/bin/python tools/webgl/pilot/eye_four_defects.py [fleet_ev.json]
+Usage: .venv/bin/python tools/webgl/pilot/eye_four_defects.py
+       (a PATH argument replays a deliberate candidate; with no argument this reads the TRACKED
+       published snapshot, tools/webgl/pilot/eye_readability_probe.json)
 """
 import importlib.util
 import json
@@ -28,8 +30,8 @@ _spec.loader.exec_module(erp)
 
 
 def main():
-    js = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tmp", "eye4", "fleet_ev.json")
-    sp = json.load(open(js))["species"]
+    js = sys.argv[1] if len(sys.argv) > 1 else None      # None = the tracked published snapshot
+    sp = erp.load_fleet(js)["species"]
     os.makedirs(OUT_DIR, exist_ok=True)
     raw = os.path.join(OUT_DIR, "probe_overlays")
     os.makedirs(raw, exist_ok=True)

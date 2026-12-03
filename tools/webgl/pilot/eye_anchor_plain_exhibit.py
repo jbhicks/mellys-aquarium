@@ -149,25 +149,13 @@ def load_probe():
     printing a superseded verdict, and put it in front of a human. `law` in the snapshot is the
     probe's own record of the constants it measured with, so comparing it to the module's current
     values turns "is this evidence current?" into a measured fact rather than a memory.
+
+    It defers to erp.load_fleet rather than re-implementing that comparison: this file used to carry
+    its own copy of the same three-constant check, which is exactly how two instruments end up
+    disagreeing about what "current" means when a law constant moves.
     """
     erp = probe_module()
-    if not os.path.exists(PUBLISHED):
-        sys.exit("missing %s - the tracked fleet snapshot. Regenerate: eye_readability_probe.py --fleet"
-                 % PUBLISHED)
-    d = json.load(open(PUBLISHED))
-    law = d.get("law") or {}
-    drift = []
-    for json_key, attr in (("ring_bg_max", "RING_BG_MAX"), ("upscale", "UP"), ("alpha_floor", "ALPHA")):
-        want = getattr(erp, attr)
-        if json_key not in law:
-            drift.append("%s absent from the snapshot (code says %s)" % (json_key, want))
-        elif abs(float(law[json_key]) - float(want)) > 1e-9:
-            drift.append("%s: snapshot %.3f vs code %.3f" % (json_key, law[json_key], want))
-    if drift:
-        sys.exit("stale snapshot: %s\n%s was measured under different law than the code drawing this "
-                 "sheet. Re-run: .venv/bin/python tools/webgl/pilot/eye_readability_probe.py --fleet"
-                 % ("; ".join(drift), PUBLISHED))
-    return erp, d
+    return erp, erp.load_fleet(PUBLISHED)
 
 
 def state_of(verdict, n_legal, n_pass):

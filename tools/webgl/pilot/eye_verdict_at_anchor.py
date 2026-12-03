@@ -95,8 +95,8 @@ def full_law(L, M, cy, cx, r, Hm):
 
 
 def main():
-    js = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tmp", "eye4", "fleet_ev.json")
-    sp = json.load(open(js))["species"]
+    js = sys.argv[1] if len(sys.argv) > 1 else None      # None = the tracked published snapshot
+    sp = erp.load_fleet(js)["species"]
     global sp_index, integ_bg
     sp_index = sp
     ip = os.path.join(ROOT, "tools", "webgl", "shots", "EYE4", "anchor_integrity.json")
@@ -155,7 +155,15 @@ def main():
     open(p, "w").write("\n".join(out) + "\n")
     print("\n".join(out))
     print("\nwrote", p)
-    json.dump({"floor": floor, "species": {k: res[k] for k in res}},
+    # The fidelity numbers go in the JSON, not only on stdout: eye4_digest used to MEMORISE them
+    # ("max delta 0.000, 17 species"), and a remembered measurement is a stale one the moment the
+    # snapshot moves. Any report may now read the attestation from the bytes it is already loading.
+    json.dump({"floor": floor,
+               "fidelity": {"n_replayed": len(rows),
+                            "max_arc_delta": round(max(abs(x[3]["arc"] - x[2]["arc"]) for x in rows), 4),
+                            "n_segment_mismatches": len(bad),
+                            "source_snapshot": os.path.relpath(js or erp.PUBLISHED_JSON, ROOT)},
+               "species": {k: res[k] for k in res}},
               open(os.path.join(ROOT, "tools", "webgl", "shots", "EYE4",
                                 "full_law_at_anchor.json"), "w"), indent=1)
 
@@ -232,6 +240,12 @@ def alt_anchor_report(rows, floor):
                        "anchor selection would NOT clear this species"
                        % (len(got), max(z[6]["n_segments"] for z in scored)))
         res[stem] = {"n_legal": len(got), "n_pass": npass,
+                     # The published anchor's own replay, in the JSON as well as the text report, so a
+                     # downstream report can say WHICH term fails today instead of quoting a sentence
+                     # written when a different anchor was in force (the digest said "arc 0.34, both
+                     # terms"; after the aim fix the puffer measures arc 0.365 and fails L2 alone).
+                     "published": {"arc": rep["arc"], "segs": rep["n_segments"], "l1": rep["l1"],
+                                   "l2": rep["l2"], "verdict": rep["verdict"]},
                      # pos is [x, y], the convention every other record in this lane uses (disc.pos,
                      # alt_pos). This used to emit [cy, cx]: legal_anchors yields (r, cy, cx, ...) and
                      # the tuple was unpacked in place, so the two were silently swapped. Caught by

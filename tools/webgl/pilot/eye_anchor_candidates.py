@@ -81,7 +81,7 @@ def candidates(L, M, Hm, cw, ch):
 
 
 def main():
-    fleet = json.load(open(os.path.join(ROOT, "tmp", "eye4", "fleet_ev.json")))["species"]
+    fleet = erp.load_fleet()["species"]
     lines = ["INTERIOR PUPIL CANDIDATES vs THE GATE'S ANCHOR (law scored with the gate's own"
              " functions)",
              "L1 floor: arc >= %.2f, ring/head >= %.2f, ring/disc >= %.1f"

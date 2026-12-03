@@ -34,8 +34,7 @@ _spec = importlib.util.spec_from_file_location("erp", os.path.join(HERE, "eye_re
 erp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(erp)
 
-FLEET_JSON = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    ROOT, "tmp", "eye4", "fleet_ev.json")
+FLEET_JSON = sys.argv[1] if len(sys.argv) > 1 else None   # None = the tracked published snapshot
 
 
 def best_law_anchor(cell):
@@ -90,7 +89,7 @@ def best_law_anchor(cell):
 
 
 def main():
-    d = json.load(open(FLEET_JSON))
+    d = erp.load_fleet(FLEET_JSON)
     sp = d["species"]
     integ = {x["stem"]: x for x in json.load(open(os.path.join(
         ROOT, "tools", "webgl", "shots", "EYE4", "anchor_integrity.json")))}

@@ -32,10 +32,10 @@ _spec.loader.exec_module(erp)
 
 
 def main():
-    js = sys.argv[1] if len(sys.argv) > 1 else "tmp/eye4/fleet_ev.json"
+    js = sys.argv[1] if len(sys.argv) > 1 else None      # None = the tracked published snapshot
     out_dir = os.path.join(ROOT, "tools", "webgl", "shots", "EYE4")
     os.makedirs(out_dir, exist_ok=True)
-    sp = json.load(open(js))["species"]
+    sp = erp.load_fleet(js)["species"]
     integ = {}
     ip = os.path.join(out_dir, "anchor_integrity.json")
     if os.path.exists(ip):

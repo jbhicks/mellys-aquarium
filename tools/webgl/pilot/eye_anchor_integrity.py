@@ -20,7 +20,9 @@ upscale, same alpha floor, same ring/arc functions - no re-implementation):
                passes the ring/arc law that the chosen anchor fails, the gate picked
                wrong - that is the finding, in the gate's own units.
 
-Usage: .venv/bin/python tools/webgl/pilot/eye_anchor_integrity.py [--json tmp/eye4/fleet_ev.json]
+Usage: .venv/bin/python tools/webgl/pilot/eye_anchor_integrity.py
+       (--json PATH replays a deliberate candidate; with no argument this reads the TRACKED
+       published snapshot, tools/webgl/pilot/eye_readability_probe.json)
 """
 import argparse
 import importlib.util
