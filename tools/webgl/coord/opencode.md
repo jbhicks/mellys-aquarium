@@ -469,3 +469,20 @@
 - MS-03 dispatched: V-31's "day-phase covered arithmetically, not by a frame"
   limitation closed with real day frames via the dayCycleDebug forceHour pin
   (mechanism + required kit-line assertions pre-solved in the brief).
+
+## 2026-12-02 11:4x — handoff (A duty, opencode): six verdicts recorded, four lanes now moving
+
+- **Received:** the human answered VERIFY-44..49 in a queue walk. All six are written into
+  `docs/APPROVALS.md` (rows 51 struck, 52-56 added — V-45..V-49 had **no rows at all**, which is the
+  same record gap as the incident), into the hub cards as signed verdicts, and into
+  `docs/DECISION-LOG.md`. Committed in this round, per the "not recorded until committed" law.
+- **Words given:** fix the checker's aim then count the work (V-44); bump to 46 then deploy to
+  `.158` (V-45); accept sim evidence and witness on the device (V-46); keep budgeting the Store
+  route (V-47); keep the merge, review forward (V-48); all three coordination fixes (V-49).
+- **This slot's own finding:** `handoff_check.py --since 2026-11-29` convicts **2026-12-02, 15
+  commits, no journal line** — that is me, not B. This entry is the line.
+- **Next, in order:** (1) V-45 build 46 + deploy gates + `.158` witness; (2) V-47 headroom gate in
+  `package.py`; (3) V-49 board refresh and the merged-branch delete; (4) V-44 `ADJ_HEAD_ON` aim fix
+  and fleet re-measure. No art promotion without a separate word.
+- **Needs a human:** the on-panel verdict for V-46 (or a word to use captured frames instead), a
+  deploy word for any device other than `.158`, and the promotion word after the re-measure.

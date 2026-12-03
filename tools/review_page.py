@@ -242,7 +242,11 @@ CURATED = [
      "HOW TO CHECK YOURSELF: `.venv/bin/python tools/check_all.py --deploy` rebuilds the zip "
      "and refuses on any red, and `.venv/bin/python tools/package.py --selftest-deterministic` "
      "re-packs it twice.\n\n"
-     "YOUR CALL: reply 'deploy 45 now' / 'bump to 46, then deploy' / 'hold'.",
+     "YOUR CALL: reply 'deploy 45 now' / 'bump to 46, then deploy' / 'hold'.\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 "
+     "to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then "
+     "load 192.168.1.158 and witness it. That is the deploy word for that device only. "
+     "VERIFY-45 CLOSED.",
      "shots/MERGE-46/panel-deploy-identity.png shots/MERGE-46/identities.txt shots/MERGE-46/device-facts.txt "
      "shots/MERGE-46/deploy-gate-merged.txt",
      "tools/deploy_roku.py, tools/check_all.py, dist/aquarium.zip, manifest"),
@@ -274,7 +278,12 @@ CURATED = [
      "--selftest`. The full literal capture of all twelve stages is "
      "`merge-witness-digest.txt`.\n\n"
      "YOUR CALL: reply 'accept the sim, witness on the device' / 'build motion filmstrips "
-     "first' / 'device capture only'.",
+     "first' / 'device capture only'.\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): SIM EVIDENCE ACCEPTED, WITNESS ON THE DEVICE. "
+     "The law suites and their negative controls stand as proof of behaviour. The visual "
+     "verdict is taken on the deployed Roku: a banked turn must read as banking, plant sway "
+     "must not strobe at the runtime frame rate, and the reef-base pockets must read on a real "
+     "panel. The frames come back here. VERIFY-46 CLOSED.",
      "shots/MERGE-46/merge-witness-digest.txt shots/GAIT/fleet_gait_master.gif "
      "shots/GAIT/gait_digest.txt",
      "tools/sim/fish_motion_laws.py, tools/sim/environment_laws.py, "
@@ -302,7 +311,11 @@ CURATED = [
      "byte count, the ceiling and the determinism result on one line. `git log --oneline -3 -- "
      "images/fish` shows what grew.\n\n"
      "YOUR CALL: reply 'keep budgeting the Store route' / 'spend the margin now on a smaller "
-     "starter set' / 'park the Store arc'.",
+     "starter set' / 'park the Store arc'.\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): KEEP BUDGETING THE STORE ROUTE. The 3.9 MB route "
+     "stays. Headroom becomes a standing number printed and checked every build, and the next "
+     "lossless asset is priced before it is made instead of after. Nothing is cut today. "
+     "VERIFY-47 CLOSED.",
      "shots/MERGE-46/panel-store-headroom.png shots/MERGE-46/identities.txt shots/MERGE-46/merge-witness-digest.txt",
      "tools/package.py, tools/webgl/pilot/manifest_check.py, "
      "docs/stories/release-readiness.md"),
@@ -332,7 +345,12 @@ CURATED = [
      "46df0f2..97ef397`. To see the blast radius without committing, run `git revert -m 1 "
      "--no-commit 97ef397` and look at `git status`. `git log --oneline 46df0f2..97ef397`. To "
      "see the blast radius without committing: `git revert -m 1 --no-commit 97ef397`.\n\n"
-     "YOUR CALL: reply 'keep the merge' / 'revert until reviewed'.",
+     "YOUR CALL: reply 'keep the merge' / 'revert until reviewed'.\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): KEEP THE MERGE. No revert. The batch is reviewed "
+     "forward, lane by lane, starting with the 8 runtime `.brs` files, and anything found "
+     "wrong is fixed forward as its own ticket. Publishing on gate evidence stands for a batch "
+     "that touches no art and no studio code, which is what the gates can actually attest. "
+     "VERIFY-48 CLOSED.",
      "shots/MERGE-46/panel-merge-authority.png shots/MERGE-46/merge-witness-digest.txt shots/MERGE-46/deploy-gate-merged.txt",
      "tools/webgl/coord/BOARD.md, tools/webgl/coord/B-antigravity.md, tools/check_all.py"),
     ("coord-hygiene-49",
@@ -357,7 +375,13 @@ CURATED = [
      "HOW TO CHECK YOURSELF: the measured table is `coord-facts.txt`, and `git log -1 "
      "--format='%h %ad' live/B` plus `git branch -r` show the same thing straight from git.\n\n"
      "YOUR CALL: reply 'journal rule: no batch lands without a handoff line' / 'delete the "
-     "merged branch and update the board' / 'resolve slot C'",
+     "merged branch and update the board' / 'resolve slot C'\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): ALL THREE. Add a journal rule so a batch with no "
+     "section 6 handoff line cannot land. Refresh the stale `live/B` pointer and delete the "
+     "merged `swarm/backlog-blitz` branch. Resolve slot C from measured facts. Corrected "
+     "during execution: no `C-gemini` commit has landed since `5859eca` on 2026-11-28, so this "
+     "card's 'commits keep landing' overstated the drift, and the honest state is that C has "
+     "been quiet for four days. VERIFY-49 CLOSED.",
      "shots/MERGE-46/panel-coord-facts.png shots/MERGE-46/coord-facts.txt",
      "tools/webgl/coord/README.md, tools/webgl/coord/BOARD.md, "
      "tools/webgl/coord/INCIDENTS.md"),
@@ -494,7 +518,14 @@ CURATED = [
      "for each of the four. `anchor_vs_law.png` is the older sheet with the same rings at true "
      "scale.\n\n"
      "YOUR CALL: reply 'fix the checker's aim' / 'paint the eyes' / 're-examine the law at "
-     "this scale' / 'narrow to the two with no legal spot'.",
+     "this scale' / 'narrow to the two with no legal spot'.\n\n"
+     "VERDICT 2026-12-02 (human, queue walk): FIX THE CHECKER'S AIM, THEN COUNT THE WORK. "
+     "Change how the head-on checker is allowed to choose its dot, so a halo sitting mostly on "
+     "open water is not legal, the way the passing anchors already are. Then re-measure the "
+     "whole fleet and report the true size of the art lane. No art is edited before that "
+     "re-measure, and the four current art tickets are not treated as measured truth. "
+     "Hand-picked anchors stay retired, so the fix goes through the `ADJ_HEAD_ON` mechanism. "
+     "VERIFY-44 CLOSED.",
      "shots/EYE4/anchor_plain_exhibit.png shots/EYE4/anchor_vs_law.png "
      "shots/EYE4/anchor_candidates.png shots/EYE4/anchor_exhibit.png "
      "shots/EYE4/four_defects.png shots/EYE4/eye4_digest.txt shots/EYE4/full_law_at_anchor.txt "
@@ -1032,7 +1063,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-45", "card": "deploy-identity-45", "status": "open",
+    {"vid": "V-45", "card": "deploy-identity-45", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then load 192.168.1.158 and witness it. That is the deploy word for that device only. VERIFY-45 CLOSED.",
      "title": "Deploy 45 as-is or re-label 46 first: the staged zip is b3422c4e (0.25.45) and "
       "contains B's merged 8-file runtime batch, not the 5ed73bc5 bytes you last gated; "
       "defaults byte-identical, suite 38/0 deploy + 47/0 full, living-room .158 is "
@@ -1043,7 +1075,8 @@ VERIFY = [
       "password on file -> deploy 45 now / bump to 46 then deploy / hold",
      "unblocks": ["v0.25.4x on the device (recorded on TV is still 43)", "the eye lane's next witness (needs the device for on-screen reading)"],
      "stories": ["ROKU-01", "REL-01"]},
-    {"vid": "V-46", "card": "merge-motion-witness-46", "status": "open",
+    {"vid": "V-46", "card": "merge-motion-witness-46", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): SIM EVIDENCE ACCEPTED, WITNESS ON THE DEVICE. The law suites and their negative controls stand as proof of behaviour. The visual verdict is taken on the deployed Roku: a banked turn must read as banking, plant sway must not strobe at the runtime frame rate, and the reef-base pockets must read on a real panel. The frames come back here. VERIFY-46 CLOSED.",
      "title": "Slot B's motion + reef lanes are sim-proven and visually unwitnessed (0 image "
       "artifacts in 5,750 lines) - what proof before the TV: law suites, or frames/loops "
       "first?",
@@ -1055,7 +1088,8 @@ VERIFY = [
       "only",
      "unblocks": ["shipping the behaviour-driven turn arcs at all", "whether the fleet legend law must extend to runtime motion, not just sheet art"],
      "stories": ["FISH-MOVE-02", "FISH-MOVE-03", "FISH-MOVE-07", "FISH-MOVE-08", "REEF-08", "REEF-06e"]},
-    {"vid": "V-47", "card": "store-headroom-47", "status": "open",
+    {"vid": "V-47", "card": "store-headroom-47", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): KEEP BUDGETING THE STORE ROUTE. The 3.9 MB route stays. Headroom becomes a standing number printed and checked every build, and the next lossless asset is priced before it is made instead of after. Nothing is cut today. VERIFY-47 CLOSED.",
      "title": "Store archive grew +190,366 B since B measured it (3.58 MB vs 3.39 MB) against a hard "
       "3,900,000 B ceiling - 308 KiB left: keep budgeting the Store route or defer it",
      "short": "Roku's cert ceiling is 3.90 MB and headroom halved in a day of ordinary work (494 KiB "
@@ -1064,7 +1098,8 @@ VERIFY = [
       "Store arc and keep the sideload channel as the product",
      "unblocks": ["whether new art must be Store-budgeted from here on", "REL-03/05/06/07 sequencing (B's own listed next steps)"],
      "stories": ["REL-02", "LIB-01", "LIB-02"]},
-    {"vid": "V-48", "card": "merge-authority-48", "status": "open",
+    {"vid": "V-48", "card": "merge-authority-48", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): KEEP THE MERGE. No revert. The batch is reviewed forward, lane by lane, starting with the 8 runtime `.brs` files, and anything found wrong is fixed forward as its own ticket. Publishing on gate evidence stands for a batch that touches no art and no studio code, which is what the gates can actually attest. VERIFY-48 CLOSED.",
      "title": "I merged and published slot B's 5,750-line batch on green gates without reading it - "
       "keep the merge (review forward) or unwind it until reviewed?",
      "short": "Merge 97ef397 is pushed: full suite 47/0, deploy gate 38/0, zero conflicts, 0 art and "
@@ -1074,7 +1109,8 @@ VERIFY = [
       "need",
      "unblocks": ["whether main means reviewed or merely green", "the next big batch's landing rule (review-before-merge vs witness-before-merge)"],
      "stories": ["REL-01"]},
-    {"vid": "V-49", "card": "coord-hygiene-49", "status": "open",
+    {"vid": "V-49", "card": "coord-hygiene-49", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): ALL THREE. Add a journal rule so a batch with no section 6 handoff line cannot land. Refresh the stale `live/B` pointer and delete the merged `swarm/backlog-blitz` branch. Resolve slot C from measured facts. Corrected during execution: no `C-gemini` commit has landed since `5859eca` on 2026-11-28, so this card's 'commits keep landing' overstated the drift, and the honest state is that C has been quiet for four days. VERIFY-49 CLOSED.",
      "title": "Coordination hygiene: the 5,750-line batch has no journal entry, live/B is stale, the "
       "merged swarm branch still exists, and slot C is still unmapped",
      "short": "Your question was answerable only from chat, not from the repo: B's journal stops at "
@@ -1092,7 +1128,8 @@ VERIFY = [
       "fails BOTH terms so no gate fix clears it; garibaldi and mandarin have ZERO legal anchors; "
       "and every head-on eye is a 0.5-2.8 native-px structure measured at UP=6 by duplication "
       "\u2014 fix the gate's aim then work the true three / paint the eyes / re-examine the law at "
-      "this scale / narrow to the two zeros", "card": "eye-anchor-44", "status": "open",
+      "this scale / narrow to the two zeros", "card": "eye-anchor-44", "status": "signed",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): FIX THE CHECKER'S AIM, THEN COUNT THE WORK. Change how the head-on checker is allowed to choose its dot, so a halo sitting mostly on open water is not legal, the way the passing anchors already are. Then re-measure the whole fleet and report the true size of the art lane. No art is edited before that re-measure, and the four current art tickets are not treated as measured truth. Hand-picked anchors stay retired, so the fix goes through the `ADJ_HEAD_ON` mechanism. VERIFY-44 CLOSED.",
       "unblocks": ["the eye-art lane's real size: 1 gate artefact, 1 double fault, 2 no-eye-mark "
                    "species, not 4 art tickets",
                    "whether the fleet eye number is citable at all for FISH-ART-08/10"],

@@ -1,8 +1,7 @@
-# Multi-agent protocol v2.2 — 2026-11-27
-(v2.1: §2 asset bootstrap — INCIDENTS #6; v2.2: Linux machine move +
-integration branch folded into `main` + live port map — INCIDENTS #8. Claims
-on BOARD cover the whole repo, not just `tools/webgl/` — runtime/art/docs lanes
-claim there too.)
+# Multi-agent protocol v2.3 — 2026-12-02
+(v2.2: Linux machine move + integration branch folded into `main` + live port map — INCIDENTS #8;
+v2.3: §6 handoff line is a merge gate — INCIDENTS #11. Claims on BOARD cover the whole
+repo, not just `tools/webgl/` — runtime/art/docs lanes claim there too.)
 
 Every rule below is traceable to a dated entry in [INCIDENTS.md](INCIDENTS.md).
 When something here doesn't match reality, reality wins: log the incident, fix
@@ -110,6 +109,23 @@ Write only in `coord/<slot>.md` (append-only; TEMPLATE.md to start). To hand
 work over: finish or stash-forward your lane, append a handoff line in your
 journal naming who/what/next, swap the DUTY row in BOARD. Nobody edits your
 journal; you edit theirs never — add your note in yours ("re: kilo, …").
+
+**The handoff line is a merge gate, not a courtesy (v2.3, INCIDENTS #11).** A
+day that lands commits on `main` with no dated journal line anywhere in `coord/`
+is not mergeable: the duty holder sends the batch back for the line instead of
+merging it. Run the check before you integrate, and it must be green:
+
+```
+python tools/webgl/coord/handoff_check.py --range <base>..HEAD --selftest
+```
+
+Why a script and not prose: the 2026-12-02 batch landed +5,750 lines while B's
+journal's last entry read 06:08, and the repo could not answer "is further work
+gated by human review?" without reading a chat transcript. Git cannot attribute
+a commit to a slot (subjects carry story ids, every commit has the same author),
+which is exactly why the journal is the gate. If you integrate a foreign batch
+that has no entry, write the `re: <slot>` line in your own journal — do not
+edit theirs.
 
 ## 7. Branch policy
 

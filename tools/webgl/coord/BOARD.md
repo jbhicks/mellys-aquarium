@@ -21,13 +21,22 @@ is the integration branch (`feat/webgl-live` merged + deleted).
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
-**Slot C drift — UNRESOLVED (2026-11-27 record, not a re-mapping).** The row
-above still maps C to the retired Windows canonical tree (INCIDENTS #8 v2.2
-re-based the protocol to this Linux host), yet C-gemini commits keep landing on
-`main` from an unrecorded host/checkout (`08554ee`, `f313eb4`, `bdb7035`…). No
-slot C journal entry records the new location. Logged as drift, not solved: the
-duty-holder and C-gemini must re-agree the mapping per README §4 — nobody invent
-one here.
+**Slot C — RESOLVED AS DORMANT (2026-12-02, human word on VERIFY-49, measured same round).** The
+row above still maps C to the retired Windows canonical tree, which is wrong in a different way
+than the 2026-11-27 note said. Measured: the last `C-gemini` commit is `5859eca` at 2026-11-28
+01:17, and C's own journal ends 2026-11-28 08:52. Four days of silence, not drift. So C is marked
+**dormant since 2026-11-28**, its `main` writes are historical, and the mapping stays un-re-agreed
+per §4 — nobody invents one. A returning C reclaims the letter by writing a DUTY/row entry naming
+its host, worktree path and page port (8102) **before** its first commit; commits from an unmapped
+host get their lane re-queued rather than merged.
+
+**Corrected 2026-12-02:** the 2026-11-27 note (and my own VERIFY-49 card) said C-gemini commits
+"keep landing on `main`". They do not. The claim was stale, and repeating it into a sign-off asset
+is the incident, not the drift.
+
+**Branch state (2026-12-02, human word on VERIFY-49).** `swarm/backlog-blitz` was merged into `main`
+in `9490ec4` and deleted locally; it was never published, so no remote branch was touched.
+`live/B` was fast-forwarded to the merged tip, which had superseded it since 2026-12-01.
 
 ## Duty census — 2026-12-02 (A duty, measured, and it corrected the board)
 

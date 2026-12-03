@@ -7504,3 +7504,57 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   and the hub card's links were repointed and re-proven against the served page.
 - **Still true:** no art touched, nothing promoted; the deploy and the clerk lane remain
   human-blocked.
+
+## 2026-12-02 — the queue walk: six verdicts recorded, after the cards themselves failed first
+
+- **Why this entry starts with a defect.** The walk was going to stall on card V-44. The reviewer
+  looked at four eye-law evidence sheets and answered honestly: "are the circles supposed to be
+  showing where the eyes are supposed to be? I don't understand what I'm being told here." That is a
+  fault in the assets, not in the reviewer. Measured: the six open cards scored Flesch-Kincaid grade
+  **10.2–24.5**, reading ease 26.9–54.4, 11–60 words per sentence, longest **200 words**. Postgraduate
+  prose, asked of a person deciding whether to repaint four fish. The rewrite landed in `a24891c`
+  under a new standard (`docs/SIGNOFF-ASSETS.md`) and a new `review_page --check` audit; the six now
+  score **grade 4.9–7.0**, 12–15 words per sentence. `validate_preservation.py` confirms the facts
+  survived each rewrite (52/53, 25/25, 12/12, 26/26, 16/16, 18/18).
+- **V-44, the eye check: FIX THE CHECKER'S AIM, THEN COUNT THE WORK.** The replay measured that all
+  four failing dots sit **0.67–0.76 radii from the silhouette edge**, while the seven human-cleared
+  PASS anchors sit a median **4.3 radii** deep. So the failing checks were each taken half off the
+  fish. The fix goes through `ADJ_HEAD_ON`-style cell legality, not a per-species truth table, and
+  not through hand-picked anchors, which stay retired under the E2c/E2d ruling. **No art byte is
+  touched before the fleet is re-measured**, and the four existing art tickets are not counted as
+  measured truth until then. The honest limit on the fix: two of the seven cleared anchors also carry
+  about a third of their halo off the fish and still pass, so distance from the edge cannot be the
+  whole rule.
+- **V-45: BUMP TO 46, THEN DEPLOY.** The staged zip carried the label 45 over bytes that are not the
+  45 bytes the human last gated (`b3422c4e…` against `5ed73bc5…`, +820/-135 across 8 runtime `.brs`).
+  Re-labelling is cheaper than a stale label, and a label is a claim about bytes. This is the deploy
+  word for `192.168.1.158` only.
+- **V-46: SIM EVIDENCE ACCEPTED, WITNESS ON THE DEVICE.** Turns, pitch, grazing, weaving, per-item
+  plant sway and the reef-base dark pockets shipped with **zero image artifacts in 5,750 lines**. The
+  law suites are accepted as proof of behaviour because each carries named negative controls that
+  convict a planted fault. They are not accepted as proof of how it *looks*: a still cannot show
+  motion, and this lane had neither a still nor a loop. The visual verdict moves to the deployed Roku.
+- **V-47: KEEP BUDGETING THE STORE ROUTE.** `3,584,335 B` against the certification ceiling
+  `STORE_MAX_BYTES = 3_900_000` leaves **308 KiB**, down from 494 KiB in about a day of ordinary work.
+  Nothing is red, so the decision was about a trajectory. The route stays and the number becomes a
+  gate that prints and fails, so the next lossless asset is priced before it is made instead of
+  after.
+- **V-48: KEEP THE MERGE.** Slot B's batch went public on gate evidence before review: full suite 47/0,
+  deploy gate 38/0, zero art files, zero studio `.js`, viewer defaults byte-identical. The ruling is
+  that publishing on gate evidence is acceptable **for a batch that changes no art and no studio
+  code**, which is exactly the range those gates can attest. Anything else still needs a look first.
+  No revert; the review moves forward lane by lane and defects become tickets.
+- **V-49: ALL THREE, plus a correction against myself.** The journal rule becomes a merge gate
+  (`coord/README.md` §6), the stale `live/B` pointer is refreshed and the merged
+  `swarm/backlog-blitz` branch is deleted, and slot C is resolved from measurement. The correction:
+  that card asserted C-gemini "commits keep landing on main from an unrecorded host". Measured again
+  before acting, the last `C-gemini` commit is `5859eca` at 2026-11-28 01:17 and C's last journal
+  entry is 2026-11-28 08:52. Slot C is **dormant, not drifting**. I had repeated a stale claim into a
+  sign-off asset, which is the same class of error as a marker drawn in the header: the instrument
+  said one thing and the card said another.
+- **One number corrected on the card too.** The V-44 card quoted 48% background-in-ring from an
+  ad-hoc annulus I had drawn for the exhibit. The published instrument's value is **53%**
+  (`bg_in_ring` 0.528 in `anchor_integrity.txt`). The definition is the argument, so the citable
+  instrument's number is the one a verdict rests on.
+- **Not in this round.** No art promotion, no deploy yet (V-45's deploy is the next step), and no
+  gate thresholds lowered. The four art tickets stay open as *unconfirmed* until the re-measure.

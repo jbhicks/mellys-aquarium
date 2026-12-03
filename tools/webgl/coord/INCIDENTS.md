@@ -139,3 +139,25 @@ hits friction without adding an entry here has let the strategy rot.
   committed before the round that received the word ends. A session that finds a dirty verdict signature it
   did not author must check `docs/APPROVALS.md` history and the journal for the queue-walk record **before**
   restoring — and if the word is recent and unverified, leave it dirty and ask, rather than revert.
+
+## 2026-12-02 — a batch landed while the record said the lane was idle
+
+11. **Five thousand lines with no handoff line.** Between 07:23 and 07:52 the swarm batch hit
+    `main`: 6 commits, **+5,750/-446**, merged as `9490ec4` and pushed as `97ef397`. The only
+    journal covering that lane, `B-antigravity.md`, ends at **06:08** with handoff state
+    "in progress" and `blocked_by: none`. Measured with `handoff_check.py --range 46df0f2..97ef397`.
+    The human then asked a question the repo could not answer — "is all further work gated by
+    human review?" — and the honest answer was that only a chat transcript knew. Two more findings
+    from the same inspection: `live/B` had been stale since 2026-12-01, superseded by the branch it
+    was merged from; and VERIFY-45..49 existed **only** as hub items, with no `docs/APPROVALS.md`
+    rows at all, so the human-decision list had silently stopped being the record.
+    → §6 v2.3: the handoff line is a merge gate, checked by `handoff_check.py` before integrating.
+    The check is per day, and that limit is logged in the tool: one slot's line clears another
+    slot's silent batch, because git cannot attribute a commit to a slot at all (subjects carry
+    story ids, and every commit shares one author). A duty holder who sees a foreign batch with no
+    entry writes the `re: <slot>` note in their own journal; nobody edits another's.
+12. **A stale claim repeated into a sign-off asset.** My own VERIFY-49 card asserted C-gemini
+    commits "keep landing on `main`". Re-measured before acting: the last one is `5859eca`,
+    2026-11-28 01:17, four days dead. The word on the street was true when the board wrote it and
+    false when I copied it forward. → the correction goes on the card, in the log, and here, not
+    silently in a rewrite.
