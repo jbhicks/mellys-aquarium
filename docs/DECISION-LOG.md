@@ -7606,3 +7606,66 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Not taken in this round:** no art promotion, no build-47 deploy, no gate threshold lowered. The
   V-44 exhibit is *known stale* (it still prints anthias FAIL and its caption overprints a value
   column) and is ticketed on the board rather than re-shipped as fresh evidence.
+  *Superseded 2026-12-03:* the staleness was not the sheet's fault and the exhibit is now regenerated
+  from tracked bytes on every run. The instrument had been defaulting to an untracked scratch replay;
+  see the 2026-12-03 entry. The caption overprint is gated. This bullet is kept as what was known
+  when the entry was written.
+
+## 2026-12-03 — one defect, three copies: a stale default, a stale sentence, a stale font
+
+- **The find, and it was an incident rather than a bug.** The V-44 exhibit told the human the anthias
+  was a defect hours after the amended gate cleared it. The instrument that drew it had defaulted to
+  `tmp/eye4/fleet_ev.json`: scratch bytes, absent from git so no other tree can reproduce them, left
+  over from 2026-12-01 19:45 and superseded by `e587b1e` at 21:29. Diffed against the tracked
+  published snapshot it disagrees on **14 of 21 species' measured dots**. Eight tracked instruments
+  carried that default and two are named on the signed card under "HOW TO CHECK YOURSELF", so the
+  command a human is told to run reproduced the wrong answer at exit code 0.
+- **Fixed at the root, the pattern that ended the font-fallback class.** One resolver,
+  `erp.load_fleet()` / `PUBLISHED_JSON`, in the module the lane already imports: the default is the
+  TRACKED snapshot, an explicit path is still honoured for candidate replay, and a snapshot whose
+  `law` block differs from the code reporting it is refused. All ten lane instruments now run with no
+  argument at rc=0, which is literally what the card tells a human to type.
+  `pilot/evidence_source_guard.py` is the standing gate: an AST scan (so the docstrings naming the old
+  scratch path stay legal) failing any fleet-evidence instrument whose default input is untracked, with
+  six planted-fake controls and two suite stages. My first draft of that guard was over-broad and
+  convicted a review-hub *card* for listing its own evidence paths; that near-miss is now a control.
+- **A remembered number is the same defect as a stale byte, twice over.** `eye4_digest.py` carried
+  four claims that measured wrong against the tracked snapshot: fleet line "4 fail" (measured 3),
+  bare-run "7 FAIL" (re-measured 5), puffer "arc 0.34, both terms" (measured 0.365, which is ABOVE the
+  0.35 floor, failing L2 alone), and PASS controls named at 0.455/0.370 (measured green_chromis 0.364,
+  the rest 0.000). All are now read from the snapshot, and `eye_verdict_at_anchor.py` writes its own
+  fidelity attestation into the JSON (17 replayed, max arc delta 0.0000, 0 segment mismatches) so
+  reports read it instead of memorising it. `eye_native_scale.py` **wrote no file at all**: it only
+  printed, so the `native_scale.txt` the card cites was a hand-redirected Dec 1 capture still
+  asserting "anthias FAIL". It now writes its own artifact.
+- **The containment floor was a typed copy of its own definition.** `floor = 0.455` is described by
+  the report that prints it as "the worst value among human-cleared PASS anchors", which measures 0.364
+  today, and `eye_anchor_selection_check.py` was already *deriving* that number. So the two audit
+  instruments disagreed about one quantity. Deriving it tightened the legal-anchor set and moved
+  anthias from 32 legal / 20 passing to **22 / 16**, with no change to the conclusion (it is still the
+  only candidate a better aim clears). This is a report-only audit bound: the shipped gate's own
+  constant `RING_BG_MAX` is untouched at 0.50, measured.
+- **Third copy of the class, found while converting a sheet: fonts.** `four_defects.png`, cited on the
+  signed card, drew every caption in PIL's built-in bitmap face. `font=` is an optional argument, so an
+  omitted one leaves no `load_default(` call for a text scan to find. That sheet now routes through
+  `panel_font` with measured line heights, draws its own measured footer, and refuses to ship a
+  caption wider than its canvas; the render was looked at, top and bottom, before shipping. The guard
+  sees the shape now, with 60 remaining sites across 8 evidence sheets named in `LEGIBILITY_DEBT` as a
+  ratchet that can fall but not rise. And the teeth proof became a stage: `panel_font.py --selftest`
+  had never been in `check_all`, so the guard could have stopped convicting anything while the suite
+  stayed green.
+- **The signed card is not rewritten.** V-44 keeps its verdict and its pre-fix evidence, and carries
+  dated corrections for what measures differently now: eye size 1.00-2.33 native px across (the old
+  "0.5 to 2.8" was the radius column read as a diameter), cells 75-150 px with the fish filling 27-68,
+  the mandarin dot at 0.184 not 0.04, `RING_BG_MAX` 0.50 not 0.455, the failing dots sitting 3.18 /
+  6.50 / 10.28 radii deep instead of "half off the silhouette", and the counted work: **three fish,
+  not four**. Its dangling `md5 22192b3b...` pointer, which matched no file on the host, is replaced
+  by the tracked snapshot's own hash (6311bc74...) with byte-reproducibility re-proven by two runs and
+  a clean diff. Card prose measured against the house bar: grade 8.9, ease 63.9, 18.3 words per
+  sentence, longest 35, no em dashes.
+- **Verified, not asserted:** `check_all` PASS 43/0 (one stage added), the ten-instrument EYE4 chain
+  rebuilt from tracked bytes at rc=0, and every card correction confirmed by grepping the **served**
+  hub at `:8094`, not the generator's exit code.
+- **Not taken:** no art promotion, no deploy word, no shipped gate threshold lowered. Two new board
+  tickets (evidence-sheet legibility debt; the unparsable tracked `tools/fish-3d/inventory.py`) and the
+  art-defect ticket stay open pending the other-frame re-look the walk word asked for.

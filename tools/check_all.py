@@ -135,6 +135,10 @@ QUICK = [
     # INCIDENTS #14: no tool may draw verdict evidence with a silent font fallback again. Static scan of
     # tracked tools; the defect it guards cost a day of legible sign-off assets at exit code 0.
     ("font-guard", [PY, "tools/webgl/pilot/panel_font.py", "--guard"], 60),
+    # The guard's own teeth, as a stage: without this, a check_all-green suite could keep passing while
+    # the guard stopped convicting anything (the selftest plants the unreadable-caption fake, the correct
+    # draw site it must not touch, and re-checks four_defects.py against regrowth).
+    ("font-guard-selftest", [PY, "tools/webgl/pilot/panel_font.py", "--selftest"], 60),
     # V-44 (2026-12-03): no fleet-evidence instrument may DEFAULT to a snapshot that is untracked. Static
     # AST scan, so the docstrings naming the old scratch path stay legal. That default put a superseded
     # verdict in front of the human: the replay was 14 of 21 species out of date and cited on a signed

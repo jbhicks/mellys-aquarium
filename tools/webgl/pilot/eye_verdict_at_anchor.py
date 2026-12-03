@@ -142,7 +142,17 @@ def main():
         term = "L1 arc" if not rep["l1"] else ("L2 eye-row" if not rep["l2"] else "none")
         out.append("  %-22s verdict %-9s failing term: %-11s (arc %.2f, segs %d, gap cols %d)"
                    % (stem, v, term, rep["arc"], rep["n_segments"], rep["gap_cols"]))
-    floor = 0.455
+    # The containment floor DERIVES from the same snapshot the report is drawn from. It used to be
+    # the literal 0.455, which was the worst halo-on-background among human-cleared PASS anchors
+    # BEFORE the aim fix (e587b1e) moved those anchors; today the cleared set's worst is 0.364.
+    # A remembered floor and a stale default input are the same defect, and eye_anchor_selection_check
+    # was already deriving it, so the two audit instruments were disagreeing about one number.
+    _pass_bg = [integ_bg[s] for s, v, _, _, _, _, _, _, _ in rows
+                if v == "PASS" and s in integ_bg]
+    if not _pass_bg:
+        sys.exit("no PASS anchors in the integrity artifact - the containment floor cannot be "
+                 "derived; re-run eye_anchor_integrity.py")
+    floor = max(_pass_bg)
     alt, res = alt_anchor_report(rows, floor)
     out += alt
     exhibit(rows, res, floor)

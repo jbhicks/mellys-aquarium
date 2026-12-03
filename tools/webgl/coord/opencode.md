@@ -571,3 +571,23 @@
   card's live pointers (a dangling `md5 22192b3b…` and the "0.5 to 2.8 pixels across" line, which
   quotes the radius column as a diameter: measured diameters are 1.00-2.33 native px over 17 species)
   get a dated correction this round; the signed verdict stays as history.
+
+- **Addendum, same duty (01:4x-02:2x).** Pushed the V-44 lane to green and found the same defect twice
+  more. (1) The audit's containment floor was the *typed* number 0.455 while the report printing it
+  defines that number as "the worst among human-cleared PASS anchors", which measures 0.364 today - and
+  `eye_anchor_selection_check.py` was already deriving it, so two audit instruments disagreed about one
+  quantity. Derived now; anthias moves 32 legal / 20 passing -> 22 / 16, conclusion unchanged, shipped
+  gate constant `RING_BG_MAX` untouched at 0.50 (measured). (2) `four_defects.png`, cited on the signed
+  card, was drawing every caption in PIL's built-in bitmap face, because an omitted `font=` argument
+  leaves no `load_default(` call for the font-guard to find. That sheet now uses `panel_font`, measures
+  its own line heights, draws a measured footer, refuses captions wider than its canvas, and I looked at
+  the render top and bottom before shipping. The guard sees the shape now with 60 sites on 8 sheets
+  ratcheted as named debt, and `panel_font.py --selftest` became a suite stage - it never was one, so
+  the guard could have stopped convicting anything with `check_all` green. (3) `eye_search_audit.py`
+  told a human the checker was "not looking at" passing anchors on a fish the amended gate had already
+  cleared; it branches on the published verdict now, and its scope note reads the floor and anchor
+  counts from the chain instead of typing them. Card corrected with dated notes and measured: grade
+  8.9, ease 63.9, 18.3 words per sentence, longest 35, no em dashes. Suite 43/0, chain 10/10 rc=0, served
+  hub grepped. New board tickets: evidence-sheet legibility debt, and the genuinely unparsable tracked
+  `tools/fish-3d/inventory.py` (truncated `sum(...)` since `7a401d5`) - the one tracked tool the new AST
+  guards cannot vouch for.

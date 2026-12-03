@@ -111,8 +111,96 @@ def selftest():
     for name, f in zip(("title", "heading", "body", "mono"), fonts()):
         ok, why = check(f, f.size)
         msgs.append("%s  %-8s %s" % ("PASS" if ok else "FAIL", name, why))
+    # The omitted-`font=` shape, which the text scan cannot see. Planted crime, planted clean control,
+    # and one real file: if four_defects.py ever grows a font-less caption again, this control moves.
+    crime = 'def draw(d):\n    d.text((12, 8), "arc 0.34", fill=(255, 255, 255))\n'
+    clean = 'def draw(d):\n    d.text((12, 8), "arc 0.34", font=body, fill=(255, 255, 255))\n'
+    got = fontless_text_sites(crime)
+    msgs.append("PASS  convicts a caption drawn with no font= (line %s)" % got
+                if got else "FAIL  the silent bitmap fallback slipped past the new check")
+    got2 = fontless_text_sites(clean)
+    msgs.append("PASS  a named font is left alone" if not got2
+                else "FAIL  false positive on a correct draw site: %s" % got2)
+    fd = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eye_four_defects.py")
+    fd_sites = fontless_text_sites(open(fd, encoding="utf-8-sig").read(), fd)
+    msgs.append("PASS  four_defects.py draws every caption with a named font" if fd_sites == []
+                else "FAIL  four_defects.py still has %d font-less site(s)" % len(fd_sites or []))
     print("panel-font selftest: " + " | ".join(msgs))
     return 0 if all(m.startswith("PASS") for m in msgs) else 1
+
+
+def fontless_text_sites(src, name="<string>"):
+    """Line numbers where this code draws text WITHOUT naming a font.
+
+    The third silent-fallback shape, and the one the original guard could not see. `ImageDraw.text()`
+    with no `font=` argument does not call `load_default` in the source: PIL substitutes the built-in
+    bitmap face at call time, so a text search for the fallback finds nothing while the shipped PNG is
+    still unreadable. That is how `four_defects.png`, a sheet cited on the signed V-44 card, was found
+    drawing every caption in the default face on 2026-12-03.
+    """
+    import ast
+    try:
+        tree = ast.parse(src, filename=name)
+    except SyntaxError:
+        return None                                   # unparsable: the caller decides how to report it
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and getattr(node.func, "attr", "") in (
+                "text", "textbbox", "textlength", "multiline_text", "multiline_textbbox"):
+            if not any(k.arg == "font" for k in node.keywords):
+                out.append(node.lineno)
+    return out
+
+
+# Evidence images the hub cites must be legible (docs/SIGNOFF-ASSETS.md). Every file here still draws
+# at least one caption in PIL's built-in face; the number is the site count measured 2026-12-03, and
+# the guard FAILS if any of it grows. It is debt with a ratchet, not a silence: each sheet converts by
+# taking its line out of this table, the way four_defects.py did on 2026-12-03.
+LEGIBILITY_DEBT = {
+    "eye_anchor_candidates.py": 9,
+    "eye_anchor_exhibit.py": 8,
+    "eye_anchor_selection_check.py": 7,
+    "eye_verdict_at_anchor.py": 9,
+    "fa42_tank_ab.py": 3,
+    "fleet_gait_strips.py": 3,
+    "fleet_legend.py": 2,
+    "posture_bars.py": 19,
+}
+
+
+def legibility_scan(root):
+    """The evidence lane: tracked pilot tools that write under shots/. Returns (findings, scanned)."""
+    import subprocess
+    listed = subprocess.run(["git", "-C", root, "ls-files", "-z", os.path.join("tools", "webgl",
+                                                                              "pilot")],
+                            capture_output=True).stdout.split(b"\0")
+    hits, checked = [], 0
+    for raw in listed:
+        rel = raw.decode("utf-8", "replace")
+        if not rel.endswith(".py") or "/archive/" in rel:
+            continue                                   # archive is deliberate history, as in guard()
+        if os.path.basename(rel) == os.path.basename(__file__):
+            continue
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path) or os.path.islink(path):
+            continue
+        src = open(path, encoding="utf-8-sig", errors="replace").read()
+        if "shots" not in src:
+            continue                                   # not an evidence writer, so not this law
+        checked += 1
+        sites = fontless_text_sites(src, rel)
+        base = os.path.basename(rel)
+        if sites is None:
+            hits.append("%s unparsable, so its draw sites cannot be vouched for" % rel)
+            continue
+        budget = LEGIBILITY_DEBT.get(base, 0)
+        if len(sites) > budget:
+            hits.append("%s has %d font-less draw site(s), budget %d (new unreadable caption?)"
+                        % (rel, len(sites), budget))
+        elif budget and len(sites) < budget:
+            print("font-guard: %s is down to %d of %d recorded site(s) - tighten LEGIBILITY_DEBT"
+                  % (base, len(sites), budget))
+    return hits, checked
 
 
 def guard():
@@ -124,6 +212,10 @@ def guard():
     always fell through. Tracked files only, and the scan is bounded by `git ls-files`, because a
     recursive walk of `tools/` here takes minutes on a 100k-file venv - a guard that never finishes is
     not a guard.
+
+    A third check covers the evidence lane only: any text drawn without a `font=` argument, which is
+    PIL's silent bitmap fallback and never appeared in the source text. Existing sheets are ratcheted
+    in LEGIBILITY_DEBT so the number can fall but not rise.
     """
     import subprocess
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -149,13 +241,16 @@ def guard():
             for pat in forbidden:
                 if pat in line:
                     hits.append("%s:%d %s" % (rel, num, pat))
+    leg_hits, leg_checked = legibility_scan(root)
+    hits += leg_hits
     if hits:
         print("font-guard: FAIL  %d silent-font-fallback site(s):" % len(hits))
         for h in hits[:12]:
             print("  -", h)
         return 1
-    print("font-guard: PASS  %d tracked tool(s) scanned, no load_default fallback, no absent "
-          "DejaVu path" % scanned)
+    print("font-guard: PASS  %d tracked tool(s) scanned, no load_default fallback, no absent DejaVu "
+          "path; evidence lane %d tool(s) within the recorded legibility budget of %d font-less "
+          "draw site(s)" % (scanned, leg_checked, sum(LEGIBILITY_DEBT.values())))
     return 0
 
 

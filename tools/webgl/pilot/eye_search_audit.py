@@ -93,6 +93,11 @@ def audit(cell):
 
 def main():
     fleet = erp.load_fleet()["species"]
+    # The full-law instrument's own output, so this sheet cannot quote an anchor count or a floor
+    # that a later measurement has moved. Both used to be literals here (0.455, "32 legal, 20 PASS"),
+    # and the aim fix plus the derived containment floor moved both of them.
+    full = json.load(open(os.path.join(ROOT, "tools", "webgl", "shots", "EYE4",
+                                       "full_law_at_anchor.json")))
     out = ["SEARCH AUDIT - is there ANY anchor in the gate's own search space that satisfies"
            " arc >= %.2f?" % erp.ARC_MIN,
            "(positions also obey the gate's floors: core <= %.2f x head, containment >= %.2f, inside"
@@ -112,16 +117,27 @@ def main():
         out += rows
         out.append("  => %d admissible positions satisfy the arc law anywhere in the cell" % n_pass)
         out.append("")
-        summary.append((stem, n_pass, best))
+        summary.append((stem, n_pass, best, rec["verdict"], m["disc"]["arc"]))
     out.append("VERDICT-SAFETY SUMMARY")
-    for stem, n_pass, best in summary:
-        if n_pass == 0:
+    for stem, n_pass, best, verdict, pub_arc in summary:
+        if verdict == "PASS":
+            # Branch on the gate's own published verdict, not on a number re-scored at a search
+            # radius. The clearest cleared PASS anchor sits at arc 0.70 in the snapshot; what this
+            # audit re-scores at a ladder radius is a different quantity and must not be printed as
+            # "the published arc". An earlier draft of this line called every fish with admissible
+            # anchors a gate artefact, which told a human the checker was still wrong on the anthias
+            # after the aim fix (e587b1e) had already cleared it.
+            out.append("  %-22s the gate publishes %s at arc %.2f -> this audit found %d admissible"
+                       " anchors, consistent, no artefact claimed here" % (stem, verdict, pub_arc,
+                                                                          n_pass))
+        elif n_pass == 0:
             out.append("  %-22s NO passing anchor exists -> the FAIL is about the ART (or the law is"
                        " unmeetable at this scale)" % stem)
         else:
-            out.append("  %-22s %d passing anchors exist (best arc %.2f, r=%d, at %s) -> the gate's"
-                       " argmax-contrast pick (arc %.2f) is not looking at them"
-                       % (stem, n_pass, best["arc"], best["r"], best["pos"], best["gate_arc"]))
+            out.append("  %-22s publishes FAIL at arc %.2f while %d admissible anchors score higher"
+                       " (best arc %.2f, r=%d, at %s) -> the gate's argmax-contrast pick is not"
+                       " looking at them"
+                       % (stem, pub_arc, n_pass, best["arc"], best["r"], best["pos"]))
     out.append("")
     out.append("SCOPE: this file scores the L1 ARC term only. The fleet verdict is L1 AND L2, and")
     out.append("L2's eye-row band (cy-r..cy+r) moves with the anchor, so an arc-passing anchor is")
@@ -130,9 +146,19 @@ def main():
     out.append("authority for which FAILs are anchor-selection artefacts; full_law_at_anchor.txt is")
     out.append("its output, under a stricter anchor test: the arc count here is every arc-passing")
     out.append("position, while the full-law run also requires the annulus to stay on the fish")
-    out.append("(bg_in_ring <= 0.455, the worst cleared PASS anchor), so its anchor counts are")
-    out.append("smaller by construction. Measured there: anthias 32 legal anchors, 20 of them a")
-    out.append("real PASS; stripebelly 5 legal, 0 passing; garibaldi and mandarin none at all.")
+    out.append("(bg_in_ring <= %.3f, the worst cleared PASS anchor, DERIVED by that instrument from"
+               % full["floor"])
+    out.append("its own integrity artifact), so its anchor counts are smaller by construction.")
+    out.append("Measured there, read from full_law_at_anchor.json: %s"
+               % "; ".join("%s %d legal, %d a real PASS" % (s, full["species"][s]["n_legal"],
+                                                           full["species"][s]["n_pass"])
+                           for s in sorted(full["species"])))
+    _fid = full.get("fidelity") or {}
+    if _fid:
+        out.append("Replay fidelity attested by that instrument: %d species, max arc delta %.4f,"
+                   " %d segment mismatches."
+                   % (_fid.get("n_replayed", -1), _fid.get("max_arc_delta", -1.0),
+                      _fid.get("n_segment_mismatches", -1)))
     txt = "\n".join(out) + "\n"
     p = os.path.join(ROOT, "tools", "webgl", "shots", "EYE4", "search_audit.txt")
     os.makedirs(os.path.dirname(p), exist_ok=True)

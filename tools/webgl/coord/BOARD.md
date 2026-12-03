@@ -158,13 +158,36 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## Tasks
 
-- [ ] **V-44 EXHIBIT IS STALE AND OVERPRINTS ITSELF (A lane, opened 2026-12-02 by looking at the
+- [x] **V-44 EXHIBIT IS STALE AND OVERPRINTS ITSELF (A lane, opened 2026-12-02 by looking at the
       re-rendered image, not by an exit code).** `shots/EYE4/anchor_plain_exhibit.png` still presents
       anthias as FAIL ("arc 0.84, eye segments 0, legal spots 32") from the pre-`e587b1e` replay, while
       the amended gate passes anthias at [237,75] arc 0.70 `bg_in_ring` 0.000. Its bottom caption also
       prints through the value column ("green cross = …" under "Its own words: fused band"). Either
       regenerate the exhibit from current probe output or mark the file superseded; it must not be
       quoted as fresh evidence in either state.
+      CLOSED 2026-12-03 (A duty). Root cause was not the sheet: the instrument defaulted to an
+      untracked scratch replay, `tmp/eye4/fleet_ev.json`, which disagreed with the tracked snapshot on
+      14 of 21 species' measured dots. One resolver now serves the lane (`erp.load_fleet()` /
+      `PUBLISHED_JSON`), every instrument runs with no argument, and `pilot/evidence_source_guard.py`
+      fails any fleet-evidence instrument whose default input is untracked (two suite stages, six
+      planted-fake controls). The caption overprint is gated by `exhibit-selftest` (10 controls).
+      Chain rebuilt end to end from tracked bytes: 10/10 instruments rc=0, and the served hub carries
+      the corrected V-44 card.
+- [ ] **EYE-LANE LEGIBILITY DEBT: 60 font-less draw sites across 8 evidence sheets (A lane).**
+      Found 2026-12-03 while converting `eye_four_defects.py`, a sheet cited on the signed V-44 card,
+      which was drawing every caption in PIL's built-in bitmap face. The `font=` argument is optional,
+      so a silent fallback needs no `load_default(` call for the text to be unreadable, and
+      `panel_font.guard()` could not see that shape. It now can: an AST pass over tracked pilot tools
+      that write under `shots/`, with today's counts ratcheted in `LEGIBILITY_DEBT` so the number can
+      fall but never rise. Files holding the debt: `eye_anchor_candidates.py` 9,
+      `eye_anchor_exhibit.py` 8, `eye_anchor_selection_check.py` 7, `eye_verdict_at_anchor.py` 9,
+      `fa42_tank_ab.py` 3, `fleet_gait_strips.py` 3, `fleet_legend.py` 2, `posture_bars.py` 19.
+      Converting one means taking its line out of the table and re-looking at the render.
+- [ ] **`tools/fish-3d/inventory.py` is unparsable tracked code (fish-3d lane, found 2026-12-03).**
+      `ast.parse` refuses it: `expected 'else' after 'if' expression` at line 15 - a truncated `sum(...)`
+      and a dangling `"has" if j.get("extensions")`, committed in `7a401d5` ("the fleet pass") and
+      unnoticed because nothing imports it. It is the only tracked tool the new AST guards genuinely
+      cannot vouch for, which is worth fixing before another guard is added, not after.
 - [ ] **EYE ART: three confirmed defects after the checker-aim fix (A lane owns triage, V-50 does not
       block these).** All three already sit with the halo fully on the body, so they fail under either
       halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused
