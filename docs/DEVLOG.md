@@ -2524,3 +2524,14 @@ darker patch, so no anchor anywhere can satisfy it, and the loose rule only ever
 landing on a fin with a third of its ring in open water. Two lessons for the V-52A re-derivation: the
 replacement floor has to allow a pupil darker than its surround, and a cleared PASS is not an anchor
 until a human has said which pixel the eye is on.
+
+Follow-on, same day: the throwaway probe behind that table is now `pilot/eye_anchor_neighbourhood.py`,
+report-only, four controls, and it will not print anything until it has re-derived the published
+record (a perturbed record is a hard error, not a table). Its panel was opened and read before being
+cited: the red circle lands on a dark brown pupil oval in the blue face with no light band anywhere
+around it, the white cross on the darkest pixel [204,132] at luma 49.0, and the blue circle for the
+retired "cleared" anchor sits well up and left on the pale dorsal spike. The instrument also closes a
+live landmine: `--species` used to write its catalog schema over the tracked fleet snapshot, and now
+defaults to `tmp/eye_catalog_probe.json`. The V-53 numbers were re-checked against the strict law
+before quoting: humuhumu 293 legal and 96 full-law passes in its judged frame, yellow_tang 0, convict
+tang 187, sergeant 109 - unchanged, because those spots sit on the body and were never halo-illegal.

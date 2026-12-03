@@ -702,3 +702,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   loose rule PASSed it at [166,28] with 36% of the ring in open water, which the human calls the
   dorsal fin tip. Landmine found: `eye_readability_probe.py --species` writes the catalog schema to
   the tracked snapshot path by default, so use `--json tmp/...` for catalog runs.
+- [x][~A-opencode] **`pilot/eye_anchor_neighbourhood.py` (`V-50` follow-on).** Report-only, attestation-first:
+  it replays the published record and refuses to report if the numbers diverge. `--species X --point x,y`
+  or `--anchors batch.json`, writes `shots/EYE-ANCHOR/`. 4/4 controls including the one that would have
+  caught our own misleading `NO_LEGAL_SPOT` reason string (planted dark-on-dark pupil: halo 0.000 AND
+  arc 0.000, so "halo-illegal" and "no bright band" are now different answers). Snapshot landmine closed:
+  `--species` no longer writes the tracked fleet JSON. `check_all` 44/0/0 after, `--gate` path unchanged.

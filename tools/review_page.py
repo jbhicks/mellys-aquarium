@@ -229,6 +229,10 @@ CURATED = [
      "WHAT I DO WITH YOUR ANSWER.\nThe square only tells me where to look. An eye is a few pixels "
      "wide, so I take the darkest shape inside your square and print that exact point back to you "
      "before any rule is scored against it. You will see my point before I use your answer.\n\n"
+     "ONE IS ALREADY DONE.\nOn the green chromis you already named the eye, at [210,132]. It is a "
+     "dark pupil, and the band around it sits 23.7 below the brightness of the whole head. The rule "
+     "wants that band bright, so it cannot see this eye at all. The panel beside this card shows the "
+     "measured spot, the dark pupil, and the old wrong anchor up on the pale fin.\n\n"
      "WHAT THE PANELS SHOW.\nThe checker is lost on these four, and the picture proves it. On the "
      "yellow tang it circled the blank space between the two dark marks on its face. Its head reads "
      "150.7, so the rule asked for a band of 203.4 of 255, and it found no spot it may measure at "
@@ -236,13 +240,16 @@ CURATED = [
      "humuhumu the same rule reports 96 eye spots in one frame, and no fish has 96 eyes.\n\n"
      "THE FOUR.\nThe humuhumu, the Hawaiian sergeant, the convict tang, and the yellow tang. They are "
      "the palest heads in the fleet, so one sitting calibrates the whole pale end of it.\n\n"
+     "WHAT THE WORDS MEAN.\nanchor = the one exact spot the checker measures.\n"
+     "pupil = the dark dot in the middle of the eye.\n\n"
      "HOW TO CHECK MY WORK.\n`.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py` rebuilds "
      "the sheet from the tracked sprite bytes. Add `--selftest` for its four controls. A planted "
      "pupil has to land under the drawn circle, and a named square has to map back to the box the "
      "grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet "
      "rather than shipping half a sheet.\n\n"
      "YOUR CALL: four short answers, in the order above.",
-     "shots/EYE-PALE/pale_anchors.png shots/EYE-PALE/pale_anchors.txt",
+     "shots/EYE-PALE/pale_anchors.png shots/EYE-PALE/pale_anchors.txt "
+     "shots/EYE-ANCHOR/anchor_neighbourhood.png",
      "tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, "
      "tools/webgl/shots/EYE-OTHER/other_frames.json"),
     ("deploy-47-51",

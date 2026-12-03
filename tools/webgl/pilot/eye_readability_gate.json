@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T21:25:39",
+ "generated": "2026-12-03T12:43:02",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -14,7 +14,8 @@
    "moorish_idol"
   ],
   "sunlit_head_max": 120.8,
-  "ring_bg_max": 0.5,
+  "ring_bg_max": 0.0,
+  "ring_bg_loose_ref": 0.5,
   "eye_out_of_range": {
    "convict_tang": 142.5,
    "hawaiian_sergeant": 125.5,
@@ -23,6 +24,9 @@
    "parrotfish": 136.2,
    "yellow_tang": 150.7
   },
+  "eye_no_legal_spot": [
+   "green_chromis"
+  ],
   "upscale": 6,
   "alpha_floor": 8
  },
@@ -31,7 +35,8 @@
   "fail": 3,
   "no_face": 3,
   "law_gap": 1,
-  "out_of_range": 6
+  "out_of_range": 6,
+  "no_legal_spot": 1
  },
  "species": {
   "achilles_tang_r": {
@@ -337,66 +342,31 @@
   },
   "green_chromis_r": {
    "sheet": "turn2_green_chromis_r.png",
-   "class": "gated",
+   "class": "no-legal-spot",
    "head_on_cell": 4,
-   "verdict": "PASS",
+   "verdict": "NO_LEGAL_SPOT",
    "measure": {
     "head_mean_luma": 120.8,
     "content_wh": [
      246,
      264
     ],
-    "disc": {
-     "r": 4,
-     "disc_luma": 61.5,
-     "disc_over_head": 0.51,
-     "ring_luma": 118.4,
-     "ring_over_head": 0.98,
-     "ring_over_disc": 1.924,
-     "disc_fill": 1.0,
-     "bg_in_ring": 0.364,
+    "disc": null,
+    "l1": false,
+    "l2": null,
+    "verdict": "NO_LEGAL_SPOT",
+    "reason": "no spot keeps its whole periocular halo on the fish: the closest near-legal candidate (bg_in_ring 0.364 > the 0.00 bound, arc 0.35, 3 eye-row segments) - this rule cannot measure this eye; not a measured defect: read the fish at the human anchor with pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT",
+    "near_legal": {
      "pos": [
       166,
       28
      ],
-     "pos_y_over_content": 0.083,
+     "r": 4,
      "arc": 0.355,
-     "ring_thr": 163.0,
-     "l1": true
-    },
-    "eye_row": {
-     "band_rows": [
-      24,
-      32
-     ],
-     "head_row_w": 60,
-     "n_segments": 3,
-     "segments": [
-      {
-       "x0": 162,
-       "x1": 167,
-       "w": 6,
-       "w_over_head": 0.1
-      },
-      {
-       "x0": 180,
-       "x1": 185,
-       "w": 6,
-       "w_over_head": 0.1
-      },
-      {
-       "x0": 222,
-       "x1": 227,
-       "w": 6,
-       "w_over_head": 0.1
-      }
-     ],
-     "gap_columns": 6,
-     "fused_band_w_over_head": 0.1
-    },
-    "l1": true,
-    "l2": true,
-    "verdict": "PASS"
+     "bg_in_ring": 0.364,
+     "disc_luma": 61.5,
+     "ring_luma": 118.4
+    }
    }
   },
   "hawaiian_sergeant_r": {

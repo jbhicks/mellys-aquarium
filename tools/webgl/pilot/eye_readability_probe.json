@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:09:42",
+ "generated": "2026-12-03T12:37:40",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -355,7 +355,7 @@
     "l1": false,
     "l2": null,
     "verdict": "NO_LEGAL_SPOT",
-    "reason": "no spot keeps its whole periocular halo on the fish: the only full-law-passing spot is near-legal (bg_in_ring 0.364 > the 0.00 bound, arc 0.35, 3 eye-row segments) - this rule cannot measure this eye; not a measured defect: look at the fish, then update EYE_NO_LEGAL_SPOT",
+    "reason": "no spot keeps its whole periocular halo on the fish: the closest near-legal candidate (bg_in_ring 0.364 > the 0.00 bound, arc 0.35, 3 eye-row segments) - this rule cannot measure this eye; not a measured defect: read the fish at the human anchor with pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT",
     "near_legal": {
      "pos": [
       166,

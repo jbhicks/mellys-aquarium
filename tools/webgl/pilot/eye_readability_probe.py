@@ -79,7 +79,9 @@ Usage:
 per sheet (+ EYE-FLEET summary for --fleet), always exit 0 (the summary line
 carries the fail count; no production semantics attached).
 Exit 0 iff every measured species passes (skips are not passes); 1 on any FAIL.
-Writes pilot/eye_readability_probe.json with the full measurement dump.
+The catalog/--species path writes tmp/eye_catalog_probe.json by default (the snapshot LANDMINE
+fix, 2026-12-03: a catalog run used to clobber the tracked fleet snapshot with the catalog
+schema); only --fleet writes pilot/eye_readability_probe.json. --json overrides either default.
 """
 import argparse
 import glob
@@ -217,10 +219,14 @@ EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
 PUPIL_PASS_RATIO_MAX = 0.63
 # VERIFY-50 (2026-12-03): species whose published eye measure comes back NO_LEGAL_SPOT - under the
 # shipped strict halo bound no measurement spot keeps its whole periocular halo on the fish, so the
-# rule cannot measure the eye at all (the retired 0.50 bound can). Same honesty law as
-# EYE_OUT_OF_RANGE below: a new NO_LEGAL_SPOT species not listed here is a gate FAIL, and a listed
-# species that comes back measurable is a gate FAIL until re-judged. An unjudged fish is never a
-# silent green.
+# rule cannot measure the eye at all (the retired 0.50 bound can). This is a limit of the RULE, not
+# a measured art defect: measured at the human-nominated real eye [210, 132] r4 (2026-12-03), the
+# halo reads 0.000 - fully on the fish - yet the band is 97.1 against a head mean of 120.8, a dark
+# pupil on a DARKER patch, which an outline law calibrated on bright haloes simply cannot see.
+# Before touching this registry, read the fish at the human anchor with
+# pilot/eye_anchor_neighbourhood.py. Same honesty law as EYE_OUT_OF_RANGE below: a new NO_LEGAL_SPOT
+# species not listed here is a gate FAIL, and a listed species that comes back measurable is a gate
+# FAIL until re-judged. An unjudged fish is never a silent green.
 EYE_NO_LEGAL_SPOT = {'green_chromis'}    # VERIFY-50 2026-12-03 (see block above)
 
 # Candidate disc radii, fraction of head-on content width (6x space). Bound:
@@ -577,11 +583,11 @@ def measure_cell(arr):
         if loose is not None and loose['l1'] and loose['l2']:
             n_seg = (loose.get('eye_row') or {}).get('n_segments', -1)
             out.update(disc=None, l1=False, l2=None, verdict='NO_LEGAL_SPOT',
-                       reason='no spot keeps its whole periocular halo on the fish: the only '
-                              'full-law-passing spot is near-legal (bg_in_ring %.3f > the %.2f '
-                              'bound, arc %.2f, %d eye-row segments) - this rule cannot measure '
-                              'this eye; not a measured defect: look at the fish, then update '
-                              'EYE_NO_LEGAL_SPOT'
+                       reason='no spot keeps its whole periocular halo on the fish: the closest '
+                              'near-legal candidate (bg_in_ring %.3f > the %.2f bound, arc %.2f, '
+                              '%d eye-row segments) - this rule cannot measure this eye; not a '
+                              'measured defect: read the fish at the human anchor with '
+                              'pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT'
                               % (loose['bg_in_ring'], RING_BG_MAX, loose['arc'], n_seg),
                        near_legal={k: loose[k] for k in ('pos', 'r', 'arc', 'bg_in_ring',
                                                          'disc_luma', 'ring_luma')})
@@ -1053,8 +1059,10 @@ def main():
         description='FISH-ART-10 head-on eye-readability pilot probe (report-only).')
     ap.add_argument('--species', default=None,
                     help='comma-separated subset (default: whole fish_manifest catalog)')
-    ap.add_argument('--json', default=os.path.join(HERE, 'eye_readability_probe.json'),
-                    help='output JSON path')
+    ap.add_argument('--json', default=None,
+                    help='output JSON path; default: tracked pilot/eye_readability_probe.json for '
+                         '--fleet, tmp/eye_catalog_probe.json for the catalog/--species path '
+                         '(a catalog run never clobbers the tracked fleet snapshot)')
     ap.add_argument('--evidence', default=None, metavar='DIR',
                     help='write eye-anchor overlay PNGs for every measured species into DIR')
     ap.add_argument('--fleet', action='store_true',
@@ -1085,11 +1093,10 @@ def main():
     if A.facing_scan:
         run_facing_scan()
     if A.gate:
-        gate_json = (A.json if A.json != os.path.join(HERE, 'eye_readability_probe.json')
-                     else os.path.join(HERE, 'eye_readability_gate.json'))
+        gate_json = A.json or os.path.join(HERE, 'eye_readability_gate.json')
         run_gate(gate_json)
     if A.fleet:
-        run_fleet(A.json)
+        run_fleet(A.json or PUBLISHED_JSON)
     if A.file:
         run_file(A.file)
     if A.evidence:
@@ -1147,9 +1154,16 @@ def main():
                    'gap_head_min': GAP_HEAD_MIN, 'seg_min_w': SEG_MIN_W,
                    'fuse_rel': FUSE_REL, 'eye_band': EYE_BAND},
            'counts': counts, 'orphans': orphans, 'species': results}
-    with open(A.json, 'w') as fh:
+    # Snapshot landmine (2026-12-03): the catalog/--species schema is NOT the fleet snapshot and
+    # must never land on the tracked path - a --species run used to overwrite pilot/
+    # eye_readability_probe.json with catalog-shaped bytes, which is the snapshot the whole fleet
+    # evidence lane replays from. The fleet path (--fleet) keeps its tracked default; the catalog
+    # path defaults to gitignored tmp/ and prints where it wrote.
+    json_path = A.json or os.path.join(ROOT, 'tmp', 'eye_catalog_probe.json')
+    os.makedirs(os.path.dirname(json_path), exist_ok=True)
+    with open(json_path, 'w') as fh:
         json.dump(out, fh, indent=1)
-    print('->', A.json)
+    print('->', json_path)
     sys.exit(1 if counts['FAIL'] else 0)
 
 
