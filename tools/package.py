@@ -45,6 +45,24 @@ STORE_OUT = os.path.join(DIST, "aquarium-store.zip")
 # (comfortably below Roku's 4.0 MB .pkg limit).
 STORE_MAX_BYTES = 3_900_000
 
+# V-47 standing Store headroom floor (docs/APPROVALS.md row 54, 2026-12-02:
+# "KEEP BUDGETING THE STORE ROUTE. Headroom becomes a standing gate printed
+# every build; the next lossless asset is priced before it is made.").
+# 256 KiB (262,144 B) sits below post-99a6d62 headroom (~309.9 KiB) while
+# catching silent bloat well before hitting the 3.90 MB hard ceiling.
+STORE_HEADROOM_MIN_BYTES = 256 * 1024
+
+# Recorded Store archive baseline from V-47 (docs/APPROVALS.md row 54,
+# measured 2026-12-02 pre-99a6d62: 3,584,335 B, headroom 315,665 B).
+STORE_BASELINE_BYTES = 3_584_335
+
+STORE_CATEGORIES = (
+    "starter-fish",
+    "scenery",
+    "code/components",
+    "branding/meta",
+)
+
 # Curated 7 iconic Hawaiian starter species bundled offline in --store builds
 # (_r.png + turn2_*_r.png only; remaining 17 species stream into cachefs:/ via LIB-02).
 STORE_STARTER_SPECIES = (
@@ -330,17 +348,443 @@ def selftest_deterministic():
     raise SystemExit(0 if ok else 1)
 
 
-def check_store_size(nbytes, limit=STORE_MAX_BYTES):
+def store_headroom_metrics(
+    nbytes,
+    limit=STORE_MAX_BYTES,
+    min_headroom=STORE_HEADROOM_MIN_BYTES,
+    baseline=STORE_BASELINE_BYTES,
+):
+    """Return exact Store archive size, ceiling, headroom floor, and baseline delta."""
+    headroom = limit - nbytes
+    delta = nbytes - baseline
+    return {
+        "bytes": nbytes,
+        "limit_bytes": limit,
+        "headroom_bytes": headroom,
+        "headroom_kib": headroom / 1024.0,
+        "min_headroom_bytes": min_headroom,
+        "min_headroom_kib": min_headroom / 1024.0,
+        "baseline_bytes": baseline,
+        "delta_vs_baseline_bytes": delta,
+        "ok_ceiling": nbytes <= limit,
+        "ok_headroom": headroom >= min_headroom,
+    }
+
+
+def format_store_headroom_line(
+    nbytes,
+    limit=STORE_MAX_BYTES,
+    min_headroom=STORE_HEADROOM_MIN_BYTES,
+    baseline=STORE_BASELINE_BYTES,
+):
+    """One-line V-47 standing Store headroom summary printed on every --store build."""
+    m = store_headroom_metrics(
+        nbytes, limit=limit, min_headroom=min_headroom, baseline=baseline
+    )
+    status = "PASS" if (m["ok_ceiling"] and m["ok_headroom"]) else "FAIL"
+    return (
+        "store-headroom [%s]: %d B (%.2f MB) / %d B ceiling | "
+        "headroom %d B (%.1f KiB) vs %d B (%.1f KiB) floor | "
+        "delta vs V-47 baseline (%d B): %+d B"
+        % (
+            status,
+            m["bytes"],
+            m["bytes"] / 1e6,
+            m["limit_bytes"],
+            m["headroom_bytes"],
+            m["headroom_kib"],
+            m["min_headroom_bytes"],
+            m["min_headroom_kib"],
+            m["baseline_bytes"],
+            m["delta_vs_baseline_bytes"],
+        )
+    )
+
+
+def check_store_size(
+    nbytes, limit=STORE_MAX_BYTES, min_headroom=STORE_HEADROOM_MIN_BYTES
+):
+    """Enforce both the 3.90 MB hard ceiling and the V-47 standing headroom floor."""
     if nbytes > limit:
         return "Store archive %d B (%.2f MB) exceeds hard ceiling %d B (%.2f MB)" % (
             nbytes, nbytes / 1e6, limit, limit / 1e6
         )
+    headroom = limit - nbytes
+    if headroom < min_headroom:
+        return (
+            "Store archive %d B (%.2f MB) leaves %d B (%.1f KiB) headroom, "
+            "below V-47 standing floor %d B (%.1f KiB)"
+            % (
+                nbytes,
+                nbytes / 1e6,
+                headroom,
+                headroom / 1024.0,
+                min_headroom,
+                min_headroom / 1024.0,
+            )
+        )
     return None
+
+
+def _store_category(arc):
+    if arc.startswith("images/fish/"):
+        return "starter-fish"
+    if arc.startswith("images/scenery/"):
+        return "scenery"
+    if arc.startswith("source/") or arc.startswith("components/"):
+        return "code/components"
+    return "branding/meta"
+
+
+def _build_zip_bytes(entries):
+    buf = io.BytesIO()
+    build_zip(entries, buf)
+    return buf.getvalue()
+
+
+def _prepare_store_payload(arc, raw_bytes):
+    """Apply the exact same deterministic PNG transform a --store build uses."""
+    if arc in STORE_PAL8_SCENERY:
+        return _store_optimize_png(raw_bytes, quantize_pal8=True)
+    if arc.endswith(".png") and (
+        any(arc.startswith(p) for p in STORE_LOSSLESS_CLEAN_PREFIXES)
+        or arc.startswith("images/visitors/")
+        or arc.startswith("images/creatures/")
+        or arc.startswith("proposed/")
+    ):
+        return _store_optimize_png(raw_bytes, quantize_pal8=False)
+    return raw_bytes
+
+
+def analyze_store_budget(root=ROOT):
+    """Build the Store zip in memory and compute exact per-category byte breakdown."""
+    entries, _ = collect_entries(root, sim_mode=False, store_mode=True)
+    blob = _build_zip_bytes(entries)
+    total_zip = len(blob)
+    cats = {
+        c: {"count": 0, "raw_bytes": 0, "compressed_bytes": 0, "entries": []}
+        for c in STORE_CATEGORIES
+    }
+    entry_sizes = {}
+    comp_sum = 0
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for info in z.infolist():
+            cat = _store_category(info.filename)
+            cats[cat]["count"] += 1
+            cats[cat]["raw_bytes"] += info.file_size
+            cats[cat]["compressed_bytes"] += info.compress_size
+            cats[cat]["entries"].append((info.filename, info.compress_size, info.file_size))
+            entry_sizes[info.filename] = {
+                "category": cat,
+                "raw_bytes": info.file_size,
+                "compressed_bytes": info.compress_size,
+            }
+            comp_sum += info.compress_size
+    for c in STORE_CATEGORIES:
+        cats[c]["pct_of_zip"] = (100.0 * cats[c]["compressed_bytes"] / total_zip) if total_zip else 0.0
+        cats[c]["entries"].sort(key=lambda item: (-item[1], item[0]))
+    return {
+        "entries": entries,
+        "zip_bytes": total_zip,
+        "md5": hashlib.md5(blob).hexdigest(),
+        "headroom": store_headroom_metrics(total_zip),
+        "categories": cats,
+        "zip_overhead_bytes": total_zip - comp_sum,
+        "entry_sizes": entry_sizes,
+    }
+
+
+def _pricing_verdict(projected_zip, limit=STORE_MAX_BYTES, min_headroom=STORE_HEADROOM_MIN_BYTES):
+    headroom = limit - projected_zip
+    if projected_zip > limit:
+        return "EXCEEDS CEILING (+%d B over %d B limit)" % (projected_zip - limit, limit)
+    if headroom < min_headroom:
+        return "BREACHES HEADROOM FLOOR (-%d B below %d B floor)" % (min_headroom - headroom, min_headroom)
+    return "FITS (%d B / %.1f KiB headroom remaining)" % (headroom, headroom / 1024.0)
+
+
+def _apply_entry_updates(base_entries, updates):
+    merged = dict(base_entries)
+    for arc, payload in updates:
+        merged[arc] = payload
+    return sorted(merged.items(), key=lambda e: e[0])
+
+
+def _resolve_price_path(raw_path, root=ROOT):
+    candidates = [raw_path]
+    if not os.path.isabs(raw_path):
+        candidates.append(os.path.join(root, raw_path))
+    for cand in candidates:
+        if os.path.isfile(cand):
+            full = os.path.abspath(cand)
+            root_abs = os.path.abspath(root)
+            try:
+                rel = os.path.relpath(full, root_abs)
+            except ValueError:
+                rel = None
+            if rel and not rel.startswith("..") and not os.path.isabs(rel):
+                arc = rel.replace(os.sep, "/")
+            else:
+                arc = "proposed/" + os.path.basename(full)
+            return full, arc
+    raise FileNotFoundError("cannot price missing file: %s" % raw_path)
+
+
+def _resolve_species_files(stem, root=ROOT):
+    clean = stem.strip()
+    if clean.endswith("_r.png"):
+        clean = clean[:-len("_r.png")]
+    elif clean.endswith(".png"):
+        clean = clean[:-len(".png")]
+    swim_arc = "images/fish/%s_r.png" % clean
+    swim_full = os.path.join(root, swim_arc.replace("/", os.sep))
+    if not os.path.isfile(swim_full):
+        fish_dir = os.path.join(root, "images", "fish")
+        known = []
+        if os.path.isdir(fish_dir):
+            for fn in sorted(os.listdir(fish_dir)):
+                if fn.endswith("_r.png") and not fn.startswith("turn"):
+                    known.append(fn[:-len("_r.png")])
+        raise FileNotFoundError(
+            "unknown species stem %r (missing %s); known stems: %s"
+            % (stem, swim_arc, ", ".join(known))
+        )
+    files = [(swim_full, swim_arc)]
+    turn2_arc = "images/fish/turn2_%s_r.png" % clean
+    turn2_full = os.path.join(root, turn2_arc.replace("/", os.sep))
+    if os.path.isfile(turn2_full):
+        files.append((turn2_full, turn2_arc))
+    return clean, files
+
+
+def price_store_additions(root=ROOT, paths=None, species_stems=None, base=None):
+    """Price proposed lossless files or fish species against current Store headroom.
+
+    Rebuilds the canonical zip in memory for exact compressed byte deltas
+    (including PNG alpha-zero optimization and ZIP header overhead). Writes nothing.
+    """
+    budget = base if base is not None else analyze_store_budget(root)
+    base_entries = budget["entries"]
+    base_map = dict(base_entries)
+    base_zip = budget["zip_bytes"]
+
+    units = []
+    for p in paths or []:
+        full, arc = _resolve_price_path(p, root=root)
+        units.append((arc, [(full, arc)], None))
+    for stem in species_stems or []:
+        clean, files = _resolve_species_files(stem, root=root)
+        units.append(("species:%s" % clean, files, clean))
+
+    items = []
+    combined_updates = []
+    for label, file_specs, species_stem in units:
+        updates = []
+        file_rows = []
+        all_existing = True
+        for full, arc in file_specs:
+            with open(full, "rb") as fh:
+                raw = fh.read()
+            payload = _prepare_store_payload(arc, raw)
+            existed = arc in base_map
+            if not existed:
+                all_existing = False
+            updates.append((arc, payload))
+            file_rows.append({
+                "arc": arc,
+                "source_path": full,
+                "raw_bytes": len(raw),
+                "store_payload_bytes": len(payload),
+                "existed": existed,
+            })
+        combined_updates.extend(updates)
+        merged = _apply_entry_updates(base_entries, updates)
+        new_blob = _build_zip_bytes(merged)
+        new_zip = len(new_blob)
+        delta = new_zip - base_zip
+        new_headroom = STORE_MAX_BYTES - new_zip
+        if species_stem and species_stem in STORE_STARTER_SPECIES and delta == 0:
+            mode = "already-bundled"
+        elif all_existing:
+            mode = "replace"
+        else:
+            mode = "add"
+        items.append({
+            "label": label,
+            "mode": mode,
+            "files": file_rows,
+            "raw_bytes": sum(r["raw_bytes"] for r in file_rows),
+            "store_payload_bytes": sum(r["store_payload_bytes"] for r in file_rows),
+            "delta_zip_bytes": delta,
+            "projected_zip_bytes": new_zip,
+            "projected_headroom_bytes": new_headroom,
+            "projected_headroom_kib": new_headroom / 1024.0,
+            "fits_ceiling": new_zip <= STORE_MAX_BYTES,
+            "fits_floor": new_headroom >= STORE_HEADROOM_MIN_BYTES,
+            "verdict": _pricing_verdict(new_zip),
+        })
+
+    combined = None
+    if combined_updates:
+        merged_all = _apply_entry_updates(base_entries, combined_updates)
+        all_zip = len(_build_zip_bytes(merged_all))
+        all_headroom = STORE_MAX_BYTES - all_zip
+        combined = {
+            "delta_zip_bytes": all_zip - base_zip,
+            "projected_zip_bytes": all_zip,
+            "projected_headroom_bytes": all_headroom,
+            "projected_headroom_kib": all_headroom / 1024.0,
+            "fits_ceiling": all_zip <= STORE_MAX_BYTES,
+            "fits_floor": all_headroom >= STORE_HEADROOM_MIN_BYTES,
+            "verdict": _pricing_verdict(all_zip),
+        }
+
+    return {
+        "budget": budget,
+        "items": items,
+        "combined": combined,
+    }
+
+
+def print_store_budget(root=ROOT, paths=None, species_stems=None, as_json=False):
+    """CLI handler for --store-budget / --price / --price-species (read-only)."""
+    import json
+
+    try:
+        priced = price_store_additions(root=root, paths=paths, species_stems=species_stems)
+    except FileNotFoundError as exc:
+        print("STORE BUDGET ERROR:", exc, file=sys.stderr)
+        raise SystemExit(1)
+
+    budget = priced["budget"]
+    hm = budget["headroom"]
+    sz_err = check_store_size(budget["zip_bytes"])
+
+    if as_json:
+        out = {
+            "zip_bytes": budget["zip_bytes"],
+            "md5": budget["md5"],
+            "headroom": hm,
+            "zip_overhead_bytes": budget["zip_overhead_bytes"],
+            "categories": {
+                c: {
+                    "count": budget["categories"][c]["count"],
+                    "raw_bytes": budget["categories"][c]["raw_bytes"],
+                    "compressed_bytes": budget["categories"][c]["compressed_bytes"],
+                    "pct_of_zip": round(budget["categories"][c]["pct_of_zip"], 2),
+                }
+                for c in STORE_CATEGORIES
+            },
+            "priced_items": priced["items"],
+            "combined": priced["combined"],
+            "gate_error": sz_err,
+        }
+        print(json.dumps(out, indent=2))
+        raise SystemExit(0 if sz_err is None else 1)
+
+    print(format_store_headroom_line(budget["zip_bytes"]))
+    print("Store archive md5: %s (%d entries)" % (budget["md5"], len(budget["entries"])))
+    print("")
+    print("Category breakdown (compressed bytes inside dist/aquarium-store.zip):")
+    print("  %-18s %6s %11s %11s %9s %7s" % ("category", "files", "payload B", "zip B", "zip KiB", "% zip"))
+    print("  " + "-" * 68)
+    total_files = 0
+    total_raw = 0
+    for c in STORE_CATEGORIES:
+        row = budget["categories"][c]
+        total_files += row["count"]
+        total_raw += row["raw_bytes"]
+        print(
+            "  %-18s %6d %11d %11d %9.1f %6.1f%%"
+            % (
+                c,
+                row["count"],
+                row["raw_bytes"],
+                row["compressed_bytes"],
+                row["compressed_bytes"] / 1024.0,
+                row["pct_of_zip"],
+            )
+        )
+    ov = budget["zip_overhead_bytes"]
+    print(
+        "  %-18s %6s %11s %11d %9.1f %6.1f%%"
+        % ("zip-overhead", "-", "-", ov, ov / 1024.0, 100.0 * ov / budget["zip_bytes"])
+    )
+    print("  " + "-" * 68)
+    print(
+        "  %-18s %6d %11d %11d %9.1f %6.1f%%"
+        % ("TOTAL", total_files, total_raw, budget["zip_bytes"], budget["zip_bytes"] / 1024.0, 100.0)
+    )
+    print("")
+    print(
+        "Remaining budget before %d B (%.1f KiB) standing floor: %+d B (%+.1f KiB)"
+        % (
+            STORE_HEADROOM_MIN_BYTES,
+            STORE_HEADROOM_MIN_BYTES / 1024.0,
+            hm["headroom_bytes"] - STORE_HEADROOM_MIN_BYTES,
+            (hm["headroom_bytes"] - STORE_HEADROOM_MIN_BYTES) / 1024.0,
+        )
+    )
+
+    if priced["items"]:
+        print("")
+        print("Proposed asset pricing (exact in-memory --store zip delta):")
+        for item in priced["items"]:
+            print(
+                "  * %s [%s]: %+d B (%+.1f KiB) zip delta "
+                "(raw %d B -> store payload %d B)"
+                % (
+                    item["label"],
+                    item["mode"],
+                    item["delta_zip_bytes"],
+                    item["delta_zip_bytes"] / 1024.0,
+                    item["raw_bytes"],
+                    item["store_payload_bytes"],
+                )
+            )
+            for fr in item["files"]:
+                if len(item["files"]) > 1:
+                    print(
+                        "      - %s (raw %d B -> store payload %d B)"
+                        % (fr["arc"], fr["raw_bytes"], fr["store_payload_bytes"])
+                    )
+            print(
+                "      projected: %d B (%.2f MB) | headroom: %d B (%.1f KiB) | %s"
+                % (
+                    item["projected_zip_bytes"],
+                    item["projected_zip_bytes"] / 1e6,
+                    item["projected_headroom_bytes"],
+                    item["projected_headroom_kib"],
+                    item["verdict"],
+                )
+            )
+        if len(priced["items"]) > 1 and priced["combined"] is not None:
+            comb = priced["combined"]
+            print(
+                "  => COMBINED (%d items): %+d B (%+.1f KiB) | projected %d B (%.2f MB) | "
+                "headroom %d B (%.1f KiB) | %s"
+                % (
+                    len(priced["items"]),
+                    comb["delta_zip_bytes"],
+                    comb["delta_zip_bytes"] / 1024.0,
+                    comb["projected_zip_bytes"],
+                    comb["projected_zip_bytes"] / 1e6,
+                    comb["projected_headroom_bytes"],
+                    comb["projected_headroom_kib"],
+                    comb["verdict"],
+                )
+            )
+
+    if sz_err:
+        print("STORE SIZE GATE FAIL:", sz_err)
+        raise SystemExit(1)
+    raise SystemExit(0)
 
 
 def selftest_store(run_boot=False):
     """--store --selftest: verifies Store archive determinism, <= 3.9 MB ceiling,
-    omitted _l/visitors/creatures contract, negative size-overflow control, and
+    V-47 standing headroom floor, omitted _l/visitors/creatures contract, negative
+    size-overflow and headroom-floor-breach controls, pricing sanity, and
     (with --boot) offline brs-node boot with zero missing-asset errors."""
     a, _ = collect_entries(ROOT, sim_mode=False, store_mode=True)
     b, _ = collect_entries(ROOT, sim_mode=False, store_mode=True)
@@ -352,10 +796,12 @@ def selftest_store(run_boot=False):
         blobs.append(buf.getvalue())
         digests.append(hashlib.md5(buf.getvalue()).hexdigest())
     names = [arc for arc, _ in a]
+    zip_len = len(blobs[0])
+    print(format_store_headroom_line(zip_len))
     errs = []
     if len(set(digests)) != 1:
         errs.append("Store builds are not byte-identical: %s" % digests)
-    sz_err = check_store_size(len(blobs[0]))
+    sz_err = check_store_size(zip_len)
     if sz_err:
         errs.append(sz_err)
     if any(n.startswith("images/visitors/") or n.startswith("images/creatures/") for n in names):
@@ -390,9 +836,40 @@ def selftest_store(run_boot=False):
         for want in ("images/fish/%s_r.png" % stem, "images/fish/turn2_%s_r.png" % stem):
             if want not in names:
                 errs.append("Store archive missing starter asset: %s" % want)
-    # Negative control: synthetic overflow MUST be caught
-    if check_store_size(STORE_MAX_BYTES + 1) is None:
-        errs.append("negative control failed: size ceiling did not reject overflow")
+
+    # Negative control 1: synthetic > STORE_MAX_BYTES overflow MUST be caught
+    over_err = check_store_size(STORE_MAX_BYTES + 1)
+    if over_err is None or "exceeds hard ceiling" not in over_err:
+        errs.append("negative control 1 failed: size ceiling did not reject overflow (got=%r)" % (over_err,))
+
+    # Negative control 2 (V-47): breaching STORE_HEADROOM_MIN_BYTES while still
+    # <= STORE_MAX_BYTES MUST fail loudly, while sitting right on the floor passes.
+    breach_sz = STORE_MAX_BYTES - STORE_HEADROOM_MIN_BYTES + 1
+    if breach_sz > STORE_MAX_BYTES:
+        errs.append("negative control 2 invalid: breach_sz exceeds STORE_MAX_BYTES")
+    else:
+        breach_err = check_store_size(breach_sz)
+        if breach_err is None or "headroom" not in breach_err.lower() or "exceeds hard ceiling" in breach_err:
+            errs.append(
+                "negative control 2 failed: headroom floor did not reject %d B <= %d B (got=%r)"
+                % (breach_sz, STORE_MAX_BYTES, breach_err)
+            )
+    at_floor_sz = STORE_MAX_BYTES - STORE_HEADROOM_MIN_BYTES
+    floor_err = check_store_size(at_floor_sz)
+    if floor_err is not None:
+        errs.append("boundary control failed: exact floor %d B rejected (%s)" % (at_floor_sz, floor_err))
+
+    # Budget accounting & pricing sanity (exact sum match + non-starter species pricing)
+    budget = analyze_store_budget(ROOT)
+    cat_sum = sum(budget["categories"][c]["compressed_bytes"] for c in STORE_CATEGORIES)
+    if budget["zip_bytes"] != zip_len or (cat_sum + budget["zip_overhead_bytes"]) != zip_len:
+        errs.append(
+            "budget breakdown sum mismatch: zip=%d vs cats=%d + overhead=%d"
+            % (zip_len, cat_sum, budget["zip_overhead_bytes"])
+        )
+    sample_price = price_store_additions(ROOT, species_stems=["achilles_tang"], base=budget)
+    if len(sample_price["items"]) != 1 or sample_price["items"][0]["delta_zip_bytes"] <= 0:
+        errs.append("pricing control failed for non-starter species achilles_tang: %r" % (sample_price["items"],))
 
     if run_boot and not errs:
         import subprocess
@@ -426,21 +903,67 @@ def selftest_store(run_boot=False):
         for e in errs:
             print("  -", e)
         raise SystemExit(1)
-    print("selftest-store: PASS (%d entries, %d B / %.2f MB <= %.2f MB, 3 builds byte-identical, "
-          "md5 %s, overflow negative control PASS)"
-          % (len(a), len(blobs[0]), len(blobs[0]) / 1e6, STORE_MAX_BYTES / 1e6, digests[0]))
+    hm = store_headroom_metrics(zip_len)
+    print(
+        "selftest-store: PASS (%d entries, %d B / %.2f MB <= %.2f MB, "
+        "headroom %d B / %.1f KiB >= %.1f KiB floor, %+d B vs V-47, "
+        "3 builds byte-identical, md5 %s, overflow + headroom-floor negative controls PASS)"
+        % (
+            len(a),
+            zip_len,
+            zip_len / 1e6,
+            STORE_MAX_BYTES / 1e6,
+            hm["headroom_bytes"],
+            hm["headroom_kib"],
+            hm["min_headroom_kib"],
+            hm["delta_vs_baseline_bytes"],
+            digests[0],
+        )
+    )
     raise SystemExit(0)
 
 
-def main():
-    sim_mode = "--sim" in sys.argv
-    store_mode = "--store" in sys.argv
+def _parse_cli_args(argv):
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="Package Aquarium channel zips (--store for <=3.90 MB Roku Store profile, --store-budget for V-47 pricing)."
+    )
+    ap.add_argument("--sim", action="store_true", help="Build browser/brs-node sim package.")
+    ap.add_argument("--store", action="store_true", help="Build Roku Store <= 3.90 MB starter package.")
+    ap.add_argument("--sim-species", default=None, help="SIM-ONLY roster pin to one species.")
+    ap.add_argument("--selftest-deterministic", action="store_true", help="Verify byte-identical deterministic packaging.")
+    ap.add_argument("--selftest", action="store_true", help="With --store, run Store archive selftests.")
+    ap.add_argument("--boot", action="store_true", help="With --store --selftest, also run offline brs-node boot.")
+    ap.add_argument("--store-budget", action="store_true", help="Print V-47 Store headroom & per-category byte breakdown (read-only).")
+    ap.add_argument(
+        "--price",
+        nargs="+",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Price one or more proposed asset file(s) against remaining Store headroom (implies --store-budget).",
+    )
+    ap.add_argument(
+        "--price-species",
+        nargs="+",
+        action="append",
+        default=[],
+        metavar="STEM",
+        help="Price one or more catalog species stems against remaining Store headroom (implies --store-budget).",
+    )
+    ap.add_argument("--json", action="store_true", help="With --store-budget, emit machine-readable JSON.")
+    return ap.parse_args(argv)
+
+
+def main(args=None):
+    if args is None:
+        args = _parse_cli_args(sys.argv[1:])
+    sim_mode = args.sim
+    store_mode = args.store
     # SIM-ONLY roster pin (see _sim_species_patch). Refused for any build that is
     # not --sim, so a pinned archive can never be mistaken for a shippable one.
-    sim_species = None
-    for arg in sys.argv[1:]:
-        if arg.startswith("--sim-species="):
-            sim_species = arg.split("=", 1)[1].strip()
+    sim_species = args.sim_species.strip() if args.sim_species else None
     if sim_species and not sim_mode:
         raise SystemExit("--sim-species needs --sim: a roster-pinned archive is a "
                          "capture instrument, never a shippable package")
@@ -460,6 +983,7 @@ def main():
     build_zip(entries, out_path)
     sz = os.path.getsize(out_path)
     if store_mode:
+        print(format_store_headroom_line(sz))
         sz_err = check_store_size(sz)
         if sz_err:
             print("STORE SIZE GATE FAIL:", sz_err)
@@ -483,8 +1007,13 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--selftest-deterministic" in sys.argv:
+    _args = _parse_cli_args(sys.argv[1:])
+    if _args.selftest_deterministic:
         selftest_deterministic()
-    if "--store" in sys.argv and "--selftest" in sys.argv:
-        selftest_store(run_boot=("--boot" in sys.argv))
-    main()
+    if _args.store_budget or _args.price or _args.price_species:
+        _flat_paths = [p for group in _args.price for p in group]
+        _flat_species = [s for group in _args.price_species for s in group]
+        print_store_budget(ROOT, paths=_flat_paths, species_stems=_flat_species, as_json=_args.json)
+    if _args.store and _args.selftest:
+        selftest_store(run_boot=_args.boot)
+    main(_args)

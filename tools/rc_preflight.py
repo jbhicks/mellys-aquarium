@@ -7,7 +7,8 @@ and Art Library contract in one run:
 
   1. Dev manifest, release-default hooks, catalog law, Static Analysis (`preflight.py`)
   2. Store archive manifest (Req 4.5), releaseMode flip, SceneGraph XML, size <= 3.9 MB,
-     byte-determinism, and starter-species contract (`package.py --store` + `preflight.check_store`)
+     V-47 standing headroom floor (>= 256 KiB), byte-determinism, and starter-species
+     contract (`package.py --store` + `preflight.check_store`)
   3. Channel Store branding sizes & 250 KiB budget (`store_branding.py`)
   4. CDN art library bundle build + verify in temp dir (`lib_cdn_bundle.py`)
   5. LIB-01 manifest integrity & ROKU-03 RAM budget (`lib_manifest_build.py`, `ram_budget_audit.py`)
@@ -103,7 +104,7 @@ def run_rc_checks(root=ROOT):
     metrics["version"] = ver
     record("preflight-dev", e_dev, "v%s, %d manifest fields, Static Analysis clean" % (ver, len(fields)))
 
-    # 2. Store preflight + in-memory Store archive build (determinism + <= 3.9 MB + Req 4.5)
+    # 2. Store preflight + in-memory Store archive build (determinism + <= 3.9 MB + V-47 headroom floor + Req 4.5)
     e_store = preflight.check_store(root)
     entries1, _ = package.collect_entries(root, sim_mode=False, store_mode=True)
     entries2, _ = package.collect_entries(root, sim_mode=False, store_mode=True)
@@ -116,15 +117,31 @@ def run_rc_checks(root=ROOT):
     sz_err = package.check_store_size(len(z1))
     if sz_err:
         e_store.append(sz_err)
+    hm = package.store_headroom_metrics(len(z1))
     store_md5 = hashlib.md5(z1).hexdigest()
     metrics["store_zip_bytes"] = len(z1)
+    metrics["store_zip_max_bytes"] = package.STORE_MAX_BYTES
+    metrics["store_headroom_bytes"] = hm["headroom_bytes"]
+    metrics["store_headroom_min_bytes"] = package.STORE_HEADROOM_MIN_BYTES
+    metrics["store_baseline_bytes"] = package.STORE_BASELINE_BYTES
+    metrics["store_delta_vs_baseline_bytes"] = hm["delta_vs_baseline_bytes"]
     metrics["store_zip_md5"] = store_md5
     metrics["store_zip_entries"] = len(entries1)
     record(
         "store-package",
         e_store,
-        "%d B (%.2f MB <= %.2f MB), %d entries, md5=%s"
-        % (len(z1), len(z1) / 1e6, package.STORE_MAX_BYTES / 1e6, len(entries1), store_md5[:12]),
+        "%d B (%.2f/%.2f MB), headroom %d B (%.1f KiB >= %.1f KiB floor), %+d B vs V-47, %d entries, md5=%s"
+        % (
+            len(z1),
+            len(z1) / 1e6,
+            package.STORE_MAX_BYTES / 1e6,
+            hm["headroom_bytes"],
+            hm["headroom_kib"],
+            hm["min_headroom_kib"],
+            hm["delta_vs_baseline_bytes"],
+            len(entries1),
+            store_md5[:12],
+        ),
     )
 
     # 3. Store branding
@@ -208,16 +225,39 @@ def run_selftest():
             if c["status"] != "PASS":
                 print("    -", c["name"], c["errors"])
         return 1
-    print("  [PASS] positive control: %d/%d RC checks PASS (store=%d B, cdn=%d B)"
-          % (len(report["checks"]), len(report["checks"]),
-             report["metrics"]["store_zip_bytes"], report["metrics"]["cdn_bytes"]))
+    print(
+        "  [PASS] positive control: %d/%d RC checks PASS (store=%d B, headroom=%d B >= %d B floor, cdn=%d B)"
+        % (
+            len(report["checks"]),
+            len(report["checks"]),
+            report["metrics"]["store_zip_bytes"],
+            report["metrics"]["store_headroom_bytes"],
+            report["metrics"]["store_headroom_min_bytes"],
+            report["metrics"]["cdn_bytes"],
+        )
+    )
 
-    # Negative control: missing required release doc must fail check_release_docs
+    # Negative control 1: missing required release doc must fail check_release_docs
     e_neg = check_release_docs(ROOT, missing_override=["docs/RELEASE-RUNBOOK.md"])
     if not any("docs/RELEASE-RUNBOOK.md" in e for e in e_neg):
         print("  [FAIL] neg-1: missing release doc was not caught")
         return 1
     print("  [PASS] neg-1: missing required release doc caught")
+
+    # Negative control 2 (V-47): breaching STORE_HEADROOM_MIN_BYTES while <= STORE_MAX_BYTES must fail
+    breach_sz = package.STORE_MAX_BYTES - package.STORE_HEADROOM_MIN_BYTES + 1
+    e_floor = package.check_store_size(breach_sz)
+    if not e_floor or "headroom" not in e_floor.lower():
+        print("  [FAIL] neg-2: Store headroom floor breach (%d B) was not caught (got=%r)" % (breach_sz, e_floor))
+        return 1
+    print("  [PASS] neg-2: Store headroom floor breach caught (%d B <= %d B ceiling)" % (breach_sz, package.STORE_MAX_BYTES))
+
+    # Negative control 3: exceeding STORE_MAX_BYTES must fail
+    e_ceil = package.check_store_size(package.STORE_MAX_BYTES + 1)
+    if not e_ceil or "exceeds hard ceiling" not in e_ceil:
+        print("  [FAIL] neg-3: Store ceiling overflow was not caught (got=%r)" % (e_ceil,))
+        return 1
+    print("  [PASS] neg-3: Store hard ceiling overflow caught")
     print("RC PREFLIGHT SELFTEST: ALL CONTROLS PASSED")
     return 0
 

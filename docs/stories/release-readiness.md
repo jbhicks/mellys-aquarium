@@ -115,7 +115,7 @@ separated.
 
 ## REL-02 — Roku Store `<= 4.0 MB` starter package & CDN library integration
 
-**Priority/status:** M4/M6 / Local slice COMPLETE — hardware & CDN hosting remain (`2026-12-01` `B-antigravity`, `A-grok`; hardened `2026-12-02` `release-lib`). `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3,582,361 B`** (`3.58 MB <= 3.90 MB` ceiling, `55 entries`, `md5 6ea1d77d415bc2ca91982977acfe30a0` — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, official REL-05 branding, SceneGraph `components/SettingsScene.{xml,brs}`, `source/lib_sha256.brs`, parked visitors/creatures omitted); `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. `tools/lib_cdn_bundle.py` builds & verifies the deterministic `store-delta` CDN bundle (`17 species, 32 files, 2,780,948 B / 2.65 MiB`; `--selftest` PASS with 4 negative controls), and `tools/sim/lib_e2e_test.py` proves `source/lib_*.brs` atomic `cachefs:/` promotion, relaunch resume, eviction recovery, corrupt/schema rejection, and offline fallback under `brs-node` (`LIB-E2E PASS`, 15 assertions). Remaining (blocked): Roku hardware `GetToFile` witness + static HTTPS CDN hosting.
+**Priority/status:** M4/M6 / Local slice COMPLETE — hardware & CDN hosting remain (`2026-12-01` `B-antigravity`, `A-grok`; hardened `2026-12-02` `release-lib`; V-47 standing headroom gate & asset pricing closed `2026-12-02`). `package.py --store` builds deterministic `dist/aquarium-store.zip` at **`3,582,694 B`** (`3.58 MB <= 3.90 MB` ceiling, `55 entries`, `md5 4f5d4c55b10a619bdaef92d90c3159bd`, post-`99a6d62` — **`317,306 B` / `309.9 KiB` headroom** vs `STORE_HEADROOM_MIN_BYTES = 262,144 B` / `256.0 KiB` standing floor, **`-1,641 B`** vs V-47 recorded baseline `3,584,335 B`, **`+55,162 B` / `+53.9 KiB`** remaining before the floor — 7 lossless starter species `_r.png` + `turn2_*_r.png`, load-time `_l` mirroring, lossless clean-alpha reef/sand layers, pal8 foliage sheets, official REL-05 branding, SceneGraph `components/SettingsScene.{xml,brs}`, `source/lib_sha256.brs`, parked visitors/creatures omitted). Per-category compressed breakdown (`tools/package.py --store-budget`): `scenery` `1,966,508 B` (`54.9%`, 20 files), `starter-fish` `1,314,390 B` (`36.7%`, 14 files), `branding/meta` `202,295 B` (`5.6%`, 5 files), `code/components` `92,327 B` (`2.6%`, 16 files), `zip-overhead` `7,174 B` (`0.2%`). V-47 standing gate prints the headroom summary on every `--store` build and `--store --selftest`, fails loudly on either `> 3,900,000 B` overflow or `< 262,144 B` headroom breach (both negative-controlled in `package.py --store --selftest` and `rc_preflight.py --selftest`), and prices any proposed lossless file or species before addition via `--store-budget --price <path>...` / `--price-species <stem>`. `package.py --store --selftest --boot` PASS (`booted=True crashed=False failed_loads=0`); `store-pkg-selftest` wired into `check_all.py` QUICK. `tools/lib_cdn_bundle.py` builds & verifies the deterministic `store-delta` CDN bundle (`17 species, 32 files, 2,780,948 B / 2.65 MiB`; `--selftest` PASS with 4 negative controls), and `tools/sim/lib_e2e_test.py` proves `source/lib_*.brs` atomic `cachefs:/` promotion, relaunch resume, eviction recovery, corrupt/schema rejection, and offline fallback under `brs-node` (`LIB-E2E PASS`, 15 assertions). Remaining (blocked): Roku hardware `GetToFile` witness + static HTTPS CDN hosting.
 
 ### Goal
 
@@ -163,8 +163,14 @@ full-fleet `dist/aquarium.zip` (`~13.3 MB` post-F12) for one-step sideloading.
      `visitors/` and `creatures/` PNGs unless enabled, and switching
      `mirrorMode()` to `"load"` when `_l.png` is absent—already supported by
      `main.brs` L244–247 fallback!).
-   - Enforces a **hard `<= 3,900,000` byte (`3.72 MiB`) size gate** so Store
-     builds can never drift above Roku's `4.0 MB` limit.
+   - Enforces a **hard `<= 3,900,000` byte (`3.72 MiB`) size ceiling** AND the
+     **V-47 standing headroom floor (`STORE_HEADROOM_MIN_BYTES = 262,144 B` /
+     `256.0 KiB`)**, printing the one-line `store-headroom` summary (exact zip
+     bytes, ceiling, headroom bytes/KiB, floor, and delta vs V-47 baseline
+     `3,584,335 B`) on every `--store` build and `--store --selftest`.
+   - Provides `--store-budget`, `--price <path>...`, and `--price-species <stem>`
+     so any proposed lossless asset or catalog species is priced against
+     remaining Store headroom in memory *before* it is added.
 4. **Finish `LIB-02` `S3b-dev` + `S4` (`cachefs:/` live swap + HTTPS CDN):**
    - Witness `roUrlTransfer.GetToFile` binary fidelity on the `3830R`.
    - Host versioned `lib_manifest.json` + remaining 17 species packs over HTTPS
@@ -181,8 +187,15 @@ full-fleet `dist/aquarium.zip` (`~13.3 MB` post-F12) for one-step sideloading.
 ### Regression coverage
 
 - `package.py --store --selftest`: verifies byte reproducibility, `<= 3.9 MB`
-  archive ceiling, `brs-node` offline boot with zero network access, and zero
-  missing-asset errors when `cachefs:/` is empty or wiped mid-run.
+  archive ceiling, `>= 256.0 KiB` (`262,144 B`) V-47 standing headroom floor,
+  both negative controls (ceiling overflow AND headroom-floor breach while still
+  `<= 3.90 MB`), budget breakdown sum invariance + sample species pricing,
+  `brs-node` offline boot with zero network access, and zero missing-asset
+  errors when `cachefs:/` is empty or wiped mid-run.
+- `package.py --store-budget`: prints standing headroom summary, per-category
+  compressed breakdown (`starter-fish`, `scenery`, `code/components`,
+  `branding/meta`, `zip-overhead`), and exact projected byte/headroom impact
+  for `--price <path>...` or `--price-species <stem>`.
 
 ### Acceptance
 
@@ -194,7 +207,7 @@ HTTPS without exceeding the `37–40 MiB` bitmap heap budget.
 
 ## REL-03 — Roku Screensaver certification, Static Analysis & release telemetry gate
 
-**Priority/status:** M6 / Local slice COMPLETE (2026-12-01 `A-grok`; Static Analysis hardening 2026-12-02 `release-lib`). `preflight.py --store` and `preflight.py --selftest` PASS (positive + 7 negative controls). Measured store zip `3,582,361 B` (`3.58 MB`, ceiling `3,900,000 B`). Dev root `manifest` keeps `supports_input_launch=1` and `title=Aquarium`; the Store archive drops **both** `supports_input_launch=` and `title=` per official Roku Developer Requirement 4.5 standalone screensaver docs (proven booting cleanly under `brs-node 2.7.3`). `preflight.py` now mechanically enforces: Req 4.5 manifest keys, zero deprecated SDK1 visual components (`roListScreen`, etc.), zero bare `stop` statements, zero OS 16 top-level `.brs` statements, well-formed SceneGraph XML + script URI resolution, and HTTPS-only `libBaseUrl()`. `releaseMode()` stays `return false` in the tree and flips to `return true` inside the Store zip. Dashboard Static Analysis upload and `< 2.5 s` hardware cold boot remain blocked on Roku hardware + `genkey` (`REL-07`).
+**Priority/status:** M6 / Local slice COMPLETE (2026-12-01 `A-grok`; Static Analysis hardening 2026-12-02 `release-lib`; V-47 headroom floor 2026-12-02). `preflight.py --store` and `preflight.py --selftest` PASS (positive + 7 negative controls). Measured post-`99a6d62` store zip `3,582,694 B` (`3.58 MB`, ceiling `3,900,000 B`, headroom `317,306 B` / `309.9 KiB >= 256.0 KiB` floor, `-1,641 B` vs V-47 baseline `3,584,335 B`). Dev root `manifest` keeps `supports_input_launch=1` and `title=Aquarium`; the Store archive drops **both** `supports_input_launch=` and `title=` per official Roku Developer Requirement 4.5 standalone screensaver docs (proven booting cleanly under `brs-node 2.7.3`). `preflight.py` now mechanically enforces: Req 4.5 manifest keys, zero deprecated SDK1 visual components (`roListScreen`, etc.), zero bare `stop` statements, zero OS 16 top-level `.brs` statements, well-formed SceneGraph XML + script URI resolution, and HTTPS-only `libBaseUrl()`. `releaseMode()` stays `return false` in the tree and flips to `return true` inside the Store zip. Dashboard Static Analysis upload and `< 2.5 s` hardware cold boot remain blocked on Roku hardware + `genkey` (`REL-07`).
 
 ### Goal
 
