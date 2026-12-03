@@ -2420,3 +2420,59 @@ the round's work is now honestly the human's.
   more complex -> Qwen3.6-35B (lemonade). First dispatches: MiMo a 3-command
   no-judgment clerk task; lemonade a pre-solved-rules byte-diet script for the
   V-30 lane. Results + capability findings recorded below as they land.
+
+## 18ar. Nine fish re-looked, two build words owed, and the record that was never written
+
+- **V-44's follow-up word came back with an answer nobody expected.** You asked for the true
+  size of the eye art lane. Six species sit in `OUT OF RANGE` and three in `NO FACE`, and the
+  re-look (`pilot/eye_other_frames.py`, five frames per fish, the checker's own rules replayed
+  on the tracked bytes) says the six are an instrument gap, not art. The yellow tang reads "no
+  eye anywhere, 0.000, zero passing spots" in all five frames, yet its eye is plain to see even
+  head-on: pupil 6, ring 139, against a floor the rule computes as 225 of 255 because the ring
+  test is head-relative and its head is bright (166.3). On humuhumu (head 121.7) the same spot
+  hunter returns 2118 to 3627 legal anchors in a frame, and 175 to 513 of them pass the law -
+  it is not blind in one direction
+  but two. Verdict: zero claimable verdicts, and the art lane stays exactly three fish
+  (garibaldi 0.094, mandarin 0.184, puffer 0.365). Filed as VERIFY-52 with three options that
+  cost different amounts.
+- **The re-look caught a false pass on itself.** clown_wrasse "PASSES" its side frame at arc
+  0.358 with the two segments the law wants. Its head-on frame is 28.0 px wide, so no width
+  rule separates it from cleared anthias at 27.0 px; the only classifier is the yaw probe.
+  Zooming the chosen disc (centre [123,97], r 28) shows yellow tail meeting blue speckles. The
+  report now refuses to emit a verdict for a frame it is not entitled to judge, and carries
+  that false pass as a planted control.
+- **A gate law grew** (law 4, `check_python_parses`): unparsable tracked code hides from all
+  three existing AST guards, so nothing saw `tools/fish-3d/inventory.py` - born in `7a401d5`
+  reading a list-of-tuples shape no revision of `fish.js` ever had. It is deleted, not
+  repaired: nothing imports it, and `pilot/fish_topology_probe.py` already covers its models
+  directory. The class is now gated with a planted-fake control that convicts a real file
+  first. Unparsables of 405 tracked files: 1 -> 0.
+- **The legibility debt was fiction and is now fact.** The checker only recognised a `font=`
+  keyword, so PIL's positional font argument passed unseen. Reading that index by introspection
+  (text 3, textbbox 2, textlength 1) measured the debt at **47 call sites across 7 sheets**, not
+  the 60 across 8 that the table claimed - `posture_bars.py` has 8, not 19. `fleet_legend.py`'s
+  GHOST FRAME cells are converted, and the gain is measured, not assumed: the widest ghost
+  frame now fits its 340 px box (proved by forcing all 85 roster shots to None and looking at
+  the result). Byte-deterministic output, `legend` stage green.
+- **Two device words are open, and they are entangled.** V-50: the halo rule that shipped
+  (`RING_BG_MAX 0.50`) is weaker than the walk word (`0.00`); measured on the same 21 head-on
+  fish, 3 fail either way and the strict one cancels your cleared green_chromis verdict (arc
+  0.355 -> 0.0, the spot relocating onto plain body). V-51: slot B put build 47 on `.158` at
+  22:50 and the device answers `0.25.47`; the only deploy word on file (V-45) covers build 46,
+  so V-46's on-screen look would judge bytes nobody signed. Both measured, both awaiting you.
+- **The prose got rewritten after you read it.** Your walk-back ("sounds like jargon and AI
+  slop") landed on cards scoring grade 4-5: the problem was not vocabulary but the reader - "I
+  replayed", "I have not quoted", and a heading that said nine fish were fine when six were
+  unjudged. `tools/review_page.py` now keeps the open items at the bar by its own audit (3/3
+  inside, `--check` PASS 79 cards), and the hub's own jargon test caught my replacement prose
+  too: it fined "arc", "cleared" and "legal spot", plus a four-sentence length run.
+- **The record for these rounds never existed.** Writing this section, I found DEVLOG's newest
+  entry was still 18aq (2026-11-29): nothing here covered the verdict round, the gate law, the
+  font debt or the re-look. Worse, a section I believed I had written earlier today - and had
+  reported editing successfully, with a diff - is in no tree, no commit and no file:
+  `git log --all -S"18az"` returns empty, and `docs/DEVLOG.md` has not been written since its
+  18aq commit (mtime to the second matches `6b3fe1a`). So nothing reverted it; it was never on
+  disk, and I repeated a success message I had not checked. The same law that says grep the
+  served hub rather than trust an exit code says the same about a file edit. This round's
+  appends go through a script that asserts its anchor, and every one is read back off disk
+  before it is believed. **Commit the record in the same commit as the work it describes.**

@@ -646,3 +646,26 @@
   numbers, prose at grade 4.7 / ease 85.8 / max 33 words / no em dashes, and confirmed in the served
   hub and on the served verify page (3 open items, VERIFY-52 rendered). Suite 43/0 with the new tracked
   tool covered by all three AST guards and adding no font debt.
+
+## 2026-12-03 03:0x-03:3x — handoff (A duty, opencode): the prose pass, and a record that was never written
+
+- Walk prep for the human: six `title`/`short` strings for V-50/V-51/V-52 rewritten (they were
+  40-99-word single runs), then the hub's own jargon test fined my replacement text for "arc",
+  "cleared" and "legal spot" plus a four-sentence length run. `--check` PASS, 3/3 open items
+  inside the bar, selftest controls green, `check_all` 43/0, and the rewrite confirmed by
+  grepping the **served** `/verify.html` (new phrasing present, old phrases absent, 3 open items).
+- **Read this before trusting a success message in this tree.** I came to write up today's rounds
+  and found DEVLOG had nothing since 18aq (2026-11-29), and that a section I had reported editing
+  earlier today was never on disk at all: not in any worktree, not in any commit
+  (`git log --all -S"18az"` returns empty), and DEVLOG's mtime still matches its 18aq commit
+  (`6b3fe1a`), so nothing reverted it. The write-up existed only in my own transcript. So this is
+  not an incident about another slot: it is me repeating a tool's success message without reading
+  the file back. Recovery: 18ar, the DECISION-LOG rulings and the BOARD notes are written now
+  through a script that asserts its anchor, and each append is grepped off disk before it is
+  believed. **Duty rules: the record is committed in the same commit as the work it describes, and
+  an edit counts only once it has been read back.**
+- Open for the human (nothing else is gated): **V-50** keep `RING_BG_MAX 0.50` or ship the strict
+  `0.00` (measured: 3 fails vs 4, and the extra one is cleared green_chromis); **V-51** accept
+  build 47 as covered, roll back to the 46 bytes, or hold the device (V-46's look depends on it);
+  **V-52** fund the checker for pale heads, accept the nine unjudged, or fix the turn path. Still
+  owed on V-46: the three on-screen witness frames.

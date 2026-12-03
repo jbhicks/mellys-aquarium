@@ -7676,3 +7676,35 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
 - **Not taken:** no art promotion, no deploy word, no shipped gate threshold lowered. Two new board
   tickets (evidence-sheet legibility debt; the unparsable tracked `tools/fish-3d/inventory.py`) and the
   art-defect ticket stay open pending the other-frame re-look the walk word asked for.
+
+## 2026-12-03 - the eye work counted honestly, and two build words the fleet owes you
+
+- **What this round decides.** The V-44 word was "fix the checker's aim, then count the work".
+  The aim is fixed and the count came back: three real art defects, six species the checker
+  cannot see (instrument, not art), and three sheets with no frontal frame to judge. Filed as
+  VERIFY-52 rather than quietly re-tagged, because a wrong-but-quiet label is how the yellow
+  tang ended up reporting "no eye anywhere" on a fish with a visible eye.
+- **Ruled: no width rule for `NO FACE`.** clown_wrasse is tagged NO FACE at a 28.0 px head-on
+  frame while cleared anthias is 27.0 px, so frame width cannot separate them and the face
+  question stays with the yaw probe. An invented threshold here would have been a gate tuned to
+  one fish, the error V-41 ruled against.
+- **Ruled: the six OUT-OF-RANGE species are not an art lane.** The ring floor is head-relative
+  (ring >= 1.35 x head mean), so a bright head has to be nearly white to pass: yellow tang needs
+  225 of 255 where its real ring measures 139. Same blindness runs the other way on humuhumu,
+  which returns thousands of legal anchors. Any verdict from those frames is unsupported, which
+  is the E1 law again: a single-species-calibrated detector is not a fleet gate.
+- **Ruled open, yours to call (V-50, V-51).** The shipped halo rule versus the strict walk
+  word, and which bytes the on-screen look judges. Measured both: 0.50 gives 3 fails, 0.00
+  gives 4 and cancels cleared green_chromis; the device answers `0.25.47` while the only deploy
+  word covers 46. Neither is decided for you, and nothing ships or rolls back without the word.
+- **Correction, dated (V-44 card prose).** The card told you to "run it yourself and see" the
+  verdict on the cleared anthias. That is false in present tense - it replays a 2026-12-03
+  snapshot where anthias reads PASS. The sentence now says which verdict to expect and which
+  number to watch. The card text stands as the walk heard it; the correction is inline.
+- **Correction, measured (font debt).** `LEGIBILITY_DEBT` claimed 60 sites across 8 sheets; the
+  instrument could not see positional PIL font arguments. The measured number is **47 across 7**,
+  and `posture_bars.py` was 8 rather than 19. Lowering the ceiling is not the finding; a broken
+  ruler is.
+- **Not taken:** no art promotion, no deploy, no rollback, no shipped gate threshold changed.
+  `dist/aquarium.zip` still holds build-46 bytes, so no packaging claim is made for 47. The
+  eye art lane stays three fish until VERIFY-52 is called.
