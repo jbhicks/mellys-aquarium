@@ -146,6 +146,8 @@ function libSyncLibrary(manifest as object, cacheIndex as object, tr as object) 
         end if
         print "LIBFETCH file="; entry.path; " result="; result$; " reason="; res.reason; " bytes="; Mid(Str(res.got), 2)
     end for
-    skipped = manifest.files.Count() - plan.Count()
+    totalFiles = 0
+    if manifest <> invalid and manifest.files <> invalid then totalFiles = manifest.files.Count()
+    skipped = totalFiles - plan.Count()
     return { fetched: fetched, skipped: skipped, failed: failedPaths.Count() }
 end function

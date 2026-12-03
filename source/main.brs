@@ -1234,7 +1234,10 @@ sub initScenery(ctx as object)
         else
             col = sceneTint(ctx, item.tintKey, ctx.lightBucket)
             bm = raw
-            if col <> &HFFFFFFFF then bm = modulatedCopy(raw, col)
+            if col <> &HFFFFFFFF then
+                tinted = modulatedCopy(raw, col)
+                if tinted <> invalid then bm = tinted
+            end if
             sceneInstall(ctx, item, bm, ctx.lightBucket)
             ctx.sceneBuilds = ctx.sceneBuilds + 1
         end if
@@ -1503,6 +1506,11 @@ function sceneMaintenance(ctx as object) as boolean
     bm = ctx.sceneRaw
     if col <> &HFFFFFFFF then bm = modulatedCopy(ctx.sceneRaw, col)
     ctx.sceneRaw = invalid
+    if bm = invalid then
+        print "[aquarium] scenery: FAILED to tint "; item.file; " (no bitmap memory)"
+        ctx.sceneJob = ctx.sceneJob + 1
+        return true
+    end if
     sceneInstall(ctx, item, bm, ctx.lightBucket)
     ctx.sceneBuilds = ctx.sceneBuilds + 1
     ctx.sceneJob = ctx.sceneJob + 1
@@ -1670,7 +1678,19 @@ sub cleanerSkin(ctx as object)
     c = ctx.cleaner
     col = cleanerTint(ctx.lightBucket)
     bR = modulatedCopy(c.rawR, col)
-    bL = modulatedCopy(c.rawL, col)
+    bL = invalid
+    if bR <> invalid then bL = modulatedCopy(c.rawL, col)
+    if bR = invalid or bL = invalid then
+        print "[aquarium] cleaner: FAILED to tint (no bitmap memory)"
+        if c.right.count() = 0 then
+            c.right = frameRegions(c.rawR, c.nf, c.fw, c.fh)
+            c.left = frameRegions(c.rawL, c.nf, c.fw, c.fh)
+            c.bytes = bitmapBytes(c.rawR) + bitmapBytes(c.rawL)
+            c.frame = -99
+        end if
+        c.light = ctx.lightBucket
+        return
+    end if
     c.right = frameRegions(bR, c.nf, c.fw, c.fh)
     c.left = frameRegions(bL, c.nf, c.fw, c.fh)
     c.bytes = bitmapBytes(c.rawR) + bitmapBytes(c.rawL) + bitmapBytes(bR) + bitmapBytes(bL)
@@ -2556,6 +2576,11 @@ sub runAquarium()
                     f.shadow.Remove()
                     f.shadow = invalid
                 end if
+                f.pitchBmA = invalid
+                f.pitchBmB = invalid
+                f.pitchRegA = invalid
+                f.pitchRegB = invalid
+                f.pitch = invalid
                 releaseArt(ctx, f.art)
                 f.art = invalid
                 ctx.fish.delete(i)

@@ -19,6 +19,15 @@ function libIndexFilePath() as string
     return "cachefs:/aquarium/lib/index.json"
 end function
 
+function libSafeRelPath(relPath as string) as boolean
+    if relPath = "" then return false
+    if Left(relPath, 1) = "/" then return false
+    if Instr(1, relPath, "..") > 0 then return false
+    if Instr(1, relPath, "\") > 0 then return false
+    if Instr(1, relPath, ":") > 0 then return false
+    return true
+end function
+
 sub libEnsureParentDirs(relPath as string)
     fs = CreateObject("roFileSystem")
     if fs = invalid then return
@@ -39,7 +48,7 @@ sub libEnsureParentDirs(relPath as string)
 end sub
 
 function libWriteCacheFile(relPath as string, ba as object) as boolean
-    if relPath = "" or ba = invalid then return false
+    if not libSafeRelPath(relPath) or ba = invalid then return false
     fs = CreateObject("roFileSystem")
     if fs = invalid then return false
     libEnsureParentDirs(relPath)
@@ -122,6 +131,7 @@ sub libSaveCacheIndex(idx as object)
 end sub
 
 function libResolveArtPath(relPath as string) as string
+    if not libSafeRelPath(relPath) then return ""
     fs = CreateObject("roFileSystem")
     idx = libLoadCacheIndex()
     if idx <> invalid and idx.paths <> invalid and idx.paths.DoesExist(relPath) then
@@ -148,6 +158,7 @@ end function
 
 function libManifestCompatible(man as dynamic, wantFrames as integer) as boolean
     if Type(man) <> "roAssociativeArray" then return false
+    if Type(man.schema) <> "String" and Type(man.schema) <> "roString" then return false
     if man.schema <> "lib-01" then return false
     if man.fish = invalid or Type(man.fish) <> "roAssociativeArray" then return false
     if man.DoesExist("version") and man.version <> invalid then
@@ -158,7 +169,12 @@ function libManifestCompatible(man as dynamic, wantFrames as integer) as boolean
     end if
     if wantFrames > 0 and man.DoesExist("engine_laws") and Type(man.engine_laws) = "roAssociativeArray" then
         if man.engine_laws.DoesExist("swim_frames") and man.engine_laws.swim_frames <> invalid then
-            if Int(man.engine_laws.swim_frames) <> wantFrames then return false
+            sf = man.engine_laws.swim_frames
+            st = Type(sf)
+            if st <> "Integer" and st <> "roInt" and st <> "roInteger" and st <> "Float" and st <> "roFloat" and st <> "Double" and st <> "roDouble" and st <> "LongInteger" and st <> "roLongInteger" then
+                return false
+            end if
+            if Int(sf) <> wantFrames then return false
         end if
     end if
     return true
@@ -185,15 +201,16 @@ function libCollectManifestEntries(man as object, base as string, maxFiles as in
         for each stem in stems
             if maxFiles > 0 and entries.Count() >= maxFiles then exit for
             sp = man.fish[stem]
+            if sp = invalid or Type(sp) <> "roAssociativeArray" or sp.sheets = invalid or Type(sp.sheets) <> "roAssociativeArray" then continue for
             if tierOrder then
                 if libTierRank(sp.tier) <> targetRank then continue for
             end if
-            if sp = invalid or sp.sheets = invalid then continue for
             sheets = sp.sheets
             for each sk in sheets.keys()
                 if maxFiles > 0 and entries.Count() >= maxFiles then exit for
                 s = sheets[sk]
-                if s = invalid or s.file = invalid then continue for
+                if s = invalid or Type(s) <> "roAssociativeArray" or s.file = invalid then continue for
+                if (Type(s.file) <> "String" and Type(s.file) <> "roString") or not libSafeRelPath(s.file) then continue for
                 if skipBundled and fs <> invalid and fs.Exists("pkg:/" + s.file) then
                     continue for
                 end if

@@ -1,16 +1,20 @@
 """cleaner_behavior_test.py - generalized regression for the cleaner-wrasse
-behavior milestone (v0.25.20 candidate): resident reef excursions + an
-occasional roaming second cleaner.
+behavior milestone (v0.25.20+): resident reef excursions + an occasional
+roaming second cleaner.
 
-Mirrors the ACTUAL arithmetic of updateCleaner()/updateRoam() from
-source/main.brs (source-contract checks C1-C6 bind this file to those bytes;
-if the BrightScript drifts, the contract fails), then simulates a long day and
-proves the laws:
+Mirrors the ACTUAL arithmetic of updateCleaner()/updateRoam() from the
+modularized BrightScript source (`source/fish_behavior.brs`,
+`source/reef_anchors.brs`, `source/main.brs`, `source/fish_catalog.brs`).
+Source-contract checks C1-C10 bind this file to those live bytes (if the
+BrightScript drifts, the contract fails), negative controls NC1-NC8 prove
+planted contract regressions fail loudly, and the seeded simulation proves
+the runtime behavior laws:
 
   L1 EXCURSIONS HAPPEN AND RETURN   over the horizon the resident leaves the
       station several times and every excursion ends back home; station-mode
-      positions are NOT constant (spread > a dance-radius threshold) and some
-      frames are far (> 120*sc) from home.
+      positions are NOT constant (spread > a dance-radius threshold), some
+      frames are far (> 120*sc) from home, and excursions reach the
+      left-of-center reef stops (x < 500*sc, unreachable from station x=785).
   L2 CLEANING PRESERVED             clients are still picked (and only while
       mode="station"), cleaning completes, and during cleaning the cleaner's
       z alternates client+1 / client-1 (front/behind switching alive).
@@ -25,31 +29,74 @@ proves the laws:
       exist with BOTH cleaners on screen (duration > 5 s); picks keep firing
       during and after crossings.
   L6 SHARED ART / CATALOG INTACT    source contract: exactly two cleaner-art
-      bitmap decodes, roam reads the resident's live region tables, and
-      cleaner_wrasse is NOT in fishCatalog.
+      resolutions/decodes in initFeeding, roam reads the resident's live
+      region tables, and cleaner_wrasse is NOT in fishCatalog.
 
-Deterministic (seeded); run: python tools/sim/cleaner_behavior_test.py
-Exit 0 = all laws pass. Pure stdlib + PIL (art size only).
+Deterministic (seeded); run:
+  /home/josh/.venvs/aquarium/bin/python tools/sim/cleaner_behavior_test.py
+Exit 0 = all contracts, negative controls, and laws pass. Pure stdlib.
 """
 import math
 import os
 import random
 import re
+import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCE = os.path.join(ROOT, "source", "main.brs")
+SRC_BEHAVIOR = os.path.join(ROOT, "source", "fish_behavior.brs")
+SRC_ANCHORS = os.path.join(ROOT, "source", "reef_anchors.brs")
+SRC_MAIN = os.path.join(ROOT, "source", "main.brs")
+SRC_CATALOG = os.path.join(ROOT, "source", "fish_catalog.brs")
+CLEANER_PNG = os.path.join(ROOT, "images", "fish", "cleaner_wrasse_r.png")
 
-# ---- constants mirrored from source/main.brs (contract-checked) -------------
-STATION = {"x": 785.0, "y": 582.0, "top": 594.0}
-WAYPOINTS = [(230.0, 542.0), (324.0, 548.0), (392.0, 516.0), (620.0, 556.0),
-             (706.0, 540.0), (840.0, 500.0), (896.0, 476.0)]
+
+def load_sources():
+    return {
+        "behavior": open(SRC_BEHAVIOR, encoding="utf-8").read(),
+        "anchors": open(SRC_ANCHORS, encoding="utf-8").read(),
+        "main": open(SRC_MAIN, encoding="utf-8").read(),
+        "catalog": open(SRC_CATALOG, encoding="utf-8").read(),
+    }
+
+
+def cleaner_frame_dims(catalog_src):
+    m = re.search(r"(?ms)^function\s+fishFrames\s*\(.*?return\s+(\d+).*?^end function", catalog_src)
+    nf = int(m.group(1)) if m else 12
+    if os.path.isfile(CLEANER_PNG):
+        hdr = open(CLEANER_PNG, "rb").read(24)
+        if len(hdr) >= 24 and hdr[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", hdr[16:24])
+            return float(w // nf), float(h)
+    return 100.0, 31.0
 
 
 def tuning():
     return dict(idleMin=26.0, idleRand=42.0, legsMin=2, legsMax=4,
                 figMin=3.2, figRand=3.6, legMaxT=9.0,
                 roamChance=0.55, roamTry=16.0, roamGapMin=70.0, roamGapRand=120.0)
+
+
+def _fn_body(src, kind, name):
+    m = re.search(r"(?ms)^%s\s+%s\s*\(.*?^end\s+%s" % (kind, name, kind), src)
+    return m.group(0) if m else ""
+
+
+def parse_station(anchors_src):
+    body = _fn_body(anchors_src, "function", "reefAnchorStation")
+    m = re.search(r"return\s*\{\s*x:\s*([\d.]+),\s*y:\s*([\d.]+),\s*top:\s*([\d.]+)\s*\}", body)
+    if not m:
+        return None
+    return {"x": float(m.group(1)), "y": float(m.group(2)), "top": float(m.group(3))}
+
+
+def parse_waypoints(anchors_src):
+    body = _fn_body(anchors_src, "function", "reefAnchorCleaner")
+    m = re.search(r"return\s*\[(.*?)\]", body, re.S)
+    if not m:
+        return []
+    pts = re.findall(r"\{\s*x:\s*([\d.]+),\s*y:\s*([\d.]+)\s*\}", m.group(1))
+    return [(float(a), float(b)) for a, b in pts]
 
 
 class Rand:
@@ -69,44 +116,61 @@ def trunc(v):
 
 
 # ---- source contract --------------------------------------------------------
-def contract():
-    src = open(SOURCE, encoding="utf-8").read()
+def contract(sources=None):
+    if sources is None:
+        sources = load_sources()
+    beh = sources["behavior"]
+    anc = sources["anchors"]
+    main = sources["main"]
+    cat = sources["catalog"]
     checks = []
 
-    def rx(name, pattern, count=None):
-        n = len(re.findall(pattern, src))
+    def rx(name, text, pattern, count=None):
+        n = len(re.findall(pattern, text))
         ok = (n == count) if count is not None else (n > 0)
         checks.append((name, ok, "%d match(es)" % n))
 
-    rx("C1 picker gated to station mode", r"if c\.cd <= 0 and c\.mode = \"station\" then")
-    rx("C1b night tuck z=14 kept", r"z = 14", 1)
-    rx("C1c excursion night-abort resets mode", r"if night then\s*\n\s*if c\.mode <> \"station\" then")
-    rx("C2 z-order front/behind kept", r"z = cz \+ 1")
-    rx("C2b z-order behind kept", r"z = cz - 1")
-    rx("C3 station dance formula kept", r"Sin\(c\.t \* 0\.7\) \* 16 \* sc")
-    rx("C4 figure-eight excursion dance", r"q \* 2 \+ 1\.5708")
-    rx("C5 roam reads resident region live", r"r\.sprite\.SetRegion\(c\.right\[fi\]\)")
-    rx("C5b roam reads resident left region live", r"r\.sprite\.SetRegion\(c\.left\[fi\]\)")
-    rx("C6 exactly two cleaner-art decodes",
-       r"CreateObject\(\"roBitmap\", \"pkg:/images/fish/cleaner_wrasse_", 2)
-    # fishCatalog must not gain the cleaner
-    m = re.search(r"(?im)^\s*function\s+fishCatalog\s*\(\).*?^\s*end\s+function", src, re.S)
-    ok = bool(m) and "cleaner" not in m.group(0).lower()
-    checks.append(("C7 cleaner_wrasse absent from fishCatalog", ok,
-                   "catalog fn found: %s" % bool(m)))
-    # C8: per-frame allocation fix (review 2026-11-14): the tuning AA is built
-    # ONCE at init; the per-frame subs only read the cached reference.
-    def fbody(name):
-        mm = re.search(r"(?ms)^sub\s+" + name + r"\s*\(.*?^end sub", src)
-        return mm.group(0) if mm else ""
-    uc, ur = fbody("updateCleaner"), fbody("updateRoam")
+    uc = _fn_body(beh, "sub", "updateCleaner")
+    ur = _fn_body(beh, "sub", "updateRoam")
+    init_f = _fn_body(beh, "sub", "initFeeding")
+    c_tune = _fn_body(beh, "function", "cleanerTuning")
+    c_wps = _fn_body(beh, "function", "cleanerWaypoints")
+    st_fn = _fn_body(main, "function", "stationSpot")
+
+    rx("C1 picker gated to station mode", uc, r"if c\.cd <= 0 and c\.mode = \"station\" then", 1)
+    rx("C1b night tuck z=14 kept", uc, r"z = 14", 1)
+    rx("C1c excursion night-abort resets mode", uc, r"if night then\s*\n\s*if c\.mode <> \"station\" then", 1)
+    rx("C2 z-order front/behind kept", uc, r"z = cz \+ 1", 1)
+    rx("C2b z-order behind kept", uc, r"z = cz - 1", 1)
+    rx("C3 station dance formula kept", uc, r"Sin\(c\.t \* 0\.7\) \* 16 \* sc", 1)
+    rx("C4 figure-eight excursion dance", uc, r"q \* 2 \+ 1\.5708", 1)
+    rx("C5 roam reads resident region live", ur, r"r\.sprite\.SetRegion\(c\.right\[fi\]\)", 1)
+    rx("C5b roam reads resident left region live", ur, r"r\.sprite\.SetRegion\(c\.left\[fi\]\)", 1)
+
+    # C6: cleaner art resolved & decoded exactly twice in initFeeding (r + l),
+    # and never duplicated in other modules.
+    res_n = len(re.findall(r'libResolveArtPath\("images/fish/cleaner_wrasse_[rl]\.png"\)', init_f))
+    dec_n = len(re.findall(r'CreateObject\("roBitmap",\s*cPath[RL]\)', init_f))
+    other_n = len(re.findall(r"cleaner_wrasse_[rl]\.png", main + anc + cat))
+    checks.append(("C6 exactly two cleaner-art decodes",
+                   res_n == 2 and dec_n == 2 and other_n == 0,
+                   "resolve=%d decode=%d other=%d" % (res_n, dec_n, other_n)))
+
+    # C7: fishCatalog (now in source/fish_catalog.brs) must not gain the cleaner
+    fc = _fn_body(cat, "function", "fishCatalog")
+    checks.append(("C7 cleaner_wrasse absent from fishCatalog",
+                   bool(fc) and "cleaner" not in fc.lower(),
+                   "catalog fn found: %s" % bool(fc)))
+
+    # C8: per-frame allocation fix: tuning AA built ONCE at init; update subs read cache.
     checks.append(("C8 update bodies read cached tuning",
                    bool(uc) and bool(ur)
                    and all("cleanerTuning(" not in b for b in (uc, ur))
                    and all("ctx.cleanerTn" in b for b in (uc, ur)),
                    "no cleanerTuning() call in either per-frame sub"))
     rx("C8b tuning AA built exactly once (initFeeding cache)",
-       r"ctx\.cleanerTn\s*=\s*cleanerTuning\(\)", 1)
+       beh, r"ctx\.cleanerTn\s*=\s*cleanerTuning\(\)", 1)
+
     # C9: allocation-token sweep of the hot paths. Surviving tokens must be
     # event-guarded: 1 pick-task AA in updateCleaner, 2 entry sprites in
     # updateRoam; nothing else may allocate on these paths.
@@ -121,38 +185,134 @@ def contract():
                    "region/bitmap objects never built on the frame path"))
     checks.append(("C9d debug + event prints stay guarded",
                    "if ctx.cdbg then" in uc and ur.count('print "[aquarium]') == 2,
-                   "updateRoam prints: 2 (enter/leave events)"))
+                   "updateRoam prints: %d (expect 2 enter/leave events)"
+                   % ur.count('print "[aquarium]')))
+
+    # C9e: modular wiring across main.brs -> fish_behavior.brs -> reef_anchors.brs
+    wired_main = ("updateCleaner(ctx, dt)" in main and "updateRoam(ctx, dt)" in main
+                  and "reefAnchorStation()" in st_fn)
+    wired_beh = "reefAnchorCleaner()" in c_wps
+    checks.append(("C9e modular wiring main/behavior/anchors intact",
+                   wired_main and wired_beh,
+                   "main_wired=%s beh_wired=%s" % (wired_main, wired_beh)))
 
     # mirrored constant drift guards
-    for name, pat in [
-        ("M idleMin 26.0", r"idleMin: 26\.0, idleRand: 42\.0"),
-        ("M legs", r"legsMin: 2, legsMax: 4"),
-        ("M fig", r"figMin: 3\.2, figRand: 3\.6"),
-        ("M legMaxT", r"legMaxT: 9\.0"),
-        ("M roam", r"roamChance: 0\.55, roamTry: 16\.0"),
-        ("M roamGap", r"roamGapMin: 70\.0, roamGapRand: 120\.0"),
-        ("M station spot", r"return \{ x: 785\.0, y: 582\.0, top: 594\.0 \}"),
-        ("M vmax 170sc", r"vmax = 170 \* sc"),
-        ("M spring k=7", r"k = 7\.0"),
+    for name, text, pat in [
+        ("M idleMin 26.0", c_tune, r"idleMin:\s*26\.0,\s*idleRand:\s*42\.0"),
+        ("M legs", c_tune, r"legsMin:\s*2,\s*legsMax:\s*4"),
+        ("M fig", c_tune, r"figMin:\s*3\.2,\s*figRand:\s*3\.6"),
+        ("M legMaxT", c_tune, r"legMaxT:\s*9\.0"),
+        ("M roam", c_tune, r"roamChance:\s*0\.55,\s*roamTry:\s*16\.0"),
+        ("M roamGap", c_tune, r"roamGapMin:\s*70\.0,\s*roamGapRand:\s*120\.0"),
+        ("M vmax 170sc", uc, r"vmax = 170 \* sc"),
+        ("M spring k=7", uc, r"k = 7\.0"),
     ]:
-        rx(name, pat)
-    wp = re.search(r"function cleanerWaypoints.*?return \[(.*?)\]\s*end function", src, re.S)
-    pts = re.findall(r"\{ x: ([\d.]+), y: ([\d.]+) \}", wp.group(1)) if wp else []
-    got = [(float(a), float(b)) for a, b in pts]
-    checks.append(("M waypoints match mirror", got == WAYPOINTS, "%s" % got))
-    # C10: excursion coverage (review fix 2) - both reef halves, inside walls
-    left = [p for p in got if p[0] < 340.0]
-    xs = [p[0] for p in got]
-    checks.append(("C10 waypoint set covers the reef's left half",
-                   len(got) >= 6 and len(left) >= 2 and min(xs) >= 180.0
-                   and max(xs) <= 940.0,
-                   "%d left-half point(s); x span %.0f-%.0f" % (len(left), min(xs), max(xs))))
+        rx(name, text, pat, 1)
+
+    st = parse_station(anc)
+    st_ok = (st is not None and 180.0 <= st["x"] <= 1100.0
+             and 200.0 <= st["y"] <= 660.0 and st["top"] >= st["y"])
+    checks.append(("M station spot parsed from reef_anchors.brs",
+                   st_ok, "%s" % (st,)))
+
+    got = parse_waypoints(anc)
+    if not got:
+        checks.append(("C10 reef-derived waypoints cover both sides inside walls",
+                       False, "0 waypoints parsed from reefAnchorCleaner()"))
+    else:
+        xs = [p[0] for p in got]
+        ys = [p[1] for p in got]
+        left_of_center = [p for p in got if p[0] < 640.0]
+        span = max(xs) - min(xs)
+        c10_ok = (len(got) >= 5
+                  and len(left_of_center) >= 2
+                  and min(xs) >= 180.0 and min(xs) <= 420.0
+                  and max(xs) <= 940.0
+                  and span >= 400.0
+                  and min(ys) >= 200.0 and max(ys) <= 660.0)
+        checks.append(("C10 reef-derived waypoints cover both sides inside walls",
+                       c10_ok,
+                       "%d point(s), %d left-of-center (<640); x span %.0f-%.0f (%.0f px)"
+                       % (len(got), len(left_of_center), min(xs), max(xs), span)))
     return checks
+
+
+# ---- negative controls (planted contract regressions must fail loudly) ------
+def run_negative_controls(sources):
+    ok = True
+
+    def expect_fail(label, mutated, target_check_prefix):
+        nonlocal ok
+        res = contract(mutated)
+        by_name = {n: (p, info) for n, p, info in res}
+        matched = [n for n in by_name if n.startswith(target_check_prefix)]
+        failed = [n for n in matched if not by_name[n][0]]
+        passed = bool(matched) and len(failed) > 0
+        ok = ok and passed
+        print("  %-4s %s -> convicted %s"
+              % ("PASS" if passed else "FAIL", label, failed or "NONE"))
+
+    # NC1: strip station-mode gate from picker
+    s1 = dict(sources)
+    s1["behavior"] = s1["behavior"].replace(
+        'if c.cd <= 0 and c.mode = "station" then', 'if c.cd <= 0 then', 1)
+    expect_fail("NC1 unguarded client picker", s1, "C1 picker")
+
+    # NC2: break night tuck z=14
+    s2 = dict(sources)
+    s2["behavior"] = s2["behavior"].replace("z = 14", "z = 19", 1)
+    expect_fail("NC2 broken night tuck z", s2, "C1b night tuck")
+
+    # NC3: reintroduce per-frame cleanerTuning() allocation in updateCleaner
+    s3 = dict(sources)
+    s3["behavior"] = s3["behavior"].replace("tn = ctx.cleanerTn", "tn = cleanerTuning()", 1)
+    expect_fail("NC3 per-frame cleanerTuning() call", s3, "C8 update bodies")
+
+    # NC4: plant CreateObject inside updateRoam
+    s4 = dict(sources)
+    s4["behavior"] = s4["behavior"].replace(
+        "r.t = r.t + dt",
+        'r.t = r.t + dt\n        _leak = CreateObject("roRegion", c.rawR, 0, 0, 1, 1)', 1)
+    expect_fail("NC4 CreateObject in updateRoam hot path", s4, "C9c no CreateObject")
+
+    # NC5: leak cleaner_wrasse into fishCatalog
+    s5 = dict(sources)
+    s5["catalog"] = s5["catalog"].replace(
+        'function fishCatalog() as object\n    return [',
+        'function fishCatalog() as object\n    return [\n        { name: "cleaner wrasse", file: "cleaner_wrasse" },', 1)
+    expect_fail("NC5 cleaner_wrasse added to fishCatalog", s5, "C7 cleaner_wrasse")
+
+    # NC6: empty reefAnchorCleaner() must fail cleanly (no ValueError crash)
+    s6 = dict(sources)
+    s6["anchors"] = re.sub(
+        r"function reefAnchorCleaner\(\) as object.*?end function",
+        "function reefAnchorCleaner() as object\n    return []\nend function",
+        s6["anchors"], flags=re.S)
+    expect_fail("NC6 empty reefAnchorCleaner() handled cleanly", s6, "C10 reef-derived")
+
+    # NC7: collapse waypoints to right half only (x >= 700)
+    s7 = dict(sources)
+    s7["anchors"] = re.sub(
+        r"function reefAnchorCleaner\(\) as object.*?end function",
+        "function reefAnchorCleaner() as object\n    return [\n"
+        "        { x: 706.0, y: 441.0 },\n        { x: 760.0, y: 420.0 },\n"
+        "        { x: 800.0, y: 410.0 },\n        { x: 840.0, y: 403.0 },\n"
+        "        { x: 896.0, y: 438.0 }\n    ]\nend function",
+        s7["anchors"], flags=re.S)
+    expect_fail("NC7 right-half-only waypoints rejected", s7, "C10 reef-derived")
+
+    # NC8: break cleanerWaypoints() -> reefAnchorCleaner() delegation
+    s8 = dict(sources)
+    s8["behavior"] = s8["behavior"].replace("return reefAnchorCleaner()", "return []", 1)
+    expect_fail("NC8 broken cleanerWaypoints delegation", s8, "C9e modular wiring")
+
+    return ok
 
 
 # ---- mirror simulation ------------------------------------------------------
 class Sim:
-    def __init__(self, seed, sc, horizon, night_at=None, night_len=50.0):
+    def __init__(self, seed, sc, horizon, station, waypoints, fw=100.0, fh=31.0,
+                 night_at=None, night_len=50.0):
         self.rnd = Rand(seed)
         self.sc = sc
         self.dt = 1.0 / 60.0
@@ -163,18 +323,18 @@ class Sim:
         self.night_at = night_at   # t of forced night window
         self.night_len = night_len
         self.tn = tuning()
-        c = STATION
+        c = station
         self.c = dict(hx=c["x"] * sc, hy=c["y"] * sc, top=c["top"] * sc,
                       x=c["x"] * sc, y=c["y"] * sc, vx=0.0, vy=0.0,
                       tx=c["x"] * sc, ty=c["y"] * sc,
-                      fw=60.0 * sc, fh=19.0 * sc,      # 1440x19 sheet / 24 frames (checked)
+                      fw=fw * sc, fh=fh * sc,
                       face=1, flipT=0.0, t=self.rnd.f() * 10.0,
                       cd=12.0 + self.rnd.f() * 10.0, pickT=0.0, front=True,
                       mode="station", st="leg", wpI=-1, wp=None, legs=0,
                       wpT=0.0, legT=0.0, excT=0.0,
                       eT=14.0 + self.rnd.f() * 30.0,
                       z=19, client=None, cleans=0)
-        self.c["wpList"] = [dict(x=x * sc, y=y * sc) for x, y in WAYPOINTS]
+        self.c["wpList"] = [dict(x=x * sc, y=y * sc) for x, y in waypoints]
         self.roam = dict(on=False, cd=25.0 + self.rnd.f() * 45.0, t=0.0,
                          x=0.0, y=0.0, y0=0.0, dir=1, vx=0.0, ph=0.0)
         self.fish = [dict(x=self.rnd.f() * self.W, y=self.H * (0.25 + self.rnd.f() * 0.45),
@@ -214,11 +374,15 @@ class Sim:
     def pick_wp(self):
         c, n = self.c, len(self.c["wpList"])
         i = trunc(self.rnd.f() * n)
+        if i >= n:
+            i = n - 1
         if n > 1:
             for _ in range(8):
                 if i != c["wpI"]:
                     break
                 i = trunc(self.rnd.f() * n)
+                if i >= n:
+                    i = n - 1
         c["wpI"] = i
         return self.c["wpList"][i]
 
@@ -244,7 +408,7 @@ class Sim:
                 cl = c["client"]
         working = cl is not None and cl["task"]["phase"] == 1
         tn = self.tn
-        # ---- state machine (line-port of v0.25.20) ----
+        # ---- state machine (line-port of source/fish_behavior.brs) ----
         if night:
             if c["mode"] != "station":
                 self.ev["exc_legs"].append(("night-abort", self.t, c["mode"]))
@@ -341,7 +505,7 @@ class Sim:
         c["y"] += c["vy"] * dt
         self.ev["minx"] = min(self.ev["minx"], c["x"])
         self.ev["maxx"] = max(self.ev["maxx"], c["x"])
-        if not night and c["x"] < 340.0 * sc:
+        if not night and c["x"] < 500.0 * sc:
             self.ev["left_s"] += dt   # station (x~785) can never count here
         far = math.hypot(c["x"] - c["hx"], c["y"] - c["hy"])
         self.ev["maxfar"] = max(self.ev["maxfar"], far)
@@ -382,8 +546,7 @@ class Sim:
             r["mono"] = mono and r.get("mono", True)
             r["lastx"] = r["x"]
             on_screen = 0 < r["x"] < self.W
-            c_on_screen = True
-            if on_screen and c_on_screen:
+            if on_screen:
                 self.ev["two_on_screen_s"] += dt
             m = c["fw"] + 40 * sc
             if r["x"] < -m or r["x"] > self.W + m:
@@ -455,12 +618,7 @@ class Sim:
         return self.ev
 
 
-def median(v):
-    s = sorted(v)
-    return s[len(s) // 2] if s else 0.0
-
-
-def run_laws(seed_base=20261114):
+def run_laws(station, waypoints, fw, fh, seed_base=20261114):
     ok = True
 
     def say(name, passed, msg):
@@ -472,7 +630,8 @@ def run_laws(seed_base=20261114):
     results = []
     for sc in (1.0, 1.5):
         for k in range(3):
-            s = Sim(seed_base + k, sc, horizon=2400.0)
+            s = Sim(seed_base + k, sc, horizon=2400.0,
+                    station=station, waypoints=waypoints, fw=fw, fh=fh)
             ev = s.run()
             results.append((sc, k, s, ev))
     n_exc = [ev["exc_starts"] for _, _, _, ev in results]
@@ -483,16 +642,13 @@ def run_laws(seed_base=20261114):
         "returns: %s vs starts %s; dangling-at-horizon: %d"
         % ([ev["exc_returns"] for *_, ev in results], n_exc,
            sum(ev["out_dangling"] for *_, ev in results)))
-    spreads = []
-    for _, _, s, ev in results:
-        xs = [c.x if hasattr(c, "x") else c["x"] for c in []]
-        spreads.append(ev["maxfar"])
+    spreads = [ev["maxfar"] for _, _, _, ev in results]
     say("L1 positions not constant", min(spreads) > 120.0,
         "max distance from station across runs: %s px (>= dance radius)"
         % [round(x) for x in spreads])
     left = [ev["left_s"] for *_, ev in results]
-    say("L1c excursions work the LEFT reef half", min(left) > 5.0,
-        "resident seconds at x<340*sc per 2400 s run (station can't reach): %s"
+    say("L1c excursions work the left-of-center reef", min(left) > 5.0,
+        "resident seconds at x<500*sc per 2400 s run (station can't reach): %s"
         % [round(x, 1) for x in left])
 
     cleans = [ev["cleans"] for *_, ev in results]
@@ -506,7 +662,8 @@ def run_laws(seed_base=20261114):
         "cleaning frames z=client+1 / client-1: %s" % zpairs)
 
     # L3: night tuck + night aborting an excursion (find a moment when out)
-    probe = Sim(seed_base, 1.0, horizon=400.0)
+    probe = Sim(seed_base, 1.0, horizon=400.0,
+                station=station, waypoints=waypoints, fw=fw, fh=fh)
     first_out = None
     while probe.t < 400.0 and first_out is None:
         probe.step()
@@ -517,6 +674,7 @@ def run_laws(seed_base=20261114):
     ok_night = True
     if first_out is not None:
         s = Sim(seed_base, 1.0, horizon=(first_out + 5.0) + 80.0 + 60.0,
+                station=station, waypoints=waypoints, fw=fw, fh=fh,
                 night_at=first_out + 5.0, night_len=80.0)
         nsteps = int(s.horizon / s.dt)
         stuck = None
@@ -529,7 +687,9 @@ def run_laws(seed_base=20261114):
         say("L3a night aborts an in-flight excursion", ok_night,
             "mode after nightfall at t=%.1f: %s (expect station/tuck)"
             % (first_out + 5.0, stuck or "station"))
-        conv = Sim(seed_base + 99, 1.0, horizon=260.0, night_at=0.0, night_len=240.0)
+        conv = Sim(seed_base + 99, 1.0, horizon=260.0,
+                   station=station, waypoints=waypoints, fw=fw, fh=fh,
+                   night_at=0.0, night_len=240.0)
         n2 = int(conv.horizon / conv.dt)
         for _ in range(n2):
             conv.step()
@@ -548,7 +708,6 @@ def run_laws(seed_base=20261114):
         "resident x range across runs: %s" % [(round(a, 1), round(b, 1)) for a, b in margins])
 
     trips = [t for _, _, _, ev in results for t in ev["roam_trips"]]
-    full = [t for t in trips if (t["dir"] == 1 and t["x1"] > 1280 * 1.0) or (t["dir"] == -1 and t["x1"] < 0)]
     mono = [t for t in trips if t["mono"]]
     say("L5 roaming cleaner crosses", len(trips) >= 4 and len(mono) == len(trips),
         "completed crossings: %d, monotonic: %d" % (len(trips), len(mono)))
@@ -561,16 +720,28 @@ def run_laws(seed_base=20261114):
 
 
 def main():
-    print("cleaner_behavior_test: mirror of updateCleaner/updateRoam, "
-          "horizon 2400 s x 2 scales x 3 seeds")
+    sources = load_sources()
+    station = parse_station(sources["anchors"])
+    waypoints = parse_waypoints(sources["anchors"])
+    fw, fh = cleaner_frame_dims(sources["catalog"])
+    print("cleaner_behavior_test: mirror of updateCleaner/updateRoam "
+          "(live modular source, %d waypoints, cell %.0fx%.0f), "
+          "horizon 2400 s x 2 scales x 3 seeds"
+          % (len(waypoints), fw, fh))
     ok = True
-    for name, passed, info in contract():
+    for name, passed, info in contract(sources):
         ok = ok and passed
         print("  %-4s %s  %s" % ("PASS" if passed else "FAIL", name, info))
     if not ok:
         print("SOURCE CONTRACT FAILED - mirror is stale, not the behavior")
         return 1
-    ok = ok and run_laws()
+    print("negative controls (planted contract regressions):")
+    ok = ok and run_negative_controls(sources)
+    if not ok:
+        print("NEGATIVE CONTROL FAILED - contract missed a planted regression")
+        return 1
+    print("behavior laws:")
+    ok = ok and run_laws(station, waypoints, fw, fh)
     print("cleaner_behavior_test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

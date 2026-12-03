@@ -182,6 +182,26 @@ def check_scene_component():
         txt = open(path, encoding="utf-8").read()
         if re.search(r"\broListScreen\b|\broPosterScreen\b|\broMessageDialog\b", txt, re.I):
             errs.append("%s references deprecated SDK1 screen component" % os.path.relpath(path, ROOT))
+
+    # V-48 SceneGraph focus law: opening creditsOverlay must move focus off menuList
+    # so LabelList cannot swallow OK/Up/Down behind the overlay; closing restores menuList focus.
+    scene_txt = open(SCENE_BRS, encoding="utf-8").read()
+    m_sel = re.search(r"(?ms)^sub\s+onItemSelected\s*\(.*?^end\s+sub", scene_txt)
+    if not m_sel:
+        errs.append("SettingsScene.brs missing onItemSelected()")
+    else:
+        sel_body = m_sel.group(0)
+        if "if m.creditsVisible then return" not in sel_body:
+            errs.append("SettingsScene.brs onItemSelected() does not guard m.creditsVisible")
+        if not re.search(r"m\.(top|creditsOverlay)\.setFocus\(true\)", sel_body):
+            errs.append("SettingsScene.brs onItemSelected() does not move focus off m.menuList when opening creditsOverlay")
+    m_key = re.search(r"(?ms)^function\s+onKeyEvent\s*\(.*?^end\s+function", scene_txt)
+    if not m_key:
+        errs.append("SettingsScene.brs missing onKeyEvent()")
+    else:
+        key_body = m_key.group(0)
+        if "m.menuList.setFocus(true)" not in key_body:
+            errs.append("SettingsScene.brs onKeyEvent() does not restore focus to m.menuList when closing creditsOverlay")
     return errs
 
 

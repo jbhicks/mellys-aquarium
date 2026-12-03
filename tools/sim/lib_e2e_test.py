@@ -237,14 +237,39 @@ sub Main()
     r4 = libSyncFromManifest(cman, base, tr, {{ wantFrames: 12, skipBundled: true, tierOrder: true }})
     print "E2E CORRUPT ok="; r4.ok; " fetched="; Mid(Str(r4.fetched), 2); " failed="; Mid(Str(r4.failed), 2); " cached="; fs.Exists("cachefs:/aquarium/lib/images/fish/cdn_bad_r.png")
 
-    ' 6. Incompatible manifest controls: bad schema, version 2.0, swim_frames 24 vs 12
+    ' 6. Incompatible manifest controls: bad schema, version 2.0, swim_frames 24 vs 12,
+    '    plus non-string schema / non-numeric swim_frames type-mismatch guards (V-48)
     badSchema = {{ schema: "lib-99", version: "1.0", fish: {{}} }}
     badVer = {{ schema: "lib-01", version: "2.0", fish: {{}} }}
     badFrames = {{ schema: "lib-01", version: "1.0", engine_laws: {{ swim_frames: 24 }}, fish: {{}} }}
+    badSchemaType = {{ schema: 123, version: "1.0", fish: {{}} }}
+    badFramesType = {{ schema: "lib-01", version: "1.0", engine_laws: {{ swim_frames: "twelve" }}, fish: {{}} }}
     rb1 = libSyncFromManifest(badSchema, base, tr, {{ wantFrames: 12 }})
     rb2 = libSyncFromManifest(badVer, base, tr, {{ wantFrames: 12 }})
     rb3 = libSyncFromManifest(badFrames, base, tr, {{ wantFrames: 12 }})
-    print "E2E INCOMPAT schema="; rb1.reason; " ver="; rb2.reason; " frames="; rb3.reason
+    rb4 = libSyncFromManifest(badSchemaType, base, tr, {{ wantFrames: 12 }})
+    rb5 = libSyncFromManifest(badFramesType, base, tr, {{ wantFrames: 12 }})
+    print "E2E INCOMPAT schema="; rb1.reason; " ver="; rb2.reason; " frames="; rb3.reason; " stype="; rb4.reason; " ftype="; rb5.reason
+
+    ' 6b. V-48 edge cases: invalid species slot under tierOrder=true, unsafe cachefs paths, null manifest in libSyncLibrary
+    nullSpMan = {{ schema: "lib-01", version: "1.0", fish: {{ bad_slot: invalid }} }}
+    nullEntries = libCollectManifestEntries(nullSpMan, base, 0, false, true)
+    lbaProbe = CreateObject("roByteArray")
+    lbaProbe.Push(65)
+    travWrite = libWriteCacheFile("../escape.png", lbaProbe)
+    absWrite = libWriteCacheFile("/escape.png", lbaProbe)
+    colWrite = libWriteCacheFile("pkg:/escape.png", lbaProbe)
+    travRes = libResolveArtPath("../escape.png")
+    nullSync = libSyncLibrary(invalid, invalid, tr)
+    print "E2E V48_EDGE null_entries="; Mid(Str(nullEntries.Count()), 2); " travW="; travWrite; " absW="; absWrite; " colW="; colWrite; " travR_empty="; (travRes = ""); " nullSync="; Mid(Str(nullSync.skipped), 2)
+
+    ' 6c. V-48 roByteArray.ReadFile sanity (real Roku OS 16 ifByteArray method used by lib_dev_transport.brs)
+    rfPath = "cachefs:/aquarium/rf_probe.bin"
+    lbaProbe.WriteFile(rfPath)
+    rfRead = CreateObject("roByteArray")
+    rfOk = rfRead.ReadFile(rfPath)
+    fs.Delete(rfPath)
+    print "E2E READFILE ok="; rfOk; " len="; Mid(Str(rfRead.Count()), 2)
 
     ' 7. Offline / unreachable server fallback
     rOff = libSyncFromManifest(cman, "http://127.0.0.1:1/", tr, {{ wantFrames: 12 }})
@@ -315,15 +340,34 @@ EXPECT = [
     "E2E EVICT_RECOVER ok=true fetched=1 skipped=2 failed=0",
     "E2E RECOVERED_RESOLVE cachefs:/aquarium/lib/images/fish/cdn_med_r.png",
     "E2E CORRUPT ok=true fetched=0 failed=1 cached=false",
-    "E2E INCOMPAT schema=incompatible-manifest ver=incompatible-manifest frames=incompatible-manifest",
+    "E2E INCOMPAT schema=incompatible-manifest ver=incompatible-manifest frames=incompatible-manifest stype=incompatible-manifest ftype=incompatible-manifest",
+    "E2E V48_EDGE null_entries=0 travW=false absW=false colW=false travR_empty=true nullSync=0",
+    "E2E READFILE ok=true len=1",
     "E2E OFFLINE ok=true fetched=0 failed=1 starter=pkg:/images/fish/starter_r.png",
     "E2E SHA_PARITY match=true",
     "E2E DONE",
 ]
 
 
+def check_dev_transport_contract():
+    """V-48: lib_dev_transport.brs must use real Roku OS roByteArray.ReadFile (never ReadFromFile)."""
+    p = os.path.join(SRC, "lib_dev_transport.brs")
+    txt = open(p, encoding="utf-8").read()
+    errs = []
+    if "ReadFromFile" in txt:
+        errs.append("lib_dev_transport.brs calls non-existent roByteArray.ReadFromFile (Roku OS method is ReadFile)")
+    if ".ReadFile(" not in txt:
+        errs.append("lib_dev_transport.brs missing roByteArray.ReadFile() call")
+    return errs
+
+
 def main():
     global SERVE
+    dt_errs = check_dev_transport_contract()
+    if dt_errs:
+        for e in dt_errs:
+            print("DEV_TRANSPORT FAIL:", e)
+        return 1
     SERVE, starter_bytes, p_low = build_fixtures()
     srv = ThreadingHTTPServer((HOST, 0), FixtureHandler)
     port = srv.server_address[1]

@@ -57,12 +57,14 @@ sub onItemFocused()
 end sub
 
 sub onItemSelected()
+    if m.creditsVisible then return
     idx = m.menuList.itemSelected
     spec = aquariumChoiceSpec(idx)
     if spec = invalid then return
     if spec.kind = "credits" then
         m.creditsVisible = true
         m.creditsOverlay.visible = true
+        m.top.setFocus(true)
         print aquariumCreditsLine()
         return
     end if
