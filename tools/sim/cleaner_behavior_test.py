@@ -51,24 +51,51 @@ SRC_CATALOG = os.path.join(ROOT, "source", "fish_catalog.brs")
 CLEANER_PNG = os.path.join(ROOT, "images", "fish", "cleaner_wrasse_r.png")
 
 
-def load_sources():
+def _source_paths(root=ROOT):
     return {
-        "behavior": open(SRC_BEHAVIOR, encoding="utf-8").read(),
-        "anchors": open(SRC_ANCHORS, encoding="utf-8").read(),
-        "main": open(SRC_MAIN, encoding="utf-8").read(),
-        "catalog": open(SRC_CATALOG, encoding="utf-8").read(),
+        "behavior": os.path.join(root, "source", "fish_behavior.brs"),
+        "anchors": os.path.join(root, "source", "reef_anchors.brs"),
+        "main": os.path.join(root, "source", "main.brs"),
+        "catalog": os.path.join(root, "source", "fish_catalog.brs"),
     }
 
 
-def cleaner_frame_dims(catalog_src):
+def load_sources(root=ROOT):
+    out = {}
+    for key, path in _source_paths(root).items():
+        if not os.path.isfile(path):
+            raise RuntimeError("MISSING REQUIRED SOURCE (%s): %s" % (key, path))
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if not text.strip():
+            raise RuntimeError("EMPTY REQUIRED SOURCE (%s): %s" % (key, path))
+        out[key] = text
+    return out
+
+
+def cleaner_frame_dims(catalog_src, root=ROOT):
     m = re.search(r"(?ms)^function\s+fishFrames\s*\(.*?return\s+(\d+).*?^end function", catalog_src)
-    nf = int(m.group(1)) if m else 12
-    if os.path.isfile(CLEANER_PNG):
-        hdr = open(CLEANER_PNG, "rb").read(24)
-        if len(hdr) >= 24 and hdr[:8] == b"\x89PNG\r\n\x1a\n":
-            w, h = struct.unpack(">II", hdr[16:24])
-            return float(w // nf), float(h)
-    return 100.0, 31.0
+    if not m:
+        raise RuntimeError(
+            "CORRUPT SOURCE: fishFrames() missing or unparseable in source/fish_catalog.brs"
+        )
+    nf = int(m.group(1))
+    if nf <= 0:
+        raise RuntimeError("CORRUPT SOURCE: fishFrames() returned non-positive %d" % nf)
+    png_path = os.path.join(root, "images", "fish", "cleaner_wrasse_r.png")
+    if not os.path.isfile(png_path):
+        raise RuntimeError("MISSING REQUIRED ART: %s" % png_path)
+    with open(png_path, "rb") as fh:
+        hdr = fh.read(24)
+    if len(hdr) < 24 or hdr[:8] != b"\x89PNG\r\n\x1a\n":
+        raise RuntimeError("CORRUPT REQUIRED ART (not a PNG): %s" % png_path)
+    w, h = struct.unpack(">II", hdr[16:24])
+    if w <= 0 or h <= 0 or (w % nf) != 0:
+        raise RuntimeError(
+            "CORRUPT REQUIRED ART DIMENSIONS: %s is %dx%d (not divisible by fishFrames=%d)"
+            % (png_path, w, h, nf)
+        )
+    return float(w // nf), float(h)
 
 
 def tuning():
@@ -136,6 +163,21 @@ def contract(sources=None):
     c_tune = _fn_body(beh, "function", "cleanerTuning")
     c_wps = _fn_body(beh, "function", "cleanerWaypoints")
     st_fn = _fn_body(main, "function", "stationSpot")
+    fc = _fn_body(cat, "function", "fishCatalog")
+
+    req_fns = [
+        ("updateCleaner", uc),
+        ("updateRoam", ur),
+        ("initFeeding", init_f),
+        ("cleanerTuning", c_tune),
+        ("cleanerWaypoints", c_wps),
+        ("stationSpot", st_fn),
+        ("fishCatalog", fc),
+    ]
+    missing_fns = [fname for fname, body in req_fns if not body]
+    checks.append(("C0 required functions present in modular .brs sources",
+                   len(missing_fns) == 0,
+                   "all 7 found" if not missing_fns else "missing: %s" % ", ".join(missing_fns)))
 
     rx("C1 picker gated to station mode", uc, r"if c\.cd <= 0 and c\.mode = \"station\" then", 1)
     rx("C1b night tuck z=14 kept", uc, r"z = 14", 1)
@@ -157,7 +199,6 @@ def contract(sources=None):
                    "resolve=%d decode=%d other=%d" % (res_n, dec_n, other_n)))
 
     # C7: fishCatalog (now in source/fish_catalog.brs) must not gain the cleaner
-    fc = _fn_body(cat, "function", "fishCatalog")
     checks.append(("C7 cleaner_wrasse absent from fishCatalog",
                    bool(fc) and "cleaner" not in fc.lower(),
                    "catalog fn found: %s" % bool(fc)))
@@ -181,7 +222,7 @@ def contract(sources=None):
     checks.append(("C9b updateRoam hot-path allocs == 2 (entry sprites)", ra == 2,
                    "%d token(s)" % ra))
     checks.append(("C9c no CreateObject in update subs",
-                   "CreateObject" not in uc and "CreateObject" not in ur,
+                   bool(uc) and bool(ur) and "CreateObject" not in uc and "CreateObject" not in ur,
                    "region/bitmap objects never built on the frame path"))
     checks.append(("C9d debug + event prints stay guarded",
                    "if ctx.cdbg then" in uc and ur.count('print "[aquarium]') == 2,
@@ -206,6 +247,7 @@ def contract(sources=None):
         ("M roamGap", c_tune, r"roamGapMin:\s*70\.0,\s*roamGapRand:\s*120\.0"),
         ("M vmax 170sc", uc, r"vmax = 170 \* sc"),
         ("M spring k=7", uc, r"k = 7\.0"),
+        ("M fishFrames", cat, r"(?ms)^function\s+fishFrames\s*\(.*?return\s+\d+.*?^end function"),
     ]:
         rx(name, text, pat, 1)
 
@@ -719,11 +761,39 @@ def run_laws(station, waypoints, fw, fh, seed_base=20261114):
     return ok
 
 
-def main():
-    sources = load_sources()
+def _parse_args(argv):
+    root = ROOT
+    args = list(argv or [])
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--root":
+            if i + 1 >= len(args):
+                raise ValueError("--root requires a directory path")
+            i += 1
+            root = args[i]
+        elif a.startswith("--root="):
+            root = a.split("=", 1)[1]
+        else:
+            raise ValueError("unknown argument: %s" % a)
+        i += 1
+    return root
+
+
+def main(argv=None):
+    try:
+        root = _parse_args(sys.argv[1:] if argv is None else argv)
+    except ValueError as exc:
+        print("FAIL:", exc)
+        return 2
+    try:
+        sources = load_sources(root)
+        fw, fh = cleaner_frame_dims(sources["catalog"], root=root)
+    except Exception as exc:
+        print("FAIL: cleaner_behavior_test could not load required inputs:", exc)
+        return 1
     station = parse_station(sources["anchors"])
     waypoints = parse_waypoints(sources["anchors"])
-    fw, fh = cleaner_frame_dims(sources["catalog"])
     print("cleaner_behavior_test: mirror of updateCleaner/updateRoam "
           "(live modular source, %d waypoints, cell %.0fx%.0f), "
           "horizon 2400 s x 2 scales x 3 seeds"
