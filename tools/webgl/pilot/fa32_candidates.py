@@ -15,6 +15,10 @@ Writes tools/webgl/shots/FA32/fa32_candidates.png + digest.txt.
 import colorsys
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -45,7 +49,7 @@ def font(sz, bold=False):
         p = os.path.join(d, name)
         if os.path.exists(p):
             return ImageFont.truetype(p, sz)
-    return ImageFont.load_default()
+    return panel_font.load(panel_font.SANS, 15, "label")
 
 
 def fish_mask(arr):

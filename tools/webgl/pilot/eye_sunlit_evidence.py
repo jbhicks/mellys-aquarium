@@ -7,6 +7,10 @@ species grouped by class. Written to tools/webgl/shots/EYE-SUNLIT/.
 import glob
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -29,7 +33,7 @@ def font(sz):
               "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
         if os.path.exists(p):
             return ImageFont.truetype(p, sz)
-    return ImageFont.load_default()
+    return panel_font.load(panel_font.SANS, 15, "label")
 
 
 def whole_cell(arr, m):

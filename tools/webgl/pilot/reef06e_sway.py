@@ -25,6 +25,10 @@ usage: tools/fish-render/.venv/bin/python tools/webgl/pilot/reef06e_sway.py
 import json
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image
@@ -95,7 +99,7 @@ def main():
         f12 = ImageFont.truetype('/usr/share/fonts/noto/NotoSans-Regular.ttf', 15)
         f14 = ImageFont.truetype('/usr/share/fonts/noto/NotoSans-Bold.ttf', 17)
     except Exception:
-        f12 = f14 = ImageFont.load_default()
+        f12 = f14 = panel_font.load(panel_font.SANS, 15, "label")
     dr.text((4, 4), 'SHIPPED v0.25.31 — both rate 1.0: locked 5-frame offset forever',
             font=f14, fill=(240, 200, 160))
     for i, t in enumerate(ts):

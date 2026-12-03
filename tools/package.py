@@ -45,12 +45,17 @@ STORE_OUT = os.path.join(DIST, "aquarium-store.zip")
 # (comfortably below Roku's 4.0 MB .pkg limit).
 STORE_MAX_BYTES = 3_900_000
 
-# V-47 standing Store headroom floor (docs/APPROVALS.md row 54, 2026-12-02:
-# "KEEP BUDGETING THE STORE ROUTE. Headroom becomes a standing gate printed
-# every build; the next lossless asset is priced before it is made.").
-# 256 KiB (262,144 B) sits below post-99a6d62 headroom (~309.9 KiB) while
-# catching silent bloat well before hitting the 3.90 MB hard ceiling.
-STORE_HEADROOM_MIN_BYTES = 256 * 1024
+# V-47 standing Store headroom floor. The number is a human decision, not a taste call:
+# docs/APPROVALS.md row 54 records the 2026-12-02 queue-walk word "KEEP BUDGETING THE STORE
+# ROUTE. Headroom becomes a standing gate printed every build", and the same walk set the stop
+# line at 200 KiB ("stop the build below 200 KiB", VERIFY-47 follow-up). An earlier autonomous
+# choice of 256 KiB is superseded by that word.
+# Why 200 KiB is a real number and not a rounding: measured on build 46, headroom is 317,306 B
+# (310 KiB) while the largest single asset in the Store archive is bg_reef.png at 818 KiB and the
+# sand floor is 385 KiB -- so today's whole margin is already smaller than one sand floor. 200 KiB
+# leaves room for roughly one more fish sheet (~260 KiB is already over it) and stops the build
+# before a lossless addition can be baked and discovered too late.
+STORE_HEADROOM_MIN_BYTES = 200 * 1024
 
 # Recorded Store archive baseline from V-47 (docs/APPROVALS.md row 54,
 # measured 2026-12-02 pre-99a6d62: 3,584,335 B, headroom 315,665 B).

@@ -22,6 +22,10 @@ gate. Last line: "EYE-GRID OK <N> tiles".
 
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -72,8 +76,10 @@ def make_sheet(name, big, s):
 
     ax = int(round(tw / float(cw)))    # montage px per cell px (UP/s)
     d = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default()           # ~11 px axis labels
-    font14 = ImageFont.load_default(size=14)  # species name, 14 px white
+    # Hand-finished: the sweep's flat size 15 would have grown labels this grid lays out for a
+    # ~11 px face. Real faces at the sizes the layout was built around, so nothing collides.
+    font = panel_font.load(panel_font.SANS, 11, "axis label")
+    font14 = panel_font.load(panel_font.SANS, 14, "species name")  # 14 px white
     d.text((LM, 3), name, fill=(255, 255, 255, 255), font=font14)
 
     # grid overlay so the thin lines keep their #00e5ff50 alpha over the fish

@@ -161,3 +161,36 @@ hits friction without adding an entry here has let the strategy rot.
     2026-11-28 01:17, four days dead. The word on the street was true when the board wrote it and
     false when I copied it forward. → the correction goes on the card, in the log, and here, not
     silently in a rewrite.
+
+## 2026-12-02 — a second agent worked in slot A's own checkout, twice
+
+13. **Commits landed in `/home/josh/mellys-aquarium` while its own worktree was the only one
+    moving.** Measured from `git reflog` in this tree: `99a6d62` was *committed* here at 20:56, and
+    `b98843d` (21:08) and `30771ba` (21:41) were *fast-forward merged* here, six commits total, while
+    `/home/josh/aquarium-B` sat at `a24891c` with **0 changed files** and still does. It recurred an
+    hour later: `2e8d599` at 22:54, again in this checkout, again with B's worktree untouched.
+    Every commit carries the human's author *and* committer address, so git cannot tell the two
+    agents apart (the constraint logged in #11).
+    The concrete harm was not theoretical. I packaged build 46 at 20:5x, and `ba40a0a` (the pitch-sign
+    inversion) landed at 21:14, so the bytes I had just put on the TV for a human verdict were no
+    longer HEAD; the fix was to rebuild, re-install and grep the deployed archive. A shared tree also
+    shares one index, one HEAD, one `dist/` and one uncommitted mass, so either agent's `git stash`,
+    `checkout` or failed build silently edits the other's evidence. This is INCIDENTS #2's failure
+    class, re-opened.
+    → A second agent gets a `live/<slot>` worktree per §4, including the `cp -a` artifact bootstrap;
+    it does not commit in the duty holder's tree. If the human wants two agents sharing slot A's
+    checkout, that is their call to make and it needs a rule for `dist/` and the index; until then
+    the safe reading of §7 is one writer per tree.
+14. **Fourteen tools drew verdict evidence with a font that is not installed on this host.**
+    `evidence_panel.py`, `fleet_legend.py` and 12 siblings asked for
+    `/usr/share/fonts/truetype/dejavu/*.ttf`; DejaVu is absent here, the load raised `OSError`, and
+    each caller fell through to `ImageFont.load_default()`. Measured: that fallback answers a size-15
+    request with **size 10**, and its space glyph is **2 px (0.13 of the point size)**. Every panel and
+    contact-sheet label produced today therefore shipped with words glued together — `0.094of0.35`,
+    `bothrules` — at exit code 0, and one of those images was put in front of the human as V-44
+    evidence. No gate looked at the pixels; `review_page --check` only demanded that an image *exist*.
+    → One resolver, `pilot/panel_font.py`, which refuses a face that did not come back at the size it
+    was asked for or whose space is under 0.20 of the point size, and raises instead of drawing.
+    `pilot/font_sweep.py` reports any new `load_default` site. `evidence_panel.py --selftest` proves
+    the layout cannot overprint itself in pixels. Legibility is now a property of the tool chain, not
+    of anyone remembering to look.

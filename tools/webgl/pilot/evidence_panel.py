@@ -20,10 +20,12 @@ import datetime
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+import panel_font                                       # noqa: E402  one legible font resolver
 BG = (16, 22, 28)
 FG = (226, 238, 246)
 DIM = (150, 176, 194)
@@ -34,18 +36,16 @@ PAD = 26
 
 
 def fonts():
-    """Exactly four fonts, always. The first version of this ended in `while True: yield default`,
-    and `list(fonts())` on it grew until the OOM killer stopped the process - a generator that
-    never ends must never be materialised."""
-    out = []
-    for name, size in (("DejaVuSans-Bold.ttf", 25), ("DejaVuSans-Bold.ttf", 17),
-                       ("DejaVuSans.ttf", 15), ("DejaVuSansMono.ttf", 15)):
-        try:
-            out.append(ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, size))
-        except OSError:
-            out.append(None)
-    default = ImageFont.load_default()
-    return [f if f is not None else default for f in out]
+    """Exactly four fonts, always, from the shared resolver.
+
+    The first version of this ended in `while True: yield default`, and `list(fonts())` on it grew
+    until the OOM killer stopped the process - a generator that never ends must never be materialised.
+    The second version asked for DejaVu, which is not installed on this host, so every panel silently
+    fell back to PIL's embedded default face - size 10 at a size-15 request, where a space is two
+    pixels, 0.13 of the point size - and the evidence images read as glued words.
+    Both failures are now the resolver's job: it returns an outline face or raises.
+    """
+    return panel_font.fonts()
 
 
 def wrap(draw, text, font, max_w):
@@ -72,6 +72,24 @@ def render(out, title, sub, footer, rows_path, width):
     # block - the first version laid them out from PAD and so drew them underneath the heading,
     # with the divider landing in the middle of the content.
     inner = width - 2 * PAD
+    # Label column: measured, not assumed. The old fixed 230 px column happened to fit the shrunken
+    # fallback, then silently overprinted long labels once a real font made them wider, drawing the
+    # value straight through the words ("fish failing, shipped rule3"). So the column is sized from
+    # the labels that are actually on this panel, and a label that still does not fit is an error
+    # rather than a panel a human has to decipher.
+    keys = []
+    for line in raw:
+        if line.strip() and not line.startswith(("# ", "| ")):
+            k, sep, _ = line.partition("\t")
+            if sep and k.strip():
+                keys.append(k.strip())
+    widest = max([d0.textlength(k, font=mono) for k in keys] or [0.0])
+    key_w = max(150, min(int(inner * 0.52), int(widest) + 26))
+    over = [k for k in keys if d0.textlength(k, font=mono) > key_w - 12]
+    if over:
+        raise SystemExit("label column collision: %s exceed %d px - shorten the label or widen "
+                         "the panel (--width), do not let it overprint the value"
+                         % (", ".join(repr(k) for k in over[:3]), key_w))
     sub_lines = wrap(d0, sub, body, inner) if sub else []
     header_h = 34 + (24 * len(sub_lines)) + 14
     layout = []          # (kind, payload...)
@@ -96,7 +114,7 @@ def render(out, title, sub, footer, rows_path, width):
             k, _, v = line.partition("\t")
             v = v.strip() or k.strip()
             key = k.strip() if _ else ""
-            lines = wrap(d0, v, mono, inner - (230 if key else 0))
+            lines = wrap(d0, v, mono, inner - (key_w if key else 0))
             layout.append(("kv", key, lines, y))
             y += 22 * len(lines) + 6
     canvas = Image.new("RGB", (width, y + PAD + 34), BG)
@@ -115,7 +133,7 @@ def render(out, title, sub, footer, rows_path, width):
             if key:
                 d.text((PAD, yy), key, font=mono, fill=DIM)
             for i, chunk in enumerate(lines):
-                d.text((PAD + (230 if key else 0), yy + i * 22), chunk, font=mono, fill=FG)
+                d.text((PAD + (key_w if key else 0), yy + i * 22), chunk, font=mono, fill=FG)
         else:
             _, label, val, mx, yy = item
             d.text((PAD, yy), label, font=body, fill=FG)
@@ -137,10 +155,94 @@ def render(out, title, sub, footer, rows_path, width):
         os.popen("git -C %s rev-parse --short HEAD" % ROOT).read().strip() or "unknown")
     d.text((PAD, y + 8), foot, font=body, fill=DIM)
     canvas.save(out)
-    return {"path": out, "px": canvas.size, "rows": len(raw)}
+    return {"path": out, "px": canvas.size, "rows": len(raw), "key_w": key_w,
+            "font": getattr(mono, "path", "unknown"), "layout": layout, "keys": keys}
+
+
+def find_overprint(canvas, info, mono):
+    """Labels with ink in the gap between the label and its value column.
+
+    The gap must be empty; anything in it is a value printing through words, which is what a fixed
+    230 px column did once real fonts made labels wider (docs/SIGNOFF-ASSETS.md 5: assert position,
+    not presence)."""
+    bad = []
+    for item in info["layout"]:
+        if item[0] != "kv" or not item[1]:
+            continue
+        key, lines, yy = item[1], item[2], item[3]
+        end = int(PAD + mono.getlength(key)) + 1
+        stop = PAD + info["key_w"]
+        if stop <= end:
+            continue
+        strip = canvas.crop((end, yy, stop, yy + 22 * len(lines)))
+        raw = strip.tobytes()                       # tobytes, not getdata: no deprecation either way
+        bgr = bytes(BG)
+        n_ink = sum(1 for i in range(0, len(raw), 3) if raw[i:i + 3] != bgr)
+        if n_ink:
+            bad.append("%s (%d ink px in the gap)" % (key, n_ink))
+    return bad
+
+
+def selftest():
+    """The panel tool has to prove it cannot draw an unreadable image (docs/SIGNOFF-ASSETS.md 5).
+
+    Three controls: a normal rows file must lay every value clear of its label; an over-long label
+    must be refused rather than overprinted; and a host with no outline font must fail loudly instead
+    of falling back to PIL's size-10 default face, whose two-pixel space shipped glued words for a day.
+    """
+    import tempfile
+
+    msgs = []
+    rows = "ok label\tsome measured value\n| bar\t0.355\t0.40\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+        fh.write(rows)
+        good = fh.name
+    out = os.path.join(tempfile.gettempdir(), "evidence_panel_selftest.png")
+    info = render(out, "T", "sub", "f", good, 1080)
+    msgs.append("PASS  a normal rows file renders")
+
+    # Pixel proof, not arithmetic proof: the defect that shipped was layout computing one column and
+    # the draw site using another, so the check looks at ink. Between the end of a label and the start
+    # of its value there must be nothing but background, or the value is printing through the words.
+    canvas = Image.open(out).convert("RGB")
+    mono = fonts()[3]
+    gap_bad = find_overprint(canvas, info, mono)
+    msgs.append("PASS  no value ink in any label gap" if not gap_bad
+                else "FAIL  value overprints label: " + "; ".join(gap_bad[:2]))
+
+    # Teeth check for the detector itself. Claim the value column starts far to the right of where it
+    # was actually drawn: correctly placed values then fall inside the "must be empty" band, so a scan
+    # that stays green here is decoration and not a check.
+    stale = dict(info, key_w=900)
+    msgs.append("PASS  the scan convicts a stale column" if find_overprint(canvas, stale, mono)
+                else "FAIL  the scan missed a forced collision (detector is decorative)")
+
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+        fh.write("x\tv\n" + "z" * 140 + "\t1\n")
+        bad = fh.name
+    try:
+        render(out, "T", "sub", "f", bad, 700)
+        msgs.append("FAIL  an over-long label was accepted and overprinted")
+    except SystemExit as exc:
+        msgs.append("PASS  collision refused: %s" % str(exc)[:58])
+
+    keep = panel_font.SANS, panel_font.MONO, panel_font.SANS_BOLD
+    try:
+        panel_font.SANS = panel_font.MONO = panel_font.SANS_BOLD = ("/nonexistent/font.ttf",)
+        try:
+            panel_font.fonts()
+            msgs.append("FAIL  no fonts on the host still returned a font")
+        except panel_font.FontError:
+            msgs.append("PASS  no legible font on the host is a hard error, not a silent smaller-face fallback")
+    finally:
+        panel_font.SANS, panel_font.MONO, panel_font.SANS_BOLD = keep
+    print("selftest-panel: " + " | ".join(msgs))
+    return 0 if all(m.startswith("PASS") for m in msgs) else 1
 
 
 def main():
+    if "--selftest" in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--title", required=True)
@@ -150,7 +252,9 @@ def main():
     ap.add_argument("rows")
     a = ap.parse_args()
     info = render(a.out, a.title, a.sub, a.footer, a.rows, a.width)
-    print("PANEL %s %dx%d from %d rows" % (info["path"], info["px"][0], info["px"][1], info["rows"]))
+    print("PANEL %s %dx%d from %d rows  label column %d px  font %s"
+          % (info["path"], info["px"][0], info["px"][1], info["rows"], info["key_w"],
+             os.path.basename(info["font"])))
     return 0
 
 

@@ -486,3 +486,36 @@
   and fleet re-measure. No art promotion without a separate word.
 - **Needs a human:** the on-panel verdict for V-46 (or a word to use captured frames instead), a
   deploy word for any device other than `.158`, and the promotion word after the re-measure.
+
+## 2026-12-02 23:5x — handoff: build 46 (then 46-at-HEAD) on `.158`, V-50 raised, the font that was never installed
+
+- **Duty:** slot A, this checkout. Opened the session as orchestrator/verifier after the six-verdict
+  walk; nothing here promotes art, and no deploy word was used beyond the build-46 one.
+- **Landed:** build 46 installed on `192.168.1.158` and identity-verified (md5 `9b17e0f7…`, gate PASS
+  38/0, runtime witness `v0.25.46` fps 58.9 fish=24). Measured afterwards that those bytes pre-dated
+  `ba40a0a`, rebuilt at `30771ba` and re-installed (md5 `b30e9f01…`, 13,534,813 B), then proved the
+  pitch fix is in the deployed archive by extracting it and grepping
+  `source/fish_behavior.brs:983`. The screensaver cannot be started over the network, so the V-46
+  on-panel verdict is still owed by the human at the TV.
+- **V-50 OPEN (`hub card halo-rule-50`):** `e587b1e` shipped `RING_BG_MAX = 0.50` against the walk word
+  of `0.00`. `pilot/eye_halo_floor_check.py` measured both over the same 21 head-on fish: 3 FAIL either
+  way (all already `bg_in_ring` 0.000), and exactly one verdict moves the wrong way, clearing-to-FAIL
+  on `green_chromis` (arc 0.355 → 0.0, spot [166,28] → [210,132]). 0 art files change either way. Panel:
+  `shots/EYE4/halo_floor_panel.png`. Anthias, the fish that started the lane, now PASSES.
+- **Store floor set at the human's number:** `STORE_HEADROOM_MIN_BYTES` 256 KiB → **200 KiB**, superseding
+  the autonomous choice in `cf1b1f3`, with the measured reason in the comment. Re-measured at build 47:
+  `3,607,427 B`, headroom **285.7 KiB**, PASS (`bg_reef.png` alone is 818 KiB).
+- **Incident-grade finding, two lanes' worth:** 14 tools asked for a DejaVu path that does not exist on
+  this host and silently drew with `load_default()`, which answers a size-15 request with **size 10 and a
+  2 px space**. Verdict panels shipped all day reading `0.094of0.35` at exit code 0. Fixed by
+  `pilot/panel_font.py` (asserts the returned size and the space width, raises otherwise),
+  `pilot/font_sweep.py` (12 files rewritten, 2 hand-finished), and a pixel overprint check in
+  `evidence_panel.py`. Logged as INCIDENTS #14, with INCIDENTS #13 for the second agent committing in
+  this tree twice today.
+- **Records:** `docs/APPROVALS.md` rows 57-59, a DECISION-LOG entry that includes two numbers of mine
+  that were wrong and how they were caught, four new BOARD tickets, and `review_page --check` with a
+  jargon gate so an open card cannot use a word it never defines.
+- **Next, in order:** (1) V-48's five lane reports over B's 8 runtime `.brs` files, defects as tickets;
+  (2) the three confirmed eye defects, other frames first per the walk word; (3) regenerate or mark
+  superseded the stale V-44 exhibit; (4) ask for the build-47 deploy word before touching any device.
+- **Needs a human:** V-50 (A/B/C), the V-46 on-panel witness at the TV, and a deploy word for build 47.

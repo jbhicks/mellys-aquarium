@@ -26,6 +26,10 @@ import importlib.util
 import json
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -101,8 +105,7 @@ def fonts():
             out.append(ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, size))
         except OSError:
             out.append(None)
-    dflt = ImageFont.load_default()
-    return [f if f is not None else dflt for f in out]
+    return panel_font.fonts()
 
 
 def wrap(draw, text, font, max_w):

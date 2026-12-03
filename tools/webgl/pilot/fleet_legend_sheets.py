@@ -1,5 +1,9 @@
 """fleet_legend_sheets.py - FLEET-01 addition: the fleet contact sheet built
 from the ACTUAL PRODUCTION BYTES in images/fish (standard fidelity gate,
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 AGENTS.md legend law). The studio legend (fleet_legend.py) covers the GLB
 fleet's J-render frames; direct-2D photo-route species have no studio body, so
 their legend rows can only come from the shipped sheets themselves. To keep ONE
@@ -62,7 +66,7 @@ def main():
         font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
         small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12)
     except OSError:
-        font = small = ImageFont.load_default()
+        font = small = panel_font.load(panel_font.SANS, 15, "label")
     w = 190 + 2 * (BOX + PAD) + PAD
     canvas = Image.new('RGB', (w, 40 + len(sp) * (BOX + PAD)), (24, 30, 44))
     d = ImageDraw.Draw(canvas)

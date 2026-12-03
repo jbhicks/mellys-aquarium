@@ -7558,3 +7558,51 @@ tion. Everything else in the fleet's queue is one word deep (V-12, V-13, bar pic
   instrument's number is the one a verdict rests on.
 - **Not in this round.** No art promotion, no deploy yet (V-45's deploy is the next step), and no
   gate thresholds lowered. The four art tickets stay open as *unconfirmed* until the re-measure.
+
+## 2026-12-02 — evening: the deploy identity catch, a fleet re-measure, and a font that was never installed
+
+- **The device got the wrong bytes, and I caught it before the human looked.** Build 46 installed
+  and identity-verified at md5 `9b17e0f7…`, gate PASS 38/0, runtime witness `v0.25.46` fish=24. Then
+  I compared the zip against HEAD: slot B's `ba40a0a` (pitch-sign inversion for `DrawRotatedObject`)
+  had landed at 21:14, *after* I packaged at 20:5x. So the stick was about to be judged on
+  pre-pitch-fix bytes, which is the one thing V-46 asked to be judged. Rebuilt at `30771ba` and
+  re-installed (`13,534,813 B` md5 `b30e9f01…`), then proved the fix is in the shipped archive by
+  grepping the extracted zip: `source/fish_behavior.brs:983` = `pitchDeg = -p.dir * f.face * p.rung`.
+  Reversal: any later deploy word. Not deployed: build 47 (`2e8d599`).
+- **The screensaver cannot be started over the network** — this channel has no `Main`, so there is
+  nothing to launch, and idle start resets on any keypress. Measured twice (two 5-minute witness
+  windows, `<app type="home">` both times). The V-46 on-panel verdict therefore stays with the human
+  at the TV; the install itself is not a verdict.
+- **Slot B's halo rule was looser than the word, and making it strict retires a cleared verdict.**
+  The walk word was "require the whole halo inside the body" (`RING_BG_MAX = 0.00`); `e587b1e`
+  shipped `0.50`. New instrument `pilot/eye_halo_floor_check.py` ran both over the same 21 head-on
+  fish: 3 FAIL either way (all three already at `bg_in_ring` 0.000, so strictness adds nothing), and
+  one verdict moves the wrong way — cleared `green_chromis` PASS→FAIL because the only legal spot
+  left has no eye on it (arc 0.355 → 0.0, spot [166,28] → [210,132]). This is a calibration call and
+  it is not mine, so it is now **V-50** with a measured panel, not a silent choice. Anthias, the
+  fish that started the lane, now PASSES: the checker-aim fix worked.
+- **Every evidence image this host ever rendered used a font that is not installed here.**
+  `evidence_panel.py` and 13 other tools asked for `/usr/share/fonts/truetype/dejavu/`, which does not
+  exist on this machine, and fell back to `ImageFont.load_default()`. Measured: that fallback reports
+  **size 10 for a size-15 request, with a 2 px space (0.13 of the point size)**. That is why verdict
+  panels read `0.094of0.35` and `bothrules`. Exit code 0 throughout the day. Fixed with
+  `pilot/panel_font.py` (resolves by path, refuses a face that did not come back at the requested
+  size or whose space is under 0.20 of the point size, raises otherwise) and `pilot/font_sweep.py`
+  (12 files rewritten, 2 hand-finished where layout was sized to the old metrics). `pilot/panel_font.py
+  --selftest` refuses the exact historical fallback; `evidence_panel.py --selftest` is 5 PASS including
+  a pixel scan that convicts a stale value column.
+- **Two of my own measured numbers in that lesson were wrong the first time**, and both were caught
+  by re-measuring rather than by looking: I wrote "0.13 em" as a space-to-glyph ratio (it is 0.29 per
+  glyph; 0.13 only holds per *requested point size*), and my first guard used an absolute 4 px floor
+  that silently swapped Noto Sans out for Liberation. The card that exposes this to the human keeps the
+  corrected numbers.
+- **The legibility fix exposed a worse bug in the same class.** With real fonts, `evidence_panel.py`'s
+  hard-coded 230 px label column started printing values *through* long labels. Layout and the draw
+  site had drifted apart, which no exit code could see. The column is now measured from the labels on
+  the panel, over-long labels are refused, and `find_overprint()` checks ink in the gap in pixels.
+- **Store floor set at the human's number, not mine:** `STORE_HEADROOM_MIN_BYTES` 256 → 200 KiB, with
+  the measured reason in the comment (build 46 headroom 309.4 KiB vs `bg_reef.png` alone at 818 KiB).
+  Re-measured at build 47: 285.7 KiB headroom, still PASS, after slot B's reef fix cost 23,092 B.
+- **Not taken in this round:** no art promotion, no build-47 deploy, no gate threshold lowered. The
+  V-44 exhibit is *known stale* (it still prints anthias FAIL and its caption overprints a value
+  column) and is ticketed on the board rather than re-shipped as fresh evidence.

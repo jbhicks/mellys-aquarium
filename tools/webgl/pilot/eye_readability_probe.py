@@ -86,6 +86,10 @@ import glob
 import json
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -846,7 +850,7 @@ def run_facing_scan():
         json.dump({'generated': datetime.datetime.now().isoformat(timespec='seconds'),
                    'species': data}, fh, indent=1)
     # ---- montage: one row per species, CELLS tiles, label above each tile ---
-    font = ImageFont.load_default()
+    font = panel_font.load(panel_font.SANS, 15, "label")
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     left = max(int(probe.textlength(stem, font=font)) for stem, _, _ in tiles) + 12
     col_pitch = max(c.shape[1] for _, cs, _ in tiles for c in cs) * SCAN_UP + 4

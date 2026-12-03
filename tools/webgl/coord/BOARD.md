@@ -158,6 +158,25 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## Tasks
 
+- [ ] **V-44 EXHIBIT IS STALE AND OVERPRINTS ITSELF (A lane, opened 2026-12-02 by looking at the
+      re-rendered image, not by an exit code).** `shots/EYE4/anchor_plain_exhibit.png` still presents
+      anthias as FAIL ("arc 0.84, eye segments 0, legal spots 32") from the pre-`e587b1e` replay, while
+      the amended gate passes anthias at [237,75] arc 0.70 `bg_in_ring` 0.000. Its bottom caption also
+      prints through the value column ("green cross = …" under "Its own words: fused band"). Either
+      regenerate the exhibit from current probe output or mark the file superseded; it must not be
+      quoted as fresh evidence in either state.
+- [ ] **EYE ART: three confirmed defects after the checker-aim fix (A lane owns triage, V-50 does not
+      block these).** All three already sit with the halo fully on the body, so they fail under either
+      halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused
+      band (eye row lacks bright gap)". Per the walk word, other frames get looked at before any art is
+      cut; the six OUT-OF-RANGE and three NO-FACE species are a separate lane (`ADJ_HEAD_ON` re-look).
+- [ ] **DEPLOY WORD NEEDED FOR BUILD 47 (`2e8d599`, mid_reef alpha fix).** The stick runs the
+      build-46-at-HEAD archive, md5 `b30e9f0176e981f0ea7e645adc9ac04c`, 13,534,813 B; V-45's word
+      covered build 46 only. Store margin at 47 measured 285.7 KiB, still above the 200 KiB floor.
+- [ ] **V-48 FOLLOW-UP: five lane reports over slot B's 8 runtime `.brs` files (A lane, promised on
+      the walk).** One short report per lane, measured numbers only, each defect raised as a ticket
+      above rather than argued in prose.
+
 - [x] **FLEET-GATE RE-BASELINE after the 11-27/28 promotions (A lane, opened
       2026-11-29 by the first full fish_gate run since `8212080`).** Two
       stage-reds, both fail-closed BY DESIGN, both name no art verdict yet:

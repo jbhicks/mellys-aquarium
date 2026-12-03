@@ -213,6 +213,48 @@ def scan_docs():
 
 
 CURATED = [
+    ("halo-rule-50",
+     "THE EYE RULE: HALF THE RING ON THE FISH, OR ALL OF IT",
+     "Which rule ships? You set this one, and what went in today is weaker than what you said. Both "
+     "versions are measured here on the same 21 head-on fish, and one verdict moves the wrong way.\n\n"
+     "The eye checker hunts for a dark pupil with a lighter band around it. On the walk you said that "
+     "band has to sit fully inside the fish. The rule that shipped only needs half of it inside. That "
+     "was my call to make, so it is yours now.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Spot = the pixel the checker picked as the pupil.\n"
+     "Halo = the band of pixels just outside that spot.\n"
+     "Arc = how much of the halo is lighter than the spot, out of 1. The pass floor is 0.35.\n"
+     "Cleared = you already said that fish is fine.\n\n"
+     "WHAT CHANGES, AND WHAT DOES NOT.\n"
+     "Three fish fail under both rules: the garibaldi damselfish, the mandarin fish and the "
+     "stripebelly puffer. None of the three is a new arrival.\n"
+     "Each of those three already sits with its halo fully on the body, so tightening the rule "
+     "cannot find anything new against them. They are the real art defects, and they are why the eye "
+     "lane needs a decision at all.\n"
+     "No art file changes under either rule; only the checker moves. One verdict flips, though, and "
+     "green chromis is a fish you cleared.\n\n"
+     "WHY GREEN CHROMIS FLIPS.\n"
+     "Its best spot scores an arc of 0.355, just over the floor, and it hangs 0.364 of its halo onto "
+     "open water. Now force the halo fully inside. The only spot left is plain body, with no eye on "
+     "it, so the arc falls to 0.0. The strict rule reports a defect on a fish you already judged good, "
+     "and that is a false alarm rather than a new finding.\n\n"
+     "This is a calibration call, so it stays yours.\n\n"
+     "YOUR THREE CHOICES.\n"
+     "A. Keep the shipped rule: at least half the halo on the fish. 3 fails, and no cleared verdict "
+     "moves.\n"
+     "B. Ship your rule as given: all of the halo on the fish. 4 fails, and green chromis goes back "
+     "on the open list.\n"
+     "C. Ship your rule, but treat green chromis as an open art question rather than a clean fish. "
+     "Its eye does sit near the edge of the body. I would look at its other frames first, per your "
+     "ruling on leftover fish, before anyone touches art.\n\n"
+     "HOW TO CHECK YOURSELF. `.venv/bin/python tools/webgl/pilot/eye_halo_floor_check.py` re-runs "
+     "both rules over the whole fleet and prints the table you see on the panel beside this card, "
+     "and its saved output sits there too as `halo_floor_check.txt`. `.venv/bin/python tools/webgl/"
+     "pilot/eye_readability_selftest.py` proves the checker still convicts its planted fakes.\n\n"
+     "YOUR CALL: reply A, B, or C.",
+     "shots/EYE4/halo_floor_panel.png shots/EYE4/halo_floor_check.txt shots/EYE4/halo_floor_rows.txt",
+     "tools/webgl/pilot/eye_halo_floor_check.py, tools/webgl/pilot/eye_readability_probe.py, "
+     "tools/webgl/pilot/eye_halo_floor_panel.py"),
     ("deploy-identity-45",
      "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED",
      "THE BUILD LABELLED 45 IS NOT THE BUILD YOU APPROVED. Deploy it anyway, or call it 46?\n\n"
@@ -1063,7 +1105,18 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-45", "card": "deploy-identity-45", "status": "signed",
+    {"vid": "V-50", "card": "halo-rule-50", "status": "open",
+     "title": "The eye rule that shipped (half the halo on the fish) is weaker than the rule you "
+      "gave (all of it): both measured on 21 head-on fish, 3 fail either way, and the strict one "
+      "retires your cleared verdict on green chromis",
+     "short": "shipped RING_BG_MAX 0.50 = 3 fails / strict 0.00 = 4 fails, and the extra one is "
+      "green_chromis, which you cleared. Its arc drops 0.355 to 0.0 because the strict rule pushes "
+      "the spot onto plain body. Keep the shipped rule, ship yours, or treat green_chromis as an "
+      "open art question -> A / B / C",
+     "unblocks": ["the eye lane's remaining art work (the 3 real defects get their tickets)",
+                  "whether green_chromis needs new art or a false-alarm note in the law file"],
+     "stories": ["FISH-ART-10"]},
+     {"vid": "V-45", "card": "deploy-identity-45", "status": "signed",
      "signed": "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then load 192.168.1.158 and witness it. That is the deploy word for that device only. VERIFY-45 CLOSED.",
      "title": "Deploy 45 as-is or re-label 46 first: the staged zip is b3422c4e (0.25.45) and "
       "contains B's merged 8-file runtime batch, not the 5ed73bc5 bytes you last gated; "
@@ -1832,6 +1885,33 @@ def card_prose(e):
     return "%s. %s" % (e["title"], body)
 
 
+# The jargon test, made enforceable (human law 2026-12-02, after the walk). A walk question scored
+# Flesch-Kincaid grade 6.3 with reading ease 79, which is comfortably inside the bar, and the reviewer
+# still answered "I have no idea what most of these choices are". Sentence weight was never the whole
+# problem: undefined nouns were. So any domain word a card leans on has to be glossed in the card, in
+# the same screen, or the card fails the check.
+JARGON = (
+    "anchor", "annulus", "arc", "attestation", "bake", "caustic", "cleared", "delta",
+    "gait", "halo", "legality", "legal spot", "negative control", "replay", "silhouette",
+    "content-attest", "provenance", "witness",
+)
+GLOSS_HEAD = "WHAT THE WORDS MEAN"
+
+
+def undefined_jargon(e):
+    """Terms this card uses but never defines. A card passes a term by glossing it in a
+    `WHAT THE WORDS MEAN` block as `term = plain words`, one per line."""
+    text = e["ask"]
+    low = text.lower()
+    used = [t for t in JARGON if re.search(r"\b%s\b" % re.escape(t), low)]
+    if not used:
+        return []
+    i = text.find(GLOSS_HEAD)
+    gloss = text[i:] if i >= 0 else ""
+    return [t for t in used
+            if not re.search(r"(?m)^\W*%s\s*=" % re.escape(t), gloss.lower())]
+
+
 def check(entries, leftovers=()):
     """--check: the hub is an instrument (lesson of 2026-11-22: the resolver
     silently dropped subdir thumbnails and 5 verdict cards asked for human eyes
@@ -1856,6 +1936,14 @@ def check(entries, leftovers=()):
         print(f"LEFTOVER   {e['src']}: {e['title'][:70]}")
     # plain-language audit: only OPEN items, because those are the ones being read now
     opened = [e for e in entries if e["status"] == "open"]
+    unexplained = 0
+    for e in opened:
+        unjust = undefined_jargon(e)
+        if unjust:
+            bad += 1
+            unexplained += 1
+            print("JARGON     %s: used but never defined: %s  (add a %s block)"
+                  % (e["vid"] or e["id"], ", ".join(unjust), GLOSS_HEAD))
     scored = 0
     no_scanner = 0
     for e in opened:

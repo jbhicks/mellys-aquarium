@@ -12,6 +12,10 @@ Usage: python fleet_legend.py [out.png]
 import glob
 import os
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -52,7 +56,7 @@ def main():
     sheet = Image.new('RGB', (cols * (CELL_W + PAD) + PAD,
                              rows * (CELL_H + LABEL_H + PAD) + PAD), BG)
     draw = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default()
+    font = panel_font.load(panel_font.SANS, 15, "label")
     for i, sid in enumerate(ids):
         fish = segment(os.path.join(SHOTS, f'J-fish-{sid}.png'))
         r, c = divmod(i, cols)

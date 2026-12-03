@@ -76,6 +76,19 @@ was never given a definition for. In the eye lane that was "anchor", "annulus",
   is wrong, not the fish."
 - If a reader cannot answer "so what do I pick?" from the first screen, the asset
   is not finished.
+- **Reading ease is not understanding.** A walk question scored grade 6.3 with ease 79,
+  comfortably inside the bar, and the reviewer still answered "I have no idea what most
+  of these choices are". Sentence weight was never the whole problem; undefined nouns
+  were. So every domain word a card leans on has to be glossed on the same screen, in a
+  `WHAT THE WORDS MEAN` block, one `term = plain words` per line. `review_page.py
+  --check` enforces it (`JARGON`, `undefined_jargon()`) and fails an open card that uses
+  a listed term without a gloss. When you add jargon to a card, add it to the list.
+- Write the glossary terms capitalised, or the readability scanner will not see them as
+  sentences. It breaks a sentence only at a period followed by a **capital**, so a line
+  like `arc = … 0.35.` followed by `cleared = …` measures as one 36-word sentence and
+  fails the max-length bar for a reason that is real but not the one you were chasing.
+- The same splitter makes ALL-CAPS section heads swallow the next sentence. End a head
+  with a period, or keep the sentence after it short enough that the merged run still fits.
 
 ## 4. Evidence images
 
@@ -107,6 +120,8 @@ text is intact. Every fault below was invisible until something looked:
 | Captions placed before measuring the text | Rows collided, verdicts overwrote titles | Lay out, measure, then draw. |
 | Canvas narrower than the pasted image | The close-up ran off the right edge | Assert the composite fits. |
 | Implicit string concatenation without the wrap space | "`arc`" + "`0.335`" rendered as `arc0.335`, gluing words at 88 chars | Diff the rendered text, not the source. `validate_preservation.py` caught this one by reporting the glued tokens as lost facts. |
+| A font path that does not exist on this host, silently falling back | `load_default()` answers a size-15 request with size 10 and a 2 px space: `0.094of0.35`, `bothrules`, at exit code 0 | Resolve fonts in one place (`pilot/panel_font.py`); assert the returned **size** and the space width; raise, never fall back. |
+| Layout measured a value column, the draw site kept the old hard-coded 230 px | Values printed straight through long labels (`fish failing, shipped rule3`) | Check the rendered **ink** in the gap (`find_overprint`), and give that checker a fake to catch. |
 
 Re-check after any change to geometry, font or wording, because each moves the layout.
 

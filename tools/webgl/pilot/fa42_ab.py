@@ -31,6 +31,10 @@ import os
 import statistics as S
 import subprocess
 import sys
+import sys as _pf_sys, os as _pf_os
+_pf_sys.path.insert(0, _pf_os.path.dirname(_pf_os.path.abspath(__file__)))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
+
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -48,7 +52,7 @@ BG = (18, 34, 54)
 def font(sz, bold=False):
     name = "LiberationSans-Bold.ttf" if bold else "LiberationSans-Regular.ttf"
     p = "/usr/share/fonts/liberation/" + name
-    return ImageFont.truetype(p, sz) if os.path.exists(p) else ImageFont.load_default()
+    return ImageFont.truetype(p, sz) if os.path.exists(p) else panel_font.load(panel_font.SANS, 15, "label")
 
 
 def shipped_bytes():
