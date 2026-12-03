@@ -22,6 +22,13 @@ import importlib.util
 import json
 import os
 import sys
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -313,28 +320,29 @@ def exhibit(rows, res, floor):
             d.line([(bx, by - 12), (bx, by + 12)], fill=col, width=2)
         panels.append((stem, rec, im, b))
 
-    w = max(p[2].width for p in panels) + 24
-    hdr = 108
-    sheet = Image.new("RGB", (w, sum(p[2].height for p in panels) + hdr + 92 * len(panels) + 8),
-                      (16, 22, 28))
-    d = ImageDraw.Draw(sheet)
-    d.text((12, 8), "THE FULL EYE LAW, REPLAYED AT EVERY ANCHOR THE GATE WOULD ACCEPT",
-           fill=(255, 226, 120))
-    d.text((12, 26), "NEAREST samples at %dx - exactly what the law scores. Rings drawn to the"
-           " radius the law chose." % SCALE, fill=(205, 216, 228))
-    d.text((12, 42), "CYAN = the anchor the fleet gate measured. GREEN = a legal anchor that"
-           " passes the FULL law (L1 and L2).", fill=(90, 255, 140))
-    d.text((12, 58), "AMBER = the best legal anchor, still failing L2. NO second ring = no legal"
-           " anchor exists anywhere in the cell.", fill=(255, 190, 70))
-    d.text((12, 74), "PASS requires L1 AND L2, and L2's eye-row band is cy-r..cy+r, so it MOVES"
-           " with the anchor - arc alone cannot decide.", fill=(150, 200, 255))
-    d.text((12, 90), "Replay fidelity: reproduced every published arc to 0.000 max delta and every"
-           " segment count, 17 species.", fill=(140, 152, 166))
-    y = hdr
+    title_f = panel_font.load(panel_font.SANS_BOLD, 19, "title")
+    head_f = panel_font.load(panel_font.SANS_BOLD, 17, "heading")
+    body_f = panel_font.load(panel_font.SANS, 15, "body")
+    mono_f = panel_font.load(panel_font.MONO, 14, "mono")
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+
+    hdr_lines = [
+        (title_f, "THE FULL EYE LAW, REPLAYED AT EVERY ANCHOR THE GATE WOULD ACCEPT",
+         (255, 226, 120)),
+        (body_f, "NEAREST samples at %dx - exactly what the law scores. Rings drawn to the"
+                 " radius the law chose." % SCALE, (205, 216, 228)),
+        (body_f, "CYAN = the anchor the fleet gate measured. GREEN = a legal anchor that"
+                 " passes the FULL law (L1 and L2).", (90, 255, 140)),
+        (body_f, "AMBER = the best legal anchor, still failing L2. NO second ring = no legal"
+                 " anchor exists anywhere in the cell.", (255, 190, 70)),
+        (body_f, "PASS requires L1 AND L2, and L2's eye-row band is cy-r..cy+r, so it MOVES"
+                 " with the anchor - arc alone cannot decide.", (150, 200, 255)),
+        (body_f, "Replay fidelity: reproduced every published arc to 0.000 max delta and every"
+                 " segment count, 17 species.", (140, 152, 166)),
+    ]
+    laid = []
     for stem, rec, im, b in panels:
         r = res[stem]
-        d.text((12, y), "%s   %s   gate verdict %s" % (stem, rec["sheet"], rec["verdict"]),
-               fill=(235, 240, 245))
         if not r["n_legal"]:
             line = ("   0 legal anchors anywhere in the cell -> the FAIL is the ART, or the law is"
                     " unmeetable at this scale")
@@ -349,12 +357,46 @@ def exhibit(rows, res, floor):
                     " cannot clear this species; the eye row is the defect"
                     % (r["n_legal"], b["segs"]))
             col = (255, 190, 70)
-        d.text((12, y + 16), line, fill=col)
-        d.text((12, y + 32), "   gate anchor: arc %.2f, %d segments, bg_in_ring %s"
-               % (rec["measure"]["disc"]["arc"], rec["measure"]["eye_row"]["n_segments"],
-                  integ_bg.get(stem, "-")), fill=(170, 182, 196))
-        sheet.paste(im, (12, y + 50))
-        y += im.height + 92
+        pl = [
+            (head_f, "%s   %s   gate verdict %s" % (stem, rec["sheet"], rec["verdict"]),
+             (235, 240, 245)),
+            (body_f, line, col),
+            (mono_f, "   gate anchor: arc %.2f, %d segments, bg_in_ring %s"
+             % (rec["measure"]["disc"]["arc"], rec["measure"]["eye_row"]["n_segments"],
+                integ_bg.get(stem, "-")), (170, 182, 196)),
+        ]
+        laid.append((im, pl))
+
+    LEAD, IMG_PAD, PANEL_GAP, HDR_GAP, MARG = 6, 10, 26, 18, 16
+    all_text = list(hdr_lines) + [ln for _, pl in laid for ln in pl]
+    widest_txt = max(probe.textlength(t, font=f) for f, t, _ in all_text)
+    widest_img = max(im.width for im, _ in laid)
+    w = int(max(widest_img, widest_txt) + 2 * MARG)
+    total_h = MARG + sum(f.size + LEAD for f, _, _ in hdr_lines) + HDR_GAP
+    for im, pl in laid:
+        total_h += sum(f.size + LEAD for f, _, _ in pl) + IMG_PAD + im.height + PANEL_GAP
+    total_h += MARG - PANEL_GAP
+    sheet = Image.new("RGB", (w, int(total_h)), (16, 22, 28))
+    d = ImageDraw.Draw(sheet)
+    y = MARG
+    for f, t, col in hdr_lines:
+        d.text((MARG, y), t, font=f, fill=col)
+        y += f.size + LEAD
+    y += HDR_GAP
+    for im, pl in laid:
+        for f, t, col in pl:
+            d.text((MARG, y), t, font=f, fill=col)
+            y += f.size + LEAD
+        y += IMG_PAD
+        sheet.paste(im, (MARG, y))
+        y += im.height + PANEL_GAP
+    over = [t[:42] for f, t, _ in all_text if probe.textlength(t, font=f) + MARG > sheet.width]
+    if over:
+        sys.exit("verdict_at_anchor: %d caption line(s) wider than the %d px canvas, e.g. %r"
+                 % (len(over), sheet.width, over[0]))
+    if y - PANEL_GAP + MARG > sheet.height:
+        sys.exit("verdict_at_anchor: content height %d exceeds canvas height %d"
+                 % (y - PANEL_GAP + MARG, sheet.height))
     out = os.path.join(ROOT, "tools", "webgl", "shots", "EYE4", "anchor_vs_law.png")
     sheet.save(out)
     print("wrote", out, sheet.size)

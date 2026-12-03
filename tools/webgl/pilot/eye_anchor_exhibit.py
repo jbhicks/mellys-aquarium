@@ -16,6 +16,13 @@ import importlib.util
 import json
 import os
 import sys
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -75,39 +82,75 @@ def main():
         combo.paste(smooth, (near.width + gap, 0))
         panels.append((stem, rec, combo))
 
-    w = max(p[2].width for p in panels) + 24
-    head = 132
-    sheet = Image.new("RGB", (w, sum(p[2].height for p in panels) + head
-                              + 92 * len(panels) + 12), (16, 22, 28))
-    d = ImageDraw.Draw(sheet)
-    d.text((12, 8), "THE FOUR IN-DOMAIN EYE DEFECTS - at the resolution the law actually has",
-           fill=(255, 226, 120))
-    d.text((12, 26), "LEFT = NEAREST, the exact samples the gate scores. RIGHT = LANCZOS, an"
-           " interpolation for the human eye only.", fill=(205, 216, 228))
-    d.text((12, 42), "Head-on turn2 cells are %s px of fish; the eye is a NATIVE %s px structure,"
-           " measured at UP=%d by duplication." % ("27-74", "0.5-2.8", erp.UP), fill=(150, 200, 255))
-    d.text((12, 58), "CYAN ring = the anchor the verdict was measured on (radius = the law's own"
-           " disc radius).", fill=(140, 152, 166))
-    d.text((12, 74), "Ring size is drawn to scale, so a ring bigger than the visible eye IS the"
-           " finding.", fill=(255, 150, 140))
-    y = head
+    title_f = panel_font.load(panel_font.SANS_BOLD, 19, "title")
+    head_f = panel_font.load(panel_font.SANS_BOLD, 17, "heading")
+    body_f = panel_font.load(panel_font.SANS, 15, "body")
+    mono_f = panel_font.load(panel_font.MONO, 14, "mono")
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+
+    hdr_lines = [
+        (title_f, "THE FOUR IN-DOMAIN EYE DEFECTS - at the resolution the law actually has",
+         (255, 226, 120)),
+        (body_f, "LEFT = NEAREST, the exact samples the gate scores. RIGHT = LANCZOS, an"
+                 " interpolation for the human eye only.", (205, 216, 228)),
+        (body_f, "Head-on turn2 cells are %s px of fish; the eye is a NATIVE %s px structure,"
+                 " measured at UP=%d by duplication." % ("27-74", "0.5-2.8", erp.UP),
+         (150, 200, 255)),
+        (body_f, "CYAN ring = the anchor the verdict was measured on (radius = the law's own"
+                 " disc radius).", (140, 152, 166)),
+        (body_f, "Ring size is drawn to scale, so a ring bigger than the visible eye IS the"
+                 " finding.", (255, 150, 140)),
+    ]
+    laid = []
     for stem, rec, combo in panels:
         m = rec["measure"]
         dc = m["disc"]
         x = integ.get(stem, {})
         er = m.get("eye_row", {})
-        d.text((12, y), "%s   %s   cell %d   verdict %s" % (stem, rec["sheet"], rec["head_on_cell"],
-                                                            rec["verdict"]), fill=(235, 240, 245))
-        d.text((12, y + 15), "   native eye radius %.2f px   fish %.0fx%.0f px   arc %.2f   ring/head"
-               " %.2fx   ring/disc %.2fx" % (dc["r"] / float(erp.UP), m["content_wh"][0] / float(erp.UP),
-                                            m["content_wh"][1] / float(erp.UP), dc["arc"],
-                                            dc["ring_over_head"], dc["ring_over_disc"]),
-               fill=(255, 226, 120))
-        d.text((12, y + 30), "   L1: %s   |   L2 segments %d   bg_in_ring %s (0.000 for 5 of 7 cleared"
-               " PASS anchors)" % (rec["verdict"], er.get("n_segments", -1), x.get("bg_in_ring")),
-               fill=(255, 150, 140))
-        sheet.paste(combo, (12, y + 48))
-        y += combo.height + 92
+        pl = [
+            (head_f, "%s   %s   cell %d   verdict %s"
+             % (stem, rec["sheet"], rec["head_on_cell"], rec["verdict"]), (235, 240, 245)),
+            (mono_f, "   native eye radius %.2f px   fish %.0fx%.0f px   arc %.2f   ring/head"
+                     " %.2fx   ring/disc %.2fx"
+             % (dc["r"] / float(erp.UP), m["content_wh"][0] / float(erp.UP),
+                m["content_wh"][1] / float(erp.UP), dc["arc"],
+                dc["ring_over_head"], dc["ring_over_disc"]), (255, 226, 120)),
+            (mono_f, "   L1: %s   |   L2 segments %d   bg_in_ring %s (0.000 for 5 of 7 cleared"
+                     " PASS anchors)"
+             % (rec["verdict"], er.get("n_segments", -1), x.get("bg_in_ring")), (255, 150, 140)),
+        ]
+        laid.append((combo, pl))
+
+    LEAD, IMG_PAD, PANEL_GAP, HDR_GAP, MARG = 6, 10, 26, 18, 16
+    all_text = list(hdr_lines) + [ln for _, pl in laid for ln in pl]
+    widest_txt = max(probe.textlength(t, font=f) for f, t, _ in all_text)
+    widest_img = max(combo.width for combo, _ in laid)
+    w = int(max(widest_img, widest_txt) + 2 * MARG)
+    total_h = MARG + sum(f.size + LEAD for f, _, _ in hdr_lines) + HDR_GAP
+    for combo, pl in laid:
+        total_h += sum(f.size + LEAD for f, _, _ in pl) + IMG_PAD + combo.height + PANEL_GAP
+    total_h += MARG - PANEL_GAP
+    sheet = Image.new("RGB", (w, int(total_h)), (16, 22, 28))
+    d = ImageDraw.Draw(sheet)
+    y = MARG
+    for f, t, col in hdr_lines:
+        d.text((MARG, y), t, font=f, fill=col)
+        y += f.size + LEAD
+    y += HDR_GAP
+    for combo, pl in laid:
+        for f, t, col in pl:
+            d.text((MARG, y), t, font=f, fill=col)
+            y += f.size + LEAD
+        y += IMG_PAD
+        sheet.paste(combo, (MARG, y))
+        y += combo.height + PANEL_GAP
+    over = [t[:42] for f, t, _ in all_text if probe.textlength(t, font=f) + MARG > sheet.width]
+    if over:
+        sys.exit("anchor_exhibit: %d caption line(s) wider than the %d px canvas, e.g. %r"
+                 % (len(over), sheet.width, over[0]))
+    if y - PANEL_GAP + MARG > sheet.height:
+        sys.exit("anchor_exhibit: content height %d exceeds canvas height %d"
+                 % (y - PANEL_GAP + MARG, sheet.height))
     out = os.path.join(out_dir, "anchor_exhibit.png")
     sheet.save(out)
     print("wrote", out, sheet.size)

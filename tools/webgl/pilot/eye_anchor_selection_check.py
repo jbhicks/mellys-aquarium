@@ -23,6 +23,13 @@ import importlib.util
 import json
 import os
 import sys
+import os as _pf_os, sys as _pf_sys
+_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
+while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
+        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
+    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
+_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
+import panel_font  # one legible font resolver; raises instead of drawing unreadably
 
 import numpy as np
 from PIL import Image
@@ -214,32 +221,67 @@ def _exhibit(sp, marks):
             d.line([(bx - 12, by), (bx + 12, by)], fill=(90, 255, 140), width=2)
             d.line([(bx, by - 12), (bx, by + 12)], fill=(90, 255, 140), width=2)
         panels.append((stem, rec, im))
-    w = max(p[2].width for p in panels) + 24
-    hdr = 92
-    sheet = Image.new("RGB", (w, sum(p[2].height for p in panels) + hdr + 84 * len(panels) + 10),
-                      (16, 22, 28))
-    d = ImageDraw.Draw(sheet)
-    d.text((12, 8), "GATE PICK (cyan) vs THE BEST ANCHOR THAT ACTUALLY SATISFIES THE LAW (green)",
-           fill=(255, 226, 120))
-    d.text((12, 26), "NEAREST samples at %dx - exactly what the law scores. Rings drawn to the"
-           " radius the law chose." % SCALE, fill=(205, 216, 228))
-    d.text((12, 42), "Top two: a legal, fully-interior anchor EXISTS, so their FAIL is the gate's",
-           fill=(90, 255, 140))
-    d.text((12, 58), "anchor SELECTION, not the eye. Bottom two: no anchor anywhere in the cell",
-           fill=(255, 226, 120))
-    d.text((12, 74), "satisfies the law (0 admissible positions) - that one IS the art.",
-           fill=(255, 150, 140))
-    y = hdr
+    title_f = panel_font.load(panel_font.SANS_BOLD, 19, "title")
+    head_f = panel_font.load(panel_font.SANS_BOLD, 17, "heading")
+    body_f = panel_font.load(panel_font.SANS, 15, "body")
+    mono_f = panel_font.load(panel_font.MONO, 14, "mono")
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+
+    hdr_lines = [
+        (title_f, "GATE PICK (cyan) vs THE BEST ANCHOR THAT ACTUALLY SATISFIES THE LAW (green)",
+         (255, 226, 120)),
+        (body_f, "NEAREST samples at %dx - exactly what the law scores. Rings drawn to the"
+                 " radius the law chose." % SCALE, (205, 216, 228)),
+        (body_f, "Top two: a legal, fully-interior anchor EXISTS, so their FAIL is the gate's",
+         (90, 255, 140)),
+        (body_f, "anchor SELECTION, not the eye. Bottom two: no anchor anywhere in the cell",
+         (255, 226, 120)),
+        (body_f, "satisfies the law (0 admissible positions) - that one IS the art.",
+         (255, 150, 140)),
+    ]
+    laid = []
     for stem, rec, im in panels:
         gp, gr, best = marks[stem]
-        d.text((12, y), "%s   %s" % (stem, rec["sheet"]), fill=(235, 240, 245))
-        d.text((12, y + 15), "   gate arc %.2f at r=%d   |   %s"
-               % (rec["measure"]["disc"]["arc"], gr,
-                  ("legal anchor arc %.2f at r=%d, bg_in_ring %.3f" % (best[3], best[2], best[4]))
-                  if best else "NO legal anchor exists in this cell"),
-               fill=(90, 255, 140) if best else (255, 150, 140))
-        sheet.paste(im, (12, y + 32))
-        y += im.height + 84
+        pl = [
+            (head_f, "%s   %s" % (stem, rec["sheet"]), (235, 240, 245)),
+            (mono_f, "   gate arc %.2f at r=%d   |   %s"
+             % (rec["measure"]["disc"]["arc"], gr,
+                ("legal anchor arc %.2f at r=%d, bg_in_ring %.3f" % (best[3], best[2], best[4]))
+                if best else "NO legal anchor exists in this cell"),
+             (90, 255, 140) if best else (255, 150, 140)),
+        ]
+        laid.append((im, pl))
+
+    LEAD, IMG_PAD, PANEL_GAP, HDR_GAP, MARG = 6, 10, 26, 18, 16
+    all_text = list(hdr_lines) + [ln for _, pl in laid for ln in pl]
+    widest_txt = max(probe.textlength(t, font=f) for f, t, _ in all_text)
+    widest_img = max(im.width for im, _ in laid)
+    w = int(max(widest_img, widest_txt) + 2 * MARG)
+    total_h = MARG + sum(f.size + LEAD for f, _, _ in hdr_lines) + HDR_GAP
+    for im, pl in laid:
+        total_h += sum(f.size + LEAD for f, _, _ in pl) + IMG_PAD + im.height + PANEL_GAP
+    total_h += MARG - PANEL_GAP
+    sheet = Image.new("RGB", (w, int(total_h)), (16, 22, 28))
+    d = ImageDraw.Draw(sheet)
+    y = MARG
+    for f, t, col in hdr_lines:
+        d.text((MARG, y), t, font=f, fill=col)
+        y += f.size + LEAD
+    y += HDR_GAP
+    for im, pl in laid:
+        for f, t, col in pl:
+            d.text((MARG, y), t, font=f, fill=col)
+            y += f.size + LEAD
+        y += IMG_PAD
+        sheet.paste(im, (MARG, y))
+        y += im.height + PANEL_GAP
+    over = [t[:42] for f, t, _ in all_text if probe.textlength(t, font=f) + MARG > sheet.width]
+    if over:
+        sys.exit("anchor_selection_check: %d caption line(s) wider than the %d px canvas, e.g. %r"
+                 % (len(over), sheet.width, over[0]))
+    if y - PANEL_GAP + MARG > sheet.height:
+        sys.exit("anchor_selection_check: content height %d exceeds canvas height %d"
+                 % (y - PANEL_GAP + MARG, sheet.height))
     out = os.path.join(ROOT, "tools", "webgl", "shots", "EYE4", "anchor_vs_law.png")
     sheet.save(out)
     print("wrote", out, sheet.size)
