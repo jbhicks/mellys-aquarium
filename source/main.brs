@@ -138,13 +138,18 @@ function bitmapBytes(bm as object) as integer
 end function
 
 ' Copy src into a new bitmap with a modulate color (dimming / tint).
+' Disable AlphaEnable during the copy so Roku OS 16 writes modulated straight-alpha
+' pixels directly instead of premultiplying semi-transparent edges against black
+' (which roCompositor would then multiply by alpha a second time -> dark seam/halo).
 function modulatedCopy(src as object, color as integer) as object
     bm = CreateObject("roBitmap", { width: src.GetWidth(), height: src.GetHeight(), AlphaEnable: true })
     ' alloc fails when bitmap memory is exhausted (3830R dusk art rebuild,
     ' v0.25.27 froze at the debugger for exactly this) - report, never crash
     if bm = invalid then return invalid
     bm.Clear(0)
+    bm.SetAlphaEnable(false)
     bm.DrawObject(0, 0, src, color)
+    bm.SetAlphaEnable(true)
     return bm
 end function
 
@@ -156,11 +161,13 @@ function mirrorSheet(src as object, frames as integer) as object
     bm = CreateObject("roBitmap", { width: sw, height: sh, AlphaEnable: true })
     if bm = invalid then return invalid
     bm.Clear(0)
+    bm.SetAlphaEnable(false)
     for x = 0 to fw * frames - 1
         col = CreateObject("roRegion", src, x, 0, 1, sh)
         fi = int(x / fw)
         bm.DrawObject(fi * fw + fw - 1 - (x - fi * fw), 0, col)
     end for
+    bm.SetAlphaEnable(true)
     return bm
 end function
 
@@ -169,6 +176,7 @@ function scaledSheet(src as object, frames as integer, fw as integer, fh as inte
     bm = CreateObject("roBitmap", { width: bw * frames, height: bh, AlphaEnable: true })
     if bm = invalid then return invalid
     bm.Clear(0)
+    bm.SetAlphaEnable(false)
     sx = bw / (fw * 1.0)
     sy = bh / (fh * 1.0)
     for i = 0 to frames - 1
@@ -179,6 +187,7 @@ function scaledSheet(src as object, frames as integer, fw as integer, fh as inte
         reg.SetScaleMode(1)
         bm.DrawScaledObject(i * bw, 0, sx, sy, reg, color)
     end for
+    bm.SetAlphaEnable(true)
     return bm
 end function
 

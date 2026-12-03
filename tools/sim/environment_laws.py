@@ -379,8 +379,74 @@ def check_lighting_seam_law():
         (abs(row_means[y] - row_means[y - 1]), y) for y in range(1, top_rows)
     )
     horizon_ok = max_da <= 12.0
-    ok = tint_ok and horizon_ok
-    detail = "tint_eq=%s max_top_da=%.2f@r%d (<=12.0)" % (tint_ok, max_da, max_y)
+
+    # Check modulatedCopy disables AlphaEnable during copy (prevents Roku OS 16 double-premul dark line)
+    main_src = open(MAIN_BRS, encoding="utf-8").read()
+    m_mc = re.search(r"function\s+modulatedCopy\b[\s\S]*?^end\s+function", main_src, re.M)
+    mc_body = m_mc.group(0) if m_mc else ""
+    mc_ok = (
+        "bm.SetAlphaEnable(false)" in mc_body
+        and "bm.SetAlphaEnable(true)" in mc_body
+        and mc_body.index("bm.SetAlphaEnable(false)") < mc_body.index("bm.DrawObject")
+        < mc_body.index("bm.SetAlphaEnable(true)")
+    )
+
+    # Check mid_reef.png open-sand bottom (x=350..980 -> xm=249..879, r=105..140) has no 4-px cliff
+    mid_path = os.path.join(ROOT, "images", "scenery", "mid_reef.png")
+    mdata = open(mid_path, "rb").read()
+    mpos = 8
+    midat = bytearray()
+    mw = mh = 0
+    while mpos < len(mdata):
+        mln, mtyp = struct.unpack(">I4s", mdata[mpos : mpos + 8])
+        mchunk = mdata[mpos + 8 : mpos + 8 + mln]
+        mpos += 12 + mln
+        if mtyp == b"IHDR":
+            mw, mh, _, _ = struct.unpack(">IIBB", mchunk[:10])
+        elif mtyp == b"IDAT":
+            midat.extend(mchunk)
+        elif mtyp == b"IEND":
+            break
+    mraw = zlib.decompress(bytes(midat))
+    mstride = mw * 4
+    mout = bytearray(mh * mstride)
+    for y in range(min(141, mh)):
+        ft = mraw[y * (mstride + 1)]
+        row = mraw[y * (mstride + 1) + 1 : (y + 1) * (mstride + 1)]
+        base = y * mstride
+        prev = (y - 1) * mstride
+        for x in range(mstride):
+            val = row[x]
+            a = mout[base + x - 4] if x >= 4 else 0
+            b = mout[prev + x] if y > 0 else 0
+            c = mout[prev + x - 4] if (y > 0 and x >= 4) else 0
+            if ft == 0:
+                p = val
+            elif ft == 1:
+                p = (val + a) & 255
+            elif ft == 2:
+                p = (val + b) & 255
+            elif ft == 3:
+                p = (val + ((a + b) >> 1)) & 255
+            elif ft == 4:
+                pa = abs(b - c)
+                pb = abs(a - c)
+                pc = abs(a + b - 2 * c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                p = (val + pr) & 255
+            mout[base + x] = p
+    mxs = range(249, min(880, mw), 4)
+    mmeans = [
+        sum(mout[(y * mw + x) * 4 + 3] for x in mxs) / float(len(mxs))
+        for y in range(105, min(140, mh))
+    ]
+    mid_max_da = max(abs(mmeans[i] - mmeans[i - 1]) for i in range(1, len(mmeans)))
+    mid_ok = mid_max_da <= 20.0
+
+    ok = tint_ok and horizon_ok and mc_ok and mid_ok
+    detail = "tint_eq=%s top_da=%.2f@r%d mc_alpha_off=%s mid_da=%.2f" % (
+        tint_ok, max_da, max_y, mc_ok, mid_max_da,
+    )
     return ("PASS" if ok else "FAIL", "E6_no_lighting_seam", detail)
 
 

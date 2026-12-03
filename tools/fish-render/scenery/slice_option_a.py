@@ -260,12 +260,14 @@ def slice_layers(master, out_dir):
         if len(ys) > 0:
             mid_a[ys[0]:ys[0] + int(14.0 * ((x - 1019) / 34.0)**1.2), xm] = 0
 
-    # Clear open sand below screen y=540 (row 116) across x=350..980 (zero cutoff at x=880)
+    # Clear open sand below screen y=535..559 (rows 111..135) across x=350..980 with
+    # a 24-px smoothstep dissolve (was a 4-px cut at r=112..116 that drew a horizontal seam).
     for x in range(350, 981):
         xm = x - 101
-        mid_a[116:, xm] = 0
-        for r in range(112, 116):
-            mid_a[r, xm] *= (116 - r) / 4.0
+        mid_a[135:, xm] = 0
+        for r in range(111, 135):
+            t = (135 - r) / 24.0
+            mid_a[r, xm] = 255.0 * (t * t * (3.0 - 2.0 * t))
 
     for x in range(960, 991):
         xm = x - 101
