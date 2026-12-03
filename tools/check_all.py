@@ -113,9 +113,9 @@ QUICK = [
     ("store-branding", [PY, "tools/store_branding.py", "--check"], 60),
     # ROKU-05 (V-36): multi-retire sweep arithmetic law (<= 37 MiB target, floor 4 live).
     ("v36-multiretire", [PY, "tools/sim/v36_multiretire_law.py"], 60),
-    # NOTE: tools/sim/cleaner_behavior_test.py is deliberately NOT wired here:
-    # its v0.25.20 source-contract regexes still read source/main.brs and pre-Option-A
-    # hardcoded waypoints/station (moved to source/fish_behavior.brs + source/reef_anchors.brs).
+    # FISH-MOVE / cleaner wrasse: source contracts across modularized fish_behavior.brs,
+    # reef_anchors.brs (Option A 5 waypoints), main.brs, fish_catalog.brs + 8 negative controls.
+    ("cleaner-behavior", [PY, "tools/sim/cleaner_behavior_test.py"], 60),
     # REL-03: preflight positive + 7 Static Analysis / Req 4.5 negative controls.
     ("preflight-selftest", [PY, "tools/preflight.py", "--selftest"], 60),
     # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter & 4 negative controls.
@@ -128,6 +128,10 @@ QUICK = [
     ("plant-motion-selftest", [PY, "tools/fish-render/scenery/plant_motion_probe.py", "--selftest"], 60),
     # REEF-06e / VERIFY-16: reef-base dark-pocket probe positive + negative controls.
     ("reefbase-void-selftest", [PY, "tools/webgl/pilot/reefbase_void_recheck.py", "--selftest"], 60),
+    # V-44 / FISH-ART-10: geometric halo legality (RING_BG_MAX=0.50) + 10 positive/negative eye-law controls.
+    ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
+    # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
+    ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
 ]
 FULL = [
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
