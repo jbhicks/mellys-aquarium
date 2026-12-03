@@ -519,3 +519,10 @@
   (2) the three confirmed eye defects, other frames first per the walk word; (3) regenerate or mark
   superseded the stale V-44 exhibit; (4) ask for the build-47 deploy word before touching any device.
 - **Needs a human:** V-50 (A/B/C), the V-46 on-panel witness at the TV, and a deploy word for build 47.
+
+- **Addendum, same duty (23:5x).** Walked back onto a surprise: the device answers `0.25.47` with 45
+  minutes of screensaver uptime, because slot B deployed 47 at 22:50 after my 22:5x install of build 46.
+  Nothing authorises 47, so it is raised as **V-51** with a measured panel rather than quietly accepted,
+  and logged as INCIDENTS #15 along with the stale `dist/aquarium.zip` hazard in a shared tree. The
+  behaviour counters captured from the live console (zero dashes, scares, weaves or cleaner visits against
+  414 flips) became ticket **BEH-01**. Hub now carries two open numbered items: V-50 and V-51.

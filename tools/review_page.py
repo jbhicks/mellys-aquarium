@@ -213,6 +213,44 @@ def scan_docs():
 
 
 CURATED = [
+    ("deploy-47-51",
+     "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT",
+     "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device "
+     "inside ten minutes, so the question is which bytes you are being asked to judge.\n\n"
+     "Slot B installed build 47 at 22:50 and wrote it in its own journal. At 22:5x I installed build "
+     "46, because VERIFY-45 gave its word for build 46 on this device. Nothing on file authorises build "
+     "47 on any device. Both installs were real, and the stick holds one build, so what you see is "
+     "whatever ran last. Measured on the device now: it answers "
+     "`<screensaver id=\"dev\" type=\"ssvr\" version=\"0.25.47\">`, and it had been running 45 minutes.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Word = a decision you gave in your own reply, recorded in `docs/APPROVALS.md`.\n"
+     "Witness = a verdict taken by eye on the real TV, not from a log line.\n"
+     "Install = the sideloaded developer channel on the stick, which holds one build at a time.\n\n"
+     "WHY IT MATTERS TONIGHT.\n"
+     "VERIFY-46 asked you to judge three things on screen: a turning fish that leans into the turn, "
+     "plants that sway rather than strobe, and the dark pockets in the reef base. Build 47 changes the "
+     "reef base, because it carries the mid_reef seam fix. So if you look now, your answer is about "
+     "build 47, and it would be the first recorded word for it.\n\n"
+     "ONE NUMBER WORTH YOUR EYE.\n"
+     "The console reported 52.2 fps with 20 fish on screen and about 40 fps at 34 to 36 fish. The boot "
+     "line for build 46 read 58.9 fps at 24 fish, so the gap tracks how many fish are out, not a leak. "
+     "Memory rose to 45,084 KiB and then held flat for five samples. Counters show 414 flips and 4 to 7 "
+     "pitch events, but zero dashes, zero scares, zero weaves and no cleaner visit in 45 minutes. That "
+     "last line is its own ticket, not a verdict.\n\n"
+     "YOUR CHOICES.\n"
+     "A. Accept build 47 on `.158` as covered: I record the word, and your VERIFY-46 look is then about "
+     "47.\n"
+     "B. Roll back to the build 46 bytes I packaged, md5 `b30e9f0176e981f0ea7e645adc9ac04c`, so the "
+     "verdict is about the build the queue actually signed off.\n"
+     "C. Hold the device: nobody touches it, and the on-screen look waits for a later round.\n\n"
+     "HOW TO CHECK YOURSELF. `curl -s http://192.168.1.158:8060/query/active-app` prints the running "
+     "version. The console capture behind every number above is "
+     "`tools/webgl/shots/RELFIX/witness-47-live.txt`, beside this card.\n\n"
+     "YOUR CALL: reply A, B, or C.",
+     "shots/RELFIX/deploy47_panel.png shots/RELFIX/witness-47-live.txt "
+     "shots/RELFIX/deploy47_rows.txt",
+     "tmp/logs/witness-47-live.txt, tmp/logs/deploy-46b.log, tools/webgl/coord/B-antigravity.md, "
+     "docs/APPROVALS.md"),
     ("halo-rule-50",
      "THE EYE RULE: HALF THE RING ON THE FISH, OR ALL OF IT",
      "Which rule ships? You set this one, and what went in today is weaker than what you said. Both "
@@ -1106,6 +1144,16 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-51", "card": "deploy-47-51", "status": "open",
+     "title": "Build 47 was installed on `.158` at 22:50 by slot B and is the build running on the TV "
+      "now; the only deploy word on file (VERIFY-45) covers build 46, so tonight's on-screen look "
+      "would be about bytes nobody signed",
+     "short": "device answers version 0.25.47 after two installs in ten minutes; A's 22:5x install "
+      "was build 46 (md5 b30e9f01…). Accept 47 as covered, roll back to the 46 bytes, or hold the "
+      "device and the V-46 look -> A / B / C",
+     "unblocks": ["the V-46 on-screen witness, which needs to know which build it is about",
+                  "whether the shared-device rule needs writing into coord README §7"],
+     "stories": ["ROKU-01", "REL-01"]},
     {"vid": "V-50", "card": "halo-rule-50", "status": "open",
      "title": "The eye rule that shipped (half the halo on the fish) is weaker than the rule you "
       "gave (all of it): both measured on 21 head-on fish, 3 fail either way, and the strict one "

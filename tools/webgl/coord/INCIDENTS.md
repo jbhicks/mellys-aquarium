@@ -194,3 +194,20 @@ hits friction without adding an entry here has let the strategy rot.
     `pilot/font_sweep.py` reports any new `load_default` site. `evidence_panel.py --selftest` proves
     the layout cannot overprint itself in pixels. Legibility is now a property of the tool chain, not
     of anyone remembering to look.
+
+## 2026-12-02 — one device, two installs, and a build nobody had been given a word for
+
+15. **`.158` was written twice inside ten minutes by two agents, and the surviving build is one the
+    record does not authorise.** A's install of build 46 at HEAD is logged in `tmp/logs/deploy-46b.log`
+    (md5 `b30e9f01…`, 13,534,813 B, gate PASS 38/0, witness timed out waiting for the screensaver).
+    Slot B journalled at 22:50 in `B-antigravity.md`: "state: complete (v0.25.47 … gated, pushed, and
+    **deployed to .158**)". Measured on the device at 23:5x: `<screensaver id="dev" type="ssvr"
+    version="0.25.47">`, 2703 s of uptime. VERIFY-45's word is for build 46 on that device and says so;
+    nothing authorises 47 anywhere. Unlike INCIDENTS #11 this was journalled, so nobody is hiding
+    anything, but a deploy is a human word and the word was not there.
+    A second consequence of the shared tree: `dist/aquarium.zip` currently holds **build 46** bytes
+    (md5 `b30e9f01…`, mtime 23:38) while HEAD is 47, so any agent that "deploys HEAD" without
+    re-packaging ships stale bytes. `dist/` in a shared checkout is a shared trap.
+    → Raised as **V-51** with a measured panel, because the fix is a word, not a patch: accept 47, roll
+    back to 46, or hold. Until then, a deploy needs a re-package from the tree that is being deployed,
+    an md5 read back from the device, and a line in the deployer's own journal naming the build.

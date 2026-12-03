@@ -179,9 +179,19 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       change removes a double-premultiplied-alpha dark line, which is a pixel fact no law suite can see;
       same camera and phase both sides, and the pair is looked at by a human before it is quoted. Blocked
       behind the build-47 deploy word, since the fix is not on the device.
-- [ ] **DEPLOY WORD NEEDED FOR BUILD 47 (`2e8d599`, mid_reef alpha fix).** The stick runs the
-      build-46-at-HEAD archive, md5 `b30e9f0176e981f0ea7e645adc9ac04c`, 13,534,813 B; V-45's word
-      covered build 46 only. Store margin at 47 measured 285.7 KiB, still above the 200 KiB floor.
+- [ ] **V-51 SUPERSEDES THE BUILD-47 DEPLOY TICKET: 47 IS ALREADY ON THE DEVICE, UNWORDLED (A duty
+      raised it, INCIDENTS #15).** Slot B deployed 47 at 22:50 and journalled it; A's 22:5x install of
+      build 46 (`b30e9f01…`) is not what is running. Device measured 0.25.47 with 2703 s uptime. The
+      human chooses: accept 47, roll back to the 46 bytes, or hold. Also fix regardless of the answer:
+      `dist/aquarium.zip` in this shared tree holds stale build-46 bytes, so a deploy must re-package
+      first and read the md5 back from the device. Store margin at 47: 285.7 KiB, above the 200 KiB floor.
+- [ ] **BEH-01: four behaviour counters never moved in 45 minutes on real hardware (A lane, measured
+      23:5x on `.158`, build 47).** `flips=414` and `pitched=4..7` fire, so motion is alive, but
+      `dashes=0`, `dashing=0`, `scared=0`, `weaves=0`, `visit=none`, `visits=0`, `cleans=0`, `grazes=0`,
+      `picks=0`. Either these need conditions the screensaver never reaches, or the wiring is dead and
+      the lane is green only in the sim. fps measured 52.2 at 20 fish and 39.9-42.5 at 34-36 fish
+      against 58.9 at boot with 24 fish; memory plateaued at 45,084 KiB with `artDrops=0`, so the
+      counters, not the frame rate, are the finding.
 - [x] **V-48 FOLLOW-UP: five lane reports over slot B's 8 runtime `.brs` files (A lane, promised on
       the walk).** DONE 2026-12-02: `docs/V48-LANE-REPORTS.md`, one short report per lane, measured
       per-file commit/diff/hunk/definition table, gate wiring verified stage by stage, and two new

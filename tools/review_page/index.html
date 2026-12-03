@@ -82,8 +82,30 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">1 open sign-off(s) · 76 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-02 23:23 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (1)</h2><article class="open" id="halo-rule-50"><div class="badge badge-open">VERIFY-50 · NEEDS DECISION</div><h3>THE EYE RULE: HALF THE RING ON THE FISH, OR ALL OF IT</h3><p class="ask">Which rule ships? You set this one, and what went in today is weaker than what you said. Both versions are measured here on the same 21 head-on fish, and one verdict moves the wrong way.
+<p class="meta">2 open sign-off(s) · 76 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-02 23:47 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (2)</h2><article class="open" id="deploy-47-51"><div class="badge badge-open">VERIFY-51 · NEEDS DECISION</div><h3>THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT</h3><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
+
+Slot B installed build 47 at 22:50 and wrote it in its own journal. At 22:5x I installed build 46, because VERIFY-45 gave its word for build 46 on this device. Nothing on file authorises build 47 on any device. Both installs were real, and the stick holds one build, so what you see is whatever ran last. Measured on the device now: it answers <code>&lt;screensaver id=&quot;dev&quot; type=&quot;ssvr&quot; version=&quot;0.25.47&quot;&gt;</code>, and it had been running 45 minutes.
+
+WHAT THE WORDS MEAN.
+Word = a decision you gave in your own reply, recorded in <code>docs/APPROVALS.md</code>.
+Witness = a verdict taken by eye on the real TV, not from a log line.
+Install = the sideloaded developer channel on the stick, which holds one build at a time.
+
+WHY IT MATTERS TONIGHT.
+VERIFY-46 asked you to judge three things on screen: a turning fish that leans into the turn, plants that sway rather than strobe, and the dark pockets in the reef base. Build 47 changes the reef base, because it carries the mid_reef seam fix. So if you look now, your answer is about build 47, and it would be the first recorded word for it.
+
+ONE NUMBER WORTH YOUR EYE.
+The console reported 52.2 fps with 20 fish on screen and about 40 fps at 34 to 36 fish. The boot line for build 46 read 58.9 fps at 24 fish, so the gap tracks how many fish are out, not a leak. Memory rose to 45,084 KiB and then held flat for five samples. Counters show 414 flips and 4 to 7 pitch events, but zero dashes, zero scares, zero weaves and no cleaner visit in 45 minutes. That last line is its own ticket, not a verdict.
+
+YOUR CHOICES.
+A. Accept build 47 on <code>.158</code> as covered: I record the word, and your VERIFY-46 look is then about 47.
+B. Roll back to the build 46 bytes I packaged, md5 <code>b30e9f0176e981f0ea7e645adc9ac04c</code>, so the verdict is about the build the queue actually signed off.
+C. Hold the device: nobody touches it, and the on-screen look waits for a later round.
+
+HOW TO CHECK YOURSELF. <code>curl -s http://192.168.1.158:8060/query/active-app</code> prints the running version. The console capture behind every number above is <code>tools/webgl/shots/RELFIX/witness-47-live.txt</code>, beside this card.
+
+YOUR CALL: reply A, B, or C.</p><div class="ev-stack"><figure class="shot"><a href="/shots/RELFIX/deploy47_panel.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/RELFIX/deploy47_panel.png" alt="deploy47 panel"></a><figcaption>deploy47 panel</figcaption></figure><a class="py" href="/shots/RELFIX/witness-47-live.txt">witness-47-live.txt</a><a class="py" href="/shots/RELFIX/deploy47_rows.txt">deploy47_rows.txt</a></div><div class="src">source: tmp/logs/witness-47-live.txt, tmp/logs/deploy-46b.log, tools/webgl/coord/B-antigravity.md, docs/APPROVALS.md</div></article><article class="open" id="halo-rule-50"><div class="badge badge-open">VERIFY-50 · NEEDS DECISION</div><h3>THE EYE RULE: HALF THE RING ON THE FISH, OR ALL OF IT</h3><p class="ask">Which rule ships? You set this one, and what went in today is weaker than what you said. Both versions are measured here on the same 21 head-on fish, and one verdict moves the wrong way.
 
 The eye checker hunts for a dark pupil with a lighter band around it. On the walk you said that band has to sit fully inside the fish. The rule that shipped only needs half of it inside. That was my call to make, so it is yours now.
 
