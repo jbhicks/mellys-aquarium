@@ -213,6 +213,43 @@ def scan_docs():
 
 
 CURATED = [
+    ("reef-seam-57",
+     "THE DARK LINE AT THE REEF EDGE: I CAN SHOW YOU THE PIXELS, NOT THE SCREEN",
+     "REEF-07 asked for a before and after picture of a fixed seam. I cannot take one, so I made one "
+     "a different way, and you are being asked whether that is good enough to close on.\n\n"
+     "THE FAULT.\nA dark thread used to run across the middle of the tank. It sat where the reef art "
+     "thins into the sand. The channel multiplied that thin strip by itself twice, so it came out too "
+     "dark. One line, three pixels tall, full width.\n\n"
+     "WHY THERE IS NO PHOTO.\nThe screen page on the television needs a password, and this machine "
+     "does not hold it. I tried ours and it was refused. So the pair below is built, not shot.\n\n"
+     "WHAT THE PANEL SHOWS.\nThree rows, all the same band of the same screen. Row one: the old art, "
+     "drawn the way the old code drew it. That is the line. Row two: the new art, drawn the same wrong "
+     "way, and the line is far weaker. Row three: the new art, drawn the right way, and there is no "
+     "line at all. Under each row is the same band showing only what the double multiply adds, pushed "
+     "six times brighter, because at true strength the fault hides inside shading that belongs there.\n\n"
+     "WHY THE BUILT ROWS CAN BE TRUSTED.\nI tested them against the one true reading we own. A real "
+     "photo of the old build showed a dip of 25.7 per cent. My build of the same pixels shows 25.0 per "
+     "cent. Two numbers from different worlds, agreeing to half a point. The new art alone still leaves "
+     "10.1 per cent, which is why the code fix was needed as well as the art fix.\n\n"
+     "WHAT IS ALREADY SETTLED.\nThe fix is on the television right now. The shipped file carries the "
+     "change in all three copy places, and the device reports build 47 running. There is also a standing "
+     "rule that keeps that thin strip gentle, so the line cannot creep back in a later art change.\n\n"
+     "WHAT THE WORDS MEAN.\nSeam = a line where two parts of the scene meet.\nBand = one horizontal "
+     "strip of the picture, cut out and looked at alone.\nThin strip = the last few rows of the reef "
+     "art, the ones that fade gently into nothing so the eye has nowhere to stop.\nBuilt pair = images "
+     "made from our own shipped files, not photographed off a screen.\n\n"
+     "HOW TO CHECK MY WORK.\nRun `pilot/reef07_seam_pair.py` with `--selftest` and it shows five planted "
+     "tests, including a plain layer that must NOT grow a line. Run it with no flag and it prints the "
+     "three numbers above. Run `tools/sim/environment_laws.py` to see the standing rule check the same "
+     "bytes on its own.\n\n"
+     "YOUR CALL: A accepts the built pair as the record and closes REEF-07. B hands me the screen-page "
+     "password so I can send you a real photograph of the same band. C leaves it open and takes the "
+     "photo at the next deploy anyway. My pick is A, because the built rows and the one real photo "
+     "already agree, and B is worth it only if you would rather see the glass yourself. Reply A, B "
+     "or C.",
+     "shots/REEF07/seam_pair.png shots/REEF07/readings.txt pilot/reef07_seam_pair.py",
+     "tools/webgl/pilot/reef07_seam_pair.py, tools/sim/environment_laws.py, "
+     "tools/webgl/coord/BOARD.md row REEF-07"),
     ("eye-ring-paint-56",
      "TWO FISH HAVE NO EYE RING, AND IT IS MISSING FROM THE SOURCE ART",
      "One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. "
@@ -1413,6 +1450,29 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-57", "card": "reef-seam-57", "status": "open",
+     "title": "The reef seam is fixed and measured, but the after picture is built, not photographed",
+     "short": "The dark line at the reef edge is gone in the code you are running now. I could not "
+              "photograph it, so I built the before and after from our own files. It agrees with the "
+              "one real photo we hold to half a point. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: is a built pair enough to close REEF-07? A says yes, and the "
+            "row closes on the numbers below. B gives me the screen-page password, and I send you a "
+            "photograph of the same band off the running build. C waits for the next deploy and "
+            "photographs it then.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: nothing here is shipped on the strength of this. The fix is "
+            "already live, and a standing rule keeps the same strip gentle in every future art change. "
+            "A refusal only keeps the picture question open.\n"
+            "WHAT I MEASURED: the old line was a dip of 25.7 per cent in a real photo of build 46. My "
+            "built rows say 25.0 per cent for the same pixels. The new art alone still leaves 10.1, and "
+            "the code fix takes that to zero. The shipped file carries the change in all three copy "
+            "places, and the device reports build 47 running now.\n"
+            "WHY I COULD NOT PHOTOGRAPH IT: the screen page on the television asked for a password and "
+            "refused ours. That is a decision about your device, not a bug I can work around.\n"
+            "HOW TO SEE IT: the card links the panel, and the plain numbers beside it.\n"
+            "YOUR CALL: A / B / C.",
+     "unblocks": ["the REEF-07 row, the last open pixel question on the reef base",
+                  "whether a device password is worth carrying in the toolchain"],
+     "stories": ["REEF-07", "V-46"]},
     {"vid": "V-56", "card": "eye-ring-paint-56", "status": "open",
      "title": "Two fish have no eye ring in the source art: paint it, re-bake, or wait",
      "short": "The three eye failures are three different things. The garibaldi's bright marking is "

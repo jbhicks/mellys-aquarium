@@ -7900,3 +7900,38 @@ into one session, and slot B's witness stands. The console on :8087 is the witne
 instrument's false statements are now planted controls: a quiet non-zero total must read UNCHANGED, not
 STILL ZERO, and a replayed console buffer must not count 33 lines as 33 samples. No behaviour code
 touched, no gate changed, `check_all` 44/0/0.
+
+
+## 2026-12-04 - REEF-07: the seam fix is shipped and measured; the after picture is built, so V-57 asks
+
+The row wanted a before/after still of `2e8d599`, the double-premultiplied-alpha line on `mid_reef`, and was
+written up as blocked behind a deploy word because "the fix is not on the device". That premise is false,
+measured: the staged zip is build 47 (13,534,813 B, sha256 `8f306fa9f5b8721a`) and its `source/main.brs`
+carries `SetAlphaEnable(false)` 5 times with the disable+re-enable pair inside `modulatedCopy`,
+`mirrorSheet` and `scaledSheet`, while `/query/active-app` reports `<screensaver id="dev" type="ssvr"
+version="0.25.47">Aquarium`. So the bytes under discussion are the bytes on the television.
+
+`pilot/reef07_seam_pair.py` (report-only, 5 planted controls, attestation-first) composites the seam band
+from git-history art over an opaque `bg_reef` and scores the straight-alpha path against the alpha-squared
+one. RULING on how far that can be trusted: against the correct composite the model puts the seam at
+**-25.0% at y=538** where the photographed build-46 frame reads **-25.7%** (rows 537-539 read 49.91, 34.98,
+44.31; the seam against the 47.11 mean of its neighbours). The corrected path cannot bend that way, so the
+agreement is the evidence, not the render. Halves separated: shipped art alone -10.1%, code fix 0.0% - both
+halves of `2e8d599` were needed.
+
+LIMIT OF THE INSTRUMENT, stated rather than hidden: a two-gain fit to the device frame leaves 2.8 luma
+residual, so absolute lumas are refused and only lighting-free quantities are attested - asset alpha 0.498
+at the device's dark row (the published identity needs 0.50) rising to 0.957 after, and the row-to-row alpha
+step measuring 64.0 -> 16.0 against E6's published 64.0 -> 15.9, which `tools/sim/environment_laws.py`
+reaches independently on the same bytes.
+
+OPENING **V-57** rather than closing the row: the photographed half needs the dev UI on `.158`, which
+answers 401 to `rokudev` basic auth and to `POST /cgi-bin/login`, and no venv on this host has a
+`keyring` module. A credential on someone else's device is the human's word, so the ask is which half of
+the pair counts - A accept the built pair, B hand over the password for a real photograph, C wait for the
+next deploy. Recommendation A, because the built rows and the one real photo already agree to half a point.
+
+Also corrected here: a footnote I had written into the panel claimed the channel was "not installed",
+which was the same wrong inference BEH-01 made from `/query/apps` (a screensaver never appears there).
+Caught by looking at the render before shipping it, which is the law working. No art bytes touched, no
+gate changed, nothing deployed; `--selftest` 5/5, attestation PASS, `check_all` 44/0/0, hub PASS (84 cards).

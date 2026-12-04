@@ -278,9 +278,28 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       unanswered across both installs today. One screen, one photo. Until it is answered, builds 46 and
       47 are "installed", not "in use", and the V-46 on-panel verdict stays open.
 - [ ] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
-      change removes a double-premultiplied-alpha dark line, which is a pixel fact no law suite can see;
-      same camera and phase both sides, and the pair is looked at by a human before it is quoted. Blocked
-      behind the build-47 deploy word, since the fix is not on the device.
+      THE STATED BLOCKER IS FALSE, AND THE COMPUTED HALF IS DONE (2026-12-04, A duty): The row says
+      the fix is not on the device: wrong on both counts, measured. (a) The staged zip is build 47
+      (13,534,813 B, sha256 `8f306fa9f5b8721a`) and its `source/main.brs` carries
+      `SetAlphaEnable(false)` 5 times and the disable+re-enable pair inside `modulatedCopy`,
+      `mirrorSheet` AND `scaledSheet` - the fix is in the shipped bytes, not just in git. (b) The
+      device reports `<screensaver id="dev" type="ssvr" version="0.25.47">Aquarium` on
+      `/query/active-app`, so those bytes are the ones on the television now. New instrument:
+      `pilot/reef07_seam_pair.py` (report-only, 5 planted controls, attestation-first) composites
+      the seam band from shipped bytes over an opaque `bg_reef` and is checked against the one
+      device reading we hold: the model puts the seam at **-25.0% where the photographed build-46
+      frame reads -25.7%** (47.11 -> 34.98), while the correct-alpha path cannot bend that way.
+      Shipped asset: -10.1%, and 0% with the code fix. Absolute lumas are NOT reproducible here - a
+      two-gain fit of the composite to the device frame leaves 2.8 luma residual, so the tool
+      refuses to quote any, and attests only lighting-free quantities: the asset carries alpha
+      0.498 at the device's dark row (the published identity needs 0.50) and 0.957 after, and E6's
+      own row-alpha step measures 64.0 -> 16.0 against its published 64.0 -> 15.9. Panel:
+      `shots/REEF07/seam_pair.png`, seen by the duty-holder before being quoted, and it is on the
+      hub as **V-57**, which asks the human which half of this pair counts. The photographed
+      before/after still needs a word: this host's `ROKU_DEV_PASSWORD` is refused by the dev UI
+      (401 for `rokudev` basic auth AND `POST /cgi-bin/login`), so a device screenshot is a
+      credential decision, not a bug. Report-only: E6 in `tools/sim/environment_laws.py` stays the
+      blocking guard, and it independently measures the same 16.00 on the shipped bytes.
 - [ ] **V-51 SUPERSEDES THE BUILD-47 DEPLOY TICKET: 47 IS ALREADY ON THE DEVICE, UNWORDLED (A duty
       raised it, INCIDENTS #15).** Slot B deployed 47 at 22:50 and journalled it; A's 22:5x install of
       build 46 (`b30e9f01…`) is not what is running. Device measured 0.25.47 with 2703 s uptime. The

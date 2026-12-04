@@ -2761,3 +2761,53 @@ are now planted controls: the classifier re-runs against a doctored `diagnostics
 re-runs against a doubled decay rate, duplicates re-run through the dedupe, and a quiet non-zero total
 must stay a different word from a dead one. 10/10 controls, report-only, no behaviour code touched.
 `check_all` 44/0/0.
+
+
+## 18ax. The reef seam pair that cannot be photographed, and the one number that says it is honest
+
+REEF-07 asked for a before/after still of the `mid_reef` alpha seam fix (`2e8d599`) - a dark line the
+channel drew across the middle of the tank, which is a pixel fact no law suite can see. The row also
+carried a blocker: "the fix is not on the device". Both halves turned out to be different from what the
+ticket said, and the interesting part is what a computed pair can and cannot claim.
+
+**The blocker was false, measured twice.** The staged zip is build 47 (13,534,813 B, sha256
+`8f306fa9f5b8721a`), and its `source/main.brs` carries `SetAlphaEnable(false)` 5 times with the
+disable+re-enable pair inside `modulatedCopy`, `mirrorSheet` AND `scaledSheet` - the fix is in the shipped
+bytes, not just in git. And the device itself reports `<screensaver id="dev" type="ssvr"
+version="0.25.47">Aquarium` on `/query/active-app`, so those are the bytes on the television. That was the
+instrument the row needed: I had been calling the device state from an install ticket rather than reading
+it off the box.
+
+**The instrument.** `pilot/reef07_seam_pair.py` (report-only, 5 planted controls, attestation-first)
+composites the seam band - x 350-980, screen rows 536-540, over an opaque `bg_reef` - from the asset in
+git history, with the manifest geometry and night tint, and renders it two ways: the straight alpha the
+code should apply, and the alpha-squared the old code actually drew. Three tiles: build 46 art drawn the old
+way, new art drawn the old way, new art drawn correctly.
+
+**The number that earns the pair any trust.** Against the correct composite the model puts the seam at
+**-25.0% at y=538**, and the one device reading we hold - a photographed build-46 frame, rows 537-539
+reading 49.91, 34.98, 44.31 luma - says **-25.7%** (the seam row against the mean of its neighbours,
+47.11). Two numbers from different worlds agreeing to half a point. The corrected path cannot bend that
+way, which is the whole reason the comparison means anything. Shipped art alone still shows -10.1%, and
+with the code fix 0.0%: the two halves of `2e8d599` are genuinely separable, and both were needed.
+
+**Why it refuses to quote lumas.** A two-gain fit of the composite to the device frame leaves 2.8 luma of
+residual, so absolute brightness is not reproducible from here - the TV's room lighting and the panel's own
+curve are in that number and not in mine. So the tool attests only lighting-free quantities: the pre-fix
+asset carries alpha **0.498** at the device's dark row, where the published identity needs about 0.50, and
+the shipped one lifts that row to **0.957**; and the row-to-row alpha step measures **64.0 -> 16.0**, where
+E6 publishes 64.0 -> 15.9. `tools/sim/environment_laws.py` reaches the same 16.00 on the same bytes from
+the other direction, independently. A planted smoothstep is required to disagree with a planted cliff, and
+it does (0.0 against -21.9), so the "gentler" claim is measured, not asserted.
+
+**What this host cannot do, and why it is a question and not a bug.** The photographed half needs the dev
+UI on `.158`, which answers 401 - both for `rokudev` basic auth and for `POST /cgi-bin/login` - and no
+venv on this machine has a `keyring` module to look the password up in. That is a credential decision
+that belongs to the human, so instead of quietly closing the row on the computed half I opened **V-57**
+asking which half of the pair counts: accept the built pair, hand over the password for a real
+photograph, or wait for the next deploy. The panel is `shots/REEF07/seam_pair.png` with `readings.txt`
+beside it, both on the hub, and I looked at the render before shipping it - which is how it turned out
+the footnote was lying about the channel being uninstalled (BEH-01's other half, this same day).
+
+No art bytes touched, no gate changed, nothing deployed. `reef07_seam_pair.py --selftest` 5/5, attestation
+PASS, `check_all` 44/0/0, hub PASS at 84 cards.

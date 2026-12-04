@@ -679,3 +679,50 @@
   report, and the card quotes only that. Second slip, same cause: clown_wrasse's false pass is its
   tail, not a fin. Nothing about the decision changes - the six are still an instrument gap - but
   a card that tells you to run a command has to be reproducible by that command.
+
+## 2026-12-04 00:0x-00:4x — handoff (A duty, opencode): a row closed on 24 h, a premise found false, a card that cannot be photographed
+
+Landing today (slot A, `main`, this tree):
+
+- **BEH-01 CLOSED** (`7c70539`). The row asked whether eight behaviour counters were dead wiring or
+  unreachable conditions, from 45 minutes on `.158`. The same channel session was still up 24.0 h later, so
+  the second witness arrived free: every CUMULATIVE counter the row named has fired on hardware (`picks`
+  0->5,545, `grazes` 665, `cleans` 609, `dashes` 341, `weaves` 245, against `flips` +31,729), and a 7-minute
+  soak caught the instantaneous gauge `scared` at 2 fish (t=89,911 s). Field classes are traced to their
+  assignment in `source/diagnostics.brs`, never by name - `weaves` prints `nWeaves` and that local *is*
+  `ctx.weaves`, so a prefix rule calls a total a gauge. Gauge windows come from behaviour source (`dashT`
+  1.0-2.0 s, `inspectT` 1.5-2.5 s, `glideT` 1.1 s, `fear` (1.0-0.1)/0.6 = 1.5 s), so a once-a-minute sample
+  has 1.8-3.3% of catching one. `visits` is the one true zero and it is design: `visitorCatalog()` returns
+  `[]`, "Empty on purpose (2026-11-13)". Also corrects a claim of mine from this round: I reported the dev
+  channel uninstalled from `/query/apps` listing only store apps - wrong instrument, this channel is a
+  screensaver and reports on `/query/active-app` as `<screensaver id="dev" type="ssvr" version="0.25.47">`.
+  DEVLOG 18aw, DECISION-LOG entry, probe `pilot/beh01_hardware_probe.py` report-only, 10 planted controls.
+- **REEF-07 computed half, and V-57 opened** (this commit). The row's stated blocker was false: the staged
+  zip IS build 47 (13,534,813 B, sha256 `8f306fa9f5b8721a`) and its `source/main.brs` carries
+  `SetAlphaEnable(false)` 5 times with the pair inside `modulatedCopy`, `mirrorSheet` AND `scaledSheet`,
+  while `/query/active-app` shows those bytes running. New instrument `pilot/reef07_seam_pair.py`
+  (report-only, 5 planted controls, attestation-first): the modelled seam is **-25.0% against the
+  photographed build-46 frame's -25.7%**, shipped art alone -10.1%, code fix 0.0%. Absolute lumas refused -
+  a two-gain fit leaves 2.8 luma residual - so only lighting-free quantities are attested (asset alpha
+  0.498 -> 0.957 at the device's dark row; row-alpha step 64.0 -> 16.0 against E6's published 15.9, which
+  `tools/sim/environment_laws.py` reaches independently). Photographed half needs the dev UI password,
+  which answers 401 here, so **V-57** asks which half of the pair counts (A accept built / B password / C
+  next deploy). Panel `shots/REEF07/seam_pair.png` + `readings.txt`, both served 200 on the hub; DEVLOG
+  18ax, DECISION-LOG entry, APPROVALS row 63.
+
+Uncommitted at the time of writing, finishing this round: the soak fixture merge below.
+
+- **A defect in my own capture, found after the commit.** The reconnecting soak wrote 39 lines of which 30
+  were cut mid-row at a buffer boundary (11 fields where a full stats line has 58), and the first soak's
+  tracked fixture has two such lines. Every field this row reports survives the cut, but `sightings()` was
+  about to read a missing field as a zero - a false negative in the instrument that closes a row. Being
+  fixed as a field-presence guard with a planted truncated line, and the promoted fixture will carry only
+  lines with all 18 reported fields.
+
+Next on this lane, in order: **SET-01** may now be answerable without a photo, since `/query/active-app`
+already reports our screensaver by id and version - measure what that does and does not prove about the
+Settings picker list before saying so. Then wait on V-53/V-54/V-55/V-56/V-57, all with the human.
+
+Gates at this writing: `review_page.py --check` PASS (84 cards, prose-guard 0 uncovered, V-57 grade 3.9 /
+13 w-sentence inside the bar), `check_all` 43/1 - the single FAIL is this journal line, which the gate is
+correct to refuse until it exists. Nothing deployed, no art bytes touched, no gate lowered.

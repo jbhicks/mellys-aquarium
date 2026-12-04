@@ -82,13 +82,39 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Sign-off Checklist</h1>
-<p class="meta"><a href="/">← Review hub</a> · 4 open item(s) · updated 2026-12-03 23:15</p>
+<p class="meta"><a href="/">← Review hub</a> · 5 open item(s) · updated 2026-12-04 00:34</p>
 <article><div class="status-bar"><span>On TV: <b>v0.25.43</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v0.25.47</a> (12.9 MB)</span>
 <span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
 <span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
 <span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
 <h2 class="section-head">Open Decisions</h2>
-<article class="open"><div class="badge badge-open">VERIFY-56 · OPEN SIGN-OFF</div><h2><a href="/#eye-ring-paint-56">Two fish have no eye ring in the source art: paint it, re-bake, or wait</a></h2><p class="ask">One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. The answer differs per fish, and for one of them the question was the wrong one.
+<article class="open"><div class="badge badge-open">VERIFY-57 · OPEN SIGN-OFF</div><h2><a href="/#reef-seam-57">The reef seam is fixed and measured, but the after picture is built, not photographed</a></h2><p class="ask">REEF-07 asked for a before and after picture of a fixed seam. I cannot take one, so I made one a different way, and you are being asked whether that is good enough to close on.
+
+THE FAULT.
+A dark thread used to run across the middle of the tank. It sat where the reef art thins into the sand. The channel multiplied that thin strip by itself twice, so it came out too dark. One line, three pixels tall, full width.
+
+WHY THERE IS NO PHOTO.
+The screen page on the television needs a password, and this machine does not hold it. I tried ours and it was refused. So the pair below is built, not shot.
+
+WHAT THE PANEL SHOWS.
+Three rows, all the same band of the same screen. Row one: the old art, drawn the way the old code drew it. That is the line. Row two: the new art, drawn the same wrong way, and the line is far weaker. Row three: the new art, drawn the right way, and there is no line at all. Under each row is the same band showing only what the double multiply adds, pushed six times brighter, because at true strength the fault hides inside shading that belongs there.
+
+WHY THE BUILT ROWS CAN BE TRUSTED.
+I tested them against the one true reading we own. A real photo of the old build showed a dip of 25.7 per cent. My build of the same pixels shows 25.0 per cent. Two numbers from different worlds, agreeing to half a point. The new art alone still leaves 10.1 per cent, which is why the code fix was needed as well as the art fix.
+
+WHAT IS ALREADY SETTLED.
+The fix is on the television right now. The shipped file carries the change in all three copy places, and the device reports build 47 running. There is also a standing rule that keeps that thin strip gentle, so the line cannot creep back in a later art change.
+
+WHAT THE WORDS MEAN.
+Seam = a line where two parts of the scene meet.
+Band = one horizontal strip of the picture, cut out and looked at alone.
+Thin strip = the last few rows of the reef art, the ones that fade gently into nothing so the eye has nowhere to stop.
+Built pair = images made from our own shipped files, not photographed off a screen.
+
+HOW TO CHECK MY WORK.
+Run <code>pilot/reef07_seam_pair.py</code> with <code>--selftest</code> and it shows five planted tests, including a plain layer that must NOT grow a line. Run it with no flag and it prints the three numbers above. Run <code>tools/sim/environment_laws.py</code> to see the standing rule check the same bytes on its own.
+
+YOUR CALL: A accepts the built pair as the record and closes REEF-07. B hands me the screen-page password so I can send you a real photograph of the same band. C leaves it open and takes the photo at the next deploy anyway. My pick is A, because the built rows and the one real photo already agree, and B is worth it only if you would rather see the glass yourself. Reply A, B or C.</p><div class="ev-stack"><figure class="shot"><a href="/shots/REEF07/seam_pair.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/REEF07/seam_pair.png" alt="seam pair"></a><figcaption>seam pair</figcaption></figure><a class="py" href="/pilot/reef07_seam_pair.py">reef07_seam_pair.py</a><a class="py" href="/shots/REEF07/readings.txt">readings.txt</a></div></article><article class="open"><div class="badge badge-open">VERIFY-56 · OPEN SIGN-OFF</div><h2><a href="/#eye-ring-paint-56">Two fish have no eye ring in the source art: paint it, re-bake, or wait</a></h2><p class="ask">One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. The answer differs per fish, and for one of them the question was the wrong one.
 
 WHAT THE RULE ASKS.
 The checker draws a ring of pixels around the pupil and counts how many of them are bright. It wants 35%. It never asks whether the bright part goes around the eye.
