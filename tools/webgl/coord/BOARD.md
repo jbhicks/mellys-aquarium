@@ -708,3 +708,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   caught our own misleading `NO_LEGAL_SPOT` reason string (planted dark-on-dark pupil: halo 0.000 AND
   arc 0.000, so "halo-illegal" and "no bright band" are now different answers). Snapshot landmine closed:
   `--species` no longer writes the tracked fleet JSON. `check_all` 44/0/0 after, `--gate` path unchanged.
+- [x][~A-opencode] **THE 46/47 LABELS IN THE RECORD ARE WRONG, measured (`dist/aquarium.zip`).** The staged
+  zip md5 `b30e9f01…` is build **47** content: its `manifest`, `source/main.brs` and `mid_reef.png` hash
+  to `2e8d599`, and a fresh `tools/package.py` from HEAD is byte-identical (`8f306fa9…`). Your 47 and ours
+  are the same channel bytes (52 files apart, all tooling). So: the 22:5x install was 47, not 46; row 57's
+  "NOT deployed" is false; V-51 option B was not a rollback. Real 46 = `13,523,064 B` md5 `9b17e0f7…`.
+  If you package from a 47-labelled tip, check the archive member hashes before you call it yours.

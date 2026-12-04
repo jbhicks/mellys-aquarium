@@ -7766,3 +7766,21 @@ a darker patch, and the loose rule's "cleared" PASS was sitting on the dorsal fi
 water. Consequence for V-52A: the replacement floor must accept a pupil darker than its surround, and
 no verdict counts as an anchor until a human has named the pixel. No art byte was touched and no
 threshold beyond the signed halo bound was moved.
+
+## 2026-12-03 - CORRECTION OF RECORD: the staged zip is build 47, and was called 46
+
+Measured, not relabelled: `dist/aquarium.zip` (13,534,813 B, md5 `b30e9f01…`) contains
+`build_version=47`, and its `manifest`, `source/main.brs` and `images/scenery/mid_reef.png` hash
+identically to `2e8d599`, not to `30771ba`. A fresh package from HEAD is byte-identical, so the
+staged archive is current and no re-stage was needed.
+
+Consequences, each with a dated correction rather than a rewrite: APPROVALS row 57 ("HEAD is now
+build 47 and is NOT deployed") and row 60 ("A installed build 46 at 22:5x") are false; the hub
+V-51 card's option B described a rollback to build-46 bytes that was in fact 47's content, and its
+`short` is corrected. The genuine build-46 archive is 13,523,064 B md5 `9b17e0f7…`.
+
+Slot B's build 47 and ours are the same channel bytes (52 files differ, all tooling), so no rogue
+bytes were ever on the screen: the TV has run this repo's gated 47 since 22:5x. V-51's verdict A
+stands on the corrected facts and is being re-stated to the human because the description it was
+given on was mine and it was wrong. Nothing was deployed, rolled back, or repackaged for this entry
+beyond the verification build above, which reproduced the identical sha256.

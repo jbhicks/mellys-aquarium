@@ -2535,3 +2535,30 @@ live landmine: `--species` used to write its catalog schema over the tracked fle
 defaults to `tmp/eye_catalog_probe.json`. The V-53 numbers were re-checked against the strict law
 before quoting: humuhumu 293 legal and 96 full-law passes in its judged frame, yellow_tang 0, convict
 tang 187, sergeant 109 - unchanged, because those spots sit on the body and were never halo-illegal.
+
+## 18at. The build label that was wrong in three places at once
+
+Asked to re-stage the staged zip, I measured it first, and it was my own sentence that needed
+staging: I had told the human `dist/aquarium.zip` "holds build-46 bytes".
+
+It does not. The zip is 13,534,813 B, md5 `b30e9f01…`, sha256 `8f306fa9…`, and inside it `manifest`
+reads `build_version=47`. Hashing the archive's own members against both candidate commits settles
+it: `manifest`, `source/main.brs` and `images/scenery/mid_reef.png` match `2e8d599` (the 47 reef fix)
+and none of them match `30771ba`. A fresh `tools/package.py` from today's HEAD comes out
+byte-identical, so the staged archive is current and nothing needed re-staging at all.
+
+Three claims fell. Row 57's "HEAD is now build 47 and is NOT deployed" is false; it was deployed
+that night by this slot, gate PASS 38/0. Row 60's "A installed build 46 at 22:5x" is false; those
+were 47's bytes. And the V-51 card's option B, the words the human chose from, offered a rollback to
+"the build 46 bytes" that would have changed nothing - the real build-46 archive is the earlier
+13,523,064 B md5 `9b17e0f7…`.
+
+Fair to slot B, measured too: their tip and `2e8d599` differ in 52 files and not one is under
+`source/`, `components/`, `images/` or `manifest`, so both slots' build 47 carry identical channel
+bytes. The verdict itself survives - the human accepted 47 as covered, and 47 is in fact our own
+gated build - but a verdict given on my false description gets re-stated, not quietly kept.
+
+The general lesson is the same one the deploy guard was born from: a version LABEL is not an
+identity. 0.25.47 existed in two trees that night, and the only thing that tells them apart is a
+hash of the archive members. `--confirm-build` was not enough, because both sides could say 47 in
+good faith.

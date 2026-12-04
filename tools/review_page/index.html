@@ -82,7 +82,7 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">1 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 12:47 · prose-guard clean</p>
+<p class="meta">1 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 21:00 · prose-guard clean</p>
 <h2 class="section-head">Needs Your Decision (1)</h2><article class="open" id="where-is-the-eye-53"><div class="badge badge-open">VERIFY-53 · NEEDS DECISION</div><h3>FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS</h3><p class="ask">You signed off fixing the eye checker for pale heads first. One thing is missing: a person who says where each eye is.
 
 WHY I CANNOT READ IT MYSELF.
@@ -129,6 +129,9 @@ YOUR CHOICES.
 A. Accept build 47 on <code>.158</code> as covered: I record the word, and your VERIFY-46 look is then about 47.
 B. Roll back to the build 46 bytes I packaged, md5 <code>b30e9f0176e981f0ea7e645adc9ac04c</code>, so the verdict is about the build the queue actually signed off.
 C. Hold the device: nobody touches it, and the on-screen look waits for a later round.
+
+WHAT THE LABELS TURNED OUT NOT TO MEAN.
+Measured 2026-12-03, after your word: the bytes in option B are build 47&#x27;s, not build 46&#x27;s. Every runtime file inside <code>b30e9f01…</code> matches <code>2e8d599</code>, and a fresh build from today&#x27;s HEAD is byte-identical to it (sha256 <code>8f306fa9…</code>). Slot B&#x27;s 47 and mine are the same channel bytes as well: 52 files between the two tips, every one of them tooling. So option B was never a rollback, and the TV has been showing this repo&#x27;s own gated build since the 22:5x install. Your A still reads true on the corrected facts, and so does the part of it that matters: 0.25.47 is our build 47.
 
 HOW TO CHECK YOURSELF. <code>curl -s http://192.168.1.158:8060/query/active-app</code> prints the running version. The console capture behind every number above is <code>tools/webgl/shots/RELFIX/witness-47-live.txt</code>, beside this card.
 

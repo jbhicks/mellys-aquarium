@@ -282,6 +282,13 @@ CURATED = [
      "B. Roll back to the build 46 bytes I packaged, md5 `b30e9f0176e981f0ea7e645adc9ac04c`, so the "
      "verdict is about the build the queue actually signed off.\n"
      "C. Hold the device: nobody touches it, and the on-screen look waits for a later round.\n\n"
+     "WHAT THE LABELS TURNED OUT NOT TO MEAN.\nMeasured 2026-12-03, after your word: the bytes in "
+     "option B are build 47's, not build 46's. Every runtime file inside `b30e9f01…` matches "
+     "`2e8d599`, and a fresh build from today's HEAD is byte-identical to it (sha256 `8f306fa9…`). "
+     "Slot B's 47 and mine are the same channel bytes as well: 52 files between the two tips, every "
+     "one of them tooling. So option B was never a rollback, and the TV has been showing this repo's "
+     "own gated build since the 22:5x install. Your A still reads true on the corrected facts, and so "
+     "does the part of it that matters: 0.25.47 is our build 47.\n\n"
      "HOW TO CHECK YOURSELF. `curl -s http://192.168.1.158:8060/query/active-app` prints the running "
      "version. The console capture behind every number above is "
      "`tools/webgl/shots/RELFIX/witness-47-live.txt`, beside this card.\n\n"
@@ -1330,8 +1337,9 @@ VERIFY = [
       "only deploy word on file (VERIFY-45) covers build 46. So tonight's on-screen look would judge "
       "bytes nobody signed.",
      "short": "The device answers version 0.25.47 after two installs in ten minutes. The 22:5x "
-      "install from A was build 46 (md5 b30e9f01…). Accept 47 as covered, roll back to the 46 bytes, "
-      "or hold the device and the V-46 on-screen look -> A / B / C",
+      "install from A was md5 b30e9f01…, which this round measured to be build 47's bytes, not 46's. "
+      "Accept 47 as covered, roll back to what were said to be the 46 bytes, or hold the device and "
+      "the V-46 on-screen look -> A / B / C",
      "unblocks": ["the V-46 on-screen witness, which needs to know which build it is about",
                   "whether the shared-device rule needs writing into coord README §7"],
      "stories": ["ROKU-01", "REL-01"]},
