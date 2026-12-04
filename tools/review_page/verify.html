@@ -82,13 +82,48 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Sign-off Checklist</h1>
-<p class="meta"><a href="/">← Review hub</a> · 3 open item(s) · updated 2026-12-03 21:58</p>
+<p class="meta"><a href="/">← Review hub</a> · 4 open item(s) · updated 2026-12-03 23:15</p>
 <article><div class="status-bar"><span>On TV: <b>v0.25.43</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v0.25.47</a> (12.9 MB)</span>
 <span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
 <span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
 <span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
 <h2 class="section-head">Open Decisions</h2>
-<article class="open"><div class="badge badge-open">VERIFY-55 · OPEN SIGN-OFF</div><h2><a href="/#tv-looks-55">Confirm three on-screen looks on build 0.25.47 that slot B relayed</a></h2><p class="ask">Another session says you told it three things today, while I was mid-edit on the eye rules. I have not written any of them into the record as your verdicts, because I did not hear them from you. Please confirm or correct.
+<article class="open"><div class="badge badge-open">VERIFY-56 · OPEN SIGN-OFF</div><h2><a href="/#eye-ring-paint-56">Two fish have no eye ring in the source art: paint it, re-bake, or wait</a></h2><p class="ask">One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. The answer differs per fish, and for one of them the question was the wrong one.
+
+WHAT THE RULE ASKS.
+The checker draws a ring of pixels around the pupil and counts how many of them are bright. It wants 35%. It never asks whether the bright part goes around the eye.
+
+GARIBALDI, OUR FISH.
+Its whole bright marking is one painted pixel. In the frame the rule reads, 30 of 320 pixels count, and all 30 come from that one pixel. The other 290 read 110.0, which is what the skin just outside reads (110.0). So this fish is drawn with a pupil and no ring.
+
+GARIBALDI, THE REAL FISH.
+I measured the reference picture of the live animal, at an eye point I picked by looking. Its pale ring covers 357 of 360 degrees, and the pigment is 3.0 times richer around the eye than on the flank. The real garibaldi has that ring, and our baked sheet does not.
+
+WHERE IT IS MISSING.
+I tested the kind excuse first: maybe the model has the ring and baking lost it. It does not. On that model&#x27;s skin, pixels of the eye colour number 593 out of 2.7 million, spread over the whole texture, and the densest patch is a fin edge. A new film run would reproduce the same bare eye. The ring has to go into the skin.
+
+MANDARIN.
+Its bright pixels form a stripe, not a ring: 84 of 456, from 3 painted pixels, over 71 degrees. With dimmer paint counted, 179 degrees. The rest of the circle is darker than the skin outside it, 88.4 against 101.2, so that is body pattern and not a faint ring. The live fish has a bold ring round its eye, but its whole body is orange and blue bands, so a colour test calls 78% of its flank off colour too. No colour rule can judge this eye, at any threshold.
+
+PUFFER.
+Not a ring problem. Its ring passes, on 76 bright pixels where the rule needs 73. It fails a different test, about the row of pixels the eye sits in. It is not in the choices below, and the reason is written up.
+
+WHAT THE FLEET SAYS.
+I measured all 16 fish the rule scores. Every fish that passes has a partial ring, from 124 to 300 degrees. So a one-sided ring is normal, and is not proof of bad art. What sets the garibaldi apart is how little paint exists at all.
+
+A CLAIM OF MINE THAT WAS WRONG.
+Today I wrote that the rule misses pupil contrast, meaning how much brighter the ring is than the pupil. Across the fleet that is false. The passing saddle wrasse has a weaker ratio, 1.69, than the failing garibaldi, 1.78. Coverage is what separates them, and the record carries that correction.
+
+WHAT THE WORDS MEAN.
+Bake = turning a 3D model into the flat frames the channel draws.
+Periocular = the band of skin right around the eye.
+Skin = the colour picture wrapped onto a 3D model.
+Cell = one of the five frames on a turn sheet, side by side in a row.
+
+HOW TO CHECK MY WORK.
+<code>pilot/eye_ring_anatomy.py</code> reports only and gates nothing. Run it with <code>--selftest</code> for nine planted pictures: a fake eye that must not read as a ring, and a shadow that must not be taken for a pupil. Run it with <code>--species garibaldi_damselfish</code> for the numbers above. Run it with <code>--photo garibaldi_damselfish --eye 1388,624</code> to measure the live animal, and it saves the crop it measured from.
+
+YOUR CALL: A paints the ring into the source skin of both fish and re-bakes, so the ring survives on every frame. That is my pick. B re-bakes the head-on frames from the models we own, which the skin test above says will change nothing. C leaves both open until the pale-eye answers in V-53 arrive. Reply A, B or C, or a pair.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-ARTLANE/artlane_fails.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/artlane_fails.png" alt="artlane fails"></a><figcaption>artlane fails</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png" alt="garibaldi damselfish r photo vs sheet"></a><figcaption>garibaldi damselfish r photo vs sheet</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/garibaldi_damselfish_photo_eye.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/garibaldi_damselfish_photo_eye.png" alt="garibaldi damselfish photo eye"></a><figcaption>garibaldi damselfish photo eye</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/garibaldi_damselfish_skin_eye_region.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/garibaldi_damselfish_skin_eye_region.png" alt="garibaldi damselfish skin eye region"></a><figcaption>garibaldi damselfish skin eye region</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/mandarin_fish_r_photo_vs_sheet.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/mandarin_fish_r_photo_vs_sheet.png" alt="mandarin fish r photo vs sheet"></a><figcaption>mandarin fish r photo vs sheet</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/mandarin_fish_photo_eye.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/mandarin_fish_photo_eye.png" alt="mandarin fish photo eye"></a><figcaption>mandarin fish photo eye</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/stripebelly_puffer_r_photo_vs_sheet.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/stripebelly_puffer_r_photo_vs_sheet.png" alt="stripebelly puffer r photo vs sheet"></a><figcaption>stripebelly puffer r photo vs sheet</figcaption></figure><a class="py" href="/shots/EYE-ARTLANE/readings.txt">readings.txt</a><a class="py" href="/pilot/EYE-ARTLANE-findings.md">EYE-ARTLANE-findings.md</a></div></article><article class="open"><div class="badge badge-open">VERIFY-55 · OPEN SIGN-OFF</div><h2><a href="/#tv-looks-55">Confirm three on-screen looks on build 0.25.47 that slot B relayed</a></h2><p class="ask">Another session says you told it three things today, while I was mid-edit on the eye rules. I have not written any of them into the record as your verdicts, because I did not hear them from you. Please confirm or correct.
 
 ONE, THE LINE IN THE TANK.
 You said the dark horizontal line across the middle is gone, and the middle reads clean. That line was the reef seam.

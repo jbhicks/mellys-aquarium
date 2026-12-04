@@ -2612,7 +2612,17 @@ nominated `[210,132]`. Square-nominations should therefore be resolved to the *c
 not to the single darkest pixel, or every anchor inherits a few pixels of slop.
 
 So the V-52A re-derivation has its direction from evidence, not from taste: the feature is dark-pupil
-contrast against the local surround, not absolute band brightness against the whole head. That is a
+contrast against the local surround, not absolute band brightness against the whole head.
+
+**CORRECTED BELOW, IN THE SAME ROUND, BEFORE IT DID ANY HARM:** that inference was wrong and the fleet
+refutes it. `pilot/eye_ring_anatomy.py` (report-only, 6 planted controls) shows the contrast ratio is
+only a *precondition* of the rung, never its discriminator: garibaldi clears the ratio term (its
+`ring_thr` of 154.7 comes from 2.5 x disc, not from 1.35 x head) and still fails, while
+`saddle_wrasse` PASSES on a ratio of 1.691, *lower* than garibaldi's failing 1.780. What splits the
+fleet is angular coverage - 13 of 16 species pass on a one-sided marking of 124 to 300 degrees, and
+garibaldi's entire lit fraction is **one source pixel** over 39 degrees. Kept here rather than
+quietly edited, because the mistake is the lesson: I had a ratio that looked like a mechanism, four
+species that agreed with it, and no control group. The controls are what the tool now demands. That is a
 change to what the gate judges, so it is a human word and not mine, and it will need the four pale-head
 anchors (V-53) before any fleet verdict from it - the E1 law does not bend because the diagnosis is
 convincing.
@@ -2621,3 +2631,63 @@ One naming fix along the way: the sweep field was `frames_with_strict_legal_anch
 reading 5/5 as "five frames with candidate eyes". It is a coverage count - plain interior body is
 halo-legal by definition - so it is now `frames_with_halo_legal_pixels` and the doc says so. The child
 run that built the feature led with the over-reach; its own control (f) is the trap that catches it.
+
+## 18av. Three art-lane eye failures, and it turns out they are three different things
+
+The V-50 follow-up was answered and pushed, so the round moved to the other side of the eye law: the
+three species that genuinely FAIL it (garibaldi 0.094, mandarin 0.184, stripebelly puffer 0.365). Are
+those art defects, or is the arc rung measuring its own arithmetic? Answered with a new report-only
+instrument, `pilot/eye_ring_anatomy.py`, and the answer is neither of the two questions asked.
+
+**The rung, read from source rather than back-solved.** `ring_thr = min(215, head + 0.75*(255-head),
+max(1.35*head, 2.5*disc))` (L446, L523, L525). My first hypothesis omitted the `ring_cap` term; it
+happens to agree on all four species examined and is still the wrong law, because on a very dark head
+the cap binds first. `arc` is then a plain fraction: pixels at or above that threshold over the
+annulus. Nothing in it asks whether anything wraps the eye.
+
+**Proven on planted frames, not argued.** A synthetic marking covering 150 degrees CLEARS the rung
+(arc 0.367); at 122 degrees it fails (0.294). So the rung is satisfied by a crescent, which is why a
+PASS is weak evidence of an eye and a FAIL cannot be read as "no eye" without measuring coverage
+separately.
+
+**What the fleet actually looks like.** Every one of the 16 scored fish replays its published arc
+faithfully before the tool prints a word. Every cleared eye in the fleet is a partial ring: 124 to 300
+degrees, carried by 3 to 12 source pixels. One-sided paint is the normal shape here, so the honest
+question about the garibaldi is not "why is it partial" but "how much is there".
+
+**The three, separately.** Garibaldi: its entire lit fraction is **one source pixel** - 30 px in the
+law's 6x space, all of luma 164.6, RGB 246/157/0 - over 39 degrees, while the other 290 annulus px read
+110.0 against periocular skin of exactly 110.0. Threshold reachable (164.6 > 154.7), so not an
+arithmetic artefact. Mandarin: a pale blue stripe, 84 px = 3 source px over 71 degrees, and its unlit
+remainder is *darker* than its own surround (88.4 vs 101.2), i.e. body pattern rather than a dimmed
+ring. Puffer: **the ring rung passes** (76 lit px where 73 are needed, arc 0.365); its recorded FAIL is
+the other rung, `fused band (eye row lacks bright gap)`. Anything that said "the puffer's ring is
+defective" was wrong, including my own grouping of the three.
+
+**The reference art settles the garibaldi.** Before asking a human to choose between repainting and
+re-filming, the kind excuse was tested: maybe the 3D model has the ring and the bake lost it. On the
+v2 skin, pixels of the eye colour number 593 out of 2.7 million, spread over the whole texture, and the
+densest patch is a **fin edge**. Meanwhile the reference photograph of the live animal, measured at an
+eye point a person named, shows the marking spanning **357 of 360 degrees** with 3.0x pigment
+enrichment over its own flank. So the ring is missing upstream in the skin, a film run would reproduce
+the bare eye, and hub item V-56 recommends painting the skin.
+
+**Three errors the instrument caught in my own work.** (1) A percentile-only pupil threshold on a flat
+plate returns the whole body as one blob, so the planted control measured nothing while passing. (2) An
+eye radius derived as `2*sqrt(A)` instead of `sqrt(A/pi)` overestimated by sqrt(pi), moved the annulus
+off the drawn ring, and still printed a confident "358 degrees of wrap" built from 5% stray pixels.
+(3) A signed hue cut worked on the garibaldi and inverts on the mandarin, whose ring is warmer than a
+blue body while the garibaldi's is yellower than an orange one; the test is now a body-relative colour
+distance with no direction. The automatic pupil detector also lands on a fin shadow on the garibaldi
+plate - caught only because the tool writes the crop it measured, and I looked. That is why `--eye` is
+the documented path: the E1 posture, applied to the reference art rather than to our own sheets.
+
+**And a correction of a claim I made this morning.** I wrote that the rule was missing pupil contrast
+(ring over disc). Across the fleet that is false: `saddle_wrasse` PASSES at 1.691, *below* garibaldi's
+failing 1.780. The ratio is a precondition, not the discriminator - garibaldi and mandarin already
+clear the 1.35x-head term, since their thresholds come from the 2.5x-disc branch. Angular coverage is
+what separates the fleet. Same lesson as E1 from the other direction: four species that agree is not a
+calibration.
+
+No art bytes touched, no threshold changed, no gate edited. `eye_ring_anatomy.py` selftest 9/9, 16/16
+attestations, `check_all` 44/0/0, hub audit PASS with 83 cards and 4 open.

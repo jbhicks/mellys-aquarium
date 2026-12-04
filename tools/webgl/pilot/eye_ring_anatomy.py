@@ -740,14 +740,16 @@ def main():
         box = [int(v) for v in a.headbox.split(",")]
         if len(box) != 4:
             raise SystemExit("--headbox wants x0,x1,y0,y1")
+    eye = [int(v) for v in a.eye.split(",")] if a.eye else None
     if a.photo:
-        eye = [int(v) for v in a.eye.split(",")] if a.eye else None
         photo_report(a.photo, eye=eye, headbox=box, show_candidates=a.candidates)
         return 0
     if a.compare:
         if not a.species:
             raise SystemExit("--compare needs --species")
-        photo_report(a.species, headbox=box)
+        # pass the eye point through: dropping it here made --compare measure the auto blob, which on
+        # the garibaldi is a fin shadow, and print 343 degrees where the real eye reads 357
+        photo_report(a.species, eye=eye, headbox=box)
         print()
     if a.panel:
         if not a.species:

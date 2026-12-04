@@ -159,6 +159,24 @@ convict_tang: 189.8 vs 123.9) that reference inverts, and a naive reading calls 
 The three art-lane readings above do not depend on the skin test — garibaldi and mandarin are both
 reachable, so their classifications come from counts, spans and RGB comparisons.
 
+## Finding 5 — the defect is upstream in the skin, so re-filming cannot fix it
+
+The cheapest candidate answer was "the bake lost it, so re-film from the model we already own". That
+was tested against the source textures before any film run, and it is wrong:
+
+    garibaldi_damselfish_v2_skin.png  1994x1348   pixels within 60 total RGB of the eye colour: 593 (0.02%)
+        spread over x12-1983 y8-1333, densest 120x120 window 43 px  -> scattered noise, not a marking
+    mandarin_fish_v2_skin.png         2048x1334   same test on its pale blue: 4243 px (0.16%)
+        densest window 2730 px at [1980,740], which is the head-stripe band
+
+`shots/EYE-ARTLANE/garibaldi_damselfish_skin_eye_region.png` is the crop of that densest window: a
+**fin edge highlight**, not an eye. So the garibaldi's 3D skin carries no periocular ring at all, and
+the one lit pixel on the sheet is shading that happens to fall near the pupil.
+
+Consequence for the decision: a new film run would faithfully reproduce the missing feature. The ring
+has to be painted into the source skin, and then baked, so that it exists on every cell rather than
+being patched into one frame.
+
 ## What this does NOT do
 
 No fleet verdict (E1: a pixel heuristic needs human-verified anchors first). No art touched, no sheet
@@ -187,7 +205,8 @@ file (`tools/fish-3d/build/gltf/garibaldi_damselfish_v2.glb`, `mandarin_fish_v2.
 re-filmed without new source art. The third is a different rule. That is hub item **V-56**.
 
 The garibaldi's reference photograph settles the direction: the feature the rule is complaining about
-**exists on the real animal and wraps the eye** (339 degrees of pigment), so this is a fidelity gap in
+**exists on the real animal and wraps the eye** (357 degrees, measured by `--photo ... --eye 1388,624`),
+so this is a fidelity gap in
 our bake rather than a rule asking for something the fish does not have. Whether the answer is to
 repaint the ring, re-film from the v2 model, or wait for the re-derived rule under V-52A/V-53 is an
 art-promotion decision and therefore a human word.

@@ -7827,7 +7827,43 @@ while the pupil 63.7 sits in a band of 97.1 - the pupil is the dark thing, as an
 
 RULING: no art is at fault here, so no art is touched. The defect is the law's bright-band assumption,
 and the measured direction for the V-52A re-derivation is dark-pupil contrast against the local
-surround instead of absolute band brightness against the whole head. That changes what the gate judges,
+surround instead of absolute band brightness against the whole head.
+
+CORRECTION, SAME ROUND: that proposed direction is refuted by the fleet itself. The contrast ratio is a
+precondition the failing fish already satisfy, not what separates them from passing fish
+(`saddle_wrasse` passes at ring/disc 1.691, under garibaldi's failing 1.780). The discriminator is
+angular coverage of lit paint - see `tools/webgl/pilot/EYE-ARTLANE-findings.md`. V-52A must therefore be
+derived against cleared anchors as coverage evidence, not as a ratio, and hub item V-56 now puts the two
+real coverage failures to the human. That changes what the gate judges,
 so it is an explicit human word, and it still needs the four V-53 human-verified anchors before any
 fleet verdict (E1). V-53's card now carries this evidence so the ask is made on the full picture. No
 threshold was lowered and no species was moved; `check_all` 44/0/0, hub audit green.
+
+## 2026-12-03 - the three art-lane eye FAILs are three different problems; V-56 opened
+
+Measured with `pilot/eye_ring_anatomy.py` (report-only, 9 planted controls, attestation-first, 16/16
+species replay their published arc). The arc rung is `min(215, head+0.75*(255-head), max(1.35*head,
+2.5*disc))` lit-fraction over the annulus; it never asks whether anything wraps the eye, and a planted
+150-degree crescent clears it.
+
+- **garibaldi_damselfish** - art defect, and the defect is upstream. One source pixel is the whole lit
+  fraction (30 px in 6x space, luma 164.6, RGB 246/157/0) over 39 degrees; the remaining 290 annulus px
+  read 110.0, identical to that fish's periocular skin. Threshold reachable, so not arithmetic. The v2
+  **skin** carries 593 pixels of that colour in 2.7 million and its densest patch is a fin edge, while
+  the live animal's marking spans 357 of 360 degrees at 3.0x enrichment. Re-filming cannot recover a
+  feature the source art never had.
+- **mandarin_fish** - a stripe, not a dim ring: 84 lit px (3 source px) over 71 degrees, with the unlit
+  circle darker than its surround (88.4 vs 101.2). Its reference plate shows a bold concentric eye ring,
+  but 78% of the flank is equally off-colour, so **no colour-contrast law can judge this eye at any
+  threshold** - only wrapping geometry can.
+- **stripebelly_puffer** - not a ring problem at all. The ring rung passes (76 lit px against 73 needed,
+  arc 0.365); the FAIL is `fused band (eye row lacks bright gap)`. It leaves the art-lane grouping and
+  belongs to the fused-band lane.
+
+RULING: no art touched and none promoted - that is a human word. Hub **V-56** asks it, with
+recommendation A (paint the periocular ring into the source skin, then re-bake, so the feature exists on
+every cell rather than being patched into one frame), because measurement removed B's premise. My
+earlier "the rule is missing pupil contrast" claim is refuted by the fleet (`saddle_wrasse` passes at
+ring/disc 1.691 under garibaldi's failing 1.780); coverage is the discriminator, and V-52A must be
+derived as coverage against human-verified anchors, which still requires V-53 first (E1). No threshold
+lowered, no species moved, `check_all` 44/0/0, hub audit PASS (83 cards, 4 open).

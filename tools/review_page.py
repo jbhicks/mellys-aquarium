@@ -213,6 +213,62 @@ def scan_docs():
 
 
 CURATED = [
+    ("eye-ring-paint-56",
+     "TWO FISH HAVE NO EYE RING, AND IT IS MISSING FROM THE SOURCE ART",
+     "One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. "
+     "The answer differs per fish, and for one of them the question was the wrong one.\n\n"
+     "WHAT THE RULE ASKS.\nThe checker draws a ring of pixels around the pupil and counts how many "
+     "of them are bright. It wants 35%. It never asks whether the bright part goes around the "
+     "eye.\n\n"
+     "GARIBALDI, OUR FISH.\nIts whole bright marking is one painted pixel. In the frame the rule "
+     "reads, 30 of 320 pixels count, and all 30 come from that one pixel. The other 290 read 110.0, "
+     "which is what the skin just outside reads (110.0). So this fish is drawn with a pupil and no "
+     "ring.\n\n"
+     "GARIBALDI, THE REAL FISH.\nI measured the reference picture of the live animal, at an eye "
+     "point I picked by looking. Its pale ring covers 357 of 360 degrees, and the pigment is 3.0 "
+     "times richer around the eye than on the flank. The real garibaldi has that ring, and our baked "
+     "sheet does not.\n\n"
+     "WHERE IT IS MISSING.\nI tested the kind excuse first: maybe the model has the ring and baking "
+     "lost it. It does not. On that model's skin, pixels of the eye colour number 593 out of 2.7 "
+     "million, spread over the whole texture, and the densest patch is a fin edge. A new film run "
+     "would reproduce the same bare eye. The ring has to go into the skin.\n\n"
+     "MANDARIN.\nIts bright pixels form a stripe, not a ring: 84 of 456, from 3 painted pixels, "
+     "over 71 degrees. With dimmer paint counted, 179 degrees. The rest of the circle is darker than "
+     "the skin outside it, 88.4 against 101.2, so that is body pattern and not a faint ring. The "
+     "live fish has a bold ring round its eye, but its whole body is orange and blue bands, so a "
+     "colour test calls 78% of its flank off colour too. No colour rule can judge this eye, at any "
+     "threshold.\n\n"
+     "PUFFER.\nNot a ring problem. Its ring passes, on 76 bright pixels where the rule needs 73. It "
+     "fails a different test, about the row of pixels the eye sits in. It is not in the choices "
+     "below, and the reason is written up.\n\n"
+     "WHAT THE FLEET SAYS.\nI measured all 16 fish the rule scores. Every fish that passes has a "
+     "partial ring, from 124 to 300 degrees. So a one-sided ring is normal, and is not proof of bad "
+     "art. What sets the garibaldi apart is how little paint exists at all.\n\n"
+     "A CLAIM OF MINE THAT WAS WRONG.\nToday I wrote that the rule misses pupil contrast, meaning "
+     "how much brighter the ring is than the pupil. Across the fleet that is false. The passing "
+     "saddle wrasse has a weaker ratio, 1.69, than the failing garibaldi, 1.78. Coverage is what "
+     "separates them, and the record carries that correction.\n\n"
+     "WHAT THE WORDS MEAN.\nBake = turning a 3D model into the flat frames the channel draws.\n"
+     "Periocular = the band of skin right around the eye.\nSkin = the colour picture wrapped onto a "
+     "3D model.\nCell = one of the five frames on a turn sheet, side by side in a row.\n\n"
+     "HOW TO CHECK MY WORK.\n`pilot/eye_ring_anatomy.py` reports only and gates nothing. Run it with "
+     "`--selftest` for nine planted pictures: a fake eye that must not read as a ring, and a shadow "
+     "that must not be taken for a pupil. Run it with `--species garibaldi_damselfish` for the "
+     "numbers above. Run it with `--photo garibaldi_damselfish --eye 1388,624` to measure the live "
+     "animal, and it saves the crop it measured from.\n\n"
+     "YOUR CALL: A paints the ring into the source skin of both fish and re-bakes, so the ring "
+     "survives on every frame. That is my pick. B re-bakes the head-on frames from the models we "
+     "own, which the skin test above says will change nothing. C leaves both open until the pale-eye "
+     "answers in V-53 arrive. Reply A, B or C, or a pair.",
+     "shots/EYE-ARTLANE/artlane_fails.png shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png "
+     "shots/EYE-ARTLANE/garibaldi_damselfish_photo_eye.png "
+     "shots/EYE-ARTLANE/garibaldi_damselfish_skin_eye_region.png "
+     "shots/EYE-ARTLANE/mandarin_fish_r_photo_vs_sheet.png "
+     "shots/EYE-ARTLANE/mandarin_fish_photo_eye.png "
+     "shots/EYE-ARTLANE/stripebelly_puffer_r_photo_vs_sheet.png shots/EYE-ARTLANE/readings.txt "
+     "pilot/EYE-ARTLANE-findings.md",
+     "tools/webgl/pilot/eye_ring_anatomy.py, tools/webgl/pilot/EYE-ARTLANE-findings.md, "
+     "tools/webgl/pilot/eye_readability_probe.py, tools/fish-3d/build/skins"),
     ("tv-looks-55",
      "THREE TELEVISION LOOKS I WAS NOT IN THE ROOM FOR",
      "Another session says you told it three things today, while I was mid-edit on the eye rules. I "
@@ -1357,6 +1413,28 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-56", "card": "eye-ring-paint-56", "status": "open",
+     "title": "Two fish have no eye ring in the source art: paint it, re-bake, or wait",
+     "short": "The three eye failures are three different things. The garibaldi's bright marking is "
+              "one pixel, and its 3D skin has no ring either. The mandarin's is a stripe. The "
+              "puffer's ring passes. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: one letter, for the two fish whose periocular paint is "
+            "genuinely thin. A paints the ring into the source skin, then re-bakes, and shows you "
+            "the frames before anything is promoted. B re-bakes the head-on frames from the models "
+            "we own and re-measures. The skin test says B changes nothing, which is why it is not my "
+            "pick. C leaves both open until the pale-eye answers in V-53 land.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: nothing ships either way. These two fish keep the art they "
+            "have, and the eye rule keeps reporting them exactly as it does today.\n"
+            "WHAT I MEASURED: garibaldi, 30 lit pixels of 320, all from one painted pixel; its skin "
+            "holds 593 pixels of that colour out of 2.7 million, and the densest patch is a fin edge. "
+            "The live animal's ring covers 357 of 360 degrees. Mandarin, 84 lit of 456, over 71 "
+            "degrees. Puffer, the ring rung passes at 0.365 and a different test fails.\n"
+            "HOW TO SEE IT: the card links the sheet beside the live photo for each fish, plus the "
+            "crop of the skin where the ring should be.\n"
+            "YOUR CALL: A / B / C, or a pair.",
+     "unblocks": ["the last two art-lane eye failures in the FISH-ART-10 fleet round",
+                  "whether a skin repaint or a film run is the next art task"],
+     "stories": ["FISH-ART-10"]},
     {"vid": "V-55", "card": "tv-looks-55", "status": "open",
      "title": "Confirm three on-screen looks on build 0.25.47 that slot B relayed",
      "short": "A second session reports you looked at the television and cleared the reef line, the "

@@ -731,7 +731,20 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   1504+ pixels within 14 px reach the demanded 163.0, and the window's brightest value is 146.8 (a flat
   36-px patch, centroid `[218,128]`) - a 16.2 shortfall no anchor inside it can repair. Pupil 63.7 sits in
   a band of 97.1.
-  **No art touched, no threshold changed.** Direction for V-52A is dark-pupil-vs-surround, which is a
-  what-the-gate-judges change = human word, and it needs the V-53 anchors first (E1). Slot B: the
+  **No art touched, no threshold changed.** ~~Direction for V-52A is dark-pupil-vs-surround~~
+  **REFUTED SAME ROUND** - `pilot/eye_ring_anatomy.py --fleet`: the ratio is a precondition (garibaldi
+  already clears 1.35x-head; its thr comes from the 2.5x-disc branch) and `saddle_wrasse` PASSES at a
+  ratio of 1.691, below garibaldi's failing 1.780. The discriminator is ANGULAR COVERAGE. See
+  `pilot/EYE-ARTLANE-findings.md`; hub V-56 asks the human about the two real coverage failures. Slot B: the
   `[210,132]` nomination you relayed is corroborated by measurement - it is a real eye and the rule is
   the thing that cannot see it.
+- [x][~A-opencode] **ART-LANE EYE ROUND MEASURED: the three FAILs are three different problems; hub V-56
+  asks the one decision.** `pilot/eye_ring_anatomy.py` (report-only, 9 planted controls, 16/16 attest).
+  Garibaldi: whole lit fraction = **1 source px** over 39 degrees, rest of circle == its own skin (110.0
+  vs 110.0), threshold reachable - and the v2 SKIN has only 593 px of that colour in 2.7M, densest patch
+  a FIN EDGE, so re-filming cannot fix it. Mandarin: a 71-degree stripe whose unlit circle is DARKER than
+  its surround; no colour law can judge this fish at any threshold. Puffer: **ring rung PASSES (0.365)** -
+  its FAIL is `fused band`, so it leaves the art lane. Fleet: every cleared eye is partial (124-300 deg,
+  3-12 source px), so one-sided paint is normal. Slot B: if you have a v2 skin with a real periocular
+  ring, say which - it would change V-56's recommendation. No art/gate/threshold touched; check_all
+  44/0/0.
