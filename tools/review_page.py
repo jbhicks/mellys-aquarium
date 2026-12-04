@@ -447,20 +447,31 @@ CURATED = [
      "tools/webgl/pilot/eye_readability_probe.py, tools/fish-3d/build/skins"),
     ("tv-looks-55",
      "THREE TELEVISION LOOKS I WAS NOT IN THE ROOM FOR",
-     "Another session says you told it three things today, while I was mid-edit on the eye rules. I "
-     "have not written any of them into the record as your verdicts, because I did not hear them "
-     "from you. Please confirm or correct.\n\n"
-     "ONE, THE LINE IN THE TANK.\nYou said the dark horizontal line across the middle is gone, and "
-     "the middle reads clean. That line was the reef seam.\n\n"
-     "TWO, THE MOTION.\nYou said fish tipping up and down, the turns, the plant sway and the reef "
-     "base all look right on the panel. That is the on-screen look VERIFY-46 still owed.\n\n"
-     "THREE, THE SCREENSAVER.\nYou said Aquarium is listed and picked under Settings, then Themes, "
-     "then Screen savers. That was the last loose end on the install.\n\n"
-     "WHAT HAPPENS EITHER WAY.\nSay yes and all three close today, dated as your own words. Name "
-     "the one that is wrong and it stays open, with the number it carries now.\n\n"
-     "WHAT THE WORDS MEAN.\nWitness = you saw it yourself on the screen, not in a simulation.\n"
+          "Another session says you told it three things today, while I was mid-edit on the eye "
+     "rules. I have not written any of them into the record as your verdicts, because I did "
+     "not hear them from you. Please confirm or correct.\n\n"
+     "ONE, THE LINE IN THE TANK.\n"
+     "You said the dark horizontal line across the middle is gone, and the middle reads "
+     "clean. That line was the reef seam.\n\n"
+     "TWO, THE MOTION.\n"
+     "You said fish tipping up and down, the turns, the plant sway and the reef base all look "
+     "right on the panel. That is the on-screen look VERIFY-46 still owed.\n\n"
+     "THREE, THE SCREENSAVER.\n"
+     "You said Aquarium is listed and picked under Settings, then Themes, then Screen savers. "
+     "That was the last loose end on the install.\n\n"
+     "WHAT HAPPENS EITHER WAY.\n"
+     "Say yes and all three close today, dated as your own words. Name the one that is wrong "
+     "and it stays open, with the number it carries now.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Witness = you saw it yourself on the screen, not in a simulation.\n"
      "Seam = a visible line where two reef layers meet.\n\n"
-     "YOUR CALL: yes, or the number that is not right.",
+     "YOUR CALL: yes, or the number that is not right.\n\n"
+     "VERDICT 2026-12-04 (human, queue walk): YES, on the look itself. The middle of the tank "
+     "reads clean, and the tipping, the turns, the plant sway and the reef base all looked "
+     "right on the panel. That is the on-screen witness the motion lane has owed since "
+     "2026-12-02, and it is now your word about the deployed device rather than my "
+     "simulation. Of the three items, two had already been settled independently the same "
+     "evening: the line under V-57, the saver entry under V-59.",
      "shots/RELFIX/deploy47_panel.png",
      "tools/webgl/coord/B-antigravity.md, docs/APPROVALS.md row 60, docs/DECISION-LOG.md"),
     ("no-face-three-54",
@@ -1687,7 +1698,8 @@ VERIFY = [
      "unblocks": ["the last two art-lane eye failures in the FISH-ART-10 fleet round",
                   "whether a skin repaint or a film run is the next art task"],
      "stories": ["FISH-ART-10"]},
-    {"vid": "V-55", "card": "tv-looks-55", "status": "open",
+    {"vid": "V-55", "card": "tv-looks-55", "status": "signed",
+      "signed": "VERDICT 2026-12-04 (OpenCode click): YES ON ALL THREE, confirmed by the human in this session. (1) The horizontal line across the middle is gone and the middle reads clean - the reef seam, now independently closed as measured under V-57. (2) Fish tipping up and down, the turns, the plant sway and the reef base all look right on the panel - this is the on-screen witness V-46 has owed since 2026-12-02, and it lands as the human's own words about the deployed device, not a simulation. (3) Aquarium is listed and picked under Settings > Themes > Screen savers, which is V-59, signed A the same evening. Records that ran: FISH-MOVE-02/03/07/08, REEF-08, REEF-06e behaviour lanes, now witnessed on hardware.",
      "title": "Confirm three on-screen looks on build 0.25.47 that slot B relayed",
      "short": "A second session reports you looked at the television and cleared the reef line, the "
               "motion, and the screensaver entry. None of it is recorded as your word until you say "
