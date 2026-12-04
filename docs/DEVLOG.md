@@ -2886,7 +2886,7 @@ row has fewer than two dark segments wide enough to count gets `fused band (eye 
 such cell gets that one string, whatever the reason. So the fleet record has been reporting a diagnosis when
 it holds only a count.
 
-**The measurement.** `pilot/fused_band_anatomy.py` (report-only, 9 controls) imports the shipped rung and
+**The measurement.** `pilot/fused_band_anatomy.py` (report-only, 9 controls when this ran, now 12) imports the shipped rung and
 calls `_eval_eye_row`; it reimplements nothing, and it refuses to speak unless the replay matches
 `eye_readability_gate.json` field for field - band rows 147-155, head-row width 276, one segment x276-305, 36
 gap columns, head mean 89.0, L2 false: all reproduced from the shipped bytes. On top of that replay it
@@ -2924,4 +2924,85 @@ the stripe-versus-eye claim got checked against the art rather than only against
 No art touched, no threshold changed, no verdict moved: the puffer still ships as FAIL in the gate record.
 Both roads forward need a word - retune the rung, or re-cut the art with a legible eye - so this opens
 **V-58** rather than picking. Panel `shots/FUSED-BAND/band_anatomy.png`, readings beside it, instrument
-report-only at 9/9 controls. `check_all` 44/0/0.
+report-only at 9/9 controls (12/12 since the panel repairs of 18ba). `check_all` 44/0/0.
+
+
+## 18ba. What the device will and will not tell us about the screensaver picker
+
+SET-01 has been carrying one sentence for two installs: the deploy gate prints `MANUAL CHECK REQUIRED:
+Settings > Theme > Screensavers - confirm 'Aquarium' is listed and selected`, nobody has answered it, and so
+builds 46 and 47 are "installed" rather than "in use". The row's premise was that Roku has no picker API.
+I went to measure the premise, because a manual check that can be automated should be, and to find out what
+the runtime evidence we already accept actually proves.
+
+**The census, saved as `pilot/set01_picker_census.py` -> `shots/SET-01/picker_census.txt` (02:45 capture, the
+file the hub serves; an 02:30 pilot run gave the same readings).**
+Three endpoints answer. `/query/active-app` returns two elements:
+`<app id="562859" type="home" version="26.40.12" ui-location="home">Roku Dynamic Menu</app>` and
+`<screensaver id="dev" type="ssvr" version="0.25.47">Aquarium</screensaver>`. `/query/apps` (17 lines) lists
+the installed apps - Hulu, HBO Max, Netflix, Prime Video, YouTube, Disney Plus and the rest - and no
+screensaver at all, which is why the gate cannot use that endpoint and why its absence is not "not
+installed". `/query/device-info` (82 lines) offers exactly one screensaver-shaped key,
+`<has-mobile-screensaver>false</...>`, a statement about the phone app rather than about our channel.
+`/query/systeminfo` does not exist on this firmware: HTTP 404, so it says nothing either way - my first
+draft of this section wrote that down as a fourth negative finding, which it is not. So the premise stands:
+**there is no list, and no selected-entry field.** The gate's line is correct, and I am leaving it alone -
+editing what the gate prints is a gate word anyway.
+
+(My first attempt at this census asked port 8085 and got silence, which is what a telnet console answers an
+HTTP request with. ECP is 8060; 8085 and 8087 are consoles. Worth writing down because "the device is quiet"
+and "you knocked on the wrong door" look identical from the outside.)
+
+**What active-app does prove, and what it does not.** It names the *running* screensaver context: our dev
+build, id `dev`, type `ssvr`, version 0.25.47. Proof that it is live and not a config echo came from the
+console: a 25 s listen at 02:19 gave 9 complete readings, t=97,899..98,380 s, and a 120 s listen ending
+02:24:56 gave 12 more, t=98,019..98,680 s, and the census's own 90 s listen at 02:45 gave 8 more,
+t=99,521..99,942 s - all with zero cut lines. That is the same session the soak fixture recorded (its last
+reading is t=95,256 s) and the same one the window fixture opened at t=2,463 s, so the channel's own uptime
+counter now reads 27.8 h and has advanced 27.1 h beyond that first saved reading with no restart. What none
+of it can prove is *how* the session came to exist. Selecting a screensaver in the picker launches a preview
+of it, and the OS starting the selected screensaver after the idle wait produces the same element: both are
+`type="ssvr"` with id `dev`. Nothing on the network tells a chosen screensaver from a previewed one.
+
+**So the decisive witness is not a picture, it is a restart.** A hand on the remote cannot make the OS
+start a screensaver by itself, and a preview does not survive leaving the page it was launched from. An
+unassisted start - the aquarium appearing on its own after the wait - therefore means "selected". That
+needed an instrument, because the console's habit of replaying its buffer is exactly the way to invent one:
+a fresh connection can hand back yesterday's `start` line as if it had just happened. So
+`pilot/beh01_hardware_probe.py --starts=SECONDS` keeps the per-connection stream and counts a start line
+only when a stats line arrived *before it on the same connection*, i.e. the session was already printing when
+a new one began. A start that lands exactly on a reconnect boundary is filed as replay-only and missed, which
+is the correct bias: the tool can under-report the OS choosing us, never invent it. Three controls, 15/15
+overall, and a 120 s live run reporting 0 unassisted starts on a session that is 26.6 h old - which is the
+honest result, because the running instance has to exit before the OS can start another one. The wait that
+matters is the one after a deploy, and it is free to run then.
+
+**One field, so the next witness knows what to wait for.** The start line now carries `sswait=N`, the
+user's own screensaver wait time in minutes from `roAppManager.GetScreensaverTimeout()`, printed as `?` when
+the call is unavailable. It cannot name the selection; it does say how long a witness must watch for the
+unassisted start, and `?` rather than nothing if the API is missing, because absent reading as 0 would be the
+same lie this row was about (0 is a real answer here: it means the screensaver is off). It reaches the
+device only at the next deploy, so it is preparation, not evidence.
+
+**The FUSED-BAND panel, corrected by its own gate.** Committing `fused_band_anatomy.py` turned `check_all`
+red on `font-guard`, and it was right: my panel drew every caption with `ImageDraw.Draw(...).text(...)` and no
+`font=`, which is Pillow's tiny default bitmap face, and the long captions were wider than the narrow crop the
+panel was built around. Two things about that are worth keeping. First, I had looked at the rendered panel
+and passed it; the clipping was visible and I did not treat it as a fault, which is the sign-off-assets law
+saying "look at the render" and meaning *look*. Second, the command I read as the guard - `panel_font.py`
+with no arguments - is not the guard: it resolves the four role fonts and prints a PASS about that, while the
+tracked-file scan is `--guard`. A generator's message is not the gate, same lesson as the hub. The panel now
+draws through `panel_font.load` (which raises rather than falling back), wraps to the canvas, and refuses to
+render a caption that still overflows or that needs more than three lines. Fixing the canvas arithmetic
+produced the round's best control result: it first sized the canvas *from* the wrapped lines while wrapping to
+a guessed 760 px, the geometry control measured 756 px against a 760 px text area, and that 4 px overhang is
+what the control exists to catch. Controls went from 9 to 12 (fitted lines, refusal on an unbreakable word,
+legible face), and the rebuilt panel was viewed before anything below it was quoted.
+
+No device state changed, nothing deployed, no gate's judgement altered. The census is
+`pilot/set01_picker_census.py` (report-only, 8/8 controls - including a planted endpoint that *does* name
+the chosen saver, so "no picker API" stays a measurement the tool could contradict; a planted unreachable
+device, so a blank table cannot be published as a negative finding; and two controls on its own evidence
+picture, one of which caught a formatter of mine that dropped a tag's value), its digest is
+`shots/SET-01/picker_census.txt`, and the picture is `shots/SET-01/picker_census.png`. `check_all` 44/0/0,
+anatomy 12/12, probe 15/15, census 8/8.

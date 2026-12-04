@@ -202,6 +202,26 @@ witnessed.
   a half-received line has no trailing newline, and a counter the cut never
   reached is absent — which any reader will happily print as `0`. See DEVLOG 18ay.
 
+**Two more facts, from SET-01** (2026-12-04, measured on `.158`):
+
+- The **ECP port is 8060**, not 8085/8087. An HTTP GET to a console port returns
+  silence, which is indistinguishable from a device that is asleep or gone.
+  `/query/active-app` names the **running** screensaver
+  (`<screensaver id="dev" type="ssvr" version="0.25.47">Aquarium`), and that is
+  all it can say: no endpoint names the **selected** entry (`/query/apps` omits
+  screensavers, `/query/device-info` has only the phone flag
+  `has-mobile-screensaver`, `/query/systeminfo` is 404 on this firmware). A
+  picker preview and an OS-started saver are the same element, so
+  `verify_deploy.py`'s `MANUAL CHECK REQUIRED` line is true and stays. The
+  machine-checkable witness is an **unassisted start**: `pilot/beh01_hardware_probe.py
+  --starts=SECONDS` counts a boot line only when a stats line preceded it on the
+  same connection, because a reconnect replays the buffer and can hand back
+  yesterday's start line as a today-shaped one.
+- The boot line carries `sswait=N`, the user's own screensaver wait in minutes
+  (`?` when the API is missing, never a silent 0, because 0 legitimately means
+  the screensaver is off). That is how long a witness must watch for the
+  unassisted start. It reaches the device only at the next deploy.
+
 ## 5. Prerequisites on a new machine
 
 | need | detail |

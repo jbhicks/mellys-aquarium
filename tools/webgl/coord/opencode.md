@@ -755,7 +755,7 @@ Landing today (slot A, `main`, this tree):
   4/38 and 3/38 now stand in those sentences, with the conflation named.
 - **Console is single-client** (measured: a second connection gets 39 bytes then EOF while a soak holds it).
   Two "no readings" scares this round were my own second client, not the device.
-- **FUSED-BAND LANE measured, and V-58 opened** (`pilot/fused_band_anatomy.py`, report-only, 9 controls,
+- **FUSED-BAND LANE measured, and V-58 opened** (`pilot/fused_band_anatomy.py`, report-only, 9 controls then, 12 now,
   three of them attestation-doctoring rows). The shipped rung replays byte-exact against
   `eye_readability_gate.json` (band 147-155, head row 276, one segment x276-305, 36 gap columns, head mean
   89.0, L2 false). The puffer is NOT fused paint: its painted eye is **1 native px wide, 2 tall** on a head
@@ -777,5 +777,48 @@ Gates: `check_all` 44/0/0, `review_page --check` PASS (85 cards, prose-guard 0 u
 bytes touched, no threshold changed, no shipped verdict moved.
 
 Next on this lane: SET-01, which `/query/active-app` may already answer without a photo - it names the
-selected screensaver by id and version, measured at 01:08 while the soak held the console. Then wait on
+selected screensaver by id and version, measured at 01:08 while the soak held the console. (CORRECTED
+in the section below: that element names the RUNNING saver, not the selected one - the sentence was a
+hypothesis and the census buried it.) Then wait on
 V-53/V-54/V-55/V-56/V-57/V-58, all with the human.
+
+## 2026-12-04 02:1x-02:5x — handoff (A duty, opencode): the census that buried my own guess, and a panel that argued back
+
+Pushed `a46db9c`; this section and everything after it is the round that followed. Two lanes, one theme:
+what an instrument is actually able to see.
+
+**SET-01 premise measured, and it was my guess that was wrong.** The picker question has gone unanswered
+over two installs, and the last journal line here claimed `/query/active-app` might answer it. It does not.
+`pilot/set01_picker_census.py` (report-only, 8 controls, 3 planted fakes) asked the device at 02:45 and got:
+active-app names the RUNNING saver (`id="dev" type="ssvr" version="0.25.47"`), `/query/apps` (17 lines) names
+no screensaver at all, `/query/device-info` (82 lines) has one screensaver word and it is a phone flag,
+`/query/systeminfo` is 404 on this firmware. So the gate's `MANUAL CHECK REQUIRED` is true and I left it
+alone - editing what a gate prints is a gate word. And the distinction that matters: a picker preview and an
+OS-started selected saver are the same element, so RUNNING can never imply SELECTED. `--starts=SECONDS` now
+counts the only event a hand on the remote cannot cause, and refuses to count a start line that arrived at a
+connection head, because the console replays its buffer. My first draft of this wrote `/query/systeminfo`'s
+404 down as a fourth negative finding; it is an absent door, not an answer. It also first asked port 8085,
+which is a telnet console, and silence from a console looks exactly like a dead device: ECP is 8060.
+
+**The FUSED-BAND panel argued with me, and won.** Committing it turned `check_all` red on `font-guard`, and
+the guard was right twice over: every caption used Pillow's default bitmap face, and the captions were wider
+than the narrow crop the panel was built around. I had looked at that render and passed it - the clipping was
+on screen and I did not treat it as a fault, which is what "look at the render" means. Also: the command I
+read as the guard (`panel_font.py` with no args) is a font resolution report; the tracked-file scan is
+`--guard`. A generator's message is not the gate. Repaired, the panel sizes its canvas before wrapping, and
+its new geometry control immediately caught a 4 px overhang in my own arithmetic. Controls 9 -> 12 (9 of them
+planted fakes); records now say so where they said 9.
+
+**Numbers on the hub.** Card `picker-answer-59` + **V-59** opened with the census served as both text and
+picture (`shots/SET-01/picker_census.txt` / `.png`), APPROVALS row 65, DECISION-LOG entry, BOARD SET-01
+rewritten, runbook §4 carries the console facts. The saver is live and has been for a while: the census's
+own listen logged 8 complete readings t=99,521..99,942 s with zero cut lines, the same session the window
+fixture opened at t=2,463 s - 27.8 h of channel uptime, 27.1 h past the first saved reading. `sswait=` is in
+the boot line in source, and it is preparation, not evidence, until a deploy carries it.
+
+Gates: `check_all` 44/0/0 (incl. `font-guard` + `font-guard-selftest`), `review_page --check` PASS,
+`handoff_check` PASS, census 8/8, probe 15/15, anatomy 12/12. Nothing deployed, no zip re-staged, no gate's
+judgement altered, no art bytes touched.
+
+Open with the human: V-53, V-54, V-55, V-56, V-57 (needs a credential word for the photographed half),
+V-58, V-59.

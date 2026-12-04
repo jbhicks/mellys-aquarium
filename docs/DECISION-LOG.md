@@ -7953,7 +7953,7 @@ diagnosis, and the BOARD note that the rung "has never had a planted control of 
 selftest does plant a fused head and the queen v3 fixtures (282-288). What was missing was a control that
 planted the OTHER case, an un-fused eye that fails for a different reason.
 
-`pilot/fused_band_anatomy.py` (report-only, 9 controls) does that, using the shipped `_eval_eye_row` and
+`pilot/fused_band_anatomy.py` (report-only, 9 controls at the time of this entry; 12 since the panel repairs of DEVLOG 18ba) does that, using the shipped `_eval_eye_row` and
 refusing to report unless the replay matches `eye_readability_gate.json` field for field. RULING on the
 puffer: **not fused paint - an eye below the width floor.** Its painted eye is 1 native px wide by 2 tall on a
 head row 46 native px across; `SEG_MIN_W` is 0.08 of the HEAD, so a segment must reach 3.7 native px, nearly
@@ -7975,4 +7975,47 @@ is the only one that does not change a gate or a pixel before the anchors land.
 No art bytes touched, no threshold changed, no shipped verdict moved (the puffer still FAILs in the gate
 record). Instruments left behind: `fused_band_anatomy.py` with attestation-doctoring controls, plus a
 geometry control that caught my own 1-D-slice bug, which had printed every per-row head width as 1 px.
-Panel `shots/FUSED-BAND/band_anatomy.png` and `readings.txt`; `check_all` 44/0/0, anatomy selftest 9/9.
+Panel `shots/FUSED-BAND/band_anatomy.png` and `readings.txt`; `check_all` 44/0/0, anatomy selftest 9/9 (the same evening's font-guard finding took it to 12/12 - see DEVLOG 18ba).
+
+
+## 2026-12-04 - SET-01: no API names the chosen screensaver, so the picker question becomes V-59
+
+SET-01 has printed `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium' is listed and
+selected` on two installs, and nobody has answered it, so builds 46 and 47 are "installed" rather than "in
+use". The row's standing premise was that Roku has no picker API. Premises get measured before a human is
+asked to live with them, so: `pilot/set01_picker_census.py` (report-only, 8 controls) asked the device every
+endpoint that could plausibly answer, on ECP port 8060 at 02:45.
+
+**The census.** `/query/active-app` names the RUNNING saver - `<screensaver id="dev" type="ssvr"
+version="0.25.47">Aquarium</screensaver>`, beside `<app id="562859" type="home" ...>Roku Dynamic Menu</app>`.
+`/query/apps` (17 lines) lists the installed apps and no screensaver at all, so its silence is not "not
+installed". `/query/device-info` (82 lines) has one screensaver-shaped key, `has-mobile-screensaver=false`, a
+capability flag about phones. `/query/systeminfo` is HTTP 404 on this firmware, which is not a negative
+finding about pickers and was written down as one in a first draft. Verdict: **the set names what is
+running and never what was chosen.** The gate's line is therefore true, and it stands unedited - what a gate
+prints is a gate word anyway.
+
+**Why RUNNING is not SELECTED.** Choosing a saver in the picker launches a preview; the OS starting the
+chosen saver after the idle wait produces the same `type="ssvr"` element with the same id. Nothing on the
+network separates them. The console closes the "is it really running" half - the census's own listen logged 8
+complete readings, t=99,521..99,942 s, zero cut lines, the same session the window fixture opened at
+t=2,463 s, so 27.8 h of counted uptime and 27.1 h past the first saved reading. It cannot close the "how did
+it start" half.
+
+**DECISION: the witness is an unassisted start, and it is now instrumented.** `--starts=SECONDS` in
+`pilot/beh01_hardware_probe.py` counts a `start` line only when a stats line arrived before it on the SAME
+connection, because a fresh console connection replays the device's buffer - yesterday's start line, arriving
+today-shaped. A start landing exactly on a reconnect boundary is filed replay-only and missed, which is the
+correct bias: the tool can under-report the OS choosing us, never invent it. The channel start line now also
+carries `sswait=` (the user's own wait time in minutes, `?` when unavailable, because absent must never read
+as 0 when 0 is a real answer). That reaches the device at the next deploy, so it is preparation, not
+evidence.
+
+**OPENING V-59** rather than assuming: A - yes, picked, and 46/47 become in use; B - only ever seen from
+the installing page, or never looked, and the row stays open with the listener answering after the next
+deploy; C - looking at the menu now. Recommendation: A if remembered, else C, because one look is cheaper
+than an open row on two installs. Evidence: `shots/SET-01/picker_census.txt` and the same rows drawn as
+`shots/SET-01/picker_census.png`.
+
+Nothing deployed, no device state changed, no gate's judgement altered. `check_all` 44/0/0, census 8/8,
+probe 15/15, anatomy 12/12.

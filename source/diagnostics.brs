@@ -22,8 +22,25 @@ sub logStartup(sw as integer, sh as integer)
         line = line + " model=" + di.GetModel()
     catch e
     end try
+    ' SET-01 (2026-12-04): Roku exposes no API that names the selected screensaver (see
+    ' the runbook's console notes), so the picker question can only be witnessed as an
+    ' unassisted start: the OS begins the SELECTED screensaver after this idle wait, while
+    ' a preview has to be launched by a hand on the remote. `sswait` is the user's own
+    ' wait time in minutes, so a witness knows how long to watch for that start line.
+    ' "?" when the call is unavailable - an absent field must never read as 0, because 0
+    ' is a real answer here (BEH-01 and its cut console lines; see DEVLOG 18ay).
+    line = line + " sswait=" + screensaverWaitMinutes()
     print line
 end sub
+
+
+function screensaverWaitMinutes() as string
+    try
+        return stri(CreateObject("roAppManager").GetScreensaverTimeout()).trim()
+    catch e
+        return "?"
+    end try
+end function
 
 
 ' ---------- diagnostics (debug console, telnet <roku-ip> 8085) ----------

@@ -48,16 +48,32 @@ SPECIES = "stripebelly_puffer_r"
 # A dark cluster "runs past the eye" when it is this many times the disc diameter the ring law chose.
 # Measured, not guessed: 11.6x for a planted fused band, 0.67-1.1x for eyes, see --selftest.
 FUSED_OVER_EYE = 2.0
+# Panel layout: the eye-band crop is only ~470 px wide, so a narrow canvas is what forced the first
+# build's captions off its edge. 820 px is the width at which the longest caption wraps to two lines at
+# 16 px bold (measured on the render); a caption that needs more than MAX_CAP_LINES is refused rather
+# than turned into a paragraph nobody reads.
+MIN_CANVAS_W = 820
+MAX_CAP_LINES = 3
+
+
+def _load_sibling(pname, fname):
+    """Load another pilot tool by file name (they are scripts, not an installed package)."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    spec = importlib.util.spec_from_file_location(pname, os.path.join(HERE, fname))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[pname] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _probe():
-    """Load the shipped rung as a module (it is a script, not an installed package)."""
-    spec = importlib.util.spec_from_file_location(
-        "eye_readability_probe", os.path.join(HERE, "eye_readability_probe.py"))
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["eye_readability_probe"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    """The shipped rung as a module (it is a script, not an installed package)."""
+    return _load_sibling("eye_readability_probe", "eye_readability_probe.py")
+
+
+# Never ImageDraw's default face: `load` raises instead of falling back, and font-guard reads this file.
+_pf = _load_sibling("pf_fusedband", "panel_font.py")
 
 
 def load_species(rec_key=SPECIES):
@@ -244,8 +260,30 @@ def fleet(gate):
 
 
 # ------------------------------------------------------------------ panel
-def panel(probe, rec, a, path):
-    """Three tiles of the SAME crop: the art, what the rung accepted, and how far short the eye is."""
+def _wrap(draw, text, font, max_w):
+    """Greedy word wrap measured with the SAME font that will draw it, so a caption can never be
+    clipped by the canvas the way an unwrapped one was when this panel first shipped."""
+    out, cur = [], ""
+    for word in text.split():
+        trial = (cur + " " + word).strip()
+        if draw.textlength(trial, font=font) <= max_w or not cur:
+            cur = trial
+        else:
+            out.append(cur)
+            cur = word
+    if cur:
+        out.append(cur)
+    return out
+
+
+def panel(probe, rec, a, path, captions=None):
+    """Three tiles of the SAME crop: the art, what the rung accepted, and how far short the eye is.
+
+    Text is drawn through `panel_font`, which raises rather than falling back: the first build of this
+    panel used ImageDraw's default bitmap face and its long captions ran off the narrow canvas, and both
+    faults were invisible to the tool's own exit code (font-guard is what caught the face). A caption that
+    still will not fit after wrapping is a hard error, never a clipped pixel.
+    """
     cx, cy, r = a["anchor"]
     b0, b1 = a["eye_row"]["band_rows"]
     UP = probe.UP
@@ -261,13 +299,15 @@ def panel(probe, rec, a, path):
     def X(x6):
         return (x6 // UP - x0n) * scale
 
+    default_caps = (
+        "A  THE SHIPPED ART: the head-on cell, rows %d-%d of the eye band, 9x" % (b0, b1),
+        "B  WHAT THE RUNG ACCEPTED: red is the one segment wide enough to count, blue is where the eye "
+        "actually is",
+        "C  WHAT THE FLOOR DEMANDS: blue is the eye, yellow brackets are the width a segment must reach "
+        "to be counted")
+    caps_in = list(captions) if captions else list(default_caps)
     tiles = []
-    for title, kind in (("A  THE SHIPPED ART: head-on cell, rows %d-%d of the eye band, 9x" % (b0, b1),
-                         "art"),
-                        ("B  WHAT THE RUNG ACCEPTED: the one qualifying segment (red) and where the eye "
-                         "actually is (cyan)", "rung"),
-                        ("C  WHAT THE FLOOR DEMANDS: the eye (cyan) against the width a segment must "
-                         "reach (yellow brackets)", "floor")):
+    for cap, kind in zip(caps_in, ("art", "rung", "floor")):
         img = Image.fromarray(np.dstack([base, np.full(base.shape[:2], 255, np.uint8)]), "RGBA")
         d = ImageDraw.Draw(img, "RGBA")
         if kind == "rung":
@@ -285,28 +325,75 @@ def panel(probe, rec, a, path):
                 d.line([xx, 4, xx, H - 4], fill=(255, 215, 80, 255), width=4)
                 d.line([px, 4, xx, 4], fill=(255, 215, 80, 255), width=4)
                 d.line([px, H - 4, xx, H - 4], fill=(255, 215, 80, 255), width=4)
-        tiles.append((title, img))
-    w = max(t[1].width for t in tiles)
-    pad, head = 16, 30
-    total = pad * (len(tiles) + 2) + sum(t[1].height for t in tiles) + head * (len(tiles) + 1)
-    out = Image.new("RGBA", (w + 2 * pad, total), (16, 42, 54, 255))
+        tiles.append((cap, img))
+
+    head_f = _pf.load(_pf.SANS_BOLD, 22, "band panel title")
+    cap_f = _pf.load(_pf.SANS_BOLD, 16, "band panel caption")
+    num_f = _pf.load(_pf.MONO, 15, "band panel numbers")
+    pad = 18
+    # The canvas width is decided BEFORE the text is wrapped, and the text area is derived from it - the
+    # other order (wrap to a guessed width, then size the canvas to the lines) left a 4 px overhang that
+    # the geometry control below caught, because the area the words were fitted to was wider than the
+    # canvas that got built. The art is only ~470 px wide, so the panel is as wide as its words need.
+    canvas_w = max(W + 2 * pad, MIN_CANVAS_W)
+    text_w = canvas_w - 2 * pad
+    measure = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    title = "FUSED-BAND LANE: what the eye-row rule rejected on %s" % rec["sheet"]
+    sub = ("Eye %d px wide at 6x vs a %d px floor | head row %d px | accepted segment %s px from the eye"
+           % (a["pupil_cluster"]["w"], a["floor_px"], a["head_row_w"], a["nearest_seg_dist"]))
+    title_lines = _wrap(measure, title, head_f, text_w)
+    sub_lines = _wrap(measure, sub, num_f, text_w)
+    caps = [(cap, _wrap(measure, cap, cap_f, text_w)) for cap, _ in tiles]
+
+    # Every line the panel will draw, measured with the face that draws it. A wrapped line can still be
+    # too wide when it holds one unbreakable word, and the failure mode is a label drawn off the edge.
+    plan = [(ln, head_f) for ln in title_lines] + [(ln, num_f) for ln in sub_lines]
+    plan += [(ln, cap_f) for _, lines in caps for ln in lines]
+    widths = [(ln, float(measure.textlength(ln, font=f))) for ln, f in plan]
+    over = [x for x in widths if x[1] > text_w]
+    if over:
+        raise SystemExit("FUSED-BAND panel: %d text line(s) still wider (%.0f px) than the %d px text "
+                         "area after wrapping, e.g. %r - that label would be drawn off the canvas edge"
+                         % (len(over), over[0][1], text_w, over[0][0][:64]))
+    deep = [(cap, len(lines)) for cap, lines in caps if len(lines) > MAX_CAP_LINES]
+    if deep:
+        raise SystemExit("FUSED-BAND panel: caption %r wraps to %d lines (bar %d) - shorten it rather "
+                         "than bury the art under a paragraph" % (deep[0][0][:48], deep[0][1], MAX_CAP_LINES))
+
+    def bar_h(lines, font):
+        asc, desc = font.getmetrics()
+        return len(lines) * (asc + desc) + 12
+
+    bars = [(title_lines, head_f, bar_h(title_lines, head_f)),
+            (sub_lines, num_f, bar_h(sub_lines, num_f))]
+    total = pad
+    for _, _, h in bars:
+        total += h + 8
+    for _, ls in caps:
+        total += bar_h(ls, cap_f) + 4 + H + pad
+    out = Image.new("RGBA", (canvas_w, total), (16, 42, 54, 255))
+    d = ImageDraw.Draw(out, "RGBA")
     y = pad
-    for label, col in (("FUSED-BAND LANE - what the shipped eye-row rule really rejected on %s"
-                        % rec["sheet"], (230, 242, 239)),):
-        bar = Image.new("RGBA", (w + 2 * pad, head), (9, 29, 39, 255))
-        ImageDraw.Draw(bar).text((pad, 8), label, fill=col)
-        out.alpha_composite(bar, (0, y))
-        y += head + pad
-    for title, img in tiles:
-        bar = Image.new("RGBA", (w + 2 * pad, head), (6, 24, 32, 255))
-        ImageDraw.Draw(bar).text((pad, 8), title, fill=(167, 243, 208))
-        out.alpha_composite(bar, (0, y))
-        y += head
-        out.alpha_composite(img, (pad, y))
-        y += img.height + pad
+    for lines, font, h in bars:
+        for ln in lines:
+            d.text((pad, y), ln, font=font, fill=(230, 242, 239) if font is head_f else (148, 205, 230))
+            y += font.getmetrics()[0] + font.getmetrics()[1]
+        y += 8
+    for (cap, lines), (_t, img) in zip(caps, tiles):
+        yy = y
+        for ln in lines:
+            d.text((pad, yy), ln, font=cap_f, fill=(167, 243, 208))
+            yy += cap_f.getmetrics()[0] + cap_f.getmetrics()[1]
+        y += bar_h(lines, cap_f) + 4
+        out.alpha_composite(img, ((canvas_w - W) // 2, y))
+        y += H + pad
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.convert("RGB").save(path)
-    return out.size
+    # Returned, not just drawn: a caption that cannot fit its own canvas is a layout fault an exit code
+    # is blind to, so --selftest measures the geometry instead of trusting the render.
+    return {"size": out.size, "canvas_w": canvas_w, "text_w": text_w,
+            "max_line_px": max(w for _, w in widths), "n_lines": len(widths),
+            "max_cap_lines": max(len(ls) for _, ls in caps)}
 
 
 def digest(probe, rec, a, label, path):
@@ -467,6 +554,36 @@ def selftest(probe):
           "band's own width, so a collapsed slice cannot masquerade as a measurement", c7,
           "rows %s" % [rw["head_row_w"] for rw in a_sc["rows"]][:4])
 
+    # 8. Panel geometry, because the first build of this panel drew its long captions across Pillow's
+    #    default bitmap face and let them run past a narrow canvas. Both faults were invisible to exit
+    #    code 0 - font-guard found the face, these two find the clipping.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        pinfo = panel(probe, rec_sc, a_sc, os.path.join(td, "panel.png"))
+    c8 = (pinfo["max_line_px"] <= pinfo["text_w"]
+          and pinfo["canvas_w"] >= pinfo["text_w"] + 2 * 18 and pinfo["n_lines"] >= 5
+          and pinfo["max_cap_lines"] <= MAX_CAP_LINES)
+    check("self-consistency: every panel line fits the text area, the canvas is wide enough to hold it, "
+          "and no caption has become a paragraph", c8,
+          "canvas %d px, text area %d px, widest line %.0f px, %d lines, captions %d line(s)"
+          % (pinfo["canvas_w"], pinfo["text_w"], pinfo["max_line_px"], pinfo["n_lines"],
+             pinfo["max_cap_lines"]))
+    # 8b. The planted fake for that control: one unbreakable word wider than the canvas must REFUSE to
+    #     render, because a wrapped line that still overflows is exactly the clipping this guards.
+    with tempfile.TemporaryDirectory() as td2:
+        try:
+            panel(probe, rec_sc, a_sc, os.path.join(td2, "panel.png"),
+                  captions=["A " + "X" * 400, "B fine", "C fine"])
+            refused = False
+        except SystemExit:
+            refused = True
+    check("planted fault: a caption with one word wider than the canvas makes the panel refuse rather "
+          "than draw a clipped label", refused)
+    # 8c. And the face must be a real one: panel_font.load raises instead of falling back.
+    c9 = _pf.load(_pf.SANS_BOLD, 16, "band panel caption").getlength(" ") >= 16 * _pf.MIN_SPACE_EM
+    check("self-consistency: panel text resolves through panel_font at a legible size, never the default "
+          "bitmap face", c9)
+
     print("\nFUSED-BAND SELFTEST: %d/%d controls" % (ok, len(notes)))
     for label, cond, detail in notes:
         print("   %s  %s%s" % ("PASS" if cond else "FAIL", label, ("  [%s]" % detail) if detail else ""))
@@ -489,7 +606,7 @@ def main():
         print("  records carrying the 'fused band' label: %s" % f["fused_band_label"])
     os.makedirs(OUT, exist_ok=True)
     lab, why = digest(probe, rec, a, SPECIES, os.path.join(OUT, "readings.txt"))
-    size = panel(probe, rec, a, os.path.join(OUT, "band_anatomy.png"))
+    size = panel(probe, rec, a, os.path.join(OUT, "band_anatomy.png"))["size"]
     print("ATTESTATION: replayed %s cell %d through the shipped _eval_eye_row - band, head width, "
           "segments, gap columns, head luma and L2 all equal the published gate record: PASS"
           % (rec["sheet"], rec["head_on_cell"]))

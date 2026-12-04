@@ -213,6 +213,54 @@ def scan_docs():
 
 
 CURATED = [
+    ("picker-answer-59",
+     "THE SCREEN SAVER IS RUNNING ON YOUR TELEVISION, AND I STILL CANNOT SEE THE MENU",
+     "The install check has asked the same question twice: is Aquarium the screen saver you "
+     "picked? Tonight I asked the set itself. It gave me most of what I wanted, freely and in "
+     "one line.\n\n"
+     "WHAT THE DEVICE TELLS ME.\n"
+     "Our tank is the screen saver on your television right now. I asked, and the set named "
+     "our build and its number. It also let me read the seconds the channel counts for itself, "
+     "a tally that has now run past twenty-seven hours with no restart.\n\n"
+     "WHAT IT WILL NOT TELL ME.\n"
+     "No list of savers exists for me to read. Three doors answer, and the only one that ever "
+     "says the words \"screen saver\" is about phones. A fourth door is not on this build at "
+     "all. So: the set names what is running, never what you chose.\n\n"
+     "WHY THOSE ARE NOT THE SAME.\n"
+     "Pick a saver in the menu and the television shows it to you at once. A showing. Nothing "
+     "more. Being chosen is a different fact, one about tomorrow, and from this side the two "
+     "look exactly alike. Your menu I cannot see.\n\n"
+     "THE TEST THAT SETTLES IT WITHOUT YOU.\n"
+     "If the tank shows up by itself after the set has sat unused, then the set chose it. No "
+     "hand was on the remote, and a showing cannot do that. I built the listener tonight. It "
+     "waits for that start, and it is written so a reconnect cannot fake one. One number is "
+     "still missing, and it is the minutes you set. The next build will print it.\n\n"
+     "HOW TO SEE MY WORK.\n"
+     "The plain file below is the census: each door, and what it answered. Its tool is linked "
+     "beside it, and the picture shows the very same rows. Run that tool with `--selftest` and "
+     "it runs eight checks, three of them planted fakes, including a fake door that does name "
+     "a chosen saver. On that one it must disagree with me.\n\n"
+     "WHAT I DID NOT TOUCH.\n"
+     "The install check still prints its line asking for a human look, because that line is "
+     "true. I changed no rule about what it accepts.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Menu = the screen where you pick a saver.\n"
+     "Showing = the short look the menu gives the moment you choose, before anything is set at "
+     "all.\n"
+     "Idle wait = the quiet minutes before the television puts something on screen by itself.\n"
+     "Listener = a small program here that watches the cable to the television and writes down "
+     "what it hears.\n"
+     "Door = one of the web pages a Roku answers, each of which replies to a different "
+     "question.\n\n"
+     "YOUR CALL: A means yes, you chose Aquarium in that menu, and the two installs are in use "
+     "rather than sitting on the set. B: you only saw it from the installing page, or never "
+     "looked. Then the row stays open, and the listener answers it alone after the next "
+     "install. C: you will look now and tell me what you see. If you remember choosing it, A "
+     "is a single word and the row closes tonight. If you do not remember, one glance at the "
+     "set is all C asks. Reply A, B or C.",
+     "shots/SET-01/picker_census.png shots/SET-01/picker_census.txt pilot/set01_picker_census.py pilot/beh01_hardware_probe.py tools/verify_deploy.py",
+     "tools/webgl/pilot/set01_picker_census.py, tools/webgl/pilot/beh01_hardware_probe.py, "
+     "source/diagnostics.brs, tools/verify_deploy.py, tools/webgl/coord/BOARD.md row SET-01"),
     ("eye-fault-58",
      "THE LAST EYE FAILURE IS NOT BAD PAINT: THE TEST CANNOT SEE THIS FISH'S EYE",
      "One fish still fails our eye check, and the note on it blames the paint. I measured the paint. It is "
@@ -240,8 +288,9 @@ CURATED = [
      "shape left after the bright gaps cut that strip apart.\nThreshold = the smallest width that "
      "counts.\nPupil = the dark centre of the eye itself, which our other check finds before this one "
      "runs.\n\n"
-     "HOW TO CHECK MY WORK.\nRun `pilot/fused_band_anatomy.py` with `--selftest` and it shows nine planted "
-     "tests, including a truly fused fish whose dark mass is twelve times wider than its own eye. Run it "
+     "HOW TO CHECK MY WORK.\nRun `pilot/fused_band_anatomy.py` with `--selftest` and it runs twelve checks, "
+     "nine of them planted fakes, including a truly fused fish whose dark mass is twelve times wider than "
+     "its own eye. Run it "
      "with no flag and it replays the published numbers for this fish, or stays silent if they no longer "
      "match. Add `--fleet` for the sixteen-record count above.\n\n"
      "YOUR CALL: A says write this up as a blind spot in the check, and leave the puffer failing but "
@@ -1489,6 +1538,30 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-59", "card": "picker-answer-59", "status": "open",
+     "title": "The aquarium is running as your screen saver, and nothing on the network can say you chose it",
+     "short": "The install check asks every time whether Aquarium is picked in the menu, and that ask has "
+              "gone unanswered over two installs. Measured tonight: the set names the saver that is "
+              "running and never the one that was chosen. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: did you pick Aquarium under Settings, Theme, Screensavers? A says "
+            "yes, and builds 46 and 47 become in use rather than merely installed. B says you only ever "
+            "saw it from the installing page, or never looked, and the row stays open with a listener "
+            "waiting for the set to start it on its own after the next install. C says you will look now "
+            "and tell me what the menu shows.\n"
+            "WHY I CANNOT ANSWER IT MYSELF: measured at 02:45 against the television. The active-app door "
+            "names the running saver, with our build number in it. The apps door does not list screen "
+            "savers at all. Device-info has one screen-saver word and it is about phones. A fourth door is "
+            "not there on this build. So the line the install check prints is true, and I left it alone.\n"
+            "WHAT IS ALREADY PROVEN: the saver is live, not a stored answer. Its 90-second listen gave 8 "
+            "complete readings and no broken lines, on the same run that has been going since the evening - "
+            "27.8 hours of counted uptime, 27.1 hours past our first saved reading.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: a B answer costs nothing, and it stops me calling an install in "
+            "use on borrowed confidence. Nothing ships on either answer.\n"
+            "YOUR CALL: A / B / C.",
+     "unblocks": ["whether builds 46 and 47 are in use or only installed, which the on-panel looks of V-46 "
+                  "inherit",
+                  "whether SET-01 can close on a listener instead of a person at the television"],
+     "stories": ["SET-01", "V-48", "V-46"]},
     {"vid": "V-58", "card": "eye-fault-58", "status": "open",
      "title": "The last eye failure is a blind spot in the check, not fused paint on the fish",
      "short": "The stripebelly puffer fails an eye test that blames its paint. Measured, its painted eye "

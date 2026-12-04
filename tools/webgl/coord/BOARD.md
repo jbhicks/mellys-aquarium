@@ -296,6 +296,22 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       is listed and selected` on every install because Roku exposes no picker-list API, and it has been
       unanswered across both installs today. One screen, one photo. Until it is answered, builds 46 and
       47 are "installed", not "in use", and the V-46 on-panel verdict stays open.
+      **THE PREMISE IS MEASURED TRUE, SO THIS IS NOW V-59 (2026-12-04, A duty).** Census instrument:
+      `pilot/set01_picker_census.py` (report-only, 8 controls, 3 of them planted fakes), captured 02:45 ->
+      `shots/SET-01/picker_census.txt` + `.png`. `/query/active-app` names the RUNNING saver
+      (`<screensaver id="dev" type="ssvr" version="0.25.47">Aquarium`); `/query/apps` (17 lines) lists no
+      screensaver at all; `/query/device-info` (82 lines) carries only `has-mobile-screensaver=false`, a
+      phone capability flag; `/query/systeminfo` is HTTP 404 on this firmware, which is NOT a negative
+      finding about pickers. No endpoint names the SELECTED entry, and a picker preview looks exactly like
+      an OS-started saver, so the gate's line is correct and stays unedited (changing it is a gate word).
+      What IS proven: RUNNING, with console continuity - 8 complete readings t=99,521..99,942 s, zero cut
+      lines, the same session the window fixture opened at t=2,463 s (27.8 h of channel uptime). The
+      machine-checkable witness is an UNASSISTED start, now counted by `beh01_hardware_probe.py
+      --starts=SECONDS`, which accepts a start line only after a stats line on the SAME connection (a fresh
+      console connection replays the device buffer, so a head-of-stream start proves nothing) - 15/15
+      controls, and a 120 s run at 02:24 correctly reported 0 on a 27 h session. `sswait=` added to the
+      channel's start line so the next deploy knows how long to watch: preparation, not evidence, until it
+      reaches the device.
 - [ ] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
       THE STATED BLOCKER IS FALSE, AND THE COMPUTED HALF IS DONE (2026-12-04, A duty): The row says
       the fix is not on the device: wrong on both counts, measured. (a) The staged zip is build 47

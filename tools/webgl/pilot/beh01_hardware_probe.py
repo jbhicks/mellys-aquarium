@@ -17,6 +17,8 @@ about is not classified from source.
     .venv/bin/python tools/webgl/pilot/beh01_hardware_probe.py --selftest
     .venv/bin/python tools/webgl/pilot/beh01_hardware_probe.py --device        # live console vs fixture
     .venv/bin/python tools/webgl/pilot/beh01_hardware_probe.py --fixture       # two stored readings
+    .venv/bin/python tools/webgl/pilot/beh01_hardware_probe.py --soak=900 --write
+    .venv/bin/python tools/webgl/pilot/beh01_hardware_probe.py --starts=3600    # SET-01 picker witness
 
 REPORT ONLY. It gates nothing and promotes nothing; the sim law that already covers wiring is
 `tools/sim/beh01_activity_law.py`.
@@ -309,6 +311,72 @@ def soak(secs, quiet=False):
     return keep, cut, conns, len(raw)
 
 
+START_RE = re.compile(r"\[aquarium\] (v\S+ start[^\r\n]*)")
+
+
+def unassisted_starts(chunks):
+    """-> (unassisted, replay_only), each a list of (start line, t of the stats line before it).
+
+    SET-01, the picker question. Roku exposes no API naming the SELECTED screensaver - measured on
+    /query/active-app, /query/apps, /query/device-info and /query/systeminfo, where the only screensaver
+    key is `has-mobile-screensaver`, a capability flag, not a choice. So "did a person pick Aquarium" has
+    one machine-checkable witness: the OS starting it by itself after the idle wait. A hand on the remote
+    does not do that, and a preview launched from the picker page does not survive leaving that page.
+
+    A fresh console connection replays whatever the device still has buffered, so a `start` line at the
+    HEAD of a connection proves nothing. A start line that arrives AFTER at least one stats line on the
+    SAME connection cannot be a replay: the session was already printing when a new one began. The bias is
+    deliberate - a restart landing exactly on a reconnect boundary is filed under replay-only, so "it
+    started itself" is never invented, only sometimes missed.
+    """
+    unass, replay = [], []
+    for chunk in chunks:
+        last_t = None
+        for ln in chunk:
+            m = START_RE.search(ln)
+            if m:
+                (unass if last_t is not None else replay).append((m.group(1).strip(), last_t))
+                continue
+            sl = stats_lines(ln)
+            if sl:
+                last_t = parse(sl[0])["t"]
+    return unass, replay
+
+
+def observe_starts(secs, quiet=False):
+    """Listen for SECONDS and report unassisted screensaver starts (see unassisted_starts)."""
+    t0, chunks, conns = time.time(), [], 0
+    while time.time() - t0 < secs:
+        left = secs - (time.time() - t0)
+        try:
+            got = read_device(want=10 ** 6, cap=min(left, 90))
+        except (socket.error, OSError) as e:
+            if not quiet:
+                print("  reconnect after %s (%s)" % (type(e).__name__, e))
+            time.sleep(2)
+            continue
+        conns += 1
+        chunks.append(got)
+        if not got:
+            time.sleep(2)
+    flat = [ln for chunk in chunks for ln in chunk]
+    keep = usable(distinct(flat))[0]
+    ts = sorted(r["t"] for r in keep)
+    unass, replay = unassisted_starts(chunks)
+    print("starts: %d s, %d connect(s), %d complete reading(s) t=%s..%s, %d replay-only start line(s), "
+          "%d UNASSISTED start(s)" % (secs, conns, len(keep), ts[0] if ts else "-", ts[-1] if ts else "-",
+                                      len(replay), len(unass)))
+    for line, after in unass:
+        print("   UNASSISTED START: %s  (a stats line at t=%s preceded it on the same connection)"
+              % (line, after))
+    for line, _ in replay:
+        print("   replayed on connect, not evidence: %s" % line)
+    if not ts:
+        raise SystemExit("BEH01: no complete reading arrived, so continuity cannot be claimed - check "
+                         "who else holds the console (port %d is single-client)" % PORT)
+    return len(unass)
+
+
 def write_soak(new_lines, path=SOAK_FIXTURE):
     """Merge soak readings into the tracked fixture, keeping every distinct `t`, widest copy first.
 
@@ -596,6 +664,24 @@ def selftest():
     notes.append(("planted fault: a stream cut into 17-byte chunks yields all 3 complete readings and "
                   "never the unfinished 4th, so lines are neither lost to the accumulator nor invented "
                   "from a partial", c12))
+    # SET-01 (the picker question): the witness is an unassisted start, and a reconnecting console is a
+    # machine for turning yesterday's start line into a today-shaped one. Three synthetic streams.
+    s_start = "[aquarium] v0.25.47 start screen=1280x720 ui=FHD display=1920x1080 model=3830X"
+    s_start_txt = "v0.25.47 start screen=1280x720 ui=FHD display=1920x1080 model=3830X"
+    s_stats = ("[aquarium] stats t=1200s " + " ".join("%s=%d" % (f, 1) for f in FIELDS))
+    u1, r1 = unassisted_starts([[s_start, s_stats, s_start]])
+    c13 = r1 == [(s_start_txt, None)] and u1 == [(s_start_txt, 1200)]
+    notes.append(("a start line arriving after a stats line on the same connection counts as an "
+                  "unassisted start, and the head-of-connection one beside it stays replay-only", c13))
+    u2, r2 = unassisted_starts([[s_start], [s_start]])
+    c14 = not u2 and len(r2) == 2
+    notes.append(("planted false positive: two connections that both begin with the buffered start line "
+                  "produce ZERO unassisted starts, so a reconnect can never be published as the OS "
+                  "having chosen the screensaver", c14))
+    u3, _r3 = unassisted_starts([[s_stats, s_start], [s_stats]])
+    c15 = u3 == [(s_start_txt, 1200)]
+    notes.append(("per-connection state, not a shared accumulator: the second connection's readings must "
+                  "not lend weight to the first connection's head-of-stream start", c15))
     for txt, cond in notes:
         ok += bool(cond)
         print("   %s  %s" % ("PASS" if cond else "FAIL", txt))
@@ -634,6 +720,11 @@ def main():
               % (", ".join(fired) if fired else
                  "NONE in this soak, which is why the 24 h totals carry the verdict, not this file"))
         return 0
+    if any(a.startswith("--starts") for a in args):
+        secs = [a.split("=", 1)[1] for a in args if a.startswith("--starts=")]
+        if not secs or not secs[0].isdigit():
+            raise SystemExit("BEH01: --starts wants a duration, e.g. --starts=3600")
+        return 0 if observe_starts(int(secs[0])) else 2
     if any(a.startswith("--merge") for a in args):
         # Fold a saved raw console capture into the fixture. The file may have been written by anything,
         # including the pre-fix listener, so nothing is trusted: lines are deduped by `t`, the widest copy
