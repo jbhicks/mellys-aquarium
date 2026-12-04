@@ -264,7 +264,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       the ring into the source skin, then re-bake). Fleet context: every cleared eye is partial,
       124-300 degrees on 3-12 source px, so a one-sided ring is not evidence of bad art. Findings:
       `pilot/EYE-ARTLANE-findings.md`.
-- [ ] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
+- [x] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
+      **CLOSED 2026-12-04 on the human word (V-58 = A): instrument limit recorded, rule and pixels untouched,
+      held until the V-53 anchors land.** The lane's deliverable was the cause, and it is measured: the rung
+      literal is a shape count, the painted eye is 1 native px against a 3.7 px floor, and 5 of 10 passing
+      records pass on stripes (`shots/FUSED-BAND/fleet_eye_row.txt`). Any threshold change is deliberately NOT
+      taken here - it is a gate word, and per the E1 ruling it needs human-verified anchors first, which is
+      exactly what V-53 asks for. Nothing further runs on this row until those anchors arrive.
       Moved out of the EYE ART row on 2026-12-03 by measurement: its ring rung PASSES (76 lit px
       where the rung needs 73, arc 0.365 against a 0.35 bar), so the only shipped eye FAIL left is
       its own rung - `fused band (eye row lacks bright gap)`. Cause UNMEASURED - whether that row is

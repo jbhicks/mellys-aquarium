@@ -8026,3 +8026,8 @@ probe 15/15, anatomy 12/12.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-04: **A - ACCEPTED: yes, Aquarium was picked in Settings > Theme > Screensavers. Builds 46 and 47 are therefore IN USE on .158, not merely installed; SET-01 closes on this word, and the V-46 on-panel looks inherit that standing. The unassisted-start listener stays as a free cross-check for future deploys.**
 - VERIFY-59 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-04 — VERIFY-58 verdict (OpenCode click): A - RECORDED AS AN INSTRUMENT LIMIT. The puffer keeps its FAIL; the record now states the measured cause (an eye narrower than the width floor, not fused paint). No threshold, rule or pixel moves until the V-53 human-verified anchors land, per the E1 ruling that a pixel heuristic needs anchors before a fleet-wide verdict. The five striped passes are recorded as the same mechanism wearing a PASS. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-04: **A - RECORDED AS AN INSTRUMENT LIMIT. The puffer keeps its FAIL; the record now states the measured cause (an eye narrower than the width floor, not fused paint). No threshold, rule or pixel moves until the V-53 human-verified anchors land, per the E1 ruling that a pixel heuristic needs anchors before a fleet-wide verdict. The five striped passes are recorded as the same mechanism wearing a PASS.**
+- VERIFY-58 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

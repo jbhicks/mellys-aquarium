@@ -268,31 +268,32 @@ CURATED = [
      "source/diagnostics.brs, tools/verify_deploy.py, tools/webgl/coord/BOARD.md row SET-01"),
     ("eye-fault-58",
      "THE LAST EYE FAILURE IS NOT BAD PAINT: THE TEST CANNOT SEE THIS FISH'S EYE",
-          "One fish still fails our eye check, and the note on it blames the paint. I measured the "
+               "One fish still fails our eye check, and the note on it blames the paint. I measured the "
      "paint. It is not the problem, and the word in the note is not a finding.\n\n"
      "WHAT THE CHECK ACTUALLY COUNTS.\n"
      "It cuts a flat strip across the head and looks for dark shapes. A shape counts only if "
      "it is wide enough, and wide enough means eight per cent of the head. So the bar is set "
-     "by the head, not by the eye. When fewer than two shapes pass, the check prints one fixed "
-     "message. That message names the paint, but it really means: I found too few wide shapes.\n\n"
+     "by the head, not by the eye. When fewer than two shapes pass, the check prints one "
+     "fixed message. That message names the paint, but it really means: I found too few wide "
+     "shapes.\n\n"
      "WHAT I FOUND ON THE PUFFER.\n"
-     "Its painted eye is one pixel wide and two tall, on a head forty-six pixels across. To be "
-     "counted it must reach nearly four pixels, so it falls short by about four times. I read "
-     "every row in the strip, and the gap never closed. The one shape the check did accept "
-     "sits well in front of the eye, on one of the fish's own dark stripes. The accepted mark "
-     "is not an eye, and the real eye never gets a vote.\n\n"
+     "Its painted eye is one pixel wide and two tall, on a head forty-six pixels across. To "
+     "be counted it must reach nearly four pixels, so it falls short by about four times. I "
+     "read every row in the strip, and the gap never closed. The one shape the check did "
+     "accept sits well in front of the eye, on one of the fish's own dark stripes. The "
+     "accepted mark is not an eye, and the real eye never gets a vote.\n\n"
      "WHY IT IS NOT ONLY ABOUT ONE FISH.\n"
      "Sixteen fish carry a published result. Ten pass this part. In only five of them does an "
      "accepted shape sit on the eye that our other check found. The other five pass on "
      "stripes. A striped fish hands the check plenty of wide dark marks, so it can pass "
      "without seeing an eye at all.\n\n"
      "WHAT THE PICTURE SHOWS.\n"
-     "Top: the shipped art, blown up. Middle: the wide mark the check accepted, in red, beside "
-     "the real eye, ringed in blue. Bottom: the eye held between two yellow marks, and those "
-     "marks are the width it would need to be counted.\n\n"
+     "Top: the shipped art, blown up. Middle: the wide mark the check accepted, in red, "
+     "beside the real eye, ringed in blue. Bottom: the eye held between two yellow marks, and "
+     "those marks are the width it would need to be counted.\n\n"
      "WHAT I DID NOT TOUCH.\n"
-     "No art, no threshold, no verdict. The puffer still fails, and that is the honest result: "
-     "this check cannot tell us whether its eye reads well, and it was never able to.\n\n"
+     "No art, no threshold, no verdict. The puffer still fails, and that is the honest "
+     "result: this check cannot tell us whether its eye reads well, and it was never able to.\n\n"
      "WHAT THE WORDS MEAN.\n"
      "Fused = dark marks that ran together into one solid blob, with no light left between "
      "them at all.\n"
@@ -311,7 +312,12 @@ CURATED = [
      "failing but explained, until the eye anchors you already owe us arrive. B says treat it "
      "as art and pay for a bigger painted eye. C says leave the row as it is. My pick is A, "
      "because both other roads change a gate or a pixel before we hold the anchors that would "
-     "tell us if the change is right. Reply A, B or C.",
+     "tell us if the change is right. Reply A, B or C.\n\n"
+     "VERDICT 2026-12-04 (human, queue walk): A - a limit of the check, then. The puffer "
+     "keeps its failing grade, and the note now says what the measurement says: the eye is "
+     "too narrow for the bar, not smeared. No threshold moves and no pixel changes until the "
+     "anchors you owe this lane arrive. If a width test still lets striped fish pass on their "
+     "stripes after that, it is a different decision, taken on purpose.",
      "shots/FUSED-BAND/band_anatomy.png shots/FUSED-BAND/readings.txt shots/FUSED-BAND/fleet_eye_row.txt "
      "pilot/fused_band_anatomy.py",
      "tools/webgl/pilot/fused_band_anatomy.py, tools/webgl/pilot/eye_readability_probe.py, "
@@ -1578,7 +1584,8 @@ VERIFY = [
                   "inherit",
                   "whether SET-01 can close on a listener instead of a person at the television"],
      "stories": ["SET-01", "V-48", "V-46"]},
-    {"vid": "V-58", "card": "eye-fault-58", "status": "open",
+    {"vid": "V-58", "card": "eye-fault-58", "status": "signed",
+      "signed": "VERDICT 2026-12-04 (OpenCode click): A - RECORDED AS AN INSTRUMENT LIMIT. The puffer keeps its FAIL; the record now states the measured cause (an eye narrower than the width floor, not fused paint). No threshold, rule or pixel moves until the V-53 human-verified anchors land, per the E1 ruling that a pixel heuristic needs anchors before a fleet-wide verdict. The five striped passes are recorded as the same mechanism wearing a PASS.",
      "title": "The last eye failure is a blind spot in the check, not fused paint on the fish",
      "short": "The stripebelly puffer fails an eye test that blames its paint. Measured, its painted eye "
               "is one pixel wide and the test wants nearly four, so it can never pass. Ten fish pass this "
