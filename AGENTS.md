@@ -137,6 +137,15 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   final verification, not only at completion. The orchestrator may inspect any
   checkpoint and redirect scope. Silence is not proof that work is stuck, but
   no broad task may run for hours without an intermediate artifact.
+- **Turn law (root and children alike, human instruction 2026-12-04):** a turn ends in exactly three
+  states — work done and reported, the human word it is waiting for named in words, or a running
+  background job named with the command that checks it. **Never on a promise.** "Doing that now" with
+  no tool call hands control to the human and reads as a finish, which is how a lane goes quiet
+  while its record still says in flight. Every in-flight `BOARD` row therefore carries `NEXT:` with
+  either a command or the `human word` it awaits; `tools/webgl/coord/stalled_lane_check.py` (suite
+  stage `coord-stalled-lanes`, coord README §6 v2.4) convicts a row that does neither, and convicts a
+  command lane that stopped moving. Blocked-on-human lanes are exempt from age by construction:
+  a waiting room is not a stall.
 - **Decisions stay with the orchestrator:** new source art, a different render
   architecture, lowering a gate, changing runtime behavior, or deploying to
   hardware requires orchestrator approval. Unresolved/inconclusive evidence is

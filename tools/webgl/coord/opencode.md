@@ -948,3 +948,53 @@ repetition advisory only); served hub proven by grep — VERIFY-60 and VERIFY-61
 on verify.html. Nothing deployed, no zip re-stage (build 47: 13,534,813 B, sha256 `8f306fa9…`), no threshold,
 rule or gate judgement altered. Still owed by the human: the V-61 route word, the V-60 route word, the deploy
 word, and the release-tail account steps.
+
+## 2026-12-04 late — the round that ended on a promise: turn law, `NEXT:` law, and a gate for both
+
+**What happened.** Twice in one evening this slot ended a reply with a stated intent ("doing that
+now") and stopped. On a chat surface that is indistinguishable from finishing, so the lane went quiet
+while the board still said in flight — and the board's single in-flight row, the EYE ART re-look,
+carried a full write-up of *finished* work and no next action whatsoever. Logged as INCIDENTS #17.
+
+**Measured before writing rules.** The V-54/V-61 round also produced two real findings, and they are
+in the record rather than in my memory:
+
+1. *The shipped spotfin head-on cell is not filmed from the model.* `images/fish/turn2_spotfin_r.png`
+   (md5 `9cbefcc7…`) is what `tools/package.py` packages and `source/main.brs` loads, and
+   `bake_provenance.json` attests it to `tools/fish-photo/swim.py` — the cosine squash of one side
+   view — not to the GLB film. So V-54's route A is a genuine change of source, not a re-run. Good.
+2. *The acceptance I wrote for it is impossible.* It asked for "a cell-4 width in the same order as
+   c3, not 21". The model's own dead-front negative measures **184x702**, i.e. **16.8 px** at the 64 px
+   cell height — a true frontal butterflyfish is *narrower* than its 67.5° cell (36 px), because it is a
+   tall sliver. The width test was the wrong test. The eye test is the right one, and it is measurable:
+   the shipped head-on cell holds **0 dark px** (luma < 40) of 974, the shipped broadside cell holds
+   **0** too, while the model's dead-front render holds **17,138** dark px of 108,741 fish px. Panel
+   `tmp/v54/headon_panel.png` (throwaway, orchestrator's eyes only; layout rebuilt once after the first
+   version overran its own tiles).
+
+So the film lane proceeds under a restated acceptance (eye, not width) — no new human word needed,
+because the human chose the route and the acceptance literal was mine.
+
+**z13 is down at the binary, twice measured.** `lemonade/Qwen3.6-35B-A3B-GGUF` and
+`lemonade/Qwen3.8-27B-GGUF` both fail at model load: `Failed to start process
+'C:\Users\joshu\.cache\lemonade\bin\llamacpp\vulkan\llama-server.exe': An Application Control policy
+has blocked this file. (Error code: 4551)`. Measured provider census: `strixite` serves exactly the
+root model, `google`/`huggingface` are the human's cloud quota, `lemonade` is the blocked host — so
+this fleet currently has **no non-root local child slot**, and the guard below was built in-house per
+the model-hierarchy law rather than silently spending quota. Brief survives at `tmp/stall-guard-BRIEF.md`
+for re-dispatch when the Windows policy is fixed.
+
+**What shipped.** `tools/webgl/coord/stalled_lane_check.py` (report-only, 6 planted cases,
+`SELFTEST stalled_lane_check: 0 fail`): a hard rule that an in-flight row names `NEXT:`, and an age
+rule that only convicts rows that named a *command* — a `human word` lane never ages out, because a
+waiting room is not a stall. Its first real verdict convicted this lane's own row
+(`0 pass, 1 fail … no NEXT action`), which is the whole point of the instrument. Wired as
+`check_all` stage `coord-stalled-lanes`; protocol bumped to **v2.4** (§6); AGENTS.md gains the
+**turn law** (a turn ends in work reported, the human word named, or a running job named — never on a
+promise).
+
+**NEXT: run the authorized V-54 spotfin head-on film candidate** — `python3
+tools/webgl/pilot/fleet_turn2_film_run.py spotfin --prefix V54-spotfin` (serve.py :8091 and
+shot_server :8082 are up from this tree), then `tools/webgl/pilot/turn2_bake.py spotfin` into a
+gitignored candidate dir with `--no-provenance`, graded on the eye test above. Still owed by the
+human: the V-61 route word, the V-60 route word, the deploy word, and the release-tail account steps.

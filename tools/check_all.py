@@ -134,6 +134,10 @@ QUICK = [
     ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
+    # COORD-GATE-2 (protocol v2.4, INCIDENTS #17): an in-flight BOARD row must name its NEXT action, and a
+    # row that names a COMMAND must keep moving (a `human word` lane is exempt from age by construction).
+    # Convicts the defect handoff_check cannot see: a round that promised work and landed nothing.
+    ("coord-stalled-lanes", [PY, "tools/webgl/coord/stalled_lane_check.py", "--selftest"], 60),
     # INCIDENTS #14: no tool may draw verdict evidence with a silent font fallback again. Static scan of
     # tracked tools; the defect it guards cost a day of legible sign-off assets at exit code 0.
     ("font-guard", [PY, "tools/webgl/pilot/panel_font.py", "--guard"], 60),

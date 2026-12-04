@@ -234,3 +234,36 @@ the round-start list gains `git worktree list` as a real step rather than a hunc
 
 Nothing was lost. 1.4 GB came back. The lane names live on in the record as "attempted, empty", which
 is more than the directories were saying.
+## 2026-12-04 — a round ended twice on a stated intent, and the board could not tell a stall from a pause
+
+Slot A, head-on, the V-54/V-61 round. Twice in one evening the round **ended on a promise instead of
+an action**: the reply said "doing that now" and then handed control back. On a chat channel that is
+indistinguishable from finishing, which is exactly why it is not a personality defect but a missing
+record — nothing in the repo could answer "is this lane still moving?" without reading the transcript.
+
+Measured, not tasted. The board had exactly one in-flight row (`- [~][~A-opencode]`, the EYE ART
+re-look). It carried a full write-up of work already done and **no next action at all** — the round
+had nowhere to resume. `tools/webgl/coord/stalled_lane_check.py` (report-only, 6 planted cases,
+`SELFTEST stalled_lane_check: 0 fail`) convicts it on the first real run:
+`FAIL A-opencode | EYE ART RE-LOOK DONE … | no NEXT action`, `stalled-lane check: 0 pass, 1 fail
+(1 in flight, 0 advisory)`, exit 1.
+
+Silence has several causes and the record must say which, so the same round measured two of them.
+The child endpoint on z13 is dead: `lemonade/Qwen3.6-35B-A3B-GGUF` and `lemonade/Qwen3.8-27B-GGUF`
+both fail at model load with `Failed to start process
+'C:\Users\joshu\.cache\lemonade\bin\llamacpp\vulkan\llama-server.exe': An Application Control policy
+has blocked this file. (Error code: 4551)` — twice, identically, so the binary is the wall, not the
+task. That leaves no non-root **local** endpoint on this fleet (measured: `strixite` serves exactly
+the root model; `google` and `huggingface` are the human's cloud quota), which is why the guard was
+built in-house under the model-hierarchy law instead of silently spending that quota.
+
+**The gap is the rule, not the agent.** §5 tells a slot how to *reclaim* a lane whose child went
+silent; §6 tells it to write a handoff line when it finishes. Nothing required an in-flight lane to
+say what happens next, so a lane could be "in flight" forever while producing nothing. Three edits
+follow: §6 gains the `NEXT:` law, the protocol bumps to v2.4, and
+`coord-stalled-lanes` joins `check_all` so a promise cannot be committed as progress.
+
+Deliberately weaker: the *age* rule only convicts a row that named a **command**. A `NEXT:` naming a
+`human word` never ages out, because a lane waiting on a verdict is what a waiting room looks like,
+and an overnight gap is not evidence of anything. §6's existing rule is the one that catches a day
+that landed commits in silence; this one catches the day that promised work and landed nothing.

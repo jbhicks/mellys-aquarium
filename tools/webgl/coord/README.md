@@ -1,7 +1,9 @@
-# Multi-agent protocol v2.3 — 2026-12-02
+# Multi-agent protocol v2.4 — 2026-12-04
 (v2.2: Linux machine move + integration branch folded into `main` + live port map — INCIDENTS #8;
 v2.3: §6 handoff line is a merge gate — INCIDENTS #11. Claims on BOARD cover the whole
-repo, not just `tools/webgl/` — runtime/art/docs lanes claim there too.)
+repo, not just `tools/webgl/` — runtime/art/docs lanes claim there too;
+v2.4: §6 `NEXT:` law — an in-flight row must name its next action, gated by
+`stalled_lane_check.py` — INCIDENTS #17, 2026-12-04.)
 
 Every rule below is traceable to a dated entry in [INCIDENTS.md](INCIDENTS.md).
 When something here doesn't match reality, reality wins: log the incident, fix
@@ -131,6 +133,24 @@ a commit to a slot (subjects carry story ids, every commit has the same author),
 which is exactly why the journal is the gate. If you integrate a foreign batch
 that has no entry, write the `re: <slot>` line in your own journal — do not
 edit theirs.
+
+**An in-flight row must name its next action (v2.4, INCIDENTS #17).** A `- [~]` row that says
+`NEXT:` with a command is a lane that is running: it must keep moving, or it fails
+`stalled_lane_check.py`. A `NEXT:` naming the `human word` it waits for never ages out, because a lane
+blocked on a verdict is not a stalled lane. A row with no `NEXT:` at all fails on sight, with no time
+limit — that is how the round that "ended" twice on the phrase *doing that now* is told apart from a
+round that finished:
+
+```
+python tools/webgl/coord/stalled_lane_check.py --selftest   # 6 planted cases
+python tools/webgl/coord/stalled_lane_check.py              # the real board
+```
+
+Write the same rule into your own turn discipline, not just the board: a turn ends in one of three
+states — work done and reported, the human word it is waiting for named in words, or a running job
+named with the command that checks it. Never on a promise. The gate is per-lineage on purpose:
+another slot's row prints `ADVISORY` and can never redden your suite, because a `[~slot]` claim is a
+courtesy, not a lock.
 
 ## 7. Branch policy
 
