@@ -3,6 +3,51 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-03 execution round (orchestrator A duty, eye law shipped strict)
+
+**The strict halo rule is shipped, and it arrived with a new honest state.** `RING_BG_MAX = 0.00`
+(whole periocular halo on the fish) is the law of record, with the retired 0.50 kept as
+`RING_BG_LOOSE_REF` so the two rules stay comparable. Where the strict rule finds nothing it may judge
+it now prints `NO_LEGAL_SPOT` instead of a defect: the V-50 word was "ship 0.00, and it must not print
+a fake defect", and the naive output on a cleared fish was exactly that. Fleet line, measured on tracked
+bytes: `EYE-FLEET 21 species, 3 fail, 3 no-face, 1 law-gap, 6 out-of-range, 1 no-legal-spot`; art lane
+unchanged all day (garibaldi 0.094, mandarin 0.184, stripebelly fused band 0.365).
+
+**One human anchor broke the rule's premise.** Slot B's walk reported the real green chromis eye at
+`[210,132]`; measured, its halo is 0.000 (perfectly on the fish) and its band is 97.1 against a head of
+120.8 — a dark pupil on a **darker** patch, where the law asks for 163.1. Nothing in a ±40 px window
+passes (1504+ halo-legal positions, best arc 0.104). The retired loose rule "cleared" this species at
+`[166,28]`, 36% of its ring in open water, which the human calls the dorsal fin tip. So V-52A's
+replacement floor must accept a pupil darker than its surround, and a cleared verdict is not an anchor
+until a human names the pixel. `pilot/eye_anchor_neighbourhood.py` is the instrument, and it refuses to
+report until it has re-derived the published record.
+
+**Gates:** `check_all` quick tier **PASS 44 / FAIL 0 / N-A 0**, re-run after every step (44 stages since
+slot B wired `deploy-safety` and `beh01-activity`). `review_page --check` **PASS (82 cards, prose-guard
+0 uncovered)**, with all three open cards passing the plain-language and jargon audit (grades 3.4/3.7/3.9).
+
+**Open human verdicts (3), all on the hub:** **VERIFY-53** the four pale-head eye squares
+(<http://192.168.1.49:8094/verify.html>), **VERIFY-54** the no-face three: film / buy art / name the
+exclusion, and **VERIFY-55** three television looks slot B relayed. **V-50, V-51 and V-52 are signed**
+and cleared from the served page.
+
+**The build labels were wrong, in three places, and are corrected.** `dist/aquarium.zip` (13,534,813 B,
+md5 `b30e9f01…`) is build **47** content — its own `manifest`, `source/main.brs` and `mid_reef.png` hash
+to `2e8d599`, and a fresh `tools/package.py` from HEAD is byte-identical (`8f306fa9…`). It was never
+stale, and nothing needed re-staging; what was stale was the record calling it "the build 46 bytes".
+Real 46 = 13,523,064 B md5 `9b17e0f7…`. Slot B's 47 and ours differ in 52 files, none under
+`source/`/`components/`/`images/`/`manifest`, so the TV has run this repo's own gated 47 since the
+22:5x install. `.158` answers `0.25.47`; **nothing was deployed today**.
+
+**V-52C came back with its own premise broken:** there is no turn path to fix for two of the three.
+Cell 4 on those sheets is a cosine-squashed profile (28/22/21 px), no GLB exists for clown wrasse or
+pyramid butterfly, and the runtime already caps all three at 45° so the sliver never presents. Plan and
+acceptance commands: `pilot/V52C-turn-path-PLAN.md`.
+
+**In flight:** the rest of the V-50 word — whether green chromis's *other* four frames can be measured
+at all. **Coord:** four orphaned antigravity swarm worktrees (1.4 GB, 0 unique commits) removed,
+README §62 amended to cover sub-agent checkouts, `live/B` measured fully merged.
+
 ## Status snapshot — 2026-12-02 execution round (orchestrator A duty, round resumed)
 
 **The standing goal is running again.** It was paused on the human's word on 2026-12-01 and
