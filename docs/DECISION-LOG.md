@@ -7808,3 +7808,24 @@ measurement even before the human re-confirms it here.
 Cleanup in the same round: four orphaned antigravity swarm worktrees (1.4 GB, 0 unique commits, 0
 dirty files) were removed with the protocol's own command, `live/B` was measured fully merged, and
 README §62 was amended to cover sub-agent swarm checkouts. See `coord/INCIDENTS.md` 2026-12-03.
+
+## 2026-12-03 - V-50's follow-up answered: the strict rule cannot judge the green chromis in any frame
+
+The signed word was "ship 0.00, then check green_chromis's other frames before touching art". Checked,
+by measurement, no art touched. `pilot/eye_anchor_neighbourhood.py` gained `--cell` and `--sweep`
+(8/8 controls, two of them planted traps for this exact conclusion); the literal answer is
+`SWEEP green_chromis point 210,132 frames_with_full_law_pass=0 frames_with_halo_legal_pixels=5`.
+
+Scope kept honest: in cells 0-3 the fixed point measures core 148.9/150.9/155.1/146.7 against ring
+149.7/152.4/156.2/146.5, i.e. uniform flank, because the eye is not at that point once the fish turns.
+So the run does not prove the frames are unjudgeable, only that a fixed point judges none of them.
+Cell 4 does hold the eye, and there the rule fails on its own premise: within 14 px of the pupil
+**zero** pixels reach the demanded 163.0 (brightest 146.8 at `[216,126]`, a pale fleck beside the eye),
+while the pupil 63.7 sits in a band of 97.1 - the pupil is the dark thing, as anatomy requires.
+
+RULING: no art is at fault here, so no art is touched. The defect is the law's bright-band assumption,
+and the measured direction for the V-52A re-derivation is dark-pupil contrast against the local
+surround instead of absolute band brightness against the whole head. That changes what the gate judges,
+so it is an explicit human word, and it still needs the four V-53 human-verified anchors before any
+fleet verdict (E1). V-53's card now carries this evidence so the ask is made on the full picture. No
+threshold was lowered and no species was moved; `check_all` 44/0/0, hub audit green.

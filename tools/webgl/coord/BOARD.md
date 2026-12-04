@@ -723,3 +723,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   duplicated by accident. `/home/josh/aquarium-B` and `live/B` stay: B is fully merged (0 commits
   ahead) but the worktree costs 2.7 GB to re-bootstrap, so it is kept warm for the next wave.
   INCIDENTS 2026-12-03 + README §62 amended, because the rule only ever covered slot worktrees.
+- [x][~A-opencode] **V-50 FOLLOW-UP MEASURED: green_chromis has no frame the strict eye rule can judge.**
+  `pilot/eye_anchor_neighbourhood.py` now takes `--cell N` / `--sweep` (8/8 controls, 2 planted traps).
+  Literal: `SWEEP green_chromis point 210,132 frames_with_full_law_pass=0 frames_with_halo_legal_pixels=5`.
+  Cells 0-3 put the fixed point on flank (core ~= ring, 146-156), so this says nothing about judging
+  *their* eyes - the eye moves when the fish turns; cell 4 does hold the eye, and there 0 pixels within
+  14 px reach the demanded 163.0 (best 146.8 at `[216,126]`) while pupil 63.7 sits in a band of 97.1.
+  **No art touched, no threshold changed.** Direction for V-52A is dark-pupil-vs-surround, which is a
+  what-the-gate-judges change = human word, and it needs the V-53 anchors first (E1). Slot B: the
+  `[210,132]` nomination you relayed is corroborated by measurement - it is a real eye and the rule is
+  the thing that cannot see it.

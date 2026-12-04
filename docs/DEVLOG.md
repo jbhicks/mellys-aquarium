@@ -2562,3 +2562,54 @@ The general lesson is the same one the deploy guard was born from: a version LAB
 identity. 0.25.47 existed in two trees that night, and the only thing that tells them apart is a
 hash of the archive members. `--confirm-build` was not enough, because both sides could say 47 in
 good faith.
+
+## 18au. The green chromis has no frame the strict rule can judge, and the rule is why
+
+The second half of the V-50 word was "check the green chromis's other frames before you touch any
+art". Answered by measurement, on the judged bytes, with the answer kept inside what was measured.
+
+`pilot/eye_anchor_neighbourhood.py` grew `--cell N` and `--sweep`, so every frame of a sheet is
+reported at one nominated point: that frame's own head luma, the band the law demands from it, the
+full-law ladder at the point, and the window's halo-legal coverage and pass count. Attestation-first
+carries over - the judged cell's derived head luma must equal the published record or the run
+hard-errors - and four controls came with it (8/8), two of which are traps planted against my own
+summary: a flat body patch is halo-legal everywhere and passes the law nowhere, and a two-pupil
+frame has to read as a real pass.
+
+The literal, from `--sweep green_chromis --point 210,132`:
+
+```
+SWEEP green_chromis point 210,132 frames_with_full_law_pass=0 frames_with_halo_legal_pixels=5
+```
+
+| frame | head luma | band demanded | ring at the point | core | window passes |
+|---|---|---|---|---|---|
+| cell 0 | 132.1 | 178.3 | 149.7 | 148.9 | 0 |
+| cell 1 | 133.1 | 179.7 | 152.4 | 150.9 | 0 |
+| cell 2 | 130.7 | 176.4 | 156.2 | 155.1 | 0 |
+| cell 3 | 124.3 | 167.8 | 146.5 | 146.7 | 0 |
+| cell 4 (judged) | 120.8 | 163.0 | 97.1 | 63.7 | 0 |
+
+Read the last two columns of cells 0-3 and the honest limit of this run appears: core and ring agree
+to within a luma point, which is what a uniform flank reads like. The fixed point is *not* the eye in
+those frames - the eye moves when the fish turns - so this sweep says nothing about whether those
+frames could judge an eye. What it does establish is narrower and still useful: no frame of this sheet
+passes at a fixed point, and only the head-on frame contains the eye the human named.
+
+The head-on frame is where the rule itself breaks, and I measured the neighbourhood rather than
+trusting the render. Within 14 pixels of that pupil, **zero pixels** reach the demanded 163.0; the
+brightest is 146.8 at `[216,126]`, which zooms as a pale fleck *beside* the eye, not an annulus around
+it. Meanwhile the pupil reads 63.7 against a periocular band of 97.1 - the ring is 33.4 brighter than
+the pupil, which is exactly what an eye is. The law asks for the band to be 35% brighter than the
+*head*, so it wants a glowing ring on a pale fish, and a real eye is a dark dot on a paler face.
+
+So the V-52A re-derivation has its direction from evidence, not from taste: the feature is dark-pupil
+contrast against the local surround, not absolute band brightness against the whole head. That is a
+change to what the gate judges, so it is a human word and not mine, and it will need the four pale-head
+anchors (V-53) before any fleet verdict from it - the E1 law does not bend because the diagnosis is
+convincing.
+
+One naming fix along the way: the sweep field was `frames_with_strict_legal_anchors`, which invited
+reading 5/5 as "five frames with candidate eyes". It is a coverage count - plain interior body is
+halo-legal by definition - so it is now `frames_with_halo_legal_pixels` and the doc says so. The child
+run that built the feature led with the over-reach; its own control (f) is the trap that catches it.

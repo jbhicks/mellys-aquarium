@@ -30,9 +30,31 @@ Usage:
 Writes tools/webgl/shots/EYE-ANCHOR/anchor_neighbourhood.txt and .png (one panel per anchor:
 the judged cell NEAREST-upscaled and integer-zoomed, RED circle = the nominated point, BLUE circle
 = the published near_legal spot, WHITE cross = darkest in-window pixel, caption carries the numbers).
+
+FRAME MODES (V-50 follow-up, 2026-12-03: "ship 0.00, check green_chromis other frames before
+touching art"). The judged head-on cell is one frame of the 5-cell turn2 arc; whether the strict
+law can measure the eye may be a per-frame fact, so the same nominated point can be scored on one
+explicit frame or on every frame of the sheet:
+  ... --species green_chromis --point 210,132 --cell 0     # one frame (0..4), no SWEEP line
+  ... --species green_chromis --point 210,132 --sweep      # all 5 frames + machine-readable answer
+Each frame block reports: head mean luma DERIVED FROM THAT FRAME (the law's own formula,
+measure_cell's L[M].mean()), the law's band demand (RING_HEAD_MIN x that head), the full-law score
+at the nominated point (radius ladder), the halo-legal count (coverage, see the SWEEP note) and full-law PASS count in the
+window, and the window's best arc. --sweep ENDS with exactly one machine-readable line:
+  SWEEP <stem> point X,Y frames_with_full_law_pass=N frames_with_halo_legal_pixels=M
+counted straight from the per-frame window fields printed above it: a frame counts toward
+full_law_pass iff its window held >= 1 full-law PASS spot, and toward halo_legal_pixels iff its
+window held >= 1 spot with bg_in_ring <= RING_BG_MAX. READ THAT SECOND COUNT CAREFULLY: it is a
+coverage measure, not a tally of candidate eyes - plain interior body is halo-legal by definition,
+which is exactly what control (f) plants and names. The literal is the answer - no interpretation
+between the numbers and the verdict. Attestation-first still governs: the published record is
+replayed BEFORE any frame is measured, and the judged cell's derived head luma must match the
+record or the run hard-errors. Writes <stem>_cell<N> or <stem>_sweep .txt/.png in the same
+EYE-ANCHOR dir (one panel per frame; RED = nominated point, WHITE cross = darkest in-window pixel).
 """
 import argparse
 import copy
+import json
 import os
 import sys
 import time
@@ -67,10 +89,15 @@ evaa = _load('evaa', 'eye_verdict_at_anchor.py')
 
 
 # ----------------------------------------------------------------------------- measurement core
-def at(L, M, cy, cx, r, Hm):
-    """Full law + bg_in_ring at one anchor, all from the probe's own helpers."""
+def at(L, M, cy, cx, r, Hm, rf=None):
+    """Full law + bg_in_ring at one anchor, all from the probe's own helpers.
+
+    `rf` may be a ring_fill_map(M, r) already computed (window_scan reuses one map for the whole
+    window - identical bytes, just not recomputed ~1600 times)."""
     d = evaa.full_law(L, M, cy, cx, r, Hm)
-    d['bg'] = round(max(0.0, 1.0 - float(erp.ring_fill_map(M, r)[cy, cx])), 3)
+    if rf is None:
+        rf = erp.ring_fill_map(M, r)
+    d['bg'] = round(max(0.0, 1.0 - float(rf[cy, cx])), 3)
     d['pos'] = [int(cx), int(cy)]
     d['r'] = int(r)
     return d
@@ -165,11 +192,12 @@ def window_scan(L, M, Hm, x, y, r=4, stride=2):
     """How many spots in the neighbourhood the shipped law itself would call legal/PASS."""
     y0, y1 = max(r, y - SCAN_HALF), min(L.shape[0] - r, y + SCAN_HALF)
     x0, x1 = max(r, x - SCAN_HALF), min(L.shape[1] - r, x + SCAN_HALF)
+    rf = erp.ring_fill_map(M, r)           # one map for the whole window (same values as per-point)
     strict = passes = 0
     best = None
     for cy in range(y0, y1, stride):
         for cx in range(x0, x1, stride):
-            d = at(L, M, cy, cx, r, Hm)
+            d = at(L, M, cy, cx, r, Hm, rf)
             if d['bg'] <= erp.RING_BG_MAX:
                 strict += 1
             if d['verdict'] == 'PASS':
@@ -193,6 +221,89 @@ def measure_anchor(snap, key, x, y, radii, label=None):
             'near_legal': nl, 'class': rec.get('class'),
             'darkest': darkest_in_window(L, M, x, y),
             'scan': window_scan(L, M, Hm, x, y, r=rows[len(rows) // 2]['r'])}
+
+
+# ------------------------------------------------------------------------ frame (cell) measurement
+# V-50 follow-up: the same nominated point scored on one explicit frame (--cell N) or on every
+# frame of the sheet (--sweep). Every quantity still comes from the probe's own helpers and its own
+# formulas; only the SOURCE cell changes, and Hm is re-derived per frame exactly as measure_cell
+# derives head_mean_luma (float(L[M].mean())).
+def sweep_stem(sheet):
+    """The fleet stem of a sheet filename, built the way _fleet_measure does it: 'turn2_' prefix and
+    '.png' suffix off, then the side letter. 'turn2_green_chromis_r.png' -> 'green_chromis'."""
+    s = os.path.basename(sheet)
+    if s.startswith('turn2_'):
+        s = s[len('turn2_'):]
+    if s.endswith('.png'):
+        s = s[:-len('.png')]
+    if s.endswith('_r') or s.endswith('_l'):
+        s = s[:-len('_r')]
+    return s
+
+
+def frame_stats(L, M, x, y, radii):
+    """Everything a frame block reports, from the frame's own arrays (measurement space)."""
+    if not M.any():
+        return {'empty': True, 'rows': [],
+                'scan': {'window': [0, 0, 0, 0], 'r': 0, 'strict': 0, 'passes': 0, 'best': None},
+                'darkest': []}
+    Hm = float(L[M].mean())                    # measure_cell's own head_mean_luma formula
+    box = content_box(M)
+    r_scan = radii[len(radii) // 2]            # same ladder-midpoint convention as measure_anchor
+    return {'empty': False, 'Hm': Hm, 'box': box,
+            'inside': bool(box[0] <= x <= box[2] and box[1] <= y <= box[3]),
+            'rows': [at(L, M, y, x, r, Hm) for r in radii],
+            'darkest': darkest_in_window(L, M, x, y),
+            'scan': window_scan(L, M, Hm, x, y, r=r_scan)}
+
+
+def frame_text(fr, stem, rec, n, x, y):
+    """The per-frame report block, line formats shared with anchor_text so modes can be read
+    side by side."""
+    judged = (n == rec.get('head_on_cell'))
+    if fr['empty']:
+        return ['', 'FRAME %s cell %d%s  %s  EMPTY CELL - no opaque pixel, nothing to measure; '
+                'counts 0' % (stem, n, ' (the judged head-on cell)' if judged else '',
+                              rec['sheet'])]
+    out = ['', 'FRAME %s cell %d%s  %s  point [%d,%d]  nominated point %s content box'
+           % (stem, n, ' (the judged head-on cell)' if judged else '', rec['sheet'], x, y,
+              'inside' if fr.get('inside') else 'OUTSIDE')]
+    head = '  head mean luma %.1f (derived from this frame)' % fr['Hm']
+    if judged and fr.get('hm_faithful'):
+        head += ', matches the published record'
+    r_rep = [d for d in fr['rows'] if d['r'] == 4] or fr['rows']
+    out.append(head + '   law band needed at r%d: >= %.1f (RING_HEAD_MIN %.2f x head)'
+               % (r_rep[0]['r'], erp.RING_HEAD_MIN * fr['Hm'], erp.RING_HEAD_MIN))
+    if not fr['inside']:
+        out.append('  WARNING: the nominated point falls OUTSIDE this frame\'s content box '
+                   'x %d-%d y %d-%d - the numbers below measure background, not flesh'
+                   % (fr['box'][0], fr['box'][2], fr['box'][1], fr['box'][3]))
+    for d in fr['rows']:
+        out.append('  r=%d  core %6.1f  ring %6.1f  bg_in_ring %.3f  arc %.3f  segs %d  '
+                   'thr %5.1f  verdict %s' % (d['r'], d['core'], d['ring'], d['bg'], d['arc'],
+                                              d['n_segments'], d['thr'], d['verdict']))
+    for dk in fr['darkest'][:1]:
+        out.append('  darkest opaque pixel within +/-%d px: [%d,%d] luma %.1f'
+                   % (dk['half'], dk['pos'][0], dk['pos'][1], dk['luma']))
+    s = fr['scan']
+    out.append('  window x%d-%d y%d-%d at r=%d (every %dnd px): %d halo-legal (bg<=%.2f), '
+               '%d full-law PASS' % (s['window'][0], s['window'][1], s['window'][2],
+                                     s['window'][3], s['r'], 2, s['strict'], erp.RING_BG_MAX,
+                                     s['passes']))
+    b = s['best']
+    if b:
+        out.append('  best arc in window: %.3f at [%d,%d] (bg %.3f, segs %d, verdict %s)'
+                   % (b['arc'], b['pos'][0], b['pos'][1], b['bg'], b['n_segments'], b['verdict']))
+    return out
+
+
+def sweep_line(stem, x, y, frames):
+    """THE machine-readable answer of --sweep, one literal line, counted directly from the
+    per-frame window fields printed above it (never from prose)."""
+    return ('SWEEP %s point %d,%d frames_with_full_law_pass=%d frames_with_halo_legal_pixels=%d'
+            % (stem, x, y,
+               sum(1 for f in frames if f['scan']['passes'] > 0),
+               sum(1 for f in frames if f['scan']['strict'] > 0)))
 
 
 # ----------------------------------------------------------------------------- report text
@@ -233,7 +344,7 @@ def anchor_text(a):
                    % (dk['half'], dk['pos'][0], dk['pos'][1], dk['luma'],
                       erp.CORE_HEAD_MAX * a['Hm']))
     s = a['scan']
-    out.append('  window x%d-%d y%d-%d at r=%d (every %dnd px): %d strict-legal (bg<=%.2f), '
+    out.append('  window x%d-%d y%d-%d at r=%d (every %dnd px): %d halo-legal (bg<=%.2f), '
                '%d full-law PASS' % (s['window'][0], s['window'][1], s['window'][2],
                                      s['window'][3], s['r'], 2, s['strict'], erp.RING_BG_MAX,
                                      s['passes']))
@@ -269,6 +380,20 @@ def _zoom_and_crop(cell, pts):
     return bg, (cx0, cy0), z
 
 
+def _target(d, x, y, rr, col):
+    """The marker the law quotes: circle at the measured disc radius + crosshair on the point."""
+    d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col, width=3)
+    d.line([(x - 14, y), (x + 14, y)], fill=col, width=2)
+    d.line([(x, y - 14), (x, y + 14)], fill=col, width=2)
+
+
+def _cross(d, x, y, col=(240, 240, 240)):
+    """The white x: exact point + ring."""
+    d.line([(x - 8, y - 8), (x + 8, y + 8)], fill=col, width=2)
+    d.line([(x - 8, y + 8), (x + 8, y - 8)], fill=col, width=2)
+    d.ellipse([x - 4, y - 4, x + 4, y + 4], outline=col)
+
+
 def panel(a):
     """One evidence panel: zoomed neighbourhood of the judged cell + caption lines with numbers."""
     pts = [(a['x'], a['y'])]
@@ -284,10 +409,7 @@ def panel(a):
 
     def circ(pos, r6, col):
         x, y = t(pos[0], pos[1])
-        rr = max(5.0, r6 / float(erp.UP) * z)
-        d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col, width=3)
-        d.line([(x - 14, y), (x + 14, y)], fill=col, width=2)
-        d.line([(x, y - 14), (x, y + 14)], fill=col, width=2)
+        _target(d, x, y, max(5.0, r6 / float(erp.UP) * z), col)
 
     if a['near_legal']:
         circ(a['near_legal']['pos'], a['near_legal']['r'], (80, 160, 255))     # BLUE
@@ -295,9 +417,7 @@ def panel(a):
     circ([a['x'], a['y']], r_main, (255, 60, 60))                              # RED
     for dk in a['darkest']:                                                    # WHITE cross
         x, y = t(dk['pos'][0], dk['pos'][1])
-        d.line([(x - 8, y - 8), (x + 8, y + 8)], fill=(240, 240, 240), width=2)
-        d.line([(x - 8, y + 8), (x + 8, y - 8)], fill=(240, 240, 240), width=2)
-        d.ellipse([x - 4, y - 4, x + 4, y + 4], outline=(240, 240, 240))
+        _cross(d, x, y)
     head = panel_font.load(panel_font.SANS_BOLD, 17, 'panel heading')
     body = panel_font.load(panel_font.SANS, 15, 'panel body')
     mono = panel_font.load(panel_font.MONO, 14, 'panel numbers')
@@ -320,22 +440,48 @@ def panel(a):
     return im, cap
 
 
-def render_png(snap, anchors, path):
-    title_f = panel_font.load(panel_font.SANS_BOLD, 19, 'title')
-    body_f = panel_font.load(panel_font.SANS, 15, 'header body')
-    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
-    hdr = [(title_f, 'WHAT THE STRICT EYE LAW SEES AROUND THE HUMAN-ANCHORED SPOT',
-            (255, 226, 120)),
-           (body_f, law_header(snap)[0], (205, 216, 228)),
-           (body_f, 'Snapshot %s (law agreement enforced at load).' % law_header(snap)[1]
-            .split('source snapshot: ')[1], (140, 152, 166)),
-           (body_f, 'NEAREST samples at the zoom shown - what the law scores. RED = the nominated '
-                    'eye. BLUE = the published near_legal spot.', (90, 255, 140)),
-           (body_f, 'WHITE x = darkest opaque pixel near the anchor. Crosses mark exact measured '
-                    'points; circles the measured disc radius.', (210, 218, 226))]
-    panels = [panel(a) for a in anchors]
-    all_text = hdr + [ln for _, cap in panels for ln in cap]
-    widest_txt = max(probe.textlength(t, font=f) for f, t, _ in all_text)
+def frame_panel(fr, stem, rec, n, cell, x, y):
+    """One frame-mode evidence panel (the existing marker convention, minus the BLUE ring, which
+    is a judged-cell record and would lie on the other frames): RED circle+crosshair = the nominated
+    point, WHITE x = darkest in-window pixel; the caption carries the numbers of THIS frame."""
+    pts = [[x, y]] + [d['pos'] for d in fr['darkest']]
+    im, (ox, oy), z = _zoom_and_crop(cell, pts)
+    d = ImageDraw.Draw(im)
+
+    def t(px, py):
+        return ((px / float(erp.UP) - ox) * z, (py / float(erp.UP) - oy) * z)
+
+    r_rep = [row for row in fr['rows'] if row['r'] == 4] or fr['rows']
+    tx, ty = t(x, y)
+    _target(d, tx, ty, max(5.0, r_rep[0]['r'] / float(erp.UP) * z), (255, 60, 60))   # RED
+    for dk in fr['darkest']:                                                         # WHITE cross
+        cx, cy = t(dk['pos'][0], dk['pos'][1])
+        _cross(d, cx, cy)
+    head = panel_font.load(panel_font.SANS_BOLD, 17, 'panel heading')
+    mono = panel_font.load(panel_font.MONO, 14, 'panel numbers')
+    d4 = r_rep[0]
+    s = fr['scan']
+    cap = [(head, '%s  cell %d  [%d,%d]%s' % (stem, n, x, y,
+                                              '  JUDGED HEAD-ON' if n == rec.get('head_on_cell')
+                                              else ''), (235, 240, 245)),
+           (mono, 'head %.1f  band needed %.1f  RED r%d: core %.1f  ring %.1f  bg_in_ring %.3f  '
+            'arc %.3f  %s' % (fr['Hm'], erp.RING_HEAD_MIN * fr['Hm'], d4['r'], d4['core'],
+                              d4['ring'], d4['bg'], d4['arc'], d4['verdict']), (255, 150, 140)),
+           (mono, 'window r%d: %d halo-legal (bg<=%.2f)  %d full-law PASS  best arc %.3f'
+            % (s['r'], s['strict'], erp.RING_BG_MAX, s['passes'],
+               s['best']['arc'] if s['best'] else -1.0), (210, 218, 226))]
+    if not fr['inside']:
+        cap.append((mono, 'WARNING: point [%d,%d] is OUTSIDE this frame\'s content box' % (x, y),
+                    (255, 90, 90)))
+    return im, cap
+
+
+def render_sheet(hdr, panels, path, who):
+    """Shared layout: header block, then per panel a caption + image. Captions are drawn with the
+    panel_font resolver only - never the fontless default."""
+    title_probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    all_text = list(hdr) + [ln for _, cap in panels for ln in cap]
+    widest_txt = max(title_probe.textlength(t, font=f) for f, t, _ in all_text)
     widest_img = max(im.width for im, _ in panels)
     MARG, LEAD, IMG_PAD, PANEL_GAP = 16, 6, 10, 26
     w = int(max(widest_img, widest_txt) + 2 * MARG)
@@ -356,12 +502,50 @@ def render_png(snap, anchors, path):
         y += IMG_PAD
         sheet.paste(im, (MARG, int(y)))
         y += im.height + PANEL_GAP
-    over = [t[:42] for f, t, _ in all_text if probe.textlength(t, font=f) + MARG > sheet.width]
+    over = [t[:42] for f, t, _ in all_text
+            if title_probe.textlength(t, font=f) + MARG > sheet.width]
     if over:
-        raise SystemExit('anchor_neighbourhood: %d caption line(s) wider than the %d px canvas, '
-                         'e.g. %r' % (len(over), sheet.width, over[0]))
+        raise SystemExit('%s: %d caption line(s) wider than the %d px canvas, e.g. %r'
+                         % (who, len(over), sheet.width, over[0]))
     sheet.save(path)
     return path
+
+
+def render_png(snap, anchors, path):
+    hdr = render_png_hdr(snap)
+    return render_sheet(hdr, [panel(a) for a in anchors], path, 'anchor_neighbourhood')
+
+
+def render_png_hdr(snap):
+    title_f = panel_font.load(panel_font.SANS_BOLD, 19, 'title')
+    body_f = panel_font.load(panel_font.SANS, 15, 'header body')
+    return [(title_f, 'WHAT THE STRICT EYE LAW SEES AROUND THE HUMAN-ANCHORED SPOT',
+             (255, 226, 120)),
+            (body_f, law_header(snap)[0], (205, 216, 228)),
+            (body_f, 'Snapshot %s (law agreement enforced at load).' % law_header(snap)[1]
+             .split('source snapshot: ')[1], (140, 152, 166)),
+            (body_f, 'NEAREST samples at the zoom shown - what the law scores. RED = the nominated '
+                     'eye. BLUE = the published near_legal spot.', (90, 255, 140)),
+            (body_f, 'WHITE x = darkest opaque pixel near the anchor. Crosses mark exact measured '
+                     'points; circles the measured disc radius.', (210, 218, 226))]
+
+
+def render_frame_png(snap, panels, path, x, y, sweep):
+    title_f = panel_font.load(panel_font.SANS_BOLD, 19, 'title')
+    body_f = panel_font.load(panel_font.SANS, 15, 'header body')
+    hdr = [(title_f, 'WHAT THE STRICT EYE LAW SEES AT THE HUMAN-ANCHORED SPOT, FRAME BY FRAME',
+            (255, 226, 120)),
+           (body_f, law_header(snap)[0], (205, 216, 228)),
+           (body_f, 'Snapshot %s (law agreement enforced at load; judged-cell head luma re-derive '
+                    'checked against the record).'
+            % law_header(snap)[1].split('source snapshot: ')[1], (140, 152, 166)),
+           (body_f, '%s  |  nominated point [%d,%d] in EVERY frame. RED circle+cross = that point, '
+                    'WHITE x = darkest opaque pixel nearby.'
+            % ('SWEEP - all %d frames of the sheet' % erp.CELLS if sweep else 'SINGLE FRAME', x, y),
+            (90, 255, 140)),
+           (body_f, 'NEAREST samples at the zoom shown - exactly what the law scores. Head luma is '
+                    're-derived per frame by the law\'s own formula.', (210, 218, 226))]
+    return render_sheet(hdr, panels, path, 'frame panel')
 
 
 # ----------------------------------------------------------------------------- drivers
@@ -395,6 +579,66 @@ def run(anchors_spec, radii):
     print('\nwrote %s\nwrote %s' % (txt, png))
 
 
+def run_frames(snap, anchors_spec, radii, cell, sweep):
+    """--cell N / --sweep: score the nominated point per frame, attestation-first. Attest() first
+    (hard-errors on any divergence from the published record), then for the judged cell the frame
+    mode re-derives the head luma with the law's own formula and refuses to report if it diverges
+    from the record. One txt+png per species; --sweep ends with the SWEEP literal."""
+    mode = 'SWEEP, every frame of the sheet' if sweep else 'CELL %d, single frame' % cell
+    lines = ['EYE ANCHOR NEIGHBOURHOOD - report only (gates nothing; frame mode: %s; measures %s)'
+             % (mode, time.strftime('%Y-%m-%d %H:%M'))]
+    lines += law_header(snap)
+    lines.append('')
+    lines.append('ATTESTATION FIRST - the replay must match the published record or this file '
+                 'refuses to report:')
+    print('\n'.join(lines))
+    sys.stdout.flush()
+    for spec in anchors_spec:
+        key = resolve_key(snap['species'], spec['species'])
+        att = attest(snap, key)
+        lines += att
+        print('\n'.join(att))
+        sys.stdout.flush()
+        rec = snap['species'][key]
+        stem = sweep_stem(rec['sheet'])
+        x, y = int(spec['point'][0]), int(spec['point'][1])
+        cells = erp.split_cells(os.path.join(FISH, rec['sheet']))
+        ns = list(range(erp.CELLS)) if sweep else [cell]
+        frames, panels = [], []
+        for n in ns:
+            sys.stderr.write('measuring %s cell %d ...\n' % (stem, n))
+            sys.stderr.flush()
+            L, M = evaa.arrays(cells[n])
+            fr = frame_stats(L, M, x, y, radii)
+            if n == rec.get('head_on_cell') and not fr['empty']:
+                want = rec['measure']['head_mean_luma']
+                if round(fr['Hm'], 1) != want:
+                    raise SystemExit('ATTEST %s cell %d: head luma derives to %.1f but the '
+                                     'published record says %.1f - the replay does not reproduce '
+                                     'the record it cites; nothing here is evidence'
+                                     % (key, n, fr['Hm'], want))
+                fr['hm_faithful'] = True
+            frames.append(fr)
+            block = frame_text(fr, stem, rec, n, x, y)
+            lines += block
+            print('\n'.join(block))
+            sys.stdout.flush()
+            if not fr['empty']:
+                panels.append(frame_panel(fr, stem, rec, n, cells[n], x, y))
+        if sweep:
+            tail = ['', 'ANSWER - machine-readable, counted straight from the window lines above:',
+                    sweep_line(stem, x, y, frames)]
+            lines += tail
+            print('\n'.join(tail))
+        os.makedirs(OUT_DIR, exist_ok=True)
+        tag = '%s_sweep' % stem if sweep else '%s_cell%d' % (stem, cell)
+        txt = os.path.join(OUT_DIR, tag + '.txt')
+        with open(txt, 'w') as fh:
+            fh.write('\n'.join(lines) + '\n')
+        png = render_frame_png(snap, panels, os.path.join(OUT_DIR, tag + '.png'), x, y, sweep)
+        print('\nwrote %s\nwrote %s' % (txt, png))
+
+
 # ----------------------------------------------------------------------------- selftest
 def _synth(bright_band):
     """64x64 fully-opaque measured-space arrays: dark pupil at [32,32]; with `bright_band` also a
@@ -406,6 +650,20 @@ def _synth(bright_band):
     L[cheb <= 4] = 15.0
     M = np.ones((64, 64), bool)
     return L, M
+
+
+def _synth_two():
+    """64x64 fully-opaque measured space with TWO planted dark pupils (cx 20 and 44, cy 32,
+    half-size 6) each inside a bright annulus (Chebyshev 7..10): the silhouette the L2 eye-row law
+    needs (two dark clusters split by bright gap columns) at the radii frame_stats actually scans.
+    evaa.full_law must read a real PASS at a pupil centre across the ladder."""
+    yy, xx = np.mgrid[:64, :64]
+    L = np.full((64, 64), 120.0)
+    for cx in (20, 44):
+        cheb = np.maximum(np.abs(yy - 32), np.abs(xx - cx))
+        L[(cheb >= 7) & (cheb <= 10)] = 235.0
+        L[cheb <= 6] = 15.0
+    return L, np.ones((64, 64), bool)
 
 
 def run_selftest():
@@ -462,8 +720,51 @@ def run_selftest():
                 % (bad[0], bad[1], box[0], box[2], box[1], box[3],
                    'refused with a named fix' if named else 'refused without naming the fix'))
 
+    # (e) the FRAME machinery (frame_stats -> the same at()/window_scan the sweep runs) can see a
+    # good planted eye: full law PASS at the point AND at least one PASS in the window. Without
+    # this the sweep's zero columns would be unfalsifiable.
+    L, M = _synth_two()
+    fe = frame_stats(L, M, 20, 32, RADII)
+    r4e = [d for d in fe['rows'] if d['r'] == 4][0]
+    cond = (fe['inside'] and r4e['verdict'] == 'PASS' and fe['scan']['passes'] >= 1
+            and fe['scan']['strict'] >= 1)
+    control('e planted two-pupil frame reads a real PASS', cond,
+            'planted r4 verdict %s (core %.1f ring %.1f arc %.3f segs %d); window %d full-law '
+            'PASS, %d halo-legal' % (r4e['verdict'], r4e['core'], r4e['ring'], r4e['arc'],
+                                       r4e['n_segments'], fe['scan']['passes'],
+                                       fe['scan']['strict']))
+
+    # (f) the flat dark patch (the green_chromis signature) through the SAME frame machinery:
+    # halo-legal anchors are plentiful (interior body keeps its whole halo on the fish) yet
+    # NOTHING passes the full law - a non-empty strict count is never a measurability answer alone.
+    L, M = _synth(False)
+    ff = frame_stats(L, M, 32, 32, RADII)
+    r4f = [d for d in ff['rows'] if d['r'] == 4][0]
+    cond = (ff['scan']['passes'] == 0 and ff['scan']['strict'] >= 1
+            and r4f['bg'] == 0.000 and r4f['arc'] == 0.000)
+    control('f flat patch: halo-legal yet 0 full-law PASS', cond,
+            'planted r4 bg %.3f arc %.3f; window %d halo-legal, %d full-law PASS'
+            % (r4f['bg'], r4f['arc'], ff['scan']['strict'], ff['scan']['passes']))
+
+    # (g) the --sweep answer is an EXACT literal off the two planted frames - aggregation AND
+    # format; a drifted field name or count would break every downstream grep.
+    got = sweep_line('planted', 20, 32, [fe, ff])
+    want_g = ('SWEEP planted point 20,32 frames_with_full_law_pass=1 '
+              'frames_with_halo_legal_pixels=2')
+    control('g SWEEP line is the exact literal', got == want_g,
+            'planted frames -> %r' % got if got == want_g else 'got %r, expected %r'
+            % (got, want_g))
+
+    # (h) frame mode's per-frame head-luma formula (L[M].mean(), measure_cell's own) reproduces
+    # the published record on the judged cell - the line that ties every sweep block to the law.
+    rec, _cell, L, M = load_anchor_frames(snap, key)
+    derived = round(float(L[M].mean()), 1)
+    want_hm = rec['measure']['head_mean_luma']
+    control('h judged-cell head luma re-derives to the record', derived == want_hm,
+            '%s derived %.1f vs record %.1f' % (key, derived, want_hm))
+
     n = sum(results)
-    ok = n == len(results) == 4
+    ok = n == len(results) == 8
     print('%s SELFTEST %s (%d/%d controls)'
           % ('ANCHOR-NEIGHBOURHOOD', 'PASS' if ok else 'FAIL', n, len(results)))
     return 0 if ok else 1
@@ -480,17 +781,35 @@ def main():
     ap.add_argument('--anchors', metavar='PATH',
                     help='JSON list of {"species": "...", "point": [x, y], "label": "..."} to '
                          'measure a batch of human answers in one sitting')
+    ap.add_argument('--cell', type=int, metavar='N',
+                    help='frame mode: measure one explicit frame of the sheet (cell 0..%d; %d is '
+                         'the judged head-on cell). Needs --species STEM --point X,Y'
+                         % (erp.CELLS - 1, erp.CELLS - 1))
+    ap.add_argument('--sweep', action='store_true',
+                    help='frame mode: measure every frame of the sheet; output ends with the '
+                         'literal SWEEP line. Needs --species STEM --point X,Y')
     ap.add_argument('--selftest', action='store_true',
-                    help='run the four planted controls; exit 0 iff all pass')
+                    help='run the eight planted controls; exit 0 iff all pass')
     A = ap.parse_args()
     if A.selftest:
         sys.exit(run_selftest())
+    if A.cell is not None and A.sweep:
+        ap.error('choose --cell N or --sweep, not both')
+    if A.cell is not None and not 0 <= A.cell < erp.CELLS:
+        ap.error('--cell must be a frame index 0..%d (the %d-cell turn2 sheet)'
+                 % (erp.CELLS - 1, erp.CELLS))
     specs = []
     if A.anchors:
         specs += json.load(open(A.anchors))
     if A.species and A.point:
         x, y = (int(v) for v in A.point.split(','))
         specs.append({'species': A.species, 'point': [x, y]})
+    if A.cell is not None or A.sweep:
+        if not specs:
+            ap.error('frame modes need --species STEM --point X,Y')
+        radii = (A.radius,) if A.radius else RADII
+        run_frames(erp.load_fleet(), specs, radii, A.cell, A.sweep)
+        return
     if not specs:
         ap.error('nothing to do: pass --species STEM --point X,Y and/or --anchors PATH '
                  '(see --selftest for the controls)')
