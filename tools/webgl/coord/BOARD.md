@@ -335,12 +335,18 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       (401 for `rokudev` basic auth AND `POST /cgi-bin/login`), so a device screenshot is a
       credential decision, not a bug. Report-only: E6 in `tools/sim/environment_laws.py` stays the
       blocking guard, and it independently measures the same 16.00 on the shipped bytes.
-- [ ] **V-51 SUPERSEDES THE BUILD-47 DEPLOY TICKET: 47 IS ALREADY ON THE DEVICE, UNWORDLED (A duty
+- [x] **V-51 SUPERSEDES THE BUILD-47 DEPLOY TICKET: 47 IS ALREADY ON THE DEVICE, UNWORDLED (A duty
       raised it, INCIDENTS #15).** Slot B deployed 47 at 22:50 and journalled it; A's 22:5x install of
       build 46 (`b30e9f01…`) is not what is running. Device measured 0.25.47 with 2703 s uptime. The
       human chooses: accept 47, roll back to the 46 bytes, or hold. Also fix regardless of the answer:
       `dist/aquarium.zip` in this shared tree holds stale build-46 bytes, so a deploy must re-package
       first and read the md5 back from the device. Store margin at 47: 285.7 KiB, above the 200 KiB floor.
+      **CLOSED 2026-12-04 (A duty) - this row was stale bookkeeping, now reconciled with the record.** The
+      human word landed 2026-12-03: verdict A, accept 47 as covered by the 46 word (APPROVALS row 60, hub
+      badge SIGNED). Both "fix regardless" premises were then measured false: `b30e9f01…` was NOT build-46
+      bytes (every runtime file matches `2e8d599`), and `dist/aquarium.zip` is current build-47 content - a
+      fresh `tools/package.py` from HEAD reproduces it byte-identically (`8f306fa9…`), so no re-stage was
+      ever owed. Kept here, unchecked no longer, so the row cannot be re-asked as an open verdict.
 - [x] **BEH-01: four behaviour counters never moved in 45 minutes on real hardware (A lane, measured 23:5x on `.158`, build 47).**
       CLOSED 2026-12-04 (A duty): the premise was a too-short window, not dead wiring.** The same
       channel session was still up 24.0 h later, so the row got its second witness for free:
