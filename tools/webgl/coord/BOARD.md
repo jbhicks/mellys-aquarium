@@ -269,6 +269,29 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       the ring into the source skin, then re-bake). Fleet context: every cleared eye is partial,
       124-300 degrees on 3-12 source px, so a one-sided ring is not evidence of bad art. Findings:
       `pilot/EYE-ARTLANE-findings.md`.
+      **V-53 ANSWERED 2026-12-04 (human queue walk), AND IT SPLIT THIS ROW (A duty, head-on).** The
+      answer was: convict tang and humuhumu show no eye because a dark stripe crosses the eye area and does
+      not survive the bake; the Hawaiian sergeant model may itself be bad (no eyes, not much of a face);
+      the yellow tang is correctly targeted, with a real eye. Only the yellow-tang anchor is settled - the
+      other three are not anchor questions, so the picker lane closes and the art lane opens as hub **V-60**.
+      CORRECTION TO THIS ROW: item (1) above called the six pale heads "an instrument gap, not a defect".
+      Measured both ends of the pipeline (`pilot/eye_pale_bake_loss.py`, `eye_pale_spot_check.py`,
+      `eye_pale_law_reach.py`, report-only, controls 4/8/3 planted and green; evidence `shots/EYE-BAKE/`),
+      that is wrong for three of them. All four SOURCE RENDERS carry an eye: pupil luma 3.1/4.3/7.6/11.3
+      against its own ring 152.8/162.2/76.7/112.7, a 10-49x step. The shipped head-on cells do not - the
+      region the rule averages there is a bar 3-5 x 6.5-10 native px on convict/humuhumu/sergeant, i.e. the
+      face marking, not a pupil. So it is an art loss between render and cell, not paint that was never
+      laid (that is V-56's class) and not only a checker blind spot. Cause: the head-on cell is a warp of
+      ONE side view (`CREDITS.md`: magenta-keyed, `swim.py --frames 24 --turn --fill-holes`) and a side view
+      has no front-facing eye to donate, so re-baking the same source cannot recover it. The yellow tang IS
+      the instrument case, now measured on a human-confirmed eye rather than argued: disc r=4 = 0.67 native
+      px, law band (Chebyshev r<d<=2r) reaches 1.33, an eye of this species is 3.84 native px across - so
+      the band sits INSIDE the eye and demands an iris be as bright as skin (core 45.6, band 117.2 against a
+      203.4 bar; and the card's earlier claim that the disc sat on blank skin is false: darkest opaque px
+      there is 2.7 against head mean 150.7). Also measured away: "the ring bar is unreachable on pale fish"
+      is false - 0 of 9 out-of-range species cannot reach their bar (yellow tang: 252 px at/above 203.4,
+      brightest 211.9). Routes for the three, as V-60: A film the head-on frames from the GLB (the already
+      approved V-54 spotfin run tests this), B paint an eye into the cell, C record them eyeless.
 - [x] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
       **CLOSED 2026-12-04 on the human word (V-58 = A): instrument limit recorded, rule and pixels untouched,
       held until the V-53 anchors land.** The lane's deliverable was the cause, and it is measured: the rung

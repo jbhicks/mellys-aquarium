@@ -855,3 +855,49 @@ writing, so the file was broken between the write and the check - the validation
 Gates: `check_all` 44/0/0, `review_page --check` PASS (V-58 grade 4.1 / 13 w-sentence), handoff PASS, anatomy
 13/13, census 8/8, probe 15/15. Evidence served 200: `fleet_eye_row.txt`, `band_anatomy.png`,
 `picker_census.png`, `picker_census.txt`. Nothing deployed, no zip re-staged, no gate's judgement altered.
+
+## 2026-12-04 03:2x-04:1x — handoff (A duty, opencode): a picker answer that became a pipeline measurement, and three probes that disagreed with me
+
+Follow-on to the fleet-table section, same duty, pushed as `f9da5ce` then this.
+
+**All seven open verdicts are now answered; one new one is open.** V-59 A, V-58 A, V-57 A, V-56 A, V-55 yes
+on all three, V-54 A + C, and V-53 in prose. Then V-60 opened from V-53's own answer, so `verify.html` shows
+exactly one open item: `VERIFY-60 · OPEN SIGN-OFF` (grepped off the served page, not off a generator exit).
+
+**V-53 did not answer the question I asked, and the new question was measurable.** The human said: convict
+tang and humuhumu show no eye because a dark stripe crosses the eye area and does not survive the bake; the
+sergeant model may itself be bad; the yellow tang is correctly targeted with a real eye. So three of four
+anchors are not anchors at all. Three report-only probes answered the re-framed question in pixels
+(`pilot/eye_pale_bake_loss.py`, `eye_pale_spot_check.py`, `eye_pale_law_reach.py`; controls 4 / 8 / 3, planted,
+green). Evidence `shots/EYE-BAKE/`: `readings.txt`, `scale.txt`, `law_reach.txt`, `picker_vs_eye.txt`, plus
+`source_against_shipped.png`, `eye_scale.png`, `law_reach.png`, `picker_vs_eye.png`, `sergeant_source_eye.png` -
+each viewed before being quoted, all confirmed served 200.
+
+**Two of my own claims did not survive that measurement.** (1) I had written the pale rows off as an
+instrument gap. Measured: all four SOURCE RENDERS carry a real eye (pupil 3.1 / 4.3 / 7.6 / 11.3 against its
+own ring 152.8 / 162.2 / 76.7 / 112.7, a 10-49x step) and the shipped head-on cells do not - the law averages a
+bar 3-5 x 6.5-10 native px there. The eye is lost in the warp of one magenta-keyed side view, so a re-bake
+cannot recover it; that is V-60's art question, not a checker question. (2) I was about to record "the ring
+bar is unreachable on pale fish": false, 0 of 9 out-of-range species are unreachable (yellow tang 252 px at or
+above its 203.4 bar, brightest 211.9). And the card's own text was wrong about the yellow tang sitting on
+blank skin - darkest opaque pixel at that disc is 2.7 against head mean 150.7, so it is on a pupil.
+
+**The yellow tang is now a law gap proved on a confirmed eye, not argued from a striped fish.** Disc r=4 =
+0.67 native px radius, law band (Chebyshev r<d<=2r) reaches 1.33, the eye is 3.84 native px across, so the band
+the rule reads is inside the eye. Matches its `frames_with_full_law_pass=0`. This is the puffer's instrument
+limit (V-58) with a human-verified anchor behind it, which is exactly what the E1 ruling asked for.
+
+**Four instrument faults of mine, caught by controls I planted after each failure.** The shape probe called
+every fish a bar because it took the largest dark thing in the window instead of the thing at the named point -
+now it seeds at the darkest opaque pixel near the point, with a control that an eye painted beside a stripe must
+still read as an eye. Its fill ratio could exceed 1 from an `xs.max() - ys.min()` typo. A two-threshold
+pupil-versus-marking split failed its own controls (a same-colour stripe and pupil are inseparable by luma)
+and was deleted rather than tuned. Two panel canvases clipped their captions, so widths are now measured with
+`textlength`. And the word "photograph" was wrong throughout: those four files are renders of our own GLBs,
+now "source render" in every card and probe.
+
+**Gates:** `check_all` 44/0/0, `review_page --check` PASS (87 cards, prose-guard 0 uncovered, V-60 grade 3.0 at
+11 words/sentence, repetition advisory only), `handoff_check` PASS (0 landing days unrecorded), probe selftests
+4/3/8 green, eye_readability_probe PASS, other_frames PASS. Nothing deployed, no zip re-staged (build 47 stands
+at 13,534,813 B, sha256 `8f306fa9...`), no threshold or gate judgement altered, and the three probes report
+only.

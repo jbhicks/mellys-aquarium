@@ -116,7 +116,7 @@ def selftest():
     bright[20:26, 20:26] = 240.0              # one pale patch on a mid head
     if not (erp.RING_HEAD_MIN * np.median(bright) <= bright.max()):
         fails.append("a frame with a bright patch still cannot reach its demand")
-    print("SELFTEST eye_pale_skin_check: 3 checks, %d fail" % len(fails))
+    print("SELFTEST eye_pale_law_reach: 3 checks, %d fail" % len(fails))
     for f in fails:
         print("  FAIL", f)
     return 1 if fails else 0

@@ -3034,3 +3034,44 @@ must `compile`, or the file is left alone. Its first run of that test failed on 
 `reef05r-closed` holds a double space, which my word-split emitter quietly collapsed to one - so the
 emitter is byte-exact now, carrying each word together with the spaces that follow it, and all 86 cards
 round-trip through it.
+
+## 18bc. A picker question that turned out to be a pipeline question, and the three probes that proved it
+
+V-53 asked a person to say where the eye is on the four palest fish. The answer came back as something else:
+on the convict tang and the humuhumu a dark stripe runs across the eye area and does not survive the bake, the
+Hawaiian sergeant model may itself be bad, and only the yellow tang is correctly targeted. That is a better
+question than the one I asked, so the anchors stopped being the deliverable and three report-only probes were
+written to answer the new one in pixels (`pilot/eye_pale_bake_loss.py`, `eye_pale_spot_check.py`,
+`eye_pale_law_reach.py`; committed `f9da5ce`).
+
+The measurement overturned my own framing twice. First: all four *source renders* have a real eye - a pupil at
+luma 3.1 / 4.3 / 7.6 / 11.3 carried by its own ring at 152.8 / 162.2 / 76.7 / 112.7, a 10 to 49 times step - and
+the shipped head-on cells do not, so the eye is lost between render and cell. That is neither the V-56 defect
+class (pigment never painted) nor purely a blind checker, and the mechanism is in `CREDITS.md`: the head-on
+cell is a warp of one magenta-keyed side view (`swim.py --frames 24 --turn --fill-holes`), and a side view has
+no front-facing eye to donate. Second: I was about to record "the ring bar is unreachable on pale fish", so I
+tested it, and 0 of 9 out-of-range species cannot reach their own bar. The yellow tang's real problem is size:
+its disc is 0.67 native px in radius and the law's band reaches 1.33, while an eye of that species is 3.84
+native px across, so the band the law reads is inside the eye. That is the puffer's instrument limit proven on
+a human-confirmed eye rather than argued from a striped fish, and it matches the row's
+`frames_with_full_law_pass=0`.
+
+Scale came out of the same arithmetic and is now on the hub (`shots/EYE-BAKE/scale.txt`): the eyes are 2.19 /
+2.71 / 2.82 / 3.84 native px wide, and the gate's discs are r=4/5/7 = 0.67 to 1.17 native px. A checker whose
+sampling annulus is smaller than the feature cannot see the feature, which is the fleet-wide reason the pale
+rows are not one number's fault.
+
+Four faults of mine, all caught before the record, all worth keeping. My shape probe called every fish a
+bar because it took the largest dark thing in the window instead of the thing at the point, and its fill ratio
+could exceed 1 from an `xs.max() - ys.min()` typo - fixed with a seed-at-the-dark-pixel test plus a control
+that an eye painted *beside* a stripe must still read as an eye. A two-threshold pupil-versus-marking split
+failed its own controls (a same-colour stripe and pupil are inseparable by luma), so it was deleted instead
+of tuned. Two caption canvases clipped their own evidence, which is why panel widths are now measured with
+`textlength` rather than guessed. And the word "photograph" was wrong: those four files are renders of our
+own GLBs, so every card and probe now says "source render".
+
+The result is a new verdict, not a closed one: V-60 asks whether to film the pale head-on frames from the
+GLB, paint an eye into the cell, or record the species as shipping eyeless. Film is the recommendation and it
+is nearly free to test, because V-54 already approved a head-on camera run on the spotfin - one pass answers
+both cards. Nothing shipped on my word: no threshold, rule, asset or deployed byte moved, and the three probes
+report only.

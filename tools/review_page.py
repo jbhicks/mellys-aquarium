@@ -526,6 +526,43 @@ CURATED = [
      "shots/EYE-OTHER/other_frames.png pilot/V52C-turn-path-PLAN.md",
      "tools/webgl/pilot/V52C-turn-path-PLAN.md, tools/webgl/pilot/eye_other_frames.py, "
      "source/main.brs, tools/fish-photo/swim.py"),
+    ("pale-no-eye-60",
+     "THREE PALE FISH HAVE NO EYE IN THE FRAME THAT SHIPS",
+     "Your answer on the last card moved this out of the checker and into the art. Three fish have no "
+     "eye to point at, and I cannot fix that with anchors.\n\n"
+     "WHAT I MEASURED AFTER YOU ANSWERED.\nOur own source render has the eye on all four. Each one is a "
+     "dark pupil with a band 10 to 49 times brighter around it. The judged frame does not have it. The "
+     "mark there is 3 to 5 by 6.5 to 10 native pixels, and that is a stripe. Only the yellow tang keeps "
+     "a round mark, and it is one pixel wide.\n\n"
+     "WHERE IT GOES MISSING.\nThe head-on frame is a warp of one side view, and that eye is not facing "
+     "us. So the warp carries the dark stripe and drops the pupil. Baking it again cannot help, because "
+     "the same side view goes in both times.\n\n"
+     "WHAT EACH ROAD COSTS.\n"
+     "A. Film the head-on frames from the model. The eye is already on the model, so a camera pointed at "
+     "the front should catch it. One run per fish. The risk is the face: you said the sergeant has not "
+     "much of one, and a front view of a weak model will show that at full size.\n"
+     "B. Paint an eye into the frame. This is the road you picked for the garibaldi and the mandarin. "
+     "Hand work per fish, and the paint has to survive the bake.\n"
+     "C. Leave the frames as they are, and record in words that these species ship without an eye. The "
+     "checker then stops calling it a score.\n\n"
+     "WHAT I WOULD DO.\nTry A on one fish first. You already said yes to filming the spotfin head-on "
+     "from a model we own, so that run answers this card too. If the eye lands, A is the road for the "
+     "rest. If it does not, B is the only road left, and I will say so.\n\n"
+     "WHAT HAPPENS EITHER WAY.\nNothing ships on my word. A candidate comes first, the fish gate and the "
+     "legend check run over it, and you look at it before anything is promoted.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Frame = one picture in the row a fish swims from.\n"
+     "Render = what a computer makes from a 3D model, and never a photograph of the real "
+     "animal.\n"
+     "Side view = the flat drawing that row is built from.\n"
+     "Bake = the step that turns a flat drawing into the frames a fish swims from.\n"
+     "Candidate = art built for review, not shipped.\n\n"
+     "YOUR CALL: A, B or C, or A on one fish first.",
+     "shots/EYE-BAKE/source_against_shipped.png shots/EYE-BAKE/readings.txt "
+     "shots/EYE-BAKE/eye_scale.png shots/EYE-BAKE/sergeant_source_eye.png "
+     "shots/EYE-BAKE/picker_vs_eye.png",
+     "tools/webgl/pilot/eye_pale_spot_check.py, tools/webgl/pilot/eye_pale_bake_loss.py, "
+     "tools/fish-3d/CREDITS.md, tools/fish-photo/swim.py"),
     ("where-is-the-eye-53",
      "FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS",
      "You signed off fixing the eye checker for pale heads first. One thing is missing: a person who "
@@ -568,12 +605,41 @@ CURATED = [
      "pupil has to land under the drawn circle, and a named square has to map back to the box the "
      "grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet "
      "rather than shipping half a sheet.\n\n"
-     "YOUR CALL: four short answers, in the order above.",
+     "YOUR CALL: four short answers, in the order above.\n\n"
+     "VERDICT 2026-12-04 (human, queue walk). The four are not one case. The convict tang and the "
+     "humuhumu show no eye because a dark stripe runs across the eye area, and the eye does not come "
+     "through the bake. The Hawaiian sergeant model itself may be bad: no eyes, not much of a face. "
+     "The yellow tang is being correctly targeted, with a real eye behind it.\n\n"
+     "WHAT THAT CHANGED. You answered a different question than the one I asked, and yours is the "
+     "one that matters. So this card stops asking for four anchors. The yellow tang anchor is "
+     "settled. The other three are not anchor questions at all, and they are now an art question, "
+     "on a card of its own.\n\n"
+     "WHAT I MEASURED AFTER YOU ANSWERED. I read both ends of the pipeline with one probe, and it "
+     "did not agree with this card. All four source renders do have an eye. Each is a dark pupil "
+     "with a band 10 to 49 times brighter around it. The eye is lost between the render and the "
+     "head-on cell. On the yellow tang the rule's disc sits on the pupil, and the band there reads "
+     "117.2 against a core of 45.6, which is a pupil and an iris. On the other three the rule "
+     "averages a mark 3 to 5 by 6.5 to 10 native pixels, and that is the stripe, not an eye.\n\n"
+     "ONE THING THIS CARD GOT WRONG, CORRECTED. It said the circle on the yellow tang sat in blank "
+     "skin between two dark marks. The bytes say otherwise. The darkest opaque pixel at that disc "
+     "reads 2.7 against a head mean of 150.7, so the circle is on a pupil. Your read was right and "
+     "the card text was not.\n\n"
+     "WHY THE CHECKER STILL FAILS THE YELLOW TANG. Its disc is 0.67 native pixels in radius, and "
+     "the bright band it wants reaches only 1.33 out. An eye this species draws is 3.84 native "
+     "pixels across. So the band sits inside the eye, and the rule asks an iris to be as bright as "
+     "pale skin. That is the same blind spot the puffer row carries, measured now on a real eye a "
+     "person confirmed instead of argued from a striped fish.",
      "shots/EYE-PALE/pale_anchors.png shots/EYE-PALE/pale_anchors.txt "
      "shots/EYE-ANCHOR/anchor_neighbourhood.png shots/EYE-ANCHOR/green_chromis_sweep.png "
-     "shots/EYE-ANCHOR/green_chromis_sweep.txt",
+     "shots/EYE-ANCHOR/green_chromis_sweep.txt "
+     "shots/EYE-BAKE/source_against_shipped.png shots/EYE-BAKE/readings.txt "
+     "shots/EYE-BAKE/eye_scale.png shots/EYE-BAKE/scale.txt "
+     "shots/EYE-BAKE/picker_vs_eye.png shots/EYE-BAKE/picker_vs_eye.txt "
+     "shots/EYE-BAKE/law_reach.png shots/EYE-BAKE/law_reach.txt "
+     "shots/EYE-BAKE/sergeant_source_eye.png",
      "tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, "
-     "tools/webgl/shots/EYE-OTHER/other_frames.json"),
+     "tools/webgl/shots/EYE-OTHER/other_frames.json, tools/webgl/pilot/eye_pale_bake_loss.py, "
+     "tools/webgl/pilot/eye_pale_spot_check.py, tools/webgl/pilot/eye_pale_law_reach.py"),
     ("deploy-47-51",
      "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT",
      "THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device "
@@ -1616,6 +1682,35 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-60", "card": "pale-no-eye-60", "status": "open",
+     "title": "Three pale fish ship without an eye. Paint it, film it, or record it",
+     "short": "Your V-53 answer said the eye does not come through the bake. Measured: our own source "
+              "render has the eye on all four fish, and the shipped head-on frame does not. A films it "
+              "from the model, B paints it in, C records it. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: how do we put an eye back on three pale fish?\n"
+            "Three roads. A films the head-on frames from the 3D model, with a camera. B paints an eye in "
+            "by hand, which is the road you already picked for the garibaldi and the mandarin. C leaves "
+            "the art alone. It writes down, plainly, that these species ship without an eye, so the "
+            "checker stops handing out a score for one.\n"
+            "WHAT I MEASURED: our own source render has the eye, on all four. Every one. Each pupil is "
+            "dark, and the band around it runs 10 to 49 times brighter than the pupil. Ship that same "
+            "fish, and the spot is a stripe, 3 to 5 by 6.5 to 10 native pixels of face marking. One "
+            "pixel, in fact, is all the yellow tang keeps.\n"
+            "WHY DOING IT OVER CANNOT WORK: the head-on frame is only a warp of one side view, and a side "
+            "view never shows us an eye that faces us. The stripe crosses. The pupil drops. Every run of "
+            "the same drawing repeats the same loss.\n"
+            "WHY I WOULD START WITH A: you already said yes to filming the spotfin head-on from a model we "
+            "own, so one run settles both cards. It tells us whether a front view carries an eye, and "
+            "that is the risk too. The sergeant is the faceless fish you named, and a big front view of a "
+            "thin model will show you just that. Then B is what is left.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: nothing ships on my word. Candidate first, gate and legend "
+            "next, your eyes last.\n"
+            "HOW TO SEE IT: the card links the four source eyes beside the four shipped frames, with the "
+            "plain numbers under each pair.\n"
+            "YOUR CALL: A / B / C, or A on one fish first.",
+     "unblocks": ["whether the pale head-on frames get eyes at all, and by which route",
+                  "the six OUT-OF-RANGE eye rows that are art losses rather than instrument gaps"],
+     "stories": ["EYE ART", "V-53", "V-54"]},
     {"vid": "V-59", "card": "picker-answer-59", "status": "signed",
       "signed": "VERDICT 2026-12-04 (OpenCode click): A - ACCEPTED: yes, Aquarium was picked in Settings > Theme > Screensavers. Builds 46 and 47 are therefore IN USE on .158, not merely installed; SET-01 closes on this word, and the V-46 on-panel looks inherit that standing. The unassisted-start listener stays as a free cross-check for future deploys.",
      "title": "The aquarium is running as your screen saver, and nothing on the network can say you chose it",
@@ -1752,7 +1847,18 @@ VERIFY = [
      "unblocks": ["the last three of the nine fish with no eye verdict",
                   "whether a spotfin turn2 re-film enters the art lane at all"],
      "stories": ["FISH-ART-10", "FISH-MOVE-07"]},
-    {"vid": "V-53", "card": "where-is-the-eye-53", "status": "open",
+    {"vid": "V-53", "card": "where-is-the-eye-53", "status": "signed",
+      "signed": "VERDICT 2026-12-04 (human, queue walk): the four are not one case. The convict tang and "
+     "the humuhumu show no eye because a dark stripe runs across the eye area and does not come through "
+     "the bake; the Hawaiian sergeant model may itself be bad (no eyes, not much of a face); the yellow "
+     "tang is being correctly targeted with a real eye. Recorded as an anchor for the yellow tang only. "
+     "Measured after the answer: all four source renders DO carry an eye (pupil with a band 10 to 49x "
+     "brighter), and the shipped head-on cell does not, so the loss is in the side-view warp, not in the "
+     "paint - which moves the other three to V-60 as an art-route decision. The card's own claim that "
+     "the yellow tang's circle sat on blank skin is corrected: the darkest opaque pixel at that disc is "
+     "2.7 against a head mean of 150.7, so it sits on a pupil. And the yellow tang is a measured law gap, "
+     "not a defect: the rule's disc is 0.67 native px in radius and its band reaches 1.33, inside an eye "
+     "3.84 native px across, so it asks an iris to be as bright as skin. No threshold, rule or byte moves.",
      "title": "Four pale fish: tell me which square holds the eye",
      "short": "V-52 option A needs eye positions a person has verified. Open the picker sheet and "
               "answer once per fish: \"as marked\", or a square name like C2. Four words unblock the "
