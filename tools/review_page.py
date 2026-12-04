@@ -213,6 +213,42 @@ def scan_docs():
 
 
 CURATED = [
+    ("no-face-three-54",
+     "THREE FISH HAVE NO FRONT VIEW, AND TWO OF THEM CANNOT BE GIVEN ONE",
+     "You picked option C in the eye round: fix the turn path, so the three fish with no face get a "
+     "head-on frame at all. I went to look at that turn path. It is not broken, and for two of the "
+     "three there is nothing to fix.\n\n"
+     "WHAT THE SHEETS ACTUALLY HOLD.\nThe checker reads the head-on frame, which is cell 4. On these "
+     "three sheets cell 4 is a narrow band: 28 px on the clown wrasse, 22 on the pyramid butterfly, "
+     "21 on the spotfin. Their first cells are 131, 101 and 96. I measured those columns from the "
+     "shipped bytes myself.\n\n"
+     "WHY THE BAND IS THERE.\nThese five cells are not filmed turns. Each sheet is one flat side "
+     "profile, squeezed by the cosine of the angle, so at 90 degrees you get a 28 px slice of a "
+     "profile. The code says so at `swim.py:313`. There is no face in that slice to find, so the tag "
+     "is not a detector that failed.\n\n"
+     "WHAT EXISTS UPSTREAM.\nNo 3D model exists for the clown wrasse or the pyramid butterfly, "
+     "anywhere in this tree. The spotfin is the odd one: two models sit in the build folder, and "
+     "both pass the shape check. It was left on the flat route in the November re-film decision.\n\n"
+     "THE SCREEN NEVER SHOWS ANY OF THIS.\nAll three fish are turned short in the runtime, so the "
+     "narrow cell is never drawn on your television. The eye rule is the only thing that wants these "
+     "frames.\n\n"
+     "YOUR CHOICES.\nA. Film the spotfin for real, from the model we already own. You would see it "
+     "before anything is promoted.\nB. Buy a front-view photo of the other two. This means new art, "
+     "and its licensing gets logged.\nC. Record these three as not judgeable, with the reason "
+     "printed every run, so the tag stops reading like a suspected defect.\n\n"
+     "MY READ.\nA and C together. Only the spotfin can get a true front view from bytes we own, and "
+     "inventing a face for the other two is the exact wrong-fish mistake the gates exist to catch. "
+     "B stays on the shelf until a real photo turns up.\n\n"
+     "WHAT THE WORDS MEAN.\nBake = turning a 3D model into the flat frames the channel draws.\n"
+     "Silhouette = the solid outline of a fish.\nProvenance = the logged source and license of an "
+     "image.\nCell = one of the five frames on a turn sheet, side by side in a row.\n\n"
+     "HOW TO CHECK MY WORK.\n`.venv/bin/python tools/webgl/pilot/eye_other_frames.py` replays the "
+     "rule over every frame of the nine unjudged sheets. The full diagnosis, with the commands and "
+     "their measured output, is `pilot/V52C-turn-path-PLAN.md`.\n\n"
+     "YOUR CALL: reply A, B, or C, or any pair like A and C.",
+     "shots/EYE-OTHER/other_frames.png pilot/V52C-turn-path-PLAN.md",
+     "tools/webgl/pilot/V52C-turn-path-PLAN.md, tools/webgl/pilot/eye_other_frames.py, "
+     "source/main.brs, tools/fish-photo/swim.py"),
     ("where-is-the-eye-53",
      "FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS",
      "You signed off fixing the eye checker for pale heads first. One thing is missing: a person who "
@@ -240,8 +276,8 @@ CURATED = [
      "humuhumu the same rule reports 96 eye spots in one frame, and no fish has 96 eyes.\n\n"
      "THE FOUR.\nThe humuhumu, the Hawaiian sergeant, the convict tang, and the yellow tang. They are "
      "the palest heads in the fleet, so one sitting calibrates the whole pale end of it.\n\n"
-     "WHAT THE WORDS MEAN.\nanchor = the one exact spot the checker measures.\n"
-     "pupil = the dark dot in the middle of the eye.\n\n"
+     "WHAT THE WORDS MEAN.\nAnchor = the one exact spot the checker measures. Pupil = the dark dot "
+     "in the middle of the eye.\n\n"
      "HOW TO CHECK MY WORK.\n`.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py` rebuilds "
      "the sheet from the tracked sprite bytes. Add `--selftest` for its four controls. A planted "
      "pupil has to land under the drawn circle, and a named square has to map back to the box the "
@@ -1294,6 +1330,25 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-54", "card": "no-face-three-54", "status": "open",
+     "title": "Three fish have no front view: film the one we can, and name the other two",
+     "short": "V-52 option C measured out. Two of the three fish have no 3D model at all, so their "
+              "narrow frame is a squeezed profile with no face in it. The spotfin is the one fish we "
+              "can film for real. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: one letter. A films the spotfin from a model we already own "
+            "and shows you the frame before anything is promoted. B buys a front-view photo of the "
+            "clown wrasse and the pyramid butterfly, which is new art. C records all three as not "
+            "judgeable, with the reason printed every run. Any pair works, like A and C.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: the runtime turns these three fish short, so the narrow "
+            "frame never reaches your television. Nothing about the tank on the wall changes while "
+            "this waits.\n"
+            "WHAT I MEASURED: cell 4 is 28, 22 and 21 px against first cells of 131, 101 and 96, "
+            "taken from the shipped sheets. No 3D model exists for two of them. The plan file cites "
+            "every command, so you can re-run the whole thing.\n"
+            "YOUR CALL: A / B / C, or a pair.",
+     "unblocks": ["the last three of the nine fish with no eye verdict",
+                  "whether a spotfin turn2 re-film enters the art lane at all"],
+     "stories": ["FISH-ART-10", "FISH-MOVE-07"]},
     {"vid": "V-53", "card": "where-is-the-eye-53", "status": "open",
      "title": "Four pale fish: tell me which square holds the eye",
      "short": "V-52 option A needs eye positions a person has verified. Open the picker sheet and "

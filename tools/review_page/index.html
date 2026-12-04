@@ -82,8 +82,39 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">1 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 21:00 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (1)</h2><article class="open" id="where-is-the-eye-53"><div class="badge badge-open">VERIFY-53 · NEEDS DECISION</div><h3>FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS</h3><p class="ask">You signed off fixing the eye checker for pale heads first. One thing is missing: a person who says where each eye is.
+<p class="meta">2 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-03 21:12 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (2)</h2><article class="open" id="no-face-three-54"><div class="badge badge-open">VERIFY-54 · NEEDS DECISION</div><h3>THREE FISH HAVE NO FRONT VIEW, AND TWO OF THEM CANNOT BE GIVEN ONE</h3><p class="ask">You picked option C in the eye round: fix the turn path, so the three fish with no face get a head-on frame at all. I went to look at that turn path. It is not broken, and for two of the three there is nothing to fix.
+
+WHAT THE SHEETS ACTUALLY HOLD.
+The checker reads the head-on frame, which is cell 4. On these three sheets cell 4 is a narrow band: 28 px on the clown wrasse, 22 on the pyramid butterfly, 21 on the spotfin. Their first cells are 131, 101 and 96. I measured those columns from the shipped bytes myself.
+
+WHY THE BAND IS THERE.
+These five cells are not filmed turns. Each sheet is one flat side profile, squeezed by the cosine of the angle, so at 90 degrees you get a 28 px slice of a profile. The code says so at <code>swim.py:313</code>. There is no face in that slice to find, so the tag is not a detector that failed.
+
+WHAT EXISTS UPSTREAM.
+No 3D model exists for the clown wrasse or the pyramid butterfly, anywhere in this tree. The spotfin is the odd one: two models sit in the build folder, and both pass the shape check. It was left on the flat route in the November re-film decision.
+
+THE SCREEN NEVER SHOWS ANY OF THIS.
+All three fish are turned short in the runtime, so the narrow cell is never drawn on your television. The eye rule is the only thing that wants these frames.
+
+YOUR CHOICES.
+A. Film the spotfin for real, from the model we already own. You would see it before anything is promoted.
+B. Buy a front-view photo of the other two. This means new art, and its licensing gets logged.
+C. Record these three as not judgeable, with the reason printed every run, so the tag stops reading like a suspected defect.
+
+MY READ.
+A and C together. Only the spotfin can get a true front view from bytes we own, and inventing a face for the other two is the exact wrong-fish mistake the gates exist to catch. B stays on the shelf until a real photo turns up.
+
+WHAT THE WORDS MEAN.
+Bake = turning a 3D model into the flat frames the channel draws.
+Silhouette = the solid outline of a fish.
+Provenance = the logged source and license of an image.
+Cell = one of the five frames on a turn sheet, side by side in a row.
+
+HOW TO CHECK MY WORK.
+<code>.venv/bin/python tools/webgl/pilot/eye_other_frames.py</code> replays the rule over every frame of the nine unjudged sheets. The full diagnosis, with the commands and their measured output, is <code>pilot/V52C-turn-path-PLAN.md</code>.
+
+YOUR CALL: reply A, B, or C, or any pair like A and C.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-OTHER/other_frames.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-OTHER/other_frames.png" alt="other frames"></a><figcaption>other frames</figcaption></figure><a class="py" href="/pilot/V52C-turn-path-PLAN.md">V52C-turn-path-PLAN.md</a></div><div class="src">source: tools/webgl/pilot/V52C-turn-path-PLAN.md, tools/webgl/pilot/eye_other_frames.py, source/main.brs, tools/fish-photo/swim.py</div></article><article class="open" id="where-is-the-eye-53"><div class="badge badge-open">VERIFY-53 · NEEDS DECISION</div><h3>FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS</h3><p class="ask">You signed off fixing the eye checker for pale heads first. One thing is missing: a person who says where each eye is.
 
 WHY I CANNOT READ IT MYSELF.
 The checker was tuned on one dark fish. On a pale fish it goes blind both ways. It misses real eyes, and it invents ones that are not there, so the starting points have to come from a person rather than from me. That is a rule you set after a bad count, not a shortcut I am avoiding.
@@ -104,8 +135,7 @@ THE FOUR.
 The humuhumu, the Hawaiian sergeant, the convict tang, and the yellow tang. They are the palest heads in the fleet, so one sitting calibrates the whole pale end of it.
 
 WHAT THE WORDS MEAN.
-anchor = the one exact spot the checker measures.
-pupil = the dark dot in the middle of the eye.
+Anchor = the one exact spot the checker measures. Pupil = the dark dot in the middle of the eye.
 
 HOW TO CHECK MY WORK.
 <code>.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py</code> rebuilds the sheet from the tracked sprite bytes. Add <code>--selftest</code> for its four controls. A planted pupil has to land under the drawn circle, and a named square has to map back to the box the grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet rather than shipping half a sheet.
