@@ -213,6 +213,24 @@ def scan_docs():
 
 
 CURATED = [
+    ("tv-looks-55",
+     "THREE TELEVISION LOOKS I WAS NOT IN THE ROOM FOR",
+     "Another session says you told it three things today, while I was mid-edit on the eye rules. I "
+     "have not written any of them into the record as your verdicts, because I did not hear them "
+     "from you. Please confirm or correct.\n\n"
+     "ONE, THE LINE IN THE TANK.\nYou said the dark horizontal line across the middle is gone, and "
+     "the middle reads clean. That line was the reef seam.\n\n"
+     "TWO, THE MOTION.\nYou said fish tipping up and down, the turns, the plant sway and the reef "
+     "base all look right on the panel. That is the on-screen look VERIFY-46 still owed.\n\n"
+     "THREE, THE SCREENSAVER.\nYou said Aquarium is listed and picked under Settings, then Themes, "
+     "then Screen savers. That was the last loose end on the install.\n\n"
+     "WHAT HAPPENS EITHER WAY.\nSay yes and all three close today, dated as your own words. Name "
+     "the one that is wrong and it stays open, with the number it carries now.\n\n"
+     "WHAT THE WORDS MEAN.\nWitness = you saw it yourself on the screen, not in a simulation.\n"
+     "Seam = a visible line where two reef layers meet.\n\n"
+     "YOUR CALL: yes, or the number that is not right.",
+     "shots/RELFIX/deploy47_panel.png",
+     "tools/webgl/coord/B-antigravity.md, docs/APPROVALS.md row 60, docs/DECISION-LOG.md"),
     ("no-face-three-54",
      "THREE FISH HAVE NO FRONT VIEW, AND TWO OF THEM CANNOT BE GIVEN ONE",
      "You picked option C in the eye round: fix the turn path, so the three fish with no face get a "
@@ -1330,6 +1348,23 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-55", "card": "tv-looks-55", "status": "open",
+     "title": "Confirm three on-screen looks on build 0.25.47 that slot B relayed",
+     "short": "A second session reports you looked at the television and cleared the reef line, the "
+              "motion, and the screensaver entry. None of it is recorded as your word until you say "
+              "so here. Reply yes, or name the one that is wrong.",
+     "ask": "WHAT YOU ARE BEING ASKED: confirm or correct three on-screen looks on build 0.25.47, "
+            "relayed by slot B on 2026-12-03. One, the dark line across the middle of the tank is "
+            "gone. Two, the motion reads right: pitch, turns, plant sway, reef base. Three, Aquarium "
+            "is listed and selected under Settings, then Themes, then Screen savers.\n"
+            "WHY IT IS STILL OPEN: I was editing the eye rules when that walk happened, so I have "
+            "the relay but not the words. A verdict I only half heard is not a verdict.\n"
+            "WHAT IT CLOSES: the on-screen look VERIFY-46 owed, the reef seam question, and the "
+            "screensaver entry check from the install.\n"
+            "YOUR CALL: yes, or name the number that is not right.",
+     "unblocks": ["the on-screen half of V-46, which needs your eyes and nobody else's",
+                  "the reef seam line, and the screensaver entry check from the build 47 install"],
+     "stories": ["REEF-07", "FISH-MOVE-05", "ROKU-01"]},
     {"vid": "V-54", "card": "no-face-three-54", "status": "open",
      "title": "Three fish have no front view: film the one we can, and name the other two",
      "short": "V-52 option C measured out. Two of the three fish have no 3D model at all, so their "

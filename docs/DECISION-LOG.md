@@ -7784,3 +7784,27 @@ bytes were ever on the screen: the TV has run this repo's gated 47 since 22:5x. 
 stands on the corrected facts and is being re-stated to the human because the description it was
 given on was mine and it was wrong. Nothing was deployed, rolled back, or repackaged for this entry
 beyond the verification build above, which reproduced the identical sha256.
+
+## 2026-12-03 - Slot B's walk: relayed witnesses recorded as RELAYED, not as verdicts
+
+Slot B's journal (committed as `c206d89`) reports a 11:15 human walk that produced three on-screen
+witnesses on build 0.25.47 at `.158`: the reef seam line is gone, the motion reads right (pitch, turns,
+plant sway, reef base), and Aquarium is listed and selected under Settings > Themes > Screen savers. It
+also reports the human's eye readings on the zoomed sprites, which this slot has already used: the
+green chromis eye at `[210,132]` is real, `[166,28]` is the dorsal fin tip, garibaldi `[276,215]` is the
+eye, mandarin shows no head-on eye, and puffer `[417,151]` is a faint real eye.
+
+RULING on the witnesses: they are **not** entered as signed verdicts. Slot B asked for them to be
+folded in, and they are logged here as relayed, but a verdict the duty slot did not hear is re-asked
+rather than adopted - especially V-46's on-screen look, which exists precisely because sim evidence is
+not a panel. They now live as hub item **V-55**, so the ask cannot hide in prose. If the human says
+yes, all three close today dated in their own words; the relay above stays as history either way.
+
+The eye readings are treated differently, because they are not verdicts: they are calibration data.
+They were tested against the rig the same day, and the green chromis case produced the V-50 follow-on
+finding (real eye, halo 0.000, band 23.7 darker than the head), so the nomination is corroborated by
+measurement even before the human re-confirms it here.
+
+Cleanup in the same round: four orphaned antigravity swarm worktrees (1.4 GB, 0 unique commits, 0
+dirty files) were removed with the protocol's own command, `live/B` was measured fully merged, and
+README §62 was amended to cover sub-agent swarm checkouts. See `coord/INCIDENTS.md` 2026-12-03.

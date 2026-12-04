@@ -211,3 +211,26 @@ hits friction without adding an entry here has let the strategy rot.
     → Raised as **V-51** with a measured panel, because the fix is a word, not a patch: accept 47, roll
     back to 46, or hold. Until then, a deploy needs a re-package from the tree that is being deployed,
     an md5 read back from the device, and a line in the deployer's own journal naming the build.
+
+## 2026-12-03 — a swarm left four worktrees, 1.4 GB, and nothing inside them
+
+Found while the duty slot was doing something else. `git worktree list` is in the session loop, and on
+a hunch it was run: alongside the legitimate slot B worktree sat four checkouts under
+`~/.gemini/antigravity-cli/worktrees/`, one per swarm lane (`art3-blueprint`, `gates-wiring`,
+`v52a-local-law`, `v52c-turns`), 353 MB each.
+
+Measured before touching anything: each had **0 commits that `main` does not have** and **0 modified
+or untracked files**, and no process had them open. So the swarm's fourth wave produced no work at
+all - which is itself worth recording, because two of those lane names (`v52a-local-law`,
+`v52c-turns`) are lanes the duty slot is now running, and nobody had said out loud that they came
+back empty. Removal was the protocol's own command, `git worktree remove`, which refuses a dirty tree;
+then the four merged branches were deleted with `-d`, the one that would not have been deleted safely
+was not.
+
+**The gap is the rule, not the agent.** §62 tells a *slot* to remove `../aquarium-<slot>` when it is
+done. It says nothing about the throwaway checkouts a swarm creates per lane, so nothing told them to
+go, and nothing would have noticed for weeks. Two edits follow: §62 now names sub-agent worktrees, and
+the round-start list gains `git worktree list` as a real step rather than a hunch.
+
+Nothing was lost. 1.4 GB came back. The lane names live on in the record as "attempted, empty", which
+is more than the directories were saying.

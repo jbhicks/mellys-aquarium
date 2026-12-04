@@ -62,6 +62,11 @@ git push origin HEAD:main
 When a worktree is no longer needed: `git worktree remove ../aquarium-<slot>`
 (from the canonical clone) and free the slot row on the board.
 
+**This covers swarm lanes too** (INCIDENTS 2026-12-03). A lane that gets its own throwaway checkout
+removes it at close, whether it lives under `../aquarium-*` or under the harness's own worktree
+directory; an empty lane leaves no directory behind. The duty slot runs `git worktree list` at round
+start and reports anything it did not open, so an orphan is caught in hours, not weeks.
+
 ## 3. The session loop (start / work / end)
 
 - **start** — `git fetch origin`, rebase onto `origin/main`, read
