@@ -323,7 +323,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       as the record of why the question could not be automated, and `--starts=SECONDS` stays available as a
       free cross-check: after the next deploy it should see an unassisted start with `sswait=` on the boot
       line, and if it does not, that is a fresh question rather than a closed one.
-- [ ] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
+- [x] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
+      **CLOSED 2026-12-04 on the human word (V-57 = A): the built pair IS the record.** The computed after
+      picture is accepted over a photographed one because the fix is in shipped bytes and three independent
+      measurements agree (`pilot/reef07_seam_pair.py` model -25.0% against the photographed build-46 frame at
+      -25.7%; asset -10.1% and 0% with the code fix; sim guard E6 on the same 64.0 -> 16.00 step). The
+      credential question resolves with it: no dev-UI password enters the toolchain for a picture the numbers
+      already carry. E6 stays the blocking guard, so a regression still reddens a suite.
       THE STATED BLOCKER IS FALSE, AND THE COMPUTED HALF IS DONE (2026-12-04, A duty): The row says
       the fix is not on the device: wrong on both counts, measured. (a) The staged zip is build 47
       (13,534,813 B, sha256 `8f306fa9f5b8721a`) and its `source/main.brs` carries

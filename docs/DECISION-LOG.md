@@ -8031,3 +8031,8 @@ probe 15/15, anatomy 12/12.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-04: **A - RECORDED AS AN INSTRUMENT LIMIT. The puffer keeps its FAIL; the record now states the measured cause (an eye narrower than the width floor, not fused paint). No threshold, rule or pixel moves until the V-53 human-verified anchors land, per the E1 ruling that a pixel heuristic needs anchors before a fleet-wide verdict. The five striped passes are recorded as the same mechanism wearing a PASS.**
 - VERIFY-58 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-04 — VERIFY-57 verdict (OpenCode click): A - ACCEPTED: the built pair is the record. The fix is in shipped bytes and measured three independent ways (asset -10.1%, 0% with the code fix, model -25.0% against the photographed build-46 frame at -25.7%, and the blocking sim guard E6 measuring the same 64.0 -> 16.00 step), so no device photograph is owed and no dev-UI password enters the toolchain. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-04: **A - ACCEPTED: the built pair is the record. The fix is in shipped bytes and measured three independent ways (asset -10.1%, 0% with the code fix, model -25.0% against the photographed build-46 frame at -25.7%, and the blocking sim guard E6 measuring the same 64.0 -> 16.00 step), so no device photograph is owed and no dev-UI password enters the toolchain.**
+- VERIFY-57 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
