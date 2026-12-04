@@ -2735,15 +2735,26 @@ allowed me to wave away a counter that had just gone 0 to 245.
 Each gauge's own window comes from the behaviour source, not from a typed table, and they differ:
 `dashT` is `1.0 + p.aggr * 1.0` with `aggr` documented 0..1, so 1.0-2.0 s; `inspectT` is `1.5 + Rnd(0) *
 1.0`; `glideT` is 1.1 s; and `fear` is an *intensity*, not a timer - set to 1.0, decayed at 0.6 per second,
-counted while above 0.1, so it is visible for (1.0 - 0.1) / 0.6 = **1.5 s**. A once-a-minute sample has
-about 2.5% (dash), 2.5% (fear), 3.3% (inspect) and 1.8% (glide) of catching its gauge. Those four zeros
-were the expected result of the sampling rate, not a finding about the fish.
+counted while above 0.1, so it is visible for (1.0 - 0.1) / 0.6 = **1.5 s**. Those are how long ONE fish
+stays visible to a sample, which is the point they settle: a zero in a once-a-minute sample proves nothing
+about a per-fish window of 1.1-2.5 s. What they do NOT settle is how often a whole school triggers one,
+because the source sets no event rate - that number only ever comes off the device. My first draft of this
+section turned the per-fish window into a school-level chance and called it "about 2.5%", then said the
+observed catch rate "sat on" it; that was double-counting (see the soak below), and the arithmetic that
+does follow from the source is in the fixture header, not here.
 
-**And then a gauge was caught firing.** A seven-minute soak (`fixtures/beh01_gauge_soak.txt`) produced 33
-console lines that are **8 distinct readings** - a fresh console connection replays whatever the device
-still has buffered, and counting lines as samples would have inflated every rate about 4x. In one of
-those eight samples, at t=89,911 s (night, hour 24.0, 26 fish, 38.6 fps), `scared` read **2 fish**. An
-instantaneous gauge the row called dead is measurably alive, seen doing the thing.
+**And then gauges were caught firing.** The soak fixture (`fixtures/beh01_gauge_soak.txt`) now holds
+**38 distinct readings** from one continuous session, t=89,671..95,256 s (1.6 h of uptime, night phase).
+In that window `scared` was non-zero in **4 of 38** samples (t=89,911 / 90,812 / 91,713 / 94,356, up to 3
+fish at once) and `insp` in **3 of 38** (t=90,632 / 94,536 / 94,896, 1 fish). Two of the four instantaneous
+gauges the row called dead are now seen doing the thing on a television; 4/38 and 3/38 are the measured
+catch rates, and they are not comparable to the per-fish windows above - the gauge counts fish, and about
+26 were on screen, so a school-level rate is a device measurement and never a window calculation.
+`dashing` and `glid` were not caught, which is not proof either way.
+
+The 33-lines-then-8-readings first listen is also part of the record: a fresh console connection replays
+whatever the device still has buffered, so counting text lines as samples would have inflated every rate
+about 4x, including the first `scared` sighting. Samples are counted per distinct `t` for that reason.
 
 **One zero is real, and it is a design.** `visits` stayed 0 across the whole 24 h, and it is the only
 field the row named that did not move. `source/fish_catalog.brs` says why: `visitorCatalog()` returns `[]`
@@ -2811,3 +2822,51 @@ the footnote was lying about the channel being uninstalled (BEH-01's other half,
 
 No art bytes touched, no gate changed, nothing deployed. `reef07_seam_pair.py --selftest` 5/5, attestation
 PASS, `check_all` 44/0/0, hub PASS at 84 cards.
+
+
+## 18ay. The instrument that closed BEH-01 was printing zeros that were really unknowns
+
+BEH-01 closed on the claim that the dead-looking counters were alive. Fifteen minutes later I went to fold
+a second soak into the same fixture and my merge script threw `AttributeError` on a missing field, which is
+the sound a witness log makes when it is not what anybody thought it was.
+
+**What the capture actually contained.** The reconnecting soak wrote 39 text lines, and **30 of them were
+cut mid-row**: 11 fields where a complete stats line carries 58. The first soak's tracked fixture had two
+such lines too. The cause was in the tracked tool, not in the throwaway script I had just written. A stats
+line is long and arrives across several `recv()` calls, so the receive buffer always ends in a half-line -
+and `str.splitlines()` is content to hand that back as if it were a finished reading, because it has no
+notion of a trailing newline being missing. Every counter the cut never reached was simply absent, and
+absent fields read as zero to anything that asked politely.
+
+That is the exact false negative this row exists to avoid. A truncated read of a live channel says
+`scared=0`, `dashing=0`, `dashes=0`, and there is no arithmetic in the report that distinguishes it from a
+fish that genuinely did nothing for an hour. The row was closed by 24 h of cumulative counters moving, which
+a cut line cannot fake - but the instantaneous-gauge half of the argument was resting on a reader that
+could invent zeros, so the fixture is rebuilt through the fixed reader rather than left as an exhibit.
+
+**The fix, at three levels, because one is not enough.** `take_lines()` returns only newline-terminated
+text and hands the tail back for the next chunk. `read_stream()` - split out from the socket so the
+discipline is testable without a television - accumulates completed lines instead of recomputing them from a
+buffer it has already trimmed. `usable()` refuses any sample that lacks one of the reported counters,
+and `sightings()` prints how many samples it discarded and why, so the denominator is never quietly
+smaller. A soak whose every line arrived cut now exits with a refusal instead of reporting zeros.
+
+**Two things this caught about itself, both worth more than the fix.** My first version of `read_stream`
+assigned `out = stats_lines(text)` where it should extend: the buffer was already trimmed to the tail, so the
+completed lines of earlier chunks existed nowhere, and a 75-second soak reported **zero readings on a channel
+that was demonstrably printing eleven**. Only running it against the device found that; the planted controls
+passed. And one planted control failed for the right reason - my synthetic dedupe lines were short, and the
+new field filter correctly rejected them as cut, which is the guard working on its own author.
+
+The promoted fixture is 38 distinct readings over t=89,671..95,256 s of one session, 0 cut lines, with
+`scared` non-zero in 4 samples and `insp` in 3. Its header is generated from the bytes under it, including
+the contiguous sample runs, so a reader can check the provenance claim against the file itself. Related
+corrections to two claims I had already committed (the "1.8-3.3%" rate, which conflated a per-fish window
+with a school-level catch rate) are recorded in 18aw and the DECISION-LOG entry.
+
+Also measured the hard way: the Roku debug console is **single-client**. A second connection while a soak
+holds it receives 39 bytes and then EOF, which is what two "the device went quiet" scares turned out to be.
+That is now in the runbook's console section rather than being rediscovered next time.
+
+Probe `pilot/beh01_hardware_probe.py` is report-only, 12/12 planted controls. No device state changed,
+nothing deployed, no gate touched.

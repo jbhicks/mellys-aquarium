@@ -313,16 +313,21 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       counter named above has fired on hardware - `picks` 0->5,545, `grazes` 0->665, `cleans`
       0->609, `dashes` 0->341, `weaves` 0->245, `hidings` 0->1,520, `chaseOffs` 0->955, `roam`
       0->242, against `flips` +31,729. `dashing`/`scared`/`insp`/`glid` are per-sample GAUGES, not
-      totals, and their windows come from source (`pilot/beh01_hardware_probe.py`, report-only, 10
-      planted controls): `dashT` 1.0-2.0 s, `inspectT` 1.5-2.5 s, `glideT` 1.1 s, `fear`
-      (1.0-0.1)/0.6 = 1.5 s, so a once-a-minute sample has 1.8-3.3% of catching one. Not merely
-      arithmetic: a 7-minute soak caught `scared` at 2 fish (t=89,911 s, night, 26 fish). `visits`
+      totals, and their per-fish windows come from source (`pilot/beh01_hardware_probe.py`,
+      report-only, 12 planted controls): `dashT` 1.0-2.0 s, `inspectT` 1.5-2.5 s, `glideT` 1.1 s,
+      `fear` (1.0-0.1)/0.6 = 1.5 s - which is why a once-a-minute zero convicts nothing. No event
+      RATE is derivable from source, so the school-level catch rate is measured off the device:
+      the soak fixture now holds **38 distinct readings** of one session (t=89,671..95,256 s) with
+      `scared` non-zero in **4** (up to 3 fish) and `insp` in **3** - two of the four "dead" gauges
+      seen firing on a television; `dashing`/`glid` were not caught, not proof either way. `visits`
       is the one true zero and it is design - `visitorCatalog()` returns `[]` "Empty on purpose
-      (2026-11-13)". Two instrument corrections, both mine, are now planted controls: a quiet
-      non-zero total must read UNCHANGED not STILL ZERO, and a console replaying its buffer must
-      not count 33 lines as 33 samples (they were 8). Field classes are traced to their assignment,
-      never by name: `weaves` prints `nWeaves` but that local IS `ctx.weaves`. See DEVLOG 18aw.
-      `check_all` 44/0/0.
+      (2026-11-13)". Three instrument corrections, all mine, are now planted controls: a quiet
+      non-zero total must read UNCHANGED not STILL ZERO; a console replaying its buffer must not
+      count 33 lines as 33 samples (they were 8); and a stats line that arrives without its tail
+      must be DISCARDED, never read as zeros - 31 of the 42 readings one listener received were
+      cut mid-row, and counting them would have manufactured "dead wiring" evidence. Field classes
+      are traced to their assignment, never by name: `weaves` prints `nWeaves` but that local IS
+      `ctx.weaves`. See DEVLOG 18aw. `check_all` 44/0/0.
 - [x] **V-48 FOLLOW-UP: five lane reports over slot B's 8 runtime `.brs` files (A lane, promised on
       the walk).** DONE 2026-12-02: `docs/V48-LANE-REPORTS.md`, one short report per lane, measured
       per-file commit/diff/hunk/definition table, gate wiring verified stage by stage, and two new

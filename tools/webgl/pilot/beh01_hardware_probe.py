@@ -26,6 +26,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -49,6 +50,20 @@ def stats_lines(text):
     return [l.strip() for l in text.splitlines() if "[aquarium] stats" in l]
 
 
+def take_lines(buf):
+    """-> (text of every COMPLETE line, the leftover tail).
+
+    One stats line is 58 fields and arrives split over several `recv()` calls, so the tail of the buffer
+    is always a half-line - and `str.splitlines()` is content to hand that back as if it were a finished
+    line. That is how 30 of the 39 samples in the 2026-12-04 reconnecting soak were captured with 11
+    fields where the full line has 58. A cut sample is not a small sample: it is a sample whose missing
+    counters would be read as zeros, which is the false negative this row exists to avoid, so the tail
+    comes back as leftover for the next recv instead of as data.
+    """
+    parts = buf.split(b"\n")
+    return b"\n".join(parts[:-1]).decode(errors="replace"), parts[-1]
+
+
 def parse(line):
     out = {k: v for k, v in re.findall(r"(\w+)=(-?[\w.:-]+)", line)}
     out["t"] = int(out.get("t", "0s").rstrip("s"))
@@ -56,17 +71,47 @@ def parse(line):
 
 
 def distinct(lines):
-    """Parsed readings, one per distinct `t`, oldest first.
+    """Parsed readings, one per distinct `t`, oldest first, keeping the widest copy of each.
 
     A fresh console connection replays whatever the device still has buffered, so a 7-minute listen
     returns 33 text lines that are 8 distinct readings. Counting lines as samples would have inflated
     every sighting rate by about 4x - including the `scared` sighting this row now closes on.
+
+    Keeping the LAST copy seen, which an early version did, lets a replayed copy win at random; the
+    same `t` can arrive once complete and once cut mid-row, and the cut one is the worse sample. The
+    widest copy is the one the counters are in, so that is what survives.
     """
     by_t = {}
     for line in lines:
         d = parse(line)
-        by_t[d["t"]] = d
+        cur = by_t.get(d["t"])
+        if cur is None or len(d) > len(cur):
+            by_t[d["t"]] = d
     return [by_t[k] for k in sorted(by_t)]
+
+
+def usable(readings, fields=FIELDS):
+    """-> (readings that carry every counter, [(t, missing fields), ...]).
+
+    A CUT line is not a zero sample. The reconnecting soak of 2026-12-04 wrote 39 lines of which 30
+    stopped mid-row, 11 fields where a full stats line has 58: a line still in the socket buffer has no
+    trailing newline, and `str.splitlines()` is content to hand it back as a finished line. Reporting one
+    of those as `scared=0` turns a truncated read into evidence that a behaviour never fires - the exact
+    false negative this row exists to avoid, and it would have been invisible because the number printed
+    like every other zero.
+
+    The test is the 18 counters, not the field count: two of the tracked 24 h lines carry 49 and 50
+    fields instead of 58 and are perfectly good samples, because what they stop short of is the memory
+    tail this tool never reads.
+    """
+    keep, cut = [], []
+    for d in readings:
+        miss = [f for f in fields if f not in d]
+        if miss:
+            cut.append((d["t"], miss))
+        else:
+            keep.append(d)
+    return keep, cut
 
 
 # ---------------------------------------------------------------- source-derived facts
@@ -175,21 +220,36 @@ def visitor_catalog_empty():
 
 
 # ---------------------------------------------------------------- capture
-def read_device(want=1, cap=140):
-    import time
-    s = socket.create_connection((HOST, PORT), timeout=5)
-    s.settimeout(10)
-    buf, out = b"", []
-    t0 = time.time()
+def read_stream(recv, cap=140, want=10 ** 6, sleep=time.sleep):
+    """Collect COMPLETE stats lines from a `recv(n)` callable until `want` lines or `cap` seconds.
+
+    Split out from the socket so the discipline is testable: this is where a half-received line either
+    becomes data or does not, and the version that let it through reported zero readings on a channel
+    that was demonstrably printing eleven.
+    """
+    buf, out, t0 = b"", [], time.time()
     while time.time() - t0 < cap and len(out) < want:
         try:
-            chunk = s.recv(4096)
+            chunk = recv(4096)
         except socket.timeout:
             continue
         if not chunk:
             break
         buf += chunk
-        out = stats_lines(buf.decode(errors="replace"))
+        # Only whole lines are data: see take_lines(). An earlier version parsed the buffer as it stood,
+        # which is how the 2026-12-04 reconnecting soak wrote 30 cut samples out of 39.
+        text, buf = take_lines(buf)
+        # Accumulate, do not recompute: `buf` holds only the unfinished tail now, so the completed lines
+        # of earlier chunks exist nowhere else. Assigning instead of extending made a 75 s soak report
+        # zero readings on a live channel - caught by running it on the wire, not by the controls.
+        out += stats_lines(text)
+    return out
+
+
+def read_device(want=1, cap=140):
+    s = socket.create_connection((HOST, PORT), timeout=5)
+    s.settimeout(10)
+    out = read_stream(s.recv, cap=cap, want=want)
     s.close()
     return out
 
@@ -198,6 +258,112 @@ def load_fixture():
     if not os.path.exists(FIXTURE):
         raise SystemExit("BEH01: no tracked fixture at %s - run --capture first" % FIXTURE)
     return stats_lines(open(FIXTURE, encoding="utf-8").read())
+
+
+def widest(lines):
+    """-> {t: the line with the most fields for that t}.
+
+    The same reading arrives several times (a console replays its buffer) and is not always cut in the
+    same place, so the widest copy is the one that lost no counter. That is the copy to keep.
+    """
+    by_t = {}
+    for line in lines:
+        t = parse(line)["t"]
+        if t not in by_t or len(line) > len(by_t[t]):
+            by_t[t] = line
+    return by_t
+
+
+def soak(secs, quiet=False):
+    """Collect COMPLETE stats lines across reconnects for `secs` seconds.
+
+    The console hangs up once it has replayed its buffer, so one listen yields only what the device still
+    holds: the first soak got 33 text lines that were 8 distinct readings. A soak therefore reconnects until
+    the deadline. Every line comes through `read_device`, which now keeps the unterminated tail in its
+    buffer, so a half-received line can never become a sample - that is the difference between this and
+    the throwaway script whose output had to be thrown away (30 cut lines in 39).
+
+    -> (usable lines, [t of the cut ones], connections made, raw line count)
+    """
+    import time
+    t0, raw, conns = time.time(), [], 0
+    while time.time() - t0 < secs:
+        left = secs - (time.time() - t0)
+        try:
+            got = read_device(want=10 ** 6, cap=min(left, 90))
+        except (socket.error, OSError) as e:
+            if not quiet:
+                print("  reconnect after %s (%s)" % (type(e).__name__, e))
+            time.sleep(2)
+            continue
+        conns += 1
+        raw += got
+        if not got:
+            time.sleep(2)
+    by_t = widest(raw)
+    keep = [by_t[t] for t in sorted(by_t) if not [f for f in FIELDS if f not in parse(by_t[t])]]
+    cut = [t for t in sorted(by_t) if [f for f in FIELDS if f not in parse(by_t[t])]]
+    if not quiet:
+        print("soak: %d s, %d connect(s), %d line(s) -> %d distinct t -> %d usable, %d cut mid-row"
+              % (secs, conns, len(raw), len(by_t), len(keep), len(cut)))
+    return keep, cut, conns, len(raw)
+
+
+def write_soak(new_lines, path=SOAK_FIXTURE):
+    """Merge soak readings into the tracked fixture, keeping every distinct `t`, widest copy first.
+
+    Merging rather than overwriting: the readings already in the file are the ones the DEVLOG and
+    DECISION-LOG quote, so replacing them would quietly orphan a cited number. The header is generated
+    from the bytes in the file, so it cannot drift from them.
+    """
+    old = stats_lines(open(path, encoding="utf-8").read()) if os.path.exists(path) else []
+    by_t = widest(old)
+    for t, l in widest(new_lines).items():
+        if t not in by_t or len(l) > len(by_t[t]):
+            by_t[t] = l
+    lines = [by_t[t] for t in sorted(by_t)]
+    rd = [parse(l) for l in lines]
+    span = rd[-1]["t"] - rd[0]["t"]
+    ts = sorted(parse(l)["t"] for l in lines)
+    # Contiguous sample runs, derived from the bytes: `t` advances ~60 s inside a listen, so a bigger step
+    # than 120 s means the file stitched two separate listens together. Saying so is what lets a reader
+    # judge the span without trusting a hand-written provenance note.
+    runs, r0 = [], ts[0]
+    prev = ts[0]
+    for t in ts[1:]:
+        if t - prev > 120:
+            runs.append((r0, prev))
+            r0 = t
+        prev = t
+    runs.append((r0, prev))
+    seen = {f: [r["t"] for r in rd if int(r.get(f, 0)) > 0] for f in ("scared", "insp", "dashing", "glid")}
+    fired = [f for f in ("scared", "insp", "dashing", "glid") if seen[f]]
+    hdr = ("# BEH-01 gauge soak on real hardware: %s:%s, build 0.25.47.\n"
+           "# %d DISTINCT stats readings, t=%d..%d over %d s (%.1f h), phases %s. Uptime `t` is monotonic\n"
+           "# with no reset, so every reading here is one continuous channel session; the sample times\n"
+           "# fall in %d contiguous run(s): %s.\n"
+           "# Written by `--soak=SECONDS --write` (or `--merge=FILE`), which keeps the widest copy of each\n"
+           "# `t` and stores only lines carrying every reported counter. Why that filter exists: a console\n"
+           "# line still arriving has no trailing newline, and str.splitlines() returns it as if it were\n"
+           "# finished, so a cut line shows the counters it never reached as zeros - the false negative\n"
+           "# this row is about. One early listener lost 31 of the 42 distinct readings it received that\n"
+           "# way, and `--merge` keeps only the 11 that arrived whole.\n"
+           "# Gauges caught firing on hardware here: %s.\n"
+           "# A per-fish window is only 1.1-2.5 s (see gauge_windows()), but the gauge COUNTS FISH and about\n"
+           "# 26 are on screen, so the catch rates above are a measurement off the device, not arithmetic\n"
+           "# from the window: no event rate is derivable from the behaviour source. A gauge not listed was\n"
+           "# simply not caught, which is not proof either way. Read with --sightings.\n"
+           % (HOST, PORT, len(lines), ts[0], ts[-1], span, span / 3600.0,
+              ",".join(sorted({r.get("phase", "?") for r in rd})), len(runs),
+              ", ".join("%d-%d" % (a, b) for a, b in runs),
+              ", ".join("%s (%d of %d samples)" % (f, len(seen[f]), len(lines)) for f in fired)
+              if fired else "NONE in this file",))
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(hdr + "\n".join(lines) + "\n")
+    print("fixture %s: %d reading(s), t=%d..%d (%.1f h), gauges seen firing: %s"
+          % (os.path.relpath(path, REPO), len(lines), rd[0]["t"], rd[-1]["t"], span / 3600.0,
+             ", ".join(fired) if fired else "none"))
+    return len(lines)
 
 
 # ---------------------------------------------------------------- sightings
@@ -212,11 +378,22 @@ def sightings(lines, kinds, label=""):
     readings = distinct(lines)
     if not readings:
         raise SystemExit("BEH01: no readings to report - nothing to say")
+    readings, cut = usable(readings)
+    if not readings:
+        raise SystemExit("BEH01: every sample arrived cut mid-row, so there is no sample to count "
+                         "(%d cut line(s)) - refusing to report zeros that are really unknowns"
+                         % len(cut))
     gauges = gauge_windows()
     span = readings[-1]["t"] - readings[0]["t"]
-    print("\nSIGHTINGS%s: %d distinct sample(s) over %d s (t=%d..%d), phases %s"
+    print("\nSIGHTINGS%s: %d usable sample(s) over %d s (t=%d..%d), phases %s"
           % ((" " + label) if label else "", len(readings), span, readings[0]["t"], readings[-1]["t"],
              ",".join(sorted({r.get("phase", "?") for r in readings}))))
+    if cut:
+        # Say it out loud: a dropped sample is a fact about the wire, and a reader is entitled to know
+        # the denominator is smaller than the log's line count.
+        print("  %d sample(s) DISCARDED as cut mid-row (t=%s): a console line that arrives without its "
+              "tail is missing counters, not reporting them as 0"
+              % (len(cut), ", ".join(str(t) for t, _m in cut[:6])))
     out = {}
     for f in FIELDS:
         if kinds.get(f, ("?",))[0] != "instantaneous" or f not in readings[0]:
@@ -233,7 +410,7 @@ def sightings(lines, kinds, label=""):
         else:
             verdict = ("not seen in %d sample(s)%s" % (
                 len(readings),
-                ", and %s is set for only %.1f-%.1f s per event, so this is not proof either way"
+                ", and %s is set for only %.1f-%.1f s per fish per event, so this is not proof either way"
                 % (gf, glo, ghi) if glo else ", and this tool has no window for it"))
         out[f] = (len(hits), max(vals), verdict)
         print("  %-9s %s" % (f, verdict))
@@ -375,14 +552,50 @@ def selftest():
                   "0 still reads STILL ZERO, so quiet and dead stay different words", c6))
     # A console connection replays buffered lines, so the same reading arrives several times. Counting
     # lines as samples is what a sighting rate is made of, so the dedupe gets its own planted duplicate.
-    one = "t=500s scared=0 flips=1 dashing=0 insp=0 glid=0 pitched=0 calm=0 nightfish=0"
-    dupes = [one.replace("t=500s", "t=900s").replace("scared=0", "scared=2")] + [one] * 9
+    # The lines are built from FIELDS because `usable()` now refuses any sample missing a counter, and a
+    # planted control must be a legal sample or it tests the guard instead of the dedupe.
+    one = "[aquarium] stats t=500s " + " ".join("%s=0" % f for f in FIELDS)
+    dupes = [one.replace("t=500s", "t=900s").replace("scared=0", "scared=2", 1)] + [one] * 9
     dd = distinct(dupes)
     c7 = len(dd) == 2 and dd[-1]["t"] == 900
     sightings(dupes, kinds, "(planted duplicates)")
     c8 = len(distinct(dupes)) == 2
     notes.append(("planted fault: 10 lines carrying 2 distinct readings report as 2 samples, not 10, so "
                   "a replayed buffer cannot inflate a sighting rate", c7 and c8))
+    # The 2026-12-04 reconnecting soak wrote 30 cut samples out of 39: a stats line is 58 fields and
+    # arrives over several recv() calls, so the buffer's tail is always a half-line, and `splitlines()`
+    # hands it back as if it were a reading. Counting one is the false-negative path - a counter the cut
+    # never reached would be reported as a zero. Both halves get tested: the wire discipline and the use.
+    whole = "[aquarium] stats t=500s " + " ".join("%s=0" % f for f in FIELDS)
+    cut_half = whole.replace("t=500s", "t=600s")[:60]
+    text, tail = take_lines((whole + "\n" + cut_half).encode())
+    c9 = stats_lines(text) == [whole] and tail.decode() == cut_half
+    sightings(["[aquarium] stats t=500s " + " ".join("%s=3" % f for f in FIELDS), cut_half], kinds,
+              "(planted cut line)")
+    kept, dropped = usable(distinct([whole, cut_half]))
+    c10 = len(kept) == 1 and len(dropped) == 1 and dropped[0][0] == 600
+    try:
+        sightings([cut_half], kinds, "(planted all-cut)")
+        c11 = False
+    except SystemExit:
+        c11 = True
+    notes.append(("planted fault: a half-received line stays in the buffer instead of becoming a sample, "
+                  "is DISCARDED rather than counted, and a soak of nothing but cut lines refuses to "
+                  "report at all, so a truncated read can never be published as a zero", c9 and c10 and
+                  c11))
+    # The wire discipline itself, without a socket. Three complete readings arrive split across small
+    # chunks, plus a tail that never finishes: an early version of the guard kept only the LAST chunk's
+    # lines, so a channel demonstrably printing eleven readings reported zero. Tiny chunks are the point.
+    wire = ["[aquarium] stats t=%ds " % (700 + 60 * i) + " ".join("%s=%d" % (f, i) for f in FIELDS)
+            for i in range(3)]
+    stream = ("\n".join(wire) + "\n[aquarium] stats t=900s flips=1 dash").encode()
+    it = iter([stream[i:i + 17] for i in range(0, len(stream), 17)])
+    got = read_stream(lambda n: next(it, b""), cap=5, want=3)
+    kept, dropped = usable(distinct(got))
+    c12 = got == wire and len(kept) == 3 and not dropped
+    notes.append(("planted fault: a stream cut into 17-byte chunks yields all 3 complete readings and "
+                  "never the unfinished 4th, so lines are neither lost to the accumulator nor invented "
+                  "from a partial", c12))
     for txt, cond in notes:
         ok += bool(cond)
         print("   %s  %s" % ("PASS" if cond else "FAIL", txt))
@@ -421,14 +634,35 @@ def main():
               % (", ".join(fired) if fired else
                  "NONE in this soak, which is why the 24 h totals carry the verdict, not this file"))
         return 0
+    if any(a.startswith("--merge") for a in args):
+        # Fold a saved raw console capture into the fixture. The file may have been written by anything,
+        # including the pre-fix listener, so nothing is trusted: lines are deduped by `t`, the widest copy
+        # wins, and a line missing any reported counter is DROPPED rather than stored.
+        src = [a.split("=", 1)[1] for a in args if a.startswith("--merge=")]
+        if not src:
+            raise SystemExit("BEH01: --merge wants a file, e.g. --merge=tmp/beh01/console_soak2.txt")
+        raw = stats_lines(open(src[0], encoding="utf-8").read())
+        by_t = widest(raw)
+        keep = [by_t[t] for t in sorted(by_t) if not [f for f in FIELDS if f not in parse(by_t[t])]]
+        print("merge %s: %d line(s) -> %d distinct t -> %d usable, %d cut mid-row (not stored)"
+              % (src[0], len(raw), len(by_t), len(keep), len(by_t) - len(keep)))
+        if "--write" in args:
+            write_soak(keep)
+        else:
+            print("  (dry run: pass --write to fold these into %s)" % os.path.relpath(SOAK_FIXTURE, REPO))
+        return 0
     if any(a.startswith("--soak") for a in args):
         secs = 300
         for a in args:
             if a.startswith("--soak="):
                 secs = int(a.split("=", 1)[1])
-        print("listening to %s:%s for %d s ..." % (HOST, PORT, secs))
-        raw = read_device(want=10 ** 6, cap=secs)
-        sightings(raw, kinds, "(live %ds)" % secs)
+        print("listening to %s:%s for %d s (reconnecting) ..." % (HOST, PORT, secs))
+        keep, cut, conns, n = soak(secs)
+        if cut:
+            print("  cut mid-row and NOT counted as zeros: t=%s" % ", ".join(str(t) for t in cut[:8]))
+        sightings(keep, kinds, "(live %ds, %d connect(s))" % (secs, conns))
+        if "--write" in args:
+            write_soak(keep)
         return 0
     now = read_device(want=1)
     if not now:

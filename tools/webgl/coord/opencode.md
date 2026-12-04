@@ -726,3 +726,46 @@ Settings picker list before saying so. Then wait on V-53/V-54/V-55/V-56/V-57, al
 Gates at this writing: `review_page.py --check` PASS (84 cards, prose-guard 0 uncovered, V-57 grade 3.9 /
 13 w-sentence inside the bar), `check_all` 43/1 - the single FAIL is this journal line, which the gate is
 correct to refuse until it exists. Nothing deployed, no art bytes touched, no gate lowered.
+
+
+## 2026-12-04 01:0x-01:5x — handoff (A duty, opencode): the instrument that closed BEH-01 was itself reporting zeros that were not zeros
+
+Landing today (slot A, `main`, this tree):
+
+- **BEH-01 instrument hardening + fixture rebuild** (this commit). After closing the row I went to fold a
+  second soak into `pilot/fixtures/beh01_gauge_soak.txt` and the merge script crashed: the capture held 39
+  lines of which **30 were cut mid-row** (11 fields where a full stats line carries 58). Root cause was in
+  the tracked tool, not the throwaway script: a console line still arriving has no trailing newline, so
+  `str.splitlines()` returns it as a finished line, and every counter the cut never reached reads as a zero —
+  exactly the false "dead wiring" evidence BEH-01 exists to avoid. Fixed at three levels: `take_lines()` keeps
+  the unterminated tail in the buffer, `read_stream()` (now split out so it is testable) accumulates rather
+  than recomputing, and `usable()` refuses any sample missing a reported counter, printing them as DISCARDED.
+  A soak of nothing but cut lines now exits instead of reporting. Controls 12/12, three of them planted for
+  this defect (a 17-byte-chunked wire that must yield all 3 whole readings and never the 4th half one).
+  One control caught MY new bug in turn: `read_stream` first assigned `out = stats_lines(text)` instead of
+  extending, and a 75 s soak reported ZERO readings on a channel that was demonstrably printing eleven.
+- **Fixture rebuilt through the fixed reader**: 38 distinct readings, t=89,671..95,256 s (1.6 h), one session
+  (monotonic `t`), 7 contiguous runs, 0 cut lines stored. `scared` fired in 4 of 38 (max 3 fish), `insp` in 3
+  of 38 — two of the four "dead" gauges now seen firing on a television. Added `--merge=FILE` so an earlier
+  capture's complete lines can be folded in honestly (31 of its 42 readings were cut and were NOT stored).
+- **Two of my own committed claims corrected in place**, because the regenerated fixture contradicted them:
+  DEVLOG 18aw and the DECISION-LOG row said a once-a-minute sample has "1.8-3.3% of catching" a gauge. That
+  divides a PER-FISH window (1.1-2.5 s) by the sample period and then compares the result with a SCHOOL-level
+  rate; the gauge counts fish and ~26 are on screen, so no rate is derivable from source at all. Measured
+  4/38 and 3/38 now stand in those sentences, with the conflation named.
+- **Console is single-client** (measured: a second connection gets 39 bytes then EOF while a soak holds it).
+  Two "no readings" scares this round were my own second client, not the device.
+- **FUSED-BAND LANE measured** (`pilot/fused_band_anatomy.py`, report-only, 9 controls incl. attestation
+  doctoring). The shipped rule replayed byte-exact against `eye_readability_gate.json`. The puffer is NOT
+  fused paint: its painted eye is 6 px wide at 6x (1 native px, 2 tall) against a floor of 22 px, so
+  `SEG_MIN_W` (8% of HEAD width) can never count it, and the one segment the rung accepts is 112 px away.
+  Fleet-wide: of 10 records that PASS the eye-row law, only 5 have an accepted segment on their own measured
+  pupil. So "fused band" means "fewer than two qualifying segments", never "the paint is fused" - and the
+  rung DOES have its own planted controls (selftest 282-288), contrary to the board row's note.
+
+Gates: `check_all` 44/0/0, `review_page --check` PASS (84 cards), `handoff_check` PASS, probe selftest
+12/12, anatomy selftest 9/9. Nothing deployed, no art bytes touched, no gate changed.
+
+Next on this lane: write the FUSED-BAND finding up as V-58 (the cause is a threshold question, and a gate
+change is the human's word), and answer SET-01 from `/query/active-app`, which does report the selected
+screensaver - contradicting that row's premise that no API exists.

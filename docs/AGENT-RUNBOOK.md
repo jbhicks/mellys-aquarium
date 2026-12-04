@@ -191,6 +191,17 @@ memory, the behaviour counters, and zero error lines. If the screensaver does
 not start, say so plainly — an installed package with no runtime is not
 witnessed.
 
+**Three console facts, each measured the slow way** (2026-12-04, BEH-01):
+
+- The console is **single-client**. A second connection while a soak holds it
+  receives ~39 bytes and then EOF, which looks exactly like a dead channel. One
+  listener at a time; if a read comes back empty, check who holds the socket.
+- A connection replays whatever the device still has **buffered**, so ten text
+  lines may be two distinct readings. Count samples by `t`, never by line.
+- A stats line spans several `recv()` calls. Parse only newline-terminated text:
+  a half-received line has no trailing newline, and a counter the cut never
+  reached is absent — which any reader will happily print as `0`. See DEVLOG 18ay.
+
 ## 5. Prerequisites on a new machine
 
 | need | detail |

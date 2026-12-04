@@ -7879,15 +7879,21 @@ cumulative counter the row named had fired - `dashes` 0 to 341, `weaves` 0 to 24
 `grazes` 0 to 665, `picks` 0 to 5,545, plus `hidings` 1,520 and `chaseOffs` 955, against `flips` +31,729.
 The wiring is alive on hardware.
 
-RULING on what the leftover zeros mean, with `pilot/beh01_hardware_probe.py` (report-only, 10 planted
+RULING on what the leftover zeros mean, with `pilot/beh01_hardware_probe.py` (report-only, 12 planted
 controls). Fields are classified by tracing each printed local to its assignment in
 `source/diagnostics.brs`, never by name: `weaves` prints `nWeaves` but that local *is* `ctx.weaves`, a
 total, and a prefix rule would have explained away a counter that had just moved. `dashing`, `scared`,
 `insp` and `glid` are per-sample gauges whose windows come from the behaviour source - `dashT` 1.0-2.0 s,
 `inspectT` 1.5-2.5 s, `glideT` 1.1 s, and `fear` (1.0 - 0.1) / 0.6 = 1.5 s, an intensity that decays, not a
-timer. A once-a-minute sample has 1.8-3.3% of catching any of them, so their zeros were sampling, not
-behaviour. The point is no longer merely arithmetic: a seven-minute soak caught `scared` at **2 fish**
-(t=89,911 s, night, 26 fish) in 1 of 8 distinct readings.
+timer - so a zero in a once-a-minute sample cannot convict a behaviour whose per-fish window is 1.1-2.5 s.
+That is the whole of what the source supports: no event RATE is derivable from it, and the gauge counts
+fish across a ~26-fish school, so the school-level catch rate is only ever a measurement.
+And it is measured now: the soak fixture holds **38 distinct readings** from one continuous session
+(t=89,671..95,256 s, night), in which `scared` was non-zero in **4 of 38** samples (up to 3 fish) and
+`insp` in **3 of 38** - two of the four gauges the row called dead, seen firing on a television. My first
+write-up of this said "1.8-3.3% of catching one" and reported the soak as 1 sighting in 8; that divided a
+per-fish window by the sample period and then compared the result to a school-level rate, which are
+different quantities, so the numbers are replaced above rather than defended.
 
 `visits` is the one true zero, and it is a design: `visitorCatalog()` returns `[]` "Empty on purpose
 (2026-11-13)", since the octopus and shark left in v0.18.0. Restoring a visitor is a catalogue decision
