@@ -215,13 +215,13 @@ def scan_docs():
 CURATED = [
     ("picker-answer-59",
      "THE SCREEN SAVER IS RUNNING ON YOUR TELEVISION, AND I STILL CANNOT SEE THE MENU",
-     "The install check has asked the same question twice: is Aquarium the screen saver you "
+          "The install check has asked the same question twice: is Aquarium the screen saver you "
      "picked? Tonight I asked the set itself. It gave me most of what I wanted, freely and in "
      "one line.\n\n"
      "WHAT THE DEVICE TELLS ME.\n"
      "Our tank is the screen saver on your television right now. I asked, and the set named "
-     "our build and its number. It also let me read the seconds the channel counts for itself, "
-     "a tally that has now run past twenty-seven hours with no restart.\n\n"
+     "our build and its number. It also let me read the seconds the channel counts for "
+     "itself, a tally that has now run past twenty-seven hours with no restart.\n\n"
      "WHAT IT WILL NOT TELL ME.\n"
      "No list of savers exists for me to read. Three doors answer, and the only one that ever "
      "says the words \"screen saver\" is about phones. A fourth door is not on this build at "
@@ -237,27 +237,32 @@ CURATED = [
      "still missing, and it is the minutes you set. The next build will print it.\n\n"
      "HOW TO SEE MY WORK.\n"
      "The plain file below is the census: each door, and what it answered. Its tool is linked "
-     "beside it, and the picture shows the very same rows. Run that tool with `--selftest` and "
-     "it runs eight checks, three of them planted fakes, including a fake door that does name "
-     "a chosen saver. On that one it must disagree with me.\n\n"
+     "beside it, and the picture shows the very same rows. Run that tool with `--selftest` "
+     "and it runs eight checks, three of them planted fakes, including a fake door that does "
+     "name a chosen saver. On that one it must disagree with me.\n\n"
      "WHAT I DID NOT TOUCH.\n"
      "The install check still prints its line asking for a human look, because that line is "
      "true. I changed no rule about what it accepts.\n\n"
      "WHAT THE WORDS MEAN.\n"
      "Menu = the screen where you pick a saver.\n"
-     "Showing = the short look the menu gives the moment you choose, before anything is set at "
-     "all.\n"
+     "Showing = the short look the menu gives the moment you choose, before anything is set "
+     "at all.\n"
      "Idle wait = the quiet minutes before the television puts something on screen by itself.\n"
-     "Listener = a small program here that watches the cable to the television and writes down "
-     "what it hears.\n"
+     "Listener = a small program here that watches the cable to the television and writes "
+     "down what it hears.\n"
      "Door = one of the web pages a Roku answers, each of which replies to a different "
      "question.\n\n"
-     "YOUR CALL: A means yes, you chose Aquarium in that menu, and the two installs are in use "
-     "rather than sitting on the set. B: you only saw it from the installing page, or never "
-     "looked. Then the row stays open, and the listener answers it alone after the next "
+     "YOUR CALL: A means yes, you chose Aquarium in that menu, and the two installs are in "
+     "use rather than sitting on the set. B: you only saw it from the installing page, or "
+     "never looked. Then the row stays open, and the listener answers it alone after the next "
      "install. C: you will look now and tell me what you see. If you remember choosing it, A "
      "is a single word and the row closes tonight. If you do not remember, one glance at the "
-     "set is all C asks. Reply A, B or C.",
+     "set is all C asks. Reply A, B or C.\n\n"
+     "VERDICT 2026-12-04 (human, queue walk): A - yes, you picked it. Builds 46 and 47 are "
+     "recorded as in use on the television, not merely sitting on the set. The row closes on "
+     "your word. The listener stays in the toolchain anyway, as a free cross-check: its first "
+     "real unassisted start can only arrive after the next install, and by then the boot line "
+     "will carry your wait time too.",
      "shots/SET-01/picker_census.png shots/SET-01/picker_census.txt pilot/set01_picker_census.py pilot/beh01_hardware_probe.py tools/verify_deploy.py",
      "tools/webgl/pilot/set01_picker_census.py, tools/webgl/pilot/beh01_hardware_probe.py, "
      "source/diagnostics.brs, tools/verify_deploy.py, tools/webgl/coord/BOARD.md row SET-01"),
@@ -1548,7 +1553,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-59", "card": "picker-answer-59", "status": "open",
+    {"vid": "V-59", "card": "picker-answer-59", "status": "signed",
+      "signed": "VERDICT 2026-12-04 (OpenCode click): A - ACCEPTED: yes, Aquarium was picked in Settings > Theme > Screensavers. Builds 46 and 47 are therefore IN USE on .158, not merely installed; SET-01 closes on this word, and the V-46 on-panel looks inherit that standing. The unassisted-start listener stays as a free cross-check for future deploys.",
      "title": "The aquarium is running as your screen saver, and nothing on the network can say you chose it",
      "short": "The install check asks every time whether Aquarium is picked in the menu, and that ask has "
               "gone unanswered over two installs. Measured tonight: the set names the saver that is "

@@ -8021,3 +8021,8 @@ than an open row on two installs. Evidence: `shots/SET-01/picker_census.txt` and
 
 Nothing deployed, no device state changed, no gate's judgement altered. `check_all` 44/0/0, census 8/8,
 probe 15/15, anatomy 12/12.
+
+## 2026-12-04 — VERIFY-59 verdict (OpenCode click): A - ACCEPTED: yes, Aquarium was picked in Settings > Theme > Screensavers. Builds 46 and 47 are therefore IN USE on .158, not merely installed; SET-01 closes on this word, and the V-46 on-panel looks inherit that standing. The unassisted-start listener stays as a free cross-check for future deploys. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-04: **A - ACCEPTED: yes, Aquarium was picked in Settings > Theme > Screensavers. Builds 46 and 47 are therefore IN USE on .158, not merely installed; SET-01 closes on this word, and the V-46 on-panel looks inherit that standing. The unassisted-start listener stays as a free cross-check for future deploys.**
+- VERIFY-59 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

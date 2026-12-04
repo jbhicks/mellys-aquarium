@@ -291,7 +291,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       instrument limit and hold the rule change until V-53's human-verified anchors land (E1 law),
       B fund a bigger painted eye (art word), C do nothing. Recommendation A. No art, no threshold,
       no shipped verdict moved. DEVLOG 18az.
-- [ ] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
+- [x] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
       The deploy gate prints `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium'
       is listed and selected` on every install because Roku exposes no picker-list API, and it has been
       unanswered across both installs today. One screen, one photo. Until it is answered, builds 46 and
@@ -312,6 +312,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       controls, and a 120 s run at 02:24 correctly reported 0 on a 27 h session. `sswait=` added to the
       channel's start line so the next deploy knows how long to watch: preparation, not evidence, until it
       reaches the device.
+      **CLOSED 2026-12-04 on the human word (V-59 = A).** Aquarium WAS picked in the picker, so builds 46
+      and 47 are in use on `.158`, which is what the gate could not prove from the network. The census stands
+      as the record of why the question could not be automated, and `--starts=SECONDS` stays available as a
+      free cross-check: after the next deploy it should see an unassisted start with `sswait=` on the boot
+      line, and if it does not, that is a fresh question rather than a closed one.
 - [ ] **REEF-07: capture a before/after still pair for the `mid_reef` alpha seam fix (`2e8d599`).** The
       THE STATED BLOCKER IS FALSE, AND THE COMPUTED HALF IS DONE (2026-12-04, A duty): The row says
       the fix is not on the device: wrong on both counts, measured. (a) The staged zip is build 47

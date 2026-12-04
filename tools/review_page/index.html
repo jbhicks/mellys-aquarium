@@ -82,35 +82,8 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">7 open sign-off(s) · 79 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-04 03:13 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (7)</h2><article class="open" id="picker-answer-59"><div class="badge badge-open">VERIFY-59 · NEEDS DECISION</div><h3>THE SCREEN SAVER IS RUNNING ON YOUR TELEVISION, AND I STILL CANNOT SEE THE MENU</h3><p class="ask">The install check has asked the same question twice: is Aquarium the screen saver you picked? Tonight I asked the set itself. It gave me most of what I wanted, freely and in one line.
-
-WHAT THE DEVICE TELLS ME.
-Our tank is the screen saver on your television right now. I asked, and the set named our build and its number. It also let me read the seconds the channel counts for itself, a tally that has now run past twenty-seven hours with no restart.
-
-WHAT IT WILL NOT TELL ME.
-No list of savers exists for me to read. Three doors answer, and the only one that ever says the words &quot;screen saver&quot; is about phones. A fourth door is not on this build at all. So: the set names what is running, never what you chose.
-
-WHY THOSE ARE NOT THE SAME.
-Pick a saver in the menu and the television shows it to you at once. A showing. Nothing more. Being chosen is a different fact, one about tomorrow, and from this side the two look exactly alike. Your menu I cannot see.
-
-THE TEST THAT SETTLES IT WITHOUT YOU.
-If the tank shows up by itself after the set has sat unused, then the set chose it. No hand was on the remote, and a showing cannot do that. I built the listener tonight. It waits for that start, and it is written so a reconnect cannot fake one. One number is still missing, and it is the minutes you set. The next build will print it.
-
-HOW TO SEE MY WORK.
-The plain file below is the census: each door, and what it answered. Its tool is linked beside it, and the picture shows the very same rows. Run that tool with <code>--selftest</code> and it runs eight checks, three of them planted fakes, including a fake door that does name a chosen saver. On that one it must disagree with me.
-
-WHAT I DID NOT TOUCH.
-The install check still prints its line asking for a human look, because that line is true. I changed no rule about what it accepts.
-
-WHAT THE WORDS MEAN.
-Menu = the screen where you pick a saver.
-Showing = the short look the menu gives the moment you choose, before anything is set at all.
-Idle wait = the quiet minutes before the television puts something on screen by itself.
-Listener = a small program here that watches the cable to the television and writes down what it hears.
-Door = one of the web pages a Roku answers, each of which replies to a different question.
-
-YOUR CALL: A means yes, you chose Aquarium in that menu, and the two installs are in use rather than sitting on the set. B: you only saw it from the installing page, or never looked. Then the row stays open, and the listener answers it alone after the next install. C: you will look now and tell me what you see. If you remember choosing it, A is a single word and the row closes tonight. If you do not remember, one glance at the set is all C asks. Reply A, B or C.</p><div class="ev-stack"><figure class="shot"><a href="/shots/SET-01/picker_census.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/SET-01/picker_census.png" alt="picker census"></a><figcaption>picker census</figcaption></figure><a class="py" href="/pilot/set01_picker_census.py">set01_picker_census.py</a><a class="py" href="/pilot/beh01_hardware_probe.py">beh01_hardware_probe.py</a><a class="py" href="/shots/SET-01/picker_census.txt">picker_census.txt</a></div><div class="src">source: tools/webgl/pilot/set01_picker_census.py, tools/webgl/pilot/beh01_hardware_probe.py, source/diagnostics.brs, tools/verify_deploy.py, tools/webgl/coord/BOARD.md row SET-01</div></article><article class="open" id="eye-fault-58"><div class="badge badge-open">VERIFY-58 · NEEDS DECISION</div><h3>THE LAST EYE FAILURE IS NOT BAD PAINT: THE TEST CANNOT SEE THIS FISH&#x27;S EYE</h3><p class="ask">One fish still fails our eye check, and the note on it blames the paint. I measured the paint. It is not the problem, and the word in the note is not a finding.
+<p class="meta">6 open sign-off(s) · 80 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-04 07:34 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (6)</h2><article class="open" id="eye-fault-58"><div class="badge badge-open">VERIFY-58 · NEEDS DECISION</div><h3>THE LAST EYE FAILURE IS NOT BAD PAINT: THE TEST CANNOT SEE THIS FISH&#x27;S EYE</h3><p class="ask">One fish still fails our eye check, and the note on it blames the paint. I measured the paint. It is not the problem, and the word in the note is not a finding.
 
 WHAT THE CHECK ACTUALLY COUNTS.
 It cuts a flat strip across the head and looks for dark shapes. A shape counts only if it is wide enough, and wide enough means eight per cent of the head. So the bar is set by the head, not by the eye. When fewer than two shapes pass, the check prints one fixed message. That message names the paint, but it really means: I found too few wide shapes.
@@ -276,7 +249,36 @@ Anchor = the one exact spot the checker measures. Pupil = the dark dot in the mi
 HOW TO CHECK MY WORK.
 <code>.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py</code> rebuilds the sheet from the tracked sprite bytes, and <code>.venv/bin/python tools/webgl/pilot/eye_anchor_neighbourhood.py --species green_chromis --point 210,132 --sweep</code> rebuilds the five-frame panel above. Add <code>--selftest</code> for its four controls. A planted pupil has to land under the drawn circle, and a named square has to map back to the box the grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet rather than shipping half a sheet.
 
-YOUR CALL: four short answers, in the order above.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-PALE/pale_anchors.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-PALE/pale_anchors.png" alt="pale anchors"></a><figcaption>pale anchors</figcaption></figure><figure class="shot"><a href="/shots/EYE-ANCHOR/anchor_neighbourhood.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ANCHOR/anchor_neighbourhood.png" alt="anchor neighbourhood"></a><figcaption>anchor neighbourhood</figcaption></figure><figure class="shot"><a href="/shots/EYE-ANCHOR/green_chromis_sweep.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ANCHOR/green_chromis_sweep.png" alt="green chromis sweep"></a><figcaption>green chromis sweep</figcaption></figure><a class="py" href="/shots/EYE-PALE/pale_anchors.txt">pale_anchors.txt</a><a class="py" href="/shots/EYE-ANCHOR/green_chromis_sweep.txt">green_chromis_sweep.txt</a></div><div class="src">source: tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, tools/webgl/shots/EYE-OTHER/other_frames.json</div></article><h2 class="section-head">Signed-off &amp; History (79)</h2><article class="pinned" id="deploy-47-51"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-03 (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD</div><h3>THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT</h3><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
+YOUR CALL: four short answers, in the order above.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-PALE/pale_anchors.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-PALE/pale_anchors.png" alt="pale anchors"></a><figcaption>pale anchors</figcaption></figure><figure class="shot"><a href="/shots/EYE-ANCHOR/anchor_neighbourhood.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ANCHOR/anchor_neighbourhood.png" alt="anchor neighbourhood"></a><figcaption>anchor neighbourhood</figcaption></figure><figure class="shot"><a href="/shots/EYE-ANCHOR/green_chromis_sweep.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ANCHOR/green_chromis_sweep.png" alt="green chromis sweep"></a><figcaption>green chromis sweep</figcaption></figure><a class="py" href="/shots/EYE-PALE/pale_anchors.txt">pale_anchors.txt</a><a class="py" href="/shots/EYE-ANCHOR/green_chromis_sweep.txt">green_chromis_sweep.txt</a></div><div class="src">source: tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, tools/webgl/shots/EYE-OTHER/other_frames.json</div></article><h2 class="section-head">Signed-off &amp; History (80)</h2><article class="pinned" id="picker-answer-59"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-04 (OpenCode click): A - ACCEPTED: yes, Aquarium was picked in Settings &gt; Theme &gt; Screensavers</div><h3>THE SCREEN SAVER IS RUNNING ON YOUR TELEVISION, AND I STILL CANNOT SEE THE MENU</h3><p class="ask">The install check has asked the same question twice: is Aquarium the screen saver you picked? Tonight I asked the set itself. It gave me most of what I wanted, freely and in one line.
+
+WHAT THE DEVICE TELLS ME.
+Our tank is the screen saver on your television right now. I asked, and the set named our build and its number. It also let me read the seconds the channel counts for itself, a tally that has now run past twenty-seven hours with no restart.
+
+WHAT IT WILL NOT TELL ME.
+No list of savers exists for me to read. Three doors answer, and the only one that ever says the words &quot;screen saver&quot; is about phones. A fourth door is not on this build at all. So: the set names what is running, never what you chose.
+
+WHY THOSE ARE NOT THE SAME.
+Pick a saver in the menu and the television shows it to you at once. A showing. Nothing more. Being chosen is a different fact, one about tomorrow, and from this side the two look exactly alike. Your menu I cannot see.
+
+THE TEST THAT SETTLES IT WITHOUT YOU.
+If the tank shows up by itself after the set has sat unused, then the set chose it. No hand was on the remote, and a showing cannot do that. I built the listener tonight. It waits for that start, and it is written so a reconnect cannot fake one. One number is still missing, and it is the minutes you set. The next build will print it.
+
+HOW TO SEE MY WORK.
+The plain file below is the census: each door, and what it answered. Its tool is linked beside it, and the picture shows the very same rows. Run that tool with <code>--selftest</code> and it runs eight checks, three of them planted fakes, including a fake door that does name a chosen saver. On that one it must disagree with me.
+
+WHAT I DID NOT TOUCH.
+The install check still prints its line asking for a human look, because that line is true. I changed no rule about what it accepts.
+
+WHAT THE WORDS MEAN.
+Menu = the screen where you pick a saver.
+Showing = the short look the menu gives the moment you choose, before anything is set at all.
+Idle wait = the quiet minutes before the television puts something on screen by itself.
+Listener = a small program here that watches the cable to the television and writes down what it hears.
+Door = one of the web pages a Roku answers, each of which replies to a different question.
+
+YOUR CALL: A means yes, you chose Aquarium in that menu, and the two installs are in use rather than sitting on the set. B: you only saw it from the installing page, or never looked. Then the row stays open, and the listener answers it alone after the next install. C: you will look now and tell me what you see. If you remember choosing it, A is a single word and the row closes tonight. If you do not remember, one glance at the set is all C asks. Reply A, B or C.
+
+VERDICT 2026-12-04 (human, queue walk): A - yes, you picked it. Builds 46 and 47 are recorded as in use on the television, not merely sitting on the set. The row closes on your word. The listener stays in the toolchain anyway, as a free cross-check: its first real unassisted start can only arrive after the next install, and by then the boot line will carry your wait time too.</p><div class="ev-grid"><figure class="shot"><a href="/shots/SET-01/picker_census.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/SET-01/picker_census.png" alt="picker census"></a><figcaption>picker census</figcaption></figure><a class="py" href="/pilot/set01_picker_census.py">set01_picker_census.py</a><a class="py" href="/pilot/beh01_hardware_probe.py">beh01_hardware_probe.py</a><a class="py" href="/shots/SET-01/picker_census.txt">picker_census.txt</a></div><div class="src">source: tools/webgl/pilot/set01_picker_census.py, tools/webgl/pilot/beh01_hardware_probe.py, source/diagnostics.brs, tools/verify_deploy.py, tools/webgl/coord/BOARD.md row SET-01</div></article><article class="pinned" id="deploy-47-51"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-03 (OpenCode click): ACCEPT BUILD 47 AS COVERED BY THE BUILD-46 WORD</div><h3>THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT</h3><p class="ask">THE SCREENSAVER IS RUNNING BUILD 47, AND NO WORD COVERS IT. Two agents wrote to one device inside ten minutes, so the question is which bytes you are being asked to judge.
 
 Slot B installed build 47 at 22:50 and wrote it in its own journal. At 22:5x I installed build 46, because VERIFY-45 gave its word for build 46 on this device. Nothing on file authorises build 47 on any device. Both installs were real, and the stick holds one build, so what you see is whatever ran last. Measured on the device now: it answers <code>&lt;screensaver id=&quot;dev&quot; type=&quot;ssvr&quot; version=&quot;0.25.47&quot;&gt;</code>, and it had been running 45 minutes.
 
