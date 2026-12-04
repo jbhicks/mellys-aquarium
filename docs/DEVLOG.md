@@ -2691,3 +2691,73 @@ calibration.
 
 No art bytes touched, no threshold changed, no gate edited. `eye_ring_anatomy.py` selftest 9/9, 16/16
 attestations, `check_all` 44/0/0, hub audit PASS with 83 cards and 4 open.
+
+
+## 18aw. Four behaviour counters that looked dead had only been watched for too short a time
+
+BEH-01 was raised from a 45-minute window on `.158` (build 0.25.47, 2026-12-02 23:5x). It was a good
+row because it separated the two explanations honestly: `flips=414` and `pitched=4..7` proved motion was
+alive, while `dashes`, `dashing`, `scared`, `weaves`, `cleans`, `grazes`, `picks` and `visits` all read 0 -
+so either the screensaver never reaches the conditions those behaviours need, or the wiring is dead and
+the lane has only ever been green inside the sim. Both are bad, and a 45-minute window cannot tell them
+apart. What it can do is be wrong about *why*, which is what happened.
+
+**The long window arrived for free.** The channel had simply kept running. The same session that produced
+the 45-minute readings was still up at 23:3x the next day, so the second witness is the first one plus
+**86,367 s of device runtime - 24.0 h**, sampled at t=2,463 s and t=88,830 s, night phase at both ends,
+fps 39.9 to 48.0. Over that window the totals moved:
+
+| field | at 0.7 h | at 24.7 h | delta |
+|---|---|---|---|
+| `flips` | 398 | 32,127 | +31,729 |
+| `picks` | 0 | 5,545 | +5,545 |
+| `grazes` | 0 | 665 | +665 |
+| `cleans` | 0 | 609 | +609 |
+| `dashes` | 0 | 341 | +341 |
+| `weaves` | 0 | 245 | +245 |
+| `hidings` | 0 | 1,520 | +1,520 |
+| `chaseOffs` | 0 | 955 | +955 |
+| `foodClouds` | 0 | 488 | +488 |
+| `roam` | 0 | 242 | +242 |
+
+Every cumulative counter the row named as stuck has fired on real hardware, and `picks` has out-fired
+everything except `flips`. The wiring is not dead.
+
+**Why the remaining zeros are not the same kind of zero.** `dashing` sitting at 0 while `dashes` climbs
+is not a contradiction: one is `ctx.dashes`, a total that only ever grows, and the other is a count,
+taken at the sample instant, of fish currently mid-dash. To keep that distinction from being guessed at,
+`pilot/beh01_hardware_probe.py` reads it out of `source/diagnostics.brs` and refuses to classify a field
+it cannot trace - and tracing is necessary, because `weaves` prints `nWeaves`, an `n*` name, while
+`nWeaves` is assigned straight from `ctx.weaves` behind an invalid-guard. A name-prefix rule calls a total
+a gauge. That is exactly the mistake that would have let this row close as "explained": it would have
+allowed me to wave away a counter that had just gone 0 to 245.
+
+Each gauge's own window comes from the behaviour source, not from a typed table, and they differ:
+`dashT` is `1.0 + p.aggr * 1.0` with `aggr` documented 0..1, so 1.0-2.0 s; `inspectT` is `1.5 + Rnd(0) *
+1.0`; `glideT` is 1.1 s; and `fear` is an *intensity*, not a timer - set to 1.0, decayed at 0.6 per second,
+counted while above 0.1, so it is visible for (1.0 - 0.1) / 0.6 = **1.5 s**. A once-a-minute sample has
+about 2.5% (dash), 2.5% (fear), 3.3% (inspect) and 1.8% (glide) of catching its gauge. Those four zeros
+were the expected result of the sampling rate, not a finding about the fish.
+
+**And then a gauge was caught firing.** A seven-minute soak (`fixtures/beh01_gauge_soak.txt`) produced 33
+console lines that are **8 distinct readings** - a fresh console connection replays whatever the device
+still has buffered, and counting lines as samples would have inflated every rate about 4x. In one of
+those eight samples, at t=89,911 s (night, hour 24.0, 26 fish, 38.6 fps), `scared` read **2 fish**. An
+instantaneous gauge the row called dead is measurably alive, seen doing the thing.
+
+**One zero is real, and it is a design.** `visits` stayed 0 across the whole 24 h, and it is the only
+field the row named that did not move. `source/fish_catalog.brs` says why: `visitorCatalog()` returns `[]`
+- "Empty on purpose (2026-11-13): no large visitor is at the fish line." A counter on an empty catalog is
+not broken wiring, and the octopus and shark left the tank in v0.18.0. If a visitor is ever wanted again,
+that is a catalogue decision, not a bug fix.
+
+**Two corrections, both mine.** (1) I reported this round that the dev channel was *uninstalled*, from
+`/query/apps` listing only the 14 store apps. That is wrong: this channel is a screensaver, so it
+appears as `<screensaver id="dev" type="ssvr" version="0.25.47">` and not in the app list at all. Slot B's
+build-47 witness stands, and build 47 is on the television right now, ~24.7 h into one session. The
+console on :8087 is the witness, not `/query/apps`. (2) My first version of the probe printed "TOTAL
+STILL ZERO" for `dashes` 341 to 341 - a statement about a number the same row shows is not zero. Both
+are now planted controls: the classifier re-runs against a doctored `diagnostics.brs`, the fear window
+re-runs against a doubled decay rate, duplicates re-run through the dedupe, and a quiet non-zero total
+must stay a different word from a dead one. 10/10 controls, report-only, no behaviour code touched.
+`check_all` 44/0/0.

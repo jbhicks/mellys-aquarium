@@ -7867,3 +7867,36 @@ earlier "the rule is missing pupil contrast" claim is refuted by the fleet (`sad
 ring/disc 1.691 under garibaldi's failing 1.780); coverage is the discriminator, and V-52A must be
 derived as coverage against human-verified anchors, which still requires V-53 first (E1). No threshold
 lowered, no species moved, `check_all` 44/0/0, hub audit PASS (83 cards, 4 open).
+
+
+## 2026-12-04 - BEH-01 closed: the premise was a too-short window, not dead wiring
+
+The row asked a fair question from 45 minutes of real hardware - eight behaviour counters at zero while
+`flips` climbed, so conditions the screensaver never reaches, or wiring dead outside the sim? It was
+answered by measurement, not by waiting for a new build: the same channel session had simply kept running,
+and 24.0 h later (`tools/webgl/pilot/fixtures/beh01_hardware_window.txt`, t=2,463 s to t=88,830 s) every
+cumulative counter the row named had fired - `dashes` 0 to 341, `weaves` 0 to 245, `cleans` 0 to 609,
+`grazes` 0 to 665, `picks` 0 to 5,545, plus `hidings` 1,520 and `chaseOffs` 955, against `flips` +31,729.
+The wiring is alive on hardware.
+
+RULING on what the leftover zeros mean, with `pilot/beh01_hardware_probe.py` (report-only, 10 planted
+controls). Fields are classified by tracing each printed local to its assignment in
+`source/diagnostics.brs`, never by name: `weaves` prints `nWeaves` but that local *is* `ctx.weaves`, a
+total, and a prefix rule would have explained away a counter that had just moved. `dashing`, `scared`,
+`insp` and `glid` are per-sample gauges whose windows come from the behaviour source - `dashT` 1.0-2.0 s,
+`inspectT` 1.5-2.5 s, `glideT` 1.1 s, and `fear` (1.0 - 0.1) / 0.6 = 1.5 s, an intensity that decays, not a
+timer. A once-a-minute sample has 1.8-3.3% of catching any of them, so their zeros were sampling, not
+behaviour. The point is no longer merely arithmetic: a seven-minute soak caught `scared` at **2 fish**
+(t=89,911 s, night, 26 fish) in 1 of 8 distinct readings.
+
+`visits` is the one true zero, and it is a design: `visitorCatalog()` returns `[]` "Empty on purpose
+(2026-11-13)", since the octopus and shark left in v0.18.0. Restoring a visitor is a catalogue decision
+for the human, not a defect to fix.
+
+Also corrected, against my own claim earlier this round: I reported the dev channel uninstalled because
+`/query/apps` listed only the 14 store apps. Wrong instrument - this channel is a screensaver and reports
+as `<screensaver id="dev" type="ssvr" version="0.25.47">`, so build 47 is on the television now, ~24.7 h
+into one session, and slot B's witness stands. The console on :8087 is the witness. Two of my own
+instrument's false statements are now planted controls: a quiet non-zero total must read UNCHANGED, not
+STILL ZERO, and a replayed console buffer must not count 33 lines as 33 samples. No behaviour code
+touched, no gate changed, `check_all` 44/0/0.
