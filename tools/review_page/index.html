@@ -82,8 +82,48 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">1 open sign-off(s) · 86 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-04 09:20 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (1)</h2><article class="open" id="pale-no-eye-60"><div class="badge badge-open">VERIFY-60 · NEEDS DECISION</div><h3>THREE PALE FISH HAVE NO EYE IN THE FRAME THAT SHIPS</h3><p class="ask">Your answer on the last card moved this out of the checker and into the art. Three fish have no eye to point at, and I cannot fix that with anchors.
+<p class="meta">2 open sign-off(s) · 86 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-04 11:16 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (2)</h2><article class="open" id="where-the-ring-goes-61"><div class="badge badge-open">VERIFY-61 · NEEDS DECISION</div><h3>THE RING IS IN THE ART. IT ALMOST ALL DIES IN THE SHAKE-DOWN.</h3><p class="ask">Your answer on V-56 was paint the ring into the source skin and re-bake. I built the tool to do that, and it said my reason for asking was wrong. Twice. So the work is parked and you are the one who decides the next move.
+
+WHAT I GOT WRONG.
+The card you answered said the 3D skin holds only 593 pixels of the eye colour, and that its densest patch is a fin edge. That number was the skin searched for a colour I had taken off the shipped frame, which is paint mixed with lamp light rather than the flat colour in the drawing. Search for the wrong colour, and an empty result proves nothing.
+The second wrong thing is worse, because it would have wasted the work. The bake does not read the 3D skin at all: it reads the keyed cutout, the flat fish at <code>tools/fish-photo/cut/</code>. Painting a skin could never have reached the frame you swim.
+
+WHAT I MEASURED INSTEAD, WITH THE RIGHT COLOUR.
+I read the ring colour off the file the bake really uses, then asked each file the same thing: how much of that gold still survives at the eye. For the garibaldi the colour is [170, 115, 50], and its band is genuinely one colour, so it can be counted.
+The source render holds 353 pixels of it at the pupil, and 20,015 across the fish.
+The keyed cutout is the same at the eye, because keying only lifts out the background.
+The 3D skin, which I blamed for all of this, keeps 265 there and 1,040 across the sheet, so it is not bare.
+Then the shipped frame. Two pixels.
+That is the whole story in one line. The paint arrives, and the shake-down from a fish 992 pixels long into a frame 96 pixels wide carries 351 of those 353 away with it.
+
+HOW MUCH PAINT WOULD LIVE.
+I painted that gold back over the real cutout, thick to thin, and shook each one down to frame size. A full band leaves 22 pixels at the eye. Thin it to half, and you are down to 3, while thirty percent still clears the floor by a hair. Five percent leaves one pixel, and one pixel is dust, not a marking. What swims on your television now sits at 2, so a solid band is measured to read about eleven times stronger, and the file to paint is the cutout.
+
+THE MANDARIN CANNOT BE COUNTED THIS WAY.
+Its eye marking is two colours: a red crescent crossed by a blue band, over an orange head. One colour cannot name it, so I refuse its counts rather than print a blend. Its brightness steps still measure, and they say the same story: 36.1 luma over the head in the cutout, against 15.8 in the shipped frame. But no paint spec can be read off that fish by a colour probe, and hand work is the only road it has.
+
+ONE MORE THING THE PROBE CAUGHT.
+The skin&#x27;s own notes claim it was cut from a box in the source render. The box is the right size and the wrong place, off by some 246 pixels in x. So that skin came from an earlier drawing of the same fish, and its notes do not register to the render we ship from. Worth knowing before anyone trusts a crop box again.
+
+WHAT THE CHOICES ARE.
+A. Thicken the ring in the cutout, at the spec above, and re-bake. Garibaldi first, one fish, since it is the one I can measure. The mandarin needs a hand, not a spec.
+B. Film the head-on frames from the model. This also answers V-60, so one run settles two cards.
+C. Record the honest limit: 10 luma over the head ships today, and close the lane.
+I would take A on the garibaldi, then look. My earlier pick was aimed at the wrong file.
+
+WHAT THE WORDS MEAN.
+Cutout = the fish cut out of its background, flat, and the file the bake starts from.
+Bake = the step that turns that flat fish into the small frames a fish swims from.
+Shake-down = shrinking a drawing until fine marks vanish.
+Luma = brightness, from 0 to 255.
+Frame = one picture in the row a fish swims from.
+Pixel = one dot of a picture.
+Notes = the side file that records where an asset came from.
+Probe = a script that only measures, and changes nothing.
+
+HOW TO CHECK MY WORK.
+<code>pilot/eye_ring_source_trace.py</code> is report-only. <code>--selftest</code> plants 17 cases: a ring that must read back as itself, a thin one the shake-down must lose, a blend that must be refused, and the old wrong method, which must report no pigment. <code>--panel</code> writes the sheet beside this card, with the pixels it counted painted on so you can see each pick.</p><div class="ev-stack"><figure class="shot"><a href="/shots/EYE-TRACE/ring_trace.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-TRACE/ring_trace.png" alt="ring trace"></a><figcaption>ring trace</figcaption></figure><figure class="shot"><a href="/shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png" alt="garibaldi damselfish r photo vs sheet"></a><figcaption>garibaldi damselfish r photo vs sheet</figcaption></figure><a class="py" href="/shots/EYE-TRACE/ring_trace.txt">ring_trace.txt</a></div><div class="src">source: tools/webgl/pilot/eye_ring_source_trace.py, tools/fish-photo/swim.py, tools/fish-photo/cut/, docs/DECISION-LOG.md, tools/webgl/coord/BOARD.md</div></article><article class="open" id="pale-no-eye-60"><div class="badge badge-open">VERIFY-60 · NEEDS DECISION</div><h3>THREE PALE FISH HAVE NO EYE IN THE FRAME THAT SHIPS</h3><p class="ask">Your answer on the last card moved this out of the checker and into the art. Three fish have no eye to point at, and I cannot fix that with anchors.
 
 WHAT I MEASURED AFTER YOU ANSWERED.
 Our own source render has the eye on all four. Each one is a dark pupil with a band 10 to 49 times brighter around it. The judged frame does not have it. The mark there is 3 to 5 by 6.5 to 10 native pixels, and that is a stripe. Only the yellow tang keeps a round mark, and it is one pixel wide.
@@ -195,7 +235,7 @@ Run <code>pilot/reef07_seam_pair.py</code> with <code>--selftest</code> and it s
 
 YOUR CALL: A accepts the built pair as the record and closes REEF-07. B hands me the screen-page password so I can send you a real photograph of the same band. C leaves it open and takes the photo at the next deploy anyway. My pick is A, because the built rows and the one real photo already agree, and B is worth it only if you would rather see the glass yourself. Reply A, B or C.
 
-VERDICT 2026-12-04 (human, queue walk): A - the built pair is enough. The line is gone from the shipped bytes, three measurements agree, and the photographed half is not owed: no developer password goes into the toolchain for a picture the numbers already carry. REEF-07 closes as measured, and the reef base has no open pixel question left.</p><div class="ev-grid"><figure class="shot"><a href="/shots/REEF07/seam_pair.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/REEF07/seam_pair.png" alt="seam pair"></a><figcaption>seam pair</figcaption></figure><a class="py" href="/pilot/reef07_seam_pair.py">reef07_seam_pair.py</a><a class="py" href="/shots/REEF07/readings.txt">readings.txt</a></div><div class="src">source: tools/webgl/pilot/reef07_seam_pair.py, tools/sim/environment_laws.py, tools/webgl/coord/BOARD.md row REEF-07</div></article><article class="pinned" id="eye-ring-paint-56"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-04 (OpenCode click): A - PAINT THE RING INTO THE SOURCE SKIN OF BOTH FISH AND RE-BAKE, so the ring survives on every frame</div><h3>TWO FISH HAVE NO EYE RING, AND IT IS MISSING FROM THE SOURCE ART</h3><p class="ask">One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. The answer differs per fish, and for one of them the question was the wrong one.
+VERDICT 2026-12-04 (human, queue walk): A - the built pair is enough. The line is gone from the shipped bytes, three measurements agree, and the photographed half is not owed: no developer password goes into the toolchain for a picture the numbers already carry. REEF-07 closes as measured, and the reef base has no open pixel question left.</p><div class="ev-grid"><figure class="shot"><a href="/shots/REEF07/seam_pair.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/REEF07/seam_pair.png" alt="seam pair"></a><figcaption>seam pair</figcaption></figure><a class="py" href="/pilot/reef07_seam_pair.py">reef07_seam_pair.py</a><a class="py" href="/shots/REEF07/readings.txt">readings.txt</a></div><div class="src">source: tools/webgl/pilot/reef07_seam_pair.py, tools/sim/environment_laws.py, tools/webgl/coord/BOARD.md row REEF-07</div></article><article class="pinned" id="eye-ring-paint-56"><div class="badge badge-signed">SIGNED OFF · VERDICT 2026-12-04 (OpenCode click): A - PAINT THE RING INTO THE SOURCE SKIN OF BOTH FISH AND RE-BAKE, so the ring survives on every frame</div><h3>SUPERSEDED BY V-61: THE RING IS NOT MISSING FROM THE SOURCE ART</h3><p class="ask">One lane of the eye round was mine to run: three fish fail the eye rule. I checked all three. The answer differs per fish, and for one of them the question was the wrong one.
 
 WHAT THE RULE ASKS.
 The checker draws a ring of pixels around the pupil and counts how many of them are bright. It wants 35%. It never asks whether the bright part goes around the eye.
@@ -229,6 +269,9 @@ Cell = one of the five frames on a turn sheet, side by side in a row.
 
 HOW TO CHECK MY WORK.
 <code>pilot/eye_ring_anatomy.py</code> reports only and gates nothing. Run it with <code>--selftest</code> for nine planted pictures: a fake eye that must not read as a ring, and a shadow that must not be taken for a pupil. Run it with <code>--species garibaldi_damselfish</code> for the numbers above. Run it with <code>--photo garibaldi_damselfish --eye 1388,624</code> to measure the live animal, and it saves the crop it measured from.
+
+MEASURED AFTER YOU ANSWERED, AND IT CHANGES THE REASONING.
+Two things above are wrong, and I found them building the tool to obey you. First, the 593 pixels came from searching the skin for a colour I had sampled off the shipped frame, which is paint mixed with lamp light, not the colour in the drawing. Search for the wrong colour and an empty result proves nothing. Read the ring colour off the drawing itself, and that same skin holds 265 pixels of it at its own pupil and 1,040 across the sheet, with the band 43.5 luma over the head. So the skin is not bare. Second, and worse for the plan, the bake does not read that skin. It reads the keyed cutout, so painting the skin could not have reached the frame you swim. The ring is in the art, and it does get through, only faint: the cutout carries 353 pixels of its colour at the pupil and the shipped frame carries 2. That is a shake-down loss of about 180 to 1, not missing paint. The new card is <code>where-the-ring-goes-61</code>, and the probe is <code>pilot/eye_ring_source_trace.py</code>.
 
 YOUR CALL: A paints the ring into the source skin of both fish and re-bakes, so the ring survives on every frame. That is my pick. B re-bakes the head-on frames from the models we own, which the skin test above says will change nothing. C leaves both open until the pale-eye answers in V-53 arrive. Reply A, B or C, or a pair.
 

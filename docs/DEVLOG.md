@@ -3075,3 +3075,65 @@ GLB, paint an eye into the cell, or record the species as shipping eyeless. Film
 is nearly free to test, because V-54 already approved a head-on camera run on the spotfin - one pass answers
 both cards. Nothing shipped on my word: no threshold, rule, asset or deployed byte moved, and the three probes
 report only.
+
+## 18bd. The instrument built to obey an order, which instead cancelled it
+
+V-56 was signed "paint the ring into the source skin and re-bake". The first tool for that job was
+`pilot/eye_ring_source_trace.py`: follow the periocular pigment through every file that could lose it,
+and report. It never got to paint anything. It cancelled the order instead, twice over, and the
+correction is the round's record.
+
+The signed number was "593 px of that colour in 2.7 million, densest patch a fin edge". It had been
+produced by searching the GLB texture for a colour sampled off the SHIPPED sprite. That colour is the
+shading the bake drew - ring 84.2 against a 133.8 flank - not the paint in the drawing. Read the ring
+colour off the file the bake actually uses and the same texture holds 265 px of it at its own pupil,
+419 in its head box and 1,040 across the sheet, beating the head around it by 43.5 luma. The skin was
+never bare. And the skin is not even in the path: `swim.py` bakes `tools/fish-photo/cut/<stem>.png`, so
+painting a GLB texture could not have reached these frames at any cost.
+
+The other half of the correction is a claim of mine from earlier the same day, that the shipped cell
+carries no ring. It does. Measured against the head immediately around the pupil it is +10.0 luma for
+the garibaldi and +15.8 for the mandarin. What is missing is not the marking but its area: 353 px of
+ring colour at the pupil in the bake input, 2 px in the shipped cell; 3,724 in its head box against 6.
+
+Two laws came out of getting that wrong.
+
+**Report both luma references, never one.** "Step over the body band" samples an annulus 5-10 pupil radii
+out, which is a different piece of anatomy in every file. On the cutout it lands on a dark lateral
+stripe, so the ring beats it by +50.5; on the shipped cell it lands on the lit flank, and the same ring
+reads -49.6. The sign flips mid-pipeline on one fish. Only "step over the head around it" is a sentence
+about the fish rather than about which pixels the reference happened to catch.
+
+**A detection floor is not a quality bar.** The first sweep painted ring widths and reported that every
+width survived, which bounded nothing - a real periocular ring is not thin, it is a broken highlight. The
+variable is coverage. Painted solid, 22 px of the pigment reach the sprite; at half the annulus, 3 px; at
+5%, 1 px. The shipped cell sits at 2, so a solid band is measured to read about eleven times stronger,
+and the file to paint is the cutout. The `>= 2 px` test stays a floor, labelled as one, with the surviving
+count quoted beside it.
+
+The mandarin refused to be measured, and that is also a result. Its periocular band is a red crescent
+crossed by a blue band over an orange head: the pixels the probe selects deviate from their own median by
+66 total RGB at the median, 226 at the ninth decile, where the garibaldi's gold ring sits at 41 and 128.
+One query colour cannot name a blend, so counting it elsewhere on the fish counts nothing. Colour counts,
+reduction and sweep are refused for that species; its luma steps are still measured. The threshold between
+them, 50, was set between two fish, and the selftest says so out loud rather than implying a fleet law.
+
+Four instrument faults, each caught by a control planted after the failure rather than before it. A
+luma-cut "opaque" mask throws away the very pupil it is hunting, because a pupil and a black backdrop are
+equally dark - the mask must be the file's own alpha. Measuring a stage over its whole frame made a
+correctly mapped pupil fail the darkness test, since on a flat render the water is darker than the fish. A
+colour cut on the GLB texture ate that fish's dark pigment, so every stage now declares its mask kind -
+`alpha`, `chroma` or `frame` - and only the inferred kind is guarded against a failed separation. And the
+old wrong method is itself a control now: query a shipped sheet's shading colour on a skin that does carry
+a ring, and the tool must answer "no pigment", which demonstrates the historical bug instead of asserting
+it. 17 controls, selftest 0 fail.
+
+One free finding, from trying to line the flat render up with the cutout. The skin's sidecar records a
+`pose.crop` of 988x666 at (250,169); the fish actually occupies a measured 992x670 at (496,335) of that
+source render. Same size, different origin, so the GLB texture was cut from another vintage of the source -
+and the stage is registered from measured pixel boxes instead of the recorded one. Crop boxes in the
+provenance tables are claims, not measurements.
+
+Nothing was painted, promoted, deployed or re-staged. The art word is back in the human's hands as V-61,
+with the routes restated against the corrected diagnosis, and the recommendation moved from "paint the
+skin" to "paint the cutout, garibaldi first, because it is the one marking that is a single colour".

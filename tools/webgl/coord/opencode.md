@@ -901,3 +901,50 @@ now "source render" in every card and probe.
 4/3/8 green, eye_readability_probe PASS, other_frames PASS. Nothing deployed, no zip re-staged (build 47 stands
 at 13,534,813 B, sha256 `8f306fa9...`), no threshold or gate judgement altered, and the three probes report
 only.
+
+## 2026-12-04 evening — V-56's premise cancelled by the tool built to obey it (V-61 opened)
+
+**What the round was.** The human signed V-56 as A: paint the periocular ring into the source skin of the
+garibaldi and the mandarin, then re-bake. Before touching art I built the instrument that would size the
+paint, `pilot/eye_ring_source_trace.py` (report-only, 17 planted controls, selftest 0 fail). It disproved the
+order instead, and the round went into records rather than pixels.
+
+**The two faults, measured.** (1) The signed "593 px of that colour in 2.7 million, densest patch a FIN EDGE"
+had searched the GLB texture for a colour sampled off the SHIPPED sheet, i.e. the bake's shading (ring 84.2
+against a 133.8 flank), not the pigment. Ask the same texture for the pigment read off the bake input,
+[170, 115, 50], and it holds 265 px at its pupil, 419 in its head box and 1,040 across the sheet, +43.5 luma
+over the head. (2) `swim.py` bakes `tools/fish-photo/cut/<stem>.png`; the GLB texture is not this sheet's
+input, so the ordered edit could never have reached a shipped frame.
+
+**And my own earlier conclusion overcorrected.** The shipped cells are not ringless: +10.0 luma over the head
+round the pupil for the garibaldi, +15.8 for the mandarin. What dies is area — 353 pigment px at the pupil in
+the bake input against 2 in the cell, 3,724 in its head box against 6 — through a ×10.3 reduction that alone
+leaves 1 px (lanczos), 0 (box, nearest).
+
+**Two laws earned.** Report BOTH luma references: "over the body band" samples 5–10 pupil radii out, which is a
+dark stripe on the cutout (+50.5) and a lit flank on the cell (−49.6), so its sign flips mid-pipeline; only
+"over the head" compares files. And a detection floor is not a quality bar: the first sweep varied ring WIDTH
+and bounded nothing (even 0.22 native px survived), because a real ring is sparse rather than thin — the
+coverage sweep is the useful one: solid 22 px at sprite scale, 70% 14, 50% 3, 30% 2, 15% 2, 5% 1.
+
+**Refusals, not zeros.** The mandarin's band is not one colour (spread 66.0 / p90 225.7 against the garibaldi's
+41.0 / 127.5), so its colour counts, reduction and sweep are refused and only its luma steps are quoted;
+`PIGMENT_SPREAD_MAX = 50` is calibrated between two fish and says so in its own selftest note. The mandarin's
+named sheet point is 5.0 px off its 69 px cell, so a labelled proportional map carries that stage and the
+point-free counts carry the claim.
+
+**Provenance, free.** The skin sidecar's `pose.crop` (988×666 at 250,169) is the measured fish size at a
+different origin (992×670 at 496,335), so the GLB texture came from another vintage of the source render; stage
+1 is registered from measured pixel boxes instead. Crop boxes in the provenance tables are claims.
+
+**Records landed.** Hub card `where-the-ring-goes-61` + VERIFY-61 (routes A thicken the cutout and re-bake / B
+head-on film, which also tests V-60 A / C record the limit; A recommended, a different file from the signed
+word). `eye-ring-paint-56` retitled SUPERSEDED with the correction folded into its body. APPROVALS row 70;
+row 62 annotated. DECISION-LOG entry; DEVLOG §18bd. Evidence `shots/EYE-TRACE/ring_trace.png|.txt`, with the
+counted pixels painted magenta on the crop so every selection is checkable by eye.
+
+**Gates:** probe selftest 0 fail; `review_page --check` PASS (88 cards, V-61 grade 4.2 at 13 w/sentence,
+repetition advisory only); served hub proven by grep — VERIFY-60 and VERIFY-61 badges on the index, V-61 first
+on verify.html. Nothing deployed, no zip re-stage (build 47: 13,534,813 B, sha256 `8f306fa9…`), no threshold,
+rule or gate judgement altered. Still owed by the human: the V-61 route word, the V-60 route word, the deploy
+word, and the release-tail account steps.

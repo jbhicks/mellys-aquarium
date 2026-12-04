@@ -8067,3 +8067,63 @@ probe 15/15, anatomy 12/12.
 - **The risk, in the human's own words.** The sergeant "has not much of a face", so a head-on render of a thin model may show exactly that at full size, which makes B the only remaining road. Stated on the card rather than hidden behind the recommendation.
 - **Why no C-by-omission.** Leaving the cells eyeless without a word would keep six OUT-OF-RANGE eye rows reading as unexplained, and the fleet legend is a standard-fidelity gate: a shipped sheet the fleet was never reviewed as reddens `check_all`.
 - Nothing ships on an agent word: candidate first, then `pilot/fish_gate.py` and `pilot/legend_gate.py`, then the human looks. No threshold, rule, asset or shipped byte moves.
+
+## 2026-12-04 — V-56 premise measured FALSE before any paint moved; V-61 opened on the corrected diagnosis [A]
+
+- **What I was doing.** Obeying the V-56 art word (paint the periocular ring into the source skin of
+  garibaldi_damselfish and mandarin_fish, then re-bake) by building the instrument that would size the
+  paint, `pilot/eye_ring_source_trace.py`. Report-only. It never got to paint anything: it disproved the
+  reason for the order.
+- **Fault 1, the number.** The signed premise was "the v2 skin holds only 593 px of that colour in 2.7M,
+  its densest patch a FIN EDGE". That count searched the GLB texture for a colour sampled off the SHIPPED
+  sheet, which is the shading the bake drew (luma 84.2 ring against a 133.8 body band), not the pigment.
+  Re-measured with the pigment read off the bake input's own periocular band, `[170, 115, 50]`, that same
+  GLB texture holds 265 px of it at its pupil, 419 in its head box and 1,040 across the sheet, with a
+  periocular step of +32.6 luma over the body band and +43.5 over the head. The skin is not bare.
+- **Fault 2, the file.** `swim.py` bakes `tools/fish-photo/cut/<stem>.png`, the keyed cutout. It never
+  reads the GLB texture for this sheet, so "paint the source skin" could not have reached the shipped
+  frames at any cost.
+- **And the earlier conclusion was an over-correction too.** "The shipped cell carries no ring" is false.
+  The shipped cells DO carry a periocular step: +10.0 luma over the head around the pupil for the
+  garibaldi, +15.8 for the mandarin. What is missing is pigment AREA, not the marking: 353 px of the ring
+  colour at the pupil in the bake input against 2 px in the shipped cell, and 3,724 px in its head box
+  against 6 px.
+- **Why two references are now reported, always.** "Step over the body band" samples an annulus 5-10 pupil
+  radii out, which is a different piece of anatomy in each file - on the cutout it lands on a dark
+  lateral stripe (a ring beats it by +50.5), on the shipped cell it lands on the lit flank, where the same
+  ring reads -49.6. Sign flips across stages on the same fish. Only "step over the head around it" is a
+  claim about the fish rather than about which pixels the reference happened to hit.
+- **The measured cause, and the paint spec.** The bake input's fish is 992 px wide and its shipped cruise
+  cell 96 px, a x10.3 reduction that leaves a pupil 2.90 native px across. The reduction alone, applied to
+  the real bake input, leaves 1 px of the ring colour with lanczos and 0 with box or nearest. A coverage
+  sweep that paints that gold over a shrinking share of the annulus gives the number a painter needs:
+  solid 22 px at sprite scale, 70% 14, 50% 3, 30% 2, 15% 2, 5% 1. The `>= 2 px` floor is a DETECTION floor
+  and is labelled as one; the surviving count is the number to quote.
+- **Refusals, because a gate that cannot say "unknown" will invent a zero.** The mandarin's periocular
+  band is not one colour - its own pixels sit a median 66.0 and a 90th percentile 225.7 of total RGB
+  distance from their median, against 41.0 and 128.3 for the garibaldi's coherent gold ring - so its colour
+  counts, reduction count and paint sweep are REFUSED, while its luma steps are still measured.
+  `PIGMENT_SPREAD_MAX = 50.0` sits between those two numbers, is calibrated on two fish, and is recorded
+  as not a fleet gate. Also refused: a pupil point off the fish (the mandarin's named sheet point is 5.0 px
+  off its 69 px cell, so a labelled proportional map is used and the point-free counts carry the claim), a
+  point landing in the bright part of a fish, and an inferred background separation that failed.
+- **Provenance finding, on the way.** The skin sidecar's `pose.crop` records 988x666 at (250,169) for the
+  garibaldi while the shipped fish occupies a measured 992x670 at (496,335) of the same source render (the
+  mandarin agrees: 1034x666 recorded against 1039x670 measured). Same size, different origin, so the GLB
+  texture was cut from another vintage of that source and cannot be registered to it by the crop box. The
+  stage-1 pupil is therefore mapped between MEASURED pixel boxes, not the recorded one.
+- **Instrument faults caught by planted controls, in order.** A luma-cut "opaque" mask silently deletes dark
+  pupils (a pupil and a black backdrop are equally dark) - use the file's alpha. A whole-frame reference made
+  a correctly mapped pupil fail the darkness test on a flat render, because the water is darker than the
+  fish - measure the fish only. A colour cut on the GLB texture ate that fish's own dark pigment - the stage
+  now states its mask kind (`alpha` / `chroma` / `frame`) and only the inferred one is guarded. And the OLD
+  method, querying the shipped sheet's shading colour on a skin that does carry a ring, is now itself a
+  control, so the historical bug is demonstrated rather than asserted. 17 controls, selftest 0 fail.
+- **The decision.** V-61 opened as a numbered verdict with the routes: A thicken the ring in the keyed
+  cutout at the measured spec and re-bake (garibaldi first, the one fish whose marking is one colour);
+  B film the head-on frames from the owned GLB, which also tests V-60 route A; C record +10.0 / +15.8 luma
+  as the shipped limit and close the lane. Recommendation A, which is a different file from the one the
+  signed word named - which is exactly why the word has to be re-given rather than executed.
+- **What is untouched.** No asset, threshold, rule or gate judgement. No deploy, no zip re-stage (build 47
+  stands at 13,534,813 B, sha256 `8f306fa9...`). Reversal: any human route word on V-61 replaces this
+  diagnosis; the probe is report-only and re-runs in one command.

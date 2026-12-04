@@ -292,6 +292,34 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       is false - 0 of 9 out-of-range species cannot reach their bar (yellow tang: 252 px at/above 203.4,
       brightest 211.9). Routes for the three, as V-60: A film the head-on frames from the GLB (the already
       approved V-54 spotfin run tests this), B paint an eye into the cell, C record them eyeless.
+      **V-56's SIGNED PREMISE IS MEASURED FALSE, AND THE ART WORD IS RE-OPENED AS V-61 (2026-12-04, A duty,
+      head-on).** No paint moved: the instrument built to place it disproved the order first.
+      `pilot/eye_ring_source_trace.py` (report-only, 17 planted controls, selftest 0 fail) follows the ring's
+      OWN pigment colour - read off `tools/fish-photo/cut/<stem>.png`, the file `swim.py` actually bakes -
+      through all four stages, asking each for its periocular luma step and its surviving pigment count.
+      (1) The "593 px … densest patch a FIN EDGE" claim searched the GLB texture for the SHIPPED SHEET'S
+      SHADING colour; with the pigment the skin holds 265 px of it at its pupil, 1,040 across the sheet, and
+      steps +32.6 over the body band / +43.5 over the head, so that texture is not bare. (2) The GLB texture
+      is not this sheet's input, so the ordered edit could never have reached these frames. (3) The shipped
+      cell is not ringless either: +10.0 luma (garibaldi) and +15.8 (mandarin) over the head round the pupil.
+      What dies is pigment AREA - 353 px at the pupil in the bake input, 2 in the shipped cell - through a
+      x10.3 reduction that alone leaves 1 px (lanczos), 0 (box, nearest). Paint spec, coverage of the annulus
+      to surviving px at sprite scale: solid 22, 70% 14, 50% 3, 30% 2, 15% 2, 5% 1, against a 2 px DETECTION
+      floor (not a quality bar). Two luma references are now reported for every stage, because "over the body
+      band" flips sign between stages (-49.6 on the cell) and only "over the head" compares files.
+      REFUSALS, not zeros: the mandarin's periocular band is not one colour (spread 66.0 / p90 225.7 against
+      the garibaldi's 41.0 / 128.3), so its colour counts, reduction and sweep are refused; the mandarin's
+      named sheet point is 5.0 px off its 69 px cell, so a labelled proportional map carries that stage.
+      Instrument faults caught by planted controls: a luma-cut "opaque" mask deletes dark pupils (use alpha);
+      a whole-frame reference made a correct pupil map fail its own darkness test on a flat render; a colour
+      cut on the GLB texture ate that fish's own pigment, so each stage now states its mask kind
+      (`alpha`/`chroma`/`frame`) and only the inferred one is guarded. PROVENANCE: the skin sidecar's
+      `pose.crop` is the measured fish size at a different origin (988x666 recorded at 250,169 against
+      992x670 measured at 496,335), so that texture came from another vintage of the source render.
+      Evidence `shots/EYE-TRACE/ring_trace.png` (counted pixels painted magenta on the crop) + `ring_trace.txt`.
+      Routes as hub **V-61**: A thicken the ring in the keyed cutout at that spec and re-bake (garibaldi
+      first, the one marking that is a single colour), B film the head-on frames (tests V-60 A too), C record
+      +10/+16 luma as the shipped limit. Recommendation A. No asset, threshold or gate judgement touched.
 - [x] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
       **CLOSED 2026-12-04 on the human word (V-58 = A): instrument limit recorded, rule and pixels untouched,
       held until the V-53 anchors land.** The lane's deliverable was the cause, and it is measured: the rung

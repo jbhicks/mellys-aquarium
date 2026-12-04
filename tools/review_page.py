@@ -213,6 +213,72 @@ def scan_docs():
 
 
 CURATED = [
+    ("where-the-ring-goes-61",
+     "THE RING IS IN THE ART. IT ALMOST ALL DIES IN THE SHAKE-DOWN.",
+           "Your answer on V-56 was paint the ring into the source skin and re-bake. I built the "
+      "tool to do that, and it said my reason for asking was wrong. Twice. So the work is parked "
+      "and you are the one who decides the next move.\n\n"
+      "WHAT I GOT WRONG.\n"
+      "The card you answered said the 3D skin holds only 593 pixels of the eye colour, and that its "
+      "densest patch is a fin edge. That number was the skin searched for a colour I had taken off "
+      "the shipped frame, which is paint mixed with lamp light rather than the flat colour in the "
+      "drawing. Search for the wrong colour, and an empty result proves nothing.\n"
+      "The second wrong thing is worse, because it would have wasted the work. The bake does not "
+      "read the 3D skin at all: it reads the keyed cutout, the flat fish at "
+      "`tools/fish-photo/cut/`. Painting a skin could never have reached the frame you swim.\n\n"
+      "WHAT I MEASURED INSTEAD, WITH THE RIGHT COLOUR.\n"
+      "I read the ring colour off the file the bake really uses, then asked each file the same "
+      "thing: how much of that gold still survives at the eye. For the garibaldi the colour is "
+      "[170, 115, 50], and its band is genuinely one colour, so it can be counted.\n"
+      "The source render holds 353 pixels of it at the pupil, and 20,015 across the fish.\n"
+      "The keyed cutout is the same at the eye, because keying only lifts out the background.\n"
+      "The 3D skin, which I blamed for all of this, keeps 265 there and 1,040 across the sheet, so "
+      "it is not bare.\n"
+      "Then the shipped frame. Two pixels.\n"
+      "That is the whole story in one line. The paint arrives, and the shake-down from a fish 992 "
+      "pixels long into a frame 96 pixels wide carries 351 of those 353 away with it.\n\n"
+      "HOW MUCH PAINT WOULD LIVE.\n"
+      "I painted that gold back over the real cutout, thick to thin, and shook each one down to "
+      "frame size. A full band leaves 22 pixels at the eye. Thin it to half, and you are down to 3, "
+      "while thirty percent still clears the floor by a hair. Five percent leaves one pixel, and one "
+      "pixel is dust, not a marking. What swims on your television now sits at 2, so a solid band is "
+      "measured to read about eleven times stronger, and the file to paint is the cutout.\n\n"
+      "THE MANDARIN CANNOT BE COUNTED THIS WAY.\n"
+      "Its eye marking is two colours: a red crescent crossed by a blue band, over an orange head. "
+      "One colour cannot name it, so I refuse its counts rather than print a blend. Its brightness "
+      "steps still measure, and they say the same story: 36.1 luma over the head in the cutout, "
+      "against 15.8 in the shipped frame. But no paint spec can be read off that fish by a colour "
+      "probe, and hand work is the only road it has.\n\n"
+      "ONE MORE THING THE PROBE CAUGHT.\n"
+      "The skin's own notes claim it was cut from a box in the source render. The box is the right "
+      "size and the wrong place, off by some 246 pixels in x. So that skin came from an earlier "
+      "drawing of the same fish, and its notes do not register to the render we ship from. Worth "
+      "knowing before anyone trusts a crop box again.\n\n"
+      "WHAT THE CHOICES ARE.\n"
+      "A. Thicken the ring in the cutout, at the spec above, and re-bake. Garibaldi first, one "
+      "fish, since it is the one I can measure. The mandarin needs a hand, not a spec.\n"
+      "B. Film the head-on frames from the model. This also answers V-60, so one run settles two "
+      "cards.\n"
+      "C. Record the honest limit: 10 luma over the head ships today, and close the lane.\n"
+      "I would take A on the garibaldi, then look. My earlier pick was aimed at the wrong file.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "Cutout = the fish cut out of its background, flat, and the file the bake starts from.\n"
+      "Bake = the step that turns that flat fish into the small frames a fish swims from.\n"
+      "Shake-down = shrinking a drawing until fine marks vanish.\n"
+      "Luma = brightness, from 0 to 255.\n"
+      "Frame = one picture in the row a fish swims from.\n"
+      "Pixel = one dot of a picture.\n"
+      "Notes = the side file that records where an asset came from.\n"
+      "Probe = a script that only measures, and changes nothing.\n\n"
+      "HOW TO CHECK MY WORK.\n"
+      "`pilot/eye_ring_source_trace.py` is report-only. `--selftest` plants 17 cases: a ring that "
+      "must read back as itself, a thin one the shake-down must lose, a blend that must be refused, "
+      "and the old wrong method, which must report no pigment. `--panel` writes the sheet beside "
+      "this card, with the pixels it counted painted on so you can see each pick.",
+     "shots/EYE-TRACE/ring_trace.png shots/EYE-TRACE/ring_trace.txt "
+     "shots/EYE-ARTLANE/garibaldi_damselfish_r_photo_vs_sheet.png",
+     "tools/webgl/pilot/eye_ring_source_trace.py, tools/fish-photo/swim.py, tools/fish-photo/cut/, "
+     "docs/DECISION-LOG.md, tools/webgl/coord/BOARD.md"),
     ("picker-answer-59",
      "THE SCREEN SAVER IS RUNNING ON YOUR TELEVISION, AND I STILL CANNOT SEE THE MENU",
           "The install check has asked the same question twice: is Aquarium the screen saver you "
@@ -375,7 +441,7 @@ CURATED = [
      "tools/webgl/pilot/reef07_seam_pair.py, tools/sim/environment_laws.py, "
      "tools/webgl/coord/BOARD.md row REEF-07"),
     ("eye-ring-paint-56",
-     "TWO FISH HAVE NO EYE RING, AND IT IS MISSING FROM THE SOURCE ART",
+     "SUPERSEDED BY V-61: THE RING IS NOT MISSING FROM THE SOURCE ART",
           "One lane of the eye round was mine to run: three fish fail the eye rule. I checked all "
      "three. The answer differs per fish, and for one of them the question was the wrong one.\n\n"
      "WHAT THE RULE ASKS.\n"
@@ -427,6 +493,18 @@ CURATED = [
      "must not be taken for a pupil. Run it with `--species garibaldi_damselfish` for the "
      "numbers above. Run it with `--photo garibaldi_damselfish --eye 1388,624` to measure the "
      "live animal, and it saves the crop it measured from.\n\n"
+     "MEASURED AFTER YOU ANSWERED, AND IT CHANGES THE REASONING.\n"
+     "Two things above are wrong, and I found them building the tool to obey you. First, the "
+     "593 pixels came from searching the skin for a colour I had sampled off the shipped frame, "
+     "which is paint mixed with lamp light, not the colour in the drawing. Search for the wrong "
+     "colour and an empty result proves nothing. Read the ring colour off the drawing itself, and "
+     "that same skin holds 265 pixels of it at its own pupil and 1,040 across the sheet, with the "
+     "band 43.5 luma over the head. So the skin is not bare. Second, and worse for the plan, the "
+     "bake does not read that skin. It reads the keyed cutout, so painting the skin could not have "
+     "reached the frame you swim. The ring is in the art, and it does get through, only faint: the "
+     "cutout carries 353 pixels of its colour at the pupil and the shipped frame carries 2. That "
+     "is a shake-down loss of about 180 to 1, not missing paint. The new card is "
+     "`where-the-ring-goes-61`, and the probe is `pilot/eye_ring_source_trace.py`.\n\n"
      "YOUR CALL: A paints the ring into the source skin of both fish and re-bakes, so the "
      "ring survives on every frame. That is my pick. B re-bakes the head-on frames from the "
      "models we own, which the skin test above says will change nothing. C leaves both open "
@@ -1682,6 +1760,32 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-61", "card": "where-the-ring-goes-61", "status": "open",
+     "title": "The ring is painted, and the shake-down leaves 2 of its 353 pixels at the eye",
+     "short": "Your V-56 answer rests on a number I got wrong, and on a file the bake never reads. "
+              "Measured with the right colour: the ring is in the art, and the shrink keeps 2 of 353 "
+              "pixels at the eye. A thicken and re-bake, B film it, C record the limit. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: which file gets the paint, now that the old answer named the "
+            "wrong one.\n"
+            "A. Thicken the ring in the keyed cutout, the file the bake really reads, at the measured "
+            "spec. A solid band leaves 22 pixels at frame size; the shipped frame holds 2. Garibaldi "
+            "first, because it is the one I can count.\n"
+            "B. Film the head-on frames from the model. This settles V-60 too, so one run answers both.\n"
+            "C. Record the limit and close the lane. Ten luma over the head is what ships today, and "
+            "that is a real ring, only faint.\n"
+            "WHAT I GOT WRONG: I said the 3D skin held 593 pixels of the eye colour, densest on a fin "
+            "edge. That colour came off the shipped frame, so it was paint mixed with lamp light. With "
+            "the colour read off the cutout, that same skin holds 265 pixels at its pupil and 1,040 "
+            "across the sheet. And the bake does not read that skin, so painting it could never have "
+            "reached the frame.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: the lane is report-only until you pick. No asset has moved, "
+            "and nothing ships on my word.\n"
+            "HOW TO SEE IT: one sheet, both fish, every stage. The counted pixels are painted magenta "
+            "on the crop, so you can check each pick with your own eyes.\n"
+            "YOUR CALL: A / B / C, or A on the garibaldi alone.",
+     "unblocks": ["the V-56 art word, which cannot be executed as signed",
+                  "which file the periocular fix belongs in, and so whether a re-bake can help at all"],
+     "stories": ["EYE ART", "FISH-ART-10", "V-53", "V-56", "V-60"]},
     {"vid": "V-60", "card": "pale-no-eye-60", "status": "open",
      "title": "Three pale fish ship without an eye. Paint it, film it, or record it",
      "short": "Your V-53 answer said the eye does not come through the bake. Measured: our own source "
@@ -1787,7 +1891,7 @@ VERIFY = [
                   "whether a device password is worth carrying in the toolchain"],
      "stories": ["REEF-07", "V-46"]},
     {"vid": "V-56", "card": "eye-ring-paint-56", "status": "signed",
-      "signed": "VERDICT 2026-12-04 (OpenCode click): A - PAINT THE RING INTO THE SOURCE SKIN OF BOTH FISH AND RE-BAKE, so the ring survives on every frame. Art word given for garibaldi_damselfish and mandarin_fish: the measured cause is missing pigment, not a lost bake (593 eye-colour pixels in 2.7 million on the source skin, densest patch on a fin edge), so a re-bake alone is measured to change nothing. Both skins are ours, so this is an edit plus a provenance line. Candidate first: nothing is promoted until fish_gate.py and the legend gate pass and the human has looked.",
+      "signed": "VERDICT 2026-12-04 (OpenCode click): A - PAINT THE RING INTO THE SOURCE SKIN OF BOTH FISH AND RE-BAKE, so the ring survives on every frame. Art word given for garibaldi_damselfish and mandarin_fish: the measured cause is missing pigment, not a lost bake (593 eye-colour pixels in 2.7 million on the source skin, densest patch on a fin edge), so a re-bake alone is measured to change nothing. Both skins are ours, so this is an edit plus a provenance line. Candidate first: nothing is promoted until fish_gate.py and the legend gate pass and the human has looked. || PREMISE OVERTURNED THE SAME EVENING, BEFORE ANY PAINT MOVED (see V-61): the 593 px figure searched the GLB skin for the shipped sheet's shading colour, so it measured the wrong thing; and swim.py bakes tools/fish-photo/cut/<stem>.png, not the GLB skin, so painting the skin could never have reached the sheet. Re-measured with the bake input's own pigment, that skin holds 265 px of it at its pupil and 1,040 across the sheet, and the shipped cell is not ringless either (+10.0 luma over the head round the pupil for the garibaldi, +15.8 for the mandarin). The loss is the shake-down: 353 cutout pixels at the pupil become 2 in the shipped cell. The art word has to be re-given on the corrected diagnosis.",
      "title": "Two fish have no eye ring in the source art: paint it, re-bake, or wait",
      "short": "The three eye failures are three different things. The garibaldi's bright marking is "
               "one pixel, and its 3D skin has no ring either. The mandarin's is a stripe. The "
