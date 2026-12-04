@@ -289,8 +289,10 @@ CURATED = [
      "measured spot, the dark pupil, and the old wrong anchor up on the pale fin.\n\n"
      "WHAT I CHECKED SINCE.\nI ran the same look over all five frames of that fish, not only the "
      "head-on one. In none of them can the rule judge that eye. The head-on frame asks for a band of "
-     "163.0. Nothing within 14 pixels of the pupil reaches it: the brightest spot near it is 146.8, a "
-     "pale fleck beside the eye rather than a ring around it. What the frame does hold is a dark pupil "
+     "163.0. Nothing within 14 pixels of the pupil reaches it. The brightest paint near it is 146.8, a "
+     "flat pale patch of 36 pixels beside the eye, not a ring around it. So the rule falls 16.2 short "
+     "of the best that neighbourhood can offer, and no point I pick there could satisfy it. What the "
+     "frame does hold is a dark pupil "
      "reading 63.7 inside a band of 97.1. A real eye is a dark dot on a paler face, and this rule asks "
      "for the opposite, so it cannot see the one eye you have named for me.\n\n"
      "WHAT THE PANELS SHOW.\nThe checker is lost on these four, and the picture proves it. On the "
@@ -303,13 +305,14 @@ CURATED = [
      "WHAT THE WORDS MEAN.\nAnchor = the one exact spot the checker measures. Pupil = the dark dot "
      "in the middle of the eye.\n\n"
      "HOW TO CHECK MY WORK.\n`.venv/bin/python tools/webgl/pilot/eye_pale_anchor_picker.py` rebuilds "
-     "the sheet from the tracked sprite bytes. Add `--selftest` for its four controls. A planted "
+     "the sheet from the tracked sprite bytes, and `.venv/bin/python tools/webgl/pilot/eye_anchor_neighbourhood.py --species green_chromis --point 210,132 --sweep` rebuilds the five-frame panel above. Add `--selftest` for its four controls. A planted "
      "pupil has to land under the drawn circle, and a named square has to map back to the box the "
      "grid actually drew. A wrong scale is refused outright. And a missing frame stops the sheet "
      "rather than shipping half a sheet.\n\n"
      "YOUR CALL: four short answers, in the order above.",
      "shots/EYE-PALE/pale_anchors.png shots/EYE-PALE/pale_anchors.txt "
-     "shots/EYE-ANCHOR/anchor_neighbourhood.png",
+     "shots/EYE-ANCHOR/anchor_neighbourhood.png shots/EYE-ANCHOR/green_chromis_sweep.png "
+     "shots/EYE-ANCHOR/green_chromis_sweep.txt",
      "tools/webgl/pilot/eye_pale_anchor_picker.py, tools/webgl/pilot/eye_other_frames.py, "
      "tools/webgl/shots/EYE-OTHER/other_frames.json"),
     ("deploy-47-51",

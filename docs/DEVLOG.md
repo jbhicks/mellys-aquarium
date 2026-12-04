@@ -2597,11 +2597,19 @@ frames could judge an eye. What it does establish is narrower and still useful: 
 passes at a fixed point, and only the head-on frame contains the eye the human named.
 
 The head-on frame is where the rule itself breaks, and I measured the neighbourhood rather than
-trusting the render. Within 14 pixels of that pupil, **zero pixels** reach the demanded 163.0; the
-brightest is 146.8 at `[216,126]`, which zooms as a pale fleck *beside* the eye, not an annulus around
-it. Meanwhile the pupil reads 63.7 against a periocular band of 97.1 - the ring is 33.4 brighter than
+trusting the render, and the render had a tie in it. My first pass printed one brightest pixel, as if a
+single point were the answer; sorted, it turns out 36 pixels share that value - a flat pale patch spanning
+`[216..221, 126..131]`, centroid `[218,128]`, a stripe beside the eye and not an annulus around it. The
+headline is the maximum: **nothing within 14 pixels reaches 163.0, and the best the whole neighbourhood
+offers is 146.8, a shortfall of 16.2 luma.** That is anchor-independent, which is what makes it decisive -
+no choice of point in that window can satisfy the rule. Meanwhile the pupil reads 63.7 against a periocular band of 97.1 - the ring is 33.4 brighter than
 the pupil, which is exactly what an eye is. The law asks for the band to be 35% brighter than the
 *head*, so it wants a glowing ring on a pale fish, and a real eye is a dark dot on a paler face.
+
+One calibration detail came out of the same grid, and it belongs to whoever re-derives next: the darkest
+pixels in the window (luma 49.0, 36 of them) centre on `[206,134]`, four px left and two px below the
+nominated `[210,132]`. Square-nominations should therefore be resolved to the *centroid* of the dark blob,
+not to the single darkest pixel, or every anchor inherits a few pixels of slop.
 
 So the V-52A re-derivation has its direction from evidence, not from taste: the feature is dark-pupil
 contrast against the local surround, not absolute band brightness against the whole head. That is a

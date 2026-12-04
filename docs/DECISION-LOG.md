@@ -7820,7 +7820,9 @@ Scope kept honest: in cells 0-3 the fixed point measures core 148.9/150.9/155.1/
 149.7/152.4/156.2/146.5, i.e. uniform flank, because the eye is not at that point once the fish turns.
 So the run does not prove the frames are unjudgeable, only that a fixed point judges none of them.
 Cell 4 does hold the eye, and there the rule fails on its own premise: within 14 px of the pupil
-**zero** pixels reach the demanded 163.0 (brightest 146.8 at `[216,126]`, a pale fleck beside the eye),
+**zero** pixels reach the demanded 163.0: the brightest luma anywhere in that 14 px window is 146.8, a flat
+36-pixel patch spanning `[216..221, 126..131]`, so the rule falls **16.2 short of the best the neighbourhood
+can offer** - a failure no choice of anchor inside that window could repair,
 while the pupil 63.7 sits in a band of 97.1 - the pupil is the dark thing, as anatomy requires.
 
 RULING: no art is at fault here, so no art is touched. The defect is the law's bright-band assumption,
