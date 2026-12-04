@@ -3006,3 +3006,31 @@ device, so a blank table cannot be published as a negative finding; and two cont
 picture, one of which caught a formatter of mine that dropped a tag's value), its digest is
 `shots/SET-01/picker_census.txt`, and the picture is `shots/SET-01/picker_census.png`. `check_all` 44/0/0,
 anatomy 12/12, probe 15/15, census 8/8.
+
+
+## 18bb. The fleet claim got its own served table, and it agreed with me
+
+V-58's larger finding was written into the record as a sentence: of 16 published eye-row records, 10 pass
+that law, and in only 5 does an accepted segment actually sit on the pupil the ring law measured. A card that
+quotes a count needs the count on the hub, not just in prose, so `fused_band_anatomy.py --fleet` now writes
+`shots/FUSED-BAND/fleet_eye_row.txt`: one row per species - L2, verdict, segment count, whether a segment
+covers the measured pupil, and the distance to the nearest accepted segment. Re-run at 03:05, it reproduces
+16 / 10 / 5 exactly, and names the five striped passes: flame_angel, humuhumu, pacific_blue_tang,
+queen_angelfish, raccoon_butterfly. The puffer is the only record carrying the `fused band` label.
+
+The control for it is the one I want on the record, because it failed first. I wrote a synthetic gate with
+a known mix - three records, two passing, one passing on a stripe, one failing with the fused-band label - and
+asserted the table would say the label list was empty. It was not: my fixture deliberately carries the label,
+and the tool reported it. The expectation was the bug, not the table, which is the point of planting a fixture
+whose answer you can compute by hand: a hardcoded 16/10/5 survives the real file and dies on the fake one.
+Controls 12 -> 13 (10 planted, 3 self-consistency), and the card now says thirteen with its evidence list
+carrying the table.
+
+One drafting fault of mine worth writing down: splicing that evidence line by string anchor broke the file
+twice, once as an unterminated literal and once as a double comma, because I appended a comma the element
+already had. The reusable emitter is in `tmp/hub_splice.py` and it now proves its own work the only way that
+counts - `ast.literal_eval` of the candidate block must equal the intended string, and the whole module
+must `compile`, or the file is left alone. Its first run of that test failed on an untouched card:
+`reef05r-closed` holds a double space, which my word-split emitter quietly collapsed to one - so the
+emitter is byte-exact now, carrying each word together with the spaces that follow it, and all 86 cards
+round-trip through it.

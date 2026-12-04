@@ -259,6 +259,43 @@ def fleet(gate):
             "rows": rows}
 
 
+def fleet_table(path, gate):
+    """Write the per-record fleet table (the numbers behind the headline count) and return the aggregates.
+
+    `fleet()` is called once and its own rows are written, so the served table and the printed summary are
+    the same computation - the reason the selftest plants a synthetic gate here is that a hardcoded headline
+    would still print 16/10/5 on a fixture that says otherwise.
+    """
+    f = fleet(gate)
+    when = subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip()
+    lines = ["FUSED-BAND fleet: the eye-row law's own published records, per species",
+             "Captured %s by tools/webgl/pilot/fused_band_anatomy.py --fleet (report-only)." % when,
+             "Reads `eye_readability_gate.json` only: nothing here is re-measured, and no threshold is",
+             "changed by this file.",
+             "",
+             "If the eye-row law were the eye test its name implies, every cell it passed would have a",
+             "segment sitting on the pupil that the ring law (L1) measured for that same cell.",
+             "",
+             "%-22s %-6s %-5s %-4s %-11s %s" % ("species", "L2", "verdict", "segs", "seg on pupil",
+                                                 "nearest accepted segment edge (6x px)"),
+             "-" * 96]
+    for r in f["rows"]:
+        lines.append("%-22s %-6s %-5s %-4d %-11s %s"
+                     % (r["key"], r["l2"], r["verdict"], r["n_seg"],
+                        "YES" if r["seg_on_pupil"] else "no",
+                        "-" if r["dist"] is None else str(r["dist"])))
+    striped = sorted(r["key"] for r in f["rows"] if r["l2"] is True and not r["seg_on_pupil"])
+    lines += ["", "TOTALS  %d records, %d pass the eye-row law, of those %d have an accepted segment on "
+              "their own measured pupil" % (f["records"], f["l2_pass"], f["l2_pass_seg_on_pupil"]),
+              "Carrying the 'fused band' label: %s" % (", ".join(x[0] for x in f["fused_band_label"])
+                                                       or "none"),
+              "Passing WITHOUT a segment on the pupil: %s" % (", ".join(striped) or "none"),
+              "", "Read with the V-58 card on the review hub and DEVLOG 18az."]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return f, len(lines)
+
+
 # ------------------------------------------------------------------ panel
 def _wrap(draw, text, font, max_w):
     """Greedy word wrap measured with the SAME font that will draw it, so a caption can never be
@@ -583,6 +620,31 @@ def selftest(probe):
     c9 = _pf.load(_pf.SANS_BOLD, 16, "band panel caption").getlength(" ") >= 16 * _pf.MIN_SPACE_EM
     check("self-consistency: panel text resolves through panel_font at a legible size, never the default "
           "bitmap face", c9)
+    # 13. The fleet table is served as evidence for the round's larger claim, so it is tested against a
+    #     gate I wrote by hand with a KNOWN mix. A hardcoded 16/10/5 would sail past the real file and
+    #     fail here, and a table that disagreed with its own headline would fail too.
+    synth = {"species": {
+        "a_pass_eye": {"verdict": "PASS", "measure": {"l2": True, "disc": {"pos": [10, 5]},
+                        "eye_row": {"n_segments": 2, "segments": [{"x0": 8, "x1": 12},
+                                                                  {"x0": 40, "x1": 60}]}}},
+        "b_pass_stripe": {"verdict": "PASS", "measure": {"l2": True, "disc": {"pos": [10, 5]},
+                        "eye_row": {"n_segments": 2, "segments": [{"x0": 40, "x1": 60},
+                                                                  {"x0": 70, "x1": 90}]}}},
+        "c_fail_fused": {"verdict": "FAIL", "measure": {"l2": False, "disc": {"pos": [10, 5]},
+                        "reason": "fused band (eye row lacks bright gap)",
+                        "eye_row": {"n_segments": 1, "segments": []}}},
+    }}
+    with tempfile.TemporaryDirectory() as td3:
+        fsyn, n_syn = fleet_table(os.path.join(td3, "fleet.txt"), synth)
+        tbl = open(os.path.join(td3, "fleet.txt"), encoding="utf-8").read()
+    c13 = (fsyn["records"] == 3 and fsyn["l2_pass"] == 2 and fsyn["l2_pass_seg_on_pupil"] == 1
+           and n_syn >= 10
+           and len([ln for ln in tbl.splitlines() if ln.startswith(("a_pass", "b_pass", "c_fail"))]) == 3
+           and "Passing WITHOUT a segment on the pupil: b_pass_stripe" in tbl
+           and "Carrying the 'fused band' label: c_fail_fused" in tbl)
+    check("planted fault: a synthetic gate with a known mix - three records, two passing, one of them "
+          "passing on a stripe, one failing with the fused-band label - is counted that way in both the "
+          "summary and the served table", c13)
 
     print("\nFUSED-BAND SELFTEST: %d/%d controls" % (ok, len(notes)))
     for label, cond, detail in notes:
@@ -598,12 +660,14 @@ def main():
     rec, gate = load_species()
     a = analyse(probe, rec)
     if "--fleet" in args:
-        f = fleet(gate)
+        ft, nlines = fleet_table(os.path.join(OUT, "fleet_eye_row.txt"), gate)
         print("FLEET CROSS-CHECK (published gate records, nothing re-measured)")
         print("  %d species records; %d pass the eye-row law; of those, %d have an accepted segment "
-              "sitting on their own measured pupil" % (f["records"], f["l2_pass"],
-                                                        f["l2_pass_seg_on_pupil"]))
-        print("  records carrying the 'fused band' label: %s" % f["fused_band_label"])
+              "sitting on their own measured pupil" % (ft["records"], ft["l2_pass"],
+                                                        ft["l2_pass_seg_on_pupil"]))
+        print("  records carrying the 'fused band' label: %s" % ft["fused_band_label"])
+        print("  wrote %s (%d lines, per-species table)"
+              % (os.path.join(os.path.relpath(OUT, REPO), "fleet_eye_row.txt"), nlines))
     os.makedirs(OUT, exist_ok=True)
     lab, why = digest(probe, rec, a, SPECIES, os.path.join(OUT, "readings.txt"))
     size = panel(probe, rec, a, os.path.join(OUT, "band_anatomy.png"))["size"]

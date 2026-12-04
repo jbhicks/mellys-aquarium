@@ -822,3 +822,36 @@ judgement altered, no art bytes touched.
 
 Open with the human: V-53, V-54, V-55, V-56, V-57 (needs a credential word for the photographed half),
 V-58, V-59.
+
+
+## 2026-12-04 02:5x-03:1x — handoff (A duty, opencode): the fleet count became served evidence, and my own fixture caught my own expectation
+
+Follow-on to the SET-01 section, same duty, pushed as `7af9433` then this.
+
+**V-58's headline number is now on the hub, not just in prose.** `fused_band_anatomy.py --fleet` writes
+`shots/FUSED-BAND/fleet_eye_row.txt`: one row per published record - L2, verdict, segment count, whether an
+accepted segment covers the pupil the ring law measured, and the distance to the nearest accepted segment.
+Captured 03:05, it reproduces 16 / 10 / 5 exactly and names the five striped passes (flame_angel, humuhumu,
+pacific_blue_tang, queen_angelfish, raccoon_butterfly). The puffer is the only record carrying the
+`fused band` label. Card `eye-fault-58` links it; controls 12 -> 13 (10 planted), and every record naming a
+count now says 13.
+
+**The planted fixture failed me first, and that is the result I wanted.** My synthetic gate has three records
+with a known mix; I asserted its label list would be empty. It was not - the fixture carries the label on
+purpose. The tool was right, my expectation was the bug. A hardcoded aggregate survives the real file and dies
+on a hand-computed one, which is the whole reason to plant one.
+
+**Fixture and continuity.** A 180 s listen merged into the tracked soak fixture: now 50 distinct readings,
+t=89,671..100,903 (3.1 h), recounted from the file's own bytes by hand - 50 lines, 50 distinct `t`, zero
+lines missing a counter, scared 6/50 and insp 3/50. Channel uptime has advanced to 100,903 s (28.0 h) on the
+same session with no restart.
+
+**Two drafting faults of mine, both mine.** Splicing the evidence line by string anchor produced an
+unterminated literal, then a double comma, because I appended a comma the ast element already carried. The
+emitter proves its work by re-importing and comparing the parsed card to the intent, but it did that AFTER
+writing, so the file was broken between the write and the check - the validation has to come first, and
+`tmp/hub_splice.py` needs that change before it is used again.
+
+Gates: `check_all` 44/0/0, `review_page --check` PASS (V-58 grade 4.1 / 13 w-sentence), handoff PASS, anatomy
+13/13, census 8/8, probe 15/15. Evidence served 200: `fleet_eye_row.txt`, `band_anatomy.png`,
+`picker_census.png`, `picker_census.txt`. Nothing deployed, no zip re-staged, no gate's judgement altered.

@@ -7963,7 +7963,9 @@ the rung accepted sits 112 px (6x) in front of the eye, on a cheek stripe. Plant
 mass gives a pupil cluster 11.6x the ring law's own disc diameter; this fish gives 0.67x.
 
 FLEET CONSEQUENCE, and it is the larger finding: of 16 published records, 10 pass the eye-row law, and in
-only **5** does an accepted segment actually sit on the pupil the ring law measured. The law can pass a fish
+only **5** does an accepted segment actually sit on the pupil the ring law measured (served as a per-
+species table since the same night: `shots/FUSED-BAND/fleet_eye_row.txt`, written by
+`fused_band_anatomy.py --fleet`, 16/10/5 reproduced at 03:05, DEVLOG 18bb). The law can pass a fish
 on stripes. That is the same mechanism that fails the puffer, wearing a PASS.
 
 OPENING **V-58** instead of choosing, because both roads are gated: A records the puffer as an instrument

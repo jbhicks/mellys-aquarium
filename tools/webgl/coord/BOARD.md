@@ -272,8 +272,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       before any art is touched. Report-only anatomy first, same posture as the ring lane: the rung
       has never had a planted control of its own.
       **THE CAUSE IS NOW MEASURED, AND IT IS NEITHER (2026-12-04, A duty) - so the row's label and
-      its half-wrong note both need correcting.** `pilot/fused_band_anatomy.py` (report-only, 9
-      planted controls, attestation-first: replays the shipped `_eval_eye_row` and refuses to report
+      its half-wrong note both need correcting.** `pilot/fused_band_anatomy.py` (report-only, 13 controls,
+      10 of them planted, attestation-first: replays the shipped `_eval_eye_row` and refuses to report
       unless band/head-width/segments/gap-columns/head-luma/L2 all match `eye_readability_gate.json`)
       shows the rung does have planted controls (`eye_readability_selftest.py` 282-288, a fused
       synthetic head plus the queen v3 fixtures) - what was missing was a control for the UN-fused
