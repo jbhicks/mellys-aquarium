@@ -267,11 +267,30 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 - [ ] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
       Moved out of the EYE ART row on 2026-12-03 by measurement: its ring rung PASSES (76 lit px
       where the rung needs 73, arc 0.365 against a 0.35 bar), so the only shipped eye FAIL left is
-      its own rung - `fused band (eye row lacks bright gap)`. Its published record: eye-row band
-      rows 147-155, 1 segment 30 px wide (0.109 of head width), and 36 gap columns. Cause
-      UNMEASURED - whether that row is genuinely fused paint or a gap test aimed at the wrong rows
-      is the first thing to establish, before any art is touched. Report-only anatomy first, same
-      posture as the ring lane: the rung has never had a planted control of its own.
+      its own rung - `fused band (eye row lacks bright gap)`. Cause UNMEASURED - whether that row is
+      genuinely fused paint or a gap test aimed at the wrong rows is the first thing to establish,
+      before any art is touched. Report-only anatomy first, same posture as the ring lane: the rung
+      has never had a planted control of its own.
+      **THE CAUSE IS NOW MEASURED, AND IT IS NEITHER (2026-12-04, A duty) - so the row's label and
+      its half-wrong note both need correcting.** `pilot/fused_band_anatomy.py` (report-only, 9
+      planted controls, attestation-first: replays the shipped `_eval_eye_row` and refuses to report
+      unless band/head-width/segments/gap-columns/head-luma/L2 all match `eye_readability_gate.json`)
+      shows the rung does have planted controls (`eye_readability_selftest.py` 282-288, a fused
+      synthetic head plus the queen v3 fixtures) - what was missing was a control for the UN-fused
+      case. Adding one settles it: the literal at `eye_readability_probe.py` 635-643 prints
+      `fused band` for ANY L1-passing row with fewer than two segments over the floor, so it is a
+      count, not a diagnosis. Measured on the puffer: the painted eye is **1 native px wide, 2 tall**
+      on a 46-px head row, and `SEG_MIN_W` 0.08 x HEAD demands **3.7 native px** - short by ~4x, at
+      EVERY row of the band (the "wrong rows" hypothesis is measured out). The segment the rung does
+      accept is 112 px (6x) in front of the eye, on a cheek stripe. Planted contrast: real fusion
+      gives a pupil cluster 11.6x the ring law's own disc diameter; this fish gives 0.67x.
+      **FLEET-WIDE, the larger half:** of 16 published records, 10 pass this rung and only **5** have
+      an accepted segment sitting on their own measured pupil - the law passes striped fish on
+      stripes. Not an art defect and not a fixable aim error: the metric is dark-shape counting.
+      **V-58 OPENED** (hub card `eye-fault-58`, APPROVALS row 64): A record the puffer as an
+      instrument limit and hold the rule change until V-53's human-verified anchors land (E1 law),
+      B fund a bigger painted eye (art word), C do nothing. Recommendation A. No art, no threshold,
+      no shipped verdict moved. DEVLOG 18az.
 - [ ] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
       The deploy gate prints `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium'
       is listed and selected` on every install because Roku exposes no picker-list API, and it has been

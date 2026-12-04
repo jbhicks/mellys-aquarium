@@ -213,6 +213,45 @@ def scan_docs():
 
 
 CURATED = [
+    ("eye-fault-58",
+     "THE LAST EYE FAILURE IS NOT BAD PAINT: THE TEST CANNOT SEE THIS FISH'S EYE",
+     "One fish still fails our eye check, and the note on it blames the paint. I measured the paint. It is "
+     "not the problem, and the word in the note is not a finding.\n\n"
+     "WHAT THE CHECK ACTUALLY COUNTS.\nIt cuts a flat strip across the head and looks for dark shapes. A "
+     "shape counts only if it is wide enough, and wide enough means eight per cent of the head. So the bar "
+     "is set by the head, not by the eye. When fewer than two shapes pass, the check prints one fixed "
+     "message. That message names the paint, but it really means: I found too few wide shapes.\n\n"
+     "WHAT I FOUND ON THE PUFFER.\nIts painted eye is one pixel wide and two tall, on a head "
+     "forty-six pixels across. To be counted it must reach nearly four pixels, so it falls short by about "
+     "four times. I read every row in the strip, and the gap never closed. The one shape the check did "
+     "accept sits well in front of the eye, on one of the fish's own dark stripes. The accepted mark is "
+     "not an eye, and the real eye never gets a vote.\n\n"
+     "WHY IT IS NOT ONLY ABOUT ONE FISH.\nSixteen fish carry a published result. Ten pass this part. In "
+     "only five of them does an accepted shape sit on the eye that our other check found. The other five "
+     "pass on stripes. A striped fish hands the check plenty of wide dark marks, so it can pass without "
+     "seeing an eye at all.\n\n"
+     "WHAT THE PICTURE SHOWS.\nTop: the shipped art, blown up. Middle: the wide mark the check accepted, in "
+     "red, beside the real eye, ringed in blue. Bottom: the eye held between two yellow marks, and those "
+     "marks are the width it would need to be counted.\n\n"
+     "WHAT I DID NOT TOUCH.\nNo art, no threshold, no verdict. The puffer still fails, and that is the "
+     "honest result: this check cannot tell us whether its eye reads well, and it was never able to.\n\n"
+     "WHAT THE WORDS MEAN.\nFused = dark marks that ran together into one solid blob, with no light left "
+     "between them at all.\nBand = the flat strip the check reads across the head.\nSegment = one dark "
+     "shape left after the bright gaps cut that strip apart.\nThreshold = the smallest width that "
+     "counts.\nPupil = the dark centre of the eye itself, which our other check finds before this one "
+     "runs.\n\n"
+     "HOW TO CHECK MY WORK.\nRun `pilot/fused_band_anatomy.py` with `--selftest` and it shows nine planted "
+     "tests, including a truly fused fish whose dark mass is twelve times wider than its own eye. Run it "
+     "with no flag and it replays the published numbers for this fish, or stays silent if they no longer "
+     "match. Add `--fleet` for the sixteen-record count above.\n\n"
+     "YOUR CALL: A says write this up as a blind spot in the check, and leave the puffer failing but "
+     "explained, until the eye anchors you already owe us arrive. B says treat it as art and pay for a "
+     "bigger painted eye. C says leave the row as it is. My pick is A, because both other roads change a "
+     "gate or a pixel before we hold the anchors that would tell us if the change is right. Reply A, B "
+     "or C.",
+     "shots/FUSED-BAND/band_anatomy.png shots/FUSED-BAND/readings.txt pilot/fused_band_anatomy.py",
+     "tools/webgl/pilot/fused_band_anatomy.py, tools/webgl/pilot/eye_readability_probe.py, "
+     "tools/webgl/coord/BOARD.md row FUSED-BAND"),
     ("reef-seam-57",
      "THE DARK LINE AT THE REEF EDGE: I CAN SHOW YOU THE PIXELS, NOT THE SCREEN",
      "REEF-07 asked for a before and after picture of a fixed seam. I cannot take one, so I made one "
@@ -1450,6 +1489,31 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-58", "card": "eye-fault-58", "status": "open",
+     "title": "The last eye failure is a blind spot in the check, not fused paint on the fish",
+     "short": "The stripebelly puffer fails an eye test that blames its paint. Measured, its painted eye "
+              "is one pixel wide and the test wants nearly four, so it can never pass. Ten fish pass this "
+              "same test, and only five of them pass on the eye. A / B / C",
+     "ask": "WHAT YOU ARE BEING ASKED: what to do with a test that cannot see the thing it is named "
+            "after. A writes it up as a blind spot, and the puffer stays failed but explained. B pays for "
+            "a bigger painted eye instead. C changes nothing and keeps the row as it reads now.\n"
+            "WHY THE WORD IN THE LOG IS MISLEADING: the test prints 'fused band' whenever it finds fewer "
+            "than two dark shapes wide enough to count. That is a count of shapes. It is not a look at the "
+            "paint, and it prints the same words for fish whose paint is fine.\n"
+            "WHAT I MEASURED: the painted eye is one pixel wide, two tall, on a head forty-six pixels "
+            "across. The bar is nearly four pixels, set by the head rather than by the eye. I read every "
+            "row, and the eye stayed short. The shape that did pass sits in front of the eye, on a body "
+            "stripe. Across the fleet, ten records pass this test and only five pass on their own eye.\n"
+            "WHAT MAKES IT SAFE TO SAY NO: nothing ships on this. No art, no threshold, and no verdict "
+            "moved, so the puffer still fails exactly as it did. Saying no only leaves the wrong words in "
+            "the log.\n"
+            "WHY I DO NOT JUST FIX THE NUMBER: any new bar would set how many fish look approved, and we "
+            "have eye anchors for two fish, not sixteen. That is the same trap we already ruled once.\n"
+            "HOW TO SEE IT: the card links the panel, and the plain numbers beside it.\n"
+            "YOUR CALL: A / B / C.",
+     "unblocks": ["the FUSED-BAND row, the last shipped eye failure that is not a ring problem",
+                  "whether a width test may keep grading striped fish before the V-53 anchors land"],
+     "stories": ["FUSED-BAND", "EYE ART", "V-53", "V-56"]},
     {"vid": "V-57", "card": "reef-seam-57", "status": "open",
      "title": "The reef seam is fixed and measured, but the after picture is built, not photographed",
      "short": "The dark line at the reef edge is gone in the code you are running now. I could not "

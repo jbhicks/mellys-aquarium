@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""FUSED-BAND anatomy: is the puffer's eye row fused paint, or an eye the width rule cannot see?
+
+The BOARD row says the cause is UNMEASURED. `stripebelly_puffer` is the only species left failing a
+shipped eye rung, and it fails the misleadingly-named one: `fused band (eye row lacks bright gap)`. Its
+ring rung PASSES. So either the paint really is one dark mass across the eye row, or the rule is being
+mis-reported - and until somebody establishes which, no art may be touched.
+
+Read the shipped rule first (probe.py:635-643): that literal is emitted for ANY cell that passes the
+ring law and then has fewer than TWO dark segments wide enough to count as eyes. It does not assert
+fusion; it asserts "too few qualifying segments". Two completely different causes print the same string:
+
+  FUSED PAINT - the eye and its neighbour are one dark mass, so no bright gap splits them.
+  BELOW FLOOR - an eye that is present and separated, but narrower than SEG_MIN_W x head-row width, so
+               the rule never counts it as a segment at all.
+
+This tool tells them apart, using the shipped rule's own arithmetic (it imports `eye_readability_probe`
+and calls `_eval_eye_row`; it reimplements nothing) plus one quantity the published record does not hold:
+how wide the pupil's OWN dark cluster is, measured against the eye diameter the ring law itself settled
+on. A mass that runs 11x past the eye is fused paint. A cluster smaller than the eye is not paint at all -
+it is an eye too small to be counted.
+
+Attestation comes first and is strict: the replayed band, anchor, head width, segments and gap-column
+count must equal the published gate record, or the tool stops rather than report.
+
+Report-only. It writes a panel and a readings digest. It does not touch art, thresholds, the gate
+record, or any verdict, and it does not change what the shipped rule prints for anybody else.
+
+    .venv/bin/python tools/webgl/pilot/fused_band_anatomy.py             # anatomy + panel + readings
+    .venv/bin/python tools/webgl/pilot/fused_band_anatomy.py --selftest  # planted controls
+    .venv/bin/python tools/webgl/pilot/fused_band_anatomy.py --fleet     # cross-species check
+"""
+
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+OUT = os.path.join(REPO, "tools", "webgl", "shots", "FUSED-BAND")
+GATE = os.path.join(HERE, "eye_readability_gate.json")
+SPECIES = "stripebelly_puffer_r"
+# A dark cluster "runs past the eye" when it is this many times the disc diameter the ring law chose.
+# Measured, not guessed: 11.6x for a planted fused band, 0.67-1.1x for eyes, see --selftest.
+FUSED_OVER_EYE = 2.0
+
+
+def _probe():
+    """Load the shipped rung as a module (it is a script, not an installed package)."""
+    spec = importlib.util.spec_from_file_location(
+        "eye_readability_probe", os.path.join(HERE, "eye_readability_probe.py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["eye_readability_probe"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def load_species(rec_key=SPECIES):
+    gate = json.load(open(GATE, encoding="utf-8"))
+    return gate["species"][rec_key], gate
+
+
+def scale_up(probe, arr):
+    """6x the way the shipped probe does it, -> (luma, silhouette, head mean luma)."""
+    big = np.asarray(Image.fromarray(arr).resize((arr.shape[1] * probe.UP, arr.shape[0] * probe.UP),
+                                                 Image.NEAREST))
+    M = big[..., 3] > probe.ALPHA
+    L = probe.lum(big)
+    return L, M, float(L[M].mean())
+
+
+def bright_cols(probe, L, M, dark, y0, y1, Hm):
+    """The rung's gap law over rows y0..y1: a column is bright when the MAX non-dark luma in the band
+    clears GAP_HEAD_MIN x head mean. Note the `max` - that is the whole band voting, not the row."""
+    bright = np.zeros(L.shape[1], bool)
+    for x in range(L.shape[1]):
+        sel = M[y0:y1 + 1, x] & ~dark[y0:y1 + 1, x]
+        if sel.any():
+            bright[x] = float(L[y0:y1 + 1, x][sel].max()) >= probe.GAP_HEAD_MIN * Hm
+    return bright
+
+
+def split_clusters(probe, dark, y0, y1, hw, bright):
+    """-> (clusters, floor px). Mirrors the rung's loop exactly: raw dark column clusters, the bright
+    columns falling INSIDE them, the pieces left after the gap law cuts them, and which pieces clear the
+    floor. Exposed for reading, not re-derived with different rules."""
+    floor = max(2, int(round(probe.SEG_MIN_W * hw)))
+    out = []
+    for (a, b, _n) in probe.clusters_in_band(dark, (y0, y1), hw):
+        inside = [x for x in range(a, b + 1) if bright[x]]
+        pieces, cur = [], None
+        for x in range(a, b + 1):
+            if bright[x]:
+                if cur:
+                    pieces.append(cur)
+                cur = None
+            else:
+                cur = [x, x] if cur is None else [cur[0], x]
+        if cur:
+            pieces.append(cur)
+        widths = [p[1] - p[0] + 1 for p in pieces]
+        out.append({"x0": a, "x1": b, "w": b - a + 1, "bright_inside": len(inside),
+                    "piece_widths": widths, "qualified": [w for w in widths if w >= floor]})
+    return out, floor
+
+
+def analyse_arrays(probe, L, M, Hm, cx, cy, r, band_rows=None):
+    """Anatomy of an eye row from arrays + the L1 anchor. Shared by the shipped-art path and by the
+    planted controls, so a control tests the classifier instead of a second copy of the arithmetic."""
+    dark = M & (L <= probe.CORE_HEAD_MAX * Hm)
+    b0, b1 = band_rows if band_rows is not None else (cy - r, cy + r)
+    b0, b1 = max(0, b0), min(L.shape[0] - 1, b1)
+    hw = int(M[b0:b1 + 1].any(axis=0).sum())
+    bright = bright_cols(probe, L, M, dark, b0, b1, Hm)
+    clusters, floor = split_clusters(probe, dark, b0, b1, hw, bright)
+    pupil = next((c for c in clusters if c["x0"] <= cx <= c["x1"]), None)
+    segs = [c for c in clusters if c["qualified"]]
+    rows = []
+    for y in range(max(0, b0 - 1), min(L.shape[0] - 1, b1 + 2)):
+        # M[y:y+1], not M[y]: a single row sliced 1-D collapses under .any(axis=0) to a SCALAR, which
+        # made every per-row head width here read 1 px until it was caught on the printed table.
+        hw_y = int(M[y:y + 1].any(axis=0).sum())
+        cl_y, floor_y = split_clusters(probe, dark, y, y, hw_y,
+                                       bright_cols(probe, L, M, dark, y, y, Hm))
+        rows.append({"y": y, "in_band": b0 <= y <= b1, "head_row_w": hw_y, "floor_px": floor_y,
+                     "clusters": len(cl_y),
+                     "qualified": sum(1 for c in cl_y if c["qualified"]),
+                     "pupil_pieces": next((c["piece_widths"] for c in cl_y if c["x0"] <= cx <= c["x1"]),
+                                          None)})
+    return {"band_rows": (b0, b1), "head_row_w": hw, "bright": bright, "clusters": clusters,
+            "floor_px": floor, "pupil_cluster": pupil, "segments": segs,
+            "dark": dark,
+            "seg_on_pupil": [c for c in segs if c["x0"] <= cx <= c["x1"]],
+            "nearest_seg_dist": min((min(abs(cx - c["x0"]), abs(cx - c["x1"])) for c in segs),
+                                    default=None),
+            "disc_dia": 2 * r + 1,
+            "pupil_over_disc": (pupil["w"] / (2 * r + 1.0)) if pupil else None,
+            "rows": rows, "band_row_widths": sorted({rw["head_row_w"] for rw in rows})}
+
+
+def analyse(probe, rec):
+    """Replay the shipped rung on the shipped bytes, attesting the replay against the published record."""
+    m = rec["measure"]
+    cx, cy, r = m["disc"]["pos"][0], m["disc"]["pos"][1], m["disc"]["r"]
+    arr = probe.split_cells(os.path.join(probe.FISH, rec["sheet"]))[rec["head_on_cell"]]
+    L, M, Hm = scale_up(probe, arr)
+    dark = M & (L <= probe.CORE_HEAD_MAX * Hm)
+    eye_row, l2 = probe._eval_eye_row(L, M, dark, cy, r, Hm)
+
+    pub = m["eye_row"]
+    attest = {
+        "band_rows": list(eye_row["band_rows"]) == list(pub["band_rows"]),
+        "head_row_w": eye_row["head_row_w"] == pub["head_row_w"],
+        "segments": eye_row["segments"] == pub["segments"],
+        "gap_columns": eye_row["gap_columns"] == pub["gap_columns"],
+        "head_mean_luma": round(Hm, 1) == m["head_mean_luma"],
+        "verdict_l2": bool(l2) == (m["l2"] is True),
+    }
+    if not all(attest.values()):
+        raise SystemExit("FUSED-BAND: replay does not match the published gate record (%s) - the art "
+                         "bytes or the rule's constants moved, so nothing below this line can be quoted"
+                         % ", ".join(k for k, v in attest.items() if not v))
+    ana = analyse_arrays(probe, L, M, Hm, cx, cy, r, band_rows=tuple(eye_row["band_rows"]))
+    ana.update({"eye_row": eye_row, "attestation": attest, "Hm": Hm, "anchor": (cx, cy, r),
+                "published_segments": eye_row["segments"], "l2": bool(l2), "gate_reason": m.get("reason"),
+                "l1": bool(m.get("l1"))})
+    return ana
+
+
+def classify_cell(probe, arr):
+    """Classify any cell (used by the planted controls): run the shipped law, then read its anatomy."""
+    m = probe.measure_cell(arr)
+    L, M, Hm = scale_up(probe, arr)
+    disc = m.get("disc") or {}
+    if not disc.get("pos"):
+        return m, None
+    ana = analyse_arrays(probe, L, M, Hm, disc["pos"][0], disc["pos"][1], disc.get("r") or 0)
+    ana.update({"anchor": (disc["pos"][0], disc["pos"][1], disc.get("r") or 0), "l2": bool(m.get("l2")),
+                "gate_reason": m.get("reason"), "l1": bool(m.get("l1")), "eye_row": m.get("eye_row")})
+    return m, ana
+
+
+def verdict(a, probe):
+    """Name the cause. Refuses to say 'fusion' unless the paint itself is the wide thing."""
+    if a is None:
+        return "no anchor", ("the ring law found no eye-sized dark disc, so there is no eye row to "
+                             "measure - an instrument gap, never an art verdict")
+    if not a["l2"] and not a["l1"]:
+        return "not the eye row's fault", ("the RING rung failed first (%s), so this cell's label never "
+                                          "came from the band at all" % str(a["gate_reason"])[:60])
+    pup = a["pupil_cluster"]
+    if pup is None:
+        return "no dark cluster at the anchor", ("the L1 anchor does not sit in dark paint, so the eye-row "
+                                                "law is aimed at the wrong pixel")
+    if a["l2"]:
+        return "row PASSES the rung", ("the pupil's cluster is %d px against a %d px floor and the row has "
+                                       "two or more segments - no defect" % (pup["w"], a["floor_px"]))
+    if pup["w"] >= a["floor_px"] and a["pupil_over_disc"] >= FUSED_OVER_EYE:
+        return "fused paint", ("the pupil's dark cluster is %d px, %.1fx the eye diameter the ring law "
+                               "chose, so the paint runs well past the eye into one mass: this is what the "
+                               "rung's name actually means" % (pup["w"], a["pupil_over_disc"]))
+    if pup["w"] < a["floor_px"]:
+        return "eye below the width floor (not fusion)", (
+            "the pupil's dark cluster is %d px at 6x (%.3f of the %d px head row) against a floor of %d "
+            "px, which is SEG_MIN_W %.2f x HEAD width - so no band selection or gap tuning can make it a "
+            "segment, and the rung's 'lacks bright gap' wording is not the cause. The nearest segment it "
+            "did accept is %s px away" % (pup["w"], pup["w"] / a["head_row_w"], a["head_row_w"],
+                                          a["floor_px"], probe.SEG_MIN_W, a["nearest_seg_dist"]))
+    return "row lacks a second separate feature (not a fused mass)", (
+        "the pupil's cluster is %d px, only %.2fx the eye, so it is an eye and not a mass; the row still "
+        "fails because nothing else in it qualifies" % (pup["w"], a["pupil_over_disc"]))
+
+
+# ------------------------------------------------------------------ fleet cross-check
+def fleet(gate):
+    """How general is the finding? Read the PUBLISHED records for every species (nothing re-measured).
+
+    If the eye-row law were the eye-detecting test it is named as, every cell it passed would have an
+    accepted segment sitting on its own measured pupil. Count the ones that do not.
+    """
+    rows = []
+    for key, rec in sorted(gate["species"].items()):
+        m = rec.get("measure") or {}
+        if not isinstance(m, dict) or "eye_row" not in m or "disc" not in m:
+            continue
+        cx = m["disc"]["pos"][0]
+        segs = m["eye_row"].get("segments") or []
+        inside = any(s["x0"] <= cx <= s["x1"] for s in segs)
+        dist = min((min(abs(cx - s["x0"]), abs(cx - s["x1"])) for s in segs), default=None)
+        rows.append({"key": key, "n_seg": m["eye_row"].get("n_segments", 0), "seg_on_pupil": inside,
+                     "dist": dist, "l2": m.get("l2"), "verdict": rec.get("verdict"),
+                     "reason": m.get("reason")})
+    passed = [r for r in rows if r["l2"] is True]
+    fused_label = [r for r in rows if "fused band" in str(r["reason"])]
+    return {"records": len(rows), "l2_pass": len(passed),
+            "l2_pass_seg_on_pupil": sum(1 for r in passed if r["seg_on_pupil"]),
+            "fused_band_label": [(r["key"], r["n_seg"], r["verdict"]) for r in fused_label],
+            "rows": rows}
+
+
+# ------------------------------------------------------------------ panel
+def panel(probe, rec, a, path):
+    """Three tiles of the SAME crop: the art, what the rung accepted, and how far short the eye is."""
+    cx, cy, r = a["anchor"]
+    b0, b1 = a["eye_row"]["band_rows"]
+    UP = probe.UP
+    arr = probe.split_cells(os.path.join(probe.FISH, rec["sheet"]))[rec["head_on_cell"]]
+    x0n, x1n = 165 // UP - 2, 452 // UP + 2
+    y0n, y1n = max(0, b0 // UP - 5), min(arr.shape[0], b1 // UP + 6)
+    scale = 9
+    crop = arr[y0n:y1n, x0n:x1n]
+    base = np.asarray(Image.fromarray(crop).convert("RGB").resize(
+        ((x1n - x0n) * scale, (y1n - y0n) * scale), Image.NEAREST))
+    W, H = base.shape[1], base.shape[0]
+
+    def X(x6):
+        return (x6 // UP - x0n) * scale
+
+    tiles = []
+    for title, kind in (("A  THE SHIPPED ART: head-on cell, rows %d-%d of the eye band, 9x" % (b0, b1),
+                         "art"),
+                        ("B  WHAT THE RUNG ACCEPTED: the one qualifying segment (red) and where the eye "
+                         "actually is (cyan)", "rung"),
+                        ("C  WHAT THE FLOOR DEMANDS: the eye (cyan) against the width a segment must "
+                         "reach (yellow brackets)", "floor")):
+        img = Image.fromarray(np.dstack([base, np.full(base.shape[:2], 255, np.uint8)]), "RGBA")
+        d = ImageDraw.Draw(img, "RGBA")
+        if kind == "rung":
+            for s in a["published_segments"]:
+                d.rectangle([X(s["x0"]), 0, X(s["x1"] + 1), H], outline=(255, 90, 90, 255), width=4)
+        if kind in ("rung", "floor"):
+            px, py = X(cx) + scale // 2, (cy - y0n) * scale + scale // 2
+            d.ellipse([px - 14, py - 14, px + 14, py + 14], outline=(90, 200, 255, 255), width=4)
+            d.line([px, 0, px, H], fill=(90, 200, 255, 140), width=2)
+        if kind == "floor":
+            px = X(cx) + scale // 2
+            half = a["floor_px"] // UP * scale / 2.0
+            for sgn in (-1, 1):
+                xx = px + sgn * half
+                d.line([xx, 4, xx, H - 4], fill=(255, 215, 80, 255), width=4)
+                d.line([px, 4, xx, 4], fill=(255, 215, 80, 255), width=4)
+                d.line([px, H - 4, xx, H - 4], fill=(255, 215, 80, 255), width=4)
+        tiles.append((title, img))
+    w = max(t[1].width for t in tiles)
+    pad, head = 16, 30
+    total = pad * (len(tiles) + 2) + sum(t[1].height for t in tiles) + head * (len(tiles) + 1)
+    out = Image.new("RGBA", (w + 2 * pad, total), (16, 42, 54, 255))
+    y = pad
+    for label, col in (("FUSED-BAND LANE - what the shipped eye-row rule really rejected on %s"
+                        % rec["sheet"], (230, 242, 239)),):
+        bar = Image.new("RGBA", (w + 2 * pad, head), (9, 29, 39, 255))
+        ImageDraw.Draw(bar).text((pad, 8), label, fill=col)
+        out.alpha_composite(bar, (0, y))
+        y += head + pad
+    for title, img in tiles:
+        bar = Image.new("RGBA", (w + 2 * pad, head), (6, 24, 32, 255))
+        ImageDraw.Draw(bar).text((pad, 8), title, fill=(167, 243, 208))
+        out.alpha_composite(bar, (0, y))
+        y += head
+        out.alpha_composite(img, (pad, y))
+        y += img.height + pad
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    out.convert("RGB").save(path)
+    return out.size
+
+
+def digest(probe, rec, a, label, path):
+    lab, why = verdict(a, probe)
+    lines = ["FUSED-BAND anatomy readings - %s, cell %d, captured %s"
+             % (rec["sheet"], rec["head_on_cell"],
+                subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True,
+                               text=True).stdout.strip()),
+             "Instrument: tools/webgl/pilot/fused_band_anatomy.py (report-only)",
+             "", "ATTESTATION - replayed through the shipped _eval_eye_row, field for field:",
+             "  band rows        %s" % (a["eye_row"]["band_rows"],),
+             "  head-row width   %d px (6x space)" % a["eye_row"]["head_row_w"],
+             "  segments         %s" % a["published_segments"],
+             "  gap columns      %d" % a["eye_row"]["gap_columns"],
+             "  head mean luma   %.1f   published gate reason: %s"
+             % (a["Hm"], a["gate_reason"]),
+             "  -> matches eye_readability_gate.json exactly: PASS",
+             "", "THE EYE:",
+             "  L1 anchor        x=%d y=%d r=%d  (disc diameter %d px = %.1f native px)"
+             % (a["anchor"][0], a["anchor"][1], a["anchor"][2], a["disc_dia"],
+                a["disc_dia"] / float(probe.UP)),
+             "  pupil's own dark cluster in the band: %s px  (%.3f of head-row width)"
+             % (a["pupil_cluster"]["w"], a["pupil_cluster"]["w"] / float(a["head_row_w"])),
+             "  cluster / disc diameter = %.2f  (a fused mass runs past the eye; see FUSED_OVER_EYE)"
+             % a["pupil_over_disc"],
+             "", "THE FLOOR:",
+             "  SEG_MIN_W %.2f x %d px head row = %d px a segment must reach"
+             % (probe.SEG_MIN_W, a["head_row_w"], a["floor_px"]),
+             "  the eye is %d px, i.e. %.2f x SHORT of the floor"
+             % (a["pupil_cluster"]["w"], a["floor_px"] / float(a["pupil_cluster"]["w"])),
+             "  accepted segment nearest the pupil: %s px away" % a["nearest_seg_dist"],
+             "", "DARK CLUSTERS IN THE BAND (6x columns, bright-gap split applied):"]
+    for c in a["clusters"]:
+        tag = ""
+        if a["pupil_cluster"] and c["x0"] == a["pupil_cluster"]["x0"]:
+            tag = "   <== the eye"
+        elif c["qualified"]:
+            tag = "   <== the segment the rung accepted"
+        lines.append("  x %4d-%4d  w=%3d  bright cols inside=%2d  pieces=%-12s%s"
+                     % (c["x0"], c["x1"], c["w"], c["bright_inside"],
+                        ",".join(str(w) for w in c["piece_widths"]) or "-", tag))
+    lines += ["", "BAND vs SINGLE ROW (rows measured one at a time, same pixels):",
+              "  %-5s %-10s %-8s %-9s %s" % ("row", "head_row_w", "floor", "qualifying",
+                                             "pupil's pieces")]
+    for rw in a["rows"]:
+        lines.append("  %-5d %-10d %-8d %-9d %s%s"
+                     % (rw["y"], rw["head_row_w"], rw["floor_px"], rw["qualified"], rw["pupil_pieces"],
+                        "   <== pupil row" if rw["y"] == a["anchor"][1]
+                        else ("" if rw["in_band"] else "   (context row, outside the published band)")))
+    lines += ["  distinct head-row widths inside the published band: %s" % a["band_row_widths"],
+              "", "VERDICT: %s" % lab, "  %s" % why, ""]
+    open(path, "w", encoding="utf-8").write("\n".join(lines))
+    return lab, why
+
+
+def selftest(probe):
+    st = importlib.util.spec_from_file_location(
+        "eye_readability_selftest", os.path.join(HERE, "eye_readability_selftest.py"))
+    stm = importlib.util.module_from_spec(st)
+    st.loader.exec_module(stm)
+    ok, notes = 0, []
+
+    def check(label, cond, detail=""):
+        nonlocal ok
+        ok += 1 if cond else 0
+        notes.append((label, bool(cond), detail))
+
+    def lab_of(arr):
+        _m, ana = classify_cell(probe, arr)
+        return verdict(ana, probe)[0], ana
+
+    # 1. A planted fused mass: the rung's label and this classifier must AGREE that it is fusion.
+    (lab_f, _a_f) = lab_of(stm._make_synth_head(fused=True))
+    m_f = probe.measure_cell(stm._make_synth_head(fused=True))
+    c1 = lab_f == "fused paint" and "fused band" in str(m_f.get("reason"))
+    check("planted fused mass is called fused paint by both the shipped rung and this classifier", c1,
+          "%s / %s" % (lab_f, str(m_f.get("reason"))[:28]))
+
+    # 2. THE DECIDING CONTROL. A planted cell with one eye, a bright ring, and NOTHING fused, at three
+    #    head widths: the shipped rung prints the puffer's exact string for all of them, while this
+    #    classifier must refuse to call any of them fusion. If it cannot, the label carries information
+    #    I am not entitled to add.
+    def head_with_eye(wid, exr=2):
+        a2 = np.zeros((60, wid, 4), np.uint8)
+        yy, xx = np.mgrid[:60, :wid]
+        hd = ((xx - wid / 2.0) / (wid / 2.0 - 2.0)) ** 2 + ((yy - 30) / 22.0) ** 2 <= 1.0
+        a2[hd] = [92, 92, 92, 255]
+        ex = int(wid * 0.78)
+        d2 = (xx - ex) ** 2 + (yy - 26) ** 2
+        a2[hd & (d2 > 3.5 ** 2) & (d2 <= 7.0 ** 2)] = [200, 200, 200, 255]
+        a2[hd & (np.abs(xx - ex) <= exr) & (np.abs(yy - 26) <= exr)] = [25, 25, 25, 255]
+        return a2
+
+    labs, reasons = [], []
+    for wid in (60, 90, 120):
+        (lab, _an) = lab_of(head_with_eye(wid))
+        labs.append(lab)
+        reasons.append(str(probe.measure_cell(head_with_eye(wid)).get("reason")))
+    c2 = all("fused band" in x for x in reasons) and all(x != "fused paint" for x in labs)
+    check("planted fault: an un-fused eye is printed as 'fused band' by the shipped rule at three head "
+          "widths, and this classifier never calls it fusion", c2, "; ".join(labs))
+
+    # 3. The floor scales with the HEAD, not the eye: identical painted eye, wider head, and the eye
+    #    stops being countable. That is the puffer's cause if control 2 holds.
+    _l60, a60 = lab_of(head_with_eye(60))
+    _l120, a120 = lab_of(head_with_eye(120))
+    eye60, eye120 = a60["pupil_cluster"]["w"], a120["pupil_cluster"]["w"]
+    f60, f120 = a60["floor_px"], a120["floor_px"]
+    c3 = (eye60 == eye120      # the identical painted eye measures the same width on both heads
+          and f120 > f60       # while the floor grows with head width
+          and eye60 >= f60     # so it counts as a segment on the narrow head
+          and eye120 < f120)   # and does not on the wide one
+    check("planted fault: the same painted eye measures the same width on both heads while the floor "
+          "grows with head width, so 'below the floor' is a property of the head", c3,
+          "eye %d/%d px, floor %d/%d px" % (a60["pupil_cluster"]["w"], a120["pupil_cluster"]["w"],
+                                            a60["floor_px"], a120["floor_px"]))
+
+    # 4. A passing fish must be classified as passing (the classifier must not manufacture defects).
+    (lab_ok, _a_ok) = lab_of(stm._make_synth_head())
+    c4 = lab_ok == "row PASSES the rung"
+    check("planted control: the separated synthetic head PASSES and is not re-labelled as any defect",
+          c4, lab_ok)
+
+    # 5. Attestation must be able to fail: doctor the published record the tool compares itself against.
+    rec, _gate = load_species()
+    for field, mutate in (("gap_columns", lambda e: e.__setitem__("gap_columns", e["gap_columns"] + 7)),
+                          ("segments", lambda e: e.__setitem__("segments", [])),
+                          ("band_rows", lambda e: e.__setitem__("band_rows", [e["band_rows"][0] + 2,
+                                                                              e["band_rows"][1]]))):
+        bad = json.loads(json.dumps(rec))
+        mutate(bad["measure"]["eye_row"])
+        try:
+            analyse(probe, bad)
+            refused = False
+        except SystemExit:
+            refused = True
+        check("planted fault: a published record doctored in %s makes the tool refuse to report" % field,
+              refused)
+
+    # 6. A cell the ring law cannot anchor is an instrument gap, never an art verdict.
+    blank = np.zeros((40, 40, 4), np.uint8)
+    blank[10:30, 10:30] = [90, 90, 90, 255]
+    m_blank, ana_blank = classify_cell(probe, blank)
+    c6 = verdict(ana_blank, probe)[0] == "no anchor"
+    check("planted fault: a cell the ring law cannot anchor is reported as an instrument gap, not as bad "
+          "art", c6, str(m_blank.get("reason"))[:40])
+
+    # 7. Self-consistency of the row table, because a real bug lived there: slicing one row as M[y]
+    #    (1-D) makes .any(axis=0) collapse it to a scalar, and every per-row head width printed 1 px.
+    #    The invariant that catches it is geometry, not taste - a row's silhouette is a subset of the
+    #    band's, and cannot be narrower than the dark cluster standing inside it.
+    rec_sc, _gate_sc = load_species()
+    a_sc = analyse(probe, rec_sc)
+    widest_cluster = max(c["w"] for c in a_sc["clusters"])
+    c7 = all(1 < rw["head_row_w"] <= a_sc["head_row_w"] and rw["head_row_w"] >= widest_cluster
+             for rw in a_sc["rows"] if rw["in_band"])
+    check("self-consistency: every per-row head width sits between the widest dark cluster and the "
+          "band's own width, so a collapsed slice cannot masquerade as a measurement", c7,
+          "rows %s" % [rw["head_row_w"] for rw in a_sc["rows"]][:4])
+
+    print("\nFUSED-BAND SELFTEST: %d/%d controls" % (ok, len(notes)))
+    for label, cond, detail in notes:
+        print("   %s  %s%s" % ("PASS" if cond else "FAIL", label, ("  [%s]" % detail) if detail else ""))
+    return ok == len(notes)
+
+
+def main():
+    args = sys.argv[1:]
+    probe = _probe()
+    if "--selftest" in args:
+        return 0 if selftest(probe) else 1
+    rec, gate = load_species()
+    a = analyse(probe, rec)
+    if "--fleet" in args:
+        f = fleet(gate)
+        print("FLEET CROSS-CHECK (published gate records, nothing re-measured)")
+        print("  %d species records; %d pass the eye-row law; of those, %d have an accepted segment "
+              "sitting on their own measured pupil" % (f["records"], f["l2_pass"],
+                                                        f["l2_pass_seg_on_pupil"]))
+        print("  records carrying the 'fused band' label: %s" % f["fused_band_label"])
+    os.makedirs(OUT, exist_ok=True)
+    lab, why = digest(probe, rec, a, SPECIES, os.path.join(OUT, "readings.txt"))
+    size = panel(probe, rec, a, os.path.join(OUT, "band_anatomy.png"))
+    print("ATTESTATION: replayed %s cell %d through the shipped _eval_eye_row - band, head width, "
+          "segments, gap columns, head luma and L2 all equal the published gate record: PASS"
+          % (rec["sheet"], rec["head_on_cell"]))
+    print("\nTHE RUNG'S VIEW (all widths at its own 6x scale; head row = %d px)" % a["head_row_w"])
+    print("  L1 pupil anchor x=%d y=%d r=%d -> disc %d px across (%.1f native px)"
+          % (a["anchor"][0], a["anchor"][1], a["anchor"][2], a["disc_dia"],
+             a["disc_dia"] / float(probe.UP)))
+    print("  SEG_MIN_W %.2f x %d = a segment must reach %d px" % (probe.SEG_MIN_W, a["head_row_w"],
+                                                                  a["floor_px"]))
+    for c in a["clusters"]:
+        tag = ""
+        if a["pupil_cluster"] and c["x0"] == a["pupil_cluster"]["x0"]:
+            tag = "   <== THE EYE"
+        elif c["qualified"]:
+            tag = "   <== accepted as a segment"
+        print("   x %4d-%4d w=%3d (%.3f) bright cols inside=%2d pieces=%-14s%s"
+              % (c["x0"], c["x1"], c["w"], c["w"] / a["head_row_w"], c["bright_inside"],
+                 ",".join(str(w) for w in c["piece_widths"]) or "-", tag))
+    print("\nBAND vs ROW (the same pixels, measured one row at a time)")
+    for rw in a["rows"]:
+        print("   y=%-4d head_row_w=%-4d floor=%-3dpx clusters=%d qualifying=%d pupil pieces=%s%s"
+              % (rw["y"], rw["head_row_w"], rw["floor_px"], rw["clusters"], rw["qualified"],
+                 rw["pupil_pieces"], "   <== pupil row" if rw["y"] == a["anchor"][1] else ""))
+    print("   distinct head-row widths inside the published band: %s" % a["band_row_widths"])
+    print("\nVERDICT: %s\n  %s" % (lab, why))
+    print("\nwrote %s (%s) and %s" % (os.path.join(os.path.relpath(OUT, REPO), "band_anatomy.png"),
+                                     size, os.path.join(os.path.relpath(OUT, REPO), "readings.txt")))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

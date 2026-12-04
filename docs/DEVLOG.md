@@ -2870,3 +2870,58 @@ That is now in the runbook's console section rather than being rediscovered next
 
 Probe `pilot/beh01_hardware_probe.py` is report-only, 12/12 planted controls. No device state changed,
 nothing deployed, no gate touched.
+
+
+## 18az. The last shipped eye failure is not fused paint: the width rule cannot count this fish's eye
+
+The FUSED-BAND row said the cause was UNMEASURED, and asked which of two things it was: paint joined
+across the eye row, or a gap test aimed at the wrong rows. It also said the rung "has never had a planted
+control of its own" - which is half wrong, and the half that is wrong is why nobody had read the label
+carefully. `eye_readability_selftest.py` 282-288 plants a fused synthetic head AND the queen v3 fixtures, so
+the rung does have controls; what it never had was a control showing what the label means, because the label
+is a statement about segment count and reads like a statement about paint.
+
+**What the shipped literal actually says.** `eye_readability_probe.py` 635-643: an L1-passing cell whose eye
+row has fewer than two dark segments wide enough to count gets `fused band (eye row lacks bright gap)`. Every
+such cell gets that one string, whatever the reason. So the fleet record has been reporting a diagnosis when
+it holds only a count.
+
+**The measurement.** `pilot/fused_band_anatomy.py` (report-only, 9 controls) imports the shipped rung and
+calls `_eval_eye_row`; it reimplements nothing, and it refuses to speak unless the replay matches
+`eye_readability_gate.json` field for field - band rows 147-155, head-row width 276, one segment x276-305, 36
+gap columns, head mean 89.0, L2 false: all reproduced from the shipped bytes. On top of that replay it
+measures the one quantity the published record does not hold: how wide the pupil's own dark cluster is
+against the eye diameter the ring law itself chose.
+
+The puffer's painted eye is **1 native pixel wide and 2 tall** (6 x 12 px at the rung's 6x scale), on a head
+row 46 native px wide. `SEG_MIN_W` is 0.08 of the HEAD, so a segment must reach **3.7 native px** - the eye
+is short of the bar by nearly 4x. That floor does not care where the band is placed, which is why the row's
+"wrong rows" hypothesis is also not the cause: measured row by row, the pupil's cluster is 6 px at every one
+of them. The single segment the rung did accept sits 112 px (6x) in front of the eye, on what the panel shows
+to be a body stripe.
+
+**So the label is wrong, and the fleet is wider than the label.** Of the 16 published records, 10 pass the
+eye-row law. In only **5** of those 10 does an accepted segment actually sit on the pupil the ring law
+measured. The other five pass on segments standing somewhere else on the head. That is the same failure the
+puffer shows, just wearing a PASS: the rung is counting dark shapes, and on a striped fish the stripes are
+the dark shapes.
+
+**What the planted controls settled.** A synthetic fused mass is convicted as `fused band` with a pupil
+cluster 11.6x the eye diameter - fusion looks like that. The same un-fused planted eye, nothing joined,
+printed at three head widths, gets the puffer's exact string at all three (0.8-1.1x the disc, no segment
+reaching the floor). So the classifier in this tool separates the two causes, and the puffer lands on the
+threshold side. The ratio that separates them (cluster width over the ring law's own disc diameter) is
+measured, not invented: 11.6 fused, 0.67 for this fish.
+
+**One bug of my own, caught by the panel and not by the code.** The row table sliced `M[y]` (1-D), so
+`.any(axis=0)` collapsed each single row to a scalar and every per-row head width printed 1 px. The band
+numbers were right, which is exactly how a wrong table survives. A geometry control now pins it: a row's
+opaque width must sit between the widest dark cluster inside it and the band's own width. And the band itself
+straddles two head widths - rows 147-149 measure 228 px, rows 150-155 measure 276 px, so the floor moves
+from 18 to 22 px partway through the published band. I looked at the render before quoting it, which is how
+the stripe-versus-eye claim got checked against the art rather than only against the numbers.
+
+No art touched, no threshold changed, no verdict moved: the puffer still ships as FAIL in the gate record.
+Both roads forward need a word - retune the rung, or re-cut the art with a legible eye - so this opens
+**V-58** rather than picking. Panel `shots/FUSED-BAND/band_anatomy.png`, readings beside it, instrument
+report-only at 9/9 controls. `check_all` 44/0/0.

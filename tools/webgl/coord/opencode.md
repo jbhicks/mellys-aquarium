@@ -755,17 +755,27 @@ Landing today (slot A, `main`, this tree):
   4/38 and 3/38 now stand in those sentences, with the conflation named.
 - **Console is single-client** (measured: a second connection gets 39 bytes then EOF while a soak holds it).
   Two "no readings" scares this round were my own second client, not the device.
-- **FUSED-BAND LANE measured** (`pilot/fused_band_anatomy.py`, report-only, 9 controls incl. attestation
-  doctoring). The shipped rule replayed byte-exact against `eye_readability_gate.json`. The puffer is NOT
-  fused paint: its painted eye is 6 px wide at 6x (1 native px, 2 tall) against a floor of 22 px, so
-  `SEG_MIN_W` (8% of HEAD width) can never count it, and the one segment the rung accepts is 112 px away.
-  Fleet-wide: of 10 records that PASS the eye-row law, only 5 have an accepted segment on their own measured
-  pupil. So "fused band" means "fewer than two qualifying segments", never "the paint is fused" - and the
-  rung DOES have its own planted controls (selftest 282-288), contrary to the board row's note.
+- **FUSED-BAND LANE measured, and V-58 opened** (`pilot/fused_band_anatomy.py`, report-only, 9 controls,
+  three of them attestation-doctoring rows). The shipped rung replays byte-exact against
+  `eye_readability_gate.json` (band 147-155, head row 276, one segment x276-305, 36 gap columns, head mean
+  89.0, L2 false). The puffer is NOT fused paint: its painted eye is **1 native px wide, 2 tall** on a head
+  row 46 native px across, while `SEG_MIN_W` 0.08 x HEAD demands **3.7 native px** - short by ~4x at every
+  row, which measures out the "wrong rows" hypothesis too. The segment the rung accepts is 112 px (6x) in
+  front of the eye, on a body stripe. Planted contrast: real fusion = pupil cluster 11.6x the ring law's own
+  disc diameter; this fish 0.67x; and a planted UN-fused eye prints the puffer's exact string at three head
+  widths, so the literal is a segment count, not a diagnosis. FLEET: of 16 published records, 10 pass this
+  rung and only **5** have an accepted segment on their own measured pupil. Board note corrected: the rung
+  DOES have planted controls (`eye_readability_selftest.py` 282-288) - what was missing was the un-fused
+  case. One bug of my own was caught by the printed table rather than the code: slicing `M[y]` (1-D)
+  collapsed `.any(axis=0)` to a scalar and printed every per-row head width as 1 px; a geometry control now
+  pins that, and the band really does straddle two head widths (228 then 276, floor 18 px then 22).
+  Card `eye-fault-58` + V-58 (recommend A: record as an instrument limit until the V-53 anchors land),
+  APPROVALS row 64, DEVLOG 18az, DECISION-LOG entry, panel + readings served 200 on the hub.
 
-Gates: `check_all` 44/0/0, `review_page --check` PASS (84 cards), `handoff_check` PASS, probe selftest
-12/12, anatomy selftest 9/9. Nothing deployed, no art bytes touched, no gate changed.
+Gates: `check_all` 44/0/0, `review_page --check` PASS (85 cards, prose-guard 0 uncovered, V-58 grade 3.9 /
+13 w-sentence), `handoff_check` PASS, probe selftest 12/12, anatomy selftest 9/9. Nothing deployed, no art
+bytes touched, no threshold changed, no shipped verdict moved.
 
-Next on this lane: write the FUSED-BAND finding up as V-58 (the cause is a threshold question, and a gate
-change is the human's word), and answer SET-01 from `/query/active-app`, which does report the selected
-screensaver - contradicting that row's premise that no API exists.
+Next on this lane: SET-01, which `/query/active-app` may already answer without a photo - it names the
+selected screensaver by id and version, measured at 01:08 while the soak held the console. Then wait on
+V-53/V-54/V-55/V-56/V-57/V-58, all with the human.

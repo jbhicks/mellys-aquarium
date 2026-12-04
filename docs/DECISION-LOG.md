@@ -7941,3 +7941,38 @@ Also corrected here: a footnote I had written into the panel claimed the channel
 which was the same wrong inference BEH-01 made from `/query/apps` (a screensaver never appears there).
 Caught by looking at the render before shipping it, which is the law working. No art bytes touched, no
 gate changed, nothing deployed; `--selftest` 5/5, attestation PASS, `check_all` 44/0/0, hub PASS (84 cards).
+
+
+## 2026-12-04 - FUSED-BAND: the last shipped eye failure is a threshold, not fused paint; V-58 opened
+
+The row asked one thing before any art was touched: is the puffer's eye row genuinely fused, or is the gap
+test aimed at the wrong rows? Measured, the answer is neither, and the question was framed by a label that
+cannot carry it. `eye_readability_probe.py` 635-643 prints `fused band (eye row lacks bright gap)` for ANY
+L1-passing cell whose eye row holds fewer than two segments wide enough to count. It is a count wearing a
+diagnosis, and the BOARD note that the rung "has never had a planted control of its own" was half wrong: the
+selftest does plant a fused head and the queen v3 fixtures (282-288). What was missing was a control that
+planted the OTHER case, an un-fused eye that fails for a different reason.
+
+`pilot/fused_band_anatomy.py` (report-only, 9 controls) does that, using the shipped `_eval_eye_row` and
+refusing to report unless the replay matches `eye_readability_gate.json` field for field. RULING on the
+puffer: **not fused paint - an eye below the width floor.** Its painted eye is 1 native px wide by 2 tall on a
+head row 46 native px across; `SEG_MIN_W` is 0.08 of the HEAD, so a segment must reach 3.7 native px, nearly
+4x the eye. That floor is a property of the head, so no band selection rescues it, and the row's "wrong rows"
+hypothesis is measured out too: the pupil's cluster is 6 px at 6x on every row of the band. The one segment
+the rung accepted sits 112 px (6x) in front of the eye, on a cheek stripe. Planted contrast: a real fused
+mass gives a pupil cluster 11.6x the ring law's own disc diameter; this fish gives 0.67x.
+
+FLEET CONSEQUENCE, and it is the larger finding: of 16 published records, 10 pass the eye-row law, and in
+only **5** does an accepted segment actually sit on the pupil the ring law measured. The law can pass a fish
+on stripes. That is the same mechanism that fails the puffer, wearing a PASS.
+
+OPENING **V-58** instead of choosing, because both roads are gated: A records the puffer as an instrument
+limit (like the V-52 pale-head class) and holds the rule change until V-53 supplies human-verified anchors,
+per the E1 ruling that a pixel heuristic needs anchors before a fleet-wide verdict; B treats it as art and
+funds a bigger painted eye (a bake/promotion word); C leaves it open with no action. Recommendation A - it
+is the only one that does not change a gate or a pixel before the anchors land.
+
+No art bytes touched, no threshold changed, no shipped verdict moved (the puffer still FAILs in the gate
+record). Instruments left behind: `fused_band_anatomy.py` with attestation-doctoring controls, plus a
+geometry control that caught my own 1-D-slice bug, which had printed every per-row head width as 1 px.
+Panel `shots/FUSED-BAND/band_anatomy.png` and `readings.txt`; `check_all` 44/0/0, anatomy selftest 9/9.
