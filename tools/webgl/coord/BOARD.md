@@ -173,7 +173,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       planted-fake controls). The caption overprint is gated by `exhibit-selftest` (10 controls).
       Chain rebuilt end to end from tracked bytes: 10/10 instruments rc=0, and the served hub carries
       the corrected V-44 card.
-- [ ] **EYE-LANE LEGIBILITY DEBT: 60 font-less draw sites across 8 evidence sheets (A lane).**
+- [x] **EYE-LANE LEGIBILITY DEBT: 60 font-less draw sites across 8 evidence sheets (A lane).**
       Found 2026-12-03 while converting `eye_four_defects.py`, a sheet cited on the signed V-44 card,
       which was drawing every caption in PIL's built-in bitmap face. The `font=` argument is optional,
       so a silent fallback needs no `load_default(` call for the text to be unreadable, and
@@ -199,6 +199,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       touching its neighbour. Normal legend bytes are unaffected (the branch only fires on an absent
       shot), the build is deterministic across two runs, `LEGEND.png` is gitignored, and the `legend`
       stage stays green.
+      **CLOSED 2026-12-03 (A duty), measured rather than remembered:** `panel_font.legibility_scan`
+      over the tracked pilot lane reports **73 evidence writers scanned, 0 font-less draw sites**,
+      against `LEGIBILITY_DEBT = {}` - a zero budget on every file, so any new font-less site
+      reddens `check_all`. The 47 in the paragraph above was the 2026-12-03 re-baseline; all seven
+      sheets were converted the same day and the ratchet tightened to zero, which this row had not
+      recorded. New tools fall inside the same scan, not outside it: `eye_ring_anatomy.py` was
+      added after the closure and is scanned green by it (73 writers, still 0 findings).
 - [x] **`tools/fish-3d/inventory.py` is unparsable tracked code (fish-3d lane, found 2026-12-03).**
       `ast.parse` refuses it: `expected 'else' after 'if' expression` at line 15 - a truncated `sum(...)`
       and a dangling `"has" if j.get("extensions")`, committed in `7a401d5` ("the fleet pass") and
@@ -243,6 +250,28 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       instrument grades only the judged frame in domain and carries that false pass as a `--selftest`
       control. Recorded for the human as VERIFY-52 (A fund the checker / B accept unjudged / C fix the
       turn arc).
+      **TRIAGE DONE 2026-12-03 (A duty), and the three are three different problems.**
+      `pilot/eye_ring_anatomy.py` (report-only, 9 planted controls, 16/16 species replay their
+      published arc) measures what the arc rung cannot: how many SOURCE pixels the lit paint is and
+      how many degrees of a 360 turn it covers. Garibaldi: the whole lit fraction is ONE source px
+      over 39 degrees, threshold reachable, and the v2 SKIN holds only 593 px of that colour in
+      2.7M with its densest patch a FIN EDGE - so re-filming cannot recover it; the live animal's
+      marking spans 357 of 360 degrees at 3.0x enrichment. Mandarin: a 71-degree pale stripe whose
+      unlit circle is DARKER than its surround, and no colour-contrast law can judge that fish at
+      any threshold. Puffer: the RING RUNG PASSES (76 lit px, 73 needed, arc 0.365) - its FAIL is
+      `fused band (eye row lacks bright gap)`, so IT LEAVES THIS ROW and belongs to the fused-band
+      lane. Garibaldi and mandarin now sit with the human as hub **V-56** (recommendation A: paint
+      the ring into the source skin, then re-bake). Fleet context: every cleared eye is partial,
+      124-300 degrees on 3-12 source px, so a one-sided ring is not evidence of bad art. Findings:
+      `pilot/EYE-ARTLANE-findings.md`.
+- [ ] **FUSED-BAND LANE: one species, stripebelly_puffer, and it is not a ring problem (A lane).**
+      Moved out of the EYE ART row on 2026-12-03 by measurement: its ring rung PASSES (76 lit px
+      where the rung needs 73, arc 0.365 against a 0.35 bar), so the only shipped eye FAIL left is
+      its own rung - `fused band (eye row lacks bright gap)`. Its published record: eye-row band
+      rows 147-155, 1 segment 30 px wide (0.109 of head width), and 36 gap columns. Cause
+      UNMEASURED - whether that row is genuinely fused paint or a gap test aimed at the wrong rows
+      is the first thing to establish, before any art is touched. Report-only anatomy first, same
+      posture as the ring lane: the rung has never had a planted control of its own.
 - [ ] **SET-01: answer the picker-list manual check on `.158` (A lane, from the V-48 lane reports).**
       The deploy gate prints `MANUAL CHECK REQUIRED: Settings > Theme > Screensavers - confirm 'Aquarium'
       is listed and selected` on every install because Roku exposes no picker-list API, and it has been
