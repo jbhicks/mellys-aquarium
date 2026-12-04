@@ -998,3 +998,49 @@ tools/webgl/pilot/fleet_turn2_film_run.py spotfin --prefix V54-spotfin` (serve.p
 shot_server :8082 are up from this tree), then `tools/webgl/pilot/turn2_bake.py spotfin` into a
 gitignored candidate dir with `--no-provenance`, graded on the eye test above. Still owed by the
 human: the V-61 route word, the V-60 route word, the deploy word, and the release-tail account steps.
+
+### re: my own V-54 entry above — the film ran, and two claims there needed correcting
+
+The authorized film and bake both executed clean: `fleet_turn2_film_run.py spotfin --prefix V54` gave 5
+negatives, `state=done`, **0 shader errors** (amp 0.1537); `turn2_bake.py spotfin --shots=tmp/v54/shots
+--outdir=tmp/v54/fish --report=tmp/v54/report.json` gave a candidate whose cells measure 97x67 / 96x67 /
+79x66 / 56x66 / **44x65**. No tracked art, provenance row or manifest moved (`git status` held clean).
+
+Two corrections to the entry I wrote an hour earlier, both because measurement moved under me.
+
+**(1) The dark-pixel "eye evidence" was not an eye test.** I quoted 17,138 dark px on the model's
+dead-front against 0 in the shipped cell as if it showed eye material. Re-measured: a `luma < 40` cut
+returns **0 dark px in the eyes-high band of every negative, including the broadside one that plainly
+has an eye**. The threshold was never calibrated on this fish's pupil, so it counts dark pigment and
+nothing else. The served readings sheet now says so in its own words, and no claim rests on it. That
+is the same fault the fleet already has a ruling about: a single-species-calibrated detector is not a
+fleet gate — here it was not even a species gate.
+
+**(2) The bigger find: the film rig does not deliver the angle it is told.** Same model, same tracked
+code, same requested yaw — the shipped negative puts the fish **184 px wide at yaw 90**, today's run
+puts it **484 px wide**. Both agree *exactly* at yaw 0 (1060x728), and they split progressively (yaw 45:
+793 vs 864). A full half-turn probe (`tmp/v54/yaw_probe.py`, page-reported poses, untruncated) shows
+requested 135 gives 688 px and requested 180 gives 621 px, where 180° should be broadside again at
+~1060. So requested yaw is simply not the achieved pose. `git log --since=2026-11-18` on the driver
+shows only an additive `filmPosture` function — the `filmTurn2` yaw line is unchanged — and the
+runner's default yaw list never changed, so this is rig state, not a code regression. **Cause: still
+unfound.** Consequence: no baked cell may be graded "head-on" until the pose is measured back off the
+render rather than trusted from the parameter.
+
+The width conclusion survives both runs, which is why it is the one that stands: 21 px (shipped) or 44
+px (today) against the 96 px of its own broadside cell, so the signed "same order as c3" literal fails
+either way. Also measured: the lane's own named acceptance tool, `pilot/eye_other_frames.py`, takes only
+`--selftest` and reads tracked art — it cannot grade a candidate at all, which is a hole in the plan I
+signed, not in the art.
+
+Served evidence: `shots/V54/headon_panel.png` (rebuilt three times: the first overran its tiles, the
+second clipped its own footer at exit 0, the third had a colliding caption — the canvas height is now
+computed and every caption is asserted to fit) and `shots/V54/headon_readings.txt`. APPROVALS row 67,
+DECISION-LOG and the `no-face-three-54` card all carry the correction; hub regenerated and proved from
+served bytes.
+
+**NEXT: find the pose fault before any V-60/V-54 grading** — instrument is `tmp/v54/yaw_probe.py`
+against serve.py :8091; the first hypothesis to test is whether the behavior update writes
+`mesh.rotation.y` between poses, i.e. whether the film must freeze heading (as it freezes the wave)
+before rotating. If a candidate is ever graded, grading is on the eye, with a pupil-calibrated test —
+not on luma 40, and not on width.

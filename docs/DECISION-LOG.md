@@ -8127,3 +8127,39 @@ probe 15/15, anatomy 12/12.
 - **What is untouched.** No asset, threshold, rule or gate judgement. No deploy, no zip re-stage (build 47
   stands at 13,534,813 B, sha256 `8f306fa9...`). Reversal: any human route word on V-61 replaces this
   diagnosis; the probe is report-only and re-runs in one command.
+
+## 2026-12-04 — V-54 route A executed as a candidate; its signed acceptance is void, and the film rig has an open pose fault [A]
+
+- **The word being served.** V-54 was signed "A + C": film the spotfin head-on frames from the GLB we own,
+  record the clown wrasse and pyramid butterfly as not judgeable. C is recorded. This entry is about A.
+- **Route A is a real change of source (measured).** The sheet the channel loads and `tools/package.py`
+  packages is `images/fish/turn2_spotfin_r.png`, md5 `9cbefcc7f38c64bfe3f16d89be485f48`. `bake_provenance.json`
+  attests that md5 to `tool: tools/fish-photo/swim.py` (baked 2026-11-19 13:41:24, card
+  `tools/fish-photo/cut/spotfin.png`) - the cosine squash of one side view. The GLB negatives exist in
+  `tools/webgl/shots/B2-turn-spotfin-f0..f4.png` and are NOT what ships. So filming is not a re-run.
+- **The run.** `fleet_turn2_film_run.py spotfin --prefix V54` -> 5 negatives, `state=done`, 0 shader errors,
+  amp 0.1537. `turn2_bake.py spotfin --shots=tmp/v54/shots --outdir=tmp/v54/fish --report=tmp/v54/report.json`
+  -> candidate `tmp/v54/fish/turn2_spotfin_r.png`, cells 97x67 / 96x67 / 79x66 / 56x66 / **44x65**. Nothing
+  tracked was touched: `git status` stayed clean apart from this round's records.
+- **The signed acceptance is void, on geometry.** It asked for "a cell-4 width in the same order as c3, not 21".
+  Measured both ways: the shipped dead-front negative is 184x702 -> 16.8 px at the 64 px cell height; today's
+  film gives a 44 px cell. The broadside cell of the same sheet is 96 px. A frontal laterally-compressed fish
+  is a tall sliver, so the width literal fails under BOTH runs and is replaced: width is reported, the eye is
+  graded. The human chose the route and the literal was the orchestrator's, so this correction needs no word.
+- **The blocker, unfixed and named.** Re-filming the same model under the same tracked code does not reproduce
+  the shipped negatives: yaw 0 agrees exactly (1060x728 both), then they part - yaw 45: 793 vs 864 wide;
+  yaw 90: **184 vs 484**. `git log --since=2026-11-18` on `turn_film_driver.js` shows only an additive
+  `filmPosture` function (the `filmTurn2` yaw law line is unchanged) and the runner's default yaw list never
+  changed, so the cause is rig state, not a regression. Until the achieved pose is measured back off the render,
+  no baked cell may be graded "head-on". A full-half-turn probe is committed-adjacent at `tmp/v54/yaw_probe.py`
+  (its own numbers: min width 484 px at requested 90, 621 px at requested 180 - so requested yaw is not achieved
+  yaw at all).
+- **Instrument honesty, stated rather than tested away.** The `luma < 40` dark-pixel counts in the served
+  readings are NOT pupil-calibrated: that threshold returns 0 dark px in the eyes-high band of every negative,
+  including the broadside one that certainly has an eye. So the count says "dark pigment", never "an eye", and the
+  evidence file says so in its own words. The lane's own named acceptance tool, `pilot/eye_other_frames.py`,
+  accepts only `--selftest` and reads tracked art, so it cannot grade a candidate; that is an acceptance-design
+  fault in my plan, recorded here.
+- **What is untouched.** No shipped art, no provenance row, no manifest, no threshold, no gate judgement, no
+  deploy, no zip re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Reversal: a human word to stop
+  the film lane, or to prefer V-61 route A, retires the candidate untouched in `tmp/`.

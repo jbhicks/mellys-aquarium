@@ -859,11 +859,12 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   taken: any width rule for NO FACE (clown_wrasse 28.0 px vs cleared anthias 27.0 px), any art
   edit, any gate threshold change. The three `NO FACE` sheets need a head-on frame to exist at all,
   which is turn-arc work, not eye work.
-  NEXT: run the authorized V-54 spotfin head-on film candidate -- `python3
-  tools/webgl/pilot/fleet_turn2_film_run.py spotfin --prefix V54-spotfin`, then
-  `tools/webgl/pilot/turn2_bake.py spotfin` into a gitignored candidate dir. Acceptance is corrected
-  by measurement before the run (APPROVALS row 67): the head-on cell is graded on its eye, not on its
-  width, because the model's own dead-front box measures 184x702.
+  NEXT: measure the ACHIEVED pose before grading anything -- `.venv/bin/python tmp/v54/yaw_probe.py`
+  films `ys=0,45,90,135,180` and prints the page's own per-pose report; the finding so far is that the
+  shipped negative at yaw 90 is 184x702 while today's under unchanged code is 484x704, so the film rig
+  must be pose-verified (silhouette measured back off the render) before any candidate cell is called
+  head-on. The V-54 film and bake themselves ran clean: 5 negatives, 0 shader errors, candidate sheet
+  in gitignored `tmp/v54/fish/`. Grading is on the eye, not the width (APPROVALS row 67).
 - [x][~A-opencode] **LEGIBILITY DEBT RE-BASELINED + `fleet_legend.py` CONVERTED (`00edd43`).** The
   counter only read a `font=` keyword, so debt was 47 real sites over 7 sheets, not 60 over 8
   (`posture_bars.py` 8, not 19). GHOST FRAME cells now take a measured font and fit a 340 px box,

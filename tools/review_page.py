@@ -600,8 +600,25 @@ CURATED = [
      "VERDICT 2026-12-04 (human, queue walk): A and C together. The spotfin gets filmed from "
      "the model we own, and you see the frames before any of them ship. The other two are "
      "recorded as not judgeable, with the reason printed every run, so the tag stops reading "
-     "like a defect. Option B waits for a real photo.",
-     "shots/EYE-OTHER/other_frames.png pilot/V52C-turn-path-PLAN.md",
+     "like a defect. Option B waits for a real photo.\n\n"
+     "WHAT HAPPENED WHEN I RAN IT.\n"
+     "I filmed the spotfin from the model and baked a candidate. Nothing shipped, and I am not "
+     "asking to ship it, because the run taught me three things.\n"
+     "The route is real. The picture that ships today is not filmed at all. A record file says our "
+     "baker made it by squashing one side view. So a filmed front is new art, not a re-run.\n"
+     "My pass rule was impossible. I wrote that the front frame should be about as wide as the frame "
+     "beside it, and not 21 pixels. Measured, a fish like this seen from the front is a tall narrow "
+     "sliver: 17 pixels wide on the old film, 44 on the new one, against 96 for its own side view. "
+     "So width is the wrong test. The eye is the right one, and I will grade on that.\n"
+     "The camera has a fault I have not fixed. Same model, same code, same angle asked: the old run "
+     "gave a fish 184 pixels wide at the front, the new run gives 484. Both start alike from the side. "
+     "The angle we ask for is not the angle we get, so I will not call any frame head-on until I have "
+     "measured the pose off the picture instead of trusting the number I typed.\n"
+     "One more limit, said out loud. The dark-pixel counts in my evidence sheet are not tuned to this "
+     "fish's pupil. They come back as zero even on a side view that plainly has an eye. So they count "
+     "dark paint, not eyes, and no claim here rests on them.",
+     "shots/EYE-OTHER/other_frames.png shots/V54/headon_panel.png shots/V54/headon_readings.txt "
+     "pilot/V52C-turn-path-PLAN.md",
      "tools/webgl/pilot/V52C-turn-path-PLAN.md, tools/webgl/pilot/eye_other_frames.py, "
      "source/main.brs, tools/fish-photo/swim.py"),
     ("pale-no-eye-60",
