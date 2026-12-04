@@ -229,7 +229,12 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
       **THE RE-LOOK IS DONE (2026-12-03, A duty) - and it says the separate lane is NOT art.**
       `pilot/eye_other_frames.py` replays the gate and the V-44 anchor law on all 5 frames of all 9
       sheets from the tracked snapshot; artifacts in `shots/EYE-OTHER/`. Measured, per frame: no row is
-      claimable, so the art lane stays exactly the three fish above. What the nine are, by cause:
+      claimable, so the art lane stays exactly the three fish above.
+      **V-56 IS NOW AN ART WORD, NOT A QUESTION (2026-12-04, human queue walk): A - paint the periocular ring
+      into the SOURCE SKIN of garibaldi_damselfish and mandarin_fish and re-bake, so the ring survives on every
+      frame.** Stripebelly_puffer is NOT in the order (V-58: instrument limit). Both skins are ours
+      (`CREDITS.md` 2026-11-16, user-provided generative service, project use), so this is an edit plus a
+      provenance line, not a licence problem. What the nine are, by cause:
       (1) SIX PALE-HEAD SPECIES - an instrument gap, not a defect. The ring test is head-relative, so a
       bright head demands a near-white ring: at yellow_tang head 166.3 (corrected same day: the judged
       frame is cell 4, head 150.7, so the rule wants ring >= 203.4 of 255) the rule wants a near-white ring,
