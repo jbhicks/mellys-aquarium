@@ -8,7 +8,8 @@ and deployment the easiest path.
 
 **Priority/status:** M0/M5 / Done — gate wired end-to-end 2026-11-21 and device-witnessed
 across v0.25.30–v0.25.44 (`check_all --deploy`, `deploy_roku.py`, `verify_deploy.py`);
-v0.25.45 is packaged and gate-green, hardware-blocked on Bedroom Roku `3820R2` (`.244`)
+v0.25.45 is packaged and gate-green; the Bedroom Roku `3820R2` (`.244`) clause was **retired by
+human word 2026-12-05** and never unblocked it
 developer mode (`APPROVALS` row 49).
 
 ### Current evidence
@@ -159,7 +160,8 @@ t=0→39,939 s, 535 rotating evictions across 23 species, worst `artTotalKiB`
 62,003 KiB). Standing rig promoted: `tools/sim/roku03_soak_recorder.py` +
 `tools/sim/roku03_soak_digest.py` + `tools/sim/soak_watchdog.py`. Next soak
 target is **v0.25.45** (`V-38` F12 + `V-36` multi-retire), hardware-blocked on
-Bedroom Roku `3820R2` (`.244`) developer mode (`APPROVALS` row 49).
+Bedroom Roku `3820R2` (`.244`) developer mode (`APPROVALS` row 49). **Retired 2026-12-05:** the human
+closed the second-device idea rather than unblocking it, so no clause waits on that TV.
 
 **2026-12-04 CORRECTION TO THE COUNTS ABOVE (measured):** that log now digests
 **618 LIVE + 455 REPLAY**, and `memLevel=normal` **×1,073** — ten lines fewer than
@@ -269,7 +271,7 @@ work, or captures a different tree than the report claims.
 ## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
 
 **Priority/status:** M5 / **Implemented in build 45 (`v0.25.45` staged; hardware soak
-blocked on `.244` dev mode, `APPROVALS` row 49)** — originally closed on v0.25.30,
+`.244` clause retired 2026-12-05, `APPROVALS` row 49)** — originally closed on v0.25.30,
 reopened 2026-11-28 (`V-30`), and resolved on `main` via signed `V-30` (40 MiB law
 stands), `V-36` (multi-retire to ≤ 37 MiB), and `V-38` (lossless F12 12-cell swim fleet).
 
@@ -366,7 +368,7 @@ gate that FAILS when a catalog species is absent from the live set.
 - **Current state:** packaged in `v0.25.45` (`dist/aquarium.zip` md5 `5ed73bc5…`,
   13,521,834 B, `check_all --full` 34/0 on `9af887b`); hardware deploy and soak
   witness are blocked until developer mode is enabled on Bedroom Roku `3820R2`
-  (`.244`, `APPROVALS` row 49).
+  (`.244`, `APPROVALS` row 49; that device's clause retired 2026-12-05).
 
 
 ## ROKU-06 — Structured review hub & depth-bucket water tinting

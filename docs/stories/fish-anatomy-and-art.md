@@ -805,13 +805,14 @@ re-baked, sheet-A/B measured (`fa42_ab.py`), and rendered on the channel runtime
 
 ## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
 
-**Priority/status:** P1 / **Blocked on `V-60`, `V-61` and `V-62`, plus the art-promotion word
-(ledger re-passed 2026-12-05 from the hub registry, not from memory).** The old blocker named here,
+**Priority/status:** P1 / **The three blocking words all arrived 2026-12-05 (queue walk): `V-60` = B paint one species
+first, `V-61` = A thicken the ring in the keyed cutout and re-bake the garibaldi, `V-62` = yes, wired as a suite
+stage.** What blocks the lane now is art work and the promotion word, not a missing verdict. The old blocker named here,
 `VERIFY-44`, was **signed 2026-12-02** ("fix the checker's aim, then count the work"), so it is no longer what
-holds this lane; `V-53` (2026-12-04), `V-54`, `V-56`, `V-58` and `V-59` are signed too. What is open, measured
-against `tools/review_page.py`: **`V-60`** paint an eye into the pale fish or record them as shipping without
-one; **`V-61`** thicken the painted ring and re-bake the two species that keep 2 of 353 ring pixels, or record
-the limit; **`V-62`** whether the suite guards the recorded anchor at all. Fleet eye gate (`eyeread`) is wired
+holds this lane; `V-53` (2026-12-04), `V-54`, `V-56`, `V-58` and `V-59` are signed too. Answered 2026-12-05
+against those three cards: **`V-60` B** (paint, one species first), **`V-61` A** (thicken the ring in the keyed
+cutout and re-bake the garibaldi; the mandarin is hand work and is excluded from the colour-probe route), and
+**`V-62` yes** (`eye-anchor-record` is a QUICK stage now, 0.10 s). Fleet eye gate (`eyeread`) is wired
 into `fish_gate.py`; `V-39` spotfin closed accept-as-is (`d117ba3`), `V-40` yellow_tang landmark median signed
 (`d117ba3`), and `V-41` sunlit calibration domain (`SUNLIT_HEAD_MAX = 120.8`) signed (`75660d9`). Full-law replay
 diagnosis of the 4 remaining in-domain defects (`9af887b`) split them four ways (1 gate artefact, 1 double fault,

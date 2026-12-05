@@ -8456,3 +8456,58 @@ probe 15/15, anatomy 12/12.
   planted fakes caught).
 - **Untouched, and why.** No `manifest` bump, no zip re-stage, no deploy, no suite stage, no threshold, no art:
   each of those is a human word, and the whole round is evidence plus the two corrections the evidence forced.
+
+## 2026-12-05 — VERIFY-63 verdict (OpenCode click): A - BUMP THE LABEL TO 48, DEPLOY NOTHING: manifest build_version 47 -> 48; the television keeps the 47 accepted with V-51 and the running soak keeps the hours it has already recorded. Chosen in the 2026-12-05 queue walk, executed the same round. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-05: **A - BUMP THE LABEL TO 48, DEPLOY NOTHING: manifest build_version 47 -> 48; the television keeps the 47 accepted with V-51 and the running soak keeps the hours it has already recorded. Chosen in the 2026-12-05 queue walk, executed the same round.**
+- VERIFY-63 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-05 — VERIFY-62 verdict (OpenCode click): YES - WIRE IT INTO THE QUICK STAGES, BLOCKING EVERY RUN: ("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60), measured 0.10 s slowest of five. Chosen in the 2026-12-05 queue walk, executed the same round. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-05: **YES - WIRE IT INTO THE QUICK STAGES, BLOCKING EVERY RUN: ("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60), measured 0.10 s slowest of five. Chosen in the 2026-12-05 queue walk, executed the same round.**
+- VERIFY-62 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-05 — VERIFY-61 verdict (OpenCode click): A - THICKEN THE RING IN THE KEYED CUTOUT AND RE-BAKE, GARIBALDI FIRST: the bake reads the cutout, not the 3D skin, and the measured full band leaves 22 pixels at the eye where 2 ship today. The mandarin's two-colour mark is hand work and comes as its own look. Candidate passes fish_gate and the legend gate before any promotion word. Chosen in the 2026-12-05 queue walk. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-05: **A - THICKEN THE RING IN THE KEYED CUTOUT AND RE-BAKE, GARIBALDI FIRST: the bake reads the cutout, not the 3D skin, and the measured full band leaves 22 pixels at the eye where 2 ship today. The mandarin's two-colour mark is hand work and comes as its own look. Candidate passes fish_gate and the legend gate before any promotion word. Chosen in the 2026-12-05 queue walk.**
+- VERIFY-61 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-05 — VERIFY-60 verdict (OpenCode click): B - PAINT AN EYE IN, ONE SPECIES FIRST: road A is measured dead on all four pale fish, each failing for its own separate reason, so filming cannot supply an eye. One species painted in its cutout and re-baked first, then fish_gate, the legend gate and a human look before promotion. Chosen in the 2026-12-05 queue walk. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-05: **B - PAINT AN EYE IN, ONE SPECIES FIRST: road A is measured dead on all four pale fish, each failing for its own separate reason, so filming cannot supply an eye. One species painted in its cutout and re-baked first, then fish_gate, the legend gate and a human look before promotion. Chosen in the 2026-12-05 queue walk.**
+- VERIFY-60 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-05 — the queue walk: four verdicts signed, and three answers that were not cards
+
+The human asked to be walked through everything needing attention. `tools/verify_data.py` held four open
+items and I asked seven questions, because three live asks were **not** registered anywhere — which is
+itself the defect the numbering law exists to prevent, so they are recorded here and row 73 now exists.
+
+- **V-63 = A, executed.** `manifest build_version 47 -> 48`, nothing deployed. The hub's own build strip
+  proves the end state from served bytes: `On TV: v0.25.47` / `Candidate zip: v0.25.48 (12.9 MB) — not the
+  build on the TV`. The packer still re-derives the television's 47 byte-exact from `2e8d599` (md5
+  `b30e9f01…`), so V-51's accepted bytes stay findable by label *and* by hash, which was the point of not
+  re-labelling them backwards.
+- **V-62 = yes, wired.** `("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py",
+  "--selftest"], 60)` is now a QUICK stage, so the fleet is gated on the one human-verified eye anchor
+  (yellow tang, native (492, 36), luma 3.3) instead of it being a record nothing watches. Measured 0.10 s,
+  slowest of five runs.
+- **Row 73 (was prose-only) = yes, wired.** `("hub-text-integrity", [PY, "tools/hub_text_integrity.py",
+  "--selftest"], 60)` also joins QUICK: measured **0.39 s** slowest of five, rc=0 PASS, 3/3 planted fakes
+  caught. The ask had been sitting in a journal and a board row rather than in front of the human, so it is
+  now a numbered APPROVALS row with the word on it, and the scanner that exists because prose defects shipped
+  twice is run by the suite rather than by my memory.
+- **V-61 = A, and V-60 = B: two art lanes opened, both one-species-first.** The garibaldi's ring gets
+  thickened in the **keyed cutout** (the file the bake actually reads) at the measured full-band spec — 22
+  surviving pixels at the eye against the 2 that ship — and the pale-fish eye gets painted on **one** species
+  first. Both stop at `fish_gate` + the legend gate and a human look: promotion remains its own word, and the
+  mandarin is explicitly excluded from the colour-probe route (two colours, so counts are refused, not faked).
+- **Release tail: not yet, by word.** `tools/rc_preflight.py` says **READY (locally) (8/8 PASS)** with six
+  gates held by hands or credentials; the human chose to let the soak clauses close before `genkey`, which is
+  the irreversible one. That is a decision to keep soaking, not a decision to ship.
+- **`.244` is retired from the fleet record**, not unblocked. Twelve live clauses across seven files said a
+  lane waits on that television's developer mode; each is now dated as retired, and the history entries that
+  describe it are left alone. Consequence named plainly: the ROKU-03 soak is **single-device on `.158`**, and
+  the 3820R2 was the best available way to force the eviction path, so the "0 evictions in 8.7 h with art
+  7,188 KiB over the line" finding now has only one way to resolve — wait for species churn on the one device
+  we hold, or find a software lever that exercises retirement on 3830R.

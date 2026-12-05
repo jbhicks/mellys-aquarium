@@ -157,6 +157,15 @@ QUICK = [
     ("exhibit-selftest", [PY, "tools/webgl/pilot/eye_anchor_plain_exhibit.py", "--selftest"], 120),
     # INCIDENTS #15 / V-51 + V-48 lane-5 loud-failure law: offline loopback-only deploy_roku safety
     # (fresh zip, explicit build-word, ECP readback) + cleaner_behavior_test loud-fail controls (16/16).
+    # V-62 SIGNED 2026-12-05 (queue walk): the human-verified eye anchor (the yellow-tang pupil from V-53)
+    # had a checker that nothing ran. --selftest closes by checking the clean record against the real bytes,
+    # so one stage guards both the record and the instrument (measured 0.10 s, slowest of five runs).
+    ("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60),
+    # Row 73 SIGNED 2026-12-05 (queue walk, same precedent as V-62): guards the two classes that reached the
+    # human while review_page --check stayed green - continuation lines that glue words in the rendered page,
+    # and hub-offered commands that cannot run on the interpreter they name. --selftest plants one fake per
+    # law (3/3 caught, incl. the field-boundary shape found in the scanner's own code). 0.39 s slowest of five.
+    ("hub-text-integrity", [PY, "tools/hub_text_integrity.py", "--selftest"], 60),
     ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [

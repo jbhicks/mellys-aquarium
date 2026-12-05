@@ -1898,7 +1898,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-63", "card": "build-47-two-bytes-63", "status": "open",
+    {"vid": "V-63", "card": "build-47-two-bytes-63", "status": "signed",
+      "signed": "VERDICT 2026-12-05 (OpenCode click): A - BUMP THE LABEL TO 48, DEPLOY NOTHING: manifest build_version 47 -> 48; the television keeps the 47 accepted with V-51 and the running soak keeps the hours it has already recorded. Chosen in the 2026-12-05 queue walk, executed the same round.",
      "title": "Two builds answer to 47: the one on the TV, and the one the suite packs",
      "short": "A file changed after we shipped 47, and the version number did not move. "
               "The television runs 13,534,813 bytes; a pack from today is 13,535,208. One "
@@ -1918,7 +1919,8 @@ VERIFY = [
      "unblocks": ["whether the ROKU-03 soak and the REL-07 release candidate describe one build or two",
                   "a clean identity for the next deploy word, instead of a number that means two things"],
      "stories": ["REL-07", "ROKU-03", "V-51", "V-45"]},
-    {"vid": "V-62", "card": "anchor-guard-yes-or-no-62", "status": "open",
+    {"vid": "V-62", "card": "anchor-guard-yes-or-no-62", "status": "signed",
+      "signed": "VERDICT 2026-12-05 (OpenCode click): YES - WIRE IT INTO THE QUICK STAGES, BLOCKING EVERY RUN: (\"eye-anchor-record\", [PY, \"tools/webgl/pilot/eye_anchor_record_check.py\", \"--selftest\"], 60), measured 0.10 s slowest of five. Chosen in the 2026-12-05 queue walk, executed the same round.",
      "title": "One line would guard your eye anchor in the suite, and it is not there yet",
      "short": "You named the yellow-tang eye, it is recorded, and a checker proves it works. Nothing runs "
               "that checker. One line wires it, and it costs 0.1 seconds. Yes / no",
@@ -1935,7 +1937,8 @@ VERIFY = [
      "unblocks": ["whether the fleet suite holds your one human-verified anchor, or it stays a hand run",
                   "what a second anchor is worth: the guard only pays for more anchors once it runs"],
      "stories": ["EYE ART", "FISH-ART-10", "V-53", "V-58"]},
-    {"vid": "V-61", "card": "where-the-ring-goes-61", "status": "open",
+    {"vid": "V-61", "card": "where-the-ring-goes-61", "status": "signed",
+      "signed": "VERDICT 2026-12-05 (OpenCode click): A - THICKEN THE RING IN THE KEYED CUTOUT AND RE-BAKE, GARIBALDI FIRST: the bake reads the cutout, not the 3D skin, and the measured full band leaves 22 pixels at the eye where 2 ship today. The mandarin's two-colour mark is hand work and comes as its own look. Candidate passes fish_gate and the legend gate before any promotion word. Chosen in the 2026-12-05 queue walk.",
      "title": "The ring is painted, and the shake-down leaves 2 of its 353 pixels at the eye",
      "short": "Your V-56 answer rests on a number I got wrong, and on a file the bake never reads. "
               "Measured with the right colour: the ring is in the art, and the shrink keeps 2 of 353 "
@@ -1962,7 +1965,8 @@ VERIFY = [
      "unblocks": ["the V-56 art word, which cannot be executed as signed",
                   "which file the periocular fix belongs in, and so whether a re-bake can help at all"],
      "stories": ["EYE ART", "FISH-ART-10", "V-53", "V-56", "V-60"]},
-    {"vid": "V-60", "card": "pale-no-eye-60", "status": "open",
+    {"vid": "V-60", "card": "pale-no-eye-60", "status": "signed",
+      "signed": "VERDICT 2026-12-05 (OpenCode click): B - PAINT AN EYE IN, ONE SPECIES FIRST: road A is measured dead on all four pale fish, each failing for its own separate reason, so filming cannot supply an eye. One species painted in its cutout and re-baked first, then fish_gate, the legend gate and a human look before promotion. Chosen in the 2026-12-05 queue walk.",
      "title": "Three pale fish ship without an eye. Filming was tried, so: paint it or record it",
      "short": "Measured on all four fish, camera straight in front: no pupil in any film. "
               "Road A is out. B paints an eye in, C records that they ship without one. "
@@ -3146,9 +3150,12 @@ def build_verify(entries):
     DEPLOYED_VERSION = "v0.25.47"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        # A candidate that is not the witnessed bytes must say so on the page: the
-        # tree packages under the same 0.25.47 label after 7af9433 (V-63), so the
-        # version number alone no longer separates the two.
+        # A candidate that is not the witnessed bytes must say so on the page. The reason
+        # this line exists: 7af9433 moved a source file without moving build_version, so from
+        # then until V-63 was answered the tree packed under the TV's own 0.25.47 label. V-63 A
+        # (signed 2026-12-05) moved the label to 48 and deployed nothing, so the two builds are
+        # named apart again - and the hash comparison stays, because a label is a promise, not
+        # a proof.
         same = sha == DEPLOYED_SHA
         state = ("same bytes as the build on the TV" if same else
                  f"<b>not the build on the TV</b> (sha256 {sha[:8]}…, TV runs {DEPLOYED_SHA[:8]}…)")

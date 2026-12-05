@@ -3,6 +3,32 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-05 queue walk (every open verdict answered; two suite stages wired; two art lanes opened)
+
+**No verdict is owed the human today: `tools/verify_data.py` reports zero open items.** Seven questions were walked and all
+seven were answered. **V-63 = A, executed:** `manifest build_version 47 -> 48`, nothing deployed, so the hub strip now reads
+`On TV: v0.25.47` / `Candidate zip: v0.25.48 — not the build on the TV`, while `tools/build_identity_panel.py` still
+re-derives the television's 47 byte-exact from `2e8d599` — V-51's accepted bytes stay findable by hash and by label.
+**V-62 = yes**, wired as a QUICK stage `("eye-anchor-record", …, 60)` at a measured 0.10 s, so the fleet is now gated on the
+one human-verified eye anchor. **Row 73** (a new APPROVALS row, because the same ask had been living in prose only) = yes,
+`("hub-text-integrity", …, "--selftest", 60)` wired too, measured 0.39 s slowest of five, 3/3 planted fakes caught.
+
+**Two art lanes are open and both are one-species-first by word:** `V-61 = A` — thicken the garibaldi's ring in the **keyed
+cutout**, the file the bake actually reads, at the measured full-band spec (22 surviving pixels at the eye against the 2 that
+ship today); `V-60 = B` — paint an eye into one pale fish. The mandarin is deliberately excluded from the colour-probe route:
+its mark is two colours, so the probe refuses its counts instead of inventing them. Both lanes stop at `fish_gate.py` +
+`legend_gate.py` and a human look — **promotion is still its own word**, and nothing here is promoted.
+
+**Held, by word, not by block:** the release tail stays closed until the soak clauses close (`rc_preflight.py`: READY locally,
+8/8 PASS; six gates need hands or credentials, and `genkey` is the irreversible one). **`.244` is retired from the fleet
+record** rather than unblocked — twelve live clauses across seven files said a lane waits on that TV, each now dated, and the
+consequence is named plainly: the soak is single-device on `.158`, and the 3820R2 was the best available way to force the
+eviction path. Soak at 08:18: one continuous 8.7 h window, **523 LIVE + 4 REPLAY, 0 gaps, 0 errors**, night 437 / dawn 90, day
+not yet reached, still **0 evictions** with `artTotalKiB` 7,188 KiB over the 40 MiB line.
+
+**Next work is art, not decisions:** the garibaldi ring re-bake, then one painted pale-fish eye, then the day-coverage clause on
+the live soak. Suite witness for the two new stages: `tail -5 tmp/logs/check_all-20261205-walk-exec.log`.
+
 ## Status snapshot — 2026-12-05 execution round (orchestrator A duty, two law flakes sized, one build label split)
 
 **One build number, two byte sets, and it is now a numbered verdict.** `tools/package.py` on a clean `git archive`
@@ -235,7 +261,8 @@ endpoint has a model (Qwen3.8-27B cannot host a sub-agent loop — forced `tool_
 **Device: nothing is installed, and the blocker is now only the human's word, not the hardware.**
 Measured 2026-12-02 on `:8060/query/device-info`: the living-room **3830R (`.158`) reports
 `developer-enabled=true`** and its dev server answers `:80` with `401 Digest realm="rokudev"`; the
-bedroom **3820R2 (`.244`) reports `false`**; `.221`/`.211` do not answer on 8060. A
+bedroom **3820R2 (`.244`) reports `false`** (that device was retired from the fleet record on
+2026-12-05 by human word); `.221`/`.211` do not answer on 8060. A
 `ROKU_DEV_PASSWORD` **is** in `~/.config/roku_env.sh` — an earlier pass reported the store as empty
 because the grep pattern excluded any line containing "PASS", which is exactly the kind of
 measurement artifact the measured-numbers law exists to catch. Recorded on TV: v0.25.43; the

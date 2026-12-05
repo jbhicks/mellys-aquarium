@@ -35,7 +35,8 @@ and `main` through `523ab94` (2026-12-05).
 `developer-enabled=true`, and its screensaver slot reports
 `<screensaver … version="0.25.47">Aquarium</screensaver>` — builds 46 and 47 were
 installed there under their own words (`APPROVALS` rows 57 and 60). `3820R2`
-**`.244`** answers `developer-enabled=false`, so the `APPROVALS` row-49 block is
+**`.244`** answers `developer-enabled=false` — **retired 2026-12-05 by human word**, so the
+`APPROVALS` row-49 block is
 real but applies only to that second set; the older claim in this file that `.158`
 is off-LAN is false. A soak recorder is running against `.158` right now
 (`ROKU-03`).
@@ -91,7 +92,7 @@ change both in the same commit.
 | FISH-ART-07 | M1 | Done — queen v4 promoted (`V-25`, 2026-11-27), yaw-cap retired; shipped v0.25.40+ | — | Angelfish frontal face read: "cyclops" eye merge |
 | FISH-ART-08 | P1 | Re-measured via `V-44` (2026-12-02) — `anthias` cleared as gate artefact; true in-domain art lane = **3 species** (`garibaldi_damselfish`, `mandarin_fish`, `stripebelly_puffer`); zero art touched | — | Eye-stripe blackening and eye anatomy preservation |
 | FISH-ART-09 | P1 | Done / Closed (2026-12-01) — `V-42` evaluated, `V-43` signed "keep shipped" (`2400b7a`); 2026-12-02 `swim.py` cruise/turn drift guard & `test_turn.py` shipped 2D-photo parity + 4 negative controls landed | — | flame_angel caudal fin reads as a brown blob |
-| FISH-ART-10 | P1 | `V-44` aim fix executed and **signed 2026-12-02** (`RING_BG_MAX=0.50` halo legality + full-law legal search, `EYE-GATE PASS (8 green, 3 failing, 3 held)` as measured then, `eye_readability_selftest.py` 10/10 PASS wired). Since: strict halo `0.00` shipped (`V-50`), `V-53`/`V-54`/`V-56`/`V-58`/`V-59` signed. **Now blocked on `V-60`/`V-61`/`V-62` + the art-promotion word** — see the per-box wait table added to the story 2026-12-05 | 69, 70, 71 | Fleet eye-readability gate and per-species face classes |
+| FISH-ART-10 | P1 | `V-44` aim fix executed and **signed 2026-12-02** (`RING_BG_MAX=0.50` halo legality + full-law legal search, `EYE-GATE PASS (8 green, 3 failing, 3 held)` as measured then, `eye_readability_selftest.py` 10/10 PASS wired). Since: strict halo `0.00` shipped (`V-50`), `V-53`/`V-54`/`V-56`/`V-58`/`V-59` signed. **`V-60`/`V-61`/`V-62` all SIGNED 2026-12-05 (queue walk): paint one pale fish first, thicken the garibaldi ring in the keyed cutout and re-bake, and the anchor guard is now a suite stage.** What is left is art work plus the promotion word | 69, 70, 71 | Fleet eye-readability gate and per-species face classes |
 | FISH-MOVE-01 | M1 | Done (19-species turn2 fleet shipped via TURN-03; <=3.8 px seam held) | — | Full-turn continuity and pivot-stable art |
 | FISH-MOVE-02 | M1 | In progress — `V-18` signed (adopt scan-geometry bars, drop ±16°, keep ±31°); 2026-12-02 runtime clause 5 (`turn2ArcParams`), pitch/pyaw/graze fixes & `fish_motion_laws.py` (10/10 PASS) landed; fleet ±31° bank art filming/promotion human-gated | — | Motion-driven turns and ordinary course changes |
 | FISH-MOVE-03 | M1 | In progress — step 5 closed, 6 deferred; humuhumu bob `V-01` passed; 2026-12-02 `grazeT` cadence-leak fix & `FM03-CADENCE` `brs-node` law landed | — | Swim-gait correctness and species-specific propulsion |
@@ -115,12 +116,13 @@ change both in the same commit.
 | BAKE-03 | M0/M5 | Done | — | Asset storage hygiene and tooling consolidation |
 | BAKE-04 | M0/M5 | Done (runner); expand as defects are found | — | Generalized visual regression gates and review rig |
 | BAKE-05 | M5 | Done (2026-11-27) — dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; pilot archive hygiene complete | — | Single-source species metadata & pilot script hygiene |
-| ROKU-01 | M0/M5 | Done (gate wired, device witnessed v0.25.30–v0.25.44; build 45 deploy hardware-blocked on `.244` dev mode) | 49 | Mandatory compile/package/art preflight and safe deployment |
+| ROKU-01 | M0/M5 | Done (gate wired, device witnessed v0.25.30–v0.25.44; the `.244` clause retired by human word 2026-12-05) | 49 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | Incremental BrightScript modularization |
 | ROKU-03 | M0/M5 | Verification — 18.3 h `v0.25.43/44` soak clean (0 errors); **`v0.25.47` soak IN FLIGHT on `.158`** since 2026-12-04 (89 min recorded in one gapless window as of 01:04, 0 errors, **0 evictions**;
-  the device's own uptime is the 49 h figure, not our recording); `.244` dev mode still off | 49 | Device memory, reboot, and long-soak confidence |
+  the device's own uptime is the 49 h figure, not our recording); **`.244` retired 2026-12-05: the soak is
+  single-device on `.158` by your word** | 49 | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done (`identity.py` + `deploy_roku --witness`; `sim/web/witness.py` deleted `75660d9`) | — | Simulator/build identity and workspace/runtime safety |
-| ROKU-05 | M5 | Implemented in build 45 (hardware soak blocked on `.244` dev mode) — `V-30`/`V-36` multi-retire to ≤ 37 MiB + `V-38` F12 12-cell diet promoted on `main` | 49 | Fish-art byte budget and graceful eviction |
+| ROKU-05 | M5 | Implemented in build 45 (soak runs on `.158`; `.244` retired 2026-12-05) — `V-30`/`V-36` multi-retire to ≤ 37 MiB + `V-38` F12 12-cell diet promoted on `main` | 49 | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | Done (2026-11-25) — half-1 structured hub (`029c630`) + `hub-evidence` (`ad8110b`); half-2 depth tint signed (`V-15`) and deployed/witnessed v0.25.39 (`V-14`) | — | Structured review hub & depth-bucket water tinting |
 | LIB-01 | M4 | Active — post-F12 re-measured (24 species / 155 assets, 22 low / 2 med / 0 high, top-7 `15.06 MiB` vs 40 MiB = `62.3%` headroom); local `lib_cdn_bundle.py` (`2.65 MiB` store-delta) & runtime schema/tier contract complete 2026-12-02; live HTTPS CDN hosting & hardware witness remain | — | Versioned art manifest and RAM-tiered selection |
 | LIB-02 | M4 | Active — hardened & E2E-proven under `brs-node` 2026-12-02 (`lib_sha256.brs` + `roEVPDigest`, atomic `.part`→rename, eviction pruning, OS 16 TLS certs, `lib_e2e_test.py` 15/15 PASS, dormant behind `libBaseUrl() = ""`); hardware `S3b-dev` witness & HTTPS CDN hosting remain | 34 | Resumable downloader with verified built-in fallback |
@@ -132,7 +134,7 @@ change both in the same commit.
 | REL-04 | M6 | Local slice complete (2026-12-02) — migrated `RunScreenSaverSettings()` to OS 16 SceneGraph (`components/SettingsScene.{xml,brs}`) with `[Active]` badges & on-TV Credits overlay, `settings_test.py` PASS (18 assertions + 9 credit tokens); on-hardware click-through & reboot witness remain | — | User settings UI (`RunScreenSaverSettings`) & on-TV credits |
 | REL-05 | M6 | Local slice complete (2026-12-02) — official `icon`/`splash` (`213,190 B <= 256,000 B`), posters, and ready-to-paste Store listing kit (`docs/store-assets/LISTING.md`); live hardware screenshots & portal upload remain | — | Channel Store branding, splash screens, and store listing assets |
 | REL-06 | M6 | Done (2026-12-01) — `provenance_audit.py --selftest` wired in `check_all`, `LICENSE` + `NOTICE.md` + `docs/PRIVACY.md` committed; public HTTPS Privacy Policy URL remains for Store portal | — | Legal, provenance, clean-room, and privacy policy audit |
-| REL-07 | M6 | Blocked on `REL-02`..`REL-06` hardware/portal clauses (`genkey`, Store upload) and the open words `V-60`/`V-61`/`V-62`/`V-63`; the 24 h RC soak clause now has a lane — `v0.25.47` recorded live on `.158` — but not a signed RC identity until `V-63` decides which bytes are 47. Local `docs/RELEASE-RUNBOOK.md` & `tools/rc_preflight.py` (`8/8 PASS`) complete 2026-12-02 | 49, 51, 72 | Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch |
+| REL-07 | M6 | Blocked on `REL-02`..`REL-06` hardware/portal clauses (`genkey`, Store upload) and the 2026-12-05 queue walk answered all of them: the RC identity question closed as **V-63 A** (tree = `0.25.48`, TV keeps `0.25.47`), and the tail itself was **held back by word** until the soak clauses close. The 24 h RC soak clause has a lane — recorded live on `.158`, single-device, since `.244` was retired that day. Local `docs/RELEASE-RUNBOOK.md` & `tools/rc_preflight.py` (`8/8 PASS`) complete 2026-12-02 | 49, 51, 72 | Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch |
 | SKIN-01 | M1 | Done (2026-11-19) | — | Authored shading depth for the 7 waiver species (closed stub) |
 | TURN-03 | M1 | Done (2026-11-19) | — | Turn2 fleet arc (closed stub) |
 

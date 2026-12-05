@@ -64,7 +64,7 @@ report developer-enabled=false"; that is no longer the whole truth):**
 | device | model | developer-enabled | `:80` |
 |---|---|---|---|
 | 192.168.1.158 (living room) | 3830R | **true** | 401 `Digest realm="rokudev"` — dev server up |
-| 192.168.1.244 (bedroom) | 3820R2 | false | no response |
+| 192.168.1.244 (bedroom) | 3820R2 | false | no response — **retired 2026-12-05 by human word; not a soak target** |
 | 192.168.1.221 / .211 | — | no response on 8060 | offline |
 
 A `ROKU_DEV_PASSWORD` **is** present in `~/.config/roku_env.sh` (an orchestrator grep filtered
@@ -879,9 +879,10 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   clipped dark-pigment band, stated as pigment not pupil; a lateral eye-separation test was written, convicted
   all three at once, and was deleted because a side view cannot measure across a head; presence+symmetry alone
   passed the sergeant and were wrong, which is why the solid-head and shape checks exist now.
-  NEXT: the **human word** on hub V-60 — B (paint an eye in, the garibaldi/mandarin route) or C (record the
-  four as shipping without one), and whether all four go together or one at a time. Not taken by me: any art
-  edit, any gate change, and any claim that a film run could still supply an eye.
+  NEXT: **word arrived 2026-12-05 (queue walk): V-60 = B, paint an eye in, ONE SPECIES FIRST** - road A is
+  measured dead on all four, each for its own reason, so filming is off the table by evidence and not by taste.
+  The lane is now: paint one species in its keyed cutout, re-bake, pass `pilot/fish_gate.py` + `legend_gate.py`,
+  and put the frame in front of the human. Promotion is still its own word.
 - [~][~A-opencode] **SIGNED-VERDICT AUDIT: THREE LEGS THAT WERE PROSE ONLY, AND THE RECORD NOW CARRIES THEM
   (2026-12-04, A duty, head-on).** Method, since a green suite reported none of these: ask each signed verdict
   what it told the record to do, then check that it does it. (1) V-54's "with the reason printed every run" - the
@@ -910,16 +911,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   rendered as "yours.I have"; the law is that a continuation line may end only in a space, `\n`, `/` or `-`, and
   only where the next line is also a continuation - paths and hyphenated compounds are legitimate joins, and 3 of
   the 4 sites my first draft convicted were correct text.
-  NEXT: three **human words** on the hub - V-62 (yes, wire the stage / no, keep it a hand run), V-60 (B paint / C
-  record, and all four together or one at a time), V-61 (A thicken and re-bake, the recommendation; B is measured
-  dead; C records the limit). Commands once a word arrives: `.venv/bin/python
-  tools/webgl/pilot/eye_anchor_record_check.py --selftest` for V-62, `pilot/eye_headon_film_test.py` for V-60, and
-  V-61's bake path is named on its own card.
-  FOURTH WORD, named here rather than as a fourth card so the hub does not fill up with tooling: wire
-  `tools/hub_text_integrity.py` into `check_all` as `("hub-text-integrity", [PY, "tools/hub_text_integrity.py"], 60)`
-  (measured 0.35 s slowest of five, selftest 2/2 fakes caught)? Say yes or no to me in chat and I land it; if the
-  round turns over unanswered it becomes a numbered verdict, because "a future round should wire it" is the shape
-  this whole row exists to avoid. Re-run by hand: `.venv/bin/python tools/hub_text_integrity.py --selftest`.
+  NEXT: **all three words arrived 2026-12-05 (queue walk)** - V-62 = yes (wired into QUICK the same round,
+  `eye-anchor-record`, 0.10 s), V-60 = B one species first, V-61 = A garibaldi first with the ring thickened in
+  the **keyed cutout** (the file the bake reads; the 3D skin is not it). Row 73 was raised out of prose for the
+  second suite stage (`hub-text-integrity`, 0.39 s). Remaining work is art, not verdicts: one ring re-bake, one
+  painted eye, both gated before any promotion word.
 - [x][~A-opencode] **V-63: THE LABEL 0.25.47 FITS TWO BYTE SETS, AND THE HUB'S OWN `On TV:` LITERAL WAS FOUR
   BUILDS STALE (2026-12-05, A duty).** The suite's package stage rebuilds `dist/aquarium.zip` from HEAD on every
   full run, so it has been packing a second "47" since `7af9433`. Measured both from git: `2e8d599` → **13,534,813 B
@@ -938,9 +934,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   Card bodies now install through an emitter that keeps the separator inside the literal and reloads the hub module
   to compare the installed string against the draft byte for byte; `tools/hub_text_integrity.py` then reports
   **1277 continuation lines, 0 convicted, 12 commands clean**.
-  NEXT: the **human word** on V-63 (A / B / C) — and it is one of four owed, with V-60, V-61, V-62. Once A lands:
-  set `build_version=48` in `manifest`, re-run `.venv/bin/python tools/package.py`, and re-run
-  `.venv/bin/python tools/build_identity_panel.py` so the panel names the new split rather than going stale.
+  NEXT: **word arrived 2026-12-05: A, executed** - `manifest build_version 47 -> 48`, nothing deployed. Proved on
+  served bytes: the hub strip reads `On TV: v0.25.47` / `Candidate zip: v0.25.48 (12.9 MB) - not the build on the TV`,
+  and `tools/build_identity_panel.py` still reproduces the television's 47 byte-exact from `2e8d599` (md5 `b30e9f01…`),
+  so V-51's accepted bytes stay findable. The panel stays as the verdict's evidence; the live identity is now two
+  labels, and `verify_deploy.py` still says MISMATCH against the tree pack - correctly, because nothing was deployed.
 - [x][~A-opencode] **BEH-01 LAW FLAKES SIZED BY MEASUREMENT (2026-12-04/05, A duty).** Two controls failed on luck,
   not on wiring. (1) The night pick-gate convicted only **15 of 16** runs: a mutant pick could sit outside the
   300/400-step window, so the night windows are now **4000 steps** with early exit, the law lines print `dayWalk` /
