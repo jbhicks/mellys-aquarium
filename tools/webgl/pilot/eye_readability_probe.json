@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T21:36:08",
+ "generated": "2026-12-04T21:47:36",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -1070,7 +1070,8 @@
     "l2": false,
     "verdict": "FAIL",
     "reason": "fused band (eye row lacks bright gap)"
-   }
+   },
+   "instrument_limit": "measured cause is an eye narrower than the width floor, NOT fused paint (pilot/fused_band_anatomy.py: \"eye below the width floor (not fusion)\") - an instrument limit, per VERIFY-58"
   },
   "yellow_tang_r": {
    "sheet": "turn2_yellow_tang_r.png",

@@ -8263,3 +8263,27 @@ probe 15/15, anatomy 12/12.
   new `reason` field — no measurement moved.
 - **Untouched.** No art, no threshold, no baseline, no gate judgement, no deploy, no zip re-stage (build 47
   stands: 13,534,813 B, sha256 `8f306fa9...`).
+
+## 2026-12-04 — the signed-verdict audit found a second unimplemented leg (V-58), and a table defect in the record itself [A]
+
+- **Method, since the first find was not luck.** After VERIFY-54's C leg turned out to be prose only, I went
+  through the signed verdicts and asked what each one told the record to do, then checked whether it does it.
+  Two are now implemented; one more was already in place.
+- **The V-58 gap.** The verdict reads "the record now states the measured cause (an eye narrower than the
+  width floor, not fused paint)". `fused_band_anatomy.py` did state it. The fleet probe — the one `check_all`
+  actually runs — printed only `FAIL fused band (eye row lacks bright gap)`, so every round re-printed the label
+  the verdict rejected. It now adds an `INSTRUMENT-LIMIT` line for that species and carries the same text in
+  the fleet and gate snapshots as `instrument_limit`.
+- **The gate string was left alone, deliberately.** `EYE_GATE_BASELINE` holds the class `'fused band'`;
+  renaming it would move a gate, which is not this lane's word. The cause rides beside the label instead.
+- **A note decays, so it is guarded.** A limit note is a claim about a live defect: if the species stops
+  failing, the note is false. A `NOTE-STALE` line names it. Proved by planting a note on `saddle_wrasse`,
+  which passes — it printed the stale warning; the real run prints nothing.
+- **Non-behavioural, measured not assumed:** fleet summary identical before and after (21 species, 3 fail, 3
+  no-face, 1 law-gap, 6 out-of-range, 1 no-legal-spot), `EYE-GATE PASS` exit 0, selftest 13/13, `check_all`
+  45/0, both tracked snapshots change by the timestamp plus one new key.
+- **And the record file was broken, not my edit.** Validating `APPROVALS.md` after writing showed row 64
+  committed across two physical lines, which no markdown table can render. Folded back, table now has zero
+  stray continuation lines and the same 70 rows. Two self-inflicted wounds on the way are on the record too:
+  an edit that put real newlines inside a table row, and a "repair" that then swallowed three unrelated rows —
+  caught only by diffing the row set against HEAD, which is now the check the script runs.

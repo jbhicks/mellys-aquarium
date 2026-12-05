@@ -1137,3 +1137,17 @@ head-on frame can exist for them; spotfin's row records that its model DOES exis
 film has no pupil. A `NO_FACE` entry with no reason raises at import — planted `ghost_fish`, exit 1. Fleet
 summary identical before and after (21/3/3/1/6/1), `EYE-GATE PASS`, selftest 13/13, `check_all` 45/0, snapshot
 diff additive only. Lesson worth keeping: a green suite does not tell you that a human instruction was skipped.
+
+**Signed-verdict audit, second find.** Did the same question to every signed verdict: what did it tell the
+record to do, and does the record do it? VERIFY-58 said the puffer's row "now states the measured cause (an
+eye narrower than the width floor, not fused paint)". The anatomy probe did; the FLEET probe — the one the
+suite runs — still printed only the rejected label every round. Now it adds an `INSTRUMENT-LIMIT` line and
+ships the text in both snapshots, with the gate class string untouched because `EYE_GATE_BASELINE` owns it.
+Notes decay too: a note whose species stops failing prints `NOTE-STALE` (planted on `saddle_wrasse`, which
+passes; the real run stays quiet). Fleet summary identical 21/3/3/1/6/1, `EYE-GATE PASS`, selftest 13/13.
+
+**A record-file defect found while validating, not while editing:** `APPROVALS.md` row 64 was committed
+across two physical lines, which no markdown table renders. Folded; the table now has 70 rows and zero stray
+continuations. Two of my own edits caused worse before that: real newlines inside a table row, then a blunt
+repair that swallowed rows 42/44/49 — caught only by diffing the row set against HEAD. Check the structure,
+not just the words, after writing to a table.

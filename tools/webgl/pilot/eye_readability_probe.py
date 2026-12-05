@@ -133,6 +133,15 @@ NO_FACE_REASON = {
                'with the turn-bend pinned off): the front view carries no painted pupil, so the '
                'cell is unjudgeable until the art itself gets an eye - see VERIFY-60',
 }
+# VERIFY-58 (signed 2026-12-04, A): the puffer keeps its FAIL, and "the record now states the
+# measured cause (an eye narrower than the width floor, not fused paint)". The fault CLASS string is
+# deliberately untouched - EYE_GATE_BASELINE holds it, and moving a gate string is not this lane's
+# word - so the cause travels beside it instead, on every run and in the snapshot.
+INSTRUMENT_LIMIT_NOTE = {
+    'stripebelly_puffer': 'measured cause is an eye narrower than the width floor, NOT fused paint '
+                          '(pilot/fused_band_anatomy.py: "eye below the width floor (not fusion)") '
+                          '- an instrument limit, per VERIFY-58',
+}
 LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
 # A NO_FACE row without a reason is the silent half of a signed instruction, so it is refused at
 # import time rather than discovered by a species that prints nothing useful.
@@ -821,10 +830,23 @@ def _fleet_measure(json_path):
                             'verdict': 'PASS', 'measure': m})
             else:
                 print('EYE-PROBE %s FAIL %s' % (stem, _check_name(m)))
+                note = INSTRUMENT_LIMIT_NOTE.get(base)
+                if note:
+                    # VERIFY-58: print the measured cause, not just the fault label the gate holds.
+                    print('EYE-PROBE %s INSTRUMENT-LIMIT %s' % (stem, note))
                 rec.update({'class': 'gated', 'head_on_cell': cell,
                             'verdict': 'FAIL', 'measure': m})
+                if note:
+                    rec['instrument_limit'] = note
                 fails.append((_checks_passed(m), stem))
         results[stem] = rec
+    # A note is a claim about a live defect. If that defect healed, the note is now false and has to
+    # be removed - the same healing law KNOWN_DEFECTS and EYE_GATE_BASELINE already enforce.
+    failed = {s[:-len('_r')] if s.endswith('_r') else s
+              for s, r in results.items() if r.get('verdict') == 'FAIL'}
+    for who in sorted(set(INSTRUMENT_LIMIT_NOTE) - failed):
+        print('EYE-PROBE %s NOTE-STALE: no FAIL this run, so the recorded instrument limit is out of '
+              'date - remove it from INSTRUMENT_LIMIT_NOTE' % who)
     fails.sort(key=lambda t: (t[0], t[1]))    # fewest passing checks first, ties alpha
     print('EYE-FLEET %d species, %d fail, %d no-face, %d law-gap, %d out-of-range, '
           '%d no-legal-spot'
