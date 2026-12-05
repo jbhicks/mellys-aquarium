@@ -1182,3 +1182,48 @@ quoted command, because several of them are bakes. `--selftest` plants one fake 
 2/2 caught, both clean controls pass, stale anchors refuse to pass silently. Cost **0.35 s** slowest of five. Not
 wired into `check_all`: blocking is the human word, same ruling as V-62, so until that word it is a command, and
 the V-62 card is where the human decides whether unrun checks are what this project wants.
+
+## 2026-12-05 early (A-opencode) — V-63: one build number, two byte sets; and two of my own instruments were wrong
+
+- **The split, measured from git twice** (`77d1332`). `tools/package.py` on a clean export of `2e8d599` =
+  **13,534,813 B md5 `b30e9f01…` sha256 `8f306fa9…`**, byte-exact the identity witnessed on `.158`
+  (APPROVALS row 60). The same script on HEAD = **13,535,208 B md5 `545d6742…` sha256 `818749bf…`**. 188
+  entries compared: **1** differs, `source/diagnostics.brs` (7,339 → 8,195 B, the `sswait=` field `7af9433`),
+  and both `manifest` files declare `build_version=47`. The device answers which set it runs: ECP says
+  `version="0.25.47"` and that build emitted `sswait=` **0 times in the 93 stats lines up to 01:03**, so
+  `verify_deploy.py` against HEAD's archive ends `FAIL: PACKAGE IDENTITY MISMATCH` — the tool being right.
+  Raised as **V-63** / row 72 with recommendation A. **No bump, no re-stage, no deploy.**
+- **The hub was part of the stale-label class it keeps raising.** `DEPLOYED_SHA`/`DEPLOYED_VERSION` still
+  said `v0.25.43` / `69704767…`, four builds behind the TV; now `v0.25.47` / `8f306fa9…`, re-derived by
+  re-running the packer, and the candidate line prints "not the build on the TV" when `dist/` is not those
+  bytes. Proof by grepping the *served* page, never a generator exit code.
+- **New instrument:** `tools/build_identity_panel.py` re-derives both archives, writes the transcript, the
+  rows and the panel from one measurement, and **refuses to draw** if `2e8d599` stops packaging to
+  `b30e9f01…`, so the card's evidence cannot rot into a lie.
+- **Two fault classes in my own tooling, both fixed structurally.** (1) `tools/hub_text_integrity.py` did
+  not cover the wrap-proof emitter's shape: it required *both* sides of a join to be open literals, so a lost
+  space before a field boundary escaped the scan. `_is_literal()` now accepts a field-closing literal on the
+  right, and `--selftest` plants that exact shape — **3/3 planted fakes caught**, hub clean (1277 continuation
+  lines, 12 commands offered). (2) My card-install heading rule had a six-word ceiling, so the eight-word
+  `WHY THIS IS YOUR WORD AND NOT MINE.` and the line under it were absorbed with one newline: a lost section
+  break, same family as a glued word. Installers now check every heading kept its blank line and compare the
+  installed string against the draft byte for byte.
+- **A record error three documents were repeating:** "49 h of one session" described the live soak. 49 h is
+  the **device's uptime**; our recording is one continuous window, **96 min at 01:11: 97 LIVE, 4 REPLAY, 0 gaps,
+  0 errors, 0 evictions**. Corrected in the hub card, the entry, and both story rows, each now dated instead
+  of asserted. `artTotalKiB` high 47,688 KiB vs the 40 MiB line, and **0 evictions against build 43's 535 across
+  23 species** — so no ROKU-03 verdict is claimed on a night-only window.
+- **BEH-01 day law closed by the suite itself:** `beh01-activity` **PASS 62.4 s** in `check_all --full`
+  (**58 pass, 0 fail**), after four 900 s tanks put the first natural graze at 41.6 / 45.3 / 125.1 / 156.9 s
+  and one run printed `grazes=0` inside the old 240 s budget. 600 s with an early exit on the full event set,
+  `walkS=` on the law line, prod timeout 95 → 240 s.
+- **Gate discipline learned the hard way again:** the first `check_all --full` run finished **58 pass, 0 fail**
+  but I then committed *without a journal line for the landing day*, and `coord-handoff` reddened
+  (`NO HANDOFF LINE 2026-12-05`). This entry is that line; the lesson is that the suite is only green for the
+  tree it ran, and a commit is a new tree.
+- state: `main` tip `77d1332` pushed (`a699d24..77d1332`); hub :8094 regenerated and verified from served
+  bytes; recorder alive on `.158` (`tmp/logs/roku03-soak-v0.25.47-20261204a.log`, last line 01:11:19).
+- next: the **human words** V-63 (A/B/C), V-62 (yes/no), V-60 (B/C), V-61 (A/B/C); then
+  `.venv/bin/python tools/build_identity_panel.py` again if A lands, so the panel names the new split.
+- blocked_by: human verdicts (four) + the suite-wiring word; no non-root child slot (`llama-server.exe`
+  still error 4551 under Windows Application Control).

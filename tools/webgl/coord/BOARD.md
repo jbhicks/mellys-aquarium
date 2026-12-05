@@ -949,14 +949,16 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   156.9 s**, so the budget lived in the tail of a random-roster distribution. Now **600 s with an early exit** once
   `cleans+grazes+picks+flips` have all fired, `walkS=` printed on the law line, prod-pass timeout 95 → 240 s; the
   night branch still walks its full window because its law is that *nothing* happens. Measured after: **11 stage
-  runs, 0 failures**, walls 34.6–91.6 s against the 300 s stage budget, `walkS` 51.2–158.2.
+  runs, 0 failures**, walls 34.6–91.6 s against the 300 s stage budget, `walkS` 51.2–158.2 — and then the suite
+  itself witnessed it: `beh01-activity` **PASS 62.4 s** inside `check_all --full` = **PASS (58 pass, 0 fail, 0 n/a)**.
   NEXT: no word owed. Verify with `.venv/bin/python tools/sim/beh01_activity_law.py` (expect
   `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail, natural=True)`).
 - [x][~A-opencode] **ROKU-03 SOAK OF THE SHIPPED BUILD IS RECORDING ON `.158` (2026-12-04 →, A duty).** The
   recorder opens its log with `SOAK IDENTITY Aquarium build 0.25.47` read from the device, names the file after that
   identity, refuses a second launch on a shared lock, and prints `DEDUPE removed N` instead of editing history
-  silently (`523ab94`). At 00:51 the digest read **77 LIVE stats, 4 REPLAY, 0 gaps, 0 errors**, one session spanning
-  t=174,957→179,522 s, `availKiB` floor 456,204, `artTotalKiB` high 47,688 KiB, **0 evictions**. That zero is the
+  silently (`523ab94`). At 01:11 the digest read **97 LIVE stats, 4 REPLAY, 0 gaps, 0 errors** over one continuous
+  ~96 min window (t=174,957→180,723 s; the 49 h figure quoted in older notes is the device's own
+  uptime, not our recording), `availKiB` floor 456,204, `artTotalKiB` high 47,688 KiB, **0 evictions**. That zero is the
   finding: build 43 recorded 535 evictions across 23 species, so the eviction path is unexercised on these bytes and
   no ROKU-03 verdict is claimed. The build-43 log is restored to pre-run bytes (md5 `62e10d31e4fb…`, 4,980 lines)
   and the doc counts were corrected to what the file digests (**618 + 455**, ×1,073).
