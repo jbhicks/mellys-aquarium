@@ -1046,3 +1046,20 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   false-positive control `|lag|>=5 …`. Also fixed: `check_all` printed `58 stages` over 60 (the append sites sit
   below the print) - it now declares the true count and reddens if the two ever disagree. No art, no gate
   threshold, no deploy; `check_all --full` witness for this round lands after the commit.
+
+- [x][~A-opencode] **V-61 EXECUTED AS FAR AS IT COULD GO: the paint works, and the control broke the premise (hub V-64)**
+  Built `pilot/eye_ring_thicken.py` (paints the signed spec into a gitignored candidate cutout; `--sweep` for the
+  growth curve; `--baked` measures baked sheets with the trace's own `stage()`). Selftest reproduces the signed 22
+  exactly after three of my own faults were caught by it: inverting the rounded `reduction.factor` scored 90,
+  deriving scale from the rounded `pupil_native_px` scored 25, and solving band area as `3rp²+2rp` rather than
+  `12rp²+4rp` painted the ring at **twice** the signed radius. The trace now reports its exact `reduction.scale` so
+  no consumer has to guess. Measured fish: its own periocular pigment is 141 px of the 2,760 px band; growing it
+  pupil-shielded buys 25 px at 10 px growth (spec 22). THE FINDING: an UNPAINTED bake of the keyed cutout scores
+  22 ring px and +5.3 step against the shipped 2 and −49.6, and matches 0 of 12 shipped cells (4,476 vs 4,376
+  opaque px; mean rgb 64.5/73.7 vs 94.4 at the two grade settings), because `tools/fish-photo/cut/` is gitignored
+  and the manifest calls this species `flat-render-2d`, pre-emitter. So V-61 A as written would replace the shipped
+  fish, not heal its eye — raised as V-64 / APPROVALS row 74, row 70 annotated not rewritten. Stopped at two bake
+  attempts per the correction-loop cap; nothing promoted, no shipped byte touched, no gate changed. Evidence:
+  `shots/V61/baked_cells.png`, `thicken_coverage.png`, `thicken_dilate.png`.
+  NEXT: the human word on V-64 (A paint the flat-render source / B route change / C record and stop); then the
+  V-60 pale-fish eye slice, which does not depend on that word.

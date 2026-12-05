@@ -511,7 +511,11 @@ def trace(stem):
     red = None
     sweep = None
     if judgeable:
-        red = {"factor": round(1.0 / scale, 1), "reads_needs_px": SURVIVAL_MIN_PX,
+        # `scale` is the exact ratio used by every reduction in this file, reported because `factor` is not
+        # invertible: it is rounded to 0.1, and a consumer that inverts it lands the resize on a different
+        # integer pixel count and gets a different pigment count (measured 2026-12-05 by eye_ring_thicken.py,
+        # which reproduced 25 where the sweep says 22).
+        red = {"factor": round(1.0 / scale, 1), "scale": scale, "reads_needs_px": SURVIVAL_MIN_PX,
                "pupil_native_px": round(probe.get("pupil_r", 12) * 2 * scale, 2)}
         for nm, res in (("lanczos", Image.LANCZOS), ("box", Image.BOX), ("nearest", Image.NEAREST)):
             small = Image.fromarray(cut).resize((max(2, int(round(cut.shape[1] * scale))),

@@ -213,6 +213,47 @@ def scan_docs():
 
 
 CURATED = [
+    ("ring-or-route-64",
+     "AN UNPAINTED RE-BAKE ALREADY HAS THE RING YOUR VERDICT ASKED FOR",
+      "V-61 told me to thicken the eye ring in the source picture, then re-bake the garibaldi. I built "
+      "that paint, measured it, and set up a control with nothing painted. The control is what this "
+      "card is about, because it broke the premise.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "bake = one source picture turned into the frames the channel animates.\n"
+      "provenance = the log of where an art file came from.\n\n"
+      "WHAT THE CONTROL IS. I baked the same picture with no paint at all, then measured it the way "
+      "shipped sheets get measured. It scores 22 ring pixels near the pupil, and its ring step is "
+      "+5.3. The shipped fish scores 2 pixels, and its step is -49.6. So the ring you asked for is "
+      "there already, before any paint.\n\n"
+      "THEN WHY HAS THE SHIPPED FISH NO RING. Those bytes are not a bake of this picture. The manifest "
+      "calls this fish a flat-render-2d one, and logs it as a pre-emitter bake. Its cutout is "
+      "gitignored too, so no other machine has the file I painted. I compared my two bakes against the "
+      "shipped bytes. Not one cell of the twelve matches. The body is about 100 pixels off in shape, "
+      "and the colour is far darker. Same species, different fish.\n\n"
+      "WHAT THAT DOES TO THE CHOICE YOU SIGNED. Choice A cannot be done as written. Painting that "
+      "cutout does not thicken a ring in the shipped art, because that art did not come from this "
+      "cutout. It swaps the shipped fish for a duller one, and that is an art decision rather than a "
+      "detail I may settle.\n\n"
+      "WHAT THE PAINT DID DO. The flat band you were quoted reaches 44 ring pixels, and the grown ring "
+      "reaches 50 while keeping the fish's own colour. Look at the panel below. The flat band reads as "
+      "a painted square donut, and the grown ring reads closer, but it is still pale.\n\n"
+      "WHAT I HAVE NOT DONE. Nothing is promoted. The shipped sheet, the provenance log and the build "
+      "manifest keep their bytes, and both candidates sit in the gitignored tmp/v61/ folder. I stopped "
+      "after two bake attempts, per the correction-loop cap, rather than hunt for an argument that "
+      "rebuilds the shipped fish.\n\n"
+      "WHAT YOU CAN LOOK AT. The panel shots/V61/baked_cells.png has four rows: shipped, control, flat "
+      "band, grown ring. Each row shows the fish at tank size, then the eye at six times that. Run "
+      "this from the repo root to rebuild the numbers.\n"
+      "`.venv/bin/python tools/webgl/pilot/eye_ring_thicken.py --baked "
+      "tmp/v61/g0/control/garibaldi_damselfish_r.png`\n"
+      "That prints all four rows. The same tool with --selftest proves the paint still lands on the "
+      "figure the verdict quoted.\n\n"
+      "YOUR CALL: A, paint the flat render that ships / B, ship a cutout bake instead / C, record it "
+      "and stop.\n",
+     "shots/V61/baked_cells.png, shots/V61/thicken_coverage.png, shots/V61/thicken_dilate.png, "
+     "tools/webgl/pilot/eye_ring_thicken.py",
+     "tools/webgl/pilot/eye_ring_thicken.py, tools/webgl/pilot/eye_ring_source_trace.py, "
+     "tools/fish-photo/swim.py, tools/fish-3d/fish_manifest.json, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("build-47-two-bytes-63",
      "THE NUMBER 47 NOW FITS TWO DIFFERENT SETS OF BYTES",
      "The suite packs the channel on every full run, and today that pack stopped matching the bytes on the "
@@ -1898,6 +1939,28 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-64", "card": "ring-or-route-64", "status": "open",
+     "title": "An unpainted re-bake already has the ring V-61 asked for, on a different fish",
+     "short": "I built the eye paint V-61 signed, then measured a control with no paint. That control "
+              "already clears the quoted figure. So the shipped fish and the file I painted are not the "
+              "same fish. Paint the real source, change the route, or stop",
+     "ask": "WHAT YOU ARE BEING ASKED: where the eye ring should actually be painted.\n"
+            "A. Let me paint the flat-render source art, the one the shipped sheet really comes from. Same "
+            "intent as V-61 choice A, moved onto the file that ships. Recommended.\n"
+            "B. Change this fish's route: ship a bake of the cutout. The ring comes free, and the fish "
+            "changes too, so it is your word and not mine.\n"
+            "C. Stop here, and let the measurement stand as the record. The shipped eye stays as it is.\n"
+            "WHAT IS AT STAKE: V-61 choice A assumes the keyed cutout is the shipped sheet's source. It "
+            "is not. Measured 2026-12-05, an unpainted bake of that cutout matches no cell of the twelve "
+            "shipped ones. Its silhouette is about 100 opaque pixels off, and it reads far darker at both "
+            "grade settings. So the signed instruction would replace the shipped fish, not heal its eye.\n"
+            "WHAT I DID NOT DO: nothing promoted, no shipped byte touched, no gate changed. I stopped at "
+            "two bake attempts, per the correction-loop cap, instead of hunting for the argument that "
+            "reproduces the shipped fish.",
+     "stories": ["FISH-ART-08", "FISH-ART-10"],
+     "unblocks": ["where the garibaldi eye ring can be painted without changing the fish",
+                  "whether the flat-render-2d sheets are reproducible from tracked inputs at all"],
+     "created": "2026-12-05"},
     {"vid": "V-63", "card": "build-47-two-bytes-63", "status": "signed",
       "signed": "VERDICT 2026-12-05 (OpenCode click): A - BUMP THE LABEL TO 48, DEPLOY NOTHING: manifest build_version 47 -> 48; the television keeps the 47 accepted with V-51 and the running soak keeps the hours it has already recorded. Chosen in the 2026-12-05 queue walk, executed the same round.",
      "title": "Two builds answer to 47: the one on the TV, and the one the suite packs",
@@ -2706,6 +2769,13 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "baked_cells.png": "Four ways of looking at one garibaldi eye, all measured by the same probe on cell 0 of a "
+                       "12-frame sheet. Row 1 is the shipped art: 2 ring pixels near the pupil, ring step -49.6. Row "
+                       "2 is an UNPAINTED bake of the keyed cutout V-61 named: 22 pixels and +5.3, so the ring is "
+                       "already there with no paint at all. Row 3 is the flat band the verdict quoted (44 pixels) and "
+                       "row 4 the fish's own ring grown 10 pixels outward (50). Note what the control also shows: a "
+                       "duller, browner fish than row 1, which is the evidence that the shipped bytes did not come "
+                       "from this cutout.",
     "build47_split.png": "The two archives that both answer to 0.25.47, re-packaged from git for this panel: the "
                           "television's 13,534,813 B (md5 b30e9f01…) above, HEAD's 13,535,208 B (md5 545d6742…) below. "
                           "All 188 files were compared and one differs, `source/diagnostics.brs`, which carries the "

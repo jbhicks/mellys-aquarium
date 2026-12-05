@@ -8544,3 +8544,53 @@ Investigating that found two faults, and I own both classes:
 - **A stale claim retired**: the `human-hands` card and a `CURRENT-STATE` snapshot said the sidebar plugin lives
   at `.opencode/plugins/roadmap/tui.tsx`. `git log` shows that path added in `821e2c4` and deleted in `d11da18`.
   Card corrected (proved by grepping the served page), history annotated rather than rewritten.
+
+## 2026-12-05 — V-61 executed as far as it could honestly go, and its premise failed the measurement
+
+The human signed V-61 choice A: thicken the periocular ring in the keyed cutout at the measured spec, and re-bake
+the garibaldi. I built the paint, gave it a selftest that refuses to pass unless it reproduces the signed figure,
+and then ran the control that undid the ask.
+
+**What the instruments now are.** `tools/webgl/pilot/eye_ring_thicken.py` paints the spec into a *candidate*
+cutout under gitignored `tmp/`, and measures the result twice: on the bake input (`--mode`, `--sweep`) and on the
+bytes that would actually ship (`--baked`, which calls the trace's own `stage()` on cell 0 of a 12-frame sheet).
+Its `--selftest` has 2 controls and 2 plants, and the controls are the interesting part: the trace must repeat
+its own published 22, and this painter must then score the same paint at the same 22. Three of my own errors were
+caught that way before any candidate was written — inverting `reduction.factor` (rounded to 0.1) scored 90 against
+a signed 22; deriving the scale from the rounded `pupil_native_px` scored 25; and solving the band area with
+`3rp²+2rp` instead of `12rp²+4rp` painted the ring at **twice** the signed radius. The instrument was therefore
+changed to stop the guessing: `eye_ring_source_trace.py` now reports its exact `reduction.scale` float, because a
+consumer that inverts a rounded factor is a second ruler, not the same one.
+
+**The measured curve.** In the bake input the fish's own periocular pigment is only **141 px of the 2,760 px
+band** — that is the "broken highlight" the trace described, in pixels. Growing that pigment outward, pupil-shielded
+and colour-preserving, buys: 1 px→1, 2→2, 3→4, 4→10, 6→16, 8→20, **10→25**, 12→30, 16→44, 20→53 (px at sprite; the
+signed full-band figure is 22). So the spec is reachable, and the flat-band paint that reaches it is a *square
+donut of one colour* — which is what the panel shows, and why "it survives" was never the whole question.
+
+**The finding that matters.** The shipped garibaldi sheet is not a bake of the tracked cutout, and an unpainted
+bake proves it:
+
+| bytes | ring px near pupil | ring step | vs shipped |
+|---|---|---|---|
+| shipped sheet | 2 | −49.6 | — |
+| **unpainted bake of the keyed cutout (control)** | **22** | **+5.3** | 0 of 12 cells identical |
+| flat-band paint, per the signed spec | 44 | +6.5 | — |
+| the fish's own ring grown 10 px | 50 | +6.7 | — |
+
+The control has the ring already, with no paint at all, and it is a different fish: 4,476 opaque px against the
+shipped 4,376, mean rgb on the body 64.5 at `--grade 0.0` and 73.7 at the default against a shipped 94.4, and
+`tools/fish-photo/cut/` is **gitignored** (0 tracked files; my local cutout is dated 2026-11-16, the sheet was
+promoted 2026-12-01 in `bdfdf69`). The manifest calls this species `flat-render-2d`, "pre-emitter bake from AI flat
+render source". So V-61 A cannot be executed as written: painting that cutout does not heal the shipped eye, it
+replaces the shipped fish with a duller one. That is hub **V-64** (APPROVALS row 74), and row 70 is annotated
+rather than rewritten.
+
+**Discipline notes for the next reader.** I stopped after two bake attempts (grade default, then the grade law's
+`--grade 0.0`) instead of hunting for the argument that reproduces the shipped bytes: the correction-loop cap says
+two materially different failures is the stop, and the stop is the finding. Nothing was promoted; the shipped
+sheet, provenance table and manifest are untouched, and every candidate bake ran `--no-provenance`. Two of my own
+evidence panels were wrong before they were right — the 6-pixel default font glued its own captions ("BAKE INPUTas"),
+and the rebuilt panel put head crops on top of the next row's text — both caught only by looking at the render,
+which is the law, not a suggestion. The card also taught me the readability scanner's real rule: a single newline
+is a soft wrap, so a three-line `WHAT THE WORDS MEAN` block counts as one 42-word sentence.

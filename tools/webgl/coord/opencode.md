@@ -1268,3 +1268,34 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: the garibaldi ring re-bake (`V-61 A`) in the keyed cutout, then one painted pale-fish eye (`V-60 B`);
   the human's word remains on publishing this repo's round and on the TUI restart that pulls `e6f0283`.
 - blocked_by: promotion word for any art; no non-root child slot (no `llama-server.exe`, still error 4551).
+
+## 2026-12-05 late morning (A-opencode) — the V-61 paint, and the control run that undid the ask
+
+- **Built the signed paint.** `pilot/eye_ring_thicken.py` writes candidate cutouts into gitignored `tmp/v61/cut/`
+  and never touches tracked bytes; `--selftest` refuses to pass unless the trace repeats its own published 22 and
+  this script then scores the same paint at the same 22. It earned that selftest: it caught me inverting a factor
+  rounded to 0.1 (90 against 22), deriving scale through a 2-decimal rounding (25), and solving the Chebyshev band
+  area with the wrong formula, which painted the ring at twice the signed radius. To stop the class of fault at the
+  source, `eye_ring_source_trace.py` now reports its exact `reduction.scale` float instead of only the rounded
+  `factor`.
+- **Measured the fish's own ring.** 141 pigment px inside a 2,760 px band — the "broken highlight", in pixels. The
+  growth curve (pupil-shielded, colour-preserving): 1,1,2,4,10,16,20,**25**,30,44,53 for growths 1…20 px, against
+  the signed full-band figure of 22. So the spec is reachable by growing the marking; and the flat band that reaches
+  it as specified renders as a square donut of one colour, which only looking at the panel caught.
+- **Then the control broke the premise, and that is the round's real product.** An unpainted bake of the keyed
+  cutout scores 22 ring px / +5.3 step where the shipped sheet scores 2 / −49.6, and it matches 0 of 12 shipped
+  cells: 4,476 vs 4,376 opaque px, mean body rgb 64.5 (`--grade 0.0`) and 73.7 (default) vs 94.4 shipped. The reason
+  is structural: `tools/fish-photo/cut/` is **gitignored** (0 tracked files, my local cutout dated 2026-11-16 while
+  the sheet was promoted 2026-12-01 in `bdfdf69`), and the manifest calls this species `flat-render-2d`, "pre-emitter
+  bake from AI flat render source". V-61 A therefore cannot be done as written — it swaps the shipped fish for a
+  duller one. Logged as **V-64** (APPROVALS row 74); row 70 annotated, not rewritten.
+- **Discipline kept:** two bake attempts, then stop (correction-loop cap) rather than search for the argument that
+  reproduces the shipped bytes; every bake `--no-provenance`; nothing promoted, no shipped byte, no gate changed.
+- **My own evidence failed twice before it passed:** the 6-px default font glued the panel captions ("BAKE INPUTas"),
+  and the rebuilt panel dropped head crops onto the next row's text. Fixed by measuring text extents and looking at
+  the render. The card also taught me the scanner's real sentence rule — a single newline is a soft wrap, so a
+  three-line gloss block is one 42-word sentence; the card now reads grade 5.0 at 13 words/sentence.
+- state: aquarium `main` = `9b35260` + this round uncommitted; witness run at that tip **PASS (60, 0, 0)**; no
+  deploy, no manifest move, no promotion.
+- next: the human word on V-64; then V-60's painted pale-fish eye, which does not wait on it.
+- blocked_by: art promotion word (separate, as always); no non-root child slot (no `llama-server.exe`, error 4551).
