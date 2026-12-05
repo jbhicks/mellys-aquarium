@@ -462,11 +462,7 @@ Releases.
 | `FISH-ART-08` eye strikes (`moorish_idol`, `hawaiian_sergeant`, `convict_tang`) + `VERIFY-16` shadow floor | **`V-60`** for the two pale fish (filming them dead-front produced no pupil, so paint or record is the human's call) and the art-promotion word for any candidate; `moorish_idol`'s frontal UV is unblocked in principle but ends in the same promotion word |
 | `REL-01`..`REL-06` | the CDN/portal half of `REL-02` (`libBaseUrl()` stays off until art is hosted) and `REL-05`'s hosted-library clause; the local slices and `rc_preflight.py` (`8/8 PASS`) are done |
 | `genkey` + Developer ID backup | **the human's hands only** — it binds a published channel's update lineage to its initial key forever, so no agent runs it; steps are in `docs/RELEASE-RUNBOOK.md` |
-| 24-hour RC soak on `3830R` (**single-device by human word 2026-12-05; `.244` retired**) | the lane exists now (a recorder has held `.158` since 2026-12-04; at 08:18 one continuous 8.7 h window, **523 LIVE + 4 REPLAY,
-  0 gaps, 0 errors**, phases night 437 / dawn 90). Two clauses are unmet: **day has not been reached yet**, and
-  these bytes have produced **0 evictions** where build 43 produced 535 across 23 species — with
-  `artTotalKiB` peaking 7,188 KiB **over** the 40 MiB line, which is a finding rather than a pass. RC identity
-  is settled by **`V-63` A** (signed 2026-12-05): the tree is `0.25.48`, the television keeps `0.25.47` |
+| 24-hour RC soak on `3830R` (**single-device by human word 2026-12-05; `.244` retired**) | the lane exists now (a recorder has held `.158` since 2026-12-04; at 08:18 one continuous 8.7 h window, **523 LIVE + 4 REPLAY, 0 gaps, 0 errors**, phases night 437 / dawn 90). Two clauses are unmet: **day has not been reached yet**, and these bytes have produced **0 evictions** where build 43 produced 535 across 23 species — with `artTotalKiB` peaking 7,188 KiB **over** the 40 MiB line, which is a finding rather than a pass. RC identity is settled by **`V-63` A** (signed 2026-12-05): the tree is `0.25.48`, the television keeps `0.25.47` |
 | `.pkg` upload, Store assets, certification, `v1.0.0` tag | Roku Developer Dashboard credentials and the human's submission word; also needs the two clauses above closed first |
 
 Nothing in this table was started on my own word: art promotion, the deploy word, `genkey` and the Store

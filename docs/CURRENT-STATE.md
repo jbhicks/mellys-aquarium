@@ -807,6 +807,12 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
   (`.opencode/plugins/roadmap/tui.tsx`): stale global duplicate disabled (the
   "Plugin failed" cause), header-name index parsing, suffixed-id support,
   status badges, collapsed Done rows. Needs a TUI restart to take effect.
+  _Correction 2026-12-05: "in-repo" was true when written and is not now._
+  `git log` shows that path added in `821e2c4` and deleted in `d11da18`
+  ("Move roadmap OpenCode plugin to global jbhicks/opencode-plugins").
+  The live build is `~/opencode-plugins/packages/roadmap/tui.tsx`, loaded
+  as `@jbhicks/opencode-roadmap`; the loaded cache copy is md5 `c10ea49a…`,
+  identical to that source, so no copy has drifted behind the other.
 
 ## Status snapshot — 2026-11-22 (evening)
 

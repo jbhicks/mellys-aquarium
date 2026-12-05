@@ -1029,3 +1029,20 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   3-12 source px), so one-sided paint is normal. Slot B: if you have a v2 skin with a real periocular
   ring, say which - it would change V-56's recommendation. No art/gate/threshold touched; check_all
   44/0/0.
+
+- [x][~A-opencode] **ROADMAP SIDEBAR vs `/roadmap`: the two views differ by design, and both were reading broken tables**
+  Asked why the command and the sidebar look different, and why 4 rows carry a red `✕`. Measured answers. The
+  `✕` is the plugin's own glyph for **blocked** (`statusIcon`, danger colour) and fires when a row's Status cell
+  merely contains the word: the four are `FISH-MOVE-04`, `REEF-07`, `LIFE-02`, `REL-07` - three art/source blocks
+  and the release tail the human is holding. The views differ because the picker shows table order in a 15-row
+  window while the sidebar sorts severity-first with a 10-row focus cap and 24 done rows collapsed; neither reads
+  `docs/ROADMAP.md` at all. Two faults found on the way, both mine to fix: (1) the plugin's reader applied one
+  table's column indices to every later table, so the **priorities table - the P0 queue - rendered 1 row of 6**;
+  fixed and tested in `jbhicks/opencode-plugins` `e6f0283`, with a live capture proving `ROKU-05`, `FISH-ART-08`,
+  `REL-02`, `LIB-01` now render and no `Plugin failed` line appears. (2) **Seven markdown table rows in this repo
+  were physically broken across lines**, five of them by my own queue-walk edits, which is exactly how `ROKU-03`
+  lost its title and badge; plus 5 blank lines were cutting tables in half. All re-flowed token-for-token, and
+  `tools/hub_text_integrity.py` gained law 3 (a row is one line) with 4/4 planted fakes caught, including the
+  false-positive control `|lag|>=5 …`. Also fixed: `check_all` printed `58 stages` over 60 (the append sites sit
+  below the print) - it now declares the true count and reddens if the two ever disagree. No art, no gate
+  threshold, no deploy; `check_all --full` witness for this round lands after the commit.

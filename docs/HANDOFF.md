@@ -388,13 +388,7 @@ running since about 2:30 PM on Nov 2.
 |---|---|---|
 | fps on Melly's Roku | 33 (the cap) | **33.2 at v0.25.1** (FHD, day, device-verified) |
 | fps in brs-node | — | 29–33 by day (with visitors), 33 at night |
-| zip | ≤ 3.5 MB - **house heuristic, not a platform limit.** Roku's actual
-    rule is cert criterion 3.7: published app ≤ 4 MB. The 3.5 number was
-    set in the v0.17.0 session (commit `c44ad60`, quantization day) as
-    headroom-vs-4MB and repeated ever since; no measurement justifies the
-    margin. Store `.pkg` is built from the zip on-device, so verify the
-    final pkg size at publish time. Under a runtime art-download strategy
-    the zip becomes a skinny installer and this budget stops mattering |
+| zip | ≤ 3.5 MB - **house heuristic, not a platform limit.** Roku's actual rule is cert criterion 3.7: published app ≤ 4 MB. The 3.5 number was set in the v0.17.0 session (commit `c44ad60`, quantization day) as headroom-vs-4MB and repeated ever since; no measurement justifies the margin. Store `.pkg` is built from the zip on-device, so verify the final pkg size at publish time. Under a runtime art-download strategy the zip becomes a skinny installer and this budget stops mattering |
     **3,081,994 B** at v0.25.1 |
 | live species | 5 (4 during a visit) | 5 |
 | fish cap | 16 (13 during a visit) | 13 on the device |

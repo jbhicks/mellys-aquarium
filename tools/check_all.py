@@ -291,7 +291,15 @@ def main():
     if args.timeout:
         stages = [(n, c, args.timeout) for n, c, _ in stages]
     mode = "release" if args.release else ("full" if args.full else "quick")
-    print("check_all: %s mode, %d stages, python=%s" % (mode, len(stages), PY))
+    # The header must count what actually RUNS. The package/brs-sim pair, and the
+    # release and deploy tails, are appended to `results` below the run loop, so a bare
+    # len(stages) lied: measured 2026-12-05, a --full run printed "58 stages" and then
+    # reported 60. That same line is what fooled a wait loop grepping `^check_all: `,
+    # which started a second suite inside a live one and reddened lib02-s3b-sim on a
+    # port the first run still held. If a branch below gains a stage, update `extra`.
+    extra = (2 if args.full else 0) + (3 if args.release else 0) + (3 if args.deploy else 0)
+    declared = len(stages) + extra
+    print("check_all: %s mode, %d stages, python=%s" % (mode, declared, PY))
     results = [run_stage(*s) for s in stages]
     if args.full:
         results.append(package_twice())
@@ -322,6 +330,13 @@ def main():
               % (len(data), hashlib.sha256(data).hexdigest()))
 
     fails = [r for r in results if r[1] == "FAIL"]
+    if len(results) != declared:
+        # Tripwire: the count above is hand-maintained against the branches below, so
+        # drift is possible. A suite that miscounts its own stages cannot be quoted as
+        # evidence, so make it red rather than merely wrong.
+        print("\n[FAIL] count                the header declared %d stages, %d ran - fix the "
+              "count, not the tree" % (declared, len(results)))
+        fails.append(("count", "FAIL", 0.0, 1))
     print("\n%-24s %-5s %s" % ("stage", "state", "time"))
     for name, status, dt, _ in results:
         print("%-24s %-5s %5.1fs" % (name, status, dt))

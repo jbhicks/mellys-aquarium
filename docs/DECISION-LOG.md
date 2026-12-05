@@ -8511,3 +8511,36 @@ itself the defect the numbering law exists to prevent, so they are recorded here
   the 3820R2 was the best available way to force the eviction path, so the "0 evictions in 8.7 h with art
   7,188 KiB over the line" finding now has only one way to resolve — wait for species churn on the one device
   we hold, or find a software lever that exercises retirement on 3830R.
+
+## 2026-12-05 — a question about two roadmap views, and what the tables were actually doing
+
+The human asked why `/roadmap` and the sidebar look nothing alike, and what the red `✕` on four stories means.
+The glyph is the plugin's own: `✕` = **blocked**, drawn when a row's Status cell contains that word. The four are
+`FISH-MOVE-04` (hero art + overscanned scenery), `REEF-07` (a new coherent seabed scan), `LIFE-02` (crab
+blocked at source; moray ruled reject) and `REL-07` (the release tail held by word). The picker and the sidebar
+read the same 52 rows and project them differently: table order in a 15-row window against severity-first with a
+10-row focus cap and 24 done rows collapsed. `docs/ROADMAP.md` is not read by either.
+
+Investigating that found two faults, and I own both classes:
+
+- **Plugin** (`jbhicks/opencode-plugins` `e6f0283`, pushed): the story reader applied one table's column indices
+  to every later table, so the priorities table — the live P0 queue — contributed 1 row of 6, silently. A row
+  whose cell count differed from its header displayed another column as its status. Both fixed; pure parser
+  extracted to `parse.ts` with 7 named unit cases; `bun build` resolves; the real TUI renders the recovered rows
+  with no `Plugin failed` line. Not verified by a typechecker — there is no `tsc` on this host.
+- **This repo's records**: seven markdown table rows were split across physical lines (five by my own queue-walk
+  edits this morning, two older), and five blank lines were cutting tables in half — which is precisely how
+  `ROKU-03` rendered with no title and no badge. All re-flowed with a token-multiset check, not by eye. Row
+  *widths* (29 rows, mostly 3 cells in a 4-column table, long-standing) stay report-only: a law that is born red only
+  trains everyone to ignore red.
+- **Law added**: `tools/hub_text_integrity.py` law 3 — a table row is one physical line. Its `--selftest` (a
+  blocking QUICK stage since row 73) now plants 4 fakes and catches 4, and its controls include the
+  absolute-value line `|lag|>=5 convicts…`, which must *not* convict.
+- **Suite honesty**: `check_all` declared `58 stages` while 60 ran, because the package/brs-sim pair is appended
+  below the print. It now declares the true number and reddens on drift. This matters beyond tidiness: my own
+  wait loop grepped `^check_all: `, matched that stale header, and started a second suite inside a live one — the
+  collision, not the code, produced the round's only red (`lib02-s3b-sim`, `EADDRINUSE` on 127.0.0.1:8676). Run A
+  at the wired-stages tree was `PASS (60 pass, 0 fail)` including both stages the human authorised.
+- **A stale claim retired**: the `human-hands` card and a `CURRENT-STATE` snapshot said the sidebar plugin lives
+  at `.opencode/plugins/roadmap/tui.tsx`. `git log` shows that path added in `821e2c4` and deleted in `d11da18`.
+  Card corrected (proved by grepping the served page), history annotated rather than rewritten.

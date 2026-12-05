@@ -1227,3 +1227,44 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   `.venv/bin/python tools/build_identity_panel.py` again if A lands, so the panel names the new split.
 - blocked_by: human verdicts (four) + the suite-wiring word; no non-root child slot (`llama-server.exe`
   still error 4551 under Windows Application Control).
+
+## 2026-12-05 mid-morning (A-opencode) — two roadmap views disagreed, and the doc tables were broken under all of them
+
+- **Why the sidebar and `/roadmap` look different** (measured in `~/opencode-plugins/packages/roadmap/tui.tsx`):
+  same rows, different projection. The picker shows table order in a `PICKER_WINDOW = 15` window; the sidebar
+  sorts severity-first and caps focus at `DEFAULT_FOCUS_CAP = 10` with 24 done rows collapsed. `✕` is the plugin's
+  own glyph for **blocked** and nothing else - today exactly 4 rows: `FISH-MOVE-04`, `REEF-07`, `LIFE-02`, `REL-07`.
+- **The plugin had two real parse faults, and I fixed them** (`e6f0283`, pushed). It latched onto the first
+  header carrying `ID` + `Story` and applied those indices to every later table, so the priorities table - the
+  P0 queue - rendered one row of six. Live capture before/after: `ROKU-05`, `FISH-ART-08`, `REL-02`, `LIB-01`
+  now render; they were silently absent. A row whose cell count differs from its header is now counted
+  `unreadable` instead of wearing its neighbour's status. 7 unit cases pass, `bun build` resolves, and the
+  real TUI renders with no `Plugin failed` line (`tools/webgl/shots/ROADMAP/sidebar-parse-fix.png`). No `tsc`
+  exists on this host, so types were checked by build + live mount, not by a typechecker - stated, not glossed.
+- **My own morning edits had broken seven table rows**, and that is how the plugin lost `ROKU-03`: the
+  `.244` retirement and the four `SIGNED` rewrites put hard newlines *inside* markdown rows (7 sites, plus
+  `HANDOFF.md` and `stories/README.md` from earlier rounds), and 5 more tables were cut in half by blank
+  lines. Re-flowed word-for-word (token-multiset checked, not eyeballed), and the row now carries its title
+  and its `◈` badge.
+- **New law, instrumented:** `tools/hub_text_integrity.py` law 3 - a table row is one physical line. The
+  `--selftest` stage now plants 4 fakes (4/4 caught) and runs 4 controls, including the false-positive
+  control: `|lag|>=5 convicts…` opens on absolute-value bars and must NOT convict. Row *widths* stay
+  report-only (17 rows have always carried 3 cells in a 4-column table) because a law born red only trains
+  everyone to ignore red.
+- **`check_all` now counts what it runs.** The header printed `58 stages` over a 60-stage run because
+  `package`/`brs-sim` are appended below the print; measured quick tier now says 47 and passes 47. A tripwire
+  reddens the suite if the declared and actual counts ever drift apart again - which is not pedantry: my own
+  wait loop grepped `^check_all: `, matched that header line, and started a second suite inside a live one.
+  The collision, not the code, produced the single red (`lib02-s3b-sim`: `EADDRINUSE` on 127.0.0.1:8676).
+  Run A at the wired-stages tree: **`check_all: PASS (60 pass, 0 fail)`** with `eye-anchor-record 0.1s` and
+  `hub-text-integrity 0.4s` green inside it.
+- **A stale record I own:** the `human-hands` card and a `CURRENT-STATE` snapshot both said the sidebar plugin
+  lives in `.opencode/plugins/roadmap/tui.tsx`. `git log` proves that path was added in `821e2c4` and **deleted in
+  `d11da18`** ("Move roadmap OpenCode plugin to global jbhicks/opencode-plugins"). Corrected on the card (proved
+  by grepping the *served* page: old phrase 0 hits, `d11da18` and `c10ea49a` present) and annotated in the
+  history block rather than rewritten.
+- state: aquarium `main` at the walk tip `cb9f50f` + this round uncommitted; plugins `main` `e6f0283` pushed;
+  dev symlink for the capture removed, so the live config is byte-unchanged (`plugins` still points at GitHub).
+- next: the garibaldi ring re-bake (`V-61 A`) in the keyed cutout, then one painted pale-fish eye (`V-60 B`);
+  the human's word remains on publishing this repo's round and on the TUI restart that pulls `e6f0283`.
+- blocked_by: promotion word for any art; no non-root child slot (no `llama-server.exe`, still error 4551).

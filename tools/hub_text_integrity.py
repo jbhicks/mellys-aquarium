@@ -11,22 +11,29 @@ nothing, and both were found in text I had written that round:
      That interpreter has no imaging library on this host, so the instruction fails on its first line with
      `ModuleNotFoundError: No module named 'PIL'` while `.venv/bin/python` on the same file exits 0.
 
-THE TWO LAWS.
-  * A continuation line may end only in a space, an explicit `\n`, `/` or `-`, and only when the NEXT line is also
-    a continuation (that last clause is what makes the rule safe: paths are split at `/` and hyphenated compounds
-    at `-` on purpose, and a card's final line has nothing after it. An earlier draft of this law convicted four
-    sites and three of them were correct text).
-  * Every command a card offers must resolve from the repo root, and the interpreter it names must be able to
-    import every third-party module the target script needs.
+THE THREE LAWS.
+  1. A continuation line may end only in a space, an explicit `\n`, `/` or `-`, and only when the NEXT line is also
+     a continuation (that last clause is what makes the rule safe: paths are split at `/` and hyphenated compounds
+     at `-` on purpose, and a card's final line has nothing after it. An earlier draft of this law convicted four
+     sites and three of them were correct text).
+  2. Every command a card offers must resolve from the repo root, and the interpreter it names must be able to
+     import every third-party module the target script needs.
+  3. A markdown table row is ONE physical line. Measured 2026-12-05: my own record edits put hard newlines inside
+     seven rows across `docs/APPROVALS.md`, `docs/stories/README.md`, `docs/stories/release-readiness.md` and
+     `docs/HANDOFF.md`. That is how the roadmap sidebar lost `ROKU-03`: the plugin read a continuation line as a
+     row, so the story rendered with an empty title and no status badge at all. A record that does not display is
+     a record that lies, so the shape is now checked, not remembered.
 
 SCOPE IS DELIBERATE, NOT AN OVERSIGHT. Evidence resolution and the "every verdict card needs an image" rule are
-already blocking in `review_page.py --check` and are not re-implemented here. This scanner covers only the two
-classes above, which nothing checked at all.
+already blocking in `review_page.py --check` and are not re-implemented here. Row *widths* are report-only: 15
+`APPROVALS` rows have always carried 3 cells in a 4-column table - 29 such rows repo-wide, measured 2026-12-05
+after the broken rows were re-flowed - and a law that is born red only trains everyone to ignore red.
 
-REPORT-ONLY. Nothing in the suite runs this file and no verdict depends on it: wiring is a suite and gate
-change, which is the human word (the same ruling behind hub V-62). To re-run by hand:
+WIRED 2026-12-05. `APPROVALS` row 73 (the human's word, same walk as V-62) put this file's `--selftest` in the
+QUICK stages of `check_all.py`, so all three laws run on every suite pass instead of on my memory. To re-run
+by hand:
 
-    .venv/bin/python tools/hub_text_integrity.py            # scan the hub as it stands
+    .venv/bin/python tools/hub_text_integrity.py            # scan the hub and the docs as they stand
     .venv/bin/python tools/hub_text_integrity.py --selftest  # prove the scanner bites
 
 Exit 0 means no site convicted; exit 1 names every site. `--selftest` exits 1 if a planted fake is missed.
@@ -41,6 +48,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 HUB = os.path.join(REPO, "tools", "review_page.py")
+DOCS = os.path.join(REPO, "docs")
 
 # what a continuation line may end in before the join is safe (see the docstring's law)
 SAFE_ENDS = (" ", "\\n", "/", "-")
@@ -140,18 +148,88 @@ def scan_commands(text):
     return sorted(hits), len(seen)
 
 
+def _docs_markdown():
+    """Every markdown file under docs/, fences and all, as (relative path, text)."""
+    out = []
+    for root, dirs, files in os.walk(DOCS):
+        dirs[:] = [d for d in sorted(dirs) if not d.startswith(".")]
+        for name in sorted(files):
+            if name.endswith(".md"):
+                fp = os.path.join(root, name)
+                out.append((os.path.relpath(fp, REPO), io.open(fp, encoding="utf-8").read()))
+    return out
+
+
+def _whole_row(s):
+    return s.startswith("|") and s.rstrip().endswith("|") and s.count("|") >= 2
+
+
+def scan_rows(text):
+    """Law 3: a table row must end where it began. Convicts only inside a table block.
+
+    The neighbour test is the whole design. A line like `|lag|>=5 convicts, so the reading is...` in
+    DECISION-LOG opens on absolute-value bars, so it starts with `|` and does not end with one. A rule
+    that looked only at the line itself would convict correct prose; a real row is flanked by rows, and
+    selftest uses that very line as its clean control.
+    """
+    lines = text.split("\n")
+    hits, infence = [], False
+    for n, line in enumerate(lines, 1):
+        if line.lstrip().startswith("```"):
+            infence = not infence
+            continue
+        if infence or not line.startswith("|") or line.rstrip().endswith("|"):
+            continue
+        if (n > 1 and _whole_row(lines[n - 2])) or (n < len(lines) and _whole_row(lines[n - 1])):
+            hits.append((n, line.strip()[:64]))
+    return hits
+
+
+def row_width_drift(text):
+    """Report-only: rows whose cell count differs from the header of their own table.
+
+    Kept out of the verdict on purpose - 15 APPROVALS rows have always carried 3 cells in a 4-column
+    table, and a law that is born red only trains everyone to ignore red.
+    """
+    lines = text.split("\n")
+    bad, i = 0, 0
+    while i < len(lines) - 1:
+        sep = lines[i + 1].replace("|", "").replace(" ", "")
+        if _whole_row(lines[i]) and sep and set(sep) <= set("-:") and lines[i + 1].count("-") > 2:
+            ncol = len(lines[i].split("|")) - 2
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                if len(lines[j].split("|")) - 2 != ncol:
+                    bad += 1
+                j += 1
+            i = j
+        else:
+            i += 1
+    return bad
+
+
+
 def run(out=sys.stdout):
     text = io.open(HUB, encoding="utf-8").read()
     glue = scan_glue(text)
     cmds, n_cmds = scan_commands(text)
+    rows, widths, n_files = [], 0, 0
+    for rel, body_md in _docs_markdown():
+        n_files += 1
+        widths += row_width_drift(body_md)
+        rows += [(rel, n, snip) for n, snip in scan_rows(body_md)]
     for n, cur, nxt in glue:
         print("GLUE       line %d  ...%s  ||  %s..." % (n, cur, nxt), file=out)
     for interp, script, why in cmds:
         print("COMMAND    %s %s  ->  %s" % (interp, script, why), file=out)
-    print("HUB-TEXT-INTEGRITY %s (%d continuation lines scanned, %d command(s) offered)"
-          % ("FAIL" if (glue or cmds) else "OK", len([1 for l in text.split("\n") if _is_cont(l)]), n_cmds),
+    for rel, n, snip in rows:
+        print("ROW        %s:%d  opens a row, never closes it: %s..." % (rel, n, snip), file=out)
+    print("HUB-TEXT-INTEGRITY %s (%d continuation lines scanned, %d command(s) offered, %d doc file(s) "
+          "checked for row shape, %d row(s) off their header width - report only)"
+          % ("FAIL" if (glue or cmds or rows) else "OK",
+             len([1 for l in text.split(chr(10)) if _is_cont(l)]), n_cmds, n_files, widths),
           file=out)
-    return 1 if (glue or cmds) else 0
+    return 1 if (glue or cmds or rows) else 0
 
 
 def _plant_boundary_glue(text):
@@ -173,6 +251,27 @@ def _plant_boundary_glue(text):
         planted = lines[i][:-2] + '"'      # drop the space that currently makes the join safe
         return lines[:i] + [planted, lines[i + 1]] + lines[i + 2:], i + 1
     raise SystemExit("selftest: no literal pair ends a field - fix the boundary control, not the scanner")
+
+
+def _plant_row_break(text):
+    """Take a real, well-formed table row and break it across two physical lines.
+
+    This is exactly what my own record edits did on 2026-12-05: a hard newline inside a row, which is how the
+    roadmap sidebar lost the ROKU-03 row - the plugin read the continuation as a row and rendered the story
+    with no title and no status at all.
+    """
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if not _whole_row(line) or len(line) < 120:
+            continue
+        for k in range(60, len(line) - 10):
+            if line[k] != " " or line[k - 1] in "| " or line[k + 1] == "|":
+                continue
+            head, tail = line[:k], line[k:]
+            if head.endswith("|"):
+                continue
+            return lines[:i] + [head, "  " + tail.strip()] + lines[i + 1:], i + 1
+    raise SystemExit("selftest: no row is long enough to break - fix the control, not the scanner")
 
 
 def selftest():
@@ -216,6 +315,22 @@ def selftest():
     print("  CONTROL every command the hub offers                   -> %s"
           % ("clean" if not ok else "convicted: %s" % ok[0]))
     bad += 0 if not ok else 1
+    docs = _docs_markdown()
+    bad_row, r_line = _plant_row_break(dict(docs)["docs/stories/README.md"])
+    r = scan_rows("\n".join(bad_row))
+    print("  PLANTED a table row broken across two lines            -> %s"
+          % ("caught at line %d" % r[0][0] if r
+             else "MISSED - the sidebar would lose that row and nothing would say so (planted line %d)" % r_line))
+    bad += 0 if r else 1
+    clean_rows = [(rel, hit) for rel, body in docs for hit in scan_rows(body)]
+    print("  CONTROL every markdown row in docs/                     -> %s"
+          % ("clean (%d files)" % len(docs) if not clean_rows
+             else "convicted: %s" % (clean_rows[0],)))
+    bad += 0 if not clean_rows else 1
+    bars = scan_rows("prose above\n|lag|>=5 convicts, so the reading is neither exoneration nor fault\nprose below")
+    print("  CONTROL an absolute-value line that opens on a bar      -> %s"
+          % ("not convicted" if not bars else "FALSE POSITIVE: %s" % (bars[0],)))
+    bad += 0 if not bars else 1
     print("hub-text-integrity selftest: %s" % ("PASS" if not bad else "FAIL (%d)" % bad))
     return 1 if bad else 0
 
