@@ -1174,3 +1174,11 @@ a bare word and rendered glued (`are yours.` + `I have not` shipped as `yours.I 
 four. Law: a continuation line may end only in a space, `\n`, `/` or `-`, and only when the next line is also a
 continuation; my first draft of that law convicted four sites and three were correct text, so check what a rule
 convicts before applying it. `review_page --check` PASS at 89 cards, V-62 grade 4.5, longest sentence 34 words against the 35 bar. Then two defects in the card's own walk-through, both found by checking what the hub serves rather than what the generator returned: the step I wrote first went into the VERIFY entry, which `verify.html` does not render (hub law, and I still fell for it), and the command it offered was `python3 tools/webgl/pilot/eye_anchor_record_check.py`, which dies on this host with `ModuleNotFoundError: No module named 'PIL'`. The card body now carries `.venv/bin/python tools/webgl/pilot/eye_anchor_record_check.py`, verified to exit 0, and a static scan of all 12 commands the hub offers found no other broken one (the scan is static on purpose: several quoted scripts are bakes, and running one to see whether it prints help could write art).
+**Two fault classes promoted from `tmp/` scripts to one tracked instrument.** `tools/hub_text_integrity.py`
+(report-only, stdlib) checks the two things that shipped past `review_page --check` today: continuation lines that
+glue words in the rendered page (**1249** lines scanned, 0 left), and commands the hub offers the human that
+cannot run (**11** offered, all resolving under the interpreter each names). Static by design — it never executes a
+quoted command, because several of them are bakes. `--selftest` plants one fake per law and requires a conviction:
+2/2 caught, both clean controls pass, stale anchors refuse to pass silently. Cost **0.35 s** slowest of five. Not
+wired into `check_all`: blocking is the human word, same ruling as V-62, so until that word it is a command, and
+the V-62 card is where the human decides whether unrun checks are what this project wants.

@@ -908,6 +908,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   dead; C records the limit). Commands once a word arrives: `.venv/bin/python
   tools/webgl/pilot/eye_anchor_record_check.py --selftest` for V-62, `pilot/eye_headon_film_test.py` for V-60, and
   V-61's bake path is named on its own card.
+  FOURTH WORD, named here rather than as a fourth card so the hub does not fill up with tooling: wire
+  `tools/hub_text_integrity.py` into `check_all` as `("hub-text-integrity", [PY, "tools/hub_text_integrity.py"], 60)`
+  (measured 0.35 s slowest of five, selftest 2/2 fakes caught)? Say yes or no to me in chat and I land it; if the
+  round turns over unanswered it becomes a numbered verdict, because "a future round should wire it" is the shape
+  this whole row exists to avoid. Re-run by hand: `.venv/bin/python tools/hub_text_integrity.py --selftest`.
 - [x][~A-opencode] **LEGIBILITY DEBT RE-BASELINED + `fleet_legend.py` CONVERTED (`00edd43`).** The
   counter only read a `font=` keyword, so debt was 47 real sites over 7 sheets, not 60 over 8
   (`posture_bars.py` 8, not 19). GHOST FRAME cells now take a measured font and fit a 340 px box,

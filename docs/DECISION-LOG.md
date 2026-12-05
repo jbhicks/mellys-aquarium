@@ -8374,3 +8374,29 @@ probe 15/15, anatomy 12/12.
   deploy, and no zip re-stage (build 47 stands: 13,534,813 B). `EYE-FLEET 21 species, 3 fail, 3 no-face, 1
   law-gap, 6 out-of-range, 1 no-legal-spot` is identical before and after the whole round, which is what an
   additive evidence round is supposed to look like.
+## 2026-12-04 — the two hub fault classes of this round become one re-runnable instrument [A]
+
+- **What was wrong with last night's fix.** I repaired the word glue and the broken command, but the *law* lived
+  in a throwaway script under gitignored `tmp/`, which is where `/tmp/opencode` had already cost this project an
+  overnight soak log. So `tools/hub_text_integrity.py` is the durable version: report-only, stdlib, two checks, and
+  it re-derives everything from the hub source rather than from a remembered claim.
+- **Check 1, word glue.** A CURATED card body is adjacent string literals and the page joins them without adding a
+  space, so a continuation line ending on a bare word mangles the sentence. A line may end only in a space, an
+  explicit `\n`, `/` or `-`, and only where the next line is also a continuation. The next-line clause is what makes
+  it safe: 3 of the 4 sites my first draft convicted were correct text (a path split at `/`, a hyphenated
+  compound, a card's last line). Scanned **1249** continuation lines, 0 convicted.
+- **Check 2, unrunnable commands.** Every command the hub offers must resolve from the repo root, and the
+  interpreter it names must import what the target script needs. It found nothing left to find: **11** commands are
+  offered, all clean, after this round fixed the one that asked for plain `python3`.
+- **Static on purpose, and said so in the file.** The scan does not execute quoted commands: several of them are
+  bakes and film runners, and "does it print `--help`" is not a safe question to ask of a bake. It reads the
+  target's imports and probes the interpreters for the modules they lack.
+- **Controls, because a scanner that has never bitten is decoration.** `--selftest` plants one fake per law in a
+  throwaway copy in memory — a continuation line ending on a bare word, and the working command rewritten to plain
+  `python3` — and requires a conviction: **2/2 caught**, plus both clean-record controls pass. It also refuses to
+  report a pass if its own anchors have gone stale, so a future re-cut fails the control loudly instead of turning
+  the check decorative. Cost measured: **0.35 s**, slowest of five runs (median 0.30 s).
+- **Not wired, and that is the honest state.** No suite stage runs it and no verdict depends on it: making it
+  blocking is a gate change, which is the human word, the same ruling behind V-62. Until someone gives it, this is
+  a command — `.venv/bin/python tools/hub_text_integrity.py` — and a check that nobody runs is exactly how the
+  record goes stale without anyone noticing, which is the argument V-62 puts in front of the human.
