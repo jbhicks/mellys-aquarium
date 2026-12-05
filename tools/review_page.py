@@ -213,6 +213,46 @@ def scan_docs():
 
 
 CURATED = [
+    ("far-reef-sheet-edge-68",
+     "A FAINT FAR SHEET STILL ENDS INSIDE ONE FRAME",
+      "Two rules here are structural, and both rested on somebody having looked. This round built the "
+      "measuring. One of the two tools asks the render itself what it contains, and that one found a "
+      "break.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "sheet = a flat picture, stood up in the water.\n"
+      "trace = naming every sheet, then where its edges land.\n"
+      "witness = one round of looking at frozen frames.\n\n"
+      "WHAT THE TANK HOLDS. I read the live scene instead of guessing. It holds three flat sheets: the "
+      "painted backdrop, the sand, and one distant reef picture 36 units back. That third one is 120 units "
+      "wide and is drawn at 12 percent strength. The first two are wider than any camera can see.\n\n"
+      "WHERE IT FAILS. In the off-corner view, the right edge of that reef sheet lands inside the picture. It "
+      "runs 266 px, from y 351 down to y 616, and stops in open sand. In the other five views it leaves the "
+      "frame, and no other sheet ends inside any view.\n\n"
+      "THE RULE IS ALREADY WRITTEN DOWN, AND NOT ENFORCED. Four lines below that call sits a comment about "
+      "the other background layer: 140 wide, so its side edges leave the frame, no plane edge inside it. "
+      "That is the law, in the file, in someone's words. It was written for the layer that got switched "
+      "off, and nothing ever asked the layer that stayed whether it held.\n\n"
+      "WHY YOU DO NOT SEE IT. Measured across that edge, the sheet lifts the picture by 0.34 luma. Another "
+      "column in the same band steps 8.3 luma on its own, with no sheet involved, and my pixel probe misses "
+      "the edge clean: 0 of 1. Invisible, then. It stays invisible only while the sheet stays faint, because "
+      "its art is solid all the way to its border (edge column alpha 201 of 255). A stronger sheet, or a "
+      "closer camera, would show the seam with no other warning.\n\n"
+      "WHAT A FIX COSTS. Borrowing the number from that comment, I widened this layer to 140 in the live "
+      "page and touched no file at all. With it widened, 0 sheet edges end in frame in any of the six "
+      "witness views. The picture changes by 0.44 luma on average and 7.6 at the 99th percentile, and that "
+      "is the whole cost. The far reef simply sits 17 percent wider.\n\n"
+      "WHAT I DID NOT DO. Nothing here was edited, promoted, wired or deployed, and the television keeps "
+      "v0.25.47.\n\n"
+      "HOW TO SEE IT. Run this from the repo root:\n"
+      "`python3 tools/webgl/pilot/plane_edge_trace.py`\n"
+      "It prints every sheet the scene holds, and calls each edge ENDS IN FRAME, LEAVES, or OFF-FRAME, for "
+      "every recorded camera view. It writes no files.\n\n"
+      "YOUR CALL: A, widen that layer from 120 to 140, as its own comment asks, and re-shoot the six "
+      "views. B, keep the width and keep the trace as a report-only check. C, record it and move on.",
+      "shots/V68/bg-reef-edge.png, shots/V68/widened-140.png, shots/V68/plane_trace-20261205.log, "
+      "shots/V68/plane_trace-140-experiment.log",
+      "tools/webgl/pilot/plane_edge_trace.py, tools/webgl/pilot/frame_line_audit.py, tools/webgl/water.js, "
+      "docs/DECISION-LOG.md"),
     ("sea-fan-speckle-66",
      "THE REEF'S SEA FAN BREAKS UP INTO SPECKLES AT POSTER DISTANCE",
       "A witness pass is the round freezing live frames and looking at them on purpose. Six views, eighteen "
@@ -2040,6 +2080,26 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-68", "card": "far-reef-sheet-edge-68", "status": "open",
+     "title": "A faint far sheet still ends inside one frame",
+     "short": "I asked the live scene what flat sheets it holds. Three. In the off-corner view the distant "
+              "reef layer's right edge stops inside the picture after 266 px, and it measures 0.34 luma, so "
+              "nothing but the geometry knows.",
+     "ask": "WHAT YOU ARE BEING ASKED: whether to close a plane edge you cannot currently see.\n"
+            "A. Widen that layer from 120 to 140, the number the file already uses for its other background "
+            "layer, and re-shoot the six views. Measured cost: 0.44 luma average, 7.6 at the 99th "
+            "percentile.\n"
+            "B. Keep the width as it is, and keep the new scene trace as a report-only check that will say "
+            "so if the seam ever grows.\n"
+            "C. Record it and move on.\n"
+            "WHAT IS AT STAKE: the rule is that no decorative plane edge may end inside the frame, because "
+            "the eye always finds the line. Today the line is 0.34 luma and the eye does not find it. It "
+            "would read the moment the sheet gets stronger or the camera gets closer.\n"
+            "WHAT I DID NOT DO: no file edited, nothing promoted, wired or deployed. The widening in the "
+            "evidence was done in the live page only.",
+     "stories": ["WITNESS", "REEF-05", "LAW INSTRUMENTS"],
+     "unblocks": ["a re-runnable plane-edge law check", "the line-free-frame witness item"],
+     "created": "2026-12-05"},
     {"vid": "V-66", "card": "sea-fan-speckle-66", "status": "open",
      "title": "The reef's sea fan breaks up into speckles at poster distance",
      "short": "The fan 65 units back covers 57x56 px and carries 71,998 faces, about 22 in every pixel. "

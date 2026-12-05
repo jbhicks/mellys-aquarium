@@ -1,0 +1,99 @@
+=== view wide         camera [0, 2.6, 48]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-1051, 1213]..[2331, 1213] uv y [0, 0])  OFF-FRAME       3382 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([2331, 1213]..[2459, -845] uv y [0, 1])  OFF-FRAME       2062 px
+      edge 2 ([2459, -845]..[-1179, -845] uv y [1, 1])  OFF-FRAME       3638 px  (top of the source image, full alpha)
+      edge 3 ([-1179, -845]..[-1051, 1213] uv y [1, 0])  OFF-FRAME       2062 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[1982, 342] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([1982, 342]..[-702, 342] uv y [1, 1])  LEAVES          2685 px  (top of the source image, full alpha)
+      edge 3 ([-702, 342]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]
+      edge 0 ([-348, 609]..[1628, 609] uv y [0, 0])  LEAVES          1975 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([1628, 609]..[1638, 315] uv y [0, 1])  OFF-FRAME        294 px
+      edge 2 ([1638, 315]..[-358, 315] uv y [1, 1])  LEAVES          1996 px  (top of the source image, full alpha)
+      edge 3 ([-358, 315]..[-348, 609] uv y [1, 0])  OFF-FRAME        294 px
+=== view low-sand     camera [0, 0.35, 26]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-1682, 1611]..[2962, 1611] uv y [0, 0])  OFF-FRAME       4643 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([2962, 1611]..[2830, -1011] uv y [0, 1])  OFF-FRAME       2626 px
+      edge 2 ([2830, -1011]..[-1550, -1011] uv y [1, 1])  OFF-FRAME       4381 px  (top of the source image, full alpha)
+      edge 3 ([-1550, -1011]..[-1682, 1611] uv y [1, 0])  OFF-FRAME       2626 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[2006, 453] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([2006, 453]..[-726, 453] uv y [1, 1])  LEAVES          2733 px  (top of the source image, full alpha)
+      edge 3 ([-726, 453]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]
+      edge 0 ([-721, 776]..[2001, 776] uv y [0, 0])  LEAVES          2721 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([2001, 776]..[1988, 372] uv y [0, 1])  OFF-FRAME        404 px
+      edge 2 ([1988, 372]..[-708, 372] uv y [1, 1])  LEAVES          2697 px  (top of the source image, full alpha)
+      edge 3 ([-708, 372]..[-721, 776] uv y [1, 0])  OFF-FRAME        404 px
+=== view corner-left  camera [-17, 1.3, 30]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-6615, 3885]..[1568, 1033] uv y [0, 0])  OFF-FRAME       8666 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([1568, 1033]..[1580, -460] uv y [0, 1])  OFF-FRAME       1493 px
+      edge 2 ([1580, -460]..[-7139, -4437] uv y [1, 1])  OFF-FRAME       9583 px  (top of the source image, full alpha)
+      edge 3 ([-7139, -4437]..[-6615, 3885] uv y [1, 0])  OFF-FRAME       8339 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[1097, 391] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([1097, 391]..[-3288, 406] uv y [1, 1])  LEAVES          4385 px  (top of the source image, full alpha)
+      edge 3 ([-3288, 406]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]  <== 1 EDGE(S) END IN FRAME
+      edge 0 ([-1732, 928]..[1226, 616] uv y [0, 0])  LEAVES          2974 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([1226, 616]..[1228, 351] uv y [0, 1])  ENDS IN FRAME    266 px
+        check the pixels: frame_line_audit.py --frames WIT-B-corner-left --expect WIT-B-corner-left:1226,616,1228,351
+      edge 2 ([1228, 351]..[-1744, 306] uv y [1, 1])  LEAVES          2972 px  (top of the source image, full alpha)
+      edge 3 ([-1744, 306]..[-1732, 928] uv y [1, 0])  OFF-FRAME        622 px
+=== view surface      camera [0, 5.6, 30]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-1422, 1459]..[2702, 1459] uv y [0, 0])  OFF-FRAME       4124 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([2702, 1459]..[2896, -1070] uv y [0, 1])  OFF-FRAME       2537 px
+      edge 2 ([2896, -1070]..[-1616, -1070] uv y [1, 1])  OFF-FRAME       4513 px  (top of the source image, full alpha)
+      edge 3 ([-1616, -1070]..[-1422, 1459] uv y [1, 0])  OFF-FRAME       2537 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[2002, 346] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([2002, 346]..[-722, 346] uv y [1, 1])  LEAVES          2724 px  (top of the source image, full alpha)
+      edge 3 ([-722, 346]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]
+      edge 0 ([-611, 746]..[1891, 746] uv y [0, 0])  LEAVES          2502 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([1891, 746]..[1908, 374] uv y [0, 1])  OFF-FRAME        372 px
+      edge 2 ([1908, 374]..[-628, 374] uv y [1, 1])  LEAVES          2535 px  (top of the source image, full alpha)
+      edge 3 ([-628, 374]..[-611, 746] uv y [1, 0])  OFF-FRAME        372 px
+=== view reef-wall    camera [6.5, 1.6, 20]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-426, 1121]..[11402, 5420] uv y [0, 0])  OFF-FRAME      12585 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([11402, 5420]..[13465, -7283] uv y [0, 1])  OFF-FRAME      12870 px
+      edge 2 ([13465, -7283]..[-452, -603] uv y [1, 1])  OFF-FRAME      15437 px  (top of the source image, full alpha)
+      edge 3 ([-452, -603]..[-426, 1121] uv y [1, 0])  OFF-FRAME       1724 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[4168, 394] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([4168, 394]..[115, 381] uv y [1, 1])  LEAVES          4053 px  (top of the source image, full alpha)
+      edge 3 ([115, 381]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]
+      edge 0 ([-33, 655]..[4014, 1122] uv y [0, 0])  LEAVES          4074 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([4014, 1122]..[4055, 282] uv y [0, 1])  OFF-FRAME        841 px
+      edge 2 ([4055, 282]..[-36, 339] uv y [1, 1])  LEAVES          4091 px  (top of the source image, full alpha)
+      edge 3 ([-36, 339]..[-33, 655] uv y [1, 0])  OFF-FRAME        317 px
+=== view tv-16x9      camera [0, 2.6, 46]  viewport 1280x800  ->  3 sheet-like objects
+  (unnamed)      ShaderMaterial {"width":240,"height": opacity 1     map=False fog=False world size [240, 140] at [0, 10, -48]
+      edge 0 ([-1084, 1228]..[2364, 1228] uv y [0, 0])  OFF-FRAME       3447 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([2364, 1228]..[2503, -876] uv y [0, 1])  OFF-FRAME       2108 px
+      edge 2 ([2503, -876]..[-1223, -876] uv y [1, 1])  OFF-FRAME       3726 px  (top of the source image, full alpha)
+      edge 3 ([-1223, -876]..[-1084, 1228] uv y [1, 0])  OFF-FRAME       2108 px
+  (unnamed)      MeshStandardMaterial {"width":2400,"height" opacity 1     map=True  fog=True  world size [2400, 2400] at [0, -8, 0]
+      edge 0 (None..None uv y [0, 0])  BEHIND CAMERA      0 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 (None..[1985, 339] uv y [0, 1])  BEHIND CAMERA      0 px
+      edge 2 ([1985, 339]..[-705, 339] uv y [1, 1])  LEAVES          2689 px  (top of the source image, full alpha)
+      edge 3 ([-705, 339]..None uv y [1, 0])  BEHIND CAMERA      0 px
+  (unnamed)      MeshBasicMaterial {"width":120,"height": opacity 0.12  map=True  fog=True  world size [120, 17.81] at [0, -5.4, -36]
+      edge 0 ([-371, 613]..[1651, 613] uv y [0, 0])  LEAVES          2022 px  (alpha-faded end, uv.y<=0.22: painted to nothing)
+      edge 1 ([1651, 613]..[1663, 312] uv y [0, 1])  OFF-FRAME        301 px
+      edge 2 ([1663, 312]..[-383, 312] uv y [1, 1])  LEAVES          2045 px  (top of the source image, full alpha)
+      edge 3 ([-383, 312]..[-371, 613] uv y [1, 0])  OFF-FRAME        301 px
+
+SCENE-TRUTH ROLL-UP: 1 sheet(s) have an edge that ends inside the frame (6 view(s) traced). Report only: an edge ending in frame is a fault only if the eye says it reads as a plane edge.

@@ -1097,3 +1097,61 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   Nothing painted, promoted or deployed; no gate moved.
   NEXT: the human word on V-65 (A paint the skin + film one pale fish / B wait on V-64 / C record and stop);
   V-64 (A/B/C) is still the other open art word.
+
+- [x][~A-opencode] **LINE-FREE LAW INSTRUMENTED: the frame cannot be judged by counts (fixtures `line_audit_anchors_v1.json`)**
+  The two structural laws (no decorative plane edge ending in frame; far sand dissolves without a horizon seam) had
+  no re-runnable instrument - only a 2026-11-18 verdict read off a still. Built `pilot/frame_line_audit.py` plus
+  calibration frames from `pilot/line_audit_controls.py`. Six detector faults, every one caught only by a control:
+  mod-360 tangent compare (blind, printed CLEAR); path length instead of chord; tangent walk doubling back at an end
+  cap; the same walk shredding a planted 340 px line into 40-70 px fragments; one histogram scan reused for both
+  window ends, so the bow test never fired and the probe reported 2,155 "straight lines" a frame; and a re-probe that
+  sampled only its own span, so a 453 px diagonal vanished above the fragment size. Two controls were my drawing
+  faults and stayed: a symmetric bump is not an edge (now a monotone alpha step) and a hairline is not a seam
+  (rejected at sharpness 1 against a bar of 4, correctly), so a planted 14-luma level step is the seam control.
+  `SELFTEST PASS (7 of 7 control edges detected)`: 440 px line -> 443, 299 px line with a 26 px hole -> one 302 px
+  run, 100 px box -> 103, crossed 453 px diagonal -> 93% in two runs, planted line -> found, level step -> 77%
+  covered. THE DECISIVE NUMBER: witness frames carry 252-742 straight runs >= 90 px (210-618 in frame) and 569-768
+  sharp row steps from ~12,000 candidates; planting three edges moved 252 -> 263. The counts are reef background, so
+  per the FISH-ART-10 E1 ruling this probe is REPORT-ONLY, never a fleet gate. The two strongest candidates, read by
+  eye: a fish-shadow boundary (`WIT-B-wide`, 409 px at -4.2 deg) and the moorish idol's own body contour
+  (`WIT-B-low-sand`, 473 px at +8.3 deg) - both content, both bowing at the 3.0 px ceiling where drawn edges bow
+  2.0. No plane edge ending in frame found: no card, no VERIFY, no gate, no art change; nothing shipped moved and
+  the television stays v0.25.47. Evidence crops tracked at `pilot/fixtures/cand-{wide,lowsand}.png`.
+  NEXT: no word owed - build the side-of-line texture comparison (luma delta, chroma delta, local sigma ratio) that
+  the two anchors say is the missing discriminator, validated by `.venv/bin/python tools/webgl/pilot/line_audit_controls.py && python3 tools/webgl/pilot/frame_line_audit.py --selftest` staying green with the anchors added; still report-only.
+  ANNOTATED SAME ROUND: executed, and it FAILED to discriminate (fish anchor -6.3 luma against a plain reef row's
+  -4.3, and its sigma ratio 1.18 where background reef rows reach 1.08) - the pixel route was the wrong question, so
+  see the scene-truth row below.
+
+- [x][~A-opencode] **SCENE-TRUTH PLANE-EDGE TRACE FOUND A BREAK THE PIXEL PROBE MISSES CLEANLY (hub V-68)**
+  The law is about DECORATIVE PLANES, so stop guessing from pixels and ask the render. Built
+  `pilot/plane_edge_trace.py`: it reads the sheet objects out of the live scene and projects their edges with the
+  scene's own camera, per witness view from the manifest. Measured: the tank holds exactly three flat sheets (240x140
+  backdrop, 2400x2400 sand, one translucent 120x17.81 layer), and neither the backdrop nor the sand ever puts an edge
+  in frame. The third, `bg_reef.png` at 0.12 opacity (`water.js:204`), throws a 266 px side edge into `corner-left` at
+  x 1227 with BOTH ends inside the picture - the forbidden case, invisible to every prior check because it needs an
+  off-axis camera. Invisible today, measured: hiding the sheet moves that edge 0.34 luma, against 8.3 luma of
+  ordinary content in the same band, and the line probe reports 0 of 1 there. It stays invisible only while the layer
+  stays faint, because its source art is solid to its border (right column alpha 201 of 255, top row faded to 0). The
+  rule is already in the file at `water.js:205` ("no plane edge inside it"), written for the disabled sibling layer
+  whose call really does pass 140, and never re-checked against the layer that shipped. Remedy measured as a
+  live-page experiment with no file edited: widened to 140x20.78 the edge lands at x 1327, off frame, 0 sheet edges
+  end in frame in all six views, and the cost is 0.44 luma mean / 7.6 p99 / 7.9% of pixels moved. Three instrument
+  faults of my own, caught only by their controls: `cam.viewport` is {0,0,0,0} unless the app sets one, so reading it
+  as the frame size made all twelve edges "LEAVES 0 px" (a clean acquit from a dead probe); uv was paired by vertex
+  index, wrong for PlaneGeometry's order; and the width A/B leaked the widened scale into the next view, so its
+  "shipped" tile was really the widened one - it reloads per view now. Also measured for the record: `pauseAll` is
+  sound (two grabs in a row differ 0.000 luma; without it 14.1% of pixels move), and fish are placed per session, so
+  a same-camera re-capture differs from an older witness frame by 17.6 luma mean while the sky agrees to 0.05 - which
+  is why the first evidence panel had to be rebuilt from one frozen session.
+  NEXT: the human word on V-68 (A widen 120 -> 140 and re-witness / B keep the width and keep the trace report-only /
+  C record). The round does not stop on it: the seam hunt continues with
+  `python3 tools/webgl/pilot/frame_line_audit.py --json`, putting the rows sharper than each frame's own p90 under the
+  eye, since that is the horizon-seam law's target.
+  ANNOTATED SAME ROUND - seam hunt EXECUTED, nothing to fix: the four strongest band steps (by width x sharpness) went
+  under the eye and all four are content - two the achilles tang's own body contour (WIT-B-low-sand y 503 and y 795),
+  two rock or fish shadow edges on sand. The junction the horizon law is about is a full-width feature, so it was
+  measured directly rather than through the band probe: smoothed full-width row profiles step at most 1.87 luma per
+  row (0.87 - 1.23 in the other five views, median row 0.16 - 0.23), which is a dissolve, not a seam. Machine output
+  now carries its own population (`n_steps_raw`, `sharp_p50/p90/max`) so a step count cannot be read as a verdict:
+  witness frames run 559 - 768 steps past the 4x threshold from ~12,000 tested rows, median candidate 1.9x.

@@ -8720,3 +8720,151 @@ from a witness manifest before this fix is trustworthy on that field.
 
 No shipped byte, provenance, manifest or gate changed in this round. Frames and reports:
 `tools/webgl/shots/V66/`.
+
+## 2026-12-05 — The "line-free frame" law had no instrument; building one found that the frame cannot be judged by counts [A]
+
+**What was missing.** Two quality-loop laws are structural: *no decorative plane edge may end inside the frame*,
+and *far sand dissolves without a horizon seam*. Both sit on the witness list as "line-free frame", and the only
+support in the record was a 2026-11-18 verdict read off a still (`0 clipped px, shadows 9.5% depth, line-free
+frame`). The other "line-free" in the log is the anthias fish-surface seam detector on 24 swim cells, a different
+thing entirely. So the laws were true because somebody looked. That is the same gap the same week's witness pass
+found on the other side of the reef (nothing measured apparent density either), so I built the missing instrument:
+`pilot/frame_line_audit.py` with its calibration frames from `pilot/line_audit_controls.py`.
+
+**Six detector faults, every one caught only by a control, none by inspection.** The instrument went through real
+rewrites because each version printed a confident answer and was wrong:
+
+1. comparing edge tangents **mod 360 instead of mod 180** (a tangent is a direction, its two sides are 180 deg
+   apart) made the first version blind to every line in the tank, and it still printed `CLEAR`;
+2. measuring a run by **path length rather than its chord** reported a 27 px sand-dimple contour as a "207 px
+   straight line";
+3. **walking along the tangent** doubled back at a line's end cap, so a perfect 440 px drawn line read as 389 px
+   of path over a 389 px chord with the walk retracing itself;
+4. the tangent walk then **shredded a planted 340 px line into 40-70 px fragments**, hopping between the two
+   boundary rows of a thin edge and starving on the visited mask - the reason the probe ray-probes a fixed
+   direction instead of following an edge;
+5. one **min/max histogram scan reused for both ends** of the sliding window made `maxOff()` return the minimum,
+   so the bow test never fired: 2,155 "straight lines" per frame, every gentle reef arc included, while the planted
+   edges fell below the report cap;
+6. the **re-probe pass re-sampled only the window it already had**, so it could recover a bow but never a length:
+   the 453 px synthetic diagonal survived only because the merge step stitched 60-85 px fragments, and vanished
+   completely once `--min-len` rose above the fragment size. It now extends past both ends and grows to the truth.
+
+**Two of the controls were wrong, not the detector, and both stayed.** The "soft plane edge" was drawn as a
+symmetric bump (0.28/0.55/0.28 of white) whose centre row has a vertical gradient of 2 luma, i.e. no edge at all;
+it is now a monotone alpha step, which is what a half-covered plane edge actually produces. The "faint seam" is a
+*hairline*, and a hairline is not a seam: a seam changes level once and stays, while a hairline's own return path
+makes the neighbouring rows loud - the step test rejects it at sharpness 1 against a bar of 4, correctly, so the
+hairline is evidence only and a planted level step (14 luma across 69% of the frame) is the control.
+
+**Calibration, measured.** `--selftest` checks the probe against the geometry the control file drew: 440 px line
+found as 443 px, a 299 px line with a deliberate 26 px hole found as one 302 px run, a 100 px box edge found as
+103 px, a 453 px diagonal crossed at its middle found as 93% of itself in two runs, the 340 px planted line found,
+and the 14 luma level step found with 77% of its length covered. `SELFTEST PASS (7 of 7 control edges detected)`.
+Known limits, stated instead of hidden: reported lengths can *exceed* the drawn edge when the frame's own texture
+is collinear (the two planted edges read as 530 px and 720 px runs), a crossing splits a line, and a 12-luma
+hairline is below the ridge floor at the default gradient threshold.
+
+**The number that decides how this may be used.** Run on the six witness frames, the probe finds **252 to 742
+straight runs of at least 90 px** per frame (210 to 618 of them ending inside the frame) and **569 to 768 sharp
+row steps** out of roughly 12,000 candidate rows. Planting three hard edges into a copy of one of those frames
+moved the line count from 252 to 263 and the step count not at all. The counts are therefore the reef's own
+content, not a verdict - exactly the FISH-ART-10 E1 situation, where 15 of 21 probe "fails" were faults of the
+probe. No threshold turns these counts into a law, so the instrument's output is a ranked candidate list and a
+verdict requires labelled anchors.
+
+**The anchors, read by eye (this is the human-verified part, recorded as
+`pilot/fixtures/line_audit_anchors_v1.json` with the crop panels tracked beside it).** The two strongest
+candidates in the fleet, ranked by length x gradient, are the 409 px run at -4.2 deg in `WIT-B-wide` and the
+473 px run at +8.3 deg in `WIT-B-low-sand`. Looking at them: the first is a **fish shadow's lower boundary** on
+open sand, the second is **the moorish idol's own belly and fin contour**. Neither is a decorative plane edge -
+a shadow leaves the same sand, texture and grain, on both sides, and a fish silhouette is allowed to be long and
+bright. Both also measure `bows 3.0 px`, pinned against the ceiling the detector allows, where straight edges
+drawn into the controls bow 2.0 px.
+
+**Decision, and what would reverse it.** No plane edge ending inside the frame was found: **no card, no VERIFY
+item, no gate, no art change** - the laws held, and they are now instrumented. What would reverse that is the
+feature the anchors say is missing: comparing the *texture on the two sides* of a candidate line (luma delta,
+chroma delta, local sigma ratio), because that is what separates a shadow from a sheet edge where gradient and
+length do not. Until that exists and is validated against these two anchors, this probe reports; it does not
+convict. Nothing shipped changed: no art, provenance, manifest, gate or byte; the television stays on v0.25.47.
+
+## 2026-12-05 — The side-of-line texture idea was measured and failed; asking the render instead found a real break (hub V-68) [A]
+
+**The plan this round replaced.** The anchors file named the next instrument: compare the texture on the two sides
+of a candidate line, because a shadow leaves the same grain and hue on both sides where a sheet edge changes them.
+Built as a scratch probe (`tmp/probe_side_texture.py`, 6 px patches at offsets 3..8 px either side of the ridge,
+mean luma, mean sigma, mean R−G and R−B) and run against the two human-verified anchors and controls. **It does not
+separate them.** The fish-contour anchor reads a −6.3 luma side-to-side difference, where a plain reef row with no
+edge at all reads −4.3; its hue difference (−1.4 R−G) is smaller than the same reef row's (−5.5 R−B). Reported sigma
+ratios: fish 1.18, shadow 1.39, planted hairline 1.92, planted level step 1.44, and background reef 1.08. Nothing in
+that table tells you which lines are decorative sheets, and the reason is structural — a straight **chord** was
+sampled across edges that curve, so the two side bands straddle the true boundary and mix. Per the correction-loop
+cap (two materially different failures, then stop) I did not tune the thresholds and reach for a third variant.
+
+**Why the pixel route was the wrong question at all.** The law is about DECORATIVE PLANES, and the studio knows
+which objects those are. `pilot/plane_edge_trace.py` reads them out of the live scene and projects their edges with
+the scene's own camera, per witness view from the manifest — geometry, not heuristics. Measured: the tank holds
+**exactly three flat sheets** (the 240 x 140 painted backdrop, the 2400 x 2400 sand, and one translucent 120 x 17.81
+layer) plus one thin speck field. The backdrop and the sand are wider than any camera sees: 0 edges inside the frame
+across the six views.
+
+**The break, measured.** `tools/webgl/water.js:204` places `bg_reef.png` as a 120-wide sheet, 36 units behind the
+tank, at 0.12 opacity. In the `corner-left` view its right side edge projects to a 266 px run from (1228,351) to
+(1226,616) — **both ends inside the picture**, the exact case the rule forbids. In the other five views it clears,
+which is why nobody had seen it: the fault needs an off-axis camera. It is invisible today: hiding the sheet (same
+frozen frame, byte-identical grabs) moves the picture 0.50 luma on average over 12.3% of the frame, and across its
+own side edge **0.34 luma**, against 8.3 luma of ordinary content elsewhere in the same band. The pixel probe reports
+0 of 1 there: it misses a real plane edge entirely, in both sessions' frames.
+Two facts keep this from being a non-issue. The layer's source art is solid to its border (right-hand column alpha
+201 of 255, versus a top row faded to 0), so the geometry edge is real and only the low production opacity hides it.
+And the rule is already in the file: line 205 reads "140 wide: the plane's side edges must leave the frame (no plane
+edge inside it)" — written for the *sibling* layer (the disabled `mid_reef`, whose call really does pass 140), and
+never re-checked against the one that shipped. I mis-read that comment as applying to `bg_reef` on first pass and
+corrected the card text against the bytes before shipping it.
+
+**The remedy, as an experiment.** Widening that one layer to 140 x 20.78 in the live page (no file edited) puts its
+side edge at x=1327, outside the frame, and the trace then reports **0 sheet edges ending inside the frame in all six
+views**. Measured cost of the change: 0.44 luma mean, 7.6 at the 99th percentile, 7.9% of pixels moving more than 2
+luma in `corner-left` (0.31 / 6.3 / 5.8% in `wide`) — the far reef simply sits 17% wider. Raised as **V-68**: A widen
+and re-witness, B keep the width with the trace as a report-only check, C record only. No file was edited to test
+any of this.
+
+**Two instrument faults of my own, both caught by controls rather than by reading the code.** `plane_edge_trace.py`
+first read `cam.viewport` for the frame size; that is `{0,0,0,0}` unless the app sets one, so every projected corner
+collapsed onto the origin and all twelve edges classified as "LEAVES 0 px" — a clean-looking acquit from a dead
+instrument, exactly the failure mode this repo has been bitten by. It now takes the frame size from the manifest.
+It also paired corner *k* with vertex *k* to read uv, which is wrong for PlaneGeometry's vertex order and made the
+alpha-fade annotations unreliable; uv is now looked up by nearest vertex. In the width A/B, the first version
+restored scales between views, and leaked the widened scale into the second view, so its "shipped" tile was really
+the widened one — it now reloads the page per view. Related checks worth keeping on the record: `pauseAll` is
+sound (two consecutive grabs after it differ by 0.000 luma; without it, 14.1% of pixels move), and the fish are
+positioned per session, so a re-capture of the same camera differs from an older witness frame by 17.6 luma mean
+with the sky agreeing to 0.05 — which is why the first evidence panel had to be rebuilt from one frozen session.
+
+Nothing shipped changed: no art, provenance, manifest, gate or byte, no suite stage, and the television stays on
+v0.25.47. The trace and the line audit stay report-only. Frames and logs: `tools/webgl/shots/V68/`,
+`tmp/logs/plane_trace-20261205.log`, `tmp/logs/plane_trace-140-experiment.log`.
+
+## 2026-12-05 — The seam hunt ran and found nothing: the two structural laws now have measured numbers [A]
+
+With five verdicts waiting on the human word, the round opened the witness pass instead of idling, and pointed the
+new instruments at the second structural law: far sand dissolves without a horizon seam. Two ways of looking.
+
+**By eye.** The four strongest horizontal steps in the witness frames, ranked by band width times sharpness, were
+cropped and labelled and read: `WIT-B-low-sand` y=503 x1194..1242 (+69.1 luma, 78.9x) and y=795 x126..222 (+52.4
+luma, 53.3x) are the achilles tang's own body contour and a rock shadow; `WIT-B-tv-16x9` y=660 x678..902 (+22.4 luma,
+22.7x, 18% of the width) is the far edge of a shadow over open sand; `WIT-B-corner-left` y=629 (+71.7 luma, 39.8x)
+is content too. No seam, no plane edge, nothing to file.
+
+**By profile.** A seam is a full-width feature, so it does not need the band probe at all. Smoothing the mean luma of
+each row across the middle 60% of the width and taking the worst row-to-row step: `reef-wall` 1.87 luma, `wide` 0.93,
+`surface` 1.23, `low-sand` 1.03, `tv-16x9` 0.87, `corner-left` 0.79 — against a median row of 0.16–0.23. The sand
+dissolves; the fog-and-`uMid` law holds under measurement for the first time.
+
+**And the probe learned to report its own noise floor.** The `--json` summary whitelisted its fields, so a machine
+reader saw "593 steps" with no way to know ~12,000 rows were tested. It now carries `n_steps_raw` and the frame's own
+sharpness percentiles: witness frames give 559–768 candidates past the 4x threshold, median 1.9x, p90 4.6–5.0x, max
+34.9–78.9x. A count without its distribution is the thing that fooled this probe on its first run, so the
+distribution now ships with the count. Both audits stay report-only; nothing was edited, promoted, wired or deployed,
+and the television keeps v0.25.47. `check_all: PASS (60 pass, 0 fail, 0 n/a)` at 16:51 with this round's scripts in.

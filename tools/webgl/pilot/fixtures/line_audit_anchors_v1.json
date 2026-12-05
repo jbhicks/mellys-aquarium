@@ -1,0 +1,54 @@
+{
+  "_comment": "Human-verified anchors for pilot/frame_line_audit.py, recorded 2026-12-05 by the orchestrator's own eye (crops in tools/webgl/shots/LINEAUDIT/, viewable on the review hub). WHY THIS FILE EXISTS: the audit's raw counts cannot convict anything - every witness frame yields 252-742 straight runs over 90 px (210-618 ending inside the frame) and 569-768 sharp row steps out of about 12,000 candidates, so the reef's own content is the whole population. Per the FISH-ART-10 E1 ruling (a single-calibrated pixel heuristic is not a fleet gate: 15 of 21 'fails' were the probe) a verdict needs labelled anchors first, and these are the first two. Each entry says what the EYE saw, which is the ground truth, beside what the probe measured, so a future change to the probe can be checked against the labels rather than against a threshold somebody liked.",
+  "frames": {
+    "WIT-B-wide": "1280x800, pilot/witness_pass.py view 'wide', tag B",
+    "WIT-B-low-sand": "1280x800, pilot/witness_pass.py view 'low-sand', tag B"
+  },
+  "_evidence": "the two crop panels the verdicts below were read from are TRACKED here beside this file, because a verdict that rests on an image must stay readable: pilot/fixtures/cand-wide.png sha256 018f5c20a22fd3d8, pilot/fixtures/cand-lowsand.png sha256 6f66d923a25b3cbc (full digests: sha256sum those paths). Hub-served copies live at shots/LINEAUDIT/.",
+  "anchors": [
+    {
+      "id": "LINEANCHOR-1",
+      "frame": "WIT-B-wide",
+      "shot": "tools/webgl/shots/WIT-B-wide.png",
+      "crop": "tools/webgl/shots/LINEAUDIT/cand-wide.png",
+      "candidate": {
+        "kind": "line",
+        "a": [427, 674],
+        "b": [19, 701],
+        "len_px": 409,
+        "angle_deg": -4.2,
+        "sagitta_px": 3.0,
+        "max_grad": 202,
+        "why_flagged": "strongest in-frame straight run in this frame, length x gradient"
+      },
+      "eye_verdict": "NOT A FAULT",
+      "what_it_is": "the lower boundary of a fish shadow on the open sand, plus the shadow's own dark ellipse",
+      "why_it_is_not_the_forbidden_thing": "the law forbids a DECORATIVE PLANE EDGE, the visible boundary of a flat sheet, ending inside the frame. Here both sides of the line are the same sand with the same texture and grain; only the light level differs. Shadows are on the witness list as a requirement (about 9.5% depth), so a shadow boundary is the look working, not the look failing."
+    },
+    {
+      "id": "LINEANCHOR-2",
+      "frame": "WIT-B-low-sand",
+      "shot": "tools/webgl/shots/WIT-B-low-sand.png",
+      "crop": "tools/webgl/shots/LINEAUDIT/cand-lowsand.png",
+      "candidate": {
+        "kind": "line",
+        "a": [347, 711],
+        "b": [815, 780],
+        "len_px": 473,
+        "angle_deg": 8.3,
+        "sagitta_px": 3.0,
+        "max_grad": 173,
+        "why_flagged": "strongest in-frame straight run in this frame, length x gradient"
+      },
+      "eye_verdict": "NOT A FAULT",
+      "what_it_is": "the moorish idol's own belly and fin contour crossing the lower part of the frame",
+      "why_it_is_not_the_forbidden_thing": "it is the silhouette of a solid animal, which is allowed to be long, bright and near-straight; it is not the edge of a decorative sheet."
+    }
+  ],
+  "measured_separation_still_needed": {
+    "statement": "both anchors bow by exactly the 3.0 px ceiling the detector tolerates, while straight edges drawn into the control frames bow 2.0 px (443 px run) and 3.0 px at their longest; ridge gradient alone does not separate them (202 and 173 against 454 for a planted opaque line, but 118-145 for ordinary reef texture). The feature that does describe the difference, and is not yet implemented, is the texture on the two sides of the line: a shadow leaves the same grain and hue on both sides, a plane edge changes them.",
+    "next_instrument": "side-of-line comparison in frame_line_audit.py (sample patches at +-4 px along the ridge normal: luma delta, chroma delta, local sigma ratio), validated against these two anchors plus the planted controls, before any fleet-wide verdict is taken from it."
+  },
+  "verdict_this_round": "no decorative plane edge ending inside the frame was found in the six witness frames; no card, no gate, no art change. The laws held, and now they have a re-runnable instrument with named anchors for the first time.",
+  "reproduce": "python3 tools/webgl/pilot/line_audit_controls.py && python3 tools/webgl/pilot/frame_line_audit.py --selftest && python3 tools/webgl/pilot/frame_line_audit.py --json"
+}
