@@ -1151,3 +1151,11 @@ across two physical lines, which no markdown table renders. Folded; the table no
 continuations. Two of my own edits caused worse before that: real newlines inside a table row, then a blunt
 repair that swallowed rows 42/44/49 — caught only by diffing the row set against HEAD. Check the structure,
 not just the words, after writing to a table.
+
+**Third unimplemented signed leg: VERIFY-53's anchor.** V-58 froze the eye threshold "until the V-53 anchors
+land", but the one anchor that verdict recorded existed only as a sentence in `APPROVALS.md` — nothing could
+check against it. Now it is `pilot/eye_anchors_human_verified.json`, re-derivable from the strip by
+`pilot/eye_anchor_record_check.py`. Worth the board space because of the trap: the probe prints the pupil in
+6x cell-relative space, and the obvious division puts it at native (52, 36) — luma 143, the wrong cell. The
+real anchor is (492, 36) at luma 3.3, the cell minimum. Clean passes, three planted fakes caught. Not wired
+into `check_all`; a record is not a gate until the human says so.

@@ -8287,3 +8287,26 @@ probe 15/15, anatomy 12/12.
   stray continuation lines and the same 70 rows. Two self-inflicted wounds on the way are on the record too:
   an edit that put real newlines inside a table row, and a "repair" that then swallowed three unrelated rows —
   caught only by diffing the row set against HEAD, which is now the check the script runs.
+
+## 2026-12-04 — the third signed leg found unimplemented: VERIFY-53's recorded anchor existed only as prose [A]
+
+- **Why it matters more than the other two.** The E1 ruling makes human-verified anchors the precondition for
+  any fleet-wide verdict out of a pixel probe, and V-58 held the eye threshold frozen "until the V-53 anchors
+  land". But the one anchor that verdict recorded — the yellow tang — existed only as a sentence in
+  `docs/APPROVALS.md`. Nothing could check against it, so the condition the fleet is waiting on could not be
+  shown to be met.
+- **The record.** `pilot/eye_anchors_human_verified.json`: the sheet, the adjudicated cell, both coordinate
+  spaces, the measured fields, and the human words it rests on. It states plainly that the other three pale
+  fish are NOT anchors, because the verdict says so.
+- **The trap I fell into and out of.** The probe prints the pupil at (313, 214) in 6x, cell-relative space.
+  Dividing by 6 gives (52, 36) — a bright flank, luma 143, three cells from the eye. The correct native point is
+  **(492, 36)**, luma **3.3**, which is the darkest pixel of the head-on cell. Two measurements say so: the
+  cell minimum, and `pos_y_over_content` 0.467 equalling (35.67 − 3) / 70. Attested the wrong pixel and nobody
+  would have known, so the mapping is now written in the file and enforced in code.
+- **Declared limits.** Disc and ring lumas live in the 6x resample: an r=4 disc there is 0.67 native pixels, so
+  native rounding gives 58.6 where the resample says 45.6. Not an error to fix — it is the same fact row 69 is
+  about, that the pupil is sub-pixel in the sheet that ships. The checker refuses to assert those fields.
+- **Instrument discipline.** `pilot/eye_anchor_record_check.py` (report-only) re-derives the checkable fields
+  from the bytes, and was planted with three fakes — wrong xy, stale luma, wrong cell minimum — all caught,
+  clean record passes. It is not wired into `check_all`, and nothing gates on the JSON: making an anchor
+  record a gate input is a separate word.

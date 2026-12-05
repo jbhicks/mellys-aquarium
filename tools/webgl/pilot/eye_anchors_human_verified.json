@@ -1,0 +1,32 @@
+{
+  "_about": "Human-verified eye anchors for the head-on fleet sheets. The E1 ruling (FISH-ART-10) forbids a fleet-wide verdict from a pixel-heuristic detector until such anchors exist, and VERIFY-53 (signed 2026-12-04) recorded exactly one: the yellow tang. Before this file, that word existed only as prose in docs/APPROVALS.md row 68, so nothing could check against it.",
+  "_spaces": "Two coordinate spaces are recorded because they are not the same, and confusing them puts the anchor on the wrong cell of the strip. native_sheet_xy is a pixel of images/fish/turn2_<species>_r.png. probe_upscaled_cell_xy is what eye_readability_probe.json prints: the adjudicated CELL, upscaled by 'upscale'. To go from the probe number to the sheet: cell_x = round(probe_x / upscale); sheet_x = cell_index * round(sheet_width / cells) + cell_x; sheet_y = round(probe_y / upscale). Verified 2026-12-04: (313, 214) -> (492, 36), luma 3.3, the darkest pixel in cell 4.",
+  "_read_by": "Nothing gates on this yet. It is a record, report-only, re-checkable with pilot/eye_anchor_record_check.py. Adding it as a gate input is a separate word.",
+  "_limits": "Which of these numbers a checker may re-derive from the shipped sheet, and which it may not. NATIVE and therefore checkable: sheet size, the xy mapping between the two spaces above, whether the anchor pixel is opaque, the luma AT the anchor, and the minimum luma of the head-on cell. UPSCALED and NOT reproducible from native pixels: disc_luma_mean_r4, ring_luma_mean and their ratio - the probe measures them on a 6x resample, and an r=4 disc there is 0.67 native px, so rounding gives 58.6 where the resample gives 45.6. That gap is the measurement, not an error: a pupil this small is sub-pixel in the sheet that ships, which is the finding VERIFY-60 is about.",
+  "anchors": {
+    "yellow_tang": {
+      "sheet": "images/fish/turn2_yellow_tang_r.png",
+      "sheet_wh": [550, 78],
+      "cells": 5,
+      "cell": 4,
+      "upscale": 6,
+      "probe_upscaled_cell_xy": [313, 214],
+      "native_sheet_xy": [492, 36],
+      "measured": {
+        "native_luma_at_anchor": 3.3,
+        "cell_min_luma": 3.3,
+        "disc_luma_mean_r4": 45.6,
+        "ring_luma_mean": 117.2,
+        "head_mean_luma": 150.7,
+        "ring_over_disc": 2.569
+      },
+      "provenance": {
+        "verdict": "VERIFY-53, signed 2026-12-04 (queue walk)",
+        "human words": "the yellow tang is correctly targeted with a real eye",
+        "what that confirms": "the published target is the eye, so its coordinate is accepted as the anchor; the anchor was NOT re-derived by an agent",
+        "corroboration_measured": "the point is the darkest pixel of the head-on cell (3.3 against a head mean of 150.7), and its ring steps 2.57x over it - consistent with an eye, not with a fin or a bar"
+      },
+      "not_attested": "The other three pale fish from that verdict are explicitly NOT anchors: the verdict says convict tang and humuhumu lose the eye to a crossing stripe and the sergeant model may itself be bad, so there is nothing human-verified to record for them."
+    }
+  }
+}
