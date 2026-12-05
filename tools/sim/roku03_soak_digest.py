@@ -32,6 +32,12 @@ FPS_RE = re.compile(r"fps=([\d.]+)")
 PHASE_RE = re.compile(r"phase=(\w+)")
 AVAIL_RE = re.compile(r"availKiB=(\d+)")
 ART_RE = re.compile(r"artTotalKiB=(\d+)")
+# `artTotalKiB` is skins + textures + jellybook + objects + fish + visitor bytes (diagnostics.brs), i.e. ALL
+# decoded art. The retire trigger is a different, smaller quantity - `fishArtBytes`, reported as
+# `fishArtKiB=NNNN peakKiB=NNNN`. Comparing the superset against the trigger calls a healthy soak a budget
+# breach, which this digest did to itself on 2026-12-05: 48,148 KiB "over budget" where the fleet actually sat
+# 623 KiB UNDER the trigger. So the trigger math reads fishArtKiB, and artTotalKiB is reported for what it is.
+FISH_ART_RE = re.compile(r"fishArtKiB=(\d+) peakKiB=(\d+)")
 GC_RE = re.compile(r"gcCount=(\d+)")
 RETIRE_RE = re.compile(r"retiring (\w+)")
 ERR_RE = re.compile(r"error|exception|panic", re.I)
@@ -43,6 +49,7 @@ def digest(text):
     lines = text.splitlines()
     stats = [l for l in lines if "STATS[" in l]
     fps, ts, phases, avail, art, gc, meml = [], [], {}, [], [], [], {}
+    fish_art, art_peak = [], []
     live = replay = 0
     for s in stats:
         m = STATS_RE.search(s)
@@ -60,6 +67,10 @@ def digest(text):
             mm = rx.search(s)
             if mm:
                 acc[mm.group(1)] = acc.get(mm.group(1), 0) + 1
+        fm = FISH_ART_RE.search(s)
+        if fm:
+            fish_art.append(int(fm.group(1)))
+            art_peak.append(int(fm.group(2)))
     evicts = [RETIRE_RE.search(l).group(1) for l in lines if RETIRE_RE.search(l)]
     gaps = [l for l in lines if "GAP" in l or "DISCONNECT" in l]
     errs = [l for l in lines if ERR_RE.search(l) and "over budget" not in l]
@@ -72,7 +83,11 @@ def digest(text):
         "phases": phases, "memlevels": meml,
         "avail_floor_kib": min(avail) if avail else None,
         "art_max_kib": max(art) if art else None,
-        "over_max_kib": (max(art) - BUDGET_KIB) if art else None,
+        # the budget figure is the FISH art number, because that is what the channel's retire trigger compares.
+        "fish_max_kib": max(fish_art) if fish_art else None,
+        "fish_headroom_kib": (BUDGET_KIB - max(fish_art)) if fish_art else None,
+        "art_peak_max_kib": max(art_peak) if art_peak else None,
+        "over_max_kib": (max(fish_art) - BUDGET_KIB) if fish_art else None,
         "gc_delta": (max(gc) - min(gc)) if gc else 0,
         "evictions": len(evicts), "evict_species": len(set(evicts)),
         "gaps": len(gaps), "errors": len(errs),
@@ -91,8 +106,10 @@ def render(d):
         "device uptime span: t=%s..%s s (%s s)" % (n(d["t_min"]), n(d["t_max"]), d["span_s"]),
         "fps min/med/max: %s / %s / %s" % (n(d["fps_min"]), n(d["fps_med"]), n(d["fps_max"])),
         "phases: %s   memLevel: %s" % (d["phases"], d["memlevels"]),
-        "availKiB floor: %s   artTotalKiB max: %s (over budget %s KiB)   GC delta: %d"
-        % (n(d["avail_floor_kib"]), n(d["art_max_kib"]), n(d["over_max_kib"]), d["gc_delta"]),
+        "availKiB floor: %s   all decoded art (artTotalKiB) max: %s   GC delta: %d"
+        % (n(d["avail_floor_kib"]), n(d["art_max_kib"]), d["gc_delta"]),
+        "fish art (the retire trigger): fishArtKiB max %s of %s KiB, margin %s KiB (negative = over); build peak max %s"
+        % (n(d["fish_max_kib"]), BUDGET_KIB, n(d["fish_headroom_kib"]), n(d["art_peak_max_kib"])),
         "evictions: %d events across %d distinct species" % (d["evictions"], d["evict_species"]),
         "error lines: %d" % d["errors"],
     ]
@@ -103,9 +120,9 @@ SAMPLE = (
     "2026-01-01 00:00:00 SOAK START pid=1 target=x\n"
     "2026-01-01 00:00:01 CONNECTED (backlog will replay)\n"
     "2026-01-01 00:00:02 STATS[LIVE ] t=100s [aquarium] stats t=100s fps=35.0 "
-    "phase=night artTotalKiB=50000 availKiB=443000 memLevel=normal gcCount=10\n"
+    "phase=night artTotalKiB=50000 fishArtKiB=39000 peakKiB=40000 availKiB=443000 memLevel=normal gcCount=10\n"
     "2026-01-01 00:00:03 STATS[LIVE ] t=160s [aquarium] stats t=160s fps=40.0 "
-    "phase=night artTotalKiB=52000 availKiB=442000 memLevel=normal gcCount=15\n"
+    "phase=night artTotalKiB=52000 fishArtKiB=42000 peakKiB=43000 availKiB=442000 memLevel=normal gcCount=15\n"
     "2026-01-01 00:00:04 BOOT  [aquarium] fish art: over budget  50163KiB, retiring spotfin\n"
     "2026-01-01 00:00:05 BOOT  [aquarium] fish art: over budget  48000KiB, retiring parrotfish\n"
 )
@@ -119,9 +136,18 @@ def selftest():
         ("gaps=0", d["gaps"] == 0),
         ("errors=0", d["errors"] == 0),
         ("evictions=2 species=2", d["evictions"] == 2 and d["evict_species"] == 2),
-        ("over_max=52000-40960=11040", d["over_max_kib"] == 52000 - BUDGET_KIB),
+        ("over_max=42000-40960=1040 (fish art, not artTotal)", d["over_max_kib"] == 42000 - BUDGET_KIB),
+        ("art_max reports the superset", d["art_max_kib"] == 52000),
+        ("fish max/peak", d["fish_max_kib"] == 42000 and d["art_peak_max_kib"] == 43000),
         ("t span 60", d["span_s"] == 60),
     ]
+    # PLANTED control: all-decoded-art well OVER the trigger, fish art UNDER it. The old digest called this a
+    # 9,040 KiB breach; the retire trigger never sees those bytes, so a headroom of 1,960 KiB is the truth.
+    only_big_total = digest("2026-01-01 00:00:02 STATS[LIVE ] t=100s [aquarium] stats t=100s fps=35.0 "
+                            "phase=night artTotalKiB=50000 fishArtKiB=39000 peakKiB=40000 "
+                            "availKiB=443000 memLevel=normal gcCount=10\n")
+    checks.append(("false-positive control", only_big_total["art_max_kib"] == 50000
+                   and only_big_total["fish_headroom_kib"] == BUDGET_KIB - 39000))
     for label, cond in checks:
         print("  control %-26s %s" % (label, "PASS" if cond else "FAIL"))
         ok = ok and cond

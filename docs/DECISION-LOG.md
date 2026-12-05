@@ -8594,3 +8594,54 @@ evidence panels were wrong before they were right — the 6-pixel default font g
 and the rebuilt panel put head crops on top of the next row's text — both caught only by looking at the render,
 which is the law, not a suggestion. The card also taught me the readability scanner's real rule: a single newline
 is a soft wrap, so a three-line `WHAT THE WORDS MEAN` block counts as one 42-word sentence.
+
+## 2026-12-05 — V-60's paint target measured before painting: no pale sheet is a cutout bake (hub V-65)
+
+V-60 was signed as choice B: paint an eye into one pale species' **cutout** and re-bake, gates and a human look
+before promotion. The garibaldi had just taught me what an untested source assumption costs (V-64), so the pale
+lane started with the same question instead of the same mistake: is the shipped sheet a bake of that cutout?
+
+`tools/webgl/pilot/eye_pale_route_check.py` (new, report-only) asks three things per species: the route we logged
+in `fish_manifest.json`, whether an **unpainted** 12-frame bake of `tools/fish-photo/cut/<stem>.png` reproduces the
+shipped sheet, and where the eye-like marks survive at all (source photo / GLB skin / shipped head-on cell) using
+the signed V-60 probe rather than a copy of it.
+
+Measured, `--grade 0.0`, cell 0:
+
+| species | class | bake reproduces shipping bytes | body px (bake/shipped) | mean rgb (bake/shipped) |
+|---|---|---|---|---|
+| humuhumu | 3d-film | 0 of 12 cells | 2,774 / 3,801 | 67.7 / 132.6 |
+| hawaiian_sergeant | flat-render-2d | 0 of 12 cells | 1,770 / 2,456 | 89.9 / 132.2 |
+| convict_tang | 3d-film | 0 of 12 cells | 1,703 / 2,584 | 85.8 / 150.2 |
+| yellow_tang | 3d-film | 0 of 12 cells | 4,049 / 4,856 | 80.1 / 130.1 |
+
+Three of the four are `3d-film` species whose live filmed rounds are named in the manifest
+(`humuhumub1`, `S2cconvict`, `S2byellow`): their sheets are shots of the model, so the paintable file is the
+**skin** (`tools/fish-3d/build/skins/<stem>_v2_skin.png`) and the re-make is a film round — which is the route
+they already ship by, so V-60's intent survives, with the target corrected. `hawaiian_sergeant` is `flat-render-2d`
+and therefore lands squarely on V-64's question. The judged frame itself is **cell 4 of `turn2_<stem>_r.png`**,
+per `shots/EYE-OTHER/other_frames.json`.
+
+**The instrument can say yes, which is what makes the zeros mean something.** The same bake run on
+`clown_wrasse`, a `photo-cutout-2d` species, returned **4 of 12 cells byte-identical** to the shipped sheet with
+body size and colour matching (3,222 vs 3,223 px, 64.0 vs 64.0) — so "0 of 12" is a different source, not a broken
+comparison. (Not full reproduction either: even-cell selection from a 24-frame bake also returns 4 of 12, so the
+2D fleet's exact bake parameters are not recorded anywhere the repository can read.)
+
+**Fleet-level consequence, measured.** All 140 sheet files named in the manifest match their recorded sha256, so
+the shipped bytes are attested; but only **2 of 24 species** (spotfin, pink_maomao) have a logged cutout whose md5
+still matches the file on disk, `tools/fish-photo/cut/` is gitignored with 0 tracked files, and none of the 10
+`flat-render-2d`/`photo-cutout-2d` species has a bake-provenance row at all — `flame_angel` has no cutout on disk.
+The fleet is therefore *recorded* but not *reproducible*: a new slot's worktree cannot rebuild today's art, and
+V-64's route question is the specific case of that general gap.
+
+**Also corrected this round: my own soak digest.** `tools/sim/roku03_soak_digest.py` compared `artTotalKiB`
+(all decoded art: skins + textures + jellybook + objects + fish + visitor) against the channel's *fish-art* retire
+trigger, and so printed "over budget 7,188 KiB" for a healthy soak. The trigger quantity is `fishArtKiB`
+(`source/fish_catalog.brs`: 40 MiB trigger, 37 MiB retire target); measured over the v0.25.47 soak it is a constant
+**40,337 KiB — 623 KiB under the line**, with 0 evictions and 0 error lines in 639 LIVE samples over 38,340 s.
+The digest now reports both numbers with their real names and carries a planted control (all-art over the trigger
+with fish art under it must not read as a breach); `--selftest` 10/10 PASS. That 623 KiB margin is the honest
+head-room figure for the fleet: one more full art set crosses the trigger.
+
+Nothing was painted, promoted or deployed; no shipped byte, provenance row, manifest entry or gate threshold moved.

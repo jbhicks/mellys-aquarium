@@ -1063,3 +1063,20 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   `shots/V61/baked_cells.png`, `thicken_coverage.png`, `thicken_dilate.png`.
   NEXT: the human word on V-64 (A paint the flat-render source / B route change / C record and stop); then the
   V-60 pale-fish eye slice, which does not depend on that word.
+
+- [x][~A-opencode] **V-60 PRE-CHECK: no pale sheet is a cutout bake, so the paint target is the skin (hub V-65)**
+  Before painting, built `pilot/eye_pale_route_check.py` (report-only; route from the manifest + an UNPAINTED
+  12-frame cutout bake compared with the shipped sheet + the signed V-60 probe at photo/skin/head-on stages).
+  Measured on all four pale fish: 0 of 12 shipped cells reproduced, and the fish differ outright (opaque px
+  2,774/3,801 humuhumu, 1,770/2,456 sergeant, 1,703/2,584 convict, 4,049/4,856 yellow; mean rgb 67.7/132.6,
+  89.9/132.2, 85.8/150.2, 80.1/130.1 at grade 0.0). Three are `3d-film` with live filmed ids, so the paintable
+  file is `build/skins/<stem>_v2_skin.png` and the re-make is a film round — same route, corrected target.
+  `hawaiian_sergeant` is `flat-render-2d`, i.e. V-64's fault. Positive control proves the test can pass:
+  `clown_wrasse` returned 4 of 12 byte-identical cells with shape and colour matching. Fleet context: 140 manifest
+  sheet files all match their sha256, but only 2 of 24 species have a logged cutout that still matches and the
+  10 flat-render/photo-cutout species have no bake-provenance rows at all. Also fixed `tools/sim/roku03_soak_digest.py`,
+  which had called all decoded art (48,148 KiB) a breach of the *fish-art* trigger; real figure 40,337 KiB = 623 KiB
+  margin, 0 evictions, 639 LIVE samples / 38,340 s, digest selftest 10/10. Evidence `shots/V60/route_check.txt`.
+  Nothing painted, promoted or deployed; no gate moved.
+  NEXT: the human word on V-65 (A paint the skin + film one pale fish / B wait on V-64 / C record and stop);
+  V-64 (A/B/C) is still the other open art word.

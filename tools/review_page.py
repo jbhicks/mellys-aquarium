@@ -213,6 +213,42 @@ def scan_docs():
 
 
 CURATED = [
+    ("pale-four-not-cutout-bakes-65",
+     "THE FOUR PALE FISH DO NOT SHIP FROM THE FILE YOUR VERDICT NAMED",
+      "V-60 told me to paint an eye into one pale fish's cutout and bake it again. Before painting "
+      "anything, I checked whether that file makes the art that ships. For all four pale fish it does "
+      "not.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "bake = a picture turned into swim frames.\n"
+      "skin = the picture wrapped on a model. film = shots rendered from it.\n\n"
+      "WHAT I MEASURED. I baked each cutout again with no paint at all, then compared it with the "
+      "shipped sheet. Not one cell of the twelve matched, for any of the four. The shapes are far off "
+      "as well. The yellow tang bake is 4,049 body pixels, where the shipped fish is 4,856. The "
+      "humuhumu bake reads 67.7 mean colour, where the shipped fish reads 132.6.\n\n"
+      "WHY THEY CANNOT MATCH. Three of the four are film fish. Their sheets come from the model, so a "
+      "cutout bake cannot change what ships. The sergeant is the flat-render kind, which is the same "
+      "fault V-64 found on the garibaldi.\n\n"
+      "THE TEST CAN SAY YES, SO ZERO IS REAL. I ran the same bake on a fish that does ship from a "
+      "cutout. There, four of twelve cells came out byte-identical, with matching shape and colour. So "
+      "a zero means a real difference, not a broken test.\n\n"
+      "WHAT THIS IS NOT. It is not bad news about the art itself. I checked every sheet file against "
+      "the hash our own manifest records: 140 files, none wrong. What is missing is the way back. The "
+      "cutout folder is gitignored, and only two of the twenty-four species have a logged cutout that "
+      "still matches.\n\n"
+      "THE PATH I CAN SEE. For the three film fish, the eye goes on the skin, then a new film round. "
+      "That is the route they already ship by, so nothing changes route. For the sergeant, the paint "
+      "would go on the flat render, which is V-64's question.\n\n"
+      "WHAT I HAVE NOT DONE. Nothing is painted, promoted or deployed, and no gate moved.\n\n"
+      "ONE FIX TO MY OWN REPORT. The soak digest called 48,148 KiB a budget breach. That number is all "
+      "decoded art. The channel's trigger only watches fish art, and that is 40,337 KiB. It sits 623 KiB "
+      "under the line.\n\n"
+      "HOW TO SEE IT. Run this from the repo root to rebuild the whole table.\n"
+      "`.venv/bin/python tools/webgl/pilot/eye_pale_route_check.py --baked humuhumu=tmp/v60/humuhumu`\n"
+      "It prints the route, the bake comparison, and the eye counts at each stage. It writes no art.\n\n"
+      "YOUR CALL: A, paint the skin and film one pale fish. B, wait for the V-64 route answer first. "
+      "C, record it and stop.",
+     "shots/V60/route_check.txt, shots/V60/eye_marks.png",
+     "tools/webgl/pilot/eye_pale_route_check.py, tools/webgl/pilot/eye_pale_bake_loss.py, tools/fish-3d/render_fish.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("ring-or-route-64",
      "AN UNPAINTED RE-BAKE ALREADY HAS THE RING YOUR VERDICT ASKED FOR",
       "V-61 told me to thicken the eye ring in the source picture, then re-bake the garibaldi. I built "
@@ -1939,6 +1975,28 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-65", "card": "pale-four-not-cutout-bakes-65", "status": "open",
+     "title": "The four pale fish do not ship from the file V-60 named",
+     "short": "V-60 said paint the cutout and re-bake. I baked each cutout with no paint and "
+              "compared it with the shipped art. Zero of twelve cells matched on all four. "
+              "Three of them are film fish, so their eye lives on the skin instead.",
+     "ask": "WHAT YOU ARE BEING ASKED: where the pale-fish eye gets painted.\n"
+            "A. Paint the eye on the GLB skin for one film species, then film a new round. "
+            "That is the route those fish already ship by. Recommended.\n"
+            "B. Wait for the V-64 route answer first, since the sergeant has that same fault.\n"
+            "C. Record the finding and stop; the pale eyes stay as they ship.\n"
+            "WHAT IS AT STAKE: V-60 choice B named the cutout. Measured 2026-12-05, no pale "
+            "sheet is a bake of its cutout: zero cells of twelve match on any of the four, and "
+            "three of them are filmed from a model. Painting the cutout would change nothing "
+            "that ships.\n"
+            "WHAT THE TEST CAN STILL DO: on a fish that does ship from a cutout, the same "
+            "comparison returned four identical cells out of twelve, so a zero is a real "
+            "difference.\n"
+            "WHAT I DID NOT DO: nothing painted, promoted or deployed, and no gate moved.",
+     "stories": ["FISH-ART-10", "EYE ART", "V-60"],
+     "unblocks": ["a paintable file for the three film species",
+                  "whether the 2D fleet can be rebuilt from tracked inputs at all"],
+     "created": "2026-12-05"},
     {"vid": "V-64", "card": "ring-or-route-64", "status": "open",
      "title": "An unpainted re-bake already has the ring V-61 asked for, on a different fish",
      "short": "I built the eye paint V-61 signed, then measured a control with no paint. That control "

@@ -1299,3 +1299,30 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   deploy, no manifest move, no promotion.
 - next: the human word on V-64; then V-60's painted pale-fish eye, which does not wait on it.
 - blocked_by: art promotion word (separate, as always); no non-root child slot (no `llama-server.exe`, error 4551).
+
+## 2026-12-05 midday (A-opencode) — V-60 checked before it was painted, and the digest corrected
+
+- **Applied the V-64 lesson before repeating it.** V-60 B says "painted in its cutout and re-baked". Built
+  `pilot/eye_pale_route_check.py` (report-only) and measured an **unpainted** bake per pale species against the
+  shipped sheet: 0 of 12 cells for all four, and the animals themselves differ (2,774 vs 3,801 opaque px on the
+  humuhumu; mean rgb 67.7 vs 132.6). Three are `3d-film` with live filmed ids, so their paintable file is the GLB
+  **skin** and the re-make is a film round; `hawaiian_sergeant` is `flat-render-2d` and belongs to V-64's question.
+  Raised as **V-65** (APPROVALS row 75) with the corrected target named, rather than silently picking a route.
+- **The control that makes the zeros mean something:** the same bake on `clown_wrasse` (a real cutout route)
+  returned 4 of 12 byte-identical cells with matching shape and colour. A zero is a source difference, not a dead
+  test. Also learned: the F12 sheets are even-cell *selections*, so even the 2D route does not fully reproduce at
+  12 frames — parameter provenance is a genuine gap.
+- **Fleet reproducibility, measured:** 140/140 manifest sheet hashes match the files on disk, but only 2 of 24
+  species have a logged cutout that still matches, `cut/` is gitignored (0 tracked files), and none of the 10
+  flat-render/photo-cutout species has a bake-provenance row (`flame_angel` has no cutout on disk at all). Recorded:
+  yes. Rebuildable on a fresh worktree: no.
+- **My own instrument was wrong and is fixed.** `roku03_soak_digest.py` compared `artTotalKiB` (all decoded art)
+  against the channel's *fish-art* trigger and printed a 7,188 KiB "breach" on a clean soak. The trigger reads
+  `fishArtKiB` (40 MiB trigger, 37 MiB target, `fish_catalog.brs`); the soak sat at a constant 40,337 KiB, i.e.
+  **623 KiB of margin**, 0 evictions, 0 errors, 639 LIVE samples over 38,340 s. Digest now reports both figures by
+  their real names, selftest 10/10 including a planted false-positive control.
+- **Witness:** full `check_all` at `b10b3fe` = **PASS (60 pass, 0 fail, 0 n/a)**; `review_page --check` PASS
+  (92 cards, prose-guard 0 uncovered); `hub_text_integrity` OK; `handoff` PASS.
+- state: aquarium `main` = `b10b3fe` + this round uncommitted; nothing promoted, no deploy, no manifest move.
+- next: the human word on V-65 (A/B/C) and on V-64 (A/B/C).
+- blocked_by: art promotion word; no non-root child slot (`llama-server.exe` error 4551).
