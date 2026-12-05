@@ -623,7 +623,7 @@ sub Main()
         grListN.push(gf)
     end for
     tGr = 0.0
-    for sI = 1 to 400
+    for sI = 1 to 4000
         tGr = tGr + dt
         for each gf in grListN
             if gf.task = invalid then
@@ -631,16 +631,26 @@ sub Main()
             end if
         end for
         b01StepFrame(cGrN, tGr, dt)
+        if cGrN.grazes >= 1 then exit for
     end for
-    b01Report("BEH01-GRAZE-GATE", (cGrD.grazes >= 1 and cGrN.grazes = 0), "dayGrazes=" + Stri(cGrD.grazes).trim() + " nightGrazes=" + Stri(cGrN.grazes).trim())
+    grNWalk = sI
+    b01Report("BEH01-GRAZE-GATE", (cGrD.grazes >= 1 and cGrN.grazes = 0), "dayGrazes=" + Stri(cGrD.grazes).trim() + " nightGrazes=" + Stri(cGrN.grazes).trim() + " nightWalk=" + Stri(grNWalk).trim())
 
     ' 7. BEH01-PICK-GATE (nocturnal planktivore anthias picks in day, blocked at night)
+    ' Budgets in this law and the graze law above are 4000 steps, not the 300/400/600 they shipped with,
+    ' because feedingThink rolls Rnd(0) < dt * 0.25 per step: a broken night gate needs permission AND luck to
+    ' bite. Measured on the night-gate mutant, 19 runs (2026-12-04): it fired by step 8-575 for the pick and
+    ' 150-369 for the graze, so the old 300/400 windows sat inside that range, and 2 of the 16 pre-fix runs
+    ' convicted nothing (one missed the pick, one the graze) and redded check_all --full for no product reason.
+    ' Each loop now exits on the first event (a clean NIGHT law still requires ZERO events, and the day side
+    ' stays cheap) and prints the steps it walked, so a shrinking margin is visible: 4000 is ~7x the worst
+    ' observed fire step.
     cPkD = b01MakeCtx(12.0)
     pkD = b01SpawnDirect(cPkD, "anthias", 0, 400.0, 250.0, 1)
     pkD.pickCD = 0.0 : pkD.school = false
     cPkD.plankton.push({ x: 495.0, baseY: 275.0, vx: 0.0, vy: 0.0, amp: 0.0, freq: 0.1, phase: 0.0, tint: 0, si: 0, bright: false, sprite: cPkD.compositor.NewSprite(495, 275, cPkD.speckDim[0], 4) })
     tPk = 0.0
-    for sI = 1 to 600
+    for sI = 1 to 4000
         tPk = tPk + dt
         if pkD.task = invalid then
             pkD.x = 400.0 : pkD.y = 250.0 : pkD.face = 1 : pkD.dir = 1 : pkD.pickCD = 0.0
@@ -649,21 +659,24 @@ sub Main()
         b01StepFrame(cPkD, tPk, dt)
         if cPkD.picks >= 1 then exit for
     end for
+    pkDWalk = sI
 
     cPkN = b01MakeCtx(23.9)
     pkN = b01SpawnDirect(cPkN, "anthias", 0, 400.0, 250.0, 1)
     pkN.pickCD = 0.0 : pkN.school = false
     cPkN.plankton.push({ x: 495.0, baseY: 275.0, vx: 0.0, vy: 0.0, amp: 0.0, freq: 0.1, phase: 0.0, tint: 0, si: 0, bright: false, sprite: cPkN.compositor.NewSprite(495, 275, cPkN.speckDim[0], 4) })
     tPk = 0.0
-    for sI = 1 to 300
+    for sI = 1 to 4000
         tPk = tPk + dt
         if pkN.task = invalid then
             pkN.x = 400.0 : pkN.y = 250.0 : pkN.face = 1 : pkN.dir = 1 : pkN.pickCD = 0.0
             cPkN.plankton[0].x = 495.0 : cPkN.plankton[0].baseY = 275.0
         end if
         b01StepFrame(cPkN, tPk, dt)
+        if cPkN.picks >= 1 then exit for
     end for
-    b01Report("BEH01-PICK-GATE", (cPkD.picks >= 1 and cPkN.picks = 0), "dayPicks=" + Stri(cPkD.picks).trim() + " nightPicks=" + Stri(cPkN.picks).trim())
+    pkNWalk = sI
+    b01Report("BEH01-PICK-GATE", (cPkD.picks >= 1 and cPkN.picks = 0), "dayPicks=" + Stri(cPkD.picks).trim() + " nightPicks=" + Stri(cPkN.picks).trim() + " dayWalk=" + Stri(pkDWalk).trim() + " nightWalk=" + Stri(pkNWalk).trim())
 
     ' 8. BEH01-VISIT-GATE (empty prod catalog stays none/0; synthetic entry reaches pass/1)
     cVsProd = b01MakeCtx(12.0)
@@ -850,6 +863,12 @@ def main():
         ]
         caught = [t for t in neg_targets if t in ntags and not ntags[t][0]]
         missed = [t for t in neg_targets if t not in caught]
+        if missed:
+            # a control that does not bite must arrive already explained: the mutant's own verdicts are the
+            # evidence, and they used to be deleted with the temp dir
+            print("LAW FAIL BEH01-NEG-CONTROLS counter/trigger mutant: unconvicted=%s  natural=%s" % (missed, nnat))
+            for s in [x for x in ntags.values() if "PICK" in x[1] or "GRAZE" in x[1] or "DASH" in x[1]]:
+                print("   mutant said: %s" % s[1])
 
         # Pass 3: Negative control for night-gate leaks (removing night gates
         # from behaviorPass dash & feedingThink must make night laws FAIL loudly).
@@ -874,6 +893,12 @@ def main():
         leak_targets = ["BEH01-DASH-GATE", "BEH01-GRAZE-GATE", "BEH01-PICK-GATE"]
         leak_caught = [t for t in leak_targets if t in ltags and not ltags[t][0]]
         leak_missed = [t for t in leak_targets if t not in leak_caught]
+        if leak_missed:
+            print("LAW FAIL BEH01-NEG-CONTROLS night-gate-leak mutant: unconvicted=%s  natural=%s  done=%s"
+                  % (leak_missed, lnat, "BEH01_ACTIVITY_LAW DONE" in ltext))
+            for t in leak_missed:
+                got = ltags.get(t)
+                print("   mutant said: %s" % (got[1] if got else "NO LAW LINE AT ALL for %s" % t))
 
         neg_ok = (not missed) and (not leak_missed)
         if neg_ok:
