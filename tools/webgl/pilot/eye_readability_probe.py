@@ -118,7 +118,29 @@ HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
 # sheet stem before lookup. Species not listed keep HEAD_ON_CELL = 4.
 ADJ_HEAD_ON = {'flame_angel': 3}         # c4 overshoots; face reads at c3
 NO_FACE = {'clown_wrasse', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
+# VERIFY-54 C (signed 2026-12-04): these species are recorded NOT JUDGEABLE "with the reason
+# printed every run". A shared line was not that instruction: the three are not judgeable for
+# three different measured reasons, and a reader cannot act on a reason that is not theirs.
+# Each string is a measurement, with the check that re-measures it named.
+NO_FACE_REASON = {
+    'clown_wrasse': 'no 3D model exists in this tree (0 *.glb match this species; 65 other '
+                    'species have one, measured 2026-12-04), so no head-on frame can be filmed '
+                    'at any cost - photo-route sheet only',
+    'pyramid_butterfly': 'no 3D model exists in this tree (0 *.glb match this species; 65 other '
+                         'species have one, measured 2026-12-04), so no head-on frame can be '
+                         'filmed at any cost - photo-route sheet only',
+    'spotfin': 'a 3D model DOES exist and WAS filmed dead-front (VERIFY-54 A, 2026-12-04, run '
+               'with the turn-bend pinned off): the front view carries no painted pupil, so the '
+               'cell is unjudgeable until the art itself gets an eye - see VERIFY-60',
+}
 LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
+# A NO_FACE row without a reason is the silent half of a signed instruction, so it is refused at
+# import time rather than discovered by a species that prints nothing useful.
+_missing = sorted(NO_FACE - set(NO_FACE_REASON))
+_extra = sorted(set(NO_FACE_REASON) - NO_FACE)
+if _missing or _extra:
+    raise SystemExit('NO_FACE / NO_FACE_REASON out of step: missing=%s extra=%s '
+                     '(VERIFY-54 C asks for a printed reason per species)' % (_missing, _extra))
 # FISH-ART-10-E1 fleet-gate baseline (2026-11-29): the human-verified eye
 # defects the fleet gate must NOT block on (E1 ruling: a single-species-
 # calibrated pixel probe is not a fleet gate; these ten are verified anchors,
@@ -758,10 +780,15 @@ def _fleet_measure(json_path):
         base = stem[:-len('_r')] if stem.endswith('_r') else stem
         rec = {'sheet': os.path.basename(p)}
         if base in NO_FACE:
-            print('EYE-PROBE %s NO-FACE (no head-on cell — yaw-arc sheet defect class)'
-                  % stem)
+            # VERIFY-54 C: the reason is printed, per species, on every run. A no-face row is a
+            # record, never an art verdict, and the reader has to be able to tell those apart.
+            why = NO_FACE_REASON.get(base)
+            if not why:
+                raise SystemExit('NO_FACE species %r has no recorded reason (VERIFY-54 C asks '
+                                 'for the reason on every run) - add it to NO_FACE_REASON' % base)
+            print('EYE-PROBE %s NO-FACE not judgeable: %s' % (stem, why))
             rec.update({'class': 'no-face', 'head_on_cell': None,
-                        'verdict': 'NO-FACE'})
+                        'verdict': 'NO-FACE', 'reason': why})
             n_no_face += 1
         else:
             cell = ADJ_HEAD_ON.get(base, HEAD_ON_CELL)
@@ -805,6 +832,10 @@ def _fleet_measure(json_path):
     out = {'generated': datetime.datetime.now().isoformat(timespec='seconds'),
            'law': {'head_on_cell': HEAD_ON_CELL, 'adj_head_on': dict(ADJ_HEAD_ON),
                    'no_face': sorted(NO_FACE), 'law_gap': sorted(LAW_GAP),
+                   # VERIFY-54 C: the record travels with the class, so a reader of the snapshot
+                   # (panels, the hub, another agent) sees WHY a fish is not judgeable.
+                   'no_face_reasons': {k: NO_FACE_REASON[k] for k in sorted(NO_FACE)
+                                       if k in NO_FACE_REASON},
                    'sunlit_head_max': SUNLIT_HEAD_MAX,
                    'ring_bg_max': RING_BG_MAX,
                    'ring_bg_loose_ref': RING_BG_LOOSE_REF,

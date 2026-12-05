@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:37:40",
+ "generated": "2026-12-04T21:36:08",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -13,6 +13,11 @@
   "law_gap": [
    "moorish_idol"
   ],
+  "no_face_reasons": {
+   "clown_wrasse": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
+   "pyramid_butterfly": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
+   "spotfin": "a 3D model DOES exist and WAS filmed dead-front (VERIFY-54 A, 2026-12-04, run with the turn-bend pinned off): the front view carries no painted pupil, so the cell is unjudgeable until the art itself gets an eye - see VERIFY-60"
+  },
   "sunlit_head_max": 120.8,
   "ring_bg_max": 0.0,
   "ring_bg_loose_ref": 0.5,
@@ -177,7 +182,8 @@
    "sheet": "turn2_clown_wrasse_r.png",
    "class": "no-face",
    "head_on_cell": null,
-   "verdict": "NO-FACE"
+   "verdict": "NO-FACE",
+   "reason": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only"
   },
   "convict_tang_r": {
    "sheet": "turn2_convict_tang_r.png",
@@ -823,7 +829,8 @@
    "sheet": "turn2_pyramid_butterfly_r.png",
    "class": "no-face",
    "head_on_cell": null,
-   "verdict": "NO-FACE"
+   "verdict": "NO-FACE",
+   "reason": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only"
   },
   "queen_angelfish_r": {
    "sheet": "turn2_queen_angelfish_r.png",
@@ -1009,7 +1016,8 @@
    "sheet": "turn2_spotfin_r.png",
    "class": "no-face",
    "head_on_cell": null,
-   "verdict": "NO-FACE"
+   "verdict": "NO-FACE",
+   "reason": "a 3D model DOES exist and WAS filmed dead-front (VERIFY-54 A, 2026-12-04, run with the turn-bend pinned off): the front view carries no painted pupil, so the cell is unjudgeable until the art itself gets an eye - see VERIFY-60"
   },
   "stripebelly_puffer_r": {
    "sheet": "turn2_stripebelly_puffer_r.png",

@@ -1128,3 +1128,12 @@ is not a proof.
 
 **NEXT: the human word on hub V-60 — B (paint) or C (record), all four or one at a time.** No art, gate,
 threshold, deploy or zip touched; build 47 still stands.
+
+**Also this round: a signed verdict turned out never to have been implemented.** VERIFY-54's C leg says the
+two unfilmable species are recorded "with the reason printed every run". The probe printed one shared line for
+all three no-face fish, so the instruction was agreed and left undone. Now each prints its own measured reason:
+clown_wrasse and pyramid_butterfly have 0 matching `*.glb` against 65 species that do (counted today), so no
+head-on frame can exist for them; spotfin's row records that its model DOES exist and was filmed, and that the
+film has no pupil. A `NO_FACE` entry with no reason raises at import — planted `ghost_fish`, exit 1. Fleet
+summary identical before and after (21/3/3/1/6/1), `EYE-GATE PASS`, selftest 13/13, `check_all` 45/0, snapshot
+diff additive only. Lesson worth keeping: a green suite does not tell you that a human instruction was skipped.

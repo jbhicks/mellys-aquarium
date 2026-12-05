@@ -8242,3 +8242,24 @@ probe 15/15, anatomy 12/12.
 - **Untouched, and why the word is owed.** No art, no provenance row, no manifest, no threshold, no gate
   change, no deploy, no zip re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Art promotion
   needs its own word, and so does the B-or-C route choice.
+
+## 2026-12-04 — VERIFY-54's signed C leg implemented: the no-face reason now prints per species, every run [A]
+
+- **What was owed.** The signed C half of VERIFY-54 reads "recorded as not judgeable, **with the reason
+  printed every run**". The probe printed one shared line for all three no-face species, so the instruction
+  was agreed and not implemented. Nothing in the tree asserted otherwise; I found it by asking whether a
+  signed verdict had actually landed, not by waiting for a red suite.
+- **The reasons, measured.** clown_wrasse and pyramid_butterfly: **0** `*.glb` files match either name,
+  against **65** species that do — no 3D model, so no head-on frame can be filmed at any cost; they are
+  photo-route sheets. spotfin: the opposite case, and it now says so — the model exists and was filmed
+  dead-front on 2026-12-04 with the turn-bend pinned off, and the front view carries no painted pupil, so
+  its cell stays unjudgeable until the art itself gets an eye (VERIFY-60).
+- **Guarded against its own silence.** A `NO_FACE` species with no recorded reason now raises at import.
+  Planted `ghost_fish` for the test: exit 1 with the missing name named. A reason table that quietly stops
+  covering the class is the same silent-green failure this lane exists to catch.
+- **Proved non-behavioural, not assumed.** Ran the committed probe and the changed one side by side: fleet
+  summary identical (21 species, 3 fail, 3 no-face, 1 law-gap, 6 out-of-range, 1 no-legal-spot), `EYE-GATE
+  PASS`, selftest 13/13, `check_all` 45/0. Full JSON diff: 7 changed paths, all of them the timestamp or a
+  new `reason` field — no measurement moved.
+- **Untouched.** No art, no threshold, no baseline, no gate judgement, no deploy, no zip re-stage (build 47
+  stands: 13,534,813 B, sha256 `8f306fa9...`).
