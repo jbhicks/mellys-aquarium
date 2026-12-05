@@ -55,10 +55,13 @@ The revndk arc stays closed (clean-room only).
   its hub card, listed open-first on `/verify.html` with what-to-look-for steps.
   When a verdict arrives, record it (dated, in the entry + APPROVALS/DECISION-LOG)
   and CLEAR it from the verify page the same round; history stays on the cards.
-  Hub internals law (2026-11-29, bit twice): `verify.html` renders the **CURATED
+  Hub internals law (2026-11-29, bit three times — 2026-12-04 included): `verify.html` renders the **CURATED
   card's** ask field, not the VERIFY entry's — verdict-text edits go to the card
   — and regeneration is proven by grepping the **served** page, never a
-  generator exit code.
+  generator exit code. Measured 2026-12-04: a phrase unique to the card body appears on both `verify.html` and
+  the card page, a phrase unique to the entry's `ask` appears on neither, so a walk-through step written into
+  the entry is invisible; commands must be in the card body, and must name an interpreter that can run them
+  (`python3` has no PIL here — `.venv/bin/python` does).
 - **Sign-off assets are written for a human, not for the record** (human law
   2026-12-02, full standard in `docs/SIGNOFF-ASSETS.md`): every card, evidence
   panel and walk question passes an `unslop` pass (the global skill is
