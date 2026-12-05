@@ -75,7 +75,9 @@ def main():
     url = f"http://127.0.0.1:{port}/tools/webgl/index.html"
     # runner contract (turn2_page_runner.js): prefix is the FULL stem,
     # negatives are <prefix>-f<k>; we build <pfx>-<id> per species here.
-    q = ('&bend=%g' % bend) if bend else ''
+    # `bend is not None`, NOT truthiness: `--bend 0` is the rigid film and 0 is falsy, so the old
+    # truthy test silently dropped the one value that matters most here (see the driver's bend note).
+    q = ('&bend=%g' % bend) if bend is not None else ''
 
     def full_prefix(bid):
         # runner contract: prefix is the FULL stem -> <pfx>-<id>, or shipped B2-turn-<id>

@@ -117,6 +117,7 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
   RT.texture.format = T.RGBAFormat; RT.texture.type = T.UnsignedByteType;
   C.fov = 32; C.aspect = 3200 / 1800; C.position.set(0, 0.3, 5); C.up.set(0, 1, 0);
   C.lookAt(0, 0.3, -5); C.updateProjectionMatrix(); C.updateMatrixWorld(true);
+  const bendFrac = (balance && balance.bend !== undefined) ? +balance.bend : 1.0;
   const oc = new OffscreenCanvas(3200, 1800), cx = oc.getContext('2d', { willReadFrequently: true });
   const out = [], poses = [];
   for (let k = 0; k < ys.length; k++) {
@@ -125,8 +126,16 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
     // AUTHORED mesh, so a flip species (face at the s=1 end, e.g. puffer) starts
     // at yaw PI/2+PI or the camera watches the tail come around.
     fish.mesh.rotation.set(0, Math.PI / 2 + (fish.flip ? Math.PI : 0) - th * Math.PI / 180, 0);
+    // FISH-MOVE-06 bend, made real again. 83956f1 (2026-11-27 11:04) replaced the opt-in
+    // installTurnBend() helper with this shader-side C-bend and wrote the FULL commanded yaw, which
+    // silently made the documented `--bend <frac>` inert (`balance.bend` is still parsed and sent by
+    // turn2_page_runner.js, and read by nothing). Measured sweep tmp/v54/fraction_probe.py: only
+    // frac 0 reproduces the shipped B2-turn-spotfin negatives (1060/793/490/184 px at yaw
+    // 0/45/67.5/90, delta 0 on all four) while the rig's own default gives 484 px at yaw 90, i.e.
+    // the head-on cell photographs a curved flank. DEFAULT 1.0 = byte-for-byte the bytes this rig
+    // has produced since that commit, so no existing run changes; pass --bend 0 for the rigid film.
     if (fish.uniforms && fish.uniforms.uTurnYaw) {
-      fish.uniforms.uTurnYaw.value = th * Math.PI / 180;
+      fish.uniforms.uTurnYaw.value = bendFrac * th * Math.PI / 180;
     }
     fish.mesh.updateMatrixWorld(true);
     for (const ch of S.children) {            // isolate before EVERY render

@@ -73,6 +73,24 @@ Acceptance (mechanical, expected literal output):
   silhouette), not 21;
 - `pilot/eye_other_frames.py` moves spotfin from `NO FACE` to a measured verdict.
 
+> **ACCEPTANCE CORRECTED BY MEASUREMENT, 2026-12-04 (A duty), before any candidate was graded.** Two of
+> the three lines above cannot be run as written, and the second one cannot be *true*.
+> - The width line is impossible on geometry. A laterally flat fish seen dead-front is a tall sliver, not
+>   a c3-like silhouette: the shipped negative measures 184x702, i.e. **16.8 px** at the 64 px cell height,
+>   and a bend-pinned re-film reproduces exactly that 184 px, while its own broadside cell is 96 px. Grading
+>   on width would have convicted a correct film run. **Width is now reported, not required**; the eye is the
+>   test. The human chose route A, and the acceptance literal was the orchestrator's, so this needs no word.
+> - `pilot/eye_other_frames.py` takes only `--selftest` and reads tracked art, so it cannot grade an unbaked
+>   candidate. Acceptance-design fault in this plan, not an art defect. The candidate is graded by the
+>   eye-zone probe in `shots/V54/` instead.
+> - A named rig limit now applies to every film run made after 2026-11-27: the shader C-bend (`uTurnYaw`) is
+>   applied at *every* requested yaw, so the pose photographed is not the pose asked for unless the uniform is
+>   pinned to 0 (control: `tmp/v54/nobend_probe.py`, 0 px delta on all three shipped poses when pinned).
+> **And route A's answer is NO for the spotfin:** with the bend pinned off, the dead-front render carries no
+> pupil marks at its left or right edges, where two eyes must sit — that species' eye is paint on the SIDE of
+> the head, so a camera in front of it never receives it. Details: `docs/APPROVALS.md` rows 67 (V-54) and
+> 69 (V-60), `shots/V54/headon_readings.txt`.
+
 **B — clown_wrasse + pyramid_butterfly: new frontal source art.**
 Front-view reference photo (licensed, provenance into `tools/fish-3d/CREDITS.md`) → cutout → a
 `build_turn2` that accepts a frontal card instead of squashing a profile card. This is not a

@@ -17,11 +17,11 @@ Two rules, and they are deliberately different in strength.
 instantly and always. That is the exact defect the round produced: work in flight, no stated next
 action. It is a string test, so it cannot disagree with itself.
 
-**Age only convicts a lane that said it was running.** A `NEXT:` naming a human word (the phrase
-`human word`) is BLOCKED and never ages out: a lane waiting on a verdict is not a stalled lane, and
-overnight silence is what a waiting room looks like. A `NEXT:` naming a command is RUNNING, and it
-fails past `--limit-hours` (default 26, generous by design). Movement means the newest commit that
-touched any path the row itself cites, or the board, or this lineage's journal.
+**Age only convicts a lane that said it was running.** A `NEXT:` that OPENS by naming a human word (the
+phrase `human word` in its first clause) is BLOCKED and never ages out: a lane waiting on a verdict is
+not a stalled lane, and overnight silence is what a waiting room looks like. A `NEXT:` naming a command
+is RUNNING, and it fails past `--limit-hours` (default 26, generous by design). Movement means the newest
+commit that touched any path the row itself cites, or the board, or this lineage's journal.
 
 Known limits, on purpose. (1) Git cannot attribute a commit to a slot -- `handoff_check.py` measures
 0 of 12 subjects naming a slot -- so a foreign row can supply this row's movement evidence if it
@@ -48,6 +48,10 @@ ROW_START = re.compile(r"^- \[( |~|x)\]")
 CLAIM = re.compile(r"\[~([^\]]+)\]")
 CITED_PATH = re.compile(r"[\w./-]+\.(?:png|py|js|json|md|blend|glb|zip)")
 NEXT_MARK = "NEXT:"
+# How far into a NEXT clause the BLOCKED phrase may appear and still mean "this lane waits on a verdict".
+# Measured: every real blocked row on the 2026-12-04 board opens with the words it awaits inside 40 chars,
+# while running rows mention owed words only after their command.
+ACTION_WINDOW = 72
 
 
 def parse_board(path):
@@ -82,6 +86,17 @@ def next_text(row_body, header):
     if i < 0:
         return None
     return text[i + len(NEXT_MARK):].strip()
+
+
+def next_action(text):
+    """The ACTION CLAUSE: the first ACTION_WINDOW characters of the NEXT text, whitespace collapsed.
+
+    Blocking is decided on this window alone, because a running lane's row legitimately goes on to list
+    other people's outstanding words ("still owed: the deploy word"), and a substring test over the
+    whole row turned that into a permanent age exemption -- measured on the 2026-12-04 board, where the
+    in-flight row names a command and mentions owed words four lines later.
+    """
+    return " ".join(text.split())[:ACTION_WINDOW]
 
 
 def git_epoch(path):
@@ -152,7 +167,7 @@ def evaluate(rows, lineage, now, limit, movement):
         claim = claim_of(header)
         mine = claim.lower() == lineage.lower()
         nt = next_text(body, header)
-        blocked = nt is not None and BLOCK_PHRASE in nt.lower()
+        blocked = nt is not None and BLOCK_PHRASE in next_action(nt).lower()
         age = None
         verdict, why = "FAIL", "no NEXT action"
         if nt:
@@ -213,6 +228,10 @@ def selftest(out=sys.stdout):
         ("stale BLOCKED on a human word",
          "- [~][~A-opencode] **LANE A3.**\n  NEXT: human word on V-61 (A/B/C)\n",
          stale, "PASS", 1, 0),
+        ("RUNNING command that only LATER mentions owed human words (the 2026-12-04 fault)",
+         "- [~][~A-opencode] **LANE A6.** Cites `%s`\n  NEXT: `.venv/bin/python %s` for the three species,\n"
+         "  then report. Still owed by the human: the V-61 route word and the deploy word.\n" % (real, real),
+         stale, "FAIL", 0, 0),
         ("RUNNING with no NEXT at all",
          "- [~][~A-opencode] **LANE A4.** Cites `%s`\n  did the work, wrote it up.\n" % real,
          fresh, "FAIL", 0, 0),
@@ -247,7 +266,7 @@ def selftest(out=sys.stdout):
                 bad.append("expected FAIL, got %r (%d/%d)" % (joined, n_pass, n_fail))
             reason = joined.split("|")[-1].strip() if joined else ""
             if want == "FAIL":
-                want_reason = "stalled %sh" % hours if "stale" in name else "no NEXT action"
+                want_reason = "no NEXT action" if "no NEXT" in name else "stalled %sh" % hours
                 if want_reason not in reason:
                     bad.append("wrong reason %r, wanted %r" % (reason, want_reason))
             print("%-4s %s%s" % ("ok" if not bad else "FAIL", name, "" if not bad else " -> " + "; ".join(bad)),

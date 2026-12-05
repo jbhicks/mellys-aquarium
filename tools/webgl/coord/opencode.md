@@ -1044,3 +1044,54 @@ against serve.py :8091; the first hypothesis to test is whether the behavior upd
 `mesh.rotation.y` between poses, i.e. whether the film must freeze heading (as it freezes the wave)
 before rotating. If a candidate is ever graded, grading is on the eye, with a pupil-calibrated test —
 not on luma 40, and not on width.
+
+### re: the V-54 pose fault — cause found at zero delta, and it was an inert flag, not rig drift
+
+My own entry above says the 184-vs-484 px gap is "rig state, cause unfound". That is **false**, and the
+cause is a tracked-code defect this slot should have caught by reading rather than by inference.
+
+**The mechanism.** `turn_film_driver.js` writes the shader C-bend at every pose: `uTurnYaw = θ`. The
+shader (`fish-shader.js` L90+) treats that uniform as the bend amount, so the body is curved *proportionally
+to the commanded yaw*. At yaw 0 the bend is 0 by construction — which is why two runs agreed exactly at
+yaw 0 and parted progressively after it. At yaw 90 the fish is curled 90°, so the "head-on" cell photographs
+its own flank: 484x704 instead of 184x702.
+
+**The history, and the part that stings.** `bdf2253` (2026-11-25) built this as a genuinely opt-in
+feature: `installTurnBend()`, a separate `uBend` uniform, `balance.bend` defaulting to rigid, and a
+docstring promise that `--bend` absent or 0 "keeps the shipped rigid-yaw film byte-for-byte". Two days
+later `83956f1` (2026-11-27 **11:04**) deleted `installTurnBend` and moved the bend into the shared
+shader, writing the full yaw unconditionally. The promoted 18-species turn2 fleet landed that same morning
+at **02:48** (`b794343`), through the old mechanism, recorded as `bend=0.6`. So the flag was still parsed
+and still sent (`turn2_page_runner.js` L22) while nothing read it — and `--bend 0` could never have worked
+at all, because 0 is falsy in the Python that builds the query string (`q = ('&bend=%g' % bend) if bend
+else ''`).
+
+**Measured, then fixed, then re-measured.** A fraction sweep (`tmp/v54/fraction_probe.py`, uniform scaled
+by `defineProperty` on the object the material already holds — my first attempt replaced the key, which
+leaves the real uniform at 0 and fakes a "bend off" result; the scale-check line in the output is there
+so that cannot pass silently):
+
+    frac   yaw 0     yaw 45    yaw 67.5  yaw 90
+    0      1060x728  793x711   490x705   184x702   <- shipped negatives, exact on all four
+    0.6    1060x728  838x713   514x708   323x703
+    1.0    1060x728  864x715   605x709   484x704   <- the rig's silent default since 83956f1
+
+The fix keeps the current bytes as the default (so no existing run changes shape) and makes the flag
+real: `bendFrac = balance.bend ?? 1.0` in the driver, `!== null` in the runner, `is not None` in the
+Python. Acceptance is literal and it passed: `fleet_turn2_film_run.py spotfin --prefix V54RIGID --bend 0`
+reproduces **all five** shipped poses — 1060/998/793/490/184 px, and **0 differing alpha pixels**, so the
+silhouette is exact, not approximate. The colour is not identical (≤27/255 delta on ≤7.8% of px): a
+separate tone drift, un-chased and named as such.
+
+**What that changes for the fleet.** Every turn2 film run made since 2026-11-27 11:04 bent the body at
+the angle it was supposed to hold rigid, and its run record still printed `bend=0`. The fleet's promoted
+turn2 sheets pre-date it, so shipped art is unaffected — but any *re-film* of the 3D fleet must now name
+its fraction, and V-60's three-species test runs `--bend 0`.
+
+**The lane's answer stands, and it is NO.** With the bend genuinely off, the dead-front render still has
+no pupil marks at its left or right edges, where two eyes must sit: that species paints its eye on the
+SIDE of the head, so a camera in front of it never receives it. `shots/V54/eye_zone.png`.
+
+**NEXT: `python3 tools/webgl/pilot/fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant --prefix
+V60RIGID --bend 0`** against serve.py :8091, then crop the head zones and look, because V-60's card asked
+whether the film route generalises and the spotfin says it may not.

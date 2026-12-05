@@ -18,8 +18,10 @@
   const ys = (Q.get('ys') || '0,22.5,45,67.5,90').split(',').map(Number);
   const prefix = Q.get('prefix') || ('B2-turn-' + id);
   const balance = { d: +(Q.get('d') || 1), s: +(Q.get('s') || 1) };
-  // FISH-MOVE-06 opt-in. Absent = rigid yaw, the shipped film. 0.6 = tail trails.
-  if (Q.get('bend')) balance.bend = +Q.get('bend');
+  // FISH-MOVE-06 opt-in. Absent = 1.0 = the full commanded yaw this rig has filmed at since 83956f1.
+  // `bend=0` is the RIGID (pre-bend) film and must survive the round trip: test null, not truthiness,
+  // because the query value is a string ("0" is truthy in JS but falsy in the Python that sends it).
+  if (Q.get('bend') !== null) balance.bend = +Q.get('bend');
   const set = t => { document.documentElement.dataset.turn2state = t; };
   try {
     set('waiting-fleet');

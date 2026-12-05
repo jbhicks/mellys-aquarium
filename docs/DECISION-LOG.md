@@ -8163,3 +8163,45 @@ probe 15/15, anatomy 12/12.
 - **What is untouched.** No shipped art, no provenance row, no manifest, no threshold, no gate judgement, no
   deploy, no zip re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Reversal: a human word to stop
   the film lane, or to prefer V-61 route A, retires the candidate untouched in `tmp/`.
+
+## 2026-12-04 — the turn film rig's `--bend` flag was inert for a week: cause of the pose gap, and the fix [A]
+
+- **What this corrects.** Two entries earlier today, this log and `docs/APPROVALS.md` recorded the
+  184-vs-484 px head-on gap as "rig state, not a regression, cause still unfound". That was wrong. The
+  cause was a tracked-code defect, findable by reading the driver, and the shape of the explanation
+  ("some drift in the machine") is exactly the kind that lets a lane stop looking.
+- **Mechanism (measured).** `turn_film_driver.js` sets the shader's `uTurnYaw` to the full commanded yaw at
+  every pose, and `fish-shader.js` L90+ uses that uniform as the C-bend amount. So the body curves in
+  proportion to the angle: 0 rad at yaw 0 (which is why two runs agreed exactly there), 90° at yaw 90,
+  where the cell is supposed to show a face. The head-on cell photographs the fish's own flank.
+- **History.** `bdf2253` (2026-11-25) implemented the bend as opt-in: `installTurnBend()`, its own `uBend`
+  uniform, `balance.bend` defaulting to rigid, documented as "absent/0 keeps the shipped rigid-yaw film
+  byte-for-byte". `83956f1` (2026-11-27 **11:04**) deleted that helper, moved the bend into the shared
+  shader, and wrote the full yaw unconditionally, leaving the flag parsed and sent by
+  `turn2_page_runner.js` with nothing reading it. `--bend 0` had a second bug behind it: 0 is falsy in
+  `q = ('&bend=%g' % bend) if bend else ''`, so the rigid value was never even transmitted. The 18-species
+  C-bend fleet promotion (`b794343`) landed that same morning at **02:48** through the OLD mechanism and is
+  recorded as `bend=0.6`, so shipped art predates the defect; every re-film since does not.
+- **Sweep, then fix, then re-sweep.** `tmp/v54/fraction_probe.py` scales `uTurnYaw = f * theta` with
+  `defineProperty` on the uniform object the material already holds (replacing the key leaves the real
+  uniform at 0 and fakes a rigid film - my first attempt; the probe now prints a scale-check per row so
+  that cannot pass silently). Result: **f = 0 reproduces the shipped B2 negatives exactly** (1060/793/490/184
+  px at yaw 0/45/67.5/90), f = 0.6 gives 323 px at yaw 90, f = 1 (the silent default) gives 484 px. Fix:
+  `bendFrac = balance.bend ?? 1.0` in the driver, `Q.get('bend') !== null` in the runner, `is not None` in
+  the Python. Default 1.0 means no existing run changes shape; `--bend 0` finally means rigid.
+- **Acceptance (literal, passed).** `fleet_turn2_film_run.py spotfin --prefix V54RIGID --bend 0` -> 5
+  negatives, 0 shader errors, and the alpha boxes match the shipped negatives on **all five** poses
+  (1060x728, 998x719, 793x711, 490x705, 184x702) with **0 differing alpha pixels**. Colour is not
+  identical: max delta 25/27 of 255 on 7.76%/1.78% of pixels. That is a separate tone drift, named and
+  not chased, and it is why the claim is "geometry reproduced", never "bytes reproduced".
+- **Consequence for the fleet lane.** Any turn2 re-film after 2026-11-27 11:04 must name its fraction,
+  because the run line printed `bend=0` while the rig filmed full bend. V-60's three-species test now runs
+  `--bend 0`. Baking ids measured: `convict`, `humuhumu`, `hawaiian_sergeant` (19-id `STEM`; `convict_tang`
+  is the art-sheet name and is not a valid bake id - caught before anyone ran my board line).
+- **The lane's answer is unchanged and it is NO.** With the bend genuinely off, the dead-front render
+  carries no pupil marks at its left or right edges, where two eyes must sit. The eye of this species is
+  paint on the side of the head, so filming cannot deliver a face for it at any cost (`shots/V54/eye_zone.png`).
+- **Untouched.** No shipped art, provenance row, manifest, threshold or gate judgement; no deploy, no zip
+  re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Reversal: one word restores the previous
+  default by deleting the `?? 1.0` fallback's counterpart - the code default is deliberately the current
+  behaviour, so the fix adds a capability rather than changing an output.
