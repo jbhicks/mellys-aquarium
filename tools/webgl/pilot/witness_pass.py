@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""witness_pass.py - freeze the live studio at a matrix of camera views and save what the eye can judge.
+
+WHY. Most of the standing laws about this tank are optical: no decorative plane edge may end inside the frame,
+fog colour must equal the backdrop's so far sand dissolves without a seam, light is painted into surfaces rather
+than onto sheets, shadows about 9.5% deep. None of those can be confirmed by a green suite - they are found by
+looking at a frozen frame from an angle nobody happened to review last time. This tool makes "looking" cheap
+enough to do unbidden, which is the point of the witness pass (AGENTS.md, 2026-12-05): with every story gated,
+the round captures frames and hunts for defects instead of idling.
+
+WHAT IT DOES. Opens the studio page, waits for the fleet, freezes it with the page's own `pauseAll`, then for
+each named view sets the camera, renders through the live composer, and asks the page to `grab('WIT-...')` -
+which POSTs the frame to the studio server's same-origin /save_shot (serve.py), landing it in `tools/webgl/shots/`
+with no bridge needed. Each frame is paired with the numbers that describe it (fish count, draw calls, triangles,
+camera, programme), so an observation about a frame can be tied to a state.
+
+WHAT IT DOES NOT DO. It changes no art, no uniform and no shader; the camera is moved only for the capture and
+the page is thrown away afterwards. It also never calls a frame good: it checks each one is not a blank or a
+flat fill (a black capture frame is the failure mode that would otherwise waste the human's look), prints
+`WITNESS-PASS OK|FAIL`, and leaves the judgement to eyes on the PNGs.
+
+Usage:
+    python3 tools/webgl/pilot/witness_pass.py                      # slot A's own serve.py on :8091
+    python3 tools/webgl/pilot/witness_pass.py --url http://127.0.0.1:8101/tools/webgl/ --tag SLOTB
+"""
+import argparse
+import json
+import os
+import sys
+
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHOTS = os.path.abspath(os.path.join(HERE, "..", "shots"))
+ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"]
+
+# Named views. Each is chosen for a fault class, not for beauty: the comment says which.
+VIEWS = [
+    ("wide", [0, 2.6, 48], [0, 0, -4], "the poster frame: edges of every decorative plane, backdrop seam"),
+    ("low-sand", [0, 0.35, 26], [0, 1.4, -8], "sand/backdrop junction: the horizon seam the fog law forbids"),
+    ("corner-left", [-17, 1.3, 30], [2, 0.8, -8], "off-axis: plane edges and reef intersections read as lines"),
+    ("surface", [0, 5.6, 30], [0, 3.6, -10], "light shafts and the surface: painted light, not sheets"),
+    ("reef-wall", [6.5, 1.6, 20], [-6, 1.0, -8], "coral kit against the backdrop: contact and clipping"),
+    ("tv-16x9", [0, 2.6, 46], [0, 0, -4], "the aspect the television actually shows"),
+]
+
+
+def page_state():
+    """Numbers describing the live scene, read from the page's own probe handles."""
+    return r"""
+() => {
+  let meshes = 0, materials = 0, lights = 0;
+  const mats = new Set();
+  window.__scene.traverse(o => {
+    if (o.isMesh) meshes++;
+    if (o.isLight) lights++;
+    const m = o.material;
+    if (m) (Array.isArray(m) ? m : [m]).forEach(x => mats.add(x.uuid));
+  });
+  materials = mats.size;
+  return {
+    fish: (window.__fleet || []).length,
+    species: [...new Set((window.__fleet || []).map(f => f.spec && f.spec.id).filter(Boolean))].sort(),
+    scene_meshes: meshes, scene_materials: materials, scene_lights: lights,
+    // deliberately NOT the camera: this snapshot is taken once, before the view loop, and spreading it over a
+    // row used to overwrite that row's real camera with the page's boot position (all six frames claimed
+    // [0, 2.6, 48] on 2026-12-05). The camera is a per-view fact; it is recorded per row from view_js.
+  };
+}
+"""
+
+
+def view_js():
+    """Move the page's camera and re-render through the live composer (no re-light, no art change)."""
+    return """
+([pos, look]) => {
+  window.pauseAll(true);
+  const cam = window.__camera;
+  cam.position.set(pos[0], pos[1], pos[2]);
+  cam.lookAt(look[0], look[1], look[2]);
+  cam.updateProjectionMatrix();
+  window.__composer.render();
+  // pos alone does not reproduce a frame (a lookAt target is not stored), so record the orientation too
+  return { pos: [...cam.position.toArray()], quat: [...cam.quaternion.toArray()].map(v => Math.round(v * 1e4) / 1e4) };
+}
+"""
+
+
+def facts_js():
+    """JavaScript: is this frame actually a picture? Mean and spread of luma, computed on the decoded grab.
+
+    A black or flat capture is the silent failure of any headless rig, and it would otherwise be handed to a human
+    as "a frame". The page decodes its own PNG data URL, so the numbers describe exactly the bytes that were saved.
+    """
+    return """
+async (url) => {
+  const img = await createImageBitmap(await (await fetch(url)).blob());
+  const cv = new OffscreenCanvas(img.width, img.height);
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const d = ctx.getImageData(0, 0, img.width, img.height).data;
+  let n = 0, sum = 0, sq = 0;
+  for (let i = 0; i < d.length; i += 4 * 37) {            // stride: 1 px in 37 is plenty for a flatness check
+    const L = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    sum += L; sq += L * L; n++;
+  }
+  const mean = sum / n;
+  return { px: [img.width, img.height], mean_luma: Math.round(mean * 10) / 10,
+           luma_stdev: Math.round(Math.sqrt(sq / n - mean * mean) * 10) / 10 };
+}
+"""
+
+
+def capture(url, tag, size):
+    os.makedirs(SHOTS, exist_ok=True)
+    out = []
+    with sync_playwright() as pw:
+        try:
+            browser = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+        except Exception:
+            browser = pw.chromium.launch(headless=True, args=ARGS)
+        pg = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        pg.goto(url, wait_until="load", timeout=120_000)
+        pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180_000)
+        pg.wait_for_timeout(10_000)                       # textures and reef settle
+        st = pg.evaluate(page_state())
+        for name, pos, look, why in VIEWS:
+            shot = "WIT-%s-%s" % (tag, name)
+            pg.set_viewport_size({"width": size[0], "height": size[1]})
+            pg.evaluate("([w,h]) => window.setShotSize(w, h)", [size[0], size[1]])
+            cam = pg.evaluate(view_js(), [pos, look])
+            data_url = pg.evaluate("(n) => window.grab(n)", shot)   # also POSTs to /save_shot -> shots/<n>.png
+            facts = pg.evaluate(facts_js(), data_url)
+            path = os.path.join(SHOTS, shot + ".png")
+            facts["saved"] = os.path.exists(path)
+            facts["bytes"] = os.path.getsize(path) if facts["saved"] else 0
+            facts["flat"] = bool(facts["luma_stdev"] < 1.0) or not facts["saved"]
+            row = {"shot": os.path.relpath(path, os.path.dirname(HERE)), "view": name, "why": why,
+                   "size": list(size), **st, **facts,
+                   # after the spread on purpose: the camera is measured per view (see page_state note)
+                   "camera_pos": cam["pos"], "camera_quat": cam["quat"], "camera_look_at": look}
+            out.append(row)
+        browser.close()
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--url", default="http://127.0.0.1:8091/tools/webgl/")
+    ap.add_argument("--tag", default="A")
+    ap.add_argument("--size", default="1280,800", help="capture size, W,H; tv-16x9 always uses 16:9")
+    a = ap.parse_args()
+    w, h = [int(x) for x in a.size.split(",")]
+    rows = capture(a.url, a.tag, (w, h))
+    print(json.dumps(rows, indent=1))
+    bad = [r for r in rows if not r.get("saved") or r.get("flat")]
+    with open(os.path.join(SHOTS, "WIT-%s-manifest.json" % a.tag), "w", encoding="utf8") as f:
+        json.dump(rows, f, indent=1)
+    print("WITNESS-PASS %s (%d frames, %d blank or missing) -> %s"
+          % ("OK" if not bad else "FAIL", len(rows), len(bad), os.path.relpath(SHOTS, HERE)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

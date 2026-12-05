@@ -8645,3 +8645,78 @@ with fish art under it must not read as a breach); `--selftest` 10/10 PASS. That
 head-room figure for the fleet: one more full art set crosses the trigger.
 
 Nothing was painted, promoted or deployed; no shipped byte, provenance row, manifest entry or gate threshold moved.
+
+## 2026-12-05 — Standing-goal law clarified: a named human word never parks the round
+
+The human asked what in my instructions made me stop with two verdicts open when stories remained. The literal
+answer: the turn law's third legal ending ("the human word it is waiting for named in words"), read as permission
+to end the *round* rather than the *turn*. That reading contradicts the 2026-11-21 gate law ("the round KEEPS
+WORKING on everything unblocked; stopping to ask is not a permitted autonomous action"), and nothing in either
+clause said what to do when every queued story is gated.
+
+Resolved in `AGENTS.md`: a named human word ends a lane, never the round; with all stories gated, the round opens
+the witness pass (capture live frames, look at them, file or fix what the eye finds) and continues until the human
+says stop. Idling on a green suite is recorded as a fault in its own right.
+
+## 2026-12-05 — Witness pass (first one run under the standing-goal law): one real fault, two false alarms
+
+The round was fully gated (V-64, V-65), so per the law added this morning it opened the witness pass
+instead of stopping. `pilot/witness_pass.py` froze the live studio at six views: 18 fish, 782 meshes, 115
+materials, no flat frames. Three verdicts came out of looking, and two of them were against my own eyes.
+
+**False alarm 1 — "the marine snow is rendering as confetti".** A stippled patch in the poster frame
+(px 478..548 x 468..522) looked like square particle dots. Measured: hiding all 420 snow motes changed
+**1 pixel of that patch** (254 px frame-wide, peak 73 luma; with a soft round sprite instead, 81 px, peak
+17). The snow is not the fault. It is still untextured `Points` (particles.js:81, no `map`, while bubbles do
+carry a sprite) — a real difference from the round-sprite state, worth 254 px of harder dots at 0.02% of the
+frame, and the standing particle audit never looks at snow shape. Noted, not shipped.
+
+**False alarm 2 — "fish have a dark halo".** Measured on base-vs-fish-hidden frames: the ring 1-2 px outside
+every fish silhouette reads **+12.4 luma brighter** than open water, not darker. There is no keying halo on the
+GLB fish. (The dark bands I saw are the species' own markings.)
+
+**Confirmed law, not drift — the violet ceiling.** Live uniforms: `uTop #9b30f0`, `uMid = uLow = #6e98ad`, and
+`fog.color #6e98ad`, so the fog-equals-backdrop law holds on the running page. Today's top band reads
+[183, 103.5, 223.9] against the VERIFY-09-applied reference frame at [178.6, 114.4, 221.4]: same grade. The
+"too pink" reading is the approved PSYCHE look.
+
+**The real fault — a scan sea fan that cannot resolve.** New instrument `pilot/pixel_attribution.py` (hide
+one group at a time, measure what the box loses) names the owner: scan fans 380 px of the box at peak 136
+luma, coral kit 760 px, snow 2 px. `tmp/wit_fan_measure.py` then measured why: that fan instance sits 65.0
+units out and covers **57x56 px while carrying 71,998 triangles — about 22 triangles in every square pixel**
+(two instruments agree: 22.0 from the world-bbox projection, 22.5 from the screen-bbox one). A
+gorgonian is all thin features; below one pixel they rasterise as stipple. No pigment work can fix it, and
+none is asked for (fan colour is signed off). Filed as **V-66**, art/placement verdict.
+
+**A gate blind spot found on the way.** `pilot/reef_detail_density.py` prints one density number per family:
+its *largest, sparsest* instance, at an assumed 1927x1862 canvas. Faces per pixel go **up** with distance and
+**up** as the canvas shrinks, so the number reported is the most optimistic one available. Measured for
+fan_med, same run, effects separated: at the studio canvas the printed number is 2,269 fpk against **15,470
+fpk for the family's own densest instance — 6.8x from instance choice alone**; at the 1280x720 canvas the
+channel shows, 15,178 fpk printed against **103,461 fpk densest — 6.8x again from instance choice, then 6.7x
+more from the canvas**, so the figure a reader of that table trusted sat **45x below** what the shipping
+aspect draws. Far `rock_09` instances measure 1.68M fpk: 74,496 faces in a 9 px silhouette. The report now
+prints both extremes and takes `--canvas`; the NEEDS advice is untouched, because that is an art decision.
+Also new: `pilot/reef_screen_density.py` (live page, per instance, real canvas) and `pilot/crop_panel.py`
+(labelled crop comparison for cards).
+
+**The census then outed something bigger than the fan.** Measured in the live page at the capture canvas
+(`shots/V66/live_density.txt`), the densest thing on screen is not reef at all: a **fish instance runs 401.8
+triangles per square pixel**, then the far rocks at 393.5, while the fan that started this is only 22.5. Out
+of the files themselves (`shots/V66/fish_glb_faces.txt`), `achilles_tang_webgl.glb`, `convict_tang_webgl.glb`
+and `yellow_tang_webgl.glb` each carry **993,280 faces**, and the scene totals 29,165,580 triangles across
+233 root instances. None of it reaches the television — the channel shows baked sprite frames — but the
+studio is the tool that authors the spec, and nothing in `check_all` measures apparent density at all, so
+this number is unguarded. Wiring a gate is a gate decision, so it is filed as **V-67**, not wired by me.
+
+**Witness corroboration for the already-open V-65.** The pale barred fish in that same poster frame is named
+by raycast as `convict_tang_v2_skin` — one of the four species V-65 measured pale. So the pale look is
+visible in the production tank, not only in a bake probe. Annotated on the V-65 card; no new verdict there.
+
+**A false measurement in my own driver.** All six witness rows claimed camera [0, 2.6, 48]: the page-state
+snapshot, taken once before the view loop, was spread *over* each row's real camera. Fixed in
+`pilot/witness_pass.py` (camera now recorded per view, with the quaternion, after the spread). Nothing quoted
+from a witness manifest before this fix is trustworthy on that field.
+
+No shipped byte, provenance, manifest or gate changed in this round. Frames and reports:
+`tools/webgl/shots/V66/`.

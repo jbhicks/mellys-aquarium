@@ -141,6 +141,23 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   sized by measurement: 4000-step night windows with early exit, 600 s day budget that
   exits once the required event set exists, `walkS=`/`nightWalk=` on the law lines, prod
   timeout 95 → 240 s; 11 stage runs 0 failures). `fe983a5` + this commit.**
+- **WITNESS PASS (A, 2026-12-05) — REPORTED, four lanes now wait on the human word.**
+  First pass run under the standing-goal law: `pilot/witness_pass.py` froze six views
+  (18 fish, 782 meshes, 115 materials, no flat frame). Two eye-suspicions died in
+  measurement (marine snow: hiding all 420 motes moved 1 px of the suspect box; dark
+  fish halo: the ring 1–2 px outside silhouettes reads +12.4 luma *brighter*), the violet
+  ceiling re-confirmed as the approved PSYCHE grade, and one real fault was named: the
+  poster-distance sea fan, 65.0 units out, 71,998 triangles into 57x56 px ≈ 22 faces/px²
+  → **V-66**. The census that found it also found nothing measuring apparent density at
+  all (densest on-screen object is a *fish*, 401.8 faces/px²; three fish GLBs carry
+  993,280 faces each) → **V-67**. New instruments, all report-only, no shipped byte,
+  manifest or gate touched: `pilot/pixel_attribution.py`, `pilot/reef_screen_density.py`,
+  `pilot/crop_panel.py`; `pilot/reef_detail_density.py` now prints its densest instance
+  and takes `--canvas` (it had only ever printed the most optimistic number). Also fixed
+  `pilot/witness_pass.py`, whose manifest claimed one camera for all six views.
+  **NEXT: the human word on V-66 (A lighter far fan / B move fans nearer / C keep) and
+  V-67 (A report-only stage / B hard limit / C hand tool); reproduce with
+  `python3 tools/webgl/pilot/reef_screen_density.py`.**
 - **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
   two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
   shipped bytes untouched, out/ == geometry-only candidate verified; funding call

@@ -213,6 +213,67 @@ def scan_docs():
 
 
 CURATED = [
+    ("sea-fan-speckle-66",
+     "THE REEF'S SEA FAN BREAKS UP INTO SPECKLES AT POSTER DISTANCE",
+      "A witness pass is the round freezing live frames and looking at them on purpose. Six views, eighteen "
+      "fish, and no idling while verdicts sat. Two of my own guesses died in the measuring, and the one "
+      "that survived is this card.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "witness = one round of looking at frozen frames.\n"
+      "fan = the sea-fan coral, with thin branches.\n"
+      "face = one flat piece of a 3D model.\n\n"
+      "WHAT THE PANEL SHOWS. On the left is the reef exactly as it runs now. In the middle I switched the "
+      "scan fans off, and the speckle went with them, which is how I know the fans own it. The small "
+      "picture on top marks where in the frame you are looking.\n\n"
+      "WHY IT SPECKLES. This fan sits 65 units back, so it only covers 57 by 56 pixels, yet it carries "
+      "71,998 faces. Roughly 22 of them land inside every single pixel. Branches thinner than a pixel cannot "
+      "be drawn, so what you see is their leftovers.\n\n"
+      "WHY PAINT IS NOT THE ANSWER. The fan's colour was signed off twice, and this is not a colour fault "
+      "at all. You cannot paint a shape the screen has no room for.\n\n"
+      "WHAT I GOT WRONG FIRST. I blamed the drifting snow, and the check said no: hiding all 420 snow motes "
+      "moved one pixel of that box. The snow was innocent, so my wrong guess is on the record too.\n\n"
+      "WHAT I HAVE NOT DONE. Nothing was repainted, moved, gated or shipped, and the reef runs exactly as "
+      "it did this morning.\n\n"
+      "HOW TO SEE IT YOURSELF. From the repo root:\n"
+      "`python3 tools/webgl/pilot/pixel_attribution.py --box 478,468,548,522 --tag ATTRP`\n"
+      "That switches one object group off at a time and counts the pixels the box loses, so a claim about "
+      "the picture comes with the object's name attached. No files are written.\n\n"
+      "YOUR CALL: A, give the far fans a lighter model, so the shape survives small. B, move the fans "
+      "nearer, where the shape already survives. C, keep it as it is.",
+      "shots/V66/fan_stipple.png, shots/V66/fan_instances.txt, shots/V66/live_density.txt",
+      "tools/webgl/pilot/pixel_attribution.py, tools/webgl/pilot/reef_screen_density.py, "
+      "tools/webgl/pilot/reef_detail_density.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
+    ("fish-face-density-67",
+     "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 90 PIXELS WIDE",
+      "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
+      "defect you can see. It is a number nobody watches.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "witness = one round of looking at frozen frames.\n"
+      "face = one flat piece of a 3D model.\n"
+      "gate = a suite check that can turn red.\n\n"
+      "WHAT I COUNTED. The densest thing on screen is a fish, at 402 faces inside every square pixel, with "
+      "the far rocks behind it at 394. Compare the sea fan from the other card, which only manages 22. Out "
+      "in the files, three fish models carry 993,280 faces each, and the scene as a whole is 29,165,580 of "
+      "them.\n\n"
+      "WHY THAT IS NOT A LOOK FAULT. Excess detail does not look bad, it just sits there and costs, and the "
+      "fish I measured is roughly 90 by 45 pixels on screen. Almost a million faces, with almost nothing to "
+      "describe.\n\n"
+      "WHY IT STILL MATTERS. This page is the studio, and the studio is the spec the baked frames come out "
+      "of, so a heavy page is a slow studio.\n\n"
+      "WHAT IS NOT AT RISK. The channel ships sprite frames, and none of these faces ever reach a "
+      "television.\n\n"
+      "WHAT I HAVE NOT DONE. I wired nothing into the suite, because a check that can turn red is your "
+      "call rather than mine.\n\n"
+      "HOW TO SEE IT. From the repo root:\n"
+      "`python3 tools/webgl/pilot/reef_screen_density.py`\n"
+      "It lists every visible object with its distance, its size on screen, and its faces per pixel, and it "
+      "writes nothing at all.\n\n"
+      "YOUR CALL: A, add the census as a report-only stage that cannot fail a build. B, add it with a hard "
+      "limit that does fail one. C, leave it out of the suite.",
+      "shots/V66/density_bars.png, shots/V66/live_density.txt, shots/V66/fish_glb_faces.txt, "
+      "shots/V66/density_channel_canvas.txt",
+      "tools/webgl/pilot/reef_screen_density.py, tools/webgl/pilot/reef_detail_density.py, "
+      "docs/DECISION-LOG.md"),
     ("pale-four-not-cutout-bakes-65",
      "THE FOUR PALE FISH DO NOT SHIP FROM THE FILE YOUR VERDICT NAMED",
       "V-60 told me to paint an eye into one pale fish's cutout and bake it again. Before painting "
@@ -220,7 +281,8 @@ CURATED = [
       "not.\n\n"
       "WHAT THE WORDS MEAN.\n"
       "bake = a picture turned into swim frames.\n"
-      "skin = the picture wrapped on a model. film = shots rendered from it.\n\n"
+      "skin = the picture wrapped on a model. film = shots rendered from it.\n"
+      "witness = one round of looking at frozen frames.\n\n"
       "WHAT I MEASURED. I baked each cutout again with no paint at all, then compared it with the "
       "shipped sheet. Not one cell of the twelve matched, for any of the four. The shapes are far off "
       "as well. The yellow tang bake is 4,049 body pixels, where the shipped fish is 4,856. The "
@@ -245,6 +307,9 @@ CURATED = [
       "HOW TO SEE IT. Run this from the repo root to rebuild the whole table.\n"
       "`.venv/bin/python tools/webgl/pilot/eye_pale_route_check.py --baked humuhumu=tmp/v60/humuhumu`\n"
       "It prints the route, the bake comparison, and the eye counts at each stage. It writes no art.\n\n"
+      "WHAT THE RUNNING TANK SHOWS (2026-12-05, witness pass). The pale barred fish in the production "
+      "frame is named by its own skin texture: convict_tang_v2_skin. It is one of the four. So the pale "
+      "look is visible in the tank that runs today, not only inside a bake probe.\n\n"
       "YOUR CALL: A, paint the skin and film one pale fish. B, wait for the V-64 route answer first. "
       "C, record it and stop.",
      "shots/V60/route_check.txt, shots/V60/eye_marks.png",
@@ -1975,6 +2040,36 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-66", "card": "sea-fan-speckle-66", "status": "open",
+     "title": "The reef's sea fan breaks up into speckles at poster distance",
+     "short": "The fan 65 units back covers 57x56 px and carries 71,998 faces, about 22 in every pixel. "
+              "Hiding the scan fans takes the speckle with them. Hiding the snow moved one pixel.",
+     "ask": "WHAT YOU ARE BEING ASKED: what to do with the far sea fans.\n"
+            "A. Give them a lighter model, so the fan keeps its shape when it is small. New art, then the "
+            "reef gates again. Recommended if you want the poster frame clean.\n"
+            "B. Move the fans nearer, where the shape already survives. Placement only, no new art.\n"
+            "C. Keep as it is. At TV size the fan is a speck, and the panel shows the honest crop.\n"
+            "WHAT IS AT STAKE: measured 2026-12-05, the fan at 65.0 units covers 57x56 px with 71,998 "
+            "faces, about 22 faces per pixel. Hiding the scan fans changes 380 px of the suspect box, "
+            "peak 136 luma. Hiding all 420 snow motes changed 1 px, so the snow is cleared.\n"
+            "WHAT I DID NOT DO: no art, placement, manifest, gate or shipped byte was touched.",
+     "stories": ["WITNESS", "REEF-03", "fan_med"],
+     "unblocks": ["a speckle-free poster frame", "whether the reef scans need a lighter far level at all"],
+     "created": "2026-12-05"},
+    {"vid": "V-67", "card": "fish-face-density-67", "status": "open",
+     "title": "The tank draws a near-million-face fish at 90 pixels wide",
+     "short": "No check counts how thick the art is per pixel. The live page now does: the densest fish "
+              "runs 402 faces per square pixel, and three fish models hold 993,280 faces each.",
+     "ask": "WHAT YOU ARE BEING ASKED: whether the density census becomes a suite stage.\n"
+            "A. Wire it as report-only. It prints faces per pixel and cannot fail a build. Recommended.\n"
+            "B. Wire it with a hard limit, so a heavy model reddens the suite. We agree the number first.\n"
+            "C. Leave it as a tool. I run it when a witness pass asks.\n"
+            "WHAT IS AT STAKE: the scene renders 29,165,580 faces, and nothing counts what reaches the "
+            "screen. That is how a 71,998-face fan ended up 57 px wide without anyone being told.\n"
+            "WHAT I DID NOT DO: no stage added, no gate moved, and no model simplified.",
+     "stories": ["WITNESS", "REEF-05", "STUDIO COST"],
+     "unblocks": ["a measured density guard", "studio render-cost work"],
+     "created": "2026-12-05"},
     {"vid": "V-65", "card": "pale-four-not-cutout-bakes-65", "status": "open",
      "title": "The four pale fish do not ship from the file V-60 named",
      "short": "V-60 said paint the cutout and re-bake. I baked each cutout with no paint and "

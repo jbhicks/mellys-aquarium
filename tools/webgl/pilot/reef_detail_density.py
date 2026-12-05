@@ -100,6 +100,13 @@ def triples(body):
 
 
 def main():
+    global CANVAS
+    for i, arg in enumerate(sys.argv):
+        if arg == "--canvas" and i + 1 < len(sys.argv):
+            # The table's absolute numbers are a property of the assumed canvas: apparent px scale is
+            # proportional to canvas height, so faces-per-kilopixel goes up as the canvas goes down.
+            # 1927x1862 was the studio window when this was written; the channel shows 1280x720.
+            CANVAS = tuple(int(v) for v in sys.argv[i + 1].split(","))
     src = open(MAIN, encoding="utf-8", errors="replace").read()
     rows = []
 
@@ -147,7 +154,13 @@ def main():
     print("lens fov %.0f  canvas %dx%d  camera %s" % (FOV_DEG, CANVAS[0], CANVAS[1], CAM))
     print("rock_09 faces: %s   (one mesh, %d instances)" % ("{:,}".format(rfaces) if rfaces else "?", len(triples(rb))))
 
-    # per family: worst (largest, sparsest) instance is what the eye sees
+    # per family: the LARGEST (sparsest) instance, and - new 2026-12-05 - the DENSEST one.
+    # The old single number called the biggest instance "worst", which is right for the "low-poly and plastic"
+    # complaint. It is exactly backwards for the other fault class: faces per pixel RISES with distance, so the
+    # instance that rasterises into confetti is the far small one. The witness pass measured this on live bytes:
+    # fan_med at d=65 covers 57x56 px with 71,998 triangles = ~22,600 faces/kpx, ten times the "fpk worst" this
+    # table has always printed for the family. Both extremes are now reported, and nothing else changed - the
+    # NEEDS advice below still keys off the sparsest instance, because that is what it was written for.
     fam = {}
     for r in have:
         e = fam.setdefault(r["kind"], dict(n=0, faces=r["faces"], source=r["source"], big_px=0,
@@ -156,17 +169,19 @@ def main():
         if r["px"] > e["big_px"]:
             e["big_px"] = r["px"]
             e["worst"] = r
+        if e.get("densest") is None or r["fpk"] > e["densest"]["fpk"]:
+            e["densest"] = r
         e.setdefault("fpks", []).append(r["fpk"])
-    print("\n%-14s %3s %8s %8s %7s  %9s  %8s   %s" % (
-        "family", "n", "faces", "src faces", "big px", "fpk worst", "headroom", "biggest instance"))
-    print("-" * 104)
+    print("\n%-14s %3s %8s %8s %7s  %9s  %9s  %8s   %s" % (
+        "family", "n", "faces", "src faces", "big px", "fpk worst", "fpk densest", "headroom", "biggest instance"))
+    print("-" * 116)
     for k, e in sorted(fam.items(), key=lambda kv: kv[1]["worst"]["fpk"]):
         w = e["worst"]
         hr = (e["source"] / e["faces"]) if (e["source"] and e["faces"]) else None
-        print("%-14s %3d %8s %9s %7d  %9.0f  %8s   (%.0f, %.0f) h %.2f u  %.0f px  d %.0f" % (
+        print("%-14s %3d %8s %9s %7d  %9.0f  %9.0f  %8s   (%.0f, %.0f) h %.2f u  %.0f px  d %.0f" % (
             k, e["n"], "{:,}".format(int(e["faces"])),
             "{:,}".format(int(e["source"])) if e["source"] else "-",
-            w["px"], w["fpk"], ("%.1fx" % hr) if hr else "-", w["x"], w["z"], w["h"], w["px"], w["dist"]))
+            w["px"], w["fpk"], e["densest"]["fpk"], ("%.1fx" % hr) if hr else "-", w["x"], w["z"], w["h"], w["px"], w["dist"]))
 
     dense = [e["worst"]["fpk"] for e in fam.values()]
     med = sorted(dense)[len(dense) // 2]
@@ -183,6 +198,19 @@ def main():
                    if cap and cap >= need else
                    ("source-capped: max %s" % "{:,}".format(cap) if cap else "NO HEADROOM - source == deployed"))
         print("   %-12s %6.0f fpk  need %s  ->  %s" % (k, e["worst"]["fpk"], "{:,}".format(need), verdict))
+
+    # The other fault class, new 2026-12-05. fpk rises with distance, so the instance that rasterises into
+    # stipple is the FURTHEST one, not the nearest: the witness pass named such a patch (pilot/
+    # pixel_attribution.py -> the scan fan, 380 px of the box) and measured 22,556 faces/kpx on live bytes at
+    # d=65, ten times the "fpk worst" this table printed for the same family. Report only: no NEEDS advice
+    # here, because the fix (decimate, LOD, or move it nearer) is an art decision, not a budget one.
+    print("\nDENSEST INSTANCES (the aliasing side: faces per 1000 px^2 of screen area, rises with distance)")
+    print("   %-14s %6s %7s %10s %11s" % ("family", "dist", "px", "faces", "fpk"))
+    for r in sorted(have, key=lambda r: -r["fpk"])[:8]:
+        print("   %-14s %6.0f %7.0f %10s %11.0f" % (r["kind"], r["dist"], r["px"],
+              "{:,}".format(int(r["faces"])), r["fpk"]))
+    print("\nCompare against the live page (measured at the capture canvas, not projected): "
+          "python3 tools/webgl/pilot/reef_screen_density.py")
     return 0
 
 

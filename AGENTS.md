@@ -149,6 +149,11 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   stage `coord-stalled-lanes`, coord README §6 v2.4) convicts a row that does neither, and convicts a
   command lane that stopped moving. Blocked-on-human lanes are exempt from age by construction:
   a waiting room is not a stall.
+- **A named human word ends a LANE, never the round (human instruction 2026-12-05):** the three legal turn
+  endings above are about not vanishing silently, not permission to park the goal. When every queued story is
+  gated, the round does NOT stop: it opens the witness pass — capture live frames through `grab()`, look at
+  them, and file or fix what the eye finds — and it keeps going until the human says stop. Idling while the
+  suite is green is itself a fault, because a quiet lane is exactly how the fleet loses a day.
 - **Decisions stay with the orchestrator:** new source art, a different render
   architecture, lowering a gate, changing runtime behavior, or deploying to
   hardware requires orchestrator approval. Unresolved/inconclusive evidence is
