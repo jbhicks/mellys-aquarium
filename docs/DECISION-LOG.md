@@ -8361,6 +8361,11 @@ probe 15/15, anatomy 12/12.
   sentence into one run. `review_page --check` caught it; the fix closes the lead-in with a period so the command
   sits between two real sentences. V-62 now reads at grade 4.5 with its longest sentence at 34 words.
 
+- **A hub mechanics fact worth writing down, found while proving the page.** `tools/review_page.py` is not
+  byte-idempotent: it stamps `updated <date> <time>` into `index.html` and `verify.html`, and both are tracked, so
+  every regeneration dirties the tree even when no card changed. Measured: two runs ten minutes apart, content
+  identical except `updated 2026-12-04 22:47` versus `22:50`. Consequence for the next round: that two-line diff is
+  churn, not evidence, and it must not be committed as if it were a verdict change.
 - **Honest limits, stated before someone else finds them.** The record holds **one** anchor for **one** species,
   so the proposed guard protects one human-verified point today and earns more only when more anchors exist; the
   picker that would supply them is a separate ask, not this one. And the run that "proves" the checker works is
