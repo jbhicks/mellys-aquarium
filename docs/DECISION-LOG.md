@@ -8205,3 +8205,40 @@ probe 15/15, anatomy 12/12.
   re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Reversal: one word restores the previous
   default by deleting the `?? 1.0` fallback's counterpart - the code default is deliberately the current
   behaviour, so the fix adds a capability rather than changing an output.
+
+## 2026-12-04 — V-60 route A measured FALSE on all four fish: the head-on film carries no pupil, and the choice narrows to paint or record [A]
+
+- **The question.** V-60 asked how three pale fish get an eye in the frame that ships. Road A was "film it
+  from the model", and the spotfin run had already said no for that one species. Each of the three is a
+  different model, so the same test was owed to each before paying for any film round. Nothing was taken on
+  the spotfin's answer alone.
+- **The run.** `python3 tools/webgl/pilot/fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant --prefix
+  V60RIGID --bend 0` -> `{"done": 3, "bad": []}`, 15 negatives, 0 shader errors, and the run line now
+  records `bend: 0` truthfully (that is the flag the same morning's fix made real). Probe:
+  `tools/webgl/pilot/eye_headon_film_test.py`; evidence `shots/V60/eye_marks.png` (every counted mark drawn
+  on the fish) and `shots/V60/eye_marks_sheet.txt`.
+- **The poses are genuinely frontal, measured before judging them.** Width collapses while height is held:
+  1110 -> 497 px over a 499 px body, 1114 -> 198 over 527, 827 -> 372 over 360. A side view would have kept
+  the long axis, so these are faces, not flanks.
+- **Verdict: no pupil on any of the three, each for its own reason.** convict_tang 47 px against 346 px,
+  w/h 0.31 and 1.05, symmetry 0.14, both on solid head: one mark plus its neighbour, not a pair. humuhumu
+  504 px against 765 px, w/h 0.20 and 0.42, symmetry 0.66, on solid head: the blue face stripe wrapping
+  round the head. hawaiian_sergeant 46 px against 46 px, symmetry 1.00, and the body beneath each mark is
+  0.03 of the widest row: pectoral fin tips. Three distinct failure modes is what a working detector looks
+  like; one shared reason would have indicted my own rig instead of the art.
+- **Three instrument faults found in my own probe, all fixed before a number was quoted.** (1) The
+  per-species control threshold was a raw 3rd percentile of that fish's own luma, which sits near black on a
+  dark fish, so humuhumu came back UNTESTED; it is now a clipped dark-pigment band and is described as
+  pigment, never as a pupil detector. (2) A lateral eye-separation test was written, convicted all three at
+  once, and deleted: inter-pupil distance lives across the head, and a side view cannot measure that axis.
+  A detector that fails every subject identically is describing itself. (3) Presence and symmetry alone
+  passed the sergeant and were wrong, which is why the solid-head and pupil-shape checks exist now.
+- **Stated limit.** The test answers "is there dark paint where a front view puts pupils". It cannot show an
+  eye that is not painted, and it does not prove the animal has none; it proves the render has nothing there.
+- **Consequence.** Route A is closed for all four fish, so the road is now B (paint an eye into the head-on
+  frame, the route already chosen for the garibaldi and the mandarin) or C (record the four as shipping
+  without an eye, which stops the checker scoring a thing that is not there). V-61's option B was edited the
+  same round, because it promised that one film run would settle both cards and that is no longer true.
+- **Untouched, and why the word is owed.** No art, no provenance row, no manifest, no threshold, no gate
+  change, no deploy, no zip re-stage (build 47 stands: 13,534,813 B, sha256 `8f306fa9...`). Art promotion
+  needs its own word, and so does the B-or-C route choice.

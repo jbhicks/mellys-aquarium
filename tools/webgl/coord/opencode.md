@@ -1095,3 +1095,36 @@ SIDE of the head, so a camera in front of it never receives it. `shots/V54/eye_z
 **NEXT: `python3 tools/webgl/pilot/fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant --prefix
 V60RIGID --bend 0`** against serve.py :8091, then crop the head zones and look, because V-60's card asked
 whether the film route generalises and the spotfin says it may not.
+
+## 2026-12-04 (A-opencode) — V-60 measured on all four fish: road A is dead, and my own detector was wrong twice
+
+Ran the three-species film the board owed (`fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant
+--prefix V60RIGID --bend 0`): 15 negatives, `{"done": 3, "bad": []}`, 0 shader errors, `bend: 0` recorded.
+Answer: **no pupil in any head-on frame**, so route A is closed for the whole four fish, and V-60 is now a
+two-way choice (B paint / C record). Frontal poses verified before judging them — width collapses, height
+holds (1110->497 of 499; 1114->198 of 527; 827->372 of 360), so these are faces and not flanks.
+
+What the probe is worth came out of fixing it three times on my own mistakes:
+
+1. a per-species threshold taken as the 3rd percentile of the fish's own luma lands near black on a dark
+   fish, so humuhumu silently came back UNTESTED. Now a clipped dark-pigment band, and described as pigment.
+2. I wrote a lateral eye-separation test ("a face must be wide enough to hold two eyes") and it convicted
+   all three fish at once. Inter-pupil distance is measured *across* the head, which is the axis a side
+   view cannot see. Deleted, and the reason is left in the file header so nobody re-adds it. A detector
+   that fails every subject the same way is describing itself, not the fleet — that is FISH-ART-10 E1's
+   ruling, and this time the detector was mine.
+3. Presence + symmetry alone said the sergeant had an eye pair. It scores a perfect 1.00 and both marks sit
+   on pectoral fin tips, where the body is 0.03 of the widest row. Hence the solid-head and pupil-shape
+   checks, and hence the rule that each species is convicted by its own named reason.
+
+Evidence: `shots/V60/eye_marks.png` (each counted mark boxed on the fish, beside its own broadside control)
+and `shots/V60/eye_marks_sheet.txt`; probe promoted out of `tmp/` to `pilot/eye_headon_film_test.py` so the
+human can re-run what was quoted — it reproduces the shipped sheet byte-for-byte. Hub V-60 rewritten to
+carry the counts, its limit, and the narrowed ask (served bytes grepped at `:8094`, `--check` PASS, V-60
+grade 3.3); V-61's option B corrected the same round because it promised one run would settle both cards.
+Two splices my own text edits left in the served card (a stranded fragment, a glued sentence) passed the
+prose gate at grade 3.4 and were caught only by reading the rendered page — logged, because a green suite
+is not a proof.
+
+**NEXT: the human word on hub V-60 — B (paint) or C (record), all four or one at a time.** No art, gate,
+threshold, deploy or zip touched; build 47 still stands.

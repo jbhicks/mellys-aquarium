@@ -257,8 +257,8 @@ CURATED = [
       "WHAT THE CHOICES ARE.\n"
       "A. Thicken the ring in the cutout, at the spec above, and re-bake. Garibaldi first, one "
       "fish, since it is the one I can measure. The mandarin needs a hand, not a spec.\n"
-      "B. Film the head-on frames from the model. This also answers V-60, so one run settles two "
-      "cards.\n"
+      "B. Film the head-on frames from the model. I ran it: four fish, camera straight in front, no "
+      "pupil in any of them. So it answers neither card now.\n"
       "C. Record the honest limit: 10 luma over the head ships today, and close the lane.\n"
       "I would take A on the garibaldi, then look. My earlier pick was aimed at the wrong file.\n\n"
       "WHAT THE WORDS MEAN.\n"
@@ -633,7 +633,7 @@ CURATED = [
      "tools/webgl/pilot/V52C-turn-path-PLAN.md, tools/webgl/pilot/eye_other_frames.py, "
      "source/main.brs, tools/fish-photo/swim.py"),
     ("pale-no-eye-60",
-     "THREE PALE FISH HAVE NO EYE IN THE FRAME THAT SHIPS",
+     "FOUR HEAD-ON FILMS, AND NOT ONE EYE: SO PAINT IT OR RECORD IT",
      "Your answer on the last card moved this out of the checker and into the art. Three fish have no "
      "eye to point at, and I cannot fix that with anchors.\n\n"
      "WHAT I MEASURED AFTER YOU ANSWERED.\nOur own source render has the eye on all four. Each one is a "
@@ -644,25 +644,21 @@ CURATED = [
      "us. So the warp carries the dark stripe and drops the pupil. Baking it again cannot help, because "
      "the same side view goes in both times.\n\n"
      "WHAT EACH ROAD COSTS.\n"
-     "A. Film the head-on frames from the model. The eye is already on the model, so a camera pointed at "
-     "the front should catch it. One run per fish. The risk is the face: you said the sergeant has not "
-     "much of one, and a front view of a weak model will show that at full size.\n"
+     "A. Film the head-on frames from the model. THIS IS THE RUN I HAVE NOW DONE, and it is a dead end: "
+     "the film section below has the counts. Left on the list only so the choice history stays readable. "
      "B. Paint an eye into the frame. This is the road you picked for the garibaldi and the mandarin. "
      "Hand work per fish, and the paint has to survive the bake.\n"
      "C. Leave the frames as they are, and record in words that these species ship without an eye. The "
      "checker then stops calling it a score.\n\n"
-     "WHAT I WOULD DO.\nTry A on one fish first. You already said yes to filming the spotfin head-on "
-     "from a model we own, so that run answers this card too. If the eye lands, A is the road for the "
-     "rest. If it does not, B is the only road left, and I will say so.\n\n"
-     "WHAT THE SPOTFIN FILM ANSWERED, AND IT IS BAD NEWS FOR ROAD A.\n"
-     "I ran the film you approved, with the camera fault found and switched off, so this is the "
-     "cleanest front view the model can make. It has no eye in it. Two eyes must sit at the left "
-     "and right edges of a face, and there is nothing at either edge. That model paints its eye on "
-     "the side of the head, so a camera in front of it never sees it. I promised to say so plainly "
-     "if the eye did not land, so: it did not land. Road A cannot give the spotfin an eye. Each of "
-     "your three fish is a different model, so the same one-run test is owed to each before you "
-     "pay for a film round. If it fails there too, road B is the only road left, and road C is the "
-     "honest label on the way.\n\n"
+     "WHAT I WOULD DO.\nAt the time I wrote this, try A on one fish first. I did, and then I did it to "
+     "all four. The counts are at the foot of this card, and they are the answer. Road A is "
+     "out, so the live choice is B or C.\n\n"
+     "THE SPOTFIN WAS THE FIRST TEST, AND IT FAILED THE SAME WAY AS THE OTHER THREE.\n"
+     "That film is the cleanest front view the model can make, with the camera fault switched off, and "
+     "it has no eye at either side of the face. That model paints its eye on the side of the head, so a "
+     "camera in front never receives it. I said I would say so plainly if the eye did not land, so: it "
+     "did not land. That is why your three were filmed next rather than trusted. Their counts sit with "
+     "the spotfin's at the foot of this card.\n\n"
      "WHAT HAPPENS EITHER WAY.\nNothing ships on my word. A candidate comes first, the fish gate and the "
      "legend check run over it, and you look at it before anything is promoted.\n\n"
      "WHAT THE WORDS MEAN.\n"
@@ -672,12 +668,35 @@ CURATED = [
      "Side view = the flat drawing that row is built from.\n"
      "Bake = the step that turns a flat drawing into the frames a fish swims from.\n"
      "Candidate = art built for review, not shipped.\n\n"
-     "YOUR CALL: A, B or C, or A on one fish first.",
+     "THE FILM RUNS ARE DONE, AND ROAD A IS DEAD.\n"
+     "I filmed the spotfin first, then your three, with the camera straight in front. The fault that tilted "
+     "the head was found and switched off, so these are clean front views. None of the four has an eye in "
+     "it. The counts are on the sheet, and each fish fails for its own reason:\n"
+     "  The convict tang gives one mark of 47 pixels and one of 346. A pair is two like marks, so that is "
+     "paint that ran round the head. Not eyes.\n"
+     "  The humuhumu gives two tall marks, 14 by 69 and 56 by 133. A pupil is round, so those are the stripes "
+     "on its face.\n"
+     "  The sergeant gives two marks that match perfectly, and they sit on the tips of its fins, where the "
+     "fish is only 0.03 of its own width. Fins, not a face.\n"
+     "Three different reasons is what a real answer looks like. One shared reason would have meant my "
+     "camera or my counter was wrong, and I would have said so.\n"
+     "I tried a fourth check and dropped it: it asked how wide a face must be to hold two eyes, and it "
+     "convicted all three at once. A side view cannot see across a head, so that test measured itself, not "
+     "the fish.\n"
+     "ONE LIMIT, IN PLAIN WORDS. My test looks for dark paint, not for eyes. I put every box it counted on "
+     "the fish itself, so you can see what it held and what it missed. It cannot show me an eye that is not "
+     "there, and it did not find one.\n"
+     "So the eye was never a filming job. It is paint on the side of the head, and a camera in front of the "
+     "head cannot see the side. Road A cannot give any of these four an eye. Road B paints one in. Road C "
+     "ships them without one and says so, which stops the checker scoring a thing that is not there.\n"
+     "\n"
+     "YOUR CALL: B or C, and whether the four go the same way or one at a time.",
      "shots/V54/eye_zone.png shots/EYE-BAKE/source_against_shipped.png "
      "shots/EYE-BAKE/readings.txt "
      "shots/EYE-BAKE/eye_scale.png shots/EYE-BAKE/sergeant_source_eye.png "
-     "shots/EYE-BAKE/picker_vs_eye.png",
+     "shots/EYE-BAKE/picker_vs_eye.png shots/V60/eye_marks.png shots/V60/eye_marks_sheet.txt",
      "tools/webgl/pilot/eye_pale_spot_check.py, tools/webgl/pilot/eye_pale_bake_loss.py, "
+     "tools/webgl/pilot/eye_headon_film_test.py, tools/webgl/pilot/fleet_turn2_film_run.py, "
      "tools/fish-3d/CREDITS.md, tools/fish-photo/swim.py"),
     ("where-is-the-eye-53",
      "FOUR PALE FISH, AND I NEED YOU TO SAY WHERE THE EYE IS",
@@ -1808,7 +1827,8 @@ VERIFY = [
             "A. Thicken the ring in the keyed cutout, the file the bake really reads, at the measured "
             "spec. A solid band leaves 22 pixels at frame size; the shipped frame holds 2. Garibaldi "
             "first, because it is the one I can count.\n"
-            "B. Film the head-on frames from the model. This settles V-60 too, so one run answers both.\n"
+            "B. Film the head-on frames from the model. I ran it on four fish with the head tilt fault off: "
+            "no pupil in any film, so it settles neither card now.\n"
             "C. Record the limit and close the lane. Ten luma over the head is what ships today, and "
             "that is a real ring, only faint.\n"
             "WHAT I GOT WRONG: I said the 3D skin held 593 pixels of the eye colour, densest on a fin "
@@ -1825,10 +1845,10 @@ VERIFY = [
                   "which file the periocular fix belongs in, and so whether a re-bake can help at all"],
      "stories": ["EYE ART", "FISH-ART-10", "V-53", "V-56", "V-60"]},
     {"vid": "V-60", "card": "pale-no-eye-60", "status": "open",
-     "title": "Three pale fish ship without an eye. Paint it, film it, or record it",
-     "short": "Your V-53 answer said the eye does not come through the bake. Measured: our own source "
-              "render has the eye on all four fish, and the shipped head-on frame does not. A films it "
-              "from the model, B paints it in, C records it. A / B / C",
+     "title": "Three pale fish ship without an eye. Filming was tried, so: paint it or record it",
+     "short": "Measured on all four fish, camera straight in front: no pupil in any film. "
+              "Road A is out. B paints an eye in, C records that they ship without one. "
+              "B / C",
      "ask": "WHAT YOU ARE BEING ASKED: how do we put an eye back on three pale fish?\n"
             "Three roads. A films the head-on frames from the 3D model, with a camera. B paints an eye in "
             "by hand, which is the road you already picked for the garibaldi and the mandarin. C leaves "
@@ -1849,7 +1869,14 @@ VERIFY = [
             "next, your eyes last.\n"
             "HOW TO SEE IT: the card links the four source eyes beside the four shipped frames, with the "
             "plain numbers under each pair.\n"
-            "YOUR CALL: A / B / C, or A on one fish first.",
+            "WHAT THE FILMS SAID: I ran road A on all four fish with the camera straight in "
+            "front, and the head tilt fault switched off. No pupil in any of them. Each fish "
+            "fails its own way: one odd pair of marks, one pair of tall stripes, one matched "
+            "pair that sits on fin tips. Road A is out, so this is now a choice between "
+            "painting and recording.\n"
+            "HOW TO SEE IT: the sheet draws a box on every mark my counter counted, on the "
+            "fish, beside its own side view.\n"
+            "YOUR CALL: B or C, for all four or one at a time.",
      "unblocks": ["whether the pale head-on frames get eyes at all, and by which route",
                   "the six OUT-OF-RANGE eye rows that are art losses rather than instrument gaps"],
      "stories": ["EYE ART", "V-53", "V-54"]},

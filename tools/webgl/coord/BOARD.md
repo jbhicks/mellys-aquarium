@@ -859,14 +859,22 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   taken: any width rule for NO FACE (clown_wrasse 28.0 px vs cleared anthias 27.0 px), any art
   edit, any gate threshold change. The three `NO FACE` sheets need a head-on frame to exist at all,
   which is turn-arc work, not eye work.
-  NEXT: film V-60's three species dead-front with the now-working rigid switch -- `python3
-  tools/webgl/pilot/fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant --prefix V60RIGID --bend 0` -- then
-  crop each head zone and LOOK. Bake ids are `convict`, `humuhumu`, `hawaiian_sergeant` (from
-  `fleet_film_run.STEM`, 19 ids measured; `convict_tang` is the art-sheet name and is NOT a valid bake id).
-  Grade on pupil marks at the left and right edges of a face, never on width and never on the `luma < 40`
-  count (not pupil-calibrated: it reads zero on a side view that plainly has an eye). The spotfin half of this
-  lane is CLOSED as a measured NO: filming cannot give that species a face, its eye is paint on the side of
-  the head. The owed verdicts live on the hub's verify page; this row's own next action is the command above.
+  DONE 2026-12-04 (A duty): the three-species run above was executed and measured. `{"done": 3,
+  "bad": []}`, 15 negatives, 0 shader errors, `bend: 0` recorded per species. Verdict: **road A is dead on
+  all four fish**, each for its own measured reason (probe `pilot/eye_headon_film_test.py`, sheet
+  `shots/V60/eye_marks.png`, text `shots/V60/eye_marks_sheet.txt`): convict_tang 47 px vs 346 px (w/h 0.31 and
+  1.05, symmetry 0.14, both on the head) = one mark, not a pair; humuhumu 504 px vs 765 px (w/h 0.20 and 0.42,
+  symmetry 0.66, on the head) = the face stripes; hawaiian_sergeant 46 px vs 46 px (symmetry 1.00, but the body
+  under each mark is 0.03 of the widest row) = pectoral fin tips. Widths confirm the poses are truly frontal:
+  1110->497, 1114->198, 827->372, with height preserved (499->499, 552->527, 339->360).
+  Instrument faults found in my own detector and fixed before any number was quoted: the per-species threshold
+  was a raw p3 of the fish's own luma (lands near black on a dark fish; it left humuhumu UNTESTED) and is now a
+  clipped dark-pigment band, stated as pigment not pupil; a lateral eye-separation test was written, convicted
+  all three at once, and was deleted because a side view cannot measure across a head; presence+symmetry alone
+  passed the sergeant and were wrong, which is why the solid-head and shape checks exist now.
+  NEXT: the **human word** on hub V-60 — B (paint an eye in, the garibaldi/mandarin route) or C (record the
+  four as shipping without one), and whether all four go together or one at a time. Not taken by me: any art
+  edit, any gate change, and any claim that a film run could still supply an eye.
 - [x][~A-opencode] **LEGIBILITY DEBT RE-BASELINED + `fleet_legend.py` CONVERTED (`00edd43`).** The
   counter only read a `font=` keyword, so debt was 47 real sites over 7 sheets, not 60 over 8
   (`posture_bars.py` 8, not 19). GHOST FRAME cells now take a measured font and fit a 340 px box,
