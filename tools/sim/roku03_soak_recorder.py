@@ -3,13 +3,19 @@
 
 Promoted from the 2026-11-29 session artifact; pair with roku03_soak_digest.py.
 
-Passively records the v0.25.43 screensaver's debug console (192.168.1.158:8087,
+Passively records the installed dev screensaver's debug console (192.168.1.158:8087,
 screensaver context) to a log with gap bookkeeping. Laws respected:
   * backlog replay lies (measured 2026-11-13, see verify_deploy.py): freshness
     is proven only by an ADVANCING `t=` counter; this script tracks the max t
     ever seen and labels each stats line live/replayed accordingly.
   * if the screensaver exits, the console goes silent: the script reconnects
     every 60 s and logs GAP lines — a night of gaps is itself ROKU-03 evidence.
+  * a soak verdict needs IDENTITY as well as an advancing t=, so the log opens with a
+    `SOAK IDENTITY` line read from the device over ECP, and the default filename is
+    derived from it (a hardcoded v0.25.43 name once swallowed build-47 lines).
+Usage:
+    .venv/bin/python tools/sim/roku03_soak_recorder.py [LOGPATH | --log LOGPATH]
+    .venv/bin/python tools/sim/roku03_soak_recorder.py --print-path   # name only, record nothing
 Dev-only; read-only network I/O. Ctrl-C or kill to stop; summary appended on exit.
 """
 import os
@@ -23,12 +29,60 @@ import roku_config as _rcfg  # noqa: E402
 
 IP, PORT = _rcfg.default_roku_ip(), 8087
 # repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47, mid-session)
-LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__)))), "tmp", "logs",
-    "roku03-soak-v0.25.43-20261129b.log")
-os.makedirs(os.path.dirname(LOG), exist_ok=True)
+LOG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "tmp", "logs")
+# There is no hardcoded default log any more, and that is deliberate: this file's name said
+# v0.25.43 while the device ran 0.25.47, so a plain run appended a fresh build's stats to a
+# four-builds-old evidence file (measured 2026-12-04, 13 lines). With no --log the name is now
+# derived from the device's own ECP identity, so a soak log attests the build it watched.
+LOG = None
+os.makedirs(LOG_DIR, exist_ok=True)
+# ONE lock for the console, not one per log: the device serves a single telnet client,
+# so two recorders writing two different logs recreate the 2026-11-29 incident (the
+# newcomer's backlog replay drops the live session). A per-log lock allowed exactly that.
+LOCK_PATH = os.path.join(LOG_DIR, "roku03-soak.lock")
 STATS = re.compile(r"\[aquarium\] stats t=(\d+)s")
 _LOCK = None
+
+
+def _apply_args():
+    """`--log PATH` (or a bare PATH, the digest's convention) selects the soak log."""
+    global LOG
+    args = sys.argv[1:]
+    path = None
+    if "--log" in args:
+        i = args.index("--log")
+        if i + 1 >= len(args):
+            sys.exit("--log needs a path")
+        path = args[i + 1]
+    elif args and not args[0].startswith("-"):
+        path = args[0]
+    if path:
+        LOG = path if os.path.isabs(path) else os.path.join(os.getcwd(), path)
+    else:
+        ver = re.search(r"(\d+\.\d+\.\d+)", _device_identity())
+        LOG = os.path.join(LOG_DIR, "roku03-soak-v%s-%s.log"
+                           % (ver.group(1) if ver else "unknown-build", time.strftime("%Y%m%d")))
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+
+
+def _device_identity():
+    """Ask ECP which Aquarium build is installed, so the log attests its own subject.
+
+    The freshness law says a soak verdict needs identity PLUS an advancing t=; before this
+    the identity lived only in the filename, which was wrong (it named build 43).
+    """
+    import urllib.request
+    try:
+        raw = urllib.request.urlopen("http://%s:8060/query/active-app" % IP, timeout=5).read().decode("utf-8", "replace")
+    except Exception as e:                                   # noqa: BLE001 - a witness must not die on a probe
+        return "unknown (ECP unreachable: %s)" % e
+    import re as _re
+    m = _re.search(r"<screensaver[^>]*version=\"([^\"]+)\"[^>]*>([^<]*)<", raw)
+    if not m:
+        return "unknown (no dev screensaver in active-app; foreground app only)"
+    return "%s build %s" % (m.group(2).strip(), m.group(1))
+
 
 def _single_instance():
     """Refuse to start a second recorder (2026-11-29 incident: an accidental
@@ -37,11 +91,11 @@ def _single_instance():
     flock on a sidecar; the handle lives for the process lifetime."""
     global _LOCK
     import fcntl
-    _LOCK = open(LOG + ".lock", "w")
+    _LOCK = open(LOCK_PATH, "w")
     try:
         fcntl.flock(_LOCK, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
-        sys.exit("another soak recorder holds the lock; not starting a second one")
+        sys.exit("another soak recorder holds %s; not starting a second one" % LOCK_PATH)
 
 def stamp():
     return time.strftime("%F %T")
@@ -52,11 +106,17 @@ def _dedupe_and_seed():
     in the log so the freshness law seeds from history - without this a restart
     labels the device's backlog replay as LIVE (measured 2026-11-29: sessions
     re-sent up to 6 samples each). Rewrites IN PLACE (same inode, no fd
-    orphaning)."""
+    orphaning).
+
+    Returns (max_t, dropped): a rewrite changes the line count of a file that is
+    quoted in `docs/stories/roku-runtime.md`, so the count is written to the log
+    (measured 2026-12-04: a start removed 10 replay duplicates from the build-43
+    log and nothing recorded it, so a later reader had only the digest to argue with).
+    """
     try:
         lines = open(LOG).readlines()
     except OSError:
-        return -1
+        return -1, 0
     seen, kept, max_t, dropped = set(), [], -1, 0
     for l in lines:
         m = STATS.search(l)
@@ -72,14 +132,29 @@ def _dedupe_and_seed():
         with open(LOG, "r+") as f:
             f.writelines(kept)
             f.truncate()
-    return max_t
+    return max_t, dropped
 
 def main():
+    _apply_args()
+    if "--print-path" in sys.argv[1:]:
+        print("%s  (%s)" % (LOG, _device_identity()))
+        return 0
     _single_instance()
-    max_t, lines_seen, stats_seen = _dedupe_and_seed(), 0, 0
+    max_t, dedupe_dropped = _dedupe_and_seed()
+    lines_seen, stats_seen = 0, 0
     last_stats_wall = 0.0
     with open(LOG, "a") as f:
+        ident = _device_identity()
         f.write("%s SOAK START pid=%d target=%s:%d\n" % (stamp(), __import__("os").getpid(), IP, PORT))
+        f.write("%s SOAK IDENTITY %s\n" % (stamp(), ident))
+        if dedupe_dropped:
+            f.write("%s DEDUPE removed %d replayed duplicate-t stats line(s) from this log at start, in place, "
+                    "keep-first; quoted line totals predate this run\n" % (stamp(), dedupe_dropped))
+        named = re.search(r"v0\.25\.(\d+)", os.path.basename(LOG))
+        if named and "build 0.25.%s" % named.group(1) not in ident:
+            # the bug this line exists to catch: a build-43 filename once swallowed build-47 lines
+            f.write("%s WARN log filename says 0.25.%s but the device reports %s\n"
+                    % (stamp(), named.group(1), ident))
         f.flush()
         buf = b""
         sock = None
