@@ -1159,3 +1159,18 @@ check against it. Now it is `pilot/eye_anchors_human_verified.json`, re-derivabl
 6x cell-relative space, and the obvious division puts it at native (52, 36) — luma 143, the wrong cell. The
 real anchor is (492, 36) at luma 3.3, the cell minimum. Clean passes, three planted fakes caught. Not wired
 into `check_all`; a record is not a gate until the human says so.
+**V-62: the wiring question made actionable, and two of my own claims corrected by a picture.** The anchor
+checker landed unwired (correctly: suite wiring is the human word), but the ask was prose — "a future round
+should wire it" — which is exactly the quiet-lane shape the turn law convicts. It is hub **V-62** now, carrying
+the literal stage line and a measured cost of **0.10 s** (slowest of five runs; `--selftest` because that run ends
+by checking the clean record against real bytes, so one stage guards record and instrument). Nothing was wired.
+Building its evidence sheet (`pilot/eye_anchor_guard_evidence.py`, report-only, `shots/V62/`) settled a question I
+had left implicit: cell 0's darkest pixel is (92, 36) at luma **10.0**, on the SAME ROW as the wrong mark at luma
+143.0 and on that pose's real painted eye, so position checks are not tests and the luma is. Looking at the
+render is also what caught two claims of mine: that the checker re-derives the ring step (it does not — the record
+says the ring is a 6x-resample number, and the checker now prints "recorded, not re-derived"), and that the
+head-on bar was "the V-60 finding on this fish too" (two different verdicts). Separately: four hub lines ended on
+a bare word and rendered glued (`are yours.` + `I have not` shipped as `yours.I have`) — the prose gate passed all
+four. Law: a continuation line may end only in a space, `\n`, `/` or `-`, and only when the next line is also a
+continuation; my first draft of that law convicted four sites and three were correct text, so check what a rule
+convicts before applying it. `review_page --check` PASS at 89 cards, V-62 grade 4.5, longest sentence 34 words against the 35 bar. Then two defects in the card's own walk-through, both found by checking what the hub serves rather than what the generator returned: the step I wrote first went into the VERIFY entry, which `verify.html` does not render (hub law, and I still fell for it), and the command it offered was `python3 tools/webgl/pilot/eye_anchor_record_check.py`, which dies on this host with `ModuleNotFoundError: No module named 'PIL'`. The card body now carries `.venv/bin/python tools/webgl/pilot/eye_anchor_record_check.py`, verified to exit 0, and a static scan of all 12 commands the hub offers found no other broken one (the scan is static on purpose: several quoted scripts are bakes, and running one to see whether it prints help could write art).

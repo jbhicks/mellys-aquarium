@@ -8310,3 +8310,62 @@ probe 15/15, anatomy 12/12.
   from the bytes, and was planted with three fakes — wrong xy, stale luma, wrong cell minimum — all caught,
   clean record passes. It is not wired into `check_all`, and nothing gates on the JSON: making an anchor
   record a gate input is a separate word.
+
+## 2026-12-04 — a vague "a future round should wire it" became VERIFY-62, and building its evidence caught two of my own over-claims [A]
+
+- **Why the lane was not allowed to stay a prose note.** The anchor record and its checker landed in `084d714`
+  with the caveat that suite wiring is the human word. Correct, and also a lane with no next action: the turn law
+  convicts that, and a hub law says every open human verdict is a numbered VERIFY item. So the wiring is now
+  **V-62**, and the ask carries the literal line —
+  `("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60)` — plus its
+  measured cost: **0.10 s**, the slowest of five runs (median 0.07 s). `--selftest` rather than a plain run
+  because that run closes by checking the clean record against the real bytes, so one stage guards the record and
+  the instrument; the same run is the one that catches my three planted fakes. The stage is **not** added: the
+  card is the proposal, and the answer is the word.
+- **What the card says the guard does not do.** It judges no art and cannot put an eye back. Today the fleet is
+  not gated on a human-verified anchor, and the card states that as the current fact rather than as a footnote,
+  because it is the thing the human is being asked to change or keep.
+- **The evidence instrument, and what it settled.** `pilot/eye_anchor_guard_evidence.py` (report-only, PIL +
+  numpy, deterministic) drew `shots/V62/anchor_guard.png` and `anchor_guard.txt` from the shipped strip and the
+  record. It answers the obvious objection — "could a weaker check have caught the wrong mark?" — with
+  measurements: the recorded anchor is native **(492, 36)** at luma **3.3**, the head-on cell's darkest pixel; the
+  near-miss is **(52, 36)** at luma **143.0**; and cell 0's own darkest pixel is **(92, 36)** at luma **10.0**, on
+  **the same row** as the near-miss and sitting on that pose's own painted eye. So "is it on the eye row" and "is
+  there a mark here" both pass the wrong mark, and only the brightness against the cell floor separates them.
+- **Two over-claims, caught by looking at my own render before shipping it.** First caption said the checker
+  re-derives the ring step: it does not, the record's own `_limits` field calls disc and ring 6x-resample numbers,
+  so the caption now says so and `eye_anchor_record_check.py` prints `ring/disc 2.569 (recorded, not re-derived)`.
+  Second caption called the head-on dark bar "the V-60 finding on this fish too", which conflates two different
+  verdicts (V-60 is about four pale fish shipping pupil-less; this card is about one recorded pixel). Both
+  corrected before the row was written, which is the point of drawing evidence before describing it.
+- **A hub emitter fault class, found in my own text.** Four continuation lines ended on a bare word, so the
+  rendered page glued them: `are yours.` + `I have not written` shipped as `yours.I have`, and the same fault put a
+  word against three code spans. The prose gate reported none of it. The law that came out of it: a continuation
+  line may end only in a space, an explicit newline, `/` or `-` — and only where the next line is also a
+  continuation. That last clause matters: my first draft of the law convicted four sites and three were correct
+  text (a path split at `/`, a hyphenated compound, and a card's final line), so a blunt rule would have "fixed"
+  prose that was never broken. Verified against served bytes: `yours.I have` is now **0** occurrences on
+  `:8094/verify.html`.
+- **Then the card itself failed the walk-through test, twice.** First defect is hub law I had already been bitten
+  by: the step I wrote went into the VERIFY entry's `ask`, and served-bytes grepping proved the entry's phrases
+  appear on neither `verify.html` nor the card page while the card body's phrases appear on both. So the human
+  would never have seen the instruction at all. Second: the command it offered was
+  `python3 tools/webgl/pilot/eye_anchor_record_check.py`, which on this host dies with `ModuleNotFoundError: No
+  module named 'PIL'` (exit 1), while `.venv/bin/python` on the same file exits 0 and prints
+  `anchor-record check: PASS`. The card body now carries the working command and says plainly that plain `python3`
+  cannot run it here. Then a scan of all **12** commands the hub offers the human found no other broken one —
+  scanned **statically**, because several of the quoted scripts are bakes and film runners, and executing a
+  quoted command to see whether it prints help could write art or tracked provenance.
+- **A gate finding my own fix created.** Putting that command in the card produced a 52-word sentence (bar: 35),
+  because a command carries no full stop, so the readability splitter joined the lead-in, the command and the next
+  sentence into one run. `review_page --check` caught it; the fix closes the lead-in with a period so the command
+  sits between two real sentences. V-62 now reads at grade 4.5 with its longest sentence at 34 words.
+
+- **Honest limits, stated before someone else finds them.** The record holds **one** anchor for **one** species,
+  so the proposed guard protects one human-verified point today and earns more only when more anchors exist; the
+  picker that would supply them is a separate ask, not this one. And the run that "proves" the checker works is
+  one run per fake, not a standing guard, until the human's answer lands.
+- **Untouched, and why.** No stage added to `check_all`, no threshold, no baseline, no art, no gate judgement, no
+  deploy, and no zip re-stage (build 47 stands: 13,534,813 B). `EYE-FLEET 21 species, 3 fail, 3 no-face, 1
+  law-gap, 6 out-of-range, 1 no-legal-spot` is identical before and after the whole round, which is what an
+  additive evidence round is supposed to look like.

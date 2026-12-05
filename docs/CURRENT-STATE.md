@@ -3,6 +3,78 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-04 execution round (orchestrator A duty, road A closed by measurement)
+
+**The two authorized art slices are both answered, and the answer to both is the same: the eye is not there to film.**
+V-54's spotfin run and then V-60's three-species run (`fleet_turn2_film_run.py convict humuhumu hawaiian_sergeant
+--prefix V60RIGID --bend 0` → `{"done": 3, "bad": []}`, 15 negatives, 0 shader errors, `bend: 0` recorded per species)
+filmed all four pale fish dead-front. No pupil in any of them, each convicted by its own measured reason: convict_tang
+47 px vs 346 px (w/h 0.31 / 1.05, symmetry 0.14); humuhumu 504 px vs 765 px (w/h 0.20 / 0.42 — its face stripes);
+hawaiian_sergeant 46 px vs 46 px at a perfect symmetry of 1.00 sitting where the body is 0.03 of the widest row
+(pectoral fin tips). Poses verified frontal before judging them: width collapses, height holds (1110→497 of 499,
+1114→198 of 527, 827→372 of 360). Evidence `shots/V60/eye_marks.png` + `eye_marks_sheet.txt`; probe
+`pilot/eye_headon_film_test.py` (promoted out of `tmp/`, reproduces the shipped sheet byte-for-byte).
+**So V-60 is a two-way choice now: B paint an eye in, or C record the four as shipping without one.**
+
+**The pose fault that would have made all of this unreadable was found first.** `--bend 0` had been inert since
+`83956f1` deleted `installTurnBend()`: the driver has written the shader C-bend (`uTurnYaw = θ`) at every pose ever
+since, so any re-film tilts the head. Shipped art predates it (`b794343` at 02:48, `bend=0.6`, through the old
+mechanism). Fix: `bendFrac = balance.bend ?? 1.0`, current bytes stay the default, and acceptance is that `--bend 0`
+reproduces the shipped poses on **geometry** with 0 differing alpha pixels across all five (colour is not identical —
+max delta 25/27 of 255 on 7.76%/1.78% of pixels, a named tone drift, so the claim is never "bytes reproduced").
+A second bug hid behind it — `0` is falsy, so the flag was never even transmitted.
+
+**Three signed verdicts turned out to have legs that were never implemented.** Method: ask each signed verdict what
+it told the record to do, then check that it does it. A green suite reported none of these. (1) V-54's "with the
+reason printed every run" — the probe printed one shared line for all three no-face species; now each prints its own
+measured reason (clown_wrasse and pyramid_butterfly: **0** matching `*.glb` against **65** species that have one;
+spotfin: model exists, was filmed, film has no pupil), and a `NO_FACE` without a reason raises at import. (2) V-58's
+"the record now states the measured cause" — the fleet probe kept reprinting the rejected `fused band` label; it now
+adds an `INSTRUMENT-LIMIT` line and ships the text in both snapshots, with the gate class string left alone because
+`EYE_GATE_BASELINE` owns it. (3) V-53's recorded anchor existed only as prose, though V-58 froze the threshold "until
+the V-53 anchors land" — now `pilot/eye_anchors_human_verified.json` + `pilot/eye_anchor_record_check.py`, nothing
+gates on it yet.
+
+**Instrument honesty, the round in three own goals.** My first V-60 detector added a lateral eye-separation test that
+convicted all three fish identically — deleted, because inter-pupil distance lives *across* the head and a side view
+cannot measure it (FISH-ART-10 E1's ruling applied to my own probe). A per-species threshold taken as a raw p3 of the
+fish's luma landed near black on a dark fish and silently left humuhumu UNTESTED. And two of my own text splices
+survived `review_page --check` at grade 3.4, caught only by reading the rendered page. `APPROVALS.md` row 64 was also
+committed across two physical lines — folded, 70 rows, zero stray continuations.
+
+**The round's own instrument caught two over-claims in my captions before either shipped.** `review_page --check`
+passed the prose, so the only reason these surfaced is that I looked at the render. First caption said the anchor
+checker re-derives the ring step: it does not — the record's own `_limits` field calls disc and ring 6x-resample
+numbers (an r=4 disc is 0.67 native pixels, so native rounding gives 58.6 where the resample says 45.6), and now
+`eye_anchor_record_check.py` prints `ring/disc 2.569 (recorded, not re-derived)`. Second caption called the head-on
+dark bar "the V-60 finding on this fish too", which conflates two verdicts: V-60 is about four pale fish shipping
+pupil-less, this card is about one recorded pixel.
+
+**V-62: the wiring question, made actionable.** The anchor checker landed unwired — correctly, because suite and
+gate changes are the human word — but the record called that "a future round should wire it", which is a lane with
+no next action. It is hub **V-62** now: one card carrying the literal stage line
+`("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60)` and its measured cost
+(**0.10 s**, slowest of five runs, median 0.07 s). `--selftest` in a suite stage is deliberate: that run closes by
+checking the clean record against the real bytes, so one line guards the record and the instrument, and it is the
+same run that catches the planted fakes. Nothing was wired; the card is the proposal. Its evidence sheet
+(`pilot/eye_anchor_guard_evidence.py`, report-only → `shots/V62/`) also settles a question left implicit: the
+recorded anchor is native (492, 36) at luma **3.3**, the head-on cell's darkest pixel; the near-miss is (52, 36) at
+luma **143.0**; and cell 0's own darkest pixel is (92, 36) at luma **10.0**, on the same row and sitting on that
+pose's real painted eye — so "is it on the eye row" and "is there a mark here" both pass the wrong mark, and only
+brightness against the cell floor separates them.
+
+**Gates:** `check_all` 45/0/0, `review_page --check` PASS (89 cards, V-60 grade 3.3, V-62 grade 4.5),
+`stalled_lane_check` 2/0 (both in-flight rows blocked on named human words), `coord-handoff` PASS, `EYE-GATE PASS`
+exit 0, selftest 13/13. `EYE-FLEET 21 species, 3 fail, 3 no-face, 1 law-gap, 6 out-of-range, 1 no-legal-spot` —
+unchanged throughout, which is the point of additive evidence work. HEAD `084d714` on `main`, V-62 round pending
+commit.
+
+**Owed the human word:** **V-62** (yes, wire the anchor stage / no, keep it a hand run); **V-60** B or C (and all
+four together or one at a time); **V-61**'s route (B is now measured dead, A is the recommendation, C records the
+limit); any art promotion; the deploy word and the release tail. No child slots:
+`llama-server.exe` stays blocked by Windows Application Control (error 4551), so the fleet has no non-root local model.
+Build 47 stands untouched: 13,534,813 B, sha256 `8f306fa9…`.
+
 ## Status snapshot — 2026-12-03 execution round (orchestrator A duty, eye law shipped strict)
 
 **The strict halo rule is shipped, and it arrived with a new honest state.** `RING_BG_MAX = 0.00`

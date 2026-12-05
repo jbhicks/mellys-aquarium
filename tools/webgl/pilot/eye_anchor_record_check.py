@@ -80,7 +80,9 @@ def check(name, rec, fails, luma_tol=LUMA_TOL, force_xy=None):
                      % (name, cmin, rec["measured"]["cell_min_luma"]))
     if not fails:
         # an instrument that prints OK next to its own failure is how a suite learns to lie
-        print("  %-14s xy %-10s luma %-6.1f cell min %-6.1f ring/disc %.3f  OK"
+        # ring/disc is ECHOED, not verified: it lives in the probe's 6x resample and cannot be re-derived
+        # from native pixels, so printing it bare would imply a check that does not happen.
+        print("  %-14s xy %-10s luma %-6.1f cell min %-6.1f ring/disc %.3f (recorded, not re-derived)  OK"
               % (name, want, got, cmin, rec["measured"]["ring_over_disc"]))
 
 

@@ -82,13 +82,48 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Sign-off Checklist</h1>
-<p class="meta"><a href="/">← Review hub</a> · 2 open item(s) · updated 2026-12-04 21:28</p>
+<p class="meta"><a href="/">← Review hub</a> · 3 open item(s) · updated 2026-12-04 22:47</p>
 <article><div class="status-bar"><span>On TV: <b>v0.25.43</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v0.25.47</a> (12.9 MB)</span>
 <span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
 <span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
 <span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
 <h2 class="section-head">Open Decisions</h2>
-<article class="open"><div class="badge badge-open">VERIFY-61 · OPEN SIGN-OFF</div><h2><a href="/#where-the-ring-goes-61">The ring is painted, and the shake-down leaves 2 of its 353 pixels at the eye</a></h2><p class="ask">Your answer on V-56 was paint the ring into the source skin and re-bake. I built the tool to do that, and it said my reason for asking was wrong. Twice. So the work is parked and you are the one who decides the next move.
+<article class="open"><div class="badge badge-open">VERIFY-62 · OPEN SIGN-OFF</div><h2><a href="/#anchor-guard-yes-or-no-62">One line would guard your eye anchor in the suite, and it is not there yet</a></h2><p class="ask">The card before this one asked you to point at one real eye on our own art. You named the yellow tang. That answer is now a file a machine can read, and there is a checker for it. This card asks one question about that checker: does the test suite run it?
+
+WHY IT IS YOUR WORD AND NOT MINE.
+Adding a stage changes what the fleet gets approved on, and suite and gate changes are yours. I have not written it into the suite, and I will not do it without you.
+
+THE HONEST STATE TODAY.
+Your anchor lives in <code>pilot/eye_anchors_human_verified.json</code>: the sheet, the cell, the exact pixel, and the words you used to approve it. A checker, <code>pilot/eye_anchor_record_check.py</code>, opens the shipped strip and asks whether that pixel is still the dark of the eye. It ran: the clean record passes, and three planted wrong records were all caught. But nothing runs it on its own. <strong>The fleet is not gated on your anchor today.</strong> That is the state this card asks you to change or keep.
+
+WHAT THE GUARD WOULD CATCH.
+Art moves underneath a record while the project works. So if a strip is re-cut or re-baked for some other reason, and your marked pixel slides off the pupil, the suite would go red instead of a note quietly going stale. It still cannot put an eye back, and it judges no art: it holds one fact you verified, and nothing beyond it.
+
+WHAT YES MEANS, LITERALLY.
+One line in <code>tools/check_all.py</code>, beside the other eye stages:
+<code>(&quot;eye-anchor-record&quot;, [PY, &quot;tools/webgl/pilot/eye_anchor_record_check.py&quot;, &quot;--selftest&quot;], 60),</code>
+Measured cost: 0.1 seconds, the slowest of five runs. No art, no threshold, no pixel moves, and no other stage changes.
+
+WHY THE SELFTEST FLAG IN A SUITE STAGE.
+That run is not only self-tests. It closes by checking the clean record against the real bytes, so one stage guards both the record and the checker. A plain run would need a second line for no gain.
+
+HOW TO SEE IT.
+The sheet on this card draws both marks on the fish: the recorded one in green, and the wrong one in red, with the numbers under each. A script made it from the shipped bytes, <code>pilot/eye_anchor_guard_evidence.py</code>. To read those numbers yourself, use this repo&#x27;s own Python. It lives in a folder called <code>.venv</code>, and every gate in the suite runs on it too. Run it from the repo root.
+<code>.venv/bin/python tools/webgl/pilot/eye_anchor_record_check.py</code>
+
+It prints the recorded pixel, its brightness, and the darkest value in the cell it sits in, all read back from the shipped strip. Plain <code>python3</code> cannot run it here: this machine has no imaging library installed for it.
+
+WHAT NO MEANS.
+The check stays a command I run by hand, and this card records that you chose that.
+
+WHAT THE WORDS MEAN.
+Anchor = one pixel a person confirmed is a real eye, written down so a machine can watch it.
+Strip = the row of poses one fish swims from, side by side inside one image file.
+Cell = one pose inside that strip, counted from the left, starting at zero.
+Suite = the list of checks this repo runs before it calls anything green, and a stage is one single line of that list.
+Resample = the picture blown up 6 times, which is where the probe does its measuring.
+
+YOUR CALL: yes, wire it / no, keep it manual.</p><div class="ev-stack"><figure class="shot"><a href="/shots/V62/anchor_guard.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/V62/anchor_guard.png" alt="anchor guard"></a><figcaption>anchor guard</figcaption></figure><a class="py" href="/shots/V62/anchor_guard.txt">anchor_guard.txt</a></div></article><article class="open"><div class="badge badge-open">VERIFY-61 · OPEN SIGN-OFF</div><h2><a href="/#where-the-ring-goes-61">The ring is painted, and the shake-down leaves 2 of its 353 pixels at the eye</a></h2><p class="ask">Your answer on V-56 was paint the ring into the source skin and re-bake. I built the tool to do that, and it said my reason for asking was wrong. Twice. So the work is parked and you are the one who decides the next move.
 
 WHAT I GOT WRONG.
 The card you answered said the 3D skin holds only 593 pixels of the eye colour, and that its densest patch is a fin edge. That number was the skin searched for a colour I had taken off the shipped frame, which is paint mixed with lamp light rather than the flat colour in the drawing. Search for the wrong colour, and an empty result proves nothing.

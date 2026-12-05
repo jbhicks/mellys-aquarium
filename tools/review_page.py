@@ -213,6 +213,56 @@ def scan_docs():
 
 
 CURATED = [
+    ("anchor-guard-yes-or-no-62",
+     "YOUR EYE ANCHOR IS RECORDED, BUT NOTHING RUNS THE CHECKER THAT GUARDS IT",
+     "The card before this one asked you to point at one real eye on our own art. You named the yellow "
+     "tang. That answer is now a file a machine can read, and there is a checker for it. This card asks "
+     "one question about that checker: does the test suite run it?\n\n"
+     "WHY IT IS YOUR WORD AND NOT MINE.\n"
+     "Adding a stage changes what the fleet gets approved on, and suite and gate changes are yours. "
+     "I have not written it into the suite, and I will not do it without you.\n\n"
+     "THE HONEST STATE TODAY.\n"
+     "Your anchor lives in `pilot/eye_anchors_human_verified.json`: the sheet, the cell, the exact pixel, "
+     "and the words you used to approve it. A checker, `pilot/eye_anchor_record_check.py`, opens the shipped "
+     "strip and asks whether that pixel is still the dark of the eye. It ran: the clean record passes, and "
+     "three planted wrong records were all caught. But nothing runs it on its own. **The fleet is not gated "
+     "on your anchor today.** That is the state this card asks you to change or keep.\n\n"
+     "WHAT THE GUARD WOULD CATCH.\n"
+     "Art moves underneath a record while the project works. So if a strip is re-cut or re-baked for "
+     "some other reason, and your marked pixel slides off the pupil, the suite would go red instead "
+     "of a note quietly going stale. It still cannot put an eye back, and it judges no art: it holds "
+     "one fact you verified, and nothing beyond it.\n\n"
+     "WHAT YES MEANS, LITERALLY.\n"
+     "One line in `tools/check_all.py`, beside the other eye stages:\n"
+     "`(\"eye-anchor-record\", [PY, \"tools/webgl/pilot/eye_anchor_record_check.py\", \"--selftest\"], 60),`\n"
+     "Measured cost: 0.1 seconds, the slowest of five runs. No art, no threshold, no pixel moves, and no other "
+     "stage changes.\n\n"
+     "WHY THE SELFTEST FLAG IN A SUITE STAGE.\n"
+     "That run is not only self-tests. It closes by checking the clean record against the real bytes, so "
+     "one stage guards both the record and the checker. A plain run would need a second line for no gain.\n\n"
+     "HOW TO SEE IT.\n"
+     "The sheet on this card draws both marks on the fish: the recorded one in green, and the wrong "
+     "one in red, with the numbers under each. A script made it from the shipped bytes, "
+     "`pilot/eye_anchor_guard_evidence.py`. "
+     "To read those numbers yourself, use this repo's own Python. It lives in a folder called `.venv`, "
+     "and every gate in the suite runs on it too. Run it from the repo root.\n"
+     "`.venv/bin/python tools/webgl/pilot/eye_anchor_record_check.py`\n\n"
+     "It prints the recorded pixel, its brightness, and the darkest value in the cell it sits in, all "
+     "read back from the shipped strip. Plain `python3` cannot run it here: this machine has no imaging "
+     "library installed for it.\n\n"
+     "WHAT NO MEANS.\n"
+     "The check stays a command I run by hand, and this card records that you chose that.\n\n"
+     "WHAT THE WORDS MEAN.\n"
+     "Anchor = one pixel a person confirmed is a real eye, written down so a machine can watch it.\n"
+     "Strip = the row of poses one fish swims from, side by side inside one image file.\n"
+     "Cell = one pose inside that strip, counted from the left, starting at zero.\n"
+     "Suite = the list of checks this repo runs before it calls anything green, and a stage is "
+     "one single line of that list.\n"
+     "Resample = the picture blown up 6 times, which is where the probe does its measuring.\n\n"
+     "YOUR CALL: yes, wire it / no, keep it manual.",
+     "shots/V62/anchor_guard.png shots/V62/anchor_guard.txt",
+     "tools/webgl/pilot/eye_anchors_human_verified.json, tools/webgl/pilot/eye_anchor_record_check.py, "
+     "tools/check_all.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("where-the-ring-goes-61",
      "THE RING IS IN THE ART. IT ALMOST ALL DIES IN THE SHAKE-DOWN.",
            "Your answer on V-56 was paint the ring into the source skin and re-bake. I built the "
@@ -1817,6 +1867,23 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-62", "card": "anchor-guard-yes-or-no-62", "status": "open",
+     "title": "One line would guard your eye anchor in the suite, and it is not there yet",
+     "short": "You named the yellow-tang eye, it is recorded, and a checker proves it works. Nothing runs "
+              "that checker. One line wires it, and it costs 0.1 seconds. Yes / no",
+     "ask": "WHAT YOU ARE BEING ASKED: does the test suite run the checker for your anchor.\n"
+            "Yes. The stage `eye-anchor-record` is added to `tools/check_all.py` exactly as written on the "
+            "card, running the checker and its planted fakes on every suite run. Measured at 0.1 seconds, "
+            "and it moves no art, no threshold and no pixel.\n"
+            "No. The check stays a hand command, and the record says you chose that.\n"
+            "WHAT IS AT STAKE: art changes under records. Today, if the shipped strip is re-cut and your "
+            "marked pixel stops sitting on the pupil, only a hand run would notice.\n"
+            "HOW TO SEE IT: run `.venv/bin/python tools/webgl/pilot/eye_anchor_record_check.py` from the "
+            "repo root (plain `python3` has no imaging library here) and it prints the "
+            "pixel, its brightness, and the cell floor it sits on, from the bytes on disk.",
+     "unblocks": ["whether the fleet suite holds your one human-verified anchor, or it stays a hand run",
+                  "what a second anchor is worth: the guard only pays for more anchors once it runs"],
+     "stories": ["EYE ART", "FISH-ART-10", "V-53", "V-58"]},
     {"vid": "V-61", "card": "where-the-ring-goes-61", "status": "open",
      "title": "The ring is painted, and the shake-down leaves 2 of its 353 pixels at the eye",
      "short": "Your V-56 answer rests on a number I got wrong, and on a file the bake never reads. "

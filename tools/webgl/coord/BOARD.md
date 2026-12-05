@@ -875,6 +875,39 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   NEXT: the **human word** on hub V-60 — B (paint an eye in, the garibaldi/mandarin route) or C (record the
   four as shipping without one), and whether all four go together or one at a time. Not taken by me: any art
   edit, any gate change, and any claim that a film run could still supply an eye.
+- [~][~A-opencode] **SIGNED-VERDICT AUDIT: THREE LEGS THAT WERE PROSE ONLY, AND THE RECORD NOW CARRIES THEM
+  (2026-12-04, A duty, head-on).** Method, since a green suite reported none of these: ask each signed verdict
+  what it told the record to do, then check that it does it. (1) V-54's "with the reason printed every run" - the
+  fleet probe printed one shared line for all three `NO FACE` species; each now prints its own measured reason
+  (clown_wrasse and pyramid_butterfly: **0** matching `*.glb` against **65** species that have one; spotfin:
+  model exists, filmed, film has no pupil) and a `NO_FACE` with no reason raises at import (`a5a69c8`). (2)
+  V-58's "the record now states the measured cause" - the probe kept reprinting the rejected `fused band` label;
+  it now adds an `INSTRUMENT-LIMIT` line and ships the text in both snapshots, with the gate class string left
+  alone because `EYE_GATE_BASELINE` owns it (`b183224`). (3) V-53's recorded anchor existed only as a sentence,
+  though V-58 froze the threshold "until the V-53 anchors land" - it is now `pilot/eye_anchors_human_verified.json`
+  plus `pilot/eye_anchor_record_check.py` (`084d714`). The trap is in the record: the probe prints the pupil in 6x
+  cell-relative space, so the obvious division gives native (52, 36) at luma **143** (the wrong cell) where the
+  real anchor is (492, 36) at luma **3.3**, the cell minimum. Clean record PASS, three planted fakes caught, one
+  run each.
+  Then the honest gap: **nothing runs that checker.** Wiring it into `check_all` is a suite and gate change, so it
+  is hub **V-62**, not my word - the card carries the literal stage line
+  `("eye-anchor-record", [PY, "tools/webgl/pilot/eye_anchor_record_check.py", "--selftest"], 60)` and its measured
+  cost (**0.10 s**, slowest of five runs; `--selftest` because that run closes by checking the clean record
+  against the real bytes, so one line guards the record and the instrument). Evidence `shots/V62/anchor_guard.png`
+  + `anchor_guard.txt` from `pilot/eye_anchor_guard_evidence.py` (report-only), which also settled whether position
+  alone is a test: cell 0's darkest pixel is (92, 36) at luma **10.0**, on the SAME ROW as the near-miss and it is
+  the painted eye of a *side* pose, so "is it on the eye row" passes the wrong mark and only the brightness
+  separates them. Two over-claims my own render caught before shipping: that the checker re-derives the ring step
+  (it does not - the checker now prints "recorded, not re-derived") and that the head-on bar was "the V-60 finding
+  on this fish too" (two different verdicts). Also fixed the hub emitter's word glue: "are yours." + "I have not"
+  rendered as "yours.I have"; the law is that a continuation line may end only in a space, `\n`, `/` or `-`, and
+  only where the next line is also a continuation - paths and hyphenated compounds are legitimate joins, and 3 of
+  the 4 sites my first draft convicted were correct text.
+  NEXT: three **human words** on the hub - V-62 (yes, wire the stage / no, keep it a hand run), V-60 (B paint / C
+  record, and all four together or one at a time), V-61 (A thicken and re-bake, the recommendation; B is measured
+  dead; C records the limit). Commands once a word arrives: `.venv/bin/python
+  tools/webgl/pilot/eye_anchor_record_check.py --selftest` for V-62, `pilot/eye_headon_film_test.py` for V-60, and
+  V-61's bake path is named on its own card.
 - [x][~A-opencode] **LEGIBILITY DEBT RE-BASELINED + `fleet_legend.py` CONVERTED (`00edd43`).** The
   counter only read a `font=` keyword, so debt was 47 real sites over 7 sheets, not 60 over 8
   (`posture_bars.py` 8, not 19). GHOST FRAME cells now take a measured font and fit a 340 px box,
