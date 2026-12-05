@@ -82,8 +82,34 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">3 open sign-off(s) · 86 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-04 22:47 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (3)</h2><article class="open" id="anchor-guard-yes-or-no-62"><div class="badge badge-open">VERIFY-62 · NEEDS DECISION</div><h3>YOUR EYE ANCHOR IS RECORDED, BUT NOTHING RUNS THE CHECKER THAT GUARDS IT</h3><p class="ask">The card before this one asked you to point at one real eye on our own art. You named the yellow tang. That answer is now a file a machine can read, and there is a checker for it. This card asks one question about that checker: does the test suite run it?
+<p class="meta">4 open sign-off(s) · 86 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-05 01:06 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (4)</h2><article class="open" id="build-47-two-bytes-63"><div class="badge badge-open">VERIFY-63 · NEEDS DECISION</div><h3>THE NUMBER 47 NOW FITS TWO DIFFERENT SETS OF BYTES</h3><p class="ask">The suite packs the channel on every full run, and today that pack stopped matching the bytes on the television. Both still call themselves 0.25.47, and the picture below is the measurement that says so.
+
+WHAT THE TELEVISION RUNS.
+It holds 13,534,813 bytes, md5 <code>b30e9f01…</code>. I rebuilt those exact bytes from <code>2e8d599</code>, the commit we shipped, and my copy came out the same, so this is a measurement rather than a memory.
+
+WHAT THE SUITE PACKS TODAY.
+A pack from the current tree is 13,535,208 bytes, md5 <code>545d6742…</code>. I opened both archives and compared all 188 files inside them, which is how I found the single difference. It is <code>source/diagnostics.brs</code>: 7,339 bytes on the television and 8,195 bytes here.
+
+That growth is the <code>sswait=</code> status line, which arrived in <code>7af9433</code> after we installed. Both <code>manifest</code> files still say 47, yet the running build tells you which pack it is. A new status line appears on every report from the tree build, and the console had recorded 93 reports from the television without one when I measured at 01:03.
+
+WHAT THE CHECKER ALREADY SAYS.
+Type <code>.venv/bin/python tools/verify_deploy.py</code> in the repo root and it prints both identities side by side. It ends with <code>FAIL: PACKAGE IDENTITY MISMATCH - device holds a different build</code>, which is the tool being correct rather than broken.
+
+WHY THIS IS YOUR WORD AND NOT MINE.
+A build number is a promise about bytes, and this promise is broken today. Changing a version number is yours, and moving bytes onto the television is yours, so I have bumped nothing and deployed nothing.
+
+WHAT EACH ANSWER COSTS.
+Choice A: bump the label to 48 and deploy nothing. One line changes in <code>manifest</code>, and the pack the suite builds finally gets its own name. The television keeps the 47 you accepted with V-51, and the soak keeps the hours it has already recorded. This is the one I recommend.
+
+Choice B: bump to 48 and deploy. The new status line reaches the television, but the running session restarts and the soak clock behind it falls back to zero, which is why I would wait until that lane closes.
+
+Choice C: record only and change nothing. Then 47 keeps two meanings, so every later note about it needs a hash beside it to be understood. The archive the suite builds also stays mislabelled for anyone who reads it without running the checker.
+
+WHAT YOU CAN READ NOW.
+The panel <code>shots/V63/build47_split.png</code> is the short version, and the transcript <code>shots/V63/build47_split.txt</code> carries both hashes, the one file that differs, the console count and the mismatch line. One script, <code>tools/build_identity_panel.py</code>, wrote both straight from the archives and the log, so I retyped nothing to put them on this card.
+
+YOUR CALL: Choice A, a bump to 48 with no deploy / Choice B, a bump and a deploy / Choice C, record only.</p><div class="ev-stack"><figure class="shot"><a href="/shots/V63/build47_split.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/V63/build47_split.png" alt="The two archives that both answer to 0.25.47, re-packaged from git for this panel: the television&#x27;s 13,534,813 B (md5 b30e9f01…) above, HEAD&#x27;s 13,535,208 B (md5 545d6742…) below. All 188 files were compared and one differs, `source/diagnostics.brs`, which carries the `sswait=` line. Judge which pack the number 47 should name: the device reports 0.25.47 and has emitted that line 0 times in the 93 console reports recorded up to 01:03, so it is the first archive, and the deploy checker says so in its own words at the foot of the panel."></a><figcaption>The two archives that both answer to 0.25.47, re-packaged from git for this panel: the television&#x27;s 13,534,813 B (md5 b30e9f01…) above, HEAD&#x27;s 13,535,208 B (md5 545d6742…) below. All 188 files were compared and one differs, `source/diagnostics.brs`, which carries the `sswait=` line. Judge which pack the number 47 should name: the device reports 0.25.47 and has emitted that line 0 times in the 93 console reports recorded up to 01:03, so it is the first archive, and the deploy checker says so in its own words at the foot of the panel.</figcaption></figure><a class="py" href="/shots/V63/build47_split.txt">build47_split.txt</a></div><div class="src">source: manifest, source/diagnostics.brs, tools/package.py, tools/verify_deploy.py, tools/build_identity_panel.py, docs/APPROVALS.md, docs/DECISION-LOG.md</div></article><article class="open" id="anchor-guard-yes-or-no-62"><div class="badge badge-open">VERIFY-62 · NEEDS DECISION</div><h3>YOUR EYE ANCHOR IS RECORDED, BUT NOTHING RUNS THE CHECKER THAT GUARDS IT</h3><p class="ask">The card before this one asked you to point at one real eye on our own art. You named the yellow tang. That answer is now a file a machine can read, and there is a checker for it. This card asks one question about that checker: does the test suite run it?
 
 WHY IT IS YOUR WORD AND NOT MINE.
 Adding a stage changes what the fleet gets approved on, and suite and gate changes are yours. I have not written it into the suite, and I will not do it without you.

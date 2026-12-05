@@ -3,6 +3,62 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-05 execution round (orchestrator A duty, two law flakes sized, one build label split)
+
+**One build number, two byte sets, and it is now a numbered verdict.** `tools/package.py` on a clean `git archive`
+export of `2e8d599` (the commit build 47 was installed from) reproduces the television's bytes exactly: **13,534,813
+B, md5 `b30e9f01…`, sha256 `8f306fa9…`**. The same packer on HEAD gives **13,535,208 B, md5 `545d6742…`**, and both
+`manifest` files still say `build_version=47`. All 188 archive entries were hashed against each other and **one**
+differs: `source/diagnostics.brs`, 7,339 B there against 8,195 B here — the `sswait=` status field that `7af9433`
+added after the install. The device settles which set it holds: ECP names `<screensaver … version="0.25.47">
+Aquarium` and that build had emitted `sswait=` **0 times across the 93 stats lines recorded up to
+01:03**, while
+`tools/verify_deploy.py` asked HEAD's archive ends `FAIL: PACKAGE IDENTITY MISMATCH - device holds a different build`.
+**Nothing was bumped, re-staged or deployed** — a version number and the TV are both human words — so this is hub
+**V-63** (`APPROVALS` row 72) with a recommendation: A, bump to 48 and deploy nothing. Evidence is
+`shots/V63/build47_split.png` plus `.txt`, both written by `tools/build_identity_panel.py`, which re-derives both
+archives and refuses to draw at all if `2e8d599` stops packaging to `b30e9f01…`.
+
+**The hub itself carried the stale label, and that is fixed.** Its `On TV:` literal still read `v0.25.43`
+(sha `69704767…`) four builds after the television moved on — the same class of defect V-45 and V-51 were raised
+over. It now reads `v0.25.47` / `8f306fa9…`, re-derived by re-running the packer rather than copied from a note,
+and the candidate line states **"not the build on the TV"** with both hashes whenever `dist/aquarium.zip` is not
+those bytes. Proved from served bytes at `:8094`, never from a generator exit code.
+
+**Two BEH-01 law flakes were luck, not dead wiring, and both are now sized by measurement.** The night pick-gate
+convicted only **15 of 16** runs, so the mutant windows went 300/400 steps → **4000 steps** with early exit, the law
+lines print their own `dayWalk`/`nightWalk`, and an unconvicted control quotes the mutant's LAW lines (`fe983a5`).
+The day tank then printed `grazes=0` inside its shipped 240 s; four 900 s tanks put the first natural graze at
+**41.6 / 45.3 / 125.1 / 156.9 s**, so the budget sat in the tail. It is now **600 s with an early exit** once
+`cleans+grazes+picks+flips` have all fired, `walkS=` rides on the law line, and the prod-pass timeout went 95 →
+240 s; the night branch still walks its whole window because its law is that nothing happens. Measured after:
+**11 stage runs, 0 failures**, 34.6–91.6 s walls against the 300 s stage budget, `walkS` 51.2–158.2.
+
+**The soak lane is live on the shipped bytes, and its log now self-attests.** `roku03_soak_recorder.py` opens with
+`SOAK IDENTITY Aquarium build 0.25.47` read from the device, names its file after that identity, refuses a second
+launch on a shared lock and prints `DEDUPE removed N` instead of editing history quietly (`523ab94`). At 00:51 the
+digest read **77 LIVE stats, 4 REPLAY, 0 gaps, 0 errors** in one session spanning t=174,957→179,522 s, `availKiB`
+floor 456,204, `artTotalKiB` high 47,688 KiB, **0 evictions** — and that zero is the open question, because build 43
+recorded 535 evictions across 23 species. No ROKU-03 verdict is claimed on a night-only window. The 18.3 h build-43
+record is restored to its pre-run bytes (md5 `62e10d31e4fb…`, 4,980 lines) and the story counts now match what the
+file digests: **618 LIVE + 455 REPLAY, `memLevel=normal` ×1,073** — the 465/×1,083 in older notes is the same file
+before one keep-first dedupe pass, not ten lost samples.
+
+**One fault class came back from a new direction.** Shipping the V-63 card I hand-wrapped its continuation lines
+and every wrap lost its space, so `thetelevision` reached the served page while `review_page --check` stayed green.
+Card bodies now install through an emitter that keeps the separator *inside* each literal and then reloads the hub
+module to compare the installed string against the draft byte for byte; the durable scanner agrees
+(`tools/hub_text_integrity.py`: **1277 continuation lines, 0 convicted, 12 commands offered, all clean**, `--selftest`
+2/2 fakes caught). It is still not wired into the suite — that is the same human word V-62 asks for.
+
+**Owed the human word (four, all on the hub):** **V-63** (A bump `manifest` to 48 and deploy nothing —
+recommended / B bump and deploy / C record only); **V-62** (yes, wire the anchor stage / no, keep it a hand run);
+**V-60** B or C (and all four fish together or one at a time); **V-61**'s route (B is measured dead, A is the
+recommendation, C records the limit). Plus, as ever: any art promotion, the deploy word, the release tail, and the
+`hub-text-integrity` wiring. No child slots: `llama-server.exe` stays blocked by Windows Application Control (error
+4551), so the fleet has no non-root local model.
+
+
 ## Status snapshot — 2026-12-04 execution round (orchestrator A duty, road A closed by measurement)
 
 **The two authorized art slices are both answered, and the answer to both is the same: the eye is not there to film.**
@@ -74,6 +130,10 @@ four together or one at a time); **V-61**'s route (B is now measured dead, A is 
 limit); any art promotion; the deploy word and the release tail. No child slots:
 `llama-server.exe` stays blocked by Windows Application Control (error 4551), so the fleet has no non-root local model.
 Build 47 stands untouched: 13,534,813 B, sha256 `8f306fa9…`.
+*(Corrected 2026-12-05: that sentence named one of two byte sets that answer to 47. The figure above is the set on
+the television, reproduced byte-exact by packing `2e8d599`; HEAD packs 13,535,208 B / sha256 `818749bf…` under the
+same label, one entry apart (`source/diagnostics.brs` with the `sswait=` field). Nothing was "untouched" by the
+suite either — its package stage rebuilds `dist/aquarium.zip` from HEAD on every full run. Now V-63, row 72.)*
 
 ## Status snapshot — 2026-12-03 execution round (orchestrator A duty, eye law shipped strict)
 

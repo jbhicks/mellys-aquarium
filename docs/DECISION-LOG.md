@@ -8400,3 +8400,59 @@ probe 15/15, anatomy 12/12.
   blocking is a gate change, which is the human word, the same ruling behind V-62. Until someone gives it, this is
   a command — `.venv/bin/python tools/hub_text_integrity.py` — and a check that nobody runs is exactly how the
   record goes stale without anyone noticing, which is the argument V-62 puts in front of the human.
+## 2026-12-05 — the label 47 split into two byte sets, so I raised V-63 instead of renaming anything [A]
+
+- **The split, measured twice from git.** `tools/package.py` on a clean `git archive` export of `2e8d599` (the
+  commit build 47 was installed from) produces **13,534,813 B, md5 `b30e9f01…`, sha256 `8f306fa9…`** — byte-exact
+  the identity the device was witnessed holding in row 60. The same script on HEAD produces **13,535,208 B, md5
+  `545d6742…`, sha256 `818749bf…`**. Both archives declare `build_version=47` in an identical `manifest`, and all
+  **188** entries were hashed against each other: **one** differs, `source/diagnostics.brs`, 7,339 B there and
+  8,195 B here — the `sswait=` status field `7af9433` added after the install. `check_all --full` is what made
+  this visible: its package stage rebuilds `dist/aquarium.zip` from HEAD on every full run, so the suite has been
+  quietly packing a second "47" since `7af9433`.
+- **Which one the television runs is the device's answer, not mine.** ECP says `<screensaver … version="0.25.47">
+  Aquarium`, and the running build had emitted `sswait=` **0 times in the 93 stats lines recorded up to 01:03** while
+  HEAD's source
+  prints it on every report. `tools/verify_deploy.py` asked HEAD's archive against the device ends **`FAIL:
+  PACKAGE IDENTITY MISMATCH — device holds a different build`**, and I recorded that as the tool being correct.
+- **Why raising beats fixing.** Bumping the manifest is one line, and so is pretending the soak still attests
+  what it attests. Version numbers and the television are both human words, so the round got a numbered verdict
+  (**V-63**, `APPROVALS` row 72) with the recommendation stated (A: bump to 48, deploy nothing, keep the soak
+  hours) rather than a silent rename that would have made row 60's accepted bytes unfindable by label.
+- **The hub was part of the same lie, and it is corrected.** Its `On TV:` literal still read `v0.25.43` / sha
+  `69704767…` — four builds after the TV moved to 46 and then 47, which is the class of stale-label defect V-45
+  and V-51 were raised over. It now reads `v0.25.47` / `8f306fa9…`, a value re-derived by re-running the packer
+  on `2e8d599` rather than copied from a note, and the candidate line prints **"not the build on the TV"** with
+  both hashes whenever the tree pack is not those bytes. Verified on served bytes, not on a generator exit code.
+- **Two law flakes closed by sizing them, not by re-rolling.** The BEH-01 night control convicted only
+  **15 of 16** runs because a mutant pick could sit outside a 300/400-step window; the windows are now 4000 steps
+  with early exit, the law line prints its own `nightWalk`, and an unconvicted control quotes the mutant's LAW
+  lines (`fe983a5`). The day tank then printed `grazes=0` inside the shipped 240 s: four 900 s tanks put the first
+  natural graze at **41.6 / 45.3 / 125.1 / 156.9 s**, so the budget lived in the tail. It is now 600 s with an exit
+  once `cleans+grazes+picks+flips` have all fired, the line prints `walkS=`, and the prod pass timeout went 95 →
+  240 s. Measured after the change: **11 stage runs, 0 failures**, walls 34.6–91.6 s against the stage's 300 s
+  budget, `walkS` 51.2–158.2. The night branch never exits early — its law is that nothing happens, so it walks
+  its whole window.
+- **A soak log now names the bytes it watched, after one of mine rewrote history by accident.** The recorder
+  hardcoded its log path, so a mis-launch aimed at the new build appended 13 lines to the **build-43** file before
+  I killed it (`523ab94` adds an identity-derived default name, a shared lock, a `DEDUPE removed N` line and a
+  `--print-path`). That run also explains the number everyone has been quoting: the docs said 618 LIVE + 465
+  REPLAY / `memLevel=normal` ×1,083, and the restored file digests **618 + 455 / ×1,073** — exactly one keep-first
+  dedupe pass (618+465 = 1,083, 618+455 = 1,073), not ten lost samples. The build-43 file is back to its pre-run
+  bytes (md5 `62e10d31e4fb…`, 4,980 lines, zero lines dated 2026-12-04) and the 13 lines open the build-47 log
+  with a provenance header instead.
+- **The live build-47 soak, as recorded at 00:51.** `SOAK IDENTITY Aquarium build 0.25.47` from the device, **77
+  LIVE stats, 4 REPLAY, 0 gaps, 0 errors**, one uninterrupted session spanning t=174,957→179,522 s, `availKiB`
+  floor 456,204, `artTotalKiB` high 47,688 KiB, **0 evictions** across the whole window. That last zero is the
+  finding, not a pass: the build-43 soak recorded 535 evictions across 23 species, so the eviction path has not
+  been exercised on these bytes and no ROKU-03 verdict is claimed.
+- **The word-glue fault class bit me a third time, from a new direction.** Shipping the card I hand-wrapped the
+  continuation lines and every wrap lost its space: `thetelevision` reached the served page while
+  `review_page --check` stayed green, exactly the failure `tools/hub_text_integrity.py` exists to catch. The fix is
+  structural rather than careful: card bodies now install through an emitter that keeps the separator *inside* each
+  literal and then reloads the hub module and compares the installed string against the draft byte for byte, so a
+  glue bug is a hard failure instead of a typo nobody sees. Proof on the current hub: the scanner reports **1277
+  continuation lines scanned, 0 convicted, 12 commands offered, all clean**, and its `--selftest` still bites (2/2
+  planted fakes caught).
+- **Untouched, and why.** No `manifest` bump, no zip re-stage, no deploy, no suite stage, no threshold, no art:
+  each of those is a human word, and the whole round is evidence plus the two corrections the evidence forced.

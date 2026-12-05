@@ -54,8 +54,24 @@ def _is_cont(line):
     return (b.startswith('     "') or b.startswith('      "')) and b.endswith('"')
 
 
+def _is_literal(line):
+    """An open literal, or a field's closing one (which ends in a comma).
+
+    A comma closes a field, so a bare word at the end of a comma-less literal glues onto the next
+    literal whether that one closes the field or not. `scan_glue` used to require the RIGHT-hand
+    line to be an open literal, which made every glue site in front of a field boundary invisible
+    - exactly the shape the wrap-proof card emitter writes, where only the last literal carries a
+    comma. The left-hand line still has to be comma-less, because that is what makes it a join.
+    """
+    b = line.rstrip("\n")
+    closed = (b.startswith('     "') or b.startswith('      "')) and b.endswith('",')
+    return _is_cont(b) or closed
+
+
 def _body(line):
     b = line.rstrip("\n").rstrip()
+    if b.endswith(","):
+        b = b[:-1]
     return b[b.index('"') + 1:-1]
 
 
@@ -66,7 +82,7 @@ def scan_glue(text):
     for i, line in enumerate(lines):
         if not _is_cont(line):
             continue
-        if i + 1 >= len(lines) or not _is_cont(lines[i + 1]):
+        if i + 1 >= len(lines) or not _is_literal(lines[i + 1]):
             continue                      # nothing follows: a card's last line is not a join
         body = _body(line)
         if not body or body.endswith(SAFE_ENDS):
@@ -138,6 +154,27 @@ def run(out=sys.stdout):
     return 1 if (glue or cmds) else 0
 
 
+def _plant_boundary_glue(text):
+    """Take a real literal pair that joins right before a field boundary and delete its space.
+
+    This is the shape the wrap-proof card emitter writes: every emitted line is a complete literal
+    and only the last one carries the comma, so a glue site can sit in front of a field boundary.
+    The old `scan_glue` skipped those because it demanded the right-hand line be an open literal.
+    """
+    lines = text.split("\n")
+    for i in range(len(lines) - 1):
+        if not _is_cont(lines[i]) or not lines[i + 1].endswith('",'):
+            continue
+        left, right = _body(lines[i]), _body(lines[i + 1])
+        if not left.endswith(" "):
+            continue                      # nothing to remove: not a live join
+        if not re.search(r"[.A-Za-z0-9]$", left.rstrip()) or not re.match(r"[A-Za-z]", right):
+            continue                      # ends on / or -, or the next part opens a newline: no glue
+        planted = lines[i][:-2] + '"'      # drop the space that currently makes the join safe
+        return lines[:i] + [planted, lines[i + 1]] + lines[i + 2:], i + 1
+    raise SystemExit("selftest: no literal pair ends a field - fix the boundary control, not the scanner")
+
+
 def selftest():
     """Plant one fake per law in a throwaway copy and require the scan to convict, then prove the real hub clean.
 
@@ -154,12 +191,18 @@ def selftest():
                            "python3 tools/webgl/pilot/eye_anchor_record_check.py", 1)
     if bad_cmd == real:
         raise SystemExit("selftest: command control anchor is stale - fix the control, not the scanner")
+    bad_boundary, b_line = _plant_boundary_glue(real)
 
     bad = 0
     g = scan_glue(bad_glue)
     print("  PLANTED a continuation line ending on a bare word      -> %s"
           % ("caught at line %d" % g[0][0] if g else "MISSED - scanner is decorative"))
     bad += 0 if g else 1
+    gb = scan_glue("\n".join(bad_boundary))
+    print("  PLANTED a join that loses its space at a field boundary -> %s"
+          % ("caught at line %d" % gb[0][0] if gb
+             else "MISSED - the emitter's own shape escapes the scanner (planted line %d)" % b_line))
+    bad += 0 if gb else 1
     c, _ = scan_commands(bad_cmd)
     hit = [x for x in c if "PIL" in x[2] or "importable" in x[2]]
     print("  PLANTED an offered command using plain python3         -> %s"

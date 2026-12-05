@@ -445,9 +445,27 @@ Releases.
 
 - [x] Clear the remaining open `VERIFY` items (`FA-V32` / V-42 flame angel
       source, and V-43 its in-tank A/B) — both signed 2026-12-01, V-43 as
-      "keep shipped, close FA-V32". Deploy of `v0.25.45` is still BLOCKED: every
-      online Roku device reports `developer-enabled=false` and the 3830R is off-LAN
-      (APPROVALS row 49). V-40, V-39, and V-37 were signed 2026-12-01 as well.
+      "keep shipped, close FA-V32". V-40, V-39, and V-37 were signed 2026-12-01
+      as well.
+      **Corrected 2026-12-05 (measured over ECP): the deploy block above is half
+      wrong.** `3830R` `.158` is on-LAN and answers `developer-enabled=true`, and it
+      has run builds 46 and 47 since (rows 57 and 60); only the second set, `3820R2`
+      `.244`, reports `developer-enabled=false` (row 49 stands for that device). So
+      `v0.25.45` was never hardware-blocked outright — the soak lane simply moved to
+      `.158`, where it now is, on the build the TV actually runs (`v0.25.47`).
+
+**What each open box below waits on (measured 2026-12-05, hub registry + ECP):**
+
+| box | waits on |
+|---|---|
+| `FISH-ART-08` eye strikes (`moorish_idol`, `hawaiian_sergeant`, `convict_tang`) + `VERIFY-16` shadow floor | **`V-60`** for the two pale fish (filming them dead-front produced no pupil, so paint or record is the human's call) and the art-promotion word for any candidate; `moorish_idol`'s frontal UV is unblocked in principle but ends in the same promotion word |
+| `REL-01`..`REL-06` | the CDN/portal half of `REL-02` (`libBaseUrl()` stays off until art is hosted) and `REL-05`'s hosted-library clause; the local slices and `rc_preflight.py` (`8/8 PASS`) are done |
+| `genkey` + Developer ID backup | **the human's hands only** — it binds a published channel's update lineage to its initial key forever, so no agent runs it; steps are in `docs/RELEASE-RUNBOOK.md` |
+| 24-hour RC soak on `3830R` | the lane exists now (a recorder has held `.158` since 2026-12-04, 0 gaps / 0 errors so far), but two clauses are unmet: the window is night-only so far, and these bytes have produced **0 evictions** where build 43 produced 535 across 23 species — plus the RC identity is not final until **`V-63`** says which bytes "47" means |
+| `.pkg` upload, Store assets, certification, `v1.0.0` tag | Roku Developer Dashboard credentials and the human's submission word; also needs the two clauses above closed first |
+
+Nothing in this table was started on my own word: art promotion, the deploy word, `genkey` and the Store
+submission are all human decisions.
 - [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
       frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
       and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).

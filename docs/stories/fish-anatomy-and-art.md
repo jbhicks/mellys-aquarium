@@ -805,12 +805,31 @@ re-baked, sheet-A/B measured (`fa42_ab.py`), and rendered on the channel runtime
 
 ## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
 
-**Priority/status:** P1 / **Blocked on `VERIFY-44` (`APPROVALS` row 51, `hub#eye-anchor-44`;
-2026-12-02).** Fleet eye gate (`eyeread`) wired into `fish_gate.py`; `V-39` spotfin closed
-accept-as-is (`d117ba3`), `V-40` yellow_tang landmark median signed (`d117ba3`), and `V-41`
-sunlit calibration domain (`SUNLIT_HEAD_MAX = 120.8`) signed (`75660d9`). Full-law replay
-diagnosis of the 4 remaining in-domain defects (`9af887b`) split them four ways (1 gate
-artefact, 1 double fault, 2 zero-anchor species); no art or gate edits until `V-44` lands.
+**Priority/status:** P1 / **Blocked on `V-60`, `V-61` and `V-62`, plus the art-promotion word
+(ledger re-passed 2026-12-05 from the hub registry, not from memory).** The old blocker named here,
+`VERIFY-44`, was **signed 2026-12-02** ("fix the checker's aim, then count the work"), so it is no longer what
+holds this lane; `V-53` (2026-12-04), `V-54`, `V-56`, `V-58` and `V-59` are signed too. What is open, measured
+against `tools/review_page.py`: **`V-60`** paint an eye into the pale fish or record them as shipping without
+one; **`V-61`** thicken the painted ring and re-bake the two species that keep 2 of 353 ring pixels, or record
+the limit; **`V-62`** whether the suite guards the recorded anchor at all. Fleet eye gate (`eyeread`) is wired
+into `fish_gate.py`; `V-39` spotfin closed accept-as-is (`d117ba3`), `V-40` yellow_tang landmark median signed
+(`d117ba3`), and `V-41` sunlit calibration domain (`SUNLIT_HEAD_MAX = 120.8`) signed (`75660d9`). Full-law replay
+diagnosis of the 4 remaining in-domain defects (`9af887b`) split them four ways (1 gate artefact, 1 double fault,
+2 zero-anchor species).
+
+**What each unchecked box below actually waits on (measured 2026-12-05).** None of them is free art work, and
+leaving that implicit is how a lane looks bigger than it is:
+
+| box | waits on |
+|---|---|
+| `yellow_tang`, `convict_tang`, `humuhumu`, `hawaiian_sergeant` (the four `V-60` measured dead-front: the tang keeps a one-pixel-wide round mark, the convict one mark of 47 px against 346, the humuhumu two tall marks 14×69 and 56×133, the sergeant two matching marks on fin tips where the body is 0.03 of its width) | **`V-60`** — filming produced no pupil, so the only roads left are paint or record, and that is the human's word |
+| the ring on `garibaldi_damselfish` + `mandarin_fish` (the `V-56` art word is already given) | **`V-61`** — the re-bake is measured to keep 2 of 353 ring pixels, so thickening the ring in the source skin is the recommendation, and no candidate ships before `fish_gate.py` + the legend gate pass and the human has looked |
+| `achilles_tang` (local eye-ring repaint) | art byte change + promotion word; the TANG-01 case law bans a global brighten, and `V-60`'s answer does not cover this species |
+| `moorish_idol` frontal UV re-anchor, `raccoon_butterfly` re-film | free in principle (no verdict blocks the route), but both end in an art promotion, which is the human's word. `raccoon_butterfly` is measured unattested today: `fish_manifest.json` carries `filmed_ids = {"raccoon": "superseded"}` with **no** `current` id, against `S2byellow: current` on yellow_tang and `T04achilles: current` on achilles_tang |
+| `milletseed_butterfly` + `pyramid_butterfly`, `hawaiian_sergeant` | new source art: a higher-fidelity head crop, or the direct-2D photo route replacing an AI-painted emission texture. `pyramid_butterfly` is also one of the three NO-FACE species under `V-54`, which recorded them as not judgeable |
+
+No art, gate, threshold or manifest byte has moved on the strength of this table; it is a ledger, not a plan of
+record.
 
 ### Viewer story
 

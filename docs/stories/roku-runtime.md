@@ -161,6 +161,41 @@ t=0→39,939 s, 535 rotating evictions across 23 species, worst `artTotalKiB`
 target is **v0.25.45** (`V-38` F12 + `V-36` multi-retire), hardware-blocked on
 Bedroom Roku `3820R2` (`.244`) developer mode (`APPROVALS` row 49).
 
+**2026-12-04 CORRECTION TO THE COUNTS ABOVE (measured):** that log now digests
+**618 LIVE + 455 REPLAY**, and `memLevel=normal` **×1,073** — ten lines fewer than
+the 465 / 1,083 first quoted. The gap is exactly one dedupe pass, not ten lost
+samples: the recorder removes replayed `t=` duplicates at every start and keeps the
+first copy (contract unit-tested in `523ab94`), so the dropped lines were later
+copies of `t=` values still in the file. The pass ran during a mis-launched
+session of mine on 2026-12-04 — the recorder's log path was then hardcoded to
+this build-43 file, so a run meant for the new build appended 13 lines here before
+I killed it at 23:45. The build-43 file is restored to its pre-run bytes (md5
+`62e10d31e4fb…`, 4,980 lines, 0 lines dated 2026-12-04) and those 13 lines now
+open the build-47 log with a provenance header. Every other number above matches
+the file exactly. The rig now names its own log after the device's build and
+writes a `DEDUPE removed N …` line, so the same edit can never be silent again.
+
+**2026-12-04 – .244 IS STILL THE BLOCK, .158 IS NOT (measured):** ECP says `3820R2`
+`.244` `developer-enabled=false` (row 49 stands for that device), while `3830R`
+`.158` answers `developer-enabled=true` with **`<screensaver … version="0.25.47">
+Aquarium`** installed and running. Builds 46 and 47 reached `.158` under their own
+words (`APPROVALS` rows 57 and 60, V-51 accepting the 47 bytes on 2026-12-03), so
+the soak lane moved there; the older claim that `.158` is off-LAN is false, and the
+"next soak target is v0.25.45" line above is superseded by the build now installed.
+
+**2026-12-04 → IN FLIGHT — SOAK OF THE SHIPPED BUILD (`v0.25.47`):** recording to
+`tmp/logs/roku03-soak-v0.25.47-20261204a.log`, opened by a
+`SOAK IDENTITY Aquarium build 0.25.47` line read from the device. At 00:21 the
+digest read: **45 LIVE stats, 4 REPLAY, 0 gaps, 0 errors**, `memLevel=normal` ×49,
+uptime span t=174,957→177,720 s and still advancing — one aquarium session of
+**49.4 h**, no restart line between, so nothing has crashed or been evicted while
+the TV sat idle for two days. `availKiB` floor 456,204, median fps 47.1, and worst
+`artTotalKiB` 47,688 KiB — 6,728 KiB above the 40 MiB line the digest measures
+against — with **0 eviction events**, where the build-43 soak recorded 535. That
+difference is the open ROKU-05 question on these bytes, not a pass. No ROKU-03
+verdict is claimed yet: the window so far is night-only and no species-churn has
+happened at all.
+
 ### Implementation shape
 
 - Run extended day, night, twilight-transition, visitor, species-churn, and

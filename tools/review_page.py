@@ -213,6 +213,37 @@ def scan_docs():
 
 
 CURATED = [
+    ("build-47-two-bytes-63",
+     "THE NUMBER 47 NOW FITS TWO DIFFERENT SETS OF BYTES",
+     "The suite packs the channel on every full run, and today that pack stopped matching the bytes on the "
+     "television. Both still call themselves 0.25.47, and the picture below is the measurement that says so.\n\n"
+     "WHAT THE TELEVISION RUNS.\nIt holds 13,534,813 bytes, md5 `b30e9f01…`. I rebuilt those exact bytes from "
+     "`2e8d599`, the commit we shipped, and my copy came out the same, so this is a measurement rather than a "
+     "memory.\n\nWHAT THE SUITE PACKS TODAY.\nA pack from the current tree is 13,535,208 bytes, md5 `545d6742…`. I "
+     "opened both archives and compared all 188 files inside them, which is how I found the single difference. It "
+     "is `source/diagnostics.brs`: 7,339 bytes on the television and 8,195 bytes here.\n\nThat growth is the "
+     "`sswait=` status line, which arrived in `7af9433` after we installed. Both `manifest` files still say 47, yet "
+     "the running build tells you which pack it is. A new status line appears on every report from the tree build, "
+     "and the console had recorded 93 reports from the television without one when I measured at 01:03.\n\nWHAT THE "
+     "CHECKER ALREADY SAYS.\nType `.venv/bin/python tools/verify_deploy.py` in the repo root and it prints both "
+     "identities side by side. It ends with `FAIL: PACKAGE IDENTITY MISMATCH - device holds a different build`, "
+     "which is the tool being correct rather than broken.\n\nWHY THIS IS YOUR WORD AND NOT MINE.\nA build number is "
+     "a promise about bytes, and this promise is broken today. Changing a version number is yours, and moving bytes "
+     "onto the television is yours, so I have bumped nothing and deployed nothing.\n\nWHAT EACH ANSWER COSTS.\n"
+     "Choice A: bump the label to 48 and deploy nothing. One line changes in `manifest`, and the pack the suite "
+     "builds finally gets its own name. The television keeps the 47 you accepted with V-51, and the soak keeps the "
+     "hours it has already recorded. This is the one I recommend.\n\nChoice B: bump to 48 and deploy. The new "
+     "status line reaches the television, but the running session restarts and the soak clock behind it falls back "
+     "to zero, which is why I would wait until that lane closes.\n\nChoice C: record only and change nothing. Then "
+     "47 keeps two meanings, so every later note about it needs a hash beside it to be understood. The archive the "
+     "suite builds also stays mislabelled for anyone who reads it without running the checker.\n\nWHAT YOU CAN READ "
+     "NOW.\nThe panel `shots/V63/build47_split.png` is the short version, and the transcript "
+     "`shots/V63/build47_split.txt` carries both hashes, the one file that differs, the console count and the "
+     "mismatch line. One script, `tools/build_identity_panel.py`, wrote both straight from the archives and the "
+     "log, so I retyped nothing to put them on this card.\n\nYOUR CALL: Choice A, a bump to 48 with no deploy / "
+     "Choice B, a bump and a deploy / Choice C, record only.",
+     "tools/verify_deploy.py, shots/V63/build47_split.png, shots/V63/build47_split.txt, tools/build_identity_panel.py",
+     "manifest, source/diagnostics.brs, tools/package.py, tools/verify_deploy.py, tools/build_identity_panel.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("anchor-guard-yes-or-no-62",
      "YOUR EYE ANCHOR IS RECORDED, BUT NOTHING RUNS THE CHECKER THAT GUARDS IT",
      "The card before this one asked you to point at one real eye on our own art. You named the yellow "
@@ -1867,6 +1898,26 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-63", "card": "build-47-two-bytes-63", "status": "open",
+     "title": "Two builds answer to 47: the one on the TV, and the one the suite packs",
+     "short": "A file changed after we shipped 47, and the version number did not move. "
+              "The television runs 13,534,813 bytes; a pack from today is 13,535,208. One "
+              "file differs, both say 47. Bump to 48, deploy, or record it",
+     "ask": "WHAT YOU ARE BEING ASKED: what the number 47 should mean from now on.\n"
+            "A. Bump `manifest` to 48 and deploy nothing. The pack the suite builds gets its own "
+            "name; the television keeps the 47 you accepted with V-51, and the soak keeps the hours "
+            "it has already recorded. Recommended.\n"
+            "B. Bump to 48 and deploy. The new status line reaches the television, and the "
+            "running session restarts, so the soak clock in ROKU-03 goes back to zero.\n"
+            "C. Record only. 47 keeps two meanings, and every later note about it needs a hash.\n"
+            "WHAT IS AT STAKE: a build number is a promise about bytes, and this one is broken "
+            "today. Nothing moved on its own: I have bumped nothing and deployed nothing.\n"
+            "HOW TO SEE IT: run `.venv/bin/python tools/verify_deploy.py` from the repo root. It "
+            "prints the two identities and ends `FAIL: PACKAGE IDENTITY MISMATCH`, which is the "
+            "tool being correct.",
+     "unblocks": ["whether the ROKU-03 soak and the REL-07 release candidate describe one build or two",
+                  "a clean identity for the next deploy word, instead of a number that means two things"],
+     "stories": ["REL-07", "ROKU-03", "V-51", "V-45"]},
     {"vid": "V-62", "card": "anchor-guard-yes-or-no-62", "status": "open",
      "title": "One line would guard your eye anchor in the suite, and it is not there yet",
      "short": "You named the yellow-tang eye, it is recorded, and a checker proves it works. Nothing runs "
@@ -2651,6 +2702,13 @@ def prose_leftovers():
 
 
 EVIDENCE_CAPTIONS = {
+    "build47_split.png": "The two archives that both answer to 0.25.47, re-packaged from git for this panel: the "
+                          "television's 13,534,813 B (md5 b30e9f01…) above, HEAD's 13,535,208 B (md5 545d6742…) below. "
+                          "All 188 files were compared and one differs, `source/diagnostics.brs`, which carries the "
+                          "`sswait=` line. Judge which pack the number 47 should name: the device reports 0.25.47 and "
+                          "has emitted that line 0 times in the 93 console reports recorded up to 01:03, so it is the "
+                          "first archive, and the "
+                          "deploy checker says so in its own words at the foot of the panel.",
     "AB_before_frozen.png": "BEFORE — the current runtime, frozen simulator at the same stage: bubbles are filled translucent discs with a near-centre highlight blob (the law's 'glowing dot' failure mode), and 61 of 160 recycles re-entered at random tank-wide positions instead of at a vent. Judge the sprite optics and where bubbles come from.",
     "AB_after_frozen.png": "AFTER — the candidate, frozen simulator: each sprite is a clear centre (water reads through) with a thin rim ring and a small specular glint on the upper-left rim, and all 185 recycles re-enter in the two plume columns (x=215, x=1010, ±15 px). Judge whether this reads as bubbles rising from vents rather than dots drifting anywhere.",
     "moray-crevice-f0f1.png": "The crevice-anchor proof, f0 (peek) and f1 (extended) on the shipped reef: the derived anchor (310, 542) puts the eel's base on real rock material inside a pocket x212–409 whose flanking lips overhang the floor by 65 px; facing -1, scale 1.0, reef behind 14.5%, higher-z foreground occlusion 0%. Judge whether the eel reads as anchored in a crevice, whether the coral-canopy overlap betrays the recess, and whether head/mouth/facing read as anatomy.",
@@ -3066,27 +3124,39 @@ def build_verify(entries):
     zp = REPO / "dist" / "aquarium.zip"
     # The zip IS the deployed artifact only when its sha matches what the last
     # on-device witness identity-MATCHed (update this constant at each witnessed
-    # deploy; a rebuilt zip must never be labeled "deployed"). v0.25.43, 11-29.
-    DEPLOYED_SHA = "69704767af27239775b22af8d463245052dc52188146553cbabd8e0d15d0476a"
+    # deploy; a rebuilt zip must never be labeled "deployed").
+    # v0.25.47, the bytes the TV actually runs: 13,534,813 B md5 b30e9f01…,
+    # sha256 8f306fa9f5b8721a486de35aa020b6aea0dd2980e9c4caa00e7154f0bf0d00db —
+    # re-derived byte-exact 2026-12-05 by running tools/package.py on a clean export
+    # of 2e8d599 (the 47 commit), so the literal is a reproduction, not a guess.
+    # Witnessed as RUNNING, not just installed: ECP /query/active-app answers
+    # <screensaver id="dev" type="ssvr" version="0.25.47">Aquarium, and the console
+    # carries an advancing t= under a `SOAK IDENTITY Aquarium build 0.25.47` header
+    # (tmp/logs/roku03-soak-v0.25.47-20261204a.log, t=174,957->178,080 s, 0 errors).
+    # Previous literal (v0.25.43, sha 69704767af2723…, commit 9ecf2eb, witnessed
+    # 2026-11-28 and re-confirmed 2026-11-29) stood here from 2026-11-29 to
+    # 2026-12-05 — four builds after the TV moved to 46 then 47, which is the same
+    # class of stale-label defect V-45/V-51 were raised over. Predecessor v0.25.41
+    # (817156aa…, commit bdb7035) = deployed EXTERNALLY 2026-11-27.
+    DEPLOYED_SHA = "8f306fa9f5b8721a486de35aa020b6aea0dd2980e9c4caa00e7154f0bf0d00db"
     # Update this literal at each witnessed deploy (VERIFY law: the hub must never
-    # claim a build the device hasn't been seen running). v0.25.43 = the build at
-    # commit 9ecf2eb (FISH-MOVE-07 bilinear scaling + climb/diving tail-beat,
-    # FISH-MOVE-08 far-band tracks live mid_reef edge), deploy word given
-    # 2026-11-28, packaged md5 99ef2afd7fbdea4af1f2365566347fbf / 19,589,555 B /
-    # sha256 69704767af272397… (sha re-hashed 2026-11-29 from a byte-exact
-    # re-derivation of the 9ecf2eb export). Witnessed: verify_deploy console
-    # PASS 2026-11-28 (`v0.25.43 start`, fps 59.7-60.0, fish=13, err=False) and
-    # RE-CONFIRMED identity MATCH + runtime RUNNING 2026-11-29 after the host
-    # power cycle (`stats t=43611s`, advancing). Record: DECISION-LOG
-    # 2026-11-28 (deploy + drift close c2539da) and 2026-11-29 (confirmation).
-    # Predecessor v0.25.41 (817156aa…, commit bdb7035) = deployed EXTERNALLY
-    # 2026-11-27, witnessed locally, superseded by 42 then 43.
-    DEPLOYED_VERSION = "v0.25.43"
+    # claim a build the device hasn't been seen running). Witnessed: 2026-12-04
+    # ECP + advancing console t= (chain above); installed 2026-12-02 and accepted by
+    # the human as V-51 on 2026-12-03 (APPROVALS row 60).
+    DEPLOYED_VERSION = "v0.25.47"
     if zp.is_file():
         sha = hashlib.sha256(zp.read_bytes()).hexdigest()
-        deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> ({zp.stat().st_size / (1024*1024):.1f} MB)</span>'
+        # A candidate that is not the witnessed bytes must say so on the page: the
+        # tree packages under the same 0.25.47 label after 7af9433 (V-63), so the
+        # version number alone no longer separates the two.
+        same = sha == DEPLOYED_SHA
+        state = ("same bytes as the build on the TV" if same else
+                 f"<b>not the build on the TV</b> (sha256 {sha[:8]}…, TV runs {DEPLOYED_SHA[:8]}…)")
+        deploy = (f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span>'
+                  f'<span>Candidate zip: <a href="/dist/aquarium.zip">v{ver}</a> '
+                  f'({zp.stat().st_size / (1024*1024):.1f} MB) — {state}</span>')
     else:
-        deploy = f'<span>On TV: <b>v0.25.34</b></span><span>Candidate zip: not built (v{ver})</span>'
+        deploy = f'<span>On TV: <b>{DEPLOYED_VERSION}</b></span><span>Candidate zip: not built (v{ver})</span>'
     # VERIFY-items page (law 2026-11-23): open sign-offs, numbered, first.
     bycard = {e["id"]: e for e in entries}
     open_html = []

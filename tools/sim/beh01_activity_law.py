@@ -34,8 +34,9 @@ lightBucket=0) and NIGHT (hour=23.9, lightBucket=2):
                       in DAY and NIGHT; supplying a synthetic catalog entry
                       proves the visitor state machine reaches pass (visits=1).
   BEH01-DIAG-FORMAT   real logDiagnostics() emits all 9 BEH-01 fields accurately.
-  BEH01-TANK-DAY      unforced 180 s full-catalog DAY tank simulation fires
-                      cleans/grazes/picks/scared/flips naturally.
+  BEH01-TANK-DAY      unforced DAY tank (600 s budget, early exit once the
+                      required event set exists) fires cleans/grazes/picks/
+                      scared/flips naturally.
   BEH01-TANK-NIGHT    unforced 180 s full-catalog NIGHT (23.9) tank simulation
                       reproduces hardware 23:5x signature: flips>0 & scared>0
                       (transient) while dashes/dashing/weaves/cleans/grazes/
@@ -454,6 +455,15 @@ sub b01RunTank(tag as string, forceHr as float, simSecs as float, isNight as boo
         updateRoam(ctx, dt)
         updateFood(ctx, dt)
         updateVisitor(ctx, dt, nowS)
+        ' DAY budget: stop as soon as the required set has all happened naturally. Measured 2026-12-04: the
+        ' first natural graze landed at sim 41.6 / 45.3 / 125.1 / 156.9 s across four tanks and failed to appear
+        ' at all within the 240 s this law shipped with (a full-suite run printed grazes=0, picks=38, cleans=3),
+        ' so the budget was inside the tail of a random-roster, random-roll distribution. 600 s is ~4x the worst
+        ' observed first event; the exit keeps the healthy case cheaper than the old fixed 240 s. The NIGHT
+        ' branch never exits early: its law is that ZERO events happen, so it must walk the whole window.
+        if not isNight then
+            if ctx.cleans > 0 and ctx.grazes > 0 and ctx.picks > 0 and ctx.flips > 0 then exit for
+        end if
     end for
     nWeaves = 0
     if ctx.weaves <> invalid then nWeaves = ctx.weaves
@@ -465,6 +475,9 @@ sub b01RunTank(tag as string, forceHr as float, simSecs as float, isNight as boo
     detail = detail + " visit=" + vs + " visits=" + Stri(ctx.visits).trim()
     detail = detail + " cleans=" + Stri(ctx.cleans).trim() + " grazes=" + Stri(ctx.grazes).trim() + " picks=" + Stri(ctx.picks).trim()
     detail = detail + " flips=" + Stri(ctx.flips).trim() + " guards=" + Stri(ctx.guards).trim() + " foodClouds=" + Stri(ctx.foodClouds).trim() + " exc=" + Stri(ctx.excursions).trim()
+    ' sim seconds actually walked (600 budget in day, 180 in night): the day law stops on the first complete
+    ' event set, so this is the margin against the observed tail quoted at the loop
+    detail = detail + " walkS=" + Str(nowS).trim()
     if isNight then
         ok = (ctx.lightBucket = 2 and ctx.dashes = 0 and dashFrames = 0 and ctx.cleans = 0 and ctx.grazes = 0 and ctx.picks = 0 and ctx.visits = 0 and vs = "none" and ctx.guards = 0 and ctx.foodClouds = 0 and ctx.excursions = 0 and ctx.flips > 0)
     else
@@ -708,7 +721,7 @@ sub Main()
 
     ' 10 & 11. Full-tank natural DAY vs NIGHT simulations
     if __RUN_TANKS__ then
-        b01RunTank("BEH01-TANK-DAY",   12.0, 240.0, false)
+        b01RunTank("BEH01-TANK-DAY",   12.0, 600.0, false)
         b01RunTank("BEH01-TANK-NIGHT", 23.9, 180.0, true)
     end if
 
@@ -790,7 +803,7 @@ def main():
         # Pass 1: Unmodified production source/*.brs
         zp = os.path.join(tmp, "beh01_prod.zip")
         build_zip(zp, reef_y, t2_list, run_tanks=True, mutations=None)
-        text, natural = run_brs(zp, os.path.join(tmp, "prod.log"), timeout_s=95)
+        text, natural = run_brs(zp, os.path.join(tmp, "prod.log"), timeout_s=240)
 
         crash = (
             "EXIT_BRIGHTSCRIPT_CRASH" in text

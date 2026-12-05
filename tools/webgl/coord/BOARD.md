@@ -131,9 +131,16 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   67.5°, UNDEPLOYED candidate; `YC1-LAW PASS` run-4, evidence
   `tools/webgl/shots/YC1/`).**
 - **ROKU-03 soak recorder — RUNNING (A): `roku03_soak_recorder.py` capturing
-  v0.25.43 console to repo-side `tmp/logs/roku03-soak-v0.25.43-20261129b.log`
-  (path moved out of volatile /tmp/opencode per INCIDENTS); overnight digest
-  (4h11m, 255 LIVE / 0 gaps / 0 errors) folded into V-30.**
+  **v0.25.47** (the build the TV runs) to repo-side
+  `tmp/logs/roku03-soak-v0.25.47-20261204a.log`, opened by a `SOAK IDENTITY` line read
+  from the device and guarded by a shared lock (`523ab94`); the earlier
+  `…-v0.25.43-20261129b.log` is restored to its pre-run bytes (md5 `62e10d31e4fb…`)
+  and stays the 18.3 h record of build 43. Stopping the recorder means killing its pid:
+  it is the only client of the device console on `:8087`.**
+- **`tools/sim/beh01_activity_law.py` — COMMITTED by A 2026-12-05 (BEH-01 law flakes
+  sized by measurement: 4000-step night windows with early exit, 600 s day budget that
+  exits once the required event set exists, `walkS=`/`nightWalk=` on the law lines, prod
+  timeout 95 → 240 s; 11 stage runs 0 failures). `fe983a5` + this commit.**
 - **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
   two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
   shipped bytes untouched, out/ == geometry-only candidate verified; funding call
@@ -913,6 +920,49 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   (measured 0.35 s slowest of five, selftest 2/2 fakes caught)? Say yes or no to me in chat and I land it; if the
   round turns over unanswered it becomes a numbered verdict, because "a future round should wire it" is the shape
   this whole row exists to avoid. Re-run by hand: `.venv/bin/python tools/hub_text_integrity.py --selftest`.
+- [x][~A-opencode] **V-63: THE LABEL 0.25.47 FITS TWO BYTE SETS, AND THE HUB'S OWN `On TV:` LITERAL WAS FOUR
+  BUILDS STALE (2026-12-05, A duty).** The suite's package stage rebuilds `dist/aquarium.zip` from HEAD on every
+  full run, so it has been packing a second "47" since `7af9433`. Measured both from git: `2e8d599` → **13,534,813 B
+  md5 `b30e9f01…` sha256 `8f306fa9…`** (byte-exact the row-60 witnessed identity) versus HEAD → **13,535,208 B md5
+  `545d6742…`**; 188 entries compared, **1** differs (`source/diagnostics.brs`, 7,339 → 8,195 B, the `sswait=`
+  field), and both `manifest` files say 47. Which set the TV holds is the device's answer: ECP names
+  `version="0.25.47"` and that build has emitted `sswait=` **0 times in 69 stats lines**, so `tools/verify_deploy.py`
+  against HEAD's archive ends `FAIL: PACKAGE IDENTITY MISMATCH — device holds a different build`, which is the tool
+  being right. **No bump, no re-stage, no deploy** — those are human words, so it is hub **V-63** / `APPROVALS`
+  row 72 with the recommendation (A: bump to 48, deploy nothing). Evidence `shots/V63/build47_split.png` +
+  `.txt`, both written by `tools/build_identity_panel.py`, which re-derives both archives and refuses to draw if
+  `2e8d599` no longer packages to `b30e9f01…`. The hub fix: `DEPLOYED_SHA`/`DEPLOYED_VERSION` now `8f306fa9…` /
+  `v0.25.47` (re-derived, not copied), and the candidate line prints "not the build on the TV" with both hashes
+  when the tree pack is not those bytes. **The fault class bit again from a new angle:** my hand-wrapped card body
+  glued words at every wrap and `--check` stayed green — caught by grepping the *served* page, as the law says.
+  Card bodies now install through an emitter that keeps the separator inside the literal and reloads the hub module
+  to compare the installed string against the draft byte for byte; `tools/hub_text_integrity.py` then reports
+  **1277 continuation lines, 0 convicted, 12 commands clean**.
+  NEXT: the **human word** on V-63 (A / B / C) — and it is one of four owed, with V-60, V-61, V-62. Once A lands:
+  set `build_version=48` in `manifest`, re-run `.venv/bin/python tools/package.py`, and re-run
+  `.venv/bin/python tools/build_identity_panel.py` so the panel names the new split rather than going stale.
+- [x][~A-opencode] **BEH-01 LAW FLAKES SIZED BY MEASUREMENT (2026-12-04/05, A duty).** Two controls failed on luck,
+  not on wiring. (1) The night pick-gate convicted only **15 of 16** runs: a mutant pick could sit outside the
+  300/400-step window, so the night windows are now **4000 steps** with early exit, the law lines print `dayWalk` /
+  `nightWalk`, and an unconvicted control prints the mutant's own LAW lines (`fe983a5`). (2) The day tank printed
+  `grazes=0` inside its shipped 240 s: four 900 s tanks put the first natural graze at **41.6 / 45.3 / 125.1 /
+  156.9 s**, so the budget lived in the tail of a random-roster distribution. Now **600 s with an early exit** once
+  `cleans+grazes+picks+flips` have all fired, `walkS=` printed on the law line, prod-pass timeout 95 → 240 s; the
+  night branch still walks its full window because its law is that *nothing* happens. Measured after: **11 stage
+  runs, 0 failures**, walls 34.6–91.6 s against the 300 s stage budget, `walkS` 51.2–158.2.
+  NEXT: no word owed. Verify with `.venv/bin/python tools/sim/beh01_activity_law.py` (expect
+  `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail, natural=True)`).
+- [x][~A-opencode] **ROKU-03 SOAK OF THE SHIPPED BUILD IS RECORDING ON `.158` (2026-12-04 →, A duty).** The
+  recorder opens its log with `SOAK IDENTITY Aquarium build 0.25.47` read from the device, names the file after that
+  identity, refuses a second launch on a shared lock, and prints `DEDUPE removed N` instead of editing history
+  silently (`523ab94`). At 00:51 the digest read **77 LIVE stats, 4 REPLAY, 0 gaps, 0 errors**, one session spanning
+  t=174,957→179,522 s, `availKiB` floor 456,204, `artTotalKiB` high 47,688 KiB, **0 evictions**. That zero is the
+  finding: build 43 recorded 535 evictions across 23 species, so the eviction path is unexercised on these bytes and
+  no ROKU-03 verdict is claimed. The build-43 log is restored to pre-run bytes (md5 `62e10d31e4fb…`, 4,980 lines)
+  and the doc counts were corrected to what the file digests (**618 + 455**, ×1,073).
+  NEXT: keep recording; read it with `.venv/bin/python tools/sim/roku03_soak_digest.py
+  tmp/logs/roku03-soak-v0.25.47-20261204a.log`. The lane needs day/night coverage and species-churn before any
+  verdict, and a `V-63` answer before its RC identity is final.
 - [x][~A-opencode] **LEGIBILITY DEBT RE-BASELINED + `fleet_legend.py` CONVERTED (`00edd43`).** The
   counter only read a `font=` keyword, so debt was 47 real sites over 7 sheets, not 60 over 8
   (`posture_bars.py` 8, not 19). GHOST FRAME cells now take a measured font and fit a 340 px box,
