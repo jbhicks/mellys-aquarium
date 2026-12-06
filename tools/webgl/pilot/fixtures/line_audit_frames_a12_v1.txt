@@ -1,0 +1,140 @@
+
+=== WIT-A12-wide  (1280x800)
+  funnel: 181624 edge px over grad 28 -> 13569 rays -> 288 lines >= 90 px bowing <= 3.0 px off their chord -> 246 of them ending inside the frame
+     607 px angle   +1.1  ( 395, 606) -> (1002, 613)   bows 3.0 px, grad 141, 11 rays merged
+     452 px angle   -4.5  ( 740, 576) -> ( 289, 603)   bows 3.0 px, grad 100, 5 rays merged
+     403 px angle   -3.6  ( 493, 691) -> (  91, 722)   bows 3.0 px, grad 98, 2 rays merged
+     390 px angle   -3.6  ( 518, 694) -> ( 128, 711)   bows 3.0 px, grad 112, 4 rays merged
+     342 px angle   +1.1  ( 735, 587) -> ( 393, 583)   bows 3.0 px, grad 121, 16 rays merged
+     404 px angle   -0.7  ( 724, 595) -> ( 320, 604)   bows 3.0 px, grad 124, 6 rays merged
+     316 px angle   -0.2  (  34, 726) -> ( 349, 725)   bows 3.0 px, grad 74, 1 rays merged
+     312 px angle   -2.8  ( 132, 691) -> ( 443, 676)   bows 3.0 px, grad 90, 2 rays merged
+    (touches a border, so allowed)  231 px angle  +12.6 grad 148
+    (touches a border, so allowed)  224 px angle  +18.8 grad 58
+    (touches a border, so allowed)  242 px angle   -0.6 grad 81
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 601  (11626 rows before the sharpness test; the frame's own sharpness runs p50 1.9x, p90 4.9x, max 44.3x)
+    row y=687  x  446..530  (  7% of width)  jump +38.98 luma  100% agree  sharpness 44.3x (neighbours 5.6 luma)
+    row y=674  x  306..386  (  6% of width)  jump +38.04 luma  100% agree  sharpness 26.7x (neighbours 5.4 luma)
+    row y=605  x  554..626  (  6% of width)  jump +25.75 luma  75% agree  sharpness 28.8x (neighbours 4.3 luma)
+    row y=596  x  338..398  (  5% of width)  jump +27.96 luma  88% agree  sharpness 34.4x (neighbours 4.8 luma)
+    row y=607  x  438..518  (  6% of width)  jump +20.05 luma  88% agree  sharpness 25.5x (neighbours 3.8 luma)
+  rows 0..200: 0 candidate line(s) and 0 row step(s) lie entirely inside the band, out of 246 lines and 601 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 0.93, max 64.49 luma; 401 of them over 4 luma (0.0785% of the band)
+  LINE-AUDIT FLAGGED
+
+=== WIT-A12-low-sand  (1280x800)
+  funnel: 198832 edge px over grad 28 -> 12455 rays -> 518 lines >= 90 px bowing <= 3.0 px off their chord -> 426 of them ending inside the frame
+     402 px angle   +0.0  ( 348, 745) -> ( 749, 745)   bows 3.0 px, grad 184, 25 rays merged
+     431 px angle   +3.0  ( 793, 777) -> ( 362, 759)   bows 3.0 px, grad 80, 4 rays merged
+     466 px angle   +0.1  ( 804, 762) -> ( 338, 765)   bows 3.0 px, grad 111, 11 rays merged
+     388 px angle   -2.4  ( 749, 721) -> ( 361, 739)   bows 3.0 px, grad 105, 19 rays merged
+     357 px angle   -1.0  ( 454, 779) -> ( 810, 773)   bows 3.0 px, grad 46, 9 rays merged
+     430 px angle   +2.8  ( 690, 782) -> ( 260, 774)   bows 3.0 px, grad 55, 3 rays merged
+     462 px angle   +2.7  ( 803, 770) -> ( 341, 750)   bows 3.0 px, grad 165, 17 rays merged
+     414 px angle   -6.1  ( 748, 710) -> ( 337, 760)   bows 3.0 px, grad 72, 15 rays merged
+    (touches a border, so allowed)  489 px angle   +1.2 grad 39
+    (touches a border, so allowed)  421 px angle   -5.4 grad 120
+    (touches a border, so allowed)  311 px angle   -3.4 grad 31
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 705  (10769 rows before the sharpness test; the frame's own sharpness runs p50 2.0x, p90 4.9x, max 48.8x)
+    row y=795  x  126..222  (  8% of width)  jump +52.43 luma  75% agree  sharpness 48.8x (neighbours 5.5 luma)
+    row y=695  x  346..422  (  6% of width)  jump +43.56 luma  100% agree  sharpness 46.0x (neighbours 9.8 luma)
+    row y=796  x  154..218  (  5% of width)  jump +39.28 luma  88% agree  sharpness 29.9x (neighbours 8.6 luma)
+    row y=694  x  306..370  (  5% of width)  jump +45.14 luma  75% agree  sharpness 27.9x (neighbours 3.0 luma)
+    row y=786  x 1070..1138 (  5% of width)  jump +43.94 luma  88% agree  sharpness 24.3x (neighbours 7.6 luma)
+  rows 0..200: 0 candidate line(s) and 0 row step(s) lie entirely inside the band, out of 426 lines and 705 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 0.93, max 65.92 luma; 149 of them over 4 luma (0.0292% of the band)
+  LINE-AUDIT FLAGGED
+
+=== WIT-A12-corner-left  (1280x800)
+  funnel: 186354 edge px over grad 28 -> 12665 rays -> 429 lines >= 90 px bowing <= 3.0 px off their chord -> 376 of them ending inside the frame
+     372 px angle  -14.0  ( 122, 779) -> ( 482, 689)   bows 3.0 px, grad 30, 3 rays merged
+     360 px angle   +1.0  ( 351, 672) -> ( 710, 678)   bows 3.0 px, grad 77, 14 rays merged
+     394 px angle   -8.5  ( 743, 701) -> ( 352, 749)   bows 3.0 px, grad 178, 10 rays merged
+     466 px angle   -1.5  ( 293, 715) -> ( 759, 702)   bows 3.0 px, grad 164, 3 rays merged
+     369 px angle   -7.3  ( 259, 725) -> ( 624, 672)   bows 3.0 px, grad 51, 3 rays merged
+     331 px angle   +3.3  ( 303, 679) -> ( 632, 698)   bows 3.0 px, grad 74, 3 rays merged
+     427 px angle   -6.2  ( 715, 649) -> ( 290, 690)   bows 3.0 px, grad 130, 29 rays merged
+     307 px angle   +4.3  ( 810, 721) -> (1115, 744)   bows 3.0 px, grad 82, 1 rays merged
+    (touches a border, so allowed)  441 px angle   -4.5 grad 69
+    (touches a border, so allowed)  401 px angle   -4.9 grad 67
+    (touches a border, so allowed)  339 px angle   -3.3 grad 94
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 597  (10645 rows before the sharpness test; the frame's own sharpness runs p50 1.9x, p90 4.8x, max 48.2x)
+    row y=650  x  146..218  (  6% of width)  jump +76.43 luma  75% agree  sharpness 48.2x (neighbours 11.6 luma)
+    row y=629  x  642..726  (  7% of width)  jump +66.95 luma  75% agree  sharpness 38.9x (neighbours 6.0 luma)
+    row y=702  x  706..794  (  7% of width)  jump +27.96 luma  75% agree  sharpness 25.8x (neighbours 5.0 luma)
+    row y=649  x  162..214  (  4% of width)  jump +62.97 luma  88% agree  sharpness 34.3x (neighbours 10.8 luma)
+    row y=617  x   30..110  (  6% of width)  jump +27.12 luma  75% agree  sharpness 20.7x (neighbours 0.3 luma)
+  rows 0..200: 0 candidate line(s) and 0 row step(s) lie entirely inside the band, out of 376 lines and 597 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 5.5, max 71.86 luma; 574 of them over 4 luma (0.1124% of the band)
+  LINE-AUDIT FLAGGED
+
+=== WIT-A12-surface  (1280x800)
+  funnel: 161509 edge px over grad 28 -> 10009 rays -> 296 lines >= 90 px bowing <= 3.0 px off their chord -> 264 of them ending inside the frame
+     505 px angle   +1.3  ( 613, 537) -> (1118, 553)   bows 3.0 px, grad 41, 11 rays merged
+     250 px angle   -2.8  ( 741, 766) -> ( 491, 775)   bows 3.0 px, grad 130, 10 rays merged
+     253 px angle   -8.3  ( 814, 688) -> ( 563, 718)   bows 3.0 px, grad 95, 6 rays merged
+     295 px angle  +13.0  ( 712, 560) -> ( 426, 488)   bows 3.0 px, grad 81, 4 rays merged
+     257 px angle   +3.7  (1047, 605) -> ( 790, 590)   bows 3.0 px, grad 69, 16 rays merged
+     232 px angle   +9.5  ( 149, 709) -> ( 378, 743)   bows 3.0 px, grad 52, 2 rays merged
+     248 px angle   +6.5  (1014, 524) -> ( 767, 503)   bows 3.0 px, grad 37, 7 rays merged
+     227 px angle   +4.3  ( 666, 538) -> ( 891, 555)   bows 3.0 px, grad 32, 1 rays merged
+    (touches a border, so allowed)  264 px angle   +1.1 grad 122
+    (touches a border, so allowed)  230 px angle   -7.2 grad 64
+    (touches a border, so allowed)  243 px angle   +3.0 grad 82
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 559  (9090 rows before the sharpness test; the frame's own sharpness runs p50 1.9x, p90 4.8x, max 33.5x)
+    row y=679  x  114..198  (  7% of width)  jump +63.35 luma  100% agree  sharpness 24.7x (neighbours 11.5 luma)
+    row y=603  x 1154..1214 (  5% of width)  jump +31.49 luma  75% agree  sharpness 32.6x (neighbours 3.8 luma)
+    row y=626  x  462..534  (  6% of width)  jump +24.60 luma  75% agree  sharpness 24.1x (neighbours 3.0 luma)
+    row y=680  x  106..154  (  4% of width)  jump +99.18 luma  75% agree  sharpness 33.5x (neighbours 7.0 luma)
+    row y=598  x 1154..1214 (  5% of width)  jump +74.97 luma  75% agree  sharpness 26.1x (neighbours 10.5 luma)
+  rows 0..200: 0 candidate line(s) and 2 row step(s) lie entirely inside the band, out of 264 lines and 559 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 0.93, max 65.92 luma; 359 of them over 4 luma (0.0703% of the band)
+  LINE-AUDIT FLAGGED
+
+=== WIT-A12-reef-wall  (1280x800)
+  funnel: 193476 edge px over grad 28 -> 11509 rays -> 570 lines >= 90 px bowing <= 3.0 px off their chord -> 540 of them ending inside the frame
+     421 px angle   +4.7  ( 663, 743) -> (1081, 791)   bows 3.0 px, grad 116, 2 rays merged
+     353 px angle   -1.4  (1191, 576) -> ( 838, 583)   bows 3.0 px, grad 104, 14 rays merged
+     369 px angle   +1.3  (1078, 547) -> ( 709, 542)   bows 3.0 px, grad 50, 7 rays merged
+     338 px angle   -0.9  ( 733, 744) -> (1071, 738)   bows 3.0 px, grad 85, 5 rays merged
+     298 px angle  +10.9  ( 795, 530) -> (1087, 591)   bows 3.0 px, grad 63, 5 rays merged
+     315 px angle   +2.3  ( 594, 755) -> ( 909, 772)   bows 3.0 px, grad 139, 4 rays merged
+     319 px angle   +5.2  (1054, 570) -> ( 736, 542)   bows 3.0 px, grad 35, 3 rays merged
+     270 px angle   +7.5  ( 587, 701) -> ( 853, 736)   bows 3.0 px, grad 98, 1 rays merged
+    (touches a border, so allowed)  329 px angle   +6.8 grad 107
+    (touches a border, so allowed)  307 px angle  +38.1 grad 215
+    (touches a border, so allowed)  270 px angle   +1.9 grad 32
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 618  (10472 rows before the sharpness test; the frame's own sharpness runs p50 1.9x, p90 4.7x, max 41.7x)
+    row y=689  x  866..946  (  6% of width)  jump +23.89 luma  75% agree  sharpness 41.7x (neighbours 4.2 luma)
+    row y=795  x  286..358  (  6% of width)  jump +37.02 luma  100% agree  sharpness 36.5x (neighbours 7.3 luma)
+    row y=672  x  610..670  (  5% of width)  jump +74.25 luma  75% agree  sharpness 33.1x (neighbours 9.7 luma)
+    row y=686  x  298..346  (  4% of width)  jump +37.06 luma  75% agree  sharpness 29.8x (neighbours 0.2 luma)
+    row y=725  x  426..494  (  5% of width)  jump +33.65 luma  75% agree  sharpness 20.7x (neighbours 4.7 luma)
+  rows 0..200: 0 candidate line(s) and 3 row step(s) lie entirely inside the band, out of 540 lines and 618 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 40.18, max 128.66 luma; 4,316 of them over 4 luma (0.8454% of the band)
+  LINE-AUDIT FLAGGED
+
+=== WIT-A12-tv-16x9  (1280x800)
+  funnel: 180494 edge px over grad 28 -> 13007 rays -> 283 lines >= 90 px bowing <= 3.0 px off their chord -> 238 of them ending inside the frame
+     472 px angle   -2.3  (  41, 735) -> ( 512, 716)   bows 3.0 px, grad 52, 2 rays merged
+     531 px angle   -5.3  ( 709, 579) -> ( 180, 622)   bows 3.0 px, grad 107, 8 rays merged
+     523 px angle   +0.8  ( 450, 614) -> ( 973, 619)   bows 3.0 px, grad 150, 6 rays merged
+     435 px angle   +4.5  (  98, 634) -> ( 530, 668)   bows 3.0 px, grad 95, 2 rays merged
+     434 px angle   -0.4  ( 105, 709) -> ( 539, 706)   bows 3.0 px, grad 118, 3 rays merged
+     409 px angle   -1.1  (  10, 753) -> ( 418, 745)   bows 3.0 px, grad 57, 2 rays merged
+     394 px angle   +1.4  ( 819, 743) -> (1213, 754)   bows 3.0 px, grad 82, 3 rays merged
+     347 px angle   +0.9  ( 389, 584) -> ( 736, 592)   bows 3.0 px, grad 129, 12 rays merged
+    (touches a border, so allowed)  322 px angle   -5.7 grad 66
+    (touches a border, so allowed)  301 px angle   +0.0 grad 29
+    (touches a border, so allowed)  197 px angle   +8.5 grad 80
+  row steps: jump >= 6.0 luma over a band of >= 12% of the width with >= 75% agreeing, and >= 4.0x sharper than its neighbouring rows: 584  (11364 rows before the sharpness test; the frame's own sharpness runs p50 1.9x, p90 5.0x, max 37.2x)
+    row y=685  x  366..438  (  6% of width)  jump +41.43 luma  75% agree  sharpness 37.2x (neighbours 8.0 luma)
+    row y=614  x  430..518  (  7% of width)  jump +30.53 luma  88% agree  sharpness 28.8x (neighbours 6.3 luma)
+    row y=548  x  414..490  (  6% of width)  jump +45.70 luma  75% agree  sharpness 30.8x (neighbours 2.8 luma)
+    row y=619  x  894..986  (  7% of width)  jump +28.94 luma  100% agree  sharpness 25.3x (neighbours 4.0 luma)
+    row y=602  x  314..394  (  6% of width)  jump +24.01 luma  100% agree  sharpness 28.4x (neighbours 2.8 luma)
+  rows 0..200: 0 candidate line(s) and 0 row step(s) lie entirely inside the band, out of 238 lines and 584 steps in scope (every candidate (--full))
+  rows 0..200 texture: 510,520 adjacent-pixel steps, both axes: p50 0, p99.9 0.93, max 63.57 luma; 403 of them over 4 luma (0.0789% of the band)
+  LINE-AUDIT FLAGGED
+
+LINE-AUDIT ROLL-UP: 6 of 6 frames flagged (report only, nothing failed)

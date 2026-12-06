@@ -352,6 +352,22 @@ async ([url, opt]) => {
 
   let edgePx = 0;
   for (let i = 0; i < N; i++) edgePx += mag[i] >= TH ? 1 : 0;
+  // Band texture: EVERY adjacent-pixel step inside rows 0..bandClear, both axes, sorted. The line detector above
+  // only reports steps that are strong AND straight AND long, which is right for finding a plane edge and useless for
+  // saying "nothing is up there". A region claim needs the whole distribution: if p99.9 is under a luma, no line of
+  // any length or direction is hiding in that band, and the claim does not depend on the detector's thresholds.
+  let texture = null;
+  if (opt.bandClear) {
+    const rows = Math.min(opt.bandClear, H);
+    const st = [];
+    for (let y = 0; y < rows; y++) for (let x = 1; x < W; x++) st.push(Math.abs(L[y * W + x] - L[y * W + x - 1]));
+    for (let y = 1; y < rows; y++) for (let x = 0; x < W; x++) st.push(Math.abs(L[y * W + x] - L[(y - 1) * W + x]));
+    st.sort((a, b) => a - b);
+    const at = (q) => Math.round(st[Math.floor(q * (st.length - 1))] * 100) / 100;
+    let over = 0;
+    for (const s of st) if (s > 4) over++;
+    texture = {rows: [0, rows], samples: st.length, p50: at(0.5), p99_9: at(0.999), max: at(1), over4: over};
+  }
   let band = null;
   if (opt.debugBand) {
     band = runs.filter(r => { const my = (r.a[1] + r.b[1]) / 2;
@@ -370,7 +386,7 @@ async ([url, opt]) => {
            other_lines: (opt.full ? merged.filter(r => inFrame.indexOf(r) < 0)
                                   : merged.filter(r => inFrame.indexOf(r) < 0).slice(0, 6)),
            steps: (opt.full ? steps : steps.slice(0, 8)), n_steps: steps.length, n_steps_raw: stepsRaw,
-           sharp_p50: q(0.5), sharp_p90: q(0.9), sharp_max: q(1.0), band: band };
+           sharp_p50: q(0.5), sharp_p90: q(0.9), sharp_max: q(1.0), band: band, texture: texture };
 }
 """
 
@@ -518,7 +534,20 @@ def main():
     ap.add_argument("--selftest", action="store_true", help="check the detector against the control frames")
     ap.add_argument("--expect", default="",
                     help="FRAME:x0,y0,x1,y1[;FRAME:...] - assert a straight run covers each listed edge")
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--json", action="store_true",
+                    help="print ONLY the JSON array on stdout (the human report goes to stderr); by default the "
+                         "array is the printed top few lines per frame, so combine this with --full")
+    ap.add_argument("--band-clear", type=int, default=None, metavar="ROWS", dest="band_clear",
+                    help="count the candidate lines and row steps that lie ENTIRELY in rows 0..ROWS, per frame. "
+                         "This is the only honest way to say a region of a frame is clear: it is computed from "
+                         "--full's complete candidate list, not from the printed longest-first list. Needs --full "
+                         "for the count to be exhaustive; without it the count is over the top few only, and the "
+                         "report says so.")
+    ap.add_argument("--full", action="store_true",
+                    help="return EVERY candidate line and row step, not the top few. Needed for any claim about a "
+                         "region of the frame: a top-N list sorted by length cannot show that a band is clear, "
+                         "because the lines it leaves out are simply short. Found the hard way 2026-12-06, when a "
+                         "top-10 list was read as 'no lines in the ceiling'")
     a = ap.parse_args()
 
     frames = [(f, "/tools/webgl/shots/%s.png" % f) if not f.startswith("/") else (f, f)
@@ -530,6 +559,17 @@ def main():
            "stepSharp": a.step_sharp}
     if a.debug_band:
         opt["debugBand"] = [int(v) for v in a.debug_band.split(",")]
+    if a.band_clear is not None:
+        opt["bandClear"] = a.band_clear
+    if a.full:
+        opt["full"] = True                          # every candidate, for region-scoped claims (see --full)
+    if a.json:
+        # --json promises a machine-readable stdout. The prose report used to be printed there too, which made
+        # `--json > f.json` unparseable ("Extra data"), and a reader who works around it by cutting at the first
+        # "[" gets the array and never notices the truncation. Human report -> stderr, array -> stdout.
+        sys.stdout, _json_out = sys.stderr, sys.stdout
+    else:
+        _json_out = sys.stdout
 
     with sync_playwright() as pw:
         try:
@@ -595,7 +635,13 @@ def main():
                              "n_steps_raw": r["n_steps_raw"], "sharp_p50": r["sharp_p50"],
                              "sharp_p90": r["sharp_p90"], "sharp_max": r["sharp_max"],
                              "n_edge_px": r["n_edge_px"], "size": r["size"],
-                             "lines": r["lines"], "steps": r["steps"][:4]})
+                             "lines": r["lines"], "steps": (r["steps"] if opt.get("full") else r["steps"][:4]),
+                              # `full` says which of the two this array is, because a top-N list is NOT a basis
+                              # for a claim about a region: absent from the top 10 only means "not among the
+                              # longest". Measured the hard way 2026-12-06, when a top-10 list was about to be
+                              # reported as "no straight lines in the ceiling band". n_lines/n_steps are the
+                              # true counts either way.
+                              "full": bool(opt.get("full"))})
             bad = r["n_in_frame"] + r["n_steps"]
             flagged += 1 if bad else 0
             print("\n=== %s  (%dx%d)" % (name, r["size"][0], r["size"][1]))
@@ -628,6 +674,30 @@ def main():
                     print("    %-6s %4.0f px  bows %.1f  support %.2f  grad %.0f  (%4d,%4d) -> (%4d,%4d)"
                           % ("KEPT" if e["kept"] else "no", e["len"], e["sagitta"], e["support"], e["mean_grad"],
                              e["a"][0], e["a"][1], e["b"][0], e["b"][1]))
+            if a.band_clear is not None:
+                inb = [e for e in r["lines"] if max(e["a"][1], e["b"][1]) <= a.band_clear]
+                inb_s = [s for s in r["steps"] if s["y"] <= a.band_clear]
+                scope = ("every candidate (--full)" if opt.get("full")
+                         else "ONLY the printed top few - pass --full before quoting this")
+                r["band_clear"] = {"rows": [0, a.band_clear], "lines": len(inb), "steps": len(inb_s),
+                                    "candidates_scanned": len(r["lines"]), "exhaustive": bool(opt.get("full"))}
+                # The report entry was appended to all_rows before this was computed, so copy it across: otherwise
+                # the human report carries the band count and the machine record does not, and the two disagree.
+                all_rows[-1]["band_clear"] = r["band_clear"]
+                print("  rows 0..%d: %d candidate line(s) and %d row step(s) lie entirely inside the band, "
+                      "out of %d lines and %d steps in scope (%s)"
+                      % (a.band_clear, len(inb), len(inb_s), len(r["lines"]), len(r["steps"]), scope))
+                tx = r.get("texture")
+                if tx:
+                    r["band_clear"]["texture"] = tx
+                    all_rows[-1]["band_clear"]["texture"] = tx
+                    print("  rows 0..%d texture: %s adjacent-pixel steps, both axes: p50 %s, p99.9 %s, max %s luma; "
+                          "%s of them over 4 luma (%.4f%% of the band)"
+                          % (a.band_clear, format(tx["samples"], ","), tx["p50"], tx["p99_9"], tx["max"],
+                             format(tx["over4"], ","), tx["over4"] / tx["samples"] * 100))
+                for e in sorted(inb, key=lambda e: -e["len"])[:3]:
+                    print("      %4.0f px  (%4.0f,%4.0f) -> (%4.0f,%4.0f)  grad %.0f"
+                          % (e["len"], e["a"][0], e["a"][1], e["b"][0], e["b"][1], e["max_grad"]))
             print("  LINE-AUDIT %s" % ("FLAGGED" if bad else "CLEAR"))
         b.close()
     if a.expect:
@@ -662,7 +732,8 @@ def main():
         if miss:
             return 1
     if a.json:
-        print(json.dumps(all_rows, indent=1))
+        json.dump(all_rows, _json_out, indent=1)
+        _json_out.write("\n")
     print("\nLINE-AUDIT ROLL-UP: %d of %d frames flagged (report only, nothing failed)"
           % (flagged, len(frames)))
     return 0

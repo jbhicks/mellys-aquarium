@@ -44,14 +44,27 @@ The revndk arc stays closed (clean-room only).
   the line. Light is painted into surfaces (backdrop shader shafts, sand
   caustics), never onto translucent sheets crossing the tank.
 - Fog colour equals the backdrop's `uMid`/`uLow` so far sand dissolves without
-  a horizon seam; painted light tapers to zero at the seabed line.
+  a horizon seam; painted light tapers to zero at the seabed line. Annotated
+  2026-12-06: the ceiling end of that gradient is now measured, and "violet" is
+  a uniform, not a look — `uTop 0x9b30f0` is hue 273.4°, sat 0.800 as authored,
+  while the shipped frame's top band renders hue 282.8°, sat 0.599. The same
+  frozen frame with the tone map off reads 269.9°, 0.663, so the tone map alone
+  is +12.9° of that gap, and 0.137 of the 0.201 saturation loss arrives *before*
+  it, in the gradient and the painted shafts (`pilot/ceiling_hue_probe.py`,
+  `pilot/fixtures/ceiling_hue_v1.txt`, hub V-70).
 - Verdicts come from the rig: freeze (`pauseAll`) + A/B renders + pixel-depth
   probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled — that 9.5%
   is the canonical *example* of a number that went stale; re-measured 2026-12-06
   it is 23.3% depth over 2.62% of the frame, see `pilot/shadow_depth_audit.py`).
   Screenshots for the human via `grab()` → shot server. **Verdict frames always
   reach the human as a clickable link on the review hub**
-  (`http://<host>:8094/`, runbook §6) — never a bare path.
+  (`http://<host>:8094/`, runbook §6) — never a bare path. Two region-level traps,
+  both hit 2026-12-06: a **top-N list cannot clear a region** (the line audit
+  prints its ~10 longest candidates, and that list was about to be reported as
+  "no lines in the ceiling" — use `--full --band-clear ROWS`), and a probe that
+  **reconfigures the pipeline it means to measure** must restore it before the
+  next stage (the first `uTop` sweep ran with the tone map still off, i.e. through
+  a renderer nobody ships; the identity candidate is what caught it).
 - **Sign-offs are numbered VERIFY items** (human law 2026-11-23): every open
   human verdict is a `VERIFY` entry in `tools/review_page.py` — numbered, badged on
   its hub card, listed open-first on `/verify.html` with what-to-look-for steps.

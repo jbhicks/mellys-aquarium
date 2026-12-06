@@ -1,0 +1,61 @@
+ceiling hue probe - camera [-0.0, 2.6, 48], renderer toneMapping 4 (read from the page), exposure 1.05
+uTop as shipped in water.js: 0x9b30f0 = sRGB [155, 48, 240], hue 273.4, sat 0.8
+frame 1280x800, ceiling split into 4 height bands of 50 rows
+
+SHIPPED tone mapping (renderer says 4) state {"tone": 4, "exposure": 1.05}   band mean luma 139.2
+    rows   0- 49: RGB  187.0   90.7  225.8  hue  282.8  sat  0.599  |  brightest col x= 449 hue 279.7  darkest col x= 832 hue 283.6
+    rows  50- 99: RGB  180.7  104.5  223.0  hue  278.6  sat  0.531  |  brightest col x= 446 hue 275.6  darkest col x= 823 hue 279.5
+    rows 100-149: RGB  168.6  128.7  216.6  hue  267.2  sat  0.406  |  brightest col x= 419 hue 264.2  darkest col x= 819 hue 268.2
+    rows 150-199: RGB  153.8  150.6  207.1  hue  243.4  sat  0.273  |  brightest col x= 407 hue 240.2  darkest col x= 796 hue 244.4
+
+NoToneMapping (tone map off)           state {"tone": 0, "exposure": 1.05}   band mean luma 125.5
+    rows   0- 49: RGB  163.7   82.8  245.4  hue  269.9  sat  0.663  |  brightest col x= 475 hue 266.4  darkest col x= 835 hue 271.1
+    rows  50- 99: RGB  158.0   93.8  238.0  hue  266.7  sat  0.606  |  brightest col x= 440 hue 263.7  darkest col x= 823 hue 267.8
+    rows 100-149: RGB  147.2  113.3  223.0  hue  258.5  sat  0.492  |  brightest col x= 419 hue 256.0  darkest col x= 816 hue 259.4
+    rows 150-199: RGB  133.4  132.3  204.0  hue  240.9  sat  0.351  |  brightest col x= 407 hue 238.6  darkest col x= 802 hue 241.7
+
+uTop SWEEP (live in the page; the shipped uniform is restored after, and the file is never touched)
+  tone mapping restored to 4 first; reference top band [187.0, 90.7, 225.8]
+  identity candidate (the shipped hex, re-set): top band moved [0.0, 0.0, 0.0] luma per channel -> the same frame, so the sweep is reading the shipped pipeline
+  shipped uniform read back from the page: 0x9b30f0
+  shipped look captured: tools/webgl/shots/CEILSWEEP-shipped.png (1091043 bytes)
+        captured: tools/webgl/shots/CEILSWEEP-9b30f0.png (1091043 bytes)
+  want 0x9b30f0 applied 0x9b30f0 (-  0.0 deg, sat +0.00 from authored): top band RGB 187  90 225, hue 282.8, sat 0.599  -> over the authored hue by 9.4 deg, and under the shipped ceiling by 0.0 deg
+        captured: tools/webgl/shots/CEILSWEEP-8630f0.png (1093867 bytes)
+  want 0x8630f0 applied 0x8630f0 (-  6.5 deg, sat +0.00 from authored): top band RGB 168  88 225, hue 274.8, sat 0.607  -> over the authored hue by 1.4 deg, and under the shipped ceiling by 8.0 deg
+        captured: tools/webgl/shots/CEILSWEEP-7230f0.png (1200826 bytes)
+  want 0x7230f0 applied 0x7230f0 (- 12.9 deg, sat +0.00 from authored): top band RGB 149  87 225, hue 266.9, sat 0.613  -> under the authored hue by 6.5 deg, and under the shipped ceiling by 15.9 deg
+        captured: tools/webgl/shots/CEILSWEEP-6d21ff.png (1205724 bytes)
+  want 0x6d21ff applied 0x6d21ff (- 12.9 deg, sat +0.15 from authored): top band RGB 146  78 230, hue 266.9, sat 0.66  -> under the authored hue by 6.5 deg, and under the shipped ceiling by 15.9 deg
+        captured: tools/webgl/shots/CEILSWEEP-5521ff.png (1195593 bytes)
+  want 0x5521ff applied 0x5521ff (- 19.4 deg, sat +0.15 from authored): top band RGB 124  77 230, hue 258.4, sat 0.664  -> under the authored hue by 15.0 deg, and under the shipped ceiling by 24.4 deg
+
+CONTROLS
+  black read refused: ceiling mean luma 139.2 (under 0.5 would not be a frame)
+  shipped mapping is not already NoToneMapping: yes, toneMapping=4, so the A/B is a real A/B
+  restore: worst ceiling change per channel after putting the shipped mapping back: 0.0 luma (0.0 is this composer's resting behaviour)
+  positive control, do the two tone mappings differ at all: yes, ceiling RGB differs by 23.3, 7.9, 19.6 luma in the top band
+SWEEP CONTROL: after restoring the shipped uniform, the top band is 0.0, 0.0, 0.0 luma per channel from the first shipped read (0.0 expected)
+SWEEP CREDIBILITY: the sweep ran on the shipped tone mapping: yes (the identity candidate returned the reference frame)
+
+WHAT THIS MEASURES
+  rows   0- 49: the tone map alone moves hue +12.9 degrees and saturation -0.064
+  rows  50- 99: the tone map alone moves hue +11.9 degrees and saturation -0.075
+  rows 100-149: the tone map alone moves hue  +8.7 degrees and saturation -0.086
+  rows 150-199: the tone map alone moves hue  +2.5 degrees and saturation -0.078
+  down the frame, shipped: hue 282.8 -> 243.4 degrees, sat 0.599 -> 0.273 (uTop is hue 273.4, sat 0.8)
+  rows   0- 49  hue: uniform 273.4 -> pre-tonemap 269.9 ( -3.5 gradient+shafts) -> shipped 282.8 (+12.9 tone map)  total  +9.4
+                   sat: uniform 0.800 -> pre-tonemap 0.663 (-0.137 gradient+shafts) -> shipped 0.599 (-0.064 tone map)  total -0.201
+  rows  50- 99  hue: uniform 273.4 -> pre-tonemap 266.7 ( -6.7 gradient+shafts) -> shipped 278.6 (+11.9 tone map)  total  +5.2
+                   sat: uniform 0.800 -> pre-tonemap 0.606 (-0.194 gradient+shafts) -> shipped 0.531 (-0.075 tone map)  total -0.269
+  rows 100-149  hue: uniform 273.4 -> pre-tonemap 258.5 (-14.9 gradient+shafts) -> shipped 267.2 ( +8.7 tone map)  total  -6.2
+                   sat: uniform 0.800 -> pre-tonemap 0.492 (-0.308 gradient+shafts) -> shipped 0.406 (-0.086 tone map)  total -0.394
+  rows 150-199  hue: uniform 273.4 -> pre-tonemap 240.9 (-32.5 gradient+shafts) -> shipped 243.4 ( +2.5 tone map)  total -30.0
+                   sat: uniform 0.800 -> pre-tonemap 0.351 (-0.449 gradient+shafts) -> shipped 0.273 (-0.078 tone map)  total -0.527
+  additivity of the two hops: exact in every band (the split is arithmetic on the two measured reads)
+  AT THE TOP OF THE FRAME: shipped ceiling hue 282.8 sat 0.599; authored uniform hue 273.4 sat 0.8.
+  The hue is 9.4 degrees from what was authored, and the tone map is 12.9 degrees of that on its own.
+  What the eye calls pink is the SATURATION: 0.599 rendered against 0.8 authored.
+  shaft, shipped, top band: brightest column x=449 hue 279.7 vs darkest x=832 hue 283.6
+  closest candidate to the authored hue: 0x8630f0 at 1.4 degrees off (shipped is 9.4 off), rendering sat 0.607
+  which is the fix's cost in numbers; the file was not touched and nothing here is promoted.

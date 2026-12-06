@@ -3,6 +3,44 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-06 witness pass A12 (the ceiling's colour measured; a line I thought I saw, measured away)
+
+**Seven verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69 and the new V-70**
+(`tools/verify_data.py`; hub `http://192.168.1.49:8094/verify.html`, proven by grepping the served page). Nothing was
+promoted, wired, gated or deployed this round. The television keeps **v0.25.47**; the candidate zip **v0.25.48** is
+still undeployed. No `tools/webgl/*.js` file was edited.
+
+**What the round was.** Witness pass A12 froze six views (18 fish, 8 species, 0 blank frames, layout sha
+`ed546b950ec8`) and every frame was looked at. Two findings came out of that look and both are now numbers:
+
+- **V-70 (the ceiling).** `water.js` authors `uTop 0x9b30f0` = hue 273.4°, saturation 0.800 — the PSYCHE "violet ceiling".
+  The shipped top band renders **hue 282.8°, saturation 0.599**. The same frozen frame with the tone map switched off reads
+  hue 269.9°, saturation 0.663, so the **tone map alone is +12.9°** of hue and −0.064 of saturation: most of the hue gap
+  is the tone mapper, and **0.137 of the 0.201 saturation loss happens before it**, in the gradient and the painted
+  shafts. Measured fix candidates, set live and restored: 0x8630f0 → 274.8°, 0x6d21ff → 266.9° at sat 0.660. New
+  instrument `pilot/ceiling_hue_probe.py`; record `pilot/fixtures/ceiling_hue_v1.txt`; panel
+  `pilot/fixtures/ceiling_sweep_panel_v1.png`.
+- **The line that is not there.** A "straight-edged diagonal break" in the top-left of two frames measured **0 candidate
+  straight lines in rows 0..200 of all six frames**, with the ceiling's own texture at p50 0 and p99.9 0.93 luma per
+  adjacent pixel (`pilot/fixtures/line_audit_frames_a12_v1.txt`). The one strong edge up there — 91 px at rows 175–255 of
+  the reef-wall frame — is a butterflyfish dorsal, seen in a crop. The plane-edge law is intact.
+
+**Instruments corrected this round, both by my own misreading.** `pilot/frame_line_audit.py` printed only its ~10
+longest candidates, which I read as a clear region, and its `--json` mixed prose into the array — now `--full`,
+`--band-clear ROWS`, band texture, and JSON alone on stdout, with the detector still passing 7 of 7 planted controls and
+that selftest now a tracked fixture. `card_number_audit.match` could report an arbitrary same-vs-scaled source; it now
+prefers the same-unit number and `--selftest` plants the ambiguity it used to hide.
+
+**Not done / still open.** The fused yellow-tang school visible in A12 (five bodies, three heads on the television
+frame) is **unmeasured and unfunded** — the only overlap law on the books, V-20, is about SCHOOL SHADOWS on sand. The
+spacing instrument is a deliberate stub at `tmp/school_overlap_probe.py`, not a gate and not an instrument.
+
+**First commands.** `timeout 300 .venv/bin/python tools/review_page.py --check` (prose + citation guard),
+`timeout 300 .venv/bin/python tools/webgl/pilot/card_number_audit.py --sweep` (every open card's numbers vs its own
+cited records), and `python3 tools/webgl/pilot/ceiling_hue_probe.py --sweep --shots tools/webgl/shots --record
+tools/webgl/pilot/fixtures/ceiling_hue_v1.txt` to re-measure the ceiling (~5 min, studio on :8091, one chromium
+instrument at a time).
+
 ## Status snapshot — 2026-12-06 evidence round (three hand numbers re-measured; one new claim refuted by its own probe)
 
 **Six verdicts are open and all six are waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69**

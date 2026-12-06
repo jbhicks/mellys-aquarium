@@ -1299,3 +1299,34 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   television keeps v0.25.47 and the v0.25.48 candidate zip stays undeployed.
   NEXT: the human word on V-64..V-69 - this arc changes no verdict, only one card's wording of why two pictures are
   superseded. Re-measure with `python3 tools/webgl/pilot/frozen_frame_staleness.py --only "all passes"` (~9 min, studio on :8091).
+
+- [x][~A-opencode] **WITNESS PASS A12: THE "VIOLET CEILING" IS MAUVE BECAUSE THE TONE MAP ROTATES IT (hub V-70 filed; two instruments found lying)**
+Six frozen views under the standing-goal law: 18 fish, 8 species, 0 blank frames, layout sha `ed546b950ec8`, and all six
+frames looked at by eye. Two findings, and one of them was my own eye being wrong.
+**The ceiling** — `water.js` calls `uTop 0x9b30f0` (hue 273.4°, sat 0.800) the PSYCHE "violet ceiling"; the shipped top
+band renders **hue 282.8°, sat 0.599**. New `pilot/ceiling_hue_probe.py` asks the renderer instead of predicting the
+curve: same frozen frame with the tone map off reads **hue 269.9°, sat 0.663**, so the tone map alone is **+12.9°** of
+the 9.4° hue gap and only 0.064 of the 0.201 saturation loss — **0.137 of that loss happens before the tone mapper**, in
+the gradient and the painted shafts (hops verified additive in all four height bands; restore 0.0 luma; the identity
+candidate returned a frame byte-identical to the shipped capture, sha `77b6a1f13cb95bcb`). Measured fix candidates, set
+live in the page and put back: 0x8630f0 → 274.8°, 0x6d21ff → 266.9° at sat 0.660. Panel
+`pilot/fixtures/ceiling_sweep_panel_v1.png`, record `pilot/fixtures/ceiling_hue_v1.txt`. Filed **V-70**, nothing edited.
+**The line I did not see** — the A12 surface and reef-wall frames read as a straight-edged diagonal break top-left.
+Measured false: 0 candidate straight lines in rows 0..200 of **all six** frames, ceiling texture p50 0 / p99.9 0.93 luma
+(`pilot/fixtures/line_audit_frames_a12_v1.txt`). The one strong edge in that band — 91 px, reef-wall, rows 175–255,
+grad 170 — is a butterflyfish's spiny dorsal, confirmed by looking at the crop. Anatomy, not a sheet, so the
+plane-edge law is not engaged.
+**Two instrument faults, both mine, both silent.** `pilot/frame_line_audit.py` prints only the ~10 longest candidates,
+and I read that list as "nothing is in the ceiling" — a top-N list cannot clear a region, because what is absent from
+it is merely short; and `--json` wrote prose and the array into one stream, so `--json > f.json` was unparseable. Now:
+`--full`, `--band-clear ROWS` (counted over the complete list and copied into the JSON entry, not just the report),
+band *texture* (every adjacent-pixel step), JSON alone on stdout, and a `"full"` flag so a reader knows what an array is.
+`--selftest` still 7/7, and its output is now a tracked record (`pilot/fixtures/line_audit_selftest_v1.txt`) because
+cards quote "7 of 7". Separately `card_number_audit.match` returned whichever set member it hit first, so my card's
+`40.2 luma` was reported as attested by **0.406** (a saturation, via the ×100 branch) while the same cited record held
+40.18; same-unit matches now win and `--selftest` plants that exact case.
+NEXT: the human word on **V-64..V-70**. The fused yellow-tang school A12 also showed (five bodies, three heads, on the
+television frame) stays **unmeasured and unfunded** — the spacing instrument is a deliberate stub at
+`tmp/school_overlap_probe.py`, and V-20 is about SCHOOL SHADOWS on sand, a different fault. Re-measure the ceiling with
+`python3 tools/webgl/pilot/ceiling_hue_probe.py --sweep --shots tools/webgl/shots --record
+tools/webgl/pilot/fixtures/ceiling_hue_v1.txt` (~5 min, studio on :8091; one chromium instrument at a time).

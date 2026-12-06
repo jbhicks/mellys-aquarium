@@ -63,14 +63,20 @@ def match(card_val, have_vals, shown):
     # Only >= 1 may be "rounded": a candidate of 0 would otherwise sit within 0.5 of every opacity and luma in the
     # file, which is how a checker starts passing things it never measured.
     if card_val >= 1:
-        for h in have_vals:
-            if abs(h - card_val) <= 0.5:
-                shown.append((card_val, h))
-                return True
-            if h and abs(h * 100.0 - card_val) <= 0.5:
-                # "12 percent strength" quoting a measured opacity of 0.12: same quantity, another unit
-                shown.append((card_val, h))
-                return True
+        # Same-unit roundings FIRST, then the percent/opacity restatements. The old single loop returned whatever the
+        # set happened to yield first, and `have_vals` is an unordered set, so a card figure of 40.2 luma was reported
+        # as `<- 0.406` (a saturation, via the x100 branch) when the same cited record also held 40.18. The claim was
+        # still attested, but the report proved the wrong thing, which is exactly the ambiguity this file exists to
+        # remove. Closest match wins; the unit branch is the fallback, and it says so in the printed pair.
+        near = [h for h in have_vals if abs(h - card_val) <= 0.5]
+        if near:
+            shown.append((card_val, min(near, key=lambda h: abs(h - card_val))))
+            return True
+        scaled = [h for h in have_vals if h and abs(h * 100.0 - card_val) <= 0.5]
+        if scaled:
+            # "12 percent strength" quoting a measured opacity of 0.12: same quantity, another unit
+            shown.append((card_val, min(scaled, key=lambda h: abs(h * 100.0 - card_val))))
+            return True
     return False
 
 
@@ -229,6 +235,19 @@ def selftest():
                  "" if ok else "  (expected %s)" % (sorted(want) or "none")))
         if not ok:
             bad += 1
+    # the ambiguity the old loop could hide: one card number, two candidate sources, must cite the same-unit one
+    ev_both = os.path.join(d, "ambiguous.txt")
+    with open(ev_both, "w", encoding="utf8") as fh:
+        fh.write("p99.9 40.18 luma; saturation 0.406 on the same band\n")
+    rounded = []
+    miss, _n = check_body("The band reaches 40.2 luma there.", [ev_both], "ambiguous source", rounded)
+    picked = [h for c, h in rounded if c == 40.2]
+    ok = (not miss) and picked == [40.18]
+    print("%-6s %-40s %s" % ("ok" if ok else "BROKEN", "40.2 cites 40.18 not 0.406",
+                             "rounded %s" % (rounded or "none") if ok else
+                             "absent %s, rounded %s (want 40.18)" % (miss, rounded)))
+    if not ok:
+        bad += 1
     tok = {"out of about 4,595.": ["4,595"], "steps 0.33 and 4.1 at the p99": ["0.33", "4.1"],
            "a 57x56 box": ["57", "56"], "widths 120,130,140 sweep": ["120,130,140"]}
     for text, want in tok.items():

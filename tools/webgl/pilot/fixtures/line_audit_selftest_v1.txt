@@ -1,0 +1,21 @@
+CONTROL RECORD - frame_line_audit.py --selftest, run 2026-12-06 after --full/--band-clear/texture were added to the tool.
+The witness pass and hub cards quote "7 of 7 planted controls" as the reason its CLEAR means something. That claim is
+this file. The detector is shown against edges of KNOWN length drawn into control frames (pilot/line_audit_controls.py):
+a 440 px and a 453 px synthetic line, a 299 px line with a 26 px hole, a 100 px box top, a 340 px planted hard line, a
+14 luma level step across 69% of the frame, and a 380 px planted soft step edge. A blind detector prints CLEAR, so a
+card that says "no line in rows 0..200" without this file is an assertion.
+Note the two long readings: the 340 px hard line reports a run of 530 px and the 379 px soft edge 720 px, because the
+walker extends a confirmed ridge along it (--extend). Those are over-long runs on purpose, not wrong lengths.
+
+selftest against the control frames (build them with pilot/line_audit_controls.py)
+  (sagitta <= 3.0 px, min length 90 px, ridge >= 14 luma)
+  line  WITTEST-synthetic  horizontal, 440 px                          440 px -> FOUND a run of 443 px covering it, bows 3.0 px, grad 508
+  cover WITTEST-synthetic  diagonal, 453 px, crossed at its middle     453 px ->  93% of it reported, in 2 runs
+  line  WITTEST-synthetic  line with a 26 px hole, 299 px end to end   299 px -> FOUND a run of 302 px covering it, bows 3.0 px, grad 464
+  line  WITTEST-synthetic  box top, 100 px                             100 px -> FOUND a run of 103 px covering it, bows 2.0 px, grad 447
+  line  WITTEST-planted    hard planted line, 340 px                   340 px -> FOUND a run of 530 px covering it, bows 3.0 px, grad 454
+  step  WITTEST-planted    level step, 14 luma across 69% of the frame  880 px -> FOUND at y=565 x446..582, +22.8 luma, sharpness 12.5x, 77% of the seam covered
+  line  WITTEST-planted    soft planted step edge, 380 px              379 px -> FOUND a run of 720 px covering it, bows 3.0 px, grad 454
+SELFTEST PASS (7 of 7 control edges detected)
+selftest exit 0
+audit exit 0

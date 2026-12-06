@@ -9195,3 +9195,79 @@ could not name", regenerated and re-proved from the served bytes.
 **Not done.** Nothing promoted, gated, wired or deployed; no `tools/webgl/*.js` file touched;
 the television keeps v0.25.47 and the candidate zip v0.25.48 stays undeployed. Awaiting the
 human word on V-64..V-69.
+
+## 2026-12-06 — The "violet ceiling" is mauve because the tone map rotates it; and my line detector was reading its own top-10 list [A]
+
+**Decision.** Two eye findings from witness pass A12, both measured rather than
+argued, and neither fixed unasked. (1) The ceiling: `water.js` calls `uTop` the
+PSYCHE "violet ceiling" and the frame does not look violet. Built
+`pilot/ceiling_hue_probe.py`, which asks the renderer instead of predicting the
+tone curve, and filed the colour decision as hub **V-70** (A pre-compensate the
+uniform / B keep the signed PSYCHE mauve / C record only). (2) The "straight-edged
+diagonal break in the ceiling": measured **false**, and getting that answer cost a
+real fix to `pilot/frame_line_audit.py`. No `tools/webgl/*.js` file was edited;
+the sweep ran in the live page and put the uniform straight back.
+
+**What today measures** (poster camera, frozen, ceiling split into four 50-row
+bands; record `pilot/fixtures/ceiling_hue_v1.txt`). Authored `uTop = 0x9b30f0` =
+sRGB (155, 48, 240): hue **273.4°**, saturation **0.800**. The shipped top band
+(rows 0–49) renders RGB (187.0, 90.7, 225.8): hue **282.8°**, saturation **0.599**.
+Switching the tone map off in the live page, same frozen frame: hue **269.9°**,
+saturation **0.663**. So the two hops are −3.5° / −0.137 (the gradient mixing the
+teal `uMid` in, plus the painted shafts) then **+12.9° / −0.064** (the tone map),
+totalling **+9.4° / −0.201**, and the probe checks the hops add — exact in all four
+bands. Down the frame the gradient dominates: rows 150–199 sit at hue 243.4°,
+saturation 0.273, i.e. −32.5° of hue *before* the tone map. The headline is that the
+**hue is nearly what was authored and the saturation is not**: 0.599 against 0.800,
+and 0.137 of that 0.201 loss arrives before the tone mapper ever sees the pixel.
+Controls held: the shipped `toneMapping` value is read from the renderer (4) rather
+than hardcoded, the two arms differ by 23.3 / 7.9 / 19.6 luma in the top band,
+restore returned 0.0 luma, band mean luma 139.1 (no black read).
+
+**What a fix costs, measured.** `uTop` candidates set live in the page: 0x8630f0
+renders hue 274.8 (1.4° off authored), 0x7230f0 renders 266.9, 0x6d21ff renders
+266.9 at saturation 0.660. Re-setting the shipped hex returned a frame byte-identical
+to the shipped capture (sha256 `77b6a1f13cb95bcb`), which is what makes the sweep
+figures about the shipped pipeline at all. Panel: `pilot/fixtures/ceiling_sweep_panel_v1.png`.
+
+**The line that was not there.** `frame_line_audit.py` (7 of 7 planted controls
+after this round's edits — `pilot/fixtures/line_audit_selftest_v1.txt`) reports
+**0 candidate straight lines in rows 0..200 of all six A12 frames**
+(`pilot/fixtures/line_audit_frames_a12_v1.txt`), and the ceiling's own texture is
+gentle: 510,520 adjacent-pixel steps per frame with p50 0 and p99.9 0.93 luma in
+four of them. The two views with real high-frequency content up there (corner-left
+p99.9 5.5, reef-wall 40.18) are carrying plankton and fins. The one strong line the
+exhaustive scan found in the band — 91 px at rows 175–255 of the reef-wall frame,
+grad 170 — is the spiny dorsal of a butterflyfish, confirmed by looking at the crop.
+Anatomy, not a decorative sheet, so the plane-edge law is not engaged.
+
+**Five instrument faults, all found in my own tools this round.** (1) Worst: the
+line audit prints the **ten longest** candidates, and I read that list as "nothing in
+the ceiling" — a top-N list cannot show a region is clear, because what is absent from
+it is merely short. Fixed by `--full`, by `--band-clear ROWS` computing the count from
+the complete list, and by the JSON now carrying `"full"` so a reader knows which it got.
+(2) `--json` printed prose and JSON on one stream, so `--json > f.json` produced an
+unparseable file; the human report now goes to stderr. (3) The first `uTop` sweep ran
+**while the tone map was still off** (the A/B leaves it off), so it measured candidates
+through a pipeline no television ships — caught because the identity candidate read
+269.9° where the shipped frame reads 282.8°. The sweep now restores the shipped mapping
+first and refuses to quote itself unless that identity control passes. (4) My HSL helper
+carried a phantom leading sextant, so the "unchanged" candidate came back with R and G
+swapped; the helper now round-trips the shipped uniform as a startup self-check. (5)
+The record printed saturation hops as loss magnitudes (+0.137 beside an arrow that goes
+down); the hops are signed now and the fixture was rebuilt by re-running, not edited.
+Separately, `card_number_audit.py` reported an ambiguous citation (`40.2 ← 0.406`)
+because `match()` returned whatever the set yielded first — it now prefers the
+same-unit source, with a planted-ambiguity case in `--selftest`.
+
+**Instrument law worth keeping.** Before quoting a region of a frame, ask what the tool
+would have printed if the thing were there. Every claim above survived a run whose
+controls were checked; every claim that did not came from reading a truncated list, or
+from a probe that had quietly changed the pipeline it was meant to measure.
+
+**Not done.** Nothing promoted, gated, wired or deployed; no light-rig or shader edit;
+`water.js` untouched. The television keeps v0.25.47 and the candidate zip v0.25.48
+stays undeployed. Awaiting the human word on V-64..V-70. The fused yellow-tang school
+that the eye also caught in A12 is **not yet measured** — the spacing instrument is
+still a stub in `tmp/`, and the only overlap law on the books (V-20) is about SCHOOL
+SHADOWS on the sand, a different fault.

@@ -219,6 +219,51 @@ def scan_docs():
 
 
 CURATED = [
+    ("ceiling-hue-tonemap-70",
+     "THE CEILING IS NOT THE COLOUR THE LIGHT RIG AUTHORS",
+      "A witness pass called the top of the water a violet wash. This round measured it. The frame is not violet, "
+      "and we now know which part of the pipeline moves it.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "Hue = the colour name, in degrees on a wheel: violet is 273 and magenta is 300, both by definition.\n"
+      "Saturation = how strong a colour is, from 0 (grey) to 1 (full colour).\n"
+      "Tone map = the step that squeezes bright light down into an 8-bit picture, and it is not innocent about "
+      "colour.\n"
+      "Band = a slice of rows, measured on its own.\n"
+      "Witness = one round of looking at frozen frames.\n\n"
+      "WHAT THE RIG AUTHORS. The backdrop's top colour is 0x9b30f0, which is hue 273.4 at saturation 0.800.\n\n"
+      "WHAT THE FRAME RENDERS. Measured 2026-12-06 on the poster camera, the top band (rows 0-49) reads hue 282.8 "
+      "and saturation 0.599. The colour name sits 9.4 degrees past violet. The strength has lost a quarter of "
+      "itself. It gets worse down the frame, because the shader mixes in the teal mid colour. The lowest band reads "
+      "hue 243.4 and saturation 0.273.\n\n"
+      "WHAT MOVES IT. The probe reads one frozen frame twice: once with the tone map, once without. With it on: "
+      "hue 282.8, saturation 0.599. With it off: hue 269.9, saturation 0.663. The tone map alone pushes that colour "
+      "a full 12.9 degrees toward magenta on the top band. But the paleness is not mostly its doing. Of the 0.201 "
+      "of saturation "
+      "the band loses, 0.137 goes before the tone map, in the gradient and the painted light. The probe adds the "
+      "two hops back together, and they match.\n\n"
+      "WHAT IS NOT WRONG. My eye first called the top left corner a diagonal line. Measured, it is not one. The "
+      "tool that found the far sheet edge is calibrated on 7 of 7 planted controls. It reports 0 candidate "
+      "straight lines in rows 0..200 of all six witness frames. In four of the six frames, 99.9% of the "
+      "adjacent-pixel steps in that band sit under one single luma. Two frames break that: 5.5 luma in the "
+      "off-corner view, 40.2 in the reef-wall view. Plankton and fins cross the top of those pictures. That "
+      "is speckle, not a seam.\n\n"
+      "WHAT A FIX COSTS. The probe set candidate ceilings live in the page, then put the shipped one back. "
+      "Candidate one, 0x8630f0, lands at hue 274.8, which is within 1.4 degrees of the violet that was authored. "
+      "Candidate two, 0x6d21ff, is bluer and stronger: hue 266.9, saturation 0.66. No file was touched. The restore "
+      "control returned the frame to 0.0 luma.\n\n"
+      "WHAT I DID NOT DO. No art, no shader or uniform change, no gate, no manifest, no deploy. The television "
+      "keeps v0.25.47.\n\n"
+      "HOW TO SEE IT. From the repo root:\n"
+      "`python3 tools/webgl/pilot/ceiling_hue_probe.py --sweep --shots tools/webgl/shots`\n"
+      "It reads the shipped frame, then the same frame with the tone map off. It saves a picture of each look, "
+      "and restores the page afterwards. It refuses to quote any number if its own restore control fails.\n\n"
+      "YOUR CALL. A, pre-compensate the authored ceiling so the frame lands on violet, using the measured "
+      "candidate. B, keep the mauve instead, because the signed PSYCHE pass wanted an alien tint. Option C is to "
+      "record only, and change nothing.",
+      "pilot/fixtures/ceiling_sweep_panel_v1.png, shots/CEILSWEEP-shipped.png, shots/CEILSWEEP-8630f0.png, "
+      "shots/CEILSWEEP-6d21ff.png, pilot/fixtures/ceiling_hue_v1.txt, "
+      "pilot/fixtures/line_audit_frames_a12_v1.txt, pilot/fixtures/line_audit_selftest_v1.txt",
+      "tools/webgl/pilot/ceiling_hue_probe.py, tools/webgl/water.js, tools/webgl/README.md, docs/DECISION-LOG.md"),
     ("fish-shadow-depth-69",
       "SHADOWS ARE TWICE AS DARK AS THE NOTES SAY",
        "One line of the witness list quotes a shadow number. It was measured once, by hand, on 2026-11-08, and "
@@ -2148,6 +2193,27 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "open",
+     "title": "The ceiling renders mauve, not the authored violet",
+     "short": "The rig authors hue 273.4, saturation 0.800. The shipped frame's top band reads hue 282.8 and "
+              "saturation 0.599. Switching the tone map off returns hue to 269.9, so the tone map is +12.9 degrees "
+              "of that, and 0.137 of the 0.201 saturation loss happens before it. Also: my eye's 'diagonal line' "
+              "up there measures 0 candidate straight edges in rows 0..200 of six frames.",
+     "ask": "WHAT YOU ARE BEING ASKED: what to do with the ceiling colour.\n"
+            "A. Pre-compensate it. Measured candidate: 0x8630f0 renders at hue 274.8, 1.4 degrees off the authored "
+            "violet. That is a light-rig edit, so it waits for your word and then re-shoots the witness frames.\n"
+            "B. Keep the shipped mauve. The signed PSYCHE pass asked for an alien tint, and the tone map is doing "
+            "most of the hue work, so this is a look, not a leak.\n"
+            "C. Record it and move on.\n"
+            "WHAT IS AT STAKE: the hue is 9.4 degrees from what was authored, but the saturation is 0.599 against "
+            "0.800. Most of that paleness arrives before the tone map, in the gradient and the painted shafts, so a "
+            "uniform edit fixes the colour name and not the strength. Nothing here is broken geometry: the line "
+            "audit finds 0 candidate straight edges in the top 200 rows of all six frames.\n"
+            "WHAT I DID NOT DO: no file edited, nothing promoted, wired or deployed. The sweep ran in the live "
+            "page and the shipped uniform came back at 0.0 luma.",
+     "stories": ["WITNESS", "PSYCHE", "LIVING LIGHT"],
+     "unblocks": ["a call on the ceiling colour", "a measured line on the light rig's tone map"],
+     "created": "2026-12-06"},
     {"vid": "V-69", "card": "fish-shadow-depth-69", "status": "open",
      "title": "Shadows are twice as dark as the notes say",
      "short": "Re-measuring a 2026-11-08 hand number: shadows cover 2.62% of the poster frame, matching the claim, "

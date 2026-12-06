@@ -1326,3 +1326,42 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - state: aquarium `main` = `b10b3fe` + this round uncommitted; nothing promoted, no deploy, no manifest move.
 - next: the human word on V-65 (A/B/C) and on V-64 (A/B/C).
 - blocked_by: art promotion word; no non-root child slot (`llama-server.exe` error 4551).
+
+## 2026-12-06 afternoon (A-opencode) — witness pass A12: the ceiling's colour measured, a line of mine measured away, and two of my instruments found lying
+
+- **The ceiling is not the colour the rig authors (hub V-70 filed).** `water.js` calls `uTop 0x9b30f0` the PSYCHE
+  "violet ceiling" — hue 273.4°, sat 0.800. The shipped frame's top band renders **hue 282.8°, sat 0.599**. New report-only
+  `pilot/ceiling_hue_probe.py` asks the renderer rather than predicting the curve: the same frozen frame with the tone map
+  switched off reads hue 269.9°, sat 0.663, so the **tone map alone is +12.9°** of the 9.4° gap and only −0.064 of the
+  −0.201 saturation loss; **0.137 of that loss arrives before the tone mapper**, in the gradient and the painted shafts.
+  Hops verified additive in all four height bands; restore 0.0 luma; the identity candidate (shipped hex re-set) returned
+  a frame byte-identical to the shipped capture, sha prefix `77b6a1f13cb95bcb`. Fix candidates measured live and put back:
+  0x8630f0 → 274.8° (1.4° off authored), 0x6d21ff → 266.9° at sat 0.660. Record
+  `pilot/fixtures/ceiling_hue_v1.txt`, panel `pilot/fixtures/ceiling_sweep_panel_v1.png`. **No `water.js` edit; nothing
+  promoted, gated, wired or deployed; the television keeps v0.25.47.**
+- **A line I did not see.** Two A12 frames read as a straight-edged diagonal break in the ceiling. Measured false: **0
+  candidate straight lines in rows 0..200 of all six frames**, ceiling texture p50 0 and p99.9 0.93 luma in four of them
+  (5.5 and 40.2 in the two carrying plankton and fins). The one strong edge in that band — 91 px, reef-wall, rows
+  175–255, grad 170 — is a butterflyfish's spiny dorsal, seen in a crop. Records
+  `pilot/fixtures/line_audit_frames_a12_v1.txt`, `pilot/fixtures/line_audit_selftest_v1.txt`.
+- **Two instrument faults, both silent, both mine.** `pilot/frame_line_audit.py` printed only its ~10 longest candidates
+  and I read that list as a clear region — a top-N list cannot clear a region, because what is absent from it is merely
+  short; and `--json` wrote prose into the same stream as the array, so `--json > f.json` was unparseable. Now `--full`,
+  `--band-clear ROWS` (counted over the complete candidate list and copied into the JSON entry, not just the report),
+  band texture, JSON alone on stdout, and a `"full"` flag so a reader knows what an array is. `--selftest` still 7/7.
+  Separately `card_number_audit.match` returned whichever set member came first, so a card's `40.2 luma` was reported as
+  attested by **0.406** (a saturation, via the ×100 branch) while the same cited record held 40.18; same-unit matches now
+  win, and `--selftest` plants that exact case.
+- **Also today, same class:** the first `uTop` sweep ran with the tone map still switched off — through a renderer nobody
+  ships — caught only because the identity candidate disagreed with the shipped read; and the record printed saturation
+  hops as loss magnitudes beside a downward arrow, so the fixture was rebuilt by re-running with signed hops.
+- **Records corrected the same round:** `docs/DECISION-LOG.md`, `docs/APPROVALS.md` rows 79 (V-69, renumbered from a
+  duplicate row 35) and 80 (V-70), `BOARD.md`, `docs/CURRENT-STATE.md`, `AGENTS.md` (the fog/ceiling law now carries the
+  measured hue, and the rig bullet carries the top-N trap).
+- **Witness:** `card_number_audit --selftest` PASS (incl. the new ambiguity case) and `--sweep` 0 unsupported, 0 N/A;
+  `review_page --check` PASS (97 cards, prose-guard 0 uncovered), hub regeneration proved from **served** bytes
+  (`/verify.html` carries the V-70 badge and the card's own phrases).
+- state: aquarium `main` = `122ea57` + this round; nothing promoted, no deploy, no manifest move.
+- next: the human word on V-64..V-70; meanwhile the fused yellow-tang school from A12 is still unmeasured (stub at
+  `tmp/school_overlap_probe.py`, and V-20 is a shadow fault, not a spacing fault).
+- blocked_by: seven verdict words owed by the human; no non-root child slot.
