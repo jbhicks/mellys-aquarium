@@ -1325,8 +1325,38 @@ band *texture* (every adjacent-pixel step), JSON alone on stdout, and a `"full"`
 cards quote "7 of 7". Separately `card_number_audit.match` returned whichever set member it hit first, so my card's
 `40.2 luma` was reported as attested by **0.406** (a saturation, via the ×100 branch) while the same cited record held
 40.18; same-unit matches now win and `--selftest` plants that exact case.
-NEXT: the human word on **V-64..V-70**. The fused yellow-tang school A12 also showed (five bodies, three heads, on the
-television frame) stays **unmeasured and unfunded** — the spacing instrument is a deliberate stub at
-`tmp/school_overlap_probe.py`, and V-20 is about SCHOOL SHADOWS on sand, a different fault. Re-measure the ceiling with
+NEXT: the human word on **V-64..V-70**. ~~The fused yellow-tang school A12 also showed ... stays unmeasured and
+unfunded~~ — **annotated the same evening: that school is now measured, see the next row and hub V-71; the sentence
+above was true when written and is left here as it stood.** Re-measure the ceiling with
 `python3 tools/webgl/pilot/ceiling_hue_probe.py --sweep --shots tools/webgl/shots --record
 tools/webgl/pilot/fixtures/ceiling_hue_v1.txt` (~5 min, studio on :8091; one chromium instrument at a time).
+
+- [x][~A-opencode] **THE FUSED SCHOOL IS REAL: 95.7% OF A FIVE-TANG SCHOOL IS ONE CONNECTED OUTLINE (hub V-71 filed)**
+`water.js`/`fish.js` untouched. The A12 eye report — five tang bodies, three heads, one yellow mass on the television
+frame — had no ruler: the only overlap law on the books (V-20, signed) is about SCHOOL SHADOWS on sand. Built
+`pilot/school_overlap_probe.py`: freeze, render, hide one species, render again — the pixels that change **are** the
+school — then count the connected shapes those pixels form. Measured (tv-16x9, 18 fish frozen, 11 projected, layout sha
+`aa01a5be92c2`): 5 yellow tangs hold **0.45–0.74 body lengths** to their nearest neighbour (median 0.53 = half a fish),
+and **6,863 of their 7,170 own pixels (95.7%) sit in ONE shape** — 94 shapes total, the next largest 34 px. The ruler
+discriminates rather than calling everything fused: 3 achilles at 1.05–1.34 BL → 41.7% (920 px, next 907); 2 convicts at
+0.77 BL → 49.9% (576 px, next 529); a lone humuhumu has no same-species pair and reports nothing. Controls in the same
+record: A/A **0 px**, restore **0 px**, every read settled in **2 renders**, labelling **9 of 9** planted cases
+(`pilot/fixtures/school_fusion_v1.txt`, `pilot/fixtures/school_fusion_selftest_v1.txt`). Panel
+`pilot/fixtures/school_fusion_panel_v1.png` is built from the record by `pilot/school_fusion_panel.py` — because I
+hand-typed a layout sha into a footer as `aa01a5733538` when the run said `aa01a5be92c2`.
+**Eleven instrument faults, four silent, all mine.** (1) Probed a **four-fish tank**: `pauseAll(true)` freezes the
+spawner while GLBs stream in, so the instrument had to wait for the population to stop changing (witness_pass.py's flat
+10 s wait is the same fragility, untested). (2) `pg.evaluate` takes one arg. (3) `THREE` is not a window global —
+page code must `await import('/tools/webgl/vendor/three.module.js')`. (4) An undefined `y0`, caught by import. (5) A
+full-res read is 1,024,000 numbers: now stride 2. (6) The A/A control counted any 1-luma dither as drift — now judged at
+the instrument's own 6-luma threshold, with the dither still reported. (7) Single renders after a scene change: the V-68
+frozen-frame law (read until two agree, say what it cost) now applies to every read. (8) A school with 114 own px in
+its box was being quoted at "51.8% fusion" — refused under 400 px now. (9) `/save_shot` POSTed to the page URL → 404.
+(10) The panel parser's regex matched no species and would have shipped a stale panel. (11) A hardcoded "8" in a selftest
+that runs 9 checks — counted now. Two earlier runs stay **void and unquoted** (layout `c7d913733538`: 0.40–0.83 BL and
+74.6%, but 1,396 px of A/A drift; its humuhumu left 5,890 px of restore residual outside the box).
+**Not claimed:** the *cause* — the spawner lays fish out at just over 1 BL (`i * (lenBase * 0.95 + 0.5)`) and the live
+median is 0.53, so behaviour tightens them, but no line is named; and head-count, which fusion does not measure.
+NEXT: the human word on **V-64..V-71**. Re-measure with `python3 tools/webgl/pilot/school_overlap_probe.py --view
+tv-16x9 --shots tools/webgl/shots --record tools/webgl/pilot/fixtures/school_fusion_v1.txt` (~5 min, studio :8091, one
+chromium instrument at a time), then `timeout 200 .venv/bin/python tools/webgl/pilot/school_fusion_panel.py`.

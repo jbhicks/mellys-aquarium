@@ -52,6 +52,19 @@ The revndk arc stays closed (clean-room only).
   is +12.9° of that gap, and 0.137 of the 0.201 saturation loss arrives *before*
   it, in the gradient and the painted shafts (`pilot/ceiling_hue_probe.py`,
   `pilot/fixtures/ceiling_hue_v1.txt`, hub V-70).
+- **A school is a spacing claim, not a look** (measured 2026-12-06, hub V-71).
+  Hiding one species in a frozen frame and counting the connected shapes its own
+  pixels form is the measurement: on the television camera 5 yellow tangs at a
+  median **0.53 body lengths** to their nearest neighbour put **95.7% of their
+  7,170 own pixels in one shape** (94 shapes, next 34 px), while 3 achilles at
+  1.05-1.34 BL split at 41.7% and a convict pair at 0.77 BL at 49.9% - so the
+  ruler discriminates (`pilot/school_overlap_probe.py`,
+  `pilot/fixtures/school_fusion_v1.txt`). V-20 is a different fault: SCHOOL
+  SHADOWS on sand.
+- **Freezing the tank freezes the fleet mid-build:** `pauseAll(true)` stops the
+  spawner, so a probe that pauses when `__fleet` first exists measures a
+  four-fish tank with no tangs in it (measured twice, same evening). Wait for
+  the fish count to stop changing, then pause, and print the count you paused at.
 - Verdicts come from the rig: freeze (`pauseAll`) + A/B renders + pixel-depth
   probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled — that 9.5%
   is the canonical *example* of a number that went stale; re-measured 2026-12-06
@@ -64,7 +77,11 @@ The revndk arc stays closed (clean-room only).
   "no lines in the ceiling" — use `--full --band-clear ROWS`), and a probe that
   **reconfigures the pipeline it means to measure** must restore it before the
   next stage (the first `uTop` sweep ran with the tone map still off, i.e. through
-  a renderer nobody ships; the identity candidate is what caught it).
+  a renderer nobody ships; the identity candidate is what caught it). A third
+  trap of the same class: an A/A control judged on **any** 1-luma dither voids
+  good runs, so a control must be measured in the **same units as the claim**
+  (the school probe judges drift at its own 6-luma threshold and reports the
+  sub-threshold dither separately).
 - **Sign-offs are numbered VERIFY items** (human law 2026-11-23): every open
   human verdict is a `VERIFY` entry in `tools/review_page.py` — numbered, badged on
   its hub card, listed open-first on `/verify.html` with what-to-look-for steps.

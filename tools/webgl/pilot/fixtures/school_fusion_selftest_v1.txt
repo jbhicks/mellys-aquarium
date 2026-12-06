@@ -1,0 +1,10 @@
+ok     two separated bodies -> two components         got [16, 16], want [16, 16]
+ok     ...so neither holds all the pixels             got 50.0, want 50.0
+ok     a touching pair -> ONE component               got [39], want [39]
+ok     ...and it owns every pixel                     got 100.0, want 100.0
+ok     corner-only contact does NOT merge             got 2, want 2
+ok     dither under the threshold is not drift        got (100, 0, 1), want (100, 0, 1)
+ok     a real difference IS drift                     got (100, 100, 30), want (100, 100, 30)
+ok     an identical read is silence                   got (0, 0, 0), want (0, 0, 0)
+ok     empty mask has no components                   got [], want []
+school_overlap_probe selftest: PASS (9 of 9 checks)

@@ -1365,3 +1365,45 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: the human word on V-64..V-70; meanwhile the fused yellow-tang school from A12 is still unmeasured (stub at
   `tmp/school_overlap_probe.py`, and V-20 is a shadow fault, not a spacing fault).
 - blocked_by: seven verdict words owed by the human; no non-root child slot.
+
+## 2026-12-06 evening (A-opencode) — the fused school is real: 95.7% of a five-tang school is one connected outline (hub V-71)
+
+- **The A12 eye finding survived measuring, and the eye was right.** Built `pilot/school_overlap_probe.py`: freeze the
+  tank, render, hide one species, render again — the pixels that change **are** the school — then count the connected
+  shapes those pixels form. On the television camera (18 fish frozen, 11 projected, layout sha `aa01a5be92c2`): 5 yellow
+  tangs hold **0.45–0.74 body lengths** to their nearest neighbour (median 0.53) and **6,863 of their 7,170 own pixels
+  (95.7%) are one shape** — 94 shapes, next largest 34 px. The ruler discriminates: 3 achilles at 1.05–1.34 BL → 41.7%
+  (920 px, next 907), 2 convicts at 0.77 BL → 49.9% (576 px, next 529), and a lone fish has no same-species pair to
+  report. Filed **V-71** (A widen / B keep the bunching / C record). **No file in `tools/webgl/*.js` was edited; nothing
+  promoted, gated, wired or deployed; the television keeps v0.25.47.**
+- **Distinct from V-20**, which is school SHADOWS stacking on sand, and from head-count, which fusion does not measure.
+- **Controls that let me quote any of it** (`pilot/fixtures/school_fusion_v1.txt`, `school_fusion_selftest_v1.txt`):
+  A/A two reads nothing touched = **0 px**; restore after un-hiding = **0 px**; every read settled in **2 renders**;
+  labelling **9 of 9** planted cases (separated bodies stay separate, a touching pair merges, a corner touch does not,
+  sub-threshold dither is not drift). Panel `pilot/fixtures/school_fusion_panel_v1.png` is built from the record by
+  `pilot/school_fusion_panel.py` and **refuses to draw a run that failed its own controls**.
+- **Eleven instrument faults, four silent, all mine.** Probing a **four-fish tank** because `pauseAll(true)` freezes the
+  spawner mid-GLB-load (so: wait for the count to stop changing, then pause); `pg.evaluate` takes one argument; `THREE`
+  is not a window global in page code (`await import('/tools/webgl/vendor/three.module.js')`); an undefined `y0`
+  reachable only in the browser; a 1,024,000-number read per frame (now stride 2); an A/A control that voided good runs
+  because it counted any 1-luma dither — **a control must be measured in the same units as the claim**; single renders
+  after a scene change, where the V-68 frozen-frame law says read until two agree and say what it cost; a "51.8% fusion"
+  figure printed from a school that owned only 114 pixels in its box (now refused under 400); a `/save_shot` POST to
+  the page URL (404); a panel regex that matched no species and would have shipped a stale panel; and a hardcoded "8" in
+  a selftest that runs 9 checks.
+- **Two runs stay void on the record** and are not quoted: layout `c7d913733538` measured 0.40–0.83 BL and 74.6% but
+  drifted 1,396 px on its untouched A/A read, and its humuhumu left 5,890 px of restore residual outside the box before
+  the settle rule existed. An even earlier visit read 70.7% and 88.9%. Same direction, no measurement.
+- **Not claimed:** *why* they crowd. The spawner lays a school out at just over one body length
+  (`fish.js`: `i * (lenBase * 0.95 + 0.5)`) and the live median is 0.53, so the behaviour update tightens them — measured,
+  not traced to a line.
+- **Witness:** `school_overlap_probe --selftest` PASS (9 of 9); `review_page --check` PASS (98 cards, prose-guard 0
+  uncovered); `card_number_audit --sweep` 0 unsupported, 0 N/A (the V-71 card's numbers, including its "A12", are
+  attested by its own cited records); hub regeneration proved from **served** bytes (`/verify.html` carries VERIFY-71
+  and the card's own phrases, open-first above V-70); all five evidence URLs 200.
+- state: aquarium `main` = `2801cce` + this round; nothing promoted, no deploy, no manifest move.
+- next: the human word on V-64..V-71. Re-measure with `python3 tools/webgl/pilot/school_overlap_probe.py --view tv-16x9
+  --shots tools/webgl/shots --record tools/webgl/pilot/fixtures/school_fusion_v1.txt` (~5 min, studio :8091, one chromium
+  instrument at a time). Candidate follow-ups that need no verdict: run the probe on the other two witness cameras, and
+  trace which behaviour term owns the 0.53 BL — read-only, so the option-A cost is a real number when the word lands.
+- blocked_by: eight verdict words owed by the human; no non-root child slot.

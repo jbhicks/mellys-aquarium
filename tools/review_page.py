@@ -219,6 +219,51 @@ def scan_docs():
 
 
 CURATED = [
+    ("school-fusion-71",
+     "A SCHOOL OF FIVE FISH DRAWS AS ONE ANIMAL",
+      "Witness pass A12 showed the yellow tangs as one yellow mass with a few heads stuck on it. That was an eye "
+      "report. This round built the ruler, and the ruler says the eye was right.\n\n"
+      "WHAT THE WORDS MEAN.\n"
+      "School = fish of one kind that swim together.\n"
+      "Body length = one fish's own nose-to-tail distance, used here as the ruler.\n"
+      "Shape = a set of touching pixels, which is what the eye gets as one thing.\n"
+      "Grid = the analysis counts half-resolution pixels, so every pixel figure below is one grid cell.\n"
+      "Layout sha = a fingerprint of the exact positions in one tank.\n"
+      "Witness = one round of looking at frozen frames.\n\n"
+      "WHAT THE PROBE DOES. It freezes the tank and renders a frame. Then it hides one species and renders again. The "
+      "pixels that change are that school's own pixels, and the probe counts how many separate shapes they form. New "
+      "instrument: pilot/school_overlap_probe.py.\n\n"
+      "THE FAULT. On the television camera, 5 yellow tangs sit 0.45 to 0.74 body lengths from their nearest neighbour, "
+      "and the median is 0.53. Half a fish. Their pixels fall into 94 shapes, and the biggest shape holds 6,863 of the "
+      "school's 7,170 pixels. That is 95.7 percent of the school in one connected outline. The next shape down is 34 "
+      "pixels.\n\n"
+      "IT IS NOT A RULER THAT CALLS EVERYTHING FUSED. Three achilles tangs, 1.05 to 1.34 body lengths apart, split down "
+      "to 41.7 percent, with 920 pixels in the leading shape. Two convict tangs, 0.77 body lengths apart, split at 49.9 "
+      "percent. That is two fish and two shapes, which is the answer the measure should give. A lone fish has no "
+      "same-species neighbour, so it reports nothing at all.\n\n"
+      "CONTROLS. Two reads with nothing touched differ on 0 pixels. The frame came back to 0 pixels when the school "
+      "came back. Each read settled in 2 renders. The counting code passes 9 of 9 planted cases, including a touching "
+      "pair that must merge and a corner touch that must not.\n\n"
+      "WHERE THE CROWDING COMES FROM. `fish.js` spaces a new school by a length-derived gap plus a fixed offset, and "
+      "this probe cannot see that gap: it measures the fish as rendered, from their own bounding boxes. So the one "
+      "safe reading is that the live behaviour brings them closer than the spawner left them, and the exact spacing law "
+      "is a read of code, not a number this card may quote. No line was named and no code was changed.\n\n"
+      "HOW THIS DIFFERS FROM V-20. That signed verdict is about school SHADOWS stacking on the sand. This is the fish "
+      "themselves, in the water column, seen from the front.\n\n"
+      "HOW TO SEE IT. From the repo root, with the studio on :8091:\n"
+      "`python3 tools/webgl/pilot/school_overlap_probe.py --view tv-16x9 --shots tools/webgl/shots --record "
+      "tools/webgl/pilot/fixtures/school_fusion_v1.txt`\n"
+      "It takes about five minutes and restores the tank when it finishes. Then rebuild the picture from the record "
+      "with `.venv/bin/python tools/webgl/pilot/school_fusion_panel.py`. It refuses to draw a panel from a run that "
+      "failed its own controls, and it reads every number out of the record rather than trusting typing.\n\n"
+      "YOUR CALL. A, widen the school, which is a behaviour edit and needs your word, then re-shoot the frames and "
+      "re-run this probe as the check. B, keep the bunching, because real tangs do cluster, and let the probe stand as "
+      "a reported number. Option C is to record only, and change nothing.",
+      "pilot/fixtures/school_fusion_panel_v1.png, shots/SCHOOL-tv-16x9-yellow-with.png, "
+      "shots/SCHOOL-tv-16x9-yellow-hidden.png, pilot/fixtures/school_fusion_v1.txt, "
+      "pilot/fixtures/school_fusion_selftest_v1.txt, pilot/fixtures/line_audit_frames_a12_v1.txt",
+      "tools/webgl/pilot/school_overlap_probe.py, tools/webgl/pilot/school_fusion_panel.py, tools/webgl/fish.js, "
+      "docs/DECISION-LOG.md"),
     ("ceiling-hue-tonemap-70",
      "THE CEILING IS NOT THE COLOUR THE LIGHT RIG AUTHORS",
       "A witness pass called the top of the water a violet wash. This round measured it. The frame is not violet, "
@@ -2193,6 +2238,31 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-71", "card": "school-fusion-71", "status": "open",
+     "title": "A five-fish school renders as one connected animal",
+     "short": "Measured on the television camera: 5 yellow tangs hold 0.45-0.74 body lengths to their nearest "
+              "neighbour (median 0.53), and 95.7% of the school's own pixels (6,863 of 7,170) belong to ONE "
+              "connected shape, next shape 34 px. The same measure on 3 achilles tangs at 1.05-1.34 body lengths "
+              "gives 41.7%, and 2 convict tangs at 0.77 give 49.9%, so the ruler discriminates. Controls: A/A 0 px, "
+              "restore 0 px, 9 of 9 planted analysis cases.",
+     "ask": "WHAT YOU ARE BEING ASKED: whether a school that fuses into one outline is the look you want.\n"
+            "A. Widen the school. That is a behaviour edit in tools/webgl/fish.js, so it waits for your word, and "
+            "this probe is the check afterwards: the target is that no school holds most of its own pixels in one "
+            "shape. It re-shoots the witness frames.\n"
+            "B. Keep the bunching. Real tangs do cluster, and the shipped look may want that. The probe then stays a "
+            "reported number and nothing moves.\n"
+            "C. Record it and move on.\n"
+            "WHAT IS AT STAKE: on the frozen television frame, 95.7% of the tang school's pixels are one connected "
+            "shape, at a median spacing of 0.53 body lengths. The spawner in `fish.js` uses its own length-derived gap, "
+            "measured on a different ruler, so the safe statement is only that live behaviour brings them closer "
+            "than they start. This round did not attribute that to a line, so option A starts with finding that "
+            "line, not editing blind. Nothing here "
+            "touches V-20, which ruled on school SHADOWS on the sand, not fish in open water.\n"
+            "WHAT I DID NOT DO: no code, art, gate, manifest or deploy change. The probe edits no file, and its "
+            "run returned the tank to 0 px of difference and left the camera and pause state where it found them.",
+     "stories": ["WITNESS", "BEH", "FLEET"],
+     "unblocks": ["a call on school spacing", "a spacing check that can run before a fleet verdict"],
+     "created": "2026-12-06"},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "open",
      "title": "The ceiling renders mauve, not the authored violet",
      "short": "The rig authors hue 273.4, saturation 0.800. The shipped frame's top band reads hue 282.8 and "

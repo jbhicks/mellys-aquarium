@@ -9271,3 +9271,67 @@ stays undeployed. Awaiting the human word on V-64..V-70. The fused yellow-tang s
 that the eye also caught in A12 is **not yet measured** — the spacing instrument is
 still a stub in `tmp/`, and the only overlap law on the books (V-20) is about SCHOOL
 SHADOWS on the sand, a different fault.
+
+## 2026-12-06 — The fused school was real: 95.7% of a five-tang school is one connected outline, and the probe had to survive eleven of its own faults first [A]
+
+**Decision.** Witness pass A12 showed the yellow tangs as one creature with several heads on it. This round built the
+ruler for that complaint, measured it, and filed the verdict as hub **V-71** (A widen the spacing / B keep the
+bunching / C record only). Nothing was edited: the probe writes no file, and every figure below comes from a run whose
+controls are printed in the same record. The only overlap law on the books until now, V-20, rules on school *shadows*
+stacking on the sand — a different fault on a different surface — so the spacing complaint was genuinely unfunded.
+
+**What today measures** (`pilot/school_overlap_probe.py` → `pilot/fixtures/school_fusion_v1.txt`). tv-16x9 camera,
+18 fish frozen, 11 projected into the frame, layout sha `aa01a5be92c2`, 640×400 analysis grid at stride 2, 6-luma
+threshold, 25% box margin, frame mean luma 134.6. The method: freeze, render, hide one species, render again — the
+pixels that change **are** the school, and the question is how many separate connected shapes they form.
+
+| school | fish | nearest same-species neighbour | school's own px in box | one shape |
+|---|---|---|---|---|
+| yellow tangs | 5 | **0.45–0.74 body lengths** (median 0.53) | 7,170 | **6,863 px = 95.7%**, 94 shapes, next 34 px |
+| achilles | 3 | 1.05–1.34 body lengths (median 1.08) | 2,205 | 920 px = 41.7%, 5 shapes, next 907 px |
+| convict | 2 | 0.77 body lengths | 1,155 | 576 px = 49.9%, 14 shapes, next 529 px |
+| humuhumu | 1 | none — no same-species pair exists | — | reports nothing, by design |
+
+So the eye was right and the ruler is not indiscriminate: two fish at 0.77 body lengths split into two shapes
+(49.9%/576 with 529 next to it), three at ~1.1 BL split to 41.7%, and the five-tang school at half a body length is
+**one animal holding 95.7% of its own pixels**. A body length is the fish's own bounding-box length, so "half a fish"
+is the spacing law the frame is showing. Panel: `pilot/fixtures/school_fusion_panel_v1.png`, drawn from the record by
+`pilot/school_fusion_panel.py`, and it refuses to draw at all if a cited control failed.
+
+**Controls that held** (same run): two reads with nothing touched differ on **0 px**; the frame returned to **0 px**
+after un-hiding; every read settled in 2 renders; the labelling passes **9 of 9** planted cases
+(`pilot/fixtures/school_fusion_selftest_v1.txt`) — separated bodies stay separate, a touching pair merges, a
+corner-only touch does *not*, and sub-threshold dither is not drift.
+
+**Eleven instrument faults, all in my own code, four of them silent.** (1) The probe called `pauseAll(true)` the
+moment `__fleet` existed and measured a **four-fish tank with no tangs in it** — pausing freezes the spawner while GLBs
+are still streaming. Now the count must stop changing before the pause. (2) `pg.evaluate` takes one argument; the
+spacing line printed and then the A/B died. (3) `THREE` is not a window global (main.js is an ES module), so the
+survey would have thrown in the browser, invisibly. (4) An undefined `y0` in the out-of-region loop — caught only
+because the module was imported, not because it ran. (5) A full-resolution luma array is 1,024,000 numbers per read
+and the probe needs several per species per view: now stride 2. (6) The A/A control was computed as `x != y`, i.e. any
+1-luma dither voided a run — measured against the instrument's own 6-luma threshold instead, with the sub-threshold
+dither still reported. (7) Reads after a scene change were single renders; the frozen-frame law (hub V-68 work) says
+render until two reads agree, so now every read settles and the record says what it cost. (8) A school whose projected
+box held only 114 of its own pixels was being printed with a "51.8%" fusion figure; such schools are now refused
+under 400 px rather than quoted. (9) `/save_shot` was POSTed to the *page* URL, so every frame 404'd. (10) The panel
+builder's regex assumed single-spaced columns and matched **no species at all** — it would have shipped a stale panel
+from an earlier build; blocks are now found by match position. (11) I hand-typed a layout sha into a footer as
+`aa01a5733538` when the run said `aa01a5be92c2`, and hardcoded "8" in a selftest that runs 9 checks. Both are gone:
+the panel parses the record, and the count is counted.
+
+**Two runs are on the record as void, and they pointed the same way.** Layout `c7d913733538` measured the tangs at
+0.40–0.83 BL and 74.6% fusion, but its A/A control drifted 1,396 px, so the figure is void and quoted here only as a
+void figure; the same run's humuhumu left 5,890 px of restore residual outside its box — before the settle rule
+existed. An even earlier visit read 70.7% and 88.9% for tang schools. None of those are measurements; the quotable
+numbers are the ones whose controls are clean, and they are in `school_fusion_v1.txt`.
+
+**What is not claimed.** The *cause* of the crowding. `fish.js` spaces a new school by a length-derived gap plus a
+fixed offset (`i * (lenBase * 0.95 + 0.5)`, quoted as code, not as a measurement), while this probe measures the fish
+as rendered, from their bounding boxes — two different rulers, so the honest statement is only that the live behaviour
+brings them closer than the spawner left them. No line was named, and no behaviour file was touched. Head-count
+("three visible heads") is likewise **not** measured: fusion is a connected-outline measure.
+
+**Not done.** Nothing promoted, gated, wired or deployed; no art, shader, behaviour or light-rig edit; no manifest
+move. The television keeps v0.25.47 and the v0.25.48 candidate zip stays undeployed. Awaiting the human word on
+V-64..V-71.

@@ -3,6 +3,33 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-06 afternoon (the fused school measured; eight verdicts now wait on the human word)
+
+**Eight verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69, V-70 and the new V-71**
+(`tools/verify_data.py`; hub `http://192.168.1.49:8094/verify.html`, proven by grepping the served page). Nothing was
+promoted, wired, gated or deployed. The television keeps **v0.25.47**; the candidate zip **v0.25.48** is undeployed.
+No `tools/webgl/*.js` file was edited.
+
+**What the round was.** The one A12 finding still without a number was the school: five yellow tangs reading as one
+animal with several heads on the television frame. `pilot/school_overlap_probe.py` now measures it — freeze, render,
+hide one species, render again, then count the connected shapes the school's own pixels form. On the television camera
+(layout sha `aa01a5be92c2`): 5 tangs hold **0.45–0.74 body lengths** to their nearest neighbour (median 0.53) and
+**6,863 of their 7,170 own pixels — 95.7% — are one connected shape** (94 shapes, next 34 px). The measure
+discriminates: 3 achilles at 1.05–1.34 BL → 41.7%; 2 convicts at 0.77 BL → 49.9% (two fish, two shapes); a lone fish
+has no pair to report. Controls: A/A 0 px, restore 0 px, every read settled in 2 renders, labelling 9 of 9 planted
+cases. Records `pilot/fixtures/school_fusion_v1.txt` + `school_fusion_selftest_v1.txt`; panel
+`pilot/fixtures/school_fusion_panel_v1.png`, built from the record by `pilot/school_fusion_panel.py`, which refuses a
+run that failed its own controls. Filed as **V-71**: A widen the spacing (behaviour edit, needs the word) / B keep the
+bunching / C record only. **Not claimed:** which line crowds them (the spawner lays fish out at just over 1 body length,
+the live median is 0.53, so behaviour tightens it — measured, not traced) and head-count, which fusion does not
+measure. Two earlier runs stay void on the record (1,396 px of A/A drift on one, 5,890 px of restore residual on
+another) and are not quotable.
+
+**First commands.** `python3 tools/webgl/pilot/school_overlap_probe.py --view tv-16x9 --shots tools/webgl/shots
+--record tools/webgl/pilot/fixtures/school_fusion_v1.txt` (~5 min, studio on :8091, one chromium instrument at a time),
+`python3 tools/webgl/pilot/school_overlap_probe.py --selftest` (9 planted analysis cases, no browser work), and
+`timeout 200 .venv/bin/python tools/webgl/pilot/school_fusion_panel.py` to rebuild the panel from a record.
+
 ## Status snapshot — 2026-12-06 witness pass A12 (the ceiling's colour measured; a line I thought I saw, measured away)
 
 **Seven verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69 and the new V-70**
@@ -31,9 +58,10 @@ longest candidates, which I read as a clear region, and its `--json` mixed prose
 that selftest now a tracked fixture. `card_number_audit.match` could report an arbitrary same-vs-scaled source; it now
 prefers the same-unit number and `--selftest` plants the ambiguity it used to hide.
 
-**Not done / still open.** The fused yellow-tang school visible in A12 (five bodies, three heads on the television
-frame) is **unmeasured and unfunded** — the only overlap law on the books, V-20, is about SCHOOL SHADOWS on sand. The
-spacing instrument is a deliberate stub at `tmp/school_overlap_probe.py`, not a gate and not an instrument.
+**Not done / still open.** ~~The fused yellow-tang school visible in A12 ... is unmeasured and unfunded~~ —
+**annotated the same afternoon: it is now measured and filed as V-71, see the snapshot above. This paragraph was true
+when it was written and is left as it stood.** The spacing instrument is still not a gate: nothing runs it in
+`check_all`.
 
 **First commands.** `timeout 300 .venv/bin/python tools/review_page.py --check` (prose + citation guard),
 `timeout 300 .venv/bin/python tools/webgl/pilot/card_number_audit.py --sweep` (every open card's numbers vs its own

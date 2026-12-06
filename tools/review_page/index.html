@@ -82,8 +82,34 @@ article.leftover { border-color: #c25742; background: #261419; }
 article.leftover h2 { color: #fca5a5; }
 </style>
 <main><h1>Aquarium Review Hub</h1>
-<p class="meta">7 open sign-off(s) · 90 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-06 12:31 · prose-guard clean</p>
-<h2 class="section-head">Needs Your Decision (7)</h2><article class="open" id="ceiling-hue-tonemap-70"><div class="badge badge-open">VERIFY-70 · NEEDS DECISION</div><h3>THE CEILING IS NOT THE COLOUR THE LIGHT RIG AUTHORS</h3><p class="ask">A witness pass called the top of the water a violet wash. This round measured it. The frame is not violet, and we now know which part of the pipeline moves it.
+<p class="meta">8 open sign-off(s) · 90 history cards · <a href="/verify.html">Open sign-off checklist →</a> · updated 2026-12-06 13:29 · prose-guard clean</p>
+<h2 class="section-head">Needs Your Decision (8)</h2><article class="open" id="school-fusion-71"><div class="badge badge-open">VERIFY-71 · NEEDS DECISION</div><h3>A SCHOOL OF FIVE FISH DRAWS AS ONE ANIMAL</h3><p class="ask">Witness pass A12 showed the yellow tangs as one yellow mass with a few heads stuck on it. That was an eye report. This round built the ruler, and the ruler says the eye was right.
+
+WHAT THE WORDS MEAN.
+School = fish of one kind that swim together.
+Body length = one fish&#x27;s own nose-to-tail distance, used here as the ruler.
+Shape = a set of touching pixels, which is what the eye gets as one thing.
+Grid = the analysis counts half-resolution pixels, so every pixel figure below is one grid cell.
+Layout sha = a fingerprint of the exact positions in one tank.
+Witness = one round of looking at frozen frames.
+
+WHAT THE PROBE DOES. It freezes the tank and renders a frame. Then it hides one species and renders again. The pixels that change are that school&#x27;s own pixels, and the probe counts how many separate shapes they form. New instrument: pilot/school_overlap_probe.py.
+
+THE FAULT. On the television camera, 5 yellow tangs sit 0.45 to 0.74 body lengths from their nearest neighbour, and the median is 0.53. Half a fish. Their pixels fall into 94 shapes, and the biggest shape holds 6,863 of the school&#x27;s 7,170 pixels. That is 95.7 percent of the school in one connected outline. The next shape down is 34 pixels.
+
+IT IS NOT A RULER THAT CALLS EVERYTHING FUSED. Three achilles tangs, 1.05 to 1.34 body lengths apart, split down to 41.7 percent, with 920 pixels in the leading shape. Two convict tangs, 0.77 body lengths apart, split at 49.9 percent. That is two fish and two shapes, which is the answer the measure should give. A lone fish has no same-species neighbour, so it reports nothing at all.
+
+CONTROLS. Two reads with nothing touched differ on 0 pixels. The frame came back to 0 pixels when the school came back. Each read settled in 2 renders. The counting code passes 9 of 9 planted cases, including a touching pair that must merge and a corner touch that must not.
+
+WHERE THE CROWDING COMES FROM. <code>fish.js</code> spaces a new school by a length-derived gap plus a fixed offset, and this probe cannot see that gap: it measures the fish as rendered, from their own bounding boxes. So the one safe reading is that the live behaviour brings them closer than the spawner left them, and the exact spacing law is a read of code, not a number this card may quote. No line was named and no code was changed.
+
+HOW THIS DIFFERS FROM V-20. That signed verdict is about school SHADOWS stacking on the sand. This is the fish themselves, in the water column, seen from the front.
+
+HOW TO SEE IT. From the repo root, with the studio on :8091:
+<code>python3 tools/webgl/pilot/school_overlap_probe.py --view tv-16x9 --shots tools/webgl/shots --record tools/webgl/pilot/fixtures/school_fusion_v1.txt</code>
+It takes about five minutes and restores the tank when it finishes. Then rebuild the picture from the record with <code>.venv/bin/python tools/webgl/pilot/school_fusion_panel.py</code>. It refuses to draw a panel from a run that failed its own controls, and it reads every number out of the record rather than trusting typing.
+
+YOUR CALL. A, widen the school, which is a behaviour edit and needs your word, then re-shoot the frames and re-run this probe as the check. B, keep the bunching, because real tangs do cluster, and let the probe stand as a reported number. Option C is to record only, and change nothing.</p><div class="ev-stack"><figure class="shot"><a href="/pilot/fixtures/school_fusion_panel_v1.png" target="_blank" title="Open full size"><img loading="lazy" src="/pilot/fixtures/school_fusion_panel_v1.png" alt="school fusion panel v1"></a><figcaption>school fusion panel v1</figcaption></figure><figure class="shot"><a href="/shots/SCHOOL-tv-16x9-yellow-with.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/SCHOOL-tv-16x9-yellow-with.png" alt="SCHOOL tv 16x9 yellow with"></a><figcaption>SCHOOL tv 16x9 yellow with</figcaption></figure><figure class="shot"><a href="/shots/SCHOOL-tv-16x9-yellow-hidden.png" target="_blank" title="Open full size"><img loading="lazy" src="/shots/SCHOOL-tv-16x9-yellow-hidden.png" alt="SCHOOL tv 16x9 yellow hidden"></a><figcaption>SCHOOL tv 16x9 yellow hidden</figcaption></figure><a class="py" href="/pilot/fixtures/school_fusion_v1.txt">school_fusion_v1.txt</a><a class="py" href="/pilot/fixtures/school_fusion_selftest_v1.txt">school_fusion_selftest_v1.txt</a><a class="py" href="/pilot/fixtures/line_audit_frames_a12_v1.txt">line_audit_frames_a12_v1.txt</a></div><div class="src">source: tools/webgl/pilot/school_overlap_probe.py, tools/webgl/pilot/school_fusion_panel.py, tools/webgl/fish.js, docs/DECISION-LOG.md</div></article><article class="open" id="ceiling-hue-tonemap-70"><div class="badge badge-open">VERIFY-70 · NEEDS DECISION</div><h3>THE CEILING IS NOT THE COLOUR THE LIGHT RIG AUTHORS</h3><p class="ask">A witness pass called the top of the water a violet wash. This round measured it. The frame is not violet, and we now know which part of the pipeline moves it.
 
 WHAT THE WORDS MEAN.
 Hue = the colour name, in degrees on a wheel: violet is 273 and magenta is 300, both by definition.
