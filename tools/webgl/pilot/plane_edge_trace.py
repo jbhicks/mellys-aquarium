@@ -38,6 +38,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -77,7 +78,7 @@ TRACE = r"""
     const worldOf = (x, y) => { const c = mul(E, x, y, z); return [c[0], c[1], c[2]]; };
     const s3 = new bb.max.constructor(); bb.getSize(s3);
     sheets.push({
-      name: o.name || '(unnamed)', type: o.geometry.type, visible: o.visible,
+      name: o.name || '(unnamed)', type: o.geometry.type, visible: o.visible, uuid: o.uuid,
       parent: (o.parent && o.parent.name) || '',
       verts: g.attributes.position.count,
       params: g.parameters ? JSON.stringify(g.parameters) : '',
@@ -190,6 +191,71 @@ TRACE = r"""
 """
 
 
+READ_LUMA = """
+() => {
+  // RENDER, READ, RENDER AGAIN, UNTIL TWO READS AGREE EXACTLY - and report how long that took.
+  // Two separate reasons, both measured 2026-12-06. (1) preserveDrawingBuffer: false, so a read that is not preceded
+  // by a render in the same task comes back BLACK; that fault once made a probe report that the tank had no shadows at
+  // all. (2) A loop is kept as a CONTROL, not as a cure: `frozen_frame_staleness.py` measured that the shipped
+  // composer does NOT hold the previous frame - at rest, and right after a pass toggle, and right after hiding or
+  // restoring this sheet, consecutive reads agree exactly (0.0 luma over 0 px), and `renders: 2` below therefore
+  // means "the first two reads already agreed", which is the good case. An earlier note here blamed a stale
+  // GTAOPass on the strength of a run that had RenderPass disabled, i.e. drew no frame at all; see
+  // pilot/fixtures/frozen_frame_staleness_v1.txt. What this loop does catch is a black or still-drifting read, so it
+  // stays. The residual is returned rather than assumed: an instrument that cannot tell a settled frame from a
+  // drifting one is not allowed to quote either. Up to 4 renders, and the caller decides what an unsettled read is
+  // worth.
+  const grab = () => {
+    window.__composer.render();
+    const cv = window.__renderer.domElement;
+    const oc = new OffscreenCanvas(cv.width, cv.height);
+    const cx = oc.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(cv, 0, 0);
+    const d = cx.getImageData(0, 0, oc.width, oc.height).data;
+    const L = new Float32Array(oc.width * oc.height);
+    for (let i = 0, j = 0; i < d.length; i += 4, j++)
+      L[j] = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    return { w: oc.width, h: oc.height, L: L };
+  };
+  let prev = grab();
+  let m = null;
+  for (let k = 2; k <= 4; k++) {
+    const cur = grab();
+    m = 0;
+    for (let i = 0; i < cur.L.length; i++) { const q = Math.abs(cur.L[i] - prev.L[i]); if (q > m) m = q; }
+    if (m === 0) return { w: cur.w, h: cur.h, L: Array.from(cur.L), renders: k, settle_max_delta: 0, settled: true };
+    prev = cur;
+  }
+  return { w: prev.w, h: prev.h, L: Array.from(prev.L), renders: 4, settle_max_delta: m, settled: false };
+}
+"""
+
+
+SET_SHEET_VISIBLE = """
+([uuid, vis]) => {
+  let n = 0;
+  window.__scene.traverse(o => { if (o.uuid === uuid) { o.visible = vis; n++; } });
+  window.__composer.render();
+  return n;
+}
+"""
+
+RESCALE_BG = """
+(w) => {
+  let n = 0, before = null;
+  window.__scene.traverse(o => {
+    if (!o.isMesh || !o.geometry || o.geometry.type !== 'PlaneGeometry') return;
+    const m = o.material, p = o.geometry.parameters || {};
+    if (!m || !m.transparent || !(m.opacity < 1) || !p.width) return;
+    before = o.scale.x;
+    o.scale.setScalar(w / p.width); o.updateMatrixWorld(true); n++;
+  });
+  window.__composer.render();
+  return {n: n, had_scale: before};
+}
+"""
+
+
 def label(edge):
     ys = [v for v in edge["at_uv_y"] if v is not None]
     src = ""
@@ -203,6 +269,304 @@ def label(edge):
 def expect_spec(shot, e):
     return "%s:%d,%d,%d,%d" % (os.path.basename(shot).replace(".png", ""), e["a"][0], e["a"][1], e["b"][0],
                               e["b"][1])
+
+
+def save_frame(pg, tag, name, timeout_s=15.0):
+    """Ask the page for a PNG of the current frame and wait for it to land in shots/.
+
+    Uses the studio's own grab(name) handle (main.js:618): it renders once more and POSTs the frame to the same-origin
+    /save_shot, which writes tools/webgl/shots/<name>.png. A SETTLED frame is safe to re-render - that is the whole
+    point of settling - and going through the page's own handle means the probe does not invent a second capture path
+    that could disagree with what a human sees in the studio.
+    """
+    pg.evaluate("(n) => window.grab(n)", "%s-%s" % (tag, name))
+    path = os.path.join(SHOTS, "%s-%s.png" % (tag, name))
+    waited = 0.0
+    while not os.path.exists(path) and waited < timeout_s:
+        time.sleep(0.25)
+        waited += 0.25
+    if not os.path.exists(path):
+        print("  !! frame %s-%s.png never arrived (%.0fs): the panel cannot be built from this run"
+              % (tag, name, timeout_s))
+        return None
+    return path
+
+
+def settled_read(pg, label, log):
+    """One --cost-ab read, plus the proof that it is the frame and not a half-settled one."""
+    r = pg.evaluate(READ_LUMA)
+    log.append({"read": label, "renders": r.get("renders"), "settle_max_delta": r.get("settle_max_delta"),
+                "settled": bool(r.get("settled"))})
+    if not r.get("settled"):
+        print("  !! read '%s' did NOT settle in %s renders (residual %s luma): anything measured against it is "
+              "unusable" % (label, r.get("renders"), r.get("settle_max_delta")))
+    return r
+
+
+def strip_stats(A, B, W, H, edge, strip):
+    """Luma statistics in a band straddling one projected edge, split by side.
+
+    D = A - B is the sheet's own contribution (the same frame with it drawn, against it hidden), so it is exactly 0
+    beyond the edge by construction and needs no threshold. The side test uses the sheet's projected centroid: the
+    half that contains the sheet is the half the picture is paying for.
+    """
+    ax, ay = edge["a"]
+    bx, by = edge["b"]
+    dx, dy = bx - ax, by - ay
+    LL = dx * dx + dy * dy or 1.0
+    # a normal to the edge, in screen px
+    nx, ny = -dy, dx
+    nl = (nx * nx + ny * ny) ** 0.5 or 1.0
+    nx, ny = nx / nl, ny / nl
+    cx = sum(p[0] for p in edge["centroid"]) / 4.0
+    cy = sum(p[1] for p in edge["centroid"]) / 4.0
+    inside_sign = 1.0 if ((cx - ax) * nx + (cy - ay) * ny) >= 0 else -1.0
+    y0, y1 = min(ay, by), max(ay, by)
+    n_in = n_out = 0
+    s_in = s_out = 0.0
+    worst = 0.0
+    for j in range(H):
+        if not (y0 - 2 <= j <= y1 + 2):
+            continue
+        y = j + 0.5
+        for i in range(W):
+            x = i + 0.5
+            t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / LL))
+            d = ((x - (ax + t * dx)) ** 2 + (y - (ay + t * dy)) ** 2) ** 0.5
+            if d > strip:
+                continue
+            k = j * W + i
+            delta = A[k] - B[k]
+            side = 1.0 if ((x - ax) * nx + (y - ay) * ny) * inside_sign > 0 else -1.0
+            if side > 0:
+                n_in += 1
+                s_in += delta
+                worst = max(worst, abs(delta))
+            else:
+                n_out += 1
+                s_out += delta
+    return {"strip_px": strip, "px_under_sheet": n_in, "px_beyond_edge": n_out,
+            "lift_under_sheet": round(s_in / n_in, 3) if n_in else None,
+            "lift_beyond_edge": round(s_out / n_out, 3) if n_out else None,
+            "step_across_edge": round(s_in / n_in - s_out / n_out, 3) if n_in and n_out else None,
+            "max_abs_under_sheet": round(worst, 2)}
+
+
+def column_steps(A, W, H, edge):
+    """How much does an ordinary column of this picture step? The control for 'the sheet edge is invisible'.
+
+    The claim to be tested is that 0.34 luma is below what the eye is already given for free. So measure the free
+    sample: the mean luma of each column inside the same row band, and the largest step between neighbours. Any
+    content edge (coral against sand) will beat the sheet's edge by a wide margin, which is the honest comparison.
+    """
+    y0, y1 = int(min(edge["a"][1], edge["b"][1])), int(max(edge["a"][1], edge["b"][1]))
+    prof = []
+    for i in range(W):
+        s = 0.0
+        for j in range(y0, y1 + 1):
+            s += A[j * W + i]
+        prof.append(s / max(1, y1 - y0 + 1))
+    steps = sorted(abs(prof[i + 1] - prof[i]) for i in range(W - 1))
+    n = len(steps)
+    return {"band_rows": [y0, y1], "columns": W,
+            "adjacent_column_step_p50": round(steps[n // 2], 2),
+            "adjacent_column_step_p99": round(steps[min(n - 1, int(n * 0.99))], 2),
+            "adjacent_column_step_max": round(steps[-1], 2)}
+
+
+def full_frame_delta(A, C):
+    d = sorted(abs(a - c) for a, c in zip(A, C))
+    n = len(d)
+    return {"mean": round(sum(d) / n, 3), "p50": round(d[n // 2], 2),
+            "p99": round(d[min(n - 1, int(n * 0.99))], 2), "max": round(d[-1], 2),
+            "px_changed": sum(1 for x in d if x > 0.5)}
+
+
+def pick_edge(r):
+    """The far sheet's worst side edge that ENDS IN FRAME, with the sheet's corners for the side test."""
+    best = None
+    for s in r["sheets"]:
+        if not (s["transparent"] and s["opacity"] is not None and s["opacity"] < 1):
+            continue
+        for e in s["edges"]:
+            if e["cls"] != "ENDS IN FRAME" or e["margin_px"] is None:
+                continue
+            if not (e["at_uv_y"][0] is not None and e["at_uv_y"][1] is not None
+                    and abs(e["at_uv_y"][0] - e["at_uv_y"][1]) > 0.5):
+                continue        # a top or bottom edge: always cropped, not the standing side edge
+            if best and best["edge"]["margin_px"] >= e["margin_px"]:
+                continue
+            corners = [p for p in (s.get("cornerScreen") or []) if p]
+            if len(corners) < 2:
+                continue      # cannot tell which side of the edge the sheet is on
+            best = {"sheet": s, "edge": dict(e, centroid=corners)}
+    return best
+
+
+def cost_ab(pg, v, a):
+    """One session, one view: what the far sheet costs the picture, measured against the same frame without it."""
+    r = trace_one(pg, v, a, detail=False)
+    if "error" in r:
+        print("cost-ab: NOT MEASURED - %s" % r["error"])
+        return None
+    pick = pick_edge(r["trace"])
+    if not pick:
+        print("cost-ab: NO ENDS-IN-FRAME side edge for view %s - nothing to price. That is a pass for this view, "
+              "not a gap: re-run --only %s" % (v["name"], v["name"]))
+        return None
+    sheet, edge = pick["sheet"], pick["edge"]
+    print("cost-ab: pricing view %s  sheet '%s' opacity %s at z %s  edge %d,%d -> %d,%d (%d px, %d px inside the "
+          "frame)"
+          % (v["name"], sheet["name"], sheet["opacity"], sheet["worldPos"][2], edge["a"][0], edge["a"][1],
+             edge["b"][0], edge["b"][1], edge["len_px"], edge["margin_px"]))
+    reads = []
+    frames = []
+    A = settled_read(pg, "shipped", reads)
+    if a.cost_ab_frames:
+        frames.append({"read": "shipped", "path": save_frame(pg, a.cost_ab_frames, "shipped")})
+    H, W = A["h"], A["w"]
+    if [W, H] != list(a_frame(v)):
+        print("cost-ab: NOT MEASURED - frame read %dx%d, view asked for %dx%d" % (W, H, a_frame(v)[0], a_frame(v)[1]))
+        return None
+    n = pg.evaluate(SET_SHEET_VISIBLE, [sheet["uuid"], False])
+    if n != 1:
+        print("cost-ab: NOT MEASURED - hiding the sheet by uuid touched %d objects (want 1)" % n)
+        return None
+    B = settled_read(pg, "sheet hidden", reads)
+    if a.cost_ab_frames:
+        frames.append({"read": "sheet hidden",
+                       "path": save_frame(pg, a.cost_ab_frames, "sheet-off")})
+    pg.evaluate(SET_SHEET_VISIBLE, [sheet["uuid"], True])
+    A2 = settled_read(pg, "sheet restored", reads)
+    restore = sum(abs(x - y) for x, y in zip(A["L"], A2["L"])) / (H * W)
+    rep = sum(abs(x - y) for x, y in zip(A["L"], B["L"])) / (H * W)
+    strip = strip_stats(A["L"], B["L"], W, H, edge, a.strip)
+    ctrl = column_steps(A["L"], W, H, edge)
+    print("  settling: %s" % "; ".join("%s %s renders, residual %s"
+                                       % (r["read"], r["renders"], r["settle_max_delta"]) for r in reads))
+    if any(not r["settled"] for r in reads):
+        print("  !! UNSETTLED READ: the frame was still moving after 4 renders, so the luma figures below are the "
+              "instrument, not the tank")
+    print("  control: sheet hidden moved the whole frame by %.3f luma mean (a dead toggle reads 0.000)" % rep)
+    print("  control: sheet restored, frame back to %.4f luma of the first read" % restore)
+    print("  under the sheet, %d px within %d px of the edge: the sheet moves the picture by %s luma mean "
+          "(negative = it darkens it), worst %s luma"
+          % (strip["px_under_sheet"], strip["strip_px"], strip["lift_under_sheet"],
+             strip["max_abs_under_sheet"]))
+    print("  beyond the edge, %d px: %s luma (this is the open sand the sheet does not reach, so it must read 0)"
+          % (strip["px_beyond_edge"], strip["lift_beyond_edge"]))
+    print("  => the step the eye would have to catch at that edge: %s luma" % strip["step_across_edge"])
+    print("  control, same band, no sheet involved: ordinary columns step p50 %s, p99 %s, max %s luma"
+          % (ctrl["adjacent_column_step_p50"], ctrl["adjacent_column_step_p99"], ctrl["adjacent_column_step_max"]))
+    if a.cost_ab_frames:
+        print("  frames: %s" % "; ".join("%s -> %s" % (f["read"], os.path.basename(f["path"] or "(missing)"))
+                                         for f in frames))
+    out = {"view": v["name"], "frame": [W, H], "reads": reads, "frames": frames,
+           "sheet": {k: sheet[k] for k in
+                                                          ("name", "uuid", "opacity", "worldPos", "params", "color")},
+           "edge": {k: edge[k] for k in ("a", "b", "len_px", "margin_px", "cls", "uv_a", "uv_b")},
+           "strip": strip, "column_control": ctrl, "control_hidden_frame_delta": round(rep, 4),
+           "control_restore_delta": round(restore, 5), "toggle_objects_touched": n}
+    if a.cost_ab_width:
+        # the WHAT-IF half: what does the fix (this layer wider, per the comment in water.js) cost the picture?
+        got = pg.evaluate(RESCALE_BG, a.cost_ab_width)
+        if got["n"] != 1:
+            print("  widen cost: NOT MEASURED - rescale touched %d translucent sheets (want 1)" % got["n"])
+            return out
+        C = settled_read(pg, "widened", reads)
+        if a.cost_ab_frames:
+            frames.append({"read": "widened",
+                           "path": save_frame(pg, a.cost_ab_frames, "widened-%d" % a.cost_ab_width)})
+        d = full_frame_delta(A["L"], C["L"])
+        print("  what-if %.0f wide (no file edited): the whole frame changes by %s luma mean, p50 %s, p99 %s, max "
+              "%s, over %s of %s px"
+              % (a.cost_ab_width, d["mean"], d["p50"], d["p99"], d["max"],
+               format(d["px_changed"], ","), format(W * H, ",")))
+        pg.evaluate(RESCALE_BG, 120.0)
+        D = settled_read(pg, "width restored", reads)
+        back = sum(abs(x - y) for x, y in zip(A["L"], D["L"])) / (H * W)
+        print("  control: rescaled back to 120, frame matches the shipped read to %.4f luma" % back)
+        out["widen"] = {"to": a.cost_ab_width, "delta": d, "restore_delta": round(back, 5)}
+    return out
+
+
+def write_cost_record(a, v, out):
+    """The fixture a hub card is allowed to quote (AGENTS.md measured-numbers law)."""
+    import datetime
+    s, c = out["strip"], out["column_control"]
+    sh, e = out["sheet"], out["edge"]
+    lines = [
+        "far reef sheet - what its edge costs the picture, in luma",
+        "",
+        "command: %s" % " ".join(sys.argv),
+        "date:    %s" % datetime.date.today().isoformat(),
+        "method:  one frozen session, one camera. Render the frame with the sheet drawn, then with that one sheet",
+        "         hidden by object uuid, and take the difference: it is the sheet's own contribution, exactly 0",
+        "         where the sheet does not reach, so no threshold decides what counts. Pixels are grouped by side of",
+        "         the projected edge, using the sheet's own four projected corners. Render-then-read in one task",
+        "         (the studio canvas is preserveDrawingBuffer: false, so a second read comes back black).",
+        "         Made by pilot/plane_edge_trace.py --cost-ab. It edits no file; visibility and scale are restored.",
+        "",
+        "view %s, frame %dx%d, camera %s" % (out["view"], out["frame"][0], out["frame"][1], v["cam"]),
+        "sheet: '%s', %s, opacity %s, transparent %s, world position %s, plane %s"
+        % (sh["name"], sh["params"], sh["opacity"], True, sh["worldPos"], sh["color"]),
+        "edge:  %s, %d,%d -> %d,%d, %d px long, %d px inside the picture"
+        % (e["cls"], e["a"][0], e["a"][1], e["b"][0], e["b"][1], e["len_px"], e["margin_px"]),
+        "",
+        "AT THE EDGE (band +/-%.0f px around it)" % s["strip_px"],
+        "  under the sheet: %s px, the sheet moves the picture by %s luma mean (negative = it darkens it), worst %s luma"
+        % (format(s["px_under_sheet"], ","), s["lift_under_sheet"], s["max_abs_under_sheet"]),
+        "  beyond the edge: %s px, %s luma (open sand the sheet does not reach: this is the half that must read 0)"
+        % (format(s["px_beyond_edge"], ","), s["lift_beyond_edge"]),
+        "  step across the edge: %s luma - this is the line the law is about" % s["step_across_edge"],
+        "",
+        "CONTROL, SAME BAND, NO SHEET INVOLVED",
+        "  rows %d..%d, %d columns: ordinary adjacent columns of this picture step p50 %s, p99 %s, max %s luma"
+        % (c["band_rows"][0], c["band_rows"][1], c["columns"], c["adjacent_column_step_p50"],
+           c["adjacent_column_step_p99"], c["adjacent_column_step_max"]),
+        "  so the question is not whether an edge exists (the trace says it does) but whether the picture gives the",
+        "  eye anything to catch it with at today's opacity. Compare the two numbers above.",
+        "",
+        "HOW EACH FRAME WAS SETTLED (control, not cure: with any pipeline that draws a frame, consecutive reads of a",
+        "  paused scene agree exactly - see pilot/fixtures/frozen_frame_staleness_v1.txt. '2 renders' below is the good",
+        "  case: it is the first pair of reads compared, so nothing was discarded.)",
+        "  " + "; ".join("%s: %s renders, residual %s luma" % (r["read"], r["renders"], r["settle_max_delta"])
+                         for r in out.get("reads", [])),
+        "",
+        "CONTROLS ON THE INSTRUMENT",
+        "  hiding the sheet moved the whole frame by %s luma mean (a dead toggle reads 0.000)"
+        % out["control_hidden_frame_delta"],
+        "  restoring it returned the frame to %s luma of the first read" % out["control_restore_delta"],
+        "  objects touched by the uuid lookup: %d (want 1)" % out["toggle_objects_touched"],
+    ]
+    if out.get("widen"):
+        d = out["widen"]["delta"]
+        lines += [
+            "",
+            "WHAT-IF: THE SAME LAYER %.0f WIDE (live page only, no file edited; the 120 scale is restored and checked)"
+            % out["widen"]["to"],
+            "  whole-frame difference against the shipped frame: mean %s luma, p50 %s, p99 %s, max %s"
+            % (d["mean"], d["p50"], d["p99"], d["max"]),
+            "  pixels that moved at all: %s of %s (%.1f%% of the frame)"
+            % (format(d["px_changed"], ","), format(out["frame"][0] * out["frame"][1], ","),
+               100.0 * d["px_changed"] / (out["frame"][0] * out["frame"][1])),
+            "  control: rescaled back to 120, the frame matches the shipped read to %s luma"
+            % out["widen"]["restore_delta"],
+        ]
+    lines += ["",
+        "FRAMES SAVED FROM THIS RUN (the evidence panel is built from these bytes):",
+        "  " + ("; ".join("%s: %s" % (f["read"], os.path.relpath(f["path"], os.path.join(HERE, "..", "..")))
+                          for f in out.get("frames") or [] if f.get("path"))
+                or "none (--cost-ab-frames was not given, so this record is numbers only)"),
+        "frames: rerun the command above for the same numbers; this file is the numbers, the",
+              "hub card is the argument, and both come from the same instrument.", ""]
+    with open(a.cost_ab_record, "w", encoding="utf8") as fh:
+        fh.write("\n".join(lines))
+    print("cost-ab record written to %s" % os.path.relpath(a.cost_ab_record, os.path.join(HERE, "..", "..")))
+
+
+def a_frame(v):
+    return v["size"]
 
 
 def main():
@@ -226,8 +590,28 @@ def main():
     ap.add_argument("--only", default=None,
                     help="trace only these comma-separated view names (a full sweep is minutes per width on a "
                          "software rasteriser; this makes a one-view tolerance run affordable)")
+    ap.add_argument("--cost-ab", nargs="?", const="corner-left", default=None, metavar="VIEW",
+                    help="price the far sheet's edge in luma: same frame with the sheet drawn and without it, "
+                         "measured across the edge, against a control of what an ordinary column of this picture "
+                         "costs. Defaults to the view where the edge is inside the frame (corner-left).")
+    ap.add_argument("--strip", type=float, default=6.0,
+                    help="--cost-ab: half-width of the band measured around the edge, in picture px")
+    ap.add_argument("--cost-ab-width", type=float, default=None, metavar="140",
+                    help="with --cost-ab: also measure the whole-frame cost of rescaling the layer to this width "
+                         "(a WHAT-IF in the live page; the scale is restored and checked)")
+    ap.add_argument("--cost-ab-frames", default=None, metavar="TAG",
+                    help="with --cost-ab: also save the frames the numbers were read from, as shots/TAG-shipped.png "
+                         "and shots/TAG-sheet-off.png, through the studio's own grab() handle, so the evidence panel "
+                         "is built from the same settled run as the fixture and not from an earlier session")
+    ap.add_argument("--cost-ab-record", default=None, metavar="PATH",
+                    help="write the --cost-ab measurement to PATH as a plain-text fixture (the numbers a hub card "
+                         "is allowed to quote)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+
+    if a.cost_ab_width and not a.cost_ab:
+        print("--cost-ab-width only means something with --cost-ab", file=sys.stderr)
+        return 2
 
     if not os.path.exists(a.manifest):
         print("no manifest at %s - run pilot/witness_pass.py first" % a.manifest, file=sys.stderr)
@@ -274,6 +658,36 @@ def main():
         except Exception:
             b = pw.chromium.launch(headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": 1280, "height": 800})
+        if a.cost_ab:
+            v = [x for x in views if x["name"] == a.cost_ab]
+            if not v:
+                print("--cost-ab %r matched no view in %s (known: %s)"
+                      % (a.cost_ab, os.path.basename(a.manifest), ", ".join(x["name"] for x in views)),
+                      file=sys.stderr)
+                return 2
+            v = v[0]
+            print("COST-A-B, no file edited: one session, view %s; the sheet is hidden by uuid and the scale is "
+                  "restored before the run ends." % v["name"], flush=True)
+            pg.goto(a.url, wait_until="load", timeout=120000)
+            pg.wait_for_timeout(6000)
+            out = cost_ab(pg, v, a)
+            if out is None:
+                b.close()
+                return 1
+            if a.cost_ab_record:
+                write_cost_record(a, v, out)
+            if a.json:
+                print(json.dumps(out))
+            ctrls = [out.get("control_restore_delta")] + [0 if r.get("settled") else 1
+                                                          for r in out.get("reads", [])]
+            if out.get("widen"):
+                ctrls.append(out["widen"]["restore_delta"])
+            good = all(x is not None and x < 0.01 for x in ctrls)
+            if not good:
+                print("cost-ab: CONTROLS FAILED - the frame either did not come back to its shipped state or never "
+                      "settled, so treat every number above as suspect")
+            b.close()
+            return 0 if good else 1
         if a.widths:
             widths = [float(w) for w in a.widths.split(",") if w.strip()]
             table = []

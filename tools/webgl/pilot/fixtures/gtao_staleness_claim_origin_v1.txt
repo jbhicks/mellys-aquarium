@@ -1,0 +1,87 @@
+REFUTED CLAIM - kept as the origin bytes of a number this repo quoted in four documents, not as a finding.
+
+  The claim: "the composer's GTAOPass is one frame stale after any scene change" (AGENTS.md witness list,
+  tools/webgl/README.md probe rules, DECISION-LOG 2026-12-06, coord/BOARD.md, APPROVALS row 78). Its source was
+  this run: tmp/diag_frozen_repeat.py, 2026-12-06 06:47, a scratch diagnosis of the first --cost-ab run's failed
+  restore control. It is kept byte-for-byte so the figure 0.836 luma / 151,695 px has bytes on disk.
+
+  HOW TO READ IT: the "state:" lists are the passes this script DISABLED, not the ones it enabled. So
+  [RenderPass:false, GTAOPass:true, OutputPass:false] means RenderPass and OutputPass are DISABLED and only the AO
+  pass runs - and with RenderPass off, three.js never draws the scene, so what comes back is not a frame. That is
+  the case that produced the figure. The first case ([all three false]) disables everything, and reads 0.00 mean
+  luma, which is why a black-frame check exists in every instrument written since.
+
+  WHY THE CLAIM IS FALSE: pilot/frozen_frame_staleness.py measures only pipelines that draw the scene. In all of
+  them, consecutive reads of a paused frame agree exactly (0.0 luma over 0 px) at rest, right after a pass toggle,
+  and right after hiding or restoring the far reef sheet, and an undone change returns the frame to 0.0. Record:
+  pilot/fixtures/frozen_frame_staleness_v1.txt.
+
+  WHAT IS STILL UNNAMED: why the configuration above moved between reads *that* session and not a later one
+  (the later attempt ran after the drawn configurations, so it is not the same session order). Nothing here
+  explains the first --cost-ab run's restore residual of 0.3036 and 0.3701 luma; that run's figures are quoted
+  nowhere, and the cause is recorded as unnamed rather than guessed at.
+
+composer passes: RenderPass, GTAOPass, OutputPass
+frozen: pauseAll(true), camera corner-left, then render+read three times, nothing else touched
+state: ["RenderPass:false", "GTAOPass:false", "OutputPass:false"]
+  frame mean luma of read0: 0.00
+  read1 vs read0: mean_abs 0.0, max 0, 0 px changed, bbox None
+  read2 vs read0: mean_abs 0.0, max 0, 0 px changed, bbox None
+state: ["RenderPass:false", "GTAOPass:true", "OutputPass:false"]
+  frame mean luma of read0: 53.51
+  read1 vs read0: mean_abs 0.8362, max 82.4, 151,695 px changed, bbox [0, 214, 1279, 799]
+  read2 vs read0: mean_abs 0.0, max 0.0, 0 px changed, bbox None
+state: ["RenderPass:false", "GTAOPass:true", "OutputPass:true"]
+  frame mean luma of read0: 131.97
+  read1 vs read0: mean_abs 0.0, max 0.0, 0 px changed, bbox None
+  read2 vs read0: mean_abs 0.0, max 0.0, 0 px changed, bbox None
+
+SUMMARY {
+ "RenderPass | GTAOPass | OutputPass": [
+  {
+   "mean_abs": 0.0,
+   "px_changed": 0,
+   "max_abs": 0,
+   "bbox": null
+  },
+  {
+   "mean_abs": 0.0,
+   "px_changed": 0,
+   "max_abs": 0,
+   "bbox": null
+  }
+ ],
+ "RenderPass | OutputPass": [
+  {
+   "mean_abs": 0.8362,
+   "px_changed": 151695,
+   "max_abs": 82.4,
+   "bbox": [
+    0,
+    214,
+    1279,
+    799
+   ]
+  },
+  {
+   "mean_abs": 0.0,
+   "px_changed": 0,
+   "max_abs": 0.0,
+   "bbox": null
+  }
+ ],
+ "RenderPass": [
+  {
+   "mean_abs": 0.0,
+   "px_changed": 0,
+   "max_abs": 0.0,
+   "bbox": null
+  },
+  {
+   "mean_abs": 0.0,
+   "px_changed": 0,
+   "max_abs": 0.0,
+   "bbox": null
+  }
+ ]
+}

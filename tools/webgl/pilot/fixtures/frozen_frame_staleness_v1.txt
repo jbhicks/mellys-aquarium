@@ -1,0 +1,780 @@
+why a frozen frame may need more than one render, and which composer pass asks for it
+
+command: /usr/bin/python3 tools/webgl/pilot/frozen_frame_staleness.py --record tools/webgl/pilot/fixtures/frozen_frame_staleness_v1.txt
+date:    2026-12-06
+studio:  http://127.0.0.1:8091/tools/webgl/  camera [-17, 1.3, 30], frame 1280x800
+scene:   far sheet {"uuid": "c88a8f6d-e186-4dd1-a533-da4a20164ada", "name": "(unnamed)", "z": -36, "opacity": 0.12}
+method:  per pipeline: settle, apply a scene change WITHOUT rendering, then read four frames in a
+         row. If read 2 differs from read 1, the first frame after the change was computed against the
+         previous frame's buffers and is not the frame. Then undo, settle, and check the frame back.
+controls: a black read (mean luma under 0.5) is never credited, because black agrees with black; and an
+         undone change that does not return the frame convicts the run; and a configuration without
+         RenderPass is labelled NOT A DRAWN FRAME, because its reads are buffer state.
+history:   an earlier version of this test disabled RenderPass as well, so what it read back was not
+         a drawn frame; its 0.836 luma / 151,695 px figure is named here only as the claim under test.
+         Whether that buffer content moves between reads is measured below rather than assumed, and
+         every conclusion above comes from configurations that draw the scene.
+
+all passes enabled (the shipped composer, what every probe renders)
+  state (pass:enabled): ["RenderPass:true", "GTAOPass:true", "OutputPass:true"]
+  right after writing pass.enabled, nothing else touched (what a settle loop absorbs):
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+  at rest, nothing touched:
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0.0
+  baseline: agreed on the first pair of reads (nothing discarded)
+  change: camera nudge (touched [-16.95, 1.3, 30] object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 3.2582 luma, 391,004 px
+      last read after the change vs the settled frame: mean_abs 3.2582 luma, 391,004 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  change: sheet hidden (touched 1 object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 0.4672 luma, 109,048 px
+      last read after the change vs the settled frame: mean_abs 0.4672 luma, 109,048 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  everything undone: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma from the baseline read, 0 px
+
+GTAOPass disabled (still a drawn frame)
+  state (pass:enabled): ["RenderPass:true", "GTAOPass:false", "OutputPass:true"]
+  right after writing pass.enabled, nothing else touched (what a settle loop absorbs):
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+  at rest, nothing touched:
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0.0
+  baseline: agreed on the first pair of reads (nothing discarded)
+  change: camera nudge (touched [-16.95, 1.3, 30] object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 3.076 luma, 379,728 px
+      last read after the change vs the settled frame: mean_abs 3.076 luma, 379,728 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  change: sheet hidden (touched 1 object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 0.413 luma, 107,034 px
+      last read after the change vs the settled frame: mean_abs 0.413 luma, 107,034 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  everything undone: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma from the baseline read, 0 px
+
+OutputPass disabled (still a drawn frame)
+  state (pass:enabled): ["RenderPass:true", "GTAOPass:true", "OutputPass:false"]
+  right after writing pass.enabled, nothing else touched (what a settle loop absorbs):
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+  at rest, nothing touched:
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0.0
+  baseline: agreed on the first pair of reads (nothing discarded)
+  change: camera nudge (touched [-16.95, 1.3, 30] object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 1.9348 luma, 337,062 px
+      last read after the change vs the settled frame: mean_abs 1.9348 luma, 337,062 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  change: sheet hidden (touched 1 object(s))
+      read2 vs read1: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read3 vs read2: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read4 vs read3: mean_abs 0.0 luma, 0 px changed, worst 0.0
+      read1 after the change vs the settled frame: mean_abs 0.3747 luma, 107,210 px
+      last read after the change vs the settled frame: mean_abs 0.3747 luma, 107,210 px
+      undo: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma of the baseline, 0 px
+  everything undone: agreed on the first pair of reads (nothing discarded), mean_abs 0.0 luma from the baseline read, 0 px
+
+every pass off - NOT A DRAWN FRAME: nothing renders at all (first, as the original run did)
+  state (pass:enabled): ["RenderPass:false", "GTAOPass:false", "OutputPass:false"]
+  NOT A DRAWN FRAME: RenderPass is off, so nothing was drawn and these reads are buffer
+  state, not the tank. This is the family of configuration the false "one frame
+  stale" figure was measured in.
+  Its reads do NOT move here: this session did not reproduce the original figure, even in the configuration that produced it, so that figure's mechanism is still unnamed
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0
+
+only GTAOPass enabled, straight after every pass was off - NOT A DRAWN FRAME: this is the exact configuration the false figure came from
+  state (pass:enabled): ["RenderPass:false", "GTAOPass:true", "OutputPass:false"]
+  NOT A DRAWN FRAME: RenderPass is off, so nothing was drawn and these reads are buffer
+  state, not the tank. This is the family of configuration the false "one frame
+  stale" figure was measured in.
+  Its reads do NOT move here: this session did not reproduce the original figure, even in the configuration that produced it, so that figure's mechanism is still unnamed
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0.0
+
+only OutputPass enabled, straight after every pass was off - NOT A DRAWN FRAME: this is the exact configuration the false figure came from
+  state (pass:enabled): ["RenderPass:false", "GTAOPass:false", "OutputPass:true"]
+  NOT A DRAWN FRAME: RenderPass is off, so nothing was drawn and these reads are buffer
+  state, not the tank. This is the family of configuration the false "one frame
+  stale" figure was measured in.
+  Its reads do NOT move here: this session did not reproduce the original figure, even in the configuration that produced it, so that figure's mechanism is still unnamed
+      read2 vs read1: 0.0 luma mean, 0 px, worst 0.0
+      read3 vs read2: 0.0 luma mean, 0 px, worst 0.0
+      read4 vs read3: 0.0 luma mean, 0 px, worst 0.0
+      read5 vs read4: 0.0 luma mean, 0 px, worst 0.0
+
+verdict, camera nudge: first read is not the frame in NO pipeline (the first read is the frame)
+verdict, sheet hidden: first read is not the frame in NO pipeline (the first read is the frame)
+verdict, at rest: reads that differ at all in NO pipeline (a frozen frame holds bit-identical)
+verdict, right after writing pass.enabled: first read not the frame in NO pipeline (a pass toggle needs no throwaway frame either)
+
+read: the probe law stays `render until two reads agree exactly, and report the residual`, which is
+      what plane_edge_trace.py --cost-ab does - and this record says whether that extra render is
+      worth pricing at all. See hub V-68.
+
+raw json:
+{
+ "pipelines": [
+  {
+   "label": "all passes enabled (the shipped composer, what every probe renders)",
+   "state": [
+    "RenderPass:true",
+    "GTAOPass:true",
+    "OutputPass:true"
+   ],
+   "drawn_frame": true,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "black": false,
+   "changes": [
+    {
+     "change": "camera nudge",
+     "touched": [
+      -16.95,
+      1.3,
+      30
+     ],
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 3.2582,
+      "max_abs": 174.6,
+      "px_changed": 391004
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 3.2582,
+      "max_abs": 174.6,
+      "px_changed": 391004
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the camera nudge change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    },
+    {
+     "change": "sheet hidden",
+     "touched": 1,
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 0.4672,
+      "max_abs": 80.6,
+      "px_changed": 109048
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 0.4672,
+      "max_abs": 80.6,
+      "px_changed": 109048
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the sheet hidden change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    }
+   ],
+   "undo_all_vs_baseline": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "px_changed": 0
+   },
+   "undo_all_note": "agreed on the first pair of reads (nothing discarded)"
+  },
+  {
+   "label": "GTAOPass disabled (still a drawn frame)",
+   "state": [
+    "RenderPass:true",
+    "GTAOPass:false",
+    "OutputPass:true"
+   ],
+   "drawn_frame": true,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "black": false,
+   "changes": [
+    {
+     "change": "camera nudge",
+     "touched": [
+      -16.95,
+      1.3,
+      30
+     ],
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 3.076,
+      "max_abs": 164.5,
+      "px_changed": 379728
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 3.076,
+      "max_abs": 164.5,
+      "px_changed": 379728
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the camera nudge change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    },
+    {
+     "change": "sheet hidden",
+     "touched": 1,
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 0.413,
+      "max_abs": 21.8,
+      "px_changed": 107034
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 0.413,
+      "max_abs": 21.8,
+      "px_changed": 107034
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the sheet hidden change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    }
+   ],
+   "undo_all_vs_baseline": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "px_changed": 0
+   },
+   "undo_all_note": "agreed on the first pair of reads (nothing discarded)"
+  },
+  {
+   "label": "OutputPass disabled (still a drawn frame)",
+   "state": [
+    "RenderPass:true",
+    "GTAOPass:true",
+    "OutputPass:false"
+   ],
+   "drawn_frame": true,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "black": false,
+   "changes": [
+    {
+     "change": "camera nudge",
+     "touched": [
+      -16.95,
+      1.3,
+      30
+     ],
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 1.9348,
+      "max_abs": 131.3,
+      "px_changed": 337062
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 1.9348,
+      "max_abs": 131.3,
+      "px_changed": 337062
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the camera nudge change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    },
+    {
+     "change": "sheet hidden",
+     "touched": 1,
+     "steps_vs_previous": [
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      }
+     ],
+     "first_vs_settled_baseline": {
+      "mean_abs": 0.3747,
+      "max_abs": 34.5,
+      "px_changed": 107210
+     },
+     "last_vs_settled_baseline": {
+      "mean_abs": 0.3747,
+      "max_abs": 34.5,
+      "px_changed": 107210
+     },
+     "undo": {
+      "reads": 2,
+      "threw_a_way": false,
+      "residual": {
+       "mean_abs": 0.0,
+       "max_abs": 0.0,
+       "px_changed": 0
+      },
+      "settled": true,
+      "why": "after undoing the sheet hidden change"
+     },
+     "undo_vs_baseline": {
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "px_changed": 0
+     }
+    }
+   ],
+   "undo_all_vs_baseline": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "px_changed": 0
+   },
+   "undo_all_note": "agreed on the first pair of reads (nothing discarded)"
+  },
+  {
+   "label": "every pass off - NOT A DRAWN FRAME: nothing renders at all (first, as the original run did)",
+   "state": [
+    "RenderPass:false",
+    "GTAOPass:false",
+    "OutputPass:false"
+   ],
+   "drawn_frame": false,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0,
+     "px_changed": 0
+    }
+   ],
+   "black": true,
+   "changes": []
+  },
+  {
+   "label": "only GTAOPass enabled, straight after every pass was off - NOT A DRAWN FRAME: this is the exact configuration the false figure came from",
+   "state": [
+    "RenderPass:false",
+    "GTAOPass:true",
+    "OutputPass:false"
+   ],
+   "drawn_frame": false,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "black": false,
+   "changes": []
+  },
+  {
+   "label": "only OutputPass enabled, straight after every pass was off - NOT A DRAWN FRAME: this is the exact configuration the false figure came from",
+   "state": [
+    "RenderPass:false",
+    "GTAOPass:false",
+    "OutputPass:true"
+   ],
+   "drawn_frame": false,
+   "baseline_settle": 2,
+   "baseline_note": "agreed on the first pair of reads (nothing discarded)",
+   "steps_after_config_write": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "steps_at_rest": [
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    },
+    {
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "px_changed": 0
+    }
+   ],
+   "black": false,
+   "changes": []
+  }
+ ],
+ "final_state": [
+  "RenderPass:true",
+  "GTAOPass:true",
+  "OutputPass:true"
+ ]
+}

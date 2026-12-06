@@ -8682,7 +8682,9 @@ GLB fish. (The dark bands I saw are the species' own markings.)
 
 **The real fault — a scan sea fan that cannot resolve.** New instrument `pilot/pixel_attribution.py` (hide
 one group at a time, measure what the box loses) names the owner: scan fans 380 px of the box at peak 136
-luma, coral kit 760 px, snow 2 px. `tmp/wit_fan_measure.py` then measured why: that fan instance sits 65.0
+luma, coral kit 760 px, snow 2 px. (Annotated 2026-12-06: re-taken into a tracked record, and the same box lost
+ 390 px to the fans at peak 139, 775 px to the coral kit, 1 px to the snow - `pilot/fixtures/
+ fan_speckle_attribution_v1.txt`. The card quotes the tracked re-run; the attribution is unchanged.) `tmp/wit_fan_measure.py` then measured why: that fan instance sits 65.0
 units out and covers **57x56 px while carrying 71,998 triangles — about 22 triangles in every square pixel**
 (two instruments agree: 22.0 from the world-bbox projection, 22.5 from the screen-bbox one). A
 gorgonian is all thin features; below one pixel they rasterise as stipple. No pigment work can fix it, and
@@ -8905,3 +8907,291 @@ No file was edited to measure any of this: the sweep rescales the live page and 
 promoted, wired or deployed, and the television keeps v0.25.47. Logs: `tools/webgl/shots/V68/plane_trace-sweep.log`,
 `plane_trace-tolerance.log`; tracked copies `pilot/fixtures/line_audit_camera_sweep_v1.txt`,
 `line_audit_width_tolerance_v1.txt`.
+
+## 2026-12-06 — The shadow-depth number on the witness list was a month stale; the probe that caught it failed four times first [A]
+
+**Decision.** Re-measure the "shadows ~9.5% depth" line (README, "Fish shadows
+(2026-11-08)"; AGENTS.md witness list) instead of quoting it, and keep it as an open
+verdict rather than fixing the look unasked: hub **V-69**, options A/B/C, with the
+number itself corrected in place in README and AGENTS so nobody quotes the old one by
+accident. Nothing about the light rig was edited.
+
+**What today measures.** Poster camera, the original method (one frozen frame,
+shadow map on against shadow map off): shadows darken **2.62%** of the frame at
+**23.3% mean depth** (p50 24.1, p90 41.9, max 97.3), 100% of the darkening in the
+lower half of the frame. So coverage still matches the 2.3% claim and "landing in the
+sand bands" is true — the depth is what moved. Attribution by toggling only the fish
+casters (bodies untouched): the fish cast **7,320 px at 27.5% mean depth**; the other
+19,530 px are coral and rock, which is why a single fleet-wide shadow number was
+always partly about the reef.
+
+**The geometry half, measured for the first time.** "Geometrically right" had only ever
+been eye testimony. The scene's own light sits 69.0° up, so a shadow travels 0.38 m
+sideways per metre of height; walking each fish down that ray to the sand plane and
+projecting with the camera that rendered the frame, **18 of 18** predicted ground
+shadows land inside a measured patch, median **0.4 px**, p90 0.5, max 0.6. Low-sand
+view: 2 predictions on screen, same 0.4 px. No detached shadows.
+
+**The knob, swept against one reference frame.** 0.85 (shipped) → 23.3%; 0.70 →
+18.9%; 0.55 → 14.7%; **0.40 → 10.8% over 2.42% of the frame**. That last rung is the
+2026 figure, which settles the question of whether the old note was wrong: it was not.
+The depth we have been quoting belongs to a softer light than the one that ships, and
+it drifted while no instrument existed to notice.
+
+**Four instrument faults, each caught by a control before it could speak.** This probe
+was wrong four separate times and would have shipped a false verdict three times
+without the controls:
+- reading the canvas twice returned black (WebGL `preserveDrawingBuffer: false`), which
+  made the wide view look like it had *no shadows at all* (−9.5 pp). The same-setting
+  repeat control screamed; the fix is render-then-read in one task.
+- hiding the fleet to attribute the fish's shadow measured **0 fish-cast pixels** — a
+  method fault, not a result: hiding a fish removes the body, so the two pixel sets are
+  not comparable. Toggling `castShadow` instead leaves every pixel in place.
+- the "deeper than 40%" count subtracted the delta the wrong way and printed 0 while the
+  same run printed a max depth of 97.3%.
+- a scene-only mean I had stubbed at `0.0` would have read as a measurement; the
+  umbras overlap, so that number cannot be derived without a mixing model — it now
+  reports `None`.
+Also: the roll-up line printed literal `%%`, and every percentage I had written into
+the hub card used `%%` when card bodies are not `%`-formatted (they render doubled).
+
+**Witness frames could not be re-shot, so they were not verdict frames.** The reef is
+authored-seed deterministic (`coral.js:27-38`); the fleet is not — `fish.js:204` and
+`:319` draw position, phase and behaviour timers from `Math.random`. Measured: the same
+camera in a later session differed from a saved witness frame by 17.6 luma mean while
+the sky rows agreed to 0.05. `pilot/witness_pass.py` now records the fleet pose with
+every frame (`shots/WIT-<tag>-layout.json`, sha in the manifest) and takes `--replay`,
+which matches by species per index and **refuses** rather than pasting a recorded pose
+onto a different fish. Measured result of the first replay attempt (WIT-A3 layout,
+fresh session): **REFUSED**, species mismatch at index 6 (`want convict, got achilles`).
+That is the guard doing its job, and it also bounds the feature: replay proves a frame
+inside one session, or across sessions that happen to draw the same roster; a
+reliably re-shootable witness frame needs a seeded fleet, which is a page change and is
+filed as such rather than done quietly.
+
+**A number on a sign-off card must exist in the evidence it cites.** A served-page grep
+caught me quoting 0.5 px/3.0 px on the V-69 card after the authoritative run had moved
+to 0.4 px/0.6 px — an editing script had aborted halfway and `--check` cannot see that
+(it scores English, not agreement). So the round grew a throwaway checker
+(`tmp/card_number_audit.py`): strip dates/versions/paths/commands from a card body, then
+require every remaining number to appear in the card's own cited text evidence. V-69
+passes (26 numbers). First sweep of the other open cards: **4 report misses**, of which
+the honest reading is two different things — V-68's sweep numbers live in tracked
+fixtures the card does *not* cite (`line_audit_width_tolerance_v1.txt` etc., a citation
+gap), while V-65's `40,337` appears in **no tracked file at all**, which is the real
+fault and is next on the list. The checker stays a report, not a suite stage: wiring a
+new gate is a human word (V-67 is exactly that question).
+
+**Reversal.** If the human picks B, `shadow.intensity` moves in `water.js` and the
+witness frames are re-shot; if A, README/AGENTS take the measured definition and V-69
+closes. Either way `pilot/shadow_depth_audit.py` stays report-only.
+
+## 2026-12-06 — Pricing the far sheet's edge found a stale-frame fault in my own instrument [A]
+
+**What was asked.** V-68 says a decorative sheet ends inside the off-corner frame and
+nothing enforces it. The card argued "you cannot see it" from a 2026-12-05 line probe
+(0.34 luma against 8.3 luma of frame content) that had never been reproduced by a
+second method, and "the fix is cheap" from a live-page rescale whose numbers lived
+only in a gitignored log. Both claims needed bytes on disk.
+
+**The measurement that works.** `pilot/plane_edge_trace.py --cost-ab` hides that one
+sheet by object uuid, renders again, and subtracts the frame from itself. The
+difference *is* the sheet's contribution and is exactly zero where the sheet does not
+reach, so no threshold decides what counts as an edge. Pixels are split by side using
+the sheet's own four projected corners. Settled result (`pilot/fixtures/far_reef_sheet_cost_v1.txt`,
+corner-left 1280x800, band +/-6 px on a 266 px edge): the sheet **dips** the picture by
+0.283 luma mean (worst 30.65), the step across the edge is **0.273**, and beyond the
+edge it is -0.01, as it must be. Control from the same band with no sheet involved:
+ordinary adjacent columns step p50 0.33, p99 4.1, max 10.44. So the earlier probe and
+this one agree on size and disagree on sign — the card said "lifts", it lowers. The
+correction matters because "a bright seam line" and "a dark one" are different failures,
+and the law that was being broken is the line-free-frame law.
+
+**The instrument fault, found by its own control.** The first `--cost-ab` run printed
+`CONTROLS FAILED` and exit 1: after restoring the sheet, the frame did not come back to
+itself (0.30 luma mean, 0.37 after a rescale). A frozen scene re-rendered four times in
+one task is supposed to be one frame, so a diagnosis run
+(`tmp/diag_frozen_repeat.py`) enabled the composer passes one at a time. With only
+`GTAOPass` enabled: read1 differed from read0 by **0.836 luma over 151,695 px**, and
+read2 was **bit-identical** to read1. Screen-space AO is one frame stale after any scene
+change — the first frame back is still partly computed against the previous frame's
+depth. Every frozen-frame A/B in this repo renders twice already (`shadow_depth_audit.py`
+does it "once to absorb the recompile"), which is why this hid for so long: it is enough
+for a recompile and not enough for AO. **[REFUTED THE SAME DAY — see the correction entry
+below, "The 'one frame stale' law was my probe drawing no scene":** that diagnosis had
+`RenderPass` disabled, so it read no drawn frame at all; re-measured by
+`pilot/frozen_frame_staleness.py` the shipped composer needs no throwaway frame, and the
+0.836 luma figure is not a read of the picture (its bytes are kept marked-refuted at
+`pilot/fixtures/gtao_staleness_claim_origin_v1.txt`; how that number arose is still
+unnamed).]
+
+**What that changed.** `--cost-ab` now renders until two reads agree *exactly*, per read,
+and reports `renders` and the residual for each of its five reads; an unsettled read is
+printed as the instrument's fault, not the tank's, and the run exits 1. Re-run under that
+rule, all five reads settled in 2 renders with residual 0, the restore control is 0.0000,
+and the numbers above are from that run. The unsettled run's figures (-0.273, 5.67, 10.31,
+0.765) are **discarded, not archived** — they are in a gitignored log and are quoted
+nowhere.
+
+**What a fix costs.** Same session, live page, scale restored and checked: rescaling the
+layer to the 140 the file already asks for moves the whole frame by 0.485 luma mean,
+7.85 p99, 36.41 max, over 149,662 of 1,024,000 px (14.6%). That replaces the 0.44/7.6 pair
+the card had carried from the untracked log (same size, now traceable). Quoted figures come
+from one session, so `--cost-ab-frames` was added and the run re-taken: the A/B frames it saved
+(`shots/V68COST-shipped.png`, `shots/V68COST-sheet-off.png`, named in the record) and the panel built
+from exactly those bytes (`pilot/fixtures/sheet_edge_cost_panel_v1.png`, sha-matched) are the settled
+run's, not an earlier session's - so the card's prose and the picture the human clicks cannot drift
+apart again. Only the panel is promoted to `pilot/fixtures/` (466 KB); the full-frame pairs stay in
+the gitignored `shots/`, as with V-69, because three 1280x800 PNGs are not worth the git weight when
+the panel already carries the cropped pair.
+
+**Also filed, same round.** `pilot/bg_sheet_facts.py` reads the layer and its art out of
+the shipping bytes instead of my prose (`pilot/fixtures/far_sheet_facts_v1.txt`): the live
+layer is `water.js:204`, 120 wide x 17.812 high at z -36, opacity 0.12; the layer the law
+was written for is `water.js:207`, switched off, 140 wide at 0.16, and its law sentence is
+`water.js:205` — **one** line below the live call, where the card had said four. The art is
+solid to its side border (right column alpha 201 of 255, full alpha on 73.3% of rows) and
+fades only at the top (100% transparent), so nothing in the painting hides a side edge.
+And `tmp/card_number_audit.py --sweep` now proves card prose against cited fixtures:
+0 open cards quote a number their own evidence does not contain, after V-67 moved from
+"90 by 45" to the measured 89x41 and V-68 cited its records.
+
+**Not done.** No file in `tools/webgl/*.js` edited, nothing promoted, wired, deployed or
+gated. The television keeps v0.25.47. Awaiting the human word on V-64..V-69; V-68 asks
+A widen to 140 and re-witness / B keep the width with the trace as a report-only check /
+C record it.
+
+## 2026-12-06 — V-64's shape figure was the wrong test: it measured area, not overlap [A]
+
+**What was asked.** V-64 is the oldest open verdict in this round, and the number
+auditor (`pilot/card_number_audit.py`, promoted from scratch this session) reported it
+`N/A`: three images cited, no text record, so nothing on disk could be checked against
+its prose. A dead instrument is not a pass, so the lane got the records it needed.
+
+**The ring figures reproduce.** Re-ran the shipping-sheet question with the tool that
+answered it first — `pilot/eye_ring_thicken.py --baked` over the three gitignored
+candidate bakes. Shipped: 2 ring px near the pupil, step -49.6. Unpaid control: 22 px,
++5.3. Flat band: 44. Grown ring: 50. Pupil radius 6 in every row. The panel it wrote came
+back **byte-identical** to the one the card cites (sha256 `01001dbe05c2b8dd...`), so the
+picture a human clicks and the table `pilot/fixtures/v64_baked_ring_rows_v1.txt` describe
+the same bytes.
+
+**The shape figure did not survive.** The card said the body was "about 100 pixels off in
+shape". That number is the *net area* gap of one cell (4,476 candidate vs 4,376 shipped),
+and area is the wrong test for "is this the same fish": two silhouettes can hold the same
+area and not overlap at all. Built `pilot/bake_vs_shipped_cells.py`, which starts with a
+zero control — the shipped sheet against itself, 0 px in all 12 cells, and the run aborts
+if it is not — then compares pixel by pixel. Measured: every one of the twelve frames
+differs, **622 to 905 px** of XOR (mean 769.6) on a ~**4,595** px silhouette, while the
+net area swings **-411 to +100**. Colour: the bake reads **25.1 to 31.3 luma darker**.
+So the real shape gap is six to nine times the figure the card carried, in the same
+direction — the verdict ("same species, different fish") stands, and is now stronger.
+Record: `pilot/fixtures/v64_bake_vs_shipped_v1.txt`. Card, VERIFY entry and APPROVALS row
+74 now quote the XOR, with the old area figure annotated where it was written rather than
+erased.
+
+**Two instrument faults, caught on the way.** (1) Extending the auditor to check each open
+**VERIFY entry** as well as each card immediately found V-66's walk text quoting "380 px,
+peak 136" while the tracked re-run says **390 px, peak 139** — the entry is served nowhere,
+so no page grep could ever have shown it; the entry now matches the tracked record and both
+older statements are annotated as an untracked earlier session. (2) The auditor reported a
+citation gap that did not exist: `4,595.` at the end of a sentence tokenised as `4`, because
+my thousands lookahead `(?![\d.])` rejected the whole group before a full stop. Fixed to
+`(?!\d)(?!\.\d)`. The lesson is the standing one: a checker's regex is a parser, and a
+parser that invents failures teaches people to ignore the checker.
+
+**Sweep state.** `tools/webgl/pilot/card_number_audit.py --sweep`: 6/6 open cards pass,
+0 quote a number their own cited evidence does not contain, 0 could not be checked. Still
+report-only — wiring it into the suite is hub V-67, and that is a human word.
+
+**Not done.** Nothing promoted, gated, wired or deployed; the candidate bakes stay in
+gitignored `tmp/v61/`, the shipped sheet and manifest keep their bytes. The television keeps
+v0.25.47. Awaiting the human word on V-64..V-69.
+
+## 2026-12-06 — The "one frame stale" law was my probe drawing no scene, not the tank being slow [A]
+
+**What this corrects.** Seven places said it, and every one of them was written today: the composer's
+`GTAOPass` is *one frame stale after any scene change*, measured 0.836 luma over 151,695 px
+with the second read bit-identical. It went into the witness list in `AGENTS.md`, the probe
+rules in `tools/webgl/README.md`, a DECISION-LOG entry, a BOARD row, an APPROVALS row, a code comment,
+and the header of a generated evidence record — and it was the stated reason `--cost-ab` renders
+until two reads agree. The
+claim is false, and the probe that killed it is `pilot/frozen_frame_staleness.py`, record
+`pilot/fixtures/frozen_frame_staleness_v1.txt`.
+
+**Why the original run could say it at all.** The diagnosis enabled the composer passes "one
+at a time" by writing a *disable* list — and that list included `RenderPass`. With
+`RenderPass` off the scene is never drawn, so whatever came back was not a frame of the tank.
+It did not look black either (mean luma 53.5), which is why nothing flagged it. That run's own
+bytes are now tracked and marked refuted: `pilot/fixtures/gtao_staleness_claim_origin_v1.txt`.
+**How the 0.836 luma figure actually arose is not known.** This probe re-measured the same
+configuration, straight after every pass had been turned off as the original did, and its
+reads did not move at all (0.0 luma over 0 px) — so the plausible story, that AO alone
+oscillates against an empty colour buffer, is **not reproduced** and is not recorded as the
+cause. What is settled is only the thing the claim asserted about the shipped pipeline: it is
+false.
+
+**What the shipped pipeline does.** One session, `pauseAll(true)`, the off-corner witness
+camera, 1280x800, reading four or five consecutive frames in each state with nothing touched
+between the reads. In every configuration that draws a frame — the shipped composer, it with
+`GTAOPass` off, and it with `OutputPass` off:
+
+- at rest, consecutive reads agree exactly: **0.0 luma mean over 0 px**;
+- immediately after writing `pass.enabled` (a reconfiguration, which is what the old test was
+  doing): **0.0 luma over 0 px**;
+- immediately after hiding the far reef sheet by uuid — the exact change `--cost-ab` makes,
+  touched 1 object — read 2 equals read 1 **exactly (0.0 luma over 0 px)**, and the last read
+  differs from the settled baseline by the same amount as the first: 0.4672 luma over 109,048 px
+  in the recorded run (0.4945 over 119,763 px in an earlier session of the same test, the fleet
+  being re-seeded each visit). That shift is the sheet's own cost, not a settling artifact;
+- undoing a change returns the frame to **0.0 luma over 0 px**, and undoing everything too.
+
+So the first frame after a scene change **is** the frame. A frozen frame needs no discarded
+read.
+
+**What stays, and what does not.** The render-until-two-reads-agree loop stays in `--cost-ab`,
+as a **control**: it is what catches a read taken before the canvas was drawn, which is the
+real fault this repo already met once (a probe that reported "the tank has no shadows" because
+`preserveDrawingBuffer: false` handed it a black frame). It is not a cure for a staleness that
+does not exist, and the settled V-68 record's own settling table says so — every read reports
+"2 renders, residual 0 luma", which is the good case: two reads is the first comparison, so
+nothing was ever discarded in the run whose numbers the card quotes.
+
+**What is NOT explained.** The first `--cost-ab` run's restore control failed twice, at 0.3036
+and 0.3701 luma. That is not AO staleness. The settled re-run's restore controls return 0.0000,
+so the failure does not live in the current code path, and no measurement here names its
+cause. It is recorded as unnamed; the failed run's figures were discarded when it was made and
+stay discarded.
+
+**Instrument faults found on the way, in the new probe itself.** Five, and they are the same
+lesson wearing different hats — a probe may not assert what it has not measured: (1) the first
+version's "all passes on" case actually disabled *every* pass, because the argument is a
+disable list; it read a black frame and was about to be credited as a clean pass; (2) two
+`TypeError`s in configuration lines, caught only at runtime, twice; (3) `settle()` reported
+"settled in 2 renders", which reads like a discarded frame when it means the first pair already
+agreed — `settle_note()` now says how many reads were thrown away; (4) the summary line
+announced the no-`RenderPass` cases as ones "whose reads do move" before measuring them in the
+new order; and (5) worst, the **record file itself** carried a generated sentence asserting
+that such a pipeline "moves between reads", sitting directly above four lines of its own data
+that read 0 px — an invented mechanism, printed into a tracked fixture. All five are fixed by
+deriving the sentence from the numbers beside it; the record that carried the bad wording was
+rebuilt by re-running rather than edited, while the older V-68 fixture — whose run data is the
+bytes the card quotes — was annotated in place and left byte-identical below the header. The
+controls that catch this class are
+the black-read refusal, the undo check, and reading your own record after you generate it.
+
+**Corrected the same round, all seven:** `AGENTS.md` (witness list), `tools/webgl/README.md`
+(probe rules), `docs/DECISION-LOG.md` (inline marker on the claim above plus this entry),
+`docs/APPROVALS.md` row 78, `tools/webgl/coord/BOARD.md` (the row that asserted it, plus a new
+row), and the instruments — `pilot/plane_edge_trace.py`'s `READ_LUMA` comment and its record
+header (6), and the already-served fixture `pilot/fixtures/far_reef_sheet_cost_v1.txt` (7), annotated by hand
+and its run data left byte-identical. The hub was then checked and lightly corrected of
+its own accord: grep of the served `/` and `/verify.html` finds **0** hits for the false claim
+(there is no separate card page; a card renders on the hub home), so no human ever read it
+there — but the V-68 card's phrase "before the probe settled" implied this very cause, so it now
+says the earlier pictures "came from runs that failed their own controls, for a reason this round
+could not name", regenerated and re-proved from the served bytes.
+
+**Not done.** Nothing promoted, gated, wired or deployed; no `tools/webgl/*.js` file touched;
+the television keeps v0.25.47 and the candidate zip v0.25.48 stays undeployed. Awaiting the
+human word on V-64..V-69.

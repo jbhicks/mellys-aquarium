@@ -128,8 +128,14 @@ def _looks_served(tok):
     return False
 
 
-def resolve_evidence(text, cap=6, text_cap=3):
+def resolve_evidence(text, cap=6, text_cap=8):
     """Evidence tokens -> served URLs, images first (they are the verdict frames).
+
+    text_cap was 3 until 2026-12-06, when a card citing five tracked fixtures was found showing three of them with
+    no marker at all - the same silent eviction as below, in the opposite direction. Raised to 6, then to 8 on
+    2026-12-06 (the number of text fixtures V-68 legitimately cites once its cost record was filed), and paired
+    with a
+    `CAPPED` finding in --check, because the check is what makes a cap visible either way.
 
     FIXED 2026-11-30. This took one regex (images + `.py`) and dropped anything else
     with no marker at all, so every WRITTEN digest a card cited - `shots/**/digest.txt`,
@@ -213,6 +219,45 @@ def scan_docs():
 
 
 CURATED = [
+    ("fish-shadow-depth-69",
+      "SHADOWS ARE TWICE AS DARK AS THE NOTES SAY",
+       "One line of the witness list quotes a shadow number. It was measured once, by hand, on 2026-11-08, and "
+       "nothing in the repo could re-measure it. Now something can, and the number has moved.\n\n"
+       "WHAT THE WORDS MEAN.\n"
+       "Shadow map = the dark shape a light throws.\n"
+       "Depth = how much darker that patch is than the sand beside it, in percent.\n"
+       "Intensity = how black a shadow is allowed to go.\n"
+       "Witness = one round of looking at frozen frames.\n\n"
+       "HOW I MEASURED. Freeze the tank, render one frame with the shadow map on, then render that same frame with "
+       "it off, and divide the difference. That is the original method, so both numbers describe the same thing. The "
+       "probe is `pilot/shadow_depth_audit.py`, and it checks its own toggle: two reads that should agree differ by "
+       "0.000 luma, and putting the casters back returns the frame to 0.000.\n\n"
+       "WHAT TODAY MEASURES. Shadows darken 2.62% of the poster frame, against the 2.3% the notes claim, so their "
+       "reach is right. Their depth is not: 23.3% today, against the 9.5% on the list. Two thirds of those dark "
+       "pixels belong to coral and rock rather than fish, and the fish alone give 7,320 px at a mean depth of 27.5%.\n\n"
+       "THE GEOMETRY PASSES, AND PASSES WELL. The light sits 69 degrees up. For each fish I walked a straight line "
+       "down that ray to the sand and projected the landing point with the page's own camera. The expected patch fell "
+       "inside a measured one for 18 of 18 fish, a median of 0.4 px from the nearest shadow pixel and 0.6 px at "
+       "worst. Nothing is detached from its fish. The probe prints its own worst case too, so if a shadow "
+       "ever drifts off, the next log shows it and this card goes stale in public instead of quietly.\n\n"
+       "THE KNOB, SWEPT. Today's intensity is 0.85, the value that 2026 note itself raised. Here is the measured "
+       "ladder, each rung measured against the same shadow-free frame. At 0.85 the mean depth is 23.3%; at 0.70, 18.9%; "
+       "at 0.55, 14.7%; at 0.40, 10.8%, over 2.42% of the picture. That last rung is the 2026 depth again, so "
+       "the old note was honest and the tank drifted underneath it while nobody watched the dial.\n\n"
+       "WHAT I DID NOT DO. No files were edited, and no value stayed changed. The ladder ran in the live page and "
+       "the shipped value went straight back, which the restore control confirms at 0.000 luma. Nothing here is "
+       "promoted, wired or deployed, and the television keeps v0.25.47.\n\n"
+       "HOW TO SEE IT. From the repo root:\n"
+       "`python3 tools/webgl/pilot/shadow_depth_audit.py --views wide,low-sand`\n"
+       "It prints depth, spread, coverage, the fish-versus-reef split and its own control reads, and it writes no "
+       "files. Add `--intensity-curve 0.85,0.7,0.55,0.4` to see the ladder.\n\n"
+       "YOUR CALL: A, keep today's shadows and let me rewrite the claim to the measured numbers, dated and with the "
+       "probe named. B, soften the light toward 0.40, where the depth comes back near 10.8%, and let me re-shoot the "
+       "witness frames. C, record it and move on.",
+       "shots/V69/shadow-depth.png, shots/V69/shadow_audit.log, pilot/fixtures/shadow_depth_audit_v1.txt, "
+       "pilot/fixtures/shadow_geom_v1.txt, pilot/fixtures/shadow_patch_wide_on_v1.png, "
+       "pilot/fixtures/shadow_patch_wide_shadowoff_v1.png, pilot/fixtures/shadow_patch_wide_nofishcast_v1.png",
+       "tools/webgl/pilot/shadow_depth_audit.py, tools/webgl/README.md, AGENTS.md, docs/DECISION-LOG.md"),
     ("far-reef-sheet-edge-68",
      "A FAINT FAR SHEET STILL ENDS INSIDE ONE FRAME",
       "Two rules here are structural, and both rested on somebody having looked. This round built the "
@@ -230,19 +275,23 @@ CURATED = [
       "views plus the studio's own two preset cameras, which sit far closer in. Only that off-corner view "
       "breaks, and no other sheet ends inside any of them. The other slot's saved views carry no recorded "
       "camera, so those could not be traced at all. That is a gap, not a pass.\n\n"
-      "THE RULE IS ALREADY WRITTEN DOWN, AND NOT ENFORCED. Four lines below that call sits a comment about "
+      "THE RULE IS ALREADY WRITTEN DOWN, AND NOT ENFORCED. One line below that call sits a comment about "
       "the other background layer: 140 wide, so its side edges leave the frame, no plane edge inside it. "
       "That is the law, in the file, in someone's words. It was written for the layer that got switched "
       "off, and nothing ever asked the layer that stayed whether it held.\n\n"
-      "WHY YOU DO NOT SEE IT. Measured across that edge, the sheet lifts the picture by 0.34 luma. Another "
-      "column in the same band steps 8.3 luma on its own, with no sheet involved, and my pixel probe misses "
-      "the edge clean: 0 of 1. Invisible, then. It stays invisible only while the sheet stays faint, because "
-      "its art is solid all the way to its border (edge column alpha 201 of 255). A stronger sheet, or a "
-      "closer camera, would show the seam with no other warning.\n\n"
+      "WHY YOU DO NOT SEE IT. So I priced the line. I drew the frame with that sheet and without it, and "
+      "subtracted. The sheet darkens the water behind it rather than lighting it, and the step across its "
+      "edge is 0.273 luma. An ordinary column of this picture steps 0.33 all by itself, with no sheet in it, "
+      "and 4.1 at the 99th percentile. So the edge is softer than sand the eye already accepts, and every "
+      "still looked clean for a month. It stays invisible only while the sheet stays faint, because its art is "
+      "solid all the way to its border (edge column alpha 201 of 255). A stronger sheet, or a closer camera, "
+      "would show the seam with no other warning. Read the last picture below for these figures. The two above "
+      "it came from runs that failed their own controls, for a reason this round could not name, so nothing here "
+      "rests on them. The first of those also calls this dip a lift.\n\n"
       "WHAT A FIX COSTS. Borrowing the number from that comment, I widened this layer to 140 in the live "
       "page and touched no file at all. With it widened, 0 sheet edges end in frame in any of the eight "
-      "cameras I traced. The picture changes by 0.44 luma on average and 7.6 at the 99th percentile, and that "
-      "is the whole cost. The far reef simply sits 17 percent wider.\n\n"
+      "cameras I traced. The whole frame then moves by 0.485 luma on average, and 7.85 at the 99th "
+      "percentile, across 149,662 of its 1,024,000 pixels. The far reef simply sits a sixth wider.\n\n"
       "HOW MUCH IS ENOUGH. So I swept widths and read where the side edge lands, in picture pixels, one fixed "
       "camera. At 120 it sits 50 px inside. At 125, 24 px inside. At 128, 9 px inside. At 130 it lands on the "
       "border, which is not a fix. At 135 it is 24 px outside, and at 140, 49 px outside. The number already "
@@ -254,10 +303,16 @@ CURATED = [
       "`python3 tools/webgl/pilot/plane_edge_trace.py`\n"
       "It prints every sheet the scene holds, and calls each edge ENDS IN FRAME, LEAVES, or OFF-FRAME, for "
       "every recorded camera view. Add --with-presets to trace the studio cameras too, and --widths 120,130,140 "
-      "to sweep the fix without editing anything. It writes no files.\n\n"
+      "to sweep the fix without editing anything. The plain trace writes no files, and the record flag writes "
+      "only the path you name. For the luma figures, add `--cost-ab corner-left --cost-ab-width 140 "
+      "--cost-ab-record tmp/cost.txt --cost-ab-frames TAG`: the same frame drawn with the sheet and without it, "
+      "which is where 0.273 and 0.485 come from.\n\n"
       "YOUR CALL: A, widen that layer from 120 to 140, as the file already asks, and re-shoot the witness "
       "frames. B, keep the width and keep the trace as a report-only check. C, record it and move on.",
       "shots/V68/bg-reef-edge.png, shots/V68/widened-140.png, shots/V68/plane_trace-sweep.log, "
+      "pilot/fixtures/line_audit_scene_trace_v1.txt, pilot/fixtures/line_audit_width_tolerance_v1.txt, "
+      "pilot/fixtures/line_audit_camera_sweep_v1.txt, pilot/fixtures/far_sheet_facts_v1.txt, "
+      "pilot/fixtures/far_reef_sheet_cost_v1.txt, pilot/fixtures/sheet_edge_cost_panel_v1.png, "
       "shots/V68/plane_trace-tolerance.log",
       "tools/webgl/pilot/plane_edge_trace.py, tools/webgl/pilot/frame_line_audit.py, tools/webgl/water.js, "
       "docs/DECISION-LOG.md"),
@@ -288,11 +343,12 @@ CURATED = [
       "the picture comes with the object's name attached. No files are written.\n\n"
       "YOUR CALL: A, give the far fans a lighter model, so the shape survives small. B, move the fans "
       "nearer, where the shape already survives. C, keep it as it is.",
-      "shots/V66/fan_stipple.png, shots/V66/fan_instances.txt, shots/V66/live_density.txt",
+      "shots/V66/fan_stipple.png, shots/V66/fan_instances.txt, shots/V66/live_density.txt, "
+      "pilot/fixtures/fan_speckle_attribution_v1.txt",
       "tools/webgl/pilot/pixel_attribution.py, tools/webgl/pilot/reef_screen_density.py, "
       "tools/webgl/pilot/reef_detail_density.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("fish-face-density-67",
-     "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 90 PIXELS WIDE",
+     "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 89 PIXELS WIDE",
       "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
       "defect you can see. It is a number nobody watches.\n\n"
       "WHAT THE WORDS MEAN.\n"
@@ -304,7 +360,7 @@ CURATED = [
       "in the files, three fish models carry 993,280 faces each, and the scene as a whole is 29,165,580 of "
       "them.\n\n"
       "WHY THAT IS NOT A LOOK FAULT. Excess detail does not look bad, it just sits there and costs, and the "
-      "fish I measured is roughly 90 by 45 pixels on screen. Almost a million faces, with almost nothing to "
+      "densest fish on the page covers 89 by 41 pixels on screen. Almost a million faces, with almost nothing to "
       "describe.\n\n"
       "WHY IT STILL MATTERS. This page is the studio, and the studio is the spec the baked frames come out "
       "of, so a heavy page is a slow studio.\n\n"
@@ -360,7 +416,8 @@ CURATED = [
       "look is visible in the tank that runs today, not only inside a bake probe.\n\n"
       "YOUR CALL: A, paint the skin and film one pale fish. B, wait for the V-64 route answer first. "
       "C, record it and stop.",
-     "shots/V60/route_check.txt, shots/V60/eye_marks.png",
+     "shots/V60/route_check.txt, shots/V60/eye_marks.png, "
+     "pilot/fixtures/roku03_soak_digest_v02547_v1.txt",
      "tools/webgl/pilot/eye_pale_route_check.py, tools/webgl/pilot/eye_pale_bake_loss.py, tools/fish-3d/render_fish.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("ring-or-route-64",
      "AN UNPAINTED RE-BAKE ALREADY HAS THE RING YOUR VERDICT ASKED FOR",
@@ -376,9 +433,10 @@ CURATED = [
       "there already, before any paint.\n\n"
       "THEN WHY HAS THE SHIPPED FISH NO RING. Those bytes are not a bake of this picture. The manifest "
       "calls this fish a flat-render-2d one, and logs it as a pre-emitter bake. Its cutout is "
-      "gitignored too, so no other machine has the file I painted. I compared my two bakes against the "
-      "shipped bytes. Not one cell of the twelve matches. The body is about 100 pixels off in shape, "
-      "and the colour is far darker. Same species, different fish.\n\n"
+      "gitignored too, so no other machine has the file I painted. So I compared all twelve frames of my "
+      "bake with the shipped ones, pixel by pixel. Not one frame agrees. Each fish outline differs by 622 "
+      "to 905 pixels, out of about 4,595. The bake also reads 25 to 31 luma darker. Same species, "
+      "different fish.\n\n"
       "WHAT THAT DOES TO THE CHOICE YOU SIGNED. Choice A cannot be done as written. Painting that "
       "cutout does not thicken a ring in the shipped art, because that art did not come from this "
       "cutout. It swaps the shipped fish for a duller one, and that is an art decision rather than a "
@@ -396,11 +454,13 @@ CURATED = [
       "`.venv/bin/python tools/webgl/pilot/eye_ring_thicken.py --baked "
       "tmp/v61/g0/control/garibaldi_damselfish_r.png`\n"
       "That prints all four rows. The same tool with --selftest proves the paint still lands on the "
-      "figure the verdict quoted.\n\n"
+      "figure the verdict quoted. The shape figures come from the other text record below. That tool "
+      "starts by comparing the shipped sheet with itself, and it must print zero.\n\n"
       "YOUR CALL: A, paint the flat render that ships / B, ship a cutout bake instead / C, record it "
       "and stop.\n",
      "shots/V61/baked_cells.png, shots/V61/thicken_coverage.png, shots/V61/thicken_dilate.png, "
-     "tools/webgl/pilot/eye_ring_thicken.py",
+     "pilot/fixtures/v64_baked_ring_rows_v1.txt, pilot/fixtures/v64_bake_vs_shipped_v1.txt, "
+     "tools/webgl/pilot/eye_ring_thicken.py, tools/webgl/pilot/bake_vs_shipped_cells.py",
      "tools/webgl/pilot/eye_ring_thicken.py, tools/webgl/pilot/eye_ring_source_trace.py, "
      "tools/fish-photo/swim.py, tools/fish-3d/fish_manifest.json, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("build-47-two-bytes-63",
@@ -2088,23 +2148,45 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
+    {"vid": "V-69", "card": "fish-shadow-depth-69", "status": "open",
+     "title": "Shadows are twice as dark as the notes say",
+     "short": "Re-measuring a 2026-11-08 hand number: shadows cover 2.62% of the poster frame, matching the claim, "
+              "but the mean depth is 23.3% against the 9.5% on the witness list. Geometry is fine: 18 of 18 fish "
+              "shadows land within 0.6 px of where the light puts them.",
+     "ask": "WHAT YOU ARE BEING ASKED: whether today's shadow depth is the look you want.\n"
+            "A. Keep it, and I rewrite the claim to the measured numbers, dated, with the probe named.\n"
+            "B. Soften the light. Measured ladder on the same reference: 0.85 ships 23.3%, 0.70 gives 18.9%, 0.55 "
+            "gives 14.7%, and 0.40 gives 10.8% at 2.42% coverage, which is the 2026 depth. That changes the light "
+            "rig, so it waits for your word and then re-shoots the frames.\n"
+            "C. Record it and move on.\n"
+            "WHAT IS AT STAKE: the depth was raised deliberately once, from 0.5 to 0.85, to make shadows visible at "
+            "all. It has drifted again since, silently, along with the sand and the reef under it. The eye on the "
+            "shipped frame does not call it broken; it simply is not the number we have been quoting.\n"
+            "WHAT I DID NOT DO: no file edited, nothing promoted, wired or deployed. The ladder ran in the live "
+            "page and the shipped value was restored, control 0.000 luma.",
+     "stories": ["WITNESS", "LIVING LIGHT", "LAW INSTRUMENTS"],
+     "unblocks": ["a re-runnable shadow-depth check", "an honest shadow number in the witness list"],
+     "created": "2026-12-06"},
     {"vid": "V-68", "card": "far-reef-sheet-edge-68", "status": "open",
      "title": "A faint far sheet still ends inside one frame",
      "short": "I asked the live scene what flat sheets it holds. Three. In the off-corner view the distant "
-              "reef layer's right edge stops inside the picture after 266 px, 50 px deep, and measures 0.34 "
-              "luma, so nothing but the geometry knows. Sweeping widths: 130 only reaches the border, 140 "
-              "clears it by 49 px.",
+              "reef layer's right edge stops inside the picture after 266 px, 50 px deep. Priced against the "
+              "same frame without the sheet, that edge dips 0.273 luma, under the 0.33 an ordinary column "
+              "steps by itself, so nothing but the geometry knows. Sweeping widths: 130 only reaches the "
+              "border, 140 clears it by 49 px.",
      "ask": "WHAT YOU ARE BEING ASKED: whether to close a plane edge you cannot currently see.\n"
             "A. Widen that layer from 120 to 140, the number the file already uses for its other background "
-            "layer, and re-shoot the witness frames. Measured cost: 0.44 luma average, 7.6 at the 99th "
-            "percentile. Measured benefit: the side edge moves from 50 px inside the picture to 49 px "
-            "outside it, and 140 is the swept number with real room - 130 lands on the border.\n"
+            "layer, and re-shoot the witness frames. Measured cost: 0.485 luma average, 7.85 at the 99th "
+            "percentile, over 149,662 of the frame's 1,024,000 pixels. Measured benefit: the side edge moves "
+            "from 50 px inside the picture to 49 px outside it, and 140 is the swept number with real room - "
+            "130 lands on the border.\n"
             "B. Keep the width as it is, and keep the new scene trace as a report-only check that will say "
             "so if the seam ever grows.\n"
             "C. Record it and move on.\n"
             "WHAT IS AT STAKE: the rule is that no decorative plane edge may end inside the frame, because "
-            "the eye always finds the line. Today the line is 0.34 luma and the eye does not find it. It "
-            "would read the moment the sheet gets stronger or the camera gets closer.\n"
+            "the eye always finds the line. Today the line is a dip of 0.273 luma, and an ordinary column of "
+            "the same picture steps 0.33 with no sheet in it, so the eye does not find it. It would read the "
+            "moment the sheet gets stronger or the camera gets closer.\n"
             "WHAT I DID NOT DO: no file edited, nothing promoted, wired or deployed. The widening in the "
             "evidence was done in the live page only.",
      "stories": ["WITNESS", "REEF-05", "LAW INSTRUMENTS"],
@@ -2120,14 +2202,14 @@ VERIFY = [
             "B. Move the fans nearer, where the shape already survives. Placement only, no new art.\n"
             "C. Keep as it is. At TV size the fan is a speck, and the panel shows the honest crop.\n"
             "WHAT IS AT STAKE: measured 2026-12-05, the fan at 65.0 units covers 57x56 px with 71,998 "
-            "faces, about 22 faces per pixel. Hiding the scan fans changes 380 px of the suspect box, "
-            "peak 136 luma. Hiding all 420 snow motes changed 1 px, so the snow is cleared.\n"
+            "faces, about 22 faces per pixel. Hiding the scan fans changes 390 px of the suspect box, "
+            "peak 139 luma. Hiding all 420 snow motes changed 1 px, so the snow is cleared.\n"
             "WHAT I DID NOT DO: no art, placement, manifest, gate or shipped byte was touched.",
      "stories": ["WITNESS", "REEF-03", "fan_med"],
      "unblocks": ["a speckle-free poster frame", "whether the reef scans need a lighter far level at all"],
      "created": "2026-12-05"},
     {"vid": "V-67", "card": "fish-face-density-67", "status": "open",
-     "title": "The tank draws a near-million-face fish at 90 pixels wide",
+     "title": "The tank draws a near-million-face fish at 89 pixels wide",
      "short": "No check counts how thick the art is per pixel. The live page now does: the densest fish "
               "runs 402 faces per square pixel, and three fish models hold 993,280 faces each.",
      "ask": "WHAT YOU ARE BEING ASKED: whether the density census becomes a suite stage.\n"
@@ -2174,9 +2256,10 @@ VERIFY = [
             "changes too, so it is your word and not mine.\n"
             "C. Stop here, and let the measurement stand as the record. The shipped eye stays as it is.\n"
             "WHAT IS AT STAKE: V-61 choice A assumes the keyed cutout is the shipped sheet's source. It "
-            "is not. Measured 2026-12-05, an unpainted bake of that cutout matches no cell of the twelve "
-            "shipped ones. Its silhouette is about 100 opaque pixels off, and it reads far darker at both "
-            "grade settings. So the signed instruction would replace the shipped fish, not heal its eye.\n"
+            "is not. Measured again 2026-12-06, an unpainted bake of that cutout agrees with the shipped "
+            "sheet in none of its twelve frames. Each frame's silhouette differs by 622 to 905 pixels out "
+            "of about 4,595, and the bake reads 25 to 31 luma darker. So the signed instruction would "
+            "replace the shipped fish, not heal its eye.\n"
             "WHAT I DID NOT DO: nothing promoted, no shipped byte touched, no gate changed. I stopped at "
             "two bake attempts, per the correction-loop cap, instead of hunting for the argument that "
             "reproduces the shipped fish.",
@@ -3078,6 +3161,9 @@ def curated_entries():
             "id": eid, "pinned": True, "status": status, "vid": vid,
             "badge": badge, "title": title, "ask": ask,
             "evidence": resolve_evidence(text, cap=8), "src": src,
+            # every text file the card NAMES, counted before resolve_evidence trims the list: --check compares the two
+            # so a citation the human is never given cannot pass as a citation that exists
+            "cited_text": TEXT_EVIDENCE.findall(text),
         })
     entries.sort(key=lambda e: 0 if e["status"] == "open" else 1)
     return entries
@@ -3326,6 +3412,13 @@ def check(entries, leftovers=()):
         if not has_img:
             bad += 1
             print(f"NO IMAGE   {e['id']}: {e['title'][:70]}")
+        shown_text = [u for u, good in e["evidence"] if good and u not in
+                      {x for x in e["evidence"] if x[0].lower().rsplit(".", 1)[-1] in
+                       {"png", "jpg", "jpeg", "gif", "webp"}}]
+        if len(e.get("cited_text") or []) > len(shown_text):
+            bad += 1
+            print("CAPPED     %s: cites %d text file(s), the page shows %d - a citation nobody can open is not "
+                  "evidence" % (e["id"], len(e["cited_text"]), len(shown_text)))
     for e in leftovers:  # prose pending-line without a registry home (guard law)
         bad += 1
         print(f"LEFTOVER   {e['src']}: {e['title'][:70]}")

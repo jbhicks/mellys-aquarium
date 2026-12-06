@@ -1,0 +1,63 @@
+=== wide  (1280x800)  4 lights, 1 shadow casters, intensity 0.85, VSM radius 4, map [2048, 2048]
+  shadows cover  2.62% of the picture at mean depth 23.3% (p50 24.1, p90 41.9, max 97.3)
+  controls: same-setting repeat 0.000 luma (want ~0), toggle moved 0.615 luma, restore-back 0.000
+  location: 100.0% of the darkening is in the lower half of the frame (sand bands)
+  attribution (fish casters toggled, 18 meshes, bodies untouched): fish-cast shadow 7320 px at mean depth 27.5% (p90 37.2, max 40.5); the rest, 19530 px, is coral and rock
+  control: casters restored, frame matches the first read to 0.000 luma; 2945 shadow px are deeper than 40% (crevice cores, not sand dapple)
+  intensity curve (same shadow-free reference): 0.85 -> mean 23.3% / cover 2.62%, 0.70 -> mean 18.9% / cover 2.58%, 0.55 -> mean 14.7% / cover 2.52%, 0.40 -> mean 10.8% / cover 2.42%
+  control: intensity restored, frame matches the first read to 0.000 luma
+  geometry: sun [2, 14, 5] -> [0, 0, 0]; light-from unit (0.133, 0.933, 0.333), 69.0 deg above the horizon, so a shadow runs 0.38 m sideways per m of height
+  geometry: 18 fish, 18 predicted on screen, 0 off screen, 0 with NO measured shadow within 60 px
+           distance from prediction to the nearest measured fish-shadow px: median 0.4, p90 0.5, max 0.6 (shadows are elongated by the low sun, so the median is the number that answers 'geometrically right')
+           fish  0 yellow                 height  10.7 m  predicted ( 421, 633)  nearest measured px   0.2  709 px within 25
+           fish  1 yellow                 height   9.9 m  predicted ( 301, 657)  nearest measured px   0.3  683 px within 25
+           fish  2 yellow                 height  10.6 m  predicted ( 297, 652)  nearest measured px   0.4  700 px within 25
+           fish  3 yellow                 height  10.2 m  predicted ( 436, 634)  nearest measured px   0.2  701 px within 25
+           fish  4 yellow                 height  11.9 m  predicted ( 313, 652)  nearest measured px   0.4  701 px within 25
+           fish  5 yellow                 height  10.3 m  predicted ( 338, 650)  nearest measured px   0.3  671 px within 25
+           fish  6 convict                height  12.2 m  predicted ( 633, 601)  nearest measured px   0.4  298 px within 25
+           fish  7 convict                height  12.8 m  predicted ( 648, 600)  nearest measured px   0.6  280 px within 25
+           fish  8 convict                height  12.6 m  predicted ( 589, 590)  nearest measured px   0.5  243 px within 25
+           fish  9 convict                height  10.6 m  predicted ( 679, 601)  nearest measured px   0.5  228 px within 25
+           fish 10 achilles               height  12.9 m  predicted ( 694, 633)  nearest measured px   0.2  333 px within 25
+           fish 11 humuhumu               height   6.1 m  predicted (1055, 580)  nearest measured px   0.4  107 px within 25
+           fish 12 humuhumu               height   6.3 m  predicted ( 952, 582)  nearest measured px   0.2  192 px within 25
+           fish 13 parrot                 height   6.2 m  predicted ( 219, 644)  nearest measured px   0.5  344 px within 25
+           fish 14 parrot                 height   5.1 m  predicted (  87, 663)  nearest measured px   0.4  338 px within 25
+           fish 15 moorish                height   9.8 m  predicted ( 420, 646)  nearest measured px   0.5  675 px within 25
+           fish 16 raccoon                height  10.3 m  predicted ( 628, 652)  nearest measured px   0.3  551 px within 25
+           fish 17 raccoon                height   9.5 m  predicted ( 629, 633)  nearest measured px   0.5  599 px within 25
+=== low-sand  (1280x800)  4 lights, 1 shadow casters, intensity 0.85, VSM radius 4, map [2048, 2048]
+  shadows cover  2.02% of the picture at mean depth 25.8% (p50 20.8, p90 52.2, max 100.0)
+  controls: same-setting repeat 0.000 luma (want ~0), toggle moved 0.503 luma, restore-back 0.000
+  location: 100.0% of the darkening is in the lower half of the frame (sand bands)
+  attribution (fish casters toggled, 18 meshes, bodies untouched): fish-cast shadow 2116 px at mean depth 35.6% (p90 51.4, max 52.4); the rest, 18620 px, is coral and rock
+  control: casters restored, frame matches the first read to 0.000 luma; 6325 shadow px are deeper than 40% (crevice cores, not sand dapple)
+  intensity curve (same shadow-free reference): 0.85 -> mean 25.8% / cover 2.02%, 0.70 -> mean 20.9% / cover 1.98%, 0.55 -> mean 16.3% / cover 1.92%, 0.40 -> mean 12.0% / cover 1.83%
+  control: intensity restored, frame matches the first read to 0.000 luma
+  geometry: sun [2, 14, 5] -> [0, 0, 0]; light-from unit (0.133, 0.933, 0.333), 69.0 deg above the horizon, so a shadow runs 0.38 m sideways per m of height
+  geometry: 18 fish, 2 predicted on screen, 16 off screen, 0 with NO measured shadow within 60 px
+           distance from prediction to the nearest measured fish-shadow px: median 0.4, p90 0.4, max 0.4 (shadows are elongated by the low sun, so the median is the number that answers 'geometrically right')
+           fish  0 yellow                 height  10.7 m  predicted ( 230, 891)  nearest measured px    none  - px within 25
+           fish  1 yellow                 height   9.9 m  predicted ( -40, 959)  nearest measured px    none  - px within 25
+           fish  2 yellow                 height  10.6 m  predicted ( -37, 944)  nearest measured px    none  - px within 25
+           fish  3 yellow                 height  10.2 m  predicted ( 256, 893)  nearest measured px    none  - px within 25
+           fish  4 yellow                 height  11.9 m  predicted (  -5, 944)  nearest measured px    none  - px within 25
+           fish  5 yellow                 height  10.3 m  predicted (  45, 940)  nearest measured px    none  - px within 25
+           fish  6 convict                height  12.2 m  predicted ( 628, 810)  nearest measured px    none  - px within 25
+           fish  7 convict                height  12.8 m  predicted ( 654, 806)  nearest measured px    none  - px within 25
+           fish  8 convict                height  12.6 m  predicted ( 555, 783)  nearest measured px   0.3  433 px within 25
+           fish  9 convict                height  10.6 m  predicted ( 707, 809)  nearest measured px    none  - px within 25
+           fish 10 achilles               height  12.9 m  predicted ( 741, 888)  nearest measured px    none  - px within 25
+           fish 11 humuhumu               height   6.1 m  predicted (1314, 762)  nearest measured px    none  - px within 25
+           fish 12 humuhumu               height   6.3 m  predicted (1150, 766)  nearest measured px   0.4  445 px within 25
+           fish 13 parrot                 height   6.2 m  predicted (-172, 920)  nearest measured px    none  - px within 25
+           fish 14 parrot                 height   5.1 m  predicted (-491, 979)  nearest measured px    none  - px within 25
+           fish 15 moorish                height   9.8 m  predicted ( 214, 927)  nearest measured px    none  - px within 25
+           fish 16 raccoon                height  10.3 m  predicted ( 616, 946)  nearest measured px    none  - px within 25
+           fish 17 raccoon                height   9.5 m  predicted ( 620, 890)  nearest measured px    none  - px within 25
+
+SHADOW-AUDIT ROLL-UP (the 2026-11-08 claim was: ~9.5% mean depth, 26% max, 2.3% of the screen)
+  wide         mean 23.3%  max 97.3%  cover  2.62%  (+13.8 pp against the claim)
+  low-sand     mean 25.8%  max 100.0%  cover  2.02%  (+16.3 pp against the claim)
+geometry record written to pilot/fixtures/shadow_geom_v1.txt

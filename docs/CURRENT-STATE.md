@@ -3,7 +3,54 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-06 evidence round (three hand numbers re-measured; one new claim refuted by its own probe)
+
+**Six verdicts are open and all six are waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69**
+(`tools/verify_data.py` → 6 open; hub `http://192.168.1.49:8094/verify.html`). Nothing was promoted, wired, gated or
+deployed this round. The television keeps **v0.25.47**; the candidate zip is **v0.25.48** and is not deployed — proven
+from the served page, which reads `On TV: v0.25.47` / `Candidate zip: v0.25.48 … not the build on the TV`.
+
+**What the round was.** The witness list and the open cards carried several numbers that had been measured once, by
+hand, in a session that left no bytes behind. This round rebuilt the measuring. Three of them moved:
+
+- **V-69 (shadows).** The `~9.5% depth` claim is stale: re-measured, shadows cover 2.62% of the poster frame at 23.3%
+  mean depth; 0.40 intensity reproduces the 2026 figure. Geometry, never measured before: 18 of 18 predicted ground
+  shadows land inside a measured patch, median 0.4 px (`pilot/shadow_depth_audit.py`).
+- **V-68 (the far reef sheet).** Priced by subtracting a frame from itself: the sheet **dips** the picture 0.283 luma
+  mean over 1,619 px, step across its edge 0.273, and an ordinary column of the same band steps 0.33 median / 4.1 p99 —
+  which is why every still looked clean. Record `pilot/fixtures/far_reef_sheet_cost_v1.txt`, panel
+  `pilot/fixtures/sheet_edge_cost_panel_v1.png`, both from the one settled run.
+- **V-64 (the garibaldi ring).** The card's "about 100 pixels off in shape" was the wrong test — it was a *net area*
+  gap of one frame. The shape number is a per-frame XOR: **622 to 905 px** of a ~4,595 px outline in every one of the
+  twelve frames, bake 25.1–31.3 luma darker (`pilot/bake_vs_shipped_cells.py`, zero control 0 px). Verdict unchanged and
+  stronger.
+
+**One claim this round made, and this round also killed.** The note that "the composer's `GTAOPass` is one frame stale
+after any scene change" (0.836 luma over 151,695 px) went into `AGENTS.md`, `tools/webgl/README.md`, the decision log
+and a BOARD row. It is **false**: `pilot/frozen_frame_staleness.py` shows that every configuration which actually draws
+a frame reads bit-identical at rest, right after a pass toggle, and right after hiding or restoring that sheet (0.0
+luma over 0 px), and the undo returns the frame exactly. The old figure had been taken with `RenderPass` off, i.e. with
+no frame drawn. The render-until-two-reads-agree loop stays in `--cost-ab` as a **control** (it catches a black read),
+not a cure; the cause of the first failed run's restore residual is **unnamed**. Corrected the same day in all six
+places, and the served hub never carried the claim (grep of `/`, `/verify.html` and the card page: 0 hits).
+
+**Instruments added, all report-only** (wiring any of them into the suite is hub V-67, a human word):
+`pilot/shadow_depth_audit.py`, `pilot/bg_sheet_facts.py`, `pilot/bake_vs_shipped_cells.py`,
+`pilot/frozen_frame_staleness.py`, and `pilot/card_number_audit.py` — the last one sweeps every open card *and* every
+open VERIFY entry against its own cited text records, refuses to print a pass when a card cites only images, and
+carries a `--selftest` with planted fakes. Current state: sweep clean (0 unsupported numbers, 0 N/A), selftest PASS.
+
+**Checkers.** `check_all --full` PASS (60 pass, 0 fail, 0 n/a); `review_page --check` PASS (96 cards, prose-guard 0
+uncovered). Records live in `tools/webgl/pilot/fixtures/` (tracked); full-frame A/B PNGs stay in gitignored `shots/`.
+
+**First commands on a new machine:** `curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.49:8094/` (hub),
+`timeout 300 .venv/bin/python tools/review_page.py --check`, `timeout 300 .venv/bin/python
+tools/webgl/pilot/card_number_audit.py --sweep`, then `docs/APPROVALS.md` rows 74–78 for the six open asks.
+
 ## Status snapshot — 2026-12-05 queue walk (every open verdict answered; two suite stages wired; two art lanes opened)
+
+> Superseded 2026-12-06: `verify_data.py` now reports **six** open items (V-64..V-69), not zero — the three art lanes and
+> three measurement verdicts opened after this snapshot. Kept as history.
 
 **No verdict is owed the human today: `tools/verify_data.py` reports zero open items.** Seven questions were walked and all
 seven were answered. **V-63 = A, executed:** `manifest build_version 47 -> 48`, nothing deployed, so the hub strip now reads

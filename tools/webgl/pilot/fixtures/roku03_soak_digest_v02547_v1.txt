@@ -1,0 +1,14 @@
+# roku03 soak digest - the bytes the V-65 memory figures are quoted from
+# source log: tmp/logs/roku03-soak-v0.25.47-20261204a.log (device-side soak of the deployed v0.25.47, untracked raw log)
+# regenerate: .venv/bin/python tools/sim/roku03_soak_digest.py tmp/logs/roku03-soak-v0.25.47-20261204a.log
+# recorded 2026-12-06 so the KiB numbers on hub V-65 have tracked bytes behind them (AGENTS.md measured-numbers law).
+
+=== ROKU-03 soak digest (# PROVENANCE 202 .. 2026-12-06 06:16) ===
+connectivity: 1432 LIVE stats, 4 REPLAY, 324 gaps/disconnects
+device uptime span: t=174957..260964 s (86007 s)
+fps min/med/max: 29.0 / 34.349999999999994 / 58.8
+phases: {'night': 730, 'dawn': 120, 'day': 497, 'sunset': 65, 'dusk': 24}   memLevel: {'normal': 1436}
+availKiB floor: 455600   all decoded art (artTotalKiB) max: 48148   GC delta: 300
+fish art (the retire trigger): fishArtKiB max 40337 of 40960 KiB, margin 623 KiB (negative = over); build peak max 41189
+evictions: 0 events across 0 distinct species
+error lines: 0

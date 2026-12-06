@@ -73,7 +73,9 @@ correct sign on every turn; fins that flutter independently of the tail
 (membrane motion is part of "alive"); fish that graze coral and get pushed
 aside by the reef; schools of 1-6 that refill the tank below 10 fish;
 shadows landing in sand bands at ~9.5% average luminance depth
-(`shadow.intensity 0.85`).
+(`shadow.intensity 0.85`). Annotated 2026-12-06: that depth has been re-measured and
+has moved — today the same A/B gives 2.62% of the poster frame at 23.3% mean depth,
+because the tank drifted under the number (`pilot/shadow_depth_audit.py`, hub V-69).
 
 **Pitfalls.** Do not add plane edges to the frame — extra edges/geometry
 create bright seam lines (the additive-blend shaft-line bug this warned about
@@ -81,6 +83,39 @@ was fixed: light is painted into surfaces now, human verdict "line gone").
 If you touch reef geometry or shaders, re-run the shadow A/B
 (`shots/shadows_check.png` vs `shadows_off.png`) and scan the sand for
 bright lines before committing.
+
+Measured 2026-12-06, so the law has a number attached: the one decorative sheet
+that ends inside a frame (`bg_reef.png`, 120 wide at `water.js:204`, 50 px inside
+the off-corner view) is worth **0.273 luma** of step across its edge — it *dips*
+the picture rather than lifting it — while an ordinary column of the same band
+steps 0.33 at the median and 4.1 at the 99th percentile. That is why every still
+looked clean. `pilot/plane_edge_trace.py --cost-ab` re-measures it (add
+`--cost-ab-frames TAG` to save the A/B frames the panel is built from, so the
+picture and the numbers come from one session), and `pilot/bg_sheet_facts.py`
+re-reads the layer and its art from the shipping bytes
+(`pilot/fixtures/far_reef_sheet_cost_v1.txt`, `far_sheet_facts_v1.txt`,
+`sheet_edge_cost_panel_v1.png`; hub V-68).
+
+**A frozen frame is read only after two reads agree — as a control, not because the
+composer is slow to catch up.** An earlier version of this note claimed the composer's
+`GTAOPass` is one frame stale after any scene change. Measured 2026-12-06 with a probe
+built to test exactly that (`pilot/frozen_frame_staleness.py`, record
+`pilot/fixtures/frozen_frame_staleness_v1.txt`) it is **not**: in the shipped composer,
+with `GTAOPass` off, and with `OutputPass` off, consecutive reads of a paused scene
+agree exactly (0.0 luma over 0 px) at rest, right after toggling a pass, and right
+after hiding or restoring the far reef sheet — the first frame back *is* the frame, and
+the undo returns the original to 0.0. The figure that seemed to prove staleness (0.836
+luma over 151,695 px, second read identical) had been measured with `RenderPass`
+disabled, so no scene was drawn and the read was leftover buffer state. Its own bytes are kept, marked refuted, at
+`pilot/fixtures/gtao_staleness_claim_origin_v1.txt`; re-measured in that same
+configuration this session it did not move at all, so how that number arose is
+**unnamed** — what is settled is only that it was never a read of a drawn frame.
+
+So probes still render and read until two reads agree exactly, and report the residual:
+that is what catches a read taken before the canvas was drawn (black, and black agrees
+with black). `--cost-ab` does it, and a run whose reads never settle exits 1 with its
+numbers unquoted. In the settled V-68 record every read reports "2 renders, residual 0",
+i.e. the first pair already agreed — nothing discarded.
 
 ## The fleet
 
@@ -210,6 +245,22 @@ screen) but averaged only 4.5% luminance depth - invisible. The culprit was
 doubles to 9.5% (max 26%) while the VSM radius 4 keeps the edges wet and
 soft. `tools/webgl/shots/shadows_check.png` vs `shadows_off.png` are that
 exact A/B, pixel-diffable.
+
+**Re-measured 2026-12-06 (hub V-69).** The method above was run once, by hand, and
+nothing could re-run it, so the 9.5% was quoted for a month as if it were current.
+`pilot/shadow_depth_audit.py` now does the same A/B on demand and reports its own
+controls (two identical reads 0.000 luma apart; casters restored to 0.000 luma).
+Measured today, poster camera: shadows darken 2.62% of the frame — the 2.3% claim
+holds — at **23.3% mean depth** (p50 24.1, p90 41.9, max 97.3), and 100% of the
+darkening sits in the lower half, so "landing in the sand bands" also holds. The fish
+themselves cast 7,320 of those pixels at 27.5% mean depth; the other 19,530 px are
+reef and rock. The geometry claim is measured for the first time: with the sun 69.0°
+up, all 18 predicted ground shadows land inside a measured patch, median 0.4 px from
+the nearest shadow pixel, worst 0.6 px. Sweeping the knob against the same reference
+frame reproduces history: 0.85 → 23.3%, 0.70 → 18.9%, 0.55 → 14.7%, **0.40 → 10.8%
+over 2.42% of the frame** — i.e. the 2026 note was honest, and the depth we have been
+quoting belongs to an older, softer light. Whether 23.3% is the look we want is the
+open question (V-69); the probe is report-only and convicts nothing about art.
 
 **Light shafts move into the water (2026-11-08).** Joshua spotted what the
 probes kept missing: "a perfectly horizontal line from the background."

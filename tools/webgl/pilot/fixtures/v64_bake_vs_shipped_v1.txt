@@ -1,0 +1,45 @@
+garibaldi_damselfish - the shipped sheet against 3 candidate bake(s), cell by cell
+
+command: /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/bake_vs_shipped_cells.py --species garibaldi_damselfish --bake control=tmp/v61/g0/control/garibaldi_damselfish_r.png --bake coverage=tmp/v61/g0/coverage/garibaldi_damselfish_r.png --bake dilate=tmp/v61/g0/dilate/garibaldi_damselfish_r.png --record tools/webgl/pilot/fixtures/v64_bake_vs_shipped_v1.txt
+date:    2026-12-06
+made by: tools/webgl/pilot/bake_vs_shipped_cells.py
+method:  both sheets are 12-frame swim sheets of one species at one cell size. Per cell:
+         silhouette = alpha > 40. mismatch = a pixel-by-pixel XOR of the two silhouettes, so a bump either
+         way counts and equal-and-opposite errors cannot pay each other off. colour = mean luma of pixels
+         inside the candidate silhouette, minus the same figure on the shipped cell.
+
+why area is not shape: the two sheets are similar in bulk (net area runs -411 to +100 px), yet they disagree over
+622 to 905 px of that silhouette. Any card text about shape must quote the XOR, not the area.
+
+control: shipped sheet against itself, same code, same masks: mismatch [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] px in the 12 cells
+         - a metric that cannot measure zero may not report a difference,
+
+shipped: images/fish/garibaldi_damselfish_r.png, opaque px per cell: [4376, 4396, 4501, 4592, 4687, 4777, 4799, 4791, 4737, 4613, 4477, 4394]
+         mean 4,595 opaque px per cell
+
+control (tmp/v61/g0/control/garibaldi_damselfish_r.png)
+  opaque px per cell: [4476, 4486, 4458, 4424, 4380, 4377, 4388, 4415, 4417, 4425, 4435, 4452]
+  net area, candidate minus shipped, per cell: [100, 90, -43, -168, -307, -400, -411, -376, -320, -188, -42, 58]  (-411 to +100 px)
+  silhouette mismatch, 12 cells: [878, 854, 905, 896, 815, 724, 709, 622, 642, 658, 696, 836]
+  min 622, mean 769.6, max 905 px of a ~4,595 px silhouette; every one of the 12 cells differs
+  mean luma inside the silhouette, candidate minus shipped, per cell: [-28.9, -29.9, -31.3, -31.3, -30.5, -29.8, -28.6, -26.6, -26.0, -25.6, -26.1, -26.9]
+  so the bake reads darker by 25.6 to 31.3 luma across the 12 cells
+
+coverage (tmp/v61/g0/coverage/garibaldi_damselfish_r.png)
+  opaque px per cell: [4476, 4486, 4458, 4424, 4380, 4377, 4388, 4415, 4417, 4425, 4435, 4452]
+  net area, candidate minus shipped, per cell: [100, 90, -43, -168, -307, -400, -411, -376, -320, -188, -42, 58]  (-411 to +100 px)
+  silhouette mismatch, 12 cells: [878, 854, 905, 896, 815, 724, 709, 622, 642, 658, 696, 836]
+  min 622, mean 769.6, max 905 px of a ~4,595 px silhouette; every one of the 12 cells differs
+  mean luma inside the silhouette, candidate minus shipped, per cell: [-28.5, -29.5, -30.8, -30.9, -30.0, -29.3, -28.2, -26.1, -25.5, -25.1, -25.6, -26.4]
+  so the bake reads darker by 25.1 to 30.9 luma across the 12 cells
+
+dilate (tmp/v61/g0/dilate/garibaldi_damselfish_r.png)
+  opaque px per cell: [4476, 4486, 4458, 4424, 4380, 4377, 4388, 4415, 4417, 4425, 4435, 4452]
+  net area, candidate minus shipped, per cell: [100, 90, -43, -168, -307, -400, -411, -376, -320, -188, -42, 58]  (-411 to +100 px)
+  silhouette mismatch, 12 cells: [878, 854, 905, 896, 815, 724, 709, 622, 642, 658, 696, 836]
+  min 622, mean 769.6, max 905 px of a ~4,595 px silhouette; every one of the 12 cells differs
+  mean luma inside the silhouette, candidate minus shipped, per cell: [-28.4, -29.4, -30.7, -30.8, -29.9, -29.2, -28.1, -26.0, -25.4, -25.1, -25.5, -26.4]
+  so the bake reads darker by 25.1 to 30.8 luma across the 12 cells
+
+read: the shipped sheet matches none of these bakes at any cell - which is the finding the hub card is
+      about. The numbers a card may quote are the ones on this page.

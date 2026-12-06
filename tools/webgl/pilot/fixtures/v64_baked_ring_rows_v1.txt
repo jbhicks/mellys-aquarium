@@ -1,0 +1,65 @@
+V-64 ring measurement, re-run from the bytes the card cites (hub V-64, eye_ring_thicken.py --baked)
+
+command: /home/josh/mellys-aquarium/.venv/bin/python tools/webgl/pilot/eye_ring_thicken.py --baked tmp/v61/g0/control/garibaldi_damselfish_r.png tmp/v61/g0/coverage/garibaldi_damselfish_r.png tmp/v61/g0/dilate/garibaldi_damselfish_r.png
+date:    2026-12-06
+why:     hub V-64 quoted these figures with only images cited (the sweep reported N/A, which is not a pass).
+         This is the same tool on the same files, re-run; the panel it writes came back byte-identical
+         (sha256 01001dbe05c2b8dd...), so the cited picture and this record describe the same bytes.
+note:    the three candidate bakes live in the gitignored tmp/v61/ - they are candidates, never promoted.
+         The shipped sheet is images/fish/garibaldi_damselfish_r.png, which is the tracked side of the
+         comparison, and cell 0 of its 12-frame swim sheet is what gets measured.
+
+row                                    ring px near pupil   ring px in head   ring px anywhere   ring step
+  the SHIPPED sheet                             2              6               15      -49.6
+  UNPAINTED cutout, baked here (the control)       22             99              407       +5.3
+  the signed flat-band paint                   44            121              429       +6.5
+  the fish's own ring, grown 10 px             50            127              435       +6.7
+
+pupil radius used by the stage yardstick: 6 px in every row
+raw json (the bytes this table was formatted from):
+
+  {
+    "species": "garibaldi_damselfish",
+    "sheets": [
+      {
+        "sheet": "the SHIPPED sheet",
+        "file": "images/fish/garibaldi_damselfish_r.png",
+        "species": "garibaldi_damselfish",
+        "ring_px_near_pupil": 2,
+        "ring_px_in_head": 6,
+        "ring_px_anywhere": 15,
+        "pupil_r": 6,
+        "ring_step": -49.6
+      },
+      {
+        "sheet": "UNPAINTED cutout, baked here (the control)",
+        "file": "tmp/v61/g0/control/garibaldi_damselfish_r.png",
+        "species": "garibaldi_damselfish",
+        "ring_px_near_pupil": 22,
+        "ring_px_in_head": 99,
+        "ring_px_anywhere": 407,
+        "pupil_r": 6,
+        "ring_step": 5.3
+      },
+      {
+        "sheet": "the signed flat-band paint",
+        "file": "tmp/v61/g0/coverage/garibaldi_damselfish_r.png",
+        "species": "garibaldi_damselfish",
+        "ring_px_near_pupil": 44,
+        "ring_px_in_head": 121,
+        "ring_px_anywhere": 429,
+        "pupil_r": 6,
+        "ring_step": 6.5
+      },
+      {
+        "sheet": "the fish's own ring, grown 10 px",
+        "file": "tmp/v61/g0/dilate/garibaldi_damselfish_r.png",
+        "species": "garibaldi_damselfish",
+        "ring_px_near_pupil": 50,
+        "ring_px_in_head": 127,
+        "ring_px_anywhere": 435,
+        "pupil_r": 6,
+        "ring_step": 6.7
+      }
+    ]
+  }

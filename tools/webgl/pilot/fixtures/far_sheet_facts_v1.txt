@@ -1,0 +1,27 @@
+far reef sheet - the layer and its art, read from the shipping bytes (no browser involved)
+
+command: tools/webgl/pilot/bg_sheet_facts.py --record tools/webgl/pilot/fixtures/far_sheet_facts_v1.txt
+date:    2026-12-06
+source:  tools/webgl/water.js (the layer call, with its line number) and images/scenery/bg_reef.png (its art)
+made by: pilot/bg_sheet_facts.py, report-only; it exists because hub V-68 quoted these figures as prose
+         with no machine output behind them (AGENTS.md measured-numbers law).
+
+THE LAYER, as the page builds it today:
+  water.js:204  bgLayer('/images/scenery/bg_reef.png', 120 wide x 17.812 high (source expression 120 * (95 / 640)), at x 0.0 y -5.4 z -36.0, opacity 0.12)
+  water.js:207  NOT DRAWN (commented out): '/images/scenery/mid_reef.png', 140 wide, opacity 0.16
+      water.js:205  the words left above it: // 140 wide: the plane's side edges must leave the frame (no plane edge inside it)
+      water.js:206  the words left above it: // A/B: the ghost-tube art reads worse than no layer; kept off pending new source art.
+  distance: the live layer is water.js:204 and the sentence above is water.js:205, i.e. 1 line(s) below it
+
+THE ART's own transparency (1280 x 330 px, alpha channel present):
+  left border column:   mean 208.0 of 255, max 255, full alpha on 76.1% of its rows
+  right border column:  mean 201.0 of 255, max 255, full alpha on 73.3% of its rows
+  top border row:       mean 0.0 of 255 (full alpha on 0.0% of its columns)
+  bottom border row:    mean 178.0 of 255 (full alpha on 0.0% of its columns)
+  interior:             mean 255.0, min 254, max 255
+
+WHAT THAT MEANS FOR THE EDGE. The art fades at the TOP of the image, not at its sides: 100.0% of the top row is
+transparent while the side borders keep full alpha for most of their height (right: 73.3% of rows).
+So a side edge of this layer is NOT hidden by its own painting: if the geometry ends inside the frame, the
+picture has to be asked directly (pilot/plane_edge_trace.py), and the only thing keeping the seam invisible is
+the layer's opacity, which is 0.12 today.

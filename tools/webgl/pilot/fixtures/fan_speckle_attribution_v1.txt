@@ -1,0 +1,39 @@
+# marine-snow attribution - the bytes behind hub V-66's "hiding all 420 snow motes moved one pixel of that box"
+# recorded 2026-12-06 so the sentence has machine output behind it (AGENTS.md measured-numbers law; before this the
+# figure lived only in prose).
+#
+# box:      478,468,548,522 in the poster frame - the speckled patch on the far sea fan
+# view:     camera [0, 2.6, 48], buffer [1280, 800] (the studio poster camera, from the witness manifest)
+# command:  python3 tools/webgl/pilot/pixel_attribution.py --box 478,468,548,522 --tag ATTRP
+#           (hide one object group at a time, re-render through the live composer, count pixels the box loses)
+# the count: window.__particles.snow.geometry.attributes.position.count = 420, measured live in the page, which is the
+#           same 420 authored in tools/webgl/particles.js:65 (const SNOW = 420)
+# note:     hidden=1 for snow because the whole drift is ONE Points object; hiding it removes all 420 motes at once.
+# frames:   tools/webgl/shots/ATTRP-<group>.png (gitignored working shots; regenerate with the command above)
+
+=== pixel attribution inside box [478, 468, 548, 522] (hide-one-group-at-a-time, frozen scene) ===
+group             hidden   box_px>8     box_%  box_mean  box_max  frame_px
+corals_kit           696        775      20.5      5.95      139     93815
+rocks                104        515      13.6      4.27       55     27747
+scan_rock             52        515      13.6      4.27       55     27747
+scan_fan_coral        28        390      10.3      3.35      139      1670
+snow                   1          1       0.0      0.01       37       233
+backdrop               1          0       0.0      0.00        0    252353
+bubbles                1          0       0.0      0.00        0       154
+fish                  18          0       0.0      0.00        0     74991
+reefFans              19          0       0.0      0.00        0      2311
+scan_hard_coral        5          0       0.0      0.00        0      1416
+
+BASE frame: tools/webgl/shots/ATTRP-base.png
+
+# read (each number computed here from the table above, none retyped):
+  box area          = (548-478) x (522-468) = 3780 px
+  snow              = 1 of those 3780 px, reported 0.0% of the box; frame-wide 233 px; box_max 37 luma
+  corals_kit        = 775 px (20.5% of the box); frame-wide 93815 px
+  rocks = scan_rock = 515 px (13.6% of the box)
+  so the speckle inside that patch belongs to the reef objects, not to the drift: the whole marine-snow field -
+  all 420 motes, one Points object (hidden=1 removes them together) - accounts for 1 px, one mote crossing an
+  edge, against 775 px for the coral kit. That is the measurement behind 'the snow is not making the fan look
+  speckled', and it points at the fan's own surface, which is what hub V-66 asks about.
+# control: the same run moves 775 px (coral kit) and 515 px (rocks) of the box, so the toggle demonstrably works.
+#   A dead toggle would read 0 for every group and the snow line would look exactly like a pass.

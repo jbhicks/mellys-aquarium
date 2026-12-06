@@ -1,0 +1,51 @@
+far reef sheet - what its edge costs the picture, in luma
+
+command: tools/webgl/pilot/plane_edge_trace.py --cost-ab corner-left --cost-ab-width 140 --cost-ab-frames V68COST --cost-ab-record tools/webgl/pilot/fixtures/far_reef_sheet_cost_v1.txt
+date:    2026-12-06
+method:  one frozen session, one camera. Render the frame with the sheet drawn, then with that one sheet
+         hidden by object uuid, and take the difference: it is the sheet's own contribution, exactly 0
+         where the sheet does not reach, so no threshold decides what counts. Pixels are grouped by side of
+         the projected edge, using the sheet's own four projected corners. Render-then-read in one task
+         (the studio canvas is preserveDrawingBuffer: false, so a second read comes back black).
+         Made by pilot/plane_edge_trace.py --cost-ab. It edits no file; visibility and scale are restored.
+
+view corner-left, frame 1280x800, camera [-17, 1.3, 30]
+sheet: '(unnamed)', {"width":120,"height":17.8125,"widthSegments":1,"heightSegments":1}, opacity 0.12, transparent True, world position [0, -5.4, -36], plane ffffff
+edge:  ENDS IN FRAME, 1226,616 -> 1228,351, 266 px long, 50 px inside the picture
+
+AT THE EDGE (band +/-6 px around it)
+  under the sheet: 1,619 px, the sheet moves the picture by -0.283 luma mean (negative = it darkens it), worst 30.65 luma
+  beyond the edge: 1,619 px, -0.01 luma (open sand the sheet does not reach: this is the half that must read 0)
+  step across the edge: -0.273 luma - this is the line the law is about
+
+CONTROL, SAME BAND, NO SHEET INVOLVED
+  rows 351..616, 1280 columns: ordinary adjacent columns of this picture step p50 0.33, p99 4.1, max 10.44 luma
+  so the question is not whether an edge exists (the trace says it does) but whether the picture gives the
+  eye anything to catch it with at today's opacity. Compare the two numbers above.
+
+HOW EACH FRAME WAS SETTLED (header corrected by hand 2026-12-06; the run data below is untouched)
+  The header of this record used to read "the composer's AO pass is one frame stale after a change". That claim is
+  false and was re-measured the same day: `pilot/frozen_frame_staleness.py` (record
+  `pilot/fixtures/frozen_frame_staleness_v1.txt`) finds that with any pipeline that draws a frame, consecutive reads of
+  a paused scene agree EXACTLY - at rest, right after a composer pass toggle, and right after hiding or restoring this
+  same sheet - and the undo returns the frame to 0.0 luma. The settling loop below is kept as a control (it catches a
+  black read), not as a cure. "2 renders" is the good case: two reads is the first comparison, so nothing was
+  discarded, and residual 0 says so. The cause of the first cost-ab run's restore residual (0.3036 and 0.3701 luma)
+  is not measured, so it is named nowhere; that run's figures are quoted nowhere either. A future --cost-ab --record
+  writes the corrected header from the tool itself.
+  shipped: 2 renders, residual 0 luma; sheet hidden: 2 renders, residual 0 luma; sheet restored: 2 renders, residual 0 luma; widened: 2 renders, residual 0 luma; width restored: 2 renders, residual 0 luma
+
+CONTROLS ON THE INSTRUMENT
+  hiding the sheet moved the whole frame by 0.606 luma mean (a dead toggle reads 0.000)
+  restoring it returned the frame to 0.0 luma of the first read
+  objects touched by the uuid lookup: 1 (want 1)
+
+WHAT-IF: THE SAME LAYER 140 WIDE (live page only, no file edited; the 120 scale is restored and checked)
+  whole-frame difference against the shipped frame: mean 0.485 luma, p50 0.0, p99 7.85, max 36.41
+  pixels that moved at all: 149,662 of 1,024,000 (14.6% of the frame)
+  control: rescaled back to 120, the frame matches the shipped read to 0.0 luma
+
+FRAMES SAVED FROM THIS RUN (the evidence panel is built from these bytes):
+  shipped: webgl/shots/V68COST-shipped.png; sheet hidden: webgl/shots/V68COST-sheet-off.png; widened: webgl/shots/V68COST-widened-140.png
+frames: rerun the command above for the same numbers; this file is the numbers, the
+hub card is the argument, and both come from the same instrument.

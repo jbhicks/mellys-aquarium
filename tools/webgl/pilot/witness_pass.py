@@ -25,6 +25,7 @@ Usage:
 """
 import argparse
 import json
+import hashlib
 import os
 import sys
 
@@ -71,6 +72,62 @@ def page_state():
 """
 
 
+def layout_js():
+    """JavaScript: the fleet's visible identity - who is where, facing how, at what tail phase.
+
+    The reef is authored-seed deterministic (coral.js:27-38 documents why that needed fixing), but the fish are not:
+    fish.js:204 and :319 draw uPhase, spdPh, wobPh and the behaviour timers from Math.random, so every session swims a
+    different tank. Measured 2026-12-05: the same camera in a later session differed from a saved witness frame by
+    17.6 luma mean while the sky rows agreed to 0.05 - so the frames a human was asked to sign were one-sight-only,
+    and my own fish-contour anchors in pilot/fixtures/ cannot be re-found by anyone. Recording the pose is what makes
+    a frame citable twice.
+    """
+    return """
+() => (window.__fleet || []).map((f, i) => ({
+  i: i,
+  id: (f.spec && f.spec.id) || '?',
+  pos: f.mesh.position.toArray().map(v => Math.round(v * 1e4) / 1e4),
+  rot: [f.mesh.rotation.x, f.mesh.rotation.y, f.mesh.rotation.z].map(v => Math.round(v * 1e4) / 1e4),
+  scale: f.mesh.scale.toArray().map(v => Math.round(v * 1e4) / 1e4),
+  phase: Math.round((f.uniforms.uPhase.value || 0) * 1e4) / 1e4,
+}))
+"""
+
+
+def apply_layout_js():
+    """JavaScript: put a recorded fleet back exactly where it was, or refuse."""
+    return """
+(rows) => {
+  const fleet = window.__fleet || [];
+  const mismatch = [];
+  rows.forEach(r => {
+    const f = fleet[r.i];
+    const got = f && f.spec && f.spec.id;
+    if (got !== r.id) mismatch.push({ i: r.i, want: r.id, got: got || '(absent)' });
+  });
+  if (fleet.length !== rows.length)
+    mismatch.push({ i: 'count', want: rows.length, got: fleet.length });
+  if (mismatch.length) return { ok: false, mismatch: mismatch, applied: 0 };
+  // matching by SPECIES at each index, not by index alone: the roster is random per session, so a silent
+  // index-paste would paint a recorded pose onto a different fish and yield a frame that LOOKS reproduced. That is
+  // the exact failure this rig keeps being built to catch, so it aborts instead.
+  rows.forEach(r => {
+    const f = fleet[r.i];
+    if (f.pos && f.pos.fromArray) f.pos.fromArray(r.pos);
+    f.mesh.position.fromArray(r.pos);
+    f.mesh.rotation.set(r.rot[0], r.rot[1], r.rot[2]);
+    f.mesh.scale.fromArray(r.scale);
+    f.phase = r.phase;
+    if (f.uniforms && f.uniforms.uPhase) f.uniforms.uPhase.value = r.phase;
+    f.mesh.updateMatrixWorld(true);
+  });
+  window.pauseAll(true);
+  window.__composer.render();
+  return { ok: true, mismatch: [], applied: rows.length };
+}
+"""
+
+
 def view_js():
     """Move the page's camera and re-render through the live composer (no re-light, no art change)."""
     return """
@@ -112,7 +169,9 @@ async (url) => {
 """
 
 
-def capture(url, tag, size):
+def capture(url, tag, size, replay=None):
+    """Shoot the six views. replay=None means "whatever tank this session swam"; a layout list means "put THAT
+    tank back and shoot it", which is the only way a witness frame can be checked by a second pair of eyes."""
     os.makedirs(SHOTS, exist_ok=True)
     out = []
     with sync_playwright() as pw:
@@ -125,6 +184,16 @@ def capture(url, tag, size):
         pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180_000)
         pg.wait_for_timeout(10_000)                       # textures and reef settle
         st = pg.evaluate(page_state())
+        replay_report = {"requested": bool(replay), "ok": True, "applied": "fresh session", "mismatch": []}
+        if replay:
+            replay_report = pg.evaluate(apply_layout_js(), replay)
+            replay_report["requested"] = True
+            if not replay_report.get("ok"):
+                browser.close()
+                capture.replay_report = replay_report
+                return []
+        layout = pg.evaluate(layout_js())
+        layout_sha = hashlib.sha256(json.dumps(layout, sort_keys=True).encode()).hexdigest()[:12]
         for name, pos, look, why in VIEWS:
             shot = "WIT-%s-%s" % (tag, name)
             pg.set_viewport_size({"width": size[0], "height": size[1]})
@@ -139,9 +208,15 @@ def capture(url, tag, size):
             row = {"shot": os.path.relpath(path, os.path.dirname(HERE)), "view": name, "why": why,
                    "size": list(size), **st, **facts,
                    # after the spread on purpose: the camera is measured per view (see page_state note)
-                   "camera_pos": cam["pos"], "camera_quat": cam["quat"], "camera_look_at": look}
+                   "camera_pos": cam["pos"], "camera_quat": cam["quat"], "camera_look_at": look,
+                   # the pose this frame actually shows, hashed: a frame is citable only if a later run can
+                   # prove it is looking at the same tank (layout_js docstring has the measured reason)
+                   "layout_sha": layout_sha, "replayed": bool(replay)}
             out.append(row)
         browser.close()
+    capture.layout = layout
+    capture.layout_sha = layout_sha
+    capture.replay_report = replay_report
     return out
 
 
@@ -150,13 +225,32 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8091/tools/webgl/")
     ap.add_argument("--tag", default="A")
     ap.add_argument("--size", default="1280,800", help="capture size, W,H; tv-16x9 always uses 16:9")
+    ap.add_argument("--replay", default=None, metavar="LAYOUT.json",
+                    help="re-apply a recorded fleet layout (from shots/WIT-*-layout.json) before shooting, so the "
+                         "frames are the same tank as the ones already cited. Refuses, and changes no file, if this "
+                         "session's roster differs from the recorded one.")
     a = ap.parse_args()
     w, h = [int(x) for x in a.size.split(",")]
-    rows = capture(a.url, a.tag, (w, h))
+    replay = None
+    if a.replay:
+        replay = json.load(open(a.replay, encoding="utf8"))
+    rows = capture(a.url, a.tag, (w, h), replay=replay)
+    rep = getattr(capture, "replay_report", {})
+    if not rows:
+        print("REPLAY REFUSED: this session's fleet is not the recorded one, so the frames would be a lie. "
+              "Differences: %s" % json.dumps(rep.get("mismatch", []))[:600], file=sys.stderr)
+        print("A re-shoot is only a re-shoot when the roster matches; the page picks its schools with Math.random "
+              "(fish.js:204, :319), so try again or shoot a fresh tag.", file=sys.stderr)
+        return 2
     print(json.dumps(rows, indent=1))
     bad = [r for r in rows if not r.get("saved") or r.get("flat")]
     with open(os.path.join(SHOTS, "WIT-%s-manifest.json" % a.tag), "w", encoding="utf8") as f:
         json.dump(rows, f, indent=1)
+    with open(os.path.join(SHOTS, "WIT-%s-layout.json" % a.tag), "w", encoding="utf8") as f:
+        json.dump(capture.layout, f, indent=1)
+    print("fleet layout %s: %d fish written to WIT-%s-layout.json (replay: %s)"
+          % (capture.layout_sha, len(capture.layout), a.tag,
+             "applied" if rep.get("requested") and rep.get("ok") else "not requested"))
     print("WITNESS-PASS %s (%d frames, %d blank or missing) -> %s"
           % ("OK" if not bad else "FAIL", len(rows), len(bad), os.path.relpath(SHOTS, HERE)))
     return 1 if bad else 0

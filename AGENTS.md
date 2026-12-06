@@ -46,7 +46,9 @@ The revndk arc stays closed (clean-room only).
 - Fog colour equals the backdrop's `uMid`/`uLow` so far sand dissolves without
   a horizon seam; painted light tapers to zero at the seabed line.
 - Verdicts come from the rig: freeze (`pauseAll`) + A/B renders + pixel-depth
-  probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled).
+  probes (e.g. shadows measured 4.5% → 9.5% luminance when doubled — that 9.5%
+  is the canonical *example* of a number that went stale; re-measured 2026-12-06
+  it is 23.3% depth over 2.62% of the frame, see `pilot/shadow_depth_audit.py`).
   Screenshots for the human via `grab()` → shot server. **Verdict frames always
   reach the human as a clickable link on the review hub**
   (`http://<host>:8094/`, runbook §6) — never a bare path.
@@ -105,12 +107,39 @@ The revndk arc stays closed (clean-room only).
 - Witness list ("alive"): membrane/fin flutter, banked turns on `v·omega`
   (~31° cap), shadows ~9.5% depth, line-free frame, caustics/wet-specular audit
   (re-runnable probe `pilot/caustics_audit.js`, BOARD row "living light") — all ✅.
+  Annotated 2026-12-06: "shadows ~9.5% depth" is now measured too, and it is stale —
+  re-running the same A/B gives 2.62% of the poster frame at 23.3% mean depth (fish
+  contribute 7,320 px at 27.5%, the rest is reef and rock); 0.40 intensity reproduces
+  the 2026 figure (10.8% over 2.42%), so the tank drifted and nothing was watching the
+  dial. Geometry, never previously measured: 18 of 18 predicted ground shadows land
+  inside a measured patch, median 0.4 px (`pilot/shadow_depth_audit.py`, hub V-69).
   Annotated 2026-12-05: "line-free frame" is now *measured*, not just looked at, and
   the measurement found one latent break — the far reef layer's side edge ends 50 px
   inside the off-corner view (`pilot/plane_edge_trace.py`, hub V-68). It reads 0.34
   luma, so the eye is not wrong; the law was being broken silently in geometry while
-  every still looked clean. The horizon half of the law measures clear: smoothed
-  full-width row profiles step at most 1.87 luma per row. Both audits are report-only.
+  every still looked clean. Annotated 2026-12-06: that figure is now measured a second,
+  independent way — hide the sheet, subtract the frame from itself — and it *dips* the
+  picture 0.283 luma (step across the edge 0.273) while an ordinary column of the same
+  band steps 0.33 at the median and 4.1 at the 99th percentile
+  (`pilot/fixtures/far_reef_sheet_cost_v1.txt`; its A/B frames and the panel
+  `sheet_edge_cost_panel_v1.png` come from that same settled run). The horizon half of the law measures
+  clear: smoothed full-width row profiles step at most 1.87 luma per row. Both audits
+  are report-only. Instrument law learned doing it, **and corrected the same day**:
+  the first note here said the composer's `GTAOPass` is one frame stale after any
+  scene change. It is not — `pilot/frozen_frame_staleness.py` re-measured it
+  (`pilot/fixtures/frozen_frame_staleness_v1.txt`): with any pipeline that draws a
+  frame, consecutive reads of a paused scene agree exactly (0.0 luma over 0 px) at
+  rest, right after a pass toggle, and right after hiding or restoring that sheet,
+  and the undo returns the frame to 0.0. The old 0.836-luma / 151,695-px figure had
+  been taken with `RenderPass` disabled, which draws no frame at all, so it was never
+  a read of the picture (`pilot/fixtures/gtao_staleness_claim_origin_v1.txt` keeps
+  those bytes, marked); re-measured in that same configuration it did not appear, so
+  its mechanism is unnamed. Keep render-until-two-reads-agree in a frozen-frame A/B
+  as a **control**, not a cure: it is what catches a black read, and the settled V-68
+  run reports "2 renders, residual 0" everywhere — nothing to settle. The cause of
+  that first failed run's restore residual (0.3036 / 0.3701 luma) is unnamed, and its
+  numbers stay unquoted. A probe that reconfigures the composer is a different thing
+  from a probe that changes the scene: say which one you measured.
 
 ## Orchestrator / sub-agent protocol
 

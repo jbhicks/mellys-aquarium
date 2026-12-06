@@ -1,0 +1,66 @@
+shadow geometry record - does each fish shadow land where the scene's own light says it must?
+
+command: tools/webgl/pilot/shadow_depth_audit.py --views wide,low-sand --intensity-curve 0.85,0.7,0.55,0.4 --geometry --geometry-record tools/webgl/pilot/fixtures/shadow_geom_v1.txt --keep-frames
+date:    2026-12-06
+method:  for every fish, walk a ray from its world position along the shadow-casting light down to the
+         sand plane, project that point with the camera that rendered the frame, then look for the
+         nearest pixel the fish themselves darken (the frame with fish casting, against the frame with
+         fish casting turned off: same session, same bodies, only the casters differ).
+         Made by pilot/shadow_depth_audit.py, which is report-only: it convicts nothing about art.
+
+=== view wide  frame 1280x800  camera [0.0, 2.6, 48.0]
+  all shadows: cover 2.62% of the frame, mean depth 23.3%, max 97.3%
+  fish-cast only: 7320 px at mean depth 27.5%, max 40.5%
+  controls: repeat 0.000 luma, toggle moved 0.615 luma, casters restored 0.0000 luma
+  sun: [2, 14, 5] -> [0, 0, 0]; unit light-from vector (0.1333, 0.9333, 0.3333); sand at y = -8
+  measured fish-shadow pixels: 7185
+  predictions: 18 on screen, 0 off frame, 0 with no measured shadow within 60 px
+  prediction to nearest measured shadow px: median 0.4, p90 0.5, max 0.6
+  i    species                 height_m  predicted_px  dist_px px_within_25px
+  0    yellow                      10.7     (422,634)      0.2 709
+  1    yellow                       9.9     (301,657)      0.3 683
+  2    yellow                      10.6     (297,652)      0.4 700
+  3    yellow                      10.2     (436,635)      0.2 701
+  4    yellow                      11.9     (314,652)      0.4 701
+  5    yellow                      10.3     (338,651)      0.3 671
+  6    convict                     12.2     (633,602)      0.4 298
+  7    convict                     12.8     (649,601)      0.6 280
+  8    convict                     12.6     (589,590)      0.5 243
+  9    convict                     10.6     (679,602)      0.5 228
+  10   achilles                    12.9     (694,633)      0.2 333
+  11   humuhumu                     6.1    (1055,580)      0.4 107
+  12   humuhumu                     6.3     (953,582)      0.2 192
+  13   parrot                       6.2     (220,644)      0.5 344
+  14   parrot                       5.1      (87,663)      0.4 338
+  15   moorish                      9.8     (421,646)      0.5 675
+  16   raccoon                     10.3     (628,653)      0.3 551
+  17   raccoon                      9.5     (630,634)      0.5 599
+
+=== view low-sand  frame 1280x800  camera [0.0, 0.35, 26.0]
+  all shadows: cover 2.02% of the frame, mean depth 25.8%, max 100.0%
+  fish-cast only: 2116 px at mean depth 35.6%, max 52.4%
+  controls: repeat 0.000 luma, toggle moved 0.503 luma, casters restored 0.0000 luma
+  sun: [2, 14, 5] -> [0, 0, 0]; unit light-from vector (0.1333, 0.9333, 0.3333); sand at y = -8
+  measured fish-shadow pixels: 2069
+  predictions: 2 on screen, 16 off frame, 0 with no measured shadow within 60 px
+  prediction to nearest measured shadow px: median 0.4, p90 0.4, max 0.4
+  i    species                 height_m  predicted_px  dist_px px_within_25px
+  0    yellow                      10.7     (231,891)     none -
+  1    yellow                       9.9     (-40,960)     none -
+  2    yellow                      10.6     (-38,944)     none -
+  3    yellow                      10.2     (257,893)     none -
+  4    yellow                      11.9      (-6,944)     none -
+  5    yellow                      10.3      (45,940)     none -
+  6    convict                     12.2     (629,810)     none -
+  7    convict                     12.8     (655,807)     none -
+  8    convict                     12.6     (556,784)      0.3 433
+  9    convict                     10.6     (707,809)     none -
+  10   achilles                    12.9     (741,889)     none -
+  11   humuhumu                     6.1    (1314,763)     none -
+  12   humuhumu                     6.3    (1150,766)      0.4 445
+  13   parrot                       6.2    (-172,921)     none -
+  14   parrot                       5.1    (-492,980)     none -
+  15   moorish                      9.8     (214,927)     none -
+  16   raccoon                     10.3     (617,946)     none -
+  17   raccoon                      9.5     (620,891)     none -
+
