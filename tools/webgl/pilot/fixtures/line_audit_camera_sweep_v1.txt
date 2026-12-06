@@ -1,0 +1,42 @@
+width 120    8 view(s) traced, 1 with a sheet edge inside the frame (corner-left)
+width 130    8 view(s) traced, 0 with a sheet edge inside the frame
+width 140    8 view(s) traced, 0 with a sheet edge inside the frame
+width 150    8 view(s) traced, 0 with a sheet edge inside the frame
+
+MARGIN TABLE (world width of the far sheet -> how far its nearest edge sits from each picture, px; negative = outside = safe, positive = inside = the fault)
+
+width    view           in-frame  margin    note
+120      wide           0                +0 <-- SHIPPED
+120      low-sand       0                +0 <-- SHIPPED
+120      corner-left    1               +50 <-- SHIPPED
+120      surface        0                +0 <-- SHIPPED
+120      reef-wall      0                +0 <-- SHIPPED
+120      tv-16x9        0                +0 <-- SHIPPED
+120      preset-bake    0                +0 <-- SHIPPED
+120      preset-studio  0                +0 <-- SHIPPED
+130      wide           0                +0 
+130      low-sand       0                +0 
+130      corner-left    0                +0 
+130      surface        0                +0 
+130      reef-wall      0                +0 
+130      tv-16x9        0                +0 
+130      preset-bake    0                +0 
+130      preset-studio  0                +0 
+140      wide           0                +0 
+140      low-sand       0                +0 
+140      corner-left    0                +0 
+140      surface        0                +0 
+140      reef-wall      0                +0 
+140      tv-16x9        0                +0 
+140      preset-bake    0                +0 
+140      preset-studio  0                +0 
+150      wide           0                +0 
+150      low-sand       0                +0 
+150      corner-left    0                +0 
+150      surface        0                +0 
+150      reef-wall      0                +0 
+150      tv-16x9        0                +0 
+150      preset-bake    0                +0 
+150      preset-studio  0                +0 
+
+SWEEP ROLL-UP: 120 wide -> 1 view(s) with a sheet edge inside the picture; 130 wide -> 0 view(s) with a sheet edge inside the picture; 140 wide -> 0 view(s) with a sheet edge inside the picture; 150 wide -> 0 view(s) with a sheet edge inside the picture

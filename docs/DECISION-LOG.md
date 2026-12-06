@@ -8868,3 +8868,40 @@ sharpness percentiles: witness frames give 559–768 candidates past the 4x thre
 34.9–78.9x. A count without its distribution is the thing that fooled this probe on its first run, so the
 distribution now ships with the count. Both audits stay report-only; nothing was edited, promoted, wired or deployed,
 and the television keeps v0.25.47. `check_all: PASS (60 pass, 0 fail, 0 n/a)` at 16:51 with this round's scripts in.
+
+## 2026-12-05 — Width sweep: how far the fix has to be, and two metrics that lied first (V-68 refined) [A]
+
+V-68 as filed said "widen to 140 and the edge leaves the frame", which is true but not decision-grade: it is the
+number a comment mentions, not a measured requirement. So `plane_edge_trace.py` grew signed margins and a width sweep,
+and now answers *how much is enough*.
+
+**Coverage first.** The trace only ever acquitted cameras that a manifest recorded. Beyond the six witness views the
+studio has two of its own: the single-fish bake camera at (0, 0.3, 5) (`main.js:487`) and the preview at (0, 2.2, 11)
+(`main.js:490`), both far closer to the tank, so they see the far sheet at a much wider angle. Traced at the shipped
+width and at 130/140/150: **neither preset ever puts a sheet edge inside the picture** — the fault is specific to the
+off-corner camera. Also measured, and it stays a gap: the WIT-A manifest carries no `camera_pos` at all, so that
+slot's six views cannot be traced; the script now prints that as a coverage gap rather than letting a silent skip
+look like an acquittal.
+
+**The tolerance run, one fixed camera, side edge in picture px:** 120 (shipped) → **+50 px inside**; 125 → +24; 128
+→ +9; 130 → **0, sitting on the border**; 135 → 24 px outside; 140 → **49 px outside**. So 130 is not a fix, it is a
+knife edge, and the file's own 140 is the first width in the sweep with real room. That is the number V-68 offers.
+
+**Two metrics of mine that lied, both caught before shipping.** The first margin column asked "how far is the
+sheet's nearest edge from the picture" — but this layer is cropped top and bottom in every view, so the answer is 0
+almost everywhere and the table printed +0 down every row: an instrument that reports success for everything. The
+replacement then took the minimum over *outside* edges only, which at 130 printed 2043 px of "clearance" for a sheet
+whose side edge was on the border, because the far left edge was the only one left in the set. Both are now one
+signed column tracking **the same physical side edge** across widths (identified by its corners spanning the source
+image's height), so 120 → 140 is comparable rather than four unrelated numbers.
+
+**Process fault worth naming:** clearing the stalled sweep, `pkill -f "plane_edge_trace.py --widths"` matched the
+shell that ran it and SIGTERM'd my own command instead — the same self-match class as the `pgrep` liveness trap
+already on the record here. The sweep now announces itself before the browser starts and prints each width as it
+lands, so "no output" stops being a reason to kill live work; on a software rasteriser one 8-camera width pass really
+does take minutes.
+
+No file was edited to measure any of this: the sweep rescales the live page and reloads between widths. Nothing is
+promoted, wired or deployed, and the television keeps v0.25.47. Logs: `tools/webgl/shots/V68/plane_trace-sweep.log`,
+`plane_trace-tolerance.log`; tracked copies `pilot/fixtures/line_audit_camera_sweep_v1.txt`,
+`line_audit_width_tolerance_v1.txt`.

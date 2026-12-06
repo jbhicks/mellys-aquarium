@@ -105,6 +105,12 @@ The revndk arc stays closed (clean-room only).
 - Witness list ("alive"): membrane/fin flutter, banked turns on `v·omega`
   (~31° cap), shadows ~9.5% depth, line-free frame, caustics/wet-specular audit
   (re-runnable probe `pilot/caustics_audit.js`, BOARD row "living light") — all ✅.
+  Annotated 2026-12-05: "line-free frame" is now *measured*, not just looked at, and
+  the measurement found one latent break — the far reef layer's side edge ends 50 px
+  inside the off-corner view (`pilot/plane_edge_trace.py`, hub V-68). It reads 0.34
+  luma, so the eye is not wrong; the law was being broken silently in geometry while
+  every still looked clean. The horizon half of the law measures clear: smoothed
+  full-width row profiles step at most 1.87 luma per row. Both audits are report-only.
 
 ## Orchestrator / sub-agent protocol
 

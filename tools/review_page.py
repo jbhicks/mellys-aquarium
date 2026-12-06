@@ -226,8 +226,10 @@ CURATED = [
       "painted backdrop, the sand, and one distant reef picture 36 units back. That third one is 120 units "
       "wide and is drawn at 12 percent strength. The first two are wider than any camera can see.\n\n"
       "WHERE IT FAILS. In the off-corner view, the right edge of that reef sheet lands inside the picture. It "
-      "runs 266 px, from y 351 down to y 616, and stops in open sand. In the other five views it leaves the "
-      "frame, and no other sheet ends inside any view.\n\n"
+      "runs 266 px, from y 351 down to y 616, and stops in open sand. I traced eight cameras: the six witness "
+      "views plus the studio's own two preset cameras, which sit far closer in. Only that off-corner view "
+      "breaks, and no other sheet ends inside any of them. The other slot's saved views carry no recorded "
+      "camera, so those could not be traced at all. That is a gap, not a pass.\n\n"
       "THE RULE IS ALREADY WRITTEN DOWN, AND NOT ENFORCED. Four lines below that call sits a comment about "
       "the other background layer: 140 wide, so its side edges leave the frame, no plane edge inside it. "
       "That is the law, in the file, in someone's words. It was written for the layer that got switched "
@@ -238,19 +240,25 @@ CURATED = [
       "its art is solid all the way to its border (edge column alpha 201 of 255). A stronger sheet, or a "
       "closer camera, would show the seam with no other warning.\n\n"
       "WHAT A FIX COSTS. Borrowing the number from that comment, I widened this layer to 140 in the live "
-      "page and touched no file at all. With it widened, 0 sheet edges end in frame in any of the six "
-      "witness views. The picture changes by 0.44 luma on average and 7.6 at the 99th percentile, and that "
+      "page and touched no file at all. With it widened, 0 sheet edges end in frame in any of the eight "
+      "cameras I traced. The picture changes by 0.44 luma on average and 7.6 at the 99th percentile, and that "
       "is the whole cost. The far reef simply sits 17 percent wider.\n\n"
+      "HOW MUCH IS ENOUGH. So I swept widths and read where the side edge lands, in picture pixels, one fixed "
+      "camera. At 120 it sits 50 px inside. At 125, 24 px inside. At 128, 9 px inside. At 130 it lands on the "
+      "border, which is not a fix. At 135 it is 24 px outside, and at 140, 49 px outside. The number already "
+      "written in the file is therefore the one worth taking: 140 leaves room, and the smallest passing width "
+      "leaves none.\n\n"
       "WHAT I DID NOT DO. Nothing here was edited, promoted, wired or deployed, and the television keeps "
       "v0.25.47.\n\n"
       "HOW TO SEE IT. Run this from the repo root:\n"
       "`python3 tools/webgl/pilot/plane_edge_trace.py`\n"
       "It prints every sheet the scene holds, and calls each edge ENDS IN FRAME, LEAVES, or OFF-FRAME, for "
-      "every recorded camera view. It writes no files.\n\n"
-      "YOUR CALL: A, widen that layer from 120 to 140, as its own comment asks, and re-shoot the six "
-      "views. B, keep the width and keep the trace as a report-only check. C, record it and move on.",
-      "shots/V68/bg-reef-edge.png, shots/V68/widened-140.png, shots/V68/plane_trace-20261205.log, "
-      "shots/V68/plane_trace-140-experiment.log",
+      "every recorded camera view. Add --with-presets to trace the studio cameras too, and --widths 120,130,140 "
+      "to sweep the fix without editing anything. It writes no files.\n\n"
+      "YOUR CALL: A, widen that layer from 120 to 140, as the file already asks, and re-shoot the witness "
+      "frames. B, keep the width and keep the trace as a report-only check. C, record it and move on.",
+      "shots/V68/bg-reef-edge.png, shots/V68/widened-140.png, shots/V68/plane_trace-sweep.log, "
+      "shots/V68/plane_trace-tolerance.log",
       "tools/webgl/pilot/plane_edge_trace.py, tools/webgl/pilot/frame_line_audit.py, tools/webgl/water.js, "
       "docs/DECISION-LOG.md"),
     ("sea-fan-speckle-66",
@@ -2083,12 +2091,14 @@ VERIFY = [
     {"vid": "V-68", "card": "far-reef-sheet-edge-68", "status": "open",
      "title": "A faint far sheet still ends inside one frame",
      "short": "I asked the live scene what flat sheets it holds. Three. In the off-corner view the distant "
-              "reef layer's right edge stops inside the picture after 266 px, and it measures 0.34 luma, so "
-              "nothing but the geometry knows.",
+              "reef layer's right edge stops inside the picture after 266 px, 50 px deep, and measures 0.34 "
+              "luma, so nothing but the geometry knows. Sweeping widths: 130 only reaches the border, 140 "
+              "clears it by 49 px.",
      "ask": "WHAT YOU ARE BEING ASKED: whether to close a plane edge you cannot currently see.\n"
             "A. Widen that layer from 120 to 140, the number the file already uses for its other background "
-            "layer, and re-shoot the six views. Measured cost: 0.44 luma average, 7.6 at the 99th "
-            "percentile.\n"
+            "layer, and re-shoot the witness frames. Measured cost: 0.44 luma average, 7.6 at the 99th "
+            "percentile. Measured benefit: the side edge moves from 50 px inside the picture to 49 px "
+            "outside it, and 140 is the swept number with real room - 130 lands on the border.\n"
             "B. Keep the width as it is, and keep the new scene trace as a report-only check that will say "
             "so if the seam ever grows.\n"
             "C. Record it and move on.\n"

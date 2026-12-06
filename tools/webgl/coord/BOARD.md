@@ -1144,10 +1144,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   sound (two grabs in a row differ 0.000 luma; without it 14.1% of pixels move), and fish are placed per session, so
   a same-camera re-capture differs from an older witness frame by 17.6 luma mean while the sky agrees to 0.05 - which
   is why the first evidence panel had to be rebuilt from one frozen session.
-  NEXT: the human word on V-68 (A widen 120 -> 140 and re-witness / B keep the width and keep the trace report-only /
-  C record). The round does not stop on it: the seam hunt continues with
-  `python3 tools/webgl/pilot/frame_line_audit.py --json`, putting the rows sharper than each frame's own p90 under the
-  eye, since that is the horizon-seam law's target.
+  NEXT: the human word on V-68 (A widen 120 -> 140, measured 49 px of margin, and re-witness / B keep the width and
+  keep the trace report-only / C record). The round does not stop on it: close the trace coverage gap the sweep just
+  exposed with `python3 tools/webgl/pilot/witness_pass.py --tag A` (the flag is --tag; the old WIT-A manifest records no
+  camera, so those six views have never been traced), then re-run
+  `python3 tools/webgl/pilot/plane_edge_trace.py --with-presets` against the refreshed manifest.
   ANNOTATED SAME ROUND - seam hunt EXECUTED, nothing to fix: the four strongest band steps (by width x sharpness) went
   under the eye and all four are content - two the achilles tang's own body contour (WIT-B-low-sand y 503 and y 795),
   two rock or fish shadow edges on sand. The junction the horizon law is about is a full-width feature, so it was
@@ -1155,3 +1156,14 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   row (0.87 - 1.23 in the other five views, median row 0.16 - 0.23), which is a dissolve, not a seam. Machine output
   now carries its own population (`n_steps_raw`, `sharp_p50/p90/max`) so a step count cannot be read as a verdict:
   witness frames run 559 - 768 steps past the 4x threshold from ~12,000 tested rows, median candidate 1.9x.
+  ANNOTATED AGAIN SAME ROUND - sweep EXECUTED, so V-68 now offers a measured number instead of a comment's. Coverage:
+  8 cameras traced (6 witness + the studio's own presets at `main.js:487` and `:490`, both far closer in) - only
+  `corner-left` ever breaks, and WIT-A's manifest records no camera so those 6 views cannot be traced (a gap, printed
+  as one). Width tolerance, side edge in picture px, one fixed camera: 120 (shipped) +50 inside, 125 +24, 128 +9, 130
+  0 (sitting on the border, not a fix), 135 -24, 140 -49 outside. Two of my own metrics lied first: "nearest edge to
+  the frame" is 0 for a sheet cropped top and bottom in every view (printed +0 down a whole table), and "min over
+  outside edges" printed 2043 px of clearance while the side edge sat on the border; the column now tracks the same
+  physical side edge across widths. `pkill -f "plane_edge_trace.py --widths"` also SIGTERM'd the shell running it -
+  self-match, same class as the pgrep trap - so the sweep now announces itself before the browser starts and prints
+  each width as it lands. Card, VERIFY entry, hub and evidence logs updated and proven from served bytes; fixtures
+  `line_audit_camera_sweep_v1.txt`, `line_audit_width_tolerance_v1.txt`.

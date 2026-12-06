@@ -118,6 +118,45 @@ TRACE = r"""
     if (!(w > 1e-6)) return null;                       // behind the camera
     return [((clip[0] / w) * 0.5 + 0.5) * vp.z, (1 - ((clip[1] / w) * 0.5 + 0.5)) * vp.w];
   };
+  // How far a whole edge sits from the picture, in px, signed: NEGATIVE when the edge is fully outside (the safe
+  // side, and the number says by how much it is safe), POSITIVE when it is fully inside (a violation, and the number
+  // says how deep), 0 when it crosses a border (cropped by the tank, which the law allows). Measuring the margin and
+  // not just the class is what makes a width choice auditable: an edge that clears the frame by 3 px is not a pass,
+  // it is a fault waiting for the next camera tweak.
+  const outsideDist = (p) => {
+    const dx = Math.max(border - p[0], p[0] - (vp.z - border), 0);
+    const dy = Math.max(border - p[1], p[1] - (vp.w - border), 0);
+    return Math.hypot(dx, dy);
+  };
+  const inset = (p) => Math.min(p[0] - border, vp.z - border - p[0], p[1] - border, vp.w - border - p[1]);
+  const distPointSeg = (p, a, b) => {
+    const vx = b[0] - a[0], vy = b[1] - a[1];
+    const LL = vx * vx + vy * vy;
+    const t = LL > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / LL)) : 0;
+    return Math.hypot(p[0] - (a[0] + t * vx), p[1] - (a[1] + t * vy));
+  };
+  const margin = (a, b) => {
+    const inA = a[0] >= border && a[0] <= vp.z - border && a[1] >= border && a[1] <= vp.w - border;
+    const inB = b[0] >= border && b[0] <= vp.z - border && b[1] >= border && b[1] <= vp.w - border;
+    if (inA && inB) return Math.min(inset(a), inset(b));
+    if (inA || inB) return 0;                       // it crosses a border: cropped, which is allowed
+    // fully outside: segment vs rect. If it crosses no rect edge, the closest approach is a rect corner to the
+    // segment or an endpoint to the rect.
+    const corners = [[border, border], [vp.z - border, border], [vp.z - border, vp.w - border], [border, vp.w - border]];
+    const cross = (p1, p2, p3, p4) => {
+      const d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0]);
+      if (Math.abs(d) < 1e-9) return false;
+      const t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d;
+      const u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d;
+      return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+    };
+    for (let i = 0; i < 4; i++)
+      if (cross(a, b, corners[i], corners[(i + 1) % 4])) return 0;
+    let best = Infinity;
+    for (const c of corners) best = Math.min(best, distPointSeg(c, a, b));
+    best = Math.min(best, outsideDist(a), outsideDist(b));
+    return -best;
+  };
   sheets.forEach(s => {
     s.cornerScreen = s.cornerWorld.map(px);
     const inFrame = p => p && p[0] >= border && p[1] >= border && p[0] <= vp.z - border && p[1] <= vp.w - border;
@@ -139,6 +178,7 @@ TRACE = r"""
       const len = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
       s.edges.push({k, cls, len_px: Math.round(len), a: a && a.map(v => Math.round(v)),
                     b: b && b.map(v => Math.round(v)),
+                    margin_px: a && b ? Math.round(margin(a, b)) : null,
                     uv_a: s.uvAtCorner[k], uv_b: s.uvAtCorner[(k + 1) % 4],
                     // which end of the source image this edge is: a faded end cannot read as an edge
                     at_uv_y: [s.uvAtCorner[k] && s.uvAtCorner[k][1], s.uvAtCorner[(k + 1) % 4] && s.uvAtCorner[(k + 1) % 4][1]],
@@ -175,6 +215,17 @@ def main():
                     help="WHAT-IF ONLY: scale the translucent bg layer to this world size in the live page and "
                          "trace that, without touching any file (it prints an EXPERIMENT banner so a what-if can "
                          "never be quoted as a measurement of what ships)")
+    ap.add_argument("--widths", default=None,
+                    help="WHAT-IF SWEEP: re-trace every view at each comma-separated world width (the shipped 120 "
+                         "included for comparison) and print the margin table - how far each sheet's nearest edge "
+                         "sits from the picture, per view. Reloads the page per width, because leaking a rescaled "
+                         "sheet from one pass into the next is how the first A/B lied about a 'shipped' tile")
+    ap.add_argument("--with-presets", action="store_true",
+                    help="also trace the studio's own preset cameras (main.js:487 bake, main.js:490 studio preview), "
+                         "not only the witness views")
+    ap.add_argument("--only", default=None,
+                    help="trace only these comma-separated view names (a full sweep is minutes per width on a "
+                         "software rasteriser; this makes a one-view tolerance run affordable)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
 
@@ -182,14 +233,103 @@ def main():
         print("no manifest at %s - run pilot/witness_pass.py first" % a.manifest, file=sys.stderr)
         return 2
     rows = json.load(open(a.manifest, encoding="utf8"))
-    out = []
-    flagged = 0
+    views = []
+    for row in rows:
+        if not row.get("camera_pos"):
+            # WIT-A's manifest predates the camera fields, so this trace only ever acquitted the cameras that were
+            # recorded. Saying so out loud is the difference between a pass and a gap in coverage.
+            print("note: view %s has no camera_pos in %s - not traced, coverage gap"
+                  % (row.get("view"), os.path.basename(a.manifest)))
+            continue
+        views.append({"name": row.get("view"), "cam": row["camera_pos"],
+                      "look": row.get("camera_look_at") or [0, 0, -4], "size": row.get("size") or [1280, 800],
+                      "shot": row.get("shot", "")})
+    if a.with_presets:
+        # the studio's own cameras, read out of the source, not invented: main.js:487 is the single-fish bake camera
+        # and main.js:490 the studio preview. Both sit far closer to the tank than any witness view, so they see the
+        # far sheet at a much wider angle - which is exactly the case that can put an edge inside the picture.
+        # the bake camera really renders at 1920x1080, but this is a software rasteriser and that frame is the whole
+        # sweep's cost; the margin only needs the same ASPECT, so 16:9 at 1600x900
+        views.append({"name": "preset-bake", "cam": [0, 0.3, 5], "look": [0, 0, -4], "size": [1600, 900],
+                      "shot": "main.js:487", "src": True})
+        views.append({"name": "preset-studio", "cam": [0, 2.2, 11], "look": [0, 0, -4], "size": [1280, 800],
+                      "shot": "main.js:490", "src": True})
+
+    if a.only:
+        keep = [n.strip() for n in a.only.split(",") if n.strip()]
+        views = [v for v in views if v["name"] in keep]
+        if not views:
+            print("--only %r matched no view in %s" % (a.only, os.path.basename(a.manifest)), file=sys.stderr)
+            return 2
+
+    if a.widths:
+        # announced before the browser even starts: a WHAT-IF sweep runs for minutes, and a silent log is how a live
+        # measurement gets mistaken for a hang and killed
+        print("WHAT-IF SWEEP, no file edited: %d width(s) x %d view(s); only a 120 row measures what ships"
+              % (len([w for w in a.widths.split(",") if w.strip()]), len(views)))
+
     with sync_playwright() as pw:
         try:
             b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
         except Exception:
             b = pw.chromium.launch(headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": 1280, "height": 800})
+        if a.widths:
+            widths = [float(w) for w in a.widths.split(",") if w.strip()]
+            table = []
+            for w in widths:
+                # a fresh page per width: the leaked-scale bug is measured, not hypothetical
+                pg.goto(a.url, wait_until="load", timeout=120000)
+                pg.wait_for_timeout(5000)
+                got = pg.evaluate("""(w) => {
+                  let n = 0;
+                  window.__scene.traverse(o => {
+                    if (!o.isMesh || !o.geometry || o.geometry.type !== 'PlaneGeometry') return;
+                    const m = o.material, p = o.geometry.parameters || {};
+                    if (!m || !m.transparent || !(m.opacity < 1) || !p.width) return;
+                    o.scale.setScalar(w / p.width); o.updateMatrixWorld(true); n++;
+                  });
+                  window.__composer.render();
+                  return n;
+                }""", w)
+                if got != 1:
+                    print("ERROR: expected exactly 1 translucent sheet to rescale, rescaled %d" % got, file=sys.stderr)
+                    b.close()
+                    return 1
+                for v in views:
+                    rec = trace_one(pg, v, a, detail=False)
+                    if "error" in rec:
+                        print("ERROR: %s" % rec["error"], file=sys.stderr)
+                        b.close()
+                        return 1
+                    sheet = nearest_bg_sheet(rec["trace"])
+                    table.append({"width": w, "view": v["name"], "shipped": abs(w - 120) < 0.01, **sheet})
+                # print the pass as it lands: a sweep that is silent for minutes is indistinguishable from a hang,
+                # and a lane that looks hung gets killed mid-run, which is how measurements get lost
+                bad = [t["view"] for t in table if t["width"] == w and t["n_in_frame"]]
+                print("width %-6.0f %d view(s) traced, %d with a sheet edge inside the frame%s"
+                      % (w, len([t for t in table if t["width"] == w]), len(bad),
+                         (" (" + ", ".join(bad) + ")") if bad else ""), flush=True)
+            print("\nMARGIN TABLE - the far sheet's standing per camera. depth = how deep an edge sits INSIDE the "
+                  "picture (0 = compliant). side = the same physical side edge across every width, signed: + inside, "
+                  "0 sitting on the border (cropped), - outside by that many px of margin.\n")
+            print("%-8s %-14s %-9s %-8s %s" % ("width", "view", "in-frame", "depth", "side edge (px)"))
+            for t in table:
+                side = ("%+d" % t["side_signed_px"]) if t["side_signed_px"] is not None else "n/a"
+                print("%-8.0f %-14s %-9s %-8s %-14s %s" % (t["width"], t["view"], t["n_in_frame"], t["depth_px"],
+                                                           side, "<-- SHIPPED" if t["shipped"] else ""))
+            worst = {}
+            for t in table:
+                key = t["width"]
+                bad = t["n_in_frame"] > 0
+                cur = worst.get(key, 0)
+                worst[key] = cur + (1 if bad else 0)
+            print("\nSWEEP ROLL-UP: %s" % "; ".join("%.0f wide -> %d view(s) with a sheet edge inside the picture"
+                                                   % (k, worst[k]) for k in sorted(worst)))
+            if a.json:
+                print(json.dumps(table))
+            b.close()
+            return 0
         pg.goto(a.url, wait_until="load", timeout=120000)
         pg.wait_for_timeout(5000)
         if a.set_width:
@@ -207,45 +347,32 @@ def main():
             print("!!! EXPERIMENT, NOT A MEASUREMENT OF SHIPPED CODE: the translucent bg layer was rescaled to "
                   "%.1f x %.2f in the live page (%d mesh). No file was edited; the shot is not a production frame."
                   % (a.set_width[0], a.set_width[1], got))
-        for row in rows:
-            cam_pos = row.get("camera_pos")
-            look = row.get("camera_look_at") or [0, 0, -4]
-            if not cam_pos:
-                print("%-14s no camera recorded in the manifest, skipped" % row.get("view"))
-                continue
-            size = row.get("size") or [1280, 800]
-            pg.evaluate("([w,h]) => window.setShotSize(w, h)", [size[0], size[1]])
-            pg.evaluate("""([pos, look]) => {
-              window.pauseAll(true);
-              const cam = window.__camera;
-              cam.position.set(pos[0], pos[1], pos[2]);
-              cam.lookAt(look[0], look[1], look[2]);
-              cam.updateProjectionMatrix();
-              window.__composer.render();
-            }""", [cam_pos, look])
-            pg.wait_for_timeout(400)
-            r = pg.evaluate(TRACE, [a.border, size[0], size[1]])
-            if r.get("error"):
-                print("ERROR: %s" % r["error"], file=sys.stderr)
+        out = []
+        flagged = 0
+        for v in views:
+            rec = trace_one(pg, v, a, detail=True)
+            if "error" in rec:
+                print("ERROR: %s" % rec["error"], file=sys.stderr)
                 b.close()
                 return 1
-            view = row.get("view")
-            print("=== view %-12s camera %s  viewport %dx%d  ->  %d sheet-like objects"
-                  % (view, cam_pos, r["viewport"][0], r["viewport"][1], len(r["sheets"])))
+            r = rec["trace"]
+            n_view = 0
             for s in r["sheets"]:
                 n_bad = len([e for e in s["edges"] if e["cls"] == "ENDS IN FRAME"])
                 if n_bad:
                     flagged += 1
+                    n_view += 1
                 print("  %-14s %-14s %-22s opacity %-5s map=%-5s fog=%-5s world size %s at %s%s"
                       % (s["name"], s["mat"], s["params"][:22], s["opacity"], s["hasMap"], s["fog"], s["worldSize"],
                          s["worldPos"], "  <== %d EDGE(S) END IN FRAME" % n_bad if n_bad else ""))
                 for e in s["edges"]:
-                    print("      edge %d (%s..%s uv y %s)  %-14s %5s px%s"
-                          % (e["k"], e["a"], e["b"], e["at_uv_y"], e["cls"], e["len_px"], label(e)))
-                    if e["cls"] == "ENDS IN FRAME" and e["a"] and e["b"]:
+                    print("      edge %d (%s..%s uv y %s)  %-14s %5s px  margin %+6.0f px%s"
+                          % (e["k"], e["a"], e["b"], e["at_uv_y"], e["cls"], e["len_px"], e["margin_px"]
+                             if e["margin_px"] is not None else 0, label(e)))
+                    if e["cls"] == "ENDS IN FRAME" and e["a"] and e["b"] and v["shot"].endswith(".png"):
                         print("        check the pixels: frame_line_audit.py --frames %s --expect %s"
-                              % (os.path.basename(row["shot"]).replace(".png", ""), expect_spec(row["shot"], e)))
-            out.append({"view": view, "shot": row["shot"], "camera_pos": cam_pos, "trace": r})
+                              % (v["name"], expect_spec(v["shot"], e)))
+            out.append({"view": v["name"], "shot": v["shot"], "camera_pos": v["cam"], "trace": r})
         b.close()
     print("\nSCENE-TRUTH ROLL-UP: %d sheet(s) have an edge that ends inside the frame (%d view(s) traced). "
           "Report only: an edge ending in frame is a fault only if the eye says it reads as a plane edge."
@@ -253,6 +380,60 @@ def main():
     if a.json:
         print(json.dumps(out))
     return 0
+
+
+SET_CAM = """([pos, look, w, h]) => {
+  window.pauseAll(true);
+  window.setShotSize(w, h);
+  const cam = window.__camera;
+  cam.position.set(pos[0], pos[1], pos[2]);
+  cam.lookAt(look[0], look[1], look[2]);
+  cam.updateProjectionMatrix();
+  window.__composer.render();
+}"""
+
+
+def trace_one(pg, v, a, detail=True):
+    """Set the camera to one view and trace it. Returns {trace} or {error}."""
+    pg.evaluate(SET_CAM, [v["cam"], v["look"], v["size"][0], v["size"][1]])
+    pg.wait_for_timeout(400)
+    r = pg.evaluate(TRACE, [a.border, v["size"][0], v["size"][1]])
+    if r.get("error"):
+        return r
+    if detail:
+        print("=== view %-14s camera %s  viewport %dx%d  ->  %d sheet-like objects"
+              % (v["name"], v["cam"], r["viewport"][0], r["viewport"][1], len(r["sheets"])))
+    return {"trace": r}
+
+
+def nearest_bg_sheet(trace):
+    """The translucent far sheet's standing per view.
+
+    Two numbers, not one. `depth_px` is how deep an edge that ENDS IN FRAME sits inside the picture - that is the
+    fault, and 0 means compliant. `clearance_px` is how far the nearest fully-outside edge sits OUTSIDE the border -
+    that is the safety margin of a compliant sheet. They cannot be collapsed into one signed column: an edge that is
+    CROPPED by the picture (LEAVES, the allowed case) touches the border by definition, so a single "nearest edge to
+    the frame" figure reads 0 for almost every sheet in every view and says nothing. The first version of this did
+    exactly that, and printed +0 down a whole table.
+    """
+    best = None
+    for s in trace["sheets"]:
+        if not (s["transparent"] and s["opacity"] is not None and s["opacity"] < 1):
+            continue
+        edges = s["edges"]
+        inside = [e["margin_px"] for e in edges if e["cls"] == "ENDS IN FRAME" and e["margin_px"] is not None]
+        # the SIDES, specifically: the top and bottom of this layer are always cropped by the picture, so a margin
+        # taken over all four edges reports the distance to some unrelated far edge (the first version printed 2043
+        # px of "clearance" for a sheet whose side edge was sitting on the border). A side edge is one whose two
+        # corners are at opposite ends of the source image's height.
+        sides = [e for e in edges if e["at_uv_y"][0] is not None and e["at_uv_y"][1] is not None
+                 and abs(e["at_uv_y"][0] - e["at_uv_y"][1]) > 0.5 and e["margin_px"] is not None]
+        rec = {"n_in_frame": len(inside),
+               "depth_px": max(inside) if inside else 0,
+               "side_signed_px": max([e["margin_px"] for e in sides]) if sides else None}
+        if best is None or rec["depth_px"] > best["depth_px"]:
+            best = rec
+    return best or {"n_in_frame": 0, "depth_px": 0, "side_signed_px": None}
 
 
 if __name__ == "__main__":
