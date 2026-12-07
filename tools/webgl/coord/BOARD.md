@@ -212,13 +212,26 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   reload). Correction-loop cap reached for V-71 steering; next diagnosis = `spawnSchool`
   birth spacing (0.95 BL convoy / ±3.5u clumps), a different defect class. Chains 1–2 were
   voided by watched-tree writes mid-run (incl. this file — `coord/` IS watched).
-  Bookkeeping `c6542e1`, edits `2abf262`. Row 83 narrowed: H1 1/1 + 24×0px post-arrival;
-  step footprint now localized (sand band, y 251–346 of 400, bottom-share 1.00) — H2 =
-  late texture upload (`tmp/step_texture_hunt.py`, next).
-  NEXT: fidelity re-run (`tmp/v66/fidelity_run.py tmp/v66/fidelity_far64.json 64`, first run
-  self-voided by my fish.js write mid-probe) + texture hunt chain, then **V-66 wiring**
-  (`tmp/v66-fan-lod-plan.md`), combined re-witness, then art lanes V-64/V-65 (children;
-  new child host `josh-desktop` = separate GPU from z13).
+  Bookkeeping `c6542e1`, edits `2abf262`. Row 83: H1 1/1 + 24×0px post-arrival; footprint =
+  sand band (y 251–346/400, bottom-share 1.00); **H2 REJECTED 2026-12-07** — 30 paused
+  reads, 0 px steps, textures all ready & 0 pending already at pause
+  (`tmp/step_texture_hunt.txt`); the step is intermittent (hit read-5 of REST CONTROL in
+  4 of 5 prior visits) and named only to footprint + one-shot-held signature.
+- **V-66 FAN LOD: decimation route CLOSED by measurement (decision `bccf548`).** Budget
+  rule picked 48k (coverage 0.989–0.994 at far pixel size) but 48k still draws 15.0
+  tri/px² at the 65 u offender vs the ≤~8 acceptance bar, which needs ~25k where
+  coverage is 0.83 — gates mutually unsatisfiable by decimation of this scan. Landing
+  route is now the plan's named fallback: hand-authored far proxy (alpha-card from our
+  own scan; CREDITS row; promotion = human word). Ladder data `tmp/v66/*.json`.
+- **ART lanes V-64/V-65: one toolchain, children on `josh-desktop/qwen4-35b-a3b-compact`
+  (separate GPU host; text-only briefs, numbers-return).** Slice 1 (V-64 source forensic)
+  RETURNED GREEN: cutout XOR reproduced by second executor (622–905 px) and git-log
+  forensics prove the shipped sheet is the **V2 3D-film route** (byte-exact even-cell
+  copy ×12 to `c9a4a85`; graded v2 frames within ~5 luma vs cutout −20…−26) → paint
+  target is `garibaldi_damselfish_v2_skin.png`, same procedure as convict (`2fd4cad`).
+  **Slice 2 (UV pupil attestation, both fish) dispatched** — brief `tmp/v6465-skin-uv-slice2-brief.md`,
+  records to `tmp/v6465/`; NEXT: read its return, then the paint slice (orchestrator
+  parameters from the photo law) + fish_gate/legend gate, candidate to gitignored out/.
 - **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
   (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
   re-witness pass covers V-66/68/69/71 frames.
