@@ -132,7 +132,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     axis). Commit = this row's hash. Fusion law note in AGENTS updated same round.
   - **V-66 card-shadow witness — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M):** executing
     `tmp/v66-card-shadow-brief.md` against the root-authored `tmp/v66/card_shadow_probe.py`
-    (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). NEXT: root judges
+    (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). Child re-launched
+    the probe at 16:47 (first run's process gone at root pulse, record still 0 B — child's
+    business per brief; watch for two-visit waste in the post-mortem). Mechanical judge ready:
+    `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt` (self-tested both
+    ways on synthetic records: ACCEPT exit 0, REJECT exit 1). NEXT: root judges
     per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
   - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane:** detached setsid driver
     `tmp/v71/soak/digest6_driver.py` (launched 16:2x via `bash tmp/v71/soak/digest6_launch.sh`,
