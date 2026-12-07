@@ -285,7 +285,15 @@ CURATED = [
        "YOUR CALL. A, widen the school, which is a behaviour edit and needs your word, then re-shoot the frames and "
        "re-run this probe as the check. Measured, A means about one body length of nearest-neighbour spacing. B, keep "
        "the bunching, because real tangs do cluster, and let the probe stand as a reported number. Option C is to "
-       "record only, and change nothing.",
+       "record only, and change nothing.\n\n"
+      "VERDICT 2026-12-07: A - widen. EXECUTED twice. Step 1 (c3c8c0e): the 3D floor to 1.0 body "
+      "length. It held in 3D - median 1.00/1.19/1.01 spec lengths over three clean visits - yet "
+      "fusion stayed 43.7-67.0%. The 2D picture named why: pairs spent their gap along the sight "
+      "line. Step 2 (fd7442b): a camera-aware floor, spacing pairs also in the view plane. Fusion "
+      "then read 25.4% and 28.5% on two cert-clean visits, projected gaps 0.2 and 0.48 fish-widths, "
+      "the full suite 61 for 61. A third visit voided itself on its own control - the control "
+      "working, not the fish failing. Root eye on the frames: every tang now a distinct animal, "
+      "still a school. Records: pilot/fixtures/school_lateral_floor_v14_4.txt and _v14_5.txt.",
       "pilot/fixtures/school_fusion_panel_v1.png, pilot/fixtures/school_spread_panel_v1.png, "
       "shots/SCHOOL-tv-16x9-yellow-with.png, shots/SCHOOL-tv-16x9-yellow-hidden.png, "
       "pilot/fixtures/school_fusion_v1.txt, pilot/fixtures/school_spacing_tv_v5.txt, "
@@ -2268,7 +2276,7 @@ EXTRA_PATHS = {
 # ---------------------------------------------------------------------------
 VERIFY = [
     {"vid": "V-71", "card": "school-fusion-71", "status": "signed",
-      "signed": "VERDICT 2026-12-07 (OpenCode click): A - widen the school: raise the separation floor from 0.75 BL to ~1 body length (behaviour edit in tools/webgl/fish.js), then re-run pilot/school_overlap_probe.py as the check and re-shoot the witness frames. EXECUTED 2026-12-07 (c3c8c0e, child lane z13): the floor is raised to 1.0 BL as a positional constraint (forces alone cannot hold it: model 0.76, measured 0.77/0.63). Check re-run, three cert-CLEAN visits: median nearest-neighbour 1.00/1.19/1.01 spec BL - the 3D floor HOLDS. Fusion: 57.7/43.7/67.0%, above the 27.3% hand-spread price; the records name the residual - at a 1.0 BL 3D floor the median closest pair is 0.0 PROJECTED fish-widths apart (pairs sit off the broadside, median |cos| 0.64-0.95 to the sight line). Root eye on the re-shot witness frame: the four-tang school reads as separate animals with countable heads; one mid-school pair still shares an outline. A lateral (view-plane) floor, same widen intent, is running as candidate #2 (tmp/v71-camera-floor-brief.md). If it misses the bar the picture comes back as a NEW numbered ask with all numbers above.",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - widen the school: raise the separation floor from 0.75 BL to ~1 body length (behaviour edit in tools/webgl/fish.js), then re-run pilot/school_overlap_probe.py as the check and re-shoot the witness frames. EXECUTED 2026-12-07 (c3c8c0e, child lane z13): the floor is raised to 1.0 BL as a positional constraint (forces alone cannot hold it: model 0.76, measured 0.77/0.63). Check re-run, three cert-CLEAN visits: median nearest-neighbour 1.00/1.19/1.01 spec BL - the 3D floor HOLDS. Fusion: 57.7/43.7/67.0%, above the 27.3% hand-spread price; the records name the residual - at a 1.0 BL 3D floor the median closest pair is 0.0 PROJECTED fish-widths apart (pairs sit off the broadside, median |cos| 0.64-0.95 to the sight line). Root eye on the re-shot witness frame: the four-tang school reads as separate animals with countable heads; one mid-school pair still shares an outline. A lateral (view-plane) floor, same widen intent, is running as candidate #2 (tmp/v71-camera-floor-brief.md). If it misses the bar the picture comes back as a NEW numbered ask with all numbers above. SHIPPED 2026-12-07 (fd7442b, suite 61/61): candidate #2, the camera-aware lateral floor, clears the fault - fusion 25.4/28.5% on two cert-CLEAN visits (bar <=40), median nearest 1.09/1.19 spec BL, projected-gap median 0.2/0.48 fish-widths; a third visit voided itself on its A/A control, as designed. Root eye: the 28.5% frame keeps every tang a distinct animal and still reads as a school; the 57.7% pre-floor layout was one yellow mass. Records: pilot/fixtures/school_lateral_floor_v14_{4,5}.txt at next publish.",
      "title": "A five-fish school renders as one connected animal",
      "short": "Measured on the television camera across two visits. A packed visit: 5 yellow tangs at a median 0.53 "
               "body lengths, and 95.7% of the school's own pixels (6,863 of 7,170) in ONE connected shape. A loose "
