@@ -1,0 +1,34 @@
+rest step mechanism probe - http://192.168.1.49:8091/tools/webgl/index.html
+hypothesis H1: every mid-pause pixel jump is a loadReef() GLB arrival; once all 76 corals + 47 rocks have
+arrived, the paused tank holds at 0 changed pixels. Grid 640x400 at stride 2; threshold 6.0 luma.
+record: tools/webgl/pilot/fixtures/rest_step_mechanism_v1.txt (in-flight under /home/josh/mellys-aquarium/tmp/inflight-rest_step_mechanism_v1.txt until the browser closes)
+  boot: 18 fish after 0s
+  boot: 18 fish after 5s
+PAGE LOADS at pause: 1
+  PAUSED at 18 fish, camera [0, 2.6, 46]
+  read 0 (t=0.0s): baseline; grid 640x400; sig (239, 52, 113, 782, 56, 0)
+  read 1 t=53.7s: px_gt1_prev=0 px_gt6_prev=0 | vs read0: px_gt1=0 y_range=none bottom=0.00
+        rocks=52 corals=113 meshes=782 tex_loaded=56 reef_flag=0; scene_sig unchanged (239, 52, 113, 782, 56, 0)
+  reef target reached (rocks>=47, corals>=76): taking 2 more reads
+  read 2 t=84.8s: px_gt1_prev=0 px_gt6_prev=0 | vs read0: px_gt1=0 y_range=none bottom=0.00
+        rocks=52 corals=113 meshes=782 tex_loaded=56 reef_flag=0; scene_sig unchanged (239, 52, 113, 782, 56, 0)
+  read 3 t=115.8s: px_gt1_prev=0 px_gt6_prev=0 | vs read0: px_gt1=0 y_range=none bottom=0.00
+        rocks=52 corals=113 meshes=782 tex_loaded=56 reef_flag=0; scene_sig unchanged (239, 52, 113, 782, 56, 0)
+  POST-LOAD BASELINE: rocks=52 corals=113 meshes=782 tex_loaded=56 sig (239, 52, 113, 782, 56, 0)
+  post read 1: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 2: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 3: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 4: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 5: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 6: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 7: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 8: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 9: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 10: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 11: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  post read 12: px_gt1=0 px_gt6=0 vs post0; sig STABLE
+  POST-LOAD REST CONTROL: PASS (0 px across 12 reads)
+
+CORRELATION SUMMARY (phase 1, 4 steps sampled):
+  pixel_steps=0 explained_by_scene=0 unexplained_steps=0 -> NO_STEPS_OBSERVED
+PAGE LOADS at close: 1 (browser opens with the first load). CLEAN

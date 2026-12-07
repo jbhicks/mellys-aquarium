@@ -180,6 +180,34 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   (`creature_anchors.py`) half of the queue-walk arc remains a follow-on TASK,
   not uncommitted work.
 
+## Verdict round 2026-12-08 (A lane, OpenCode queue-walk) — all 8 open verdicts signed
+
+Queue walk answered 9 asks: V-71 **A** (widen school ~1 BL) / row-82 rest-step ask **A**
+(continue hunt, now row 83) / V-70 **A** (uTop→0x8630f0) / V-69 **B** (shadow intensity
+→0.40) / V-68 **A** (far sheet 120→140) / V-67 **A** (density census, report-only stage) /
+V-66 **A** (lighter far fans) / V-65 **A** (paint GLB skin, convict tang first) / V-64 **A**
+(paint flat-render source, garibaldi). `record_verdict.py` ran for all 8; hub +
+`review_page.py --check` green; the **served** verify.html greps 0 `OPEN SIGN-OFF` badges.
+APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
+
+- **EDIT lane (child B1, in flight, `live` edits only, no probes):** `water.js:61`
+  `0x9b30f0`→`0x8630f0`; `water.js:204` sheet `120, 120 * (95/640)`→`140, 140 * (95/640)`;
+  `water.js:36` `shadow.intensity = 0.85`→`0.40`; `fish.js:599` school floor
+  `f.len * 0.75`→`f.len * 1.0`. NEXT: orchestrator reviews diff, then runs the four probes
+  **serially** (ceiling_hue → plane_edge → shadow_depth → school; each edit reloads pages).
+- **WIRING lane (child B2, in flight):** add `reef_screen_density` report-only stage to
+  `tools/check_all.py` per the `snout-profile` precedent; must exit 0 on a down server.
+  NEXT: orchestrator runs quick suite after B1+B2 land.
+- **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
+  (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
+  re-witness pass covers V-66/68/69/71 frames.
+- **ART lane (wave 2, after edits):** V-64 garibaldi ring into flat-render source;
+  V-65 convict tang eye into GLB skin; candidates to gitignored `out/` with
+  `--no-provenance`, `fish_gate` + legend gate before any promotion word.
+- **IN-FLIGHT untracked (A claim):** `pilot/gtao_horizon_seam_probe.py` + partial record —
+  early reads: 3.6–6.1 luma step at the `bg_reef` horizon line, GTAOPass NOT the cause
+  (identical step with gtao off/exclude). NEXT: finish the band table + name the seam owner.
+
 ## Tasks
 
 - [x] **V-44 EXHIBIT IS STALE AND OVERPRINTS ITSELF (A lane, opened 2026-12-02 by looking at the

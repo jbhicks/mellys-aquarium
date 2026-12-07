@@ -2267,7 +2267,8 @@ EXTRA_PATHS = {
 # so after each round the page shrinks to what is actually owed.
 # ---------------------------------------------------------------------------
 VERIFY = [
-    {"vid": "V-71", "card": "school-fusion-71", "status": "open",
+    {"vid": "V-71", "card": "school-fusion-71", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - widen the school: raise the separation floor from 0.75 BL to ~1 body length (behaviour edit in tools/webgl/fish.js), then re-run pilot/school_overlap_probe.py as the check and re-shoot the witness frames",
      "title": "A five-fish school renders as one connected animal",
      "short": "Measured on the television camera across two visits. A packed visit: 5 yellow tangs at a median 0.53 "
               "body lengths, and 95.7% of the school's own pixels (6,863 of 7,170) in ONE connected shape. A loose "
@@ -2295,7 +2296,8 @@ VERIFY = [
      "stories": ["WITNESS", "BEH", "FLEET"],
      "unblocks": ["a call on school spacing", "a spacing check that can run before a fleet verdict"],
      "created": "2026-12-06"},
-    {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "open",
+    {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",
      "short": "The rig authors hue 273.4, saturation 0.800. The shipped frame's top band reads hue 282.8 and "
               "saturation 0.599. Switching the tone map off returns hue to 269.9, so the tone map is +12.9 degrees "
@@ -2316,7 +2318,8 @@ VERIFY = [
      "stories": ["WITNESS", "PSYCHE", "LIVING LIGHT"],
      "unblocks": ["a call on the ceiling colour", "a measured line on the light rig's tone map"],
      "created": "2026-12-06"},
-    {"vid": "V-69", "card": "fish-shadow-depth-69", "status": "open",
+    {"vid": "V-69", "card": "fish-shadow-depth-69", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): B - soften the shadow light toward intensity 0.40 (ladder target 10.8% mean depth at 2.42% coverage, the 2026 figure), then re-witness the shadow list",
      "title": "Shadows are twice as dark as the notes say",
      "short": "Re-measuring a 2026-11-08 hand number: shadows cover 2.62% of the poster frame, matching the claim, "
               "but the mean depth is 23.3% against the 9.5% on the witness list. Geometry is fine: 18 of 18 fish "
@@ -2335,7 +2338,8 @@ VERIFY = [
      "stories": ["WITNESS", "LIVING LIGHT", "LAW INSTRUMENTS"],
      "unblocks": ["a re-runnable shadow-depth check", "an honest shadow number in the witness list"],
      "created": "2026-12-06"},
-    {"vid": "V-68", "card": "far-reef-sheet-edge-68", "status": "open",
+    {"vid": "V-68", "card": "far-reef-sheet-edge-68", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - widen the far reef layer 120 -> 140 (the first width with room; 0 sheet edges end in frame across 8 traced cameras) and re-shoot the witness frames",
      "title": "A faint far sheet still ends inside one frame",
      "short": "I asked the live scene what flat sheets it holds. Three. In the off-corner view the distant "
               "reef layer's right edge stops inside the picture after 266 px, 50 px deep. Priced against the "
@@ -2360,7 +2364,8 @@ VERIFY = [
      "stories": ["WITNESS", "REEF-05", "LAW INSTRUMENTS"],
      "unblocks": ["a re-runnable plane-edge law check", "the line-free-frame witness item"],
      "created": "2026-12-05"},
-    {"vid": "V-66", "card": "sea-fan-speckle-66", "status": "open",
+    {"vid": "V-66", "card": "sea-fan-speckle-66", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - give the far sea fans a lighter model matched to their apparent size, landing in the same re-witness pass as V-68 and V-69",
      "title": "The reef's sea fan breaks up into speckles at poster distance",
      "short": "The fan 65 units back covers 57x56 px and carries 71,998 faces, about 22 in every pixel. "
               "Hiding the scan fans takes the speckle with them. Hiding the snow moved one pixel.",
@@ -2376,7 +2381,8 @@ VERIFY = [
      "stories": ["WITNESS", "REEF-03", "fan_med"],
      "unblocks": ["a speckle-free poster frame", "whether the reef scans need a lighter far level at all"],
      "created": "2026-12-05"},
-    {"vid": "V-67", "card": "fish-face-density-67", "status": "open",
+    {"vid": "V-67", "card": "fish-face-density-67", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - wire pilot/reef_screen_density.py as a report-only check_all suite stage",
      "title": "The tank draws a near-million-face fish at 89 pixels wide",
      "short": "No check counts how thick the art is per pixel. The live page now does: the densest fish "
               "runs 402 faces per square pixel, and three fish models hold 993,280 faces each.",
@@ -2390,7 +2396,8 @@ VERIFY = [
      "stories": ["WITNESS", "REEF-05", "STUDIO COST"],
      "unblocks": ["a measured density guard", "studio render-cost work"],
      "created": "2026-12-05"},
-    {"vid": "V-65", "card": "pale-four-not-cutout-bakes-65", "status": "open",
+    {"vid": "V-65", "card": "pale-four-not-cutout-bakes-65", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - paint the eye into the GLB skin (the real 3d-film source) of one pale fish, the convict tang raycast-named in the production poster frame; re-film candidate through fish_gate + legend gate before any promotion word",
      "title": "The four pale fish do not ship from the file V-60 named",
      "short": "V-60 said paint the cutout and re-bake. I baked each cutout with no paint and "
               "compared it with the shipped art. Zero of twelve cells matched on all four. "
@@ -2412,7 +2419,8 @@ VERIFY = [
      "unblocks": ["a paintable file for the three film species",
                   "whether the 2D fleet can be rebuilt from tracked inputs at all"],
      "created": "2026-12-05"},
-    {"vid": "V-64", "card": "ring-or-route-64", "status": "open",
+    {"vid": "V-64", "card": "ring-or-route-64", "status": "signed",
+      "signed": "VERDICT 2026-12-07 (OpenCode click): A - paint the periocular ring into the flat-render source art the garibaldi actually ships from (the V-61 word on the correct input); re-bake and pass fish_gate + legend gate before any promotion word",
      "title": "An unpainted re-bake already has the ring V-61 asked for, on a different fish",
      "short": "I built the eye paint V-61 signed, then measured a control with no paint. That control "
               "already clears the quoted figure. So the shipped fish and the file I painted are not the "

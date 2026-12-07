@@ -9387,3 +9387,49 @@ ignore-list change is shared runtime behaviour and waits for the human word; pro
 V-71 card and VERIFY entry were amended in place with the two-visit, certificate and cliff numbers. Nothing promoted,
 gated, wired or deployed; no `tools/webgl/*.js` file edited; the television keeps v0.25.47. Awaiting the human word on
 V-64..V-71.
+
+## 2026-12-07 — VERIFY-71 verdict (OpenCode click): A - widen the school: raise the separation floor from 0.75 BL to ~1 body length (behaviour edit in tools/webgl/fish.js), then re-run pilot/school_overlap_probe.py as the check and re-shoot the witness frames (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - widen the school: raise the separation floor from 0.75 BL to ~1 body length (behaviour edit in tools/webgl/fish.js), then re-run pilot/school_overlap_probe.py as the check and re-shoot the witness frames**
+- VERIFY-71 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-70 verdict (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check**
+- VERIFY-70 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-69 verdict (OpenCode click): B - soften the shadow light toward intensity 0.40 (ladder target 10.8% mean depth at 2.42% coverage, the 2026 figure), then re-witness the shadow list (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **B - soften the shadow light toward intensity 0.40 (ladder target 10.8% mean depth at 2.42% coverage, the 2026 figure), then re-witness the shadow list**
+- VERIFY-69 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-68 verdict (OpenCode click): A - widen the far reef layer 120 -> 140 (the first width with room; 0 sheet edges end in frame across 8 traced cameras) and re-shoot the witness frames (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - widen the far reef layer 120 -> 140 (the first width with room; 0 sheet edges end in frame across 8 traced cameras) and re-shoot the witness frames**
+- VERIFY-68 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-67 verdict (OpenCode click): A - wire pilot/reef_screen_density.py as a report-only check_all suite stage (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - wire pilot/reef_screen_density.py as a report-only check_all suite stage**
+- VERIFY-67 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-66 verdict (OpenCode click): A - give the far sea fans a lighter model matched to their apparent size, landing in the same re-witness pass as V-68 and V-69 (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - give the far sea fans a lighter model matched to their apparent size, landing in the same re-witness pass as V-68 and V-69**
+- VERIFY-66 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-65 verdict (OpenCode click): A - paint the eye into the GLB skin (the real 3d-film source) of one pale fish, the convict tang raycast-named in the production poster frame; re-film candidate through fish_gate + legend gate before any promotion word (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - paint the eye into the GLB skin (the real 3d-film source) of one pale fish, the convict tang raycast-named in the production poster frame; re-film candidate through fish_gate + legend gate before any promotion word**
+- VERIFY-65 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-07 — VERIFY-64 verdict (OpenCode click): A - paint the periocular ring into the flat-render source art the garibaldi actually ships from (the V-61 word on the correct input); re-bake and pass fish_gate + legend gate before any promotion word (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-07: **A - paint the periocular ring into the flat-render source art the garibaldi actually ships from (the V-61 word on the correct input); re-bake and pass fish_gate + legend gate before any promotion word**
+- VERIFY-64 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-08 — row-82 sub-ask verdict (OpenCode queue walk): rest-step mechanism hunt — CONTINUE (signed)
+
+- **The word.** A - continue the hunt, recorded 2026-12-07: commit `pilot/rest_step_mechanism_probe.py` + its zero-step control record, extend the watcher, and fold the rest-watch into the next frozen-frame verification runs (V-71 re-check especially).
+- **Context.** Eight rest renders stepped once by 5,872 grid px on a never-reloaded page (school_spacing_tv_v6); the first H1 run (reef-arrival) saw no steps at all (rest_step_mechanism_v1, cert CLEAN). Non-reproduction is not clearance; the step stays a named unknown.
+
