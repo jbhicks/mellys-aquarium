@@ -39,10 +39,16 @@ moved no gate, shipped no bytes to the device, and every aquarium commit stays l
 self-test measures **38/38 PASS** today, and whose v1 found the horizon seam owner is the sheet, not the
 prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both `find_eye` centers are the pupils; the
 shipped file-space probe corroborates them at 2 px / 10 px — see DECISION-LOG `eae64e7`).
-File-only lanes: ROKU-03 soak — the device **rebooted ~15:17:52** (recorder RESTART marker, cause unknown, no crash
-output); digest #4 recorded pre-reboot (68 stats, one fishArtKiB value 40,337, 0 drops) and digest #5 recorded the
-post-reboot session (38 stats t=1,444-3,670: art re-forming 20 distinct values to 39,517 KiB, 0 drops, fps min 29.9 /
-med 30.4 — the flat 40,337 is a per-session end state; digest #6 rides when the level goes flat).
+File-only lanes: ROKU-03 soak — the device **rebooted ~15:17:52** (recorder RESTART marker; cause UNKNOWN —
+no channel crash output, and the router's syslog ring had already rolled past the 15:12–15:22 window
+(oldest line 15:51:13, ~45-min retention; `tmp/v71/soak/router_reboot_forensics.txt`). The re-seed worked:
+digest #4 recorded pre-reboot (68 stats, one fishArtKiB value 40,337, 0 drops); digest #5 recorded the
+post-reboot session (38 stats t=1,444–3,670: art re-forming 20 distinct values, 0 drops, fps min 29.9 /
+med 30.4 — the flat 40,337 is a per-session end state). Digest #6 rides the flat level via a detached
+watcher (`tmp/v71/soak/digest6_driver.py`, pid 683552; `tail -1 tmp/v71/soak/digest6_driver.log` = liveness):
+two plateaus have already broken as late art sets bake (39,517 at 27/30 flat, then 39,927, 40,173), climbing
+toward the 40,337 the pre-reboot session settled at. The 12 h soak watchdog expires ~21:54 tonight; a detached
+handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms it automatically.
 
 **First commands.** `node tmp/v71/candidate2_sim.mjs` (~40 s, no browser — re-proves the candidate block before any
 window is spent); `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest` (browser-free, 38 checks);
