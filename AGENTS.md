@@ -102,6 +102,13 @@ The revndk arc stays closed (clean-room only).
   reading, diff two settled reads of one state, and scope the metric's pixels
   (the fusion measure counts inside-fish-box pixels, which is why its numbers
   stand while the frame underneath moves). Mechanism of the step: unnamed.
+   Annotated 2026-12-07 (chain3, hub row 83, `tmp/rest_step_v2.txt`, cert CLEAN): the hunt
+   found a real mechanism class - with the reef still arriving, pixel steps correlate with
+   scene-sig changes (1 of 1 sampled pre-arrival step), and after full arrival (52 rocks /
+   113 corals) 24 consecutive rest reads hold **0 px changed**: the tank is at rest once the
+   scene has arrived. Scan-touching probes must wait for arrival (`__corals.length >= 113`,
+   ~1000-1100 s under swiftshader, measured by wiring v3) before claiming rest. The original
+   v6 step, taken when the reef looked loaded, is still unexplained.
 - **Freezing the tank freezes the fleet mid-build:** `pauseAll(true)` stops the
   spawner, so a probe that pauses when `__fleet` first exists measures a
   four-fish tank with no tangs in it (measured twice, same evening). Wait for
