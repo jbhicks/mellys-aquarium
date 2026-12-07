@@ -30,9 +30,11 @@ export function createWater(scene, renderer) {
   topSun.shadow.bias = -0.0008;
   topSun.shadow.radius = 4;
   topSun.shadow.blurSamples = 6;
-  // A measured fact, not a taste call: at 0.5 the fish shadows averaged 4.5%
-  // luminance depth - technically present, practically invisible. Underwater
-  // noon shadows are dark pools; soft (radius 4) but clearly seen.
+  // A measured dial, re-measured 2026-12-07 (pilot/shadow_depth_audit.py): at
+  // 0.85 the tank had drifted dark - 23.3% mean shadow depth over 2.62% of the
+  // frame, where the 2026 witness claim said ~9.5-10.8%. V-69 B signed 0.40;
+  // shipped-and-re-shot it reads 10.6% mean over 2.33% (fish casters 6,250 px
+  // at 11.5%), reproducing the 2026 figure. Soft (radius 4) but clearly seen.
   if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.40;
   scene.add(topSun);
   // PSYCHE fix after J-gate bisect: 0x7fe9ff (hue 192°) slid lit pale-fin
