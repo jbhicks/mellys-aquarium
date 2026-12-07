@@ -135,8 +135,15 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). NEXT: root judges
     per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
   - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane:** detached setsid driver
-    `tmp/v71/soak/digest6_driver.py` fires when the post-RESTART LIVE window shows fishArtKiB
-    one distinct value over >= 30 stats; log `tmp/v71/soak/digest6_driver.log` (tail -3 = liveness).
+    `tmp/v71/soak/digest6_driver.py` (launched 16:2x via `bash tmp/v71/soak/digest6_launch.sh`,
+    detached pid 683552, own session, log line advancing 15/30->17/30 at fishArtKiB=39,517;
+    `tail -3 tmp/v71/soak/digest6_driver.log` = liveness). TWO caveats root carries into the
+    digest-6 judgment: (a) 39,517 is 815 KiB BELOW the pre-reboot 40,337 plateau — species bake
+    as the random fleet draws them, so the 30-flat-line fire may catch a mid-session level; if the
+    logread later rises again, digest 7 rides (retarget the driver, it self-retires when digest6.txt
+    exists); (b) the soak watchdog (`--hours 12`, started 09:54) EXPIRES ~21:54 tonight — re-arm
+    `soak_watchdog.py` against the same log before then (lane when the window is free, or with
+    the digest-7 launch).
   - **BROWSER QUEUE behind the shadow lane, in order:** (1) V-66 card-shadow witness
     `tmp/v66-card-shadow-brief.md` — probe ALREADY AUTHORED root-side (`tmp/v66/card_shadow_probe.py`,
     py_compile + node --check clean): run it, don't rewrite; tee to `tmp/v66/card_shadow.txt`;
