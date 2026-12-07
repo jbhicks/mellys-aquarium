@@ -201,13 +201,16 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   QUICK, system `python3` (the repo `.venv` has no playwright — measured), `--suite` mode
   exits 0 even with :8091 down. Side finding filed in the commit note: pre-existing
   table-mode `KeyError: 'family'` (JS returns `label`), `--suite`/`--json` paths unaffected.
-- **VERIFICATION chain 2 RUNNING (pid `3739553`,
-  `tmp/probe_chain2_20261208.log`):** ceiling → plane-edge → shadow → school(spread curve)
-  → rest-step. Chain 1 was VOIDED by the reload law re-enacting itself: B1's four edits
-  landed *while* its pages loaded, so ceiling read the new uTop (274.8° ✓) but plane-edge
-  caught width 120 mid-edit, and ceiling's second evaluate died on a live reload. Live
-  scene since verified 140-wide + `8630f0`. NEXT: read chain2 results, then V-66 fan LOD
-  (`tmp/v66-fan-lod-plan.md`) and the combined re-witness; art lanes V-64/V-65 behind that.
+- **VERIFICATION chain 3 DONE (log `tmp/probe_chain3_20261208.log`, cert CLEAN every step):**
+  all four signed verdicts re-measured green — V-70 274.9° / V-68 0 edges ×6 views /
+  V-69 10.6% @ 2.33% / V-71 spread curve 95.0→93.8→**36.2**→35.8→36.0% (floor now above the
+  cliff), published `pilot/fixtures/school_spacing_tv_v7.txt`. Natural fusion VOIDed on its
+  own control (30 own-px not returned) → **v8 clean-visit re-measure** is the check. Chains
+  1–2 voided by watched-tree writes mid-run (incl. this file — `coord/` IS watched); chain 3
+  ran with zero writes until END. Bookkeeping `c6542e1`, edits `2abf262`. Row 83 narrowed:
+  H1 scored 1/1 + 24×0px post-arrival; v8's rest control is a second observer.
+  NEXT: **V-66 fan LOD** (`tmp/v66-fan-lod-plan.md`; its writes wait for v8 END), combined
+  re-witness, then art lanes V-64/V-65.
 - **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
   (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
   re-witness pass covers V-66/68/69/71 frames.
