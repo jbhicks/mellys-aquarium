@@ -447,9 +447,36 @@ function spawnSchool(spec, atEdge) {
   return n;
 }
 
+function schoolSpacingConstraint() {
+  // V-71 positional floor: force separation cannot hold the 1.0 BL spacing
+  // (equilibrium sits below it by construction — tmp/v71/convoy_equilibrium.py).
+  // Same-school pairs under the floor are projected apart once per frame.
+  for (let i = 0; i < fleet.length; i++) {
+    const a = fleet[i], sa = a.school;
+    if (!sa) continue;
+    for (let j = i + 1; j < fleet.length; j++) {
+      const b = fleet[j];
+      if (b.school !== sa) continue;
+      let dx = b.pos.x - a.pos.x, dy = b.pos.y - a.pos.y, dz = b.pos.z - a.pos.z;
+      const minD = Math.max(a.len, b.len) * 1.0;
+      let d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 >= minD * minD) continue;
+      if (d2 < 1e-8) { dx = minD; dy = 0; dz = 0; d2 = minD * minD; }
+      const d = Math.sqrt(d2);
+      const corr = (minD - d) * 0.5;
+      const nx = dx / d, ny = dy / d, nz = dz / d;
+      a.pos.x -= nx * corr; a.pos.z -= nz * corr;
+      b.pos.x += nx * corr; b.pos.z += nz * corr;
+      a.pos.y = clamp(a.pos.y - ny * corr * 0.4, -4.8, 5.0);
+      b.pos.y = clamp(b.pos.y + ny * corr * 0.4, -4.8, 5.0);
+    }
+  }
+}
+
   const fish = { SPECIES, GLB, BAKE_GLB, gltfCache, loadGLB, prepare, makeFish, spawnSchool,
                  fleet, schools };
   fish.update = (dt, elapsedTime) => {
+    schoolSpacingConstraint();
     // school averages for cohesion + alignment
     for (const s of schools.values()) { s.n = 0; s.cx = 0; s.cy = 0; s.cz = 0; s.vx = 0; s.vy = 0; s.vz = 0; }
     for (const f of fleet) {
