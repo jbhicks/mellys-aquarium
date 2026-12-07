@@ -3,6 +3,45 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-07 evening (the queue sits empty; the two executed verdicts' fix lanes are measured and waiting on a browser window)
+
+**The numbered human-word list is EMPTY**: all 38 VERIFY entries in `tools/review_page.py` read `status: "signed"`
+(measured 2026-12-07 by scanning the entry list; V-64..V-71 landed their words in the 2026-12-07 queue walk,
+APPROVALS rows 76–82). The television keeps **v0.25.47**; the candidate zip **v0.25.48** is still undeployed. Today
+moved no gate, shipped no bytes to the device, and every aquarium commit stays local on `main` pending the push word.
+
+**What the round is** (in flight as this snapshot is written): executing the two signed words that carry live lanes —
+
+- **V-71 (school fusion), option A executed.** Candidate #1 (`c3c8c0e`) holds the 1.0 BL spacing floor in 3D — median
+  NN 1.00/1.19/1.01 spec BL over three cert-CLEAN visits, against 0.77/0.63 before — yet fusion reads 43.7–67.0%
+  against the ≤40 bar, and the records name the 2D residual: the median closest pair is **0.0 projected fish-widths**
+  apart. Candidate #2 (camera-aware view-plane floor) was pre-flight tested twice on CPU before spending a browser
+  window: a Python steering model (3D floor alone leaves median lateral NN 0.43 BL; an uncapped lateral floor lifts it
+  to 0.82–1.00 BL; a depth-capped variant measured 0.50 BL on one seed and was rejected), then a real-JS sim running
+  the candidate block verbatim, which caught two defects the Python model could not see (an else-branch starved by the
+  3D floor; noise-direction pushes eaten by the y-band clamp). Fixed block, measured: **lateral NN 1.00 BL, 3D NN
+  1.00 BL, 9/9 runs** (n=4,5,6 × 3 seeds) at x-extent 1.7/2.0/2.6 BL. Dispatch-ready brief `tmp/v71-camera-floor-brief.md`.
+- **V-66 (lighter far fans), option A executed.** The crossed alpha-card proxy `tmp/v66/fan_far_card.glb` (8 faces
+  against the shipped small's 71,998; build `3053140`) reads coverage 1.078/1.129/1.103 against the scan's own
+  1.000/0.989/1.017 at front/three-quarter/graze — it never under-covers; the 8–13% oblique over-coverage is
+  crossed-card geometry, named as such. Its shadow law (`alphaTest = 0.5` cuts shadows by silhouette) is
+  source-verified in the vendored three r187 — `getDepthMaterial` copies `alphaMap`/`alphaTest`/`map` onto the depth
+  variant (`three.module.js` ~9341–9343) — and the on-scene A/B is the card-shadow witness lane. The main.js wiring
+  witness is running in a child browser lane; when its numbers land, **V-72** (`tmp/v72-card-draft.md`) opens as the
+  human's accept-the-cutouts card, with the three re-witness frames attached.
+
+**Queued behind the serial browser window:** candidate #2's probe runs, the GTAO seam v2 run (whose probe's
+browser-free self-test measures **38/38 PASS** today, and whose v1 found the horizon seam owner is the sheet, not the
+prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both `find_eye` centers are the pupils).
+File-only lane in flight: ROKU-03 soak digest #4. The soak itself is healthy at t=23,330 s: fishArtKiB flat at 40,337
+(digest #3: one distinct value across 91 extended-window stats), 0 art drops, fps median 30.6, longest stat gap 01:01
+(≈ the 60 s beat).
+
+**First commands.** `node tmp/v71/candidate2_sim.mjs` (~40 s, no browser — re-proves the candidate block before any
+window is spent); `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest` (browser-free, 38 checks);
+`.venv/bin/python tmp/v71/lateral_floor_model.py` (CPU steering model); `grep "STATS\[LIVE"
+tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1` (soak pulse).
+
 ## Status snapshot — 2026-12-06 afternoon (the fused school measured; eight verdicts now wait on the human word)
 
 **Eight verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69, V-70 and the new V-71**
