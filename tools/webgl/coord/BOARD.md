@@ -205,12 +205,20 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   all four signed verdicts re-measured green — V-70 274.9° / V-68 0 edges ×6 views /
   V-69 10.6% @ 2.33% / V-71 spread curve 95.0→93.8→**36.2**→35.8→36.0% (floor now above the
   cliff), published `pilot/fixtures/school_spacing_tv_v7.txt`. Natural fusion VOIDed on its
-  own control (30 own-px not returned) → **v8 clean-visit re-measure** is the check. Chains
-  1–2 voided by watched-tree writes mid-run (incl. this file — `coord/` IS watched); chain 3
-  ran with zero writes until END. Bookkeeping `c6542e1`, edits `2abf262`. Row 83 narrowed:
-  H1 scored 1/1 + 24×0px post-arrival; v8's rest control is a second observer.
-  NEXT: **V-66 fan LOD** (`tmp/v66-fan-lod-plan.md`; its writes wait for v8 END), combined
-  re-witness, then art lanes V-64/V-65.
+  own control (30 own-px not returned) → clean-visit re-measures: **v8 39.6% @ 0.77,
+  v9 68.8% @ 0.63** (both cert CLEAN, CONTROL clean). **Steering attempt 2 (pull halved,
+  push doubled, uncommitted) swept v10–v12: 66.7%/94.8%/91.8% @ medians 0.45–0.62 — worse,
+  REVERTED** (`tmp/school_sweep_20261207.log`; v12 cert-broken by an unexplained mid-run
+  reload). Correction-loop cap reached for V-71 steering; next diagnosis = `spawnSchool`
+  birth spacing (0.95 BL convoy / ±3.5u clumps), a different defect class. Chains 1–2 were
+  voided by watched-tree writes mid-run (incl. this file — `coord/` IS watched).
+  Bookkeeping `c6542e1`, edits `2abf262`. Row 83 narrowed: H1 1/1 + 24×0px post-arrival;
+  step footprint now localized (sand band, y 251–346 of 400, bottom-share 1.00) — H2 =
+  late texture upload (`tmp/step_texture_hunt.py`, next).
+  NEXT: fidelity re-run (`tmp/v66/fidelity_run.py tmp/v66/fidelity_far64.json 64`, first run
+  self-voided by my fish.js write mid-probe) + texture hunt chain, then **V-66 wiring**
+  (`tmp/v66-fan-lod-plan.md`), combined re-witness, then art lanes V-64/V-65 (children;
+  new child host `josh-desktop` = separate GPU from z13).
 - **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
   (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
   re-witness pass covers V-66/68/69/71 frames.

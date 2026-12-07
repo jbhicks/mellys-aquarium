@@ -312,6 +312,29 @@ def settle_picture(pg, p, a):
     return prev, a.settle_renders, steps, False
 
 
+def quiescence(pg, threshold, holds=3, max_reads=20):
+    """Render until `holds` consecutive adjacent pairs agree at the instrument's own
+    threshold. A paused scene with a pending one-shot scene event (the AGENTS-law
+    rest step - three visits of v6/v7/v8 each stepped once, ~5.7-5.9k grid px, and
+    the change HELD) must not be measured over: this gate burns any such step before
+    the A/B window opens. Returns (ok, reads_used, last adjacent step px)."""
+    prev = pg.evaluate(GRAB, {"stride": STRIDE, "png": False})
+    agree = 0
+    last_step = 0
+    for _ in range(max_reads):
+        nxt = pg.evaluate(GRAB, {"stride": STRIDE, "png": False})
+        d = sum(1 for x, y in zip(prev["luma"], nxt["luma"]) if abs(x - y) > threshold)
+        last_step = d
+        if d == 0:
+            agree += 1
+            if agree >= holds:
+                return True, agree + 1, 0
+        else:
+            agree = 0
+        prev = nxt
+    return False, max_reads, last_step
+
+
 def settled(pg, key, want_png, threshold, tries=4):
     """Read a frozen frame until two consecutive reads agree, and report what that cost.
 
@@ -796,15 +819,34 @@ def _measure(a, lines, p, views):
             if a.rest_reads:
                 first = pg.evaluate(GRAB, {"stride": STRIDE, "png": False})
                 rest = []
+                step_fp = None
                 for _k in range(a.rest_reads):
                     rr = pg.evaluate(GRAB, {"stride": STRIDE, "png": False})
                     d1 = sum(1 for x, y in zip(first["luma"], rr["luma"]) if abs(x - y) > 1)
                     dt = sum(1 for x, y in zip(first["luma"], rr["luma"]) if abs(x - y) > a.threshold)
                     rest.append((d1, dt))
-                p("      REST CONTROL (%d further renders, nothing touched): %s px differ by more than 1 luma after "
+                    if dt and step_fp is None:
+                        # name the region the step occupies: the first over-threshold read's
+                        # bounding box, centroid, and bottom-half share, in grid px.
+                        fw = rr["w"]; fh = rr["h"]
+                        xs0, xs1, ys0, ys1, sx, sy, n6 = fw, 0, fh, 0, 0, 0, 0
+                        for j, (x, y) in enumerate(zip(first["luma"], rr["luma"])):
+                            if abs(x - y) > a.threshold:
+                                xx, yy = j % fw, j // fw
+                                xs0 = min(xs0, xx); xs1 = max(xs1, xx)
+                                ys0 = min(ys0, yy); ys1 = max(ys1, yy)
+                                sx += xx; sy += yy; n6 += 1
+                        step_fp = "read %d: box x[%d..%d] y[%d..%d] centroid (%.0f, %.0f) %d px, " \
+                                  "bottom-half share %.2f" % (_k + 1, xs0, xs1, ys0, ys1,
+                                                              sx / max(n6, 1), sy / max(n6, 1), n6,
+                                                              sum(1 for j, (x, y) in enumerate(zip(first["luma"], rr["luma"]))
+                                                                  if abs(x - y) > a.threshold and j // fw >= fh // 2) / max(n6, 1))
+                p("      REST CONTROL (%d further renders, nothing touched): %s px differ by 1 luma after "
                   "each one; at this instrument's %.1f-luma threshold: %s px"
                   % (a.rest_reads, ", ".join(format(d1, ",") for d1, _ in rest), a.threshold,
                      ", ".join(format(dt, ",") for _, dt in rest)))
+                if step_fp:
+                    p("      STEP FOOTPRINT (first over-threshold read vs the control's first read): %s" % step_fp)
                 p("        %s" % ("so a residual measured the same way is a scene change, not render noise"
                                   if all(d1 == 0 and dt == 0 for d1, dt in rest) else
                                   "SO THIS PIPELINE DOES NOT DRAW THE SAME FRAME TWICE AT REST: every residual below "
@@ -866,11 +908,22 @@ def _measure(a, lines, p, views):
                 aa = pg.evaluate(GRAB, {"stride": STRIDE, "png": False})
                 w, h, sc = ref_a["w"], ref_a["h"], 1.0 / ref_a["stride"]
                 drift_raw, drift_thr, worst_aa = noise_floor(ref_a["luma"], aa["luma"], a.threshold)
-                with_school, r1, s1 = settled(pg, "with", bool(a.shots), a.threshold)
-                n = pg.evaluate(SET_VISIBLE, {"key": sid, "visible": False})
-                without, r2, s2 = settled(pg, "hidden", bool(a.shots), a.threshold)
-                pg.evaluate(SET_VISIBLE, {"key": sid, "visible": True})
-                restored, r3, s3 = settled(pg, "restored", False, a.threshold)
+                for ab_try in range(1, 4):
+                    q_ok, q_reads, q_step = quiescence(pg, a.threshold)
+                    if not q_ok:
+                        p("      quiescence: NOT STABLE after %d renders (last adjacent step %d px) - measuring anyway"
+                          % (q_reads, q_step))
+                    with_school, r1, s1 = settled(pg, "with", bool(a.shots), a.threshold)
+                    n = pg.evaluate(SET_VISIBLE, {"key": sid, "visible": False})
+                    without, r2, s2 = settled(pg, "hidden", bool(a.shots), a.threshold)
+                    pg.evaluate(SET_VISIBLE, {"key": sid, "visible": True})
+                    restored, r3, s3 = settled(pg, "restored", False, a.threshold)
+                    resid_pre = sum(1 for x, y in zip(with_school["luma"], restored["luma"])
+                                    if abs(x - y) > a.threshold)
+                    if resid_pre == 0 or ab_try == 3:
+                        break
+                    p("      A/B retry %d: %d px differ between the pre-hide baseline and the restored frame "
+                      "(the scene moved inside the A/B window); re-quieting" % (ab_try, resid_pre))
                 # the paired reference is the read taken immediately before the hide
                 A, B, C = with_school["luma"], without["luma"], restored["luma"]
                 thr = a.threshold
