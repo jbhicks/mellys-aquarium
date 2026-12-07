@@ -74,8 +74,13 @@ The revndk arc stays closed (clean-room only).
   (`tmp/v71/lateral_floor_model.py`) prices the candidate fix - also flooring the view-plane
   separation, uncapped in depth - at lateral NN 0.82-1.00 BL with 3D NN holding 1.00 and school
   x-extent 1.7 to 2.6-3.0 BL; a depth-capped variant was measured and rejected (0.50 BL on one
-  seed: deep pairs share the picture column too). Fusion is therefore only clearable by a
-  camera-aware floor, not by a wider 3D one.
+  seed: deep pairs share the picture column too). A real-JS sim of the actual candidate block
+  (`tmp/v71/candidate2_sim.mjs`) then caught two defects the force model could not see: written
+  as an else-branch the lateral floor is **starved** by the 3D floor (sight-line pairs re-enter
+  the 3D branch every frame and never reach it), and near-stacked pairs push along a noise
+  direction the y-band clamp eats; the fixed block (unconditional pass, deterministic
+  sight-line fallback axis) converges lateral NN 1.00 BL with 3D NN 1.00 BL, 9/9 runs. Fusion
+  is therefore only clearable by a camera-aware floor, not by a wider 3D one.
 - **A live-reload-watched tree is inside your instrument** (measured
   2026-12-06, `pilot/fixtures/reload_harness_v1.txt`). `tools/webgl/serve.py`
   bumps its bus when ANY file under its WATCH_PATHS changes mtime and reloads
