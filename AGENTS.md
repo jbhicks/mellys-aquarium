@@ -181,7 +181,13 @@ The revndk arc stays closed (clean-room only).
   (`pilot/fixtures/far_reef_sheet_cost_v1.txt`; its A/B frames and the panel
   `sheet_edge_cost_panel_v1.png` come from that same settled run). The horizon half of the law measures
   clear: smoothed full-width row profiles step at most 1.87 luma per row. Both audits
-  are report-only. Instrument law learned doing it, **and corrected the same day**:
+  are report-only. Annotated 2026-12-07: 1.87 is the *smoothed, full-width* number; unsmoothed 16-px flank windows
+  step 3.6-6.2 luma at the bg_reef/backdrop seam rows, and the seam owner is now measured — the sheet itself, not
+  the prepass (`pilot/gtao_horizon_seam_probe.py`, `fixtures/gtao_horizon_seam_v1.txt`, cert CLEAN: left-flank step
+  3.647 shipped vs 3.648 with GTAO off vs 3.649 sheets-excluded; the right flank flips to −6.111 with the pass off,
+  so AO was partly *canceling* a painted-in step). The v2 state (sheets excluded + distance-fogged AO, judged against
+  the `2_nogtao` zero-seam reference) is queued as `tmp/gtao-seam-v2-brief.md`. Instrument law learned doing it,
+  **and corrected the same day**:
   the first note here said the composer's `GTAOPass` is one frame stale after any
   scene change. It is not — `pilot/frozen_frame_staleness.py` re-measured it
   (`pilot/fixtures/frozen_frame_staleness_v1.txt`): with any pipeline that draws a
