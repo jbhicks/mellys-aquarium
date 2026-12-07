@@ -289,10 +289,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   model on the *same GPU* buys no parallelism, and a child driving a local browser
   contends with frozen-frame probes no matter which model slot it wears. Census as
   measured 2026-12-07: root `strixite/qwen3.8-flash-next` (.49, 256k, vision —
-  review/verdicts stay here); children `z13/Qwen4-35B-A3B` and
-  `lemonade/Qwen3.8-27B` (provider ids `z13`/`lemonade`, both on the ONE machine
-  and GPU **z13-omarchy** (.196) — the old registry slot name `z13-lemonade` is
-  retired; pick one model per window, not both);
+  review/verdicts stay here); child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M` on the ONE
+  machine and GPU **z13-omarchy** (.196). The `lemonade/Qwen3.8-27B-GGUF` row is
+  DELETED (human word 2026-12-07: "we should have deleted the qwen 3.8 model") — the
+  .196 server no longer answers it (two empty probes while Qwen4-35B on the same
+  server responded) and a child dispatched there died with "Model unavailable";
+  provider block and key removed from `~/.config/opencode/`. FULL model ids are
+  required — shortened forms are not dispatch-usable (measured by dispatch error);
   `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the

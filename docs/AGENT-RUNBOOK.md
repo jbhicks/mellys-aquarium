@@ -11,14 +11,17 @@ machine, with a different operator, can pick the project up and continue.
 | role | who | owns |
 |---|---|---|
 | **Orchestrator** | the primary coding session (this repo's `AGENTS.md` protocol) | research, planning, priorities, roadmap/story docs, **review**, promotion and deployment decisions |
-| **Implementation sub-agent** | **a non-root fleet model per the census in `AGENTS.md` (2026-12-07: `z13/Qwen4-35B-A3B…`, `lemonade/Qwen3.8-27B` on .196 — one GPU; or `josh-desktop/qwen4-35b-a3b-compact` on .221 — separate GPU; text-only, so art-review children need a vision endpoint)** | one narrowly scoped implementation task at a time: measuring, editing, running gates, producing candidate evidence |
+| **Implementation sub-agent** | **a non-root fleet model per the census in `AGENTS.md` (2026-12-07: `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M` on .196 — one machine; or `josh-desktop/qwen4-35b-a3b-compact` on .221 — separate GPU; both text-only, so every child returns numbers and paths and the orchestrator renders the visual verdict)** | one narrowly scoped implementation task at a time: measuring, editing, running gates, producing candidate evidence |
 
 The implementation sub-agent must be able to **read images** (contact sheets,
 zooms, GIF frames, tank captures) — art review is a visual judgement — UNLESS
 its brief's return format is numbers and file paths only and the orchestrator
 performs the visual verdict itself (the 2026-12-07 pattern for report-only
 source-forensics slices; `josh-desktop` is text-only, so it is legal there).
-On the current setup, a vision-capable child means the lemonade Qwen3.8 row.
+On the current setup there is NO vision-capable child (the lemonade Qwen3.8 row was
+deleted 2026-12-07): every child brief must return numbers and file paths, and the
+orchestrator performs every visual verdict itself — the evidence pass of the
+delegation-first law.
 
 ### Starting it
 
