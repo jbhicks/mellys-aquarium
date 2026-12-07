@@ -80,7 +80,13 @@ The revndk arc stays closed (clean-room only).
   the 3D branch every frame and never reach it), and near-stacked pairs push along a noise
   direction the y-band clamp eats; the fixed block (unconditional pass, deterministic
   sight-line fallback axis) converges lateral NN 1.00 BL with 3D NN 1.00 BL, 9/9 runs. Fusion
-  is therefore only clearable by a camera-aware floor, not by a wider 3D one.
+  is therefore only clearable by a camera-aware floor, not by a wider 3D one. Annotated 2026-12-07 evening: that camera-aware floor is SHIPPED (`fd7442b`,
+   suite 61/61) - candidate #2 (unconditional lateral pass + deterministic sight-line fallback axis) measures
+   fusion 25.4/28.5% on two cert-CLEAN visits, median nearest 1.09/1.19 spec BL, projected-gap median 0.2/0.48
+   fish-widths (`pilot/fixtures` pending, records `tmp/v71/natural_v14_{4,5}.txt`); a third visit self-voided on
+   its own A/A control (5,060 px drift) - the control, not the fish, was the failure. The eye agrees: the v13
+   57.7% layout clumps into one yellow mass, the 28.5% candidate layout keeps every tang a distinct animal while
+   the school still reads as a school.
 - **A live-reload-watched tree is inside your instrument** (measured
   2026-12-06, `pilot/fixtures/reload_harness_v1.txt`). `tools/webgl/serve.py`
   bumps its bus when ANY file under its WATCH_PATHS changes mtime and reloads
