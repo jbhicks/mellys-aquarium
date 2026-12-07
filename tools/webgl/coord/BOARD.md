@@ -136,7 +136,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
   - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane:** detached setsid driver
     `tmp/v71/soak/digest6_driver.py` (launched 16:2x via `bash tmp/v71/soak/digest6_launch.sh`,
-    detached pid 683552, own session, log line advancing 15/30->17/30 at fishArtKiB=39,517;
+    detached pid 683552, own session; plateau at 39,517 REACHED 27/30 then BROKE 16:2x as parrotfish/convict/ornate sets baked (BOOT lines total=39,517) and the level moved to 39,927 — watcher reset to 1/30, exactly the mid-session-plateau risk caveat (a) predicted;
     `tail -3 tmp/v71/soak/digest6_driver.log` = liveness). TWO caveats root carries into the
     digest-6 judgment: (a) 39,517 is 815 KiB BELOW the pre-reboot 40,337 plateau — species bake
     as the random fleet draws them, so the 30-flat-line fire may catch a mid-session level; if the
