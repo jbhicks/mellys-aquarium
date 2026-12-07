@@ -138,7 +138,12 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt` (self-tested both
     ways on synthetic records: ACCEPT exit 0, REJECT exit 1). NEXT: root judges
     per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
-  - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane:** detached setsid driver
+  - **ROKU-03 router forensics for the RESTART — CLOSED measured-negative (child
+    josh-desktop/qwen4-35b-a3b-compact, honest stop on my brief's stale venv path; root smoke test:
+    system python3 imports the helper, SSH OK):** logread ring had rolled past the 15:12-15:22 window
+    (oldest 15:51:13, ~45-min retention), no rotated logs. Cause UNKNOWN stands. `tmp/v71/soak/router_reboot_forensics.txt`.
+  - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane (launch by child
+    josh-desktop/qwen4-35b-a3b-compact):** detached setsid driver
     `tmp/v71/soak/digest6_driver.py` (launched 16:2x via `bash tmp/v71/soak/digest6_launch.sh`,
     detached pid 683552, own session; plateau at 39,517 REACHED 27/30 then BROKE 16:2x as parrotfish/convict/ornate sets baked (BOOT lines total=39,517) and the level moved to 39,927 — watcher reset to 1/30, exactly the mid-session-plateau risk caveat (a) predicted;
     `tail -3 tmp/v71/soak/digest6_driver.log` = liveness). TWO caveats root carries into the
