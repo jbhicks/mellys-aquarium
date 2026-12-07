@@ -66,7 +66,16 @@ The revndk arc stays closed (clean-room only).
   pixel returned (`pilot/fixtures/school_spacing_tv_v6.txt`); and the
   hand-arranged curve on that same cert-CLEAN page prices the fix - 0.75 BL
   still fuses at 94.1%, 1.0 BL drops to 27.3% - so the code's 0.75
-  separation floor sits under the cliff.
+  separation floor sits under the cliff. Annotated 2026-12-07: the floor is now 1.0 BL as a
+  positional constraint, and it holds **in 3D** - median NN 1.00/1.19/1.01 spec BL over three
+  cert-CLEAN visits (`c3c8c0e`, `tmp/v71/natural_v13_*.txt`) - yet fusion stays at 43.7-67.0%,
+  because the metric is 2D: the same records print the median closest pair at **0.0 projected
+  fish-widths**, pairs spending their separation along the sight line. A pure-CPU steering model
+  (`tmp/v71/lateral_floor_model.py`) prices the candidate fix - also flooring the view-plane
+  separation, uncapped in depth - at lateral NN 0.82-1.00 BL with 3D NN holding 1.00 and school
+  x-extent 1.7 to 2.6-3.0 BL; a depth-capped variant was measured and rejected (0.50 BL on one
+  seed: deep pairs share the picture column too). Fusion is therefore only clearable by a
+  camera-aware floor, not by a wider 3D one.
 - **A live-reload-watched tree is inside your instrument** (measured
   2026-12-06, `pilot/fixtures/reload_harness_v1.txt`). `tools/webgl/serve.py`
   bumps its bus when ANY file under its WATCH_PATHS changes mtime and reloads
