@@ -27,15 +27,17 @@ moved no gate, shipped no bytes to the device, and every aquarium commit stays l
   crossed-card geometry, named as such. Its shadow law (`alphaTest = 0.5` cuts shadows by silhouette) is
   source-verified in the vendored three r187 — `getDepthMaterial` copies `alphaMap`/`alphaTest`/`map` onto the depth
   variant (`three.module.js` ~9341–9343) — and the on-scene A/B is the card-shadow witness lane. The main.js wiring
-  witness is running in a child browser lane; when its numbers land, **V-72** (`tmp/v72-card-draft.md`) opens as the
-  human's accept-the-cutouts card, with the three re-witness frames attached.
+  witness CLOSED clean 2026-12-07 (child z13, BOARD `1e8e95e`): all six far spots carry **24 card meshes** (6 x 4
+  planes), `alphaTest 0.5` live, corals 113/113, the lone console 404 is /favicon.ico, main.js reverted. **V-72**
+  (`tmp/v72-card-draft.md`) is drafted with those numbers filled; it opens once the shadow lane's figures land.
 
-**Queued behind the serial browser window:** candidate #2's probe runs, the GTAO seam v2 run (whose probe's
-browser-free self-test measures **38/38 PASS** today, and whose v1 found the horizon seam owner is the sheet, not the
-prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both `find_eye` centers are the pupils).
-File-only lane in flight: ROKU-03 soak digest #4. The soak itself is healthy at t=23,330 s: fishArtKiB flat at 40,337
-(digest #3: one distinct value across 91 extended-window stats), 0 art drops, fps median 30.6, longest stat gap 01:01
-(≈ the 60 s beat).
+**Queued behind the serial browser window (candidate #2 is RUNNING there):** the V-66 card-shadow witness,
+the GTAO seam v2 run (whose probe's browser-free self-test measures **38/38 PASS** today, and whose v1 found the
+horizon seam owner is the sheet, not the prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both
+`find_eye` centers are the pupils; the shipped file-space probe corroborates them at 2 px / 10 px — see DECISION-LOG
+`eae64e7`).
+File-only lanes: ROKU-03 soak digests — #4 recorded (window t=21,285-25,315 s: fishArtKiB one distinct value 40,337,
+0 drops, fps min 28.4 / med 30.45); #5 waits on its driver (`tmp/v71/soak/digest5_driver.py`) for a 30-stat window.
 
 **First commands.** `node tmp/v71/candidate2_sim.mjs` (~40 s, no browser — re-proves the candidate block before any
 window is spent); `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest` (browser-free, 38 checks);
