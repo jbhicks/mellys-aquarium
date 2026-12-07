@@ -197,9 +197,17 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   rewrite it when the shadow re-measure lands. NEXT: serial verification chain RUNNING
   (pid `3714096`, log `tmp/probe_chain_20261208.log`: ceiling → plane-edge → shadow →
   rest-step-extended); school probe deliberately WAITs for B2 (fixture writes reload pages).
-- **WIRING lane (child B2, in flight):** add `reef_screen_density` report-only stage to
-  `tools/check_all.py` per the `snout-profile` precedent; must exit 0 on a down server.
-  NEXT: orchestrator runs quick suite after B1+B2 land.
+- **WIRING lane DONE 2026-12-08 (`8f0aadf`):** `reef-screen-density` report-only stage in
+  QUICK, system `python3` (the repo `.venv` has no playwright — measured), `--suite` mode
+  exits 0 even with :8091 down. Side finding filed in the commit note: pre-existing
+  table-mode `KeyError: 'family'` (JS returns `label`), `--suite`/`--json` paths unaffected.
+- **VERIFICATION chain 2 RUNNING (pid `3739553`,
+  `tmp/probe_chain2_20261208.log`):** ceiling → plane-edge → shadow → school(spread curve)
+  → rest-step. Chain 1 was VOIDED by the reload law re-enacting itself: B1's four edits
+  landed *while* its pages loaded, so ceiling read the new uTop (274.8° ✓) but plane-edge
+  caught width 120 mid-edit, and ceiling's second evaluate died on a live reload. Live
+  scene since verified 140-wide + `8630f0`. NEXT: read chain2 results, then V-66 fan LOD
+  (`tmp/v66-fan-lod-plan.md`) and the combined re-witness; art lanes V-64/V-65 behind that.
 - **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
   (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
   re-witness pass covers V-66/68/69/71 frames.
