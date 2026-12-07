@@ -1309,3 +1309,9 @@ python tools/deploy_roku.py --witness=8
 
 A green tree on arrival is the baseline; anything red predates the new
 session.
+
+## 2026-12-07 — SOAK INCIDENT + INSTRUMENT FIX (ROKU-03)
+
+- **What the log actually shows:** the build-47 soak console went silent 2026-12-05 23:30 (last STATS: `t=260964s fps=43.5 phase=night fish=34`, no crash output), then the recorder printed `GAP ... (socket still open)` 1,643 times over ~34 h. The device restarted the screensaver 2026-12-07 ~08:08 (new-session `t` counter seen at 09:49) — the recorder **missed it entirely**: its timeout path never dropped the dead console socket. So "in flight since Dec 4" was false in both directions: dead channel for 33 h, blind recorder for the revival.
+- **Instrument fix (committed today, `tools/sim/roku03_soak_recorder.py`):** (1) FORCE RECONNECT after 900 s of zero bytes; (2) a lower `t` after ≥30 min silence is now tagged `RESTART` and re-seeds the LIVE clock instead of mislabelling the revived soak `REPLAY` forever. Verified live: new recorder streams `STATS[LIVE]` (t=6310→6371, fps 30.3–30.9, fish 9→26 churn), watchdog rearmed (12 h, 12-min stall).
+- **Dec-5 23:30 cause of death: UNKNOWN — no console evidence exists** (silent exit, no BSP dump; the 23:28 fish=24→34 night-phase spike is context, NOT an attribution). If it recurs, the same silence will be visible — and now the recorder will at least watch the revival. Log kept as `tmp/logs/roku03-soak-v0.25.47-20261204a.DECEASED-20261207.log`; live soak is `...-20261207a.log`.

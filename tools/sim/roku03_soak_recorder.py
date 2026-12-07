@@ -143,6 +143,7 @@ def main():
     max_t, dedupe_dropped = _dedupe_and_seed()
     lines_seen, stats_seen = 0, 0
     last_stats_wall = 0.0
+    last_rx_wall = time.time()
     with open(LOG, "a") as f:
         ident = _device_identity()
         f.write("%s SOAK START pid=%d target=%s:%d\n" % (stamp(), __import__("os").getpid(), IP, PORT))
@@ -166,6 +167,7 @@ def main():
                     buf = b""
                 sock.settimeout(75)
                 d = sock.recv(4096)
+                last_rx_wall = time.time()
                 if not d:
                     raise ConnectionError("closed by device")
                 buf += d
@@ -179,6 +181,14 @@ def main():
                     if m:
                         stats_seen += 1
                         t_s = int(m.group(1))
+                        # A lower t after a long silence is a NEW session on the
+                        # device (the app restarted), not backlog replay - name it
+                        # and re-seed the clock, so a revived soak reads LIVE again
+                        # instead of mislabelling every future line REPLAY.
+                        if t_s < max_t - 300 and time.time() - last_stats_wall > 1800:
+                            f.write("%s RESTART device t reset %ds -> %ds; re-seeding\n"
+                                    % (stamp(), max_t, t_s))
+                            max_t = 0
                         tag = "LIVE " if t_s > max_t else "REPLAY"
                         if t_s > max_t:
                             max_t = t_s
@@ -193,6 +203,21 @@ def main():
                     f.write("%s GAP no advancing stats for %ds (socket still open)\n"
                             % (stamp(), int(time.time() - last_stats_wall)))
                     f.flush()
+                # 2026-12-07 soak-blindness fix: the Roku console socket can go
+                # permanently silent while still open (it died with the app around
+                # the Dec 5 23:30 stats dropout, then served GAP lines for 34 h -
+                # including through a screensaver restart at 08:08 it never saw).
+                # After 15 min with zero BYTES, drop the socket and reconnect; the
+                # backlog replay + LIVE/REPLAY bookkeeping below absorb the overlap.
+                if time.time() - last_rx_wall > 900:
+                    f.write("%s FORCE RECONNECT after %ds of total byte silence\n"
+                            % (stamp(), int(time.time() - last_rx_wall)))
+                    f.flush()
+                    try:
+                        sock.close()
+                    except OSError:
+                        pass
+                    sock = None
             except OSError as e:
                 f.write("%s DISCONNECT %s; retry in 60s\n" % (stamp(), e)); f.flush()
                 try:
