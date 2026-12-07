@@ -447,10 +447,19 @@ function spawnSchool(spec, atEdge) {
   return n;
 }
 
+const __v71Vdir = new THREE.Vector3();
 function schoolSpacingConstraint() {
-  // V-71 positional floor: force separation cannot hold the 1.0 BL spacing
-  // (equilibrium sits below it by construction — tmp/v71/convoy_equilibrium.py).
-  // Same-school pairs under the floor are projected apart once per frame.
+  // V-71 floors: (a) 3D floor — force separation alone could never hold 1.0 BL,
+  // the convoy equilibrium sits below it (tmp/v71/convoy_equilibrium.py; measured
+  // 0.77/0.63 pre-fix); (b) LATERAL floor, candidate #2 — a 3D floor alone still
+  // fuses (43.7-67%, tmp/v71/natural_v13_*): separation spent along the sight
+  // line projects to 0.0 fish-widths. Pairs near enough to collide on screen are
+  // also floored IN THE VIEW PLANE, orthogonal to the live camera axis.
+  let vx = 0, vy = 0, vz = 1;
+  if (window.__camera) {
+    window.__camera.getWorldDirection(__v71Vdir);
+    vx = __v71Vdir.x; vy = __v71Vdir.y; vz = __v71Vdir.z;
+  }
   for (let i = 0; i < fleet.length; i++) {
     const a = fleet[i], sa = a.school;
     if (!sa) continue;
@@ -460,15 +469,49 @@ function schoolSpacingConstraint() {
       let dx = b.pos.x - a.pos.x, dy = b.pos.y - a.pos.y, dz = b.pos.z - a.pos.z;
       const minD = Math.max(a.len, b.len) * 1.0;
       let d2 = dx * dx + dy * dy + dz * dz;
-      if (d2 >= minD * minD) continue;
-      if (d2 < 1e-8) { dx = minD; dy = 0; dz = 0; d2 = minD * minD; }
-      const d = Math.sqrt(d2);
-      const corr = (minD - d) * 0.5;
-      const nx = dx / d, ny = dy / d, nz = dz / d;
-      a.pos.x -= nx * corr; a.pos.z -= nz * corr;
-      b.pos.x += nx * corr; b.pos.z += nz * corr;
-      a.pos.y = clamp(a.pos.y - ny * corr * 0.4, -4.8, 5.0);
-      b.pos.y = clamp(b.pos.y + ny * corr * 0.4, -4.8, 5.0);
+      if (d2 < minD * minD) {                       // (a) 3D floor
+        if (d2 < 1e-8) { dx = minD; dy = 0; dz = 0; d2 = minD * minD; }
+        const d = Math.sqrt(d2);
+        const corr = (minD - d) * 0.5;
+        const nx = dx / d, ny = dy / d, nz = dz / d;
+        a.pos.x -= nx * corr; a.pos.z -= nz * corr;
+        b.pos.x += nx * corr; b.pos.z += nz * corr;
+        a.pos.y = clamp(a.pos.y - ny * corr * 0.4, -4.8, 5.0);
+        b.pos.y = clamp(b.pos.y + ny * corr * 0.4, -4.8, 5.0);
+        dx = b.pos.x - a.pos.x; dy = b.pos.y - a.pos.y; dz = b.pos.z - a.pos.z;
+      }
+      // (b) the lateral floor — every pair, EVERY frame, including pairs the 3D floor just
+      // touched. (Real-JS sim tmp/v71/candidate2_sim.mjs: as an else-branch to (a) it was
+      // starved — depth-stacked pairs pushed to exactly the 3D floor re-entered (a) every
+      // frame and never reached this check. The Python model avoided this with two passes.)
+      {
+        const dd = dx * vx + dy * vy + dz * vz;
+        let lx = dx - vx * dd, ly = dy - vy * dd, lz = dz - vz * dd;
+        let l2 = lx * lx + ly * ly + lz * lz;
+        if (l2 >= minD * minD) continue;
+        let l = Math.sqrt(l2);
+        let nx, ny, nz;
+        if (l2 < 0.0625 * minD * minD) {
+          // Near-stacked on the sight line: l is noise and its direction points the push
+          // nearly anywhere (CPU sim tmp/v71/candidate2_sim.mjs measured: the noise push
+          // went vertical, the y-band clamp ate it, and the pair stayed at lateral 0.02 BL
+          // forever — the exact stuck state this floor exists to break). Push instead along
+          // a deterministic view-plane horizontal axis, parity-decided per pair.
+          let fx = -vz, fy = 0, fz = vx;
+          if (fx * fx + fz * fz < 1e-6) { fx = 0; fy = vz; fz = -vy; }
+          const fn = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
+          const s = ((i + j) % 2 === 0) ? 1 : -1;
+          l = Math.max(l, 0.25 * minD);
+          nx = s * fx / fn; ny = s * fy / fn; nz = s * fz / fn;
+        } else {
+          nx = lx / l; ny = ly / l; nz = lz / l;
+        }
+        const corr = (minD - l) * 0.5;
+        a.pos.x -= nx * corr; a.pos.z -= nz * corr;
+        b.pos.x += nx * corr; b.pos.z += nz * corr;
+        a.pos.y = clamp(a.pos.y - ny * corr * 0.4, -4.8, 5.0);
+        b.pos.y = clamp(b.pos.y + ny * corr * 0.4, -4.8, 5.0);
+      }
     }
   }
 }

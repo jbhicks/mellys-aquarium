@@ -120,20 +120,30 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     `__fleet`; then ~1 def per 50-150 s swiftshader, 113 done ~1000-1100 s). Probes that touch
     scans must wait for `__corals.length >= 113`, not just fish. `__reefLoaded` is not a
     completion flag (set 0, never 1).
-  - **V-71 candidate #2 (lateral/view-plane floor) — RUNNING (child z13):** brief
-    `tmp/v71-camera-floor-brief.md`; real-JS pre-flight converged lateral NN 1.00 BL / 3D NN
-    1.00 BL 9/9; returns `tmp/v71/natural_v14_{4,5,6}.txt` + `candidate2.patch`, always reverts
-    fish.js; verdict by `.venv/bin/python tmp/v71/verdict_v14.py tmp/v71/natural_v14_*.txt`
-    (self-controlled: convicts 3/3 v13 records). NEXT: root judges return; commit-or-revert per bar.
-  - **QUEUED behind candidate #2, in order:** (1) V-66 card-shadow witness
-    `tmp/v66-card-shadow-brief.md` (24-mesh law + clone-before-toggle SHARING LAW + tee record);
+  - **V-71 candidate #2 (lateral/view-plane floor) — ACCEPTED + PROMOTED (root judgment):**
+    judge `tmp/v71/verdict_v14.py` on the child's three visits — v14_4 PASS (fusion 25.4%,
+    median 1.09 spec BL, projected gap 0.2, cert 1, control clean), v14_5 PASS (28.5%, 1.19,
+    0.48, cert 1, clean); v14_6 self-VOIDED on its A/A control (5,060 px) — control working
+    as designed, all four bars numerically met (19.1%). Root eye: v13 layout `dbc591baf995`
+    (57.7%) clumps into one yellow mass vs candidate layout `31169f7809b7` (28.5%) every tang
+    distinct yet school-like (shared heading/band, no unintended pitch). `check_all --full`
+    **61 pass 0 fail** (`tmp/checkall/candidate2_promo.log`) with `tmp/v71/candidate2.patch`
+    applied (unconditional lateral pass + re-derived delta + deterministic sight-line fallback
+    axis). Commit = this row's hash. Fusion law note in AGENTS updated same round.
+  - **BROWSER QUEUE NOW OPEN (suite done), in order:** (1) V-66 card-shadow witness
+    `tmp/v66-card-shadow-brief.md` — probe ALREADY AUTHORED root-side (`tmp/v66/card_shadow_probe.py`,
+    py_compile + node --check clean): run it, don't rewrite; tee to `tmp/v66/card_shadow.txt`;
     (2) GTAO seam v2 `tmp/gtao-seam-v2-brief.md` (self-test 38/38 measured); (3) V-64/65 paint
     slice `tmp/v6465-paint-slice-brief.md` (centers eye-attested, all CLI literals verified;
     root paint dry-run: convict ring -103.9 vs surround, garibaldi +32.4 luma, painted_px 3052/3476
     — gate `<=300 STOP` clear before a window is spent). Sea-fan verdict rides as new **V-72**
     (`tmp/v72-card-draft.md`).
-  - **ROKU-03 digest #4 — RUNNING (child josh-desktop, file-only, t > 21,225 window).**
-    Digest #3 recorded `ea42661`; soak healthy t=25,195 s, fishArtKiB one value 40,337, 0 drops.
+  - **ROKU-03 digests #4/#5 + RESTART event — RECORDED (file lane, detached drivers).**
+    #4 (t=21,285-25,315, 68 stats): one value 40,337, 0 drops. Device REBOOTED ~15:17:52
+    (recorder `RESTART device t reset 25435s -> 1444s` at 15:41:56; cause unknown, no crash
+    output; re-seed worked). #5 = post-reboot session (38 LIVE stats t=1,444-3,670): art
+    re-forming 20 distinct values to 39,517 KiB, 0 drops, fps min 29.9/med 30.4 — plateau
+    is a per-session end state; digest #6 rides when flat. `tmp/v71/soak/digest5.txt`.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
