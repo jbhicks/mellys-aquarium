@@ -33,7 +33,7 @@ export function createWater(scene, renderer) {
   // A measured fact, not a taste call: at 0.5 the fish shadows averaged 4.5%
   // luminance depth - technically present, practically invisible. Underwater
   // noon shadows are dark pools; soft (radius 4) but clearly seen.
-  if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.85;
+  if ('intensity' in topSun.shadow) topSun.shadow.intensity = 0.40;
   scene.add(topSun);
   // PSYCHE fix after J-gate bisect: 0x7fe9ff (hue 192°) slid lit pale-fin
   // highlights from the gate's blue band into cyan; keep it electric but hold
@@ -58,7 +58,7 @@ export function createWater(scene, renderer) {
       // the seam. Camera maths (pos z48, fov32, backdrop z-48): frame-top lands
       // at backdrop uv.y ~0.59, so the ceiling colour must ramp in BELOW that
       // (see the gradient window in the shader) or it never reads violet.
-      uTop: { value: new THREE.Color(0x9b30f0) },
+      uTop: { value: new THREE.Color(0x8630f0) },
       // uMid and uLow are the fog colour: the water has to meet the far sand
       // without a seam, so only the upper half carries the gradient.
       // VERIFY-09 delta 5 (2026-11-24): desaturated toward the A1/A2/A4 anchors;
@@ -201,7 +201,7 @@ export function createWater(scene, renderer) {
     scene.add(mesh);
     return mesh;
   }
-  bgLayer('/images/scenery/bg_reef.png', 120, 120 * (95 / 640), 0, -5.4, -36, 0.12);
+  bgLayer('/images/scenery/bg_reef.png', 140, 140 * (95 / 640), 0, -5.4, -36, 0.12);
   // 140 wide: the plane's side edges must leave the frame (no plane edge inside it)
   // A/B: the ghost-tube art reads worse than no layer; kept off pending new source art.
   // bgLayer('/images/scenery/mid_reef.png', 140, 140 * (183 / 1003), 0, -5.2, -26, 0.16);

@@ -596,7 +596,7 @@ function spawnSchool(spec, atEdge) {
         const dy = f.pos.y - o.pos.y;
         const dz = f.pos.z - o.pos.z;
         const d2 = dx * dx + dy * dy + dz * dz;
-        const minD = (o.school === f.school) ? f.len * 0.75 : (f.len + o.len) * 0.38;
+        const minD = (o.school === f.school) ? f.len * 1.0 : (f.len + o.len) * 0.38;
         if (d2 > 1e-4 && d2 < minD * minD) {
           const d = Math.sqrt(d2);
           const push = (1 - d / minD) * f.speed * 1.4;
