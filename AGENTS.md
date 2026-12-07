@@ -210,6 +210,21 @@ how to keep or rebuild its context, how to recover from a model-server error,
 which gates must pass before a promotion, and how the Roku is deployed and
 witnessed. Read it before handing work to a sub-agent on a new machine.
 
+- **Delegation-first law (human instruction 2026-12-07):** the root model's lane
+  is *design, dispatch, verdicts, and human-facing prose* — everything mechanical
+  defaults to a child. Root may run a step itself only when it is (a) a frozen-frame
+  or quiescence-gated probe needing serialization, (b) a visual verdict or hub/verify
+  text, (c) brief authoring (the design artifact a child executes), or (d) git
+  push/deploy decisions. Every other backlog item — probe *runs*, Blender builds,
+  parameter sweeps, bake/film drivers, git and file forensics, log digests — ships as
+  a child lane with a brief that quotes the full context a weaker brain needs (the
+  large-context fleet slots exist for this): exact commands, expected literal outputs,
+  exact paths, stop conditions, and a return format of numbers and file paths. If a
+  lane has run two root-side steps that fail that test, the third step is a brief, not
+  another root-side command. **Every promotion round ends root-side with the evidence
+  pass:** the orchestrator pulls the visual artifact (`grab()` frames, legends, panels),
+  looks at it itself, and attaches it to the card before the human is asked — a green
+  child report is never forwarded unread.
 - **Small default batches:** prefer one species, one defect class, or one
   measurable milestone per assignment. A task should produce an inspectable
   candidate quickly, not disappear into a night-long re-export/re-film loop.
