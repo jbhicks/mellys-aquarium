@@ -11,16 +11,19 @@ machine, with a different operator, can pick the project up and continue.
 | role | who | owns |
 |---|---|---|
 | **Orchestrator** | the primary coding session (this repo's `AGENTS.md` protocol) | research, planning, priorities, roadmap/story docs, **review**, promotion and deployment decisions |
-| **Implementation sub-agent** | **Qwen served by strixite** (`local/qwen3.8-flash-next` in the current harness) | one narrowly scoped implementation task at a time: measuring, editing, running gates, producing candidate evidence |
+| **Implementation sub-agent** | **a non-root fleet model per the census in `AGENTS.md` (2026-12-07: `z13/Qwen4-35B-A3B…`, `lemonade/Qwen3.8-27B` on .196 — one GPU; or `josh-desktop/qwen4-35b-a3b-compact` on .221 — separate GPU; text-only, so art-review children need a vision endpoint)** | one narrowly scoped implementation task at a time: measuring, editing, running gates, producing candidate evidence |
 
 The implementation sub-agent must be able to **read images** (contact sheets,
-zooms, GIF frames, tank captures) — art review is a visual judgement. On the
-current setup this means Qwen image input plus strixite vision are enabled.
+zooms, GIF frames, tank captures) — art review is a visual judgement — UNLESS
+its brief's return format is numbers and file paths only and the orchestrator
+performs the visual verdict itself (the 2026-12-07 pattern for report-only
+source-forensics slices; `josh-desktop` is text-only, so it is legal there).
+On the current setup, a vision-capable child means the lemonade Qwen3.8 row.
 
 ### Starting it
 
 ```
-subagent(agent="general", model="local/qwen3.8-flash-next", sessionID=<existing?>, prompt=<brief>)
+subagent(agent="general", model="<a non-root fleet id from the AGENTS.md census>", sessionID=<existing?>, prompt=<brief>)
 ```
 
 - `sessionID` — reuse it for follow-ups on the same task to keep context.
@@ -28,11 +31,11 @@ subagent(agent="general", model="local/qwen3.8-flash-next", sessionID=<existing?
   self-contained: current state, exact files, acceptance criteria, the evidence
   to produce, and what must not be touched.
 - The model id is machine-specific. Discover the available ids with the
-  harness's model listing tool; the requirement is *a strixite-served Qwen with
-  vision*. If the exact id is missing, do not silently substitute a weaker
-  model — say so and pick the closest capable one explicitly.
+  harness's model listing tool and dispatch per the model-hierarchy law: never
+  the root's own id, prefer a child on a GPU host that is idle for the lane's
+  tools (remember: a child's tools run on THIS host — see the scheduling law).
 - Do not set `model` unless the operator has asked for a specific one; the
-  project default is the strixite Qwen above.
+  project default is the census-preferred child for the current window.
 
 ### Known failure and recovery
 

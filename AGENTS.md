@@ -268,6 +268,24 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   picks a cloud model, that model is the root and every local model becomes an
   available child, so heavy lifting is parceled to the local fleet instead of
   burning cloud quota.
+- **Fleet census and child-scheduling law (2026-12-07):** the census is a measured
+  table, and a child lane schedules by HOST, not just by model. Tool calls of every
+  child execute on the orchestrator's host — only inference is remote — so a second
+  model on the *same GPU* buys no parallelism, and a child driving a local browser
+  contends with frozen-frame probes no matter which model slot it wears. Census as
+  measured 2026-12-07: root `strixite/qwen3.8-flash-next` (.49, 256k, vision —
+  review/verdicts stay here); children `z13/Qwen4-35B-A3B` and
+  `lemonade/Qwen3.8-27B` (both .196, ONE GPU — pick one per window, not both);
+  `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
+  and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
+  lanes whose return is numbers and file paths, since the visual verdict rides the
+  orchestrator anyway); `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
+  Scheduling rules: (1) while a frozen-frame or quiescence-gated probe is live,
+  dispatch only children whose current step is file/CPU work; browser-heavy slices
+  queue behind it; (2) every dispatched lane records its model id in its `BOARD`
+  row, so fleet under-use is visible instead of folklore; (3) a census claim
+  (vision, tool-calling, tok/s) is quoted only from a measurement, re-measured
+  when the endpoint moves.
 - **Durable scratch lives in the repo, not /tmp/opencode (2026-11-29):**
   `/tmp/opencode/` was wiped mid-session (13:47, alongside a child-bootstrap
   marker) — the overnight soak raw log and every brief/snapshot/control in it
