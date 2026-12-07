@@ -20,7 +20,10 @@ moved no gate, shipped no bytes to the device, and every aquarium commit stays l
   to 0.82–1.00 BL; a depth-capped variant measured 0.50 BL on one seed and was rejected), then a real-JS sim running
   the candidate block verbatim, which caught two defects the Python model could not see (an else-branch starved by the
   3D floor; noise-direction pushes eaten by the y-band clamp). Fixed block, measured: **lateral NN 1.00 BL, 3D NN
-  1.00 BL, 9/9 runs** (n=4,5,6 × 3 seeds) at x-extent 1.7/2.0/2.6 BL. Dispatch-ready brief `tmp/v71-camera-floor-brief.md`.
+  1.00 BL, 9/9 runs** (n=4,5,6 × 3 seeds) at x-extent 1.7/2.0/2.6 BL. **CLOSED — candidate #2 PROMOTED 2026-12-07
+  (`fd7442b`)**: two cert-CLEAN browser visits PASS every bar (fusion 25.4%/28.5% ≤ 40, median 1.09/1.19 spec BL,
+  projected gap 0.2/0.48 > 0, controls clean; v14_6 self-voided on its A/A control as designed), `check_all --full`
+  61/61 green, root eye confirms distinct-yet-school-like. Fixture promotion pending (natural_v14_4/5 → pilot/fixtures).
 - **V-66 (lighter far fans), option A executed.** The crossed alpha-card proxy `tmp/v66/fan_far_card.glb` (8 faces
   against the shipped small's 71,998; build `3053140`) reads coverage 1.078/1.129/1.103 against the scan's own
   1.000/0.989/1.017 at front/three-quarter/graze — it never under-covers; the 8–13% oblique over-coverage is
@@ -31,13 +34,15 @@ moved no gate, shipped no bytes to the device, and every aquarium commit stays l
   planes), `alphaTest 0.5` live, corals 113/113, the lone console 404 is /favicon.ico, main.js reverted. **V-72**
   (`tmp/v72-card-draft.md`) is drafted with those numbers filled; it opens once the shadow lane's figures land.
 
-**Queued behind the serial browser window (candidate #2 is RUNNING there):** the V-66 card-shadow witness,
-the GTAO seam v2 run (whose probe's browser-free self-test measures **38/38 PASS** today, and whose v1 found the
-horizon seam owner is the sheet, not the prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both
-`find_eye` centers are the pupils; the shipped file-space probe corroborates them at 2 px / 10 px — see DECISION-LOG
-`eae64e7`).
-File-only lanes: ROKU-03 soak digests — #4 recorded (window t=21,285-25,315 s: fishArtKiB one distinct value 40,337,
-0 drops, fps min 28.4 / med 30.45); #5 waits on its driver (`tmp/v71/soak/digest5_driver.py`) for a 30-stat window.
+**Browser window (serial):** the V-66 card-shadow witness is RUNNING there (child z13, root-authored probe
+`tmp/v66/card_shadow_probe.py` — run-only lane). Queued behind it: the GTAO seam v2 run (whose probe's browser-free
+self-test measures **38/38 PASS** today, and whose v1 found the horizon seam owner is the sheet, not the
+prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both `find_eye` centers are the pupils; the
+shipped file-space probe corroborates them at 2 px / 10 px — see DECISION-LOG `eae64e7`).
+File-only lanes: ROKU-03 soak — the device **rebooted ~15:17:52** (recorder RESTART marker, cause unknown, no crash
+output); digest #4 recorded pre-reboot (68 stats, one fishArtKiB value 40,337, 0 drops) and digest #5 recorded the
+post-reboot session (38 stats t=1,444-3,670: art re-forming 20 distinct values to 39,517 KiB, 0 drops, fps min 29.9 /
+med 30.4 — the flat 40,337 is a per-session end state; digest #6 rides when the level goes flat).
 
 **First commands.** `node tmp/v71/candidate2_sim.mjs` (~40 s, no browser — re-proves the candidate block before any
 window is spent); `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest` (browser-free, 38 checks);
