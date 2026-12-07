@@ -15,17 +15,17 @@ ranked table plus the fleet-wide totals, so "one bad fan" and "the whole reef is
 are distinguishable.
 
 THRESHOLD. --flag N (default 8 tri/px^2) marks an object over-dense. The number is a report convention, not
-a gate: nothing here is wired into check_all, and this tool changes no bytes.
+a gate. check_all runs this as the report-only "reef-screen-density" stage (--suite: exit 0 no matter what,
+including a down :8091); this tool changes no bytes.
 
 Usage:
     python3 tools/webgl/pilot/reef_screen_density.py                      # poster view
     python3 tools/webgl/pilot/reef_screen_density.py --view 6.5,1.6,20,-6,1,-8 --flag 12
+    python3 tools/webgl/pilot/reef_screen_density.py --suite              # check_all stage mode
 """
 import argparse
 import json
 import sys
-
-from playwright.sync_api import sync_playwright
 
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"]
@@ -125,26 +125,38 @@ def main():
     ap.add_argument("--size", default="1280,800")
     ap.add_argument("--flag", type=float, default=8.0, help="tri/px^2 above which an object is over-dense")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--suite", action="store_true",
+                    help="check_all stage mode: report-only. Prints the same JSON as --json "
+                         "on success; on ANY failure (server down, browser error) prints one "
+                         "server_down_or_error line and exits 0, so the stage can never redden "
+                         "the suite.")
     a = ap.parse_args()
     w, h = [int(x) for x in a.size.split(",")]
     vp = [float(x) for x in a.view.split(",")]
-    with sync_playwright() as pw:
-        try:
-            b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
-        except Exception:
-            b = pw.chromium.launch(headless=True, args=ARGS)
-        pg = b.new_page(viewport={"width": w, "height": h})
-        pg.goto(a.url, wait_until="load", timeout=120000)
-        pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180000)
-        pg.wait_for_timeout(10000)
-        view = pg.evaluate(VIEW, [vp[:3], vp[3:6], w, h])
-        if not a.json:
-            print("view:", json.dumps(view))
-        res = pg.evaluate(CENSUS, [w, h])
-        b.close()
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            try:
+                b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+            except Exception:
+                b = pw.chromium.launch(headless=True, args=ARGS)
+            pg = b.new_page(viewport={"width": w, "height": h})
+            pg.goto(a.url, wait_until="load", timeout=120000)
+            pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180000)
+            pg.wait_for_timeout(10000)
+            view = pg.evaluate(VIEW, [vp[:3], vp[3:6], w, h])
+            if not a.json and not a.suite:
+                print("view:", json.dumps(view))
+            res = pg.evaluate(CENSUS, [w, h])
+            b.close()
+    except Exception as e:
+        if not a.suite:
+            raise
+        print(json.dumps({"reef_screen_density": "server_down_or_error", "detail": str(e)[:200]}))
+        return 0
     rows = [r for r in res["rows"] if not r.get("off_screen") and r.get("on_screen") and r["kind"] == "scene"]
     rows.sort(key=lambda r: -(r.get("tri_per_px2") or 0))
-    if a.json:
+    if a.json or a.suite:
         print(json.dumps(res, indent=1))
         return 0
     print("\nscene: %s triangles in %d root instances; %d reef instances on screen from this view"

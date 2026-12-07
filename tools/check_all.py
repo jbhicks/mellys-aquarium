@@ -56,6 +56,11 @@ QUICK = [
     # law A, moorish law H/I) must not redden the suite; run the gate without
     # --report for the blocking verdict (pilot/GATES.md context).
     ("snout-profile", [PY, "tools/webgl/pilot/snout_profile_gate.py", "--report"], 300),
+    # Report-only (can never redden the suite): which reef objects rasterise to stipple
+    # because too much geometry lands in too few pixels. --suite guarantees exit 0 even
+    # when the studio server on :8091 is down. System python3, not PY: the repo .venv
+    # carries no playwright (measured 2026-12-07).
+    ("reef-screen-density", ["python3", "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was
