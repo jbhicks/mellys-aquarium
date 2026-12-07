@@ -342,6 +342,9 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   git history). Related instrumentation law: a liveness check via `pgrep -f`
   matches the checking shell itself — verify a watchdog process by its python
   invocation or by its output advancing, never by a bare pgrep echo.
+  Annotated 2026-12-07: a `nohup ... &` driver launched from a tool shell was reaped with its
+  session ~6 minutes in (digest-5 soak driver); detached lanes need `setsid nohup ... &` plus a
+  survival check - the only honest proof of a live driver is its log line advancing.
 - **Candidate bakes never touch tracked provenance/manifest (2026-11-29):**
   a `swim.py`/film run that writes to gitignored `out/` MUST pass
   `--no-provenance` (or `git checkout` the tracked tables after). `manifest_build`
