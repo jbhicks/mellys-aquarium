@@ -108,6 +108,33 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
 
 ## In-flight uncommitted work (A lane — hands off per §3)
 
+- **2026-12-07 evening block (root, written in the browser-gap; serial queue):**
+  - **V-66 wiring witness v3 — CLOSED 2026-12-07 (child z13, head `e333698`, cert clean):**
+    all six far spots carry **24 card meshes** (6 x 4 planes, material names `fan_card_mat_0..3`
+    x6 — GLB self-named, verified from glTF JSON root-side), `alphaTest_seen 0.5`,
+    `transparent True`, corals 113/113, paused at 18 fish, zero load failures on the candidate
+    path; the lone console 404 is **/favicon.ico** (browser-level, invisible to page events —
+    confirmed by in-page fetch + curl). `wired_fans_2.png` 771,326 B. main.js reverted clean.
+    NEW INSTRUMENT LAW from this lane: fish settle while reef scans still stream — the first
+    run counted 0 cards / 37 kit corals because `loadCoralScans` had not started (~25 s after
+    `__fleet`; then ~1 def per 50-150 s swiftshader, 113 done ~1000-1100 s). Probes that touch
+    scans must wait for `__corals.length >= 113`, not just fish. `__reefLoaded` is not a
+    completion flag (set 0, never 1).
+  - **V-71 candidate #2 (lateral/view-plane floor) — RUNNING (child z13):** brief
+    `tmp/v71-camera-floor-brief.md`; real-JS pre-flight converged lateral NN 1.00 BL / 3D NN
+    1.00 BL 9/9; returns `tmp/v71/natural_v14_{4,5,6}.txt` + `candidate2.patch`, always reverts
+    fish.js; verdict by `.venv/bin/python tmp/v71/verdict_v14.py tmp/v71/natural_v14_*.txt`
+    (self-controlled: convicts 3/3 v13 records). NEXT: root judges return; commit-or-revert per bar.
+  - **QUEUED behind candidate #2, in order:** (1) V-66 card-shadow witness
+    `tmp/v66-card-shadow-brief.md` (24-mesh law + clone-before-toggle SHARING LAW + tee record);
+    (2) GTAO seam v2 `tmp/gtao-seam-v2-brief.md` (self-test 38/38 measured); (3) V-64/65 paint
+    slice `tmp/v6465-paint-slice-brief.md` (centers eye-attested, all CLI literals verified;
+    root paint dry-run: convict ring -103.9 vs surround, garibaldi +32.4 luma, painted_px 3052/3476
+    — gate `<=300 STOP` clear before a window is spent). Sea-fan verdict rides as new **V-72**
+    (`tmp/v72-card-draft.md`).
+  - **ROKU-03 digest #4 — RUNNING (child josh-desktop, file-only, t > 21,225 window).**
+    Digest #3 recorded `ea42661`; soak healthy t=25,195 s, fishArtKiB one value 40,337, 0 drops.
+
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
   `/tmp/opencode/brief-marine-snow-0{1,2}.md`, implemented + evidenced by A's
@@ -157,7 +184,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   `pilot/witness_pass.py`, whose manifest claimed one camera for all six views.
   **NEXT: the human word on V-66 (A lighter far fan / B move fans nearer / C keep) and
   V-67 (A report-only stage / B hard limit / C hand tool); reproduce with
-  `python3 tools/webgl/pilot/reef_screen_density.py`.**
+  `python3 tools/webgl/pilot/reef_screen_density.py`.** Word ARRIVED 2026-12-07 queue walk:
+  V-66 A, V-67 A (APPROVALS rows 76–77 SIGNED) — execution lanes now in flight, see the
+  2026-12-07 evening block below.
 - **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
   two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
   shipped bytes untouched, out/ == geometry-only candidate verified; funding call
@@ -241,6 +270,9 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
 - **IN-FLIGHT untracked (A claim):** `pilot/gtao_horizon_seam_probe.py` + partial record —
   early reads: 3.6–6.1 luma step at the `bg_reef` horizon line, GTAOPass NOT the cause
   (identical step with gtao off/exclude). NEXT: finish the band table + name the seam owner.
+  CLOSED 2026-12-07: seam owner named by measurement — the bg_reef sheet itself, not the
+  prepass (`pilot/gtao_horizon_seam_probe.py` committed `cc63301`, fixture
+  `pilot/fixtures/gtao_horizon_seam_v1.txt`, cert CLEAN). The v2 fix-state run is queued below.
 
 ## Tasks
 
