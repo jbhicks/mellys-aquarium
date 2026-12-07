@@ -190,11 +190,13 @@ V-66 **A** (lighter far fans) / V-65 **A** (paint GLB skin, convict tang first) 
 `review_page.py --check` green; the **served** verify.html greps 0 `OPEN SIGN-OFF` badges.
 APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
 
-- **EDIT lane (child B1, in flight, `live` edits only, no probes):** `water.js:61`
-  `0x9b30f0`→`0x8630f0`; `water.js:204` sheet `120, 120 * (95/640)`→`140, 140 * (95/640)`;
-  `water.js:36` `shadow.intensity = 0.85`→`0.40`; `fish.js:599` school floor
-  `f.len * 0.75`→`f.len * 1.0`. NEXT: orchestrator reviews diff, then runs the four probes
-  **serially** (ceiling_hue → plane_edge → shadow_depth → school; each edit reloads pages).
+- **EDIT lane (child B1 DONE 2026-12-08, orchestrator-verified diff `76dac36`+worktree):**
+  all four literals landed exactly as signed — `water.js:61` `0x8630f0`, `water.js:204`
+  140-wide sheet, `water.js:36` `shadow.intensity 0.40`, `fish.js:599` school floor
+  `f.len * 1.0`. NOTE: the comment above `water.js:36` still narrates the 0.5/4.5% era;
+  rewrite it when the shadow re-measure lands. NEXT: serial verification chain RUNNING
+  (pid `3714096`, log `tmp/probe_chain_20261208.log`: ceiling → plane-edge → shadow →
+  rest-step-extended); school probe deliberately WAITs for B2 (fixture writes reload pages).
 - **WIRING lane (child B2, in flight):** add `reef_screen_density` report-only stage to
   `tools/check_all.py` per the `snout-profile` precedent; must exit 0 on a down server.
   NEXT: orchestrator runs quick suite after B1+B2 land.
