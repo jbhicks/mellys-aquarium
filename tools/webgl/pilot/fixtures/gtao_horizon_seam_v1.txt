@@ -1,0 +1,88 @@
+GTAO horizon seam probe - http://192.168.1.49:8091/tools/webgl/index.html
+harness rule: the in-flight record lives under <repo_root>/tmp/ and is moved to --record only after the browser closes; tools/webgl/ is not written during the session (serve.py reloads every studio page it watches)
+states: 0_shipped, 1_nobg, 2_nogtao, 3_gtao_exclude_planes, 4_restore
+boot: fleet plateaued at 18 fish
+reef loaded: 113 corals, 52 rocks after 0s
+  PAUSED at 18 fish, 113 corals, 52 rocks
+  handles: bg_reef=bg_reef, backdrop=present, gtao=True, wrappable=True
+PAGE LOADS at pause: 1
+
+=== view wide, camera ['0.0', '2.6', '48.0'] ===
+  state 0_shipped: frame 1280x800, grid 640x400
+  state 1_nobg: frame 1280x800, grid 640x400
+  state 2_nogtao: frame 1280x800, grid 640x400
+  state 3_gtao_exclude_planes: frame 1280x800, grid 640x400
+  state 4_restore: frame 1280x800, grid 640x400
+A/A noise floor (two reads of 0_shipped, stride-2 grid): px_gt1=0 px_gt6=0 max_abs=0.00
+whole-frame restore residual (0_shipped vs 4_restore, 640x400 grid): px_gt1=0 px_gt6=0 max_abs=0.00 mean_abs=0.0000
+band: left-flank bg_reef seam  x[60,160) y[498,514)
+  0_shipped              worst step  3.647 luma (signed +3.647 at y498->y499, median 2.119), rows span 133.78..163.40
+  1_nobg                 worst step  3.640 luma (signed +3.640 at y498->y499, median 2.081), rows span 134.33..163.40
+  2_nogtao               worst step  3.648 luma (signed +3.648 at y498->y499, median 2.144), rows span 133.78..163.71
+  3_gtao_exclude_planes  worst step  3.649 luma (signed +3.649 at y498->y499, median 2.129), rows span 133.77..163.40
+  4_restore              worst step  3.647 luma (signed +3.647 at y498->y499, median 2.119), rows span 133.78..163.40
+band: right-flank bg_reef seam  x[1100,1260) y[498,514)
+  0_shipped              worst step  3.786 luma (signed +3.786 at y500->y501, median 2.503), rows span 122.28..139.24
+  1_nobg                 worst step  4.922 luma (signed +4.922 at y500->y501, median 2.204), rows span 122.28..140.89
+  2_nogtao               worst step  6.111 luma (signed -6.111 at y505->y506, median 1.898), rows span 123.00..143.25
+  3_gtao_exclude_planes  worst step  6.135 luma (signed -6.135 at y505->y506, median 1.855), rows span 122.28..142.91
+  4_restore              worst step  3.786 luma (signed +3.786 at y500->y501, median 2.503), rows span 122.28..139.24
+band: left-flank backdrop seam  x[60,160) y[476,492)
+  0_shipped              worst step  5.100 luma (signed -5.100 at y488->y489, median 0.385), rows span 124.90..139.05
+  1_nobg                 worst step 15.501 luma (signed +15.501 at y483->y484, median 2.517), rows span 120.85..140.60
+  2_nogtao               worst step  5.102 luma (signed -5.102 at y488->y489, median 0.385), rows span 124.90..139.05
+  3_gtao_exclude_planes  worst step  5.100 luma (signed -5.100 at y488->y489, median 0.385), rows span 124.90..139.05
+  4_restore              worst step  5.100 luma (signed -5.100 at y488->y489, median 0.385), rows span 124.90..139.05
+band: right-flank backdrop seam  x[1100,1260) y[476,492)
+  0_shipped              worst step  6.197 luma (signed -6.197 at y482->y483, median 4.223), rows span 136.00..161.56
+  1_nobg                 worst step  8.405 luma (signed -8.405 at y482->y483, median 4.125), rows span 129.95..158.63
+  2_nogtao               worst step  6.198 luma (signed -6.198 at y482->y483, median 4.217), rows span 136.21..161.68
+  3_gtao_exclude_planes  worst step  6.197 luma (signed -6.197 at y482->y483, median 4.223), rows span 136.00..161.56
+  4_restore              worst step  6.197 luma (signed -6.197 at y482->y483, median 4.223), rows span 136.00..161.56
+band: foreground coral box (AO preservation check)  x[480,740) y[660,795)
+  0_shipped              worst step  4.015 luma (signed +4.015 at y708->y709, median 0.809), rows span 76.94..121.39
+  1_nobg                 worst step  4.015 luma (signed +4.015 at y708->y709, median 0.809), rows span 76.94..121.39
+  2_nogtao               worst step  3.591 luma (signed +3.591 at y664->y665, median 0.693), rows span 84.85..122.34
+  3_gtao_exclude_planes  worst step  4.015 luma (signed +4.015 at y708->y709, median 0.809), rows span 76.94..121.39
+  4_restore              worst step  4.015 luma (signed +4.015 at y708->y709, median 0.809), rows span 76.94..121.39
+foreground coral box vs 0_shipped (row-mean luma):
+  1_nobg                 mean |d|  0.000  max |d|  0.000 luma
+  2_nogtao               mean |d|  3.726  max |d|  9.085 luma
+  3_gtao_exclude_planes  mean |d|  0.000  max |d|  0.000 luma
+  4_restore              mean |d|  0.000  max |d|  0.000 luma
+VERDICT (wide view): FAIL: left bg_reef crease survives the planes-exclusion state (3.649 luma step); right backdrop crease survives the planes-exclusion state (6.197 luma step)
+
+=== view surface, camera ['0.0', '5.6', '30.0'] ===
+  state 0_shipped: frame 1280x800, grid 640x400
+  state 1_nobg: frame 1280x800, grid 640x400
+  state 2_nogtao: frame 1280x800, grid 640x400
+  state 3_gtao_exclude_planes: frame 1280x800, grid 640x400
+  state 4_restore: frame 1280x800, grid 640x400
+A/A noise floor (two reads of 0_shipped, stride-2 grid): px_gt1=0 px_gt6=0 max_abs=0.00
+whole-frame restore residual (0_shipped vs 4_restore, 640x400 grid): px_gt1=0 px_gt6=0 max_abs=0.00 mean_abs=0.0000
+band: right-flank bg_reef seam  x[1040,1180) y[606,624)
+  0_shipped              worst step  2.201 luma (signed -2.201 at y621->y622, median 0.845), rows span 151.21..162.57
+  1_nobg                 worst step  2.201 luma (signed -2.201 at y621->y622, median 0.647), rows span 151.21..162.74
+  2_nogtao               worst step  1.674 luma (signed -1.674 at y621->y622, median 0.742), rows span 154.98..164.70
+  3_gtao_exclude_planes  worst step  2.201 luma (signed -2.201 at y621->y622, median 0.744), rows span 151.21..163.42
+  4_restore              worst step  2.201 luma (signed -2.201 at y621->y622, median 0.845), rows span 151.21..162.57
+band: right-flank backdrop seam  x[1040,1180) y[564,582)
+  0_shipped              worst step  8.351 luma (signed +8.351 at y566->y567, median 0.785), rows span 142.91..165.39
+  1_nobg                 worst step 12.782 luma (signed +12.782 at y571->y572, median 1.686), rows span 142.94..163.84
+  2_nogtao               worst step  8.329 luma (signed +8.329 at y566->y567, median 0.687), rows span 143.17..165.81
+  3_gtao_exclude_planes  worst step  8.351 luma (signed +8.351 at y566->y567, median 0.785), rows span 142.91..165.39
+  4_restore              worst step  8.351 luma (signed +8.351 at y566->y567, median 0.785), rows span 142.91..165.39
+PAGE LOADS at close: 1 (browser opens with the first load). CLEAN: one load; this run measured a single page, no live reload mid-run
+page events: 1, first: framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+exit criteria: navs_close==1 True, restore residual px_gt1==0 in every view True -> exit 0
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-0_shipped.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-1_nobg.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-2_nogtao.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-3_gtao_exclude_planes.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-4_restore.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-0_shipped.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-1_nobg.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-2_nogtao.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-3_gtao_exclude_planes.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-4_restore.png
+record: tools/webgl/pilot/fixtures/gtao_horizon_seam_v1.txt
