@@ -130,7 +130,14 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     **61 pass 0 fail** (`tmp/checkall/candidate2_promo.log`) with `tmp/v71/candidate2.patch`
     applied (unconditional lateral pass + re-derived delta + deterministic sight-line fallback
     axis). Commit = this row's hash. Fusion law note in AGENTS updated same round.
-  - **BROWSER QUEUE NOW OPEN (suite done), in order:** (1) V-66 card-shadow witness
+  - **V-66 card-shadow witness — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M):** executing
+    `tmp/v66-card-shadow-brief.md` against the root-authored `tmp/v66/card_shadow_probe.py`
+    (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). NEXT: root judges
+    per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
+  - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane:** detached setsid driver
+    `tmp/v71/soak/digest6_driver.py` fires when the post-RESTART LIVE window shows fishArtKiB
+    one distinct value over >= 30 stats; log `tmp/v71/soak/digest6_driver.log` (tail -3 = liveness).
+  - **BROWSER QUEUE behind the shadow lane, in order:** (1) V-66 card-shadow witness
     `tmp/v66-card-shadow-brief.md` — probe ALREADY AUTHORED root-side (`tmp/v66/card_shadow_probe.py`,
     py_compile + node --check clean): run it, don't rewrite; tee to `tmp/v66/card_shadow.txt`;
     (2) GTAO seam v2 `tmp/gtao-seam-v2-brief.md` (self-test 38/38 measured); (3) V-64/65 paint
