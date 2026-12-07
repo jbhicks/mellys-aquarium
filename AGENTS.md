@@ -60,7 +60,34 @@ The revndk arc stays closed (clean-room only).
   1.05-1.34 BL split at 41.7% and a convict pair at 0.77 BL at 49.9% - so the
   ruler discriminates (`pilot/school_overlap_probe.py`,
   `pilot/fixtures/school_fusion_v1.txt`). V-20 is a different fault: SCHOOL
-  SHADOWS on sand.
+  SHADOWS on sand. Annotated 2026-12-06 evening: fusion is a **per-visit**
+  property, because the fleet reseeds randomly - the first cert-clean
+  spread-out visit (4 tangs, median 1.23 BL) split at 51.1% with every fish
+  pixel returned (`pilot/fixtures/school_spacing_tv_v6.txt`); and the
+  hand-arranged curve on that same cert-CLEAN page prices the fix - 0.75 BL
+  still fuses at 94.1%, 1.0 BL drops to 27.3% - so the code's 0.75
+  separation floor sits under the cliff.
+- **A live-reload-watched tree is inside your instrument** (measured
+  2026-12-06, `pilot/fixtures/reload_harness_v1.txt`). `tools/webgl/serve.py`
+  bumps its bus when ANY file under its WATCH_PATHS changes mtime and reloads
+  every open studio page - so a probe that writes its own record (or anything
+  else it watches) mid-run reloads the page it is measuring. Eight runs died
+  with `Execution context was destroyed ... navigation` before the cause was
+  named, proven by A/B: record inside the tree dies, outside it 10 reads 0 px
+  differ. Frozen-frame probes write in-flight evidence to unwatched `tmp/`,
+  publish to the fixture only after the browser closes, print a **page-load
+  certificate** (sessionStorage counter; 1 = clean), and touch nothing under
+  the watched tree while measuring.
+- **A paused tank is not at rest** (measured 2026-12-06,
+  `pilot/fixtures/school_spacing_tv_v6.txt`, certificate CLEAN - the page was
+  never reloaded). Eight rest renders of the untouched paused frame stepped
+  once by 5,872 grid px (>1 luma; 5,064 over the 6-luma threshold), all of it
+  outside every fish box, and held; the settle read itself needed 8 renders.
+  Short zero-drift windows had "proven" determinism at rest - they were too
+  short. Frozen-frame claims survive this only by structure: settle before
+  reading, diff two settled reads of one state, and scope the metric's pixels
+  (the fusion measure counts inside-fish-box pixels, which is why its numbers
+  stand while the frame underneath moves). Mechanism of the step: unnamed.
 - **Freezing the tank freezes the fleet mid-build:** `pauseAll(true)` stops the
   spawner, so a probe that pauses when `__fleet` first exists measures a
   four-fish tank with no tangs in it (measured twice, same evening). Wait for

@@ -1,0 +1,127 @@
+school overlap probe - http://192.168.1.49:8091/tools/webgl/index.html; grid 640x400 at stride 2; threshold 6.0 luma; box margin 25%; minimum region 400 px
+boot rule: pause at 18 fish holding for 10s (a plateau of 75s short of that is a fault the record calls out); counts are analysis-grid cells, one per 2x2 block of frame pixels
+harness rule: this run kept its in-flight record under tmp/ (tools/webgl is live-reload-watched, so writing there during a run reloads the page under measurement) and published it after the browser closed
+      boot: 3 fish / 2 species after 0s
+      boot: 3 fish / 2 species after 5s
+      boot: 18 fish / 7 species after 15s
+      boot: 18 fish / 7 species after 20s
+      PAUSED at 18 fish (this probe expects 18 in a full tank), unchanged for 10s
+=== view tv-16x9: camera [0, 2.6, 44] look [0, 0, -4], 18 fish in the tank, 16 projected here, layout sha 05fedada424b
+      REST CONTROL (8 further renders, nothing touched): 0, 0, 0, 1,256, 1,256, 1,256, 1,256, 1,256 px differ by more than 1 luma after each one; at this instrument's 6.0-luma threshold: 0, 0, 0, 1,056, 1,056, 1,056, 1,056, 1,056 px
+        SO THIS PIPELINE DOES NOT DRAW THE SAME FRAME TWICE AT REST: every residual below has to beat the numbers on the line above before it means anything
+    frame mean luma 134.1, grid 640x400 at stride 2, threshold 6.0 luma, box margin 25%
+  yellow   s3          5 fish in this school (5 in this frame), cohesion 1, rendered length 3.96 world units = 1.036x the spec length 3.82
+      nearest same-species: 0.38-0.70 body lengths (median 0.56), i.e. 0.40-0.71 spec lengths (median 0.58)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.58, and 5 of 5 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 0 of 5, so this reads as a line; beside: 5
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 5 objects: 7050 silhouette px inside the members' own boxes, 288 further px changed inside the grown box (339,120)-(538,263) but outside every fish box (sand: ground shadow), 6405 more in the rows above and below
+      SILHOUETTES (the picture's own ruler): 9 of 10 same-species pairs have boxes that touch or overlap; the CLOSEST pair of silhouettes is 0.0 projected fish-widths apart, the median 0.0, the widest 0.02 (1.0 = one fish of clear picture between two outlines)
+      sight line: 0 of 5 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.64
+      FISH LEVEL: 5 of the 5 fish whose outlines can be judged answer the SAME connected shape, so that many share one outline (5 fish in this frame, 0 with too few pixels to judge); own-shape share per fish ['98%', '99%', '97%', '98%', '99%']
+      FUSION: 64 component(s), largest 6912 px = 98.0% of the school's own pixels, next [19, 15, 13, 9, 4]
+      restore after un-hiding: 5893 px differ by more than 1 luma - 381 INSIDE the box (the school's own pixels) and 5512 outside it, worst 147 luma; 5088 px over this instrument's threshold
+      one more settled read (2 render(s)): 5893 px still differ, 381 of them inside the box -> the difference PERSISTS outside the school's box (this probe does not know why; it only knows the school's own pixels did or did not return)
+      heal test, 8 further render(s), one after each read: 5,893, 5,893, 7,144, 7,144, 7,144, 7,144, 7,144, 7,144 px still differ
+        it had NOT healed after 8 render(s); this probe cannot say more than that
+      CONTROL: 381 of the school's OWN pixels did not return after un-hiding, so the A/B this measure rests on is not a clean pair
+      frame: SCHOOL-tv-16x9-s3-with_05fedada424b (school in the frame, fusion 98.0%, 5 fish, layout 05fedada424b)
+      frame: SCHOOL-tv-16x9-s3-hidden_05fedada424b (the same frame with this school hidden, 5 fish, layout 05fedada424b)
+      SPREAD: --spread named the species yellow; arranging THIS school (s3) only
+      SPREAD TEST: the same fish re-arranged by hand (an arrangement, NOT the behaviour), in a row across the camera, at N of their own rendered body lengths apart.
+        0.50 body lengths apart: 90.4% of the school's own pixels in ONE shape (2964 of 3279 px, 54 shape(s)), 5 of 5 fish share that outline, 7 of 10 silhouette pairs touch
+        arranged 5 fish (step 1.89 world units, the page returned 5 saved positions); undo restored 5 of 5; 9454 grid px still differ from the frame this pass started with
+        where it differs: 9454 px, 0 of them inside a fish's own projected box, spanning grid (58,248)-(590,370) of a 640x400 grid; median step 28 luma, worst 147
+        note: 9454 px of SAND changed and stayed changed (outside every fish box, median step 28 luma); no fish pixel did, so the arrangement's own figures stand and this pass does not claim the tank was left exactly as found
+        0.75 body lengths apart: 50.5% of the school's own pixels in ONE shape (1831 of 3628 px, 93 shape(s)), 2 of 5 fish share that outline, 4 of 10 silhouette pairs touch
+        arranged 5 fish (step 2.84 world units, the page returned 5 saved positions); undo restored 5 of 5; 9836 grid px still differ from the frame this pass started with
+        where it differs: 9836 px, 0 of them inside a fish's own projected box, spanning grid (58,248)-(590,370) of a 640x400 grid; median step 27 luma, worst 147
+        note: 9836 px of SAND changed and stayed changed (outside every fish box, median step 27 luma); no fish pixel did, so the arrangement's own figures stand and this pass does not claim the tank was left exactly as found
+        1.00 body lengths apart: 27.9% of the school's own pixels in ONE shape (1053 of 3770 px, 101 shape(s)), 1 of 5 fish share that outline, 4 of 10 silhouette pairs touch
+        arranged 5 fish (step 3.78 world units, the page returned 5 saved positions); undo restored 5 of 5; 10504 grid px still differ from the frame this pass started with
+        where it differs: 10504 px, 0 of them inside a fish's own projected box, spanning grid (58,246)-(590,370) of a 640x400 grid; median step 26 luma, worst 147
+        note: 10504 px of SAND changed and stayed changed (outside every fish box, median step 26 luma); no fish pixel did, so the arrangement's own figures stand and this pass does not claim the tank was left exactly as found
+        1.50 body lengths apart: 26.8% of the school's own pixels in ONE shape (924 of 3453 px, 99 shape(s)), 1 of 5 fish share that outline, 0 of 10 silhouette pairs touch
+        arranged 5 fish (step 5.67 world units, the page returned 5 saved positions); undo restored 5 of 5; 12256 grid px still differ from the frame this pass started with
+        where it differs: 12256 px, 0 of them inside a fish's own projected box, spanning grid (58,241)-(639,399) of a 640x400 grid; median step 25 luma, worst 147
+        note: 12256 px of SAND changed and stayed changed (outside every fish box, median step 25 luma); no fish pixel did, so the arrangement's own figures stand and this pass does not claim the tank was left exactly as found
+        2.00 body lengths apart: 25.2% of the school's own pixels in ONE shape (1112 of 4420 px, 113 shape(s)), 1 of 5 fish share that outline, 0 of 10 silhouette pairs touch
+        arranged 5 fish (step 7.56 world units, the page returned 5 saved positions); undo restored 5 of 5; 13572 grid px still differ from the frame this pass started with
+        where it differs: 13572 px, 0 of them inside a fish's own projected box, spanning grid (32,241)-(639,399) of a 640x400 grid; median step 24 luma, worst 147
+        note: 13572 px of SAND changed and stayed changed (outside every fish box, median step 24 luma); no fish pixel did, so the arrangement's own figures stand and this pass does not claim the tank was left exactly as found
+  convict  s4          5 fish in this school (5 in this frame), cohesion 0.9, rendered length 3.34 world units = 1.026x the spec length 3.25
+      nearest same-species: 0.60-1.10 body lengths (median 0.66), i.e. 0.62-1.14 spec lengths (median 0.67)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.67, and 3 of 5 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 0 of 5, so this reads as a line; beside: 5
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 3 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 5 objects: 1666 silhouette px inside the members' own boxes, 0 further px changed inside the grown box (422,144)-(626,241) but outside every fish box (sand: ground shadow), 391 more in the rows above and below
+      SILHOUETTES (the picture's own ruler): 1 of 10 same-species pairs have boxes that touch or overlap; the CLOSEST pair of silhouettes is 0.0 projected fish-widths apart, the median 0.52, the widest 0.92 (1.0 = one fish of clear picture between two outlines)
+      sight line: 2 of 5 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.38
+      FISH LEVEL: 1 of the 3 fish whose outlines can be judged answer the SAME connected shape, so that many share one outline (5 fish in this frame, 2 with too few pixels to judge); own-shape share per fish ['99%', '95%', '97%']
+      FUSION: 22 component(s), largest 658 px = 39.5% of the school's own pixels, next [591, 342, 31, 13, 7]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-tv-16x9-s4-with_05fedada424b (school in the frame, fusion 39.5%, 5 fish, layout 05fedada424b)
+      frame: SCHOOL-tv-16x9-s4-hidden_05fedada424b (the same frame with this school hidden, 5 fish, layout 05fedada424b)
+  humuhumu s6          2 fish in this school (2 in this frame), cohesion 0.2, rendered length 3.39 world units = 1.011x the spec length 3.35
+      nearest same-species: 1.31-1.35 body lengths (median 1.35), i.e. 1.33-1.37 spec lengths (median 1.37)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 1.37, and 0 of 2 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 0 of 2, so this reads as a line; beside: 2
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 2 objects: 1333 silhouette px inside the members' own boxes, 0 further px changed inside the grown box (165,172)-(282,218) but outside every fish box (sand: ground shadow), 153 more in the rows above and below
+      SILHOUETTES (the picture's own ruler): 1 of 1 same-species pairs have boxes that touch or overlap; the CLOSEST pair of silhouettes is 0.0 projected fish-widths apart, the median 0.0, the widest 0.0 (1.0 = one fish of clear picture between two outlines)
+      sight line: 0 of 2 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.93
+      FISH LEVEL: 2 of the 2 fish whose outlines can be judged answer the SAME connected shape, so that many share one outline (2 fish in this frame, 0 with too few pixels to judge); own-shape share per fish ['100%', '100%']
+      FUSION: 3 component(s), largest 1330 px = 99.8% of the school's own pixels, next [2, 1]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-tv-16x9-s6-with_05fedada424b (school in the frame, fusion 99.8%, 2 fish, layout 05fedada424b)
+      frame: SCHOOL-tv-16x9-s6-hidden_05fedada424b (the same frame with this school hidden, 2 fish, layout 05fedada424b)
+  achilles s1          1 fish in this school (1 in this frame), cohesion 0.55, rendered length 4.60 world units = 1.044x the spec length 4.41
+      nearest same-species: 3.09-3.09 body lengths (median 3.09), i.e. 3.22-3.22 spec lengths (median 3.22)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 3.22, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 0 of 1, so this reads as a line; beside: 1
+      lone-fish control: no pair, no fusion question
+  achilles s5          1 fish in this school (1 in this frame), cohesion 0.55, rendered length 3.74 world units = 1.018x the spec length 3.68
+      nearest same-species: 3.79-3.79 body lengths (median 3.79), i.e. 3.86-3.86 spec lengths (median 3.86)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 3.86, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 0 of 1, so this reads as a line; beside: 1
+      lone-fish control: no pair, no fusion question
+  parrot   s7          1 fish in this school (1 in this frame), cohesion 0.15, rendered length 4.53 world units = 1.011x the spec length 4.48
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  moorish  s8          1 fish in this school (1 in this frame), cohesion 0.3, rendered length 3.41 world units = 1.018x the spec length 3.35
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+
+
+SPREAD TEST (an imposed arrangement, not the shipped behaviour): s3 re-laid out in a row at N of its own rendered body lengths apart, same renderer, same ruler
+  0.50 body lengths -> 90.4% of the school's own pixels in one shape, biggest shared outline 5 of 5 fish in frame, 7 of 10 silhouette pairs touch
+  0.75 body lengths -> 50.5% of the school's own pixels in one shape, biggest shared outline 2 of 5 fish in frame, 4 of 10 silhouette pairs touch
+  1.00 body lengths -> 27.9% of the school's own pixels in one shape, biggest shared outline 1 of 5 fish in frame, 4 of 10 silhouette pairs touch
+  1.50 body lengths -> 26.8% of the school's own pixels in one shape, biggest shared outline 1 of 5 fish in frame, 0 of 10 silhouette pairs touch
+  2.00 body lengths -> 25.2% of the school's own pixels in one shape, biggest shared outline 1 of 5 fish in frame, 0 of 10 silhouette pairs touch
+  every arrangement was undone and every undo returned the frame to the pixels it started from
+Boot check: paused with 18 fish, the full tank this probe expects.
+WHAT THIS MEASURES
+  s6           tv-16x9     2 fish, cohesion 0.2, nearest same-species 1.31-1.35 body lengths -> 99.8% of the school's own pixels are ONE connected shape (1330 px, 3 components), 2 of 2 judged fish share that outline, and 1 of 1 silhouette pairs touch on screen
+  s4           tv-16x9     5 fish, cohesion 0.9, nearest same-species 0.60-1.10 body lengths -> 39.5% of the school's own pixels are ONE connected shape (658 px, 22 components), 1 of 3 judged fish share that outline, and 1 of 10 silhouette pairs touch on screen
+  s3           tv-16x9     VOID: 381 of the school's OWN pixels did not return after un-hiding, so the A/B this measure rests on is not a clean pair
+  the fleet is seeded randomly per visit, so this is one tank, one layout per view; a layout sha stamps it
+  the layout sha hashes the fish positions THIS view projects, so two views of one paused tank print different
+  shas: it identifies a measurement, it is not a fingerprint of the whole tank
+  a fusion figure is claim-local: it counts only pixels INSIDE a member's own projected box, so ground shadow
+  (a changed pixel too) is reported as a separate sand figure and cannot enter it. The group is a SCHOOL, and a
+  census line says when off-frame members of that school were hidden with it
+  spacing is in SPEC lengths where it is compared with the code's floor, and in rendered body lengths everywhere else; the ratio between the two rulers is printed per species
+
+RUN ABORTED: NameError: name 'publish' is not defined
+Everything above this line was measured before the abort and is on disk; nothing below it was.

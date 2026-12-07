@@ -1,0 +1,24 @@
+ok     two separated bodies -> two components         got [16, 16], want [16, 16]
+ok     ...so neither holds all the pixels             got 50.0, want 50.0
+ok     a touching pair -> ONE component               got [39], want [39]
+ok     ...and it owns every pixel                     got 100.0, want 100.0
+ok     corner-only contact does NOT merge             got 2, want 2
+ok     dither under the threshold is not drift        got (100, 0, 1), want (100, 0, 1)
+ok     a real difference IS drift                     got (100, 100, 30), want (100, 100, 30)
+ok     an identical read is silence                   got (0, 0, 0), want (0, 0, 0)
+ok     two separate fish -> one fish per outline      got (1, 2), want (1, 2)
+ok     two touching fish -> both in ONE outline       got (2, 2), want (2, 2)
+ok     a fish with almost no pixels is not judged     got (1, 1, 1), want (1, 1, 1)
+ok     two clear boxes -> no touching pair, one fish-width gap got (1, 0, [1.0]), want (1, 0, [1.0])
+ok     boxes that overlap -> touching, zero gap       got (1, 1, [0.0]), want (1, 1, [0.0])
+ok     a box one width above another -> gap 1.0 vertically got [1.0], want [1.0]
+ok     lone fish -> no pairs                          got (0, 0, []), want (0, 0, [])
+ok     fusion_of finds two bodies                     got [16, 16], want [16, 16]
+ok     fusion_of counts every school pixel            got 32, want 32
+ok     fusion_of reports nothing outside the region   got 0, want 0
+ok     a change outside the region is counted separately got (32, 12), want (32, 12)
+ok     a ground shadow is not the school              got (12, 18), want (12, 18)
+ok     and the shape is only the body                 got [12], want [12]
+ok     without boxes it still counts both             got (30, 0), want (30, 0)
+ok     empty mask has no components                   got [], want []
+school_overlap_probe selftest: PASS (23 of 23 checks)

@@ -9335,3 +9335,55 @@ brings them closer than the spawner left them. No line was named, and no behavio
 **Not done.** Nothing promoted, gated, wired or deployed; no art, shader, behaviour or light-rig edit; no manifest
 move. The television keeps v0.25.47 and the v0.25.48 candidate zip stays undeployed. Awaiting the human word on
 V-64..V-71.
+
+## 2026-12-06 evening — A school, not a species; the probe was reloading its own page; and a paused tank that is not at rest [A]
+
+**What was asked of this round.** Hub V-71 needed school-level numbers and the price of option A. What it got instead,
+first, was a root cause for five hours of dead runs.
+
+**The harness fault (named, with an A/B).** `tools/webgl/serve.py` live-reloads every open studio page the moment any
+file under its watched paths (`tools/webgl`, the shipped image trees) changes mtime. A frozen-frame probe that writes its
+own record into `tools/webgl/pilot/fixtures` therefore reloads the page it is measuring. Measured A/B, same instrument,
+seconds apart (`pilot/fixtures/reload_harness_v1.txt`): record inside the watched tree → `Execution context was
+destroyed ... navigation`, 53 page events; record under unwatched `tmp/` → 10 reads, 0 px differ. Eight afternoon runs
+died with the navigation signature; their attribution to this mechanism is counted from the logs, one death per write
+window, and the A/B proves the mechanism exists. The harness now writes in-flight evidence to `tmp/` only, publishes
+after the browser closes, and prints a **page-load certificate** (`sessionStorage` load counter): a run that reloads is
+convicted by its own record.
+
+**Numbers that stand.** `pilot/fixtures/school_spacing_tv_v6.txt` is the first cert-CLEAN school run (page loads: 1 at
+pause, 1 at close, CLEAN). Its visit drew a LOOSE yellow-tang school: 4 fish, nearest same-species 0.45–1.25 body
+lengths (median 1.23), fusion **51.1%** (1,235 of 2,419 own px in the largest of 45 shapes), 2 of 4 fish sharing one
+outline — and every one of the school's own pixels returned on un-hiding (residual 1,341 px, all outside every fish
+box). Beside it, v1's packed visit: median 0.53 BL, 95.7% one shape, controls clean. The ruler therefore separates
+crowded schools from spread schools, which is the discrimination claim, stated across two visits of the same species on
+the same camera. Spacing vs the floor: the pre-cert v5 visit put all 5 fish of its packed school below the code's
+0.75-spec-length separation floor (median 0.58 on the floor's own ruler; that visit's fusion A/B is void, its spacing
+line comes from world coordinates stamped with its layout sha, so it is cited as pre-cert); v6's loose visit put 2 of
+4 below.
+
+**The price of option A, measured.** Same fish, same frozen frame, re-laid by hand in a row (an arrangement, not the
+behaviour; every arrangement undone, 0 fish pixels left moved by any undo): 0.50 BL → **95.1%** in one shape, 4 of 4
+fish; 0.75 BL → **94.1%**, 4 of 4; 1.00 BL → **27.3%**, 1 of 4; 1.50/2.00 BL → 25.5%, 1 of 4. The fusion cliff is
+between 0.75 and 1.0 body lengths, and the code's separation floor sits *under* the cliff — which is the measured case
+for option A being about one whole body length. Panel built from the record by `pilot/school_fusion_panel.py --mode
+spread` (refuses uncert-clean runs): `pilot/fixtures/school_spread_panel_v1.png`.
+
+**Void and unquoted.** v5's natural fusion (98.0%) failed its own restore control (381 of the school's own pixels did
+not return; a reload during that pre-fix run is the plausible mechanism but is not proven) — void, cited only as void.
+Some earlier discarded attempts logged that a hand-arrangement "produced no change"; those runs predate the harness
+fix, and the v6 cert-CLEAN record settles the point: every one of its five arrangement passes moved the fish and
+undid them again with 0 fish pixels left elsewhere.
+
+**New open fault, named not explained.** On that never-reloaded cert-CLEAN page the paused frame was **not** at rest:
+the settle phase took 8 renders, and the rest control then stepped once, 0,0,0,0 → 5,872 px (>1 luma; 5,064 over the
+6-luma threshold), holding for the remaining reads — all outside every fish box. The fusion figures survive it (they
+count inside-box pixels between two settled reads of one state), but two project laws are corrected by it: the drift
+probe's "deterministic at rest" was a short-window claim and is bounded in the harness fixture; and a zero-diff A/A is
+not proof of rest for any probe that reads only twice. Mechanism unnamed: no candidate has been measured.
+
+**Decisions this round made for itself (no product surface touched).** `serve.py`'s WATCH_PATHS stay as shipped — an
+ignore-list change is shared runtime behaviour and waits for the human word; probes obey the watch instead. The hub
+V-71 card and VERIFY entry were amended in place with the two-visit, certificate and cliff numbers. Nothing promoted,
+gated, wired or deployed; no `tools/webgl/*.js` file edited; the television keeps v0.25.47. Awaiting the human word on
+V-64..V-71.

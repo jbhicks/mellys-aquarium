@@ -1,0 +1,107 @@
+live-reload harness record - the studio's own live reload, not the renderer, was destroying frozen-frame probes
+written 2026-12-06 (slot A, /home/josh/mellys-aquarium); instrument: tools/webgl/pilot/rest_drift_probe.py
+                                                                                       (selftest: 10 of 10 planted cases)
+
+THE SETUP. tools/webgl/serve.py watches the newest mtime under tools/webgl, images/scenery, images/fish and
+tools/fish-3d/build/gltf (WATCH_PATHS; it ignores .git, __pycache__, shots and *.pyc/.swp/.tmp/.log) and, when that
+mtime rises, pushes an EventSource message that makes every open studio page call location.reload(). A probe that writes
+its own record into tools/webgl/pilot/fixtures therefore reloads the page it is measuring.
+
+THE A/B. Same instrument, same flags, one visit each, run seconds apart:
+  A  --record tools/webgl/pilot/fixtures/...  (inside the watched tree)  -> 0 reads completed, then the page died
+  B  --record tmp/...                         (outside it)                -> 10 reads, every one identical
+
+WHY EACH READ BELOW IS THE EVIDENCE. A "read" is window.__composer.render() followed by a pixel read of the canvas, on
+a tank paused with pauseAll(true). Comparing read to read is the control that every frozen-frame figure in this repo
+depends on: a school's pixels, a shadow's depth, a line in the ceiling. Run B says that control PASSES at rest: 0 cells
+differ by more than 1 luma and 0 by more than this instrument's 6-luma threshold, against the baseline and against the
+previous read. Run A says the page was reloaded mid-measurement: its own event log names the reload.
+
+CONSEQUENCES, measured rather than assumed:
+  - Eight probe runs this afternoon died with "Execution context was destroyed, most likely because of a navigation"
+    (counted from tmp/logs/*.log, one per run: school-views, school-views5, school-spread-v8, -v9, -v11, -v12, drift1,
+    drift2). Every one of them died in a window when this lane was writing into tools/webgl - a record flush, or an
+    edit to a probe file - and run A above shows the reload following such a write. That makes the write the named
+    cause of the death in A, where the event log is in the record; in the earlier six the same signature is the only
+    thing they share, so they are attributed, not proven.
+  - The "residual that does not heal after un-hiding" (and the one the project notes still call unnamed) is explained:
+    a reloaded page streams its reef and fish GLBs again, and several of those requests are visible below as ABORTED.
+  - The earlier note that a pipeline "was not drawing the same frame twice" is now bounded: with nothing watched being
+    written, it draws the same frame twice exactly. Any future claim of render-to-render drift must state whether the
+    tree was quiet while it measured.
+LIVE-RELOAD COUNTER on this server when the record was assembled: #1302 (every one of those is a reload of every open page).
+
+=== RUN A - record written INSIDE the watched tree (aborted) ===
+rest drift probe - http://192.168.1.49:8091/tools/webgl/index.html
+view tv-16x9, camera [0, 2.6, 44] look [0, 0, -4]; an analysis cell is a 2x2 block of frame pixels; threshold 6.0 luma
+question: after pauseAll(true), does the picture keep changing, and which part of it?
+  boot: 18 fish after 0s
+RUN ABORTED: Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation
+  this instrument exists to say WHICH of those it was, so the event log below is the finding
+
+VERDICT: no differing read was seen
+page events: 53
+  framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/mandarin_fish_v2.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/anthias.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/saddle_wrasse.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/ornate_butterfly_v2.glb (net::ERR_ABORTED)
+  requestfailed: blob:http://192.168.1.49:8091/649b4a93-302b-49fb-93ef-dd9fd0b681fd (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/convict_tang_v2.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/models/copperband_butterflyfish.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/hawaiian_sergeant_v2.glb (net::ERR_ABORTED)
+  requestfailed: blob:http://192.168.1.49:8091/0aaa3c52-d698-46df-888c-1d48736397d3 (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/yellow_tang_webgl.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/fish-3d/build/gltf/spotfin.glb (net::ERR_ABORTED)
+
+WHAT THIS MEANS FOR THE OTHER PROBES
+  every frozen-frame figure in this repo is a difference between two renders, so a change at rest is a floor
+  under all of them: a residual smaller than what this probe measures here says nothing about the scene
+  the fleet is seeded per visit, so this is one visit and one tank; a second run is a second arrangement
+  by default the probe stops at the first differing read, because after that the baseline is no longer the
+  picture - which is itself the finding: a paused tank cannot be used as a fixed reference indefinitely
+record: tools/webgl/pilot/fixtures/rest_drift_watched_A.txt
+
+=== RUN B - the same run with the record OUTSIDE the watched tree (clean) ===
+rest drift probe - http://192.168.1.49:8091/tools/webgl/index.html
+view tv-16x9, camera [0, 2.6, 44] look [0, 0, -4]; an analysis cell is a 2x2 block of frame pixels; threshold 6.0 luma
+question: after pauseAll(true), does the picture keep changing, and which part of it?
+  boot: 18 fish after 0s
+  boot: 18 fish after 5s
+  PAUSED at 18 fish, camera [0, 2.6, 44]
+  read 0: baseline; frame 1280x800, grid 640x400
+  read 1 (~0s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 2 (~1s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 3 (~1s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 4 (~2s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 5 (~2s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 6 (~3s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 7 (~3s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 8 (~4s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+  read 9 (~4s after the pause): vs baseline 0 px over 1 luma (0 over 6.0), vs the previous read 0 px (0 over 6.0); worst 0 luma, median 0
+
+VERDICT: 10 reads over ~5s of rendering, nothing touched, NO cell ever differed: this pipeline draws the same frame twice at rest
+page events: 5
+  framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+  console (error): Failed to load resource: the server responded with a status of 404 (File not found)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/rock_09/rock_09.bin (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/coral/montipora/Montipora_verrilli_auaensis_SI_CC0_150k.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/coral/pocillopora/pocillopora_coral_v2.glb (net::ERR_ABORTED)
+
+WHAT THIS MEANS FOR THE OTHER PROBES
+  every frozen-frame figure in this repo is a difference between two renders, so a change at rest is a floor
+  under all of them: a residual smaller than what this probe measures here says nothing about the scene
+  the fleet is seeded per visit, so this is one visit and one tank; a second run is a second arrangement
+  by default the probe stops at the first differing read, because after that the baseline is no longer the
+  picture - which is itself the finding: a paused tank cannot be used as a fixed reference indefinitely
+record: tmp/rest_drift_unwatched_B.txt
+
+CORRECTION, same evening, from `pilot/fixtures/school_spacing_tv_v6.txt` (the first run carrying a page-load
+certificate): the bounded claim above is WRONG on a longer window. "Any future claim of render-to-render drift must
+state whether the tree was quiet while it measured" - the v6 run states it: page loads 1 at pause, 1 at close, CLEAN,
+tree quiet throughout, and STILL the paused frame stepped 5,872 grid px (>1 luma; 5,064 at the 6-luma threshold) at the
+fifth of eight rest reads, holding after. The drift-probe windows above (12-17 reads a few seconds apart) simply never
+caught the step. So: the live-reload write IS the named cause of the eight DEAD runs (navigation in the event log), and
+it is NOT the cause of every residual - the paused tank has its own intermittent rest-step, all outside fish boxes,
+mechanism unnamed. A short zero-drift window is not proof of rest determinism; measure rest in the same units and long
+enough, and say which of the two you saw.

@@ -1,0 +1,25 @@
+rest drift probe - http://192.168.1.49:8091/tools/webgl/index.html
+view tv-16x9, camera [0, 2.6, 44] look [0, 0, -4]; an analysis cell is a 2x2 block of frame pixels; threshold 6.0 luma
+question: after pauseAll(true), does the picture keep changing, and which part of it?
+  boot: 18 fish after 0s
+RUN ABORTED: Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation
+  this instrument exists to say WHICH of those it was, so the event log below is the finding
+
+VERDICT: no differing read was seen
+page events: 8
+  framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+  console (error): Failed to load resource: the server responded with a status of 404 (File not found)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/rock_09/rock_09.bin (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/scallop/scallop_small.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/coral/staghorn/staghorn_coral_small.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/tools/webgl/assets/reef/coral/pocillopora/pocillopora_coral_v2.glb (net::ERR_ABORTED)
+  requestfailed: http://192.168.1.49:8091/__webgl_reload__ (net::ERR_ABORTED)
+  framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+
+WHAT THIS MEANS FOR THE OTHER PROBES
+  every frozen-frame figure in this repo is a difference between two renders, so a change at rest is a floor
+  under all of them: a residual smaller than what this probe measures here says nothing about the scene
+  the fleet is seeded per visit, so this is one visit and one tank; a second run is a second arrangement
+  by default the probe stops at the first differing read, because after that the baseline is no longer the
+  picture - which is itself the finding: a paused tank cannot be used as a fixed reference indefinitely
+record: tools/webgl/pilot/fixtures/rest_drift_tv_v1.txt

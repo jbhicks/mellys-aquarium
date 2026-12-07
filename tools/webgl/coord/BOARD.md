@@ -1357,6 +1357,24 @@ that runs 9 checks — counted now. Two earlier runs stay **void and unquoted** 
 74.6%, but 1,396 px of A/A drift; its humuhumu left 5,890 px of restore residual outside the box).
 **Not claimed:** the *cause* — the spawner lays fish out at just over 1 BL (`i * (lenBase * 0.95 + 0.5)`) and the live
 median is 0.53, so behaviour tightens them, but no line is named; and head-count, which fusion does not measure.
-NEXT: the human word on **V-64..V-71**. Re-measure with `python3 tools/webgl/pilot/school_overlap_probe.py --view
-tv-16x9 --shots tools/webgl/shots --record tools/webgl/pilot/fixtures/school_fusion_v1.txt` (~5 min, studio :8091, one
-chromium instrument at a time), then `timeout 200 .venv/bin/python tools/webgl/pilot/school_fusion_panel.py`.
+**ANNOTATED 2026-12-06 evening [A] — the school is now the unit, the harness fault is named and fixed, and the spacing
+price is measured.** (a) The instrument was rebuilt to measure SCHOOLS, not species (the fleet holds up to 12 tangs;
+hiding a species dragged in off-frame members), with a layout sha per view, a fish-level "who shares my outline" ruler,
+and a page-load certificate. (b) ROOT CAUSE of the afternoon's dead runs, measured A/B (`pilot/fixtures/
+reload_harness_v1.txt`): serve.py live-reloads every open studio page when ANY file under `tools/webgl` changes — the
+probe's own record flush did it. Eight runs died (`Execution context was destroyed`); the harness now writes in-flight
+evidence to unwatched `tmp/` and publishes after the browser closes. The fix has a cost: `v5` ran before it and its
+natural fusion (98.0%) is **VOID by its own restore control** — quoted nowhere except this row and that record.
+(c) `pilot/fixtures/school_spacing_tv_v6.txt` is the first **cert-CLEAN** run (page loads 1 at pause, 1 at close): it
+drew a LOOSE school — 4 tangs, median 1.23 BL, fusion **51.1%**, every fish pixel returned — sitting beside v1's packed
+visit (median 0.53 BL, 95.7%): the same ruler says both, so the measure tracks the school, not the species. (d) The
+hand-arranged spread curve, same clean page: 0.5 BL → 95.1% (4 of 4 one outline), 0.75 → 94.1%, 1.0 → 27.3%, 1.5–2.0 →
+25.5%; option A's price is ~one body length, and the code's 0.75 floor sits under the break. (e) NEW OPEN FAULT,
+named not explained: on that never-reloaded page the paused frame stepped **5,872 grid px** during 8 rest reads, all
+OUTSIDE every fish box. The pipeline is not deterministic at rest; frozen-frame A/Bs survive this only because fusion
+counts inside-box pixels and every read settles first. Nobody has a mechanism.
+NEXT: the human word on **V-64..V-71** (V-71's card and VERIFY entry now carry the school numbers, the spread curve,
+the cert and the open rest-step). Re-measure with `cd tools/webgl && python3 pilot/school_overlap_probe.py --view
+tv-16x9 --only-school-of yellow --spread yellow --record pilot/fixtures/school_spacing_tv_v7.txt` (~20 min, studio
+:8091, one chromium instrument at a time, and touch NOTHING under `tools/webgl` while it runs), then rebuild both
+panels from the records with `.venv/bin/python tools/webgl/pilot/school_fusion_panel.py [--mode spread]`.

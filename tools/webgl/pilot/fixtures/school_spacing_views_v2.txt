@@ -1,0 +1,167 @@
+school overlap probe - http://192.168.1.49:8091/tools/webgl/index.html; grid 640x400 at stride 2; threshold 6.0 luma; box margin 25%; minimum region 400 px
+      boot: 1 fish / 1 species after 0s
+      boot: 3 fish / 2 species after 5s
+      boot: 18 fish / 9 species after 10s
+      boot: 18 fish / 9 species after 15s
+=== view wide: camera [0, 2.6, 48] look [0, 0, -4], 18 fish in the tank, 15 projected here, layout sha 3a5b6b900793
+    frame mean luma 134.9, grid 640x400 at stride 2, threshold 6.0 luma, box margin 25%
+  yellow       5 fish, cohesion 1, rendered length 4.27 world units = 1.047x the spec length 4.08
+      nearest same-species: 0.44-0.56 body lengths (median 0.48), i.e. 0.47-0.57 spec lengths (median 0.51)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.51, and 5 of 5 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 2 of 5, so this reads as a line; beside: 3
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 5 objects: 4173 grid px changed, 3513 inside the grown box (361,136)-(579,235), 660 more in the rows above and below it (ground shadow, plus any other fish of this species in frame)
+      sight line: 2 of 5 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.65
+      FUSION: 79 component(s), largest 2471 px = 70.3% of the school's own pixels, next [782, 42, 36, 15, 14]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-wide-yellow-with (school in the frame, fusion 70.3%, 5 fish, layout 3a5b6b900793)
+      frame: SCHOOL-wide-yellow-hidden (the same frame with this school hidden, 5 fish, layout 3a5b6b900793)
+  convict      3 fish, cohesion 0.9, rendered length 3.28 world units = 1.024x the spec length 3.20
+      nearest same-species: 0.71-0.91 body lengths (median 0.84), i.e. 0.73-0.94 spec lengths (median 0.86)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.86, and 1 of 3 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 3, so this reads as a line; beside: 2
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 3 objects: 1056 grid px changed, 869 inside the grown box (477,182)-(583,247), 187 more in the rows above and below it (ground shadow, plus any other fish of this species in frame)
+      sight line: 0 of 3 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.47
+      FUSION: 9 component(s), largest 430 px = 49.5% of the school's own pixels, next [393, 37, 3, 2, 1]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-wide-convict-with (school in the frame, fusion 49.5%, 3 fish, layout 3a5b6b900793)
+      frame: SCHOOL-wide-convict-hidden (the same frame with this school hidden, 3 fish, layout 3a5b6b900793)
+  achilles     1 fish, cohesion 0.55, rendered length 4.91 world units = 1.028x the spec length 4.77
+      nearest same-species: 3.84-3.84 body lengths (median 3.84), i.e. 3.95-3.95 spec lengths (median 3.95)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 3.95, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  humuhumu     1 fish, cohesion 0.2, rendered length 4.17 world units = 1.010x the spec length 4.13
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  parrot       1 fish, cohesion 0.15, rendered length 4.87 world units = 1.027x the spec length 4.74
+      nearest same-species: 4.65-4.65 body lengths (median 4.65), i.e. 4.77-4.77 spec lengths (median 4.77)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 4.77, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  moorish      1 fish, cohesion 0.3, rendered length 3.73 world units = 1.052x the spec length 3.55
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  raccoon      1 fish, cohesion 0.35, rendered length 2.87 world units = 1.014x the spec length 2.83
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  ornate       1 fish, cohesion 0.35, rendered length 3.05 world units = 1.016x the spec length 3.00
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  anthias      1 fish, cohesion 0.85, rendered length 2.86 world units = 1.011x the spec length 2.83
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+=== view tv-16x9: camera [0, 2.6, 44] look [0, 0, -4], 18 fish in the tank, 15 projected here, layout sha 3a5b6b900793
+    frame mean luma 133.8, grid 640x400 at stride 2, threshold 6.0 luma, box margin 25%
+  yellow       5 fish, cohesion 1, rendered length 4.27 world units = 1.047x the spec length 4.08
+      nearest same-species: 0.44-0.56 body lengths (median 0.48), i.e. 0.47-0.57 spec lengths (median 0.51)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.51, and 5 of 5 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 2 of 5, so this reads as a line; beside: 3
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 5 objects: 5182 grid px changed, 4312 inside the grown box (365,130)-(607,239), 870 more in the rows above and below it (ground shadow, plus any other fish of this species in frame)
+      sight line: 2 of 5 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.65
+      FUSION: 112 component(s), largest 2968 px = 68.8% of the school's own pixels, next [859, 66, 64, 39, 35]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-tv-16x9-yellow-with (school in the frame, fusion 68.8%, 5 fish, layout 3a5b6b900793)
+      frame: SCHOOL-tv-16x9-yellow-hidden (the same frame with this school hidden, 5 fish, layout 3a5b6b900793)
+  convict      3 fish, cohesion 0.9, rendered length 3.28 world units = 1.024x the spec length 3.20
+      nearest same-species: 0.71-0.91 body lengths (median 0.84), i.e. 0.73-0.94 spec lengths (median 0.86)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.86, and 1 of 3 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 3, so this reads as a line; beside: 2
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 3 (last pair still over threshold: 0/0/0 px)
+      hid 3 objects: 1272 grid px changed, 1044 inside the grown box (490,181)-(604,251), 228 more in the rows above and below it (ground shadow, plus any other fish of this species in frame)
+      sight line: 0 of 3 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.46
+      FUSION: 9 component(s), largest 539 px = 51.6% of the school's own pixels, next [415, 81, 4, 1, 1]
+      restore after un-hiding: 2667 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 2667 outside it, worst 118 luma; 2172 px over this instrument's threshold
+      one more settled read (2 render(s)): 2667 px still differ, 0 of them inside the box -> the difference PERSISTS outside the school's box, in the band where its ground shadow is
+      note: the school's own pixels returned exactly; the residual is outside its box, so the fusion figure stands but this run does NOT claim the whole frame was left where it was found
+      CONTROL: fusion figure stands; an outside-box residual is noted above, so this run does not claim the whole frame came back
+      frame: SCHOOL-tv-16x9-convict-with (school in the frame, fusion 51.6%, 3 fish, layout 3a5b6b900793)
+      frame: SCHOOL-tv-16x9-convict-hidden (the same frame with this school hidden, 3 fish, layout 3a5b6b900793)
+  achilles     1 fish, cohesion 0.55, rendered length 4.91 world units = 1.028x the spec length 4.77
+      nearest same-species: 3.84-3.84 body lengths (median 3.84), i.e. 3.95-3.95 spec lengths (median 3.95)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 3.95, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  humuhumu     1 fish, cohesion 0.2, rendered length 4.17 world units = 1.010x the spec length 4.13
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  parrot       1 fish, cohesion 0.15, rendered length 4.87 world units = 1.027x the spec length 4.74
+      nearest same-species: 4.65-4.65 body lengths (median 4.65), i.e. 4.77-4.77 spec lengths (median 4.77)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 4.77, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  moorish      1 fish, cohesion 0.3, rendered length 3.73 world units = 1.052x the spec length 3.55
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  raccoon      1 fish, cohesion 0.35, rendered length 2.87 world units = 1.014x the spec length 2.83
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  ornate       1 fish, cohesion 0.35, rendered length 3.05 world units = 1.016x the spec length 3.00
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  anthias      1 fish, cohesion 0.85, rendered length 2.86 world units = 1.011x the spec length 2.83
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+=== view corner-left: camera [-17, 1.3, 30] look [-6, -1, -10], 18 fish in the tank, 8 projected here, layout sha 7199baed732d
+    frame mean luma 129.5, grid 640x400 at stride 2, threshold 6.0 luma, box margin 25%
+  yellow       3 fish, cohesion 1, rendered length 4.35 world units = 1.041x the spec length 4.18
+      nearest same-species: 0.44-0.56 body lengths (median 0.47), i.e. 0.47-0.57 spec lengths (median 0.47)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 0.47, and 3 of 3 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 2 of 3, so this reads as a line; beside: 1
+      A/A noise floor (two reads, nothing touched): 0 px differ at all (worst 0 luma), 0 px at this instrument's 6-luma threshold, out of 256,000 grid px
+      settles: with 2 read(s), hidden 2, restored 2 (last pair still over threshold: 0/0/0 px)
+      hid 5 objects: 2000 grid px changed, 1170 inside the grown box (559,93)-(639,232), 830 more in the rows above and below it (ground shadow, plus any other fish of this species in frame)
+      sight line: 0 of 3 nearest neighbours lie within 15 deg of the camera's line of sight (|cos| >= 0.965), so they are stacked along the sight line, not beside each other; median |cos| 0.79
+      FUSION: 47 component(s), largest 1046 px = 89.4% of the school's own pixels, next [24, 17, 9, 6, 5]
+      restore after un-hiding: 0 px differ by more than 1 luma - 0 INSIDE the box (the school's own pixels) and 0 outside it, worst 0 luma; 0 px over this instrument's threshold
+      CONTROL: all clean, fusion figure stands
+      frame: SCHOOL-corner-left-yellow-with (school in the frame, fusion 89.4%, 3 fish, layout 7199baed732d)
+      frame: SCHOOL-corner-left-yellow-hidden (the same frame with this school hidden, 3 fish, layout 7199baed732d)
+  achilles     1 fish, cohesion 0.55, rendered length 4.91 world units = 1.028x the spec length 4.77
+      nearest same-species: 3.84-3.84 body lengths (median 3.84), i.e. 3.95-3.95 spec lengths (median 3.95)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 3.95, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  humuhumu     1 fish, cohesion 0.2, rendered length 4.17 world units = 1.010x the spec length 4.13
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  parrot       1 fish, cohesion 0.15, rendered length 4.87 world units = 1.027x the spec length 4.74
+      nearest same-species: 4.65-4.65 body lengths (median 4.65), i.e. 4.77-4.77 spec lengths (median 4.77)
+      separation floor (a code constant, quoted not measured): same-school neighbours are pushed
+        apart below 0.75 spec lengths. Measured here: median 4.77, and 0 of 1 fish sit below it.
+        nearest neighbour ahead or behind (|cos| >= 0.7): 1 of 1, so this reads as a line; beside: 0
+      lone-fish control: no pair, no fusion question
+  ornate       1 fish, cohesion 0.35, rendered length 3.05 world units = 1.016x the spec length 3.00
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+  anthias      1 fish, cohesion 0.85, rendered length 2.86 world units = 1.011x the spec length 2.83
+      nearest same-species: NONE (lone fish: no spacing pair exists)
+      lone-fish control: no pair, no fusion question
+
+WHAT THIS MEASURES
+  yellow       corner-left 3 fish, cohesion 1, nearest same-species 0.44-0.56 body lengths -> 89.4% of the school's own pixels are ONE connected shape (1046 px, 47 components)
+  yellow       wide        5 fish, cohesion 1, nearest same-species 0.44-0.56 body lengths -> 70.3% of the school's own pixels are ONE connected shape (2471 px, 79 components)
+  yellow       tv-16x9     5 fish, cohesion 1, nearest same-species 0.44-0.56 body lengths -> 68.8% of the school's own pixels are ONE connected shape (2968 px, 112 components)
+  convict      tv-16x9     3 fish, cohesion 0.9, nearest same-species 0.71-0.91 body lengths -> 51.6% of the school's own pixels are ONE connected shape (539 px, 9 components)
+  convict      wide        3 fish, cohesion 0.9, nearest same-species 0.71-0.91 body lengths -> 49.5% of the school's own pixels are ONE connected shape (430 px, 9 components)
+  the fleet is seeded randomly per visit, so this is one tank, one layout per view; a layout sha stamps it
+  spacing is in SPEC lengths where it is compared with the code's floor, and in rendered body lengths everywhere else; the ratio between the two rulers is printed per species

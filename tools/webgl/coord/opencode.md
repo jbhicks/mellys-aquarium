@@ -1407,3 +1407,32 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   instrument at a time). Candidate follow-ups that need no verdict: run the probe on the other two witness cameras, and
   trace which behaviour term owns the 0.53 BL — read-only, so the option-A cost is a real number when the word lands.
 - blocked_by: eight verdict words owed by the human; no non-root child slot.
+
+## 2026-12-07 night (A-opencode) — the school record gets certified, option A gets a price, and the fleet gets a child model again
+
+- **The instrument was reloading its own page, and now it cannot.** Eight dead frozen-frame runs were attributed and
+  proven A/B (`pilot/fixtures/reload_harness_v1.txt`): `serve.py` live-reloads every open studio page when any watched
+  file changes mtime — the probe's own record flush did it. The harness now writes in-flight evidence to unwatched
+  `tmp/`, publishes after the browser closes, and prints a **page-load certificate** (1 = never reloaded).
+- **The first cert-CLEAN school run landed** (`pilot/fixtures/school_spacing_tv_v6.txt`, loads 1 at pause / 1 at close):
+  it drew a LOOSE visit — 4 tangs, median 1.23 BL nearest-neighbour, fusion **51.1%**, every fish pixel returned —
+  beside v1's packed visit (median 0.53 BL, **95.7%**, clean). Fusion is a per-visit property; the ruler tracks the
+  school, not the species. The hand-arranged spread curve prices option A: 0.5 BL → 95.1%, 0.75 → **94.1%**, 1.0 →
+  **27.3%**, 1.5–2.0 → 25.5%. The code's 0.75 separation floor sits **under the cliff**. Panel
+  `pilot/fixtures/school_spread_panel_v1.png` (record-driven; refuses uncert-clean runs).
+- **New open fault, named not explained** (same cert-CLEAN page): the paused frame stepped **5,872 grid px** during 8
+  rest reads, all outside every fish box, and held. A paused tank is not at rest; frozen-frame metrics survive only by
+  settling and scoping pixels. Mechanism unnamed. v5's 98.0% natural fusion stays VOID by its own restore control.
+- **Records:** hub V-71 card + VERIFY entry rewritten with the two-visit and cliff numbers (`--check` PASS, grade 5.5,
+  proven in served bytes, 8 evidence URLs 200, `card_number_audit --sweep` green); `APPROVALS` row 82; DECISION-LOG
+  evening section; BOARD annotation; AGENTS laws (per-visit fusion, watched-tree instrument law, not-at-rest law).
+- **Fleet lane (non-aquarium, same round):** `z13-omarchy` (192.168.1.196, the re-imaged z13-lappy hardware) now
+  serves `Qwen4-35B-A3B-Uncensored-Q4_K_M` on Lemonade `:13305` — context 131072, real `tool_calls` verified, 53.6
+  tok/s measured. Registered as provider `z13` in `~/.config/opencode/opencode.json`; `general`, `explore` and
+  `strix-worker` children moved onto it, root stays strixite (model-hierarchy law). Sub-agent dispatch verified
+  end-to-end with a tool call (2/2 rounds). First attempt was fully firewalled: Omarchy stock ufw denies all incoming
+  — the unblock recipe is the round's `z13-fleet-setup.sh`. Detail: `~/SYSTEM_CONFIG.md` 2026-12-07.
+- state: all of the above UNCOMMITTED on `main` (`2198fcb` is the pushed tip); Dashlane SSH-key notes staged at
+  `~/secrets-staging/dashlane/` awaiting the human paste (personal `dcli` cannot write vault items — proven from source).
+- next: queue walk V-64..V-71 with the human, one item at a time; then `check_all --full`, commit, ff-push `main`.
+- blocked_by: eight verdict words owed; plus row-82 mini-ask — the 5,872-px rest step, hunt or log-only.
