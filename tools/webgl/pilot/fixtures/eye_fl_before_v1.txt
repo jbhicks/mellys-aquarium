@@ -1,0 +1,45 @@
+FULL-LAW VERDICT AT THE GATE'S ANCHOR - replay vs published snapshot
+(PASS requires l1 AND l2; L2's eye-row band is cy-r..cy+r, i.e. it MOVES with
+the anchor, so an anchor change cannot be judged on the arc term alone)
+
+species                published | REPLAY at gate anchor        | published L1/L2              REPLAY L1/L2
+----------------------------------------------------------------------------------------------------------------------
+achilles_tang          PASS      | arc 0.54  segs 3   thr 45.5   | arc 0.54  segs 3    L1 ok / L2 ok  
+anthias                FAIL      | arc 0.84  segs 0   thr 109.5  | arc 0.84  segs 0    L1 ok / L2 fail  
+convict_tang           OUT-OF-RANGE | arc 0.41  segs 0   thr 192.4  | arc 0.41  segs 0    L1 ok / L2 fail  
+flame_angel            PASS      | arc 0.40  segs 2   thr 112.7  | arc 0.40  segs 2    L1 ok / L2 ok  
+garibaldi_damselfish   FAIL      | arc 0.09  segs 2   thr 154.6  | arc 0.09  segs 2    L1 fail / L2 ok  
+green_chromis          PASS      | arc 0.39  segs 3   thr 163.0  | arc 0.39  segs 3    L1 ok / L2 ok  
+hawaiian_sergeant      OUT-OF-RANGE | arc 0.50  segs 0   thr 169.4  | arc 0.50  segs 0    L1 ok / L2 fail  
+humuhumu               OUT-OF-RANGE | arc 0.41  segs 1   thr 164.3  | arc 0.41  segs 1    L1 ok / L2 fail  
+mandarin_fish          FAIL      | arc 0.04  segs 1   thr 112.2  | arc 0.04  segs 1    L1 fail / L2 fail  
+ornate_butterfly       OUT-OF-RANGE | arc 0.04  segs 0   thr 184.3  | arc 0.04  segs 0    L1 fail / L2 fail  
+pacific_blue_tang      PASS      | arc 0.61  segs 4   thr 71.0   | arc 0.61  segs 4    L1 ok / L2 ok  
+parrotfish             OUT-OF-RANGE | arc 0.00  segs 0   thr 215.0  | arc 0.00  segs 0    L1 fail / L2 fail  
+queen_angelfish        PASS      | arc 0.66  segs 2   thr 136.3  | arc 0.66  segs 2    L1 ok / L2 ok  
+raccoon_butterfly      PASS      | arc 0.39  segs 3   thr 130.9  | arc 0.39  segs 3    L1 ok / L2 ok  
+saddle_wrasse          PASS      | arc 0.35  segs 3   thr 123.2  | arc 0.35  segs 3    L1 ok / L2 ok  
+stripebelly_puffer     FAIL      | arc 0.34  segs 0   thr 124.6  | arc 0.34  segs 0    L1 fail / L2 fail  
+yellow_tang            OUT-OF-RANGE | arc 0.00  segs 0   thr 203.4  | arc 0.00  segs 0    L1 fail / L2 fail  
+
+REPLAY FIDELITY: max arc delta 0.000, segment-count mismatches: 0
+
+SO WHAT? The four, scored with the FULL law at the gate's anchor:
+  anthias                verdict FAIL      failing term: L2 eye-row  (arc 0.84, segs 0, gap cols 6)
+  garibaldi_damselfish   verdict FAIL      failing term: L1 arc      (arc 0.09, segs 2, gap cols 0)
+  mandarin_fish          verdict FAIL      failing term: L1 arc      (arc 0.04, segs 1, gap cols 18)
+  stripebelly_puffer     verdict FAIL      failing term: L1 arc      (arc 0.34, segs 0, gap cols 84)
+
+WOULD 'FIX THE GATE'S AIM' ACTUALLY CLEAR ANYTHING?
+Full law (L1 AND L2) scored at every anchor the gate would accept, i.e. arc >= 0.35
+and bg_in_ring <= 0.455 (the worst among human-cleared PASS anchors). Stride 2.
+
+species                 anchors best full   meaning
+----------------------------------------------------------------------------------------------------
+anthias                      32      PASS   20 legal anchors produce a REAL PASS (arc 0.71, segs 2) -> the gate's pick is the defect
+garibaldi_damselfish          0         -   NO legal anchor exists -> the FAIL cannot be a selection artefact; only art or the law can change it
+mandarin_fish                 0         -   NO legal anchor exists -> the FAIL cannot be a selection artefact; only art or the law can change it
+stripebelly_puffer            5  FAIL(L2)   5 legal anchors satisfy L1 but NONE passes L2 (best segs 1) -> fixing anchor selection would NOT clear this species
+
+ANSWER: 1 of the four would clear under law-abiding anchor selection. The rest
+need art or a law decision, not a gate fix.

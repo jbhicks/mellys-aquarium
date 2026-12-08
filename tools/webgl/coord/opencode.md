@@ -1571,3 +1571,43 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   witnesses this publish wave.
 - blocked_by: unchanged — V-75/V-73/V-74/V-72 words, ROKU-03 device DOWN (rearm watch live,
   DEVICE_DOWN 05:59).
+
+## 2026-12-08 morning (A-opencode) — the at-rest fusion visit lands, the signed-card audit gets its teeth, and the backlog's "28 active" turns out to be a lie of vocabulary
+- LANES RETURNED (all honest, fleet now idle): **SCH-17** — the first fusion visit ever taken AFTER reef
+  arrival (`--await-arrival`, lane CORP-2 `03cf1ef`): printed `ARRIVED:` and its REST CONTROL read **0 px on
+  eight consecutive reads** — the first zero-drift control of the whole series (every pre-arrival visit stepped
+  5,013–5,872 px). The at-rest claim is now demonstrated in the fusion instrument, not just named. Record:
+  `pilot/fixtures/school_fusion_v15_5.txt`, 39.2 % printing **1 of 3 judged fish share** (zero fused pairs),
+  median NN 1.00 BL. **PROMO-EYE1** — the eye-law records promoted byte-exact (sha-verified):
+  `eye_catalog_probe_v1.json`, `eye_fl_before_v1.txt`, `eye_records_promotion_v1.txt`. **CORP-3** — the audit
+  fix that this morning's triage needed: hash/hex fragments stripped before the number scan (they were 7 of
+  109 "absent numbers"), plus a report-only `--sweep-signed` so the signed half stops being un-audited
+  (selftest PASS, `ok ... -> ['23.3']`; sweep over signed cards: 31 FAIL / 13 pass / 29 N/A,
+  `tmp/signed_card_sweep_v2.txt`). A ranked-witness adjudicator over those FAILs says 0 need a re-measure,
+  85 have a citable record already, 15 need a pointer fixed, 2 have no witness at all
+  (`tmp/signed_card_adjudication_v2.txt`).
+- NO-WITNESS RULINGS (both root-side, no new measurement invented): V-02's `0.816` is reworded to the
+  recorded `0.82` with the gates file cited; V-43's `228.0` — a fresh re-measure was **rejected** because the
+  geometry changed since (V-75 bans cross-instrument comparison), so the banner-attested V-32 ledger excerpt is
+  promoted as the citable record instead (`tmp/fa42-...` → `pilot/fixtures/fa42_v32_alpha_v1.txt`, next wave).
+- BACKLOG REFINEMENT, MEASURED (the human asked why the sidebar says "28 active" when the fleet is idle). The
+  number is `docs/stories/README.md`: 52 story rows, 24 Done, 28 not-Done, and the roadmap plugin prints
+  `Roadmap 28 active · 24 done` straight from that count. Classified through the plugin's own reader: the legend
+  renders `◐21 ◈2 ✕4 ◉1` — and **11 of those 21 "in progress" glyphs are not work**: REEF-04 shipped, REEF-07
+  deployed, ROKU-05 soaking, LIB-01/02 local-complete, REL-02/03/04 hardware-gated, LIFE-01 parked by verdict,
+  FISH-ART-08/10 decided-and-re-measured. Root cause is two-sided: `statusIcon` falls through to the
+  in-progress glyph for any word it does not know, and the hub's machine-readable layer is thin — `python3
+  tools/verify_data.py` answers with **empty `stories`, `unblocks` and (not even emitted) `options`** for all
+  four open verdicts, so no story row can ever show a ⚑ and the sidebar has no click-to-sign actions. The honest
+  ledger: ~10 in progress, 2 verification-soak, 4+2 hardware/portal-gated, 2 blocked-at-source, 2 parked by
+  verdict, 6 shipped-but-never-relabeled, 2 active-elsewhere.
+- DEPLOY SHELF, MEASURED: staged `tmp/staged_b30e9f01.zip` (v0.25.48) was cut **Dec 3 20:58**; one channel-byte
+  commit has landed since (`7af9433`, Dec 4 02:58, `source/diagnostics.brs`). The lateral floor (`fd7442b`) is
+  `tools/webgl/fish.js` only, so it does NOT invalidate the zip. TV still runs v0.25.47; deploy remains the
+  human's word.
+- FLEET/ROSTER: no lanes in flight since PROMO-EYE1. ROKU-03 device `.158` still DEVICE_DOWN since ~20:58
+  Dec 7; rearm watcher (pid 1462136, up since 21:55) **expires ~09:55 today** — needs a decision: re-arm, or
+  call the soak window dead until the TV is powered.
+- next: hub wave (V-71 at-rest paragraph + evidence tuple, V-02 wording + tuple, FA42 ledger record), commit +
+  push, then witness WIT-1208J on that tip. `SCH-18` second at-rest fusion visit queued behind the browser slot.
+- blocked_by: the human words on **V-72 / V-73 / V-74 / V-75** and the deploy word; ROKU-03 device down.

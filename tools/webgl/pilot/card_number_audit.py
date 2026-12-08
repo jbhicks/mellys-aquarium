@@ -44,6 +44,9 @@ STRIP = [
     (r"\b\d{4}-\d{2}-\d{2}\b", " "),        # dates
     (r"\b(19|20)\d{2}\b", " "),             # bare years ("the 2026 figure")
     (r"\bv?\d+\.\d+\.\d+\b", " "),          # version strings (v0.25.47)
+    (r"\b(?=[0-9a-f]{6,}\b)[0-9a-f]*[a-f][0-9a-f]*\b", " "),  # hex-ish hashes (md5/git): a letter marks them (measured 2026-12-08)
+    (r"\b0x[0-9a-fA-F]+\b", " "),           # hex literals (uTop 0x8630f0)
+    (r"\bmd5\b", " "),                      # the word itself carries a phantom "5"
     (r"[\w/.-]+\.(?:png|jpg|json|py|txt|log|md|js|brs|glb|gltf)\b", " "),   # paths and filenames
     (r"https?://\S+", " "),
 ]
@@ -129,7 +132,7 @@ def check_body(body, ev_paths, label, out):
     return miss, len(numbers(body))
 
 
-def sweep():
+def sweep(include_signed=False):
     """Every OPEN card against whatever text evidence it cites, and every open VERIFY entry's own words too.
 
     Loudly N/A when a card cites only images: "nothing to compare against" must never print as a pass (the
@@ -144,7 +147,7 @@ def sweep():
     """
     bad = skipped = 0
     for e in rp.curated_entries():
-        if e.get("status") != "open":
+        if e.get("status") != "open" and not (include_signed and e.get("status") == "signed"):
             continue
         paths = [p for p in (from_url(u) for u, good in e["evidence"] if good) if p]
         imgs = [u for u, good in e["evidence"]
@@ -175,6 +178,10 @@ def sweep():
             bad += bool(miss2)
     print("number-vs-evidence sweep: %d open card(s) quote a number their own cited evidence does not contain, "
           "%d could not be checked at all" % (bad, skipped))
+    if include_signed:
+        print("  (report-only: SIGNED cards carry history prose; a FAIL there is a triage queue, "
+              "not a gate - the verdict itself was signed on other grounds)")
+        return 0
     return 1 if bad or skipped else 0
 
 
@@ -263,6 +270,13 @@ def selftest():
     print("%-6s comma run read both ways       -> %s" % ("ok" if ok else "BROKEN", parts))
     if not ok:
         bad += 1
+    # measured 2026-12-08: md5/git-hash citations manufactured phantom "quoted numbers" -
+    # the strip must remove ONLY the hash, keeping the real measurement on the same line.
+    got = numbers("built at 8ec230d, md5 5ed73bc52bd15932d4b8694b136fb5e, uTop 0x8630f0, step 23.3 px")
+    ok = got == ["23.3"]
+    print("%-6s hash/hex strip keeps the real number -> %s" % ("ok" if ok else "BROKEN", got))
+    if not ok:
+        bad += 1
     shutil.rmtree(d, ignore_errors=True)
     print("card_number_audit selftest: %s" % ("PASS" if not bad else "FAIL (%d broken)" % bad))
     return 1 if bad else 0
@@ -272,13 +286,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sweep", action="store_true", help="every open card, against its own cited evidence")
     ap.add_argument("--selftest", action="store_true", help="planted fakes: prove the sweep can say FAIL")
+    ap.add_argument("--sweep-signed", action="store_true", help="audit SIGNED cards too, report-only")
     ap.add_argument("card", nargs="?", help="card id, for one card")
     ap.add_argument("evidence", nargs="*", help="text records that card cites")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    if a.sweep:
-        return sweep()
+    if a.sweep or a.sweep_signed:
+        return sweep(include_signed=a.sweep_signed)
     if not a.card or not a.evidence:
         print("give --sweep, or a card id and at least one text record", file=sys.stderr)
         return 2

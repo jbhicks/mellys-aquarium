@@ -1,0 +1,16 @@
+    eye_records_promotion_v1 - provenance for two promoted eye-arc records
+    promoted: 2026-12-08 (lane PROMO-EYE1; root verdict on tmp/signed_card_adjudication_v2.txt)
+    reason: signed cards V-52 (unseeable-eyes-52) and V-44 (eye-anchor-44) quote
+      figures whose only surviving measurements sat in tmp/, not in any tracked
+      record - the audit class this fixes (fan_card_projection_v1 precedent, same night).
+    file: eye_catalog_probe_v1.json
+      source: tmp/eye_catalog_probe.json (byte-exact copy; sha256 ccbfedf1392aec938ead915ffa4cd68b1902a5c2bc79ff3fd0766deebc19ec5b)
+      carries: per-species eye-arc readings incl. garibaldi_damselfish 0.094,
+        mandarin fish 0.184, stripebelly puffer 0.365 (the V-52 "three real defects" line)
+      regime: turn2 sheets, eye readability probe, catalog mode
+    file: eye_fl_before_v1.txt
+      source: tmp/eye4/fl_before.txt (byte-exact copy; sha256 87166b01aa258510e541718a1440bd716944ce031833e9d220cc4c54fb0e015e)
+      carries: the human-cleared PASS control line "bg_in_ring <= 0.455 (the worst
+        among human-cleared PASS anchors)" - the control ceiling the V-44 arc story measures against
+      regime: eye-anchor v4 probe run, tmp/eye4 session
+    no numbers were re-measured here; no card text changed in this lane.
