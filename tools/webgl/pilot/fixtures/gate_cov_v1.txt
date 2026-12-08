@@ -1,0 +1,13 @@
+gate_rc=0 listed=16 unlisted=8
+== UNLISTED species, measured with the gate's own functions:
+clown_wrasse             robust=0.871 mean/ph=0.851 green=0.003 rob_g=0.873 px=35075 cutout(g=0.824 med=0.998)
+flame_angel              robust=0.907 mean/ph=0.814 green=0.000 rob_g=0.907 px=36092 cutout(None)
+garibaldi_damselfish     robust=1.415 mean/ph=1.396 green=0.000 rob_g=1.415 px=50871 cutout(g=1.151 med=1.440)
+green_chromis            robust=2.238 mean/ph=2.163 green=0.219 rob_g=2.312 px=18802 cutout(g=0.592 med=2.287)
+hawaiian_sergeant        robust=1.518 mean/ph=1.500 green=0.000 rob_g=1.518 px=27987 cutout(g=0.834 med=1.522)
+mandarin_fish            robust=1.461 mean/ph=1.470 green=0.003 rob_g=1.462 px=22285 cutout(g=0.514 med=1.535)
+pacific_blue_tang        robust=1.186 mean/ph=1.229 green=0.000 rob_g=1.186 px=44726 cutout(g=0.895 med=1.317)
+queen_angelfish          robust=1.434 mean/ph=1.515 green=0.187 rob_g=1.505 px=55603 cutout(g=0.782 med=1.356)
+== what-if extend: med16=1.126 med24=1.158
+OFF-BAND vs combined median (would exit 1):
+  green_chromis            ratio_to_median=1.996
