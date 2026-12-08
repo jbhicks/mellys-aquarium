@@ -1662,3 +1662,33 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   a Nov-28 revision without `parse.ts`). Per the human's word the layout goes to a BRANCH ref and gets
   captured against `github:…#<branch>`, then main fast-forwards. Old bytes proven unaffected by the new
   column: the published plugin rendered `Roadmap 28 active · 24 done` with the `Waits on` column in the tree.
+
+### 2026-12-08 morning addendum 3 — V-73 signed (option A), the sidebar goes public, WIT-1208K green
+- **V-73 SIGNED 2026-12-08, option A** (queue walk): ship the fogged-exclusion AO state — exclude the
+  transparent backdrop/reef sheets from the AO depth prepass and fog the AO term by view distance.
+  Recorded by `tools/record_verdict.py` (hub + `--check` green, DECISION-LOG appended), APPROVALS row 84
+  added. Served hub reads **2 open sign-offs / 100 history cards** and V-73 appears 0 times on
+  verify.html (grep of served bytes; the zero-match `grep -c` exit 1 is the success case).
+  CONSEQUENCE: the seam lane's OWN brief stays the single owner of this edit (brief law (6)) —
+  `tmp/gtao-seam-v3-wire-brief.md` moves to PHASE 2: apply, witness the wired page with the committed
+  probe, KEEP and commit instead of reverting. No second wiring lane was authored. Studio-only bytes:
+  no channel rebuild, so no deploy word is owed by this verdict. REEF-03/REEF-06 flip `V-73` → `agent`.
+- **V-75 consequence, scoped from measured bytes (not from the verdict's prose):** widening
+  `SUNLIT_HEAD_MAX = 120.8` alone changes nothing for the three failures — the shipped-cell record
+  (`pilot/fixtures/v64_paint_transfer_ceiling_v1.txt` fact 4) puts them at head **89.0 / 91.1 / 109.7**,
+  all already below that bound. The binding limit is arithmetic from the same record: a white-saturated
+  paint survives ~+13 luma through the GLB→cell projection, so ratio 1.35 needs head ≤ 13/0.35 ≈ **37
+  luma** — and the brightest human-cleared PASS anchor is 98.5. So the domain edit is a *reachability*
+  precondition (measured head luma vs the transfer ceiling), reusing the existing `EYE_OUT_OF_RANGE`
+  honesty mechanism (an unrecorded move in or out of the band is a gate FAIL), with the pupil-contrast
+  advisory (0.63 ceiling) as the positive check. Brief owed with that arithmetic quoted.
+- WIT-1208K: `check_all: PASS (48 pass, 0 fail, 0 n/a)` — terminal line read from
+  `tmp/logs/wit-1208k-suite.log` by root; the lane's Step-1 HEAD attestation is its own return.
+- ROADMAP SIDEBAR (public now): the plugin's `main` is fast-forwarded and the layout has been looked at
+  as a real TUI render, not just as unit output (`scripts/capture-tui.mjs`, four review frames).
+  `⚑ you 2 · ● agent 8 · ✕ waiting 15 · ▲ closed 3 · ? 0 · 24 done` — reconciles the 28 not-Done rows
+  the old header called "active". Two faults the eye caught and the tests did not: the collapsed Waiting
+  hint clipped mid-word at 44 columns, and every row repeated its token inside a section named for it.
+  Plugin-repo side: an AGENTS law for the crash class (a `<For>` inside a `<text>` node kills the panel
+  silently, no server-log error) and one for the process fault I made — pointing the human's live global
+  config at an unreviewed branch ref. The dev loop is the discovery symlink, which needs no config edit.

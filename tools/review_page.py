@@ -2487,7 +2487,8 @@ VERIFY = [
    {"label": "A accept cutout", "verdict": "A - accept the crossed-cutout far fans and move them into the shipped art."},
    {"label": "B keep scans", "verdict": "B - keep the full scans for now; do not ship the cutouts."},
    {"label": "C thin it first", "verdict": "C - accept nothing yet; thin the cutout where it reads too thick from the side."}]},
-{"vid": "V-73", "card": "gtao-seam-card-73", "status": "open",
+{"vid": "V-73", "card": "gtao-seam-card-73", "status": "signed",
+      "signed": "VERDICT 2026-12-08 (OpenCode click): A - accept the fogged-exclusion AO state into the shipped page: exclude the transparent backdrop/reef sheets from the AO depth prepass and fog the AO term by view distance, wired in production and witnessed against pilot/fixtures/gtao_horizon_seam_v2.txt.",
  "title": "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
  "short": "The fogged-exclusion AO state measures within 0.371 luma of the pass-off frame on all "
           "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it.",

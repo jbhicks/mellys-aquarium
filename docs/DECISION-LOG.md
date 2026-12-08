@@ -9706,3 +9706,8 @@ V-64..V-71.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **B - widen the rule's domain: bright-headed filmed fish are no longer judged by contrast ratio (the E1 posture, extended by tonight's eye-size finding) - clear these eyes by a tank-scale look plus pupil contrast; the ratio law still binds wherever the eye is large enough in the cell for the bar to be reachable.**
 - VERIFY-75 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-08 — VERIFY-73 verdict (OpenCode click): A - accept the fogged-exclusion AO state into the shipped page: exclude the transparent backdrop/reef sheets from the AO depth prepass and fog the AO term by view distance, wired in production and witnessed against pilot/fixtures/gtao_horizon_seam_v2.txt. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **A - accept the fogged-exclusion AO state into the shipped page: exclude the transparent backdrop/reef sheets from the AO depth prepass and fog the AO term by view distance, wired in production and witnessed against pilot/fixtures/gtao_horizon_seam_v2.txt.**
+- VERIFY-73 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
