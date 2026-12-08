@@ -82,6 +82,12 @@ QUICK = [
     # No fleet art rewrite; render_holes SILs + simulator-composite stay hand-run.
     ("fish-art03-holes-census",
      [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py"], 120),
+    # FLEET-01 Hawaii palette census tip attestation (method v2, 24 species, frame 6).
+    # Pins fleet_palette_census_v3.txt totals + open y/o+pink targets; live sheet
+    # re-measure refuses silent pigment drift. V-74 B tone residue stays on
+    # tone-fidelity; garibaldi display rename stays human-gated (not executed).
+    ("fleet-palette-census",
+     [PY, "tools/webgl/pilot/fleet_palette_census_check.py", "--selftest"], 120),
 
     # V-71 (SIGNED): 1.0 BL 3D floor + unconditional camera-aware lateral floor in fish.js.
     # Browser fusion visits re-measured the behaviour; these stages keep the SHIPPED SOURCE
