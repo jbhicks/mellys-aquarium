@@ -130,37 +130,27 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     **61 pass 0 fail** (`tmp/checkall/candidate2_promo.log`) with `tmp/v71/candidate2.patch`
     applied (unconditional lateral pass + re-derived delta + deterministic sight-line fallback
     axis). Commit = this row's hash. Fusion law note in AGENTS updated same round.
-  - **V-66 card-shadow witness — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M):** executing
-    `tmp/v66-card-shadow-brief.md` against the root-authored `tmp/v66/card_shadow_probe.py`
-    (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). Child re-launched
-    the probe at 16:47; that run cleared the fish-settle AND reef law (record read at root
-    pulse: `fish_paused_at: 18`, `corals_at_measure: 113 complete: True`, `card_groups: 6
-    card_mesh_count: 24` — wiring confirmed live) but died between roster and first CUT/RECT
-    line with empty stderr (truncated by the child's THIRD launch, pid 788659 at 17:13 —
-    post-mortem needs the child's own account). NEW FACT from that roster: `material_shared_anywhere:
-    True` — the fan card material is SHARED across groups in the shipped wiring state; the probe
-    measures per-group clones so the A/B stays valid, but the finding belongs on the V-72 card.) Mechanical judge ready:
-    `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt` (self-tested both
-    ways on synthetic records: ACCEPT exit 0, REJECT exit 1). NEXT: root judges
-    per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
-  - **ROKU-03 router forensics for the RESTART — CLOSED measured-negative (child
-    josh-desktop/qwen4-35b-a3b-compact, honest stop on my brief's stale venv path; root smoke test:
-    system python3 imports the helper, SSH OK):** logread ring had rolled past the 15:12-15:22 window
-    (oldest 15:51:13, ~45-min retention), no rotated logs. Cause UNKNOWN stands. `tmp/v71/soak/router_reboot_forensics.txt`.
-  - **ROKU-03 digest #6 — RECORDED (file lane; watcher fired 17:2x).** Plateau 40,173 KiB,
-    31 flat LIVE stats (16:53:07-17:23:10), 0 drops, fps min 29.8/med 30.9, 0 non-STATS errors,
-    after TWO broken intermediate plateaus (39,517 at 27/30, 39,927). Below the pre-reboot 40,337
-    by 164 KiB - per-session fleet, margin 787 KiB. `tmp/v71/soak/digest6.txt`; story line +
-    DECISION-LOG updated same round.
-  - **ROKU-03 level rise-watcher (digest 7) — RUNNING detached (launch by child
-    josh-desktop/qwen4-35b-a3b-compact, pid 824351, single instance verified):** fires only on a NEW
-    >=30-line plateau != 40,173; log shows `36/30 -> 38/30 at fishArtKiB=40173 (known level)` = correct
-    watch, not firing; the two soak watchdogs (3912324 + handoff 698787) untouched. Liveness:
-    `tail -1 tmp/v71/soak/digest7_driver.log`. INSTRUMENT LAW from the launch: the child's return
-    quoted the launcher's own "NOT FOUND" line — my sed had missed the ps-grep pattern there, because
-    `[d]igest6_driver.py` does not contain the literal `digest6_driver.py` (the d sits inside the bracket).
-    When deriving a launcher by sed, grep the DERIVED script for the old name before spending a lane.
-    (Fixed root-side; bash -n clean.)
+  - **V-66 card-shadow witness — RETURNED (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M, run 4 of 4).**
+    Record `tmp/v66/card_shadow.txt` (cert PAGE LOADS 1 CLEAN, whole-frame drift 0 px): 24 card meshes,
+    6 groups, `material_shared_anywhere: True` — but the A/B is NULL-SHAPED: five groups read CUT 0 /
+    RECT 0 dark px; group 4 reads 1 vs 2 px (ratio 0.5). Judge `shadow_verdict.py` prints REJECT on the
+    0/0 ratio-infinity, but the physical reading is "hiding or opaquing the cards changes NO pixels in
+    their ROIs" — so either the cards cast no shadow at all (culled from the sun's shadow map? not
+    castShadow?), or the ROI grid sits where no shadow can land (canvas px space, projected-card box,
+    not sand-adjacent). Root adjudication opened:
+  - **V-66 shadow-coverage follow-up — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M, browser,
+    serial queue head):** one page load, three discriminators: per-group `cast_flags` + shadow-camera
+    NDC (`in_shadow_frustum`), full-frame (not ROI) CUT/RECT footprints, and a POSITIVE CONTROL — the
+    near scan fan at [3,26] visible-toggle A/B (shipped shadow caster; if the control also reads 0,
+    the METHOD is blind, not the cards). Probe `tmp/v66/shadow_coverage_probe.py` (root-authored;
+    py_compile + node --check + const-mirror gate PASS). Brief `tmp/v66-shadow-coverage-brief.md`.
+    NEXT: root reads `tmp/v66/card_shadow_coverage.txt` when the lane returns; GTAO seam v2 then the
+    paint slice follow in this serial browser queue.
+  - **V-66 coverage judge — file-only lane (child josh-desktop/qwen4-35b-a3b-compact):** implementing
+    `tmp/v66/shadow_coverage_verdict.py` from the brief's literal record-format spec + synthetic
+    records with expected literal outputs (void/culled/uncalibrated/pass). Zero browser, zero GPU —
+    legal while the coverage probe is live. NEXT: root eyeballs `tmp/v66/rewitness_corner-left.png`
+    (the last unseen frame) while both lanes run.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
