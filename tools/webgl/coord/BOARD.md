@@ -1598,6 +1598,16 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   option's claim ("0 sheet edges end in frame across 8 traced cameras") reproduces on tonight's bytes: the far sheet's
   side edges now read OFF-FRAME margin -1350 px where the 120-wide sheet put a 266 px edge at x1227. Root eye pass on
   `shots/WIT-A-corner-left.png` agrees: no line reads. Report-only; no verdict owed on this lane.
+  PIXEL-ARM NOW AGREES (lane WIT-A-L2, josh-desktop, returned 03:06, `tmp/v68/line_audit_witA_v2.txt`): the same six
+  frames through `pilot/frame_line_audit.py --full --band-clear 120` - **0 `ENDS IN FRAME` markers across all six**,
+  `LINE-AUDIT ROLL-UP: 6 of 6 frames flagged` where every flag is content outside the band (FISH-ART-10 E1 class).
+  Ceiling band `rows 0..120`: 5 of 6 frames at 0 candidate lines and 0 row steps; `reef-wall` reports 11 in-band row
+  steps - all 11 sit at x 1174..1278 rows 88..116 (root JSON triage, `tmp/v70/reefwall_lineaudit_jsonfull_v1.txt`),
+  i.e. the reef wall's own lit top edge entering the band on that off-axis camera (one +71 luma coral-polyp step),
+  plus one 7.3-luma particle-cluster dot at x174 row 67. Root eye pass on the 2x band crop
+  (`tmp/v70/reefwall_ceiling_band_v1.png`): reads as coral and motes, not as a line. No card, no VERIFY. Lane
+  WIT-A-L1 died first at the child tool layer's ~120 s foreground kill (brief defect - brief-lint law (9) now in
+  AGENTS.md); L2's detached sequence completed within one poll of launch.
 
 - [x][~A-opencode] **V-64'S SHAPE FIGURE WAS THE WRONG TEST: IT MEASURED BULK, NOT OVERLAP (hub V-64)**
   The number auditor reported V-64 `N/A` - three images cited, no text record - and a dead instrument is not a pass, so the

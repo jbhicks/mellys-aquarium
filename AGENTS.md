@@ -468,6 +468,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   git history). Related instrumentation law: a liveness check via `pgrep -f`
   matches the checking shell itself — verify a watchdog process by its python
   invocation or by its output advancing, never by a bare pgrep echo.
+  Annotated 2026-12-08: bracketing the pattern is NOT sufficient when the same
+  command line also names the target's log — `pgrep -f "[p]robe_chain" && tail
+  tmp/probe_chain_...log` convicts ALIVE on a dead chain because the bracketed
+  shell still carries the string in its own cmdline (measured: chain log mtime
+  Dec 7 08:45, `CHAIN_ALIVE` at 03:05, `NO_MATCH_NOW` once run alone). Only the
+  output-advancing test is safe.
   Annotated 2026-12-07: a `nohup ... &` driver launched from a tool shell was reaped with its
   session ~6 minutes in (digest-5 soak driver); detached lanes need `setsid nohup ... &` plus a
   survival check - the only honest proof of a live driver is its log line advancing.

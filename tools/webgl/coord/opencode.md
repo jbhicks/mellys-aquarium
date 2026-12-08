@@ -1492,3 +1492,18 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: on WIT-A-L1 return, root triage of any flagged line; then the cost-ab closure witness of the
   signed widening (browser lane, queues behind it).
 - blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live).
+- 2026-12-08 03:2x (A-opencode, night shift addendum 5): witness round CLOSED on the signed bytes.
+  WIT-A-L2 line audit DONE (detached pattern, one poll): 0 ENDS IN FRAME across all six A-frames -
+  the pixel arm now agrees with the 8-camera scene-truth trace; ceiling bands clear 5/6, reef-wall's
+  11 in-band steps triaged as the wall's own lit top edge (root JSON triage + eye pass on the band
+  crop, no card). Census published (`pilot/artifact_census.py`, 8d6fbf4; measured TOTAL 6791.8 MiB,
+  shots/ 2903.4 MiB the bulk) and ran clean from its tracked path. Laws committed: brief-lint (9)
+  detached-sequence rule after WIT-A-L1's 120 s foreground kill; pgrep self-match annotation (bracketed
+  pattern still convicts when the same command line names the target log - the Dec-7 probe_chain was
+  reported ALIVE at 03:05, was dead since 08:45 that morning). Old chain log re-read: its stage 2/3
+  ran PRE-signing bytes (1 in-frame edge, ceiling rc=1 crash on navigation) - tonight's V68-T2 +
+  V69 shadow re-check supersede; signed ceiling hue itself still owed a re-witness -> lane CH next.
+- next: CH ceiling_hue_probe on signed 0x8630f0 bytes (detached, josh-desktop); then the school-overlap
+  re-verify (unblocked since the wiring lane, B2); then suite witness WIT-1208D on the post-census tips.
+- blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live,
+  DEVICE_DOWN at 03:05).
