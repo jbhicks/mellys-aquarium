@@ -23,13 +23,17 @@ opaque body pixels across every frame of the sheet. Species are then judged agai
 fleet median, so a systematic tone slip (colour space on export, exposure on the film rig)
 shows as a group shift and one bad skin shows as an outlier.
 
-usage: python fish_photo_fidelity.py [--frames 24]
+usage: python fish_photo_fidelity.py [--frames 24] [--selftest]
 Exits 1 when a species' robust ratio is more than 1.5x off the fleet median, i.e. when
-something is definitely wrong. Species whose photo mask looks like glare are listed as
-unreliable rather than silently trusted; species whose mask holds a major saturated-green
-population (the reef inside the blob - the cleaner_wrasse round) have their LEVEL verdict
-voided and are judged, if at all, on the green-rejected pixels.
+something is definitely wrong — unless that species carries an md5-pinned TONE_WAIVERS
+entry whose sheet bytes still match (V-74 green_chromis). --selftest asserts CATALOG
+covers all 24 cruise sheets and the waiver pin matches disk, then runs the fleet pass.
+Species whose photo mask looks like glare are listed as unreliable rather than silently
+trusted; species whose mask holds a major saturated-green population (the reef inside
+the blob - the cleaner_wrasse round) have their LEVEL verdict voided and are judged, if
+at all, on the green-rejected pixels.
 """
+import hashlib
 import os
 import re
 import sys
@@ -42,14 +46,17 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 PHOTO = os.path.join(ROOT, 'tools', 'fish-photo', 'src')
 FISH = os.path.join(ROOT, 'images', 'fish')
 FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv else 24
-# The channel's catalog (creatureCatalog in source/main.brs). Other stems in
-# images/fish are dead 6f-era art with no behaviour row and no photo, and listing
-# them as "unchecked" would bury the species that genuinely lack a source photo.
-CATALOG = ['yellow_tang', 'anthias', 'convict_tang', 'achilles_tang', 'moorish_idol',
-           'humuhumu', 'raccoon_butterfly', 'ornate_butterfly', 'saddle_wrasse',
-           'parrotfish', 'spotfin', 'stripebelly_puffer', 'cleaner_wrasse',
-           'milletseed_butterfly',
-           'pyramid_butterfly', 'pink_maomao']
+SELFTEST = '--selftest' in sys.argv
+# Every shipped cruise sheet (images/fish/*_r.png excluding turn*/turn2_*).
+# Expanded 2026-12-08 from 16 → 24 under hub V-74 option B (APPROVALS row 89):
+# the eight formerly-unlisted stems already had photos; leaving them out of
+# CATALOG was silent coverage loss, not a missing-reference case.
+CATALOG = ['achilles_tang', 'anthias', 'cleaner_wrasse', 'clown_wrasse',
+           'convict_tang', 'flame_angel', 'garibaldi_damselfish', 'green_chromis',
+           'hawaiian_sergeant', 'humuhumu', 'mandarin_fish', 'milletseed_butterfly',
+           'moorish_idol', 'ornate_butterfly', 'pacific_blue_tang', 'parrotfish',
+           'pink_maomao', 'pyramid_butterfly', 'queen_angelfish', 'raccoon_butterfly',
+           'saddle_wrasse', 'spotfin', 'stripebelly_puffer', 'yellow_tang']
 # species whose art legitimately has no photo in this repo (borrowed skins, or a
 # subject photographed elsewhere) - listed, not silently skipped
 # 2026-11-10 correction: cleaner_wrasse's entry here was STALE - tools/fish-photo/src/cleaner_wrasse.jpg
@@ -71,7 +78,87 @@ PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish_jacobson',
 # value 'spotfin_butterflyfish' was the Cuba GPL frame the round measured as a
 # washed-out individual (torso sat 0.165, 0% orange) - grading against it had
 # whitewashed the black eye band into the body.
+#
+# V-74 option B (APPROVALS row 89, SIGNED 2026-12-08): green_chromis is the one
+# species out of band under the 1.5× median rule (robust ~2.24 / combined median
+# ~1.16 ≈ 2.0×). Keep the look; the waiver is keyed to the shipped sheet BYTES
+# (md5), never a bare filename — if the sheet changes, the waiver refuses and
+# the gate fails. Same law face as the achilles ink md5 pin (GATES.md stage 1).
+TONE_WAIVERS = {
+    'green_chromis': {
+        'file': 'green_chromis_r.png',
+        'md5': '6aae724e73011d1889a930629b8d488d',
+        'reason': 'V-74 option B keep-look; APPROVALS row 89 / 2026-12-08',
+    },
+}
 QS = list(range(20, 81, 5))
+
+
+def cruise_stems():
+    """Shipped cruise-sheet stems: *_r.png excluding turn*/turn2_* prefixes."""
+    out = []
+    for f in sorted(os.listdir(FISH)):
+        if not f.endswith('_r.png'):
+            continue
+        if f.startswith('turn') or f.startswith('turn2_'):
+            continue
+        out.append(f[:-len('_r.png')])
+    return out
+
+
+def sheet_md5(stem):
+    path = os.path.join(FISH, stem + '_r.png')
+    return hashlib.md5(open(path, 'rb').read()).hexdigest()
+
+
+def waiver_status(stem):
+    """Return ('match', pin) / ('mismatch', pin, got) / ('none', None)."""
+    pin = TONE_WAIVERS.get(stem)
+    if pin is None:
+        return 'none', None
+    got = sheet_md5(stem)
+    if got == pin['md5']:
+        return 'match', pin
+    return 'mismatch', pin, got
+
+
+def run_selftest_contracts():
+    """Suite contract: CATALOG covers every cruise sheet; waiver pins match disk;
+    a wrong md5 refuses. Exits 1 on any contract break. Prints acceptance literals.
+    """
+    stems = cruise_stems()
+    print('SELFTEST: interpreter=%s' % sys.executable)
+    print('CATALOG_N=%d' % len(CATALOG))
+    if len(CATALOG) != 24:
+        print('SELFTEST FAIL: CATALOG length %d != 24' % len(CATALOG))
+        sys.exit(1)
+    if len(stems) != 24:
+        print('SELFTEST FAIL: cruise sheets on disk %d != 24 (%s)' % (len(stems), stems))
+        sys.exit(1)
+    missing = [s for s in stems if s not in CATALOG]
+    extra = [s for s in CATALOG if s not in stems]
+    if missing or extra:
+        print('SELFTEST FAIL: CATALOG/disk mismatch missing=%s extra=%s' % (missing, extra))
+        sys.exit(1)
+    pin = TONE_WAIVERS['green_chromis']
+    got = sheet_md5('green_chromis')
+    print('CHROMIS_MD5=%s' % got)
+    if got != pin['md5']:
+        print('SELFTEST FAIL: green_chromis md5 %s != pinned %s — STOP, re-hash required'
+              % (got, pin['md5']))
+        sys.exit(1)
+    # Negative control: a forged pin must refuse (md5-keyed, not filename-keyed).
+    forged = dict(pin)
+    forged['md5'] = '0' * 32
+    saved = TONE_WAIVERS['green_chromis']
+    TONE_WAIVERS['green_chromis'] = forged
+    st = waiver_status('green_chromis')
+    TONE_WAIVERS['green_chromis'] = saved
+    if st[0] != 'mismatch':
+        print('SELFTEST FAIL: forged md5 did not refuse (got %s)' % (st[0],))
+        sys.exit(1)
+    print('SELFTEST: waiver refuses on md5 mismatch (forged pin)')
+    print('SELFTEST: contracts ok — continuing into fleet tone pass')
 
 
 def lum(rgb):
@@ -395,6 +482,9 @@ def clip_split(sheet, photo, deep=1.0, low=4.0):
 
 # Needed BEFORE the loop: the ends test has to know the renderer's chain to remove it. (The rig's
 # fitted g is reported after the loop, but the settings are resolved here.)
+if SELFTEST:
+    run_selftest_contracts()
+
 ST = tone_settings()
 mode, exposure = (ST[0], ST[1]) if ST else (None, None)
 
@@ -640,6 +730,26 @@ def _off(r):
         return None if r[18] is None else r[18] / med_g
     return r[4] / med
 hard = [r for r in rows if _off(r) is not None and (_off(r) > 1.5 or _off(r) < 0.5)]
+# V-74 option B: out-of-band species with an md5-matching tone waiver are
+# PASS-with-waiver, not FAIL. A pin that no longer matches the sheet bytes
+# refuses — the gate goes red until the human re-signs against the new art.
+still_hard, waived = [], []
+for r in hard:
+    st = waiver_status(r[0])
+    if st[0] == 'match':
+        pin = st[1]
+        off = _off(r)
+        print('PASS-with-waiver: %s off-median %.3fx md5=%s (%s)'
+              % (r[0], off, pin['md5'], pin['reason']))
+        waived.append(r[0])
+    elif st[0] == 'mismatch':
+        pin, got = st[1], st[2]
+        print('WAIVER REFUSED: %s sheet md5 %s != pinned %s — tone out-of-band stands as FAIL'
+              % (r[0], got, pin['md5']))
+        still_hard.append(r)
+    else:
+        still_hard.append(r)
+hard = still_hard
 worst = max(abs(o - 1.0) for o in (_off(r) for r in rows) if o is not None)
 print('worst deviation from median (robust, trusted references): %.0f%%' % (worst * 100))
 if missing:
@@ -656,4 +766,6 @@ if hard:
     print('FAIL: %d species more than 1.5x off the fleet median' % len(hard))
 if gamma_bad:
     print('FAIL: fleet median corrected gamma %.3f is an sRGB encode fault, not per-species art' % medc)
+if waived and not hard and not gamma_bad:
+    print('tone gate PASS (%d waived under md5-pinned V-74 registry)' % len(waived))
 sys.exit(1 if (hard or gamma_bad) else 0)
