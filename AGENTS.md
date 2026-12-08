@@ -361,7 +361,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   (7) an expected literal must not race the author's own commit wave: a lane step
   asserting `git status --porcelain` (whole tree) returned a false DIRTY_TREE
   because root committed docs mid-lane — assert tree state SCOPED to the lane's
-  files, or the author defers commits until the lane returns.
+  files, or the author defers commits until the lane returns. Measured doing it
+  (2026-12-08): even a lane with no tree assertion is mislabeled by a mid-run
+  wave — two docs commits landed while suite witness WIT-1208C was running, so
+  its "on tip 9dcbbca" title may name a tree it never read. So:
+  (8) every witness or probe brief captures `git rev-parse HEAD` as its FIRST
+  step and returns it, so a verdict names the bytes it actually measured, not
+  the commit the author thought was checked out.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
