@@ -454,7 +454,11 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   time: move the lane to another host, record the event, re-probe before reclaiming;
   (1) while a frozen-frame or quiescence-gated probe is live,
   dispatch only children whose current step is file/CPU work; browser-heavy slices
-  queue behind it; (2) every dispatched lane records its model id in its `BOARD`
+  queue behind it — and the queue is best carried *inside* the waiting lane: a brief
+  for a browser-heavy run that must not collide should open with a `pgrep <instrument>
+  && echo BUSY || echo FREE` gate step that re-checks itself up to a stated ceiling,
+  so the child waits on its own turns and the orchestrator never parks the round
+  (pattern first used as lane WIT-1208E's step 0, 2026-12-08); (2) every dispatched lane records its model id in its `BOARD`
   row, so fleet under-use is visible instead of folklore; (3) a census claim
   (vision, tool-calling, tok/s) is quoted only from a measurement, re-measured
   when the endpoint moves; (4) **parallelism is bought by host resource, not by
