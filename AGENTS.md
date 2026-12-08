@@ -87,6 +87,14 @@ The revndk arc stays closed (clean-room only).
    its own A/A control (5,060 px drift) - the control, not the fish, was the failure. The eye agrees: the v13
    57.7% layout clumps into one yellow mass, the 28.5% candidate layout keeps every tang a distinct animal while
    the school still reads as a school.
+   Annotated 2026-12-08: the fusion **percentage has a one-fish floor** — the largest connected shape is
+   always at least one fish's own body, so a school that fused nobody still prints about one fish's pixel
+   share (measured: 18.5 % on a 6-fish school, 27.3-28.5 % on 4-fish ones). The line that decides is the
+   record's own sharing count. Six cert-CLEAN shipped-byte readings (18.5/25.4/27.3/28.5/39.2/43.5 %):
+   **four print "1 of N fish share" — zero fused pairs** — and only two (39.2 % at 2 of 4, 43.5 % at 2 of 5)
+   fuse a single sight-line pair; the 27.3 % visit also prints 0 of 6 silhouette pairs touching. Adjudicate
+   a fusion distribution by the sharing count, never by the headline percent (`school_fusion_v15_*`,
+   `school_lateral_floor_v14_{4,5}.txt`).
 - **A live-reload-watched tree is inside your instrument** (measured
   2026-12-06, `pilot/fixtures/reload_harness_v1.txt`). `tools/webgl/serve.py`
   bumps its bus when ANY file under its WATCH_PATHS changes mtime and reloads
@@ -453,6 +461,10 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   the honest ATTENTION stop cost a recall. Author briefs against a file the lane cannot
   move under you (the uncommitted probe-fix file sat right next to this one): re-run
   `git rev-parse HEAD` and repr-read the edit target at brief-writing time, not commit time.
+  Same face, same night (measured by root's own slip): a card's **vid** is a generated literal
+  too — the V-72 name was carried in commit messages and prose for hours while the VERIFY
+  registry line read `V-71 school-fusion-71 signed; V-72 far-fan-card-72 open`. Name cards by
+  grepping the registry (`grep -n '"vid"' tools/review_page.py`), never by remembered letter.
   Measured doing it (2026-12-08): (13) an
   artifact PATH promised in a brief is an attestation too — the CH/SCH round's
   brief told the child `--shots DIR` frames would land under `DIR`, but the shot

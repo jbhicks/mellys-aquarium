@@ -30,12 +30,16 @@ predicted 274.8; the live-page re-witness ran on the *fixed* probe (lane CPX1 la
 `uTop` is now read from `window.__backdrop.material.uniforms`, not a hardcoded tuple), and its
 attestation header prints **`uTop read from the PAGE: 0x8630f0`** with the shipped top band at
 **hue 274.8, sat 0.607** (lane CEIL-AT, `tmp/v70/ceil_attest_v1.txt`) — on-instrument agreement
-with the sweep to 0.0°. The school floor's fusion is now a **distribution, not a number**: five
-cert-CLEAN visits on the shipped camera-aware floor span **18.5–43.5 %** (25.4, 28.5, 43.5, 18.5,
-39.2), the 3D floor held every visit (median NN 1.03–1.13 spec BL), and the high readings were the
-small schools — a 4–5-fish visit counts one touching pair large against few pixels. No regression:
-the tail is a sight-line pair in a small school, not a clumped tank; V-72's card carries the honest
-range and a sixth visit (lane SCH-15C, with frames and the new `REEF ARRIVAL` attestation) is queued.
+with the sweep to 0.0°. The school floor's fusion is now a **distribution read by its sharing count, not
+its percentage**: six cert-CLEAN visits on the shipped camera-aware floor span 18.5-43.5 %, but the
+percentage has a one-fish floor — the largest shape is always at least one fish's own body. Four of the
+six print "1 of N fish share": **zero fused pairs**. Only two (39.2 % at 2 of 4, 43.5 % at 2 of 5) fuse
+a single sight-line pair, and the eye confirms both. The 3D floor held every visit (median NN 1.03-1.13
+spec BL). No regression: the residual is one pair on some seeds, not a clumped tank; the V-71 school
+card carries the honest range, and lane SCH-15C's sixth visit read **27.3 % with 0 of 6 silhouette pairs
+touching** — the cleanest school yet, and the first record with the new `REEF ARRIVAL` line: it paused at
+37 corals / 52 rocks (arrival wants 113/52, so the reef had NOT arrived) and its rest control stepped
+5,013 px — exactly the step class the arrival mechanism names.
 
 **Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C), `ec10186` (WIT-1208D), `d2ed9ee`
 (WIT-1208E), `48af58c` (WIT-1208F) and `dfe984c` (WIT-1208G — covering the hub-card and
