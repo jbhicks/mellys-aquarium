@@ -1482,3 +1482,13 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: after WIT-1208C returns, line audit of the six fresh WIT-A frames (report-only, current bytes:
   signed 140-wide sheet + 18-fish fleet); then the next unblocked BOARD row.
 - blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live).
+- 2026-12-08 02:5x (A-opencode, night shift addendum 4): V68-T2 CLOSED CLEAN (8/8 cameras, 0 in-frame
+  edges on the signed 140-wide bytes; ledger on the V-68 row). Suite witness WIT-1208C GREEN 48/48 on
+  9dcbbca (file closed 02:19, before the prose waves - no race). ZR-2 micro re-probe refused (5th;
+  z13 provider row stays benched, all lanes ride josh-desktop). Divvy laws committed: brief-lint (8)
+  name the measured bytes, witness scope (prose waves ride the last GREEN), lane-map note (browser
+  probes are host tools, safe on the substitute slot). Witness round: WIT-A-L1 line audit of the six
+  fresh frames RUNNING (josh-desktop, tmp/wit-a-l1-brief.md).
+- next: on WIT-A-L1 return, root triage of any flagged line; then the cost-ab closure witness of the
+  signed widening (browser lane, queues behind it).
+- blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live).

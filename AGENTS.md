@@ -166,6 +166,12 @@ The revndk arc stays closed (clean-room only).
   from the machine-checked set, so a number recorded only in DECISION-LOG prose or a gitignored `shots/` dir
   convicts on `card_number_audit --sweep` (far-fan 57x56 px; the fix is to promote the measurement into a
   tracked `pilot/fixtures/` record, here `fan_card_projection_v1.txt`, never to edit the auditor).
+- **Witness scope (measured 2026-12-08, night shift):** a suite witness is owed by a wave that changes bytes the
+  suite reads — source, probes, fixtures, the hub, coord tables. A following wave that edits only AGENTS/BOARD/
+  journal prose rides the previous GREEN witness rather than re-running the 48-stage suite for its own minutes
+  (tonight: WIT-1208C GREEN 48/48 on `9dcbbca`, then three prose waves landed on top without a re-witness, and
+  the prose waves touched no suite-read path). The exception is a prose wave that lands while a witness is
+  mid-run: law (8) says name the bytes measured, so such a wave waits for the return before it can claim cover.
 - **Sign-off assets are written for a human, not for the record** (human law
   2026-12-02, full standard in `docs/SIGNOFF-ASSETS.md`): every card, evidence
   panel and walk question passes an `unslop` pass (the global skill is
