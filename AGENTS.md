@@ -292,6 +292,14 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   pass:** the orchestrator pulls the visual artifact (`grab()` frames, legends, panels),
   looks at it itself, and attaches it to the card before the human is asked — a green
   child report is never forwarded unread.
+- **A BOARD row is its annotations, not its headline (measured 2026-12-08):** before
+  briefing anything from a board row, read the row to its END — a long-running row's
+  `NEXT:`/open-check can be stale while a same-round annotation below it already closed
+  the work. The night's save: a row offered `NEXT: no word owed - build the side-of-line
+  texture comparison`, and one line lower `ANNOTATED SAME ROUND: executed, and it FAILED
+  to discriminate` — briefing the headline would have re-dispatched an answered question.
+  The same face of law (6) (search for the existing owner before authoring): the row, not
+  the checklist, carries the truth.
 - **Small default batches:** prefer one species, one defect class, or one
   measurable milestone per assignment. A task should produce an inspectable
   candidate quickly, not disappear into a night-long re-export/re-film loop.
