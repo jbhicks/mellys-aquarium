@@ -421,7 +421,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   quoted launch omitted; the child honestly returned REPORT-ONLY and the lane needed a recall to
   close. The numbers that printed were sound (the whole point of the lane); the dead step is the
   defect. Same class as the `grep -c` zero-match note above: quote the output of the command AS
-  BRIEFED, by running it as briefed.
+  BRIEFED, by running it as briefed. Measured doing it (2026-12-08): (13) an
+  artifact PATH promised in a brief is an attestation too — the CH/SCH round's
+  brief told the child `--shots DIR` frames would land under `DIR`, but the shot
+  server writes them into its own `tools/webgl/shots/` regardless (the arg names
+  names, not destination); the child reported the mismatch honestly, and root's
+  own `ls` caught it the same night. Before quoting where an artifact will appear,
+  run the command once or read the writer — flag names lie, the filesystem doesn't.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
