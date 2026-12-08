@@ -83,7 +83,7 @@ change both in the same commit.
 | --- | --- | --- | --- | --- | --- |
 | FISH-ART-01 | M0 | Done (device witness 11-20) | — | — | Canonical asset manifest and per-species orientation |
 | FISH-ART-02 | M0 | Verification — clauses closed; 2026-12-02 `fish_fin_coverage.py --selftest` (26/26 GLB `COLOR_0` + 11 shader-uniform wiring controls) wired into `check_all.py` | closed | — | Fin attributes, anatomical classification, and shader wiring |
-| FISH-ART-03 | M0 | In progress (fleet re-stamp 11-20) | agent | — | Eliminate holes, dust, clipping, and unintended transparency |
+| FISH-ART-03 | M0 | Verification — sheet/rim census pinned 2026-12-08 (`fish_art03_holes_census_v1.txt`, suite stage `fish-art03-holes-census`: 24/0 / 48/48 clean, clip_rim none/none); sim-composite + puffer fin stay open | soak | — | Eliminate holes, dust, clipping, and unintended transparency |
 | FISH-ART-04 | M0 | In progress — orientation closed; puffer welded-fin re-sculpt deferred (`APPROVALS` row 17) | word | — | Canonical puffer orientation and artifact cleanup |
 | FISH-ART-05 | M1 | In progress — snout-closure closed; achilles t04 promoted (`V-23`, v0.25.41); moorish t04 fail-stopped; remaining lofts open | art | — | Anatomical lofts, separate fins, and multi-view PBR skins |
 | FISH-ART-06 | M1 | In progress — humuhumu flat-lit lateral & parrotfish `0.75×` pupil advisory open | word | — | Photo accuracy, coherent materials, and efficient sprite resolution |

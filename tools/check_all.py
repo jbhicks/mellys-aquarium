@@ -76,6 +76,12 @@ QUICK = [
     # wiring + paint/promotion stay human-gated.
     ("fish-art10-regime-ledger",
      [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py"], 60),
+    # FISH-ART-03: hole/dust/clipping census close-out. Pins sheet_holes 24/0 /
+    # 48/48 clean + clip_rim fringe/interior none, and re-runs both probes live
+    # so a silent dust/clip regression reddens QUICK without --full fish_gate.
+    # No fleet art rewrite; render_holes SILs + simulator-composite stay hand-run.
+    ("fish-art03-holes-census",
+     [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py"], 120),
 
     # V-71 (SIGNED): 1.0 BL 3D floor + unconditional camera-aware lateral floor in fish.js.
     # Browser fusion visits re-measured the behaviour; these stages keep the SHIPPED SOURCE
