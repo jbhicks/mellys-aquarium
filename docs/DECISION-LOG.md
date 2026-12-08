@@ -9634,3 +9634,28 @@ V-64..V-71.
   candidates are tone-clean vs their own ships; the V-64/65 cards' "duller bake" objection is now
   priced on graded bytes, not defaults. No gate moved, nothing promoted; fixture promotion and the
   card addendum land the round the running suite witness is back.
+
+## 2026-12-07 — V-64's route answer and the skin-paint ruling [A]
+
+- **Answer.** The route audit promised on the amended card ran deterministic x2
+  (`tools/webgl/pilot/fixtures/v64_route_audit_v1.txt`, commit `510e82f`): the shipped garibaldi
+  sheet is the exact even-cell decimation of the sheet committed in `c9a4a85` (SKIN-01 batch 2,
+  the skin project's last repaint) — 12/12 cells byte-identical — and no cell carries from
+  `8bb0c8e` (0/24). The manifest's `class: flat-render-2d` / "pre-emitter bake from AI flat
+  render source" label describes the fish's ANCESTOR; the shipped bytes are skin-route. The
+  manifest's own `studio.glb_live` names the GLB, and `glb_replace_image.py --expect-file`
+  proved the GLB's embedded texture byte-identical to the disk skin PNG. So V-64 answer A and
+  V-65 answer A name the same file: the GLB skin texture. One lane, one paint.
+- **Paint ruling [A].** The periocular ring was painted into a COPY of the skin
+  (`tmp/v6465/skin_painted/`, candidate-bake law: tracked bytes untouched). Geometry: the
+  gate's `disc_score` measures a CHEBYSHEV box annulus, and at sheet scale a circular paint
+  cannot meet the 1.35 ring/head law (measured sim: circular 1.29, Chebyshev 1.40,
+  `tmp/v6465/paint_sim_sheet_v1.txt`) — the law's own geometry chose the paint shape. The
+  pupil core stays dark (84.7), the lifted colour is the fish's own iris pigment (x1.55),
+  and the ring lands at ring_head 1.38 LAW-MET on the texture. The same pale-at-source class
+  was measured on the convict skin (pupil core 30.6, ring 0.97x head — lane P2 return), so
+  the mechanism generalises to V-65's species.
+- **Would reverse it:** the film candidate (lane P3, sandboxed studio, production URL path,
+  sha-verified candidate GLB) failing the eye probe at sheet scale, or the root eye pass
+  finding the paint reads artificial in the rendered frames. Candidate only: no gate, no
+  manifest, no tracked byte moved.
