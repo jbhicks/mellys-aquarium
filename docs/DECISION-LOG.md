@@ -9595,3 +9595,19 @@ V-64..V-71.
   class (cells 50x25 / 55x40 vs shipped 50x49 / 55x80) — the gate's own note names this class and
   routes re-films to audit_sheets + the fleet tone gate. Evidence feeds the open V-64/65 verdicts;
   nothing promoted, lane reverted clean.
+
+## 2026-12-07 — GATE-COV-01: the fleet tone gate covers 16 of 24 shipped species; the eight unseen are measured, one is genuinely off (`tmp/gate_cov/gate_cov_v1.txt`) [A]
+
+- **Finding.** `fish_photo_fidelity.py`'s CATALOG predates the newer fleet: garibaldi, queen, flame,
+  clown wrasse, green chromis, Hawaiian sergeant, mandarin, pacific blue tang ship art and photos but
+  never get judged against them. Measured with the gate's own functions: seven of eight sit within
+  1.5x of a combined median (1.158); **green_chromis reads 2.0x its own photograph** — the gate's
+  exit-1 class, independently confirming the recorded FISH-ART-06 skin debt.
+- **Ruling.** Do not expand the CATALOG yet: an honest expansion reddens the fleet gate on chromis,
+  and "lowering a gate" to dodge that is an approval class the human owns. A V-74 card is being
+  drafted (fix the art vs widen what we tolerate); the probe itself commits as a report-only pilot
+  instrument. Reversal: any chromis skin re-bake re-runs `probe_gate_cov.py` in one command.
+- **Same-night corollary (paint candidates).** Root smoke 21:07: convict cand/ship 1.014 — the painted
+  ring does not move tone; garibaldi cand/ship 1.286 with cutout gamma 1.151 -> 0.243 — the RE-FILM
+  diverged from the shipped sheet's tone, a fault of the film chain, not of the paint. The garibaldi
+  candidate is withheld from any verdict until that is explained.

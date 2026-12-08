@@ -183,8 +183,22 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     the swept bbox tightened), the exact case the gate's own note names and routes to the fleet tone gate.
     Root eye pass at equal body length (`tmp/v6465/eye_cmp/*_pair_v5.png`): both candidates read as
     anatomy — the ring is an eye, not a decal. Feeds the open V-64/65 verdicts; nothing promoted.
-    NEXT: fleet tone gate over the two candidate sheets — browser lane; root reconning the gate CLI,
-    brief to follow (`tmp/v6465-tone-gate-brief.md`).
+    NEXT: formal tone lane DISPATCHED (file/CPU child, josh-desktop, brief tmp/v6465-tone-gate-brief.md
+    with expected literals). Mechanism pre-validated by root smoke 21:07 (`tmp/v6465/tone/`): convict
+    cand/ship 1.014 (clean); garibaldi cand/ship 1.286 with cutout gamma collapse 1.151->0.243 — a
+    RE-FILM tone divergence, not the ring (14% of pixels cannot move the mean 35%); root rules the
+    garibaldi candidate needs its tone re-verified before any V-64/65 verdict leans on it.
+  - **GATE-COV-01: the fleet TONE gate is blind to 8 of 24 shipped species (measured 21:10, child
+    smoke of a root-authored probe; record tmp/gate_cov/gate_cov_v1.txt).** fish_photo_fidelity.CATALOG
+    lists 16 names; every one of the 8 unlisted shipped species HAS a source photo. Measured against
+    their own photos with the gate's own functions: clown 0.871, flame 0.907, garibaldi 1.415, sergeant
+    1.518, mandarin 1.461, pacific_blue_tang 1.186, queen 1.434 — all within 1.5x of the combined median
+    (1.158). ONE species would redden an expanded gate: **green_chromis robust 2.238 (green-rejected
+    2.312) = 2.0x its own photo** — which independently re-measures the recorded FISH-ART-06 debt
+    ("the chromis + queen v2 SKINS are authored too bright/yellow vs the references"). Ruling [A]:
+    CATALOG expansion is the right hardening, but not yet — it needs a chromis decision first (art fix
+    vs band), which is a human verdict (V-74 draft in work). The probe commits as a REPORT-ONLY pilot
+    instrument in the same wave (precedent: plane-edge + sheet-cost audits are report-only).
   - **ROKU-03 restart storm — ADJUDICATED DEVICE-IN-USE, not a crash (20:25-20:52 root forensics).**
     Five BOOT sessions today (15:17, then 19:36/19:58/20:13/20:28); each replays boot backlog to ~t=360,
     then 900 s byte silence -> FORCE RECONNECT replay. ECP: device pings, uptime 45,153 s, and
