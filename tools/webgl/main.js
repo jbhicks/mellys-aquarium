@@ -174,7 +174,10 @@ const CORAL_SCANS = [
     [6.0, -16.0, 1.6, 0.7],
   ] },
   { file: 'fan_med/fan_coral_med_small.glb', h: 2.6, stand: true, places: [
-    [11.0, -11.0, 0.7, 1.0], [-6.0, -16.0, 2.9, 0.9], [24.0, -2.0, 1.5, 0.8],
+    [11.0, -11.0, 0.7, 1.0], [-6.0, -16.0, 2.9, 0.9],
+    // REEF-09 first slice: mid-distance FanCoralSkin (~56 u poster / low-sand dense
+    // band) reuses the V-66/V-72 far crossed cutout (tmp/v66/fan_far_card.glb).
+    { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true },
     [-20.0, 12.0, 0.3, 0.85], [3.0, 26.0, 1.9, 0.7],
     [-8.0, -30.0, 1.3, 0.9], [14.0, -28.0, 1.2, 0.85],
   ] },
@@ -243,8 +246,66 @@ function normalizeCoral(root, h, stand) {
   root.updateMatrixWorld(true);
 }
 
+// REEF-09 / V-72 far-cutout route: crossed 8-face alpha card baked from the
+// shipped fan_med scan (coverage 1.078/1.129/1.103). Path is the V-66 witness
+// location; promote into assets/reef only with measured evidence.
+const FAN_FAR_CARD_URL = '/tmp/v66/fan_far_card.glb';
+// Shadow law from V-66: alphaTest 0.5 cuts the depth material by silhouette
+// (three r187 getDepthMaterial copies alphaMap/alphaTest/map).
+const FAN_CARD_ALPHA_TEST = 0.5;
+
+function parseCoralPlace(place) {
+  if (Array.isArray(place)) {
+    return { x: place[0], z: place[1], yaw: place[2], sc: place[3], cutout: !!place[4] };
+  }
+  return {
+    x: place.x, z: place.z, yaw: place.yaw, sc: place.sc,
+    cutout: !!place.cutout,
+  };
+}
+
+function prepFanCardMaterials(root) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (let i = 0; i < mats.length; i++) {
+      if (!mats[i]) continue;
+      // Per-instance clone so a mid-fan A/B cannot leak alpha/opacity into
+      // another card group (V-72 shadow witness: material_shared_anywhere).
+      const m = mats[i].clone();
+      m.transparent = true;
+      m.alphaTest = FAN_CARD_ALPHA_TEST;
+      m.depthWrite = true;
+      mats[i] = m;
+      patchCausticField(m, shared);
+    }
+    o.material = Array.isArray(o.material) ? mats : mats[0];
+  });
+}
+
 async function loadCoralScans() {
   const loader = new GLTFLoader();
+  let fanCardRoot = null;
+  const needsFanCard = CORAL_SCANS.some((d) =>
+    (d.places || []).some((p) => parseCoralPlace(p).cutout));
+  if (needsFanCard) {
+    try {
+      const cardGltf = await new Promise((res, rej) => {
+        try { loader.load(FAN_FAR_CARD_URL, res, undefined, rej); }
+        catch (e) { rej(e); }
+      });
+      fanCardRoot = cardGltf.scene;
+      // Card is already sized to the scan proxy; do NOT normalizeCoral.
+      prepFanCardMaterials(fanCardRoot);
+      window.__fanCardUrl = FAN_FAR_CARD_URL;
+    } catch (e) {
+      console.warn('REEF-09 fan cutout GLB missing:', FAN_FAR_CARD_URL, e);
+      fanCardRoot = null;
+      window.__fanCardUrl = null;
+    }
+  }
   for (const def of CORAL_SCANS) {
     let gltf;
     try {
@@ -268,8 +329,31 @@ async function loadCoralScans() {
         m.color.r *= def.tint[0]; m.color.g *= def.tint[1]; m.color.b *= def.tint[2];
       }
     });
-    for (const [x, z, yaw, sc] of def.places) {
-      const g = root.clone(true);
+    for (const place of def.places) {
+      const { x, z, yaw, sc, cutout } = parseCoralPlace(place);
+      let g;
+      if (cutout) {
+        if (!fanCardRoot) {
+          // Flag is on, but the GLB is not on disk yet — keep the scan so the
+          // tank still boots; probe handle records the miss.
+          console.warn('REEF-09 cutout place falls back to scan (card GLB absent)',
+            [x, z, yaw, sc]);
+          g = root.clone(true);
+          g.userData.reef09Cutout = 'fallback-scan';
+        } else {
+          g = fanCardRoot.clone(true);
+          // Fresh material clones per instance (shared-material A/B law).
+          prepFanCardMaterials(g);
+          g.userData.reef09Cutout = true;
+          g.userData.fanCard = true;
+          (window.__fanCards || (window.__fanCards = [])).push(g);
+          // Attribution group reefFans owned the V-72 far cutouts; keep the
+          // same probe handle for hide-one-group runs on this mid slice.
+          (window.__reefFans || (window.__reefFans = [])).push(g);
+        }
+      } else {
+        g = root.clone(true);
+      }
       g.position.set(x, -8.02, z);
       g.rotation.y = yaw;
       g.scale.setScalar(sc);
