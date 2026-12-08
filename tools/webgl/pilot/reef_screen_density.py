@@ -169,7 +169,7 @@ def main():
         if t is None or t <= a.flag:
             continue
         n_bad += 1
-        print("%-34s %6.1f %11s %10s %9.1f %8s" % (r["family"][:34], r["dist"],
+        print("%-34s %6.1f %11s %10s %9.1f %8s" % (r["label"][:34], r["dist"],
               "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t,
               ",".join(str(x) for x in r["lod_levels"]) or "-"))
     if not n_bad:
@@ -179,7 +179,7 @@ def main():
         t = r.get("tri_per_px2")
         if t is None or t > a.flag or t < 2:
             continue
-        print("  %-32s dist %5.1f  %6s  %9s tris  %5.1f tri/px2" % (r["family"][:32], r["dist"],
+        print("  %-32s dist %5.1f  %6s  %9s tris  %5.1f tri/px2" % (r["label"][:32], r["dist"],
               "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t))
     print("\nREEF-DENSITY %s (%d of %d on-screen families over %.0f tri/px2)"
           % ("FLAGGED" if n_bad else "CLEAR", n_bad, len(rows), a.flag))

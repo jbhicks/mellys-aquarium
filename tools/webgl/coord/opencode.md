@@ -1741,3 +1741,68 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   silhouette edge (identical with AO off) — geometry, not a seam. Studio bytes only: no channel art moved, so
   no version bump and no deploy word from this. Lane measured `1c92ee2`; `main.js` is byte-identical at the
   tip this wave lands on, so the subject is the tree it names.
+### 2026-12-08 midday addendum 1 — repo synced to remote, WIT-1208L green, and two brief defects caught by re-measuring my own lane
+
+- **REPO SYNCED + THE SIGNED FIX IS ON THE REMOTE.** `origin/main` == local `main` == `a0c9870`, tree clean,
+  `live/B` fully contained in `main` (nothing to publish from slot B). Verified against the live remote with
+  `git ls-remote`, not just the local remote-tracking ref. The wave that was missing was the V-73 promotion
+  itself: the 25-line fogged-exclusion AO block in `tools/webgl/main.js` + `pilot/fixtures/gtao_seam_shipped_wired_v1.txt`.
+- **WIT-1208L GREEN: `check_all: PASS (48 pass, 0 fail, 0 n/a)`** on `a0c9870`, read back from
+  `tmp/logs/wit-1208l-suite.log` by root (48 `[...]` stage lines, `python=.../.venv/bin/python`, no FAIL or
+  traceback). So the promoted GTAO bytes are suite-witnessed. Lane ran on `josh-desktop/qwen4-35b-a3b-compact`.
+- **MY OWN FALSE BOARD RECORD, caught before it aged:** I wrote a BOARD row saying the V-72-D attribution lane
+  was "IN FLIGHT" when I had only written its brief — no process ran and its logs did not exist. Corrected the
+  row to `BRIEFED, NOT YET DISPATCHED` and dispatched it after the push. Law reinforced: a BOARD row states what
+  the tree proves (a pid, a log file), never what the author intends to do next.
+- **TWO BRIEF DEFECTS FOUND BY RUNNING THE BRIEF'S OWN COMMANDS** (brief-lint law (1), against a lane I had
+  already advertised): (a) `pixel_attribution.py --list` exits with `error: the following arguments are required:
+  --box` — `--box` is `required=True` and `--list` returns only after the page boots, so the step as written
+  could never print the group table; (b) neither `pixel_attribution.py` nor `reef_screen_density.py` waits for
+  reef arrival (both wait only for `__fleet.length > 0` + 10 s), so a fan still loading is silently
+  un-attributable. Root ran the corrected command: camera prints `[-0.0, 0.35, 26]` and the group table arrives
+  complete (`corals_kit 809, reefFans 38, scan_fan_coral 28, scan_rock 52, rocks 156, fish 36`), which is now the
+  lane's attestation literal — with the camera line as the `--view` check and non-zero `reefFans`/
+  `scan_fan_coral` as the arrival check.
+- **QUEUE PATTERN REUSED:** the witness brief opened with a Step-0 `pgrep` gate (bracketed patterns, 45×60 s
+  ceiling) so the suite queued *inside* the waiting lane instead of the round parking on it.
+- **STILL OWED (unblocked by these verdicts, queued behind the browser lane because both edit `pilot/`, a
+  watched path):** the V-75 consequence brief (eye-law *reachability* precondition, bounded by the measured
+  ~+13-luma GLB→cell transfer ceiling) and the V-74 consequence lane (tone gate over all 24 species with the
+  md5-keyed chromis waiver).
+
+### 2026-12-08 midday addendum 2 — V-72's object is named, and a tracked fixture's numbers were a mis-cut frame
+- **V-72-D ATTRIBUTION (lane V72-D, z13 browser, head a0c9870): the crossed-panel object in the low-sand frame
+  is NOT a far cutout.** Hide-one-group-at-a-time inside x[360,470) y[660,780): the crossed-cutout group
+  `reefFans` (19 objects on screen, 2,102 frame px) moves **0 px** — it is not in the box at all. The
+  concentrated owner is **`scan_fan_coral`**: 1,174 of that group's **4,095** whole-frame px (28.7%) sit inside
+  the 13,200-px box, vs corals_kit 1,647/76,587 (2.2%) and rocks 1,572/30,478 (5.2%), which are scattered
+  backdrop. So the object is one of the full scans the V-72 far-fan route deliberately left alone — the original
+  V-66 stippling fault at a fan V-72 never touched. Fixed-up density census from the SAME camera names the
+  instances: four `FanCoralSkin` rows at **71,998 triangles** each, dist 39.2/43.0/56.2/57.0, projecting
+  136x118 / 91x89 / 65x66 / 54x67 px at **4.5 / 8.9 / 16.9 / 19.9 tri/px2**, LOD 0 — i.e. the same over-density
+  class (V-72's own card prices the converted fans at 22 tri/px2) at mid distance. V-72 goes back to the human
+  with that framing; the A/B/C may not be about the thing that made them choose D.
+- **DENS-FIX-1: `pilot/reef_screen_density.py` has NEVER printed its report.** Both human-report print paths
+  indexed `r["family"]`, but the JS row builder emits `label, kind, dist, meshes, tris, world, lod_levels` —
+  `family` is only a JS function name at line 54. Any run with >=1 row died `KeyError: 'family'` (the lane hit
+  it honestly and reported a hard-stop rather than dressing it up). Fixed to `r["label"]` at lines 172/182,
+  rc 0, the census now prints (58 of 103 on-screen families over 8 tri/px2). **SUITE BLIND SPOT (law owed):**
+  this file is a `check_all` stage and the suite stayed green through the whole period, because `--suite`
+  prints JSON and returns 0 on *any* failure — a report-only stage that swallows its errors cannot witness
+  its own print path. A green suite over a stage that catches everything is not evidence about that stage.
+- **TRACKED EVIDENCE FAULT: `pilot/fixtures/v64_paint_transfer_ceiling_v1.txt` fact 4 measured a MIS-CUT frame.**
+  The gate's only splitter (`eye_readability_probe.load_cell` → `split_cells`, CELLS = 5, the turn2 contract) was
+  applied to `images/fish/*_r.png`, which are `runtime_frames()` = **12** cells (1320 px / 12 = 110 — the same
+  law `bake_contract.expected_cell` enforces), and reported as "production 6-cell sheets ... the gate's own
+  measure_cell". On a 12-cell sheet the 5-way slice at index 4 spans swim cells ~10-12, so the "eye" is a
+  head-sized blob: disc r **79 px** (garibaldi) and **28 px** (mandarin); divided by the probe's own 6x scale
+  those are **13.17** and **4.67** — exactly the "eye r 13.2 / 4.7" in the fixture and in the V-75 card prose.
+  New instrument `pilot/eye_regime_pair.py` reproduces the mis-cut per species and prints the two real regimes
+  beside it; its garibaldi MISCUT line reads `head=89.0 ratio=0.953 disc_r=79 native=13.17 -> REPRODUCES YES`.
+  Consequence, stated plainly: the "paint route is measured to a structural ceiling, three fish can never meet
+  the law" reading does NOT survive — on the gate's own head-on cell garibaldi is a **1.334** near-miss (the
+  same 1.334 the V-75 law text names), and the swim-sheet readings are not a valid regime for a head-on law
+  at all (every swim frame is broadside). V-75 = B stands on the look, not on these numbers; the hub card's
+  evidence gets a dated correction, not a silent edit. Fleet-wide record owed: `eye_regime_pair_v1.txt`.
+- LANES: `V72-D` (z13, attribution, returned hard-stop+data), `DENS-FIX-1` (z13, fix + census), both model
+  ids recorded per fleet law. Nothing deployed; studio/fish bytes unchanged by this addendum.
