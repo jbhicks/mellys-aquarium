@@ -589,11 +589,14 @@ CURATED = [
   "--file images/fish/garibaldi_damselfish_r.png\n\n"
   "YOUR CALL. A - anatomical repaint: give the face a real pale marking with area, not "
   "amplitude, checked against the source photos, then re-film and re-measure; the pigment "
-  "gate and fleet legend keep their veto. B - extend the law's domain: stop judging "
-  "bright-headed filmed fish by ring ratio (the E1 posture, widened by tonight's eye-size "
-  "finding), and clear these eyes by your tank-scale eye plus pupil contrast. C - hold: "
-  "ship stays as is, the gate stays red on these three, and the call waits for a bigger-"
-  "cell route.",
+  "gate and fleet legend keep their veto. Note what the photo review found first: the "
+  "source photograph (tools/fish-photo/src/garibaldi_damselfish.jpg) shows an adult with an "
+  "evenly orange head and a thin dark-rimmed eye - no broad pale band exists in life, so "
+  "this option invents a marking to satisfy the law. B - extend the law's domain: stop "
+  "judging bright-headed filmed fish by ring ratio (the E1 posture, widened by tonight's "
+  "eye-size finding), and clear these eyes by your tank-scale eye plus pupil contrast. "
+  "C - hold: ship stays as is, the gate stays red on these three, and the call waits for "
+  "a bigger-cell route.",
   "shots/V64/paint_ceiling_panel_v1.png, pilot/fixtures/v64_paint_transfer_ceiling_v1.txt, "
   "pilot/fixtures/v64_route_audit_v1.txt",
   "tmp/v6465/transfer_calib_v1.txt, docs/DECISION-LOG.md, tools/webgl/coord/BOARD.md"),
