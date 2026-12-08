@@ -337,7 +337,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   **LEDGER 02:1x (A duty):** suite witness WIT-1208B (josh-desktop) **GREEN 48/48** on `36d8757`
   (`tmp/suite_witness_20261208b.txt`); boot attestation ZR-1 re-run returned **STOCK**
   (`wrapped False fog False`, rc 0) on the reverted bytes — moved to josh-desktop after the 4th z13
-  dispatch refusal; `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail, natural=True)` reproduced root-side 01:30
+  dispatch refusal, and the ZR-2 micro re-probe was REFUSED a 5th time at 02:17 (endpoint still
+  healthy per the 01:06 probe — provider-row fault stands, census rule (0); all lanes ride
+  josh-desktop meanwhile, browser-driving included, tool calls clean); `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail, natural=True)` reproduced root-side 01:30
   (the row's own expected literal); `card_number_audit --sweep` now **0 convictions on 4 open cards** —
   instrument STRIP fixed (a `tmp/v66/...glb` path token fabricated a "66"; same checker-regex class as
   FISH-ART-10 E1), cards corrected to measured values (GTAO 0.371 / 0.031 worst wired deltas, paint
@@ -1589,6 +1591,13 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   NEXT: the human word on V-68 (A widen 120 -> 140 per `water.js:205` and re-witness / B keep the width, trace stays
   report-only / C record). Unblocked meanwhile: keep the witness round going - `python3 tools/webgl/pilot/plane_edge_trace.py --with-presets`
   against any refreshed manifest, and `timeout 300 .venv/bin/python tmp/card_number_audit.py --sweep` after any card edit.
+  **WITNESS ROUND DONE CLEAN (lane V68-T2, josh-desktop, returned 02:29, `tmp/v68/trace_presets_v1.txt`):** traced the
+  signed-widened bytes (140 wide, `water.js:206`) with the fresh 01:41 WIT-A manifest - all six witness cameras now have
+  `camera_pos` so the coverage gap the 01:33 sweep named is closed - plus both preset cameras. `SCENE-TRUTH ROLL-UP:
+  0 sheet(s) have an edge that ends inside the frame (8 view(s) traced)`, rc 0, no `coverage gap` note. The signed A
+  option's claim ("0 sheet edges end in frame across 8 traced cameras") reproduces on tonight's bytes: the far sheet's
+  side edges now read OFF-FRAME margin -1350 px where the 120-wide sheet put a 266 px edge at x1227. Root eye pass on
+  `shots/WIT-A-corner-left.png` agrees: no line reads. Report-only; no verdict owed on this lane.
 
 - [x][~A-opencode] **V-64'S SHAPE FIGURE WAS THE WRONG TEST: IT MEASURED BULK, NOT OVERLAP (hub V-64)**
   The number auditor reported V-64 `N/A` - three images cited, no text record - and a dead instrument is not a pass, so the

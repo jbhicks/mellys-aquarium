@@ -1473,3 +1473,12 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: plane_edge_trace --with-presets against the refreshed WIT-A manifest (lane, josh-desktop);
   keep dispatching unblocked rows; suite witness after this wave.
 - blocked_by: unchanged — V-75/V-73 words, 15 hub VERIFY items, ROKU-03 device.
+- 2026-12-12 02:3x (A-opencode, night shift addendum 3): V68-T2 trace lane CLOSED CLEAN — 8/8 cameras
+  traced on the fresh WIT-A manifest, no coverage-gap notes, SCENE-TRUTH ROLL-UP 0 sheet edges end in
+  frame: the signed 140-wide fix re-witnessed (side edge now OFF-FRAME margin -1350 px where the
+  120-wide sheet put 266 px at x1227). Root eye pass on WIT-A-corner-left.png agrees — no line reads.
+  ZR-2 micro re-probe REFUSED again 02:17 (5th; endpoint healthy at 01:06) — z13 provider row stays
+  benched, all lanes ride josh-desktop. Suite witness WIT-1208C running on 9dcbbca.
+- next: after WIT-1208C returns, line audit of the six fresh WIT-A frames (report-only, current bytes:
+  signed 140-wide sheet + 18-fish fleet); then the next unblocked BOARD row.
+- blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live).

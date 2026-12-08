@@ -161,7 +161,11 @@ The revndk arc stays closed (clean-room only).
   generator exit code. Measured 2026-12-04: a phrase unique to the card body appears on both `verify.html` and
   the card page, a phrase unique to the entry's `ask` appears on neither, so a walk-through step written into
   the entry is invisible; commands must be in the card body, and must name an interpreter that can run them
-  (`python3` has no PIL here — `.venv/bin/python` does).
+  (`python3` has no PIL here — `.venv/bin/python` does). Measured 2026-12-08 (same law, evidence arm):
+  `resolve_evidence` maps only webgl-rooted citations — a card's `docs/*.md` and `tmp/*` references are dropped
+  from the machine-checked set, so a number recorded only in DECISION-LOG prose or a gitignored `shots/` dir
+  convicts on `card_number_audit --sweep` (far-fan 57x56 px; the fix is to promote the measurement into a
+  tracked `pilot/fixtures/` record, here `fan_card_projection_v1.txt`, never to edit the auditor).
 - **Sign-off assets are written for a human, not for the record** (human law
   2026-12-02, full standard in `docs/SIGNOFF-ASSETS.md`): every card, evidence
   panel and walk question passes an `unslop` pass (the global skill is
