@@ -50,10 +50,14 @@ two plateaus have already broken as late art sets bake (39,517 at 27/30 flat, th
 toward the 40,337 the pre-reboot session settled at. The 12 h soak watchdog expires ~21:54 tonight; a detached
 handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms it automatically.
 
-**First commands.** `node tmp/v71/candidate2_sim.mjs` (~40 s, no browser — re-proves the candidate block before any
-window is spent); `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest` (browser-free, 38 checks);
-`.venv/bin/python tmp/v71/lateral_floor_model.py` (CPU steering model); `grep "STATS\[LIVE"
-tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1` (soak pulse).
+**First commands (post-promotion).** `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt`
+(the mechanical ACCEPT judge for the running shadow lane; `wc -c tmp/v66/card_shadow.txt` = record state);
+then root eye on `tmp/v66/rewitness_*.png`, fill `<<SHADOW>>` + row 84 in `tmp/v72-card-draft.md`, and run
+`tmp/v72-publish.sh` (it refuses to run while a probe is live). Browser queue behind the shadow lane: the GTAO
+seam v2 run (`tmp/gtao-seam-v2-brief.md`; re-prove with `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest`,
+38 checks, browser-free), then the V-64/65 paint slice (`tmp/v6465-paint-slice-brief.md`). Soak pulse:
+`grep "STATS\[LIVE" tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1`;
+digest-6 liveness: `tail -1 tmp/v71/soak/digest6_driver.log`.
 
 ## Status snapshot — 2026-12-06 afternoon (the fused school measured; eight verdicts now wait on the human word)
 
