@@ -402,6 +402,26 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   now carries that attestation ("if the header still says 0x9b30f0, ATTENTION,
   do not proceed"). Same face of the same law as (8): name the bytes you
   measured, and make a wrong tree impossible to mistake for a verdict.
+  Annotated the SAME NIGHT (measured by that very attestation misfiring): the
+  rule caught the INSTRUMENT, not the tree. `ceiling_hue_probe.py` prints
+  "uTop as shipped in water.js: 0x9b30f0" from a **hardcoded tuple** (line 160,
+  reused by the sweep's "restore the shipped uniform" at line 287) while the
+  served `water.js` curl-reads `0x8630f0`; the page's own band table — measured
+  live, hue 274.8 — was correct. An attestation literal that the instrument
+  carries in its own source can convict a healthy tree and, worse, can steer a
+  sweep that believes it is restoring shipped bytes while it re-applies retired
+  ones. Brief law: before quoting a probe's literal as the (11) attestation,
+  read the literal's origin in the script (grep it) — page-read literals attest
+  the tree, source-embedded literals attest the day the script was written.
+  Fix lane queued (read `uTop` from `window.__backdrop.material.uniforms`, never
+  from a tuple): `tmp/ceil-probe-hexfix-brief.md`.
+  Measured doing it (2026-12-08, lane CH closed): every literal a brief's readback step greps for
+  must be printable by the EXACT command the brief launches, flags included — CH's step 5 asked for
+  `SWEEP CONTROL`/`SWEEP CREDIBILITY` lines, but those sections print only under `--sweep`, which the
+  quoted launch omitted; the child honestly returned REPORT-ONLY and the lane needed a recall to
+  close. The numbers that printed were sound (the whole point of the lane); the dead step is the
+  defect. Same class as the `grep -c` zero-match note above: quote the output of the command AS
+  BRIEFED, by running it as briefed.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
