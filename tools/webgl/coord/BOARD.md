@@ -133,8 +133,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   - **V-66 card-shadow witness — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M):** executing
     `tmp/v66-card-shadow-brief.md` against the root-authored `tmp/v66/card_shadow_probe.py`
     (run-only lane; 45-min shell timeout; record `tmp/v66/card_shadow.txt`). Child re-launched
-    the probe at 16:47 (first run's process gone at root pulse, record still 0 B — child's
-    business per brief; watch for two-visit waste in the post-mortem). Mechanical judge ready:
+    the probe at 16:47; that run cleared the fish-settle AND reef law (record read at root
+    pulse: `fish_paused_at: 18`, `corals_at_measure: 113 complete: True`, `card_groups: 6
+    card_mesh_count: 24` — wiring confirmed live) but died between roster and first CUT/RECT
+    line with empty stderr (truncated by the child's THIRD launch, pid 788659 at 17:13 —
+    post-mortem needs the child's own account). NEW FACT from that roster: `material_shared_anywhere:
+    True` — the fan card material is SHARED across groups in the shipped wiring state; the probe
+    measures per-group clones so the A/B stays valid, but the finding belongs on the V-72 card.) Mechanical judge ready:
     `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt` (self-tested both
     ways on synthetic records: ACCEPT exit 0, REJECT exit 1). NEXT: root judges
     per-group CUT/RECT ratios + root eye on the three rewitness frames; feeds V-72 <<SHADOW>>.
