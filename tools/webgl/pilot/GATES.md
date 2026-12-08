@@ -475,6 +475,15 @@ plus the `main.js` `tuneScanMaterial(m)` call so a silent return to
 Live `delit_ab` stays hand-run. Hero-asset / soft-life art batches remain
 separate REEF-03 clauses.
 
+**V-16 / REEF-06e Option A flank overhangs (SIGNED 2026-11-25; Option A
+baseline pinned 2026-12-08):** after Option A scenery replaced the
+pre-Option-A voids VERIFY-16 ruled on, suite stage `reefbase-void-flank`
+pins `pilot/fixtures/reefbase_void_option_a_v1.txt` and re-measures
+`images/scenery/` — open middle sand clean `0.13%` / 0 void-class blobs;
+reef-base flank overhangs `7.14%` static / `10.72%` full_day with top-3
+void layers `fg_left,fg_right,fg_left`. Synthetic detector controls stay
+on `reefbase-void-selftest`. Shadow-floor / art lift remains human-gated.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
