@@ -61,6 +61,10 @@ QUICK = [
     # when the studio server on :8091 is down. System python3, not PY: the repo .venv
     # carries no playwright (measured 2026-12-07).
     ("reef-screen-density", ["python3", "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
+    # REEF-09 / V-72: crossed fan cutout must be tracked (not /tmp/), sha256-pinned to the
+    # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
+    ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py"], 60),
+    ("reef09-mid-fan", [PY, "tools/webgl/pilot/reef09_mid_fan_check.py", "--all"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was

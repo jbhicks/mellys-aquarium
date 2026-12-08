@@ -174,15 +174,17 @@ const CORAL_SCANS = [
     [6.0, -16.0, 1.6, 0.7],
   ] },
   { file: 'fan_med/fan_coral_med_small.glb', h: 2.6, stand: true, places: [
-    // REEF-09: mid FanCoralSkin → V-66/V-72 far crossed cutout
-    // (tmp/v66/fan_far_card.glb). v1 [24,-2] PASS; v2 [-20,12] PASS;
-    // slice3 [11,-11] poster ~60.7 u (mid/far ring, still in mop-up band).
+    // REEF-09 mid + V-72=E far: FanCoralSkin → tracked crossed cutout
+    // (assets/cutouts/fan_far_card.glb). Mid: [24,-2]/[-20,12]/[11,-11]
+    // measured PASS. Far: [-6,-16]/[-8,-30]/[14,-28] per V-72 option E.
+    // Near keep: [3,26] stays the scan.
     { x: 11.0, z: -11.0, yaw: 0.7, sc: 1.0, cutout: true },
-    [-6.0, -16.0, 2.9, 0.9],
+    { x: -6.0, z: -16.0, yaw: 2.9, sc: 0.9, cutout: true },
     { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true },
     { x: -20.0, z: 12.0, yaw: 0.3, sc: 0.85, cutout: true },
     [3.0, 26.0, 1.9, 0.7],
-    [-8.0, -30.0, 1.3, 0.9], [14.0, -28.0, 1.2, 0.85],
+    { x: -8.0, z: -30.0, yaw: 1.3, sc: 0.9, cutout: true },
+    { x: 14.0, z: -28.0, yaw: 1.2, sc: 0.85, cutout: true },
   ] },
   { file: 'staghorn/staghorn_coral_small.glb', h: 1.5, stand: false, places: [
     [-12.0, -13.0, 1.1, 1.0], [16.0, -16.0, 2.2, 0.9], [-4.0, 7.0, 0.5, 0.8],
@@ -250,9 +252,10 @@ function normalizeCoral(root, h, stand) {
 }
 
 // REEF-09 / V-72 far-cutout route: crossed 8-face alpha card baked from the
-// shipped fan_med scan (coverage 1.078/1.129/1.103). Path is the V-66 witness
-// location; promote into assets/reef only with measured evidence.
-const FAN_FAR_CARD_URL = '/tmp/v66/fan_far_card.glb';
+// shipped fan_med scan (coverage 1.078/1.129/1.103). Tracked under
+// assets/cutouts/ (outside gitignored assets/reef/); sha256 pinned by
+// pilot/fan_card_asset_check.py + fixtures/fan_card_asset_v1.txt.
+const FAN_FAR_CARD_URL = '/tools/webgl/assets/cutouts/fan_far_card.glb';
 // Shadow law from V-66: alphaTest 0.5 cuts the depth material by silhouette
 // (three r187 getDepthMaterial copies alphaMap/alphaTest/map).
 const FAN_CARD_ALPHA_TEST = 0.5;
