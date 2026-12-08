@@ -89,6 +89,11 @@ QUICK = [
     # (0.85 is the silent 23.3%-depth regression) and attests the measured
     # ladder in shadow_depth_audit_v1.txt (live shadow_depth_audit stays hand-run).
     ("shadow-intensity", [PY, "tools/webgl/pilot/shadow_intensity_check.py"], 60),
+    # VERIFY-09 (SIGNED 2026-11-24): fog quad 0x6e98ad with
+    # uMid == uLow == fog == background (seamless-horizon law). Pins water.js
+    # uMid/uLow and main.js background/FogExp2 together so a silent split
+    # cannot reintroduce a horizon seam without reddening the suite.
+    ("fog-horizon", [PY, "tools/webgl/pilot/fog_horizon_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
