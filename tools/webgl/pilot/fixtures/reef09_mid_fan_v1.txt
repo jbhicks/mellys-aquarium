@@ -1,0 +1,30 @@
+# reef09_mid_fan_v1.txt — REEF-09 first-slice mid-distance FanCoralSkin cutout
+#
+# STATUS: STUB — NO PASS
+# This file is a placeholder for the measured before/after record. It must NOT
+# be quoted as evidence that the cutout cleared density or attribution.
+#
+# Slice under test (wiring in tools/webgl/main.js, origin/main tip at branch):
+#   place: { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true }
+#   scan family: fan_med / FanCoralSkin (~71,998 tris when unconverted)
+#   cutout route: /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
+#   camera for the claim (when run): low-sand 0,0.35,26,0,1.4,-8
+#
+# BLOCKER at stub time: fan_far_card.glb and reef scan assets were not on the
+# cloud checkout; code wiring lands first. A later probe run must overwrite
+# the MEASURED block below with script output (reef_screen_density.py and/or
+# pixel_attribution.py), then flip VERDICT only when those numbers exist.
+#
+# VERDICT rules (machine-readable; pilot/reef09_mid_fan_check.py enforces):
+#   - VERDICT: PASS is illegal until MEASURED_PROBE_RUN=yes and both
+#     BEFORE_TRIS and AFTER_TRIS are numeric lines from a real probe.
+#   - Invented or remembered numbers are forbidden (measured-numbers law).
+
+MEASURED_PROBE_RUN=no
+BEFORE_TRIS=
+AFTER_TRIS=
+BEFORE_TRI_PER_PX2=
+AFTER_TRI_PER_PX2=
+PAGE_LOAD_CERTIFICATE=
+TREE_HEAD=
+VERDICT: REFUSED — no measured probe run; do not claim PASS
