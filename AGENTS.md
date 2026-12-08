@@ -373,7 +373,17 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   its "on tip 9dcbbca" title may name a tree it never read. So:
   (8) every witness or probe brief captures `git rev-parse HEAD` as its FIRST
   step and returns it, so a verdict names the bytes it actually measured, not
-  the commit the author thought was checked out.
+  the commit the author thought was checked out. Measured doing it (2026-12-08):
+  (9) a brief quoting `tool timeout 900000 ms` does NOT bind the child's tool
+  layer — the child harness SIGTERM'd a 6-frame foreground probe at its ~120 s
+  default anyway (lane WIT-A-L1, exit 143, a playwright EPIPE stack in the
+  record, no verdicts). So any probe whose measured runtime exceeds ~2 minutes
+  must be QUOTED AS A DETACHED SEQUENCE: `setsid nohup <cmd> > tmp/log 2>&1 &`,
+  then a survival check via bracketed `pgrep -f "[p]attern"` (the nohup-reaped
+  pattern of 2026-12-07), then repeat a short `sleep N; tail` poll until the
+  terminal literal appears, and the poll ceiling must be stated. Brief every
+  child step under the layer's own limit; the probe outlives the command that
+  started it.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
