@@ -1616,6 +1616,19 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   stage-1 live-page table is NOT quotable for the new regime (ran pre-signing, crashed on navigation) - live-page
   re-witness dispatches as lane CH (`tmp/ch-ceil-brief.md`). Suite witness **WIT-1208D GREEN 48/48 on `ec10186`**
   (detached per law (9), 2 polls, `tmp/suite_witness_20261208d.txt`) - covers the census publish and the law waves.
+  THIRD FUSION VISIT RUNS HOT (lane SCH-15A, josh-desktop, returned 04:00, `tmp/v71/school_fusion_v15_1.txt`, cert
+  CLEAN, layout f4fe87895699): on the SHIPPED bytes the tv-16x9 yellow school fused at **43.5%** (2292 px, 59
+  components, 2 of 5 judged fish share the outline) against the 25.4/28.5% that priced the pre-ship candidate - above
+  the 40 bar, though the 3D floor itself held (median 1.08 spec BL, 0 of 5 below the constant). The 2D residual is the
+  named suspect: projected-gap median 0.17 fw vs 0.2/0.48 in the shipped visits, closest pair 0.0, 2 of 10 silhouette
+  pairs touching; sight-line stacking absent (median |cos| 0.34). Root eye pass on `SCHOOL-tv-16x9-s4-with_f4fe87895699`:
+  the bottom-right pair does read as one animal - touching outlines, one slightly deeper - while the other tangs stay
+  distinct. Regime change or per-visit tail is undetermined: the signed `uTop`/shadow waves sit between the two
+  visit-sets and a cooler backdrop raises yellow-on-background contrast at the mask edge - a mechanism named, not
+  measured. Lane SCH-15B re-visits tv-16x9 for the distribution; two visits near 40+ opens the regression as its own
+  finding. The rest control stepped again post-settle (5,081 px over threshold at read 5, bottom-half share 1.00, all
+  outside every fish box) - the known unnamed mechanism, and why fusion counts in-box pixels only. Instrument note:
+  `--shots DIR` landed its frames in `tools/webgl/shots/`, not the DIR arg - the shot server keeps its own SHOTS_DIR.
 
 - [x][~A-opencode] **V-64'S SHAPE FIGURE WAS THE WRONG TEST: IT MEASURED BULK, NOT OVERLAP (hub V-64)**
   The number auditor reported V-64 `N/A` - three images cited, no text record - and a dead instrument is not a pass, so the
