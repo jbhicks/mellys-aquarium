@@ -1,3 +1,15 @@
+========================================================================
+PROVENANCE BANNER (stale log / fixture law, AGENTS.md 2026-12-08):
+  Frozen at: 2026-12-06 (pre-V-68 widen).
+  Predates: signed V-68 option A (120 -> 140) and suite stage far-reef-width
+            (cursor/v68-far-reef-width-gate-886a, tip after d0cac56).
+  Superseded by: water.js bgLayer(...bg_reef.png..., 140, ...);
+                 pilot/fixtures/line_audit_width_tolerance_v1.txt;
+                 pilot/fixtures/line_audit_camera_sweep_v1.txt;
+                 tools/webgl/pilot/far_reef_width_check.py.
+  Do not quote the "120 wide" layer line below as today's shipped width.
+========================================================================
+
 far reef sheet - the layer and its art, read from the shipping bytes (no browser involved)
 
 command: tools/webgl/pilot/bg_sheet_facts.py --record tools/webgl/pilot/fixtures/far_sheet_facts_v1.txt
