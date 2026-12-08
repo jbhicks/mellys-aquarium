@@ -52,10 +52,12 @@ med 30.4 — the flat 40,337 is a per-session end state). Digest #6 recorded: th
 plateau at another value. The 12 h soak watchdog expires ~21:54 tonight; a detached
 handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms it automatically.
 
-**First commands (post-promotion).** `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt`
-(the mechanical ACCEPT judge for the running shadow lane; `wc -c tmp/v66/card_shadow.txt` = record state);
-then root eye on `tmp/v66/rewitness_*.png`, fill `<<SHADOW>>` + row 84 in `tmp/v72-card-draft.md`, and run
-`tmp/v72-publish.sh` (it refuses to run while a probe is live). Browser queue behind the shadow lane: the GTAO
+**First commands (post-promotion).** The shadow lane's null-shape is adjudicated by the COVERAGE record:
+`.venv/bin/python tmp/v66/shadow_coverage_verdict.py tmp/v66/card_shadow_coverage.txt; echo exit=$?`
+(exit 0 ACCEPT with the mechanism mix, 1 REJECT classes, 2 VOID/UNCALIBRATED — judge self-tested 3 ways).
+Then pick the `<<SHADOW-IN>>` variant from `tmp/v72-shadow-fill-drafts.md`, fill `tmp/v72-hub-block.py.txt`,
+and run `tmp/v72-publish.sh` (it refuses to run while a probe is live; it also promotes the V-71 v14
+records and now copies the coverage record + judged output as fixtures). Browser queue behind the shadow lane: the GTAO
 seam v2 run (`tmp/gtao-seam-v2-brief.md`; re-prove with `python3 tools/webgl/pilot/gtao_horizon_seam_probe.py --selftest`,
 38 checks, browser-free), then the V-64/65 paint slice (`tmp/v6465-paint-slice-brief.md`). Soak pulse:
 `grep "STATS\[LIVE" tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1`;
