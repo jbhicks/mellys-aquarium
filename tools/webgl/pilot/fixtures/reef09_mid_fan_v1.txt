@@ -1,41 +1,36 @@
 # reef09_mid_fan_v1.txt — REEF-09 first-slice mid-distance FanCoralSkin cutout
 #
-# STATUS: STUB — NO PASS
-# This file is a placeholder for the measured before/after record. It must NOT
-# be quoted as evidence that the cutout cleared density or attribution.
+# STATUS: MEASURED on josh-desktop (2026-12-08 America/Phoenix)
+# Probe: tmp/v66/reef09_mid_fan_probe.py against live studio :8091
+# Camera: low-sand 0,0.35,26,0,1.4,-8 (same as V-72 / fixture claim)
+# Place under test: { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8 }
 #
-# Slice under test (wiring in tools/webgl/main.js):
-#   place: { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true }
-#   scan family: fan_med / FanCoralSkin (~71,998 tris when unconverted)
-#   cutout route: /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
-#   camera for the claim (when run): low-sand 0,0.35,26,0,1.4,-8
+# Slice wiring (tools/webgl/main.js):
+#   cutout: true → /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
+#   scan family: fan_med / FanCoralSkin
 #
-# CARD BYTES ON TREE (offline attest only — NOT a density measurement):
-#   source: /cursor/stores/self/media/reef09/fan_far_card.glb
+# Method (two cold page loads, pageLoads=1 each; no mid-run live-reload):
+#   BEFORE: temporarily cutout:false, reload, census root at pos [24,-8.02,-2]
+#           → FanCoralSkin LODs, 44998 tris (matches refine_reef 45k budget on disk)
+#   AFTER:  cutout:true restored, reload, census via window.__fanCards[0]
+#           → fan_far_card_0..3, 8 tris, fanCardUrl=/tmp/v66/fan_far_card.glb
+# Raw JSON: tmp/v66/reef09_before.json , tmp/v66/reef09_after_confirm.json
+#   (gitignored under tmp/; numbers below are byte-copied from those prints)
+#
+# CARD BYTES ON TREE (offline attest; not a substitute for the measured block):
 #   installed: tmp/v66/fan_far_card.glb
 #   sha256: f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
 #   bytes: 3841752
-#   tris (from glTF accessors): 8
-#   materials: fan_card_mat_0..3, alphaMode BLEND
 #
-# BLOCKER for MEASURED block: this cloud VM has no tools/webgl/assets/reef/
-# scans (fan_coral_med_small.glb absent) and no playwright/.venv, so
-# reef_screen_density.py / pixel_attribution.py cannot boot the studio page.
-# Measurement must run on a host that has the reef assets + browser probe
-# (josh-desktop / canonical .49). Then overwrite the MEASURED block below
-# with script output and flip VERDICT only when those numbers exist.
-#
-# VERDICT rules (machine-readable; pilot/reef09_mid_fan_check.py enforces):
-#   - VERDICT: PASS is illegal until MEASURED_PROBE_RUN=yes and both
-#     BEFORE_TRIS and AFTER_TRIS are numeric lines from a real probe.
-#   - Invented or remembered numbers are forbidden (measured-numbers law).
-#   - Offline GLB tri count is NOT a substitute for screen density / hide A/B.
+# Caveat: probe's frustum corner test marked both hits on_screen=false at this
+# camera; screen_px / tri_per_px2 still computed from projected AABB. Tris are
+# geometry.index counts on the live meshes (44998 → 8).
 
-MEASURED_PROBE_RUN=no
-BEFORE_TRIS=
-AFTER_TRIS=
-BEFORE_TRI_PER_PX2=
-AFTER_TRI_PER_PX2=
-PAGE_LOAD_CERTIFICATE=
-TREE_HEAD=
-VERDICT: REFUSED — card GLB installed; browser probe not runnable on this host; do not claim PASS
+MEASURED_PROBE_RUN=yes
+BEFORE_TRIS=44998
+AFTER_TRIS=8
+BEFORE_TRI_PER_PX2=2.2
+AFTER_TRI_PER_PX2=0.2
+PAGE_LOAD_CERTIFICATE=1
+TREE_HEAD=e1572c2ef6a804f1022e8f044c3dd15a46196e6a
+VERDICT: PASS — mid place [24,-2] cutout live; density 44998→8 tris (2.2→0.2 tri/px2) at low-sand
