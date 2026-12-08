@@ -478,7 +478,11 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   for a browser-heavy run that must not collide should open with a `pgrep <instrument>
   && echo BUSY || echo FREE` gate step that re-checks itself up to a stated ceiling,
   so the child waits on its own turns and the orchestrator never parks the round
-  (pattern first used as lane WIT-1208E's step 0, 2026-12-08); (2) every dispatched lane records its model id in its `BOARD`
+  (pattern first used as lane WIT-1208E's step 0, 2026-12-08). Annotated 2026-12-08:
+  a "file-only" lane that WRITES anywhere under `tools/webgl/` is browser-slot work
+  by effect — serve.py's bus fires on any watched mtime, so a pilot-script edit
+  mid-probe reloads the page measuring the fleet (why lane CPX1 queues behind
+  SCH-15A). Reads are free; writes to the watched tree serialize with the browser. (2) every dispatched lane records its model id in its `BOARD`
   row, so fleet under-use is visible instead of folklore; (3) a census claim
   (vision, tool-calling, tok/s) is quoted only from a measurement, re-measured
   when the endpoint moves; (4) **parallelism is bought by host resource, not by
