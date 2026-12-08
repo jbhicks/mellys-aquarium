@@ -183,11 +183,16 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     the swept bbox tightened), the exact case the gate's own note names and routes to the fleet tone gate.
     Root eye pass at equal body length (`tmp/v6465/eye_cmp/*_pair_v5.png`): both candidates read as
     anatomy — the ring is an eye, not a decal. Feeds the open V-64/65 verdicts; nothing promoted.
-    NEXT: formal tone lane DISPATCHED (file/CPU child, josh-desktop, brief tmp/v6465-tone-gate-brief.md
-    with expected literals). Mechanism pre-validated by root smoke 21:07 (`tmp/v6465/tone/`): convict
-    cand/ship 1.014 (clean); garibaldi cand/ship 1.286 with cutout gamma collapse 1.151->0.243 — a
-    RE-FILM tone divergence, not the ring (14% of pixels cannot move the mean 35%); root rules the
-    garibaldi candidate needs its tone re-verified before any V-64/65 verdict leans on it.
+  - **Tone gate OVER — candidates measured against their own photos (formal lane, josh-desktop,
+    flag NONE, 21:20).** Driver lines byte-identical to root's smoke (records `tmp/v6465/tone/
+    fleet_gate_baseline.txt` + `candidate_tone_v1.txt`). CONVICT: cand/ship 1.014 — the painted ring
+    does not move tone; candidate tone-clean. GARIBALDI: cand/ship 1.286, mean/ph 1.396->1.889, cutout
+    gamma 1.151->0.243 — REJECTED as-is: the re-film chain diverged from the shipped art's tone (the
+    3,476-px ring cannot move a 24k-px sheet's mean 35%); suspect the film registry's per-species boost
+    for garibaldi not applied by the paint-slice run. Any V-64/65 verdict may lean on CONVICT evidence
+    only, until a boosted re-film of garibaldi re-measures near 1.0.
+    NEXT: file-only child traces the paint-slice film row's boost vs the film registry's garibaldi
+    entry (`grep garibaldi` in tools/fish-3d/film registry; root brief pending) — 2 failures -> stop.
   - **GATE-COV-01: the fleet TONE gate is blind to 8 of 24 shipped species (measured 21:10, child
     smoke of a root-authored probe; record tmp/gate_cov/gate_cov_v1.txt).** fish_photo_fidelity.CATALOG
     lists 16 names; every one of the 8 unlisted shipped species HAS a source photo. Measured against
