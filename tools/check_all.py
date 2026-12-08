@@ -120,6 +120,12 @@ QUICK = [
     # to ±0.28 (~±16°) cannot undo the signed cap without reddening the suite.
     # Fleet ±31° bank ART filming stays human-gated; this is the runtime clamp.
     ("bank-cap", [PY, "tools/webgl/pilot/bank_cap_check.py"], 60),
+    # REEF-03 (measured 2026-11-19): scan de-light + albedo-as-height ban.
+    # Pins coral.js scanDelit=1.0, bumpScale=0, textureLod mip-4 + gain
+    # 0.45..2.2, and main.js tuneScanMaterial(m) so a silent return to
+    # bumpScale>0 / scanDelit=0 cannot re-double scan shadows without
+    # reddening the suite. Live delit A/B stays hand-run.
+    ("scan-delight", [PY, "tools/webgl/pilot/scan_delight_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
