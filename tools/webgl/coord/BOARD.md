@@ -150,16 +150,23 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     served-byte proofs must fetch to a file (`curl | grep -q` dies on SIGPIPE under pipefail — it false-
     convicted the publish wave twice). V-72 PUBLISHED this round (hub, row 84, DECISION-LOG; nothing
     promoted, nothing deployed).
-  - **GTAO seam v2 — RETURNED PASS (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M, browser, tee
-    tmp/v66/gtao_v2_run.log).** Record `pilot/fixtures/gtao_horizon_seam_v2.txt` (cert 1 CLEAN, A/A
-    floor 0 px, exit 0): state 4 (sheets excluded from the AO prepass + distance-fogged AO) sits
-    within |delta| 0.371 luma of the 2_nogtao zero-seam reference on all six seam bands (five at
-    <=0.021; the 0.371 band has a fish in the box), the far-clip shelves bare exclusion still paints
-    (12.5/12.3/12.4/13.6) drop to their exact reference values, coral AO keeps 3.422 vs floor 1.5.
-    Instrument miss on our side, not the child's: the brief's command lacked --shots, so the PASS
-    has no frames (law: verdict-state browser runs must pass --shots; shots/ is watch-ignored).
-    NEXT: short shots re-run (same probe + `--shots tools/webgl/shots`, serial browser queue head,
-    z13); then the candidate-wiring lane; then the V-64/65 paint slice in this slot.
+  - **GTAO seam v2 — CLOSED THIS ARC (z13 browser; v2 record + v2b frames both cert 1 CLEAN, exit 0).**
+    v2 record `pilot/fixtures/gtao_horizon_seam_v2.txt` (committed) + v2b `gtao_horizon_seam_v2b.txt`
+    (AO kept 3.445 vs floor 1.5; identical band story). 12 GTAO-SEAM-* frames on the hub mount; root
+    eye pass: shipped / reference / fogged frames read as the same tank, no new line at the sand edge,
+    coral contact shadows intact. Root verdict `tmp/v73-root-eye.txt`. V-73 CARD STAGED:
+    `tmp/v73-card-draft.md` (5-field tuple fixed, prose bar pass, full-file ast rehearsal PASS with
+    real hrefs, restored). Wiring witness pending: `tmp/gtao-seam-v3-wire-brief.md` awaits recon lane
+    anchors (file-only child running).
+  - **Quick-suite witness — SUITE_RED was MY brief, not the fleet (2026-12-07 ~20:00).** The josh-desktop
+    lane ran `python3 tools/check_all.py` exactly as my brief quoted — system python3 has no PIL, 28 stages
+    died on ModuleNotFoundError. Interpreter law (AGENTS hub-internals: `.venv/bin/python` has PIL) applies
+    to check_all too via PY=sys.executable. Re-run queued as the FIRST lane when the browser slot frees
+    after the paint slice: `.venv/bin/python tools/check_all.py`.
+  - **V-64/65 PAINT SLICE — dispatching (z13 browser, brief tmp/v6465-paint-slice-brief.md, fully
+    pre-gated this round: citations re-verified, tools/skins/8082 all present).**
+    NEXT: `tail -3 tmp/v66/paint_film.log`-style check comes from the lane's own report; on return:
+    verify_verdicts line + revert proof, then suite re-run above.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
