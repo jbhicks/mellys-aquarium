@@ -93,6 +93,20 @@ The orchestrator owns research, planning, priorities, roadmap/story docs, and
 review. The implementation sub-agent executes one narrowly scoped task at a
 time; it does not choose the product's next big arc or silently chain tasks.
 
+### Local fleet harness (josh-desktop / Grok Build)
+
+When the root chat is Grok Build on josh-desktop, dispatch grunt slices through
+the shared fleet harness instead of writing production grunt code yourself:
+
+- Full instructions: [`docs/FLEET-ORCHESTRATION.md`](docs/FLEET-ORCHESTRATION.md)
+- Cursor rule: `.cursor/rules/local-fleet.mdc` (always on)
+- Harness root: `C:\Users\joshu\Projects\Strata-data\fleet-orchestrator`
+  (`python dispatch.py probe` / `python dispatch.py <packet.json>`)
+- Monitor: canvas id `808937b2-1ae5-4700-9fd6-a72b9868d6f2` (opens from any project)
+
+`tools/webgl/coord/` remains mandatory for multi-agent WebGL slot claims; the
+fleet harness is the packet/LLM transport, not a replacement for coord.
+
 **Mechanics live in [`docs/AGENT-RUNBOOK.md`](docs/AGENT-RUNBOOK.md)** — how
 the implementation sub-agent is started (Qwen served by strixite, with vision),
 how to keep or rebuild its context, how to recover from a model-server error,
@@ -188,6 +202,7 @@ tree alone and must be copied in).
 
 ## Relevant docs
 
+- `docs/FLEET-ORCHESTRATION.md` — josh-desktop Grok Build ↔ local OpenCode fleet harness, packets, routing, canvas
 - `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
 - `docs/CURRENT-STATE.md` — where the project stands right now, what is deployed, what is in flight, and the first commands on a new machine
 - `tools/webgl/README.md` — full WebGL reference (fleet, reef, shader, fish re-export, credits)
