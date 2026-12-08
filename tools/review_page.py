@@ -515,6 +515,33 @@ CURATED = [
   "pilot/fixtures/fan_card_shadow_coverage_v1.txt, "
   "pilot/fixtures/fan_card_shadow_coverage_verdict_v1.txt",
   "tmp/v66-card-shadow-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
+("gtao-seam-card-73",
+  "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
+  "The reef sheet met the ambient occlusion pass at the sand line, and the join stepped. "
+  "A new state removes the sheets from that pass and fades the effect with distance. "
+  "It measured clean on every band. Shipping it is your word, not mine.\n\n"
+  "WHAT CHANGED. Ambient occlusion (AO) darkens crevices. It forms its idea of a crevice by "
+  "reading the depth of every object. That includes the flat backdrop sheets ending at the "
+  "sand line. Their edge used to draw a hard dark row. Now those sheets skip the depth pass, "
+  "and the darkening fades with distance, as water fog does. We call this the fogged-exclusion "
+  "state. The probe priced six seam bands against the same frame with AO off. None stepped "
+  "more than 0.37 luma; five barely moved at all. A half-measure, exclusion without the fade, "
+  "still painted a twelve-luma shelf where the sea floor ends. Fogged, that shelf reads under "
+  "one luma, matching the AO-off frame. Foreground corals keep their contact shadow: it reads "
+  "3.42 luma deep there, against a 1.5 floor. We also ran the page with this wired in as "
+  "production. Every seam band read within 0.04 luma of the AO-off frame, and coral shadows "
+  "held at 3.4.\n\n"
+  "HOW TO LOOK. The first three frames come from the test page running the fix. The wide view "
+  "sits beside the plain AO-off frame, then the surface view follows. The last frame is the "
+  "page as it ships today. Its edge step is real: twenty-seven luma at the sand line against "
+  "six fixed.\n\n"
+  "YOUR CALL: A, accept the fogged-exclusion state into the shipped page. B, keep today's "
+  "pass as is. C, accept nothing until you see the live page side by side first.",
+  "shots/GTAO-SEAM-wide-0_shipped.png, shots/GTAO-SEAM-wide-2_nogtao.png, "
+  "shots/GTAO-SEAM-surface-0_shipped.png, shots/GTAO-SEAM-v2b/GTAO-SEAM-wide-0_shipped.png, "
+  "pilot/fixtures/gtao_horizon_seam_v2.txt, pilot/fixtures/gtao_horizon_seam_v2b.txt, "
+  "pilot/fixtures/gtao_seam_wired_v1.txt",
+  "tmp/gtao-seam-v2-brief.md, tmp/gtao-seam-v3-wire-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("fish-face-density-67",
      "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 89 PIXELS WIDE",
       "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
@@ -2349,6 +2376,10 @@ VERIFY = [
  "title": "The far sea fans now draw as flat cutouts - does the picture look right?",
  "short": "Six far sea fans now draw as an 8-face crossed cutout, not a 72,000-face scan. "
           "Shadow and wiring numbers are measured. Nothing ships until you accept."},
+{"vid": "V-73", "card": "gtao-seam-card-73", "status": "open",
+ "title": "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
+ "short": "The fogged-exclusion AO state measures within 0.37 luma of the pass-off frame on all "
+          "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it."},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
       "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",

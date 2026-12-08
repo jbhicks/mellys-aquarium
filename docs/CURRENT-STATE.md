@@ -41,7 +41,10 @@ prepass), and the V-64/65 eye-ring paint slice (root eye confirmed both `find_ey
 shipped file-space probe corroborates them at 2 px / 10 px — see DECISION-LOG `eae64e7`).
 File-only lanes: ROKU-03 soak — the device **rebooted ~15:17:52** (recorder RESTART marker; cause UNKNOWN —
 no channel crash output, and the router's syslog ring had already rolled past the 15:12–15:22 window
-(oldest line 15:51:13, ~45-min retention; `tmp/v71/soak/router_reboot_forensics.txt`). The re-seed worked:
+(oldest line 15:51:13, ~45-min retention; `tmp/v71/soak/router_reboot_forensics.txt`). The evening
+restart storm (five BOOT sessions 15:17-20:28) is adjudicated **device-in-use**: every session stalls at
+~t=360 and ECP `/query/active-app` shows Hulu foreground — the aquarium is backgrounded, not crashing
+(0 panic/OOM lines; `tmp/v71/soak/restart_storm_20261207.md`). The re-seed worked:
 digest #4 recorded pre-reboot (68 stats, one fishArtKiB value 40,337, 0 drops); digest #5 recorded the
 post-reboot session (38 stats t=1,444–3,670: art re-forming 20 distinct values, 0 drops, fps min 29.9 /
 med 30.4 — the flat 40,337 is a per-session end state). Digest #6 recorded: the post-reboot session plateaued at **40,173 KiB**
@@ -49,17 +52,19 @@ med 30.4 — the flat 40,337 is a per-session end state). Digest #6 recorded: th
 40,337, because the plateau is per-session: a different random fleet bakes a different species set
 (margin under the 40,960 trigger: 787 KiB). `tmp/v71/soak/digest6.txt`. A rise-watcher
 (`tmp/v71/soak/digest7_driver.py`) carries the late-rare-species risk: it fires only on a NEW 30-line
-plateau at another value. The 12 h soak watchdog expires ~21:54 tonight; a detached
+plateau at another value (currently STALE — the log replays boot backlog while the aquarium is
+backgrounded behind Hulu; it re-baselines on fresh `STATS[LIVE]` lines). The 12 h soak watchdog expires ~21:54 tonight; a detached
 handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms it automatically.
 
-**First commands (V-72 published 2026-12-07).** The far-fan cutout card is LIVE on the hub with all
+**First commands (V-73 published 2026-12-07).** The far-fan cutout card is LIVE on the hub with all
 seven evidence URLs proven from served bytes; the shadow rectangle is measured absent (fixtures
 `fan_card_shadow{,_coverage,_coverage_verdict}_v1.txt`), and the V-71 records live at
-`pilot/fixtures/school_lateral_floor_v14_{4,5}.txt`. The human word now gates V-72 (A/B/C) and eleven
-other VERIFY items. Browser queue: GTAO seam v2 MEASURED PASS (fixture `gtao_horizon_seam_v2.txt`; the fogged
-planes-exclusion state is the fix candidate) — a short `--shots` frames re-run is next in the slot,
-then the candidate-wiring lane, then the V-64/65 paint slice (`tmp/v6465-paint-slice-brief.md`,
-citations re-verified post-`fd7442b`). Soak pulse:
+`pilot/fixtures/school_lateral_floor_v14_{4,5}.txt`. The human word now gates V-73 (A/B/C) and twelve
+other VERIFY items — V-73 is the AO fogged-exclusion fix (hub card `gtao-seam-card-73`): six seam bands
+within 0.371 luma of the AO-off reference, wiring witness |d| 0.041, coral AO 3.407 vs floor 1.5, and the
+25-line block ships only on word A. Browser queue: the V-64/65 paint slice RETURNED and adjudicated
+(candidates read as anatomy; both gate rejects are the known re-film-bbox class); next in the slot is
+the fleet tone gate over the candidate sheets. Soak pulse:
 `grep "STATS\[LIVE" tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1`;
 digest-6 liveness: `tail -1 tmp/v71/soak/digest6_driver.log`.
 

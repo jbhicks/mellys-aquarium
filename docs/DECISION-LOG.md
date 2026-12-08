@@ -9568,3 +9568,30 @@ V-64..V-71.
   PASS shipped with no frames — root could not do the eye pass. A browser measurement of a verdict
   state must pass `--shots tools/webgl/shots` in the brief (shots/ is watch-ignored; frames are
   buffered in RAM and written after browser close).
+
+## 2026-12-07 — GTAO seam arc CLOSED to the hub: the wiring witness proves the fix in the shipped state; V-73 published
+
+- **The wiring.** The fogged-exclusion state (backdrop sheets out of the AO depth prepass + AO fogged by
+  view distance) was ported VERBATIM from the probe into `main.js` as a 25-line block for a witness run:
+  on the wired page every seam band's shipped frame sits within 0.041 luma of the same run's AO-off
+  reference (the shipped fault was a 26.998-luma step), the far-clip shelves read at exact reference in
+  every state, and foreground coral AO holds 3.407 vs the 1.5 living-AO floor
+  (`pilot/fixtures/gtao_seam_wired_v1.txt`, cert 1, exit 0; root eye pass on both wired frames).
+- **V-73 is on the hub** with that evidence and the archived pre-fix frame; the card quotes only
+  measured numbers. `main.js` was reverted — the block lands only on the human word. Reversal: closing
+  the card retracts the question; nothing is deployed either way until the deploy word.
+
+## 2026-12-07 — Suite GREEN on the right interpreter; the RED was the orchestrator's brief
+
+- 48/48 via `.venv/bin/python tools/check_all.py` (z13 child lane, full stage table returned). The
+  earlier suite-red was the brief quoting system `python3`, which has no PIL here; `check_all` passes
+  its interpreter down via `PY = sys.executable`. Brief law: quote the interpreter that can run.
+
+## 2026-12-07 — V-64/65 paint candidates: judged, not shipped [A]
+
+- Both painted eye-rings landed through the real shader (convict 3,052 px at -103.9 luma vs surround;
+  garibaldi 3,476 px at +32.4) and both read as anatomy at equal body length (root eye pass,
+  `tmp/v6465/eye_cmp/*_pair_v5.png`). The gate's two DO NOT SHIP verdicts are the known re-film-bbox
+  class (cells 50x25 / 55x40 vs shipped 50x49 / 55x80) — the gate's own note names this class and
+  routes re-films to audit_sheets + the fleet tone gate. Evidence feeds the open V-64/65 verdicts;
+  nothing promoted, lane reverted clean.

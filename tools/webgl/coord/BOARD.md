@@ -156,17 +156,45 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     eye pass: shipped / reference / fogged frames read as the same tank, no new line at the sand edge,
     coral contact shadows intact. Root verdict `tmp/v73-root-eye.txt`. V-73 CARD STAGED:
     `tmp/v73-card-draft.md` (5-field tuple fixed, prose bar pass, full-file ast rehearsal PASS with
-    real hrefs, restored). Wiring witness pending: `tmp/gtao-seam-v3-wire-brief.md` awaits recon lane
-    anchors (file-only child running).
+    real hrefs, restored).
+  - **GTAO wiring witness — CLOSED: the fix measured IN the shipped state (z13 browser, cert 1, exit 0).**
+    The 25-line production block (brief tmp/gtao-seam-v3-wire-brief.md) landed after the unique
+    `composer.addPass(gtao);` line, diff 25+/0-, SYNTAX_OK; re-running the committed probe on the wired
+    page: every seam band's `0_shipped` sits within |d| 0.041 luma of the same run's `2_nogtao` reference
+    (pre-fix shipped stepped 26.998), the far-clip shelves read exact reference in every state, and coral
+    AO holds 3.407 vs the 1.5 living-AO floor. The probe's own VERDICT=FAIL is expected on a wired page
+    ("the band never had the fault" — its logic assumes the shipped page still carries it). Root eye pass
+    on the wired wide+surface `0_shipped`: no line at the sand edge, corals seated. main.js reverted; the
+    block ships only on the V-73 word. Record `pilot/fixtures/gtao_seam_wired_v1.txt` (committed with this wave).
+  - **V-73 PUBLISHED (root wave tmp/v73-publish.sh).** Prose bar: grade 4.8, ease 80.7, max 17 w,
+    0 sentences over 20 w, banned phrases 0. Served-byte proofs: card phrases on the index, VERIFY-73
+    badge, all seven evidence URLs 200 (incl. the wired fixture + archived pre-fix frame). Awaits human
+    word A/B/C.
   - **Quick-suite witness — SUITE_RED was MY brief, not the fleet (2026-12-07 ~20:00).** The josh-desktop
     lane ran `python3 tools/check_all.py` exactly as my brief quoted — system python3 has no PIL, 28 stages
     died on ModuleNotFoundError. Interpreter law (AGENTS hub-internals: `.venv/bin/python` has PIL) applies
-    to check_all too via PY=sys.executable. Re-run queued as the FIRST lane when the browser slot frees
-    after the paint slice: `.venv/bin/python tools/check_all.py`.
-  - **V-64/65 PAINT SLICE — dispatching (z13 browser, brief tmp/v6465-paint-slice-brief.md, fully
-    pre-gated this round: citations re-verified, tools/skins/8082 all present).**
-    NEXT: `tail -3 tmp/v66/paint_film.log`-style check comes from the lane's own report; on return:
-    verify_verdicts line + revert proof, then suite re-run above.
+    to check_all too via PY=sys.executable. Re-run RETURNED GREEN: 48/48 with
+    `.venv/bin/python tools/check_all.py` (z13 child, full stage table returned, adjudicated by root).
+    Brief law reinforced: a check_all brief must quote the venv interpreter, never system python3.
+  - **V-64/65 PAINT SLICE — RETURNED + ADJUDICATED (z13 browser, films clean, reverted clean).**
+    Rings landed through the real shader: convict 3,052 painted px at -103.9 luma vs surround; garibaldi
+    3,476 px at +32.4; both films 24 negatives, 0 shader errors. Both `DO NOT SHIP` verdicts are the
+    known re-film-bbox class (candidate cells 50x25 / 55x40 vs shipped 50x49 / 55x80 — the gait moved,
+    the swept bbox tightened), the exact case the gate's own note names and routes to the fleet tone gate.
+    Root eye pass at equal body length (`tmp/v6465/eye_cmp/*_pair_v5.png`): both candidates read as
+    anatomy — the ring is an eye, not a decal. Feeds the open V-64/65 verdicts; nothing promoted.
+    NEXT: fleet tone gate over the two candidate sheets — browser lane; root reconning the gate CLI,
+    brief to follow (`tmp/v6465-tone-gate-brief.md`).
+  - **ROKU-03 restart storm — ADJUDICATED DEVICE-IN-USE, not a crash (20:25-20:52 root forensics).**
+    Five BOOT sessions today (15:17, then 19:36/19:58/20:13/20:28); each replays boot backlog to ~t=360,
+    then 900 s byte silence -> FORCE RECONNECT replay. ECP: device pings, uptime 45,153 s, and
+    `/query/active-app` = Hulu (2285) — the aquarium is backgrounded behind a foreground app; zero
+    panic/exception/OOM lines in the whole log. Recorder (3906974) + soak_watchdog (3912324) alive; the
+    channel resumes on focus, so no lane relaunches anything on a TV someone is watching. digest-7's
+    plateau watch counts stale replay lines (fishArtKiB 9,369 — a boot-set level, not a plateau); it
+    re-baselines itself on fresh LIVE lines. Note `tmp/v71/soak/restart_storm_20261207.md`.
+    NEXT (~21:54): `tail -4 tmp/v71/soak/watchdog_handoff.log` — the re-arm may need retiming after
+    the storm.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs

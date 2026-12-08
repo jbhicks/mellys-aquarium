@@ -1,0 +1,144 @@
+GTAO horizon seam probe - http://192.168.1.49:8091/tools/webgl/index.html
+harness rule: the in-flight record lives under <repo_root>/tmp/ and is moved to --record only after the browser closes; tools/webgl/ is not written during the session (serve.py reloads every studio page it watches)
+states: 0_shipped, 1_nobg, 2_nogtao, 3_gtao_exclude_planes, 4_gtao_exclude_plus_fog, 5_restore
+reference: every seam band is priced against 2_nogtao (natural sand/rock texture steps 2-6 luma on its own, so an absolute ceiling means nothing in an open flank)
+boot: fleet plateaued at 18 fish
+reef loaded: 113 corals, 52 rocks after 0s
+  PAUSED at 18 fish, 113 corals, 52 rocks
+  handles: bg_reef=bg_reef, backdrop=present, gtao=True, wrappable=True, fragPatchable=True
+PAGE LOADS at pause: 1
+
+=== view wide, camera ['0.0', '2.6', '48.0'] ===
+fish boxes (read-only, canvas 1280x800): 18 of 18 fleet fish on screen - yellow x[364,292) y[491,377), yellow x[499,331) y[606,406), yellow x[198,330) y[358,433), yellow x[247,459) y[387,554), yellow x[363,400) y[512,503), convict x[547,377) y[650,427), convict x[478,459) y[584,511), achilles x[754,338) y[874,400), humuhumu x[945,396) y[1067,454), humuhumu x[837,340) y[951,394), parrot x[112,459) y[253,516), parrot x[188,387) y[331,444), moorish x[286,382) y[388,458), raccoon x[507,295) y[612,380), raccoon x[606,262) y[710,347), ornate x[871,302) y[964,358), anthias x[1058,366) y[1125,409), anthias x[1076,317) y[1139,356)
+  state 0_shipped                  bg_reef=True gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 1_nobg                     bg_reef=False gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 2_nogtao                   bg_reef=True gtao=False prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 3_gtao_exclude_planes      bg_reef=True gtao=True prepass-wrapped=True fogPatched=False; frame 1280x800, grid 640x400
+  state 4_gtao_exclude_plus_fog    bg_reef=True gtao=True prepass-wrapped=True fogPatched=True; frame 1280x800, grid 640x400
+  state 5_restore                  bg_reef=True gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+A/A noise floor (two reads of 0_shipped, stride-2 grid): px_gt1=0 px_gt6=0 max_abs=0.00
+whole-frame restore residual (0_shipped vs 5_restore, sheets back, pass on, stock shader, 640x400 grid): px_gt1=0 px_gt6=0 max_abs=0.00 mean_abs=0.0000
+band: left-flank bg_reef seam  x[60,160) y[498,514)  fish_overlap=[parrot]
+  0_shipped                  worst step  6.373 luma (signed -6.373 at y504->y505, median 1.105), rows span 136.15..147.54
+  1_nobg                     worst step  7.310 luma (signed -7.310 at y504->y505, median 1.169), rows span 137.20..149.27
+  2_nogtao                   worst step  6.381 luma (signed -6.381 at y504->y505, median 1.104), rows span 136.15..147.55
+  3_gtao_exclude_planes      worst step  6.373 luma (signed -6.373 at y504->y505, median 1.105), rows span 136.15..147.54
+  4_gtao_exclude_plus_fog    worst step  6.373 luma (signed -6.373 at y504->y505, median 1.104), rows span 136.15..147.55
+  5_restore                  worst step  6.373 luma (signed -6.373 at y504->y505, median 1.105), rows span 136.15..147.54
+  seam check: fogged 6.373 vs reference 6.381, |delta| 0.008 (allowed 1.0)
+band: right-flank bg_reef seam  x[1100,1260) y[498,514)  fish_overlap=NONE
+  0_shipped                  worst step  6.275 luma (signed -6.275 at y505->y506, median 1.259), rows span 122.26..143.32
+  1_nobg                     worst step  4.755 luma (signed -4.755 at y504->y505, median 1.097), rows span 122.26..137.90
+  2_nogtao                   worst step  6.259 luma (signed -6.259 at y505->y506, median 1.204), rows span 122.42..143.33
+  3_gtao_exclude_planes      worst step  6.275 luma (signed -6.275 at y505->y506, median 1.259), rows span 122.26..143.32
+  4_gtao_exclude_plus_fog    worst step  6.258 luma (signed -6.258 at y505->y506, median 1.228), rows span 122.35..143.32
+  5_restore                  worst step  6.275 luma (signed -6.275 at y505->y506, median 1.259), rows span 122.26..143.32
+  seam check: fogged 6.258 vs reference 6.259, |delta| 0.001 (allowed 1.0)
+band: left-flank backdrop seam  x[60,160) y[476,492)  fish_overlap=[parrot]
+  0_shipped                  worst step  2.258 luma (signed -2.258 at y489->y490, median 0.359), rows span 138.37..146.97
+  1_nobg                     worst step  2.172 luma (signed -2.172 at y489->y490, median 0.426), rows span 140.25..148.19
+  2_nogtao                   worst step  2.258 luma (signed -2.258 at y489->y490, median 0.359), rows span 138.37..146.98
+  3_gtao_exclude_planes      worst step  2.258 luma (signed -2.258 at y489->y490, median 0.359), rows span 138.37..146.97
+  4_gtao_exclude_plus_fog    worst step  2.258 luma (signed -2.258 at y489->y490, median 0.359), rows span 138.37..146.98
+  5_restore                  worst step  2.258 luma (signed -2.258 at y489->y490, median 0.359), rows span 138.37..146.97
+  seam check: fogged 2.258 vs reference 2.258, |delta| 0.000 (allowed 1.0)
+band: right-flank backdrop seam  x[1100,1260) y[476,492)  fish_overlap=NONE
+  0_shipped                  worst step  2.316 luma (signed -2.316 at y486->y487, median 0.478), rows span 139.66..145.34
+  1_nobg                     worst step  2.742 luma (signed -2.742 at y486->y487, median 0.660), rows span 133.66..143.62
+  2_nogtao                   worst step  2.275 luma (signed -2.275 at y486->y487, median 0.406), rows span 139.71..145.34
+  3_gtao_exclude_planes      worst step  2.316 luma (signed -2.316 at y486->y487, median 0.478), rows span 139.66..145.34
+  4_gtao_exclude_plus_fog    worst step  2.306 luma (signed -2.306 at y486->y487, median 0.441), rows span 139.69..145.34
+  5_restore                  worst step  2.316 luma (signed -2.316 at y486->y487, median 0.478), rows span 139.66..145.34
+  seam check: fogged 2.306 vs reference 2.275, |delta| 0.031 (allowed 1.0)
+band: left-open far-clip shelf  x[10,120) y[358,378)  fish_overlap=NONE
+  0_shipped                  worst step  0.783 luma (signed -0.783 at y371->y372, median 0.212), rows span 161.76..163.68
+  1_nobg                     worst step  0.149 luma (signed +0.149 at y375->y376, median 0.000), rows span 163.51..163.66
+  2_nogtao                   worst step  0.783 luma (signed -0.783 at y371->y372, median 0.212), rows span 161.76..163.68
+  3_gtao_exclude_planes      worst step  0.783 luma (signed -0.783 at y371->y372, median 0.212), rows span 161.76..163.68
+  4_gtao_exclude_plus_fog    worst step  0.783 luma (signed -0.783 at y371->y372, median 0.212), rows span 161.76..163.68
+  5_restore                  worst step  0.783 luma (signed -0.783 at y371->y372, median 0.212), rows span 161.76..163.68
+  far-clip check: bare exclusion 0.783, fogged 0.783, reference 0.783
+band: right-open far-clip shelf  x[1160,1270) y[358,378)  fish_overlap=NONE
+  0_shipped                  worst step  0.617 luma (signed -0.617 at y358->y359, median 0.063), rows span 161.04..163.19
+  1_nobg                     worst step  0.169 luma (signed +0.169 at y366->y367, median 0.000), rows span 163.51..163.68
+  2_nogtao                   worst step  0.617 luma (signed -0.617 at y358->y359, median 0.063), rows span 161.04..163.19
+  3_gtao_exclude_planes      worst step  0.617 luma (signed -0.617 at y358->y359, median 0.063), rows span 161.04..163.19
+  4_gtao_exclude_plus_fog    worst step  0.617 luma (signed -0.617 at y358->y359, median 0.063), rows span 161.04..163.19
+  5_restore                  worst step  0.617 luma (signed -0.617 at y358->y359, median 0.063), rows span 161.04..163.19
+  far-clip check: bare exclusion 0.617, fogged 0.617, reference 0.617
+band: foreground coral box (AO preservation check)  x[480,740) y[660,795)  fish_overlap=NONE
+  0_shipped                  worst step  3.780 luma (signed +3.780 at y708->y709, median 0.782), rows span 79.54..121.37
+  1_nobg                     worst step  3.780 luma (signed +3.780 at y708->y709, median 0.782), rows span 79.54..121.37
+  2_nogtao                   worst step  3.406 luma (signed +3.406 at y708->y709, median 0.665), rows span 86.99..122.33
+  3_gtao_exclude_planes      worst step  3.780 luma (signed +3.780 at y708->y709, median 0.782), rows span 79.54..121.37
+  4_gtao_exclude_plus_fog    worst step  3.745 luma (signed +3.745 at y708->y709, median 0.783), rows span 80.21..121.47
+  5_restore                  worst step  3.780 luma (signed +3.780 at y708->y709, median 0.782), rows span 79.54..121.37
+foreground coral box vs 0_shipped (row-mean luma):
+  1_nobg                     mean |d|  0.000  max |d|  0.000 luma
+  2_nogtao                   mean |d|  3.407  max |d|  8.082 luma
+  3_gtao_exclude_planes      mean |d|  0.000  max |d|  0.000 luma
+  4_gtao_exclude_plus_fog    mean |d|  0.356  max |d|  0.796 luma
+  5_restore                  mean |d|  0.000  max |d|  0.000 luma
+  fogged state vs GTAO off, same box: mean |d| 3.051  max |d| 7.286 luma (floor for living AO: 1.5)
+
+=== view surface, camera ['0.0', '5.6', '30.0'] ===
+fish boxes (read-only, canvas 1280x800): 18 of 18 fleet fish on screen - yellow x[186,413) y[401,558), yellow x[417,461) y[588,585), yellow x[-131,492) y[164,682), yellow x[-22,694) y[225,867), yellow x[159,609) y[424,803), convict x[489,546) y[656,637), convict x[373,685) y[550,782), achilles x[826,493) y[1030,602), humuhumu x[1111,559) y[1305,653), humuhumu x[936,462) y[1109,546), parrot x[-161,641) y[60,732), parrot x[-75,551) y[159,647), moorish x[62,554) y[238,686), raccoon x[409,441) y[591,591), raccoon x[581,384) y[761,532), ornate x[982,403) y[1127,490), anthias x[1312,531) y[1424,601), anthias x[1327,445) y[1429,508)
+  state 0_shipped                  bg_reef=True gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 1_nobg                     bg_reef=False gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 2_nogtao                   bg_reef=True gtao=False prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+  state 3_gtao_exclude_planes      bg_reef=True gtao=True prepass-wrapped=True fogPatched=False; frame 1280x800, grid 640x400
+  state 4_gtao_exclude_plus_fog    bg_reef=True gtao=True prepass-wrapped=True fogPatched=True; frame 1280x800, grid 640x400
+  state 5_restore                  bg_reef=True gtao=True prepass-wrapped=False fogPatched=False; frame 1280x800, grid 640x400
+A/A noise floor (two reads of 0_shipped, stride-2 grid): px_gt1=0 px_gt6=0 max_abs=0.00
+whole-frame restore residual (0_shipped vs 5_restore, sheets back, pass on, stock shader, 640x400 grid): px_gt1=0 px_gt6=0 max_abs=0.00 mean_abs=0.0000
+band: right-flank bg_reef seam  x[1040,1180) y[606,624)  fish_overlap=[humuhumu]
+  0_shipped                  worst step  8.486 luma (signed -8.486 at y614->y615, median 1.095), rows span 142.43..164.07
+  1_nobg                     worst step  3.285 luma (signed -3.285 at y619->y620, median 1.313), rows span 142.43..158.11
+  2_nogtao                   worst step  8.485 luma (signed -8.485 at y614->y615, median 0.999), rows span 142.98..164.07
+  3_gtao_exclude_planes      worst step  8.486 luma (signed -8.486 at y614->y615, median 1.095), rows span 142.43..164.07
+  4_gtao_exclude_plus_fog    worst step  8.485 luma (signed -8.485 at y614->y615, median 0.999), rows span 142.60..164.07
+  5_restore                  worst step  8.486 luma (signed -8.486 at y614->y615, median 1.095), rows span 142.43..164.07
+  seam check: fogged 8.485 vs reference 8.485, |delta| 0.000 (allowed 1.0)
+band: right-flank backdrop seam  x[1040,1180) y[564,582)  fish_overlap=[humuhumu]
+  0_shipped                  worst step  1.476 luma (signed -1.476 at y570->y571, median 0.820), rows span 132.92..138.70
+  1_nobg                     worst step  2.347 luma (signed -2.347 at y570->y571, median 0.593), rows span 131.56..141.44
+  2_nogtao                   worst step  1.476 luma (signed -1.476 at y570->y571, median 0.820), rows span 132.92..138.70
+  3_gtao_exclude_planes      worst step  1.476 luma (signed -1.476 at y570->y571, median 0.820), rows span 132.92..138.70
+  4_gtao_exclude_plus_fog    worst step  1.476 luma (signed -1.476 at y570->y571, median 0.820), rows span 132.92..138.70
+  5_restore                  worst step  1.476 luma (signed -1.476 at y570->y571, median 0.820), rows span 132.92..138.70
+  seam check: fogged 1.476 vs reference 1.476, |delta| 0.000 (allowed 1.0)
+band: left-open far-clip shelf  x[10,120) y[368,388)  fish_overlap=NONE
+  0_shipped                  worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  1_nobg                     worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  2_nogtao                   worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  3_gtao_exclude_planes      worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  4_gtao_exclude_plus_fog    worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  5_restore                  worst step  0.205 luma (signed +0.205 at y375->y376, median 0.014), rows span 163.51..163.79
+  far-clip check: bare exclusion 0.205, fogged 0.205, reference 0.205
+band: right-open far-clip shelf  x[1160,1270) y[368,388)  fish_overlap=NONE
+  0_shipped                  worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  1_nobg                     worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  2_nogtao                   worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  3_gtao_exclude_planes      worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  4_gtao_exclude_plus_fog    worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  5_restore                  worst step  0.495 luma (signed +0.495 at y379->y380, median 0.017), rows span 163.51..164.13
+  far-clip check: bare exclusion 0.495, fogged 0.495, reference 0.495
+
+fish-masked seam/far-clip bands (a fish in the box can hide or fake a step): wide/left-flank bg_reef seam, wide/left-flank backdrop seam, surface/right-flank bg_reef seam, surface/right-flank backdrop seam
+VERDICT (both views, 6 seam bands + 4 far-clip bands): FAIL: wide/left-open far-clip shelf does not show the shelf under the bare exclusion state either (0.783 luma, reference 0.783) - the band never had the fault, so it proves nothing about the fog; wide/right-open far-clip shelf does not show the shelf under the bare exclusion state either (0.617 luma, reference 0.617) - the band never had the fault, so it proves nothing about the fog; surface/left-open far-clip shelf does not show the shelf under the bare exclusion state either (0.205 luma, reference 0.205) - the band never had the fault, so it proves nothing about the fog; surface/right-open far-clip shelf does not show the shelf under the bare exclusion state either (0.495 luma, reference 0.495) - the band never had the fault, so it proves nothing about the fog
+PAGE LOADS at close: 1 (browser opens with the first load). CLEAN: one load; this run measured a single page, no live reload mid-run
+page events: 1, first: framenavigated: http://192.168.1.49:8091/tools/webgl/index.html
+exit criteria: navs_close==1 True, restore residual px_gt1==0 in every view True, state 4 fog patch applied every time True -> exit 0
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-0_shipped.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-1_nobg.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-2_nogtao.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-3_gtao_exclude_planes.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-4_gtao_exclude_plus_fog.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-wide-5_restore.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-0_shipped.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-1_nobg.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-2_nogtao.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-3_gtao_exclude_planes.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-4_gtao_exclude_plus_fog.png
+shot (written after the browser closed): tools/webgl/shots/GTAO-SEAM-surface-5_restore.png
+record: tools/webgl/pilot/fixtures/gtao_seam_wired_v1.txt
