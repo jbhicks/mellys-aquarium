@@ -441,7 +441,14 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   quoted launch omitted; the child honestly returned REPORT-ONLY and the lane needed a recall to
   close. The numbers that printed were sound (the whole point of the lane); the dead step is the
   defect. Same class as the `grep -c` zero-match note above: quote the output of the command AS
-  BRIEFED, by running it as briefed. Measured doing it (2026-12-08): (13) an
+  BRIEFED, by running it as briefed. Annotated the same night (lane CORP-1): the rule
+  covers a brief's EXPECTED literals, not just its launch commands — a quoted head hash
+  and a quoted `oldString` line both came from memory and both convicted a healthy lane
+  (the real line read `1 = this page is the one that booted`, the tip had moved twice);
+  the honest ATTENTION stop cost a recall. Author briefs against a file the lane cannot
+  move under you (the uncommitted probe-fix file sat right next to this one): re-run
+  `git rev-parse HEAD` and repr-read the edit target at brief-writing time, not commit time.
+  Measured doing it (2026-12-08): (13) an
   artifact PATH promised in a brief is an attestation too — the CH/SCH round's
   brief told the child `--shots DIR` frames would land under `DIR`, but the shot
   server writes them into its own `tools/webgl/shots/` regardless (the arg names
