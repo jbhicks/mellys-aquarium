@@ -70,6 +70,10 @@ QUICK = [
     # and the fusion analysis from rotting silently (live browser probe stays hand-run).
     ("school-lateral-floor", [PY, "tools/webgl/pilot/school_lateral_floor_check.py"], 60),
     ("school-fusion-selftest", [PY, "tools/webgl/pilot/school_overlap_probe.py", "--selftest"], 60),
+    # V-73 (SIGNED option A): fogged-exclusion AO wiring in main.js after addPass(gtao).
+    # Pins depthWrite===false sheet exclusion + distance-fog AO patch, and attests the
+    # measured v2 / shipped-wired fixtures (live browser probe stays hand-run).
+    ("gtao-wire", [PY, "tools/webgl/pilot/gtao_wire_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was
