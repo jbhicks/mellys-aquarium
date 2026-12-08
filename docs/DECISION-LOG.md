@@ -9624,3 +9624,13 @@ V-64..V-71.
   divergence after that goes to the correction-loop cap, not a third tune.
 - **Same round:** V-74 (chromis, gate coverage) published on the hub — see DECISION-LOG GATE-COV-01
   entry above and hub card `gate-cov-card-74`.
+
+- **CONFIRMED the same evening (22:2x):** the re-bake lane replayed the registry grade from the raw
+  negatives — garibaldi `saturation_boost 1.65, dorsal_shade 0.9, dark_ink 0.5`, convict the boost
+  alone — and the predicted divergence did NOT recur: garibaldi cand/ship **1.023**, convict
+  **1.015**, both bakes rc=0, fleet baseline line byte-identical (`gate_rc=0 species_measured=16
+  fleet_med=1.128 fleet_med_green=1.126`). Record `tmp/v6465/tone/rebake_tone_v1.txt`; corrected
+  candidate PNGs `tmp/v6465/rebake/` (sha256 recorded in the lane return). The paint-slice
+  candidates are tone-clean vs their own ships; the V-64/65 cards' "duller bake" objection is now
+  priced on graded bytes, not defaults. No gate moved, nothing promoted; fixture promotion and the
+  card addendum land the round the running suite witness is back.

@@ -276,8 +276,10 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   **brief-lint law** — commands in a brief pre-run by their author, rosters generated not
   remembered, expected literals taken from measured runs. The false SUITE_RED (`python3`
   interpreter line) and the hard-stop roster guess were MY brief's defects, faithfully reported
-  by good children. Suite witness QUEUED behind the re-bake lane by rule (4): the suite's
-  asset-manifest gate reads tracked tables the bake lane temporarily appends.
+  by good children. Suite witness RETURNED GREEN (z13, 22:2x): `check_all: quick mode, 48 stages,
+  python=.venv` -> `check_all: PASS (48 pass, 0 fail, 0 n/a)`, suite_exit=0, tree clean at gate —
+  the first full-suite witness taken AFTER the V-73/V-74 publishes and tonight's law edits
+  (`tmp/suite_witness_20261207b.txt`).
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
