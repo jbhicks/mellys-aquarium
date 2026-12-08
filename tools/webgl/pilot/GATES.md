@@ -465,6 +465,16 @@ to `pilot/fixtures/fish_art10_regime_ledger_v1.txt` — TURN2 head-on ratios
 fact-4 instrument. Live `eye_regime_pair.py` re-run stays hand-run; suite
 wiring of that runner, paint, and promotion remain human-gated.
 
+**REEF-03 scan de-light / no albedo-as-height (measured 2026-11-19;
+durability stage 2026-12-08):** `tuneScanMaterial` in `tools/webgl/coral.js`
+divides out mip-4 low-frequency luma (`textureLod(map, vMapUv, 4.0)`,
+gain clamp 0.45..2.2, `scanDelit` default 1.0) and sets `bumpScale = 0`
+so pigment is not height. Suite stage `scan-delight` pins those shapes
+plus the `main.js` `tuneScanMaterial(m)` call so a silent return to
+`bumpScale > 0` or `scanDelit = 0` (old pow-lift) reddens the suite.
+Live `delit_ab` stays hand-run. Hero-asset / soft-life art batches remain
+separate REEF-03 clauses.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
