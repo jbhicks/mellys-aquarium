@@ -1,34 +1,29 @@
-# reef09_mid_fan_v3.txt — REEF-09 slice-3 mid/far-ring FanCoralSkin cutout
+# reef09_mid_fan_v3.txt — REEF-09 slice-3 mid-distance FanCoralSkin cutout
 #
-# STATUS: WIRING LANDED; LIVE PROBE PENDING (josh-desktop)
-# Place under test: { x: 11.0, z: -11.0, yaw: 0.7, sc: 1.0 }
+# STATUS: MEASURED on josh-desktop (2026-12-08 America/Phoenix)
+# Probe: tmp/v66/reef09_mid_fan_probe.py --tx 11 --tz -11 against live studio :8091
 # Camera: low-sand 0,0.35,26,0,1.4,-8 (same as V-72 / prior slices)
+# Place under test: { x: 11.0, z: -11.0, yaw: 0.7, sc: 1.0 }
 #
 # Slice wiring (tools/webgl/main.js):
 #   cutout: true → /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
-#   scan family: fan_med / FanCoralSkin
-#   prior: reef09_mid_fan_v1.txt PASS [24,-2]; v2 PASS [-20,12]
+#   prior: v1 [24,-2] PASS, v2 [-20,12] PASS
 #
-# Poster map (fan_card_projection_v1.txt): place [11,-11] at 60.7 u /
-# 13.0 tri/px2 class. Next remaining mid-ish full-scan after v1+v2.
-#
-# Method (required before PASS — same as v1/v2):
+# Method (two cold page loads, pageLoads=1 each; prior cutouts left true):
 #   BEFORE: temporarily cutout:false on this place only, reload, census at [11,-11]
-#   AFTER:  cutout:true, reload, census via matching __fanCards / scene-near hit
-#   Probe: tmp/v66/reef09_mid_fan_probe.py --tx 11 --tz -11
-#   Write MEASURED_* below from script stdout only. No invented numbers.
+#           → FanCoralSkin LODs, 44998 tris / 2.8 tri/px2, on_screen=true, dist 39.2
+#   AFTER:  cutout:true restored, reload, census via __fanCards hit d2=0
+#           → fan_far_card_0..3, 8 tris / 0.3 tri/px2, fanCards=3
+# Raw JSON: tmp/v66/reef09_v3_before.json , tmp/v66/reef09_v3_after.json
 #
-# CARD BYTES (offline attest; not a substitute for the measured block):
-#   installed: tmp/v66/fan_far_card.glb
+# CARD BYTES (offline attest):
 #   sha256: f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
-#   bytes: 3841752
-#   offline tris: 8 (fan_card_mat_0..3)
 
-MEASURED_PROBE_RUN=no
-BEFORE_TRIS=
-AFTER_TRIS=
-BEFORE_TRI_PER_PX2=
-AFTER_TRI_PER_PX2=
-PAGE_LOAD_CERTIFICATE=
-TREE_HEAD=
-VERDICT: REFUSED — awaiting josh-desktop density probe; do not claim PASS
+MEASURED_PROBE_RUN=yes
+BEFORE_TRIS=44998
+AFTER_TRIS=8
+BEFORE_TRI_PER_PX2=2.8
+AFTER_TRI_PER_PX2=0.3
+PAGE_LOAD_CERTIFICATE=1
+TREE_HEAD=1ad8870c2fb3bbf901c1522c4bec5973438dbea5
+VERDICT: PASS — mid place [11,-11] cutout live; density 44998→8 tris (2.8→0.3 tri/px2) at low-sand
