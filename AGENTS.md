@@ -431,8 +431,10 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   ones. Brief law: before quoting a probe's literal as the (11) attestation,
   read the literal's origin in the script (grep it) — page-read literals attest
   the tree, source-embedded literals attest the day the script was written.
-  Fix lane queued (read `uTop` from `window.__backdrop.material.uniforms`, never
-  from a tuple): `tmp/ceil-probe-hexfix-brief.md`.
+  Fix LANDED 04:11 (lane CPX1, `993c985`) and ATTESTED 04:25 (lane CEIL-AT, record promoted to
+  `pilot/fixtures/ceil_attest_v1.txt`): the fixed probe's own header printed the page-read
+  `0x8630f0` and the shipped top band at hue 274.8, sat 0.607 — exactly the sweep's prediction —
+  so the retired literal can no longer convict a healthy tree or steer a sweep.
   Measured doing it (2026-12-08, lane CH closed): every literal a brief's readback step greps for
   must be printable by the EXACT command the brief launches, flags included — CH's step 5 asked for
   `SWEEP CONTROL`/`SWEEP CREDIBILITY` lines, but those sections print only under `--sweep`, which the

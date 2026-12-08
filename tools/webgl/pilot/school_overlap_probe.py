@@ -799,6 +799,10 @@ def _measure(a, lines, p, views):
         a.navs_boot = pg.evaluate("() => +sessionStorage.__navs || 0")
         p("      PAGE LOADS at pause: %d (1 = this page is the one that booted; the final line re-reads this)"
           % a.navs_boot)
+        a.corals_at = pg.evaluate("() => (window.__corals || []).length")
+        a.rocks_at = pg.evaluate("() => (window.__rocks || []).length")
+        p("      REEF ARRIVAL at pause: %d corals, %d rocks (rest law wants 52 rocks and 113 corals)"
+          % (a.corals_at, a.rocks_at))
 
         for name, pos, look in views:
             st = pg.evaluate(SETUP, {"pos": pos, "look": look})
