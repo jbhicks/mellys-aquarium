@@ -356,7 +356,7 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the
-  orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
+  orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **MEASURED OUTAGE 2026-12-07 22:11** — the .221 inference endpoint `:8081/v1` answers http_code=000 at 5 s while the host pings, so josh-desktop lanes are unavailable until that server restarts; rule-(5) file/CPU work temporarily rides the idle z13 slot (the re-bake retry re-dispatched on this measurement, not as a third attempt); `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
   Scheduling rules: (1) while a frozen-frame or quiescence-gated probe is live,
   dispatch only children whose current step is file/CPU work; browser-heavy slices
   queue behind it; (2) every dispatched lane records its model id in its `BOARD`

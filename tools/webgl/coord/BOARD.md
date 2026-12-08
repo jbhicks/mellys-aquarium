@@ -241,8 +241,31 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   convict 1.65 with no darkeners (its row; the clean control) — then revert the tracked REPORT.json
   append and re-run the tone probe. Expected line-1 literal from the measured formal baseline:
   `gate_rc=0 species_measured=16 fleet_med=1.128 fleet_med_green=1.126`. If garibaldi cand/ship
-  lands ~1.0, the 1.286 was the missing darkener grade, not the paint. NEXT (after the child
-  returns): `cat tmp/v6465/tone/rebake_tone_v1.txt`.
+  lands ~1.0, the 1.286 was the missing darkener grade, not the paint. INFRA RETRY (22:11): the
+  first dispatch died ETIMEDOUT at the .221 endpoint (host pings, inference answers http_code=000
+  — no bake ran, tree verified clean, no partial outputs); re-dispatched on
+  `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`. **RETURNED + ADJUDICATED (22:2x): the re-bake closes the
+  garibaldi tone question at fix level — garibaldi cand/ship 1.023 (robust 1.415 ship vs 1.447
+  cand), convict 1.015, both bake rc=0, 24 distinct hashes each, line 1 byte-identical
+  (`gate_rc=0 species_measured=16 fleet_med=1.128 fleet_med_green=1.126`), record
+  `tmp/v6465/tone/rebake_tone_v1.txt`. The 1.286 at default grade WAS the missing registry
+  darkener row (0.9 dorsal shade / 0.5 dark ink), not the paint — V-64/65 candidates are now
+  tone-clean vs their own ships. Child's PARTIAL flag was MY mid-lane `AGENTS.md` edit, reported
+  untouched and un-reverted per its brief — correct behavior, logged against the author.**
+  NEXT: registry-graded candidates go to the paint-chain gate (fish_gate sheet stages + contact
+  sheet + legend on the boosted masters) — see the V-64/65 card evidence update, root lane.
+- [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
+  Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
+  all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs
+  (caustic_a/b family, limu_a/b, seagrass, anemone sheets) carry zero exact-filename hits across the
+  9 record docs — BUT `tools/provenance_audit.py` (REL-06, Done 2026-12-01, suite stage
+  `provenance-audit --selftest`) already maps them by asset id: tonight's run audits **169 PNGs +
+  140 LIB-01 assets**, license census Project-AI 91 / CC-BY-4.0 28 / CC-BY-2.0 22 / MIT-Original 14 /
+  CC-BY-4.0+FLMNH-NC-Free 12 / PD 2, `PROVENANCE AUDIT PASS`, rc 0. The 12 are procedural/Project-AI
+  scenery layers whose birth passes carry in git `--follow` (v0.12.0 caustics, v0.8.x plants,
+  0420e40 dapple re-cut). No defect, no new gate — logged so a future round greps THIS row instead
+  of re-deriving the tool. Manifest read: layout-only (draw order, sway, night tints) — provenance
+  was never its job.
 - [x][~A-opencode] **AGENTS FLEET LAWS AMENDED FROM MEASURED UNDER-USE (2026-12-07 ~21:50, A duty).**
   The human asked what the docs should change to use the whole fleet; the answer is this evening's
   ledger (8 lanes: z13 x5, josh-desktop x2 + the queued suite witness; 2 of 7 returned BRIEF-caused
