@@ -102,6 +102,16 @@ The revndk arc stays closed (clean-room only).
   ps matcher convicted the human's long-running desktop kiosk (a Nov-30
   `chromium --app` window) and every writer wave would false-STOP on it
   (measured 2026-12-07, hub card wave).
+- **A number must name its sheet regime** (measured 2026-12-08, hub V-75). The eye law was
+  being adjudicated from a gate snapshot that measured the TURN2 sheets, where the garibaldi
+  pupil disc projects to r=0.8 native px — a subpixel sample whose "near-miss 1.334" sat
+  beside the shipped production sheet's real 13-px-eye reading of 0.95 as if they were the
+  same measurement. Ratios from different sheets (turn2 vs studio12 vs production swim) are
+  different instruments: every quoted verdict names its sheet AND its projected eye radius,
+  and cross-regime comparison is banned without a remeasure. (Same night's twin: the sim
+  proxy x17 whole-body downscale "proved" a paint LAW-MET that the real GLB->cell projection
+  arrived at as +2 luma — proxies are instruments too, and calibrate against the real chain
+  before they price a decision.)
 - **A paused tank is not at rest** (measured 2026-12-06,
   `pilot/fixtures/school_spacing_tv_v6.txt`, certificate CLEAN - the page was
   never reloaded). Eight rest renders of the untouched paused frame stepped
