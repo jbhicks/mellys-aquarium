@@ -157,7 +157,7 @@ def sat(rgb):
     return None if mx == 0 else round((mx - mn) / mx, 3)
 
 
-UTOP = (155, 48, 240)          # uTop as shipped, 0x9b30f0, read from water.js
+UTOP = (155, 48, 240)          # the AUTHORED uniform, 0x9b30f0, sRGB (155,48,240), hue 273.4, sat 0.80
 
 
 def hsl_rgb(h, s, l):
@@ -258,9 +258,14 @@ def main():
         pg.wait_for_timeout(1200)
         state = pg.evaluate(SETUP, cam)
         shipped = state["tone"]
+        shipped_hex = pg.evaluate("() => window.__backdrop.material.uniforms.uTop.value.getHexString()")
         p("ceiling hue probe - camera %s, renderer toneMapping %s (read from the page), exposure %s"
           % (state["pos"], shipped, state["exposure"]))
-        p("uTop as shipped in water.js: 0x9b30f0 = sRGB %s, hue %s, sat %s" % (list(UTOP), hue(UTOP), sat(UTOP)))
+        p("uTop read from the PAGE: 0x%s = sRGB %s, hue %s, sat %s | AUTHORED uniform 0x9b30f0 = sRGB %s, "
+          "hue %s, sat %s (pre-compensated per V-70 A)" % (shipped_hex,
+          [int(shipped_hex[i:i + 2], 16) for i in (0, 2, 4)], hue(tuple(
+          int(shipped_hex[i:i + 2], 16) for i in (0, 2, 4))), sat(tuple(
+          int(shipped_hex[i:i + 2], 16) for i in (0, 2, 4))), list(UTOP), hue(UTOP), sat(UTOP)))
         p("frame %dx%d, ceiling split into %d height bands of %d rows" % (SIZE[0], SIZE[1], N_BANDS, CEIL_ROWS // N_BANDS))
         p("")
         reads = {}
@@ -284,7 +289,7 @@ def main():
             p("uTop SWEEP (live in the page; the shipped uniform is restored after, and the file is never touched)")
             p("  tone mapping restored to %s first; reference top band %s"
               % (shipped, [round(x, 1) for x in ref["bands"][0]["ceiling"]]))
-            orig = pg.evaluate(SET_UTOP, 0x9b30f0)["hex"]
+            orig = pg.evaluate(SET_UTOP, int(shipped_hex, 16))["hex"]
             iden = pg.evaluate(READ, {"rows": CEIL_ROWS, "bands": N_BANDS})
             idd = [round(abs(x - y), 2) for x, y in zip(iden["bands"][0]["ceiling"], ref["bands"][0]["ceiling"])]
             sweep_ok = max(idd) < 0.5
