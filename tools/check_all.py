@@ -74,6 +74,11 @@ QUICK = [
     # Pins depthWrite===false sheet exclusion + distance-fog AO patch, and attests the
     # measured v2 / shipped-wired fixtures (live browser probe stays hand-run).
     ("gtao-wire", [PY, "tools/webgl/pilot/gtao_wire_check.py"], 60),
+    # V-68 (SIGNED option A): far reef sheet widened 120 -> 140 so its side edge leaves
+    # the frame. Pins water.js bg_reef width=140 (120 is the silent edge-in-frame
+    # regression) and attests the measured width-tolerance + camera-sweep fixtures
+    # (live plane_edge_trace stays hand-run).
+    ("far-reef-width", [PY, "tools/webgl/pilot/far_reef_width_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was

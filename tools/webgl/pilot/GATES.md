@@ -385,6 +385,17 @@ PASS / coral AO 3.422) plus `gtao_seam_shipped_wired_v1.txt` (cert CLEAN;
 wired-page "band never had the fault" is expected). Live browser re-probe
 stays hand-run.
 
+**V-68 far reef sheet width (SIGNED option A 2026-12-07; durability stage
+2026-12-08):** `tools/webgl/water.js` builds the distant layer as
+`bgLayer('/images/scenery/bg_reef.png', 140, …)` — not the pre-fix `120`
+that left a side edge 50 px inside `corner-left`. Suite stage `far-reef-width`
+pins width `140`, refuses a live `mid_reef` layer, and attests
+`line_audit_width_tolerance_v1.txt` (120 faults / 140 clears) plus
+`line_audit_camera_sweep_v1.txt` (140 / 8 views / 0 edges). Live
+`plane_edge_trace` stays hand-run. Note: `far_sheet_facts_v1.txt` still quotes
+the pre-widen `120` and carries a provenance banner — do not treat it as the
+live pin.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
