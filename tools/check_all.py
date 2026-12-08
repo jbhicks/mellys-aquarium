@@ -94,6 +94,10 @@ QUICK = [
     # uMid/uLow and main.js background/FogExp2 together so a silent split
     # cannot reintroduce a horizon seam without reddening the suite.
     ("fog-horizon", [PY, "tools/webgl/pilot/fog_horizon_check.py"], 60),
+    # VERIFY-09 (SIGNED 2026-11-24): warm sand albedo 0xf7ddbe (delta 2).
+    # Pins water.js sandMat MeshStandardMaterial color so a silent return to
+    # pre-fix 0x74b3b0 cannot undo the signed tint without reddening the suite.
+    ("sand-color", [PY, "tools/webgl/pilot/sand_color_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -

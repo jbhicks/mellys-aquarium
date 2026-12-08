@@ -424,7 +424,14 @@ it as the live pin.
 `tools/webgl/main.js` `scene.background` / `FogExp2(0x6e98ad, 0.010)`
 together so any silent split reddens the suite. Live palette / horizon
 re-probe stays hand-run (prior palette-ab2 / PALETTE-POST witnesses
-stand). Sibling VERIFY-09 deltas (sand `0xf7ddbe`, shaft amp `0.108`,
+stand).
+
+**VERIFY-09 sand albedo (SIGNED 2026-11-24; durability stage
+2026-12-08):** palette delta 2 moved `sandMat` albedo to `0xf7ddbe`
+(warm pale sand; pre-fix `0x74b3b0`). Suite stage `sand-color` pins
+`tools/webgl/water.js` `sandMat` `MeshStandardMaterial` `color: 0xf7ddbe`
+so a silent return to teal reddens the suite. Live sand / palette
+re-probe stays hand-run. Sibling VERIFY-09 deltas (shaft amp `0.108`,
 lattice-v2) are separate pin classes.
 
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
