@@ -323,11 +323,20 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   contends with frozen-frame probes no matter which model slot it wears. Census as
   measured 2026-12-07: root `strixite/qwen3.8-flash-next` (.49, 256k, vision —
   review/verdicts stay here); child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M` on the ONE
-  machine and GPU **z13-omarchy** (.196). The `lemonade/Qwen3.8-27B-GGUF` row is
-  DELETED (human word 2026-12-07: "we should have deleted the qwen 3.8 model") — the
-  .196 server no longer answers it (two empty probes while Qwen4-35B on the same
-  server responded) and a child dispatched there died with "Model unavailable";
-  provider block and key removed from `~/.config/opencode/`. FULL model ids are
+  machine and GPU **z13-omarchy** (.196). The OpenCode provider row
+  `lemonade/Qwen3.8-27B-GGUF` is REMOVED (human word 2026-12-07; a child dispatched
+  there died with "Model unavailable"; block and key out of `~/.config/opencode/`).
+  Annotated 2026-12-07: **the model is NOT gone from the z13 machine** — the earlier
+  "server no longer answers it" was two empty probes at the wrong route. Measured at
+  the right one (Lemonade serves everything under `/api/v1`): `GET :13305/api/v1/models`
+  still lists `Qwen3.8-27B-GGUF` `downloaded: true`, HF-cache `present: true`, while
+  `/api/v1/health` shows **Qwen4-35B is the loaded model**. The fleet sidebar enumerates
+  the server's *catalog*, so Qwen 3.8 will keep appearing under omarchy until it is
+  deleted ON z13 (`lemonade-server delete Qwen3.8-27B-GGUF` or the app's delete, which
+  also clears the HF cache copy — deleting a file under `~/models` would not, the
+  checkpoint lives in Lemonade's own cache). SSH :22 to .196 times out from .49, so
+  that delete is a hands-on-machine (or human) action. Probe law: an empty
+  Lemonade response at a guessed route is not absence — check `/api/v1/...` first. FULL model ids are
   required — shortened forms are not dispatch-usable (measured by dispatch error);
   `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
