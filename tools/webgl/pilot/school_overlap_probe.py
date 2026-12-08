@@ -692,6 +692,9 @@ def main():
     ap.add_argument("--heal-reads", type=int, default=8, metavar="N",
                     help="extra single renders to take when a difference survives un-hiding, to see whether it heals "
                          "(0 turns the test off)")
+    ap.add_argument("--await-arrival", type=int, default=0, metavar="SECONDS",
+                    help="after pausing, re-read the reef counts every 20 s up to SECONDS and print each read "
+                         "(0 measures immediately - the prior behaviour)")
     ap.add_argument("--plateau-s", type=int, default=75, metavar="N",
                     help="unchanged count this long ends the wait even if the tank never filled, and marks the fault")
     ap.add_argument("--spread", default=None, metavar="SPECIES",
@@ -803,6 +806,17 @@ def _measure(a, lines, p, views):
         a.rocks_at = pg.evaluate("() => (window.__rocks || []).length")
         p("      REEF ARRIVAL at pause: %d corals, %d rocks (rest law wants 52 rocks and 113 corals)"
           % (a.corals_at, a.rocks_at))
+        if a.await_arrival:
+            waited = 0
+            while waited < a.await_arrival:
+                pg.wait_for_timeout(20000)
+                waited += 20
+                counts = pg.evaluate("() => [(window.__corals || []).length, (window.__rocks || []).length]")
+                p("      ARRIVAL WAIT +%ds: %d corals, %d rocks" % (waited, counts[0], counts[1]))
+                if counts[0] >= 113 and counts[1] >= 52:
+                    p("      ARRIVED: the tank is at the arrival count the rest law names (2026-12-07)"
+                      " - rest reads taken from here on measure a settled scene")
+                    break
 
         for name, pos, look in views:
             st = pg.evaluate(SETUP, {"pos": pos, "look": look})
