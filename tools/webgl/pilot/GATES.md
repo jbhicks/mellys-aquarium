@@ -440,8 +440,14 @@ amplitude `0.108` (superseding the 11-20 `0.045` close) and lattice-v2
 `shaft-lattice` pins those four source facts in `tools/webgl/water.js`
 so a silent return to `0.045` or a 3-column lattice reddens the suite.
 Live shaft / palette re-probe stays hand-run (prior palette-ab2 /
-PALETTE-POST / AB3 witnesses stand). Bank ±0.55 rad remains a separate
-pin class.
+PALETTE-POST / AB3 witnesses stand).
+
+**VERIFY-18 bank cap ±0.55 rad (SIGNED 2026-11-26; durability stage
+2026-12-08):** keep ±31° bank (drop ±16°). Suite stage `bank-cap` pins
+`tools/webgl/fish.js` `bankT = clamp(-f.turnRate * (0.18 + 0.10 * speed),
+-0.55, 0.55)` so a silent return to ±0.28 (~±16°) reddens the suite.
+Live pitch/bank witness stays hand-run; fleet ±31° bank ART filming /
+promotion remains human-gated (FISH-MOVE-02).
 
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 

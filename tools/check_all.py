@@ -103,6 +103,11 @@ QUICK = [
     # silent return to 0.045 / 3 columns cannot undo the signed god-ray
     # deltas without reddening the suite.
     ("shaft-lattice", [PY, "tools/webgl/pilot/shaft_lattice_check.py"], 60),
+    # VERIFY-18 (SIGNED 2026-11-26): keep ±31° bank (drop ±16°). Pins fish.js
+    # bankT = clamp(..., -0.55, 0.55) on the v·omega gain so a silent return
+    # to ±0.28 (~±16°) cannot undo the signed cap without reddening the suite.
+    # Fleet ±31° bank ART filming stays human-gated; this is the runtime clamp.
+    ("bank-cap", [PY, "tools/webgl/pilot/bank_cap_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -

@@ -16,8 +16,8 @@ This stage keeps the SHIPPED SOURCE:
   * tools/webgl/water.js — falloff (0.9 - 0.13 * fi)
 
 Live browser shaft / palette re-probe stays hand-run (prior palette-ab2 /
-PALETTE-POST / AB3 witnesses stand). Bank ±0.55 rad remains a separate
-pin class.
+PALETTE-POST / AB3 witnesses stand). Bank ±0.55 rad is pinned by
+`bank_cap_check.py` (suite stage `bank-cap`).
 
 Usage:
   python tools/webgl/pilot/shaft_lattice_check.py
