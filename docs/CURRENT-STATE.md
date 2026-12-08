@@ -38,8 +38,9 @@ the tail is a sight-line pair in a small school, not a clumped tank; V-72's card
 range and a sixth visit (lane SCH-15C, with frames and the new `REEF ARRIVAL` attestation) is queued.
 
 **Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C), `ec10186` (WIT-1208D), `d2ed9ee`
-(WIT-1208E) and `48af58c` (WIT-1208F — the first lane to queue *itself* behind a live browser
-probe via its in-lane gate, 3 BUSY polls, nothing killed).
+(WIT-1208E), `48af58c` (WIT-1208F) and `dfe984c` (WIT-1208G — covering the hub-card and
+probe-edit waves; F was the first lane to queue *itself* behind a live browser probe via its
+in-lane gate, 3 BUSY polls, nothing killed — the pattern is now routine).
 
 **Roku**: device `.158` has been DOWN since ~20:58 on 2026-12-07 (DEVICE_DOWN again 03:37);
 the detached rearm watch is live and will re-arm the soak itself, max 36 h.
