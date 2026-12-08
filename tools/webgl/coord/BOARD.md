@@ -266,7 +266,25 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   the amended card promises — git history says `images/fish/garibaldi_damselfish_r.png` last changed
   in `8bb0c8e` (7 graded v2 FILMS) + `c9a4a85` (SKIN-01 batch 2), which COLLIDES with the manifest
   route the card cites (flat-render-2d); resolving which record is stale decides where V-64's signed
-  paint actually goes.
+  paint actually goes. **ANSWERED 22:54 (A duty):** audit deterministic x2 (`pilot/fixtures/v64_route_audit_v1.txt`):
+  current sheet = EXACT even-cell decimation of the c9a4a85 sheet 12/12; every cell differs from
+  8bb0c8e (0/24). The shipped fish IS the skin-route child; the manifest's flat-render label describes
+  the ancestor. Card amended with the answer (served-proven x3, commit `510e82f`).
+- [~A-opencode] **V-64 SKIN PAINT LANED: ring painted to the GLB texture, film candidate IN FLIGHT
+  (child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, 23:22).** The signed answers converge on one file
+  (the route audit's "one lane, one paint"). Measured chain: skin-eye probe (`tmp/v6465/skin_eye_probe.py`,
+  root-authored, imports the gate's own disc_score/arc_fraction) finds the pupil at (1775,587) r=40
+  on `garibaldi_damselfish_v2_skin.png`, ring 0.98-1.01x head — pale AT SOURCE (the pale-eye finding
+  at texture scale; convict probe P2 returned on `josh-desktop/qwen4-35b-a3b-compact`, 23:12, same
+  class: pupil 30.6 core, ring 0.97x). Paint tool `tmp/v6465/paint_skin_ring.py` (root): Chebyshev
+  box annulus = the gate's OWN measured geometry — circular paint CANNOT meet the law at sheet scale
+  (sim: circ 1.29 vs cheb 1.40, `tmp/v6465/paint_sim_sheet_v1.txt`); ratio 1.68 lands ring_head 1.38
+  LAW-MET, pupil core preserved 84.7. Swap: `glb_replace_image.py --out tmp/...` VERIFIED (only the
+  two legal byteLength diffs; embedded PNG == painted). Candidate films through a root-built SANDBOX
+  (`tmp/v6465/filmsb`, S2b precedent pattern: serve :8093 + shot server :8087 — 8083 measured BUSY
+  by llama-server — candidate GLB served at the production URL path, sha 448347a5 curl-verified).
+  Brief `tmp/v6465-p3-brief.md` quotes every step pre-run. NEXT (after return): root eye pass on
+  the candidate contact + probe adjudication vs ship (159-class parity), then fish_gate sheet stages.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

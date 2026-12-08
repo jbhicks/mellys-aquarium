@@ -97,7 +97,11 @@ The revndk arc stays closed (clean-room only).
   differ. Frozen-frame probes write in-flight evidence to unwatched `tmp/`,
   publish to the fixture only after the browser closes, print a **page-load
   certificate** (sessionStorage counter; 1 = clean), and touch nothing under
-  the watched tree while measuring.
+  the watched tree while measuring. The "is a page live" gate must match the
+  **studio URLs/ports**, never a bare `chrom` process name: the publish-wave
+  ps matcher convicted the human's long-running desktop kiosk (a Nov-30
+  `chromium --app` window) and every writer wave would false-STOP on it
+  (measured 2026-12-07, hub card wave).
 - **A paused tank is not at rest** (measured 2026-12-06,
   `pilot/fixtures/school_spacing_tv_v6.txt`, certificate CLEAN - the page was
   never reloaded). Eight rest renders of the untouched paused frame stepped
@@ -304,7 +308,7 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   decisions pre-solved, exact strings and paths quoted, a named return format, and no
   "or/pick/consider/decide" left in the brief. Two materially different failures means
   stop and report, not a third attempt. Full table: `~/opencode-plugins/AGENTS.md`.
-- **Brief-lint law (measured 2026-12-07 evening):** the decomposition contract lives in
+- **Brief-lint law (measured 2026-12-07 evening; extended same night):** the decomposition contract lives in
   the brief's own bytes — every command quoted in a brief must have been run by its
   author first (or read back from the script it cites), every roster generated rather
   than remembered, and every expected literal taken from a measured run. Two of seven
@@ -312,7 +316,17 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   line naming `python3` (no PIL → a false SUITE_RED) and a fleet roster assumed from
   memory (→ an honest hard-stop) — and the children reported both faithfully. A failed
   lane whose fault is a brief line is a fault against the author, not evidence against
-  the fleet model, and must be re-briefed, not re-dispatched unchanged.
+  the fleet model, and must be re-briefed, not re-dispatched unchanged. Three further
+  measured obligations: (1) every interpreter named must be proven to import what that
+  step imports (measured: system `python3` has no PIL but does have playwright — the
+  film runners and the probes name different interpreters for this reason); (2) every
+  port a lane binds must be measured free by the author at brief time, never assumed —
+  a sandbox shot server briefly aimed at :8083 because nobody checked `ss -tln`, and
+  :8083 belongs to llama-server; (3) endpoint liveness is read in the endpoint's own
+  language: an auth'd inference endpoint answering 401/403 fast is HEALTHY (the server
+  is up and demanding the key OpenCode holds), while timeout/000 is down — the census
+  re-probe of 23:06 returned exactly this and a probe that files 401 as an outage
+  would ground a working child slot.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
@@ -356,7 +370,7 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the
-  orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **MEASURED OUTAGE 2026-12-07 22:11** — the .221 inference endpoint `:8081/v1` answers http_code=000 at 5 s while the host pings, so josh-desktop lanes are unavailable until that server restarts; rule-(5) file/CPU work temporarily rides the idle z13 slot (the re-bake retry re-dispatched on this measurement, not as a third attempt); `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
+  orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **OUTAGE 2026-12-07 22:11 (http_code=000 at 5 s while the host pinged) ENDED 23:06** — human restarted the .221 server; `:8081/v1/models` now answers http_code=401 "missing or wrong API key" in 1 ms, i.e. the server is live and demanding auth (OpenCode supplies the key; a raw curl gets 401, which is the healthy signal for an auth'd endpoint). josh-desktop lanes are dispatch-usable again; `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
   Scheduling rules: (1) while a frozen-frame or quiescence-gated probe is live,
   dispatch only children whose current step is file/CPU work; browser-heavy slices
   queue behind it; (2) every dispatched lane records its model id in its `BOARD`
