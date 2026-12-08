@@ -392,6 +392,16 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   (`frame_line_audit.py:570` swaps them), and merging interleaves the roll-up line
   back into the array bytes: my own parse died mid-JSON at char 122,923, and the
   fix was to capture the streams apart, never to touch the instrument.
+  Measured doing it (2026-12-08): (11) a browser-probe brief against freshly
+  landed bytes must quote ONE literal only the new bytes can produce — a changed
+  constant the page itself reports back — and name the stale-tree outcome as a
+  detectable ATTENTION. The serial verification chain's ceiling stage read the
+  PRE-signing uniform (its header printed `0x9b30f0` against an expected
+  `0x8630f0`), then crashed on a navigation that buried the fact; its table sat
+  in the log looking like a re-witness of the signed value all night. Lane CH
+  now carries that attestation ("if the header still says 0x9b30f0, ATTENTION,
+  do not proceed"). Same face of the same law as (8): name the bytes you
+  measured, and make a wrong tree impossible to mistake for a verdict.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
