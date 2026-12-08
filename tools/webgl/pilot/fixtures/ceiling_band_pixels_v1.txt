@@ -1,0 +1,40 @@
+# ceiling_band_pixels_v1.txt - the ceiling band of frozen frames, read as pixels (no page)
+
+Recorded 2026-12-08 by `pilot/ceiling_band_pil.py` (mean RGB -> HSV over rows 0-49, stride-4 (published from tmp/v70/ this round; provenance: first run 03:22 root-side, control half lane CEIL-B1)
+column sampling, PIL on the shipped PNG; lane CEIL-B1 ran the WIT-B half, head ec10186).
+Instrument regime: the FROZEN FRAME after tone mapping and PNG encode - NOT the live-page read
+of `pilot/ceiling_hue_probe.py`. Numbers from the two arms corroborate; they are never merged
+(the sheet-regime law, 2026-12-08).
+
+NEW REGIME - WIT-A frames, shot 01:32-01:41 on the signed bytes (uTop 0x8630f0 since 2abf262,
+fleet 4a51e71da44b, 18 fish):
+
+    WIT-A-wide        rows 0-49 mean RGB 170.3  91.8 226.5  hue 275.0  sat 0.595  luma 118.2
+    WIT-A-low-sand    rows 0-49 mean RGB 170.4  92.0 226.5  hue 275.0  sat 0.594  luma 118.4
+    WIT-A-corner-left rows 0-49 mean RGB 169.1  89.4 226.1  hue 275.0  sat 0.605  luma 116.2
+    WIT-A-surface     rows 0-49 mean RGB 170.2  91.5 226.5  hue 275.0  sat 0.596  luma 118.0
+    WIT-A-reef-wall   rows 0-49 mean RGB 167.5  96.4 225.1  hue 273.2  sat 0.571  luma 120.8
+    WIT-A-tv-16x9     rows 0-49 mean RGB 170.1  91.3 226.4  hue 275.0  sat 0.597  luma 117.8
+
+OLD REGIME - WIT-B frames, shot 2026-12-05 15:02-15:06 under uTop 0x9b30f0:
+
+    WIT-B-wide        rows 0-49 mean RGB 188.5  93.7 226.5  hue 282.8  sat 0.586  luma 123.5
+    WIT-B-low-sand    rows 0-49 mean RGB 190.5 102.9 212.0  hue 288.2  sat 0.514  luma 129.4
+    WIT-B-corner-left rows 0-49 mean RGB 187.5  91.4 226.1  hue 282.8  sat 0.596  luma 121.6
+    WIT-B-surface     rows 0-49 mean RGB 188.4  93.4 226.5  hue 282.8  sat 0.588  luma 123.2
+    WIT-B-reef-wall   rows 0-49 mean RGB 185.4  98.1 225.1  hue 281.2  sat 0.564  luma 125.9
+    WIT-B-tv-16x9     rows 0-49 mean RGB 188.4  93.2 226.4  hue 282.9  sat 0.588  luma 123.1
+
+CALIBRATION: the pixel arm reproduces the live-page arm's old-regime number on the backdrop-
+facing cameras exactly - 282.8 against the `pilot/fixtures/ceiling_hue_v1.txt` shipped reading
+of 282.8 - and lands the signed regime at 275.0 against the sweep's predicted 274.8 for
+0x8630f0, 1.6 degrees from the authored 273.4 where the old uniform sat 9.4 degrees over it.
+Outliers are content, named: WIT-B-low-sand 288.2 looks up through more gradient column and
+sand bounce; the WIT-A reef-wall 273.2 carries the wall's lit top edge (11 in-band steps, all
+x 1174..1278, triaged 03:16).
+
+VERDICT SUPPORTED, INSTRUMENT NOT REPLACED: V-70 A ("pre-compensate so the shipped frame lands
+on violet") now has a frozen-frame pixel witness on the shipped bytes. The formal re-witness
+stays with the live-page probe (chain 1/4 ran PRE-signing bytes and crashed on navigation; its
+274.8 was taken with 0x9b30f0 in the header and is NOT quotable for the new regime) - lane CH
+pre-staged at `tmp/ch-ceil-brief.md`, to run when the suite witness frees the browser.

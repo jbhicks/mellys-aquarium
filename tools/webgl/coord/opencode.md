@@ -1507,3 +1507,13 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   re-verify (unblocked since the wiring lane, B2); then suite witness WIT-1208D on the post-census tips.
 - blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (rearm watch live,
   DEVICE_DOWN at 03:05).
+- 2026-12-08 03:3x (A-opencode, night shift addendum 6): CEIL-B1 control CALIBRATED the pixel arm —
+  old-regime WIT-B frames read hue 282.8 on backdrop cameras, bit-matching the live-page fixture's
+  282.8, while signed-regime WIT-A reads 275.0 vs the sweep's predicted 274.8. Pixel arm published as
+  `pilot/ceiling_band_pil.py` + `pilot/fixtures/ceiling_band_pixels_v1.txt` (ran from the tracked path,
+  275.0 reproduced). Suite witness WIT-1208D GREEN 48/48 on ec10186 (detached, 2 polls). Laws (9)
+  grep-c semantics + (10) stream-split capture committed in this wave.
+- next: lane CH live-page ceiling re-witness on signed bytes (detached, josh-desktop) DISPATCHING now;
+  then a fresh school-overlap fusion visit on current bytes; then WIT-1208E witness of this publish wave.
+- blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (DEVICE_DOWN again 03:29,
+  rearm watch live).

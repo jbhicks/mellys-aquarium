@@ -383,7 +383,15 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   pattern of 2026-12-07), then repeat a short `sleep N; tail` poll until the
   terminal literal appears, and the poll ceiling must be stated. Brief every
   child step under the layer's own limit; the probe outlives the command that
-  started it.
+  started it. And a quoted `grep -c` must carry its zero-match semantics: no
+  matches prints `0` and exits 1 (measured 2026-12-08, lane WIT-A-L2 — the
+  child had to reason its way out of an rc-1 that was the success case). Measured
+  doing it (2026-12-08): (10) a brief must not merge a probe's streams with `2>&1`
+  when the step's NEXT command parses that file as JSON — probes that print both a
+  human report and `--json` separate them deliberately onto stdout/stderr
+  (`frame_line_audit.py:570` swaps them), and merging interleaves the roll-up line
+  back into the array bytes: my own parse died mid-JSON at char 122,923, and the
+  fix was to capture the streams apart, never to touch the instrument.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched

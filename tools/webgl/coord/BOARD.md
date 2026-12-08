@@ -1608,6 +1608,14 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   (`tmp/v70/reefwall_ceiling_band_v1.png`): reads as coral and motes, not as a line. No card, no VERIFY. Lane
   WIT-A-L1 died first at the child tool layer's ~120 s foreground kill (brief defect - brief-lint law (9) now in
   AGENTS.md); L2's detached sequence completed within one poll of launch.
+  OLD-REGIME CONTROL LANDS THE CALIBRATION (lane CEIL-B1, josh-desktop, 03:2x, head ec10186): the pixel arm run on the
+  Dec-5 WIT-B frames (old `uTop 0x9b30f0`) reproduces the live-page probe's shipped reading exactly on the backdrop-
+  facing cameras - hue 282.8 against `ceiling_hue_v1.txt`'s 282.8 - where the signed regime reads 275.0 against the
+  sweep's predicted 274.8 (1.6 deg from the authored 273.4 where the old hex sat 9.4 over). Two independent
+  instruments agree at both ends of the V-70 A change; record `pilot/fixtures/ceiling_band_pixels_v1.txt`. The chain's
+  stage-1 live-page table is NOT quotable for the new regime (ran pre-signing, crashed on navigation) - live-page
+  re-witness dispatches as lane CH (`tmp/ch-ceil-brief.md`). Suite witness **WIT-1208D GREEN 48/48 on `ec10186`**
+  (detached per law (9), 2 polls, `tmp/suite_witness_20261208d.txt`) - covers the census publish and the law waves.
 
 - [x][~A-opencode] **V-64'S SHAPE FIGURE WAS THE WRONG TEST: IT MEASURED BULK, NOT OVERLAP (hub V-64)**
   The number auditor reported V-64 `N/A` - three images cited, no text record - and a dead instrument is not a pass, so the
