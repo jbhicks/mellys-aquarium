@@ -375,6 +375,16 @@ Suite stage `school-fusion-selftest` runs `school_overlap_probe.py --selftest`
 (planted fusion/noise/shadow controls; no browser). The live browser fusion
 probe stays hand-run — browser visits already re-measured the behaviour.
 
+**V-73 GTAO fogged exclusion (SIGNED option A 2026-12-08; durability stage
+same day):** after `composer.addPass(gtao)` in `tools/webgl/main.js`, the
+studio wraps `_overrideVisibility` to hide `depthWrite === false` sheets from
+the AO depth prepass and patches `gtao.gtaoMaterial.fragmentShader` with the
+`0.010 * length(viewPos)` distance fade. Suite stage `gtao-wire` pins those
+literals and attests `pilot/fixtures/gtao_horizon_seam_v2.txt` (candidate
+PASS / coral AO 3.422) plus `gtao_seam_shipped_wired_v1.txt` (cert CLEAN;
+wired-page "band never had the fault" is expected). Live browser re-probe
+stays hand-run.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
