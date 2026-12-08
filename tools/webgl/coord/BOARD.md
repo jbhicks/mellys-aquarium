@@ -254,6 +254,19 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   untouched and un-reverted per its brief — correct behavior, logged against the author.**
   NEXT: registry-graded candidates go to the paint-chain gate (fish_gate sheet stages + contact
   sheet + legend on the boosted masters) — see the V-64/65 card evidence update, root lane.
+- [x][~A-opencode] **V-64/65 CARDS AMENDED WITH THE GRADED RE-BAKE, SERVED-PROVEN (2026-12-07 ~22:4x, A duty).**
+  Hub law followed: dated MEASURED UPDATE sections go into the CURATED CARD BODIES (`tools/review_page.py`,
+  `ring-or-route-64` + `pale-four-not-cutout-bakes-65`); `--check` PASS (101 cards, prose-guard 0 uncovered);
+  regen clean; proof = SERVED index fetched to file, new phrases FOUND x4, evidence URLs 200 x2
+  (`shots/V6465/{garibaldi,convict}_rebake_contact.png` — root eye pass: ring lands every frame, colour
+  reads like the ship, nothing else moved). Honest limits kept ON the cards: the candidate is still the
+  CUTOUT fish for V-64 (route fault stands), and V-65's GLB-skin verdict is untouched by a cutout bake.
+  Probe-gate lesson: the publish-wave `[c]hrom` ps matcher convicts the human's Nov-30 kiosk window
+  (chromium --app localhost:8765) — gate on studio ports/URLs, not bare "chrom". NEXT: the route audit
+  the amended card promises — git history says `images/fish/garibaldi_damselfish_r.png` last changed
+  in `8bb0c8e` (7 graded v2 FILMS) + `c9a4a85` (SKIN-01 batch 2), which COLLIDES with the manifest
+  route the card cites (flat-render-2d); resolving which record is stale decides where V-64's signed
+  paint actually goes.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs
