@@ -1517,3 +1517,27 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   then a fresh school-overlap fusion visit on current bytes; then WIT-1208E witness of this publish wave.
 - blocked_by: unchanged — V-75/V-73 words, VERIFY queue, ROKU-03 device DOWN (DEVICE_DOWN again 03:29,
   rearm watch live).
+- 2026-12-08 04:5x (A-opencode, night shift addendum 7): CEIL-AT CLOSED THE CEILING ARC on the fixed
+  instrument — page-read header literal `0x8630f0`, shipped top band hue 274.8 sat 0.607, exactly the
+  sweep's prediction; four independent instruments now agree (lane CPX1 landed the page-read fix
+  `993c985`, law-(11) misfire source gone). SCH-15A third fusion visit on SHIPPED bytes: 43.5 %
+  cert-CLEAN, eye confirms one touching bottom-right pair. SCH-15B then took two repeat visits,
+  self-gated behind the ceiling lane (3 BUSY polls): tv-16x9 yellow school read **18.5 %** (layout
+  30da5dfcc43a, six fish, one share) and **39.2 %** (layout dec2c78fd1ea, four fish, two share) — both
+  cert-CLEAN, 3D floor held at medians 1.03/1.13 spec BL. Five shipped-byte readings span 18.5-43.5 %:
+  a per-visit distribution, not a regression; high tail is small-school pair-touches (4-5 judged fish
+  make one touching outline count large against few pixels). No regression opened; V-72 card body updated
+  with "THE HONEST RANGE" (served bytes grep-verified), frames of the 43.5 % layout promoted onto the
+  card's evidence, records promoted to `pilot/fixtures/school_fusion_v15_{1,2,3}.txt`. Visit A's rest
+  control printed all-zero through 8 reads — the first cert-CLEAN fusion visit that did not step.
+  Witnesses: WIT-1208E GREEN 48/48 on d2ed9ee, WIT-1208F GREEN on 48af58c — both rode the in-lane
+  queue pattern (first suite runs gated behind a live browser lane, nothing killed). z13 row RECLAIMED:
+  micro-probe ZR3 ran end-to-end at 04:37 after the 04:30 `ready` health — refusals were transient
+  provider-layer faults; AGENTS census rule (0) annotated. SHOTS-DRY (read-only): 2,888 plain frames
+  / **168 MiB** deletable under the post-witness rule — small payoff, so the prune stays report-only with
+  lists kept in tmp/. Device .158 still DOWN at 04:45; rearm watch live.
+- next: suite witness WIT-1208G on the fixture/card waves (gated); fusion-panel rebuild from the v15
+  records as the card's distribution picture; then the standing wait is the human word on
+  V-72/V-73/V-74/V-75.
+- blocked_by: V-75/V-73 words (paint family, GTAO wiring), ROKU-03 device DOWN since ~20:58 — rearm
+  watch live, DEVICE_DOWN 04:45.

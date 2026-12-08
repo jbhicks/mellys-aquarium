@@ -1,0 +1,41 @@
+ceiling hue probe - camera [-0.0, 2.6, 48], renderer toneMapping 4 (read from the page), exposure 1.05
+uTop read from the PAGE: 0x8630f0 = sRGB [134, 48, 240], hue 266.9, sat 0.8 | AUTHORED uniform 0x9b30f0 = sRGB [155, 48, 240], hue 273.4, sat 0.8 (pre-compensated per V-70 A)
+frame 1280x800, ceiling split into 4 height bands of 50 rows
+
+SHIPPED tone mapping (renderer says 4) state {"tone": 4, "exposure": 1.05}   band mean luma 135.3
+    rows   0- 49: RGB  168.3   88.7  225.8  hue  274.8  sat  0.607  |  brightest col x= 452 hue 271.2  darkest col x= 834 hue 275.9
+    rows  50- 99: RGB  163.3  102.9  223.0  hue  270.2  sat  0.538  |  brightest col x= 442 hue 266.7  darkest col x= 826 hue 271.2
+    rows 100-149: RGB  154.5  127.9  216.5  hue  258.0  sat  0.409  |  brightest col x= 451 hue 254.6  darkest col x= 816 hue 259.0
+    rows 150-199: RGB  144.6  150.4  207.0  hue  234.4  sat  0.302  |  brightest col x= 423 hue 231.9  darkest col x= 796 hue 235.3
+
+NoToneMapping (tone map off)           state {"tone": 0, "exposure": 1.05}   band mean luma 122.4
+    rows   0- 49: RGB  144.6   82.8  245.4  hue  262.8  sat  0.663  |  brightest col x= 447 hue 259.0  darkest col x= 834 hue 264.2
+    rows  50- 99: RGB  140.5   93.8  238.0  hue  259.4  sat  0.606  |  brightest col x= 443 hue 256.2  darkest col x= 825 hue 260.6
+    rows 100-149: RGB  133.3  113.3  223.0  hue  250.9  sat  0.492  |  brightest col x= 451 hue 248.3  darkest col x= 820 hue 251.8
+    rows 150-199: RGB  124.6  132.3  204.0  hue  234.2  sat  0.389  |  brightest col x= 423 hue 232.3  darkest col x= 791 hue 234.8
+
+CONTROLS
+  black read refused: ceiling mean luma 135.3 (under 0.5 would not be a frame)
+  shipped mapping is not already NoToneMapping: yes, toneMapping=4, so the A/B is a real A/B
+  restore: worst ceiling change per channel after putting the shipped mapping back: 0.0 luma (0.0 is this composer's resting behaviour)
+  positive control, do the two tone mappings differ at all: yes, ceiling RGB differs by 23.7, 5.9, 19.5 luma in the top band
+
+WHAT THIS MEASURES
+  rows   0- 49: the tone map alone moves hue +12.0 degrees and saturation -0.056
+  rows  50- 99: the tone map alone moves hue +10.8 degrees and saturation -0.068
+  rows 100-149: the tone map alone moves hue  +7.1 degrees and saturation -0.083
+  rows 150-199: the tone map alone moves hue  +0.2 degrees and saturation -0.087
+  down the frame, shipped: hue 274.8 -> 234.4 degrees, sat 0.607 -> 0.302 (uTop is hue 273.4, sat 0.8)
+  rows   0- 49  hue: uniform 273.4 -> pre-tonemap 262.8 (-10.6 gradient+shafts) -> shipped 274.8 (+12.0 tone map)  total  +1.4
+                   sat: uniform 0.800 -> pre-tonemap 0.663 (-0.137 gradient+shafts) -> shipped 0.607 (-0.056 tone map)  total -0.193
+  rows  50- 99  hue: uniform 273.4 -> pre-tonemap 259.4 (-14.0 gradient+shafts) -> shipped 270.2 (+10.8 tone map)  total  -3.2
+                   sat: uniform 0.800 -> pre-tonemap 0.606 (-0.194 gradient+shafts) -> shipped 0.538 (-0.068 tone map)  total -0.262
+  rows 100-149  hue: uniform 273.4 -> pre-tonemap 250.9 (-22.5 gradient+shafts) -> shipped 258.0 ( +7.1 tone map)  total -15.4
+                   sat: uniform 0.800 -> pre-tonemap 0.492 (-0.308 gradient+shafts) -> shipped 0.409 (-0.083 tone map)  total -0.391
+  rows 150-199  hue: uniform 273.4 -> pre-tonemap 234.2 (-39.2 gradient+shafts) -> shipped 234.4 ( +0.2 tone map)  total -39.0
+                   sat: uniform 0.800 -> pre-tonemap 0.389 (-0.411 gradient+shafts) -> shipped 0.302 (-0.087 tone map)  total -0.498
+  additivity of the two hops: exact in every band (the split is arithmetic on the two measured reads)
+  AT THE TOP OF THE FRAME: shipped ceiling hue 274.8 sat 0.607; authored uniform hue 273.4 sat 0.8.
+  The hue is 1.4 degrees from what was authored, and the tone map is 12.0 degrees of that on its own.
+  What the eye calls pink is the SATURATION: 0.607 rendered against 0.8 authored.
+  shaft, shipped, top band: brightest column x=452 hue 271.2 vs darkest x=834 hue 275.9

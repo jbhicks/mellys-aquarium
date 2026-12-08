@@ -293,9 +293,19 @@ CURATED = [
       "then read 25.4% and 28.5% on two cert-clean visits. The projected gaps read 0.2 and 0.48 "
       "fish-widths, and the suite ran 61 for 61. A third visit voided itself on its own control - the control "
       "working, not the fish failing. Root eye on the frames: every tang now a distinct animal, "
-      "still a school. Records: pilot/fixtures/school_lateral_floor_v14_4.txt and _v14_5.txt.",
+      "still a school. Records: pilot/fixtures/school_lateral_floor_v14_4.txt and _v14_5.txt.\n\n"
+      "THE HONEST RANGE (three more clean visits this night, shipped bytes): 18.5 %, 39.2 % and "
+      "43.5 %, so five readings now span 18.5-43.5 %. The 3D floor held in every one (median "
+      "nearest neighbour 1.03-1.13 spec lengths), and the high readings were the small schools: "
+      "the 43.5 % visit judged 5 fish with 2 of 5 sharing an outline; the 39.2 % visit judged only "
+      "4 fish - a touching pair counts large against few pixels. The eye on the 43.5 % frames: one "
+      "pair reads as one animal at the bottom right, the rest of the school stays distinct. The "
+      "floor holds; the sight-line pair is the residual, named and unfixed. This widens the "
+      "evidence for your call; A, B and C mean the same as before. New records: "
+      "pilot/fixtures/school_fusion_v15_1.txt, _v15_2.txt, _v15_3.txt.",
       "pilot/fixtures/school_fusion_panel_v1.png, pilot/fixtures/school_spread_panel_v1.png, "
       "shots/SCHOOL-tv-16x9-yellow-with.png, shots/SCHOOL-tv-16x9-yellow-hidden.png, "
+      "shots/SCHOOL-tv-16x9-s4-with_f4fe87895699.png, shots/SCHOOL-tv-16x9-s4-hidden_f4fe87895699.png, "
       "pilot/fixtures/school_fusion_v1.txt, pilot/fixtures/school_spacing_tv_v5.txt, "
       "pilot/fixtures/school_spacing_tv_v6.txt, pilot/fixtures/reload_harness_v1.txt, "
       "pilot/fixtures/school_fusion_selftest_v2.txt, pilot/fixtures/line_audit_frames_a12_v1.txt",
