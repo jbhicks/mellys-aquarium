@@ -304,6 +304,15 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   decisions pre-solved, exact strings and paths quoted, a named return format, and no
   "or/pick/consider/decide" left in the brief. Two materially different failures means
   stop and report, not a third attempt. Full table: `~/opencode-plugins/AGENTS.md`.
+- **Brief-lint law (measured 2026-12-07 evening):** the decomposition contract lives in
+  the brief's own bytes — every command quoted in a brief must have been run by its
+  author first (or read back from the script it cites), every roster generated rather
+  than remembered, and every expected literal taken from a measured run. Two of seven
+  lanes that evening returned brief-caused defects, not child defects — an interpreter
+  line naming `python3` (no PIL → a false SUITE_RED) and a fleet roster assumed from
+  memory (→ an honest hard-stop) — and the children reported both faithfully. A failed
+  lane whose fault is a brief line is a fault against the author, not evidence against
+  the fleet model, and must be re-briefed, not re-dispatched unchanged.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
@@ -353,7 +362,19 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   queue behind it; (2) every dispatched lane records its model id in its `BOARD`
   row, so fleet under-use is visible instead of folklore; (3) a census claim
   (vision, tool-calling, tok/s) is quoted only from a measurement, re-measured
-  when the endpoint moves.
+  when the endpoint moves; (4) **parallelism is bought by host resource, not by
+  model name** — every child's tools run on the orchestrator's host CPU, so a
+  browser witness, a suite run, and a bake chain serialize on this machine no
+  matter which model wears them, and a second concurrent HEAVY lane only pays
+  when its tools are light (measured 2026-12-07: the evening's one real overlap
+  was CPU bakes on `josh-desktop` running under a z13 browser witness; lanes of
+  the same class simply queue); (5) default lane map — browser-capable, long
+  interactive, and vision-adjacent lanes ride `z13`, while file/CPU-only lanes
+  (bakes and re-bakes, parameter sweeps, log/git forensics, suite witnesses,
+  report-only probe runs) ride `josh-desktop/qwen4-35b-a3b-compact` by default,
+  so the second GPU host is the relief valve instead of the spare (measured
+  under-use 2026-12-07: it held 2 of 8 lanes for the first ~3 h, and the
+  restart-storm log forensics that ran root-side was its work by this rule).
 - **Durable scratch lives in the repo, not /tmp/opencode (2026-11-29):**
   `/tmp/opencode/` was wiped mid-session (13:47, alongside a child-bootstrap
   marker) — the overnight soak raw log and every brief/snapshot/control in it

@@ -210,7 +210,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     2.312) = 2.0x its own photo** — which independently re-measures the recorded FISH-ART-06 debt
     ("the chromis + queen v2 SKINS are authored too bright/yellow vs the references"). Ruling [A]:
     CATALOG expansion is the right hardening, but not yet — it needs a chromis decision first (art fix
-    vs band), which is a human verdict (V-74 draft in work). The probe commits as a REPORT-ONLY pilot
+    vs band), which is a human verdict — V-74 PUBLISHED (`25adb96`), word pending. The probe commits as a REPORT-ONLY pilot
     instrument in the same wave (precedent: plane-edge + sheet-cost audits are report-only).
   - **ROKU-03 restart storm — ADJUDICATED DEVICE-IN-USE, not a crash (20:25-20:52 root forensics).**
     Five BOOT sessions today (15:17, then 19:36/19:58/20:13/20:28); each replays boot backlog to ~t=360,
@@ -220,8 +220,41 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     channel resumes on focus, so no lane relaunches anything on a TV someone is watching. digest-7's
     plateau watch counts stale replay lines (fishArtKiB 9,369 — a boot-set level, not a plateau); it
     re-baselines itself on fresh LIVE lines. Note `tmp/v71/soak/restart_storm_20261207.md`.
-    NEXT (~21:54): `tail -4 tmp/v71/soak/watchdog_handoff.log` — the re-arm may need retiming after
-    the storm.
+    SUPERSEDED 21:4x — the TV left the network ~20:58 entirely (see the re-arm row below); the
+    handoff watcher was killed before its ~21:54 re-arm would have watched a corpse log.
+- [~A-opencode] **SOAK INSTRUMENT CHAIN RE-BASED ON DEVICE RETURN (2026-12-07 ~21:55, A duty).**
+  Escalation of the row above: by 21:41 the device was OFF THE NETWORK (ping 100 % loss, ECP silent)
+  and the recorder PROCESS was gone — the log stops mid-`FORCE RECONNECT` at 20:58 with no exit
+  summary line, so it died rather than quit (mechanism unnamed). Watchdog (3912324) alarmed correctly
+  every 12 min from 21:10 — by design, not a fault. Handoff watcher (698787) killed before its
+  stale re-arm; corpse-log digest-7 driver (824351) stopped; new `tmp/v71/soak/soak_rearm_watcher.py`
+  (pid 1462136, own session, liveness line printed) polls ECP every 120 s, and when the device returns
+  launches the recorder (device-attested default log name), a 12 h watchdog on the NEW log, and
+  digest-8 — `digest7_driver.py <newlog> 8` now takes argv overrides so the pre-restart
+  snapshot/record are never overwritten. 36 h expiry prints EXPIRED rather than dying silent.
+  No device action, no deploy. NEXT: `tail -2 tmp/logs/soak-rearm-watch-20261207.log` — one waiting
+  line = armed; `RE-ARMED` = chain live on the new log.
+- [~A-opencode] **V-64/65 RE-BAKE LANE IN FLIGHT (child `josh-desktop/qwen4-35b-a3b-compact`, 21:39).**
+  Brief `tmp/v6465-rebake-brief.md` (root-authored): re-bake convict + garibaldi from the on-disk
+  S2c/paint-f negatives with the SHIPPED registry grade — garibaldi `--saturation-boost 1.65
+  --dorsal-shade 0.9 --dark-ink 0.5` (its REPORT.json row; the default-grade bake read 1.286),
+  convict 1.65 with no darkeners (its row; the clean control) — then revert the tracked REPORT.json
+  append and re-run the tone probe. Expected line-1 literal from the measured formal baseline:
+  `gate_rc=0 species_measured=16 fleet_med=1.128 fleet_med_green=1.126`. If garibaldi cand/ship
+  lands ~1.0, the 1.286 was the missing darkener grade, not the paint. NEXT (after the child
+  returns): `cat tmp/v6465/tone/rebake_tone_v1.txt`.
+- [x][~A-opencode] **AGENTS FLEET LAWS AMENDED FROM MEASURED UNDER-USE (2026-12-07 ~21:50, A duty).**
+  The human asked what the docs should change to use the whole fleet; the answer is this evening's
+  ledger (8 lanes: z13 x5, josh-desktop x2 + the queued suite witness; 2 of 7 returned BRIEF-caused
+  defects). Two additions: (a) census scheduling rules (4)-(5) — parallelism is bought by HOST
+  resource, not model name (every child's tools run on .49's CPU; the evening's only real overlap
+  was CPU bakes under a browser witness), plus a default lane map putting file/CPU lanes
+  (bakes, sweeps, forensics, suite witnesses) on `josh-desktop/qwen4-35b-a3b-compact`; (b) a
+  **brief-lint law** — commands in a brief pre-run by their author, rosters generated not
+  remembered, expected literals taken from measured runs. The false SUITE_RED (`python3`
+  interpreter line) and the hard-stop roster guess were MY brief's defects, faithfully reported
+  by good children. Suite witness QUEUED behind the re-bake lane by rule (4): the suite's
+  asset-manifest gate reads tracked tables the bake lane temporarily appends.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
