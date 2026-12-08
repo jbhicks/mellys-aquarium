@@ -346,7 +346,18 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   `pkill -f "filmsb/…"` matches its own command line (measured 2026-12-07 night: it killed
   the checking shell, exit 143, root-side once and then in the child's lane; the bracketed
   pattern `pkill -f "[f]ilmsb/…"` cannot self-match, and the v2 brief's `ports free` literal
-  then passed).
+  then passed). Two more measured obligations (2026-12-08 night):
+  (6) before authoring a lane that touches a runtime/tracked file, SEARCH for an
+  existing brief or hub verdict that already owns that change — the GTAO wiring was
+  re-authored as a fresh "production promotion" lane at 01:05 although
+  `tmp/gtao-seam-v3-wire-brief.md` had owned the same edit since the 20:28 wired
+  fixture run, with a revert-after contract and an open human verdict (V-73) on
+  exactly that look. The duplicate nearly shipped a second variant of an
+  open-verdict change; the correct lane was the search itself.
+  (7) an expected literal must not race the author's own commit wave: a lane step
+  asserting `git status --porcelain` (whole tree) returned a false DIRTY_TREE
+  because root committed docs mid-lane — assert tree state SCOPED to the lane's
+  files, or the author defers commits until the lane returns.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched

@@ -327,10 +327,14 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   attestation flipped `wrapped/fog False->True` on :8093 with a grab frame root eye-verified (clean water
   column, no shelf; `tmp/v6465/gtao_wired_frame_v1.png`). **z13 DISPATCH REFUSED 3x (01:05-01:07) while
   its endpoint is healthy** (health 200/8 ms, chat 200/0.58 s) — provider-row fault, census rule (0) added;
-  G2 (production wiring, brief `tmp/v75-g2-brief.md`) MOVED to josh-desktop 01:08. NEXT (after G2 return):
-  root diff review -> commit -> suite witness lane -> seam-probe v3 witness run (root, `python3
-  tools/webgl/pilot/gtao_horizon_seam_probe.py --wait-reef-sec 1800 --record tools/webgl/pilot/fixtures/
-  gtao_horizon_seam_v3.txt --shots`), then the V-73 card carries the shipped-wired frame for the human word.
+  G2 (production wiring, brief `tmp/v75-g2-brief.md`) MOVED to josh-desktop 01:08. **G2 RETURNED 01:10:
+  WIRED** — all literals matched (`ANCHORS OK (2/2)`, `PATCHED ... e3d99596ca5dcdf4`, `SYNTAX_OK`, boot flip
+  `wrapped True fog True` on live :8091); the child's honest `DIRTY_TREE` flag was MY commit wave racing its
+  whole-tree `git status` step (brief-lint (7) born). Candidate preserved `tmp/v6465/main_js_gtao_wired_candidate.js`
+  (sha e3d99596ca5dcdf4, tree since restored to `9d669c0572dd2267`): **the wiring is QUEUED on the V-73 human
+  word** — `tmp/gtao-seam-v3-wire-brief.md` (20:28, revert-after contract) and hub verdict V-73 own exactly this
+  look (brief-lint (6)). One-command land when the word arrives: `--check` then `--apply`.
+  NEXT: fleet keeps turning on unblocked rows; the V-73 queue is human-side, not a lane.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs
@@ -567,6 +571,16 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
       halo rule: garibaldi_damselfish arc 0.094, mandarin_fish 0.184, stripebelly_puffer 0.365 + "fused
       band (eye row lacks bright gap)". Per the walk word, other frames get looked at before any art is
       cut; the six OUT-OF-RANGE and three NO-FACE species are a separate lane (`ADJ_HEAD_ON` re-look).
+      **ADJ RE-LOOK CLOSED WITH A NEGATIVE (root verdict 2026-12-08 01:17, from the tracked facing
+      snapshot):** all six OUT-OF-RANGE species read OUT-OF-RANGE at EVERY cell of the 5-cell turn2
+      arc (30 rows, `tmp/v75/adj_relook_v1.txt` from `pilot/eye_facing_scan.json`, sheet regime:
+      turn2 snapshot generated 2026-12-01, head luma quoted there is cell-level not shipped-sheet);
+      head luma is minimized at cell 4 for convict (142.5 vs 151-153 elsewhere), humuhumu (121.7),
+      ornate (136.5), parrotfish (136.2), yellow_tang (150.7 vs 160-166), and near-minimal for
+      sergeant (125.5 at c4 vs 121.0 at c3, both far over the 120.8 domain bound). No cell choice
+      brings any of them into domain, so **no ADJ_HEAD_ON entry is warranted** — the current
+      HEAD_ON_CELL=4 is already the fairest cell for all six, and the pale-head class stays an
+      instrument-domain question (V-75 option B), not a pose choice.
       **THE RE-LOOK IS DONE (2026-12-03, A duty) - and it says the separate lane is NOT art.**
       `pilot/eye_other_frames.py` replays the gate and the V-44 anchor law on all 5 frames of all 9
       sheets from the tracked snapshot; artifacts in `shots/EYE-OTHER/`. Measured, per frame: no row is

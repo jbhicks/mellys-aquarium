@@ -1450,3 +1450,15 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   served-proof via fetched bytes at :8094, push, re-run suite witness lane.
 - blocked_by: V-75 word (A repaint / B domain / C hold) for the paint family; 14 hub VERIFY
   items incl. tonight's V-75; ROKU-03 device for the soak chain.
+- 2026-12-08 01:25 (A-opencode, night shift addendum): ADJ_HEAD_ON re-look CLOSED with a negative
+  (all 6 OUT-OF-RANGE species OUT-OF-RANGE at every cell of the turn2 facing snapshot; cell 4 is
+  the fairest — no ADJ entry warranted; `tmp/v75/adj_relook_v1.txt`). G1 evidence packet returned
+  all-OK (calibration literals reproduced); root authored + pre-ran the GTAO wiring candidate in the
+  untracked rig; G2 landed it on :8091 with the attestation flip (wrapped/fog True) — then
+  REVERTED per brief-lint (6): `tmp/gtao-seam-v3-wire-brief.md` + open verdict V-73 own that look.
+  Candidate byte-attested at `tmp/v6465/main_js_gtao_wired_candidate.js` (e3d99596ca5dcdf4).
+  Laws committed: brief-lint (6) search-for-the-owning-brief, (7) expected literals must not race
+  the author's commit wave. z13 dispatch refusal recorded under census rule (0).
+- next: suite witness lane (josh-desktop) on the new tip; z13 re-probe with a small lane before
+  reclaiming browser work; keep dispatching unblocked backlog rows.
+- blocked_by: unchanged — V-75/V-73 words, 15 hub VERIFY items, ROKU-03 device.
