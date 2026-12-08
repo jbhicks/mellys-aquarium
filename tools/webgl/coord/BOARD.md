@@ -319,9 +319,18 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   baselines (through `3e24865`). Suite witness lane WIT-1208A (josh-desktop): **GREEN 48/48, exit 0** on
   `3e24865` (`tmp/suite_witness_20261208a.txt`). Puffer anchored (addendum v1b: skin-scale ring_head 1.16 at
   CAND 0 (1666,347) r=96 vs shipped-sheet 0.93 — the ceiling binds all three in-domain FAILs; root eye pass:
-  real blue eye). Paint family + V-56 order **QUEUED on the V-75 word**. NEXT (G1 lane, josh-desktop): read-only
-  GTAO-v2 wiring plan forensics per plan gate — `cat tmp/v75-g1-brief.md`; on its return root approves the diff,
-  then the wiring + seam-probe witness lanes follow.
+  real blue eye). Paint family + V-56 order **QUEUED on the V-75 word**. G1 EVIDENCE PACKET (josh-desktop)
+  returned all-OK 00:58 with every calibration literal reproduced. Root then authored + pre-ran the wiring
+  candidate end-to-end in the UNTRACKED rig (brief-lint (4)): `tmp/v6465/gtao_wiring_patch.py` applies the
+  measured state-4 mechanism (prepass exclusion of depthWrite===false sheets + 0.010-distance AO fog, vendored
+  shader untouched) — `ANCHORS OK (2/2)`, `sha256_after e3d99596ca5dcdf4`, `node --check SYNTAX_OK`, page
+  attestation flipped `wrapped/fog False->True` on :8093 with a grab frame root eye-verified (clean water
+  column, no shelf; `tmp/v6465/gtao_wired_frame_v1.png`). **z13 DISPATCH REFUSED 3x (01:05-01:07) while
+  its endpoint is healthy** (health 200/8 ms, chat 200/0.58 s) — provider-row fault, census rule (0) added;
+  G2 (production wiring, brief `tmp/v75-g2-brief.md`) MOVED to josh-desktop 01:08. NEXT (after G2 return):
+  root diff review -> commit -> suite witness lane -> seam-probe v3 witness run (root, `python3
+  tools/webgl/pilot/gtao_horizon_seam_probe.py --wait-reef-sec 1800 --record tools/webgl/pilot/fixtures/
+  gtao_horizon_seam_v3.txt --shots`), then the V-73 card carries the shipped-wired frame for the human word.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

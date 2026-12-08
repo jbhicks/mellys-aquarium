@@ -391,7 +391,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the
   orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **OUTAGE 2026-12-07 22:11 (http_code=000 at 5 s while the host pinged) ENDED 23:06** — human restarted the .221 server; `:8081/v1/models` now answers http_code=401 "missing or wrong API key" in 1 ms, i.e. the server is live and demanding auth (OpenCode supplies the key; a raw curl gets 401, which is the healthy signal for an auth'd endpoint). josh-desktop lanes are dispatch-usable again; `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
-  Scheduling rules: (1) while a frozen-frame or quiescence-gated probe is live,
+  Scheduling rules: (0) a dispatch refusal ("Model not available") is a PROVIDER-ROW
+  fault until proven otherwise — probe the endpoint in its own language first (measured
+  2026-12-08 01:06: z13 refused three subagent dispatches while `:13305/api/v1/health`
+  answered 200 in 8 ms with the model `ready` and a live chat completion answered in
+  0.58 s; the models tool still listed it `active`). Do not retry the refusal a third
+  time: move the lane to another host, record the event, re-probe before reclaiming;
+  (1) while a frozen-frame or quiescence-gated probe is live,
   dispatch only children whose current step is file/CPU work; browser-heavy slices
   queue behind it; (2) every dispatched lane records its model id in its `BOARD`
   row, so fleet under-use is visible instead of folklore; (3) a census claim
