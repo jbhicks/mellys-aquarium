@@ -98,6 +98,11 @@ QUICK = [
     # Pins water.js sandMat MeshStandardMaterial color so a silent return to
     # pre-fix 0x74b3b0 cannot undo the signed tint without reddening the suite.
     ("sand-color", [PY, "tools/webgl/pilot/sand_color_check.py"], 60),
+    # VERIFY-09 (SIGNED 2026-11-24): shaft amp 0.108 + lattice-v2 (deltas 3-4).
+    # Pins water.js backdrop shaft paint and 5-column spacing/falloff so a
+    # silent return to 0.045 / 3 columns cannot undo the signed god-ray
+    # deltas without reddening the suite.
+    ("shaft-lattice", [PY, "tools/webgl/pilot/shaft_lattice_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
