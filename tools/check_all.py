@@ -79,7 +79,13 @@ QUICK = [
     # regression) and attests the measured width-tolerance + camera-sweep fixtures
     # (live plane_edge_trace stays hand-run).
     ("far-reef-width", [PY, "tools/webgl/pilot/far_reef_width_check.py"], 60),
+    # V-70 (SIGNED option A): pre-compensate backdrop uTop to 0x8630f0 so the
+    # tone-mapped top band lands near authored violet (274.8 deg). Pins water.js
+    # uTop=0x8630f0 (0x9b30f0 is the silent mauve regression) and attests
+    # ceil_attest_v1.txt (live ceiling_hue_probe stays hand-run).
+    ("ceiling-utop", [PY, "tools/webgl/pilot/ceiling_utop_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
+
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was
     # 34/0. Content-hash attestation (not mtime), so it bites in every clone and worktree.
