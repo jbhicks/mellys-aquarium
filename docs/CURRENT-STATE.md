@@ -18,8 +18,11 @@ frame across 8 cameras** (lane V68-T2, `tmp/v68/trace_presets_v1.txt`) and the p
 — a full line audit of six fresh witness frames finds **0 in-frame sheet-edge markers**
 (lane WIT-A-L2, `tmp/v68/line_audit_witA_v2.txt`; the only ceiling-band hits are the reef
 wall's own lit coral steps, triaged as content). The shadow at the signed 0.40 reads
-**10.2 % mean depth over 2.41 % of frame**, inside the decade-old claim band (chain stage 3,
-`tmp/probe_chain_20261208.log`). The signed ceiling hue has a frozen-frame witness: a new pixel
+**10.6 % mean depth over 2.33 % of frame** — the figure recorded in the shipped
+`water.js:33-37` comment from the post-signing re-shot; an earlier draft of this snapshot
+quoted 10.2 %/2.41 % from the serial-chain log, and that log is now measured frozen at
+2026-12-07 08:45, *before* the 09:08 signing commit — an uncertain tree, so it is not
+quotable (measured-numbers law). The signed ceiling hue has a frozen-frame witness: a new pixel
 arm (`pilot/ceiling_band_pil.py` + `pilot/fixtures/ceiling_band_pixels_v1.txt`) reads **282.8**
 on old-regime frames — exactly the live-page probe's recorded number — and **275.0** on the
 signed frames against the sweep's predicted 274.8; the live-page re-witness itself is running
