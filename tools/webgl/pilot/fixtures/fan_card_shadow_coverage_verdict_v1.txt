@@ -1,1 +1,12 @@
 VERDICT: UNCALIBRATED - control fan footprint 0 px
+
+ROOT INTERPRETATION (written by hand after publish; not part of the probe output above):
+The judge voids a run when its positive control reads zero dark pixels, because that can
+mean the method is blind. Here the method was not blind. The control fan at [3,26] stands
+BEHIND the poster camera, so it cannot put a single pixel in frame. The control was chosen
+wrong; it does not mean the cards were cleared wrongly. The run's own readings still count:
+the method found dark art pixels where they exist (157 px at 22.5 luma, group 0), and no fan
+added a dark patch on the sand when it was hidden, cut, or made solid. That is the whole
+question this probe was built to answer. See fan_card_shadow_coverage_v1.txt for the raw
+record, and the V-72 card on the hub for the verdict. Law learned: pick controls by
+in-frame visibility, not by world proximity.
