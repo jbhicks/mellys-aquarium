@@ -326,7 +326,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   language: an auth'd inference endpoint answering 401/403 fast is HEALTHY (the server
   is up and demanding the key OpenCode holds), while timeout/000 is down — the census
   re-probe of 23:06 returned exactly this and a probe that files 401 as an outage
-  would ground a working child slot.
+  would ground a working child slot; (4) a quoted SANDBOX RIG must be booted by its
+  author through the SAME path the lane uses (measured 2026-12-07 night: a film rig
+  was "verified" by curling HTTP 200s, yet the child's page never booted — the studio
+  imported `particles.js` and `utils/` modules nobody had requested; a 200 on the index
+  proves the server, not the app; the browser-boot literal the lane waits on is the
+  only pre-run that counts, and the child's honest FILM_ERROR was the system working).
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched

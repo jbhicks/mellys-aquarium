@@ -283,8 +283,17 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   two legal byteLength diffs; embedded PNG == painted). Candidate films through a root-built SANDBOX
   (`tmp/v6465/filmsb`, S2b precedent pattern: serve :8093 + shot server :8087 — 8083 measured BUSY
   by llama-server — candidate GLB served at the production URL path, sha 448347a5 curl-verified).
-  Brief `tmp/v6465-p3-brief.md` quotes every step pre-run. NEXT (after return): root eye pass on
-  the candidate contact + probe adjudication vs ship (159-class parity), then fish_gate sheet stages.
+  Brief `tmp/v6465-p3-brief.md` quotes every step pre-run. **P3 RETURNED FILM_ERROR 23:28
+  (child honest stop, per brief):** `fish page never booted` — root forensics (23:30, BADNET
+  trace with the lane's own chromium): the sandbox lacked `particles.js` + `utils/` modules
+  (my curl-verify proved the server, not the app — now brief-lint obligation (4) in AGENTS.md).
+  Rig rebuilt from full studio copy, boot re-verified `fish:true` in 2 s, shot POST leg
+  curl-verified on :8087, assets symlinked, shots dir cleaned; v1 `pkill -f` self-match trap
+  (hit the child too) fixed with bracket patterns in the v2 brief. **P3b RE-DISPATCHED z13
+  23:33** + **P4 convict ratio-sweep LANED josh-desktop 23:33** (sim measured: convict cheb
+  1.28 @1.68 — under law at sheet scale; sweep 1.68-2.20, `tmp/v6465-p4-brief.md`, calibration
+  literal quoted from the pre-run). NEXT (after returns): root eye pass + probe adjudication
+  vs ship (159-class parity), ratio pick from the P4 curve, then fish_gate sheet stages.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs
