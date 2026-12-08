@@ -234,6 +234,13 @@ grazer stuck at `0.55×` tail cadence in `updateTailCadence`), and locked
 `glide 0.82×`, `rest/graze/clean 0.55×`, monotonic floor `>= 0.15`, measured min
 `0.34`) under `brs-node` in `tools/sim/fish_motion_laws.py` (`FM03-CADENCE`,
 `FM02-GRAZE-ABORT`).
+**2026-12-08 cadence selftest gap closed:** `FM03-CADENCE` now asserts the
+graze-task and clean-task `0.55×` floors and the slow-hover blend
+(`0.55+0.45*slowK` at `cruise*0.20`) that the 2026-12-02 docstring claimed but
+only measured for rest; adds `FM03-CLEAN-ABORT` (cleanT leak sibling of
+graze); QUICK suite stage `fm03-cadence` (`tools/sim/fm03_cadence_check.py`)
+pins the same literals in `updateTailCadence` so a silent rewrite reddens
+without waiting on FULL. Step 6 still deferred (APPROVALS 17).
 
 ### Viewer story
 

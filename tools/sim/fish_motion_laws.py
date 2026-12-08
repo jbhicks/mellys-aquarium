@@ -18,8 +18,13 @@ packages or deploys). Proves:
                     f.frame=-99 forces SetRegion even on cached (fi,face,rung,dir)
   FM02-GRAZE-ABORT  interrupting a grazing fish via endTask clears f.grazeT so
                     pitch returns to level cruise and tail cadence to 1.0x
+  FM03-CLEAN-ABORT  interrupting a cleaning client via endTask clears f.cleanT
+                    so soliciting pitch returns to level and cadence to 1.0x
+                    (sibling of the grazeT cadence-leak class)
   FM03-CADENCE      updateTailCadence exact effort ratios (1.65x dash, 1.55x
-                    fear, 0.82x glide, 0.55x rest/graze/clean) + >=0.15 floor
+                    fear, 0.82x glide, 0.55x rest AND graze-task AND clean-task,
+                    slow-hover 0.55+0.45*slowK at cruise*0.20) + >=0.15 floor
+                    under cruise effort (resting cleared before the floor sweep)
   FM07-PYAW-DECPL   pure 32-deg climb/dive never triggers pyawPose (owned by
                     updatePitchPose with real roBitmap/SetScaleMode(1)); genuine
                     schoolTurnT engages pyaw, obeys 0.2s dwell, releases on end
@@ -573,7 +578,32 @@ sub Main()
     if gWhy = "" then gWhy = "grazeT=0 pitch=level cadence=1.0x"
     fmReport("FM02-GRAZE-ABORT", gOk, gWhy)
 
-    ' ---- 6. FM03-CADENCE: effort ratios and >=0.15 monotonic floor ----
+    ' ---- 5b. FM03-CLEAN-ABORT: endTask during cleaning must clear f.cleanT, pitch, and cadence ----
+    fcl = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fcl.task = { kind: "clean", phase: 1, t: 0.5, dur: 8.0 }
+    fcl.cleanT = 3.5
+    fcl.vx = 45.0 : fcl.vy = 0.0 : fcl.smoothVy = 0.0
+    updateTailCadence(ctx, fcl, 45.0)
+    rateWhileCleaning = 0.6 + 45.0 * fcl.animK
+    baseRateCl = 0.6 + 45.0 * fcl.baseAnimK
+    inCleanPitch = updatePitchPose(ctx, fcl, 45.0, 1.0, 0)
+    endTask(ctx, fcl)
+    fcl.fear = 0.0 : fcl.vx = 45.0 : fcl.vy = 0.0 : fcl.smoothVy = 0.0
+    steerFish(ctx, fcl, {}, 1.1, 0.016)
+    updateTailCadence(ctx, fcl, 45.0)
+    rateAfterCleanAbort = 0.6 + 45.0 * fcl.animK
+    pitchAfterCleanAbort = updatePitchPose(ctx, fcl, 45.0, 1.1, 1)
+    clOk = true
+    clWhy = ""
+    if not inCleanPitch then clOk = false : clWhy = "setup clean pitch missing"
+    if Abs(rateWhileCleaning / baseRateCl - 0.55) > 0.02 then clOk = false : clWhy = "setup clean cadence wrong"
+    if fcl.cleanT > 0.0 then clOk = false : clWhy = "cleanT leaked=" + Str(fcl.cleanT).trim()
+    if pitchAfterCleanAbort or fcl.pitch <> invalid then clOk = false : clWhy = "pitch stuck after clean abort"
+    if Abs(rateAfterCleanAbort / baseRateCl - 1.0) > 0.05 then clOk = false : clWhy = "cadence stuck at " + Str(rateAfterCleanAbort / baseRateCl).trim()
+    if clWhy = "" then clWhy = "cleanT=0 pitch=level cadence=1.0x"
+    fmReport("FM03-CLEAN-ABORT", clOk, clWhy)
+
+    ' ---- 6. FM03-CADENCE: effort ratios (incl. graze/clean/slow) and >=0.15 floor ----
     fc = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
     spdC = fc.cruise
     baseR = 0.6 + spdC * fc.baseAnimK
@@ -605,8 +635,35 @@ sub Main()
     updateTailCadence(ctx, fc, spdC)
     rRest = (0.6 + spdC * fc.animK) / baseR
     if Abs(rRest - 0.55) > 0.02 then cOk = false : cWhy = "rest ratio=" + Str(rRest).trim()
+    fc.resting = false
 
-    ' Floor check across low/zero/high speeds
+    ' Graze-task calm floor (docstring claimed this; pre-expansion only rest was asserted)
+    fc.task = { kind: "graze", phase: 1, t: 0.5, dur: 4.0 }
+    fc.grazeT = 2.0
+    updateTailCadence(ctx, fc, spdC)
+    rGraze = (0.6 + spdC * fc.animK) / baseR
+    if Abs(rGraze - 0.55) > 0.02 then cOk = false : cWhy = "graze ratio=" + Str(rGraze).trim()
+    fc.task = invalid
+    fc.grazeT = 0.0
+
+    ' Clean-task calm floor
+    fc.task = { kind: "clean", phase: 1, t: 0.5, dur: 8.0 }
+    fc.cleanT = 2.0
+    updateTailCadence(ctx, fc, spdC)
+    rClean = (0.6 + spdC * fc.animK) / baseR
+    if Abs(rClean - 0.55) > 0.02 then cOk = false : cWhy = "clean ratio=" + Str(rClean).trim()
+    fc.task = invalid
+    fc.cleanT = 0.0
+
+    ' Slow-hover blend at cruise*0.20 (strictly under cruise*0.35): effort = 0.55 + 0.45*(0.20/0.35)
+    spdSlow = spdC * 0.20
+    updateTailCadence(ctx, fc, spdSlow)
+    baseSlow = 0.6 + spdSlow * fc.baseAnimK
+    rSlow = (0.6 + spdSlow * fc.animK) / baseSlow
+    expSlow = 0.55 + 0.45 * (0.20 / 0.35)
+    if Abs(rSlow - expSlow) > 0.03 then cOk = false : cWhy = "slow ratio=" + Str(rSlow).trim()
+
+    ' Floor check across low/zero/high speeds under CRUISE effort (resting cleared above)
     minFloor = 999.0
     spds = [0.0, 0.2, 0.5, 1.0, 5.0, 40.0, 120.0]
     for each sVal in spds
@@ -615,7 +672,7 @@ sub Main()
         if eff < minFloor then minFloor = eff
     end for
     if minFloor < 0.149 then cOk = false : cWhy = "floor breach=" + Str(minFloor).trim()
-    if cWhy = "" then cWhy = "cruise=1.00 dash=1.65 fear=1.55 glide=0.82 rest=0.55 minFloor=" + Str(minFloor).trim()
+    if cWhy = "" then cWhy = "cruise=1.00 dash=1.65 fear=1.55 glide=0.82 rest=graze=clean=0.55 slow~0.807 minFloor=" + Str(minFloor).trim()
     fmReport("FM03-CADENCE", cOk, cWhy)
 
     ' ---- 7. FM07-PYAW-DECPL: pure climbs/dives stay with updatePitchPose; schoolTurnT engages pyaw + dwell + resting release ----
