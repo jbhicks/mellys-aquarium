@@ -406,6 +406,17 @@ stage `ceiling-utop` pins `0x8630f0` and attests
 `ceiling_hue_v1.txt` still quotes the pre-fix `0x9b30f0` as "shipped"
 and carries a provenance banner — do not treat it as the live pin.
 
+**V-69 shadow intensity (SIGNED option B 2026-12-07; durability stage
+2026-12-08):** `tools/webgl/water.js` sets
+`topSun.shadow.intensity = 0.40` — not the pre-fix `0.85` that drifted
+to 23.3% mean depth over 2.62% of the poster frame. Suite stage
+`shadow-intensity` pins `0.40` and attests
+`shadow_depth_audit_v1.txt` (ladder `0.85 → 23.3%/2.62%` pricing;
+`0.40 → 10.8%/2.42%` signed target). Live `shadow_depth_audit` stays
+hand-run. Note: that fixture's header still quotes live intensity
+`0.85` (pre-softening) and carries a provenance banner — do not treat
+it as the live pin.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.

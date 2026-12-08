@@ -1,3 +1,15 @@
+========================================================================
+PROVENANCE BANNER (stale log / fixture law, AGENTS.md 2026-12-08):
+  Frozen at: 2026-12-06 (pre-V-69 B softener).
+  Predates: signed V-69 option B (shadow.intensity 0.85 -> 0.40) and suite
+            stage shadow-intensity (cursor/v69-shadow-intensity-gate-e2b3,
+            tip after 0eca7da).
+  Superseded by: water.js topSun.shadow.intensity = 0.40;
+                 tools/webgl/pilot/shadow_intensity_check.py.
+  Do not quote the header "intensity 0.85" lines below as today's shipped
+  dial. The intensity-curve rows still price option B (0.40 -> 10.8%/2.42%).
+========================================================================
+
 === wide  (1280x800)  4 lights, 1 shadow casters, intensity 0.85, VSM radius 4, map [2048, 2048]
   shadows cover  2.62% of the picture at mean depth 23.3% (p50 24.1, p90 41.9, max 97.3)
   controls: same-setting repeat 0.000 luma (want ~0), toggle moved 0.615 luma, restore-back 0.000

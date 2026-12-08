@@ -84,6 +84,11 @@ QUICK = [
     # uTop=0x8630f0 (0x9b30f0 is the silent mauve regression) and attests
     # ceil_attest_v1.txt (live ceiling_hue_probe stays hand-run).
     ("ceiling-utop", [PY, "tools/webgl/pilot/ceiling_utop_check.py"], 60),
+    # V-69 (SIGNED option B): soften topSun.shadow.intensity to 0.40 so mean
+    # depth returns near the 2026 witness figure. Pins water.js intensity=0.40
+    # (0.85 is the silent 23.3%-depth regression) and attests the measured
+    # ladder in shadow_depth_audit_v1.txt (live shadow_depth_audit stays hand-run).
+    ("shadow-intensity", [PY, "tools/webgl/pilot/shadow_intensity_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
