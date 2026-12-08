@@ -150,12 +150,16 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     served-byte proofs must fetch to a file (`curl | grep -q` dies on SIGPIPE under pipefail — it false-
     convicted the publish wave twice). V-72 PUBLISHED this round (hub, row 84, DECISION-LOG; nothing
     promoted, nothing deployed).
-  - **GTAO seam v2 — RUNNING (dispatched 2026-12-07 19:2x; model z13/Qwen4-35B-A3B-Uncensored-Q4_K_M,
-    browser, serial queue head):** one detached probe run, instrument selftest 38/38 pre-gated by the
-    audit lane; reef-arrival wait allows 1800 s (measured 1000–1100 s under swiftshader).
-    NEXT: `tail -4 tmp/v66/gtao_v2_run.log` until the `PROBE_RC=` line, then root judges state 4 vs the
-    `2_nogtao` zero-seam reference in `tools/webgl/pilot/fixtures/gtao_horizon_seam_v2.txt`; then the
-    V-64/65 paint slice follows in the same slot.
+  - **GTAO seam v2 — RETURNED PASS (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M, browser, tee
+    tmp/v66/gtao_v2_run.log).** Record `pilot/fixtures/gtao_horizon_seam_v2.txt` (cert 1 CLEAN, A/A
+    floor 0 px, exit 0): state 4 (sheets excluded from the AO prepass + distance-fogged AO) sits
+    within |delta| 0.371 luma of the 2_nogtao zero-seam reference on all six seam bands (five at
+    <=0.021; the 0.371 band has a fish in the box), the far-clip shelves bare exclusion still paints
+    (12.5/12.3/12.4/13.6) drop to their exact reference values, coral AO keeps 3.422 vs floor 1.5.
+    Instrument miss on our side, not the child's: the brief's command lacked --shots, so the PASS
+    has no frames (law: verdict-state browser runs must pass --shots; shots/ is watch-ignored).
+    NEXT: short shots re-run (same probe + `--shots tools/webgl/shots`, serial browser queue head,
+    z13); then the candidate-wiring lane; then the V-64/65 paint slice in this slot.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs

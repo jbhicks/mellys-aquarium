@@ -9550,3 +9550,21 @@ V-64..V-71.
 - **Two instrument faults found on the way, both recorded against us, not the fish.** (1) `curl | grep -q` under `set -o pipefail` is a FALSE CONVICT: grep -q exits at first match, curl dies on SIGPIPE (141), the pipeline is convicted although the phrase IS served - it stopped the publish wave twice before the fetch-to-file proof replaced it. Law: served-byte proofs fetch to a file, then grep the file. (2) The coverage run's intended positive control - the near scan fan at [3,26] - sits BEHIND the poster camera, so its in-frame footprint is necessarily 0 px and the judge voids the run by its own rule (verdict fixture prints UNCALIBRATED). The card's claim does not rest on that control; it rests on two probes + eye pass + the in-record positive detections. Control law: pick controls by IN-FRAME visibility, not world proximity.
 - **V-71 fixture law closed.** The two cert-CLEAN candidate-#2 records now live at `pilot/fixtures/school_lateral_floor_v14_{4,5}.txt`; the AGENTS school law cites them, no longer "pending".
 - **Witness chain:** `review_page --check` PASS (99 cards), served index + verify badge + 7 evidence URLs all proven from disk files; prose gate grade 4.0 / ease 87.5.
+
+## 2026-12-07 — GTAO seam v2: the fogged planes-exclusion state PASSES the zero-seam test
+
+- **Measured** (`pilot/fixtures/gtao_horizon_seam_v2.txt`, cert 1 CLEAN, A/A floor 0 px, restore
+  residual 0 px, exit 0): with the depthWrite=false sheets out of the AO prepass AND AO faded by
+  distance (state 4), every seam band reads within |Δ| 0.371 luma of the `2_nogtao` zero-seam
+  reference (five of six at ≤0.021; the one 0.371 band has a fish in the box), the far-clip shelf
+  that bare exclusion (state 3) still paints — 12.518/12.331/12.377/13.632 luma — drops to its
+  exact reference value, and foreground-coral AO survives at 3.422 luma from the GTAO-off frame
+  (living-AO floor 1.5). v1 named the seam owner as the sheet; v2 prices the fix.
+- **Consequence.** The candidate wiring lane (sheets excluded + distance-fogged AO in production
+  code, witnessed against this record as the reference) enters the serial browser queue behind a
+  short frames re-run; the V-64/65 paint slice follows it. Nothing is wired until the witness
+  frames exist and root has looked at them.
+- **Instrument law, ours not the child's:** the v2 brief's command lacked `--shots`, so a cert-CLEAN
+  PASS shipped with no frames — root could not do the eye pass. A browser measurement of a verdict
+  state must pass `--shots tools/webgl/shots` in the brief (shots/ is watch-ignored; frames are
+  buffered in RAM and written after browser close).

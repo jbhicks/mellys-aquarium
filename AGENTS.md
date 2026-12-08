@@ -213,7 +213,7 @@ The revndk arc stays closed (clean-room only).
   the prepass (`pilot/gtao_horizon_seam_probe.py`, `fixtures/gtao_horizon_seam_v1.txt`, cert CLEAN: left-flank step
   3.647 shipped vs 3.648 with GTAO off vs 3.649 sheets-excluded; the right flank flips to −6.111 with the pass off,
   so AO was partly *canceling* a painted-in step). The v2 state (sheets excluded + distance-fogged AO, judged against
-  the `2_nogtao` zero-seam reference) is queued as `tmp/gtao-seam-v2-brief.md`. Instrument law learned doing it,
+  the `2_nogtao` zero-seam reference) is queued as `tmp/gtao-seam-v2-brief.md`. Measured 2026-12-07 evening (record `pilot/fixtures/gtao_horizon_seam_v2.txt`, cert CLEAN, exit 0): state 4 PASSES - six seam bands within |Delta| 0.371 of the reference (five at <=0.021), the bare-exclusion far-clip shelves (12.3-13.6 luma) drop to their exact no-AO values, coral AO 3.422 vs the 1.5 floor. Candidate wiring (exclude the sheets + fog by distance in production, witnessed against this record) is the follow-on lane. Run law learned: a verdict-state browser run must pass `--shots` - v2 had the numbers and no frames. Instrument law learned doing it,
   **and corrected the same day**:
   the first note here said the composer's `GTAOPass` is one frame stale after any
   scene change. It is not — `pilot/frozen_frame_staleness.py` re-measured it

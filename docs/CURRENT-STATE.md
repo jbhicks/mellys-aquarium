@@ -56,9 +56,10 @@ handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms i
 seven evidence URLs proven from served bytes; the shadow rectangle is measured absent (fixtures
 `fan_card_shadow{,_coverage,_coverage_verdict}_v1.txt`), and the V-71 records live at
 `pilot/fixtures/school_lateral_floor_v14_{4,5}.txt`. The human word now gates V-72 (A/B/C) and eleven
-other VERIFY items. Browser queue: GTAO seam v2 running (`tail -1 tools/webgl/pilot/fixtures/gtao_horizon_seam_v2.txt`;
-brief `tmp/gtao-seam-v2-brief.md`; instrument 38/38 selftested), then the V-64/65 paint slice
-(`tmp/v6465-paint-slice-brief.md`). Soak pulse:
+other VERIFY items. Browser queue: GTAO seam v2 MEASURED PASS (fixture `gtao_horizon_seam_v2.txt`; the fogged
+planes-exclusion state is the fix candidate) — a short `--shots` frames re-run is next in the slot,
+then the candidate-wiring lane, then the V-64/65 paint slice (`tmp/v6465-paint-slice-brief.md`,
+citations re-verified post-`fd7442b`). Soak pulse:
 `grep "STATS\[LIVE" tmp/logs/roku03-soak-v0.25.47-20261207a.log | tail -1`;
 digest-6 liveness: `tail -1 tmp/v71/soak/digest6_driver.log`.
 
