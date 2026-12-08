@@ -3,6 +3,43 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-08 pre-dawn (night shift: the signed words landed and spent the night being re-witnessed)
+
+**Correction first**: the section below, written the previous evening, says the queue is EMPTY.
+It aged the same night — four cards were added (V-72 the lateral-floor publish, V-73 the AO
+seam fix, V-74 gate coverage, V-75 the painted-eye ceiling), and a scan of the entry list at
+03:37 measures **4 open VERIFY items**. The television keeps **v0.25.47**; the candidate zip
+**v0.25.48** is still undeployed. `main` is pushed through `7d83c52`; nothing was deployed to
+hardware.
+
+**The eight signed verdicts (V-64..V-71) executed and re-witnessed across the night.** The
+far-reef sheet at its signed 140 width: the scene-truth trace finds **0 sheet edges inside the
+frame across 8 cameras** (lane V68-T2, `tmp/v68/trace_presets_v1.txt`) and the pixel arm agrees
+— a full line audit of six fresh witness frames finds **0 in-frame sheet-edge markers**
+(lane WIT-A-L2, `tmp/v68/line_audit_witA_v2.txt`; the only ceiling-band hits are the reef
+wall's own lit coral steps, triaged as content). The shadow at the signed 0.40 reads
+**10.2 % mean depth over 2.41 % of frame**, inside the decade-old claim band (chain stage 3,
+`tmp/probe_chain_20261208.log`). The signed ceiling hue has a frozen-frame witness: a new pixel
+arm (`pilot/ceiling_band_pil.py` + `pilot/fixtures/ceiling_band_pixels_v1.txt`) reads **282.8**
+on old-regime frames — exactly the live-page probe's recorded number — and **275.0** on the
+signed frames against the sweep's predicted 274.8; the live-page re-witness itself is running
+as lane CH. The school floor's two cert-clean visits stand at fusion **25.4 / 28.5 %**, with
+one more visit queued on current bytes (lane SCH).
+
+**Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C) and on `ec10186` (WIT-1208D); the
+publish waves since (`b3975be`..`7d83c52`: census + ceiling pixel arm + divvying laws) are
+covered by the gated witness running now (WIT-1208E).
+
+**Roku**: device `.158` has been DOWN since ~20:58 on 2026-12-07 (DEVICE_DOWN again 03:37);
+the detached rearm watch is live and will re-arm the soak itself, max 36 h.
+
+**Fleet**: the `z13` provider row stayed benched all night (six dispatch refusals against an
+endpoint that answers healthy — census rule (0)); every lane, browser-driving included, ran
+clean on `josh-desktop`, which the lane-map note now records as the measured default.
+Night's disk line, from the new BAKE-03 census (`pilot/artifact_census.py`): 6.8 GiB of
+artifact caches, of which `tools/webgl/shots/` is 2.9 GiB under a post-verdict rule — nothing
+deletable until the verdicts are logged.
+
 ## Status snapshot — 2026-12-07 evening (the queue sits empty; the two executed verdicts' fix lanes are measured and waiting on a browser window)
 
 **The numbered human-word list is EMPTY**: all 38 VERIFY entries in `tools/review_page.py` read `status: "signed"`
