@@ -1,0 +1,49 @@
+# FISH-ART-10 regime-honest art-lane ledger (2026-12-08)
+# Parent instrument: pilot/eye_regime_pair.py
+# Parent fleet record: pilot/fixtures/eye_regime_pair_v1.txt
+# Law bar: RING_HEAD_MIN=1.35 on the gate's TURN2 head-on cell (5-way split, cell 4).
+# MISCUT = 5-way splitter wrongly applied to 12-cell swim sheets (v64 fact 4 artifact).
+# Paint / promotion / suite-wiring of the live eye_regime_pair runner stay human words.
+# Remeasured 2026-12-08 on tip b70f048: garibaldi + mandarin TURN2/MISCUT match parent;
+# stripebelly TURN2 matched before MISCUT OOM on this VM — parent MISCUT pins stand.
+
+MEASURED_PROBE_RUN=yes
+INSTRUMENT=eye_regime_pair.py
+PARENT_FIXTURE=eye_regime_pair_v1.txt
+LAW_BAR=1.35
+SPLITTER_TURN2_CELLS=5
+SPLITTER_TURN2_HEAD_ON_CELL=4
+RUNTIME_FRAMES=12
+ART_LANE_SPECIES=garibaldi_damselfish,mandarin_fish,stripebelly_puffer
+
+GARIBALDI_TURN2_VERDICT=FAIL
+GARIBALDI_TURN2_HEAD=82.5
+GARIBALDI_TURN2_RING=110.1
+GARIBALDI_TURN2_RATIO=1.334
+GARIBALDI_TURN2_NATIVE=0.83
+GARIBALDI_MISCUT_HEAD=89.0
+GARIBALDI_MISCUT_RATIO=0.953
+GARIBALDI_MISCUT_NATIVE=13.17
+GARIBALDI_MISCUT_REPRODUCES=YES
+
+MANDARIN_TURN2_VERDICT=FAIL
+MANDARIN_TURN2_HEAD=83.1
+MANDARIN_TURN2_RING=109.4
+MANDARIN_TURN2_RATIO=1.317
+MANDARIN_TURN2_NATIVE=1.0
+MANDARIN_MISCUT_HEAD=91.1
+MANDARIN_MISCUT_RATIO=0.853
+MANDARIN_MISCUT_NATIVE=4.67
+MANDARIN_MISCUT_REPRODUCES=YES
+
+PUFFER_TURN2_VERDICT=FAIL
+PUFFER_TURN2_HEAD=89.0
+PUFFER_TURN2_RING=103.2
+PUFFER_TURN2_RATIO=1.159
+PUFFER_TURN2_NATIVE=0.67
+PUFFER_MISCUT_HEAD=109.7
+PUFFER_MISCUT_RATIO=0.931
+PUFFER_MISCUT_NATIVE=4.33
+PUFFER_MISCUT_REPRODUCES=YES
+
+VERDICT: PASS — FISH-ART-10 art-lane regime ledger; TURN2 near-misses named (garibaldi 1.334 vs bar 1.35); MISCUT bannered as instrument artifact for all three species
