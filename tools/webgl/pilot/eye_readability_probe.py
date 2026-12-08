@@ -225,13 +225,13 @@ RING_THR_CEIL = 215.0  # FISH-ART-10-E2g (briefs/brief-eye-e2g.md, 2026-11-29;
 # the art.
 #
 # Therefore the law is domain-bounded instead of re-tuned: a head brighter than
-# SUNLIT_HEAD_MAX is OUT-OF-RANGE - measured and reported (numbers stay in the
-# JSON), never judged. That is the E1 posture (a pixel heuristic calibrated on
-# other species is not a fleet verdict), not a waiver: nothing is declared
-# healthy, the probe simply stops emitting verdicts outside its demonstrated
-# range. EYE_OUT_OF_RANGE below records the six species that measured there, so
-# a species moving into or out of the band is a gate FAIL until re-verified -
-# brightening art cannot silently silence the gate.
+# SUNLIT_HEAD_MAX leaves the *contrast-ratio* domain - the ring/head bar has
+# never been demonstrated there (E1 posture). AMENDED 2026-12-08 (VERIFY-75
+# option B): those heads are no longer left unjudged. They clear by a tank-scale
+# look plus pupil contrast (disc/head bounded by the cleared PASS anchors
+# below); the ratio FAIL path does not apply. EYE_OUT_OF_RANGE still records the
+# six species in the band so a move into or out of it is a gate FAIL until
+# re-verified - brightening art cannot silently silence the gate.
 SUNLIT_HEAD_MAX = 120.8   # brightest human-cleared PASS head (green_chromis)
 EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
     'convict_tang': 142.5,
@@ -241,12 +241,11 @@ EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
     'parrotfish': 136.2,
     'yellow_tang': 150.7,
 }
-# Advisory (report-only, never gating): on an out-of-range head the eye can
-# still be judged by pupil contrast, and the cleared PASS anchors bound that
-# ratio: achilles 0.30, blue_tang 0.41, saddle 0.63, flame 0.52, raccoon 0.17,
-# queen 0.55, chromis 0.45 -> 0.17..0.63. A pupil brighter than 0.63x its own
-# head is paler than every eye a human has cleared; the probe says so out loud
-# and names art review, but does not fail the sheet (out-of-range = unjudged).
+# V-75 B clearance (gating on out-of-range heads): cleared PASS anchors bound
+# pupil contrast at disc/head 0.17..0.63 (achilles 0.30, blue_tang 0.41,
+# saddle 0.63, flame 0.52, raccoon 0.17, queen 0.55, chromis 0.45). A pupil
+# darker than 0.63x head, or a bright annulus (arc >= ARC_MIN), clears; a
+# pupil paler than every cleared PASS eye fails as art review.
 PUPIL_PASS_RATIO_MAX = 0.63
 # VERIFY-50 (2026-12-03): species whose published eye measure comes back NO_LEGAL_SPOT - under the
 # shipped strict halo bound no measurement spot keeps its whole periocular halo on the fish, so the
@@ -345,6 +344,28 @@ def load_fleet(path=None, quiet=True):
 
 def lum(rgb):
     return 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
+
+
+def pupil_contrast_clearance(disc):
+    """V-75 B: on a sunlit (out-of-ratio-domain) head, clear by pupil contrast.
+
+    Returns (cleared, pupil_ratio, note). A missing disc cannot clear.
+    Cleared when a bright annulus is present (arc >= ARC_MIN) OR the pupil is
+    at most PUPIL_PASS_RATIO_MAX of head mean (the palest cleared PASS anchor).
+    """
+    if not disc:
+        return False, None, 'no disc to score pupil contrast'
+    dr = float(disc.get('disc_over_head', 1.0))
+    arc = float(disc.get('arc', 0.0))
+    if arc >= ARC_MIN:
+        return True, dr, ('bright annulus present (arc %.2f) on a sunlit head'
+                          % arc)
+    if dr <= PUPIL_PASS_RATIO_MAX:
+        return True, dr, ('dark pupil reads against the sunlit head (%.2fx)'
+                          % dr)
+    return False, dr, ('pupil %.2fx head is paler than every cleared PASS '
+                       'eye (0.17-%.2fx) - art review'
+                       % (dr, PUPIL_PASS_RATIO_MAX))
 
 
 def boxsums(mask, vals, rad):
@@ -623,17 +644,19 @@ def measure_cell(arr):
                        near_legal={k: loose[k] for k in ('pos', 'r', 'arc', 'bg_in_ring',
                                                          'disc_luma', 'ring_luma')})
             if Hm > SUNLIT_HEAD_MAX:
-                # the calibrated-domain statement still outranks this state (same registry
-                # law as OUT-OF-RANGE; no fleet species is in both states on current bytes)
+                # V-75 B: leave the ratio domain; without a legal disc there is
+                # no pupil-contrast clearance path (same registry law as the
+                # out-of-range band; no fleet species is in both states today).
                 out['law_domain'] = 'out-of-range'
                 out['in_domain_verdict'] = 'NO_LEGAL_SPOT'
                 out['in_domain_reason'] = out['reason']
-                out['verdict'] = 'OUT-OF-RANGE'
-                out['reason'] = ('head %.1f > calibrated domain %.1f: ring law never '
-                                 'demonstrated on heads this bright (no verdict)'
+                out['clearance'] = 'pupil-contrast'
+                out['pupil_contrast'] = None
+                out['verdict'] = 'FAIL'
+                out['reason'] = ('pale pupil: whole-halo rule cannot measure a '
+                                 'pupil for V-75 clearance on sunlit head %.1f '
+                                 '(ratio domain %.1f)'
                                  % (Hm, SUNLIT_HEAD_MAX))
-                out['advisory'] = ('whole-halo rule cannot measure the eye on a sunlit '
-                                   'head (no verdict)')
             return out
 
     if best is None:
@@ -673,30 +696,29 @@ def measure_cell(arr):
         out['reason'] = 'fused band (eye row lacks bright gap)'
 
     # ---- calibration domain (2026-12-01 reformulation, VERIFY-37) -----------
-    # Above SUNLIT_HEAD_MAX the ring law has never been demonstrated (see that
-    # constant's derivation) and its head-mean self-reference cannot be
-    # satisfied by any amount of art. So the numbers are still measured and
-    # recorded, but no verdict is emitted: out-of-range is a statement about
-    # the detector's proven range, never a claim that the eye reads well.
+    # Above SUNLIT_HEAD_MAX the ring/head ratio law has never been demonstrated
+    # (see that constant's derivation) and its head-mean self-reference cannot
+    # be satisfied by any amount of art. VERIFY-75 option B (2026-12-08): stop
+    # applying the ratio FAIL path here; clear (or convict) by pupil contrast
+    # instead. law_domain stays 'out-of-range' so EYE_OUT_OF_RANGE teeth still
+    # catch an unrecorded move into or out of the band.
     if Hm > SUNLIT_HEAD_MAX:
         out['law_domain'] = 'out-of-range'
         out['in_domain_verdict'] = out['verdict']
         out['in_domain_reason'] = out.get('reason', '')
-        out['verdict'] = 'OUT-OF-RANGE'
-        out['reason'] = ('head %.1f > calibrated domain %.1f: ring law never '
-                         'demonstrated on heads this bright (no verdict)'
-                         % (Hm, SUNLIT_HEAD_MAX))
-        dr = disc.get('disc_over_head', 1.0)
-        if disc.get('arc', 0.0) >= ARC_MIN:
-            out['advisory'] = ('bright annulus present (arc %.2f) on a sunlit head'
-                               % disc['arc'])
-        elif dr > PUPIL_PASS_RATIO_MAX:
-            out['advisory'] = ('pupil %.2fx head is paler than every cleared PASS '
-                               'eye (0.17-0.63x) - eye may read flat, art review'
-                               % dr)
+        out['clearance'] = 'pupil-contrast'
+        cleared, dr, note = pupil_contrast_clearance(disc)
+        out['pupil_contrast'] = dr
+        out['advisory'] = note
+        if cleared:
+            out['verdict'] = 'PASS'
+            out['reason'] = ('pupil contrast: cleared on sunlit head %.1f '
+                             '(ratio domain %.1f; %s)'
+                             % (Hm, SUNLIT_HEAD_MAX, note))
         else:
-            out['advisory'] = ('dark pupil reads against the sunlit head (%.2fx)'
-                               % dr)
+            out['verdict'] = 'FAIL'
+            out['reason'] = ('pale pupil: %s (sunlit head %.1f, ratio domain %.1f)'
+                             % (note, Hm, SUNLIT_HEAD_MAX))
     return out
 
 
@@ -734,13 +756,11 @@ def run_species(stem):
         entry['verdict'] = 'FAIL'
     elif 'NO_LEGAL_SPOT' in verdicts:
         # VERIFY-50: the strict rule could not measure either side. Unjudged, not a
-        # pass (same non-collapsing posture as OUT-OF-RANGE below).
+        # pass (never a silent green).
         entry['verdict'] = 'NO_LEGAL_SPOT'
-    elif 'OUT-OF-RANGE' in verdicts:
-        # A sunlit head is unjudged, not a pass. Collapsing it to PASS would
-        # hide the domain (VERIFY-37).
-        entry['verdict'] = 'OUT-OF-RANGE'
     else:
+        # V-75 B: sunlit heads return PASS/FAIL via pupil contrast from
+        # measure_cell; collapsing them is no longer a domain hide.
         entry['verdict'] = 'PASS'
     return entry
 
@@ -807,19 +827,25 @@ def _fleet_measure(json_path):
                 rec.update({'class': 'law-gap', 'head_on_cell': cell,
                             'law_gap_verdict': m})
                 n_law_gap += 1
-            elif m.get('verdict') == 'OUT-OF-RANGE':
-                # Sunlit baseline from the 21-species film (SUNLIT_HEAD_MAX),
-                # not 1.35x this head's own mean. The verdict is not FAIL.
-                print('EYE-PROBE %s OUT-OF-RANGE sunlit baseline %.1f '
-                      '(not 1.35x own-head; %s)'
-                      % (stem, SUNLIT_HEAD_MAX, m.get('reason', '')))
+            elif m.get('law_domain') == 'out-of-range':
+                # V-75 B: sunlit heads leave the ratio domain and clear (or
+                # convict) by pupil contrast. Class stays out-of-range so
+                # EYE_OUT_OF_RANGE domain teeth still fire; verdict is PASS/FAIL.
+                pc = m.get('pupil_contrast')
+                pc_s = ('%.3f' % pc) if isinstance(pc, (int, float)) else 'N/A'
+                print('EYE-PROBE %s %s pupil-contrast=%s sunlit baseline %.1f '
+                      '(%s)'
+                      % (stem, m.get('verdict'), pc_s, SUNLIT_HEAD_MAX,
+                         m.get('reason', '')))
                 rec.update({'class': 'out-of-range', 'head_on_cell': cell,
-                            'verdict': 'OUT-OF-RANGE', 'measure': m})
+                            'verdict': m.get('verdict'), 'measure': m})
                 n_out += 1
+                if m.get('verdict') == 'FAIL':
+                    fails.append((_checks_passed(m), stem))
             elif m.get('verdict') == 'NO_LEGAL_SPOT':
                 # VERIFY-50: the strict whole-halo rule has no legal spot on this fish, but the
                 # retired bound found one that passes the full law. Unjudged, not a defect - it
-                # must never reach the fails list (same wall-class posture as OUT-OF-RANGE).
+                # must never reach the fails list.
                 print('EYE-PROBE %s NO-LEGAL-SPOT (%s)' % (stem, m.get('reason', '')))
                 rec.update({'class': 'no-legal-spot', 'head_on_cell': cell,
                             'verdict': 'NO_LEGAL_SPOT', 'measure': m})
@@ -859,6 +885,7 @@ def _fleet_measure(json_path):
                    'no_face_reasons': {k: NO_FACE_REASON[k] for k in sorted(NO_FACE)
                                        if k in NO_FACE_REASON},
                    'sunlit_head_max': SUNLIT_HEAD_MAX,
+                   'pupil_pass_ratio_max': PUPIL_PASS_RATIO_MAX,
                    'ring_bg_max': RING_BG_MAX,
                    'ring_bg_loose_ref': RING_BG_LOOSE_REF,
                    'eye_out_of_range': dict(sorted(EYE_OUT_OF_RANGE.items())),
@@ -914,19 +941,26 @@ def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
     actual = {}
     measured_oor = {}
     measured_nls = {}
+    pupil_fails = {}
     for stem, rec in results.items():
         base = stem[:-2] if stem.endswith('_r') else stem
         if rec['class'] == 'gated' and rec['verdict'] == 'FAIL':
             actual[base] = _check_name(rec['measure'])
         elif rec['class'] == 'out-of-range':
             measured_oor[base] = rec['measure'].get('head_mean_luma')
+            # V-75 B: out-of-range heads clear by pupil contrast; a pale pupil
+            # is a real gate FAIL (not the old unjudged wall).
+            if rec.get('verdict') == 'FAIL':
+                pupil_fails[base] = (rec['measure'].get('pupil_contrast'),
+                                     _check_name(rec['measure']))
         elif rec['class'] == 'no-legal-spot':
             measured_nls[base] = (rec['measure'].get('near_legal') or {}).get('bg_in_ring')
     problems = []
-    # Domain-boundary teeth (2026-12-01): out-of-range means "the detector has
-    # no demonstrated range here", not "the art is fine". A species that DRIFTS
-    # into the band (brightened art, new sheet) must not silence the gate, and
-    # a recorded row that comes back into range must be re-judged, not ignored.
+    # Domain-boundary teeth (2026-12-01): out-of-range means "the contrast-ratio
+    # law has no demonstrated range here". A species that DRIFTS into the band
+    # (brightened art, new sheet) must not silence the gate, and a recorded row
+    # that comes back into range must be re-judged, not ignored. V-75 B keeps
+    # these teeth and adds pupil-contrast clearance as the positive check.
     for s in sorted(set(measured_oor) - set(oor)):
         problems.append('NEW OUT-OF-RANGE %s: head %.1f > %.1f (brightened or new '
                         'sheet - human re-verify before it leaves the gate)'
@@ -934,6 +968,10 @@ def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
     for s in sorted(set(oor) - set(measured_oor)):
         problems.append('DOMAIN MOVE %s: recorded out-of-range but now measures in '
                         'range - re-judge and update EYE_OUT_OF_RANGE' % s)
+    for s in sorted(pupil_fails):
+        pc, why = pupil_fails[s]
+        pc_s = ('%.3f' % pc) if isinstance(pc, (int, float)) else 'N/A'
+        problems.append('PUPIL FAIL %s: pupil_contrast=%s (%s)' % (s, pc_s, why))
     # VERIFY-50 teeth (2026-12-03; project law: inconclusive is a blocker, never a
     # silent green): NO_LEGAL_SPOT means the rule
     # cannot measure the eye - an unjudged fish, never a silent green, so both
@@ -954,6 +992,7 @@ def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
         if not actual[s].startswith(baseline[s]):
             problems.append('DRIFT %s: baseline "%s", measured "%s"'
                             % (s, baseline[s], actual[s]))
+    # Green = in-domain ratio PASS plus V-75 pupil-contrast clears on sunlit heads.
     n_pass = sum(1 for r in results.values() if r.get('verdict') == 'PASS')
     return problems, actual, measured_oor, measured_nls, n_pass
 
