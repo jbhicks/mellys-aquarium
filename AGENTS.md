@@ -341,7 +341,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   was "verified" by curling HTTP 200s, yet the child's page never booted — the studio
   imported `particles.js` and `utils/` modules nobody had requested; a 200 on the index
   proves the server, not the app; the browser-boot literal the lane waits on is the
-  only pre-run that counts, and the child's honest FILM_ERROR was the system working).
+  only pre-run that counts, and the child's honest FILM_ERROR was the system working);
+  (5) a quoted **cleanup** command must be safe against the shell running it — a bare
+  `pkill -f "filmsb/…"` matches its own command line (measured 2026-12-07 night: it killed
+  the checking shell, exit 143, root-side once and then in the child's lane; the bracketed
+  pattern `pkill -f "[f]ilmsb/…"` cannot self-match, and the v2 brief's `ports free` literal
+  then passed).
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
@@ -449,6 +454,11 @@ tree alone and must be copied in).
   committed, gates green — fast-forward-push `origin main`. This is publish
   only: it never substitutes for the separate deploy word. Force-pushes,
   non-ff pushes, and pushing `wip/`/`eval/` branches stay human decisions.
+- **A commit wave on a landing day must carry its coord journal line before the
+  push** (measured 2026-12-08: the suite witness honestly reddened `coord-handoff`
+  because root pushed the V-75 wave with no journal entry for the new day — the day
+  changes at midnight and the duty slot forgets). Write the journal entry as part of
+  the first wave of the day, not as a follow-up fix.
 
 ## Relevant docs
 

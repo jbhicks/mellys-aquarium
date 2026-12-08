@@ -313,8 +313,15 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   measure_cell). **V-75 OPENED** (paint-ceiling-card-75: A anatomical repaint / B widen the E1 domain with
   the eye-size term / C hold) with evidence panel + fixture; Mandarin skin anchor in hand ((1819,625) r=40,
   lane P6 honest return; root eye pass: real eye, chromatically strong, luma-flat); DECISION-LOG amended.
-  NEXT: panel publish (job in flight, `cat tmp/v6465/panel_run.log` for WROTE) -> hub regen + served-proof
-  -> commit/push -> suite witness lane; the paint family QUEUES on the V-75 word.
+  **PUBLISHED + WITNESSED (00:26-00:38):** panel eye-passed then published `shots/V64/paint_ceiling_panel_v1.png`;
+  hub regen + served-proof (verify.html carries gloss + panel link http=200); card rewritten to the bar —
+  `--check` PASS grade 5.6 after it convicted my own 46-word sentence, cadence, jargon, and mislabeled
+  baselines (through `3e24865`). Suite witness lane WIT-1208A (josh-desktop): **GREEN 48/48, exit 0** on
+  `3e24865` (`tmp/suite_witness_20261208a.txt`). Puffer anchored (addendum v1b: skin-scale ring_head 1.16 at
+  CAND 0 (1666,347) r=96 vs shipped-sheet 0.93 — the ceiling binds all three in-domain FAILs; root eye pass:
+  real blue eye). Paint family + V-56 order **QUEUED on the V-75 word**. NEXT (G1 lane, josh-desktop): read-only
+  GTAO-v2 wiring plan forensics per plan gate — `cat tmp/v75-g1-brief.md`; on its return root approves the diff,
+  then the wiring + seam-probe witness lanes follow.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

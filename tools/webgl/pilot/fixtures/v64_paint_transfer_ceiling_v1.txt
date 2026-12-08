@@ -72,3 +72,20 @@ C. Runtime-side contrast (periocular emphasis in the tank shader) — rejected b
   (masked profile replay quoted above from 23:55 session output).
 - production sheets: .venv/bin/python tools/webgl/pilot/eye_readability_probe.py
   --file images/fish/<stem>_r.png  (numbers quoted from direct measure_cell runs).
+
+## Addendum v1b (00:40): stripebelly_puffer anchored — the third in-domain FAIL
+
+- No flat skin PNG exists for the puffer (verified: tools/fish-3d/build/skins/ has none);
+  the only texture is embedded in the GLB. Extracted byte-exact with
+  tmp/v6465/glb_extract_image.py: 2044x904 RGB, sha256 d765af808400ab08... ->
+  tmp/v6465/skin_painted/puffer_embedded.png.
+- Skin anchor probe (record tmp/v6465/skin_eye_puffer_run_v1.txt, PROBE DONE, rc=0):
+  CAND 0 pos=(1666,347) r=96 core=60.4 ring=120.0 ring_disc=1.99 ring_head=1.16 arc=0.26;
+  CAND 1 (1664,342) r=88 ring_head=1.14; CAND 2 r=80 1.12; CAND 3 r=72 1.08;
+  CAND 4 (1672,334) r=64 1.01. head_mean=103.9 band=x[1226:2044]y[90:542].
+- Root eye pass (00:36, candidates_montage.png): CAND 0/1 cluster is the real eye —
+  dark pupil with the pale blue periocular ring of life; anchor stands.
+- Meaning for the ceiling: the puffer's ring is ALREADY 1.16x head at skin scale and the
+  shipped cell still reads 0.93 (fact 4) — the projection, not the art amplitude, is the
+  binding constraint for all three in-domain FAILs. Sheet regime named per law: skin-scale
+  1.16 (this addendum) vs shipped-sheet 0.93 (fact 4) are different instruments.
