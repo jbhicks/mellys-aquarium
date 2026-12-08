@@ -334,7 +334,18 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   (sha e3d99596ca5dcdf4, tree since restored to `9d669c0572dd2267`): **the wiring is QUEUED on the V-73 human
   word** — `tmp/gtao-seam-v3-wire-brief.md` (20:28, revert-after contract) and hub verdict V-73 own exactly this
   look (brief-lint (6)). One-command land when the word arrives: `--check` then `--apply`.
-  NEXT: fleet keeps turning on unblocked rows; the V-73 queue is human-side, not a lane.
+  **LEDGER 02:1x (A duty):** suite witness WIT-1208B (josh-desktop) **GREEN 48/48** on `36d8757`
+  (`tmp/suite_witness_20261208b.txt`); boot attestation ZR-1 re-run returned **STOCK**
+  (`wrapped False fog False`, rc 0) on the reverted bytes — moved to josh-desktop after the 4th z13
+  dispatch refusal; `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail, natural=True)` reproduced root-side 01:30
+  (the row's own expected literal); `card_number_audit --sweep` now **0 convictions on 4 open cards** —
+  instrument STRIP fixed (a `tmp/v66/...glb` path token fabricated a "66"; same checker-regex class as
+  FISH-ART-10 E1), cards corrected to measured values (GTAO 0.371 / 0.031 worst wired deltas, paint
+  PASS-head span 33.7-98.5), far-fan 57x56 px promoted to tracked `pilot/fixtures/fan_card_projection_v1.txt`
+  (was in gitignored shots/V66 only — hub-quotable evidence must be tracked); hub regen + served-proof
+  (0.371/33.7-98.5/57x56 all present on the served page); witness_pass A re-shot 6 frames with every
+  camera now recorded (`shots/WIT-A-manifest.json`, fleet 4a51e71da44b, 18 fish) so the plane-edge trace
+  covers all six views. NEXT: fleet keeps turning on unblocked rows; the V-73 queue is human-side, not a lane.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

@@ -44,7 +44,7 @@ STRIP = [
     (r"\b\d{4}-\d{2}-\d{2}\b", " "),        # dates
     (r"\b(19|20)\d{2}\b", " "),             # bare years ("the 2026 figure")
     (r"\bv?\d+\.\d+\.\d+\b", " "),          # version strings (v0.25.47)
-    (r"[\w/.-]+\.(?:png|jpg|json|py|txt|log|md|js|brs)\b", " "),   # paths and filenames
+    (r"[\w/.-]+\.(?:png|jpg|json|py|txt|log|md|js|brs|glb|gltf)\b", " "),   # paths and filenames
     (r"https?://\S+", " "),
 ]
 

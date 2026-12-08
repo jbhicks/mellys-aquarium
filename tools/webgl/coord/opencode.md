@@ -1462,3 +1462,14 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: suite witness lane (josh-desktop) on the new tip; z13 re-probe with a small lane before
   reclaiming browser work; keep dispatching unblocked backlog rows.
 - blocked_by: unchanged — V-75/V-73 words, 15 hub VERIFY items, ROKU-03 device.
+- 2026-12-08 02:1x (A-opencode, night shift addendum 2): card-number audit wave CLOSED CLEAN —
+  `--sweep` 0 convictions on 4 open cards. Instrument fix (STRIP now eats .glb/.gltf paths; a
+  `tmp/v66/…glb` token had fabricated a "66"), three cards corrected to measured values (GTAO
+  0.371/0.031, paint 33.7-98.5 + ceiling fixture addendum v1c, far-fan 57x56 px promoted into tracked
+  `pilot/fixtures/fan_card_projection_v1.txt` from the gitignored V66 density sweep). `--check` PASS
+  102 cards; hub regen + served-proof. WIT-1208B GREEN 48/48 on 36d8757; ZR-1 boot attestation
+  STOCK on reverted bytes (z13 still refused dispatch — 4th — ran on josh-desktop); beh01 law
+  literal reproduced root-side; witness_pass A re-shot 6 frames, all six cameras now in the manifest.
+- next: plane_edge_trace --with-presets against the refreshed WIT-A manifest (lane, josh-desktop);
+  keep dispatching unblocked rows; suite witness after this wave.
+- blocked_by: unchanged — V-75/V-73 words, 15 hub VERIFY items, ROKU-03 device.

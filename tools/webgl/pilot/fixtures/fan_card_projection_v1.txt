@@ -1,0 +1,24 @@
+# fan_card_projection_v1.txt - the projected size of every sea fan, measured from the live scene
+
+Recorded 2026-12-08 by promoting the measured per-instance table from the V-66 witness run
+(source bytes: tools/webgl/shots/V66/fan_instances.txt, produced 2026-12-07 by the density probe
+walking window.__corals world matrices against the poster camera; that directory is gitignored,
+so this tracked copy is the citation the hub V-72 card quotes). Poster camera at [0, 2.6, 48].
+
+7 fan instances (FanCoralSkin scan meshes grouped by root):
+root                         dist  screen px      tris tri/px2   patch? world
+Scene                        24.3    100x164     71998     4.0        - [3.1, -7.1, 26]
+Scene                        42.2    126x100     71998     6.0        - [-20, -6.9, 12.1]
+Scene                        56.3      63x68     71998    17.0        - [24, -7, -2]
+Scene                        60.7      77x70     71998    13.0        - [11, -6.7, -10.9]
+Scene                        65.0      57x56     71998    22.0      YES [-6, -6.9, -16]
+Scene                        77.8      42x46     71998    37.0        - [14, -6.9, -28]
+Scene                        78.9      37x47     71998    42.0      YES [-8, -6.9, -30]
+
+on-screen fans: 5   distance min/median/max: 56.3 / 65.0 / 78.9
+screen area min/median/max px^2: 1739 / 3192 / 5390
+
+Reading for the card: a far fan at 65.0 units projects 57x56 px while carrying 71,998 triangles,
+i.e. about 22 triangles per square pixel - the density the speckle fault came from. The 8-face
+crossed cutout (tris.card=8, fan_card_coverage_v2.json) replaces it at the two patch-flagged
+instances and the other card-range fans.

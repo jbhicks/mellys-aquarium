@@ -486,7 +486,7 @@ CURATED = [
   "Witness = one round of looking at frozen frames.\n"
   "Cutout = a flat picture on a thin sheet, used instead of a 3D model far away.\n"
   "Crossed sheet = two sheets standing like an open book, so the fan reads from the side too.\n\n"
-  "WHAT CHANGED. A far fan sits about 65 units back, so it covers only about 57 by 56 pixels. "
+  "WHAT CHANGED. A far fan sits about 65 units back, so it covers only 57x56 px. "
   "The old scan carried about 72,000 faces there - about 22 in one pixel. Branches that thin "
   "cannot be drawn. So the fan broke into speckles. The far fans are now one crossed "
   "cutout: 8 faces, baked from our own scan. Coverage against the true shape is 1.078, 1.129 "
@@ -512,6 +512,7 @@ CURATED = [
   "from the side.",
   "shots/V66/rewitness_poster.png, shots/V66/rewitness_corner-left.png, shots/V66/rewitness_low-sand.png, "
   "pilot/fixtures/fan_card_coverage_v2.json, pilot/fixtures/fan_card_shadow_v1.txt, "
+  "pilot/fixtures/fan_card_projection_v1.txt, "
   "pilot/fixtures/fan_card_shadow_coverage_v1.txt, "
   "pilot/fixtures/fan_card_shadow_coverage_verdict_v1.txt",
   "tmp/v66-card-shadow-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
@@ -525,11 +526,11 @@ CURATED = [
   "sand line. Their edge used to draw a hard dark row. Now those sheets skip the depth pass, "
   "and the darkening fades with distance, as water fog does. We call this the fogged-exclusion "
   "state. The probe priced six seam bands against the same frame with AO off. None stepped "
-  "more than 0.37 luma; five barely moved at all. A half-measure, exclusion without the fade, "
+  "more than 0.371 luma; five barely moved at all. A half-measure, exclusion without the fade, "
   "still painted a twelve-luma shelf where the sea floor ends. Fogged, that shelf reads under "
   "one luma, matching the AO-off frame. Foreground corals keep their contact shadow: it reads "
   "3.42 luma deep there, against a 1.5 floor. We also ran the page with this wired in as "
-  "production. Every seam band read within 0.04 luma of the AO-off frame, and coral shadows "
+  "production. Every seam band read within 0.031 luma of the AO-off frame, and coral shadows "
   "held at 3.4.\n\n"
   "HOW TO LOOK. The first three frames come from the test page running the fix. The wide view "
   "sits beside the plain AO-off frame, then the surface view follows. The last frame is the "
@@ -581,8 +582,8 @@ CURATED = [
   "chain. Inside the measured window it survived as +13, ratio 1.02. White cannot go "
   "brighter than white, and that window sits six pixels wide beside a dark pupil - the gap "
   "is structural at this eye size.\n\n"
-  "WHY OTHER FISH PASS. Every fish cleared here has a darker head: 33-98 luma, most under "
-  "84. On a head of 34, the bar costs only +14. The three that fail now are all bright "
+  "WHY OTHER FISH PASS. Every fish cleared here has a darker head: 33.7-98.5 luma, most under "
+  "84. On a head of 33.7, the bar costs only +14. The three that fail now are all bright "
   "heads with small projected eyes: garibaldi 0.95, mandarin 0.85, puffer 0.93, on the "
   "shipped sheets.\n\n"
   "HOW TO LOOK. The panel's top row shows three garibaldi eyes at eight times zoom: no "
@@ -2462,7 +2463,7 @@ VERIFY = [
           "Shadow and wiring numbers are measured. Nothing ships until you accept."},
 {"vid": "V-73", "card": "gtao-seam-card-73", "status": "open",
  "title": "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
- "short": "The fogged-exclusion AO state measures within 0.37 luma of the pass-off frame on all "
+ "short": "The fogged-exclusion AO state measures within 0.371 luma of the pass-off frame on all "
           "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it."},
 {"vid": "V-74", "card": "gate-cov-card-74", "status": "open",
  "title": "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",

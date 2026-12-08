@@ -89,3 +89,10 @@ C. Runtime-side contrast (periocular emphasis in the tank shader) — rejected b
   shipped cell still reads 0.93 (fact 4) — the projection, not the art amplitude, is the
   binding constraint for all three in-domain FAILs. Sheet regime named per law: skin-scale
   1.16 (this addendum) vs shipped-sheet 0.93 (fact 4) are different instruments.
+
+## Addendum v1c (02:05): PASS-head span measured from the gate JSON (card-number audit follow-up)
+
+- Script-measured 2026-12-08 02:00 from pilot/eye_readability_gate.json (the shipped
+  2026-12-04 snapshot): the seven PASS heads span 33.7 (achilles_tang) to 98.5
+  (queen_angelfish); five of seven sit at or under 83.5. This is the measured floor behind
+  fact 6's "<= 98.5 with most <= 83.5", published so hub prose can quote 33.7 by name.
