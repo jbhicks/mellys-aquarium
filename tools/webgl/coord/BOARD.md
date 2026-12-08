@@ -292,8 +292,20 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   (hit the child too) fixed with bracket patterns in the v2 brief. **P3b RE-DISPATCHED z13
   23:33** + **P4 convict ratio-sweep LANED josh-desktop 23:33** (sim measured: convict cheb
   1.28 @1.68 — under law at sheet scale; sweep 1.68-2.20, `tmp/v6465-p4-brief.md`, calibration
-  literal quoted from the pre-run). NEXT (after returns): root eye pass + probe adjudication
-  vs ship (159-class parity), ratio pick from the P4 curve, then fish_gate sheet stages.
+  literal quoted from the pre-run). **PAINT-vs-BAKE MEASUREMENT (23:48, root):** P3b returned
+  OK with every literal (GLB sha attested in film row, 24 negs, bake rc=0) and the verdict
+  line `EYE-PROBE garibaldi_damselfish_studio12_r FAIL ring edge` — parity with unpainted.
+  A/B at the gate's own anchor: texture paint (+43 luma at radius 42-80) lands at sheet radius
+  ~3-6 px at ~5% survival (+2.1 luma); the probe ring window (7-13 px) is untouched
+  (delta -0.1). The x17 whole-body sim proxy was WRONG for the eye (GLB films the pupil disc
+  ~13 px across a 110 px cell). No third guess (correction-loop cap): a luminance-ladder
+  CALIB paint (bands 80/120/160/200 texture px at +60/+120/+180/+240, GLB sha `1b2168c5`,
+  swap VERIFIED) films now as **lane P5 (z13, brief `tmp/v6465-p5-brief.md`)** to measure the
+  transfer function before the final paint. **Lane P6 (josh-desktop): mandarin skin anchor**
+  (in-domain ring-FAIL species #2 of 3 per gate snapshot; puffer has no flat skin — embedded
+  only, extraction is the follow-on). Convict film PARKED until the curve exists. NEXT: on P5
+  return, root measures the ladder→sheet curve, authors the final paint geometry, films the
+  real candidate, then fish_gate sheet stages + contact sheet.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

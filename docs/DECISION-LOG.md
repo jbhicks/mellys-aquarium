@@ -9659,3 +9659,28 @@ V-64..V-71.
   sha-verified candidate GLB) failing the eye probe at sheet scale, or the root eye pass
   finding the paint reads artificial in the rendered frames. Candidate only: no gate, no
   manifest, no tracked byte moved.
+
+## 2026-12-07 23:48 — the skin paint met the real bake, and the bake spoke back [A]
+
+- **Measured.** The garibaldi film candidate (lane P3b, `tmp/v6465/cand_sheet/`, GLB sha
+  `448347a5` attested in the film row) returns `EYE-PROBE … FAIL ring edge` — identical
+  verdict to the unpainted sheet. A/B measurement at the gate's own anchor (disc (246,21)
+  native, r=6.5): the painted Chebyshev annulus (texture 42-80 px, +43 luma on the skin)
+  lands at sheet radius ~3-6 px and lifts only **+2.1 luma**; the probe's ring window
+  (Cheb 7-13 px) shows **delta -0.1** — the paint never reaches the measured band, and
+  what does arrive arrives at ~5% amplitude. The texture→cell projection is neither the
+  ×17 whole-body proxy the sim assumed (the GLB films the eye far larger — pupil disc
+  ~13 px across a 110 px cell) nor linear-survival.
+- **Ruled.** No more guessed geometry (correction-loop cap): a luminance-ladder
+  calibration paint (four bands at texture radius 80/120/160/200, +60/+120/+180/+240,
+  `tmp/v6465/paint_transfer_calib.py`, candidate GLB `1b2168c5`) is being filmed through
+  the same sandbox (lane P5) to measure the transfer function — radius mapping AND
+  survival — before the final paint is authored. Convict film stays parked until the
+  curve exists (same bake, so its paint would fail the same way).
+- **Also measured.** The gate's fleet snapshot names three in-domain ring FAILs —
+  garibaldi, mandarin_fish, stripebelly_puffer — the exact class this pipeline serves;
+  mandarin's skin anchor is being probed (lane P6). The convict/yellow_tang class is
+  OUT-OF-RANGE by the 2026-12-01 E1 domain reformulation: the ring law deliberately
+  emits no verdict above head 120.8, so those species are judged by human tank-scale
+  eyes (V-65's actual complaint) with the probe's pupil-contrast advisory (0.17-0.63
+  cleared band) as the numeric witness — not by a LAW-MET line.
