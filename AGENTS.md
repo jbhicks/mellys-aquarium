@@ -336,7 +336,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   also clears the HF cache copy — deleting a file under `~/models` would not, the
   checkpoint lives in Lemonade's own cache). SSH :22 to .196 times out from .49, so
   that delete is a hands-on-machine (or human) action. Probe law: an empty
-  Lemonade response at a guessed route is not absence — check `/api/v1/...` first. FULL model ids are
+  Lemonade response at a guessed route is not absence — check `/api/v1/...` first.
+  CLOSED 2026-12-07 (human ran the delete on z13): catalog now lists ONLY
+  `Qwen4-35B-A3B-Uncensored-Q4_K_M` (health ready); a live chat completion answered
+  in ~1 s, and the fleet sidebar shows the machine correctly. The plugin was
+  verified read-only toward fleet endpoints (one GET-only getJson helper; the only
+  POSTs in it are kimi.com auth), and nothing under `~/.config/opencode/` names
+  the deleted model, so no config or probe path can trigger a re-download. FULL model ids are
   required — shortened forms are not dispatch-usable (measured by dispatch error);
   `josh-desktop/qwen4-35b-a3b-compact` (.221, the only second GPU host, tool-call
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
