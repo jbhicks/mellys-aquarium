@@ -484,6 +484,15 @@ reef-base flank overhangs `7.14%` static / `10.72%` full_day with top-3
 void layers `fg_left,fg_right,fg_left`. Synthetic detector controls stay
 on `reefbase-void-selftest`. Shadow-floor / art lift remains human-gated.
 
+**FISH-ART-03 hole/dust/clipping census (remeasured 2026-12-08):** suite
+stage `fish-art03-holes-census` pins
+`pilot/fixtures/fish_art03_holes_census_v1.txt` — sheet space **24 species /
+0 fail / 48 of 48 clean** (`sheet_holes_probe`: dust/body/big/hard-edge all
+0) and `clip_rim_probe` READING **resample fringe none / interior shading
+clip none**. The stage re-runs both instruments live against shipped sheets.
+`render_holes_probe` (browser SILs) and the simulator-composite clause stay
+hand-run / human-gated; no fleet art rewrite in this close-out.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.

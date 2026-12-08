@@ -1,0 +1,25 @@
+# FISH-ART-03 hole / dust / clipping census (remeasured 2026-12-08)
+# Instruments: sheet_holes_probe.py (sheet space) + clip_rim_probe.py (absolute-zero rim)
+# Tip measured: e7fa161 (post FISH-ART-10 ledger). No fleet art rewrite in this close-out.
+# render_holes_probe (studio SIL / browser) and simulator-composite stay hand-run / human-gated.
+# turn2_* sheets stay under turn2_check, not this swim/turn census.
+
+MEASURED_PROBE_RUN=yes
+INSTRUMENT_SHEET=sheet_holes_probe.py
+INSTRUMENT_RIM=clip_rim_probe.py
+TIP_SHA=e7fa1616314ee65b927fc6eaf957518793ac4eb6
+SPECIES_N=24
+FAIL_N=0
+CLEAN_SHEETS=48
+CLEAN_OF=48
+DUST_TOTAL=0
+BODY_TOTAL=0
+BIG_TOTAL=0
+HARD_EDGE_SHEETS=0
+SWIM_CELL_COUNT=12
+TURN_CELL_COUNT=3
+CLIP_RESAMPLE_FRINGE=none
+CLIP_INTERIOR_SHADING=none
+SPECIES_ROSTER=achilles_tang,anthias,cleaner_wrasse,clown_wrasse,convict_tang,flame_angel,garibaldi_damselfish,green_chromis,hawaiian_sergeant,humuhumu,mandarin_fish,milletseed_butterfly,moorish_idol,ornate_butterfly,pacific_blue_tang,parrotfish,pink_maomao,pyramid_butterfly,queen_angelfish,raccoon_butterfly,saddle_wrasse,spotfin,stripebelly_puffer,yellow_tang
+
+VERDICT: PASS — FISH-ART-03 sheet-space census 24 species / 0 fail / 48 of 48 clean; clip_rim resample fringe none, interior shading clip none

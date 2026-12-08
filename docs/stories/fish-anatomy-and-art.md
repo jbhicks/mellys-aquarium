@@ -127,19 +127,18 @@ modes rather than represented as anatomical truth.
 
 ## FISH-ART-03 — Eliminate holes, dust, clipping, and unintended transparency
 
-**Priority/status:** M0 / In progress. FLEET-WIDE RE-STAMP 2026-11-20 (all
-three probe laws, current shipped bytes + today's fresh SIL captures): sheet
-space **23 species 0 fail, 46/46 clean** (`sheet_holes_probe`); absolute-zero
-distribution **no resample fringe, no interior shading clip** (`clip_rim_probe`
-verdict — the convict/achilles outline zeros are gone, pilot_bake's
-non-negative downscale law holds); render space **see-through gate OK**
-(`render_holes_probe` on fresh SILs — achilles dust 0/0.00%, the 11-15 tang
-decimation-pinhole class cured by the envelope-law LOD; spotfin 0.00%, its
-instrument-WATCH 44k gap not present on the broadside-pinned frame). The "known see-through findings" sentence below is
-historical. Still open: the
-simulator-composite clause (device witness, human gate) and the puffer
-polygonal-fin artifact (FISH-ART-04 clause, FISH-ART-05 skin scope).
-DECISION-LOG 2026-11-20.
+**Priority/status:** M0 / Verification. FLEET-WIDE RE-STAMP 2026-11-20 (all
+three probe laws) held; **remeasured 2026-12-08 on tip `e7fa161`** and pinned
+by suite stage `fish-art03-holes-census` /
+`pilot/fixtures/fish_art03_holes_census_v1.txt`: sheet space **24 species 0
+fail, 48/48 clean** (`sheet_holes_probe`; dust/body/big/hard-edge all 0);
+absolute-zero distribution **no resample fringe, no interior shading clip**
+(`clip_rim_probe` READING — convict/achilles outline zeros stay gone). The
+11-20 render-space SIL stamp (`render_holes_probe` see-through OK) remains
+the browser-side record; that probe and the simulator-composite clause stay
+hand-run / human-gated. Puffer polygonal-fin artifact remains FISH-ART-04 /
+FISH-ART-05 scope. No fleet art rewrite in the 2026-12-08 census pin.
+DECISION-LOG 2026-11-20; suite durability 2026-12-08.
 
 ### Current evidence
 
