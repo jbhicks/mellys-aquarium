@@ -396,6 +396,16 @@ pins width `140`, refuses a live `mid_reef` layer, and attests
 the pre-widen `120` and carries a provenance banner — do not treat it as the
 live pin.
 
+**V-70 ceiling uTop (SIGNED option A 2026-12-07; durability stage
+2026-12-08):** `tools/webgl/water.js` authors backdrop
+`uTop: { value: new THREE.Color(0x8630f0) }` — not the pre-fix
+`0x9b30f0` that rendered the top band mauve (282.8° / sat 0.599). Suite
+stage `ceiling-utop` pins `0x8630f0` and attests
+`ceil_attest_v1.txt` (page-read `0x8630f0`; top band hue 274.8 / sat
+0.607). Live `ceiling_hue_probe` stays hand-run. Note:
+`ceiling_hue_v1.txt` still quotes the pre-fix `0x9b30f0` as "shipped"
+and carries a provenance banner — do not treat it as the live pin.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.

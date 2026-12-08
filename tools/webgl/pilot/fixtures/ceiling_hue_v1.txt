@@ -1,3 +1,16 @@
+========================================================================
+PROVENANCE BANNER (stale log / fixture law, AGENTS.md 2026-12-08):
+  Frozen at: 2026-12-06 (pre-V-70 A pre-compensation).
+  Predates: signed V-70 option A (uTop 0x9b30f0 -> 0x8630f0) and suite stage
+            ceiling-utop (cursor/v70-ceiling-utop-gate-1c01, tip after 70f37d7).
+  Superseded by: water.js uTop THREE.Color(0x8630f0);
+                 pilot/fixtures/ceil_attest_v1.txt (page-read 0x8630f0;
+                 top band hue 274.8 / sat 0.607);
+                 tools/webgl/pilot/ceiling_utop_check.py.
+  Do not quote the "uTop as shipped in water.js: 0x9b30f0" line below as
+  today's shipped uniform.
+========================================================================
+
 ceiling hue probe - camera [-0.0, 2.6, 48], renderer toneMapping 4 (read from the page), exposure 1.05
 uTop as shipped in water.js: 0x9b30f0 = sRGB [155, 48, 240], hue 273.4, sat 0.8
 frame 1280x800, ceiling split into 4 height bands of 50 rows
