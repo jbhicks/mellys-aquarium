@@ -460,6 +460,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   names, not destination); the child reported the mismatch honestly, and root's
   own `ls` caught it the same night. Before quoting where an artifact will appear,
   run the command once or read the writer — flag names lie, the filesystem doesn't.
+  Measured doing it (2026-12-08): (14) a brief's BYTES must exist before the dispatch that
+  names them — the PROV-A1 dispatch landed ~60 s before its file was written; the child's
+  boot spent a turn grep-hunting for `tmp/prov-a1-brief.md` and only then read it. The lane
+  survived (no visible harm), but the miss was mine, not the model's: dispatch-then-write is
+  a race against the child's first read, and a slower lane would have returned a hard-stop
+  that mislabels as a fleet-model fault. Write the brief, read it back, then dispatch.
 - **Model hierarchy law (human instruction 2026-11-28):** the root of the fleet
   tree is ALWAYS the orchestrator, and the orchestrator is always the model the
   human selected for the chat — never a sub-agent. So a child is never dispatched
