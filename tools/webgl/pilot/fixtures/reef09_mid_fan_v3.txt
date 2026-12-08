@@ -27,3 +27,27 @@ AFTER_TRI_PER_PX2=0.3
 PAGE_LOAD_CERTIFICATE=1
 TREE_HEAD=1ad8870c2fb3bbf901c1522c4bec5973438dbea5
 VERDICT: PASS — mid place [11,-11] cutout live; density 44998→8 tris (2.8→0.3 tri/px2) at low-sand
+
+# === ADDENDUM (report-only, 2026-12-08 America/Phoenix) ===
+# Copilot #31 noted tri_per_px2 implies ~16071 vs ~27 projected px². Remeasured
+# the same place + same low-sand camera with projected bounds retained. Tris PASS
+# block above is unchanged (no revert). Bounds explain the density ratio: the
+# card's world AABB and edge-on projected box are much smaller than the scan's,
+# so tri/px2 is NOT an apples-to-apples visual-coverage claim — only the tris
+# collapse (44998→8) is the density gate. Raw: tmp/v66/reef09_v3_bounds_{before,after}.json
+#
+# BEFORE (cutout:false, FanCoralSkin) — pageLoads=1, on_screen=true, dist=39.2
+#   MEASURED_SCREEN=136x118
+#   MEASURED_SCREEN_AREA=16073
+#   MEASURED_WORLD_BBOX_SIZE=2.794,2.6,2.517
+#   MEASURED_NDC_BOUNDS=minX=0.5523,maxX=0.7649,minY=-0.9331,maxY=-0.6378,corners=8,any_behind=False
+#
+# AFTER (cutout:true, fan_far_card) — pageLoads=1, on_screen=true, dist=39.5
+#   MEASURED_SCREEN=7x4
+#   MEASURED_SCREEN_AREA=27
+#   MEASURED_WORLD_BBOX_SIZE=0.134,0.073,0.14
+#   MEASURED_NDC_BOUNDS=minX=0.6475,maxX=0.658,minY=-0.9046,maxY=-0.8946,corners=8,any_behind=False
+#
+# Reading: 44998/2.8 ≈ 16071 and 8/0.3 ≈ 26.7 match the retained screen_area
+# lines exactly — arithmetic is consistent; the projected-area collapse is real
+# (scan bbox ~2.8u vs card ~0.14u; crossed planes nearly edge-on at this view).
