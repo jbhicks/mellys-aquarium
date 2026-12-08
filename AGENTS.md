@@ -430,6 +430,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   so the second GPU host is the relief valve instead of the spare (measured
   under-use 2026-12-07: it held 2 of 8 lanes for the first ~3 h, and the
   restart-storm log forensics that ran root-side was its work by this rule).
+  Annotated 2026-12-08: when the `z13` provider row is benched (rule (0)),
+  local-browser probe lanes are SAFE on `josh-desktop` too — the browser is
+  not on the model host, it is on the orchestrator's host, so what the slot
+  needs is clean tool-calling, not browser capability (measured across the
+  night: 8/8-view plane-edge trace, boot attestation, and three suite witnesses
+  all rc 0 with honest returns on that row, while `z13` refused dispatches);
+  the browser-vs-suite host serialization of §1/§4 is unchanged by the swap.
 - **Durable scratch lives in the repo, not /tmp/opencode (2026-11-29):**
   `/tmp/opencode/` was wiped mid-session (13:47, alongside a child-bootstrap
   marker) — the overnight soak raw log and every brief/snapshot/control in it
