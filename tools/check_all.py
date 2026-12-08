@@ -132,6 +132,11 @@ QUICK = [
     # bumpScale>0 / scanDelit=0 cannot re-double scan shadows without
     # reddening the suite. Live delit A/B stays hand-run.
     ("scan-delight", [PY, "tools/webgl/pilot/scan_delight_check.py"], 60),
+    # FISH-MOVE-03: pin updateTailCadence effort-ratio literals in QUICK so a
+    # silent rewrite of dash/fear/glide/calm/slow/floor constants reddens without
+    # waiting on FULL fish-motion-laws (brs-node). Live ratio proof + CLEAN-ABORT
+    # stay in fish_motion_laws.py; step-6 stroke art stays deferred (APPROVALS 17).
+    ("fm03-cadence", [PY, "tools/sim/fm03_cadence_check.py"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
 
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -

@@ -449,6 +449,16 @@ PALETTE-POST / AB3 witnesses stand).
 Live pitch/bank witness stays hand-run; fleet ±31° bank ART filming /
 promotion remains human-gated (FISH-MOVE-02).
 
+**FISH-MOVE-03 cadence law (durability stage 2026-12-08):** suite stage
+`fm03-cadence` pins `source/fish_behavior.brs` `updateTailCadence` effort
+literals (dash 1.65×, fear 1.55×, glide 0.82×, rest/graze/clean 0.55×,
+slow `cruise*0.35` blend, rate floor via `minK=-0.45/effSpd`) so a silent
+rewrite reddens QUICK without waiting on FULL. `fish_motion_laws.py`
+FM03-CADENCE (FULL) now asserts graze-task + clean-task + slow-hover
+ratios (the pre-expansion law only measured rest despite the docstring)
+and adds FM03-CLEAN-ABORT (cleanT leak sibling of FM02-GRAZE-ABORT).
+Step-6 stroke-state art remains deferred (APPROVALS 17).
+
 **REEF-09 / V-72=E post-wire density close-out (measured 2026-12-08):** after
 mid mop-up + far card wiring, suite stage `reef09-post-wire-density` pins
 `pilot/fixtures/reef09_post_wire_density_v1.txt` — mid 3×8=24 tris cutouts,
