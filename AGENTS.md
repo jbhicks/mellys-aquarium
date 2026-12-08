@@ -189,6 +189,16 @@ The revndk arc stays closed (clean-room only).
   script-measured values. Orchestrator numbers eyeballed off overlay images are
   hypotheses until rendered back and confirmed — twice caught the same evening
   (a phantom polygon chord, a wrong centroid, both flagged by children).
+- **A stale log is an instrument that outlived its tree (measured 2026-12-08):** when a `tmp/`
+  log is found frozen — its last line older than the bytes everyone believes it measured — it
+  gets an in-file **provenance banner** the moment the freeze is caught: frozen-at time, the
+  commit it predates, and the lanes that supersede it. The night's serial-chain log (name
+  `probe_chain_20261208.log`, mtime Dec 7 08:45, predating the 09:08 signing commit) was quoted
+  twice from its live-looking tables — its 10.2 %/2.41 % shadow pair reached CURRENT-STATE
+  before the freeze was named; its ceiling stage was the source of the law-(11) misfire. A
+  banner travels with the bytes; a journal note about the log does not reach the next grep.
+  Related naming law: a file whose NAME asserts a date must carry only that date's tree, or be
+  renamed (`*_20261207_morning.log`) — the name is itself an unbannered attestation.
 - **A single-species-calibrated detector is not a fleet gate:** human-verified
   anchors (or per-species controls) must precede any fleet-wide verdict from a
   pixel-heuristic probe (FISH-ART-10 E1 ruling: 15/21 "fails" were the probe,
