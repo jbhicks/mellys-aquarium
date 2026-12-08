@@ -1,0 +1,49 @@
+{
+ "tris": {
+  "ref": 105208,
+  "small": 71998,
+  "card": 8
+ },
+ "vs_reference": {
+  "small": {
+   "front": {
+    "rmse": 12,
+    "maxPixel": 33,
+    "silhouettePxDiff": 12,
+    "coverageRatio": 1
+   },
+   "threeq": {
+    "rmse": 11.06,
+    "maxPixel": 31,
+    "silhouettePxDiff": 14,
+    "coverageRatio": 0.989
+   },
+   "graze": {
+    "rmse": 10.21,
+    "maxPixel": 31,
+    "silhouettePxDiff": 20,
+    "coverageRatio": 1.017
+   }
+  },
+  "card": {
+   "front": {
+    "rmse": 15.43,
+    "maxPixel": 36,
+    "silhouettePxDiff": 349,
+    "coverageRatio": 1.078
+   },
+   "threeq": {
+    "rmse": 8.88,
+    "maxPixel": 31,
+    "silhouettePxDiff": 355,
+    "coverageRatio": 1.129
+   },
+   "graze": {
+    "rmse": 3.54,
+    "maxPixel": 13,
+    "silhouettePxDiff": 323,
+    "coverageRatio": 1.103
+   }
+  }
+ }
+}

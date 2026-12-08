@@ -138,19 +138,22 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     their ROIs" — so either the cards cast no shadow at all (culled from the sun's shadow map? not
     castShadow?), or the ROI grid sits where no shadow can land (canvas px space, projected-card box,
     not sand-adjacent). Root adjudication opened:
-  - **V-66 shadow-coverage follow-up — RUNNING (child z13/Qwen4-35B-A3B-Uncensored-Q4_K_M, browser,
-    serial queue head):** one page load, three discriminators: per-group `cast_flags` + shadow-camera
-    NDC (`in_shadow_frustum`), full-frame (not ROI) CUT/RECT footprints, and a POSITIVE CONTROL — the
-    near scan fan at [3,26] visible-toggle A/B (shipped shadow caster; if the control also reads 0,
-    the METHOD is blind, not the cards). Probe `tmp/v66/shadow_coverage_probe.py` (root-authored;
-    py_compile + node --check + const-mirror gate PASS). Brief `tmp/v66-shadow-coverage-brief.md`.
-    NEXT: root reads `tmp/v66/card_shadow_coverage.txt` when the lane returns; GTAO seam v2 then the
-    paint slice follow in this serial browser queue.
-  - **V-66 coverage judge — file-only lane (child josh-desktop/qwen4-35b-a3b-compact):** implementing
-    `tmp/v66/shadow_coverage_verdict.py` from the brief's literal record-format spec + synthetic
-    records with expected literal outputs (void/culled/uncalibrated/pass). Zero browser, zero GPU —
-    legal while the coverage probe is live. NEXT: root eyeballs `tmp/v66/rewitness_corner-left.png`
-    (the last unseen frame) while both lanes run.
+  - **V-66 shadow-coverage follow-up — RETURNED + ADJUDICATED (child z13; timeout-fixed probe,
+    model z13/Qwen4-35B-A3B-Uncensored-Q4_K_M).** Record promoted to
+    `pilot/fixtures/fan_card_shadow_coverage_v1.txt` (cert 1 CLEAN, drift 0, all groups back-to-baseline 0):
+    all six groups cast=true; five sit in the sun's shadow range, group 4 (z=-30) OUT (NDC y to 1.407);
+    every footprint lands at the ART rows and RECT never grows a ground band; hiding/opaquing the cards
+    adds ZERO sand pixels anywhere — the rectangle fault is measured ABSENT (two probes + 3-camera eye
+    pass; in-record sensitivity: art pixels detected at 157 px / 22.5 luma). Judge (lane 2, ACCEPTED,
+    3/3 synthetics root-verified) voided this run on its control rule — correct: my control fan stood
+    BEHIND the poster camera. LAW: pick controls by in-frame visibility, not world proximity; and
+    served-byte proofs must fetch to a file (`curl | grep -q` dies on SIGPIPE under pipefail — it false-
+    convicted the publish wave twice). V-72 PUBLISHED this round (hub, row 84, DECISION-LOG; nothing
+    promoted, nothing deployed).
+  - **GTAO seam v2 — NEXT in the serial browser queue (child z13, dispatching now):** brief
+    `tmp/gtao-seam-v2-brief.md`; instrument selftest re-proven 38/38 this evening by the audit lane.
+    NEXT (dispatched 2026-12-07 ~19:2x): `tail -1 tools/webgl/pilot/fixtures/gtao_horizon_seam_v2.txt`
+    until the record lands; then the V-64/65 paint slice follows in the same slot.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs

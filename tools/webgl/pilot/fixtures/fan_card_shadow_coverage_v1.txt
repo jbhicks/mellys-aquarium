@@ -1,0 +1,24 @@
+fish_paused_at: 18
+corals_at_measure: 113  complete: True
+card_groups: 6  per-group [{"meshes": 4, "cast": [true, true, true, true]}, {"meshes": 4, "cast": [true, true, true, true]}, {"meshes": 4, "cast": [true, true, true, true]}, {"meshes": 4, "cast": [true, true, true, true]}, {"meshes": 4, "cast": [true, true, true, true]}, {"meshes": 4, "cast": [true, true, true, true]}]
+control_fan(3,26): {"world": [3, -8.02, 26], "meshes": 4, "castShadow_meshes": 4}
+shadow_info: {"name": "(unnamed directional)", "pos": [2, 14, 5], "target": [0, 0, 0], "intensity": 1.65, "cam": {"left": -26, "right": 26, "top": 20, "bottom": -20, "near": 1, "far": 60}, "map": [2048, 2048], "shadow_intensity": 0.4}
+group 0: shadowNDC {"x": [0.48, 0.62], "y": [0.059, 0.272], "z": [-0.301, -0.176], "in_shadow_frustum": true}  base_px {"x": 0, "y": 0, "ndc_z": 0.997, "in_frame": true}
+group 1: shadowNDC {"x": [-0.043, 0.072], "y": [0.594, 0.755], "z": [-0.153, -0.048], "in_shadow_frustum": true}  base_px {"x": 0, "y": 0, "ndc_z": 0.997, "in_frame": true}
+group 2: shadowNDC {"x": [0.848, 0.923], "y": [-0.53, -0.379], "z": [-0.438, -0.343], "in_shadow_frustum": true}  base_px {"x": 0, "y": 0, "ndc_z": 0.997, "in_frame": false}
+group 3: shadowNDC {"x": [-0.941, -0.83], "y": [-0.376, -0.219], "z": [-0.402, -0.302], "in_shadow_frustum": true}  base_px {"x": -0.0, "y": 0, "ndc_z": 0.995, "in_frame": false}
+group 4: shadowNDC {"x": [0.093, 0.193], "y": [1.224, 1.407], "z": [0.011, 0.122], "in_shadow_frustum": false}  base_px {"x": 0, "y": 0, "ndc_z": 0.998, "in_frame": true}
+group 5: shadowNDC {"x": [0.849, 0.951], "y": [0.757, 0.935], "z": [-0.107, -0.001], "in_shadow_frustum": true}  base_px {"x": 0, "y": 0, "ndc_z": 0.998, "in_frame": true}
+group 0: CUT {"dark_px": 157, "mean_depth": 22.5, "centroid": [446.4, 127.6], "bbox": [435, 459, 114, 137]} | RECT {"dark_px": 206, "mean_depth": 21.7, "centroid": [447.3, 128.2], "bbox": [435, 458, 113, 139]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[-2.6, -162.2]
+group 1: CUT {"dark_px": 26, "mean_depth": 11.2, "centroid": [256.1, 130.1], "bbox": [249, 264, 120, 143]} | RECT {"dark_px": 93, "mean_depth": 13.3, "centroid": [256, 127.4], "bbox": [243, 266, 119, 143]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[1.0, -150.1]
+group 2: CUT {"dark_px": 0, "mean_depth": 0, "centroid": [0, 0], "bbox": [0, 0, 0, 0]} | RECT {"dark_px": 14, "mean_depth": 12.9, "centroid": [636.9, 90.3], "bbox": [633, 639, 89, 91]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[-651.7, -312]
+group 3: CUT {"dark_px": 0, "mean_depth": 0, "centroid": [0, 0], "bbox": [0, 0, 0, 0]} | RECT {"dark_px": 0, "mean_depth": 0, "centroid": [0, 0], "bbox": [0, 0, 0, 0]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[62.3, -368.4]
+group 4: CUT {"dark_px": 50, "mean_depth": 15.4, "centroid": [249.5, 147.3], "bbox": [246, 256, 140, 159]} | RECT {"dark_px": 78, "mean_depth": 14.6, "centroid": [248.9, 148.7], "bbox": [244, 256, 140, 159]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[0.6, -112.4]
+group 5: CUT {"dark_px": 27, "mean_depth": 13.4, "centroid": [447.9, 150.9], "bbox": [440, 452, 144, 156]} | RECT {"dark_px": 39, "mean_depth": 14.6, "centroid": [447.5, 150.7], "bbox": [440, 452, 137, 156]} | back_to_baseline px_gt1=0 px_gt6=0 | cut_centroid_minus_base=[0.1, -111.2]
+control shadowNDC {"x": [-0.299, -0.224], "y": [-1.377, -1.236], "z": [-0.651, -0.565], "in_shadow_frustum": false} base_px {"x": 415.2, "y": 494.4, "ndc_z": 0.992, "in_frame": false}
+control ON {"dark_px": 0, "mean_depth": 0, "centroid": [0, 0], "bbox": [0, 0, 0, 0]}
+drift_check (two consecutive settled reads): px_gt1=0 px_gt6=0
+PAGE LOADS at pause: 1
+PAGE LOADS at close: 1 (1 = CLEAN)
+console_errors: 1
+  ERR Failed to load resource: the server responded with a status of 404 (File not found)

@@ -474,6 +474,47 @@ CURATED = [
       "pilot/fixtures/fan_speckle_attribution_v1.txt",
       "tools/webgl/pilot/pixel_attribution.py, tools/webgl/pilot/reef_screen_density.py, "
       "tools/webgl/pilot/reef_detail_density.py, docs/APPROVALS.md, docs/DECISION-LOG.md"),
+("far-fan-card-72",
+ "THE FAR SEA FANS NOW DRAW AS FLAT CUTOUTS - DOES THE PICTURE LOOK RIGHT?",
+  "You already chose A for the sea fans: give the far ones a lighter model. This shows the "
+  "result of that choice and asks one thing - does it look right in the tank.\n\n"
+  "WHAT THE WORDS MEAN.\n"
+  "Sea fan = an upright coral with thin branches, like a feathery fan.\n"
+  "Scan = a real 3D model built from a photo set, so it carries many faces.\n"
+  "Face = one flat piece of a 3D model.\n"
+  "Bake = the tank builds art the first time it needs it, then keeps it in memory.\n"
+  "Witness = one round of looking at frozen frames.\n"
+  "Cutout = a flat picture on a thin sheet, used instead of a 3D model far away.\n"
+  "Crossed sheet = two sheets standing like an open book, so the fan reads from the side too.\n\n"
+  "WHAT CHANGED. A far fan sits about 65 units back, so it covers only about 57 by 56 pixels. "
+  "The old scan carried about 72,000 faces there - about 22 in one pixel. Branches that thin "
+  "cannot be drawn. So the fan broke into speckles. The far fans are now one crossed "
+  "cutout: 8 faces, baked from our own scan. Coverage against the true shape is 1.078, 1.129 "
+  "and 1.103 at three view angles, so it never under-covers. Two sheets stand where one "
+  "stood - that tiny over-coverage is the whole cost.\n\n"
+  "WHY IT SHOULD READ AS A FAN, NOT A CARD. The bake keeps the fan's real shape and colour. "
+  "Because that same shape cuts its shadow, the sheet should not paint a solid rectangle of "
+  "shade on the sand. Two checks had to land first. The shadow witness measured each fan "
+  "shown, hidden, and fully solid. No fan added a dark patch on the sand: zero pixels, in "
+  "six groups, two probes. All darkening found sat inside the fan art itself. One far "
+  "group stands past the sun's shadow range. The others sit inside it, and shade nothing. "
+  "The wiring readback counted 24 sheets live, four "
+  "planes on each far fan. There the shadow cut reads 0.5, and the only console miss was "
+  "the browser's own favicon. In the built page, some far fans share one sheet material. "
+  "The probe measured each fan on its own copy, so no number leaks between fans.\n\n"
+  "HOW TO LOOK. Open the studio at http://192.168.1.49:8091/tools/webgl/ (slot A port map). "
+  "The cutouts stand in the back ring, where the full scans used to sit. Compare them with the near fan at mid-left, "
+  "still a full scan. The three frames below are the poster view and the two witness cameras.\n\n"
+  "WHAT I HAVE NOT DONE. Nothing is deployed or shipped. The running page still uses the old "
+  "full scans until you accept this. The cutout file waits at tmp/v66/fan_far_card.glb.\n\n"
+  "YOUR CALL: A, accept the cutout far fans and move them into the shipped art. B, keep the "
+  "full scans for now. C, accept nothing until I thin the cutout, where it reads too thick "
+  "from the side.",
+  "shots/V66/rewitness_poster.png, shots/V66/rewitness_corner-left.png, shots/V66/rewitness_low-sand.png, "
+  "pilot/fixtures/fan_card_coverage_v2.json, pilot/fixtures/fan_card_shadow_v1.txt, "
+  "pilot/fixtures/fan_card_shadow_coverage_v1.txt, "
+  "pilot/fixtures/fan_card_shadow_coverage_verdict_v1.txt",
+  "tmp/v66-card-shadow-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("fish-face-density-67",
      "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 89 PIXELS WIDE",
       "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
@@ -2304,6 +2345,10 @@ VERIFY = [
      "stories": ["WITNESS", "BEH", "FLEET"],
      "unblocks": ["a call on school spacing", "a spacing check that can run before a fleet verdict"],
      "created": "2026-12-06"},
+{"vid": "V-72", "card": "far-fan-card-72", "status": "open",
+ "title": "The far sea fans now draw as flat cutouts - does the picture look right?",
+ "short": "Six far sea fans now draw as an 8-face crossed cutout, not a 72,000-face scan. "
+          "Shadow and wiring numbers are measured. Nothing ships until you accept."},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
       "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",

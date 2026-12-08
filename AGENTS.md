@@ -83,7 +83,7 @@ The revndk arc stays closed (clean-room only).
   is therefore only clearable by a camera-aware floor, not by a wider 3D one. Annotated 2026-12-07 evening: that camera-aware floor is SHIPPED (`fd7442b`,
    suite 61/61) - candidate #2 (unconditional lateral pass + deterministic sight-line fallback axis) measures
    fusion 25.4/28.5% on two cert-CLEAN visits, median nearest 1.09/1.19 spec BL, projected-gap median 0.2/0.48
-   fish-widths (`pilot/fixtures` pending, records `tmp/v71/natural_v14_{4,5}.txt`); a third visit self-voided on
+   fish-widths (records promoted with the V-72 publish to `pilot/fixtures/school_lateral_floor_v14_{4,5}.txt`); a third visit self-voided on
    its own A/A control (5,060 px drift) - the control, not the fish, was the failure. The eye agrees: the v13
    57.7% layout clumps into one yellow mass, the 28.5% candidate layout keeps every tang a distinct animal while
    the school still reads as a school.

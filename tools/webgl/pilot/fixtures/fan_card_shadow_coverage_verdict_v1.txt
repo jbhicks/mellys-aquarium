@@ -1,0 +1,1 @@
+VERDICT: UNCALIBRATED - control fan footprint 0 px

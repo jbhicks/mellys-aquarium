@@ -1,0 +1,41 @@
+fish_paused_at: 18  fully_settled: True
+corals_at_measure: 113  complete: True
+card_groups: 6  card_mesh_count: 24  material_shared_anywhere: True
+  group 0: 4 meshes, world [11, -6.72, -11]
+  group 1: 4 meshes, world [-6, -6.85, -16]
+  group 2: 4 meshes, world [24, -6.98, -2]
+  group 3: 4 meshes, world [-20, -6.92, 12]
+  group 4: 4 meshes, world [-8, -6.85, -30]
+  group 5: 4 meshes, world [14, -6.92, -28]
+group 0: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[348,549) y[199,320)
+  CUT  dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  RECT dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  ratio CUT/RECT = n/a   restore residual px_gt1=163 px_gt6=37
+group 1: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[155,356) y[192,313)
+  CUT  dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  RECT dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  ratio CUT/RECT = n/a   restore residual px_gt1=71 px_gt6=10
+group 2: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[551,640) y[222,343)
+  CUT  dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  RECT dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  ratio CUT/RECT = n/a   restore residual px_gt1=0 px_gt6=0
+group 3: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[0,39) y[272,393)
+  CUT  dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  RECT dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  ratio CUT/RECT = n/a   restore residual px_gt1=0 px_gt6=0
+group 4: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[148,349) y[174,295)
+  CUT  dark_px=1 mean_depth=6.9 wfill=1 hfill=1
+  RECT dark_px=2 mean_depth=8.9 wfill=1 hfill=1
+  ratio CUT/RECT = 0.5   restore residual px_gt1=84 px_gt6=10
+group 5: meshes=4 alphaTest=0.5 ROI canvas[1280,800] grid x[347,548) y[177,298)
+  CUT  dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  RECT dark_px=0 mean_depth=0.0 wfill=None hfill=None
+  ratio CUT/RECT = n/a   restore residual px_gt1=41 px_gt6=4
+drift_check (two consecutive settled reads, whole frame): px_gt1=0 px_gt6=0
+shot: tmp/v66/rewitness_poster.png 1310783 bytes
+shot: tmp/v66/rewitness_corner-left.png 1191298 bytes
+shot: tmp/v66/rewitness_low-sand.png 1168625 bytes
+PAGE LOADS at pause: 1
+PAGE LOADS at close: 1 (1 = CLEAN)
+console_errors: 1
+  ERROR 0: Failed to load resource: the server responded with a status of 404 (File not found)
