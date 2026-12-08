@@ -9,8 +9,11 @@ AI-generated images with logged prompts, model/service, and date.
 ## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
 
 **Priority/status:** M1b / In progress — census instrument shipped + re-run 2026-12-02
-over the full 24-species F12 fleet (2/5 palette targets remain open: `y/o 34.8% > 30%`,
-`pink 2.4% < 5%`; see "Census v2" below).
+over the full 24-species F12 fleet; tip-attested again 2026-12-08 on `e7fa161`
+(same 1-decimal totals; suite stage `fleet-palette-census`). 2/5 palette targets
+remain open: `y/o 34.8% > 30%`, `pink 2.4% < 5%`; see "Census v2" below. V-74
+option B tone residue is closed via suite `tone-fidelity`. Garibaldi display
+rename stays human-gated.
 
 ## Current evidence (measured, 2026-11-15)
 
@@ -131,6 +134,17 @@ Versus FLEET-01 targets (delta vs 2026-11-20 23-species run):
 - **yellow/orange 34.8% ❌** (> 30%, +0.0 pts) — led by `yellow_tang` 99.8%, `garibaldi_damselfish` 87.3%, `raccoon_butterfly` 79.1%, `anthias` 66.0%.
 - **magenta/pink 2.4% ❌** (< 5%, +0.1 pts) — `pink_maomao` adds 11.9% magenta/pink (its belly/flank is 48.0% white/grey and 17.7% red in the v2 HSV bands), alongside `cleaner_wrasse` 12.8% and `clown_wrasse` 12.1%.
 - **Display-rename check (`"garibaldi damselfish"` → `"orange damselfish"`):** still **QUEUED / human-gated** (`DECISION-LOG.md` 2026-11-20 explicitly marked it "QUEUED, NOT EXECUTED — device runtime bytes require the human word" and listed it under `HUMAN-GATED`, with no subsequent human sign-off; display names also live in `source/fish_catalog.brs`, not `fish_manifest.json`). Left untouched.
+
+### Census tip attestation (2026-12-08, tip `e7fa161`)
+
+Re-ran `pilot/fleet_palette_census.py 6` on `origin/main` tip
+`e7fa1616314ee65b927fc6eaf957518793ac4eb6`. Fleet totals and per-species
+1-decimal shares are **identical** to the 2026-12-02 post-F12 table above
+(mean cellH still 66). Promoted as tracked fixture
+`pilot/fixtures/fleet_palette_census_v3.txt` with suite stage
+`fleet-palette-census` (`--selftest` live re-measure). V-74 B residue
+(`CATALOG_N=24`, chromis md5 waiver) already green under `tone-fidelity` —
+not re-opened here. Garibaldi display rename **not executed**.
 
 ## Target distribution
 

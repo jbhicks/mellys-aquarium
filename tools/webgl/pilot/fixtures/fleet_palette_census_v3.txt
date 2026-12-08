@@ -1,0 +1,45 @@
+# fleet_palette_census_v3.txt — FLEET-01 Hawaii palette census tip attestation
+#
+# STATUS: PROMOTED 2026-12-08 America/Phoenix from tip origin/main e7fa161
+# Instrument: tools/webgl/pilot/fleet_palette_census.py (method v2)
+# Frame: 6 (default cruise cell); weighting: equal-species mean of body-px shares
+# Body px: alpha > 90; sat < 0.15 → white/grey (v≥0.35) or dark
+# Hue bands: red 345–15, y/o 15–70, green 70–170, cyan 170–250,
+#            blue/violet 250–300, magenta/pink 300–345
+#
+# Tip re-measure is byte-identical (1-decimal %) to the 2026-12-02 post-F12
+# 24-species census recorded in docs/stories/fleet-palette-and-species.md.
+# V-74 option B residue is CLOSED on this tip via suite stage tone-fidelity
+# (CATALOG_N=24 + md5-pinned green_chromis waiver) — not re-asserted here.
+# Garibaldi display rename ("orange damselfish") stays QUEUED / human-gated;
+# this fixture does not touch source/fish_catalog.brs.
+
+VERDICT: PASS — tip e7fa161 24-sp Hawaii palette census attested; 3/5 FLEET-01 targets met (y/o + pink still open); V-74 B residue closed elsewhere; garibaldi rename left alone
+
+MEASURED_PROBE_RUN=yes
+INSTRUMENT=fleet_palette_census.py
+METHOD=v2
+FRAME=6
+WEIGHTING=equal-species
+SPECIES_N=24
+MEAN_CELL_H=66
+TREE_HEAD=e7fa1616314ee65b927fc6eaf957518793ac4eb6
+
+YO_PCT=34.8
+GREEN_PCT=11.2
+CYAN_PCT=21.6
+BLUE_VIOLET_PCT=3.5
+PINK_PCT=2.4
+RED_PCT=8.3
+WHITE_GREY_PCT=16.1
+DARK_PCT=2.1
+
+TARGET_YO=OPEN
+TARGET_GREEN=OK
+TARGET_CYAN=OK
+TARGET_PINK=OPEN
+TARGET_RED=OK
+TARGETS_MET=3/5
+
+V74_TONE_RESIDUE=CLOSED
+GARIBALDI_DISPLAY_RENAME=QUEUED_HUMAN_GATED

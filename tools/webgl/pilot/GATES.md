@@ -503,6 +503,16 @@ clip none**. The stage re-runs both instruments live against shipped sheets.
 `render_holes_probe` (browser SILs) and the simulator-composite clause stay
 hand-run / human-gated; no fleet art rewrite in this close-out.
 
+**FLEET-01 Hawaii palette census (tip-attested 2026-12-08):** suite stage
+`fleet-palette-census` pins `pilot/fixtures/fleet_palette_census_v3.txt` —
+method-v2 equal-species totals on the 24 cruise `_r` sheets at frame 6
+(`y/o 34.8`, `green 11.2`, `cyan 21.6`, `pink 2.4`, `red 8.3`; targets
+`3/5` with y/o + pink still open). `--selftest` re-measures live sheets so
+silent pigment drift reddens `check_all`. V-74 option B tone residue is
+already owned by suite stage `tone-fidelity` (`CLOSED` in the fixture
+narrative). Garibaldi display rename stays `QUEUED_HUMAN_GATED` — this
+stage must not claim it done.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
