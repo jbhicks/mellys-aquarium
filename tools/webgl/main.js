@@ -175,10 +175,12 @@ const CORAL_SCANS = [
   ] },
   { file: 'fan_med/fan_coral_med_small.glb', h: 2.6, stand: true, places: [
     [11.0, -11.0, 0.7, 1.0], [-6.0, -16.0, 2.9, 0.9],
-    // REEF-09 first slice: mid-distance FanCoralSkin (~56 u poster / low-sand dense
-    // band) reuses the V-66/V-72 far crossed cutout (tmp/v66/fan_far_card.glb).
+    // REEF-09: mid-distance FanCoralSkin → V-66/V-72 far crossed cutout
+    // (tmp/v66/fan_far_card.glb). Slice1 [24,-2] measured PASS (v1 fixture);
+    // slice2 [-20,12] poster ~42.2 u / low-sand mid band (~43 u class).
     { x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true },
-    [-20.0, 12.0, 0.3, 0.85], [3.0, 26.0, 1.9, 0.7],
+    { x: -20.0, z: 12.0, yaw: 0.3, sc: 0.85, cutout: true },
+    [3.0, 26.0, 1.9, 0.7],
     [-8.0, -30.0, 1.3, 0.9], [14.0, -28.0, 1.2, 0.85],
   ] },
   { file: 'staghorn/staghorn_coral_small.glb', h: 1.5, stand: false, places: [

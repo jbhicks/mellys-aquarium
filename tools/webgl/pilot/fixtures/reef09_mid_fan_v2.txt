@@ -1,0 +1,35 @@
+# reef09_mid_fan_v2.txt — REEF-09 slice-2 mid-distance FanCoralSkin cutout
+#
+# STATUS: WIRING LANDED; LIVE PROBE PENDING (josh-desktop)
+# Place under test: { x: -20.0, z: 12.0, yaw: 0.3, sc: 0.85 }
+# Camera: low-sand 0,0.35,26,0,1.4,-8 (same as V-72 / slice1)
+#
+# Slice wiring (tools/webgl/main.js):
+#   cutout: true → /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
+#   scan family: fan_med / FanCoralSkin
+#   prior slice: reef09_mid_fan_v1.txt PASS on [24,-2] (44998→8 tris)
+#
+# Poster map (fan_card_projection_v1.txt): place [-20,12] at 42.2 u /
+# 71998→45k-budget scan class. Low-sand V-72 band listed ~39.2/43.0/56.2/57.0;
+# slice1 took [24,-2]; this is the next mid place still on the full scan.
+#
+# Method (required before PASS — same as v1):
+#   BEFORE: temporarily cutout:false on this place only, reload, census at [-20,12]
+#   AFTER:  cutout:true, reload, census via matching __fanCards / scene-near hit
+#   Probe: tmp/v66/reef09_mid_fan_probe.py --tx -20 --tz 12 (parametrized)
+#   Write MEASURED_* below from script stdout only. No invented numbers.
+#
+# CARD BYTES (offline attest; not a substitute for the measured block):
+#   installed: tmp/v66/fan_far_card.glb
+#   sha256: f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
+#   bytes: 3841752
+#   offline tris: 8 (fan_card_mat_0..3)
+
+MEASURED_PROBE_RUN=no
+BEFORE_TRIS=
+AFTER_TRIS=
+BEFORE_TRI_PER_PX2=
+AFTER_TRI_PER_PX2=
+PAGE_LOAD_CERTIFICATE=
+TREE_HEAD=
+VERDICT: REFUSED — awaiting josh-desktop density probe; do not claim PASS
