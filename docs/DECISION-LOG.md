@@ -9711,3 +9711,8 @@ V-64..V-71.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **A - accept the fogged-exclusion AO state into the shipped page: exclude the transparent backdrop/reef sheets from the AO depth prepass and fog the AO term by view distance, wired in production and witnessed against pilot/fixtures/gtao_horizon_seam_v2.txt.**
 - VERIFY-73 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-08 — VERIFY-74 verdict (OpenCode click): B - keep the current look, log a named waiver, and extend the tone gate to all 24 species (waiver keyed to the shipped skin bytes, md5-pinned, per the waiver law; extension measured-ready: the 24-species median 1.158 is already computed by the same probe). (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **B - keep the current look, log a named waiver, and extend the tone gate to all 24 species (waiver keyed to the shipped skin bytes, md5-pinned, per the waiver law; extension measured-ready: the 24-species median 1.158 is already computed by the same probe).**
+- VERIFY-74 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

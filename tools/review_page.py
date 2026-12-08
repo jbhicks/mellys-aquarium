@@ -2497,7 +2497,8 @@ VERIFY = [
    {"label": "A ship the fix", "verdict": "A - accept the fogged-exclusion AO state into the shipped page."},
    {"label": "B keep as is", "verdict": "B - keep today's AO pass as is; do not ship the fogged-exclusion state."},
    {"label": "C compare live", "verdict": "C - decide nothing yet; show me the live page side by side first."}]},
-{"vid": "V-74", "card": "gate-cov-card-74", "status": "open",
+{"vid": "V-74", "card": "gate-cov-card-74", "status": "signed",
+      "signed": "VERDICT 2026-12-08 (OpenCode click): B - keep the current look, log a named waiver, and extend the tone gate to all 24 species (waiver keyed to the shipped skin bytes, md5-pinned, per the waiver law; extension measured-ready: the 24-species median 1.158 is already computed by the same probe).",
  "title": "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",
  "short": "A report-only audit scored every shipped sheet against its own photo. The green chromis "
           "reads 2.31 against a fleet median of 1.13. Fix the skin, waive the look, or leave it.",
