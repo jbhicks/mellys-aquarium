@@ -687,13 +687,19 @@ CURATED = [
       "see shots/V6465/garibaldi_rebake_contact.png. The eye probe still calls a fault on the "
       "candidate - but it is the same fault class the shipped fish already carries, so nothing "
       "got worse.\n\n"
-      "WHAT THIS DOES NOT CHANGE. The baked file is still the cutout fish, not the fish that "
-      "ships. Choice A still needs the real shipped source art, and a route audit is now the "
-      "next lane: find the bytes the shipped garibaldi came from, or name it unrecoverable.\n\n"
+      "THE ROUTE AUDIT, ANSWERED (2026-12-07 22:54). I traced the shipped bytes back through "
+      "git. The fish that ships came from the skin project's commit c9a4a85. Every one of its "
+      "twelve kept cells matches that older sheet exactly, and the Dec 1 release then halved the "
+      "frames. No bake running today can copy those bytes: today's film negatives render at half "
+      "the height. So the manifest's flat-render label names this fish's ancestor, not its "
+      "shipped bytes. That label is stale. What your answer A now means is measured: the file "
+      "to paint is the GLB skin, the same file V-65 named. One lane, one paint. Record: "
+      "pilot/fixtures/v64_route_audit_v1.txt.\n\n"
       "YOUR CALL: A, paint the flat render that ships / B, ship a cutout bake instead / C, record it "
       "and stop.\n",
      "shots/V61/baked_cells.png, shots/V61/thicken_coverage.png, shots/V61/thicken_dilate.png, "
      "pilot/fixtures/v64_baked_ring_rows_v1.txt, pilot/fixtures/v64_bake_vs_shipped_v1.txt, "
+     "pilot/fixtures/v64_route_audit_v1.txt, shots/V6465/garibaldi_rebake_contact.png, "
      "tools/webgl/pilot/eye_ring_thicken.py, tools/webgl/pilot/bake_vs_shipped_cells.py",
      "tools/webgl/pilot/eye_ring_thicken.py, tools/webgl/pilot/eye_ring_source_trace.py, "
      "tools/fish-photo/swim.py, tools/fish-3d/fish_manifest.json, docs/APPROVALS.md, docs/DECISION-LOG.md"),

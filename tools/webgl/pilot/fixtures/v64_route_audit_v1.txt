@@ -1,0 +1,14 @@
+CUR size=(1320, 80)
+HIST bdfdf69 bytes=138452 size=(1320, 80)
+HIST c9a4a85 bytes=267910 size=(2640, 80)
+HIST 8bb0c8e bytes=244831 size=(2640, 80)
+DECIM c9a4a85->cur even=12/12 first_bad=None
+DECIM c9a4a85->cur direct=1/12 first_bad=1
+DECIM 8bb0c8e->c9a4a85 direct=0/24 first_bad=0
+FILMCMP film_size=(1320, 40) compared=24 maxdiff_min=255 maxdiff_max=255
+AUDIT DONE
+
+# Provenance: tmp/v6465/route_audit.py, run 2026-12-07 22:54, deterministic x2
+# (route_audit_prerun_v2 == v3). Decimation law measured: F12 promo (bdfdf69)
+# kept 12 even cells of the 24-cell sheet at cell width 110, height 80.
+# Adjudication root-side; child lanes ran none of this.
