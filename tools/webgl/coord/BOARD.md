@@ -147,31 +147,14 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     josh-desktop/qwen4-35b-a3b-compact, honest stop on my brief's stale venv path; root smoke test:
     system python3 imports the helper, SSH OK):** logread ring had rolled past the 15:12-15:22 window
     (oldest 15:51:13, ~45-min retention), no rotated logs. Cause UNKNOWN stands. `tmp/v71/soak/router_reboot_forensics.txt`.
-  - **ROKU-03 digest #6 (post-reboot plateau) — file-only wait lane (launch by child
-    josh-desktop/qwen4-35b-a3b-compact):** detached setsid driver
-    `tmp/v71/soak/digest6_driver.py` (launched 16:2x via `bash tmp/v71/soak/digest6_launch.sh`,
-    detached pid 683552, own session; plateau at 39,517 REACHED 27/30 then BROKE 16:2x as parrotfish/convict/ornate sets baked (BOOT lines total=39,517) and the level moved to 39,927 — watcher reset to 1/30, exactly the mid-session-plateau risk caveat (a) predicted;
-    `tail -3 tmp/v71/soak/digest6_driver.log` = liveness). TWO caveats root carries into the
-    digest-6 judgment: (a) 39,517 is 815 KiB BELOW the pre-reboot 40,337 plateau — species bake
-    as the random fleet draws them, so the 30-flat-line fire may catch a mid-session level; if the
-    logread later rises again, digest 7 rides (retarget the driver, it self-retires when digest6.txt
-    exists); (b) the soak watchdog (`--hours 12`, started 09:54) EXPIRES ~21:54 tonight — re-arm
-    `soak_watchdog.py` against the same log before then (lane when the window is free, or with
-    the digest-7 launch).
-  - **BROWSER QUEUE behind the shadow lane, in order:** (1) V-66 card-shadow witness
-    `tmp/v66-card-shadow-brief.md` — probe ALREADY AUTHORED root-side (`tmp/v66/card_shadow_probe.py`,
-    py_compile + node --check clean): run it, don't rewrite; tee to `tmp/v66/card_shadow.txt`;
-    (2) GTAO seam v2 `tmp/gtao-seam-v2-brief.md` (self-test 38/38 measured); (3) V-64/65 paint
-    slice `tmp/v6465-paint-slice-brief.md` (centers eye-attested, all CLI literals verified;
-    root paint dry-run: convict ring -103.9 vs surround, garibaldi +32.4 luma, painted_px 3052/3476
-    — gate `<=300 STOP` clear before a window is spent). Sea-fan verdict rides as new **V-72**
-    (`tmp/v72-card-draft.md`).
-  - **ROKU-03 digests #4/#5 + RESTART event — RECORDED (file lane, detached drivers).**
-    #4 (t=21,285-25,315, 68 stats): one value 40,337, 0 drops. Device REBOOTED ~15:17:52
-    (recorder `RESTART device t reset 25435s -> 1444s` at 15:41:56; cause unknown, no crash
-    output; re-seed worked). #5 = post-reboot session (38 LIVE stats t=1,444-3,670): art
-    re-forming 20 distinct values to 39,517 KiB, 0 drops, fps min 29.9/med 30.4 — plateau
-    is a per-session end state; digest #6 rides when flat. `tmp/v71/soak/digest5.txt`.
+  - **ROKU-03 digest #6 — RECORDED (file lane; watcher fired 17:2x).** Plateau 40,173 KiB,
+    31 flat LIVE stats (16:53:07-17:23:10), 0 drops, fps min 29.8/med 30.9, 0 non-STATS errors,
+    after TWO broken intermediate plateaus (39,517 at 27/30, 39,927). Below the pre-reboot 40,337
+    by 164 KiB - per-session fleet, margin 787 KiB. `tmp/v71/soak/digest6.txt`; story line +
+    DECISION-LOG updated same round.
+  - **ROKU-03 level rise-watcher (digest 7) — LAUNCH lane (child josh-desktop/qwen4-35b-a3b-compact):**
+    `tmp/v71/soak/digest7_driver.py` + `digest7_launch.sh` staged root-side; fires only on a NEW
+    >=30-line plateau != 40,173. NEXT: root confirms `tail -1 tmp/v71/soak/digest7_driver.log` advancing.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs

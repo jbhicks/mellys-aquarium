@@ -44,10 +44,12 @@ no channel crash output, and the router's syslog ring had already rolled past th
 (oldest line 15:51:13, ~45-min retention; `tmp/v71/soak/router_reboot_forensics.txt`). The re-seed worked:
 digest #4 recorded pre-reboot (68 stats, one fishArtKiB value 40,337, 0 drops); digest #5 recorded the
 post-reboot session (38 stats t=1,444–3,670: art re-forming 20 distinct values, 0 drops, fps min 29.9 /
-med 30.4 — the flat 40,337 is a per-session end state). Digest #6 rides the flat level via a detached
-watcher (`tmp/v71/soak/digest6_driver.py`, pid 683552; `tail -1 tmp/v71/soak/digest6_driver.log` = liveness):
-two plateaus have already broken as late art sets bake (39,517 at 27/30 flat, then 39,927, 40,173), climbing
-toward the 40,337 the pre-reboot session settled at. The 12 h soak watchdog expires ~21:54 tonight; a detached
+med 30.4 — the flat 40,337 is a per-session end state). Digest #6 recorded: the post-reboot session plateaued at **40,173 KiB**
+(31 flat LIVE stats, 16:53:07-17:23:10, 0 drops, fps min 29.8 / med 30.9) — 164 KiB BELOW the pre-reboot
+40,337, because the plateau is per-session: a different random fleet bakes a different species set
+(margin under the 40,960 trigger: 787 KiB). `tmp/v71/soak/digest6.txt`. A rise-watcher
+(`tmp/v71/soak/digest7_driver.py`) carries the late-rare-species risk: it fires only on a NEW 30-line
+plateau at another value. The 12 h soak watchdog expires ~21:54 tonight; a detached
 handoff watcher (pid 698787, `tail tmp/v71/soak/watchdog_handoff.log`) re-arms it automatically.
 
 **First commands (post-promotion).** `.venv/bin/python tmp/v66/shadow_verdict.py tmp/v66/card_shadow.txt`
