@@ -1611,3 +1611,33 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - next: hub wave (V-71 at-rest paragraph + evidence tuple, V-02 wording + tuple, FA42 ledger record), commit +
   push, then witness WIT-1208J on that tip. `SCH-18` second at-rest fusion visit queued behind the browser slot.
 - blocked_by: the human words on **V-72 / V-73 / V-74 / V-75** and the deploy word; ROKU-03 device down.
+
+### 2026-12-08 morning addendum 1 — a correction to my own journal line, the `Waits on` column, and WIT-1208J GREEN
+- CORRECTION (mine, measured after the fact): the section above says the v0.25.48 candidate was the Dec 3
+  `tmp/staged_b30e9f01.zip`. Wrong artifact — that file's name is the md5 of the DEPLOYED v0.25.47 bytes
+  (`8f306fa9…` == the hub's `DEPLOYED_SHA`), so it is an archive of what the television already runs, not a
+  candidate. The candidate is `dist/aquarium.zip` (13,535,209 B, sha256 `aadba088…`, built Dec 7 16:21), and a
+  per-entry comparison says it matches the current tree on **188 of 188 entries** — no channel byte has moved
+  since. So "rebuild v0.25.49" is a no-op today: nothing packages differently until a verdict changes art.
+  V-75/V-74 repaint skins and re-film sprites (channel bytes, so they force a bump); V-73 is studio
+  post-processing wiring and V-72 is baked coral art (check at the verdict whether the fan cutout ships to
+  the channel too).
+- WIT-1208J GREEN: `check_all: PASS (48 pass, 0 fail, 0 n/a)` on `0689c177df560e846c2825de4a1f1e342a6012ec`,
+  log `tmp/logs/wit-1208j-suite.log`. First dispatch attempt returned only a provider-row refusal (the
+  transient josh-desktop class) and re-ran on z13. Brief defect, mine: the NA step grepped uppercase `N/A`
+  while the suite prints lowercase `0 n/a` — the child reported the mismatch instead of hiding it.
+- ROADMAP SIDEBAR (the human's question: why does it say 28 active when the fleet is idle). Measured answer:
+  `Roadmap ${activeAll().length} active` counts every non-Done row, and `statusIcon` drew *any* word it did
+  not know as the in-progress dot, so 11 of 28 rows (shipped, deployed, soaking, parked, local-complete) read
+  as work. The fix is two-sided and both halves are now in the tree:
+  * the story roster carries a `Waits on` column (28 tokens over 52 rows; vocabulary `V-nn / agent / word /
+    art / device / soak / closed / —`), authored from this morning's ledger, and
+  * `verify_data.py` now exports `stories`, `unblocks` and **`options`** for every open verdict (it emitted
+    none, which is why no row could ever show a ⚑ and the sidebar had no sign buttons).
+  With those bytes the plugin groups by holder and reads: **⚑ you 6 · ● agent 4 · ✕ waiting 15 (device 8, art
+  3, soak 2, word 2) · ▲ closed 3 · ? 0 · done 24** — reconciles 28/28, where the old legend summed to 20.
+  Plugin side lives in `~/opencode-plugins/packages/roadmap` (12 tests, `bun test parse.test.ts`).
+- HUB: the four open entries carry their story links and the cards' own A/B/C as structured options; regen
+  `--check` PASS (102 cards, prose-guard 0 uncovered), plain-language bar PASS (V-75 grade 5.6), number sweep
+  0 offenders. Note for the next reader: `verify.html` renders the card's ask, not the options, so adding
+  options does NOT change served HTML — the proof is `python3 tools/verify_data.py`, not a grep of the page.

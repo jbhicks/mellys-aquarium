@@ -48,6 +48,13 @@ def main():
             "ask": e["ask"],
             "stories": list(v.get("stories", [])),
             "unblocks": list(v.get("unblocks", [])),
+            # The sidebar renders these as its sign buttons. Without them the human has to type a
+            # verdict the hub already knows, and the card's YOUR CALL options live only in prose.
+            "options": [
+                {"label": str(o.get("label") or o.get("verdict", "")), "verdict": str(o.get("verdict", ""))}
+                for o in v.get("options", [])
+                if isinstance(o, dict) and o.get("verdict")
+            ],
             "evidence": local_evidence(e["evidence"]),
         })
     # Open VERIFY items whose card has no CURATED row still owe a verdict
@@ -62,6 +69,11 @@ def main():
             "ask": v.get("ask", ""),
             "stories": list(v.get("stories", [])),
             "unblocks": list(v.get("unblocks", [])),
+            "options": [
+                {"label": str(o.get("label") or o.get("verdict", "")), "verdict": str(o.get("verdict", ""))}
+                for o in v.get("options", [])
+                if isinstance(o, dict) and o.get("verdict")
+            ],
             "evidence": [],
         })
     json.dump({"open": open_entries}, sys.stdout, ensure_ascii=False, indent=2)

@@ -2481,21 +2481,41 @@ VERIFY = [
 {"vid": "V-72", "card": "far-fan-card-72", "status": "open",
  "title": "The far sea fans now draw as flat cutouts - does the picture look right?",
  "short": "Six far sea fans now draw as an 8-face crossed cutout, not a 72,000-face scan. "
-          "Shadow and wiring numbers are measured. Nothing ships until you accept."},
+          "Shadow and wiring numbers are measured. Nothing ships until you accept.",
+ "stories": ["REEF-05"], "unblocks": [],
+ "options": [
+   {"label": "A accept cutout", "verdict": "A - accept the crossed-cutout far fans and move them into the shipped art."},
+   {"label": "B keep scans", "verdict": "B - keep the full scans for now; do not ship the cutouts."},
+   {"label": "C thin it first", "verdict": "C - accept nothing yet; thin the cutout where it reads too thick from the side."}]},
 {"vid": "V-73", "card": "gtao-seam-card-73", "status": "open",
  "title": "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
  "short": "The fogged-exclusion AO state measures within 0.371 luma of the pass-off frame on all "
-          "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it."},
+          "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it.",
+ "stories": ["REEF-03", "REEF-06"], "unblocks": [],
+ "options": [
+   {"label": "A ship the fix", "verdict": "A - accept the fogged-exclusion AO state into the shipped page."},
+   {"label": "B keep as is", "verdict": "B - keep today's AO pass as is; do not ship the fogged-exclusion state."},
+   {"label": "C compare live", "verdict": "C - decide nothing yet; show me the live page side by side first."}]},
 {"vid": "V-74", "card": "gate-cov-card-74", "status": "open",
  "title": "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",
  "short": "A report-only audit scored every shipped sheet against its own photo. The green chromis "
-          "reads 2.31 against a fleet median of 1.13. Fix the skin, waive the look, or leave it."},
+          "reads 2.31 against a fleet median of 1.13. Fix the skin, waive the look, or leave it.",
+ "stories": ["FLEET-01"], "unblocks": [],
+ "options": [
+   {"label": "A re-tone skin", "verdict": "A - re-tone the green chromis skin toward its photo, re-film, and re-measure with the same probe."},
+   {"label": "B waive, extend", "verdict": "B - keep the current look, log a named waiver, and extend the tone gate to all 24 species."},
+   {"label": "C report-only", "verdict": "C - change nothing; the tone audit stays report-only."}]},
 {"vid": "V-75", "card": "paint-ceiling-card-75", "status": "open",
  "title": "The painted eye cannot pass the eye law at sprite size - repaint, re-domain, or accept?",
  "short": "The signed paint landed on the fish and still reads 0.95 against a law at 1.35. A white-hot "
           "calibration paint survives the 3D-to-sprite projection at ~13 luma of a needed 31. Three "
           "bright-headed fish sit at 0.85-0.95 on the shipped sheets. Repaint the face, widen the law's "
-          "domain, or hold."},
+          "domain, or hold.",
+ "stories": ["FISH-ART-08", "FISH-ART-10"], "unblocks": [],
+ "options": [
+   {"label": "A anatomical repaint", "verdict": "A - anatomical repaint: give the face a pale marking that covers area, not just amplitude, then re-film and re-measure."},
+   {"label": "B widen the rule", "verdict": "B - widen the rule's domain: stop judging bright-headed filmed fish by contrast ratio; clear these eyes by a tank-scale look plus pupil contrast."},
+   {"label": "C hold", "verdict": "C - hold: the ship stays, the check stays red on these three, and the call waits for a bigger-cell route."}]},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
       "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",
