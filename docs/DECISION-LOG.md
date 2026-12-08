@@ -9684,3 +9684,20 @@ V-64..V-71.
   emits no verdict above head 120.8, so those species are judged by human tank-scale
   eyes (V-65's actual complaint) with the probe's pupil-contrast advisory (0.17-0.63
   cleared band) as the numeric witness — not by a LAW-MET line.
+
+## 2026-12-08 00:10 — the paint ruling amended: a measured ceiling, and V-75 opens [A]
+
+- **The paint was executed as ruled and met arithmetic, not art.** Candidate films (lanes P3b/P5,
+  GLB shas 448347a5 and 1b2168c5 attested in the film rows) read ring/head 0.95 and 1.02 at the
+  gate's own anchor. A white-saturated calibration ladder filmed through the production chain
+  survives the GLB->cell projection at ~13 luma inside the ring window; the law needs ~+31 on this
+  bright head. Recorded fully in `tools/webgl/pilot/fixtures/v64_paint_transfer_ceiling_v1.txt`.
+- **Context correction (measured):** the 2026-12-04 gate row's near-miss 1.334 for garibaldi was a
+  subpixel artifact (disc r 0.8 px on the turn2 sheet). The shipped production sheet measures 0.95
+  at a real 13-px eye — the human's pale-eye complaint, confirmed at cell scale. The three
+  in-domain FAILs are the bright-head class: garibaldi 0.95, mandarin 0.85, puffer 0.93.
+- **Route.** No third guess on paint geometry; the options (anatomical repaint / law-domain
+  extension / hold) go to the human as hub card V-75 with a measured panel. The Chebyshev-paint
+  and ratio-sweep lanes are retired as routed: they were correct at texture scale and cannot
+  matter through the projection. Convict paint stays parked: OUT-OF-RANGE under the 2026-12-01
+  E1 domain law, so its verdict is a tank-scale human look, which the repaint decision governs.

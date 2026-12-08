@@ -1,0 +1,74 @@
+# V-64 PAINT-TRANSFER CEILING — measured record v1 (2026-12-07/08, root + lanes P3b/P5)
+
+One-line: the signed paint route (grow the periocular ring on the GLB skin,
+film through the production chain) is MEASURED to a structural ceiling: at
+in-domain bright-head species the cell-scale ring window cannot reach the 1.35
+ring/head law through any texture paint, because of GLB->cell projection
+survival (~10%) and the small projected eye — the law's own white-saturated
+ladder lands at ring_head ~1.07.
+
+## Chain of custody (all candidates; no tracked byte moved)
+- Base: tools/fish-3d/build/skins/garibaldi_damselfish_v2_skin.png (GLB
+  embedded texture byte-identical, glb_replace_image PROVENANCE OK).
+- Painted candidate GLB sha256 448347a5... (ring cheb 42-80 px, texture
+  ring_head 1.38 LAW-MET at TEXTURE scale); lane P3b film row attests it.
+- Calibration candidate GLB sha256 1b2168c5... (luminance ladder, below);
+  lane P5 film row attests it.
+- Sheets: tmp/v6465/cand_sheet/, tmp/v6465/calib_sheet/ (bake rc=0, grade
+  saturation-boost 1.65 dorsal-shade 0.9 dark-ink 0.5, registry values).
+
+## Measured facts
+1. Film candidate verdict line (gate's own probe, --file):
+   EYE-PROBE garibaldi_damselfish_studio12_r FAIL ring edge (identical to unpainted).
+2. A/B at the gate anchor (studio12 cell, disc native (246,21), r 6.5):
+   texture paint +43 luma at radius 42-80 px -> sheet lift +2.1 luma at
+   projected radius ~3-6 px; probe ring window (cheb 7-13 native) delta -0.1.
+3. Calibration ladder (bands at texture cheb 80/120/160/200 to target luma
+   173.6/233.6/255/255, own-hue colour, pupil and >240 untouched). MASKED ABS
+   radial profile at the gate's own disc anchor (studio12 calib sheet):
+     R0-2 72-73 (pupil side)  R3 74.7  R4 89.7  R5 98.8  R6 102.3
+     R7 107.3 (max)  R8 105.4  R9 101.5  R10 98.7  (fill<1 beyond ~R10)
+   head on calib sheet rose 94.5 -> 99.8; GATE line: disc 73.8 ring 101.8
+   ring_head 1.02 arc 0.00 FAIL. Transfer: texture cheb 80-240 px projects to
+   native cheb ~4-9 px (compressed ~22 px/px, nonuniform); white-saturated
+   paint survives ~+13 luma (≈9-15%).
+4. Shipped-bytes truth (production 6-cell sheets, images/fish/*_r.png, measured
+   tonight with the gate's own measure_cell):
+     garibaldi_damselfish  FAIL head 89.0 ring 84.8 ratio 0.95 eye r 13.2
+     mandarin_fish         FAIL head 91.1 ring 77.8 ratio 0.85 eye r  4.7
+     stripebelly_puffer    FAIL head 109.7 ring 102.1 ratio 0.93 eye r  4.3
+   Tonight's studio12 re-bake (registry grade, current GLB) reads 0.93-0.95 —
+   parity, NOT a re-bake regression. The turn2-sheet "1.334" in the 2026-12-04
+   gate JSON is a subpixel-sampling artifact (disc r 0.8 native px there).
+5. Law arithmetic: ratio 1.35 on head ~90 needs ring >= ~121, i.e. >= +31
+   luma over the measured 84.8-90 baseline; measured white ceiling ~ +13 at
+   the window (fact 3) unless painted area far exceeds the ring annulus
+   (face-sized patch — an art decision, not a paint tweak).
+6. Cleared anchors context (gate JSON): every PASS head is <= 98.5 with most
+   <= 83.5; the law demonstrated its ratio on DARK-headed fish where +14
+   luma suffices. Three in-domain FAILs are exactly the bright-head class.
+7. Mandarin skin anchor (lane P6): pupil (1819,625) r=40, ring already
+   chromatically strong (green annulus, own montage reviewed) but luma-flat
+   (ring_head 0.97) — same class as garibaldi; puffer has no flat skin PNG
+   (embedded texture only).
+
+## What this rules IN (orchestrator options for the human word)
+A. Anatomical repaint: a much larger pale periocular/cheek feature (area, not
+   amplitude — the window is already saturating), film, and price vs pigment
+   gate + fleet legend vs source photos. Real-garibaldi fidelity to be checked
+   against source photos first.
+B. Accept cell-scale paleness on GLB-filmed bright-head species and re-aim the
+   law's domain (2026-12-01 reformulation bounds head luma only; tonight shows
+   the binding variables are head luma x projected eye size x route survival).
+   Law change — human word, and it touches EYE_OUT_OF_RANGE bookkeeping.
+C. Runtime-side contrast (periocular emphasis in the tank shader) — rejected by
+   the quality-loop law (light painted onto translucent sheets crossing the
+   tank is banned) unless done into the sprite itself, which is route A again.
+
+## Reproduce
+- lane films: briefs tmp/v6465-p3-brief.md (v2), -p5-brief.md; film rows
+  tmp/v6465/film_cand_v1.txt, film_calib_v1.txt (GLB sha rows inside).
+- transfer: .venv/bin/python tmp/v6465/measure_transfer.py <calib> <base> <out>
+  (masked profile replay quoted above from 23:55 session output).
+- production sheets: .venv/bin/python tools/webgl/pilot/eye_readability_probe.py
+  --file images/fish/<stem>_r.png  (numbers quoted from direct measure_cell runs).

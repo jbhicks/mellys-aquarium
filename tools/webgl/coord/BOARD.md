@@ -303,9 +303,18 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   swap VERIFIED) films now as **lane P5 (z13, brief `tmp/v6465-p5-brief.md`)** to measure the
   transfer function before the final paint. **Lane P6 (josh-desktop): mandarin skin anchor**
   (in-domain ring-FAIL species #2 of 3 per gate snapshot; puffer has no flat skin — embedded
-  only, extraction is the follow-on). Convict film PARKED until the curve exists. NEXT: on P5
-  return, root measures the ladder→sheet curve, authors the final paint geometry, films the
-  real candidate, then fish_gate sheet stages + contact sheet.
+  only, extraction is the follow-on). Convict film PARKED until the curve exists.
+  **CEILING FOUND (00:10, root adjudication of P3b+P5, fixture `pilot/fixtures/v64_paint_transfer_ceiling_v1.txt`):**
+  the transfer function IS measured — texture cheb 80-240 px projects to native cheb ~4-9 px (~22 px/px,
+  compressed); white-saturated paint survives ~+13 luma (law needs ~+31 on this head); ring window maxes
+  at ratio 1.02. No further paint-amplitude lanes: the class is structural. Also corrected: the 12-04
+  gate JSON "1.334" was a turn2 subpixel artifact (r 0.8 px); shipped production sheets read 0.95/0.85/0.93
+  (garibaldi/mandarin/puffer — the in-domain bright-head class, all measured tonight with the gate's own
+  measure_cell). **V-75 OPENED** (paint-ceiling-card-75: A anatomical repaint / B widen the E1 domain with
+  the eye-size term / C hold) with evidence panel + fixture; Mandarin skin anchor in hand ((1819,625) r=40,
+  lane P6 honest return; root eye pass: real eye, chromatically strong, luma-flat); DECISION-LOG amended.
+  NEXT: panel publish (job in flight, `cat tmp/v6465/panel_run.log` for WROTE) -> hub regen + served-proof
+  -> commit/push -> suite witness lane; the paint family QUEUES on the V-75 word.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs

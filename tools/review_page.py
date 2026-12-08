@@ -562,6 +562,41 @@ CURATED = [
   "C - change nothing; the audit stays report-only and the gate stays blind to eight species.",
   "shots/GATE-COV/chromis_vs_photo_v1.png, pilot/fixtures/gate_cov_v1.txt",
   "tmp/v74-card-draft.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
+("paint-ceiling-card-75",
+  "The painted eye cannot pass the eye law at sprite size - repaint, re-domain, or accept?",
+  "You signed the paint route for the pale garibaldi eye: grow the bright ring around "
+  "the pupil on the skin, then re-film. We did that, through the real film chain, and the "
+  "law still fails. Tonight we measured why, and the answer is arithmetic, not art.\n\n"
+  "THE WORDS. The eye law compares a ring window (a band of pixels around the pupil) with "
+  "the brightness of the head. The ring must read at least 1.35 times the head. A cell is "
+  "one sprite frame, about 110 pixels wide. GLB means the 3D fish model the film renders "
+  "from, as opposed to the flat skin image the paint lives on.\n\n"
+  "WHAT WE MEASURED. On the garibaldi cell the head reads 89-95 luma and the ring reads "
+  "85: ratio 0.95. Passing costs about +31 luma of ring. The projection keeps only about "
+  "10% of a texture's brightness lift. The signed paint, +43 luma on the skin, arrived as "
+  "+2. So we painted a white-hot ladder: four rings at up to pure white, filmed through "
+  "the same chain. Inside the gate's window it survived as about +13 luma, ratio 1.02. "
+  "White cannot go brighter than white, and the window is only 6 pixels wide next to a "
+  "dark pupil. The gap is structural at this eye size.\n\n"
+  "WHY OTHER FISH PASS. Every fish cleared by this law has a darker head: 33-98 luma, "
+  "most under 84. On a head of 34, the same law costs only +14 luma. The three fish the "
+  "law fails today are all bright heads with small projected eyes: garibaldi 0.95, mandarin "
+  "0.85, puffer 0.93, measured on the shipped sheets.\n\n"
+  "HOW TO LOOK. The panel's left row shows three garibaldi eyes at eight times zoom: "
+  "shipped, the signed paint, then the white ladder. You can see the white halo on the "
+  "third. The bars show what the gate saw: 0.93, 0.95, 1.02, against the red line at 1.35. "
+  "Reproduce any number with: .venv/bin/python tools/webgl/pilot/eye_readability_probe.py "
+  "--file images/fish/garibaldi_damselfish_r.png\n\n"
+  "YOUR CALL. A - anatomical repaint: give the face a real pale marking with area, not "
+  "amplitude, checked against the source photos, then re-film and re-measure; the pigment "
+  "gate and fleet legend keep their veto. B - extend the law's domain: stop judging "
+  "bright-headed filmed fish by ring ratio (the E1 posture, widened by tonight's eye-size "
+  "finding), and clear these eyes by your tank-scale eye plus pupil contrast. C - hold: "
+  "ship stays as is, the gate stays red on these three, and the call waits for a bigger-"
+  "cell route.",
+  "shots/V64/paint_ceiling_panel_v1.png, pilot/fixtures/v64_paint_transfer_ceiling_v1.txt, "
+  "pilot/fixtures/v64_route_audit_v1.txt",
+  "tmp/v6465/transfer_calib_v1.txt, docs/DECISION-LOG.md, tools/webgl/coord/BOARD.md"),
     ("fish-face-density-67",
      "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 89 PIXELS WIDE",
       "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
@@ -2429,6 +2464,12 @@ VERIFY = [
  "title": "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",
  "short": "A report-only audit scored every shipped sheet against its own photo. The green chromis "
           "reads 2.31 against a fleet median of 1.13. Fix the skin, waive the look, or leave it."},
+{"vid": "V-75", "card": "paint-ceiling-card-75", "status": "open",
+ "title": "The painted eye cannot pass the eye law at sprite size - repaint, re-domain, or accept?",
+ "short": "The signed paint landed on the fish and still reads 0.95 against a law at 1.35. A white-hot "
+          "calibration paint survives the 3D-to-sprite projection at ~13 luma of a needed 31. Three "
+          "bright-headed fish sit at 0.85-0.95 on the shipped sheets. Repaint the face, widen the law's "
+          "domain, or hold."},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
       "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",
