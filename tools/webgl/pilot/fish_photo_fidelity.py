@@ -496,10 +496,12 @@ for f in sorted(os.listdir(FISH)):
     sh = sheet_luminance(os.path.join(FISH, f), FRAMES)
     pp = os.path.join(PHOTO, PHOTO_ALIAS.get(stem, stem) + '.jpg')
     if sh is None:
+        if SELFTEST:
+            missing.append(stem + ' (sheet has no measurable opaque body pixels)')
         continue
     if not os.path.exists(pp):
         if stem not in NO_PHOTO:
-            missing.append(stem)
+            missing.append(stem + ' (photo file missing)')
         continue
     sub = photo_subject(pp)
     if sub is None:
@@ -535,6 +537,10 @@ for f in sorted(os.listdir(FISH)):
                  en[3] if en else None, en[4] if en else None,
                  cl[0], cl[1], cl[2], cl[3], gf, robust_g,
                  cf[0] if cf else None, cf[1] if cf else None))
+if SELFTEST and missing:
+    print('SELFTEST FAIL: tone measurements missing for %d catalog species: %s'
+          % (len(missing), ', '.join(missing)))
+    sys.exit(1)
 
 # The rig's own curve, measured before any fish is judged. Reported with two controls, because every
 # instrument I built this night produced a confident number that a control then refused.
