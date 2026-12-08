@@ -417,6 +417,16 @@ hand-run. Note: that fixture's header still quotes live intensity
 `0.85` (pre-softening) and carries a provenance banner — do not treat
 it as the live pin.
 
+**VERIFY-09 fog / seamless horizon (SIGNED 2026-11-24; durability stage
+2026-12-08):** palette delta 5 moved the fog quad to `0x6e98ad` with
+`uMid == uLow == fog == background` (quality-loop law #2). Suite stage
+`fog-horizon` pins `tools/webgl/water.js` `uMid`/`uLow` and
+`tools/webgl/main.js` `scene.background` / `FogExp2(0x6e98ad, 0.010)`
+together so any silent split reddens the suite. Live palette / horizon
+re-probe stays hand-run (prior palette-ab2 / PALETTE-POST witnesses
+stand). Sibling VERIFY-09 deltas (sand `0xf7ddbe`, shaft amp `0.108`,
+lattice-v2) are separate pin classes.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
