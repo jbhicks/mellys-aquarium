@@ -65,6 +65,11 @@ QUICK = [
     # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
     ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py"], 60),
     ("reef09-mid-fan", [PY, "tools/webgl/pilot/reef09_mid_fan_check.py", "--all"], 60),
+    # V-71 (SIGNED): 1.0 BL 3D floor + unconditional camera-aware lateral floor in fish.js.
+    # Browser fusion visits re-measured the behaviour; these stages keep the SHIPPED SOURCE
+    # and the fusion analysis from rotting silently (live browser probe stays hand-run).
+    ("school-lateral-floor", [PY, "tools/webgl/pilot/school_lateral_floor_check.py"], 60),
+    ("school-fusion-selftest", [PY, "tools/webgl/pilot/school_overlap_probe.py", "--selftest"], 60),
     ("zip-art", [PY, "tools/webgl/pilot/zip_verify_art.py"], 300),
     # LEGEND-GATE-1: the fleet legend law had no check, and on 2026-12-02 that was measured -
     # 49 shipped sheets were promoted 19 h after the last legend while check_all --full was

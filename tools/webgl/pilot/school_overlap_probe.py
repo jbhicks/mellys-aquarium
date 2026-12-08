@@ -54,9 +54,19 @@ import shutil
 import sys
 import urllib.request
 
-from playwright.sync_api import sync_playwright
-
 DEFAULT_URL = "http://192.168.1.49:8091/tools/webgl/index.html"
+
+
+def _playwright():
+    """Lazy import: --selftest never needs a browser, and system/venv hosts differ."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit(
+            "this probe's browser path needs playwright "
+            "(system python3 on the duty host); --selftest does not"
+        )
+    return sync_playwright
 ARGS = ["--no-sandbox", "--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"]
 SIZE = (1280, 800)
 STRIDE = 2           # pixels per analysis grid cell; see GRAB
@@ -669,8 +679,8 @@ def main():
                     help="also dump the school pixel masks + component boxes for panel drawing")
     ap.add_argument("--min-fish-px", type=int, default=30, metavar="N",
                     help="own pixels inside a fish's projected box before that fish counts in the fish-level measure")
-    ap.add_argument("--separation-floor", type=float, default=0.75, metavar="N",
-                    help="the code's same-school push distance, in SPEC lengths (fish.js: f.len * 0.75)")
+    ap.add_argument("--separation-floor", type=float, default=1.0, metavar="N",
+                    help="the code's same-school floor, in SPEC lengths (fish.js: Math.max(a.len,b.len)*1.0; V-71)")
     ap.add_argument("--min-region-px", type=int, default=400, metavar="N",
                     help="school pixels inside the projected box required before a fusion figure is quoted")
     ap.add_argument("--record", default=None, metavar="PATH")
@@ -753,7 +763,7 @@ def _measure(a, lines, p, views):
     results = []
     sp_results = []
     spread_void = []
-    with sync_playwright() as pw:
+    with _playwright()() as pw:
         try:
             b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
         except Exception:
