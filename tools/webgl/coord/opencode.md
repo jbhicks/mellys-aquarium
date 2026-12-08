@@ -1541,3 +1541,33 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   V-72/V-73/V-74/V-75.
 - blocked_by: V-75/V-73 words (paint family, GTAO wiring), ROKU-03 device DOWN since ~20:58 — rearm
   watch live, DEVICE_DOWN 04:45.
+- 2026-12-08 06:1x (A-opencode, night shift addendum 8): THE SCHOOL ARC CLOSED ON A FLOOR THE
+  PERCENTAGE HID. Six cert-CLEAN shipped-byte fusion readings (18.5/25.4/27.3/28.5/39.2/43.5 %) all
+  printed the sharing count; four say "1 of N fish share" — ZERO fused pairs — because the largest
+  shape is always at least one fish's own body. The real residual: exactly one sight-line pair on
+  some seeds (39.2 % at 2 of 4, 43.5 % at 2 of 5). V-71 card rewritten to this reading (served-bytes
+  grep-verified); records promoted: school_fusion_v15_4.txt, school_spacing_tv_v7.txt,
+  school_spread_panel_v2.png; card_number_audit now PASSES the school card against all 12 of its
+  cited records (two numbers the card carried without any tracked witness — an old suite count and a
+  step label — were cut, not cited). SCH-16 re-priced the hand-laid curve on shipped bytes: at
+  0.5 BL the row is one animal (3 of 3); from 0.75 BL up nothing fuses (1 of 3, the floor) where the
+  pre-floor v6 curve fused 4 of 4 at the same spacing. SCH-15C was the first visit carrying the
+  CORP-1 REEF ARRIVAL line and it immediately paid: paused at 37/113 corals — NOT arrived — and its
+  rest control stepped 5,013 px, exactly the step class the arrival mechanism names.
+- WITNESSES: WIT-1208G GREEN 48/48 on dfe984c (hub+probe waves), WIT-1208H GREEN 48/48 on e1c1489
+  (card waves); in-lane BUSY/FREE gate held through all of them — 3 BUSY polls each on the last two.
+  Fleet: z13 row reclaimed and carrying work (BEH-V1 law PASS, PROV-A1 selftest ALL CONTROLS PASSED,
+  PANEL-SPREAD2 panel build DONE — 3/3 honest returns since the bench). BEH-01 law re-witnessed
+  PASS on d167da9. ROKU-03 end-of-session soak digest: 566 LIVE stats over 7.06 h, 0 error lines,
+  0 evictions, fish-art margin 623 KiB under the 40,960 KiB trigger (`tmp/soak_digest_20261207a_v1.txt`).
+- NEW FAULT CLASS FOUND WHILE AUDITING MY OWN CARD EDIT: the number audit swept only OPEN cards, so
+  the SIGNED half of the hub went unchecked for weeks. A one-off driver over signed cards
+  (`tmp/signed_card_audit_v1.py`, run `tmp/signed_card_audit_v1.txt`, report-only, tip e1c1489):
+  9 pass, **31 FAIL**, 29 N/A. Most are small stale quotes in history prose (absent figures like
+  0.045, 0.77, 44) — exactly the class that made the school card's 5,872-px step all night. Triage
+  is a queued lane; the sweep should learn to cover signed cards too (lane owed).
+- next: CORP-2 — add an `--await-arrival N` gate to the school probe so a fusion visit can measure
+  the tank AT REST after 113 corals arrive (first such reading); then SCH-17 run with it. WIT-1208I
+  witnesses this publish wave.
+- blocked_by: unchanged — V-75/V-73/V-74/V-72 words, ROKU-03 device DOWN (rearm watch live,
+  DEVICE_DOWN 05:59).

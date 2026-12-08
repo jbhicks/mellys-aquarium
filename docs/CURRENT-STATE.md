@@ -39,7 +39,14 @@ spec BL). No regression: the residual is one pair on some seeds, not a clumped t
 card carries the honest range, and lane SCH-15C's sixth visit read **27.3 % with 0 of 6 silhouette pairs
 touching** — the cleanest school yet, and the first record with the new `REEF ARRIVAL` line: it paused at
 37 corals / 52 rocks (arrival wants 113/52, so the reef had NOT arrived) and its rest control stepped
-5,013 px — exactly the step class the arrival mechanism names.
+5,013 px — exactly the step class the arrival mechanism names. Lane SCH-16 then re-took the **hand-arranged
+spread curve on the shipped bytes** (`pilot/fixtures/school_spacing_tv_v7.txt`, cert CLEAN): 0.5 BL apart
+fuses the whole school (3 of 3 share, 77.8 %), but every gap at 0.75 BL and above prints **1 of N share —
+zero fused pairs** (37.3-44.3 %, the one-fish floor). Pre-floor, the same arrangement at 0.75 BL fused
+4 of 4 (v6, 94.1 %). So on shipped bytes the hand-arranged cliff moved from 1.0 BL down past 0.75; the
+likely mechanism — the shipped floor relaxing even the imposed layout during settling — is named but not
+proven, and the panels differ in fish count (4 vs 3), so percentage columns are not directly comparable
+across the two records: the sharing count is.
 
 **Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C), `ec10186` (WIT-1208D), `d2ed9ee`
 (WIT-1208E), `48af58c` (WIT-1208F) and `dfe984c` (WIT-1208G — covering the hub-card and
