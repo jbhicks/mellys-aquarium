@@ -9611,3 +9611,16 @@ V-64..V-71.
   ring does not move tone; garibaldi cand/ship 1.286 with cutout gamma 1.151 -> 0.243 — the RE-FILM
   diverged from the shipped sheet's tone, a fault of the film chain, not of the paint. The garibaldi
   candidate is withheld from any verdict until that is explained.
+
+## 2026-12-07 — garibaldi tone divergence EXPLAINED at the parameter level; candidate art exonerated [A]
+
+- **Cause.** The shipped garibaldi sheet was baked with `saturation_boost 1.65, dorsal_shade 0.9,
+  dark_ink 0.5` (film registry `tools/webgl/pilot/REPORT.json`, entry at line 3625); the paint-slice
+  re-film recorded the defaults `1.0 / 0.0 / 0.0`. The two omitted darkeners account for the whole
+  cand/ship 1.286; convict — whose registry row carries the boost but no shade/ink — measured
+  cand/ship 1.014, the control case the mechanism predicts.
+- **Ruling.** The painted candidates are NOT tone-guilty; the lane's BAKE step must replay the
+  registry grade flags. Re-bake from the raw negatives (already on disk) is the fix; a second
+  divergence after that goes to the correction-loop cap, not a third tune.
+- **Same round:** V-74 (chromis, gate coverage) published on the hub — see DECISION-LOG GATE-COV-01
+  entry above and hub card `gate-cov-card-74`.

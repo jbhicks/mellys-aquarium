@@ -542,6 +542,26 @@ CURATED = [
   "pilot/fixtures/gtao_horizon_seam_v2.txt, pilot/fixtures/gtao_horizon_seam_v2b.txt, "
   "pilot/fixtures/gtao_seam_wired_v1.txt",
   "tmp/gtao-seam-v2-brief.md, tmp/gtao-seam-v3-wire-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
+("gate-cov-card-74",
+  "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",
+  "A new audit measured every fish sheet against the photo that art was made from. "
+  "One fish stands apart, and it is not a new arrival. The green chromis reads twice the fleet "
+  "median against its own photograph. This is not the gate guessing. Two different methods agree.\n\n"
+  "WHAT WE MEASURED. The fleet tone gate scores each sheet's brightness against its own photo. "
+  "Most fish sit near 1.13. The chromis reads 2.24, and 2.31 after we drop green pixels from the "
+  "photo side. That matters: its photo mask holds 22 percent saturated green, so the honest number "
+  "is the green-rejected one. The eye agrees with the math. The panel shows the painted sheet beside "
+  "the source cutout: pale yellow-green art, deep teal photo.\n\n"
+  "THE BACKSTORY. This wash was logged in November, from the skin side. The skins were authored "
+  "too bright against the references. The new audit confirms it end to end, at the shipped sheet, "
+  "with the fleet's own yardstick.\n\n"
+  "THE WIDER FINDING. The tone gate checks 16 of 24 shipped species. Seven of the eight unseen fish "
+  "measure in band now. The chromis is the one wall between us and a gate that sees the whole fleet.\n\n"
+  "YOUR CALL. A - re-tone the chromis skin toward the photo, re-film, and re-measure with the same "
+  "probe. B - keep the current look; log a named waiver, and extend the gate to all 24 species. "
+  "C - change nothing; the audit stays report-only and the gate stays blind to eight species.",
+  "shots/GATE-COV/chromis_vs_photo_v1.png, pilot/fixtures/gate_cov_v1.txt",
+  "tmp/v74-card-draft.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
     ("fish-face-density-67",
      "THE TANK DRAWS A NEAR-MILLION-FACE FISH AT 89 PIXELS WIDE",
       "The same witness pass that found the fan also counted the whole scene, and the count is not about a "
@@ -2380,6 +2400,10 @@ VERIFY = [
  "title": "AO no longer steps at the reef edge - is the fixed frame what you want shipped?",
  "short": "The fogged-exclusion AO state measures within 0.37 luma of the pass-off frame on all "
           "six seam bands, keeps coral contact shadows, and erases the far shelf. Your word ships it."},
+{"vid": "V-74", "card": "gate-cov-card-74", "status": "open",
+ "title": "The green chromis is painted about twice as bright as its photo - fix it, waive it, or leave it?",
+ "short": "A report-only audit scored every shipped sheet against its own photo. The green chromis "
+          "reads 2.31 against a fleet median of 1.13. Fix the skin, waive the look, or leave it."},
     {"vid": "V-70", "card": "ceiling-hue-tonemap-70", "status": "signed",
       "signed": "VERDICT 2026-12-07 (OpenCode click): A - pre-compensate the authored ceiling so the shipped frame lands on violet: uTop 0x8630f0 (measured 274.8 deg against the authored 273.4), then re-run pilot/ceiling_hue_probe.py as the check",
      "title": "The ceiling renders mauve, not the authored violet",

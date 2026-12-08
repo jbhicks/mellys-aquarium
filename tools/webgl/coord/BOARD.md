@@ -191,8 +191,16 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     3,476-px ring cannot move a 24k-px sheet's mean 35%); suspect the film registry's per-species boost
     for garibaldi not applied by the paint-slice run. Any V-64/65 verdict may lean on CONVICT evidence
     only, until a boosted re-film of garibaldi re-measures near 1.0.
-    NEXT: file-only child traces the paint-slice film row's boost vs the film registry's garibaldi
-    entry (`grep garibaldi` in tools/fish-3d/film registry; root brief pending) — 2 failures -> stop.
+    BOOST CHAIN CLOSED 21:33 (forensics child, flag NONE): garibaldi's shipped bake carried
+    saturation_boost 1.65 + dorsal_shade 0.9 + dark_ink 0.5 (tools/webgl/pilot/REPORT.json:3625-3628);
+    the paint-slice bake recorded defaults 1.0/0/0. The missing shade+ink darkeners are the entire
+    +35% gap — and convict's registry row has NO shade/ink terms, which is exactly why convict
+    measured clean. The candidate ART is exonerated: a re-bake from RAW negatives with the registry
+    grade values is the fix (file/CPU; negatives on disk under B-pilot-garibaldi_paint-f*).
+  - **V-74 PUBLISHED (root wave tmp/v74-publish.sh, 21:33).** The chromis verdict card is LIVE:
+    prose bar: grade 4.5, ease 81.7, max 18 w, banned 0 — three card phrases
+    FOUND on served index, VERIFY-74 badge on served verify.html, evidence URLs (panel + fixture) 200.
+    Awaits human word A/B/C (A re-tone skin, B waive+extend gate, C stay report-only).
   - **GATE-COV-01: the fleet TONE gate is blind to 8 of 24 shipped species (measured 21:10, child
     smoke of a root-authored probe; record tmp/gate_cov/gate_cov_v1.txt).** fish_photo_fidelity.CATALOG
     lists 16 names; every one of the 8 unlisted shipped species HAS a source photo. Measured against
