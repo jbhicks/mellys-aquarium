@@ -4,12 +4,13 @@
 Verifies the VERIFY-50 strict halo rule (bg_in_ring <= RING_BG_MAX = 0.00, APPROVALS row 59:
 the WHOLE periocular halo on the fish; the retired VERIFY-44 bound 0.50 survives only as
 RING_BG_LOOSE_REF to tell "this rule cannot measure the fish" from "this fish has no eye";
-the loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL), without mutating any
-tracked file:
-  1. Positive: live fleet gate passes (7 green, 3 failing, 3 no-face, 1 law-gap,
-     6 out-of-range, 1 registered no-legal-spot); the 6 still-strict-measurable
-     human-cleared anchors + cleared anthias pass; green_chromis reports the registered
-     NO_LEGAL_SPOT state; every chosen anchor obeys bg_in_ring <= RING_BG_MAX (0.00).
+the loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL) and the VERIFY-75 option B
+pupil-contrast clearance on sunlit heads, without mutating any tracked file:
+  1. Positive: live fleet gate passes (7 in-domain green + 6 sunlit pupil-cleared = 13
+     PASS verdicts, 3 failing, 3 no-face, 1 law-gap, 6 out-of-range class, 1 registered
+     no-legal-spot); the 6 still-strict-measurable human-cleared anchors + cleared anthias
+     pass; green_chromis reports the registered NO_LEGAL_SPOT state; every chosen anchor
+     obeys bg_in_ring <= RING_BG_MAX (0.00).
   2. Positive: L/R mirror symmetry across all in-domain gated species.
   3. Negative: synthetic fin-ray / silhouette-edge dark blob (>50% background in
      halo, higher raw contrast than real eyes) is rejected rather than hijacking
@@ -39,6 +40,10 @@ tracked file:
  12. VERIFY-50 (c): EYE_NO_LEGAL_SPOT registry teeth fire BOTH ways: an
      unregistered species landing in NO_LEGAL_SPOT is a NEW NO-LEGAL-SPOT gate
      problem, and a registered species measured back to PASS is MEASURABLE AGAIN.
+ 13. Positive (VERIFY-75 B): every recorded out-of-range species clears by pupil
+     contrast (class out-of-range, verdict PASS, clearance pupil-contrast); a
+     synthetic pale-pupil sunlit head fails pale pupil and evaluate_gate names
+     PUPIL FAIL.
 
 Usage:
   /home/josh/.venvs/aquarium/bin/python tools/webgl/pilot/eye_readability_selftest.py
@@ -158,7 +163,7 @@ def run_selftest():
         )
         ok_fleet = (
             len(problems) == 0
-            and n_pass == 7                                  # 8 minus registered green_chromis
+            and n_pass == 13                                 # 7 in-domain + 6 V-75 pupil-cleared
             and len(actual) == 3
             and len(measured_oor) == 6
             and list(measured_nls) == ['green_chromis']      # the one registered no-legal-spot
@@ -438,6 +443,64 @@ def run_selftest():
             ok_nls_teeth,
             'unregistered run: %d problem(s); measurable-again run: %d problem(s)'
             % (len(p_unreg), len(p_again)),
+        )
+
+        # ---- 13. VERIFY-75 B: sunlit heads clear by pupil contrast; pale pupil fails --
+        oor_rows = []
+        oor_ok = True
+        for stem in sorted(erp.EYE_OUT_OF_RANGE):
+            rec = results.get(stem + '_r', {})
+            m = rec.get('measure') or {}
+            row_ok = (
+                rec.get('class') == 'out-of-range'
+                and rec.get('verdict') == 'PASS'
+                and m.get('law_domain') == 'out-of-range'
+                and m.get('clearance') == 'pupil-contrast'
+                and m.get('pupil_contrast') is not None
+                and float(m.get('pupil_contrast')) <= erp.PUPIL_PASS_RATIO_MAX
+            )
+            oor_rows.append('%s=%s(pc=%s)' % (
+                stem, rec.get('verdict'), m.get('pupil_contrast')))
+            if not row_ok:
+                oor_ok = False
+        # Synthetic pale-pupil sunlit head: disc dark enough to be found
+        # (disc/head <= CORE_HEAD_MAX 0.75) but paler than PUPIL_PASS_RATIO_MAX
+        # 0.63, and no bright annulus — must FAIL pale pupil, and evaluate_gate
+        # must name PUPIL FAIL.
+        pale = np.zeros((80, 80, 4), dtype=np.uint8)
+        yy, xx = np.mgrid[:80, :80]
+        head = ((xx - 40) / 22.0) ** 2 + ((yy - 40) / 28.0) ** 2 <= 1.0
+        pale[head] = [210, 210, 210, 255]          # sunlit head (~210 luma)
+        for ex in (30, 50):
+            d2 = (xx - ex) ** 2 + (yy - 31) ** 2
+            pupil = head & (d2 <= 2.5 ** 2)
+            pale[pupil] = [140, 140, 140, 255]     # ~0.67x head: found, not cleared
+        m_pale = erp.measure_cell(pale)
+        merged = {k: v for k, v in results.items()}
+        merged['ghost_sunlit_r'] = {
+            'class': 'out-of-range',
+            'head_on_cell': 4,
+            'verdict': m_pale.get('verdict'),
+            'measure': m_pale,
+        }
+        p_pale, _, _, _, _ = erp.evaluate_gate(
+            merged,
+            oor=dict(erp.EYE_OUT_OF_RANGE,
+                     ghost_sunlit=m_pale.get('head_mean_luma', 210.0)))
+        ok_pale = (
+            m_pale.get('law_domain') == 'out-of-range'
+            and m_pale.get('clearance') == 'pupil-contrast'
+            and m_pale.get('verdict') == 'FAIL'
+            and erp._check_name(m_pale).startswith('pale pupil')
+            and any(p.startswith('PUPIL FAIL ghost_sunlit') for p in p_pale)
+        )
+        ok_v75 = oor_ok and ok_pale
+        record(
+            'pos_v75_pupil_contrast_clearance',
+            ok_v75,
+            'oor=[%s] pale_synth=%s(%s) pupil_fail_problems=%d'
+            % (', '.join(oor_rows), m_pale.get('verdict'), erp._check_name(m_pale),
+               sum(1 for p in p_pale if p.startswith('PUPIL FAIL'))),
         )
 
     n_ok = sum(1 for _, ok, _ in checks if ok)

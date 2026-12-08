@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T21:48:34",
+ "generated": "2026-12-08T21:37:28",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -19,6 +19,7 @@
    "spotfin": "a 3D model DOES exist and WAS filmed dead-front (VERIFY-54 A, 2026-12-04, run with the turn-bend pinned off): the front view carries no painted pupil, so the cell is unjudgeable until the art itself gets an eye - see VERIFY-60"
   },
   "sunlit_head_max": 120.8,
+  "pupil_pass_ratio_max": 0.63,
   "ring_bg_max": 0.0,
   "ring_bg_loose_ref": 0.5,
   "eye_out_of_range": {
@@ -189,7 +190,7 @@
    "sheet": "turn2_convict_tang_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 142.5,
     "content_wh": [
@@ -227,11 +228,13 @@
     },
     "l1": true,
     "l2": false,
-    "verdict": "OUT-OF-RANGE",
-    "reason": "head 142.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
+    "verdict": "PASS",
+    "reason": "pupil contrast: cleared on sunlit head 142.5 (ratio domain 120.8; bright annulus present (arc 0.37) on a sunlit head)",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
     "in_domain_reason": "fused band (eye row lacks bright gap)",
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.357,
     "advisory": "bright annulus present (arc 0.37) on a sunlit head"
    }
   },
@@ -379,7 +382,7 @@
    "sheet": "turn2_hawaiian_sergeant_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 125.5,
     "content_wh": [
@@ -430,19 +433,21 @@
     },
     "l1": true,
     "l2": true,
-    "verdict": "OUT-OF-RANGE",
+    "verdict": "PASS",
     "law_domain": "out-of-range",
     "in_domain_verdict": "PASS",
     "in_domain_reason": "",
-    "reason": "head 125.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
-    "advisory": "bright annulus present (arc 0.35) on a sunlit head"
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.301,
+    "advisory": "bright annulus present (arc 0.35) on a sunlit head",
+    "reason": "pupil contrast: cleared on sunlit head 125.5 (ratio domain 120.8; bright annulus present (arc 0.35) on a sunlit head)"
    }
   },
   "humuhumu_r": {
    "sheet": "turn2_humuhumu_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 121.7,
     "content_wh": [
@@ -493,12 +498,14 @@
     },
     "l1": true,
     "l2": true,
-    "verdict": "OUT-OF-RANGE",
+    "verdict": "PASS",
     "law_domain": "out-of-range",
     "in_domain_verdict": "PASS",
     "in_domain_reason": "",
-    "reason": "head 121.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
-    "advisory": "bright annulus present (arc 0.38) on a sunlit head"
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.387,
+    "advisory": "bright annulus present (arc 0.38) on a sunlit head",
+    "reason": "pupil contrast: cleared on sunlit head 121.7 (ratio domain 120.8; bright annulus present (arc 0.38) on a sunlit head)"
    }
   },
   "mandarin_fish_r": {
@@ -633,7 +640,7 @@
    "sheet": "turn2_ornate_butterfly_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 136.5,
     "content_wh": [
@@ -690,11 +697,13 @@
     },
     "l1": false,
     "l2": true,
-    "verdict": "OUT-OF-RANGE",
-    "reason": "head 136.5 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
+    "verdict": "PASS",
+    "reason": "pupil contrast: cleared on sunlit head 136.5 (ratio domain 120.8; dark pupil reads against the sunlit head (0.14x))",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
     "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 103.2 vs head 136.5 = 0.76x, vs disc 5.32x)",
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.142,
     "advisory": "dark pupil reads against the sunlit head (0.14x)"
    }
   },
@@ -772,7 +781,7 @@
    "sheet": "turn2_parrotfish_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 136.2,
     "content_wh": [
@@ -817,11 +826,13 @@
     },
     "l1": false,
     "l2": false,
-    "verdict": "OUT-OF-RANGE",
-    "reason": "head 136.2 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
+    "verdict": "PASS",
+    "reason": "pupil contrast: cleared on sunlit head 136.2 (ratio domain 120.8; dark pupil reads against the sunlit head (0.59x))",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
     "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 131.6 vs head 136.2 = 0.97x, vs disc 1.63x)",
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.593,
     "advisory": "dark pupil reads against the sunlit head (0.59x)"
    }
   },
@@ -1077,7 +1088,7 @@
    "sheet": "turn2_yellow_tang_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "OUT-OF-RANGE",
+   "verdict": "PASS",
    "measure": {
     "head_mean_luma": 150.7,
     "content_wh": [
@@ -1115,11 +1126,13 @@
     },
     "l1": false,
     "l2": false,
-    "verdict": "OUT-OF-RANGE",
-    "reason": "head 150.7 > calibrated domain 120.8: ring law never demonstrated on heads this bright (no verdict)",
+    "verdict": "PASS",
+    "reason": "pupil contrast: cleared on sunlit head 150.7 (ratio domain 120.8; dark pupil reads against the sunlit head (0.30x))",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
     "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 117.2 vs head 150.7 = 0.78x, vs disc 2.57x)",
+    "clearance": "pupil-contrast",
+    "pupil_contrast": 0.303,
     "advisory": "dark pupil reads against the sunlit head (0.30x)"
    }
   }
