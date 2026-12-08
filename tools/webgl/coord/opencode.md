@@ -1692,3 +1692,16 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   Plugin-repo side: an AGENTS law for the crash class (a `<For>` inside a `<text>` node kills the panel
   silently, no server-log error) and one for the process fault I made — pointing the human's live global
   config at an unreviewed branch ref. The dev loop is the discovery symlink, which needs no config edit.
+- SELF-CORRECTION (root-side, same round, caught by reading the instrument): I told the human that
+  `pilot/fixtures/gtao_seam_wired_v1.txt` "did not measure wired bytes" because its state-0 line prints
+  `prepass-wrapped=False fogPatched=False`. That is wrong, and the probe's own source proves it: `SET_STATE`
+  begins `gtao._overrideVisibility = P.orig`, and on a wired page `P.orig` IS the production wrapper, so the
+  flag prints False whether or not `main.js` carries the fix. The flag is blind; the numbers are not. The two
+  records differ exactly where the fix should move them, on the shipped frame vs AO-off: **+20.617 / +1.656 /
+  -5.644** luma unwired (`gtao_horizon_seam_v2.txt`) against **-0.008 / +0.016 / +0.001** with the block
+  (`gtao_seam_wired_v1.txt`, cert 1, exit 0, root eye pass). No rename or banner was owed; nothing in the
+  hub is mislabeled. The claim had reached a brief, which is why the fix is cheap now: STEP 4's attestation
+  was rewritten from that flag to the band delta, the expected `VERDICT` literal was corrected to the FAIL
+  text a wired page produces ("the band never had the fault"), and `flag` was decoupled from the verdict.
+  Law reinforced: before quoting a probe's literal as a wiring attestation (brief law (11)), read what sets
+  it — a flag that reports the probe's own monkeypatch cannot attest the page's source.

@@ -170,6 +170,17 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     0 sentences over 20 w, banned phrases 0. Served-byte proofs: card phrases on the index, VERIFY-73
     badge, all seven evidence URLs 200 (incl. the wired fixture + archived pre-fix frame). Awaits human
     word A/B/C.
+  - **GTAO seam PHASE 2 — IN FLIGHT (dispatched to `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, browser window;
+    V-73 SIGNED = A is the word).** Promotion, not a witness: apply the same 25-line block to `main.js` and
+    KEEP it, then re-run the committed probe on the wired page for a fresh record
+    `pilot/fixtures/gtao_seam_shipped_wired_v1.txt` + frames. Brief `tmp/gtao-seam-v3-wire-brief.md` was
+    corrected before dispatch against its own instrument source, and one of my own root-side readings was
+    corrected doing it: the `prepass-wrapped=` flag CANNOT attest wiring (`SET_STATE` resets to `P.orig`, which
+    on a wired page IS the production wrapper, so it prints False either way) — the discriminator is the
+    shipped-frame delta, 0.008-0.041 wired vs 20.617/1.656/-5.644 unwired. Expect `VERDICT ... FAIL: ... the
+    band never had the fault` on a wired page (BOARD row above), and the lane is told so. Root adjudicates
+    the frames and commits; no deploy word owed (studio bytes only).
+    NEXT: `tail -3 tmp/logs/gtao-wired-phase2.log` (terminal literal `PAGE LOADS at close`), ceiling ~60 min.
   - **Quick-suite witness — SUITE_RED was MY brief, not the fleet (2026-12-07 ~20:00).** The josh-desktop
     lane ran `python3 tools/check_all.py` exactly as my brief quoted — system python3 has no PIL, 28 stages
     died on ModuleNotFoundError. Interpreter law (AGENTS hub-internals: `.venv/bin/python` has PIL) applies
