@@ -1436,3 +1436,17 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   `~/secrets-staging/dashlane/` awaiting the human paste (personal `dcli` cannot write vault items — proven from source).
 - next: queue walk V-64..V-71 with the human, one item at a time; then `check_all --full`, commit, ff-push `main`.
 - blocked_by: eight verdict words owed; plus row-82 mini-ask — the 5,872-px rest step, hunt or log-only.
+- 2026-12-08 00:20 (A-opencode, night shift): V-64/65 paint arc measured to its CEILING and
+  opened as V-75. Lanes run on fleet: P2/P4/P6 probes (josh-desktop), P3b film + P5 ladder-calib
+  (z13, sandbox rig tmp/v6465/filmsb, GLB shas 448347a5 / 1b2168c5 attested in film rows).
+  Measured: white-saturated periocular paint survives GLB->cell at ~13 luma vs ~31 needed at the
+  gate's own window; shipped sheets 0.95/0.85/0.93 (garibaldi/mandarin/puffer); turn2 "1.334"
+  was a subpixel artifact (r 0.8 px). Evidence: pilot/fixtures/v64_paint_transfer_ceiling_v1.txt;
+  laws added to AGENTS.md (brief-lint (4) sandbox-boot; sheet-regime naming). Commits tonight
+  through 226e819 pushed; soak re-arm watcher armed on device return (DEVICE_DOWN since ~20:58).
+- state: suite witness on 226e819 = 47 pass / 1 fail, the fail being THIS missing journal line
+  (coord-handoff), fixed by this entry; panel publish + hub regen + re-witness in flight.
+- next: publish shots/V64/paint_ceiling_panel_v1.png after root eye pass, regenerate hub,
+  served-proof via fetched bytes at :8094, push, re-run suite witness lane.
+- blocked_by: V-75 word (A repaint / B domain / C hold) for the paint family; 14 hub VERIFY
+  items incl. tonight's V-75; ROKU-03 device for the soak chain.
