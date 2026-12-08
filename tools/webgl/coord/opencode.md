@@ -1806,3 +1806,26 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   evidence gets a dated correction, not a silent edit. Fleet-wide record owed: `eye_regime_pair_v1.txt`.
 - LANES: `V72-D` (z13, attribution, returned hard-stop+data), `DENS-FIX-1` (z13, fix + census), both model
   ids recorded per fleet law. Nothing deployed; studio/fish bytes unchanged by this addendum.
+
+### 2026-12-08 afternoon addendum 1 — the corrected eye law: the gate binds on ARC, and the ratio never gated it
+
+- **FLEET RECORD LANDED** (lane EYE-REGIME-1, `josh-desktop`, head moved mid-lane so the child flagged it and
+  root re-verified the bytes: record `pilot/fixtures/eye_regime_pair_v1.txt`, 127 lines, `EYE REGIME PAIR DONE`,
+  3/3 `REPRODUCES YES`, garibaldi turn2 ratio 1.334). `SUMMARY: 22 species | TURN2 head-on PASS on 8 | SWIM has
+  >=1 PASS cell on 7`; verdict split over the head-on cell: **8 PASS / 5 FAIL / 8 OUT-OF-RANGE**, plus
+  `green_chromis` NO_LEGAL_SPOT.
+- **THE DISCRIMINATOR IS THE RING ARC, NOT THE CONTRAST RATIO** (parsed from the record: every one of the 8 PASS
+  rows has arc >= 0.35; 9 of the 13 non-PASS rows fail with arc below it). Meanwhile **three human-cleared PASS
+  fish break the ratio law** — raccoon_butterfly 0.949, moorish_idol 1.021, saddle_wrasse 1.115, all under
+  `RING_HEAD_MIN = 1.35` — so the ratio is demonstrably NOT a necessary condition in practice, while the
+  registered FAIL garibaldi misses that same bar by 0.016. Read with the corrected radii (every head-on disc in
+  the fleet is 3-8 sheet px = **0.5-1.33 native px**), the "structurally unreachable ratio" story is dead twice
+  over: the term is scale-blind AND it does not gate.
+- **THE 8 HELD SPECIES SPLIT**: 3 of them (convict_tang 0.37, hawaiian_sergeant 0.35, humuhumu 0.375) MEET the
+  shape law and are held only by `SUNLIT_HEAD_MAX`; 5 fail the arc term under a sunlit head, where arc detection
+  is itself unproven. And `stripebelly_puffer` now has an exact, actionable fault name — "fused band (eye row
+  lacks bright gap)" — not a contrast ceiling.
+- **CONSEQUENCE**: the fleet-wide scope of V-75 = B is a new question with new evidence, so it becomes a
+  numbered VERIFY item (V-76), not a silent gate edit. Nothing in this addendum changes a gate constant.
+- WIT-1208M **hard-stopped correctly with `ATTENTION HEAD_MOVED`**: it queued behind the sweep while root pushed
+  `fd3ff91` and `4cc00d3`, so it refused to witness bytes it never named. Attestation law (8) earning its keep.

@@ -1,0 +1,127 @@
+eye_regime_pair v1 - the eye law's regimes on correctly cut frames (2026-12-08)
+law constants: RING_HEAD_MIN=1.35 SUNLIT_HEAD_MAX=120.8 PUPIL_PASS_RATIO_MAX=0.63 | scale UP=6x | gate CELLS=5 HEAD_ON_CELL=4 | runtime_frames()=12
+regimes: TURN2 = the gate's head-on (yaw-90) cell of turn2_<stem>_r.png; SWIM = the shipped sprite
+         sheet images/fish/<stem>_r.png (12 cells, all broadside - no head-on frame exists in a swim
+         cycle); MISCUT = the gate's 5-way splitter applied to that swim sheet, i.e. the instrument
+         behind v64 fact 4
+radius units: disc_r is sheet px; native = disc_r / 6 px
+
+roster: 22 species (the gate's own --fleet list)
+
+species                      verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+=== achilles_tang
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      33.7          47.6   1.413  0.442  4     0.67   0.19   | PASSx12     59.8   1.704  10    | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 12
+
+=== anthias
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      81.1          117.1  1.443  0.7    3     0.5    0.613  | OUT-OF-RANGE 136.1  1.106  7     | head 136.1 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== cleaner_wrasse
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      43.7          89.7   2.055  0.475  3     0.5    0.729  | PASSx12     83.0   1.424  9     | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 12
+
+=== clown_wrasse
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  FAIL      59.5          74.5   1.252  0.345  8     1.33   0.729  | PASSx10     61.5   1.395  28    | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] of 12
+
+=== convict_tang
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 142.5         149.6  1.05   0.37   7     1.17   0.357  | OUT-OF-RANGE 159.2  0.991  15    | head 159.2 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== flame_angel
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  FAIL      82.9          95.1   1.146  0.0    3     0.5    0.538  | FAIL        89.3   1.313  15    | fused band (eye row lacks bright gap)
+  swim PASS cells: [] of 12
+
+=== garibaldi_damselfish
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  FAIL      82.5          110.1  1.334  0.094  5     0.83   0.75   | FAIL        93.9   0.743  10    | ring edge: arc 0.00 < 0.35 (ring 69.8 vs head 93.9 = 0.7
+  MISCUT (v64 fact 4's instrument): head=89.0 ratio=0.953 disc_r=79 native=13.17 px; fixture quotes head=89.0 ratio=0.95 eye r=13.2 -> REPRODUCES YES (the fixture's number is this mis-cut)
+  swim PASS cells: [] of 12
+
+=== green_chromis
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  NO_LEGAL_SPOT 120.8         -      -      -      -     -      -      | OUT-OF-RANGE 140.8  0.636  12    | head 140.8 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== hawaiian_sergeant
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 125.5         89.8   0.715  0.35   5     0.83   0.301  | OUT-OF-RANGE 135.5  1.052  9     | head 135.5 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== humuhumu
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 121.7         91.6   0.753  0.375  4     0.67   0.387  | OUT-OF-RANGE 137.6  0.706  10    | head 137.6 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== mandarin_fish
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  FAIL      83.1          109.4  1.317  0.184  6     1.0    0.735  | FAIL        94.2   1.252  7     | ring edge: arc 0.33 < 0.35 (ring 117.9 vs head 94.2 = 1.
+  MISCUT (v64 fact 4's instrument): head=91.1 ratio=0.853 disc_r=28 native=4.67 px; fixture quotes head=91.1 ratio=0.85 eye r=4.7 -> REPRODUCES YES (the fixture's number is this mis-cut)
+  swim PASS cells: [] of 12
+
+=== moorish_idol
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      89.8          91.7   1.021  0.36   6     1.0    0.351  | PASSx12     109.6  1.198  12    | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 12
+
+=== ornate_butterfly
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 136.5         103.2  0.756  0.0    5     0.83   0.142  | OUT-OF-RANGE 165.5  0.774  15    | head 165.5 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== pacific_blue_tang
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      52.6          99.4   1.89   0.609  5     0.83   0.413  | PASSx12     64.0   1.537  10    | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 12
+
+=== parrotfish
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 136.2         131.6  0.966  0.0    5     0.83   0.593  | OUT-OF-RANGE 163.8  0.906  13    | head 163.8 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== pyramid_butterfly
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 136.8         73.7   0.539  0.0    5     0.83   0.332  | OUT-OF-RANGE 151.6  0.957  9     | head 151.6 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== queen_angelfish
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      98.5          147.8  1.5    0.658  6     1.0    0.553  | FAIL        111.6  1.09   18    | ring edge: arc 0.00 < 0.35 (ring 121.7 vs head 111.6 = 1
+  swim PASS cells: [] of 12
+
+=== raccoon_butterfly
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      97.0          92.0   0.949  0.389  4     0.67   0.17   | PASSx7      119.5  0.731  9     | 
+  swim PASS cells: [0, 1, 2, 3, 4, 5, 6] of 12
+
+=== saddle_wrasse
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  PASS      78.7          87.7   1.115  0.365  4     0.67   0.659  | FAIL        117.3  0.969  19    | ring edge: arc 0.01 < 0.35 (ring 113.7 vs head 117.3 = 0
+  swim PASS cells: [] of 12
+
+=== spotfin
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 150.2         131.5  0.875  0.0    6     1.0    0.582  | OUT-OF-RANGE 164.8  0.614  9     | head 164.8 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+=== stripebelly_puffer
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  FAIL      89.0          103.2  1.159  0.365  4     0.67   0.499  | PASSx1      109.7  0.92   25    | ring edge: arc 0.21 < 0.35 (ring 100.9 vs head 109.7 = 0
+  MISCUT (v64 fact 4's instrument): head=109.7 ratio=0.931 disc_r=26 native=4.33 px; fixture quotes head=109.7 ratio=0.93 eye r=4.3 -> REPRODUCES YES (the fixture's number is this mis-cut)
+  swim PASS cells: [7] of 12
+
+=== yellow_tang
+  verdict   head          ring   ratio  arc    r     native pupil  | verdict     head   ratio  r     | reason
+  OUT-OF-RANGE 150.7         117.2  0.778  0.0    4     0.67   0.303  | OUT-OF-RANGE 170.0  0.815  10    | head 170.0 > calibrated domain 120.8: ring law never dem
+  swim PASS cells: [] of 12
+
+SUMMARY: 22 species | TURN2 head-on PASS on 8 | SWIM has >=1 PASS cell on 7
+MISCUT reproduces v64 fact 4 for: ['garibaldi_damselfish', 'mandarin_fish', 'stripebelly_puffer']
+EYE REGIME PAIR DONE
