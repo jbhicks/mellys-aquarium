@@ -32,7 +32,18 @@ ladder lands at ring_head ~1.07.
    ring_head 1.02 arc 0.00 FAIL. Transfer: texture cheb 80-240 px projects to
    native cheb ~4-9 px (compressed ~22 px/px, nonuniform); white-saturated
    paint survives ~+13 luma (≈9-15%).
-4. Shipped-bytes truth (production 6-cell sheets, images/fish/*_r.png, measured
+4. [SUPERSEDED 2026-12-08 - DO NOT QUOTE THESE THREE READINGS. They are a mis-cut artifact, kept here
+   as the record of the error. `eye_readability_probe.load_cell` is the gate's ONLY splitter and it uses
+   CELLS = 5, the turn2 contract; these sheets are runtime_frames() = 12 cells (1320 px / 12 = 110, the
+   law bake_contract.expected_cell enforces), so slice index 4 spans swim cells ~10-12 and its "disc" is a
+   head-sized blob: r 79 / 28 / 26 px, which /6 (the probe's own 6x scale) = 13.17 / 4.67 / 4.33 - exactly
+   the "eye r 13.2 / 4.7 / 4.3" below. The sheets are also 12-cell, not "6-cell" as this line claimed. A
+   swim cycle is broadside in every frame, so it is not a head-on measurement at all. Corrected two-regime
+   instrument: pilot/eye_regime_pair.py (its MISCUT line reproduces each triple below exactly); record
+   pilot/fixtures/eye_regime_pair_v1.txt; decision-log entry APPROVALS row 91. On the gate's OWN head-on
+   cell garibaldi reads ratio 1.334, a near miss, not a wall - so the "paint route is measured to a
+   structural ceiling" headline of this record does not rest on this fact.]
+   Shipped-bytes truth (production 6-cell sheets, images/fish/*_r.png, measured
    tonight with the gate's own measure_cell):
      garibaldi_damselfish  FAIL head 89.0 ring 84.8 ratio 0.95 eye r 13.2
      mandarin_fish         FAIL head 91.1 ring 77.8 ratio 0.85 eye r  4.7

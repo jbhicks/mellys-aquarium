@@ -535,6 +535,7 @@ CURATED = [
   "pilot/fixtures/fan_card_coverage_v2.json, pilot/fixtures/fan_card_shadow_v1.txt, "
   "pilot/fixtures/fan_card_projection_v1.txt, "
   "pilot/fixtures/fan_card_shadow_coverage_v1.txt, "
+  "pilot/fixtures/v72_fan_attribution_v1.txt, "
   "pilot/fixtures/fan_card_shadow_coverage_verdict_v1.txt",
   "tmp/v66-card-shadow-brief.md, docs/APPROVALS.md, docs/DECISION-LOG.md"),
 ("gtao-seam-card-73",
@@ -2478,7 +2479,8 @@ VERIFY = [
      "stories": ["WITNESS", "BEH", "FLEET"],
      "unblocks": ["a call on school spacing", "a spacing check that can run before a fleet verdict"],
      "created": "2026-12-06"},
-{"vid": "V-72", "card": "far-fan-card-72", "status": "open",
+{"vid": "V-72", "card": "far-fan-card-72", "status": "signed",
+      "signed": "VERDICT 2026-12-08 (OpenCode click): E - accept the crossed-cutout far fans as the shipped look, and open a separate named story for the mid-distance un-converted scans. Attribution (pilot/fixtures/v72_fan_attribution_v1.txt) shows the object that prompted the question is not a cutout at all: hiding the crossed-cutout group changes 0 px in the box, while scan_fan_coral puts 1,174 of its 4,095 whole-frame pixels there. The far-fan route stands on its own measurements (coverage 1.078/1.129/1.103, no added shadow pixels, 8 faces against ~71,998).",
  "title": "The far sea fans now draw as flat cutouts - does the picture look right?",
  "short": "Six far sea fans now draw as an 8-face crossed cutout, not a 72,000-face scan. "
           "Shadow and wiring numbers are measured. Nothing ships until you accept.",

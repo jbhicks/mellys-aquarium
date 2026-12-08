@@ -1,0 +1,197 @@
+# v72_fan_attribution_v1.txt - what owns the crossed-panel object in the low-sand fan frame
+
+Recorded 2026-12-08. Promoted from the run logs (byte-exact `cat`, no re-typed numbers) so hub V-72 quotes a
+tracked file a human can open; the frames it names live in the gitignored tools/webgl/shots/ mount.
+
+Question (the human's word, option D on hub V-72): in shots/V66/rewitness_low-sand.png something at roughly
+x 360-470 / y 660-780 reads as two flat crossed panels with a flat foot on the sand. Is that one of the six
+FAR sea fans converted to a crossed cutout, or one of the full scans the conversion left alone?
+
+How: the two committed instruments, from the low-sand camera `0,0.35,26,0,1.4,-8` (pilot/witness_pass.py:42 -
+the camera that made the frame in question; the tracked per-instance table pilot/fixtures/fan_card_projection_v1.txt
+was measured from the POSTER camera and cannot answer this).
+  pilot/pixel_attribution.py  - hide one group at a time, count pixels that change inside the box
+  pilot/reef_screen_density.py - per-instance distance / silhouette / triangles / triangles-per-square-pixel
+                                 (8 faces for a crossed card, ~71,998 for an un-converted scan)
+Tree measured: a0c987081f732f731f828fc63f8f2e2f3b319ccf (AO block in tree = 1). Lanes V72-D and DENS-FIX-1,
+z13 browser, page-load certificate 1 (no live reload mid-run).
+
+ANSWER: not a cutout. Hiding the crossed-cutout group (reefFans) changes 0 px in the box; the concentrated
+owner is scan_fan_coral, which puts 1,174 of its 4,095 whole-frame px inside a 13,200-px box (28.7%, against
+2.2% for corals_kit and 5.2% for rocks - scattered backdrop, not an object). The census names four
+FanCoralSkin scans at 71,998 triangles, 39.2-57.0 units out, 4.5-19.9 tri/px2, LOD 0.
+
+Caveats, named: (1) the census does not carry a screen box, so WHICH of the four scans is in the box is not
+measured here - only that the owner group is un-converted scans; (2) the two lanes' group tables agree, but
+the density run needed a one-line repair first (reef_screen_density.py indexed a key its own row builder
+never emits, so its report path had never printed) - see the second block below.
+
+=== groups the page exposed (--list, same camera) ===
+view: {"camera": [-0.0, 0.35, 26], "buffer": [1280, 800]}
+{
+ "backdrop": 2,
+ "bubbles": 2,
+ "corals_kit": 809,
+ "fish": 36,
+ "reefFans": 38,
+ "rocks": 156,
+ "scan_fan_coral": 28,
+ "scan_hard_coral": 5,
+ "scan_rock": 52,
+ "snow": 2
+}
+
+=== attribution, tight box (x 360-470, y 660-780) ===
+view: {"camera": [-0.0, 0.35, 26], "buffer": [1280, 800]}
+  backdrop         objects=2     hidden=1     -> V72D-TIGHT-backdrop
+  bubbles          objects=2     hidden=1     -> V72D-TIGHT-bubbles
+  corals_kit       objects=809   hidden=696   -> V72D-TIGHT-corals_kit
+  fish             objects=36    hidden=18    -> V72D-TIGHT-fish
+  reefFans         objects=38    hidden=19    -> V72D-TIGHT-reefFans
+  rocks            objects=156   hidden=104   -> V72D-TIGHT-rocks
+  scan_fan_coral   objects=28    hidden=28    -> V72D-TIGHT-scan_fan_coral
+  scan_hard_coral  objects=5     hidden=5     -> V72D-TIGHT-scan_hard_coral
+  scan_rock        objects=52    hidden=52    -> V72D-TIGHT-scan_rock
+  snow             objects=2     hidden=1     -> V72D-TIGHT-snow
+
+=== pixel attribution inside box [360, 660, 470, 780] (hide-one-group-at-a-time, frozen scene) ===
+group             hidden   box_px>8     box_%  box_mean  box_max  frame_px
+corals_kit           696       1647      12.5      4.14      125     76587
+rocks                104       1572      11.9      5.35       88     30478
+scan_rock             52       1572      11.9      5.35       88     30478
+scan_fan_coral        28       1174       8.9      3.12      125      4095
+fish                  18        181       1.4      1.05      158    197379
+backdrop               1          0       0.0      0.00        0    303437
+bubbles                1          0       0.0      0.00        0         6
+reefFans              19          0       0.0      0.00        0      2102
+scan_hard_coral        5          0       0.0      0.00        0      1032
+snow                   1          0       0.0      0.00        0       107
+
+BASE frame: tools/webgl/shots/V72D-TIGHT-base.png
+
+=== attribution, control wide box (x 330-520, y 620-790) ===
+view: {"camera": [-0.0, 0.35, 26], "buffer": [1280, 800]}
+  backdrop         objects=2     hidden=1     -> V72D-WIDE-backdrop
+  bubbles          objects=2     hidden=1     -> V72D-WIDE-bubbles
+  corals_kit       objects=809   hidden=696   -> V72D-WIDE-corals_kit
+  fish             objects=36    hidden=18    -> V72D-WIDE-fish
+  reefFans         objects=38    hidden=19    -> V72D-WIDE-reefFans
+  rocks            objects=156   hidden=104   -> V72D-WIDE-rocks
+  scan_fan_coral   objects=28    hidden=28    -> V72D-WIDE-scan_fan_coral
+  scan_hard_coral  objects=5     hidden=5     -> V72D-WIDE-scan_hard_coral
+  scan_rock        objects=52    hidden=52    -> V72D-WIDE-scan_rock
+  snow             objects=2     hidden=1     -> V72D-WIDE-snow
+
+=== pixel attribution inside box [330, 620, 520, 790] (hide-one-group-at-a-time, frozen scene) ===
+group             hidden   box_px>8     box_%  box_mean  box_max  frame_px
+rocks                104       5626      17.4      8.00       98     42075
+scan_rock             52       5626      17.4      8.00       98     42075
+corals_kit           696       5341      16.5      5.86      125     88970
+scan_fan_coral        28       1787       5.5      1.89      125      4269
+fish                  18       1031       3.2      0.73       27    160767
+scan_hard_coral        5         61       0.2      0.05       38      1346
+reefFans              19          4       0.0      0.01       17      2448
+snow                   1          1       0.0      0.00       56       151
+backdrop               1          0       0.0      0.00        0    310627
+bubbles                1          0       0.0      0.00        0         9
+
+BASE frame: tools/webgl/shots/V72D-WIDE-base.png
+
+=== density census, low-sand camera (after the r["label"] fix) ===
+view: {"pos": [-0.0, 0.35, 26], "buffer": [1280, 800]}
+
+scene: 27,414,622 triangles in 233 root instances; 103 reef instances on screen from this view
+
+over-dense at this view (>8 triangles per square pixel):
+instance                             dist   screen px  triangles   tri/px2     LODs
+rock_09                              52.7       20x21     74,496     181.1        -
+rock_09                              50.3       31x20     74,496     120.1        -
+rock_09                              50.9       31x21     74,496     113.7        -
+rock_09                              51.0       32x23     74,496     102.1        -
+rock_09                              50.3       37x21     74,496      93.2        -
+rock_09                              36.2       27x31     74,496      90.9        -
+rock_09                              45.9       37x26     74,496      78.9        -
+rock_09                              42.9       37x27     74,496      74.8        -
+rock_09                              43.4       39x26     74,496      73.4        -
+rock_09                              37.1       38x28     74,496      69.4        -
+rock_09                              43.1       42x28     74,496      64.0        -
+rock_09                              36.7       41x29     74,496      62.8        -
+rock_09                              42.6       48x26     74,496      59.7        -
+rock_09                              43.6       45x29     74,496      57.5        -
+Object_2+Object_3                    43.1       72x74    249,989      47.1        -
+Object_2+Object_3                    57.4       79x51    184,994      45.6        -
+mesh_0                               51.2       69x53    150,000      41.5        -
+Porites_compressa_divaricans-150k    42.8       61x60    150,000      41.1        -
+rock_09                              59.6       52x35     74,496      40.9        -
+mesh_0                               50.9       75x53    150,000      37.9        -
+rock_09                              38.9       57x38     74,496      34.9        -
+rock_09                              43.1       47x46     74,496      34.6        -
+mesh_0                               56.0       97x47    150,000      33.2        -
+rock_09                              73.9       69x34     74,496      31.3        -
+Object_2+Object_3                    58.5       71x57    119,996      29.5        -
+mesh_0                               59.6       97x53    150,000      29.0        -
+Object_2+Object_3                    46.6       95x71    184,994      27.6        -
+rock_09                              70.9       66x42     74,496      26.6        -
+Object_2+Object_3                    55.5      121x63    184,994      24.3        -
+Object_2+Object_3                    52.5      130x81    249,989      23.8        -
+Object_2+Object_3                    52.7      150x75    249,989      22.2        -
+rock_09                              54.1       66x52     74,496      21.8        -
+rock_09                              45.9       77x45     74,496      21.5        -
+Object_2+Object_3                    61.4      101x57    119,996      20.9        -
+FanCoralSkin                         57.0       54x67     71,998      19.9        0
+rock_09                              48.6       87x51     74,496      16.9        -
+FanCoralSkin                         56.2       65x66     71,998      16.9        0
+Object_2+Object_3                    54.9      147x76    184,994      16.6        -
+rock_09                              49.7       86x54     74,496      16.1        -
+rock_09                              37.1       88x54     74,496      15.7        -
+rock_09                              50.7       89x54     74,496      15.6        -
+Coral01_low1_M_coral_03_0+Coral01_   38.9       28x57     23,969      14.7        -
+Object_2+Object_3                    49.3      116x73    119,996      14.2        -
+Coral01_low1_M_coral_03_0+Coral01_   48.7       37x49     23,969      13.2        -
+Coral01_low1_M_coral_03_0+Coral01_   54.9       40x47     23,969      12.7        -
+Coral01_low1_M_coral_03_0+Coral01_   55.1       44x44     23,969      12.3        -
+Object_2+Object_3                    66.4       55x39     25,994      12.1        -
+rock_09                              45.2      106x58     74,496      12.0        -
+rock_09                              53.8       91x70     74,496      11.6        -
+rock_09                              54.9      100x69     74,496      10.8        -
+rock_09                              60.7      108x67     74,496      10.3        -
+Object_2+Object_3                    47.4      137x86    119,996      10.2        -
+rock_09                              61.6      116x65     74,496       9.9        -
+Mesh                                 52.3       30x28      8,048       9.7        -
+Mesh                                 52.8       18x47      7,898       9.3        -
+mesh_0                               38.4     163x103    150,000       9.0        -
+rock_09                              58.0      128x66     74,496       8.9        -
+FanCoralSkin                         43.0       91x89     71,998       8.9        0
+
+legible-but-thin (2..8 tri/px2):
+  rock_09                          dist  44.5  123x79     74,496 tris    7.7 tri/px2
+  Object_2+Object_3                dist  38.6   62x39     17,998 tris    7.5 tri/px2
+  Coral01_low1_M_coral_03_0+Coral0 dist  45.1   55x63     23,969 tris    7.0 tri/px2
+  rock_09                          dist  66.5  144x76     74,496 tris    6.8 tri/px2
+  Coral01_low1_M_coral_03_0+Coral0 dist  44.1   61x60     23,969 tris    6.5 tri/px2
+  Object_2+Object_3                dist  53.1  150x67     59,998 tris    6.0 tri/px2
+  Mesh                             dist  50.0   28x55      8,618 tris    5.7 tri/px2
+  Object_2+Object_3                dist  51.5  150x70     59,998 tris    5.7 tri/px2
+  mesh_0                           dist  36.2  263x109    150,000 tris    5.2 tri/px2
+  FanCoralSkin                     dist  39.2  136x118     71,998 tris    4.5 tri/px2
+  rock_09                          dist  50.1  165x108     74,496 tris    4.2 tri/px2
+  rock_09                          dist  57.3  189x99     74,496 tris    4.0 tri/px2
+  rock_09                          dist  59.8  191x102     74,496 tris    3.8 tri/px2
+  Object_2+Object_3                dist  49.8  211x75     59,998 tris    3.8 tri/px2
+  Mesh                             dist  49.1   40x60      8,708 tris    3.6 tri/px2
+  rock_09                          dist  51.1  208x107     74,496 tris    3.4 tri/px2
+  Pocillopora_meandrina            dist  39.6   76x46     11,608 tris    3.3 tri/px2
+  Mesh                             dist  49.2   85x61     16,552 tris    3.2 tri/px2
+  Mesh                             dist  38.0   83x76     20,020 tris    3.2 tri/px2
+  Object_2+Object_3                dist  46.3  221x84     59,998 tris    3.2 tri/px2
+  Mesh                             dist  52.1   62x58     11,150 tris    3.1 tri/px2
+  rock_09                          dist  57.9  197x122     74,496 tris    3.1 tri/px2
+  Mesh                             dist  37.5   49x58      7,718 tris    2.7 tri/px2
+  Mesh                             dist  44.2   61x69     11,138 tris    2.6 tri/px2
+  Object_2+Object_3                dist  37.4  213x111     59,998 tris    2.5 tri/px2
+  rock_09                          dist  57.6  227x144     74,496 tris    2.3 tri/px2
+  Mesh                             dist  50.1   68x77     10,954 tris    2.1 tri/px2
+  rock_09                          dist  49.6  253x151     74,496 tris    2.0 tri/px2
+  rock_09                          dist  64.9  278x136     74,496 tris    2.0 tri/px2
+
+REEF-DENSITY FLAGGED (58 of 103 on-screen families over 8 tri/px2)

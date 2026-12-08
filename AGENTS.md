@@ -120,6 +120,23 @@ The revndk arc stays closed (clean-room only).
   proxy x17 whole-body downscale "proved" a paint LAW-MET that the real GLB->cell projection
   arrived at as +2 luma — proxies are instruments too, and calibrate against the real chain
   before they price a decision.)
+  Annotated 2026-12-08 (same law, sharper form): the fault is not only quoting across **sheets**, it is
+  quoting across **splitters**. `eye_readability_probe.load_cell` is the gate's only splitter and cuts 5 cells
+  (the turn2 contract); the shipped swim sheets are `runtime_frames()` = 12 (1320 px / 12 = 110, the law
+  `bake_contract.expected_cell` enforces). Applied to a 12-cell sheet, slice 4 spans cells 10-12 and its
+  "disc" is a 79-px blob whose /6 = 13.17 was quoted as an eye radius in a tracked fixture (`v64_paint_
+  transfer_ceiling_v1.txt` fact 4, now banner-marked) and twice to the human. On the gate's own head-on cell
+  the same fish reads a 1.334 near-miss, so the "structurally unreachable" headline was the artifact. A
+  `measure_cell` reading must name its splitter (frame count + cell index), not just its sheet: the corrected
+  instrument `pilot/eye_regime_pair.py` prints both regimes and reproduces the mis-cut per species.
+- **A report-only suite stage that swallows its errors cannot witness its own output (measured 2026-12-08):**
+  `pilot/reef_screen_density.py` is a `check_all` stage whose human report path indexed a key its own row
+  builder never emits (`family`; rows carry `label/kind/dist/meshes/tris/world/lod_levels`), so every non-empty
+  run died `KeyError: 'family'` — while the suite stayed green the whole time, because `--suite` prints JSON and
+  returns 0 on **any** failure. Green over such a stage proves only that the JSON path ran. Fixed to
+  `r["label"]`; the census now prints (58 of 103 on-screen families over 8 tri/px2).
+- **A BOARD row states what the tree proves (measured 2026-12-08):** I wrote a row saying a lane was "IN FLIGHT"
+  when only its brief existed — no pid, no log. Corrected to `BRIEFED, NOT YET DISPATCHED` before the commit.
 - **A paused tank is not at rest** (measured 2026-12-06,
   `pilot/fixtures/school_spacing_tv_v6.txt`, certificate CLEAN - the page was
   never reloaded). Eight rest renders of the untouched paused frame stepped
