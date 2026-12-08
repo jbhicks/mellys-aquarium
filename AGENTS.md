@@ -495,7 +495,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   2026-12-08 01:06: z13 refused three subagent dispatches while `:13305/api/v1/health`
   answered 200 in 8 ms with the model `ready` and a live chat completion answered in
   0.58 s; the models tool still listed it `active`). Do not retry the refusal a third
-  time: move the lane to another host, record the event, re-probe before reclaiming;
+  time: move the lane to another host, record the event, re-probe before reclaiming.
+  RECLAIM MEASURED 2026-12-08 04:37: the row recovered on its own — micro-probe ZR3 (one
+  command, zero decisions) dispatched to the full id `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`
+  ran end-to-end and returned DONE. Two notes for the next bench: the refusal is transient
+  (nine refusals all cleared without a restart), and a root-side ID TYPO (lowercase `b` in
+  `Qwen4-35b`) is NOT a row fault — never count a mistyped dispatch against the endpoint;
   (1) while a frozen-frame or quiescence-gated probe is live,
   dispatch only children whose current step is file/CPU work; browser-heavy slices
   queue behind it — and the queue is best carried *inside* the waiting lane: a brief
@@ -506,7 +511,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   a "file-only" lane that WRITES anywhere under `tools/webgl/` is browser-slot work
   by effect — serve.py's bus fires on any watched mtime, so a pilot-script edit
   mid-probe reloads the page measuring the fleet (why lane CPX1 queues behind
-  SCH-15A). Reads are free; writes to the watched tree serialize with the browser. (2) every dispatched lane records its model id in its `BOARD`
+  SCH-15A). Reads are free; writes to the watched tree serialize with the browser.
+  Refined same night from the writer's bytes (`serve.py:36`): `WATCH_IGNORE_DIRS =
+  {".git", "__pycache__", "shots"}` — a directory NAMED shots is skipped by the
+  mtime walk, which is exactly why `--shots` frames and screenshot dumps never
+  reloaded a probe page. The hazard is everything else: code, records, fixtures,
+  coord. Quote the ignore set from the server's source, not from folklore.
+  (2) every dispatched lane records its model id in its `BOARD`
   row, so fleet under-use is visible instead of folklore; (3) a census claim
   (vision, tool-calling, tok/s) is quoted only from a measurement, re-measured
   when the endpoint moves; (4) **parallelism is bought by host resource, not by

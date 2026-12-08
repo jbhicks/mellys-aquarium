@@ -22,16 +22,22 @@ wall's own lit coral steps, triaged as content). The shadow at the signed 0.40 r
 `water.js:33-37` comment from the post-signing re-shot; an earlier draft of this snapshot
 quoted 10.2 %/2.41 % from the serial-chain log, and that log is now measured frozen at
 2026-12-07 08:45, *before* the 09:08 signing commit — an uncertain tree, so it is not
-quotable (measured-numbers law). The signed ceiling hue has a frozen-frame witness: a new pixel
-arm (`pilot/ceiling_band_pil.py` + `pilot/fixtures/ceiling_band_pixels_v1.txt`) reads **282.8**
-on old-regime frames — exactly the live-page probe's recorded number — and **275.0** on the
-signed frames against the sweep's predicted 274.8; the live-page re-witness itself is running
-as lane CH. The school floor's two cert-clean visits stand at fusion **25.4 / 28.5 %**, with
-one more visit queued on current bytes (lane SCH).
+quotable (measured-numbers law). The signed ceiling hue is now closed on four independent
+instruments: the frozen-pixel arm (`pilot/ceiling_band_pil.py` +
+`pilot/fixtures/ceiling_band_pixels_v1.txt`) reads **282.8** on old-regime frames — exactly the
+live-page probe's recorded number — and **275.0** on the signed frames against the sweep's
+predicted 274.8; the live-page re-witness ran on the *fixed* probe (lane CPX1 landed `993c985`:
+`uTop` is now read from `window.__backdrop.material.uniforms`, not a hardcoded tuple), and its
+attestation header prints **`uTop read from the PAGE: 0x8630f0`** with the shipped top band at
+**hue 274.8, sat 0.607** (lane CEIL-AT, `tmp/v70/ceil_attest_v1.txt`) — on-instrument agreement
+with the sweep to 0.0°. The school floor's two cert-clean visits stood at fusion **25.4 / 28.5 %**;
+a third visit on the SHIPPED bytes read **43.5 %** cert-CLEAN with the 3D floor holding at median
+1.08 spec BL (`tmp/v71/school_fusion_v15_1.txt`, lane SCH-15A) — the eye confirms one touching
+pair; repeat visits on lane SCH-15B decide whether this is a per-visit tail or a regime shift.
 
-**Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C) and on `ec10186` (WIT-1208D); the
-publish waves since (`b3975be`..`7d83c52`: census + ceiling pixel arm + divvying laws) are
-covered by the gated witness running now (WIT-1208E).
+**Suite witnesses**: GREEN 48/48 on `9dcbbca` (WIT-1208C), `ec10186` (WIT-1208D), `d2ed9ee`
+(WIT-1208E) and `48af58c` (WIT-1208F — the first lane to queue *itself* behind a live browser
+probe via its in-lane gate, 3 BUSY polls, nothing killed).
 
 **Roku**: device `.158` has been DOWN since ~20:58 on 2026-12-07 (DEVICE_DOWN again 03:37);
 the detached rearm watch is live and will re-arm the soak itself, max 36 h.
