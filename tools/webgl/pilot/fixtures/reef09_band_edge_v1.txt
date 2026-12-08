@@ -1,0 +1,44 @@
+# reef09_band_edge_v1.txt — REEF-09 mop-up band-edge ruling for place [-6,-16]
+#
+# STATUS: ADJUDICATED from tracked fixtures (no new live probe required)
+# Tip at ruling: origin/main 286f164 (post-#31; three mid cutouts measured PASS)
+#
+# Place under judgment: [-6.0, -16.0, 2.9, 0.9]  (still full scan in main.js)
+#
+# Citations (already tracked; numbers not re-invented):
+#   pilot/fixtures/fan_card_projection_v1.txt — poster camera [0, 2.6, 48]:
+#     world [-6, -6.9, -16]  dist 65.0 u  screen 57x56  tris 71998  tri/px2 22.0
+#     patch? column = YES  (far-route instance from the V-66 witness)
+#     prose in that record: "a far fan at 65.0 units … the density the
+#     speckle fault came from"
+#   pilot/fixtures/v72_fan_attribution_v1.txt — REEF-09 mid band definition:
+#     FanCoralSkin scans "39.2-57.0 units out" (low-sand camera)
+#   plan gate (coord store reef09-plan.md) places map:
+#     [-6,-16] poster 65.0 → "YES (far route)"  (not mid)
+#
+# Mid mop-up already shipped (measured PASS, 44998→8 each):
+#   v1 [24,-2]  poster 56.3  — REEF-09 mid
+#   v2 [-20,12] poster 42.2  — REEF-09 mid
+#   v3 [11,-11] poster 60.7  — mid/far ring, last mop-up convert
+#
+# Ruling: 65.0 u is OUTSIDE the REEF-09 mid band (39.2–57.0 low-sand /
+# poster mid ≤ ~60.7). The place is the first far-patch YES instance.
+# Converting it is far-layer work (option E / V-66 route), not REEF-09 mid.
+#
+# Action: do NOT set cutout:true under REEF-09. Stop mid mop-up.
+# Remaining full-scan fan_med places stay intentional:
+#   [3,26]     poster 24.3  — near keep
+#   [-6,-16]   poster 65.0  — FAR (this ruling)
+#   [14,-28]   poster 77.8  — far ring
+#   [-8,-30]   poster 78.9  — FAR YES
+#
+# No MEASURED_PROBE_RUN block: this file is a band adjudication, not a
+# density PASS claim. reef09_mid_fan_check.py does not read this path.
+
+PLACE_XZ=-6,-16
+POSTER_DIST_U=65.0
+POSTER_TRI_PER_PX2=22.0
+POSTER_PATCH=YES
+REEF09_MID_BAND_LOW_SAND=39.2-57.0
+TREE_HEAD=286f16487a4c63491ad7ad18a20196b28d2191b7
+VERDICT: FAR — outside REEF-09 mid band; mop-up STOP (leave full scan; far-layer owns cutout)
