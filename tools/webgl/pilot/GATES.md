@@ -366,6 +366,15 @@ PASS-with-waiver only while `images/fish/green_chromis_r.png` md5-matches the
 pin in `TONE_WAIVERS` (never a bare filename). Suite stage `tone-fidelity`
 runs `--selftest` so a silent drop back to 16 species reddens `check_all`.
 
+**V-71 school floors (SIGNED 2026-12-07; durability stages 2026-12-08):**
+`schoolSpacingConstraint` in `tools/webgl/fish.js` holds (a) a 1.0 BL 3D
+positional floor and (b) an unconditional camera-aware lateral floor with a
+deterministic sight-line fallback axis. Suite stage `school-lateral-floor`
+pins those shapes in source (0.75 BL and else-branch lateral both FAIL).
+Suite stage `school-fusion-selftest` runs `school_overlap_probe.py --selftest`
+(planted fusion/noise/shadow controls; no browser). The live browser fusion
+probe stays hand-run — browser visits already re-measured the behaviour.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
