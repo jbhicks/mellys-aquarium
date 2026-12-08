@@ -70,6 +70,12 @@ QUICK = [
     # FanCoralSkin holdout at 44998; live browser census stays hand-run.
     ("reef09-post-wire-density",
      [PY, "tools/webgl/pilot/reef09_post_wire_density_check.py"], 60),
+    # FISH-ART-10 / V-75: regime-honest art-lane ledger for the 3 in-domain species.
+    # Pins TURN2 head-on ratios (not the withdrawn MISCUT v64 fact-4 numbers) and
+    # keeps MISCUT bannered as instrument artifact. Live eye_regime_pair suite
+    # wiring + paint/promotion stay human-gated.
+    ("fish-art10-regime-ledger",
+     [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py"], 60),
 
     # V-71 (SIGNED): 1.0 BL 3D floor + unconditional camera-aware lateral floor in fish.js.
     # Browser fusion visits re-measured the behaviour; these stages keep the SHIPPED SOURCE
