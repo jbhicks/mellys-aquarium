@@ -401,7 +401,12 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   pattern of 2026-12-07), then repeat a short `sleep N; tail` poll until the
   terminal literal appears, and the poll ceiling must be stated. Brief every
   child step under the layer's own limit; the probe outlives the command that
-  started it. And a quoted `grep -c` must carry its zero-match semantics: no
+  started it. Annotated 2026-12-08 (lane CEIL-AT): the survival check is a LIVENESS
+  test, not a death verdict — a fast finisher legitimately prints GONE at the check
+  with a COMPLETE log, and a brief that treats GONE alone as fatal invites a weak
+  child to mislabel a finished run. Quote the check as "GONE => read the log's tail
+  FIRST; ATTENTION only if the terminal literal is absent." And a quoted `grep -c`
+  must carry its zero-match semantics: no
   matches prints `0` and exits 1 (measured 2026-12-08, lane WIT-A-L2 — the
   child had to reason its way out of an rc-1 that was the success case). Measured
   doing it (2026-12-08): (10) a brief must not merge a probe's streams with `2>&1`
