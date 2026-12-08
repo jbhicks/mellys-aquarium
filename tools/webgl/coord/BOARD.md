@@ -150,10 +150,12 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     served-byte proofs must fetch to a file (`curl | grep -q` dies on SIGPIPE under pipefail — it false-
     convicted the publish wave twice). V-72 PUBLISHED this round (hub, row 84, DECISION-LOG; nothing
     promoted, nothing deployed).
-  - **GTAO seam v2 — NEXT in the serial browser queue (child z13, dispatching now):** brief
-    `tmp/gtao-seam-v2-brief.md`; instrument selftest re-proven 38/38 this evening by the audit lane.
-    NEXT (dispatched 2026-12-07 ~19:2x): `tail -1 tools/webgl/pilot/fixtures/gtao_horizon_seam_v2.txt`
-    until the record lands; then the V-64/65 paint slice follows in the same slot.
+  - **GTAO seam v2 — RUNNING (dispatched 2026-12-07 19:2x; model z13/Qwen4-35B-A3B-Uncensored-Q4_K_M,
+    browser, serial queue head):** one detached probe run, instrument selftest 38/38 pre-gated by the
+    audit lane; reef-arrival wait allows 1800 s (measured 1000–1100 s under swiftshader).
+    NEXT: `tail -4 tmp/v66/gtao_v2_run.log` until the `PROBE_RC=` line, then root judges state 4 vs the
+    `2_nogtao` zero-seam reference in `tools/webgl/pilot/fixtures/gtao_horizon_seam_v2.txt`; then the
+    V-64/65 paint slice follows in the same slot.
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
