@@ -152,9 +152,15 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     after TWO broken intermediate plateaus (39,517 at 27/30, 39,927). Below the pre-reboot 40,337
     by 164 KiB - per-session fleet, margin 787 KiB. `tmp/v71/soak/digest6.txt`; story line +
     DECISION-LOG updated same round.
-  - **ROKU-03 level rise-watcher (digest 7) — LAUNCH lane (child josh-desktop/qwen4-35b-a3b-compact):**
-    `tmp/v71/soak/digest7_driver.py` + `digest7_launch.sh` staged root-side; fires only on a NEW
-    >=30-line plateau != 40,173. NEXT: root confirms `tail -1 tmp/v71/soak/digest7_driver.log` advancing.
+  - **ROKU-03 level rise-watcher (digest 7) — RUNNING detached (launch by child
+    josh-desktop/qwen4-35b-a3b-compact, pid 824351, single instance verified):** fires only on a NEW
+    >=30-line plateau != 40,173; log shows `36/30 -> 38/30 at fishArtKiB=40173 (known level)` = correct
+    watch, not firing; the two soak watchdogs (3912324 + handoff 698787) untouched. Liveness:
+    `tail -1 tmp/v71/soak/digest7_driver.log`. INSTRUMENT LAW from the launch: the child's return
+    quoted the launcher's own "NOT FOUND" line — my sed had missed the ps-grep pattern there, because
+    `[d]igest6_driver.py` does not contain the literal `digest6_driver.py` (the d sits inside the bracket).
+    When deriving a launcher by sed, grep the DERIVED script for the old name before spending a lane.
+    (Fixed root-side; bash -n clean.)
 
 - **`source/main.brs` particle block — CLAIMED by A 2026-11-29 (MS-01, marine-snow
   Roku clause: per-size bake + depth-fade alphas + layer-scaled speeds; briefs
