@@ -350,7 +350,7 @@ Runs against `tools/sim/web/aquarium.zip`:
   iterated the catalog. Retired via `git rm` (bytes archived); zip re-verified
   52/0 with the check live. No manifest bump: no LOADED byte changed.
 
-## Stage 6 — TONE vs REALITY (opt-in `--photo`).  `fish_photo_fidelity.py`
+## Stage 6 — TONE vs REALITY (opt-in `--photo`; also suite `tone-fidelity`).  `fish_photo_fidelity.py`
 
 Every sheet scored against **its own source photograph** (median of
 per-quantile ratios; means and species-to-species comparisons produced two
@@ -358,6 +358,13 @@ inverted verdicts — see file header). Catches: exposure/gamma/clip slips
 (the ink-clip Lanczos ring fix, `959ae13`; the raccoon "darker than before"
 false alarm). Gate prints the 25-unit detection floor — do not chase flags
 under it (`bake_light_probe` lesson).
+
+**V-74 option B (APPROVALS row 89, SIGNED 2026-12-08):** `CATALOG` is the full
+24 cruise stems (`images/fish/*_r.png` excluding `turn*`/`turn2_*`).
+`green_chromis` stays out of band under the 1.5× median rule; it is
+PASS-with-waiver only while `images/fish/green_chromis_r.png` md5-matches the
+pin in `TONE_WAIVERS` (never a bare filename). Suite stage `tone-fidelity`
+runs `--selftest` so a silent drop back to 16 species reddens `check_all`.
 
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 

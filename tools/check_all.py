@@ -74,6 +74,11 @@ QUICK = [
     # fleet's measured worst-clean values (0.918 opacity ratio, 8.1% width deviation), so loosening
     # them silently is a red here, not a shrug.
     ("gait-selftest", [PY, "tools/webgl/pilot/fleet_gait_strips.py", "--selftest"], 120),
+    # V-74 option B (APPROVALS row 89, SIGNED 2026-12-08): fleet tone gate covers all 24 cruise
+    # sheets; green_chromis out-of-band is PASS-with-waiver only while its sheet md5 matches the
+    # pinned bytes. --selftest asserts CATALOG_N=24 + pin match + forged-md5 refusal, then runs
+    # the fleet pass so coverage cannot silently drop back to 16.
+    ("tone-fidelity", [PY, "tools/webgl/pilot/fish_photo_fidelity.py", "--selftest"], 180),
     # LIB-01 / ROKU-03: Whole-channel RAM budget audit and selftest (positive + negative control)
     ("ram-budget", [PY, "tools/webgl/pilot/ram_budget_audit.py", "--selftest"], 120),
     # LIB-01: Master species library manifest builder and selftest (positive + negative controls)
