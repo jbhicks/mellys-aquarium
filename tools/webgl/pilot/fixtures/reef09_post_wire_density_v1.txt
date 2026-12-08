@@ -1,0 +1,57 @@
+# reef09_post_wire_density_v1.txt — REEF-09 close-out density census (V-72=E)
+#
+# STATUS: PROMOTED 2026-12-08 America/Phoenix from josh-desktop measure
+#   (store media/reef09/reef09_post_wire_density_v1.candidate.txt;
+#    report internal/reef09-density-census-measure.md)
+# Tip measured: cd128d709f21fd276a78f44255fc9bb8fb7da13a (origin/main after bank #43)
+# Studio: http://127.0.0.1:8101/tools/webgl/ (worktree aquarium-reef09-census; NOT :8081)
+# Camera: low-sand 0,0.35,26,0,1.4,-8 (witness_pass.py / V-72)
+# Instrument: tmp/reef09_post_wire_density_probe.py + stock reef_screen_density.py
+# Card URL: /tools/webgl/assets/cutouts/fan_far_card.glb
+#   sha256 f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063 (matches fan_card_asset_v1)
+#
+# Places (main.js fan_med @ tip):
+#   mid cutout:true  [24,-2] [-20,12] [11,-11]
+#   far cutout:true  [-6,-16] [-8,-30] [14,-28]
+#   near keep scan   [3,26]
+#
+# PAGE_LOAD_CERTIFICATE=1 CLEAN (sessionStorage pageLoads)
+
+MEASURED_PROBE_RUN=yes
+TREE_HEAD=cd128d709f21fd276a78f44255fc9bb8fb7da13a
+CAMERA=0,0.35,26,0,1.4,-8
+PAGE_LOAD_CERTIFICATE=1
+PAGE_LOAD_CERT=CLEAN
+FAN_CARDS=6
+FAN_CARD_URL=/tools/webgl/assets/cutouts/fan_far_card.glb
+CORALS_AT_CENSUS=96
+
+# Mid band (3 instances, all cutouts)
+BAND_MID_INSTANCES=3
+BAND_MID_TRIS_TOTAL=24
+BAND_MID_TRIS_EACH=8,8,8
+BAND_MID_CUTOUT_TRUE=3
+BAND_MID_XZ=-20,12;24,-2;11,-11
+BAND_MID_DIST=25.8,37.8,39.5
+
+# Far band (3 instances, all cutouts)
+BAND_FAR_INSTANCES=3
+BAND_FAR_TRIS_TOTAL=24
+BAND_FAR_TRIS_EACH=8,8,8
+BAND_FAR_CUTOUT_TRUE=3
+BAND_FAR_XZ=-6,-16;14,-28;-8,-30
+BAND_FAR_DIST=43.2,56.4,57.2
+
+# Near holdout (intentional FanCoralSkin scan)
+BAND_NEAR_INSTANCES=1
+BAND_NEAR_TRIS_TOTAL=44998
+BAND_NEAR_XZ=3,26
+BAND_NEAR_NAMES=LOD0_FanCoralSkin_*
+BAND_NEAR_CUTOUT=false
+
+STOCK_DENSITY_ON_SCREEN_SCENE=96
+STOCK_DENSITY_FANCORALSKIN_ON_SCREEN=0
+STOCK_DENSITY_FAN_FAR_CARD_ROWS=6
+STOCK_DENSITY_FAN_FAR_CARD_TRIS_EACH=8
+
+VERDICT: PASS — mid 3×8 tris cutouts; far 3×8 tris cutouts; near [3,26] sole remaining FanCoralSkin (44998 tris); cert CLEAN
