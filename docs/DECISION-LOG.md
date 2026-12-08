@@ -9701,3 +9701,8 @@ V-64..V-71.
   and ratio-sweep lanes are retired as routed: they were correct at texture scale and cannot
   matter through the projection. Convict paint stays parked: OUT-OF-RANGE under the 2026-12-01
   E1 domain law, so its verdict is a tank-scale human look, which the repaint decision governs.
+
+## 2026-12-08 — VERIFY-75 verdict (OpenCode click): B - widen the rule's domain: bright-headed filmed fish are no longer judged by contrast ratio (the E1 posture, extended by tonight's eye-size finding) - clear these eyes by a tank-scale look plus pupil contrast; the ratio law still binds wherever the eye is large enough in the cell for the bar to be reachable. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **B - widen the rule's domain: bright-headed filmed fish are no longer judged by contrast ratio (the E1 posture, extended by tonight's eye-size finding) - clear these eyes by a tank-scale look plus pupil contrast; the ratio law still binds wherever the eye is large enough in the cell for the bar to be reachable.**
+- VERIFY-75 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

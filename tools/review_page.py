@@ -2505,7 +2505,8 @@ VERIFY = [
    {"label": "A re-tone skin", "verdict": "A - re-tone the green chromis skin toward its photo, re-film, and re-measure with the same probe."},
    {"label": "B waive, extend", "verdict": "B - keep the current look, log a named waiver, and extend the tone gate to all 24 species."},
    {"label": "C report-only", "verdict": "C - change nothing; the tone audit stays report-only."}]},
-{"vid": "V-75", "card": "paint-ceiling-card-75", "status": "open",
+{"vid": "V-75", "card": "paint-ceiling-card-75", "status": "signed",
+      "signed": "VERDICT 2026-12-08 (OpenCode click): B - widen the rule's domain: bright-headed filmed fish are no longer judged by contrast ratio (the E1 posture, extended by tonight's eye-size finding) - clear these eyes by a tank-scale look plus pupil contrast; the ratio law still binds wherever the eye is large enough in the cell for the bar to be reachable.",
  "title": "The painted eye cannot pass the eye law at sprite size - repaint, re-domain, or accept?",
  "short": "The signed paint landed on the fish and still reads 0.95 against a law at 1.35. A white-hot "
           "calibration paint survives the 3D-to-sprite projection at ~13 luma of a needed 31. Three "

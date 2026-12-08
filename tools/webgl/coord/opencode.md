@@ -1641,3 +1641,24 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   `--check` PASS (102 cards, prose-guard 0 uncovered), plain-language bar PASS (V-75 grade 5.6), number sweep
   0 offenders. Note for the next reader: `verify.html` renders the card's ask, not the options, so adding
   options does NOT change served HTML — the proof is `python3 tools/verify_data.py`, not a grep of the page.
+
+### 2026-12-08 morning addendum 2 — V-75 signed (option B), and the eye law's domain becomes the owed edit
+- **V-75 SIGNED 2026-12-08, option B** (queue walk, `question` tool): the eye law's *domain* widens.
+  Bright-headed filmed fish stop being judged by contrast ratio — the E1 posture, extended by the
+  eye-size finding — and clear by a tank-scale look plus pupil contrast; the ratio bar still binds
+  wherever the eye is large enough in the cell for it to be reachable. Recorded by
+  `tools/record_verdict.py` (hub + `--check` green), DECISION-LOG appended, APPROVALS row 83 added,
+  served hub now reads **3 open sign-offs / 99 history cards** and V-75 appears 0 times on verify.html.
+  Why B was the honest ask: the measured gap is arithmetic, not art — +31 luma needed, ~13 delivered by
+  a pure-white paint through the same chain — and option A would have invented a facial marking the
+  source photo does not have.
+- CONSEQUENCE (owed, root-authored brief then a lane): the eye gate's rule text and its domain test —
+  a per-species head-luma or projected-eye-radius precondition, not a threshold shave — then a
+  re-adjudication of the three bright-headed fish against the widened rule. FISH-ART-08/10 flip from
+  `V-75` to `agent` in the story table, which is why the sidebar now reads ⚑ you 4 · ● agent 6 ·
+  ✕ waiting 15 · ▲ closed 3 · ? 0 · done 24.
+- SIDEBAR, capture route: local loading is impossible (plugins resolve from git/npm specs only — measured
+  three ways: config path entry, `~/.config/opencode/plugin/` copy, and a cache copy that turned out to be
+  a Nov-28 revision without `parse.ts`). Per the human's word the layout goes to a BRANCH ref and gets
+  captured against `github:…#<branch>`, then main fast-forwards. Old bytes proven unaffected by the new
+  column: the published plugin rendered `Roadmap 28 active · 24 done` with the `Waits on` column in the tree.
