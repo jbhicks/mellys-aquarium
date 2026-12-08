@@ -1,0 +1,36 @@
+# fan_card_asset_v1.txt — REEF-09 / V-72 fan cutout promoted out of /tmp/v66
+#
+# STATUS: TRACKED + PINNED (2026-12-08 America/Phoenix)
+# Tip at promotion: origin/main a83024d (post REEF-09 mid mop-up / band-edge stop)
+#
+# Bytes: tools/webgl/assets/cutouts/fan_far_card.glb
+#   (outside gitignored assets/reef/; served as /tools/webgl/assets/cutouts/…)
+# Source: recovered duty-host tmp/v66/fan_far_card.glb (V-66 fixed rebuild),
+#   project-store media/reef09/fan_far_card.glb — no re-bake this round.
+#
+# Contract (fan_card_asset_check.py):
+#   sha256  f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
+#   tris    8   (4 crossed planes × double-sided)
+#   meshes  4   fan_card_mat_0..3, alphaMode BLEND, doubleSided true
+#   URL     /tools/webgl/assets/cutouts/fan_far_card.glb  (not /tmp/)
+#
+# Places with cutout:true (main.js fan_med):
+#   mid  [24,-2] [-20,12] [11,-11]   — reef09_mid_fan_v{1,2,3}.txt PASS
+#   far  [-6,-16] [-8,-30] [14,-28]  — V-72 option E (APPROVALS row 90)
+# Near keep (full scan): [3,26]
+#
+# Prior density/coverage evidence (not re-probed this round; VM has no coral scans):
+#   pilot/fixtures/fan_card_coverage_v2.json
+#   pilot/fixtures/reef09_mid_fan_v{1,2,3}.txt
+#   pilot/fixtures/reef09_band_edge_v1.txt
+
+MEASURED_PROBE_RUN=yes
+PATH=tools/webgl/assets/cutouts/fan_far_card.glb
+URL=/tools/webgl/assets/cutouts/fan_far_card.glb
+SHA256=f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
+TRIS=8
+MESHES=4
+CUTOUT_XZ=-20,12;-8,-30;-6,-16;11,-11;14,-28;24,-2
+NEAR_KEEP_XZ=3,26
+TREE_HEAD=a83024dc1946025b5a0e9191bc69744410a3a8d0
+VERDICT: PASS — tracked cutout pin live; mid fixtures green; far places wired per V-72 E

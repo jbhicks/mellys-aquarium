@@ -142,6 +142,12 @@ Photogrammetry colonies, all CC BY 4.0, downloaded from Sketchfab with
 
 Licence for all ten: [CC Attribution 4.0](http://creativecommons.org/licenses/by/4.0/).
 
+### REEF-09 / V-72 far-fan crossed cutout (tracked 2026-12-08)
+
+| asset | source | license | date | attribution / notes |
+|---|---|---|---|---|
+| `tools/webgl/assets/cutouts/fan_far_card.glb` (3,841,752 B, sha256 `f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063`; 8 tris / 4 crossed planes, `alphaMode BLEND`, doubleSided) — apparent-size LOD for mid+far `fan_med` places (V-66 option A / V-72 option E). Flat-emission ortho bakes of our own shipped `fan_coral_med_small.glb` (Fan Coral Med above) at az 0/60/120; bake script was `tmp/v66/far_card_bake.py` (gitignored). Not a new scan. | Derivative of Fan Coral Med (Valery.Li) via project bake | CC BY 4.0 (inherits scan); bake is project-authored | 2026-12-07 bake / 2026-12-08 tracked promotion | "Fan Coral Med — Valery.Li, CC BY 4.0; cutout bake Melly's Aquarium 2026-12-07" |
+
 Notes:
 - The sculpt is untextured geometry; the skin comes from photo projection
   (planar side projection, leveled) plus a painted pupil/catchlight and the
