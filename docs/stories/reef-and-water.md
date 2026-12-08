@@ -527,7 +527,7 @@ under the surrounding sand) sit outside every law on record. Ruling asked: inten
 openings, or fix the contact-shadow floor. Evidence
 `tools/webgl/shots/REEFBASE/REEFBASE-void-probe.png`, DECISION-LOG 2026-11-24.
 
-**Option A baseline re-measurement (2026-12-02, `tools/webgl/pilot/reefbase_void_recheck.py`, `--selftest` 4/4 PASS):**
+**Option A baseline re-measurement (2026-12-02, `tools/webgl/pilot/reefbase_void_recheck.py`, `--selftest` 4/4 PASS; tip re-measure + suite pin 2026-12-08 on `e7fa161`, stage `reefbase-void-flank` / fixture `pilot/fixtures/reefbase_void_option_a_v1.txt` — composite percents identical):**
 Option A `images/scenery/` (`bdb7035`, 2026-11-27) replaced all 5 `v0.25.35` layers
 after `VERIFY-16` was measured on `114750b` (`reef_base` `553 px / 0.17% < 25`).
 On current Option A shipped bytes:

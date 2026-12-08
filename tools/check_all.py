@@ -204,6 +204,12 @@ QUICK = [
     ("plant-motion-selftest", [PY, "tools/fish-render/scenery/plant_motion_probe.py", "--selftest"], 60),
     # REEF-06e / VERIFY-16: reef-base dark-pocket probe positive + negative controls.
     ("reefbase-void-selftest", [PY, "tools/webgl/pilot/reefbase_void_recheck.py", "--selftest"], 60),
+    # V-16 / REEF-06e Option A flank-overhang baseline (no art lift): middle sand
+    # clean 0.13%; crushed <luma 25 pockets in flank overhangs 7.14%/10.72%.
+    # Attests reefbase_void_option_a_v1.txt and re-measures images/scenery/.
+    # Shadow-floor / art lift stays human-gated.
+    ("reefbase-void-flank",
+     [PY, "tools/webgl/pilot/reefbase_void_flank_check.py"], 120),
     # V-44/V-50 / FISH-ART-10: strict geometric halo legality (RING_BG_MAX=0.00 per VERIFY-50; the
     # retired 0.50 only separates NO_LEGAL_SPOT - the rule's limit - from FAIL) + 13 eye-law
     # positive/negative controls.
