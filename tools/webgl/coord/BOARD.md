@@ -170,8 +170,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     0 sentences over 20 w, banned phrases 0. Served-byte proofs: card phrases on the index, VERIFY-73
     badge, all seven evidence URLs 200 (incl. the wired fixture + archived pre-fix frame). Awaits human
     word A/B/C.
-  - **GTAO seam PHASE 2 — IN FLIGHT (dispatched to `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, browser window;
-    V-73 SIGNED = A is the word).** Promotion, not a witness: apply the same 25-line block to `main.js` and
+  - **GTAO seam PHASE 2 — PROMOTED: the fix is in shipped bytes (dispatched to
+    `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, browser window; V-73 SIGNED = A is the word).** Promotion, not a witness: apply the same 25-line block to `main.js` and
     KEEP it, then re-run the committed probe on the wired page for a fresh record
     `pilot/fixtures/gtao_seam_shipped_wired_v1.txt` + frames. Brief `tmp/gtao-seam-v3-wire-brief.md` was
     corrected before dispatch against its own instrument source, and one of my own root-side readings was
@@ -180,7 +180,28 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     shipped-frame delta, 0.008-0.041 wired vs 20.617/1.656/-5.644 unwired. Expect `VERDICT ... FAIL: ... the
     band never had the fault` on a wired page (BOARD row above), and the lane is told so. Root adjudicates
     the frames and commits; no deploy word owed (studio bytes only).
-    NEXT: `tail -3 tmp/logs/gtao-wired-phase2.log` (terminal literal `PAGE LOADS at close`), ceiling ~60 min.
+    RESULT (rc 0, cert CLEAN, `PAGE LOADS at close: 1`): diff ` tools/webgl/main.js | 25 +`, SYNTAX_OK; every
+    seam band's shipped frame within **0.022 luma** of the same run's `2_nogtao` partner; the four far-clip
+    shelves read identical to reference (0.926 / 0.617 / 0.043 / 0.213); foreground coral AO **3.060** vs the
+    1.5 living-AO floor; probe VERDICT printed the expected `FAIL: ... the band never had the fault`. Root eye
+    pass on both `0_shipped` frames before committing: smooth far/water junction at both cameras, no shelf in
+    either side opening, corals seated; the surface camera's 16.7-luma step is a boulder silhouette (identical
+    with AO off), i.e. geometry not seam. Record + 12 frames promoted with the wave.
+    NEXT: suite witness WIT-1208L on this tip (`setsid nohup .venv/bin/python tools/check_all.py >
+    tmp/logs/wit-1208l-suite.log 2>&1 &`, terminal literal `check_all: PASS (`).
+  - **V-72-D attribution — BRIEFED, NOT YET DISPATCHED (browser window; the human chose "tell me which object
+    that is first").** Not dispatched at the moment this row was written: this wave is itself a watched-tree
+    write, and a browser lane must not boot into a page it is about to reload. Dispatch follows the push.
+    The V-72 ask rests on an unattributed observation: in `shots/V66/rewitness_low-sand.png` something at
+    x~360-470 / y~660-780 reads as two flat crossed panels with a flat foot on the sand, and the tracked
+    per-instance record (`pilot/fixtures/fan_card_projection_v1.txt`) was measured from the POSTER camera only.
+    Lane runs the two committed instruments from the low-sand camera (`pilot/witness_pass.py:42`,
+    `0,0.35,26,0,1.4,-8`): `pixel_attribution.py --box` (tight + a wider control box) to name the owner by
+    hide-and-diff, and `reef_screen_density.py` for the per-instance triangles column, which separates an
+    8-face crossed card from a ~71,998-tri scan. Brief `tmp/v72-fan-attribution-brief.md`; report-only, edits
+    nothing. Root re-asks V-72 (A/B/C) with the object named.
+    NEXT: `tail -4 tmp/logs/v72d-groups.log tmp/logs/v72d-box-tight.log tmp/logs/v72d-density.log` (terminal
+    evidence: the attribution table and the per-instance table), ceiling ~40 polls per run.
   - **Quick-suite witness — SUITE_RED was MY brief, not the fleet (2026-12-07 ~20:00).** The josh-desktop
     lane ran `python3 tools/check_all.py` exactly as my brief quoted — system python3 has no PIL, 28 stages
     died on ModuleNotFoundError. Interpreter law (AGENTS hub-internals: `.venv/bin/python` has PIL) applies

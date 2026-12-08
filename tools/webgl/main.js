@@ -71,6 +71,31 @@ if (!BAKE_ID) {
     { radius: 4, radiusExponent: 1.0, lumaPhi: 10, depthPhi: 2, normalPhi: 3, samples: 16, rings: 2 });
   gtao.output = GTAOPass.OUTPUT.Default;
   composer.addPass(gtao);
+  // GTAO horizon-seam fix (V-73): the transparent backdrop sheets (depthWrite=false) must not
+  // feed the AO depth prepass - their far edge used to paint a hard step at the sand line - and
+  // the AO term fades with view distance so exposed far sand is not shelved dark. Mechanism and
+  // numbers ported from the probe state that measured it: pilot/fixtures/gtao_horizon_seam_v2.txt
+  // (six seam bands within 0.371 luma of the AO-off reference, four far-clip shelves erased,
+  // foreground coral AO 3.422 vs the 1.5 living-AO floor).
+  {
+    const origOverride = gtao._overrideVisibility;
+    gtao._overrideVisibility = function () {
+      origOverride.call(this);
+      const cache = this._visibilityCache;
+      this.scene.traverse((o) => {
+        if (o.isMesh && o.material && o.material.depthWrite === false && o.visible) {
+          o.visible = false;
+          cache.push(o);
+        }
+      });
+    };
+    const aoMat = gtao.gtaoMaterial;
+    if (aoMat && aoMat.fragmentShader.indexOf('gl_FragColor = FRAGMENT_OUTPUT;') >= 0) {
+      aoMat.fragmentShader = aoMat.fragmentShader.replace('gl_FragColor = FRAGMENT_OUTPUT;',
+        'ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0))); gl_FragColor = FRAGMENT_OUTPUT;');
+      aoMat.needsUpdate = true;
+    }
+  }
 }
 composer.addPass(new OutputPass());
 

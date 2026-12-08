@@ -1705,3 +1705,39 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   text a wired page produces ("the band never had the fault"), and `flag` was decoupled from the verdict.
   Law reinforced: before quoting a probe's literal as a wiring attestation (brief law (11)), read what sets
   it — a flag that reports the probe's own monkeypatch cannot attest the page's source.
+### 2026-12-08 morning addendum 4 — V-74 signed (option B), and my own row numbers turned out to be taken
+- **V-74 SIGNED 2026-12-08, option B** (queue walk): keep the chromis look, log a named waiver, extend the
+  tone gate to all 24 species. Recorded with `tools/record_verdict.py`; served hub reads **1 open sign-off /
+  101 history cards** and V-74 is gone from served verify.html. Measured basis (`pilot/fixtures/gate_cov_v1.txt`,
+  shipped production sheet vs keyed cutout): chromis robust **2.238** vs 16-species median **1.126**, green-only
+  **2.312** (the card's 2.31), **1.996x** the combined median, all 23 others in band; extension median already
+  computed at **1.158** over 24. Root eye pass on `shots/GATE-COV/chromis_vs_photo_v1.png` before asking: the
+  painted fish is deep teal with yellow fins, the four shipped cruise cells read pale mint with a white-washed
+  belly and the scale texture gone — the number and the eye agree, so B is a choice, not an oversight.
+- **A FAULT IN MY OWN WAVE, FOUND BEFORE THE HUMAN READ IT:** I numbered today's verdict rows 83 and 84 at
+  the top of `docs/APPROVALS.md`, and the 2026-12-07 addenda table below already owns 83-86 (rest-step,
+  far-fan, GTAO-open, tone-gate). Two rows therefore carried the same number twice in the human's decision
+  list. Renumbered 87 (V-75) / 88 (V-73) with V-74 as 89, the collision list now prints NONE over 88 rows,
+  and the Dec 7 GTAO publish row's headline was flipped from `OPEN` to `SIGNED 2026-12-08 = A` so the table
+  stops asserting a word that has arrived. Law reinforced: take the next row number by grepping the WHOLE
+  file (`grep -c "^| N |" docs/APPROVALS.md`), never by reading the table's first row — the file is two
+  tables, and the newest number is not at the top.
+- CONSEQUENCE, briefed not yet dispatched (the pilot edit is a watched-tree write): wire
+  `pilot/gate_coverage_probe.py` over all 24 species with the chromis waiver in a named, md5-keyed registry
+  (the waiver law: keyed to source skin bytes, never a filename), and make it a suite stage so the fleet
+  cannot regress unnoticed. `gate_coverage_probe.py` has no `--record`: it prints, so the record is a redirect.
+- SIDEBAR after this verdict: **⚑ you 1 · ● agent 9 · ✕ waiting 15 · ▲ closed 3 · ? 0 · done 24** (28/28).
+- OPEN VERDICTS REMAIN: **V-72** (far sea fans as crossed cutouts) — the last human word of the walk.
+- **V-73 PROMOTED INTO SHIPPED BYTES (lane GTAO-PHASE2, z13 browser, rc 0, cert CLEAN).** The 25-line block
+  landed after the unique `composer.addPass(gtao);` line in `tools/webgl/main.js` (diff 25+/0-, SYNTAX_OK) and
+  was KEPT this time — phase 2 of the seam lane's own brief, which stayed the single owner of the edit. Fresh
+  record `pilot/fixtures/gtao_seam_shipped_wired_v1.txt`: every seam band's shipped frame sits within **0.022
+  luma** of the same run's AO-off partner, the four far-clip shelves read *identical* to reference (0.926 /
+  0.617 / 0.043 / 0.213), foreground coral AO holds **3.060** against the **1.5** living-AO floor, page loads 1.
+  The probe's own VERDICT prints FAIL with "the band never had the fault" — on a wired page that is the success
+  signal, and the brief now says so in words because the flag and the verdict are both blind here.
+  Root eye pass on both wired `0_shipped` frames before committing: smooth far/water junction at both cameras,
+  no shelf in either side opening, corals seated. The 16.7-luma step at the surface camera is a boulder's
+  silhouette edge (identical with AO off) — geometry, not a seam. Studio bytes only: no channel art moved, so
+  no version bump and no deploy word from this. Lane measured `1c92ee2`; `main.js` is byte-identical at the
+  tip this wave lands on, so the subject is the tree it names.
