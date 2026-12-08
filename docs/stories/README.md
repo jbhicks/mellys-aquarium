@@ -109,7 +109,7 @@ change both in the same commit.
 | REEF-06a | M2 | Done — CC0 boulder intake shipped v0.25.31 (4 families, CREDITS provenance) | — | — | REEF-06 source slice: fetch + vet closed-exterior boulders |
 | REEF-07 | M2 | Deployed + witnessed 2026-11-24 in v0.25.35 (procedural raked-sand floor `V-10`/`V-12`); 3D seabed capture blocked on new coherent scan (`reef_head.glb` failed source-proof `955e7ce`) | art | — | Whole-floor seabed capture as production substrate |
 | REEF-08 | M3 | Diagnosed & runtime/tooling unlocked (2026-12-02) — `plant_motion_probe.py`, per-item `item.pp`/`fpsScale` sway (`environment.brs`/`main.brs`), `plants_photo.py` smooth surge, `environment_laws.py` E5 PASS; 32f@9.6fps art re-bake & Option-A placement refresh human-gated | agent | — | Plant and foliage motion quality |
-| REEF-09 | M2 | Mid mop-up CLOSED 2026-12-08 (v1–v3 PASS + band-edge stop); far card promoted to tracked `assets/cutouts/fan_far_card.glb` (sha256 `f376a8a5…`) and V-72=E far places wired; near `[3,26]` stays scan | agent | 90 | Sea-fan detail budget past the far layer |
+| REEF-09 | M2 | Verification — V-72=E mid+far cutouts closed out 2026-12-08: post-wire density census (`reef09_post_wire_density_v1.txt`) mid 3×8=24 tris + far 3×8=24 tris cutouts, sole remaining `FanCoralSkin` is near `[3,26]` at 44998 tris (cert CLEAN); near stays scan | soak | 90 | Sea-fan detail budget past the far layer |
 | BAKE-01 | M0 | Done | — | — | One canonical transparent-RT bake path |
 | BAKE-02 | M0 | Done (byte gate added 11-20; deterministic zip 11-24) | — | — | Provenance, reproducibility, and full-quality bake assets |
 | BAKE-03 | M0/M5 | Done | — | — | Asset storage hygiene and tooling consolidation |

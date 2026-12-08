@@ -449,6 +449,13 @@ PALETTE-POST / AB3 witnesses stand).
 Live pitch/bank witness stays hand-run; fleet ±31° bank ART filming /
 promotion remains human-gated (FISH-MOVE-02).
 
+**REEF-09 / V-72=E post-wire density close-out (measured 2026-12-08):** after
+mid mop-up + far card wiring, suite stage `reef09-post-wire-density` pins
+`pilot/fixtures/reef09_post_wire_density_v1.txt` — mid 3×8=24 tris cutouts,
+far 3×8=24 tris cutouts, near `[3,26]` sole remaining `FanCoralSkin` at
+44998 tris, `FAN_CARDS=6`, page-load cert CLEAN. Live density re-probe stays
+hand-run; near keep stays scan by contract.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
