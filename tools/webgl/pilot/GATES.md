@@ -431,8 +431,17 @@ stand).
 (warm pale sand; pre-fix `0x74b3b0`). Suite stage `sand-color` pins
 `tools/webgl/water.js` `sandMat` `MeshStandardMaterial` `color: 0xf7ddbe`
 so a silent return to teal reddens the suite. Live sand / palette
-re-probe stays hand-run. Sibling VERIFY-09 deltas (shaft amp `0.108`,
-lattice-v2) are separate pin classes.
+re-probe stays hand-run.
+
+**VERIFY-09 shaft amp + lattice-v2 (SIGNED 2026-11-24; durability stage
+2026-12-08):** palette deltas 3–4 moved backdrop shaft paint to
+amplitude `0.108` (superseding the 11-20 `0.045` close) and lattice-v2
+(`i<5`, `cx 0.31+0.098*fi`, falloff `0.9-0.13*fi`). Suite stage
+`shaft-lattice` pins those four source facts in `tools/webgl/water.js`
+so a silent return to `0.045` or a 3-column lattice reddens the suite.
+Live shaft / palette re-probe stays hand-run (prior palette-ab2 /
+PALETTE-POST / AB3 witnesses stand). Bank ±0.55 rad remains a separate
+pin class.
 
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
