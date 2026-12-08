@@ -1,0 +1,33 @@
+# reef09_mid_fan_v2.txt — REEF-09 slice-2 mid-distance FanCoralSkin cutout
+#
+# STATUS: MEASURED on josh-desktop (2026-12-08 America/Phoenix)
+# Probe: tmp/v66/reef09_mid_fan_probe.py --tx -20 --tz 12 against live studio :8091
+# Camera: low-sand 0,0.35,26,0,1.4,-8 (same as V-72 / slice1)
+# Place under test: { x: -20.0, z: 12.0, yaw: 0.3, sc: 0.85 }
+#
+# Slice wiring (tools/webgl/main.js):
+#   cutout: true → /tmp/v66/fan_far_card.glb (V-66/V-72 8-face crossed card)
+#   scan family: fan_med / FanCoralSkin
+#   prior slice: reef09_mid_fan_v1.txt PASS on [24,-2] (44998→8 tris)
+#
+# Method (two cold page loads, pageLoads=1 each; [24,-2] cutout left true):
+#   BEFORE: temporarily cutout:false on this place only, reload, census at [-20,12]
+#           → FanCoralSkin LODs, 44998 tris / 0.3 tri/px2
+#   AFTER:  cutout:true restored, reload, census via __fanCards hit d2=0
+#           → fan_far_card_0..3, 8 tris / 0 tri/px2, fanCards=2
+# Raw JSON: tmp/v66/reef09_v2_before.json , tmp/v66/reef09_v2_after.json
+#   (gitignored under tmp/; numbers below are byte-copied from script stdout)
+#
+# CARD BYTES (offline attest; not a substitute for the measured block):
+#   installed: tmp/v66/fan_far_card.glb
+#   sha256: f376a8a569f40e01f32708799026aef007487f37b01afe44fad75fcd92048063
+#   bytes: 3841752
+
+MEASURED_PROBE_RUN=yes
+BEFORE_TRIS=44998
+AFTER_TRIS=8
+BEFORE_TRI_PER_PX2=0.3
+AFTER_TRI_PER_PX2=0
+PAGE_LOAD_CERTIFICATE=1
+TREE_HEAD=568932ecf40fa8bfb615dd835819dab10d1057a6
+VERDICT: PASS — mid place [-20,12] cutout live; density 44998→8 tris (0.3→0 tri/px2) at low-sand
