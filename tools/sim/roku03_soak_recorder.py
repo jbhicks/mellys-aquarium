@@ -136,8 +136,21 @@ def _single_instance():
     """Refuse to start a second recorder (2026-11-29 incident: an accidental
     extra launch - the device console serves ONE client, so the newcomer's
     backlog replay kicked the live session's connection and muddled the log).
-    flock on a sidecar; the handle lives for the process lifetime."""
+    flock on a sidecar; the handle lives for the process lifetime.
+    Windows has no fcntl — use msvcrt.locking on one byte of the same sidecar."""
     global _LOCK
+    if os.name == "nt":
+        import msvcrt
+        _LOCK = open(LOCK_PATH, "a+b")
+        if _LOCK.tell() == 0:
+            _LOCK.write(b"\0")
+            _LOCK.flush()
+        _LOCK.seek(0)
+        try:
+            msvcrt.locking(_LOCK.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            sys.exit("another soak recorder holds %s; not starting a second one" % LOCK_PATH)
+        return
     import fcntl
     _LOCK = open(LOCK_PATH, "w")
     try:
