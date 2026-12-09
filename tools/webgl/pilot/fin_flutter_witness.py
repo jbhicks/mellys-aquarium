@@ -320,15 +320,14 @@ def capture():
 def compose():
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    FONT = '/usr/share/fonts/Adwaita/AdwaitaMono-Regular.ttf'
     # Hand-patched, not swept: this was the sweep's one "needs a human look" site. The old fallback
     # collapsed three sizes into one at 0.19 em spaces; the resolver keeps the sizes and raises if
     # nothing legible is installed, because an unreadable witness image is not evidence.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import panel_font
-    f_big = panel_font.load((FONT,) + panel_font.MONO, 22, "mono")
-    f_sm = panel_font.load((FONT,) + panel_font.MONO, 15, "mono")
-    f_tiny = panel_font.load((FONT,) + panel_font.MONO, 13, "mono")
+    f_big = panel_font.load(panel_font.MONO, 22, "flutter mono")
+    f_sm = panel_font.load(panel_font.MONO, 15, "flutter mono")
+    f_tiny = panel_font.load(panel_font.MONO, 13, "flutter mono")
 
     def dilate(mask, size):
         return np.asarray(Image.fromarray(mask.astype(np.uint8) * 255)

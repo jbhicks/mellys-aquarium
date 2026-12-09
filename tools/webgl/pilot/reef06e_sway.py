@@ -97,13 +97,10 @@ def main():
     cw, ch = crops['base'][0].size
     grid = Image.new('RGB', (cw * len(ts) + 4 * (len(ts) - 1) + 90, ch * 2 + 64),
                      (16, 22, 28))
-    from PIL import ImageDraw, ImageFont
+    from PIL import ImageDraw
     dr = ImageDraw.Draw(grid)
-    try:
-        f12 = ImageFont.truetype('/usr/share/fonts/noto/NotoSans-Regular.ttf', 15)
-        f14 = ImageFont.truetype('/usr/share/fonts/noto/NotoSans-Bold.ttf', 17)
-    except Exception:
-        f12 = f14 = panel_font.load(panel_font.SANS, 15, "label")
+    f12 = panel_font.load(panel_font.SANS, 15, "sway caption")
+    f14 = panel_font.load(panel_font.SANS_BOLD, 17, "sway title")
     dr.text((4, 4), 'SHIPPED v0.25.31 — both rate 1.0: locked 5-frame offset forever',
             font=f14, fill=(240, 200, 160))
     for i, t in enumerate(ts):

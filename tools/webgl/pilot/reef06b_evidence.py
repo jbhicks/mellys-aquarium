@@ -22,7 +22,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -33,12 +33,13 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'fish-render', 'scenery'))
 import floor_gate as FG                          # noqa: E402
 
 W, H = 1280, 720
-REG = '/usr/share/fonts/noto/NotoSans-Regular.ttf'
-BOLD = '/usr/share/fonts/noto/NotoSans-Bold.ttf'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import panel_font  # noqa: E402
 
 
 def font(sz, bold=False):
-    return ImageFont.truetype(BOLD if bold else REG, sz)
+    paths = panel_font.SANS_BOLD if bold else panel_font.SANS
+    return panel_font.load(paths, sz, "reef06b bold" if bold else "reef06b body")
 
 
 def composite(d, bucket=0):
