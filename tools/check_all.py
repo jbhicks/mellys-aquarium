@@ -139,6 +139,14 @@ QUICK = [
     # bumpScale>0 / scanDelit=0 cannot re-double scan shadows without
     # reddening the suite. Live delit A/B stays hand-run.
     ("scan-delight", [PY, "tools/webgl/pilot/scan_delight_check.py"], 60),
+    # REEF-03 (measured 2026-11-19): sea-fan soft-body sway.
+    # Pins coral.js famp=0.022 (2.2% of fan height), quadratic fsw height
+    # profile, two-frequency X bend (0.55/0.6 + 1.31/0.4), and cross-axis
+    # Z (0.41*0.5) so a silent return to rigid whole-mesh spin or a linear
+    # height profile cannot re-slide the stalk without reddening the suite.
+    # Live sway A/B stays hand-run; hero / far-fan cutouts stay human-gated.
+    ("soft-life-sway", [PY, "tools/webgl/pilot/soft_life_sway_check.py"], 60),
+
     # FISH-MOVE-03: pin updateTailCadence effort-ratio literals in QUICK so a
     # silent rewrite of dash/fear/glide/calm/slow/floor constants reddens without
     # waiting on FULL fish-motion-laws (brs-node). Live ratio proof + CLEAN-ABORT
