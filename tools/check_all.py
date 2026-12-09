@@ -26,6 +26,7 @@ Exit 0 iff every applicable stage passes.
 import argparse
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -448,8 +449,11 @@ def brs_sim():
         return "brs-sim", "FAIL", time.time() - t0, p.returncode
     # a healthy channel loop never exits: boot witness = run to the timeout,
     # PASS iff the aquarium boot line printed and no BrightScript crash did.
+    # Windows: bare "npx" is a .cmd; CreateProcess raises WinError 2 without
+    # the extension (josh-desktop 2026-12-09). Prefer npx.cmd like curl.exe.
+    npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
     try:
-        r = subprocess.run(["npx", "-y", "brs-node", "dist/aquarium.zip", "-a", "60"],
+        r = subprocess.run([npx, "-y", "brs-node", "dist/aquarium.zip", "-a", "60"],
                            cwd=ROOT, capture_output=True, text=True, timeout=45)
         out = r.stdout + r.stderr
     except subprocess.TimeoutExpired as e:
