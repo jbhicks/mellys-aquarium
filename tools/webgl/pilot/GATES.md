@@ -500,8 +500,18 @@ gain clamp 0.45..2.2, `scanDelit` default 1.0) and sets `bumpScale = 0`
 so pigment is not height. Suite stage `scan-delight` pins those shapes
 plus the `main.js` `tuneScanMaterial(m)` call so a silent return to
 `bumpScale > 0` or `scanDelit = 0` (old pow-lift) reddens the suite.
-Live `delit_ab` stays hand-run. Hero-asset / soft-life art batches remain
-separate REEF-03 clauses.
+Live `delit_ab` stays hand-run. Hero-asset replacement remains a separate
+REEF-03 clause.
+
+**REEF-03 soft-life fan sway (measured 2026-11-19; durability stage
+2026-12-08):** kit sea fans bend in the vertex shader — quadratic height
+`fsw`, tip amplitude `(uFanY1-uFanY0)*0.022`, two-frequency X
+(`0.55/0.6 + 1.31/0.4`) and cross-axis Z (`0.41*0.5`) — so the stalk stays
+still (zero at `fsw=0`) instead of rigid whole-mesh spin. Suite stage
+`soft-life-sway` pins those literals so a silent return to linear height
+or rigid `.rotation` reddens the suite. Live sway-on vs sway-OFF re-probe
+stays hand-run. Far-fan cutouts / V-72 ship stay human-gated (REEF-05).
+
 
 **V-16 / REEF-06e Option A flank overhangs (SIGNED 2026-11-25; Option A
 baseline pinned 2026-12-08):** after Option A scenery replaced the
