@@ -4,13 +4,17 @@
 Verifies the VERIFY-50 strict halo rule (bg_in_ring <= RING_BG_MAX = 0.00, APPROVALS row 59:
 the WHOLE periocular halo on the fish; the retired VERIFY-44 bound 0.50 survives only as
 RING_BG_LOOSE_REF to tell "this rule cannot measure the fish" from "this fish has no eye";
-the loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL) and the VERIFY-75 option B
-pupil-contrast clearance on sunlit heads, without mutating any tracked file:
-  1. Positive: live fleet gate passes (7 in-domain green + 6 sunlit pupil-cleared = 13
-     PASS verdicts, 3 failing, 3 no-face, 1 law-gap, 6 out-of-range class, 1 registered
-     no-legal-spot); the 6 still-strict-measurable human-cleared anchors + cleared anthias
-     pass; green_chromis reports the registered NO_LEGAL_SPOT state; every chosen anchor
-     obeys bg_in_ring <= RING_BG_MAX (0.00).
+the loose bound never yields PASS - only NO_LEGAL_SPOT or FAIL) and the VERIFY-76 option A
+ring-shape rule (APPROVALS row 93: arc >= ARC_MIN decides for every fish, sunlit heads
+included; brightness mean ring_over_head and pupil contrast stay report-only; V-75 B ratio
+domain and 3-row human-verified EYE_GATE_BASELINE stay intact), without mutating any tracked
+file:
+  1. Positive: live fleet gate passes (7 in-domain green + 3 sunlit ring-shape clears
+     convict_tang/hawaiian_sergeant/humuhumu = 10 PASS verdicts, 3 in-domain held FAILs +
+     3 sunlit held FAILs ornate_butterfly/parrotfish/yellow_tang = 6 failing, 3 no-face,
+     1 law-gap, 6 out-of-range class, 1 registered no-legal-spot); the 6 still-strict-
+     measurable human-cleared anchors + cleared anthias pass; green_chromis reports the
+     registered NO_LEGAL_SPOT state; every chosen anchor obeys bg_in_ring <= RING_BG_MAX (0.00).
   2. Positive: L/R mirror symmetry across all in-domain gated species.
   3. Negative: synthetic fin-ray / silhouette-edge dark blob (>50% background in
      halo, higher raw contrast than real eyes) is rejected rather than hijacking
@@ -40,15 +44,22 @@ pupil-contrast clearance on sunlit heads, without mutating any tracked file:
  12. VERIFY-50 (c): EYE_NO_LEGAL_SPOT registry teeth fire BOTH ways: an
      unregistered species landing in NO_LEGAL_SPOT is a NEW NO-LEGAL-SPOT gate
      problem, and a registered species measured back to PASS is MEASURABLE AGAIN.
- 13. Positive (VERIFY-75 B): every recorded out-of-range species clears by pupil
-     contrast (class out-of-range, verdict PASS, clearance pupil-contrast); a
-     synthetic pale-pupil sunlit head fails pale pupil and evaluate_gate names
-     PUPIL FAIL.
+ 13. Positive & negative (VERIFY-76 A): sunlit heads decide by ring shape (arc >= ARC_MIN):
+     convict_tang/hawaiian_sergeant/humuhumu PASS with clearance ring-shape;
+     ornate_butterfly/parrotfish/yellow_tang FAIL ring edge despite dark pupils
+     (disc_over_head <= 0.63). Synthetic sunlit PASS (arc >= 0.35) clears; synthetic
+     sunlit dark-pupil-no-ring (disc_over_head <= 0.63, arc < 0.35) fails ring edge;
+     EYE_OUT_OF_RANGE_BASELINE honesty teeth fire for HEALED, NEW FAULT, DRIFT.
+ 14. Positive (VERIFY-76 A brightness-report-only): fleet species with arc >= ARC_MIN
+     and ring_over_head < 1.35 (flame_angel, raccoon_butterfly, saddle_wrasse,
+     convict_tang, hawaiian_sergeant, humuhumu) PASS; a synthetic head with half-bright
+     / half-dark annulus (arc >= 0.35, ring_over_head < 1.35) also PASSES.
 
 Usage:
   /home/josh/.venvs/aquarium/bin/python tools/webgl/pilot/eye_readability_selftest.py
   /home/josh/.venvs/aquarium/bin/python tools/webgl/pilot/eye_readability_probe.py --selftest
 """
+import concurrent.futures
 import contextlib
 import importlib.util
 import io
@@ -161,10 +172,21 @@ def run_selftest():
              if isinstance(r.get('measure'), dict) and r['measure'].get('disc')),
             default=1.0,
         )
+        oor_pass = sorted(
+            s[:-2] for s, r in results.items()
+            if r.get('class') == 'out-of-range' and r.get('verdict') == 'PASS'
+        )
+        oor_fail = sorted(
+            s[:-2] for s, r in results.items()
+            if r.get('class') == 'out-of-range' and r.get('verdict') == 'FAIL'
+        )
         ok_fleet = (
             len(problems) == 0
-            and n_pass == 13                                 # 7 in-domain + 6 V-75 pupil-cleared
-            and len(actual) == 3
+            and n_pass == 10                                 # 7 in-domain + 3 sunlit V-76 A clears
+            and len(actual) == 3                             # 3 human-verified in-domain held FAILs
+            and oor_pass == ['convict_tang', 'hawaiian_sergeant', 'humuhumu']
+            and oor_fail == ['ornate_butterfly', 'parrotfish', 'yellow_tang']
+            and len(fleet_fails) == 6                        # 3 in-domain + 3 sunlit ring-edge FAILs
             and len(measured_oor) == 6
             and list(measured_nls) == ['green_chromis']      # the one registered no-legal-spot
             and not missing_pass
@@ -175,25 +197,34 @@ def run_selftest():
         record(
             'live_fleet_and_cleared_anchors',
             ok_fleet,
-            'problems=%d pass=%d fail=%d oor=%d no_legal_spot=%d anthias=%s(bg=%.3f) '
-            'max_bg=%.3f gc=%s missing_cleared=%s'
-            % (len(problems), n_pass, len(actual), len(measured_oor), len(measured_nls),
-               anthias_v, anthias_bg if anthias_bg is not None else -1.0,
+            'problems=%d pass=%d fail_indom=%d fail_sunlit=%d oor=%d no_legal_spot=%d '
+            'anthias=%s(bg=%.3f) max_bg=%.3f gc=%s missing_cleared=%s'
+            % (len(problems), n_pass, len(actual), len(oor_fail), len(measured_oor),
+               len(measured_nls), anthias_v, anthias_bg if anthias_bg is not None else -1.0,
                max_bg, gc_rec.get('verdict'), missing_pass),
         )
 
         # ---- 2. Positive: L/R mirror symmetry across all gated species -------
         asym = []
-        n_gated = 0
+        gated_items = []
         for stem_r, rec in sorted(results.items()):
             if rec['class'] != 'gated':
                 continue
-            n_gated += 1
             stem = stem_r[:-2]
-            cell_idx = rec['head_on_cell']
-            mr = rec['measure']
             pl = os.path.join(erp.FISH, 'turn2_%s_l.png' % stem)
-            ml = erp.measure_cell(erp.split_cells(pl)[cell_idx])
+            gated_items.append((stem, rec['head_on_cell'], rec['measure'], pl))
+        n_gated = len(gated_items)
+        n_workers = min(max(1, n_gated), os.cpu_count() or 1)
+        if n_workers > 1:
+            erp.Image.preinit()
+            with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as pool:
+                futs = [pool.submit(lambda p, c: erp.measure_cell(erp.split_cells(p)[c]), pl, cell_idx)
+                        for _, cell_idx, _, pl in gated_items]
+                ml_list = [f.result() for f in futs]
+        else:
+            ml_list = [erp.measure_cell(erp.split_cells(pl)[cell_idx])
+                       for _, cell_idx, _, pl in gated_items]
+        for (stem, _, mr, _), ml in zip(gated_items, ml_list):
             if (mr['verdict'] != ml['verdict']
                     or erp._check_name(mr) != erp._check_name(ml)
                     or mr['disc']['r'] != ml['disc']['r']
@@ -445,62 +476,169 @@ def run_selftest():
             % (len(p_unreg), len(p_again)),
         )
 
-        # ---- 13. VERIFY-75 B: sunlit heads clear by pupil contrast; pale pupil fails --
+        # ---- 13. VERIFY-76 A: sunlit heads decide by ring shape + honesty teeth --
+        want_oor_pass = {'convict_tang', 'hawaiian_sergeant', 'humuhumu'}
+        want_oor_fail = {'ornate_butterfly', 'parrotfish', 'yellow_tang'}
         oor_rows = []
         oor_ok = True
         for stem in sorted(erp.EYE_OUT_OF_RANGE):
             rec = results.get(stem + '_r', {})
             m = rec.get('measure') or {}
-            row_ok = (
-                rec.get('class') == 'out-of-range'
-                and rec.get('verdict') == 'PASS'
-                and m.get('law_domain') == 'out-of-range'
-                and m.get('clearance') == 'pupil-contrast'
-                and m.get('pupil_contrast') is not None
-                and float(m.get('pupil_contrast')) <= erp.PUPIL_PASS_RATIO_MAX
-            )
-            oor_rows.append('%s=%s(pc=%s)' % (
-                stem, rec.get('verdict'), m.get('pupil_contrast')))
+            d = m.get('disc') or {}
+            arc = d.get('arc')
+            pc = m.get('pupil_contrast')
+            if stem in want_oor_pass:
+                row_ok = (
+                    rec.get('class') == 'out-of-range'
+                    and rec.get('verdict') == 'PASS'
+                    and m.get('law_domain') == 'out-of-range'
+                    and m.get('clearance') == 'ring-shape'
+                    and isinstance(arc, (int, float)) and arc >= erp.ARC_MIN
+                    and pc is not None
+                )
+            else:
+                row_ok = (
+                    stem in want_oor_fail
+                    and rec.get('class') == 'out-of-range'
+                    and rec.get('verdict') == 'FAIL'
+                    and m.get('law_domain') == 'out-of-range'
+                    and m.get('clearance') == 'ring-shape'
+                    and isinstance(arc, (int, float)) and arc < erp.ARC_MIN
+                    and erp._check_name(m) == 'ring edge'
+                    and pc is not None and float(pc) <= erp.PUPIL_PASS_RATIO_MAX
+                )
+            oor_rows.append('%s=%s(arc=%s,pc=%s)' % (stem, rec.get('verdict'), arc, pc))
             if not row_ok:
                 oor_ok = False
-        # Synthetic pale-pupil sunlit head: disc dark enough to be found
-        # (disc/head <= CORE_HEAD_MAX 0.75) but paler than PUPIL_PASS_RATIO_MAX
-        # 0.63, and no bright annulus — must FAIL pale pupil, and evaluate_gate
-        # must name PUPIL FAIL.
-        pale = np.zeros((80, 80, 4), dtype=np.uint8)
+
+        # Synthetic sunlit PASS (Hm > 120.8, bright ring >= RING_THR_CEIL 215 -> arc >= 0.35):
+        sun_pass = np.zeros((80, 80, 4), dtype=np.uint8)
         yy, xx = np.mgrid[:80, :80]
         head = ((xx - 40) / 22.0) ** 2 + ((yy - 40) / 28.0) ** 2 <= 1.0
-        pale[head] = [210, 210, 210, 255]          # sunlit head (~210 luma)
+        sun_pass[head] = [160, 160, 160, 255]        # sunlit head (> 120.8)
+        for ex in (30, 50):
+            d2 = (xx - ex) ** 2 + (yy - 31) ** 2
+            ring = head & (d2 > 2.5 ** 2) & (d2 <= 5.5 ** 2)
+            sun_pass[ring] = [245, 245, 245, 255]    # above RING_THR_CEIL=215 -> arc >= 0.35
+            pupil = head & (d2 <= 2.5 ** 2)
+            sun_pass[pupil] = [30, 30, 30, 255]
+        m_sun_pass = erp.measure_cell(sun_pass)
+        ok_sun_pass = (
+            m_sun_pass.get('law_domain') == 'out-of-range'
+            and m_sun_pass.get('clearance') == 'ring-shape'
+            and m_sun_pass.get('verdict') == 'PASS'
+            and (m_sun_pass.get('disc') or {}).get('arc', 0.0) >= erp.ARC_MIN
+        )
+
+        # Synthetic sunlit FAIL with dark pupil (Hm > 120.8, disc/head <= 0.63, NO bright ring):
+        # Proves V-76 A: dark pupil alone NEVER rescues missing ring shape.
+        sun_noring = np.zeros((80, 80, 4), dtype=np.uint8)
+        sun_noring[head] = [160, 160, 160, 255]
         for ex in (30, 50):
             d2 = (xx - ex) ** 2 + (yy - 31) ** 2
             pupil = head & (d2 <= 2.5 ** 2)
-            pale[pupil] = [140, 140, 140, 255]     # ~0.67x head: found, not cleared
-        m_pale = erp.measure_cell(pale)
+            sun_noring[pupil] = [25, 25, 25, 255]    # ~0.16x head (<= 0.63) but arc == 0
+        m_sun_fail = erp.measure_cell(sun_noring)
+        ok_sun_fail = (
+            m_sun_fail.get('law_domain') == 'out-of-range'
+            and m_sun_fail.get('clearance') == 'ring-shape'
+            and m_sun_fail.get('verdict') == 'FAIL'
+            and erp._check_name(m_sun_fail) == 'ring edge'
+            and (m_sun_fail.get('disc') or {}).get('arc', 1.0) < erp.ARC_MIN
+            and m_sun_fail.get('pupil_contrast') is not None
+            and float(m_sun_fail.get('pupil_contrast')) <= erp.PUPIL_PASS_RATIO_MAX
+        )
+
+        # Sunlit honesty teeth on EYE_OUT_OF_RANGE_BASELINE (HEALED / NEW FAULT / DRIFT):
+        ob_heal = dict(erp.EYE_OUT_OF_RANGE_BASELINE, convict_tang='ring edge')
+        p_o_heal, _, _, _, _ = erp.evaluate_gate(results, oor_baseline=ob_heal)
+        ob_new = {k: v for k, v in erp.EYE_OUT_OF_RANGE_BASELINE.items() if k != 'yellow_tang'}
+        p_o_new, _, _, _, _ = erp.evaluate_gate(results, oor_baseline=ob_new)
+        ob_drift = dict(erp.EYE_OUT_OF_RANGE_BASELINE, parrotfish='fused band')
+        p_o_drift, _, _, _, _ = erp.evaluate_gate(results, oor_baseline=ob_drift)
         merged = {k: v for k, v in results.items()}
         merged['ghost_sunlit_r'] = {
             'class': 'out-of-range',
             'head_on_cell': 4,
-            'verdict': m_pale.get('verdict'),
-            'measure': m_pale,
+            'verdict': m_sun_fail.get('verdict'),
+            'measure': m_sun_fail,
         }
-        p_pale, _, _, _, _ = erp.evaluate_gate(
+        p_o_ghost, _, _, _, _ = erp.evaluate_gate(
             merged,
             oor=dict(erp.EYE_OUT_OF_RANGE,
-                     ghost_sunlit=m_pale.get('head_mean_luma', 210.0)))
-        ok_pale = (
-            m_pale.get('law_domain') == 'out-of-range'
-            and m_pale.get('clearance') == 'pupil-contrast'
-            and m_pale.get('verdict') == 'FAIL'
-            and erp._check_name(m_pale).startswith('pale pupil')
-            and any(p.startswith('PUPIL FAIL ghost_sunlit') for p in p_pale)
+                     ghost_sunlit=m_sun_fail.get('head_mean_luma', 160.0)),
         )
-        ok_v75 = oor_ok and ok_pale
+        ok_oor_teeth = (
+            any(p.startswith('HEALED convict_tang') for p in p_o_heal)
+            and any(p.startswith('NEW FAULT yellow_tang') for p in p_o_new)
+            and any(p.startswith('DRIFT parrotfish') for p in p_o_drift)
+            and any(p.startswith('NEW FAULT ghost_sunlit') for p in p_o_ghost)
+        )
+        ok_v76_sunlit = oor_ok and ok_sun_pass and ok_sun_fail and ok_oor_teeth
         record(
-            'pos_v75_pupil_contrast_clearance',
-            ok_v75,
-            'oor=[%s] pale_synth=%s(%s) pupil_fail_problems=%d'
-            % (', '.join(oor_rows), m_pale.get('verdict'), erp._check_name(m_pale),
-               sum(1 for p in p_pale if p.startswith('PUPIL FAIL'))),
+            'v76_sunlit_ring_shape_and_teeth',
+            ok_v76_sunlit,
+            'oor=[%s] sun_pass=%s(arc=%s) sun_darkpupil_noring=%s(%s,pc=%s) '
+            'teeth(healed=%d,new=%d,drift=%d,ghost=%d)'
+            % (', '.join(oor_rows), m_sun_pass.get('verdict'),
+               (m_sun_pass.get('disc') or {}).get('arc'),
+               m_sun_fail.get('verdict'), erp._check_name(m_sun_fail),
+               m_sun_fail.get('pupil_contrast'),
+               len(p_o_heal), len(p_o_new), len(p_o_drift), len(p_o_ghost)),
+        )
+
+        # ---- 14. VERIFY-76 A: brightness mean is report-only, never fails -----
+        # Fleet check: species whose arc >= ARC_MIN but ring_over_head < RING_HEAD_MIN (1.35)
+        # must all PASS while still reporting ring_over_head.
+        low_mean_stems = (
+            'flame_angel', 'raccoon_butterfly', 'saddle_wrasse',
+            'convict_tang', 'hawaiian_sergeant', 'humuhumu',
+        )
+        fleet_low_ok = True
+        low_details = []
+        for stem in low_mean_stems:
+            rec = results.get(stem + '_r', {})
+            d = (rec.get('measure') or {}).get('disc') or {}
+            roh = d.get('ring_over_head')
+            arc = d.get('arc')
+            ok_one = (
+                rec.get('verdict') == 'PASS'
+                and isinstance(arc, (int, float)) and arc >= erp.ARC_MIN
+                and isinstance(roh, (int, float)) and roh < erp.RING_HEAD_MIN
+            )
+            low_details.append('%s=%s(arc=%.2f,r/h=%.2f)' % (
+                stem, rec.get('verdict'), arc or -1, roh or -1))
+            if not ok_one:
+                fleet_low_ok = False
+
+        # Synthetic brightness-report-only control: head luma 90, dark pupils 20,
+        # bright center gap 135, half-bright (170 >= 121.5) / half-dark (30) annulus
+        # so arc >= 0.35 while mean ring_over_head < 1.35 -> must PASS.
+        half_ring = np.zeros((80, 80, 4), dtype=np.uint8)
+        half_ring[head] = [90, 90, 90, 255]
+        gap = head & (np.abs(xx - 40) <= 4) & (yy >= 24) & (yy <= 38)
+        half_ring[gap] = [135, 135, 135, 255]
+        for ex in (30, 50):
+            d2 = (xx - ex) ** 2 + (yy - 31) ** 2
+            ring = head & (d2 > 2.5 ** 2) & (d2 <= 5.5 ** 2)
+            half_ring[ring & (yy <= 31)] = [170, 170, 170, 255]
+            half_ring[ring & (yy > 31)] = [30, 30, 30, 255]
+            pupil = head & (d2 <= 2.5 ** 2)
+            half_ring[pupil] = [20, 20, 20, 255]
+        m_low_mean = erp.measure_cell(half_ring)
+        d_lm = m_low_mean.get('disc') or {}
+        ok_synth_low = (
+            m_low_mean.get('verdict') == 'PASS'
+            and isinstance(d_lm.get('arc'), (int, float)) and d_lm['arc'] >= erp.ARC_MIN
+            and isinstance(d_lm.get('ring_over_head'), (int, float))
+            and d_lm['ring_over_head'] < erp.RING_HEAD_MIN
+        )
+        record(
+            'pos_v76_brightness_report_only',
+            fleet_low_ok and ok_synth_low,
+            'fleet=[%s] synth=%s(arc=%s,r/h=%s<%.2f)'
+            % (', '.join(low_details), m_low_mean.get('verdict'),
+               d_lm.get('arc'), d_lm.get('ring_over_head'), erp.RING_HEAD_MIN),
         )
 
     n_ok = sum(1 for _, ok, _ in checks if ok)

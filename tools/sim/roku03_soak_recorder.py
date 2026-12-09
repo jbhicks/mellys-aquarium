@@ -33,7 +33,15 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import roku_config as _rcfg  # noqa: E402
 
-IP, PORT = _rcfg.die_if_missing_ip("roku03_soak_recorder.py"), 8087
+# IP is resolved lazily for live modes so --help and offline imports/checks do not require ROKU_IP.
+IP, PORT = _rcfg.default_roku_ip() or None, 8087
+
+
+def _require_ip():
+    global IP
+    if not IP:
+        IP = _rcfg.die_if_missing_ip("roku03_soak_recorder.py")
+    return IP
 # repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47, mid-session)
 LOG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "tmp", "logs")
@@ -121,8 +129,9 @@ def _device_identity():
     the identity lived only in the filename, which was wrong (it named build 43).
     """
     import urllib.request
+    ip = _require_ip()
     try:
-        raw = urllib.request.urlopen("http://%s:8060/query/active-app" % IP, timeout=5).read().decode("utf-8", "replace")
+        raw = urllib.request.urlopen("http://%s:8060/query/active-app" % ip, timeout=5).read().decode("utf-8", "replace")
     except Exception as e:                                   # noqa: BLE001 - a witness must not die on a probe
         return "unknown (ECP unreachable: %s)" % e
     import re as _re
@@ -183,9 +192,10 @@ def _peer_close_reason(peer_text):
 def _ecp_foreground_hint():
     """One-line ECP note for DISCONNECT lines (never raises; never deploys)."""
     import urllib.request
+    ip = _require_ip()
     try:
         raw = urllib.request.urlopen(
-            "http://%s:8060/query/active-app" % IP, timeout=3
+            "http://%s:8060/query/active-app" % ip, timeout=3
         ).read().decode("utf-8", "replace")
     except Exception as e:  # noqa: BLE001 - disconnect path must stay alive
         return "ECP foreground=unreachable (%s)" % e
@@ -240,6 +250,7 @@ def _dedupe_and_seed():
 
 def main():
     _apply_args()
+    _require_ip()
     if "--print-path" in sys.argv[1:]:
         print("%s  (%s)" % (LOG, _device_identity()))
         return 0

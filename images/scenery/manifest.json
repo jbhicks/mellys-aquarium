@@ -34,7 +34,7 @@
    "y": 424,
    "w": 1176,
    "h": 239,
-   "bytes": 1124256,
+   "bytes": 657089,
    "first_fully_opaque_row": null
   },
   "fg_left": {
@@ -43,7 +43,7 @@
    "y": 504,
    "w": 306,
    "h": 216,
-   "bytes": 264384,
+   "bytes": 158408,
    "first_fully_opaque_row": null
   },
   "fg_right": {
@@ -52,7 +52,7 @@
    "y": 496,
    "w": 372,
    "h": 222,
-   "bytes": 330336,
+   "bytes": 196524,
    "first_fully_opaque_row": null
   },
   "sand_floor": {

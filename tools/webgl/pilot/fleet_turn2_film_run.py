@@ -6,7 +6,7 @@ TURN convention (25% of swim amp, witness law), shader-error-watched, and the
 balance defaults {1,1} = the rig the swim sheets were filmed at.
 
 Usage (system python3 has playwright):
-  python3 fleet_turn2_film_run.py [bakeid ...] [--bend <frac>] [--prefix <pfx>]
+  python3 fleet_turn2_film_run.py [bakeid ...] [--bend <frac>] [--prefix <pfx>] [--port PORT] [--browser-path PATH] [--gpu]
 Requires: serve.py :8091 + shot_server :8082.
 
 --bend <frac>: FISH-MOVE-06 C-bend fraction, passed through to
@@ -16,6 +16,8 @@ Requires: serve.py :8091 + shot_server :8082.
   B2-turn-<id>-f0..4 (clean AND count follow the prefix, so shipped B2-turn
   negatives are never touched). The runner's prefix is the FULL stem, so we
   send &prefix=<pfx>- and let it append <id>.
+--gpu (or AQUARIUM_WEBGL_GPU=1): opt-in hardware-accelerated WebGL via ANGLE
+  (default stays deterministic SwiftShader software rendering).
 """
 import glob
 import json
@@ -26,7 +28,9 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-sys.path.insert(0, HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import chromium_args  # noqa: E402
 from fleet_film_run import STEM, fishcore_amp, launch_browser, TMP_DIR  # noqa: E402  (single source of truth)
 
 if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
@@ -36,16 +40,16 @@ if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 URL = "http://127.0.0.1:8091/tools/webgl/index.html"
-ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
-        "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+ARGS = chromium_args()
 
 
 def parse_args(argv):
-    """Split [bakeid ...] [--bend <frac>] [--prefix <pfx>] [--port <port>] [--browser-path <path>]. Returns
-    (ids, bend, prefix, port, browser_path); bend None = flag absent (rigid film, unchanged path)."""
+    """Split [bakeid ...] [--bend <frac>] [--prefix <pfx>] [--port <port>] [--browser-path <path>] [--gpu]. Returns
+    (ids, bend, prefix, port, browser_path, gpu); bend None = flag absent (rigid film, unchanged path)."""
     ids, bend, prefix = [], None, None
     port = 8091
     browser_path = None
+    gpu = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -60,18 +64,20 @@ def parse_args(argv):
             port = int(argv[i + 1]); i += 2
         elif a == '--browser-path':
             browser_path = argv[i + 1]; i += 2
+        elif a == '--gpu':
+            gpu = True; i += 1
         elif a.startswith('--'):
             i += 1
         else:
             ids.append(a); i += 1
-    return (ids or list(STEM)), bend, prefix, port, browser_path
+    return (ids or list(STEM)), bend, prefix, port, browser_path, gpu
 
 
 def main():
     if '-h' in sys.argv or '--help' in sys.argv:
         print(__doc__)
         return 0
-    ids, bend, prefix, port, browser_path = parse_args(sys.argv[1:])
+    ids, bend, prefix, port, browser_path, gpu = parse_args(sys.argv[1:])
     url = f"http://127.0.0.1:{port}/tools/webgl/index.html"
     # runner contract (turn2_page_runner.js): prefix is the FULL stem,
     # negatives are <prefix>-f<k>; we build <pfx>-<id> per species here.
@@ -84,7 +90,7 @@ def main():
         return ('%s-%s' % (prefix, bid)) if prefix else ('B2-turn-' + bid)
     results = []
     with sync_playwright() as p:
-        b = launch_browser(p, browser_path)
+        b = launch_browser(p, browser_path, gpu=gpu)
         for bid in ids:
             negs = os.path.join(ROOT, 'tools/webgl/shots', full_prefix(bid) + '-f*.png')
             for f in glob.glob(negs):

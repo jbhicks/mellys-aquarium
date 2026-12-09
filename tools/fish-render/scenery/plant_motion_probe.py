@@ -318,8 +318,11 @@ def run_selftest():
     print("[selftest] 3. Shipped bytes audit (must reproduce known REEF-08 defects cleanly)...")
     shipped = analyze_scenery(SCENERY_DIR)
     by_law = {row["law"]: row["pass"] for row in shipped["laws"]}
+    # 2026-12-09: M4_occlusion healed when open flat sand was carved out of mid_reef.png
+    # (clean_occluder_sand.py), un-burying behind_mid limu_b instances (max 20.5% <= 50%).
+    # Keep M4_occlusion=True pinned so sand cannot re-bury behind_mid plants silently.
     shipped_ok = (not by_law["M1_fps"] and not by_law["M1_tip_jump"]
-                  and not by_law["M4_occlusion"] and not by_law["M5_decorrelation"]
+                  and by_law["M4_occlusion"] and not by_law["M5_decorrelation"]
                   and by_law["M2_base_anchor"] and by_law["M6_ram_budget"])
     print("  %s shipped baseline signature: M1_fps=%s M1_jump=%s M2_base=%s M4_occ=%s M5_dec=%s M6_ram=%s" % (
         "PASS" if shipped_ok else "FAIL", by_law["M1_fps"], by_law["M1_tip_jump"],

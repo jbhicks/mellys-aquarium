@@ -1,29 +1,27 @@
 # reefbase_void_option_a_v1.txt — V-16 / REEF-06e Option A flank-overhang baseline
 #
-# STATUS: PROMOTED 2026-12-08 America/Phoenix from tip re-measure
+# STATUS: RE-PINNED 2026-12-09 America/Phoenix after Option A sand-occlusion mask clean
 #   Instrument: tools/webgl/pilot/reefbase_void_recheck.py
-#   Tip measured: e7fa1616314ee65b927fc6eaf957518793ac4eb6 (origin/main)
-#   Matches the 2026-12-02 Option A prose baseline in docs/stories/reef-and-water.md
-#     (open sand 0.13%; static reef_base 7.14%; full_day reef_base 10.72%).
+#   Prior tip e7fa1616 (2026-12-08): open sand 0.13%, static 7.14%, full_day 10.72% (23 voids).
+#   Post sand-clean (clean_occluder_sand.py): open sand unchanged 0.13% (0 voids),
+#     static 7.19% (16 voids), full_day improved 10.54% (21 voids).
 #
 # Claim (no art lift): crushed <luma 25 pockets sit in flank overhangs/crevices,
 # not the open middle sand corridor. VERIFY-16 shadow-floor / art lift stays
 # human-gated. This record only pins the measured attribution baseline.
 #
 # Layer sha12 = first 12 hex of sha256(images/scenery/<file>).
-# bg_reef sha is post lighting-seam dissolve (f5d13009…); composite reef_base
-# percents are unchanged from the 2026-12-02 Option A reading.
 
 MEASURED_PROBE_RUN=yes
 INSTRUMENT=reefbase_void_recheck.py
-TREE_HEAD=e7fa1616314ee65b927fc6eaf957518793ac4eb6
+TREE_HEAD=2026-12-09-sand-occlusion-clean
 SCENERY_DIR=images/scenery
 
 LAYER_BG_REEF_SHA12=f5d13009f95b
-LAYER_MID_REEF_SHA12=3643b1ecc959
+LAYER_MID_REEF_SHA12=136b1dd806a6
 LAYER_SAND_FLOOR_SHA12=72bccc4344c4
-LAYER_FG_LEFT_SHA12=94ff96acf71d
-LAYER_FG_RIGHT_SHA12=30e295959e27
+LAYER_FG_LEFT_SHA12=8e6fb116a15b
+LAYER_FG_RIGHT_SHA12=50c2684b8a74
 
 # Open middle sand corridor (full_day): clean — 0 void-class blobs
 OPEN_SAND_FULL_DAY_LT25_PX=138
@@ -32,17 +30,17 @@ OPEN_SAND_FULL_DAY_VOID_COUNT=0
 OPEN_SAND_FULL_DAY_SOFT_COUNT=5
 
 # Reef-base band without fg (bg+sand+mid static): flank/crevice voids
-REEF_BASE_STATIC_LT25_PX=23386
-REEF_BASE_STATIC_LT25_PCT=7.14
+REEF_BASE_STATIC_LT25_PX=23561
+REEF_BASE_STATIC_LT25_PCT=7.19
 REEF_BASE_STATIC_VOID_COUNT=16
 REEF_BASE_STATIC_SOFT_COUNT=9
 
 # Reef-base band full_day (caustics + fg): flank overhang voids dominate
-REEF_BASE_FULL_DAY_LT25_PX=35141
-REEF_BASE_FULL_DAY_LT25_PCT=10.72
-REEF_BASE_FULL_DAY_VOID_COUNT=23
+REEF_BASE_FULL_DAY_LT25_PX=34548
+REEF_BASE_FULL_DAY_LT25_PCT=10.54
+REEF_BASE_FULL_DAY_VOID_COUNT=21
 REEF_BASE_FULL_DAY_SOFT_COUNT=8
-REEF_BASE_FULL_DAY_TOP3_LAYERS=fg_left,fg_right,fg_left
+REEF_BASE_FULL_DAY_TOP3_LAYERS=fg_right,fg_left,bg_reef
 
 ART_LIFT=human-gated
-VERDICT: PASS — middle sand clean 0.13%; flank overhangs 7.14%/10.72%; art lift human-gated
+VERDICT: PASS — middle sand clean 0.13%; flank overhangs 7.19%/10.54%; art lift human-gated

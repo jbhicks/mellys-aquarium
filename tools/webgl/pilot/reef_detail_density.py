@@ -20,6 +20,7 @@ import struct
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+REEF = os.path.join(ROOT, "reef.js")
 MAIN = os.path.join(ROOT, "main.js")
 ASSETS = os.path.join(ROOT, "assets", "reef", "coral")
 CAM = (0.0, 2.6, 48.0)
@@ -107,7 +108,10 @@ def main():
             # proportional to canvas height, so faces-per-kilopixel goes up as the canvas goes down.
             # 1927x1862 was the studio window when this was written; the channel shows 1280x720.
             CANVAS = tuple(int(v) for v in sys.argv[i + 1].split(","))
-    src = open(MAIN, encoding="utf-8", errors="replace").read()
+    # CORAL_SCANS + rocks moved verbatim into reef.js; fall back to main.js on older trees.
+    src = open(REEF if os.path.isfile(REEF) else MAIN, encoding="utf-8", errors="replace").read()
+    if "const CORAL_SCANS" not in src and os.path.isfile(MAIN):
+        src += "\n" + open(MAIN, encoding="utf-8", errors="replace").read()
     rows = []
 
     # ---- coral scans (CORAL_SCANS in main.js) ----

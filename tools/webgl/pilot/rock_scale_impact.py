@@ -20,6 +20,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REEF = os.path.join(HERE, '..', 'reef.js')
 MAIN = os.path.join(HERE, '..', 'main.js')
 # from rock_09_2k.gltf, measured from the raw BIN vertices (pilot/glb_bbox_parity.py + rock_shape.py)
 BX, BY, BZ = 0.0740, 0.0329, 0.1446
@@ -29,7 +30,13 @@ SAND_Y = -9.0
 
 
 def rocks_table():
-    src = open(MAIN, encoding="utf-8", errors="replace").read()
+    src = ""
+    for path in (REEF, MAIN):
+        if os.path.isfile(path):
+            txt = open(path, encoding="utf-8", errors="replace").read()
+            if "const rocks = [" in txt:
+                src = txt
+                break
     i = src.find("const rocks = [")
     seg = src[i:]
     end = seg.find("\n    ];")

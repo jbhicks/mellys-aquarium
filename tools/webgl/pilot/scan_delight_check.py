@@ -16,7 +16,7 @@ This stage keeps the SHIPPED SOURCE:
   * tools/webgl/coral.js — export const scanDelit = { value: 1.0 }
   * tools/webgl/coral.js — tuneScanMaterial: bumpScale = 0
   * tools/webgl/coral.js — textureLod(map, vMapUv, 4.0) de-light
-  * tools/webgl/main.js  — scan loader still calls tuneScanMaterial(m)
+  * tools/webgl/reef.js  — scan loader still calls tuneScanMaterial(m) (fallback main.js)
 
 Live browser delit A/B stays hand-run. Hero-asset replacement / soft-life
 art batches remain separate REEF-03 clauses (not this pin).
@@ -35,6 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CORAL_JS = os.path.join(ROOT, "tools", "webgl", "coral.js")
+REEF_JS = os.path.join(ROOT, "tools", "webgl", "reef.js")
 MAIN_JS = os.path.join(ROOT, "tools", "webgl", "main.js")
 
 SCAN_DELIT_RE = re.compile(
@@ -241,8 +242,8 @@ def main() -> int:
     )
     ap.add_argument(
         "--main",
-        default=MAIN_JS,
-        help="main.js path (default: shipped tools/webgl/main.js)",
+        default=REEF_JS if os.path.isfile(REEF_JS) else MAIN_JS,
+        help="scan loader JS path (default: shipped tools/webgl/reef.js, fallback main.js)",
     )
     args = ap.parse_args()
     if args.selftest:

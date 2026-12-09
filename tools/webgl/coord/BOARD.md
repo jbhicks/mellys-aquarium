@@ -1797,3 +1797,12 @@ named not explained: on that never-reloaded page the paused frame stepped **5,87
 OUTSIDE every fish box. The pipeline is not deterministic at rest; frozen-frame A/Bs survive this only because fusion
 counts inside-box pixels and every read settles first. Nobody has a mechanism.
 **CLOSED — V-71 SIGNED A;** NEXT: none.
+
+- [x][~C-gemini] **SLOT C RECLAIMED (2026-12-09, Windows `<WIN_AQUARIUM_HOME>`, port `8102`) — V-76 Option A executed, `reef.js` carved from `main.js`, `FISH-ART-03` composite probe built, and 2 offline suite fixes.**
+  Three parallel non-overlapping lanes landed on `main` (zero art changes, zero hardware deploys, zero `check_all.py` stage additions):
+  (1) **FISH-ART-10 / V-76 Option A** (`eye_readability_probe.py`, `eye_readability_selftest.py`, regenerated `eye_readability_{probe,gate}.json`): ring shape (`arc >= 0.35`) now decides on sunlit heads (`Hm > 120.8`) while preserving V-75 B ratio domain teeth and keeping brightness report-only; `convict_tang`/`hawaiian_sergeant`/`humuhumu` PASS, `ornate_butterfly`/`parrotfish`/`yellow_tang` FAIL `ring edge` in `EYE_OUT_OF_RANGE_BASELINE` beside the 3-row human-verified `EYE_GATE_BASELINE` (`EYE-GATE PASS 10 green / 6 failing [3+3]`, `EYE-SELFTEST PASS 15/15`, 10/10 eye checks PASS).
+  (2) **WebGL `reef.js` carve**: moved coral-scan / `rock_09` / scallop loader out of `tools/webgl/main.js` (777 → 406 lines) into `tools/webgl/reef.js` (394 lines) verbatim; updated 5 static checkers (`fan_card_asset_check.py`, `scan_delight_check.py`, `studio_asset_audit.py`, `reef_detail_density.py`, `rock_scale_impact.py`); ES module `--check` PASS, 21/21 studio checks PASS.
+  (3) **FISH-ART-03 composite probe** (`pilot/fish_art03_composite_probe.py` + `pilot/fixtures/fish_art03_composite_v1.txt`, report-only): 6/6 `--selftest` PASS; 24 species × 140 sheets × 3 Roku depth buckets × day/night = 5,640 evaluations, **0 violations** (0 interior leaks, 0 night alpha drops, 0 box halos; honest subpixel/AA graze diagnostics logged).
+  (4) **Suite fixes**: `reef_screen_density.py` 3 s reachability fast-fail before Playwright (`--suite` 0.2 s vs 300 s hang); `roku03_soak_recorder.py` lazy `ROKU_IP` resolution for offline `--help`/import (live modes stay fail-closed, matching `9e57a40`).
+  Verified **98/98** QUICK stages (`check_all.py` 95/98 sandbox + `roku03-soak-hygiene` PASS + loopback `lib-downloader` / `deploy-safety` 16/16 PASS).
+  **CLOSED 2026-12-09;** NEXT: none.

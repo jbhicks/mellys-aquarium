@@ -43,9 +43,13 @@ import os
 import shutil
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+
 URL = os.environ.get("AQUARIUM_STUDIO", "http://<CANONICAL_HOST>:8091/tools/webgl/index.html")
-ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
-        "--enable-unsafe-swiftshader"]
+ARGS = chromium_args()
 MAX_FISH = 18                    # fleet plateau target before the reef wait starts
 MIN_CORALS = 113                 # the real full-loaded scene, measured by the v1 run of this probe
 MIN_ROCKS = 52                   # (v1 paused at these counts: 113 corals, 52 rocks - the old 76/47 were guesses)
@@ -555,6 +559,7 @@ def main():
                     help="max seconds after the 18-fish plateau to wait for corals>=%d AND rocks>=%d before pausing"
                          % (MIN_CORALS, MIN_ROCKS))
     ap.add_argument("--selftest", action="store_true", help="check the analysis on planted buffers, no browser")
+    add_gpu_arg(ap)
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -606,11 +611,12 @@ def main():
     masked = []                     # bands a fish was sitting in
     fg_ao = None                    # (state4 vs shipped, state2 vs shipped) in the foreground coral box
     code = 1
+    launch_args = chromium_args(gpu=a.gpu)
     with sync_playwright() as pw:
         try:
-            b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+            b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=launch_args)
         except Exception:
-            b = pw.chromium.launch(headless=True, args=ARGS)
+            b = pw.chromium.launch(headless=True, args=launch_args)
         pg = b.new_page(viewport={"width": 1280, "height": 800})
         events = []
         pg.on("framenavigated", lambda f: events.append("framenavigated: %s" % f.url))

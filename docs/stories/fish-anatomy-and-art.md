@@ -135,10 +135,17 @@ fail, 48/48 clean** (`sheet_holes_probe`; dust/body/big/hard-edge all 0);
 absolute-zero distribution **no resample fringe, no interior shading clip**
 (`clip_rim_probe` READING — convict/achilles outline zeros stay gone). The
 11-20 render-space SIL stamp (`render_holes_probe` see-through OK) remains
-the browser-side record; that probe and the simulator-composite clause stay
-hand-run / human-gated. Puffer polygonal-fin artifact remains FISH-ART-04 /
-FISH-ART-05 scope. No fleet art rewrite in the 2026-12-08 census pin.
-DECISION-LOG 2026-11-20; suite durability 2026-12-08.
+the browser-side record. **2026-12-09:** offline Roku composite/depth-scale/night-mod
+probe built (`tools/webgl/pilot/fish_art03_composite_probe.py`, 6/6 `--selftest`
+controls PASS; tracked fixture `pilot/fixtures/fish_art03_composite_v1.txt`):
+24 species, 140 sheets, 940 cells/pass × 3 Roku depth buckets (`1.00x`/`0.76x`/`0.54x`)
+× day/night = 5,640 evaluations, **0 violations** (0 hard interior holes, 0 body-core
+leaks, 0 night alpha drops, 0 box halos; native soft-AA border grazes 50/940 cells <=7 px
+and `queen_angelfish` far-tier corner bilinear bleed `alpha=2` logged honestly).
+Render-space SILs stay hand-run; suite wiring stays human-gated. Puffer polygonal-fin
+artifact remains FISH-ART-04 / FISH-ART-05 scope (defer reaffirmed 2026-12-09).
+No fleet art rewrite in the 2026-12-08/09 census pins.
+DECISION-LOG 2026-11-20 / 2026-12-09; suite durability 2026-12-08.
 
 ### Current evidence
 
@@ -816,9 +823,13 @@ measured structural ceiling — texture paint cannot survive the projection to s
 ~+13 luma where the law needs ~+31; shipped eyes read 0.95/0.85/0.93; the 1.334 was a turn2
 subpixel artifact). V-75 SIGNED B: the domain is widened with the eye-size term, and the
 corrected eye-law record is committed (22 species on both regimes; the ratio term never gated
-the fleet). The open ask is now hub V-76 — which rule the eye check binds on — with the
-per-rung digest (`v76_rung_digest_v1.txt`) and options panel on the card. What blocks the lane
-now is the V-76 human word and any post-verdict art, not a missing measurement. The old blocker named here,
+the fleet). **V-76 SIGNED A (2026-12-09) EXECUTED:** ring shape (`arc >= 0.35`) now
+decides for every measurable fish including sunlit heads (`convict_tang`/`hawaiian_sergeant`/
+`humuhumu` PASS; `ornate_butterfly`/`parrotfish`/`yellow_tang` FAIL `ring edge` in
+`EYE_OUT_OF_RANGE_BASELINE`), brightness stays report-only, V-75 B ratio domain teeth
+stay intact (`EYE-GATE PASS 10 green, 6 failing [3+3]`, `EYE-SELFTEST PASS 15/15`).
+What blocks the lane now is post-verdict art changes and human promotion, not a missing
+rule or measurement. The old blocker named here,
 `VERIFY-44`, was **signed 2026-12-02** ("fix the checker's aim, then count the work"), so it is no longer what
 holds this lane; `V-53` (2026-12-04), `V-54`, `V-56`, `V-58` and `V-59` are signed too. Answered 2026-12-05
 against those three cards: **`V-60` B** (paint, one species first), **`V-61` A** (thicken the ring in the keyed

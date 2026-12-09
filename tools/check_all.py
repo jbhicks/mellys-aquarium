@@ -14,7 +14,7 @@ screensaver-only, so brs-node has no entry point on it); after the witness the
 production zip is rebuilt so dist/ again holds exact production bytes. The
 deployed-channel witness remains the device (:8087).
 
-Usage: python tools/check_all.py [--full] [--release] [--timeout SECONDS]
+Usage: python tools/check_all.py [--full] [--release] [--deploy] [-j N] [--timeout SECONDS]
 
 --release implies --full, then adds the Store preflight and the settings
 brs-node sim (npx). Those two stay off --full so the everyday full suite
@@ -24,15 +24,51 @@ Run with the project venv python (numpy/scipy/Pillow).
 Exit 0 iff every applicable stage passes.
 """
 import argparse
+import concurrent.futures
 import hashlib
 import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
+DEFAULT_JOBS = min(12, max(1, os.cpu_count() or 1))
+
+# Stages that mutate shared repo artifacts (e.g. dist/aquarium.zip + tools/sim/web/aquarium.zip
+# via tools/package.py) and therefore must not run concurrently with read-only zip consumers.
+SERIAL_STAGES = frozenset({
+    "lib02-s3b-sim",
+})
+
+# Longest-processing-time (LPT) scheduling order: launch the heaviest stages first so none
+# starts at the tail end of the thread pool.
+HEAVY_STAGES = (
+    "fish-gate",
+    "fish-art10-regime-live",
+    "reef-density",
+    "eye-aim-selftest",
+    "fish-art03-holes-census",
+    "photo-cutout",
+    "tone-fidelity",
+    "rc-preflight",
+    "reefbase-void-flank",
+    "deploy-safety",
+    "turn2",
+    "identity-marks",
+    "v1-parity",
+    "lib-e2e",
+    "lib-fetch-brs",
+    "beh01-activity",
+    "fish-motion-laws",
+    "environment-laws",
+    "sha256-brs",
+)
+HEAVY_RANK = {name: idx for idx, name in enumerate(HEAVY_STAGES)}
+
+_PRINT_LOCK = threading.Lock()
 
 QUICK = [
     ("preflight", [PY, "tools/preflight.py", "--require", "screensaver_private=0",
@@ -410,10 +446,51 @@ def run_stage(name, cmd, timeout):
         out, err, code = "", "timeout after %ss" % timeout, 124
     dt = time.time() - t0
     status = "PASS" if code == 0 else "FAIL"
-    print("[%s] %-24s %5.1fs  %s" % (status, name, dt, " ".join(cmd[:2])))
-    if code != 0:
-        print(tail(out + "\n" + err))
+    line = "[%s] %-24s %5.1fs  %s" % (status, name, dt, " ".join(cmd[:2]))
+    with _PRINT_LOCK:
+        print(line, flush=True)
+        if code != 0:
+            print(tail(out + "\n" + err), flush=True)
     return name, status, dt, code
+
+
+def run_stages(stages, jobs):
+    """Run declared stages sequentially (jobs=1) or via LPT ThreadPoolExecutor.
+
+    Stages listed in SERIAL_STAGES run strictly sequentially after the parallel
+    pool drains. Returned list preserves the exact declared order of `stages`.
+    """
+    if jobs <= 1 or len(stages) <= 1:
+        return [run_stage(*s) for s in stages]
+
+    results = [None] * len(stages)
+    parallel_items = []
+    serial_items = []
+    for idx, stage in enumerate(stages):
+        if stage[0] in SERIAL_STAGES:
+            serial_items.append((idx, stage))
+        else:
+            parallel_items.append((idx, stage))
+
+    # Longest-processing-time first so slow stages never start at the tail end.
+    fallback_rank = len(HEAVY_STAGES)
+    parallel_ordered = sorted(
+        parallel_items,
+        key=lambda item: (HEAVY_RANK.get(item[1][0], fallback_rank), item[0]),
+    )
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        fut_to_idx = {
+            pool.submit(run_stage, *stage): idx
+            for idx, stage in parallel_ordered
+        }
+        for fut in concurrent.futures.as_completed(fut_to_idx):
+            results[fut_to_idx[fut]] = fut.result()
+
+    for idx, stage in serial_items:
+        results[idx] = run_stage(*stage)
+
+    return results
 
 
 def package_twice():
@@ -491,9 +568,12 @@ def main():
                     help="ROKU-01 blocking pre-upload gate: quick stages + deterministic "
                          "package + brs-node boot witness (mandatory) + zip-vs-tree recheck")
     ap.add_argument("--timeout", type=int, default=0, help="override every stage timeout")
+    ap.add_argument("-j", "--jobs", type=int, default=DEFAULT_JOBS,
+                    help="max parallel stage workers (default: %d; use 1 for strict sequential)" % DEFAULT_JOBS)
     args = ap.parse_args()
     if args.release:
         args.full = True
+    jobs = max(1, args.jobs)
 
     stages = QUICK + (FULL if args.full else [])
     if args.timeout:
@@ -507,8 +587,8 @@ def main():
     # port the first run still held. If a branch below gains a stage, update `extra`.
     extra = (2 if args.full else 0) + (3 if args.release else 0) + (3 if args.deploy else 0)
     declared = len(stages) + extra
-    print("check_all: %s mode, %d stages, python=%s" % (mode, declared, PY))
-    results = [run_stage(*s) for s in stages]
+    print("check_all: %s mode, %d stages, jobs=%d, python=%s" % (mode, declared, jobs, PY), flush=True)
+    results = run_stages(stages, jobs)
     if args.full:
         results.append(package_twice())
         results.append(brs_sim())

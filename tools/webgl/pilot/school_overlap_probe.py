@@ -54,6 +54,11 @@ import shutil
 import sys
 import urllib.request
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+
 DEFAULT_URL = "http://<CANONICAL_HOST>:8091/tools/webgl/index.html"
 
 
@@ -67,7 +72,7 @@ def _playwright():
             "(system python3 on the duty host); --selftest does not"
         )
     return sync_playwright
-ARGS = ["--no-sandbox", "--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"]
+ARGS = chromium_args()
 SIZE = (1280, 800)
 STRIDE = 2           # pixels per analysis grid cell; see GRAB
 GROW = 0.25          # fraction of the box union added as margin around the school
@@ -712,6 +717,7 @@ def main():
     ap.add_argument("--spread-gaps", default="0.75,1.0,1.5,2.0,3.0", metavar="LIST",
                     help="body lengths to impose, comma separated")
     ap.add_argument("--selftest", action="store_true", help="check the analysis on planted frames, no browser")
+    add_gpu_arg(ap)
     a = ap.parse_args()
     if isinstance(a.spread_gaps, str):
         a.spread_gaps = [float(v) for v in a.spread_gaps.split(",") if v.strip()]
@@ -763,11 +769,12 @@ def _measure(a, lines, p, views):
     results = []
     sp_results = []
     spread_void = []
+    launch_args = chromium_args(gpu=getattr(a, "gpu", False))
     with _playwright()() as pw:
         try:
-            b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+            b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=launch_args)
         except Exception:
-            b = pw.chromium.launch(headless=True, args=ARGS)
+            b = pw.chromium.launch(headless=True, args=launch_args)
         pg = b.new_page(viewport={"width": SIZE[0], "height": SIZE[1]})
         # NAVIGATION CERTIFICATE: sessionStorage survives a same-origin reload and nothing else, so counting page
         # loads counts exactly the thing that ate this probe's runs - a live-reload navigation mid-measurement. A

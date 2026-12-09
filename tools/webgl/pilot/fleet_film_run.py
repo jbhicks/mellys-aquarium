@@ -12,8 +12,10 @@ fishcore amp / 0.26 (the shader's tail coefficient). Species missing from the
 2D-render fishcore table use the labriform default 0.16 -> 0.615.
 
 Usage (system python3 has playwright):
-  python3 fleet_film_run.py [bakeid ...] [--keep-negatives]
+  python3 fleet_film_run.py [bakeid ...] [--port PORT] [--browser-path PATH] [--gpu] [--keep-negatives]
 Requires: studio serve.py :8091 + shot_server.py :8082 running.
+--gpu (or AQUARIUM_WEBGL_GPU=1): opt-in hardware-accelerated WebGL via ANGLE
+  (default stays deterministic SwiftShader software rendering).
 """
 import glob
 import json
@@ -27,7 +29,10 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'fish-render'))
+from browser_args import chromium_args  # noqa: E402
 
 TMP_DIR = '/tmp/opencode' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'opencode')
 
@@ -56,8 +61,7 @@ DEFAULT_AMP = 0.615  # labriform 0.16 L / 0.26
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 DRIVER = open(os.path.join(HERE, 'swim_film_driver.js'), encoding='utf8').read()
-ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
-        "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+ARGS = chromium_args()
 
 try:
     from species import SPECIES as FISHCORE
@@ -79,10 +83,10 @@ def fishcore_amp(stem):
     return round((sw or 0.16) / 0.26, 3)
 
 
-def launch_browser(p, browser_path=None):
+def launch_browser(p, browser_path=None, gpu=False):
     """Cross-platform browser launch: /usr/bin/chromium on Linux,
     fallback to Playwright Chromium or system Chrome on Windows."""
-    launch_kwargs = {'headless': True, 'args': ARGS}
+    launch_kwargs = {'headless': True, 'args': chromium_args(gpu=gpu)}
     if browser_path:
         launch_kwargs['executable_path'] = browser_path
     elif os.path.exists('/usr/bin/chromium'):
@@ -103,6 +107,7 @@ def parse_args(argv):
     ids = []
     port = 8091
     browser_path = None
+    gpu = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -113,22 +118,24 @@ def parse_args(argv):
             port = int(argv[i + 1]); i += 2
         elif a == '--browser-path':
             browser_path = argv[i + 1]; i += 2
+        elif a == '--gpu':
+            gpu = True; i += 1
         elif a.startswith('--'):
             i += 1
         else:
             ids.append(a); i += 1
-    return (ids or IDS or list(STEM)), port, browser_path
+    return (ids or IDS or list(STEM)), port, browser_path, gpu
 
 
 def main():
     if '-h' in sys.argv or '--help' in sys.argv:
         print(__doc__)
         return 0
-    ids, port, browser_path = parse_args(sys.argv[1:])
+    ids, port, browser_path, gpu = parse_args(sys.argv[1:])
     url = f"http://127.0.0.1:{port}/tools/webgl/index.html"
     results = []
     with sync_playwright() as p:
-        b = launch_browser(p, browser_path)
+        b = launch_browser(p, browser_path, gpu=gpu)
         for bid in ids:
             stem = STEM[bid]
             for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-pilot-' + bid + '-f*.png')):

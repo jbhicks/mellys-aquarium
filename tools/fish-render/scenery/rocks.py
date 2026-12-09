@@ -24,20 +24,51 @@ def worley_c(X, Y, cell, seed=0, jit=0.9):
     point (units of X), so each cell can carry its own tilted plane."""
     gx = X / cell; gy = Y / cell
     i0 = np.floor(gx).astype(np.int64); j0 = np.floor(gy).astype(np.int64)
-    F1 = np.full(X.shape, 9.0, np.float32); F2 = np.full(X.shape, 9.0, np.float32)
-    DX = np.zeros(X.shape, np.float32); DY = np.zeros(X.shape, np.float32)
+    F1 = np.full(X.shape, 9.0, np.float64); F2 = np.full(X.shape, 9.0, np.float64)
+    DX = np.zeros(X.shape, np.float64); DY = np.zeros(X.shape, np.float64)
     ID = np.zeros(X.shape, np.int64)
-    for di in (-1, 0, 1):
-        for dj in (-1, 0, 1):
-            ii, jj = i0 + di, j0 + dj
-            cx = ii + 0.5 + jit * (hash2(ii, jj, seed) - 0.5)
-            cy = jj + 0.5 + jit * (hash2(ii, jj, seed + 1) - 0.5)
-            d = np.hypot(gx - cx, gy - cy)
-            closer = d < F1
-            F2 = np.where(closer, F1, np.minimum(F2, d))
-            DX = np.where(closer, gx - cx, DX); DY = np.where(closer, gy - cy, DY)
-            ID = np.where(closer, ii * 73856093 + jj * 19349663, ID)
-            F1 = np.where(closer, d, F1)
+    use_lut = False
+    if X.size > 0:
+        imin, imax = int(i0.min()) - 1, int(i0.max()) + 1
+        jmin, jmax = int(j0.min()) - 1, int(j0.max()) + 1
+        ni, nj = imax - imin + 1, jmax - jmin + 1
+        use_lut = ni * nj * 4 < X.size * 9
+    if use_lut:
+        ii_g = np.arange(imin, imax + 1, dtype=np.int64)[None, :]
+        jj_g = np.arange(jmin, jmax + 1, dtype=np.int64)[:, None]
+        CX = ii_g + 0.5 + jit * (hash2(ii_g, jj_g, seed) - 0.5)
+        CY = jj_g + 0.5 + jit * (hash2(ii_g, jj_g, seed + 1) - 0.5)
+        CID = ii_g * 73856093 + jj_g * 19349663
+        bi = i0 - imin; bj = j0 - jmin
+        for di in (-1, 0, 1):
+            ii_idx = bi + di
+            for dj in (-1, 0, 1):
+                jj_idx = bj + dj
+                ddx = gx - CX[jj_idx, ii_idx]
+                ddy = gy - CY[jj_idx, ii_idx]
+                d = np.hypot(ddx, ddy)
+                closer = d < F1
+                np.minimum(F2, d, out=F2)
+                np.copyto(F2, F1, where=closer)
+                np.copyto(DX, ddx, where=closer)
+                np.copyto(DY, ddy, where=closer)
+                np.copyto(ID, CID[jj_idx, ii_idx], where=closer)
+                np.copyto(F1, d, where=closer)
+    else:
+        for di in (-1, 0, 1):
+            ii = i0 + di
+            for dj in (-1, 0, 1):
+                jj = j0 + dj
+                ddx = gx - (ii + 0.5 + jit * (hash2(ii, jj, seed) - 0.5))
+                ddy = gy - (jj + 0.5 + jit * (hash2(ii, jj, seed + 1) - 0.5))
+                d = np.hypot(ddx, ddy)
+                closer = d < F1
+                np.minimum(F2, d, out=F2)
+                np.copyto(F2, F1, where=closer)
+                np.copyto(DX, ddx, where=closer)
+                np.copyto(DY, ddy, where=closer)
+                np.copyto(ID, ii * 73856093 + jj * 19349663, where=closer)
+                np.copyto(F1, d, where=closer)
     return F1 * cell, F2 * cell, DX * cell, DY * cell, ID
 
 def _hid(ID, seed):

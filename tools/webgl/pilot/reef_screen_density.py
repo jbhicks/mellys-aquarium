@@ -25,10 +25,15 @@ Usage:
 """
 import argparse
 import json
+import os
 import sys
 
-ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
-        "--enable-unsafe-swiftshader"]
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+
+ARGS = chromium_args()
 
 VIEW = r"""
 ([pos, look, w, h]) => {
@@ -198,18 +203,26 @@ def main():
                          "on success; on ANY failure (server down, browser error) prints one "
                          "server_down_or_error line and exits 0, so the stage can never redden "
                          "the suite.")
+    add_gpu_arg(ap)
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     w, h = [int(x) for x in a.size.split(",")]
     vp = [float(x) for x in a.view.split(",")]
+    launch_args = chromium_args(gpu=a.gpu)
     try:
+        # Fast-fail when the studio server is down instead of hanging inside
+        # Playwright/Chromium launch for the whole 300 s check_all stage budget.
+        import urllib.request
+        with urllib.request.urlopen(a.url, timeout=3) as resp:
+            if resp.status >= 400:
+                raise RuntimeError("HTTP %d from %s" % (resp.status, a.url))
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             try:
-                b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+                b = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=launch_args)
             except Exception:
-                b = pw.chromium.launch(headless=True, args=ARGS)
+                b = pw.chromium.launch(headless=True, args=launch_args)
             pg = b.new_page(viewport={"width": w, "height": h})
             pg.goto(a.url, wait_until="load", timeout=120000)
             pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180000)

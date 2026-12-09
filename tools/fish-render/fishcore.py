@@ -93,15 +93,58 @@ def polyline_dist(X, Y, pts):
     return best
 
 def hash2(i, j, seed=0):
-    h = (i * 374761393 + j * 668265263 + seed * 982451653) & 0xFFFFFFFF
-    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+    if not (isinstance(i, np.ndarray) or isinstance(j, np.ndarray)):
+        h = (i * 374761393 + j * 668265263 + seed * 982451653) & 0xFFFFFFFF
+        h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+        return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+    # Bit-exact uint32 modular arithmetic (Z/2^32Z) avoids 64-bit temp arrays.
+    with np.errstate(over='ignore'):
+        h = np.asarray(i, dtype=np.uint32) * np.uint32(374761393) + np.asarray(j, dtype=np.uint32) * np.uint32(668265263)
+        h += np.uint32((seed * 982451653) & 0xFFFFFFFF)
+        h ^= (h >> np.uint32(13))
+        h *= np.uint32(1274126177)
+        h ^= (h >> np.uint32(16))
+        h &= np.uint32(0xFFFF)
+    return h / 65535.0
 
 def value_noise(X, Y, freq, seed=0):
+    # Bit-exact fast path for separable 2D grids (e.g. Elem.X/Elem.Y meshgrids):
+    # evaluate hash2 only on the unique lattice cells and interpolate along X then Y.
+    if (isinstance(X, np.ndarray) and isinstance(Y, np.ndarray)
+            and X.ndim == 2 and Y.ndim == 2 and X.shape == Y.shape and X.size > 0
+            and np.array_equal(X[0], X[-1]) and np.array_equal(Y[:, 0], Y[:, -1])
+            and np.all(X == X[:1]) and np.all(Y == Y[:, :1])):
+        x1 = X[0] * freq; y1 = Y[:, 0] * freq
+        i1 = np.floor(x1).astype(np.int64); j1 = np.floor(y1).astype(np.int64)
+        fx = x1 - i1; fy = y1 - j1
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy)
+        i0, i1m = int(i1.min()), int(i1.max())
+        j0, j1m = int(j1.min()), int(j1.max())
+        ni = i1m - i0 + 2; nj = j1m - j0 + 2
+        if ni * nj * 2 < X.size:
+            ii = np.arange(i0, i1m + 2, dtype=np.int64)[None, :]
+            jj = np.arange(j0, j1m + 2, dtype=np.int64)[:, None]
+            G = hash2(ii, jj, seed)
+            di = i1 - i0; dj = j1 - j0
+            R = G[:, di] * (1 - fx) + G[:, di + 1] * fx
+            fy_col = fy[:, None]
+            return R[dj] * (1 - fy_col) + R[dj + 1] * fy_col
     x = X * freq; y = Y * freq
     i = np.floor(x).astype(np.int64); j = np.floor(y).astype(np.int64)
     fx = x - i; fy = y - j
     fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy)
+    if isinstance(i, np.ndarray) and i.size > 0:
+        i0, i1m = int(i.min()), int(i.max())
+        j0, j1m = int(j.min()), int(j.max())
+        ni = i1m - i0 + 2; nj = j1m - j0 + 2
+        if ni * nj * 4 < i.size:
+            ii = np.arange(i0, i1m + 2, dtype=np.int64)[None, :]
+            jj = np.arange(j0, j1m + 2, dtype=np.int64)[:, None]
+            G = hash2(ii, jj, seed)
+            di = i - i0; dj = j - j0
+            a = G[dj, di]; b = G[dj, di + 1]
+            c = G[dj + 1, di]; d = G[dj + 1, di + 1]
+            return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
     a = hash2(i, j, seed); b = hash2(i + 1, j, seed)
     c = hash2(i, j + 1, seed); d = hash2(i + 1, j + 1, seed)
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy

@@ -53,6 +53,7 @@ Exit 0 iff the baseline laws hold: no repeated silhouettes, and cover/gap/sand-l
 coverage within the recorded baseline (a gap may improve; it may not regress).
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
 import os
 import sys
@@ -82,6 +83,14 @@ GRID = 64
 SCENE = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'images', 'scenery'))
 
 
+def _max_false_run(arr):
+    """Widest contiguous run of False values in a 1D boolean array."""
+    if len(arr) == 0:
+        return 0
+    edges = np.flatnonzero(np.concatenate(([True], np.asarray(arr, dtype=bool), [True])))
+    return int((np.diff(edges) - 1).max())
+
+
 def sand_top():
     """First opaque row of the shipped sand per column (screen rows), or None.
 
@@ -96,12 +105,8 @@ def sand_top():
         return None
     y0 = json.load(open(man))['layers']['sand_floor']['y']
     a = np.asarray(Image.open(path).convert('RGBA'))[..., 3] > 128
-    top = np.full(a.shape[1], -1, np.int32)
-    for c in range(a.shape[1]):
-        rows = np.nonzero(a[:, c])[0]
-        if len(rows):
-            top[c] = y0 + rows[0]
-    return top
+    has = a.any(axis=0)
+    return np.where(has, y0 + np.argmax(a, axis=0), -1).astype(np.int32)
 
 
 def sand_line_cover(lay, top, window=24):
@@ -110,30 +115,24 @@ def sand_line_cover(lay, top, window=24):
         return None, None
     A = lay.A.reshape(lay.h, lay.ss, lay.w, lay.ss).mean(axis=(1, 3))   # output res
     h, w = A.shape
+    solid = A > 0.5
     covered = np.zeros(w, bool)
-    for c in range(w):
-        t = top[c] if c < len(top) else -1
-        if t < 0:
-            continue
-        r1 = min(h, t - lay.oy)                 # band row of the sand edge
-        r0 = max(0, r1 - window)
-        if r1 > r0:
-            covered[c] = bool((A[r0:r1, c] > 0.5).any())
-    span = np.nonzero(A.max(axis=0) > 0.5)[0]
+    n_top = min(w, len(top))
+    if n_top > 0:
+        t = top[:n_top]
+        r1 = np.minimum(h, t - lay.oy)          # band row of the sand edge
+        r0 = np.maximum(0, r1 - window)
+        valid = (t >= 0) & (r1 > r0)
+        if valid.any():
+            cs = np.vstack([np.zeros((1, w), np.int32), np.cumsum(solid, axis=0, dtype=np.int32)])
+            idx = np.nonzero(valid)[0]
+            covered[idx] = cs[r1[idx], idx] > cs[r0[idx], idx]
+    span = np.nonzero(solid.any(axis=0))[0]
     if not len(span):
         return None, None
     seg = covered[span.min():span.max() + 1]
     frac = float(seg.mean())
-    runs, run = [], 0
-    for v in seg:
-        if v:
-            if run:
-                runs.append(run); run = 0
-        else:
-            run += 1
-    if run:
-        runs.append(run)
-    return round(frac, 4), float(max(runs) if runs else 0)
+    return round(frac, 4), float(_max_false_run(seg))
 
 
 MIN_CLUMP_H = 40   # props below this (sponges, urchins) live in gaps by design
@@ -251,30 +250,22 @@ def measure(lay, top=None):
     span = np.nonzero(cols)[0]
     cover = float(cols[span.min():span.max() + 1].mean()) if len(span) else 0.0
     cols = cols[span.min():span.max() + 1] if len(span) else cols
-    runs, run = [], 0
-    for c in cols:
-        if c:
-            if run:
-                runs.append(run); run = 0
-        else:
-            run += 1
-    if run:
-        runs.append(run)
     # column runs are in layer px; convert to output px
-    max_gap = (max(runs) / lay.ss) if runs else 0.0
+    max_gap = _max_false_run(cols) / lay.ss
     shapes = [silhouette(it['mask']) for it in lay.items]
     shapes = [s for s in shapes if s is not None]
     repeats, suspect, worst = 0, 0, 0.0
-    for i in range(len(shapes)):
-        for j in range(i + 1, len(shapes)):
-            inter = np.logical_and(shapes[i], shapes[j]).sum()
-            union = np.logical_or(shapes[i], shapes[j]).sum()
-            iou = inter / union if union else 0.0
-            worst = max(worst, iou)
-            if iou >= CLONE_IOU:
-                repeats += 1
-            elif iou >= SUSPECT_IOU:
-                suspect += 1
+    if len(shapes) >= 2:
+        S = np.stack(shapes).reshape(len(shapes), -1).astype(np.float64)
+        inter = S @ S.T
+        areas = S.sum(axis=1)
+        union = areas[:, None] + areas[None, :] - inter
+        iu = np.triu_indices(len(shapes), 1)
+        u = union[iu]
+        ious = np.where(u > 0, inter[iu] / np.where(u > 0, u, 1.0), 0.0)
+        worst = float(ious.max())
+        repeats = int((ious >= CLONE_IOU).sum())
+        suspect = int(((ious >= SUSPECT_IOU) & (ious < CLONE_IOU)).sum())
     scover, sgap = sand_line_cover(lay, top)
     near = neighbour_overlap(lay)
     return dict(cover_frac=round(cover, 4), max_gap_px=round(max_gap, 1),
@@ -1036,6 +1027,15 @@ def selftest():
 
 
 
+def _measure_band_worker(args):
+    """Top-level worker for Windows-spawn ProcessPoolExecutor."""
+    name, top, reef_lobe = args
+    if reef_lobe is not None and os.environ.get('REEF_LOBE') != reef_lobe:
+        os.environ['REEF_LOBE'] = reef_lobe
+    fn = dict(BANDS)[name]
+    return name, measure(fn(), top)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write-baseline', action='store_true')
@@ -1047,6 +1047,8 @@ def main():
                     help='negative control: exit 0 only if ALL of these laws FAIL (e.g. C1,C2)')
     ap.add_argument('--selftest', action='store_true',
                     help='run the synthetic composed/collage fixtures through the candidate path')
+    ap.add_argument('-j', '--jobs', type=int, default=len(BANDS),
+                    help='parallel worker processes across the 4 reef bands (1 = serial)')
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -1056,9 +1058,20 @@ def main():
     top = sand_top()
     if top is None:
         print('WARN: no shipped sand_floor/manifest - sand-line coverage skipped')
-    for name, fn in BANDS:
-        got[name] = measure(fn(), top)
-        m = got[name]
+    jobs = max(1, min(a.jobs, len(BANDS)))
+    results = None
+    if jobs > 1:
+        reef_lobe = os.environ.get('REEF_LOBE', '0')
+        tasks = [(name, top, reef_lobe) for name, _ in BANDS]
+        try:
+            with ProcessPoolExecutor(max_workers=jobs) as ex:
+                results = list(ex.map(_measure_band_worker, tasks))
+        except (OSError, PermissionError, RuntimeError):
+            results = None
+    if results is None:
+        results = [(name, measure(fn(), top)) for name, fn in BANDS]
+    for name, m in results:
+        got[name] = m
         print('%-9s cover %.3f  max gap %5.1f px  sand-line %s  worst bare run %s  elements %2d'
               '  clones %d  suspect %d  worst IoU %.2f  seams %d  near-miss %d  isolated %d'
               % (name, m['cover_frac'], m['max_gap_px'],

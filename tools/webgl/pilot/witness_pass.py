@@ -29,12 +29,13 @@ import hashlib
 import os
 import sys
 
-from playwright.sync_api import sync_playwright
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+
 SHOTS = os.path.abspath(os.path.join(HERE, "..", "shots"))
-ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
-        "--enable-unsafe-swiftshader"]
+ARGS = chromium_args()
 
 # Named views. Each is chosen for a fault class, not for beauty: the comment says which.
 VIEWS = [
@@ -169,16 +170,19 @@ async (url) => {
 """
 
 
-def capture(url, tag, size, replay=None):
+def capture(url, tag, size, replay=None, gpu=False):
     """Shoot the six views. replay=None means "whatever tank this session swam"; a layout list means "put THAT
     tank back and shoot it", which is the only way a witness frame can be checked by a second pair of eyes."""
+    from playwright.sync_api import sync_playwright
+
     os.makedirs(SHOTS, exist_ok=True)
     out = []
+    launch_args = chromium_args(gpu=gpu)
     with sync_playwright() as pw:
         try:
-            browser = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=ARGS)
+            browser = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=launch_args)
         except Exception:
-            browser = pw.chromium.launch(headless=True, args=ARGS)
+            browser = pw.chromium.launch(headless=True, args=launch_args)
         pg = browser.new_page(viewport={"width": size[0], "height": size[1]})
         pg.goto(url, wait_until="load", timeout=120_000)
         pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180_000)
@@ -229,12 +233,13 @@ def main():
                     help="re-apply a recorded fleet layout (from shots/WIT-*-layout.json) before shooting, so the "
                          "frames are the same tank as the ones already cited. Refuses, and changes no file, if this "
                          "session's roster differs from the recorded one.")
+    add_gpu_arg(ap)
     a = ap.parse_args()
     w, h = [int(x) for x in a.size.split(",")]
     replay = None
     if a.replay:
         replay = json.load(open(a.replay, encoding="utf8"))
-    rows = capture(a.url, a.tag, (w, h), replay=replay)
+    rows = capture(a.url, a.tag, (w, h), replay=replay, gpu=a.gpu)
     rep = getattr(capture, "replay_report", {})
     if not rows:
         print("REPLAY REFUSED: this session's fleet is not the recorded one, so the frames would be a lie. "

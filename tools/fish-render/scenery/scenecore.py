@@ -40,18 +40,44 @@ def worley(X, Y, cell, seed=0, jit=0.9):
     """F1, F2 distances (in units of X/Y) and cell random value."""
     gx = X / cell; gy = Y / cell
     i0 = np.floor(gx).astype(np.int64); j0 = np.floor(gy).astype(np.int64)
-    F1 = np.full(X.shape, 9.0, np.float32); F2 = np.full(X.shape, 9.0, np.float32)
-    rid = np.zeros(X.shape, np.float32)
-    for di in (-1, 0, 1):
-        for dj in (-1, 0, 1):
-            ii, jj = i0 + di, j0 + dj
-            cx = ii + 0.5 + jit * (hash2(ii, jj, seed) - 0.5)
-            cy = jj + 0.5 + jit * (hash2(ii, jj, seed + 1) - 0.5)
-            d = np.hypot(gx - cx, gy - cy)
-            closer = d < F1
-            F2 = np.where(closer, F1, np.minimum(F2, d))
-            rid = np.where(closer, hash2(ii, jj, seed + 2), rid)
-            F1 = np.where(closer, d, F1)
+    F1 = np.full(X.shape, 9.0, np.float64); F2 = np.full(X.shape, 9.0, np.float64)
+    rid = np.zeros(X.shape, np.float64)
+    use_lut = False
+    if X.size > 0:
+        imin, imax = int(i0.min()) - 1, int(i0.max()) + 1
+        jmin, jmax = int(j0.min()) - 1, int(j0.max()) + 1
+        ni, nj = imax - imin + 1, jmax - jmin + 1
+        use_lut = ni * nj * 4 < X.size * 9
+    if use_lut:
+        ii_g = np.arange(imin, imax + 1, dtype=np.int64)[None, :]
+        jj_g = np.arange(jmin, jmax + 1, dtype=np.int64)[:, None]
+        CX = ii_g + 0.5 + jit * (hash2(ii_g, jj_g, seed) - 0.5)
+        CY = jj_g + 0.5 + jit * (hash2(ii_g, jj_g, seed + 1) - 0.5)
+        CR = hash2(ii_g, jj_g, seed + 2)
+        bi = i0 - imin; bj = j0 - jmin
+        for di in (-1, 0, 1):
+            ii_idx = bi + di
+            for dj in (-1, 0, 1):
+                jj_idx = bj + dj
+                d = np.hypot(gx - CX[jj_idx, ii_idx], gy - CY[jj_idx, ii_idx])
+                closer = d < F1
+                np.minimum(F2, d, out=F2)
+                np.copyto(F2, F1, where=closer)
+                np.copyto(rid, CR[jj_idx, ii_idx], where=closer)
+                np.copyto(F1, d, where=closer)
+    else:
+        for di in (-1, 0, 1):
+            ii = i0 + di
+            for dj in (-1, 0, 1):
+                jj = j0 + dj
+                cx = ii + 0.5 + jit * (hash2(ii, jj, seed) - 0.5)
+                cy = jj + 0.5 + jit * (hash2(ii, jj, seed + 1) - 0.5)
+                d = np.hypot(gx - cx, gy - cy)
+                closer = d < F1
+                np.minimum(F2, d, out=F2)
+                np.copyto(F2, F1, where=closer)
+                np.copyto(rid, hash2(ii, jj, seed + 2), where=closer)
+                np.copyto(F1, d, where=closer)
     return F1 * cell, F2 * cell, rid
 
 def warp(X, Y, amt, freq, seed=0):

@@ -28,6 +28,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+REEF = os.path.join(ROOT, "tools", "webgl", "reef.js")
 MAIN = os.path.join(ROOT, "tools", "webgl", "main.js")
 # Measured V-66 fixed rebuild (not the half-size 244d047f… bake). Same pin as
 # pilot/fixtures/reef09_mid_fan_v{1,3}.txt and media/reef09 recovery.
@@ -54,10 +55,20 @@ REQUIRED_CUTOUT_XZ = {
 NEAR_KEEP_XZ = (3.0, 26.0)
 
 
+def _load_reef_source() -> str:
+    """Read FAN_FAR_CARD_URL + CORAL_SCANS from reef.js (fallback main.js)."""
+    for path in (REEF, MAIN):
+        if os.path.isfile(path):
+            text = open(path, encoding="utf-8").read()
+            if "FAN_FAR_CARD_URL" in text:
+                return text
+    raise SystemExit("FAN_FAR_CARD_URL assignment missing from reef.js / main.js")
+
+
 def read_url(main_src: str) -> str:
     m = URL_RE.search(main_src)
     if not m:
-        raise SystemExit("FAN_FAR_CARD_URL assignment missing from main.js")
+        raise SystemExit("FAN_FAR_CARD_URL assignment missing from reef.js / main.js")
     return m.group(1)
 
 
@@ -99,7 +110,7 @@ def cutout_xz(main_src: str) -> set[tuple[float, float]]:
         re.S,
     )
     if not block_m:
-        raise SystemExit("fan_med places block not found in main.js")
+        raise SystemExit("fan_med places block not found in reef.js / main.js")
     block = block_m.group(1)
     out: set[tuple[float, float]] = set()
     for m in CUTOUT_XZ_RE.finditer(block):
@@ -212,7 +223,7 @@ def emit(report: dict, want_json: bool) -> int:
 
 def selftest() -> int:
     """Real tip PASS; /tmp URL and missing cutout places must FAIL."""
-    src = open(MAIN, encoding="utf-8").read()
+    src = _load_reef_source()
     live = evaluate(src)
     if not live["ok"]:
         print("SELFTEST FAIL: real tip does not PASS")
@@ -270,7 +281,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.selftest:
         return selftest()
-    src = open(MAIN, encoding="utf-8").read()
+    src = _load_reef_source()
     return emit(evaluate(src), args.json)
 
 

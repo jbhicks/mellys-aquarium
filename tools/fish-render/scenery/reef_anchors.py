@@ -262,15 +262,33 @@ def derive(A, top, legacy):
         cleaner.append(dict(x=x, y=float(y)))
 
     for a in legacy['hide']:
+        def _hide_at(col):
+            if not (0 <= col < W) or not valid[col]:
+                return None
+            yy = int(surf[col]) + 6
+            while yy < H - 1 and A[yy, col] < 0.5:
+                yy += 2
+            if int((A[yy:, col] > 0.5).sum()) >= 50:
+                return (float(col), float(yy))
+            return None
+
         sx, s = nearest_column(a['x'])
-        if s is None:
-            continue
-        y = s + 6
-        while y < H - 1 and A[y, sx] < 0.5:
-            y += 2
-        # hide only counts if there is enough opaque reef below the point
-        if (A[y:, sx] > 0.5).sum() >= 50:
-            hide.append(dict(x=float(sx), y=float(y)))
+        chosen = _hide_at(sx) if s is not None else None
+        if chosen is None:
+            # Anchor column no longer has >= 50 px of real coral below it (e.g. open sand
+            # removed from mid_reef): snap to the nearest qualifying coral column spaced
+            # apart from existing hide spots so fish hide behind real coral heads.
+            x0 = int(np.clip(round(a['x']), 0, W - 1))
+            for d in range(1, W):
+                for col in (x0 - d, x0 + d):
+                    cand = _hide_at(col)
+                    if cand and all(abs(cand[0] - h['x']) >= 120.0 for h in hide):
+                        chosen = cand
+                        break
+                if chosen is not None:
+                    break
+        if chosen is not None:
+            hide.append(dict(x=chosen[0], y=chosen[1]))
 
     for a in legacy['zones']:
         sx, s = nearest_column(a['x'])

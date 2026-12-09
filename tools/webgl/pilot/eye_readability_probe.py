@@ -84,6 +84,8 @@ fix, 2026-12-03: a catalog run used to clobber the tracked fleet snapshot with t
 schema); only --fleet writes pilot/eye_readability_probe.json. --json overrides either default.
 """
 import argparse
+import concurrent.futures
+import functools
 import glob
 import json
 import os
@@ -99,7 +101,7 @@ import panel_font  # one legible font resolver; raises instead of drawing unread
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy import ndimage
+from scipy import fft as sp_fft, ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -227,11 +229,15 @@ RING_THR_CEIL = 215.0  # FISH-ART-10-E2g (briefs/brief-eye-e2g.md, 2026-11-29;
 # Therefore the law is domain-bounded instead of re-tuned: a head brighter than
 # SUNLIT_HEAD_MAX leaves the *contrast-ratio* domain - the ring/head bar has
 # never been demonstrated there (E1 posture). AMENDED 2026-12-08 (VERIFY-75
-# option B): those heads are no longer left unjudged. They clear by a tank-scale
-# look plus pupil contrast (disc/head bounded by the cleared PASS anchors
-# below); the ratio FAIL path does not apply. EYE_OUT_OF_RANGE still records the
-# six species in the band so a move into or out of it is a gate FAIL until
-# re-verified - brightening art cannot silently silence the gate.
+# option B): those heads are no longer left unjudged; V-75 B cleared them by
+# pupil contrast. AMENDED 2026-12-09 (VERIFY-76 option A, APPROVALS row 93):
+# ring shape (arc >= ARC_MIN) is now the deciding rule for every fish, sunlit
+# heads included; brightness mean (ring_over_head) and pupil contrast
+# (disc_over_head) stay on the report as advisory numbers and never fail (or
+# rescue) a fish. The V-75 B ratio domain (SUNLIT_HEAD_MAX / EYE_OUT_OF_RANGE)
+# and the 3-row human-verified in-domain baseline (EYE_GATE_BASELINE) remain
+# untouched; sunlit species with no ring shape sit in EYE_OUT_OF_RANGE_BASELINE
+# with the same HEALED / NEW FAULT / DRIFT honesty teeth.
 SUNLIT_HEAD_MAX = 120.8   # brightest human-cleared PASS head (green_chromis)
 EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
     'convict_tang': 142.5,
@@ -241,11 +247,20 @@ EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
     'parrotfish': 136.2,
     'yellow_tang': 150.7,
 }
-# V-75 B clearance (gating on out-of-range heads): cleared PASS anchors bound
-# pupil contrast at disc/head 0.17..0.63 (achilles 0.30, blue_tang 0.41,
-# saddle 0.63, flame 0.52, raccoon 0.17, queen 0.55, chromis 0.45). A pupil
-# darker than 0.63x head, or a bright annulus (arc >= ARC_MIN), clears; a
-# pupil paler than every cleared PASS eye fails as art review.
+# V-76 A (signed 2026-12-09, APPROVALS row 93): ring shape (arc >= ARC_MIN)
+# decides for every fish; brightness mean is reported only and never fails a
+# fish. Held sunlit defects (arc < ARC_MIN) live in EYE_OUT_OF_RANGE_BASELINE
+# so the 3-row human-verified in-domain EYE_GATE_BASELINE stays distinct while
+# sunlit defects carry identical honesty teeth (HEALED / NEW FAULT / DRIFT).
+RING_SHAPE_RULE = 'V-76-A'
+BRIGHTNESS_REPORT_ONLY = True
+EYE_OUT_OF_RANGE_BASELINE = {
+    'ornate_butterfly': 'ring edge',
+    'parrotfish': 'ring edge',
+    'yellow_tang': 'ring edge',
+}
+# V-75 B pupil-contrast reference (kept as advisory/diagnostic under V-76 A;
+# cleared PASS anchors bound disc/head at 0.17..0.63). Reported, never gates.
 PUPIL_PASS_RATIO_MAX = 0.63
 # VERIFY-50 (2026-12-03): species whose published eye measure comes back NO_LEGAL_SPOT - under the
 # shipped strict halo bound no measurement spot keeps its whole periocular halo on the fish, so the
@@ -326,11 +341,17 @@ def load_fleet(path=None, quiet=True):
     law = d.get("law") or {}
     drift = []
     for key, want in (('ring_bg_max', RING_BG_MAX), ('ring_bg_loose_ref', RING_BG_LOOSE_REF),
-                      ('upscale', UP), ('alpha_floor', ALPHA)):
+                      ('arc_min', ARC_MIN), ('upscale', UP), ('alpha_floor', ALPHA)):
         if key not in law:
             drift.append("%s absent (code says %s)" % (key, want))
         elif abs(float(law[key]) - float(want)) > 1e-9:
             drift.append("%s: snapshot %.3f vs code %.3f" % (key, law[key], want))
+    if law.get('ring_shape_rule') != RING_SHAPE_RULE:
+        drift.append("ring_shape_rule: snapshot %r vs code %r"
+                     % (law.get('ring_shape_rule'), RING_SHAPE_RULE))
+    if law.get('brightness_report_only') is not BRIGHTNESS_REPORT_ONLY:
+        drift.append("brightness_report_only: snapshot %r vs code %r"
+                     % (law.get('brightness_report_only'), BRIGHTNESS_REPORT_ONLY))
     if drift:
         raise SystemExit("%s was measured under a different law than the instrument reporting it "
                          "(%s) - re-run: %s --fleet"
@@ -347,11 +368,11 @@ def lum(rgb):
 
 
 def pupil_contrast_clearance(disc):
-    """V-75 B: on a sunlit (out-of-ratio-domain) head, clear by pupil contrast.
+    """V-75 B advisory helper (kept as diagnostic under V-76 A).
 
-    Returns (cleared, pupil_ratio, note). A missing disc cannot clear.
-    Cleared when a bright annulus is present (arc >= ARC_MIN) OR the pupil is
-    at most PUPIL_PASS_RATIO_MAX of head mean (the palest cleared PASS anchor).
+    Returns (cleared, pupil_ratio, note). Under V-76 A this no longer gates
+    verdicts; it stays reported beside ring shape so pupil contrast remains
+    visible on every sunlit record.
     """
     if not disc:
         return False, None, 'no disc to score pupil contrast'
@@ -368,24 +389,54 @@ def pupil_contrast_clearance(disc):
                        % (dr, PUPIL_PASS_RATIO_MAX))
 
 
+def ring_shape_clearance(disc):
+    """V-76 A (APPROVALS row 93): ring shape (arc >= ARC_MIN) decides on a
+    sunlit (out-of-ratio-domain) head; brightness mean (ring_over_head) and
+    pupil contrast (disc_over_head) are reported only and never fail or rescue
+    a fish.
+
+    Returns (cleared, arc, note). A missing disc cannot clear.
+    """
+    if not disc:
+        return False, None, 'no disc to score ring shape'
+    arc = float(disc.get('arc', 0.0))
+    roh = float(disc.get('ring_over_head', 0.0))
+    dr = float(disc.get('disc_over_head', 1.0))
+    if arc >= ARC_MIN:
+        return True, arc, ('ring shape clears (arc %.2f >= %.2f; brightness %.2fx '
+                           'and pupil %.2fx report-only)'
+                           % (arc, ARC_MIN, roh, dr))
+    return False, arc, ('ring shape absent (arc %.2f < %.2f; brightness %.2fx '
+                        'and pupil %.2fx report-only)'
+                        % (arc, ARC_MIN, roh, dr))
+
+
+def _boxsum1(arr, rad):
+    """Un-normalized box sum over the (2*rad+1)^2 window (constant 0 border)."""
+    k = 2 * rad + 1
+    return ndimage.uniform_filter(arr, k, mode='constant') * k * k
+
+
 def boxsums(mask, vals, rad):
     """Un-normalized box sums over the (2*rad+1)^2 window (constant 0 border)."""
-    k = 2 * rad + 1
-    cnt = ndimage.uniform_filter(mask.astype(float), k, mode='constant') * k * k
-    tot = ndimage.uniform_filter(vals * mask, k, mode='constant') * k * k
+    cnt = _boxsum1(mask.astype(float), rad)
+    tot = _boxsum1(vals * mask, rad)
     return cnt, tot
 
 
 def disc_score(L, M, r):
     """Core mean, annulus mean, annulus content fraction per disc candidate."""
-    nc, sc = boxsums(M, L, r)
+    M_f = M.astype(float)
+    LM = L * M
+    nc = _boxsum1(M_f, r)
+    sc = _boxsum1(LM, r)
     with np.errstate(invalid='ignore', divide='ignore'):
         core = sc / nc
     core[nc < 0.5 * (2 * r + 1) ** 2] = np.nan          # disc off the silhouette
     ri = 2 * r
-    n2, s2 = boxsums(M, L, ri)
-    n1, s1 = boxsums(M, L, r)
-    nann, sann = n2 - n1, s2 - s1
+    n2 = _boxsum1(M_f, ri)
+    s2 = _boxsum1(LM, ri)
+    nann, sann = n2 - nc, s2 - sc
     area = (2 * ri + 1) ** 2 - (2 * r + 1) ** 2
     with np.errstate(invalid='ignore', divide='ignore'):
         ring = sann / nann
@@ -393,30 +444,53 @@ def disc_score(L, M, r):
     return core, ring, nann / area
 
 
+@functools.lru_cache(maxsize=64)
+def _cheb_annulus_mask(r):
+    s = 4 * r + 1
+    m = np.ones((s, s), dtype=bool)
+    m[r:3 * r + 1, r:3 * r + 1] = False
+    m.setflags(write=False)
+    return m
+
+
 def arc_fraction(L, M, cy, cx, r, thr):
     """Fraction of on-silhouette annulus px at/above the ring-law threshold."""
-    y0, y1 = max(0, cy - 2 * r), min(L.shape[0], cy + 2 * r + 1)
-    x0, x1 = max(0, cx - 2 * r), min(L.shape[1], cx + 2 * r + 1)
-    yy, xx = np.mgrid[y0:y1, x0:x1]
-    cheb = np.maximum(np.abs(yy - cy), np.abs(xx - cx))
-    ann = (cheb > r) & (cheb <= 2 * r) & M[y0:y1, x0:x1]
-    if ann.sum() == 0:
+    r2 = 2 * r
+    y0, y1 = max(0, cy - r2), min(L.shape[0], cy + r2 + 1)
+    x0, x1 = max(0, cx - r2), min(L.shape[1], cx + r2 + 1)
+    km = _cheb_annulus_mask(r)[y0 - (cy - r2):y1 - (cy - r2),
+                               x0 - (cx - r2):x1 - (cx - r2)]
+    ann = km & M[y0:y1, x0:x1]
+    cnt = int(np.count_nonzero(ann))
+    if cnt == 0:
         return 0.0
-    return float((L[y0:y1, x0:x1][ann] >= thr).mean())
+    return float(np.count_nonzero(ann & (L[y0:y1, x0:x1] >= thr))) / cnt
 
 
 def clusters_in_band(dark, band, run_w):
     """Column clusters of `dark` (luma law already applied) inside rows `band`."""
     cols = dark[band[0]:band[1] + 1].any(axis=0)
-    out, start = [], -1
-    for x in range(len(cols) + 1):
-        if x < len(cols) and cols[x]:
-            if start < 0:
-                start = x
-        elif start >= 0:
-            out.append((start, x - 1, x - start))
-            start = -1
-    return out
+    if not cols.any():
+        return []
+    padded = np.empty(len(cols) + 2, dtype=np.int8)
+    padded[0] = 0
+    padded[-1] = 0
+    padded[1:-1] = cols
+    diff = np.diff(padded)
+    starts = np.flatnonzero(diff == 1)
+    ends = np.flatnonzero(diff == -1) - 1
+    return [(int(a), int(b), int(b - a + 1)) for a, b in zip(starts, ends)]
+
+
+@functools.lru_cache(maxsize=64)
+def _ring_fill_kernel(r):
+    inner = max(2, int(round(r * 0.55)))
+    rad = r + inner
+    yy, xx = np.mgrid[-rad:rad + 1, -rad:rad + 1]
+    d2 = yy * yy + xx * xx
+    kern = ((d2 >= (r + 1) ** 2) & (d2 <= rad ** 2)).astype(float)
+    kern.setflags(write=False)
+    return kern, float(kern.sum()), rad
 
 
 def ring_fill_map(M, r):
@@ -426,27 +500,37 @@ def ring_fill_map(M, r):
     (r + 1)^2 <= d^2 <= (r + inner)^2 with inner = max(2, round(0.55 * r)).
     bg_in_ring = 1.0 - ring_fill_map(M, r).
     """
-    inner = max(2, int(round(r * 0.55)))
-    rad = r + inner
-    yy, xx = np.mgrid[-rad:rad + 1, -rad:rad + 1]
-    d2 = yy * yy + xx * xx
-    kern = ((d2 >= (r + 1) ** 2) & (d2 <= rad ** 2)).astype(float)
-    area = float(kern.sum())
+    kern, area, rad = _ring_fill_kernel(r)
     if area <= 0.0:
         return np.zeros(M.shape, dtype=float)
-    return ndimage.convolve(M.astype(float), kern, mode='constant', cval=0.0) / area
+    M_f = M.astype(float)
+    if rad < 8:
+        return ndimage.convolve(M_f, kern, mode='constant', cval=0.0) / area
+    h, w = M_f.shape
+    kh, kw = kern.shape
+    f0 = sp_fft.next_fast_len(h + kh - 1, real=True)
+    f1 = sp_fft.next_fast_len(w + kw - 1, real=True)
+    conv_full = sp_fft.irfft2(
+        sp_fft.rfft2(M_f, s=(f0, f1)) * sp_fft.rfft2(kern, s=(f0, f1)),
+        s=(f0, f1),
+    )
+    conv = conv_full[rad:rad + h, rad:rad + w]
+    if M.dtype == np.bool_ or np.issubdtype(M.dtype, np.integer):
+        # Exact integer count for binary/integer masks; eliminates FFT float
+        # epsilon drift on exact boundary comparisons (e.g. ring_fill >= 1.0).
+        conv = np.rint(conv)
+    return conv / area
 
 
 def _eval_eye_row(L, M, dark, cy, r, Hm):
     """Evaluate the L2 eye-row two-segment law on rows [cy - r .. cy + r]."""
     b0, b1 = max(0, cy - r), min(L.shape[0] - 1, cy + r)
-    row_opaque = int(M[b0:b1 + 1].any(axis=0).sum())     # head-row opaque width
+    Mb = M[b0:b1 + 1]
+    Db = dark[b0:b1 + 1]
+    row_opaque = int(Mb.any(axis=0).sum())               # head-row opaque width
     # bright-gap columns: any px in the band brighter than the gap law
-    bright = np.zeros(L.shape[1], bool)
-    for x in range(L.shape[1]):
-        sel = M[b0:b1 + 1, x] & ~dark[b0:b1 + 1, x]     # bright-on-silhouette px
-        if sel.any():
-            bright[x] = float(L[b0:b1 + 1, x][sel].max()) >= GAP_HEAD_MIN * Hm
+    sel = Mb & ~Db                                       # bright-on-silhouette px
+    bright = (sel & (L[b0:b1 + 1] >= GAP_HEAD_MIN * Hm)).any(axis=0)
     cl = clusters_in_band(dark, (b0, b1), row_opaque)
     segs, gap_cols = [], 0
     merged = []                                          # clusters split by bright cols
@@ -504,6 +588,41 @@ def measure_cell(arr):
     band = np.zeros(L.shape, bool)
     band[int(y0 + EYE_BAND[0] * content_h):int(y0 + EYE_BAND[1] * content_h), :] = True
 
+    M_f = M.astype(float)
+    LM = L * M
+    hi_f = hi.astype(float)
+    r_cache = {}
+
+    def _r_data(r):
+        data = r_cache.get(r)
+        if data is not None:
+            return data
+        nc = _boxsum1(M_f, r)
+        sc = _boxsum1(LM, r)
+        with np.errstate(invalid='ignore', divide='ignore'):
+            core = sc / nc
+        core[nc < 0.5 * (2 * r + 1) ** 2] = np.nan      # disc off the silhouette
+        ri = 2 * r
+        n2 = _boxsum1(M_f, ri)
+        s2 = _boxsum1(LM, ri)
+        nann = n2 - nc
+        sann = s2 - sc
+        area = (2 * ri + 1) ** 2 - (2 * r + 1) ** 2
+        with np.errstate(invalid='ignore', divide='ignore'):
+            ring = sann / nann
+        ring[nann < 0.25 * area] = np.nan               # <25% annulus on fish
+        raw_score = ring - core
+        fill = nc / float((2 * r + 1) ** 2)
+        pre_cand = (band & np.isfinite(raw_score) & (core <= CORE_HEAD_MAX * Hm)
+                    & (fill >= DISC_FILL_MIN))
+        data = {
+            'core': core, 'ring': ring, 'raw_score': raw_score, 'fill': fill,
+            'pre_cand': pre_cand, 'nann': nann, 'ring_fill': None,
+            'arc_ub': None, 'l2_cache': {},
+        }
+        r_cache[r] = data
+        return data
+
     # BUG 3 (disc containment) + VERIFY-44 (halo legality & full-law aim) + VERIFY-50 (strict halo
     # bound): a legal measurement spot must keep >= DISC_FILL_MIN of its disc AND >= RING_FILL_MIN
     # (bg_in_ring <= RING_BG_MAX, the shipped strict bound) of its periocular halo on the fish
@@ -513,32 +632,41 @@ def measure_cell(arr):
     # edge/fin blob. VERIFY-50: the same search also runs once against the retired
     # RING_FILL_LOOSE bound, used ONLY to tell "this rule cannot measure the fish"
     # (NO_LEGAL_SPOT) from "this fish has no eye" (FAIL). Never a second verdict path.
+    radii = [max(3, int(round(rf * content_w))) for rf in EYE_R_FRACS]
+
     def _search(ring_fill_min):
         best = None
-        for rf in EYE_R_FRACS:
-            r = max(3, int(round(rf * content_w)))
-            core, ring, _ = disc_score(L, M, r)
-            ring_fill = ring_fill_map(M, r)
-            raw_score = ring - core
-            n_disc, _ = boxsums(M, L, r)
-            fill = n_disc / float((2 * r + 1) ** 2)
-            cand = (band & np.isfinite(raw_score) & (core <= CORE_HEAD_MAX * Hm)
-                    & (fill >= DISC_FILL_MIN) & (ring_fill >= ring_fill_min))
+        seen_r = set()
+        for idx_r, r in enumerate(radii):
+            if r in seen_r:
+                continue
+            seen_r.add(r)
+            data = _r_data(r)
+            pre_cand = data['pre_cand']
+            if not pre_cand.any():
+                continue
+            ring_fill = data['ring_fill']
+            if ring_fill is None:
+                ring_fill = ring_fill_map(M, r)
+                data['ring_fill'] = ring_fill
+            cand = pre_cand & (ring_fill >= ring_fill_min)
             if not cand.any():
                 continue
-            rank_score = raw_score * ring_fill
+            core = data['core']
+            ring = data['ring']
+            fill = data['fill']
+            rank_score = data['raw_score'] * ring_fill
 
             # Exact vectorized upper bound on arc_fraction(cy, cx, r, thr) since
             # thr >= thr_floor everywhere: any pixel with arc_ub < ARC_MIN cannot
             # satisfy L1.
-            n2_m, _ = boxsums(M, L, 2 * r)
-            n1_m, _ = boxsums(M, L, r)
-            nann = n2_m - n1_m
-            n2_h, _ = boxsums(hi, L, 2 * r)
-            n1_h, _ = boxsums(hi, L, r)
-            nhi = n2_h - n1_h
-            with np.errstate(invalid='ignore', divide='ignore'):
-                arc_ub = np.where(nann > 0, nhi / nann, 0.0)
+            arc_ub = data['arc_ub']
+            if arc_ub is None:
+                nann = data['nann']
+                nhi = _boxsum1(hi_f, 2 * r) - _boxsum1(hi_f, r)
+                with np.errstate(invalid='ignore', divide='ignore'):
+                    arc_ub = np.where(nann > 0, nhi / nann, 0.0)
+                data['arc_ub'] = arc_ub
 
             def _make_rec(cy, cx, arc_val, thr_val, eye_row_val=None, l2_val=False):
                 c = float(core[cy, cx])
@@ -568,7 +696,7 @@ def measure_cell(arr):
                 pts = np.argwhere(l1_poss)
                 vals = rank_score[pts[:, 0], pts[:, 1]]
                 order = np.argsort(-vals)
-                l2_cache = {}
+                l2_cache = data['l2_cache']
                 for idx in order:
                     cy, cx = int(pts[idx, 0]), int(pts[idx, 1])
                     c = float(core[cy, cx])
@@ -617,6 +745,9 @@ def measure_cell(arr):
                 better = False
             if better:
                 best = best_r
+            if (best is not None and best['l1'] and best['l2']
+                    and all(r_next >= best['r'] for r_next in radii[idx_r + 1:])):
+                break
         return best
 
     best = _search(RING_FILL_MIN)
@@ -644,17 +775,17 @@ def measure_cell(arr):
                        near_legal={k: loose[k] for k in ('pos', 'r', 'arc', 'bg_in_ring',
                                                          'disc_luma', 'ring_luma')})
             if Hm > SUNLIT_HEAD_MAX:
-                # V-75 B: leave the ratio domain; without a legal disc there is
-                # no pupil-contrast clearance path (same registry law as the
+                # V-76 A: leave the ratio domain; without a legal disc there is
+                # no ring-shape clearance path (same registry law as the
                 # out-of-range band; no fleet species is in both states today).
                 out['law_domain'] = 'out-of-range'
                 out['in_domain_verdict'] = 'NO_LEGAL_SPOT'
                 out['in_domain_reason'] = out['reason']
-                out['clearance'] = 'pupil-contrast'
+                out['clearance'] = 'ring-shape'
                 out['pupil_contrast'] = None
                 out['verdict'] = 'FAIL'
-                out['reason'] = ('pale pupil: whole-halo rule cannot measure a '
-                                 'pupil for V-75 clearance on sunlit head %.1f '
+                out['reason'] = ('ring edge: whole-halo rule cannot measure a '
+                                 'ring arc for V-76 A clearance on sunlit head %.1f '
                                  '(ratio domain %.1f)'
                                  % (Hm, SUNLIT_HEAD_MAX))
             return out
@@ -698,27 +829,35 @@ def measure_cell(arr):
     # ---- calibration domain (2026-12-01 reformulation, VERIFY-37) -----------
     # Above SUNLIT_HEAD_MAX the ring/head ratio law has never been demonstrated
     # (see that constant's derivation) and its head-mean self-reference cannot
-    # be satisfied by any amount of art. VERIFY-75 option B (2026-12-08): stop
-    # applying the ratio FAIL path here; clear (or convict) by pupil contrast
-    # instead. law_domain stays 'out-of-range' so EYE_OUT_OF_RANGE teeth still
-    # catch an unrecorded move into or out of the band.
+    # be satisfied by any amount of art. VERIFY-76 option A (2026-12-09,
+    # APPROVALS row 93): ring shape (arc >= ARC_MIN) is the deciding rule on
+    # sunlit heads too; brightness mean (ring_over_head) and pupil contrast
+    # (disc_over_head) stay reported as advisory numbers and never fail or
+    # rescue a fish. law_domain stays 'out-of-range' so EYE_OUT_OF_RANGE teeth
+    # still catch an unrecorded move into or out of the V-75 B ratio domain.
     if Hm > SUNLIT_HEAD_MAX:
         out['law_domain'] = 'out-of-range'
         out['in_domain_verdict'] = out['verdict']
         out['in_domain_reason'] = out.get('reason', '')
-        out['clearance'] = 'pupil-contrast'
-        cleared, dr, note = pupil_contrast_clearance(disc)
+        out['clearance'] = 'ring-shape'
+        _, dr, pc_note = pupil_contrast_clearance(disc)
         out['pupil_contrast'] = dr
+        out['pupil_contrast_advisory'] = pc_note
+        cleared, arc, note = ring_shape_clearance(disc)
         out['advisory'] = note
         if cleared:
             out['verdict'] = 'PASS'
-            out['reason'] = ('pupil contrast: cleared on sunlit head %.1f '
+            out['reason'] = ('ring shape: cleared on sunlit head %.1f '
                              '(ratio domain %.1f; %s)'
                              % (Hm, SUNLIT_HEAD_MAX, note))
         else:
             out['verdict'] = 'FAIL'
-            out['reason'] = ('pale pupil: %s (sunlit head %.1f, ratio domain %.1f)'
-                             % (note, Hm, SUNLIT_HEAD_MAX))
+            out['reason'] = ('ring edge: arc %.2f < %.2f on sunlit head %.1f '
+                             '(ring %.1f vs head %.1f = %.2fx, vs disc %.2fx; '
+                             'pupil %.2fx report-only)'
+                             % (arc, ARC_MIN, Hm, disc['ring_luma'], Hm,
+                                disc['ring_over_head'], disc['ring_over_disc'],
+                                dr if dr is not None else -1.0))
     return out
 
 
@@ -759,8 +898,8 @@ def run_species(stem):
         # pass (never a silent green).
         entry['verdict'] = 'NO_LEGAL_SPOT'
     else:
-        # V-75 B: sunlit heads return PASS/FAIL via pupil contrast from
-        # measure_cell; collapsing them is no longer a domain hide.
+        # V-76 A: sunlit heads return PASS/FAIL via ring shape (arc >= ARC_MIN)
+        # from measure_cell; collapsing them is no longer a domain hide.
         entry['verdict'] = 'PASS'
     return entry
 
@@ -801,6 +940,26 @@ def _fleet_measure(json_path):
     import datetime
     paths = sorted(p for p in glob.glob(os.path.join(FISH, 'turn2_*_r.png'))
                    if os.path.isfile(p) and 'cleaner' not in os.path.basename(p))
+    Image.preinit()
+    work = []
+    for p in paths:
+        stem = os.path.basename(p)[len('turn2_'):-len('.png')]
+        base = stem[:-len('_r')] if stem.endswith('_r') else stem
+        if base not in NO_FACE:
+            work.append((p, ADJ_HEAD_ON.get(base, HEAD_ON_CELL)))
+    measured = {}
+    if work:
+        def _measure_one(path, c):
+            return measure_cell(split_cells(path)[c])
+        n_workers = min(len(work), os.cpu_count() or 1)
+        if n_workers > 1:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as pool:
+                futs = [(p, pool.submit(_measure_one, p, cell)) for p, cell in work]
+                for p, fut in futs:
+                    measured[p] = fut.result()
+        else:
+            for p, cell in work:
+                measured[p] = _measure_one(p, cell)
     fails = []
     results = {}
     n_no_face = n_law_gap = n_out = n_no_legal = 0
@@ -821,21 +980,24 @@ def _fleet_measure(json_path):
             n_no_face += 1
         else:
             cell = ADJ_HEAD_ON.get(base, HEAD_ON_CELL)
-            m = measure_cell(split_cells(p)[cell])
+            m = measured[p]
             if base in LAW_GAP:
                 print('EYE-PROBE %s GAP (eye-in-band — law limitation)' % stem)
                 rec.update({'class': 'law-gap', 'head_on_cell': cell,
                             'law_gap_verdict': m})
                 n_law_gap += 1
             elif m.get('law_domain') == 'out-of-range':
-                # V-75 B: sunlit heads leave the ratio domain and clear (or
-                # convict) by pupil contrast. Class stays out-of-range so
+                # V-76 A: sunlit heads leave the ratio domain and decide by
+                # ring shape (arc >= ARC_MIN). Class stays out-of-range so
                 # EYE_OUT_OF_RANGE domain teeth still fire; verdict is PASS/FAIL.
+                # Brightness mean and pupil contrast stay on the report, advisory only.
+                arc = (m.get('disc') or {}).get('arc')
+                arc_s = ('%.3f' % arc) if isinstance(arc, (int, float)) else 'N/A'
                 pc = m.get('pupil_contrast')
                 pc_s = ('%.3f' % pc) if isinstance(pc, (int, float)) else 'N/A'
-                print('EYE-PROBE %s %s pupil-contrast=%s sunlit baseline %.1f '
-                      '(%s)'
-                      % (stem, m.get('verdict'), pc_s, SUNLIT_HEAD_MAX,
+                print('EYE-PROBE %s %s ring-shape arc=%s (pupil=%s report-only) '
+                      'sunlit baseline %.1f (%s)'
+                      % (stem, m.get('verdict'), arc_s, pc_s, SUNLIT_HEAD_MAX,
                          m.get('reason', '')))
                 rec.update({'class': 'out-of-range', 'head_on_cell': cell,
                             'verdict': m.get('verdict'), 'measure': m})
@@ -884,11 +1046,15 @@ def _fleet_measure(json_path):
                    # (panels, the hub, another agent) sees WHY a fish is not judgeable.
                    'no_face_reasons': {k: NO_FACE_REASON[k] for k in sorted(NO_FACE)
                                        if k in NO_FACE_REASON},
+                   'ring_shape_rule': RING_SHAPE_RULE,
+                   'brightness_report_only': BRIGHTNESS_REPORT_ONLY,
+                   'arc_min': ARC_MIN,
                    'sunlit_head_max': SUNLIT_HEAD_MAX,
                    'pupil_pass_ratio_max': PUPIL_PASS_RATIO_MAX,
                    'ring_bg_max': RING_BG_MAX,
                    'ring_bg_loose_ref': RING_BG_LOOSE_REF,
                    'eye_out_of_range': dict(sorted(EYE_OUT_OF_RANGE.items())),
+                   'eye_out_of_range_baseline': dict(sorted(EYE_OUT_OF_RANGE_BASELINE.items())),
                    'eye_no_legal_spot': sorted(EYE_NO_LEGAL_SPOT),
                    'upscale': UP, 'alpha_floor': ALPHA},
            'summary': {'species': len(paths), 'fail': len(fails),
@@ -922,45 +1088,51 @@ def run_fleet(json_path):
     sys.exit(0)
 
 
-def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
-    """Compare fleet results against EYE_GATE_BASELINE, EYE_OUT_OF_RANGE and
-    EYE_NO_LEGAL_SPOT.
+def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None,
+                  oor_baseline=None):
+    """Compare fleet results against EYE_GATE_BASELINE (in-domain human-verified
+    defects), EYE_OUT_OF_RANGE / EYE_OUT_OF_RANGE_BASELINE (sunlit ratio domain
+    and V-76 A ring-shape defects), and EYE_NO_LEGAL_SPOT.
 
     Returns (problems, actual, measured_oor, measured_nls, n_pass) without printing
     or exiting, so both run_gate() and the selftest exercise the exact same policy
-    logic.
+    logic. `actual` holds the in-domain failing species (matching EYE_GATE_BASELINE);
+    sunlit ring-shape failures are checked against EYE_OUT_OF_RANGE_BASELINE with
+    identical HEALED / NEW FAULT / DRIFT honesty teeth.
     """
     if baseline is None:
         baseline = EYE_GATE_BASELINE
     if oor is None:
         oor = EYE_OUT_OF_RANGE
+    if oor_baseline is None:
+        oor_baseline = EYE_OUT_OF_RANGE_BASELINE
     if nls is None:
         nls = EYE_NO_LEGAL_SPOT
     if sunlit_max is None:
         sunlit_max = SUNLIT_HEAD_MAX
     actual = {}
     measured_oor = {}
+    oor_actual = {}
     measured_nls = {}
-    pupil_fails = {}
     for stem, rec in results.items():
         base = stem[:-2] if stem.endswith('_r') else stem
         if rec['class'] == 'gated' and rec['verdict'] == 'FAIL':
             actual[base] = _check_name(rec['measure'])
         elif rec['class'] == 'out-of-range':
             measured_oor[base] = rec['measure'].get('head_mean_luma')
-            # V-75 B: out-of-range heads clear by pupil contrast; a pale pupil
-            # is a real gate FAIL (not the old unjudged wall).
+            # V-76 A: out-of-range heads decide by ring shape (arc >= ARC_MIN);
+            # failures are held explicitly in EYE_OUT_OF_RANGE_BASELINE with
+            # the same honesty teeth as EYE_GATE_BASELINE.
             if rec.get('verdict') == 'FAIL':
-                pupil_fails[base] = (rec['measure'].get('pupil_contrast'),
-                                     _check_name(rec['measure']))
+                oor_actual[base] = _check_name(rec['measure'])
         elif rec['class'] == 'no-legal-spot':
             measured_nls[base] = (rec['measure'].get('near_legal') or {}).get('bg_in_ring')
     problems = []
-    # Domain-boundary teeth (2026-12-01): out-of-range means "the contrast-ratio
-    # law has no demonstrated range here". A species that DRIFTS into the band
-    # (brightened art, new sheet) must not silence the gate, and a recorded row
-    # that comes back into range must be re-judged, not ignored. V-75 B keeps
-    # these teeth and adds pupil-contrast clearance as the positive check.
+    # Domain-boundary teeth (2026-12-01, preserved by V-75 B & V-76 A):
+    # out-of-range means "the contrast-ratio law has no demonstrated range
+    # here". A species that DRIFTS into the band (brightened art, new sheet)
+    # must not silence the gate, and a recorded row that comes back into range
+    # must be re-judged, not ignored.
     for s in sorted(set(measured_oor) - set(oor)):
         problems.append('NEW OUT-OF-RANGE %s: head %.1f > %.1f (brightened or new '
                         'sheet - human re-verify before it leaves the gate)'
@@ -968,10 +1140,17 @@ def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
     for s in sorted(set(oor) - set(measured_oor)):
         problems.append('DOMAIN MOVE %s: recorded out-of-range but now measures in '
                         'range - re-judge and update EYE_OUT_OF_RANGE' % s)
-    for s in sorted(pupil_fails):
-        pc, why = pupil_fails[s]
-        pc_s = ('%.3f' % pc) if isinstance(pc, (int, float)) else 'N/A'
-        problems.append('PUPIL FAIL %s: pupil_contrast=%s (%s)' % (s, pc_s, why))
+    # V-76 A sunlit ring-shape honesty teeth (identical to EYE_GATE_BASELINE):
+    for s in sorted(set(oor_actual) - set(oor_baseline)):
+        problems.append('NEW FAULT %s: %s (sunlit; not in EYE_OUT_OF_RANGE_BASELINE)'
+                        % (s, oor_actual[s]))
+    for s in sorted(set(oor_baseline) - set(oor_actual)):
+        problems.append('HEALED %s (sunlit baseline row "%s" must be removed)'
+                        % (s, oor_baseline[s]))
+    for s in sorted(set(oor_baseline) & set(oor_actual)):
+        if not oor_actual[s].startswith(oor_baseline[s]):
+            problems.append('DRIFT %s: sunlit baseline "%s", measured "%s"'
+                            % (s, oor_baseline[s], oor_actual[s]))
     # VERIFY-50 teeth (2026-12-03; project law: inconclusive is a blocker, never a
     # silent green): NO_LEGAL_SPOT means the rule
     # cannot measure the eye - an unjudged fish, never a silent green, so both
@@ -992,14 +1171,15 @@ def evaluate_gate(results, baseline=None, oor=None, nls=None, sunlit_max=None):
         if not actual[s].startswith(baseline[s]):
             problems.append('DRIFT %s: baseline "%s", measured "%s"'
                             % (s, baseline[s], actual[s]))
-    # Green = in-domain ratio PASS plus V-75 pupil-contrast clears on sunlit heads.
+    # Green = in-domain PASS plus V-76 A sunlit ring-shape clears.
     n_pass = sum(1 for r in results.values() if r.get('verdict') == 'PASS')
     return problems, actual, measured_oor, measured_nls, n_pass
 
 
 def run_gate(json_path):
     """FISH-ART-10 fleet-gate driver (fish_gate stage 'eyeread', 2026-11-29):
-    same measurement as --fleet, then compares against EYE_GATE_BASELINE.
+    same measurement as --fleet, then compares against EYE_GATE_BASELINE
+    (in-domain) and EYE_OUT_OF_RANGE_BASELINE (sunlit V-76 A).
     GREEN = the failing set is EXACTLY the held known defects, each still
     failing its recorded fault class. RED (exit = problem count):
       * a FAIL on a species not in the baseline -> new fault, blocks;
@@ -1011,14 +1191,19 @@ def run_gate(json_path):
     judged here (they are probe-law adjudications, not per-sheet verdicts)."""
     results, fails = _fleet_measure(json_path)
     problems, actual, measured_oor, measured_nls, n_pass = evaluate_gate(results)
+    n_oor_fail = sum(1 for r in results.values()
+                     if r.get('class') == 'out-of-range' and r.get('verdict') == 'FAIL')
     if problems:
         for msg in problems:
             print('EYE-GATE FAIL %s' % msg)
-    print('EYE-GATE %s (%d green, %d failing, %d held known defects, '
+    print('EYE-GATE %s (%d green, %d failing [%d in-domain + %d sunlit], '
+          '%d held in-domain + %d held sunlit defects, '
           '%d held no-legal-spot, wall classes: %d no-face, %d law-gap, '
           '%d out-of-range)'
-          % ('PASS' if not problems else 'FAIL', n_pass, len(actual),
-             len(EYE_GATE_BASELINE), len(EYE_NO_LEGAL_SPOT),
+          % ('PASS' if not problems else 'FAIL', n_pass, len(actual) + n_oor_fail,
+             len(actual), n_oor_fail,
+             len(EYE_GATE_BASELINE), len(EYE_OUT_OF_RANGE_BASELINE),
+             len(EYE_NO_LEGAL_SPOT),
              len(NO_FACE), len(LAW_GAP), len(measured_oor)))
     sys.exit(len(problems))
 
@@ -1236,6 +1421,8 @@ def main():
              len(results), SUNLIT_HEAD_MAX, len(stems_on_disk),
              ('; orphans: %s' % orphans) if orphans else ''))
     out = {'law': {'head_on_cell': HEAD_ON_CELL, 'upscale': UP, 'alpha_floor': ALPHA,
+                   'ring_shape_rule': RING_SHAPE_RULE,
+                   'brightness_report_only': BRIGHTNESS_REPORT_ONLY,
                    'core_head_max': CORE_HEAD_MAX, 'ring_head_min': RING_HEAD_MIN,
                    'ring_disc_min': RING_DISC_MIN, 'arc_min': ARC_MIN,
                    'ring_ceil_k': RING_CEIL_K, 'eye_r_fracs': list(EYE_R_FRACS),

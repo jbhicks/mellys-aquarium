@@ -33,29 +33,30 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 DEFAULT = os.path.join(HERE, "fixtures", "reefbase_void_option_a_v1.txt")
 DEFAULT_SCENERY = os.path.join(ROOT, "images", "scenery")
 
-# Measured 2026-12-08 on tip e7fa161; matches 2026-12-02 Option A prose baseline.
+# Measured 2026-12-09 post Option A sand-occlusion mask clean (clean_occluder_sand.py):
+# open middle sand unchanged (0.13%, 0 voids); flank overhangs improved (10.72%->10.54%, 23->21 voids).
 PIN = {
     "MEASURED_PROBE_RUN": "yes",
     "INSTRUMENT": "reefbase_void_recheck.py",
     "SCENERY_DIR": "images/scenery",
     "LAYER_BG_REEF_SHA12": "f5d13009f95b",
-    "LAYER_MID_REEF_SHA12": "3643b1ecc959",
+    "LAYER_MID_REEF_SHA12": "136b1dd806a6",
     "LAYER_SAND_FLOOR_SHA12": "72bccc4344c4",
-    "LAYER_FG_LEFT_SHA12": "94ff96acf71d",
-    "LAYER_FG_RIGHT_SHA12": "30e295959e27",
+    "LAYER_FG_LEFT_SHA12": "8e6fb116a15b",
+    "LAYER_FG_RIGHT_SHA12": "50c2684b8a74",
     "OPEN_SAND_FULL_DAY_LT25_PX": "138",
     "OPEN_SAND_FULL_DAY_LT25_PCT": "0.13",
     "OPEN_SAND_FULL_DAY_VOID_COUNT": "0",
     "OPEN_SAND_FULL_DAY_SOFT_COUNT": "5",
-    "REEF_BASE_STATIC_LT25_PX": "23386",
-    "REEF_BASE_STATIC_LT25_PCT": "7.14",
+    "REEF_BASE_STATIC_LT25_PX": "23561",
+    "REEF_BASE_STATIC_LT25_PCT": "7.19",
     "REEF_BASE_STATIC_VOID_COUNT": "16",
     "REEF_BASE_STATIC_SOFT_COUNT": "9",
-    "REEF_BASE_FULL_DAY_LT25_PX": "35141",
-    "REEF_BASE_FULL_DAY_LT25_PCT": "10.72",
-    "REEF_BASE_FULL_DAY_VOID_COUNT": "23",
+    "REEF_BASE_FULL_DAY_LT25_PX": "34548",
+    "REEF_BASE_FULL_DAY_LT25_PCT": "10.54",
+    "REEF_BASE_FULL_DAY_VOID_COUNT": "21",
     "REEF_BASE_FULL_DAY_SOFT_COUNT": "8",
-    "REEF_BASE_FULL_DAY_TOP3_LAYERS": "fg_left,fg_right,fg_left",
+    "REEF_BASE_FULL_DAY_TOP3_LAYERS": "fg_right,fg_left,bg_reef",
     "ART_LIFT": "human-gated",
 }
 
