@@ -1208,6 +1208,13 @@ RAM budget without any runtime shear artifacts:
 - Gate every promoted candidate through `plant_motion_probe.py --strict`,
   `sway_rate_test.py`, `floor_gate.py`, `caustics_gate.py`, `ram_budget_audit.py`,
   and hub day/night motion-strip A/B review before any promotion or deploy.
+- **Bake-readiness durability pin (2026-12-08, no art bytes changed):** suite
+  stage `reef08-bake-readiness` attests
+  `pilot/fixtures/reef08_bake_readiness_v1.txt` — the recipe above
+  (`seagrass`/`limu_a` 32f@9.6, `anemone` keep 16f@4.8, `surge_mode=smooth`),
+  probe floors, mixed-fps unlock, and the five gate-tool paths — so a silent
+  loss of readiness contracts reddens `check_all` before the human-gated
+  re-bake. Art re-bake and Option-A placement remain human-gated.
 
 ### Implementation shape
 

@@ -230,6 +230,11 @@ QUICK = [
     ("fin-coverage-selftest", [PY, "tools/webgl/pilot/fish_fin_coverage.py", "--selftest"], 60),
     # REEF-08: plant sway strobe/occlusion/RAM probe positive + negative controls.
     ("plant-motion-selftest", [PY, "tools/fish-render/scenery/plant_motion_probe.py", "--selftest"], 60),
+    # REEF-08: 32f@9.6fps art re-bake readiness checklist (tooling only). Pins the
+    # story recipe + smooth-surge baker + probe floors + mixed-fps unlock + named
+    # promotion-gate tools. Does NOT re-bake scenery; art/placement stay human-gated.
+    ("reef08-bake-readiness",
+     [PY, "tools/webgl/pilot/reef08_bake_readiness_check.py"], 60),
     # REEF-06e / VERIFY-16: reef-base dark-pocket probe positive + negative controls.
     ("reefbase-void-selftest", [PY, "tools/webgl/pilot/reefbase_void_recheck.py", "--selftest"], 60),
     # V-16 / REEF-06e Option A flank-overhang baseline (no art lift): middle sand

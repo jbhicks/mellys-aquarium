@@ -1,0 +1,45 @@
+# REEF-08 32f@9.6fps art re-bake readiness checklist (tooling only).
+# Pins the Concrete Art-Promotion Plan recipe + gate list from
+# docs/stories/reef-and-water.md §REEF-08 so a silent loss of smooth-surge,
+# probe floors, mixed-fps runtime, or promotion-gate tools reddens check_all.
+# Does NOT re-bake scenery art. Does NOT change Option-A placement.
+# Art re-bake + placement refresh remain human-gated.
+#
+# Tip attested 2026-12-08 (America/Phoenix) against origin/main readiness
+# contracts (plants_photo smooth surge, plant_motion_probe 32f@9.6 positive
+# control, environment.brs fps_hint / buildSwayPP, suite plant-motion-selftest
+# + environment-laws). No plant PNG bytes changed.
+
+VERDICT: PASS tooling readiness (no art re-bake)
+
+MEASURED_PROBE_RUN=yes
+STORY=REEF-08
+INSTRUMENT=reef08_bake_readiness_check.py
+
+# Candidate bake recipe (human-gated; do not execute without word)
+CANDIDATE_SEAGRASS_FRAMES=32
+CANDIDATE_SEAGRASS_FPS=9.6
+CANDIDATE_SEAGRASS_AMP=0.17
+CANDIDATE_SEAGRASS_LAG=1.40
+CANDIDATE_LIMU_A_FRAMES=32
+CANDIDATE_LIMU_A_FPS=9.6
+CANDIDATE_LIMU_A_AMP=0.13
+CANDIDATE_LIMU_A_H=110
+CANDIDATE_ANEMONE_FRAMES=16
+CANDIDATE_ANEMONE_FPS=4.8
+SURGE_MODE=smooth
+
+# plant_motion_probe.py acceptance floors (must match source literals)
+LAW_MIN_FPS=8.0
+LAW_MAX_TIP_JUMP_PX=3.5
+LAW_MAX_SIL_CHURN_PCT=32.0
+LAW_RAM_BUDGET_BYTES=2560192
+
+# Promotion gate tools named by the story (paths relative to repo root)
+GATE_TOOLS=tools/fish-render/scenery/plant_motion_probe.py,tools/sim/sway_rate_test.py,tools/fish-render/scenery/floor_gate.py,tools/fish-render/scenery/caustics_gate.py,tools/webgl/pilot/ram_budget_audit.py
+
+# Suite stages that already witness motion probe + mixed-fps runtime
+SUITE_STAGES=plant-motion-selftest,environment-laws
+
+ART_REBAKE=human-gated
+OPTION_A_PLACEMENT=human-gated

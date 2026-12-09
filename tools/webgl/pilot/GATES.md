@@ -536,6 +536,17 @@ hosting. Hardware CDN witness remains APPROVALS 34.
 enablement reddens QUICK without waiting on FULL `lib02-s3b-sim`. `S3b-dev`
 + live HTTPS hosting remain blocked (APPROVALS 34).
 
+**REEF-08 32f@9.6fps bake readiness (tooling pin 2026-12-08):** suite stage
+`reef08-bake-readiness` pins
+`pilot/fixtures/reef08_bake_readiness_v1.txt` — candidate recipe
+(`seagrass` 32f@9.6 amp `0.17` lag `1.40`; `limu_a` 32f@9.6 amp `0.13`
+h `110`; `anemone` keep 16f@4.8), `surge_mode=smooth`, probe floors
+(`fps≥8`, tip `≤3.5` px, churn `≤32%`, RAM `2,560,192` B), mixed-fps
+runtime unlock (`buildSwayPP` / `swayItemFps` / `fps_hint`), and the five
+named promotion-gate tools. Does **not** re-bake plant sheets or move
+Option-A placements — those remain human-gated. Live motion witness stays
+on `plant-motion-selftest` + `environment-laws`.
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.
