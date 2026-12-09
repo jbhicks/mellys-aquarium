@@ -77,10 +77,16 @@ QUICK = [
      [PY, "tools/webgl/pilot/reef09_post_wire_density_check.py", "--selftest"], 60),
     # FISH-ART-10 / V-75: regime-honest art-lane ledger for the 3 in-domain species.
     # Pins TURN2 head-on ratios (not the withdrawn MISCUT v64 fact-4 numbers) and
-    # keeps MISCUT bannered as instrument artifact. Live eye_regime_pair suite
-    # wiring + paint/promotion stay human-gated. --selftest covers fixture + forged.
+    # keeps MISCUT bannered as instrument artifact. Live eye_regime_pair QUICK wire
+    # authorized Joshua lock 1a 2026-12-09: selftest = fixture plants; live = TURN2
+    # x3 + MISCUT garibaldi/mandarin against shipped sheets (fail closed without
+    # Pillow/scipy). stripebelly MISCUT stays fixture-pinned (host MemoryError);
+    # desktop attestation: eye_regime_pair.py stripebelly_puffer. Paint/promotion
+    # stay human-gated.
     ("fish-art10-regime-ledger",
      [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py", "--selftest"], 60),
+    ("fish-art10-regime-live",
+     [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py"], 180),
     # FISH-ART-03: hole/dust/clipping census close-out. Fixture forged-refusal first;
     # live sheet_holes/clip_rim re-run still reddens QUICK without --full fish_gate.
     # No fleet art rewrite; render_holes SILs + simulator-composite stay hand-run.

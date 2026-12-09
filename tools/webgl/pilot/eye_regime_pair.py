@@ -25,12 +25,19 @@ REGIMES
          as such, never presented as a typical frame), and the first cell.
   MISCUT the gate's 5-way splitter applied to the swim sheet, reproduced per species to name the artifact.
 
-REPORT-ONLY, like the other law instruments in this folder: wiring it into the suite is a human word.
 Writes nothing; redirect stdout to a record path.
+
+Suite wiring (QUICK stages `fish-art10-regime-ledger` + `fish-art10-regime-live`) was a human
+word until Joshua lock 1a on 2026-12-09 America/Phoenix. The live stage re-measures TURN2 for
+the three art-lane species and MISCUT for garibaldi + mandarin via
+`fish_art10_regime_ledger_check.py`; stripebelly MISCUT stays fixture-pinned on constrained
+hosts (MemoryError) — desktop attestation remains this runner on `stripebelly_puffer`.
+Paint / promotion stay human-gated.
 
 usage (repo root, interpreter needs PIL: .venv/bin/python; playwright is NOT used) :
     .venv/bin/python tools/webgl/pilot/eye_regime_pair.py                     # whole turn2 fleet roster
     .venv/bin/python tools/webgl/pilot/eye_regime_pair.py garibaldi_damselfish
+    .venv/bin/python tools/webgl/pilot/eye_regime_pair.py stripebelly_puffer  # desktop MISCUT attest
 """
 
 import importlib.util
