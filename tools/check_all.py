@@ -278,6 +278,8 @@ QUICK = [
     # Live fleet sheet compare stays hand-run (`eye_halo_floor_check.py` with no flag).
     ("eye-halo-floor-selftest",
      [PY, "tools/webgl/pilot/eye_halo_floor_check.py", "--selftest"], 60),
+    # turn2 G7 leak law offline (exact V2 set / planted leak / missing sheet). Live G1-G8 stays FULL.
+    ("turn2-selftest", [PY, "tools/webgl/pilot/turn2_check.py", "--selftest"], 60),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
     # COORD-GATE-2 (protocol v2.4, INCIDENTS #17): an in-flight BOARD row must name its NEXT action, and a

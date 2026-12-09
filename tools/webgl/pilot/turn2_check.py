@@ -22,6 +22,7 @@ Checks the SHIPPED bytes in images/fish/, not the bake's in-memory state:
   G8 v1 regression: swim sheets and v1 turn sheets untouched in git.
 
 Usage: python turn2_check.py            (repo-root relative, no args)
+       python turn2_check.py --selftest (offline G7 leak / set-equality controls)
 Writes pilot/turn2_art_gate.json, prints PASS/FAIL lines, exit code 0/1.
 """
 import collections
@@ -30,6 +31,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 from PIL import Image
@@ -277,13 +279,60 @@ def check_species(stem, rep, fish_dir=FISH, swim_dir=FISH):
     return info
 
 
+def g7_file_set_errors(fish_dir):
+    """G7: turn2_*.png under fish_dir must equal exactly the V2 r/l set."""
+    found = sorted(os.path.basename(p) for p in glob.glob(os.path.join(fish_dir, 'turn2_*.png')))
+    want = sorted('turn2_%s_%s.png' % (s, sd) for s in V2 for sd in 'rl')
+    if found != want:
+        return ['turn2 file set %r != %r (v1 species leak or missing)' % (found, want)]
+    return []
+
+
+def selftest() -> int:
+    """Offline G7: exact V2 set PASSes; planted leak / missing file refuse."""
+    print('turn2_check --selftest')
+    with tempfile.TemporaryDirectory() as td:
+        want = ['turn2_%s_%s.png' % (s, sd) for s in V2 for sd in 'rl']
+        for name in want:
+            open(os.path.join(td, name), 'wb').close()
+        errs = g7_file_set_errors(td)
+        if errs:
+            print('SELFTEST FAIL: exact V2 set refused')
+            for e in errs:
+                print(' -', e)
+            return 1
+        print('ok     exact V2 turn2 set accepted')
+
+        open(os.path.join(td, 'turn2___leak_species_r.png'), 'wb').close()
+        errs = g7_file_set_errors(td)
+        if not errs:
+            print('SELFTEST FAIL: planted leak species accepted')
+            return 1
+        print('ok     planted leak species refused')
+
+        os.unlink(os.path.join(td, 'turn2___leak_species_r.png'))
+        os.unlink(os.path.join(td, want[0]))
+        errs = g7_file_set_errors(td)
+        if not errs:
+            print('SELFTEST FAIL: missing V2 sheet accepted')
+            return 1
+        print('ok     missing V2 sheet refused')
+
+    print('turn2_check --selftest PASS')
+    return 0
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="turn2 art gate")
     parser.add_argument('--species', default=None, help='Check single species candidate')
     parser.add_argument('--fish-dir', default=FISH, help='Fish directory (default: images/fish)')
     parser.add_argument('--report', default=os.path.join(HERE, 'turn2_report.json'), help='Report path')
+    parser.add_argument('--selftest', action='store_true',
+                        help='offline G7 leak / set-equality controls only')
     args = parser.parse_args()
+    if args.selftest:
+        sys.exit(selftest())
 
     rep = json.load(open(os.path.abspath(args.report)))
     if rep.get('cells') != CELLS:
@@ -305,10 +354,10 @@ def main():
         notes[stem] = check_species(stem, rep['species'][stem]) or {}
 
     # G7 negative control: ONLY v2 species have turn2 art
-    found = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FISH, 'turn2_*.png')))
-    want = sorted('turn2_%s_%s.png' % (s, sd) for s in V2 for sd in 'rl')
-    if found != want:
-        fail('turn2 file set %r != %r (v1 species leak or missing)' % (found, want))
+    g7_errs = g7_file_set_errors(FISH)
+    if g7_errs:
+        for e in g7_errs:
+            fail(e)
     else:
         ok('negative control: turn2 art exists only for %s' % (V2,))
 
