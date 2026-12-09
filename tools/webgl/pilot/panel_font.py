@@ -34,15 +34,27 @@ import sys
 from PIL import ImageFont
 
 # Resolved by path, not by family name, so the answer does not change with fontconfig state.
+# Linux paths stay first (Noto / DejaVu / Liberation). Windows Fonts are appended so
+# font-guard-selftest / exhibit panels resolve on josh-desktop without weakening the
+# load_default ban or MIN_SPACE_EM floor (#58 left this RED on purpose).
+_WIN_FONTS = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
 SANS_BOLD = ("/usr/share/fonts/noto/NotoSans-Bold.ttf",
              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-             "/usr/share/fonts/liberation/LiberationSans-Bold.ttf")
+             "/usr/share/fonts/liberation/LiberationSans-Bold.ttf",
+             os.path.join(_WIN_FONTS, "segoeuib.ttf"),
+             os.path.join(_WIN_FONTS, "arialbd.ttf"),
+             os.path.join(_WIN_FONTS, "tahomabd.ttf"))
 SANS = ("/usr/share/fonts/noto/NotoSans-Regular.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/liberation/LiberationSans-Regular.ttf")
+        "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+        os.path.join(_WIN_FONTS, "segoeui.ttf"),
+        os.path.join(_WIN_FONTS, "arial.ttf"),
+        os.path.join(_WIN_FONTS, "tahoma.ttf"))
 MONO = ("/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf",
         "/usr/share/fonts/noto/NotoSansMono-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        os.path.join(_WIN_FONTS, "consola.ttf"),
+        os.path.join(_WIN_FONTS, "cour.ttf"))
 
 # A space narrower than this share of the requested point size is invisible in practice. Measured
 # above: the fallback 0.13 (rejected), Noto Sans 0.26, Liberation 0.28, JetBrains Mono 0.60. The floor
