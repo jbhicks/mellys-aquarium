@@ -28,11 +28,6 @@ import shutil
 import sys
 import time
 
-try:
-    from playwright.sync_api import sync_playwright
-except ImportError:
-    sys.exit("this probe needs playwright: run it with system python3, not .venv/bin/python")
-
 URL = os.environ.get("AQUARIUM_STUDIO", "http://192.168.1.49:8091/tools/webgl/index.html")
 STRIDE = 2                       # an analysis cell is a 2x2 block of frame pixels, as in the school probe
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
@@ -277,6 +272,11 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit("this probe needs playwright: run it with system python3, not .venv/bin/python")
 
     lines = []
     reads = []          # (t_sec, grid dict) for phase 1
