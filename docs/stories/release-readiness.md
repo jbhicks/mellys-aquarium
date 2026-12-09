@@ -72,6 +72,10 @@ defaults.
   the older “unresolved Slot C” note below is history.
 - Remote branch prune (APPROVALS row 18) remains **CLEARED 2026-12-01:**
   `origin` carries `main` (measured then); no reopen required for REL-01.
+- **2026-12-09: public-repo readiness wave landed** — `SECURITY.md`,
+  `.github/dependabot.yml`, `docs/PUBLIC-DEV.md`, and a placeholder scrub of hardcoded
+  host/home literals across AGENTS/handoff/docs (tip `815c985`). Repo-side clauses
+  advanced; portal-side items (visibility flip, GH scanning enablement) remain human words.
 
 ### Implementation shape
 
@@ -467,8 +471,10 @@ Releases.
 
 Nothing in this table was started on my own word: art promotion, the deploy word, `genkey` and the Store
 submission are all human decisions.
-- [ ] Execute chosen high-visibility `FISH-ART-08` eye strikes (`moorish_idol`
-      frontal UV, `hawaiian_sergeant` photo route/eye, `convict_tang` contrast)
+- [ ] Execute the `FISH-ART-08` routes NOT closed by measurement — `moorish_idol`
+      frontal UV and `hawaiian_sergeant` photo route stay live; the paint/eye-strike
+      routes executed 2026-12-08 and hit the measured transfer ceiling
+      (`pilot/fixtures/v64_paint_transfer_ceiling_v1.txt`; governing ask is now hub V-76) —
       and `VERIFY-16` reef-base dark shadow floor lift (`REEF-06e`).
 - [ ] Complete `REL-01`..`REL-06` — **all local/automated slices COMPLETE 2026-12-02** (`REL-01` Done, `REL-06` Done, `REL-02..05` local slices + `tools/lib_cdn_bundle.py` + `components/SettingsScene.{xml,brs}` + `preflight.py` Static Analysis + `docs/store-assets/LISTING.md` + `tools/rc_preflight.py` PASS 8/8). Remaining: hardware `GetToFile` witness + public HTTPS CDN hosting (`REL-02`), Dashboard Static Analysis & `< 2.5 s` cold boot (`REL-03`), on-hardware settings click-through (`REL-04`), live hardware screenshots (`REL-05`), and public Privacy URL (`REL-06`).
 - [ ] Run `genkey` once on the target Roku hardware and back up the **Developer ID
