@@ -56,8 +56,9 @@ CAND_CUT_DIR = os.path.join(REPO, "tmp", "v61", "cut")
 PANEL_DIR = os.path.join(REPO, "tools", "webgl", "shots", "V61")
 APPROVED_FULL_BAND_PX = 22      # the trace's coverage-1.0 result: the number quoted in the signed verdict
 CELL_PX = 110                   # a swim sheet is 12 cells of this width for the species this measures
-FT = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Bold.ttf", 16)      # the house panel font
-FT_SMALL = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Bold.ttf", 13)
+import panel_font  # noqa: E402  one legible font resolver; raises instead of drawing unreadably
+FT = panel_font.load(panel_font.MONO, 16, "ring thicken body")
+FT_SMALL = panel_font.load(panel_font.MONO, 13, "ring thicken small")
 # Which bake is which, in words a human reads on the panel. Keyed by the bake's directory name, because that is
 # how candidate bakes are laid out (tmp/v61/g0/<mode>), so a new bake needs one row here.
 BAKED_LABELS = {"control": "UNPAINTED cutout, baked here (the control)",
