@@ -161,6 +161,49 @@ def _single_instance():
 def stamp():
     return time.strftime("%F %T")
 
+
+def _peer_close_reason(peer_text):
+    """Name the disconnect for the soak log (measured 2026-12-08 on `.158`).
+
+    Empty recv used to log only `closed by device`, which hid the peer's
+    `Console connection is already in use.` payload — the same close the
+    recorder saw while home was foreground and Aquarium was merely selected.
+    """
+    text = (peer_text or "").strip()
+    if not text:
+        return "closed by device"
+    compact = " ".join(text.split())
+    if "already in use" in compact.lower():
+        return "closed by device (peer: Console connection is already in use)"
+    if len(compact) > 120:
+        compact = compact[:117] + "..."
+    return "closed by device (peer: %s)" % compact
+
+
+def _ecp_foreground_hint():
+    """One-line ECP note for DISCONNECT lines (never raises; never deploys)."""
+    import urllib.request
+    try:
+        raw = urllib.request.urlopen(
+            "http://%s:8060/query/active-app" % IP, timeout=3
+        ).read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001 - disconnect path must stay alive
+        return "ECP foreground=unreachable (%s)" % e
+    home = "ui-location=\"home\"" in raw or "Roku Dynamic Menu" in raw
+    ss = re.search(
+        r"<screensaver[^>]*id=\"([^\"]+)\"[^>]*version=\"([^\"]+)\"[^>]*>([^<]*)<",
+        raw,
+    )
+    if home and ss:
+        return ("ECP foreground=home menu; screensaver selected id=%s %s %s "
+                "(not a live :8087 stats source until it is running)"
+                % (ss.group(1), ss.group(3).strip(), ss.group(2)))
+    if ss:
+        return "ECP screensaver element id=%s %s %s" % (
+            ss.group(1), ss.group(3).strip(), ss.group(2))
+    return "ECP active-app has no screensaver element"
+
+
 def _dedupe_and_seed():
     """Bookkeeping at start (we hold the flock, so we are the only writer):
     drop duplicate `stats t=` lines (keep first), and return the max t= already
@@ -220,17 +263,20 @@ def main():
         f.flush()
         buf = b""
         sock = None
+        last_peer_text = ""
         while True:
             try:
                 if sock is None:
                     sock = socket.create_connection((IP, PORT), timeout=5)
                     f.write("%s CONNECTED (backlog will replay)\n" % stamp()); f.flush()
                     buf = b""
+                    last_peer_text = ""
                 sock.settimeout(75)
                 d = sock.recv(4096)
                 last_rx_wall = time.time()
                 if not d:
-                    raise ConnectionError("closed by device")
+                    raise ConnectionError(_peer_close_reason(last_peer_text))
+                last_peer_text = d.decode(errors="replace")
                 buf += d
                 while b"\n" in buf:
                     line, buf = buf.split(b"\n", 1)
@@ -238,6 +284,8 @@ def main():
                     if not text:
                         continue
                     lines_seen += 1
+                    if "already in use" in text.lower():
+                        f.write("%s PEER  %s\n" % (stamp(), text)); f.flush()
                     m = STATS.search(text)
                     if m:
                         stats_seen += 1
@@ -281,11 +329,14 @@ def main():
                     sock = None
             except OSError as e:
                 f.write("%s DISCONNECT %s; retry in 60s\n" % (stamp(), e)); f.flush()
+                f.write("%s DISCONNECT HINT %s\n" % (stamp(), _ecp_foreground_hint()))
+                f.flush()
                 try:
                     sock.close()
                 except OSError:
                     pass
                 sock = None
+                last_peer_text = ""
                 time.sleep(60)
 
 if __name__ == "__main__":

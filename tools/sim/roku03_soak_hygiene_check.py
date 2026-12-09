@@ -146,6 +146,15 @@ def check_recorder_cli() -> list[str]:
         errs.append("--help rc=%d (want 0)" % rc_h)
     if "usage:" not in out_h.lower():
         errs.append("--help missing usage text: %r" % out_h[:200])
+    # Close-reason naming (2026-12-08): empty recv hid "already in use" peer text.
+    empty = mod._peer_close_reason("")
+    if empty != "closed by device":
+        errs.append("empty peer close reason wrong: %r" % empty)
+    busy = mod._peer_close_reason("Console connection is already in use.\r\n")
+    if "already in use" not in busy.lower():
+        errs.append("busy peer close reason missing already-in-use: %r" % busy)
+    if not busy.startswith("closed by device"):
+        errs.append("busy peer close reason lost closed-by-device prefix: %r" % busy)
     return errs
 
 
