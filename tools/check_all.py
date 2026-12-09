@@ -68,7 +68,7 @@ QUICK = [
     # REEF-09 / V-72: crossed fan cutout must be tracked (not /tmp/), sha256-pinned to the
     # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
     ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py"], 60),
-    ("reef09-mid-fan", [PY, "tools/webgl/pilot/reef09_mid_fan_check.py", "--all"], 60),
+    ("reef09-mid-fan", [PY, "tools/webgl/pilot/reef09_mid_fan_check.py", "--selftest"], 60),
     # REEF-09 / V-72=E close-out: post mid+far wiring density census (josh-desktop
     # measured tip cd128d7). Pins mid 3×8 + far 3×8 cutout tris and near [3,26]
     # FanCoralSkin holdout at 44998; live browser census stays hand-run.

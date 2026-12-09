@@ -81,13 +81,46 @@ def check_one(path: str) -> int:
     return 0
 
 
+
+def selftest() -> int:
+    """Real fixtures PASS; forged PASS without MEASURED_PROBE_RUN=yes refused."""
+    import tempfile
+    paths = sorted(glob.glob(os.path.join(FIXTURE_DIR, "reef09_mid_fan_v*.txt"))) or [DEFAULT]
+    for path in paths:
+        if check_one(path) != 0:
+            print("SELFTEST FAIL: real fixture does not PASS:", path)
+            return 1
+    d = parse(paths[0])
+    lines = ["VERDICT: PASS forged", "MEASURED_PROBE_RUN=no"]
+    for k, v in d.items():
+        if k in ("VERDICT", "MEASURED_PROBE_RUN"):
+            continue
+        lines.append("%s=%s" % (k, v))
+    fd, path = tempfile.mkstemp(suffix=".txt")
+    os.close(fd)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(chr(10).join(lines) + chr(10))
+    try:
+        rc = check_one(path)
+    finally:
+        os.unlink(path)
+    if rc == 0:
+        print("SELFTEST FAIL: forged PASS accepted")
+        return 1
+    print("reef09_mid_fan_check --selftest PASS")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", default=None,
                     help="single fixture path (default: v1 when not --all)")
     ap.add_argument("--all", action="store_true",
                     help="check every fixtures/reef09_mid_fan_v*.txt")
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
     if args.all:
         paths = sorted(glob.glob(os.path.join(FIXTURE_DIR, "reef09_mid_fan_v*.txt")))
         if not paths:
