@@ -56,15 +56,7 @@ def parse(path: str) -> dict[str, str]:
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--fixture", default=DEFAULT)
-    args = ap.parse_args()
-    path = args.fixture
-    if not os.path.isfile(path):
-        print("MISSING fixture:", path)
-        return 2
-
+def main_check(path: str) -> int:
     d = parse(path)
     verdict = d.get("VERDICT", "")
     print("fixture:", path)
@@ -81,12 +73,11 @@ def main() -> int:
         if got != want:
             bad.append("%s must be %r (got %r)" % (k, want, got))
 
-    # Mid/far xz sets must name the six wired places (order free within band).
     mid_want = {(-20.0, 12.0), (24.0, -2.0), (11.0, -11.0)}
     far_want = {(-6.0, -16.0), (14.0, -28.0), (-8.0, -30.0)}
 
-    def xz_set(s: str) -> set[tuple[float, float]]:
-        out: set[tuple[float, float]] = set()
+    def xz_set(s: str):
+        out = set()
         for part in (s or "").split(";"):
             part = part.strip()
             if not part:
@@ -113,6 +104,48 @@ def main() -> int:
           % (d["BAND_MID_TRIS_TOTAL"], d["BAND_FAR_TRIS_TOTAL"],
              d["BAND_NEAR_TRIS_TOTAL"], d["BAND_NEAR_XZ"]))
     return 0
+
+
+def selftest() -> int:
+    import tempfile
+    if main_check(DEFAULT) != 0:
+        print("SELFTEST FAIL: real fixture does not PASS")
+        return 1
+    d = parse(DEFAULT)
+    lines = ["VERDICT: PASS forged"]
+    for k, v in d.items():
+        if k == "VERDICT":
+            continue
+        if k == "BAND_NEAR_TRIS_TOTAL":
+            v = "1"
+        lines.append("%s=%s" % (k, v))
+    fd, path = tempfile.mkstemp(suffix=".txt")
+    os.close(fd)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    try:
+        rc = main_check(path)
+    finally:
+        os.unlink(path)
+    if rc == 0:
+        print("SELFTEST FAIL: forged near-tris PASS was accepted")
+        return 1
+    print("reef09_post_wire_density --selftest PASS")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fixture", default=DEFAULT)
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    path = args.fixture
+    if not os.path.isfile(path):
+        print("MISSING fixture:", path)
+        return 2
+    return main_check(path)
 
 
 if __name__ == "__main__":

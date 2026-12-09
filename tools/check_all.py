@@ -73,7 +73,7 @@ QUICK = [
     # measured tip cd128d7). Pins mid 3×8 + far 3×8 cutout tris and near [3,26]
     # FanCoralSkin holdout at 44998; live browser census stays hand-run.
     ("reef09-post-wire-density",
-     [PY, "tools/webgl/pilot/reef09_post_wire_density_check.py"], 60),
+     [PY, "tools/webgl/pilot/reef09_post_wire_density_check.py", "--selftest"], 60),
     # FISH-ART-10 / V-75: regime-honest art-lane ledger for the 3 in-domain species.
     # Pins TURN2 head-on ratios (not the withdrawn MISCUT v64 fact-4 numbers) and
     # keeps MISCUT bannered as instrument artifact. Live eye_regime_pair suite
@@ -304,9 +304,13 @@ QUICK = [
     # and hub-offered commands that cannot run on the interpreter they name. --selftest plants one fake per
     # law (3/3 caught, incl. the field-boundary shape found in the scanner's own code). 0.39 s slowest of five.
     ("hub-text-integrity", [PY, "tools/hub_text_integrity.py", "--selftest"], 60),
+    # Hub card number law (report-only). --selftest only — not ART-10 live suite wire.
+    ("card-number-audit", [PY, "tools/webgl/pilot/card_number_audit.py", "--selftest"], 60),
     ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [
+    # FISH-ART-02: live studio-map fin-coverage (GLB host). Soft path: host without GLBs should not hard-red QUICK.
+    ("fin-coverage-live", [PY, "tools/webgl/pilot/fish_fin_coverage.py"], 300),
     ("fish-gate", [PY, "tools/webgl/pilot/fish_gate.py", "--photo"], 2400),
     ("turn2", [PY, "tools/webgl/pilot/turn2_check.py"], 600),
     ("identity-marks", [PY, "tools/webgl/pilot/identity_mark_check.py"], 600),

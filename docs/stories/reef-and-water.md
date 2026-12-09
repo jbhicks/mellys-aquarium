@@ -1233,3 +1233,35 @@ RAM budget without any runtime shear artifacts:
 
 Plants sway smoothly at display size with no visible strobe or plastic look,
 while resident RAM and fps remain within the existing device budget.
+
+## REEF-09 — Sea-fan detail budget past the far layer
+
+**Priority/status:** M2 / Verification. **V-72=E signed 2026-12-08** (APPROVALS row 90): accept
+crossed cutouts for the far layer and open this story for mid-distance scan budget. **2026-12-08
+close-out measured** and pinned by suite stages an-card-asset, 
+eef09-mid-fan,
+
+eef09-post-wire-density / fixture pilot/fixtures/reef09_post_wire_density_v1.txt: mid
+**3×8 = 24 tris** cutouts, far **3×8 = 24 tris** cutouts, sole remaining FanCoralSkin is near
+[3,26] at **44998 tris** (page-load certificate CLEAN). Near stays scan; live browser density
+census stays hand-run / soak. No fleet art rewrite in the pin.
+
+### Current evidence
+
+Hub V-72 asked which object in the low-sand frame was a cutout. Attribution found the concentrated
+owner was a full scan; the far-fan route then shipped cutouts for mid+far while holding the near
+scan. Post-wire density census (cert CLEAN) is the durability record — invented tris totals are
+refused by the pin checker (--selftest plants a forged near-tris PASS).
+
+### Implementation shape
+
+- Keep mid/far cutout wiring durable under QUICK pins.
+- Near-band scan residual is soak / art (do not silently convert without a word).
+- Live browser re-census remains hand-run.
+
+### Acceptance
+
+Mid and far sea-fan bands stay at the pinned cutout budgets. Near [3,26] FanCoralSkin holdout
+remains the named residual. Suite pins redden on silent density drift. No promotion or deploy
+from this story without a separate word.
+
