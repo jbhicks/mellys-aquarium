@@ -1829,3 +1829,9 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   numbered VERIFY item (V-76), not a silent gate edit. Nothing in this addendum changes a gate constant.
 - WIT-1208M **hard-stopped correctly with `ATTENTION HEAD_MOVED`**: it queued behind the sweep while root pushed
   `fd3ff91` and `4cc00d3`, so it refused to witness bytes it never named. Attestation law (8) earning its keep.
+
+### 2026-12-08 / 2026-12-09 — BOARD hygiene sweep (swarm MA-69, no new claims)
+
+- Tip base `615e8ea` (`origin/main`). Coord-only: closed/annotated stale IN FLIGHT / awaits-word rows whose own END annotations already finished the work (law: read rows to END). Left soak re-arm `[~]` alone; left GitHub #26 alone; no deploy; no new claims.
+- Rows touched: V-72-D BRIEFED→CLOSED (object named `fd3ff91`, V-72 SIGNED E); V-73/V-74 awaits-word bullets WORD ARRIVED; V-64/65 RE-BAKE IN FLIGHT→`[x]` CLOSED; V-64 SKIN PAINT IN FLIGHT→`[x]` CLOSED (V-75 B + V-73 A already signed); WITNESS PASS awaits-word CLOSED; GTAO IN-FLIGHT probe CLOSED; EYE ART RE-LOOK + SIGNED-VERDICT AUDIT `[~]`→`[x]`.
+- `stalled_lane_check.py`: 0 in flight after sweep. Journal line for landing-day handoff gate.
