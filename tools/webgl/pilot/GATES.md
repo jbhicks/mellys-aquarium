@@ -459,6 +459,15 @@ ratios (the pre-expansion law only measured rest despite the docstring)
 and adds FM03-CLEAN-ABORT (cleanT leak sibling of FM02-GRAZE-ABORT).
 Step-6 stroke-state art remains deferred (APPROVALS 17).
 
+**REL-04 settings SceneGraph law (durability stage 2026-12-08):** suite
+stage `settings-selftest` pins `components/SettingsScene.{xml,brs}` +
+`source/settings.brs` statically — V-48 credits-overlay focus handoff
+(`creditsVisible` guard, focus off `menuList` on open, restore on close),
+zero SDK1 screens, required script URIs, and the 9 on-TV credit tokens
+inside `aquariumCreditsLines()` — so a silent focus/credits rewrite
+reddens QUICK without waiting on `--release`. Live `settings_test.py`
+brs-node registry/decision proof (18 lines) stays release-only.
+
 **REEF-09 / V-72=E post-wire density close-out (measured 2026-12-08):** after
 mid mop-up + far card wiring, suite stage `reef09-post-wire-density` pins
 `pilot/fixtures/reef09_post_wire_density_v1.txt` — mid 3×8=24 tris cutouts,

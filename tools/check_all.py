@@ -17,8 +17,9 @@ deployed-channel witness remains the device (:8087).
 Usage: python tools/check_all.py [--full] [--release] [--timeout SECONDS]
 
 --release implies --full, then adds the Store preflight and the settings
-sim (npx). Those two stay off --full so the everyday full suite does not
-grow an extra registry boot.
+brs-node sim (npx). Those two stay off --full so the everyday full suite
+does not grow an extra registry boot. QUICK already runs settings-selftest
+(static V-48 focus law + credit tokens, no brs-node).
 Run with the project venv python (numpy/scipy/Pillow).
 Exit 0 iff every applicable stage passes.
 """
@@ -211,6 +212,10 @@ QUICK = [
     ("cleaner-behavior", [PY, "tools/sim/cleaner_behavior_test.py"], 60),
     # REL-03: preflight positive + 7 Static Analysis / Req 4.5 negative controls.
     ("preflight-selftest", [PY, "tools/preflight.py", "--selftest"], 60),
+    # REL-04: static SceneGraph / V-48 credits-overlay focus law + on-TV credit
+    # tokens (no brs-node). Live registry/decision proof stays on --release
+    # `settings` so QUICK does not grow an extra registry boot.
+    ("settings-selftest", [PY, "tools/sim/settings_test.py", "--selftest"], 60),
     # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter & 4 negative controls.
     ("lib-cdn-bundle", [PY, "tools/lib_cdn_bundle.py", "--selftest"], 120),
     # REL-07: read-only Release Candidate readiness gate (8/8 checks + negative controls).

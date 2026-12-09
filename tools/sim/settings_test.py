@@ -11,9 +11,18 @@ Minimal zip: manifest + source/settings.brs + a generated Main(). Exercises:
   - RunScreenSaverSettings() graceful fallback when SceneGraph scene is absent
   - components/SettingsScene.xml well-formed XML + zero deprecated SDK1 screens
 
-Usage: /home/josh/.venvs/aquarium/bin/python tools/sim/settings_test.py
+QUICK durability (2026-12-08): `--selftest` pins the V-48 SceneGraph focus law,
+SDK1 screen ban, required script URIs, and on-TV credit tokens in source without
+booting brs-node. Live registry/decision proof stays on the full (no-flag) path,
+which check_all --release still runs. A silent rewrite of creditsVisible focus
+handoff used to wait on --release; the static selftest reddens QUICK instead.
+
+Usage:
+  python tools/sim/settings_test.py           # full brs-node proof (release)
+  python tools/sim/settings_test.py --selftest  # static + negative controls (QUICK)
 Exit 0 iff every assertion and SceneGraph check passes.
 """
+import argparse
 import os
 import re
 import shutil
@@ -159,50 +168,159 @@ REQUIRED_CREDIT_TOKENS = [
 ]
 
 
-def check_scene_component():
+def check_scene_texts(xml_text, scene_brs_text, settings_brs_text, label="scene"):
+    """Static SceneGraph + V-48 focus law + SDK1 ban (no brs-node)."""
     errs = []
-    for path in (SCENE_XML, SCENE_BRS):
-        if not os.path.isfile(path):
-            errs.append("missing SceneGraph settings file: %s" % path)
-    if errs:
-        return errs
     try:
-        tree = ET.parse(SCENE_XML)
-        root = tree.getroot()
+        root = ET.fromstring(xml_text)
         if root.tag != "component" or root.attrib.get("name") != "SettingsScene":
-            errs.append("SettingsScene.xml root must be <component name='SettingsScene'>")
+            errs.append("%s: SettingsScene.xml root must be <component name='SettingsScene'>" % label)
         scripts = [el.attrib.get("uri", "") for el in root.findall("script")]
         if "pkg:/source/settings.brs" not in scripts or "pkg:/components/SettingsScene.brs" not in scripts:
-            errs.append("SettingsScene.xml missing required script URIs: %s" % scripts)
+            errs.append("%s: SettingsScene.xml missing required script URIs: %s" % (label, scripts))
     except ET.ParseError as exc:
-        errs.append("SettingsScene.xml XML parse error: %s" % exc)
+        errs.append("%s: SettingsScene.xml XML parse error: %s" % (label, exc))
 
-    # Zero deprecated SDK1 screens allowed in settings.brs or SettingsScene.brs
-    for path in (BRS, SCENE_BRS):
-        txt = open(path, encoding="utf-8").read()
+    for name, txt in (("settings.brs", settings_brs_text), ("SettingsScene.brs", scene_brs_text)):
         if re.search(r"\broListScreen\b|\broPosterScreen\b|\broMessageDialog\b", txt, re.I):
-            errs.append("%s references deprecated SDK1 screen component" % os.path.relpath(path, ROOT))
+            errs.append("%s: %s references deprecated SDK1 screen component" % (label, name))
 
     # V-48 SceneGraph focus law: opening creditsOverlay must move focus off menuList
     # so LabelList cannot swallow OK/Up/Down behind the overlay; closing restores menuList focus.
-    scene_txt = open(SCENE_BRS, encoding="utf-8").read()
-    m_sel = re.search(r"(?ms)^sub\s+onItemSelected\s*\(.*?^end\s+sub", scene_txt)
+    m_sel = re.search(r"(?ms)^sub\s+onItemSelected\s*\(.*?^end\s+sub", scene_brs_text)
     if not m_sel:
-        errs.append("SettingsScene.brs missing onItemSelected()")
+        errs.append("%s: SettingsScene.brs missing onItemSelected()" % label)
     else:
         sel_body = m_sel.group(0)
         if "if m.creditsVisible then return" not in sel_body:
-            errs.append("SettingsScene.brs onItemSelected() does not guard m.creditsVisible")
+            errs.append("%s: onItemSelected() does not guard m.creditsVisible" % label)
         if not re.search(r"m\.(top|creditsOverlay)\.setFocus\(true\)", sel_body):
-            errs.append("SettingsScene.brs onItemSelected() does not move focus off m.menuList when opening creditsOverlay")
-    m_key = re.search(r"(?ms)^function\s+onKeyEvent\s*\(.*?^end\s+function", scene_txt)
+            errs.append("%s: onItemSelected() does not move focus off m.menuList when opening creditsOverlay" % label)
+    m_key = re.search(r"(?ms)^function\s+onKeyEvent\s*\(.*?^end\s+function", scene_brs_text)
     if not m_key:
-        errs.append("SettingsScene.brs missing onKeyEvent()")
+        errs.append("%s: SettingsScene.brs missing onKeyEvent()" % label)
     else:
         key_body = m_key.group(0)
         if "m.menuList.setFocus(true)" not in key_body:
-            errs.append("SettingsScene.brs onKeyEvent() does not restore focus to m.menuList when closing creditsOverlay")
+            errs.append("%s: onKeyEvent() does not restore focus to m.menuList when closing creditsOverlay" % label)
     return errs
+
+
+def check_credit_tokens(settings_brs_text, label="credits"):
+    """Require on-TV credit tokens inside aquariumCreditsLines() source."""
+    errs = []
+    m = re.search(r"(?ms)^function\s+aquariumCreditsLines\s*\(.*?^end\s+function", settings_brs_text)
+    if not m:
+        return ["%s: missing aquariumCreditsLines()" % label]
+    body = m.group(0)
+    missing = [tok for tok in REQUIRED_CREDIT_TOKENS if tok not in body]
+    if missing:
+        errs.append("%s: aquariumCreditsLines() missing token(s): %s" % (label, missing))
+    return errs
+
+
+def check_scene_component():
+    errs = []
+    for path in (SCENE_XML, SCENE_BRS, BRS):
+        if not os.path.isfile(path):
+            errs.append("missing settings file: %s" % path)
+    if errs:
+        return errs
+    xml_text = open(SCENE_XML, encoding="utf-8").read()
+    scene_txt = open(SCENE_BRS, encoding="utf-8").read()
+    settings_txt = open(BRS, encoding="utf-8").read()
+    errs.extend(check_scene_texts(xml_text, scene_txt, settings_txt, label="shipped"))
+    errs.extend(check_credit_tokens(settings_txt, label="shipped"))
+    return errs
+
+
+def run_selftest():
+    """Static positive + negative controls (no brs-node, no disk writes under components/)."""
+    print("settings --selftest:")
+    good_xml = (
+        '<?xml version="1.0" encoding="utf-8" ?>\n'
+        '<component name="SettingsScene" extends="Scene">\n'
+        '  <script type="text/brightscript" uri="pkg:/source/settings.brs" />\n'
+        '  <script type="text/brightscript" uri="pkg:/components/SettingsScene.brs" />\n'
+        '</component>\n'
+    )
+    good_scene = """
+sub onItemSelected()
+    if m.creditsVisible then return
+    if m.menuList.itemSelected = 11 then
+        m.creditsVisible = true
+        m.creditsOverlay.visible = true
+        m.creditsOverlay.setFocus(true)
+    end if
+end sub
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if m.creditsVisible then
+        if press and (key = "back" or key = "OK") then
+            m.creditsVisible = false
+            m.creditsOverlay.visible = false
+            m.menuList.setFocus(true)
+            return true
+        end if
+    end if
+    return false
+end function
+"""
+    good_settings = (
+        "function aquariumCreditsLines() as object\n"
+        "    lines = []\n"
+        "    lines.push(\"Clean-room open-source Hawaiian reef screensaver (MIT License).\")\n"
+        "    lines.push(\"Photos CC BY: Pauline Walsh Jacobson, Thomas Irvine, Rickard Zerpe, Andreas Maerz, Brian Gratwicke\")\n"
+        "    lines.push(\"3D/reef: Smithsonian CC0, Poly Haven CC0, FLMNH UF:FISH:4456\")\n"
+        "    return lines\n"
+        "end function\n"
+    )
+
+    n = 0
+    bad = 0
+
+    def one(label, errs, expect_fail):
+        nonlocal n, bad
+        n += 1
+        failed = bool(errs)
+        ok = failed if expect_fail else (not failed)
+        if ok:
+            print("  [PASS] %s" % label)
+        else:
+            bad += 1
+            print("  [FAIL] %s  errs=%s" % (label, errs))
+
+    one("shipped-shape PASSES",
+        check_scene_texts(good_xml, good_scene, good_settings, "plant")
+        + check_credit_tokens(good_settings, "plant"), False)
+
+    no_focus = good_scene.replace("m.creditsOverlay.setFocus(true)", "m.menuList.setFocus(true)")
+    one("credits overlay keeps menuList focus FAILS",
+        check_scene_texts(good_xml, no_focus, good_settings, "plant"), True)
+
+    no_restore = good_scene.replace("m.menuList.setFocus(true)", "m.top.setFocus(true)")
+    one("credits close skips menuList restore FAILS",
+        check_scene_texts(good_xml, no_restore, good_settings, "plant"), True)
+
+    sdk1 = good_settings + 'sub Bad()\n    s = CreateObject("roListScreen")\nend sub\n'
+    one("deprecated roListScreen FAILS",
+        check_scene_texts(good_xml, good_scene, sdk1, "plant"), True)
+
+    bad_xml = good_xml.replace('uri="pkg:/source/settings.brs"', 'uri="pkg:/source/other.brs"')
+    one("missing settings.brs script URI FAILS",
+        check_scene_texts(bad_xml, good_scene, good_settings, "plant"), True)
+
+    drop_tok = good_settings.replace("Andreas Maerz, ", "")
+    one("credit token drop FAILS",
+        check_credit_tokens(drop_tok, "plant"), True)
+
+    # Live tree positive control (still static — no brs-node).
+    live_errs = check_scene_component()
+    one("live tree static SceneGraph + credits PASSES", live_errs, False)
+
+    print("SETTINGS SELFTEST: %s (%d of %d checks)"
+          % ("PASS" if bad == 0 else "FAIL", n - bad, n))
+    return 0 if bad == 0 else 1
 
 
 def build_zip(path):
@@ -230,7 +348,8 @@ def run_brs(zip_path, log_path):
     return text, natural
 
 
-def main():
+def run_full():
+    """brs-node registry/decision proof + static SceneGraph (release path)."""
     if not os.path.isfile(BRS):
         print("SETTINGS FAIL missing %s" % BRS)
         return 1
@@ -304,6 +423,19 @@ def main():
     print("SETTINGS PASS (%d lines, %d credit tokens verified, SettingsScene.xml OK, natural=%s)"
           % (len(got), len(REQUIRED_CREDIT_TOKENS), natural))
     return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "--selftest",
+        action="store_true",
+        help="static SceneGraph/V-48/credits controls only (no brs-node)",
+    )
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return run_selftest()
+    return run_full()
 
 
 if __name__ == "__main__":
