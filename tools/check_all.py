@@ -59,9 +59,12 @@ QUICK = [
     ("snout-profile", [PY, "tools/webgl/pilot/snout_profile_gate.py", "--report"], 300),
     # Report-only (can never redden the suite): which reef objects rasterise to stipple
     # because too much geometry lands in too few pixels. --suite guarantees exit 0 even
-    # when the studio server on :8091 is down. System python3, not PY: the repo .venv
-    # carries no playwright (measured 2026-12-07).
-    ("reef-screen-density", ["python3", "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
+    # when the studio server on :8091 is down, playwright is missing, or the browser
+    # cannot launch. Use PY (sys.executable), never a bare `python3`: on Windows the
+    # Microsoft Store alias fails with "Python was not found" and REDs the stage before
+    # --suite can soft-exit (measured josh-desktop 2026-12-08). Live census still needs
+    # playwright when present; --suite keeps the stage green when it is not.
+    ("reef-screen-density", [PY, "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
     # REEF-09 / V-72: crossed fan cutout must be tracked (not /tmp/), sha256-pinned to the
     # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
     ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py"], 60),

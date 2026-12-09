@@ -170,7 +170,10 @@ def guard(verbose=False):
             continue
         checked += 1
         for p, how in found:
-            relp = os.path.relpath(p, ROOT)
+            # git ls-files is always `/`-separated; os.path.relpath on Windows yields `\`.
+            # Compare in git's alphabet so a tracked snapshot is never a false untracked
+            # (measured josh-desktop 2026-12-08 on eye_readability_probe.json).
+            relp = os.path.relpath(p, ROOT).replace("\\", "/")
             if verbose:
                 print("  read  %-46s %-18s %s" % (rel, how, "tracked" if relp in tracked else "UNTRACKED"))
             if relp not in tracked:
@@ -181,7 +184,7 @@ def guard(verbose=False):
     if "def load_fleet(" not in probe_src or "PUBLISHED_JSON" not in probe_src:
         hits.append((PROBE, "resolver", "load_fleet()/PUBLISHED_JSON missing"))
     snap = os.path.join(HERE, SNAPSHOT)
-    snap_rel = os.path.relpath(snap, ROOT)
+    snap_rel = os.path.relpath(snap, ROOT).replace("\\", "/")
     if snap_rel not in tracked:
         hits.append((snap_rel, "resolver", "the snapshot every instrument defaults to is untracked"))
     for u in unparsable:

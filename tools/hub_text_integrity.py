@@ -111,11 +111,28 @@ def _resolve(script):
     return None
 
 
+def _interp_exe(interpreter):
+    """Resolve a hub-quoted interpreter to a real executable path.
+
+    Hub cards quote ``.venv/bin/python`` (POSIX). On Windows the same venv lives
+    at ``.venv/Scripts/python.exe`` (same layout deploy_roku._venv_python uses).
+    Falling through to the literal POSIX path would false-convict every card
+    command on a healthy Windows checkout.
+    """
+    if not interpreter.startswith(".venv"):
+        return interpreter
+    if os.name == "nt":
+        win = os.path.join(REPO, ".venv", "Scripts", "python.exe")
+        if os.path.isfile(win):
+            return win
+    return os.path.join(REPO, interpreter)
+
+
 def _missing_modules(interpreter, cache={}):
     """Which imaging/numeric modules this interpreter cannot import (probed once per interpreter)."""
     if interpreter not in cache:
         miss = []
-        exe = os.path.join(REPO, interpreter) if interpreter.startswith(".venv") else interpreter
+        exe = _interp_exe(interpreter)
         for mod in THIRD_PARTY:
             try:
                 r = subprocess.run([exe, "-c", "import %s" % mod], capture_output=True, text=True, cwd=REPO)
@@ -149,14 +166,20 @@ def scan_commands(text):
 
 
 def _docs_markdown():
-    """Every markdown file under docs/, fences and all, as (relative path, text)."""
+    """Every markdown file under docs/, fences and all, as (relative path, text).
+
+    Keys are always `/`-separated so selftest and callers can look up
+    ``docs/stories/README.md`` on Windows too (os.path.relpath yields ``\\``
+    there; measured KeyError on josh-desktop 2026-12-08).
+    """
     out = []
     for root, dirs, files in os.walk(DOCS):
         dirs[:] = [d for d in sorted(dirs) if not d.startswith(".")]
         for name in sorted(files):
             if name.endswith(".md"):
                 fp = os.path.join(root, name)
-                out.append((os.path.relpath(fp, REPO), io.open(fp, encoding="utf-8").read()))
+                out.append((os.path.relpath(fp, REPO).replace("\\", "/"),
+                            io.open(fp, encoding="utf-8").read()))
     return out
 
 
@@ -312,8 +335,9 @@ def selftest():
           % ("clean" if not missing else "convicted %d site(s): %s" % (len(missing), missing[0])))
     bad += 0 if not missing else 1
     ok, _ = scan_commands(real)
+    # ok[0] is a 3-tuple; bare % ok[0] is a TypeError (measured cloud witness 2026-12-08).
     print("  CONTROL every command the hub offers                   -> %s"
-          % ("clean" if not ok else "convicted: %s" % ok[0]))
+          % ("clean" if not ok else "convicted: %s" % (ok[0],)))
     bad += 0 if not ok else 1
     docs = _docs_markdown()
     bad_row, r_line = _plant_row_break(dict(docs)["docs/stories/README.md"])
