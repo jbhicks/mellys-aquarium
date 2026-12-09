@@ -13,7 +13,12 @@ make a gate grade the wrong file". Measured checks, no new art law:
      lod_provenance row and the on-disk bytes equal it (ledger law: rows are
      written when the bytes are produced)
 Exit 0 = manifest is the truth; nonzero = every divergence is printed.
+
+Usage:
+  python tools/webgl/pilot/manifest_check.py
+  python tools/webgl/pilot/manifest_check.py --selftest
 """
+import copy
 import json
 import os
 import re
@@ -26,10 +31,31 @@ sys.path.insert(0, HERE)
 import manifest_build as MB  # noqa: E402
 
 
-def main():
+def _uncurated(section, src):
+    rows = src.get(section)
+    if not isinstance(rows, dict):
+        return rows
+    return {s: {k: v for k, v in row.items() if k != 'behavior'}
+            if isinstance(row, dict) else row for s, row in rows.items()}
+
+
+def c2_sheet_errors(fresh):
+    """C2 only: every recorded sheet file exists with the recorded hash."""
+    errs = []
+    for stem, row in fresh['fish'].items():
+        for tag, ent in row['sheets'].items():
+            p = os.path.join(MB.ROOT, ent['file'])
+            if not os.path.exists(p):
+                errs.append('C2 %s sheet %s missing: %s' % (stem, tag, ent['file']))
+            elif MB.sha(p) != ent['sha256']:
+                errs.append('C2 %s sheet %s hash drift: %s' % (stem, tag, ent['file']))
+    return errs
+
+
+def collect_errors():
     errs = []
     if not os.path.exists(MB.OUT):
-        sys.exit('no manifest - run manifest_build.py')
+        return ['no manifest - run manifest_build.py'], {}
     on_disk = json.load(open(MB.OUT))
     fresh = MB.build()
     # C1: semantic equality (timestamps excluded). The per-fish `behavior` block
@@ -37,12 +63,6 @@ def main():
     # until then manifest_build rewrites cannot carry it, so it is exempted from
     # the staleness diff HERE and gate-convicted where it matters: C9 fails if
     # a rebuild dropped behaviour facts the shipped region still needs.
-    def _uncurated(section, src):
-        rows = src.get(section)
-        if not isinstance(rows, dict):
-            return rows
-        return {s: {k: v for k, v in row.items() if k != 'behavior'}
-                if isinstance(row, dict) else row for s, row in rows.items()}
     # LAW FIX 2026-11-30 (V-38 promotion round): the exemption was applied to the
     # ON-DISK side only, so the moment a builder carried `behavior` forward the check
     # compared stripped disk vs unstripped fresh and cried STALE on a correct file.
@@ -52,13 +72,8 @@ def main():
             diff = sorted(set(_uncurated(key, on_disk) or {}) ^ set(fresh.get(key, on_disk) or {})) or ['(content)']
             errs.append('C1 manifest section %r is STALE (rebuild): %s' % (key, diff))
     # C2 + C3 on the fresh build (it is the current truth if C1 passed)
+    errs.extend(c2_sheet_errors(fresh))
     for stem, row in fresh['fish'].items():
-        for tag, ent in row['sheets'].items():
-            p = os.path.join(MB.ROOT, ent['file'])
-            if not os.path.exists(p):
-                errs.append('C2 %s sheet %s missing: %s' % (stem, tag, ent['file']))
-            elif MB.sha(p) != ent['sha256']:
-                errs.append('C2 %s sheet %s hash drift: %s' % (stem, tag, ent['file']))
         st = row.get('studio')
         if st and st.get('glb_live'):
             p = os.path.join(MB.ROOT, st['glb_live'].lstrip('/'))
@@ -221,13 +236,51 @@ def main():
             if k in entry and k not in b:
                 errs.append('C9 %s: entry carries behaviour key %s that the '
                             'manifest does not record' % (stem, k))
+    return errs, fresh
+
+
+def selftest() -> int:
+    """Live tip PASS; planted missing sheet path must convict C2."""
+    errs, fresh = collect_errors()
+    if errs:
+        print('\n'.join(errs))
+        print('SELFTEST FAIL: live tip manifest is not OK')
+        return 1
+    print('ok     live tip manifest (%d fish)' % len(fresh['fish']))
+
+    planted = copy.deepcopy(fresh)
+    stem = next(iter(planted['fish']))
+    tag = next(iter(planted['fish'][stem]['sheets']))
+    planted['fish'][stem]['sheets'][tag]['file'] = (
+        'images/fish/__manifest_selftest_missing__.png'
+    )
+    forged = c2_sheet_errors(planted)
+    if not forged:
+        print('SELFTEST FAIL: planted missing sheet was not refused')
+        return 1
+    if not any('__manifest_selftest_missing__' in e for e in forged):
+        print('SELFTEST FAIL: refusal did not name planted path')
+        for e in forged:
+            print(' -', e)
+        return 1
+    print('ok     refuse planted missing sheet (%s/%s)' % (stem, tag))
+    print('manifest_check --selftest PASS')
+    return 0
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if '--selftest' in argv:
+        return selftest()
+    errs, fresh = collect_errors()
     if errs:
         print('\n'.join(errs))
         print('manifest check: %d FAIL' % len(errs))
-        sys.exit(1)
+        return 1
     print('manifest check: OK (%d fish, sheets+GLBs resolve, registry joins)'
           % len(fresh['fish']))
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
