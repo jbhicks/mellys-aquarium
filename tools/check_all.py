@@ -329,6 +329,9 @@ QUICK = [
     ("hub-text-integrity", [PY, "tools/hub_text_integrity.py", "--selftest"], 60),
     # Hub card number law (report-only). --selftest only — not ART-10 live suite wire.
     ("card-number-audit", [PY, "tools/webgl/pilot/card_number_audit.py", "--selftest"], 60),
+    # VERIFY-53 pale-spot shape controls (report-only). Offline plants only — no art / no live pale-route wire.
+    ("eye-pale-spot-selftest",
+     [PY, "tools/webgl/pilot/eye_pale_spot_check.py", "--selftest"], 60),
     ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [
