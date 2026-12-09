@@ -41,6 +41,7 @@ FAILS the law (it must not go green) AND the registry is intact.
 
 Usage:
   python v1_parity_check.py            # fleet run + control
+  python v1_parity_check.py --selftest # offline control + incident detector only
   python v1_parity_check.py --freeze   # (re)pin legacy baseline sheet hashes
 """
 import hashlib
@@ -384,9 +385,44 @@ def freeze_baseline():
     print('frozen baseline:', out)
 
 
+def selftest() -> int:
+    """Offline: pinned rejected-yellow control must FAIL; v22 incident replay caught."""
+    print('v1_parity_check --selftest')
+    ctrl = {s: os.path.join(FIX, fn) for s, fn in ((k, CONTROL[k][0]) for k in 'rl')}
+    for s, p in ctrl.items():
+        if not os.path.isfile(p):
+            print('SELFTEST FAIL: missing control fixture %s' % p)
+            return 1
+        got = md5(p)
+        if got != CONTROL[s][1]:
+            print('SELFTEST FAIL: control fixture hash drift %s got %s want %s'
+                  % (p, got, CONTROL[s][1]))
+            return 1
+    print('ok     control fixture hashes')
+
+    ctrl_res = parity_metrics(CONTROL['swim_stem'], turn_r=ctrl['r'], turn_l=ctrl['l'])
+    ctrl_fails, _ = judge(ctrl_res, CONTROL['swim_stem'])
+    ctrl_g3 = [f for f in ctrl_fails if f.startswith('G3')]
+    print('  control fails=%d G3 hits=%d' % (len(ctrl_fails), len(ctrl_g3)))
+    if not ctrl_fails:
+        print('SELFTEST FAIL: negative control PASSED the law - bands too loose')
+        return 1
+    print('ok     rejected yellow bake fails the law')
+
+    reg = json.load(open(REG_PATH))
+    if not incident_self_test(reg):
+        print('SELFTEST FAIL: provenance detector missed the v22 incident replay')
+        return 1
+    print('ok     v22 cross-id incident replay caught')
+    print('v1_parity_check --selftest PASS')
+    return 0
+
+
 def main():
     if '--freeze' in sys.argv:
         freeze_baseline(); return
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     reg = json.load(open(REG_PATH))
     if not os.path.exists(BASE_PATH):
         raise SystemExit('no baseline - run with --freeze once')

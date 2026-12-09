@@ -284,6 +284,9 @@ QUICK = [
     # Full fleet retention stay FULL identity-marks.
     ("identity-mark-selftest",
      [PY, "tools/webgl/pilot/identity_mark_check.py", "--selftest"], 120),
+    # v1 parity: offline rejected-yellow control + v22 incident detector (FULL fleet stays v1-parity).
+    ("v1-parity-selftest",
+     [PY, "tools/webgl/pilot/v1_parity_check.py", "--selftest"], 120),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
     # COORD-GATE-2 (protocol v2.4, INCIDENTS #17): an in-flight BOARD row must name its NEXT action, and a
