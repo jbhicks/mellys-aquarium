@@ -1114,9 +1114,7 @@ simply not registering it in `loadReef` — no production code exists yet.
 
 ## REEF-08 — Plant and foliage motion quality
 
-**Priority/status:** M3 / **Diagnosed + runtime/tooling unlocked 2026-12-02**;
-art/sheet re-bake + Option-A placement refresh remain **human art-promotion gated**
-(raised 2026-11-28).
+**Priority/status:** M3 / **Promoted 2026-12-09 (human-authorized)** — 32f @ 9.6 fps smooth-surge plant sheets (`seagrass`, `limu_a`, `limu_b`), de-haloed cutout edges, Option-A crevice placement, and decorrelated per-instance clocks landed in `images/scenery/` (`plant_motion_probe.py --strict` **8/8 PASS**, `sway_rate_test.py` **S1–S5 PASS**, decoded plant RAM **2.40 MiB <= 2.44 MiB**). Hardware visual soak on `.158` remains separately deploy-gated.
 
 **Report (human):** foliage/plants currently look bad and the motion is very
 low-framerate.
@@ -1238,10 +1236,8 @@ while resident RAM and fps remain within the existing device budget.
 
 **Priority/status:** M2 / Verification. **V-72=E signed 2026-12-08** (APPROVALS row 90): accept
 crossed cutouts for the far layer and open this story for mid-distance scan budget. **2026-12-08
-close-out measured** and pinned by suite stages an-card-asset, 
-eef09-mid-fan,
-
-eef09-post-wire-density / fixture pilot/fixtures/reef09_post_wire_density_v1.txt: mid
+close-out measured** and pinned by suite stages `fan-card-asset`, `reef09-mid-fan`,
+`reef09-post-wire-density` / fixture `pilot/fixtures/reef09_post_wire_density_v1.txt`: mid
 **3×8 = 24 tris** cutouts, far **3×8 = 24 tris** cutouts, sole remaining FanCoralSkin is near
 [3,26] at **44998 tris** (page-load certificate CLEAN). Near stays scan; live browser density
 census stays hand-run / soak. No fleet art rewrite in the pin.

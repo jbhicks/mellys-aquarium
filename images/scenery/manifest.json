@@ -68,27 +68,27 @@
  "sprites": {
   "seagrass": {
    "file": "seagrass_sheet.png",
-   "frame_w": 114,
-   "frame_h": 91,
-   "frames": 16,
-   "bytes": 663936,
-   "fps_hint": 4.8
+   "frame_w": 85,
+   "frame_h": 79,
+   "frames": 32,
+   "bytes": 859520,
+   "fps_hint": 9.6
   },
   "limu_a": {
    "file": "limu_a_sheet.png",
-   "frame_w": 118,
-   "frame_h": 151,
-   "frames": 16,
-   "bytes": 1140352,
-   "fps_hint": 4.8
+   "frame_w": 75,
+   "frame_h": 99,
+   "frames": 32,
+   "bytes": 950400,
+   "fps_hint": 9.6
   },
   "limu_b": {
    "file": "limu_b_sheet.png",
-   "frame_w": 80,
-   "frame_h": 101,
-   "frames": 16,
-   "bytes": 517120,
-   "fps_hint": 4.8
+   "frame_w": 52,
+   "frame_h": 71,
+   "frames": 32,
+   "bytes": 472576,
+   "fps_hint": 9.6
   },
   "anemone": {
    "file": "anemone_sheet.png",
@@ -102,46 +102,51 @@
  "instances": [
   {
    "sprite": "limu_b",
-   "x": 342,
-   "y": 461,
+   "x": 351,
+   "y": 487,
    "frame_offset": 4,
+   "rate": 0.93,
    "slot": "behind_mid"
   },
   {
    "sprite": "limu_b",
-   "x": 862,
-   "y": 457,
-   "frame_offset": 9,
+   "x": 897,
+   "y": 388,
+   "frame_offset": 15,
+   "rate": 1.0,
+   "phase": 0.35,
    "slot": "behind_mid"
   },
   {
    "sprite": "limu_b",
-   "x": 572,
-   "y": 520,
-   "frame_offset": 1,
+   "x": 635,
+   "y": 383,
+   "frame_offset": 25,
+   "rate": 1.07,
+   "phase": 0.7,
    "slot": "behind_mid"
   },
   {
    "sprite": "seagrass",
-   "x": 421,
-   "y": 613,
+   "x": 441,
+   "y": 627,
    "frame_offset": 0,
    "rate": 0.96,
    "slot": "front_mid"
   },
   {
    "sprite": "seagrass",
-   "x": 483,
-   "y": 619,
-   "frame_offset": 5,
+   "x": 503,
+   "y": 633,
+   "frame_offset": 11,
    "rate": 1.045,
    "slot": "front_mid"
   },
   {
    "sprite": "limu_a",
-   "x": 945,
-   "y": 412,
-   "frame_offset": 2,
+   "x": 965,
+   "y": 460,
+   "frame_offset": 6,
    "slot": "front_mid"
   },
   {
@@ -224,8 +229,8 @@
   "frames": 16,
   "note": "frames form a seamless loop (asymmetric surge); play forward, no ping-pong"
  },
- "total_decoded_bytes": 6931328,
- "total_decoded_MiB": 6.61,
- "zip_bytes": 3311503,
- "zip_MB": 3.31
+ "total_decoded_bytes": 6892416,
+ "total_decoded_MiB": 6.57,
+ "zip_bytes": 3336277,
+ "zip_MB": 3.34
 }

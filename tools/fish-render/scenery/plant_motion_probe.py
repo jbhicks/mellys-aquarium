@@ -315,18 +315,19 @@ def run_selftest():
     print("  %s neg: fps=%.1f max_step=%.2fpx churn=%.1f%% (all 3 M1 strobe laws tripped)" % (
         "PASS" if neg_caught else "FAIL", neg["fps"], neg["top_max_step_px"], neg["sil_churn_max_pct"]))
 
-    print("[selftest] 3. Shipped bytes audit (must reproduce known REEF-08 defects cleanly)...")
+    print("[selftest] 3. Shipped bytes audit (REEF-08 promoted: all 8/8 laws must PASS)...")
     shipped = analyze_scenery(SCENERY_DIR)
     by_law = {row["law"]: row["pass"] for row in shipped["laws"]}
-    # 2026-12-09: M4_occlusion healed when open flat sand was carved out of mid_reef.png
-    # (clean_occluder_sand.py), un-burying behind_mid limu_b instances (max 20.5% <= 50%).
-    # Keep M4_occlusion=True pinned so sand cannot re-bury behind_mid plants silently.
-    shipped_ok = (not by_law["M1_fps"] and not by_law["M1_tip_jump"]
-                  and by_law["M4_occlusion"] and not by_law["M5_decorrelation"]
-                  and by_law["M2_base_anchor"] and by_law["M6_ram_budget"])
-    print("  %s shipped baseline signature: M1_fps=%s M1_jump=%s M2_base=%s M4_occ=%s M5_dec=%s M6_ram=%s" % (
-        "PASS" if shipped_ok else "FAIL", by_law["M1_fps"], by_law["M1_tip_jump"],
-        by_law["M2_base_anchor"], by_law["M4_occlusion"], by_law["M5_decorrelation"], by_law["M6_ram_budget"]))
+    # 2026-12-09: REEF-08 smooth 32f@9.6fps plant re-bake & Option-A placement promoted
+    # (rebake_plants_reef08.py). Pin all 8/8 laws PASS on shipped bytes so motion strobe,
+    # cutout halo, occlusion, locked rates, or RAM regressions fail immediately.
+    shipped_ok = bool(shipped["all_pass"])
+    passed_n = sum(1 for row in shipped["laws"] if row["pass"])
+    print("  %s shipped REEF-08 signature: %d/%d laws pass (M1_fps=%s M1_jump=%s M1_churn=%s M2_base=%s M3_halo=%s M4_occ=%s M5_dec=%s M6_ram=%s)" % (
+        "PASS" if shipped_ok else "FAIL", passed_n, len(shipped["laws"]),
+        by_law["M1_fps"], by_law["M1_tip_jump"], by_law["M1_sil_churn"],
+        by_law["M2_base_anchor"], by_law["M3_cutout_halo"], by_law["M4_occlusion"],
+        by_law["M5_decorrelation"], by_law["M6_ram_budget"]))
 
     ok = pos_ok and neg_caught and shipped_ok
     print("plant_motion_probe --selftest:", "PASS" if ok else "FAIL")

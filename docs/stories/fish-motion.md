@@ -111,7 +111,16 @@ from the 3D `dorsal_deg_from_up` probe. On current bytes the yellow film GATES
 PASS and achilles passes all 11 rungs; the copied-sign and 11% dorsal-erase
 forgeries still FAIL. **VERDICT SIGNED 2026-11-26 (`VERIFY-18`, `DECISION-LOG.md` L5763):**
 `adopt bars, drop ±16, keep ±31` — fleet ±31° bank art filming/promotion remains
-human-gated. **ROKU RUNTIME CLAUSE 5 + POSE HYGIENE LANDED 2026-12-02 (`source/fish_behavior.brs`):**
+human-gated. **2026-12-09 GPU CANDIDATE FILMING (`pitchbank_film.py --gpu`, RTX 4070 Ti):**
+wired `--gpu` (`browser_args.py`) and `--shot-port` into `pitchbank_film.py` and filmed
+all **19** 3D fleet species (209 frames at 3200×1800) in **74.34 s** (**3.34–4.55 s/species**,
+0 HTTP/shader/clip/anchor errors; candidate negatives in scratch, shipped `images/fish/*`
+untouched). V-18 gate score: **6/19 PASS** (`yellow_tang`, `parrotfish`, `spotfin`,
+`moorish_idol`, `raccoon_butterfly`, `hawaiian_sergeant`), **8/13** failures solely missing
+inline 3D `dorsal_deg_from_up` roll witness (PCA fallback `same_sign`; **14/19** pass with
+3D roll), **1/13** hairline `ref_yaw30` area miss (`ornate_butterfly` `0.8846` vs `0.89`),
+and **4/13** body/fin geometry limits against yellow-tang-calibrated silhouette bars
+(`cleaner_wrasse`, `mandarin_fish`, `queen_angelfish`, `green_chromis`). **ROKU RUNTIME CLAUSE 5 + POSE HYGIENE LANDED 2026-12-02 (`source/fish_behavior.brs`):**
 `turn2ArcParams(f, m2, spd0)` now drives `startTurn2` duration and mid-arc speed
 dip from behavior state and approach speed while preserving the cruise baseline
 (measured under `brs-node` in `tools/sim/fish_motion_laws.py`: `yellow_tang`

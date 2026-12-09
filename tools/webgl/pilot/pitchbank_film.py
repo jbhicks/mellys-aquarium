@@ -12,7 +12,7 @@
 # the achilles steep_dive false-fill) and the dorsal pair-gap >= 15 px (false-failed
 # the symmetric yellow disc at 9/8 px). Negative controls: /tmp/opencode/v18_controls.py
 # runs the copied-sign and 11% dorsal-erase forgeries through THIS gate path.
-# usage: python pitchbank_film.py [species] [--port 8091] [--out path/to/dir]
+# usage: python pitchbank_film.py [species] [--port 8091] [--shot-port 8082] [--out path/to/dir] [--gpu]
 import argparse
 import glob
 import json
@@ -27,6 +27,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
+import browser_args  # shared SwiftShader default / opt-in --gpu Chromium flags
 import posture_bars as PB  # canonical law: area_grade / bank_grade / PAIRS
 
 # rungs per S2: pitch sign = runtime law (climb = negative rotation.x); bank carries partial yaw
@@ -96,14 +97,85 @@ def ensure_server(port, script_path, spawned_servers):
             raise RuntimeError(f"Server at port {port} failed to start")
 
 
+def launch_browser(pw, browser_path=None, gpu=False):
+    """Launch Chromium with browser_args (SwiftShader default; --gpu / AQUARIUM_WEBGL_GPU=1 hardware)."""
+    launch_kwargs = {
+        'headless': True,
+        'args': browser_args.chromium_args(gpu=gpu),
+    }
+    if browser_path:
+        launch_kwargs['executable_path'] = browser_path
+    elif os.path.exists('/usr/bin/chromium'):
+        launch_kwargs['executable_path'] = '/usr/bin/chromium'
+
+    try:
+        return pw.chromium.launch(**launch_kwargs)
+    except Exception:
+        launch_kwargs.pop('executable_path', None)
+        try:
+            return pw.chromium.launch(**launch_kwargs)
+        except Exception:
+            launch_kwargs['channel'] = 'chrome'
+            return pw.chromium.launch(**launch_kwargs)
+
+
+def load_driver_src(shot_port=8082):
+    src = open(os.path.join(HERE, 'turn_film_driver.js'), encoding='utf8').read()
+    if shot_port != 8082:
+        src = src.replace('http://127.0.0.1:8082/shot?name=', f'http://127.0.0.1:{shot_port}/shot?name=')
+    return src
+
+
+def film_species_on_browser(browser, bid, amp, port=8091, shot_port=8082, driver_src=None):
+    """Film POSES for one bake ID on an already-launched Playwright browser."""
+    if driver_src is None:
+        driver_src = load_driver_src(shot_port=shot_port)
+    for stale in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-posture-%s-f*' % bid)):
+        try:
+            os.remove(stale)
+        except OSError:
+            pass
+    pg = browser.new_page(viewport={'width': 1600, 'height': 900})
+    pg.set_default_timeout(240000)
+    errs = []
+    pg.on('console', lambda m: errs.append(m.text[:90]) if 'Shader Error' in m.text else None)
+    pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
+    try:
+        pg.goto(f'http://127.0.0.1:{port}/tools/webgl/?bake={bid}&frames=1&v=pb-1120',
+                wait_until='load', timeout=120000)
+        t0 = time.time()
+        while time.time() - t0 < 240:
+            if pg.evaluate('() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)'):
+                break
+            time.sleep(0.5)
+        else:
+            raise SystemExit('fish page never booted')
+        gl_renderer = pg.evaluate("""() => {
+            try {
+                const gl = window.__renderer && window.__renderer.getContext && window.__renderer.getContext();
+                if (!gl) return 'unknown';
+                const ext = gl.getExtension('WEBGL_debug_renderer_info');
+                return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+            } catch (e) { return 'err:' + e; }
+        }""")
+        res = pg.evaluate('(async () => { %s ; return await window.__filmPosture(%s, %s, %s, "B-posture-%s"); })()'
+                          % (driver_src, json.dumps(bid), amp, json.dumps(POSES), bid))
+        res['gl_renderer'] = gl_renderer
+        return res, errs
+    finally:
+        pg.close()
+
+
 def main():
     from fleet_film_run import fishcore_amp, STEM  # canonical amp law + id->stem map
 
     parser = argparse.ArgumentParser(description="Film witness-rung posture set for a species.")
     parser.add_argument("species", nargs="?", default="yellow", help="Bake ID / species stem (default: yellow)")
     parser.add_argument("--port", type=int, default=8091, help="Studio server port (default: 8091)")
+    parser.add_argument("--shot-port", type=int, default=8082, help="Shot server port (default: 8082)")
     parser.add_argument("--out", default=None, help="Output directory for negatives (default: /tmp/opencode/pbmove or tempdir)")
     parser.add_argument("--browser-path", default=None, help="Custom browser executable path")
+    browser_args.add_gpu_arg(parser)
     args = parser.parse_args()
 
     bid = args.species
@@ -113,56 +185,27 @@ def main():
             bid = inv[bid]
 
     port = args.port
+    shot_port = args.shot_port
     if args.out:
         out = os.path.abspath(args.out)
     else:
         out = '/tmp/opencode/pbmove' if os.path.isdir('/tmp') else os.path.join(tempfile.gettempdir(), 'pbmove')
 
+    amp = fishcore_amp(STEM[bid])
+    driver_src = load_driver_src(shot_port=shot_port)
     spawned_servers = []
     try:
         ensure_server(port, os.path.join(ROOT, "tools", "webgl", "serve.py"), spawned_servers)
-        ensure_server(8082, os.path.join(ROOT, "tools", "webgl", "shot_server.py"), spawned_servers)
+        ensure_server(shot_port, os.path.join(ROOT, "tools", "webgl", "shot_server.py"), spawned_servers)
 
         with __import__('playwright.sync_api', fromlist=['sync_playwright']).sync_playwright() as pw:
-            launch_kwargs = {
-                'headless': True,
-                'args': [
-                    '--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle',
-                    '--use-angle=swiftshader', '--enable-unsafe-swiftshader'
-                ]
-            }
-            if args.browser_path:
-                launch_kwargs['executable_path'] = args.browser_path
-            elif os.path.exists('/usr/bin/chromium'):
-                launch_kwargs['executable_path'] = '/usr/bin/chromium'
-
+            b = launch_browser(pw, browser_path=args.browser_path, gpu=args.gpu)
             try:
-                b = pw.chromium.launch(**launch_kwargs)
-            except Exception:
-                launch_kwargs.pop('executable_path', None)
-                launch_kwargs['channel'] = 'chrome'
-                b = pw.chromium.launch(**launch_kwargs)
-
-            pg = b.new_page(viewport={'width': 1600, 'height': 900})
-            pg.set_default_timeout(240000)
-            errs = []
-            pg.on('console', lambda m: errs.append(m.text[:90]) if 'Shader Error' in m.text else None)
-            pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
-            pg.goto(f'http://127.0.0.1:{port}/tools/webgl/?bake={bid}&frames=1&v=pb-1120',
-                    wait_until='load', timeout=120000)
-            t0 = time.time()
-            while time.time() - t0 < 240:
-                if pg.evaluate('() => !!(window.__dbg && window.__dbg.fish && window.pauseAll)'):
-                    break
-                time.sleep(2)
-            else:
-                raise SystemExit('fish page never booted')
-            src = open(os.path.join(HERE, 'turn_film_driver.js'), encoding='utf8').read()
-            amp = fishcore_amp(STEM[bid])
-            res = pg.evaluate('(async () => { %s ; return await window.__filmPosture(%s, %s, %s, "B-posture-%s"); })()'
-                              % (src, json.dumps(bid), amp, json.dumps(POSES), bid))
-            pg.close()
-            b.close()
+                res, errs = film_species_on_browser(
+                    b, bid, amp, port=port, shot_port=shot_port, driver_src=driver_src
+                )
+            finally:
+                b.close()
     finally:
         for proc in spawned_servers:
             try:
@@ -178,10 +221,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     with open(out + '.json', 'w') as f:
         json.dump(res, f)
-    for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-posture-%s-f*.png' % bid)):
+    for f in glob.glob(os.path.join(ROOT, 'tools/webgl/shots/B-posture-%s-f*' % bid)):
         shutil.move(f, os.path.join(out, os.path.basename(f)))
     negs = sorted(glob.glob(os.path.join(out, 'B-posture-%s-f*.png' % bid)))
-    print('amp', amp, 'negatives', len(negs), 'shader/page errors', errs[:2])
+    print('amp', amp, 'negatives', len(negs), 'renderer', res.get('gl_renderer', 'unknown'), 'shader/page errors', errs[:2])
     print(json.dumps(res['poses'], indent=None))
     ok = True
     lev = res['poses'][0]

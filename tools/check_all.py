@@ -89,6 +89,8 @@ QUICK = [
     ("reef-anchors", [PY, "tools/fish-render/scenery/reef_anchors.py", "--check"], 300),
     ("caustics", [PY, "tools/fish-render/scenery/caustics_gate.py"], 300),
     ("floor", [PY, "tools/fish-render/scenery/floor_gate.py"], 300),
+    # Option A scenery sand-occlusion & boulder pinhole regression probe (selftest).
+    ("scenery-sand-occlusion", [PY, "tools/webgl/pilot/scenery_sand_occlusion_probe.py", "--selftest"], 60),
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),
     # FISH-ART-01: the asset manifest must be current and every recorded file must resolve.
     # --selftest covers live tip + planted missing-sheet C2 refusal.
@@ -131,6 +133,8 @@ QUICK = [
      [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py", "--selftest"], 60),
     ("fish-art03-holes-census",
      [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py"], 120),
+    # FISH-ART-03: simulator-composite hole/border-clip/depth-scale/night probe (selftest).
+    ("fish-art03-composite", [PY, "tools/webgl/pilot/fish_art03_composite_probe.py", "--selftest"], 60),
     # FLEET-01 Hawaii palette census tip attestation (method v2, 24 species, frame 6).
     # Pins fleet_palette_census_v3.txt totals + open y/o+pink targets; live sheet
     # re-measure refuses silent pigment drift. V-74 B tone residue stays on
@@ -526,16 +530,38 @@ def brs_sim():
         return "brs-sim", "FAIL", time.time() - t0, p.returncode
     # a healthy channel loop never exits: boot witness = run to the timeout,
     # PASS iff the aquarium boot line printed and no BrightScript crash did.
-    # Windows: bare "npx" is a .cmd; CreateProcess raises WinError 2 without
-    # the extension (josh-desktop 2026-12-09). Prefer npx.cmd like curl.exe.
-    npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+    # Prefer local node + brs.cli.js when installed (avoids cmd.exe wrapper and
+    # works offline); fall back to npx.cmd/npx. Tree-kill on timeout so
+    # orphaned grandchildren on Windows cannot hold stdout pipes open forever.
+    local_cli = os.path.join(ROOT, "node_modules", "brs-node", "bin", "brs.cli.js")
+    node_bin = shutil.which("node.exe") or shutil.which("node")
+    if os.path.isfile(local_cli) and node_bin:
+        cmd = [node_bin, local_cli, "dist/aquarium.zip", "-a", "60"]
+    else:
+        npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+        cmd = [npx, "-y", "brs-node", "dist/aquarium.zip", "-a", "60"]
     try:
-        r = subprocess.run([npx, "-y", "brs-node", "dist/aquarium.zip", "-a", "60"],
-                           cwd=ROOT, capture_output=True, text=True, timeout=45)
-        out = r.stdout + r.stderr
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
-        out += (e.stderr or b"").decode() if isinstance(e.stderr, bytes) else (e.stderr or "")
+        popen_kw = dict(cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if os.name != "nt":
+            popen_kw["start_new_session"] = True
+        proc = subprocess.Popen(cmd, **popen_kw)
+        try:
+            stdout, stderr = proc.communicate(timeout=45)
+        except subprocess.TimeoutExpired:
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            else:
+                import signal
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            try:
+                stdout, stderr = proc.communicate(timeout=5)
+            except subprocess.TimeoutExpired:
+                stdout, stderr = "", ""
+        out = (stdout or "") + (stderr or "")
     except FileNotFoundError:
         print("[N/A ] %-14s %5.1fs  npx/brs-node unavailable" % ("brs-sim", time.time() - t0))
         return "brs-sim", "N/A", time.time() - t0, 0
