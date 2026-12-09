@@ -118,6 +118,72 @@ async ([W, H]) => {
 """
 
 
+
+def _row_name(r):
+    """Table printer key. JS census emits label; family-only is a hard error."""
+    name = r.get("label")
+    if not name:
+        raise SystemExit(
+            "label required (row has family=%r, no label)" % (r.get("family"),)
+        )
+    return name
+
+
+def print_density_table(rows, flag):
+    """Human table path that --suite/--json never exercise."""
+    print("\nover-dense at this view (>%.0f triangles per square pixel):" % flag)
+    print("%-34s %6s %11s %10s %9s %8s" % ("instance", "dist", "screen px", "triangles", "tri/px2", "LODs"))
+    n_bad = 0
+    for r in rows:
+        t = r.get("tri_per_px2")
+        if t is None or t <= flag:
+            continue
+        n_bad += 1
+        name = _row_name(r)
+        print("%-34s %6.1f %11s %10s %9.1f %8s" % (
+            name[:34], r["dist"],
+            "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t,
+            ",".join(str(x) for x in r["lod_levels"]) or "-"))
+    if not n_bad:
+        print("  none")
+    print("\nlegible-but-thin (2..%.0f tri/px2):" % flag)
+    for r in rows:
+        t = r.get("tri_per_px2")
+        if t is None or t > flag or t < 2:
+            continue
+        name = _row_name(r)
+        print("  %-32s dist %5.1f  %6s  %9s tris  %5.1f tri/px2" % (
+            name[:32], r["dist"],
+            "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t))
+    print("\nREEF-DENSITY %s (%d of %d on-screen families over %.0f tri/px2)"
+          % ("FLAGGED" if n_bad else "CLEAR", n_bad, len(rows), flag))
+    return n_bad
+
+
+def selftest():
+    """No :8091. Exercises label-keyed printer; family-only must fail loud."""
+    good = [{
+        "label": "fan_med", "kind": "scene", "dist": 12.0,
+        "screen_px": [40, 40], "tris": 20000, "tri_per_px2": 12.5,
+        "lod_levels": [0], "on_screen": True,
+    }]
+    print_density_table(good, flag=8.0)
+    planted = [{
+        "family": "orphan", "kind": "scene", "dist": 9.0,
+        "screen_px": [10, 10], "tris": 1000, "tri_per_px2": 10.0,
+        "lod_levels": [0], "on_screen": True,
+    }]
+    try:
+        print_density_table(planted, flag=8.0)
+    except SystemExit as exc:
+        if "label required" not in str(exc):
+            raise SystemExit("selftest: wrong failure: %s" % exc)
+    else:
+        raise SystemExit("selftest: family-only row did not fail loud")
+    print("reef_screen_density --selftest PASS")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--url", default="http://127.0.0.1:8091/tools/webgl/")
@@ -125,12 +191,16 @@ def main():
     ap.add_argument("--size", default="1280,800")
     ap.add_argument("--flag", type=float, default=8.0, help="tri/px^2 above which an object is over-dense")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="no browser: exercise label-keyed table printer")
     ap.add_argument("--suite", action="store_true",
                     help="check_all stage mode: report-only. Prints the same JSON as --json "
                          "on success; on ANY failure (server down, browser error) prints one "
                          "server_down_or_error line and exits 0, so the stage can never redden "
                          "the suite.")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
     w, h = [int(x) for x in a.size.split(",")]
     vp = [float(x) for x in a.view.split(",")]
     try:
@@ -161,28 +231,7 @@ def main():
         return 0
     print("\nscene: %s triangles in %d root instances; %d reef instances on screen from this view"
           % ("{:,}".format(res["total"]["scene_tris"]), res["total"]["instances"], len(rows)))
-    print("\nover-dense at this view (>%.0f triangles per square pixel):" % a.flag)
-    print("%-34s %6s %11s %10s %9s %8s" % ("instance", "dist", "screen px", "triangles", "tri/px2", "LODs"))
-    n_bad = 0
-    for r in rows:
-        t = r.get("tri_per_px2")
-        if t is None or t <= a.flag:
-            continue
-        n_bad += 1
-        print("%-34s %6.1f %11s %10s %9.1f %8s" % (r["label"][:34], r["dist"],
-              "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t,
-              ",".join(str(x) for x in r["lod_levels"]) or "-"))
-    if not n_bad:
-        print("  none")
-    print("\nlegible-but-thin (2..%.0f tri/px2):" % a.flag)
-    for r in rows:
-        t = r.get("tri_per_px2")
-        if t is None or t > a.flag or t < 2:
-            continue
-        print("  %-32s dist %5.1f  %6s  %9s tris  %5.1f tri/px2" % (r["label"][:32], r["dist"],
-              "%dx%d" % (r["screen_px"][0], r["screen_px"][1]), "{:,}".format(r["tris"]), t))
-    print("\nREEF-DENSITY %s (%d of %d on-screen families over %.0f tri/px2)"
-          % ("FLAGGED" if n_bad else "CLEAR", n_bad, len(rows), a.flag))
+    print_density_table(rows, a.flag)
     return 0
 
 
