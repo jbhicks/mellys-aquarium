@@ -290,6 +290,9 @@ QUICK = [
     # turn2 pacing EXIT law offline plant (no brs-node). Live capture stays hand-run / --log.
     ("turn2-pacing-selftest",
      [PY, "tools/webgl/pilot/turn2_pacing_check.py", "--selftest"], 60),
+    # Frozen-frame GTAO-stale refute: offline fixture pin (no playwright / :8091). Live re-record stays hand-run.
+    ("frozen-frame-selftest",
+     [PY, "tools/webgl/pilot/frozen_frame_staleness.py", "--selftest"], 60),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
     # COORD-GATE-2 (protocol v2.4, INCIDENTS #17): an in-flight BOARD row must name its NEXT action, and a

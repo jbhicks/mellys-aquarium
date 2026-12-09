@@ -32,17 +32,29 @@ REPORT-ONLY - it edits no file except the record you name, and it re-enables eve
 usage (repo root, studio served on :8091):
     python3 tools/webgl/pilot/frozen_frame_staleness.py --record tools/webgl/pilot/fixtures/frozen_frame_staleness_v1.txt
     python3 tools/webgl/pilot/frozen_frame_staleness.py --only "all passes"     # quick single-pipeline answer
+    python3 tools/webgl/pilot/frozen_frame_staleness.py --selftest              # offline fixture pin (no :8091)
 """
 import argparse
 import datetime
 import json
 import os
 import sys
-
-from playwright.sync_api import sync_playwright
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+DEFAULT_FIXTURE = os.path.join(HERE, "fixtures", "frozen_frame_staleness_v1.txt")
+EXPECTED_VERDICTS = {
+    "verdict, camera nudge": ("first read is not the frame in NO pipeline "
+                              "(the first read is the frame)"),
+    "verdict, sheet hidden": ("first read is not the frame in NO pipeline "
+                              "(the first read is the frame)"),
+    "verdict, at rest": ("reads that differ at all in NO pipeline "
+                         "(a frozen frame holds bit-identical)"),
+    "verdict, right after writing pass.enabled": (
+        "first read not the frame in NO pipeline "
+        "(a pass toggle needs no throwaway frame either)"),
+}
 DEFAULT_URL = "http://127.0.0.1:8091/tools/webgl/"
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"]
@@ -285,6 +297,129 @@ def artifact_verdict(r):
                                                    format(mv[0]["px_changed"], ",")))
 
 
+def parse_record(path):
+    """Read a tracked record: verdict lines plus the raw json blob the --record writer appends."""
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    verdicts = {}
+    for line in text.splitlines():
+        if not line.startswith("verdict, "):
+            continue
+        key, _, val = line.partition(": ")
+        verdicts[key] = val
+    marker = "raw json:"
+    jstart = text.find(marker)
+    blob = None
+    if jstart >= 0:
+        try:
+            blob = json.loads(text[jstart + len(marker):].strip())
+        except json.JSONDecodeError:
+            blob = None
+    return {"path": path, "text": text, "verdicts": verdicts, "json": blob}
+
+
+def record_errors(rec):
+    """Refuse PASS unless the record says drawn pipelines need no throwaway frame after a change."""
+    errs = []
+    if not isinstance(rec, dict):
+        rec = parse_record(rec)
+    text = rec.get("text") or ""
+    if "0.836" not in text:
+        errs.append("history must name the false 0.836 luma claim under test")
+    if "NOT A DRAWN FRAME" not in text:
+        errs.append("no-RenderPass configs must be labelled NOT A DRAWN FRAME")
+    for key, want in EXPECTED_VERDICTS.items():
+        got = rec["verdicts"].get(key)
+        if got != want:
+            errs.append("%s: want %r, got %r" % (key, want, got))
+    blob = rec.get("json")
+    if not blob or "pipelines" not in blob:
+        errs.append("raw json: missing pipelines[]")
+        return errs
+    for r in blob["pipelines"]:
+        if not r.get("drawn_frame") or r.get("black"):
+            continue
+        label = r.get("label", "?")
+        for field in ("steps_at_rest", "steps_after_config_write"):
+            for i, d in enumerate(r.get(field) or []):
+                if d.get("px_changed"):
+                    errs.append("%s: %s read pair %d claims %s px moved (consecutive reads must agree)"
+                                 % (label, field, i + 2, d["px_changed"]))
+        for c in r.get("changes") or []:
+            for i, d in enumerate(c.get("steps_vs_previous") or []):
+                if d.get("px_changed"):
+                    errs.append(("%s: after %s, read%d vs read%d claims %s px moved "
+                                   "(old false law: first read after scene change is stale)")
+                                 % (label, c.get("change"), i + 2, i + 1, d["px_changed"]))
+            u = c.get("undo_vs_baseline") or {}
+            if u.get("px_changed"):
+                errs.append("%s: undo after %s did not return the frame (%s px)"
+                            % (label, c.get("change"), u["px_changed"]))
+        uall = r.get("undo_all_vs_baseline") or {}
+        if uall.get("px_changed"):
+            errs.append("%s: everything undone did not return the frame (%s px)"
+                        % (label, uall["px_changed"]))
+    return errs
+
+
+def selftest():
+    """Offline: the tracked record attests; a planted old-law verdict is refused."""
+    fails = 0
+
+    def chk(name, ok, det=""):
+        nonlocal fails
+        if not ok:
+            fails += 1
+        print("  %-52s %s%s" % (name, "PASS" if ok else "FAIL", ("  " + det) if det else ""))
+
+    print("frozen_frame_staleness --selftest")
+    fixture = DEFAULT_FIXTURE if os.path.isfile(DEFAULT_FIXTURE) else None
+    if not fixture:
+        print("SELFTEST FAIL: missing fixture %s" % DEFAULT_FIXTURE)
+        return 1
+    good = parse_record(fixture)
+    good_errs = record_errors(good)
+    chk("tracked fixture attests refuted GTAO-stale law", not good_errs,
+        good_errs[0] if good_errs else "")
+
+    with tempfile.TemporaryDirectory() as td:
+        forged = os.path.join(td, "forged.txt")
+        text = good["text"]
+        old = ("verdict, camera nudge: " + EXPECTED_VERDICTS["verdict, camera nudge"])
+        new = ("verdict, camera nudge: first read is not the frame in "
+               "all passes enabled (the shipped composer, what every probe renders)")
+        if old not in text:
+            chk("forge plant (verdict swap)", False, "tracked fixture layout changed")
+        else:
+            with open(forged, "w", encoding="utf8") as fh:
+                fh.write(text.replace(old, new, 1))
+            forged_errs = record_errors(parse_record(forged))
+            chk("forged verdict (old GTAO-stale law) refused PASS",
+                bool(forged_errs) and any("verdict, camera nudge" in e for e in forged_errs),
+                forged_errs[0] if forged_errs else "plant not caught")
+
+        stale_json = os.path.join(td, "stale_steps.txt")
+        blob = json.loads(json.dumps(good["json"]))
+        ship = next(p for p in blob["pipelines"] if p["drawn_frame"] and not p["black"]
+                    and "all passes enabled" in p["label"])
+        ship["changes"][0]["steps_vs_previous"][0] = {
+            "mean_abs": 0.8362, "max_abs": 82.4, "px_changed": 151695}
+        lines = good["text"].split("raw json:")[0].rstrip() + "\n\nraw json:" + json.dumps(blob, indent=1) + "\n"
+        with open(stale_json, "w", encoding="utf8") as fh:
+            fh.write(lines)
+        stale_errs = record_errors(parse_record(stale_json))
+        chk("forged 0.8362 luma / 151,695 px stale signature refused",
+            any("151695" in e or "151,695" in e for e in stale_errs)
+            or any("steps_vs_previous" in e or "scene change" in e for e in stale_errs),
+            stale_errs[0] if stale_errs else "plant not caught")
+
+    if fails:
+        print("frozen_frame_staleness selftest: FAILED (%d)" % fails)
+        return 1
+    print("frozen_frame_staleness --selftest PASS")
+    return 0
+
+
 def report(r):
     print(r["label"])
     print("  state %s" % json.dumps(r["state"]))
@@ -328,7 +463,13 @@ def main():
     ap.add_argument("--record", default=None, metavar="PATH", help="write the tracked record here")
     ap.add_argument("--only", default=None, metavar="SUBSTRING",
                     help="run only pipelines whose label contains this (for a quick single-pipeline answer)")
+    ap.add_argument("--selftest", action="store_true",
+                    help="offline fixture pin (no playwright / :8091)")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+
+    from playwright.sync_api import sync_playwright
 
     results = []
     with sync_playwright() as pw:

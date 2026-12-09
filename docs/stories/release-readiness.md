@@ -59,19 +59,19 @@ defaults.
 
 ### Current evidence
 
-- Root directory is compact (**6** tracked files: `.gitattributes`, `.gitignore`,
-    `AGENTS.md`, `README.md`, `bsconfig.json`, `manifest`), and `tools/artifacts.json`
-  defines git-ignored cache rules (`BAKE-03`), **but**:
-  - One-off investigation scripts have accumulated inside `tools/fish-photo/`
-    (`fa09_ab3.py`, `fa09_tail_diag.py`, `fa09_tail_grid.py`, `fa09_tail_zoom2.py`,
-    etc.) and `tools/webgl/` (`bake_sheets.py` deprecated since `BAKE-01`).
-  - Multi-agent coordination files (`tools/webgl/coord/BOARD.md`) still carry an
-    unresolved `Slot C` checkout note, and several helper scripts default to
-    `192.168.1.49` / `192.168.1.158` instead of reading environment variables
-    (`ROKU_HOST`, `AQUARIUM_HUB_URL`) with documented fallbacks.
-  - ~~Two superseded remote branches remain~~ **CLEARED 2026-12-01:** `origin`
-    carries only `main` (measured `git ls-remote --heads origin`); the branches
-    named here had already been deleted upstream. APPROVALS row 18 is closed.
+**Status: Done (2026-12-01)** — Index `REL-01` closed; suite stage `repo-hygiene`
+(`tools/repo_hygiene.py --selftest`) keeps the hygiene laws green on tip.
+
+- Root stays compact (tracked root files + `tools/artifacts.json` BAKE-03 ignore
+  classes). One-off FA09 / bake diagnostics live under archive paths or are no
+  longer imported by active gates.
+- `tools/roku_config.py` (and related helpers) resolve host/hub via env
+  (`ROKU_HOST`, `AQUARIUM_HUB_URL`, …) with documented fallbacks — hardcoded
+  home-LAN defaults are not the standing deploy path.
+- BOARD **Slot C** is **RESOLVED AS DORMANT** (2026-12-02, VERIFY-49 word) —
+  the older “unresolved Slot C” note below is history.
+- Remote branch prune (APPROVALS row 18) remains **CLEARED 2026-12-01:**
+  `origin` carries `main` (measured then); no reopen required for REL-01.
 
 ### Implementation shape
 
