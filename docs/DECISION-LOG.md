@@ -9751,3 +9751,8 @@ V-64..V-71.
   word. FLEET-01 / fleet-palette story prose updated from QUEUED to EXECUTED.
 - **Ledger.** APPROVALS new top row 92 records the walk; row 17 carries the
   1a/2b reaffirmation note.
+
+## 2026-12-09 — VERIFY-76 verdict (OpenCode click): A - make the ring shape the rule: the arc decides for every fish, bright ones included, and the brightness number is reported but never fails a fish. Evidence on the card: per-rung fleet digest (pilot/fixtures/v76_rung_digest_v1.txt) and the discriminating-cells panel (v76_options_panel_v1.png) - the four shape-PASS/brightness-FAIL fish and the three shape-dead/brightness-near cells are measured there. Human-verified baseline is 3 rows, stated on the card. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-09: **A - make the ring shape the rule: the arc decides for every fish, bright ones included, and the brightness number is reported but never fails a fish. Evidence on the card: per-rung fleet digest (pilot/fixtures/v76_rung_digest_v1.txt) and the discriminating-cells panel (v76_options_panel_v1.png) - the four shape-PASS/brightness-FAIL fish and the three shape-dead/brightness-near cells are measured there. Human-verified baseline is 3 rows, stated on the card.**
+- VERIFY-76 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

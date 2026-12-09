@@ -1,0 +1,19 @@
+V-76 options panel v1 manifest (built 2026-12-09, existing tracked assets only, no new renders)
+panel: tmp/v76/v76_options_panel_v1.png  size 1128x911 px
+font helper: panel_font.fonts() USED (title/heading/body/mono, legibility-guarded)
+splitter: eye_readability_probe.split_cells (the gate's only 5-cell splitter); eye crop centered on
+  disc anchor from re-running probe measure_cell on the SAME tracked sheet bytes (scan json rows
+  carry no coordinates; cell-centre fallback NOT needed - all 3 rows anchored)
+digest numbers verbatim from tmp/v76/rung_digest_v1.txt TOP1-3
+row flame_angel_r cell 4
+  sheet: images/fish/turn2_flame_angel_r.png
+  sha256: d9c9dca5282d3d6cde755691bebd455bfde6418f903f8282cc1cfd42daa6c7fd
+  anchor: disc (285,212) r=3 @6x
+row stripebelly_puffer_r cell 2
+  sheet: images/fish/turn2_stripebelly_puffer_r.png
+  sha256: 5afcb74cff150a0fb9cc957b7f995f84327c3259677748e51a9e51a0aca6a4ed
+  anchor: disc (519,152) r=21 @6x
+row stripebelly_puffer_r cell 0
+  sheet: images/fish/turn2_stripebelly_puffer_r.png
+  sha256: 5afcb74cff150a0fb9cc957b7f995f84327c3259677748e51a9e51a0aca6a4ed
+  anchor: disc (592,151) r=25 @6x
