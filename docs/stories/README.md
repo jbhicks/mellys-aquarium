@@ -29,7 +29,7 @@ a species-specific exception is considered.
 ## Active operational priorities (2026-12-05 sync; supersedes 2026-12-02)
 
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/APPROVALS.md`, `docs/DECISION-LOG.md`,
-and `main` tip past `204b3d3` (2026-12-08 evening; earlier sync was `523ab94` 2026-12-05).
+and `main` tip past `8ff0a54` (2026-12-08 evening through #72; earlier sync markers `204b3d3` / `523ab94`).
 
 **Device facts, measured over ECP on 2026-12-04.** `3830R` **`.158`** is on-LAN,
 `developer-enabled=true`, and its screensaver slot reports
@@ -98,7 +98,7 @@ change both in the same commit.
 | FISH-MOVE-06 | M1 | Done (2026-11-27) — `V-19` signed "bake C-bend"; all 18 3D species promoted & shipped v0.25.40+ | — | — | Curved vertebral kinematics for baked turn poses |
 | FISH-MOVE-07 | P0 (M1) | Done (2026-11-29; pitch-sign fix 2026-12-02) — bilinear pitch & climb decoupling shipped v0.25.43 (`V-29`); 2026-12-02 `updatePitchPose` Roku CCW-positive `DrawRotatedObject` sign inversion fixed (`-p.dir * f.face * p.rung`) & locked by `FM07-PITCH-SIGN` (12/12 theta+pixel PASS in `fish_motion_laws.py` 11/11 PASS) | — | — | Eliminate jagged/pixelly diagonal poses |
 | FISH-MOVE-08 | P1 | Done (2026-11-29) — far-fish occlusion ceiling above `mid_reef` shipped v0.25.43, witnessed OK (`V-29`); 2026-12-02 extended to `stepTurn2` far-weave (`farReefCapY`) + `fish_motion_laws.py` (`FM08-SPAWN-CAP` 23/23, `FM08-WEAVE-CAP`) | — | — | Far-fish occlusion ceiling above the mid reef |
-| FLEET-01 | M1b | In progress — 24 species live; census pin tip `e7fa161` (historical attestation; `main` tip past `1c8149f`) re-attest matches 2026-12-02 (`y/o 34.8%`, `pink 2.4%`, `green 11.2%`, `cyan 21.6%`, `red 8.3%`; 3/5 targets); suite `fleet-palette-census` + V-74 B `tone-fidelity` closed; garibaldi display rename stays human-gated | art | — | Hawaii-plausible palette expansion and direct-2D cutouts |
+| FLEET-01 | M1b | In progress — 24 species live; census pin tip `e7fa161` (historical attestation; `main` tip past `8ff0a54`) re-attest matches 2026-12-02 (`y/o 34.8%`, `pink 2.4%`, `green 11.2%`, `cyan 21.6%`, `red 8.3%`; 3/5 targets); suite `fleet-palette-census` + V-74 B `tone-fidelity` closed; garibaldi display rename stays human-gated | art | — | Hawaii-plausible palette expansion and direct-2D cutouts |
 | REEF-01 | M2 | Done | — | — | Correct rock dimensions, placement, and contact |
 | REEF-02 | M2 | Done (determinism); composition via REEF-05/06 | — | — | Coherent layered reef composition and Roku scenery bake |
 | REEF-03 | M2 | In progress | art | — | Coral/rock material fidelity and soft-life movement |
@@ -116,7 +116,7 @@ change both in the same commit.
 | BAKE-05 | M5 | Done (2026-11-27) — dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; pilot archive hygiene complete | — | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed v0.25.30–v0.25.44; the `.244` clause retired by human word 2026-12-05) | — | 49 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | — | Incremental BrightScript modularization |
-| ROKU-03 | M0/M5 | Verification — 18.3 h `v0.25.43/44` soak clean (0 errors); **`v0.25.47` soak lane on `.158`** since 2026-12-04; **2026-12-08 evening tip-check:** `.158` ECP **UP** (`developer-enabled=true`, active screensaver `Aquarium` **v0.25.47**); earlier Index claim of DOWN since ~2026-12-07 20:58 is stale. Offline hygiene pin 2026-12-08 (`roku03-soak-hygiene`) still stands; recorder/digest continuity still the watch item; **`.244` retired 2026-12-05** | device | 49 | Device memory, reboot, and long-soak confidence |
+| ROKU-03 | M0/M5 | Verification — 18.3 h `v0.25.43/44` soak clean (0 errors); **`v0.25.47` soak lane on `.158`** since 2026-12-04; **2026-12-08 ~23:05 America/Phoenix tip-check:** `.158` ECP **UP** (active-app home; screensaver `Aquarium` **v0.25.47**); earlier Index claim of DOWN since ~2026-12-07 20:58 is stale. Offline hygiene pin 2026-12-08 (`roku03-soak-hygiene`) still stands; recorder/digest continuity still the watch item; **`.244` retired 2026-12-05** | device | 49 | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done (`identity.py` + `deploy_roku --witness`; `sim/web/witness.py` deleted `75660d9`) | — | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Implemented in build 45 (soak runs on `.158`; `.244` retired 2026-12-05) — `V-30`/`V-36` multi-retire to ≤ 37 MiB + `V-38` F12 12-cell diet promoted on `main` | soak | 49 | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | Done (2026-11-25) — half-1 structured hub (`029c630`) + `hub-evidence` (`ad8110b`); half-2 depth tint signed (`V-15`) and deployed/witnessed v0.25.39 (`V-14`) | — | — | Structured review hub & depth-bucket water tinting |

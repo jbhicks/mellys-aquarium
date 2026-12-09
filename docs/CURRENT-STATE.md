@@ -6,8 +6,8 @@
 ## Status snapshot — tip correction (2026-12-08 evening)
 
 **Tip relative to the pre-dawn block below:** Open VERIFY on tip is **0** (V-72.. signed/cleared).
-`main` tip is past `1c8149f` (2026-12-08 evening roadmap loop through #69; earlier marker `7d83c52`).
-TV still **v0.25.47**; candidate **v0.25.48** still undeployed. **`.158` ECP tip-check UP** (`developer-enabled=true`, active screensaver Aquarium **v0.25.47**) — pre-dawn DEVICE_DOWN narrative is history. Do not treat the pre-dawn "4 open VERIFY" paragraph as current tip truth.
+`main` tip is past `8ff0a54` (2026-12-08 evening roadmap loop through #72; earlier markers `1c8149f` / `7d83c52`).
+TV still **v0.25.47**; candidate **v0.25.48** still undeployed. **`.158` ECP tip-check UP** (2026-12-08 ~23:05 America/Phoenix: active-app home, screensaver Aquarium **v0.25.47**) — pre-dawn DEVICE_DOWN narrative is history. Do not treat the pre-dawn "4 open VERIFY" paragraph as current tip truth.
 
 ## Status snapshot — 2026-12-08 pre-dawn (night shift: the signed words landed and spent the night being re-witnessed)
 
