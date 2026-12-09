@@ -90,15 +90,29 @@ def launch_chain(log_path: str, watchdog_log: str, dry_run: bool) -> list[str]:
     planned = ["RECORDER: " + " ".join(rec_cmd), "WATCHDOG: " + " ".join(wd_cmd)]
     if dry_run:
         return planned
-    # Detached: setsid so a closing shell cannot reap the soak (AGENTS law).
+    # Detached: setsid on POSIX so a closing shell cannot reap the soak (AGENTS law).
+    # Windows has no setsid; CREATE_NEW_PROCESS_GROUP + DETACHED_PROCESS is the equivalent.
     for label, cmd in (("recorder", rec_cmd), ("watchdog", wd_cmd)):
-        subprocess.Popen(  # noqa: S603 — fixed tool paths, no shell
-            ["setsid", *cmd],
-            cwd=ROOT,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            start_new_session=True,
-        )
+        if os.name == "nt":
+            flags = subprocess.CREATE_NEW_PROCESS_GROUP | getattr(
+                subprocess, "DETACHED_PROCESS", 0x00000008
+            )
+            subprocess.Popen(  # noqa: S603 — fixed tool paths, no shell
+                cmd,
+                cwd=ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=flags,
+                close_fds=True,
+            )
+        else:
+            subprocess.Popen(  # noqa: S603 — fixed tool paths, no shell
+                ["setsid", *cmd],
+                cwd=ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
         planned.append("LAUNCHED %s" % label)
     return planned
 
