@@ -276,10 +276,16 @@ QUICK = [
      [PY, "tools/webgl/pilot/reefbase_void_flank_check.py", "--selftest"], 60),
     ("reefbase-void-flank",
      [PY, "tools/webgl/pilot/reefbase_void_flank_check.py"], 120),
+    # REEF-07 alpha² seam model plants (cliff vs smoothstep). Live pair capture stays hand-run.
+    ("reef07-seam-pair-selftest",
+     [PY, "tools/webgl/pilot/reef07_seam_pair.py", "--selftest"], 60),
     # V-44/V-50 / FISH-ART-10: strict geometric halo legality (RING_BG_MAX=0.00 per VERIFY-50; the
     # retired 0.50 only separates NO_LEGAL_SPOT - the rule's limit - from FAIL) + 13 eye-law
     # positive/negative controls.
     ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
+    # Eye-anchor neighbourhood attestation / box / sweep-line plants (offline). Live neighbourhood stays hand-run.
+    ("eye-anchor-neighbourhood-selftest",
+     [PY, "tools/webgl/pilot/eye_anchor_neighbourhood.py", "--selftest"], 120),
     # VERIFY-50: offline pin that strict vs retired halo floors still diverge on a planted flip.
     # Live fleet sheet compare stays hand-run (`eye_halo_floor_check.py` with no flag).
     ("eye-halo-floor-selftest",
@@ -341,6 +347,9 @@ QUICK = [
     # SIGNOFF panel layout teeth (overprint / collision / silent font fallback). Offline plants only.
     ("evidence-panel-selftest",
      [PY, "tools/webgl/pilot/evidence_panel.py", "--selftest"], 60),
+    # BEH-01 hardware soak classifier / compare() plants (offline). Live brs-node stays FULL beh01-activity.
+    ("beh01-hardware-probe-selftest",
+     [PY, "tools/webgl/pilot/beh01_hardware_probe.py", "--selftest"], 60),
     ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [
