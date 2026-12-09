@@ -1,10 +1,16 @@
-"""Scan LAN:8060 for every ECP device; fingerprint each (serial/UDN/model/
-server header/launch behavior). Detects a simulator impersonating .158's role.
+"""Scan a /24 for ECP devices; fingerprint each (serial/UDN/model/server).
+
+Requires ROKU_SUBNET or ROKU_IP (fail closed — public-readiness lock 2a).
 """
 import re
 import socket
 import subprocess
+import sys
 import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import roku_config as _rcfg  # noqa: E402
 
 
 def info(ip):
@@ -21,20 +27,16 @@ def info(ip):
 
 
 def launch_404(ip):
-    r = subprocess.run(["curl.exe", "-sS", "--max-time", "3", "-o", "NUL",
+    r = subprocess.run(["curl", "-sS", "--max-time", "3", "-o", "/dev/null",
                         "-w", "%{http_code}", "http://%s:8060/launch/123095" % ip],
                        capture_output=True, text=True)
     return r.stdout.strip()
 
 
 def run():
-    host = socket.gethostbyname_ex(socket.gethostname())[2]
-    prefix = ".".join((host[0] if host else "192.168.1.2").split(".")[:3])
-    print("host ips:", host, "prefix:", prefix)
-    if prefix != "192.168.1":
-        prefix = "192.168.1"
+    prefix = _rcfg.require_roku_subnet()
+    print("prefix:", prefix)
     socks = []
-    found = {}
     for i in range(1, 255):
         ip = "%s.%d" % (prefix, i)
         s = socket.socket()
@@ -48,10 +50,14 @@ def run():
     print("open :8060 ->", [ip for ip, _ in socks])
     for ip, _ in socks:
         d = info(ip)
+        print(ip, d)
         if d:
-            print("%-15s %-22s serial=%-16s server=%s launch123095=%s" %
-                  (ip, d.get("model-number", "?"), d.get("serial-number", "?"),
-                   d.get("_server", "?")[:28], launch_404(ip)))
+            print("  launch_404=", launch_404(ip))
 
 
-run()
+if __name__ == "__main__":
+    try:
+        run()
+    except _rcfg.ConfigError as exc:
+        print("FAIL:", exc, file=sys.stderr)
+        sys.exit(2)

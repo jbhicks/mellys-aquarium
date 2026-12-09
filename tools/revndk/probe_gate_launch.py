@@ -11,7 +11,7 @@ import time
 import keyring
 
 pwd = keyring.get_password("roku_dev", "api")
-BASE = "http://192.168.1.158:8060"
+BASE = "http://%s:8060" % (__import__("roku_config", fromlist=["die_if_missing_ip"]).die_if_missing_ip("probe_gate_launch.py"))
 
 
 def g(path):

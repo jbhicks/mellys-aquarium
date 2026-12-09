@@ -98,7 +98,10 @@ def device_build():
     """The screensaver the device names for itself: (version or None, witness line)."""
     sys.path.insert(0, HERE)
     import roku_config
-    ip = roku_config.default_roku_ip()
+    try:
+        ip = roku_config.require_roku_ip()
+    except roku_config.ConfigError as exc:
+        return None, str(exc)
     try:
         xml = urllib.request.urlopen("http://%s:8060/query/active-app" % ip, timeout=6).read()
     except Exception as exc:                        # off-LAN, rebooting, firewalled

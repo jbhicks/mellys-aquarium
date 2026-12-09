@@ -100,7 +100,7 @@ oBitmap, clamps far-woven fish to y <= 0.62 * H - 0.5 * h, and tracks ctx.weaves
 
 ## 2026-11-28 08:52 — Batches 21–24 update (Slot C / C-gemini)
 
-- **`5859eca` (Hotfix deployed & witnessed 21/21 on Roku `192.168.1.158`)**: fixed Roku tang pitch strobing/tearing (moved `updatePitchPose` after `animPh` frame advance as mutually exclusive `if/else`, double-buffered `pitchBmA`/`pitchBmB` + `Finish()`, private `roRegion` copy, `-ox, -oy` pivot).
+- **`5859eca` (Hotfix deployed & witnessed 21/21 on Roku `<ROKU_DEV_IP>`)**: fixed Roku tang pitch strobing/tearing (moved `updatePitchPose` after `animPh` frame advance as mutually exclusive `if/else`, double-buffered `pitchBmA`/`pitchBmB` + `Finish()`, private `roRegion` copy, `-ox, -oy` pivot).
 - **`cc6ae66` (Batch 22, 21/21 green on `server`)**: school vertical cohesion (gentle pull toward `schoolCenterY` when straying > 90*sc), curious front-glass inspect (`f.inspectT` 1.5..2.5s pause in center viewing zone), deep-night plankton shimmer (`lightBucket = 2` near/mid motes).
 - **`a44c0d7` (Batch 23, 21/21 green on `server`)**: post-dash recovery glide (`f.glideT = 1.1s` momentum bleed + 0.82x cadence relaxation), deep-night nocturnal calm (`cr * 0.85` + subtle settling pull toward `0.65 * H`), garden-eel overhead startle duck (colony retracts when large fish or visitor passes overhead), `insp=`/`glid=`/`light=` heartbeat telemetry in `source/diagnostics.brs`.
 - **Batch 24 (in flight)**: morning foraging wakeup (`hour 6.0..8.5` upward rise + `1.06x` cruise) + cleaner-client station alignment pull in `source/fish_behavior.brs`; reusable visitor soft seabed shadow along `sampleSandTop` in `source/main.brs`.

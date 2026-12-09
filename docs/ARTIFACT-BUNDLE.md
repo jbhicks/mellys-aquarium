@@ -9,7 +9,7 @@ hero render masters) only ever existed in a working tree.
 They now live on the shared drive so a second machine can be brought up
 without re-downloading, re-modelling or re-baking everything.
 
-**Location:** `\\192.168.1.49\media\roku-aquarium` (mapped as `Z:\roku-aquarium`)
+**Location:** `\\<CANONICAL_HOST>\media\roku-aquarium` (mapped as `Z:\roku-aquarium`)
 
 ## Layout
 

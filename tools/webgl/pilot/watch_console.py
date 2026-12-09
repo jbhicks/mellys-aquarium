@@ -15,7 +15,7 @@ _REPO_ROOT = os.path.dirname(_TOOLS_DIR)
 sys.path.insert(0, _TOOLS_DIR)
 import roku_config as _rcfg  # noqa: E402
 
-IP = _rcfg.default_roku_ip()
+IP = _rcfg.die_if_missing_ip("watch_console.py")
 PORT = 8087
 _DEFAULT_OUT = os.path.join(_REPO_ROOT, "tmp", "logs", "aquarium_console.log")
 OUT = sys.argv[1] if len(sys.argv) > 1 else _DEFAULT_OUT

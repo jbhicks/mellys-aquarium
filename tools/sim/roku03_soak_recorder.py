@@ -3,7 +3,7 @@
 
 Promoted from the 2026-11-29 session artifact; pair with roku03_soak_digest.py.
 
-Passively records the installed dev screensaver's debug console (192.168.1.158:8087,
+Passively records the installed dev screensaver's debug console (<ROKU_DEV_IP>:8087,
 screensaver context) to a log with gap bookkeeping. Laws respected:
   * backlog replay lies (measured 2026-11-13, see verify_deploy.py): freshness
     is proven only by an ADVANCING `t=` counter; this script tracks the max t
@@ -33,7 +33,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import roku_config as _rcfg  # noqa: E402
 
-IP, PORT = _rcfg.default_roku_ip(), 8087
+IP, PORT = _rcfg.die_if_missing_ip("roku03_soak_recorder.py"), 8087
 # repo tmp: /tmp/opencode is VOLATILE (wiped 2026-11-29 13:47, mid-session)
 LOG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "tmp", "logs")

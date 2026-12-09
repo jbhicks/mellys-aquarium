@@ -281,7 +281,7 @@ npx brs-node dist/aquarium.zip -a 100        # headless run, ASCII screen; print
 ## 7. Deploying to Melly's Roku (no secrets here)
 
 **Network facts** (Joshua's home LAN):
-- Melly's Roku is at **192.168.1.158**, with **developer mode enabled**.
+- Melly's Roku is at **<ROKU_DEV_IP>**, with **developer mode enabled**.
 - The other Rokus in DEVNOTES' inventory are not in dev mode.
 - Dev web user: `rokudev`.
 - **The dev password is never written anywhere in the repo.** In this session
@@ -301,7 +301,7 @@ npx brs-node dist/aquarium.zip -a 100        # headless run, ASCII screen; print
 
   So selecting Aquarium as the system screensaver must be done with the remote
   (Settings → Theme → Screensavers → Aquarium).
-- **Debug console: `telnet 192.168.1.158 8085`.** It accepts **only one
+- **Debug console: `telnet <ROKU_DEV_IP> 8085`.** It accepts **only one
   client**. If something else holds it, you can't read the stats.
   - At the v0.17.0 install (~7:47 PM) a `python.exe` on josh-desktop, started
     at 7:28 PM and not part of our tooling, was holding it, so v0.17.0 device
@@ -321,17 +321,17 @@ machine. Steps:
    cd $env:TEMP\roku-deploy
    curl.exe -s --digest -u "rokudev:$env:ROKU_DEV_PASSWORD" `
      -F "mysubmit=Install" -F "archive=@aquarium.zip" `
-     http://192.168.1.158/plugin_install
+     http://<ROKU_DEV_IP>/plugin_install
    ```
    A success page contains "Install Success" (or "Identical to previous
    version" if nothing changed).
 
    **DHCP moves the Roku.** Melly's Roku is a **Streaming Stick Plus
-   3830R**; its last known address was `192.168.1.158`. Use
+   3830R**; its last known address was `<ROKU_DEV_IP>`. Use
    `python tools/deploy_roku.py` with no argument: it tries `.158`, then
    scans the /24 for **model-number 3830R** (or a friendly name
    containing "Melly") and deploys to it. Do **not** target the Bedroom
-   Roku (`192.168.1.244`, model 3820R2) — it is a different device and
+   Roku (`<ROKU_ALT_IP>`, model 3820R2) — it is a different device and
    has developer mode off. `tools/read_device_stats.py [ip]` takes an
    explicit address.
 
@@ -355,8 +355,8 @@ machine. Steps:
    network.
 4. Launch and verify:
    ```powershell
-   curl.exe -s -X POST http://192.168.1.158:8060/launch/dev
-   curl.exe -s http://192.168.1.158:8060/query/active-app   # expect the dev app "Aquarium"
+   curl.exe -s -X POST http://<ROKU_DEV_IP>:8060/launch/dev
+   curl.exe -s http://<ROKU_DEV_IP>:8060/query/active-app   # expect the dev app "Aquarium"
    ```
 5. Read fps: connect to port 8085 (for example with a small PowerShell
    `TcpClient` reader that logs to a file) and wait for the 60 s

@@ -17,10 +17,10 @@ standalone screensaver (`.pkg`, `<= 4.0 MB` Certification 3.7) and as a full-fle
 ## 1. Pre-Freeze Verification (Local, Zero Hardware Needed)
 
 Run on a clean checkout of `main` using the project virtualenv
-(`/home/josh/.venvs/aquarium/bin/python` or `.venv/bin/python`):
+(`<HOME>/.venvs/aquarium/bin/python` or `.venv/bin/python`):
 
 ```bash
-PY=/home/josh/.venvs/aquarium/bin/python
+PY=<HOME>/.venvs/aquarium/bin/python
 
 # 1. Full release gate suite (37 stages: quick + fish-gate + sim + store preflight + settings + store boot)
 $PY tools/check_all.py --release

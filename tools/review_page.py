@@ -523,7 +523,7 @@ CURATED = [
   "planes on each far fan. There the shadow cut reads 0.5, and the only console miss was "
   "the browser's own favicon. In the built page, some far fans share one sheet material. "
   "The probe measured each fan on its own copy, so no number leaks between fans.\n\n"
-  "HOW TO LOOK. Open the studio at http://192.168.1.49:8091/tools/webgl/ (slot A port map). "
+  "HOW TO LOOK. Open the studio at http://<CANONICAL_HOST>:8091/tools/webgl/ (slot A port map). "
   "The cutouts stand in the back ring, where the full scans used to sit. Compare them with the near fan at mid-left, "
   "still a full scan. The three frames below are the poster view and the two witness cameras.\n\n"
   "WHAT I HAVE NOT DONE. Nothing is deployed or shipped. The running page still uses the old "
@@ -1448,7 +1448,7 @@ CURATED = [
      "one of them tooling. So option B was never a rollback, and the TV has been showing this repo's "
      "own gated build since the 22:5x install. Your A still reads true on the corrected facts, and so "
      "does the part of it that matters: 0.25.47 is our build 47.\n\n"
-     "HOW TO CHECK YOURSELF. `curl -s http://192.168.1.158:8060/query/active-app` prints the running "
+     "HOW TO CHECK YOURSELF. `curl -s http://<ROKU_DEV_IP>:8060/query/active-app` prints the running "
      "version. The console capture behind every number above is "
      "`tools/webgl/shots/RELFIX/witness-47-live.txt`, beside this card.\n\n"
      "YOUR CALL: reply A, B, or C.",
@@ -1587,7 +1587,7 @@ CURATED = [
      "YOUR CALL: reply 'deploy 45 now' / 'bump to 46, then deploy' / 'hold'.\n\n"
      "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 "
      "to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then "
-     "load 192.168.1.158 and witness it. That is the deploy word for that device only. "
+     "load <ROKU_DEV_IP> and witness it. That is the deploy word for that device only. "
      "VERIFY-45 CLOSED.",
      "shots/MERGE-46/panel-deploy-identity.png shots/MERGE-46/identities.txt shots/MERGE-46/device-facts.txt "
      "shots/MERGE-46/deploy-gate-merged.txt",
@@ -1777,7 +1777,7 @@ CURATED = [
      "ALSO MEASURED, FOR THE RECORD: the clerk fleet lane could not take this run. The Lemonade "
      "server is up on this host (loopback :13305 answers) but `lemonade list` reports **no local "
      "models downloaded** and `/api/v1/models` returns an empty list, while the provider's "
-     "configured target `192.168.1.196:13305` (z13-lappy, ARP-reachable at its recorded MAC) "
+     "configured target `<FLEET_Z13_HOST>:13305` (z13-lappy, ARP-reachable at its recorded MAC) "
      "**refuses the connection**. So the dispatched sub-agent died on `ETIMEDOUT` and the work ran "
      "locally instead. Two independent things must land before the tier is usable again: a model on "
      "an endpoint, and the provider pointed at it.\n\n",
@@ -2985,7 +2985,7 @@ VERIFY = [
                   "whether green_chromis needs new art or a false-alarm note in the law file"],
      "stories": ["FISH-ART-10"]},
      {"vid": "V-45", "card": "deploy-identity-45", "status": "signed",
-     "signed": "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then load 192.168.1.158 and witness it. That is the deploy word for that device only. VERIFY-45 CLOSED.",
+     "signed": "VERDICT 2026-12-02 (human, queue walk): BUMP TO 46, THEN DEPLOY. Set `build_version` 45 to 46 so the label matches the bytes being signed, rebuild, re-run the deploy gate, then load <ROKU_DEV_IP> and witness it. That is the deploy word for that device only. VERIFY-45 CLOSED.",
      "title": "Deploy 45 as-is or re-label 46 first: the staged zip is b3422c4e (0.25.45) and "
       "contains B's merged 8-file runtime batch, not the 5ed73bc5 bytes you last gated; "
       "defaults byte-identical, suite 38/0 deploy + 47/0 full, living-room .158 is "
@@ -3138,7 +3138,7 @@ VERIFY = [
             "**SOAK DIGEST @10h01m (final-of-night, 02:14→12:15, recorder unbroken):** 604 LIVE stats, **0 gaps / 0 REPLAY / 0 error lines**, `memLevel=normal` every sample, phases night 272 / dawn 120 / **day 212 — the dawn→day transition (where v0.25.29 hit its wake-failure loop) crossed with ZERO errors**. fps 26.1/30.0/51.0, `availKiB` floor 435,404 still no downward trend across 10 h of uptime, GC +523. Evictions: 299 events across 23 species — rotating churn persists all day, worst `artTotalKiB` 62,495 KiB = **+21.5 MiB over the 40 MiB law**. Stability verdict: the Express handles a full day-cycle honestly; the defect stays purely fidelity/visibility (option (d) evidence strengthened, (c) risk not exercised). Recorder stays armed as the standing watcher.\n"
            "**SOAK DIGEST FINAL (ROKU-03 window COMPLETE 2026-11-30 08:13, watchdog printed DONE on schedule, 0 ALARM lines across 18.3 h):** 618 LIVE + 465 REPLAY stats, 2 gaps (one = the 21:08 v0.25.44 re-flash/reboot), **0 error lines across the whole span**, `memLevel=normal` in all 1,083 samples, `availKiB` floor 440,572 with no downward trend across the 11.1 h device-uptime span (t=0→39,939 s), GC delta 2,689, fps 0.0/31.9/54.7 (the 0.0 sample is a boot artifact). Evictions: **535 events across 23 distinct species**, worst `artTotalKiB 62,003 KiB` = +21.0 MiB over the 40 MiB law. Final verdict: the Express is stable over an 18-hour window with the day-cycle crossed error-free; the open decisions on this card (retirement pacing, fleet promise) are unchanged and now rest on the widest evidence the rig has produced. Recorder killed to finalize the span; the ROKU-03 soak lane is CLOSED pending your word.\n"
            "**SOAK DIGEST EXT-b (post-deploy extended recorder, 13:55\u219218:49, v0.25.43):** 278 LIVE stats, **0 gaps / 0 error lines**, `memLevel=normal` every sample (7 REPLAY lines honestly labelled after today\u2019s recorder single-instance hardening). fps 27.5/29.9/48.8; phases day 176 / sunset 65 / dusk 24 / night 20 \u2014 the dusk\u2192night transition also crossed with ZERO errors; `availKiB` floor 453,916; worst `artTotalKiB` 62,003 = over-budget 21,043 KiB; GC +670. Evictions: 149 events across 23 species \u2014 same rotating-churn class as the night run: the Express is stable all cycle, the budget is exceeded, and the evictions are silent (the V-30 ask is about that silence).\n"
-           "WHAT TO CHECK: does the missing sergeant bother you ON SCREEN (it is a small yellow/black striped surgeonfish, common in the mid-water)? The [catalog legend](http://192.168.1.49:8094/shots/FLEET-catalog-v43.png) shows every species we promise, in cruise pose, in one picture.\n"
+           "WHAT TO CHECK: does the missing sergeant bother you ON SCREEN (it is a small yellow/black striped surgeonfish, common in the mid-water)? The [catalog legend](http://<CANONICAL_HOST>:8094/shots/FLEET-catalog-v43.png) shows every species we promise, in cruise pose, in one picture.\n"
            "YOUR CALL (none of these are free — say which you accept): (a) CAP THE FLEET — declare a device-true species budget and retire the least valuable from the ROTATING population (or the whole catalog) so the promise is honest; (b) CUT ART BYTES — re-encode the largest sheets (cell size or palette) to fit more species, which trades against the pixelly-edge fidelity we just fixed in v0.25.43; (c) RAISE THE BUDGET — risky: the Express was already at the edge, and this is what the ROKU-03 soak exists to find; (d) ACCEPT IT — keep the eviction, and I add an explicit hub note so the legend says N-4 on Express (four species today: the two tangs, the parrotfish, the spotfin).\n"
            "NOT YET DONE: I have not chosen. This is the decision I need before ROKU-05 is reopened."},
     {"vid": "V-29", "short": "v0.25.43 on the TV: bilinear edges + far-fish band OK?", "card": "deploy-43-29", "status": "signed",
@@ -3148,9 +3148,9 @@ VERIFY = [
       "ask": "WHAT'S ON THE TV NOW: v0.25.43, installed on Melly's Roku (3830R) 2026-11-28. Two runtime changes ride this build, both pure motion/scaling — no art bytes moved, so every sheet hash on the device is byte-identical to the tree (measured: `44904c5524c495cc`, `66194d6e33fc1296`, `9c917c5c9f900b41` on-device == tree).\n"
            "FISH-MOVE-07 (edges): every mid/far downscale and every rotated pitch pose is now drawn with `SetScaleMode(1)` (bilinear). Nearest-neighbour was stepping ~7 px on diagonal poses; the high-contrast blue/yellow stripes on the queen angelfish read worst, so she is the test fish. Also in this build: pure climbs/dives keep the live tail-beat pose instead of latching the yaw pose mid-swim.\n"
            "FISH-MOVE-08 (far band): the far-depth swim band used to be capped at a hardcoded `y=424`, which cut a slice of open water out of the mid-reef silhouette — far fish blinked out in full view and never appeared above the coral crown. The cap now tracks the live `mid_reef` top edge.\n"
-           "WHAT TO CHECK: (1) queen angelfish edges on a climb/dive — smooth, or still stair-stepped; (2) far fish against the reef silhouette — do they pass BEHIND coral, and can they surface above the crown; (3) nothing regressed: fin flutter, banked turns, shadows, the light taper. Runtime console (measured 2026-11-28, identity MATCH on the live device 192.168.1.158): `v0.25.43 start`, `stats t=721s fps=30.5 phase=day fish=9 bubbles=26 nightfish=2 flips=259 pitched=6`, uptime advancing, zero error lines.\n"
+           "WHAT TO CHECK: (1) queen angelfish edges on a climb/dive — smooth, or still stair-stepped; (2) far fish against the reef silhouette — do they pass BEHIND coral, and can they surface above the crown; (3) nothing regressed: fin flutter, banked turns, shadows, the light taper. Runtime console (measured 2026-11-28, identity MATCH on the live device <ROKU_DEV_IP>): `v0.25.43 start`, `stats t=721s fps=30.5 phase=day fish=9 bubbles=26 nightfish=2 flips=259 pitched=6`, uptime advancing, zero error lines.\n"
            "SEPARATE DEFECT FOUND WHILE WITNESSING (not a v0.25.43 change): `fish art: over budget 50163KiB, retiring hawaiian_sergeant` — that 50,163 KiB is the ABSOLUTE live fish-art total, i.e. ~10.1 MiB OVER the 40 MiB budget law, and the Express runtime therefore enacts its designed one-gentle-retirement rule and drops the Hawaiian sergeant. The species is in the catalog and on the sheet; the viewer never sees it. Tracked as **V-30 / ROKU-05 reopened** — the law's own acceptance clause (\"the full-fleet climb holds art within the documented budget margin\") is what no longer holds. Your V-29 verdict should ignore the missing species.\n"
-           "HONEST LIMITS: the tank is RUNNING on the device now (console live at t=721s), so judge it while it's up; the long idle soak (ROKU-03) is a separate open lane. The earlier package-identity drift is CLOSED: the device is 192.168.1.158, `verify_deploy` had been reading a second, offline `192.168.1.6` entry, and the canonical zip is now installed byte-exact (`md5 99ef2afd…`, 19,589,555 B, `package identity: MATCH`).\n"
+           "HONEST LIMITS: the tank is RUNNING on the device now (console live at t=721s), so judge it while it's up; the long idle soak (ROKU-03) is a separate open lane. The earlier package-identity drift is CLOSED: the device is <ROKU_DEV_IP>, `verify_deploy` had been reading a second, offline `<OTHER_LAN_HOST>` entry, and the canonical zip is now installed byte-exact (`md5 99ef2afd…`, 19,589,555 B, `package identity: MATCH`).\n"
            "YOUR CALL: reply 'v0.25.43 witnessed OK' (closes FISH-MOVE-07/08 and schedules the ROKU-03 soak on a night the tank is running), 'rework <what>' (name the defect you saw), or 'uninstall it' (revert to the previous build)."},
     {"vid": "V-28", "short": "bubble rings + two plumes: keep, reject, or next package?", "card": "reef04-bubbles-28", "status": "signed",
       "signed": "VERDICT 2026-11-28 (OpenCode click): 2026-11-28: schedule bubbles for v0.25.42 — optics/plume candidate approved; deployment remains separately gated.",
@@ -3375,7 +3375,7 @@ VERIFY = [
      "unblocks": ["LIFE-01", "REEF-07"], "stories": ["REEF-07", "LIFE-01"],
      "title": "Deploy v0.25.35 to TV (raked foreground sand)",
      "ask": "Updates the smooth foreground sand to raked grain texture (eels stay OFF). Check the Before vs After tank comparison and 2x foreground cove zoom below — note the crisp edge near the rocks where the raked grain mask ends. Reply 'deploy 35' to ship as-is, or 'hold — blend sand edge' to soften that transition first.",
-     "signed": "DEPLOY WORD GIVEN + EXECUTED 2026-11-24: v0.25.35 installed on 192.168.1.158, identity MATCH md5 1342dd46 18184501 B, runtime LIVE (boot line v0.25.35 start, fps 59.7, stats advancing, zero errors), ROKU-01 gate 17/17 green first."},
+     "signed": "DEPLOY WORD GIVEN + EXECUTED 2026-11-24: v0.25.35 installed on <ROKU_DEV_IP>, identity MATCH md5 1342dd46 18184501 B, runtime LIVE (boot line v0.25.35 start, fps 59.7, stats advancing, zero errors), ROKU-01 gate 17/17 green first."},
     {"vid": "V-03", "card": "reef05r-closed", "status": "signed",
      "title": "fg_left 'bare sand run' art call",
      "signed": "CLOSED 2026-11-23: measured not-a-visible-defect (composite 0 px); no art. Related "
@@ -3987,9 +3987,9 @@ def build_verify(entries):
 <main><h1>Sign-off Checklist</h1>
 <p class="meta"><a href="/">← Review hub</a> · {len([v for v in VERIFY if v["status"] == "open"])} open item(s) · updated {datetime.datetime.now():%Y-%m-%d %H:%M}</p>
 <article><div class="status-bar">{deploy}
-<span>Device: <a href="http://192.168.1.158:8060/query/active-app" target=_blank>Roku status</a></span>
-<span>Studio: <a href="http://192.168.1.49:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
-<span>Sim: <a href="http://192.168.1.49:8093/" target=_blank>:8093</a></span></div></article>
+<span>Device: <a href="http://<ROKU_DEV_IP>:8060/query/active-app" target=_blank>Roku status</a></span>
+<span>Studio: <a href="http://<CANONICAL_HOST>:8091/tools/webgl/index.html" target=_blank>:8091 3D view</a></span>
+<span>Sim: <a href="http://<CANONICAL_HOST>:8093/" target=_blank>:8093</a></span></div></article>
 <h2 class="section-head">Open Decisions</h2>
 {"".join(open_html)}
 <h2 class="section-head">History</h2>

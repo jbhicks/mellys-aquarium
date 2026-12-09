@@ -16,7 +16,11 @@ import time
 
 import keyring
 
-IP = "192.168.1.158"
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import roku_config as _rcfg
+IP = _rcfg.die_if_missing_ip("probe_gate_syslog.py")
 SECS = int(sys.argv[1]) if len(sys.argv) > 1 else 25
 pwd = keyring.get_password("roku_dev", "api")
 

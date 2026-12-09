@@ -5,8 +5,8 @@ the password.
 Usage: python tools/deploy_roku.py [ip] --confirm-build <N> [--expect-build <N>]
                               [--wait[=MINUTES]] [--witness[=MINUTES]]
                               [--preflight-only] [--selftest]
-With no IP it tries 192.168.1.158, then scans the /24 for Melly's
-Streaming Stick Plus (model-number 3830R). --wait polls for the Roku /
+With no IP it requires ROKU_IP/ROKU_HOST (or discovers on ROKU_SUBNET for
+the configured model/friendly guards). --wait polls for the Roku /
 developer mode and deploys automatically (default 30 minutes).
 --preflight-only runs the deploy-guard interpreter/deps check and exits 0
 before any device contact or gate run (verification aid, see _gate_preflight).
@@ -718,7 +718,7 @@ def _discover():
     import concurrent.futures
 
     def probe(i):
-        ip = "%s.%d" % (_rcfg.default_roku_subnet(), i)
+        ip = "%s.%d" % (_rcfg.require_roku_subnet(), i)
         if _reachable(ip, 8060, 0.35):
             info = _device_info(ip, 3)
             parts = info.split("|")
@@ -753,6 +753,13 @@ def main(argv=None):
 
     EXPLICIT = opts["explicit_ip"]
     IP = opts["ip"] if EXPLICIT else _rcfg.default_roku_ip()
+    if not IP and not opts.get("wait") and not EXPLICIT:
+        # Discovery needs a subnet; fail closed when neither IP nor subnet is configured.
+        try:
+            _rcfg.require_roku_subnet()
+        except _rcfg.ConfigError as exc:
+            print("FAIL: %s" % exc)
+            return 2
     WAIT = opts["wait"]
     WITNESS = opts["witness"]
     PREFLIGHT_ONLY = opts["preflight_only"]

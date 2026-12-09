@@ -1,7 +1,7 @@
 # When you pause — look at these
 
 Plain list. Nothing here is on the TV until you say so. The pictures are on
-http://192.168.1.49:8094/verify.html
+http://<CANONICAL_HOST>:8094/verify.html
 
 1. **Put build 39 on the TV, or leave the current one.** The new build counts
    turn-art memory correctly and tints far fish a little bluer. Eels stay off.

@@ -28,11 +28,11 @@ by two sessions of one operator, colliding with a third OpenCode session
 it: a `git checkout` by agent 2 silently moves agent 1's HEAD, and `git add`
 sweeps agent 1's untracked work into agent 2's commit. Both happened tonight
 (INCIDENTS #2). The canonical clone
-(`/home/josh/mellys-aquarium`, Linux host `192.168.1.49`) is **slot A** — the
+(`<AQUARIUM_HOME>`, Linux host `<CANONICAL_HOST>`) is **slot A** — the
 duty-holder's and the human's. Everyone else gets a worktree from it:
 
 ```
-cd /home/josh/mellys-aquarium
+cd <AQUARIUM_HOME>
 git fetch origin
 git worktree add ../aquarium-<slot> -b live/<slot> origin/main
 cd ../aquarium-<slot>

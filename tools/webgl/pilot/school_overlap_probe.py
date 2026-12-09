@@ -54,7 +54,7 @@ import shutil
 import sys
 import urllib.request
 
-DEFAULT_URL = "http://192.168.1.49:8091/tools/webgl/index.html"
+DEFAULT_URL = "http://<CANONICAL_HOST>:8091/tools/webgl/index.html"
 
 
 def _playwright():

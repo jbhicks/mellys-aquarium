@@ -28,7 +28,7 @@ import shutil
 import sys
 import time
 
-URL = os.environ.get("AQUARIUM_STUDIO", "http://192.168.1.49:8091/tools/webgl/index.html")
+URL = os.environ.get("AQUARIUM_STUDIO", "http://<CANONICAL_HOST>:8091/tools/webgl/index.html")
 STRIDE = 2                       # an analysis cell is a 2x2 block of frame pixels, as in the school probe
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"]
