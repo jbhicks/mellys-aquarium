@@ -50,8 +50,9 @@ QUICK = [
     ("caustics", [PY, "tools/fish-render/scenery/caustics_gate.py"], 300),
     ("floor", [PY, "tools/fish-render/scenery/floor_gate.py"], 300),
     ("studio-assets", [PY, "tools/webgl/pilot/studio_asset_audit.py"], 120),
-    # FISH-ART-01: the asset manifest must be current and every recorded file must resolve
-    ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py"], 120),
+    # FISH-ART-01: the asset manifest must be current and every recorded file must resolve.
+    # --selftest covers live tip + planted missing-sheet C2 refusal.
+    ("asset-manifest", [PY, "tools/webgl/pilot/manifest_check.py", "--selftest"], 120),
     # snout/head fidelity laws (glb vs segmented photo). Quick mode = report-only:
     # the designed negative controls (un-morphed yellow_tang fails D/E/F, spotfin
     # law A, moorish law H/I) must not redden the suite; run the gate without
