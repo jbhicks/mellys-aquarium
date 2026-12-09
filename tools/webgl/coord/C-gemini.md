@@ -137,3 +137,13 @@ oBitmap, clamps far-woven fish to y <= 0.62 * H - 0.5 * h, and tracks ctx.weaves
 - **Suite wiring & Windows `brs-sim` fix (`tools/check_all.py`):** Wired `scenery-sand-occlusion` and `fish-art03-composite` into `QUICK` (100 stages). Fixed Windows `brs_sim()` timeout hang (orphaned `brs.cli.js` grandchild holding stdout pipe open after `cmd.exe` kill) by preferring local `node` + `node_modules/brs-node/bin/brs.cli.js` and tree-killing via `taskkill /F /T /PID` on timeout (`brs-sim PASS 45.8s booted=True crashed=False` on fresh deterministic `13,557,245 B` `dist/aquarium.zip`). Cleaned `REEF-09` stray `\f`/`\r` chars in `docs/stories/reef-and-water.md`.
 - **Live RTX 4070 Ti WebGL `--gpu` check (`:8102`):** Hardware ANGLE D3D11 (`NVIDIA GeForce RTX 4070 Ti`), 0 errors on `reef.js` + `main.js`, full 113-coral arrival in `11.13 s`, `reef_screen_density.py --gpu` `15.03 s`, `witness_pass.py --gpu` 6/6 views `16.48 s`.
 - **FISH-MOVE-02 GPU audit (`pitchbank_film.py --gpu` + `--shot-port`):** Filmed all 19 3D species (209 frames at 3200×1800) in `74.34 s` into scratch (shipped `images/fish/*` untouched): 6/19 V-18 PASS, 8/13 missing inline 3D roll witness (PCA fallback `same_sign`), 1 hairline yaw30 (`ornate_butterfly` `0.8846`), 4 geometry limits (`cleaner_wrasse`, `mandarin_fish`, `queen_angelfish`, `green_chromis`); 19×4 contact sheet visually verified.
+
+## 2026-12-09 — slot C reclaimed (cloud root on the Windows box)
+
+Per the dormant-slot protocol (BOARD §Slots): **C reclaims the letter.** Host:
+josh-desktop (Windows, `C:\Users\joshu\Projects\roku-aquarium` — the old WIN
+canonical path). Page port: **8102** per the §4 map (not yet bound; C's 2026-12-09
+wave did Roku-Store release work only — no `tools/webgl` runtime files touched,
+no `:8091` traffic). Today's C waves (store submission, CI pipeline, cdn branch,
+cert-mirror gate) are already merged to main and journaled in opencode.md.
+WebGL studio lanes remain A-duty's; C takes slot work only after checking BOARD.
