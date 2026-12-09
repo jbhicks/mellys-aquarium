@@ -23,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -38,8 +38,9 @@ DIM = (156, 172, 188)
 BG = (14, 22, 31)
 PANEL = (21, 32, 44)
 
-FT = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Bold.ttf", 14)
-FTH = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Bold.ttf", 20)
+import panel_font  # noqa: E402  one legible font resolver; raises instead of drawing unreadably
+FT = panel_font.load(panel_font.MONO, 14, "anchor body")
+FTH = panel_font.load(panel_font.MONO, 20, "anchor heading")
 
 # captions live here so the wrap can be measured before the canvas is sized. %.1f order matters.
 CAP_GREEN = ("The recorded mark: luma %.1f, the darkest pixel of the head-on cell. The checker re-derives that "

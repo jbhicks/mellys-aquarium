@@ -19,17 +19,21 @@ The instrument law this file encodes, all three ways learned the hard way this r
 """
 import json
 import os
+import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import panel_font  # noqa: E402  one legible font resolver; raises instead of drawing unreadably
 
 REPO = "/home/josh/mellys-aquarium"
 SHOTS = os.path.join(REPO, "tools/webgl/shots")
 SPECIES = [("convict", "convict_tang"), ("humuhumu", "humuhumu"), ("hawaiian_sergeant", "hawaiian_sergeant")]
-FP = "/usr/share/fonts/noto/NotoSansMono-Bold.ttf"
-FT = ImageFont.truetype(FP, 19)
-TITLE = ImageFont.truetype(FP, 28)
+FT = panel_font.load(panel_font.MONO, 19, "headon body")
+TITLE = panel_font.load(panel_font.MONO, 28, "headon title")
 BG, FG, AMBER, CYAN, RED = (10, 26, 34), (226, 240, 237), (230, 190, 120), (150, 220, 235), (235, 130, 120)
 BOX = (255, 90, 200)
 
