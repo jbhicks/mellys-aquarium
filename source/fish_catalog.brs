@@ -149,7 +149,7 @@ function fishCatalog() as object
 ' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 1, threat: 0.0, dash: false, prey: true, aggr: 0.05, bold: 0.3, school: 1.0, band: [0.10, 0.55], curious: 0.2, diet: "planktivore" },
 ' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
-        { name: "orange damselfish", file: "garibaldi_damselfish", group: [2, 4], speed: [35, 55], weight: 11,
+        { name: "garibaldi damselfish", file: "garibaldi_damselfish", group: [2, 4], speed: [35, 55], weight: 11,
 ' END GENERATED (fish_manifest.json via manifest_emit.py)
           size: 2, threat: 0.0, dash: false, prey: true, aggr: 0.4, bold: 0.6, school: 0.2, band: [0.18, 0.62], curious: 0.4, diet: "omnivore (algae, inverts)" },
 ' BEGIN GENERATED (fish_manifest.json via manifest_emit.py) - DO NOT EDIT BY HAND
