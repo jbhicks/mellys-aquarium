@@ -332,6 +332,9 @@ QUICK = [
     # VERIFY-53 pale-spot shape controls (report-only). Offline plants only — no art / no live pale-route wire.
     ("eye-pale-spot-selftest",
      [PY, "tools/webgl/pilot/eye_pale_spot_check.py", "--selftest"], 60),
+    # SIGNOFF panel layout teeth (overprint / collision / silent font fallback). Offline plants only.
+    ("evidence-panel-selftest",
+     [PY, "tools/webgl/pilot/evidence_panel.py", "--selftest"], 60),
     ("deploy-safety", [PY, "tools/sim/deploy_safety_test.py"], 60),
 ]
 FULL = [
