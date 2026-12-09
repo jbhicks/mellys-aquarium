@@ -1,6 +1,6 @@
 ' device-witness pending — S3b-dev
 ' LIB-02-S3b DEVICE-API lane. NEVER executed under brs-node: GetToFile-to-cachefs
-' with TLS client certs is a device path absent from the sim. Every call below is
+' over plain HTTPS is a device path absent from the sim. Every call below is
 ' standard Roku OS 16 API (roByteArray.ReadFile per ifByteArray); the sim lane
 ' uses its own injected roUrlTransfer transport instead.
 ' DEVICE COMPILE LAW (incident 2026-11-29, v0.25.44 install refusal): the OS
@@ -19,7 +19,6 @@ function libDevGetBytes(url as string) as object
     tf = CreateObject("roUrlTransfer")
     if tf = invalid then return invalid
     tf.SetCertificatesFile("common:/certs/ca-bundle.crt")
-    tf.InitClientCertificates()
     tf.SetUrl(url)
     status = tf.GetToFile(part)
     if status <> 200 then

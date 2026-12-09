@@ -2238,7 +2238,7 @@ sub runAquarium()
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
-        devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"),
+        devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"), genMemLow: 0,
         dayDbg: dayCycleDebug(), dayKeys: invalid, sunDoy: -1, dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
         lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
@@ -2250,6 +2250,12 @@ sub runAquarium()
         creatures: [], creatureCat: [], creatureT: 0.0, creaturePeak: 0,
         creatureArt: {}, creatureSites: invalid,
     }
+    ' Roku memory-monitoring cert advisories (Static Analysis 2026-12-09):
+    ' subscribe to general-memory pressure and report the channel limit.
+    try
+        ctx.devInfo.EnableLowGeneralMemoryEvent(true)
+    catch e
+    end try
     ' User lighting applies only when dayCycleDebug() is at its release pin.
     ' The debug function itself is not edited (preflight RELEASE_HOOKS).
     ctx.settings = loadAquariumSettings()
@@ -2372,6 +2378,15 @@ sub runAquarium()
                     retireOldestSpecies(ctx)
                 end while
                 logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-MEMORY WARNING (retired species)")
+            end if
+            if mt = "roDeviceInfoEvent" then
+                try
+                    if msg.isGeneralMemoryLow() then
+                        ctx.genMemLow = ctx.genMemLow + 1
+                        logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-GENERAL-MEMORY")
+                    end if
+                catch e
+                end try
             end if
         end if
 

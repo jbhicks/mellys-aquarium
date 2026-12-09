@@ -143,6 +143,11 @@ function memoryInfo(ctx as object) as string
         out = out + " memLevel=" + ctx.devInfo.GetGeneralMemoryLevel()
     catch e1
     end try
+    try
+        out = out + " memLimitKiB=" + stri(int(ctx.devInfo.GetChannelMemoryLimit() / 1024)).trim()
+    catch e1b
+    end try
+    out = out + " genMemLow=" + stri(ctx.genMemLow).trim()
     if ctx.memMon <> invalid then
         try
             out = out + " memLimitPct=" + stri(ctx.memMon.GetMemoryLimitPercent()).trim()
