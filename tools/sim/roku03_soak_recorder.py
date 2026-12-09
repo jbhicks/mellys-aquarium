@@ -14,9 +14,15 @@ screensaver context) to a log with gap bookkeeping. Laws respected:
     `SOAK IDENTITY` line read from the device over ECP, and the default filename is
     derived from it (a hardcoded v0.25.43 name once swallowed build-47 lines).
 Usage:
-    .venv/bin/python tools/sim/roku03_soak_recorder.py [LOGPATH | --log LOGPATH]
+    .venv/bin/python tools/sim/roku03_soak_recorder.py [LOGPATH | --log LOGPATH | --out LOGPATH]
     .venv/bin/python tools/sim/roku03_soak_recorder.py --print-path   # name only, record nothing
+    .venv/bin/python tools/sim/roku03_soak_recorder.py --help
 Dev-only; read-only network I/O. Ctrl-C or kill to stop; summary appended on exit.
+
+CLI hygiene (measured 2026-12-08, device `.158` DOWN): RELEASE-RUNBOOK quoted
+`--out` while this tool only accepted `--log`/bare PATH. An unknown flag such as
+`--help` or a mistyped `--out` used to fall through into the connect loop and
+hang against a dead TV. Unknown flags now refuse; `--out` is an alias for `--log`.
 """
 import os
 import re
@@ -43,27 +49,69 @@ os.makedirs(LOG_DIR, exist_ok=True)
 LOCK_PATH = os.path.join(LOG_DIR, "roku03-soak.lock")
 STATS = re.compile(r"\[aquarium\] stats t=(\d+)s")
 _LOCK = None
+KNOWN_FLAGS = {"--log", "--out", "--print-path", "--help", "-h"}
+
+
+def _usage():
+    return (
+        "usage: roku03_soak_recorder.py [LOGPATH | --log PATH | --out PATH] [--print-path]\n"
+        "  --log / --out PATH   soak log (alias; RELEASE-RUNBOOK uses --out)\n"
+        "  --print-path         print resolved log path + ECP identity; do not record\n"
+        "  bare LOGPATH         same as --log LOGPATH\n"
+        "Dev-only. Never deploys. Refuse unknown flags (do not connect)."
+    )
+
+
+def resolve_log_path(args, identity_fn=None):
+    """Resolve the soak log path from argv tokens without connecting.
+
+    Returns (path, needs_device_identity). When needs_device_identity is True the
+    caller must supply identity_fn (or default _device_identity) to name the file.
+    Unknown flags raise ValueError — never fall into the connect loop.
+    """
+    path = None
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("--help", "-h"):
+            print(_usage())
+            raise SystemExit(0)
+        if a in ("--log", "--out"):
+            if i + 1 >= len(args) or args[i + 1].startswith("-"):
+                raise ValueError("%s needs a path" % a)
+            path = args[i + 1]
+            i += 2
+            continue
+        if a == "--print-path":
+            i += 1
+            continue
+        if a.startswith("-"):
+            raise ValueError("unknown flag %r (refusing to connect)\n%s" % (a, _usage()))
+        if path is None:
+            path = a
+            i += 1
+            continue
+        raise ValueError("unexpected argument %r\n%s" % (a, _usage()))
+    if path:
+        resolved = path if os.path.isabs(path) else os.path.join(os.getcwd(), path)
+        return resolved, False
+    id_fn = identity_fn or _device_identity
+    ver = re.search(r"(\d+\.\d+\.\d+)", id_fn())
+    resolved = os.path.join(LOG_DIR, "roku03-soak-v%s-%s.log"
+                            % (ver.group(1) if ver else "unknown-build",
+                               time.strftime("%Y%m%d")))
+    return resolved, True
 
 
 def _apply_args():
-    """`--log PATH` (or a bare PATH, the digest's convention) selects the soak log."""
+    """`--log` / `--out` PATH (or a bare PATH) selects the soak log."""
     global LOG
     args = sys.argv[1:]
-    path = None
-    if "--log" in args:
-        i = args.index("--log")
-        if i + 1 >= len(args):
-            sys.exit("--log needs a path")
-        path = args[i + 1]
-    elif args and not args[0].startswith("-"):
-        path = args[0]
-    if path:
-        LOG = path if os.path.isabs(path) else os.path.join(os.getcwd(), path)
-    else:
-        ver = re.search(r"(\d+\.\d+\.\d+)", _device_identity())
-        LOG = os.path.join(LOG_DIR, "roku03-soak-v%s-%s.log"
-                           % (ver.group(1) if ver else "unknown-build", time.strftime("%Y%m%d")))
-    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    try:
+        LOG, _ = resolve_log_path(args)
+    except ValueError as e:
+        sys.exit(str(e))
+    os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True)
 
 
 def _device_identity():

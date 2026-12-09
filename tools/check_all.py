@@ -205,6 +205,12 @@ QUICK = [
     # REL-05: official icon/splash pixel sizes and the 250 KiB budget. --check
     # never rewrites the PNGs.
     ("store-branding", [PY, "tools/store_branding.py", "--check"], 60),
+    # ROKU-03: soak digest selftest + v0.25.47 fixture pin + recorder CLI hygiene
+    # (--out alias / unknown-flag refusal) + promoted rearm-watcher selftest.
+    # Device-down safe — never opens the console socket. Measured gap 2026-12-08:
+    # digest --selftest existed since 002e7e2 but was unwired; runbook quoted --out
+    # while the recorder only accepted --log and hung on unknown flags.
+    ("roku03-soak-hygiene", [PY, "tools/sim/roku03_soak_hygiene_check.py"], 60),
     # ROKU-05 (V-36): multi-retire sweep arithmetic law (<= 37 MiB target, floor 4 live).
     ("v36-multiretire", [PY, "tools/sim/v36_multiretire_law.py"], 60),
     # FISH-MOVE / cleaner wrasse: source contracts across modularized fish_behavior.brs,

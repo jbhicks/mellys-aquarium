@@ -163,6 +163,14 @@ target is **v0.25.45** (`V-38` F12 + `V-36` multi-retire), hardware-blocked on
 Bedroom Roku `3820R2` (`.244`) developer mode (`APPROVALS` row 49). **Retired 2026-12-05:** the human
 closed the second-device idea rather than unblocking it, so no clause waits on that TV.
 
+**2026-12-08 — offline hygiene pin (device `.158` still DOWN):** suite stage
+`roku03-soak-hygiene` wires the digest selftest + the tracked
+`pilot/fixtures/roku03_soak_digest_v02547_v1.txt` numbers, accepts recorder
+`--out` as a `--log` alias (RELEASE-RUNBOOK flag), refuses unknown flags so a
+mistype cannot hang on a dead TV, counts RESTART / FORCE RECONNECT in the
+digest, and promotes `tools/sim/soak_rearm_watcher.py` out of gitignored
+`tmp/`. No deploy; soak verdict remains open pending device return.
+
 **2026-12-04 CORRECTION TO THE COUNTS ABOVE (measured):** that log now digests
 **618 LIVE + 455 REPLAY**, and `memLevel=normal` **×1,073** — ten lines fewer than
 the 465 / 1,083 first quoted. The gap is exactly one dedupe pass, not ten lost

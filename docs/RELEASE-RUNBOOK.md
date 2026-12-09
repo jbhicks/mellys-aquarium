@@ -166,8 +166,14 @@ On the target Roku hardware (Developer Mode enabled, reachable at `$ROKU_HOST`):
 With the signed RC build running on target Roku hardware (`ROKU_HOST`):
 
 ```bash
-# Start single-instance telnet soak recorder (writes to gitignored tmp/logs/)
+# Start single-instance telnet soak recorder (writes to gitignored tmp/logs/).
+# `--out` and `--log` are aliases; bare PATH also works. Unknown flags refuse
+# (they must not fall into the connect loop — measured 2026-12-08 on a DOWN TV).
 $PY tools/sim/roku03_soak_recorder.py --out tmp/logs/rc-v1.0.0-soak.log
+
+# If the device is DOWN, arm the standing re-arm watcher instead of waiting:
+# $PY tools/sim/soak_rearm_watcher.py --watchdog-log tmp/logs/soak-rearm-watch.log \
+#     --log tmp/logs/rc-v1.0.0-soak.log
 
 # After 24 hours, digest and verify soak health:
 $PY tools/sim/roku03_soak_digest.py tmp/logs/rc-v1.0.0-soak.log
@@ -178,6 +184,7 @@ Pass criteria for `v1.0.0`:
 - Steady-state bitmap heap `< 37–40 MiB` (`memLevel=normal`).
 - Daytime frame pacing steady at `60 fps`.
 - Clean `cachefs:/` library fetch and offline fallback behavior.
+- Offline readiness pin: `$PY tools/sim/roku03_soak_hygiene_check.py` → `ROKU03-SOAK-HYGIENE PASS`.
 
 ---
 
