@@ -45,21 +45,40 @@ from frames_law import runtime_frames  # noqa: E402
 PROFILES = ("store-delta", "full-fish")
 
 # Measured store-delta pin (remeasured 2026-12-08 tip 23d1860): 17 non-starter
-# species × (_r + turn2_*_r) = 32 lossless clean-alpha sheets. The existing
-# --selftest already asserted species_count==17 and determinism/negatives, but
-# it only *printed* total_bytes / library.json sha12 — a silent sheet growth
-# or manifest drift stayed green. Pin the measured totals so QUICK stage
-# lib-cdn-bundle reddens on CDN budget creep without live HTTPS hosting.
+# species × (_r + turn2_*_r) = 32 sheets. Hard-pin the *source* sheet bytes
+# (git blobs, no Pillow re-encode) so CDN budget / sheet growth reddens QUICK
+# on every host. The optimized shipping totals below are Linux-canonical only:
+# Pillow optimize=True is host-dependent (josh-desktop measured 2,778,997 B /
+# sha12 3abf663f4f80 on the same tip — not tip drift). Mismatch on the
+# optimize pin with a green source pin is ATTENTION, never a RED.
 STORE_DELTA_PIN_SPECIES = 17
 STORE_DELTA_PIN_FILES = 32
-STORE_DELTA_PIN_BYTES = 2_780_948  # 2.65 MiB; story art-library.md / REL-02
-STORE_DELTA_PIN_MANIFEST_SHA12 = "6e2fc04e5722"
+STORE_DELTA_PIN_SOURCE_BYTES = 2_878_088  # raw store-delta sheet bytes
+STORE_DELTA_PIN_SOURCE_SHA12 = "6106a56080ad"  # sha12 of sorted (path, sha256(raw))
+STORE_DELTA_PIN_BYTES = 2_780_948  # Linux Pillow optimize=True; 2.65 MiB shipped
+STORE_DELTA_PIN_MANIFEST_SHA12 = "6e2fc04e5722"  # Linux optimized library.json
 
 
 def _hashes_bytes(data):
     sha = hashlib.sha256(data).hexdigest()
     adler = format(zlib.adler32(data) & 0xFFFFFFFF, "08x")
     return sha, adler
+
+
+def source_sheets_fingerprint(files_map):
+    """Host-independent fingerprint of store-delta sheet inputs (no library.json).
+
+    Hashes sorted (posix path, sha256(raw bytes)) so a silent sheet replace
+    reddens without depending on Pillow/zlib PNG re-encode output.
+    Returns (total_bytes, sha12).
+    """
+    total = 0
+    parts = []
+    for rel in sorted(k for k in files_map if k != "library.json"):
+        data = files_map[rel]
+        total += len(data)
+        parts.append(rel.encode("utf-8") + b"\0" + hashlib.sha256(data).digest())
+    return total, hashlib.sha256(b"".join(parts)).hexdigest()[:12]
 
 
 def _sheet_included(stem, sheet_key, rel_file, profile):
@@ -243,8 +262,59 @@ def verify_bundle(bundle_dir):
     return errs, manifest
 
 
+def check_store_delta_source_pin(species_count, file_count, source_bytes, source_sha12,
+                                 label="store-delta-source"):
+    """Assert host-independent source sheet pin. Returns error strings."""
+    errors = []
+    if species_count != STORE_DELTA_PIN_SPECIES:
+        errors.append(
+            "%s: species_count=%r (pin %d)"
+            % (label, species_count, STORE_DELTA_PIN_SPECIES)
+        )
+    if file_count != STORE_DELTA_PIN_FILES:
+        errors.append(
+            "%s: file_count=%r (pin %d)"
+            % (label, file_count, STORE_DELTA_PIN_FILES)
+        )
+    if source_bytes != STORE_DELTA_PIN_SOURCE_BYTES:
+        errors.append(
+            "%s: source_bytes=%r (pin %d)"
+            % (label, source_bytes, STORE_DELTA_PIN_SOURCE_BYTES)
+        )
+    if source_sha12 != STORE_DELTA_PIN_SOURCE_SHA12:
+        errors.append(
+            "%s: source_sha12=%r (pin %s)"
+            % (label, source_sha12, STORE_DELTA_PIN_SOURCE_SHA12)
+        )
+    return errors
+
+
+def check_store_delta_optimize_pin(cdn, man_sha12, label="store-delta-optimize"):
+    """Assert Linux-canonical optimized shipping pin. Returns error strings.
+
+    Callers soft-classify a miss as ATTENTION when the source pin still holds
+    (Pillow optimize=True host drift), and only hard-fail when sources moved.
+    """
+    errors = []
+    if cdn.get("total_bytes") != STORE_DELTA_PIN_BYTES:
+        errors.append(
+            "%s: total_bytes=%r (Linux pin %d / 2.65 MiB)"
+            % (label, cdn.get("total_bytes"), STORE_DELTA_PIN_BYTES)
+        )
+    if man_sha12 != STORE_DELTA_PIN_MANIFEST_SHA12:
+        errors.append(
+            "%s: library.json sha12=%r (Linux pin %s)"
+            % (label, man_sha12, STORE_DELTA_PIN_MANIFEST_SHA12)
+        )
+    return errors
+
+
 def check_store_delta_pin(cdn, man_sha12, label="store-delta"):
-    """Assert measured store-delta size/partition pin. Returns error strings."""
+    """Back-compat wrapper: species/files + Linux optimize pin (hard errors).
+
+    Prefer check_store_delta_source_pin + check_store_delta_optimize_pin in new
+    call sites. Kept so forged-total negatives and external callers still work.
+    """
     errors = []
     if cdn.get("species_count") != STORE_DELTA_PIN_SPECIES:
         errors.append(
@@ -256,16 +326,7 @@ def check_store_delta_pin(cdn, man_sha12, label="store-delta"):
             "%s: file_count=%r (pin %d)"
             % (label, cdn.get("file_count"), STORE_DELTA_PIN_FILES)
         )
-    if cdn.get("total_bytes") != STORE_DELTA_PIN_BYTES:
-        errors.append(
-            "%s: total_bytes=%r (pin %d / 2.65 MiB)"
-            % (label, cdn.get("total_bytes"), STORE_DELTA_PIN_BYTES)
-        )
-    if man_sha12 != STORE_DELTA_PIN_MANIFEST_SHA12:
-        errors.append(
-            "%s: library.json sha12=%r (pin %s)"
-            % (label, man_sha12, STORE_DELTA_PIN_MANIFEST_SHA12)
-        )
+    errors.extend(check_store_delta_optimize_pin(cdn, man_sha12, label=label))
     return errors
 
 
@@ -278,7 +339,7 @@ def run_selftest():
         m1, f1 = write_bundle(d1, profile="store-delta")
         m2, f2 = write_bundle(d2, profile="store-delta")
 
-        # Positive 1: determinism across two independent builds
+        # Positive 1: determinism across two independent builds (same host)
         if sorted(f1.keys()) != sorted(f2.keys()) or any(f1[k] != f2[k] for k in f1):
             print("  [FAIL] store-delta bundle is not byte-deterministic across runs")
             return 1
@@ -293,13 +354,35 @@ def run_selftest():
             print("  [FAIL] store-delta species partition broken: overlap=%s count=%d" % (starter_overlap, cdn["species_count"]))
             return 1
 
-        # Positive 2b: measured byte / file / manifest-sha pin (was print-only)
-        pin_errs = check_store_delta_pin(cdn, man_sha)
-        if pin_errs:
-            print("  [FAIL] store-delta size pin: %s" % pin_errs)
+        # Positive 2b: host-independent SOURCE sheet pin (hard). Product intent of
+        # the QUICK gate is "did the CDN inputs grow / change?", not "did this
+        # host's Pillow emit the Linux optimize=True bytes?".
+        m_src, f_src = build_bundle_in_memory(profile="store-delta", optimize_png=False)
+        src_bytes, src_sha12 = source_sheets_fingerprint(f_src)
+        src_errs = check_store_delta_source_pin(
+            m_src["cdn"]["species_count"], m_src["cdn"]["file_count"],
+            src_bytes, src_sha12,
+        )
+        if src_errs:
+            print("  [FAIL] store-delta SOURCE pin: %s" % src_errs)
             return 1
-        print("  [PASS] store-delta size pin: %d B / %d files / sha12=%s"
-              % (STORE_DELTA_PIN_BYTES, STORE_DELTA_PIN_FILES, STORE_DELTA_PIN_MANIFEST_SHA12))
+        print("  [PASS] store-delta SOURCE pin: %d B / %d files / source_sha12=%s"
+              % (STORE_DELTA_PIN_SOURCE_BYTES, STORE_DELTA_PIN_FILES,
+                 STORE_DELTA_PIN_SOURCE_SHA12))
+
+        # Positive 2c: Linux-canonical optimize pin — soft when SOURCE holds.
+        opt_errs = check_store_delta_optimize_pin(cdn, man_sha)
+        if opt_errs:
+            print("  [ATTENTION] store-delta OPTIMIZE pin host drift (SOURCE pin holds): %s"
+                  % opt_errs)
+            print("  [ATTENTION] measured optimize total_bytes=%d sha12=%s; "
+                  "Linux pin %d / %s — classify as Pillow optimize=True host "
+                  "dependence, not tip drift"
+                  % (cdn["total_bytes"], man_sha,
+                     STORE_DELTA_PIN_BYTES, STORE_DELTA_PIN_MANIFEST_SHA12))
+        else:
+            print("  [PASS] store-delta OPTIMIZE pin (Linux canonical): %d B / sha12=%s"
+                  % (STORE_DELTA_PIN_BYTES, STORE_DELTA_PIN_MANIFEST_SHA12))
 
         # Positive 3: verify clean bundle
         errs, _ = verify_bundle(d1)
@@ -353,18 +436,49 @@ def run_selftest():
             return 1
         print("  [PASS] neg-D: incompatible swim_frames contract rejected")
 
-        # Negative E: size-pin checker itself must convict forged totals
+        # Negative E: SOURCE pin checker convicts forged totals / bad sha12
+        e_pin = check_store_delta_source_pin(
+            STORE_DELTA_PIN_SPECIES, STORE_DELTA_PIN_FILES,
+            STORE_DELTA_PIN_SOURCE_BYTES + 1, STORE_DELTA_PIN_SOURCE_SHA12,
+            label="forged-source",
+        )
+        if not any("source_bytes=" in e for e in e_pin):
+            print("  [FAIL] neg-E source-pin checker did not catch +1 B: %s" % e_pin)
+            return 1
+        e_sha = check_store_delta_source_pin(
+            STORE_DELTA_PIN_SPECIES, STORE_DELTA_PIN_FILES,
+            STORE_DELTA_PIN_SOURCE_BYTES, "deadbeefdead",
+            label="forged-source-sha",
+        )
+        if not any("source_sha12=" in e for e in e_sha):
+            print("  [FAIL] neg-E source-pin checker did not catch bad sha12: %s" % e_sha)
+            return 1
+        # Optimize pin checker still convicts +1 B (used as ATTENTION signal)
         forged = dict(cdn)
         forged["total_bytes"] = STORE_DELTA_PIN_BYTES + 1
-        e_pin = check_store_delta_pin(forged, man_sha, label="forged")
-        if not any("total_bytes=" in e for e in e_pin):
-            print("  [FAIL] neg-E size-pin checker did not catch +1 B: %s" % e_pin)
+        e_opt = check_store_delta_optimize_pin(forged, man_sha, label="forged-opt")
+        if not any("total_bytes=" in e for e in e_opt):
+            print("  [FAIL] neg-E optimize-pin checker did not catch +1 B: %s" % e_opt)
             return 1
-        e_sha = check_store_delta_pin(cdn, "deadbeefdead", label="forged-sha")
-        if not any("sha12=" in e for e in e_sha):
-            print("  [FAIL] neg-E size-pin checker did not catch bad sha12: %s" % e_sha)
+        print("  [PASS] neg-E: source-pin convicts +1 B / bad sha12; optimize-pin convicts +1 B")
+
+        # Negative F: simulated host optimize drift must ATTENTION, not FAIL,
+        # when SOURCE pin holds (regression guard for the Windows Pillow path).
+        fake_cdn = dict(cdn)
+        fake_cdn["total_bytes"] = 2_778_997  # measured josh-desktop tip witness
+        fake_sha = "3abf663f4f80"
+        drift_errs = check_store_delta_optimize_pin(fake_cdn, fake_sha, label="win-drift")
+        if not drift_errs:
+            print("  [FAIL] neg-F fake Windows optimize totals did not miss the Linux pin")
             return 1
-        print("  [PASS] neg-E: size-pin checker convicts +1 B and bad sha12")
+        if check_store_delta_source_pin(
+            m_src["cdn"]["species_count"], m_src["cdn"]["file_count"],
+            src_bytes, src_sha12,
+        ):
+            print("  [FAIL] neg-F source pin unexpectedly red under optimize-only drift")
+            return 1
+        print("  [PASS] neg-F: Windows-class optimize drift → OPTIMIZE miss + SOURCE hold "
+              "(ATTENTION path, not RED)")
 
         print("LIB CDN BUNDLE SELFTEST: ALL CONTROLS PASSED")
         return 0

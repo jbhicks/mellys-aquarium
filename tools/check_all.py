@@ -238,9 +238,10 @@ QUICK = [
     # tokens (no brs-node). Live registry/decision proof stays on --release
     # `settings` so QUICK does not grow an extra registry boot.
     ("settings-selftest", [PY, "tools/sim/settings_test.py", "--selftest"], 60),
-    # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter, measured store-delta
-    # size pin (2,780,948 B / 32 files / library.json sha12), + negative controls.
-    # No live HTTPS — pins the local exporter so silent CDN art growth reddens QUICK.
+    # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter. Hard-pins
+    # host-independent SOURCE sheet bytes (2,878,088 B / source_sha12
+    # 6106a56080ad); Linux optimize pin (2,780,948 B / sha12 6e2fc04e5722) is
+    # soft ATTENTION on Pillow host drift so Windows QUICK stays honest.
     ("lib-cdn-bundle", [PY, "tools/lib_cdn_bundle.py", "--selftest"], 120),
     # LIB-02: dormant-path source contracts (libBaseUrl()="", gated RunScreenSaver
     # spike, libSpikeRun empty-base return). QUICK pin so a silent enablement
