@@ -29,7 +29,7 @@ a species-specific exception is considered.
 ## Active operational priorities (2026-12-05 sync; supersedes 2026-12-02)
 
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/APPROVALS.md`, `docs/DECISION-LOG.md`,
-and `main` through `523ab94` (2026-12-05).
+and `main` tip past `204b3d3` (2026-12-08 evening; earlier sync was `523ab94` 2026-12-05).
 
 **Device facts, measured over ECP on 2026-12-04.** `3830R` **`.158`** is on-LAN,
 `developer-enabled=true`, and its screensaver slot reports
@@ -116,7 +116,7 @@ change both in the same commit.
 | BAKE-05 | M5 | Done (2026-11-27) — dimensions + 23/23 catalog species behavioral emit single-sourced; C9 drift gate wired; pilot archive hygiene complete | — | — | Single-source species metadata & pilot script hygiene |
 | ROKU-01 | M0/M5 | Done (gate wired, device witnessed v0.25.30–v0.25.44; the `.244` clause retired by human word 2026-12-05) | — | 49 | Mandatory compile/package/art preflight and safe deployment |
 | ROKU-02 | M5 | Done (device witnessed v0.25.30–34; main.brs 4624->2327 lines) | — | — | Incremental BrightScript modularization |
-| ROKU-03 | M0/M5 | Verification — 18.3 h `v0.25.43/44` soak clean (0 errors); **`v0.25.47` soak IN FLIGHT on `.158`** since 2026-12-04 (device DOWN since ~2026-12-07 20:58); offline hygiene pin 2026-12-08 (`roku03-soak-hygiene`: digest selftest + fixture 1432 LIVE / fishArtKiB 40337 / margin 623, recorder `--out` alias, promoted `soak_rearm_watcher.py`); **`.244` retired 2026-12-05** | device | 49 | Device memory, reboot, and long-soak confidence |
+| ROKU-03 | M0/M5 | Verification — 18.3 h `v0.25.43/44` soak clean (0 errors); **`v0.25.47` soak lane on `.158`** since 2026-12-04; **2026-12-08 evening tip-check:** `.158` ECP **UP** (`developer-enabled=true`, active screensaver `Aquarium` **v0.25.47**); earlier Index claim of DOWN since ~2026-12-07 20:58 is stale. Offline hygiene pin 2026-12-08 (`roku03-soak-hygiene`) still stands; recorder/digest continuity still the watch item; **`.244` retired 2026-12-05** | device | 49 | Device memory, reboot, and long-soak confidence |
 | ROKU-04 | M0/M5 | Done (`identity.py` + `deploy_roku --witness`; `sim/web/witness.py` deleted `75660d9`) | — | — | Simulator/build identity and workspace/runtime safety |
 | ROKU-05 | M5 | Implemented in build 45 (soak runs on `.158`; `.244` retired 2026-12-05) — `V-30`/`V-36` multi-retire to ≤ 37 MiB + `V-38` F12 12-cell diet promoted on `main` | soak | 49 | Fish-art byte budget and graceful eviction |
 | ROKU-06 | M5 | Done (2026-11-25) — half-1 structured hub (`029c630`) + `hub-evidence` (`ad8110b`); half-2 depth tint signed (`V-15`) and deployed/witnessed v0.25.39 (`V-14`) | — | — | Structured review hub & depth-bucket water tinting |

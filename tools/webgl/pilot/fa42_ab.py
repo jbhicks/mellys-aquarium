@@ -41,7 +41,7 @@ import panel_font  # one legible font resolver; raises instead of drawing unread
 
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,9 +54,9 @@ BG = (18, 34, 54)
 
 
 def font(sz, bold=False):
-    name = "LiberationSans-Bold.ttf" if bold else "LiberationSans-Regular.ttf"
-    p = "/usr/share/fonts/liberation/" + name
-    return ImageFont.truetype(p, sz) if os.path.exists(p) else panel_font.load(panel_font.SANS, 15, "label")
+    paths = panel_font.SANS_BOLD if bold else panel_font.SANS
+    role = "fa42 bold" if bold else "fa42 body"
+    return panel_font.load(paths, sz, role)
 
 
 def shipped_bytes():
