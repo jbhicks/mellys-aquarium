@@ -1856,3 +1856,9 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   certified by micro-probe); idle-slot backfill law added (human nudge ×2 measured).
 - Stories updated to measured state: FISH-ART-10 arc (paint executed → ceiling → V-75 B → V-76),
   REL-01 public-readiness evidence, REL-07 live routes, ROKU-05 soak on `.158`.
+- Roku Store release wave 2026-12-09 (root cloud session, Windows box): channel 902033
+  "Melly's Aquarium" created + dressed (listing, poster v2 Fraunces/Montserrat, 5 graded
+  screenshots); Static Analysis 0 ERRORS / 1 warning (channel-type, immutable portal attr);
+  `tools/roku_packager.py` added (install→sign→verify, runbook §5); origin/main merged into
+  release line locally (2f350f4, zero conflicts; suite 94/4, 4 environmental/standalone-green);
+  PUSH OF MERGE COMMIT awaits human word (non-ff push = human decision per git law).
