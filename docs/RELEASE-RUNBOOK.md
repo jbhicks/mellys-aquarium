@@ -128,24 +128,35 @@ On the target Roku hardware (Developer Mode enabled, reachable at `$ROKU_HOST`):
 
 ## 5. Package Encrypted `.pkg` for Roku Streaming Store
 
-1. Sideload `dist/aquarium-store.zip` onto the key-bearing Roku via the
-   Development Application Installer (`http://$ROKU_HOST/`), or via
-   `tools/deploy_roku.py` (with explicit human deploy authorization).
-2. Confirm the screensaver runs cleanly on-device:
-   - Appears in *Settings → Theme → Screensavers → Aquarium*.
-   - *"Change screensaver settings"* opens `SettingsScene` (`RunScreenSaverSettings`),
-     saves lighting/clock preferences across a reboot, and displays full on-TV
-     credits (`About and credits`).
-   - Cold start from splash to first rendered reef frame measures **`< 2.5 s`**.
-   - Any remote key exits cleanly back to the Roku home screen.
-   - If CDN `libBaseUrl()` is active, verify `[lib]` fetches and promotes sheets
-     into `cachefs:/aquarium/lib/` with zero errors.
-3. Open `http://$ROKU_HOST/plugin_package` (Packager tab in Roku Dev Installer):
-   - **App Name / Version:** `Aquarium 1.0.0`
-   - **Password:** `<backed-up genkey password>`
-   - Click **Package** and download the signed `Aquarium_1.0.0.pkg`.
-4. Verify the final encrypted `.pkg` size is **`<= 4,194,304` bytes (`4.0 MB`)**
-   (Roku Certification Requirement 3.7).
+Automated (preferred) — `tools/roku_packager.py` installs the store zip onto the
+key-bearing Roku, signs it with the genkey password, downloads and verifies the
+`.pkg` (Certification 3.7 size ceiling + Roku package magic) in one run:
+
+```bash
+python tools/roku_packager.py --name "Melly's Aquarium" --version 1.0.0 \
+    --zip dist/aquarium-store.zip --out dist/MellysAquarium_1.0.0.pkg
+```
+
+Secrets resolve like `tools/deploy_roku.py`: the dev installer password comes
+from Windows Credential Manager (`roku_dev`/`api`) / `ROKU_DEV_PASSWORD` /
+`~/.config/roku_env.sh`; the genkey signing password comes from
+`ROKU_PKG_PASSWORD` (add it to `~/.config/roku_env.sh`, mode 600) or an
+interactive prompt. Neither is ever printed.
+
+Confirm the screensaver runs cleanly on-device (it is the Store build):
+- Appears in *Settings → Theme → Screensavers → Aquarium*.
+- *"Change screensaver settings"* opens `SettingsScene` (`RunScreenSaverSettings`),
+  saves lighting/clock preferences across a reboot, and displays full on-TV
+  credits (`About and credits`).
+- Cold start from splash to first rendered reef frame measures **`< 2.5 s`**.
+- Any remote key exits cleanly back to the Roku home screen.
+- If CDN `libBaseUrl()` is active, verify `[lib]` fetches and promotes sheets
+  into `cachefs:/aquarium/lib/` with zero errors.
+
+Manual fallback: open `http://$ROKU_HOST/plugin_package` (Packager tab in the
+Roku Dev Installer), enter App Name/Version `Melly's Aquarium/1.0.0` and the
+genkey password, click **Package**, download the `.pkg`, then verify
+**`<= 4,194,304` bytes** (Certification Requirement 3.7).
 
 ---
 

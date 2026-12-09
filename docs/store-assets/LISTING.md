@@ -7,8 +7,8 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 ## 1. Store Metadata
 
-- **Channel Name:** `Aquarium`
-- **Screensaver Title (`screensaver_title`):** `Aquarium`
+- **Channel Name:** `Melly's Aquarium`
+- **Screensaver Title (`screensaver_title`):** `Melly's Aquarium`
 - **Category:** `Screensavers`
 - **Monetization:** `Free` (no ads, no in-app purchases, no account sign-in)
 - **Languages:** `English`
@@ -28,7 +28,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 > Turn your TV into a calm, sunlit Hawaiian coral reef.
 >
-> **Aquarium** is a free, open-source screensaver built cleanly for Roku with
+> **Melly's Aquarium** is a free, open-source screensaver built cleanly for Roku with
 > smooth 60 fps animation, layered coral reef depth, shimmering underwater
 > caustics, swaying sea plants, and realistic reef fish behaviors — including
 > schooling, reef grazing, gentle turns, and a Hawaiian cleaner wrasse station.
@@ -37,7 +37,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 > - **Living Day–Night Solar Cycle:** Follow real local sunrise and sunset times
 >   (Hawaii, US West, Mountain, Central, or East), hold the reef in bright
 >   sunlit noon or calm moonlit twilight, or enjoy a relaxing 20-minute full-day
->   cycle via *Settings → Theme → Screensavers → Aquarium → Change screensaver
+>   cycle via *Settings → Theme → Screensavers → Melly's Aquarium → Change screensaver
 >   settings*.
 > - **Optional Anti-Burn-In Clock:** Choose Off, 12-hour, or 24-hour for the
 >   subtle wandering corner clock.
@@ -48,7 +48,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 ### Search Keywords
 
-`aquarium, fish tank, coral reef, hawaii, ocean, tropical fish, screensaver, relaxing, ambient, marine`
+`mellys aquarium, aquarium, fish tank, coral reef, hawaii, ocean, tropical fish, screensaver, relaxing, ambient, marine`
 
 ---
 
