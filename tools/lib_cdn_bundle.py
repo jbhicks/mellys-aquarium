@@ -44,6 +44,17 @@ from frames_law import runtime_frames  # noqa: E402
 
 PROFILES = ("store-delta", "full-fish")
 
+# Measured store-delta pin (remeasured 2026-12-08 tip 23d1860): 17 non-starter
+# species × (_r + turn2_*_r) = 32 lossless clean-alpha sheets. The existing
+# --selftest already asserted species_count==17 and determinism/negatives, but
+# it only *printed* total_bytes / library.json sha12 — a silent sheet growth
+# or manifest drift stayed green. Pin the measured totals so QUICK stage
+# lib-cdn-bundle reddens on CDN budget creep without live HTTPS hosting.
+STORE_DELTA_PIN_SPECIES = 17
+STORE_DELTA_PIN_FILES = 32
+STORE_DELTA_PIN_BYTES = 2_780_948  # 2.65 MiB; story art-library.md / REL-02
+STORE_DELTA_PIN_MANIFEST_SHA12 = "6e2fc04e5722"
+
 
 def _hashes_bytes(data):
     sha = hashlib.sha256(data).hexdigest()
@@ -232,6 +243,32 @@ def verify_bundle(bundle_dir):
     return errs, manifest
 
 
+def check_store_delta_pin(cdn, man_sha12, label="store-delta"):
+    """Assert measured store-delta size/partition pin. Returns error strings."""
+    errors = []
+    if cdn.get("species_count") != STORE_DELTA_PIN_SPECIES:
+        errors.append(
+            "%s: species_count=%r (pin %d)"
+            % (label, cdn.get("species_count"), STORE_DELTA_PIN_SPECIES)
+        )
+    if cdn.get("file_count") != STORE_DELTA_PIN_FILES:
+        errors.append(
+            "%s: file_count=%r (pin %d)"
+            % (label, cdn.get("file_count"), STORE_DELTA_PIN_FILES)
+        )
+    if cdn.get("total_bytes") != STORE_DELTA_PIN_BYTES:
+        errors.append(
+            "%s: total_bytes=%r (pin %d / 2.65 MiB)"
+            % (label, cdn.get("total_bytes"), STORE_DELTA_PIN_BYTES)
+        )
+    if man_sha12 != STORE_DELTA_PIN_MANIFEST_SHA12:
+        errors.append(
+            "%s: library.json sha12=%r (pin %s)"
+            % (label, man_sha12, STORE_DELTA_PIN_MANIFEST_SHA12)
+        )
+    return errors
+
+
 def run_selftest():
     print("lib_cdn_bundle --selftest:")
     tmp = tempfile.mkdtemp(prefix="lib_cdn_selftest_")
@@ -252,9 +289,17 @@ def run_selftest():
 
         # Positive 2: exact starter-species exclusion contract (17 CDN + 7 starter = 24)
         starter_overlap = set(cdn["cdn_species"]) & set(package.STORE_STARTER_SPECIES)
-        if starter_overlap or cdn["species_count"] != 17:
+        if starter_overlap or cdn["species_count"] != STORE_DELTA_PIN_SPECIES:
             print("  [FAIL] store-delta species partition broken: overlap=%s count=%d" % (starter_overlap, cdn["species_count"]))
             return 1
+
+        # Positive 2b: measured byte / file / manifest-sha pin (was print-only)
+        pin_errs = check_store_delta_pin(cdn, man_sha)
+        if pin_errs:
+            print("  [FAIL] store-delta size pin: %s" % pin_errs)
+            return 1
+        print("  [PASS] store-delta size pin: %d B / %d files / sha12=%s"
+              % (STORE_DELTA_PIN_BYTES, STORE_DELTA_PIN_FILES, STORE_DELTA_PIN_MANIFEST_SHA12))
 
         # Positive 3: verify clean bundle
         errs, _ = verify_bundle(d1)
@@ -307,6 +352,19 @@ def run_selftest():
             print("  [FAIL] neg-D swim_frames mismatch not caught: %s" % e_frames)
             return 1
         print("  [PASS] neg-D: incompatible swim_frames contract rejected")
+
+        # Negative E: size-pin checker itself must convict forged totals
+        forged = dict(cdn)
+        forged["total_bytes"] = STORE_DELTA_PIN_BYTES + 1
+        e_pin = check_store_delta_pin(forged, man_sha, label="forged")
+        if not any("total_bytes=" in e for e in e_pin):
+            print("  [FAIL] neg-E size-pin checker did not catch +1 B: %s" % e_pin)
+            return 1
+        e_sha = check_store_delta_pin(cdn, "deadbeefdead", label="forged-sha")
+        if not any("sha12=" in e for e in e_sha):
+            print("  [FAIL] neg-E size-pin checker did not catch bad sha12: %s" % e_sha)
+            return 1
+        print("  [PASS] neg-E: size-pin checker convicts +1 B and bad sha12")
 
         print("LIB CDN BUNDLE SELFTEST: ALL CONTROLS PASSED")
         return 0

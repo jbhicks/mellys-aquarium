@@ -522,6 +522,20 @@ already owned by suite stage `tone-fidelity` (`CLOSED` in the fixture
 narrative). Garibaldi display rename stays `QUEUED_HUMAN_GATED` — this
 stage must not claim it done.
 
+**LIB-01 / REL-02 CDN store-delta size (remeasured 2026-12-08):** suite stage
+`lib-cdn-bundle` already proved determinism + 4 verify negatives; it now also
+pins the measured store-delta totals — **17 species / 32 files /
+`2,780,948` B (`2.65 MiB`) / `library.json` sha12 `6e2fc04e5722`** — so a
+silent CDN sheet growth or manifest drift reddens QUICK without live HTTPS
+hosting. Hardware CDN witness remains APPROVALS 34.
+
+**LIB-02 dormant path (source pin 2026-12-08):** suite stage
+`lib-dormant-contract` pins `source/lib_flag.brs` `libBaseUrl() = ""`,
+`source/main.brs` RunScreenSaver gate on `libBaseUrl() <> ""`, and
+`source/lib_boot.brs` `libSpikeRun` empty-base early return, so a silent
+enablement reddens QUICK without waiting on FULL `lib02-s3b-sim`. `S3b-dev`
++ live HTTPS hosting remain blocked (APPROVALS 34).
+
 ## Stage 7 — THE TANK RENDER vs REALITY (opt-in `--photo`). `fish_tank_fidelity.py` + `capture_fish.js`
 
 Stages 1-6 all grade FILES; none of them sees the fish as the tank draws it.

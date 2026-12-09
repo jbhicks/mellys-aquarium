@@ -21,9 +21,10 @@ as `lib-manifest` and `ram-budget`.
 **2026-12-02 local additions:**
 - `tools/lib_cdn_bundle.py`: deterministic HTTPS CDN bundle exporter & verifier
   (`--profile store-delta` emits the 17 non-starter species / 32 lossless clean-alpha
-  sheets / `2,780,948 B` = `2.65 MiB` + `library.json` sha256 `c72db362fd56`;
-  `--selftest` PASS with 4 negative controls: tampered PNG, missing asset, stray
-  file, incompatible `swim_frames`).
+  sheets / `2,780,948 B` = `2.65 MiB` + `library.json` sha12 `6e2fc04e5722`,
+  remeasured tip `23d1860` 2026-12-08 — prior story sha12 `c72db362fd56` was stale;
+  `--selftest` now **pins** those totals + 5 negative controls: tampered PNG, missing
+  asset, stray file, incompatible `swim_frames`, forged size/sha).
 - `source/lib_boot.brs`: `libManifestCompatible()` enforces schema `"lib-01"`,
   major version `"1."`, and matching `engine_laws.swim_frames`; `libCollectManifestEntries()`
   + `libTierRank()` implement `low → medium → high` RAM-tier download ordering and
@@ -75,7 +76,9 @@ verification uses size+adler32, sha256 stays registry-side; boot resume O(1)
 via a cache index. Plan + human-gate rows: DECISION-LOG 2026-11-29,
 APPROVALS row 34. **S3a+S3b LANDED 2026-11-29; HARDENED & E2E-PROVEN 2026-12-02 (`release-lib`):**
 in-channel downloader remains dormant behind `libBaseUrl() = ""` (`source/lib_flag.brs`,
-`APPROVALS` #34). Fixes landed 2026-12-02:
+`APPROVALS` #34). **2026-12-08:** QUICK stage `lib-dormant-contract` pins the empty
+flag + gated `RunScreenSaver` spike + `libSpikeRun` empty-base return (no live HTTPS /
+no `S3b-dev`). Fixes landed 2026-12-02:
 - Added `source/lib_sha256.brs` + native `roEVPDigest("sha256")` fast path in
   `source/lib_fetch.brs` (fixes latent undefined-function crash on `<= 65,536 B`
   sheets — 90/140 fish PNGs — when `lib_fetch.brs` runs in the channel zip without

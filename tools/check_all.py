@@ -216,8 +216,14 @@ QUICK = [
     # tokens (no brs-node). Live registry/decision proof stays on --release
     # `settings` so QUICK does not grow an extra registry boot.
     ("settings-selftest", [PY, "tools/sim/settings_test.py", "--selftest"], 60),
-    # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter & 4 negative controls.
+    # LIB-01 / REL-02: deterministic HTTPS CDN bundle exporter, measured store-delta
+    # size pin (2,780,948 B / 32 files / library.json sha12), + negative controls.
+    # No live HTTPS — pins the local exporter so silent CDN art growth reddens QUICK.
     ("lib-cdn-bundle", [PY, "tools/lib_cdn_bundle.py", "--selftest"], 120),
+    # LIB-02: dormant-path source contracts (libBaseUrl()="", gated RunScreenSaver
+    # spike, libSpikeRun empty-base return). QUICK pin so a silent enablement
+    # reddens without waiting on FULL lib02-s3b-sim / brs-node. No S3b-dev, no CDN host.
+    ("lib-dormant-contract", [PY, "tools/sim/lib_dormant_contract.py"], 60),
     # REL-07: read-only Release Candidate readiness gate (8/8 checks + negative controls).
     ("rc-preflight", [PY, "tools/rc_preflight.py", "--selftest"], 120),
     # FISH-ART-02: synthetic GLB COLOR_0 & injectFishShader uniform-wiring selftest.
