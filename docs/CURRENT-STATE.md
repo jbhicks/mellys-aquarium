@@ -3,6 +3,12 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — tip correction (2026-12-08 evening)
+
+**Tip relative to the pre-dawn block below:** Open VERIFY on tip is **0** (V-72.. signed/cleared).
+`main` tip is past `7d83c52` (includes font-guard, hub URL as_posix, BOARD annotations in flight).
+TV still **v0.25.47**; candidate **v0.25.48** still undeployed. Do not treat the pre-dawn "4 open VERIFY" paragraph as current tip truth — keep it as night-shift history.
+
 ## Status snapshot — 2026-12-08 pre-dawn (night shift: the signed words landed and spent the night being re-witnessed)
 
 **Correction first**: the section below, written the previous evening, says the queue is EMPTY.

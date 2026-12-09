@@ -50,10 +50,9 @@ therefore prints `FAIL: PACKAGE IDENTITY MISMATCH — device holds a different b
 against the live device, which is the honest reading: the running soak attests the
 *deployed* 47 bytes, not HEAD's. Nothing was re-staged, bumped or deployed.
 
-**The open human verdicts are V-60, V-61, V-62 and V-63**, registered in the `VERIFY` registry
-(`tools/review_page.py`, rendered at <http://192.168.1.49:8094/verify.html>): **V-60** three pale fish
-ship without an eye, **V-61** where the eye ring goes, **V-62** wire the anchor check or keep it a hand
-command, and **V-63** the 47 label split. `V-01`..`V-59` are signed and cleared.
+**V-60..V-63 are SIGNED (2026-12-05)** — they are no longer open VERIFY cards. Residuals that still
+need a human are art / promotion word / soak (see Index waits and `APPROVALS.md`), not V-60..V-63.
+`V-01`..`V-59` remain signed and cleared; registry still at <http://192.168.1.49:8094/verify.html>.
 
 | Priority | ID | Tracked in | Description | Status |
 | --- | --- | --- | --- | --- | --- |
