@@ -492,10 +492,13 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
 - **EDIT lane (child B1 DONE 2026-12-08, orchestrator-verified diff `76dac36`+worktree):**
   all four literals landed exactly as signed — `water.js:61` `0x8630f0`, `water.js:204`
   140-wide sheet, `water.js:36` `shadow.intensity 0.40`, `fish.js:599` school floor
-  `f.len * 1.0`. NOTE: the comment above `water.js:36` still narrates the 0.5/4.5% era;
-  rewrite it when the shadow re-measure lands. NEXT: serial verification chain RUNNING
+  `f.len * 1.0`. ANNOTATED 2026-12-08 evening: `water.js` comment already cites the
+  0.40 / 23.3%/2.62% / 10.6%/2.33% figures (not the 0.5/4.5% era). Shadow suite pin +
+  desktop live audit ATTENTION-closed — do **not** treat “serial verification chain
+  RUNNING” below as current work; chain 3 finished (see VERIFICATION chain 3 DONE).
+  Historical NEXT line kept struck for provenance: ~~serial verification chain RUNNING
   (pid `3714096`, log `tmp/probe_chain_20261208.log`: ceiling → plane-edge → shadow →
-  rest-step-extended); school probe deliberately WAITs for B2 (fixture writes reload pages).
+  rest-step-extended)~~; school probe fixture-write reload caution still stands.
 - **WIRING lane DONE 2026-12-08 (`8f0aadf`):** `reef-screen-density` report-only stage in
   QUICK, system `python3` (the repo `.venv` has no playwright — measured), `--suite` mode
   exits 0 even with :8091 down. Side finding filed in the commit note: pre-existing
