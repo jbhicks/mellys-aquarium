@@ -468,6 +468,15 @@ inside `aquariumCreditsLines()` — so a silent focus/credits rewrite
 reddens QUICK without waiting on `--release`. Live `settings_test.py`
 brs-node registry/decision proof (18 lines) stays release-only.
 
+**ROKU-03 soak digest / rearm hygiene (durability stage 2026-12-08):** suite
+stage `roku03-soak-hygiene` pins `roku03_soak_digest.py --selftest` (including
+RESTART / FORCE RECONNECT instrument counts), the tracked
+`pilot/fixtures/roku03_soak_digest_v02547_v1.txt` V-65 numbers (1432 LIVE,
+fishArtKiB max 40337, margin 623), recorder CLI hygiene (`--out`=`--log`
+alias; unknown flags refuse instead of hanging on a DOWN TV), and the
+promoted `soak_rearm_watcher.py --selftest`. Device soak verdicts stay
+hardware-gated; this stage never opens the console socket.
+
 **REEF-09 / V-72=E post-wire density close-out (measured 2026-12-08):** after
 mid mop-up + far card wiring, suite stage `reef09-post-wire-density` pins
 `pilot/fixtures/reef09_post_wire_density_v1.txt` — mid 3×8=24 tris cutouts,

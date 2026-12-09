@@ -73,6 +73,12 @@ def digest(text):
             art_peak.append(int(fm.group(2)))
     evicts = [RETIRE_RE.search(l).group(1) for l in lines if RETIRE_RE.search(l)]
     gaps = [l for l in lines if "GAP" in l or "DISCONNECT" in l]
+    # Dec-7 instrument markers: count apart from GAP/DISCONNECT so a corpse log
+    # that died mid-FORCE RECONNECT (or recovered via RESTART re-seed) is named
+    # in the digest instead of vanishing into the gap total.
+    restarts = [l for l in lines if " RESTART " in l or l.rstrip().endswith("RESTART")
+                or "RESTART device t reset" in l]
+    force_reconn = [l for l in lines if "FORCE RECONNECT" in l]
     errs = [l for l in lines if ERR_RE.search(l) and "over budget" not in l]
     out = {
         "live": live, "replay": replay, "t_min": min(ts) if ts else None,
@@ -91,6 +97,7 @@ def digest(text):
         "gc_delta": (max(gc) - min(gc)) if gc else 0,
         "evictions": len(evicts), "evict_species": len(set(evicts)),
         "gaps": len(gaps), "errors": len(errs),
+        "restarts": len(restarts), "force_reconnects": len(force_reconn),
         "first": lines[0][:16] if lines else "", "last": lines[-1][:16] if lines else "",
     }
     return out
@@ -103,6 +110,8 @@ def render(d):
         "=== ROKU-03 soak digest (%s .. %s) ===" % (d["first"], d["last"]),
         "connectivity: %d LIVE stats, %d REPLAY, %d gaps/disconnects"
         % (d["live"], d["replay"], d["gaps"]),
+        "instrument: %d RESTART re-seeds, %d FORCE RECONNECT drops"
+        % (d["restarts"], d["force_reconnects"]),
         "device uptime span: t=%s..%s s (%s s)" % (n(d["t_min"]), n(d["t_max"]), d["span_s"]),
         "fps min/med/max: %s / %s / %s" % (n(d["fps_min"]), n(d["fps_med"]), n(d["fps_max"])),
         "phases: %s   memLevel: %s" % (d["phases"], d["memlevels"]),
@@ -125,6 +134,10 @@ SAMPLE = (
     "phase=night artTotalKiB=52000 fishArtKiB=42000 peakKiB=43000 availKiB=442000 memLevel=normal gcCount=15\n"
     "2026-01-01 00:00:04 BOOT  [aquarium] fish art: over budget  50163KiB, retiring spotfin\n"
     "2026-01-01 00:00:05 BOOT  [aquarium] fish art: over budget  48000KiB, retiring parrotfish\n"
+    "2026-01-01 01:00:00 FORCE RECONNECT after 900s of total byte silence\n"
+    "2026-01-01 01:05:00 RESTART device t reset 160s -> 12s; re-seeding\n"
+    "2026-01-01 01:05:01 STATS[LIVE ] t=12s [aquarium] stats t=12s fps=30.0 "
+    "phase=night artTotalKiB=10000 fishArtKiB=8000 peakKiB=9000 availKiB=450000 memLevel=normal gcCount=1\n"
 )
 
 
@@ -132,14 +145,16 @@ def selftest():
     ok = True
     d = digest(SAMPLE)
     checks = [
-        ("live=2", d["live"] == 2),
+        ("live=3", d["live"] == 3),
         ("gaps=0", d["gaps"] == 0),
         ("errors=0", d["errors"] == 0),
         ("evictions=2 species=2", d["evictions"] == 2 and d["evict_species"] == 2),
         ("over_max=42000-40960=1040 (fish art, not artTotal)", d["over_max_kib"] == 42000 - BUDGET_KIB),
         ("art_max reports the superset", d["art_max_kib"] == 52000),
         ("fish max/peak", d["fish_max_kib"] == 42000 and d["art_peak_max_kib"] == 43000),
-        ("t span 60", d["span_s"] == 60),
+        ("t span 148", d["span_s"] == 148),  # max(160,12)-min = 148 across sessions
+        ("restarts=1", d["restarts"] == 1),
+        ("force_reconnects=1", d["force_reconnects"] == 1),
     ]
     # PLANTED control: all-decoded-art well OVER the trigger, fish art UNDER it. The old digest called this a
     # 9,040 KiB breach; the retire trigger never sees those bytes, so a headroom of 1,960 KiB is the truth.
@@ -153,9 +168,14 @@ def selftest():
         ok = ok and cond
     # negative control: garbage in -> empty-but-safe digest, no exception
     e = digest("not a console line\nrandom\n")
-    neg = (e["live"] == 0 and e["t_max"] is None and e["gaps"] == 0 and e["errors"] == 0)
+    neg = (e["live"] == 0 and e["t_max"] is None and e["gaps"] == 0 and e["errors"] == 0
+           and e["restarts"] == 0 and e["force_reconnects"] == 0)
     print("  control %-26s %s" % ("empty-on-garbage", "PASS" if neg else "FAIL"))
     ok = ok and neg
+    rendered = render(d)
+    has_instr = ("instrument: 1 RESTART re-seeds, 1 FORCE RECONNECT drops" in rendered)
+    print("  control %-26s %s" % ("render-instrument-line", "PASS" if has_instr else "FAIL"))
+    ok = ok and has_instr
     print("SOAK-DIGEST %s" % ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
