@@ -38,10 +38,8 @@ SHEETS = os.path.join(TMP, 'sheets')
 EVID = os.path.join(ROOT, 'tools', 'webgl', 'shots', 'ACHILLES_T04')
 STEM = 'achilles_tang'
 CELLS = 24
-FONT = '/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf'
-FONT_B = '/usr/share/fonts/Adwaita/AdwaitaSans-Bold.ttf'
-if not os.path.exists(FONT_B):
-    FONT_B = FONT
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'webgl', 'pilot'))
+import panel_font  # noqa: E402
 sys.path.insert(0, SANDBOX)
 
 G = {'fails': [], 'warns': []}
@@ -241,11 +239,12 @@ class ImageFontLoader:
     _c = {}
 
     @staticmethod
-    def get(sz, bold):
-        from PIL import ImageFont
+    def get(sz, bold=False):
         k = (sz, bold)
         if k not in ImageFontLoader._c:
-            ImageFontLoader._c[k] = ImageFont.truetype(FONT_B if bold else FONT, sz)
+            paths = panel_font.SANS_BOLD if bold else panel_font.SANS
+            role = 'achilles evidence bold' if bold else 'achilles evidence'
+            ImageFontLoader._c[k] = panel_font.load(paths, sz, role)
         return ImageFontLoader._c[k]
 
 
