@@ -1,0 +1,86 @@
+# eye_gate_snapshot_reasons_v1.txt - the shipped eye check's own per-species verdict lines, head-on cell
+
+Recorded 2026-12-08. Promoted from tmp/logs/v76-evidence2.log (byte copy of the run below) so a hub card can
+cite the FAULT WORDS it prints, not just the verdict class.
+
+  command: .venv/bin/python tools/webgl/pilot/eye_readability_probe.py --json tmp/v76ev/probe_catalog.json \
+             --evidence tmp/v76ev            (catalog path: the manifest roster, both faces, turn2 sheets)
+  tree: f491856bec4f27b3543f8e4cdf4185d114f01d21
+  companion geometry: pilot/fixtures/eye_gate_snapshot_catalog_v1.json (disc pos/r/arc/bg_in_ring in the
+             probe's own 6x zoom space - measure_cell upscales the cell, eye_readability_probe.py:463)
+  panel drawn from these bytes: pilot/fixtures/v76_eye_law_panel_v1.png
+
+Note (instrument fault found doing this): --fleet ends in sys.exit(0) (eye_readability_probe.py:895), so
+`--fleet --evidence DIR` prints the fleet line and never writes an overlay - the flag is unreachable in that
+combination. The catalog path (no --fleet) is the one that writes them. Same family as the density-probe
+fault: a second code path nobody runs, so nobody sees it die.
+
+=== run output, verbatim ===
+achilles_tang        PASS
+    evidence -> tmp/v76ev/eye_evidence_achilles_tang_r.png
+    evidence -> tmp/v76ev/eye_evidence_achilles_tang_l.png
+anthias              PASS
+    evidence -> tmp/v76ev/eye_evidence_anthias_r.png
+    evidence -> tmp/v76ev/eye_evidence_anthias_l.png
+cleaner_wrasse       PASS
+    evidence -> tmp/v76ev/eye_evidence_cleaner_wrasse_r.png
+    evidence -> tmp/v76ev/eye_evidence_cleaner_wrasse_l.png
+clown_wrasse         FAIL  <- ring edge: arc 0.34 < 0.35 (ring 74.5 vs head 59.5 = 1.25x, vs disc 1.72x)
+    evidence -> tmp/v76ev/eye_evidence_clown_wrasse_r.png
+    evidence -> tmp/v76ev/eye_evidence_clown_wrasse_l.png
+convict_tang         OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_convict_tang_r.png
+    evidence -> tmp/v76ev/eye_evidence_convict_tang_l.png
+flame_angel          FAIL  <- ring edge: arc 0.00 < 0.35 (ring 95.1 vs head 82.9 = 1.15x, vs disc 2.13x)
+    evidence -> tmp/v76ev/eye_evidence_flame_angel_r.png
+    evidence -> tmp/v76ev/eye_evidence_flame_angel_l.png
+garibaldi_damselfish FAIL  <- ring edge: arc 0.09 < 0.35 (ring 110.1 vs head 82.5 = 1.33x, vs disc 1.78x)
+    evidence -> tmp/v76ev/eye_evidence_garibaldi_damselfish_r.png
+    evidence -> tmp/v76ev/eye_evidence_garibaldi_damselfish_l.png
+green_chromis        NO_LEGAL_SPOT  <- no spot keeps its whole periocular halo on the fish: the closest near-legal candidate (bg_in_ring 0.364 > the 0.00 bound, arc 0.35, 3 eye-row segments) - this rule cannot measure this eye; not a measured defect: read the fish at the human anchor with pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT
+hawaiian_sergeant    OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_hawaiian_sergeant_r.png
+    evidence -> tmp/v76ev/eye_evidence_hawaiian_sergeant_l.png
+humuhumu             OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_humuhumu_r.png
+    evidence -> tmp/v76ev/eye_evidence_humuhumu_l.png
+mandarin_fish        FAIL  <- ring edge: arc 0.18 < 0.35 (ring 109.4 vs head 83.1 = 1.32x, vs disc 1.79x)
+    evidence -> tmp/v76ev/eye_evidence_mandarin_fish_r.png
+    evidence -> tmp/v76ev/eye_evidence_mandarin_fish_l.png
+milletseed_butterfly skip
+moorish_idol         PASS
+    evidence -> tmp/v76ev/eye_evidence_moorish_idol_r.png
+    evidence -> tmp/v76ev/eye_evidence_moorish_idol_l.png
+ornate_butterfly     OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_ornate_butterfly_r.png
+    evidence -> tmp/v76ev/eye_evidence_ornate_butterfly_l.png
+pacific_blue_tang    PASS
+    evidence -> tmp/v76ev/eye_evidence_pacific_blue_tang_r.png
+    evidence -> tmp/v76ev/eye_evidence_pacific_blue_tang_l.png
+parrotfish           OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_parrotfish_r.png
+    evidence -> tmp/v76ev/eye_evidence_parrotfish_l.png
+pink_maomao          skip
+pyramid_butterfly    OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_pyramid_butterfly_r.png
+    evidence -> tmp/v76ev/eye_evidence_pyramid_butterfly_l.png
+queen_angelfish      PASS
+    evidence -> tmp/v76ev/eye_evidence_queen_angelfish_r.png
+    evidence -> tmp/v76ev/eye_evidence_queen_angelfish_l.png
+raccoon_butterfly    PASS
+    evidence -> tmp/v76ev/eye_evidence_raccoon_butterfly_r.png
+    evidence -> tmp/v76ev/eye_evidence_raccoon_butterfly_l.png
+saddle_wrasse        PASS
+    evidence -> tmp/v76ev/eye_evidence_saddle_wrasse_r.png
+    evidence -> tmp/v76ev/eye_evidence_saddle_wrasse_l.png
+spotfin              OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_spotfin_r.png
+    evidence -> tmp/v76ev/eye_evidence_spotfin_l.png
+stripebelly_puffer   FAIL  <- fused band (eye row lacks bright gap)
+    evidence -> tmp/v76ev/eye_evidence_stripebelly_puffer_r.png
+    evidence -> tmp/v76ev/eye_evidence_stripebelly_puffer_l.png
+yellow_tang          OUT-OF-RANGE
+    evidence -> tmp/v76ev/eye_evidence_yellow_tang_r.png
+    evidence -> tmp/v76ev/eye_evidence_yellow_tang_l.png
+SUMMARY eye_readability: 8 PASS, 5 FAIL, 1 NO_LEGAL_SPOT, 8 OUT-OF-RANGE, 2 skip of 24 catalog species (sunlit baseline 120.8, not 1.35x own-head; turn2 sheets on disk for 22)
+-> tmp/v76ev/probe_catalog.json

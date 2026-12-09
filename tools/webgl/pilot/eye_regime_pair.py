@@ -99,7 +99,12 @@ def main():
     p("         sheet images/fish/<stem>_r.png (%d cells, all broadside - no head-on frame exists in a swim" % frames)
     p("         cycle); MISCUT = the gate's 5-way splitter applied to that swim sheet, i.e. the instrument")
     p("         behind v64 fact 4")
-    p("radius units: disc_r is sheet px; native = disc_r / %d px" % P.UP)
+    p("UNITS (corrected 2026-12-08): measure_cell() upscales the cell itself by UP (see")
+    p("         eye_readability_probe.py:463), so disc_r and pos are in the probe's %dx ZOOM space," % P.UP)
+    p("         not sheet px. The manifest runtime cell is [110, 62] - the sheet cell width (1320/12,")
+    p("         550/5) - so 1 sheet px = 1 shipped px, and shipped-px RADIUS = disc_r / %d while the" % P.UP)
+    p("         eye ACROSS (a diameter) = 2 * disc_r / %d. Column 'r' is zoom px; column 'native' is a" % P.UP)
+    p("         shipped-px RADIUS, never a width.")
     p("")
     roster = sorted(os.path.basename(x)[6:-6] for x in
                     [f for f in os.listdir(FISH) if f.startswith("turn2_") and f.endswith("_r.png")])
