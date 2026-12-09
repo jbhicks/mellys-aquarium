@@ -59,8 +59,10 @@ end sub
 
 def main():
     args = sys.argv[1:]
-    ip = "192.168.1.158"
-    url = "http://192.168.1.221:8099/test.mp4"
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+    import roku_config as _rcfg
+    ip = _rcfg.die_if_missing_ip("video_test.py")
+    url = "http://127.0.0.1:8099/test.mp4"
     normal = "--normal" in args
     for a in args:
         if a.startswith("http"):

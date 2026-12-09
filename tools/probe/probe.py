@@ -29,7 +29,11 @@ import time
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IP = "192.168.1.158"
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import roku_config as _rcfg  # noqa: E402
+
+_positional = [a for a in sys.argv[1:] if not a.startswith("--")]
+IP = _positional[0] if _positional else _rcfg.die_if_missing_ip("probe.py")
 
 CANDIDATES = [
     # the forum's guess and close relatives

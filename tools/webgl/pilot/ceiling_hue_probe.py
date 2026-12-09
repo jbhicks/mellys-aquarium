@@ -38,7 +38,7 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-DEFAULT_URL = "http://192.168.1.49:8091/tools/webgl/index.html"
+DEFAULT_URL = "http://<CANONICAL_HOST>:8091/tools/webgl/index.html"
 ARGS = ["--no-sandbox", "--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"]
 SIZE = (1280, 800)
 CEIL_ROWS = 200          # the ceiling in every witness view, above all reef and fish content

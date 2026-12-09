@@ -77,8 +77,9 @@ lateral); Hawaiian sergeant SHIPPED via *A. abdominalis* direct-2D after
 the Commons rejection; milletseed + pyramid butterflyfish SHIPPED (audit rows);
 goldbelly damsel superseded by garibaldi_damselfish SHIPPED (also AI-v2 batch;
 name/taxon ADJUDICATED 11-20: not the Californian garibaldi, matches no
-Hawaiian damsel — art kept as stylized orange damsel, honest display rename
-"orange damselfish" QUEUED for the next device-bytes-authorized pass);
+Hawaiian damsel — art kept as stylized orange damsel; display rename
+"orange damselfish" EXECUTED 2026-12-09 in `source/fish_catalog.brs` under
+APPROVALS walk lock `3a`, file id kept; device package still needs a deploy word);
 flame angelfish SHIPPED 11-19 (CC BY anatomical-mask route, red-gap closer);
 the MAGENTA row: species PINNED (*C. longimanus*), film source adopted, and the
 direct-2D candidate BUILT + GATED 2026-11-20 (keyability fringe 0.0000,
@@ -133,7 +134,7 @@ Versus FLEET-01 targets (delta vs 2026-11-20 23-species run):
 - **red 8.3% ✅** (≥ 4%, +0.3 pts) — led by `flame_angel` 63.6%, `clown_wrasse` 48.9%, `achilles_tang` 17.7%, `pink_maomao` 17.7%.
 - **yellow/orange 34.8% ❌** (> 30%, +0.0 pts) — led by `yellow_tang` 99.8%, `garibaldi_damselfish` 87.3%, `raccoon_butterfly` 79.1%, `anthias` 66.0%.
 - **magenta/pink 2.4% ❌** (< 5%, +0.1 pts) — `pink_maomao` adds 11.9% magenta/pink (its belly/flank is 48.0% white/grey and 17.7% red in the v2 HSV bands), alongside `cleaner_wrasse` 12.8% and `clown_wrasse` 12.1%.
-- **Display-rename check (`"garibaldi damselfish"` → `"orange damselfish"`):** still **QUEUED / human-gated** (`DECISION-LOG.md` 2026-11-20 explicitly marked it "QUEUED, NOT EXECUTED — device runtime bytes require the human word" and listed it under `HUMAN-GATED`, with no subsequent human sign-off; display names also live in `source/fish_catalog.brs`, not `fish_manifest.json`). Left untouched.
+- **Display-rename check (`"garibaldi damselfish"` → `"orange damselfish"`):** **EXECUTED 2026-12-09** under APPROVALS words walk lock `3a` (`source/fish_catalog.brs` `name:` only; file id `garibaldi_damselfish` kept; art bytes untouched). Device package / deploy still separately gated.
 
 ### Census tip attestation (2026-12-08, tip `e7fa161`)
 
@@ -144,7 +145,8 @@ Re-ran `pilot/fleet_palette_census.py 6` on `origin/main` tip
 `pilot/fixtures/fleet_palette_census_v3.txt` with suite stage
 `fleet-palette-census` (`--selftest` live re-measure). V-74 B residue
 (`CATALOG_N=24`, chromis md5 waiver) already green under `tone-fidelity` —
-not re-opened here. Garibaldi display rename **not executed**.
+not re-opened here. Garibaldi display rename **executed 2026-12-09** (catalog
+string only; see APPROVALS row 92).
 
 ## Target distribution
 

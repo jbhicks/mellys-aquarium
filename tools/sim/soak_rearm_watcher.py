@@ -170,7 +170,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.selftest:
         return selftest()
 
-    ip = _rcfg.default_roku_ip()
+    try:
+        ip = _rcfg.require_roku_ip()
+    except _rcfg.ConfigError as exc:
+        print("FAIL: %s" % exc)
+        return 2
     wlog = args.watchdog_log or os.path.join(
         ROOT, "tmp", "logs", "soak-rearm-watch-%s.log" % time.strftime("%Y%m%d"))
     soak_log = args.log or default_new_log()

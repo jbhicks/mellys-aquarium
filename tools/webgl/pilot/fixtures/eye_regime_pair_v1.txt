@@ -125,3 +125,27 @@ species                      verdict   head          ring   ratio  arc    r     
 SUMMARY: 22 species | TURN2 head-on PASS on 8 | SWIM has >=1 PASS cell on 7
 MISCUT reproduces v64 fact 4 for: ['garibaldi_damselfish', 'mandarin_fish', 'stripebelly_puffer']
 EYE REGIME PAIR DONE
+
+=== ERRATUM 2026-12-08 (same day as the run; filed by root, appended after the run, the table above is untouched) ===
+The header of this record said: "radius units: disc_r is sheet px; native = disc_r / 6 px". The label was
+wrong, the arithmetic was right. measure_cell() resizes the cell by UP before measuring
+(eye_readability_probe.py:463), so disc_r and pos are in the probe's 6x ZOOM space. The manifest's runtime
+cell is [110, 62] and the sheet cell is 110 px wide (1320/12 for a 12-frame swim sheet, 550/5 for a 5-frame
+turn2 sheet), so 1 sheet px = 1 shipped px and:
+    shipped-px RADIUS   = disc_r / 6            <- the "native" column below
+    shipped px ACROSS   = 2 * disc_r / 6
+Read correctly, this record says the head-on eye of every species in the fleet is 3-8 zoom px in radius,
+i.e. 0.5-1.3 shipped px in radius, i.e. ABOUT 1 TO 2.7 SHIPPED PIXELS ACROSS. The scale argument in the
+commit that promoted this file therefore stands, and is stronger than "sub-pixel in places": it is true of
+the whole fleet, and the largest head-on eye measured (clown_wrasse, r 8 zoom px) is under 3 px across.
+The instrument header is corrected in the same wave (pilot/eye_regime_pair.py, "UNITS (corrected ...)"), and a
+re-run prints the corrected wording; nothing in the measured table changes.
+
+--- RE-RUN NOTE 2026-12-09 (root, on merged tip 815c985) ---
+Re-run: .venv/bin/python tools/webgl/pilot/eye_regime_pair.py (record tmp/v76/eye_regime_rerun_v1.txt).
+Measured table above: BYTE-IDENTICAL for all 22 species — the erratum's premise holds on merged bytes.
+Verdict tallies re-print HIGHER (TURN2 PASS 16 / SWIM >=1 PASS 15 vs the 8 / 7 printed below under
+pre-merge law): the merged eye_readability_probe.py carries the V-75 B clearance law (line 951,
+"out-of-range heads clear by pupil contrast", reason string at line 715), so out-of-range species
+now clear as PASS. The LAW changed, not the art and not any measurement. Quote the measured table
+from this file; quote tallies only with their law vintage named.

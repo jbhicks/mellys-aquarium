@@ -17,7 +17,11 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IP = "192.168.1.158"
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import roku_config as _rcfg
+IP = _rcfg.die_if_missing_ip("bench.py")
 
 MANIFEST = """title=Probe
 major_version=0
@@ -76,7 +80,7 @@ def main():
     global IP
     args = sys.argv[1:]
     ip = IP
-    url = "http://192.168.1.2:8099/test.mp4"
+    url = "http://127.0.0.1:8099/test.mp4"
     for a in args:
         if a.startswith("http"):
             url = a

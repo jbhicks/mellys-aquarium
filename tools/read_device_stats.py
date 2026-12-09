@@ -1,4 +1,4 @@
-"""Reads the aquarium debug console (192.168.1.158:8085) until two
+"""Reads the aquarium debug console (<ROKU_DEV_IP>:8085) until two
 [aquarium] stats lines arrive; reconnects while the channel boots."""
 import os
 import socket
@@ -8,7 +8,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roku_config as _rcfg  # noqa: E402
 
-IP = sys.argv[1] if len(sys.argv) > 1 else _rcfg.default_roku_ip()
+IP = sys.argv[1] if len(sys.argv) > 1 else _rcfg.die_if_missing_ip("read_device_stats.py")
 t0 = time.time()
 buf = b""
 while time.time() - t0 < 150:

@@ -1,0 +1,95 @@
+V-76 PER-RUNG FLEET DIGEST v1 - ring-shape vs brightness vs human look
+built 2026-12-09 from tracked bytes (READ-ONLY): eye_readability_gate.json (generated 2026-12-08T21:37:28, 21 species), eye_readability_probe.py (rung literals), eye_facing_scan.json, GATES.md stage 2c + expected-reds table.
+
+NOTE ON BRIEF MISMATCH: the brief said "24 species in EYE_GATE_BASELINE" and "30-row snapshot". Measured tree: EYE_GATE_BASELINE (probe.py:175-179) is a 3-species human-verified DEFECT registry (garibaldi_damselfish, mandarin_fish, stripebelly_puffer); the published per-species fleet record is eye_readability_gate.json with 21 species; eye_facing_scan.json carries 21 species x 5 cells = 105 rows. This digest runs the real 21-species fleet.
+
+== RUNGS FOUND ==
+ANCHOR  anchor-presence: a legal measurement anchor exists (strict halo bg_in_ring<=0.00, probe.py RING_BG_MAX; no-dark-disc/NO_LEGAL_SPOT paths)
+ARC     ring-shape rung L1: arc >= 0.35 of the annulus at ring_thr = min(max(1.35x head, 2.5x disc), cap 0.75 of head->white, abs 215) (RING_HEAD_MIN=1.35, ARC_MIN=0.35)
+LUMA    brightness rung: ring mean luma >= 1.35x head mean (ring_over_head) - the pure luma-step form of the same law constant
+FUSED   fused-band rung L2: eye row has >=2 dark segments split by a bright gap >=1.15x head (GAP_HEAD_MIN); fused = cyclops signature
+DOMAIN  ratio-domain rung: head_mean_luma <= SUNLIT_HEAD_MAX 120.8 (VERIFY-37/75)
+CLEAR   pupil-contrast clearance rung (V-75 B, out-of-range heads): arc >= 0.35 OR disc_over_head <= 0.63 (PUPIL_PASS_RATIO_MAX)
+FINAL   published head-on verdict in eye_readability_gate.json
+
+== PER-RUNG FLEET DISTRIBUTION (21 species) ==
+ANCHOR  NO_FACE=3  NO_LEGAL_SPOT=1  PASS=17
+ARC     FAIL=2  NO_FACE=3  NO_LEGAL_SPOT=1  OUT-OF-RANGE=6  PASS=9
+LUMA    FAIL=7  NO_FACE=3  NO_LEGAL_SPOT=1  OUT-OF-RANGE=6  PASS=4
+FUSED   FAIL=5  INSTRUMENT-LIMIT=1  NO_FACE=3  NO_LEGAL_SPOT=1  PASS=11
+DOMAIN  IN-DOMAIN=12  NO_FACE=3  OUT-OF-RANGE=6
+CLEAR   N/A=12  NO_FACE=3  PASS=6
+FINAL   FAIL=3  LAW-GAP=1  NO_FACE=3  NO_LEGAL_SPOT=1  PASS=13
+(counts sum to 21; N/A on CLEAR = in-domain species, clearance not invoked)
+
+== SPECIES x RUNG MATRIX ==
+species                  ANCHOR          ARC             LUMA            FUSED           DOMAIN          CLEAR           FINAL          
+achilles_tang            PASS            PASS            PASS            PASS            IN-DOMAIN       N/A             PASS           
+anthias                  PASS            PASS            PASS            PASS            IN-DOMAIN       N/A             PASS           
+clown_wrasse             NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE        
+convict_tang             PASS            OUT-OF-RANGE    OUT-OF-RANGE    FAIL            OUT-OF-RANGE    PASS            PASS           
+flame_angel              PASS            PASS            FAIL            PASS            IN-DOMAIN       N/A             PASS           
+garibaldi_damselfish     PASS            FAIL            FAIL            FAIL            IN-DOMAIN       N/A             FAIL           
+green_chromis            NO_LEGAL_SPOT   NO_LEGAL_SPOT   NO_LEGAL_SPOT   NO_LEGAL_SPOT   IN-DOMAIN       N/A             NO_LEGAL_SPOT  
+hawaiian_sergeant        PASS            OUT-OF-RANGE    OUT-OF-RANGE    PASS            OUT-OF-RANGE    PASS            PASS           
+humuhumu                 PASS            OUT-OF-RANGE    OUT-OF-RANGE    PASS            OUT-OF-RANGE    PASS            PASS           
+mandarin_fish            PASS            FAIL            FAIL            FAIL            IN-DOMAIN       N/A             FAIL           
+moorish_idol             PASS            PASS            FAIL            PASS            IN-DOMAIN       N/A             LAW-GAP        
+ornate_butterfly         PASS            OUT-OF-RANGE    OUT-OF-RANGE    PASS            OUT-OF-RANGE    PASS            PASS           
+pacific_blue_tang        PASS            PASS            PASS            PASS            IN-DOMAIN       N/A             PASS           
+parrotfish               PASS            OUT-OF-RANGE    OUT-OF-RANGE    FAIL            OUT-OF-RANGE    PASS            PASS           
+pyramid_butterfly        NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE        
+queen_angelfish          PASS            PASS            PASS            PASS            IN-DOMAIN       N/A             PASS           
+raccoon_butterfly        PASS            PASS            FAIL            PASS            IN-DOMAIN       N/A             PASS           
+saddle_wrasse            PASS            PASS            FAIL            PASS            IN-DOMAIN       N/A             PASS           
+spotfin                  NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE         NO_FACE        
+stripebelly_puffer       PASS            PASS            FAIL            INSTRUMENT-LIMIT IN-DOMAIN       N/A             FAIL           
+yellow_tang              PASS            OUT-OF-RANGE    OUT-OF-RANGE    FAIL            OUT-OF-RANGE    PASS            PASS           
+
+== SPECIES-LEVEL FLIP LIST (rung pairs disagreeing) ==
+FLIP  convict_tang           ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  convict_tang           LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  convict_tang           FUSED=FAIL          vs FINAL=PASS
+FLIP  flame_angel            ARC=PASS          vs LUMA=FAIL
+FLIP  flame_angel            LUMA=FAIL          vs FINAL=PASS
+FLIP  garibaldi_damselfish   ANCHOR=PASS          vs FINAL=FAIL
+FLIP  hawaiian_sergeant      ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  hawaiian_sergeant      LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  humuhumu               ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  humuhumu               LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  mandarin_fish          ANCHOR=PASS          vs FINAL=FAIL
+FLIP  moorish_idol           ARC=PASS          vs LUMA=FAIL
+FLIP  moorish_idol           ARC=PASS          vs FINAL=LAW-GAP
+FLIP  moorish_idol           LUMA=FAIL          vs FINAL=LAW-GAP
+FLIP  moorish_idol           FUSED=PASS          vs FINAL=LAW-GAP
+FLIP  moorish_idol           ANCHOR=PASS          vs FINAL=LAW-GAP
+FLIP  ornate_butterfly       ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  ornate_butterfly       LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  parrotfish             ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  parrotfish             LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  parrotfish             FUSED=FAIL          vs FINAL=PASS
+FLIP  raccoon_butterfly      ARC=PASS          vs LUMA=FAIL
+FLIP  raccoon_butterfly      LUMA=FAIL          vs FINAL=PASS
+FLIP  saddle_wrasse          ARC=PASS          vs LUMA=FAIL
+FLIP  saddle_wrasse          LUMA=FAIL          vs FINAL=PASS
+FLIP  stripebelly_puffer     ARC=PASS          vs LUMA=FAIL
+FLIP  stripebelly_puffer     ARC=PASS          vs FINAL=FAIL
+FLIP  stripebelly_puffer     FUSED=INSTRUMENT-LIMIT vs FINAL=FAIL
+FLIP  stripebelly_puffer     ANCHOR=PASS          vs FINAL=FAIL
+FLIP  yellow_tang            ARC=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  yellow_tang            LUMA=OUT-OF-RANGE  vs FINAL=PASS
+FLIP  yellow_tang            FUSED=FAIL          vs FINAL=PASS
+FLIP count: 32
+
+== DISCRIMINATING CELLS: ring-shape vs brightness in eye_facing_scan.json ==
+metric: normalized gap of each rung from its own bar; disagreement = |gap_arc - gap_luma|.
+no scan row prints a passing arc (PASS rows carry no numbers), so the discriminating
+examples are near-miss splits: one rung essentially met, the other dead.
+TOP1  flame_angel_r cell 4: arc 0.00 (gap 1.00) vs ring/head 1.25x (gap 0.07)  disagreement 0.93  [SHAPE-FAIL/BRIGHT-NEAR]
+TOP2  stripebelly_puffer_r cell 2: arc 0.03 (gap 0.91) vs ring/head 1.33x (gap 0.01)  disagreement 0.90  [SHAPE-FAIL/BRIGHT-NEAR]
+TOP3  stripebelly_puffer_r cell 0: arc 0.02 (gap 0.94) vs ring/head 1.20x (gap 0.11)  disagreement 0.83  [SHAPE-FAIL/BRIGHT-NEAR]
+
+== LIMITATIONS (honest provenance of the baseline) ==
+1. Human-verified vs probe-derived: HUMAN anchors - the 7 cleared PASS heads (field class="gated" + probe.py V-75 B comment: achilles 0.30, blue_tang 0.41, saddle 0.63, flame 0.52, raccoon 0.17, queen 0.55, chromis 0.45) and EYE_GATE_BASELINE's 3 human-verified defect strings; PROBE-DERIVED verdicts - the 6 out-of-range final PASSes (fields clearance="pupil-contrast", pupil_contrast, in_domain_verdict, advisory) and every ARC/LUMA field on non-anchor species; HUMAN-RECORDED RECORDS - the 3 NO_FACE reasons (VERIFY-54) and stripebelly_puffer instrument_limit (VERIFY-58). SUNLIT_HEAD_MAX 120.8 is itself derived from one human-cleared head (green_chromis).
+2. moorish_idol is a law-gap row (field law_gap_verdict, not verdict): measured but never counted by the gate; its matrix row is informative only. green_chromis sits exactly at the domain edge (120.8) AND in NO_LEGAL_SPOT - it votes on two abstain columns.
+3. LUMA here is the RING-MEAN form of the law; the shipped L1 rung is an ARC-at-threshold form (ring_thr may be met by 35% of annulus px even when the ring MEAN is below 1.35x) - that is the whole flame/raccoon/saddle/moorish flip class, and it is real, not noise. All figures are turn2-sheet regime (cell 4, flame cell 3) per the naming-regime law; no cross-sheet comparison is made here.

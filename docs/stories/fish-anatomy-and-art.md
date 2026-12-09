@@ -191,6 +191,9 @@ welded): the live GLB is exactly 2 islands (the loft double-wall, ~84k unique
 positions each; 665k indexed verts) — all 7,136 fin-flagged verts are welded
 INTO the flank skin, so there is no part to detach: "separate fins" is the full
 FISH-ART-05 centerline re-sculpt route, not a trim. Priced into APPROVALS row 17.
+**DEFER REAFFIRMED 2026-12-09 America/Phoenix** (APPROVALS words walk lock `2b` /
+row 92): keep the welded-fin artifact clause open but unfunded — no FISH-ART-05
+re-sculpt until a device witness makes the fin blob a visible product fault.
 
 ### Current evidence (pre-2026-11-20, orientation part now historical)
 
@@ -806,7 +809,16 @@ re-baked, sheet-A/B measured (`fa42_ab.py`), and rendered on the channel runtime
 
 **Priority/status:** P1 / **The three blocking words all arrived 2026-12-05 (queue walk): `V-60` = B paint one species
 first, `V-61` = A thicken the ring in the keyed cutout and re-bake the garibaldi, `V-62` = yes, wired as a suite
-stage.** What blocks the lane now is art work and the promotion word, not a missing verdict. The old blocker named here,
+stage.** **2026-12-09 status: the three 2026-12-05 words are executed and their premises tested.** The
+V-64/65 paint lanes ran 2026-12-08: graded re-bakes tone-clean, and the GLB-skin paint hit a
+measured structural ceiling — texture paint cannot survive the projection to sprite scale
+(fixture `pilot/fixtures/v64_paint_transfer_ceiling_v1.txt`; white-saturated paint survives
+~+13 luma where the law needs ~+31; shipped eyes read 0.95/0.85/0.93; the 1.334 was a turn2
+subpixel artifact). V-75 SIGNED B: the domain is widened with the eye-size term, and the
+corrected eye-law record is committed (22 species on both regimes; the ratio term never gated
+the fleet). The open ask is now hub V-76 — which rule the eye check binds on — with the
+per-rung digest (`v76_rung_digest_v1.txt`) and options panel on the card. What blocks the lane
+now is the V-76 human word and any post-verdict art, not a missing measurement. The old blocker named here,
 `VERIFY-44`, was **signed 2026-12-02** ("fix the checker's aim, then count the work"), so it is no longer what
 holds this lane; `V-53` (2026-12-04), `V-54`, `V-56`, `V-58` and `V-59` are signed too. Answered 2026-12-05
 against those three cards: **`V-60` B** (paint, one species first), **`V-61` A** (thicken the ring in the keyed
@@ -822,8 +834,8 @@ leaving that implicit is how a lane looks bigger than it is:
 
 | box | waits on |
 |---|---|
-| `yellow_tang`, `convict_tang`, `humuhumu`, `hawaiian_sergeant` (the four `V-60` measured dead-front: the tang keeps a one-pixel-wide round mark, the convict one mark of 47 px against 346, the humuhumu two tall marks 14×69 and 56×133, the sergeant two matching marks on fin tips where the body is 0.03 of its width) | **`V-60`** — filming produced no pupil, so the only roads left are paint or record, and that is the human's word |
-| the ring on `garibaldi_damselfish` + `mandarin_fish` (the `V-56` art word is already given) | **`V-61`** — the re-bake is measured to keep 2 of 353 ring pixels, so thickening the ring in the source skin is the recommendation, and no candidate ships before `fish_gate.py` + the legend gate pass and the human has looked |
+| `yellow_tang`, `convict_tang`, `humuhumu`, `hawaiian_sergeant` (the four `V-60` measured dead-front: the tang keeps a one-pixel-wide round mark, the convict one mark of 47 px against 346, the humuhumu two tall marks 14×69 and 56×133, the sergeant two matching marks on fin tips where the body is 0.03 of its width) | **`V-60` B signed; paint executed 2026-12-08 and hit the measured transfer ceiling** (`v64_paint_transfer_ceiling_v1.txt`) — the paint road is closed by measurement, not by taste; the live options sit on hub V-75/V-76 |
+| the ring on `garibaldi_damselfish` + `mandarin_fish` (the `V-56` art word is already given) | **`V-61` A executed as far as the bytes allow** — the unpainted-re-bake control disproved the premise (ring already present on a different vintage; route audit: the shipped sheet is the V2 3D-film child), the re-scope landed as `V-64` A → executed → same structural ceiling; both fish's live options sit on hub V-75/V-76 |
 | `achilles_tang` (local eye-ring repaint) | art byte change + promotion word; the TANG-01 case law bans a global brighten, and `V-60`'s answer does not cover this species |
 | `moorish_idol` frontal UV re-anchor, `raccoon_butterfly` re-film | free in principle (no verdict blocks the route), but both end in an art promotion, which is the human's word. `raccoon_butterfly` is measured unattested today: `fish_manifest.json` carries `filmed_ids = {"raccoon": "superseded"}` with **no** `current` id, against `S2byellow: current` on yellow_tang and `T04achilles: current` on achilles_tang |
 | `milletseed_butterfly` + `pyramid_butterfly`, `hawaiian_sergeant` | new source art: a higher-fidelity head crop, or the direct-2D photo route replacing an AI-painted emission texture. `pyramid_butterfly` is also one of the three NO-FACE species under `V-54`, which recorded them as not judgeable |
@@ -950,6 +962,10 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
       fault-class drift all redden; all three red paths mutation-tested
       against the real fleet snapshot, control green exit 0; stage docs
       pilot/GATES.md "Stage 2c").
+Unchecked boxes below are a ledger of routes, not live orders: every paint route was executed
+2026-12-08 and hit the measured transfer ceiling (`pilot/fixtures/v64_paint_transfer_ceiling_v1.txt`);
+what each box would still cost is governed by the V-75/V-76 cards until the human rules.
+
 - [ ] yellow_tang — 3D loft, eye-region texture: the photo-skin UV smears the eye into a
       mouth band (film id S2byellow, `build/gltf/yellow_tang_t01c1{,_webgl}.glb` +
       `build/skins/yellow_tang_t01c1_skin.png`) → eye-region repaint on the skin + re-film.
@@ -983,7 +999,9 @@ pixel probe (`tools/webgl/pilot/fish_face_yaw_probe.py`).
 - [ ] hawaiian_sergeant — flat-render-2d: shipped art is a magenta-keyed side-profile render
       of the AI GLB `tools/fish-3d/models/Hawaiian_Sergeant.glb`; eyes were AI-painted onto a
       flat emission texture and never photo-verified → replace the source via the proven
-      direct-2D photo route, or repaint the eye region.
+      direct-2D photo route, or repaint the eye region (the repaint road is measured against
+      the same transfer ceiling that closed V-64/65 — `v64_paint_transfer_ceiling_v1.txt`;
+      the photo route is the live road, and the sergeant is also one of the four V-60 fish).
 
 ### Reference-law finding (measured 2026-11-28)
 
@@ -1012,7 +1030,7 @@ Queen_angelfish v4 — the fish whose fused-band defect was fixed and signed off
 reads FAIL, and the crosshair shows why: the disc anchored at (432,231) on the
 dark BLUE HEAD BAND, radius 57 px, while the actual eyes (dark pupils in yellow-
 orange periocular rings) sit at ≈(300,290) and ≈(435,290), inside the green band
-but outside the disc — [queen overlay](http://192.168.1.49:8094/shots/EYE-READ/eye_evidence_queen_angelfish_r.png),
+but outside the disc — [queen overlay](http://<CANONICAL_HOST>:8094/shots/EYE-READ/eye_evidence_queen_angelfish_r.png),
 alongside the achilles (PASS) and moorish overlays. Two measured law bugs account for 9 of the 19 FAILs:
 
 - **Unreachable threshold (2 species: spotfin 278.4, yellow_tang 260.8).** The

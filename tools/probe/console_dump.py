@@ -3,7 +3,11 @@ import socket
 import sys
 import time
 
-IP = "192.168.1.158"
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import roku_config as _rcfg
+IP = _rcfg.die_if_missing_ip("console_dump.py")
 SECONDS = 25
 
 buf = b""

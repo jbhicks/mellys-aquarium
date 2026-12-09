@@ -56,7 +56,7 @@
   renders wider sections; cell width, strip width, pivot x, tone 0.999, gait law, seam 1.111 in
   fleet band, mirror laws byte-identical, 0 holes/edges). Full metrics `%TEMP%\opencode\yt_film\
   continuity.json`; report `REPORT.md` same root.
-- Staged gates (worktree `C:\Users\joshu\Projects\aquarium-ytfilm`, detached e41ca5c + swap
+- Staged gates (worktree `<WIN_PROJECTS>/aquarium-ytfilm`, detached e41ca5c + swap
   commit 15d6250): all species sheets byte-identical except the 4 swapped (hash sweep).
   fish_gate FAILED STAGES: facing - measured FALSE POSITIVE (rise-rate discriminator tripped by
   the approved shorter snout; IoU 0.903 vs 0.724-flipped, tail region 0.960, snout gate PASS,
@@ -339,7 +339,7 @@
 - PROTOCOL v2.2 + TWO-AGENT RE-ARM (2026-11-27, A-opencode, human request): the
   coordination layer had aged out with the retired Windows box (INCIDENTS #8) —
   fixed in-place: README rewritten for this host (canonical
-  `/home/josh/mellys-aquarium`, `cp -a` artifact bootstrap, `main` is the
+  `<AQUARIUM_HOME>`, `cp -a` artifact bootstrap, `main` is the
   integration branch since `feat/webgl-live` was merged+deleted, port map
   A:8091 B:8101 C:8102 — 8081 is the strixite caddy shim here and cannot bind);
   serve.py default port 8081→8091; BOARD slots table + volatile runtime table
@@ -491,7 +491,7 @@
 
 - **Duty:** slot A, this checkout. Opened the session as orchestrator/verifier after the six-verdict
   walk; nothing here promotes art, and no deploy word was used beyond the build-46 one.
-- **Landed:** build 46 installed on `192.168.1.158` and identity-verified (md5 `9b17e0f7…`, gate PASS
+- **Landed:** build 46 installed on `<ROKU_DEV_IP>` and identity-verified (md5 `9b17e0f7…`, gate PASS
   38/0, runtime witness `v0.25.46` fps 58.9 fish=24). Measured afterwards that those bytes pre-dated
   `ba40a0a`, rebuilt at `30771ba` and re-installed (md5 `b30e9f01…`, 13,534,813 B), then proved the
   pitch fix is in the deployed archive by extracting it and grepping
@@ -1426,7 +1426,7 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - **Records:** hub V-71 card + VERIFY entry rewritten with the two-visit and cliff numbers (`--check` PASS, grade 5.5,
   proven in served bytes, 8 evidence URLs 200, `card_number_audit --sweep` green); `APPROVALS` row 82; DECISION-LOG
   evening section; BOARD annotation; AGENTS laws (per-visit fusion, watched-tree instrument law, not-at-rest law).
-- **Fleet lane (non-aquarium, same round):** `z13-omarchy` (192.168.1.196, the re-imaged z13-lappy hardware) now
+- **Fleet lane (non-aquarium, same round):** `z13-omarchy` (<FLEET_Z13_HOST>, the re-imaged z13-lappy hardware) now
   serves `Qwen4-35B-A3B-Uncensored-Q4_K_M` on Lemonade `:13305` — context 131072, real `tool_calls` verified, 53.6
   tok/s measured. Registered as provider `z13` in `~/.config/opencode/opencode.json`; `general`, `explore` and
   `strix-worker` children moved onto it, root stays strixite (model-hierarchy law). Sub-agent dispatch verified
@@ -1835,3 +1835,24 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - Tip base `615e8ea` (`origin/main`). Coord-only: closed/annotated stale IN FLIGHT / awaits-word rows whose own END annotations already finished the work (law: read rows to END). Left soak re-arm `[~]` alone; left GitHub #26 alone; no deploy; no new claims.
 - Rows touched: V-72-D BRIEFED→CLOSED (object named `fd3ff91`, V-72 SIGNED E); V-73/V-74 awaits-word bullets WORD ARRIVED; V-64/65 RE-BAKE IN FLIGHT→`[x]` CLOSED; V-64 SKIN PAINT IN FLIGHT→`[x]` CLOSED (V-75 B + V-73 A already signed); WITNESS PASS awaits-word CLOSED; GTAO IN-FLIGHT probe CLOSED; EYE ART RE-LOOK + SIGNED-VERDICT AUDIT `[~]`→`[x]`.
 - `stalled_lane_check.py`: 0 in flight after sweep. Journal line for landing-day handoff gate.
+
+### 2026-12-09 — cloud-root round: main sync, V-76 signed = A, suite red→fixed (A duty)
+
+- Main synced `f491856`→`815c985` (96 commits incl. the public-readiness wave); both dirty lanes
+  reapplied via stash/pop; hub regenerated (V-76 entry live, prose-guard clean).
+- V-71 school birth spacing: diagnosed at source (`fish.js:441` deterministic 0.95 BL line,
+  `fish.js:442` ±3.5u view-plane-blind window); fix spec sim-proven before any tracked edit
+  (`tmp/v71/birth_disc_sim{,_b2}.py`: 3D NN 1.07-1.08 BL, projected 3.77-3.79 fw, 100% zero-fused;
+  first variant falsified the 3D half, B2 closed it). Sim demoted impact: births rarely fuse today
+  (93.5-99% zero-fused seeds); steering drift is the other half, unmeasured. Human word B: HOLD.
+- V-76 SIGNED 2026-12-09 = **A (ring shape rules)** via `tools/record_verdict.py` — hub + `--check`
+  green, **0 open sign-offs**; per-rung digest + discriminating-cells panel on the card
+  (`v76_rung_digest_v1.txt`, `v76_options_panel_v1.png`); APPROVALS row 93 + DECISION-LOG entry.
+- Suite witness WIT-1209 RED 95/3 → adjudicated: manifest staleness GENUINE (rename commit's emit,
+  fixed, stage green); roku03-soak-hygiene + beh01 ENVIRONMENT (ROKU_IP added to box-local
+  `~/.config/roku_env.sh`, repo stays scrubbed); beh01 selftest gate fixed (+3/-1, offline selftest,
+  live stays fail-closed). Re-witness on the post-push tip follows this wave.
+- Fleet laws (AGENTS.md): cloud-root regime recorded (strixite stands down root→child slot #3,
+  certified by micro-probe); idle-slot backfill law added (human nudge ×2 measured).
+- Stories updated to measured state: FISH-ART-10 arc (paint executed → ceiling → V-75 B → V-76),
+  REL-01 public-readiness evidence, REL-07 live routes, ROKU-05 soak on `.158`.

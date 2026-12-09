@@ -240,7 +240,9 @@ graze-task and clean-task `0.55×` floors and the slow-hover blend
 only measured for rest; adds `FM03-CLEAN-ABORT` (cleanT leak sibling of
 graze); QUICK suite stage `fm03-cadence` (`tools/sim/fm03_cadence_check.py`)
 pins the same literals in `updateTailCadence` so a silent rewrite reddens
-without waiting on FULL. Step 6 still deferred (APPROVALS 17).
+without waiting on FULL. Step 6 still deferred (APPROVALS 17);
+**defer reaffirmed 2026-12-09** (APPROVALS words walk lock `1a` / row 92) —
+re-present only if a device witness shows a visible read failure.
 
 ### Viewer story
 
@@ -649,7 +651,7 @@ jaggies or snapping onto a flat horizontal yaw card during a steep vertical clim
    - Also evaluate `reg.SetScaleMode(1)` inside `scaledSheet()` (`source/main.brs` L174) for smoother `mid`/`far` bucket downscaling.
 2. **Decouple vertical climbs/dives from horizontal partial-yaw (`pyawPose` in `source/fish_behavior.brs`):**
    - Let `updatePitchPose` (`±8°` / `±15°` smooth bilinear rotation, with continuous tail-beat animation) own pure vertical climbs and dives (`f.vy`), reserving `pyawPose` (`turn2` cell 1/2) strictly for genuine heading/turn transitions (or retire `pyawPose`'s `Abs(f.vy)` trigger so climbing fish tilt nose-up/down instead of yawing sideways toward the glass).
-3. **Verify in `brs-sim` (`https://192.168.1.49:8665/`) and on Roku (`192.168.1.158`):**
+3. **Verify in `brs-sim` (`https://<CANONICAL_HOST>:8665/`) and on Roku (`<ROKU_DEV_IP>`):**
    - Confirm `brs-node` (`check_all.py --deploy`) supports `ifRegion.SetScaleMode(1)` cleanly (or guard if needed, though standard Roku `ifRegion` implements `SetScaleMode`), capture side-by-side `ScaleMode 0` vs `ScaleMode 1` at `8°` and `15°`, and witness on Roku TV.
 
 ### Dependencies

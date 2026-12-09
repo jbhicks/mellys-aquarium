@@ -24,7 +24,9 @@ def install(zippath, ip):
 
 if __name__ == "__main__":
     zippath = sys.argv[1]
-    ip = sys.argv[2] if len(sys.argv) > 2 else "192.168.1.158"
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+    import roku_config as _rcfg
+    ip = sys.argv[2] if len(sys.argv) > 2 else _rcfg.die_if_missing_ip("check_install.py")
     verdict, msgs = install(os.path.abspath(zippath), ip)
     print("verdict:", verdict)
     for m in msgs[:5]:

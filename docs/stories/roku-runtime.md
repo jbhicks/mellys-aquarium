@@ -334,7 +334,7 @@ holds art within the documented budget margin. Verified on hardware 2026-11-21.
 ### Follow-up — REOPENED 2026-11-28 (v0.25.43 console witness, V-30)
 
 The last acceptance clause is no longer met. Measured on the live Express
-(192.168.1.158) at t=721 s during the v0.25.43 witness:
+(<ROKU_DEV_IP>) at t=721 s during the v0.25.43 witness:
 
 ```
 [aquarium] fish art: over budget  50163KiB, retiring hawaiian_sergeant
@@ -374,9 +374,11 @@ gate that FAILS when a catalog species is absent from the live set.
   Optional `W0.87` combo re-shrink stays a separate future verdict if build-45 hardware
   soak still requires margin.
 - **Current state:** packaged in `v0.25.45` (`dist/aquarium.zip` md5 `5ed73bc5…`,
-  13,521,834 B, `check_all --full` 34/0 on `9af887b`); hardware deploy and soak
-  witness are blocked until developer mode is enabled on Bedroom Roku `3820R2`
-  (`.244`, `APPROVALS` row 49; that device's clause retired 2026-12-05).
+  13,521,834 B, `check_all --full` 34/0 on `9af887b`). **2026-12-09 state: the soak lane
+  moved to the living-room Roku (`.158`)** — v0.25.47 on device, digests #1-#6 clean
+  (fishArtKiB plateau 40,173 of 40,960, 0 evictions, fps med ~30.5; the README P0 row
+  carries the full digest chain); the tree is v0.25.48 behind the deploy word. The
+  `.244` developer-mode clause stays retired (`APPROVALS` row 49, retired 2026-12-05).
 
 
 ## ROKU-06 — Structured review hub & depth-bucket water tinting

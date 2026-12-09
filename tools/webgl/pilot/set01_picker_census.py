@@ -389,7 +389,9 @@ def main():
     args = sys.argv[1:]
     if "--selftest" in args:
         return 0 if selftest() else 1
-    host = ([a.split("=", 1)[1] for a in args if a.startswith("--host=")] or ["192.168.1.158"])[0]
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+    import roku_config as _rcfg
+    host = ([a.split("=", 1)[1] for a in args if a.startswith("--host=")] or [_rcfg.die_if_missing_ip("set01_picker_census.py")])[0]
     listen = [a.split("=", 1)[1] for a in args if a.startswith("--listen=")]
     secs = int(listen[0]) if listen and listen[0].isdigit() else 0
     rows, live = census(host)
