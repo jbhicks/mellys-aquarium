@@ -191,6 +191,9 @@ welded): the live GLB is exactly 2 islands (the loft double-wall, ~84k unique
 positions each; 665k indexed verts) — all 7,136 fin-flagged verts are welded
 INTO the flank skin, so there is no part to detach: "separate fins" is the full
 FISH-ART-05 centerline re-sculpt route, not a trim. Priced into APPROVALS row 17.
+**DEFER REAFFIRMED 2026-12-09 America/Phoenix** (APPROVALS words walk lock `2b` /
+row 92): keep the welded-fin artifact clause open but unfunded — no FISH-ART-05
+re-sculpt until a device witness makes the fin blob a visible product fault.
 
 ### Current evidence (pre-2026-11-20, orientation part now historical)
 

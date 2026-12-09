@@ -2301,6 +2301,8 @@ with the human's recorded words or an explicit autonomous call marked **[A]**.
   authorized pass: generic "orange damselfish"; file id `garibaldi_damselfish`
   kept (id churn would touch art filenames for zero user value). QUEUED, NOT
   EXECUTED — device runtime bytes require the human word per standing decision.
+  **EXECUTED 2026-12-09** under APPROVALS words walk lock `3a` (catalog display
+  string only; see DECISION-LOG entry that date / APPROVALS row 92).
 - Effect on census: garibaldi stays in the y/o driver list; the fleet keeps one
   stylized orange damsel (same fidelity class as the accepted AI-v2 batch), and
   the DECISION-LOG now says plainly it is not the California garibaldi.
@@ -9721,3 +9723,25 @@ V-64..V-71.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-08: **E - accept the crossed-cutout far fans as the shipped look, and open a separate named story for the mid-distance un-converted scans. Attribution (pilot/fixtures/v72_fan_attribution_v1.txt) shows the object that prompted the question is not a cutout at all: hiding the crossed-cutout group changes 0 px in the box, while scan_fan_coral puts 1,174 of its 4,095 whole-frame pixels there. The far-fan route stands on its own measurements (coverage 1.078/1.129/1.103, no added shadow pixels, 8 faces against ~71,998).**
 - VERIFY-72 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-09 — APPROVALS words walk locked `1a 2b 3a` (America/Phoenix)
+
+- **Source.** Joshua locked the APPROVALS words mini walk (canvas
+  `ff063cd5-2add-4c90-b8c4-5877a100ce46`) with reply line **`1a 2b 3a`**. Mellys
+  #26 left alone. No deploy. No paint.
+- **1a — FISH-MOVE-03 step 6 keep defer.** Reaffirms APPROVALS row 17
+  (2026-11-23): step 5 stays CLOSED; step 6 stays DEFERRED and re-presents only
+  if a device witness shows a visible read failure. No stroke-state bake funded.
+  Story index + `docs/stories/fish-motion.md` annotated.
+- **2b — FISH-ART-04 puffer welded fins keep deferred.** Artifact clause stays
+  open but unfunded: welded fin verts into flank skin still mean a full
+  FISH-ART-05 centerline re-sculpt, not a trim; revisit only if a device eye
+  names the fin blob as a product fault. Row 17 annotated; story
+  `fish-anatomy-and-art.md` FISH-ART-04 annotated.
+- **3a — Garibaldi display → "orange damselfish".** Executes the 2026-11-20
+  queued rename: `source/fish_catalog.brs` `name:` `"garibaldi damselfish"` →
+  `"orange damselfish"`; file id `garibaldi_damselfish` kept; sheet / GLB /
+  provenance paths untouched. Device package still needs a separate deploy
+  word. FLEET-01 / fleet-palette story prose updated from QUEUED to EXECUTED.
+- **Ledger.** APPROVALS new top row 92 records the walk; row 17 carries the
+  1a/2b reaffirmation note.

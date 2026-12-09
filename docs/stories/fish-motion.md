@@ -240,7 +240,9 @@ graze-task and clean-task `0.55×` floors and the slow-hover blend
 only measured for rest; adds `FM03-CLEAN-ABORT` (cleanT leak sibling of
 graze); QUICK suite stage `fm03-cadence` (`tools/sim/fm03_cadence_check.py`)
 pins the same literals in `updateTailCadence` so a silent rewrite reddens
-without waiting on FULL. Step 6 still deferred (APPROVALS 17).
+without waiting on FULL. Step 6 still deferred (APPROVALS 17);
+**defer reaffirmed 2026-12-09** (APPROVALS words walk lock `1a` / row 92) —
+re-present only if a device witness shows a visible read failure.
 
 ### Viewer story
 
