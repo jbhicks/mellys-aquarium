@@ -530,6 +530,18 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   picks a cloud model, that model is the root and every local model becomes an
   available child, so heavy lifting is parceled to the local fleet instead of
   burning cloud quota.
+  Annotated 2026-12-09 (human word): the regime is derived at RUN TIME from the
+  model the human is chatting through, never from the census date. Local-root
+  regime: strixite is reserved (2026-12-07 census). Cloud-root regime (measured
+  2026-12-09: root `kimi-for-coding` K2.8 Preview): `strixite/qwen3.8-flash-next`
+  (.49, 256k, vision) stands down from root to **child slot #3**. Seamless-switch
+  protocol: on ANY model switch the orchestrator re-derives the child table and
+  re-probes slot liveness before the next dispatch (scheduling rule 0's
+  probe-first pattern); a slot that just moved reserved→child must pass a
+  certification micro-probe (one command, zero decisions, expected literal — the
+  ZR3 pattern) before carrying a real lane. The host law holds in both regimes:
+  every child's tools still execute on .49, so strixite-as-child buys inference
+  redundancy, never host parallelism.
 - **Fleet census and child-scheduling law (2026-12-07):** the census is a measured
   table, and a child lane schedules by HOST, not just by model. Tool calls of every
   child execute on the orchestrator's host — only inference is remote — so a second
@@ -562,6 +574,30 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the
   orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **OUTAGE 2026-12-07 22:11 (http_code=000 at 5 s while the host pinged) ENDED 23:06** — human restarted the .221 server; `:8081/v1/models` now answers http_code=401 "missing or wrong API key" in 1 ms, i.e. the server is live and demanding auth (OpenCode supplies the key; a raw curl gets 401, which is the healthy signal for an auth'd endpoint). josh-desktop lanes are dispatch-usable again; `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
+  Annotated 2026-12-09: the census's root column is REGIME-dependent (hierarchy-law
+  annotation same date). The 2026-12-07 census above recorded the local-root
+  regime; measured 2026-12-09 under a cloud root (`kimi-for-coding` K2.8 Preview),
+  `strixite/qwen3.8-flash-next` (.49, 256k, vision) stands down from root to
+  **child slot #3** — file/CPU-light lanes only; never browser/witness/bake lanes,
+  which serialize on .49 under the host law anyway. CERTIFIED 2026-12-09:
+  micro-probe (one `date -u` command, zero decisions, expected literal `DONE`)
+  dispatched to the full id `strixite/qwen3.8-flash-next` ran end-to-end and
+  returned the exact expected output — clean tool calling, slot dispatch-usable.
+- **Idle-slot backfill law (human word 2026-12-09):** a dispatch-usable child
+  slot sitting idle while unblocked backlog exists is the same class of fault as
+  a green suite going unwatched — the human must never have to ask "can't you
+  have more subagents going?" (measured 2026-12-09: the human supplied the
+  backfill nudge twice in one round). Rules: (1) every wave is sized to the idle
+  slots, not to a conservative default — `small default batches` sizes the WORK
+  per lane, never the NUMBER of lanes; (2) every `<subagent>` return triggers, in
+  the same turn, a three-step loop — adjudicate the return, backfill the freed
+  slot from the queue's unblocked lanes, and name the new slot-occupancy map in
+  the status report (one line per slot: lane or IDLE), so idleness is visible
+  instead of discovered by the human; (3) the cap that still binds is the HOST
+  law, not slot count — at most one browser/witness lane on .49 at a time, and
+  when the backlog momentarily runs dry the witness pass (`/goal` law: a named
+  human word ends a LANE, never the round) is the standing filler, so IDLE
+  appears only when every lane class is genuinely gated.
   Scheduling rules: (0) a dispatch refusal ("Model not available") is a PROVIDER-ROW
   fault until proven otherwise — probe the endpoint in its own language first (measured
   2026-12-08 01:06: z13 refused three subagent dispatches while `:13305/api/v1/health`
