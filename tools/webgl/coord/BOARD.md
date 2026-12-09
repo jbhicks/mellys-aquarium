@@ -168,8 +168,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     block ships only on the V-73 word. Record `pilot/fixtures/gtao_seam_wired_v1.txt` (committed with this wave).
   - **V-73 PUBLISHED (root wave tmp/v73-publish.sh).** Prose bar: grade 4.8, ease 80.7, max 17 w,
     0 sentences over 20 w, banned phrases 0. Served-byte proofs: card phrases on the index, VERIFY-73
-    badge, all seven evidence URLs 200 (incl. the wired fixture + archived pre-fix frame). Awaits human
-    word A/B/C.
+    badge, all seven evidence URLs 200 (incl. the wired fixture + archived pre-fix frame).
+    **WORD ARRIVED + CLOSED (hygiene 2026-12-08):** V-73 SIGNED = A; PHASE 2 promoted into shipped studio
+    bytes (`a0c9870`). Awaits-word cleared — no further human word on this bullet.
   - **GTAO seam PHASE 2 — PROMOTED: the fix is in shipped bytes (dispatched to
     `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, browser window; V-73 SIGNED = A is the word).** Promotion, not a witness: apply the same 25-line block to `main.js` and
     KEEP it, then re-run the committed probe on the wired page for a fresh record
@@ -187,21 +188,15 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     pass on both `0_shipped` frames before committing: smooth far/water junction at both cameras, no shelf in
     either side opening, corals seated; the surface camera's 16.7-luma step is a boulder silhouette (identical
     with AO off), i.e. geometry not seam. Record + 12 frames promoted with the wave.
-    NEXT: suite witness WIT-1208L on this tip (`setsid nohup .venv/bin/python tools/check_all.py >
-    tmp/logs/wit-1208l-suite.log 2>&1 &`, terminal literal `check_all: PASS (`).
-  - **V-72-D attribution — BRIEFED, NOT YET DISPATCHED (browser window; the human chose "tell me which object
-    that is first").** Not dispatched at the moment this row was written: this wave is itself a watched-tree
-    write, and a browser lane must not boot into a page it is about to reload. Dispatch follows the push.
-    The V-72 ask rests on an unattributed observation: in `shots/V66/rewitness_low-sand.png` something at
-    x~360-470 / y~660-780 reads as two flat crossed panels with a flat foot on the sand, and the tracked
-    per-instance record (`pilot/fixtures/fan_card_projection_v1.txt`) was measured from the POSTER camera only.
-    Lane runs the two committed instruments from the low-sand camera (`pilot/witness_pass.py:42`,
-    `0,0.35,26,0,1.4,-8`): `pixel_attribution.py --box` (tight + a wider control box) to name the owner by
-    hide-and-diff, and `reef_screen_density.py` for the per-instance triangles column, which separates an
-    8-face crossed card from a ~71,998-tri scan. Brief `tmp/v72-fan-attribution-brief.md`; report-only, edits
-    nothing. Root re-asks V-72 (A/B/C) with the object named.
-    NEXT: `tail -4 tmp/logs/v72d-groups.log tmp/logs/v72d-box-tight.log tmp/logs/v72d-density.log` (terminal
-    evidence: the attribution table and the per-instance table), ceiling ~40 polls per run.
+    **CLOSED 2026-12-08 (hygiene):** promotion landed (`a0c9870`); WIT-1208L / later suite witnesses rode the tip.
+    NEXT: none — lane finished; no new claim.
+  - **V-72-D attribution — CLOSED 2026-12-08 (was BRIEFED / IN FLIGHT; object named + V-72 SIGNED = E).**
+    Attribution returned on tip `fd3ff91`: crossed-panel object in `shots/V66/rewitness_low-sand.png` is NOT a
+    far cutout — reefFans hide moves 0 px in the box; `scan_fan_coral` owns 1,174 of 4,095 whole-frame px there
+    (28.7% concentration vs 2–5% for scattered groups), 16.9–19.9 tri/px² — V-66's fault class left alone by the
+    far-fan route. Fixture `pilot/fixtures/v72_fan_attribution_v1.txt`. Human word arrived: V-72 option **E**
+    (APPROVALS row 90 SIGNED) — keep far cutouts; REEF-09 owns mid-distance scans. Awaits-word + IN FLIGHT cleared.
+    NEXT: none on this bullet (REEF-09 is a separate story, not re-claimed here).
   - **Quick-suite witness — SUITE_RED was MY brief, not the fleet (2026-12-07 ~20:00).** The josh-desktop
     lane ran `python3 tools/check_all.py` exactly as my brief quoted — system python3 has no PIL, 28 stages
     died on ModuleNotFoundError. Interpreter law (AGENTS hub-internals: `.venv/bin/python` has PIL) applies
@@ -232,7 +227,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   - **V-74 PUBLISHED (root wave tmp/v74-publish.sh, 21:33).** The chromis verdict card is LIVE:
     prose bar: grade 4.5, ease 81.7, max 18 w, banned 0 — three card phrases
     FOUND on served index, VERIFY-74 badge on served verify.html, evidence URLs (panel + fixture) 200.
-    Awaits human word A/B/C (A re-tone skin, B waive+extend gate, C stay report-only).
+    **WORD ARRIVED + CLOSED (hygiene 2026-12-08):** V-74 SIGNED = B (waiver + 24-species tone gate;
+    `b4cf9ec` / PR #28). Awaits-word cleared.
   - **GATE-COV-01: the fleet TONE gate is blind to 8 of 24 shipped species (measured 21:10, child
     smoke of a root-authored probe; record tmp/gate_cov/gate_cov_v1.txt).** fish_photo_fidelity.CATALOG
     lists 16 names; every one of the 8 unlisted shipped species HAS a source photo. Measured against
@@ -266,7 +262,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   snapshot/record are never overwritten. 36 h expiry prints EXPIRED rather than dying silent.
   No device action, no deploy. NEXT: `tail -2 tmp/logs/soak-rearm-watch-20261207.log` — one waiting
   line = armed; `RE-ARMED` = chain live on the new log.
-- [~A-opencode] **V-64/65 RE-BAKE LANE IN FLIGHT (child `josh-desktop/qwen4-35b-a3b-compact`, 21:39).**
+- [x][~A-opencode] **V-64/65 RE-BAKE LANE CLOSED (was IN FLIGHT; child `josh-desktop/qwen4-35b-a3b-compact`, 21:39).**
   Brief `tmp/v6465-rebake-brief.md` (root-authored): re-bake convict + garibaldi from the on-disk
   S2c/paint-f negatives with the SHIPPED registry grade — garibaldi `--saturation-boost 1.65
   --dorsal-shade 0.9 --dark-ink 0.5` (its REPORT.json row; the default-grade bake read 1.286),
@@ -284,8 +280,9 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   darkener row (0.9 dorsal shade / 0.5 dark ink), not the paint — V-64/65 candidates are now
   tone-clean vs their own ships. Child's PARTIAL flag was MY mid-lane `AGENTS.md` edit, reported
   untouched and un-reverted per its brief — correct behavior, logged against the author.**
-  NEXT: registry-graded candidates go to the paint-chain gate (fish_gate sheet stages + contact
-  sheet + legend on the boosted masters) — see the V-64/65 card evidence update, root lane.
+  **CLOSED 2026-12-08 (hygiene):** IN FLIGHT cleared — adjudication already finished this row; card
+  amend + route audit landed on the next closed rows. No new paint/bake claim here.
+  NEXT: none.
 - [x][~A-opencode] **V-64/65 CARDS AMENDED WITH THE GRADED RE-BAKE, SERVED-PROVEN (2026-12-07 ~22:4x, A duty).**
   Hub law followed: dated MEASURED UPDATE sections go into the CURATED CARD BODIES (`tools/review_page.py`,
   `ring-or-route-64` + `pale-four-not-cutout-bakes-65`); `--check` PASS (101 cards, prose-guard 0 uncovered);
@@ -302,8 +299,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   current sheet = EXACT even-cell decimation of the c9a4a85 sheet 12/12; every cell differs from
   8bb0c8e (0/24). The shipped fish IS the skin-route child; the manifest's flat-render label describes
   the ancestor. Card amended with the answer (served-proven x3, commit `510e82f`).
-- [~A-opencode] **V-64 SKIN PAINT LANED: ring painted to the GLB texture, film candidate IN FLIGHT
-  (child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, 23:22).** The signed answers converge on one file
+- [x][~A-opencode] **V-64 SKIN PAINT LANE CLOSED (was IN FLIGHT; child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, 23:22).** The signed answers converge on one file
   (the route audit's "one lane, one paint"). Measured chain: skin-eye probe (`tmp/v6465/skin_eye_probe.py`,
   root-authored, imports the gate's own disc_score/arc_fraction) finds the pupil at (1775,587) r=40
   on `garibaldi_damselfish_v2_skin.png`, ring 0.98-1.01x head — pale AT SOURCE (the pale-eye finding
@@ -379,7 +375,10 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   (was in gitignored shots/V66 only — hub-quotable evidence must be tracked); hub regen + served-proof
   (0.371/33.7-98.5/57x56 all present on the served page); witness_pass A re-shot 6 frames with every
   camera now recorded (`shots/WIT-A-manifest.json`, fleet 4a51e71da44b, 18 fish) so the plane-edge trace
-  covers all six views. NEXT: fleet keeps turning on unblocked rows; the V-73 queue is human-side, not a lane.
+  covers all six views.
+  **CLOSED 2026-12-08 (hygiene):** IN FLIGHT cleared — ceiling measured, V-75 SIGNED = B (`969ea8b`), V-73
+  SIGNED = A and wiring promoted (`a0c9870`). This row claimed no further paint; art follow-ons stay on their
+  own story rows (not re-claimed here). NEXT: none.
 - [x][~A-opencode] **PROVENANCE AUDIT — HUMAN FLEET-QUESTION LED TO A REINVENTED GATE, CLOSED ON THE TREE'S OWN (2026-12-07 22:15, A duty).**
   Census waves live in `tmp/prov_audit/` (prerun + trace + forensics control, deterministic x2, rc 0):
   all 24 shipped species hit CREDITS.md or REFERENCES.md (no double-zeros); 12 scenery PNGs
@@ -440,7 +439,7 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   sized by measurement: 4000-step night windows with early exit, 600 s day budget that
   exits once the required event set exists, `walkS=`/`nightWalk=` on the law lines, prod
   timeout 95 → 240 s; 11 stage runs 0 failures). `fe983a5` + this commit.**
-- **WITNESS PASS (A, 2026-12-05) — REPORTED, four lanes now wait on the human word.**
+- **WITNESS PASS (A, 2026-12-05) — REPORTED; awaits-word CLOSED (hygiene 2026-12-08).**
   First pass run under the standing-goal law: `pilot/witness_pass.py` froze six views
   (18 fish, 782 meshes, 115 materials, no flat frame). Two eye-suspicions died in
   measurement (marine snow: hiding all 420 motes moved 1 px of the suspect box; dark
@@ -454,11 +453,10 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   `pilot/crop_panel.py`; `pilot/reef_detail_density.py` now prints its densest instance
   and takes `--canvas` (it had only ever printed the most optimistic number). Also fixed
   `pilot/witness_pass.py`, whose manifest claimed one camera for all six views.
-  **NEXT: the human word on V-66 (A lighter far fan / B move fans nearer / C keep) and
-  V-67 (A report-only stage / B hard limit / C hand tool); reproduce with
-  `python3 tools/webgl/pilot/reef_screen_density.py`.** Word ARRIVED 2026-12-07 queue walk:
-  V-66 A, V-67 A (APPROVALS rows 76–77 SIGNED) — execution lanes now in flight, see the
-  2026-12-07 evening block below.
+  Word ARRIVED 2026-12-07 queue walk: V-66 A, V-67 A (APPROVALS rows 76–77 SIGNED).
+  **CLOSED 2026-12-08 (hygiene):** those words + the 2026-12-08 queue walk signed V-64…V-75;
+  execution already lived in the evening block / later commits. This bullet no longer awaits
+  a human word and claims no new lane. NEXT: none.
 - **`tools/fish-photo/swim.py` fin_fill lane — CLOSED by A 2026-11-29 (FA09
   two-strike: T3e/T3f repaint rungs rejected, mechanism dormant `fin_fill=False`,
   shipped bytes untouched, out/ == geometry-only candidate verified; funding call
@@ -539,12 +537,13 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
 - **ART lane (wave 2, after edits):** V-64 garibaldi ring into flat-render source;
   V-65 convict tang eye into GLB skin; candidates to gitignored `out/` with
   `--no-provenance`, `fish_gate` + legend gate before any promotion word.
-- **IN-FLIGHT untracked (A claim):** `pilot/gtao_horizon_seam_probe.py` + partial record —
-  early reads: 3.6–6.1 luma step at the `bg_reef` horizon line, GTAOPass NOT the cause
-  (identical step with gtao off/exclude). NEXT: finish the band table + name the seam owner.
+- **GTAO seam probe — CLOSED (was IN-FLIGHT untracked A claim; hygiene 2026-12-08).**
+  `pilot/gtao_horizon_seam_probe.py` + partial record — early reads: 3.6–6.1 luma step at the
+  `bg_reef` horizon line, GTAOPass NOT the cause (identical step with gtao off/exclude).
   CLOSED 2026-12-07: seam owner named by measurement — the bg_reef sheet itself, not the
   prepass (`pilot/gtao_horizon_seam_probe.py` committed `cc63301`, fixture
-  `pilot/fixtures/gtao_horizon_seam_v1.txt`, cert CLEAN). The v2 fix-state run is queued below.
+  `pilot/fixtures/gtao_horizon_seam_v1.txt`, cert CLEAN). v2 fix-state + V-73 SIGNED A + phase-2
+  promotion already finished later in this board. IN FLIGHT cleared; no new claim. NEXT: none.
 
 ## Tasks
 
@@ -1242,7 +1241,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
 - [x][~A-grok] **V-41 / V-42 DIRTY SIGNATURES RESTORED.** Uncommitted edits on `docs/APPROVALS.md`, `tools/review_page.py`, and the hub HTML marked those two items signed. The diff contained no V-37 / V-39 / V-40 record hunk, so nothing was committed from it. The four paths are back at `HEAD`. VERIFY-41 and VERIFY-42 stay open.
 - [x][~A-grok] **V-37 / V-39 / V-40 CLOSE-OUT — DONE 2026-12-01 (`375bf7d` claim, `d117ba3` records).** The post-`4abc40d` lane is not free: `3c8d3f5` already landed the V-40 median BAND pool and a sunlit eye-domain, and it also tracked `tools/sim/web/witness.py` and `tools/rel02_scenery_spike.py` and added a `sim-witness` stage. Those three are **not claimed**. This claim names the files this session will write: `tools/webgl/pilot/pigment_landmarks.py` (keep the median law), `tools/webgl/pilot/eye_readability_probe.py` (sunlit baseline from the 21-species film; no yellow_tang special case), `docs/APPROVALS.md` (rows 43 and 45), `docs/DECISION-LOG.md`, `docs/stories/fish-anatomy-and-art.md` (spotfin strike), `docs/stories/release-readiness.md`, `docs/CURRENT-STATE.md` (the witness sentence only), and `tools/check_all.py` (remove the `sim-witness` row so the pending add-or-delete word stands). No fish/skin/sheet bytes. Nothing on port 8081. MEASURED on a clean worktree of `d117ba3`: `yellow_tang BAND median over 12/12 mark-frames keep 74% dcon +0.22 PASS`; `humuhumu` still PASS; `yellow_tang_r OUT-OF-RANGE sunlit baseline 120.8`; `anthias_r FAIL fused band`; `EYE-GATE PASS`; `check_all --full PASS 32 / FAIL 0` (`brs-sim` booted=True). `witness.py` and `rel02_scenery_spike.py` left untracked.
 - [x][~B-antigravity] **WAVE 2 SWARM (`V-47`, `V-44`, `V-48`, `FISH-MOVE-07`, `check_all.py` wiring) — CLAIMED 2026-12-02 21:05, CLOSED 2026-12-02 21:36 (Slot B, rebased on `99a6d62`, all 4 lanes independently verified by `verifier-2`).** Outcomes: (1) `V-47` (`cf1b1f3`): `STORE_HEADROOM_MIN_BYTES = 262,144 B` (`256.0 KiB`) standing gate + `--store-budget`/`--price`/`--price-species` in `tools/package.py` + `tools/rc_preflight.py` (`8/8 PASS` + `neg-1..neg-3`); `package.py --store --selftest --boot` PASS `3,582,694 B` (`3.58 MB` / `317,306 B` = `309.9 KiB` headroom, `-1,641 B` vs V-47 baseline `3,584,335 B`, `booted=True crashed=False failed_loads=0`; post-V-48 `.brs` edits `3,583,082 B` / `316,918 B` = `309.5 KiB` headroom). (2) `FISH-MOVE-07` (`ba40a0a`): fixed Roku CCW-positive `DrawRotatedObject` pitch-sign inversion (`pitchDeg = -p.dir * f.face * p.rung` at `source/fish_behavior.brs:983`, sole `DrawRotatedObject` call site); `FM07-PITCH-SIGN` red-before-green (`12/12 FAIL` -> `12/12 PASS` on exact `theta` + rotated `roBitmap.GetByteArray` centroids), `fish_motion_laws.py` `11/11 PASS`, `turn2_pacing_check.py --seconds 120` PASS. (3) `V-48` + `cleaner_behavior_test.py` (`0da7b95`): repaired `tools/sim/cleaner_behavior_test.py` across modular `fish_behavior.brs`/`reef_anchors.brs`/`main.brs`/`fish_catalog.brs` (`28/28` contracts + `NC1–NC8` + `L1–L6` PASS); audited all 8 runtime `.brs` files + `SettingsScene.{xml,brs}` and fixed 5 concrete bugs (`lib_dev_transport.brs` `ReadFromFile` -> `ReadFile` OS 16 crash, `SettingsScene.brs` credits-overlay focus trap, `lib_boot.brs` `sp=invalid`/type guards/`libSafeRelPath`, `lib_fetch.brs` null-manifest guard, `main.brs` `modulatedCopy` OOM guards + despawn pitch cleanup); `lib_e2e_test.py` `17` assertions PASS, `settings_test.py` `18` lines PASS, `environment_laws.py` `6/6` PASS, `lib02_s3b_sim.py` PASS. (4) `V-44` (`e587b1e`): added species-agnostic halo legality `RING_BG_MAX = 0.50` + zero-extrapolation `(ring - core) * ring_fill` + full-law legal search in `eye_readability_probe.py` + 10-control `eye_readability_selftest.py` (`10/10 PASS`); zero art touched, all 7 cleared PASS anchors preserved, `anthias` cleared (`bg 0.528` tail fin -> interior `PASS` `bg 0.000`), **true in-domain art lane = 3 species** (`garibaldi_damselfish`, `mandarin_fish`, `stripebelly_puffer`; `EYE-GATE PASS 8 green / 3 failing / 3 held`). (5) Wired `cleaner-behavior`, `eye-aim-selftest`, and `coord-handoff` into `tools/check_all.py` QUICK + synced `docs/stories/README.md`. Slot A hands-off files untouched; zero art bytes touched; no deploy.
-- [~][~A-opencode] **EYE ART RE-LOOK DONE 2026-12-03, VERIFY-52 RAISED (A duty, head-on).** Ran
+- [x][~A-opencode] **EYE ART RE-LOOK DONE 2026-12-03, VERIFY-52 RAISED (A duty, head-on).** Ran
   `pilot/eye_other_frames.py` (five frames x nine species, tracked bytes, selftest green) and the
   answer is that the six `OUT-OF-RANGE` species are an instrument gap, not art: the ring floor is
   head-relative, so yellow_tang (head 166.3; judged frame cell 4 is 150.7, so the demand is 203.4) is
@@ -1276,7 +1275,9 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   measured dead on all four, each for its own reason, so filming is off the table by evidence and not by taste.
   The lane is now: paint one species in its keyed cutout, re-bake, pass `pilot/fish_gate.py` + `legend_gate.py`,
   and put the frame in front of the human. Promotion is still its own word.
-- [~][~A-opencode] **SIGNED-VERDICT AUDIT: THREE LEGS THAT WERE PROSE ONLY, AND THE RECORD NOW CARRIES THEM
+  **CLOSED 2026-12-08 (hygiene):** checkbox was still `[~]` while the row's own annotations said DONE + word
+  arrived; IN FLIGHT cleared. Art follow-ons stay on later story/VERIFY rows — not re-claimed here.
+- [x][~A-opencode] **SIGNED-VERDICT AUDIT: THREE LEGS THAT WERE PROSE ONLY, AND THE RECORD NOW CARRIES THEM
   (2026-12-04, A duty, head-on).** Method, since a green suite reported none of these: ask each signed verdict
   what it told the record to do, then check that it does it. (1) V-54's "with the reason printed every run" - the
   fleet probe printed one shared line for all three `NO FACE` species; each now prints its own measured reason
@@ -1309,6 +1310,8 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   the **keyed cutout** (the file the bake reads; the 3D skin is not it). Row 73 was raised out of prose for the
   second suite stage (`hub-text-integrity`, 0.39 s). Remaining work is art, not verdicts: one ring re-bake, one
   painted eye, both gated before any promotion word.
+  **CLOSED 2026-12-08 (hygiene):** checkbox was still `[~]` after the row's own NEXT recorded every word arrived;
+  IN FLIGHT / awaits-word cleared. Art follow-ons not re-claimed here.
 - [x][~A-opencode] **V-63: THE LABEL 0.25.47 FITS TWO BYTE SETS, AND THE HUB'S OWN `On TV:` LITERAL WAS FOUR
   BUILDS STALE (2026-12-05, A duty).** The suite's package stage rebuilds `dist/aquarium.zip` from HEAD on every
   full run, so it has been packing a second "47" since `7af9433`. Measured both from git: `2e8d599` → **13,534,813 B
