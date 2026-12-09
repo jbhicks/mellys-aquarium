@@ -646,13 +646,13 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
 
 ## Canonical clones — 2026-11-27 census (two-agent mode re-armed)
 
-Canonical clone: `/home/josh/mellys-aquarium` (Linux host `192.168.1.49`), on
+Canonical clone: `<AQUARIUM_HOME>` (Linux host `<CANONICAL_HOST>`), on
 `main` — slot A, the duty-holder's and the human's. The Windows box
-(`C:\Users\joshu\Projects\roku-aquarium`) and its worktrees are retired; the
+(`<WIN_AQUARIUM_HOME>`) and its worktrees are retired; the
 2026-11-10 single-worktree decision it embodied was **lifted by human request
 2026-11-27**, and the slot protocol was re-based onto this machine as
 `coord/README.md` v2.2 (INCIDENTS #8): second agent gets a worktree at
-`/home/josh/aquarium-<slot>` on `live/<slot>`, page port per the §4 map, and
+`<AQUARIUM_HOME>-<slot>` on `live/<slot>`, page port per the §4 map, and
 the `cp -a` artifact bootstrap (a worktree contains only tracked files; the
 git-ignored build artifacts — GLBs, reef scans, plant cutouts — live in this
 tree alone and must be copied in).
@@ -671,6 +671,7 @@ tree alone and must be copied in).
 
 ## Relevant docs
 
+- `docs/PUBLIC-DEV.md` — public-clone device env (`ROKU_IP`); no hardcoded home LAN
 - `docs/AGENT-RUNBOOK.md` — sub-agent mechanics, gates, deploy/witness protocol, new-machine setup
 - `docs/SIGNOFF-ASSETS.md` — the standard for anything the human must read to decide:
   readability bar, mandatory `unslop` pass, evidence-image and layout laws

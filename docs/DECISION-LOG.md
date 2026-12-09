@@ -1,5 +1,11 @@
 # Decision log — autonomous roadmap work (2026-11-19 →)
 
+> **Public-readiness note (lock 1c, 2026-12-09):** this is a **historical** log.
+> Past entries may still name home-LAN addresses, hostnames, and fleet ports.
+> They were not rewritten (no history filter). For current device config use
+> `ROKU_IP` / `~/.config/roku_env.sh` and `docs/PUBLIC-DEV.md`. Ops docs on tip
+> use placeholders instead of concrete home addresses.
+
 Standing order (human, 2026-11-19): *"keep working through the roadmap of
 stories, don't stop to ask questions, just keep a log of decisions for me to
 review later."* This file is that log. Newest first. Each entry: decision,

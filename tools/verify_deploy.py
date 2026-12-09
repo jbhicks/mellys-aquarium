@@ -26,7 +26,7 @@ Exit codes: 0 = identity + runtime evidence OK; 2 = identity OK but runtime
 not yet observed (manual check/selection pending); 1 = wrong device, package
 identity mismatch, or UI build failed to launch.
 
-Usage: python tools/verify_deploy.py [zip] [--ip=192.168.1.158] [--observe=45]
+Usage: python tools/verify_deploy.py [zip] [--ip=<ROKU_DEV_IP>] [--observe=45]
                                      [--label=PRODUCTION|TEST]
 The zip defaults to dist/aquarium.zip. --label stamps every verdict line with
 WHICH package build this check is about: runtime evidence observed while a
@@ -75,7 +75,10 @@ def main():
     positional = [a for a in sys.argv[1:] if not a.startswith("--")]
     if positional:
         zip_path = positional[0]
-    ip = _arg("ip", _rcfg.default_roku_ip())
+    ip = _arg("ip", "") or _rcfg.default_roku_ip()
+    if not ip:
+        print("FAIL: set --ip=… or ROKU_IP / ROKU_HOST (no in-tree LAN default)")
+        return 2
     observe = float(_arg("observe", "45"))
     if not os.path.isfile(zip_path):
         print("FAIL: no package at", zip_path)

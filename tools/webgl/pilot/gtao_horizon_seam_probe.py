@@ -43,7 +43,7 @@ import os
 import shutil
 import sys
 
-URL = os.environ.get("AQUARIUM_STUDIO", "http://192.168.1.49:8091/tools/webgl/index.html")
+URL = os.environ.get("AQUARIUM_STUDIO", "http://<CANONICAL_HOST>:8091/tools/webgl/index.html")
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"]
 MAX_FISH = 18                    # fleet plateau target before the reef wait starts

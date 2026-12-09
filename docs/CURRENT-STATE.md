@@ -138,7 +138,7 @@ digest-6 liveness: `tail -1 tmp/v71/soak/digest6_driver.log`.
 ## Status snapshot — 2026-12-06 afternoon (the fused school measured; eight verdicts now wait on the human word)
 
 **Eight verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69, V-70 and the new V-71**
-(`tools/verify_data.py`; hub `http://192.168.1.49:8094/verify.html`, proven by grepping the served page). Nothing was
+(`tools/verify_data.py`; hub `http://<CANONICAL_HOST>:8094/verify.html`, proven by grepping the served page). Nothing was
 promoted, wired, gated or deployed. The television keeps **v0.25.47**; the candidate zip **v0.25.48** is undeployed.
 No `tools/webgl/*.js` file was edited.
 
@@ -165,7 +165,7 @@ another) and are not quotable.
 ## Status snapshot — 2026-12-06 witness pass A12 (the ceiling's colour measured; a line I thought I saw, measured away)
 
 **Seven verdicts are open, all waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69 and the new V-70**
-(`tools/verify_data.py`; hub `http://192.168.1.49:8094/verify.html`, proven by grepping the served page). Nothing was
+(`tools/verify_data.py`; hub `http://<CANONICAL_HOST>:8094/verify.html`, proven by grepping the served page). Nothing was
 promoted, wired, gated or deployed this round. The television keeps **v0.25.47**; the candidate zip **v0.25.48** is
 still undeployed. No `tools/webgl/*.js` file was edited.
 
@@ -204,7 +204,7 @@ instrument at a time).
 ## Status snapshot — 2026-12-06 evidence round (three hand numbers re-measured; one new claim refuted by its own probe)
 
 **Six verdicts are open and all six are waiting on the human word: V-64, V-65, V-66, V-67, V-68, V-69**
-(`tools/verify_data.py` → 6 open; hub `http://192.168.1.49:8094/verify.html`). Nothing was promoted, wired, gated or
+(`tools/verify_data.py` → 6 open; hub `http://<CANONICAL_HOST>:8094/verify.html`). Nothing was promoted, wired, gated or
 deployed this round. The television keeps **v0.25.47**; the candidate zip is **v0.25.48** and is not deployed — proven
 from the served page, which reads `On TV: v0.25.47` / `Candidate zip: v0.25.48 … not the build on the TV`.
 
@@ -241,7 +241,7 @@ carries a `--selftest` with planted fakes. Current state: sweep clean (0 unsuppo
 **Checkers.** `check_all --full` PASS (60 pass, 0 fail, 0 n/a); `review_page --check` PASS (96 cards, prose-guard 0
 uncovered). Records live in `tools/webgl/pilot/fixtures/` (tracked); full-frame A/B PNGs stay in gitignored `shots/`.
 
-**First commands on a new machine:** `curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.49:8094/` (hub),
+**First commands on a new machine:** `curl -s -o /dev/null -w '%{http_code}\n' http://<CANONICAL_HOST>:8094/` (hub),
 `timeout 300 .venv/bin/python tools/review_page.py --check`, `timeout 300 .venv/bin/python
 tools/webgl/pilot/card_number_audit.py --sweep`, then `docs/APPROVALS.md` rows 74–78 for the six open asks.
 
@@ -430,7 +430,7 @@ slot B wired `deploy-safety` and `beh01-activity`). `review_page --check` **PASS
 0 uncovered)**, with all three open cards passing the plain-language and jargon audit (grades 3.4/3.7/3.9).
 
 **Open human verdicts (3), all on the hub:** **VERIFY-53** the four pale-head eye squares
-(<http://192.168.1.49:8094/verify.html>), **VERIFY-54** the no-face three: film / buy art / name the
+(<http://<CANONICAL_HOST>:8094/verify.html>), **VERIFY-54** the no-face three: film / buy art / name the
 exclusion, and **VERIFY-55** three television looks slot B relayed. **V-50, V-51 and V-52 are signed**
 and cleared from the served page.
 
@@ -465,7 +465,7 @@ teeth stage (below) the suite is **36 stages, PASS 36 / FAIL 0 / N-A 0**, measur
 blocking stages in it.
 
 **Open human verdicts (1):** **VERIFY-44** eye-law diagnosis
-(<http://192.168.1.49:8094/#eye-anchor-44>). V-41, V-42 and V-43 are signed, recorded and
+(<http://<CANONICAL_HOST>:8094/#eye-anchor-44>). V-41, V-42 and V-43 are signed, recorded and
 cleared from the served `verify.html`.
 
 **Eye lane: diagnosed, not edited.** The four in-domain defects were measured before any art
@@ -497,7 +497,7 @@ incident yields **49 failures** where the suite of the day said 0.
 
 **Fleet endpoints:** Lemonade is *half* back. `lemond` answers on this host at loopback `:13305`
 but has **no models** (`lemonade list` = "No local models downloaded", `/api/v1/models` = `[]`),
-and the configured target `192.168.1.196:13305` (z13-lappy, ARP-reachable at its recorded MAC)
+and the configured target `<FLEET_Z13_HOST>:13305` (z13-lappy, ARP-reachable at its recorded MAC)
 **refuses** connections. The dispatched clerk run died on `ETIMEDOUT`; the fleet work above ran
 locally instead and is complete. No provider config edited — pointing it at a model-less endpoint
 would just move the failure. `lemonade/Qwen3.6-35B-A3B-GGUF` remains the clerk tier when an
@@ -545,17 +545,17 @@ in the suite.
   (ray 2.39 → 5.89, sat 46 % → 51 %, 3699×2466, same photographer/licence). Nothing adopted.
 
 **Open human verdicts (2):** **VERIFY-41** eye-law calibration domain
-(<http://192.168.1.49:8094/#eye-sunlit-41>) and **VERIFY-42** which flame-angel photo
-(<http://192.168.1.49:8094/#fa32-source-42>). Everything else is signed and cleared.
+(<http://<CANONICAL_HOST>:8094/#eye-sunlit-41>) and **VERIFY-42** which flame-angel photo
+(<http://<CANONICAL_HOST>:8094/#fa32-source-42>). Everything else is signed and cleared.
 
-**Device:** still **undeployed** — build 45 packaged and gated; `192.168.1.158` is off-LAN. A `/24` ECP sweep
+**Device:** still **undeployed** — build 45 packaged and gated; `<ROKU_DEV_IP>` is off-LAN. A `/24` ECP sweep
 found three Rokus (Kitchen TV 55S403, Bedroom Streaming Stick 4K, Living Room 65S535) and **none is the
 3830R target**, so the stick is really absent, not re-addressed. Deploy stays human-gated.
 
 **Incident #10:** slot B's REL-01 commit landed `.venv` as a tracked self-loop symlink, which broke
 `.venv/bin/python` with "too many levels of symbolic links" in this checkout — i.e. every runbook gate
 command. Untracked upstream (`476b471`), recorded in `tools/webgl/coord/INCIDENTS.md`, and `.venv` is now
-gitignored; the real venv (`/home/josh/.venvs/aquarium`) was never gone.
+gitignored; the real venv (`<HOME>/.venvs/aquarium`) was never gone.
 
 ## ▶ PAUSED 2026-12-01 (human: "get everything pushed to github and roku, pause work for now")
 
@@ -568,7 +568,7 @@ gate JSONs — plus the record commits. Working tree clean, nothing unpushed. Pr
 = **PASS 25 / FAIL 0 / N-A 0** (`brs-sim PASS 46.0s booted=True crashed=False`, `zip-art checked=140 mismatch=0`,
 `pkg-determinism PASS`, `ram-budget PASS`).
 
-**Roku side: blocked on hardware, not on work.** `192.168.1.158` is off the LAN (`ip neigh … FAILED`, no ARP,
+**Roku side: blocked on hardware, not on work.** `<ROKU_DEV_IP>` is off the LAN (`ip neigh … FAILED`, no ARP,
 `:8060` and `:8087` unreachable, router fine), so **build 45 is packaged and gated but undeployed** and the
 device still runs **v0.25.44**. Never power-cycle the stick over HTTP (`/keydown/PowerOff` stranded it for hours).
 When it answers `:8060`, that is all that is left of this instruction:
@@ -598,10 +598,10 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
   bake/promotion path (`bake_contract`, `promote`, `turn2_bake`, two probes); `test_bake_contract`
   rewritten + wired; NEW `frames_law_selftest.py` wired (quick suite 21/21, negative control
   demonstrated). 21 consumers of the swim-cell law now derive it from one module.
-- **`9fb3971` is NOT PUSHED** — the push died mid-round: gateway `192.168.1.1` unreachable, DNS
+- **`9fb3971` is NOT PUSHED** — the push died mid-round: gateway `<GATEWAY_IP>` unreachable, DNS
   failing, i.e. the ROUTER was still down after the cycle (that also, and only, explains the
   "z13 unreachable" reading — the bedroom box's state is unknown, not confirmed off). FIRST ACT ON
-  A HEALTHY NETWORK: `git push origin main`, then re-probe `curl -m 6 http://192.168.1.196:13305/api/v1/models`
+  A HEALTHY NETWORK: `git push origin main`, then re-probe `curl -m 6 http://<FLEET_Z13_HOST>:13305/api/v1/models`
   (the runbook records an IP drift `.195 -> .196` once before).
 - **Servers running from this tree**: hub `:8094`, slot A page `:8091`, shot sink `:8082` (POST-only —
   a GET returns nothing, that is health). `:8081` is caddy/strixite, not ours.
@@ -776,7 +776,7 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
   `tmp/logs/soak-watchdog-20261129.log` if the log stalls >12 min. (relaunched under setsid after the first
   plain-nohup launch died with its shell; verified alive 2 min in by its python
   invocation pid 950096 + START line, not a bare pgrep echo).
-- **OPEN VERDICTS (hub http://192.168.1.49:8094/verify.html):** V-37 eye-law vs
+- **OPEN VERDICTS (hub http://<CANONICAL_HOST>:8094/verify.html):** V-37 eye-law vs
   anatomy on solid-colour heads (reformulate / waive+cand2 / debt); V-38 F12 frame
   diet (fund combo / F12-first / reject) — now carries the DEVICE-CURRENCY numbers:
   modal 16-set roster artTotal = 49.0 MiB incl the legacy `turn_` class; corrected
@@ -834,11 +834,11 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
   FISH-MOVE-07 bilinear scaling + climb/diving tail-beat, FISH-MOVE-08 far-fish
   band tracks the live reef edge. Console-witnessed (`fps 59.7–60.0`, `fish=13`,
   `err=False`); **V-29 open** for the human on-screen look
-  ([verify.html](http://192.168.1.49:8094/verify.html)). No art bytes moved in
+  ([verify.html](http://<CANONICAL_HOST>:8094/verify.html)). No art bytes moved in
   this build — on-device sheet hashes are byte-equal to the tree.
 - **DRIFT (device, v0.25.43): was already CLOSED 2026-11-28 by `c2539da`** —
   the drifted reading was an instrument error (`verify_deploy` had read a second,
-  offline `192.168.1.6` entry; the device is `192.168.1.158`), and the
+  offline `<OTHER_LAN_HOST>` entry; the device is `<ROKU_DEV_IP>`), and the
   canonical zip was then re-installed byte-exact. This bullet lagged that close
   (swept 2026-11-29 after the human power-cycle re-check, which CONFIRMED it:
   canonical zip re-derived from `9ecf2eb` reproduces `md5 99ef2afd…` exactly,
@@ -1065,7 +1065,7 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
   ANSWERED 2026-11-22** (rows re-struck; open now: row 20 remainder = fund
   queen route-2 sculpt; row 17 fin/effort lane call;
   rows 9/10 browser lanes scheduled/deferred; row 18 residual = 2 feat/*
-  branches). Hub: http://192.168.1.49:8094/ — all cards re-titled to match the
+  branches). Hub: http://<CANONICAL_HOST>:8094/ — all cards re-titled to match the
   verdicts; evidence-resolver bug fixed (subdir thumbnails had silently dropped
   from 5 verdict cards).
 - **Device: v0.25.33 — DEPLOYED + WITNESSED 2026-11-23 (VERIFY-04 word; tang fleet art live;
@@ -1138,7 +1138,7 @@ still unclaimed; it needs an endpoint that supports forced `tool_choice` (see DE
 ## Status snapshot — 2026-11-21 (historical)
 
 - **The human list is [`APPROVALS.md`](APPROVALS.md) (19 rows) + the review hub
-  (`http://192.168.1.49:8094/`).** Everything below this snapshot is history.
+  (`http://<CANONICAL_HOST>:8094/`).** Everything below this snapshot is history.
 - **Device:** Melly's Roku runs **v0.25.30** — deployed 2026-11-21 ~15:16 from
   this Linux box (human word, APPROVALS row 1) and witness-in-progress: boot
   identity `<screensaver … version="0.25.30">`, md5-matched install, 59.6 fps
@@ -1210,7 +1210,7 @@ explicit pigment-gate waiver (`8bb0c8e`); greens toned to their own photos
    queen angelfish, saddle wrasse): new films read ~2x too bright and fail the
    photo pigment gate at cell size — held on old art. Options: re-author the
    v2 skins with deeper shading, or keep current art. Evidence page (served,
-   git-ignored temp): http://192.168.1.49:8091/tools/webgl/shots/held-1118/
+   git-ignored temp): http://<CANONICAL_HOST>:8091/tools/webgl/shots/held-1118/
    (files: `/tmp/opencode/FLEET-legend-2D-final.png`, `AB-v2-suspects.png`).
 2. **Turn sheets** (`turn_*`) are still un-graded — film them through the same
    boosted chain so they match the graded cruise fish, or preview
@@ -1268,7 +1268,7 @@ deployed and witnessed. This file only says **where things stand**.
 | pushed | yes — `main` fast-forward-pushed to origin at each feature close (tip in `git log`) |
 | baseline source build | **v0.25.30** (`manifest` `build_version=30`) |
 
-## The device (Melly's Roku, 3830R, 192.168.1.158, OS 16.0.4)
+## The device (Melly's Roku, 3830R, <ROKU_DEV_IP>, OS 16.0.4)
 
 | | |
 |---|---|
@@ -1356,7 +1356,7 @@ operator pick it in Settings → Theme → Screensavers.
 ## Git-ignored artifacts (≈1.2 GB — they do NOT travel with git)
 
 **These now also live on the shared drive** at
-`\\192.168.1.49\media\roku-aquarium` (mapped `Z:\roku-aquarium`), with a
+`\\<CANONICAL_HOST>\media\roku-aquarium` (mapped `Z:\roku-aquarium`), with a
 verifier and one-command restore:
 
 ```powershell

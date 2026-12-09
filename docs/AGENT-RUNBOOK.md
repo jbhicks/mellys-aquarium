@@ -131,7 +131,7 @@ witness is the device idle-start on :8087.
 
 ## 4. Deploying to the Roku, and witnessing it
 
-Device: Melly's Roku, Streaming Stick Plus **3830R**, `192.168.1.158`,
+Device: Melly's Roku, Streaming Stick Plus **3830R**, `<ROKU_DEV_IP>`,
 OS 16.0.4, time zone America/Phoenix. `tools/deploy_roku.py` refuses any
 other target device.
 

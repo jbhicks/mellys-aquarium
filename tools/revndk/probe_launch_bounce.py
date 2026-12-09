@@ -7,7 +7,7 @@ import subprocess
 import keyring
 
 pwd = keyring.get_password("roku_dev", "api")
-B = "http://192.168.1.158:8060"
+B = "http://%s:8060" % (__import__("roku_config", fromlist=["die_if_missing_ip"]).die_if_missing_ip("probe_launch_bounce.py"))
 
 
 def c(args):

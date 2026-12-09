@@ -334,7 +334,7 @@ holds art within the documented budget margin. Verified on hardware 2026-11-21.
 ### Follow-up — REOPENED 2026-11-28 (v0.25.43 console witness, V-30)
 
 The last acceptance clause is no longer met. Measured on the live Express
-(192.168.1.158) at t=721 s during the v0.25.43 witness:
+(<ROKU_DEV_IP>) at t=721 s during the v0.25.43 witness:
 
 ```
 [aquarium] fish art: over budget  50163KiB, retiring hawaiian_sergeant

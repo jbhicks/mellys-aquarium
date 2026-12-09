@@ -1015,7 +1015,7 @@ Queen_angelfish v4 — the fish whose fused-band defect was fixed and signed off
 reads FAIL, and the crosshair shows why: the disc anchored at (432,231) on the
 dark BLUE HEAD BAND, radius 57 px, while the actual eyes (dark pupils in yellow-
 orange periocular rings) sit at ≈(300,290) and ≈(435,290), inside the green band
-but outside the disc — [queen overlay](http://192.168.1.49:8094/shots/EYE-READ/eye_evidence_queen_angelfish_r.png),
+but outside the disc — [queen overlay](http://<CANONICAL_HOST>:8094/shots/EYE-READ/eye_evidence_queen_angelfish_r.png),
 alongside the achilles (PASS) and moorish overlays. Two measured law bugs account for 9 of the 19 FAILs:
 
 - **Unreachable threshold (2 species: spotfin 278.4, yellow_tang 260.8).** The

@@ -52,7 +52,7 @@ against the live device, which is the honest reading: the running soak attests t
 
 **V-60..V-63 are SIGNED (2026-12-05)** — they are no longer open VERIFY cards. Residuals that still
 need a human are art / promotion word / soak (see Index waits and `APPROVALS.md`), not V-60..V-63.
-`V-01`..`V-59` remain signed and cleared; registry still at <http://192.168.1.49:8094/verify.html>.
+`V-01`..`V-59` remain signed and cleared; registry still at <http://<CANONICAL_HOST>:8094/verify.html>.
 
 | Priority | ID | Tracked in | Description | Status |
 | --- | --- | --- | --- | --- | --- |

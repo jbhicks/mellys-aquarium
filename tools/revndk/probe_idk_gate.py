@@ -25,7 +25,9 @@ import time
 
 import keyring
 
-IP = sys.argv[1] if len(sys.argv) > 1 else "192.168.1.158"
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+import roku_config as _rcfg
+IP = sys.argv[1] if len(sys.argv) > 1 else _rcfg.die_if_missing_ip("probe_idk_gate.py")
 BIN = r"tools/revndk/apps/idk_ShaderDemo_1.squashfs.bin"
 BASE = "http://%s:8060" % IP      # ECP: queries, launch
 DEV = "http://%s" % IP            # port 80: dev-installer pages + plugin_install

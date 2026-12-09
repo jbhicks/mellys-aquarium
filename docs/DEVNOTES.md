@@ -202,11 +202,11 @@ sprites at 30 fps, and runs in the brs-engine simulator for local testing.
 
 | IP | Name | Hardware | Roku OS | Dev mode |
 |----|------|----------|---------|----------|
-| 192.168.1.142 | Living Room TV | TCL 65S535 Roku TV (65") | 16.0.4 | pending |
-| 192.168.1.190 | Kitchen TV | TCL 55S403 Roku TV (55") | 16.0.4 | pending |
-| 192.168.1.158 | Melly's Roku | Streaming Stick Plus 3830R | 15.3.4 | **enabled** |
-| 192.168.1.244 | Bedroom Roku | Streaming Stick 4K 3820R2 | 15.3.4 | retired 2026-12-05 (human word) |
-| 192.168.1.211 | SHIELD | NVIDIA SHIELD Android TV | — | n/a (not Roku) |
+| <LAN_TV_A> | Living Room TV | TCL 65S535 Roku TV (65") | 16.0.4 | pending |
+| <LAN_TV_B> | Kitchen TV | TCL 55S403 Roku TV (55") | 16.0.4 | pending |
+| <ROKU_DEV_IP> | Melly's Roku | Streaming Stick Plus 3830R | 15.3.4 | **enabled** |
+| <ROKU_ALT_IP> | Bedroom Roku | Streaming Stick 4K 3820R2 | 15.3.4 | retired 2026-12-05 (human word) |
+| <LAN_SHIELD> | SHIELD | NVIDIA SHIELD Android TV | — | n/a (not Roku) |
 
 Dev credentials: username `rokudev`, password set per device at enable time
 (kept out of git; store in your password manager).

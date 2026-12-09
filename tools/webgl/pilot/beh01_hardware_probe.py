@@ -36,7 +36,11 @@ DIAG = os.path.join(REPO, "source", "diagnostics.brs")
 BEHAVIOUR = os.path.join(REPO, "source", "fish_behavior.brs")   # retargeted by one control
 FIXTURE = os.path.join(HERE, "fixtures", "beh01_hardware_window.txt")
 
-HOST, PORT = "192.168.1.158", 8087
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import roku_config as _rcfg
+HOST, PORT = _rcfg.die_if_missing_ip("beh01_hardware_probe.py"), 8087
 SAMPLE_EVERY_S = 60          # the channel prints one stats line a minute
 SOAK_FIXTURE = os.path.join(HERE, "fixtures", "beh01_gauge_soak.txt")
 FIELDS = ("flips", "dashes", "dashing", "scared", "weaves", "pitched", "insp", "glid", "calm",
