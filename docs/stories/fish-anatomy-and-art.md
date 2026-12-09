@@ -128,7 +128,7 @@ modes rather than represented as anatomical truth.
 ## FISH-ART-03 — Eliminate holes, dust, clipping, and unintended transparency
 
 **Priority/status:** M0 / Verification. FLEET-WIDE RE-STAMP 2026-11-20 (all
-three probe laws) held; **remeasured 2026-12-08 on tip `e7fa161`** (census tip; `main` now past `e5ddfa7`) and pinned
+three probe laws) held; **remeasured 2026-12-08 on tip `e7fa161`** (census tip; `main` now past `3ccc244`) and pinned
 by suite stage `fish-art03-holes-census` /
 `pilot/fixtures/fish_art03_holes_census_v1.txt`: sheet space **24 species 0
 fail, 48/48 clean** (`sheet_holes_probe`; dust/body/big/hard-edge all 0);
