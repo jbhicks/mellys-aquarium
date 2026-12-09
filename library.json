@@ -1,0 +1,739 @@
+{
+  "cdn": {
+    "cdn_species": [
+      "achilles_tang",
+      "anthias",
+      "clown_wrasse",
+      "convict_tang",
+      "garibaldi_damselfish",
+      "hawaiian_sergeant",
+      "mandarin_fish",
+      "milletseed_butterfly",
+      "ornate_butterfly",
+      "pacific_blue_tang",
+      "parrotfish",
+      "pink_maomao",
+      "pyramid_butterfly",
+      "raccoon_butterfly",
+      "saddle_wrasse",
+      "spotfin",
+      "stripebelly_puffer"
+    ],
+    "file_count": 32,
+    "lossless_clean_alpha": true,
+    "mirror_mode": "load",
+    "profile": "store-delta",
+    "species_count": 17,
+    "starter_species": [
+      "cleaner_wrasse",
+      "flame_angel",
+      "green_chromis",
+      "humuhumu",
+      "moorish_idol",
+      "queen_angelfish",
+      "yellow_tang"
+    ],
+    "total_bytes": 2780948,
+    "total_mib": 2.65
+  },
+  "creatures": {
+    "assets": {},
+    "colonies_count": 1,
+    "decoded_bytes": 468032,
+    "disk_bytes": 0
+  },
+  "engine_laws": {
+    "active_roster_standard_size": 7,
+    "art_budget_bytes": 41943040,
+    "art_budget_mib": 40.0,
+    "swim_depth_multiplier": 3.7384,
+    "swim_frames": 12,
+    "swim_multiplier_formula": "2_dirs * (1.00^2 + 0.76^2 + 0.54^2)"
+  },
+  "fish": {
+    "achilles_tang": {
+      "active_turn_bytes": 272800,
+      "cell": [
+        110,
+        62
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "c8830af2",
+          "disk_bytes": 124306,
+          "file": "images/fish/achilles_tang_r.png",
+          "sha256": "d490e5262e109244cb63d0c9f17153483b93dfd946c23bd94bb0830bcf6a95d1"
+        },
+        "turn2_r": {
+          "adler32": "681d3391",
+          "disk_bytes": 37085,
+          "file": "images/fish/turn2_achilles_tang_r.png",
+          "sha256": "f6cb48c6b2f57726ab67408cfde3e60807ffe216520f70c234ab0d214e7a3eb6"
+        }
+      },
+      "stem": "achilles_tang",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1223803,
+      "swim_single_dir_bytes": 327360,
+      "tier": "low",
+      "total_active_bytes": 1496603,
+      "turn1_bytes": 163680,
+      "turn1_cell": [
+        110,
+        62
+      ],
+      "turn2_bytes": 272800,
+      "turn2_cell": [
+        110,
+        62
+      ]
+    },
+    "anthias": {
+      "active_turn_bytes": 159000,
+      "cell": [
+        75,
+        53
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "4652e8c6",
+          "disk_bytes": 72975,
+          "file": "images/fish/anthias_r.png",
+          "sha256": "9a2bfe8f9c14dc0c75aeb95612a7b7080953ac4beaa196b0a619f93d08d0dce3"
+        },
+        "turn2_r": {
+          "adler32": "1dece864",
+          "disk_bytes": 19338,
+          "file": "images/fish/turn2_anthias_r.png",
+          "sha256": "ea60a5539666be25fa739e638390cfad08721e728f9018b8cbff961ce76c16b5"
+        }
+      },
+      "stem": "anthias",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 713287,
+      "swim_single_dir_bytes": 190800,
+      "tier": "low",
+      "total_active_bytes": 872287,
+      "turn1_bytes": 95400,
+      "turn1_cell": [
+        75,
+        53
+      ],
+      "turn2_bytes": 159000,
+      "turn2_cell": [
+        75,
+        53
+      ]
+    },
+    "clown_wrasse": {
+      "active_turn_bytes": 280800,
+      "cell": [
+        135,
+        52
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "9bbddb3a",
+          "disk_bytes": 105080,
+          "file": "images/fish/clown_wrasse_r.png",
+          "sha256": "f5821ce09db678c70ace49224f655c4230b6351128b78689af226a3097254e8b"
+        },
+        "turn2_r": {
+          "adler32": "ff56b3cb",
+          "disk_bytes": 32292,
+          "file": "images/fish/turn2_clown_wrasse_r.png",
+          "sha256": "379dbc7a95137cf08838520724dfa383adb19bab752f790e23084612d7366aaa"
+        }
+      },
+      "stem": "clown_wrasse",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1259691,
+      "swim_single_dir_bytes": 336960,
+      "tier": "low",
+      "total_active_bytes": 1540491,
+      "turn1_bytes": 168480,
+      "turn1_cell": [
+        135,
+        52
+      ],
+      "turn2_bytes": 280800,
+      "turn2_cell": [
+        135,
+        52
+      ]
+    },
+    "convict_tang": {
+      "active_turn_bytes": 196000,
+      "cell": [
+        100,
+        49
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "82d8225f",
+          "disk_bytes": 108073,
+          "file": "images/fish/convict_tang_r.png",
+          "sha256": "cf87a92a207223735d2e9675bd76b7ecf7efe782f63f0b70b6902c3449d1dd2b"
+        },
+        "turn2_r": {
+          "adler32": "5d5f1b7d",
+          "disk_bytes": 33580,
+          "file": "images/fish/turn2_convict_tang_r.png",
+          "sha256": "d056122b69dd1c259eafcda502189b1d39511f40d18dee9da1285f33ba58e88c"
+        }
+      },
+      "stem": "convict_tang",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 879272,
+      "swim_single_dir_bytes": 235200,
+      "tier": "low",
+      "total_active_bytes": 1075272,
+      "turn1_bytes": 117600,
+      "turn1_cell": [
+        100,
+        49
+      ],
+      "turn2_bytes": 196000,
+      "turn2_cell": [
+        100,
+        49
+      ]
+    },
+    "garibaldi_damselfish": {
+      "active_turn_bytes": 352000,
+      "cell": [
+        110,
+        80
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "99cecd8d",
+          "disk_bytes": 130388,
+          "file": "images/fish/garibaldi_damselfish_r.png",
+          "sha256": "9bd386d4f0bd34266de82c43e532da1ef15d1e1b78794b5332e3aadf36da9c36"
+        },
+        "turn2_r": {
+          "adler32": "9c7e13b6",
+          "disk_bytes": 41237,
+          "file": "images/fish/turn2_garibaldi_damselfish_r.png",
+          "sha256": "a45345513ef881fe42572fcd62320654eef9fdd05615c91d9db4eee3eb9bd76f"
+        }
+      },
+      "stem": "garibaldi_damselfish",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1579100,
+      "swim_single_dir_bytes": 422400,
+      "tier": "low",
+      "total_active_bytes": 1931100,
+      "turn1_bytes": 211200,
+      "turn1_cell": [
+        110,
+        80
+      ],
+      "turn2_bytes": 352000,
+      "turn2_cell": [
+        110,
+        80
+      ]
+    },
+    "hawaiian_sergeant": {
+      "active_turn_bytes": 180000,
+      "cell": [
+        100,
+        45
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "42eed0c6",
+          "disk_bytes": 101102,
+          "file": "images/fish/hawaiian_sergeant_r.png",
+          "sha256": "c6bd3a37d00b16bfa59441c38d01203daec335d4ec3e9233e41d0aff89100e15"
+        },
+        "turn2_r": {
+          "adler32": "6d90a7dc",
+          "disk_bytes": 31876,
+          "file": "images/fish/turn2_hawaiian_sergeant_r.png",
+          "sha256": "efef0d1b00cf10a89cf6c9a4211527ac440242ef52b97eef4e8081d013a718f1"
+        }
+      },
+      "stem": "hawaiian_sergeant",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 807494,
+      "swim_single_dir_bytes": 216000,
+      "tier": "low",
+      "total_active_bytes": 987494,
+      "turn1_bytes": 108000,
+      "turn1_cell": [
+        100,
+        45
+      ],
+      "turn2_bytes": 180000,
+      "turn2_cell": [
+        100,
+        45
+      ]
+    },
+    "mandarin_fish": {
+      "active_turn_bytes": 182400,
+      "cell": [
+        80,
+        57
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "119a87f6",
+          "disk_bytes": 104814,
+          "file": "images/fish/mandarin_fish_r.png",
+          "sha256": "c0fe4999731b129544afdfbd732d8872b22d7df5c0a712f47286bac252557607"
+        },
+        "turn2_r": {
+          "adler32": "b2dd447f",
+          "disk_bytes": 32353,
+          "file": "images/fish/turn2_mandarin_fish_r.png",
+          "sha256": "fcf77f0d092ab54bb9e81bcf190273efa1c0712a056c542008f2d52cee6e26c0"
+        }
+      },
+      "stem": "mandarin_fish",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 818261,
+      "swim_single_dir_bytes": 218880,
+      "tier": "low",
+      "total_active_bytes": 1000661,
+      "turn1_bytes": 109440,
+      "turn1_cell": [
+        80,
+        57
+      ],
+      "turn2_bytes": 182400,
+      "turn2_cell": [
+        80,
+        57
+      ]
+    },
+    "milletseed_butterfly": {
+      "active_turn_bytes": 214200,
+      "cell": [
+        105,
+        85
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "3f0329d8",
+          "disk_bytes": 141328,
+          "file": "images/fish/milletseed_butterfly_r.png",
+          "sha256": "6e1590fdbc900a979d041f6b9efdd249aa6ed7c4266abc9fba64438e8c11b5da"
+        }
+      },
+      "stem": "milletseed_butterfly",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1601531,
+      "swim_single_dir_bytes": 428400,
+      "tier": "low",
+      "total_active_bytes": 1815731,
+      "turn1_bytes": 214200,
+      "turn1_cell": [
+        105,
+        85
+      ],
+      "turn2_bytes": 0,
+      "turn2_cell": [
+        0,
+        0
+      ]
+    },
+    "ornate_butterfly": {
+      "active_turn_bytes": 276000,
+      "cell": [
+        100,
+        69
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "866f2c7b",
+          "disk_bytes": 169019,
+          "file": "images/fish/ornate_butterfly_r.png",
+          "sha256": "f7f962ae91c1dcce99af46a11696f01708d2cf3778416df9ce7cf931321f8ce3"
+        },
+        "turn2_r": {
+          "adler32": "d694bae5",
+          "disk_bytes": 56624,
+          "file": "images/fish/turn2_ornate_butterfly_r.png",
+          "sha256": "f70f59b0f52ee693c0615e002bb1c62610623fc4372b0b85bccaf2dcb5faa523"
+        }
+      },
+      "stem": "ornate_butterfly",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1238158,
+      "swim_single_dir_bytes": 331200,
+      "tier": "low",
+      "total_active_bytes": 1514158,
+      "turn1_bytes": 165600,
+      "turn1_cell": [
+        100,
+        69
+      ],
+      "turn2_bytes": 276000,
+      "turn2_cell": [
+        100,
+        69
+      ]
+    },
+    "pacific_blue_tang": {
+      "active_turn_bytes": 272800,
+      "cell": [
+        110,
+        62
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "267bf6f3",
+          "disk_bytes": 126471,
+          "file": "images/fish/pacific_blue_tang_r.png",
+          "sha256": "8d987f4ac2c61bcc18fd51efe991819f1ba5021a6c6349904011317d3c84fcf7"
+        },
+        "turn2_r": {
+          "adler32": "94d69568",
+          "disk_bytes": 40019,
+          "file": "images/fish/turn2_pacific_blue_tang_r.png",
+          "sha256": "f68a9e7c3bb4ac91a6ea92ef3146a618ea8b08f28b8717b8680aa9216c0be8b8"
+        }
+      },
+      "stem": "pacific_blue_tang",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1223803,
+      "swim_single_dir_bytes": 327360,
+      "tier": "low",
+      "total_active_bytes": 1496603,
+      "turn1_bytes": 163680,
+      "turn1_cell": [
+        110,
+        62
+      ],
+      "turn2_bytes": 272800,
+      "turn2_cell": [
+        110,
+        62
+      ]
+    },
+    "parrotfish": {
+      "active_turn_bytes": 420000,
+      "cell": [
+        150,
+        70
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "a27d10e3",
+          "disk_bytes": 172771,
+          "file": "images/fish/parrotfish_r.png",
+          "sha256": "cd11b4990c97be547c5d3ea722d03c72bdf7ff7bed2a37858012c228252de5f6"
+        },
+        "turn2_r": {
+          "adler32": "63c905b4",
+          "disk_bytes": 51053,
+          "file": "images/fish/turn2_parrotfish_r.png",
+          "sha256": "42779e7a30d55e079464c62eefa6514926f06968fa16c1ca985882b468d60f0f"
+        }
+      },
+      "stem": "parrotfish",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1884154,
+      "swim_single_dir_bytes": 504000,
+      "tier": "medium",
+      "total_active_bytes": 2304154,
+      "turn1_bytes": 252000,
+      "turn1_cell": [
+        150,
+        70
+      ],
+      "turn2_bytes": 420000,
+      "turn2_cell": [
+        150,
+        70
+      ]
+    },
+    "pink_maomao": {
+      "active_turn_bytes": 126720,
+      "cell": [
+        110,
+        48
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "0587dc38",
+          "disk_bytes": 76634,
+          "file": "images/fish/pink_maomao_r.png",
+          "sha256": "b85217ddf600f74f41e7e9a7f5b7bbfa72ea10832ae1fee90d773738e831bf4b"
+        }
+      },
+      "stem": "pink_maomao",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 947460,
+      "swim_single_dir_bytes": 253440,
+      "tier": "low",
+      "total_active_bytes": 1074180,
+      "turn1_bytes": 126720,
+      "turn1_cell": [
+        110,
+        48
+      ],
+      "turn2_bytes": 0,
+      "turn2_cell": [
+        0,
+        0
+      ]
+    },
+    "pyramid_butterfly": {
+      "active_turn_bytes": 357000,
+      "cell": [
+        105,
+        85
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "bf7f5bf4",
+          "disk_bytes": 124149,
+          "file": "images/fish/pyramid_butterfly_r.png",
+          "sha256": "074a2ac252ea9c7d2dbcd82e813cf00e0dbcee4fbd376e3070b47da062067b63"
+        },
+        "turn2_r": {
+          "adler32": "b7f3f8b3",
+          "disk_bytes": 39155,
+          "file": "images/fish/turn2_pyramid_butterfly_r.png",
+          "sha256": "85b55856af60136f9d3bc45ee0379de706b62cb53c5e76255da6c5f1e0394376"
+        }
+      },
+      "stem": "pyramid_butterfly",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1601531,
+      "swim_single_dir_bytes": 428400,
+      "tier": "low",
+      "total_active_bytes": 1958531,
+      "turn1_bytes": 214200,
+      "turn1_cell": [
+        105,
+        85
+      ],
+      "turn2_bytes": 357000,
+      "turn2_cell": [
+        105,
+        85
+      ]
+    },
+    "raccoon_butterfly": {
+      "active_turn_bytes": 378000,
+      "cell": [
+        105,
+        90
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "c19ee87a",
+          "disk_bytes": 191485,
+          "file": "images/fish/raccoon_butterfly_r.png",
+          "sha256": "66cb081aeedd908a41929099baf7f8e9f472c69a88f2fbe633355e730629f9e3"
+        },
+        "turn2_r": {
+          "adler32": "8ba5c83b",
+          "disk_bytes": 62594,
+          "file": "images/fish/turn2_raccoon_butterfly_r.png",
+          "sha256": "28de0f8b5d2089b1efaddb7d929d4885cb9cd7381d93f265fabe2d18103cdfec"
+        }
+      },
+      "stem": "raccoon_butterfly",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1695738,
+      "swim_single_dir_bytes": 453600,
+      "tier": "low",
+      "total_active_bytes": 2073738,
+      "turn1_bytes": 226800,
+      "turn1_cell": [
+        105,
+        90
+      ],
+      "turn2_bytes": 378000,
+      "turn2_cell": [
+        105,
+        90
+      ]
+    },
+    "saddle_wrasse": {
+      "active_turn_bytes": 239200,
+      "cell": [
+        130,
+        46
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "d4092f88",
+          "disk_bytes": 134195,
+          "file": "images/fish/saddle_wrasse_r.png",
+          "sha256": "7f309475f1ffa12f8adb4d95915964908a2cf45dbb37c93e0bc70db7fa02377f"
+        },
+        "turn2_r": {
+          "adler32": "aa699f05",
+          "disk_bytes": 37161,
+          "file": "images/fish/turn2_saddle_wrasse_r.png",
+          "sha256": "e89e69d197b0e711bba392a239c9b6a8760450011cf5a0213a2b19807f8e6b65"
+        }
+      },
+      "stem": "saddle_wrasse",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1073070,
+      "swim_single_dir_bytes": 287040,
+      "tier": "low",
+      "total_active_bytes": 1312270,
+      "turn1_bytes": 143520,
+      "turn1_cell": [
+        130,
+        46
+      ],
+      "turn2_bytes": 239200,
+      "turn2_cell": [
+        130,
+        46
+      ]
+    },
+    "spotfin": {
+      "active_turn_bytes": 292000,
+      "cell": [
+        100,
+        73
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "1799fd3b",
+          "disk_bytes": 123625,
+          "file": "images/fish/spotfin_r.png",
+          "sha256": "09283c505d0f5f9a4e6f1344ea555a526bab85b79197ca61cbe42cfc72a56e9e"
+        },
+        "turn2_r": {
+          "adler32": "df887e3d",
+          "disk_bytes": 37263,
+          "file": "images/fish/turn2_spotfin_r.png",
+          "sha256": "8dff316b8b021b9f98a3c937515a1b5719b9f9d4ca9166b1214b51ea4ac5408d"
+        }
+      },
+      "stem": "spotfin",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1309935,
+      "swim_single_dir_bytes": 350400,
+      "tier": "low",
+      "total_active_bytes": 1601935,
+      "turn1_bytes": 175200,
+      "turn1_cell": [
+        100,
+        73
+      ],
+      "turn2_bytes": 292000,
+      "turn2_cell": [
+        100,
+        73
+      ]
+    },
+    "stripebelly_puffer": {
+      "active_turn_bytes": 288000,
+      "cell": [
+        120,
+        60
+      ],
+      "sheets": {
+        "r": {
+          "adler32": "29d22bc7",
+          "disk_bytes": 173124,
+          "file": "images/fish/stripebelly_puffer_r.png",
+          "sha256": "d5f6802528627658fddc085d58383ce2a8c2626bf703f19f69e6185ac311d754"
+        },
+        "turn2_r": {
+          "adler32": "3edaaff3",
+          "disk_bytes": 49779,
+          "file": "images/fish/turn2_stripebelly_puffer_r.png",
+          "sha256": "5fb73299e0b2970a55bda5a235d2cf895fdb3c5f8847a2d97332e8d1d4adb88a"
+        }
+      },
+      "stem": "stripebelly_puffer",
+      "swim_frames": 12,
+      "swim_runtime_bytes": 1291991,
+      "swim_single_dir_bytes": 345600,
+      "tier": "low",
+      "total_active_bytes": 1579991,
+      "turn1_bytes": 172800,
+      "turn1_cell": [
+        120,
+        60
+      ],
+      "turn2_bytes": 288000,
+      "turn2_cell": [
+        120,
+        60
+      ]
+    }
+  },
+  "ram_tiers": {
+    "species_by_tier": {
+      "high": [],
+      "low": [
+        "achilles_tang",
+        "anthias",
+        "clown_wrasse",
+        "convict_tang",
+        "garibaldi_damselfish",
+        "hawaiian_sergeant",
+        "mandarin_fish",
+        "milletseed_butterfly",
+        "ornate_butterfly",
+        "pacific_blue_tang",
+        "pink_maomao",
+        "pyramid_butterfly",
+        "raccoon_butterfly",
+        "saddle_wrasse",
+        "spotfin",
+        "stripebelly_puffer"
+      ],
+      "medium": [
+        "parrotfish"
+      ]
+    },
+    "tier_counts": {
+      "high": 0,
+      "low": 16,
+      "medium": 1
+    },
+    "tier_definitions": {
+      "high": {
+        "description": "Footprint > 3.5 MiB (featured hero species)",
+        "min_bytes": 3670016
+      },
+      "low": {
+        "description": "Footprint < 2.0 MiB (memory-miser tier)",
+        "max_bytes": 2097152
+      },
+      "medium": {
+        "description": "Footprint 2.0 - 3.5 MiB (balanced roster)",
+        "max_bytes": 3670016,
+        "min_bytes": 2097152
+      }
+    }
+  },
+  "scenery": {
+    "assets": {},
+    "decoded_bytes": 6931328,
+    "disk_bytes": 0
+  },
+  "schema": "lib-01",
+  "spec_reference": "docs/stories/art-library.md (LIB-01)",
+  "summary": {
+    "budget_safety_margin_pct": 62.3,
+    "budget_verified": true,
+    "channel_steady_state_ram_bytes": 23194883,
+    "channel_steady_state_ram_mib": 22.12,
+    "total_catalog_species": 24,
+    "total_disk_bytes": 12927517,
+    "total_disk_mib": 12.33,
+    "total_tracked_assets": 155,
+    "worst_case_top7_active_bytes": 15795523,
+    "worst_case_top7_active_mib": 15.06
+  },
+  "title": "Aquarium Master Art Library Manifest",
+  "version": "1.0"
+}
