@@ -47,6 +47,7 @@ washed sheet MUST fail at least three declared spotfin rules (a law that cannot
 catch the fish it was minted for guards nothing).
 
 usage: python identity_mark_check.py [--json out.json]
+       python identity_mark_check.py --selftest
 exit 0 = every declared mark retained, control convicted, defects guard intact.
 """
 import hashlib
@@ -296,7 +297,63 @@ def judge(stem, cls, rule, ref, ship):
     raise ValueError(kind)
 
 
+def control_convictions(ref, sheet_path):
+    """Return list of spotfin rule failures for one ship sheet vs ref."""
+    ctl = ship_station(sheet_path)
+    if ctl is None:
+        return None
+    caught = []
+    for cls, rule in MARKS['spotfin'].items():
+        ok, why, _, _ = judge('spotfin', cls, rule, ref, ctl)
+        if not ok:
+            caught.append('%s (%s)' % (cls, why))
+    return caught
+
+
+def selftest() -> int:
+    """Offline: pre-v24 washed control convicts; live spotfin sheet must not match it."""
+    print('identity_mark_check --selftest')
+    if not os.path.isfile(CONTROL_SHEET):
+        print('SELFTEST FAIL: missing control sheet %s' % CONTROL_SHEET)
+        return 1
+    ref = ref_station('spotfin')
+    if ref is None:
+        print('SELFTEST FAIL: spotfin ref station missing')
+        return 1
+    caught = control_convictions(ref, CONTROL_SHEET)
+    if caught is None:
+        print('SELFTEST FAIL: control sheet unreadable')
+        return 1
+    ctl_md5 = hashlib.md5(open(CONTROL_SHEET, 'rb').read()).hexdigest()[:12]
+    print('  control md5 %s convicted by %d: %s'
+          % (ctl_md5, len(caught), '; '.join(caught) if caught else '(none)'))
+    if len(caught) < CONTROL_MUST_FAIL:
+        print('SELFTEST FAIL: control NOT convicted (got %d, need %d)'
+              % (len(caught), CONTROL_MUST_FAIL))
+        return 1
+    print('ok     pre-v24 washed spotfin convicts >= %d rules' % CONTROL_MUST_FAIL)
+
+    live = os.path.join(FISH, 'spotfin_r.png')
+    if not os.path.isfile(live):
+        print('SELFTEST FAIL: missing live sheet %s' % live)
+        return 1
+    live_caught = control_convictions(ref, live)
+    if live_caught is None:
+        print('SELFTEST FAIL: live spotfin sheet unreadable')
+        return 1
+    print('  live spotfin convicted by %d: %s'
+          % (len(live_caught), '; '.join(live_caught) if live_caught else '(none)'))
+    if len(live_caught) >= len(caught):
+        print('SELFTEST FAIL: live sheet as washed as pre-v24 control')
+        return 1
+    print('ok     live spotfin is cleaner than pre-v24 control')
+    print('identity_mark_check --selftest PASS')
+    return 0
+
+
 def main():
+    if '--selftest' in sys.argv[1:]:
+        sys.exit(selftest())
     out_json = None
     if '--json' in sys.argv:
         out_json = sys.argv[sys.argv.index('--json') + 1]
@@ -344,12 +401,7 @@ def main():
     print('\n'.join(defect_rows) if defect_rows else '  (none failing: promote + remove rows)')
 
     # negative control: committed pre-v24 washed bytes must be convicted by the law
-    ctl = ship_station(CONTROL_SHEET)
-    caught = []
-    for cls, rule in MARKS['spotfin'].items():
-        ok, why, _, _ = judge('spotfin', cls, rule, report['spotfin']['ref'], ctl)
-        if not ok:
-            caught.append('%s (%s)' % (cls, why))
+    caught = control_convictions(report['spotfin']['ref'], CONTROL_SHEET) or []
     ctl_md5 = hashlib.md5(open(CONTROL_SHEET, 'rb').read()).hexdigest()[:12]
     print('\nNEGATIVE CONTROL pre-v24 spotfin (md5 %s): convicted by %d rule(s): %s'
           % (ctl_md5, len(caught), '; '.join(caught)))
