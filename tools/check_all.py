@@ -274,6 +274,10 @@ QUICK = [
     # retired 0.50 only separates NO_LEGAL_SPOT - the rule's limit - from FAIL) + 13 eye-law
     # positive/negative controls.
     ("eye-aim-selftest", [PY, "tools/webgl/pilot/eye_readability_selftest.py"], 120),
+    # VERIFY-50: offline pin that strict vs retired halo floors still diverge on a planted flip.
+    # Live fleet sheet compare stays hand-run (`eye_halo_floor_check.py` with no flag).
+    ("eye-halo-floor-selftest",
+     [PY, "tools/webgl/pilot/eye_halo_floor_check.py", "--selftest"], 60),
     # COORD-GATE-1 (protocol v2.3, INCIDENTS #11): every landing day must carry a dated journal line.
     ("coord-handoff", [PY, "tools/webgl/coord/handoff_check.py", "--since", "2026-12-01", "--selftest"], 60),
     # COORD-GATE-2 (protocol v2.4, INCIDENTS #17): an in-flight BOARD row must name its NEXT action, and a
