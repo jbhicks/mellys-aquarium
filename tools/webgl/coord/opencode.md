@@ -1835,3 +1835,24 @@ the V-62 card is where the human decides whether unrun checks are what this proj
 - Tip base `615e8ea` (`origin/main`). Coord-only: closed/annotated stale IN FLIGHT / awaits-word rows whose own END annotations already finished the work (law: read rows to END). Left soak re-arm `[~]` alone; left GitHub #26 alone; no deploy; no new claims.
 - Rows touched: V-72-D BRIEFED→CLOSED (object named `fd3ff91`, V-72 SIGNED E); V-73/V-74 awaits-word bullets WORD ARRIVED; V-64/65 RE-BAKE IN FLIGHT→`[x]` CLOSED; V-64 SKIN PAINT IN FLIGHT→`[x]` CLOSED (V-75 B + V-73 A already signed); WITNESS PASS awaits-word CLOSED; GTAO IN-FLIGHT probe CLOSED; EYE ART RE-LOOK + SIGNED-VERDICT AUDIT `[~]`→`[x]`.
 - `stalled_lane_check.py`: 0 in flight after sweep. Journal line for landing-day handoff gate.
+
+### 2026-12-09 — cloud-root round: main sync, V-76 signed = A, suite red→fixed (A duty)
+
+- Main synced `f491856`→`815c985` (96 commits incl. the public-readiness wave); both dirty lanes
+  reapplied via stash/pop; hub regenerated (V-76 entry live, prose-guard clean).
+- V-71 school birth spacing: diagnosed at source (`fish.js:441` deterministic 0.95 BL line,
+  `fish.js:442` ±3.5u view-plane-blind window); fix spec sim-proven before any tracked edit
+  (`tmp/v71/birth_disc_sim{,_b2}.py`: 3D NN 1.07-1.08 BL, projected 3.77-3.79 fw, 100% zero-fused;
+  first variant falsified the 3D half, B2 closed it). Sim demoted impact: births rarely fuse today
+  (93.5-99% zero-fused seeds); steering drift is the other half, unmeasured. Human word B: HOLD.
+- V-76 SIGNED 2026-12-09 = **A (ring shape rules)** via `tools/record_verdict.py` — hub + `--check`
+  green, **0 open sign-offs**; per-rung digest + discriminating-cells panel on the card
+  (`v76_rung_digest_v1.txt`, `v76_options_panel_v1.png`); APPROVALS row 93 + DECISION-LOG entry.
+- Suite witness WIT-1209 RED 95/3 → adjudicated: manifest staleness GENUINE (rename commit's emit,
+  fixed, stage green); roku03-soak-hygiene + beh01 ENVIRONMENT (ROKU_IP added to box-local
+  `~/.config/roku_env.sh`, repo stays scrubbed); beh01 selftest gate fixed (+3/-1, offline selftest,
+  live stays fail-closed). Re-witness on the post-push tip follows this wave.
+- Fleet laws (AGENTS.md): cloud-root regime recorded (strixite stands down root→child slot #3,
+  certified by micro-probe); idle-slot backfill law added (human nudge ×2 measured).
+- Stories updated to measured state: FISH-ART-10 arc (paint executed → ceiling → V-75 B → V-76),
+  REL-01 public-readiness evidence, REL-07 live routes, ROKU-05 soak on `.158`.

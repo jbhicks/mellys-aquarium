@@ -261,8 +261,13 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   launches the recorder (device-attested default log name), a 12 h watchdog on the NEW log, and
   digest-8 — `digest7_driver.py <newlog> 8` now takes argv overrides so the pre-restart
   snapshot/record are never overwritten. 36 h expiry prints EXPIRED rather than dying silent.
-  No device action, no deploy. NEXT: `tail -2 tmp/logs/soak-rearm-watch-20261207.log` — one waiting
-  line = armed; `RE-ARMED` = chain live on the new log.
+  No device action, no deploy.
+  **CLOSED 2026-12-09 (hygiene, root):** the row's own NEXT was run — `tail -2` shows only the
+  two `started, waiting` lines (never armed), pid 1462136 is gone, and the 36 h window lapsed
+  with no `EXPIRED` line either: the watcher died rather than armed or expired (mechanism
+  unnamed, moot). Its purpose is spent — chains 1–2 struck historical, chain 3 DONE
+  (`tmp/probe_chain3_20261208.log`). No re-arm: nothing left to watch.
+  NEXT: none — lane closed.
 - [x][~A-opencode] **V-64/65 RE-BAKE LANE CLOSED (was IN FLIGHT; child `josh-desktop/qwen4-35b-a3b-compact`, 21:39).**
   Brief `tmp/v6465-rebake-brief.md` (root-authored): re-bake convict + garibaldi from the on-disk
   S2c/paint-f negatives with the SHIPPED registry grade — garibaldi `--saturation-boost 1.65
@@ -517,6 +522,24 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   reads, 0 px steps, textures all ready & 0 pending already at pause
   (`tmp/step_texture_hunt.txt`); the step is intermittent (hit read-5 of REST CONTROL in
   4 of 5 prior visits) and named only to footprint + one-shot-held signature.
+- **V-71 BIRTH SPACING DIAGNOSED + SIM-PROVEN 2026-12-09 (A duty; child
+  `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, diagnosis + sim lanes):** the birth defect the
+  steering cap pointed at is measured at source — `fish.js:441` lays edge spawns on a
+  deterministic `x0 - dir*i*(lenBase*0.95 + 0.5)` line (0.95 BL, under the shipped 1.0
+  floor, shared y/z + identical velocity), and `fish.js:442` seeds clumps in a view-plane-
+  blind ±3.5u window (expected birth NN ~0.26-0.36 BL). A deterministic CPU sim
+  (`tmp/v71/birth_disc_sim{,_b2}.py`, 200 seeds/size, seed 20261209, byte-identical re-runs)
+  tested the fix spec BEFORE any tracked edit: camera-aware stagger across the view-plane
+  at 1.05 BL + depth/vertical jitter floored to ±0.3 BL + one relaxation pass lands 3D NN
+  1.07-1.08 BL AND projected NN 3.77-3.79 fish-widths with 100% zero-fused seeds at every
+  school size. The first variant falsified the 3D half of the prediction — the inherited
+  ±2.0 BL vertical jitter dominated — and flooring it closed the falsifier. IMPACT DEMOTED
+  BY THE SAME SIM: today's births already give zero fused pairs in 93.5-99% of seeds, so
+  birth stacking is NOT the main driver of visit-time fusion (v8/v9 39.6/68.8%) — post-spawn
+  steering drift is the other half, unmeasured. Fix spec measured and ready
+  (`tmp/v71/birth_disc_sim_b2_v1.txt`); the fish.js edit is parked for a round decision —
+  the expected win is smaller than the steering lane hoped.
+  NEXT: none owed — implementation is a round decision, not a queued step.
 - **V-66 FAN LOD: decimation route CLOSED by measurement (decision `bccf548`).** Budget
   rule picked 48k (coverage 0.989–0.994 at far pixel size) but 48k still draws 15.0
   tri/px² at the 65 u offender vs the ≤~8 acceptance bar, which needs ~25k where
