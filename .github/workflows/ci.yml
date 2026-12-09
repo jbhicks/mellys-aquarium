@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install pillow numpy
+
+      - name: Preflight selftest (manifest, store profile)
+        run: python tools/preflight.py
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Build Store starter zip
+        run: python tools/package.py --store
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Enforce Store size ceiling (3.9 MB house gate / 4.0 MB cert 3.7)
+        run: python -c "import os; s=os.path.getsize('dist/aquarium-store.zip'); assert s <= 3900000, s; print(f'store zip {s} bytes <= 3900000')"
+
+      - name: Build full-fleet sideload zip
+        run: python tools/package.py
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Package determinism (rebuild -> identical bytes)
+        run: |
+          python - <<'PY'
+          import hashlib, subprocess, sys
+          h1 = hashlib.sha256(open('dist/aquarium-store.zip','rb').read()).hexdigest()
+          subprocess.run([sys.executable, 'tools/package.py', '--store'], check=True)
+          h2 = hashlib.sha256(open('dist/aquarium-store.zip','rb').read()).hexdigest()
+          assert h1 == h2, (h1, h2)
+          print('deterministic:', h2[:16])
+          PY
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            dist/aquarium-store.zip
+            dist/aquarium.zip

@@ -1,0 +1,50 @@
+name: release-device
+
+# One-button release: builds the Store zip, installs it on the Roku,
+# signs the .pkg with the genkey identity, and verifies size + magic.
+# Runs ONLY on the self-hosted josh-desktop runner via manual dispatch —
+# merges and PRs never touch the hardware (deploy-word law).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version, e.g. 1.0.1'
+        required: true
+        default: '1.0.1'
+
+jobs:
+  package:
+    # Public repo: never let forks reach the device runner.
+    if: github.event.repository.fork == false
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install pillow numpy
+
+      - name: Build Store starter zip
+        run: python tools/package.py --store
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Install on Roku, sign, download, verify
+        run: >-
+          python tools/roku_packager.py
+          --name "Melly's Aquarium"
+          --version "${{ inputs.version }}"
+          --zip dist/aquarium-store.zip
+          --out "dist/MellysAquarium_${{ inputs.version }}.pkg"
+        env:
+          ROKU_DEV_PASSWORD: ${{ secrets.ROKU_DEV_PASSWORD }}
+          ROKU_PKG_PASSWORD: ${{ secrets.ROKU_PKG_PASSWORD }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-pkg-${{ inputs.version }}
+          path: dist/*.pkg
