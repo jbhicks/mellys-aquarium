@@ -238,7 +238,8 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
     2.312) = 2.0x its own photo** — which independently re-measures the recorded FISH-ART-06 debt
     ("the chromis + queen v2 SKINS are authored too bright/yellow vs the references"). Ruling [A]:
     CATALOG expansion is the right hardening, but not yet — it needs a chromis decision first (art fix
-    vs band), which is a human verdict — V-74 PUBLISHED (`25adb96`), word pending. The probe commits as a REPORT-ONLY pilot
+    vs band). **CLOSED — V-74 SIGNED B (hygiene 2026-12-08);** GATE-COV expansion deferred by ruling [A], not an open word.
+    NEXT: none. The probe commits as a REPORT-ONLY pilot
     instrument in the same wave (precedent: plane-edge + sheet-cost audits are report-only).
   - **ROKU-03 restart storm — ADJUDICATED DEVICE-IN-USE, not a crash (20:25-20:52 root forensics).**
     Five BOOT sessions today (15:17, then 19:36/19:58/20:13/20:28); each replays boot backlog to ~t=360,
@@ -291,14 +292,11 @@ shot_server pid 114359, hub pid 73928 — all gone by 14:3x.
   reads like the ship, nothing else moved). Honest limits kept ON the cards: the candidate is still the
   CUTOUT fish for V-64 (route fault stands), and V-65's GLB-skin verdict is untouched by a cutout bake.
   Probe-gate lesson: the publish-wave `[c]hrom` ps matcher convicts the human's Nov-30 kiosk window
-  (chromium --app localhost:8765) — gate on studio ports/URLs, not bare "chrom". NEXT: the route audit
-  the amended card promises — git history says `images/fish/garibaldi_damselfish_r.png` last changed
-  in `8bb0c8e` (7 graded v2 FILMS) + `c9a4a85` (SKIN-01 batch 2), which COLLIDES with the manifest
-  route the card cites (flat-render-2d); resolving which record is stale decides where V-64's signed
-  paint actually goes. **ANSWERED 22:54 (A duty):** audit deterministic x2 (`pilot/fixtures/v64_route_audit_v1.txt`):
+  (chromium --app localhost:8765) — gate on studio ports/URLs, not bare "chrom". **ANSWERED 22:54 (A duty):** audit deterministic x2 (`pilot/fixtures/v64_route_audit_v1.txt`):
   current sheet = EXACT even-cell decimation of the c9a4a85 sheet 12/12; every cell differs from
   8bb0c8e (0/24). The shipped fish IS the skin-route child; the manifest's flat-render label describes
   the ancestor. Card amended with the answer (served-proven x3, commit `510e82f`).
+  **CLOSED — route audit answered 22:54 (`pilot/fixtures/v64_route_audit_v1.txt`);** NEXT: none.
 - [x][~A-opencode] **V-64 SKIN PAINT LANE CLOSED (was IN FLIGHT; child `z13/Qwen4-35B-A3B-Uncensored-Q4_K_M`, 23:22).** The signed answers converge on one file
   (the route audit's "one lane, one paint"). Measured chain: skin-eye probe (`tmp/v6465/skin_eye_probe.py`,
   root-authored, imports the gate's own disc_score/arc_fraction) finds the pupil at (1775,587) r=40
@@ -532,14 +530,13 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   copy ×12 to `c9a4a85`; graded v2 frames within ~5 luma vs cutout −20…−26) → paint
   target is `garibaldi_damselfish_v2_skin.png`, same procedure as convict (`2fd4cad`).
   **Slice 2 (UV pupil attestation, both fish) dispatched** — brief `tmp/v6465-skin-uv-slice2-brief.md`,
-  records to `tmp/v6465/`; NEXT: read its return, then the paint slice (orchestrator
-  parameters from the photo law) + fish_gate/legend gate, candidate to gitignored out/.
+  records to `tmp/v6465/`. **CLOSED — UV/paint/re-bake adjudicated; V-64/65 signed 2026-12-08;** NEXT: none.
 - **RE-WITNESS lane (blocked on edits):** V-66 far-fan LOD plan by orchestrator
   (apparent-size budgets, `reef_fidelity_probe` coverage ≥0.98 law); one combined
-  re-witness pass covers V-66/68/69/71 frames.
+  re-witness pass covers V-66/68/69/71 frames. **CLOSED — UV/paint/re-bake adjudicated; V-64/65 signed 2026-12-08;** NEXT: none.
 - **ART lane (wave 2, after edits):** V-64 garibaldi ring into flat-render source;
   V-65 convict tang eye into GLB skin; candidates to gitignored `out/` with
-  `--no-provenance`, `fish_gate` + legend gate before any promotion word.
+  `--no-provenance`, `fish_gate` + legend gate before any promotion word. **CLOSED — UV/paint/re-bake adjudicated; V-64/65 signed 2026-12-08;** NEXT: none.
 - **GTAO seam probe — CLOSED (was IN-FLIGHT untracked A claim; hygiene 2026-12-08).**
   `pilot/gtao_horizon_seam_probe.py` + partial record — early reads: 3.6–6.1 luma step at the
   `bg_reef` horizon line, GTAOPass NOT the cause (identical step with gtao off/exclude).
@@ -1460,8 +1457,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   fish, not heal its eye — raised as V-64 / APPROVALS row 74, row 70 annotated not rewritten. Stopped at two bake
   attempts per the correction-loop cap; nothing promoted, no shipped byte touched, no gate changed. Evidence:
   `shots/V61/baked_cells.png`, `thicken_coverage.png`, `thicken_dilate.png`.
-  NEXT: the human word on V-64 (A paint the flat-render source / B route change / C record and stop); then the
-  V-60 pale-fish eye slice, which does not depend on that word.
+  **CLOSED — V-64 SIGNED A;** NEXT: none.
 
 - [x][~A-opencode] **V-60 PRE-CHECK: no pale sheet is a cutout bake, so the paint target is the skin (hub V-65)**
   Before painting, built `pilot/eye_pale_route_check.py` (report-only; route from the manifest + an UNPAINTED
@@ -1477,8 +1473,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   which had called all decoded art (48,148 KiB) a breach of the *fish-art* trigger; real figure 40,337 KiB = 623 KiB
   margin, 0 evictions, 639 LIVE samples / 38,340 s, digest selftest 10/10. Evidence `shots/V60/route_check.txt`.
   Nothing painted, promoted or deployed; no gate moved.
-  NEXT: the human word on V-65 (A paint the skin + film one pale fish / B wait on V-64 / C record and stop);
-  V-64 (A/B/C) is still the other open art word.
+  **CLOSED — V-65 SIGNED A;** NEXT: none.
 
 - [x][~A-opencode] **LINE-FREE LAW INSTRUMENTED: the frame cannot be judged by counts (fixtures `line_audit_anchors_v1.json`)**
   The two structural laws (no decorative plane edge ending in frame; far sand dissolves without a horizon seam) had
@@ -1526,11 +1521,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   sound (two grabs in a row differ 0.000 luma; without it 14.1% of pixels move), and fish are placed per session, so
   a same-camera re-capture differs from an older witness frame by 17.6 luma mean while the sky agrees to 0.05 - which
   is why the first evidence panel had to be rebuilt from one frozen session.
-  NEXT: the human word on V-68 (A widen 120 -> 140, measured 49 px of margin, and re-witness / B keep the width and
-  keep the trace report-only / C record). The round does not stop on it: close the trace coverage gap the sweep just
-  exposed with `python3 tools/webgl/pilot/witness_pass.py --tag A` (the flag is --tag; the old WIT-A manifest records no
-  camera, so those six views have never been traced), then re-run
-  `python3 tools/webgl/pilot/plane_edge_trace.py --with-presets` against the refreshed manifest.
+  **CLOSED — V-68 SIGNED A;** NEXT: none.
   ANNOTATED SAME ROUND - seam hunt EXECUTED, nothing to fix: the four strongest band steps (by width x sharpness) went
   under the eye and all four are content - two the achilles tang's own body contour (WIT-B-low-sand y 503 and y 795),
   two rock or fish shadow edges on sand. The junction the horizon law is about is a full-width feature, so it was
@@ -1585,11 +1576,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   luma" exist only in prose - `SNOW = 420` is `particles.js:65` and the attribution run reproduces the group, but the
   luma pair needs a recorded A/B. V-65's memory figures (48,148 all-art / 40,337 fish / 623 margin) are now backed by a
   tracked digest record, `pilot/fixtures/roku03_soak_digest_v02547_v1.txt`, re-derived from the device soak log.
-  NEXT: the human word on V-69 (A keep today's depth + rewrite the claim / B soften toward 0.40 and re-witness / C
-  record). The round does not stop on it: record the V-68 luma A/B as a tracked fixture (re-run
-  `python3 tools/webgl/pilot/pixel_attribution.py --box 478,468,548,522 --tag ATTRP` for the snow row, then an A/B on
-  the far sheet alone), and re-run the number sweep with `timeout 300 .venv/bin/python tmp/card_number_audit.py --sweep`
-  to see the gaps close.
+  **CLOSED — V-69 SIGNED B;** NEXT: none.
 
 - [x][~A-opencode] **THE FAR SHEET'S EDGE GOT A PRICE, AND THE PRICE TAG BROKE MY OWN PROBE (hub V-68)**
   V-68 argued "you cannot see that edge" from a 2026-12-05 line probe and "the fix is cheap" from numbers sitting in a
@@ -1626,9 +1613,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   Suite `.venv/bin/python tools/check_all.py --full`: 60 pass / 0 fail / 0 n/a (the earlier 35-fail run was
   `/usr/bin/python3` without PIL - an interpreter fault, now named on the cards). Nothing edited in `tools/webgl/*.js`,
   nothing promoted, wired, gated or deployed; the television keeps v0.25.47.
-  NEXT: the human word on V-68 (A widen 120 -> 140 per `water.js:205` and re-witness / B keep the width, trace stays
-  report-only / C record). Unblocked meanwhile: keep the witness round going - `python3 tools/webgl/pilot/plane_edge_trace.py --with-presets`
-  against any refreshed manifest, and `timeout 300 .venv/bin/python tmp/card_number_audit.py --sweep` after any card edit.
+  **CLOSED — V-68 SIGNED A;** NEXT: none.
   **WITNESS ROUND DONE CLEAN (lane V68-T2, josh-desktop, returned 02:29, `tmp/v68/trace_presets_v1.txt`):** traced the
   signed-widened bytes (140 wide, `water.js:206`) with the fresh 01:41 WIT-A manifest - all six witness cameras now have
   `camera_pos` so the coverage gap the 01:33 sweep named is closed - plus both preset cameras. `SCENE-TRUTH ROLL-UP:
@@ -1687,9 +1672,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   and a parser that invents failures teaches people to ignore the checker. `pilot/card_number_audit.py --sweep`: 6/6 open
   cards pass, 0 unsupported numbers, 0 N/A; still report-only (wiring is hub V-67, a human word). Nothing promoted, gated,
   wired or deployed; candidate bakes stay in gitignored `tmp/v61/`; the television keeps v0.25.47.
-  NEXT: the human word on V-64 (A paint the flat-render source art / B ship a cutout bake instead / C record it and stop).
-  Unblocked meanwhile: `timeout 300 .venv/bin/python tools/webgl/pilot/card_number_audit.py --sweep` after any card or entry
-  edit, and keep the witness round going with `python3 tools/webgl/pilot/plane_edge_trace.py --with-presets`.
+  **CLOSED — V-64 SIGNED A;** NEXT: none.
 
 - [x][~A-opencode] **THE "ONE FRAME STALE" LAW WAS MY OWN PROBE READING NO FRAME AT ALL (instrument law; hub V-68 context)**
   This morning `AGENTS.md`, `tools/webgl/README.md`, a DECISION-LOG row, a BOARD row and APPROVALS row 78 all said the
@@ -1717,8 +1700,7 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   "runs that failed their own controls, for a reason this round could not name". `review_page --check` PASS (96 cards);
   `card_number_audit --sweep` 0 unsupported, 0 N/A, `--selftest` PASS. Nothing promoted, wired, gated or deployed; the
   television keeps v0.25.47 and the v0.25.48 candidate zip stays undeployed.
-  NEXT: the human word on V-64..V-69 - this arc changes no verdict, only one card's wording of why two pictures are
-  superseded. Re-measure with `python3 tools/webgl/pilot/frozen_frame_staleness.py --only "all passes"` (~9 min, studio on :8091).
+  **CLOSED — V-64..V-69 all signed;** NEXT: none.
 
 - [x][~A-opencode] **WITNESS PASS A12: THE "VIOLET CEILING" IS MAUVE BECAUSE THE TONE MAP ROTATES IT (hub V-70 filed; two instruments found lying)**
 Six frozen views under the standing-goal law: 18 fish, 8 species, 0 blank frames, layout sha `ed546b950ec8`, and all six
@@ -1745,11 +1727,9 @@ band *texture* (every adjacent-pixel step), JSON alone on stdout, and a `"full"`
 cards quote "7 of 7". Separately `card_number_audit.match` returned whichever set member it hit first, so my card's
 `40.2 luma` was reported as attested by **0.406** (a saturation, via the ×100 branch) while the same cited record held
 40.18; same-unit matches now win and `--selftest` plants that exact case.
-NEXT: the human word on **V-64..V-70**. ~~The fused yellow-tang school A12 also showed ... stays unmeasured and
+**CLOSED — V-70 SIGNED A;** NEXT: none. ~~The fused yellow-tang school A12 also showed ... stays unmeasured and
 unfunded~~ — **annotated the same evening: that school is now measured, see the next row and hub V-71; the sentence
-above was true when written and is left here as it stood.** Re-measure the ceiling with
-`python3 tools/webgl/pilot/ceiling_hue_probe.py --sweep --shots tools/webgl/shots --record
-tools/webgl/pilot/fixtures/ceiling_hue_v1.txt` (~5 min, studio on :8091; one chromium instrument at a time).
+above was true when written and is left here as it stood.**
 
 - [x][~A-opencode] **THE FUSED SCHOOL IS REAL: 95.7% OF A FIVE-TANG SCHOOL IS ONE CONNECTED OUTLINE (hub V-71 filed)**
 `water.js`/`fish.js` untouched. The A12 eye report — five tang bodies, three heads, one yellow mass on the television
@@ -1793,8 +1773,4 @@ hand-arranged spread curve, same clean page: 0.5 BL → 95.1% (4 of 4 one outlin
 named not explained: on that never-reloaded page the paused frame stepped **5,872 grid px** during 8 rest reads, all
 OUTSIDE every fish box. The pipeline is not deterministic at rest; frozen-frame A/Bs survive this only because fusion
 counts inside-box pixels and every read settles first. Nobody has a mechanism.
-NEXT: the human word on **V-64..V-71** (V-71's card and VERIFY entry now carry the school numbers, the spread curve,
-the cert and the open rest-step). Re-measure with `cd tools/webgl && python3 pilot/school_overlap_probe.py --view
-tv-16x9 --only-school-of yellow --spread yellow --record pilot/fixtures/school_spacing_tv_v7.txt` (~20 min, studio
-:8091, one chromium instrument at a time, and touch NOTHING under `tools/webgl` while it runs), then rebuild both
-panels from the records with `.venv/bin/python tools/webgl/pilot/school_fusion_panel.py [--mode spread]`.
+**CLOSED — V-71 SIGNED A;** NEXT: none.
