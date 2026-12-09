@@ -28,8 +28,9 @@ existing [turn2] arc start/end prints with id/velocity/facing fields.
 Usage:
   python tools/webgl/pilot/turn2_pacing_check.py                 # build instrumented variant from source, run brs-node, judge
   python tools/webgl/pilot/turn2_pacing_check.py --log FILE      # judge an existing capture
+  python tools/webgl/pilot/turn2_pacing_check.py --selftest      # offline EXIT plant (no brs-node)
   python tools/webgl/pilot/turn2_pacing_check.py --seconds 600   # longer window (try also a night-hour build)
-Requires: Node >= 22 (npx brs-node). NEVER deploys anything. Exit 0 = green.
+Requires: Node >= 22 (npx brs-node) for live capture. NEVER deploys anything. Exit 0 = green.
 """
 import argparse
 import math
@@ -366,6 +367,47 @@ def judge(arcs, dbg, travel_px, chain_r, chain_gap_s):
     return fails, summary, False
 
 
+def selftest() -> int:
+    """Offline: clean EXIT log PASSes; opposing-exit plant must FAIL EXIT law."""
+    print('turn2_pacing_check --selftest')
+    good = (
+        '[turn2] yellow_tang arc start t0 dur= 1.0 sgn= 1 spd0= 40 at 100, 200'
+        ' | id 7 face 1 oldF -1 task- fear 0 vx 40 vy 0 dir 1\n'
+        '[turn2] yellow_tang arc end cells=5 dur= 1.0'
+        ' | id 7 x 180 vx 40 vy 0 face 1 dir 1\n'
+    )
+    bad = (
+        '[turn2] yellow_tang arc start t0 dur= 1.0 sgn= 1 spd0= 40 at 100, 200'
+        ' | id 7 face 1 oldF -1 task- fear 0 vx 40 vy 0 dir 1\n'
+        '[turn2] yellow_tang arc end cells=5 dur= 1.0'
+        ' | id 7 x 180 vx -40 vy 0 face 1 dir 1\n'
+    )
+    with tempfile.TemporaryDirectory(prefix='t2pc_st_') as td:
+        gp = os.path.join(td, 'good.log')
+        bp = os.path.join(td, 'bad.log')
+        open(gp, 'w', encoding='utf-8').write(good)
+        open(bp, 'w', encoding='utf-8').write(bad)
+        arcs, dbg = parse(gp)
+        fails, _, hard = judge(arcs, dbg, 80, 160, 6.0)
+        if hard or fails:
+            print('SELFTEST FAIL: clean EXIT log refused')
+            for f in fails:
+                print(' -', f)
+            return 1
+        print('ok     clean EXIT log accepted')
+
+        arcs, dbg = parse(bp)
+        fails, _, hard = judge(arcs, dbg, 80, 160, 6.0)
+        if hard or not any(f.startswith('EXIT') for f in fails):
+            print('SELFTEST FAIL: opposing-exit plant not caught')
+            for f in fails:
+                print(' -', f)
+            return 1
+        print('ok     opposing EXIT plant refused')
+    print('turn2_pacing_check --selftest PASS')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--zip', help='prebuilt zip to instrument-run instead of building from source')
@@ -373,10 +415,14 @@ def main():
                     help='do not weight the species lottery toward the turn2 species '
                          '(capture may then contain no arcs at all — the gate reports a harness error)')
     ap.add_argument('--log', help='judge an existing capture log without running the sim')
+    ap.add_argument('--selftest', action='store_true',
+                    help='offline EXIT plant (no brs-node)')
     ap.add_argument('--seconds', type=int, default=300)
     ap.add_argument('--travel', type=int, default=80, help='px of travel required after a completed turn')
     ap.add_argument('--chain-radius', type=int, default=160)
     args = ap.parse_args()
+    if args.selftest:
+        sys.exit(selftest())
     tmp = tempfile.mkdtemp(prefix='t2pc_')
     log = args.log
     hard = False
