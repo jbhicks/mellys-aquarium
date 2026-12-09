@@ -7,7 +7,7 @@ and Art Library contract in one run:
 
   1. Dev manifest, release-default hooks, catalog law, Static Analysis (`preflight.py`)
   2. Store archive manifest (Req 4.5), releaseMode flip, SceneGraph XML, size <= 3.9 MB,
-     V-47 standing headroom floor (>= 256 KiB), byte-determinism, and starter-species
+     V-47 standing headroom floor (>= 200 KiB), byte-determinism, and starter-species
      contract (`package.py --store` + `preflight.check_store`)
   3. Channel Store branding sizes & 250 KiB budget (`store_branding.py`)
   4. CDN art library bundle build + verify in temp dir (`lib_cdn_bundle.py`)
