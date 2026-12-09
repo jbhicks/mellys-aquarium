@@ -1862,3 +1862,11 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   `tools/roku_packager.py` added (install→sign→verify, runbook §5); origin/main merged into
   release line locally (2f350f4, zero conflicts; suite 94/4, 4 environmental/standalone-green);
   PUSH OF MERGE COMMIT awaits human word (non-ff push = human decision per git law).
+- Store wave 2 (2026-12-09, root cloud session on the Windows box): repo flipped
+  PUBLIC (history secret-scanned clean first: 0 real-secret hits across 1,399
+  commits — the 16 grep hits were documented variable names/placeholders). This
+  makes the submitted Privacy/Terms URLs valid for Roku review AND hosts the
+  LIB-01 CDN bundle on an orphan `cdn` branch (raw + jsdelivr, anon 200 verified).
+  GitHub Actions pipeline live: `ci.yml` (cloud gates, first run green) +
+  `release-device.yml` (dispatch-only, self-hosted runner `josh-desktop-roku`,
+  secrets resolved locally — none in GitHub).

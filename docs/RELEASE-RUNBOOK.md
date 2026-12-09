@@ -90,6 +90,17 @@ Upload the contents of `dist/cdn-lib/` to a static HTTPS host (e.g., Cloudflare
 R2 bucket or GitHub Release / GitHub Pages static path) preserving relative
 paths (`<BASE_URL>/library.json` and `<BASE_URL>/images/fish/...`).
 
+**Hosted (2026-12-09):** the bundle is served from the repo's orphan `cdn`
+branch, so `libBaseUrl()` can be set to either of:
+
+- `https://raw.githubusercontent.com/jbhicks/mellys-aquarium/cdn/`
+- `https://cdn.jsdelivr.net/gh/jbhicks/mellys-aquarium@cdn/`
+
+(`raw.` is GitHub-native; jsdelivr is a caching CDN in front of the same
+branch. Verify `<BASE_URL>/library.json` returns HTTP 200 over **HTTPS**
+anonymously before shipping a build that fetches — the repo is public, so
+no auth headers are involved.)
+
 Before signing a Store `.pkg` that fetches from the live CDN:
 1. Verify `<BASE_URL>/library.json` returns HTTP `200` over **HTTPS** (never `http://`).
 2. Set `libBaseUrl()` in `source/lib_flag.brs` to `"https://<your-cdn-base>/"`
