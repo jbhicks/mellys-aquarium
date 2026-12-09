@@ -55,7 +55,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 CORE_REQUIRED = [
-    "title", "subtitle", "major_version", "minor_version", "build_version",
+    # subtitle dropped 2026-12-09: Roku Static Analysis flags it as a
+    # deprecated manifest attribute (cert warning); Roku is the authority.
+    "title", "major_version", "minor_version", "build_version",
     "ui_resolutions",
 ]
 PATH_KEY_RE = re.compile(r"^(?:.*(?:icon|splash|image|bg|poster|tile).*)$")
