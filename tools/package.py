@@ -170,7 +170,7 @@ RELEASE_MODE_TO = "function releaseMode() as boolean\n    return true"
 
 
 def _store_release_mode_patch(data):
-    txt = data.decode("utf-8")
+    txt = data.decode("utf-8").replace("\r\n", "\n")
     if RELEASE_MODE_FROM not in txt:
         raise RuntimeError("source/release_mode.brs is missing the dev return false pin")
     return txt.replace(RELEASE_MODE_FROM, RELEASE_MODE_TO, 1).encode("utf-8")

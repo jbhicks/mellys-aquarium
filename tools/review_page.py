@@ -77,7 +77,7 @@ def resolve_token(tok):
             for url, dirrel in ROUTES:
                 root = (REPO / dirrel).resolve()
                 if rp.is_relative_to(root):
-                    return f"{url}/{rp.relative_to(root)}"
+                    return f"{url}/{rp.relative_to(root).as_posix()}"
     # Subdirectory evidence (shots/direct2d/*, pilot/archive/*): the IMG token regex
     # only captures the bare filename, and the loop above searches mount ROOTS only —
     # so every thumbnail living in a subdir silently vanished from the page (audit
@@ -90,7 +90,7 @@ def resolve_token(tok):
                 continue
             for hit in sorted(root.rglob(tok)):
                 if hit.is_file():
-                    return f"{url}/{hit.resolve().relative_to(root.resolve())}"
+                    return f"{url}/{hit.resolve().relative_to(root.resolve()).as_posix()}"
     return None
 
 
