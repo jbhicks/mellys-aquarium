@@ -13,7 +13,9 @@ prints every species whose outcome moves.
 Read-only: it patches the module constant in memory, never the file. Nothing here promotes art.
 
     .venv/bin/python tools/webgl/pilot/eye_halo_floor_check.py
+    .venv/bin/python tools/webgl/pilot/eye_halo_floor_check.py --selftest
 """
+import argparse
 import glob
 import os
 import sys
@@ -48,7 +50,104 @@ def run(ring_bg_max):
     return out
 
 
-def main():
+def _restore_probe_law():
+    probe.RING_BG_MAX = 0.00
+    probe.RING_BG_LOOSE_REF = 0.50
+    probe.RING_FILL_MIN = 1.0 - probe.RING_BG_MAX
+
+
+def selftest() -> int:
+    """Offline: pin VERIFY-50 constants; plant strict/loose flip without sheet IO."""
+    fails = 0
+
+    def chk(name, ok, detail=""):
+        nonlocal fails
+        if not ok:
+            fails += 1
+        tag = "PASS" if ok else "FAIL"
+        print("  %-48s %s%s" % (name, tag, ("  " + detail) if detail else ""))
+
+    print("eye_halo_floor_check --selftest")
+    shipped_max, retired_ref = 0.00, 0.50
+    chk("shipped_max == 0.00", probe.RING_BG_MAX == shipped_max,
+        "got %.2f" % probe.RING_BG_MAX)
+    chk("retired_ref == 0.50", probe.RING_BG_LOOSE_REF == retired_ref,
+        "got %.2f" % probe.RING_BG_LOOSE_REF)
+    chk("RING_FILL_MIN tracks shipped bound",
+        abs(probe.RING_FILL_MIN - (1.0 - shipped_max)) < 1e-9)
+
+    orig_noface = set(probe.NO_FACE)
+    fake_paths = [
+        os.path.join(FISH, "turn2_planted_flip_r.png"),
+        os.path.join(FISH, "turn2_planted_stable_r.png"),
+        os.path.join(FISH, "turn2_planted_noface_r.png"),
+    ]
+    ctx = {"base": None}
+
+    def fake_measure(_arr):
+        base = ctx["base"]
+        if base == "planted_flip":
+            verdict = "PASS" if probe.RING_BG_MAX >= retired_ref - 1e-9 else "FAIL"
+            return {
+                "verdict": verdict,
+                "disc": {"bg_in_ring": 0.33, "arc": 0.40, "pos": [1, 2]},
+                "reason": "",
+            }
+        if base == "planted_stable":
+            return {
+                "verdict": "PASS",
+                "disc": {"bg_in_ring": 0.0, "arc": 0.50, "pos": [3, 4]},
+                "reason": "",
+            }
+        return {"verdict": "?", "reason": "unplanted base %r" % base}
+
+    def planted_run(ring_bg_max):
+        probe.RING_BG_MAX = ring_bg_max
+        probe.RING_FILL_MIN = 1.0 - ring_bg_max
+        out = {}
+        for p in fake_paths:
+            stem = os.path.basename(p)[len("turn2_"):-len(".png")]
+            base = stem[:-2] if stem.endswith("_r") else stem
+            ctx["base"] = base
+            if base in probe.NO_FACE:
+                out[stem] = ("NO-FACE", None, None, None, None)
+                continue
+            m = fake_measure(object())
+            v = m.get("verdict", "?")
+            reason = m.get("reason", "")
+            d = m.get("disc") or {}
+            out[stem] = (v, d.get("bg_in_ring"), d.get("arc"), (reason or "")[:34], d.get("pos"))
+        return out
+
+    probe.NO_FACE = orig_noface | {"planted_noface"}
+    try:
+        shipped = planted_run(shipped_max)
+        retired = planted_run(retired_ref)
+        flip_stems = [s for s in shipped if shipped[s][0] != retired[s][0]]
+        chk("one planted verdict flip", flip_stems == ["planted_flip_r"], str(flip_stems))
+        chk("stable species unchanged",
+            shipped["planted_stable_r"][0] == retired["planted_stable_r"][0] == "PASS")
+        chk("NO_FACE short-circuit",
+            shipped["planted_noface_r"][0] == "NO-FACE")
+        chk("loose bound wires RING_FILL_MIN",
+            abs(probe.RING_FILL_MIN - (1.0 - retired_ref)) < 1e-9)
+    finally:
+        probe.NO_FACE = orig_noface
+        _restore_probe_law()
+
+    n_sheets = len(glob.glob(os.path.join(FISH, "turn2_*_r.png")))
+    if n_sheets == 0:
+        print("  SKIP (no images/fish/turn2_*_r.png sheets; planted controls only)")
+    else:
+        chk("law constants restored after plant",
+            probe.RING_BG_MAX == 0.00 and probe.RING_BG_LOOSE_REF == 0.50)
+
+    summary = "ALL PASS" if fails == 0 else "FAILED (%d)" % fails
+    print("eye_halo_floor_check selftest: %s" % summary)
+    return 1 if fails else 0
+
+
+def main() -> int:
     shipped_max, retired_ref = probe.RING_BG_MAX, probe.RING_BG_LOOSE_REF  # before run() patches
     shipped = run(shipped_max)         # strict whole-halo rule, shipped 2026-12-03
     retired = run(retired_ref)         # the bound the law held until then
@@ -82,4 +181,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "--selftest",
+        action="store_true",
+        help="offline law pins + planted strict/loose flip detection",
+    )
+    args = ap.parse_args()
+    sys.exit(selftest() if args.selftest else main())
