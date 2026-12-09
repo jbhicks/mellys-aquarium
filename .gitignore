@@ -64,3 +64,24 @@ tools/webgl/pilot/**/fleet_legend_*.png
 tools/webgl/pilot/garden_eel_creature_*.png
 tools/webgl/pilot/moray_creature_*.png
 tmp/
+
+# Local credentials / secret-shaped files (public-readiness; never commit)
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*_rsa
+*_ed25519
+.aws/
+credentials.json
+**/credentials.json
+roku_env.sh
+morphosource_env.sh
+*keyring*.dump
+.keyring/
+.cursor/stores/
+AgentStores/
