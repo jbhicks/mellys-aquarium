@@ -1,0 +1,17 @@
+---
+description: Dispatch grunt coding to the local OpenCode fleet via the shared harness; Grok orchestrates and verifies only.
+alwaysApply: true
+---
+
+# Local fleet (josh-desktop)
+
+You orchestrate and verify. Locals do grunt code via packets.
+
+- Harness: `C:\Users\joshu\Projects\Strata-data\fleet-orchestrator`
+- Commands: `python dispatch.py probe` · `python dispatch.py <packet.json> [--node z13|desktop|omarch|strix]`
+- Full instructions: `docs/FLEET-ORCHESTRATION.md`
+- Monitor canvas id `808937b2-1ae5-4700-9fd6-a72b9868d6f2` (user-scoped; refresh with WriteCanvas after runs)
+- Routing: heavy→z13, mid→desktop (`STRATA_API_KEY`), light→omarch, primary→strix else z13. Do not wait on busy strix.
+- Every grunt task needs a tight packet: goal, allowed_paths, do_not_touch, frozen_interfaces, acceptance, output_contract, exemplars.
+- Still honor `AGENTS.md` aquarium laws and `tools/webgl/coord/` when touching WebGL slots.
+- No secrets in packets, nodes, snapshots, or canvas.
