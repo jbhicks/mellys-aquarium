@@ -553,12 +553,16 @@ already owned by suite stage `tone-fidelity` (`CLOSED` in the fixture
 narrative). Garibaldi display rename stays `QUEUED_HUMAN_GATED` — this
 stage must not claim it done.
 
-**LIB-01 / REL-02 CDN store-delta size (remeasured 2026-12-08):** suite stage
-`lib-cdn-bundle` already proved determinism + 4 verify negatives; it now also
-pins the measured store-delta totals — **17 species / 32 files /
-`2,780,948` B (`2.65 MiB`) / `library.json` sha12 `6e2fc04e5722`** — so a
-silent CDN sheet growth or manifest drift reddens QUICK without live HTTPS
-hosting. Hardware CDN witness remains APPROVALS 34.
+**LIB-01 / REL-02 CDN store-delta size (remeasured 2026-12-08; host-hardened
+same night):** suite stage `lib-cdn-bundle` proves determinism + verify
+negatives and hard-pins the **source** store-delta sheets — **17 species /
+32 files / `2,878,088` B / source_sha12 `6106a56080ad`** (git blob bytes, no
+Pillow re-encode) — so silent CDN sheet growth reddens QUICK on every host
+without live HTTPS hosting. The Linux shipping optimize pin
+(`2,780,948` B / `library.json` sha12 `6e2fc04e5722`) stays as a soft
+canonical check: Pillow `optimize=True` is host-dependent (josh-desktop tip
+witness `2,778,997` / `3abf663f4f80`); optimize miss + source hold prints
+`[ATTENTION]` and stays green. Hardware CDN witness remains APPROVALS 34.
 
 **LIB-02 dormant path (source pin 2026-12-08):** suite stage
 `lib-dormant-contract` pins `source/lib_flag.brs` `libBaseUrl() = ""`,
