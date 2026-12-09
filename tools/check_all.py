@@ -136,6 +136,11 @@ QUICK = [
     # to ±0.28 (~±16°) cannot undo the signed cap without reddening the suite.
     # Fleet ±31° bank ART filming stays human-gated; this is the runtime clamp.
     ("bank-cap", [PY, "tools/webgl/pilot/bank_cap_check.py"], 60),
+    # Witness-list living light / caustics (BOARD stamp + 2026-11-18/19 re-verify).
+    # Pins water.js field amp/cfade/uCFExp + patchCausticField, fish-shader
+    # uCaustic 0.93+0.14c + wet PhysicalMaterial, coralMat roughness 0.92, and
+    # attests living_light_caustics_v1.txt. Live caustics_audit.js stays hand-run.
+    ("living-light", [PY, "tools/webgl/pilot/living_light_check.py"], 60),
     # REEF-03 (measured 2026-11-19): scan de-light + albedo-as-height ban.
     # Pins coral.js scanDelit=1.0, bumpScale=0, textureLod mip-4 + gain
     # 0.45..2.2, and main.js tuneScanMaterial(m) so a silent return to

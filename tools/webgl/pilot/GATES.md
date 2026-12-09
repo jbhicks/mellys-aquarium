@@ -449,6 +449,18 @@ PALETTE-POST / AB3 witnesses stand).
 Live pitch/bank witness stays hand-run; fleet ±31° bank ART filming /
 promotion remains human-gated (FISH-MOVE-02).
 
+**Living light / caustics audit (BOARD witness-list; durability stage
+2026-12-08):** sand dapple + fish `uCaustic` + wet/matte materials +
+REEF-04 shared field. Suite stage `living-light` pins
+`tools/webgl/water.js` field amp `0.085` / cfade `0.016` / `uCFExp 2.0` /
+`patchCausticField`, `tools/webgl/fish-shader.js` `0.93 + 0.14 * caustic`
+plus wet `MeshPhysicalMaterial` (roughness `0.55`, clearcoat `0.3`),
+`tools/webgl/coral.js` `coralMat` roughness `0.92`, and attests
+`pilot/fixtures/living_light_caustics_v1.txt` (2026-11-19 re-verify band
+dPct `0.2/0.8/2.3/5.5/5.0/3.7`, rock crown retention `0.93-0.96`, zero
+clipped). Live `caustics_audit.js` stays hand-run. Scenery `caustics_gate`
+(2D sheet laws) is a different instrument.
+
 **FISH-MOVE-03 cadence law (durability stage 2026-12-08):** suite stage
 `fm03-cadence` pins `source/fish_behavior.brs` `updateTailCadence` effort
 literals (dash 1.65×, fear 1.55×, glide 0.82×, rest/graze/clean 0.55×,

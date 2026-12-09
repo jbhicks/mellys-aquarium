@@ -1,0 +1,48 @@
+# living_light_caustics_v1.txt — witness-list "living light" / caustics audit pin
+#
+# Source: DECISION-LOG 2026-11-19 "caustics/specular audit RE-VERIFIED on
+# normals-fixed bytes" + BOARD living-light row (probe pilot/caustics_audit.js).
+# Prior psyche-grade re-verify 2026-11-18 (docs/AUTONOMOUS-2026-11-18.md) and
+# the original BOARD stamp (near-sand 3.8-4.1% / peak 14-16%) stand as earlier
+# boots; absolute dPct drifts with per-boot sand-window occupancy — the LAW is
+# taper shape + far-band ~0 + fish/solids carry the field, not a fixed %.
+#
+# Live browser `caustics_audit.js` stays hand-run. This fixture keeps the
+# measured witness numbers cited; suite stage `living-light` pins the SHIPPED
+# SOURCE dials that produce them (water.js field amp/cfade/uCFExp, fish-shader
+# uCaustic 0.93+0.14c, wet/matte materials).
+#
+# Probe: tools/webgl/pilot/caustics_audit.js → window.__causticsAudit()
+
+=== living-light / caustics audit (shipped tip, 2026-11-19 re-verify) ===
+probe: caustics_audit.js
+laws: sand-dapple / fish-dapple / wet-not-clipped / field-on-solids
+
+--- Law 1: sand dapple moves; cfade taper intact ---
+band dPct far->near: 0.2 / 0.8 / 2.3 / 5.5 / 5.0 / 3.7
+peakPct: 16-20
+far bands ~0; near sand alive (taper shape holds across boots)
+cfade: exp(-length(vWpos - cameraPosition) * 0.016)
+field amp: caustics * 0.085 * cfade * uField
+uCFExp production: 2.0  (witness A/B uses 0)
+
+--- Law 2: fish carry the dapple (uCaustic) ---
+shader: diffuseColor.rgb *= 0.93 + 0.14 * caustic
+anthias window dPct: 3.4
+emissive bodies dPct: 0.1-0.3 (lawful-small)
+clipped pixels: 0
+
+--- Law 3: wet fish, matte coral, not clipped ---
+fish materials: clearcoat 0.3 / roughness 0.55 / metalness 0.0
+coral kit: roughness 0.92
+clipped pixels: 0 (every window, including close-up flanks)
+
+--- Law 4: solids carry the shared field (REEF-04) ---
+orientation: pow(max(vWn.y, 0.0), uCFExp)
+rock crown retention: 0.93-0.96
+rock flank retention: 0.54-0.79
+field contribution on tops: 0.5-2.7%
+coral tops fieldPct: 0.1-0.2 (matte)
+clipped pixels: 0
+
+VERDICT: AUDIT PASSES on production bytes (evidence-only; no look change).
