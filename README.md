@@ -133,7 +133,7 @@ implementation stories in [`docs/stories/README.md`](docs/stories/README.md).
 | **M2 — Coherent 3D Reef & Water** | Composed reef, raked sand, shafts, evolving caustics, shadows, bubbles, snow | **~90% Done** | Lift 3 dark overhang shadow patches (`VERIFY-16` / `REEF-06e`) & coral polish |
 | **M3 — Depth, Foliage & Creatures** | Multi-tier depth, foliage surge, garden-eel colony (code complete, parked) | **~42% Done** | Optional `FISH-MOVE-04` continuous `(x,y,z)` depth, `REEF-08` plant audit, eel flag flip |
 | **M4 — Scalable Art Library** | Checksummed manifest (`LIB-01`) + resumable `cachefs:/` downloader (`LIB-02`) | **~76% Done** | Hardware `GetToFile` witness (`S3b-dev`) + live `cachefs:/` art swap (`S4`) |
-| **M5 — Sustained Product Quality** | Modular BrightScript, 29-stage `check_all`, deterministic zip, RAM diet | **~96% Done** | Commit & deploy staged `v0.25.45` (`F12` + `V-36` zero-eviction RAM profile) |
+| **M5 — Sustained Product Quality** | Modular BrightScript, tip `check_all` (~85 named QUICK+FULL stages), deterministic zip, RAM diet | **~96% Done** | Commit & deploy staged `v0.25.45` (`F12` + `V-36` zero-eviction RAM profile) |
 | **M6 — Roku Store & v1.0 Release** | Repo cleanup, `<= 4 MB` Store starter `.pkg`, `RunScreenSaverSettings`, Static Analysis, `genkey` signing | **Scoped (`REL-01..07`)** | Execute [`docs/stories/release-readiness.md`](docs/stories/release-readiness.md) |
 
 ### What Needs to Happen to Release on Roku (`M6`)
