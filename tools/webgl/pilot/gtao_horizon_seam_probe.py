@@ -43,11 +43,6 @@ import os
 import shutil
 import sys
 
-try:
-    from playwright.sync_api import sync_playwright
-except ImportError:
-    sys.exit("this probe needs playwright: run it with system python3, not .venv/bin/python")
-
 URL = os.environ.get("AQUARIUM_STUDIO", "http://192.168.1.49:8091/tools/webgl/index.html")
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"]
@@ -563,6 +558,11 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit("this probe needs playwright: run it with system python3, not .venv/bin/python")
 
     lines = []
     scratch = None

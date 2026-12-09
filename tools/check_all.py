@@ -104,6 +104,12 @@ QUICK = [
     # Pins depthWrite===false sheet exclusion + distance-fog AO patch, and attests the
     # measured v2 / shipped-wired fixtures (live browser probe stays hand-run).
     ("gtao-wire", [PY, "tools/webgl/pilot/gtao_wire_check.py"], 60),
+    # GTAO horizon seam analysis plants (offline). Live --record stays system-python + :8091.
+    ("gtao-horizon-seam-selftest",
+     [PY, "tools/webgl/pilot/gtao_horizon_seam_probe.py", "--selftest"], 60),
+    # Rest-step H1 mechanism plants (offline). Live arrival sampling stays system-python + :8091.
+    ("rest-step-mechanism-selftest",
+     [PY, "tools/webgl/pilot/rest_step_mechanism_probe.py", "--selftest"], 60),
     # V-68 (SIGNED option A): far reef sheet widened 120 -> 140 so its side edge leaves
     # the frame. Pins water.js bg_reef width=140 (120 is the silent edge-in-frame
     # regression) and attests the measured width-tolerance + camera-sweep fixtures
