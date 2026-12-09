@@ -344,6 +344,18 @@ QUICK = [
     # VERIFY-53 pale-spot shape controls (report-only). Offline plants only — no art / no live pale-route wire.
     ("eye-pale-spot-selftest",
      [PY, "tools/webgl/pilot/eye_pale_spot_check.py", "--selftest"], 60),
+    # Pale-eye instrument limit plants (report-only). Not pale-route / not ART-10 live.
+    ("eye-pale-bake-loss-selftest",
+     [PY, "tools/webgl/pilot/eye_pale_bake_loss.py", "--selftest"], 60),
+    ("eye-pale-law-reach-selftest",
+     [PY, "tools/webgl/pilot/eye_pale_law_reach.py", "--selftest"], 60),
+    ("eye-pale-anchor-picker-selftest",
+     [PY, "tools/webgl/pilot/eye_pale_anchor_picker.py", "--selftest"], 60),
+    # Periocular ring source-trace + anatomy classifier plants (report-only). Not V-61 paint.
+    ("eye-ring-source-trace-selftest",
+     [PY, "tools/webgl/pilot/eye_ring_source_trace.py", "--selftest"], 120),
+    ("eye-ring-anatomy-selftest",
+     [PY, "tools/webgl/pilot/eye_ring_anatomy.py", "--selftest"], 60),
     # SIGNOFF panel layout teeth (overprint / collision / silent font fallback). Offline plants only.
     ("evidence-panel-selftest",
      [PY, "tools/webgl/pilot/evidence_panel.py", "--selftest"], 60),
