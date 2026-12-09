@@ -40,6 +40,9 @@ QUICK = [
     ("turn-tools", [PY, "tools/fish-photo/test_turn.py"], 300),
     # control for the cutout-fidelity VOID law: runs when a direct-2D candidate is installed, SKIPs otherwise
     ("photo-cutout", [PY, "tools/webgl/pilot/photo_cutout_control.py"], 300),
+    # REEF-05: offline composed/collage/blob controls first; live shipped-scene judge follows.
+    ("reef-density-selftest",
+     [PY, "tools/fish-render/scenery/reef_density_probe.py", "--selftest"], 120),
     # REEF-05 per-band density law: silhouette coverage/gap vs the recorded baseline,
     # and zero repeated silhouettes per band. Judges the shipped scene (probe sets REEF_LOBE=0).
     ("reef-density", [PY, "tools/fish-render/scenery/reef_density_probe.py"], 300),
@@ -58,13 +61,10 @@ QUICK = [
     # law A, moorish law H/I) must not redden the suite; run the gate without
     # --report for the blocking verdict (pilot/GATES.md context).
     ("snout-profile", [PY, "tools/webgl/pilot/snout_profile_gate.py", "--report"], 300),
-    # Report-only (can never redden the suite): which reef objects rasterise to stipple
-    # because too much geometry lands in too few pixels. --suite guarantees exit 0 even
-    # when the studio server on :8091 is down, playwright is missing, or the browser
-    # cannot launch. Use PY (sys.executable), never a bare `python3`: on Windows the
-    # Microsoft Store alias fails with "Python was not found" and REDs the stage before
-    # --suite can soft-exit (measured josh-desktop 2026-12-08). Live census still needs
-    # playwright when present; --suite keeps the stage green when it is not.
+    # Report-only live census (--suite soft-exits without playwright/:8091). --selftest
+    # first closes the SUITE BLIND SPOT (label printer + family-only refusal).
+    ("reef-screen-density-selftest",
+     [PY, "tools/webgl/pilot/reef_screen_density.py", "--selftest"], 60),
     ("reef-screen-density", [PY, "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
     # REEF-09 / V-72: crossed fan cutout must be tracked (not /tmp/), sha256-pinned to the
     # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
