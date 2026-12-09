@@ -13,15 +13,18 @@ missing file silently fell back to the 72k-face scan. This stage refuses:
 Usage:
   python tools/webgl/pilot/fan_card_asset_check.py
   python tools/webgl/pilot/fan_card_asset_check.py --json
+  python tools/webgl/pilot/fan_card_asset_check.py --selftest
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
 import re
 import struct
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -104,32 +107,32 @@ def cutout_xz(main_src: str) -> set[tuple[float, float]]:
     return out
 
 
-def main() -> int:
-    want_json = "--json" in sys.argv
-    src = open(MAIN, encoding="utf-8").read()
-    url = read_url(src)
+def evaluate(main_src: str, root: str = ROOT) -> dict:
+    """Grade one main.js string against the V-72 fan cutout contract."""
+    url = read_url(main_src)
     report: dict = {"url": url, "ok": True, "errors": []}
 
     if url.startswith("/tmp/") or "/tmp/" in url:
         report["ok"] = False
-        report["errors"].append("FAN_FAR_CARD_URL must not live under /tmp/ (got %r)" % url)
+        report["errors"].append(
+            "FAN_FAR_CARD_URL must not live under /tmp/ (got %r)" % url
+        )
     if not url.startswith("/tools/webgl/"):
         report["ok"] = False
-        report["errors"].append("FAN_FAR_CARD_URL must be under /tools/webgl/ (got %r)" % url)
+        report["errors"].append(
+            "FAN_FAR_CARD_URL must be under /tools/webgl/ (got %r)" % url
+        )
 
     rel = url.lstrip("/")
-    path = os.path.join(ROOT, rel)
+    path = os.path.join(root, rel)
     report["path"] = path
     if not os.path.isfile(path):
         report["ok"] = False
         report["errors"].append("missing tracked cutout GLB: %s" % rel)
-        if want_json:
-            print(json.dumps(report, indent=2))
-        else:
-            print("fan-card-asset FAIL")
-            for e in report["errors"]:
-                print(" -", e)
-        return 1
+        report["sha256"] = None
+        report["contract"] = {}
+        report["cutout_xz"] = sorted(cutout_xz(main_src)) if "fan_med" in main_src else []
+        return report
 
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     report["sha256"] = digest
@@ -160,13 +163,17 @@ def main() -> int:
     alphas = contract.get("alphaMode") or []
     if alphas and any(a != "BLEND" for a in alphas):
         report["ok"] = False
-        report["errors"].append("expected all materials alphaMode=BLEND, got %r" % alphas)
+        report["errors"].append(
+            "expected all materials alphaMode=BLEND, got %r" % alphas
+        )
     sides = contract.get("doubleSided") or []
     if sides and any(s is not True for s in sides):
         report["ok"] = False
-        report["errors"].append("expected all materials doubleSided=true, got %r" % sides)
+        report["errors"].append(
+            "expected all materials doubleSided=true, got %r" % sides
+        )
 
-    found = cutout_xz(src)
+    found = cutout_xz(main_src)
     report["cutout_xz"] = sorted(found)
     missing = sorted(REQUIRED_CUTOUT_XZ - found)
     if missing:
@@ -176,21 +183,95 @@ def main() -> int:
     if NEAR_KEEP_XZ in found:
         report["ok"] = False
         report["errors"].append(
-            "near keep %s must remain a full scan (cutout:true found)" % (NEAR_KEEP_XZ,)
+            "near keep %s must remain a full scan (cutout:true found)"
+            % (NEAR_KEEP_XZ,)
         )
+    return report
 
+
+def emit(report: dict, want_json: bool) -> int:
+    digest = report.get("sha256")
+    contract = report.get("contract") or {}
     if want_json:
         print(json.dumps(report, indent=2))
     else:
         print("fan-card-asset:", "PASS" if report["ok"] else "FAIL")
-        print("  url=%s" % url)
-        print("  sha256=%s" % digest)
+        print("  url=%s" % report.get("url"))
+        if digest:
+            print("  sha256=%s" % digest)
         if contract:
-            print("  tris=%s meshes=%s" % (contract.get("tris"), contract.get("meshes")))
-        print("  cutout_xz=%s" % sorted(found))
-        for e in report["errors"]:
+            print(
+                "  tris=%s meshes=%s"
+                % (contract.get("tris"), contract.get("meshes"))
+            )
+        print("  cutout_xz=%s" % report.get("cutout_xz"))
+        for e in report.get("errors") or []:
             print(" -", e)
     return 0 if report["ok"] else 1
+
+
+def selftest() -> int:
+    """Real tip PASS; /tmp URL and missing cutout places must FAIL."""
+    src = open(MAIN, encoding="utf-8").read()
+    live = evaluate(src)
+    if not live["ok"]:
+        print("SELFTEST FAIL: real tip does not PASS")
+        for e in live["errors"]:
+            print(" -", e)
+        return 1
+    print("ok     live tip pin")
+
+    bad_tmp = URL_RE.sub(
+        "const FAN_FAR_CARD_URL = '/tmp/v66/fan_far_card.glb';",
+        src,
+        count=1,
+    )
+    r_tmp = evaluate(bad_tmp)
+    if r_tmp["ok"]:
+        print("SELFTEST FAIL: /tmp URL accepted")
+        return 1
+    print("ok     refuse /tmp FAN_FAR_CARD_URL")
+
+    # Drop one required mid place cutout:true → missing places must fail.
+    drop_x, drop_z = 24.0, -2.0
+    needle = "{ x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: true }"
+    repl = "{ x: 24.0, z: -2.0, yaw: 1.5, sc: 0.8, cutout: false }"
+    if needle not in src:
+        print("SELFTEST FAIL: could not find plant needle for place %s" % ((drop_x, drop_z),))
+        return 1
+    bad_cut = src.replace(needle, repl, 1)
+    r_cut = evaluate(bad_cut)
+    if r_cut["ok"]:
+        print("SELFTEST FAIL: missing cutout place accepted")
+        return 1
+    print("ok     refuse missing cutout place %s" % ((drop_x, drop_z),))
+    # Wrong sha: point URL at a tiny non-pin file under a temp root mirror.
+    with tempfile.TemporaryDirectory() as td:
+        rel = "tools/webgl/assets/cutouts/fan_far_card.glb"
+        fake_path = os.path.join(td, rel.replace("/", os.sep))
+        os.makedirs(os.path.dirname(fake_path), exist_ok=True)
+        with open(fake_path, "wb") as f:
+            f.write(b"not-a-glb")
+        # Keep URL shape valid under /tools/webgl/ so /tmp rule does not mask sha.
+        r_sha = evaluate(src, root=td)
+        if r_sha["ok"]:
+            print("SELFTEST FAIL: wrong sha / bad GLB accepted")
+            return 1
+        print("ok     refuse sha/GLB mismatch")
+
+    print("fan_card_asset_check --selftest PASS")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    src = open(MAIN, encoding="utf-8").read()
+    return emit(evaluate(src), args.json)
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ QUICK = [
     ("reef-screen-density", [PY, "tools/webgl/pilot/reef_screen_density.py", "--suite"], 300),
     # REEF-09 / V-72: crossed fan cutout must be tracked (not /tmp/), sha256-pinned to the
     # measured V-66 rebuild, and the six mid+far places must stay cutout:true (near [3,26] scan).
-    ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py"], 60),
+    ("fan-card-asset", [PY, "tools/webgl/pilot/fan_card_asset_check.py", "--selftest"], 60),
     ("reef09-mid-fan", [PY, "tools/webgl/pilot/reef09_mid_fan_check.py", "--selftest"], 60),
     # REEF-09 / V-72=E close-out: post mid+far wiring density census (josh-desktop
     # measured tip cd128d7). Pins mid 3×8 + far 3×8 cutout tris and near [3,26]
@@ -77,13 +77,14 @@ QUICK = [
     # FISH-ART-10 / V-75: regime-honest art-lane ledger for the 3 in-domain species.
     # Pins TURN2 head-on ratios (not the withdrawn MISCUT v64 fact-4 numbers) and
     # keeps MISCUT bannered as instrument artifact. Live eye_regime_pair suite
-    # wiring + paint/promotion stay human-gated.
+    # wiring + paint/promotion stay human-gated. --selftest covers fixture + forged.
     ("fish-art10-regime-ledger",
-     [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py"], 60),
-    # FISH-ART-03: hole/dust/clipping census close-out. Pins sheet_holes 24/0 /
-    # 48/48 clean + clip_rim fringe/interior none, and re-runs both probes live
-    # so a silent dust/clip regression reddens QUICK without --full fish_gate.
+     [PY, "tools/webgl/pilot/fish_art10_regime_ledger_check.py", "--selftest"], 60),
+    # FISH-ART-03: hole/dust/clipping census close-out. Fixture forged-refusal first;
+    # live sheet_holes/clip_rim re-run still reddens QUICK without --full fish_gate.
     # No fleet art rewrite; render_holes SILs + simulator-composite stay hand-run.
+    ("fish-art03-holes-selftest",
+     [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py", "--selftest"], 60),
     ("fish-art03-holes-census",
      [PY, "tools/webgl/pilot/fish_art03_holes_census_check.py"], 120),
     # FLEET-01 Hawaii palette census tip attestation (method v2, 24 species, frame 6).
