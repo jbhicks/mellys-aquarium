@@ -3,9 +3,11 @@
 # Parent fleet record: pilot/fixtures/eye_regime_pair_v1.txt
 # Law bar: RING_HEAD_MIN=1.35 on the gate's TURN2 head-on cell (5-way split, cell 4).
 # MISCUT = 5-way splitter wrongly applied to 12-cell swim sheets (v64 fact 4 artifact).
-# Paint / promotion / suite-wiring of the live eye_regime_pair runner stay human words.
+# Paint / promotion stay human words. Live QUICK wire authorized Joshua lock 1a
+# 2026-12-09 America/Phoenix (stage fish-art10-regime-live).
 # Remeasured 2026-12-08 on tip b70f048: garibaldi + mandarin TURN2/MISCUT match parent;
-# stripebelly TURN2 matched before MISCUT OOM on this VM — parent MISCUT pins stand.
+# stripebelly TURN2 matched before MISCUT OOM on constrained hosts — parent MISCUT pins
+# stand; desktop attestation: eye_regime_pair.py stripebelly_puffer.
 
 MEASURED_PROBE_RUN=yes
 INSTRUMENT=eye_regime_pair.py

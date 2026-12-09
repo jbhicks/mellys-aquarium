@@ -496,14 +496,19 @@ far 3×8=24 tris cutouts, near `[3,26]` sole remaining `FanCoralSkin` at
 44998 tris, `FAN_CARDS=6`, page-load cert CLEAN. Live density re-probe stays
 hand-run; near keep stays scan by contract.
 
-**FISH-ART-10 / V-75 regime ledger (measured 2026-12-08):** the three true
+**FISH-ART-10 / V-75 regime ledger (measured 2026-12-08; live QUICK wire
+authorized Joshua lock 1a 2026-12-09 America/Phoenix):** the three true
 in-domain art-lane species (`garibaldi_damselfish`, `mandarin_fish`,
 `stripebelly_puffer`) are pinned by suite stage `fish-art10-regime-ledger`
 to `pilot/fixtures/fish_art10_regime_ledger_v1.txt` — TURN2 head-on ratios
 `1.334` / `1.317` / `1.159` against bar `1.35`, with MISCUT native radii
 (`13.17` / `4.67` / `4.33`) bannered `REPRODUCES=YES` as the withdrawn v64
-fact-4 instrument. Live `eye_regime_pair.py` re-run stays hand-run; suite
-wiring of that runner, paint, and promotion remain human-gated.
+fact-4 instrument. QUICK stage `fish-art10-regime-live` re-measures TURN2
+for all three plus MISCUT for garibaldi/mandarin via the same
+`eye_readability_probe` path `eye_regime_pair.py` uses; stripebelly MISCUT
+stays fixture-pinned on constrained hosts (`MemoryError`) with desktop
+attestation `eye_regime_pair.py stripebelly_puffer`. Paint and promotion
+remain human-gated.
 
 **REEF-03 scan de-light / no albedo-as-height (measured 2026-11-19;
 durability stage 2026-12-08):** `tuneScanMaterial` in `tools/webgl/coral.js`

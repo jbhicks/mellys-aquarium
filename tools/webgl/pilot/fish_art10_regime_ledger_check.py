@@ -6,23 +6,32 @@ species (garibaldi_damselfish, mandarin_fish, stripebelly_puffer) measured under
 eye_regime_pair's TURN2 / MISCUT regimes. Invented ratios are not accepted.
 MISCUT must stay bannered as the v64 fact-4 instrument artifact (REPRODUCES=YES).
 
-Does NOT run eye_regime_pair live (suite wiring of that runner is a human word).
+Default also re-runs eye_regime_pair's TURN2 path live against shipped sheets for
+all three art-lane species, plus MISCUT for garibaldi + mandarin, so a silent
+sheet drift reddens QUICK (Joshua lock 1a, authorized 2026-12-09 America/Phoenix).
+stripebelly MISCUT stays fixture-pinned: the 5-way mis-cut of its swim sheet
+MemoryErrors on constrained hosts; desktop attestation is
+`.venv/bin/python tools/webgl/pilot/eye_regime_pair.py stripebelly_puffer`.
 Does NOT paint or promote art.
 
 Usage:
   python tools/webgl/pilot/fish_art10_regime_ledger_check.py
   python tools/webgl/pilot/fish_art10_regime_ledger_check.py --fixture PATH
+  python tools/webgl/pilot/fish_art10_regime_ledger_check.py --fixture-only
   python tools/webgl/pilot/fish_art10_regime_ledger_check.py --selftest
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+FISH = os.path.join(ROOT, "images", "fish")
 DEFAULT = os.path.join(HERE, "fixtures", "fish_art10_regime_ledger_v1.txt")
 
 # Measured 2026-12-08 via eye_regime_pair (parent eye_regime_pair_v1.txt; tip b70f048
@@ -63,6 +72,21 @@ PIN = {
     "PUFFER_MISCUT_RATIO": "0.931",
     "PUFFER_MISCUT_NATIVE": "4.33",
     "PUFFER_MISCUT_REPRODUCES": "YES",
+}
+
+ART_LANE = [
+    ("garibaldi_damselfish", "GARIBALDI"),
+    ("mandarin_fish", "MANDARIN"),
+    ("stripebelly_puffer", "PUFFER"),
+]
+# MISCUT live is required only where the instrument finishes on constrained hosts.
+# stripebelly MISCUT MemoryErrors (fixture + desktop attestation cover it).
+MISCUT_LIVE = ("garibaldi_damselfish", "mandarin_fish")
+
+V64_FACT4 = {
+    "garibaldi_damselfish": (89.0, 0.95, 13.2),
+    "mandarin_fish": (91.1, 0.85, 4.7),
+    "stripebelly_puffer": (109.7, 0.93, 4.3),
 }
 
 
@@ -134,6 +158,167 @@ def check_fixture(path: str) -> int:
     return 0
 
 
+def _load_mod(name: str, path: str):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError("cannot load %s from %s" % (name, path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_probe():
+    """Load eye_readability_probe; missing PIL/scipy fails closed (not a soft skip)."""
+    try:
+        return _load_mod("erp_art10", os.path.join(HERE, "eye_readability_probe.py"))
+    except ModuleNotFoundError as e:
+        raise RuntimeError(
+            "LIVE REFUSED: eye_regime_pair deps missing (%s). "
+            "Install project venv with Pillow+scipy, or run with --fixture-only."
+            % e.name
+        ) from e
+
+
+def _fields(m: dict) -> dict:
+    d = m.get("disc") or {}
+    return {
+        "verdict": m.get("verdict"),
+        "head": m.get("head_mean_luma"),
+        "ring": d.get("ring_luma"),
+        "ratio": d.get("ring_over_head"),
+        "r": d.get("r"),
+    }
+
+
+def _num_close(got, want: str, places: int) -> bool:
+    try:
+        return round(float(got), places) == round(float(want), places)
+    except (TypeError, ValueError):
+        return False
+
+
+def _native(probe, r) -> float | None:
+    if not isinstance(r, (int, float)):
+        return None
+    return round(float(r) / float(probe.UP), 2)
+
+
+def check_live() -> int:
+    """Re-measure art-lane TURN2 (+ MISCUT where host-safe) against PIN."""
+    try:
+        probe = _load_probe()
+    except RuntimeError as e:
+        print(str(e))
+        return 1
+
+    bad: list[str] = []
+    for stem, prefix in ART_LANE:
+        t2 = os.path.join(FISH, "turn2_%s_r.png" % stem)
+        if not os.path.isfile(t2):
+            bad.append("MISSING TURN2 sheet %s" % t2)
+            continue
+        try:
+            f = _fields(probe.measure_cell(probe.load_cell(t2)))
+        except Exception as e:  # noqa: BLE001 — fail closed with the instrument error
+            bad.append("%s TURN2 measure failed: %s" % (stem, e))
+            continue
+        native = _native(probe, f["r"])
+        print(
+            "LIVE TURN2 %s: verdict=%s head=%s ring=%s ratio=%s native=%s"
+            % (stem, f["verdict"], f["head"], f["ring"], f["ratio"], native)
+        )
+        want_v = PIN["%s_TURN2_VERDICT" % prefix]
+        if f["verdict"] != want_v:
+            bad.append("%s TURN2 verdict %r != pin %r" % (stem, f["verdict"], want_v))
+        if not _num_close(f["head"], PIN["%s_TURN2_HEAD" % prefix], 1):
+            bad.append(
+                "%s TURN2 head %r != pin %s"
+                % (stem, f["head"], PIN["%s_TURN2_HEAD" % prefix])
+            )
+        if not _num_close(f["ring"], PIN["%s_TURN2_RING" % prefix], 1):
+            bad.append(
+                "%s TURN2 ring %r != pin %s"
+                % (stem, f["ring"], PIN["%s_TURN2_RING" % prefix])
+            )
+        if not _num_close(f["ratio"], PIN["%s_TURN2_RATIO" % prefix], 3):
+            bad.append(
+                "%s TURN2 ratio %r != pin %s"
+                % (stem, f["ratio"], PIN["%s_TURN2_RATIO" % prefix])
+            )
+        if native is None or not _num_close(
+            native, PIN["%s_TURN2_NATIVE" % prefix], 2
+        ):
+            bad.append(
+                "%s TURN2 native %r != pin %s"
+                % (stem, native, PIN["%s_TURN2_NATIVE" % prefix])
+            )
+
+    for stem in MISCUT_LIVE:
+        prefix = dict(ART_LANE)[stem]
+        sw = os.path.join(FISH, "%s_r.png" % stem)
+        if not os.path.isfile(sw):
+            bad.append("MISSING SWIM sheet %s" % sw)
+            continue
+        try:
+            f = _fields(probe.measure_cell(probe.load_cell(sw)))
+        except MemoryError:
+            bad.append(
+                "%s MISCUT MemoryError — host cannot attest; "
+                "rerun on desktop or free RAM" % stem
+            )
+            continue
+        except Exception as e:  # noqa: BLE001
+            bad.append("%s MISCUT measure failed: %s" % (stem, e))
+            continue
+        native = _native(probe, f["r"])
+        quoted_head, _quoted_ratio, quoted_r = V64_FACT4[stem]
+        hit = (
+            f["head"] == quoted_head
+            and native is not None
+            and abs(native - quoted_r) < 0.15
+        )
+        print(
+            "LIVE MISCUT %s: head=%s ratio=%s native=%s REPRODUCES=%s"
+            % (stem, f["head"], f["ratio"], native, "YES" if hit else "NO")
+        )
+        if not _num_close(f["head"], PIN["%s_MISCUT_HEAD" % prefix], 1):
+            bad.append(
+                "%s MISCUT head %r != pin %s"
+                % (stem, f["head"], PIN["%s_MISCUT_HEAD" % prefix])
+            )
+        if not _num_close(f["ratio"], PIN["%s_MISCUT_RATIO" % prefix], 3):
+            bad.append(
+                "%s MISCUT ratio %r != pin %s"
+                % (stem, f["ratio"], PIN["%s_MISCUT_RATIO" % prefix])
+            )
+        if native is None or not _num_close(
+            native, PIN["%s_MISCUT_NATIVE" % prefix], 2
+        ):
+            bad.append(
+                "%s MISCUT native %r != pin %s"
+                % (stem, native, PIN["%s_MISCUT_NATIVE" % prefix])
+            )
+        if not hit or PIN["%s_MISCUT_REPRODUCES" % prefix] != "YES":
+            bad.append("%s MISCUT must REPRODUCE v64 fact 4 (got hit=%s)" % (stem, hit))
+
+    print(
+        "LIVE POLICY: stripebelly_puffer MISCUT stays fixture-pinned "
+        "(MemoryError on constrained hosts); desktop attestation: "
+        "eye_regime_pair.py stripebelly_puffer"
+    )
+
+    if bad:
+        print("LIVE REFUSED:")
+        for b in bad:
+            print(" -", b)
+        return 1
+
+    print(
+        "OK: live eye_regime_pair TURN2 x3 + MISCUT garibaldi/mandarin match ledger pins"
+    )
+    return 0
+
+
 def _write_tmp(text: str) -> str:
     fd, path = tempfile.mkstemp(prefix="art10_ledger_", suffix=".txt")
     os.close(fd)
@@ -143,14 +328,14 @@ def _write_tmp(text: str) -> str:
 
 
 def selftest() -> int:
-    """Planted controls: live PASS; forged ratio FAIL; dropped MISCUT FAIL."""
+    """Planted controls: fixture PASS; forged ratio FAIL; dropped MISCUT FAIL."""
     with open(DEFAULT, encoding="utf-8") as f:
         live = f.read()
 
     cases = []
-    # 1) live fixture must PASS
+    # 1) live fixture must PASS (fixture-only; live sheet path is the sibling stage)
     rc = check_fixture(DEFAULT)
-    cases.append(("live_pass", rc == 0))
+    cases.append(("fixture_pass", rc == 0))
 
     # 2) forged garibaldi ratio (re-quotes withdrawn 0.95 miscut as TURN2) must FAIL
     forged = re.sub(
@@ -194,11 +379,21 @@ def selftest() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", default=DEFAULT)
+    ap.add_argument(
+        "--fixture-only",
+        action="store_true",
+        help="skip live eye_regime_pair re-measure (fixture pin fields only)",
+    )
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
-    return check_fixture(args.fixture)
+    rc = check_fixture(args.fixture)
+    if rc != 0:
+        return rc
+    if args.fixture_only:
+        return 0
+    return check_live()
 
 
 if __name__ == "__main__":
