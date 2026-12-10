@@ -988,9 +988,13 @@ what each box would still cost is governed by the V-75/V-76 cards until the huma
       already-dark face → LOCAL eye-ring repaint only — the ring is measured in the photo, so
       the repaint restores a feature rather than inventing brightness (TANG-01 case law bans
       global brighten).
-- [ ] moorish_idol — 3D (`moorish_idol_v3.glb`), UV mapping: the v2/v3 flat side-projection UV
+- [x] moorish_idol — 3D (`moorish_idol_v3.glb`), UV mapping: the v2/v3 flat side-projection UV
       fuses the eye ring (queen-minted law, DECISION-LOG ~L5902) → frontal UV re-anchor per
       the `tools/fish-3d/queen_frontal_reanchor.py` / `queen_frontal_strip.py` playbook.
+      **BOTH ROUTES EXECUTED + MEASURED DEAD 2026-12-10 (re-anchor k~0 - no asymmetry, centroids
+      0.0002; split CORRIDOR_NONE - atlas 91.6% occupied, `tmp/v77/corridor_e2.log`); attestations
+      clean, GLB untouched. Gate-PASSES as law-gap; remaining routes: FAIL-STOPped t04 rebuild or
+      accept the law-gap - a taste word.**
 - [ ] raccoon_butterfly — 3D loft but LEGACY/unattested (`tools/fish-3d/fish_manifest.json`
       current_ids=[], last touched 65bf12d, pre-tang-face arc) → re-film from the current
       loft through the six-stage gate, then eye-check.
