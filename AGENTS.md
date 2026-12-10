@@ -173,7 +173,11 @@ The revndk arc stays closed (clean-room only).
   it is 23.3% depth over 2.62% of the frame, see `pilot/shadow_depth_audit.py`).
   Screenshots for the human via `grab()` → shot server. **Verdict frames always
   reach the human as a clickable link on the review hub**
-  (`http://<host>:8094/`, runbook §6) — never a bare path. Two region-level traps,
+  (`http://<host>:8094/`, runbook §6) — never a bare path. Served URLs handed to the
+  human carry the LAN IP (`http://192.168.1.49:8094/…`), never `127.0.0.1` or
+  `localhost` — loopback links only work from the duty box, and the human clicks
+  from other devices (human word 2026-12-09; the hub binds `0.0.0.0:8094`, verified
+  HTTP 200 on the LAN route the same round). Two region-level traps,
   both hit 2026-12-06: a **top-N list cannot clear a region** (the line audit
   prints its ~10 longest candidates, and that list was about to be reported as
   "no lines in the ceiling" — use `--full --band-clear ROWS`), and a probe that
@@ -574,6 +578,16 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   and ~85 tok/s measured 2026-12-07, text-only — fine for forensics/bake-driver
   lanes whose return is numbers and file paths, since the visual verdict rides the
   orchestrator anyway — MEASURED 2026-12-07: two file-only lanes ran end-to-end (detached digest-6 watcher launch + router-log forensics), clean tool calls, honest hard-stops); **OUTAGE 2026-12-07 22:11 (http_code=000 at 5 s while the host pinged) ENDED 23:06** — human restarted the .221 server; `:8081/v1/models` now answers http_code=401 "missing or wrong API key" in 1 ms, i.e. the server is live and demanding auth (OpenCode supplies the key; a raw curl gets 401, which is the healthy signal for an auth'd endpoint). josh-desktop lanes are dispatch-usable again; `lappy`/`omarchlappy` 8k MiMo — unfit for any agent loop.
+  SUPERSEDED 2026-12-09 (human word): josh-desktop switched serving stacks Strata -> **Gizlang NV4**
+  (`giz` on the same :8081, auth now OPEN per the fleet-orchestrator nodes.json `auth: null`; tray rewritten;
+  flags --context 8192 --slots 2 --kv 4 --rows 512 --reserve 0 for the 12 GB 4070 Ti). Model id
+  `gizai/Qwen4-35B-A3B-Gizlang-NV4` — ATTESTED 2026-12-09: /v1/models serves exactly this id (ctx 8192),
+  chat smoke answered "OK" in 0.30 s with the bearer key, `opencode models` lists it, and the fleet
+  poller authenticates via GIZ_API_KEY (sidecar + env).
+  CONSEQUENCE (measured law): at 8k serving context the slot is **unfit for agent-loop lanes** (the
+  8k-context law) and hosts one-shot micro-probes only until a larger --context is measured against the
+  12 GB headroom. The retired `qwen4-35b-a3b-compact` row (131k ctx) is history, not a fallback.
+  z13/Lemonade untouched per the same word.
   Annotated 2026-12-09: the census's root column is REGIME-dependent (hierarchy-law
   annotation same date). The 2026-12-07 census above recorded the local-root
   regime; measured 2026-12-09 under a cloud root (`kimi-for-coding` K2.8 Preview),
@@ -598,6 +612,25 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   when the backlog momentarily runs dry the witness pass (`/goal` law: a named
   human word ends a LANE, never the round) is the standing filler, so IDLE
   appears only when every lane class is genuinely gated.
+- **Dispatch-time liveness probe law (human word 2026-12-09):** a slot is never
+  presumed alive from history. EVERY dispatch opens with an endpoint probe in
+  the endpoint's own language — auth'd endpoint: a fast 401/403 or 200 is alive,
+  timeout/000 is down (Lemonade: `/api/v1/health`; strata/llama-serving:
+  `/v1/models` with the key). Measured failure: josh-desktop ran three suite
+  witnesses, then went dark; a lane dispatched on that stale confidence was
+  reported as filling the slot while the endpoint was dead — the human caught
+  it, and an earlier "lost" scout was the same signature. Occupancy reports
+  must distinguish DISPATCHED (unconfirmed) from LIVE (first liveness evidence:
+  an endpoint probe, a tool call in the DB, or an inference observation), and a
+  lane found dispatched to a dead slot gets re-probed + re-dispatched with the
+  stale report corrected in the same round. Measured companion 2026-12-09:
+  RENAMING an agent archetype mid-session kills queued-but-unmaterialized
+  dispatches ("Agent not found") — before renaming, verify no lane is mid-dispatch,
+  and re-dispatch any casualty under the new name the same round. Measured companion 2
+  (2026-12-09): a lane that DIES mid-flight can leave its candidate edit LIVE in the tree (the V-71
+  live A/B finished its probe, returned no text, and never reverted fish.js) — the adjudicator reads
+  `git status` on the lane's in-scope files FIRST and reverts before reading any result, and a
+  candidate-edit lane's brief must put the revert in a finally-style step the model cannot skip.
   Scheduling rules: (0) a dispatch refusal ("Model not available") is a PROVIDER-ROW
   fault until proven otherwise — probe the endpoint in its own language first (measured
   2026-12-08 01:06: z13 refused three subagent dispatches while `:13305/api/v1/health`
