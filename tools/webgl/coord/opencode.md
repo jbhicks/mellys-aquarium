@@ -1885,3 +1885,19 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   C did not touch the file (fleet WIP); flagging for the owner. C's soak covered
   14:09→21:41 clean (400 LIVE, 0 errors, day/sunset/dusk/night, memLevel normal)
   and a re-arm watcher now restarts the recorder when the TV returns.
+- **QUEUE WALK 2026-12-10 (root, three decisions) + three lanes dispatched.**
+  Walk items: (1) FLAME ANGEL TAIL (APPROVALS 97) = RUNTIME LIFT funded — tonight's
+  measure (tmp/v77/fa_tail_v1.txt) priced every paint road dead (striation transfer
+  24.4/29.5 px/px vs the 22 ceiling; tint stage erases the sheet win in-tank, -14.0 val);
+  lane FA-LIFT-1 (strixite) builds the scoped fan-region lift in source/fish_catalog.brs,
+  sim-verified, no package/deploy. (2) DEPLOY = AFTER LANES LAND, one bundle (rename +
+  promoted bytes); CORRECTION: v0.25.48 was already deployed+witnessed 2026-12-09 ~11:35
+  MST (this journal's own entry below) — docs/CURRENT-STATE.md's "TV keeps v0.25.47"
+  snapshot is STALE as of this line. (3) Docs wave committed (APPROVALS 101/102 +
+  stories README). Lanes: FM02-P1 (z13, bank-promote plan + achilles pilot, live),
+  BAKE03-C1 (strixite, PASS — RULE_POSTVERDICT 3,019.9 MiB / 5,807 files now deletable-in-
+  principle post-verdicts; deletion NOT yet authorized), FA-LIFT-1 (strixite, live).
+  REEF-09 near-fan conversion trial (root-owned detached, PID 224625) in phase 2 —
+  candidate edit live in tools/webgl/reef.js, hands off until it returns. josh-desktop
+  slot DOWN (:8081 000); z13 + strixite probed live this round. Suite witness on tip
+  queues behind the trial + candidate resolution.
