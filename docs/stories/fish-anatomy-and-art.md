@@ -1010,9 +1010,16 @@ what each box would still cost is governed by the V-75/V-76 cards until the huma
 - [ ] hawaiian_sergeant — flat-render-2d: shipped art is a magenta-keyed side-profile render
       of the AI GLB `tools/fish-3d/models/Hawaiian_Sergeant.glb`; eyes were AI-painted onto a
       flat emission texture and never photo-verified → replace the source via the proven
-      direct-2D photo route, or repaint the eye region (the repaint road is measured against
-      the same transfer ceiling that closed V-64/65 — `v64_paint_transfer_ceiling_v1.txt`;
-      the photo route is the live road, and the sergeant is also one of the four V-60 fish).
+      direct-2D photo route, or repaint the eye region (both roads measured 2026-12-09:
+      repaint died with V-64/65's transfer ceiling — `v64_paint_transfer_ceiling_v1.txt`;
+      the photo route ran slice 1 on the human-picked Commons CC BY 4.0 source — fetch,
+      white-balance, polygon cut all clean — but the native crisp pupil WASHES OUT at
+      cruise scale, pale-pupil FAIL on the gate's own measure_cell; panel
+      http://192.168.1.49:8094/shots/V77/sergeant_slice1_evidence.png, record
+      tmp/v77/sergeant_slice1_v1.txt, CREDITS row logged candidate-not-promoted. The one
+      remaining road is a 2D paint step on the source-scale cutout — milletseed's
+      head-crop precedent — not yet funded; the sergeant is also one of the four V-60
+      fish).
 
 ### Reference-law finding (measured 2026-11-28)
 

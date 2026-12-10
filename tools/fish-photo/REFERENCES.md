@@ -153,6 +153,12 @@ turn2 gate tone 0.969, widths [101,88,68,37,22].
 | `flame_angel_maerz.jpg` | [Centropyge loricula, 2010.jpg](https://commons.wikimedia.org/wiki/File:Centropyge_loricula,_2010.jpg) | CC BY 2.0 | Andreas März | adopted 2026-11-19: 3071×1728 in-situ side profile on red rubble; chroma-continuous subject, hence the `--poly` mask route (see `tools/fish-3d/CREDITS.md` flame section) |
 | `flame_angel_maerz2012.jpg` | [Flame angelfish (Centropyge loricula).jpg](https://commons.wikimedia.org/wiki/File:Flame_angelfish_(Centropyge_loricula).jpg) | CC BY 2.0 | Andreas März | re-adopted as SOURCE 2026-12-01 (V-42 word): 3699×2466, same photographer and licence as the 2010 frame; chosen for the caudal fan (hue 9°→20.5°, sat 55→61% at sheet scale). Rejected 2026-11-19 as a 3/4 view, and that cost is now measured (+21.2% body height, softer bars). Candidate only — no shipped byte derives from it; see `tools/fish-3d/CREDITS.md` re-adoption section. NOT PROMOTED: V-43 word 2026-12-01 was 'keep shipped, close FA-V32', decided on the in-tank A/B. |
 
+## Hawaiian sergeant (2026-12-09, `tools/fish-photo/src/hawaiian_sergeant_photo.jpg`)
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `hawaiian_sergeant_photo.jpg` | [Abudefduf abdominalis 122817737.jpg](https://commons.wikimedia.org/wiki/File:Abudefduf_abdominalis_122817737.jpg) | CC BY 4.0 | jeyre | accessed 2026-12-09, slice 1 candidate — NOT PROMOTED: 2048×1535 in-situ reef side profile (the plan's plain-background claim is FALSE); desaturated WB body (sat~0.07) kills the chroma route, `--poly` mask route used (see `tools/fish-3d/CREDITS.md` hawaiian sergeant row) |
+
 ## Clown wrasse (2026-11-19, `tools/fish-photo/src/clown_wrasse_zerpe.jpg`)
 
 FLEET-01 magenta/pink-census gap closer (*Coris gaimard* terminal phase — the

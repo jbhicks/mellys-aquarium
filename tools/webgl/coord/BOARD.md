@@ -540,6 +540,27 @@ APPROVALS rows 74–82 annotated SIGNED, row 83 added. Sharding:
   (`tmp/v71/birth_disc_sim_b2_v1.txt`); the fish.js edit is parked for a round decision —
   the expected win is smaller than the steering lane hoped.
   NEXT: none owed — implementation is a round decision, not a queued step.
+  **DRIFT SIM RETURNED + MODEL-REJECTED 2026-12-09 (child z13, step-capped after a
+  complete run; close-out root-side):** tmp/v71/drift_sim.py (deterministic,
+  byte-identical re-run) time-steps the shipped floor + cohesion + restackers for
+  T=300s and FAILS its own validation gate: variant A reads NN 1.75-2.04 BL / gap
+  0.086-0.634 fw vs the shipped records (NN ~1.00, gap ~0.0). The single-school sim
+  with +-12% jitter drifts APART instead of pressing at minD - the runtime's
+  cross-school masking, walls and spawn churn are load-bearing and unmodelled.
+  The eps=0.2 margin and the velocity-cancel falsifier therefore price NOTHING:
+  plausible, unproven. The diagnosis mechanism (cohesion re-presses onto the
+  rest target) remains the best hypothesis, but the next instrument is the one
+  the diagnosis itself named: ONE live candidate visit with the margin constant
+  flipped (frozen-frame fusion A/B, fish.js candidate copy, revert after) -
+  browser-serialized, ~20-40 min swiftshader, z13-class lane.
+  **LIVE MARGIN A/B RAN 2026-12-09 (child z13; lane died post-probe pre-revert - fish.js left
+  modified, revert + close-out done root-side same round; dispatch-law companion 2 written):**
+  cert CLEAN, 18 fish. Candidate (* 1.2) raised NN to 1.14-1.52 BL as designed (mechanism confirmed
+  LIVE). Fusion comparison INCONCLUSIVE: this visit drew small schools (2-4 fish; the one-fish floor
+  inflates % at small N) and random per-visit seeding confounds cross-visit comparison - the probe's
+  own laws. Sharing counts: 3 of 4 schools zero-fused; convict carried 1 touching pair (1 of 6).
+  Record tmp/v71/live_ab_{summary,margin12_v1}.txt. A same-layout or repeated-visit design is needed
+  for a ship/no-ship verdict on the margin - a round decision, not queued work.
 - **V-66 FAN LOD: decimation route CLOSED by measurement (decision `bccf548`).** Budget
   rule picked 48k (coverage 0.989–0.994 at far pixel size) but 48k still draws 15.0
   tri/px² at the 65 u offender vs the ≤~8 acceptance bar, which needs ~25k where

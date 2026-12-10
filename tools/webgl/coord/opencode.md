@@ -1870,6 +1870,14 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   GitHub Actions pipeline live: `ci.yml` (cloud gates, first run green) +
   `release-device.yml` (dispatch-only, self-hosted runner `josh-desktop-roku`,
   secrets resolved locally — none in GitHub).
+- **DEPLOY v0.25.48 WITNESSED 2026-12-09 ~11:35 MST** (human word "deploy 48"): install ok,
+  identity MATCH (md5 aedf2b5f, 13,535,209 B), runtime LIVE fps 30.8, 24 fish, stats advancing,
+  zero errors (`tmp/logs/deploy48-witness.log`, VERIFY OK [PRODUCTION]). Two config gaps measured
+  and fixed in box-local `roku_env.sh` on the way: `ROKU_IP` (suite stages fail-closed without
+  it) and the deploy-guard identity `ROKU_MODEL`/`ROKU_FRIENDLY_NAME` (matches_target_device
+  fails closed for EVERY device without them — "not on the LAN" while the device answered).
+  Device had been off (USB-powered by the LG TV); watcher `tmp/logs/deploy48-watch.log`.
+  Soak re-arm on the new bytes = open offer.
 - Recorder defect found by slot C 2026-12-09 night: the WIP lazy-IP edit in
   `tools/sim/roku03_soak_recorder.py` (uncommitted) crashes on INITIAL connect
   timeout — `sock` is None at the line ~337 `sock.close()` cleanup
