@@ -1870,3 +1870,10 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   GitHub Actions pipeline live: `ci.yml` (cloud gates, first run green) +
   `release-device.yml` (dispatch-only, self-hosted runner `josh-desktop-roku`,
   secrets resolved locally — none in GitHub).
+- Recorder defect found by slot C 2026-12-09 night: the WIP lazy-IP edit in
+  `tools/sim/roku03_soak_recorder.py` (uncommitted) crashes on INITIAL connect
+  timeout — `sock` is None at the line ~337 `sock.close()` cleanup
+  (AttributeError), killing the recorder when the device is off at launch.
+  C did not touch the file (fleet WIP); flagging for the owner. C's soak covered
+  14:09→21:41 clean (400 LIVE, 0 errors, day/sunset/dusk/night, memLevel normal)
+  and a re-arm watcher now restarts the recorder when the TV returns.
