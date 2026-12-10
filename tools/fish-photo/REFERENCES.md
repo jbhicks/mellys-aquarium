@@ -159,6 +159,12 @@ turn2 gate tone 0.969, widths [101,88,68,37,22].
 |---|---|---|---|---|
 | `hawaiian_sergeant_photo.jpg` | [Abudefduf abdominalis 122817737.jpg](https://commons.wikimedia.org/wiki/File:Abudefduf_abdominalis_122817737.jpg) | CC BY 4.0 | jeyre | accessed 2026-12-09, slice 1 candidate — NOT PROMOTED: 2048×1535 in-situ reef side profile (the plan's plain-background claim is FALSE); desaturated WB body (sat~0.07) kills the chroma route, `--poly` mask route used (see `tools/fish-3d/CREDITS.md` hawaiian sergeant row) |
 
+## Humuhumu / reef triggerfish (2026-12-10, `tools/fish-photo/src/humuhumu_photo.jpg`)
+
+| Local ref | Commons file | License | Author | Match |
+|---|---|---|---|---|
+| `humuhumu_photo.jpg` | [Rhinecanthus rectangulus Gratwicke.jpg](https://commons.wikimedia.org/wiki/File:Rhinecanthus_rectangulus_Gratwicke.jpg) | CC BY 2.0 | Brian Gratwicke | human pick #2 from the served shortlist 2026-12-10 (http://192.168.1.49:8094/shots/V77/humuhumu_shortlist.html) — living adult lateral, right-facing, sharp eye, soft even light; 3228×2198 (sha256 7d494690…); candidate for a future re-cut, NOT PROMOTED; existing `humuhumu` render untouched |
+
 ## Clown wrasse (2026-11-19, `tools/fish-photo/src/clown_wrasse_zerpe.jpg`)
 
 FLEET-01 magenta/pink-census gap closer (*Coris gaimard* terminal phase — the
