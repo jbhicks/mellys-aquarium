@@ -584,9 +584,18 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   `gizai/Qwen4-35B-A3B-Gizlang-NV4` — ATTESTED 2026-12-09: /v1/models serves exactly this id (ctx 8192),
   chat smoke answered "OK" in 0.30 s with the bearer key, `opencode models` lists it, and the fleet
   poller authenticates via GIZ_API_KEY (sidecar + env).
-  CONSEQUENCE (measured law): at 8k serving context the slot is **unfit for agent-loop lanes** (the
-  8k-context law) and hosts one-shot micro-probes only until a larger --context is measured against the
-  12 GB headroom. The retired `qwen4-35b-a3b-compact` row (131k ctx) is history, not a fallback.
+  CONSEQUENCE REVERSED 2026-12-10 (human word "raise + re-measure"): `--context` raised to
+  **32768** and ATTESTED — /v1/models max_model_len 32768; an 8,053-token needle prompt retrieved a
+  marker from the start of context in 6.75 s; KV pool 4096 pages (3324 free). josh-desktop is
+  **agent-loop-fit again** for bounded lanes under the new `worker` archetype. RAISED AGAIN the same
+  night to **65536** (human word: drop to 1 slot) — 1 slot x 64k costs the SAME KV VRAM as 2 x 32k
+  (free VRAM was only 1.86 GB); ATTESTED: max_model_len 65536, a 16,053-token needle prompt answered
+  in 10.2 s. Slot concurrency is now 1 (second request queues). CAVEAT measured the same night: one-shot
+  calls are solid (two needle attestations), but SUSTAINED agent lanes died ECONNRESET twice on it
+  and its Web-UI handler wedged (empty responses, API stayed 200) until a restart — josh-desktop is
+  one-shot/micro-probe only until the giz connection stability is diagnosed. Ops note measured the
+  same round: a giz process launched over SSH dies with the ssh job object seconds after ready — launch
+  it from an interactive-session terminal (the box's own hc t10) or the tray, never over ssh.
   z13/Lemonade untouched per the same word.
   Annotated 2026-12-09: the census's root column is REGIME-dependent (hierarchy-law
   annotation same date). The 2026-12-07 census above recorded the local-root
@@ -631,6 +640,10 @@ witnessed. Read it before handing work to a sub-agent on a new machine.
   live A/B finished its probe, returned no text, and never reverted fish.js) — the adjudicator reads
   `git status` on the lane's in-scope files FIRST and reverts before reading any result, and a
   candidate-edit lane's brief must put the revert in a finally-style step the model cannot skip.
+  Measured companion 3 (2026-12-10): RESTARTING a serving model under a live lane kills the lane's
+  socket (a giz restart ECONNRESET'd the README-apply lane mid-run) — model restarts serialize with
+  lanes exactly like browser probes: check `hc ls` / the occupancy map before taskkill, or accept
+  the lane as a casualty and re-dispatch it the same round.
   Scheduling rules: (0) a dispatch refusal ("Model not available") is a PROVIDER-ROW
   fault until proven otherwise — probe the endpoint in its own language first (measured
   2026-12-08 01:06: z13 refused three subagent dispatches while `:13305/api/v1/health`
