@@ -3617,8 +3617,11 @@ body {
   background: #081c26;
   color: #e6f2ef;
 }
-a { color: #a5dcff; text-decoration: none; }
+a { color: #a5dcff; text-decoration: none; text-underline-offset: 2px; }
 a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid #e0a642; outline-offset: 2px; border-radius: 2px; }
+html { scrollbar-color: #244f63 #081c26; }
+::selection { background: #e0a642; color: #081c26; }
 main { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
 h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.01em; color: #e6f2ef; }
 h2.section-head {
@@ -3650,9 +3653,7 @@ article.open {
 .badge-signed { background: #10382a; color: #9ef2cc; border: 1px solid #2f7d68; }
 .badge-info { background: #10304a; color: #a5dcff; border: 1px solid #2a5a7d; }
 article h2, article h3 { font-size: 1.12rem; margin: 0 0 8px; color: #e6f2ef; }
-.ask { margin: 0 0 14px; color: #e6f2ef; white-space: pre-line; }
-.ask code, li code, h3 code { background: #16302e; color: #bff2e4; padding: 1px 5px;
-  border-radius: 4px; font: 0.86em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ask { margin: 0 0 14px; color: #e6f2ef; white-space: pre-line; max-width: 72ch; }
 .ask strong { color: #fff; font-weight: 650; }
 .src { color: #c4ded7; font-size: 0.8rem; margin-top: 12px; word-break: break-word; }
 .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
@@ -3675,16 +3676,16 @@ figure.shot figcaption {
 .py, code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.86em;
-  background: #091d27;
-  padding: 2px 6px;
+  background: #16302e;
+  padding: 1px 5px;
   border-radius: 4px;
-  color: #a7f3d0;
+  color: #bff2e4;
 }
 .status-bar {
   display: flex; flex-wrap: wrap; gap: 12px 20px;
   font-size: 0.9rem; color: #c4ded7;
 }
-.ledger-list { margin: 8px 0 0; padding-left: 20px; }
+.ledger-list { margin: 8px 0 0; padding-left: 20px; max-width: 72ch; }
 .ledger-list li { margin: 6px 0; color: #c4ded7; }
 .ledger-list li b { color: #e6f2ef; }
 article.leftover { border-color: #c25742; background: #261419; }
@@ -3708,6 +3709,50 @@ def prose(s):
     return _MD_EM.sub(r"<em>\1</em>", s)
 
 
+def _img_dims(url):
+    """(width, height) of a served evidence image, read from its header, or None.
+
+    Lets the browser reserve the box before a lazy image loads (no layout shift on
+    the long history page). Stdlib probes for the three formats the fleet emits.
+    """
+    import struct
+    parts = Path(url.lstrip("/")).parts
+    f = None
+    for mount, dirrel in ROUTES:
+        m = mount.lstrip("/")
+        if parts and parts[0] == m and len(parts) > 1:
+            p = REPO / dirrel / Path(*parts[1:])
+            if p.is_file():
+                f = p
+            break
+    if f is None:
+        return None
+    try:
+        head = f.open("rb").read(64 * 1024)
+    except OSError:
+        return None
+    try:
+        if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) >= 24:
+            return struct.unpack(">II", head[16:24])
+        if head[:6] in (b"GIF87a", b"GIF89a") and len(head) >= 10:
+            return struct.unpack("<HH", head[6:10])
+        if head[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < len(head):
+                if head[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = head[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2):
+                    h, w = struct.unpack(">HH", head[i + 5:i + 9])
+                    return (w, h)
+                seg = struct.unpack(">H", head[i + 2:i + 4])[0]
+                i += 2 + seg
+    except (struct.error, IndexError):
+        return None
+    return None
+
+
 def render_figures(evidence, full_width=False):
     items = []
     for u, ok in evidence:
@@ -3715,9 +3760,11 @@ def render_figures(evidence, full_width=False):
             items.append(f'<div class="miss">evidence off-disk: {html.escape(str(u))}</div>')
         elif u.endswith(IMG_EXT):
             cap = html.escape(caption_for(u))
+            dims = _img_dims(u)
+            size = (f' width="{dims[0]}" height="{dims[1]}"' if dims else "")
             items.append(
                 f'<figure class="shot"><a href="{u}" target="_blank" title="Open full size">'
-                f'<img loading="lazy" src="{u}" alt="{cap}"></a>'
+                f'<img loading="lazy" src="{u}" alt="{cap}"{size}></a>'
                 f'<figcaption>{cap}</figcaption></figure>'
             )
         else:
