@@ -420,6 +420,13 @@ def parse_fish_stem(filename):
         base = base[len("turn2_"):]
     elif base.startswith("turn_"):
         base = base[len("turn_"):]
+    # FM02-RT6 bank-class law: bank_<stem>_{r,l}.png are 2-cell posture stills
+    # loaded by name convention (source/main.brs bankArtFor, fw =
+    # int(GetWidth()/2)); like turn*/turn2_* sheets they credit under the
+    # species entry, and the bake chain is recorded once per family in
+    # tools/fish-3d/CREDITS.md (2026-12-10 bank family entry).
+    elif base.startswith("bank_"):
+        base = base[len("bank_"):]
     return base
 
 

@@ -75,7 +75,7 @@ def art_stem(name):
     if os.path.exists(os.path.join(FISH, stem + '_r.png')):
         return stem
     cands = [f[:-len('_r.png')] for f in os.listdir(FISH)
-             if f.endswith('_r.png') and not f.startswith(('turn_', 'turn2_'))
+             if f.endswith('_r.png') and not f.startswith(('turn_', 'turn2_', 'bank_'))
              and name in f]
     return cands[0] if len(cands) == 1 else stem
 
@@ -155,9 +155,11 @@ def main():
     stems = [a for a in sys.argv[1:] if not a.startswith('--')]
     stems = [art_stem(a) for a in stems] if stems else sorted(
         {f[:-len('_r.png')] for f in os.listdir(FISH)
-         if f.endswith('_r.png') and not f.startswith(('turn_', 'turn2_'))})
+         if f.endswith('_r.png') and not f.startswith(('turn_', 'turn2_', 'bank_'))})
     # turn2_* sheets are gated by turn2_check.py (5-cell contract, per-cell
-    # edge/hole/mirror laws), not by this 24-cell swim / 3-cell turn probe.
+    # edge/hole/mirror laws), and bank_* sheets are the 2-cell climb/dive
+    # still pair loaded by bankArtFor (/2 cell law, FM02-RT2) - neither is
+    # this 24-cell swim / 3-cell turn probe's contract, so both are skipped.
     fails_n, report = 0, []
     for stem in stems:
         bad = []

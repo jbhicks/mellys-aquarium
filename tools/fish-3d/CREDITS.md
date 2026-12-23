@@ -359,3 +359,24 @@ day/night previews.
 | `images/scenery/mid_reef.png` (sha256 `3643b1ecc959605b246ca0ac50f9dc9de8e9ff374ca577416ebf34606126f302`, 656,328 B) | Sliced from master plate via `slice_option_a.py`; bounds (101, 424, 1176, 239), 24-px smoothstep bottom sand dissolve at r=111..135 (2026-12-02 live-Roku seam fix; replaces `1ff71e7e…`), passes C1/C2/C3 and 14/14 reef anchors | `slice_option_a.py` | 2026-12-02 | all rights reserved, project use | Production midground reef layer |
 | `images/scenery/fg_left.png` (sha256 `94ff96acf71d50f2317beb4575025f3c534524020b8f63065477f56766fb1787`, 163,929 B) | Sliced from master plate via `slice_option_a.py`; bounds (0, 504, 306, 216), foreground cauliflower coral cutout, 0% overlap with eel corridor | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production foreground left coral frame |
 | `images/scenery/fg_right.png` (sha256 `30e295959e27db05785c8c430f6cdea7ca2f720130db89bb5ff222f9a88e9fd8`, 204,717 B) | Sliced from master plate via `slice_option_a.py`; bounds (908, 496, 372, 222), foreground Porites coral cutout, 0% overlap with eel corridor | `slice_option_a.py` | 2026-11-27 | all rights reserved, project use | Production foreground right coral frame |
+
+## 2026-12-10 — FM02 bank family: 2-cell climb/dive posture sheets (PROMOTED)
+
+One family entry for all 12 promoted bank files (brief FM02-RT6). These are
+2-cell posture stills, NOT swim or cruise sheets: `source/main.brs`
+`bankArtFor` loads `images/fish/bank_<stem>_{r,l}.png` by NAME CONVENTION
+with a /2 cell law (`fw = int(rawR.GetWidth() / 2)`), left slot = dive cell,
+right slot = climb cell. The `_l` sheet is the per-cell exact mirror of the
+`_r` sheet (bake law, `mirror_exact True` per species in `tmp/fm02/rt3_bake.log`).
+
+Bake chain (all reproducible, all in-repo): `pitchbank_film.py --gpu`
+(2026-12-09, RTX 4070 Ti) filmed 19/19 3D species from the PRODUCTION fleet
+GLBs into `tmp/fm02_frames/` negatives; `tmp/fm02/fm02_bake.py` baked 11-cell
+posture candidate sheets for the six promoted species (`tmp/fm02/rt3_bake.log`,
+report `out/fm02_pilot/fm02_pilot_report.json`); `tmp/fm02/slice_bank.py` cut
+cells 9/10 (hardbank_a +31° dive, hardbank_b −31° climb) at native cell size
+into the shipped 2-cell pairs. Promoted 2026-12-10.
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `images/fish/bank_yellow_tang_{r,l}.png`, `bank_parrotfish_{r,l}.png`, `bank_spotfin_{r,l}.png`, `bank_moorish_idol_{r,l}.png`, `bank_raccoon_butterfly_{r,l}.png`, `bank_hawaiian_sergeant_{r,l}.png` (12 files; 2-cell sheets, per-species cells measured from shipped bytes: e.g. hawaiian_sergeant 100x45, raccoon_butterfly 105x90) | Own art, no external license: GPU film of the production fleet GLBs (`pitchbank_film.py --gpu`, 2026-12-09) -> `fm02_bake.py` 11-cell candidates -> `slice_bank.py` 2-cell cut; species lineage per each species' row above | Project-AI (own art; no external license) | 2026-12-10 (baked + promoted) | "Melly's Aquarium — baked in-project from the production fleet GLBs" |

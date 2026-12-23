@@ -47,7 +47,7 @@ PHOTO = os.path.join(ROOT, 'tools', 'fish-photo', 'src')
 FISH = os.path.join(ROOT, 'images', 'fish')
 FRAMES = int(sys.argv[sys.argv.index('--frames') + 1]) if '--frames' in sys.argv else 24
 SELFTEST = '--selftest' in sys.argv
-# Every shipped cruise sheet (images/fish/*_r.png excluding turn*/turn2_*).
+# Every shipped cruise sheet (images/fish/*_r.png excluding turn*/turn2_*/bank_*).
 # Expanded 2026-12-08 from 16 → 24 under hub V-74 option B (APPROVALS row 89):
 # the eight formerly-unlisted stems already had photos; leaving them out of
 # CATALOG was silent coverage loss, not a missing-reference case.
@@ -95,12 +95,16 @@ QS = list(range(20, 81, 5))
 
 
 def cruise_stems():
-    """Shipped cruise-sheet stems: *_r.png excluding turn*/turn2_* prefixes."""
+    """Shipped cruise-sheet stems: *_r.png excluding turn*/turn2_*/bank_* prefixes."""
     out = []
     for f in sorted(os.listdir(FISH)):
         if not f.endswith('_r.png'):
             continue
-        if f.startswith('turn') or f.startswith('turn2_'):
+        # FM02-RT6 bank-class law: bank_<stem>_{r,l}.png are 2-cell posture
+        # stills (dive, climb) loaded by NAME CONVENTION in source/main.brs
+        # bankArtFor (fw = int(GetWidth()/2)) - not cruise sheets, the same
+        # exclusion class turn/turn2_ sheets already enjoy here.
+        if f.startswith('turn') or f.startswith('turn2_') or f.startswith('bank_'):
             continue
         out.append(f[:-len('_r.png')])
     return out

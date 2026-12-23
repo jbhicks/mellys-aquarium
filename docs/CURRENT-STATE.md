@@ -7,7 +7,7 @@
 
 **Tip relative to the pre-dawn block below:** Open VERIFY on tip is **0** (V-72.. signed/cleared).
 `main` tip is past `0d4242a` (2026-12-09 roadmap loop through #90; earlier markers `da07c46` / `3ccc244` / `e5ddfa7`).
-TV still **v0.25.47**; candidate **v0.25.48** still undeployed. **`.158` ECP tip-check UP** (2026-12-08 ~23:05 America/Phoenix: active-app home, screensaver Aquarium **v0.25.47**) — pre-dawn DEVICE_DOWN narrative is history. Do not treat the pre-dawn "4 open VERIFY" paragraph as current tip truth.
+**Stale as of 2026-12-10 — corrected:** TV **v0.25.48 deployed + witnessed 2026-12-09 ~11:35 MST** (human word "deploy 48"; identity aedf2b5f, fps 30.8; see coord/opencode.md). The v0.25.47 sentence below was true 2026-12-08 and is kept as it stood. **`.158` ECP tip-check UP** (2026-12-08 ~23:05 America/Phoenix: active-app home, screensaver Aquarium **v0.25.47**) — pre-dawn DEVICE_DOWN narrative is history. Do not treat the pre-dawn "4 open VERIFY" paragraph as current tip truth.
 
 ## Status snapshot — 2026-12-08 pre-dawn (night shift: the signed words landed and spent the night being re-witnessed)
 

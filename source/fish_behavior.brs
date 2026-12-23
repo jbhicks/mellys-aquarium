@@ -458,6 +458,11 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
             if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.pyaw.deg)
             f.pyaw = invalid
         end if
+        if f.bank <> invalid then
+            ' FM02-RT2: same crossing law as pyaw - the flip owns the sprite now
+            if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " flip-exit t="; nowS; " deg="; Int(f.bank.deg)
+            f.bank = invalid
+        end if
         if f.pitch <> invalid then
             ' FISH-MOVE-02/07: clear stale pitch before turn art takes over f.sprite
             f.pitch = invalid
@@ -802,8 +807,8 @@ function updatePitchPose(ctx as object, f as object, spd as float, tnow as float
         f.smoothVy = 0.75 * f.smoothVy + 0.25 * f.vy
     end if
 
-    ' Never engage during turn, turn2, pyaw, or when resting
-    if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.pyaw <> invalid or f.resting then
+    ' Never engage during turn, turn2, pyaw, bank, or when resting
+    if f.turn2 <> invalid or (f.turnT <> invalid and f.turnT > 0) or f.pyaw <> invalid or f.bank <> invalid or f.resting then
         if f.pitch <> invalid then
             f.pitch = invalid
             f.frame = -99
@@ -1097,6 +1102,7 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         return
     end if
     if f.turn2 <> invalid then return     ' the arc owns the pose (and velocity)
+    if f.bank <> invalid then return      ' FM02-RT2: the bank owns the pose
     a = Abs(f.vy)
     b = f.vx * f.face
     if b < 0.5 then b = 0.5
@@ -1152,6 +1158,78 @@ sub pyawPose(ctx as object, f as object, spd as float, tnow as float)
         p.hold = tnow + 0.2
         if ctx.yawCap.cellLog and not releaseMode() then print "[yawcap] pyaw "; f.artKey; " id"; f.id; " cell="; c; " yaw="; c * 22.5; " cap="; p.cap; " deg="; Int(deg)
         if not releaseMode() then print "[pyaw] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; c
+    end if
+end sub
+
+' FM02-RT2 (R1/R3/R5): the bank pose. A near-bucket fish that is HEADING
+' sharply off its facing DURING a heading transition shows one of two
+' climb/dive cells, chosen by the SIGN of its smoothed vertical velocity
+' (updatePitchPose's own smoother). Engaging releases pyaw AND pitch (R1:
+' the bank owns the pose); every release hands the frame back (-99) so the
+' swim cycle repaints on the next frame. Hysteresis per R3: 28 deg in /
+' 20 deg out, plus a 0.2 s dwell on cell changes so a tight inversion
+' cannot pop between cells.
+sub bankPose(ctx as object, f as object, spd as float, tnow as float)
+    if f.bucket <> 0 then
+        if f.bank <> invalid then f.bank = invalid
+        return
+    end if
+    if f.turn2 <> invalid then return     ' the arc owns the pose (and velocity)
+    a = Abs(f.vy)
+    b = f.vx * f.face
+    if b < 0.5 then b = 0.5
+    deg = Atn(a / b) * 57.29577951308232
+    ' FISH-MOVE-07: the SAME non-vertical off-axis evidence pyaw uses - only
+    ' an in-flight heading transition earns a bank.
+    headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0)
+    k = f.bank
+    if k = invalid then
+        if deg < 28.0 then return
+        if not headingTurn then return
+        if spd < f.cruise * 0.35 then return
+        if f.resting then return
+        bk = bankArtFor(ctx, f.artKey)
+        if bk = invalid then return
+        ' R1: the bank takes the pose over from pyaw AND pitch
+        if f.pyaw <> invalid then f.pyaw = invalid
+        if f.pitch <> invalid then
+            f.pitch = invalid
+            f.pitchState = 0
+        end if
+        bc = 0
+        if f.smoothVy <> invalid and f.smoothVy < 0.0 then bc = 1
+        f.bank = { cell: bc, dkey: -1, art: bk, deg: deg, hold: tnow + 0.2 }
+        k = f.bank
+        if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " eng t="; tnow; " deg="; Int(deg); " cell="; bc; " spd="; Int(spd)
+    else if deg < 20.0 or spd < f.cruise * 0.18 or f.resting then
+        rs = "d"
+        if f.resting then
+            rs = "r"
+        else if spd < f.cruise * 0.18 then
+            rs = "s"
+        end if
+        f.bank = invalid
+        f.frame = -99
+        if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
+        return
+    else if not headingTurn then
+        ' the heading transition is over: hand the frame back so a climbing
+        ' fish tilts (pitch) instead of banking sideways
+        f.bank = invalid
+        f.frame = -99
+        if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why=h"
+        return
+    end if
+    k.deg = deg
+    ' R5: cell by SIGN of the smoothed vy - climb (vy < 0, screen y down) is
+    ' cell 1, dive is cell 0. Dwell (R3): an inversion holds the old cell for
+    ' 0.2 s so a tightly schooling fish cannot pop between bank cells.
+    bc = 0
+    if f.smoothVy <> invalid and f.smoothVy < 0.0 then bc = 1
+    if bc <> k.cell and tnow >= k.hold then
+        k.cell = bc
+        k.hold = tnow + 0.2
+        if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " chg t="; tnow; " deg="; Int(deg); " cell="; bc
     end if
 end sub
 
@@ -2234,6 +2312,9 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
         bk = ctx.buckets[b]
         lf = lightFactor(ctx.lightBucket)
         col = coolDim(bk.tint, lf)
+        ' FA-LIFT-2: per-species fan lift, AFTER the depth-tint compose
+        ' (liftedSheetColor is identity for every file but flame_angel).
+        col = liftedSheetColor(col, cat.file)
         if b = 0 and col = &HFFFFFFFF then
             v.bm = v.raw
             v.bmIsRaw = true

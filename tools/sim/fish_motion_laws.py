@@ -39,6 +39,16 @@ packages or deploys). Proves:
                     mid_reef cap, blocks low-y far-weave teleports, restores
                     bandB on far->mid weave, preserves animPh, leaves hideSteer
                     (z=13 behind reef) intact
+  FM09-BANK         bankPose engage clears stale pyaw+pitch (R1); the bank
+                    cell follows the smoothVy sign BOTH ways (climb=1, dive=0);
+                    the 0.2 s dwell caps a 10 Hz sign-inversion oscillation at
+                    <=2 cell changes; 4-way release (deg exit, turn end, flip
+                    exit, interrupt) hands the frame back (-99) and pyaw
+                    resumes without stranded state; cell stays bounded 0/1 for
+                    deg 40-90 and a species with no bank art never engages
+                    (pyaw path carries it). Planted-mutation negative controls
+                    (wrong sign / chatter / unbounded index) must redden the
+                    rung in their own mutated runs.
 
 Usage: /home/josh/.venvs/aquarium/bin/python tools/sim/fish_motion_laws.py
 Exit 0 iff every law prints PASS and brs-node exits cleanly.
@@ -175,6 +185,22 @@ function fmMakeTurn2Art(w as integer, h as integer) as object
     return fmMakeBucketArt(w, h, 5)
 end function
 
+function fmMakeBankArt(w as integer, h as integer) as object
+    ' FM02-RT2 (S1): the bank's 2-cell climb/dive sheet pair. Same shape as
+    ' bankArtFor()'s return (fw/fh/right/left/bytes/kib) so the draw rung
+    ' indexes right[cell]/left[cell] and dropArtSet refunds ta.kib exactly.
+    bm = CreateObject("roBitmap", { width: w * 2, height: h, AlphaEnable: true })
+    bm.Clear(&H3388CCFF)
+    rArr = []
+    lArr = []
+    for i = 0 to 1
+        rArr.push(CreateObject("roRegion", bm, i * w, 0, w, h))
+        lArr.push(CreateObject("roRegion", bm, i * w, 0, w, h))
+    end for
+    bytes = 2 * w * h * 4
+    return { fw: w, fh: h, right: rArr, left: lArr, bytes: bytes, kib: int(bytes / 1024) }
+end function
+
 function fmMakeAsymPitchArt(w as integer, h as integer) as object
     bmR = CreateObject("roBitmap", { width: w, height: h, AlphaEnable: true })
     bmR.Clear(&H00000000)
@@ -268,6 +294,14 @@ function fmMakeCtx(reefY as integer) as object
     for each c in cat
         turn2Map[c.file] = t2
     end for
+    ' FM02-RT2: pre-load the bank table the same lazy-per-species way the
+    ' production ctx does (main.brs bankArt:{}, bankKiB:0); a law that wants
+    ' the missing-art degeneracy sets its species entry back to invalid.
+    bka = fmMakeBankArt(110, 78)
+    bankMap = {}
+    for each c in cat
+        bankMap[c.file] = bka
+    end for
     return {
         W: 1280,
         H: 720,
@@ -288,6 +322,8 @@ function fmMakeCtx(reefY as integer) as object
         yawCap: yawCapCandidate(),
         turn2Art: turn2Map,
         turnArt: {},
+        bankArt: bankMap,
+        bankKiB: 0,
         shadowRegs: [],
         compositor: fmMockCompositor(),
         cleaner: invalid,
@@ -334,6 +370,7 @@ function fmMakeFish(ctx as object, key as string, bucket as integer, artSet as o
         cleanCD: 20.0, grazeCD: 20.0, pickCD: 20.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
         face: 1, flipT: 0.0, seen: true, cx: 400.0, cy: 260.0,
         turnT: 0.0, turnArt: invalid, turn2: invalid, pyaw: invalid,
+        bank: invalid, smoothVy: invalid,
         pitch: invalid, pitchState: 0, pitchFlip: 0,
         pitchBmA: invalid, pitchBmB: invalid, pitchRegA: invalid, pitchRegB: invalid,
         schoolTurnT: 0.0, schoolTurnDir: 1,
@@ -359,6 +396,18 @@ sub fmReport(name as string, ok as boolean, detail as string)
         print "LAW FAIL "; name; " "; detail
     end if
 end sub
+
+function fmBankFish(ctx as object, tangSet as object, t as float) as object
+    ' FM02-RT2: a near-bucket fish mid heading turn at ~45 deg off-axis - the
+    ' exact engage shape (deg >= 28, headingTurn live, spd >= cruise*0.35,
+    ' not resting, bucket 0). bankPose must engage the bank pose on it.
+    fb = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fb.face = 1 : fb.dir = 1
+    fb.vx = 40.0 : fb.vy = -40.0 : fb.smoothVy = -40.0
+    fb.schoolTurnT = 0.25
+    bankPose(ctx, fb, 56.57, t)
+    return fb
+end function
 
 sub Main()
     reefY = __REEF_Y__
@@ -913,18 +962,261 @@ sub Main()
     end if
     fmReport("FM07-PITCH-SIGN", psOk, psMsg)
 
+    ' ---- 11. FM09-BANK: engage clears pyaw+pitch (R1); the cell follows the
+    ' smoothVy sign BOTH ways; the 0.2 s dwell caps a sign-inversion
+    ' oscillation; 4-way release hands the frame back and pyaw resumes; cells
+    ' stay bounded 0/1; a species with no bank art never engages.
+    bWhy = ""
+    bFails = 0
+
+    ' -- 11a. engage: clears stale pyaw AND pitch (R1), climb signs cell 1,
+    '         and the art it engages carries exactly the 2 cells the law uses
+    fb0 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fb0.face = 1 : fb0.dir = 1
+    fb0.vx = 40.0 : fb0.vy = -40.0 : fb0.smoothVy = -40.0
+    fb0.schoolTurnT = 0.25
+    fb0.pyaw = { cell: 2, dkey: -1, art: tangSet.buckets[0], deg: 30.0, hold: 0.0, cap: 4 }
+    fb0.pitch = { deg: 12.0 }
+    fb0.pitchState = 1
+    bankPose(ctx, fb0, 56.57, 1.00)
+    if fb0.bank = invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "engage:no-bank | "
+    else if fb0.pyaw <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "engage:pyaw-not-cleared | "
+    else if fb0.pitch <> invalid or fb0.pitchState <> 0 then
+        bFails = bFails + 1 : bWhy = bWhy + "engage:pitch-not-cleared | "
+    else if fb0.bank.cell <> 1 then
+        bFails = bFails + 1 : bWhy = bWhy + "engage:climb-cell=" + stri(fb0.bank.cell).trim() + " exp 1 | "
+    else if fb0.bank.art.right.Count() <> 2 then
+        bFails = bFails + 1 : bWhy = bWhy + "engage:art-cells=" + stri(fb0.bank.art.right.Count()).trim() + " exp 2 | "
+    end if
+
+    ' -- 11b. engage GATES: none of these five shapes may engage
+    fb1 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' deg 27.8 < 28
+    fb1.face = 1 : fb1.dir = 1
+    fb1.vx = 40.0 : fb1.vy = 21.13 : fb1.smoothVy = 21.13
+    fb1.schoolTurnT = 0.25
+    bankPose(ctx, fb1, 56.57, 1.00)
+    if fb1.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:deg27.8-engaged | "
+    fb2 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' no headingTurn
+    fb2.face = 1 : fb2.dir = 1
+    fb2.vx = 40.0 : fb2.vy = -40.0 : fb2.smoothVy = -40.0
+    fb2.schoolTurnT = 0.0
+    bankPose(ctx, fb2, 56.57, 1.00)
+    if fb2.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:no-headingTurn-engaged | "
+    fb3 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' spd < cruise*0.35
+    fb3.face = 1 : fb3.dir = 1
+    fb3.vx = 40.0 : fb3.vy = -40.0 : fb3.smoothVy = -40.0
+    fb3.schoolTurnT = 0.25
+    bankPose(ctx, fb3, 10.0, 1.00)
+    if fb3.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:slow-spd-engaged | "
+    fb4 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' resting
+    fb4.face = 1 : fb4.dir = 1
+    fb4.vx = 40.0 : fb4.vy = -40.0 : fb4.smoothVy = -40.0
+    fb4.schoolTurnT = 0.25 : fb4.resting = true
+    bankPose(ctx, fb4, 56.57, 1.00)
+    if fb4.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:resting-engaged | "
+    fb5 = fmMakeFish(ctx, "yellow_tang", 1, tangSet)   ' far bucket never engages
+    fb5.face = 1 : fb5.dir = 1
+    fb5.vx = 40.0 : fb5.vy = -40.0 : fb5.smoothVy = -40.0
+    fb5.schoolTurnT = 0.25
+    bankPose(ctx, fb5, 56.57, 1.00)
+    if fb5.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:bucket1-engaged | "
+
+    ' -- 11c. SIGN: the cell follows smoothVy BOTH ways (climb=1, dive=0) and
+    '         an invalid smoother (pre-first-frame fish) reads cell 0
+    fb6 = fmBankFish(ctx, tangSet, 2.00)               ' climb
+    if fb6.bank = invalid or fb6.bank.cell <> 1 then
+        bFails = bFails + 1 : bWhy = bWhy + "sign:climb-cell-wrong | "
+    end if
+    fb7 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' dive
+    fb7.face = 1 : fb7.dir = 1
+    fb7.vx = 40.0 : fb7.vy = 40.0 : fb7.smoothVy = 40.0
+    fb7.schoolTurnT = 0.25
+    bankPose(ctx, fb7, 56.57, 2.00)
+    if fb7.bank = invalid or fb7.bank.cell <> 0 then
+        bFails = bFails + 1 : bWhy = bWhy + "sign:dive-cell-wrong | "
+    end if
+    fb8 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' smoothVy invalid
+    fb8.face = 1 : fb8.dir = 1
+    fb8.vx = 40.0 : fb8.vy = -40.0
+    fb8.schoolTurnT = 0.25
+    bankPose(ctx, fb8, 56.57, 2.00)
+    if fb8.bank = invalid or fb8.bank.cell <> 0 then
+        bFails = bFails + 1 : bWhy = bWhy + "sign:invalid-smoothVy-cell-wrong | "
+    end if
+
+    ' -- 11d. DWELL: a 4-tick sign inversion (one flip per 0.11 s tick) must
+    '         produce <= 2 cell changes under the shipped 0.2 s hold. The
+    '         chatter mutant (hold check dropped) prints 4 - that is the teeth.
+    fbo = fmBankFish(ctx, tangSet, 5.00)               ' cell 1, hold 5.20
+    if fbo.bank = invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "dwell:no-engage | "
+    else
+        bChanges = 0
+        oscT = [5.11, 5.22, 5.33, 5.44]
+        oscVy = [40.0, -40.0, 40.0, -40.0]             ' sign inverts every tick
+        for oi = 0 to 3
+            c0 = fbo.bank.cell
+            fbo.smoothVy = oscVy[oi]
+            bankPose(ctx, fbo, 56.57, oscT[oi])
+            if fbo.bank <> invalid and fbo.bank.cell <> c0 then bChanges = bChanges + 1
+        end for
+        if bChanges > 2 then
+            bFails = bFails + 1 : bWhy = bWhy + "dwell:osc-changes=" + stri(bChanges).trim() + " > 2 | "
+        end if
+    end if
+
+    ' -- 11e. RELEASE, 4 ways: each hands the frame back (-99) and the flip
+    '         exit releases through steerFish's own crossing law
+    fbr = fmBankFish(ctx, tangSet, 3.00)
+    fbr.vy = 13.77 : fbr.smoothVy = 13.77              ' deg = 18.99 < 20
+    bankPose(ctx, fbr, 56.57, 3.10)
+    if fbr.bank <> invalid or fbr.frame <> -99 then
+        bFails = bFails + 1 : bWhy = bWhy + "rel:deg-exit-not-released | "
+    else
+        pyawPose(ctx, fbr, 56.57, 3.20)                ' deg 19 >= 18 + headingTurn
+        if fbr.pyaw = invalid then
+            bFails = bFails + 1 : bWhy = bWhy + "rel:pyaw-not-resumed | "
+        end if
+    end if
+    fbr2 = fmBankFish(ctx, tangSet, 4.00)
+    fbr2.schoolTurnT = 0.0                             ' turn end
+    bankPose(ctx, fbr2, 56.57, 4.10)
+    if fbr2.bank <> invalid or fbr2.frame <> -99 then
+        bFails = bFails + 1 : bWhy = bWhy + "rel:turn-end-not-released | "
+    end if
+    fbr3 = fmBankFish(ctx, tangSet, 4.00)
+    fbr3.vx = -30.0                                    ' flip exit via steerFish
+    steerFish(ctx, fbr3, {}, 4.20, 0.016)
+    if fbr3.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "rel:flip-exit-not-released | "
+    end if
+    fbr4 = fmBankFish(ctx, tangSet, 4.00)
+    fbr4.resting = true                                ' interrupt: resting
+    bankPose(ctx, fbr4, 56.57, 4.10)
+    if fbr4.bank <> invalid or fbr4.frame <> -99 then
+        bFails = bFails + 1 : bWhy = bWhy + "rel:resting-not-released | "
+    end if
+    fbr5 = fmBankFish(ctx, tangSet, 4.00)
+    bankPose(ctx, fbr5, 5.0, 4.10)                     ' interrupt: low speed
+    if fbr5.bank <> invalid or fbr5.frame <> -99 then
+        bFails = bFails + 1 : bWhy = bWhy + "rel:low-spd-not-released | "
+    end if
+
+    ' -- 11f. BOUNDED: deg 40-89 still indexes the 2-cell sheet, the vx=0
+    '         b<0.5 clamp survives Atn, and a no-art species never engages
+    vyB = [-33.5, -40.0, 200.0, 4000.0]                ' deg 40/45/78.7/89.4
+    expB = [1, 1, 0, 0]                                ' smoothVy sign cells
+    for bi = 0 to 3
+        fbb = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+        fbb.face = 1 : fbb.dir = 1
+        fbb.vx = 40.0 : fbb.vy = vyB[bi] : fbb.smoothVy = vyB[bi]
+        fbb.schoolTurnT = 0.25
+        bankPose(ctx, fbb, 56.57, 6.0)
+        if fbb.bank = invalid then
+            bFails = bFails + 1 : bWhy = bWhy + "bound:vy" + stri(vyB[bi]).trim() + "-no-engage | "
+        else if fbb.bank.cell <> expB[bi] then
+            bFails = bFails + 1 : bWhy = bWhy + "bound:vy" + stri(vyB[bi]).trim() + "-cell=" + stri(fbb.bank.cell).trim() + " exp " + stri(expB[bi]).trim() + " | "
+        end if
+    end for
+    fbc = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fbc.face = 1 : fbc.dir = 1
+    fbc.vx = 0.0 : fbc.vy = -40.0 : fbc.smoothVy = -40.0   ' b<0.5 clamp
+    fbc.schoolTurnT = 0.25
+    bankPose(ctx, fbc, 56.57, 6.0)
+    if fbc.bank = invalid or fbc.bank.cell <> 1 then
+        bFails = bFails + 1 : bWhy = bWhy + "bound:vx0-clamp-failed | "
+    end if
+    bkdCtx = fmMakeCtx(reefY)
+    bkdCtx.bankArt["yellow_tang"] = invalid            ' no bank art for this species
+    fbd = fmMakeFish(bkdCtx, "yellow_tang", 0, tangSet)
+    fbd.face = 1 : fbd.dir = 1
+    fbd.vx = 40.0 : fbd.vy = -40.0 : fbd.smoothVy = -40.0
+    fbd.schoolTurnT = 0.25
+    bankPose(bkdCtx, fbd, 56.57, 7.0)
+    if fbd.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "noart:engaged-without-art | "
+    end if
+    pyawPose(bkdCtx, fbd, 56.57, 7.1)                  ' the pyaw path carries it
+    if fbd.pyaw = invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "noart:pyaw-not-resumed | "
+    end if
+
+    if bFails = 0 then
+        bWhy = "R1 clears pyaw+pitch, 5 engage gates hold, sign cells both ways + invalid-smoothVy, dwell caps oscillation <=2, 4-way release + pyaw resume, bounded 0/1 + vx0 clamp, no-art degeneracy"
+    end if
+    fmReport("FM09-BANK", bFails = 0, bWhy)
+
     print "FISH_MOTION_LAWS DONE"
 end sub
 '''.replace("__REEF_Y__", str(reef_y))
 
 
-def build_zip(zip_path, reef_y):
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("manifest", MANIFEST)
-        for fp in sorted(glob.glob(os.path.join(SRC_DIR, "*.brs"))):
+# ---------------------------------------------------------------------------
+# FM09-BANK negative controls (lane FM02-RT2B). Each mutation is a text
+# replacement over source/*.brs bytes, applied in its OWN zip + brs-node
+# run; every mutation must make the FM09-BANK law FAIL - a mutation that
+# still passes has no teeth. Targets were counted in the shipped bytes at
+# authoring time (a count mismatch raises, so a re-cut tree retires the
+# control instead of silently passing it):
+#
+#   sign    the sign rule reads `f.smoothVy < 0.0 then bc = 1` twice (the
+#           engage branch and the hysteresis branch); flipping BOTH to `>`
+#           inverts every sign cell - the climb fish lands cell 0, the dive
+#           fish cell 1 - so the sign sub-law fails.
+#   chatter the dwell hysteresis drops `and tnow >= k.hold` from its gate,
+#           so every tick whose sign differs from the held cell counts:
+#           the 4-tick sign oscillation prints 4 changes instead of 2.
+#   bound   the cell index becomes the raw unclamped degree ratio
+#           Int(deg / 22.5 + 0.5): deg 40-89 prints cells 2-4, outside the
+#           0/1 pair the 2-cell sheet carries, so the bounded sub-law fails.
+# ---------------------------------------------------------------------------
+
+BANK_MUTATIONS = [
+    ("sign", "f.smoothVy < 0.0 then bc = 1",
+             "f.smoothVy > 0.0 then bc = 1", 2),
+    ("chatter", "if bc <> k.cell and tnow >= k.hold then",
+                "if bc <> k.cell then", 1),
+    ("bound", "f.smoothVy < 0.0 then bc = 1",
+              "f.smoothVy < 0.0 then bc = Int(deg / 22.5 + 0.5)", 2),
+]
+
+
+def build_zip(zip_path, reef_y, mutations=()):
+    """Pack source/ into a BrightScript zip.
+
+    Each entry of `mutations` is (name, old, new, count): every occurrence of
+    `old` across the source bytes becomes `new`, a total-count mismatch
+    raises (a re-cut tree retires the control instead of silently passing
+    it), and the mutated bytes are written as a sibling
+    `<zip>.mut_<name>.zip` so each mutation runs ALONE in its own brs-node
+    pass - a mutation sharing the shipped zip could not have its FAIL
+    attributed to it."""
+    files = {}
+    for fp in sorted(glob.glob(os.path.join(SRC_DIR, "*.brs"))):
+        with open(fp, encoding="utf-8") as fh:
             rel = os.path.relpath(fp, ROOT).replace("\\", "/")
-            z.write(fp, rel)
-        z.writestr("source/zz_fish_motion_laws.brs", make_testmain(reef_y))
+            files[rel] = fh.read()
+
+    def write_zip(path, contents):
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("manifest", MANIFEST)
+            for rel in sorted(contents):
+                z.writestr(rel, contents[rel])
+            z.writestr("source/zz_fish_motion_laws.brs", make_testmain(reef_y))
+
+    write_zip(zip_path, files)
+    for name, old, new, count in mutations:
+        total = sum(t.count(old) for t in files.values())
+        if total != count:
+            raise RuntimeError(
+                "bank control %r target %r matched %d times, expected %d - "
+                "the shipped .brs bytes moved; re-author the control"
+                % (name, old, total, count))
+        write_zip(zip_path.replace(".zip", ".mut_%s.zip" % name),
+                  {rel: t.replace(old, new) for rel, t in files.items()})
+    return zip_path
 
 
 def run_brs(zip_path, log_path):
@@ -955,10 +1247,15 @@ def main():
         print("LAW PASS FM07-SRC SetScaleMode(1) in updatePitchPose + scaledSheet; mid_reef.y=%d" % reef_y)
 
     tmp = tempfile.mkdtemp(prefix="fm_laws_")
+    nc_results = []
     try:
         zpath = os.path.join(tmp, "fish_motion_laws.zip")
-        build_zip(zpath, reef_y)
+        build_zip(zpath, reef_y, mutations=BANK_MUTATIONS)
         text, natural = run_brs(zpath, os.path.join(tmp, "laws.log"))
+        for name, _old, _new, _count in BANK_MUTATIONS:
+            mzpath = zpath.replace(".zip", ".mut_%s.zip" % name)
+            mtext, _mnatural = run_brs(mzpath, os.path.join(tmp, "mut_%s.log" % name))
+            nc_results.append((name, "LAW FAIL FM09-BANK" in mtext, mtext))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -983,6 +1280,19 @@ def main():
     for s in seen:
         print(s)
 
+    # FM09-BANK negative controls (lane FM02-RT2C wiring): each mutated run
+    # must make the FM09-BANK law FAIL - a mutant that still passes has no
+    # teeth, so it reddens the rung here instead.
+    nc_fail = 0
+    for name, ncOk, mtext in nc_results:
+        if ncOk:
+            print("LAW PASS FM09-BANK-NC(%s)" % name)
+        else:
+            nc_fail = nc_fail + 1
+            print("LAW FAIL FM09-BANK-NC(%s)" % name)
+            print("--- brs-node output tail (mut %s) ---" % name)
+            print(mtext.strip()[-1500:])
+
     done = "FISH_MOTION_LAWS DONE" in text
     law_fails = [s for s in seen if s.startswith("LAW FAIL ")]
     law_passes = [s for s in seen if s.startswith("LAW PASS ")]
@@ -994,7 +1304,7 @@ def main():
         return 1
 
     total_pass = len(law_passes) + (0 if src_fails else 1)
-    total_fail = len(law_fails) + len(src_fails)
+    total_fail = len(law_fails) + len(src_fails) + nc_fail
     if total_fail > 0:
         print("FISH_MOTION_LAWS FAIL (%d pass, %d fail, natural=%s)" % (total_pass, total_fail, natural))
         return 1

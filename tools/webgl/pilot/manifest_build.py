@@ -98,8 +98,21 @@ def build():
     stems = re.findall(r'file: "([a-z0-9_]+)"', brs)
     sheet_stems = [os.path.basename(p)[:-len('_r.png')] for p in
                    glob.glob(os.path.join(ROOT, 'images', 'fish', '*_r.png'))]
+    # FM02-RT6 bank-class law: images/fish/bank_<stem>_{r,l}.png are 2-cell
+    # posture stills (dive, climb) loaded by NAME CONVENTION in source/main.brs
+    # bankArtFor (fw = int(GetWidth()/2)) - not swim sheets, the same exclusion
+    # class turn_/turn2_ sheets already enjoy. Excluded from sheet_stems here
+    # (no fish_manifest.json registration yet - package-time debt, BOARD row
+    # 102) and held to their OWN class rule below: width a whole number of 2
+    # cells, height > 0. The swim 12-cell law does NOT apply to them.
+    for p in sorted(glob.glob(os.path.join(ROOT, 'images', 'fish', 'bank_*_r.png'))):
+        w, h = Image.open(p).size
+        if w % 2 or h <= 0:
+            raise SystemExit('manifest: %s bank sheet %dx%d violates the 2-cell '
+                             'still law (bankArtFor fw = int(GetWidth()/2))'
+                             % (os.path.basename(p), w, h))
     sheet_stems = [s for s in sheet_stems
-                   if not s.startswith(('turn_', 'turn2_'))]
+                   if not s.startswith(('turn_', 'turn2_', 'bank_'))]
     fish_stems = sorted((set(stems) | set(sheet_stems)) - {'garden_eel'})
     prov = json.load(open(os.path.join(HERE, 'bake_provenance.json')))
     photo_recs = [r for r in prov if r.get('tool')]   # photo-route records only

@@ -304,6 +304,9 @@ function artJobStep(ctx as object, job as object) as boolean
             bw = int(job.fw * bk.scale + 0.5)
             bh = int(job.fh * bk.scale + 0.5)
             col = coolDim(bk.tint, lf)
+            ' FA-LIFT-2: per-species fan lift, AFTER the depth-tint compose
+            ' (liftedSheetColor is identity for every file but flame_angel).
+            col = liftedSheetColor(col, job.cat.file)
             bm = scaledSheet(src, nf, job.fw, job.fh, bw, bh, col)
             if bm = invalid then
                 print "[aquarium] fish art: FAILED to scale "; job.cat.file; " (no bitmap memory)"
@@ -362,7 +365,7 @@ function turnArtBytes(ctx as object) as integer
 end function
 
 function fishArtBytes(ctx as object) as integer
-    t = turnArtBytes(ctx)
+    t = turnArtBytes(ctx) + ctx.bankKiB * 1024
     for each k in ctx.artSets
         t = t + ctx.artSets[k].bytes
     end for
@@ -388,6 +391,12 @@ sub dropArtSet(ctx as object, key as string)
             ctx.turnArt.Delete(key)
             ctx.turnKiB = ctx.turnKiB - ta.kib
             if ctx.turnKiB < 0 then ctx.turnKiB = 0
+        end if
+        if ctx.bankArt.DoesExist(key) and ctx.bankArt[key] <> invalid then
+            ta = ctx.bankArt[key]
+            ctx.bankArt.Delete(key)
+            ctx.bankKiB = ctx.bankKiB - ta.kib
+            if ctx.bankKiB < 0 then ctx.bankKiB = 0
         end if
     end if
 end sub
@@ -851,6 +860,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
             turn2: invalid,
             pyaw: invalid,
+            bank: invalid,
             dir: dir,
             speed: cruise,
             cruise: cruise,
@@ -1051,6 +1061,47 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
     end if
     ctx.turn2Art[key] = ta
     return ta
+end function
+
+' FM02-RT2 (S3): the bank's 2-cell climb/dive sheet pair, LAZY PER SPECIES -
+' the same pattern as turn2ArtFor (contract CONTRACT_GAP: a species with no
+' bank sheet simply never engages, and the pyaw path below carries it).
+' Cell law: /2 - the bank sheet ships as two native-size cells (climb, dive).
+' The _l sheet ships as the exact per-cell mirror; if it is missing we mirror
+' at load, which is the same byte law mirrorSheet implements.
+function bankArtFor(ctx as object, key as string) as dynamic
+    if key = "" then return invalid
+    if ctx.bankArt.DoesExist(key) then return ctx.bankArt[key]
+    rx = CreateObject("roRegex", " ", "_")
+    fname = rx.ReplaceAll(key, "_")
+    bkrPath = libResolveArtPath("images/fish/bank_" + fname + "_r.png")
+    rawR = invalid
+    if bkrPath <> "" then rawR = CreateObject("roBitmap", bkrPath)
+    ba = invalid
+    if rawR <> invalid then
+        rawL = invalid
+        if mirrorMode() <> "load" then
+            bklPath = libResolveArtPath("images/fish/bank_" + fname + "_l.png")
+            if bklPath <> "" then rawL = CreateObject("roBitmap", bklPath)
+        end if
+        if rawL = invalid then rawL = mirrorSheet(rawR, 2)
+        if rawL = invalid then
+            print "[bank] art: no memory mirroring "; fname
+            ctx.bankArt[key] = invalid
+            return invalid
+        end if
+        fw = int(rawR.GetWidth() / 2)
+        fh = rawR.GetHeight()
+        ' Same charging law as turn2ArtFor: the mirrored LEFT sheet is
+        ' generated from rawR after its bytes are charged, so 2*int(x/1024)
+        ' is charged and ta.kib is refunded exactly in dropArtSet().
+        tk = 2 * int(bitmapBytes(rawR) / 1024)
+        ba = { fw: fw, fh: fh, right: frameRegions(rawR, 2, fw, fh), left: frameRegions(rawL, 2, fw, fh), bytes: 2 * bitmapBytes(rawR), kib: tk }
+        ctx.bankKiB = ctx.bankKiB + tk
+        if not releaseMode() then print "[bank] art loaded "; fname; " cell "; fw; "x"; fh; " bankKiB="; ctx.bankKiB
+    end if
+    ctx.bankArt[key] = ba
+    return ba
 end function
 
 ' Lazy per-species turn sheet (turn_<file>_r.png rotated at load). Missing
@@ -2234,7 +2285,7 @@ sub runAquarium()
     ctx = {
         screen: screen, compositor: compositor, W: W, H: H, scale: scale,
         fish: [], bubbles: [], bubRegions: [], nextId: 0, schools: {}, dashes: 0, flips: 0,
-        turnArt: {}, turn2Art: {}, turn2KiB: 0, turnKiB: 0, yawCap: yawCapCandidate(), catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
+        turnArt: {}, turn2Art: {}, turn2KiB: 0, turnKiB: 0, bankArt: {}, bankKiB: 0, yawCap: yawCapCandidate(), catalog: fishCatalog(), buckets: depthBuckets(), artSets: {}, liveOrder: [],
         artQueue: [], artJob: invalid, lastSpawnKey: "", artBuilds: 0, artDrops: 0, artBitmaps: 0, artPeakBytes: 0,
         bgDirect: bgDirect, fps: 0.0,
         speckDim: [], speckBright: [], particleOn: 0.0, particleOff: 0.0, plankton: [], glowBitmaps: 0,
@@ -2455,6 +2506,7 @@ sub runAquarium()
             f.y = f.y + f.vy * dt
             if not f.seen and f.x > 0 and f.x + f.w < W then f.seen = true
             spd = Sqr(f.vx * f.vx + f.vy * f.vy)
+            bankPose(ctx, f, spd, nowS)
             pyawPose(ctx, f, spd, nowS)
             fy = f.y + Sin(nowS * f.wobFreq + f.phase) * f.wobAmp * 0.4
 
@@ -2528,6 +2580,26 @@ sub runAquarium()
                         f.sprite.SetRegion(bkArt.right[0])
                     else
                         f.sprite.SetRegion(bkArt.left[0])
+                    end if
+                end if
+            else if f.bank <> invalid then
+                ' FM02-RT2: climb/dive pose - a near fish mid heading-turn that
+                ' is angled sharply off its facing shows one of two bank cells,
+                ' chosen by the SIGN of its vertical velocity. Gait keeps
+                ' running so the release frame cannot pop.
+                b3 = f.bank
+                f.animPh = f.animPh + dt * nFrames * (0.6 + spd * f.animK)
+                while f.animPh >= nFrames
+                    f.animPh = f.animPh - nFrames
+                end while
+                tk = b3.cell
+                if f.face = 1 then tk = tk + 8
+                if tk <> b3.dkey then
+                    b3.dkey = tk
+                    if f.face = 1 then
+                        f.sprite.SetRegion(b3.art.right[b3.cell])
+                    else
+                        f.sprite.SetRegion(b3.art.left[b3.cell])
                     end if
                 end if
             else if f.pyaw <> invalid then

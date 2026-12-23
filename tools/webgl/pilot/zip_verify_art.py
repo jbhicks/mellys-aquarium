@@ -86,12 +86,14 @@ def stem_of(name):
 
 
 def base_of(stem):
-    """Stem minus the side suffix and the turn prefix: turn_ (3-cell v1 yaw
-    flash) and turn2_ (5-cell FULL-TURN V2, loaded by turn2ArtFor) are both
-    catalog-owned art, not dead art, when the base is in the catalog."""
+    """Stem minus the side suffix and the loader prefix: turn_ (3-cell v1 yaw
+    flash), turn2_ (5-cell FULL-TURN V2, loaded by turn2ArtFor) and bank_
+    (2-cell climb/dive still pair, loaded by bankArtFor at the /2 cell law,
+    FM02-RT2) are all catalog-owned art, not dead art, when the base is in
+    the catalog."""
     if not stem:
         return None
-    for pre in ('turn2_', 'turn_'):
+    for pre in ('turn2_', 'turn_', 'bank_'):
         if stem.startswith(pre):
             return stem[len(pre):]
     return stem
@@ -196,7 +198,8 @@ for f in sorted(want):
 if HELD_OUT:
     print('held out of the tank by speciesHeldOut(): %s' % ', '.join(sorted(HELD_OUT)))
 # CLOSURE LAW (2026-11-12): every PNG in images/fish must be catalog-owned -
-# its stem (minus turn_ and _r/_l) in CATALOG. The zip-vs-tree loop above is
+# its stem (minus the loader prefixes turn_/turn2_/bank_ and _r/_l) in
+# CATALOG. The zip-vs-tree loop above is
 # deliberately tolerant of unknown files (visitor art), and that tolerance is
 # how 10 dead 6f-era sheets (yellow/parrot/achilles/convict/butterfly short
 # stems, one of them 630px = 24f-contract-breaking) rode in the shipped zip

@@ -1901,3 +1901,178 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   candidate edit live in tools/webgl/reef.js, hands off until it returns. josh-desktop
   slot DOWN (:8081 000); z13 + strixite probed live this round. Suite witness on tip
   queues behind the trial + candidate resolution.
+- **REEF-09 NEAR-FAN TRIAL R1 = FAILED CLEAN, REVERTED (2026-12-10 ~00:15).** Phase 1 valid
+  (before frames, shadow control, drift 0, cert CLEAN); phase 2 died on
+  `Page.evaluate: Execution context was destroyed ... navigation` — the known reload-hazard
+  signature — and the silhouettes read KeyError'd. The lane's own finally-step reverted
+  tools/webgl/reef.js and verified the revert (tree clean). R2 (hardened phase-2 reload
+  certificate, brief tmp/reef09-r2-brief.md) queues behind FM02-P1 for the .49 browser.
+  Evidence: tmp/v77/reef09_near_trial.log + .json.
+- **BEH01-DIAG-FORMAT RED AT HEAD — PRE-EXISTING, CONVICTED 2026-12-10 ~00:40 (root
+  adjudication of capped lane FA-LIFT-1).** `source/diagnostics.brs:150` reads
+  `ctx.genMemLow`, initialized only in the production ctx (`main.brs:2241`); the sim
+  harness ctx in `tools/sim/beh01_activity_law.py` (b01MakeCtx) never got the field.
+  Origin commit `414e37c` (2026-12-09, "add memory monitoring") — landed AFTER the last
+  full suite witness (WIT-1208H), so 48/48 never saw it; C's 12-09 QUICK "95/98 sandbox"
+  did not exercise it either. A/B: pristine HEAD and the FA-LIFT-1 edited tree fail
+  IDENTICALLY (rc=1, 15 LAW PASS, only DIAG-FORMAT red) — the lane's edit is exonerated.
+  ROOT FAULT (brief-lint law): my FA-LIFT-1 brief quoted a "GREEN baseline" that was
+  never verified — the check ran through `| head -5`, so `rc=0` was head's exit code,
+  not the sim's. Measured-baseline file for all future FA-lift lanes:
+  tmp/fa_lift1_check/sim_edited_rerun.txt.
+  Fix lane (BEH01-DIAG): b01MakeCtx gains `genMemLow: 0`; sim must return to its
+  12-08-witnessed all-PASS state; the file is suite-read, so the fix rides the next
+  suite witness.
+- **FA-LIFT SHIPPED TO BUNDLE CANDIDATE (2026-12-10 ~01:00).** FA-LIFT-1 built the lift
+  (fanLift 1.184 flame-angel-only + liftedSheetColor, post-tint compose, &HFF clamp;
+  realized ceiling +6.1/+12.2 val — rest of the -14 is bake-time art); FA-LIFT-2 wired
+  the two call sites (main.brs:309, fish_behavior.brs:2239). Probe rc=0 (scope + clamp
+  proven); BEH01 sim failure set byte-identical to baseline (15 PASS, NEG-CONTROLS
+  10/10 — flame-angel-only scoping holds). Orchestrator code review: APPROVED, rides
+  the APPROVALS-102 post-lanes bundle; device witness owed at deploy. CENSUS NOTE:
+  z13 row fault measured 2026-12-10 — endpoint rejects image inputs (no mmproj);
+  z13 lanes are TEXT-ONLY until the serving stack gains vision.
+- **BEH01-DIAG LANDED + ROOT-VERIFIED (2026-12-10 ~00:35).** One-line fix:
+  b01MakeCtx gains `genMemLow: 0` (tools/sim/beh01_activity_law.py:265, mirroring
+  main.brs:2244). Sim now rc=0, `BEH01_ACTIVITY_LAW PASS (13 pass, 0 fail,
+  natural=True)`, DIAG-FORMAT green (all 9 tokens in real logDiagnostics()), 0 LAW
+  FAIL lines — re-verified root-side, not just claimed. Lane's expected-literal
+  deviation (grep -c LAW PASS = 14 vs brief's guessed 16) explained by the baseline
+  file's duplicated gate lines; substantive criteria all met. The suite's beh01 stage
+  is expected green again at the next witness. REEF09-R2 (hardened near-fan trial)
+  dispatched to strixite with the browser-free marker; browser held only by R2.
+- **FM02 PILOT_OK, FLEET BAKE HELD FOR CONTRACT (2026-12-10 ~01:45).** P1R answered
+  all three blocking numbers: 11 cells is CORRECT (posture sheet = one cell per
+  filmed pose; the brief's "12 poses" was a root brief-line fault, law-12 class);
+  pilot cell 110x62 == shipped swim cell exactly (ratio 1.000); fit_cap 0.7292 =
+  posture union taller than the 110x62 box at swim scale (shipped swim needed no
+  cap by union-crop construction). fish_gate rc=0 on shipped bytes. BUT the plan-
+  gate law holds the fleet bake: the story (fish-motion.md FISH-MOVE-02) shows the
+  runtime consumes banked art through specific turn2/posture indexing, VERIFY-18
+  dropped ±16 (keep ±31), and an 11-cell sheet the runtime can't index is a whole-
+  fleet waste. Lane FM02-P2 (z13, read-only) derives the consumer contract
+  (sheet file, cell indices, count, dims) and returns CONTRACT_OK or CONTRACT_GAP.
+- **FM02 CONTRACT_GAP CONVICTED, ORCHESTRATOR RULING RECORDED (2026-12-10 ~02:00).**
+  P2's evidence: the runtime has NO bank consumer (one grep hit, a comment); the A/B
+  panel's "shipped banked cell" was the max-lean YAW cell (lean -87.9°) — the sliver
+  complaint lives in the 5-cell turn2 sheet; an 11-cell sheet is unindexable
+  (main.brs:1043 hardcodes /5). Row-98's promote word therefore REQUIRES a runtime
+  bank consumer (option a) — approved as the delivery mechanism, squarely inside the
+  FISH-MOVE-02 story's remaining scope. Plan-first lane FM02-RT1 (z13) returns the
+  consumer design (sheet format, load path, trigger, hysteresis, sim-law rungs,
+  bake+promote sequence); build lane follows plan review. Record:
+  tmp/fm02/fm02_contract_v1.md.
+- **BANK-CONSUMER PLAN REVIEWED, RULINGS RECORDED, BUILD LANE OUT (2026-12-10 ~02:15).**
+  RT1 plan tmp/fm02/fm02_bank_consumer_plan_v1.md: dedicated 2-cell bank_<stem>_{r,l}.png
+  pair + bankArtFor (/2 law, turn2ArtFor untouched) + FM09-BANK sim rung (5 laws).
+  Orchestrator rulings: R1 exclusive ownership (pyaw/pitch release while banked);
+  R2 all 10 JOBS species, 6 V-18 PASS sequenced first for the eye pass; R3 thresholds
+  28/20deg + 0.2s dwell as PROPOSALS (restrained = human eye at bundle); R4 separate
+  ctx.bankKiB + dropArtSet; R5 level<->±31 jump approved (panel pick was ±31).
+  Lane FM02-RT2 (z13) builds runtime + sim laws; bake/gates lane follows. RT3's
+  "restrained" threshold eye-verdict joins the bundle-time walk list.
+- **BANK CONSUMER .brs LANDED UNVERIFIED, COMPLETION LANE OUT (2026-12-10 ~02:35).**
+  FM02-RT2 (step-capped) completed all 11 .brs edits per plan: bankArtFor (main.brs:1072,
+  /2 cell law), bankPose (fish_behavior.brs:1172, 28/20deg + 0.2s dwell, R1 pyaw/pitch
+  release, flip-exit + interrupt releases), draw branch, call site, ctx.bankKiB budget +
+  dropArtSet eviction. Adjudicated live edits are exactly the planned files. Remaining
+  (sim laws FM09-BANK + baseline/wired runs + beh01) went to lane FM02-RT2B (z13) with
+  a negative-control teeth requirement. Note: tools/webgl/reef.js dirty again = REEF09-R2
+  phase-2 candidate, trial-owned.
+- **REEF09-R2 TRIAL_DONE ok=True — NEAR CONVERSION AS-WRITTEN = DELETION (2026-12-10 ~03:00).**
+  Evidence pass (root, both raw frames in tmp/v77/): the candidate cutout renders 6x5 px;
+  the after frame shows EMPTY SAND where the near fan stood. Root cause (file-verified):
+  fan_far_card.glb is ~36x undersized vs the scan proxy (reef.js:177's "already sized"
+  claim is false; planes ~0.07 world-u tall vs scan-normalized 2.6). The shipped six
+  far/mid cards are specks too (~27 px2 vs the scan's ~16,071 at mid) — the card regime
+  passed a DENSITY contract, never a VISUAL-SIZE contract. PENDING HUMAN WORD (row 100
+  follow-on): rebuild the card at scan-proxy size and re-trial, or near stays scan.
+  Instrument hardening landed in the trial script: serve.py reload-script strip (harness
+  tag) + cert gates + TRIAL_DONE in finally. Coordination note: transient watched-tree
+  writes (bus bumps #1520/#1522, no surviving file) killed/reloaded browser lanes twice
+  tonight — the strip is now the measured defense; consider promoting it to the probe
+  law.
+- **WIT-1210A PASS (2026-12-10 ~01:50): 6/6 frames, 0 blank, no console errors, luma
+  132.8-137.4, layout 13d70f93c226, 18 fish / 8 species.** Root eye pass on tv-16x9 +
+  reef-wall: school fish each distinct (lateral floor holding — no fused mass), achilles
+  pair distinct, violet ceiling at the signed hue, no seam line, no in-frame sheet
+  edges, corals seated. Witness list stays green on the current studio bytes.
+- **FM02-RT2B STEP-CAPPED WITH PRECISE HANDOFF; RT2C FINISHING (2026-12-10 ~02:20).**
+  Landed in tools/sim/fish_motion_laws.py: FM09-BANK law section (6 sub-laws 11a-11f),
+  BANK_MUTATIONS (sign x2, chatter, bound x2) + per-mutation sibling zips, docstring.
+  Remaining slice (main() wiring + wired run + beh01 + report) went to lane FM02-RT2C
+  (z13). Deviation noted: chatter mutant prints 4 changes vs shipped 2 (hand-traced;
+  teeth preserved). fmMakeFish gained smoothVy:invalid beyond brief — cosmetic, kept.
+- **FM09-BANK LAWS GREEN; BEH02-BANK FIX LANE OUT (2026-12-10 ~02:30).** RT2C wired the
+  mutations: fish_motion_laws rc=0, 13 pass 0 fail, FM09-BANK line verbatim-green, 3 NC
+  lines all with teeth, 12-law diff CLEAN vs baseline. beh01 then exposed the NEXT ctx
+  omission: b01MakeCtx lacks bankArt/bankKiB (main.brs:368 Type Mismatch) — same class
+  as genMemLow. Lane BEH02-BANK (strixite) mirrors main.brs:2288 into the harness ctx.
+  Pattern named: EVERY production ctx field addition must be mirrored to both harness
+  ctx builders (beh01 + fish_motion) — worth a sim-file header note in a future wave.
+- **BANK CONSUMER CODE-REVIEW APPROVED; RT3 BAKE OUT (2026-12-10 ~02:45).** Root review of
+  the full .brs diff: bankPose mirrors pyaw's off-axis evidence with the plan's gates
+  (28/20deg, headingTurn, 0.35c speed, resting, bucket0), R1 releases pyaw+pitch with
+  frame hand-back, four release paths, dwell-gated cell changes by smoothVy sign; draw
+  branch keeps gait running (no frozen card); bankArtFor mirrors turn2ArtFor's lazy +
+  charging laws. Cosmetic debt: comments say "climb/dive cells" for what is bank ±31 —
+  polish wave. Both sims green (13/13 each). RT3 (z13) bakes the 6 V-18 species to
+  candidates in out/fm02_bank/ (no promotion).
+- **RT3 BAKE PASS, EVIDENCE PASS APPROVED ALL 6, RT4 PROMOTION OUT (2026-12-10 ~03:00).**
+  6/6 species baked (62.4 s total) + sliced 12/12 to 2-cell bank sheets; sign order
+  (hardbank_a=+31=cell0 LEFT, hardbank_b=-31=cell1 RIGHT) verified against BOTH
+  source sites (main.brs:1093, fish_behavior.brs:1224-1228, pitchbank_film.py:33).
+  WARN table (fit_cap/tone): yellow_tang .942/.978 clean; parrotfish .663/.955;
+  spotfin .860/1.043; moorish_idol .802/.989; raccoon_butterfly .918/.938;
+  hawaiian_sergeant .729/.953. Root eye pass on yellow (clean), parrotfish (small
+  but complete/healthy), hawaiian_sergeant (45px native cell, species-small):
+  all 6 promote-able; WARNs ride the record. Brief-literal correction: cell dims
+  are per-species (100-150 x 45-117), never 110x62 — runtime adapts (fw=width/2).
+  RT4 (strixite) promotes the 12 files + fish_gate + legend --write + sim no-reg;
+  manifest parity debt (vs turn2_ registration) reported, not edited.
+- **RT4 PROMOTED 12 BANK SHEETS; GATE CLASS GAP NAMED; RT5 OUT (2026-12-10 ~03:20).**
+  6 species x2 now in images/fish/bank_* (8555-27293 B each); legend_gate rc=0 (48
+  roster sheets re-attested, hashes unchanged — bank sidecars are roster-out-of-scope
+  BY DESIGN per fleet_legend_sheets.stems(); turn2 likewise lives outside the roster).
+  fish_gate rc=2 with a single attributed root cause: NO BANK-SHEET CLASS in the gates
+  — ship stage flags the 12 files as not-in-zip (true-but-gated, package word is
+  row 102) AND as DEAD ART (detector is catalog-only; the art is live via bankArtFor
+  name convention, main.brs:1072-1084); sholes cannot divide a 2-cell still by the
+  12-cell law (200x45). All 6 bank species PASS the tone/pigment stages. Sims stayed
+  green (13/13 each). Side effects handled root-side: legend_attestation
+  legend_artifact nulling REVERTED (PNG still present in shots/, roster hashes
+  unchanged); RT3 WARN table persisted here: fit_cap/tone — yellow_tang .942/.978
+  (clean), parrotfish .663/.955, spotfin .860/1.043, moorish_idol .802/.989,
+  raccoon_butterfly .918/.938, hawaiian_sergeant .729/.953. MANIFEST DEBT (owed,
+  gated promotion-table step): fish_manifest.json has 88 turn2_ entries, ZERO bank
+  entries — the 12 bank files need the same treatment at package time. Lane RT5
+  (z13) teaches ship+sholes the bank-sheet class following the stages' own turn2
+  precedent.
+- **RT5 PASS — fish_gate ALL GREEN, BANK CLASS LANDED (2026-12-10 ~03:30).** ship
+  counts bank_* catalog-owned via the bankArtFor /2 convention (dead-art=0; not-in-zip
+  stays report-only per row 102); sholes skips bank_* as 2-cell stills, mirroring the
+  stages' own turn2 precedent exactly. Legend current (48 roster sheets). Interpreter
+  trap self-caught by the lane (python3 lacks PIL -> .venv re-run, rc=0). Deferred
+  debt named: art_gate needs an n=2 branch when bank sheets enter the zip (package
+  word). WIT-SUITE-1210 (z13) now witnesses the whole uncommitted wave end-to-end;
+  the commit+push word is the only gate after it.
+- **WIT-SUITE-1210: SUITE_RED 4/100, ALL WAVE-OWNED (2026-12-10 ~03:45).** The suite
+  caught what individual greens could not: the 12 bank sheets are (1) counted as cruise
+  sheets by fish_photo_fidelity's selftest (30 != 24), (2) held to the swim 12-cell law
+  by manifest_check (bank_hawaiian_sergeant 200px), (3)+(4) uncredited in provenance
+  (12 errors, also inside rc-preflight). Brief defect recorded (law 12): the --suite
+  flag no longer exists; quick mode prints a table, 100 stages in 13 s. None of the
+  four is a protected debt. Commit word CORRECTLY NOT asked over this red. Lane
+  FM02-RT6 (z13) classes the three stages + credits the family, then re-witnesses.
+- **WAVE WITNESS-GREEN: check_all PASS 100/100 (2026-12-10 ~04:00).** RT6 closed the
+  four promotion debts: bank class in fish_photo_fidelity.cruise_stems (turn2-style
+  exclusion), manifest_build (bank sheets excluded from sheet_stems + held to their
+  OWN 2-cell law, w%2==0 h>0; manifest JSON registration stays package-time debt per
+  row 102), provenance_audit parse_fish_stem (bank_ prefix strip; one family CREDITS
+  entry, 12 files, full chain, Project-AI). Suite re-witness: PASS 100 pass 0 fail.
+  The wave (FA-lift + bank consumer + FM09-BANK laws + harness ctx fixes + 12 bank
+  sheets + gate/class/provenance completions + docs) is COMMIT-READY. Awaiting the
+  human commit+push word; bundle (row 102) still awaits the REEF-09 near-fan word and
+  the bank-restrained eye-verdict.
+- **WAVE RE-WITNESSED + PUSHED AFTER 12-DAY PARK (2026-12-22):** the Dec-10 bank+lift wave
+  sat uncommitted untouched; quick suite re-run on the same bytes before committing.

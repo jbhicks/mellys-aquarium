@@ -47,6 +47,47 @@ function depthBuckets() as object
 end function
 
 
+' FA-LIFT-1 per-species fan-region brightness lift (runtime compensation).
+' Measurement source: tmp/v77/fa_tail_v1.txt (-14.0 val in-tank fan darkening,
+' 2026-12-10): the sheet win survives the 0.76x paste (+7.3 of +8.3 sat) but
+' the runtime depth-tint + value-darkening stage erases it in-tank.
+' The constant is the multiplier that recovers +14.0 val points on the fan
+' band's drawn value: shipped cell-0 16%-band sheet val 82.0 x mid-bucket
+' tint R (236/255) = 75.9 drawn; (75.9 + 14.0) / 75.9 = 1.184.
+' (band val and tint byte: tmp/v77/fa_tail_probe_out2.txt STAGE 1/3.)
+' liftedSheetColor() MUST be applied AFTER the depth-tint/value-darkening
+' composition (col = coolDim(bk.tint, lf) at main.brs:306 and
+' fish_behavior.brs:2236) - that stage is the killer named in the record, so
+' lifting the tint before it would be re-erased. roBitmap modulate colors
+' cannot exceed the &HFF identity byte, so the per-channel clamp caps the
+' realized lift at full tint cancellation (day mid +6.1 val, day far +12.2
+' on the shipped band); the rest of the -14.0 is bake-time art, out of this
+' lane's bounds. Wiring the two call sites is a device-visible runtime
+' change: gates + deploy word owed (orchestrator), per THE_LEVER in the
+' measurement record.
+' Table pattern follows speciesHeldOut(): per-species, default identity.
+function fanLift(file as string) as float
+    if file = "flame_angel" then return 1.184
+    return 1.0
+end function
+
+
+' The bucket modulate color with the species' fan-region lift applied,
+' clamped per channel to the identity ceiling. `color` is the shipped
+' composition coolDim(bk.tint, lf); alpha stays &HFF as coolDim leaves it.
+function liftedSheetColor(color as integer, file as string) as integer
+    k = fanLift(file)
+    if k = 1.0 then return color
+    r = int(((color >> 24) and &HFF) * k)
+    g = int(((color >> 16) and &HFF) * k)
+    b = int(((color >> 8) and &HFF) * k)
+    if r > 255 then r = 255
+    if g > 255 then g = 255
+    if b > 255 then b = 255
+    return rgb(r, g, b)
+end function
+
+
 ' Species catalog. Sprite sizes are baked into the sheets
 ' (tools/fish-render/make_sheets.py TARGET_W: 75-150 px wide at 720p).
 ' speed is px/s at 720p (near bucket); group = fish per spawn [min, max]
