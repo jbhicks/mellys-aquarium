@@ -2076,3 +2076,8 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   the bank-restrained eye-verdict.
 - **WAVE RE-WITNESSED + PUSHED AFTER 12-DAY PARK (2026-12-22):** the Dec-10 bank+lift wave
   sat uncommitted untouched; quick suite re-run on the same bytes before committing.
+- **DEPENDABOT LANDING DAY 2026-12-16 (recorded retroactively 2026-12-22):** 3 commits
+  on 2026-12-16 (#105 upload-artifact 4->7, #106 checkout 4->7, #107 setup-python 5->7)
+  touched .github/workflows ONLY — dependabot bumps pushed to main with no journal
+  line, which convicted coord-handoff when today's rebase pulled them into A's history.
+  Zero source/art/coord bytes changed by those commits.
