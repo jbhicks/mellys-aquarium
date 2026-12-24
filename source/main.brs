@@ -62,7 +62,7 @@ sub fillEllipse(target as object, cx as integer, cy as integer, rx as integer, r
             x1 = cx + halfW
             if x0 < 0 then x0 = 0
             if x1 > maxW then x1 = maxW
-            if x1 >= x0 then target.DrawLine(x0, yy, x1, yy, color)
+            if x1 >= x0 then target.DrawRect(x0, yy, x1 - x0 + 1, 1, color)
         end if
     end for
 end sub
@@ -89,11 +89,12 @@ sub paintBubbleBm(bm as object, r as integer)
         end if
         yy = cy + dy
         if inW < 0 then
-            bm.DrawLine(cx - outW, yy, cx + outW, yy, rim)
+            bm.DrawRect(cx - outW, yy, outW * 2 + 1, 1, rim)
         else
             if outW > inW then
-                bm.DrawLine(cx - outW, yy, cx - inW - 1, yy, rim)
-                bm.DrawLine(cx + inW + 1, yy, cx + outW, yy, rim)
+                lw = outW - inW
+                bm.DrawRect(cx - outW, yy, lw, 1, rim)
+                bm.DrawRect(cx + inW + 1, yy, lw, 1, rim)
             end if
         end if
     end for
@@ -846,9 +847,12 @@ sub spawnFish(ctx as object, atEdge as boolean)
     cohesion = cat.school
     for i = 0 to n - 1
         cruise = cruise0 * (0.92 + Rnd(0) * 0.16)
-        fx = x0 - dir * i * w * (0.55 + Rnd(0) * 0.5)
-        if not atEdge then fx = x0 + (Rnd(0) - 0.5) * w * 1.6
-        fy = y0 + (Rnd(0) - 0.5) * h * 1.4
+        if atEdge then
+            fx = x0 - dir * i * w * (0.95 + Rnd(0) * 0.45)
+        else
+            fx = x0 + (i - (n - 1) * 0.5) * w * 0.95 + (Rnd(0) - 0.5) * w * 0.5
+        end if
+        fy = y0 + ((i mod 3) - 1) * h * 0.78 + (Rnd(0) - 0.5) * h * 0.55
         if fy < yMin then fy = yMin
         if fy > yMax then fy = yMax
         f = {
@@ -1750,18 +1754,39 @@ sub initBackgroundLayout(ctx as object)
 end sub
 
 sub drawRayBand(bm as object, ray as object, pp as object, strength as float, col as integer, y0 as integer, y1 as integer, depth as float, bgW as integer, bgH as integer)
+    ' Soft cosine-feathered underwater light shaft: 18 symmetric nested horizontal
+    ' bands eliminate both hard polygon edges and Mach steps on daytime sun rays
+    ' and the night moonlight beam (runs only during background band renders).
     maxY = int(bgH * depth)
     yy = y0
     if yy mod 2 = 1 then yy = yy + 1
     while yy < y1 and yy <= maxY
         t = yy / (bgH * 1.0)
-        rx0 = int(ray.bx + ray.lean * t)
-        rx1 = int(ray.bx + ray.bw + (ray.lean - ray.bw * 0.4) * t)
-        if rx0 < 0 then rx0 = 0
-        if rx1 > bgW then rx1 = bgW
-        if rx1 > rx0 then
+        cx = ray.bx + ray.bw * 0.5 + (ray.lean - ray.bw * 0.2) * t
+        halfW = (ray.bw * 0.5) * (1.0 - 0.35 * t) * 1.45
+        if halfW > 2.0 then
             fade = 1.0 - yy / (maxY * 1.0)
-            bm.DrawRect(rx0, yy, rx1 - rx0, 2, lerpColor(waterAt(pp, yy, bgH), col, strength * ray.k * fade))
+            ' Smooth quadratic-ish vertical taper so shafts dissolve before the reef
+            vFade = fade * Sqr(fade)
+            baseK = strength * ray.k * vFade
+            if baseK > 0.002 then
+                wCol = waterAt(pp, yy, bgH)
+                ' Outer to inner nested bands (smoothstep bell profile: zero edge -> core)
+                for p = 0 to 17
+                    frac = 1.0 - p / 18.0
+                    bell = (p + 1) / 18.0
+                    k = baseK * bell * bell * (3.0 - 2.0 * bell)
+                    if k > 0.002 then
+                        rx0 = int(cx - halfW * frac)
+                        rx1 = int(cx + halfW * frac)
+                        if rx0 < 0 then rx0 = 0
+                        if rx1 > bgW then rx1 = bgW
+                        if rx1 > rx0 then
+                            bm.DrawRect(rx0, yy, rx1 - rx0, 2, lerpColor(wCol, col, k))
+                        end if
+                    end if
+                end for
+            end if
         end if
         yy = yy + 2
     end while
@@ -2490,7 +2515,7 @@ sub runAquarium()
     clockBm = CreateObject("roBitmap", { width: clockBmW, height: clockBmH, AlphaEnable: true })
     clockBm.Clear(&HFFFFFF00)
     clockSprite = compositor.NewSprite(clockX, clockY, CreateObject("roRegion", clockBm, 0, 0, clockBmW, clockBmH), 60)
-    if ctx.settings.clock = "off" then clockSprite.SetDrawable(false)
+    if ctx.settings.clock = "off" then clockSprite.SetDrawableFlag(false)
     fpsFrames = 0
     fpsMarkS = 0.0
     lastClockMin = -1
@@ -2899,8 +2924,8 @@ sub runAquarium()
         ' "off" leaves the sprite undrawn for the whole run.
         if ctx.settings.clock <> "off" then
             if nowS - lastClockMove > 60 then
-                clockX = int((Rnd(70) + 5) / 100.0 * W)
-                clockY = int((Rnd(60) + 5) / 100.0 * H)
+                clockX = int((Rnd(80) + 5) / 100.0 * W)
+                clockY = int((Rnd(16) + 4) / 100.0 * H)
                 clockSprite.MoveTo(clockX, clockY)
                 lastClockMove = nowS
             end if

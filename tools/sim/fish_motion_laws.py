@@ -1247,6 +1247,71 @@ sub Main()
     end if
     fmReport("FM09-LIGHT-DIM", dFails = 0, dWhy)
 
+    ' ---- FM10-VISUAL-LAWS: bubble ring equator, volumetric ray feathering, solo-pair spacing ----
+    vFails = 0 : vWhy = ""
+    ' (a) paintBubbleBm(bm, 4): clear centre + non-zero equator pixels on both left and right
+    bubBm = CreateObject("roBitmap", { width: 10, height: 10, AlphaEnable: true })
+    bubBm.Clear(&H00000000)
+    paintBubbleBm(bubBm, 4)
+    bubBm.Finish()
+    bLeft = bubBm.GetByteArray(1, 5, 1, 1)[3]
+    bMid  = bubBm.GetByteArray(5, 5, 1, 1)[3]
+    bRight = bubBm.GetByteArray(9, 5, 1, 1)[3]
+    if not (bLeft > 0 and bRight > 0 and bMid = 0) then
+        vFails = vFails + 1 : vWhy = vWhy + "bubble-ring(" + stri(bLeft).trim() + "," + stri(bMid).trim() + "," + stri(bRight).trim() + ") | "
+    end if
+    ' (b) drawRayBand: soft cosine-feathered horizontal falloff (core > mid > outer > water)
+    rayBm = CreateObject("roBitmap", { width: 400, height: 20, AlphaEnable: true })
+    ppNight = { top: &H15185AFF, mid: &H0B0B38FF, bot: &H04031CFF }
+    rayBm.Clear(waterAt(ppNight, 4, 720))
+    testRay = { bx: 150.0, bw: 100.0, lean: 0.0, k: 1.0 }
+    drawRayBand(rayBm, testRay, ppNight, 0.25, &HD0D4FFFF, 0, 10, 0.86, 400, 720)
+    rayBm.Finish()
+    rWater = rayBm.GetByteArray(10, 4, 1, 1)[0]
+    rOuter = rayBm.GetByteArray(135, 4, 1, 1)[0]
+    rMid   = rayBm.GetByteArray(165, 4, 1, 1)[0]
+    rCore  = rayBm.GetByteArray(200, 4, 1, 1)[0]
+    if not (rCore > rMid and rMid > rOuter and rOuter > rWater) then
+        vFails = vFails + 1 : vWhy = vWhy + "ray-feather(" + stri(rWater).trim() + "," + stri(rOuter).trim() + "," + stri(rMid).trim() + "," + stri(rCore).trim() + ") | "
+    end if
+    ' (c) Solo same-species personal-space separation pushes overlapping pair apart
+    sepCtx = fmMakeCtx(reefY)
+    parCat = invalid
+    for each cc in sepCtx.catalog
+        if cc.file = "parrotfish" then parCat = cc : exit for
+    end for
+    if parCat <> invalid then
+        parSet = fmMakeArtSet(parCat)
+        fa = fmMakeFish(sepCtx, "parrotfish", 0, parSet)
+        fb = fmMakeFish(sepCtx, "parrotfish", 0, parSet)
+        fa.id = 101 : fb.id = 102
+        fa.school = false : fb.school = false
+        fa.x = 400.0 : fa.y = 300.0 : fa.cx = 455.0 : fa.cy = 339.0
+        fb.x = 412.0 : fb.y = 304.0 : fb.cx = 467.0 : fb.cy = 343.0
+        fa.vx = 40.0 : fa.vy = 0.0 : fb.vx = 40.0 : fb.vy = 0.0
+        fa.ty = 300.0 : fb.ty = 304.0 : fa.tyT = 10.0 : fb.tyT = 10.0
+        sepCtx.fish = [fa, fb]
+        d0 = Sqr((fa.cx - fb.cx) * (fa.cx - fb.cx) + (fa.cy - fb.cy) * (fa.cy - fb.cy))
+        for st = 1 to 25
+            fa.cx = fa.x + fa.w * 0.5 : fa.cy = fa.y + fa.h * 0.5
+            fb.cx = fb.x + fb.w * 0.5 : fb.cy = fb.y + fb.h * 0.5
+            steerFish(sepCtx, fa, {}, st * 0.04, 0.04)
+            steerFish(sepCtx, fb, {}, st * 0.04, 0.04)
+            fa.x = fa.x + fa.vx * 0.04 : fa.y = fa.y + fa.vy * 0.04
+            fb.x = fb.x + fb.vx * 0.04 : fb.y = fb.y + fb.vy * 0.04
+        end for
+        fa.cx = fa.x + fa.w * 0.5 : fa.cy = fa.y + fa.h * 0.5
+        fb.cx = fb.x + fb.w * 0.5 : fb.cy = fb.y + fb.h * 0.5
+        d1 = Sqr((fa.cx - fb.cx) * (fa.cx - fb.cx) + (fa.cy - fb.cy) * (fa.cy - fb.cy))
+        if d1 <= d0 + 8.0 then
+            vFails = vFails + 1 : vWhy = vWhy + "solo-sep(d0=" + stri(int(d0)).trim() + ",d1=" + stri(int(d1)).trim() + ") | "
+        end if
+    end if
+    if vFails = 0 then
+        vWhy = "bubble-ring(" + stri(bLeft).trim() + ",0," + stri(bRight).trim() + ") ray-feather(" + stri(rWater).trim() + "<" + stri(rOuter).trim() + "<" + stri(rMid).trim() + "<" + stri(rCore).trim() + ") solo-sep(" + stri(int(d0)).trim() + "->" + stri(int(d1)).trim() + "px)"
+    end if
+    fmReport("FM10-VISUAL-LAWS", vFails = 0, vWhy)
+
     print "FISH_MOTION_LAWS DONE"
 end sub
 '''.replace("__REEF_Y__", str(reef_y))

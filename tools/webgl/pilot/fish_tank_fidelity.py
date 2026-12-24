@@ -126,7 +126,12 @@ def fish_pixels(name):
         # ink (moorish read 44% ink and x2.27/0% on the SAME frozen fish, 2026-11-11).
         # The white painted frame masks the fish by SHAPE only.
         s = np.asarray(Image.open(sil_path).convert('RGB')).astype(float)
-        fg = np.sqrt(((s - TANK_BG) ** 2).sum(-1)) > 160
+        # Measure the frame's own flat border background rather than assuming the
+        # legacy pre-V-09 dark TANK_BG constant (which diverges by >190 RGB from
+        # the current bright studio water colour on freshly-captured J-fish shots).
+        border = np.concatenate([s[0, :], s[-1, :], s[:, 0], s[:, -1]], axis=0)
+        bg = np.median(border, axis=0)
+        fg = np.sqrt(((s - bg) ** 2).sum(-1)) > 60
     else:
         fg = np.sqrt(((a - TANK_BG) ** 2).sum(-1)) > 90
     lab, k = ndimage.label(fg)

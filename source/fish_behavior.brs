@@ -357,33 +357,75 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
                 end if
             end if
         end if
-        minD = f.w * 0.7
-        m2 = minD * minD
+        minDx = f.w * 1.05
+        minDy = f.h * 0.92
+        if minDx < 36.0 * sc then minDx = 36.0 * sc
+        if minDy < 28.0 * sc then minDy = 28.0 * sc
         for each o in ctx.fish
             if o.schoolKey = f.schoolKey and o.id <> f.id then
                 dx = f.x - o.x
                 dy = f.y - o.y
-                d2 = dx * dx + dy * dy
-                if d2 > 1.0 and d2 < m2 then
-                    d = Sqr(d2)
-                    f.vx = f.vx + (dx / d) * 110 * sc * dt
-                    f.vy = f.vy + (dy / d) * 110 * sc * dt
-                end if
-                ' Soft shoal separation when overlapping closely in same school
-                if not resting and f.turn2 = invalid and f.turnT <= 0 and f.schoolKey <> "" then
-                    adx = Abs(dx)
-                    ady = Abs(dy)
-                    if adx < 38.0 * sc and ady < 24.0 * sc then
+                nx = dx / minDx
+                ny = dy / minDy
+                e2 = nx * nx + ny * ny
+                if e2 < 1.0 then
+                    if e2 < 0.0025 then
+                        ' Deterministic break when two fish spawn/stack on the same spot
                         sx = 1.0
-                        if dx < 0.0 then sx = -1.0
-                        if adx < 0.1 and f.id < o.id then sx = -1.0
+                        if f.id < o.id then sx = -1.0
                         sy = 1.0
-                        if dy < 0.0 then sy = -1.0
-                        if ady < 0.1 and f.id < o.id then sy = -1.0
-                        fx = 1.0 - adx / (38.0 * sc)
-                        fy = 1.0 - ady / (24.0 * sc)
-                        f.vx = f.vx + sx * 70.0 * sc * fx * dt
-                        f.vy = f.vy + sy * 55.0 * sc * fy * dt
+                        if (f.id mod 2) = 0 then sy = -1.0
+                        f.vx = f.vx + sx * 120.0 * sc * dt
+                        f.vy = f.vy + sy * 95.0 * sc * dt
+                    else
+                        e = Sqr(e2)
+                        push = 1.0 - e
+                        f.vx = f.vx + (nx / e) * 165.0 * sc * push * dt
+                        f.vy = f.vy + (ny / e) * 135.0 * sc * push * dt
+                    end if
+                end if
+            end if
+        end for
+        ' Subtle individual buoyancy variation breaks lockstep diagonal queues
+        if not resting and f.turn2 = invalid and f.turnT <= 0 then
+            f.vy = f.vy + Sin(nowS * (0.48 + (f.id mod 5) * 0.09) + f.phase) * 9.0 * sc * dt
+        end if
+    end if
+    ' Personal space for solo same-species pairs AND cross-species fish in the
+    ' same depth bucket: gentle vertical-biased separation so fish glide past
+    ' cleanly rather than pasting on top of each other.
+    if not hasTask and f.dashT <= 0 and f.fear < 0.05 and f.turn2 = invalid and f.turnT <= 0 then
+        for each o in ctx.fish
+            if o.id <> f.id and o.bucket = f.bucket and not (f.school and o.schoolKey = f.schoolKey) then
+                if o.schoolKey = f.schoolKey then
+                    ' Same-species solo pair (e.g. two parrotfish or moorish idols)
+                    sepX = (f.w + o.w) * 0.58
+                    sepY = (f.h + o.h) * 0.54
+                    pushX = 115.0
+                    pushY = 125.0
+                else
+                    sepX = (f.w + o.w) * 0.44
+                    sepY = (f.h + o.h) * 0.46
+                    pushX = 70.0
+                    pushY = 100.0
+                end if
+                dx = f.cx - o.cx
+                dy = f.cy - o.cy
+                if Abs(dx) < sepX and Abs(dy) < sepY then
+                    nx = dx / sepX
+                    ny = dy / sepY
+                    e2 = nx * nx + ny * ny
+                    if e2 < 1.0 then
+                        if e2 < 0.0025 then
+                            sy = 1.0
+                            if f.id < o.id then sy = -1.0
+                            f.vy = f.vy + sy * pushY * sc * dt
+                        else
+                            e = Sqr(e2)
+                            push = 1.0 - e
+                            f.vx = f.vx + (nx / e) * pushX * sc * push * dt
+                            f.vy = f.vy + (ny / e) * pushY * sc * push * dt
+                        end if
                     end if
                 end if
             end if
@@ -1730,8 +1772,8 @@ sub updateCleaner(ctx as object, dt as float)
     end if
     z = 19
     if night then
-        ' tucked under the plate coral for the night (behind the mid reef)
-        c.tx = c.hx + 6 * sc
+        ' tucked under the solid plate coral for the night (behind mid_reef)
+        c.tx = c.hx + 19 * sc
         c.ty = c.top + 10 * sc
         z = 14
     else if working then
@@ -1761,6 +1803,19 @@ sub updateCleaner(ctx as object, dt as float)
     if z <> c.z then
         c.z = z
         c.sprite.SetZ(z)
+    end if
+    wantSleep = false
+    if night then
+        sdx = c.tx - c.x
+        sdy = c.ty - c.y
+        if sdx * sdx + sdy * sdy < (16.0 * sc) * (16.0 * sc) then wantSleep = true
+    end if
+    if wantSleep <> c.sleeping then
+        c.sleeping = wantSleep
+        try
+            c.sprite.SetDrawableFlag(not wantSleep)
+        catch e
+        end try
     end if
     k = 7.0
     if working then k = 10.0

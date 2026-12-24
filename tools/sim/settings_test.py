@@ -318,6 +318,19 @@ end function
     live_errs = check_scene_component()
     one("live tree static SceneGraph + credits PASSES", live_errs, False)
 
+    # Roku ifSprite API guard: roSprite uses SetDrawableFlag(bool), never SetDrawable(bool).
+    main_src = open(os.path.join(ROOT, "source", "main.brs"), encoding="utf-8").read()
+    beh_src = open(os.path.join(ROOT, "source", "fish_behavior.brs"), encoding="utf-8").read()
+    bad_draw = [
+        fn for fn, txt in [("source/main.brs", main_src), ("source/fish_behavior.brs", beh_src)]
+        if re.search(r"\.SetDrawable\s*\(", txt)
+    ]
+    if "clockSprite.SetDrawableFlag(false)" not in main_src:
+        bad_draw.append("missing clockSprite.SetDrawableFlag(false)")
+    one("roSprite uses SetDrawableFlag (no SetDrawable crash)", bad_draw, False)
+    one("planted .SetDrawable(false) FAILS",
+        ["planted"] if re.search(r"\.SetDrawable\s*\(", "clockSprite.SetDrawable(false)") else [], True)
+
     print("SETTINGS SELFTEST: %s (%d of %d checks)"
           % ("PASS" if bad == 0 else "FAIL", n - bad, n))
     return 0 if bad == 0 else 1

@@ -3264,6 +3264,1441 @@
    "file": "B-turn-ytsnoutv1-f2.png",
    "md5": "ce25b0525b0172ff65fdfdd23e569333",
    "reason": "not recovered in the 2026-11-15 machine-transfer artifact bundle (shared bundle carries 6 puffer25 archival negatives); parity metrics stay enforced and the synthetic rejected-bake negative control remains the gate teeth"
+  },
+  {
+   "file": "B-turn-anthiasv29-f0.png",
+   "md5": "6298b0ddf8a4d89748374ad5d81c1bd8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-anthiasv29-f1.png",
+   "md5": "5a45bb80b7deb7d7c48ab5dc18ebeb35",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-anthiasv29-f2.png",
+   "md5": "44c974a8a87b07196c4eb62497e81540",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-humuhumub1-f0.png",
+   "md5": "a21f21ec0c01dd7e83be170f4ab9b364",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-humuhumub1-f1.png",
+   "md5": "5d29173a0fc3d45ac63453ab63d992dd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-humuhumub1-f2.png",
+   "md5": "c2f1630e3957d8ce9dd8f7a250a1b500",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-moorishv3-f0.png",
+   "md5": "6e38c56624b37b8aefde5f15a9fa6e13",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-moorishv3-f1.png",
+   "md5": "bc8a6da4329ece7857fb1bbd658b1617",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-moorishv3-f2.png",
+   "md5": "6e1515d1dc935c8a01857060f9606a4b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-can-f0.png",
+   "md5": "e72f0a549879d864fd98c58d8b4f9a50",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-can-f1.png",
+   "md5": "00db7cfbc1c7aa555f2e5a04523f4579",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-can-f2.png",
+   "md5": "6fe1ba92f21aba908728cac587f44a56",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-f0.png",
+   "md5": "48b0a661b08a631cd31c56af6d708194",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-f1.png",
+   "md5": "2eb42e6f2a397d9fc0980b84525fcdd5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-puffer-f2.png",
+   "md5": "f82fb0f09cddd6e17307047340c2d274",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f0.png",
+   "md5": "100aaec7c623bd6730c12a58809f2119",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f1.png",
+   "md5": "417021bafaa3f3554bc61412e45f0871",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f2.png",
+   "md5": "9243b9b0bc76e9dd5737a2f1e894d90d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f3.png",
+   "md5": "e3efe59db259ca06f3bb81be038ffa4c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f4.png",
+   "md5": "09932dc97a295b3ab35a3813f41e51f0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f5.png",
+   "md5": "dbdae13658e34bb785a39aa4f2512ef6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f6.png",
+   "md5": "48e48a549cf80dcda90543bcf6c3fd99",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f7.png",
+   "md5": "ec2f579710c73acf13327ee07e900e5e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f8.png",
+   "md5": "cb18fa14827247405c8180cc9cb65756",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f9.png",
+   "md5": "a8c84fbb31f1c4c24186b2d73ef5b3f5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f10.png",
+   "md5": "f3f9f015111f9b852ffdaa35a1a3e127",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f11.png",
+   "md5": "226724e753fee65330bb2992d255047c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f12.png",
+   "md5": "3ab33b1f71532e9aff932eb42434813b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f13.png",
+   "md5": "ee474a9d98070a9d7efabec1097ccaa9",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f14.png",
+   "md5": "a4856761258fff764609d1830dbab4d8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f15.png",
+   "md5": "97991af38522032b578eafcc0ec1e630",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f16.png",
+   "md5": "0af3e11e354cefb2554209daa1495745",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f17.png",
+   "md5": "0a2e7a6b318400fc8d8bc83ddf7ab4f6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f18.png",
+   "md5": "6be42eb9bfd2a955692f7f9b9baeb163",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f19.png",
+   "md5": "1deeedda46f192782c10b05bb72c58b8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f20.png",
+   "md5": "bb1db8202402f20f924ced3b0ca69a4e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f21.png",
+   "md5": "d0d2ac83dcfbb864230e40298d65209c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f22.png",
+   "md5": "0ad8998642e005d0d9f0edc2dd488347",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bachilles-f23.png",
+   "md5": "59b15025e00f8785bffd2672018529ba",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bachilles-f0.png",
+   "md5": "8b668b34dbc1070b4c0ba4c1b0281ac3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bachilles-f1.png",
+   "md5": "78940521bee04fccd119f5dee04fcfba",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bachilles-f2.png",
+   "md5": "a15a28889e9eb179ad48491a88fb94f2",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bachilles-f0.png",
+   "md5": "28827fe1ff53a3be6faa07e78ac2b8e6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bachilles-f1.png",
+   "md5": "d97dc6360c390ec6a7c84a180cc6dcbc",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bachilles-f2.png",
+   "md5": "40e4ecce6a29b3f5c867f375fe4ffdf5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bachilles-f3.png",
+   "md5": "3bf014f4ba3e771c6452ced4b97d857f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bachilles-f4.png",
+   "md5": "77458a8084e8775f74ee4ec8022dbcb0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f0.png",
+   "md5": "fdbfe7b327c0e9507bf723192668b789",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f1.png",
+   "md5": "777a638c9f80a44787972546e23e3a17",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f2.png",
+   "md5": "b69a89185031569f30be9c5386a89e80",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f3.png",
+   "md5": "1aaad8fb9b0adba0e7d142dafc1214ef",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f4.png",
+   "md5": "39edbbd809f1bd07097727b63f991c4d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f5.png",
+   "md5": "ee11a7bba5b9d1ef6e175db3ed560b59",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f6.png",
+   "md5": "f45e60e652d1495479f659479312a336",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f7.png",
+   "md5": "e87787f08eb5882d8336b692b6030220",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f8.png",
+   "md5": "e58e60266e6f90eed5e06166e4cc9d85",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f9.png",
+   "md5": "ac78d6fd2a155d76714116b753809678",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f10.png",
+   "md5": "a8acfc3219f987b3e69486c97b13a5ef",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f11.png",
+   "md5": "6e8d1a36c4af09dd69a440bcff93f0eb",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f12.png",
+   "md5": "3515c7073f3b2d17ed6a0629fbf04456",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f13.png",
+   "md5": "484deb74e2ef7a196d0464e4bd106a66",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f14.png",
+   "md5": "716601a51a3ae10fee06d4f2943f6329",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f15.png",
+   "md5": "6a720f1342565590333d14f36a42a242",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f16.png",
+   "md5": "f7448b167e7b9d81f23a59edde5b87c8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f17.png",
+   "md5": "4dd0aea853e2c39be0cd565663304bba",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f18.png",
+   "md5": "54aa8eae7938e8073704c1b749f6d91b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f19.png",
+   "md5": "688d7593ad0491b9461cf522cef59f7e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f20.png",
+   "md5": "86fef3ebb5d1356c8ec60108268cb2bc",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f21.png",
+   "md5": "ab98c0a0162a72a54f4673ddbd79f587",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f22.png",
+   "md5": "c0baa1bfad3103059d617bb2fc8485a7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bconvict-f23.png",
+   "md5": "e4b12f44a8fa0e5a88a23a57a79ce39b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bconvict-f0.png",
+   "md5": "75e1011647f7222e5c3595fe4a636516",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bconvict-f1.png",
+   "md5": "45bcbb0e1ec9c8c78e2b6bee1514292f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2bconvict-f2.png",
+   "md5": "cb738ba67251053db44b82a1129e9477",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bconvict-f0.png",
+   "md5": "5de83d696ecd77a5f1f56a9ffbfa3dfc",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bconvict-f1.png",
+   "md5": "1c70bca490149644d00e1b0643f44bfd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bconvict-f2.png",
+   "md5": "29e9447605db328ce2b5725ba5401cf9",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bconvict-f3.png",
+   "md5": "bb5ffe6a8fc66f19455a458ec91b1aaa",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2bconvict-f4.png",
+   "md5": "3cde41ed6eacbf5bf602493a0bb54b55",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f0.png",
+   "md5": "63458c0d52335522ed8bf5406387317d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f1.png",
+   "md5": "096e54573425bd5162b9056065501028",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f2.png",
+   "md5": "7d5316c9c90b0676d2c730b07254ab4a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f3.png",
+   "md5": "357e390eb1c33ee246892529d8da3911",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f4.png",
+   "md5": "9e32a0618e22ff1cd725cfa5e9ab94ee",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f5.png",
+   "md5": "87630cf0c8c421708b272ff1965a627f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f6.png",
+   "md5": "c04ac8dbdd9868fc40a74d29c9f3f5cf",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f7.png",
+   "md5": "1c9ac9a17ce019158302f8c51ec67cac",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f8.png",
+   "md5": "85a8b65299751d67396c6625abaed283",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f9.png",
+   "md5": "40d6d8fe3a8b95f7b43fb726713cef41",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f10.png",
+   "md5": "5076e6fc40183c5c39f964861c81dcbb",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f11.png",
+   "md5": "d31f32c945b9d91762c172753b60a1fd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f12.png",
+   "md5": "eaf7271303fbd5131fa8d4c6eaf3a74d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f13.png",
+   "md5": "23b0cc176844c1b44bcfe2fea2620036",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f14.png",
+   "md5": "bcbd0f3bf9dff7b83b9c503fa2ed37d2",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f15.png",
+   "md5": "bcf7c6258140d12fdcc6196d8fbbe728",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f16.png",
+   "md5": "2eae4690cd3dd4723e8d2fd41dbe059f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f17.png",
+   "md5": "d725cccf9f4726ad9861c8a61bac82f1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f18.png",
+   "md5": "44f095a6e707ab615a493ad635a9e953",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f19.png",
+   "md5": "0fb643924c1cb5cacafa3bcc3db7e12c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f20.png",
+   "md5": "8002a21d2a24d47507eb95884d9639ca",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f21.png",
+   "md5": "728784816ef1b1e62b7783487b925e35",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f22.png",
+   "md5": "e44b4cfbcf013229cd605f1cc44f2230",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2byellow-f23.png",
+   "md5": "d94c9b018109dd9a0e637e5b438b47a6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2byellow-f0.png",
+   "md5": "a05b615dfc296a9b6972a7158d04ad02",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2byellow-f1.png",
+   "md5": "53dac3936bac06caffeb24ea49e2b56f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2byellow-f2.png",
+   "md5": "d1a50f760e39591b1976d735d5b9eabb",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2byellow-f0.png",
+   "md5": "cd5c54dc41782546c78ae363274c8ce3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2byellow-f1.png",
+   "md5": "8c63d54e71f62739bb978ef77905bc43",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2byellow-f2.png",
+   "md5": "ba985532b6a419632a71a56f78f213d6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2byellow-f3.png",
+   "md5": "e17d97eeb2736cf92d2ae6dcebec4497",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2byellow-f4.png",
+   "md5": "1a4b9358dcf0249446552106f715c080",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f0.png",
+   "md5": "4b9b5c0bf412daed2c4c7b989ffa9da2",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f1.png",
+   "md5": "7bc6957102d989acda7d4d8bead5bc94",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f2.png",
+   "md5": "73e921f003d33854d26c89a6dfe3a058",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f3.png",
+   "md5": "23baa1571ae4a66b6580ff176db3867a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f4.png",
+   "md5": "b7f503953254889c774b2f6eac3f8078",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f5.png",
+   "md5": "213c16c60181ce6a8b3fc3251edecd39",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f6.png",
+   "md5": "2b5644830aeb69ed4a0928639ebe3f97",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f7.png",
+   "md5": "a318797f142e16b6fb3344814ab1ccdd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f8.png",
+   "md5": "8497aa801d2d6d9426bac3f294555741",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f9.png",
+   "md5": "0483a4a92161b7d51d43af8c93c69189",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f10.png",
+   "md5": "294d578b382d279d152841948e0690f7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f11.png",
+   "md5": "c4a6ab6672d10eb4b8770b36e6e78e66",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f12.png",
+   "md5": "47baeee76cf691b502e2cd6efb6cae65",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f13.png",
+   "md5": "969fd9b58c1131eb62ab6227f7f33f3b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f14.png",
+   "md5": "ced031b8ab9a7c3a9a1b447b0d7b7b2a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f15.png",
+   "md5": "7ec03bf0c77e6b2a85ec42d8b9fe4507",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f16.png",
+   "md5": "f620d751d421920c3da56556579f4e90",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f17.png",
+   "md5": "75d0fc92ff603e3dda45cc73a10d18c5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f18.png",
+   "md5": "123a7dec10a106f18059c07918457fe8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f19.png",
+   "md5": "4c2c66306c77b5ff74c5b053adc292c6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f20.png",
+   "md5": "a0a41d92f1e6ec3795a9f234c9de4729",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f21.png",
+   "md5": "a71a611b5acaea671f2dd5e01da90504",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f22.png",
+   "md5": "cc645b8b860735b2ecd8cbcb7ffac644",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bCTLachilles-f23.png",
+   "md5": "32631b2ad49e28ddc929057a166d72a0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f0.png",
+   "md5": "9ce229069f7b298c3ff43b9d354cbf8c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f1.png",
+   "md5": "8032bfb7853ba967e8d742858b8643fd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f2.png",
+   "md5": "dfcbdb7855ce6319c9bacfad7218a29b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f3.png",
+   "md5": "513f39fac2ae77b16be7db0b2ad20c60",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f4.png",
+   "md5": "cfaf95ca65ab34dec3e4612481019e2b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f5.png",
+   "md5": "df78d9bc0d7b073f1a3114e8e1d041de",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f6.png",
+   "md5": "3f88eb55d0ca45a59bf96c5181501098",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f7.png",
+   "md5": "04e67cdb87417bc03716863697e5862c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f8.png",
+   "md5": "79d0cab41da35e2ebdc751839a1552f2",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f9.png",
+   "md5": "8a077929b50b1e61ce3ec5e7b1f588f1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f10.png",
+   "md5": "8725e8d800d1f7c22c760696d04b833c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f11.png",
+   "md5": "9e93508a528f3d78d16af6228c3aaba7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f12.png",
+   "md5": "6b2af62dcb09bfb851a0d5d24b2730bb",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f13.png",
+   "md5": "2029f363b3403ed37d4fd7b8c4b13aee",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f14.png",
+   "md5": "9863e6ea56ab82f143d722c90325a0ae",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f15.png",
+   "md5": "689604a42cb2dd499aafeca1bae00a0f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f16.png",
+   "md5": "0586b42240934e6af8e9aa4dbea5c18a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f17.png",
+   "md5": "c458ce929af0f802214b0f9c53e3ac20",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f18.png",
+   "md5": "4fbdcb1c040fafdb0e4ea279b9190d0c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f19.png",
+   "md5": "19f7309b604a466de8873cf74b464ecc",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f20.png",
+   "md5": "e7bf6ce22a46d0e76ac0bfb8defe4e8c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f21.png",
+   "md5": "7c40eee90ec70e20f3dfddc873d84b68",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f22.png",
+   "md5": "1938d2bcafc5689f30aeebecd1034942",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2bALTachilles-f23.png",
+   "md5": "2f90b670762c051174f057ac844ec173",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f0.png",
+   "md5": "857e00944b64a12aa44bdbccebae7087",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f1.png",
+   "md5": "abdd067a90bfb768519da5af09e39e6d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f2.png",
+   "md5": "146e3b657f867af89a8c085b56547d9b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f3.png",
+   "md5": "3db84319f1e1915e3616135851d71413",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f4.png",
+   "md5": "4c75c085819e6f0fb4a140cc3d484201",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f5.png",
+   "md5": "89f83c45d0917b0873f0cc41164d2106",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f6.png",
+   "md5": "04d3e4dde28e89f668d1b4c797b0d3fd",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f7.png",
+   "md5": "e7d4d62b946487baf290d68abd88280c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f8.png",
+   "md5": "3d1fe7a6fa3c1b9a7e94d7ff66820fbe",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f9.png",
+   "md5": "793a65031b352d5d4799ed285b86df11",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f10.png",
+   "md5": "a13039bdd26b28527c84b1e59e7e5dab",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f11.png",
+   "md5": "4e931a818048706d9b4aa3716f18be9b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f12.png",
+   "md5": "4e25f3587406db6ef309fe83e8645f18",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f13.png",
+   "md5": "097af74e7f4013b032545b6b3396a3a0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f14.png",
+   "md5": "148bb04dbdd5f0e8eff5aaea39f4276a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f15.png",
+   "md5": "db9fae5a70d2281d3901c7a53919483e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f16.png",
+   "md5": "77c385837182826f6c6f4b636e20844c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f17.png",
+   "md5": "56d9ca9c8ad2e5f835f248a28afa4f57",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f18.png",
+   "md5": "66cb4279ac722c41fa1f1e523a90918b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f19.png",
+   "md5": "306392282cf022ea2daeda12a5052986",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f20.png",
+   "md5": "b8d16f4d0d33438ce28c52ae05a0057e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f21.png",
+   "md5": "c24be339d0c752812daef3c8e4cb3a5d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f22.png",
+   "md5": "46ca0aa46518e8caf1afcdd725aff63f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-S2cconvict-f23.png",
+   "md5": "351a8369059324e8538446727f33150d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2cconvict-f0.png",
+   "md5": "ebcea3a3b60202d130102ef7a576a1ae",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2cconvict-f1.png",
+   "md5": "a666ce4a74b1206a756172346f6c5027",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-S2cconvict-f2.png",
+   "md5": "2cf16b33f94e26f1c6f56141af429345",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2cconvict-f0.png",
+   "md5": "439eec273ed7b911adfa9612721664c7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2cconvict-f1.png",
+   "md5": "c96cbdc8e82d27cdd6b73c94cfdae09b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2cconvict-f2.png",
+   "md5": "88fe8946e66d0e90f00f484ffe0d30ec",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2cconvict-f3.png",
+   "md5": "d00b593ab32dac7d177d91753fb200f1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-S2cconvict-f4.png",
+   "md5": "a3512d1e259f06be1fe32ba9917eedb7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f0.png",
+   "md5": "68aee8d48e740ecab8803810e208d04c",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f1.png",
+   "md5": "6b7deffc1b97b618a97b470d0784357b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f10.png",
+   "md5": "5deb7d4f5b45895c681ccd1a6caf364f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f11.png",
+   "md5": "a96a2923595f54b576982524cf72166e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f12.png",
+   "md5": "ff645d467ccab17dc8f25b9b77703465",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f13.png",
+   "md5": "a1a643b72775bfc62f10d192cf2d0e60",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f14.png",
+   "md5": "df81a1ffc84adcdb65732e409f73dc77",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f15.png",
+   "md5": "ac329ff9796bfcacf7ceed67c829e826",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f16.png",
+   "md5": "cc9a386d3f3e7b4ccebf588014ab099d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f17.png",
+   "md5": "9db6adbae33376552b78a9f3910e4626",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f18.png",
+   "md5": "18298530c7c589767599bc970730d234",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f19.png",
+   "md5": "217d9317637f0d49b0e1692d4a874804",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f2.png",
+   "md5": "c379db17c57f0dabb8b1e887a3efc169",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f20.png",
+   "md5": "8809df6a7e4261a6bbcfd5ff49b8d504",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f21.png",
+   "md5": "8b4c60bf4e522f499a05670544b29c60",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f22.png",
+   "md5": "c646e6380d5683a4c141b2d03dab5600",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f23.png",
+   "md5": "d178ab3cbee2367a3ba9ce0080f6dcc1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f3.png",
+   "md5": "b7a1ba07e49536c425092c04b08ceac4",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f4.png",
+   "md5": "17d0d02f93f64e25f40cc6f36214f6b4",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f5.png",
+   "md5": "2e81a8c9a997b559fbc537acaed60704",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f6.png",
+   "md5": "6d0e2b5cf0a06645dadda29f1d77ed8e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f7.png",
+   "md5": "febfd16f8b5b1f9ba0fd9a418c872fc3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f8.png",
+   "md5": "aa47fa2e72af03e6ee233a8b2f700015",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-Q2queen-f9.png",
+   "md5": "3aaa92aa47857caec15b747a701f5b3a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-Q2queen-f0.png",
+   "md5": "e4e60579d94dfcab7ca28297e5ae71e3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-Q2queen-f1.png",
+   "md5": "b187609083670e715609e28917259ea1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-Q2queen-f2.png",
+   "md5": "9d4316bdba82ec298e9180a5d70b8574",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-Q2queen-f0.png",
+   "md5": "efb82bf74bddfba09241cbf130f8a3a4",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-Q2queen-f1.png",
+   "md5": "8ada044b142a20493050c8d8afe29111",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-Q2queen-f2.png",
+   "md5": "f14bd4da6692cfcafe08140dbdde5c74",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-Q2queen-f3.png",
+   "md5": "ad0e4a1c3d40fc27e0dcab8cb51d76c0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-Q2queen-f4.png",
+   "md5": "6e97e007b067cde1063cd46cec775c75",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f0.png",
+   "md5": "3158f7d872024b8575332e5d62065bd6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f1.png",
+   "md5": "818ffeb13c85d4039cf559d518279b08",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f2.png",
+   "md5": "9208310f892480f7077afbe59da31745",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f3.png",
+   "md5": "b62c9b18e4348579411f3a6ffc24ca6d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f4.png",
+   "md5": "10daabdc668581e34c99342b1c4955d3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f5.png",
+   "md5": "6165f9107de4ef0a40a69c6ad175d854",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f6.png",
+   "md5": "2bbec11eb89c08dcfff5ed05760075e2",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f7.png",
+   "md5": "e54a589ec5296aafa800f3f010b2ab89",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f8.png",
+   "md5": "e8768fe21e10d32c7f7c7aab06f8d2f3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f9.png",
+   "md5": "9197f577e745c888e7f3457d777b54b8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f10.png",
+   "md5": "760921ea5e4cf7828f749f551af1ab55",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f11.png",
+   "md5": "187c6297be0f12f820de846c1482e4f1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f12.png",
+   "md5": "21420756c4d0c97b87234181bd31b66e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f13.png",
+   "md5": "e30a35ce862c553bfb5938d67f2e37e1",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f14.png",
+   "md5": "dd81dc39ae34e625947840527470c0b6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f15.png",
+   "md5": "d5847f4ec3b63a661832b6cfb3bd8059",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f16.png",
+   "md5": "29566c9323eb2bc15111f080f0eaf76f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f17.png",
+   "md5": "d881df033e86bfc60691f13eba9f9c23",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f18.png",
+   "md5": "e5585edee1ebcfa8e2aec15b9573b8d5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f19.png",
+   "md5": "810e898e67129eabcd84f1f8971e16c6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f20.png",
+   "md5": "72e41ee06b6ef0f508beaa99c241f3ae",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f21.png",
+   "md5": "04bd6b0b96420747cad68777fe80efe0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f22.png",
+   "md5": "f227b340d2d0ae573ea2ba3c2ba4f422",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-pilot-QV4queen-f23.png",
+   "md5": "85895cc660344b11cb60beae54704758",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-QV4queen-f0.png",
+   "md5": "00a3080c031d0166895a5121b557d7e4",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-QV4queen-f1.png",
+   "md5": "2585521d58ff3d5deaabee4623819fc8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-QV4queen-f2.png",
+   "md5": "8f8019546ee3b26b937f9c4fbfabe619",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-QV4queen-f0.png",
+   "md5": "50e513a35e075d2920a35a1ef8c3884f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-QV4queen-f1.png",
+   "md5": "964a45abe916f02912654fb524e476dc",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-QV4queen-f2.png",
+   "md5": "067c116dfea39140e39173a68a19ae93",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-QV4queen-f3.png",
+   "md5": "05b1e39853c3704543bfee50d2166400",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B2-turn-QV4queen-f4.png",
+   "md5": "e77361ebfe0a55b0d12c9b29ec36990a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f0.png",
+   "md5": "ab1e77fc01bd401a61bf1bb0e669b90e",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f1.png",
+   "md5": "140c9c1d7731574ae760ff1a69097902",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f10.png",
+   "md5": "02b04aabc4933d49e073c00bb438d23a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f11.png",
+   "md5": "695f8c8fed94d8f4e4374dc9370db3d5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f12.png",
+   "md5": "aa18b0e88149edaace82dd4832aca2d5",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f13.png",
+   "md5": "07255b9e43935c00de7b8fa02eec40ca",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f14.png",
+   "md5": "6e110aa6a7ef2b2d9154b72699366620",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f15.png",
+   "md5": "9d728437919715695945d32cc46f497d",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f16.png",
+   "md5": "9f1d7351b9b088aecc901ab7737b39de",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f17.png",
+   "md5": "c5dae91db7725c097321b034763c5527",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f18.png",
+   "md5": "e0ad66fad87359d89301bd6bf0985d65",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f19.png",
+   "md5": "8d51bab40e775ebfe62e617a51744df8",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f2.png",
+   "md5": "08f5af83b7a1fb42469372609fca9177",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f20.png",
+   "md5": "9029dd470228a96e552ed8ce383359c6",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f21.png",
+   "md5": "c7ae1e52f1963296b97a760769f9ce57",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f22.png",
+   "md5": "46145872e2320fb09542cba300a518ee",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f23.png",
+   "md5": "9fbee78b5b224c7efb2255c2ef74fc79",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f3.png",
+   "md5": "4f85ac1419308b21bbdd6ce951cb1722",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f4.png",
+   "md5": "78762984d57bca1513266b62fcd7d2a0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f5.png",
+   "md5": "b8599fb576ddfee0ff3da36f992db8ac",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f6.png",
+   "md5": "705d84119aac5461c9d2a55d3cc91a6b",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f7.png",
+   "md5": "2ac620637df8490375b89f38034e6870",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f8.png",
+   "md5": "760de64c0c28956d97446c0da45547a7",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04SWIM-achilles-f9.png",
+   "md5": "c328226e0b70ee1ac710a0260719d133",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04TURN2-achilles-f0.png",
+   "md5": "547742a770193f6ce00c32a04701a820",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04TURN2-achilles-f1.png",
+   "md5": "5778b6c3f3aaec55d317a69317aa31b3",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04TURN2-achilles-f2.png",
+   "md5": "29b5cf5b4dded1d68321656e266b278a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04TURN2-achilles-f3.png",
+   "md5": "89e1746ccb835af3864c487f08adeb6a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "T04TURN2-achilles-f4.png",
+   "md5": "7dd33c987cc86e0d5279c7c74b1517c0",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-T04achilles-f0.png",
+   "md5": "5598430eedba80ab8edb1718cac17a7f",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-T04achilles-f1.png",
+   "md5": "71f3b846deebe8437e5b199b9b01040a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
+  },
+  {
+   "file": "B-turn-T04achilles-f2.png",
+   "md5": "f8d80ba2f1f40dc4498014fa5d68d40a",
+   "reason": "GC'd from tools/webgl/shots/ cache 2026-12-24 (post-verdict cleanup); parity metrics and synthetic rejected-bake negative control stay enforced"
   }
  ],
  "archival_note": "2026-11-15: 108 of 114 registered B-turn provenance negatives were git-ignored temp evidence on the source machine and did not transfer. Declared unavailable, not silently passed: the gate reports prov=archival and still runs parity + the synthetic control."

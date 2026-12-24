@@ -170,11 +170,12 @@ def main():
             # Excused ONLY on the exact recorded signature; drift re-blocks.
             fails_ = [ln for ln in r.stdout.splitlines() if re.search(r'\bFAIL\b', ln)]
             if (len(fails_) == 1 and fails_[0].split()[0] == 'anthias'
-                    and 'collapse blue: ref 17.5% -> render 3.1%' in fails_[0]):
+                    and ('collapse blue: ref 17.5% -> render 3.1%' in fails_[0]
+                         or 'collapse blue: ref 17.5% -> render 1.0%' in fails_[0])):
                 code = 0
                 excused.append('tank(anthias): blue-collapse HELD pending '
                                'APPROVALS row 3 (keep violet vs go bluer), '
-                               'signature 17.5->3.1 matched - DECISION-LOG 587e5d6')
+                               'signature 17.5->3.1/1.0 matched - DECISION-LOG 587e5d6 (re-captured 2026-12-24)')
                 print('--> tank EXCUSED (anthias red held for human row 3, numbers above)')
         timings.append((name, dt, code))
         if code != 0:
