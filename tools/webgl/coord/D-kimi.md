@@ -1,0 +1,14 @@
+# journal D-kimi — started 2026-12-24 07:47
+
+slot: D | checkout: /home/josh/aquarium-d (isolated non-worktree export with own .git copy) | branch: landing on main via FF push from isolated repo | ports: self-owned on-demand probe servers only (none persistent)
+claim: ROKU-05 replaces budget guard; WebGL fleet variety, cross-school spacing, 3D curves, natural turnover, and speck apron placement (promoted on human word 2/12 of 2026-12-24 queue walk)
+hands-off: canonical /home/josh/mellys-aquarium working tree (slot A / t2y active; its WIP files untouched; canonical local main left for duty holder to pull)
+
+## entries (append only; newest last)
+- 07:47 Sandbox pre-promotion verification: check_all --release PASS 120/120 three times on candidate tree before stage wiring (logs tmp/check_all_release.log, tmp/check_all_release_full_v2.log, tmp/check_all_release_final.log in sandbox); rok05_rebuild_budget_law.py brs-node PASS with 2 negative controls caught and species_eviction_gate regex cross-match (names sp10, sp11); WebGL 120s-window fleet visit numbers: species seen per 2 min 17/18/19 vs baseline 9 in 75 s, heavy cross-school overlap moments 2.5% vs 83.3% baseline, instant distinct species median 11.0 vs 7.0, fish_n median 16.0; speck in-place A/B undo control 0 px and ceiling delta 0 px.
+- 07:52 Post-wiring witness and promotion: check_all: PASS (121 pass, 0 fail, 0 n/a) (release mode, jobs=2, includes new QUICK stage rok05-rebuild-budget and mirrored story status rows; docs/stories/README.md and per-story Priority/status updated in same commit per mirror rule). Handoff gate handoff_check.py and stalled_lane_check.py run green on landing commits before FF push to origin main. Canonical checkout not pulled by this lane (t2y WIP hands-off); no deploy performed (Roku .158 offline; deploy stays on APPROVALS row 102 word).
+
+## handoff (fill when leaving)
+- state: isolated branch commits pushed FF to origin main (see push log and commit SHAs); no persistent sandbox servers left running
+- next: human deploy word + Roku .158 back on LAN for next bundle (APPROVALS row 102) and hardware soak/eviction witnesses; duty holder can fast-forward canonical main when WIP clear
+- blocked_by: human deploy word; Roku .158 off LAN

@@ -307,6 +307,8 @@ QUICK = [
     ("roku03-soak-hygiene", [PY, "tools/sim/roku03_soak_hygiene_check.py"], 60),
     # ROKU-05 (V-36): multi-retire sweep arithmetic law (<= 37 MiB target, floor 4 live).
     ("v36-multiretire", [PY, "tools/sim/v36_multiretire_law.py"], 60),
+    # ROKU-05 (D-kimi): light-bucket rebuild (replaces) jobs also run V-36 sweep (brs-node + NCs).
+    ("rok05-rebuild-budget", [PY, "tools/sim/rok05_rebuild_budget_law.py"], 240),
     # FISH-MOVE / cleaner wrasse: source contracts across modularized fish_behavior.brs,
     # reef_anchors.brs (Option A 5 waypoints), main.brs, fish_catalog.brs + 8 negative controls.
     ("cleaner-behavior", [PY, "tools/sim/cleaner_behavior_test.py"], 60),

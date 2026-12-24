@@ -6,11 +6,7 @@ and deployment the easiest path.
 
 ## ROKU-01 — Mandatory compile/package/art preflight and safe deployment
 
-**Priority/status:** M0/M5 / Done — gate wired end-to-end 2026-11-21 and device-witnessed
-across v0.25.30–v0.25.44 (`check_all --deploy`, `deploy_roku.py`, `verify_deploy.py`);
-v0.25.45 is packaged and gate-green; the Bedroom Roku `3820R2` (`.244`) clause was **retired by
-human word 2026-12-05** and never unblocked it
-developer mode (`APPROVALS` row 49).
+**Priority/status:** M0/M5 / Done — preflight/deploy gate chain wired and witnessed through v0.25.48 (deployed on .158 and witnessed 2026-12-09, identity aedf2b5f); next bundle deploy stays separately gated on APPROVALS row 102 and device availability
 
 ### Current evidence
 
@@ -142,8 +138,7 @@ readable without requiring a big-bang rewrite or new runtime dependency.
 
 ## ROKU-03 — Device memory, reboot, and long-soak confidence
 
-**Priority/status:** M0/M5 / Verification. Historical reboots are not proof of a
-current defect; do not rewrite allocation code without new evidence.
+**Priority/status:** M0/M5 / Verification — local log forensics: 2,856 LIVE stats samples across 4 logs read 0 below 25 fps, 0 error lines, memLevel normal; Dec 7 device-t resets adjudicated device-in-use (Hulu foreground), not crashes. .158 off LAN at 2026-12-24 check (ping 100% loss, ECP timeout); representative day-load species-churn soak resumes when device returns
 
 **2026-11-27 attempt:** a reconnect loop was armed against the witnessed
 v0.25.41 Option A package (`817156aa…`) for a >15-minute day/night soak. After
@@ -278,10 +273,7 @@ work, or captures a different tree than the report claims.
 
 ## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
 
-**Priority/status:** M5 / **Implemented in build 45 (`v0.25.45` staged; hardware soak
-`.244` clause retired 2026-12-05, `APPROVALS` row 49)** — originally closed on v0.25.30,
-reopened 2026-11-28 (`V-30`), and resolved on `main` via signed `V-30` (40 MiB law
-stands), `V-36` (multi-retire to ≤ 37 MiB), and `V-38` (lossless F12 12-cell swim fleet).
+**Priority/status:** M5 / Implemented in build 45 (V-30/V-36/V-38); light-rebuild (replaces) budget-guard gap closed on main (shared enforceFishArtBudget sweep + brs-node law rok05-rebuild-budget in QUICK, 2026-12-24). Soak forensics: v0.25.48 had 0 evictions because store-delta ran 6 starters (live=6, fishArtKiB max 11,545 of 40,960 KiB, libBaseUrl dormant by plan gate); v0.25.47 23-species resident sum was 40,337 KiB (623 KiB under trigger). Hardware eviction-on-load witness remains open
 
 ### Current evidence
 

@@ -200,6 +200,7 @@ let schoolSeq = 1;
 const MAX_FISH = 18;
 const MIN_FISH = 10;
 let spawnTimer = 1.0;
+let turnoverTimer = 4.5;
 const clamp = THREE.MathUtils.clamp;
 const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -411,13 +412,14 @@ function makeFish(spec, prep, o) {
   };
 }
 
-function spawnSchool(spec, atEdge) {
+function spawnSchool(spec, atEdge, maxN) {
   const prep = gltfCache.get(spec.glb);
   if (!prep) return 0;
   const room = MAX_FISH - fleet.length;
   if (room <= 0) return 0;
   let n = Math.floor(rand(spec.group[0], spec.group[1] + 0.999));
   n = Math.min(n, room);
+  if (maxN !== undefined && maxN !== null) n = Math.min(n, maxN);
   if (n < 1) return 0;
   const dir = Math.random() < 0.5 ? 1 : -1;
   const cruise = rand(spec.speed[0], spec.speed[1]);
@@ -431,8 +433,8 @@ function spawnSchool(spec, atEdge) {
   schools.set(school.id, school);
   // enter from just outside the camera, or seeded inside for the first look
   const x0 = atEdge
-    ? -dir * rand(27, 33)
-    : (((schoolSeq - 1) % 5) - 2) * 7.5 + rand(-2, 2);
+    ? -dir * rand(24, 29)
+    : ((((schoolSeq - 1) * 7) % 11) - 5) * 4.2 + rand(-1.0, 1.0);
   for (let i = 0; i < n; i++) {
     const len = lenBase * rand(0.88, 1.12);
     const y = clamp(y0 + rand(-2.0, 2.0), -4.7, 5.0);
@@ -516,10 +518,92 @@ function schoolSpacingConstraint() {
   }
 }
 
+// Cross-school / cross-species body spacing: V-71's floor above separates members
+// of one school only. Neighbouring schools otherwise pass straight through each
+// other along the sight line (soft 0.38*(lenA+lenB) steering force never holds a
+// gap). Gentle positional pass on cross-school pairs ONLY, leaving same-school
+// floors and x exit progression alone.
+const __fleetCSpaceVdir = new THREE.Vector3();
+const __fcsVA = new THREE.Vector3(), __fcsVB = new THREE.Vector3();
+const __fcsR = new THREE.Vector3(), __fcsU = new THREE.Vector3();
+function fleetBodySpacingConstraint() {
+  const cam = (typeof window !== 'undefined' && window.__camera) ? window.__camera : null;
+  let vdx = 0, vdy = 0, vdz = -1;
+  if (cam) {
+    const v = cam.getWorldDirection(__fleetCSpaceVdir);
+    vdx = v.x; vdy = v.y; vdz = v.z;
+  }
+  if (cam) {
+    cam.updateMatrixWorld(true);
+    __fcsR.setFromMatrixColumn(cam.matrixWorld, 0).normalize();
+    __fcsU.setFromMatrixColumn(cam.matrixWorld, 1).normalize();
+  }
+  for (let i = 0; i < fleet.length; i++) {
+    const a = fleet[i];
+    for (let j = i + 1; j < fleet.length; j++) {
+      const b = fleet[j];
+      if (a.school === b.school) continue;
+      const maxL = Math.max(a.len, b.len);
+      // (1) 3D body-centre floor 0.95 BL (bodies never pass through each other)
+      const minD = maxL * 0.95;
+      let dx = b.pos.x - a.pos.x, dy = b.pos.y - a.pos.y, dz = b.pos.z - a.pos.z;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < minD * minD) {
+        let nx, ny, nz, d = Math.sqrt(d2);
+        if (d < 1e-4) {
+          const s = ((i + j) % 2) ? 1 : -1;
+          nx = s; ny = 0.2; nz = 0.4;
+          const ul = Math.hypot(nx, ny, nz); nx /= ul; ny /= ul; nz /= ul;
+          d = 0;
+        } else {
+          nx = dx / d; ny = dy / d; nz = dz / d;
+        }
+        const corr = (minD - d) * 0.25;
+        a.pos.x -= nx * corr * 0.5; b.pos.x += nx * corr * 0.5;
+        a.pos.y = clamp(a.pos.y - ny * corr * 0.8, -4.8, 5.0);
+        b.pos.y = clamp(b.pos.y + ny * corr * 0.8, -4.8, 5.0);
+        a.pos.z -= nz * corr; b.pos.z += nz * corr;
+      }
+      if (!cam) continue;
+      // (2) image-plane floor in perspective-normalized screen units (x/depth, y/depth):
+      // separates near and far fish by screen angle, 0.80 of larger projected BL
+      __fcsVA.copy(a.pos).applyMatrix4(cam.matrixWorldInverse);
+      __fcsVB.copy(b.pos).applyMatrix4(cam.matrixWorldInverse);
+      const depA = Math.max(0.5, -__fcsVA.z), depB = Math.max(0.5, -__fcsVB.z);
+      const aNx = __fcsVA.x / depA, aNy = __fcsVA.y / depA;
+      const bNx = __fcsVB.x / depB, bNy = __fcsVB.y / depB;
+      const minN = 0.62 * Math.max(a.len / depA, b.len / depB);
+      const dxn = bNx - aNx, dyn = bNy - aNy;
+      const dn2 = dxn * dxn + dyn * dyn;
+      if (dn2 < minN * minN) {
+        let uxN, uyN, dn = Math.sqrt(dn2);
+        if (dn < 0.1 * minN) {
+          const s = ((i + j) % 2) ? 1 : -1;
+          uxN = 0.86 * s; uyN = 0.5;
+          const ul = Math.hypot(uxN, uyN); uxN /= ul; uyN /= ul;
+          dn = 0.1 * minN;
+        } else {
+          uxN = dxn / dn; uyN = dyn / dn;
+        }
+        const shiftN = (minN - dn) * 0.22;
+        const pwx = uxN * __fcsR.x + uyN * __fcsU.x;
+        const pwy = uxN * __fcsR.y + uyN * __fcsU.y;
+        const pwz = uxN * __fcsR.z + uyN * __fcsU.z;
+        const swA = shiftN * depA, swB = shiftN * depB;
+        a.pos.x -= pwx * swA * 0.35; b.pos.x += pwx * swB * 0.35;
+        a.pos.y = clamp(a.pos.y - pwy * swA, -4.8, 5.0);
+        b.pos.y = clamp(b.pos.y + pwy * swB, -4.8, 5.0);
+        a.pos.z -= pwz * swA; b.pos.z += pwz * swB;
+      }
+    }
+  }
+}
+
   const fish = { SPECIES, GLB, BAKE_GLB, gltfCache, loadGLB, prepare, makeFish, spawnSchool,
                  fleet, schools };
   fish.update = (dt, elapsedTime) => {
     schoolSpacingConstraint();
+    fleetBodySpacingConstraint();
     // school averages for cohesion + alignment
     for (const s of schools.values()) { s.n = 0; s.cx = 0; s.cy = 0; s.cz = 0; s.vx = 0; s.vy = 0; s.vz = 0; }
     for (const f of fleet) {
@@ -626,12 +710,15 @@ function schoolSpacingConstraint() {
       const desired = f.tmp2.set(0, 0, 0);
       let dist = 0;
       if (f.mode === 'cruise') {
-        // carry on across the tank, easing toward the depth/distance target,
-        // with a slow S-weave so the path is never a straight rail
-        desired.set(f.dir * cruise, (f.yT - f.pos.y) * 0.4, (f.zT - f.pos.z) * 0.35);
+        // carry on across the tank with a smooth bounded heading wander (curved
+        // 3D paths instead of locked broadside rails) and gentle depth pull
+        const yawOff = 0.75 * Math.sin(elapsedTime * 0.60 + f.wobPh) + 0.22 * Math.sin(elapsedTime * 1.35 + f.wobPh * 2.3);
+        const hx = f.dir * Math.cos(yawOff);
+        const hz = -f.dir * Math.sin(yawOff);
+        desired.set(hx * cruise, (f.yT - f.pos.y) * 0.32, hz * cruise + (f.zT - f.pos.z) * 0.22);
         const wv = elapsedTime * 0.36 + f.wobPh;
-        desired.z += Math.sin(wv) * f.speed * 0.20;
-        desired.y += Math.sin(wv * 0.83 + 1.7) * f.speed * 0.09;
+        desired.z += Math.sin(wv) * f.speed * 0.12;
+        desired.y += Math.sin(wv * 0.83 + 1.7) * f.speed * 0.16;
         if (f.pauseT > 0) desired.multiplyScalar(0.3);
       } else {
         const toT = f.tmp.set(f.graze.x - f.pos.x, f.graze.y - f.pos.y, f.graze.z - f.pos.z);
@@ -666,7 +753,7 @@ function schoolSpacingConstraint() {
         const dy = f.pos.y - o.pos.y;
         const dz = f.pos.z - o.pos.z;
         const d2 = dx * dx + dy * dy + dz * dz;
-        const minD = (o.school === f.school) ? f.len * 1.0 : (f.len + o.len) * 0.38;
+        const minD = (o.school === f.school) ? f.len * 1.0 : (f.len + o.len) * 0.50;
         if (d2 > 1e-4 && d2 < minD * minD) {
           const d = Math.sqrt(d2);
           const push = (1 - d / minD) * f.speed * 1.4;
@@ -708,7 +795,12 @@ function schoolSpacingConstraint() {
       }
 
       // steer: a slower lerp for wide arcs, a hard one for a chase
-      const steer = f.dashT > 0 ? 3.5 : (f.mode === 'hover' ? 3.0 : 1.1);
+      if (f.leaving && f.dashT <= 0) {
+        f.pauseT = 0;
+        const yl = 0.42 * Math.sin(elapsedTime * 0.48 + f.wobPh);
+        desired.set(f.dir * Math.cos(yl) * f.cruise * 1.08, -f.pos.y * 0.1, -f.dir * Math.sin(yl) * f.cruise * 1.05 - f.pos.z * 0.06);
+      }
+      const steer = f.dashT > 0 ? 3.5 : (f.mode === 'hover' ? 3.0 : 1.35);
       f.vel.lerp(desired, Math.min(1, dt * steer));
 
       // speed cap: scared and dashing fish move much faster
@@ -797,12 +889,32 @@ function schoolSpacingConstraint() {
       }
     }
 
+    // scheduled turnover: every few seconds one fish from the most numerous
+    // species opts to swim off (flagged, exits normally past |x|>40, never pops)
+    turnoverTimer -= dt;
+    if (!window.__pauseSpawn && turnoverTimer <= 0) {
+      const tc = {};
+      for (const f of fleet) if (!f.leaving) tc[f.spec.id] = (tc[f.spec.id] || 0) + 1;
+      let maxC = 0;
+      for (const k in tc) if (tc[k] > maxC) maxC = tc[k];
+      const cands = fleet.filter(f => !f.leaving && tc[f.spec.id] === maxC);
+      if (cands.length) cands[(Math.random() * cands.length) | 0].leaving = true;
+      turnoverTimer = rand(4.0, 6.5);
+    }
     // keep the tank populated: new schools enter from off-screen
     spawnTimer -= dt;
-    if (!window.__pauseSpawn && fleet.length < MIN_FISH && spawnTimer <= 0) {
-      const live = SPECIES.filter(sp => gltfCache.has(sp.glb));
-      if (live.length) spawnSchool(live[(Math.random() * live.length) | 0], true);
-      spawnTimer = rand(0.8, 2.4);
+    if (!window.__pauseSpawn && fleet.length < MIN_FISH + 4 && spawnTimer <= 0) {
+      for (let k = 0; k < 4 && fleet.length < 17; k++) {
+        const counts = {};
+        for (const f of fleet) counts[f.spec.id] = (counts[f.spec.id] || 0) + 1;
+        const live = SPECIES.filter(sp => !sp.filmOnly && gltfCache.has(sp.glb));
+        const fresh = live.filter(sp => !counts[sp.id]);
+        const pool = fresh.length ? fresh : live.filter(sp => (counts[sp.id] || 0) < 3);
+        const pickFrom = pool.length ? pool : live;
+        if (!pickFrom.length) break;
+        spawnSchool(pickFrom[(Math.random() * pickFrom.length) | 0], true);
+      }
+      spawnTimer = rand(1.5, 3.0);
     }
     for (const [id, sc] of schools) {
       if (!fleet.some(f => f.school === sc)) schools.delete(id);

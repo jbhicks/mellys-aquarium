@@ -1828,3 +1828,9 @@ counts inside-box pixels and every read settles first. Nobody has a mechanism.
   (3) **Live RTX 4070 Ti `--gpu` check (`:8102`):** confirmed `NVIDIA GeForce RTX 4070 Ti Direct3D11`, 0 console/shader/page errors on `reef.js` + `main.js`, 113-coral arrival in `11.13s`, `reef_screen_density.py --gpu` `15.03s`, `witness_pass.py --gpu` 6/6 views `16.48s`.
   (4) **FISH-MOVE-02 GPU audit (`pitchbank_film.py --gpu` + `--shot-port`):** filmed 19/19 3D species (209 frames) in `74.34s` into scratch (shipped `images/fish/*` untouched): 6/19 V-18 PASS, 8/13 PCA-sign fallback only (missing inline 3D roll -> 14/19), 1 hairline yaw30 (`ornate_butterfly`), 4 silhouette geometry limits.
   **CLOSED 2026-12-09;** NEXT: none.
+
+- [x][~D-kimi] **ROKU-05 rebuild budget guard + WebGL variety/spacing/turnover/speck promotion (2026-12-24, isolated repo `/home/josh/aquarium-d`, human word 2/12 queue walk)**
+  (1) `source/main.brs`: extracted V-36 sweep into `enforceFishArtBudget(ctx)` and ran it on `job.replaces` completion too (both job loops). New `tools/sim/rok05_rebuild_budget_law.py` executes real `main.brs` in `brs-node` (multi-retire to 35,000 KiB from 42,000, under-budget no-drop, floor-4 hold, `species_eviction_gate` regex cross-match) with 2 mutation negative controls caught; wired into QUICK as `rok05-rebuild-budget`.
+  (2) Studio-only WebGL (`fish.js`, `main.js`, `coral.js`): GLB-load spawn race gate, diverse boot seed (12-14 species), perspective cross-school spacing, curved cruise heading wander, scheduled natural departures (no mid-screen pops), absent-first batch refills, speck rubble aprons. Signed PSYCHE/caustics/shadow/V-71 spacing function untouched.
+  (3) Docs mirror rows synced (`REEF-05`, `ROKU-05`, `ROKU-03`, `ROKU-01`, `REL-06`) in same commit. Witness: check_all: PASS (121 pass, 0 fail, 0 n/a).
+  **CLOSED 2026-12-24;** NEXT: none (deploy + hardware soak gated on human deploy word and Roku .158 returning to LAN).

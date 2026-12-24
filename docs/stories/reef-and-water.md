@@ -579,9 +579,7 @@ path.
 
 ## REEF-05 — Layered reef depth, density and detail
 
-**Priority/status:** M2 / Staged now, one hero replacement per milestone
-(the brain coral, Pavona plate and foreground lobe have already shipped by
-this route).
+**Priority/status:** M2 / In progress (standing hero-replacement cadence) — V-72 E residual lane REEF-09 closed by V-78 = A (2026-12-24, fea8fa3: near [3, 26] keeps 3D scan, mid/far crossed cutouts stay); density, sand-line, anchor, and seam slices closed by measurement; next slice is the next single hero art batch (art class)
 
 ### Current evidence
 

@@ -791,7 +791,18 @@ export function buildCorals(scene, sharedUniforms) {
         at = new THREE.Vector3(Math.max(-30, Math.min(30, px)), -8.06,
                                Math.max(-34, Math.min(26, pz)));
       } else {
-        at = new THREE.Vector3(crand(-30, 30), -8.06, crand(-34, 16));
+        // outer rubble apron around a bommie (deterministic golden-angle sector from i;
+        // 0 rnd() and 2 crand() calls on every path so PRNG streams after specks stay bit-identical)
+        if (bommieCenters.length) {
+          const bc = bommieCenters[(i * 7) % bommieCenters.length];
+          const ang = i * 2.399963 + crand(-0.30, 0.30);
+          const r = bc[2] * (4.6 + 2.8 * ((i * 0.61803398875) % 1)) + crand(-0.7, 0.7);
+          const px = bc[0] + Math.cos(ang) * r, pz = bc[1] + Math.sin(ang) * r;
+          at = new THREE.Vector3(Math.max(-30, Math.min(30, px)), -8.06,
+                                 Math.max(-34, Math.min(16, pz)));
+        } else {
+          at = new THREE.Vector3(crand(-30, 30), -8.06, crand(-34, 16));
+        }
       }
       for (const g of geos) {
         g.applyMatrix4(rot);

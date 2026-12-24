@@ -474,6 +474,12 @@ sub activateSpecies(ctx as object, key as string)
     ' peaking ABOVE the measured allocation-failure onset (51.0-52.3 MiB +
     ' transient, DECISION-LOG 2026-11-21). Retiring to target puts the worst
     ' peak plus <=6 MiB transients back under the wall with margin.
+    enforceFishArtBudget(ctx)
+end sub
+
+' V-36 shared budget sweep: also run by light-rebuild job completion
+' (job.replaces <> invalid) so replaced sets face the same trigger-to-target law.
+sub enforceFishArtBudget(ctx as object)
     if fishArtBytes(ctx) > artBudgetBytes() then
         ' brs compilers reject the `do while` form (device OS 16.0.4 incident
         ' dc3c4ef; sim engine measured 2026-11-29) - plain loop-while idiom only.
@@ -492,6 +498,7 @@ sub runArtQueue(ctx as object)
         while not artJobStep(ctx, job)
         end while
         if not job.failed and job.replaces = invalid then activateSpecies(ctx, job.cat.file)
+        if not job.failed and job.replaces <> invalid then enforceFishArtBudget(ctx)
     end while
 end sub
 
@@ -518,6 +525,7 @@ function artMaintenance(ctx as object) as boolean
     if artJobStep(ctx, job) then
         ctx.artJob = invalid
         if not job.failed and job.replaces = invalid then activateSpecies(ctx, job.cat.file)
+        if not job.failed and job.replaces <> invalid then enforceFishArtBudget(ctx)
     end if
     return true
 end function

@@ -268,6 +268,7 @@ async function boot() {
     })();
     return;
   }
+  window.__pauseSpawn = true; // hold refills until boot seed completes (no random edge schools mid-GLB load)
   const need = [...new Set(SPECIES.filter(s => !s.filmOnly).map(s => s.glb))];
   await Promise.all(need.map(async (id) => {
     try {
@@ -279,8 +280,27 @@ async function boot() {
   }));
   // seed one school of each species already inside the tank, spread across
   // the width, so the opening view is a full reef and not a random subset
-  const live = SPECIES.filter(s => gltfCache.has(s.glb));
-  for (const sp of live) spawnSchool(sp, false);
+  const live = SPECIES.filter(s => !s.filmOnly && gltfCache.has(s.glb));
+  // shuffle a copy (Fisher-Yates) so each visit draws a different reef cast
+  const shuffled = [...live];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+  }
+  // two school anchors of school-loving species (each capped at 4 fish), then
+  // one fish of every other species not yet present until MAX_FISH room is full
+  const schoolers = shuffled.filter(sp => sp.school >= 0.7);
+  let anchors = 0;
+  for (const sp of schoolers) {
+    if (anchors >= 2) break;
+    if (spawnSchool(sp, false, 4) > 0) anchors++;
+  }
+  for (const sp of shuffled) {
+    if (fleet.some(f => f.spec.id === sp.id)) continue;
+    spawnSchool(sp, false, 1);
+  }
+  window.__pauseSpawn = false;
+  window.__bootSeeded = true;
   if (!fleet.length) {
     hud.textContent = 'no fish models found - see tools/webgl/README.md';
     return;
