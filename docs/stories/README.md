@@ -31,12 +31,13 @@ a species-specific exception is considered.
 Evidence basis: `docs/CURRENT-STATE.md`, `docs/APPROVALS.md`, `docs/DECISION-LOG.md`,
 and `main` tip `c045f8d` + Wave 2+3 working tree (2026-12-23/24).
 
-**Device facts.** `3830R` **`.158`** is on-LAN, `developer-enabled=true`, and now holds
-**`v0.25.49`** (deployed + md5 identity-matched 2026-12-24 from `1dd0787`, `14,433,541 B`,
-`md5 = 27cc49aa58f64eff036082976d1575e3`; runtime screensaver trigger/soak pending idle timeout
-or Preview on `.158`; supersedes `v0.25.48`). `3820R2` **`.244`** was retired by human word
-2026-12-05. `origin/cdn` (`569971e`) now serves all 47 store-delta sheets (`17` swim + `17`
-turn2 + `13` bank, `3,077,681 B`, `library.json` `sha12 = 7ba408b997ce`, `HTTP/2 200`).
+**Device facts.** `3830R` **`.158`** is on-LAN, `developer-enabled=true`, and runs
+**`v0.25.49`** (deployed + **`VERIFY OK [PRODUCTION]`** 2026-12-24 from `1dd0787`,
+`14,433,541 B`, `md5 = 27cc49aa58f64eff036082976d1575e3`, `RUNNING via <screensaver> id=dev
+v0.25.49: Melly's Aquarium`, device compile `159 ms` / `AppCompileComplete 463 ms`; supersedes
+`v0.25.48`). `3820R2` **`.244`** was retired by human word 2026-12-05. `origin/cdn` (`569971e`)
+now serves all 47 store-delta sheets (`17` swim + `17` turn2 + `13` bank, `3,077,681 B`,
+`library.json` `sha12 = 7ba408b997ce`, `HTTP/2 200`).
 
 **Open human sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
 `V-77`..`V-82` were signed and executed 2026-12-24 (`40°` bank entry, `REEF-09` keep near
