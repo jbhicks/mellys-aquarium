@@ -184,7 +184,7 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-06 — Compose one reef, not a collage of props (top visual priority)
 
-**Priority/status:** M2 / In progress — V-16 shadow-floor lift authorized on Option A layers by human word 2026-12-24 (APPROVALS row 117): candidate-only hue-preserving lift of <luma 25 overhang crevice pixels with floor and grounding gates and before/after panel, then hub VERIFY card; all 4 REEF-06e levers closed (06e-P 35566f1) and Option A sand-occlusion shipped (open middle sand 0.13% <25); promotion requires signed human verdict
+**Priority/status:** M2 / Done (V-82 = A mild floor lift signed and promoted 2026-12-24, APPROVALS row 117 / hub V-82): fg_left.png, fg_right.png, and mid_reef.png promoted from sha-pinned candidate A (alpha outlines byte-equal to shipped; sand_floor, bg_reef, and manifest untouched); opaque <25 luma dropped on fg_left 36.52% to 1.68%, fg_right 22.43% to 0.82%, mid_reef 18.72% to 0.46%, with 0 dark pockets >=50 px on all three layers; all 4 REEF-06e levers, Option A sand-occlusion, and V-16 shadow-floor direction now closed; Roku package picks up new layers on next gated build/deploy
 
 ### Current evidence (the sticker problem)
 

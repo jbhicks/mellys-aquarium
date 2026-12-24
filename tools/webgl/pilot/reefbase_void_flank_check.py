@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Pin the V-16 / REEF-06e Option A flank-overhang void baseline (no art lift).
+"""Pin the V-16 / REEF-06e Option A flank-overhang void baseline (V-82 = A re-pin).
 
 VERIFY-16 (SIGNED 2026-11-25, "Lift shadow floor") was measured on pre-Option-A
-scenery. After Option A (bdb7035), the 2026-12-02 re-measure and this tip
-re-measure agree: open middle sand is clean (0.13% < luma 25, 0 void-class
-blobs); crushed pockets sit in flank overhangs/crevices (7.14% static /
-10.72% full_day). Art / shadow-floor lift stays human-gated.
+scenery. After V-82 = A (mild floor lift, human-signed 2026-12-24, APPROVALS rows
+117 and 121), candidate A layers were promoted on fg_left/fg_right/mid_reef.
+Re-pinned 2026-12-24: open middle sand unchanged and clean (0.13% < luma 25,
+0 void-class blobs); full_day reef-base <25 share dropped 10.54% -> 2.99%
+(21 -> 9 void blobs). Prior pre-lift pins live in git history and
+pilot/fixtures/reef06_floor_lift_cand_v1.txt (ctrl block).
 
 This stage:
   1. Attests pilot/fixtures/reefbase_void_option_a_v1.txt (invented numbers
@@ -33,31 +35,32 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 DEFAULT = os.path.join(HERE, "fixtures", "reefbase_void_option_a_v1.txt")
 DEFAULT_SCENERY = os.path.join(ROOT, "images", "scenery")
 
-# Measured 2026-12-09 post Option A sand-occlusion mask clean (clean_occluder_sand.py):
-# open middle sand unchanged (0.13%, 0 voids); flank overhangs improved (10.72%->10.54%, 23->21 voids).
+# Measured 2026-12-24 after V-82 = A mild floor-lift promotion (human walk item 2/7, APPROVALS row 121):
+# open middle sand unchanged (0.13%, 0 voids); full_day reef_base <25 improved (10.54% -> 2.99%, 21 -> 9 voids).
+# Zero-tolerance exact-pin drift check; fixture_errors / live_errors logic unchanged.
 PIN = {
     "MEASURED_PROBE_RUN": "yes",
     "INSTRUMENT": "reefbase_void_recheck.py",
     "SCENERY_DIR": "images/scenery",
     "LAYER_BG_REEF_SHA12": "f5d13009f95b",
-    "LAYER_MID_REEF_SHA12": "136b1dd806a6",
+    "LAYER_MID_REEF_SHA12": "67787f25f17d",
     "LAYER_SAND_FLOOR_SHA12": "72bccc4344c4",
-    "LAYER_FG_LEFT_SHA12": "8e6fb116a15b",
-    "LAYER_FG_RIGHT_SHA12": "50c2684b8a74",
+    "LAYER_FG_LEFT_SHA12": "389234557b4f",
+    "LAYER_FG_RIGHT_SHA12": "612710708cf3",
     "OPEN_SAND_FULL_DAY_LT25_PX": "138",
     "OPEN_SAND_FULL_DAY_LT25_PCT": "0.13",
     "OPEN_SAND_FULL_DAY_VOID_COUNT": "0",
     "OPEN_SAND_FULL_DAY_SOFT_COUNT": "5",
-    "REEF_BASE_STATIC_LT25_PX": "23561",
-    "REEF_BASE_STATIC_LT25_PCT": "7.19",
-    "REEF_BASE_STATIC_VOID_COUNT": "16",
-    "REEF_BASE_STATIC_SOFT_COUNT": "9",
-    "REEF_BASE_FULL_DAY_LT25_PX": "34548",
-    "REEF_BASE_FULL_DAY_LT25_PCT": "10.54",
-    "REEF_BASE_FULL_DAY_VOID_COUNT": "21",
-    "REEF_BASE_FULL_DAY_SOFT_COUNT": "8",
-    "REEF_BASE_FULL_DAY_TOP3_LAYERS": "fg_right,fg_left,bg_reef",
-    "ART_LIFT": "human-gated",
+    "REEF_BASE_STATIC_LT25_PX": "11295",
+    "REEF_BASE_STATIC_LT25_PCT": "3.45",
+    "REEF_BASE_STATIC_VOID_COUNT": "11",
+    "REEF_BASE_STATIC_SOFT_COUNT": "14",
+    "REEF_BASE_FULL_DAY_LT25_PX": "9785",
+    "REEF_BASE_FULL_DAY_LT25_PCT": "2.99",
+    "REEF_BASE_FULL_DAY_VOID_COUNT": "9",
+    "REEF_BASE_FULL_DAY_SOFT_COUNT": "23",
+    "REEF_BASE_FULL_DAY_TOP3_LAYERS": "sand_floor,bg_reef,sand_floor",
+    "ART_LIFT": "V-82=A-mild",
 }
 
 
@@ -168,8 +171,8 @@ def write_fixture(path: str, overrides: dict[str, str] | None = None) -> None:
             continue
         lines.append("%s=%s" % (k, v))
     lines.append(
-        "VERDICT: PASS — middle sand clean 0.13%; flank overhangs 7.14%/10.72%; "
-        "art lift human-gated"
+        "VERDICT: PASS — middle sand clean 0.13%; V-82=A mild floor lift: "
+        "full_day base 2.99% under 25; art_lift=V-82=A-mild"
     )
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

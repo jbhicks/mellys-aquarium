@@ -10,6 +10,10 @@ hands-off: canonical /home/josh/mellys-aquarium working tree (slot A / t2y activ
 
 - 08:48 Queue walk human decisions 1–14 recorded (13 new APPROVALS rows 108–120, DECISION-LOG section, mirrored story statuses for FISH-ART-10/05, FISH-MOVE-04, FLEET-01, REEF-03/06, REL-07, body carry into REEF-05 and REL-07 measured notes, RELEASE-RUNBOOK backup audit). Docs-wave witness: check_all: PASS (121 pass, 0 fail, 0 n/a). Card V-82 for REEF-06 shadow-floor lift prepared separately after candidate measurement.
 
+- Card V-82 staged in isolated repo and verified: curated body grade 3.9 ease 83.9 (bar <=10 / >=55), jargon 0, card_number_audit 28/28 numbers PASS, review_page_selftest ALL CONTROLS PASSED, prose-guard 0 uncovered; two candidates pass floor_gate 10/10 laws and caustics_gate ALL LAWS PASS with alpha masks unchanged. Served live on :8094/verify.html from card-scoped files in canonical (uncommitted there by design so hub serves them; t2y WIP untouched). Card-wave release witness: check_all: PASS (121 pass, 0 fail, 0 n/a). No card commit pushed yet (awaits explicit card push word).
+
+- 09:39 V-82 signed A (mild floor lift) by human walk item 2/7 (`record_verdict.py` rc 0, `--check` PASS); promoted sha-pinned A layers into `images/scenery/` and closed `REEF-06` mirror (`Done`, `Waits on: —`), APPROVALS row 121 recorded. Pre-promotion card-wave witness `check_all: PASS (121 pass, 0 fail, 0 n/a)` was measured on pre-promotion tree; post-promotion witness (after user-approved reefbase-void-flank re-pin to V-82 = A values, logic/open-sand pins unchanged): check_all: PASS (121 pass, 0 fail, 0 n/a).
+
 ## handoff (fill when leaving)
 - state: isolated branch commits pushed FF to origin main (see push log and commit SHAs); no persistent sandbox servers left running
 - next: human deploy word + Roku .158 back on LAN for next bundle (APPROVALS row 102) and hardware soak/eviction witnesses; duty holder can fast-forward canonical main when WIP clear

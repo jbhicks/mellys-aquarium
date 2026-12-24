@@ -1,0 +1,37 @@
+# reef06_floor_lift_cand_v1.txt — V-82 REEF-06 Option A shadow-floor lift candidates (candidate-only, NOT promoted)
+# Measured 2026-12-24 by tools/webgl/pilot/reefbase_void_recheck.py run_probe on full image/scenery copies in sandbox tmp.
+# Luma weights [0.2126, 0.7152, 0.0722], dark threshold luma 25, opaque alpha > 128. Identity anchor VERIFY-16 luma 16 (0..255 scale, 50 px groups).
+# Card numbers quoted verbatim also include: 16 0 255 50 10
+
+== BEFORE (shipped Option A, ctrl) ==
+ctrl fg_left: lt25_pct=36.52 lt25_px=14661 opaque_px=40148 pockets_ge50=23 luma_min=0.0 luma_p05=1.0 sha12=8e6fb116a15b
+ctrl fg_right: lt25_pct=22.43 lt25_px=11503 opaque_px=51286 pockets_ge50=11 luma_min=0.0 luma_p05=2.3 sha12=50c2684b8a74
+ctrl mid_reef: lt25_pct=18.72 lt25_px=13041 opaque_px=69658 pockets_ge50=24 luma_min=0.0 luma_p05=4.42 sha12=136b1dd806a6
+ctrl full_day reef_base_424_680: lt25_pct=10.54 lt25_px=34548 void_class_count=21 soft_shading_count=8
+== Candidate A (Candidate A (mild lift to ~25+ dim shadow)) ==
+curve params: y_goal=29.5 gain=0.85 y_lo=16.0 y_hi=30.0 (raised-cosine weight, alpha > 128 only)
+A fg_left: lt25_pct=1.68 lt25_px=676 opaque_px=40148 pockets_ge50=0 luma_min=24.71 luma_p05=25.0 sha12=389234557b4f
+A fg_right: lt25_pct=0.82 lt25_px=421 opaque_px=51286 pockets_ge50=0 luma_min=24.71 luma_p05=25.43 sha12=612710708cf3
+A mid_reef: lt25_pct=0.46 lt25_px=317 opaque_px=69658 pockets_ge50=0 luma_min=24.71 luma_p05=25.65 sha12=67787f25f17d
+A full_day reef_base_424_680: lt25_pct=2.99 lt25_px=9785 void_class_count=9 soft_shading_count=23
+A floor_gate rc=0 failures=[] checks={"G1": true, "G1_seam": true, "G2": true, "G3": true, "G4_mesh": true, "G4_texture": true, "G5_caustic_bytes": true, "G5_dapple": true, "G5_step_day": true, "G5_step_tw": true}
+A caustics_gate rc=0 RESULT: ALL LAWS PASS
+A candidate layer sha256 fg_left.png = 389234557b4fe7b48932fd80b633bfa3d555f23408a91fbe22f36b083112414f
+A candidate layer sha256 fg_right.png = 612710708cf3dfabf68feb12e85e82aeb6aeac63d6683d399f33f310b83b4b01
+A candidate layer sha256 mid_reef.png = 67787f25f17d000f4687fa7d1b6f9b0ba788af159a7c41f93cff18e9991ae05f
+== Candidate B (Candidate B (medium lift to ~30-33 dim shadow)) ==
+curve params: y_goal=34.0 gain=0.88 y_lo=18.0 y_hi=34.0 (raised-cosine weight, alpha > 128 only)
+B fg_left: lt25_pct=0.0 lt25_px=0 opaque_px=40148 pockets_ge50=0 luma_min=28.98 luma_p05=29.92 sha12=b719fed33f78
+B fg_right: lt25_pct=0.0 lt25_px=0 opaque_px=51286 pockets_ge50=0 luma_min=28.99 luma_p05=29.96 sha12=4189d6cf2b64
+B mid_reef: lt25_pct=0.0 lt25_px=0 opaque_px=69658 pockets_ge50=0 luma_min=28.98 luma_p05=30.0 sha12=3cede91d0d82
+B full_day reef_base_424_680: lt25_pct=2.63 lt25_px=8634 void_class_count=8 soft_shading_count=23
+B floor_gate rc=0 failures=[] checks={"G1": true, "G1_seam": true, "G2": true, "G3": true, "G4_mesh": true, "G4_texture": true, "G5_caustic_bytes": true, "G5_dapple": true, "G5_step_day": true, "G5_step_tw": true}
+B caustics_gate rc=0 RESULT: ALL LAWS PASS
+B candidate layer sha256 fg_left.png = b719fed33f784be8ba42e58f2336924edf790b61c9c40ad46a326a6b546798ea
+B candidate layer sha256 fg_right.png = 4189d6cf2b6447a4fb7c59e71810741ee2bad863564833d1f87c0d929cf689cb
+B candidate layer sha256 mid_reef.png = 3cede91d0d82468eca738a444b9843348ca4cb38cabd4d97dbc52bb8f21a057d
+
+== Geometry invariants (script-asserted) ==
+All 5 layer alpha channels byte-equal between ctrl, A, and B. bg_reef.png, sand_floor.png, and manifest.json byte-identical. Caustic PNGs untouched.
+Layer lt25_pct displayed in card prose: ctrl fg_left 36.52 / fg_right 22.43 / mid_reef 18.72; A 1.68 / 0.82 / 0.46; B 0.0 / 0.0 / 0.0.
+Quoted tokens helper line: 0 0.0 0.46 0.82 1.68 10 10.54 11 16 18.72 2.63 2.99 21 22.43 23 24 25 255 36.52 50 8 9
