@@ -1834,3 +1834,7 @@ counts inside-box pixels and every read settles first. Nobody has a mechanism.
   (2) Studio-only WebGL (`fish.js`, `main.js`, `coral.js`): GLB-load spawn race gate, diverse boot seed (12-14 species), perspective cross-school spacing, curved cruise heading wander, scheduled natural departures (no mid-screen pops), absent-first batch refills, speck rubble aprons. Signed PSYCHE/caustics/shadow/V-71 spacing function untouched.
   (3) Docs mirror rows synced (`REEF-05`, `ROKU-05`, `ROKU-03`, `ROKU-01`, `REL-06`) in same commit. Witness: check_all: PASS (121 pass, 0 fail, 0 n/a).
   **CLOSED 2026-12-24;** NEXT: none (deploy + hardware soak gated on human deploy word and Roku .158 returning to LAN).
+
+- [x][~D-kimi] **Queue walk human-decisions docs wave (2026-12-24, 14-item interactive walk, `APPROVALS` rows 108–120)**
+  Story status/`Waits on` mirrors synced for closed/deferred `FISH-ART-10`, `FISH-ART-05`, `FISH-MOVE-04`, `FLEET-01`, `REEF-03` (folded into `REEF-05`), plus `REEF-06` and `REL-07` open-box updates and `DECISION-LOG`/`APPROVALS`/`RELEASE-RUNBOOK` records. Witness: check_all: PASS (121 pass, 0 fail, 0 n/a). No `VERIFY` verdicts recorded here (`0` open at wave start; `V-82` floor-lift card opens after candidate measurement). No Roku deploy (`v0.25.49` built at `97d2772`, held on offline `.158` under human conditional deploy word row 109).
+  **CLOSED 2026-12-24;** NEXT: none.

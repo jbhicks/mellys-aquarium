@@ -8,13 +8,7 @@ AI-generated images with logged prompts, model/service, and date.
 
 ## FLEET-01 — Hawaii-plausible palette expansion and direct-2D cutouts
 
-**Priority/status:** M1b / In progress — census instrument shipped + re-run 2026-12-02
-over the full 24-species F12 fleet; tip-attested again 2026-12-08 on `e7fa161`
-(same 1-decimal totals; suite stage `fleet-palette-census`). 2/5 palette targets
-remain open: `y/o 34.8% > 30%`, `pink 2.4% < 5%`; see "Census v2" below. V-74
-option B tone residue is closed via suite `tone-fidelity`. Garibaldi display
-rename stays human-gated.
-
+**Priority/status:** M1b / Done (closed by human word 2026-12-24, APPROVALS row 115): 3/5 palette census accepted as final balance (green 11.2%, cyan 21.6%, red 8.3% above bars; y/o 34.8% and pink 2.4% accepted as natural Hawaiian reef mix); fleet-palette-census fixture and tone-fidelity gate unchanged; garibaldi display rename to orange damselfish already executed 2026-12-09 (deploy separately gated)
 ## Current evidence (measured, 2026-11-15)
 
 Body-pixel hue census over the shipped 24-frame swim sheets, one cruise frame

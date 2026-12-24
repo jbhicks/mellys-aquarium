@@ -132,6 +132,15 @@ On the target Roku hardware (Developer Mode enabled, reachable at `$ROKU_HOST`):
    encrypted offline archive). Roku allows restoring the signing key onto a
    replacement developer device later via the Developer Installer **Utilities →
    Rekey** using any previously signed `.pkg` and its password.
+
+> **2026-12-24 backup-readiness audit (non-secret checks only, APPROVALS row 119):**
+> lineage key is already active on `.158` — never re-run `genkey` on an established lineage.
+> `ROKU_PKG_PASSWORD` is configured non-empty on the `.221` self-hosted runner, but
+> `release-device.yml` has 0 GitHub runs and no `.pkg` file was found in common `.221`/`.49`
+> folders. Before signing future Store `.pkg` builds, keep a signed `.pkg` copy (Rekey input)
+> plus `DevID` and password in offline backup folders OUTSIDE git. A `.pkg` from
+> `roku_packager.py` also requires `.158` online and the explicit package/install word.
+
 5. **Never** commit signing passwords, DevIDs, or `.pkg` private artifacts into
    git (`tools/repo_hygiene.py` enforces zero credential leaks).
 

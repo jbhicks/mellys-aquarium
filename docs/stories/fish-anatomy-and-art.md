@@ -227,28 +227,7 @@ species, with no face/tail substitution or opaque polygonal fin artifacts.
 
 ## FISH-ART-05 — Anatomical lofts, separate fins, and multi-view PBR skins
 
-**Priority/status:** M1 / Snout-closure clause CLOSED 2026-11-25 on the shipped
-yellow tang scan body (`yellow_tang_t01c1.glb`, md5 `fcf4c350`): mesh law C
-canyon **0.000**, filmed yaw 67.5/90 rendered hole **0.000 / 0.0001**. No morph.
-That clause unlocks FISH-MOVE-06 (`VERIFY-19`). Separate-fin and multi-view skin
-work remains open; disc species stay on the direct-2D route (row 12).
-**ACHILLES TANG REBUILD CANDIDATE REGISTERED 2026-11-27 — `VERIFY-23` (open):**
-watertight multi-part 3D `achilles_tang_t04` (`18,914` tris, closed trunk + 3D
-lips/eyes/pectorals + separate dorsal/anal/pelvic/crescent caudal blades,
-`COLOR_0` outer rim+caudal `5.30%` so dark fins stay velvety black) passes
-topology, fin-coverage, snout profile (`canyon 0.000`, `f6% 1.151`),
-`turn2_check` (`bend 0.6`), and swim-sheet gates (`shots/ACHILLES_T04/`).
-**MOORISH IDOL EARLY PROOF REJECTED/STOPPED 2026-11-27 — no active candidate,
-no open VERIFY, no production art changed:** watertight multi-part 3D
-`moorish_idol_t04` (md5 `5bf2b13a`, 16,756 tris, trunk + separate dorsal/
-filament, anal, caudal and pectoral shells, v2 loft mask/skin) passes the
-topology gate (`shots/MOORISH_T04_EARLY/topology_probe.txt`), and the
-fin-tube embedment polish resolved the dorsal-start horn, but the belly sliver
-and pectoral dark spike remain after the one permitted correction — FAIL-STOP
-per the correction-loop cap. Recipe + verdict preserved in
-`tools/fish-3d/rebuild/moorish_idol_t04/` (`REPORT.md` lists the three
-next-round alternatives: re-UV/tuck pectorals, fold pectorals into trunk, or
-widen anal blade / reject). The open Achilles `VERIFY-23` lane is unaffected.
+**Priority/status:** M1 / Deferred (parked by human word 2026-12-24, APPROVALS row 113): remaining separate-fin articulation and multi-view PBR loft scope parked under the 11-23 visible-failure rule (APPROVALS 92 precedent); shipped snout-closure, achilles_t04, moorish_idol_v3, loft-rebuilt spotfin, and disc direct-2D routes stand; re-open only on a device-visible loft defect
 
 ### Current evidence
 

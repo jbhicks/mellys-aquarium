@@ -321,15 +321,7 @@ species movement remains distinguishable at normal display size.
 
 ## FISH-MOVE-04 — Continuous pseudo-depth and foreground passes
 
-**Priority/status:** M3 / Blocked on native foreground-tier hero art (clause 4
-forbids upscaling near art) and overscanned scenery for synchronized camera
-drift (clause 5). **Established prerequisites (as of 2026-12-02):** discrete
-3-tier depth buckets (`near`/`mid`/`far`) with ROKU-06 depth tints, F12 memory
-headroom (`fishFrames()=12`, 40 MiB cap / 37 MiB multi-retire), and midpoint-`turn2`
-3-layer reef weaving (`weaveTo` preserving `animPh`, hardened 2026-12-02 in
-`source/fish_behavior.brs` to sync `bandT`/`bandB`/`ty`/`yBot` with live
-`mid_reef` and guard low-y teleports; locked by `tools/sim/fish_motion_laws.py`
-`FM08-WEAVE-CAP`).
+**Priority/status:** M3 / Deferred (by human word 2026-12-24, APPROVALS row 114): shipped 3-tier depth buckets, weaveTo reef weaving, and ROKU-06 depth tints accepted as the pseudo-depth model; continuous (x,y,z) projection, native foreground hero tier, and camera drift deferred
 
 ### Implementation shape
 

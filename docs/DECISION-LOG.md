@@ -9809,3 +9809,22 @@ V-64..V-71.
 
 - **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **B - include bank_<stem>_r.png in Store starter allowlist and price only _r bank files, then run full gates and Store boot.**
 - VERIFY-81 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-24 — Interactive queue walk (14 items): human decisions recorded (D-kimi)
+
+Human walked 14 items one at a time via structured Q&A (`APPROVALS.md` rows 108–120):
+
+1. **`t2y` prompt (1/14):** user handled `t2y`'s dynamic `git push origin --delete` prompt personally. `t2y` resumed `working`; live GitHub branches are `main`, `cdn`, `gh-pages`.
+2. **Promote sandbox work (2/14):** apply all + wire test + mirror docs + push. Landed `4921c18` (`--release` 121/121).
+3. **`v0.25.49` build + conditional deploy (3/14):** `build_version` 49 (`97d2772`). Deterministic zip sha256 `72e3d6752b0ab8221863750c4c24924cabcf358d5f65cc355052651bb40db4d0`, md5 `e12f5d5bd474f27704b729b14de129f1`, `--release` 121/121 PASS. `.158` offline so upload HELD until `.158` answers ECP.
+4. **`libBaseUrl` (4/14):** shipped `lib_flag.brs` stays `""` on `main`.
+5. **`ROKU-05` eviction (5/14):** accept `brs-node` law proofs for sweep; zero hardware drops explained (40,337 vs 40,960 KiB, margin 623 KiB).
+6. **`FISH-ART-10` (6/14):** `Done` (`Waits on: —`) with 6 held baselines and V-75/V-76 domains; gate teeth untouched.
+7. **`FISH-ART-05` (7/14):** `Deferred` (`Waits on: —`) loft-PBR scope under visible-failure rule.
+8. **`FISH-MOVE-04` (8/14):** `Deferred` (`Waits on: —`) hero tier and camera drift.
+9. **`FLEET-01` (9/14):** `Done` (`Waits on: —`) at 3/5 palette census.
+10. **`REEF-03` (10/14):** `Done` (`Waits on: —`) hero kit replacements folded into `REEF-05` acceptance.
+11. **`REEF-06` floor (11/14):** build Option A lift candidate on `V-16` direction + new `VERIFY` card; promotion only on signed human verdict.
+12. **24h RC soak (12/14):** test-only store-delta variant (`lib_flag.brs` `libBaseUrl` inside variant only, stock 40 MiB budget). Reconciles with item 4: shipped flag stays `""` while variant proves `cachefs` fetch and closes hardware CDN clauses (`LIB-01`/`LIB-02`/`REL-02`) plus soak and `ROKU-03` together. Bar amended by human word: `LIVE` min >=25 / median ~30–45 fps, 0 errors, `memLevel=normal`, `fishArtKiB` <= 40,960 KiB, `artDrops` reported, 0 unexplained reboots. Leave `.158` idle on Aquarium screensaver for 24h during run.
+13. **`genkey` backup (13/14):** checkbox stays unchecked; gaps logged (do NOT rerun `genkey`; `ROKU_PKG_PASSWORD` non-empty on `.221`; `release-device.yml` 0 runs; 0 `.pkg` found; human DevID/password offline check + non-git `.pkg` backup once `.158` online + package/install word).
+14. **Portal & tag (14/14):** review outcome on channel `902033` checked by human later; stale `Waits on` and `Priority/status` fixed; `v1.0.0` tag NOT created (held on review outcome + 24h soak PASS + explicit human tag word).

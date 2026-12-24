@@ -436,7 +436,7 @@ are committed, and the Privacy Policy URL is live over HTTPS.
 
 ## REL-07 — Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch
 
-**Priority/status:** M6 / Blocked on `REL-01`..`REL-06` + open `VERIFY` words.
+**Priority/status:** M6 / In progress — portal review of channel 902033 (submitted 2026-12-09) still external; 24h RC soak assigned to test-only CDN variant build with measured pacing bar (APPROVALS rows 118 to 120); v1.0.0 tag and Store launch held for review outcome, 24h soak pass, and explicit human launch word; genkey offline backup box kept open pending measured backup items
 
 ### Goal
 
@@ -483,6 +483,7 @@ submission are all human decisions.
       `genkey`, CDN, `.pkg` signing, soak, and `v1.0.0` tagging instructions are
       now documented in [`docs/RELEASE-RUNBOOK.md`](../RELEASE-RUNBOOK.md) and
       locally gated by `tools/rc_preflight.py` (`8/8 PASS`, `--selftest` PASS).
+  **2026-12-24 measured non-secret audit (queue walk 13/14, APPROVALS row 119; box kept unchecked):** signing lineage key is already in use on `.158` — do NOT run `genkey` again on this lineage. `ROKU_PKG_PASSWORD` verified non-empty in `.221` `~/.config/roku_env.sh` (length check only, value never read into logs). Gaps measured: `release-device.yml` has 0 GitHub Actions runs; 0 `.pkg` files found in common `.221` (`$HOME`, Downloads, Desktop, Documents) or `.49` repo dirs. To close this box: (a) you confirm `DevID` and signing password are in offline password manager/archive (agents never read or record values), and (b) once `.158` is online and package/install word is given, run `tools/roku_packager.py` to produce a signed `.pkg` saved into NON-git backup folders (Rekey needs signed `.pkg` + password; never `git add` `.pkg` or secrets).
 - [x] `tools/check_all.py --release` is `--full` plus `preflight.py --store`,
       `settings_test.py`, and `package.py --store --selftest --boot`.
       Provenance stays on the QUICK list, so it runs here too. Measured on a
@@ -491,10 +492,12 @@ submission are all human decisions.
       Dashboard upload is still the open box below.
 - [ ] Run a final **24-hour Release Candidate soak** on `3830R` verifying zero
       errors, `< 37–40 MiB` steady-state RAM, clean `cachefs:/` library fetch,
-      and 60 fps daytime pacing.
+      and human-set measured pacing bar (2026-12-24 item 12/14, APPROVALS row 118): `LIVE` fps min >=25 and median ~30–45 (replaces literal 60 fps target); `fishArtKiB` <= 40,960 KiB trigger with `artDrops` counter reported and 0 unexplained reboots. Soak runs on a test-only store-delta variant with `lib_flag.brs` `libBaseUrl` set inside the variant zip only so `cachefs:/` fetch is exercised while shipped `main` flag stays `""`.
 - [ ] Upload signed `.pkg` to Roku Developer Dashboard, verify **0 Static
       Analysis errors**, attach Store posters/screenshots/Privacy URL, and
       submit for Roku certification + tag `v1.0.0` on GitHub.
+
+**2026-12-24 portal review note (queue walk 14/14, APPROVALS row 120):** channel `902033` submitted 2026-12-09 (15 days ago). Review outcome is only visible on the Roku Partner Dashboard or review email, which agents do not log into. Also recorded from Dec 9 E3: Dashboard Static Analysis closed at 0 errors / 1 warning, and listing URLs live — the upload/dress/submit part of the last box below was executed on Dec 9, while `v1.0.0` tag + GitHub Release and Store launch stay open on explicit launch/tag word after review outcome and 24h soak pass.
 
 ### Acceptance
 

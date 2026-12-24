@@ -131,7 +131,7 @@ families match). Kept as-is; no bytes to change. HERO-REPLACEMENT BATCH OPENED
 2026-11-20: porites family intake done — Smithsonian CC0 *Porites compressa*
 scan (topology-clean, 19.5x headroom, one-hero evidence decisive, DECISION-LOG);
 fleet swap queued behind review; montipora INTAKED 2026-11-20 (same rules, A/B clean, 12.5x, +7% form match); coral_piece INTAKED 2026-11-20 with form condition (provenance corrected — CC-BY source, published-mesh ceiling; Spongia graminea CC0 scan, 20.3x; role-splits low-piece vs tube-bouquet showpiece). THREE OF THREE NEEDS families intake-complete; FLEET-SWAP CANDIDATE BATCH EXECUTED 2026-11-20 (`pilot/reef03_fleet_swap_ab.py`): 17/17 scan instances placed under the real loader law (normalizeCoral copy + exported tuneScanMaterial + patchCausticField), grounding min-y == -8.02 on all, contact pool preserved/darker, zero pageerrors, relief gain decisive (`REEF03_SWAP_*` shots). Two named promotion levers open: per-family pigment tint (type specimens are bone/beige) and porites chunk-proportion placement. PROMOTED 2026-11-20: main.js CORAL_SCANS now serves the CC0 scans under the measured per-family pigment law, coral_piece role-split in defs, porites h 1.1->1.5 with cluster coverage named as the upgrade; census NEEDS cleared for porites+montipora, fleet median 3,764->5,683 fpk. DECISION-LOG 2026-11-20.
-coral_piece source TBD.
+`coral_piece` source recorded above (CC-BY *Spongia graminea* intake 2026-11-20, promoted; orphan TBD line retired 2026-12-24).
 
 The first target is the central procedural brain mound: its single-frequency
 painted maze reads as a pattern rather than an organism. The candidate uses the
@@ -159,7 +159,7 @@ plates, and recursive branches. Scans vary greatly in source fidelity. Scan
 treatment (post 2026-11-19): textures are de-lit in-shader (mip-4
 low-frequency luma divided out toward each texture's own mean; witness knob
 `window.__scanDelit`, 0 = the old law); bump is pigment-only for the probe,
-shipped scale 0 — relief is geometric. Fan motion rotates an entire mesh.
+shipped scale 0 — relief is geometric. Fan motion law updated after this note: quadratic base-anchored `fsw` sway is now pinned by the `soft-life-sway` gate (stalk anchored, `famp=0.022`).
 
 ### Implementation shape
 
@@ -184,13 +184,7 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-06 — Compose one reef, not a collage of props (top visual priority)
 
-**Priority/status:** M2 / Highest visual priority after the fish are correct.
-Supersedes the "one prop at a time" replacement ladder for the *structural*
-problem; the ladder still applies to individual material defects. SOURCE
-UNBLOCKED 2026-11-21: the human answered APPROVALS row 19 with "fetch + vet
-CC0 boulders", so the right-wall lane is an executable source-intake slice
-(REEF-06a below), not a funding call. The three measured RED bake routes and
-candidate C's status are unchanged. DECISION-LOG 2026-11-21.
+**Priority/status:** M2 / In progress — V-16 shadow-floor lift authorized on Option A layers by human word 2026-12-24 (APPROVALS row 117): candidate-only hue-preserving lift of <luma 25 overhang crevice pixels with floor and grounding gates and before/after panel, then hub VERIFY card; all 4 REEF-06e levers closed (06e-P 35566f1) and Option A sand-occlusion shipped (open middle sand 0.13% <25); promotion requires signed human verdict
 
 ### Current evidence (the sticker problem)
 
@@ -847,6 +841,8 @@ and it still reads as props rather than reef.
    have changed and need the eye on hardware.
 
 ### Acceptance
+
+Carried from REEF-03 (human word 2026-12-24, APPROVALS row 116): hero-distance batches also retire plastic cylinders, bare branch-tree fans, and flat disc plate tiers at hero distance, with no albedo-driven fake relief.
 
 Per-band coverage and overlap inside the measured targets, no repeated
 silhouettes, every contact anchored, no plane edge or alpha cliff inside the
