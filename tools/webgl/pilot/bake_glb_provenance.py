@@ -20,6 +20,10 @@ import hashlib
 import json
 import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import time
 import urllib.request
 
@@ -38,6 +42,7 @@ def main():
                                args=['--no-sandbox', '--disable-dev-shm-usage'])
         for bid in ids:
             pg = br.new_page()
+            strip_live_reload(pg, URL)
             pg.goto('%s?bake=%s&frames=1&v=glbprov-1120' % (URL, bid),
                     wait_until='load', timeout=120000)
             t0 = time.time()

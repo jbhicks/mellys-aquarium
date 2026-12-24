@@ -102,7 +102,7 @@ def build():
     # posture stills (dive, climb) loaded by NAME CONVENTION in source/main.brs
     # bankArtFor (fw = int(GetWidth()/2)) - not swim sheets, the same exclusion
     # class turn_/turn2_ sheets already enjoy. Excluded from sheet_stems here
-    # (no fish_manifest.json registration yet - package-time debt, BOARD row
+    # (no fish_manifest.json registration yet - package-time debt, APPROVALS row
     # 102) and held to their OWN class rule below: width a whole number of 2
     # cells, height > 0. The swim 12-cell law does NOT apply to them.
     for p in sorted(glob.glob(os.path.join(ROOT, 'images', 'fish', 'bank_*_r.png'))):

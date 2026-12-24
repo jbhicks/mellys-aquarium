@@ -42,6 +42,10 @@ import base64
 import os
 import shutil
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -320,7 +324,11 @@ SETUP = """
   });
   const gtao = (window.__composer.passes || []).find(p => p.constructor && p.constructor.name === 'GTAOPass') || null;
   const origFrag = gtao && gtao.gtaoMaterial ? gtao.gtaoMaterial.fragmentShader : null;
-  window.__probe = {bg: bg, gtao: gtao, orig: gtao ? gtao._overrideVisibility : null, origFrag: origFrag};
+  const FOG_TOKEN = 'ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0))); ';
+  const stockFrag = origFrag ? origFrag.split(FOG_TOKEN).join('') : null;
+  const protoVis = gtao ? Object.getPrototypeOf(gtao)._overrideVisibility : null;
+  window.__probe = {bg: bg, gtao: gtao, orig: gtao ? gtao._overrideVisibility : null, origFrag: origFrag,
+                    protoVis: protoVis, stockFrag: stockFrag, fogToken: FOG_TOKEN};
   return {
     fish: (window.__fleet || []).length,
     corals: (window.__corals || []).length,
@@ -330,7 +338,9 @@ SETUP = """
     gtao: !!gtao,
     wrappable: !!(gtao && typeof gtao._overrideVisibility === 'function' && Array.isArray(gtao._visibilityCache)),
     // state 4 rewrites the AO term, so the anchor text has to be in the shipped shader source
-    fragPatchable: !!(typeof origFrag === 'string' && origFrag.indexOf('gl_FragColor = FRAGMENT_OUTPUT;') >= 0)
+    fragPatchable: !!(typeof origFrag === 'string' && origFrag.indexOf('gl_FragColor = FRAGMENT_OUTPUT;') >= 0),
+    protoVisFound: !!(protoVis && typeof protoVis === 'function' && protoVis !== (gtao ? gtao._overrideVisibility : null)),
+    stockFogStripped: !!(origFrag && stockFrag && stockFrag !== origFrag)
   };
 }
 """
@@ -338,15 +348,17 @@ SETUP = """
 SET_STATE = """
 (s) => {
   const P = window.__probe, bg = P.bg, gtao = P.gtao, mat = gtao.gtaoMaterial;
-  bg.visible = true;                     // every state starts from shipped, then applies its one change
+  bg.visible = true;                     // every state starts from shipped visibility, then applies its one change
   gtao.enabled = true;
   gtao._overrideVisibility = P.orig;
-  if (mat && mat.fragmentShader !== P.origFrag) {
-    mat.fragmentShader = P.origFrag;     // and so does the AO-fade patch of state 4
+  const bare = (s === '3_gtao_exclude_planes' || s === '4_gtao_exclude_plus_fog');
+  const targetFrag = bare ? (P.stockFrag || P.origFrag) : P.origFrag;
+  if (mat && mat.fragmentShader !== targetFrag) {
+    mat.fragmentShader = targetFrag;     // stock un-fogged shader for bare/fog states (shipped shader for 0/1/2/5)
     mat.needsUpdate = true;
   }
   const excludePlanes = () => {
-    const orig = P.orig;
+    const orig = P.protoVis || P.orig;   // STOCK prototype prepass - never the shipped V-73 wrapper (double-wrap bug)
     gtao._overrideVisibility = function () {
       orig.call(this);                   // stock prepass: hide points/lines, cache them
       const cache = this._visibilityCache;
@@ -365,12 +377,14 @@ SET_STATE = """
     if (s === '4_gtao_exclude_plus_fog') {
       // ...and fade the AO with view distance, so the exposed far sand (out to camera.far) is not painted dark: the
       // shelf state 3 discovers. Foreground corals sit at ~30 units, where exp(-(0.010*d)^2) is still ~0.9.
-      mat.fragmentShader = P.origFrag.replace('gl_FragColor = FRAGMENT_OUTPUT;', 'ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0))); gl_FragColor = FRAGMENT_OUTPUT;');
+      mat.fragmentShader = targetFrag.replace('gl_FragColor = FRAGMENT_OUTPUT;', 'ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0))); gl_FragColor = FRAGMENT_OUTPUT;');
       mat.needsUpdate = true;
     }
   }
   return {state: s, bg: bg.visible, gtao: gtao.enabled, wrapped: gtao._overrideVisibility !== P.orig,
-          fogPatched: !!(mat && P.origFrag && mat.fragmentShader !== P.origFrag)};
+          fogPatched: !!(bare && s === '4_gtao_exclude_plus_fog' && mat && targetFrag && mat.fragmentShader !== targetFrag),
+          fogLayers: (mat && mat.fragmentShader ? mat.fragmentShader.split('exp(-pow(0.010').length - 1 : -1),
+          visIsShipped: !!(gtao && gtao._overrideVisibility === P.orig)};
 }
 """
 
@@ -516,14 +530,19 @@ def selftest():
     check("an open far-clip box with no fish says NONE", fish_overlap_labels(far[1:], boxes), [])
 
     # 21-24: the patch itself - it must live in the JS, restore on every other state, and anchor on real shader text
-    check("SETUP saves the stock gtao fragment shader",
+    check("SETUP separates shipped override/shader from stock protoVis/stockFrag",
           "const origFrag = gtao && gtao.gtaoMaterial ? gtao.gtaoMaterial.fragmentShader : null;" in SETUP
-          and "origFrag: origFrag}" in SETUP, True)
-    check("SET_STATE restores the shader only when it changed",
-          "mat.fragmentShader !== P.origFrag" in SET_STATE and "mat.fragmentShader = P.origFrag;" in SET_STATE
-          and "mat.needsUpdate = true" in SET_STATE, True)
-    check("SET_STATE fades ao toward 1.0 with view distance",
-          "ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0)));" in SET_STATE, True)
+          and "protoVis" in SETUP and "stockFrag" in SETUP
+          and "Object.getPrototypeOf(gtao)._overrideVisibility" in SETUP, True)
+    check("SET_STATE resets bare/fog to stockFrag and shipped to origFrag",
+          "const targetFrag = bare ?" in SET_STATE and "mat.fragmentShader !== targetFrag" in SET_STATE
+          and "mat.fragmentShader = targetFrag;" in SET_STATE and "mat.needsUpdate = true" in SET_STATE, True)
+    check("excludePlanes wraps stock protoVis, never shipped P.orig",
+          "const orig = P.protoVis || P.orig" in SET_STATE and "const orig = P.orig;" not in SET_STATE, True)
+    check("SET_STATE fades stock targetFrag once (never P.origFrag again)",
+          "ao = mix(1.0, ao, exp(-pow(0.010 * length(viewPos), 2.0)));" in SET_STATE
+          and "targetFrag.replace('gl_FragColor = FRAGMENT_OUTPUT;'" in SET_STATE
+          and "P.origFrag.replace(" not in SET_STATE, True)
     check("state 4 wraps the prepass AND patches the shader",
           SET_STATE.count("excludePlanes();") == 1 and "'3_gtao_exclude_planes' || s === '4_gtao_exclude_plus_fog'"
           in SET_STATE and "fogPatched" in SET_STATE, True)
@@ -623,6 +642,7 @@ def main():
         pg.on("pageerror", lambda e: events.append("pageerror: %s" % str(e)[:200]))
         pg.add_init_script("try{sessionStorage.__navs=(+sessionStorage.__navs||0)+1}catch(e){}")
         try:
+            strip_live_reload(pg, a.url)  # strip bus-reload script
             pg.goto(a.url, wait_until="load", timeout=120000)
             # boot: >= 18 fish, held for 5s (the fleet must have finished spawning before it can be frozen)
             fish_ok = "() => ((window.__fleet || []).length >= %d)" % MAX_FISH
@@ -683,8 +703,8 @@ def main():
                             reads[(state, k)] = r
                         if a.shots and reads[(state, 0)].get("png"):
                             shots.append(("GTAO-SEAM-%s-%s.png" % (name, state), reads[(state, 0)]["png"]))
-                        p("  state %-26s bg_reef=%s gtao=%s prepass-wrapped=%s fogPatched=%s; frame 1280x800, grid %dx%d"
-                          % (state, sret["bg"], sret["gtao"], sret["wrapped"], sret["fogPatched"], r["fw"], r["fh"]))
+                        p("  state %-26s bg_reef=%s gtao=%s prepass-wrapped=%s fogPatched=%s fogLayers=%s visIsShipped=%s; frame 1280x800, grid %dx%d"
+                          % (state, sret["bg"], sret["gtao"], sret["wrapped"], sret["fogPatched"], sret.get("fogLayers"), sret.get("visIsShipped"), r["fw"], r["fh"]))
                     base = reads[("0_shipped", 0)]
                     aa = diff_stats(base["full"], reads[("0_shipped", 1)]["full"], base["fw"], base["fh"])
                     p("A/A noise floor (two reads of 0_shipped, stride-2 grid): px_gt1=%d px_gt6=%d max_abs=%.2f"

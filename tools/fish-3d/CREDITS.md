@@ -380,3 +380,72 @@ into the shipped 2-cell pairs. Promoted 2026-12-10.
 | Asset | Source | License | Date | Credit line if shipped |
 |---|---|---|---|---|
 | `images/fish/bank_yellow_tang_{r,l}.png`, `bank_parrotfish_{r,l}.png`, `bank_spotfin_{r,l}.png`, `bank_moorish_idol_{r,l}.png`, `bank_raccoon_butterfly_{r,l}.png`, `bank_hawaiian_sergeant_{r,l}.png` (12 files; 2-cell sheets, per-species cells measured from shipped bytes: e.g. hawaiian_sergeant 100x45, raccoon_butterfly 105x90) | Own art, no external license: GPU film of the production fleet GLBs (`pitchbank_film.py --gpu`, 2026-12-09) -> `fm02_bake.py` 11-cell candidates -> `slice_bank.py` 2-cell cut; species lineage per each species' row above | Project-AI (own art; no external license) | 2026-12-10 (baked + promoted) | "Melly's Aquarium — baked in-project from the production fleet GLBs" |
+
+## 2026-12-22 — FM02 bank family v2 expansion + size-continuity fix (12 species, 24 files)
+
+One family entry for all 24 bank files (brief W7-PROMOTE12, worker slice).
+This wave replaces the six 2026-12-10 pairs (yellow_tang, parrotfish, spotfin,
+moorish_idol, raccoon_butterfly, hawaiian_sergeant) with size-continuous v2
+re-bakes — the 11-pose union `fit_cap` had shrunk sheet content to 0.50-0.80 of
+swim size — and adds six new pairs: achilles_tang, convict_tang,
+stripebelly_puffer, ornate_butterfly, cleaner_wrasse, saddle_wrasse. v2 bakes a
+2-pose hardbank union with one shared scale per pair, a fixed pivot anchor,
+premultiplied-Lanczos resampling, and an exact per-cell mirror `_l`
+(`tmp/w5b_scale/bake_v2.py`; s/scale0 1.0 for 10 species, yellow_tang 0.9655,
+stripebelly_puffer 0.9752; new/old size ratios: new_w 0.906-1.000, new_h
+0.804-0.944). All 12 species credit under their existing FISH_PROVENANCE
+entries (provenance_audit strips the `bank_` prefix by design).
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `images/fish/bank_<stem>_{r,l}.png` for 12 stems — yellow_tang, parrotfish, spotfin, moorish_idol, raccoon_butterfly, hawaiian_sergeant (replaced v2) + achilles_tang, convict_tang, stripebelly_puffer, ornate_butterfly, cleaner_wrasse, saddle_wrasse (new) (24 files; 2-cell size-continuous sheets, 2-pose hardbank union, one shared scale per pair, fixed pivot anchor, premultiplied-Lanczos, exact per-cell mirror `_l`) | Own art, no external license: production fleet GLBs -> `pitchbank_film.py --gpu` negatives (2026-12-09, `tmp/fm02_frames/`) -> `tmp/w5b_scale/bake_v2.py` 2-pose union bake; species lineage per each species' FISH_PROVENANCE row above | Project-AI (own art; no external license) | 2026-12-22 (baked + promoted) | "Melly's Aquarium — baked in-project from the production fleet GLBs" |
+
+## 2026-12-23 — FM02 bank family expansion #2 (7 new species, 14 files)
+
+One family entry for all 14 bank files (brief S1P, promotion lane). Adds seven
+new species pairs to the bank family: `images/fish/bank_anthias_r.png`,
+`images/fish/bank_anthias_l.png`, `images/fish/bank_garibaldi_damselfish_r.png`,
+`images/fish/bank_garibaldi_damselfish_l.png`, `images/fish/bank_green_chromis_r.png`,
+`images/fish/bank_green_chromis_l.png`, `images/fish/bank_humuhumu_r.png`,
+`images/fish/bank_humuhumu_l.png`, `images/fish/bank_mandarin_fish_r.png`,
+`images/fish/bank_mandarin_fish_l.png`, `images/fish/bank_pacific_blue_tang_r.png`,
+`images/fish/bank_pacific_blue_tang_l.png`, `images/fish/bank_queen_angelfish_r.png`
+and `images/fish/bank_queen_angelfish_l.png`. Same 2-pose hardbank union recipe as
+the v2 wave: cell 0 = `hardbank_a` +31 dive-sign, cell 1 = `hardbank_b` -31
+climb-sign, one shared scale per pair, fixed pivot, exact `_l` mirror
+(`tmp/overnight/s_a1/bake_more.py`, adapted from `tmp/w5b_scale/bake_v2.py`).
+Measured alpha-bbox ratios vs swim cell 0 (w_ratio/h_ratio,
+`tmp/overnight/s_a1/measure.json`): anthias 0.970/0.808, garibaldi_damselfish
+0.950/0.863, green_chromis 0.958/0.851, humuhumu 0.964/0.823, mandarin_fish
+0.932/0.895, pacific_blue_tang 0.940/0.871, queen_angelfish 0.972/0.959. All 7
+species credit under their existing FISH_PROVENANCE entries (provenance_audit
+strips the `bank_` prefix by design).
+
+| Asset | Source | License | Date | Credit line if shipped |
+|---|---|---|---|---|
+| `images/fish/bank_<stem>_{r,l}.png` for 7 stems — anthias, garibaldi_damselfish, green_chromis, humuhumu, mandarin_fish, pacific_blue_tang, queen_angelfish (14 files; 2-cell sheets, 2-pose hardbank union, one shared scale per pair, fixed pivot anchor, exact `_l` mirror) | Own art, no external license: production fleet GLBs -> `pitchbank_film.py --gpu` negatives (2026-12-09, `tmp/fm02_frames/`) -> 2-pose hardbank union bake `tmp/overnight/s_a1/bake_more.py`; species lineage per each species' FISH_PROVENANCE row above | Project-AI (own art; no external license) | 2026-12-23 (baked + promoted) | "Melly's Aquarium — baked in-project from the production fleet GLBs" |
+
+Files in this wave (one basename per line, for manifest grep):
+- `bank_anthias_r.png`
+- `bank_anthias_l.png`
+- `bank_garibaldi_damselfish_r.png`
+- `bank_garibaldi_damselfish_l.png`
+- `bank_green_chromis_r.png`
+- `bank_green_chromis_l.png`
+- `bank_humuhumu_r.png`
+- `bank_humuhumu_l.png`
+- `bank_mandarin_fish_r.png`
+- `bank_mandarin_fish_l.png`
+- `bank_pacific_blue_tang_r.png`
+- `bank_pacific_blue_tang_l.png`
+- `bank_queen_angelfish_r.png`
+- `bank_queen_angelfish_l.png`
+
+## 2026-12-23 — FM02 bank family pivot-center alignment pass (19 pairs, 38 files — derived from promoted bank v2 + expansion #2)
+Integer translation of already-credited bank sheets so each bank cell's alpha-bbox center matches its own swim cell 0 center offset (SetRegion draws at fixed sprite origin, so unaligned bank cells caused up to 10.5 px sideways slide on engage). Zero resampling, zero alpha pixels lost (asserted), exact per-cell mirror regenerated for every `_l` (max dx after = 2.0 px across all 19 species). Script: `tmp/overnight/align_bank_pivots.py` (report `out/bank_aligned/alignment_report.json`). Underlying sources, chain and licenses unchanged from the `2026-12-10`, `2026-12-22` and `2026-12-23` bank entries above (Project-AI, own art; no external license); files re-emitted 2026-12-23: all `images/fish/bank_*_{r,l}.png` for stems yellow_tang, parrotfish, spotfin, moorish_idol, raccoon_butterfly, hawaiian_sergeant, achilles_tang, convict_tang, stripebelly_puffer, ornate_butterfly, cleaner_wrasse, saddle_wrasse, anthias, garibaldi_damselfish, green_chromis, humuhumu, mandarin_fish, pacific_blue_tang, queen_angelfish.
+
+## 2026-12-23 — Bank cleaner pair retired out of images/fish (not a fishCatalog species)
+`bank_cleaner_wrasse_r.png` and `bank_cleaner_wrasse_l.png` (previously credited above) were moved out of `images/fish/` to `/tmp/retired_cleaner_bank/` on 2026-12-23. Cleaner wrasse is a dedicated cleaning-station resident (`ctx.cleaner` / `cleanerSkin`), not an entry in `fishCatalog()` (`23` file species), so `bankPose` never runs on it and `fishArtRow` has no row for it; those 2 bank sheets were unreachable dead sidecars. Live bank art now covers exactly 18 `fishCatalog()` species (`36` bank PNGs); 5 `fishCatalog()` species have no bank sheets and fall back cleanly. Remaining 18 bank pairs keep their provenance, chain and licenses from the bank entries above. `bank_art_check.py` now also fails any `bank_<stem>` pair whose `<stem>` is not in `fishCatalog()`.
+
+## 2026-12-24 — V-80 bank swim-brightness matching pass (18 pairs, 36 files — derived from promoted aligned bank sheets)
+Hue-preserving uniform scalar exposure matching per bank cell against each species' own swim cell 0 median body luma (alpha channel bit-identical, exact per-cell `_l` mirror regenerated; max swim luma mismatch `39.39 -> 0.48`, cell-to-cell `58.20 -> 0.62`, max p95 hue shift `4.286 deg <= 8.0 deg`, `bank_art_check` 0 fails, `art_gate` 0 fails). Script: `tmp/overnight/bank_tone_match.py`; evidence: `tools/webgl/pilot/fixtures/bank_tone_continuity_v1.txt`. Signed by human verdict **V-80 = B** (2026-12-24). Underlying sources, chain, and licenses unchanged from the `2026-12-10`, `2026-12-22`, and `2026-12-23` bank entries above (Project-AI, own art; no external license); re-emitted 2026-12-24 across all 18 `fishCatalog()` banked species (`36` `images/fish/bank_*_{r,l}.png`).

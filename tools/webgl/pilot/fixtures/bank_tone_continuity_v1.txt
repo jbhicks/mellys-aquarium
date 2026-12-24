@@ -1,0 +1,25 @@
+# Bank cell exposure continuity vs cruise swim cell 0 — 18 fishCatalog species (cleaner retired as non-fishCatalog resident)
+# Measured on real sheet RGBA alpha>200 pixels (Rec.709 luma), 2026-12-23, after cleaner pair moved out of images/fish
+BANK_SPECIES_COUNT = 18 | BANK_SHEETS_PNG = 36 | FILES_CHECKED = 36 | bank_art_check_fails_on_candidate = 0 | art_gate_fails_on_candidate = 0
+CANDIDATE_FILES_WRITTEN = 36
+STEM=achilles_tang swim_luma_med=31.48 bank0_before=11.06 bank1_before=59.98 max_vs_swim_before=28.5 max_vs_swim_after=0.29 c2c_before=48.92 c2c_after=0.01 alpha_bit_identical=True
+STEM=anthias swim_luma_med=142.1 bank0_before=102.71 bank1_before=160.91 max_vs_swim_before=39.39 max_vs_swim_after=0.3 c2c_before=58.2 c2c_after=0.14 alpha_bit_identical=True
+STEM=convict_tang swim_luma_med=176.39 bank0_before=182.48 bank1_before=180.06 max_vs_swim_before=6.09 max_vs_swim_after=0.25 c2c_before=2.42 c2c_after=0.41 alpha_bit_identical=True
+STEM=garibaldi_damselfish swim_luma_med=101.42 bank0_before=99.1 bank1_before=105.71 max_vs_swim_before=4.29 max_vs_swim_after=0.02 c2c_before=6.61 c2c_after=0.02 alpha_bit_identical=True
+STEM=green_chromis swim_luma_med=143.35 bank0_before=129.37 bank1_before=152.97 max_vs_swim_before=13.98 max_vs_swim_after=0.17 c2c_before=23.6 c2c_after=0.33 alpha_bit_identical=True
+STEM=hawaiian_sergeant swim_luma_med=148.9 bank0_before=141.94 bank1_before=148.9 max_vs_swim_before=6.96 max_vs_swim_after=0.19 c2c_before=6.96 c2c_after=0.19 alpha_bit_identical=True
+STEM=humuhumu swim_luma_med=164.59 bank0_before=167.26 bank1_before=160.15 max_vs_swim_before=4.44 max_vs_swim_after=0.28 c2c_before=7.11 c2c_after=0.16 alpha_bit_identical=True
+STEM=mandarin_fish swim_luma_med=97.58 bank0_before=90.4 bank1_before=97.55 max_vs_swim_before=7.18 max_vs_swim_after=0.48 c2c_before=7.15 c2c_after=0.45 alpha_bit_identical=True
+STEM=moorish_idol swim_luma_med=100.36 bank0_before=83.41 bank1_before=104.04 max_vs_swim_before=16.95 max_vs_swim_after=0.19 c2c_before=20.63 c2c_after=0.09 alpha_bit_identical=True
+STEM=ornate_butterfly swim_luma_med=180.37 bank0_before=180.76 bank1_before=178.18 max_vs_swim_before=2.19 max_vs_swim_after=0.39 c2c_before=2.58 c2c_after=0.62 alpha_bit_identical=True
+STEM=pacific_blue_tang swim_luma_med=57.28 bank0_before=43.81 bank1_before=70.08 max_vs_swim_before=13.47 max_vs_swim_after=0.3 c2c_before=26.27 c2c_after=0.33 alpha_bit_identical=True
+STEM=parrotfish swim_luma_med=168.62 bank0_before=157.59 bank1_before=170.35 max_vs_swim_before=11.03 max_vs_swim_after=0.11 c2c_before=12.76 c2c_after=0.14 alpha_bit_identical=True
+STEM=queen_angelfish swim_luma_med=109.66 bank0_before=105.2 bank1_before=117.66 max_vs_swim_before=8.0 max_vs_swim_after=0.13 c2c_before=12.46 c2c_after=0.23 alpha_bit_identical=True
+STEM=raccoon_butterfly swim_luma_med=132.16 bank0_before=106.83 bank1_before=147.89 max_vs_swim_before=25.33 max_vs_swim_after=0.26 c2c_before=41.06 c2c_after=0.34 alpha_bit_identical=True
+STEM=saddle_wrasse swim_luma_med=125.31 bank0_before=109.36 bank1_before=136.46 max_vs_swim_before=15.95 max_vs_swim_after=0.15 c2c_before=27.1 c2c_after=0.13 alpha_bit_identical=True
+STEM=spotfin swim_luma_med=170.11 bank0_before=177.27 bank1_before=196.08 max_vs_swim_before=25.97 max_vs_swim_after=0.09 c2c_before=18.81 c2c_after=0.0 alpha_bit_identical=True
+STEM=stripebelly_puffer swim_luma_med=114.08 bank0_before=107.66 bank1_before=119.34 max_vs_swim_before=6.42 max_vs_swim_after=0.32 c2c_before=11.68 c2c_after=0.44 alpha_bit_identical=True
+STEM=yellow_tang swim_luma_med=176.34 bank0_before=178.74 bank1_before=173.73 max_vs_swim_before=2.61 max_vs_swim_after=0.17 c2c_before=5.01 c2c_after=0.05 alpha_bit_identical=True
+SUMMARY_MAX_VS_SWIM_BEFORE = 39.39 | AFTER = 0.48
+SUMMARY_CELL_TO_CELL_BEFORE = 58.2 | AFTER = 0.62
+HUE_CAL_NAIVE_PER_CHANNEL_P95_DEG = 37.412 | UNIFORM_SCALE_MAX_P95_DEG = 4.286

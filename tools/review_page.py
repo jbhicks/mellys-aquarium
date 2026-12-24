@@ -2434,6 +2434,133 @@ CURATED = [
       "pilot/fixtures/v76_rung_digest_v1.txt, pilot/fixtures/v76_options_panel_v1.png, "
       "pilot/fixtures/v76_options_panel_v1.txt",
       "docs/APPROVALS.md, docs/DECISION-LOG.md, tools/webgl/coord/BOARD.md"),
+('bank-restraint-choice-77',
+ 'Turn bank poses: keep 28 degrees, or use the calmer 40 degree entry?',
+ '**WHAT YOU ARE BEING ASKED:** choose how sharply a fish must turn before it shows a banked turn picture.\n'
+ 'All 18 bank picture pairs already pass the size and alignment checks, and nothing from tonight is on the '
+ 'television yet.\n'
+ 'The real difference between settings shows up on gentle turns: the current 28 degree entry still banks '
+ '4.16% of the time there, whereas 40 degrees drops that to 0.00%.\n'
+ 'Sharp turns still bank at 40 degrees, with a median hold of 0.99 s. In wide tests it used 5.35% of fish '
+ 'time against 7.13% at 28 degrees.\n'
+ 'Over 14 full tank windows of 45 s with every turn rule active, banking stayed rare under both settings (8 '
+ 'natural banks at 28 degrees and 6 at 40 degrees). Those random visits overlap too much to call a rate '
+ 'difference.\n'
+ 'Every bank session held one steady pose with 0 mid-bank pose changes.\n'
+ 'Option A keeps 28 degrees as today. Option B moves entry to 40 degrees. Option C uses 50 degrees, where '
+ 'sharp turns bank 3.57% of fish time.\n'
+ 'Run `.venv/bin/python tools/webgl/pilot/bank_art_check.py` or its `--selftest` flag to check the sheets '
+ 'yourself.\n'
+ 'WHAT THE WORDS MEAN\n'
+ 'bank = tilting the fish picture into a turn.\n'
+ 'entry = how far off heading a fish swings before banking starts.\n'
+ 'DURATION = median bank length in seconds.\n'
+ 'CHANGES = failed bank state checks, of which we saw 0.',
+ 'shots/BANKVIZ/bank_mild_strip_v2.png shots/BANKVIZ/bank_sharp_strip_v2.png '
+ 'pilot/fixtures/bank_threshold_menu_v1.txt',
+ 'Overnight run 2026-12-23 (bank restraint)'),
+('near-fan-scale-trial-78',
+ 'The last close sea fan: keep the 3D model, or build a fresh flat card texture?',
+ '**WHAT YOU ARE BEING ASKED:** decide what to do with the last close sea fan at position [3, 26].\n'
+ 'You asked for a trial of turning this fan into a flat picture card. I ran that trial without changing any '
+ 'studio file.\n'
+ 'The flat card we reuse for far fans is tiny next to this fan. At normal placement scale its height is '
+ "0.051 units against the real model's 1.82 units.\n"
+ 'Matching its height needs a 35.66 times size increase. At that size the card still fills much more of the '
+ 'screen than the model it replaces.\n'
+ "Against the real model's outline area, the card covers 2.875 times as much on the poster view and 3.271 "
+ 'times as much from the front.\n'
+ 'Just below height match it is still 2.271 times poster area. Worse, to my eye the card renders as a faint '
+ 'grey box instead of a fan shape.\n'
+ 'The open poster pair is below: left is the current 3D model, right is the resized card. The numbers are in '
+ 'the cited record.\n'
+ 'My recommendation is **A: keep the 3D model**. Option B authors a brand new close-up fan texture and tests '
+ 'it before anything changes.\n'
+ 'Nothing in the studio files changed for this trial.',
+ 'shots/V77/near_fan_baseline_scan.png shots/V77/near_fan_card_km1.png '
+ 'pilot/fixtures/near_fan_scale_trial_v1.txt',
+ 'Overnight run 2026-12-23 (REEF-09 scale trial)'),
+('night-tint-polish-79',
+ 'Night brightness of turn and bank pictures: keep as is, or dim them like swim?',
+ '**WHAT YOU ARE BEING ASKED:** decide whether special turn and bank pictures should dim at dusk and night '
+ 'like normal swim pictures.\n'
+ 'Swim art uses full brightness by day, 0.8 by dusk, and 0.6 by night. Turn, yaw and bank loaders all skip '
+ 'that dimming step, so a banking fish can briefly jump to 1.67 times its normal swim brightness at night '
+ '(1.25 times at dusk).\n'
+ 'Look at the preview below, which puts those measured color factors onto real yellow tang pixels. The '
+ "middle column shows today's bright bank picture against dimmed swim on the left.\n"
+ 'Turn and yaw poses already work this way in the build you have, so banking did not invent the gap.\n'
+ 'Option A keeps all three matching as they are. Option B dims all three together with the same color factor '
+ 'swim uses, which you can see in the right column.\n'
+ 'I already tested both loader changes for B outside the repo. For the 18 bank species, memory stayed at '
+ '2058 KiB through day, dusk and night, and dropped back to 0 KiB after cleanup. Both stock tests failed as '
+ 'expected, showing the checks catch un-dimmed code.\n'
+ 'Nothing in runtime code is changed yet.',
+ 'shots/NIGHTTINT/tint_math_preview.png pilot/fixtures/night_tint_factors_v1.txt',
+ 'Overnight run 2026-12-23 (night tint audit)'),
+('bank-tone-continuity-80',
+ 'Bank picture brightness: match each bank pose to its swim brightness, or keep lighting from the film?',
+ '**WHAT YOU ARE BEING ASKED:** decide whether the two bank pictures should be brightness-matched to normal '
+ 'swim.\n'
+ 'The studio light leans to one side. Rolling a model by plus 31 degrees or minus 31 degrees turns one pose '
+ 'toward the lamp and the other away.\n'
+ 'On anthias, swim median brightness is 142. Cell 0 lands at 103 (-39), and cell 1 lands at 161 (+19). '
+ 'Raccoon butterfly spans 107 to 148, with max shift 25.33 from swim.\n'
+ 'Banking holds one pose until it ends. Climbing fish always pick cell 1 and other turns pick cell 0, so '
+ 'this lighting difference lands on screen as a brightness flash.\n'
+ 'Across the 18 catalog pairs, the largest mismatch against swim is 39.39 luma units. Cleaner bank art was '
+ 'retired because cleaner never banks.\n'
+ 'The widest brightness gap between the two poses of one species is 58.2 before matching.\n'
+ 'I tested a fix in scratch space without touching repo art. Each cell is scaled evenly to its own swim '
+ 'brightness, with no alpha pixel, shape, or pivot changed.\n'
+ 'That drops the worst mismatch against swim to 0.48 and the cell gap to 0.62. Every bank check and the art '
+ 'gate report 0 failures on all 36 sheets.\n'
+ 'Color hue stays put too: calibrated against a bad scaling method, this uniform scale keeps hue change '
+ 'within 4.286 degrees at the 95th percentile, where per-channel scaling hits 37.412 degrees.\n'
+ 'Calm species barely move. Yellow tang measured 179 and 174 against 176. Option A keeps current lighting as '
+ 'filmed; Option B promotes the matched sheets, logs credits, and runs all gates before any deploy.\n'
+ 'WHAT THE WORDS MEAN\n'
+ 'roll = sideways lean of the body into a turn.\n'
+ 'luma = brightness of one pixel.\n'
+ 'alpha = the transparent mask that sets the outline shape.\n'
+ 'CANDIDATE = trial change kept outside the repo until you choose.\n'
+ 'GATES = automated checks on sheet size, shape, and contract.\n'
+ 'PROMOTES = copies approved files into the repo art folder.',
+ 'shots/BANKTONE/tone_continuity_v1.png pilot/fixtures/bank_tone_continuity_v1.txt',
+ 'Overnight run 2026-12-23 (bank tone continuity)'),
+('store-starter-bank-81',
+ 'Store starter package bank poses: include bank art for the five banked starter fish, or keep the smaller '
+ 'download?',
+ '**WHAT YOU ARE BEING ASKED:** decide whether the small Roku Store starter package should carry bank '
+ 'pictures.\n'
+ 'Your television runs a sideload build, which already carries all 36 bank pictures. This choice matters '
+ 'only for a future Roku Store starter release.\n'
+ 'Today the starter archive packs 7 swim sheets and 7 turn sheets, but 0 bank sheets. Banking therefore '
+ 'never turns on in that package.\n'
+ 'The price helper also disagrees with the builder. It charges for two bank pictures per starter fish while '
+ 'the builder drops both.\n'
+ 'Because of that, 5 of the 7 starter fish are quoted as new additions rather than already bundled. That '
+ 'misleads anyone checking Store size budgets.\n'
+ 'A Store build creates its left-facing art by mirroring the right picture in memory. So it needs just one '
+ 'right-facing bank sheet per species, matching how turn sheets already ship there.\n'
+ 'I tested that change outside the repo. Adding the 5 right-facing bank sheets grows the archive by 112012 '
+ 'bytes (109.4 KiB), from 3505945 to 3617957 bytes.\n'
+ 'It leaves 282043 bytes of headroom under the 3900000 byte cap. That is still 77243 bytes above the '
+ 'required 204800 byte floor.\n'
+ 'The package self-test exited 0. Every one of the 7 starter fish now prices as already bundled, with a size '
+ 'increase of 0.\n'
+ 'The candidate Store build booted in BrightScript with 0 failed asset loads and no crash. Its loader opened '
+ 'all 5 starter bank sheets at the expected sizes and returned nothing for missing ones.\n'
+ 'Option A keeps the starter Store package without bank art. Option B adds the 5 right-facing bank sheets to '
+ 'its allowlist and re-runs every gate and Store boot check.\n'
+ 'WHAT THE WORDS MEAN.\n'
+ 'Sideload = installed straight from a computer, not from the Roku Store.\n'
+ 'Headroom = free bytes below cap.\n'
+ "Self-test = the package script's built-in checks for archive layout, allowed sizes and file rules that run "
+ 'before anything touches hardware.\n'
+ 'Allowlist = permitted file names.',
+ 'shots/STOREBANK/store_bank_v1.png pilot/fixtures/store_starter_bank_v1.txt',
+ 'Overnight run 2026-12-23 (Store starter bank sidecars)'),
 ]
 
 # tokens that live outside tools/webgl/shots: name -> token the resolver understands
@@ -3416,6 +3543,101 @@ VERIFY = [
     {"label": "C report and look", "verdict": "C - the check reports only, and eyes are signed off by looking at a contact sheet of every fish at tank size."},
     {"label": "D pupil rule", "verdict": "D - judge the dark pupil instead of the ring, knowing two accepted fish already fail that bar."}],
   "ask": "See the card body: the hub renders the curated card text, not this field."},
+{'ask': 'Choose A to keep the 28 degree entry, B to move entry to 40 degrees, or C to move entry to 50 '
+        'degrees. On 50 degree entry sharp turns used 3.57% of fish time. Changing threshold is a code edit '
+        'that waits for your word and runs all test suites after applying.',
+ 'card': 'bank-restraint-choice-77',
+ 'created': '2026-12-23',
+ 'options': [{'label': 'A keep 28 deg',
+              'verdict': 'A - keep bank entry at 28 degrees and leave fish_behavior.brs unchanged.'},
+             {'label': 'B set entry 40 deg',
+              'verdict': 'B - set bank entry to 40 degrees and update the FM09 boundary probes as measured.'},
+             {'label': 'C set entry 50 deg',
+              'verdict': 'C - set bank entry to 50 degrees and update the FM09 boundary probes to match.'}],
+ 'short': 'All 18 bank picture pairs are ready and pass size checks. On gentle test turns 28 degrees banks '
+          '4.16% of time while 40 degrees banks 0.00%. On sharp turns 40 degrees still banks cleanly.',
+ 'signed': "VERDICT 2026-12-24 (OpenCode click): B - set bank entry to 40 degrees and update the FM09 boundary probes as measured.",
+ 'status': "signed",
+ 'stories': ['FLEET', 'BEH'],
+ 'title': 'Turn bank poses: keep 28 degrees, or use the calmer 40 degree entry?',
+ 'unblocks': ['a calm choice for how often fish bank on turns'],
+ 'vid': 'V-77'},
+{'ask': 'Choose A to keep the full 3D fan scan at [3, 26], or B to author a fresh close-range fan texture '
+        'and trial it first. No studio file was edited by the trial.',
+ 'card': 'near-fan-scale-trial-78',
+ 'created': '2026-12-23',
+ 'options': [{'label': 'A keep 3D scan',
+              'verdict': 'A - keep the full 3D scan on the near [3, 26] fan; leave reef.js unchanged.'},
+             {'label': 'B new near texture',
+              'verdict': 'B - author a fresh near-range fan cutout texture and run a scale trial before any '
+                         'reef.js edit.'}],
+ 'short': "Scaling the far fan card to match the close fan's height needs a 35.66 times increase and renders "
+          'as a faint grey box with 2.875 times poster outline area.',
+ 'signed': "VERDICT 2026-12-24 (OpenCode click): A - keep the full 3D scan on the near [3, 26] fan; leave reef.js unchanged.",
+ 'status': "signed",
+ 'stories': ['REEF-05'],
+ 'title': 'The last close sea fan: keep the 3D model, or build a fresh flat card texture?',
+ 'unblocks': ['closing the near-fan holdout for REEF-09'],
+ 'vid': 'V-78'},
+{'ask': 'Choose A to leave all special turn, yaw and bank art as it is today, or B to apply night tint '
+        'across all three with the pre-tested loader changes. Applying B changes runtime code only after '
+        'your word and runs all gates.',
+ 'card': 'night-tint-polish-79',
+ 'created': '2026-12-23',
+ 'options': [{'label': 'A leave as is',
+              'verdict': 'A - leave turn, yaw and bank loaders un-dimmed to match current shipped turn '
+                         'behavior.'},
+             {'label': 'B fix night tint',
+              'verdict': 'B - dim bank and turn/yaw sheets with the same light factor as swim using the '
+                         'tested loader changes.'}],
+ 'short': 'Swim art dims to 0.8 at dusk and 0.6 at night. Turn, yaw and bank art skip that dimming, giving a '
+          '1.25 times dusk and 1.67 times night brightness jump.',
+ 'signed': "VERDICT 2026-12-24 (OpenCode click): B - dim bank and turn/yaw sheets with the same light factor as swim using the tested loader changes.",
+ 'status': "signed",
+ 'stories': ['FLEET'],
+ 'title': 'Night brightness of turn and bank pictures: keep as is, or dim them like swim?',
+ 'unblocks': ['even night and dusk brightness across swim and turn poses'],
+ 'vid': 'V-79'},
+{'ask': 'Choose A to keep current bank lighting as filmed, or B to match bank cells to swim brightness. '
+        'Option B brings max swim mismatch from 39.39 to 0.48 and pose-to-pose gap from 58.2 to 0.62 with 0 '
+        'gate fails on 36 sheets, then runs all gates.',
+ 'card': 'bank-tone-continuity-80',
+ 'created': '2026-12-23',
+ 'options': [{'label': 'A keep film lighting',
+              'verdict': 'A - keep current bank sheet lighting as filmed; no image files change.'},
+             {'label': 'B match swim brightness',
+              'verdict': 'B - promote the hue-preserving swim-brightness-matched bank sheets and re-run full '
+                         'gates and credits.'}],
+ 'short': 'Film lighting makes one bank pose darker and the other brighter by up to 39.39 luma units against '
+          'swim on 18 catalog species. A hue-preserving candidate brings the worst swim gap to 0.48.',
+ 'signed': "VERDICT 2026-12-24 (OpenCode click): B - promote the hue-preserving swim-brightness-matched bank sheets and re-run full gates and credits.",
+ 'status': "signed",
+ 'stories': ['FLEET', 'FISH-ART'],
+ 'title': 'Bank picture brightness: match each bank pose to its swim brightness, or keep lighting from the '
+          'film?',
+ 'unblocks': ['even brightness when a fish enters a bank pose on climb vs non-climb'],
+ 'vid': 'V-80'},
+{'ask': 'Choose A to keep the Store starter without bank art (headroom stays 394055 bytes), or B to bundle '
+        'the 5 right-facing starter bank sheets (package becomes 3617957 bytes, headroom 282043 bytes '
+        'against the 204800 byte floor, self-test exit 0).',
+ 'card': 'store-starter-bank-81',
+ 'created': '2026-12-23',
+ 'options': [{'label': 'A keep Store lean',
+              'verdict': 'A - keep Store starter allowlist without bank sheets; bankPose stays off on Store '
+                         'starter builds.'},
+             {'label': 'B bundle 5 bank R sheets',
+              'verdict': 'B - include bank_<stem>_r.png in Store starter allowlist and price only _r bank '
+                         'files, then run full gates and Store boot.'}],
+ 'short': 'The Store starter archive bundles 0 bank sheets and mis-prices 5 of its 7 starter fish as '
+          'additions. Adding 5 right-facing bank sheets costs 112012 bytes and leaves 282043 bytes of '
+          'headroom.',
+ 'signed': "VERDICT 2026-12-24 (OpenCode click): B - include bank_<stem>_r.png in Store starter allowlist and price only _r bank files, then run full gates and Store boot.",
+ 'status': "signed",
+ 'stories': ['REL-02', 'FLEET'],
+ 'title': 'Store starter package bank poses: include bank art for the five banked starter fish, or keep the '
+          'smaller download?',
+ 'unblocks': ['Store starter decision on bank turn sidecars and store pricing consistency'],
+ 'vid': 'V-81'},
 ]
 
 

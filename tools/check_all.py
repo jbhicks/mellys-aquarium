@@ -14,7 +14,11 @@ screensaver-only, so brs-node has no entry point on it); after the witness the
 production zip is rebuilt so dist/ again holds exact production bytes. The
 deployed-channel witness remains the device (:8087).
 
-Usage: python tools/check_all.py [--full] [--release] [--deploy] [-j N] [--timeout SECONDS]
+Usage: python tools/check_all.py [--ci] [--full] [--release] [--deploy] [-j N] [--timeout SECONDS]
+
+--ci runs the clean-clone-safe subset of QUICK (skips stages that require
+gitignored local studio GLBs, local shots/ caches, local .venv, or multi-agent
+journal dates) for GitHub Actions CI.
 
 --release implies --full, then adds the Store preflight and the settings
 brs-node sim (npx). Those two stay off --full so the everyday full suite
@@ -41,6 +45,19 @@ DEFAULT_JOBS = min(12, max(1, os.cpu_count() or 1))
 # via tools/package.py) and therefore must not run concurrently with read-only zip consumers.
 SERIAL_STAGES = frozenset({
     "lib02-s3b-sim",
+})
+
+# QUICK stages that require gitignored local studio assets (build/ GLBs, coral scans,
+# shots/ cache, local .venv symlink) or multi-agent journal dates (breaks Dependabot PRs).
+# Excluded only under --ci; always enforced in local quick/full/release/deploy runs.
+CI_SKIP_STAGES = frozenset({
+    "studio-assets",
+    "asset-manifest",
+    "snout-profile",
+    "hub-evidence",
+    "exhibit-selftest",
+    "hub-text-integrity",
+    "coord-handoff",
 })
 
 # Longest-processing-time (LPT) scheduling order: launch the heaviest stages first so none
@@ -234,6 +251,12 @@ QUICK = [
     # pinned bytes. --selftest asserts CATALOG_N=24 + pin match + forged-md5 refusal, then runs
     # the fleet pass so coverage cannot silently drop back to 16.
     ("tone-fidelity", [PY, "tools/webgl/pilot/fish_photo_fidelity.py", "--selftest"], 180),
+    # W4-RL: browser probes strip serve.py live-reload script so bus bumps never reload a measuring page.
+    ("browser-reload-strip", [PY, "tools/webgl/pilot/browser_args.py", "--selftest"], 30),
+    # Bank sidecar regression laws (2026-12-23): 2-cell dims, exact mirror, size continuity (w>=0.85 h>=0.70)
+    # and pivot-center alignment (|dx| <= 3.5 px); selftest proves 5 planted negative classes convict.
+    ("bank-art-selftest", [PY, "tools/webgl/pilot/bank_art_check.py", "--selftest"], 60),
+    ("bank-art", [PY, "tools/webgl/pilot/bank_art_check.py"], 60),
     # LIB-01 / ROKU-03: Whole-channel RAM budget audit and selftest (positive + negative control)
     ("ram-budget", [PY, "tools/webgl/pilot/ram_budget_audit.py", "--selftest"], 120),
     # LIB-01: Master species library manifest builder and selftest (positive + negative controls)
@@ -587,6 +610,8 @@ def brs_sim():
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--ci", action="store_true",
+                    help="clean-clone CI mode: run all QUICK stages that do not require gitignored local studio assets")
     ap.add_argument("--full", action="store_true", help="include the fish gate, turn/identity/parity, package and brs-node")
     ap.add_argument("--release", action="store_true",
                     help="--full plus Store preflight and the settings sim")
@@ -601,10 +626,14 @@ def main():
         args.full = True
     jobs = max(1, args.jobs)
 
-    stages = QUICK + (FULL if args.full else [])
+    if args.ci and not args.full and not args.deploy:
+        stages = [s for s in QUICK if s[0] not in CI_SKIP_STAGES]
+        mode = "ci"
+    else:
+        stages = QUICK + (FULL if args.full else [])
+        mode = "release" if args.release else ("full" if args.full else "quick")
     if args.timeout:
         stages = [(n, c, args.timeout) for n, c, _ in stages]
-    mode = "release" if args.release else ("full" if args.full else "quick")
     # The header must count what actually RUNS. The package/brs-sim pair, and the
     # release and deploy tails, are appended to `results` below the run loop, so a bare
     # len(stages) lied: measured 2026-12-05, a --full run printed "58 stages" and then

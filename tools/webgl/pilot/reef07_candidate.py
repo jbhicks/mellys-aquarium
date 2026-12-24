@@ -11,6 +11,11 @@ usage: python3 reef07_candidate.py [asset.glb]   (default reef_head.glb)
 """
 import json
 import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 from playwright.sync_api import sync_playwright
 
 ASSET = sys.argv[1] if len(sys.argv) > 1 else '/tools/webgl/assets/reef/reef_head.glb'
@@ -126,6 +131,7 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={'width': 1280, 'height': 720})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
+    strip_live_reload(pg, URL)
     pg.goto(URL, wait_until='load', timeout=120000)
     last, stable = -1, 0
     for _ in range(180):

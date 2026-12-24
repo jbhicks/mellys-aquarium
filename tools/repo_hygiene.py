@@ -48,6 +48,8 @@ DEPRECATED_REF_RE = re.compile(
 SECRET_PATTERNS = [
     ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("github-pat", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("giz-api-key", re.compile(r"\bgiz_sk_[A-Za-z0-9_]{16,}\b")),
+    ("api-key-literal", re.compile(r"""(?:GIZ_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|BRAVE_API_KEY)\s*=\s*['"]?[A-Za-z0-9_-]{16,}['"]?""")),
     ("roku-password-literal", re.compile(r"""ROKU_DEV_PASSWORD\s*=\s*['"][^'"]{4,}['"]""")),
     ("morphosource-token-literal", re.compile(r"""MORPHOSOURCE_API_TOKEN\s*=\s*['"][^'"]{8,}['"]""")),
 ]
@@ -230,6 +232,13 @@ def run_selftest():
         print("  [FAIL] neg-3 (hardcoded credential) was NOT caught!")
         return 1
     print("  [PASS] neg-3: hardcoded credential leak convicted")
+
+    # Neg 3b: leaked API key in markdown/journal file (2026-12-23 incident class)
+    e3b = check_secrets(ROOT, extra_blobs={"tools/fake_journal.md": "Found `GIZ_API_KEY=giz_sk_0123456789abcdef0123456789`\n"})
+    if not any("giz-api-key" in e for e in e3b):
+        print("  [FAIL] neg-3b (leaked giz_sk API key) was NOT caught!")
+        return 1
+    print("  [PASS] neg-3b: leaked API key in journal convicted")
 
     # Neg 4: tracked Python that does not parse - the shape that escapes the AST guards. Planted in the
     # exact form of the real crime (a truncated conditional), so the control proves the shape, not just

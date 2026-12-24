@@ -17,6 +17,7 @@ Usage:
 import argparse
 import ast
 import os
+import re
 import sys
 
 ENV_VAR = "AQUARIUM_WEBGL_GPU"
@@ -40,7 +41,7 @@ GPU_HELP = (
 _TRUTHY = frozenset({"1", "true", "yes", "on"})
 _FALSY = frozenset({"", "0", "false", "no", "off"})
 
-_ALLOWED_IMPORTS = frozenset({"argparse", "ast", "os", "sys"})
+_ALLOWED_IMPORTS = frozenset({"argparse", "ast", "os", "re", "sys"})
 
 
 def env_gpu_enabled(env=None):
@@ -82,6 +83,164 @@ def chromium_args(gpu=False, platform=None, env=None):
         "--use-angle=%s" % backend,
         "--ignore-gpu-blocklist",
     ]
+
+
+RELOAD_MARKER = "__webgl_reload__"
+
+
+def strip_live_reload(page, url):
+    """Register a Playwright route that strips serve.py's live-reload script.
+
+    serve.py injects a `<script>...</script>` block containing `__webgl_reload__`
+    into studio HTML; a bus bump then reloads every open page mid-probe. This
+    handler fetches the response, removes that script block, and fulfils with
+    recomputed length/encoding headers. The route pattern is a regex scoped to the HTML document URL ONLY (base with optional
+    `/index.html` and optional query string) — never intercepts `.js`, `.glb`, `.png` or
+    other asset requests (avoiding per-asset Python round-trips and cache disablement).
+    """
+    if url.endswith("*"):
+        pattern = url
+    else:
+        base = url.split("?", 1)[0]
+        if base.endswith(".html"):
+            rx = r"^" + re.escape(base) + r"(\?.*)?$"
+        else:
+            b = base.rstrip("/")
+            rx = r"^" + re.escape(b) + r"(/|/index\.html)?(\?.*)?$"
+        pattern = re.compile(rx)
+
+    def _handler(route):
+        resp = route.fetch()
+        try:
+            body = resp.text()
+        except Exception:
+            # Un-decodable body: passthrough beats crashing the probe.
+            route.fulfill(response=resp)
+            return
+        # Walk BACKWARDS to the last `<script` block that contains the marker.
+        # A blind rfind would land on a later non-reload <script> tag and miss.
+        start = body.rfind("<script")
+        while start >= 0:
+            end = body.find("</script>", start)
+            if end < 0:
+                break
+            if RELOAD_MARKER in body[start:end + len("</script>")]:
+                hdrs = {k: v for k, v in resp.headers.items()
+                        if k.lower() not in ("content-length", "content-encoding",
+                                             "transfer-encoding")}
+                route.fulfill(status=resp.status, headers=hdrs,
+                              body=body[:start] + body[end + len("</script>"):])
+                return
+            start = body.rfind("<script", 0, start)
+        route.fulfill(response=resp)
+
+    page.route(pattern, _handler)
+
+
+def _selftest_reload_strip():
+    """Pure-Python mock test of strip_live_reload: no browser, no network.
+
+    Returns (passed, total, failure_message).
+    """
+    class MockResponse:
+        def __init__(self, text, headers=None, status=200):
+            self._text = text
+            self.headers = {"content-length": "123", "content-encoding": "gzip"} if headers is None else headers
+            self.status = status
+
+        def text(self):
+            if self._text is None:
+                raise RuntimeError("text() boom")
+            return self._text
+
+    class MockRoute:
+        def __init__(self, resp):
+            self.resp = resp
+            self.calls = []
+
+        def fetch(self):
+            return self.resp
+
+        def fulfill(self, **kw):
+            self.calls.append(kw)
+
+    class MockPage:
+        def __init__(self):
+            self.routes = []
+
+        def route(self, pattern, fn):
+            self.routes.append((pattern, fn))
+
+    url = "http://127.0.0.1:8091/page.html"
+    reload_script = '<script>(function(){var es=new EventSource("/__webgl_reload__");})();</script>'
+    product_script = "<script>var product = 1;</script>"
+
+    # a. Reload script stripped; length/encoding headers dropped; one handler.
+    page = MockPage()
+    strip_live_reload(page, url)
+    assert len(page.routes) == 1, "case a: expected 1 route, got %d" % len(page.routes)
+    assert hasattr(page.routes[0][0], "search"), "case a: pattern not regex: %r" % (page.routes[0][0],)
+    route = MockRoute(MockResponse("<html>" + reload_script + "</html>"))
+    page.routes[0][1](route)
+    assert len(route.calls) == 1, "case a: fulfill not called"
+    kw = route.calls[0]
+    assert "body" in kw, "case a: body not fulfilled"
+    assert RELOAD_MARKER not in kw["body"], "case a: marker survived: %r" % kw["body"]
+    assert "content-length" not in {k.lower() for k in kw.get("headers", {})}, "case a: content-length kept"
+    assert "content-encoding" not in {k.lower() for k in kw.get("headers", {})}, "case a: content-encoding kept"
+
+    # b. No marker -> response passthrough, body byte-identical.
+    page = MockPage()
+    strip_live_reload(page, url)
+    src = "<html><body>no reload here</body></html>"
+    route = MockRoute(MockResponse(src))
+    page.routes[0][1](route)
+    assert route.calls[0].get("response") is route.resp, "case b: not a passthrough"
+    assert route.calls[0].get("body") is None, "case b: body unexpectedly rewritten"
+
+    # c. Reload script EARLIER, product script LATER: rfind would land on the
+    # wrong tag; the backwards scan must strip the reload block and keep the
+    # trailing product script.
+    page = MockPage()
+    strip_live_reload(page, url)
+    html = "<html>" + reload_script + product_script + "</html>"
+    route = MockRoute(MockResponse(html))
+    page.routes[0][1](route)
+    assert len(route.calls) == 1 and "body" in route.calls[0], "case c: not stripped via body"
+    body = route.calls[0]["body"]
+    assert RELOAD_MARKER not in body, "case c: reload script survived"
+    assert product_script in body, "case c: product script clobbered: %r" % body
+
+    # d. resp.text() raises -> fallback passthrough, no crash.
+    page = MockPage()
+    strip_live_reload(page, url)
+    route = MockRoute(MockResponse(None))
+    page.routes[0][1](route)
+    assert route.calls[0].get("response") is route.resp, "case d: not a passthrough"
+
+    # e. URL scoping: directory base or .html URL matches document + query, NEVER assets.
+    for u_in, should, should_not in [
+        ("http://127.0.0.1:8091/tools/webgl/", ["http://127.0.0.1:8091/tools/webgl/", "http://127.0.0.1:8091/tools/webgl/?bake=1", "http://127.0.0.1:8091/tools/webgl/index.html"], ["http://127.0.0.1:8091/tools/webgl/main.js", "http://127.0.0.1:8091/tools/webgl/assets/x.glb"]),
+        ("http://127.0.0.1:8091/tools/webgl/index.html", ["http://127.0.0.1:8091/tools/webgl/index.html", "http://127.0.0.1:8091/tools/webgl/index.html?bake=2"], ["http://127.0.0.1:8091/tools/webgl/index.html.js"]),
+    ]:
+        mp = MockPage()
+        strip_live_reload(mp, u_in)
+        pat = mp.routes[0][0]
+        for u_ok in should:
+            assert pat.match(u_ok), ("case e: should match", u_in, u_ok, pat.pattern)
+        for u_no in should_not:
+            assert not pat.match(u_no), ("case e: must NOT match asset", u_in, u_no, pat.pattern)
+    return 5
+
+
+def run_selftest():
+    """Mock-test strip_live_reload (5 planted cases); prints the verdict line."""
+    passed = _selftest_reload_strip()
+    if passed == 5:
+        print("BROWSER-RELOAD-STRIP SELFTEST PASS (%d/%d)" % (passed, passed))
+        return 0
+    print("BROWSER-RELOAD-STRIP SELFTEST FAIL (%d/%d)" % (passed, 5))
+    return 1
 
 
 def add_gpu_arg(parser):
@@ -157,7 +316,9 @@ def main():
     ap.add_argument("--selftest", action="store_true", help="run self-checks and exit")
     a = ap.parse_args()
     if a.selftest:
-        return selftest()
+        rc = selftest()
+        rc2 = run_selftest()
+        return rc if rc else rc2
     print(" ".join(chromium_args(gpu=a.gpu)))
     return 0
 

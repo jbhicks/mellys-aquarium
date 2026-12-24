@@ -374,10 +374,17 @@ def main():
     for s in ROUND_REVIEWED:
         for pre in ('', 'turn_'):
             allowed |= {'%s%s_%s.png' % (pre, s, sd) for sd in 'rl'}
+    # Bank sidecars (bank_<stem>_{r,l}.png) are loaded by bankArtFor (/2 cell law), gated by
+    # fish_gate + provenance_audit and their own class checks in manifest_build/sholes/ship —
+    # they are not turn2 swim/turn v1 sheets. Allow bank_ ONLY for real cruise-sheet stems on
+    # disk so unknown bank names still convict under species-leak control (row 98 promote word).
+    bank_stems = {f[:-len('_r.png')] for f in os.listdir(os.path.join(ROOT, 'images', 'fish'))
+                  if f.endswith('_r.png') and not f.startswith(('turn', 'bank_'))}
+    bank_allowed = {'bank_%s_%s.png' % (s, sd) for s in bank_stems for sd in 'rl'}
     dirty = []
     for ln in st:
         name = os.path.basename(ln.strip().split(' ', 1)[-1])
-        if name not in allowed:
+        if name not in allowed and name not in bank_allowed:
             dirty.append(ln)
     if dirty:
         fail('changes in images/fish outside the reviewed v2 species art: %r' % dirty)

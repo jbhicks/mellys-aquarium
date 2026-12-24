@@ -32,7 +32,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+from browser_args import add_gpu_arg, chromium_args, strip_live_reload  # noqa: E402
 
 SHOTS = os.path.abspath(os.path.join(HERE, "..", "shots"))
 ARGS = chromium_args()
@@ -184,6 +184,11 @@ def capture(url, tag, size, replay=None, gpu=False):
         except Exception:
             browser = pw.chromium.launch(headless=True, args=launch_args)
         pg = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        # A serve.py bus bump reloads every open page mid-run (AGENTS.md reload law); strip the
+        # injected live-reload script so the witness page survives the whole capture.
+        strip_live_reload(pg, url)
+        pg.add_init_script("try{sessionStorage.__navs=(+sessionStorage.__navs||0)+1}catch(e){}")
+        print("strip_live_reload armed for %s" % url)
         pg.goto(url, wait_until="load", timeout=120_000)
         pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180_000)
         pg.wait_for_timeout(10_000)                       # textures and reef settle
@@ -217,10 +222,15 @@ def capture(url, tag, size, replay=None, gpu=False):
                    # prove it is looking at the same tank (layout_js docstring has the measured reason)
                    "layout_sha": layout_sha, "replayed": bool(replay)}
             out.append(row)
+        try:
+            navs = pg.evaluate("() => sessionStorage.__navs || 0")
+        except Exception:
+            navs = "unreadable"
         browser.close()
     capture.layout = layout
     capture.layout_sha = layout_sha
     capture.replay_report = replay_report
+    capture.navs_session_storage = navs
     return out
 
 
@@ -258,6 +268,7 @@ def main():
              "applied" if rep.get("requested") and rep.get("ok") else "not requested"))
     print("WITNESS-PASS %s (%d frames, %d blank or missing) -> %s"
           % ("OK" if not bad else "FAIL", len(rows), len(bad), os.path.relpath(SHOTS, HERE)))
+    print("navs_session_storage=%s" % getattr(capture, "navs_session_storage", "unreadable"))
     return 1 if bad else 0
 
 

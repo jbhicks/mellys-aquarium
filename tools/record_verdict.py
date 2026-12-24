@@ -45,15 +45,20 @@ def find_verify_chunk(source, vid):
 
 def sign_chunk(seg, signed_text):
     """Rewrite one open chunk to signed; return the new chunk text."""
-    if re.search(r'"status"\s*:\s*"open"', seg) is None:
+    m_status = re.search(r"""(['"])status\1\s*:\s*(['"])open\2""", seg)
+    if m_status is None:
         raise SystemExit("record_verdict: chunk has no open status (refusing)")
-    if re.search(r'"signed"', seg):
-        raise SystemExit("record_verdict: chunk already has a signed field (refusing)")
-    new = re.sub(r'("status"\s*:\s*)"open"', r'\1"signed"', seg, count=1)
-    anchor = re.search(r'("status"\s*:\s*"signed"\s*,)', new)
+    m_signed = re.search(r"""(['"])signed\1\s*:\s*(['"])(.*?)\2""", seg)
+    if m_signed and m_signed.group(3).strip():
+        raise SystemExit("record_verdict: chunk already has a non-empty signed field (refusing)")
+    lit = json.dumps(signed_text, ensure_ascii=False)  # JSON string == valid Python string literal
+    new = re.sub(r"""((['"])status\2\s*:\s*)(['"])open\3""", r'\1"signed"', seg, count=1)
+    if m_signed:
+        new = re.sub(r"""((['"])signed\2\s*:\s*)(['"])\3""", lambda m: m.group(1) + lit, new, count=1)
+        return new
+    anchor = re.search(r"""((['"])status\2\s*:\s*"signed"\s*,)""", new)
     if anchor is None:
         raise SystemExit("record_verdict: could not anchor signed field insertion")
-    lit = json.dumps(signed_text, ensure_ascii=False)  # JSON string == valid Python string literal
     pos = anchor.end()
     return new[:pos] + '\n      "signed": ' + lit + "," + new[pos:]
 

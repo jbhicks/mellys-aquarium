@@ -55,6 +55,11 @@ import argparse
 import json
 import math
 import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 from playwright.sync_api import sync_playwright
 
@@ -577,6 +582,7 @@ def main():
         except Exception:
             b = pw.chromium.launch(headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": 1280, "height": 800})
+        strip_live_reload(pg, a.url)  # strip bus-reload script
         pg.goto(a.url, wait_until="load", timeout=120000)
 
         if a.selftest:

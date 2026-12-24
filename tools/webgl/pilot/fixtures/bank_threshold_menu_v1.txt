@@ -1,0 +1,29 @@
+# Bank turn restraint measurements — production bankPose in BrightScript (brs-node), 2026-12-23
+# Source regimes named per line. Controlled turn inputs = scripted schoolTurnT episodes (24 fish, 3 windows of 120 s).
+BANK_SPECIES_PAIRS = 18
+BANK_SHEETS_PNG = 36
+BANK_CACHE_KIB_FULL_18_SPECIES = 2058 | BANK_CACHE_KIB_19_BEFORE_CLEANER_RETIREMENT = 2106
+BANK_MID_BANK_POSE_CHANGES_ALL_RUNS = 0
+BANK_EXIT_DEG_CURRENT = 20
+# Controlled sharp turns (angle formula 20 + 45 sin), exit fixed at 20 deg:
+TURN_SHARP_ENTRY_28_MED_BANK_PCT = 7.13 | med_dur_s = 0.99 | p90_dur_s = 2.99
+TURN_SHARP_ENTRY_34_MED_BANK_PCT = 7.12 | med_dur_s = 0.99 | p90_dur_s = 2.99
+TURN_SHARP_ENTRY_40_MED_BANK_PCT = 5.35 | med_dur_s = 0.99 | p90_dur_s = 1.99
+TURN_SHARP_ENTRY_50_MED_BANK_PCT = 3.57 | med_dur_s = 0.99 | p90_dur_s = 1.99
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=15 thr=28 med_bankPct=4.16 med_engPerMin=2.16 med_p90=1.99 med_gt1=0 rows=[(4.16, 2.16, 0.99, 1.99, 0), (4.18, 2.16, 0.99, 1.99, 0), (4.16, 2.14, 0.99, 1.99, 0)]
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=15 thr=40 med_bankPct=0.00 med_engPerMin=0.00 med_p90=0.00 med_gt1=0 rows=[(0.0, 0.0, 0.0, 0.0, 0), (0.0, 0.0, 0.0, 0.0, 0), (0.0, 0.0, 0.0, 0.0, 0)]
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=25 thr=28 med_bankPct=5.35 med_engPerMin=2.87 med_p90=1.99 med_gt1=0 rows=[(5.35, 2.87, 0.99, 1.99, 0), (5.36, 2.87, 0.99, 1.99, 0), (5.34, 2.85, 0.99, 1.99, 0)]
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=25 thr=40 med_bankPct=3.57 med_engPerMin=1.79 med_p90=1.99 med_gt1=0 rows=[(3.55, 1.79, 0.99, 1.99, 0), (3.59, 1.81, 0.99, 1.99, 0), (3.57, 1.79, 0.99, 1.99, 0)]
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=45 thr=28 med_bankPct=7.13 med_engPerMin=2.87 med_p90=2.99 med_gt1=0 rows=[(7.16, 2.91, 0.99, 2.99, 0), (7.13, 2.87, 0.99, 2.99, 0), (7.11, 2.85, 0.99, 2.99, 0)]
+PROD_SMOOTH_MATRIX PRODSM_ROW amp=45 thr=40 med_bankPct=5.35 med_engPerMin=2.52 med_p90=1.99 med_gt1=0 rows=[(5.35, 2.52, 0.99, 1.99, 0), (5.36, 2.52, 0.99, 1.99, 0), (5.34, 2.49, 0.99, 1.99, 0)]
+# Natural full-tank A/B (real steerFish, turn2 arcs, pyaw, pitch all active, 18 fish per tank, interleaved 45 s wall windows):
+NATURAL_s28_WINDOWS = 7 | total_eng = 8 | per_win_eng = [0,1,1,2,0,4,0] | rel = 1 | flip_exit = 7 | chg = 0 | all_lifecycle_ok = True
+NATURAL_s40_WINDOWS = 7 | total_eng = 6 | per_win_eng = [0,0,3,2,1,0,0] | rel = 0 | flip_exit = 6 | chg = 0 | all_lifecycle_ok = True
+# Threshold law boundary checks on fish_motion_laws (shadow source copy, full FM09 + 3 planted mutation controls):
+BOUNDARY_VY_POSITIVE_34_AT_VX40_DEG = 40.36
+BOUNDARY_VY_NEGATIVE_33_AT_VX40_DEG = 39.47
+B40_CANDIDATE_RC = 0 | law_fail_lines = 0 | nc_pass = 3
+TEETH_AT_39_ENTRY_RC = 1 | law_fail_lines = 1 | fail_reason = gate:deg39.47-engaged
+BANK_CACHE_BUDGET_TOTAL_MIB = 40
+NATURAL_COMBINED_TOTAL_WINDOWS = 14 | windows_per_condition = 7 | window_wall_seconds = 45 | fish_per_tank = 18
+CATALOG_FISH_TOTAL = 23 | CATALOG_WITH_BANK = 18 | CATALOG_WITHOUT_BANK = 5 | BANK_PNG_FILES = 36

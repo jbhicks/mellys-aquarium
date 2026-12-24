@@ -38,7 +38,12 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-DEFAULT_URL = "http://<CANONICAL_HOST>:8091/tools/webgl/index.html"
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
+
+DEFAULT_URL = "http://127.0.0.1:8091/tools/webgl/index.html"
 ARGS = ["--no-sandbox", "--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"]
 SIZE = (1280, 800)
 CEIL_ROWS = 200          # the ceiling in every witness view, above all reef and fish content
@@ -252,6 +257,10 @@ def main():
         except Exception:
             b = pw.chromium.launch(headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": SIZE[0], "height": SIZE[1]})
+        # A serve.py bus bump reloads every open page mid-run (AGENTS.md reload law); strip the
+        # injected live-reload script so the measured page survives. The route registers on a
+        # prefix wildcard (url + "**"), so any later pg.goto on the same a.url is covered too.
+        strip_live_reload(pg, a.url)
         pg.goto(a.url, wait_until="load", timeout=120000)
         pg.wait_for_function("() => window.__composer && window.pauseAll", timeout=120000)
         pg.evaluate("() => window.pauseAll(true)")

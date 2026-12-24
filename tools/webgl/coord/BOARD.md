@@ -21,14 +21,8 @@ is the integration branch (`feat/webgl-live` merged + deleted).
 
 Shared shot server: `:8082` (append-only; prefix shot names with your slot).
 
-**Slot C — RESOLVED AS DORMANT (2026-12-02, human word on VERIFY-49, measured same round).** The
-row above still maps C to the retired Windows canonical tree, which is wrong in a different way
-than the 2026-11-27 note said. Measured: the last `C-gemini` commit is `5859eca` at 2026-11-28
-01:17, and C's own journal ends 2026-11-28 08:52. Four days of silence, not drift. So C is marked
-**dormant since 2026-11-28**, its `main` writes are historical, and the mapping stays un-re-agreed
-per §4 — nobody invents one. A returning C reclaims the letter by writing a DUTY/row entry naming
-its host, worktree path and page port (8102) **before** its first commit; commits from an unmapped
-host get their lane re-queued rather than merged.
+**Slot C — RECLAIMED 2026-12-09 (`12d6463`, Windows RTX 4070 Ti host, port 8102, journal `C-gemini.md`).**
+*(Historical note from 2026-12-02: Slot C was marked dormant after 2026-11-28 until it reclaimed the slot on 2026-12-09 per §4 with its host, checkout, and `:8102` port mapping.)*
 
 **Corrected 2026-12-02:** the 2026-11-27 note (and my own VERIFY-49 card) said C-gemini commits
 "keep landing on `main`". They do not. The claim was stale, and repeating it into a sign-off asset

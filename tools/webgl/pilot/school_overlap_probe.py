@@ -57,7 +57,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-from browser_args import add_gpu_arg, chromium_args  # noqa: E402
+from browser_args import add_gpu_arg, chromium_args, strip_live_reload  # noqa: E402
 
 DEFAULT_URL = "http://<CANONICAL_HOST>:8091/tools/webgl/index.html"
 
@@ -781,6 +781,10 @@ def _measure(a, lines, p, views):
         # run whose certificate climbs above 1 while it is measuring has had its picture replaced under it, and
         # every pixel figure in this record is then suspect regardless of what the restore controls say.
         pg.add_init_script("try{sessionStorage.__navs=(+sessionStorage.__navs||0)+1}catch(e){}")
+        # A serve.py bus bump reloads every open page mid-run (AGENTS.md reload law); strip the
+        # injected live-reload script so the measured page survives. The route registers on a
+        # prefix wildcard (url + "**"), so any later pg.goto on the same a.url is covered too.
+        strip_live_reload(pg, a.url)
         pg.goto(a.url, wait_until="load", timeout=120000)
         pg.wait_for_function("() => window.__composer && window.pauseAll && window.__fleet", timeout=120000)
         pg.wait_for_function("() => window.__fleet.length > 0", timeout=180000)

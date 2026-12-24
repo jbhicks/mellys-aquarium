@@ -23,6 +23,11 @@ import os
 import time
 
 from playwright.sync_api import sync_playwright  # noqa: E402
+import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 URL = "http://127.0.0.1:8091/tools/webgl/index.html"
@@ -101,6 +106,7 @@ def main():
         pg = b.new_page(viewport={"width": 1600, "height": 900})
         errs = []
         pg.on("console", lambda m: errs.append(m.text[:90]) if "Shader Error" in m.text else None)
+        strip_live_reload(pg, URL)
         pg.goto(URL + "?bake=moray&frames=1", wait_until="load", timeout=120000)
         t0 = time.time()
         while time.time() - t0 < 240:

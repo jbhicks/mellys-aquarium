@@ -399,7 +399,7 @@ end sub
 
 function fmBankFish(ctx as object, tangSet as object, t as float) as object
     ' FM02-RT2: a near-bucket fish mid heading turn at ~45 deg off-axis - the
-    ' exact engage shape (deg >= 28, headingTurn live, spd >= cruise*0.35,
+    ' exact engage shape (deg >= 40, headingTurn live, spd >= cruise*0.35,
     ' not resting, bucket 0). bankPose must engage the bank pose on it.
     fb = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
     fb.face = 1 : fb.dir = 1
@@ -998,6 +998,13 @@ sub Main()
     fb1.schoolTurnT = 0.25
     bankPose(ctx, fb1, 56.57, 1.00)
     if fb1.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:deg27.8-engaged | "
+    ' near-40 negative boundary probe: vy=-33.0, vx=40 -> deg 39.47 < 40
+    fb1b = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fb1b.face = 1 : fb1b.dir = 1
+    fb1b.vx = 40.0 : fb1b.vy = -33.0 : fb1b.smoothVy = -33.0
+    fb1b.schoolTurnT = 0.25
+    bankPose(ctx, fb1b, 56.57, 1.00)
+    if fb1b.bank <> invalid then bFails = bFails + 1 : bWhy = bWhy + "gate:deg39.47-engaged | "
     fb2 = fmMakeFish(ctx, "yellow_tang", 0, tangSet)   ' no headingTurn
     fb2.face = 1 : fb2.dir = 1
     fb2.vx = 40.0 : fb2.vy = -40.0 : fb2.smoothVy = -40.0
@@ -1106,7 +1113,7 @@ sub Main()
 
     ' -- 11f. BOUNDED: deg 40-89 still indexes the 2-cell sheet, the vx=0
     '         b<0.5 clamp survives Atn, and a no-art species never engages
-    vyB = [-33.5, -40.0, 200.0, 4000.0]                ' deg 40/45/78.7/89.4
+    vyB = [-34.0, -40.0, 200.0, 4000.0]                ' deg 40.4/45/78.7/89.4
     expB = [1, 1, 0, 0]                                ' smoothVy sign cells
     for bi = 0 to 3
         fbb = fmMakeFish(ctx, "yellow_tang", 0, tangSet)

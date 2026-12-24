@@ -25,6 +25,10 @@ import json
 import os
 import subprocess
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -95,6 +99,7 @@ def capture(out_dir, show_boulder, place, page):
             launch['executable_path'] = '/usr/bin/chromium'   # same browser as composed_reef.py
         b = p.chromium.launch(**launch)
         pg = b.new_page(viewport={'width': W, 'height': H})
+        strip_live_reload(pg, url)
         pg.goto(url, wait_until='load', timeout=60_000)
         pg.wait_for_function(
             "document.getElementById('status').textContent.startsWith('done')",

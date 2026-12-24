@@ -1028,7 +1028,20 @@ end function
 ' which is the same byte law mirrorSheet implements.
 function turn2ArtFor(ctx as object, key as string) as dynamic
     if key = "" then return invalid
-    if ctx.turn2Art.DoesExist(key) then return ctx.turn2Art[key]
+    lb = 0
+    if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
+    lf = lightFactor(lb)
+    if ctx.turn2Art.DoesExist(key) then
+        cur = ctx.turn2Art[key]
+        if cur = invalid then return invalid
+        if not cur.DoesExist("lf") then return cur
+        if cur.lf = lf then return cur
+        if cur.DoesExist("kib") then
+            ctx.turn2KiB = ctx.turn2KiB - cur.kib
+            if ctx.turn2KiB < 0 then ctx.turn2KiB = 0
+        end if
+        ctx.turn2Art.Delete(key)
+    end if
     rx = CreateObject("roRegex", " ", "_")
     fname = rx.ReplaceAll(key, "_")
     t2rPath = libResolveArtPath("images/fish/turn2_" + fname + "_r.png")
@@ -1047,31 +1060,58 @@ function turn2ArtFor(ctx as object, key as string) as dynamic
             ctx.turn2Art[key] = invalid
             return invalid
         end if
-        fw = int(rawR.GetWidth() / 5)
-        fh = rawR.GetHeight()
+        srcR = rawR
+        srcL = rawL
+        if lf < 0.99 then
+            dimCol = coolDim(&HFFFFFFFF, lf)
+            dimR = modulatedCopy(rawR, dimCol)
+            dimL = modulatedCopy(rawL, dimCol)
+            if dimR <> invalid and dimL <> invalid then
+                srcR = dimR
+                srcL = dimL
+            else
+                print "[turn2] art: dim copy alloc failed for "; fname; " (using un-dimmed fallback)"
+            end if
+        end if
+        fw = int(srcR.GetWidth() / 5)
+        fh = srcR.GetHeight()
         ' bytes = right + mirrored left (same size); charged to the fish-art
         ' budget and evicted with the species' swim set (ROKU-05 follow-up).
         ' kib is the charged amount itself so the refund in dropArtSet() is
         ' exact - charging 2*int(x/1024) and refunding int(2x/1024) would
         ' round differently and drift the counter down one KiB per cycle.
-        tk = 2 * int(bitmapBytes(rawR) / 1024)
-        ta = { fw: fw, fh: fh, right: frameRegions(rawR, 5, fw, fh), left: frameRegions(rawL, 5, fw, fh), bytes: 2 * bitmapBytes(rawR), kib: tk }
+        tk = 2 * int(bitmapBytes(srcR) / 1024)
+        ta = { fw: fw, fh: fh, lf: lf, right: frameRegions(srcR, 5, fw, fh), left: frameRegions(srcL, 5, fw, fh), bytes: 2 * bitmapBytes(srcR), kib: tk }
         ctx.turn2KiB = ctx.turn2KiB + tk
-        if not releaseMode() then print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " turn2KiB="; ctx.turn2KiB
+        if not releaseMode() then print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " lf="; lf; " turn2KiB="; ctx.turn2KiB
     end if
     ctx.turn2Art[key] = ta
     return ta
 end function
 
-' FM02-RT2 (S3): the bank's 2-cell climb/dive sheet pair, LAZY PER SPECIES -
+' FM02-RT2 (S3): the bank's 2-cell pose sheet pair, LAZY PER SPECIES -
 ' the same pattern as turn2ArtFor (contract CONTRACT_GAP: a species with no
 ' bank sheet simply never engages, and the pyaw path below carries it).
-' Cell law: /2 - the bank sheet ships as two native-size cells (climb, dive).
+' Cell law: /2 - the bank sheet ships as two native-size bank cells
+' (cell 1 = climb-sign pose, cell 0 = dive-sign pose).
 ' The _l sheet ships as the exact per-cell mirror; if it is missing we mirror
 ' at load, which is the same byte law mirrorSheet implements.
 function bankArtFor(ctx as object, key as string) as dynamic
     if key = "" then return invalid
-    if ctx.bankArt.DoesExist(key) then return ctx.bankArt[key]
+    lb = 0
+    if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
+    lf = lightFactor(lb)
+    if ctx.bankArt.DoesExist(key) then
+        cur = ctx.bankArt[key]
+        if cur = invalid then return invalid
+        if not cur.DoesExist("lf") then return cur
+        if cur.lf = lf then return cur
+        if cur.DoesExist("kib") then
+            ctx.bankKiB = ctx.bankKiB - cur.kib
+            if ctx.bankKiB < 0 then ctx.bankKiB = 0
+        end if
+        ctx.bankArt.Delete(key)
+    end if
     rx = CreateObject("roRegex", " ", "_")
     fname = rx.ReplaceAll(key, "_")
     bkrPath = libResolveArtPath("images/fish/bank_" + fname + "_r.png")
@@ -1090,15 +1130,28 @@ function bankArtFor(ctx as object, key as string) as dynamic
             ctx.bankArt[key] = invalid
             return invalid
         end if
-        fw = int(rawR.GetWidth() / 2)
-        fh = rawR.GetHeight()
+        srcR = rawR
+        srcL = rawL
+        if lf < 0.99 then
+            dimCol = coolDim(&HFFFFFFFF, lf)
+            dimR = modulatedCopy(rawR, dimCol)
+            dimL = modulatedCopy(rawL, dimCol)
+            if dimR <> invalid and dimL <> invalid then
+                srcR = dimR
+                srcL = dimL
+            else
+                print "[bank] art: dim copy alloc failed for "; fname; " (using un-dimmed fallback)"
+            end if
+        end if
+        fw = int(srcR.GetWidth() / 2)
+        fh = srcR.GetHeight()
         ' Same charging law as turn2ArtFor: the mirrored LEFT sheet is
         ' generated from rawR after its bytes are charged, so 2*int(x/1024)
         ' is charged and ta.kib is refunded exactly in dropArtSet().
-        tk = 2 * int(bitmapBytes(rawR) / 1024)
-        ba = { fw: fw, fh: fh, right: frameRegions(rawR, 2, fw, fh), left: frameRegions(rawL, 2, fw, fh), bytes: 2 * bitmapBytes(rawR), kib: tk }
+        tk = 2 * int(bitmapBytes(srcR) / 1024)
+        ba = { fw: fw, fh: fh, lf: lf, right: frameRegions(srcR, 2, fw, fh), left: frameRegions(srcL, 2, fw, fh), bytes: 2 * bitmapBytes(srcR), kib: tk }
         ctx.bankKiB = ctx.bankKiB + tk
-        if not releaseMode() then print "[bank] art loaded "; fname; " cell "; fw; "x"; fh; " bankKiB="; ctx.bankKiB
+        if not releaseMode() then print "[bank] art loaded "; fname; " cell "; fw; "x"; fh; " lf="; lf; " bankKiB="; ctx.bankKiB
     end if
     ctx.bankArt[key] = ba
     return ba
@@ -1109,7 +1162,20 @@ end function
 ' Species keys ("moorish idol") use spaces; sheet files use underscores.
 function turnArtFor(ctx as object, key as string) as dynamic
     if key = "" then return invalid
-    if ctx.turnArt.DoesExist(key) then return ctx.turnArt[key]
+    lb = 0
+    if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
+    lf = lightFactor(lb)
+    if ctx.turnArt.DoesExist(key) then
+        cur = ctx.turnArt[key]
+        if cur = invalid then return invalid
+        if not cur.DoesExist("lf") then return cur
+        if cur.lf = lf then return cur
+        if cur.DoesExist("kib") then
+            ctx.turnKiB = ctx.turnKiB - cur.kib
+            if ctx.turnKiB < 0 then ctx.turnKiB = 0
+        end if
+        ctx.turnArt.Delete(key)
+    end if
     rx = CreateObject("roRegex", " ", "")
     fname = rx.ReplaceAll(key, "_")
     t1rPath = libResolveArtPath("images/fish/turn_" + fname + "_r.png")
@@ -1117,17 +1183,26 @@ function turnArtFor(ctx as object, key as string) as dynamic
     if t1rPath <> "" then rawR = CreateObject("roBitmap", t1rPath)
     ta = invalid
     if rawR <> invalid then
-        bw = rawR.GetWidth()
-        bh = rawR.GetHeight()
-        fw = int(bw / 3)
-        fh = bh
-        right = frameRegions(rawR, 3, fw, fh)
         rawL = mirrorSheet(rawR, 3)
         if rawL <> invalid then
-            left = frameRegions(rawL, 3, fw, fh)
+            srcR = rawR
+            srcL = rawL
+            if lf < 0.99 then
+                dimCol = coolDim(&HFFFFFFFF, lf)
+                dimR = modulatedCopy(rawR, dimCol)
+                dimL = modulatedCopy(rawL, dimCol)
+                if dimR <> invalid and dimL <> invalid then
+                    srcR = dimR
+                    srcL = dimL
+                end if
+            end if
+            fw = int(srcR.GetWidth() / 3)
+            fh = srcR.GetHeight()
+            right = frameRegions(srcR, 3, fw, fh)
+            left = frameRegions(srcL, 3, fw, fh)
             ' bytes = right + mirrored left; counted like the turn2 tables.
-            tk = 2 * int(bitmapBytes(rawR) / 1024)
-            ta = { fw: fw, fh: fh, right: right, left: left, bytes: 2 * bitmapBytes(rawR), kib: tk }
+            tk = 2 * int(bitmapBytes(srcR) / 1024)
+            ta = { fw: fw, fh: fh, lf: lf, right: right, left: left, bytes: 2 * bitmapBytes(srcR), kib: tk }
             ctx.turnKiB = ctx.turnKiB + tk
         end if
     end if
@@ -2583,7 +2658,7 @@ sub runAquarium()
                     end if
                 end if
             else if f.bank <> invalid then
-                ' FM02-RT2: climb/dive pose - a near fish mid heading-turn that
+                ' FM02-RT2: bank pose - a near fish mid heading-turn that
                 ' is angled sharply off its facing shows one of two bank cells,
                 ' chosen by the SIGN of its vertical velocity. Gait keeps
                 ' running so the release frame cannot pop.

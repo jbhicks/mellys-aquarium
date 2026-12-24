@@ -85,3 +85,6 @@ morphosource_env.sh
 .keyring/
 .cursor/stores/
 AgentStores/
+
+# candidate bakes (AGENTS.md candidate-bake law): swim.py/film out/ trees
+/out/

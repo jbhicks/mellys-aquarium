@@ -5,6 +5,12 @@
 # fleet_film_run.py; candidate-only, nothing under images/ is touched.
 import glob, os, shutil, sys, time
 from playwright.sync_api import sync_playwright
+import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CAND = '/tmp/opencode/stripebelly_puffer_cand.glb'
@@ -24,6 +30,7 @@ with sync_playwright() as pw:
     pg.on("console", lambda m: errs.append(m.text[:90]) if "Shader Error" in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.route('**/stripebelly_puffer*.glb', lambda r: r.fulfill(path=CAND))
+    strip_live_reload(pg, 'http://127.0.0.1:8091/tools/webgl/')
     pg.goto('http://127.0.0.1:8091/tools/webgl/?bake=puffer&frames=1&v=pskin-1120',
             wait_until='load', timeout=120000)
     t0 = time.time()

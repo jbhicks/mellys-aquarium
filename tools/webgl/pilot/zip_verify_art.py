@@ -111,6 +111,9 @@ def art_gate(name, data):
         n = 5                     # FULL-TURN V2 contract (see turn2_check.py)
     elif stem.startswith('turn_'):
         n = TURN_FRAMES
+    elif stem.startswith('bank_'):
+        n = 2                     # bankArtFor /2 cell law (FM02-RT2): a 2-cell
+                                  # bank sheet divides by 2, never by 12
     else:
         n = FRAMES
     fails = []

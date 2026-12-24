@@ -8,6 +8,12 @@
 # in-page (canvas) so this runs on the playwright python. In-page only; zero bytes.
 # usage: python3 reef03_tint_ab.py   (serve :8091 + shot server :8082)
 import os, sys, json, time
+import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
@@ -128,6 +134,7 @@ def main():
         pg.set_default_timeout(240000)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
+        strip_live_reload(pg, 'http://127.0.0.1:8091/tools/webgl/')
         pg.goto('http://127.0.0.1:8091/tools/webgl/?tag=tintderive', wait_until='load', timeout=60000)
         for _ in range(240):
             if pg.evaluate('() => (window.__corals||[]).length') >= 68:

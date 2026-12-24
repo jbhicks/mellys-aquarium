@@ -4,6 +4,12 @@
 # Usage: python3 tools/webgl/pilot/fish_wave_filmstrip.py [species-id]
 import base64, os, sys
 from playwright.sync_api import sync_playwright
+import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 SHOTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shots")
 URL = "http://127.0.0.1:8091/tools/webgl/"
@@ -72,6 +78,7 @@ with sync_playwright() as p:
     except Exception:
         b = p.chromium.launch(headless=True, args=args)
     pg = b.new_page(viewport={"width": 800, "height": 500})
+    strip_live_reload(pg, URL)
     pg.goto(URL, wait_until="load", timeout=120_000)
     pg.wait_for_function("window.__scene && window.__renderer", timeout=180_000)
     pg.wait_for_timeout(8_000)

@@ -43,6 +43,9 @@ import time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 SHOTS = os.path.normpath(os.path.join(HERE, "..", "shots"))
 DEFAULT_URL = "http://127.0.0.1:8091/tools/webgl/"
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader",
@@ -658,6 +661,7 @@ def main():
         except Exception:
             b = pw.chromium.launch(headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": 1280, "height": 800})
+        strip_live_reload(pg, a.url)
         if a.cost_ab:
             v = [x for x in views if x["name"] == a.cost_ab]
             if not v:

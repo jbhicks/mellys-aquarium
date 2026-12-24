@@ -1,4 +1,4 @@
-# Aquarium
+# Melly's Aquarium
 
 An open, 60 fps **Hawaiian coral-reef screensaver** for Roku (`roScreen` +
 `roCompositor`), built to replace Roku's retiring *Aquatic Life / SereneScreen
@@ -53,7 +53,7 @@ flowchart LR
     GLB["Watertight 3D Meshes & PBR Skins\n(tools/fish-3d/ + CC0/PD/CC-BY refs)"]
     WGL["WebGL 3D Studio & GLSL Spine Shader\n(tools/webgl/: wave, C-bend, ACES, caustics)"]
     P2D["Direct-2D Photo Cutout & Warp\n(tools/fish-photo/: translucent fins)"]
-    GATES["29-Stage Deterministic Gate Suite\n(tools/check_all.py + pilot/fish_gate.py)"]
+    GATES["100+ Stage Deterministic Gate Suite\n(tools/check_all.py + pilot/fish_gate.py)"]
     GLB --> WGL --> GATES
     P2D --> GATES
   end
@@ -80,42 +80,50 @@ flowchart LR
 
 ---
 
-## Current Capabilities (`v0.25.44` Live / `v0.25.45` Staged)
+## Current Capabilities (`v0.25.48` Live on TV / Store Channel `902033` Submitted)
 
 - **24 Hawaiian Reef Species:**
   - *18 3D-baked species:* Yellow tang, Achilles tang (`t04` multi-part), convict
     tang, Pacific blue tang, Queen angelfish (`v4` 3D-UV), Moorish idol,
     humuhumu (reef triggerfish), parrotfish, raccoon & ornate butterflyfish,
     saddle wrasse, Hawaiian cleaner wrasse, anthias, green chromis, Hawaiian
-    sergeant, Garibaldi damselfish, mandarin fish, and stripebelly puffer.
+    sergeant, orange damselfish (`garibaldi_damselfish`), mandarin fish, and
+    stripebelly puffer.
   - *6 direct-2D photo species:* Spotfin butterflyfish, flame angelfish,
     pyramid & milletseed butterflyfish, clown wrasse, and pink maomao.
 - **Natural 2.5D Swimming & Turning:**
-  - Per-cell phase-locked left/right cruise sheets (12-frame lossless diet staged
-    for `v0.25.45`, halving swim RAM from `59.8 MiB` to `29.9 MiB`).
+  - Per-cell phase-locked 12-frame left/right cruise sheets (`F12` lossless diet,
+    keeping worst-case top-7 RAM at `15.95 MiB` including bank art — `60.1%`
+    headroom under the `40 MiB` budget).
   - 5-cell pivot-stable `turn2` reversal arcs with baked vertebral C-bend
     kinematics (`ROKU-YC1` yaw caps prevent faceless slivers on side-cutout 2D
-    species).
+    species) plus `±31°` banked-turn sidecars across 18 catalog species
+    (`FISH-MOVE-02`, staged for next TV bundle).
   - Speed-synced tail-beat effort, post-dash recovery glides, startle sprints,
     curious front-glass inspect pauses, and `SetScaleMode(1)` bilinear pitch
     tilts for climbing, diving, grazing (`15°` nose-down), and cleaner
     soliciting (`8°` nose-up).
 - **Coherent Hawaiian Reef & Living Water:**
   - Unified sunlit Hawaiian reef layers (`bg_reef`, `mid_reef`, `fg_left`,
-    `fg_right`) over a raked-grain sand floor (`REEF-07`) with derived surface
-    anchors (`source/reef_anchors.brs`).
+    `fg_right`) over a raked-grain sand floor (`REEF-07`) with Option A sand
+    carve-out and derived surface anchors (`source/reef_anchors.brs`).
   - Four anchor-spaced sunbeams swaying and breathing independently, morphing
-    2-layer sand/rock caustics, ocean-swell plant surge (limu, seagrass,
-    anemone), contour-following sun-skewed fish shadows (with school-overlap
-    clamping), clear-rim/glint bubbles, and 3-tier depth-faded marine snow.
+    2-layer sand/rock caustics, smooth 32-frame / 9.6 fps ocean-swell plant
+    surge (`REEF-08`: seagrass, limu_a, limu_b + 16f anemone), contour-following
+    sun-skewed fish shadows (with school-overlap clamping), clear-rim/glint
+    bubbles, and 3-tier depth-faded marine snow.
   - Real NOAA solar day/dawn/dusk/night progression with nocturnal reef settling
     and shimmering night plankton.
-- **Hardware-Proven Stability & Memory Governance:**
+- **Hardware-Proven Stability, Memory Governance & Store Packaging:**
   - **18.3-hour continuous hardware soak passed** on a Roku Streaming Stick+
     (`3830R`, Roku OS 16.0.4): **0 errors, 0 panics, ~59–60 fps daytime**,
-    1,083 normal-memory telemetry intervals across full day→night→dawn cycles.
+    1,073 normal-memory telemetry intervals across full day→night→dawn cycles;
+    followed by multi-day `v0.25.47` and `v0.25.48` soak tracking.
   - Byte-exact `40 MiB` fish-art budget (`37 MiB` multi-retire sweep in `V-36`)
-    with full turn-art accounting and graceful species rotation.
+    with full turn-art + bank-art accounting and graceful species rotation.
+  - Native Roku OS 16 SceneGraph `RunScreenSaverSettings()` UI (`SettingsScene`)
+    with solar zone / lighting mode, corner clock, and on-TV open-source credits,
+    passing Roku Developer Dashboard **Static Analysis with 0 errors**.
 
 ---
 
@@ -127,14 +135,14 @@ implementation stories in [`docs/stories/README.md`](docs/stories/README.md).
 
 | Milestone | Scope | Status | What Remains |
 |---|---|---|---|
-| **M0 — Asset & Runtime Integrity** | Canonical RT bake, manifest/hashes, preflight, 18.3h hardware soak | **~95% Done** | Clear `VERIFY-40` landmark pooling ruling to commit staged `F12` 12-frame sheets |
-| **M1 — Natural Swimming & Turning** | Head→tail gait, 5-pose C-bend `turn2`, bilinear diagonal pitch, reef ceiling | **~92% Done** | Optional `±31°` banked-turn cells (`FISH-MOVE-02`) if desired after TV review |
-| **M1b — Fleet Palette & Species** | 24 Hawaii-plausible species across full reef color spectrum | **~88% Done** | Surgical eye-readability & tail touch-ups on ~6–8 species (`FISH-ART-08/09/10`) |
-| **M2 — Coherent 3D Reef & Water** | Composed reef, raked sand, shafts, evolving caustics, shadows, bubbles, snow | **~90% Done** | Lift 3 dark overhang shadow patches (`VERIFY-16` / `REEF-06e`) & coral polish |
-| **M3 — Depth, Foliage & Creatures** | Multi-tier depth, foliage surge, garden-eel colony (code complete, parked) | **~42% Done** | Optional `FISH-MOVE-04` continuous `(x,y,z)` depth, `REEF-08` plant audit, eel flag flip |
-| **M4 — Scalable Art Library** | Checksummed manifest (`LIB-01`) + resumable `cachefs:/` downloader (`LIB-02`) | **~76% Done** | Hardware `GetToFile` witness (`S3b-dev`) + live `cachefs:/` art swap (`S4`) |
-| **M5 — Sustained Product Quality** | Modular BrightScript, tip `check_all` (~85 named QUICK+FULL stages), deterministic zip, RAM diet | **~96% Done** | Commit & deploy staged `v0.25.45` (`F12` + `V-36` zero-eviction RAM profile) |
-| **M6 — Roku Store & v1.0 Release** | Repo cleanup, `<= 4 MB` Store starter `.pkg`, `RunScreenSaverSettings`, Static Analysis, `genkey` signing | **Scoped (`REL-01..07`)** | Execute [`docs/stories/release-readiness.md`](docs/stories/release-readiness.md) |
+| **M0 — Asset & Runtime Integrity** | Canonical RT bake, manifest/hashes, preflight, F12 12-frame diet, hardware soak | **~96% Done** | 24h hardware soak on post-48 bundle (`ROKU-03`); `FISH-ART-04` puffer fin deferred |
+| **M1 — Natural Swimming & Turning** | Head→tail gait, 5-pose C-bend `turn2`, bilinear diagonal pitch, `±31°` bank poses | **~95% Done** | Clear `V-77/79/80/81` bank-pose polish calls & verify 18-species banks on TV (`FISH-MOVE-02`) |
+| **M1b — Fleet Palette & Species** | 24 Hawaii-plausible species across full reef color spectrum | **~90% Done** | Optional magenta/yellow-orange balance (`FLEET-01`); `orange damselfish` rename + flame-angel `fanLift` await bundle deploy |
+| **M2 — Coherent 3D Reef & Water** | Composed Option-A reef, raked sand, shafts, evolving caustics, shadows, bubbles, snow, sea-fan LOD | **~94% Done** | Close `REEF-09` near-fan call (`V-78`); optional flank-overhang shadow lift (`VERIFY-16`) |
+| **M3 — Depth, Foliage & Creatures** | Smooth 32f plants (`REEF-08`), depth buckets, parked garden-eel colony | **Plants done; rest parked** | TV visual soak for `REEF-08` plants; `FISH-MOVE-04` continuous depth & `LIFE-01/02` intentionally parked |
+| **M4 — Scalable Art Library** | Checksummed manifest (`LIB-01`) + resumable `cachefs:/` downloader (`LIB-02`) + hosted `cdn` branch | **~82% Done** | Hardware `GetToFile` witness (`S3b-dev`) + flip `libBaseUrl()` when ready |
+| **M5 — Sustained Product Quality** | Modular BrightScript, `check_all` (`103` QUICK / `117` FULL stages), deterministic zip, CI gates | **~96% Done** | Observe `ROKU-05` eviction path on next TV soak; bundle deploy (`APPROVALS` row 102) |
+| **M6 — Roku Store & v1.0 Release** | Store channel `902033` submitted, `<= 4 MB` `.pkg`, `SettingsScene`, Static Analysis 0 errors, `genkey` signing | **Submitted (~85% Done)** | Hardware `< 2.5 s` cold-boot (`REL-03`), on-TV Settings click-through (`REL-04`), 24h RC soak & `v1.0.0` tag (`REL-07`) |
 
 ### What Needs to Happen to Release on Roku (`M6`)
 

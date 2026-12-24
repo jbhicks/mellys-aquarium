@@ -9784,3 +9784,28 @@ V-64..V-71.
 - **Suite wiring & Windows `brs-sim` tree-kill fix (`tools/check_all.py`).** Wired `scenery-sand-occlusion` (`scenery_sand_occlusion_probe.py --selftest`) and `fish-art03-composite` (`fish_art03_composite_probe.py --selftest`) into `QUICK` (now 100 stages). Fixed `brs_sim()` on Windows: prefer local `node` + `node_modules/brs-node/bin/brs.cli.js` when present and tree-kill (`taskkill /F /T /PID` on Windows, `os.killpg` on POSIX) on the 45 s timeout so orphaned `brs.cli.js` grandchildren can no longer hold stdout pipes open indefinitely. Verified `brs_sim()` **PASS** (`45.8s`, `booted=True crashed=False`) on the freshly built deterministic `dist/aquarium.zip` (`13,557,245 B`, two runs byte-identical). Also cleaned stray `\f`/`\r` control chars in `docs/stories/reef-and-water.md` (`REEF-09`).
 - **Live RTX 4070 Ti WebGL `--gpu` verification (`tools/webgl/reef.js` + `main.js`).** Served Slot C `:8102` and verified hardware ANGLE renderer `ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)` with **0** console/shader/page/HTTP errors, all `window.__*` handles populated, and full 113-coral (30.7M-tri) reef arrival in **11.13 s** (~95× faster than SwiftShader). `reef_screen_density.py --gpu` completed in **15.03 s**; `witness_pass.py --gpu` captured 6/6 views in **16.48 s** (`WITNESS-PASS OK`, 0 blank/missing).
 - **`FISH-MOVE-02` ±31° bank-turn GPU candidate filming (`tools/webgl/pilot/pitchbank_film.py`).** Wired `browser_args.add_gpu_arg` (`--gpu` / `AQUARIUM_WEBGL_GPU=1`, SwiftShader default preserved) and `--shot-port` into `pitchbank_film.py`, and filmed all **19** 3D fleet species (209 frames at 3200×1800) in **74.34 s** (**3.34–4.55 s/species**, 0 HTTP/shader/clip/anchor errors; candidate negatives in scratch, shipped `images/fish/*` untouched). V-18 gate score: **6/19 PASS**, **8/13** failures purely missing inline 3D `dorsal_deg_from_up` roll witness (PCA fallback `same_sign`; **14/19** pass with 3D roll), **1/13** hairline yaw30 area (`ornate_butterfly` `0.8846` vs `0.89`), **4/13** body/fin geometry limits (`cleaner_wrasse`, `mandarin_fish`, `queen_angelfish`, `green_chromis`). Visually verified 19×4 contact sheet.
+
+## 2026-12-24 — VERIFY-77 verdict (OpenCode click): B - set bank entry to 40 degrees and update the FM09 boundary probes as measured. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **B - set bank entry to 40 degrees and update the FM09 boundary probes as measured.**
+- VERIFY-77 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-24 — VERIFY-78 verdict (OpenCode click): A - keep the full 3D scan on the near [3, 26] fan; leave reef.js unchanged. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **A - keep the full 3D scan on the near [3, 26] fan; leave reef.js unchanged.**
+- VERIFY-78 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-24 — VERIFY-79 verdict (OpenCode click): B - dim bank and turn/yaw sheets with the same light factor as swim using the tested loader changes. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **B - dim bank and turn/yaw sheets with the same light factor as swim using the tested loader changes.**
+- VERIFY-79 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-24 — VERIFY-80 verdict (OpenCode click): B - promote the hue-preserving swim-brightness-matched bank sheets and re-run full gates and credits. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **B - promote the hue-preserving swim-brightness-matched bank sheets and re-run full gates and credits.**
+- VERIFY-80 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.
+
+## 2026-12-24 — VERIFY-81 verdict (OpenCode click): B - include bank_<stem>_r.png in Store starter allowlist and price only _r bank files, then run full gates and Store boot. (signed)
+
+- **The word.** Recorded by `tools/record_verdict.py` on 2026-12-24: **B - include bank_<stem>_r.png in Store starter allowlist and price only _r bank files, then run full gates and Store boot.**
+- VERIFY-81 set to signed in the VERIFY registry (`tools/review_page.py`); hub + verify.html regenerated, `review_page.py --check` green. No commit, no deploy.

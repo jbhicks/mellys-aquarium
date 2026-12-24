@@ -1,0 +1,13 @@
+# Night and dusk pose-tint audit — lightFactor and coolDim measured in BrightScript (environment.brs:470, :22)
+LIGHT_FACTOR_DAY = 1.0 | LIGHT_FACTOR_DUSK = 0.8 | LIGHT_FACTOR_NIGHT = 0.6
+COOLDIM_DAY_RGB = 255, 255, 255
+COOLDIM_DUSK_RGB = 211, 197, 216
+COOLDIM_NIGHT_RGB = 164, 143, 171
+REL_BRIGHTNESS_JUMP_DUSK = 1.25 (1 / 0.8) | REL_BRIGHTNESS_JUMP_NIGHT = 1.67 (1 / 0.6 rounded)
+POSE_LOADERS_SHARING_BEHAVIOR = 2 loader functions (bankArtFor for banks; turn2ArtFor shared by turn arcs and pyaw)
+CANDIDATE_BANK_LOADER (18 bank species): NTC_TEST PASS dayPeakKiB= 2058 nightPeakKiB= 2058 endKiB= 0
+CANDIDATE_BANK_18_MIX_SWITCH NTC_MIX_SWITCH midKiB= 1114 expMid= 1114 afterNightReloadKiB= 2058 dayPeak= 2058
+BANK_SPECIES_COUNT_18 = 18 | BANK_PEAK_KIB_18 = 2058 | BANK_PARTIAL_MID_KIB_18 = 1114 | HISTORY_BANK_PEAK_KIB_19_BEFORE_CLEANER_RETIREMENT = 2106
+CANDIDATE_TURN_YAW_LOADER: TTC_TEST PASS dayPeakKiB= 1352 nightPeakKiB= 1352 endKiB= 0
+CANDIDATE_STOCK_NEGATIVE_CONTROLS = both printed FAIL as expected (test discriminates un-dimmed stock from dimmed candidate)
+NIGHT_FACTOR = 0.6 | DUSK_FACTOR = 0.8 | DAY_FACTOR = 1.0

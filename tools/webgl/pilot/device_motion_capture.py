@@ -6,6 +6,12 @@
 # Usage: python3 tools/webgl/pilot/device_motion_capture.py [n_frames]
 import os, sys, time
 from playwright.sync_api import sync_playwright
+import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 URL = "https://127.0.0.1:8666/"
 OUT = "/tmp/opencode/devcap"
@@ -23,6 +29,7 @@ with sync_playwright() as p:
         b = p.chromium.launch(headless=True, args=args)
     pg = b.new_page(viewport={"width": 1280, "height": 720})
     pg.on("console", lambda m: logs.append(m.text))
+    strip_live_reload(pg, URL)
     pg.goto(URL, wait_until="load", timeout=120_000)
     pg.wait_for_timeout(25_000)   # boot: zip fetch + fish spawn + day phase paint
     open(f"{OUT}/times.txt", "w").close()

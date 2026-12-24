@@ -17,6 +17,10 @@ Then:  python tools/webgl/pilot/fish_tank_fidelity.py
 import glob
 import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import time
 
 from playwright.sync_api import sync_playwright
@@ -75,6 +79,7 @@ with sync_playwright() as p:
             break
         sid = missing[0]
         pg = b.new_page(viewport={"width": 1280, "height": 720})
+        strip_live_reload(pg, URL)
         pg.goto(URL + "?v=%d" % attempt, wait_until="load", timeout=60000)
         pg.wait_for_function("window.__fleet && window.__fleet.length > 3", timeout=240000)
         n = spawn(pg, sid)

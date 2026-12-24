@@ -22,6 +22,10 @@ import os
 import socket
 import subprocess
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import tempfile
 import time
 from playwright.sync_api import sync_playwright
@@ -121,6 +125,7 @@ def main():
             pg = br.new_page(viewport={'width': 640, 'height': 360})
             errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
+            strip_live_reload(pg, URL)  # strip bus-reload script
             pg.goto(URL, wait_until='load', timeout=60000)
             pg.wait_for_function("window.__fleet && window.__fleet.length > 5", timeout=120000)
             pg.wait_for_timeout(4000)

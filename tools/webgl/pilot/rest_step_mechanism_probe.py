@@ -26,6 +26,10 @@ import argparse
 import os
 import shutil
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import time
 
 URL = os.environ.get("AQUARIUM_STUDIO", "http://<CANONICAL_HOST>:8091/tools/webgl/index.html")
@@ -312,6 +316,7 @@ def main():
         pg = b.new_page(viewport={"width": 1280, "height": 800})
         pg.add_init_script("try{sessionStorage.__navs=(+sessionStorage.__navs||0)+1}catch(e){}")
         try:
+            strip_live_reload(pg, a.url)
             pg.goto(a.url, wait_until=a.wait_until, timeout=120000)
             pg.wait_for_function("() => window.__composer && window.pauseAll && window.__fleet", timeout=120000)
             pg.wait_for_function("() => window.__fleet && window.__fleet.length > 0", timeout=180000)

@@ -124,6 +124,7 @@ def _store_allowed_arc(arc):
         for stem in STORE_STARTER_SPECIES:
             allowed.add(stem + "_r.png")
             allowed.add("turn2_" + stem + "_r.png")
+            allowed.add("bank_" + stem + "_r.png")
         return fname in allowed
     return True
 
@@ -559,6 +560,12 @@ def _resolve_species_files(stem, root=ROOT):
     turn2_full = os.path.join(root, turn2_arc.replace("/", os.sep))
     if os.path.isfile(turn2_full):
         files.append((turn2_full, turn2_arc))
+    # bank sidecars (bankArtFor, FM02-RT2 / V-81): Store builds use load-time
+    # mirroring (mirrorMode() == "load") and bundle only _r.png, matching turn2.
+    bank_arc = "images/fish/bank_%s_r.png" % clean
+    bank_full = os.path.join(root, bank_arc.replace("/", os.sep))
+    if os.path.isfile(bank_full):
+        files.append((bank_full, bank_arc))
     return clean, files
 
 
@@ -841,6 +848,9 @@ def selftest_store(run_boot=False):
         for want in ("images/fish/%s_r.png" % stem, "images/fish/turn2_%s_r.png" % stem):
             if want not in names:
                 errs.append("Store archive missing starter asset: %s" % want)
+        bank_want = "images/fish/bank_%s_r.png" % stem
+        if os.path.isfile(os.path.join(ROOT, bank_want)) and bank_want not in names:
+            errs.append("Store archive missing starter bank asset: %s" % bank_want)
 
     # Negative control 1: synthetic > STORE_MAX_BYTES overflow MUST be caught
     over_err = check_store_size(STORE_MAX_BYTES + 1)

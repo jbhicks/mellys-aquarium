@@ -25,6 +25,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 from reef_hero_measure import Sink, free_port          # 06a instrument: shot sink
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 W, H = 1280, 720
 
 
@@ -44,6 +48,7 @@ def capture(out_dir, page):
             launch['executable_path'] = '/usr/bin/chromium'
         b = p.chromium.launch(**launch)
         pg = b.new_page(viewport={'width': W, 'height': H})
+        strip_live_reload(pg, url)
         pg.goto(url, wait_until='load', timeout=60_000)
         msgs = []
         pg.on('console', lambda m: msgs.append(m.type + ':' + m.text[:200]))

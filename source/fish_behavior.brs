@@ -1163,10 +1163,10 @@ end sub
 
 ' FM02-RT2 (R1/R3/R5): the bank pose. A near-bucket fish that is HEADING
 ' sharply off its facing DURING a heading transition shows one of two
-' climb/dive cells, chosen by the SIGN of its smoothed vertical velocity
+' bank cells, chosen by the SIGN of its smoothed vertical velocity
 ' (updatePitchPose's own smoother). Engaging releases pyaw AND pitch (R1:
 ' the bank owns the pose); every release hands the frame back (-99) so the
-' swim cycle repaints on the next frame. Hysteresis per R3: 28 deg in /
+' swim cycle repaints on the next frame. Hysteresis per R3: 40 deg in /
 ' 20 deg out, plus a 0.2 s dwell on cell changes so a tight inversion
 ' cannot pop between cells.
 sub bankPose(ctx as object, f as object, spd as float, tnow as float)
@@ -1184,7 +1184,7 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
     headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0)
     k = f.bank
     if k = invalid then
-        if deg < 28.0 then return
+        if deg < 40.0 then return
         if not headingTurn then return
         if spd < f.cruise * 0.35 then return
         if f.resting then return
@@ -1221,9 +1221,10 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
         return
     end if
     k.deg = deg
-    ' R5: cell by SIGN of the smoothed vy - climb (vy < 0, screen y down) is
-    ' cell 1, dive is cell 0. Dwell (R3): an inversion holds the old cell for
-    ' 0.2 s so a tightly schooling fish cannot pop between bank cells.
+    ' R5: cell by SIGN of the smoothed vy - the climb-sign bank pose
+    ' (vy < 0, screen y down) is cell 1, the dive-sign bank pose cell 0.
+    ' Dwell (R3): an inversion holds the old cell for 0.2 s so a tightly
+    ' schooling fish cannot pop between bank cells.
     bc = 0
     if f.smoothVy <> invalid and f.smoothVy < 0.0 then bc = 1
     if bc <> k.cell and tnow >= k.hold then

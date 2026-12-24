@@ -2081,3 +2081,925 @@ the V-62 card is where the human decides whether unrun checks are what this proj
   touched .github/workflows ONLY — dependabot bumps pushed to main with no journal
   line, which convicted coord-handoff when today's rebase pulled them into A's history.
   Zero source/art/coord bytes changed by those commits.
+- **BANK+LIFT WAVE PUSHED + WAVE 2 DISPATCHED (2026-12-22):** commit `1297be2` + `c045f8d`
+  on main, quick suite 100/100 PASS on `c045f8d`. Strix orchestrator mode active.
+  Wave 2: read-only scout (unblocked story backlog + bank packaging n=2/manifest path
+  + reload-strip home) + disjoint hygiene worker (gitignore out/, manifest comment
+  typo, bank comment wording; suite 100/100 required).
+- **WAVE 2 SCOUT CORRECTIONS + PACKAGING SLICE OUT (2026-12-22):** scout 1 returned three
+  stale backlog items (bank bake+promotion ALREADY DONE; FA paint lever already dead/lift
+  shipped; GTAO V-73 already wired in main.js:73+ with gtao_seam_shipped_wired_v1.txt).
+  Verified real unblocked lanes: FLEET-01 tone-gate wiring (APPROVALS 89, V-74 B signed,
+  owed; scout 2 mapping) and bank package-readiness (package.py:558 + art_gate n=2 at
+  zip_verify_art.py:110). Two disjoint workers live with flock-serialized suite runs.
+- **FLEET-01 / V-74 B ALREADY LANDED — DO NOT RE-BRIEF (2026-12-22):** APPROVALS row 89's
+  owed "wire gate_coverage_probe to cover all 24 with md5 waiver" ALREADY lives in
+  fish_photo_fidelity.py: TONE_WAIVERS['green_chromis'] md5=6aae724e73011d1889a930629b8d488d,
+  CATALOG_N=24, forged-md5 selftest, QUICK stage tone-fidelity (check_all.py:236).
+  Verified root-side rc=0: `tone gate PASS (1 waived under md5-pinned V-74 registry)`.
+  The unused report script gate_coverage_probe.py never needed flags — BOARD row 241's
+  "expansion deferred" prose was stale against the shipped code. Second stale
+  scout pick caught this round; future scouts must check fish_photo_fidelity.py
+  before calling row 89 unbuilt. Queued W4 worker slice: live-reload strip helper
+  in pilot/browser_args.py + browser-reload-strip QUICK selftest stage (brief
+  tmp/w4-reload-strip-brief.md), waiting for a worker slot.
+- **W2 HYGIENE SLICE ACCEPTED, UNCOMMITTED (2026-12-22):** /out/ in .gitignore (check-ignore
+  rc=0), APPROVALS row 102 comment typo fixed, bank comments corrected in main.brs +
+  fish_behavior.brs (worker snapshot diff proves CODE-IDENTICAL non-comment text; suite
+  100/100 PASS). W4 reload-strip worker now dispatched on the freed slot
+  (browser_args.py + check_all.py); pkg worker notified 100->101 stage count literal.
+- **W3 PACKAGE-READINESS ACCEPTED, UNCOMMITTED; W5 BAKE LANE OUT (2026-12-22):**
+  tools/package.py includes bank_ _r+_l pairs in FULL package only (_store_allowed
+  returns False for bank_ — store budget untouched); zip_verify_art.art_gate n=2 for
+  bank_ with negative control (221px -> width not 2 cells). Suite 100/100 PASS at
+  that moment. W5 (worker) bakes next 6 JOBS bank candidates (achilles, convict,
+  puffer, ornate, cleaner, saddle) into out/fm02_bank_w5/ ONLY — zero tracked writes
+  so W4's suite runs undisturbed; root eye pass + promotion follows W4. Package
+  build into the real zip still rides the APPROVALS-102 bundle word.
+- **BANK ART SIZE-CONTINUITY FAULT FOUND BY ROOT EVIDENCE PASS (2026-12-22 ~23:35):**
+  W5 baked the next 6 bank candidates (all PASS mechanically), but measuring bank
+  content px size vs shipped swim cell 0 content px size across ALL 12 pairs found
+  every pair renders SMALLER on engage — min axis ratio bank/swim: cleaner_wrasse
+  0.50-0.55, saddle_wrasse 0.50-0.59, parrotfish 0.57-0.66, achilles 0.60-0.76,
+  hawaiian_sergeant 0.62-0.71, convict 0.63-0.81, puffer 0.71-0.75, spotfin 0.75-0.83,
+  moorish 0.68-0.82, raccoon 0.78-0.94, yellow_tang 0.79-0.91. Root cause: fm02_bake.py
+  scaled each sheet by the union of ALL 11 filmed poses (incl. +-22deg steep pitch)
+  -> fit_cap down to 0.57. Engaging bank would make the fish SHRINK 20-50% on screen.
+  Fix lane W5B running: 2-cell bank sheets baked at ONE shared scale over the 2-pose
+  hardbank union (turn2's union law), fixed pivot, measured vs swim cell 0 — into
+  out/fm02_bank_v2/ ONLY. Root eye pass before replacing the 6 promoted or promoting
+  the next 6. RECORDED also: lane brief import trap — zip_verify_art.py calls
+  sys.exit() at import time (importlib importer must handle it; worker found a
+  workaround and flagged it honestly).
+- **W4 RELOAD-STRIP HELPER LANDED, ACCEPTED UNCOMMITTED (2026-12-22):**
+  pilot/browser_args.py `strip_live_reload(page, url)` (prefix wildcard; backwards
+  `<script` walk stripping the __webgl_reload__ block; drops content-length/
+  content-encoding/transfer-encoding; exception passthrough) + 4-case mock selftest;
+  QUICK stage `browser-reload-strip` in check_all.py (suite now 101 stages, PASS 101/101).
+  BRIEF-LINT LAW CREDIT TO WORKER: my brief quoted `body.rfind("<script", start - 1)`
+  which spins forever (Python rfind 2nd arg is `start`, not `end`); worker fixed to
+  `rfind("<script", 0, start)` and verified case c (reload script before a trailing
+  product script). Next: wire the helper into witness_pass.py with a live :8091 run.
+- **BANK V2 SCALE-CONTINUITY FIX VERIFIED BY EYE + NUMBERS, PROMOTION OUT (2026-12-22 ~23:55):**
+  W5B 2-pose union bake: s/scale0 = 1.0 on 10/12 species (yellow_tang 0.9655, puffer
+  0.9752); content ratios vs swim cell 0 now width 0.906-1.000 / height 0.804-0.944
+  (was min 0.50-0.80 across both axes). Root eye pass on yellow_tang, cleaner_wrasse
+  (huge fix vs tiny old strip), parrotfish, convict_tang: all crisp, banked, swim-scale.
+  Lane W7 promotes all 12 v2 pairs (24 files, 6 replace + 6 add) + CREDITS addendum +
+  fish_gate. Combined check_all runs after W6 (witness_pass strip) returns.
+- **W7 BANK V2 PROMOTED: 12 PAIRS (24 FILES) IN images/fish/ (2026-12-23):** 6 size-
+  continuous v2 replacements + 6 new species (achilles_tang, convict_tang,
+  stripebelly_puffer, ornate_butterfly, cleaner_wrasse, saddle_wrasse). Provenance
+  audit PASS (CREDITS 2026-12-22 addendum); fish_gate ALL GREEN (wall 93.6 s; 9 inner
+  FAIL strings are held/waived classes — 6 eye-gate holds under EYE-GATE PASS, 2
+  pigment waivers clown/queen — fish_gate verdict ALL GREEN). W6 live witness-strip
+  lane still running; combined check_all follows W6. For the human's "restrained"
+  threshold walk item: W8 measuring bank engagement rates/durations in brs-node
+  (tmp/-only writes, zero collision with W6).
+- **W6 WITNESS-STRIP LIVE-PROVEN, ACCEPTED UNCOMMITTED (2026-12-23):**
+  witness_pass.py now calls strip_live_reload before goto; live run on :8091 printed
+  `strip_live_reload armed`, `WITNESS-PASS OK (6 frames, 0 blank or missing)` and
+  `navs_session_storage=1` (4m38s); flock check_all PASS 101/101. BRIEF-LINT LAW
+  (interpreter, two strikes on my brief): I named .venv/bin/python for witness_pass —
+  .venv has NO playwright on this host (system python3 does); W6's run 1 died on
+  ModuleNotFoundError instantly, run 2 (python3) wrote 6 PNGs then died silently
+  before summary (cause unnamed), run 3 completed clean. Any future witness_pass
+  brief MUST quote system `python3` for witness_pass and `.venv/bin/python` for PIL
+  gates — AGENTS.md's warning on split interpreters is real.
+- **OVERNIGHT FLEET GOAL ARMED (2026-12-23, human word: "the full fleet is up, use them all, go all night").**
+  Submachine routing verified via `opencode api get /api/session/<id>` model field:
+  `agent="worker"` -> strixite/qwen3.8-flash-next (:5300, local APU); `agent="general"` ->
+  z13/Qwen4-35B-A3B-Uncensored-Q4_K_M (.196). josh-desktop :8081 up with max_model_len=8192
+  (cannot host ~31k-token agent loops) AND wedged to HTTP=000 after 2 tiny HTTP calls —
+  marked HTTP-one-shot-only in opencode.json limit.context and retired from lane dispatch
+  unless restarted by human at its tray. Overnight ops live in tmp/overnight/ (PROTOCOL.md,
+  QUEUE.md, ledger.py, watcher.py zero-token background watcher, preflight_local.py).
+  Brief pre-flight caught real contradictions AND a root protocol bug (foreground 25x60s
+  sleep loops die at harness 120s SIGTERM — fixed to <=90s loops). Now running: S1 on
+  strixite (7 more bank candidates), Z1 on z13 (near-fan scale trial via route intercept),
+  W8B finishing on z13 (bank stats). Backfill on every wake from QUEUE.md.
+- **OVERNIGHT WAVE PROGRESS (2026-12-23 ~01:40):** S1 (7 new bank species baked, size-
+  continuous w 0.93-0.97 / h 0.81-0.96) promoted by S1P into images/fish/ — bank art now
+  19 species (all filmed 3D species). Verified: provenance PASS, fish_gate ALL GREEN,
+  combined check_all 101/101 PASS (queued via flock behind Z-1 browser). Root eye pass
+  on all 7 strips before promotion. Walk asset for human: bank-walk board (19 species,
+  swim cell 0 vs bank cell 0 vs cell 1) served at http://<CANONICAL_HOST>:8094/shots/V77/
+  bank_walk_v1.html (+ .png, root eyeballed after catching my own 3-columns-same-x layout
+  bug on first render — exit-0 script, wrong picture, fixed and re-eyed). W8B interrupted
+  on z13 for 14-min crash loop (freed z13 -> Z1 jumped 1.9k->9.3k tokens immediately);
+  its bank-stats script left unexecuted cleanly (crash at zz_w8b_bank_stats.brs:527).
+  Now running: Z-1 on z13 (Session B scale sweep), S4 on strixite (strip adoption).
+- **LOST-COMPLETION WEDGE PATTERN (measured 2026-12-23 01:40, Z-1 on z13):** signature =
+  OpenCode session `time.idle` absent for 10+ min AND `http://<Z13_HOST>:13305/api/v1/health`
+  shows `busy: False, streaming: False` (backend idle — nothing generating) AND no lane
+  tool processes alive. Root cure: `opencode api post /api/session/<id>/interrupt`
+  (measured returns `{"interrupted":true}`), mark ledger INTERRUPTED, dispatch a FRESH
+  session — a wedged OpenCode busy flag never recovers on its own. Preserved Z-1's valid
+  Session A results (scan_h=1.82, silhouettes matching R2 within ~1%) so replacement
+  lane Z-1B runs Session B ONLY (pure-execution pre-tested trial_b.py; fixed a nonlocal
+  closure shadow on sub_ok caught in pre-flight code check). Z1B verified on z13 by API.
+- **NEAR-FAN SCALE TRIAL DONE (2026-12-23 ~02:00) — FAR CARD CANNOT DO THE NEAR FAN EVEN RESIZED.**
+  Pure route-intercept trial (ZERO tracked edits, reload script stripped, cert_boot=2 ==
+  cert_end=2 from double-init — counter unchanged = zero mid-run reloads). Scan baseline
+  height 1.82 u, silhouettes poster 3140 / front 20580 / threeq 13995 / graze 23393 px.
+  Far card height at place sc=0.7 is 0.051 u -> height-match K = 35.66x. At K (km=1.0)
+  silhouette coverage is 2.88x poster, 3.27x front, 1.72x threeq, 2.47x graze (screen box
+  215x181 vs scan 93x145 px); km=0.9 still 2.07-2.27x coverage; km=1.1 2.18-4.29x; km=1.2
+  2.65-5.36x. Root eye pass on km=1.0 and km=1.1 PNGs: renders as a faint grey rectangular
+  crate ("box around a pancake colony"), NOT a fan — worse than baseline scan. Walk page
+  served on LAN (HTTP 200, frames + table eyeballed by root):
+  http://<CANONICAL_HOST>:8094/shots/V77/near_fan_trial_v1.html
+  CONCLUSION for human word on row 100 follow-on: near [3,26] STAYS SCAN unless a fresh
+  purpose-baked near cutout TEXTURE is authored (current card asset is unusable at near).
+- **BANK PIVOT ALIGNMENT PROMOTED (S5P PASS):** measured content-bbox center offset vs
+  swim cell 0 showed 10/19 species shifted >6px horizontally on SetRegion draw (up to
+  10.5px ornate butterfly). Integer-only translation (no resample, 0 alpha px lost,
+  exact per-cell mirror) cut max dx to 2.0px. All 38 aligned files in images/fish/bank_*,
+  CREDITS appended, provenance PASS, fish_gate ALL GREEN, combined check_all PASS 101/101
+  (queued 21 min on flock behind Z-1B browser, clean). Bank walk board refreshed to 19
+  aligned species: http://<CANONICAL_HOST>:8094/shots/V77/bank_walk_v1.html
+- **LINE/PLANE AUDIT Z2 PASS + --full (115 stages) FOUND turn2 G8 BANK CLASS GAP (2026-12-23 ~02:15).**
+  Z-2: plane_edge_trace 0 sheet edges in frame across 6 views (and Z-2 ran the ALREADY
+  S6-strip-wired plane_edge_trace.py — S6 live-proven on a browser run!). frame_line_audit
+  selftest 7/7; 6 fresh W6STRIP frames: top-200 band 0 lines AND 0 steps on wide/tv-16x9/
+  surface, 0 lines (8 steps) on corner-left; low-sand/reef-wall band lines are coral content
+  in top of downward/wall views (not ceiling). S4's school_overlap + ceiling_hue strip edits
+  passed 101/101; ceiling_hue live run queued as Z-3 on z13. `--full` (115 stages — includes
+  fish gate, turn/identity/parity, package, brs-node beyond QUICK's 101) convicted
+  turn2_check.py G8 species-leak guard on the 38 bank_* files: G8 compares git status of
+  images/fish against V2/ROUND_REVIEWED allowed names and has no bank_ sidecar class. Fix
+  lane T2BANK queued on strixite under single flock (allow bank_<stem>_{r,l}.png ONLY for
+  real cruise-sheet stems on disk; selftest + live gate + QUICK re-witness required).
+- **OVERNIGHT WITNESS MILESTONES (2026-12-23 ~03:05):**
+  (1) `--full` 115-stage re-witness PASS 115/115 (`RC=0`, stderr 0 B) after T2BANK taught
+  turn2_check.py G8 the bank sidecar class (bank_<stem> ONLY for real cruise-sheet stems on
+  disk): fish-gate 124s PASS, package two-runs byte-identical, brs-sim booted=True crashed=
+  False, turn2 PASS, determinism PASS. This also proves the whole Wave-2+3 uncommitted tree
+  passes BOTH 101/101 QUICK and 115/115 FULL.
+  (2) S4 strip-wired probes ALL live-verified on real browser runs: plane_edge_trace (Z-2),
+  ceiling_hue_probe (Z-3: uTop 0x8630f0 page-read, top band hue 274.9 sat 0.609, restore 0.0),
+  school_overlap_probe (Z-4: cert CLEAN page loads=1, post-arrival 113 corals/52 rocks,
+  REST CONTROL 0 px on all 8 reads, ALL 5 schools print "1 of N share" = ZERO fused pairs —
+  own-shape shares 91-99%, median NN 1.01-1.26 BL, layout c04da29b9aa1). Live-reload strip
+  also batch-installed into shadow_depth_audit, frozen_frame_staleness, rest_drift_probe,
+  frame_line_audit (S7) and fish_arc_dur_controlled, fish_face_yaw_probe,
+  film_turn2_candidate, gtao_horizon_seam_probe (S8), each followed by 101/101 PASS.
+- **LIVE WITNESS: fish_pose_probe VERDICT PASS ON STRIP-WIRED PAGE (2026-12-23 ~03:05, Z-7 on z13, flock-serialized):**
+  fish_pose_probe.py (with S8B strip_live_reload) on :8091, 30 s window: RC=0,
+  `ticks: 1876 (~63 Hz) samples: 31079 errors: []` — ALL 6 gates PASS: bank cap 31.4deg
+  (<=31.4), bank alive p99.9 31.2, rolls into arc 3013 samples, straight cruise level
+  (roll p95 3.7 / pitch p95 1.4 deg), climb/dive pitches 7832 samples, lean scales with v.
+  Record: tmp/overnight/z7/pitchbank.json. Also Z-6 GTAO seam: all 6 seam bands PASS
+  (|d| <= 0.069 vs 1.0 allowed), living AO 3.066 vs 1.5 floor PASS; probe's own VERDICT FAIL
+  came ONLY from 4 far-clip shelf control boxes now measuring 0.783 vs reference 0.783
+  under bare exclusion too (vacuous control geometry — band placement stale, NOT AO failure).
+- **100% STRIP COVERAGE ON PILOT BROWSER PROBES (2026-12-23 ~03:10, measured census):**
+  230 pilot/*.py files: strip-protected=38, no-goto=192, unstripped=0 — ZERO pg.goto/probe
+  scripts remain exposed to serve.py bus reloads. Every batch installed under one flock
+  with 101/101 QUICK PASS after it; live-proven on school_overlap (cert CLEAN, 0-px rest
+  control post-arrival, all 5 schools 1-of-N share), ceiling_hue (hue 274.9), GTAO seam
+  (6/6 seam bands PASS), fish_face_yaw (15 shots, 0 errors), fish_pose_probe (ALL 6 gates
+  VERDICT PASS, 31079 samples, 0 errors). FULL3 now re-witnesses --full 115 stages on the
+  complete tree (queued on flock behind Z-8's arc-duration live witness).
+- **FROZEN-FRAME STALENESS LIVE RE-WITNESS (2026-12-23, lane STALENESS on strixite, strip-wired):**
+  selftest PASS; live run on :8091 flock-serialized RC=0, record 22,219 B at
+  tmp/overnight/z10/record.txt, composer restored shipped (RenderPass/GTAOPass/OutputPass
+  all true). All pipelines bit-identical at rest (0 px); after camera nudge, sheet hide,
+  and pass.enabled write, NONE have first read != second read (no discard frame needed).
+  Undo restores baseline 0.0 luma / 0 px. Original 0.836-luma figure still not reproduced
+  (mechanism stays unnamed, never quoted). Shadow witness Z-9 also re-ran on strip:
+  wide mean 10.7% / max 28.0% / cover 2.69% (matches claim); caster restore 0.000 luma.
+  bank-art-contract stages now in QUICK: check_all PASS 103/103 (bank-art-selftest +
+  bank-art green).
+- **OVERNIGHT HUMAN SUMMARY PAGE LIVE ON HUB (2026-12-23 ~03:55):**
+  http://<CANONICAL_HOST>:8094/shots/OVERNIGHT/summary.html — all 6 asset links curl-checked
+  HTTP 200, Playwright full-page screenshot eyeballed twice (caught and fixed stray text
+  outside </td> that rendered above the table). Four decisions laid out in plain language:
+  (1) commit+push overnight wave (117/117 FULL, 103/103 QUICK verified; film_turn2_candidate.py
+  excluded as pre-existing BOM/CRLF+body rewrite), (2) REEF-09 near fan keep scan, (3) bank
+  "restrained" call with stats + 19-species board link, (4) bundle deploy word. Package/
+  runtime proofs: full sim zip with 38 bank sheets booted clean (brs-node booted=True
+  crashed=False) and engaged bank art NATURALLY ([bank] art loaded ornate_butterfly,
+  eng ids 10 & 13, flip-exit clean, 0 crash); lifecycle verifier checked eng/chg/rel invariants
+  across 3 windows (run 1 7 eng / 7 rel all ok, author PASS); store-no-bank fallback boot
+  also clean (BANK_IN_STORESIM 0, booted=True crashed=False); scratch full package zip has
+  all 38 bank files with zip-vs-tree art not-in-zip=0 dead-art=0 gate-fail=0 and art_gate n=2
+  clean on all 38.
+- **SCOPED strip_live_reload + HONEST 2-VISIT SCHOOL RANGE (2026-12-23 ~04:45):**
+  Scoped strip_live_reload regex route (matches ONLY HTML document URL: base with optional
+  /index.html + query — never .js/.glb/.png assets) landed under flock. Proven: selftest 5/5
+  + 103/103 QUICK; local Playwright proof handler_calls=1 while main.js & x.glb fetched direct;
+  LIVE on witness_pass directory URL (WIT-SCOPED: 6/6 frames OK, navs_session_storage=1,
+  ELAPSED=262s vs 278s prior) and ceiling_hue_probe index.html URL (Z-20: uTop 0x8630f0,
+  hue 274.9 sat 0.609, RC=0). Also fin_flutter live VERDICT PASS (anthias + achilles_t04,
+  leak=0 body interior unchanged). Second post-arrival school visit (Z-19, cert CLEAN,
+  113/52 arrival, REST CONTROL 0 px x8, layout a13603515126): 4 schools judged — convict
+  1-of-5 (0 pairs), yellow 2-of-4 (ONE pair fused, 46.0%), parrot 1-of-2, ornate 1-of-2 —
+  so across TWO post-arrival visits (9 schools total): 8 of 9 schools 0 fused pairs, 1
+  school has 1 pair — matches shipped V-71 residual profile. Summary page school row
+  corrected to exact 8-of-9 numbers.
+- **BANK THRESHOLD MENU + MILD/SHARP DISCRIMINATION MEASURED ON REAL bankPose (2026-12-23 ~05:00, verified on both submachines):**
+  Zip-only mutations in brs-node (source/ on disk untouched). Entry plateaus at exit 20°:
+  28–36° all give ~7.12-7.13% bank time + med 0.99s / p90 2.99s + 17 >1-flip sessions;
+  40–42° gives ~5.35% + med 0.99s / p90 1.99s + 0 flips; 50° gives ~3.57% + med 0.99s / p90 1.99s + 0 flips.
+  Hysteresis warning: lowering exit from 20° to 14° at entry 28° INCREASES bank time to 8.89%
+  and DOUBLES >1-flip sessions from 17 to 34 (holding banked through vy sign swings) — verified on z13.
+  DISCRIMINATION: on mild profiles (20 + 15 sin angle), entry 28° still banks 4.16% while
+  entry 40° banks 0.00% (never engages on mild); on sharp profiles (20 + 45 sin) entry 40°
+  banks 5.35%. Threshold menu + 40° note served on summary card 3 (screenshot eyeballed by root).
+- **CODE_REVIEW on bank+lift runtime DONE (2026-12-23 ~05:25, z13 read-only, root independent static cross-check agrees):**
+  R1 region lifetime CLEAN (bankArtFor mirrors on-device turn2ArtFor line-for-line incl. frameRegions-only retention and 2*int(bytes/1024) KiB charge/refund); R3 state hand-back CLEAN (all 5 clear sites verified — flip-exit changes fk sign at main.brs:2638, bucket-exit happens under active turn2 whose arc-end resets f.frame=-99 at main.brs:2555, both normal releases set f.frame=-99 and dkey:-1 forces first paint); R4 byte shifts CLEAN (&HRRGGBBFF layout identical to coolDim, `and &hFF` masks sign extension, alpha `or &hFF`, lift after coolDim at main.brs:309 + fish_behavior.brs:2318, identity for all files except flame_angel); R5 non-bank fallback CLEAN (5 species lack bank sheets: clown_wrasse, flame_angel, milletseed_butterfly, pink_maomao, pyramid_butterfly — bankPose returns before touching pyaw/pitch). Note catalog has 24 file stems vs 19 bank pairs (turn2/_v2 exclusions account for other non-swim stems; 5 swim species lack bank).
+  R2 FINDING (minor, inherited, NOT a regression): bucket-0 swim sheets dim by lightFactor `[1.0,0.8,0.6]` via `modulatedCopy(src, coolDim(&HFFFFFFFF, lf))` (main.brs:290-293) whereas bankArtFor (like turn2ArtFor and pyaw) draws raw un-dimmed regions — at dusk/night banked fish pop to +25%/+67% relative brightness for ~1s. Left UNCHANGED (fixing all three cleanly needs per-light cache invalidation and touches shipped turn2/pyaw look); documented on summary page with optional "fix night tint" word.
+  FULL7 staleness verified: 0 dirty non-journal files modified after full7 suite.txt mtime (05:20:59) -> 117/117 PASS applies to exact current code bytes.
+- **BANK MOTION EVIDENCE + smoothVy RUNTIME LAW FINDING + CORRECTION (2026-12-23 ~05:35):**
+  Built trace driver running REAL bankPose + bankArtFor (real bank PNGs in sim zip) for 4 species
+  (yellow_tang, queen_angelfish, moorish_idol, convict_tang) with side-by-side 28° vs 40° A/B and
+  strict main.brs:2639 call-site law for f.smoothVy: smoother lives inside updatePitchPose, which
+  main.brs calls ONLY on the normal-swim branch -> f.smoothVy is FROZEN while banked!
+  Consequence: mid-bank cell changes (`chg`) are 0 across all 4-fish traces AND all 18 windows of
+  the 24-fish prod-smooth matrix (`PRODSM_MATRIX PASS` root-run, rc=0). Earlier "17 >1-flip sessions"
+  (and "17 -> 34" hysteresis flip claim) were a HARNESS artifact from updating smoothVy every tick —
+  corrected on summary.html (bankPct values unchanged: smoothVy picks cell index only, never engage/release).
+  Discrimination re-confirmed on prod-smooth matrix: mild amp=15 banks 4.16% at 28° vs 0.00% at 40°;
+  sharp amp=45 banks 7.13% at 28° vs 5.35% at 40° (both median 0.99s, zero flips).
+  4-fish trace agreement: mild 28 vs 40 differ on 146/360 ticks (1242/1440 fish-ticks identical);
+  sharp 28 vs 40 agree on 1440/1440 fish-ticks (100.00%) for that specific 4-fish trace (named regime!).
+  Boundary negative controls on real bankPose (brs-node, yellow_tang bank art in zip, clown_wrasse omitted):
+  C1 no-bank-art eng=0 kib=0, C2 resting eng=0 kib=0, C3 bucket1 eng=0 kib=0, C4 turn2_active eng=0 kib=0;
+  C5 positive control eng=44 kib=134 -> BCTRL_PASS (rc=0).
+  Motion assets in watch-ignored shots/BANKVIZ/ (mp4 H.264 30fps 12s verified playing in Chromium via
+  Playwright screenshot eye pass + strips v2 eyeballed): bank_motion_v1.html linked from summary card 3.
+- **BANK MEMORY CYCLES + PRE-TESTED NIGHT-TINT CANDIDATES READY IN /tmp (2026-12-23 ~05:50 — source/ UNTOUCHED):**
+  Memory/refund cycles on REAL bankArtFor + dropArtSet + fishArtBytes with real bank PNGs in sim zip
+  (S-26 verified independently on strixite + QUICK 103/103 PASS): 4 load/partial-drop/full-drop
+  cycles peakKiB=2106 every cycle (zero leak), partial drop midKiB=1368==expectedMid, ghost drop
+  no-op, endKiB=0 and all DoesExist false, missing art 10 calls ok=true kibDelta=0 (AA note:
+  on brs-node `aa[k]=invalid` leaves key in AA — `aaCountAfterInvalid=1` — so DoesExist negative
+  caching works on brs-node; on Roku OS invalid assignment removes AA entry -> at worst cheap
+  re-probe of missing file, never a crash or leak).
+  Independent corroborations: Z-24 on z13 reproduced exact trace agreement (mild 1242/1440, diff
+  ticks 146; sharp 1440/1440) and all 6 PRODSM rows (`gt1=0` everywhere); S-25 on strixite
+  reproduced boundary controls (`eng=0` for no-art/resting/bucket1/turn2-active; positive eng=44).
+  NIGHT-TINT CANDIDATES built & author-tested in zip-only /tmp tests (repo source/ NOT modified):
+  `bankArtFor` and `turn2ArtFor` (the latter serves BOTH turn2 arcs fish_behavior.brs:627 and pyaw
+  :1119 -> fixing night tint on ALL THREE pose classes touches just TWO loader functions).
+  Both use swim's exact dim formula `coolDim(&HFFFFFFFF, lf)` via existing `modulatedCopy` at
+  `lf < 0.99` (lf = lightFactor(ctx.lightBucket)), cache `lf` per entry, refund old `kib` BEFORE
+  loading replacement on light-bucket change, fall back to un-dimmed on modulatedCopy OOM (never
+  crash, never half-dimmed pair), and keep exact kib size (2106 bank / 1352 for 6 turn2 stems).
+  Both pass brs-node lifecycle/refund tests (`NTC_TEST PASS`, `TTC_TEST PASS`) AND stock negative
+  controls fail cleanly (`NTC_TEST FAIL` / `TTC_TEST FAIL` with crash=False). Z-27 (z13) and S-28
+  (strixite) independently corroborating right now. Held UNINSTALLED until human says "fix night tint".
+- **40° THRESHOLD GATE BLAST-RADIUS PRE-SOLVED IN /tmp SHADOW (2026-12-23 ~05:48 — source/ UNTOUCHED):**
+  Running full fish_motion_laws.main() on a /tmp shadow copy of source/ (m.ROOT=m.SRC_DIR parent
+  so zip entries stay source/*.brs — first shadow run failed on os.path.relpath('..') outside zip;
+  fixed by placing shadow files under <sroot>/source/ AND setting m.ROOT=<sroot>):
+  stock 28° shadow control PASSES (main_rc=0, 16 LAW PASS / 0 LAW FAIL, all 3 NCs pass).
+  Unmodified laws at entry 40° FAIL exactly ONE assertion:
+  `LAW FAIL FM09-BANK bound:vy-33-no-engage` — cause measured: `fish_motion_laws.py:1109`
+  `vyB = [-33.5, ...]` with vx=40 gives deg = Atn(33.5/40) = **39.955°** (comment rounded to
+  "deg 40" but value is 0.045° BELOW 40.0!). All 3 FM09-BANK-NC controls still pass at 40°.
+  Boundary law hygiene candidate (only if human says "set bank threshold to 40"): in
+  fish_motion_laws.py 11f set vyB[0] -33.5 -> -34.0 (deg 40.36° truly above 40) and add near-40
+  negative probe fb1b with vy=-33.0 (deg 39.47° < 40 -> must NOT engage); in fish_behavior.brs
+  set `if deg < 28.0 then return` -> `if deg < 40.0 then return` + update 2 comment lines.
+  Proven on /tmp shadow in test_40_boundary_laws.py: cand40 rc=0, 0 law fails, 3 NC passes
+  (`FISH_MOTION_LAWS PASS`); teeth control entry=39° fails with exact single line
+  `LAW FAIL FM09-BANK gate:deg39.47-engaged |` (rc=1) -> BOUNDARY_40_PROOF_PASS, sha256-verified
+  repo files untouched. Z-29 (z13) and S-29 (strixite) corroborating independently right now.
+  Also: all 6 WIT-SCOPED witness-pass views eyeballed by root (clean ceilings, no seams/lines),
+  HTTP 200 links added to summary.html. Both night-tint candidate halves independently verified
+  on second machines (Z-27 NTC_SUITE_PASS, S-28 TTC_SUITE_PASS).
+- **COMMIT PLAN MESSAGE AUDIT FIX + 40° CROSS-MACHINE CONFIRM + NATURAL-TANK A/B QUEUED (2026-12-23 ~05:55):**
+  Audited C1/C2 commit message numbers against live porcelain/diffs and fixed two real count errors
+  in my own COMMIT_PLAN text: C1 had "26 new species pairs" (actual: 38 PNGs = 19 pairs; vs HEAD c045f8d
+  12 tracked PNGs = 6 pairs updated ` M`, 26 untracked PNGs = 13 pairs new `??`); C2 said "36 pilot probes"
+  (actual measured: 37 pilot probe callers call strip_live_reload — 32 pure strip-only diffs + 5 named
+  witness/fix files — plus browser_args.py = 38 pilot .py files in C2). Rewrote messages with <=69-char
+  subjects + detailed bodies, machine-asserted all counts and callers contain strip_live_reload(,
+  regenerated commands.sh (`git commit -m subj -m body`, path-scoped `git add --`, never `git add -A`),
+  verified `bash -n` rc=0 and `coverage_ok=True` vs live 89 porcelain entries (film_turn2_candidate.py
+  sole excluded path).
+  40° law proof independently corroborated by BOTH submachines (Z-29 on z13 and S-29 on strixite both
+  returned exact BND_ROW cand40 rc=0 / teeth39 rc=1 with `gate:deg39.47-engaged`, all 5 lines verbatim,
+  BOUNDARY_40_PROOF_PASS).
+  New natural-tank A/B measurement running (real full sim package zips s28.zip and s40.zip differing
+  ONLY in zip entry source/fish_behavior.brs entry threshold — verified 1-entry diff, 38 bank PNGs each):
+  real Main/steerFish/turn2/pyaw/pitch all running (unlike scripted single-pose harness). Interleaved
+  sequential pairs (s28, s40, s28, s40...) serialized by shared flock /tmp/nat_sim_serial.lock so two
+  brs-node processes never compete on host CPU: Z-30 (z13, 3 pairs, tag z30n3) + S-30 (strixite, 3 pairs,
+  tag s30n3) = 12 natural 45s windows total (+ 3 root author windows: 1 s28 had eng=2/flipExit=2/rel=0
+  all ok=True, 1 pair had eng=0/0 — natural rates sporadic across random layouts, invariants checked
+  never rate-gated). Will report combined natural engagement rates & lifecycle ok across windows.
+- **NATURAL FULL-TANK 28 vs 40 A/B COMPLETE + LAYOUT REPLAY RIG VERIFIED (2026-12-23 ~06:05):**
+  Aggregated from raw brs logs (ground truth, 7 interleaved 45s windows per condition, ~94 fish-min each,
+  real turn2/pyaw/pitch/steering ALL running): ALL 14 windows booted clean, 0 crashes, 0 bank lifecycle
+  faults, 0 mid-bank chg. Natural engagements: 28° total 8 (per-window [0,1,1,2,0,4,0]; 7 of 8 ended by
+  flipExit, 1 by rel) vs 40° total 6 (per-window [0,0,3,2,1,0,0]; all 6 flipExit). Overlapping small
+  stochastic sample -> NOT claimed as a rate difference on natural turns; honest statement on summary
+  card 3 (40°'s clean proven effect is mild controlled turns 4.16% -> 0.00%, and natural banking is
+  already uncommon). Commit packet dry-run verified read-only (`git add --dry-run` via S-31:
+  C1 44 / C2 41 / C3 3 = 88 files, stderr 0, .git/index sha256 & git status unchanged; film_turn2_candidate.py
+  excluded); commit split displayed on summary card 1. Pre-built 40° apply script
+  (tmp/overnight/fm40/apply_threshold40_candidate.py, default --dry-run proven `THRESH40_DRYRUN_OK
+  files=2 repo_unchanged=True`; probe bytes AST-verified identical to shadow-tested string; --apply never
+  commits/deploys and runs only on human word).
+  New untested instrument feature verified (author-run then children Z-31 on z13 & S-32 on strixite):
+  witness_pass `--replay` — in-page apply_layout_js positive restore after perturbation returns exact
+  original layout rows & sha, bogus-species negative returns ok:false applied:0 with ZERO pose change,
+  short-list count mismatch refused, navs=1; CLI `--replay WIT-SCOPED-layout.json` on random roster
+  exits rc=2 with `REPLAY REFUSED` and `REFUSAL_ARTIFACT_COUNT=0` (proves "Refuses, and changes no file"!).
+- **LAYOUT REPLAY RIG + CLI VERIFIED ON BOTH SUBMACHINES (2026-12-23 ~06:12):**
+  Z-31 (z13) and S-32 (strixite) both PASS: apply_layout_js restores exact perturbed pose (pos_exact=True,
+  rows==original, sha match), bogus species id & short-count inputs return ok:false applied:0 with ZERO
+  pose values changed; CLI `witness_pass.py --replay` on mismatched random roster exits rc=2 with
+  `REPLAY REFUSED` and `REFUSAL_ARTIFACT_COUNT=0` ("Refuses, and changes no file" verified literally on
+  two fresh rosters), `strip_live_reload` armed on directory URL.
+
+- **CAUSTICS/WET-SPECULAR HEADER vs BODY GAP FOUND + NON-DESTRUCTIVE FLANK MEASUREMENT (2026-12-23 ~06:15):**
+  `caustics_audit.js` header law 3 says "vertical lum profile across a pinned tang flank: a sheen band
+  means back/median > 1.15; ... 248..255 clip row count must be 0" — but the script body NEVER computes
+  a vertical flank profile or `back/median` or row clip counts; its `fishDs`/`fishD` return body caustic
+  `dPct` and pixel `clipped` (>251 RGB all channels), plus `mats` rough/clearcoat/metal.
+  Already-measured from caustics run: 0 clipped pixels (>251) across all 6 fish windows; fish mats rough
+  0.55 cc(clearcoat) 0.3 metal 0; coral rough 0.92 metal 0 (matte coral holds); sand dapple moves dPct
+  0.1-2.1% lower bands peakPct 5-15%.
+  Wrote non-destructive reader-only probe tmp/overnight/flank_sheen_probe.py (zero repo writes; measures
+  >=248 pixels AND rows with >=20 such pixels + vertical p50/p90/p99 + backMean/p50 + col ratios, yellow
+  tangs prioritized first because black-striped species confound luma ratio with albedo!). Root author
+  run: navs=1, all 8 fish windows pix248=0 clipRows=0 (0 clip), coral rough 0.92, fish cc=0.3 rough 0.55;
+  yellow tang `backMean/p50` = 1.063, 1.055 (and 0.927 on a turned/partial box) — BELOW the header's
+  1.15 heuristic on default camera (broad wet shading p90/p50 ~1.14-1.25, NOT a sharp >1.15 dorsal band);
+  dark striped species like achilles read p90/p50 2.59 proving p90/p50 is albedo-contaminated off tangs.
+  Never edited caustics_audit.js (header/body gap documented for human decision). Z-32 (z13) and S-33
+  (strixite) independently re-running under flock for cross-visit confirmation.
+- **FLANK SHEEN / ZERO-CLIP 3-VISIT CONSENSUS (2026-12-23 ~06:20):** Root + Z-32 (z13) + S-33 (strixite)
+  all printed `SHEEN_JSON_INVARIANTS_OK` and `RC=0`: `tot_pix248=0` and `rowsWith20Plus248=0` across all
+  fish windows (zero clipping at 248 threshold); fish clearcoat 0.3 rough 0.55 metal 0, coral rough 0.92
+  matte. Yellow tang `backMean/p50` consistently 0.925–1.063 (below the >1.15 header heuristic on default
+  camera), `p90/p50` ~1.12–1.24 broad shading. `caustics_audit.js` left UNEDITED (header promises a
+  vertical flank back/median profile its body never returns — documented here for human word if header
+  or probe should be reconciled).
+- **OPEN SIGN-OFFS FILED ON CANONICAL REVIEW HUB (/verify.html): VERIFY-77, VERIFY-78, VERIFY-79 (2026-12-23 ~06:25):**
+  Tonight's 3 open look/product decisions are now first-class VERIFY items on http://<CANONICAL_HOST>:8094/verify.html
+  (previously verify.html showed "All sign-offs are cleared" — 76 signed, 0 open before our additions):
+  - V-77 bank-restraint-choice-77 (28 vs 40 vs 50 deg entry; mild 4.16% vs 0.00%; sharp 7.13% vs 5.35%; natural 14 windows overlap)
+  - V-78 near-fan-scale-trial-78 (keep 3D scan vs new near texture; K=35.66, grey box, cov 2.875/3.271)
+  - V-79 night-tint-polish-79 (leave matching as is vs fix night tint on all three; lf 1.0/0.8/0.6, jumps 1.25/1.67, 2106 KiB)
+  Process strictly followed measured hub laws (two read-only explore scouts on strixite first):
+  CURATED appended as (eid,title,ask,ev,src) with VERIFY["card"]==eid; all 103 old CURATED tuples and 76 old VERIFY dicts
+  preserved as exact list prefix (asserted). Evidence cites tracked pilot/fixtures/*.txt records (3 new fixture files
+  built from measured logs/JSONs — never hand-typed numbers) + real PNG strips/frames (tint preview uses measured coolDim
+  bytes 211,197,216 / 164,143,171 on real yellow_tang pixels, labeled as tint simulation not 3D frame, root eyeballed).
+  Caught and fixed: (a) initial in-memory cna.sweep printed vacuous "0 open cards" because module instance differed —
+  real CLI `card_number_audit.py --sweep` on disk caught `absent: 14` (fixed by adding real measured NATURAL_COMBINED_TOTAL_WINDOWS=14
+  line); now on real CLI all 3 cards AND all 3 VERIFY entry asks print `pass` with 0 skipped. (b) Lazy-loaded images looked
+  blank in full_page screenshot — verified by scrolling element-into-view and asserting naturalWidth>0 on all 5 images,
+  then eyeballed per-card element screenshots (clean layout, line breaks render via CSS). (c) Heredoc `\\n` literal vs
+  real newline silently skipped one replace — fixed with `chr(10)` and `ask.count(old)==1` per replacement, grep-proven
+  on SERVED /verify.html (`Option A keeps 28 degrees as today` count=1 on served page).
+  Gates on disk & served: `python3 tools/review_page.py --check` PASS (106 cards, prose-guard 0 uncovered; grades 5.4-6.6,
+  0 undefined jargon, 0 missing images/unresolved/capped); `card_number_audit --sweep` 3/3 pass + 3/3 entry pass, 0 skipped.
+  Commit plan extended with C4 (6 files: review_page.py, index.html, verify.html, 3 fixtures) — 4-group partition exact
+  vs live porcelain (95 = 44+41+3+6+1 with film_turn2_candidate.py sole excluded), dry-run index sha unchanged.
+  FULL8 (--full 117 stages under flock on strixite) and Z-33 (served link HTTP 200 sweep on z13, non-browser) running.
+- **FULL8 --full 117/117 GREEN ON HUB-CARD TREE + CANONICAL LINK/ANCHOR CHECKS (2026-12-23 ~06:35):**
+  FULL8 on strixite under single flock: `check_all: PASS (117 pass, 0 fail, 0 n/a)` (RC=0, stderr 0 B) on tree
+  containing new /verify.html cards (V-77/78/79) and 3 tracked fixtures. Post-suite hub `--check` PASS (106 cards,
+  prose-guard 0 uncovered); `card_number_audit --sweep` 3/3 cards pass + 3/3 entries pass, 0 skipped. Z-33 on z13:
+  all 5 images + 11 links inside open cards HTTP 200 (`HUB_LINKS_PASS`). Root fragment check: all 3 `/#...` links
+  from /verify.html match `id="..."` on `/` (`FRAGMENT_ANCHORS_OK`). Commit plan now 4 groups C1=44 C2=41 C3=3 C4=6
+  (=94 files) + film_turn2_candidate.py excluded = 95 live porcelain exact; all 4 `git add --dry-run` pass with
+  .git/index sha unchanged. Also verified from film json metadata (`tmp/fm02_frames/yellow.json` pose 9/10):
+  hardbank_a/b have pitch=0, bank=±31, dorsalDegFromUp=∓16.72 — pure roll poses; bankPose smoothVy<0 -> cell 1
+  mapping is asserted by FM09-BANK law (climb-cell=1 PASS in full8). Source runtime code still comment-only
+  vs HEAD; tools/sim/ zero dirty files. All unblocked verification complete; awaiting human words.
+- **NEW PIGMENT EXPOSURE FINDING + CANDIDATE + MIRROR FALLBACKS (2026-12-23 ~06:45 — ALL IN /tmp, repo UNTOUCHED):**
+  New per-species luma-median audit (`bank_tone_audit.py`, selftest PASS hue_shift_detected=39.88 val_drop=105.0)
+  found bank cell 0 vs cell 1 brightness asymmetry on 3D-lit sheets: light rig above-side makes hardbank +31
+  darker and -31 brighter vs swim (`anthias` swim luma_med 142.10 -> cell0 102.71 / cell1 160.91; `cleaner_wrasse`
+  swim 64.03 -> 43.35 / 94.90; `achilles` swim 31.48 -> 11.06 / 59.98; worst cell-to-cell span 58.20 luma, worst
+  vs swim 39.39). Because production freezes smoothVy during bank (chg=0), climbing fish always engage cell 1
+  (bright) and non-climb engage cell 0 (dark) -> climb vs dive brightness flash (+19..+31 / -20..-39 luma on engage).
+  Fish_gate pigment gate passed them because it compares to photos not cruise-to-bank brightness continuity.
+  Pre-built candidate `bank_tone_match.py` (in /tmp ONLY, never promoted without human word): per-pixel uniform
+  gain multiplier with per-pixel max-channel cap (R:G:B ratios & hue preserved) solved iteratively to swim cell-0
+  median luma, alpha bit-identical (size/pivot/shape unchanged), `_l` exact per-cell fliplr mirror.
+  Author result: max abs luma vs swim 39.39 -> **0.48**; max cell-to-cell span 58.20 -> **0.62**; `bank_art_check`
+  0 fails, `zip_verify_art.art_gate` 0 fails on all 38. Instrument calibrated: naive per-channel RGB scale failed
+  eye pass (achilles orange spot clipped to yellow, per-pixel p95 hue delta 37.412 deg); uniform scale p95 max 4.286 deg
+  (calibrated bar naive>20, uniform<=8.0 asserted). Root eyeballed preview2 PNG (orange stays orange, brightness matched).
+  Also author-tested `bank_mirror_fallback.py` (brs-node zip-only main.brs edits): mirrorMode='load' real mirrorSheet
+  19/19 loaded kib=2106 cached kibRepeat=2106; missing single `_l` PNG falls back to mirrorSheet 19/19 kib=2106;
+  mirrorSheet OOM (`invalid`) both modes -> loaded=0 kib=0 leak-free and bankPose poseSafe=true f.bank invalid.
+  Dispatching S-34 (strixite) and Z-34 (z13) pure execution in /tmp only.
+- **V-80 BANK TONE CONTINUITY CARD LIVE ON /verify.html + S-34/Z-34 CROSS-MACHINE PASSES (2026-12-23 ~06:50):**
+  S-34 (strixite) independently reproduced exact tone audit (`max_abs_luma_shift=39.39`, hue selftest 39.88 PASS)
+  and hue-preserving tone-match candidates (`after_max=0.48`, `after_cell_to_cell=0.62`, `bank_art_fails=0`,
+  `art_gate_fails=0`, hue p95 calibration naive 37.412 vs uniform 4.286, 38 files, images/fish untouched).
+  Z-34 (z13) independently reproduced BMF_SUITE_PASS (mirrorMode='load' 19/19 kib=2106; missing one _l fallback
+  19/19 kib=2106; mirrorSheet OOM 0 loaded kib=0 leak-free & bankPose poseSafe=true f.bank invalid).
+  Filed V-80 (`bank-tone-continuity-80`) on /verify.html via pre-validated non-vacuous pre-check (4 open cards
+  checked explicitly, `check_body` directly on card AND VERIFY ask with `len(paths)==1` and `n>5`/`n2>3` asserts):
+  `review_page --check` PASS (107 cards, prose-guard 0 uncovered; V-80 grade 6.9 ease 73.5 max 32, 0 undefined jargon);
+  `card_number_audit --sweep` 4/4 open cards pass + 4/4 entries pass, 0 skipped (rounded display values shown
+  explicitly as `[rounded: ...]` and allowed by audit). Served page grep-proven 4 open badges VERIFY-77/78/79/80,
+  V-80 image naturalWidth=1320 loaded, root eyeballed V-80 element screenshot (clean layout, tone comparison panel).
+  Commit plan C4 updated to 7 files (review_page.py, index.html, verify.html, 4 fixtures) -> partition C1=44 C2=41
+  C3=3 C4=7 = 95 staged + 1 excluded (film_turn2_candidate.py) = 96 live porcelain exact; all 4 dry-runs index sha
+  unchanged. S-35 (--full witness) and Z-35 (hub link/fixture token sweep on 4 open cards) dispatched.
+- **V-80 POLISH + JOINT bankPose+pyawPose INTERACTION PROOF + R1 MUTANT TEETH (2026-12-23 ~07:00):**
+  FULL9 passed 117/117 on V-80 tree before polish. Cleaned V-80 card `"3D film rig"` -> `"The studio light"` (removed
+  stray digit 3 that matched 2.61 in audit rounding band); re-ran review_page regen + `--check` PASS (107 cards) +
+  `card_number_audit --sweep` 4 pass lines (V-80 now 27 numbers, rounded list contains ONLY true restatements) +
+  served verify.html == disk verify.html byte equality + `"3D film rig"` absent on served page. Since review_page.py
+  changed after FULL9 and QUICK `hub-evidence` stage (`tools/review_page_selftest.py`) reads it, S-36 (`--full`)
+  dispatched on strixite under single flock (witness-scope law).
+  Joint pose test `run_joint_pose.py` (main.brs order `bankPose` then `pyawPose`, both real engines running with
+  real bank & turn2 PNGs in zip, 6 shared stems, 64,800 fish-ticks over 3 windows) — fixed TWO script-authoring bugs
+  root-side: (1) BrightScript `mod` on floats truncates to integer phase (`phase=(t+...) mod 9.0` made phase jump
+  ~1 integer every ~15 ticks, so deg jumped over [18,28) and pyaw barely engaged! Fixed to `rawp - Int(rawp/9.0)*9.0`
+  smooth float modulo — note earlier scripted threshold matrices ALSO used `mod 7.0` integer-phase profiles, which
+  remain valid A/B comparisons because every threshold saw the identical deterministic profile, but name regime);
+  (2) BrightScript print space in `mutexViol= 0` needed `mutexViol=\s*(\d+)` regex.
+  Author result on smooth profile: positive mutexViol=0 cellViol=0 across all ticks (`bankTicks=20982 pyawTicks=4600`,
+  `JPS_PASS`); planted mutant removing bankPose R1 `f.pyaw=invalid` produced `mutexViol=16497` (`JPS_FAIL`) — caught
+  by checker (`JPS_POS_OK=True JPS_NEG_MUTANT_CAUGHT=True neg_mutex_violations=16497`, `JOINT_POSE_SUITE_PASS`).
+  Z-37 pure execution dispatched on z13 in /tmp only.
+- **DEAD CLEANER BANK PAIR REMOVED + CATALOG GATE HARDENED + 18-SPECIES CONSISTENCY ALIGNED (2026-12-23 ~07:15):**
+  FULL10 (`S-36`) passed 117/117 on pre-cleanup tree (`hub-evidence` PASS). Root verification then found
+  `fishCatalog()` has 23 file species and cleaner is a separate cleaning-station resident (`ctx.cleaner`/`cleanerSkin`
+  main.brs:1738), so `bank_cleaner_wrasse_{r,l}.png` could NEVER be loaded by bankPose and `fishArtRow('cleaner_wrasse')`
+  is invalid (brs-node proved 18/19 table match, cleaner missing). Cleaner pair moved (not deleted) to
+  `/tmp/retired_cleaner_bank/`. Now images/fish/bank_* = **18 catalog species / 36 PNGs** (12 tracked ` M` = 6 pairs updated,
+  24 `??` = 12 new pairs). `bank_art_check.py` now checks `fishCatalog()` membership and selftest has N6 non-catalog
+  negative control: `BANK-ART-SELFTEST PASS (6/6...)`, live `BANK-ART-CHECK PASS (18 species...)` both rc=0.
+  `provenance_audit` PASS (CREDITS retirement note appended). V-77 & V-80 cards + fixtures updated to exact 18/36
+  measured numbers (`review_page --check` PASS 107 cards, `card_number_audit --sweep` 4 pass cards 0 missing/skipped,
+  served verify.html == disk verify.html byte-identical). Bank walk board rebuilt dynamically at N=18, summary updated
+  (16 links all HTTP 200), CURRENT-STATE snapshot updated. Commit plan recomputed from live porcelain:
+  C1=42, C2=41, C3=3, C4=7 (=93 staged) + 1 excluded = 94 porcelain exact; all 4 dry-runs pass, index sha unchanged.
+  Author run of post-18 `verify_bank18_runtime.py`: Part A `BANK18_TABLE ok= 18 expected= 18 kib= 2058 bad=` (2058 = 2106
+  minus cleaner 48 KiB exact), Part B full sim zip 36 bank PNGs (225 entries, 14289475 B) booted clean on brs-node and
+  engaged bank naturally (`eng=5`, `flipExit=5`, crashed=False) -> `BANK18_RUNTIME_PASS` (`RC=0`).
+  S-37 (fish_gate + provenance + --full under single flock on strixite) and Z-38 (verify_bank18_runtime pure execution
+  in /tmp on z13) dispatched to independently witness post-cleanup tree. V-80 tone candidates (if human picks B later)
+  now apply to exact 18 catalog species (recomputed /tmp/tone_match_18 with exact 18 species stats).
+- **FULL11 GREEN ON 18-SPECIES TREE + BANK->TURN2 REPRODUCER RETIRED (NON-BUG PROVEN) + STORE BANK GAP FOUND (2026-12-23 ~07:18):**
+  S-37 (FULL11) on strixite returned PASS: PROV_RC=0 (PROVENANCE AUDIT PASS), FG_RC=0 (fish_gate: ALL GREEN),
+  SUITE_RC=0 (`check_all: PASS (117 pass, 0 fail, 0 n/a)` incl. bank-art and bank-art-selftest PASS), stderr 0 B,
+  git before/after identical (94 porcelain paths, plan coverage exact C1=42 C2=41 C3=3 C4=7 = 93 staged + 1 excluded).
+  Z-38 (z13) reproduced BANK18_RUNTIME_PASS (18/18 table dims match fishArtRow, kib=2058, 36 bank PNGs in 225-entry sim zip
+  booted clean). Z-39 (z13) confirmed all 4 served fixtures byte-identical to disk + 0 stale 19-pair claims + 6 images 200.
+  Retired earlier inline `test_bank_turn2_handoff.py` (moved to /tmp/retired_repro/): its driver constructed `f.turn2`
+  inline and never called `startTurn2`, so its "5400 wrong-art ticks" was a synthetic state production never creates
+  (`startTurn2`'s ONLY runtime caller is `steerFish` fish_behavior.brs:474, which sets `f.face = want` and explicitly
+  sets `f.bank = invalid` at :464 before calling it). Proved on brs-node with real steerFish/feedingThink/stepTurn2/
+  bankPose/pyawPose and exact main.brs draw chain (`test_bank_steers_turn2.py`, 2 runs byte-identical):
+  stock 48/48 pre-banked, 24 v2 arc starts (mid-water) + 24 v1 turnT starts (near-sand refusal), bankSurvivedFlip=0,
+  wrongBankArtTicks=0; removing flip-exit f.bank clear yields bankSurvivedFlip=48 YET STILL wrongBankArtTicks=0 because
+  face flip changes `tk = cell (+8 if face=1)` disjointly from prior `b3.dkey` forcing SetRegion; harness teeth control
+  disabling bank-branch SetRegion catches `wrongBankArtTicks=4908 == bankBranchTicks`. NO runtime source change needed.
+  STORE STARTER PACKAGING FINDING (`store_bank_audit.py` author RC=0 `STORE_BANK_AUDIT_PASS`, candidates in memory//tmp only):
+  `_store_allowed_arc` (tools/package.py:117-128) allowlists ONLY `<stem>_r.png` and `turn2_<stem>_r.png` for STORE_STARTER_SPECIES
+  -> Store starter zip has swim=7, turn2=7, bank=0 (0 bank PNGs!). Since store zip sets mirrorMode()='load', bankArtFor would
+  mirror _l from _r if `bank_<stem>_r.png` were present (just like turn2ArtFor), so Store bank works on _r alone. Meanwhile
+  `_resolve_species_files` (:560-569) prices BOTH bank `_r` and `_l` -> 5 of 7 Store starter species (yellow_tang, moorish_idol,
+  humuhumu, queen_angelfish, green_chromis) mis-price as `mode='add'` with deltas 33654/73452/40215/54632/22374 while
+  `package.py --store --selftest` still passes (stock selftest blind spot proven!). Candidate (add `bank_<stem>_r.png` to
+  allowlist + price only `bank_<stem>_r.png` in _resolve_species_files, matching turn2 1-file store pattern):
+  zip 3505945 -> 3617957 B (+112012 B), headroom 282043 B (275.4 KiB) vs 204800 B floor (77243 B above floor), selftest_store PASS
+  rc=0, ALL 7 starter species now `already-bundled delta=0`, non-starter achilles_tang delta drops 195379 -> 178657 (still
+  fits_ceil True / fits_floor False on both stock and candidate — pre-existing), store sim boot `booted=True crashed=False
+  failed_loads=0`, store-mode loader (real store main.brs mirrorMode=load, releaseMode=true) loads all 5 starter bank species
+  with 2/2 regions matching fishArtRow dims (kib=698), 6/6 missing-art calls return invalid without phantom charge; omitting
+  bank PNGs flips test to STOREBANK_LOADER_FAIL (negative control caught). Held UNINSTALLED pending human word; preparing
+  VERIFY-81 card after Z-40 corroborates. S-38 (steers handoff) on strixite also running.
+
+- **S-38 + Z-40 CROSS-CONFIRM + V-81 ON /verify.html (2026-12-23 ~07:26):**
+  S-38 (strixite) reproduced bank->steerFish handoff proof on sha-pinned script (all 10 literals, RC=0, fish_behavior.brs sha unchanged): stock bankSurvivedFlip=0 wrongBankArtTicks=0; flip-clear mutant bankSurvivedFlip=48 yet still wrongBankArtTicks=0 (face-keyed dkey forces repaint); teeth control wrongBankArtTicks=4908==bankBranchTicks. Z-40 (z13) independently reproduced STORE_BANK_AUDIT_PASS (`STORE_AUDIT_CAND zip_bytes=3617957 headroom=282043 min_floor=204800 bank_r_in_zip=5 l_png_in_zip=0 selftest_exit=0`, STORE_SIM_BOOT booted=True crashed=False failed_loads=0, POS STOREBANK_LOADER_PASS, NEG STOREBANK_LOADER_FAIL negative control caught, RC=0, tools/package.py sha256 unchanged `a07dbb96...`).
+  Filed V-81 (`store-starter-bank-81`) on /verify.html via /tmp/apply_v81.py (all checks run in memory BEFORE writing review_page.py; two failed pre-check drafts cleanly refused write and removed new fixture). Found readability scanner law from `readability_metrics.py:77,148`: sentences only split at `.`+space+CAPITAL letter, and "similar length" = within 3 words (3 consecutive pairs <=3 words apart flags cadence) — 4 lowercase-initial glossary lines had chained or clustered lengths until capitalized and length-varied. Final V-81 grade 6.8, ease 68.5, max 21 w/sentence, 0 undefined jargon; `review_page --check` PASS (108 cards, prose-guard 0); `card_number_audit --sweep` real CLI 5 `pass` cards + 5 `pass` entries, 0 missing/skipped; served verify.html == disk byte-identical; root eyeballed V-81 card screenshot (image naturalWidth 1280 loaded). Commit plan updated C1=42 C2=41 C3=3 C4=8 (94 staged) + 1 excluded = 95 live porcelain, all 4 dry-runs index sha unchanged. `tools/package.py` left UNMODIFIED (sha unchanged) — Store bank bundle fix is V-81 choice B awaiting human word. FULL12 + Z-41 served-link wave next.
+- Dispatching post-V-81 witness wave (2026-12-23 ~07:28): S-39 FULL12 (--full under single flock on strixite + non-vacuous
+  5-pass-line hub audits) and Z-41 (sha-pinned served 5-open-card identity check on z13, no lock/browser). Zero repo
+  edits after S-39 snapshot until it returns. Open items now 5 on /verify.html (V-77..V-81).
+- FULL12 (S-39) + Z-41 PASSED; V-79 bank peak KiB aligned to 18-species measurement (2058 KiB) (2026-12-23 ~07:34):
+  S-39 FULL12 `check_all: PASS (117 pass, 0 fail, 0 n/a)` (RC=0, stderr 0 B, hub-evidence/bank-art/store-pkg-selftest PASS,
+  GIT_DIFF_EMPTY=True, post-suite `--check` 108 cards + `card_number_audit --sweep` 5 pass lines). Z-41 served hub check
+  PASS (5 badges, 7 images, 5 fixtures == disk, 5 fragments resolve). Z-42 read-only audit predicted 18-species bank peak
+  2058 KiB / mid 1114 from source formula (tk = 2*int(bitmapBytes(rawR)/1024)) and confirmed NTC anchors valid.
+  Root re-ran test_night_tint_candidate.py on current 18 bank stems under flock (`RC=0`, `NTC_SUITE_PASS`): cand
+  `NTC_TEST PASS dayPeakKiB= 2058 nightPeakKiB= 2058 endKiB= 0`, mix `midKiB= 1114 expMid= 1114 ... fishArtBytes` peak
+  2107392 (=2058*1024), stock negative `NTC_TEST FAIL peaks= 2058, 2058, 2058`. Updated V-79 card prose (2058 KiB) and
+  `night_tint_factors_v1.txt` / `bank_threshold_menu_v1.txt` (`BANK_CACHE_KIB_FULL_18_SPECIES = 2058`, history 2106
+  explicitly labeled) via pre-validated in-memory gate (fixtures rolled back on any failure). `review_page --check`
+  PASS (108 cards), `card_number_audit --sweep` 5 pass cards + 5 pass entries, served verify.html == disk byte-identical,
+  plan coverage still exact (95 porcelain, paths unchanged). Dispatching S-40 FULL13 (--full under single flock) and
+  Z-43 NTC18 reproduction (under same flock so serializes with zero CPU overlap). Zero repo edits after S-40 snapshot.
+- FULL13 (S-40) + Z-43 NTC-18 BOTH GREEN (2026-12-23 ~07:38): S-40 `check_all: PASS (117 pass, 0 fail, 0 n/a)` on V-79 2058-KiB
+  aligned tree (RC=0, stderr 0 B, hub-evidence/bank-art PASS, GIT_DIFF_EMPTY=True, `--check` 108 cards, `cna` 5 pass lines
+  non-vacuous). Z-43 independently reproduced `NTC_SUITE_PASS` on sha-pinned script under shared flock: `dayPeakKiB= 2058
+  nightPeakKiB= 2058 endKiB= 0`, stock `NTC_TEST FAIL peaks= 2058, 2058, 2058` (negative control), `source/main.brs` sha256
+  `e3b26550...` unchanged. Tree is now fully green on exact bytes; all open items (V-77..V-81) verified. Next: commit-safety
+  integrity audit (HEAD history prefix preservation + index/plan check) on both submachines; all product/promotion/publish
+  lanes then genuinely gated on human words only.
+- Commit-safety pre-audit note (2026-12-23 ~07:40): fixed self-match in /tmp/commit_safety_audit.py string guard
+  (`'git add -A' not in sh` matched its own '# Never git add -A.' comment header — same class as pgrep/pkill self-match;
+  fixed to scan non-comment lines only). Audit script itself writes nothing and runs git add ONLY with --dry-run.
+- NEW NON-GATED VERIFICATION WAVE (2026-12-23 ~07:45 — ALL /tmp ONLY, ZERO repo candidate promotions):
+  (1) Roku art-budget (V-36) + bankArtFor/turn2ArtFor lifecycle integration (`tmp/overnight/bank_budget_lifecycle.py`,
+      author run twice byte-identical, RC=0 `BUDGET_LIFE_SUITE_PASS`):
+      - Real unmodified 40/37 MiB budgets on ALL 23 catalog species through real `artJobStep`/`activateSpecies`/`bankArtFor`/
+        `turn2ArtFor`/`releaseArt`/`dropArtSet`: `failedJobs=0`, `bankLoaded=18`, `bankMissing=5`, `peakBankKiB=2058`,
+        `peakFishArtBytes=36334912` (~34.66 MiB — 5.35 MiB below the 40 MiB budget trigger; `over_budget` events=0),
+        zero accounting/orphan/refund violations (`viol=0`), full drain `endBankKiB=0 endTurn2KiB=0 endFishArtBytes=0
+        drainZeroOK=true` (zero leaked KiB).
+      - Forced budget-pressure run (zip-only 14/11 MiB test thresholds to trigger V-36 retirement loop): `over budget`
+        printed 19 times, `artDrops=23`, deferred `releaseArt` calls 8, `viol=0` exact accounting (`fishArtBytes ==
+        sum(artSets.bytes)+turn2KiB*1024+turnKiB*1024+bankKiB*1024`) and orphan checks throughout, `drainZeroOK=true`.
+        Post-activation law checked is the real V-36 hysteresis law (`fishArtBytes <= artBudgetBytes()` whenever
+        `liveOrder > 4` immediately after `activateSpecies`; `artRetireTargetBytes` is trim target only once over trigger).
+      - Negative control mutant removing `ctx.bankKiB * 1024` from `fishArtBytes` (bank memory invisible to budget
+        controller): caught with `viol=69` all `fishArtBytes-mismatch` (`BUDGET_MUTANT_CAUGHT=True`).
+  (2) Full unmodified `package.py selftest_store(run_boot=True)` on stock vs V-81 Option B candidate
+      (`tmp/overnight/store_v81_full_selftest.py`, author RC=0 `ST_V81_SELFTEST_BOOT_SUITE_PASS`):
+      - stock: `selftest-store: PASS (55 entries, 3505945 B ...)` and package's own offline brs-node boot PASS
+        (`boot_exit=0 has_boot_pass=True`, booted=True crashed=False failed_loads=0).
+      - candidate V-81 (in-memory monkeypatch only, repo `tools/package.py` sha unchanged): `selftest-store: PASS
+        (60 entries, 3617957 B ...)` and offline brs-node boot PASS (`boot_exit=0 has_boot_pass=True`).
+      - negative control (candidate allowlist also drops `turn2_yellow_tang_r.png`): `selftest_store` fails with exit 1
+        `selftest-store: FAIL` and exact line `- Store archive missing starter asset: images/fish/turn2_yellow_tang_r.png`
+        (`ST_V81_REPO_UNTOUCHED=True`).
+  Dispatched S-42 (strixite) and Z-45 (z13) sha-pinned pure execution in /tmp to independently corroborate both.
+- S-42/Z-45 cross-confirmed (BUDGET_LIFE_SUITE_PASS on strixite + ST_V81_SELFTEST_BOOT_SUITE_PASS on z13 — root verified logs on disk with standalone verifiers, both RC=0, repo sha/porcelain unchanged). S-43 also verified summary page (SUM_AUDIT_PASS: served==disk, 16/16 links 200, 0 stale phrases).
+- New V-80 Option B end-to-end BrightScript runtime pre-test (`tmp/overnight/test_tone_candidate_runtime.py`, author run twice RC=0 `TONE_RT_SUITE_PASS`, all /tmp): rebuilds 18-species tone-matched candidates into /tmp via bank_tone_match.py (gates 0 fails, files_written=36, after_max=0.48), packs ONLY candidate bank PNGs in sim zip with stock source/*.brs, and runs real bankArtFor + bankPose + draw branch on all 18 species x climb/dive x face 1/-1: `loadOk=18 regionDimBad=0`, `trials=72 poseEngaged=72 drawDimOk=72 badCell=0`, `bankKiB=2058` (uncompressed RGBA memory invariant exact). Dispatching S-44 (strixite) and Z-46 (z13) independent /tmp corroboration. Candidates still unpromoted awaiting V-80 human word.
+- S-44 + Z-46 TONE-MATCHED CANDIDATES END-TO-END BRS RUNTIME BOTH GREEN (2026-12-23 ~07:48): S-44 (strixite) and Z-46 (z13)
+  independently reproduced `TONE_RT_SUITE_PASS` (`RC=0`, `VMISS=[]`, `VOK`) on sha-pinned script into separate /tmp dirs:
+  18 candidate bank sheets loaded via real `bankArtFor` (`loadOk=18 regionDimBad=0`), 72 real `bankPose` engagements across
+  climb/dive x face 1/-1 all engaged with correct cell (`poseEngaged=72 drawDimOk=72 badCell=0`), `bankKiB=2058` exact,
+  candidate static gates `bank_art_fails=0 art_gate_fails=0 files_written=36` and `after_max_abs_luma_vs_swim=0.48`. Root
+  re-ran `/tmp/verify_trt.py` on both logs on disk — both PASS. V-80 Option B now pre-verified end-to-end in runtime and
+  static gates; candidates remain in /tmp ONLY (repo images/ untouched, porcelain 95, images/fish 36 unchanged).
+  All unblocked verification lanes complete; submachine slots idle pending explicit human words (V-77..V-81 verdicts,
+  commit and push, build and deploy), with zero-token singleton watcher active.
+- New non-gated verification wave 2 (2026-12-23 ~07:56 — /tmp only):
+  (a) `lib_boot.brs` functions UNCOVERED by `lib02_s3b_sim.py` (verified 0 references there): libManifestCompatible (10 cases),
+      libTierRank (6), libSafeRelPath (8 unsafe/3 safe), libResolveArtPath (pkg fallback / missing "" / traversal "" /
+      scheme arg "" / real cachefs hit / cache-blob-missing fallback to pkg:/), libWriteCacheFile real atomic `.part`->Rename
+      cachefs promotion (works on brs-node via roByteArray.WriteFile — earlier WriteAsciiFile on cachefs failed, roByteArray
+      path succeeds; all test blobs + index.json cleaned and verified `CLEANUP ok=true`), libPruneEvictedIndex mixed
+      present+missing pruning, libCollectManifestEntries manifest path-injection filter (`../../escape.png`, `pkg:/`,
+      backslash, empty, non-string file ALL excluded on stock: `allCount=4`, `unsafeInAll=0`; skipBundled skips bundled
+      `yellow_tang_r.png`; maxFiles=1 cap; tierOrder puts 'low' before 'high'). Planted mutant removing `..` guard in
+      `libSafeRelPath` flips EXACTLY 3 checks to false (`SAFEPATH`, `COLLECT_FILTER` with `../../escape.png` admitted into
+      download list `unsafeInAll=1 allCount=5`, and `WRITE_GUARDS` on `../evil.bin`) while other 7 stay true — proving
+      `..` guard protects validator, manifest download list, and cache-write path simultaneously. Script
+      `tmp/overnight/libboot_manifest_security.py` author run twice byte-identical, RC=0 `LIBBOOT_SECURITY_SUITE_PASS`.
+      Note BrightScript traps learned: `aa1 = aa2` on two AAs throws Type Mismatch ("Operator '=' can't be applied to
+      Object and Object"), and `print "x="; b` prints `x=true` (no space) for booleans but `x= 1` (space) for numbers.
+  (b) `ceiling_hue_probe.py` fixed DEFAULT URL (`DEFAULT_URL = "http://127.0.0.1:8091/tools/webgl/index.html"`, `strip_live_reload`
+      armed) never live-run without `--url` since our fix. Root author run WITHOUT `--url` (`--record /tmp/.../record.txt`
+      outside watched tree, single flock) gave `RC=0`, `err.log` 0 bytes, page-read `uTop` `0x8630f0` (sRGB [134,48,240],
+      hue 266.9, sat 0.8), `additivity ... exact in every band`, `WHAT THIS MEASURES` printed (control-gated block — restore
+      residual <=0.5 and arms non-identical), porcelain 95 unchanged. water.js served curl confirms `0x8630f0`.
+  Dispatched S-45 (ceiling default URL live under single flock on strixite) and Z-47 (libboot security pure /tmp on z13).
+- Z-47 + S-45 cross-confirmed (2026-12-23 ~07:59): Z-47 (z13) independently reproduced `LIBBOOT_SECURITY_SUITE_PASS`
+  (`LBSV_ERRORS []`, `LBSV_OK`, RC=0, lib_boot.brs clean vs HEAD, porcelain 95 unchanged) — libSafeRelPath `..` guard proven
+  to protect validator + manifest download list + cache write path simultaneously (mutant flips exactly those 3 checks).
+  S-45 (strixite) ran `ceiling_hue_probe.py` WITHOUT `--url` under single flock (fixed default URL `127.0.0.1:8091` verified
+  live): RC=0, CEILV_ERRORS=[]/CEILV_OK, 0 B stderr, page-read uTop 0x8630f0, additivity exact, porcelain 95 unchanged.
+  Checked `settings_test.py` coverage in `check_all`: QUICK/`--full` run ONLY `--selftest` (static checks), while live
+  `brs-node` no-flag settings proof runs ONLY under `--release` (`check_all.py:629`, docstring `settings_test.py:21`).
+  Root ran `.venv/bin/python tools/sim/settings_test.py` (no flag) author-side -> `RC=0`, `SETTINGS PASS (18 lines, 9 credit
+  tokens verified, SettingsScene.xml OK, natural=True)`, writes only `tempfile` scratch, porcelain 95 unchanged.
+  Also `tools/sim/sway_rate_test.py` is NOT named in `check_all.py` at all (unwired scenery sway regression S1-S5 on
+  `images/scenery/manifest.json` + `main.brs`): pure Python read-only, author ran twice `rc=0` identical stdout, stderr 0 B,
+  `sway_rate_test: PASS` (`PASS S1` x4, S2 9/9 identity clocks, S3 0 out-of-region frames, S4 max advance 1, S5 16/16 distinct,
+  5 of 10 instances rates [0.93, 0.96, 1.0, 1.045, 1.07]). Dispatching S-46 (live settings no-flag proof) and Z-48 (sway law).
+- S-46 + Z-48 cross-confirmed (2026-12-23 ~08:02): S-46 live release-only `settings_test.py` no-flag brs-node proof PASS
+  (`SETTINGS PASS (18 lines, 9 credit tokens verified, SettingsScene.xml OK, natural=True)`, RC=0, porcelain 95 unchanged);
+  Z-48 unwired `sway_rate_test.py` PASS (all 8 PASS lines, 0 stderr, SHAS_UNCHANGED, porcelain 95). Root verified logs on disk.
+  New unwired verifier: `tools/sim/pyaw_laws.py` (FISH-MOVE-02 L0/L1/L3/L4 partial-yaw per-fish telemetry laws — NOT in
+  `check_all.py`). Built driver `tmp/overnight/pyaw_law_verify.py` running REAL production `pyawPose` + `steerFish` +
+  `stepTurn2` in brs-node (3600 ticks x 10 fish) emitting real `[pyaw]` lines (never hand-authored sim lines), feeding
+  unmodified `pyaw_laws.py`: real log `LAWS: PASS` rc=0 with non-vacuous counts `pyawrun: fish 8 eng 13 chg 32 rel 11
+  flip-exit 2` (13 L1 engages, 32 L3 cell changes, 26 L4 non-eng events); planted-violation copy of log caught by
+  `pyaw_laws.py` with rc=1 `LAWS: FAIL` and exact `L1 eng id88881 deg=5`, `L3 chg dwell ... dt=0.050`, `L4 orphan` lines.
+  Author rc=0 `PYAW_LAWS_SUITE_PASS`, porcelain 95 unchanged. Dispatching S-47 (strixite) and Z-49 (z13) independent runs.
+- S-47 + Z-49 cross-confirmed (`pyaw_laws.py` unwired FISH-MOVE-02 telemetry laws on real pyawPose brs log both PASS
+  with L1/L3/L4 negative controls caught, porcelain 95 unchanged).
+- Next non-repeating pair (unwired tests neither in check_all.py): S-48 runs `tools/fish-3d/test_prep_fish_skin.py`
+  (4 skin keying/leveling/rotation/bg-field laws L1-L4 with built-in control baselines: shard chase 389 vs 250 crop,
+  bleach control 199 vs 91 luma, tip shear 0.913 vs 0.947 coverage, flat key split 0.581/0% dark vs bgfield 1.271/22.62%,
+  determinism PNG byte-identical — author ran twice byte-identical stdout, rc=0 `0 law(s) failed`, tempfile only,
+  porcelain 95 unchanged). Z-50 runs `octo_scare_law.py` reference-model equivalence on `octoScare` in
+  `source/fish_behavior.brs` (0 name references in tools/sim/*.py — untested; `octoScare` has zero Rnd so exact Python
+  reference mirror; 14 fish states, 8 pushed inside circle, 6 protected by prey/calm/box/circle guards, threat<0.05
+  early return and invalid octo no-op all 0 mismatches; circle-gate mutant `if d2<R*R`->`if true` pushes EXACTLY the 2
+  corner fish -> `mainMismatch=2 touched=10` caught). Author twice byte-identical `OCTO_SCARE_SUITE_PASS`.
+- Z-49/S-47 pyaw closed + dead-code catch before dispatch + new pair (2026-12-23 ~08:11):
+  Z-49 returned PASS matching disk check — pyaw_laws unwired verifier cross-confirmed on both submachines.
+  Discipline catch BEFORE dispatch: drafted `octoScare` test then grepped call sites — `octoScare`, `initOctopus`,
+  `updateOctopus` are DEFINED in `fish_behavior.brs` (2799, 2542, 2608) but NEVER CALLED anywhere in `source/` or
+  `components/` (parked octopus code). Refused to spend submachine lanes testing dead code or imply TV behavior.
+  Replaced with LIVE-CALLED untested subs `territoryThink` (called `fish_behavior.brs:1381`) and `hideNear` (called
+  :125, :2075, :2379), both 0 name references in `tools/sim/*.py`. Also learned `brs-node` `Rnd` IS time-seeded per
+  process (hideNear 0.85 gate draws varied hiddenCnt 7-9 across 4 runs) — designed stock assertions as seed-independent
+  properties (protBad=0, wrongSpot=0 vs Python nearest-hide mirror, hold in [2.5,5), hidings==hiddenCnt, noBestClean)
+  and mutant assertions with deterministic gates (bypassed Rnd inside mutant) so 4/4 author runs across varying
+  random draws returned `RC=0` `TERRITORY_HIDE_SUITE_PASS` (direction-filter mutant flips T3 no-target -> claims
+  behind-far zone; nearest-spot mutant forces wrong hide with wrongSpot>0). Dispatched S-48 (`test_prep_fish_skin.py`
+  unwired 4-law skin battery) on strixite and Z-50 (`territory_hide_law.py`) on z13.
+- S-48 + Z-50 cross-confirmed + next two distinct live task-steer lanes (2026-12-23 ~08:18):
+  S-48 (`test_prep_fish_skin.py` unwired skin battery) PASS and root-verified via verify_prep.py on disk; Z-50
+  (`territory_hide_law.py` territoryThink/hideNear) PASS and root-verified via verify_th.py on disk.
+  New parallel non-overlapping suites on two DIFFERENT live untested task-steering subs (`taskSteer` and `guardSteer`,
+  both 0 name references in `tools/sim/*.py`, live-called via `steerFish:294` -> `taskSteer` and `taskSteer:1453` ->
+  `guardSteer`): S-49 runs `task_steer_law.py` (10 graze/pick/clean steering checks x stock + 2 separate mutants —
+  graze mouth px mutant flips EXACTLY GRAZE_APPROACH+GRAZE_PECK, pick eat-threshold mutant flips EXACTLY PICK_EAT;
+  author twice byte-identical RC=0 `TASK_STEER_SUITE_PASS`, seed-independent reference formula checks). Z-51 runs
+  `guard_steer_law.py` (6 guard chase/patrol/intruder-filter/cooldown/expiry checks; 10-decoy eligibility gauntlet before
+  1 valid intruder; scan-guard mutant chases decoy 2001 vs valid 2999 and flips EXACTLY INTRUDER_FILTER; author twice
+  byte-identical RC=0 `GUARD_STEER_SUITE_PASS`; root grep-confirmed raw brs logs chasedId 2999 stock / 2001 mutant).
+- S-49 + Z-51 cross-confirmed; witness-scope and summary hygiene verified (2026-12-23 ~08:21):
+  S-49 (strixite `task_steer_law.py`) PASS (`TSV_ERRORS=[]`, `TSV_OK`, 30 ordered checks across stock + 2 mutants verified);
+  Z-51 (z13 `guard_steer_law.py`) PASS (`GSV_MISSING=[]`, `GSV_OK`, raw chasedId stock 2999 vs mutant 2001). Both root-checked
+  on disk via standalone verifiers. Ledger clean (`no active/unacknowledged lanes`), porcelain 95, `fish_behavior.brs` sha
+  `71f2ef...` unchanged. Measured witness-scope proof vs FULL13 (`rc.txt` at 07:32:39): among ALL 95 porcelain paths, ONLY
+  `tools/webgl/coord/opencode.md` (journal prose) has mtime after FULL13; **0 non-journal tracked/dirty files modified**
+  since FULL13 ran green 117/117 (and no suite/witness was running during those journal-only appends -> witness-scope law
+  covers current tree). `handoff_check` PASS (`0 landing day(s) unrecorded`). Updated gitignored summary.html with a plain
+  "Extra non-suite proofs run overnight on both submachines" card (16 links all HTTP 200, served==disk, SUM_AUDIT_PASS
+  markers/stale checks green). All unblocked lanes complete; submachine slots idle on human-gated items only, watcher active.
+- NEW FINDING — Chromium 155 LNA blocks `turn_film_driver.js` cross-origin shot POSTs (pitchbank_film fails stock; candidate pre-tested in /tmp, NOT installed) (2026-12-23 ~08:28):
+  Running `pitchbank_film.py yellow` live (default `--port 8091`, `--shot-port 8082`) failed `RC=1` with
+  `playwright Error: Page.evaluate: TypeError: Failed to fetch` inside `turn_film_driver.js` `filmPosture` `fetch('http://127.0.0.1:8082/shot?name=...')`.
+  Root minimal Playwright diagnostic on same origin (`http://127.0.0.1:8091/tools/webgl/?bake=yellow...`, `strip_live_reload` on) reproduced exact failure and captured Chrome console:
+  `Access to fetch at 'http://127.0.0.1:8082/shot?...' from origin 'http://127.0.0.1:8091' has been blocked by CORS policy: Permission was denied for this request to access the 'loop...` (`net::ERR_FAILED`).
+  Diagnosis: Chromium 155 **Local Network Access (LNA)** permission gate (newer than `shot_server.py` comment era Chrome>=138). `shot_server.py` itself is HEALTHY: direct Python `urllib` POST with `Origin: http://127.0.0.1:8091` got HTTP 200 + full CORS headers (`Access-Control-Allow-Origin: *`, `Access-Control-Allow-Private-Network: true`) and wrote `.png`+`.id` (probe files cleaned). `serve.py` HTML sent no COEP/CORP headers (`{}`). `check_all` never runs `pitchbank_film.py`, and `window.grab()` used by witness_pass posts same-origin to `serve.py` (which is why witnesses never hit cross-origin LNA!).
+  Measured candidate fixes on Chromium 155 (lightweight page on `127.0.0.1:8091` origin, all 3 gave HTTP 200 on cross-origin POST):
+  (a) launch flag `--disable-features=LocalNetworkAccessChecks` (also works combined with `,PrivateNetworkAccessChecks`);
+  (b) `context.grant_permissions(['local-network-access'], origin='http://127.0.0.1:8091')` (`local-network` is NOT a valid permission name — Unknown permission error; exact name is `'local-network-access'`).
+  End-to-end pre-tested candidate (`/tmp/pb_lna_cand_sub.py` monkeypatches `browser_args.chromium_args` IN MEMORY ONLY to append `--disable-features=LocalNetworkAccessChecks`, runs unmodified repo `pitchbank_film.py` main): **PASSES `GATES PASS | anchor drift 0`**, `negatives 11`, `shader/page errors []`, all 11 poses `status=200 edge=0`, `pivot=[1600,900]` all 11, `11` PNG + `11` `.id` moved to `/tmp` out dir, **0 `B-posture-yellow*` leftovers in `shots/`**, `pitchbank_film.py` sha `bf8b9a96...` unchanged, porcelain 95 unchanged!
+  A/B harness `/tmp/pb_lna_ab.py` author-run under single flock gave `RC=0` `PB_LNA_AB_SUITE_PASS` (`PBLNA_STOCK rc=1 lna_fetch_error_repro=True` and `PBLNA_CAND ... cand_ok=True`). Held UNINSTALLED in repo awaiting human word (`"fix film LNA"` — options: add `--disable-features=LocalNetworkAccessChecks` to film launcher `chromium_args` or grant `local-network-access` permission on film browser contexts). Dispatched S-50 on strixite to independently verify A/B under flock and Z-52 on z13 for disjoint taskSteer transition laws.
+
+- Disjoint task transition laws (`tmp/overnight/task_transition_law.py`, author 4/4 runs `RC=0` byte-identical `TASK_TRANSITION_SUITE_PASS`):
+  Covers 8 branches NEVER touched by `task_steer_law.py`: clean phase 0 arrival (`d<10*sc` -> phase 1, calm=true, fear=0), clean
+  slow-approach (`10*sc <= d < 80*sc` exact `sp` slowdown formula), clean phase 0 abort timeout (`t.t>16` -> pitch cleared,
+  frame=-99, cleanCD [60,120)), clean phase 1 completion (`cleans+1`, pitch cleared, endTask), graze phase 0 arrival (`d=4.0`
+  -> phase 1, dur [2.4,4.6), grazeT==dur), graze phase 0 abort timeout (`t.t>14` -> `spot.busy=false` freed, grazeT=0,
+  `ctx.grazes` stays 0 so aborted != completed), pick food `g.y` vs `baseY` (`food=true` uses `g.y` with decoy `baseY=950`),
+  and clean hover STRICT `t.t > t.dur` equality boundary (`t.t == dur` must NOT complete). Mutant `>`->`>=` in clean hover
+  flips EXACTLY `CLEAN_STRICT_BOUND` to false (other 7 stay true). Z-52 dispatched on z13 to corroborate.
+- S-50 + Z-52 cross-confirmed + instrument control catch + next pair (2026-12-23 ~08:31):
+  S-50 independently reproduced `PB_LNA_AB_SUITE_PASS` (`PB_LNA_AB` A/B under flock, stock `rc=1` LNA fetch error, candidate
+  11 poses pass `GATES PASS | anchor drift 0`, 0 shots leftovers, `pitchbank_film.py` sha unchanged) and root verified
+  with `verify_pblna.py` on disk. Z-52 reproduced `TASK_TRANSITION_SUITE_PASS` (8 disjoint taskSteer transition checks,
+  strict-boundary mutant exact 1-flip) — root verified on disk.
+  Instrument control catch while testing LNA blast radius: on a `.js` text-viewer page (`water.js`) stock cross-origin
+  fetch to `:8082` SUCCEEDED (`stock_blocked=False`) — `water.js` did NOT trigger Chromium 155 LNA permission gate,
+  making that first control non-discriminating (`LNA_BLAST_SUITE_FAIL`). Root A/B on 3 URLs proved HTML documents
+  (`/tools/webgl/index.html` and `/tools/webgl/?bake=yellow...`) get LNA-blocked (`ok=False Failed to fetch`) while
+  `water.js` text viewer passes (`status=200`) despite same reported `location.origin`. Switched audit page to real HTML
+  `index.html`: now stock `stock_blocked=True` on ALL 3 launch configs AND both candidate routes work (`flag_ok=True`,
+  `perm_ok=True`) -> `LNA_BLAST_SUITE_PASS` (`RC=0`). Shows value of negative controls on instruments!
+  Static source-string inventory (named heuristic): 3 launcher scripts contain `chromium_args` literal vs 6 without —
+  central-only `chromium_args` flag fix would NOT automatically cover raw-args launchers (`moray_film_run.py`, `eel_film_run.py`
+  proven raw `ARGS` launchers in runtime tests); however `grant_permissions` route works on stock launches of all 3 and
+  launch-flag route works when applied per launch. Dispatched S-51 (LNA blast audit on strixite under flock) and Z-53
+  (`pure_color_time_plankton_law.py` on z13: `fanLift`/`liftedSheetColor` zero prior Python test refs, live-called lift at
+  `main.brs:309` & `fish_behavior.brs:2318`; `planktonRegionIdx` live-called at `environment.brs:155,291,293`; `fmtHour` —
+  693 plankton vectors + 72 lift channel vectors incl. coolDim day/dusk/night & alpha + 25 fmtHour rounding cases, zero Rnd,
+  author twice byte-identical, 3 single-fn mutants each flip exactly their 1 group).
+- S-51 + Z-53 cross-confirmed (LNA blast + pure lift/fmtHour/plankton) (2026-12-23 ~08:36):
+  S-51 independently reproduced `LNA_BLAST_SUITE_PASS` (all 3 launch configs stock_blocked=True, flag_ok=True, perm_ok=True,
+  0 zz_blast leftovers, browser_args.py sha unchanged) — root verified via verify_lnab.py on disk. Z-53 reproduced
+  `PURE_CTP_SUITE_PASS` (lift/fmtHour/plankton 4 cases + 3 isolated mutants, source shas unchanged) — root verified on disk.
+  Next two zero-Rnd pure reference batteries (all functions 0 refs in any tracked .py — git ls-files scan):
+  - S-52 `meta_bytes_law.py` (strixite): turn2MetaFor (12 keys parsed from source + 5 default cases), turnCapCell (12 cases),
+    artJobBytes (6 bitmap combos), sceneBytes & sceneSpriteCount (4 mixes), visitorBytes (all 8 hasRaw/hasBm/bmIsRaw combos
+    with raw=9600B vs bm=14000B distinct sizes so double count differs; `not v.bmIsRaw` mutant caught isolated on VISITOR_BYTES).
+  - Z-54 `solar_pure_law.py` (z13): acosDeg (13 cases), dayOfYear (18 dates cross-checked against Python datetime Gregorian
+    calendar — 1900 non-leap/2000 leap/2100 non-leap/2400 leap), sunTimes (25 NOAA trig cases with pre-asserted branch counts
+    polarHi=4 polarLo=4 wrapRiseNeg=3 wrapSetGt24=2), localHour (3 branches incl. multi-wrap & mock clock 14:30:15), scaleColor
+    (40 cases), bgParamsDiffer (13 truth cases). Both scripts author twice byte-identical RC=0.
+
+- Two pure Python math/gate law batteries pre-tested root-side for Z-55 and S-53 (2026-12-23 ~08:47, zero file writes, <1 s each):
+  (a) `tmp/overnight/fishcore_math_law.py` — in-memory `exec(compile(src,...))` of `tools/fish-render/fishcore.py` per case.
+      5 reference/geometric law groups x 6 cases: HASH_EQ (scalar `hash2` vs uint32 array `hash2` bit-exact across 310 (i,j)
+      pairs incl. negative/±2^31 ints x 8 seeds incl. negative/2^40 + 40x40 broadcast grid — NumPy 2.x raises OverflowError on
+      `np.asarray(-5, dtype=uint32)` for Python scalar ints but wraps cleanly on int64 ndarrays; scalar branch uses pure Python
+      ints, so arrays are int64 ndarrays and scalar calls pass Python ints); VALUE_NOISE (3 paths proven entered by asserted
+      lattice-span inequalities before calling: separable meshgrid table, non-separable scatter index-table with freqB=1.5 on
+      [-2,4] so ni*nj*4 < 2500, direct 4-corner fallback on wide small 2D/1D + exact integer-lattice corner equality vs pure-
+      Python smoothstep/hash2 mirror); CATMULL (open `(N-1)*n+1` & closed `N*n` lengths, `out[i*n]==pts[i]`, open last `pts[-1]`,
+      collinear straightness, non-vacuous bend off chord); POLY_DIST (non-neg/finite, brute-force point-to-segment ref <1e-4,
+      near-zero on curve, perpendicular monotonicity & `|y|` law); SCALE_FIELD (triangular lattice translations `(a,0)`,
+      `(a/2,h)`, `(1.5a,h)` invariance of dx/dy/edge <1e-9 on knife-edge-filtered grids — `(0,h)` is NOT a lattice vector —
+      `edge>=0`, `rnd in [0,1]`, rnd changes under lattice translation). 5 in-memory mutants each flip ONLY their own group;
+      author twice rc=0 byte-identical (`FC_IDENTICAL`) ~0.67 s/run.
+  (b) `tmp/overnight/caustics_gate_law.py` — in-memory `exec` of `tools/fish-render/scenery/caustics_gate.py` (`__name__` non-main).
+      3 groups x 4 cases: COMP_XEXT (pure-Python BFS 8-connectivity ref with exact top-12-by-size mirror — diagonal corner-touch
+      pair proves 8-connectivity, cross-blob bar-vs-square case where span source != area source — `out_span = span` mutant
+      caught); LAW_FAILURES (independent Python mirror of exact format strings/order, `ok` second in dicts, non-alphabetical
+      extra tags; 23 one-at-a-time flips each exact 1-line match, all-true `[]`, missing extra keys `[]`, all-false exact 23-item
+      list — `L2_edges` block-drop mutant caught isolated); STRAND_W (pure-Python brute-force Euclidean EDT <1e-12 on 6 arrays,
+      all-below-threshold `0.0`, isolated pixel `2.0`, 5-row bar `w5>3.0` & `w5>1.5*w1` vs 1-row bar `w1==2.0` — author-test caught
+      and fixed initial wrong `w5 > 2*w1` inequality — factor-2-drop mutant caught isolated). Author twice rc=0 byte-identical
+      (`CG_IDENTICAL`) ~0.3 s/run. Standalone verifiers `/tmp/verify_fishcore.py` and `/tmp/verify_cg.py` author-tested exit 0 on
+      real logs AND exit 1 on tampered logs. Briefs Z55_FISHCORE and S53_CAUSTICSGATE written and verified on disk before dispatch.
+
+- Z-55 + S-53 BOTH returned PASS and root-verified on disk (`verify_fishcore.py` / `verify_cg.py` -> MISSING=[], VERIFY_OK;
+  porcelain 95, target shas unchanged; ledger acked both). Immediately backfilled both freed slots with disjoint follow-on batteries:
+  (a) S-54 `tmp/overnight/fishcore_geom_extra_law.py` (strixite) — 6 REMAINING `fishcore.py` pure functions never covered by Z-55:
+      line_dist (infinite-line zero set far past endpoints + signed side convention x=3 left=+2 right=-2 + linear formula),
+      fbm (octaves 1/2/4 exact weighted-octave reference using independent Python value_noise, [0,1] bounds), smoothstep
+      (cubic Hermite reference, clamps, exact t=0.25->0.15625, strict interior monotonicity), mix (vector and full-map col,
+      m=0/1 boundaries, input base not mutated), ribbon (shape 2M×2 where M=(N-1)*n+1, horizontal normal +y/-y half separation,
+      reversed-half pairing midpoint == centerline c[k], linear taper half-width == w0*(1-t)+w1*t, end widths 2*w0 and 2*w1,
+      curved centerline pairing law), scale_lattice (12-candidate pure-Python Worley-like reference on unambiguous-winner points
+      at jitter 0.0/0.18/0.3, edge>=0, rnd/rnd2 in [0,1], non-vacuity). 6 in-memory mutants each flip ONLY their group; author
+      twice rc=0 byte-identical (`FCX_IDENTICAL`) 0.50 s/run. Verifier /tmp/verify_fcx.py pos+neg self-tested.
+  (b) Z-56 `tmp/overnight/scenecore_pure_law.py` (z13 TEXT-ONLY) — `tools/fish-render/scenery/scenecore.py` in-memory exec:
+      RIDGED (independent Python value_noise reference on octaves 1 & 4, [0,1] bounds), WORLEY (pure-Python 3x3 neighbor F1/F2/rid
+      reference on BOTH `use_lut=True` and `use_lut=False` branches with predicate asserted True/False BEFORE calling!), WARP
+      (2-octave fbm domain warp reference + amt=0 identity + non-trivial displacement), ELEM_COMP (`Elem` ceil sizing & pixel-center
+      X/Y, painter alpha compositing, `zmode="max"` behind-loses/in-front-wins, exact linear plane normals [-2,3,1]/sqrt(14) with
+      nsmooth=0, flat-field cavity==1.0 and Gaussian-pit cavity in [0.35,1] with min<0.9), WATER_RGB (WATER_DAY stops interpolated
+      + independent sRGB->linear formula <1e-5, endpoint matches, strict channel monotonic decrease pre-verified from table).
+      5 in-memory mutants each flip ONLY their group; author twice rc=0 byte-identical (`SC_IDENTICAL`) 0.31 s/run. Verifier
+      /tmp/verify_sc.py pos+neg self-tested. Briefs S54_FISHCOREX and Z56_SCENECORE ls-verified on disk before dispatch.
+
+- S-54 + Z-56 BOTH returned PASS and root-verified on disk (`verify_fcx.py`/`verify_sc.py` -> MISSING=[], VERIFY_OK;
+  module shas unchanged, porcelain 95, ledger acked). Next disjoint pair authored & pre-tested (neither target module in check_all.py):
+  (a) S-55 `tmp/overnight/build_scene_blend_law.py` (sha `8b8db2e9e6a74fe0a656bd0e2acb22b3b7b408bae9663a368d5f8f15f4abd5bf`) — AST-extracts ONLY 5 pure compositing functions from
+      `tools/fish-render/scenery/build_scene.py` (`alpha_screen`, `over`, `over_gamma`, `bottom_fade`, `crop_alpha` — never executes
+      module top-level `INSTANCES`/`SPRITES` assignments). Independent float64 reference laws: union alpha `1-prod(1-a_i)` with
+      negative/overflowing layer offsets & order independence; linear alpha-over with `mul` tint & outside-clip bit-identity;
+      sRGB-space `over_gamma` linear round-trip (`lin_to_srgb` blend then `srgb_to_lin` back) on alpha in [20,235] so missing `*a`
+      mutant caught; `bottom_fade` exact uint8 match, alpha channel byte-identical, input unmutated, `px<=0` identity; `crop_alpha`
+      bbox+offsets (incl stray corner, alpha=1 nonzero, single pixel, all-zero identity). 5 mutants each flip ONLY own group;
+      author twice rc=0 byte-identical (`BSL_IDENTICAL`). Verifier `/tmp/verify_bsl.py` pos+neg self-tested.
+  (b) Z-57 `tmp/overnight/floor_fix_pure_law.py` (sha `9025256938f2aa07dc12b15c55a84648ded53bb90e2f6de904a62cf18c06ecf3`) — AST-extracts `f1_tail`, `f2_tone`, `dark_from_occ` from
+      `tools/fish-render/scenery/floor_fix.py` (never runs module, never reads PNGs). Reference laws: F1 tail independent mirror
+      <1e-3, untouched columns (`e < H-1-ramp`) bit-exact & zero pad, transparent columns all zero, tail alpha strictly decreasing
+      & extended RGB constant, uint8 dtype preserved; F2 tone rows screen<=tlo unchanged, bottom gray gain `(1-tmax)` exact,
+      hot-pixel red-excess trim verified on POST-GAIN lum/heat (caught author mistake: source computes `lum`/`heat` AFTER `lin *= gain`,
+      pre-gain `lum=0.392` dropped to `0.329 < 0.35` so initial hot vector never entered `m` — fixed with post-gain verified vector
+      `heat>0.28, lum>0.35` and exact `corr` formula; R reduced, B lifted, G pure-gain exact); dark_from_occ independent ndimage
+      pipeline <1e-4 on 3 parameter sets, zero occ->0, uniform occ constant, wide/down monotonicity at cap=1.
+      DEAD-LINE CATCH BY MUTANT CONTROL: initial `mut_tail` no-opped `out[ex + 1:H, x] = 0` in `f1_tail` and FAILED to flip F1_TAIL
+      (`mut_tail` printed `F1_TAIL=True`) — proved that line is REDUNDANT dead code in `f1_tail` because the very next loop
+      `r_all = np.arange(max(ex+1,0), H+pad)` unconditionally overwrites every row `ex+1..H-1`! Historical `floor_fix.py` NOT edited
+      (provenance builder, docstring forbids re-running on shipped bytes); replaced mutant with real threshold law `vis = a > 0.02`
+      -> `a > 0.5` on soft-alpha fringe columns (alpha 40/255 = 0.157) which now flips ONLY F1_TAIL cleanly. Author twice rc=0
+      byte-identical (`FFX_IDENTICAL`). Verifier `/tmp/verify_ffx.py` pos+neg self-tested. Briefs ls-verified before dispatch.
+
+- S-55 + Z-57 BOTH returned PASS and root-verified on disk (`verify_bsl.py`/`verify_ffx.py` -> MISSING=[], VERIFY_OK;
+  target shas unchanged, porcelain 95, ledger acked). Next pair authored & author-tested (neither in check_all.py):
+  (a) S-56 `tmp/overnight/glb_matrix_law.py` (sha `9d136fa9033c4bff74f1037e0d7b184513c40c187f57d5a4c13e3683280f3d22`) — `tools/webgl/pilot/glb_bbox_parity.py` in-memory exec:
+      5 groups x 6 cases: JSON_CHUNK (GLB `<II` fourcc chunks incl non-4-aligned preceding ln=7 step `8+ln`, space-padded UTF-8
+      unicode payload, no-JSON `None`, <8-byte `None`); MAT_OF (identity, matrix-list copy non-aliasing, 90-deg Z quaternion
+      `(1,0,0)->(0,1,0)`, 25 random TRS vs independent numpy `T@R@diag(S)` col-major `<1e-12`); MUL_MAT (20 random 4x4 vs numpy
+      `@` `<1e-11`, identity both sides, non-commutativity witnessed); WORLD_MATS (9-node multi-root forest + deep chains,
+      numpy parent-chain reference `<1e-10` and point transform via apply, node-order permutation invariance — group check
+      injects test-local independent `mat_of`/`mul` bindings inside `ns` with try/finally restore PLUS fresh `ns` per group so
+      `mat_of`/`mul` mutants do NOT bleed into WORLD_MATS — author-test caught cross-group bleed before isolating); APPLY
+      (w=True point vs w=False vector translation law exact, 25 random affine matrices `<1e-12`, inputs unmodified).
+      Mutants (fourcc typo, row-scale vs column-scale, wrong first factor index, reversed mul order, unconditional translation)
+      each flip ONLY own group after isolation; author twice rc=0 byte-identical (`GLB_IDENTICAL`). Verifier `/tmp/verify_glb.py` pos+neg OK.
+  (b) Z-58 `tmp/overnight/posture_bars_law.py` (sha `6400bde52dbd349847ab2b052e71a4c8877707ed1f40500ff90e3503a29af7db`) — AST-extracts `bank_grade`, `area_grade`, `_overlap`,
+      `assert_clean` + `ast.literal_eval` constants from `posture_bars.py` (never executes font/PIL Try, never calls file-writing
+      `area_loss`). 3 groups x 4 cases: BANK_GRADE (full returned dict equality vs mirror — fore/dh/dtop/dth/channel priority
+      `h`>`top`>`theta`, `same_sign` suppression via `roll_of` (`c.get("roll", c["tilt"])` fallback tested explicitly with `roll`
+      omitted — author run caught my g1..g4 fixtures lacking `roll` defaulting to positive tilts > SAME_SIGN=1.0 -> same_sign=True!),
+      small `<SAME_SIGN` positive pair `0.5,0.8` NOT flagged same, foreshortening `min(fore)` boundary 7 vs 8, custom `tilt_of`/
+      `roll_of` lambdas, non-vacuity flags all True); AREA_GRADE (full rows list equality vs mirror across 17 scenarios — bank
+      branch uses `rref` vs yawref NOT `rlev` verified on `rlev=0.8, rref=1.0` (author run caught area_mods multiplier misuse
+      passing 8000.0 into `base_area*mult` — fixed to `0.8` multipliers), yaw-ref `YAWREF_AREA` vs `PITCH_AREA` distinction
+      `0.92` passes yaw-ref but fails pitch, exact 0.98/1.02 & 0.89/1.03 boundaries, `lo` unrounded vs `band` rounded, `old_pass`
+      independent of `new_pass`); OVERLAP_ASSERT (`_overlap` half-open touching edges zero-area False vs 1px True vs symmetry,
+      `assert_clean` exact 8-px margin boundaries pass vs 4 off-canvas cases raise SystemExit `text off-canvas` — mutant `t[0]<8`
+      -> `t[0]<0` isolated on first margin item far from fish — plus all 3 overlap category messages and touching non-overlap pass).
+      Author twice rc=0 byte-identical (`PBL_IDENTICAL`). Verifier `/tmp/verify_pbl.py` pos+neg OK. Briefs ls-verified before dispatch.
+
+- S-56 + Z-58 BOTH returned PASS and root-verified on disk (`verify_glb.py`/`verify_pbl.py` -> MISSING=[], VERIFY_OK;
+  target shas unchanged, porcelain 95, ledger acked). Next pair authored & author-tested with independent refs:
+  (a) S-57 `tmp/overnight/manifest_emit_law.py` (sha `69e22d1453c20ded80f98ed5b0e60e79f6cc40948753e9b97cbaa12b86ab064b`) — unit laws for `manifest_emit.py` pure generator functions
+      that `manifest_check.py` (`check_all` manifest stage) enforces on disk (`ME.emit_text` / `dims_regions` / `behavior_entry`
+      patterns). AST-extracted pure functions + markers ONLY (never reads fish_manifest.json or PNGs; `behavior_facts(man)`
+      always passed explicit non-empty `man` dict so `man or json.load(open(MANIFEST))` never reads file). 5 groups x 6 cases
+      with fresh ns per group + reference helper injection (`behavior_entry` injects ref `fmt_val`/`fmt_list`, `update_catalog`
+      injects ref `behavior_facts`/`behavior_entry` — zero cross-group bleed): FMT_LITERAL (bool-before-int `true`/`false`,
+      integral floats `.0` dropped, `%g` non-integers; mutant drops bool branch so `True` -> `'True'` caught); SPLICE (first-only
+      region replace with prefix/suffix identity, missing marker or missing trailing newline after GEN_END -> `SystemExit`
+      `has no GENERATED marker` — mutant `if not m:`->`if False:` raises AttributeError instead of SystemExit caught by
+      exception-type check; custom `pat` honored); BEHAVIOR_FACTS (`isinstance(row, dict)` short-circuit guard on non-dict rows,
+      membership `'behavior' in row` includes `'behavior': {}` so `row.get('behavior')` mutant caught, only `man['fish']`
+      scanned); BEHAVIOR_ENTRY (full block string vs mirror, required keys group/speed/weight SystemExit per key, default
+      name underscores->spaces, `terr: 0`/`0.0` included via presence `'terr' in b` vs `b.get('terr')` mutant caught, night/bottom
+      truthiness, non-ASCII `.encode('ascii')` raises UnicodeEncodeError; line is partial open-brace `{ ... weight...,` without
+      closing brace per real `source/fish_catalog.brs:115-118` layout); UPDATE_CATALOG (sorted-stem order independence, existing
+      `pat` region vs hand `pat_open` replacement — literal `, file: "` on ONE physical line required after stem quote so newline
+      between `name` and `file` NOT matched (tested as negative boundary), 2-line catalog entry line-1 replaced + line-2
+      `size...},` continuation preserved verbatim, idempotence, missing entry SystemExit, unmanaged species untouched).
+      Author twice rc=0 byte-identical (`MEL_IDENTICAL`). Verifier `/tmp/verify_mel.py` pos+neg OK.
+  (b) Z-59 `tmp/overnight/topology_mesh_law.py` (sha `7566fb49465243adf2a821c822f2955930a6b51efe8afb72c61f5963857eee05`) — `fish_topology_probe.py` (live `fish_gate` topology module;
+      `probe()` calls first 3 directly). AST-extracted pure functions + COMP_DT, zero file I/O: TRUNK_FILTER (`axis=1` Y-height
+      `h <= percentile(h, drop_pct)` vs pure-Python linear-interp percentile at fractional rank, `keep[idx].all` vs `any` mutant
+      caught, subset/order & 0/50/100 monotonic laws); BOUNDARY_SHARE (pure-Python Counter reference exact tuple — single tri
+      (3,3), quad (4,5) winding-invariant, closed tetra (0,6), closed octa (0,12), dup tris (0,3), sparse large indices, 80-tri
+      soup — `counts>=1` mutant caught); ODD_PARITY (pure-Python Moller-Trumbore without bbox pre-cull — closed box exact
+      `(1.0, 0.0)` on axes 0/1/2 grids 12/16, strictly-convex tetra `<1e-12` ref match on all 12 combos with NO clearance filter,
+      open pyramid `<1e-12` ref match on all 12 combos with `odd_share > 0` and axis-2 `>0.5`; inverted parity `%2==0` mutant
+      caught); ACCESSOR (pure GLB binary reader vs `struct.unpack_from` reference across all 6 componentTypes, SCALAR..VEC4
+      shapes `(n,nc)` float64, packed vs `byteStride` strided structured branch, bv+a offsets & defaults, integer `normalized`
+      scaling by `np.iinfo(dt).max` vs float32 never scaled — `span=1.0` mutant caught). Author twice rc=0 byte-identical
+      (`TML_IDENTICAL`). Verifier `/tmp/verify_tml.py` pos+neg OK. Briefs ls-verified before dispatch.
+
+- S-57 + Z-59 BOTH returned PASS and root-verified on disk (`verify_mel.py`/`verify_tml.py` -> MISSING=[], VERIFY_OK;
+  target shas unchanged, porcelain 95, ledger acked). Next pair authored & author-tested first-try clean (both
+  rc=0 twice byte-identical, BIL_IDENTICAL and SPL_IDENTICAL, zero file I/O):
+  (a) S-58 `tmp/overnight/boulder_intake_law.py` (sha `88433067aaeb11b31dcc11805ff5dc9627965076a79a1a844946d7740f8e958c`) — `boulder_intake.py` (not in check_all) AST-extracted
+      `front_profile` and `verdict` + literal constants (`BIG_BODY_SHARE=0.8`, `BOUNDARY_FRAC_MAX=0.05`,
+      `SHARD_MIN_PARTS=5`, `SHARD_MASS_FRAC=0.5`, `SLAB_PLAN_HEIGHT_MAX=2.5` via literal_eval). FRONT_PROFILE: row-sum
+      `axis=1` profile (non-square 50x5 mask so axis=0 column-sum mutant changes length & values -> caught), leading/trailing
+      zero rows trimmed before integer-floor bin partition `[i*L//bins:(i+1)*L//bins]`, internal zero row kept, bins
+      1/2/4/12/18/36 exact vs Python mean reference `<1e-12` max-normalized, all-zero -> None AND all-negative-sums -> None
+      branch (`prof.max() <= 0`), default bins=16. VERDICT: in-place mutation returning None verified; full dict & exact
+      reason list strings/order compared against independent mirror over 28 scenarios — empty, bodies!=1 `elif` suppresses
+      dominant-share reason even at share 0.1, dominant share `B` vs `B-0.001` (`<` strict), boundary frac None/`==BM`/`>BM`
+      (`>` strict), `components>3 AND bodies>1` both required (`(4,1)`/`(3,2)` excluded, `(4,2)` included), shard cloud
+      `(nodes>=5 OR comps_sig>=5) AND mass>=0.5` 4 truth combos & exact boundaries, slab `ph` None/`==2.5`/`>2.5` with
+      `plan_height_ratio_best` `<=2.5` re-orientable note law (`None` best, `==SL` note yes, `>SL` note no), normal-map flag,
+      stale `verdict`/`reject_reasons` keys overwritten, all-rules-at-once exact reason order. 2 mutants isolated.
+  (b) Z-60 `tmp/overnight/set01_picker_law.py` (sha `6e980fd6ca899d7432d4e63924cab1d6ebdd929f8c97b994747c73b6c7a829eb`) — `set01_picker_census.py` AST-extracted `_tag_label`,
+      `classify`, `verdict` + `SELECTION_KEYS` (ZERO network/device calls!). CLASSIFY: exact XML dict vs independent mirror
+      on 6 XML samples (paired screensaver names vs all open-tag attrs incl self-closing tag in attrs not names, whitespace-
+      only `<screensaver>   </screensaver>` dropped by `if s.strip()` — filter-drop mutant caught!, single-quoted `id='dev'`
+      NOT setting `lists_dev_channel` exact `'id="dev"'` check, `SELECTION_KEYS` tuple-order selection list, `_tag_label`
+      `<a>b<`->`a=b` & len!=2 fallback). VERDICT: anti-blank-table law (`live=0` ALWAYS raises `SystemExit` with
+      `'SET-01: no endpoint answered'` and `'blank table is not evidence'` — `if False:` guard-drop mutant caught!);
+      `(str, bool)` tuple exact mirror across 6 row/cont combos — `ok=True` filter on `naming`/`sel` so failed rows with
+      `names_running`/`selection_keys` excluded, `SELECTED ... among` lists only `ok=True` endpoints, queryable branch
+      prints `update tools/verify_deploy.py (a gate word)` & returns True, `cont` None/`{}` falsy omit console line vs
+      `readings=0` console fallback line vs `readings>0` full stats line. Briefs ls-verified before dispatch.
+
+- S-58 + Z-60 BOTH returned PASS and root-verified on disk (`verify_bil.py`/`verify_spl.py` -> MISSING=[], VERIFY_OK;
+  target shas unchanged, porcelain 95, ledger acked). Next pair authored & author-tested (both rc=0 twice byte-identical):
+  (a) S-59 `tmp/overnight/topology_glb_prims_law.py` (sha `8215f06fc24bbe31179fea2bac5da0878b65e3aa1699b97af46e8b0341b442f0`) — `fish_topology_probe.py` `parse_glb` and `first_prims`
+      (BOTH called directly by `probe()` — live fish_gate topology path; disjoint from Z-59's 4 functions; `accessor` included
+      UNMUTATED as helper for first_prims). PARSE_GLB: `open` intercepted in `ns` by `fake_open` returning `io.BytesIO` (ZERO
+      real file reads/writes; asserts `mode == 'rb'` and exact single call path); JSON-first, BIN-first order invariance, TWO
+      BIN chunks last-overwrite law + unknown non-4-aligned chunk skipped with exact `8+clen` stepping, missing BIN ->
+      `(j, None)`, missing JSON -> `(None, raw_bin)`, 12-byte header only -> `(None, None)`, bad magic (5 variants incl <4 bytes)
+      raises `ValueError` with exact message `'not a glb'`; BIN fourcc typo mutant caught. FIRST_PRIMS: multi-mesh ordered
+      list of `(pos, idx, col, mat)` — primitive WITHOUT `POSITION` skipped, indexed primitive uses explicit uint16 buffer
+      reshaped (-1,3) int64 (permuted indices `[[2,0,1],[11,9,10]]` so `if False:` sequential-arange mutant caught),
+      non-indexed uses `arange` + `col=None` + `mat=None`, `COLOR_0` float32-quantized match (author-test caught 1.2e-8 float32
+      packing difference vs uncast float64 expected — cast expected via `.astype(np.float32).astype(np.float64)`), explicit
+      `material: 0` preserved as `0` not `None`, empty/missing meshes `[]`. Author twice rc=0 `TGP_IDENTICAL`.
+  (b) Z-61 `tmp/overnight/tang_spec_law.py` (sha `81cb9f9b914a71b8ee44b7b78d2659cf31e69a4bf6c41ce63d04e62437254b67`) — `tang_spec_table.py` (imported by live head-loft `tang_loft_head.py`,
+      not in check_all) AST-extracts ONLY `x_from_snout`, `sil_bins`, `snout_bands` (never imports bpy / calls `specimen_data`
+      or `anatomy` -> 3 groups zero cross-call bleed!). X_FROM_SNOUT: axis selection L/D/W + `diag` fields, end-height nose
+      law `hA > hB` flip (both orientations constructed with tall spread 4.0 at one end vs 1.0 at other), pure-Python
+      `band` ptp & linear percentile `dorsi_up` reference `<1e-12` on `x, y, lat, ext`, `lat` zero-extent division guard
+      (`ext[W]==0` -> all-zero lat finite); nose `flip` operand-swap mutant caught. SIL_BINS: `[edges[i], edges[i+1])` half-open
+      bins with exact `x==1.0` EXCLUDED from last bin (planted x=1.0 y=99 decoy points prove exclusion!), sparse `< 3`
+      boundary tested with bins of EXACTLY 0, 2, 3 points (`<3` -> `<4` mutant turns 3-point bin to None -> caught!),
+      p99.5/p0.5/p100 reference rounded 5. SNOUT_BANDS: 5 half-open `[i/20, (i+1)/20)` slices `ptp(y)` rounded 3 with
+      exact boundary points `x=0.05` (belongs band 1 not 0) and `x=0.25` (belongs NO band) — `<` -> `<=` inclusive-upper
+      mutant caught! (Author typo `snout_bands(xa2)` missing `ya` caught on first author run and fixed.)
+      Author twice rc=0 byte-identical (`TSL_IDENTICAL`). Verifiers `/tmp/verify_tgp.py` and `/tmp/verify_tsl.py` pos+neg OK.
+      Briefs ls-verified on disk before dispatch.
+
+- Sustained 4-lane differential fuzz Wave 1 ALL GREEN (2026-12-23 ~09:28, responds to human activity check):
+  4 concurrent subagent lanes (2 on strixite `worker`: FA/FB; 2 on z13 `general` TEXT-ONLY: FC/FD) ran `diff_fuzz_sweep.py`
+  simultaneously for ~140–157 s each: A `3127002` checks fails=0 wall=157.00s (child; author 153.09s); B `451201` fails=0
+  wall=149.29s; C `1502401` fails=0 wall=140.69s; D `1000000` fails=0 wall=149.85s -> total **6080604** randomized differential
+  checks with 0 failures (`sum` computed in Python). Root re-ran standalone verifiers `/tmp/verify_fuzz_{A,B,C,D}.py` on all 4
+  child logs on disk: all MISSING=[], VERIFY_OK, RC=0, module shas unchanged, porcelain 95; ledger acked all 4. All 4 briefs
+  were detached `setsid nohup` + <=90s polls (2 polls each) — zero child harness 120s SIGTERM issues.
+  Root-cause fix for human "I don't see subagent activity": earlier waves were 16–22 s micro-sessions separated by 3–5 min root
+  script-authoring gaps (~9% slot duty cycle). Now running sustained multi-minute waves pre-queued ahead of dispatch (Wave-2
+  and Wave-3 briefs BOTH already written and ls-verified on disk with fresh disjoint `--seed-base` streams, new `/tmp/fuzz_wN_L.*`
+  outputs, `--seed-base` CLI smoke-author-tested at scale 0.2 across all 8 seed/lane pairs -> rc=0 fails=0). Backfilling all 4
+  slots immediately with Wave 2.
+- josh-desktop (`<DESKTOP_HOST>`) key & liveness findings for human (2026-12-23 ~09:18):
+  Found `GIZ_API_KEY=<REDACTED>` in `~/.config/opencode/usage-meters.fleet.keys` (exported into `~/.config/opencode/keys.env` 2026-12-24)
+  and in `~/.config/opencode/opencode.json` `provider["josh-desktop"].options.apiKey`. Live probes: host `.221` PINGS (0% loss,
+  0.25 ms) and TCP :22 SSH OPEN, but TCP :8081 CLOSED/unreachable and `GET :8081/v1/models` times out after 6s both unauth'd
+  and with Bearer key -> server not serving, NOT a key problem. BatchMode SSH from .49 denied (publickey,password,keyboard-
+  interactive) — no keyless SSH from .49. Also `opencode.json` model entry currently caps `limit.context` at 8192 ("HTTP
+  one-shot only, no agent loop") and no subagent archetype points to `josh-desktop`.
+
+## 2026-12-24 — Gap sweep, security hygiene, V-77..V-81 signed & executed, CI upgrade (Antigravity)
+
+- **Security & hygiene:** moved `GIZ_API_KEY` into `~/.config/opencode/keys.env` (sourced from `~/.bashrc` + `~/.profile`), redacted the leaked key and home-LAN IPs from this journal, and hardened `tools/repo_hygiene.py` (`giz-api-key` + `api-key-literal` patterns + negative control). Cleaned `tools/webgl/pilot/film_turn2_candidate.py` CRLF/BOM doubling to a minimal 2-line `strip_live_reload` diff.
+- **Branding & RAM/CI gaps:** updated `components/SettingsScene.xml` and `source/settings.brs` titles/version strings to `Melly's Aquarium` (matching `origin/feat/v1.1-settings-title`); added 18-species `bank_*` decoded RAM accounting + bank overflow negative control to `tools/webgl/pilot/ram_budget_audit.py` (`2.02 MiB` / `2,073 KiB`; top-7 `15.95 MiB`, 60.1% headroom); added `check_all.py --ci` (96 clean-clone-safe QUICK stages) to `.github/workflows/ci.yml`; fixed `tools/record_verdict.py` to accept single-quoted open VERIFY dicts.
+- **Human verdicts V-77..V-81 signed & executed (0 open sign-offs on `/verify.html`):**
+  - `V-77 = B`: `bankPose` entry `28° -> 40°` (`source/fish_behavior.brs` + `tools/sim/fish_motion_laws.py` FM09 boundary probes).
+  - `V-78 = A`: keep 3D scan at near fan `[3, 26]`; `REEF-09` closed.
+  - `V-79 = B`: `lightFactor(ctx.lightBucket)` dusk/night dimming applied to `turn2ArtFor`, `bankArtFor`, and `turnArtFor` in `source/main.brs` with exact KiB refund on light-bucket transitions.
+  - `V-80 = B`: hue-preserving swim-brightness-matched bank sheets promoted across all 18 catalog banked species (`36` PNGs, max swim gap `39.39 -> 0.48`, cell-to-cell `58.20 -> 0.62`, `CREDITS.md` logged).
+  - `V-81 = B`: 5 right-facing starter bank sheets bundled in `tools/package.py` `--store` (`3,618,781 B`, `274.6 KiB` headroom >= `200 KiB` floor, 60 entries) and starter pricing fixed to `_r` only.
+- **Docs & cleanup:** synced `README.md`, `AGENTS.md`, `BOARD.md`, `CURRENT-STATE.md`, `APPROVALS.md`, and `docs/stories/README.md`; authorized commit+push, stale remote `cursor/*` / `dependabot/*` branch prune, and post-verdict `tools/webgl/shots/` cleanup.

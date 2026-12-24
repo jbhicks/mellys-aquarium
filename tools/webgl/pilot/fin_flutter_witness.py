@@ -30,6 +30,10 @@ import signal
 import socket
 import subprocess
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import time
 import tempfile
 import urllib.request
@@ -38,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 TMP = os.path.join(tempfile.gettempdir(), 'fin-witness')
 SHOTS = os.path.join(REPO, 'tools', 'webgl', 'shots', 'FISHART02')
-VENV_PY = '/home/josh/.venvs/aquarium/bin/python'
+VENV_PY = '/home/josh/mellys-aquarium/.venv/bin/python'
 _local_t04 = os.path.join(REPO, 'tools', 'fish-3d', 'build', 'gltf', 'achilles_tang_t04.glb')
 T04_GLB = _local_t04 if os.path.exists(_local_t04) else '/tmp/opencode/achilles-t04/achilles_tang_t04.glb'
 PHASES = [0.0, 0.25, 0.50, 0.75]
@@ -228,11 +232,8 @@ def capture():
                             '--enable-unsafe-swiftshader'])
         metas = {}
         with sync_playwright() as p:
-            try:
-                b = p.chromium.launch(**launch)
-            except Exception:
-                launch['channel'] = 'chrome'
-                b = p.chromium.launch(**launch)
+            launch['executable_path'] = '/usr/bin/chromium'
+            b = p.chromium.launch(**launch)
             try:
                 for label, bake in PREF.items():
                     d = os.path.join(TMP, label)
@@ -252,6 +253,7 @@ def capture():
                     url = ('http://127.0.0.1:%d/tools/webgl/index.html?bake=%s&frames=1'
                            % (port, bake))
                     t0 = time.time()
+                    strip_live_reload(pg, url)
                     pg.goto(url, wait_until='load', timeout=120_000)
                     deadline = time.time() + 240.0
                     while time.time() < deadline:

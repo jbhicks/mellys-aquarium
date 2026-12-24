@@ -23,10 +23,12 @@ The revndk arc stays closed (clean-room only).
   integration branch is merged and retired; slots work in `live/<slot>`
   worktrees and push rebased, witness-green tips onto `main` — §7 of
   `coord/README.md`).
-- Module state: `water.js` (light rig, backdrop, sand, caustics) and
-  `coral.js` (coral kit, bommies, scan-material helpers) are extracted modules;
-  `main.js` remains the monolith being carved (reef loading, particles, fish
-  shader + behavior) — check `coord/BOARD.md` before touching any of them.
+- Module state: `water.js` (light rig, backdrop, sand, caustics), `coral.js`
+  (coral kit, bommies, scan-material helpers), `reef.js` (reef/fan scan loading),
+  `particles.js` (bubbles, marine snow), `fish-shader.js` (spine wave + C-bend
+  GLSL), and `fish.js` (catalog, fleet spawning, steering/schooling) are all
+  extracted modules; `main.js` (~406 lines) is the scene/render/probe
+  orchestrator — check `coord/BOARD.md` before touching any of them.
 - Served by `tools/webgl/serve.py <port>` from **your own tree** (needs repo
   root: GLBs under `tools/fish-3d/build/`, art under `images/scenery/`). Port
   map: A:8091 B:8101 C:8102 — never the serve.py default 8081, which is taken

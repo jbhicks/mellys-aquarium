@@ -1,0 +1,12 @@
+# REEF-09 near sea fan [3, 26] scale-matched cutout trial — zero tracked studio edits (route interception only)
+SCAN_WORLD_HEIGHT_U = 1.82 | card_world_height_at_0p7_u = 0.051
+HEIGHT_MATCH_MULTIPLIER_K = 35.66
+BASELINE_SCAN_SIL_PX_poster_front_threeq_graze = 3140, 20580, 13995, 23393
+BASELINE_POSTER_BOX_WXH_PX = 93 x 145
+CANDIDATE_CARD_TRIS = 8 | scan_tris = 71998
+COUNTER_BOOT = 2 | counter_close = 2 (unchanged = zero mid-run reloads)
+# Coverage ratio = candidate silhouette px / scan silhouette px at same view (1.0 = equal area):
+KM_0.9 scale_mult_of_0p7 = 32.09 | cov_poster = 2.271 | cov_front = 2.16 | cov_threeq = 1.305 | cov_graze = 2.067
+KM_1.0 scale_mult_of_0p7 = 35.66 | cov_poster = 2.875 | cov_front = 3.271 | cov_threeq = 1.717 | cov_graze = 2.469
+KM_1.1 scale_mult_of_0p7 = 39.22 | cov_poster = 3.552 | cov_front = 4.291 | cov_threeq = 2.176 | cov_graze = 2.873
+KM_1.2 scale_mult_of_0p7 = 42.79 | cov_poster = 4.27 | cov_front = 5.359 | cov_threeq = 2.646 | cov_graze = 3.28

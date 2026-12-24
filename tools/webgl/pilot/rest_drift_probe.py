@@ -29,6 +29,10 @@ import json
 import os
 import shutil
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 try:
     from playwright.sync_api import sync_playwright
@@ -281,6 +285,7 @@ def main():
         pg.on("console", lambda m: events.append("console (%s): %s" % (m.type, m.text[:180]))
               if m.type in ("error", "warning") else None)
         try:
+            strip_live_reload(pg, a.url)  # strip bus-reload script
             pg.goto(a.url, wait_until="load", timeout=120000)
             pg.wait_for_function("() => window.__fleet && window.__fleet.length > 0", timeout=180000)
             last, hold, waited = -1, 0, 0

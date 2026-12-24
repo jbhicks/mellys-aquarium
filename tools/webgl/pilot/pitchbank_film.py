@@ -29,6 +29,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import browser_args  # shared SwiftShader default / opt-in --gpu Chromium flags
 import posture_bars as PB  # canonical law: area_grade / bank_grade / PAIRS
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 # rungs per S2: pitch sign = runtime law (climb = negative rotation.x); bank carries partial yaw
 POSES = [
@@ -141,6 +145,7 @@ def film_species_on_browser(browser, bid, amp, port=8091, shot_port=8082, driver
     pg.on('console', lambda m: errs.append(m.text[:90]) if 'Shader Error' in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
     try:
+        strip_live_reload(pg, f'http://127.0.0.1:{port}/tools/webgl/')
         pg.goto(f'http://127.0.0.1:{port}/tools/webgl/?bake={bid}&frames=1&v=pb-1120',
                 wait_until='load', timeout=120000)
         t0 = time.time()

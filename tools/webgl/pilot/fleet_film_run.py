@@ -22,6 +22,10 @@ import json
 import os
 import subprocess
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 import tempfile
 import time
 import hashlib
@@ -145,6 +149,7 @@ def main():
             pg.on("console", lambda m: errs.append(m.text[:90]) if "Shader Error" in m.text else None)
             row = {'id': bid, 'stem': stem, 'amp': fishcore_amp(stem)}
             try:
+                strip_live_reload(pg, url)
                 pg.goto(f"{url}?bake={bid}&frames=1&v=fleet-1118", wait_until="load", timeout=120000)
                 t0 = time.time()
                 while time.time() - t0 < 240:

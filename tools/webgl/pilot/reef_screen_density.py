@@ -27,6 +27,10 @@ import argparse
 import json
 import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -224,6 +228,7 @@ def main():
             except Exception:
                 b = pw.chromium.launch(headless=True, args=launch_args)
             pg = b.new_page(viewport={"width": w, "height": h})
+            strip_live_reload(pg, a.url)
             pg.goto(a.url, wait_until="load", timeout=120000)
             pg.wait_for_function("window.__scene && window.__fleet && window.__fleet.length > 0", timeout=180000)
             pg.wait_for_timeout(10000)

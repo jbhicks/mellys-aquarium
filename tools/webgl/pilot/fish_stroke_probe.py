@@ -15,6 +15,12 @@ with composer.render stubbed, sampling uAmp/uPhase/speed per tick for ~70 s.
 import json
 import math
 from playwright.sync_api import sync_playwright
+import sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from browser_args import strip_live_reload  # noqa: E402
 
 URL = 'http://127.0.0.1:8092/tools/webgl/index.html'
 args = ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle",
@@ -68,6 +74,7 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={'width': 640, 'height': 360})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
+    strip_live_reload(pg, URL)
     pg.goto(URL)
     pg.wait_for_function("window.__fleet && window.__fleet.length > 5", timeout=120000)
     pg.wait_for_timeout(3000)

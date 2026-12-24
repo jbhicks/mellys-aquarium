@@ -3,6 +3,19 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-24 (Wave 2+3 + V-77..V-81 signed & executed; 0 open sign-offs)
+
+- **Open sign-offs: 0 (`V-01`..`V-81` all signed and cleared on `/verify.html`).** TV `.158` still runs `v0.25.48` (2026-12-09) pending the bundle deploy word (`APPROVALS` row 102).
+- **Executed 2026-12-24 human verdicts (`V-77`..`V-81`):**
+  - `V-77 = B`: `bankPose` entry raised `28° -> 40°` in `source/fish_behavior.brs` + `tools/sim/fish_motion_laws.py` FM09 boundary checks (`40.4°` engage / `39.47°` reject).
+  - `V-78 = A`: `REEF-09` near fan `[3, 26]` kept as 3D scan (`reef.js` unchanged); `REEF-09` closed.
+  - `V-79 = B`: `turn2ArtFor`, `bankArtFor`, and `turnArtFor` in `source/main.brs` now apply `lightFactor(ctx.lightBucket)` + `coolDim` dusk/night dimming with exact KiB refund on light-bucket transitions.
+  - `V-80 = B`: hue-preserving swim-brightness-matched bank sheets promoted across all **18 `fishCatalog` species** (`36` `images/fish/bank_*_{r,l}.png`, max swim luma gap `39.39 -> 0.48`, cell-to-cell `58.20 -> 0.62`, max p95 hue shift `4.286° <= 8.0°`, `CREDITS.md` logged, `bank-art` PASS).
+  - `V-81 = B`: `tools/package.py` Store allowlist now bundles the 5 right-facing starter bank sheets (`bank_<stem>_r.png`) and prices `_r` bank files only (`3,618,781 B` / `3.62 MB`, headroom `281,219 B` / `274.6 KiB >= 200 KiB` floor, 60 entries, `selftest-store` PASS).
+- **Hygiene, CI, RAM & branding (2026-12-24):** moved `GIZ_API_KEY` into `~/.config/opencode/keys.env` and redacted the key + home-LAN IPs from `coord/opencode.md`; hardened `tools/repo_hygiene.py` to convict leaked API keys (`giz_sk_*` / `*_API_KEY=...`); cleaned `film_turn2_candidate.py` CRLF/BOM line endings; updated `components/SettingsScene.xml` and `source/settings.brs` to `Melly's Aquarium`; added bank sidecar accounting to `ram_budget_audit.py` (`2.02 MiB` / `2,073 KiB` across 18 species; top-7 `15.95 MiB`, 60.1% headroom); added `check_all.py --ci` (96 clean-checkout stages) to `.github/workflows/ci.yml`; fixed `record_verdict.py` to support single-quoted VERIFY entries; synced `README.md`, `AGENTS.md`, `BOARD.md`, and `docs/stories/README.md`.
+- **Probe reload hardening (2026-12-23):** `strip_live_reload` (`pilot/browser_args.py`) on all 38 `goto`-using pilot probes (census unstripped=0); `witness_pass.py` live `navs_session_storage=1`; live browser witnesses green.
+- **Next hardware step:** deploy the single post-lanes bundle (`APPROVALS` row 102) to `.158` on the deploy word and witness flame-angel `fanLift`, 18-species `40°` bank poses + night tint, `REEF-08` 32f plants, `RunScreenSaverSettings` click-through, `< 2.5 s` cold boot, `LIB-02` `S3b-dev`, and 24h RC soak.
+
 ## Status snapshot — tip correction (2026-12-08 evening)
 
 **Tip relative to the pre-dawn block below:** Open VERIFY on tip is **0** (V-72.. signed/cleared).
