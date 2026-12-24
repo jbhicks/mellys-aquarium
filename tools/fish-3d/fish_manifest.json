@@ -1046,6 +1046,14 @@
      "file": "images/fish/milletseed_butterfly_r.png",
      "sha256": "5f8019c4db98c9403a393c572e3d2810e9fc6a43720ec5552ed37a62f9ee045e"
     },
+    "turn2_l": {
+     "file": "images/fish/turn2_milletseed_butterfly_l.png",
+     "sha256": "1409afe706cd2fdbab837b7f936451ef4011c65cdb79a6ee5619bfeafd1f0528"
+    },
+    "turn2_r": {
+     "file": "images/fish/turn2_milletseed_butterfly_r.png",
+     "sha256": "004319953dd55a8ccf7671482f9c5bacf7951a7b07cd634ed0ccf56727fce1c8"
+    },
     "turn_l": {
      "file": "images/fish/turn_milletseed_butterfly_l.png",
      "sha256": "c6c3016a9d55f094b5b83d305fa33e709a6bba20df1df0230afe2ffc4e26383a"
@@ -1066,6 +1074,24 @@
       28.0,
       58.0,
       85.0
+     ]
+    },
+    "v2": {
+     "cell": [
+      105,
+      85
+     ],
+     "frames": 5,
+     "pivot_in_cell": [
+      52.142989142989144,
+      42.51027951027951
+     ],
+     "yaw_deg": [
+      0.0,
+      22.5,
+      45.0,
+      67.5,
+      90.0
      ]
     }
    }
@@ -1491,6 +1517,14 @@
      "file": "images/fish/pink_maomao_r.png",
      "sha256": "2ef1ab75b686f16299a53a57e355e8f86738794adee75859d821b645d5e72b98"
     },
+    "turn2_l": {
+     "file": "images/fish/turn2_pink_maomao_l.png",
+     "sha256": "849abd600459675bd52833ba662a3043e4d9da8f86a4213d0b957aff5ef52efc"
+    },
+    "turn2_r": {
+     "file": "images/fish/turn2_pink_maomao_r.png",
+     "sha256": "58901bd8c8f8f29a76f92f1635403c5e619059d25bc2a69f7f0fdb7b74978b84"
+    },
     "turn_l": {
      "file": "images/fish/turn_pink_maomao_l.png",
      "sha256": "d651de832da92a5efd6af2ec768e051eb996df698f3d23a2d5212b9afcba5441"
@@ -1511,6 +1545,24 @@
       28.0,
       58.0,
       85.0
+     ]
+    },
+    "v2": {
+     "cell": [
+      110,
+      48
+     ],
+     "frames": 5,
+     "pivot_in_cell": [
+      61.18454935622318,
+      21.836909871244636
+     ],
+     "yaw_deg": [
+      0.0,
+      22.5,
+      45.0,
+      67.5,
+      90.0
      ]
     }
    }
@@ -2184,7 +2236,7 @@
    }
   }
  },
- "generated": "2026-11-30T16:44:07+00:00",
+ "generated": "2026-12-24T18:23:21+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

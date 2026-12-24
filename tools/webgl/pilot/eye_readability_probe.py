@@ -119,7 +119,7 @@ HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
 # Keys are base species names: the fleet loop strips the trailing '_r' from the
 # sheet stem before lookup. Species not listed keep HEAD_ON_CELL = 4.
 ADJ_HEAD_ON = {'flame_angel': 3}         # c4 overshoots; face reads at c3
-NO_FACE = {'clown_wrasse', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
+NO_FACE = {'clown_wrasse', 'milletseed_butterfly', 'pink_maomao', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
 # VERIFY-54 C (signed 2026-12-04): these species are recorded NOT JUDGEABLE "with the reason
 # printed every run". A shared line was not that instruction: the three are not judgeable for
 # three different measured reasons, and a reader cannot act on a reason that is not theirs.
@@ -128,6 +128,12 @@ NO_FACE_REASON = {
     'clown_wrasse': 'no 3D model exists in this tree (0 *.glb match this species; 65 other '
                     'species have one, measured 2026-12-04), so no head-on frame can be filmed '
                     'at any cost - photo-route sheet only',
+    'milletseed_butterfly': 'no 3D model exists in this tree (direct-2D photo-route card only, '
+                            'yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be '
+                            'filmed - photo-route sheet only',
+    'pink_maomao': 'no 3D model exists in this tree (direct-2D photo-route card only, '
+                   'yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be '
+                   'filmed - photo-route sheet only',
     'pyramid_butterfly': 'no 3D model exists in this tree (0 *.glb match this species; 65 other '
                          'species have one, measured 2026-12-04), so no head-on frame can be '
                          'filmed at any cost - photo-route sheet only',

@@ -44,19 +44,18 @@ from frames_law import runtime_frames  # noqa: E402
 
 PROFILES = ("store-delta", "full-fish")
 
-# Measured store-delta pin (remeasured 2026-12-08 tip 23d1860): 17 non-starter
-# species × (_r + turn2_*_r) = 32 sheets. Hard-pin the *source* sheet bytes
-# (git blobs, no Pillow re-encode) so CDN budget / sheet growth reddens QUICK
-# on every host. The optimized shipping totals below are Linux-canonical only:
-# Pillow optimize=True is host-dependent (josh-desktop measured 2,778,997 B /
-# sha12 3abf663f4f80 on the same tip — not tip drift). Mismatch on the
-# optimize pin with a green source pin is ATTENTION, never a RED.
+# Measured store-delta pin (remeasured 2026-12-24 after 24/24 turn2 + 18-species bank parity):
+# 17 non-starter species × (_r + turn2_*_r + bank_*_r) = 47 sheets (17 swim + 17 turn2 + 13 bank).
+# Hard-pin the *source* sheet bytes (git blobs, no Pillow re-encode) so CDN budget / sheet growth
+# reddens QUICK on every host. The optimized shipping totals below are Linux-canonical only:
+# Pillow optimize=True is host-dependent; mismatch on the optimize pin with a green source pin
+# is ATTENTION, never a RED.
 STORE_DELTA_PIN_SPECIES = 17
-STORE_DELTA_PIN_FILES = 32
-STORE_DELTA_PIN_SOURCE_BYTES = 2_878_088  # raw store-delta sheet bytes
-STORE_DELTA_PIN_SOURCE_SHA12 = "6106a56080ad"  # sha12 of sorted (path, sha256(raw))
-STORE_DELTA_PIN_BYTES = 2_780_948  # Linux Pillow optimize=True; 2.65 MiB shipped
-STORE_DELTA_PIN_MANIFEST_SHA12 = "6e2fc04e5722"  # Linux optimized library.json
+STORE_DELTA_PIN_FILES = 47
+STORE_DELTA_PIN_SOURCE_BYTES = 3_188_457  # raw store-delta sheet bytes
+STORE_DELTA_PIN_SOURCE_SHA12 = "77a77a1106d9"  # sha12 of sorted (path, sha256(raw))
+STORE_DELTA_PIN_BYTES = 3_077_681  # Linux Pillow optimize=True; 2.94 MiB shipped
+STORE_DELTA_PIN_MANIFEST_SHA12 = "7ba408b997ce"  # Linux optimized library.json
 
 
 def _hashes_bytes(data):
@@ -85,11 +84,11 @@ def _sheet_included(stem, sheet_key, rel_file, profile):
     if profile == "full-fish":
         return True
     # store-delta: omit the 7 starter species already embedded in dist/aquarium-store.zip,
-    # and ship only _r.png + turn2_*_r.png because --store uses load-time mirroring.
+    # and ship _r.png + turn2_*_r.png + bank_*_r.png because --store uses load-time mirroring.
     if stem in package.STORE_STARTER_SPECIES:
         return False
     fname = os.path.basename(rel_file)
-    return fname in (f"{stem}_r.png", f"turn2_{stem}_r.png")
+    return fname in (f"{stem}_r.png", f"turn2_{stem}_r.png", f"bank_{stem}_r.png")
 
 
 def build_bundle_in_memory(profile="store-delta", optimize_png=True):

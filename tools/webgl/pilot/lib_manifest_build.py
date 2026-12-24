@@ -132,7 +132,16 @@ def build_lib_manifest():
             t2_bytes = t2_cell[0] * t2_frames * t2_cell[1] * 4 * 2
 
         active_turn_bytes = t2_bytes if t2_bytes > 0 else t1_bytes
-        total_species_active = swim_runtime_bytes + active_turn_bytes
+        bank_bytes = 0
+        bank_cell = [0, 0]
+        bank_r_rel = f"images/fish/bank_{stem}_r.png"
+        bank_l_rel = f"images/fish/bank_{stem}_l.png"
+        bank_r_abs = os.path.join(ROOT, bank_r_rel)
+        if os.path.exists(bank_r_abs):
+            bank_cell = [fw, fh]
+            bank_bytes = fw * 2 * fh * 4 * 2
+
+        total_species_active = swim_runtime_bytes + active_turn_bytes + bank_bytes
 
         # Tier assignment
         if total_species_active < TIER_LOW_MAX_BYTES:
@@ -166,6 +175,20 @@ def build_lib_manifest():
                 "adler32": fadler,
             }
 
+        for bsk, brel in (("bank_r", bank_r_rel), ("bank_l", bank_l_rel)):
+            babs = os.path.join(ROOT, brel)
+            if os.path.exists(babs) and bsk not in sheets:
+                fsize = os.path.getsize(babs)
+                fsha, fadler = file_hashes(babs)
+                total_disk_bytes += fsize
+                total_assets_count += 1
+                sheets[bsk] = {
+                    "file": brel,
+                    "disk_bytes": fsize,
+                    "sha256": fsha,
+                    "adler32": fadler,
+                }
+
         manifest["fish"][stem] = {
             "stem": stem,
             "tier": tier,
@@ -177,6 +200,8 @@ def build_lib_manifest():
             "turn1_bytes": t1_bytes,
             "turn2_cell": t2_cell,
             "turn2_bytes": t2_bytes,
+            "bank_cell": bank_cell,
+            "bank_bytes": bank_bytes,
             "active_turn_bytes": active_turn_bytes,
             "total_active_bytes": total_species_active,
             "sheets": sheets,

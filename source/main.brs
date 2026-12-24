@@ -1007,6 +1007,8 @@ end function
 function faceYawCapDeg(key as string) as dynamic
     if key = "flame_angel" then return 67.5
     if key = "clown_wrasse" then return 45.0
+    if key = "milletseed_butterfly" then return 45.0
+    if key = "pink_maomao" then return 45.0
     if key = "pyramid_butterfly" then return 45.0
     if key = "spotfin" then return 45.0
     return -1.0
