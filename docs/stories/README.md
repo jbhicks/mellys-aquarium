@@ -32,10 +32,11 @@ Evidence basis: `docs/CURRENT-STATE.md`, `docs/APPROVALS.md`, `docs/DECISION-LOG
 and `main` tip `c045f8d` + Wave 2+3 working tree (2026-12-23/24).
 
 **Device facts.** `3830R` **`.158`** is on-LAN, `developer-enabled=true`, and runs
-**`v0.25.49`** (deployed + **`VERIFY OK [PRODUCTION]`** 2026-12-24 from `1dd0787`; `v0.25.50`
-art polish + 24/24 symmetric `turn2` bundle staged next). `3820R2` **`.244`** was retired by
-human word 2026-12-05. `origin/cdn` serves all 47 store-delta sheets (`17` swim + `17` turn2 +
-`13` bank; `v0.25.50` `3,008,330 B`, `library.json` `sha12 = 166dc0c7b99a`, `HTTP/2 200`).
+**`v0.25.50`** (deployed + **`VERIFY OK [PRODUCTION]`** 2026-12-24 from `4141eab`,
+`14,264,917 B`, `md5 = ce696f9c66f3c8bc1fa65be9bf35a885`, `RUNNING via <screensaver> id=dev
+v0.25.50: Melly's Aquarium`; supersedes `v0.25.49`). `3820R2` **`.244`** was retired by
+human word 2026-12-05. `origin/cdn` (`1504807`) serves all 47 store-delta sheets (`17` swim +
+`17` turn2 + `13` bank, `3,008,330 B`, `library.json` `sha12 = 166dc0c7b99a`, `HTTP/2 200`).
 
 **Open human sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
 `V-77`..`V-82` were signed and executed 2026-12-24 (`40°` bank entry, `REEF-09` keep near
