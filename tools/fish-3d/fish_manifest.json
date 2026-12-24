@@ -1587,35 +1587,47 @@
     105,
     85
    ],
-   "class": "photo-cutout-2d",
+   "class": "2d-photo-route",
    "filmed_ids": {},
    "provenance": {
-    "state": "pre-emitter direct-2D bake; v1-parity law P owns byte certification"
+    "card": {
+     "file": "tools/fish-photo/cut/pyramid_butterfly.png",
+     "md5": "fa1fc205b6b71f1ad591942423de0db8"
+    },
+    "params": {
+     "fill_holes": true,
+     "fin_fill": false,
+     "frames": 12,
+     "grade": 1.0,
+     "lighting_3d": false
+    },
+    "state": "attested",
+    "tool": "tools/fish-photo/swim.py"
    },
    "sheets": {
     "l": {
      "file": "images/fish/pyramid_butterfly_l.png",
-     "sha256": "12ecc535ec839fad50db9a2c43560a255a63dc400ef0ab7a5dbc6ec1c8d40bcc"
+     "sha256": "3ec8c112196eecde13f9436e6e4c93292e2bc9a5dc04d953a48ac1502b4188d6"
     },
     "r": {
      "file": "images/fish/pyramid_butterfly_r.png",
-     "sha256": "6588af9938ea81dae49d47a9a239d66729322c3721a57bc06eaca8e40f39dd0f"
+     "sha256": "6136e9419b33c2fdbd5555b4518f3c5c1d54b1f94e7f5a5dc084add2e6c42e82"
     },
     "turn2_l": {
      "file": "images/fish/turn2_pyramid_butterfly_l.png",
-     "sha256": "2e5669fe2788252f9fe069d1e6464d9a6772bd3e16e51323881c51e7304da9a4"
+     "sha256": "8bb17a8e397e6c2f233957c53aa903ad16e9795ce247fbff4fc8bb00bd3bf832"
     },
     "turn2_r": {
      "file": "images/fish/turn2_pyramid_butterfly_r.png",
-     "sha256": "21aaec14ad420d2fff979f3b9109546c2b410819a2b70f5efd24b788f4779161"
+     "sha256": "250ee7f9cc0b21fc894eecfff699ca892e8447d00d96cfbdf24649df09ef8fac"
     },
     "turn_l": {
      "file": "images/fish/turn_pyramid_butterfly_l.png",
-     "sha256": "1932f134cea39c9d80f7de69c78f9613bef440f2d9f9b2bc27c4e0c0dbb1896d"
+     "sha256": "27efad9f7a44f7deef266a2978bfe40d5f3e31a320c342b954d522d55c80b8cc"
     },
     "turn_r": {
      "file": "images/fish/turn_pyramid_butterfly_r.png",
-     "sha256": "ee00c221e67632ec022d29c509afe3e01d82b01d131d445373a83649f877e889"
+     "sha256": "522a2495aa5d8e05ebf8dcc1907be5b3d6940a9deb0fdb61d0872497124b0183"
     }
    },
    "turn": {
@@ -1962,12 +1974,14 @@
    "provenance": {
     "card": {
      "file": "tools/fish-photo/cut/spotfin.png",
-     "md5": "53c0281d7ebb8b1992b8703ef58881b6"
+     "md5": "dc11dad897203f5394cd45971e18b231"
     },
     "params": {
      "fill_holes": true,
-     "frames": 24,
-     "grade": 1.0
+     "fin_fill": false,
+     "frames": 12,
+     "grade": 1.0,
+     "lighting_3d": false
     },
     "state": "attested",
     "tool": "tools/fish-photo/swim.py"
@@ -1975,27 +1989,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/spotfin_l.png",
-     "sha256": "453fcbfeac547888a1899698f973c43d0556a26e845a26561b93150d63181db7"
+     "sha256": "765629bc16299fd7587ccee38e55c4d4fb5a733fec98ca5f60119ad8a0b0c8ab"
     },
     "r": {
      "file": "images/fish/spotfin_r.png",
-     "sha256": "1b7cdecf64254f78c841cba24d439c25b26be1a45463a4a319d487e06d5146ae"
+     "sha256": "626928f1154f0ecb3c193a7c4c30b36b4f44a4586c3d3f5c00a5e221ddb85960"
     },
     "turn2_l": {
      "file": "images/fish/turn2_spotfin_l.png",
-     "sha256": "4bbb18436c058ba5ee4a3d62db1f5bac001cd920503ef4bd6887f819e092f4ba"
+     "sha256": "2922eeaf471bf25e87d2174eb0121fe608a9758011bf5983c1b61d2f6ddb5abd"
     },
     "turn2_r": {
      "file": "images/fish/turn2_spotfin_r.png",
-     "sha256": "347321fe2aa0ba368a10c3d33eeaa122019653404ccfbbcf48d951c08cb29b5e"
+     "sha256": "c8a2775c07c23504d93fc5a3d2d55b4700b5a3c3a9c7a5af2f6f4bb951ad1e69"
     },
     "turn_l": {
      "file": "images/fish/turn_spotfin_l.png",
-     "sha256": "8000f1b8f8b7aad74fd7d3ed58095287780cae61cda1d8b236ca3455aa00ab3b"
+     "sha256": "e1bda325aa266627b53090df8d4c3ef62b2898fa9a811884d32d069d53cc342d"
     },
     "turn_r": {
      "file": "images/fish/turn_spotfin_r.png",
-     "sha256": "d41d16cb6077ba4e501133ed818eb50378e5bdcc0f590616b4e7f160c8bf0cf9"
+     "sha256": "e947216bfd065a7d4bbc349a421b2bda787210d3c97bb9bb010ba9a385edb7b0"
     }
    },
    "studio": {
@@ -2236,7 +2250,7 @@
    }
   }
  },
- "generated": "2026-12-24T18:23:21+00:00",
+ "generated": "2026-12-24T20:21:23+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

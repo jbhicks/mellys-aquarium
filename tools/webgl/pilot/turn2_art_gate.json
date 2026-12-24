@@ -180,23 +180,23 @@
    "pose0_vs_swim0": {
     "wh": [
      96,
-     64
+     65
     ],
-    "area": 4286,
+    "area": 4359,
     "swim_wh": [
      96,
-     64
+     65
     ],
-    "swim_area": 4274
+    "swim_area": 4354
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    64,
-    64
+    65,
+    65
    ],
    "swim_cycle_height_px": [
     64,
-    65
+    66
    ],
    "pivot_in_cell": [
     46.03673373888629,
@@ -652,27 +652,27 @@
     105,
     85
    ],
-   "tone_ratio": 0.964,
+   "tone_ratio": 0.962,
    "pose0_vs_swim0": {
     "wh": [
      101,
-     66
+     61
     ],
-    "area": 4974,
+    "area": 4528,
     "swim_wh": [
      101,
-     66
+     61
     ],
-    "swim_area": 4972
+    "swim_area": 4528
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    66,
-    66
+    61,
+    61
    ],
    "swim_cycle_height_px": [
-    66,
-    69
+    61,
+    65
    ],
    "pivot_in_cell": [
     52.84513274336283,
@@ -745,6 +745,74 @@
    "pivot_in_cell": [
     69.5579573934837,
     22.967105263157894
+   ],
+   "scale": 1.0,
+   "fit_cap": 1.0
+  },
+  "milletseed_butterfly": {
+   "cell": [
+    105,
+    85
+   ],
+   "tone_ratio": 0.969,
+   "pose0_vs_swim0": {
+    "wh": [
+     101,
+     60
+    ],
+    "area": 4334,
+    "swim_wh": [
+     101,
+     60
+    ],
+    "swim_area": 4329
+   },
+   "pose0_swim0_height_ratio": 1.0,
+   "pose0_swim0_height_px": [
+    60,
+    60
+   ],
+   "swim_cycle_height_px": [
+    60,
+    64
+   ],
+   "pivot_in_cell": [
+    52.142989142989144,
+    42.51027951027951
+   ],
+   "scale": 1.0,
+   "fit_cap": 1.0
+  },
+  "pink_maomao": {
+   "cell": [
+    110,
+    48
+   ],
+   "tone_ratio": 0.961,
+   "pose0_vs_swim0": {
+    "wh": [
+     105,
+     39
+    ],
+    "area": 2564,
+    "swim_wh": [
+     105,
+     39
+    ],
+    "swim_area": 2563
+   },
+   "pose0_swim0_height_ratio": 1.0,
+   "pose0_swim0_height_px": [
+    39,
+    39
+   ],
+   "swim_cycle_height_px": [
+    38,
+    42
+   ],
+   "pivot_in_cell": [
+    61.18454935622318,
+    21.836909871244636
    ],
    "scale": 1.0,
    "fit_cap": 1.0

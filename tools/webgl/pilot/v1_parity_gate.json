@@ -3,8 +3,8 @@
   {
    "species": "achilles_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id T04achilles",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [
     "canyon 3.2% accepted: t04 tail-edge sliver exception (name-scoped, DECISION-LOG 2026-11-27)"
@@ -61,8 +61,8 @@
   {
    "species": "anthias",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id anthiasv29",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -173,8 +173,8 @@
   {
    "species": "convict_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id S2cconvict",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -229,8 +229,8 @@
   {
    "species": "humuhumu",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id humuhumub1",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -285,8 +285,8 @@
   {
    "species": "moorish_idol",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id moorishv3",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -566,50 +566,50 @@
    "species": "spotfin",
    "verdict": "PASS",
    "provenance": "attested-photo",
-   "provenance_note": "byte-exact from card tools/fish-photo/cut/spotfin.png via tools/fish-photo/swim.py params {'frames': 24, 'grade': 1.0, 'fill_holes': True}",
+   "provenance_note": "byte-exact from card tools/fish-photo/cut/spotfin.png via tools/fish-photo/swim.py params {'frames': 12, 'grade': 1.0, 'fill_holes': True, 'fin_fill': False, 'lighting_3d': False}",
    "fails": [],
    "info": [
-    "G3 crease NO-VERDICT (photo-warp class, calibration population n<3): G3 crease cell0 r22=1.436 outside [0.45,1.30]; G3 crease cell1 r22=2.362 outside [0.50,1.85]"
+    "G3 crease NO-VERDICT (photo-warp class, calibration population n<3): G3 crease cell0 r22=1.420 outside [0.45,1.30]; G3 crease cell1 r22=2.082 outside [0.50,1.85]"
    ],
    "metrics": {
     "cells": [
      {
-      "w": 79,
-      "h": 64,
-      "fill": 0.704,
+      "w": 81,
+      "h": 65,
+      "fill": 0.689,
       "margin": 3,
-      "longs": 0,
-      "lum_r": 0.966,
-      "sat_r": 1.009,
-      "r10": 1.05,
-      "r22": 1.436
+      "longs": 1,
+      "lum_r": 0.965,
+      "sat_r": 1.007,
+      "r10": 1.019,
+      "r22": 1.42
      },
      {
-      "w": 48,
+      "w": 49,
       "h": 64,
-      "fill": 0.703,
+      "fill": 0.702,
       "margin": 3,
       "longs": 0,
-      "lum_r": 0.937,
-      "sat_r": 1.01,
-      "r10": 1.091,
-      "r22": 2.362
+      "lum_r": 0.936,
+      "sat_r": 1.009,
+      "r10": 0.99,
+      "r22": 2.082
      },
      {
       "w": 21,
       "h": 64,
-      "fill": 0.69,
+      "fill": 0.704,
       "margin": 3,
       "longs": 0,
       "lum_r": 0.92,
-      "sat_r": 0.999,
-      "r10": 0.901,
-      "r22": 3.374
+      "sat_r": 1.001,
+      "r10": 0.841,
+      "r22": 2.875
      }
     ],
     "widths": [
-     79,
-     48,
+     81,
+     49,
      21
     ],
     "mono": true,
@@ -617,7 +617,7 @@
     "mirror": true,
     "distinct": true,
     "canyon": 0.0,
-    "swim_longs_max": 1
+    "swim_longs_max": 2
    }
   },
   {
@@ -679,8 +679,8 @@
   {
    "species": "yellow_tang",
    "verdict": "PASS",
-   "provenance": "attested",
-   "provenance_note": "certified by id S2byellow",
+   "provenance": "archival",
+   "provenance_note": "3 declared archival negative(s) unavailable",
    "fails": [],
    "info": [],
    "metrics": {
@@ -792,5 +792,5 @@
  },
  "incident_self_test": "caught",
  "registry_integrity": "ok",
- "archival_unavailable": 108
+ "archival_unavailable": 395
 }

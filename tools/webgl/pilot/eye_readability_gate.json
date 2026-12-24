@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T13:34:56",
+ "generated": "2026-12-24T13:14:14",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -7,6 +7,8 @@
   },
   "no_face": [
    "clown_wrasse",
+   "milletseed_butterfly",
+   "pink_maomao",
    "pyramid_butterfly",
    "spotfin"
   ],
@@ -15,6 +17,8 @@
   ],
   "no_face_reasons": {
    "clown_wrasse": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
+   "milletseed_butterfly": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only",
+   "pink_maomao": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only",
    "pyramid_butterfly": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
    "spotfin": "a 3D model DOES exist and WAS filmed dead-front (VERIFY-54 A, 2026-12-04, run with the turn-bend pinned off): the front view carries no painted pupil, so the cell is unjudgeable until the art itself gets an eye - see VERIFY-60"
   },
@@ -45,9 +49,9 @@
   "alpha_floor": 8
  },
  "summary": {
-  "species": 21,
+  "species": 23,
   "fail": 6,
-  "no_face": 3,
+  "no_face": 5,
   "law_gap": 1,
   "out_of_range": 6,
   "no_legal_spot": 1
@@ -572,6 +576,13 @@
     "reason": "ring edge: arc 0.18 < 0.35 (ring 109.4 vs head 83.1 = 1.32x, vs disc 1.79x)"
    }
   },
+  "milletseed_butterfly_r": {
+   "sheet": "turn2_milletseed_butterfly_r.png",
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE",
+   "reason": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only"
+  },
   "moorish_idol_r": {
    "sheet": "turn2_moorish_idol_r.png",
    "class": "law-gap",
@@ -848,6 +859,13 @@
     "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.59x)",
     "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.97x and pupil 0.59x report-only)"
    }
+  },
+  "pink_maomao_r": {
+   "sheet": "turn2_pink_maomao_r.png",
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE",
+   "reason": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only"
   },
   "pyramid_butterfly_r": {
    "sheet": "turn2_pyramid_butterfly_r.png",

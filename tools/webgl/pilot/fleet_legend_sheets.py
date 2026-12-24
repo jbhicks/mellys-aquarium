@@ -1,13 +1,5 @@
 """fleet_legend_sheets.py - FLEET-01 addition: the fleet contact sheet built
 from the ACTUAL PRODUCTION BYTES in images/fish (standard fidelity gate,
-import os as _pf_os, sys as _pf_sys
-_pf_d = _pf_os.path.dirname(_pf_os.path.abspath(__file__))
-while _pf_d != _pf_os.path.dirname(_pf_d) and not _pf_os.path.exists(
-        _pf_os.path.join(_pf_d, "tools", "webgl", "pilot", "panel_font.py")):
-    _pf_d = _pf_os.path.dirname(_pf_d)          # walk to the repo root, wherever this file sits
-_pf_sys.path.insert(0, _pf_os.path.join(_pf_d, "tools", "webgl", "pilot"))
-import panel_font  # one legible font resolver; raises instead of drawing unreadably
-
 AGENTS.md legend law). The studio legend (fleet_legend.py) covers the GLB
 fleet's J-render frames; direct-2D photo-route species have no studio body, so
 their legend rows can only come from the shipped sheets themselves. To keep ONE
@@ -25,7 +17,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law)
+sys.path.insert(0, HERE)                 # sibling pilot modules (frames_law, panel_font)
+import panel_font                        # one legible font resolver; raises instead of drawing unreadably
 from frames_law import runtime_frames    # V-38: the swim cell count IS fishFrames()
 
 SWIM_FRAMES = runtime_frames()
