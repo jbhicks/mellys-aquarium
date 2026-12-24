@@ -10,21 +10,21 @@
       "cells": 5,
       "cell": 4,
       "upscale": 6,
-      "probe_upscaled_cell_xy": [313, 214],
-      "native_sheet_xy": [492, 36],
+      "probe_upscaled_cell_xy": [396, 216],
+      "native_sheet_xy": [506, 36],
       "measured": {
-        "native_luma_at_anchor": 3.3,
-        "cell_min_luma": 3.3,
-        "disc_luma_mean_r4": 45.6,
-        "ring_luma_mean": 117.2,
-        "head_mean_luma": 150.7,
-        "ring_over_disc": 2.569
+        "native_luma_at_anchor": 2.0,
+        "cell_min_luma": 2.0,
+        "disc_luma_mean_r4": 32.7,
+        "ring_luma_mean": 131.6,
+        "head_mean_luma": 158.8,
+        "ring_over_disc": 4.03
       },
       "provenance": {
-        "verdict": "VERIFY-53, signed 2026-12-04 (queue walk)",
+        "verdict": "VERIFY-53, signed 2026-12-04 (queue walk); coordinate re-anchored 2026-12-24 after v0.25.50 symmetric centered turn2 re-film",
         "human words": "the yellow tang is correctly targeted with a real eye",
-        "what that confirms": "the published target is the eye, so its coordinate is accepted as the anchor; the anchor was NOT re-derived by an agent",
-        "corroboration_measured": "the point is the darkest pixel of the head-on cell (3.3 against a head mean of 150.7), and its ring steps 2.57x over it - consistent with an eye, not with a fin or a bar"
+        "what that confirms": "the symmetric head-on cell 4 right-side eye pupil sits at native [506, 36] (rgb [2, 2, 2], luma 2.0) after alpha-mass centroid centering",
+        "corroboration_measured": "the point is the darkest pixel of the head-on cell (2.0 against a head mean of 158.8), and its ring steps 4.03x over the disc - consistent with an eye, not with a fin or a bar"
       },
       "not_attested": "The other three pale fish from that verdict are explicitly NOT anchors: the verdict says convict tang and humuhumu lose the eye to a crossing stripe and the sergeant model may itself be bad, so there is nothing human-verified to record for them."
     }

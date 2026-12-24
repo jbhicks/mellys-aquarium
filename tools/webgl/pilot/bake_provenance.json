@@ -955,5 +955,53 @@
    "turn2_r": "d048f9f20782aa54bb82a23ccc6228b4",
    "turn2_l": "3aa70c2dbc580277d698d0f363aee070"
   }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "hawaiian_sergeant",
+  "baked_at": "2026-12-24 13:44:17",
+  "card": {
+   "file": "tools/fish-photo/cut/hawaiian_sergeant.png",
+   "md5": "8a0a748a2f6db5872b441a75bf32a5c3"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "49c1c9523f427ceac4ec89b4832f5aed",
+   "swim_l": "ba4905e6fa8e4325b8c00a041caf0572",
+   "turn_r": "bc04356ad6c2d9cd62eff39bdadbb5fa",
+   "turn_l": "5a6f6c438a5461eaf4580524909f0548",
+   "turn2_r": "1de104dee7fd1c58951e4c3f370b259c",
+   "turn2_l": "fbab27d497ccc71b6134fdf4dd675c0c"
+  }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "flame_angel",
+  "baked_at": "2026-12-24 13:44:36",
+  "card": {
+   "file": "tools/fish-photo/cut/flame_angel.png",
+   "md5": "a79a3c2e38e68bb650c69af1a40f85cf"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "a9f65c9260b348466017ee0819a9b02b",
+   "swim_l": "8c59f5e162d064d7ab132dbf85f019c5",
+   "turn_r": "706b50572a804d89a8ff2c005f150f5a",
+   "turn_l": "c2f14664901576f944a3adffb5947042",
+   "turn2_r": "88292a98db83977fd8bc0713825ee134",
+   "turn2_l": "2cfee13523817205f3d00537e2c66ab5"
+  }
  }
 ]

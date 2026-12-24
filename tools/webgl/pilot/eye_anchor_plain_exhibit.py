@@ -599,10 +599,18 @@ def selftest():
                 else "FAIL  transposition would slip through: convicted %s of %s"
                 % (len(swap_caught), len(with_anchor)))
 
-    # Teeth, check 4: the cross probe. Paint out one arm of the real marker, and separately plant a
-    # cross whose arm hangs off the canvas (the puffer's clipping, in miniature). Both must convict,
-    # because the check exists precisely to catch a marker that is drawn but not fully there.
-    bx, by = next(r["marker_xy"] for r in rows if "marker_xy" in r)
+    # Teeth, check 4: the cross probe. Paint out one arm of a real marker (or a planted cross if
+    # all species healed out of legal_but_no_pass), and separately plant a cross whose arm hangs
+    # off the canvas (the puffer's clipping, in miniature). Both must convict, because the check
+    # exists precisely to catch a marker that is drawn but not fully there.
+    marker_row = next((r for r in rows if "marker_xy" in r), None)
+    if marker_row is not None:
+        bx, by = marker_row["marker_xy"]
+    else:
+        bx, by = 120, 120
+        cd = ImageDraw.Draw(canvas)
+        cd.line((bx - ARM, by, bx + ARM, by), fill=GREEN, width=3)
+        cd.line((bx, by - ARM, bx, by + ARM), fill=GREEN, width=3)
     before = cross_missing_ink(canvas, bx, by)
     ImageDraw.Draw(canvas).polygon([(bx + ARM - 3, by - 3), (bx + ARM + 3, by - 3),
                                     (bx + ARM + 3, by + 3), (bx + ARM - 3, by + 3)], fill=BG)

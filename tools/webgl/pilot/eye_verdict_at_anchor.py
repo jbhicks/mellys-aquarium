@@ -111,7 +111,7 @@ def main():
         if os.path.exists(ip) else {}
     rows, bad = [], []
     for key, rec in sorted(sp.items()):
-        if rec.get("head_on_cell") is None or "disc" not in rec.get("measure", {}):
+        if rec.get("head_on_cell") is None or not rec.get("measure", {}).get("disc"):
             continue
         m, dc = rec["measure"], rec["measure"]["disc"]
         cell = erp.split_cells(os.path.join(FISH, rec["sheet"]))[rec["head_on_cell"]]

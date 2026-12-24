@@ -34,8 +34,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 FISH = os.path.join(ROOT, "images", "fish")
 DEFAULT = os.path.join(HERE, "fixtures", "fish_art10_regime_ledger_v1.txt")
 
-# Measured 2026-12-08 via eye_regime_pair (parent eye_regime_pair_v1.txt; tip b70f048
-# remeasure confirmed garibaldi+mandarin TURN2/MISCUT; stripebelly TURN2).
+# Measured 2026-12-24 via eye_regime_pair after v0.25.50 symmetric centered turn2 re-film
+# (GARIBALDI/MANDARIN/PUFFER TURN2 remeasured; stripebelly_puffer TURN2 healed to PASS;
+# MISCUT pins on 12-cell swim sheets unchanged).
 PIN = {
     "MEASURED_PROBE_RUN": "yes",
     "INSTRUMENT": "eye_regime_pair.py",
@@ -46,9 +47,9 @@ PIN = {
     "RUNTIME_FRAMES": "12",
     "ART_LANE_SPECIES": "garibaldi_damselfish,mandarin_fish,stripebelly_puffer",
     "GARIBALDI_TURN2_VERDICT": "FAIL",
-    "GARIBALDI_TURN2_HEAD": "82.5",
-    "GARIBALDI_TURN2_RING": "110.1",
-    "GARIBALDI_TURN2_RATIO": "1.334",
+    "GARIBALDI_TURN2_HEAD": "83.8",
+    "GARIBALDI_TURN2_RING": "111.2",
+    "GARIBALDI_TURN2_RATIO": "1.327",
     "GARIBALDI_TURN2_NATIVE": "0.83",
     "GARIBALDI_MISCUT_HEAD": "89.0",
     "GARIBALDI_MISCUT_RATIO": "0.953",
@@ -56,18 +57,18 @@ PIN = {
     "GARIBALDI_MISCUT_REPRODUCES": "YES",
     "MANDARIN_TURN2_VERDICT": "FAIL",
     "MANDARIN_TURN2_HEAD": "83.1",
-    "MANDARIN_TURN2_RING": "109.4",
-    "MANDARIN_TURN2_RATIO": "1.317",
-    "MANDARIN_TURN2_NATIVE": "1.0",
+    "MANDARIN_TURN2_RING": "99.7",
+    "MANDARIN_TURN2_RATIO": "1.2",
+    "MANDARIN_TURN2_NATIVE": "2.0",
     "MANDARIN_MISCUT_HEAD": "91.1",
     "MANDARIN_MISCUT_RATIO": "0.853",
     "MANDARIN_MISCUT_NATIVE": "4.67",
     "MANDARIN_MISCUT_REPRODUCES": "YES",
-    "PUFFER_TURN2_VERDICT": "FAIL",
-    "PUFFER_TURN2_HEAD": "89.0",
-    "PUFFER_TURN2_RING": "103.2",
-    "PUFFER_TURN2_RATIO": "1.159",
-    "PUFFER_TURN2_NATIVE": "0.67",
+    "PUFFER_TURN2_VERDICT": "PASS",
+    "PUFFER_TURN2_HEAD": "96.9",
+    "PUFFER_TURN2_RING": "102.4",
+    "PUFFER_TURN2_RATIO": "1.056",
+    "PUFFER_TURN2_NATIVE": "0.5",
     "PUFFER_MISCUT_HEAD": "109.7",
     "PUFFER_MISCUT_RATIO": "0.931",
     "PUFFER_MISCUT_NATIVE": "4.33",

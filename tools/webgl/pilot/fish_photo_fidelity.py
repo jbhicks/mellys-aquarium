@@ -72,6 +72,7 @@ PHOTO_ALIAS = {'spotfin': 'spotfin_butterflyfish_jacobson',
                'pyramid_butterfly': 'pyramid_butterflyfish_zerpe',
                'flame_angel': 'flame_angel_maerz',
                'clown_wrasse': 'clown_wrasse_zerpe',
+               'hawaiian_sergeant': 'hawaiian_sergeant_photo',
                'pink_maomao': 'maomao_longimanus_Gratwicke_CC-BY2'}
 # ^ retargeted 2026-11-14 (v0.25.24): the spotfin reference is now the adopted
 # CC BY 4.0 Jacobson-325 photo (lineage: tools/fish-3d/CREDITS.md). The old

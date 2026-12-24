@@ -126,16 +126,15 @@ async function filmTurn2(id, amp, ys, prefix, balance) {
     // AUTHORED mesh, so a flip species (face at the s=1 end, e.g. puffer) starts
     // at yaw PI/2+PI or the camera watches the tail come around.
     fish.mesh.rotation.set(0, Math.PI / 2 + (fish.flip ? Math.PI : 0) - th * Math.PI / 180, 0);
-    // FISH-MOVE-06 bend, made real again. 83956f1 (2026-11-27 11:04) replaced the opt-in
-    // installTurnBend() helper with this shader-side C-bend and wrote the FULL commanded yaw, which
-    // silently made the documented `--bend <frac>` inert (`balance.bend` is still parsed and sent by
-    // turn2_page_runner.js, and read by nothing). Measured sweep tmp/v54/fraction_probe.py: only
-    // frac 0 reproduces the shipped B2-turn-spotfin negatives (1060/793/490/184 px at yaw
-    // 0/45/67.5/90, delta 0 on all four) while the rig's own default gives 484 px at yaw 90, i.e.
-    // the head-on cell photographs a curved flank. DEFAULT 1.0 = byte-for-byte the bytes this rig
-    // has produced since that commit, so no existing run changes; pass --bend 0 for the rigid film.
+    // FISH-MOVE-06 symmetric-midpoint C-bend (fixed 2026-12-24): the runtime mirrors
+    // r[4] -> l[4] at yaw=90 deg, so any non-zero C-bend or swim-wave deflection at
+    // 90 deg teleports the tail across the fish's face on every turn. Use a bell-curve
+    // C-bend sin(2*yaw) peaking at 45 deg and returning cleanly to 0 at 90 deg, and
+    // taper uAmp by cos(yaw) to 0 at 90 deg so cell 4 is left-right symmetric.
+    const thRad = th * Math.PI / 180;
+    fish.uniforms.uAmp.value = amp * Math.cos(thRad);
     if (fish.uniforms && fish.uniforms.uTurnYaw) {
-      fish.uniforms.uTurnYaw.value = bendFrac * th * Math.PI / 180;
+      fish.uniforms.uTurnYaw.value = bendFrac * 0.55 * Math.sin(2.0 * thRad);
     }
     fish.mesh.updateMatrixWorld(true);
     for (const ch of S.children) {            // isolate before EVERY render

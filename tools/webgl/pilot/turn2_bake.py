@@ -169,10 +169,16 @@ def main():
             px0 = (cell_w - w0) / 2.0 + (PIVOT[0] - b0[0]) * scale
             py0 = (cell_h - h0) / 2.0 + (PIVOT[1] - b0[1]) * scale
             ok = True
-            for (x0, y0, x1, y1) in boxes:
-                l = px0 + (x0 - PIVOT[0]) * scale
+            for k_idx, (x0, y0, x1, y1) in enumerate(boxes):
+                l_raw = px0 + (x0 - PIVOT[0]) * scale
+                wk = (x1 - x0 + 1) * scale
+                l_ctr = (cell_w - wk) / 2.0
+                # Smoothly centre toward cell_w/2 as yaw -> 90 deg so the r4 -> l4
+                # mirror swap has zero sideways head jump (<= 1 px).
+                t_mid = k_idx / float(max(1, CELLS - 1))
+                l = l_raw * (1.0 - t_mid) + l_ctr * t_mid
                 t = py0 + (y0 - PIVOT[1]) * scale
-                if l < 1.0 or t < 1.0 or l + (x1 - x0 + 1) * scale > cell_w - 1.0 \
+                if l < 1.0 or t < 1.0 or l + wk > cell_w - 1.0 \
                         or t + (y1 - y0 + 1) * scale > cell_h - 1.0:
                     ok = False
             if ok:
@@ -190,10 +196,22 @@ def main():
             ck = shade_ink(boost_ink(downscale(frs[k].crop(crop),
                            max(1, int(np.floor((crop[2] - crop[0]) * scale)))),
                            BOOST[stem]), SHADE[stem], INK[stem])
-            # paste so the pivot lands at exactly (px0, py0) in this cell.
-            # The union crop is wider than a cell; masked paste clips at the
-            # cell border - the fit search above guarantees nothing is cut.
-            ox = int(round(px0 - (PIVOT[0] - crop[0]) * scale))
+            # Smoothly blend paste x from pose-0 pivot anchor (k=0) to exact cell
+            # horizontal centre (k=4, 90 deg) using alpha-mass centroid so thin
+            # protruding fins never drag the head off-centre on r4 -> l4 mirror swap.
+            ox_raw = px0 - (PIVOT[0] - crop[0]) * scale
+            ck_bb = bbox(ck, thr=64)
+            ck_a = np.asarray(ck)[..., 3]
+            ck_ys, ck_xs = np.where(ck_a > 64)
+            cx_in_ck = float(ck_xs.mean()) if len(ck_xs) else (ck_bb[0] + ck_bb[2]) / 2.0
+            ox_ctr = (cell_w - 1) / 2.0 - cx_in_ck
+            t_mid = k / float(max(1, CELLS - 1))
+            ox = int(round(ox_raw * (1.0 - t_mid) + ox_ctr * t_mid))
+            # Clamp inside [1, cell_w - 2] for opaque pixels
+            if ox + ck_bb[0] < 1:
+                ox = 1 - ck_bb[0]
+            if ox + ck_bb[2] > cell_w - 2:
+                ox = (cell_w - 2) - ck_bb[2]
             oy = int(round(py0 - (PIVOT[1] - crop[1]) * scale))
             cell = Image.new('RGBA', (cell_w, cell_h), (0, 0, 0, 0))
             cell.paste(ck, (ox, oy), ck)

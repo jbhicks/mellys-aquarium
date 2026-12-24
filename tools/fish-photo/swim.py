@@ -330,9 +330,20 @@ def build_turn2(name, a_, pose):
         src = pose.resize((w, fh), Image.LANCZOS) if w != tw else pose
         arr = np.asarray(src).astype(np.float64) / 255
         arr[..., :3] *= 1.0 - 0.07 * np.sin(np.radians(ang))   # recede shade
-        # pivot-anchored placement (same law as the 3D bake): the pivot lands
-        # at the SAME cell coordinate in every cell; pose0 content-centred.
-        x0 = int(round(pivot[0] - (pivot[0] / tw) * w))         # scale pivot x
+        # Smoothly blend paste x from pose-0 position (ang=0) to exact cell centre
+        # by ang=45 deg so the direct-2D midpoint mirror swap (c2/c3) never jumps sideways.
+        arr_a = arr[..., 3] > (64.0 / 255.0)
+        xs_k = np.where(arr_a)[1]
+        if len(xs_k):
+            cx_k = (float(xs_k.min()) + float(xs_k.max())) / 2.0
+            x0_ctr = (tw - 1) / 2.0 - cx_k
+            x0_piv = pivot[0] - (pivot[0] / tw) * w
+            t_ctr = min(1.0, ang / 45.0) if ang > 0 else 0.0
+            x0 = int(round(x0_piv * (1.0 - t_ctr) + x0_ctr * t_ctr))
+            x0 = max(1 - int(xs_k.min()), min((tw - 2) - int(xs_k.max()), x0))
+            x0 = max(0, min(tw - w, x0))
+        else:
+            x0 = int(round(pivot[0] - (pivot[0] / tw) * w))
         cell[:, x0:x0 + w] = arr
         fr8 = (cell * 255 + 0.5).clip(0, 255).astype(np.uint8)
         if getattr(a_, 'fill_holes', False):

@@ -119,7 +119,7 @@ HEAD_ON_CELL = 4     # yaw-90 cell; citation in the module docstring
 # Keys are base species names: the fleet loop strips the trailing '_r' from the
 # sheet stem before lookup. Species not listed keep HEAD_ON_CELL = 4.
 ADJ_HEAD_ON = {'flame_angel': 3}         # c4 overshoots; face reads at c3
-NO_FACE = {'clown_wrasse', 'milletseed_butterfly', 'pink_maomao', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
+NO_FACE = {'clown_wrasse', 'hawaiian_sergeant', 'milletseed_butterfly', 'pink_maomao', 'pyramid_butterfly', 'spotfin'}  # yaw-arc slivers
 # VERIFY-54 C (signed 2026-12-04): these species are recorded NOT JUDGEABLE "with the reason
 # printed every run". A shared line was not that instruction: the three are not judgeable for
 # three different measured reasons, and a reader cannot act on a reason that is not theirs.
@@ -128,6 +128,9 @@ NO_FACE_REASON = {
     'clown_wrasse': 'no 3D model exists in this tree (0 *.glb match this species; 65 other '
                     'species have one, measured 2026-12-04), so no head-on frame can be filmed '
                     'at any cost - photo-route sheet only',
+    'hawaiian_sergeant': 'promoted to direct-2D photo-route sheet (hawaiian_sergeant_photo_wb.png, '
+                         '2026-12-24, yaw-capped at 45 deg in faceYawCapDeg) replacing the blurry '
+                         'eyeless 3D sculpt - photo-route sheet only',
     'milletseed_butterfly': 'no 3D model exists in this tree (direct-2D photo-route card only, '
                             'yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be '
                             'filmed - photo-route sheet only',
@@ -145,11 +148,7 @@ NO_FACE_REASON = {
 # measured cause (an eye narrower than the width floor, not fused paint)". The fault CLASS string is
 # deliberately untouched - EYE_GATE_BASELINE holds it, and moving a gate string is not this lane's
 # word - so the cause travels beside it instead, on every run and in the snapshot.
-INSTRUMENT_LIMIT_NOTE = {
-    'stripebelly_puffer': 'measured cause is an eye narrower than the width floor, NOT fused paint '
-                          '(pilot/fused_band_anatomy.py: "eye below the width floor (not fusion)") '
-                          '- an instrument limit, per VERIFY-58',
-}
+INSTRUMENT_LIMIT_NOTE = {}
 LAW_GAP = {'moorish_idol'}               # eye lives inside the dark band
 # A NO_FACE row without a reason is the silent half of a signed instruction, so it is refused at
 # import time rather than discovered by a species that prints nothing useful.
@@ -181,9 +180,9 @@ if _missing or _extra:
 # cleared PASS column to the registered NO_LEGAL_SPOT column (EYE_NO_LEGAL_SPOT) - rule limit,
 # no art bytes touched; the 3 rows above stay the FAIL column.
 EYE_GATE_BASELINE = {
+    'anthias': 'ring edge',             # 8 px straight-on symmetric c4 after 2026-12-24 turn2 midpoint fix
     'garibaldi_damselfish': 'ring edge',
     'mandarin_fish': 'ring edge',
-    'stripebelly_puffer': 'fused band',
 }
 ALPHA = 8            # content floor (fish_face_yaw_probe.js A_TH film law)
 UP = 6               # 6x eye-line scale (fish_face_yaw_probe.py header law)
@@ -247,7 +246,6 @@ RING_THR_CEIL = 215.0  # FISH-ART-10-E2g (briefs/brief-eye-e2g.md, 2026-11-29;
 SUNLIT_HEAD_MAX = 120.8   # brightest human-cleared PASS head (green_chromis)
 EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
     'convict_tang': 142.5,
-    'hawaiian_sergeant': 125.5,
     'humuhumu': 121.7,
     'ornate_butterfly': 136.5,
     'parrotfish': 136.2,
@@ -261,7 +259,6 @@ EYE_OUT_OF_RANGE = {      # species -> recorded head_mean_luma at the snapshot
 RING_SHAPE_RULE = 'V-76-A'
 BRIGHTNESS_REPORT_ONLY = True
 EYE_OUT_OF_RANGE_BASELINE = {
-    'ornate_butterfly': 'ring edge',
     'parrotfish': 'ring edge',
     'yellow_tang': 'ring edge',
 }

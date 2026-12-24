@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T13:14:14",
+ "generated": "2026-12-24T15:17:29",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -7,6 +7,7 @@
   },
   "no_face": [
    "clown_wrasse",
+   "hawaiian_sergeant",
    "milletseed_butterfly",
    "pink_maomao",
    "pyramid_butterfly",
@@ -17,6 +18,7 @@
   ],
   "no_face_reasons": {
    "clown_wrasse": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
+   "hawaiian_sergeant": "promoted to direct-2D photo-route sheet (hawaiian_sergeant_photo_wb.png, 2026-12-24, yaw-capped at 45 deg in faceYawCapDeg) replacing the blurry eyeless 3D sculpt - photo-route sheet only",
    "milletseed_butterfly": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only",
    "pink_maomao": "no 3D model exists in this tree (direct-2D photo-route card only, yaw-capped at 45 deg in faceYawCapDeg), so no head-on frame can be filmed - photo-route sheet only",
    "pyramid_butterfly": "no 3D model exists in this tree (0 *.glb match this species; 65 other species have one, measured 2026-12-04), so no head-on frame can be filmed at any cost - photo-route sheet only",
@@ -31,14 +33,12 @@
   "ring_bg_loose_ref": 0.5,
   "eye_out_of_range": {
    "convict_tang": 142.5,
-   "hawaiian_sergeant": 125.5,
    "humuhumu": 121.7,
    "ornate_butterfly": 136.5,
    "parrotfish": 136.2,
    "yellow_tang": 150.7
   },
   "eye_out_of_range_baseline": {
-   "ornate_butterfly": "ring edge",
    "parrotfish": "ring edge",
    "yellow_tang": "ring edge"
   },
@@ -50,10 +50,10 @@
  },
  "summary": {
   "species": 23,
-  "fail": 6,
-  "no_face": 5,
+  "fail": 5,
+  "no_face": 6,
   "law_gap": 1,
-  "out_of_range": 6,
+  "out_of_range": 5,
   "no_legal_spot": 1
  },
  "species": {
@@ -63,58 +63,52 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 33.7,
+    "head_mean_luma": 17.8,
     "content_wh": [
-     264,
-     342
+     180,
+     348
     ],
     "disc": {
-     "r": 4,
-     "disc_luma": 6.4,
-     "disc_over_head": 0.19,
-     "ring_luma": 47.6,
-     "ring_over_head": 1.413,
-     "ring_over_disc": 7.455,
+     "r": 3,
+     "disc_luma": 10.3,
+     "disc_over_head": 0.576,
+     "ring_luma": 55.9,
+     "ring_over_head": 3.141,
+     "ring_over_disc": 5.453,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      220,
-      115
+      290,
+      128
      ],
-     "pos_y_over_content": 0.301,
-     "arc": 0.442,
-     "ring_thr": 45.5,
+     "pos_y_over_content": 0.351,
+     "arc": 0.475,
+     "ring_thr": 25.6,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      111,
-      119
+      125,
+      131
      ],
-     "head_row_w": 198,
-     "n_segments": 3,
+     "head_row_w": 114,
+     "n_segments": 2,
      "segments": [
       {
-       "x0": 216,
-       "x1": 245,
-       "w": 30,
-       "w_over_head": 0.152
-      },
-      {
-       "x0": 282,
-       "x1": 311,
-       "w": 30,
-       "w_over_head": 0.152
+       "x0": 276,
+       "x1": 293,
+       "w": 18,
+       "w_over_head": 0.158
       },
       {
        "x0": 360,
-       "x1": 383,
-       "w": 24,
-       "w_over_head": 0.121
+       "x1": 377,
+       "w": 18,
+       "w_over_head": 0.158
       }
      ],
-     "gap_columns": 24,
-     "fused_band_w_over_head": 0.152
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.158
     },
     "l1": true,
     "l2": true,
@@ -125,70 +119,59 @@
    "sheet": "turn2_anthias_r.png",
    "class": "gated",
    "head_on_cell": 4,
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "measure": {
-    "head_mean_luma": 81.1,
+    "head_mean_luma": 94.2,
     "content_wh": [
-     162,
+     54,
      276
     ],
     "disc": {
      "r": 3,
-     "disc_luma": 49.7,
-     "disc_over_head": 0.613,
-     "ring_luma": 117.1,
-     "ring_over_head": 1.443,
-     "ring_over_disc": 2.356,
+     "disc_luma": 67.0,
+     "disc_over_head": 0.711,
+     "ring_luma": 89.3,
+     "ring_over_head": 0.949,
+     "ring_over_disc": 1.334,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      237,
-      75
+      206,
+      95
      ],
-     "pos_y_over_content": 0.163,
-     "arc": 0.7,
-     "ring_thr": 124.2,
-     "l1": true
+     "pos_y_over_content": 0.236,
+     "arc": 0.0,
+     "ring_thr": 167.4,
+     "l1": false
     },
     "eye_row": {
      "band_rows": [
-      72,
-      78
+      92,
+      98
      ],
-     "head_row_w": 36,
-     "n_segments": 4,
+     "head_row_w": 48,
+     "n_segments": 2,
      "segments": [
       {
-       "x0": 108,
-       "x1": 113,
+       "x0": 204,
+       "x1": 209,
        "w": 6,
-       "w_over_head": 0.167
+       "w_over_head": 0.125
       },
       {
-       "x0": 222,
-       "x1": 227,
+       "x0": 240,
+       "x1": 245,
        "w": 6,
-       "w_over_head": 0.167
-      },
-      {
-       "x0": 234,
-       "x1": 239,
-       "w": 6,
-       "w_over_head": 0.167
-      },
-      {
-       "x0": 246,
-       "x1": 251,
-       "w": 6,
-       "w_over_head": 0.167
+       "w_over_head": 0.125
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.167
+     "fused_band_w_over_head": 0.125
     },
-    "l1": true,
+    "l1": false,
     "l2": true,
-    "verdict": "PASS"
+    "verdict": "FAIL",
+    "reason": "ring edge: arc 0.00 < 0.35 (ring 89.3 vs head 94.2 = 0.95x, vs disc 1.33x)"
    }
   },
   "clown_wrasse_r": {
@@ -204,51 +187,64 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 142.5,
+    "head_mean_luma": 138.0,
     "content_wh": [
-     264,
+     258,
      264
     ],
     "disc": {
-     "r": 7,
-     "disc_luma": 50.9,
-     "disc_over_head": 0.357,
-     "ring_luma": 149.6,
-     "ring_over_head": 1.05,
-     "ring_over_disc": 2.941,
+     "r": 6,
+     "disc_luma": 50.4,
+     "disc_over_head": 0.365,
+     "ring_luma": 136.8,
+     "ring_over_head": 0.991,
+     "ring_over_disc": 2.716,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      316,
-      49
+      270,
+      113
      ],
-     "pos_y_over_content": 0.14,
-     "arc": 0.37,
-     "ring_thr": 192.4,
+     "pos_y_over_content": 0.383,
+     "arc": 0.355,
+     "ring_thr": 186.3,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      42,
-      56
+      107,
+      119
      ],
-     "head_row_w": 162,
-     "n_segments": 0,
-     "segments": [],
-     "gap_columns": 48,
-     "fused_band_w_over_head": 0.0
+     "head_row_w": 114,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 270,
+       "x1": 281,
+       "w": 12,
+       "w_over_head": 0.105
+      },
+      {
+       "x0": 336,
+       "x1": 347,
+       "w": 12,
+       "w_over_head": 0.105
+      }
+     ],
+     "gap_columns": 54,
+     "fused_band_w_over_head": 0.105
     },
     "l1": true,
-    "l2": false,
+    "l2": true,
     "verdict": "PASS",
-    "reason": "ring shape: cleared on sunlit head 142.5 (ratio domain 120.8; ring shape clears (arc 0.37 >= 0.35; brightness 1.05x and pupil 0.36x report-only))",
     "law_domain": "out-of-range",
-    "in_domain_verdict": "FAIL",
-    "in_domain_reason": "fused band (eye row lacks bright gap)",
+    "in_domain_verdict": "PASS",
+    "in_domain_reason": "",
     "clearance": "ring-shape",
-    "pupil_contrast": 0.357,
-    "pupil_contrast_advisory": "bright annulus present (arc 0.37) on a sunlit head",
-    "advisory": "ring shape clears (arc 0.37 >= 0.35; brightness 1.05x and pupil 0.36x report-only)"
+    "pupil_contrast": 0.365,
+    "pupil_contrast_advisory": "bright annulus present (arc 0.35) on a sunlit head",
+    "advisory": "ring shape clears (arc 0.35 >= 0.35; brightness 0.99x and pupil 0.36x report-only)",
+    "reason": "ring shape: cleared on sunlit head 138.0 (ratio domain 120.8; ring shape clears (arc 0.35 >= 0.35; brightness 0.99x and pupil 0.36x report-only))"
    }
   },
   "flame_angel_r": {
@@ -257,46 +253,46 @@
    "head_on_cell": 3,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 83.5,
+    "head_mean_luma": 81.5,
     "content_wh": [
      228,
-     318
+     372
     ],
     "disc": {
      "r": 3,
-     "disc_luma": 34.7,
-     "disc_over_head": 0.416,
-     "ring_luma": 91.4,
-     "ring_over_head": 1.094,
-     "ring_over_disc": 2.631,
+     "disc_luma": 33.3,
+     "disc_over_head": 0.408,
+     "ring_luma": 86.6,
+     "ring_over_head": 1.063,
+     "ring_over_disc": 2.603,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      308,
-      212
+      285,
+      188
      ],
-     "pos_y_over_content": 0.365,
+     "pos_y_over_content": 0.344,
      "arc": 0.375,
-     "ring_thr": 112.7,
+     "ring_thr": 110.0,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      209,
-      215
+      185,
+      191
      ],
      "head_row_w": 216,
      "n_segments": 2,
      "segments": [
       {
-       "x0": 252,
-       "x1": 269,
+       "x0": 240,
+       "x1": 257,
        "w": 18,
        "w_over_head": 0.083
       },
       {
-       "x0": 342,
-       "x1": 359,
+       "x0": 330,
+       "x1": 347,
        "w": 18,
        "w_over_head": 0.083
       }
@@ -315,51 +311,57 @@
    "head_on_cell": 4,
    "verdict": "FAIL",
    "measure": {
-    "head_mean_luma": 82.5,
+    "head_mean_luma": 83.8,
     "content_wh": [
-     336,
-     444
+     306,
+     450
     ],
     "disc": {
      "r": 5,
-     "disc_luma": 61.9,
-     "disc_over_head": 0.75,
-     "ring_luma": 110.1,
-     "ring_over_head": 1.334,
-     "ring_over_disc": 1.78,
+     "disc_luma": 52.0,
+     "disc_over_head": 0.621,
+     "ring_luma": 111.2,
+     "ring_over_head": 1.327,
+     "ring_over_disc": 2.138,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      276,
-      215
+      264,
+      210
      ],
-     "pos_y_over_content": 0.444,
-     "arc": 0.094,
-     "ring_thr": 154.7,
+     "pos_y_over_content": 0.44,
+     "arc": 0.266,
+     "ring_thr": 130.0,
      "l1": false
     },
     "eye_row": {
      "band_rows": [
-      210,
-      220
+      205,
+      215
      ],
-     "head_row_w": 282,
-     "n_segments": 1,
+     "head_row_w": 222,
+     "n_segments": 2,
      "segments": [
       {
-       "x0": 372,
-       "x1": 419,
-       "w": 48,
-       "w_over_head": 0.17
+       "x0": 366,
+       "x1": 407,
+       "w": 42,
+       "w_over_head": 0.189
+      },
+      {
+       "x0": 462,
+       "x1": 479,
+       "w": 18,
+       "w_over_head": 0.081
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.17
+     "fused_band_w_over_head": 0.189
     },
     "l1": false,
-    "l2": false,
+    "l2": true,
     "verdict": "FAIL",
-    "reason": "ring edge: arc 0.09 < 0.35 (ring 110.1 vs head 82.5 = 1.33x, vs disc 1.78x)"
+    "reason": "ring edge: arc 0.27 < 0.35 (ring 111.2 vs head 83.8 = 1.33x, vs disc 2.14x)"
    }
   },
   "green_chromis_r": {
@@ -368,94 +370,35 @@
    "head_on_cell": 4,
    "verdict": "NO_LEGAL_SPOT",
    "measure": {
-    "head_mean_luma": 120.8,
+    "head_mean_luma": 116.3,
     "content_wh": [
-     246,
+     228,
      264
     ],
     "disc": null,
     "l1": false,
     "l2": null,
     "verdict": "NO_LEGAL_SPOT",
-    "reason": "no spot keeps its whole periocular halo on the fish: the closest near-legal candidate (bg_in_ring 0.364 > the 0.00 bound, arc 0.35, 3 eye-row segments) - this rule cannot measure this eye; not a measured defect: read the fish at the human anchor with pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT",
+    "reason": "no spot keeps its whole periocular halo on the fish: the closest near-legal candidate (bg_in_ring 0.444 > the 0.00 bound, arc 0.38, 2 eye-row segments) - this rule cannot measure this eye; not a measured defect: read the fish at the human anchor with pilot/eye_anchor_neighbourhood.py before touching EYE_NO_LEGAL_SPOT",
     "near_legal": {
      "pos": [
-      166,
-      28
+      255,
+      51
      ],
-     "r": 4,
-     "arc": 0.355,
-     "bg_in_ring": 0.364,
-     "disc_luma": 61.5,
-     "ring_luma": 118.4
+     "r": 3,
+     "arc": 0.375,
+     "bg_in_ring": 0.444,
+     "disc_luma": 50.8,
+     "ring_luma": 126.8
     }
    }
   },
   "hawaiian_sergeant_r": {
    "sheet": "turn2_hawaiian_sergeant_r.png",
-   "class": "out-of-range",
-   "head_on_cell": 4,
-   "verdict": "PASS",
-   "measure": {
-    "head_mean_luma": 125.5,
-    "content_wh": [
-     306,
-     252
-    ],
-    "disc": {
-     "r": 5,
-     "disc_luma": 37.8,
-     "disc_over_head": 0.301,
-     "ring_luma": 89.8,
-     "ring_over_head": 0.715,
-     "ring_over_disc": 2.373,
-     "disc_fill": 1.0,
-     "bg_in_ring": 0.0,
-     "pos": [
-      253,
-      57
-     ],
-     "pos_y_over_content": 0.202,
-     "arc": 0.35,
-     "ring_thr": 169.4,
-     "l1": true
-    },
-    "eye_row": {
-     "band_rows": [
-      52,
-      62
-     ],
-     "head_row_w": 144,
-     "n_segments": 2,
-     "segments": [
-      {
-       "x0": 240,
-       "x1": 257,
-       "w": 18,
-       "w_over_head": 0.125
-      },
-      {
-       "x0": 348,
-       "x1": 359,
-       "w": 12,
-       "w_over_head": 0.083
-      }
-     ],
-     "gap_columns": 6,
-     "fused_band_w_over_head": 0.125
-    },
-    "l1": true,
-    "l2": true,
-    "verdict": "PASS",
-    "law_domain": "out-of-range",
-    "in_domain_verdict": "PASS",
-    "in_domain_reason": "",
-    "clearance": "ring-shape",
-    "pupil_contrast": 0.301,
-    "pupil_contrast_advisory": "bright annulus present (arc 0.35) on a sunlit head",
-    "advisory": "ring shape clears (arc 0.35 >= 0.35; brightness 0.71x and pupil 0.30x report-only)",
-    "reason": "ring shape: cleared on sunlit head 125.5 (ratio domain 120.8; ring shape clears (arc 0.35 >= 0.35; brightness 0.71x and pupil 0.30x report-only))"
-   }
+   "class": "no-face",
+   "head_on_cell": null,
+   "verdict": "NO-FACE",
+   "reason": "promoted to direct-2D photo-route sheet (hawaiian_sergeant_photo_wb.png, 2026-12-24, yaw-capped at 45 deg in faceYawCapDeg) replacing the blurry eyeless 3D sculpt - photo-route sheet only"
   },
   "humuhumu_r": {
    "sheet": "turn2_humuhumu_r.png",
@@ -463,52 +406,52 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 121.7,
+    "head_mean_luma": 143.1,
     "content_wh": [
-     264,
-     312
+     120,
+     318
     ],
     "disc": {
-     "r": 4,
-     "disc_luma": 47.1,
-     "disc_over_head": 0.387,
-     "ring_luma": 91.6,
-     "ring_over_head": 0.753,
-     "ring_over_disc": 1.943,
+     "r": 3,
+     "disc_luma": 60.5,
+     "disc_over_head": 0.423,
+     "ring_luma": 96.0,
+     "ring_over_head": 0.671,
+     "ring_over_disc": 1.586,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      310,
-      197
+      309,
+      210
      ],
-     "pos_y_over_content": 0.535,
+     "pos_y_over_content": 0.566,
      "arc": 0.375,
-     "ring_thr": 164.3,
+     "ring_thr": 193.2,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      193,
-      201
+      207,
+      213
      ],
-     "head_row_w": 264,
+     "head_row_w": 120,
      "n_segments": 2,
      "segments": [
       {
-       "x0": 192,
-       "x1": 221,
-       "w": 30,
-       "w_over_head": 0.114
+       "x0": 300,
+       "x1": 311,
+       "w": 12,
+       "w_over_head": 0.1
       },
       {
-       "x0": 228,
-       "x1": 257,
-       "w": 30,
-       "w_over_head": 0.114
+       "x0": 366,
+       "x1": 377,
+       "w": 12,
+       "w_over_head": 0.1
       }
      ],
-     "gap_columns": 6,
-     "fused_band_w_over_head": 0.114
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.1
     },
     "l1": true,
     "l2": true,
@@ -517,10 +460,10 @@
     "in_domain_verdict": "PASS",
     "in_domain_reason": "",
     "clearance": "ring-shape",
-    "pupil_contrast": 0.387,
+    "pupil_contrast": 0.423,
     "pupil_contrast_advisory": "bright annulus present (arc 0.38) on a sunlit head",
-    "advisory": "ring shape clears (arc 0.38 >= 0.35; brightness 0.75x and pupil 0.39x report-only)",
-    "reason": "ring shape: cleared on sunlit head 121.7 (ratio domain 120.8; ring shape clears (arc 0.38 >= 0.35; brightness 0.75x and pupil 0.39x report-only))"
+    "advisory": "ring shape clears (arc 0.38 >= 0.35; brightness 0.67x and pupil 0.42x report-only)",
+    "reason": "ring shape: cleared on sunlit head 143.1 (ratio domain 120.8; ring shape clears (arc 0.38 >= 0.35; brightness 0.67x and pupil 0.42x report-only))"
    }
   },
   "mandarin_fish_r": {
@@ -531,49 +474,61 @@
    "measure": {
     "head_mean_luma": 83.1,
     "content_wh": [
-     258,
-     318
+     246,
+     312
     ],
     "disc": {
-     "r": 6,
-     "disc_luma": 61.1,
-     "disc_over_head": 0.735,
-     "ring_luma": 109.4,
-     "ring_over_head": 1.317,
-     "ring_over_disc": 1.792,
+     "r": 12,
+     "disc_luma": 55.1,
+     "disc_over_head": 0.664,
+     "ring_luma": 99.7,
+     "ring_over_head": 1.2,
+     "ring_over_disc": 1.808,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      219,
-      90
+      185,
+      203
      ],
-     "pos_y_over_content": 0.245,
-     "arc": 0.184,
-     "ring_thr": 152.6,
+     "pos_y_over_content": 0.612,
+     "arc": 0.163,
+     "ring_thr": 137.8,
      "l1": false
     },
     "eye_row": {
      "band_rows": [
-      84,
-      96
+      191,
+      215
      ],
-     "head_row_w": 96,
-     "n_segments": 1,
+     "head_row_w": 246,
+     "n_segments": 3,
      "segments": [
       {
-       "x0": 204,
-       "x1": 221,
-       "w": 18,
-       "w_over_head": 0.188
+       "x0": 174,
+       "x1": 197,
+       "w": 24,
+       "w_over_head": 0.098
+      },
+      {
+       "x0": 294,
+       "x1": 317,
+       "w": 24,
+       "w_over_head": 0.098
+      },
+      {
+       "x0": 336,
+       "x1": 359,
+       "w": 24,
+       "w_over_head": 0.098
       }
      ],
-     "gap_columns": 18,
-     "fused_band_w_over_head": 0.188
+     "gap_columns": 24,
+     "fused_band_w_over_head": 0.098
     },
     "l1": false,
-    "l2": false,
+    "l2": true,
     "verdict": "FAIL",
-    "reason": "ring edge: arc 0.18 < 0.35 (ring 109.4 vs head 83.1 = 1.32x, vs disc 1.79x)"
+    "reason": "ring edge: arc 0.16 < 0.35 (ring 99.7 vs head 83.1 = 1.20x, vs disc 1.81x)"
    }
   },
   "milletseed_butterfly_r": {
@@ -588,70 +543,64 @@
    "class": "law-gap",
    "head_on_cell": 4,
    "law_gap_verdict": {
-    "head_mean_luma": 89.8,
+    "head_mean_luma": 90.9,
     "content_wh": [
-     426,
-     618
+     378,
+     624
     ],
     "disc": {
      "r": 6,
-     "disc_luma": 31.6,
-     "disc_over_head": 0.351,
-     "ring_luma": 91.7,
-     "ring_over_head": 1.021,
-     "ring_over_disc": 2.906,
+     "disc_luma": 56.0,
+     "disc_over_head": 0.616,
+     "ring_luma": 114.3,
+     "ring_over_head": 1.258,
+     "ring_over_disc": 2.042,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      329,
-      252
+      384,
+      257
      ],
-     "pos_y_over_content": 0.35,
-     "arc": 0.36,
-     "ring_thr": 121.2,
+     "pos_y_over_content": 0.354,
+     "arc": 0.355,
+     "ring_thr": 140.0,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      246,
-      258
+      251,
+      263
      ],
-     "head_row_w": 378,
-     "n_segments": 5,
+     "head_row_w": 282,
+     "n_segments": 4,
      "segments": [
       {
-       "x0": 210,
-       "x1": 257,
-       "w": 48,
-       "w_over_head": 0.127
+       "x0": 240,
+       "x1": 275,
+       "w": 36,
+       "w_over_head": 0.128
       },
       {
-       "x0": 270,
-       "x1": 305,
-       "w": 36,
-       "w_over_head": 0.095
+       "x0": 324,
+       "x1": 365,
+       "w": 42,
+       "w_over_head": 0.149
       },
       {
-       "x0": 354,
-       "x1": 389,
-       "w": 36,
-       "w_over_head": 0.095
+       "x0": 486,
+       "x1": 515,
+       "w": 30,
+       "w_over_head": 0.106
       },
       {
-       "x0": 504,
-       "x1": 539,
-       "w": 36,
-       "w_over_head": 0.095
-      },
-      {
-       "x0": 576,
-       "x1": 611,
-       "w": 36,
-       "w_over_head": 0.095
+       "x0": 558,
+       "x1": 599,
+       "w": 42,
+       "w_over_head": 0.149
       }
      ],
-     "gap_columns": 6,
-     "fused_band_w_over_head": 0.127
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.149
     },
     "l1": true,
     "l2": true,
@@ -662,72 +611,66 @@
    "sheet": "turn2_ornate_butterfly_r.png",
    "class": "out-of-range",
    "head_on_cell": 4,
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 136.5,
+    "head_mean_luma": 126.7,
     "content_wh": [
      348,
      378
     ],
     "disc": {
      "r": 5,
-     "disc_luma": 19.4,
-     "disc_over_head": 0.142,
-     "ring_luma": 103.2,
-     "ring_over_head": 0.756,
-     "ring_over_disc": 5.321,
+     "disc_luma": 48.9,
+     "disc_over_head": 0.386,
+     "ring_luma": 88.8,
+     "ring_over_head": 0.701,
+     "ring_over_disc": 1.815,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      378,
-      239
+      323,
+      210
      ],
-     "pos_y_over_content": 0.601,
-     "arc": 0.0,
-     "ring_thr": 184.3,
-     "l1": false
+     "pos_y_over_content": 0.524,
+     "arc": 0.359,
+     "ring_thr": 171.1,
+     "l1": true
     },
     "eye_row": {
      "band_rows": [
-      234,
-      244
+      205,
+      215
      ],
-     "head_row_w": 288,
-     "n_segments": 3,
+     "head_row_w": 216,
+     "n_segments": 2,
      "segments": [
       {
-       "x0": 258,
-       "x1": 299,
-       "w": 42,
-       "w_over_head": 0.146
+       "x0": 282,
+       "x1": 305,
+       "w": 24,
+       "w_over_head": 0.111
       },
       {
-       "x0": 312,
+       "x0": 318,
        "x1": 341,
-       "w": 30,
-       "w_over_head": 0.104
-      },
-      {
-       "x0": 348,
-       "x1": 389,
-       "w": 42,
-       "w_over_head": 0.146
+       "w": 24,
+       "w_over_head": 0.111
       }
      ],
-     "gap_columns": 6,
-     "fused_band_w_over_head": 0.146
+     "gap_columns": 12,
+     "fused_band_w_over_head": 0.111
     },
-    "l1": false,
+    "l1": true,
     "l2": true,
-    "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 on sunlit head 136.5 (ring 103.2 vs head 136.5 = 0.76x, vs disc 5.32x; pupil 0.14x report-only)",
+    "verdict": "PASS",
     "law_domain": "out-of-range",
-    "in_domain_verdict": "FAIL",
-    "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 103.2 vs head 136.5 = 0.76x, vs disc 5.32x)",
+    "in_domain_verdict": "PASS",
+    "in_domain_reason": "",
     "clearance": "ring-shape",
-    "pupil_contrast": 0.142,
-    "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.14x)",
-    "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.76x and pupil 0.14x report-only)"
+    "pupil_contrast": 0.386,
+    "pupil_contrast_advisory": "bright annulus present (arc 0.36) on a sunlit head",
+    "advisory": "ring shape clears (arc 0.36 >= 0.35; brightness 0.70x and pupil 0.39x report-only)",
+    "reason": "ring shape: cleared on sunlit head 126.7 (ratio domain 120.8; ring shape clears (arc 0.36 >= 0.35; brightness 0.70x and pupil 0.39x report-only))"
    }
   },
   "pacific_blue_tang_r": {
@@ -736,64 +679,58 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 52.6,
+    "head_mean_luma": 48.9,
     "content_wh": [
-     354,
-     342
+     336,
+     348
     ],
     "disc": {
      "r": 5,
-     "disc_luma": 21.7,
-     "disc_over_head": 0.413,
-     "ring_luma": 99.4,
-     "ring_over_head": 1.89,
-     "ring_over_disc": 4.573,
+     "disc_luma": 32.8,
+     "disc_over_head": 0.671,
+     "ring_luma": 84.2,
+     "ring_over_head": 1.721,
+     "ring_over_disc": 2.566,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      191,
-      155
+      342,
+      77
      ],
-     "pos_y_over_content": 0.418,
-     "arc": 0.609,
-     "ring_thr": 71.0,
+     "pos_y_over_content": 0.204,
+     "arc": 0.403,
+     "ring_thr": 82.1,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      150,
-      160
+      72,
+      82
      ],
-     "head_row_w": 288,
-     "n_segments": 4,
+     "head_row_w": 108,
+     "n_segments": 3,
      "segments": [
       {
-       "x0": 234,
-       "x1": 263,
-       "w": 30,
-       "w_over_head": 0.104
-      },
-      {
-       "x0": 270,
+       "x0": 276,
        "x1": 305,
-       "w": 36,
-       "w_over_head": 0.125
-      },
-      {
-       "x0": 390,
-       "x1": 419,
        "w": 30,
-       "w_over_head": 0.104
+       "w_over_head": 0.278
       },
       {
-       "x0": 486,
-       "x1": 509,
-       "w": 24,
-       "w_over_head": 0.083
+       "x0": 336,
+       "x1": 347,
+       "w": 12,
+       "w_over_head": 0.111
+      },
+      {
+       "x0": 372,
+       "x1": 383,
+       "w": 12,
+       "w_over_head": 0.111
       }
      ],
-     "gap_columns": 0,
-     "fused_band_w_over_head": 0.125
+     "gap_columns": 24,
+     "fused_band_w_over_head": 0.278
     },
     "l1": true,
     "l2": true,
@@ -806,58 +743,51 @@
    "head_on_cell": 4,
    "verdict": "FAIL",
    "measure": {
-    "head_mean_luma": 136.2,
+    "head_mean_luma": 138.2,
     "content_wh": [
-     360,
-     354
+     240,
+     360
     ],
     "disc": {
-     "r": 5,
-     "disc_luma": 80.8,
-     "disc_over_head": 0.593,
-     "ring_luma": 131.6,
-     "ring_over_head": 0.966,
-     "ring_over_disc": 1.629,
+     "r": 6,
+     "disc_luma": 72.9,
+     "disc_over_head": 0.527,
+     "ring_luma": 130.0,
+     "ring_over_head": 0.941,
+     "ring_over_disc": 1.783,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      431,
-      138
+      407,
+      144
      ],
-     "pos_y_over_content": 0.322,
+     "pos_y_over_content": 0.333,
      "arc": 0.0,
-     "ring_thr": 202.0,
+     "ring_thr": 186.6,
      "l1": false
     },
     "eye_row": {
      "band_rows": [
-      133,
-      143
+      138,
+      150
      ],
-     "head_row_w": 264,
-     "n_segments": 1,
-     "segments": [
-      {
-       "x0": 270,
-       "x1": 293,
-       "w": 24,
-       "w_over_head": 0.091
-      }
-     ],
+     "head_row_w": 162,
+     "n_segments": 0,
+     "segments": [],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.091
+     "fused_band_w_over_head": 0.0
     },
     "l1": false,
     "l2": false,
     "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 on sunlit head 136.2 (ring 131.6 vs head 136.2 = 0.97x, vs disc 1.63x; pupil 0.59x report-only)",
+    "reason": "ring edge: arc 0.00 < 0.35 on sunlit head 138.2 (ring 130.0 vs head 138.2 = 0.94x, vs disc 1.78x; pupil 0.53x report-only)",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
-    "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 131.6 vs head 136.2 = 0.97x, vs disc 1.63x)",
+    "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 130.0 vs head 138.2 = 0.94x, vs disc 1.78x)",
     "clearance": "ring-shape",
-    "pupil_contrast": 0.593,
-    "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.59x)",
-    "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.97x and pupil 0.59x report-only)"
+    "pupil_contrast": 0.527,
+    "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.53x)",
+    "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.94x and pupil 0.53x report-only)"
    }
   },
   "pink_maomao_r": {
@@ -880,52 +810,52 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 98.5,
+    "head_mean_luma": 98.1,
     "content_wh": [
-     408,
-     396
+     360,
+     390
     ],
     "disc": {
-     "r": 6,
-     "disc_luma": 54.5,
-     "disc_over_head": 0.553,
-     "ring_luma": 147.8,
-     "ring_over_head": 1.5,
-     "ring_over_disc": 2.712,
+     "r": 5,
+     "disc_luma": 39.3,
+     "disc_over_head": 0.4,
+     "ring_luma": 137.5,
+     "ring_over_head": 1.401,
+     "ring_over_disc": 3.499,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
       317,
       269
      ],
-     "pos_y_over_content": 0.588,
-     "arc": 0.658,
-     "ring_thr": 136.3,
+     "pos_y_over_content": 0.582,
+     "arc": 0.569,
+     "ring_thr": 132.5,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      263,
-      275
+      264,
+      274
      ],
-     "head_row_w": 366,
+     "head_row_w": 294,
      "n_segments": 2,
      "segments": [
       {
-       "x0": 414,
-       "x1": 461,
-       "w": 48,
-       "w_over_head": 0.131
+       "x0": 420,
+       "x1": 455,
+       "w": 36,
+       "w_over_head": 0.122
       },
       {
-       "x0": 486,
-       "x1": 545,
-       "w": 60,
-       "w_over_head": 0.164
+       "x0": 498,
+       "x1": 533,
+       "w": 36,
+       "w_over_head": 0.122
       }
      ],
-     "gap_columns": 18,
-     "fused_band_w_over_head": 0.164
+     "gap_columns": 6,
+     "fused_band_w_over_head": 0.122
     },
     "l1": true,
     "l2": true,
@@ -938,58 +868,52 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 97.0,
+    "head_mean_luma": 103.0,
     "content_wh": [
-     246,
+     114,
      504
     ],
     "disc": {
-     "r": 4,
-     "disc_luma": 16.5,
-     "disc_over_head": 0.17,
-     "ring_luma": 92.0,
-     "ring_over_head": 0.949,
-     "ring_over_disc": 5.589,
+     "r": 3,
+     "disc_luma": 25.4,
+     "disc_over_head": 0.247,
+     "ring_luma": 105.6,
+     "ring_over_head": 1.026,
+     "ring_over_disc": 4.159,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      289,
-      271
+      272,
+      302
      ],
-     "pos_y_over_content": 0.502,
-     "arc": 0.389,
-     "ring_thr": 130.9,
+     "pos_y_over_content": 0.563,
+     "arc": 0.35,
+     "ring_thr": 139.0,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      267,
-      275
+      299,
+      305
      ],
-     "head_row_w": 240,
-     "n_segments": 3,
+     "head_row_w": 114,
+     "n_segments": 2,
      "segments": [
       {
-       "x0": 168,
-       "x1": 191,
-       "w": 24,
-       "w_over_head": 0.1
+       "x0": 288,
+       "x1": 317,
+       "w": 30,
+       "w_over_head": 0.263
       },
       {
-       "x0": 198,
-       "x1": 251,
-       "w": 54,
-       "w_over_head": 0.225
-      },
-      {
-       "x0": 306,
-       "x1": 371,
-       "w": 66,
-       "w_over_head": 0.275
+       "x0": 348,
+       "x1": 359,
+       "w": 12,
+       "w_over_head": 0.105
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.275
+     "fused_band_w_over_head": 0.263
     },
     "l1": true,
     "l2": true,
@@ -1002,52 +926,64 @@
    "head_on_cell": 4,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 78.7,
+    "head_mean_luma": 90.8,
     "content_wh": [
-     252,
-     246
+     78,
+     252
     ],
     "disc": {
      "r": 4,
-     "disc_luma": 51.9,
-     "disc_over_head": 0.659,
-     "ring_luma": 87.7,
-     "ring_over_head": 1.115,
-     "ring_over_disc": 1.691,
+     "disc_luma": 52.9,
+     "disc_over_head": 0.583,
+     "ring_luma": 78.1,
+     "ring_over_head": 0.861,
+     "ring_over_disc": 1.477,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      400,
-      127
+      418,
+      152
      ],
-     "pos_y_over_content": 0.443,
-     "arc": 0.365,
-     "ring_thr": 129.7,
+     "pos_y_over_content": 0.532,
+     "arc": 0.356,
+     "ring_thr": 132.3,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      123,
-      131
+      148,
+      156
      ],
-     "head_row_w": 216,
-     "n_segments": 2,
+     "head_row_w": 78,
+     "n_segments": 4,
      "segments": [
       {
-       "x0": 228,
-       "x1": 257,
-       "w": 30,
-       "w_over_head": 0.139
+       "x0": 348,
+       "x1": 353,
+       "w": 6,
+       "w_over_head": 0.077
+      },
+      {
+       "x0": 372,
+       "x1": 383,
+       "w": 12,
+       "w_over_head": 0.154
       },
       {
        "x0": 396,
-       "x1": 419,
-       "w": 24,
-       "w_over_head": 0.111
+       "x1": 407,
+       "w": 12,
+       "w_over_head": 0.154
+      },
+      {
+       "x0": 414,
+       "x1": 425,
+       "w": 12,
+       "w_over_head": 0.154
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.139
+     "fused_band_w_over_head": 0.154
     },
     "l1": true,
     "l2": true,
@@ -1065,55 +1001,65 @@
    "sheet": "turn2_stripebelly_puffer_r.png",
    "class": "gated",
    "head_on_cell": 4,
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 89.0,
+    "head_mean_luma": 96.9,
     "content_wh": [
-     300,
-     300
+     162,
+     294
     ],
     "disc": {
-     "r": 4,
-     "disc_luma": 44.4,
-     "disc_over_head": 0.499,
-     "ring_luma": 103.2,
-     "ring_over_head": 1.159,
-     "ring_over_disc": 2.323,
+     "r": 3,
+     "disc_luma": 39.2,
+     "disc_over_head": 0.404,
+     "ring_luma": 102.4,
+     "ring_over_head": 1.056,
+     "ring_over_disc": 2.612,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      417,
-      151
+      416,
+      146
      ],
-     "pos_y_over_content": 0.403,
-     "arc": 0.365,
-     "ring_thr": 120.2,
+     "pos_y_over_content": 0.395,
+     "arc": 0.375,
+     "ring_thr": 130.9,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      147,
-      155
+      143,
+      149
      ],
-     "head_row_w": 276,
-     "n_segments": 1,
+     "head_row_w": 144,
+     "n_segments": 3,
      "segments": [
       {
-       "x0": 276,
-       "x1": 305,
-       "w": 30,
-       "w_over_head": 0.109
+       "x0": 324,
+       "x1": 341,
+       "w": 18,
+       "w_over_head": 0.125
+      },
+      {
+       "x0": 348,
+       "x1": 359,
+       "w": 12,
+       "w_over_head": 0.083
+      },
+      {
+       "x0": 414,
+       "x1": 437,
+       "w": 24,
+       "w_over_head": 0.167
       }
      ],
-     "gap_columns": 36,
-     "fused_band_w_over_head": 0.109
+     "gap_columns": 0,
+     "fused_band_w_over_head": 0.167
     },
     "l1": true,
-    "l2": false,
-    "verdict": "FAIL",
-    "reason": "fused band (eye row lacks bright gap)"
-   },
-   "instrument_limit": "measured cause is an eye narrower than the width floor, NOT fused paint (pilot/fused_band_anatomy.py: \"eye below the width floor (not fusion)\") - an instrument limit, per VERIFY-58"
+    "l2": true,
+    "verdict": "PASS"
+   }
   },
   "yellow_tang_r": {
    "sheet": "turn2_yellow_tang_r.png",
@@ -1121,51 +1067,64 @@
    "head_on_cell": 4,
    "verdict": "FAIL",
    "measure": {
-    "head_mean_luma": 150.7,
+    "head_mean_luma": 158.8,
     "content_wh": [
-     246,
-     420
+     234,
+     438
     ],
     "disc": {
-     "r": 4,
-     "disc_luma": 45.6,
-     "disc_over_head": 0.303,
-     "ring_luma": 117.2,
-     "ring_over_head": 0.778,
-     "ring_over_disc": 2.569,
+     "r": 8,
+     "disc_luma": 32.7,
+     "disc_over_head": 0.206,
+     "ring_luma": 131.6,
+     "ring_over_head": 0.828,
+     "ring_over_disc": 4.03,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      313,
-      214
+      302,
+      218
      ],
-     "pos_y_over_content": 0.467,
+     "pos_y_over_content": 0.484,
      "arc": 0.0,
-     "ring_thr": 203.4,
+     "ring_thr": 214.4,
      "l1": false
     },
     "eye_row": {
      "band_rows": [
       210,
-      218
+      226
      ],
-     "head_row_w": 246,
-     "n_segments": 0,
-     "segments": [],
+     "head_row_w": 162,
+     "n_segments": 2,
+     "segments": [
+      {
+       "x0": 288,
+       "x1": 311,
+       "w": 24,
+       "w_over_head": 0.148
+      },
+      {
+       "x0": 390,
+       "x1": 407,
+       "w": 18,
+       "w_over_head": 0.111
+      }
+     ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.0
+     "fused_band_w_over_head": 0.148
     },
     "l1": false,
-    "l2": false,
+    "l2": true,
     "verdict": "FAIL",
-    "reason": "ring edge: arc 0.00 < 0.35 on sunlit head 150.7 (ring 117.2 vs head 150.7 = 0.78x, vs disc 2.57x; pupil 0.30x report-only)",
+    "reason": "ring edge: arc 0.00 < 0.35 on sunlit head 158.8 (ring 131.6 vs head 158.8 = 0.83x, vs disc 4.03x; pupil 0.21x report-only)",
     "law_domain": "out-of-range",
     "in_domain_verdict": "FAIL",
-    "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 117.2 vs head 150.7 = 0.78x, vs disc 2.57x)",
+    "in_domain_reason": "ring edge: arc 0.00 < 0.35 (ring 131.6 vs head 158.8 = 0.83x, vs disc 4.03x)",
     "clearance": "ring-shape",
-    "pupil_contrast": 0.303,
-    "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.30x)",
-    "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.78x and pupil 0.30x report-only)"
+    "pupil_contrast": 0.206,
+    "pupil_contrast_advisory": "dark pupil reads against the sunlit head (0.21x)",
+    "advisory": "ring shape absent (arc 0.00 < 0.35; brightness 0.83x and pupil 0.21x report-only)"
    }
   }
  }

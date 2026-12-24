@@ -268,6 +268,25 @@ def check_species(stem, rep, fish_dir=FISH, swim_dir=FISH):
     else:
         ok('%s tone ratio %.3f' % (stem, ratio))
 
+    # G9: midpoint mirror-swap symmetry (2026-12-24 queen_angelfish C-bend tail-teleport law).
+    # Uncapped 3D species cross r[4] -> l[4] = fliplr(r[4]) at yaw=90 deg; cell 4 must stay
+    # horizontally centred (|cx(l4)-cx(r4)| <= 2.5 px) and silhouette-symmetric (IoU >= 0.65)
+    # so the tail never teleports across the face mid-turn.
+    if rep.get('source') != 'direct-2D flat card (photo route)':
+        r4 = a[:, 4 * cell_w:5 * cell_w]
+        l4 = np.fliplr(r4)
+        m_r4 = r4[..., 3] > OPAQUE
+        m_l4 = l4[..., 3] > OPAQUE
+        iou_mid = float((m_r4 & m_l4).sum()) / max(1, int((m_r4 | m_l4).sum()))
+        dx_mid = abs(float(np.where(m_l4)[1].mean()) - float(np.where(m_r4)[1].mean()))
+        info['midpoint_sym_iou'] = round(iou_mid, 4)
+        info['midpoint_sym_dx_px'] = round(dx_mid, 2)
+        if dx_mid > 2.5 or iou_mid < 0.65:
+            fail('%s G9 midpoint r4->l4 mirror jump: dx=%.2fpx (>2.5) or IoU=%.3f (<0.65)'
+                 % (stem, dx_mid, iou_mid))
+        else:
+            ok('%s midpoint r4->l4 symmetry: IoU=%.3f dx=%.2fpx' % (stem, iou_mid, dx_mid))
+
     # report cross-checks (pivot recorded, mirror flag honest)
     if not rep.get('mirror_exact'):
         fail('%s report says mirror_exact false' % stem)

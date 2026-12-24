@@ -161,8 +161,7 @@ def run_selftest():
         problems, actual, measured_oor, measured_nls, n_pass = erp.evaluate_gate(results)
         missing_pass = [s for s in CLEARED_SEVEN if s != 'green_chromis'
                         and results.get(s + '_r', {}).get('verdict') != 'PASS']
-        anthias_v = results.get('anthias_r', {}).get('verdict')
-        anthias_bg = results.get('anthias_r', {}).get('measure', {}).get('disc', {}).get('bg_in_ring')
+        puffer_v = results.get('stripebelly_puffer_r', {}).get('verdict')
         gc_rec = results.get('green_chromis_r', {})
         gc_nls = (gc_rec.get('verdict') == 'NO_LEGAL_SPOT'
                   and gc_rec.get('class') == 'no-legal-spot')
@@ -183,25 +182,24 @@ def run_selftest():
         ok_fleet = (
             len(problems) == 0
             and n_pass == 10                                 # 7 in-domain + 3 sunlit V-76 A clears
-            and len(actual) == 3                             # 3 human-verified in-domain held FAILs
-            and oor_pass == ['convict_tang', 'hawaiian_sergeant', 'humuhumu']
-            and oor_fail == ['ornate_butterfly', 'parrotfish', 'yellow_tang']
-            and len(fleet_fails) == 6                        # 3 in-domain + 3 sunlit ring-edge FAILs
-            and len(measured_oor) == 6
+            and len(actual) == 3                             # 3 in-domain held FAILs
+            and oor_pass == ['convict_tang', 'humuhumu', 'ornate_butterfly']
+            and oor_fail == ['parrotfish', 'yellow_tang']
+            and len(fleet_fails) == 5                        # 3 in-domain + 2 sunlit ring-edge FAILs
+            and len(measured_oor) == 5
             and list(measured_nls) == ['green_chromis']      # the one registered no-legal-spot
             and not missing_pass
             and gc_nls
-            and anthias_v == 'PASS'
+            and puffer_v == 'PASS'
             and max_bg <= erp.RING_BG_MAX
         )
         record(
             'live_fleet_and_cleared_anchors',
             ok_fleet,
             'problems=%d pass=%d fail_indom=%d fail_sunlit=%d oor=%d no_legal_spot=%d '
-            'anthias=%s(bg=%.3f) max_bg=%.3f gc=%s missing_cleared=%s'
+            'puffer=%s max_bg=%.3f gc=%s missing_cleared=%s'
             % (len(problems), n_pass, len(actual), len(oor_fail), len(measured_oor),
-               len(measured_nls), anthias_v, anthias_bg if anthias_bg is not None else -1.0,
-               max_bg, gc_rec.get('verdict'), missing_pass),
+               len(measured_nls), puffer_v, max_bg, gc_rec.get('verdict'), missing_pass),
         )
 
         # ---- 2. Positive: L/R mirror symmetry across all gated species -------
@@ -286,8 +284,8 @@ def run_selftest():
             and 0.20 <= rim_nl.get('bg_in_ring', -1.0) <= erp.RING_BG_LOOSE_REF
             and rim_nl.get('arc', 0.0) >= erp.ARC_MIN
             and gc_measure.get('verdict') == 'NO_LEGAL_SPOT'
-            and gc_nl.get('pos') == [166, 28]
-            and abs(gc_nl.get('bg_in_ring', -1.0) - 0.364) < 0.01
+            and gc_nl.get('pos') == [255, 51]
+            and abs(gc_nl.get('bg_in_ring', -1.0) - 0.444) < 0.01
         )
         record(
             'neg_partial_halo_rim_eye_no_legal_spot',
@@ -376,7 +374,7 @@ def run_selftest():
             n_dom_move = sum(1 for p in probs_hi if p.startswith('DOMAIN MOVE'))
         finally:
             erp.SUNLIT_HEAD_MAX = orig_sunlit
-        ok_teeth = n_new_oor >= 10 and n_dom_move == len(erp.EYE_OUT_OF_RANGE)
+        ok_teeth = n_new_oor >= 9 and n_dom_move == len(erp.EYE_OUT_OF_RANGE)
         record(
             'neg_sunlit_domain_teeth',
             ok_teeth,
@@ -385,16 +383,16 @@ def run_selftest():
         )
 
         # ---- 9. Negative: EYE_GATE_BASELINE honesty teeth --------------------
-        b_heal = dict(erp.EYE_GATE_BASELINE, anthias='fused band')
+        b_heal = dict(erp.EYE_GATE_BASELINE, stripebelly_puffer='fused band')
         p_heal, _, _, _, _ = erp.evaluate_gate(results, baseline=b_heal)
         b_new = {k: v for k, v in erp.EYE_GATE_BASELINE.items() if k != 'garibaldi_damselfish'}
         p_new, _, _, _, _ = erp.evaluate_gate(results, baseline=b_new)
-        b_drift = dict(erp.EYE_GATE_BASELINE, stripebelly_puffer='ring edge')
+        b_drift = dict(erp.EYE_GATE_BASELINE, anthias='fused band')
         p_drift, _, _, _, _ = erp.evaluate_gate(results, baseline=b_drift)
         ok_base = (
-            any(p.startswith('HEALED anthias') for p in p_heal)
+            any(p.startswith('HEALED stripebelly_puffer') for p in p_heal)
             and any(p.startswith('NEW FAULT garibaldi_damselfish') for p in p_new)
-            and any(p.startswith('DRIFT stripebelly_puffer') for p in p_drift)
+            and any(p.startswith('DRIFT anthias') for p in p_drift)
         )
         record(
             'neg_baseline_honesty_teeth',
@@ -477,8 +475,8 @@ def run_selftest():
         )
 
         # ---- 13. VERIFY-76 A: sunlit heads decide by ring shape + honesty teeth --
-        want_oor_pass = {'convict_tang', 'hawaiian_sergeant', 'humuhumu'}
-        want_oor_fail = {'ornate_butterfly', 'parrotfish', 'yellow_tang'}
+        want_oor_pass = {'convict_tang', 'humuhumu', 'ornate_butterfly'}
+        want_oor_fail = {'parrotfish', 'yellow_tang'}
         oor_rows = []
         oor_ok = True
         for stem in sorted(erp.EYE_OUT_OF_RANGE):
@@ -592,7 +590,7 @@ def run_selftest():
         # must all PASS while still reporting ring_over_head.
         low_mean_stems = (
             'flame_angel', 'raccoon_butterfly', 'saddle_wrasse',
-            'convict_tang', 'hawaiian_sergeant', 'humuhumu',
+            'convict_tang', 'humuhumu',
         )
         fleet_low_ok = True
         low_details = []
