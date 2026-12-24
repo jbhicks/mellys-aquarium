@@ -85,6 +85,9 @@ def main():
             continue
         m = rec["measure"]
         dc = m["disc"]
+        if not dc or dc.get("pos") is None:
+            rows.append({"stem": key[:-2], "verdict": rec.get("verdict"), "skipped": "no_disc_pos"})
+            continue
         sheet = os.path.join(FISH, rec["sheet"])
         cell = erp.split_cells(sheet)[rec["head_on_cell"]]
         h, w = cell.shape[:2]

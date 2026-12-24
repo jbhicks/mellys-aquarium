@@ -59,10 +59,12 @@ import os
 import re
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
 import zipfile
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -1155,6 +1157,96 @@ sub Main()
     end if
     fmReport("FM09-BANK", bFails = 0, bWhy)
 
+    ' ---- FM09-LIGHT-DIM (V-79): turn2ArtFor / bankArtFor / turnArtFor dusk/night dimming ----
+    dimCtx = {
+        turn2Art: {}, turn2KiB: 0,
+        bankArt: {}, bankKiB: 0,
+        turnArt: {}, turnKiB: 0,
+        artSets: { dim_probe: { bytes: 0 } },
+        artDrops: 0,
+        lightBucket: 0
+    }
+    dFails = 0 : dWhy = ""
+    dimProbeR = CreateObject("roBitmap", { width: 16, height: 16, AlphaEnable: true })
+    t2Lum = [0, 0, 0] : bkLum = [0, 0, 0] : t1Lum = [0, 0, 0]
+    t2Kib0 = 0 : bkKib0 = 0 : t1Kib0 = 0
+    for lb = 0 to 2
+        dimCtx.lightBucket = lb
+        expLf = lightFactor(lb)
+        a2 = turn2ArtFor(dimCtx, "dim_probe")
+        ab = bankArtFor(dimCtx, "dim_probe")
+        a1 = turnArtFor(dimCtx, "dim_probe")
+        if a2 = invalid or ab = invalid or a1 = invalid then
+            dFails = dFails + 1 : dWhy = dWhy + "lb" + stri(lb).trim() + ":load-invalid | "
+        else
+            if abs(a2.lf - expLf) > 0.001 or abs(ab.lf - expLf) > 0.001 or abs(a1.lf - expLf) > 0.001 then
+                dFails = dFails + 1 : dWhy = dWhy + "lb" + stri(lb).trim() + ":lf-mismatch | "
+            end if
+            if lb = 0 then
+                t2Kib0 = dimCtx.turn2KiB : bkKib0 = dimCtx.bankKiB : t1Kib0 = dimCtx.turnKiB
+                if t2Kib0 <= 0 or bkKib0 <= 0 or t1Kib0 <= 0 then
+                    dFails = dFails + 1 : dWhy = dWhy + "lb0:zero-kib | "
+                end if
+            else
+                if dimCtx.turn2KiB <> t2Kib0 or dimCtx.bankKiB <> bkKib0 or dimCtx.turnKiB <> t1Kib0 then
+                    dFails = dFails + 1 : dWhy = dWhy + "lb" + stri(lb).trim() + ":kib-leak | "
+                end if
+            end if
+            ' Repeated cache hit at same lb must not grow KiB
+            turn2ArtFor(dimCtx, "dim_probe")
+            bankArtFor(dimCtx, "dim_probe")
+            turnArtFor(dimCtx, "dim_probe")
+            if dimCtx.turn2KiB <> t2Kib0 or dimCtx.bankKiB <> bkKib0 or dimCtx.turnKiB <> t1Kib0 then
+                dFails = dFails + 1 : dWhy = dWhy + "lb" + stri(lb).trim() + ":cache-double-charge | "
+            end if
+            ' Sample red channel of rendered cell 0 for each sheet
+            dimProbeR.Clear(&H00000000) : dimProbeR.DrawObject(0, 0, a2.right[0]) : dimProbeR.Finish()
+            t2Lum[lb] = dimProbeR.GetByteArray(4, 4, 1, 1)[0]
+            dimProbeR.Clear(&H00000000) : dimProbeR.DrawObject(0, 0, ab.right[0]) : dimProbeR.Finish()
+            bkLum[lb] = dimProbeR.GetByteArray(4, 4, 1, 1)[0]
+            dimProbeR.Clear(&H00000000) : dimProbeR.DrawObject(0, 0, a1.right[0]) : dimProbeR.Finish()
+            t1Lum[lb] = dimProbeR.GetByteArray(4, 4, 1, 1)[0]
+        end if
+    end for
+    if not (t2Lum[0] > t2Lum[1] and t2Lum[1] > t2Lum[2] and t2Lum[2] > 0) then
+        dFails = dFails + 1 : dWhy = dWhy + "t2-dim-not-monotone | "
+    end if
+    if not (bkLum[0] > bkLum[1] and bkLum[1] > bkLum[2] and bkLum[2] > 0) then
+        dFails = dFails + 1 : dWhy = dWhy + "bk-dim-not-monotone | "
+    end if
+    if not (t1Lum[0] > t1Lum[1] and t1Lum[1] > t1Lum[2] and t1Lum[2] > 0) then
+        dFails = dFails + 1 : dWhy = dWhy + "t1-dim-not-monotone | "
+    end if
+    ' Return to day (lb=0) must restore full brightness and exact KiB
+    dimCtx.lightBucket = 0
+    a2Day = turn2ArtFor(dimCtx, "dim_probe")
+    abDay = bankArtFor(dimCtx, "dim_probe")
+    a1Day = turnArtFor(dimCtx, "dim_probe")
+    if a2Day = invalid or abDay = invalid or a1Day = invalid then
+        dFails = dFails + 1 : dWhy = dWhy + "day-restore-invalid | "
+    else
+        dimProbeR.Clear(&H00000000) : dimProbeR.DrawObject(0, 0, abDay.right[0]) : dimProbeR.Finish()
+        if dimProbeR.GetByteArray(4, 4, 1, 1)[0] <> bkLum[0] then
+            dFails = dFails + 1 : dWhy = dWhy + "day-restore-luma-mismatch | "
+        end if
+    end if
+    ' Missing species caches invalid cleanly with zero KiB impact
+    if turn2ArtFor(dimCtx, "no_such_fish_xyz") <> invalid or bankArtFor(dimCtx, "no_such_fish_xyz") <> invalid or turnArtFor(dimCtx, "no_such_fish_xyz") <> invalid then
+        dFails = dFails + 1 : dWhy = dWhy + "missing-not-invalid | "
+    end if
+    if not (dimCtx.turn2Art.DoesExist("no_such_fish_xyz") and dimCtx.bankArt.DoesExist("no_such_fish_xyz") and dimCtx.turnArt.DoesExist("no_such_fish_xyz")) then
+        dFails = dFails + 1 : dWhy = dWhy + "missing-not-cached | "
+    end if
+    ' dropArtSet refunds all 3 KiB counters back to 0
+    dropArtSet(dimCtx, "dim_probe")
+    if dimCtx.turn2KiB <> 0 or dimCtx.bankKiB <> 0 or dimCtx.turnKiB <> 0 then
+        dFails = dFails + 1 : dWhy = dWhy + "drop-kib-leak | "
+    end if
+    if dFails = 0 then
+        dWhy = "t2=" + stri(t2Lum[0]).trim() + ">" + stri(t2Lum[1]).trim() + ">" + stri(t2Lum[2]).trim() + " bk=" + stri(bkLum[0]).trim() + ">" + stri(bkLum[1]).trim() + ">" + stri(bkLum[2]).trim() + " t1=" + stri(t1Lum[0]).trim() + ">" + stri(t1Lum[1]).trim() + ">" + stri(t1Lum[2]).trim() + " kib-exact+neg-cache+drop-refund ok"
+    end if
+    fmReport("FM09-LIGHT-DIM", dFails = 0, dWhy)
+
     print "FISH_MOTION_LAWS DONE"
 end sub
 '''.replace("__REEF_Y__", str(reef_y))
@@ -1190,6 +1282,31 @@ BANK_MUTATIONS = [
 ]
 
 
+def _make_solid_png(width, height, rgba=(240, 220, 200, 255)):
+    """Pure-stdlib solid RGBA PNG builder for FM09-LIGHT-DIM runtime proof."""
+    raw = bytearray()
+    row = bytes(rgba) * width
+    for _ in range(height):
+        raw.append(0)
+        raw.extend(row)
+
+    def chunk(tag, data):
+        body = tag + data
+        return (
+            struct.pack(">I", len(data))
+            + body
+            + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(bytes(raw)))
+        + chunk(b"IEND", b"")
+    )
+
+
 def build_zip(zip_path, reef_y, mutations=()):
     """Pack source/ into a BrightScript zip.
 
@@ -1206,11 +1323,19 @@ def build_zip(zip_path, reef_y, mutations=()):
             rel = os.path.relpath(fp, ROOT).replace("\\", "/")
             files[rel] = fh.read()
 
+    probe_pngs = {
+        "images/fish/turn2_dim_probe_r.png": _make_solid_png(80, 16),
+        "images/fish/bank_dim_probe_r.png": _make_solid_png(32, 16),
+        "images/fish/turn_dim_probe_r.png": _make_solid_png(48, 16),
+    }
+
     def write_zip(path, contents):
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("manifest", MANIFEST)
             for rel in sorted(contents):
                 z.writestr(rel, contents[rel])
+            for rel, blob in sorted(probe_pngs.items()):
+                z.writestr(rel, blob)
             z.writestr("source/zz_fish_motion_laws.brs", make_testmain(reef_y))
 
     write_zip(zip_path, files)
