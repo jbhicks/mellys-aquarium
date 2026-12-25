@@ -6,7 +6,7 @@ and deployment the easiest path.
 
 ## ROKU-01 — Mandatory compile/package/art preflight and safe deployment
 
-**Priority/status:** M0/M5 / Done — preflight/deploy gate chain wired and witnessed through v0.25.48 (deployed on .158 and witnessed 2026-12-09, identity aedf2b5f); next bundle deploy stays separately gated on APPROVALS row 102 and device availability
+**Priority/status:** M0/M5 / Done — preflight/deploy gate chain wired and witnessed through `v0.25.50` (deployed on `.158` and `VERIFY OK [PRODUCTION]` 2026-12-24, `4141eab`, `md5 ce696f9c`)
 
 ### Current evidence
 
@@ -138,7 +138,7 @@ readable without requiring a big-bang rewrite or new runtime dependency.
 
 ## ROKU-03 — Device memory, reboot, and long-soak confidence
 
-**Priority/status:** M0/M5 / Verification — local log forensics: 2,856 LIVE stats samples across 4 logs read 0 below 25 fps, 0 error lines, memLevel normal; Dec 7 device-t resets adjudicated device-in-use (Hulu foreground), not crashes. .158 off LAN at 2026-12-24 check (ping 100% loss, ECP timeout); representative day-load species-churn soak resumes when device returns
+**Priority/status:** M0/M5 / Verification — local log forensics: 2,856 LIVE stats samples across 4 logs read 0 below 25 fps, 0 error lines, memLevel normal; Dec 7 device-t resets adjudicated device-in-use (Hulu foreground), not crashes. `.158` is ONLINE running `v0.25.50` (deployed + `VERIFY OK [PRODUCTION]` 2026-12-24, `4141eab`, `developer-enabled=true`); passive `v0.25.50` day-load species-churn soak + `APPROVALS` 118 24h RC variant soak open
 
 **2026-11-27 attempt:** a reconnect loop was armed against the witnessed
 v0.25.41 Option A package (`817156aa…`) for a >15-minute day/night soak. After
@@ -273,7 +273,7 @@ work, or captures a different tree than the report claims.
 
 ## ROKU-05 — Fish-art byte budget and graceful eviction (v0.25.30)
 
-**Priority/status:** M5 / Implemented in build 45 (V-30/V-36/V-38); light-rebuild (replaces) budget-guard gap closed on main (shared enforceFishArtBudget sweep + brs-node law rok05-rebuild-budget in QUICK, 2026-12-24). Soak forensics: v0.25.48 had 0 evictions because store-delta ran 6 starters (live=6, fishArtKiB max 11,545 of 40,960 KiB, libBaseUrl dormant by plan gate); v0.25.47 23-species resident sum was 40,337 KiB (623 KiB under trigger). Hardware eviction-on-load witness remains open
+**Priority/status:** M5 / Verification — implemented in build 45 (`V-30`/`V-36`/`V-38`), `rok05-rebuild-budget` QUICK law + `APPROVALS` 111 sim eviction proof accepted (`v36_multiretire_law.py` + `rok05_rebuild_budget_law.py`), and deployed LIVE in `v0.25.50` on `.158` (`4141eab`). Forensics: `v0.25.48` had 0 evictions (6 starters, `fishArtKiB` max 11,545 KiB); `v0.25.47` 23-species sum was 40,337 KiB (623 KiB under 40,960 KiB trigger). Passive `v0.25.50` day-load soak / `APPROVALS` 118 24h RC soak remains
 
 ### Current evidence
 
