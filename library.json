@@ -33,8 +33,8 @@
       "queen_angelfish",
       "yellow_tang"
     ],
-    "total_bytes": 3008330,
-    "total_mib": 2.87
+    "total_bytes": 2978276,
+    "total_mib": 2.84
   },
   "creatures": {
     "assets": {},
@@ -160,16 +160,16 @@
       ],
       "sheets": {
         "r": {
-          "adler32": "9bbddb3a",
-          "disk_bytes": 105080,
+          "adler32": "5ee21f45",
+          "disk_bytes": 107780,
           "file": "images/fish/clown_wrasse_r.png",
-          "sha256": "f5821ce09db678c70ace49224f655c4230b6351128b78689af226a3097254e8b"
+          "sha256": "be4fa864bdaf3a0aa5f10bf0cd2b89111c7f4b7574d49abc6f7da7de7b99ad88"
         },
         "turn2_r": {
-          "adler32": "d5d185e0",
-          "disk_bytes": 32284,
+          "adler32": "be370405",
+          "disk_bytes": 31466,
           "file": "images/fish/turn2_clown_wrasse_r.png",
-          "sha256": "d20a7c83332a6edb1a2bcbc47eef356af1dc750609f8b803dd63ccf848a3ca6d"
+          "sha256": "92734f081aa54e51bb15513e86d99f17fa6da67bb8ac871a6c9513c343bd31b2"
         }
       },
       "stem": "clown_wrasse",
@@ -304,16 +304,16 @@
           "sha256": "daabce91dd1a5d01191ae796b72d88f77411f2196bfd52a4f398217bb227fea3"
         },
         "r": {
-          "adler32": "2abb8a67",
-          "disk_bytes": 73922,
+          "adler32": "8c3c7288",
+          "disk_bytes": 70519,
           "file": "images/fish/hawaiian_sergeant_r.png",
-          "sha256": "a72c08bc415199e0541265aea7fe2153c63eddf514f89dbeee225115a2ec8098"
+          "sha256": "e9f841bb1610f633c8ba905f16c3a767fbd66cc188d92236acc974d61ee9eae5"
         },
         "turn2_r": {
-          "adler32": "b969c1da",
-          "disk_bytes": 23256,
+          "adler32": "d4f3b47b",
+          "disk_bytes": 20492,
           "file": "images/fish/turn2_hawaiian_sergeant_r.png",
-          "sha256": "4f122e8d84596c1d921ed6343569a8675400a0ab1c65ba24efa8b8f40dbe9d4b"
+          "sha256": "2cfc05b2b98381d463edd6f0868188ba0cc83ac5f512035f8b72cdcd62d0afad"
         }
       },
       "stem": "hawaiian_sergeant",
@@ -394,16 +394,16 @@
       ],
       "sheets": {
         "r": {
-          "adler32": "3f0329d8",
-          "disk_bytes": 141328,
+          "adler32": "42f1e2dd",
+          "disk_bytes": 140164,
           "file": "images/fish/milletseed_butterfly_r.png",
-          "sha256": "6e1590fdbc900a979d041f6b9efdd249aa6ed7c4266abc9fba64438e8c11b5da"
+          "sha256": "49838ea19301c81934de3dcf1b38ada67200ae2b212fcf58c97dc21efb02de0c"
         },
         "turn2_r": {
-          "adler32": "088711f5",
-          "disk_bytes": 41909,
+          "adler32": "5ae08d8e",
+          "disk_bytes": 39418,
           "file": "images/fish/turn2_milletseed_butterfly_r.png",
-          "sha256": "9e778e7999bb3f93a2c785fdb00028fd015cee9712a3ce0fae9a8cc8aa26f037"
+          "sha256": "ef53c02c1e8ba3a388ca3a5fd57577cfc39741308e29d301fe78f80aa2ee7ec5"
         }
       },
       "stem": "milletseed_butterfly",
@@ -580,16 +580,16 @@
       ],
       "sheets": {
         "r": {
-          "adler32": "0587dc38",
-          "disk_bytes": 76634,
+          "adler32": "dde9a6d8",
+          "disk_bytes": 68752,
           "file": "images/fish/pink_maomao_r.png",
-          "sha256": "b85217ddf600f74f41e7e9a7f5b7bbfa72ea10832ae1fee90d773738e831bf4b"
+          "sha256": "34049643e2dd0087920dc13781fbc05762e7589178f909d0b961bf4e1fe6d485"
         },
         "turn2_r": {
-          "adler32": "594e864b",
-          "disk_bytes": 25598,
+          "adler32": "68e13b3c",
+          "disk_bytes": 21441,
           "file": "images/fish/turn2_pink_maomao_r.png",
-          "sha256": "a06a796a732680223a7c701c91ce123eb596b9b8a272de865acbbc7fda55438b"
+          "sha256": "d419ee4d738f2fbef92ba359dc5ee3217f6ef835745c1602bec2594496528df3"
         }
       },
       "stem": "pink_maomao",
@@ -622,16 +622,16 @@
       ],
       "sheets": {
         "r": {
-          "adler32": "0c622fda",
-          "disk_bytes": 113980,
+          "adler32": "5eb656a8",
+          "disk_bytes": 117072,
           "file": "images/fish/pyramid_butterfly_r.png",
-          "sha256": "d0593ab1dbc3618384e7312d2890f4eba2fece89fc7c027a58fcf9f874dc6a3f"
+          "sha256": "67f696137c68432cdbae761440d7fd5e46b2d605aedcb511115d1cee37b00849"
         },
         "turn2_r": {
-          "adler32": "74b87c2c",
-          "disk_bytes": 35934,
+          "adler32": "271b93d4",
+          "disk_bytes": 34038,
           "file": "images/fish/turn2_pyramid_butterfly_r.png",
-          "sha256": "3997e14a582516b8f82f11b62a893c317576c28b9f2d51a202a8ffb862c7d68b"
+          "sha256": "9a2847ec6ee7328ea194ce5dbe4faa7adf84c2b4bf087ee138d7718c256cc66f"
         }
       },
       "stem": "pyramid_butterfly",
@@ -766,16 +766,16 @@
           "sha256": "f4b6306cc5dde5ffc3da29cc7965c6f84a049e80bebae6428064f99fe70b9fa2"
         },
         "r": {
-          "adler32": "9e834781",
-          "disk_bytes": 125472,
+          "adler32": "6e2f8629",
+          "disk_bytes": 118488,
           "file": "images/fish/spotfin_r.png",
-          "sha256": "d1e952ac2b9e732db7fabdab73f321345ebc1bb88118ed8c55b63e9434e813d2"
+          "sha256": "abc3e45cfe0006b8893feec9ee83bea000f803a251fc5550664df0d62c02333a"
         },
         "turn2_r": {
-          "adler32": "d4a99111",
-          "disk_bytes": 37846,
+          "adler32": "3304355a",
+          "disk_bytes": 33559,
           "file": "images/fish/turn2_spotfin_r.png",
-          "sha256": "68a171e1c103037817926bc5bcf9149d1ba53ad80d12d39c893254e72d0a4be9"
+          "sha256": "e55fddf312ff2694ed2bd9f32f1713bd37aa3ab3a60c318918b168974df2927a"
         }
       },
       "stem": "spotfin",
@@ -892,7 +892,7 @@
   },
   "scenery": {
     "assets": {},
-    "decoded_bytes": 6892416,
+    "decoded_bytes": 6832448,
     "disk_bytes": 0
   },
   "schema": "lib-01",
@@ -900,11 +900,11 @@
   "summary": {
     "budget_safety_margin_pct": 60.1,
     "budget_verified": true,
-    "channel_steady_state_ram_bytes": 24083623,
-    "channel_steady_state_ram_mib": 22.97,
+    "channel_steady_state_ram_bytes": 24023655,
+    "channel_steady_state_ram_mib": 22.91,
     "total_catalog_species": 24,
-    "total_disk_bytes": 13646809,
-    "total_disk_mib": 13.01,
+    "total_disk_bytes": 13557702,
+    "total_disk_mib": 12.93,
     "total_tracked_assets": 195,
     "worst_case_top7_active_bytes": 16723175,
     "worst_case_top7_active_mib": 15.95
