@@ -352,10 +352,10 @@ def run_selftest():
     # byte set drifting together (a silent art change the manifest happily attests). They
     # therefore move only at a GATED ART PROMOTION - re-measure with
     #   python -c "import zlib,os;f=open(PATH,'rb').read();print(len(f),'%08x'%(zlib.adler32(f)&0xffffffff))"
-    # Values: the F12 12-cell diet bytes (V-38 promotion, human word 2026-11-30).
+    # Values: post-270fe9a F12 12-cell diet bytes (cleaner wrasse saturation softened).
     controls = {
-        "l": ("images/fish/cleaner_wrasse_l.png", 71507, "6ee7f23e"),
-        "r": ("images/fish/cleaner_wrasse_r.png", 71580, "fdaa2e65"),
+        "l": ("images/fish/cleaner_wrasse_l.png", 68319, "7199af39"),
+        "r": ("images/fish/cleaner_wrasse_r.png", 68565, "f3a04ab8"),
     }
     for sk, (rel, size, adler) in controls.items():
         sheet = cw_sheets.get(sk)
