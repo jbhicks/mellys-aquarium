@@ -1312,6 +1312,105 @@ sub Main()
     end if
     fmReport("FM10-VISUAL-LAWS", vFails = 0, vWhy)
 
+    ' ---- FM11-REALISM-LOCKS: mid/far turn scaling + exact KiB refund, live bank curvature/flee, night bubble dim ----
+    rFails = 0 : rWhy = ""
+    ' (a) Mid/far turn1 + turn2 scale strictly down by depth bucket and refund KiB to exact 0
+    bCtx = {
+        turn2Art: {}, turn2KiB: 0,
+        turnArt: {}, turnKiB: 0,
+        bankArt: {}, bankKiB: 0,
+        artSets: { dim_probe: { bytes: 0 } },
+        artDrops: 0,
+        lightBucket: 0,
+        buckets: depthBuckets()
+    }
+    t1b0 = turnArtFor(bCtx, "dim_probe", 0)
+    t1b1 = turnArtFor(bCtx, "dim_probe", 1)
+    t1b2 = turnArtFor(bCtx, "dim_probe", 2)
+    t2b0 = turn2ArtFor(bCtx, "dim_probe", 0)
+    t2b1 = turn2ArtFor(bCtx, "dim_probe", 1)
+    t2b2 = turn2ArtFor(bCtx, "dim_probe", 2)
+    if t1b0 = invalid or t1b1 = invalid or t1b2 = invalid or not (t1b2.fw < t1b1.fw and t1b1.fw < t1b0.fw) then
+        rFails = rFails + 1 : rWhy = rWhy + "turn1-bucket-scale | "
+    end if
+    if t2b0 = invalid or t2b1 = invalid or t2b2 = invalid or not (t2b2.fw < t2b1.fw and t2b1.fw < t2b0.fw) then
+        rFails = rFails + 1 : rWhy = rWhy + "turn2-bucket-scale | "
+    end if
+    k1Before = bCtx.turnKiB : k2Before = bCtx.turn2KiB
+    turnArtFor(bCtx, "dim_probe", 1)
+    turn2ArtFor(bCtx, "dim_probe", 2)
+    if bCtx.turnKiB <> k1Before or bCtx.turn2KiB <> k2Before then
+        rFails = rFails + 1 : rWhy = rWhy + "bucket-cache-double-charge | "
+    end if
+    dropArtSet(bCtx, "dim_probe")
+    if bCtx.turnKiB <> 0 or bCtx.turn2KiB <> 0 then
+        rFails = rFails + 1 : rWhy = rWhy + "bucket-drop-kib-leak(" + stri(bCtx.turnKiB).trim() + "," + stri(bCtx.turn2KiB).trim() + ") | "
+    end if
+    ' (b) bankPose engages on non-schooling sharp curvature turn & flee veer, NOT steady climb
+    fStead = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fStead.face = 1 : fStead.vx = 40.0 : fStead.vy = -40.0 : fStead.smoothVy = -40.0
+    bankPose(ctx, fStead, 56.57, 10.00)
+    bankPose(ctx, fStead, 56.57, 10.05)
+    bankPose(ctx, fStead, 56.57, 10.10)
+    if fStead.bank <> invalid then
+        rFails = rFails + 1 : rWhy = rWhy + "steady-climb-banked | "
+    end if
+    fCurve = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fCurve.face = 1 : fCurve.vx = 50.0 : fCurve.vy = 0.0 : fCurve.smoothVy = 0.0
+    bankPose(ctx, fCurve, 50.0, 11.00)
+    fCurve.vx = 35.0 : fCurve.vy = -40.0 : fCurve.smoothVy = -40.0
+    bankPose(ctx, fCurve, 53.15, 11.05)
+    if fCurve.bank = invalid or fCurve.bank.cell <> 1 then
+        rFails = rFails + 1 : rWhy = rWhy + "sharp-curve-no-bank | "
+    end if
+    fFleeB = fmMakeFish(ctx, "yellow_tang", 0, tangSet)
+    fFleeB.face = 1 : fFleeB.vx = 35.0 : fFleeB.vy = 42.0 : fFleeB.smoothVy = 42.0 : fFleeB.fear = 0.55
+    bankPose(ctx, fFleeB, 54.67, 12.00)
+    if fFleeB.bank = invalid or fFleeB.bank.cell <> 0 then
+        rFails = rFails + 1 : rWhy = rWhy + "flee-veer-no-bank | "
+    end if
+    ' (c) Night bubble bitmap dims softly while preserving clear-centre ring
+    bubNight = CreateObject("roBitmap", { width: 10, height: 10, AlphaEnable: true })
+    bubNight.Clear(&H00000000)
+    paintBubbleBm(bubNight, 4, 2, false)
+    bubNight.Finish()
+    bnLeft = bubNight.GetByteArray(1, 5, 1, 1)[3]
+    bnMid  = bubNight.GetByteArray(5, 5, 1, 1)[3]
+    bnRight = bubNight.GetByteArray(9, 5, 1, 1)[3]
+    if not (bnLeft > 0 and bnRight > 0 and bnMid = 0 and bnLeft < bLeft) then
+        rFails = rFails + 1 : rWhy = rWhy + "night-bubble-dim(" + stri(bnLeft).trim() + " vs " + stri(bLeft).trim() + ") | "
+    end if
+    ' (d) Night startup nocturnal weighting: first 2 addSpecies picks at night always include a night:true species
+    nCtx = fmMakeCtx(reefY)
+    nCtx.lightBucket = 2
+    nCtx.artQueue = []
+    nCtx.liveOrder = []
+    nCtx.artSets = {}
+    for stepN = 1 to 2
+        addSpecies(nCtx)
+        if nCtx.artQueue.count() > 0 then
+            qCat = nCtx.artQueue.shift().cat
+            nCtx.liveOrder.push(qCat.file)
+            nCtx.artSets[qCat.file] = fmMakeArtSet(qCat)
+        end if
+    end for
+    hasNoctStartup = false
+    for each k in nCtx.liveOrder
+        if nCtx.artSets[k].cat.DoesExist("night") and nCtx.artSets[k].cat.night = true then hasNoctStartup = true
+    end for
+    spawnFish(nCtx, false)
+    spawnedNoct = false
+    for each nf0 in nCtx.fish
+        if nf0.nocturnal then spawnedNoct = true
+    end for
+    if not hasNoctStartup or not spawnedNoct then
+        rFails = rFails + 1 : rWhy = rWhy + "night-startup-noct(live=" + hasNoctStartup.ToStr() + ",spawn=" + spawnedNoct.ToStr() + ") | "
+    end if
+    if rFails = 0 then
+        rWhy = "turn-scale(" + stri(t1b0.fw).trim() + ">" + stri(t1b1.fw).trim() + ">" + stri(t1b2.fw).trim() + ") kib-refund=0 bank-curve+flee=ok steady=no-bank night-bub(" + stri(bnLeft).trim() + "<" + stri(bLeft).trim() + ") night-noct=ok"
+    end if
+    fmReport("FM11-REALISM-LOCKS", rFails = 0, rWhy)
+
     print "FISH_MOTION_LAWS DONE"
 end sub
 '''.replace("__REEF_Y__", str(reef_y))
@@ -1392,6 +1491,8 @@ def build_zip(zip_path, reef_y, mutations=()):
         "images/fish/turn2_dim_probe_r.png": _make_solid_png(80, 16),
         "images/fish/bank_dim_probe_r.png": _make_solid_png(32, 16),
         "images/fish/turn_dim_probe_r.png": _make_solid_png(48, 16),
+        "images/fish/anthias_r.png": _make_solid_png(48, 4),
+        "images/fish/yellow_tang_r.png": _make_solid_png(48, 4),
     }
 
     def write_zip(path, contents):

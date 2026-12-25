@@ -60,6 +60,7 @@ function libWriteCacheFile(relPath as string, ba as object) as boolean
         wrote = ba.WriteFile(partPath)
     catch e
         wrote = false
+        if e <> invalid then wrote = false
     end try
     if not wrote or not fs.Exists(partPath) then
         if fs.Exists(partPath) then fs.Delete(partPath)
@@ -71,6 +72,7 @@ function libWriteCacheFile(relPath as string, ba as object) as boolean
         renamed = fs.Rename(partPath, finalPath)
     catch e
         renamed = false
+        if e <> invalid then renamed = false
     end try
     if not renamed or not fs.Exists(finalPath) then
         if fs.Exists(partPath) then fs.Delete(partPath)

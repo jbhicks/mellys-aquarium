@@ -70,6 +70,7 @@ function libSha256BytesHex(ba as object) as string
         dig = CreateObject("roEVPDigest")
     catch e
         dig = invalid
+        if e <> invalid then dig = invalid
     end try
     if dig <> invalid then
         try
@@ -81,6 +82,7 @@ function libSha256BytesHex(ba as object) as string
             end if
         catch e
             ' fall through to pure-BrightScript SHA-256
+            if e <> invalid then dig = invalid
         end try
     end if
     return sha256BytesHex(ba)
@@ -110,6 +112,7 @@ function libFetchFile(entry as object, tr as object) as object
             if probe <> invalid and probe.Setup("sha256") = 0 then hasNative = true
         catch e
             hasNative = false
+            if e <> invalid then hasNative = false
         end try
         if hasNative or entry.sizeBytes <= 65536 then
             if libSha256BytesHex(ba) <> entry.sha256 then

@@ -10,23 +10,44 @@ function sceneNightAmount(bucket as integer) as float
 end function
 
 
-' v0.16.0: per-channel shift toward indigo/violet for night copies (scenery
-' night_tint, fish and cleaner dimming); 1 = neutral.
+' Per-channel shift toward cool moonlit blue for night copies (scenery
+' night_tint, fish and cleaner dimming); no red boost so night fish sit
+' inside the moonlit reef instead of glowing like backlit stickers.
 function nightCast() as object
-    return [1.15, 0.94, 1.06]
+    return [0.90, 0.98, 1.14]
 end function
 
 
-' Light-dimmed colour with a cool cast that grows as the light drops
-' (lf 1 = day = unchanged; lf 0.6 = night).
-function coolDim(color as integer, lf as float) as integer
-    k = (1.0 - lf) / 0.4
-    if k < 0 then k = 0.0
-    if k > 1 then k = 1.0
-    vio = nightCast()
-    r = int(((color >> 24) and &hFF) * lf * (1.0 + (vio[0] - 1.0) * k * 0.5))
-    g = int(((color >> 16) and &hFF) * lf * (1.0 + (vio[1] - 1.0) * k))
-    b = int(((color >> 8) and &hFF) * lf * (1.0 + 0.12 * k))
+' True during sunset or dawn phases (including blends into/out of them).
+' Dusk ("dusk", "dusk>night") stays cool indigo twilight.
+function isWarmTwilight(ctx as object) as boolean
+    if ctx = invalid or not ctx.DoesExist("dayNow") or ctx.dayNow = invalid then return false
+    nm = ctx.dayNow.name
+    if nm = invalid then return false
+    return (Instr(1, nm, "sunset") > 0 or Instr(1, nm, "dawn") > 0)
+end function
+
+
+' Light-dimmed colour with a warm golden cast at sunset/dawn twilight or a
+' cool moonlit cast at night (lf 1.0 = day = unchanged; lf 0.45 = night).
+function coolDim(color as integer, lf as float, warm = false as boolean) as integer
+    if lf >= 0.999 then return color
+    k = (1.0 - lf) / 0.55
+    if k < 0.0 then k = 0.0
+    if k > 1.0 then k = 1.0
+    if warm and lf >= 0.65 then
+        r = int(((color >> 24) and &hFF) * lf * (1.0 + 0.22 * k))
+        g = int(((color >> 16) and &hFF) * lf * (1.0 - 0.11 * k))
+        b = int(((color >> 8) and &hFF) * lf * (1.0 - 0.33 * k))
+    else
+        vio = nightCast()
+        r = int(((color >> 24) and &hFF) * lf * (1.0 + (vio[0] - 1.0) * k))
+        g = int(((color >> 16) and &hFF) * lf * (1.0 + (vio[1] - 1.0) * k))
+        b = int(((color >> 8) and &hFF) * lf * (1.0 + (vio[2] - 1.0) * k))
+    end if
+    if r < 0 then r = 0
+    if g < 0 then g = 0
+    if b < 0 then b = 0
     if r > 255 then r = 255
     if g > 255 then g = 255
     if b > 255 then b = 255
@@ -39,6 +60,20 @@ function sceneTint(ctx as object, key as string, bucket as integer) as integer
     t = ctx.sceneMan.night_tint[key]
     if t = invalid or n <= 0.0 then return &HFFFFFFFF
     c = []
+    if bucket = 1 and isWarmTwilight(ctx) then
+        ' Warm golden-amber sunset/dawn reef light; preserves identical tint
+        ' across bg_reef / sand_floor / mid_reef (E6 seam law).
+        lum = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2]
+        base = 1.0 + (lum - 1.0) * 0.38
+        warmCast = [1.14, 0.92, 0.78]
+        for i = 0 to 2
+            v = int(base * warmCast[i] * 255.0 + 0.5)
+            if v < 0 then v = 0
+            if v > 255 then v = 255
+            c.push(v)
+        end for
+        return rgb(c[0], c[1], c[2])
+    end if
     vio = nightCast()
     for i = 0 to 2
         v = int((1.0 + (t[i] * vio[i] - 1.0) * n) * 255.0 + 0.5)
@@ -355,6 +390,7 @@ function todaySun(ctx as object) as object
     tz = (dtm.AsSeconds() - u) / 3600.0
     doy = dayOfYear(dtm.GetYear(), dtm.GetMonth(), dtm.GetDayOfMonth())
     loc = siteLocation()
+    if ctx <> invalid and ctx.DoesExist("siteLoc") and ctx.siteLoc <> invalid then loc = ctx.siteLoc
     st = sunTimes(doy, loc.lat, loc.lon, tz)
     st.doy = doy
     st.tz = tz
@@ -397,8 +433,8 @@ function dayKeyframes(rise as float, sset as float) as object
     ' v0.16.0 palette: deeper, cooler blues and indigo/violet (v0.15.0 values in ROADMAP)
     night = { name: "night", top: &H15185AFF, mid: &H0B0B38FF, bot: &H04031CFF, sand: 0.32, light: 0.6, glow: 1.0, sun: 0.0, sunCol: &HFFFFFFFF, moon: 0.12 }
     dawn = { name: "dawn", top: &HB4A4E2FF, mid: &H4C8CCCFF, bot: &H13286AFF, sand: 0.8, light: 0.85, glow: 0.45, sun: 0.08, sunCol: &HEEDCF6FF, moon: 0.0 }
-    noon = { name: "day", top: &H1FA6D8FF, mid: &H0B5FB0FF, bot: &H05205AFF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
-    sunset = { name: "sunset", top: &HFF8A3DFF, mid: &HC4348CFF, bot: &H1A1258FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
+    noon = { name: "day", top: &H1FA6D8FF, mid: &H1678A8FF, bot: &H05205AFF, sand: 1.0, light: 1.0, glow: 0.0, sun: 0.11, sunCol: &HFFFFFFFF, moon: 0.0 }
+    sunset = { name: "sunset", top: &HD87A4AFF, mid: &H4A5C8CFF, bot: &H1A2250FF, sand: 0.68, light: 0.8, glow: 0.5, sun: 0.10, sunCol: &HFFB26EFF, moon: 0.0 }
     ' dusk: the step from sunset into night, indigo/violet instead of magenta>black;
     ' light 0.73 and glow 0.68 preserve twilight caustics/motes through dusk before smooth night transition
     dusk = { name: "dusk", top: &H40307EFF, mid: &H241F6EFF, bot: &H0B0A34FF, sand: 0.45, light: 0.73, glow: 0.68, sun: 0.03, sunCol: &HB8A8F0FF, moon: 0.05 }
@@ -468,7 +504,7 @@ end function
 
 
 function lightFactor(bucket as integer) as float
-    return [1.0, 0.8, 0.6][bucket]
+    return [1.0, 0.8, 0.45][bucket]
 end function
 
 
@@ -499,8 +535,10 @@ sub dayTick(ctx as object, nowS as float)
     ctx.dayNow = pp
     if ctx.bgJob = invalid and bgParamsDiffer(pp, ctx.bgParams) then ctx.bgJob = { pp: pp, band: 0 }
     lb = lightBucketFor(pp.light)
-    if lb <> ctx.lightBucket then
+    wt = isWarmTwilight(ctx)
+    if lb <> ctx.lightBucket or wt <> ctx.warmTwilight then
         ctx.lightBucket = lb
+        ctx.warmTwilight = wt
         ctx.sceneJob = 0
         ' fish art sets are rebuilt (dimmed) one step per frame by artMaintenance
         print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
@@ -538,6 +576,8 @@ sub dayMaintenance(ctx as object)
     end if
     if sceneMaintenance(ctx) then return
     if causticMaintenance(ctx) then return
+    if bubbleMaintenance(ctx) then return
+    if shaftMaintenance(ctx) then return
     if ctx.glowJob >= 0 then
         buildParticleKit(ctx)
         reskinParticles(ctx)

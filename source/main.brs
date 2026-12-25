@@ -69,15 +69,29 @@ end sub
 
 ' REEF-04 bubble art, studio law (docs/stories/reef-and-water.md, "Bubbles and
 ' particles"): clear centre, thin rim ring, asymmetric off-centre highlight.
-' Painted into a fresh (all-alpha-zero) bitmap once per size at init - the
-' interior is never filled, so water reads through the bubble. Called only
-' from the init template loop below; nothing here runs per frame.
-sub paintBubbleBm(bm as object, r as integer)
+' Painted into a fresh (all-alpha-zero) bitmap once per size per light bucket -
+' the interior is never filled, so water reads through the bubble. Day keeps
+' the exact bright rim/glint constants; twilight warms/softens; night dims
+' softly into moonlit blue-silver so bubbles never read as stark white rings.
+sub paintBubbleBm(bm as object, r as integer, lightBucket = 0 as integer, warm = false as boolean)
     cx = r + 1
     cy = r + 1
     ' thin rim band: 1px at small radii, 2px at the largest (r \ 8)
     t = 1 + (r \ 8)
     rim = &HCFE8FF9E
+    glint = &HFFFFFFCC
+    if lightBucket = 1 then
+        if warm then
+            rim = &HEED4BA84
+            glint = &HFFF2E0AE
+        else
+            rim = &HA8C2DC7A
+            glint = &HD8E8F4A4
+        end if
+    else if lightBucket >= 2 then
+        rim = &H4C6A9854
+        glint = &H7492C272
+    end if
     inR = r - t
     for dy = -r to r
         tt = dy / (r * 1.0)
@@ -103,8 +117,48 @@ sub paintBubbleBm(bm as object, r as integer)
     hcx = cx - int((r - t / 2.0) * 0.7071)
     hcy = cy - int((r - t / 2.0) * 0.7071)
     hlR = 1 + (t \ 2)
-    fillEllipse(bm, hcx, hcy, hlR, hlR, &HFFFFFFCC)
+    fillEllipse(bm, hcx, hcy, hlR, hlR, glint)
 end sub
+
+' Build fresh 3-size bubble bitmaps (<2 KiB total) for the active light bucket
+' and repoint all live bubble sprites (Roku OS 16 new-bitmap rule).
+sub buildBubbleKit(ctx as object)
+    lb = 0
+    if ctx.DoesExist("lightBucket") and ctx.lightBucket <> invalid then lb = ctx.lightBucket
+    wt = isWarmTwilight(ctx)
+    regs = []
+    for i = 0 to 2
+        r = int((2 + i * 2) * ctx.scale)
+        if r < 2 then r = 2
+        bm = CreateObject("roBitmap", { width: r * 2 + 2, height: r * 2 + 2, AlphaEnable: true })
+        bm.Clear(0)
+        paintBubbleBm(bm, r, lb, wt)
+        regs.push({ reg: CreateObject("roRegion", bm, 0, 0, r * 2 + 2, r * 2 + 2) })
+    end for
+    ctx.bubRegions = regs
+    ctx.bubLight = lb
+    ctx.bubWarm = wt
+    if ctx.bubbles <> invalid then
+        for each b in ctx.bubbles
+            if b.sprite <> invalid then
+                sz = b.size
+                if sz = invalid or sz < 0 then sz = 0
+                if sz > 2 then sz = 2
+                b.sprite.SetRegion(ctx.bubRegions[sz].reg)
+            end if
+        end for
+    end if
+end sub
+
+function bubbleMaintenance(ctx as object) as boolean
+    if not ctx.DoesExist("bubLight") then return false
+    wt = isWarmTwilight(ctx)
+    if ctx.bubLight <> ctx.lightBucket or ctx.bubWarm <> wt then
+        buildBubbleKit(ctx)
+        return true
+    end if
+    return false
+end function
 
 ' ---------- realistic fish (v0.7.0): pre-rendered sprite sheets ----------
 '
@@ -192,6 +246,25 @@ function scaledSheet(src as object, frames as integer, fw as integer, fh as inte
     return bm
 end function
 
+' Extract selected cell indices from src into a scaled, tinted horizontal sheet.
+function extractScaledCells(src as object, cells as object, fw as integer, fh as integer, bw as integer, bh as integer, color as integer) as object
+    nc = cells.count()
+    bm = CreateObject("roBitmap", { width: bw * nc, height: bh, AlphaEnable: true })
+    if bm = invalid then return invalid
+    bm.Clear(0)
+    bm.SetAlphaEnable(false)
+    sx = bw / (fw * 1.0)
+    sy = bh / (fh * 1.0)
+    for i = 0 to nc - 1
+        ci = cells[i]
+        reg = CreateObject("roRegion", src, ci * fw, 0, fw, fh)
+        reg.SetScaleMode(1)
+        bm.DrawScaledObject(i * bw, 0, sx, sy, reg, color)
+    end for
+    bm.SetAlphaEnable(true)
+    return bm
+end function
+
 function frameRegions(bm as object, frames as integer, bw as integer, bh as integer) as object
     regs = []
     for i = 0 to frames - 1
@@ -212,7 +285,7 @@ end function
 ' Start building an art set for catalog entry cat at the current light.
 function newArtJob(ctx as object, cat as object, replaces as dynamic) as object
     return {
-        cat: cat, light: ctx.lightBucket, step: 0, failed: false, replaces: replaces,
+        cat: cat, light: ctx.lightBucket, warm: isWarmTwilight(ctx), step: 0, failed: false, replaces: replaces,
         rawR: invalid, rawL: invalid, fw: 0, fh: 0, sheets: [], bytes: 0
     }
 end function
@@ -222,7 +295,8 @@ function artJobStep(ctx as object, job as object) as boolean
     nf = fishFrames()
     buckets = ctx.buckets
     lf = lightFactor(job.light)
-    dimCol = coolDim(&HFFFFFFFF, lf)
+    warm = (job.warm = true)
+    dimCol = coolDim(&HFFFFFFFF, lf, warm)
     st = job.step
     job.step = st + 1
     if st = 0 then
@@ -304,7 +378,7 @@ function artJobStep(ctx as object, job as object) as boolean
         else
             bw = int(job.fw * bk.scale + 0.5)
             bh = int(job.fh * bk.scale + 0.5)
-            col = coolDim(bk.tint, lf)
+            col = coolDim(bk.tint, lf, warm)
             ' FA-LIFT-2: per-species fan lift, AFTER the depth-tint compose
             ' (liftedSheetColor is identity for every file but flame_angel).
             col = liftedSheetColor(col, job.cat.file)
@@ -322,7 +396,7 @@ function artJobStep(ctx as object, job as object) as boolean
     end if
     ' final step: regions, install
     set = {
-        key: job.cat.file, cat: job.cat, light: job.light, refs: 0, live: true,
+        key: job.cat.file, cat: job.cat, light: job.light, warm: warm, refs: 0, live: true,
         fw: job.fw, fh: job.fh, buckets: [], bytes: job.bytes
     }
     for b = 0 to buckets.count() - 1
@@ -424,9 +498,25 @@ end sub
 
 ' Pick a catalog species that isn't live yet (weighted) and queue its art.
 ' The first species is always a schooler so the tank opens with a school.
+' At night, strongly weight nocturnal ("night: true") species and guarantee at
+' least one nocturnal species in the opening roster when available so night
+' startup never opens with nightfish=0.
 sub addSpecies(ctx as object)
     cands = []
+    noctCands = []
     totalW = 0
+    noctW = 0
+    isNight = (ctx.lightBucket = 2)
+    hasLiveNoct = false
+    if isNight then
+        for each k in ctx.liveOrder
+            s = ctx.artSets[k]
+            if s <> invalid and s.cat <> invalid and s.cat.DoesExist("night") and s.cat.night = true then hasLiveNoct = true
+        end for
+        for each q in ctx.artQueue
+            if q.cat <> invalid and q.cat.DoesExist("night") and q.cat.night = true then hasLiveNoct = true
+        end for
+    end if
     for each c in ctx.catalog
         isLive = false
         for each k in ctx.liveOrder
@@ -442,17 +532,30 @@ sub addSpecies(ctx as object)
         if speciesHeldOut(c.file) then isLive = true
         if not isLive and libResolveArtPath("images/fish/" + c.file + "_r.png") = "" then isLive = true
         if not isLive and (ctx.liveOrder.count() > 0 or c.school > 0) then
-            cands.push(c)
-            totalW = totalW + c.weight
+            w = c.weight
+            isNoct = (c.DoesExist("night") and c.night = true)
+            if isNight and isNoct then
+                w = w * 6
+                noctCands.push({ cat: c, w: w })
+                noctW = noctW + w
+            end if
+            cands.push({ cat: c, w: w })
+            totalW = totalW + w
         end if
     end for
     if cands.count() = 0 then return
-    r = Rnd(totalW)
-    pick = cands[0]
-    for each c in cands
-        r = r - c.weight
+    usePool = cands
+    useTotal = totalW
+    if isNight and not hasLiveNoct and noctCands.count() > 0 and (ctx.liveOrder.count() + ctx.artQueue.count() = 1) then
+        usePool = noctCands
+        useTotal = noctW
+    end if
+    r = Rnd(useTotal)
+    pick = usePool[0].cat
+    for each item in usePool
+        r = r - item.w
         if r <= 0 then
-            pick = c
+            pick = item.cat
             exit for
         end if
     end for
@@ -510,9 +613,10 @@ function artMaintenance(ctx as object) as boolean
         if ctx.artQueue.count() > 0 then
             ctx.artJob = ctx.artQueue.shift()
         else
+            wt = isWarmTwilight(ctx)
             for each k in ctx.artSets
                 s = ctx.artSets[k]
-                if s.light <> ctx.lightBucket then
+                if s.light <> ctx.lightBucket or (s.DoesExist("warm") and s.warm <> wt) then
                     ctx.artJob = newArtJob(ctx, s.cat, k)
                     exit for
                 end if
@@ -521,6 +625,7 @@ function artMaintenance(ctx as object) as boolean
         if ctx.artJob = invalid then return false
         ' current light may have moved on since the job was queued
         ctx.artJob.light = ctx.lightBucket
+        ctx.artJob.warm = isWarmTwilight(ctx)
     end if
     job = ctx.artJob
     if artJobStep(ctx, job) then
@@ -738,18 +843,45 @@ end sub
 ' ---------- spawning & behavior ----------
 
 ' Pick a weighted random live art set (only sets whose species is live).
-function pickLiveSet(ctx as object) as dynamic
+' When preferNoct is true, picks from live nocturnal species first if present.
+function pickLiveSet(ctx as object, preferNoct = false as boolean) as dynamic
     totalW = 0
+    isNight = (ctx.lightBucket = 2)
+    if preferNoct then
+        noctW = 0
+        for each k in ctx.liveOrder
+            s = ctx.artSets[k]
+            if s <> invalid and s.cat <> invalid and s.cat.DoesExist("night") and s.cat.night = true then
+                noctW = noctW + s.cat.weight
+            end if
+        end for
+        if noctW > 0 then
+            r = Rnd(noctW)
+            for each k in ctx.liveOrder
+                s = ctx.artSets[k]
+                if s <> invalid and s.cat <> invalid and s.cat.DoesExist("night") and s.cat.night = true then
+                    r = r - s.cat.weight
+                    if r <= 0 then return s
+                end if
+            end for
+        end if
+    end if
     for each k in ctx.liveOrder
         s = ctx.artSets[k]
-        if s <> invalid then totalW = totalW + s.cat.weight
+        if s <> invalid then
+            w = s.cat.weight
+            if isNight and s.cat.DoesExist("night") and s.cat.night = true then w = w * 2
+            totalW = totalW + w
+        end if
     end for
     if totalW = 0 then return invalid
     r = Rnd(totalW)
     for each k in ctx.liveOrder
         s = ctx.artSets[k]
         if s <> invalid then
-            r = r - s.cat.weight
+            w = s.cat.weight
+            if isNight and s.cat.DoesExist("night") and s.cat.night = true then w = w * 2
+            r = r - w
             if r <= 0 then return s
         end if
     end for
@@ -770,10 +902,11 @@ end function
 ' it swims in from off-screen. Art is never created here: the fish points at
 ' its species' shared art set.
 sub spawnFish(ctx as object, atEdge as boolean)
-    set = pickLiveSet(ctx)
+    preferNoct = (not atEdge and ctx.lightBucket = 2 and ctx.fish.count() = 0)
+    set = pickLiveSet(ctx, preferNoct)
     if set = invalid then return
     ' variety: reroll once if this is the same species as the last spawn
-    if set.key = ctx.lastSpawnKey then
+    if not preferNoct and set.key = ctx.lastSpawnKey then
         alt = pickLiveSet(ctx)
         if alt <> invalid then set = alt
     end if
@@ -846,13 +979,14 @@ sub spawnFish(ctx as object, atEdge as boolean)
     end if
     cohesion = cat.school
     for i = 0 to n - 1
-        cruise = cruise0 * (0.92 + Rnd(0) * 0.16)
+        spdVar = 0.92 + Rnd(0) * 0.16
+        cruise = cruise0 * spdVar
         if atEdge then
-            fx = x0 - dir * i * w * (0.95 + Rnd(0) * 0.45)
+            fx = x0 - dir * i * w * (1.05 + Rnd(0) * 0.55)
         else
-            fx = x0 + (i - (n - 1) * 0.5) * w * 0.95 + (Rnd(0) - 0.5) * w * 0.5
+            fx = x0 + (i - (n - 1) * 0.5) * w * 1.15 + (Rnd(0) - 0.5) * w * 0.70
         end if
-        fy = y0 + ((i mod 3) - 1) * h * 0.78 + (Rnd(0) - 0.5) * h * 0.55
+        fy = y0 + ((i mod 3) - 1) * h * 0.92 + (Rnd(0) - 0.5) * h * 0.75
         if fy < yMin then fy = yMin
         if fy > yMax then fy = yMax
         f = {
@@ -867,6 +1001,7 @@ sub spawnFish(ctx as object, atEdge as boolean)
             nocturnal: cat.DoesExist("night"), resting: false,
             bandT: bandT, bandB: bandB, ty: fy, tyT: 2.0 + Rnd(0) * 5.0,
             fear: 0.0, fearX: 0.0, fearY: 0.0, pauseT: 0.0, spdPh: Rnd(0) * 6.2832,
+            spdVar: spdVar, spdFreq: 0.52 + Rnd(0) * 0.20,
             dashT: 0.0, dashCD: 6.0 + Rnd(0) * 14.0, target: invalid,
             feed: feedKind(cat), terr: catTerr(cat), terrCD: 5.0 + Rnd(0) * 10.0, task: invalid, calm: false, cleanCD: Rnd(0) * 20.0, grazeCD: 5.0 + Rnd(0) * 25.0, pickCD: Rnd(0) * 3.0, ttx: 0.0, tty: 0.0, tkr: 0.0,
             face: dir, flipT: 0.0, seen: false, cx: 0.0, cy: 0.0, turnT: 0.0, turnArt: invalid,
@@ -1038,69 +1173,119 @@ function turnCapCell(ctx as object, key as string) as integer
     return c
 end function
 
-' Lazy 5-cell turn2 sheet pair (near bucket only, native size). The _l sheet
-' ships as the exact per-cell mirror; if it is missing we mirror at load,
-' which is the same byte law mirrorSheet implements.
-function turn2ArtFor(ctx as object, key as string) as dynamic
+' Lazy 5-cell turn2 sheet pair, scaled & depth-tinted per bucket (so mid/far
+' weaveTo arcs and the 0.72x cleaner wrasse never pop to untinted 1.0x near
+' size). The _l sheet ships as the exact per-cell mirror; if missing we mirror
+' at load. Pre-populated mock entries (without .lf) are returned untouched for
+' deterministic sim laws. KiB accounting sums all built buckets per species so
+' dropArtSet() refunds ctx.turn2KiB to exact zero.
+function turn2ArtFor(ctx as object, key as string, bucket = 0 as integer, customScale = 0.0 as float) as dynamic
     if key = "" then return invalid
     lb = 0
     if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
     lf = lightFactor(lb)
+    warm = isWarmTwilight(ctx)
+    b = bucket
+    if b < 0 then b = 0
+    bKey = stri(b).trim()
+    if customScale > 0.0 then bKey = bKey + "_" + stri(int(customScale * 100.0 + 0.5)).trim()
+    entry = invalid
     if ctx.turn2Art.DoesExist(key) then
         cur = ctx.turn2Art[key]
         if cur = invalid then return invalid
         if not cur.DoesExist("lf") then return cur
-        if cur.lf = lf then return cur
-        if cur.DoesExist("kib") then
-            ctx.turn2KiB = ctx.turn2KiB - cur.kib
-            if ctx.turn2KiB < 0 then ctx.turn2KiB = 0
+        curWarm = false
+        if cur.DoesExist("warm") then curWarm = (cur.warm = true)
+        if cur.lf = lf and curWarm = warm then
+            if cur.DoesExist("byBucket") then
+                if cur.byBucket.DoesExist(bKey) then return cur.byBucket[bKey]
+                entry = cur
+            else if b = 0 and customScale <= 0.0 then
+                return cur
+            end if
+        else
+            if cur.DoesExist("kib") then
+                ctx.turn2KiB = ctx.turn2KiB - cur.kib
+                if ctx.turn2KiB < 0 then ctx.turn2KiB = 0
+            end if
+            ctx.turn2Art.Delete(key)
         end if
-        ctx.turn2Art.Delete(key)
     end if
     rx = CreateObject("roRegex", " ", "_")
     fname = rx.ReplaceAll(key, "_")
     t2rPath = libResolveArtPath("images/fish/turn2_" + fname + "_r.png")
     rawR = invalid
     if t2rPath <> "" then rawR = CreateObject("roBitmap", t2rPath)
-    ta = invalid
-    if rawR <> invalid then
-        rawL = invalid
-        if mirrorMode() <> "load" then
-            t2lPath = libResolveArtPath("images/fish/turn2_" + fname + "_l.png")
-            if t2lPath <> "" then rawL = CreateObject("roBitmap", t2lPath)
+    if rawR = invalid then
+        if entry = invalid then ctx.turn2Art[key] = invalid
+        return invalid
+    end if
+    rawL = invalid
+    if mirrorMode() <> "load" then
+        t2lPath = libResolveArtPath("images/fish/turn2_" + fname + "_l.png")
+        if t2lPath <> "" then rawL = CreateObject("roBitmap", t2lPath)
+    end if
+    if rawL = invalid then rawL = mirrorSheet(rawR, 5)
+    if rawL = invalid then
+        print "[turn2] art: no memory mirroring "; fname
+        if entry = invalid then ctx.turn2Art[key] = invalid
+        return invalid
+    end if
+    fw0 = int(rawR.GetWidth() / 5)
+    fh0 = rawR.GetHeight()
+    bkScale = 1.0
+    bkTint = &HFFFFFFFF
+    if customScale > 0.0 then
+        bkScale = customScale
+        if fname = "cleaner_wrasse" then
+            bkTint = &HD0DEE8FF
+        else if b > 0 and ctx.DoesExist("buckets") and ctx.buckets <> invalid and b < ctx.buckets.count() then
+            bkTint = ctx.buckets[b].tint
         end if
-        if rawL = invalid then rawL = mirrorSheet(rawR, 5)
-        if rawL = invalid then
-            print "[turn2] art: no memory mirroring "; fname
-            ctx.turn2Art[key] = invalid
+    else if b > 0 and ctx.DoesExist("buckets") and ctx.buckets <> invalid and b < ctx.buckets.count() then
+        bkScale = ctx.buckets[b].scale
+        bkTint = ctx.buckets[b].tint
+    end if
+    col = coolDim(bkTint, lf, warm)
+    if b > 0 then col = liftedSheetColor(col, fname)
+    srcR = rawR
+    srcL = rawL
+    bw = fw0
+    bh = fh0
+    if Abs(bkScale - 1.0) > 0.005 then
+        bw = int(fw0 * bkScale + 0.5)
+        bh = int(fh0 * bkScale + 0.5)
+        if bw < 1 then bw = 1
+        if bh < 1 then bh = 1
+        scR = scaledSheet(rawR, 5, fw0, fh0, bw, bh, col)
+        scL = scaledSheet(rawL, 5, fw0, fh0, bw, bh, col)
+        if scR <> invalid and scL <> invalid then
+            srcR = scR
+            srcL = scL
+        else
+            print "[turn2] art: scale alloc failed for "; fname; " b="; b
             return invalid
         end if
-        srcR = rawR
-        srcL = rawL
-        if lf < 0.99 then
-            dimCol = coolDim(&HFFFFFFFF, lf)
-            dimR = modulatedCopy(rawR, dimCol)
-            dimL = modulatedCopy(rawL, dimCol)
-            if dimR <> invalid and dimL <> invalid then
-                srcR = dimR
-                srcL = dimL
-            else
-                print "[turn2] art: dim copy alloc failed for "; fname; " (using un-dimmed fallback)"
-            end if
+    else if col <> &HFFFFFFFF then
+        dimR = modulatedCopy(rawR, col)
+        dimL = modulatedCopy(rawL, col)
+        if dimR <> invalid and dimL <> invalid then
+            srcR = dimR
+            srcL = dimL
+        else
+            print "[turn2] art: dim copy alloc failed for "; fname; " (using un-dimmed fallback)"
         end if
-        fw = int(srcR.GetWidth() / 5)
-        fh = srcR.GetHeight()
-        ' bytes = right + mirrored left (same size); charged to the fish-art
-        ' budget and evicted with the species' swim set (ROKU-05 follow-up).
-        ' kib is the charged amount itself so the refund in dropArtSet() is
-        ' exact - charging 2*int(x/1024) and refunding int(2x/1024) would
-        ' round differently and drift the counter down one KiB per cycle.
-        tk = 2 * int(bitmapBytes(srcR) / 1024)
-        ta = { fw: fw, fh: fh, lf: lf, right: frameRegions(srcR, 5, fw, fh), left: frameRegions(srcL, 5, fw, fh), bytes: 2 * bitmapBytes(srcR), kib: tk }
-        ctx.turn2KiB = ctx.turn2KiB + tk
-        if not releaseMode() then print "[turn2] art loaded "; fname; " cell "; fw; "x"; fh; " lf="; lf; " turn2KiB="; ctx.turn2KiB
     end if
-    ctx.turn2Art[key] = ta
+    tk = 2 * int(bitmapBytes(srcR) / 1024)
+    ta = { fw: bw, fh: bh, lf: lf, warm: warm, right: frameRegions(srcR, 5, bw, bh), left: frameRegions(srcL, 5, bw, bh), bytes: 2 * bitmapBytes(srcR), kib: tk }
+    if entry = invalid then
+        entry = { lf: lf, warm: warm, kib: 0, byBucket: {} }
+        ctx.turn2Art[key] = entry
+    end if
+    entry.byBucket[bKey] = ta
+    entry.kib = entry.kib + tk
+    ctx.turn2KiB = ctx.turn2KiB + tk
+    if not releaseMode() then print "[turn2] art loaded "; fname; " b="; b; " cell "; bw; "x"; bh; " lf="; lf; " turn2KiB="; ctx.turn2KiB
     return ta
 end function
 
@@ -1116,11 +1301,14 @@ function bankArtFor(ctx as object, key as string) as dynamic
     lb = 0
     if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
     lf = lightFactor(lb)
+    warm = isWarmTwilight(ctx)
     if ctx.bankArt.DoesExist(key) then
         cur = ctx.bankArt[key]
         if cur = invalid then return invalid
         if not cur.DoesExist("lf") then return cur
-        if cur.lf = lf then return cur
+        curWarm = false
+        if cur.DoesExist("warm") then curWarm = (cur.warm = true)
+        if cur.lf = lf and curWarm = warm then return cur
         if cur.DoesExist("kib") then
             ctx.bankKiB = ctx.bankKiB - cur.kib
             if ctx.bankKiB < 0 then ctx.bankKiB = 0
@@ -1148,7 +1336,7 @@ function bankArtFor(ctx as object, key as string) as dynamic
         srcR = rawR
         srcL = rawL
         if lf < 0.99 then
-            dimCol = coolDim(&HFFFFFFFF, lf)
+            dimCol = coolDim(&HFFFFFFFF, lf, warm)
             dimR = modulatedCopy(rawR, dimCol)
             dimL = modulatedCopy(rawL, dimCol)
             if dimR <> invalid and dimL <> invalid then
@@ -1164,7 +1352,7 @@ function bankArtFor(ctx as object, key as string) as dynamic
         ' generated from rawR after its bytes are charged, so 2*int(x/1024)
         ' is charged and ta.kib is refunded exactly in dropArtSet().
         tk = 2 * int(bitmapBytes(srcR) / 1024)
-        ba = { fw: fw, fh: fh, lf: lf, right: frameRegions(srcR, 2, fw, fh), left: frameRegions(srcL, 2, fw, fh), bytes: 2 * bitmapBytes(srcR), kib: tk }
+        ba = { fw: fw, fh: fh, lf: lf, warm: warm, right: frameRegions(srcR, 2, fw, fh), left: frameRegions(srcL, 2, fw, fh), bytes: 2 * bitmapBytes(srcR), kib: tk }
         ctx.bankKiB = ctx.bankKiB + tk
         if not releaseMode() then print "[bank] art loaded "; fname; " cell "; fw; "x"; fh; " lf="; lf; " bankKiB="; ctx.bankKiB
     end if
@@ -1172,56 +1360,104 @@ function bankArtFor(ctx as object, key as string) as dynamic
     return ba
 end function
 
-' Lazy per-species turn sheet (turn_<file>_r.png rotated at load). Missing
-' art is remembered as invalid so a fish with none just flips as before.
-' Species keys ("moorish idol") use spaces; sheet files use underscores.
-function turnArtFor(ctx as object, key as string) as dynamic
+' Lazy per-species 3-cell turn sheet, scaled & depth-tinted per bucket so mid
+' and far fish NEVER pop to native 1.0x near size or flash untinted during v1
+' turns. Prefers exposure/size-matched turn2_<file>_{r,l}.png (cells 1,2,3
+' clamped to turnCapCell) so stale legacy turn_*.png exposure/size mismatches
+' are bypassed and Store builds get mid/far turns too; falls back to
+' turn_<file>_r.png when turn2 is absent. Exact KiB tracking per species.
+function turnArtFor(ctx as object, key as string, bucket = 0 as integer) as dynamic
     if key = "" then return invalid
     lb = 0
     if ctx.DoesExist("lightBucket") then lb = ctx.lightBucket
     lf = lightFactor(lb)
+    warm = isWarmTwilight(ctx)
+    b = bucket
+    if b < 0 then b = 0
+    bKey = stri(b).trim()
+    entry = invalid
     if ctx.turnArt.DoesExist(key) then
         cur = ctx.turnArt[key]
         if cur = invalid then return invalid
         if not cur.DoesExist("lf") then return cur
-        if cur.lf = lf then return cur
-        if cur.DoesExist("kib") then
-            ctx.turnKiB = ctx.turnKiB - cur.kib
-            if ctx.turnKiB < 0 then ctx.turnKiB = 0
-        end if
-        ctx.turnArt.Delete(key)
-    end if
-    rx = CreateObject("roRegex", " ", "")
-    fname = rx.ReplaceAll(key, "_")
-    t1rPath = libResolveArtPath("images/fish/turn_" + fname + "_r.png")
-    rawR = invalid
-    if t1rPath <> "" then rawR = CreateObject("roBitmap", t1rPath)
-    ta = invalid
-    if rawR <> invalid then
-        rawL = mirrorSheet(rawR, 3)
-        if rawL <> invalid then
-            srcR = rawR
-            srcL = rawL
-            if lf < 0.99 then
-                dimCol = coolDim(&HFFFFFFFF, lf)
-                dimR = modulatedCopy(rawR, dimCol)
-                dimL = modulatedCopy(rawL, dimCol)
-                if dimR <> invalid and dimL <> invalid then
-                    srcR = dimR
-                    srcL = dimL
-                end if
+        curWarm = false
+        if cur.DoesExist("warm") then curWarm = (cur.warm = true)
+        if cur.lf = lf and curWarm = warm then
+            if cur.DoesExist("byBucket") then
+                if cur.byBucket.DoesExist(bKey) then return cur.byBucket[bKey]
+                entry = cur
+            else if b = 0 then
+                return cur
             end if
-            fw = int(srcR.GetWidth() / 3)
-            fh = srcR.GetHeight()
-            right = frameRegions(srcR, 3, fw, fh)
-            left = frameRegions(srcL, 3, fw, fh)
-            ' bytes = right + mirrored left; counted like the turn2 tables.
-            tk = 2 * int(bitmapBytes(srcR) / 1024)
-            ta = { fw: fw, fh: fh, lf: lf, right: right, left: left, bytes: 2 * bitmapBytes(srcR), kib: tk }
-            ctx.turnKiB = ctx.turnKiB + tk
+        else
+            if cur.DoesExist("kib") then
+                ctx.turnKiB = ctx.turnKiB - cur.kib
+                if ctx.turnKiB < 0 then ctx.turnKiB = 0
+            end if
+            ctx.turnArt.Delete(key)
         end if
     end if
-    ctx.turnArt[key] = ta
+    rx = CreateObject("roRegex", " ", "_")
+    fname = rx.ReplaceAll(key, "_")
+    bkScale = 1.0
+    bkTint = &HFFFFFFFF
+    if b > 0 and ctx.DoesExist("buckets") and ctx.buckets <> invalid and b < ctx.buckets.count() then
+        bkScale = ctx.buckets[b].scale
+        bkTint = ctx.buckets[b].tint
+    end if
+    col = coolDim(bkTint, lf, warm)
+    if b > 0 then col = liftedSheetColor(col, fname)
+    rawR = invalid
+    rawL = invalid
+    srcFrames = 5
+    cells = [1, 2, 3]
+    t2rPath = libResolveArtPath("images/fish/turn2_" + fname + "_r.png")
+    if t2rPath <> "" then rawR = CreateObject("roBitmap", t2rPath)
+    if rawR <> invalid then
+        cap = 4
+        if ctx.DoesExist("yawCap") and ctx.yawCap <> invalid then cap = turnCapCell(ctx, key)
+        c2 = 3
+        if c2 > cap then c2 = cap
+        c1 = 2
+        if c1 > cap then c1 = cap
+        cells = [1, c1, c2]
+        if mirrorMode() <> "load" then
+            t2lPath = libResolveArtPath("images/fish/turn2_" + fname + "_l.png")
+            if t2lPath <> "" then rawL = CreateObject("roBitmap", t2lPath)
+        end if
+        if rawL = invalid then rawL = mirrorSheet(rawR, 5)
+    else
+        srcFrames = 3
+        cells = [0, 1, 2]
+        t1rPath = libResolveArtPath("images/fish/turn_" + fname + "_r.png")
+        if t1rPath <> "" then rawR = CreateObject("roBitmap", t1rPath)
+        if rawR <> invalid then rawL = mirrorSheet(rawR, 3)
+    end if
+    if rawR = invalid or rawL = invalid then
+        if entry = invalid then ctx.turnArt[key] = invalid
+        return invalid
+    end if
+    fw0 = int(rawR.GetWidth() / srcFrames)
+    fh0 = rawR.GetHeight()
+    bw = int(fw0 * bkScale + 0.5)
+    bh = int(fh0 * bkScale + 0.5)
+    if bw < 1 then bw = 1
+    if bh < 1 then bh = 1
+    bmR = extractScaledCells(rawR, cells, fw0, fh0, bw, bh, col)
+    bmL = invalid
+    if bmR <> invalid then bmL = extractScaledCells(rawL, cells, fw0, fh0, bw, bh, col)
+    if bmR = invalid or bmL = invalid then return invalid
+    right = frameRegions(bmR, 3, bw, bh)
+    left = frameRegions(bmL, 3, bw, bh)
+    tk = 2 * int(bitmapBytes(bmR) / 1024)
+    ta = { fw: bw, fh: bh, lf: lf, warm: warm, right: right, left: left, bytes: 2 * bitmapBytes(bmR), kib: tk }
+    if entry = invalid then
+        entry = { lf: lf, warm: warm, kib: 0, byBucket: {} }
+        ctx.turnArt[key] = entry
+    end if
+    entry.byBucket[bKey] = ta
+    entry.kib = entry.kib + tk
+    ctx.turnKiB = ctx.turnKiB + tk
     return ta
 end function
 
@@ -1302,6 +1538,7 @@ end function
 sub sceneInstall(ctx as object, item as object, bm as object, bucket as integer)
     item.bm = bm
     item.light = bucket
+    item.warm = isWarmTwilight(ctx)
     item.bytes = bitmapBytes(bm)
     item.regs = sceneRegions(item, bm)
     for each inst in item.insts
@@ -1428,22 +1665,55 @@ end sub
 '
 ' shafts.png holds three cells of the same soft leaning wedge: bright,
 ' dim, and empty (used at night, when there is no sun to make a shaft).
+sub buildShaftKit(ctx as object)
+    raw = sceneBitmap("shafts.png")
+    if raw = invalid then
+        print "[aquarium] shafts: FAILED to load shafts.png"
+        return
+    end if
+    lb = 0
+    if ctx.DoesExist("lightBucket") and ctx.lightBucket <> invalid then lb = ctx.lightBucket
+    wt = isWarmTwilight(ctx)
+    bm = raw
+    if lb = 1 and wt then
+        tinted = modulatedCopy(raw, &HFFC48CFF)
+        if tinted <> invalid then bm = tinted
+    end if
+    w = bm.GetWidth()
+    n = int(w / ctx.shaftCellW)
+    regs = []
+    for i = 0 to n - 1
+        regs.push(CreateObject("roRegion", bm, i * ctx.shaftCellW, 0, ctx.shaftCellW, ctx.shaftCellH))
+    end for
+    ctx.shaftRegs = regs
+    ctx.shaftBytes = bitmapBytes(bm)
+    ctx.shaftLight = lb
+    ctx.shaftWarm = wt
+    for each s in ctx.shafts
+        if s.sprite <> invalid and s.lvl >= 0 and s.lvl < ctx.shaftRegs.count() then
+            s.sprite.SetRegion(ctx.shaftRegs[s.lvl])
+        end if
+    end for
+end sub
+
+function shaftMaintenance(ctx as object) as boolean
+    if not ctx.DoesExist("shaftLight") or ctx.shaftRegs = invalid or ctx.shaftRegs.count() = 0 then return false
+    wt = isWarmTwilight(ctx)
+    if ctx.shaftLight <> ctx.lightBucket or ctx.shaftWarm <> wt then
+        buildShaftKit(ctx)
+        return true
+    end if
+    return false
+end function
+
 sub initShafts(ctx as object)
     ctx.shaftRegs = []
     ctx.shaftBytes = 0
     ctx.shafts = []
-    bm = sceneBitmap("shafts.png")
-    if bm = invalid then
-        print "[aquarium] shafts: FAILED to load shafts.png"
-        return
-    end if
-    w = bm.GetWidth()
-    h = bm.GetHeight()
-    n = int(w / ctx.shaftCellW)
-    for i = 0 to n - 1
-        ctx.shaftRegs.push(CreateObject("roRegion", bm, i * ctx.shaftCellW, 0, ctx.shaftCellW, ctx.shaftCellH))
-    end for
-    ctx.shaftBytes = bitmapBytes(bm)
+    ctx.shaftLight = -1
+    ctx.shaftWarm = false
+    buildShaftKit(ctx)
+    if ctx.shaftRegs.count() = 0 then return
     ctx.shaftT = 0.0
     ' Anchor-spaced lattice across the water column, each column with its own
     ' sway and breath rhythm: adjacent shafts stay separated (no 2x glare
@@ -1484,7 +1754,9 @@ sub updateShafts(ctx as object, dt as float)
             if breath < 0.45 then sLvl = nightLvl else sLvl = 1
         end if
         if s.sprite = invalid then
-            s.sprite = ctx.compositor.NewSprite(int(s.x), int(s.y), ctx.shaftRegs[sLvl], 35)
+            ' Sit at z=20: in front of midground reef/seagrass (z<=17), behind
+            ' mid/near fish (z=22..35) so shafts never wash out foreground fish.
+            s.sprite = ctx.compositor.NewSprite(int(s.x), int(s.y), ctx.shaftRegs[sLvl], 20)
         else
             s.sprite.MoveTo(int(s.x), int(s.y))
         end if
@@ -1639,7 +1911,8 @@ function sceneMaintenance(ctx as object) as boolean
         return false
     end if
     item = ctx.sceneItems[k]
-    if item.light = ctx.lightBucket and ctx.sceneRaw = invalid then
+    wt = isWarmTwilight(ctx)
+    if item.light = ctx.lightBucket and (not item.DoesExist("warm") or item.warm = wt) and ctx.sceneRaw = invalid then
         ctx.sceneJob = (k + 1) * 2
         return sceneMaintenance(ctx)
     end if
@@ -1809,11 +2082,9 @@ sub renderBgBand(ctx as object, bm as object, pp as object, band as integer)
         bm.DrawRect(0, y, bgW, sh, waterAt(pp, y, bgH))
         y = y + sh
     end while
-    if pp.sun > 0.004 then
-        for each ray in ctx.rays
-            drawRayBand(bm, ray, pp, pp.sun, pp.sunCol, y0, y1, 0.8, bgW, bgH)
-        end for
-    end if
+    ' Daytime sun light comes solely from the drifting shafts.png layer (z=20);
+    ' static banded daytime pillars are retired. Night keeps its smooth
+    ' cosine-feathered moonlight beam.
     if pp.moon > 0.004 then drawRayBand(bm, ctx.moonRay, pp, pp.moon, &HD0D4FFFF, y0, y1, 0.86, bgW, bgH)
     ' reef + sand floor (pre-rendered), tinted for the light bucket
     drawBakedScenery(ctx, bm, pp, y0, y1)
@@ -1840,32 +2111,42 @@ function stationSpot() as object
     return reefAnchorStation()
 end function
 
-function cleanerTint(bucket as integer) as integer
-    ' same look as a mid-depth fish at this light
-    return coolDim(&HDCEAF2FF, lightFactor(bucket))
+function cleanerTint(bucket as integer, warm = false as boolean) as integer
+    ' same look as a mid-depth reef fish at this light (slightly toned down from raw neon)
+    return coolDim(&HD0DEE8FF, lightFactor(bucket), warm)
 end function
 
 sub cleanerSkin(ctx as object)
     c = ctx.cleaner
-    col = cleanerTint(ctx.lightBucket)
-    bR = modulatedCopy(c.rawR, col)
+    wt = isWarmTwilight(ctx)
+    col = cleanerTint(ctx.lightBucket, wt)
+    rawFw = c.rawFw
+    if rawFw = invalid then rawFw = int(c.rawR.GetWidth() / c.nf)
+    rawFh = c.rawFh
+    if rawFh = invalid then rawFh = c.rawR.GetHeight()
+    bR = scaledSheet(c.rawR, c.nf, rawFw, rawFh, c.fw, c.fh, col)
     bL = invalid
-    if bR <> invalid then bL = modulatedCopy(c.rawL, col)
+    if bR <> invalid then bL = scaledSheet(c.rawL, c.nf, rawFw, rawFh, c.fw, c.fh, col)
     if bR = invalid or bL = invalid then
         print "[aquarium] cleaner: FAILED to tint (no bitmap memory)"
         if c.right.count() = 0 then
-            c.right = frameRegions(c.rawR, c.nf, c.fw, c.fh)
-            c.left = frameRegions(c.rawL, c.nf, c.fw, c.fh)
+            c.fw = rawFw
+            c.fh = rawFh
+            c.right = frameRegions(c.rawR, c.nf, rawFw, rawFh)
+            c.left = frameRegions(c.rawL, c.nf, rawFw, rawFh)
             c.bytes = bitmapBytes(c.rawR) + bitmapBytes(c.rawL)
             c.frame = -99
         end if
         c.light = ctx.lightBucket
+        c.warm = wt
         return
     end if
     c.right = frameRegions(bR, c.nf, c.fw, c.fh)
     c.left = frameRegions(bL, c.nf, c.fw, c.fh)
     c.bytes = bitmapBytes(c.rawR) + bitmapBytes(c.rawL) + bitmapBytes(bR) + bitmapBytes(bL)
     c.light = ctx.lightBucket
+    c.warm = wt
+    c.turnArt = invalid
     c.frame = -99
 end sub
 
@@ -2188,6 +2469,7 @@ function artSetForCreature(ctx as object, cat as object) as object
 end function
 
 sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
+    if nowS < -1.0e9 then return
     cat = c.cat
     sc = ctx.scale
     c.stateT = c.stateT + dt
@@ -2299,6 +2581,7 @@ sub updateCreature(ctx as object, c as object, dt as float, nowS as float)
 end sub
 
 sub drawCreatures(ctx as object)
+    if ctx = invalid then return
     ' creatures draw via their sprites (already positioned by updateCreature)
     ' nothing to do here - sprites are drawn by compositor.DrawAll()
 end sub
@@ -2403,7 +2686,8 @@ sub runAquarium()
         devInfo: CreateObject("roDeviceInfo"), memMon: CreateObject("roAppMemoryMonitor"), genMemLow: 0,
         dayDbg: dayCycleDebug(), dayKeys: invalid, sunDoy: -1, dayDT: CreateObject("roDateTime"),
         dayNow: invalid, bgParams: invalid, bgJob: invalid, bgRenders: 0, bgSprite: invalid,
-        lightBucket: 0, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
+        lightBucket: 0, warmTwilight: false, glowLevel: 0, weedJob: -1, weedNew: invalid, glowJob: -1,
+        bubLight: -1, bubWarm: false, shaftLight: -1, shaftWarm: false,
         sceneBaked: [], sceneItems: [], sceneJob: -1, sceneRaw: invalid, sceneBuilds: 0, swayPP: [], swayFps: 3.5, octo: invalid,
         shadowRegs: [], shadowRegsBig: [], shadowCellW: 130, shadowCellH: 48, shadowBigW: 196, shadowBigH: 66, shadowLevels: 5, shadowBytes: 0, sandContour: [],
         shaftRegs: [], shaftCellW: 260, shaftCellH: 760, shaftBytes: 0, shafts: [],
@@ -2417,6 +2701,7 @@ sub runAquarium()
     try
         ctx.devInfo.EnableLowGeneralMemoryEvent(true)
     catch e
+        if e <> invalid then ctx.genMemLow = ctx.genMemLow
     end try
     ' User lighting applies only when dayCycleDebug() is at its release pin.
     ' The debug function itself is not edited (preflight RELEASE_HOOKS).
@@ -2435,6 +2720,7 @@ sub runAquarium()
     ctx.dayNow = pp0
     ctx.bgParams = pp0
     ctx.lightBucket = lightBucketFor(pp0.light)
+    ctx.warmTwilight = isWarmTwilight(ctx)
     ctx.glowLevel = glowLevelFor(pp0.glow)
     initBackgroundLayout(ctx)
     ' scenery first: the baked reef/sand layers go into the background
@@ -2457,18 +2743,12 @@ sub runAquarium()
             ctx.memMon.SetMessagePort(port)
             ctx.memMon.EnableMemoryWarningEvent(true)
         catch e
-            print "[aquarium] memory warning events unavailable"
+            if e <> invalid then print "[aquarium] memory warning events unavailable"
         end try
     end if
 
     ' bubble sprite templates (3 sizes), painted to the studio bubble law
-    for i = 0 to 2
-        r = int((2 + i * 2) * scale)
-        if r < 2 then r = 2
-        bm = CreateObject("roBitmap", { width: r * 2 + 2, height: r * 2 + 2, AlphaEnable: true })
-        paintBubbleBm(bm, r)
-        ctx.bubRegions.push({ reg: CreateObject("roRegion", bm, 0, 0, r * 2 + 2, r * 2 + 2) })
-    end for
+    buildBubbleKit(ctx)
 
     buildParticleKit(ctx)
     ' fish art: 4 species built up front (later ones are staged per frame)
@@ -2548,6 +2828,7 @@ sub runAquarium()
                         logDiagnostics(ctx, timer.TotalMilliseconds() / 1000.0, "LOW-GENERAL-MEMORY")
                     end if
                 catch e
+                    if e <> invalid then ctx.genMemLow = ctx.genMemLow
                 end try
             end if
         end if

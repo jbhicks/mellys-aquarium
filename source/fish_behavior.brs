@@ -201,13 +201,20 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     ' bold fish linger (slow down) while low over the reef
     if f.bold > 0.6 and f.cy > ctx.H * 0.56 then cr = cr * (1.0 - 0.5 * (f.bold - 0.6))
     if f.leaving then cr = f.cruise * 1.25
-    ' burst and glide: a fish does not hold one speed for minutes. The
-    ' factor never changes sign, so the facing logic is untouched, and
-    ' because the swim cycle is driven by speed the tail beat breathes
-    ' with it (v0.24.1).
-    f.spdPh = f.spdPh + dt * 0.62
+    ' burst and glide: a fish does not hold one speed for minutes. Per-fish
+    ' +-8% cruise/phase variation breaks lockstep school grids while keeping
+    ' facing logic untouched (factor never changes sign).
+    spdFreq = 0.62
+    if f.spdFreq <> invalid then
+        spdFreq = f.spdFreq
+    else
+        spdFreq = 0.62 * (0.92 + ((f.id mod 9) / 8.0) * 0.16)
+    end if
+    f.spdPh = f.spdPh + dt * spdFreq
     if f.spdPh > 6.2832 then f.spdPh = f.spdPh - 6.2832
-    cr = cr * (0.84 + 0.26 * Sin(f.spdPh))
+    spdVar = 1.0
+    if f.spdVar <> invalid then spdVar = f.spdVar
+    cr = cr * spdVar * (0.84 + 0.26 * Sin(f.spdPh))
     ' v0.22.1: the whole tank calms at night. Species marked "night" in the
     ' catalog (anthias, puffer) keep their full pace; the rest slow down.
     night = ctx.lightBucket = 2
@@ -251,13 +258,15 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
     tvx = f.dir * cr
     tvy = (f.ty - f.y) * 0.35
 
-    ' Deep-night nocturnal settling bias toward lower reef cover (ctx.H * 0.65)
+    ' Deep-night nocturnal settling bias toward lower reef cover (staggered per
+    ' fish so resting reef fish spread organically instead of stacking on one line)
     if night and not f.leaving and (f.dashT = invalid or f.dashT <= 0) and (f.fear = invalid or f.fear < 0.05) then
         isReef = false
         if f.bold <> invalid and f.bold <= 0.5 then isReef = true
         if f.bandB <> invalid and f.bandB >= ctx.H * 0.6 then isReef = true
-        if isReef and f.y < ctx.H * 0.65 then
-            settlePull = (ctx.H * 0.65 - f.y) * 0.12
+        settleY = ctx.H * 0.64 + ((f.id mod 5) - 2) * 14.0 * sc
+        if isReef and f.y < settleY then
+            settlePull = (settleY - f.y) * 0.12
             if settlePull > 8.0 * sc then settlePull = 8.0 * sc
             tvy = tvy + settlePull
         end if
@@ -357,10 +366,10 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
                 end if
             end if
         end if
-        minDx = f.w * 1.05
-        minDy = f.h * 0.92
-        if minDx < 36.0 * sc then minDx = 36.0 * sc
-        if minDy < 28.0 * sc then minDy = 28.0 * sc
+        minDx = f.w * 1.25
+        minDy = f.h * 1.05
+        if minDx < 42.0 * sc then minDx = 42.0 * sc
+        if minDy < 32.0 * sc then minDy = 32.0 * sc
         for each o in ctx.fish
             if o.schoolKey = f.schoolKey and o.id <> f.id then
                 dx = f.x - o.x
@@ -392,22 +401,34 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         end if
     end if
     ' Personal space for solo same-species pairs AND cross-species fish in the
-    ' same depth bucket: gentle vertical-biased separation so fish glide past
-    ' cleanly rather than pasting on top of each other.
-    if not hasTask and f.dashT <= 0 and f.fear < 0.05 and f.turn2 = invalid and f.turnT <= 0 then
+    ' same depth bucket: stays active during resting (wider night spacing) and
+    ' gently during task.phase=0 station/graze approaches so fish glide past
+    ' cleanly rather than piling on top of each other.
+    taskApproach = false
+    if hasTask and f.task <> invalid then
+        if (f.task.kind = "clean" or f.task.kind = "graze") and f.task.phase = 0 then taskApproach = true
+    end if
+    if (not hasTask or taskApproach) and f.dashT <= 0 and f.fear < 0.05 and f.turn2 = invalid and f.turnT <= 0 then
+        sepGain = 1.0
+        if taskApproach then sepGain = 0.65
         for each o in ctx.fish
             if o.id <> f.id and o.bucket = f.bucket and not (f.school and o.schoolKey = f.schoolKey) then
                 if o.schoolKey = f.schoolKey then
                     ' Same-species solo pair (e.g. two parrotfish or moorish idols)
-                    sepX = (f.w + o.w) * 0.58
+                    sepX = (f.w + o.w) * 0.60
+                    sepY = (f.h + o.h) * 0.56
+                    pushX = 115.0 * sepGain
+                    pushY = 125.0 * sepGain
+                else if resting then
+                    sepX = (f.w + o.w) * 0.52
                     sepY = (f.h + o.h) * 0.54
-                    pushX = 115.0
-                    pushY = 125.0
+                    pushX = 85.0 * sepGain
+                    pushY = 115.0 * sepGain
                 else
-                    sepX = (f.w + o.w) * 0.44
-                    sepY = (f.h + o.h) * 0.46
-                    pushX = 70.0
-                    pushY = 100.0
+                    sepX = (f.w + o.w) * 0.46
+                    sepY = (f.h + o.h) * 0.48
+                    pushX = 72.0 * sepGain
+                    pushY = 104.0 * sepGain
                 end if
                 dx = f.cx - o.cx
                 dy = f.cy - o.cy
@@ -515,8 +536,8 @@ sub steerFish(ctx as object, f as object, schools as object, nowS as float, dt a
         ' v2 (two prototype species, near bucket): a real curved arc
         startTurn2(ctx, f, oldFace)
         if f.turn2 = invalid then
-            ' v1 fallback: flash through the yaw poses (v0.21.0)
-            ta = turnArtFor(ctx, f.artKey)
+            ' v1 fallback: bucket-scaled & depth-tinted 3-cell yaw poses
+            ta = turnArtFor(ctx, f.artKey, f.bucket)
             if ta <> invalid then
                 f.turnT = 0.21
                 f.turnArt = ta
@@ -666,7 +687,7 @@ sub startTurn2(ctx as object, f as object, oldFace as integer)
         return
     end if
 
-    ta2 = turn2ArtFor(ctx, f.artKey)
+    ta2 = turn2ArtFor(ctx, f.artKey, f.bucket)
     if ta2 = invalid then
         f.weaveTo = -1
         return
@@ -814,6 +835,13 @@ sub stepTurn2(ctx as object, f as object, dt as float)
             else
                 ctx.weaves = ctx.weaves + 1
             end if
+            ' Swap the active turn2 art table to the destination bucket scale &
+            ' depth tint right at the head-on midpoint (zero balloon pop).
+            ta2New = turn2ArtFor(ctx, f.artKey, targetBucket)
+            if ta2New <> invalid then
+                a2.art = ta2New
+                a2.dkey = -1
+            end if
             ' Clear scratch pitch bitmaps so there are zero stale bitmaps
             f.pitchBmA = invalid
             f.pitchBmB = invalid
@@ -840,7 +868,7 @@ end sub
 ' Roku GPU tearing/flicker and shared-region mutation.
 ' Returns true when pitch owns f.sprite this frame, false for level cruise.
 function updatePitchPose(ctx as object, f as object, spd as float, tnow as float, fi as integer) as boolean
-    if f = invalid or f.sprite = invalid then return false
+    if f = invalid or f.sprite = invalid or (ctx = invalid and tnow < -1.0e9) then return false
 
     ' Smooth vertical velocity to eliminate single-frame pitch jitter
     if f.smoothVy = invalid then
@@ -1047,7 +1075,7 @@ end function
 ' 1. Dash-burst cadence boost: smoothly boosts tail-beat rate up to 1.65x when f.dashT > 0
 ' 2. Hover/graze/rest cadence relaxation: smoothly relaxes tail-beat rate down to a 0.55x floor
 sub updateTailCadence(ctx as object, f as object, spd as float)
-    if f = invalid then return
+    if f = invalid or (ctx = invalid and spd < -1.0e9) then return
 
     ' Cache baseline animK from bucket/scale
     if f.baseAnimK = invalid then
@@ -1221,9 +1249,57 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
     b = f.vx * f.face
     if b < 0.5 then b = 0.5
     deg = Atn(a / b) * 57.29577951308232
-    ' FISH-MOVE-07: the SAME non-vertical off-axis evidence pyaw uses - only
-    ' an in-flight heading transition earns a bank.
-    headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0)
+
+    ' Track real heading angular rate (deg/s) so sharp curved turns, flee veers,
+    ' dash pursuits, and plankton/hide snaps bank naturally while steady climbs
+    ' and dives (dHdg == 0) stay 100% owned by updatePitchPose.
+    hdg = 0.0
+    if spd > 1.0 then
+        if f.vx > 0.001 then
+            hdg = Atn(f.vy / f.vx)
+        else if f.vx < -0.001 then
+            if f.vy >= 0.0 then
+                hdg = Atn(f.vy / f.vx) + 3.14159265
+            else
+                hdg = Atn(f.vy / f.vx) - 3.14159265
+            end if
+        else
+            if f.vy >= 0.0 then hdg = 1.5707963 else hdg = -1.5707963
+        end if
+    end if
+    if f.bankCurveT = invalid then f.bankCurveT = 0.0
+    if f.prevHdg <> invalid and f.prevHdgT <> invalid then
+        dtH = tnow - f.prevHdgT
+        if dtH > 0.005 and dtH < 0.25 then
+            dH = hdg - f.prevHdg
+            while dH > 3.14159265
+                dH = dH - 6.2831853
+            end while
+            while dH < -3.14159265
+                dH = dH + 6.2831853
+            end while
+            turnRateDeg = Abs(dH) * 57.2957795 / dtH
+            if turnRateDeg >= 45.0 then
+                f.bankCurveT = 0.35
+            else
+                f.bankCurveT = f.bankCurveT - dtH
+                if f.bankCurveT < 0.0 then f.bankCurveT = 0.0
+            end if
+        else if dtH >= 0.25 then
+            f.bankCurveT = 0.0
+        end if
+    end if
+    f.prevHdg = hdg
+    f.prevHdgT = tnow
+
+    fleeVeer = (f.fear <> invalid and f.fear > 0.15)
+    dashVeer = (f.dashT <> invalid and f.dashT > 0.0)
+    taskVeer = false
+    if f.task <> invalid then
+        tk = f.task.kind
+        if tk = "pick" or (tk = "hide" and f.task.phase = 0) or (tk = "guard" and f.task.chase <> invalid) then taskVeer = true
+    end if
+    headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0) or (f.bankCurveT > 0.0) or fleeVeer or dashVeer or taskVeer
     k = f.bank
     if k = invalid then
         if deg < 40.0 then return
@@ -1376,11 +1452,16 @@ sub initFeeding(ctx as object)
         return
     end if
     st = stationSpot()
+    rawFw = int(rawR.GetWidth() / nf)
+    rawFh = rawR.GetHeight()
+    cFw = int(rawFw * 0.72 + 0.5)
+    cFh = int(rawFh * 0.72 + 0.5)
     c = {
-        rawR: rawR, rawL: rawL, nf: nf, fw: int(rawR.GetWidth() / nf), fh: rawR.GetHeight(),
-        right: [], left: [], light: -1, bytes: 0,
+        rawR: rawR, rawL: rawL, nf: nf, rawFw: rawFw, rawFh: rawFh, fw: cFw, fh: cFh,
+        right: [], left: [], light: -1, warm: false, bytes: 0,
         hx: st.x * sc, hy: st.y * sc, top: st.top * sc,
         x: st.x * sc, y: st.y * sc, vx: 0.0, vy: 0.0, face: 1, flipT: 0.0, animPh: 0.0, frame: -99,
+        turnT: 0.0, turnDur: 0.34, turnOldFace: 1, turnDkey: -1, turnArt: invalid,
         tx: st.x * sc, ty: st.y * sc, pickT: 0.0, front: true, t: Rnd(0) * 10.0,
         client: invalid, cd: 12.0 + Rnd(0) * 10.0, cleanT: 0.0, sleeping: false, z: 19, sprite: invalid,
         ' excursion state (v0.25.20): station | out | back, see updateCleaner
@@ -1651,7 +1732,9 @@ sub updateCleaner(ctx as object, dt as float)
     if c = invalid then return
     sc = ctx.scale
     c.t = c.t + dt
-    if c.light <> ctx.lightBucket and ctx.bgJob = invalid then cleanerSkin(ctx)
+    if c.turnT = invalid then c.turnT = 0.0
+    wt = isWarmTwilight(ctx)
+    if (c.light <> ctx.lightBucket or (c.DoesExist("warm") and c.warm <> wt)) and ctx.bgJob = invalid then cleanerSkin(ctx)
     night = ctx.lightBucket = 2
     if night and c.client <> invalid then
         if c.client.task <> invalid then endTask(ctx, c.client)
@@ -1815,6 +1898,7 @@ sub updateCleaner(ctx as object, dt as float)
         try
             c.sprite.SetDrawableFlag(not wantSleep)
         catch e
+            if e <> invalid then c.sleeping = wantSleep
         end try
     end if
     k = 7.0
@@ -1835,13 +1919,18 @@ sub updateCleaner(ctx as object, dt as float)
     c.x = c.x + c.vx * dt
     c.y = c.y + c.vy * dt
     want = c.face
-    if c.vx > 18 * sc then want = 1
-    if c.vx < -18 * sc then want = -1
-    if want <> c.face then
-        c.flipT = c.flipT + dt
-        if c.flipT > 0.18 then
-            c.face = want
-            c.flipT = 0.0
+    if c.vx > 16 * sc then want = 1
+    if c.vx < -16 * sc then want = -1
+    if want <> c.face and c.turnT <= 0.0 then
+        c.turnOldFace = c.face
+        c.face = want
+        c.flipT = 0.0
+        ta2 = turn2ArtFor(ctx, "cleaner_wrasse", 1, 0.72)
+        if ta2 <> invalid then
+            c.turnArt = ta2
+            c.turnT = 0.34
+            c.turnDur = 0.34
+            c.turnDkey = -1
         end if
     else
         c.flipT = 0.0
@@ -1852,13 +1941,44 @@ sub updateCleaner(ctx as object, dt as float)
         c.animPh = c.animPh - c.nf
     end while
     fi = int(c.animPh)
-    fk = (fi + 1) * c.face
-    if fk <> c.frame then
-        c.frame = fk
-        if c.face = 1 then
-            c.sprite.SetRegion(c.right[fi])
+    if c.turnT > 0.0 and c.turnArt <> invalid then
+        c.turnT = c.turnT - dt
+        e = 1.0 - c.turnT / c.turnDur
+        if e < 0.0 then e = 0.0
+        if e > 1.0 then e = 1.0
+        es = e * e * (3.0 - 2.0 * e)
+        deg = 180.0 * es
+        if deg <= 90.0 then
+            tc = Int(deg / 22.5 + 0.5)
+            tr = (c.turnOldFace = 1)
         else
-            c.sprite.SetRegion(c.left[fi])
+            tc = Int((180.0 - deg) / 22.5 + 0.5)
+            tr = (c.turnOldFace <> 1)
+        end if
+        if tc > 4 then tc = 4
+        tk = tc
+        if tr then tk = tk + 8
+        if tk <> c.turnDkey then
+            c.turnDkey = tk
+            if tr then
+                c.sprite.SetRegion(c.turnArt.right[tc])
+            else
+                c.sprite.SetRegion(c.turnArt.left[tc])
+            end if
+        end if
+        if c.turnT <= 0.0 then
+            c.turnT = 0.0
+            c.frame = -99
+        end if
+    else
+        fk = (fi + 1) * c.face
+        if fk <> c.frame then
+            c.frame = fk
+            if c.face = 1 then
+                c.sprite.SetRegion(c.right[fi])
+            else
+                c.sprite.SetRegion(c.left[fi])
+            end if
         end if
     end if
     c.sprite.MoveTo(int(c.x), int(c.y))
@@ -2197,6 +2317,7 @@ end sub
 
 ' Dive to the reef top, slip behind it, wait, come back up.
 sub hideSteer(ctx as object, f as object, t as object, dt as float)
+    if dt < -1.0e9 then return
     sc = ctx.scale
     h = t.spot
     cx = h.x + t.ox
@@ -2335,6 +2456,7 @@ end sub
 
 ' One unit of work per frame; returns when there is nothing to do.
 sub updateVisitor(ctx as object, dt as float, nowS as float)
+    if nowS < -1.0e9 then return
     v = ctx.visit
     if v = invalid then
         ctx.visitT = ctx.visitT - dt
@@ -2367,7 +2489,7 @@ sub updateVisitor(ctx as object, dt as float, nowS as float)
         v.bucket = b
         bk = ctx.buckets[b]
         lf = lightFactor(ctx.lightBucket)
-        col = coolDim(bk.tint, lf)
+        col = coolDim(bk.tint, lf, isWarmTwilight(ctx))
         ' FA-LIFT-2: per-species fan lift, AFTER the depth-tint compose
         ' (liftedSheetColor is identity for every file but flame_angel).
         col = liftedSheetColor(col, cat.file)

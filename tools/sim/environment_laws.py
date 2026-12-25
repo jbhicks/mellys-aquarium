@@ -258,6 +258,27 @@ sub Main()
     c_ok = (c_day = &h80A0C0FF)
     report("E4_daycycle_tint", b_ok and g_ok and t_ok and c_ok, "buckets=" + b_ok.ToStr() + " glow=" + g_ok.ToStr() + " tint=" + t_ok.ToStr() + " coolDim=" + c_ok.ToStr())
 
+    ' ---- E7: Realism lighting locks (aqua day, warm sunset/dawn, moonlit night) ----
+    pSun = dayParams(keys, 18.75)
+    pal_ok = (pNoon.mid = &h1678A8FF and pSun.top = &hD87A4AFF and pSun.mid = &h4A5C8CFF and pSun.bot = &h1A2250FF)
+    lf_ok = (abs(lightFactor(2) - 0.45) < 0.001)
+    cWarm = coolDim(&hFFFFFFFF, 0.8, true)
+    wR = (cWarm >> 24) and &hFF : wG = (cWarm >> 16) and &hFF : wB = (cWarm >> 8) and &hFF
+    warm_ok = (wR > wG and wG > wB and wR < 255)
+    cNight = coolDim(&hFFFFFFFF, 0.45, false)
+    nR = (cNight >> 24) and &hFF : nG = (cNight >> 16) and &hFF : nB = (cNight >> 8) and &hFF
+    night_ok = (nR < nG and nG < nB and nB <= 145)
+    ctxSun = { dayNow: { name: "sunset" }, sceneMan: { night_tint: { bg_reef: [0.199, 0.232, 0.348], sand_floor: [0.199, 0.232, 0.348], mid_reef: [0.199, 0.232, 0.348] } } }
+    ctxDsk = { dayNow: { name: "dusk" }, sceneMan: ctxSun.sceneMan }
+    tSunBg = sceneTint(ctxSun, "bg_reef", 1)
+    tSunMid = sceneTint(ctxSun, "mid_reef", 1)
+    tSunSnd = sceneTint(ctxSun, "sand_floor", 1)
+    sR = (tSunBg >> 24) and &hFF : sG = (tSunBg >> 16) and &hFF : sB = (tSunBg >> 8) and &hFF
+    sun_tint_ok = (isWarmTwilight(ctxSun) and (not isWarmTwilight(ctxDsk)) and tSunBg = tSunMid and tSunMid = tSunSnd and sR > sG and sG > sB)
+    e7_ok = pal_ok and lf_ok and warm_ok and night_ok and sun_tint_ok
+    e7_msg = "pal=" + pal_ok.ToStr() + " lf2=" + lightFactor(2).ToStr() + " warm=(" + wR.ToStr() + "," + wG.ToStr() + "," + wB.ToStr() + ") night=(" + nR.ToStr() + "," + nG.ToStr() + "," + nB.ToStr() + ") sunTint=" + sun_tint_ok.ToStr()
+    report("E7_realism_lighting", e7_ok, e7_msg)
+
     ' ---- E5: Per-item sway frames + fps_hint + legacy-exact compatibility (REEF-08) ----
     pp6 = buildSwayPP(6, false)
     pp_ok = (pp6.count() = 10 and pp6[0] = 0 and pp6[5] = 5 and pp6[9] = 1)
@@ -486,12 +507,12 @@ def main():
         for st, tag, detail in results:
             print("  %-4s %-20s %s" % (st, tag, detail))
 
-        if len(results) < 6:
-            print("FAIL: expected 6 law lines, got %d" % len(results))
+        if len(results) < 7:
+            print("FAIL: expected 7 law lines, got %d" % len(results))
             print(raw[-1000:])
             return 1
         ok = all(st == "PASS" for st, _, _ in results)
-        print("environment_laws:", "PASS (%d/6)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
+        print("environment_laws:", "PASS (%d/7)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
         return 0 if ok else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

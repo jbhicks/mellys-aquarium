@@ -12,6 +12,7 @@ sub logStartup(sw as integer, sh as integer)
     try
         ver = "v" + CreateObject("roAppInfo").GetVersion()
     catch e
+        if e <> invalid then ver = "v?"
     end try
     line = "[aquarium] " + ver + " start screen=" + stri(sw).trim() + "x" + stri(sh).trim()
     try
@@ -21,6 +22,7 @@ sub logStartup(sw as integer, sh as integer)
         line = line + " display=" + stri(ds.w).trim() + "x" + stri(ds.h).trim()
         line = line + " model=" + di.GetModel()
     catch e
+        if e <> invalid then line = line
     end try
     ' SET-01 (2026-12-04): Roku exposes no API that names the selected screensaver (see
     ' the runbook's console notes), so the picker question can only be witnessed as an
@@ -38,6 +40,7 @@ function screensaverWaitMinutes() as string
     try
         return stri(CreateObject("roAppManager").GetScreensaverTimeout()).trim()
     catch e
+        if e <> invalid then return "?"
         return "?"
     end try
 end function
@@ -142,26 +145,31 @@ function memoryInfo(ctx as object) as string
     try
         out = out + " memLevel=" + ctx.devInfo.GetGeneralMemoryLevel()
     catch e1
+        if e1 <> invalid then out = out
     end try
     try
         out = out + " memLimitKiB=" + stri(int(ctx.devInfo.GetChannelMemoryLimit() / 1024)).trim()
     catch e1b
+        if e1b <> invalid then out = out
     end try
     out = out + " genMemLow=" + stri(ctx.genMemLow).trim()
     if ctx.memMon <> invalid then
         try
             out = out + " memLimitPct=" + stri(ctx.memMon.GetMemoryLimitPercent()).trim()
         catch e2
+            if e2 <> invalid then out = out
         end try
         try
             out = out + " availKiB=" + stri(ctx.memMon.GetChannelAvailableMemory()).trim()
         catch e3
+            if e3 <> invalid then out = out
         end try
     end if
     try
         gc = RunGarbageCollector()
         if gc <> invalid then out = out + " gcCount=" + stri(gc.COUNT).trim() + " gcOrphaned=" + stri(gc.ORPHANED).trim()
     catch e4
+        if e4 <> invalid then out = out
     end try
     return out
 end function
