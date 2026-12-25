@@ -14,7 +14,9 @@ hands-off: canonical /home/josh/mellys-aquarium working tree (slot A / t2y activ
 
 - 09:39 V-82 signed A (mild floor lift) by human walk item 2/7 (`record_verdict.py` rc 0, `--check` PASS); promoted sha-pinned A layers into `images/scenery/` and closed `REEF-06` mirror (`Done`, `Waits on: —`), APPROVALS row 121 recorded. Pre-promotion card-wave witness `check_all: PASS (121 pass, 0 fail, 0 n/a)` was measured on pre-promotion tree; post-promotion witness (after user-approved reefbase-void-flank re-pin to V-82 = A values, logic/open-sand pins unchanged): check_all: PASS (121 pass, 0 fail, 0 n/a).
 
+- 2026-12-25 v0.25.52 idle fish-art budget sweep. Ported `maintainFishArtBudget` onto `a108e56`, called from `dayMaintenance` before `artMaintenance`. `rok05_rebuild_budget_law.py` PASS, including the lazy-sidecar cases and negative controls. Deploy gate `check_all --deploy` PASS 107/107. Installed on `.158`: 14,198,379 B, md5 `7d73cb2a3d7f20b1834c9841ac9cd6e3`, sha256 `b896a6b93e1598326756b079e6db16bb8a6e29a321f52f3d7aef442ffb768af8`. ECP readback: screensaver `id=dev` version `0.25.52`, Hulu in front. Debug port 8087 not touched. Queen lean sheet not included.
+
 ## handoff (fill when leaving)
-- state: isolated branch commits pushed FF to origin main (see push log and commit SHAs); no persistent sandbox servers left running
-- next: human deploy word + Roku .158 back on LAN for next bundle (APPROVALS row 102) and hardware soak/eviction witnesses; duty holder can fast-forward canonical main when WIP clear
-- blocked_by: human deploy word; Roku .158 off LAN
+- state: v0.25.52 installed on `.158` and this commit is the source. Canonical `/home/josh/mellys-aquarium` was not pulled or committed (t2y WIP hands-off).
+- next: leave the TV on the screensaver for the day soak. Cold boot, settings, and web-library fetch still need a TV look. Store publish stays unscheduled.
+- blocked_by: human word for the day soak, the signed package, and store publish

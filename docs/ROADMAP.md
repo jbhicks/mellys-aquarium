@@ -50,6 +50,33 @@ results, and the original architectural review are preserved in
 [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md); the narrative history is in
 [DEVLOG.md](DEVLOG.md).
 
+## Finish line (2026-12-25)
+
+v0.25.51 is on GitHub (`a108e56`) and was witnessed on the TV. v0.25.52 is
+installed on `.158` (14,198,379 bytes, md5 `7d73cb2a3d7f20b1834c9841ac9cd6e3`).
+It is v0.25.51 plus the idle fish-art budget sweep. The screensaver read back
+as v0.25.52 on 2026-12-25, with Hulu in front. The v0.25.52 source is committed
+with this note.
+
+Finish the product in this order:
+
+1. Start the screensaver and confirm it reads v0.25.52.
+2. Commit and push that source.
+3. Leave the TV on the screensaver for a day. The bar is no errors, normal
+   memory, fish pictures at or under 40 MiB, no unexplained reboot, and a
+   steady frame rate.
+4. Cold start under 2.5 seconds, the settings screen, and a web-library fetch.
+   The debug port is held by the soak recorder, so those waits stay blocked
+   until that port is free or the check does not need it.
+5. Save a signed package outside git, using the existing key. Do not run
+   genkey again.
+6. Upload a new store package. Do not schedule the December 9 package. Publish
+   only on an explicit word.
+
+Not required to finish, and not in v0.25.52: the queen lean sheet (a candidate
+on this computer, a few fin pixels clipped) and a stronger swim for the pink
+maomao and clown wrasse photo cutouts.
+
 ## Priority sequence
 
 Dependencies matter more than version numbers. Do not film a large new art

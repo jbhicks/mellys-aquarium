@@ -585,5 +585,6 @@ sub dayMaintenance(ctx as object)
         ctx.glowJob = -1
         return
     end if
+    maintainFishArtBudget(ctx)
     artMaintenance(ctx)
 end sub

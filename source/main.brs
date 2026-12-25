@@ -595,6 +595,36 @@ sub enforceFishArtBudget(ctx as object)
     end if
 end sub
 
+' ROKU-05 lazy-sidecar budget coverage (human word 2026-12-24):
+' turn2/turn/bank sheets load lazily outside art jobs and retired sets stay in
+' ctx.artSets while their fish drain, so fishArtBytes can cross artBudgetBytes
+' after all species are built with no job completion firing.
+' Rate-limited to one pass per 1800 maintenance frames (~60 s at 30 fps) and runs
+' only when idle (no artJob, empty artQueue). Drops idle non-live refs=0 cached
+' sets first. If still over the trigger, retires at most one oldest species
+' per pass (floor of 4 live). Art jobs stay untouched.
+sub maintainFishArtBudget(ctx as object)
+    if ctx.DoesExist("budgetFrameN") = false or ctx.budgetFrameN = invalid then ctx.budgetFrameN = 0
+    ctx.budgetFrameN = ctx.budgetFrameN + 1
+    if (ctx.budgetFrameN mod 1800) <> 0 then return
+    if ctx.artJob <> invalid then return
+    if ctx.artQueue <> invalid and ctx.artQueue.count() > 0 then return
+    if fishArtBytes(ctx) <= artBudgetBytes() then return
+    idleDrop = []
+    for each k in ctx.artSets
+        st = ctx.artSets[k]
+        if st <> invalid and st.live = false and st.refs = 0 then idleDrop.push(k)
+    end for
+    for each dk in idleDrop
+        dropArtSet(ctx, dk)
+    end for
+    if fishArtBytes(ctx) <= artBudgetBytes() then return
+    if ctx.liveOrder.count() <= 4 then return
+    oneKey = ctx.liveOrder[0]
+    print "[aquarium] fish art: over budget "; int(fishArtBytes(ctx) / 1024); "KiB, retiring "; oneKey
+    retireOldestSpecies(ctx)
+end sub
+
 ' Synchronously run every queued job (startup only).
 sub runArtQueue(ctx as object)
     while ctx.artQueue.count() > 0
