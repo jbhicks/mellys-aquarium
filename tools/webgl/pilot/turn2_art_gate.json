@@ -186,31 +186,31 @@
     100,
     73
    ],
-   "tone_ratio": 0.964,
+   "tone_ratio": 0.965,
    "pose0_vs_swim0": {
     "wh": [
-     96,
-     65
+     93,
+     64
     ],
-    "area": 4359,
+    "area": 4122,
     "swim_wh": [
-     96,
-     65
+     93,
+     64
     ],
-    "swim_area": 4354
+    "swim_area": 4114
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    65,
-    65
+    64,
+    64
    ],
    "swim_cycle_height_px": [
-    64,
+    62,
     66
    ],
    "pivot_in_cell": [
-    46.185806155259534,
-    36.24552135966927
+    47.66650461837627,
+    35.02503646086534
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -436,7 +436,7 @@
     100,
     31
    ],
-   "tone_ratio": 0.889,
+   "tone_ratio": 0.886,
    "pose0_vs_swim0": {
     "wh": [
      97,
@@ -544,18 +544,18 @@
     100,
     45
    ],
-   "tone_ratio": 0.969,
+   "tone_ratio": 0.968,
    "pose0_vs_swim0": {
     "wh": [
-     88,
+     85,
      39
     ],
-    "area": 2025,
+    "area": 1926,
     "swim_wh": [
-     88,
+     85,
      39
     ],
-    "swim_area": 2024
+    "swim_area": 1925
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
@@ -563,12 +563,12 @@
     39
    ],
    "swim_cycle_height_px": [
-    36,
+    34,
     39
    ],
    "pivot_in_cell": [
-    57.67144268774704,
-    19.692687747035574
+    58.734025974025975,
+    19.956363636363637
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -686,31 +686,31 @@
     105,
     85
    ],
-   "tone_ratio": 0.962,
+   "tone_ratio": 0.963,
    "pose0_vs_swim0": {
     "wh": [
      101,
-     61
+     62
     ],
-    "area": 4528,
+    "area": 4521,
     "swim_wh": [
      101,
-     61
+     62
     ],
-    "swim_area": 4528
+    "swim_area": 4519
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    61,
-    61
+    62,
+    62
    ],
    "swim_cycle_height_px": [
-    61,
-    65
+    62,
+    68
    ],
    "pivot_in_cell": [
-    51.11859540636043,
-    41.80940812720848
+    51.17636645275503,
+    40.171276831157336
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -720,18 +720,18 @@
     105,
     85
    ],
-   "tone_ratio": 0.967,
+   "tone_ratio": 0.968,
    "pose0_vs_swim0": {
     "wh": [
      101,
      62
     ],
-    "area": 3776,
+    "area": 3782,
     "swim_wh": [
      101,
      62
     ],
-    "swim_area": 3774
+    "swim_area": 3780
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
@@ -739,12 +739,12 @@
     62
    ],
    "swim_cycle_height_px": [
-    61,
-    63
+    59,
+    65
    ],
    "pivot_in_cell": [
-    51.991520932697405,
-    37.653683094859566
+    52.00317460317461,
+    37.02566137566138
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -758,27 +758,27 @@
    "pose0_vs_swim0": {
     "wh": [
      131,
-     41
+     43
     ],
-    "area": 3192,
+    "area": 3206,
     "swim_wh": [
      131,
-     41
+     43
     ],
-    "swim_area": 3192
+    "swim_area": 3206
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    41,
-    41
+    43,
+    43
    ],
    "swim_cycle_height_px": [
-    38,
-    41
+    37,
+    44
    ],
    "pivot_in_cell": [
-    69.5579573934837,
-    22.967105263157894
+    69.60355583281347,
+    23.574859638178417
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -788,31 +788,31 @@
     105,
     85
    ],
-   "tone_ratio": 0.969,
+   "tone_ratio": 0.968,
    "pose0_vs_swim0": {
     "wh": [
      101,
-     60
+     61
     ],
-    "area": 4334,
+    "area": 4352,
     "swim_wh": [
      101,
-     60
+     61
     ],
-    "swim_area": 4329
+    "swim_area": 4347
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    60,
-    60
+    61,
+    61
    ],
    "swim_cycle_height_px": [
-    60,
-    64
+    61,
+    67
    ],
    "pivot_in_cell": [
-    52.142989142989144,
-    42.51027951027951
+    52.033126293995856,
+    39.990338164251206
    ],
    "scale": 1.0,
    "fit_cap": 1.0
@@ -822,31 +822,31 @@
     110,
     48
    ],
-   "tone_ratio": 0.961,
+   "tone_ratio": 0.963,
    "pose0_vs_swim0": {
     "wh": [
-     105,
-     39
+     99,
+     40
     ],
-    "area": 2564,
+    "area": 2291,
     "swim_wh": [
-     105,
-     39
+     99,
+     40
     ],
-    "swim_area": 2563
+    "swim_area": 2291
    },
    "pose0_swim0_height_ratio": 1.0,
    "pose0_swim0_height_px": [
-    39,
-    39
+    40,
+    40
    ],
    "swim_cycle_height_px": [
-    38,
+    36,
     42
    ],
    "pivot_in_cell": [
-    61.18454935622318,
-    21.836909871244636
+    63.986905281536444,
+    22.33871671759057
    ],
    "scale": 1.0,
    "fit_cap": 1.0

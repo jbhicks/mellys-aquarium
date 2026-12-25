@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:17:29",
+ "generated": "2026-12-25T06:57:38",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -253,7 +253,7 @@
    "head_on_cell": 3,
    "verdict": "PASS",
    "measure": {
-    "head_mean_luma": 81.5,
+    "head_mean_luma": 80.6,
     "content_wh": [
      228,
      372
@@ -261,44 +261,44 @@
     "disc": {
      "r": 3,
      "disc_luma": 33.3,
-     "disc_over_head": 0.408,
-     "ring_luma": 86.6,
-     "ring_over_head": 1.063,
-     "ring_over_disc": 2.603,
+     "disc_over_head": 0.413,
+     "ring_luma": 85.6,
+     "ring_over_head": 1.062,
+     "ring_over_disc": 2.574,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      285,
-      188
+      291,
+      182
      ],
      "pos_y_over_content": 0.344,
      "arc": 0.375,
-     "ring_thr": 110.0,
+     "ring_thr": 108.8,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      185,
-      191
+      179,
+      185
      ],
-     "head_row_w": 216,
+     "head_row_w": 210,
      "n_segments": 2,
      "segments": [
       {
-       "x0": 240,
-       "x1": 257,
+       "x0": 246,
+       "x1": 263,
        "w": 18,
-       "w_over_head": 0.083
+       "w_over_head": 0.086
       },
       {
-       "x0": 330,
-       "x1": 347,
+       "x0": 336,
+       "x1": 353,
        "w": 18,
-       "w_over_head": 0.083
+       "w_over_head": 0.086
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.083
+     "fused_band_w_over_head": 0.086
     },
     "l1": true,
     "l2": true,

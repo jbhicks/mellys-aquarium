@@ -222,19 +222,19 @@
    "sheets": {
     "l": {
      "file": "images/fish/cleaner_wrasse_l.png",
-     "sha256": "1ff73713134e920bc03c6abe328c5cbf5c3878ec94bbb1df8359facd0efe4617"
+     "sha256": "f00051198f045b16a72a5df242077d6aab2114639aee6a64368da5c5fc1cd97f"
     },
     "r": {
      "file": "images/fish/cleaner_wrasse_r.png",
-     "sha256": "8eae015d8583f831cafb4c71c0efc27c1c7e3e94f90039936a983933f9766396"
+     "sha256": "46ae692fad271ba7ff9e5a85a0119ce6bba0f3e0b5a2c8e618a61971559e04cb"
     },
     "turn2_l": {
      "file": "images/fish/turn2_cleaner_wrasse_l.png",
-     "sha256": "4c32351c7f0c061bbb0ed8e224872fb6e72ab0f7b2a51f6fa7fce9793a9e39ab"
+     "sha256": "d15b6f8b4cd3bc537949eb8c9fef66f3b3c378416b26b52c9c7ec2ab7238ff34"
     },
     "turn2_r": {
      "file": "images/fish/turn2_cleaner_wrasse_r.png",
-     "sha256": "77c4771e3d0d9c2a14f7df83d4ea070018c55e7a561ba560bf68ec66800ae879"
+     "sha256": "0507cc888f2313b12242cc0c721688e48546ec8da40d2272f2522c9b0c74965b"
     },
     "turn_l": {
      "file": "images/fish/turn_cleaner_wrasse_l.png",
@@ -304,35 +304,47 @@
     135,
     52
    ],
-   "class": "photo-cutout-2d",
+   "class": "2d-photo-route",
    "filmed_ids": {},
    "provenance": {
-    "state": "pre-emitter direct-2D bake; v1-parity law P owns byte certification"
+    "card": {
+     "file": "tools/fish-photo/cut/clown_wrasse.png",
+     "md5": "f1842d82ee9fc6751d2a5195aa61b332"
+    },
+    "params": {
+     "fill_holes": true,
+     "fin_fill": false,
+     "frames": 12,
+     "grade": 1.0,
+     "lighting_3d": false
+    },
+    "state": "attested",
+    "tool": "tools/fish-photo/swim.py"
    },
    "sheets": {
     "l": {
      "file": "images/fish/clown_wrasse_l.png",
-     "sha256": "d6512338b181f3c3bba412866471cda6184c9c7f3fa31ce5c13ce03e15c4457c"
+     "sha256": "853db86d82bb4e68122fc234382b3d0685b973b52ad9dac1f999bf8cc78b492e"
     },
     "r": {
      "file": "images/fish/clown_wrasse_r.png",
-     "sha256": "f5821ce09db678c70ace49224f655c4230b6351128b78689af226a3097254e8b"
+     "sha256": "be4fa864bdaf3a0aa5f10bf0cd2b89111c7f4b7574d49abc6f7da7de7b99ad88"
     },
     "turn2_l": {
      "file": "images/fish/turn2_clown_wrasse_l.png",
-     "sha256": "c9d262e35f20ca0a9d887666145e510b1273b17cd433d4017232eb1a22058653"
+     "sha256": "e798647b0f0fcb555eaec1e55fdf7660e49e0f64162595591823d74ce9b17db5"
     },
     "turn2_r": {
      "file": "images/fish/turn2_clown_wrasse_r.png",
-     "sha256": "57304e3e940df1c75f0e0a0935498af27f9d61bf3964a67f11ffb8d2b036162d"
+     "sha256": "92734f081aa54e51bb15513e86d99f17fa6da67bb8ac871a6c9513c343bd31b2"
     },
     "turn_l": {
      "file": "images/fish/turn_clown_wrasse_l.png",
-     "sha256": "4c46175b1575b15514178139fe3a78f7f5357fa3a009595eb5296cba29f84e9d"
+     "sha256": "995a7ece2d62bda23a07521d469861fb7a10d9743fbe83f9a452aabdc8941a51"
     },
     "turn_r": {
      "file": "images/fish/turn_clown_wrasse_r.png",
-     "sha256": "b391cfd7d40a3531efa3063b8273a19fee985111978f7b4b4939eb9075337c3a"
+     "sha256": "c26309baeef6603aad10ed8769ac1062f237cf5fbc35901c1ce73b04ce18fb0d"
     }
    },
    "turn": {
@@ -355,8 +367,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      69.5579573934837,
-      22.967105263157894
+      69.60355583281347,
+      23.574859638178417
      ],
      "yaw_deg": [
       0.0,
@@ -508,27 +520,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/flame_angel_l.png",
-     "sha256": "6e22c5daf0b37a2ab2eb3de950ed3d52624b0d9b991b917cf05d7cff6ef3b126"
+     "sha256": "704102f33d6d6e9f33e27817c5cfc49972a32793178cc63754fb72890e459516"
     },
     "r": {
      "file": "images/fish/flame_angel_r.png",
-     "sha256": "a834d720c4d8533d70669d9c6ccb3f3d95fd0343a7d8f41dc71f69a8f3db5ce4"
+     "sha256": "5ebcdfe7f43d5277457f963236ea2766ed0b1dce911d357acbc550cf03dcc298"
     },
     "turn2_l": {
      "file": "images/fish/turn2_flame_angel_l.png",
-     "sha256": "a9eb90efdc25949eb74b21956e2902987abc9b35ef7ea16680f720efe837f84c"
+     "sha256": "3180d07ac08b10271505bf12ea27177da45c96b27e220c3a857fa2538247fb02"
     },
     "turn2_r": {
      "file": "images/fish/turn2_flame_angel_r.png",
-     "sha256": "634464f4b6b604747f656d2ca6b893a07049288f5734929281eaac6a9cc0d4d5"
+     "sha256": "260e391506ac1765396ad1b6e8d16e7bafbfa6d3d09e5cd79c540acfeab187fb"
     },
     "turn_l": {
      "file": "images/fish/turn_flame_angel_l.png",
-     "sha256": "d131d19de1d849c161abd6caf70d1b0e6964950f4f1331ccaecc8de3c09d2a2e"
+     "sha256": "110023358dbaabc8e1f4acdbe90c09f43d0cc2c9fc1ceb54cccae76723399a00"
     },
     "turn_r": {
      "file": "images/fish/turn_flame_angel_r.png",
-     "sha256": "35d0ed4ad8218d2163b4b530494b73c7c9df3316b2a9ef32a4dc799c548a5e9a"
+     "sha256": "418704a9517d583b33b4c9e7699fbed5c453fe098422a1f4b9a06743ef6e475f"
     }
    },
    "turn": {
@@ -551,8 +563,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      51.991520932697405,
-      37.653683094859566
+      52.00317460317461,
+      37.02566137566138
      ],
      "yaw_deg": [
       0.0,
@@ -608,11 +620,11 @@
     },
     "turn_l": {
      "file": "images/fish/turn_garibaldi_damselfish_l.png",
-     "sha256": "e2dc26bff6bc5e8be5b64d8500900a01dcc1882e284b567253e6f60e633178bb"
+     "sha256": "3b8fd736df8458e42fa47ec4c073330ccba27ebdf6b1f16a8b5cd49afb7d3946"
     },
     "turn_r": {
      "file": "images/fish/turn_garibaldi_damselfish_r.png",
-     "sha256": "7ee8c3033a1bb18210830f991a7ed7605603c5e34c56998a8af4f8095cee436d"
+     "sha256": "2628afb698159d6ab3b04671cf1be837a9004513a9b65a8ad1b6e3009d46ba85"
     }
    },
    "studio": {
@@ -698,11 +710,11 @@
     },
     "turn_l": {
      "file": "images/fish/turn_green_chromis_l.png",
-     "sha256": "cf224de55e19d46bda42a010f0f076360f303c16b22aece4f75214f3329940d4"
+     "sha256": "a0c3a19983b5bb0ae3f266026a23fdd6cf23d21e26e632aeeba11dd978c77de4"
     },
     "turn_r": {
      "file": "images/fish/turn_green_chromis_r.png",
-     "sha256": "e716cf004263567e96dff88a39accb0704eca80780121d01ee2dd551dc76cbd5"
+     "sha256": "f6a4fabe2a82a0f678b8bd62c3ddbc5ba653cd02b3cbd1400a9f1742feaf090c"
     }
    },
    "studio": {
@@ -784,27 +796,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/hawaiian_sergeant_l.png",
-     "sha256": "865754b818d8db7f64155ed592a04c01d59ded634f45f7f15e14fc6f3ff48144"
+     "sha256": "baff02dc64ccae2df25b0229041502ba93397cfc49ecdf0966b51d457852514b"
     },
     "r": {
      "file": "images/fish/hawaiian_sergeant_r.png",
-     "sha256": "c2869fda3e2e4ff8588d0cfdd5b9b8051d03987fd357dfb423f976e59fcd9623"
+     "sha256": "e9f841bb1610f633c8ba905f16c3a767fbd66cc188d92236acc974d61ee9eae5"
     },
     "turn2_l": {
      "file": "images/fish/turn2_hawaiian_sergeant_l.png",
-     "sha256": "20c1a15be7989bf2e49161fe9aa7c4f108f94196389590f8d1d4ee784493681d"
+     "sha256": "305128585b780644dd1dd56a168aaa72261081f5fae565652b6e00f207f58f5a"
     },
     "turn2_r": {
      "file": "images/fish/turn2_hawaiian_sergeant_r.png",
-     "sha256": "9b5f52323f6690b3f20a52c63bdb5ebb7adacf4e90e6c86b47bb638e28315960"
+     "sha256": "2cfc05b2b98381d463edd6f0868188ba0cc83ac5f512035f8b72cdcd62d0afad"
     },
     "turn_l": {
      "file": "images/fish/turn_hawaiian_sergeant_l.png",
-     "sha256": "661ff94e20ea678a1a09e8af33c4596691fd55af37031d716b6181d956c67df1"
+     "sha256": "e0595aea20f08f5b978f3127a437a61c1c99dc3b8851dc57267f807874cec24b"
     },
     "turn_r": {
      "file": "images/fish/turn_hawaiian_sergeant_r.png",
-     "sha256": "6085d4be1dc0d8abf4fd1f53166d9543dc750ea8d3d22a38e6fd07d75e2c73eb"
+     "sha256": "26de52770e650636d23676ce4e132def52b491bcdae21ab0674d190e88b5d76f"
     }
    },
    "studio": {
@@ -833,8 +845,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      57.67144268774704,
-      19.692687747035574
+      58.734025974025975,
+      19.956363636363637
      ],
      "yaw_deg": [
       0.0,
@@ -990,11 +1002,11 @@
     },
     "turn_l": {
      "file": "images/fish/turn_mandarin_fish_l.png",
-     "sha256": "34c3b3157eb12d8abd276f0a0dafddeebe23354abc3b4fecd94b744eaa00bbd7"
+     "sha256": "e94fc62ab1dac87ca4328f28105dd2994e4b74ae8aa25f51a50d0e783a4e42bf"
     },
     "turn_r": {
      "file": "images/fish/turn_mandarin_fish_r.png",
-     "sha256": "3efc95978fb48061a2e67d5f1c092ee8836c2d3a82e8fd2d59aa88ccb85b96a7"
+     "sha256": "aaf382c640ea2013bedd28540626203b4e33784c5dbcb2b3392ee8d3910f8343"
     }
    },
    "studio": {
@@ -1056,35 +1068,47 @@
     105,
     85
    ],
-   "class": "photo-cutout-2d",
+   "class": "2d-photo-route",
    "filmed_ids": {},
    "provenance": {
-    "state": "pre-emitter direct-2D bake; v1-parity law P owns byte certification"
+    "card": {
+     "file": "tools/fish-photo/cut/milletseed_butterfly.png",
+     "md5": "f7c53809e192ab35e7ef951fb09d24a1"
+    },
+    "params": {
+     "fill_holes": true,
+     "fin_fill": false,
+     "frames": 12,
+     "grade": 1.0,
+     "lighting_3d": false
+    },
+    "state": "attested",
+    "tool": "tools/fish-photo/swim.py"
    },
    "sheets": {
     "l": {
      "file": "images/fish/milletseed_butterfly_l.png",
-     "sha256": "1093958edda29ab41722a9807f50f3c4ad11e91a19d3213bcba4b8887fc526c0"
+     "sha256": "73a75d2951af876b8dda4ed1386c08dbdfccac5c6e21b3bd9b2cf1414d8412cd"
     },
     "r": {
      "file": "images/fish/milletseed_butterfly_r.png",
-     "sha256": "5f8019c4db98c9403a393c572e3d2810e9fc6a43720ec5552ed37a62f9ee045e"
+     "sha256": "49838ea19301c81934de3dcf1b38ada67200ae2b212fcf58c97dc21efb02de0c"
     },
     "turn2_l": {
      "file": "images/fish/turn2_milletseed_butterfly_l.png",
-     "sha256": "7be519e862563a3f0f59015b6328a7263db1cec58ed790a49f6a640f31bc6bc4"
+     "sha256": "a789569cdc18e4ef2936120443ed6b8825357b7404b300ffb3c3f5b07d8f5d40"
     },
     "turn2_r": {
      "file": "images/fish/turn2_milletseed_butterfly_r.png",
-     "sha256": "8c97929d9d2cce1c550796c18478b3c8645594e80e1c07198cf26d07b8d0661b"
+     "sha256": "ef53c02c1e8ba3a388ca3a5fd57577cfc39741308e29d301fe78f80aa2ee7ec5"
     },
     "turn_l": {
      "file": "images/fish/turn_milletseed_butterfly_l.png",
-     "sha256": "c6c3016a9d55f094b5b83d305fa33e709a6bba20df1df0230afe2ffc4e26383a"
+     "sha256": "05b34c8127fb059dfdd6c8fece829e0252906a36b558b696cc10b6e12a662092"
     },
     "turn_r": {
      "file": "images/fish/turn_milletseed_butterfly_r.png",
-     "sha256": "53f31a44419e99305d87d27ed610725a9ba4a813deb315693a94140ded57c862"
+     "sha256": "bc2bd0775dbdf54f2115d569e0985acde06c386920495cee4bd0ac2abc7275db"
     }
    },
    "turn": {
@@ -1107,8 +1131,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      52.142989142989144,
-      42.51027951027951
+      52.033126293995856,
+      39.990338164251206
      ],
      "yaw_deg": [
       0.0,
@@ -1355,11 +1379,11 @@
     },
     "turn_l": {
      "file": "images/fish/turn_pacific_blue_tang_l.png",
-     "sha256": "72599d25ce3bbadfb96d8273f23161292b826b7c1ee8b07b0df7c8d5e3d1153a"
+     "sha256": "c986519390a1c9d0424d49186e78274ecf6526d1c25a74cb2c53d1d87945d0e6"
     },
     "turn_r": {
      "file": "images/fish/turn_pacific_blue_tang_r.png",
-     "sha256": "0339535dc06daaf3e8f19a80defd9b9fe918fdefcba2b03965bc1e7ee379f71d"
+     "sha256": "4f6b3be608d82c90723c7a6a23d6abc17f66272e96c4ad99c7677f227ebbe49a"
     }
    },
    "studio": {
@@ -1526,8 +1550,10 @@
     },
     "params": {
      "fill_holes": true,
-     "frames": 24,
-     "grade": 1.0
+     "fin_fill": false,
+     "frames": 12,
+     "grade": 1.0,
+     "lighting_3d": false
     },
     "state": "attested",
     "tool": "tools/fish-photo/swim.py"
@@ -1535,27 +1561,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/pink_maomao_l.png",
-     "sha256": "97378de354b778ead677b71304d4ca09d7d6278552579fa7a8c36f3a1a4d9c59"
+     "sha256": "9d2a540ba5f4c851f3ff88bcd9ea3e64415e9064c13f4548ac9a489c9e1acf01"
     },
     "r": {
      "file": "images/fish/pink_maomao_r.png",
-     "sha256": "2ef1ab75b686f16299a53a57e355e8f86738794adee75859d821b645d5e72b98"
+     "sha256": "34049643e2dd0087920dc13781fbc05762e7589178f909d0b961bf4e1fe6d485"
     },
     "turn2_l": {
      "file": "images/fish/turn2_pink_maomao_l.png",
-     "sha256": "0d56cceb4ca5eaf7a360a509539b98febac12b27701fae166fd8f2b38374b0cd"
+     "sha256": "7304d5ecad92a2a9a779940903f3a35564b9462b8478ff8a62ecd902b8449314"
     },
     "turn2_r": {
      "file": "images/fish/turn2_pink_maomao_r.png",
-     "sha256": "df94b390c619d1afe2ef830b1eecebad9032201b2db648d8d300b6745d845cf7"
+     "sha256": "d419ee4d738f2fbef92ba359dc5ee3217f6ef835745c1602bec2594496528df3"
     },
     "turn_l": {
      "file": "images/fish/turn_pink_maomao_l.png",
-     "sha256": "d651de832da92a5efd6af2ec768e051eb996df698f3d23a2d5212b9afcba5441"
+     "sha256": "f7bdc092b41d85990a471aa9ea894556cab5de3523ee48a5f469b40899a4470f"
     },
     "turn_r": {
      "file": "images/fish/turn_pink_maomao_r.png",
-     "sha256": "caf5215affc9e5f42212b0824325c6b38002a6c7feea832a5e32ec966fcda386"
+     "sha256": "b31adc2646e64b29d16fd32a0760ff6b8453c02f2113bbb3c5752e4b8d73b671"
     }
    },
    "turn": {
@@ -1578,8 +1604,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      61.18454935622318,
-      21.836909871244636
+      63.986905281536444,
+      22.33871671759057
      ],
      "yaw_deg": [
       0.0,
@@ -1631,27 +1657,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/pyramid_butterfly_l.png",
-     "sha256": "3ec8c112196eecde13f9436e6e4c93292e2bc9a5dc04d953a48ac1502b4188d6"
+     "sha256": "7606483f8a26654cce1a5bf17ea157f230adad70e6155aa29d93b787af7dc4cc"
     },
     "r": {
      "file": "images/fish/pyramid_butterfly_r.png",
-     "sha256": "6136e9419b33c2fdbd5555b4518f3c5c1d54b1f94e7f5a5dc084add2e6c42e82"
+     "sha256": "67f696137c68432cdbae761440d7fd5e46b2d605aedcb511115d1cee37b00849"
     },
     "turn2_l": {
      "file": "images/fish/turn2_pyramid_butterfly_l.png",
-     "sha256": "f22202c5262375387c4b27a93236a6233ccc6b02a6a8bd5e64bb82fe5c9c6ebe"
+     "sha256": "80a19e24c4982260841bfc1351ce5e4ac9a56b9112a45512e7b20ff56048332f"
     },
     "turn2_r": {
      "file": "images/fish/turn2_pyramid_butterfly_r.png",
-     "sha256": "208089e242a657917c3dce567450674b83c586eb1a9801bb3ce49dd7a3504008"
+     "sha256": "9a2847ec6ee7328ea194ce5dbe4faa7adf84c2b4bf087ee138d7718c256cc66f"
     },
     "turn_l": {
      "file": "images/fish/turn_pyramid_butterfly_l.png",
-     "sha256": "27efad9f7a44f7deef266a2978bfe40d5f3e31a320c342b954d522d55c80b8cc"
+     "sha256": "3fa96d477b309725932ba121212cd829b8199db0e815838d6d52d939757bc7d7"
     },
     "turn_r": {
      "file": "images/fish/turn_pyramid_butterfly_r.png",
-     "sha256": "522a2495aa5d8e05ebf8dcc1907be5b3d6940a9deb0fdb61d0872497124b0183"
+     "sha256": "4c71c1987c2a2b8fb2bfbefd5684da1a93ad54f799bb5bf1e58cc366845fe89f"
     }
    },
    "turn": {
@@ -1674,8 +1700,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      51.11859540636043,
-      41.80940812720848
+      51.17636645275503,
+      40.171276831157336
      ],
      "yaw_deg": [
       0.0,
@@ -1734,11 +1760,11 @@
     },
     "turn_l": {
      "file": "images/fish/turn_queen_angelfish_l.png",
-     "sha256": "54d7a3cc60e6469e673656d4a12694d370112ec6ac4cce01b59bbeffebf2bcd1"
+     "sha256": "62a8bbc0f7e1a3c6215e97bd448370e1c8fcf259d590d9edaedee889e93c20ed"
     },
     "turn_r": {
      "file": "images/fish/turn_queen_angelfish_r.png",
-     "sha256": "54e7f5972e4fe15f81bd2bace2fda5d764d03056656cb3f23916213c6c74b105"
+     "sha256": "74ccb513c3b34908d4f56bcb32a2cadb01dd3aa9b205b656d1044d0425fb33ee"
     }
    },
    "studio": {
@@ -2013,27 +2039,27 @@
    "sheets": {
     "l": {
      "file": "images/fish/spotfin_l.png",
-     "sha256": "765629bc16299fd7587ccee38e55c4d4fb5a733fec98ca5f60119ad8a0b0c8ab"
+     "sha256": "6dc8e47258a815e1560951630cd8bdb246b33df469bd6aa6c49f5a65ebac7518"
     },
     "r": {
      "file": "images/fish/spotfin_r.png",
-     "sha256": "626928f1154f0ecb3c193a7c4c30b36b4f44a4586c3d3f5c00a5e221ddb85960"
+     "sha256": "abc3e45cfe0006b8893feec9ee83bea000f803a251fc5550664df0d62c02333a"
     },
     "turn2_l": {
      "file": "images/fish/turn2_spotfin_l.png",
-     "sha256": "1e944c077df3d76b602e1244508c7c3556980505e84b1fd79e64c916c57d9a8a"
+     "sha256": "61321bb3f9d7c2c25146e7595df65c8cb4f61cfa3a07e05b4e0909cf3c340ac1"
     },
     "turn2_r": {
      "file": "images/fish/turn2_spotfin_r.png",
-     "sha256": "ea3336be454a2dd66dab2d73a9550c91dad051f1ccc7558b08035d5998cdbab4"
+     "sha256": "e55fddf312ff2694ed2bd9f32f1713bd37aa3ab3a60c318918b168974df2927a"
     },
     "turn_l": {
      "file": "images/fish/turn_spotfin_l.png",
-     "sha256": "e1bda325aa266627b53090df8d4c3ef62b2898fa9a811884d32d069d53cc342d"
+     "sha256": "7593720efa2763a2d5a56d88fe60994e4531361ee3a3472d50d3353d6c645bb3"
     },
     "turn_r": {
      "file": "images/fish/turn_spotfin_r.png",
-     "sha256": "e947216bfd065a7d4bbc349a421b2bda787210d3c97bb9bb010ba9a385edb7b0"
+     "sha256": "5dd6d176d2c0e8a857b950a3192bfb78bdd7fa8a33e34ed1d5a925e4098dbf60"
     }
    },
    "studio": {
@@ -2062,8 +2088,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      46.185806155259534,
-      36.24552135966927
+      47.66650461837627,
+      35.02503646086534
      ],
      "yaw_deg": [
       0.0,
@@ -2274,7 +2300,7 @@
    }
   }
  },
- "generated": "2026-12-24T22:17:11+00:00",
+ "generated": "2026-12-25T13:56:55+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

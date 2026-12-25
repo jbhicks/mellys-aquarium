@@ -129,10 +129,10 @@
       "fill": 0.723,
       "margin": 3,
       "longs": 0,
-      "lum_r": 0.974,
-      "sat_r": 0.967,
-      "r10": 1.035,
-      "r22": 1.069
+      "lum_r": 0.975,
+      "sat_r": 1.028,
+      "r10": 1.03,
+      "r22": 1.084
      },
      {
       "w": 58,
@@ -141,9 +141,9 @@
       "margin": 3,
       "longs": 0,
       "lum_r": 0.894,
-      "sat_r": 1.164,
-      "r10": 1.156,
-      "r22": 1.348
+      "sat_r": 1.237,
+      "r10": 1.15,
+      "r22": 1.366
      },
      {
       "w": 16,
@@ -152,9 +152,9 @@
       "margin": 3,
       "longs": 0,
       "lum_r": 0.943,
-      "sat_r": 1.194,
-      "r10": 2.032,
-      "r22": 2.468
+      "sat_r": 1.268,
+      "r10": 2.022,
+      "r22": 2.502
      }
     ],
     "widths": [
@@ -569,55 +569,55 @@
    "provenance_note": "byte-exact from card tools/fish-photo/cut/spotfin.png via tools/fish-photo/swim.py params {'frames': 12, 'grade': 1.0, 'fill_holes': True, 'fin_fill': False, 'lighting_3d': False}",
    "fails": [],
    "info": [
-    "G3 crease NO-VERDICT (photo-warp class, calibration population n<3): G3 crease cell0 r22=1.420 outside [0.45,1.30]; G3 crease cell1 r22=2.082 outside [0.50,1.85]"
+    "G3 crease NO-VERDICT (photo-warp class, calibration population n<3): G3 crease cell0 r22=1.956 outside [0.45,1.30]; G3 crease cell1 r22=2.484 outside [0.50,1.85]"
    ],
    "metrics": {
     "cells": [
      {
-      "w": 81,
-      "h": 65,
-      "fill": 0.689,
-      "margin": 3,
+      "w": 78,
+      "h": 64,
+      "fill": 0.687,
+      "margin": 2,
       "longs": 1,
-      "lum_r": 0.965,
+      "lum_r": 0.958,
+      "sat_r": 1.005,
+      "r10": 0.977,
+      "r22": 1.956
+     },
+     {
+      "w": 47,
+      "h": 63,
+      "fill": 0.703,
+      "margin": 2,
+      "longs": 0,
+      "lum_r": 0.929,
       "sat_r": 1.007,
-      "r10": 1.019,
-      "r22": 1.42
+      "r10": 1.027,
+      "r22": 2.484
      },
      {
-      "w": 49,
-      "h": 64,
-      "fill": 0.702,
-      "margin": 3,
+      "w": 20,
+      "h": 63,
+      "fill": 0.709,
+      "margin": 2,
       "longs": 0,
-      "lum_r": 0.936,
-      "sat_r": 1.009,
-      "r10": 0.99,
-      "r22": 2.082
-     },
-     {
-      "w": 21,
-      "h": 64,
-      "fill": 0.704,
-      "margin": 3,
-      "longs": 0,
-      "lum_r": 0.92,
-      "sat_r": 1.001,
-      "r10": 0.841,
-      "r22": 2.875
+      "lum_r": 0.911,
+      "sat_r": 1.002,
+      "r10": 0.717,
+      "r22": 2.873
      }
     ],
     "widths": [
-     81,
-     49,
-     21
+     78,
+     47,
+     20
     ],
     "mono": true,
     "ring": 0,
     "mirror": true,
     "distinct": true,
     "canyon": 0.0,
-    "swim_longs_max": 2
+    "swim_longs_max": 0
    }
   },
   {

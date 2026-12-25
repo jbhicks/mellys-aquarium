@@ -378,26 +378,6 @@
   }
  },
  {
-  "tool": "tools/fish-photo/swim.py",
-  "species": "pink_maomao",
-  "baked_at": "2026-11-20 03:39:45",
-  "card": {
-   "file": "tools/fish-photo/cut/pink_maomao.png",
-   "md5": "4a92d63836c9d155132f54fda3a3f066"
-  },
-  "params": {
-   "frames": 24,
-   "grade": 1.0,
-   "fill_holes": true
-  },
-  "sheets": {
-   "swim_r": "7f0415c756a5cd873d6e8e24a9b6d057",
-   "swim_l": "471d0b7cdd49612ca6233bdde1dc39de",
-   "turn_r": "cf6d74002dd8622e9a82e555c15ab8d1",
-   "turn_l": "68cfff2b730d292d2636e53df223a786"
-  }
- },
- {
   "filmed_id": "anthiasv29",
   "species": "anthias",
   "baked_at": "2026-11-20 16:41:43",
@@ -911,7 +891,7 @@
  {
   "tool": "tools/fish-photo/swim.py",
   "species": "pyramid_butterfly",
-  "baked_at": "2026-12-24 13:11:36",
+  "baked_at": "2026-12-25 06:53:27",
   "card": {
    "file": "tools/fish-photo/cut/pyramid_butterfly.png",
    "md5": "fa1fc205b6b71f1ad591942423de0db8"
@@ -924,18 +904,18 @@
    "lighting_3d": false
   },
   "sheets": {
-   "swim_r": "95a8b81657729217b1d9a4b085535ada",
-   "swim_l": "c9540f386713d1f718d1154f4153176f",
-   "turn_r": "8514ac00046c92741bfbe599cf8d9dad",
-   "turn_l": "9e71fd8aa794e271fbbeb082cf327571",
-   "turn2_r": "c3a34933d73c7f911b23226ff7e85706",
-   "turn2_l": "e824a8234b0f63970e060b8b7debb9d3"
+   "swim_r": "709757554d279f13dc79bdf9fb0a6151",
+   "swim_l": "94745b04b35cb78bc7c53427f67becd7",
+   "turn_r": "5b03e86f5b6517d35b80887930a44048",
+   "turn_l": "f14676dc95ee5b518b23dfdd439d4fbc",
+   "turn2_r": "91a25547ec69c07ca6491bf7784308e6",
+   "turn2_l": "314704e0856c714a282dce9e6e30261a"
   }
  },
  {
   "tool": "tools/fish-photo/swim.py",
   "species": "spotfin",
-  "baked_at": "2026-12-24 13:20:56",
+  "baked_at": "2026-12-25 06:53:28",
   "card": {
    "file": "tools/fish-photo/cut/spotfin.png",
    "md5": "dc11dad897203f5394cd45971e18b231"
@@ -948,42 +928,18 @@
    "lighting_3d": false
   },
   "sheets": {
-   "swim_r": "d368837e661afd83614e4a233d435f23",
-   "swim_l": "db982bc85f24051de4003ca17285c373",
-   "turn_r": "bc8976efed9831b0680427e4c932e3e6",
-   "turn_l": "c5c1ec0831e362d4e85917abe6ede733",
-   "turn2_r": "d048f9f20782aa54bb82a23ccc6228b4",
-   "turn2_l": "3aa70c2dbc580277d698d0f363aee070"
-  }
- },
- {
-  "tool": "tools/fish-photo/swim.py",
-  "species": "hawaiian_sergeant",
-  "baked_at": "2026-12-24 13:44:17",
-  "card": {
-   "file": "tools/fish-photo/cut/hawaiian_sergeant.png",
-   "md5": "8a0a748a2f6db5872b441a75bf32a5c3"
-  },
-  "params": {
-   "frames": 12,
-   "grade": 1.0,
-   "fill_holes": true,
-   "fin_fill": false,
-   "lighting_3d": false
-  },
-  "sheets": {
-   "swim_r": "49c1c9523f427ceac4ec89b4832f5aed",
-   "swim_l": "ba4905e6fa8e4325b8c00a041caf0572",
-   "turn_r": "bc04356ad6c2d9cd62eff39bdadbb5fa",
-   "turn_l": "5a6f6c438a5461eaf4580524909f0548",
-   "turn2_r": "1de104dee7fd1c58951e4c3f370b259c",
-   "turn2_l": "fbab27d497ccc71b6134fdf4dd675c0c"
+   "swim_r": "57cac8c90541bfbbf3f7852c029b2e2b",
+   "swim_l": "4461df6a9fbc9fe565ce6c332b3a1074",
+   "turn_r": "7acc150130420682a59fcd8c12ef6edd",
+   "turn_l": "4cd3ed601dc7cdbcf6b87e7bc9e1281e",
+   "turn2_r": "44150861a4b820cefd52b4bb2bfc8d26",
+   "turn2_l": "5dac1ed0feef73e70f4aac512d439e6b"
   }
  },
  {
   "tool": "tools/fish-photo/swim.py",
   "species": "flame_angel",
-  "baked_at": "2026-12-24 13:44:36",
+  "baked_at": "2026-12-25 06:54:53",
   "card": {
    "file": "tools/fish-photo/cut/flame_angel.png",
    "md5": "a79a3c2e38e68bb650c69af1a40f85cf"
@@ -996,12 +952,108 @@
    "lighting_3d": false
   },
   "sheets": {
-   "swim_r": "a9f65c9260b348466017ee0819a9b02b",
-   "swim_l": "8c59f5e162d064d7ab132dbf85f019c5",
-   "turn_r": "706b50572a804d89a8ff2c005f150f5a",
-   "turn_l": "c2f14664901576f944a3adffb5947042",
-   "turn2_r": "88292a98db83977fd8bc0713825ee134",
-   "turn2_l": "2cfee13523817205f3d00537e2c66ab5"
+   "swim_r": "450f6d1c9a79646264c0cd1240ff4b9a",
+   "swim_l": "32d4211d2b127eee2957501bb5f46125",
+   "turn_r": "3e5a45f3a63fa0cb975207e8ea6171f6",
+   "turn_l": "54ba2d07a73208ea96db2a0b3ad6db48",
+   "turn2_r": "b6544c7c7858aefc2a7a9fb80392d16a",
+   "turn2_l": "2ef383b630fe549f62d873ccb85e1274"
+  }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "milletseed_butterfly",
+  "baked_at": "2026-12-25 06:54:59",
+  "card": {
+   "file": "tools/fish-photo/cut/milletseed_butterfly.png",
+   "md5": "f7c53809e192ab35e7ef951fb09d24a1"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "fb08ed188907dfe7b2a46bb345d543cc",
+   "swim_l": "f7609267d532465bc1ade0438a9eafbe",
+   "turn_r": "a0c338be2dcc29859edbcc97a73c2e71",
+   "turn_l": "5830d5223cd8764fc6e1c13c94b08f5b",
+   "turn2_r": "048f60faec0e6112cbbfbdc100de508b",
+   "turn2_l": "7dd9216404ee6c027a0048a6a0b7f8ec"
+  }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "pink_maomao",
+  "baked_at": "2026-12-25 06:55:15",
+  "card": {
+   "file": "tools/fish-photo/cut/pink_maomao.png",
+   "md5": "4a92d63836c9d155132f54fda3a3f066"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "20288a5a5605441cc932843e8a4c9026",
+   "swim_l": "57d62de1ab2ce1995c7a89ab0d487651",
+   "turn_r": "8aa87e6161b4fd5e02c84c5dc59ceef5",
+   "turn_l": "c5ab1ff80b119fe8dac8218f05db4eda",
+   "turn2_r": "ce0e31a9d47a89adaf0180e77892cfee",
+   "turn2_l": "0d15621ac5c1b6aa77af6cca7cbc544d"
+  }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "hawaiian_sergeant",
+  "baked_at": "2026-12-25 06:55:29",
+  "card": {
+   "file": "tools/fish-photo/cut/hawaiian_sergeant.png",
+   "md5": "8a0a748a2f6db5872b441a75bf32a5c3"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "6d5e68ceeb662aabd657ad08e04b4469",
+   "swim_l": "867bdc8af8558b7b577eb0848c033f12",
+   "turn_r": "e1bb6175059e280f0e87f2a36dbd1436",
+   "turn_l": "258b96825df1963561688bd77f1205eb",
+   "turn2_r": "8d06a98d66d4f96e914fec30e517183b",
+   "turn2_l": "6ab10710c1d4080338dd965d84b87902"
+  }
+ },
+ {
+  "tool": "tools/fish-photo/swim.py",
+  "species": "clown_wrasse",
+  "baked_at": "2026-12-25 06:56:55",
+  "card": {
+   "file": "tools/fish-photo/cut/clown_wrasse.png",
+   "md5": "f1842d82ee9fc6751d2a5195aa61b332"
+  },
+  "params": {
+   "frames": 12,
+   "grade": 1.0,
+   "fill_holes": true,
+   "fin_fill": false,
+   "lighting_3d": false
+  },
+  "sheets": {
+   "swim_r": "f15e43e4ba27635e0ef41e96bcef1ca6",
+   "swim_l": "8922f23c8b6f74317a339072a7d6e9da",
+   "turn_r": "67033b6c75f37dca0ff8d5dcc6168a95",
+   "turn_l": "c64b0ab2f826048fd89d26664f38640d",
+   "turn2_r": "5c0c8f76570fd4d170ea646e8e27dcc2",
+   "turn2_l": "e6ad40a488328121096180c599847231"
   }
  }
 ]

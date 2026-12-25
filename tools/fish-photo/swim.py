@@ -102,45 +102,48 @@ FRAME = {
 }
 # END GENERATED (fish_manifest.json via manifest_emit.py)
 
-TAIL = dict(amp=0.026, head=0.003, pow=2.6, k=2.2, s_mid=0.91, s_amp=0.09, flutter=0.008, tail_shade=0.12, pect=None)
-BODY = dict(amp=0.014, head=0.002, pow=2.2, k=2.6, s_mid=0.94, s_amp=0.06, flutter=0.006, tail_shade=0.08, pect=None)
+TAIL = dict(amp=0.044, head=0.005, pow=1.75, k=2.7, s_mid=0.925, s_amp=0.075,
+            flutter=0.015, tail_shade=0.12, body_shade=0.08, body_flex=0.42, defringe=0.30, pect=None)
+BODY = dict(amp=0.032, head=0.004, pow=1.70, k=3.0, s_mid=0.935, s_amp=0.065,
+            flutter=0.013, tail_shade=0.10, body_shade=0.07, body_flex=0.38, defringe=0.30, pect=None)
 def style(base, **kw):
     d = dict(base); d.update(kw); return d
 # pect = (base_x, base_y, radius, degrees) in cutout pixels: small pectoral "rowing" rotation
 SPECIES = {
     'yellow_tang': style(TAIL),
-    'moorish_idol': style(TAIL, amp=0.022, ped=0.74),
-    'humuhumu': style(TAIL, amp=0.022, flutter=0.010),
+    'moorish_idol': style(TAIL, amp=0.036, ped=0.74),
+    'humuhumu': style(TAIL, amp=0.036, flutter=0.014),
     'raccoon_butterfly': style(TAIL),
-    'milletseed_butterfly': style(TAIL),
-    'pyramid_butterfly': style(TAIL),
+    'milletseed_butterfly': style(TAIL, defringe=0.50),
+    'pyramid_butterfly': style(TAIL, defringe=0.95),
     'ornate_butterfly': style(TAIL),
     'convict_tang': style(TAIL),
     'achilles_tang': style(TAIL),
-    'anthias': style(TAIL, amp=0.024, s_amp=0.08),
+    'anthias': style(TAIL, amp=0.042, s_amp=0.06),
     'saddle_wrasse': style(BODY, pect=(836, 238, 130, 9)),
     'parrotfish': style(BODY, pect=(703, 245, 170, 7)),
-    'cleaner_wrasse': style(BODY, amp=0.018, pect=(615, 165, 70, 14)),
-    'stripebelly_puffer': style(BODY, amp=0.010, s_mid=0.93, s_amp=0.07, pect=(673, 210, 150, 12)),
-    'spotfin': style(TAIL),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
+    'cleaner_wrasse': style(BODY, amp=0.030, pect=(615, 165, 70, 14)),
+    'stripebelly_puffer': style(BODY, amp=0.020, s_mid=0.94, s_amp=0.06, pect=(673, 210, 150, 12)),
+    'spotfin': style(TAIL, defringe=0.90),        # v0.25.28 direct-2D candidate (butterflyfish tail wave)
     # FA09 ruling 2026-11-29: T3e/T3f repaint rungs REJECTED — the photo's
     # caudal IS a pale tan fan (colour is faithful); the real defect is lost ray
     # striation at bake scale. Repaint only blobs it further (rock 30.6->40.9%).
     # Mechanism kept dormant pending a texture-preserving lever. See DECISION-LOG.
-    'flame_angel': style(TAIL, fin_fill=False),  # FLEET-01 red census gap (Centropyge tail wave, like the butterflyfish)
-    'clown_wrasse': style(BODY, amp=0.016, pect=(1800, 465, 110, 9)),   # FLEET-01 labriform rowing like the saddle wrasse
-    'pink_maomao': style(TAIL, amp=0.024, s_amp=0.08),  # anthiid tail wave, like the lyretail anthias
+    'flame_angel': style(TAIL, defringe=0.20, fin_fill=False),  # FLEET-01 red census gap (Centropyge tail wave, preserves blue fin rim)
+    'clown_wrasse': style(BODY, amp=0.036, pow=1.65, k=3.1, flutter=0.014,
+                          pect=(1800, 465, 110, 13), defringe=0.35, grade=0.0, contrast=1.05),   # FLEET-01 labriform/body wave (ungraded per d88a336; subtle contrast preserves head-dark keep 13%)
+    'pink_maomao': style(TAIL, amp=0.046, pow=1.70, k=2.8, flutter=0.016, defringe=1.00),  # fusiform anthiid wave
     # new-v2 species (AI flat-render source): a little more tail amp + flutter than
     # the legacy photo species so the cleaner art doesn't look frozen, but kept
     # conservative because the AI flat-render fins tear if the warp is too strong.
-    'hawaiian_sergeant': style(TAIL, amp=0.028, flutter=0.010),
-    'green_chromis': style(TAIL, amp=0.030, flutter=0.010),
-    'garibaldi_damselfish': style(TAIL, amp=0.030, flutter=0.010),
-    'mandarin_fish': style(TAIL, amp=0.027, s_amp=0.07, flutter=0.010),
-    'queen_angelfish': style(TAIL, amp=0.030, flutter=0.010),
-    'pacific_blue_tang': style(TAIL, amp=0.030, flutter=0.010),
+    'hawaiian_sergeant': style(TAIL, amp=0.046, flutter=0.016, defringe=0.30),
+    'green_chromis': style(TAIL, amp=0.038, flutter=0.012),
+    'garibaldi_damselfish': style(TAIL, amp=0.038, flutter=0.012),
+    'mandarin_fish': style(TAIL, amp=0.034, s_amp=0.06, flutter=0.012),
+    'queen_angelfish': style(TAIL, amp=0.038, flutter=0.012),
+    'pacific_blue_tang': style(TAIL, amp=0.038, flutter=0.012),
     # smooth, long-wavelength tail sweep for the reef shark
-    'whitetip': style(TAIL, amp=0.034, head=0.004, pow=2.2, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
+    'whitetip': style(TAIL, amp=0.040, head=0.004, pow=2.0, k=1.5, s_mid=0.93, s_amp=0.07, flutter=0.0, tail_shade=0.08),
 }
 
 def sstep(a, b, x):
@@ -233,14 +236,61 @@ def apply_lighting_3d(out, info, t, P, X, Y):
     out[..., :3] = rgb_lit * al[..., None]
     return out
 
-def warp_frame(img, info, t, P, pect, lighting_3d=False):
+def bleed_edge_rgb(rgb, al, defringe_px=0.0, alpha_core=0.96):
+    """Dilate clean interior opaque RGB outward into the contaminated matting rim,
+    semi-transparent border, and zero-alpha exterior BEFORE warping & downscaling.
+
+    Prevents dark/bright photo-keying fringe and black (0,0,0) exterior pixels from
+    bleeding into anti-aliased silhouettes under cubic warping and Lanczos resampling.
+    """
+    opaque = al >= alpha_core
+    if opaque.sum() < 100:
+        opaque = al > 0.5
+    if not opaque.any():
+        return rgb.copy()
+    dist_in = ndimage.distance_transform_edt(opaque)
+    erode = max(0.0, float(defringe_px))
+    core = dist_in > erode if erode > 0.0 else opaque
+    if core.sum() < 100:
+        core = opaque
+    _, (iy, ix) = ndimage.distance_transform_edt(~core, return_indices=True)
+    bled = rgb[iy, ix]
+    if erode > 0.0:
+        feather = max(1.0, 0.25 * erode)
+        w = np.clip((dist_in - erode) / feather, 0.0, 1.0)
+        return rgb * w[..., None] + bled * (1.0 - w[..., None])
+    return np.where(core[..., None], rgb, bled)
+
+
+def resize_rgba_clean(im, size):
+    """Resize a straight-RGBA PIL Image without pulling black (0,0,0) into edges."""
+    arr = np.asarray(im.convert('RGBA'), dtype=np.float32) / 255.0
+    rgb = bleed_edge_rgb(arr[..., :3], arr[..., 3], defringe_px=0.0, alpha_core=0.75)
+    rgb_d = np.dstack([
+        np.asarray(Image.fromarray(rgb[..., c].astype(np.float32)).resize(size, Image.LANCZOS))
+        for c in range(3)
+    ])
+    al_d = np.asarray(Image.fromarray(arr[..., 3].astype(np.float32)).resize(size, Image.LANCZOS))
+    out = np.dstack([np.clip(rgb_d, 0.0, 1.0), np.clip(al_d, 0.0, 1.0)])
+    return out
+
+
+def warp_frame(img, info, t, P, pect, lighting_3d=False, straight_bled=False):
     xt, xn, xc, yc, L, H = info
     h, w = img.shape[:2]; ph = 2 * np.pi * t
     x = np.arange(w, dtype=np.float64)
-    s = P['s_mid'] + P['s_amp'] * np.cos(ph)              # tail foreshortening as it turns
+    s = P['s_mid'] + P['s_amp'] * np.cos(ph)              # body+tail foreshortening as it turns
     band = 0.05 * L
-    sc = 1 - (1 - s) * sstep(xc + band, xc - band, x)
-    anchor = int(min(w - 1, xc + 2 * band))
+    body_flex = P.get('body_flex', 0.0)
+    if body_flex > 0.0:
+        # Smooth rear-body + caudal foreshortening (starts behind head, peaks across peduncle/tail)
+        x_start = xn - body_flex * L
+        w_flex = sstep(x_start + 0.18 * L, xc - 0.08 * L, x)
+        sc = 1.0 - (1.0 - s) * w_flex
+        anchor = int(min(w - 1, x_start + 0.20 * L))
+    else:
+        sc = 1 - (1 - s) * sstep(xc + band, xc - band, x)
+        anchor = int(min(w - 1, xc + 2 * band))
     src_x = x.copy(); inv = 1 / sc
     src_x[:anchor] = anchor - np.cumsum(inv[:anchor][::-1])[::-1]
     u = np.clip((xn - src_x) / L, 0, 1.3)
@@ -260,14 +310,38 @@ def warp_frame(img, info, t, P, pect, lighting_3d=False):
         ca, sa = np.cos(-ang), np.sin(-ang)
         dx0, dy0 = SX - bx, SY - by
         SX, SY = bx + ca * dx0 - sa * dy0, by + sa * dx0 + ca * dy0
-    out = np.stack([ndimage.map_coordinates(img[..., c], [SY, SX], order=3, mode='constant', cval=0.0) for c in range(4)], -1)
-    out[..., 3] = np.clip(out[..., 3], 0, 1)
-    out[..., :3] = np.clip(out[..., :3], 0, out[..., 3:4])
+    if straight_bled:
+        # Warp edge-bled straight RGB with mode='nearest' so silhouettes NEVER pull black (0,0,0),
+        # and warp alpha cleanly with mode='constant', cval=0.0.
+        rgb_w = np.stack([ndimage.map_coordinates(img[..., c], [SY, SX], order=3, mode='nearest') for c in range(3)], -1)
+        al_w = ndimage.map_coordinates(img[..., 3], [SY, SX], order=3, mode='constant', cval=0.0)
+        out = np.dstack([np.clip(rgb_w, 0.0, 1.0), np.clip(al_w, 0.0, 1.0)])
+    else:
+        out = np.stack([ndimage.map_coordinates(img[..., c], [SY, SX], order=3, mode='constant', cval=0.0) for c in range(4)], -1)
+        out[..., 3] = np.clip(out[..., 3], 0, 1)
+        out[..., :3] = np.clip(out[..., :3], 0, out[..., 3:4])
     lo = P['s_mid'] - P['s_amp']
-    shade = 1 - P['tail_shade'] * (1 - (s - lo) / (2 * P['s_amp'])) * sstep(xc + band, xc - band, X)
-    out[..., :3] *= shade[..., None]
+    tail_sh = 1 - P['tail_shade'] * (1 - (s - lo) / (2 * P['s_amp'])) * sstep(xc + band, xc - band, X)
+    body_shade = P.get('body_shade', 0.0)
+    if body_shade > 0.0:
+        # Subtle 2.5D travelling body-flank shading wave synced to the spine slope
+        u_grid = np.clip((xn - SX) / L, 0.0, 1.25)
+        v_grid = np.clip((Y - yc) / (0.5 * H), -1.0, 1.0)
+        flank = np.cos(ph - P['k'] * u_grid) * sstep(0.32, 0.65, u_grid) * (1.0 - 0.30 * np.abs(v_grid))
+        shade = tail_sh * (1.0 + body_shade * flank)
+    else:
+        shade = tail_sh
+    out[..., :3] = np.clip(out[..., :3] * shade[..., None], 0.0, 1.0 if straight_bled else out[..., 3:4])
     if lighting_3d:
-        out = apply_lighting_3d(out, info, t, P, X, Y)
+        if straight_bled:
+            pm = out.copy()
+            pm[..., :3] *= pm[..., 3:4]
+            pm = apply_lighting_3d(pm, info, t, P, X, Y)
+            al_m = pm[..., 3:4]
+            out[..., :3] = np.where(al_m > 1e-4, pm[..., :3] / np.maximum(al_m, 1e-4), out[..., :3])
+            out[..., 3] = pm[..., 3]
+        else:
+            out = apply_lighting_3d(out, info, t, P, X, Y)
     return out.astype(np.float32)
 
 def to_lin(c): return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -281,6 +355,15 @@ def grade(rgb, a, g=1.0):
     shadow = np.clip(1 - lum / 0.25, 0, 1)                 # darker tones
     lin = lin * (1 + g * (np.array([0.95, 1.0, 1.03]) - 1)) + g * shadow * np.array([0.0, 0.006, 0.012])
     return np.clip(to_srgb(np.clip(lin, 0, 1)), 0, 1)
+
+def straight_down(arr, size):
+    """Downscale edge-bled straight RGBA cleanly: Lanczos RGB and alpha separately."""
+    chans = [Image.fromarray(arr[..., c].astype(np.float32)).resize(size, Image.LANCZOS) for c in range(4)]
+    out = np.dstack([np.asarray(c) for c in chans])
+    out[..., :3] = np.clip(out[..., :3], 0, 1)
+    out[..., 3] = np.clip(out[..., 3], 0, 1)
+    return out
+
 
 def premul_down(arr, size):
     chans = [Image.fromarray(arr[..., c].astype(np.float32)).resize(size, Image.LANCZOS) for c in range(4)]
@@ -327,9 +410,9 @@ def build_turn2(name, a_, pose):
         kk = max(0.22, float(np.cos(np.radians(ang)))) if ang else 1.0
         w = tw if ang == 0 else max(1, int(round(tw * kk * 0.94)))
         cell = np.zeros((fh, tw, 4))
-        src = pose.resize((w, fh), Image.LANCZOS) if w != tw else pose
-        arr = np.asarray(src).astype(np.float64) / 255
+        arr = resize_rgba_clean(pose, (w, fh)) if w != tw else (np.asarray(pose.convert('RGBA')).astype(np.float64) / 255)
         arr[..., :3] *= 1.0 - 0.07 * np.sin(np.radians(ang))   # recede shade
+        arr[arr[..., 3] < (6.0 / 255.0)] = 0.0
         # Smoothly blend paste x from pose-0 position (ang=0) to exact cell centre
         # by ang=45 deg so the direct-2D midpoint mirror swap (c2/c3) never jumps sideways.
         arr_a = arr[..., 3] > (64.0 / 255.0)
@@ -484,33 +567,57 @@ def build(name, a_):
         rgb, al = fin_fill_card(rgb, al)
     xt, xn, xc, yc, L, H = analyse(al, P.get('ped'))
     ys = np.nonzero(al.max(1) > 0.02)[0]; y0, y1 = ys.min(), ys.max()
-    # fit: length into width (3 px margin), height incl. wave travel into fh (2 px margin)
-    vtravel = 2 * (P['amp'] + P['head']) * L
-    scale = min((tw - 4) / (xn - xt), (fh - 3) / (y1 - y0 + vtravel))
+    # Exact per-column vertical travel envelope so larger organic wave amplitude
+    # never clips top/bottom cell borders AND never unnecessarily shrinks tall bodies.
+    col_mask = al > 0.02
+    x_idx = np.nonzero(col_mask.any(0))[0]
+    u_cols = np.clip((xn - x_idx) / L, 0.0, 1.3)
+    col_amp = L * (P['head'] + P['amp'] * (u_cols ** P['pow']) + P['flutter'])
+    col_y0 = np.argmax(col_mask[:, x_idx], axis=0).astype(np.float64)
+    col_y1 = (al.shape[0] - 1 - np.argmax(col_mask[::-1, x_idx], axis=0)).astype(np.float64)
+    env_y0 = float(np.min(col_y0 - col_amp))
+    env_y1 = float(np.max(col_y1 + col_amp))
+    # fit: length into width (4 px margin), full animated vertical envelope into fh (3 px margin)
+    scale = min((tw - 4) / (xn - xt), (fh - 3) / max(1.0, env_y1 - env_y0))
+    spp = 1.0 / scale
+    # Bleed clean interior RGB outward across contaminated matting rim + semi-transparent
+    # border + zero-alpha exterior BEFORE warping and downscaling.
+    rgb_bled = bleed_edge_rgb(rgb, al, defringe_px=P.get('defringe', 0.30) * spp, alpha_core=0.96)
     W, Hc = int(round(tw / scale)), int(round(fh / scale))
-    can = np.zeros((Hc, W, 4))
-    ox = int(round((tw - 2) / scale - xn)); oy = int(round(Hc / 2 - (y0 + y1) / 2))
+    can = np.zeros((Hc, W, 4), dtype=np.float32)
+    ox = int(round((tw - 2) / scale - xn)); oy = int(round(Hc / 2 - (env_y0 + env_y1) / 2))
     sy0, sx0 = max(0, -oy), max(0, -ox); sy1, sx1 = min(im.shape[0], Hc - oy), min(im.shape[1], W - ox)
-    can[oy + sy0:oy + sy1, ox + sx0:ox + sx1, :3] = rgb[sy0:sy1, sx0:sx1] * al[sy0:sy1, sx0:sx1, None]
+    can[oy + sy0:oy + sy1, ox + sx0:ox + sx1, :3] = rgb_bled[sy0:sy1, sx0:sx1]
     can[oy + sy0:oy + sy1, ox + sx0:ox + sx1, 3] = al[sy0:sy1, sx0:sx1]
+    # Extend bled RGB into any canvas margin outside the pasted cutout box
+    valid = np.zeros((Hc, W), dtype=bool)
+    valid[oy + sy0:oy + sy1, ox + sx0:ox + sx1] = True
+    if not valid.all():
+        _, (iy, ix) = ndimage.distance_transform_edt(~valid, return_indices=True)
+        can[..., :3] = can[iy, ix, :3]
     info = (xt + ox, xn + ox, xc + ox, yc + oy, L, H)
     pect = None if P['pect'] is None else (P['pect'][0] + ox, P['pect'][1] + oy, P['pect'][2], P['pect'][3])
     frames = []
     for i in range(a_.frames):
-        pm = warp_frame(can, info, i / a_.frames, P, pect, lighting_3d=getattr(a_, 'lighting_3d', False))
-        d = premul_down(pm, (tw, fh))
-        al_ = d[..., 3:4]; st = np.where(al_ > 1e-4, d[..., :3] / np.maximum(al_, 1e-4), 0)
-        st = grade(np.clip(st, 0, 1), al_[..., 0], a_.grade)
+        wf = warp_frame(can, info, i / a_.frames, P, pect,
+                        lighting_3d=getattr(a_, 'lighting_3d', False), straight_bled=True)
+        d = straight_down(wf, (tw, fh))
+        al_ = d[..., 3:4]; st = d[..., :3]
+        g_val = P.get('grade', a_.grade) if a_.grade == 1.0 else a_.grade
+        st = grade(np.clip(st, 0, 1), al_[..., 0], g_val)
+        c_exp = P.get('contrast', 1.0)
+        if c_exp != 1.0:
+            st = np.clip((np.clip(st, 0.0, 1.0) ** c_exp) / (0.24 ** (c_exp - 1.0)), 0.0, 1.0)
         fr8 = (np.dstack([st, al_]) * 255 + 0.5).clip(0, 255).astype(np.uint8)
-        fr8[fr8[..., 3] < 6] = 0                                  # drop near-invisible matte noise
+        fr8[fr8[..., 3] < 6] = 0                                  # drop near-invisible matte noise & exterior RGB
         fr8[0, :] = 0; fr8[-1, :] = 0; fr8[:, 0] = 0; fr8[:, -1] = 0  # clean 1 px frame border
         # drop tiny alpha islands (matte dust) so the sheet-space holes gate
-        # reads the animal, not keying noise
+        # reads the animal, not keying noise (zero both RGB and alpha)
         lab, nl = ndimage.label(fr8[..., 3] > 0)
         for k in range(1, nl + 1):
             mk = lab == k
             if mk.sum() < 4:
-                fr8[mk, 3] = 0
+                fr8[mk] = 0
         if getattr(a_, 'fill_holes', False):
             fr8 = fill_specks(fr8)
         frames.append(Image.fromarray(fr8, 'RGBA'))
@@ -541,9 +648,9 @@ def build_turn(name, a_, pose):
         k = max(0.22, float(np.cos(np.radians(ang))))
         w = max(1, int(round(tw * k * 0.94)))     # 0.94 = the shipped sheets' content margin
         cell = np.zeros((fh, tw, 4))
-        src = pose.resize((w, fh), Image.LANCZOS)
-        arr = np.asarray(src).astype(np.float64) / 255
+        arr = resize_rgba_clean(pose, (w, fh))
         arr[..., :3] *= 1.0 - 0.07 * np.sin(np.radians(ang))   # recede shade
+        arr[arr[..., 3] < (6.0 / 255.0)] = 0.0
         x0 = (tw - w) // 2
         cell[:, x0:x0 + w] = arr
         fr8 = (cell * 255 + 0.5).clip(0, 255).astype(np.uint8)
