@@ -1918,6 +1918,11 @@ sub updateCleaner(ctx as object, dt as float)
     c.vy = c.vy + (tvy - c.vy) * kr
     c.x = c.x + c.vx * dt
     c.y = c.y + c.vy * dt
+    if c.turnT > 0.0 and c.turnArt = invalid then
+        c.turnT = 0.0
+        c.turnDkey = -1
+        c.frame = -99
+    end if
     want = c.face
     if c.vx > 16 * sc then want = 1
     if c.vx < -16 * sc then want = -1

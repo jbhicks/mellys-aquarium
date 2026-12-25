@@ -2139,6 +2139,9 @@ sub cleanerSkin(ctx as object)
         end if
         c.light = ctx.lightBucket
         c.warm = wt
+        c.turnArt = invalid
+        c.turnT = 0.0
+        c.turnDkey = -1
         return
     end if
     c.right = frameRegions(bR, c.nf, c.fw, c.fh)
@@ -2147,6 +2150,8 @@ sub cleanerSkin(ctx as object)
     c.light = ctx.lightBucket
     c.warm = wt
     c.turnArt = invalid
+    c.turnT = 0.0
+    c.turnDkey = -1
     c.frame = -99
 end sub
 
