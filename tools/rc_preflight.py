@@ -61,12 +61,17 @@ REQUIRED_RELEASE_DOCS = [
 ]
 
 HARDWARE_BLOCKERS = [
-    "Roku hardware genkey signing + offline Developer ID / password backup (REL-07)",
-    "Roku Developer Dashboard Static Analysis dry-run on signed .pkg (REL-03 / REL-07)",
-    "Roku hardware < 2.5 s cold-boot timing, SettingsScene click-through & 24h RC soak (REL-03/04/07)",
-    "Roku hardware LIB-02 S3b-dev GetToFile binary witness + public HTTPS CDN hosting (LIB-02 / REL-02)",
-    "Live Roku hardware Store screenshots (5 scenes in docs/store-assets/LISTING.md) (REL-05)",
-    "Public HTTPS Privacy Policy URL live on GitHub / GitHub Pages (REL-06)",
+    "Roku genkey offline DevID + ROKU_PKG_PASSWORD backup confirmation & signed .pkg archive (do NOT re-run genkey; APPROVALS 119, REL-07)",
+    "Roku hardware < 2.5 s cold-boot timing witness, SettingsScene click-through & reboot persistence (REL-03 / REL-04)",
+    "Roku hardware LIB-02 S3b-dev GetToFile binary witness + 24h RC soak on test-only CDN variant zip (APPROVALS 34/118, LIB-02 / REL-02 / REL-07)",
+    "Roku Partner Dashboard review outcome for channel 902033 + explicit v1.0.0 tag / Store launch word (APPROVALS 120, REL-07)",
+]
+
+CLOSED_PORTAL_GATES = [
+    "Roku Developer Dashboard Static Analysis on channel 902033: 0 errors / 1 immutable channel-type warning (CLOSED 2026-12-09, REL-03 / REL-07)",
+    "Public HTTPS CDN hosting on orphan origin/cdn branch (raw + jsdelivr, anon HTTP/2 200; 47 files / 3,008,330 B, library.json sha12 166dc0c7b99a) (CLOSED 2026-12-09, refreshed 2026-12-24, LIB-01 / LIB-02 / REL-02)",
+    "Store listing, poster v2, and 5 graded screenshots uploaded on channel 902033 (CLOSED 2026-12-09, REL-05; optional v0.25.50 refresh only if resubmitting)",
+    "Public HTTPS Privacy Policy & Terms URLs live on public GitHub repo and submitted with channel 902033 (CLOSED 2026-12-09, REL-06)",
 ]
 
 
@@ -213,6 +218,7 @@ def run_rc_checks(root=ROOT):
         "checks": checks,
         "metrics": metrics,
         "hardware_blockers": HARDWARE_BLOCKERS,
+        "closed_portal_gates": CLOSED_PORTAL_GATES,
     }
 
 
@@ -258,6 +264,24 @@ def run_selftest():
         print("  [FAIL] neg-3: Store ceiling overflow was not caught (got=%r)" % (e_ceil,))
         return 1
     print("  [PASS] neg-3: Store hard ceiling overflow caught")
+
+    # Control 4: closed portal/CDN/privacy items must not reappear as [BLOCKED]
+    stale_tokens = (
+        "Static Analysis dry-run",
+        "public HTTPS CDN hosting",
+        "Public HTTPS Privacy Policy URL",
+        "Live Roku hardware Store screenshots",
+    )
+    stale_hits = [
+        tok for tok in stale_tokens
+        if any(tok.lower() in b.lower() for b in report["hardware_blockers"])
+    ]
+    if stale_hits or not report["hardware_blockers"] or len(report["closed_portal_gates"]) < 4:
+        print("  [FAIL] ctrl-4: stale closed portal items in hardware_blockers: %r" % (stale_hits,))
+        return 1
+    print("  [PASS] ctrl-4: %d open hardware/portal blockers, %d closed portal gates (0 stale [BLOCKED] items)" % (
+        len(report["hardware_blockers"]), len(report["closed_portal_gates"]),
+    ))
     print("RC PREFLIGHT SELFTEST: ALL CONTROLS PASSED")
     return 0
 
@@ -289,6 +313,9 @@ def main():
         sum(1 for c in report["checks"] if c["status"] == "PASS"),
         len(report["checks"]),
     ))
+    print("Closed External / Portal Gates (2026-12-09 E3 / 2026-12-24 CDN refresh):")
+    for g in report["closed_portal_gates"]:
+        print("  [CLOSED]  %s" % g)
     print("Remaining Hardware / Portal Gates (human-authorized):")
     for b in report["hardware_blockers"]:
         print("  [BLOCKED] %s" % b)

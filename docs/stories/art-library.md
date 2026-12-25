@@ -6,30 +6,37 @@ never requires a large download to boot.
 
 ## LIB-01 — Versioned art manifest and RAM-tiered selection
 
-**Priority/status:** M4 / Active — MEASUREMENT GATE PASSED 2026-11-27; LOCAL CDN BUNDLE & RUNTIME CONTRACT COMPLETE 2026-12-02 (`release-lib`).
+**Priority/status:** M4 / HTTPS CDN hosting DONE 2026-12-09 (E3) & refreshed
+2026-12-24 for `v0.25.50` on orphan `origin/cdn` (`1504807`, `47` files /
+`3,008,330 B`, `library.json` `sha12 = 166dc0c7b99a`, raw + jsdelivr, anon
+`HTTP/2 200`, `RELEASE-RUNBOOK` §3C); hardware `S3b-dev` witness remains.
 FOUNDATION SHIPPED: `tools/webgl/pilot/lib_manifest_build.py`, RAM-budget gate,
 and cross-platform probes landed (`f313eb4`, `3c460dd`, `08554ee`).
-**Re-measured post-F12 (2026-12-02, `lib_manifest_build.py --selftest` + `ram_budget_audit.py --selftest`):**
-24 species / 155 tracked assets / `12.33 MiB` disk with zero missing, zero-byte,
+**Re-measured on `v0.25.50` (2026-12-24/25, `lib_manifest_build.py --selftest` + `ram_budget_audit.py --selftest`):**
+`24` species / `195` tracked assets / `13.01 MiB` disk with zero missing, zero-byte,
 SHA-256, or Adler-32 mismatches (`cleaner_wrasse` F12 controls `6ee7f23e` / `fdaa2e65`).
-Tiers: **22 low / 2 medium / 0 high** (was 7/14/3 pre-F12 at 24 frames). Worst-case
-top-7 active roster = **`15.06 MiB`** against the `40.0 MiB` budget (**`62.3%`
-headroom**); steady-state scenery + creatures + top-7 = **`22.12 MiB`**. Both
+Tiers: **`20` low / `3` medium / `1` high** (after adding `18` species / `2.02 MiB` =
+`2,073 KiB` bank sidecars; was 22/2/0 pre-bank, 7/14/3 pre-F12 at 24 frames). Worst-case
+top-7 active roster = **`15.95 MiB`** against the `40.0 MiB` budget (**`60.1%`
+headroom**); steady-state scenery + creatures + top-7 = **`22.97 MiB`**. Both
 `tools/webgl/pilot/lib_manifest_build.py --selftest` and
 `tools/webgl/pilot/ram_budget_audit.py --selftest` are wired into `tools/check_all.py`
 as `lib-manifest` and `ram-budget`.
-**2026-12-02 local additions:**
+**Local & CDN bundle contract (`tools/lib_cdn_bundle.py`, refreshed `v0.25.50`):**
 - `tools/lib_cdn_bundle.py`: deterministic HTTPS CDN bundle exporter & verifier
-  (`--profile store-delta` emits the 17 non-starter species / 32 lossless clean-alpha
-  sheets / `2,780,948 B` = `2.65 MiB` + `library.json` sha12 `6e2fc04e5722`,
-  remeasured tip `23d1860` 2026-12-08 — prior story sha12 `c72db362fd56` was stale;
-  `--selftest` now **pins** those totals + 5 negative controls: tampered PNG, missing
-  asset, stray file, incompatible `swim_frames`, forged size/sha).
+  (`--profile store-delta` emits the `17` non-starter species / **`47`** lossless
+  clean-alpha sheets [`17` swim + `17` turn2 + `13` bank] / **`3,008,330 B` =
+  `2.87 MiB`** + `library.json` **`sha12 = 166dc0c7b99a`**, `source_sha12 = 3be7c703791a`
+  [`3,109,838 B` pre-opt]; live on `origin/cdn` `1504807`, anonymous `HTTP/2 200`
+  verified; supersedes pre-bank `32` files / `2,780,948 B` / `6e2fc04e5722`).
+  `--selftest` pins both source and optimize totals + 6 negative controls (`neg-A..neg-F`:
+  tampered PNG, missing asset, stray file, incompatible `swim_frames`, forged size/sha,
+  and Windows-class optimize drift).
 - `source/lib_boot.brs`: `libManifestCompatible()` enforces schema `"lib-01"`,
   major version `"1."`, and matching `engine_laws.swim_frames`; `libCollectManifestEntries()`
   + `libTierRank()` implement `low → medium → high` RAM-tier download ordering and
   `skipBundled` skipping of embedded `pkg:/` starter species.
-Remaining: live HTTPS CDN hosting + hardware witness on Roku (`APPROVALS` #34/#49).
+Remaining: hardware `S3b-dev` witness on `.158` (`APPROVALS` #34/#118); HTTPS CDN hosting is DONE and live on `origin/cdn` (`1504807`).
 
 ### Implementation shape
 
@@ -63,7 +70,11 @@ checksum mismatch selects a known-good fallback rather than failing the tank.
 
 ## LIB-02 — Resumable downloader with verified built-in fallback
 
-**Priority/status:** M4 / Active — verification harness and negative-control test suite
+**Priority/status:** M4 / CDN clause closed 2026-12-09 via `cdn`-branch hosting
+(E3; refreshed 2026-12-24 on `origin/cdn` `1504807`, `47` files / `3,008,330 B`,
+`library.json` `sha12 = 166dc0c7b99a`); sole remaining clause = hardware `S3b-dev`
+witness (`APPROVALS` #34/#118; test-only variant zip flips `libBaseUrl()` while
+`main` keeps `libBaseUrl() = ""` per `APPROVALS` #110). Verification harness and negative-control test suite
 landed in `tools/webgl/pilot/lib_downloader_sim.py` and wired into `tools/check_all.py`
 (2026-11-28). Demonstrates HTTP Range resumption, SHA-256 manifest verification,
 corrupt payload unlinking, and seamless built-in fallback. **CHANNEL-SIDE
@@ -96,8 +107,9 @@ no `S3b-dev`). Fixes landed 2026-12-02:
   atomic `cachefs:/` promotion, `libResolveArtPath`, relaunch `index.json` resume,
   cache eviction recovery, corrupt payload rejection, bad schema/version/`swim_frames`
   rejection, offline fallback, and `roEVPDigest` vs pure-BS SHA-256 parity).
-REMAINING (hardware-blocked): `S3b-dev` device witness (`GetToFile` binary fidelity +
-`ReadFromFile` on Roku hardware) and live HTTPS CDN URL hosting.
+REMAINING (human-gated hardware witness): `S3b-dev` device witness (`GetToFile` binary
+fidelity + `ReadFile` on Roku `3830R` hardware; HTTPS CDN hosting is DONE and live on
+`origin/cdn` `1504807`).
 
 **2026-11-28 selftest witness:** `lib_downloader_sim.py --selftest` exited 0 with
 ALL CONTROLS PASSED: 6/6 yellow-tang sheets downloaded/verified/atomically

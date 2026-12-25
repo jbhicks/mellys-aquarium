@@ -103,7 +103,12 @@ intended layers, and no manifest coordinates point at obsolete geometry.
 
 ## REEF-03 — Coral/rock material fidelity and soft-life movement
 
-**Priority/status:** M2 / Brain-coral scan hero shipped in v0.25.17; Pavona plate
+**Priority/status:** M2 / **Done (closed into `REEF-05` by human word
+2026-12-24, `APPROVALS` row 116):** scan de-light, pigment-only relief,
+quadratic base-anchored soft-life sway (`soft-life-sway` gate), promoted
+`porites`/`montipora`/`coral_piece` scans, and fan batches closed; remaining
+hero-distance procedural-kit replacement folded into `REEF-05` standing hero
+batches. *(Historical shipping record below:)* Brain-coral scan hero shipped in v0.25.17; Pavona plate
 replacement is simulator-verified in the v0.25.18 source baseline with device
 deployment pending. **Scan de-light clause shipped in the WebGL studio
 2026-11-19** (mip-normalised luma de-light + albedo-as-height removed;
@@ -184,7 +189,7 @@ scan shadows are not doubled, and soft life bends without sliding its base.
 
 ## REEF-06 — Compose one reef, not a collage of props (top visual priority)
 
-**Priority/status:** M2 / Done (V-82 = A mild floor lift signed and promoted 2026-12-24, APPROVALS row 117 / hub V-82): fg_left.png, fg_right.png, and mid_reef.png promoted from sha-pinned candidate A (alpha outlines byte-equal to shipped; sand_floor, bg_reef, and manifest untouched); opaque <25 luma dropped on fg_left 36.52% to 1.68%, fg_right 22.43% to 0.82%, mid_reef 18.72% to 0.46%, with 0 dark pockets >=50 px on all three layers; all 4 REEF-06e levers, Option A sand-occlusion, and V-16 shadow-floor direction now closed; Roku package picks up new layers on next gated build/deploy
+**Priority/status:** M2 / Done (V-82 = A mild floor lift signed and promoted 2026-12-24, APPROVALS row 117 / hub V-82): fg_left.png, fg_right.png, and mid_reef.png promoted from sha-pinned candidate A (alpha outlines byte-equal to shipped; sand_floor, bg_reef, and manifest untouched); opaque <25 luma dropped on fg_left 36.52% to 1.68%, fg_right 22.43% to 0.82%, mid_reef 18.72% to 0.46%, with 0 dark pockets >=50 px on all three layers; all 4 REEF-06e levers, Option A sand-occlusion, and V-16 shadow-floor direction now closed; deployed + LIVE on `.158` in `v0.25.49`/`v0.25.50`
 
 ### Current evidence (the sticker problem)
 
@@ -1108,7 +1113,12 @@ simply not registering it in `loadReef` — no production code exists yet.
 
 ## REEF-08 — Plant and foliage motion quality
 
-**Priority/status:** M3 / **Promoted 2026-12-09 (human-authorized)** — 32f @ 9.6 fps smooth-surge plant sheets (`seagrass`, `limu_a`, `limu_b`), de-haloed cutout edges, Option-A crevice placement, and decorrelated per-instance clocks landed in `images/scenery/` (`plant_motion_probe.py --strict` **8/8 PASS**, `sway_rate_test.py` **S1–S5 PASS**, decoded plant RAM **2.40 MiB <= 2.44 MiB**). Hardware visual soak on `.158` remains separately deploy-gated.
+**Priority/status:** M3 / **Verification — promoted 2026-12-09 (human-authorized)
+and deployed + LIVE on `.158` in `v0.25.49`/`v0.25.50` (`4141eab`)** — 32f @ 9.6 fps
+smooth-surge plant sheets (`seagrass`, `limu_a`, `limu_b`), de-haloed cutout edges,
+Option-A crevice placement, and decorrelated per-instance clocks landed in
+`images/scenery/` (`plant_motion_probe.py --strict` **8/8 PASS**, `sway_rate_test.py`
+**S1–S5 PASS**, decoded plant RAM **2.40 MiB <= 2.44 MiB**); awaits on-TV visual check.
 
 **Report (human):** foliage/plants currently look bad and the motion is very
 low-framerate.
@@ -1228,13 +1238,14 @@ while resident RAM and fps remain within the existing device budget.
 
 ## REEF-09 — Sea-fan detail budget past the far layer
 
-**Priority/status:** M2 / Verification. **V-72=E signed 2026-12-08** (APPROVALS row 90): accept
-crossed cutouts for the far layer and open this story for mid-distance scan budget. **2026-12-08
-close-out measured** and pinned by suite stages `fan-card-asset`, `reef09-mid-fan`,
-`reef09-post-wire-density` / fixture `pilot/fixtures/reef09_post_wire_density_v1.txt`: mid
-**3×8 = 24 tris** cutouts, far **3×8 = 24 tris** cutouts, sole remaining FanCoralSkin is near
-[3,26] at **44998 tris** (page-load certificate CLEAN). Near stays scan; live browser density
-census stays hand-run / soak. No fleet art rewrite in the pin.
+**Priority/status:** M2 / **Done (2026-12-24, `V-78 SIGNED = A`, `fea8fa3`)** —
+mid **3×8 = 24 tris** + far **3×8 = 24 tris** crossed cutouts pinned by suite
+stages `fan-card-asset`, `reef09-mid-fan`, and `reef09-post-wire-density`
+(`pilot/fixtures/reef09_post_wire_density_v1.txt`, page-load certificate CLEAN);
+sole remaining near `[3, 26]` `FanCoralSkin` (**44,998 tris**) keeps its 3D scan
+after scale trial proved a scaled far card renders as a grey box at `2.875×` area
+(`near_fan_scale_trial_v1.txt`). *(Historical: opened 2026-12-08 under `V-72 = E`,
+`APPROVALS` row 90.)*
 
 ### Current evidence
 

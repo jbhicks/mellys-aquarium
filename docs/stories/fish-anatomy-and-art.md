@@ -51,12 +51,12 @@ retiring an asset cannot make a gate grade the wrong file.
 
 ## FISH-ART-02 — Fin attributes, anatomical classification, and shader wiring
 
-**Priority/status:** M0 / Verification — all clauses CLOSED 2026-11-20; **studio
-fin-flutter A/B witness COMPLETE 2026-11-27** (`pilot/fin_flutter_witness.py`
-on live `anthias` + candidate `achilles_tang_t04` — `fin=1` vs `fin=0` at
-identical frozen phases proves fin ripple/shimmer with **0 px** body-core
-leak). Device/human review rides on `VERIFY-23` (`achilles_tang_t04` outer-rim
-fin flags).
+**Priority/status:** M0 / Done — all clauses closed; **studio fin-flutter A/B
+witness COMPLETE 2026-11-27** (`pilot/fin_flutter_witness.py` on live `anthias`
++ candidate `achilles_tang_t04` — `fin=1` vs `fin=0` at identical frozen phases
+proves fin ripple/shimmer with **0 px** body-core leak; `VERIFY-23` signed +
+promoted) and **2026-12-02 `fish_fin_coverage.py --selftest`** (26/26 GLB
+`COLOR_0` + 11 shader-uniform wiring controls) wired into `check_all.py`.
 
 Fleet measurement 2026-11-20: fin-attribute gate OK on all 23 pipeline GLBs (coverage in law, 10/10 uniforms
 wired). Residual suspects named for the next probe: `raccoon_butterfly_v2`
@@ -137,11 +137,13 @@ absolute-zero distribution **no resample fringe, no interior shading clip**
 11-20 render-space SIL stamp (`render_holes_probe` see-through OK) remains
 the browser-side record. **2026-12-09:** offline Roku composite/depth-scale/night-mod
 probe built (`tools/webgl/pilot/fish_art03_composite_probe.py`, 6/6 `--selftest`
-controls PASS; tracked fixture `pilot/fixtures/fish_art03_composite_v1.txt`):
-24 species, 140 sheets, 940 cells/pass × 3 Roku depth buckets (`1.00x`/`0.76x`/`0.54x`)
-× day/night = 5,640 evaluations, **0 violations** (0 hard interior holes, 0 body-core
+controls PASS; tracked fixture `pilot/fixtures/fish_art03_composite_v1.txt`,
+refreshed 2026-12-24 in `1dd0787` after `24/24` `turn2` completion):
+24 species, 144 sheets, 960 cells/pass × 3 Roku depth buckets (`1.00x`/`0.76x`/`0.54x`)
+× day/night = 5,760 evaluations, **0 violations** (0 hard interior holes, 0 body-core
 leaks, 0 night alpha drops, 0 box halos; native soft-AA border grazes 50/940 cells <=7 px
 and `queen_angelfish` far-tier corner bilinear bleed `alpha=2` logged honestly).
+`v0.25.50` is LIVE on `.158` awaiting final on-TV visual soak.
 Render-space SILs stay hand-run; suite wiring stays human-gated. Puffer polygonal-fin
 artifact remains FISH-ART-04 / FISH-ART-05 scope (defer reaffirmed 2026-12-09).
 No fleet art rewrite in the 2026-12-08/09 census pins.
@@ -339,7 +341,11 @@ species-specific silhouette and pigment.
 
 ## FISH-ART-06 — Photo accuracy, coherent materials, and efficient resolution
 
-**Priority/status:** M1 / In progress. Batch 1 (tier detail): no defect
+**Priority/status:** M1 / Done (closed 2026-12-10, `APPROVALS` rows 95 & 99) —
+humuhumu flat-lit EXONERATED sheet-side (+64.5 step, not flat; re-cut rejected on
+color identity, `APPROVALS` 99); parrotfish `0.75x` advisory WAIVED stale
+(measured `0.59x` under the current instrument, `APPROVALS` 95).
+*(Historical record below:)* Batch 1 (tier detail): no defect
 (`a6df13f` log). Batch 2 (emissive-share A/B, 2026-11-19): **HOLD — no
 shared-rung passes**; live law measured 96-98% self-lit, e0.5 improves
 hue-family fidelity but fails level (cleaner stage-7 x0.50) and lower rungs
@@ -633,12 +639,18 @@ changes; deploy word for any resulting build stays human.
 
 ## FISH-ART-08 — Eye-stripe blackening and eye anatomy preservation
 
-**Priority/status:** P1 / **Diagnosed — blocked on `VERIFY-44` (`APPROVALS` row 51,
-`hub#eye-anchor-44`; 2026-12-02).** Fleet-wide eye diagnosis ran under `FISH-ART-10`
+**Priority/status:** P1 / Done (closed 2026-12-10 A-pick, `APPROVALS` row 94;
+`hawaiian_sergeant` later upgraded to direct-2D CC BY 4.0 photo in `v0.25.50`,
+`4141eab`). All three 2026-12-09/10 real-eye roads measured dead (slice 1
+cruise-scale washout, slice 2 `P1==control`, `V-64`/`V-65` GLB-paint transfer
+ceiling) — arc closed with A accept shipped (`APPROVALS` 94), and `v0.25.50`
+subsequently replaced the blurry AI sergeant with the white-balanced CC BY 4.0
+photo cutout (`hawaiian_sergeant_photo_wb.png`, `45°` `faceYawCapDeg`).
+*(Historical 2026-12-02 diagnosis:)* Fleet-wide eye diagnosis ran under `FISH-ART-10`
 (`V-39` spotfin closed accept-as-is, `V-41` sunlit calibration domain `SUNLIT_HEAD_MAX = 120.8`
 signed); the 4 remaining in-domain defects split four ways (`9af887b`: 1 gate artefact
 `anthias`, 1 double fault `stripebelly_puffer`, 2 zero-anchor species `garibaldi_damselfish`
-and `mandarin_fish`). No art edits until `V-44` selects a road.
+and `mandarin_fish`).
 
 **Report (human):** some fish still show a dark stripe crossing the eye area,
 making the eye read as black rather than as a distinct pupil/ring on tissue.
@@ -666,8 +678,13 @@ the fleet legend shows the repaired species against source photos.
 
 ## FISH-ART-09 — flame_angel caudal fin reads as a brown blob
 
-**Priority/status:** P1 / **CLOSED 2026-12-01 (`VERIFY-43`: "keep shipped", `2400b7a`,
-`APPROVALS` row 50).** No art byte promoted; shipped sheets remain on Maerz 2010.
+**Priority/status:** P1 / **Verification — reopened 2026-12-10 (`APPROVALS`
+rows 97 & 101):** runtime `fanLift = 1.184` (`liftedSheetColor` after `coolDim`,
+`1297be2`) + `v0.25.50` fin re-cut (`flame_angel_maerz.polys.json`, `4141eab`,
+eliminating dorsal/anal comb-teeth spikes) deployed & LIVE on `.158`
+(`v0.25.49`/`v0.25.50`), awaiting on-TV eye check (note: `&HFF` clamp caps lift
+to mid/far tint cancellation; near bucket unchanged). *(Historical: originally
+closed 2026-12-01 under `VERIFY-43`: "keep shipped", `2400b7a`, `APPROVALS` row 50.)*
 
 > Evidence correction (2026-11-29): the grid overlay (tools/webgl/shots/FA09/fa09_tail_grid.png,
 > 25/100px, polygon #2 stroked red) confirms the diagnosis: polygon #2 spans src
@@ -793,7 +810,14 @@ re-baked, sheet-A/B measured (`fa42_ab.py`), and rendered on the channel runtime
 
 ## FISH-ART-10 — Fleet eye-readability gate and per-species face classes
 
-**Priority/status:** P1 / **The three blocking words all arrived 2026-12-05 (queue walk): `V-60` = B paint one species
+**Priority/status:** P1 / **Done (closed by human word 2026-12-24, `APPROVALS`
+row 112):** signed `V-75` B and `V-76` A eye domains accepted with the 6 recorded
+held baselines (in-domain `garibaldi` 1.334, `mandarin` 1.317, `puffer` 1.159;
+sunlit ring-edge `ornate`, `parrotfish`, `yellow`) as settled art state; eye gate
+registries and `HEALED` / `DRIFT` / `NEW FAULT` teeth unchanged and green
+(`v0.25.50` symmetric head-on `c4` `turn2` re-bake also healed `stripebelly_puffer`
+and `ornate_butterfly` to `PASS` in `eye_readability_probe.py`).
+*(Historical 2026-12-05..09 ledger below:)* The three blocking words all arrived 2026-12-05 (queue walk): `V-60` = B paint one species
 first, `V-61` = A thicken the ring in the keyed cutout and re-bake the garibaldi, `V-62` = yes, wired as a suite
 stage.** **2026-12-09 status: the three 2026-12-05 words are executed and their premises tested.** The
 V-64/65 paint lanes ran 2026-12-08: graded re-bakes tone-clean, and the GLB-skin paint hit a
