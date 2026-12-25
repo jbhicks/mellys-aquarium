@@ -1152,8 +1152,42 @@ sub Main()
         bFails = bFails + 1 : bWhy = bWhy + "noart:pyaw-not-resumed | "
     end if
 
+    ' -- 11g. COOLDOWN: 0.45 s post-release cooldown prevents rel -> eng flicker
+    '         25 ms apart when deg stays >= 40 deg after a brief heading-turn drop
+    fbcd = fmBankFish(ctx, tangSet, 8.00)
+    fbcd.schoolTurnT = 0.0                             ' rel (why=h) at t=8.10 -> cooldown until 8.55
+    bankPose(ctx, fbcd, 56.57, 8.10)
+    if fbcd.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:why-h-not-released | "
+    end if
+    fbcd.schoolTurnT = 0.25                            ' headingTurn returns 25 ms later while deg=45
+    bankPose(ctx, fbcd, 56.57, 8.125)
+    if fbcd.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:re-engaged-at-25ms | "
+    end if
+    bankPose(ctx, fbcd, 56.57, 8.54)                   ' still inside 0.45 s window (0.44 s)
+    if fbcd.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:re-engaged-at-440ms | "
+    end if
+    bankPose(ctx, fbcd, 56.57, 8.56)                   ' past 0.45 s cooldown (0.46 s) -> must engage
+    if fbcd.bank = invalid or fbcd.bank.cell <> 1 then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:failed-re-engage-after-450ms | "
+    end if
+    fbcd2 = fmBankFish(ctx, tangSet, 9.00)
+    fbcd2.vy = 13.77 : fbcd2.smoothVy = 13.77          ' rel (why=d) at t=9.10 -> cooldown until 9.55
+    bankPose(ctx, fbcd2, 56.57, 9.10)
+    fbcd2.vy = -40.0 : fbcd2.smoothVy = -40.0          ' steep climb returns 100 ms later
+    bankPose(ctx, fbcd2, 56.57, 9.20)
+    if fbcd2.bank <> invalid then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:deg-rel-re-engaged-at-100ms | "
+    end if
+    bankPose(ctx, fbcd2, 56.57, 9.56)                  ' past 0.45 s cooldown -> must engage
+    if fbcd2.bank = invalid or fbcd2.bank.cell <> 1 then
+        bFails = bFails + 1 : bWhy = bWhy + "cd:deg-rel-failed-re-engage-after-450ms | "
+    end if
+
     if bFails = 0 then
-        bWhy = "R1 clears pyaw+pitch, 5 engage gates hold, sign cells both ways + invalid-smoothVy, dwell caps oscillation <=2, 4-way release + pyaw resume, bounded 0/1 + vx0 clamp, no-art degeneracy"
+        bWhy = "R1 clears pyaw+pitch, 5 engage gates hold, sign cells both ways + invalid-smoothVy, dwell caps oscillation <=2, 4-way release + pyaw resume, 0.45s post-release cooldown, bounded 0/1 + vx0 clamp, no-art degeneracy"
     end if
     fmReport("FM09-BANK", bFails = 0, bWhy)
 

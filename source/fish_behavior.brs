@@ -1238,10 +1238,14 @@ end sub
 ' the bank owns the pose); every release hands the frame back (-99) so the
 ' swim cycle repaints on the next frame. Hysteresis per R3: 40 deg in /
 ' 20 deg out, plus a 0.2 s dwell on cell changes so a tight inversion
-' cannot pop between cells.
+' cannot pop between cells, and a 0.45 s post-release cooldown so a brief
+' heading-turn flicker cannot bounce rel -> eng 25 ms apart.
 sub bankPose(ctx as object, f as object, spd as float, tnow as float)
     if f.bucket <> 0 then
-        if f.bank <> invalid then f.bank = invalid
+        if f.bank <> invalid then
+            f.bank = invalid
+            f.bankRelT = tnow + 0.45
+        end if
         return
     end if
     if f.turn2 <> invalid then return     ' the arc owns the pose (and velocity)
@@ -1302,6 +1306,7 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
     headingTurn = (f.schoolTurnT <> invalid and f.schoolTurnT > 0.0) or (f.bankCurveT > 0.0) or fleeVeer or dashVeer or taskVeer
     k = f.bank
     if k = invalid then
+        if f.bankRelT <> invalid and tnow < f.bankRelT then return
         if deg < 40.0 then return
         if not headingTurn then return
         if spd < f.cruise * 0.35 then return
@@ -1327,6 +1332,7 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
             rs = "s"
         end if
         f.bank = invalid
+        f.bankRelT = tnow + 0.45
         f.frame = -99
         if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why="; rs
         return
@@ -1334,6 +1340,7 @@ sub bankPose(ctx as object, f as object, spd as float, tnow as float)
         ' the heading transition is over: hand the frame back so a climbing
         ' fish tilts (pitch) instead of banking sideways
         f.bank = invalid
+        f.bankRelT = tnow + 0.45
         f.frame = -99
         if not releaseMode() then print "[bank] "; f.artKey; " id"; f.id; " rel t="; tnow; " deg="; Int(deg); " why=h"
         return
