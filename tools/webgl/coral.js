@@ -519,7 +519,18 @@ export function tuneScanMaterial(m) {
   m.needsUpdate = true;
 }
 
+// REEF-05 hero-distance scan replacement (batch 1): retire procedural
+// coralFinger (type 4, 6-sided cylinders + sphere caps) at hero distance
+// (z >= HERO_SCAN_Z_MIN, d <= ~46 u from the default TV camera) and hand each
+// slot to reef.js for the Smithsonian CC0 Hawaiian finger coral scan
+// (Porites_compressa_divaricans_SI_CC0_150k.glb). Distant bommies and tiny
+// rubble specks keep the lightweight procedural kit; PRNG draws stay identical.
+export const HERO_SCAN_Z_MIN = 6.0;
+export const heroCoralSlots = [];
+
 export function buildCorals(scene, sharedUniforms) {
+  heroCoralSlots.length = 0;
+  window.__reef05HeroSlots = heroCoralSlots;
   const swayers = [];
   const coralMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.0 });
   // fine polyp-scale mottling and speckle, so the low-poly surfaces do not read
@@ -609,14 +620,33 @@ export function buildCorals(scene, sharedUniforms) {
     if (rnd() < 0.45) picks.push(0);
     let fanParts = null;
     const typed = [];
+    const pendingHeroScans = [];
     for (let k = 0; k < picks.length; k++) {
       const type = picks[k];
       const s = size * (k === 0 ? crand(1.30, 1.65) : crand(0.9, 1.25));
-      const geos = CORAL_KIT[type](seed * 17 + k * 5 + 1, s);
+      const slotSeed = seed * 17 + k * 5 + 1;
+      const geos = CORAL_KIT[type](slotSeed, s);
       const ang = (k / picks.length) * Math.PI * 2 + rnd() * 0.9;
       const rad = (k === 0 ? 0.04 : 0.24 + rnd() * 0.42) * size;
-      const rot = new THREE.Matrix4().makeRotationY(rnd() * Math.PI * 2);
+      const yaw = rnd() * Math.PI * 2;
+      const rot = new THREE.Matrix4().makeRotationY(yaw);
       const at = new THREE.Vector3(Math.cos(ang) * rad, 0.16 * size, Math.sin(ang) * rad);
+      if (type === 4 && z >= HERO_SCAN_Z_MIN) {
+        // Retire hero-distance procedural finger cylinders; keep PRNG advance
+        // exact, drop the cylinder geometries, and defer to the CC0 Porites
+        // compressa finger-coral scan in reef.js (base grounded in rubble).
+        for (const g of geos) g.dispose();
+        pendingHeroScans.push({
+          family: 'porites',
+          replacedKit: 'coralFinger',
+          localPos: [at.x, -0.02, at.z],
+          yaw,
+          targetH: 0.92 * s,
+          seed: slotSeed,
+          isHero: k === 0,
+        });
+        continue;
+      }
       for (const g of geos) {
         g.applyMatrix4(rot);
         g.translate(at.x, at.y, at.z);
@@ -661,6 +691,15 @@ export function buildCorals(scene, sharedUniforms) {
     mesh.receiveShadow = true;
     scene.add(mesh);
     (window.__corals || (window.__corals = [])).push(mesh);
+    for (const slot of pendingHeroScans) {
+      heroCoralSlots.push({
+        ...slot,
+        parent: mesh,
+        bommieX: x,
+        bommieZ: z,
+        bommieY: y,
+      });
+    }
     // the sea fan is its own mesh so the gentle current can sway it
     if (fanParts) {
       const fm = mergeGeometries(fanParts, false);

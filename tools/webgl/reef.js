@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { patchCausticField } from './water.js';
-import { crand, tuneScanMaterial } from './coral.js';
+import { crand, tuneScanMaterial, heroCoralSlots } from './coral.js';
 
 // ---- photogrammetry coral scans -------------------------------------------
 export const CORAL_SCANS = [
@@ -168,6 +168,7 @@ export function prepFanCardMaterials(root, shared) {
 export function createReefLoader(scene, shared, coralHeads) {
 async function loadCoralScans() {
   const loader = new GLTFLoader();
+  window.__reef05HeroScans = [];
   let fanCardRoot = null;
   const needsFanCard = CORAL_SCANS.some((d) =>
     (d.places || []).some((p) => parseCoralPlace(p).cutout));
@@ -244,6 +245,28 @@ async function loadCoralScans() {
         x, z, r: def.h * 0.45 * sc, h: def.h * sc,
         baseY: -8.0, top: -8.0 + def.h * sc,
       });
+    }
+    // REEF-05 hero-distance bommie slot replacements: attach real credited
+    // photogrammetry geometry directly under the bommie mesh so colony id,
+    // __corals count (113), shadows, GTAO, de-light, and caustics all carry
+    // through identically with zero extra network fetches.
+    const family = def.file.split('/')[0];
+    for (const slot of heroCoralSlots) {
+      if (slot.family !== family || !slot.parent) continue;
+      const g = root.clone(true);
+      const sc = slot.targetH / def.h;
+      const h1 = Math.sin(slot.seed * 12.9898) * 43758.5453;
+      const h2 = Math.sin(slot.seed * 78.233) * 43758.5453;
+      const f1 = h1 - Math.floor(h1);
+      const f2 = h2 - Math.floor(h2);
+      g.position.set(slot.localPos[0], slot.localPos[1], slot.localPos[2]);
+      g.rotation.set((f1 - 0.5) * 0.08, slot.yaw, (f2 - 0.5) * 0.08);
+      g.scale.set(sc * (0.94 + 0.14 * f1), sc, sc * (0.94 + 0.14 * f2));
+      g.userData.reef05HeroScan = true;
+      g.userData.replacedKit = slot.replacedKit;
+      g.userData.scanFamily = family;
+      slot.parent.add(g);
+      window.__reef05HeroScans.push(g);
     }
   }
 }
