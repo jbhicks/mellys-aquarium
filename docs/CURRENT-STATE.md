@@ -3,11 +3,11 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
-## Status snapshot — 2026-12-25 (v0.25.51 RC ready locally — 7 verified realism branches + Round-2 TV-READY audits + bankPose cooldown; `.158` still running v0.25.50)
+## Status snapshot — 2026-12-25 (v0.25.51 deployed + VERIFY OK on `.158`, `origin/cdn` refreshed, 7 verified realism branches + Round-2 TV-READY audits + bankPose cooldown)
 
 - **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
-- **Live Roku `.158` status (unchanged until deployed):** Melly's Roku (`3830R`, OS `16.0.4`) is still running **`v0.25.50`** (`4141eab`, `VERIFY OK [PRODUCTION]`, `dist/aquarium.zip` `md5 = ce696f9c66f3c8bc1fa65be9bf35a885`). **`v0.25.51` is RC-ready locally on `main` and NOT yet deployed to `.158`.**
-- **7 verified realism swarm branches integrated into `v0.25.51` RC:**
+- **Production deploy to `.158` (`v0.25.51`, 2026-12-25, `0ee3961`):** `dist/aquarium.zip` (`14,197,961 B`, `md5 = 65ca3c67b301ca730e3ec3050ad38ef1`, `sha256 = d2018aa2caf0c24eecdbf9c9155b5e2e0a95d45e772f685a17bff8a772489414`) built from `0ee3961` (`121/121` `--release` PASS, `107/107` pre-deploy gate PASS, `origin/cdn` `dcbfbc6` verified `HTTP/2 200` with `47` sheets / `2,978,276 B` / `library.json sha12 = fb1ef8f9bfba` / `source_sha12 = 6038234f2912`), installed (`install ok: True`, exact on-device `size=14197961 md5=65ca3c67b301ca730e3ec3050ad38ef1` match; port-8085 compile `164 ms`, `AppCompileComplete 468 ms`, `5` warnings down from `26`, `0` errors), and **witnessed RUNNING** on Melly's Roku (`3830R`, OS `16.0.4`): `verify_deploy.py --label=PRODUCTION` exited **0** (**`VERIFY OK: identity + runtime evidence [PRODUCTION]`**, `package identity: MATCH (aquarium.zip)`, `runtime: RUNNING via <screensaver> id=dev v0.25.51: Melly's Aquarium`).
+- **7 verified realism swarm branches integrated into `v0.25.51`:**
   1. **`61aaaab` (Caustics L5 parity & smoothstep `BANDS`):** normalized `caustic_{a2,a3,b2,b3}.png` in `tools/fish-render/scenery/caustics.py` + locked L5 coverage parity in `caustics_gate.py`; measured coverage holds balanced across all 3 cycles (`a: 17.29%/16.68%/14.64%`, `b: 20.75%/18.51%/17.51%`, replacing Round-1's `0.94%` single-dot collapse).
   2. **`df56034` (Sim single-pass compositor):** patched `brs-engine` `roCompositor.drawSprites()` in `tools/sim/web/server.py` (`X-Compositor-Patch: patched`) so live browser simulation matches Roku single-pass straight-alpha compositing (eliminating milky caustic blotches and solid navy shadow bars).
   3. **`5d05fc7` (REEF-05 hero *Porites compressa* studio scan):** replaced hero-distance procedural `coralFinger` slots in `tools/webgl/coral.js` + `tools/webgl/reef.js` with the already-credited Smithsonian NMNH CC0 `Porites_compressa_divaricans_SI_CC0_150k.glb` scan.
