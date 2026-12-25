@@ -49,13 +49,19 @@ SS = 2  # supersample
 BANDS = [(0.16, 12), (0.34, 10), (0.52, 8), (0.70, 6), (0.86, 5), (1.01, 4)]
 
 
+def _smoothstep(x):
+    u = np.clip(x, 0.0, 1.0)
+    return u * u * (3.0 - 2.0 * u)
+
+
 def pnoise(R, shape, sig):
-    """Periodic (FFT-smoothed) Gaussian noise: exactly seamless in both axes."""
+    """Periodic (FFT-smoothed) Gaussian noise: zero-mean, unit-std, seamless."""
     n = R.standard_normal(shape)
     fy = np.fft.fftfreq(shape[0])[:, None]
     fx = np.fft.rfftfreq(shape[1])[None, :]  # rfft2 spectrum width
     k = np.exp(-2 * (np.pi * fy * sig[0]) ** 2 - 2 * (np.pi * fx * sig[1]) ** 2)
     out = np.fft.irfft2(np.fft.rfft2(n) * k, shape)
+    out = out - out.mean()
     return out / (out.std() + 1e-9)
 
 
@@ -82,10 +88,8 @@ def dapple_field(seed, peak, mode, warp=0.35):
     ys = (np.arange(H) + 0.5) / SS
     t = ys / BAND_H  # 0 far (top) .. 1 near (bottom)
     # top fade-in (kept law) + bottom taper to ZERO over last ~30 %
-    u = np.clip(t / 0.12, 0, 1)
-    fade_top = u * u * (3 - 2 * u)
-    w = np.clip((1.0 - t) / 0.30, 0, 1)
-    fade_bot = w * w * (3 - 2 * w)
+    fade_top = _smoothstep(t / 0.12)
+    fade_bot = _smoothstep((1.0 - t) / 0.30)
     fade = fade_top * fade_bot
 
     # shared seamless warp field
@@ -93,33 +97,48 @@ def dapple_field(seed, peak, mode, warp=0.35):
     wv = pnoise(R, (H, W), (10 * SS, 10 * SS)) + 0.5 * pnoise(R, (H, W), (26 * SS, 26 * SS))
 
     # patchiness mask: blob scale grows with depth; islands switch light truly
-    # ON/OFF (no floor - a 15 % "always on" ghost strand IS the spanning net)
+    # ON/OFF (no floor - a 15 % "always on" ghost strand IS the spanning net).
+    # Per-seed quantile normalization over the visible band prevents low-freq
+    # noise variance from collapsing alternate seeds to sparse dots.
     far_m = pnoise(R, (H, W), (16 * SS, 22 * SS))
     near_m = pnoise(R, (H, W), (34 * SS, 44 * SS))
     mid_m = pnoise(R, (H, W), (22 * SS, 30 * SS))
     tt = np.clip(t, 0, 1)[:, None]
     mm = (1 - tt) * far_m + tt * near_m + 0.5 * mid_m
-    mm = mm / (mm.std() + 1e-9)
-    mask = np.clip(mm - 0.9, 0, 0.7) / 0.7  # sparse islands (~top 18 %), eroded so no island is tile-wide
+    mm = (mm - mm.mean()) / (mm.std() + 1e-9)
+    active = fade > 0.25
+    q_lo = np.percentile(mm[active], 65.0)
+    q_hi = np.percentile(mm[active], 91.0)
+    mask = np.clip((mm - q_lo) / max(q_hi - q_lo, 1e-6), 0.0, 1.0)
 
     if mode == 'net':
         ridge = np.zeros((H, W), np.float64)
-        for i, (t1, n) in enumerate(BANDS):
-            t0 = BANDS[i - 1][0] if i else 0.0
-            sl = (t >= t0) & (t < t1)
-            rows = np.where(sl)[0]
+        # C1 smoothstep partition of unity across BANDS depth boundaries so
+        # perspective cell-pitch steps never leave horizontal seam lines.
+        half_blend = 0.055
+        steps = [_smoothstep((t - (b[0] - half_blend)) / (2.0 * half_blend))
+                 for b in BANDS[:-1]]
+        for i, (_, n) in enumerate(BANDS):
+            if i == 0:
+                w_band = 1.0 - steps[0]
+            elif i == len(BANDS) - 1:
+                w_band = steps[i - 1]
+            else:
+                w_band = steps[i - 1] - steps[i]
+            rows = np.where(w_band > 1e-6)[0]
             if not len(rows):
                 continue
             g = TW / n  # ground cell px at this depth
-            v = np.cumsum(np.full(len(rows), 1.0 / (g * SS)))  # cell units
+            v = ys[rows] / g  # cell units
             xs = (np.arange(W) + 0.5) / (g * SS)
-            Xb = xs[None, :] + warp * 0.5 * wx[sl]
-            Vb = v[:, None] + warp * 0.5 * wv[sl] + 3.0
+            Xb = xs[None, :] + warp * 0.5 * wx[rows]
+            Vb = v[:, None] + warp * 0.5 * wv[rows] + 3.0
             ny = int(np.ceil(Vb.max())) + 3
             pts = R.uniform(0.1, 0.9, (ny, n, 2))
             F1, F2 = _f2f1(Xb, Vb, n, ny, pts)
             # wide soft core + broad halo: bright thread in a pool, not a wire
-            ridge[sl] = np.exp(-((F2 - F1) / 0.17) ** 2) + 0.30 * np.exp(-((F2 - F1) / 0.34) ** 2)
+            r_band = np.exp(-((F2 - F1) / 0.17) ** 2) + 0.30 * np.exp(-((F2 - F1) / 0.34) ** 2)
+            ridge[rows] += w_band[rows, None] * r_band
         a = ridge * mask  # no floor: outside the islands there is NO light
     else:
         a = (mask ** 1.5).astype(np.float64)  # ridge-free diffuse glow only
@@ -130,7 +149,7 @@ def dapple_field(seed, peak, mode, warp=0.35):
     s = np.clip(t, 0, 1)[:, None] ** 1.2
     a = far_blur * (1 - s) + near_blur * s
 
-    a = np.clip(a / np.percentile(a, 99.3), 0, 1) * fade[:, None] * peak
+    a = np.clip(a / max(np.percentile(a, 99.3), 1e-9), 0, 1) * fade[:, None] * peak
     return a.reshape(BAND_H, SS, TW, SS).mean(axis=(1, 3))
 
 
@@ -152,18 +171,22 @@ def main():
     ap.add_argument('--out', default=os.path.join(HERE, 'out'))
     ap.add_argument('--all', action='store_true',
                     help='also write the VERIFY-21 alternate sheets caustic_{a2,a3,b2,b3}.png')
+    ap.add_argument('--extra-only', action='store_true',
+                    help='write only the VERIFY-21 alternate sheets caustic_{a2,a3,b2,b3}.png '
+                         '(leaves G5 pixel-pinned caustic_{a,b} + _tw untouched)')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    A = dapple_field(23, 0.230, 'net')
-    B = dapple_field(51, 0.060, 'glow')
-    for nm, a in (('caustic_a', A), ('caustic_b', B)):
-        save(a, args.out, nm + '.png')
-        save(a, args.out, nm + '_tw.png', 0.5)
-    print('wrote caustic_a/b + _tw to', args.out)
-    if args.all:
+    if not args.extra_only:
+        A = dapple_field(23, 0.230, 'net')
+        B = dapple_field(51, 0.060, 'glow')
+        for nm, a in (('caustic_a', A), ('caustic_b', B)):
+            save(a, args.out, nm + '.png')
+            save(a, args.out, nm + '_tw.png', 0.5)
+        print('wrote caustic_a/b + _tw to', args.out)
+    if args.all or args.extra_only:
         for nm, seed, peak, mode in EXTRA_SHEETS:
             save(dapple_field(seed, peak, mode), args.out, nm + '.png')
-        print('wrote caustic_a2/a3/b2/b3 (--all) to', args.out)
+        print('wrote caustic_a2/a3/b2/b3 to', args.out)
     return dict(tile_w=TW, y=BAND_Y0, h=BAND_H)
 
 

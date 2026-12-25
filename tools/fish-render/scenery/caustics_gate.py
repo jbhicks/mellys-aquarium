@@ -59,9 +59,12 @@ LAWS
 
 VERIFY-21 EXTRA SHEETS: when the signed alternate pattern sheets
 caustic_{a2,a3,b2,b3}.png are present in the judged dir, L1 tiling and L2
-edges run per file and L3 morphology + L4 glare run on the runtime composites
-of the pairs (a2, b2) and (a3, b3) with the same caps. Absent files change
-nothing.
+edges run per file, L3 morphology + L4 glare run on the runtime composites
+of the pairs (a2, b2) and (a3, b3) with the same caps, and L5 parity checks
+each alt sheet against its primary sheet (a2/a3 vs a, b2/b3 vs b) for both
+visible coverage (>0.02 alpha) and mean alpha within [0.60x, 1.50x] so an
+alt seed can never collapse to sparse dots or over-brighten. Absent files
+change nothing.
 
 Exit 0 = all laws pass. Exit 1 = any violation (harness/parse errors too).
 Usage: python caustics_gate.py [--dir D] [--baseline D] [--tile-w 320]
@@ -83,6 +86,8 @@ EXTRA_PAIRS = (('caustic_a2.png', 'caustic_b2.png'), ('caustic_a3.png', 'caustic
 WARM = np.array([255, 247, 222], np.float64)
 WARM_LUM = WARM @ np.array([0.2126, 0.7152, 0.0722])
 SPAN_THR = 0.07
+PARITY_THR = 0.02
+PARITY_LO, PARITY_HI = 0.60, 1.50
 BASE_DAY, BASE_TW = 82.0, 50.0  # open-sand luma p50, matched production sim shots
 
 
@@ -225,6 +230,30 @@ def run(dirp, args):
     if l3x:
         res['L3_net_extra'] = l3x
         res['L4_composite_extra'] = l4x
+    # ---- L5 alt-frame coverage & mean-alpha parity (VERIFY-21 regression lock)
+    l5 = {}
+    for aA, aB in EXTRA_PAIRS:
+        for alt, ref in ((aA, 'caustic_a.png'), (aB, 'caustic_b.png')):
+            if alt not in a:
+                continue
+            cov_alt = float((a[alt] > PARITY_THR).mean())
+            cov_ref = float((a[ref] > PARITY_THR).mean())
+            mean_alt = float(a[alt].mean())
+            mean_ref = float(a[ref].mean())
+            cov_ratio = cov_alt / max(cov_ref, 1e-6)
+            mean_ratio = mean_alt / max(mean_ref, 1e-6)
+            l5[alt] = dict(
+                ref=ref,
+                cov_pct=round(cov_alt * 100.0, 2),
+                ref_cov_pct=round(cov_ref * 100.0, 2),
+                cov_ratio=round(cov_ratio, 2),
+                mean_alpha=round(mean_alt, 4),
+                ref_mean_alpha=round(mean_ref, 4),
+                mean_ratio=round(mean_ratio, 2),
+                ok=(PARITY_LO <= cov_ratio <= PARITY_HI)
+                   and (PARITY_LO <= mean_ratio <= PARITY_HI))
+    if l5:
+        res['L5_parity'] = l5
     return res
 
 
@@ -253,6 +282,12 @@ def law_failures(res):
         if not d['ok']:
             out.append('L4 composite %s: peak lift %.1f (cap %.0f), integrated %.2f (cap %.1f)'
                        % (tag, d['peak_lift_p995'], d['cap_peak'], d['integrated_lift'], d['cap_glare']))
+    for f, d in res.get('L5_parity', {}).items():
+        if not d['ok']:
+            out.append('L5 parity %s vs %s: cov %.2f%% vs %.2f%% (%.2fx), mean %.4f vs %.4f (%.2fx) [band %.2f..%.2fx]'
+                       % (f, d['ref'], d['cov_pct'], d['ref_cov_pct'], d['cov_ratio'],
+                          d['mean_alpha'], d['ref_mean_alpha'], d['mean_ratio'],
+                          PARITY_LO, PARITY_HI))
     return out
 
 
@@ -298,6 +333,10 @@ def main():
                 tag, x['span']['max_x_extent_frac'], x['knot']['composite_p99'], x['peak']['a_max'],
                 x['wire']['strand_width_px'], x['beat']['spike2_tile_frac'],
                 y['peak_lift_p995'], y['integrated_lift']))
+        if res.get('L5_parity'):
+            print('  L5 parity (cov/mean vs primary): %s' % {
+                f: '%.2fx/%.2fx' % (v['cov_ratio'], v['mean_ratio'])
+                for f, v in res['L5_parity'].items()})
         for m in fails:
             print('  FAIL', m)
             if not tag.startswith('baseline'):  # baseline is comparison evidence;
