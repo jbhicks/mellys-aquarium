@@ -11,8 +11,12 @@ Laws guarded (all measured from real defects on 2026-12-23):
      height ratio >= 0.70 (11-pose union fit_cap shrank fish to 0.50-0.66 — caught by this rule).
   5. Pivot-center continuity (SetRegion origin fixed): bank content-bbox center x-offset from swim
      cell-0 center offset |dx| <= 3.5 px (pre-alignment sheets had 6.5-10.5 px sideways slide).
+  6. Climb-cell exposure & saturation parity (2026-12-26 climb-fog guard): on opaque body pixels
+     (alpha >= 128), climb cell (c1) mean BT.601 luma and HSV saturation stay close to cruise
+     cell 0 (|dL_cruise| <= 6.0, |dS_cruise| <= 0.055) and dive cell 0 (|dL_dive| <= 15.0,
+     |dS_dive| <= 0.15) so climb poses never fog/desaturate or pop bright again.
 
---selftest runs synthetic clean + 5 planted-negative controls in a tempfile dir and never touches images/.
+--selftest runs synthetic clean + 9 planted-negative controls in a tempfile dir and never touches images/.
 """
 import glob
 import os
@@ -36,6 +40,10 @@ def fish_catalog_stems(catalog_path=None):
     return set(_re.findall(r'file:\s*"([^"]+)"', s[i:j]))
 
 RUNTIME_FRAMES = 12  # source/fish_catalog.brs fishFrames() law (checked by bake_contract)
+CLIMB_MAX_DL_CRUISE = 6.0
+CLIMB_MAX_DS_CRUISE = 0.055
+CLIMB_MAX_DL_DIVE = 15.0
+CLIMB_MAX_DS_DIVE = 0.15
 
 
 def alpha_bbox(arr):
@@ -43,6 +51,20 @@ def alpha_bbox(arr):
     if len(xs) == 0:
         return None
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def body_luma_sat(arr):
+    """Mean BT.601 luma and HSV saturation on opaque core pixels (alpha >= 128)."""
+    m = arr[..., 3] >= 128
+    if not np.any(m):
+        return None, None
+    rgb = arr[..., :3][m].astype(np.float64)
+    lum = 0.299 * rgb[:, 0] + 0.587 * rgb[:, 1] + 0.114 * rgb[:, 2]
+    r, g, b = rgb[:, 0] / 255.0, rgb[:, 1] / 255.0, rgb[:, 2] / 255.0
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
+    return float(lum.mean()), float(sat.mean())
 
 
 def check_dir(fish_dir, allowed_stems=None):
@@ -104,10 +126,35 @@ def check_dir(fish_dir, allowed_stems=None):
             fails.append('%s: h_ratio %.3f < 0.70 (size shrink on bank)' % (s, min(hr_list)))
         if dx_list and max(dx_list) > 3.5:
             fails.append('%s: center dx %.2f px > 3.5 px (sideways slide on bank)' % (s, max(dx_list)))
+        cr_l, cr_s = body_luma_sat(sw0)
+        dv_l, dv_s = body_luma_sat(r[:, :cw])
+        cl_l, cl_s = body_luma_sat(r[:, cw:2 * cw])
+        dl_cr = ds_cr = dl_dv = ds_dv = None
+        if None not in (cr_l, dv_l, cl_l):
+            dl_cr = cl_l - cr_l
+            ds_cr = cl_s - cr_s
+            dl_dv = cl_l - dv_l
+            ds_dv = cl_s - dv_s
+            if abs(dl_cr) > CLIMB_MAX_DL_CRUISE:
+                fails.append('%s: climb dL vs cruise %+.1f exceeds +/-%.1f (climb exposure mismatch)' % (
+                    s, dl_cr, CLIMB_MAX_DL_CRUISE))
+            if abs(ds_cr) > CLIMB_MAX_DS_CRUISE:
+                fails.append('%s: climb dS vs cruise %+.3f exceeds +/-%.3f (climb fog/desaturation)' % (
+                    s, ds_cr, CLIMB_MAX_DS_CRUISE))
+            if abs(dl_dv) > CLIMB_MAX_DL_DIVE:
+                fails.append('%s: climb dL vs dive %+.1f exceeds +/-%.1f (climb vs dive exposure gap)' % (
+                    s, dl_dv, CLIMB_MAX_DL_DIVE))
+            if abs(ds_dv) > CLIMB_MAX_DS_DIVE:
+                fails.append('%s: climb dS vs dive %+.3f exceeds +/-%.3f (climb vs dive saturation gap)' % (
+                    s, ds_dv, CLIMB_MAX_DS_DIVE))
         notes[s] = {
             'w_ratio': round(min(wr_list), 3) if wr_list else None,
             'h_ratio': round(min(hr_list), 3) if hr_list else None,
             'dx_px': round(max(dx_list), 2) if dx_list else None,
+            'dL_climb': round(dl_cr, 1) if dl_cr is not None else None,
+            'dS_climb': round(ds_cr, 3) if ds_cr is not None else None,
+            'dL_dive': round(dl_dv, 1) if dl_dv is not None else None,
+            'dS_dive': round(ds_dv, 3) if ds_dv is not None else None,
             'cell': [cw, ch],
         }
     return fails, notes
@@ -132,11 +179,11 @@ def run_selftest():
             d = os.path.join(tmp, tag)
             os.makedirs(d)
             sw = np.zeros((ch, cw * 12, 4), dtype=np.uint8)
-            sw[3:17, 2:8, :3] = 180
+            sw[3:17, 2:8, :3] = (200, 140, 60)
             sw[3:17, 2:8, 3] = 255
             Image.fromarray(sw).save(os.path.join(d, 'sA_r.png'))
             br = np.zeros((ch, cw, 4), dtype=np.uint8)
-            br[3:17, 2:8, :3] = 150
+            br[3:17, 2:8, :3] = (198, 138, 59)
             br[3:17, 2:8, 3] = 255
             bl = np.fliplr(br)
             Image.fromarray(np.concatenate([br, br.copy()], axis=1)).save(os.path.join(d, 'bank_sA_r.png'))
@@ -147,7 +194,7 @@ def run_selftest():
         f0, _ = check_dir(clean_d, allowed_stems={'sA'})
         ok_clean = (len(f0) == 0)
         caught = 0
-        total_neg = 6
+        total_neg = 9
 
         # N1: odd bank width (21 px != 2*cw)
         d1 = write_clean('n1')
@@ -207,6 +254,42 @@ def run_selftest():
         if any('not a fishCatalog' in x for x in f):
             caught += 1
 
+        # N7: climb cell dark-fogged exposure drop (dL_climb ~ -22, exceeds +/-6.0)
+        d7 = write_clean('n7')
+        dv7 = np.zeros((ch, cw, 4), dtype=np.uint8)
+        dv7[3:17, 2:8, :3] = (198, 138, 59)
+        dv7[3:17, 2:8, 3] = 255
+        cl7 = np.zeros((ch, cw, 4), dtype=np.uint8)
+        cl7[3:17, 2:8, :3] = (170, 118, 50)
+        cl7[3:17, 2:8, 3] = 255
+        Image.fromarray(np.concatenate([dv7, cl7], axis=1)).save(os.path.join(d7, 'bank_sA_r.png'))
+        Image.fromarray(np.concatenate([np.fliplr(dv7), np.fliplr(cl7)], axis=1)).save(os.path.join(d7, 'bank_sA_l.png'))
+        f, _ = check_dir(d7, allowed_stems={'sA'})
+        if any('climb dL vs cruise' in x for x in f):
+            caught += 1
+
+        # N8: climb cell bright-pop exposure jump (dL_climb ~ +18, exceeds +/-6.0)
+        d8 = write_clean('n8')
+        cl8 = np.zeros((ch, cw, 4), dtype=np.uint8)
+        cl8[3:17, 2:8, :3] = (224, 158, 70)
+        cl8[3:17, 2:8, 3] = 255
+        Image.fromarray(np.concatenate([dv7, cl8], axis=1)).save(os.path.join(d8, 'bank_sA_r.png'))
+        Image.fromarray(np.concatenate([np.fliplr(dv7), np.fliplr(cl8)], axis=1)).save(os.path.join(d8, 'bank_sA_l.png'))
+        f, _ = check_dir(d8, allowed_stems={'sA'})
+        if any('climb dL vs cruise' in x for x in f):
+            caught += 1
+
+        # N9: climb cell foggy desaturation at identical luma (dS_climb ~ -0.25, exceeds +/-0.055)
+        d9 = write_clean('n9')
+        cl9 = np.zeros((ch, cw, 4), dtype=np.uint8)
+        cl9[3:17, 2:8, :3] = (175, 144, 104)  # same BT.601 luma ~149, but S=0.406 vs cruise S=0.700
+        cl9[3:17, 2:8, 3] = 255
+        Image.fromarray(np.concatenate([dv7, cl9], axis=1)).save(os.path.join(d9, 'bank_sA_r.png'))
+        Image.fromarray(np.concatenate([np.fliplr(dv7), np.fliplr(cl9)], axis=1)).save(os.path.join(d9, 'bank_sA_l.png'))
+        f, _ = check_dir(d9, allowed_stems={'sA'})
+        if any('climb dS vs cruise' in x for x in f):
+            caught += 1
+
         if ok_clean and caught == total_neg:
             print('BANK-ART-SELFTEST PASS (%d/%d negative controls caught + clean passes)' % (caught, total_neg))
             return 0
@@ -225,13 +308,16 @@ def main():
     fails, notes = check_dir(fd)
     for s in sorted(notes):
         n = notes[s]
-        print('BANK-ART %-22s cell=%dx%d w_ratio=%s h_ratio=%s dx=%spx' % (s, n['cell'][0], n['cell'][1], n['w_ratio'], n['h_ratio'], n['dx_px']))
+        print('BANK-ART %-22s cell=%dx%d w_ratio=%s h_ratio=%s dx=%spx dL_cl=%+.1f dS_cl=%+.3f' % (
+            s, n['cell'][0], n['cell'][1], n['w_ratio'], n['h_ratio'], n['dx_px'],
+            n['dL_climb'] if n['dL_climb'] is not None else 0.0,
+            n['dS_climb'] if n['dS_climb'] is not None else 0.0))
     if fails:
         for f in fails:
             print('FAIL ' + f)
         print('BANK-ART-CHECK FAIL (%d fails)' % len(fails))
         return 1
-    print('BANK-ART-CHECK PASS (%d species, all size/pivot/mirror/cell laws hold)' % len(notes))
+    print('BANK-ART-CHECK PASS (%d species, all size/pivot/mirror/cell/climb-parity laws hold)' % len(notes))
     return 0
 
 
