@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T06:57:38",
+ "generated": "2026-12-26T00:04:10",
  "law": {
   "head_on_cell": 4,
   "adj_head_on": {
@@ -545,62 +545,68 @@
    "law_gap_verdict": {
     "head_mean_luma": 90.9,
     "content_wh": [
-     378,
-     624
+     354,
+     588
     ],
     "disc": {
-     "r": 6,
-     "disc_luma": 56.0,
-     "disc_over_head": 0.616,
-     "ring_luma": 114.3,
-     "ring_over_head": 1.258,
-     "ring_over_disc": 2.042,
+     "r": 5,
+     "disc_luma": 67.6,
+     "disc_over_head": 0.744,
+     "ring_luma": 140.0,
+     "ring_over_head": 1.54,
+     "ring_over_disc": 2.071,
      "disc_fill": 1.0,
      "bg_in_ring": 0.0,
      "pos": [
-      384,
-      257
+      461,
+      306
      ],
-     "pos_y_over_content": 0.354,
-     "arc": 0.355,
-     "ring_thr": 140.0,
+     "pos_y_over_content": 0.408,
+     "arc": 0.528,
+     "ring_thr": 169.0,
      "l1": true
     },
     "eye_row": {
      "band_rows": [
-      251,
-      263
+      301,
+      311
      ],
-     "head_row_w": 282,
-     "n_segments": 4,
+     "head_row_w": 300,
+     "n_segments": 5,
      "segments": [
       {
-       "x0": 240,
-       "x1": 275,
-       "w": 36,
-       "w_over_head": 0.128
+       "x0": 258,
+       "x1": 305,
+       "w": 48,
+       "w_over_head": 0.16
       },
       {
-       "x0": 324,
-       "x1": 365,
-       "w": 42,
-       "w_over_head": 0.149
+       "x0": 330,
+       "x1": 377,
+       "w": 48,
+       "w_over_head": 0.16
       },
       {
-       "x0": 486,
+       "x0": 444,
+       "x1": 467,
+       "w": 24,
+       "w_over_head": 0.08
+      },
+      {
+       "x0": 480,
        "x1": 515,
-       "w": 30,
-       "w_over_head": 0.106
+       "w": 36,
+       "w_over_head": 0.12
       },
       {
-       "x0": 558,
-       "x1": 599,
+       "x0": 528,
+       "x1": 569,
        "w": 42,
-       "w_over_head": 0.149
+       "w_over_head": 0.14
       }
      ],
      "gap_columns": 0,
-     "fused_band_w_over_head": 0.149
+     "fused_band_w_over_head": 0.16
     },
     "l1": true,
     "l2": true,

@@ -51,9 +51,9 @@ PIN = {
     "GARIBALDI_TURN2_RING": "111.2",
     "GARIBALDI_TURN2_RATIO": "1.327",
     "GARIBALDI_TURN2_NATIVE": "0.83",
-    "GARIBALDI_MISCUT_HEAD": "89.0",
-    "GARIBALDI_MISCUT_RATIO": "0.953",
-    "GARIBALDI_MISCUT_NATIVE": "13.17",
+    "GARIBALDI_MISCUT_HEAD": "85.8",
+    "GARIBALDI_MISCUT_RATIO": "0.983",
+    "GARIBALDI_MISCUT_NATIVE": "13.0",
     "GARIBALDI_MISCUT_REPRODUCES": "YES",
     "MANDARIN_TURN2_VERDICT": "FAIL",
     "MANDARIN_TURN2_HEAD": "83.1",
@@ -85,7 +85,7 @@ ART_LANE = [
 MISCUT_LIVE = ("garibaldi_damselfish", "mandarin_fish")
 
 V64_FACT4 = {
-    "garibaldi_damselfish": (89.0, 0.95, 13.2),
+    "garibaldi_damselfish": (85.8, 0.98, 13.0),
     "mandarin_fish": (91.1, 0.85, 4.7),
     "stripebelly_puffer": (109.7, 0.93, 4.3),
 }
