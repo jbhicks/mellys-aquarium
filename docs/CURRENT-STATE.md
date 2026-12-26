@@ -15,9 +15,9 @@
 - **Unified post-merge attestation refresh (`v0.25.53`, zero new external assets logged in `tools/fish-3d/CREDITS.md`):**
   - `facing_calibration.json`: recalibrated `achilles_tang` (`0.97/0.67`), `moorish_idol` (`0.96/0.71`), `ornate_butterfly` (`0.95/0.81`), and `parrotfish` (`0.98/0.68`) against `bf67fdc` (`sheet_facing_probe.py` PASS).
   - `legend_attestation.json`: rebuilt 24-row fleet legend attesting all `48/48` roster sheets (`legend_gate.py` PASS).
-  - `tools/fish-3d/fish_manifest.json` (`manifest_check.py` OK) & `v1_parity_gate.json` (`v1_parity_check.py` `13/13` PASS).
+  - `tools/fish-3d/fish_manifest.json` (`manifest_check.py` OK), `turn2_moorish_idol_{r,l}.png` height-matched (`0.937x` premultiplied-alpha bicubic + `sheet_repair`, `pose0` `128x103`, `IoU=0.875`, `dx=1.02 px`) with refreshed `turn2_report.json` + `turn2_art_gate.json` (`turn2_check.py` `24/24` PASS, `eye_readability_probe.py` `moorish_idol PASS`), & `v1_parity_gate.json` (`v1_parity_check.py` `13/13` PASS).
   - `tools/webgl/pilot/lib_manifest_build.py`: refreshed `cleaner_wrasse_{l,r}` Adler-32 sentinels (`68,265 B` / `e05c9f99`, `68,499 B` / `097befb1`; `--selftest` PASS).
-  - `tools/lib_cdn_bundle.py`: refreshed `store-delta` pins (`17` species, `47` sheets, source `2,999,535 B` / `source_sha12 = 2e8256d3dc75`, Linux-canonical optimized `2,927,377 B` / `2.79 MiB` / `manifest_sha12 = 41b86cd5f368`; `--selftest` ALL CONTROLS PASSED).
+  - `tools/lib_cdn_bundle.py`: refreshed `store-delta` pins (`17` species, `47` sheets, source `2,999,535 B` / `source_sha12 = 2e8256d3dc75`, Linux-canonical optimized `2,927,377 B` / `2.79 MiB` / `manifest_sha12 = 7329e9d8fac4`; `--selftest` ALL CONTROLS PASSED).
   - `fleet_palette_census_v3.txt` + `fleet_palette_census_check.py`: refreshed 24-species method-v2 frame-6 totals (`y/o 34.6%`, `green 10.5%`, `cyan 21.6%`, `blue/violet 3.5%`, `pink 2.3%`, `red 8.6%`, `white/grey 16.5%`, `dark 2.3%`; `--selftest` `3/3` PASS).
   - `reefbase_void_option_a_v1.txt` + `reefbase_void_flank_check.py`: refreshed exact layer SHA12s (`mid_reef 3747d7fe4313`, `sand_floor 793ad3a4838f`, `fg_left f09399044249`, `fg_right c335cfb86688`, `bg_reef f5d13009f95b`) and improved dark-pocket counts (`open_sand 0.04%` / `0` voids, `static 3.07%` / `4` voids, `full_day 2.95%` / `6` voids; live + `--selftest` PASS).
 

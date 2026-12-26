@@ -1186,11 +1186,11 @@
     },
     "turn2_l": {
      "file": "images/fish/turn2_moorish_idol_l.png",
-     "sha256": "49c9ddecb6cc7d527e1f4148535f5ea097dd1c92e47745cfd7d118298e7a8719"
+     "sha256": "07ccf476c241c1a363b3ef49e7ab0ccc18b1fbbc99eb66d8c850eb069367edd0"
     },
     "turn2_r": {
      "file": "images/fish/turn2_moorish_idol_r.png",
-     "sha256": "e9f104639daf78978f6778324206c7df59d57a2b67e19c43c583818f77097c73"
+     "sha256": "80eebb3d11c7114ce705db849592191b20e6a203db2a2cc81eb987bb45ace1f2"
     },
     "turn_l": {
      "file": "images/fish/turn_moorish_idol_l.png",
@@ -1227,8 +1227,8 @@
      ],
      "frames": 5,
      "pivot_in_cell": [
-      70.43,
-      59.28
+      70.37,
+      60.9
      ],
      "yaw_deg": [
       0.0,
@@ -2300,7 +2300,7 @@
    }
   }
  },
- "generated": "2026-12-26T06:46:35+00:00",
+ "generated": "2026-12-26T06:54:48+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

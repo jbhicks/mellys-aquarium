@@ -55,7 +55,7 @@ STORE_DELTA_PIN_FILES = 47
 STORE_DELTA_PIN_SOURCE_BYTES = 2_999_535  # raw store-delta sheet bytes
 STORE_DELTA_PIN_SOURCE_SHA12 = "2e8256d3dc75"  # sha12 of sorted (path, sha256(raw))
 STORE_DELTA_PIN_BYTES = 2_927_377  # Linux Pillow optimize=True; 2.79 MiB shipped
-STORE_DELTA_PIN_MANIFEST_SHA12 = "41b86cd5f368"  # Linux optimized library.json
+STORE_DELTA_PIN_MANIFEST_SHA12 = "7329e9d8fac4"  # Linux optimized library.json
 
 
 def _hashes_bytes(data):
