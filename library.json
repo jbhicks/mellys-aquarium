@@ -33,8 +33,8 @@
       "queen_angelfish",
       "yellow_tang"
     ],
-    "total_bytes": 2978276,
-    "total_mib": 2.84
+    "total_bytes": 2927377,
+    "total_mib": 2.79
   },
   "creatures": {
     "assets": {},
@@ -64,16 +64,16 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "f513e4e5",
-          "disk_bytes": 16125,
+          "adler32": "7f290221",
+          "disk_bytes": 16625,
           "file": "images/fish/bank_achilles_tang_r.png",
-          "sha256": "2649c34ebec1faf504c083e650abf761b36d503bf4dfdb4200d78da944511309"
+          "sha256": "8ff881c0aff8c8fd1e4bc97dfdebde362580c77cd82512c385a039e4f47a6ea9"
         },
         "r": {
-          "adler32": "c8830af2",
-          "disk_bytes": 124306,
+          "adler32": "2979ed53",
+          "disk_bytes": 107880,
           "file": "images/fish/achilles_tang_r.png",
-          "sha256": "d490e5262e109244cb63d0c9f17153483b93dfd946c23bd94bb0830bcf6a95d1"
+          "sha256": "d12019ab0181bd328d9bca2908dcbaa28b862790a52e7965e3336719cb7a0490"
         },
         "turn2_r": {
           "adler32": "9bca91e7",
@@ -112,10 +112,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "90b1fe7f",
-          "disk_bytes": 8611,
+          "adler32": "5bbfdebd",
+          "disk_bytes": 8560,
           "file": "images/fish/bank_anthias_r.png",
-          "sha256": "a007f0aff0df3d2fdc5d31b74ee0d54139fcf6cf14094988871a2da3dfbe9da8"
+          "sha256": "ce2d5b14d3d0536ef73f9afbbfc24fa58f9c47ce2eff074c94a7966ba7286e47"
         },
         "r": {
           "adler32": "4652e8c6",
@@ -202,10 +202,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "0a3f35be",
-          "disk_bytes": 14224,
+          "adler32": "2f216283",
+          "disk_bytes": 14334,
           "file": "images/fish/bank_convict_tang_r.png",
-          "sha256": "4af8dfe8be7b98049ef70c3581117fe51dce310f6aa6d2ebe82d68cf95d85ed1"
+          "sha256": "5654fd4348742c04f499ed0ecc1112abb34d95da9e394d3a0fa8a4dc38488855"
         },
         "r": {
           "adler32": "82d8225f",
@@ -256,10 +256,10 @@
           "sha256": "7e44c24a3bf9ebf21ffbcdea8c99988cc25c111eb04447204c6cb352981a3901"
         },
         "r": {
-          "adler32": "99cecd8d",
-          "disk_bytes": 130388,
+          "adler32": "9f3d840a",
+          "disk_bytes": 114569,
           "file": "images/fish/garibaldi_damselfish_r.png",
-          "sha256": "9bd386d4f0bd34266de82c43e532da1ef15d1e1b78794b5332e3aadf36da9c36"
+          "sha256": "75571cda4cef281e31e068841e34df748a1c48b9c3ade89eb56967bcc8a4e3cc"
         },
         "turn2_r": {
           "adler32": "b8755c0e",
@@ -442,10 +442,10 @@
           "sha256": "7a7f07e05b2eeadc35f8fffc1889ca93e029cf608c024fc0c7d5e3f534b1c4dd"
         },
         "r": {
-          "adler32": "866f2c7b",
-          "disk_bytes": 169019,
+          "adler32": "5f85bc5d",
+          "disk_bytes": 169441,
           "file": "images/fish/ornate_butterfly_r.png",
-          "sha256": "f7f962ae91c1dcce99af46a11696f01708d2cf3778416df9ce7cf931321f8ce3"
+          "sha256": "861beea87fcac1ccc06e166a1378eeec5b936b199b0f40eb6a0388749d3fa695"
         },
         "turn2_r": {
           "adler32": "c42329ef",
@@ -484,10 +484,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "eb916b70",
-          "disk_bytes": 16620,
+          "adler32": "78204fb9",
+          "disk_bytes": 16961,
           "file": "images/fish/bank_pacific_blue_tang_r.png",
-          "sha256": "ac51e14c05764092eb3c6c1cdfb7b4562e719cdca518e95748c3cff7d47f5389"
+          "sha256": "ec781042864cc96d2fb1409973c8f27ca573758454112bfe0fbe873135028c42"
         },
         "r": {
           "adler32": "267bf6f3",
@@ -538,10 +538,10 @@
           "sha256": "d59c345c8726cea3b69708984c14cf1a7de9ba5f79698f24838095775c7a1a40"
         },
         "r": {
-          "adler32": "a27d10e3",
-          "disk_bytes": 172771,
+          "adler32": "f54c5da1",
+          "disk_bytes": 152332,
           "file": "images/fish/parrotfish_r.png",
-          "sha256": "cd11b4990c97be547c5d3ea722d03c72bdf7ff7bed2a37858012c228252de5f6"
+          "sha256": "441f18a0c4e1efb988e00a1d8756c28a5628ddd5b30b61eb5d8018d3e6b96475"
         },
         "turn2_r": {
           "adler32": "a08b82f9",
@@ -664,10 +664,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "97ecdc21",
-          "disk_bytes": 25693,
+          "adler32": "2c3cc232",
+          "disk_bytes": 25770,
           "file": "images/fish/bank_raccoon_butterfly_r.png",
-          "sha256": "0c2b3e7be76309d34d1bef7c5b65d9946e506d3c501bf49efac5bda55c880c27"
+          "sha256": "605f5836e39529cb1d05227d8344c296d1eac2409b032f3e8f4eaf63fb326140"
         },
         "r": {
           "adler32": "c19ee87a",
@@ -712,10 +712,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "57f2f79a",
-          "disk_bytes": 17041,
+          "adler32": "f47768c5",
+          "disk_bytes": 17241,
           "file": "images/fish/bank_saddle_wrasse_r.png",
-          "sha256": "7d08bc71fde01ec6f022a53390d2efaa9520a105c162af3208a58cd41fe1a7ad"
+          "sha256": "9c76837fea21ae282e2ded3a8b6cbcea6b39eb52e20bb11e44be0174ba618ea0"
         },
         "r": {
           "adler32": "d4092f88",
@@ -808,10 +808,10 @@
       ],
       "sheets": {
         "bank_r": {
-          "adler32": "bd4613d1",
-          "disk_bytes": 21900,
+          "adler32": "cfb09cc3",
+          "disk_bytes": 22086,
           "file": "images/fish/bank_stripebelly_puffer_r.png",
-          "sha256": "c8a7ff67d6387bf855a8c82eb4681f13cd017b700ef9c67d2f51cf7d60f5fa37"
+          "sha256": "5533b6e74e2d8e0a96a74c14fe8c67542a427f714a827fa083ad66137ea263c5"
         },
         "r": {
           "adler32": "29d22bc7",
@@ -892,7 +892,7 @@
   },
   "scenery": {
     "assets": {},
-    "decoded_bytes": 6832448,
+    "decoded_bytes": 6835424,
     "disk_bytes": 0
   },
   "schema": "lib-01",
@@ -900,11 +900,11 @@
   "summary": {
     "budget_safety_margin_pct": 60.1,
     "budget_verified": true,
-    "channel_steady_state_ram_bytes": 24023655,
+    "channel_steady_state_ram_bytes": 24026631,
     "channel_steady_state_ram_mib": 22.91,
     "total_catalog_species": 24,
-    "total_disk_bytes": 13557702,
-    "total_disk_mib": 12.93,
+    "total_disk_bytes": 12680612,
+    "total_disk_mib": 12.09,
     "total_tracked_assets": 195,
     "worst_case_top7_active_bytes": 16723175,
     "worst_case_top7_active_mib": 15.95
