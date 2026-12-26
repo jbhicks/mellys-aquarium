@@ -18,13 +18,19 @@ function nightCast() as object
 end function
 
 
-' True during sunset or dawn phases (including blends into/out of them).
-' Dusk ("dusk", "dusk>night") stays cool indigo twilight.
+' True during warm sunset or dawn twilight phases ("sunset", "day>sunset",
+' "dawn", "night>dawn", "dawn>day") while in the twilight light bucket.
+' Once sunset shifts into dusk ("sunset>dusk", "dusk", "dusk>night"),
+' returns false so reef, sand, shafts, bubbles, and fish cool down cohesively
+' with the indigo-violet twilight sky.
 function isWarmTwilight(ctx as object) as boolean
     if ctx = invalid or not ctx.DoesExist("dayNow") or ctx.dayNow = invalid then return false
     nm = ctx.dayNow.name
     if nm = invalid then return false
-    return (Instr(1, nm, "sunset") > 0 or Instr(1, nm, "dawn") > 0)
+    if ctx.dayNow.DoesExist("light") and ctx.dayNow.light <> invalid then
+        if lightBucketFor(ctx.dayNow.light) <> 1 then return false
+    end if
+    return (nm = "sunset" or nm = "day>sunset" or nm = "dawn" or nm = "night>dawn" or nm = "dawn>day")
 end function
 
 
@@ -540,8 +546,9 @@ sub dayTick(ctx as object, nowS as float)
         ctx.lightBucket = lb
         ctx.warmTwilight = wt
         ctx.sceneJob = 0
+        ctx.bgJob = { pp: pp, band: 0 }
         ' fish art sets are rebuilt (dimmed) one step per frame by artMaintenance
-        print "[aquarium] day: light bucket ->"; lb; " ("; pp.name; ")"
+        print "[aquarium] day: light bucket ->"; lb; " warm="; wt; " ("; pp.name; ")"
     end if
     gl = glowLevelFor(pp.glow)
     if gl <> ctx.glowLevel then

@@ -34,9 +34,17 @@ Proves the real BrightScript code under brs-node:
                              (max row-mean alpha jump <= 12.0, prevents a horizon cut
                              against the procedural day/dusk/night water gradient).
 
+  E7 REALISM LIGHTING    Aqua day, warm sunset/dawn, moonlit night palette & tint locks.
+  E8 DUSK TRANSITION     isWarmTwilight() / sceneTint() / coolDim() keep "sunset",
+                         "dawn", and twilight-bucket "day>sunset"/"dawn>day"/"night>dawn"
+                         warm amber, while "sunset>dusk", "dusk", and "dusk>night"
+                         cool down cohesively (B > G > R, preserving E6 seam equality),
+                         with zero-churn negative controls for day/night buckets and
+                         Phoenix Dec 26 17:45 (warm sunset) vs 18:15 (cool dusk).
+
 Usage:
   python tools/sim/environment_laws.py
-Exit 0 iff all 6 laws pass under brs-node.
+Exit 0 iff all 8 laws pass under brs-node.
 """
 import json
 import os
@@ -279,6 +287,55 @@ sub Main()
     e7_msg = "pal=" + pal_ok.ToStr() + " lf2=" + lightFactor(2).ToStr() + " warm=(" + wR.ToStr() + "," + wG.ToStr() + "," + wB.ToStr() + ") night=(" + nR.ToStr() + "," + nG.ToStr() + "," + nB.ToStr() + ") sunTint=" + sun_tint_ok.ToStr()
     report("E7_realism_lighting", e7_ok, e7_msg)
 
+    ' ---- E8: Dusk/Sunset twilight transition (warm sunset/dawn vs cool sunset>dusk/dusk) ----
+    ntE8 = ctxSun.sceneMan
+    ctxDawn = { dayNow: { name: "dawn", light: 0.85 }, sceneMan: ntE8 }
+    ctxDaySun = { dayNow: { name: "day>sunset", light: 0.85 }, sceneMan: ntE8 }
+    ctxDawnDay = { dayNow: { name: "dawn>day", light: 0.88 }, sceneMan: ntE8 }
+    ctxNgtDawn = { dayNow: { name: "night>dawn", light: 0.78 }, sceneMan: ntE8 }
+    ctxSunDsk = { dayNow: { name: "sunset>dusk", light: 0.76 }, sceneMan: ntE8 }
+    ctxSunDskBare = { dayNow: { name: "sunset>dusk" }, sceneMan: ntE8 }
+    ctxDskNgt = { dayNow: { name: "dusk>night", light: 0.725 }, sceneMan: ntE8 }
+    ' Negative controls: non-twilight buckets must stay warm=false (zero spurious rebuilds)
+    ctxDaySunEarly = { dayNow: { name: "day>sunset", light: 0.96 }, sceneMan: ntE8 }
+    ctxDawnDayLate = { dayNow: { name: "dawn>day", light: 0.96 }, sceneMan: ntE8 }
+    ctxNgtDawnEarly = { dayNow: { name: "night>dawn", light: 0.66 }, sceneMan: ntE8 }
+
+    warm_phases_ok = isWarmTwilight(ctxSun) and isWarmTwilight(ctxDawn) and isWarmTwilight(ctxDaySun) and isWarmTwilight(ctxDawnDay) and isWarmTwilight(ctxNgtDawn)
+    cool_phases_ok = (not isWarmTwilight(ctxSunDsk)) and (not isWarmTwilight(ctxSunDskBare)) and (not isWarmTwilight(ctxDsk)) and (not isWarmTwilight(ctxDskNgt))
+    neg_ctrl_ok = (not isWarmTwilight(ctxDaySunEarly)) and (not isWarmTwilight(ctxDawnDayLate)) and (not isWarmTwilight(ctxNgtDawnEarly)) and (not isWarmTwilight({ dayNow: { name: "day", light: 1.0 } })) and (not isWarmTwilight({ dayNow: { name: "night", light: 0.6 } }))
+
+    ' Verify warm dawn tint (R > G > B) and cool sunset>dusk / dusk tint (B > G > R) + E6 equality
+    tDawnBg = sceneTint(ctxDawn, "bg_reef", 1)
+    tDawnMid = sceneTint(ctxDawn, "mid_reef", 1)
+    tDawnSnd = sceneTint(ctxDawn, "sand_floor", 1)
+    dwnR = (tDawnBg >> 24) and &hFF : dwnG = (tDawnBg >> 16) and &hFF : dwnB = (tDawnBg >> 8) and &hFF
+    dawn_tint_ok = (tDawnBg = tDawnMid and tDawnMid = tDawnSnd and dwnR > dwnG and dwnG > dwnB)
+
+    tSdBg = sceneTint(ctxSunDsk, "bg_reef", 1)
+    tSdMid = sceneTint(ctxSunDsk, "mid_reef", 1)
+    tSdSnd = sceneTint(ctxSunDsk, "sand_floor", 1)
+    tDkBg = sceneTint(ctxDsk, "bg_reef", 1)
+    sdR = (tSdBg >> 24) and &hFF : sdG = (tSdBg >> 16) and &hFF : sdB = (tSdBg >> 8) and &hFF
+    dusk_tint_ok = (tSdBg = tSdMid and tSdMid = tSdSnd and tSdBg = tDkBg and tSdBg <> tSunBg and sdB > sdG and sdG > sdR)
+
+    cCoolTw = coolDim(&hFFFFFFFF, 0.8, isWarmTwilight(ctxSunDsk))
+    ctR = (cCoolTw >> 24) and &hFF : ctG = (cCoolTw >> 16) and &hFF : ctB = (cCoolTw >> 8) and &hFF
+    cool_fish_ok = (ctB > ctG and ctG > ctR)
+
+    ' Real Phoenix Dec 26 solar schedule: 17:45 = warm sunset, 18:15 = cool sunset>dusk
+    stDec = sunTimes(360, 33.45, -112.07, -7.0)
+    kDec = dayKeyframes(stDec.rise, stDec.set)
+    pp1745 = dayParams(kDec, 17.45)
+    pp1815 = dayParams(kDec, 18.15)
+    ctx1745 = { dayNow: pp1745, sceneMan: ntE8 }
+    ctx1815 = { dayNow: pp1815, sceneMan: ntE8 }
+    phx_ok = (pp1745.name = "sunset" and lightBucketFor(pp1745.light) = 1 and isWarmTwilight(ctx1745)) and (pp1815.name = "sunset>dusk" and lightBucketFor(pp1815.light) = 1 and (not isWarmTwilight(ctx1815)))
+
+    e8_ok = warm_phases_ok and cool_phases_ok and neg_ctrl_ok and dawn_tint_ok and dusk_tint_ok and cool_fish_ok and phx_ok
+    e8_msg = "warm=" + warm_phases_ok.ToStr() + " cool=" + cool_phases_ok.ToStr() + " neg=" + neg_ctrl_ok.ToStr() + " dawn=(" + dwnR.ToStr() + "," + dwnG.ToStr() + "," + dwnB.ToStr() + ") dusk=(" + sdR.ToStr() + "," + sdG.ToStr() + "," + sdB.ToStr() + ") fishCool=(" + ctR.ToStr() + "," + ctG.ToStr() + "," + ctB.ToStr() + ") phx1745_1815=" + phx_ok.ToStr()
+    report("E8_dusk_twilight", e8_ok, e8_msg)
+
     ' ---- E5: Per-item sway frames + fps_hint + legacy-exact compatibility (REEF-08) ----
     pp6 = buildSwayPP(6, false)
     pp_ok = (pp6.count() = 10 and pp6[0] = 0 and pp6[5] = 5 and pp6[9] = 1)
@@ -507,12 +564,12 @@ def main():
         for st, tag, detail in results:
             print("  %-4s %-20s %s" % (st, tag, detail))
 
-        if len(results) < 7:
-            print("FAIL: expected 7 law lines, got %d" % len(results))
+        if len(results) < 8:
+            print("FAIL: expected 8 law lines, got %d" % len(results))
             print(raw[-1000:])
             return 1
         ok = all(st == "PASS" for st, _, _ in results)
-        print("environment_laws:", "PASS (%d/7)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
+        print("environment_laws:", "PASS (%d/8)" % sum(1 for st, _, _ in results if st == "PASS") if ok else "FAIL")
         return 0 if ok else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
