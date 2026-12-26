@@ -137,3 +137,75 @@ Offline startup always shows the built-in tank. A completed download is
 checksummed and atomic; interrupted/corrupt downloads recover without manual
 cleanup. No duplicate or partially decoded library causes memory pressure or a
 boot failure.
+
+---
+
+## LIB-03 — Asynchronous background CDN streaming for Store `v1.1.0` (24-species unlock)
+
+**Priority/status:** M4/M6 (`v1.1.0`) / Ready — planned post-launch update for
+channel `902033` (`Melly's Oceanarium`) after the scheduled `v0.25.54` 7-species
+offline Store release clears certification (`APPROVALS` row 126).
+
+### Goal
+
+Unlock all **24 species** for Roku Streaming Store users (who install the
+`<= 4.0 MB` 7-species starter `.pkg`) without adding a single millisecond of
+cold-boot latency, black-screen delay, or frame-pacing hitch.
+
+### Why this is a separate `v1.1.0` story
+
+`LIB-02`'s current `libSpikeRun()` executes synchronously before `runAquarium()`
+and caps at 3 files for testing. Enabling synchronous HTTPS downloads at boot in
+the `v1.0` Store release would block first-frame presentation on network latency
+and risk Roku's `< 2.5 s` cold-boot certification check. Shipping `v0.25.54`
+100% offline (`libBaseUrl() = ""`) keeps the initial Store release instant and
+zero-risk while `origin/cdn` (`c92e43f`, `47` sheets / `2.79 MiB`) is already
+live and verified `HTTP/2 200` for `v1.1.0`.
+
+### Implementation shape
+
+1. **Single-flight `roUrlTransfer.AsyncGetToFile` state machine (`source/lib_async.brs` + `source/main.brs`):**
+   - Start only after `runAquarium()` has painted the initial reef and starter
+     fish (`libBaseUrl() <> ""`).
+   - Attach an `roMessagePort` polled non-blockingly (`GetMessage()`, `0 ms`
+     wait) once per frame tick so 60 fps rendering never stalls.
+   - State sequence: `fetch_manifest` → parse & validate `libManifestCompatible()`
+     → `libPruneEvictedIndex()` → `libPlanFetch()` (RAM-tier order `low → med → high`,
+     `skipBundled = true`) → `fetch_next_file` (1 sheet at a time into
+     `cachefs:/aquarium/lib/<path>.part`) → verify byte size + `roEVPDigest("sha256")`
+     → atomic `fs.Rename(.part, final)` → update `index.json` & live cache memo.
+   - As soon as all required sheets for a non-starter species (`_r.png`,
+     `turn2_*_r.png`, optional `bank_*_r.png`) are verified in `cachefs:/`, the
+     existing `libResolveArtPath()` hook makes that species automatically eligible
+     for `addSpecies()` on the next normal spawn timer.
+   - On any network error, HTTP `<> 200`, TLS failure, corrupt checksum, or
+     `cachefs:/` write/quota error: delete `.part`, back off cleanly, and keep
+     swimming smoothly with whatever species are already available locally.
+2. **Release packager & CI wiring (`tools/package.py`, `.github/workflows/release-device.yml`):**
+   - Add an explicit `--cdn-url <https://.../>` flag to `tools/package.py --store`
+     (valid with `--store` only; rejects cleartext `http://` or missing trailing
+     `/`; rewrites `source/lib_flag.brs` inside the Store zip only so tracked
+     `source/lib_flag.brs` stays `""` and `lib-dormant-contract` stays PASS).
+   - Wire `release-device.yml` to pass `https://raw.githubusercontent.com/jbhicks/mellys-aquarium/cdn/`
+     for `v1.1.0+` Store builds.
+3. **Hardware verification & 24h soak on `.158` (`3830R`):**
+   - Confirm cold boot `< 2.5 s` (both online and with Wi-Fi disconnected),
+     live background download + SHA-256 promotion of all 17 CDN species (`47`
+     sheets), steady `fishArtKiB <= 40,960 KiB` (`memLevel=normal`), `0` errors,
+     and clean relaunch resume (`plan = 0` on second boot).
+
+### Regression coverage
+
+- `brs-node` async downloader unit + integration tests (normal 17-species stream,
+  mid-stream network drop + resume, corrupt SHA-256 rejection, offline boot,
+  `cachefs:/` eviction recovery, and zero frame-loop stalls).
+- `tools/package.py --store --selftest` positive/negative controls for `--cdn-url`
+  (accepts `https://.../`, rejects `http://`, leaves tracked `lib_flag.brs = ""`).
+
+### Acceptance
+
+Store `.pkg` stays `<= 3.90 MB` with `>= 200 KiB` headroom, cold-starts offline
+in `< 2.5 s` with 7 starter species at 60 fps, streams all 17 remaining species
+from `origin/cdn` in the background with SHA-256 verification, passes a 24h
+`3830R` soak with `0` errors and `memLevel=normal`, and ships as **`v1.1.0`** to
+channel `902033`.

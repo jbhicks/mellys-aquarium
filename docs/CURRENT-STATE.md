@@ -3,9 +3,11 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
-## Status snapshot — 2026-12-26 (`v0.25.54` — rebranded to **Melly's Oceanarium**, Store `.pkg` signed on `.158` & backed up outside git)
+## Status snapshot — 2026-12-26 (`v0.25.54` — **Melly's Oceanarium** scheduled on Roku Store; `v1.1.0` async CDN plan locked in roadmap)
 
 - **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
+- **Roku Store launch scheduled (`APPROVALS` rows 125–126):** **Melly's Oceanarium (`v0.25.54`)** is uploaded, dressed (`540×405` poster + 5 `1920×1080` live phase screenshots), and **scheduled for release** on Roku Developer Dashboard channel `902033` using the signed 7-species offline starter package (`MellysOceanarium_0.25.54.pkg`, `3,576,752 B <= 4,194,304 B`, `libBaseUrl() = ""`, instant `< 1 s` cold boot).
+- **`v1.1.0` Post-Launch Roadmap (`LIB-03`, human decision Option 1):** Keep the scheduled `v0.25.54` Store release untouched; next release **`v1.1.0`** replaces synchronous `libSpikeRun()` with non-blocking `roUrlTransfer.AsyncGetToFile` background streaming inside `runAquarium()` + `--cdn-url` Store packager/CI wiring to unlock all **24 species** (`47` sheets / `2.79 MiB` live on `origin/cdn` `c92e43f`) for Store users without affecting cold-boot speed, paired with a 24h hardware soak on `.158`.
 - **Rebrand to `Melly's Oceanarium` (`v0.25.54`, `APPROVALS` row 125):**
   - Updated `manifest` (`title`/`screensaver_title = Melly's Oceanarium`, `build_version=54`), `components/SettingsScene.xml`, `source/settings.brs`, `tools/store_branding.py`, `tools/roku_packager.py`, `.github/workflows/release-device.yml`, and `docs/store-assets/{LISTING,README}.md`.
   - Regenerated & visually verified all Store posters (`docs/store-assets/poster_{1920x1080,540x405}.png`) and rich 112-color in-package icons/splashes (`images/{icon,splash}_{hd,fhd}.png`, `241,707 B < 256,000 B`; preview `tools/webgl/shots/POLISH-v54-oceanarium-brand.png`).

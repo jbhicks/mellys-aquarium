@@ -436,7 +436,7 @@ are committed, and the Privacy Policy URL is live over HTTPS.
 
 ## REL-07 — Final defect closure, `genkey` `.pkg` signing, 24h RC soak & v1.0 launch
 
-**Priority/status:** M6 / In progress — portal review of channel 902033 (submitted 2026-12-09) still external; 24h RC soak assigned to test-only CDN variant build with measured pacing bar (APPROVALS rows 118 to 120); v1.0.0 tag and Store launch held for review outcome, 24h soak pass, and explicit human launch word; genkey offline backup box kept open pending measured backup items
+**Priority/status:** M6 / Scheduled for Roku Store launch (2026-12-26) — `Melly's Oceanarium` (`v0.25.54`, `7a8a966`) signed with existing `genkey` (`3,576,752 B <= 4,194,304 B`, backed up outside git at `~/backups/mellys-aquarium/MellysOceanarium_0.25.54.pkg`), dressed with `540×405` poster + 5 `1920×1080` live screenshots, and scheduled for release on Roku Developer Dashboard channel `902033` (`APPROVALS` rows 125–126). `v1.0.0` GitHub tag/Release held for approval/human word; 24-species Store unlock via async background CDN streaming + hardware 24h CDN soak planned for **`v1.1.0`** (`LIB-03`).
 
 ### Goal
 
@@ -496,11 +496,24 @@ submission are all human decisions.
 - [ ] Run a final **24-hour Release Candidate soak** on `3830R` verifying zero
       errors, `< 37–40 MiB` steady-state RAM, clean `cachefs:/` library fetch,
       and human-set measured pacing bar (2026-12-24 item 12/14, APPROVALS row 118): `LIVE` fps min >=25 and median ~30–45 (replaces literal 60 fps target); `fishArtKiB` <= 40,960 KiB trigger with `artDrops` counter reported and 0 unexplained reboots. Soak runs on a test-only store-delta variant with `lib_flag.brs` `libBaseUrl` set inside the variant zip only so `cachefs:/` fetch is exercised while shipped `main` flag stays `""`.
-- [ ] Upload signed `.pkg` to Roku Developer Dashboard, verify **0 Static
+- [x] Upload signed `.pkg` to Roku Developer Dashboard, verify **0 Static
       Analysis errors**, attach Store posters/screenshots/Privacy URL, and
-      submit for Roku certification + tag `v1.0.0` on GitHub.
+      submit/schedule for Roku certification (`Melly's Oceanarium v0.25.54`
+      scheduled on channel `902033`, 2026-12-26, `APPROVALS` row 126).
+- [ ] Cut GitHub **`v1.0.0`** tag & Release (attaching full 24-species
+      `dist/aquarium.zip` + SHA-256) on human word once Roku certification clears,
+      and deliver **`v1.1.0`** async background CDN streaming (`LIB-03`) to
+      unlock all 24 species for Store users.
 
-**2026-12-24 portal review note (queue walk 14/14, APPROVALS row 120):** channel `902033` submitted 2026-12-09 (15 days ago). Review outcome is only visible on the Roku Partner Dashboard or review email, which agents do not log into. Also recorded from Dec 9 E3: Dashboard Static Analysis closed at 0 errors / 1 warning, and listing URLs live — the upload/dress/submit part of the last box below was executed on Dec 9, while `v1.0.0` tag + GitHub Release and Store launch stay open on explicit launch/tag word after review outcome and 24h soak pass.
+**2026-12-26 launch update (`APPROVALS` rows 125–126):** `Melly's Oceanarium`
+(`v0.25.54`, `MellysOceanarium_0.25.54.pkg`, `3,576,752 B`) was signed on `.158`
+using the existing `genkey` lineage, archived outside git (`chmod 600`), dressed
+with the refreshed `540×405` poster and 5 `1920×1080` live phase screenshots,
+and **scheduled for release** on channel `902033`. Per human decision (Option 1),
+the scheduled `v0.25.54` Store release stays untouched as the 7-species offline
+starter build (`libBaseUrl() = ""`, instant `< 1 s` cold boot), and all 24
+species will roll out to Store users via **`LIB-03` async background CDN
+streaming in `v1.1.0`**.
 
 ### Acceptance
 

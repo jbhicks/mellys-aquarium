@@ -50,32 +50,61 @@ results, and the original architectural review are preserved in
 [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md); the narrative history is in
 [DEVLOG.md](DEVLOG.md).
 
-## Finish line (2026-12-25)
+## Release status & post-launch plan (2026-12-26)
 
-v0.25.51 is on GitHub (`a108e56`) and was witnessed on the TV. v0.25.52 is
-installed on `.158` (14,198,379 bytes, md5 `7d73cb2a3d7f20b1834c9841ac9cd6e3`).
-It is v0.25.51 plus the idle fish-art budget sweep. The screensaver read back
-as v0.25.52 on 2026-12-25, with Hulu in front. The v0.25.52 source is committed
-with this note.
+### 1. Scheduled Store Launch — `Melly's Oceanarium` (`v0.25.54`, channel `902033`)
 
-Finish the product in this order:
+- **Scheduled on Roku Developer Dashboard (2026-12-26):** rebranded to
+  **Melly's Oceanarium** (`v0.25.54`, `7a8a966`), signed on `.158` using the
+  existing channel `902033` `genkey` lineage (`MellysOceanarium_0.25.54.pkg`,
+  `3,576,752 B <= 4,194,304 B`, `Roku` magic verified, `chmod 600` Rekey backup
+  outside git), dressed with the refreshed `540×405` Store poster and 5
+  `1920×1080` live phase screenshots, and scheduled for Roku Streaming Store
+  release.
+- **Why v1.0 ships the 7-species offline starter build (`libBaseUrl() = ""`):**
+  Roku Certification 3.7 caps Store `.pkg` files at `4.0 MB`. Keeping the
+  current synchronous `libSpikeRun()` dormant guarantees an instant `< 1 s`
+  offline cold boot (`AppCompileComplete 470 ms`), zero network certification
+  risk, and a rich 7-species Hawaiian reef right out of the box (while
+  `dist/aquarium.zip` remains the full 24-species offline sideload archive).
+- **Immediate post-submission items:**
+  1. Optional swap of `.158` back from the 7-species Store zip to the full
+     24-species sideload build (`dist/aquarium.zip`) once on-TV `REL-04`
+     Settings click-through is checked.
+  2. Cut the public GitHub **`v1.0.0`** tag & Release (attaching
+     `dist/aquarium.zip` + SHA-256 checksum) on explicit human word once Roku
+     certification clears.
 
-1. Start the screensaver and confirm it reads v0.25.52.
-2. Commit and push that source.
-3. Leave the TV on the screensaver for a day. The bar is no errors, normal
-   memory, fish pictures at or under 40 MiB, no unexplained reboot, and a
-   steady frame rate.
-4. Cold start under 2.5 seconds, the settings screen, and a web-library fetch.
-   The debug port is held by the soak recorder, so those waits stay blocked
-   until that port is free or the check does not need it.
-5. Save a signed package outside git, using the existing key. Do not run
-   genkey again.
-6. Upload a new store package. Do not schedule the December 9 package. Publish
-   only on an explicit word.
+### 2. Next Release — `v1.1.0`: Async Background CDN Streaming (`LIB-03`, 24-Species Store Unlock)
 
-Not required to finish, and not in v0.25.52: the queen lean sheet (a candidate
-on this computer, a few fin pixels clipped) and a stronger swim for the pink
-maomao and clown wrasse photo cutouts.
+Bring all **24 species** to Roku Streaming Store users while keeping instant
+`< 1 s` offline startup and smooth 60 fps pacing:
+
+1. **Non-blocking `roUrlTransfer.AsyncGetToFile` downloader (`LIB-03`):**
+   Replace the synchronous pre-frame `libSpikeRun()` path with a single-flight
+   asynchronous background state machine stepped inside `runAquarium()`'s main
+   loop (using `roMessagePort` with zero blocking I/O). The 7 starter species
+   render immediately; the remaining **17 species (`47` sheets, `2.79 MiB`)**
+   hosted on `origin/cdn` (`https://raw.githubusercontent.com/jbhicks/mellys-aquarium/cdn/`)
+   stream one file at a time into `cachefs:/aquarium/lib/`, verify SHA-256 via
+   `roEVPDigest`, promote atomically (`.part` → `Rename`), and join the live
+   tank seamlessly without frame stalls or memory spikes.
+2. **Store packager & CI wiring:** Add an HTTPS-only `--cdn-url` build flag to
+   `tools/package.py --store` and `.github/workflows/release-device.yml` so
+   tracked `source/lib_flag.brs` stays `""` dormant on `main` while release
+   Store `.pkg` builds cleanly opt in to the verified CDN URL.
+3. **Hardware witness & 24h RC soak on `.158`:** Verify live `AsyncGetToFile`
+   fetch, cold start `< 2.5 s`, steady RAM `<= 40 MiB` (`memLevel=normal`),
+   0 errors, and offline fallback on `3830R` (closing the remaining hardware
+   clauses of `LIB-01`/`LIB-02`/`REL-02`/`ROKU-03`/`ROKU-05`), then sign and
+   publish **`v1.1.0`** to channel `902033`.
+
+### 3. Future Visual Backlog (Non-Blocking)
+
+- `REEF-05` batch 2+ hero coral scan replacements (continuing batch 1's CC0
+  *Porites compressa* upgrade).
+- Optional future art polish (queen lean sheet fin-tip cleanup, stronger swim
+  flex on pink maomao & clown wrasse cutouts).
 
 ## Priority sequence
 
