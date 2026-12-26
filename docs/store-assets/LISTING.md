@@ -74,13 +74,13 @@ non-interlaced PNG, total package branding `< 250 KiB`):
 
 | Asset | File | Spec | Status |
 | --- | --- | --- | --- |
-| In-package HD Focus Icon | `images/icon_hd.png` | `290×218` PNG | Ready (`19,963 B`) |
-| In-package FHD Focus Icon | `images/icon_fhd.png` | `540×405` PNG | Ready (`60,453 B`) |
-| In-package HD Splash | `images/splash_hd.png` | `1280×720` PNG | Ready (`43,434 B`) |
-| In-package FHD Splash | `images/splash_fhd.png` | `1920×1080` PNG | Ready (`89,340 B`) |
-| Portal Store Poster (HD) | `docs/store-assets/poster_540x405.png` | `540×405` PNG | Ready (`60,453 B`) |
-| Portal Store Poster (FHD) | `docs/store-assets/poster_1920x1080.png` | `1920×1080` PNG | Ready (`89,340 B`) |
-| Portal Screenshots (up to 6) | `1920×1080` or `1280×720` PNG/JPG | Live Roku captures | Pending hardware capture (see §4) |
+| In-package HD Focus Icon | `images/icon_hd.png` | `290×218` PNG | Ready (`22,627 B`) |
+| In-package FHD Focus Icon | `images/icon_fhd.png` | `540×405` PNG | Ready (`63,234 B`) |
+| In-package HD Splash | `images/splash_hd.png` | `1280×720` PNG | Ready (`52,724 B`) |
+| In-package FHD Splash | `images/splash_fhd.png` | `1920×1080` PNG | Ready (`102,183 B`) |
+| Portal Store Poster (HD) | `docs/store-assets/poster_540x405.png` | `540×405` PNG | Ready (`287,559 B`) |
+| Portal Store Poster (FHD) | `docs/store-assets/poster_1920x1080.png` | `1920×1080` PNG | Ready (`2,020,734 B`) |
+| Portal Screenshots (5 phases) | `docs/store-assets/screenshot_01_day.png` … `screenshot_05_night.png` | `1280×720` PNG | Ready (Day/Dawn/Sunset/Dusk/Night live captures) |
 
 Branding rules verified:
 - Zero Roku logos, remote glyphs, or misleading third-party badges.
