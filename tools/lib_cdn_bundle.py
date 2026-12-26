@@ -44,7 +44,7 @@ from frames_law import runtime_frames  # noqa: E402
 
 PROFILES = ("store-delta", "full-fish")
 
-# Measured store-delta pin (remeasured 2026-12-25 after direct-2D halo/swim realism + cleaner tone pass):
+# Measured store-delta pin (remeasured 2026-12-25 on d801ef1 after v0.25.53 Wave-1 polish):
 # 17 non-starter species × (_r + turn2_*_r + bank_*_r) = 47 sheets (17 swim + 17 turn2 + 13 bank).
 # Hard-pin the *source* sheet bytes (git blobs, no Pillow re-encode) so CDN budget / sheet growth
 # reddens QUICK on every host. The optimized shipping totals below are Linux-canonical only:
@@ -52,10 +52,10 @@ PROFILES = ("store-delta", "full-fish")
 # is ATTENTION, never a RED.
 STORE_DELTA_PIN_SPECIES = 17
 STORE_DELTA_PIN_FILES = 47
-STORE_DELTA_PIN_SOURCE_BYTES = 3_076_660  # raw store-delta sheet bytes
-STORE_DELTA_PIN_SOURCE_SHA12 = "6038234f2912"  # sha12 of sorted (path, sha256(raw))
-STORE_DELTA_PIN_BYTES = 2_978_276  # Linux Pillow optimize=True; 2.84 MiB shipped
-STORE_DELTA_PIN_MANIFEST_SHA12 = "a49375cc640a"  # Linux optimized library.json
+STORE_DELTA_PIN_SOURCE_BYTES = 2_999_535  # raw store-delta sheet bytes
+STORE_DELTA_PIN_SOURCE_SHA12 = "2e8256d3dc75"  # sha12 of sorted (path, sha256(raw))
+STORE_DELTA_PIN_BYTES = 2_927_377  # Linux Pillow optimize=True; 2.79 MiB shipped
+STORE_DELTA_PIN_MANIFEST_SHA12 = "41b86cd5f368"  # Linux optimized library.json
 
 
 def _hashes_bytes(data):

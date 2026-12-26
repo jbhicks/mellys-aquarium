@@ -3,6 +3,24 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-25 (v0.25.53 Wave-1 visual polish + unified attestation refresh; `.158` remains on v0.25.52 until deployed)
+
+- **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
+- **Device state:** Melly's Roku (`.158`, `3830R`, OS `16.0.4`) remains on **`v0.25.52`** (idle fish-art budget sweep, `ae10834`) until `v0.25.53` is built, CDN-published, and explicitly deployed by human word.
+- **Wave-1 visual polish commits landed (`a4a1dd6`..`d801ef1`) & `v0.25.53` version bump (`manifest` `build_version=52 -> 53`, `screensaver_private=0`):**
+  1. **`a4a1dd6` (Cool dusk twilight tinting):** cooled water/fish tinting during the `sunset -> dusk` transition; locked by `environment_laws.py` (`8/8` PASS, `E8_dusk_twilight`).
+  2. **`70343ef` (3D bank climb-cell contrast/saturation parity):** restored climb-cell contrast & saturation across 11 3D banked species and added permanent climb-parity guard (`bank_art_check.py` `18/18` PASS, `--selftest` `9/9` PASS, `max |dL_cl| = 4.9`, `max |dS_cl| = 0.036`).
+  3. **`d3b3d67` (Parrotfish `uBob` stabilization & 6 cruise sprite polishes):** added `bob: 0.012` on `parrot` in `tools/webgl/fish.js` (y-centroid span `2.04 px <= 2.5 px`) and polished 7 cruise `_r`/`_l` sheet pairs (`achilles_tang`, `cleaner_wrasse`, `garibaldi_damselfish`, `moorish_idol`, `ornate_butterfly`, `parrotfish`, `queen_angelfish`; exact `WxH`, 12-frame stride, byte-exact `_l` mirrors, zero border clipping).
+  4. **`d801ef1` (Option-A scenery slice polish):** smoothed sunlit open-sand transition (`open_sand_p50 112.77 -> 189.75`, open-sand `<25` luma `0.13% -> 0.04%`, `0` voids), made `fg_right.png` flush at `y=720` (`0` sand sliver), lifted bottom-left crevice pocket (`0/1625` px `<12`), and un-cropped `mid_reef.png` coral crowns (`floor_gate.py` `10/10` PASS).
+- **Unified post-merge attestation refresh (`v0.25.53`, zero new external assets logged in `tools/fish-3d/CREDITS.md`):**
+  - `facing_calibration.json`: recalibrated `achilles_tang` (`0.97/0.67`), `moorish_idol` (`0.96/0.71`), `ornate_butterfly` (`0.95/0.81`), and `parrotfish` (`0.98/0.68`) against `bf67fdc` (`sheet_facing_probe.py` PASS).
+  - `legend_attestation.json`: rebuilt 24-row fleet legend attesting all `48/48` roster sheets (`legend_gate.py` PASS).
+  - `tools/fish-3d/fish_manifest.json` (`manifest_check.py` OK) & `v1_parity_gate.json` (`v1_parity_check.py` `13/13` PASS).
+  - `tools/webgl/pilot/lib_manifest_build.py`: refreshed `cleaner_wrasse_{l,r}` Adler-32 sentinels (`68,265 B` / `e05c9f99`, `68,499 B` / `097befb1`; `--selftest` PASS).
+  - `tools/lib_cdn_bundle.py`: refreshed `store-delta` pins (`17` species, `47` sheets, source `2,999,535 B` / `source_sha12 = 2e8256d3dc75`, Linux-canonical optimized `2,927,377 B` / `2.79 MiB` / `manifest_sha12 = 41b86cd5f368`; `--selftest` ALL CONTROLS PASSED).
+  - `fleet_palette_census_v3.txt` + `fleet_palette_census_check.py`: refreshed 24-species method-v2 frame-6 totals (`y/o 34.6%`, `green 10.5%`, `cyan 21.6%`, `blue/violet 3.5%`, `pink 2.3%`, `red 8.6%`, `white/grey 16.5%`, `dark 2.3%`; `--selftest` `3/3` PASS).
+  - `reefbase_void_option_a_v1.txt` + `reefbase_void_flank_check.py`: refreshed exact layer SHA12s (`mid_reef 3747d7fe4313`, `sand_floor 793ad3a4838f`, `fg_left f09399044249`, `fg_right c335cfb86688`, `bg_reef f5d13009f95b`) and improved dark-pocket counts (`open_sand 0.04%` / `0` voids, `static 3.07%` / `4` voids, `full_day 2.95%` / `6` voids; live + `--selftest` PASS).
+
 ## Status snapshot — 2026-12-25 (v0.25.51 on-TV visual sign-off closing 5 stories, deployed + VERIFY OK on `.158`, `origin/cdn` refreshed, 7 verified realism branches)
 
 - **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**

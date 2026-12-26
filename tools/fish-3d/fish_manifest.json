@@ -44,11 +44,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/achilles_tang_l.png",
-     "sha256": "4295b6770e70cc1ae2c6b0365ff2ad972fe1a70cd145914c1a085d2104c18782"
+     "sha256": "0f7c35ce04d064338b618414cd3ae59b3da016ee92def323bcd6d57c7f470fa1"
     },
     "r": {
      "file": "images/fish/achilles_tang_r.png",
-     "sha256": "4abc0ce060efc5c36c9910a25843436a7fc8a08ef598652a148dbb629d9a38b5"
+     "sha256": "d12019ab0181bd328d9bca2908dcbaa28b862790a52e7965e3336719cb7a0490"
     },
     "turn2_l": {
      "file": "images/fish/turn2_achilles_tang_l.png",
@@ -222,11 +222,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/cleaner_wrasse_l.png",
-     "sha256": "f00051198f045b16a72a5df242077d6aab2114639aee6a64368da5c5fc1cd97f"
+     "sha256": "e0f9e7458d95cee0cb4db119b7cc87108306fcc051bebd55c1cd087018d83caa"
     },
     "r": {
      "file": "images/fish/cleaner_wrasse_r.png",
-     "sha256": "46ae692fad271ba7ff9e5a85a0119ce6bba0f3e0b5a2c8e618a61971559e04cb"
+     "sha256": "1074cd14235891ccda35babfe34fd7364217fc9d5b8d3256cc2c263116df88d3"
     },
     "turn2_l": {
      "file": "images/fish/turn2_cleaner_wrasse_l.png",
@@ -604,11 +604,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/garibaldi_damselfish_l.png",
-     "sha256": "4164c3343ea42c9f9aec7389f0ab5a8cc07c9fc8ca47d9b91a5127b61de8b0e5"
+     "sha256": "0ee506bb9667f5dc78ca69e6139e58dafc7e41c4389a3ed27cd3e597a902f17f"
     },
     "r": {
      "file": "images/fish/garibaldi_damselfish_r.png",
-     "sha256": "3640558d0563a6b04f3a8f5a02e2a19c7aed604bbf912d39bf571a6b8d140f75"
+     "sha256": "75571cda4cef281e31e068841e34df748a1c48b9c3ade89eb56967bcc8a4e3cc"
     },
     "turn2_l": {
      "file": "images/fish/turn2_garibaldi_damselfish_l.png",
@@ -1178,11 +1178,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/moorish_idol_l.png",
-     "sha256": "3e040403a0eba76f9f17714115d1643dfb3a8d7640f9ec2342836377c440236a"
+     "sha256": "f42765895d9864645c4015cb093f1358a096503311d1d7877bd65f711df06e20"
     },
     "r": {
      "file": "images/fish/moorish_idol_r.png",
-     "sha256": "928faddf889f47d937b6fc263d5cc2aa4036b23a4ecf780c11b256c0117912da"
+     "sha256": "31d927ffa624f6eeac4838a8f488cff4c36e226ccf4d06aac856ef72c19e8f08"
     },
     "turn2_l": {
      "file": "images/fish/turn2_moorish_idol_l.png",
@@ -1273,11 +1273,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/ornate_butterfly_l.png",
-     "sha256": "fc3aa359943bd55ff297d21fdac6c4b81419fa08a2455aba32973fb8c296a557"
+     "sha256": "e453030c1d11963a8f4d8e2b76ca9f5334d7d2b5ddd3d35abfcb0a863509e829"
     },
     "r": {
      "file": "images/fish/ornate_butterfly_r.png",
-     "sha256": "56f8cb4dd0faeb0075bf59a20acda078dbc9e817f27726b9626255031ca855c5"
+     "sha256": "cd1e7720f0ab6bede50d5fb9c8a285b57360ed7427e722bfbe6a34e8537f2cce"
     },
     "turn2_l": {
      "file": "images/fish/turn2_ornate_butterfly_l.png",
@@ -1458,11 +1458,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/parrotfish_l.png",
-     "sha256": "c77013a6424e275a9e60bb0e616f6945fc5eb1b48c68bc4bfa55e6e6491cc33b"
+     "sha256": "4575b9596b94e8e4bfdc2d089e66084363fd31026387c48f67e7d25b16450ee8"
     },
     "r": {
      "file": "images/fish/parrotfish_r.png",
-     "sha256": "d5462221e07bb296bbf99f4287cc05b50271a5120a3afa209b791e66266270ca"
+     "sha256": "441f18a0c4e1efb988e00a1d8756c28a5628ddd5b30b61eb5d8018d3e6b96475"
     },
     "turn2_l": {
      "file": "images/fish/turn2_parrotfish_l.png",
@@ -1744,11 +1744,11 @@
    "sheets": {
     "l": {
      "file": "images/fish/queen_angelfish_l.png",
-     "sha256": "fab6ded2b615f29cc26ef39c4d2922e8530466c99b7ffe7d788e26782893fdd0"
+     "sha256": "cf4e36c858a413a800f4aa1bd7ea3d4785502d31f4147a340f5c198d8fffd4d5"
     },
     "r": {
      "file": "images/fish/queen_angelfish_r.png",
-     "sha256": "a5f90aa334386a46740d75bc0034a160223490d795038503f15830d25c28c21c"
+     "sha256": "3de9f750e78f7ba315fce67d57a4af2afecdc0303197e9a0943929e2b497cf95"
     },
     "turn2_l": {
      "file": "images/fish/turn2_queen_angelfish_l.png",
@@ -2300,7 +2300,7 @@
    }
   }
  },
- "generated": "2026-12-25T13:56:55+00:00",
+ "generated": "2026-12-26T06:46:35+00:00",
  "note": "FISH-ART-01 canonical asset manifest. Rebuild after any asset/art change; manifest_check.py gates it.",
  "runtime_special": {
   "cleaner_wrasse": {

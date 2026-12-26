@@ -1,33 +1,34 @@
 # reefbase_void_option_a_v1.txt — Option A reef-base dark-pocket baseline (re-pinned after V-82 = A)
 #
-# STATUS: RE-PINNED 2026-12-24 after human-signed hub V-82 = A (mild floor lift; APPROVALS rows 117 and 121).
+# STATUS: RE-PINNED 2026-12-25 on d801ef1 (v0.25.53 Option-A scenery slice polish: smooth sunlit sand transition,
+#   flush fg_right bottom edge, lifted bottom-left crevice pocket, un-cropped mid_reef coral crowns; builds on
+#   2026-12-24 human-signed hub V-82 = A mild floor lift, APPROVALS rows 117 and 121).
 #   Instrument: tools/webgl/pilot/reefbase_void_recheck.py (live re-measure enforced by reefbase_void_flank_check.py).
 #   Prior 2026-12-09 pre-lift pins are preserved in git history and summarized with sha256 in
 #   pilot/fixtures/reef06_floor_lift_cand_v1.txt (ctrl block).
-#   Open middle sand corridor unchanged and clean (0.13% < luma 25, 0 void-class blobs; OPEN_SAND_* pins identical).
-#   REEF_BASE_FULL_DAY_TOP3_LAYERS now sand_floor,bg_reef,sand_floor because flank-overhang dark groups
-#   dropped from 23/11/24 to 0 per layer (remaining dark groups are tiny background/sand texture pockets).
+#   Open middle sand corridor further improved (0.13% -> 0.04% < luma 25, 0 void-class blobs, soft groups 5 -> 2).
+#   Full-day reef-base <25 share improved (2.99% -> 2.95%, void blobs 9 -> 6, static void blobs 11 -> 4).
 
 MEASURED_PROBE_RUN=yes
 INSTRUMENT=reefbase_void_recheck.py
 SCENERY_DIR=images/scenery
 LAYER_BG_REEF_SHA12=f5d13009f95b
-LAYER_MID_REEF_SHA12=67787f25f17d
-LAYER_SAND_FLOOR_SHA12=72bccc4344c4
-LAYER_FG_LEFT_SHA12=389234557b4f
-LAYER_FG_RIGHT_SHA12=612710708cf3
-OPEN_SAND_FULL_DAY_LT25_PX=138
-OPEN_SAND_FULL_DAY_LT25_PCT=0.13
+LAYER_MID_REEF_SHA12=3747d7fe4313
+LAYER_SAND_FLOOR_SHA12=793ad3a4838f
+LAYER_FG_LEFT_SHA12=f09399044249
+LAYER_FG_RIGHT_SHA12=c335cfb86688
+OPEN_SAND_FULL_DAY_LT25_PX=37
+OPEN_SAND_FULL_DAY_LT25_PCT=0.04
 OPEN_SAND_FULL_DAY_VOID_COUNT=0
-OPEN_SAND_FULL_DAY_SOFT_COUNT=5
-REEF_BASE_STATIC_LT25_PX=11295
-REEF_BASE_STATIC_LT25_PCT=3.45
-REEF_BASE_STATIC_VOID_COUNT=11
-REEF_BASE_STATIC_SOFT_COUNT=14
-REEF_BASE_FULL_DAY_LT25_PX=9785
-REEF_BASE_FULL_DAY_LT25_PCT=2.99
-REEF_BASE_FULL_DAY_VOID_COUNT=9
-REEF_BASE_FULL_DAY_SOFT_COUNT=23
-REEF_BASE_FULL_DAY_TOP3_LAYERS=sand_floor,bg_reef,sand_floor
+OPEN_SAND_FULL_DAY_SOFT_COUNT=2
+REEF_BASE_STATIC_LT25_PX=10062
+REEF_BASE_STATIC_LT25_PCT=3.07
+REEF_BASE_STATIC_VOID_COUNT=4
+REEF_BASE_STATIC_SOFT_COUNT=12
+REEF_BASE_FULL_DAY_LT25_PX=9677
+REEF_BASE_FULL_DAY_LT25_PCT=2.95
+REEF_BASE_FULL_DAY_VOID_COUNT=6
+REEF_BASE_FULL_DAY_SOFT_COUNT=21
+REEF_BASE_FULL_DAY_TOP3_LAYERS=bg_reef,bg_reef,fg_left
 ART_LIFT=V-82=A-mild
-VERDICT: PASS — middle sand clean 0.13%; V-82=A mild floor lift: full_day base 2.99% under 25; art_lift=V-82=A-mild
+VERDICT: PASS — middle sand clean 0.04%; V-82=A + d801ef1 Option-A polish: full_day base 2.95% under 25; art_lift=V-82=A-mild
