@@ -3,6 +3,16 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-26 (`v0.25.53` Store `.pkg` signed on `.158` & backed up outside git; Store build installed & compiled cleanly)
+
+- **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
+- **Signed Roku Store `.pkg` ready for Partner Portal upload (channel `902033`, `APPROVALS` row 124):**
+  - Built & verified `dist/aquarium-store.zip` (`3,572,808 B`, `3.57 / 3.90 MB`, headroom `327,192 B` / `319.5 KiB >= 200 KiB` floor, `md5 = 3f1e7e21681edb5bbeb82ae283513683`, `sha256 = c906ae3defafcd2629911c3e7a47adebe8ed14ec933d59e03cba51cb47d8e1a0`, `preflight.py --store` PASS, `cert_mirror.py` 20/20 PASS) and full-fleet `dist/aquarium.zip` (`13,349,746 B`, `sha256 = fd7eddda259aaeb1a612dcb79fdca7fcdde193d1a8121378ca80266428b42215`).
+  - Signed **`dist/MellysAquarium_0.25.53.pkg`** on Melly's Roku (`.158`, `3830R` OS `16.0.4`) via `tools/roku_packager.py` using the existing `genkey` lineage (`dev_key: true`, never re-keyed): **`3,575,824 B`** (`<= 4,194,304 B` Cert 3.7 ceiling, `Roku` magic verified, `sha256 = 46d190dfdac107caac59254f0ba027700a90b9c1dafcbcd3136200229fb02fec`).
+  - Archived a `chmod 600` non-git Rekey backup at `~/backups/mellys-aquarium/MellysAquarium_0.25.53.pkg` (exact matching `sha256`).
+  - **Device state on `.158`:** `aquarium-store.zip` (`v0.25.53`) is installed and verified on-device (`install ok: True`, `package identity: MATCH`, `Compiled '', id 'dev' in 165 ms`, `AppCompileComplete Duration(470 ms)`, `0` errors; port `8087` held by another LAN host).
+- **Remaining human publishing steps:** (1) Check/upload `MellysAquarium_0.25.53.pkg` + refreshed `docs/store-assets/` posters & 5-phase screenshots on Roku Developer Dashboard (channel `902033`), (2) optional quick on-TV `SettingsScene` check (`REL-04`) while Store `v0.25.53` is installed on `.158`, and (3) explicit launch word to tag `v1.0.0` + publish the GitHub Release with `dist/aquarium.zip`.
+
 ## Status snapshot — 2026-12-25 (v0.25.53 Wave-1 visual polish + unified attestation refresh; `.158` remains on v0.25.52 until deployed)
 
 - **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
