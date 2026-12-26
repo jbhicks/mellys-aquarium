@@ -7,7 +7,7 @@ candidate Roku Aquarium scenery layers:
   2. sand_floor.png (1280x188 at x=0, y=532)
   3. mid_reef.png   (1176x239 at x=101, y=424)
   4. fg_left.png    (306x216 at x=0, y=504)
-  5. fg_right.png   (372x222 at x=908, y=496)
+  5. fg_right.png   (372x224 at x=908, y=496)
 and emits candidate manifest.json inside tools/fish-3d/build/candidate_scenery/.
 
 Quality & Gate Laws:
@@ -16,9 +16,10 @@ Quality & Gate Laws:
   - Pristine continuous rippled sand floor with zero horizontal dark shadow band / torn mask.
   - Zero vertical tone seam across sand floor (uniform curve across full width x=0..1280).
   - Zero stair-stepped dark-teal water blocks (open water classified cleanly as alpha=0).
-  - Smooth uniform tone curve on sand floor satisfying G2 (open_sand_p50 ~ 113 luma).
-  - Clean foreground cutouts for fg_left and fg_right (fish swim behind them).
+  - Smooth sunlit coral-sand tone matching bg_reef (~205 upper sand, ~20% gentle foreground vignette; open_sand_p50 ~ 189.25).
+  - Clean foreground cutouts for fg_left and fg_right flush to y=720 (fish swim behind them).
   - Open central corridor in mid_reef and sand_floor for garden eel burrows (x=374, 536, 692, 854).
+  - Softly feathered organic mid_reef coral crowns (zero flat horizontal top crop).
   - Passes floor_gate.py (all G1-G5 laws).
   - Passes reef_density_probe.py (C1 silhouette diversity, C2 depth cover, C3 contact footprint).
   - Passes reef_anchors.py (14/14 shipped anchors hit).
@@ -72,11 +73,13 @@ def slice_layers(master, out_dir):
         tile_x = (x - 910) % cw
         sand[:, x] = sand[:, x] * s_t + center_sand[:, tile_x] * (1.0 - s_t)
 
-    # Uniform tone adjustment across entire 1280 width so open_sand_p50 hits ~113.1
-    sand_sub = sand[28:128, 370:900]
-    cur_luma = 0.299 * sand_sub[:, :, 0] + 0.587 * sand_sub[:, :, 1] + 0.114 * sand_sub[:, :, 2]
-    sand *= (118.0 / np.median(cur_luma))
-    sand = np.clip(sand, 0, 255)
+    # Keep upper sunlit coral sand matched to bg_reef (~205 luma) with a gentle ~20%
+    # foreground depth vignette across y=568..719 (replaces the legacy 118-luma cliff
+    # and harsh 40% bottom fade that drew a -99 luma horizontal shelf at y=532..571).
+    y_indices = np.arange(188, dtype=np.float32).reshape(-1, 1, 1)
+    t_vig = np.clip((y_indices - 36.0) / 151.0, 0.0, 1.0)
+    vignette = 1.0 - 0.20 * (t_vig * t_vig * (3.0 - 2.0 * t_vig))
+    sand = np.clip(sand * vignette, 0, 255)
 
     # Top fade (first 39 rows) for smooth entry from water/reef above
     alpha_sand = np.ones((188, 1280), dtype=np.float32) * 255.0
@@ -84,15 +87,9 @@ def slice_layers(master, out_dir):
         t = r / 39.0
         alpha_sand[r, :] = (t * t * (3 - 2 * t)) * 255.0
 
-    # Bottom fade (last 20 rows) for G1 no-edge-line law
-    y_indices = np.arange(188).reshape(-1, 1, 1)
-    t_fade = np.clip((y_indices - (188 - 20)) / 20.0, 0, 1)
-    fade = 1.0 - 0.40 * (t_fade * t_fade * (3 - 2 * t_fade))
-    sand *= fade
-
     sand_rgba = np.dstack([sand, alpha_sand]).astype(np.uint8)
     sand_path = os.path.join(out_dir, 'sand_floor.png')
-    Image.fromarray(sand_rgba).save(sand_path)
+    Image.fromarray(sand_rgba).save(sand_path, optimize=True)
 
     # -------------------------------------------------------------------------
     # 2. bg_reef: 1280x330 at x=0, y=290 (down to y=620)
@@ -177,20 +174,22 @@ def slice_layers(master, out_dir):
     Image.fromarray(fg_l_rgba).save(fgl_path)
 
     # -------------------------------------------------------------------------
-    # 4. fg_right: 372x222 at x=908, y=496
+    # 4. fg_right: 372x224 at x=908, y=496 (flush to screen bottom y=720)
     # Untouched original RGB pixels from master plate; clean Gaussian alpha feather.
     # -------------------------------------------------------------------------
-    fg_r_rgb = master[496:718, 908:1280].copy()
+    fg_r_rgb = master[496:720, 908:1280].copy()
     prod_fg_r_a = np.array(Image.open(os.path.join(prod_scene, 'fg_right.png')))[..., 3].astype(np.float32)
+    if prod_fg_r_a.shape[0] < 224:
+        prod_fg_r_a = np.pad(prod_fg_r_a, ((0, 224 - prod_fg_r_a.shape[0]), (0, 0)), mode='edge')
     luma_r = 0.299 * fg_r_rgb[:, :, 0] + 0.587 * fg_r_rgb[:, :, 1] + 0.114 * fg_r_rgb[:, :, 2]
-    fg_r_mask = (prod_fg_r_a > 10) & ((luma_r < 185) | (np.arange(372)[None, :] > 150))
+    fg_r_mask = (prod_fg_r_a[:224] > 10) & ((luma_r < 185) | (np.arange(372)[None, :] > 150))
     fg_r_mask[:, :40] = False
     fg_r_a = ndimage.gaussian_filter(fg_r_mask.astype(np.float32) * 255.0, 1.0)
     for x in range(40, 80):
         fg_r_a[:, x] *= (x - 40) / 40.0
     fg_r_rgba = np.dstack([fg_r_rgb, fg_r_a]).astype(np.uint8)
     fgr_path = os.path.join(out_dir, 'fg_right.png')
-    Image.fromarray(fg_r_rgba).save(fgr_path)
+    Image.fromarray(fg_r_rgba).save(fgr_path, optimize=True)
 
     # -------------------------------------------------------------------------
     # 5. mid_reef: 1176x239 at x=101, y=424
@@ -292,6 +291,7 @@ def slice_layers(master, out_dir):
     for k, p in [('sand_floor', sand_path), ('mid_reef', mid_path),
                  ('fg_left', fgl_path), ('fg_right', fgr_path)]:
         manifest['layers'][k]['bytes'] = os.path.getsize(p)
+    manifest['layers']['fg_right']['h'] = 224
     manifest['layers']['sand_floor']['first_fully_opaque_row'] = 39
     # Option A slices bg_reef, sand_floor, and mid_reef from one unified plate:
     # keep their night_tint matched so mid_reef's y=540 cut cannot draw a night lighting line.
@@ -308,9 +308,264 @@ def slice_layers(master, out_dir):
         'sand_floor': dict(path=sand_path, bounds=(0, 532, 1280, 188), bytes=os.path.getsize(sand_path)),
         'mid_reef': dict(path=mid_path, bounds=(101, 424, 1176, 239), bytes=os.path.getsize(mid_path)),
         'fg_left': dict(path=fgl_path, bounds=(0, 504, 306, 216), bytes=os.path.getsize(fgl_path)),
-        'fg_right': dict(path=fgr_path, bounds=(908, 496, 372, 222), bytes=os.path.getsize(fgr_path)),
+        'fg_right': dict(path=fgr_path, bounds=(908, 496, 372, 224), bytes=os.path.getsize(fgr_path)),
         'manifest': man_path
     }
+
+
+def _luma(rgb):
+    return 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
+
+
+def _smoothstep(x):
+    t = np.clip(x, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _apply_v82_lift(rgb_f):
+    """Match V-82 mild shadow-floor lift for newly exposed foreground edge rows."""
+    lum = _luma(rgb_f)
+    target = np.maximum(lum, 25.5)
+    t = _smoothstep((28.0 - lum) / 28.0)
+    add = (target - lum) * t
+    return np.clip(rgb_f + add[..., None], 0.0, 255.0)
+
+
+def _clean_transparent_rgb(rgba):
+    """Zero RGB strictly outside a 3-px bleed collar around alpha > 0 for lean PNGs."""
+    keep = ndimage.binary_dilation(rgba[..., 3] > 0, iterations=3)
+    out = rgba.copy()
+    out[~keep, :3] = 0.0
+    return np.clip(np.round(out), 0, 255).astype(np.uint8)
+
+
+def polish_shipped_layers(src_dir, out_dir):
+    """Apply the v0.25.52 Option-A scenery polish reproducibly from shipped layers.
+
+    Fixes three measured defects from the v0.25.51 visual inspection:
+      1. sand_floor.png horizontal tone cliff (y=532..571, -99.2 luma drop):
+         restores warm sunlit coral sand matched to bg_reef.png with a gentle ~20%
+         foreground depth vignette and soft boulder contact AO.
+      2. fg_right.png 2-px bottom sliver (h=222 -> 224 at y=496) & flush fg_left
+         screen edges + bottom-left dead-black crevice pocket (x=105..170, y=490..515)
+         filled with natural shaded Hawaiian basalt texture in mid_reef.png.
+      3. mid_reef.png razor-flat 516-px horizontal top crop (y=427..428):
+         replaces with organic coral-crown & valley contours + 10-px soft alpha feather
+         and seamless top-edge RGB matching to bg_reef.png.
+    """
+    os.makedirs(out_dir, exist_ok=True)
+    bg = np.asarray(Image.open(os.path.join(src_dir, 'bg_reef.png')).convert('RGBA')).astype(np.float32)
+    sf = np.asarray(Image.open(os.path.join(src_dir, 'sand_floor.png')).convert('RGBA')).astype(np.float32)
+    mr = np.asarray(Image.open(os.path.join(src_dir, 'mid_reef.png')).convert('RGBA')).astype(np.float32)
+    fl = np.asarray(Image.open(os.path.join(src_dir, 'fg_left.png')).convert('RGBA')).astype(np.float32)
+    fr = np.asarray(Image.open(os.path.join(src_dir, 'fg_right.png')).convert('RGBA')).astype(np.float32)
+    man = json.load(open(os.path.join(src_dir, 'manifest.json'), encoding='utf-8'))
+
+    # 1. fg_right (372x222 -> 372x224 at y=496, flush to y=720 and x=1280)
+    fr_h = fr.shape[0]
+    fr_new = np.zeros((224, 372, 4), dtype=np.float32)
+    fr_base = fr[:min(fr_h, 222)]
+    fr_lifted = _apply_v82_lift(fr_base[..., :3])
+    blend_fr = _smoothstep((245.0 - fr_base[..., 3]) / 180.0)[..., None]
+    fr_new[:fr_base.shape[0], :, :3] = fr_base[..., :3] * (1.0 - blend_fr) + fr_lifted * blend_fr
+    fr_new[:fr_base.shape[0], :, 3] = fr_base[..., 3]
+    if fr_h >= 224:
+        fr_new[222:224] = fr[222:224]
+    else:
+        fr_new[222, 1:, :3] = fr_new[221, :-1, :3] * 0.985
+        fr_new[222, 0, :3] = fr_new[221, 0, :3] * 0.985
+        fr_new[223, 1:, :3] = fr_new[220, :-1, :3] * 0.970
+        fr_new[223, 0, :3] = fr_new[220, 0, :3] * 0.970
+
+    fr_mask = fr_new[..., 3] > 128
+    x_left_213 = int(np.nonzero(fr_mask[213])[0][0])
+    for r in range(214, 224):
+        xl = int(round(x_left_213 + 0.72 * (r - 213)))
+        fr_mask[r, xl:372] = True
+    for r in range(224):
+        if fr_mask[r, 358:366].any():
+            fr_mask[r, 360:372] = True
+    pad_r = np.pad(fr_mask.astype(np.float32) * 255.0, ((4, 4), (4, 4)), mode='edge')
+    pad_r[:4, :] = 0.0
+    pad_r[:, :4] = 0.0
+    fr_a_sm = ndimage.gaussian_filter(pad_r, 0.9)[4:-4, 4:-4]
+    w_ext_r = np.maximum(
+        _smoothstep((np.arange(224)[:, None] - 209.0) / 5.0),
+        _smoothstep((np.arange(372)[None, :] - 359.0) / 5.0),
+    )
+    fr_orig_a = fr_new[..., 3].copy()
+    fr_new[..., 3] = np.clip(fr_orig_a * (1.0 - w_ext_r) + fr_a_sm * w_ext_r, 0.0, 255.0)
+    fr_new[216:, 165:, 3] = 255.0
+
+    # 2. fg_left flush to y=720 and x=0 (prevents bright sand sliver along bottom-left)
+    fl_new = fl.copy()
+    fl_lifted = _apply_v82_lift(fl[..., :3])
+    blend_fl = _smoothstep((245.0 - fl[..., 3]) / 180.0)[..., None]
+    fl_new[..., :3] = fl[..., :3] * (1.0 - blend_fl) + fl_lifted * blend_fl
+    fl_mask = fl[..., 3] > 128
+    x_right_206 = int(np.nonzero(fl_mask[206])[0][-1])
+    for r in range(207, 216):
+        xr = int(round(x_right_206 - 0.92 * (r - 206)))
+        fl_mask[r, 0:xr + 1] = True
+    for r in range(216):
+        if fl_mask[r, 6:14].any():
+            fl_mask[r, 0:10] = True
+    pad_l = np.pad(fl_mask.astype(np.float32) * 255.0, ((4, 4), (4, 4)), mode='edge')
+    pad_l[:4, :] = 0.0
+    pad_l[:, -4:] = 0.0
+    fl_a_sm = ndimage.gaussian_filter(pad_l, 0.9)[4:-4, 4:-4]
+    w_ext_l = np.maximum(
+        _smoothstep((np.arange(216)[:, None] - 203.0) / 5.0),
+        _smoothstep((12.0 - np.arange(306)[None, :]) / 5.0),
+    )
+    fl_new[..., 3] = np.clip(fl[..., 3] * (1.0 - w_ext_l) + fl_a_sm * w_ext_l, 0.0, 255.0)
+
+    # 3. sand_floor: restore master sunlit coral sand matching bg_reef, gentle 20% vignette + boulder AO
+    y_idx = np.arange(188, dtype=np.float32).reshape(-1, 1, 1)
+    t_old_fade = np.clip((y_idx - 168.0) / 20.0, 0.0, 1.0)
+    old_fade = 1.0 - 0.40 * (t_old_fade * t_old_fade * (3.0 - 2.0 * t_old_fade))
+    sand_raw = (sf[..., :3] / old_fade) * 1.7772
+
+    bg_sand_ov = bg[532 - 290:615 - 290, :, :3]
+    x_idx = np.arange(1280, dtype=np.float32)[None, :]
+    w_x_center = _smoothstep((x_idx - 375.0) / 40.0) * _smoothstep((905.0 - x_idx) / 40.0)
+    w_y_ov = _smoothstep((83.0 - np.arange(83, dtype=np.float32)[:, None]) / 18.0)
+    w_ov = (w_x_center * w_y_ov)[..., None]
+    sand_raw[:83] = sand_raw[:83] * (1.0 - w_ov) + bg_sand_ov * w_ov
+
+    fg_occ = np.zeros((720, 1280), dtype=np.float32)
+    fg_occ[504:720, 0:306] = np.maximum(fg_occ[504:720, 0:306], fl_new[..., 3] / 255.0)
+    fg_occ[496:720, 908:1280] = np.maximum(fg_occ[496:720, 908:1280], fr_new[..., 3] / 255.0)
+    fg_band = fg_occ[532:720]
+    # Strictly invisible interior deeply buried under opaque fg_left/fg_right (fg_alpha > 0.99,
+    # eroded 6 px inward): replace high-entropy buried rock noise with smooth row-median sand so
+    # lossless PNG compresses cleanly (~120 KiB saved for Roku Store headroom) with 0 diff on any
+    # visible pixel.
+    deep_occ = ndimage.binary_erosion(fg_band > 0.99, iterations=6)
+    w_deep = ndimage.gaussian_filter(deep_occ.astype(np.float32), 2.5)
+    w_deep = np.where(fg_band > 0.99, np.clip(w_deep * 1.4, 0.0, 1.0), 0.0)
+    row_med = np.median(sand_raw[:, 370:910, :], axis=1, keepdims=True)
+    sand_raw = sand_raw * (1.0 - w_deep[..., None]) + row_med * w_deep[..., None]
+
+    t_vig = np.clip((y_idx - 36.0) / 151.0, 0.0, 1.0)
+    vignette = 1.0 - 0.20 * (t_vig * t_vig * (3.0 - 2.0 * t_vig))
+    dist_fg = ndimage.distance_transform_edt(fg_band < 0.5)
+    ao_fg = 1.0 - 0.27 * np.exp(-(dist_fg / 26.0) ** 1.6) * (1.0 - w_deep)
+    ao_y_w = _smoothstep((np.arange(188, dtype=np.float32)[:, None] - 32.0) / 30.0)
+    ao_mul = 1.0 - (1.0 - ao_fg) * ao_y_w
+
+    sand_out = np.clip(sand_raw * vignette * ao_mul[..., None], 0.0, 255.0)
+    # Keep strictly invisible buried interior smooth at the post-vignette row median
+    post_med = np.median(sand_out[:, 370:910, :], axis=1, keepdims=True)
+    sand_out = sand_out * (1.0 - w_deep[..., None]) + post_med * w_deep[..., None]
+    sf_new = np.dstack([sand_out, sf[..., 3]])
+
+    # 4. mid_reef bottom-left dead-black crevice fill (x=105..170, y=490..515)
+    mr_new = mr.copy()
+    patch_a = bg[458 - 290:488 - 290, 118:192, :3].copy()
+    patch_b = bg[522 - 290:552 - 290, 82:156, :3].copy()
+    ph, pw = 54, 89
+    yy_p, xx_p = np.mgrid[:ph, :pw]
+    ya = np.clip(np.abs(((yy_p + 7) % (2 * patch_a.shape[0])) - patch_a.shape[0]), 0, patch_a.shape[0] - 1)
+    xa = np.clip(np.abs(((xx_p + 11) % (2 * patch_a.shape[1])) - patch_a.shape[1]), 0, patch_a.shape[1] - 1)
+    yb = np.clip(np.abs(((yy_p + 19) % (2 * patch_b.shape[0])) - patch_b.shape[0]), 0, patch_b.shape[0] - 1)
+    xb = np.clip(np.abs(((xx_p + 23) % (2 * patch_b.shape[1])) - patch_b.shape[1]), 0, patch_b.shape[1] - 1)
+
+    vy = _smoothstep((yy_p - 10.0) / 36.0)[..., None]
+    rock_tex = patch_a[ya, xa] * (1.0 - 0.45 * vy) + patch_b[yb, xb] * (0.45 * vy)
+    rt_l = _luma(rock_tex)
+    rt_target = 25.0 + 30.0 * np.clip((rt_l - 8.0) / 85.0, 0.0, 1.0)
+    rock_tex = np.clip(rock_tex * (rt_target / np.maximum(rt_l, 4.0))[..., None], 20.0, 74.0)
+
+    bg_p = bg[474 - 290:528 - 290, 101:190, :3]
+    bg_p_l = _luma(bg_p)
+    is_warm_coral = (bg_p[..., 0] - bg_p[..., 2] > 18.0) & (bg_p_l > 30.0)
+    is_purple = (bg_p[..., 2] > bg_p[..., 0] + 4.0) & (bg_p_l > 35.0)
+    crev_raw = (bg_p_l < 38.0) & (~is_warm_coral) & (~is_purple)
+    env_x = _smoothstep((xx_p - 1.0) / 8.0) * _smoothstep((78.0 - xx_p) / 10.0)
+    env_y = _smoothstep((yy_p - 3.0) / 8.0) * _smoothstep((51.0 - yy_p) / 7.0)
+    w_dark = _smoothstep((42.0 - bg_p_l) / 22.0)
+    w_fill = np.clip(ndimage.gaussian_filter(crev_raw.astype(np.float32) * w_dark * env_x * env_y, 1.3) * 1.30, 0.0, 1.0)
+
+    mr_p_rgb = mr_new[50:104, 0:89, :3]
+    base_rgb = np.where((bg_p_l < 28.0)[..., None], bg_p, mr_p_rgb)
+    mr_new[50:104, 0:89, :3] = base_rgb * (1.0 - w_fill[..., None]) + rock_tex * w_fill[..., None]
+    mr_new[50:104, 0:89, 3] = np.maximum(mr_new[50:104, 0:89, 3], np.clip(w_fill * 255.0 * 1.40, 0.0, 255.0))
+
+    # 5. mid_reef organic coral-crown top contour & soft 10-px feather (removes 516-px flat crop)
+    h_m, w_m = mr_new.shape[:2]
+    bg_m = bg[424 - 290:424 - 290 + min(h_m, 620 - 424), 101:101 + w_m, :3]
+    knots_x = np.array([
+        270, 282, 298, 314, 330, 348, 362,
+        376, 392, 408, 424, 440,
+        456, 474, 492,
+        508, 526, 546, 566, 586, 606,
+        624, 642, 660, 678, 698,
+        718, 740, 764, 788, 812, 834,
+        850, 866, 882, 898,
+        916, 934, 950, 964, 976
+    ], dtype=np.float32)
+    knots_y = np.array([
+        448, 439, 429, 433, 443, 449, 442,
+        432, 427, 431, 428, 436,
+        445, 447, 442,
+        434, 429, 427, 431, 428, 435,
+        443, 444, 436, 432, 437,
+        434, 429, 427, 429, 432, 438,
+        446, 437, 430, 436,
+        445, 442, 434, 439, 452
+    ], dtype=np.float32)
+    sx_all = np.arange(101, 101 + w_m, dtype=np.float32)
+    y_contour = np.interp(sx_all, knots_x, knots_y)
+    bg_band_l = _luma(bg[424 - 290:456 - 290, 101:101 + w_m, :3])
+    col_bright = bg_band_l[:14].mean(axis=0)
+    col_rel = (col_bright - ndimage.gaussian_filter1d(col_bright, 18)) / 32.0
+    y_contour = np.clip(ndimage.gaussian_filter1d(y_contour - np.clip(col_rel, -1.0, 1.0) * 3.5, 2.2), 426.5, 456.0)
+
+    yy_m = np.arange(h_m, dtype=np.float32)[:, None] + 424.0
+    in_ridge_x = _smoothstep((sx_all - 266.0) / 10.0) * _smoothstep((978.0 - sx_all) / 10.0)
+    feather_w = 10.0
+    top_ramp = _smoothstep((yy_m - (y_contour[None, :] - feather_w * 0.5)) / feather_w)
+
+    rgb_blend_bg = _smoothstep(((y_contour[None, :] + 18.0) - yy_m) / 18.0) * in_ridge_x[None, :]
+    y_ov = bg_m.shape[0]
+    mr_new[:y_ov, :, :3] = mr_new[:y_ov, :, :3] * (1.0 - rgb_blend_bg[:y_ov, :, None]) + bg_m * rgb_blend_bg[:y_ov, :, None]
+
+    orig_a = mr_new[..., 3].copy()
+    has_ridge_col = (orig_a[4:12].max(axis=0) > 128) & (sx_all >= 274) & (sx_all <= 964)
+    a_ridge = orig_a.copy()
+    for xm in np.nonzero(has_ridge_col)[0]:
+        solid_rs = np.nonzero(orig_a[:20, xm] > 200)[0]
+        if len(solid_rs):
+            a_ridge[:solid_rs[0] + 1, xm] = 255.0
+    mr_new[..., 3] = np.clip(orig_a * (1.0 - in_ridge_x[None, :]) + (a_ridge * top_ramp) * in_ridge_x[None, :], 0.0, 255.0)
+
+    outputs = {
+        'sand_floor': np.clip(np.round(sf_new), 0, 255).astype(np.uint8),
+        'fg_left': _clean_transparent_rgb(fl_new),
+        'fg_right': _clean_transparent_rgb(fr_new),
+        'mid_reef': _clean_transparent_rgb(mr_new),
+    }
+    stats = {}
+    for nm, arr in outputs.items():
+        p = os.path.join(out_dir, f'{nm}.png')
+        Image.fromarray(arr).save(p, optimize=True)
+        man['layers'][nm]['bytes'] = os.path.getsize(p)
+        stats[nm] = dict(path=p, bounds=(man['layers'][nm]['x'], man['layers'][nm]['y'], arr.shape[1], arr.shape[0]),
+                         bytes=os.path.getsize(p))
+
+    old_fgr_h = int(man['layers']['fg_right']['h'])
+    man['layers']['fg_right']['h'] = 224
+    if old_fgr_h != 224:
+        man['total_decoded_bytes'] = int(man.get('total_decoded_bytes', 6832448)) + (372 * (224 - old_fgr_h) * 4)
+        man['total_decoded_MiB'] = round(man['total_decoded_bytes'] / (1024.0 * 1024.0), 2)
+
+    man_path = os.path.join(out_dir, 'manifest.json')
+    with open(man_path, 'w', encoding='utf-8', newline='\n') as fp:
+        json.dump(man, fp, indent=1)
+        fp.write('\n')
+    stats['manifest'] = man_path
+    return stats
 
 
 def render_previews(out_dir, preview_day_path, preview_night_path):
@@ -407,19 +662,29 @@ def main():
     parser.add_argument('--out-dir', default=DEFAULT_OUT, help='Candidate scenery output directory')
     parser.add_argument('--preview-day', default=DEFAULT_PREVIEW_DAY, help='Daytime preview output path')
     parser.add_argument('--preview-night', default=DEFAULT_PREVIEW_NIGHT, help='Nighttime preview output path')
+    parser.add_argument('--polish-shipped', action='store_true',
+                        help='Apply v0.25.52 Option-A polish directly to shipped scenery dir (--src-dir -> --out-dir)')
+    parser.add_argument('--src-dir', default=os.path.join(ROOT, 'images', 'scenery'),
+                        help='Shipped scenery input directory for --polish-shipped')
+    parser.add_argument('--no-preview', action='store_true', help='Skip preview image generation')
     parser.add_argument('--check', action='store_true', help='Run floor_gate and reef_density_probe checks')
     args = parser.parse_args()
 
-    if not os.path.exists(args.source):
-        print(f'ERROR: Source file {args.source} not found.', file=sys.stderr)
-        return 1
+    if args.polish_shipped:
+        print(f'Polishing shipped Option-A layers: {args.src_dir} -> {args.out_dir}')
+        stats = polish_shipped_layers(args.src_dir, args.out_dir)
+    else:
+        if not os.path.exists(args.source):
+            print(f'ERROR: Source file {args.source} not found.', file=sys.stderr)
+            return 1
 
-    print(f'Loading master plate: {args.source}')
-    im = Image.open(args.source).resize((1280, 720), Image.Resampling.LANCZOS)
-    master = np.array(im).astype(np.float32)
+        print(f'Loading master plate: {args.source}')
+        im = Image.open(args.source).resize((1280, 720), Image.Resampling.LANCZOS)
+        master = np.array(im).astype(np.float32)
 
-    print(f'Slicing layers to: {args.out_dir}')
-    stats = slice_layers(master, args.out_dir)
+        print(f'Slicing layers to: {args.out_dir}')
+        stats = slice_layers(master, args.out_dir)
+
     for k, v in stats.items():
         if k == 'manifest':
             print(f'  {k:12s}: {v}')
@@ -428,9 +693,10 @@ def main():
             b_bytes = v['bytes']
             print(f'  {k:12s}: {bounds} -> {b_bytes} bytes')
 
-    print(f'Rendering day preview -> {args.preview_day}')
-    print(f'Rendering night preview -> {args.preview_night}')
-    render_previews(args.out_dir, args.preview_day, args.preview_night)
+    if not args.no_preview:
+        print(f'Rendering day preview -> {args.preview_day}')
+        print(f'Rendering night preview -> {args.preview_night}')
+        render_previews(args.out_dir, args.preview_day, args.preview_night)
 
     if args.check:
         print('\n--- Running floor_gate.py on candidate ---')
