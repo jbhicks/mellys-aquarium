@@ -81,16 +81,18 @@ fleet promotion.
 
 ## FISH-MOVE-02 — Motion-driven turns and ordinary course changes
 
-**Priority/status:** M1 / **Verification — `V-18`, `APPROVALS` 98, and
-`V-77`/`V-79`/`V-80`/`V-81` signed, executed, and LIVE on `.158` in
-`v0.25.49`/`v0.25.50` (`4141eab`):** **18/23 `fishCatalog` species** (`36`
-swim-brightness-matched `bank_*_{r,l}.png`, max swim luma gap `0.48`, incl.
-`v0.25.50` 2D `bank_spotfin` & `bank_hawaiian_sergeant`), `40°` bank entry
-(`V-77`), dusk/night `lightFactor` dimming on `turn2`/`turn`/`bank` (`V-79`),
-Store starter 5-bank bundling (`V-81`; `v0.25.50` Store zip `3,606,296 B` /
-`286.8 KiB` headroom), `24/24` symmetric `turn2` (`G9` gate), `bank-art` QUICK
-gate + `ram_budget_audit.py` bank RAM (`2.02 MiB` / top-7 `15.95 MiB`); awaits
-on-TV eye check. *(Historical milestones below:)* Full reversals are curved for v2 species
+**Priority/status:** M1 / **Done (verified on-TV by human eye on `v0.25.51`,
+`0ee3961`, 2026-12-25; `APPROVALS` row 123, closing rows 98 & 102):** `V-18`,
+`APPROVALS` 98, and `V-77`/`V-79`/`V-80`/`V-81` executed across **18/23
+`fishCatalog` species** (`36` swim-brightness-matched `bank_*_{r,l}.png`, max
+swim luma gap `0.48`, incl. 2D `bank_spotfin` & `bank_hawaiian_sergeant`), `40°`
+bank entry (`V-77`), dusk/night `lightFactor` dimming on `turn2`/`turn`/`bank`
+(`V-79`), Store starter 5-bank bundling (`V-81`; `v0.25.50` Store zip
+`3,606,296 B` / `286.8 KiB` headroom), `24/24` symmetric `turn2` (`G9` gate),
+`bank-art` QUICK gate + `ram_budget_audit.py` bank RAM (`2.02 MiB` / top-7
+`15.95 MiB`), plus `v0.25.51` live curvature/flee `bankPose` triggers, `0.45s`
+release cooldown (`444b5b6`), and mid/far turn scaling (`52c5a31`) — verified on
+TV on `.158`. *(Historical milestones below:)* Full reversals are curved for v2 species
 (fleet-wide arc shipped). Clause 4's partial yaw landed 2026-11-19: near fish
 drifting >18° off facing now hold a hysteresed turn2 yaw cell (spatial band +
 0.2 s dwell; brs-node per-fish law witness PASS, see DECISION-LOG). Live-side

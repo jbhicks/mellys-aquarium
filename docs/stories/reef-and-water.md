@@ -578,7 +578,7 @@ path.
 
 ## REEF-05 — Layered reef depth, density and detail
 
-**Priority/status:** M2 / In progress (standing hero-replacement cadence) — V-72 E residual lane REEF-09 closed by V-78 = A (2026-12-24, fea8fa3: near [3, 26] keeps 3D scan, mid/far crossed cutouts stay); density, sand-line, anchor, and seam slices closed by measurement; next slice is the next single hero art batch (art class)
+**Priority/status:** M2 / In progress (standing hero-replacement cadence) — V-72 E residual lane REEF-09 closed by V-78 = A (2026-12-24, `fea8fa3`: near [3, 26] keeps 3D scan, mid/far crossed cutouts stay); density, sand-line, anchor, and seam slices closed by measurement; **batch 1 landed 2026-12-25 (`5d05fc7`: 10 hero `coralFinger` bommies replaced with CC0 *Porites compressa* scan `Porites_compressa_divaricans_SI_CC0_150k.glb` in `tools/webgl/{coral,reef}.js`)**; next slice is batch 2 hero art replacement (art class)
 
 ### Current evidence
 
@@ -857,7 +857,14 @@ the scene improves continuously rather than in one risky rebuild.
 
 ## REEF-04 — Sand, caustics, shafts, shadows, bubbles, and marine snow
 
-**Priority/status:** M2 / Moving caustics shipped in v0.25.15; static sand/reef
+**Priority/status:** M2 / **Done (verified on-TV by human eye on `v0.25.51`,
+`0ee3961`, 2026-12-25; `APPROVALS` row 123).** Palette 2–5 (`V-09`),
+caustics/shadows/shafts (`V-20`/`21`/`22`/`24`), bubbles (`V-28`), and marine
+snow (`V-31`) shipped; MS-01 `environment.brs` tier/night-shimmer fix
+(`environment_laws.py` E1–E4 PASS) plus `v0.25.51` L5 caustic parity & smoothstep
+`BANDS` (`61aaaab`) and Day/Sunset/Night lighting, Mach-ring retirement, and
+dimmed night bubbles (`52c5a31`) verified on TV against Option A backdrop on
+`.158`. *(Historical shipping record below:)* Moving caustics shipped in v0.25.15; static sand/reef
 contact and bottom-edge correction shipped in v0.25.16. Shared-light-field
 clause (one world-space field on sand, rocks, coral; orientation-modulated,
 evolving) shipped in the WebGL studio 2026-11-19 — measured, see DECISION-LOG.
@@ -1113,12 +1120,15 @@ simply not registering it in `loadReef` — no production code exists yet.
 
 ## REEF-08 — Plant and foliage motion quality
 
-**Priority/status:** M3 / **Verification — promoted 2026-12-09 (human-authorized)
-and deployed + LIVE on `.158` in `v0.25.49`/`v0.25.50` (`4141eab`)** — 32f @ 9.6 fps
-smooth-surge plant sheets (`seagrass`, `limu_a`, `limu_b`), de-haloed cutout edges,
-Option-A crevice placement, and decorrelated per-instance clocks landed in
-`images/scenery/` (`plant_motion_probe.py --strict` **8/8 PASS**, `sway_rate_test.py`
-**S1–S5 PASS**, decoded plant RAM **2.40 MiB <= 2.44 MiB**); awaits on-TV visual check.
+**Priority/status:** M3 / **Done (verified on-TV by human eye on `v0.25.51`,
+`0ee3961`, 2026-12-25; `APPROVALS` row 123)** — promoted 2026-12-09
+(human-authorized) and refined in `v0.25.51` (`e9e64e3`): 32f @ 9.6 fps
+smooth-surge plant sheets (`seagrass`, `limu_a`, `limu_b`) + 16f @ 4.8 fps
+`anemone`, de-haloed cutout edges (`0.92–1.09×`), decorrelated per-instance
+clocks (`plant_motion_probe.py --strict` **8/8 PASS**, `sway_rate_test.py`
+**S1–S5 PASS**, decoded plant RAM **2.40 MiB <= 2.44 MiB**), separated `seagrass`
+tufts without dark oval drop-shadows, warm coralline-amber `anemone` tucked into
+the `fg_left` crevice, and grounded `limu_b[0]` — verified on TV on `.158`.
 
 **Report (human):** foliage/plants currently look bad and the motion is very
 low-framerate.

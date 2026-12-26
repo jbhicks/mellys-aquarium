@@ -127,7 +127,8 @@ modes rather than represented as anatomical truth.
 
 ## FISH-ART-03 — Eliminate holes, dust, clipping, and unintended transparency
 
-**Priority/status:** M0 / Verification. FLEET-WIDE RE-STAMP 2026-11-20 (all
+**Priority/status:** M0 / **Done (verified on-TV by human eye on `v0.25.51`,
+`0ee3961`, 2026-12-25; `APPROVALS` row 123).** FLEET-WIDE RE-STAMP 2026-11-20 (all
 three probe laws) held; **remeasured 2026-12-08 on tip `e7fa161`** (census tip; `main` now past `0d4242a`) and pinned
 by suite stage `fish-art03-holes-census` /
 `pilot/fixtures/fish_art03_holes_census_v1.txt`: sheet space **24 species 0
@@ -143,7 +144,8 @@ refreshed 2026-12-24 in `1dd0787` after `24/24` `turn2` completion):
 × day/night = 5,760 evaluations, **0 violations** (0 hard interior holes, 0 body-core
 leaks, 0 night alpha drops, 0 box halos; native soft-AA border grazes 50/940 cells <=7 px
 and `queen_angelfish` far-tier corner bilinear bleed `alpha=2` logged honestly).
-`v0.25.50` is LIVE on `.158` awaiting final on-TV visual soak.
+Direct-2D edge-bleed halo removal & adaptive defringe landed in `v0.25.51` (`270fe9a`)
+and the live build on `.158` passed human on-TV visual verification 2026-12-25 (`APPROVALS` 123).
 Render-space SILs stay hand-run; suite wiring stays human-gated. Puffer polygonal-fin
 artifact remains FISH-ART-04 / FISH-ART-05 scope (defer reaffirmed 2026-12-09).
 No fleet art rewrite in the 2026-12-08/09 census pins.
@@ -678,13 +680,15 @@ the fleet legend shows the repaired species against source photos.
 
 ## FISH-ART-09 — flame_angel caudal fin reads as a brown blob
 
-**Priority/status:** P1 / **Verification — reopened 2026-12-10 (`APPROVALS`
-rows 97 & 101):** runtime `fanLift = 1.184` (`liftedSheetColor` after `coolDim`,
-`1297be2`) + `v0.25.50` fin re-cut (`flame_angel_maerz.polys.json`, `4141eab`,
-eliminating dorsal/anal comb-teeth spikes) deployed & LIVE on `.158`
-(`v0.25.49`/`v0.25.50`), awaiting on-TV eye check (note: `&HFF` clamp caps lift
-to mid/far tint cancellation; near bucket unchanged). *(Historical: originally
-closed 2026-12-01 under `VERIFY-43`: "keep shipped", `2400b7a`, `APPROVALS` row 50.)*
+**Priority/status:** P1 / **Done (verified on-TV by human eye on `v0.25.51`,
+`0ee3961`, 2026-12-25; `APPROVALS` row 123, closing rows 97 & 101):** runtime
+`fanLift = 1.184` (`liftedSheetColor` after `coolDim`, `1297be2`) + `v0.25.50`
+fin re-cut (`flame_angel_maerz.polys.json`, `4141eab`, eliminating dorsal/anal
+comb-teeth spikes) + `v0.25.51` direct-2D halo removal (`270fe9a`) verified clean
+on TV on `.158` (note: `&HFF` clamp caps lift to mid/far tint cancellation; near
+bucket unchanged). *(Historical: originally closed 2026-12-01 under `VERIFY-43`:
+"keep shipped", `2400b7a`, `APPROVALS` row 50; reopened 2026-12-10 in `APPROVALS`
+rows 97 & 101.)*
 
 > Evidence correction (2026-11-29): the grid overlay (tools/webgl/shots/FA09/fa09_tail_grid.png,
 > 25/100px, polygon #2 stroked red) confirms the diagnosis: polygon #2 spans src
