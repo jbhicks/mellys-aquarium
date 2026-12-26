@@ -79,7 +79,7 @@ def _apply_poster_scrim(rgba, strength=0.68):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     nx = xx / float(w)
     ny = yy / float(h)
-    # Main radial scrim behind Melly's Aquarium lockup (bottom-left)
+    # Main radial scrim behind Melly's Oceanarium lockup (bottom-left)
     dx1 = (nx - 0.16) / 0.54
     dy1 = (ny - 0.88) / 0.44
     a1 = np.clip(1.0 - (dx1 * dx1 + dy1 * dy1), 0.0, 1.0)
@@ -124,17 +124,17 @@ def render_poster_1920(src):
     y_l2 = 686
     for dx, dy in ((0, 5), (2, 7)):
         sh_draw.text((x_left + dx, y_l1 + dy), "Melly\u2019s", font=f_title, fill=(2, 10, 20, 185))
-        sh_draw.text((x_left + dx, y_l2 + dy), "Aquarium", font=f_title, fill=(2, 10, 20, 185))
+        sh_draw.text((x_left + dx, y_l2 + dy), "Oceanarium", font=f_title, fill=(2, 10, 20, 185))
     sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(radius=7))
     canvas = Image.alpha_composite(canvas, sh_layer)
 
     draw = ImageDraw.Draw(canvas)
     draw.text((x_left, y_l1), "Melly\u2019s", font=f_title, fill=IVORY)
-    draw.text((x_left, y_l2), "Aquarium", font=f_title, fill=IVORY)
-    # Cleared comfortably below the 'q' descender
-    draw.rectangle([x_left, 898, x_left + 176, 903], fill=GOLD_BAR)
+    draw.text((x_left, y_l2), "Oceanarium", font=f_title, fill=IVORY)
+    # Clean editorial gold rule beneath lockup
+    draw.rectangle([x_left, 886, x_left + 176, 891], fill=GOLD_BAR)
     _draw_tracked_text(
-        draw, (x_left, 936),
+        draw, (x_left, 926),
         "A LIVING HAWAIIAN CORAL REEF SCREENSAVER",
         font=f_sub, fill=CREAM_SUB, tracking=6.5, shadow=True,
     )
@@ -157,22 +157,22 @@ def render_poster_540(src, include_subtitle=True):
     y_l1 = 196 if include_subtitle else 200
     y_l2 = 248 if include_subtitle else 260
     sh_draw.text((x_left + 1, y_l1 + 3), "Melly\u2019s", font=f_title, fill=(2, 10, 20, 195))
-    sh_draw.text((x_left + 1, y_l2 + 3), "Aquarium", font=f_title, fill=(2, 10, 20, 195))
+    sh_draw.text((x_left + 1, y_l2 + 3), "Oceanarium", font=f_title, fill=(2, 10, 20, 195))
     sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(radius=4))
     canvas = Image.alpha_composite(canvas, sh_layer)
 
     draw = ImageDraw.Draw(canvas)
     draw.text((x_left, y_l1), "Melly\u2019s", font=f_title, fill=IVORY)
-    draw.text((x_left, y_l2), "Aquarium", font=f_title, fill=IVORY)
+    draw.text((x_left, y_l2), "Oceanarium", font=f_title, fill=IVORY)
     if include_subtitle:
-        draw.rectangle([x_left, 334, x_left + 68, 337], fill=GOLD_BAR)
+        draw.rectangle([x_left, 330, x_left + 68, 333], fill=GOLD_BAR)
         _draw_tracked_text(
-            draw, (x_left, 352),
+            draw, (x_left, 350),
             "A LIVING HAWAIIAN CORAL REEF SCREENSAVER",
             font=f_sub, fill=CREAM_SUB, tracking=1.8, shadow=True,
         )
     else:
-        draw.rectangle([x_left, 358, x_left + 86, 362], fill=GOLD_BAR)
+        draw.rectangle([x_left, 354, x_left + 86, 358], fill=GOLD_BAR)
     return canvas.convert("RGB")
 
 
@@ -239,7 +239,7 @@ def render_splash(src, size):
     # Centered editorial lockup cleanly below showcase card
     f_title = _load_font(SERIF_CANDIDATES, max(24, int(round(106 * scale))))
     f_sub = _load_font(SANS_CANDIDATES, max(12, int(round(24 * scale))))
-    title = "Melly\u2019s Aquarium"
+    title = "Melly\u2019s Oceanarium"
     tw = draw.textlength(title, font=f_title)
     tx = (W - tw) / 2.0
     ty = cy + ch + int(round(56 * scale))
@@ -248,10 +248,10 @@ def render_splash(src, size):
               title, font=f_title, fill=(2, 12, 24, 220))
     draw.text((tx, ty), title, font=f_title, fill=IVORY)
 
-    # Gold bar cleanly below the 'q' descender!
+    # Gold bar cleanly below title
     bar_w = int(round(150 * scale))
     bar_h = max(2, int(round(4 * scale)))
-    bar_y = ty + int(round(156 * scale))
+    bar_y = ty + int(round(146 * scale))
     draw.rectangle([(W - bar_w) // 2, bar_y, (W + bar_w) // 2, bar_y + bar_h], fill=GOLD_BAR)
 
     sub_y = bar_y + int(round(30 * scale))

@@ -155,8 +155,8 @@ function aquariumAppVersion() as string
     catch e
         ver = ""
     end try
-    if ver = "" then return "Melly's Aquarium"
-    return "Melly's Aquarium v" + ver
+    if ver = "" then return "Melly's Oceanarium"
+    return "Melly's Oceanarium v" + ver
 end function
 
 function aquariumCreditsLine() as string

@@ -1,11 +1,11 @@
-title=Melly's Aquarium
+title=Melly's Oceanarium
 rsg_version=1.3
 major_version=0
 minor_version=25
-build_version=53
+build_version=54
 ui_resolutions=hd,fhd
 supports_input_launch=1
-screensaver_title=Melly's Aquarium
+screensaver_title=Melly's Oceanarium
 screensaver_private=0
 mm_icon_focus_hd=pkg:/images/icon_hd.png
 mm_icon_focus_fhd=pkg:/images/icon_fhd.png

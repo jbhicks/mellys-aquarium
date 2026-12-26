@@ -3,6 +3,15 @@
 > **The live human-decision list moved to [`APPROVALS.md`](APPROVALS.md)**
 > (2026-11-21). Keep it current; the stale roll-call below is kept for history.
 
+## Status snapshot — 2026-12-26 (`v0.25.54` — rebranded to **Melly's Oceanarium**, Store `.pkg` signed on `.158` & backed up outside git)
+
+- **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**
+- **Rebrand to `Melly's Oceanarium` (`v0.25.54`, `APPROVALS` row 125):**
+  - Updated `manifest` (`title`/`screensaver_title = Melly's Oceanarium`, `build_version=54`), `components/SettingsScene.xml`, `source/settings.brs`, `tools/store_branding.py`, `tools/roku_packager.py`, `.github/workflows/release-device.yml`, and `docs/store-assets/{LISTING,README}.md`.
+  - Regenerated & visually verified all Store posters (`docs/store-assets/poster_{1920x1080,540x405}.png`) and rich 112-color in-package icons/splashes (`images/{icon,splash}_{hd,fhd}.png`, `241,707 B < 256,000 B`; preview `tools/webgl/shots/POLISH-v54-oceanarium-brand.png`).
+  - Built & verified `dist/aquarium-store.zip` (`3,573,727 B`, `3.57 / 3.90 MB`, headroom `326,273 B` / `318.6 KiB >= 200 KiB` floor, `md5 = 8a7eeec90d03f44cbe7f6a9a1e601c85`, `sha256 = 62f39bfde0af09b77ce10684008f7a60d2ea25e96c49534f17da3fd6284abe74`, `preflight --store` PASS, `cert_mirror` 20/20 PASS, `settings --selftest` 9/9 PASS, `rc_preflight` 8/8 PASS) and full-fleet `dist/aquarium.zip` (`13,350,663 B`, `sha256 = 0934fd3bd9bff72574f14d2e5dd667fc942b8d5326a4eda7badff8841b16`).
+  - Signed **`dist/MellysOceanarium_0.25.54.pkg`** on Melly's Roku (`.158`, `3830R` OS `16.0.4`, existing `genkey` lineage, `install ok: True`): **`3,576,752 B`** (`<= 4,194,304 B` Cert 3.7 ceiling, `Roku` magic `True`, `sha256 = f6f9e858c85291068cfce684758126856fa4251001b111f8c9828184cd78aeae`), archived outside git (`chmod 600`) at `~/backups/mellys-aquarium/MellysOceanarium_0.25.54.pkg`, and staged for LAN download on `:8094`.
+
 ## Status snapshot — 2026-12-26 (`v0.25.53` Store `.pkg` signed on `.158` & backed up outside git; Store build installed & compiled cleanly)
 
 - **Open sign-offs: 0 (`V-01`..`V-82` all signed and cleared on `/verify.html`).**

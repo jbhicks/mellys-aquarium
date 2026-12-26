@@ -12,9 +12,9 @@ Secrets (never printed, never committed):
   genkey signing password: ROKU_PKG_PASSWORD -> interactive prompt
 
 Usage:
-  python tools/roku_packager.py --name "Melly's Aquarium" --version 1.0.0 \
+  python tools/roku_packager.py --name "Melly's Oceanarium" --version 1.0.0 \
       [--zip dist/aquarium-store.zip] [--host 192.168.1.158] \
-      [--out dist/MellysAquarium_1.0.0.pkg] [--max-bytes 4194304]
+      [--out dist/MellysOceanarium_1.0.0.pkg] [--max-bytes 4194304]
 
 exit codes: 0 = pkg written and verified; 2 = missing secret/host; 3 = device
 rejected the package request; 4 = downloaded pkg failed verification.
@@ -165,7 +165,7 @@ def main(argv):
         args[a] = argv[i + 1]
         i += 2
     host = args["--host"] or roku_config.default_roku_ip()
-    name = args["--name"] or "Melly's Aquarium"
+    name = args["--name"] or "Melly's Oceanarium"
     version = args["--version"] or "1.0.0"
     max_bytes = int(args["--max-bytes"] or DEFAULT_MAX_BYTES)
     out_path = args["--out"] or os.path.join(

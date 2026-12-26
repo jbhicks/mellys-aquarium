@@ -40,10 +40,10 @@ jobs:
         # ~/.config/roku_env.sh. Nothing secret lives in GitHub.
         run: >-
           python tools/roku_packager.py
-          --name "Melly's Aquarium"
+          --name "Melly's Oceanarium"
           --version "${{ inputs.version }}"
           --zip dist/aquarium-store.zip
-          --out "dist/MellysAquarium_${{ inputs.version }}.pkg"
+          --out "dist/MellysOceanarium_${{ inputs.version }}.pkg"
         env:
           PYTHONIOENCODING: utf-8
 

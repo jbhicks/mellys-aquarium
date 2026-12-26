@@ -7,8 +7,8 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 ## 1. Store Metadata
 
-- **Channel Name:** `Melly's Aquarium`
-- **Screensaver Title (`screensaver_title`):** `Melly's Aquarium`
+- **Channel Name:** `Melly's Oceanarium`
+- **Screensaver Title (`screensaver_title`):** `Melly's Oceanarium`
 - **Category:** `Screensavers`
 - **Monetization:** `Free` (no ads, no in-app purchases, no account sign-in)
 - **Languages:** `English`
@@ -28,7 +28,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 > Turn your TV into a calm, sunlit Hawaiian coral reef.
 >
-> **Melly's Aquarium** is a free, open-source screensaver built cleanly for Roku with
+> **Melly's Oceanarium** is a free, open-source screensaver built cleanly for Roku with
 > smooth 60 fps animation, layered coral reef depth, shimmering underwater
 > caustics, swaying sea plants, and realistic reef fish behaviors — including
 > schooling, reef grazing, gentle turns, and a Hawaiian cleaner wrasse station.
@@ -37,7 +37,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 > - **Living Day–Night Solar Cycle:** Follow real local sunrise and sunset times
 >   (Hawaii, US West, Mountain, Central, or East), hold the reef in bright
 >   sunlit noon or calm moonlit twilight, or enjoy a relaxing 20-minute full-day
->   cycle via *Settings → Theme → Screensavers → Melly's Aquarium → Change screensaver
+>   cycle via *Settings → Theme → Screensavers → Melly's Oceanarium → Change screensaver
 >   settings*.
 > - **Optional Anti-Burn-In Clock:** Choose Off, 12-hour, or 24-hour for the
 >   subtle wandering corner clock.
@@ -48,7 +48,7 @@ Roku Developer Dashboard (*Manage My Apps → Add a Channel → Screensaver*).
 
 ### Search Keywords
 
-`mellys aquarium, aquarium, fish tank, coral reef, hawaii, ocean, tropical fish, screensaver, relaxing, ambient, marine`
+`mellys oceanarium, oceanarium, aquarium, fish tank, coral reef, hawaii, ocean, tropical fish, screensaver, relaxing, ambient, marine`
 
 ---
 
@@ -74,12 +74,12 @@ non-interlaced PNG, total package branding `< 250 KiB`):
 
 | Asset | File | Spec | Status |
 | --- | --- | --- | --- |
-| In-package HD Focus Icon | `images/icon_hd.png` | `290×218` PNG | Ready (`22,627 B`) |
-| In-package FHD Focus Icon | `images/icon_fhd.png` | `540×405` PNG | Ready (`63,234 B`) |
-| In-package HD Splash | `images/splash_hd.png` | `1280×720` PNG | Ready (`52,724 B`) |
-| In-package FHD Splash | `images/splash_fhd.png` | `1920×1080` PNG | Ready (`102,183 B`) |
-| Portal Store Poster (HD) | `docs/store-assets/poster_540x405.png` | `540×405` PNG | Ready (`287,559 B`) |
-| Portal Store Poster (FHD) | `docs/store-assets/poster_1920x1080.png` | `1920×1080` PNG | Ready (`2,020,734 B`) |
+| In-package HD Focus Icon | `images/icon_hd.png` | `290×218` PNG | Ready (`23,005 B`) |
+| In-package FHD Focus Icon | `images/icon_fhd.png` | `540×405` PNG | Ready (`63,539 B`) |
+| In-package HD Splash | `images/splash_hd.png` | `1280×720` PNG | Ready (`52,974 B`) |
+| In-package FHD Splash | `images/splash_fhd.png` | `1920×1080` PNG | Ready (`102,189 B`) |
+| Portal Store Poster (HD) | `docs/store-assets/poster_540x405.png` | `540×405` PNG | Ready (`287,028 B`) |
+| Portal Store Poster (FHD) | `docs/store-assets/poster_1920x1080.png` | `1920×1080` PNG | Ready (`2,017,892 B`) |
 | Portal Screenshots (5 phases) | `docs/store-assets/screenshot_01_day.png` … `screenshot_05_night.png` | `1280×720` PNG | Ready (Day/Dawn/Sunset/Dusk/Night live captures) |
 
 Branding rules verified:
